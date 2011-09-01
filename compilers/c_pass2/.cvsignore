@@ -1,0 +1,11 @@
+paksazi_bin
+paksazi_byt
+paksazi_bin.exe
+paksazi_byt.exe
+paksazi.cmi
+paksazi.cmo
+paksazi.cmx
+*.annot
+*.output
+.depend
+
