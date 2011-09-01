@@ -12,7 +12,7 @@ bin/scilex: scilex-lib
 		$(RM) $@; \
 		echo "linking"; \
 		$(FC) $(FFLAGS) -o $@ $(MAINSCI) $(DEFAULTS) $(FC_LDFLAGS) $(LIBR)  \
-			$(TCLTK_LIBS) $(XLIBS) $(TERMCAPLIB); \
+			$(TCLTK_LIBS) $(XLIBS) $(TERMCAPLIB) -lreadline; \
 	else \
 		echo bin/scilex is up to date ; \
 	fi

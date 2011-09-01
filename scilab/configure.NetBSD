@@ -1,0 +1,8 @@
+export PKG_CONFIG_PATH=/usr/pkg/lib/pkgconfig:/usr/X11R7/lib/pkgconfig
+
+export LD_LIBRARY_PATH=/lib:/usr/lib:/usr/pkg/lib:/usr/X11R7/lib:/usr/local/lib
+
+./autogen.sh --with-tcl=/usr/pkg/lib --with-tk=/usr/pkg/lib
+
+./configure --with-tcl=/usr/pkg/lib --with-tk=/usr/pkg/lib
+

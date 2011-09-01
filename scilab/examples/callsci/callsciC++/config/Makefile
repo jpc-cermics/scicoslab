@@ -11,7 +11,7 @@ myprog: $(OBJS)
 		$(RM) $@; \
 		echo "linking"; \
 		$(FC) $(FFLAGS) -o $@  $(OBJS) $(DEFAULTS) $(FC_LDFLAGS) $(LIBR)\
-			$(TCLTK_LIBS) $(XLIBS) $(TERMCAPLIB); \
+			$(TCLTK_LIBS) $(XLIBS) $(TERMCAPLIB) -lreadline; \
 	else \
 		echo myprog is up to date ; \
 	fi

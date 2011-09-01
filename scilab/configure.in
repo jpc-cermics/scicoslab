@@ -346,7 +346,6 @@ AC_F77_LIBRARY_LDFLAGS
 # this is added for the cross-compilation 
 FLIBS_SH="${FLIBS}"
 
-
 dnl echo CC=$CC
 dnl echo F77=$F77
 dnl echo CPP=$CPP
@@ -1351,9 +1350,10 @@ if test "$with_gtk" = yes; then
   # try to use readline with the gtk version 
   ac_save_LIBS="$LIBS"
   LIBS="$TERMCAPLIB  $LIBS"
-  AC_CHECK_LIB(readline, rl_callback_read_char,[READLINE=-lreadline])
+#  AC_CHECK_LIB(readline, rl_callback_read_char,[READLINE=-lreadline])
   LIBS=$ac_save_LIBS
   TERMCAPLIB="$READLINE $TERMCAPLIB"
+  READLINE=yes
   if test "no$READLINE" != no; then
      ZZLEDT="zzledt-rl.o"
      AC_DEFINE(WITH_READLINE,[], [with readline])
@@ -1452,9 +1452,10 @@ if test "$with_gtk2" = yes; then
   # try to use readline with the gtk version 
   ac_save_LIBS="$LIBS"
   LIBS="$TERMCAPLIB  $LIBS"
-  AC_CHECK_LIB(readline, rl_callback_read_char,[READLINE=-lreadline])
+#  AC_CHECK_LIB(readline, rl_callback_read_char,[READLINE=-lreadline])
   LIBS=$ac_save_LIBS
   TERMCAPLIB="$READLINE $TERMCAPLIB"
+  READLINE="yes"
   if test "no$READLINE" != no; then
      ZZLEDT="zzledt-rl.o"
      AC_DEFINE(WITH_READLINE,[], [with readline]) 
@@ -1700,7 +1701,6 @@ SCICOS=scicos-v
 
 AC_CHECK_FILE(routines/scicos/scicos.c,[SCICOS=scicos],[SCICOS=scicos-v])
 
-
 #########################
 ## substituting variables
 #########################
@@ -1857,7 +1857,6 @@ AC_SUBST(DATE)
 AC_SUBST(HELP_OBJS)
 AC_SUBST(SCICOS)
 
-
 AC_OUTPUT(Makefile
           Makemex
           Makefile.OBJ
@@ -1924,5 +1923,3 @@ echo "C options..............:" $CC_OPTIONS
 echo "Fortran compiler.......:" $FC
 echo "Fortran options........:" $FC_OPTIONS 
 echo
-
-
