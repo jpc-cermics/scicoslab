@@ -713,6 +713,8 @@ case "$host" in
     if test X"$CC" = Xcc; then
         CC_OPTIONS="${CC_OPTIONS}  -Dnetbsd"
 	CC_LDFLAGS="${CC_LDFLAGS} -Wl,-R${X11BASE}/lib"
+    else 
+        CC_OPTIONS="${CC_OPTIONS}  -Dnetbsd"
     fi
     CC_PICFLAGS='-fPIC'
     FC_LDFLAGS="${FC_LDFLAGS}  -Wl,-R${X11BASE}/lib"
