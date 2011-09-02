@@ -439,6 +439,7 @@ fi
 #echo QQQQQQQQQQ $lt_lt_prog_compiler_pic_F77 $lt_prog_compiler_pic_F77_works
 #echo QQQQQQQQQQ $lt_lt_prog_compiler_pic_CXX $lt_prog_compiler_pic_CXX_works
 
+
 case "$host" in
   # Linux ELF: all standard distributions
   i*86-*-linux-gnu | i*86-*-linux |  i*-pc-linux-gnu )
@@ -724,7 +725,12 @@ case "$host" in
     #
     # malloc.o should be used on netbsd 64bits only
     #
-    MALLOC=malloc.o
+    case "$host" in
+     x86_64-*-netbsd*)
+       MALLOC=malloc.o
+       AC_DEFINE(WITH_MALLOC_REP,[], [use malloc replacement function for stack allocation ])
+       ;;
+    esac
     MAKEFILE_TARGET=Makefile.netbsd
    ;;
 # Darwin/MacOSX 
