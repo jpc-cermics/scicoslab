@@ -684,6 +684,7 @@ case "$host" in
      CC_OPTIONS="${CC_OPTIONS} -Dfreebsd"
      CC_LDFLAGS="${CC_LDFLAGS} -lm"
      CC_PICFLAGS='-fPIC'
+     #     LIBS="$LIBS -L/usr/pkg/lib"
      # script shell f77 have bugs, get ours
      FC_OPTIONS="${FC_OPTIONS} -Dfreebsd"	
      FC_LDFLAGS="${FC_LDFLAGS} -lm -Wl,--export-dynamic"
@@ -707,6 +708,7 @@ case "$host" in
     LDFLAGS="$ac_save_LDFLAGS" 
     CC_LDFLAGS="${LDFLAGS} ${LIEEELIB}"
     FC_LDFLAGS="${LDFLAGS} ${LIEEELIB}"
+    #    LIBS="$LIBS -L/usr/pkg/lib"	
     # C compiler 
     if test X"$CC" = Xcc; then
         CC_OPTIONS="${CC_OPTIONS}  -Dnetbsd"
@@ -1351,13 +1353,28 @@ if test "$with_gtk" = yes; then
   # try to use readline with the gtk version 
   ac_save_LIBS="$LIBS"
   LIBS="$TERMCAPLIB  $LIBS"
-  AC_CHECK_LIB(readline, rl_callback_read_char,[READLINE=-lreadline])
-  LIBS=$ac_save_LIBS
-  TERMCAPLIB="$READLINE $TERMCAPLIB"
-  if test "no$READLINE" != no; then
+  case "$host" in
+   *-*-freebsd* | *-*-netbsd*)
+    ac_save_LDFLAGS="$LDFLAGS"
+    LDFLAGS='-L/usr/pkg/lib' 
+    AC_CHECK_LIB(readline, rl_callback_read_char,[READLINE=-L/usr/pkg/lib -lreadline])
+    LDFLAGS="$ac_save_LDFLAGS" 
+    LIBS=$ac_save_LIBS
+    TERMCAPLIB="$READLINE $TERMCAPLIB"
+    if test "no$READLINE" != no; then
      ZZLEDT="zzledt-rl.o"
      AC_DEFINE(WITH_READLINE,[], [with readline])
-  fi
+    fi
+    ;;
+   *) 
+   AC_CHECK_LIB(readline, rl_callback_read_char,[READLINE=-lreadline])
+   LIBS=$ac_save_LIBS
+   TERMCAPLIB="$READLINE $TERMCAPLIB"
+   if test "no$READLINE" != no; then
+     ZZLEDT="zzledt-rl.o"
+     AC_DEFINE(WITH_READLINE,[], [with readline])
+   fi
+  esac
   # we remove the X libs they were just used above during tcl/tk check 
   if test "$with_gtk" = yes; then
     XAWLIB=
@@ -1449,18 +1466,36 @@ if test "$with_gtk2" = yes; then
     fi
     LIBS=$ac_save_LIBS
   fi
-  # try to use readline with the gtk version 
+  # try to use readline with the gtk2 version 
   ac_save_LIBS="$LIBS"
-  LIBS="$TERMCAPLIB  $LIBS"
-  AC_CHECK_LIB(readline, rl_callback_read_char,[READLINE=-lreadline])
-  LIBS=$ac_save_LIBS
-  TERMCAPLIB="$READLINE $TERMCAPLIB"
-  if test "no$READLINE" != no; then
+  case "$host" in
+   *-*-freebsd* | *-*-netbsd*)
+    ac_save_LDFLAGS="$LDFLAGS"
+    LIBS="$TERMCAPLIB  $LIBS"
+    LDFLAGS='-L/usr/pkg/lib' 
+    AC_CHECK_LIB(readline, rl_callback_read_char,[READLINE="-L/usr/pkg/lib -lreadline"])
+    LDFLAGS="$ac_save_LDFLAGS" 
+    LIBS=$ac_save_LIBS
+    TERMCAPLIB="$READLINE $TERMCAPLIB"
+    if test "no$READLINE" != no; then
      ZZLEDT="zzledt-rl.o"
-     AC_DEFINE(WITH_READLINE,[], [with readline]) 
-  else 
+     AC_DEFINE(WITH_READLINE,[], [with readline])
+    else 
      AC_MSG_ERROR([Could not find readline library.],)
-  fi
+    fi
+    ;;
+   *) 
+   LIBS="$TERMCAPLIB  $LIBS"
+   AC_CHECK_LIB(readline, rl_callback_read_char,[READLINE=-lreadline])
+   LIBS=$ac_save_LIBS
+   TERMCAPLIB="$READLINE $TERMCAPLIB"
+   if test "no$READLINE" != no; then
+     ZZLEDT="zzledt-rl.o"
+     AC_DEFINE(WITH_READLINE,[], [with readline])
+   else 
+     AC_MSG_ERROR([Could not find readline library.],)
+   fi
+  esac
   # we remove the X libs they were just used above during tcl/tk check 
   if test "$with_gtk2" = yes; then
     XAWLIB=
