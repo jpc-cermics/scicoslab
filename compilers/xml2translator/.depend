@@ -1,20 +1,18 @@
-xMLTree.cmo: xMLTree.cmi
-xMLTree.cmx: xMLTree.cmi
-linenum.cmo:
-linenum.cmx:
-stringParser.cmo: stringParser.cmi
-stringParser.cmx: stringParser.cmi
-stringLexer.cmo: stringParser.cmi
-stringLexer.cmx: stringParser.cmx
-xMLParser.cmo: xMLTree.cmi xMLParser.cmi
-xMLParser.cmx: xMLTree.cmx xMLParser.cmi
-xMLLexer.cmo: xMLParser.cmi
-xMLLexer.cmx: xMLParser.cmx
+xMLTree.cmo: xMLTree.cmi 
+xMLTree.cmx: xMLTree.cmi 
+stringParser.cmo: stringParser.cmi 
+stringParser.cmx: stringParser.cmi 
+stringLexer.cmo: stringParser.cmi 
+stringLexer.cmx: stringParser.cmx 
+xMLParser.cmo: xMLTree.cmi xMLParser.cmi 
+xMLParser.cmx: xMLTree.cmx xMLParser.cmi 
+xMLLexer.cmo: xMLParser.cmi 
+xMLLexer.cmx: xMLParser.cmx 
 modelicaCodeGenerator.cmo: xMLTree.cmi stringParser.cmi stringLexer.cmo \
-    modelicaCodeGenerator.cmi
+    modelicaCodeGenerator.cmi 
 modelicaCodeGenerator.cmx: xMLTree.cmx stringParser.cmx stringLexer.cmx \
-    modelicaCodeGenerator.cmi
+    modelicaCodeGenerator.cmi 
 xML2Modelica.cmo: xMLParser.cmi xMLLexer.cmo modelicaCodeGenerator.cmi \
-    linenum.cmo
+    linenum.cmo 
 xML2Modelica.cmx: xMLParser.cmx xMLLexer.cmx modelicaCodeGenerator.cmx \
-    linenum.cmx
+    linenum.cmx 

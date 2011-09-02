@@ -22,12 +22,12 @@ include $(ROOT_DIR)/config/Commands.mk
 
 INSTALL_DIR=$(ROOT_DIR)/../bin
 
-SUB_DIRS=xml2translator translator/modelica c_pass2 modelicac
+SUB_DIRS=xml2translator translator/modelica scicosc modelicac
 
 EXECUTABLES=\
  xml2translator/XML2Modelica\
  translator/modelica/translation/translator\
- c_pass2/paksazi\
+ scicosc/paksazi\
  modelicac/modelicac
 
 .PHONY: all byt bin copy clean distclean
