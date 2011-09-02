@@ -71,7 +71,11 @@ int getfreememory()
 
 #ifndef  MEMOK
   /* Linux ,Solaris and others assumed*/
+#if  defined(netbsd) || defined(freebsd)
+  return (sysconf(_SC_MAPPED_FILES)*sysconf(_SC_PAGESIZE))/kooctet;
+#else
   return (sysconf(_SC_AVPHYS_PAGES)*sysconf(_SC_PAGESIZE))/kooctet;
+#endif
 #endif
 }
 
@@ -134,8 +138,11 @@ int getmemorysize()
 #endif
 
 #ifndef  MEMOK
-  /* Linux ,Solaris and others */
+#if  defined(netbsd) || defined(freebsd)
+  return (sysconf(_SC_MAPPED_FILES)*sysconf(_SC_PAGESIZE))/kooctet;
+#else
   return (sysconf(_SC_PHYS_PAGES)*sysconf(_SC_PAGESIZE))/kooctet;
+#endif
 #endif
 }
 
