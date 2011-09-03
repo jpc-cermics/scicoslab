@@ -1,3 +1,20 @@
+(**********************************************************************)
+(*                                                                    *)
+(*                           ScicosLab                                *)
+(*                                                                    *)
+(*          Ramine Nikoukhah, INRIA Rocquencourt                      *)
+(*          Pierre Weis, INRIA Rocquencourt                           *)
+(*                                                                    *)
+(*  Copyright 2008-2011,                                              *)
+(*  Institut National de Recherche en Informatique et en Automatique. *)
+(*  All rights reserved.                                              *)
+(*                                                                    *)
+(*  This file is distributed under the terms of the ???????? License. *)
+(*                                                                    *)
+(**********************************************************************)
+
+(* $Id: paksazi.ml,v 1.23 2011-02-21 19:14:35 weis Exp $ *)
+
 open Scanf;;
 open Printf;;
 
@@ -1017,7 +1034,7 @@ let get_critev blklst ordclk =
        then Hashtbl.add critev porti true
        else Hashtbl.add critev porti false)
     ordclk;
-  (* printf "\n Criticial events are: ";Hashtbl.iter (fun p c ->
+  (* printf "\n Criticial events are: "; Hashtbl.iter (fun p c ->
        if c then (printf "(%d,%d) " p.blk p.prt)) critev; *)
   critev
 ;;
