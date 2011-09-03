@@ -12,8 +12,8 @@
 #                                                                    #
 ######################################################################
 
-# $Id: Prams.mk,v 1.29 2011-06-21 15:45:36 weis Exp $
+# $Id: Params.mk,v 1.29 2011-06-21 15:45:36 weis Exp $
 
-INSTALL_DIR=$(ROOT_DIR)/scicos/bin
+INSTALL_DIR=$(ROOT_DIR)/scilab/bin
 EXE_EXT=.exe
 COMPILE=bin
