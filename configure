@@ -14,5 +14,8 @@
 
 # $Id: configure Exp $
 
-(cd scilab; ./autogen.sh "$@")
-(cd compilers; ./configure "$@")
+SUB_DIRS=scilab compilers
+
+for d in ${SUB_DIRS}; do
+ (cd $$i && ./configure "$@")
+done
