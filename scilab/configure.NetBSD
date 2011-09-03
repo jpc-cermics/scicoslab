@@ -1,10 +1,4 @@
-cp -p configure.in.orig configure.in
-cp -p routines/conf.h.in.orig routines/conf.h.in
-cp -p routines/os_specific/getmemory.c.orig routines/os_specific/getmemory.c
-
 export PKG_CONFIG_PATH=/usr/pkg/lib/pkgconfig:/usr/X11R7/lib/pkgconfig
+./autogen.sh 
 
-export LD_LIBRARY_PATH=/lib:/usr/lib:/usr/pkg/lib:/usr/X11R7/lib:/usr/local/lib
-
-./autogen.sh --with-tcl=/usr/pkg/lib --with-tk=/usr/pkg/lib
 
