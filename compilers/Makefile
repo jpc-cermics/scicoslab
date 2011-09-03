@@ -20,7 +20,7 @@ ROOT_DIR=.
 include $(ROOT_DIR)/config/Params.mk
 include $(ROOT_DIR)/config/Commands.mk
 
-INSTALL_DIR=$(ROOT_DIR)/../bin
+INSTALL_DIR=$(ROOT_DIR)/../scilab/bin
 
 SUB_DIRS=xml2translator translator/modelica scicosc modelicac
 
