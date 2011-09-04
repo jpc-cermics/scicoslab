@@ -1,3 +1,5 @@
+#!/bin/sh
+
 ######################################################################
 #                                                                    #
 #                           ScicosLab                                #
@@ -14,8 +16,9 @@
 
 # $Id: configure Exp $
 
-SUB_DIRS=scilab compilers
+SUB_DIRS="scilab compilers"
 
 for d in ${SUB_DIRS}; do
- (cd $$i && ./configure "$@")
+ echo $d;
+ (cd $d && ./configure "$@")
 done
