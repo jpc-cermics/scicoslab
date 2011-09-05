@@ -23,7 +23,7 @@ INSTALL_DIR=$(ROOT_DIR)/scilab/bin
 
 SUB_DIRS=scilab compilers
 
-.PHONY: all byt bin install clean distclean
+.PHONY: default all byt bin install clean distclean
 
 default: all
 
