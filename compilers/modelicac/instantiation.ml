@@ -1325,16 +1325,44 @@ and instantiate_expression ctx = function
 
 and check_function_type ctx lccl _iexprs =
   let extract_type = function
-    | Compilation.IntegerVariable { Compilation.vat_dimensions = cdims; _ } ->
+    | Compilation.IntegerVariable {
+        Compilation.vat_dimensions = cdims;
+        vat_nature = _;
+        vat_inout = _;
+        vat_comment = _;
+        vat_modifications = _;
+        vat_infos= variable_infos = _;
+      } ->
         let dims = Array.map (compute_subscript ctx) cdims in
         IntegerType dims
-    | Compilation.StringVariable { Compilation.vat_dimensions = cdims; _ } ->
+    | Compilation.StringVariable {
+        Compilation.vat_dimensions = cdims;
+        vat_nature = _;
+        vat_inout = _;
+        vat_comment = _;
+        vat_modifications = _;
+        vat_infos= variable_infos = _;
+      } ->
         let dims = Array.map (compute_subscript ctx) cdims in
         StringType dims
-    | Compilation.DiscreteVariable { Compilation.vat_dimensions = cdims; _ } ->
+    | Compilation.DiscreteVariable {
+        Compilation.vat_dimensions = cdims;
+        vat_nature = _;
+        vat_inout = _;
+        vat_comment = _;
+        vat_modifications = _;
+        vat_infos= variable_infos = _;
+      } ->
         let dims = Array.map (compute_subscript ctx) cdims in
         RealType dims
-    | Compilation.RealVariable { Compilation.vat_dimensions = cdims; _ } ->
+    | Compilation.RealVariable {
+        Compilation.vat_dimensions = cdims;
+        vat_nature = _;
+        vat_inout = _;
+        vat_comment = _;
+        vat_modifications = _;
+        vat_infos= variable_infos = _;
+      } -> Compilation.vat_dimensions = cdims; _ } ->
         let dims = Array.map (compute_subscript ctx) cdims in
         RealType dims
     | _ -> assert false
