@@ -25,9 +25,9 @@ SUB_DIRS=scilab compilers
 
 .PHONY: all byt bin install clean distclean
 
-all: $(COMPILE) install
+default: all
 
-byt bin install clean:
+all byt bin install clean:
 	for i in $(SUB_DIRS); do\
 	  (cd $$i && $(MAKE) $@);\
 	done
