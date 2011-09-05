@@ -1331,7 +1331,7 @@ and check_function_type ctx lccl _iexprs =
         vat_inout = _;
         vat_comment = _;
         vat_modifications = _;
-        vat_infos= variable_infos = _;
+        vat_infos = _;
       } ->
         let dims = Array.map (compute_subscript ctx) cdims in
         IntegerType dims
@@ -1341,7 +1341,7 @@ and check_function_type ctx lccl _iexprs =
         vat_inout = _;
         vat_comment = _;
         vat_modifications = _;
-        vat_infos= variable_infos = _;
+        vat_infos = _;
       } ->
         let dims = Array.map (compute_subscript ctx) cdims in
         StringType dims
@@ -1351,7 +1351,7 @@ and check_function_type ctx lccl _iexprs =
         vat_inout = _;
         vat_comment = _;
         vat_modifications = _;
-        vat_infos= variable_infos = _;
+        vat_infos = _;
       } ->
         let dims = Array.map (compute_subscript ctx) cdims in
         RealType dims
@@ -1361,8 +1361,8 @@ and check_function_type ctx lccl _iexprs =
         vat_inout = _;
         vat_comment = _;
         vat_modifications = _;
-        vat_infos= variable_infos = _;
-      } -> Compilation.vat_dimensions = cdims; _ } ->
+        vat_infos = _;
+      } ->
         let dims = Array.map (compute_subscript ctx) cdims in
         RealType dims
     | _ -> assert false
