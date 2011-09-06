@@ -342,7 +342,3 @@ int LOGGER_log( char *format, ...)
   if (output) FREE(output);
   return 0;
 }
-
-
-
-

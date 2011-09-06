@@ -1,4 +1,4 @@
-/*-----------------------------------------------------------------------------------*/
+ /*-----------------------------------------------------------------------------------*/
 /* INRIA 2005 */
 /* Allan CORNET */
 /*-----------------------------------------------------------------------------------*/
@@ -33,19 +33,19 @@ int TerminateScilab(char *ScilabQuit);
 /* returns TRUE if it is OK else FALSE */
 /* ScilabQuit path & filename of scilab.quit : Default --> NULL */
 
-int SendScilabJob(char *job); 
+int SendScilabJob(char *job);
 /* Send a job to scilab */
 /* returns error code operation */
 
 int SendScilabJobs(char **jobs,int numberjobs);
 /**
-Send jobs to scilab 
+Send jobs to scilab
 returns last error code operation 0 : OK
 Example :
-	jobs[0] : a = 1;
-	jobs[1] : b = 3;
-	jobs[2] : c = a + b;
-	SendScilabJobs(jobs,3);
+        jobs[0] : a = 1;
+        jobs[1] : b = 3;
+        jobs[2] : c = a + b;
+        SendScilabJobs(jobs,3);
 **/
 
 int GetLastJob(char *JOB,int nbcharsJOB);
@@ -57,11 +57,11 @@ jobs[1] : b = V_NOT_EXIST;
 jobs[2] : c = a + b;
 if (SendScilabJobs(jobs,3))
 {
-	char lastjob[4096]; // bsiz in scilab 
-	if (GetLastJob(lastjob,4096))
-	{
-		printf("%s\n",lastjob);
-	}
+        char lastjob[4096]; // bsiz in scilab
+        if (GetLastJob(lastjob,4096))
+        {
+        printf("%s\n",lastjob);
+        }
 }
 **/
 
