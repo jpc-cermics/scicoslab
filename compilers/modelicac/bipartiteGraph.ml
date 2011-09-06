@@ -91,10 +91,28 @@ let ford_and_fulkerson (Bipartite (left_nodes, right_nodes)) =
             node.mark <- Mark x; add_left_nodes (node :: marked_left_nodes) xs
         | _ :: xs -> add_left_nodes marked_left_nodes xs
     and update_edges_from node = match node with
-        | { mark = Source; _ } -> node.solved <- true
-        | { mark = Mark (Edge (node', node'', flow)); _ } when node == node' ->
+        | {
+            index = _;
+            side = _;
+            solved = _;
+            mark = Source;
+            edges = _;
+          } -> node.solved <- true
+        | {
+            index = _;
+            side = _;
+            solved = _;
+            mark = Mark (Edge (node', node'', flow));
+            edges = _;
+          } when node == node' ->
             flow := Empty; update_edges_from node''
-        | { mark = Mark (Edge (node', node'', flow)); _ } when node == node'' ->
+        | {
+            index = _;
+            side = _;
+            solved = _;
+            mark = Mark (Edge (node', node'', flow));
+            edges = _;
+          } when node == node'' ->
             flow := Full; update_edges_from node'
         | _ -> assert false in
     let erase_marks () =
