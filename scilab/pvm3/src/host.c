@@ -1002,10 +1002,13 @@ iflist(alp, np)
 		perror("ioctl");
 		goto bail;
 	}
-
 	for (cp = sif.ifc_ifcu.ifcu_buf;
-			cp - sif.ifc_ifcu.ifcu_buf < sif.ifc_len;
-			cp += sizeof(*reqp) - sizeof(struct sockaddr) + SIZ(reqp->ifr_addr))
+#if  defined(IMA_NETBSD) /* NETBSD on deby */
+	     cp - ((char *) sif.ifc_ifcu.ifcu_buf) < sif.ifc_len;
+#else 
+	     cp - sif.ifc_ifcu.ifcu_buf < sif.ifc_len;
+#endif 
+	     cp += sizeof(*reqp) - sizeof(struct sockaddr) + SIZ(reqp->ifr_addr))
 	{
 		reqp = (struct ifreq*)cp;
 		if (reqp->ifr_addr.sa_family != AF_INET)
