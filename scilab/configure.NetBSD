@@ -1,4 +1,7 @@
+#!/bin/sh
+
+# A configure script for NetBSD
+
 export PKG_CONFIG_PATH=/usr/pkg/lib/pkgconfig:/usr/X11R7/lib/pkgconfig
-./autogen.sh 
-
-
+export LD_LIBRARY_PATH=/lib:/usr/lib:/usr/pkg/lib:/usr/X11R7/lib:/usr/local/lib
+./autogen.sh
