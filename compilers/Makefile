@@ -29,7 +29,7 @@ EXECUTABLES=\
 
 .PHONY: all byt bin install clean distclean
 
-all: $(COMPILE) install
+all: $(COMPILE)
 
 byt bin:
 	for i in $(SUB_DIRS); do\
