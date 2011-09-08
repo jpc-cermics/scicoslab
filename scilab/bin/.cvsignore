@@ -29,7 +29,6 @@ f2c.exe
 intersci.exe
 intersci-n.exe
 lpr.exe
-modelicac.exe
 tcl84.dll
 LibScilab.exp
 LibScilab.dll
@@ -81,7 +80,6 @@ arpacklcc.lib
 Atlaslcc.lib
 lapacklcc.lib
 libf2clcc.lib
-modelicac
 Slpr
 Blatexpr
 Slatexpr2
@@ -96,3 +94,12 @@ scilex
 Slatexpr
 Blatexpr2
 Blatexprs
+XML2Modelica.exe
+XML2Modelica
+modelicac
+modelicac.exe
+paksazi.exe
+paksazi
+translator.exe
+translator
+
