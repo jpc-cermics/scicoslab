@@ -1,0 +1,17 @@
+# This file is not executable ``ON PURPOSE''.
+
+# It should be sourced via the `.' shell build-in as follows:
+# $ . ./configure.OpenBSD
+
+# If this file were executable the bindings it defines could only be valid for
+# the duration of the of this very script execution, which is far from enough!
+
+# This script defines the global environement variable necessary to run
+# the script autogen.sh for an OpenBSd box.
+
+PATH=/usr/local/bin:$PATH
+
+export AUTOCONF_VERSION=2.62
+export AUTOMAKE_VERSION=1.9
+
+./autogen.sh > log 2>&1
