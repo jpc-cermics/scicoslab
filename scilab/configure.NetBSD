@@ -1,7 +1,18 @@
-#!/bin/sh
+# This file is not executable ``ON PURPOSE''.
 
-# A configure script for NetBSD
+# It should be sourced via the `.' shell build-in as follows:
+# $ . ./configure.NetBSD
+
+# If this file were executable the bindings it defines could only be valid for
+# the duration of the of this very script execution, which is far from enough!
+
+# This script defines the global environement variable necessary to run
+# the script autogen.sh for a NetBSD box.
+
+PATH=/usr/pkg/bin:/usr/local/bin:$PATH
 
 export PKG_CONFIG_PATH=/usr/pkg/lib/pkgconfig:/usr/X11R7/lib/pkgconfig
+
 export LD_LIBRARY_PATH=/lib:/usr/lib:/usr/pkg/lib:/usr/X11R7/lib:/usr/local/lib
+
 ./autogen.sh
