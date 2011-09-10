@@ -16,9 +16,17 @@
 
 # $Id: configure Exp $
 
+ROOT_DIR=$(pwd)
+
 SUB_DIRS="scilab compilers"
 
 for d in ${SUB_DIRS}; do
- echo $d;
- (cd $d && ./configure "$@")
+ echo "--> Configuring in directory $d" &&
+ (cd $d && $ROOT_DIR/$d/configure "$@");
+ ERR=$? &&
+  case $ERR in
+   0) echo "<-- Directory $d configured";;
+   *) echo "Cannot configure sub directory $d";
+      exit $ERR;;
+  esac
 done
