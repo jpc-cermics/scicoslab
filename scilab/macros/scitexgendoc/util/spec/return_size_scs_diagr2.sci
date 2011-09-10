@@ -10,13 +10,8 @@ function txt=return_size_scs_diagr2(name,flag)
    for i=1:size(tt,1)
      if flag=='html' then
        if strindex(tt(i),'size_scs_diagr_html')<>[] then
-         ierror=execstr(tt(i),'errcatch')
-         if ierror<>0 then
-           printf("Format error in SPECIALDESC\n");
-           break
-         else
-           txt=size_scs_diagr_html
-         end
+         i_equ=strindex(tt(i),'=')
+         txt='height='+part(tt(i),i_equ(1)+1:length(tt(i)))
        end
      elseif flag=='guide' then
        if strindex(tt(i),'size_scs_diagr_guide')<>[] then

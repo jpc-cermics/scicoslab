@@ -141,10 +141,10 @@ function generate_html_file(lisf,%gd)
          end
 
          //Rename bibliography title
-         if %gd.lang(i)<>'eng' then
-            html_txt=change_biblio_line('./'+name(j)+'/'+name(j)+'.htm',i,%gd);
-            if html_txt<>[] then mputl(html_txt,'./'+name(j)+'/'+name(j)+'.htm'); end;
-         end
+         //if %gd.lang(i)<>'eng' then
+         html_txt=change_biblio_line('./'+name(j)+'/'+name(j)+'.htm',i,%gd);
+         if html_txt<>[] then mputl(html_txt,'./'+name(j)+'/'+name(j)+'.htm'); end;
+         //end
 
          //Parse html file to change directory and names of images
          if %gd.mpath.html_img<>'' then
@@ -155,6 +155,10 @@ function generate_html_file(lisf,%gd)
          //Report previous gif files if any
          if fileinfo('./'+name(j)+'_gui.gif')<>[] then
            [ret,stat]=unix_g(%gd.cmd.cp+'./'+name(j)+'*_gui.gif ./'+name(j));
+         end
+
+         if fileinfo('./'+name(j)+'.gif')<>[] then
+           [ret,stat]=unix_g(%gd.cmd.cp+'./'+name(j)+'*.gif ./'+name(j));
          end
 
          //Analyze created files

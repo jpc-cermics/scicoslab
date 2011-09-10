@@ -20,11 +20,18 @@ function txt=change_img_path(name,lind,%gd)
            cur_img=stripblanks(strsubst(cur_img,"""",""));
            tt(i)=strsubst(tt(i),cur_img,bsname+'_blk.gif');
            unix_g(%gd.cmd.mv+'./'+bsname+'/'+cur_img+' ./'+bsname+'/'+bsname+'_blk.gif');
-         elseif strindex(tt(i+2),bsname+'_gui.eps')<>[] then
+         elseif strindex(tt(i+2),'_gui.eps')<>[] then
+           filen=part(tt(i+2),strindex(tt(i+2),'file=')+5:strindex(tt(i+2),'.eps')-1)
            cur_img=strsubst(tt(i),"SRC=","");
            cur_img=stripblanks(strsubst(cur_img,"""",""));
-           tt(i)=strsubst(tt(i),cur_img,bsname+'_gui.gif');
-           unix_g(%gd.cmd.mv+'./'+bsname+'/'+cur_img+' ./'+bsname+'/'+bsname+'_gui.gif');
+           //tt(i)=strsubst(tt(i),cur_img,bsname+'_gui.gif');
+           tt(i)=strsubst(tt(i),cur_img,filen+'.gif');
+           unix_g(%gd.cmd.mv+'./'+bsname+'/'+cur_img+' ./'+bsname+'/'+filen+'.gif');
+         elseif strindex(tt(i+2),'_pal.eps')<>[] then
+           filen=part(tt(i+2),strindex(tt(i+2),'file=')+5:strindex(tt(i+2),'.eps')-1)
+           cur_img=strsubst(tt(i),"SRC=","");
+           cur_img=stripblanks(strsubst(cur_img,"""",""));
+           tt(i)=strsubst(tt(i),cur_img,filen+'.gif');
          else
            cur_img=strsubst(tt(i),"SRC=","");
            cur_img=stripblanks(strsubst(cur_img,"""",""));

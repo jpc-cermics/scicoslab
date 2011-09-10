@@ -1,15 +1,15 @@
 //Fonction qui retourne la taille d'un diagramme
-//scicos spéciée dans un fichier SPECIALDESC
-//Entrée name : nom du fichier (ex :'CONVOLGEN_f')
+//scicos spÃ©ciÃ©e dans un fichier SPECIALDESC
+//EntrÃ©e name : nom du fichier (ex :'CONVOLGEN_f')
 //       flag : html ou guide
-//       flag2 : 'sbeq' pour un super bloc équivalent
+//       flag2 : 'sbeq' pour un super bloc Ã©quivalent
 //               'lr_margin' pour des marges horizontales
 //               'ud_margin' pour des marges verticales
 //Sortie txt : nouvelle taille de la figure
 function txt=return_size_scs_diagr(name,flag,flag2)
 
 if fileinfo(name+'/SPECIALDESC')<>[] then
- //verifie la présence du paramètre flag2
+ //verifie la prÃ©sence du paramÃ¨tre flag2
  [lsh,rsh]=argn(0)
  if rsh<3 then
    flag2=[];
@@ -20,7 +20,7 @@ if fileinfo(name+'/SPECIALDESC')<>[] then
    tt_to_search=tt_to_search+'_sbeq';
  elseif flag2=='pal' then
    tt_to_search=tt_to_search+'_pal';
- else
+ elseif ~isempty(flag2) then
    tt_to_search='scs_diagr_'+flag2;
  end
 

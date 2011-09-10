@@ -171,7 +171,8 @@ function []=gen_aux_diagr(lisf,typdoc,lind,%gd)
                            '_scope_'+string(k)+'.eps,width=330.00pt}'
              '  \end{center}'
              '  \caption{'+capt(k)+'}'
-             '\end{figure}'];
+             '\end{figure}'
+             ''];
       else
         capt(k)=strsubst(capt(k),'\\',' ');
         if sub_index==0&k==1 then

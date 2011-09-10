@@ -40,9 +40,20 @@ function i=scop_results(scs_m)
      if (win_n(ii))<>0 then
        win_id = win_n(ii);
        i=i+1;
-       gh.figure_size(2)=gh.figure_size(2)*size(gh.children,1)
+       nbaxe=0
+       for ijkl=1:size(gh.children,1)
+         if ~isempty(gh.children(ijkl).children) then
+           nbaxe=nbaxe+1
+         end
+       end
+       if nbaxe<>0 & nbaxe<>1 then
+         gh.figure_size=[600 400]
+         gh.figure_size(2)=gh.figure_size(2)*nbaxe*75/100
+       end
+       //gh.figure_size=[600 400]
 
        set_posfig_dim(gh.figure_size(1),gh.figure_size(2))
+       drawlater();
        for jj=1:size(gh.children,1)
          if gh.children(jj).children <> [] then
            for kk=1:size(gh.children(jj).children,1)
@@ -59,8 +70,31 @@ function i=scop_results(scs_m)
                end
              end
            end
+           gh.children(jj).font_style=2
+           if strindex(gh.children(jj).title.text,'Graphic')<>[] then
+             gh.children(jj).title.text=""
+             gh.children(jj).title.visible="off"
+             //gh.children(jj).title.foreground=-2
+             for iii=1:size(gh.children(jj).x_ticks.labels,'*')
+               for kkk=1:8
+                 gh.children(jj).x_ticks.labels(iii)=strsubst(gh.children(jj).x_ticks.labels(iii),...
+                        'e+0'+string(kkk),'e+'+string(kkk));
+                 gh.children(jj).x_ticks.labels(iii)=strsubst(gh.children(jj).x_ticks.labels(iii),...
+                        'e-0'+string(kkk),'e-'+string(kkk));
+               end
+             end
+             for iii=1:size(gh.children(jj).y_ticks.labels,'*')
+               for kkk=1:8
+                 gh.children(jj).y_ticks.labels(iii)=strsubst(gh.children(jj).y_ticks.labels(iii),...
+                        'e+0'+string(kkk),'e+'+string(kkk));
+                 gh.children(jj).y_ticks.labels(iii)=strsubst(gh.children(jj).y_ticks.labels(iii),...
+                        'e-0'+string(kkk),'e-'+string(kkk));
+               end
+             end
+           end
          end
        end
+       drawnow();
        xbasimp(win_id,titlef+'_scope_'+string(i))
        unix_g(SCI+'/bin/BEpsf '+titlef+'_scope_'+string(i)+'.'+string(win_id))
        delete(gh);

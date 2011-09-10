@@ -249,7 +249,7 @@ function []=gen_aux_block(lisf,typdoc,lind,%gd)
     /////////////////////////////
     // a - create _gui.eps files
     /////////////////////////////
-    gendoc_printf(%gd,"\tCapture gui(s) of block... ")
+    gendoc_printf(%gd,"\tCapture gui(s) of block...\n")
     for j=1:nb_new_dial
       //do a capture of gui of block
       load SCI/macros/scicos/lib
@@ -294,10 +294,10 @@ function []=gen_aux_block(lisf,typdoc,lind,%gd)
       //récupère titre de la fenêtre
       ttitle=TCL_GetVar('title');
       if ttitle<>"" then
-         name_fic_dial=bsnam+'_'+...
-                       string(txt_spec_param(j)(1))+...
-                       '_'+string(j);
-         titi=unix_g(%gd.cmd.xwd+'./'+bsrep+'/'+...
+        name_fic_dial=bsnam+'_'+...
+                      string(txt_spec_param(j)(1))+...
+                      '_'+string(j);
+        titi=unix_g(%gd.cmd.xwd+'./'+bsrep+'/'+...
                       name_fic_dial+'_gui.eps');
 //            if titi==[] then
 //            else
@@ -312,9 +312,43 @@ function []=gen_aux_block(lisf,typdoc,lind,%gd)
         else
           TCL_EvalStr('catch {destroy $w}')
         end
+
+        if fileinfo(bsrep+...
+                    '/'+name_fic_dial+'_gui.eps')<>[] then //dialog box
+          //@@
+          gendoc_printf(%gd,"\tExport gui eps file in gif file... ");
+          cfil=bsrep+'/'+name_fic_dial+'_gui.eps';
+          unix_g(%gendoc.cmd.convert+cfil+' '+strsubst(cfil,'.eps','.gif'));
+          gendoc_printf(%gd,"Done\n");
+          //@@
+          gendoc_printf(%gd,"\tWrite a _dial_box.tex file... ");
+          //@@
+          tt=unix_g(%gd.cmd.identify+'./'+bsrep+'/'+name_fic_dial+'_gui.eps');
+          ind=strindex(tt,'PS');siz='';
+          for i=(ind($)+3):length(tt)
+            if part(tt,i)==' ' then break, end
+            siz=siz+part(tt,i)
+          end
+          ind=strindex(siz,'x');
+          width=part(siz,1:ind-1);
+          height=part(siz,ind+1:length(siz));
+          //@@
+          txt=['\begin{figure}'
+               '  \htmlimage{width='+width+',height='+height+'}'
+               '  \begin{center}'
+               '    \epsfig{file='+name_fic_dial+'_gui.eps,width=300pt}'
+               '  \end{center}'
+               '\end{figure}']
+          if typdoc=='guide' then
+            txt(1)=['\begin{figure}[!h]']
+          end
+          mputl(txt,'./'+bsrep+'/'+name_fic_dial+'_dial_box.tex')
+          gendoc_printf(%gd,"Done\n")
+        end
+
       end
     end
-    gendoc_printf(%gd,"Done\n")
+    gendoc_printf(%gd,"\tDone\n")
 
     /////////////////////////////
     // b - create _param.tex file

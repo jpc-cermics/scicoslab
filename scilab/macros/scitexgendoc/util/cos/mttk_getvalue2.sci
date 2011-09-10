@@ -76,7 +76,6 @@ function [%ok,%1,%2,%3,%4,%5,...
 // x_mdialog, x_dialog
 
 [%lhs,%rhs]=argn(0)
-
 %nn=prod(size(%labels))
 if %lhs<>%nn+2&%lhs<>%nn+1 then error(41),end
 if size(%typ)<>2*%nn then
@@ -90,7 +89,7 @@ end
 if %rhs==3 then  %ini=emptystr(%nn,1),end
 %ok=%t
 while %t do
-  %str=mdialog(%desc,%labels,%typ,%ini)
+  %str=mdialog222(%desc,%labels,%typ,%ini)
   if %str==[] then
     %ok=%f;
     break //## end of while
@@ -278,7 +277,7 @@ function unhilite_items(%kk)
     TCL_EvalStr('UnHiliteEntry '+string(%kk))
 endfunction
 
-function [result]=mdialog(titlex,items,typ,init)
+function [result]=mdialog222(titlex,items,typ,init)
   if argn(2)<1 then
     titlex=['this is a demo';'this is a demo']
     items=['item 1';'item 2']
@@ -290,6 +289,7 @@ function [result]=mdialog(titlex,items,typ,init)
   titlex_init=titlex
   items_init=items
   typ_init=typ
+  init_sav=init
   titlex=sci2tcl(titlex)
   for i=1:size(items,'*')
     items(i)=sci2tcl(items(i))
@@ -298,11 +298,13 @@ function [result]=mdialog(titlex,items,typ,init)
     typ(2*i)=sci2tcl(sci2exp(typ(2*i)))
   end
 
-  result=[]
+  result=init_sav
   cur_xml_file=[]
   fname=[]
   done=string(3)
   open_ttkgetvalue(titlex,items,typ,init)
+  global cnt
+  if cnt==1 then close_ttkgetvalue(), end
 endfunction
 
 function []=close_ttkgetvalue()

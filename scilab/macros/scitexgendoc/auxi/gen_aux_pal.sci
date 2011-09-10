@@ -40,10 +40,34 @@ function []=gen_aux_pal(lisf,typdoc,lind,%gd)
   rmdir(bsnam,'s');
   gendoc_printf(%gd,"Done\n")
 
+  gendoc_printf(%gd,"\tExport pal eps file in gif file... ");
+  cfil=bsrep+'/'+bsnam+'.eps';
+  unix_g(%gendoc.cmd.convert+cfil+' '+strsubst(cfil,'.eps','.gif'));
+  gendoc_printf(%gd,"Done\n");
+
   gendoc_printf(%gd,"\tWrite a _pals.tex file... ")
-  txt=['\begin{center}'
-       '  \epsfig{file='+bsnam+'.eps,width=350.00pt}'
-       '\end{center}']
+
+  tt=unix_g(%gd.cmd.identify+cfil);
+  ind=strindex(tt,'PS');siz='';
+  for i=(ind($)+3):length(tt)
+    if part(tt,i)==' ' then break, end
+    siz=siz+part(tt,i)
+  end
+  ind=strindex(siz,'x');
+  width=part(siz,1:ind-1);
+  height=part(siz,ind+1:length(siz));
+
+//  txt=['\begin{center}'
+//       '  \epsfig{file='+bsnam+'.eps,width=350.00pt}'
+//       '\end{center}']
+
+  //@@
+  txt=['\begin{figure}'
+       '  \htmlimage{width='+width+',height='+height+'}'
+       '  \begin{center}'
+       '    \epsfig{file='+bsnam+'.eps,width=300pt}'
+       '  \end{center}'
+       '\end{figure}']
 
   //retourne la taille de la palette
   size_diagr=return_size_scs_diagr(%gd.mpath.tex(lind)+...
