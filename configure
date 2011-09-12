@@ -21,16 +21,12 @@ ROOT_DIR=$(pwd)
 SUB_DIRS="compilers scilab"
 
 for d in ${SUB_DIRS}; do
- echo "--> Configuring in directory $d" &&
- CMD=configure
- (test -f $ROOT_DIR/$d/configure) || { 
-    CMD=autogen.sh
- }
- (cd $d && $ROOT_DIR/$d/$CMD "$@");
-   ERR=$? &&
-   case $ERR in
-    0) echo "<-- Directory $d configured";;
-    *) echo "Cannot configure sub directory $d";
+  echo "--> Configuring directory $d" &&
+  (cd $d && $ROOT_DIR/$d/configure "$@");
+  ERR=$? &&
+  case $ERR in
+   0) echo "<-- Directory $ROOT_DIR/$d configured";;
+   *) echo "Cannot configure sub directory $ROOT_DIR/$d";
       exit $ERR;;
-   esac
+  esac
 done
