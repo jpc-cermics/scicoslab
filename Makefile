@@ -21,15 +21,21 @@ include $(ROOT_DIR)/config/Commands.mk
 
 INSTALL_DIR=$(ROOT_DIR)/scilab/bin
 
-SUB_DIRS=scilab compilers
+SUB_DIRS=compilers scilab 
 
 .PHONY: default all byt bin install clean distclean
 
 default: all
 
-all byt bin install clean:
+byt bin clean distclean:
 	for i in $(SUB_DIRS); do\
 	  (cd $$i && $(MAKE) $@);\
 	done
 
+all	:
+	cd compilers; $(MAKE) $@; $(MAKE) install 
+	cd scilab; $(MAKE) $@;
+
 distclean: clean
+
+
