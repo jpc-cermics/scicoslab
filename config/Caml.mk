@@ -63,7 +63,7 @@ cleandir::
 	$(RM) *.cm[ioxa] *.cmxa *.o *.a *.annot *.output *.obj *.lib *~ .*~ a.out .\#*
 
 clean:: cleandir
-	($(MAKE) depend) || exit $$?
+#	($(MAKE) depend) || exit $$?
 
 configure:: cleandir
 
