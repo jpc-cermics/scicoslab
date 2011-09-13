@@ -4,7 +4,7 @@
 #                                                                    #
 #          Pierre Weis, INRIA Rocquencourt                           #
 #                                                                    #
-#  Copyright 2011-,                                              #
+#  Copyright 2011-                                                   #
 #  Institut National de Recherche en Informatique et en Automatique. #
 #  All rights reserved.                                              #
 #                                                                    #
@@ -30,5 +30,4 @@ make
 make install
 
 Enjoy!
-
 
