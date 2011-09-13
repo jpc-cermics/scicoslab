@@ -21,20 +21,22 @@ include $(ROOT_DIR)/config/Commands.mk
 
 INSTALL_DIR=$(ROOT_DIR)/scilab/bin
 
-SUB_DIRS=compilers scilab 
+SUB_DIRS=compilers scilab
 
 .PHONY: default all byt bin install clean distclean
 
 default: all
 
-byt bin clean distclean:
-	for i in $(SUB_DIRS); do\
-	  (cd $$i && $(MAKE) $@);\
+all byt bin clean distclean:
+	@for d in $(SUB_DIRS); do\
+	   (cd $$d && $(MAKE) $@);\
+	   IER=$$? &&\
+	   case $$IER in\
+	    0) ;;\
+	    *) echo "Cannot make $@ in sub directory $$d";\
+	      exit $$IER;;\
+	   esac;\
 	done
-
-all	:
-	cd compilers; $(MAKE) $@; $(MAKE) install 
-	cd scilab; $(MAKE) $@;
 
 distclean: clean
 
