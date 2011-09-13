@@ -32,23 +32,47 @@ EXECUTABLES=\
 all: $(COMPILE)
 
 byt bin:
-	for i in $(SUB_DIRS); do\
-	  (cd $$i && $(MAKE) $@);\
+	@for d in $(SUB_DIRS); do\
+	   (cd $$d && $(MAKE) $@);\
+	   IER=$$? &&\
+	   case $$IER in\
+	    0) ;;\
+	    *) echo "Cannot make $@ in sub directory $$d";\
+	       exit $$IER;;\
+	   esac;\
 	done
 
 install:
-	for file in $(EXECUTABLES); do\
+	@for file in $(EXECUTABLES); do\
 	  command=$$(basename $$file) &&\
 	  $(CPC) $${file}_$(COMPILE)$(EXE_EXT) $(INSTALL_DIR)/$${command}$(EXE_EXT);\
+	   IER=$$? &&\
+	   case $$IER in\
+	    0) ;; \
+	    *) echo "Cannot make $@ in sub directory $$d";\
+	       exit $$IER;;\
+	   esac;\
 	done
 
 clean:
-	for i in $(SUB_DIRS); do\
-	  (cd $$i && $(MAKE) clean);\
-	done;\
+	@for d in $(SUB_DIRS); do\
+	  (cd $$d && $(MAKE) clean);\
+	  IER=$$? &&\
+	  case $$IER in\
+	   0) ;;\
+	   *) echo "Cannot make $@ in sub directory $$d";\
+	      exit $$IER;;\
+	  esac;\
+	done &&\
 	for file in $(EXECUTABLES); do\
 	  command=$$(basename $$file) &&\
 	  $(RM) $(INSTALL_DIR)/$${command}$(EXE_EXT);\
+	  IER=$$? &&\
+	  case $$IER in\
+	   0) ;;\
+	   *) echo "Cannot make $@ in sub directory $$d";\
+	      exit $$IER;;\
+	  esac;\
 	done
 
 distclean: clean

@@ -24,5 +24,13 @@ SUB_DIRS=parsing compilation instantiation exceptionHandling translation
 all: $(COMPILE)
 
 clean depend byt bin:
-	for d in $(SUB_DIRS); do (cd $$d && $(MAKE) $@); done
+	@for d in $(SUB_DIRS); do\
+	   (cd $$d && $(MAKE) $@);\
+	   IER=$$? &&\
+	   case $$IER in\
+	    0) ;;\
+	    *) echo "Cannot make $@ in sub directory $$d";\
+	       exit $$IER;;\
+	   esac;\
+	done
 
