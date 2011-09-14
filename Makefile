@@ -27,7 +27,7 @@ SUB_DIRS=compilers scilab
 
 default: all
 
-all byt bin clean distclean:
+all byt bin install clean distclean:
 	@for d in $(SUB_DIRS); do\
 	   (cd $$d && $(MAKE) $@);\
 	   IER=$$? &&\
