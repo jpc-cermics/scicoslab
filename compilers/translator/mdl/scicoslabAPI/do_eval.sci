@@ -131,11 +131,13 @@ for %kk=1:%nx
         %SB=%SubSystemEval;
         if o.model.sim(1)=='csuper' then %SubSystemEval=%t;end // compatibility
 
+
 //        if gui=='IN_f' | gui=='OUT_f' then 
 //            o.model.ipar=evstr(o.graphics.exprs(1))
 //        end     // specifically for translation
 
         ier=execstr('o='+o.gui+'(''set'',o)','errcatch');
+
         %SubSystemEval=%SB;
         if ier==0& %scicos_prob==%f then
           if flag <>'XML' then

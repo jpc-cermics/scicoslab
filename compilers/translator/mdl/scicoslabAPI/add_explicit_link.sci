@@ -1,9 +1,14 @@
-function [scs_m,obj_num] = add_explicit_link(scs_m,from,to,points)
+function [scs_m,obj_num] = add_explicit_link(scs_m,lfrom,lto,points)
 // if to is a split of id_splitXX then the split is moved
  rhs=argn(2)  
 
-from=evstr(from)
-to=evstr(to)
+[from,nok1]=evstr(lfrom)
+[to,nok2]=evstr(lto)
+if nok1+nok2>0 then
+      obj_num=length(scs_m.objs)
+      warning('Link '+sci2exp(lfrom,0)+'->'+sci2exp(lto,0)+ ' not supported.')
+      return
+end
 
  if rhs<4 then points=[],end
 
@@ -35,7 +40,7 @@ to=evstr(to)
 
       port_number=k
       if op(port_number)<>0 then
-          warning('Selected port is already connected.')
+          warning('Selected port is already connected.'),pause
       end
       typpfrom='out'
 
@@ -56,7 +61,8 @@ to=evstr(to)
 
     k = to(2)
 
-    if and(isnan(orig)) then
+    if and(orig==-1) then
+
         xi=[],yi=[]
     else
         [xin,yin,typin] = getinputs(o2)

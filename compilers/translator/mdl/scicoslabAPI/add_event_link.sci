@@ -3,6 +3,9 @@ function [scs_m,obj_num] = add_event_link(scs_m,from,to,points)
  rhs=argn(2)  
  if rhs<4 then points=[],end
 
+    from=evstr(from)
+    to=evstr(to)
+
     o1 = scs_m.objs(from(1))
     graphics1=o1.graphics
     orig  = graphics1.orig
@@ -31,7 +34,7 @@ function [scs_m,obj_num] = add_event_link(scs_m,from,to,points)
 
       port_number=k
       if cop(port_number)<>0 then
-          error('Selected port is already connected.')
+          warning('Selected event port is already connected.'),pause
       end
       typpfrom='out'
 

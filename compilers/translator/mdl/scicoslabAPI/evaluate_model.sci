@@ -6,7 +6,6 @@ if rhs<2 then
 end
 context=scs_m.props.context
 [%scicos_context, ierr] = script2var(context, %scicos_context)
-
     //for backward compatibility for scifunc
     if ierr==0 then
       %mm = getfield(1,%scicos_context)
