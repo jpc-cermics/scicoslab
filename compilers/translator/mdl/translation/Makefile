@@ -30,10 +30,4 @@ byt: $(BYT_OBJS)
 
 bin: $(BIN_OBJS)
 
-test:
-	(cd ./test && $(MAKE) $@)
-
-clean::
-	(cd ./test && $(MAKE) $@)
-
 include $(ROOT_DIR)/config/Caml.mk
