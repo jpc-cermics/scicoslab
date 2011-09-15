@@ -16,10 +16,7 @@
 
 ROOT_DIR=.
 
-include $(ROOT_DIR)/config/Params.mk
-include $(ROOT_DIR)/config/Commands.mk
-
-INSTALL_DIR=$(ROOT_DIR)/scilab/bin
+include $(ROOT_DIR)/config/Config.mk
 
 SUB_DIRS=compilers scilab
 

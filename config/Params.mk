@@ -16,5 +16,3 @@
 
 COMPILE=bin
 EXE_EXT=.exe
-
-include $(ROOT_DIR)/config/Config.mk

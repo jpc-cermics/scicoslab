@@ -27,7 +27,49 @@
 # Simpy write at the end of your Makefile:
 # include path_to_Caml.mk/Caml.mk
 
-.PHONY: all bin byt clean cleandir configure depend beforedepend
+.PHONY: all bin byt clean cleandir configure depend beforedepend test
+
+# Main target
+all: $(COMPILE)
+
+all byt bin:
+	@if test -n "$(SUB_DIRS)"; then\
+	  for i in $(SUB_DIRS); do\
+	    (echo "--> $$i" &&\
+	     cd $$i && $(MAKE) $@ &&\
+	     echo "<-- $$i") || exit 2;\
+	  done;\
+	fi
+
+# Generic clean up
+cleandir:
+	$(RM) *.cm[ioxa] *.cmxa *.o *.a *.annot *.output *.obj *.lib \
+	 *~ .*~ a.out .\#*
+
+clean:: cleandir
+#	($(MAKE) depend) || exit $$?
+
+clean-all::
+	$(MAKE) clean
+	$(RM) $(CAML_GENERATED_FILES)
+	$(MAKE) depend
+
+configure:: cleandir
+
+# Rebuilding dependencies
+depend:: $(CAML_FILES) beforedepend
+	$(CAML_DEP) $(CAML_INCLUDES) $(CAML_FILES) > .depend
+
+beforedepend: $(CAML_GENERATED_FILES)
+
+clean clean-all depend::
+	@if test -n "$(SUB_DIRS)"; then\
+	  for i in $(SUB_DIRS); do\
+	    (echo "--> $$i" &&\
+	     cd $$i && $(MAKE) $@ &&\
+	     echo "<-- $$i") || exit 2;\
+	  done;\
+	fi
 
 # Compilation rules
 .SUFFIXES:
@@ -57,18 +99,5 @@
 .mliin.mli:
 	$(RM) $@
 	$(HTMLCCONF) -i $< -o $@
-
-# Generic clean up
-cleandir::
-	$(RM) *.cm[ioxa] *.cmxa *.o *.a *.annot *.output *.obj *.lib *~ .*~ a.out .\#*
-
-clean:: cleandir
-#	($(MAKE) depend) || exit $$?
-
-configure:: cleandir
-
-# Rebuilding dependencies
-depend: $(CAML_FILES)
-	$(CAML_DEP) $(CAML_INCLUDES) $(CAML_FILES) > .depend
 
 include .depend
