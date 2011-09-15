@@ -16,8 +16,7 @@
 
 ROOT_DIR=../../../..
 
-include $(ROOT_DIR)/config/Params.mk
-include $(ROOT_DIR)/config/Commands.mk
+include $(ROOT_DIR)/config/Config.mk
 
 CAML_FLAGS=-w A -warn-error Ae
 
@@ -37,6 +36,7 @@ $(BYT_LIB):
 bin: $(CMXS) $(BIN_LIB)
 
 $(BIN_LIB):
+	echo coucou
 	$(CAML_BIN) -a -o $(BIN_LIB) $(CMXS)
 
 include $(ROOT_DIR)/config/Caml.mk
