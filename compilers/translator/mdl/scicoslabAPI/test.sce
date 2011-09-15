@@ -17,7 +17,7 @@
 
   cd(cwd);
 
-  f=MDL+"translation/test/explicit/BP_example.mdl.output";
+  f=MDL+"genr_block/test/explicit/sldemo_autotrans.mdl.output";
 
   exec(f,-1);
-  scicos(scs_m);
+  scicos(scsm);
