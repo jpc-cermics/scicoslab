@@ -31,7 +31,7 @@ CAML_GENERATED_FILES=\
 
 CAML_INCLUDES=-I $(MAIN_DIR)/basics -I $(MAIN_DIR)/configuration
 
-BYT_OBJS=$(LEX_BYT_OBJS) $(PARSE_BYT_OBJS) main_gen.cmo
+BYT_OBJS=$(LEX_BYT_OBJS) $(PARSE_BYT_OBJS)
 
 BIN_OBJS=$(BYT_OBJS:.cmo=.cmx)
 

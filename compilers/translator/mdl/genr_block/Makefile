@@ -17,7 +17,6 @@ ROOT_DIR=../../../..
 MAIN_DIR=..
 
 include $(ROOT_DIR)/config/Config.mk
-
 include Objs.mk
 
 CAML_FILES=$(GENR_BLOCK_CAML_FILES)
@@ -30,6 +29,8 @@ CAML_INCLUDES=\
 
 BYT_OBJS=$(GENR_BLOCK_BYT_OBJS:.ml=.cmo)
 BIN_OBJS=$(BYT_OBJS:.cmo=.cmx)
+
+SUB_DIRS=test
 
 all: translated_block_list byt bin
 

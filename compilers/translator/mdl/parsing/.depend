@@ -17,6 +17,7 @@ mdl_ast.cmi: ../basics/name.cmi mdl_block_types.cmi ../basics/mdl_basics.cmi \
     location.cmi ../basics/ident.cmi
 mdl_parser.cmi: mdl_block_types.cmi mdl_ast.cmi
 mdl_to_ast.cmi: ../basics/mdl_basics.cmi mdl_ast.cmi
+main_gen.cmi:
 location_print.cmo: location.cmi ../basics/lib_pp.cmi \
     ../configuration/configuration.cmi location_print.cmi
 location_print.cmx: location.cmx ../basics/lib_pp.cmx \
@@ -39,3 +40,7 @@ mdl_to_ast.cmo: ../basics/path.cmi mdl_parser.cmi mdl_lexer.cmo \
     mdl_to_ast.cmi
 mdl_to_ast.cmx: ../basics/path.cmx mdl_parser.cmx mdl_lexer.cmx \
     mdl_to_ast.cmi
+main_gen.cmo: mdl_parse_error.cmo mdl_lexer.cmo location.cmi \
+    ../configuration/configuration.cmi main_gen.cmi
+main_gen.cmx: mdl_parse_error.cmx mdl_lexer.cmx location.cmx \
+    ../configuration/configuration.cmx main_gen.cmi

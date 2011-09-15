@@ -77,12 +77,14 @@ PARSE_BYT_OBJS=\
  mdl_ast_print.cmo\
  mdl_parser.cmo\
  mdl_to_ast.cmo\
+ main_gen.cmo\
 
 PARSE_CAML_FILES=\
  location_print.mli\
  mdl_ast.mli\
  mdl_parser.mli\
  mdl_to_ast.mli\
+ main_gen.mli\
  $(PARSE_BYT_OBJS:.cmo=.ml)
 
 DAST_BYT_OBJS=\

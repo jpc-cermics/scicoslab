@@ -53,8 +53,8 @@ test_split:
 	(cd split && \
 	 $(MAKE) test)
 
-test_translation:
-	(cd translation && \
+test_genr_block:
+	(cd genr_block && \
 	 $(MAKE) test)
 
 identity:

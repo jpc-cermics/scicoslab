@@ -1,4 +1,4 @@
 main.cmo: ../../../parsing/mdl_to_ast.cmi ../../../parsing/mdl_ast_print.cmo \
-    ../../../parsing/main_gen.cmo ../../../configuration/arguments.cmi
+    ../../../parsing/main_gen.cmi ../../../configuration/arguments.cmi
 main.cmx: ../../../parsing/mdl_to_ast.cmx ../../../parsing/mdl_ast_print.cmx \
     ../../../parsing/main_gen.cmx ../../../configuration/arguments.cmx
