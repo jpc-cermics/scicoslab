@@ -13,14 +13,11 @@
 
 # $Id$
 
-ROOT_DIR=..
+ROOT_DIR=../../../..
+MAIN_DIR=..
 
 include $(ROOT_DIR)/config/Config.mk
-include $(ROOT_DIR)/Objs.mk
-
-#CAMLC_BYT_CONFIG=-annot -w A -warn-error Ae -g $(CAMLC_BYT_INCLUDES)
-#CAMLC_BIN_CONFIG=-w A -warn-error Ae $(CAMLC_BIN_INCLUDES)\
-# -unsafe -noassert -inline 10000
+include $(MAIN_DIR)/Objs.mk
 
 CAML_FILES=$(SPLIT_CAML_FILES)
 

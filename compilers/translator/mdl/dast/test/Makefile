@@ -13,12 +13,13 @@
 
 # $Id$ #
 
-ROOT_DIR=../..
+ROOT_DIR=../../../../..
+MAIN_DIR=../..
 
 include $(ROOT_DIR)/config/Config.mk
-include $(ROOT_DIR)/Objs.mk
+include $(MAIN_DIR)/Objs.mk
 
-TEST_DATA_DIR=$(ROOT_DIR)/test_data
+TEST_DATA_DIR=$(MAIN_DIR)/test_data
 MDI_LIST=$(TEST_DATA_DIR)/mdi_list
 MDL_LIST=$(TEST_DATA_DIR)/mdl_list
 
@@ -49,12 +50,12 @@ all: byt bin default
 byt: $(EXE).byt
 
 $(EXE).byt: $(BYT_OBJS)
-	$(CAMLC_BYT) -o $(EXE).byt $(LINK_BYT_OBJS)
+	$(CAML_BYT) -o $(EXE).byt $(LINK_BYT_OBJS)
 
 bin: $(EXE).bin
 
 $(EXE).bin: $(BIN_OBJS)
-	$(CAMLC_BIN) -o $(EXE).bin $(LINK_BIN_OBJS)
+	$(CAML_BIN) -o $(EXE).bin $(LINK_BIN_OBJS)
 
 $(EXE): $(EXE).bin
 	$(CPC) $(EXE).bin $(EXE)

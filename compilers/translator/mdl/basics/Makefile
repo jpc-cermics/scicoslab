@@ -13,10 +13,11 @@
 
 # $Id$
 
-ROOT_DIR=..
+ROOT_DIR=../../../..
+MAIN_DIR=..
 
 include $(ROOT_DIR)/config/Config.mk
-include $(ROOT_DIR)/Objs.mk
+include $(MAIN_DIR)/Objs.mk
 
 CAML_FILES=$(BASICS_CAML_FILES)
 
@@ -30,7 +31,7 @@ byt: $(BYT_OBJS)
 bin: $(BIN_OBJS)
 
 mdl_basics_print.ml: mdl_basics.mli
-	$(CAMLC_PPG) -f mdl_basics.mli -t $@-tmp
+	$(CAML_PPG) -f mdl_basics.mli -t $@-tmp
 	echo "open Mdl_basics;;" > $@
 	echo "open Hash_table;;" >> $@
 	cat $@-tmp >> $@

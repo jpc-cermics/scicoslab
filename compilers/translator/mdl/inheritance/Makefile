@@ -13,14 +13,15 @@
 
 # $Id$
 
-ROOT_DIR=..
+ROOT_DIR=../../../..
+MAIN_DIR=..
 
 include $(ROOT_DIR)/config/Config.mk
-include $(ROOT_DIR)/Objs.mk
+include $(MAIN_DIR)/Objs.mk
 
-CAMLC_INCLUDES=\
- -I $(ROOT_DIR)/basics -I $(ROOT_DIR)/configuration\
- -I $(ROOT_DIR)/parsing -I $(ROOT_DIR)/dast
+CAML_INCLUDES=\
+ -I $(MAIN_DIR)/basics -I $(MAIN_DIR)/configuration\
+ -I $(MAIN_DIR)/parsing -I $(MAIN_DIR)/dast
 
 CAML_FILES=$(INHERITANCE_CAML_FILES)
 
@@ -50,7 +51,7 @@ mdl_explicit_ast_print.ml: mdl_explicit_ast.mli
 
 $(CAML_GENERATED_FILES):
 	$(RM) $@ && \
-	$(CAMLC_PPG) -f $(@:_print.ml=.mli) -t $@-tmp && \
+	$(CAML_PPG) -f $(@:_print.ml=.mli) -t $@-tmp && \
 	echo "open Mdl_basics;;" > $@ && \
 	echo "open Mdl_basics_print;;" >> $@ && \
 	echo "open Mdl_block_types;;" >> $@ && \

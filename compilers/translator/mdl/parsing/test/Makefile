@@ -13,7 +13,8 @@
 
 # $Id$ #
 
-ROOT_DIR=../..
+ROOT_DIR=../../../../..
+MAIN_DIR=../..
 
 include $(ROOT_DIR)/config/Config.mk
 

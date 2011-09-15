@@ -13,7 +13,8 @@
 
 # $Id$ #
 
-ROOT_DIR=..
+ROOT_DIR=../../../..
+MAIN_DIR=..
 
 include $(ROOT_DIR)/config/Config.mk
 
@@ -21,11 +22,11 @@ include Objs.mk
 
 CAML_FILES=$(GENR_BLOCK_CAML_FILES)
 
-CAMLC_INCLUDES=\
- -I $(ROOT_DIR)/basics -I $(ROOT_DIR)/configuration\
- -I $(ROOT_DIR)/parsing -I $(ROOT_DIR)/dast -I $(ROOT_DIR)/inheritance\
- -I $(ROOT_DIR)/split\
- -I $(ROOT_DIR)/translation
+CAML_INCLUDES=\
+ -I $(MAIN_DIR)/basics -I $(MAIN_DIR)/configuration\
+ -I $(MAIN_DIR)/parsing -I $(MAIN_DIR)/dast -I $(MAIN_DIR)/inheritance\
+ -I $(MAIN_DIR)/split\
+ -I $(MAIN_DIR)/translation
 
 BYT_OBJS=$(GENR_BLOCK_BYT_OBJS:.ml=.cmo)
 BIN_OBJS=$(BYT_OBJS:.cmo=.cmx)

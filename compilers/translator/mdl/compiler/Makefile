@@ -13,25 +13,22 @@
 
 # $Id$
 
-ROOT_DIR=..
+ROOT_DIR=../../../..
+MAIN_DIR=..
 
 include $(ROOT_DIR)/config/Config.mk
-include $(ROOT_DIR)/Objs.mk
-
-#CAMLBYTCONFIG=-annot -w A -warn-error Ae -g $(CAMLBYTINCLUDES)
-#CAMLBINCONFIG=-w A -warn-error Ae $(CAMLBININCLUDES)\
-# -unsafe -noassert -inline 10000
+include $(MAIN_DIR)/Objs.mk
 
 CAML_FILES=\
  $(COMPILER_CAML_FILES)
 
 CAML_SOURCES=
 
-CAMLC_INCLUDES=\
- -I $(ROOT_DIR)/basics -I $(ROOT_DIR)/configuration\
- -I $(ROOT_DIR)/parsing -I $(ROOT_DIR)/dast\
- -I $(ROOT_DIR)/inheritance -I $(ROOT_DIR)/split\
- -I $(ROOT_DIR)/translation -I $(ROOT_DIR)/genr_block
+CAML_INCLUDES=\
+ -I $(MAIN_DIR)/basics -I $(MAIN_DIR)/configuration\
+ -I $(MAIN_DIR)/parsing -I $(MAIN_DIR)/dast\
+ -I $(MAIN_DIR)/inheritance -I $(MAIN_DIR)/split\
+ -I $(MAIN_DIR)/translation -I $(MAIN_DIR)/genr_block
 
 BYT_OBJS=$(COMPILER_BYT_OBJS)
 BIN_OBJS=$(BYT_OBJS:.cmo=.cmx)
@@ -59,12 +56,12 @@ all: byt bin default
 byt: $(EXE).byt
 
 $(EXE).byt: $(BYT_OBJS)
-	$(CAMLC_BYT) -o $(EXE).byt $(LINK_BYT_OBJS)
+	$(CAML_BYT) -o $(EXE).byt $(LINK_BYT_OBJS)
 
 bin: $(EXE).bin
 
 $(EXE).bin: $(BIN_OBJS)
-	$(CAMLC_BIN) -o $(EXE).bin $(LINK_BIN_OBJS)
+	$(CAML_BIN) -o $(EXE).bin $(LINK_BIN_OBJS)
 
 $(EXE): $(EXE).bin
 	$(CPC) $(EXE).bin $(EXE)

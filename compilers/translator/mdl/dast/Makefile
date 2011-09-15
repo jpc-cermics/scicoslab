@@ -13,19 +13,16 @@
 
 # $Id$
 
-ROOT_DIR=..
+ROOT_DIR=../../../..
+MAIN_DIR=..
 
 include $(ROOT_DIR)/config/Config.mk
-include $(ROOT_DIR)/Objs.mk
+include $(MAIN_DIR)/Objs.mk
 
-CAMLC_INCLUDES=\
- -I $(ROOT_DIR)/basics\
- -I $(ROOT_DIR)/configuration\
- -I $(ROOT_DIR)/parsing
-
-#CAMLC_BYT_CONFIG=-annot -w A -warn-error Ae -g $(CAMLC_INCLUDES)
-#CAMLC_BIN_CONFIG=-w A -warn-error Ae $(CAMLC_INCLUDES)\
-# -unsafe -noassert -inline 10000
+CAML_INCLUDES=\
+ -I $(MAIN_DIR)/basics\
+ -I $(MAIN_DIR)/configuration\
+ -I $(MAIN_DIR)/parsing
 
 CAML_FILES=$(DAST_CAML_FILES)
 
@@ -47,7 +44,7 @@ bin: $(BIN_OBJS)
 
 mdl_deep_ast_print.ml: mdl_deep_ast.mli
 	$(RM) $@ && \
-	$(CAMLC_PPG) -f mdl_deep_ast.mli -t $@-tmp && \
+	$(CAML_PPG) -f mdl_deep_ast.mli -t $@-tmp && \
 	echo "open Hash_table;;" > $@ && \
 	echo "open Mdl_basics_print;;" >> $@ && \
 	echo "open Mdl_block_types;;" >> $@ && \

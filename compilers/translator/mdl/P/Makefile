@@ -13,15 +13,16 @@
 
 # $Id: Makefile 4549 2011-04-07 10:12:25Z weis $
 
-ROOT_DIR=..
+ROOT_DIR=../../../..
+MAIN_DIR=..
 
 include $(ROOT_DIR)/config/Config.mk
-include $(ROOT_DIR)/Objs.mk
+include $(MAIN_DIR)/Objs.mk
 
 include ./Objs.mk
 
-CAMLC_INCLUDES=\
- -I $(ROOT_DIR)/basics
+CAML_INCLUDES=\
+ -I $(MAIN_DIR)/basics
 
 CAMLC_BYT_CONFIG=-w A -warn-error Ae -g $(CAMLC_INCLUDES)
 CAMLC_BIN_CONFIG=-w A -warn-error Ae $(CAMLC_INCLUDES)\

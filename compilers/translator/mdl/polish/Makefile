@@ -13,18 +13,19 @@
 
 # $Id: Makefile 4549 2011-04-07 10:12:25Z weis $
 
-ROOT_DIR=..
+ROOT_DIR=../../../..
+MAIN_DIR=.
 
 include $(ROOT_DIR)/config/Config.mk
-include $(ROOT_DIR)/Objs.mk
+include $(MAIN_DIR)/Objs.mk
 
-include ./Objs.mk
+include $(MAIN_DIR)/Objs.mk
 
-CAMLC_INCLUDES=\
- -I $(ROOT_DIR)/basics
+CAML_INCLUDES=\
+ -I $(MAIN_DIR)/basics
 
-CAMLC_BYT_CONFIG=-w A -warn-error Ae -g $(CAMLC_INCLUDES)
-CAMLC_BIN_CONFIG=-w A -warn-error Ae $(CAMLC_INCLUDES)\
+CAML_BYT_CONFIG=-w A -warn-error Ae -g $(CAML_INCLUDES)
+CAML_BIN_CONFIG=-w A -warn-error Ae $(CAML_INCLUDES)\
  -unsafe -noassert -inline 10000
 
 CAML_FILES=\
@@ -57,12 +58,12 @@ all: $(CAML_GENERATED_FILES) byt bin default
 byt: $(EXE).byt
 
 $(EXE).byt: $(BYT_OBJS)
-	$(CAMLC_BYT) -o $(EXE).byt $(LINK_BYT_OBJS)
+	$(CAML_BYT) -o $(EXE).byt $(LINK_BYT_OBJS)
 
 bin: $(EXE).bin
 
 $(EXE).bin: $(BIN_OBJS)
-	$(CAMLC_BIN) -o $(EXE).bin $(LINK_BIN_OBJS)
+	$(CAML_BIN) -o $(EXE).bin $(LINK_BIN_OBJS)
 
 $(EXE): $(EXE).bin
 	$(CPC) $(EXE).bin $(EXE)
@@ -74,7 +75,7 @@ parser.mli: parser.mly
 
 ast_print.ml: ast.mli
 	$(RM) $@ && \
-	$(CAMLC_PPG) -f ast.mli -t $@-tmp && \
+	$(CAML_PPG) -f ast.mli -t $@-tmp && \
 	echo "open Ast;;" >> $@ && \
 	cat $@-tmp >> $@ && \
 	$(RM) $@-tmp && \
@@ -82,7 +83,7 @@ ast_print.ml: ast.mli
 
 deep_ast_print.ml: deep_ast.mli
 	$(RM) $@ && \
-	$(CAMLC_PPG) -f deep_ast.mli -t $@-tmp && \
+	$(CAML_PPG) -f deep_ast.mli -t $@-tmp && \
 	echo "open Ast;;" >> $@ && \
 	echo "open Ast_print;;" >> $@ && \
 	echo "open Deep_ast;;" >> $@ && \
@@ -92,7 +93,7 @@ deep_ast_print.ml: deep_ast.mli
 
 splice_ast_print.ml: splice_ast.mli
 	$(RM) $@ && \
-	$(CAMLC_PPG) -f splice_ast.mli -t $@-tmp && \
+	$(CAML_PPG) -f splice_ast.mli -t $@-tmp && \
 	echo "open Splice_ast;;" >> $@ && \
 	echo "open Ast;;" >> $@ && \
 	echo "open Ast_print;;" >> $@ && \
@@ -104,7 +105,7 @@ splice_ast_print.ml: splice_ast.mli
 
 machine_print.ml: machine.mli
 	$(RM) $@ && \
-	$(CAMLC_PPG) -f machine.mli -t $@-tmp && \
+	$(CAML_PPG) -f machine.mli -t $@-tmp && \
 	echo "open Machine;;" >> $@ && \
 	echo "open Deep_ast;;" >> $@ && \
 	echo "open Deep_ast_print;;" >> $@ && \

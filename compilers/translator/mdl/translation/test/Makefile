@@ -13,13 +13,14 @@
 
 # $Id$ #
 
-ROOT_DIR=../..
+ROOT_DIR=../../../../..
+MAIN_DIR=../..
 
 include $(ROOT_DIR)/config/Config.mk
 
-include $(ROOT_DIR)/Objs.mk
+include $(MAIN_DIR)/Objs.mk
 
-TEST_DATA_DIR=$(ROOT_DIR)/test_data
+TEST_DATA_DIR=$(MAIN_DIR)/test_data
 MDI_LIST=$(TEST_DATA_DIR)/mdi_list
 MDL_LIST=$(TEST_DATA_DIR)/mdl_list
 
@@ -45,7 +46,7 @@ LINK_BIN_OBJS=$(LINK_BYT_OBJS:.cmo=.cmx)
 
 EXE=mdl_translate_file
 
-SUB_DIRS=$(ROOT_DIR)/genr_block
+SUB_DIRS=$(MAIN_DIR)/genr_block
 
 .PHONY: genr_block
 
@@ -54,23 +55,23 @@ default: $(EXE)
 all: genr_block byt bin default
 
 genr_block:
-	(cd $(ROOT_DIR)/genr_block; \
+	(cd $(MAIN_DIR)/genr_block; \
 	 $(MAKE))
 
 byt: $(BYT_OBJS) $(EXE).byt
 
 $(EXE).byt: $(BYT_OBJS)
-	$(CAMLC_BYT) -o $(EXE).byt $(LINK_BYT_OBJS)
+	$(CAML_BYT) -o $(EXE).byt $(LINK_BYT_OBJS)
 
 bin: $(BIN_OBJS) $(EXE).bin
 
 $(EXE).bin: $(BIN_OBJS)
-	$(CAMLC_BIN) -o $(EXE).bin $(LINK_BIN_OBJS)
+	$(CAML_BIN) -o $(EXE).bin $(LINK_BIN_OBJS)
 
 $(EXE): $(EXE).bin
 	$(CPC) $(EXE).bin $(EXE)
 
-test:: $(MDL_FILES)
+test:: $(MDL_FILES) $(EXE)
 	@for i in `cat $(MDL_LIST)`; do\
 	  echo "--> Test translate \`\`$$i''" &&\
 	  ./$(EXE) -I $(TEST_DATA_DIR) $(TEST_DATA_DIR)/$$i > $$i.output;\

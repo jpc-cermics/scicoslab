@@ -13,10 +13,11 @@
 
 # $Id$ #
 
-ROOT_DIR=..
+ROOT_DIR=../../../..
+MAIN_DIR=..
 
 include $(ROOT_DIR)/config/Config.mk
-include $(ROOT_DIR)/Objs.mk
+include $(MAIN_DIR)/Objs.mk
 
 CAML_FILES=driver.ml
 
@@ -46,12 +47,12 @@ all: byt bin default
 byt: $(BYT_OBJS) $(EXE).byt
 
 $(EXE).byt: $(BYT_OBJS)
-	$(CAMLC_BYT) -o $(EXE).byt $(LINK_BYT_OBJS)
+	$(CAML_BYT) -o $(EXE).byt $(LINK_BYT_OBJS)
 
 bin: $(BIN_OBJS) $(EXE).bin
 
 $(EXE).bin: $(BIN_OBJS)
-	$(CAMLC_BIN) -o $(EXE).bin $(LINK_BIN_OBJS)
+	$(CAML_BIN) -o $(EXE).bin $(LINK_BIN_OBJS)
 
 $(EXE): $(EXE).bin
 	$(CPC) $(EXE).bin $(EXE)

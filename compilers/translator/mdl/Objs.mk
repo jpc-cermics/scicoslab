@@ -21,12 +21,12 @@
 # each make file that needs to link and build a Caml executable.
 # See below for a template of make file.
 
-CAMLC_INCLUDES=\
- -I $(ROOT_DIR)/basics -I $(ROOT_DIR)/configuration\
- -I $(ROOT_DIR)/parsing -I $(ROOT_DIR)/dast\
- -I $(ROOT_DIR)/inheritance -I $(ROOT_DIR)/split\
- -I $(ROOT_DIR)/translation -I $(ROOT_DIR)/genr_block\
- -I $(ROOT_DIR)/compiler -I $(ROOT_DIR)/driver
+CAML_INCLUDES=\
+ -I $(MAIN_DIR)/basics -I $(MAIN_DIR)/configuration\
+ -I $(MAIN_DIR)/parsing -I $(MAIN_DIR)/dast\
+ -I $(MAIN_DIR)/inheritance -I $(MAIN_DIR)/split\
+ -I $(MAIN_DIR)/translation -I $(MAIN_DIR)/genr_block\
+ -I $(MAIN_DIR)/compiler -I $(MAIN_DIR)/driver
 
 BASICS_BYT_OBJS=\
  lib_pp.cmo\
@@ -145,7 +145,7 @@ TRANSLATION_CAML_FILES=\
  code_to_scicoslab.mli\
  $(TRANSLATION_BYT_OBJS:.cmo=.ml)
 
-include $(ROOT_DIR)/genr_block/Objs.mk
+include $(MAIN_DIR)/genr_block/Objs.mk
 
 COMPILER_BYT_OBJS=\
  mdl_compile.cmo\
@@ -172,10 +172,10 @@ DRIVER_CAML_FILES=\
 
 ## # $Id$
 ## 
-## ROOT_DIR=..
+## MAIN_DIR=..
 ## 
-## include $(ROOT_DIR)/config/Config.mk
-## include $(ROOT_DIR)/Objs.mk
+## include $(MAIN_DIR)/config/Config.mk
+## include $(MAIN_DIR)/Objs.mk
 ## 
 ## #CAMLBYTCONFIG=-annot -w A -warn-error Ae -g $(CAMLBYTINCLUDES)
 ## #CAMLBINCONFIG=-w A -warn-error Ae $(CAMLBININCLUDES)\
@@ -236,4 +236,4 @@ DRIVER_CAML_FILES=\
 ## 	$(RM) $(EXE) $(EXE).b* *.output
 ## 	$(RM) explicit/*.output
 ## 
-## include $(ROOT_DIR)/config/Caml.mk
+## include $(MAIN_DIR)/config/Caml.mk
