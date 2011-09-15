@@ -19,8 +19,7 @@
 PREFIX_INSTALL_DIR_DEFAULT="/usr/local"
 SRC_ROOT_DIR="$(pwd)"
 
-#SUB_DIRS="config compilers scilab"
-SUB_DIRS="config"
+SUB_DIRS="config compilers scilab"
 
 usage () {
  echo "Usage: ./configure [prefix directory for installation" \
