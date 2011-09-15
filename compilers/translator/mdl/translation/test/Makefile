@@ -17,7 +17,6 @@ ROOT_DIR=../../../../..
 MAIN_DIR=../..
 
 include $(ROOT_DIR)/config/Config.mk
-
 include $(MAIN_DIR)/Objs.mk
 
 TEST_DATA_DIR=$(MAIN_DIR)/test_data
@@ -46,17 +45,9 @@ LINK_BIN_OBJS=$(LINK_BYT_OBJS:.cmo=.cmx)
 
 EXE=mdl_translate_file
 
-SUB_DIRS=$(MAIN_DIR)/genr_block
-
-.PHONY: genr_block
-
 default: $(EXE)
 
-all: genr_block byt bin default
-
-genr_block:
-	(cd $(MAIN_DIR)/genr_block; \
-	 $(MAKE))
+all: byt bin default
 
 byt: $(BYT_OBJS) $(EXE).byt
 
