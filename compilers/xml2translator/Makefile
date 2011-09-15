@@ -16,8 +16,7 @@
 
 ROOT_DIR=../..
 
-include $(ROOT_DIR)/config/Params.mk
-include $(ROOT_DIR)/config/Commands.mk
+include $(ROOT_DIR)/config/Config.mk
 
 CAML_FLAGS=-w A -warn-error Ae
 

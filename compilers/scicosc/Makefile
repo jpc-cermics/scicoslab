@@ -14,10 +14,11 @@
 
 # $Id: Makefile Exp $
 
-ROOT_DIR=../..
+ROOT_DIR=../../../..
+MAIN_DIR=../..
 
 include $(ROOT_DIR)/config/Params.mk
-include $(ROOT_DIR)/config/Commands.mk
+include $(MAIN_DIR)/config/Commands.mk
 
 ML_FILES=paksazi.ml
 MLI_FILES=
