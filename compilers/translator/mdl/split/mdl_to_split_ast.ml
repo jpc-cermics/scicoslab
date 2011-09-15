@@ -1,0 +1,29 @@
+(***********************************************************************)
+(*                                                                     *)
+(*                        SciCos compiler                              *)
+(*                                                                     *)
+(*            Pierre Weis                                              *)
+(*                                                                     *)
+(*                               INRIA Rocquencourt                    *)
+(*                                                                     *)
+(*  Copyright 2010 INRIA                                               *)
+(*  Distributed only by permission.                                    *)
+(*                                                                     *)
+(***********************************************************************)
+
+(* $Id$ *)
+
+(** From explicit syntax to split syntax tree. *)
+open Mdl_ast;;
+open Mdl_deep_ast;;
+open Mdl_explicit_ast;;
+open Mdl_interface_to_explicit_ast;;
+open Mdl_split;;
+
+let read_mdl_file fname =
+  let edast = Mdl_to_explicit_ast.read_mdl_file fname in
+  match edast with
+  | Explicit_model explicit_model -> Explicit_model (split_model explicit_model)
+  | Explicit_library explicit_model -> Explicit_model (split_model explicit_model)
+  | Explicit_interface _explicit_interface_table as intf -> intf
+;;

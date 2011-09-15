@@ -1,0 +1,69 @@
+(***********************************************************************)
+(*                                                                     *)
+(*                        SciCos compiler                              *)
+(*                                                                     *)
+(*            Pierre Weis                                              *)
+(*                                                                     *)
+(*                               INRIA Rocquencourt                    *)
+(*                                                                     *)
+(*  Copyright 2010 INRIA                                               *)
+(*  Distributed only by permission.                                    *)
+(*                                                                     *)
+(***********************************************************************)
+
+(* $Id$ *)
+
+open Mdl_basics;;
+
+type version = string;;
+
+type interface_version = string;;
+
+type interface_name = string;;
+
+type configuration = {
+
+          pervasives_name : interface_name;
+
+  mutable interface_source_files : Mdl_basics.file_name list;
+  mutable implementation_source_files : file_name list;
+  mutable init_path : Path.t;
+
+  mutable verbose : bool;
+  mutable debug : bool;
+
+          software_name : string;
+          software_version : version;
+          interface_version : interface_version;
+
+          interface_source_file_suffix : string;
+          interface_compiled_file_suffix : string;
+          implementation_source_file_suffix : string;
+          implementation_compiled_file_suffix : string;
+
+  mutable source_file : file_name;
+  mutable target_file : file_name;
+
+  mutable window_width : natural;
+  mutable window_height : natural;
+
+  mutable diagram_left_margin : natural;
+  mutable diagram_right_margin : natural;
+  mutable diagram_bottom_margin : natural;
+
+  mutable default_font : Mdl_basics.font;
+
+          mean_block_bindings : Mdl_basics.natural;
+          max_block_types : natural;
+          mean_block_parameters : natural;
+
+  mutable block_vertical_spacing : natural;
+  mutable block_port_width : natural;
+  mutable block_port_height : natural;
+  mutable block_geometry_magnification : natural;
+
+  mutable not_yet_translated_mark : string;
+
+  mutable model_target_ident : string;
+}
+;;

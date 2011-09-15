@@ -1,0 +1,96 @@
+(***********************************************************************)
+(*                                                                     *)
+(*                        SciCos compiler                              *)
+(*                                                                     *)
+(*            Pierre Weis                                              *)
+(*                                                                     *)
+(*                               INRIA Rocquencourt                    *)
+(*                                                                     *)
+(*  Copyright 2010 INRIA                                               *)
+(*  Distributed only by permission.                                    *)
+(*                                                                     *)
+(***********************************************************************)
+
+(* $Id$ *)
+
+open Mdl_basics;;
+
+(*val print_version : Format.formatter -> version -> unit;;*)
+val print_version : Mdl_configuration.version -> unit;;
+val print_interface_version : Mdl_configuration.interface_version -> unit;;
+
+val get_pervasives_name : unit -> Mdl_configuration.interface_name;;
+
+val get_interface_source_files : unit -> Mdl_basics.file_name list;;
+val add_interface_source_file : file_name -> unit;;
+
+val get_implementation_source_files : unit -> file_name list;;
+val add_implementation_source_file : file_name -> unit;;
+
+val set_verbose : unit -> unit;;
+val get_verbose : unit -> bool;;
+
+val set_debug : unit -> unit;;
+val get_debug : unit -> bool;;
+
+val set_parsing_debug : unit -> unit;;
+
+val set_source_file : file_name -> unit;;
+val get_source_file : unit -> file_name;;
+
+val set_target_file : file_name -> unit;;
+val get_target_file : unit -> file_name;;
+
+val interface_name : file_name -> Mdl_configuration.interface_name;;
+val interface_compiled_file_name : file_name -> file_name;;
+val implementation_compiled_file_name : file_name -> file_name;;
+
+val is_interface_source_file_name : file_name -> bool;;
+val is_implementation_source_file_name : file_name -> bool;;
+
+val compiled_implementation_file_name : file_name -> file_name;;
+val compiled_interface_file_name : file_name -> file_name;;
+
+val set_default_font : Mdl_basics.font -> unit;;
+val get_default_font : unit -> font;;
+
+val get_software_name : unit -> string;;
+val get_software_version : unit -> Mdl_configuration.version;;
+val get_interface_version : unit -> Mdl_configuration.interface_version;;
+
+val get_init_path : unit -> Path.t;;
+val set_init_path : Path.t -> unit;;
+
+val get_window_width : unit -> natural;;
+val get_window_height : unit -> natural;;
+
+val get_diagram_left_margin : unit -> natural;;
+val get_diagram_right_margin : unit -> natural;;
+val get_diagram_bottom_margin : unit -> natural;;
+val get_block_vertical_spacing : unit -> natural;;
+
+val set_block_port_width : natural -> unit;;
+val set_block_port_height : natural -> unit;;
+val set_block_geometry_magnification : natural -> unit;;
+val get_block_port_width : unit -> natural;;
+val get_block_port_height : unit -> natural;;
+val get_block_geometry_magnification : unit -> natural;;
+
+val get_not_yet_translated_mark : unit -> string;;
+
+val set_model_target_ident : string -> unit;;
+val get_model_target_ident : unit -> string;;
+
+(** Internal usage. *)
+val get_mean_block_bindings : unit -> Mdl_basics.natural;;
+val get_max_block_types : unit -> natural;;
+val get_mean_block_parameters : unit -> natural;;
+
+val get_interface_source_file_suffix : unit -> suffix
+;;
+val get_interface_compiled_file_suffix : unit -> suffix
+;;
+val get_implementation_source_file_suffix : unit -> suffix
+;;
+val get_implementation_compiled_file_suffix : unit -> suffix
+;;

@@ -1,0 +1,53 @@
+(***********************************************************************)
+(*                                                                     *)
+(*                        SciCos compiler                              *)
+(*                                                                     *)
+(*            Pierre Weis                                              *)
+(*                                                                     *)
+(*                               INRIA Rocquencourt                    *)
+(*                                                                     *)
+(*  Copyright 2011 INRIA                                               *)
+(*  Distributed only by permission.                                    *)
+(*                                                                     *)
+(***********************************************************************)
+
+(* $Id$ *)
+
+open Mdl_ast
+open Mdl_basics_explicit_ast
+open Mdl_implementation_explicit_ast
+open Instructions
+;;
+
+let translation_error mesg =
+  Say.fatal_error (Printf.sprintf "Translation: %s" mesg)
+;;
+
+type genr_info = {
+  block_arguments : explicit_binding_table; (* Mdl_implementation_explicit_ast *)
+  block_ports_description : explicit_ports_description;
+  block_explicit_type : explicit_block_type;
+  block_explicit_name : explicit_block_name;
+}
+;;
+
+type block_translator = scicoslab_block_ident -> genr_info -> code;;
+
+let translator_table =
+  (Hashtbl.create 253 :
+   (explicit_block_type, block_translator) Hash_table.t)
+;;
+
+let add_translator explicit_block_type block_translator =
+  if Hashtbl.mem translator_table explicit_block_type then
+    translation_error
+      (Printf.sprintf
+         "Multiple definition of translator for block %s"
+        (Mdl_basics_to_explicit_ast.string_of_explicit_block_type
+           explicit_block_type)) else
+  Hashtbl.add translator_table explicit_block_type block_translator
+;;
+
+let find_translator explicit_block_type =
+  Hashtbl.find translator_table explicit_block_type
+;;

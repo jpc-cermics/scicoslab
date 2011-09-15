@@ -1,0 +1,78 @@
+#*********************************************************************#
+#                                                                     #
+#                        SciCos compiler                              #
+#                                                                     #
+#            Pierre Weis                                              #
+#                                                                     #
+#                               INRIA Rocquencourt                    #
+#                                                                     #
+#  Copyright 2010 INRIA                                               #
+#  Distributed only by permission.                                    #
+#                                                                     #
+#*********************************************************************#
+
+# We can register here what we know we must do, so that others can pick
+# something to do in case of unbearable inactivity period :)
+
+# $Id: Exp $
+
+2011-03-14:
+  - Define a virtual grid to position blocks into synthesized (super)
+  blocks. This should be either,
+  * some percentage of the entire screen,
+  * or a multiple of a basic measure (such as the size of a simple block).
+
+2010-08-23:
+  - Les blocks de type SubSystem (le BlockType est le type SubSystem) ont une
+    structure particulière.
+  - Ils ont un champ SourceType qui vient du champ MaskType.
+  - On référence ces blocks à l'aide d'un block de type Reference
+    (le champ SourceBlock donne l'adresse du block dans la palette:
+     p.e. "simulink/Lookup\n Tables/Cosine"
+     le champ SourceType donne le type du SubSystem par exemple "Sine and Cosine")
+  - Tout block Reference dans un fichier mdl reference un block de type SubSystem
+    ou S-Function présent dans le fichier blocklist.mdl (jamais un block M-S-Function).
+  - Un fichier MDL peut comprendre des blocks de type S-function ou SubSystem
+  définis dans le fichier MDL lui-même.
+  - Un block builtin est utilisé sans référence (sans SourceType ni SourceBlock).
+
+2010-07-22:
+  - Create a dummy block for unknown blocks ?
+  - Create a type for blocks that will discriminate between
+    * regular blocks
+    * reference blocks
+      (a reference block is just a reference to a library block, which is a
+      subsystem block, defined in a builtin blocks file)
+    * subsystem blocks (a recursive block with system/subsystems)
+
+2010-06-29:
+  - Write a very simple working testbed: a working simulink model with its
+    mdl file and its working corresponding scicos input file.
+    This could be done for all elementary simuliknk bocks to get a really
+    exhaustive testbed for basic blocks.
+
+    We need the result of a very simple but useful exercise for you all, you
+    great scicosers under the sun: please write an extremely simple simulink
+    model to run as a testbed example for the translator.
+
+    - I suggest a most trivial electric circuit, for instance a generator
+      connected to a resistance. If this example is meaningful (I mean if it
+      can be easily worked out in both simulink and scicos), then do the
+      following:
+
+    - Define it in simulink as simply as possible (no fancy fonts or line
+      colors, nor annotations nor the like); extract the MDL as file
+      circuit.mdl.
+
+    - Define the same electric circuit in scicoslab and export it as well as
+      circuit.scs (I do not remember the relevant extension for scicos model
+      export files).
+
+    This way we can hopefully have an example of input MSL file and
+    translator output file (a correct scicos input file) that we can try to
+    reproduce in our mdl2scicos translator.
+
+    Could you do that for tomorrow ?
+
+2010-09-04:
+  - Create a directory in test to store the various mdl file examples.

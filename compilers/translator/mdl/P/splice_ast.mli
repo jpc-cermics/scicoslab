@@ -1,0 +1,36 @@
+(***********************************************************************)
+(*                                                                     *)
+(*                        SciCos compiler                              *)
+(*                                                                     *)
+(*            Pierre Weis                                              *)
+(*                                                                     *)
+(*                               INRIA Rocquencourt                    *)
+(*                                                                     *)
+(*  Copyright 2009 INRIA                                               *)
+(*  Distributed only by permission.                                    *)
+(*                                                                     *)
+(***********************************************************************)
+
+(* $Id: parsetree.mli,v 1.2 2011-04-11 15:07:14 weis Exp $ *)
+
+open Deep_ast;;
+(* For unop and binop and label *)
+
+type expression =
+   | S_colon
+   | S_dollar
+   | S_number of string
+   | S_matrix of expression list
+   | S_variable of string
+   | S_parameter of int
+   | S_if of expression * expression * expression
+   | S_unary of unop * expression
+   | S_binary of binop * expression * expression
+   | S_ternary of ternop * expression * expression * expression
+   | S_quaternary of quaternop * expression * expression * expression * expression
+   | S_apply of expression * expression list
+   | S_record_access of expression * label
+   | S_paren of expression
+   | S_bracket of expression
+   | S_splice of expression
+;;

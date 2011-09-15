@@ -1,0 +1,85 @@
+(***********************************************************************)
+(*                                                                     *)
+(*                        SciCos compiler                              *)
+(*                                                                     *)
+(*            Pierre Weis                                              *)
+(*                                                                     *)
+(*                               INRIA Rocquencourt                    *)
+(*                                                                     *)
+(*  Copyright 2011 INRIA                                               *)
+(*  Distributed only by permission.                                    *)
+(*                                                                     *)
+(***********************************************************************)
+
+(* $Id$ *)
+
+open Mdl_block_types
+open Mdl_basics_explicit_ast
+open Concat_list
+open Instructions
+open Genr_utils
+open Genr_utilities
+open Genr_block
+;;
+
+let genr_comparison const block_id desc =
+
+  let op = Genr_utilities.get_relop desc "relop"
+  and zcr = Genr_utilities.get_zero_crossing desc
+  and out_data_type = Genr_utilities.get_out_data_type desc in
+
+  let in_port_name = "in"
+  and out_port_name = "out"
+  and constant_name = "constant"
+  and relational_name = "relational" in
+
+  let in_port = Genr_utilities.in_port_in_scsm0 in_port_name "1" (0, 0) in
+  let out_port = Genr_utilities.out_port_in_scsm0 out_port_name "1" (2, 0) in
+  let constant =
+    Genr_utilities.
+    add_block_body_in_scsm0 constant_name
+      (genr_instructions_for (Explicit_block_type Constant)
+         [Scicos_arg "C", Scicos_value const] [] blk0 desc)
+      (0, 1) in
+
+  let relational =
+    let scicos_block_type = Sbt "RELATIONALOP" in
+
+    let relational_body =
+      let scicos_parameters =
+        (Si "rule", Sv op), [
+        (Si "zcr", Sv zcr);
+        (Si "Datatype", Sv out_data_type);
+      ] in
+      [
+        Instantiate_block (block_id, scicos_block_type);
+        Set_block_parameters (block_id, scicos_parameters);
+      ] in
+
+    add_block_body_in_scsm0 relational_name relational_body (1, 0) in
+
+  let links = [
+    Genr_utilities.
+    add_link_in_scsm0 constant_name 1 relational_name 2 [];
+    add_link_in_scsm0 in_port_name 1 relational_name 1 [];
+    add_link_in_scsm0 relational_name 1 out_port_name 1 [];
+  ] in
+
+  let super_body = [
+    in_port;
+    out_port;
+    constant;
+    relational;
+    links;
+  ] in
+
+  super_block_in_scsm0 block_id super_body
+;;
+
+let genr block_id desc =
+  let const = get_value_string desc "const" in
+  genr_comparison const block_id desc
+;;
+
+add_translator (Explicit_block_source_type "Compare To Constant") genr
+;;

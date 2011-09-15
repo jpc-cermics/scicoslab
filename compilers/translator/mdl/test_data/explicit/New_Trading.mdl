@@ -1,0 +1,5376 @@
+Model {
+  Name			  "New_Trading"
+  Version		  7.1
+  MdlSubVersion		  0
+  GraphicalInterface {
+    NumRootInports	    0
+    NumRootOutports	    0
+    ParameterArgumentNames  ""
+    ComputedModelVersion    "1.248"
+    NumModelReferences	    0
+    NumTestPointedSignals   0
+  }
+  SavedCharacterEncoding  "ibm-5348_P100-1997"
+  SaveDefaultBlockParams  on
+  SampleTimeColors	  off
+  LibraryLinkDisplay	  "none"
+  WideLines		  off
+  ShowLineDimensions	  off
+  ShowPortDataTypes	  off
+  ShowLoopsOnError	  on
+  IgnoreBidirectionalLines off
+  ShowStorageClass	  off
+  ShowTestPointIcons	  on
+  ShowSignalResolutionIcons on
+  ShowViewerIcons	  on
+  SortedOrder		  off
+  ExecutionContextIcon	  off
+  ShowLinearizationAnnotations on
+  ScopeRefreshTime	  0.035000
+  OverrideScopeRefreshTime on
+  DisableAllScopes	  off
+  DataTypeOverride	  "UseLocalSettings"
+  MinMaxOverflowLogging	  "UseLocalSettings"
+  MinMaxOverflowArchiveMode "Overwrite"
+  BlockNameDataTip	  off
+  BlockParametersDataTip  off
+  BlockDescriptionStringDataTip	off
+  ToolBar		  on
+  StatusBar		  on
+  BrowserShowLibraryLinks off
+  BrowserLookUnderMasks	  off
+  Created		  "Fri Oct 05 15:58:53 2007"
+  Creator		  "ramin"
+  UpdateHistory		  "UpdateHistoryNever"
+  ModifiedByFormat	  "%<Auto>"
+  LastModifiedBy	  "ramin"
+  ModifiedDateFormat	  "%<Auto>"
+  LastModifiedDate	  "Sat Dec 25 18:02:12 2010"
+  RTWModifiedTimeStamp	  0
+  ModelVersionFormat	  "1.%<AutoIncrement:248>"
+  ConfigurationManager	  "None"
+  SimulationMode	  "normal"
+  LinearizationMsg	  "none"
+  Profile		  off
+  ParamWorkspaceSource	  "MATLABWorkspace"
+  AccelSystemTargetFile	  "accel.tlc"
+  AccelTemplateMakefile	  "accel_default_tmf"
+  AccelMakeCommand	  "make_rtw"
+  TryForcingSFcnDF	  off
+  RecordCoverage	  off
+  CovPath		  "/"
+  CovSaveName		  "covdata"
+  CovMetricSettings	  "dw"
+  CovNameIncrementing	  off
+  CovHtmlReporting	  on
+  covSaveCumulativeToWorkspaceVar on
+  CovSaveSingleToWorkspaceVar on
+  CovCumulativeVarName	  "covCumulativeData"
+  CovCumulativeReport	  off
+  CovReportOnPause	  on
+  CovModelRefEnable	  "Off"
+  ExtModeBatchMode	  off
+  ExtModeEnableFloating	  on
+  ExtModeTrigType	  "manual"
+  ExtModeTrigMode	  "normal"
+  ExtModeTrigPort	  "1"
+  ExtModeTrigElement	  "any"
+  ExtModeTrigDuration	  1000
+  ExtModeTrigDurationFloating "auto"
+  ExtModeTrigHoldOff	  0
+  ExtModeTrigDelay	  0
+  ExtModeTrigDirection	  "rising"
+  ExtModeTrigLevel	  0
+  ExtModeArchiveMode	  "off"
+  ExtModeAutoIncOneShot	  off
+  ExtModeIncDirWhenArm	  off
+  ExtModeAddSuffixToVar	  off
+  ExtModeWriteAllDataToWs off
+  ExtModeArmWhenConnect	  on
+  ExtModeSkipDownloadWhenConnect off
+  ExtModeLogAll		  on
+  ExtModeAutoUpdateStatusClock on
+  BufferReuse		  on
+  ShowModelReferenceBlockVersion off
+  ShowModelReferenceBlockIO off
+  Array {
+    Type		    "Handle"
+    Dimension		    1
+    Simulink.ConfigSet {
+      $ObjectID		      1
+      Version		      "1.4.0"
+      Array {
+	Type			"Handle"
+	Dimension		7
+	Simulink.SolverCC {
+	  $ObjectID		  2
+	  Version		  "1.4.0"
+	  StartTime		  "0.0"
+	  StopTime		  "inf"
+	  AbsTol		  "auto"
+	  FixedStep		  "auto"
+	  InitialStep		  "auto"
+	  MaxNumMinSteps	  "-1"
+	  MaxOrder		  5
+	  ZcThreshold		  "auto"
+	  ConsecutiveZCsStepRelTol "10*128*eps"
+	  MaxConsecutiveZCs	  "1000"
+	  ExtrapolationOrder	  4
+	  NumberNewtonIterations  1
+	  MaxStep		  "auto"
+	  MinStep		  "auto"
+	  MaxConsecutiveMinStep	  "1"
+	  RelTol		  "1e-3"
+	  SolverMode		  "Auto"
+	  Solver		  "ode45"
+	  SolverName		  "ode45"
+	  ShapePreserveControl	  "DisableAll"
+	  ZeroCrossControl	  "UseLocalSettings"
+	  ZeroCrossAlgorithm	  "Non-adaptive"
+	  AlgebraicLoopSolver	  "TrustRegion"
+	  SolverResetMethod	  "Fast"
+	  PositivePriorityOrder	  off
+	  AutoInsertRateTranBlk	  off
+	  SampleTimeConstraint	  "Unconstrained"
+	  InsertRTBMode		  "Whenever possible"
+	}
+	Simulink.DataIOCC {
+	  $ObjectID		  3
+	  Version		  "1.4.0"
+	  Decimation		  "1"
+	  ExternalInput		  "[t, u]"
+	  FinalStateName	  "xFinal"
+	  InitialState		  "xInitial"
+	  LimitDataPoints	  on
+	  MaxDataPoints		  "1000"
+	  LoadExternalInput	  off
+	  LoadInitialState	  off
+	  SaveFinalState	  off
+	  SaveFormat		  "Array"
+	  SaveOutput		  off
+	  SaveState		  off
+	  SignalLogging		  on
+	  InspectSignalLogs	  off
+	  SaveTime		  off
+	  StateSaveName		  "xout"
+	  TimeSaveName		  "tout"
+	  OutputSaveName	  "yout"
+	  SignalLoggingName	  "logsout"
+	  OutputOption		  "RefineOutputTimes"
+	  OutputTimes		  "[]"
+	  Refine		  "1"
+	}
+	Simulink.OptimizationCC {
+	  $ObjectID		  4
+	  Array {
+	    Type		    "Cell"
+	    Dimension		    5
+	    Cell		    "ZeroExternalMemoryAtStartup"
+	    Cell		    "ZeroInternalMemoryAtStartup"
+	    Cell		    "InitFltsAndDblsToZero"
+	    Cell		    "OptimizeModelRefInitCode"
+	    Cell		    "NoFixptDivByZeroProtection"
+	    PropName		    "DisabledProps"
+	  }
+	  Version		  "1.4.0"
+	  BlockReduction	  on
+	  BooleanDataType	  on
+	  ConditionallyExecuteInputs on
+	  InlineParams		  off
+	  InlineInvariantSignals  on
+	  OptimizeBlockIOStorage  on
+	  BufferReuse		  on
+	  EnhancedBackFolding	  off
+	  EnforceIntegerDowncast  on
+	  ExpressionFolding	  on
+	  ExpressionDepthLimit	  2147483647
+	  FoldNonRolledExpr	  on
+	  LocalBlockOutputs	  on
+	  RollThreshold		  5
+	  SystemCodeInlineAuto	  off
+	  StateBitsets		  off
+	  DataBitsets		  off
+	  UseTempVars		  off
+	  ZeroExternalMemoryAtStartup on
+	  ZeroInternalMemoryAtStartup on
+	  InitFltsAndDblsToZero	  on
+	  NoFixptDivByZeroProtection off
+	  EfficientFloat2IntCast  off
+	  OptimizeModelRefInitCode off
+	  LifeSpan		  "inf"
+	  BufferReusableBoundary  on
+	  SimCompilerOptimization "Off"
+	  AccelVerboseBuild	  off
+	}
+	Simulink.DebuggingCC {
+	  $ObjectID		  5
+	  Version		  "1.4.0"
+	  RTPrefix		  "error"
+	  ConsistencyChecking	  "none"
+	  ArrayBoundsChecking	  "none"
+	  SignalInfNanChecking	  "none"
+	  SignalRangeChecking	  "none"
+	  ReadBeforeWriteMsg	  "UseLocalSettings"
+	  WriteAfterWriteMsg	  "UseLocalSettings"
+	  WriteAfterReadMsg	  "UseLocalSettings"
+	  AlgebraicLoopMsg	  "warning"
+	  ArtificialAlgebraicLoopMsg "warning"
+	  SaveWithDisabledLinksMsg "warning"
+	  SaveWithParameterizedLinksMsg	"none"
+	  CheckSSInitialOutputMsg on
+	  CheckExecutionContextPreStartOutputMsg off
+	  CheckExecutionContextRuntimeOutputMsg	off
+	  SignalResolutionControl "TryResolveAllWithWarning"
+	  BlockPriorityViolationMsg "warning"
+	  MinStepSizeMsg	  "warning"
+	  TimeAdjustmentMsg	  "none"
+	  MaxConsecutiveZCsMsg	  "error"
+	  SolverPrmCheckMsg	  "warning"
+	  InheritedTsInSrcMsg	  "warning"
+	  DiscreteInheritContinuousMsg "warning"
+	  MultiTaskDSMMsg	  "warning"
+	  MultiTaskCondExecSysMsg "none"
+	  MultiTaskRateTransMsg	  "error"
+	  SingleTaskRateTransMsg  "none"
+	  TasksWithSamePriorityMsg "warning"
+	  SigSpecEnsureSampleTimeMsg "warning"
+	  CheckMatrixSingularityMsg "none"
+	  IntegerOverflowMsg	  "warning"
+	  Int32ToFloatConvMsg	  "warning"
+	  ParameterDowncastMsg	  "error"
+	  ParameterOverflowMsg	  "error"
+	  ParameterUnderflowMsg	  "none"
+	  ParameterPrecisionLossMsg "warning"
+	  ParameterTunabilityLossMsg "warning"
+	  UnderSpecifiedDataTypeMsg "none"
+	  UnnecessaryDatatypeConvMsg "none"
+	  VectorMatrixConversionMsg "none"
+	  InvalidFcnCallConnMsg	  "error"
+	  FcnCallInpInsideContextMsg "Use local settings"
+	  SignalLabelMismatchMsg  "none"
+	  UnconnectedInputMsg	  "warning"
+	  UnconnectedOutputMsg	  "warning"
+	  UnconnectedLineMsg	  "warning"
+	  SFcnCompatibilityMsg	  "none"
+	  UniqueDataStoreMsg	  "none"
+	  BusObjectLabelMismatch  "warning"
+	  RootOutportRequireBusObject "warning"
+	  AssertControl		  "UseLocalSettings"
+	  EnableOverflowDetection off
+	  ModelReferenceIOMsg	  "none"
+	  ModelReferenceVersionMismatchMessage "none"
+	  ModelReferenceIOMismatchMessage "none"
+	  ModelReferenceCSMismatchMessage "none"
+	  ModelReferenceSimTargetVerbose off
+	  UnknownTsInhSupMsg	  "warning"
+	  ModelReferenceDataLoggingMessage "warning"
+	  ModelReferenceSymbolNameMessage "warning"
+	  ModelReferenceExtraNoncontSigs "error"
+	  StateNameClashWarn	  "warning"
+	  StrictBusMsg		  "None"
+	  LoggingUnavailableSignals "error"
+	  BlockIODiagnostic	  "none"
+	}
+	Simulink.HardwareCC {
+	  $ObjectID		  6
+	  Version		  "1.4.0"
+	  ProdBitPerChar	  8
+	  ProdBitPerShort	  16
+	  ProdBitPerInt		  32
+	  ProdBitPerLong	  32
+	  ProdIntDivRoundTo	  "Undefined"
+	  ProdEndianess		  "Unspecified"
+	  ProdWordSize		  32
+	  ProdShiftRightIntArith  on
+	  ProdHWDeviceType	  "32-bit Generic"
+	  TargetBitPerChar	  8
+	  TargetBitPerShort	  16
+	  TargetBitPerInt	  32
+	  TargetBitPerLong	  32
+	  TargetShiftRightIntArith on
+	  TargetIntDivRoundTo	  "Undefined"
+	  TargetEndianess	  "Unspecified"
+	  TargetWordSize	  32
+	  TargetTypeEmulationWarnSuppressLevel 0
+	  TargetPreprocMaxBitsSint 32
+	  TargetPreprocMaxBitsUint 32
+	  TargetHWDeviceType	  "Specified"
+	  TargetUnknown		  off
+	  ProdEqTarget		  on
+	}
+	Simulink.ModelReferenceCC {
+	  $ObjectID		  7
+	  Version		  "1.4.0"
+	  UpdateModelReferenceTargets "IfOutOfDateOrStructuralChange"
+	  CheckModelReferenceTargetMessage "error"
+	  ModelReferenceNumInstancesAllowed "Multi"
+	  ModelReferenceSigSizeVariationType "Always allowed"
+	  ModelReferencePassRootInputsByReference on
+	  ModelReferenceMinAlgLoopOccurrences off
+	}
+	Simulink.RTWCC {
+	  $BackupClass		  "Simulink.RTWCC"
+	  $ObjectID		  8
+	  Array {
+	    Type		    "Cell"
+	    Dimension		    1
+	    Cell		    "IncludeHyperlinkInReport"
+	    PropName		    "DisabledProps"
+	  }
+	  Version		  "1.4.0"
+	  SystemTargetFile	  "grt.tlc"
+	  GenCodeOnly		  off
+	  MakeCommand		  "make_rtw"
+	  GenerateMakefile	  on
+	  TemplateMakefile	  "grt_default_tmf"
+	  GenerateReport	  off
+	  SaveLog		  off
+	  RTWVerbose		  on
+	  RetainRTWFile		  off
+	  ProfileTLC		  off
+	  TLCDebug		  off
+	  TLCCoverage		  off
+	  TLCAssert		  off
+	  ProcessScriptMode	  "Default"
+	  ConfigurationMode	  "Optimized"
+	  ConfigAtBuild		  off
+	  IncludeHyperlinkInReport off
+	  LaunchReport		  off
+	  TargetLang		  "C"
+	  IncludeBusHierarchyInRTWFileBlockHierarchyMap	off
+	  IncludeERTFirstTime	  on
+	  GenerateTraceInfo	  off
+	  GenerateTraceReport	  off
+	  GenerateTraceReportSl	  off
+	  GenerateTraceReportSf	  off
+	  GenerateTraceReportEml  off
+	  GenerateCodeInfo	  off
+	  RTWCompilerOptimization "Off"
+	  Array {
+	    Type		    "Handle"
+	    Dimension		    2
+	    Simulink.CodeAppCC {
+	      $ObjectID		      9
+	      Array {
+		Type			"Cell"
+		Dimension		9
+		Cell			"IgnoreCustomStorageClasses"
+		Cell			"InsertBlockDesc"
+		Cell			"SFDataObjDesc"
+		Cell			"SimulinkDataObjDesc"
+		Cell			"DefineNamingRule"
+		Cell			"SignalNamingRule"
+		Cell			"ParamNamingRule"
+		Cell			"InlinedPrmAccess"
+		Cell			"CustomSymbolStr"
+		PropName		"DisabledProps"
+	      }
+	      Version		      "1.4.0"
+	      ForceParamTrailComments off
+	      GenerateComments	      on
+	      IgnoreCustomStorageClasses on
+	      IncHierarchyInIds	      off
+	      MaxIdLength	      31
+	      PreserveName	      off
+	      PreserveNameWithParent  off
+	      ShowEliminatedStatement off
+	      IncAutoGenComments      off
+	      SimulinkDataObjDesc     off
+	      SFDataObjDesc	      off
+	      IncDataTypeInIds	      off
+	      MangleLength	      1
+	      CustomSymbolStrGlobalVar "$R$N$M"
+	      CustomSymbolStrType     "$N$R$M"
+	      CustomSymbolStrField    "$N$M"
+	      CustomSymbolStrFcn      "$R$N$M$F"
+	      CustomSymbolStrBlkIO    "rtb_$N$M"
+	      CustomSymbolStrTmpVar   "$N$M"
+	      CustomSymbolStrMacro    "$R$N$M"
+	      DefineNamingRule	      "None"
+	      ParamNamingRule	      "None"
+	      SignalNamingRule	      "None"
+	      InsertBlockDesc	      off
+	      SimulinkBlockComments   on
+	      EnableCustomComments    off
+	      InlinedPrmAccess	      "Literals"
+	      ReqsInCode	      off
+	    }
+	    Simulink.GRTTargetCC {
+	      $BackupClass	      "Simulink.TargetCC"
+	      $ObjectID		      10
+	      Array {
+		Type			"Cell"
+		Dimension		12
+		Cell			"IncludeMdlTerminateFcn"
+		Cell			"CombineOutputUpdateFcns"
+		Cell			"SuppressErrorStatus"
+		Cell			"ERTCustomFileBanners"
+		Cell			"GenerateSampleERTMain"
+		Cell			"MultiInstanceERTCode"
+		Cell			"PurelyIntegerCode"
+		Cell			"SupportNonFinite"
+		Cell			"SupportComplex"
+		Cell			"SupportAbsoluteTime"
+		Cell			"SupportContinuousTime"
+		Cell			"SupportNonInlinedSFcns"
+		PropName		"DisabledProps"
+	      }
+	      Version		      "1.4.0"
+	      TargetFcnLib	      "ansi_tfl_tmw.mat"
+	      TargetLibSuffix	      ""
+	      TargetPreCompLibLocation ""
+	      TargetFunctionLibrary   "ANSI_C"
+	      UtilityFuncGeneration   "Auto"
+	      GenerateFullHeader      on
+	      GenerateSampleERTMain   off
+	      GenerateTestInterfaces  off
+	      IsPILTarget	      off
+	      ModelReferenceCompliant on
+	      CompOptLevelCompliant   on
+	      IncludeMdlTerminateFcn  on
+	      CombineOutputUpdateFcns off
+	      SuppressErrorStatus     off
+	      ERTFirstTimeCompliant   off
+	      IncludeFileDelimiter    "Auto"
+	      ERTCustomFileBanners    off
+	      SupportAbsoluteTime     on
+	      LogVarNameModifier      "rt_"
+	      MatFileLogging	      on
+	      MultiInstanceERTCode    off
+	      SupportNonFinite	      on
+	      SupportComplex	      on
+	      PurelyIntegerCode	      off
+	      SupportContinuousTime   on
+	      SupportNonInlinedSFcns  on
+	      EnableShiftOperators    on
+	      ParenthesesLevel	      "Nominal"
+	      PortableWordSizes	      off
+	      ModelStepFunctionPrototypeControlCompliant off
+	      AutosarCompliant	      off
+	      ExtMode		      off
+	      ExtModeStaticAlloc      off
+	      ExtModeTesting	      off
+	      ExtModeStaticAllocSize  1000000
+	      ExtModeTransport	      0
+	      ExtModeMexFile	      "ext_comm"
+	      ExtModeIntrfLevel	      "Level1"
+	      RTWCAPISignals	      off
+	      RTWCAPIParams	      off
+	      RTWCAPIStates	      off
+	      GenerateASAP2	      off
+	    }
+	    PropName		    "Components"
+	  }
+	}
+	PropName		"Components"
+      }
+      Name		      "Configuration"
+      CurrentDlgPage	      "Data Import//Export"
+    }
+    PropName		    "ConfigurationSets"
+  }
+  Simulink.ConfigSet {
+    $PropName		    "ActiveConfigurationSet"
+    $ObjectID		    1
+  }
+  BlockDefaults {
+    Orientation		    "right"
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    NamePlacement	    "normal"
+    FontName		    "Helvetica"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+    ShowName		    on
+  }
+  BlockParameterDefaults {
+    Block {
+      BlockType		      Demux
+      Outputs		      "4"
+      DisplayOption	      "none"
+      BusSelectionMode	      off
+    }
+    Block {
+      BlockType		      Display
+      Format		      "short"
+      Decimation	      "10"
+      Floating		      off
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Inport
+      Port		      "1"
+      UseBusObject	      off
+      BusObject		      "BusObject"
+      BusOutputAsStruct	      off
+      PortDimensions	      "-1"
+      SampleTime	      "-1"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      DataType		      "auto"
+      OutDataType	      "fixdt(1,16,0)"
+      OutScaling	      "[]"
+      OutDataTypeStr	      "Inherit: auto"
+      SignalType	      "auto"
+      SamplingMode	      "auto"
+      LatchByDelayingOutsideSignal off
+      LatchByCopyingInsideSignal off
+      Interpolate	      on
+    }
+    Block {
+      BlockType		      Logic
+      Operator		      "AND"
+      Inputs		      "2"
+      IconShape		      "rectangular"
+      AllPortsSameDT	      on
+      OutDataTypeMode	      "Logical (see Configuration Parameters: Optimization)"
+      LogicDataType	      "uint(8)"
+      OutDataTypeStr	      "Inherit: Logical (see Configuration Parameters: Optimization)"
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Mux
+      Inputs		      "4"
+      DisplayOption	      "none"
+      UseBusObject	      off
+      BusObject		      "BusObject"
+      NonVirtualBus	      off
+    }
+    Block {
+      BlockType		      Outport
+      Port		      "1"
+      UseBusObject	      off
+      BusObject		      "BusObject"
+      BusOutputAsStruct	      off
+      PortDimensions	      "-1"
+      SampleTime	      "-1"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      DataType		      "auto"
+      OutDataType	      "fixdt(1,16,0)"
+      OutScaling	      "[]"
+      OutDataTypeStr	      "Inherit: auto"
+      SignalType	      "auto"
+      SamplingMode	      "auto"
+      OutputWhenDisabled      "held"
+      InitialOutput	      "[]"
+    }
+    Block {
+      BlockType		      "S-Function"
+      FunctionName	      "system"
+      SFunctionModules	      "''"
+      PortCounts	      "[]"
+      SFunctionDeploymentMode off
+    }
+    Block {
+      BlockType		      Stop
+    }
+    Block {
+      BlockType		      SubSystem
+      ShowPortLabels	      "FromPortIcon"
+      Permissions	      "ReadWrite"
+      PermitHierarchicalResolution "All"
+      TreatAsAtomicUnit	      off
+      CheckFcnCallInpInsideContextMsg off
+      SystemSampleTime	      "-1"
+      RTWFcnNameOpts	      "Auto"
+      RTWFileNameOpts	      "Auto"
+      RTWMemSecFuncInitTerm   "Inherit from model"
+      RTWMemSecFuncExecute    "Inherit from model"
+      RTWMemSecDataConstants  "Inherit from model"
+      RTWMemSecDataInternal   "Inherit from model"
+      RTWMemSecDataParameters "Inherit from model"
+      SimViewingDevice	      off
+      DataTypeOverride	      "UseLocalSettings"
+      MinMaxOverflowLogging   "UseLocalSettings"
+    }
+    Block {
+      BlockType		      Switch
+      Criteria		      "u2 >= Threshold"
+      Threshold		      "0"
+      InputSameDT	      on
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeMode	      "Inherit via internal rule"
+      OutDataType	      "fixdt(1,16,0)"
+      OutScaling	      "[]"
+      OutDataTypeStr	      "Inherit: Inherit via internal rule"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      ZeroCross		      on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      ToWorkspace
+      VariableName	      "simulink_output"
+      MaxDataPoints	      "1000"
+      Decimation	      "1"
+      SampleTime	      "0"
+      FixptAsFi		      off
+    }
+    Block {
+      BlockType		      Terminator
+    }
+    Block {
+      BlockType		      TriggerPort
+      TriggerType	      "rising"
+      StatesWhenEnabling      "inherit"
+      ShowOutputPort	      off
+      OutputDataType	      "auto"
+      SampleTimeType	      "triggered"
+      SampleTime	      "1"
+      ZeroCross		      on
+    }
+    Block {
+      BlockType		      Constant
+      Value		      "1"
+      VectorParams1D	      on
+      SamplingMode	      "Sample based"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeMode	      "Inherit from 'Constant value'"
+      OutDataType	      "fixdt(1,16,0)"
+      ConRadixGroup	      "Use specified scaling"
+      OutScaling	      "[]"
+      OutDataTypeStr	      "Inherit: Inherit from 'Constant value'"
+      SampleTime	      "inf"
+      FramePeriod	      "inf"
+    }
+    Block {
+      BlockType		      DiscretePulseGenerator
+      PulseType		      "Sample based"
+      TimeSource	      "Use simulation time"
+      Amplitude		      "1"
+      Period		      "2"
+      PulseWidth	      "1"
+      PhaseDelay	      "0"
+      SampleTime	      "1"
+      VectorParams1D	      on
+    }
+    Block {
+      BlockType		      RelationalOperator
+      Operator		      ">="
+      InputSameDT	      on
+      LogicOutDataTypeMode    "Logical (see Configuration Parameters: Optimization)"
+      LogicDataType	      "uint(8)"
+      OutDataTypeStr	      "Inherit: Logical (see Configuration Parameters: Optimization)"
+      ZeroCross		      on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      UniformRandomNumber
+      Minimum		      "-1"
+      Maximum		      "1"
+      Seed		      "0"
+      SampleTime	      "-1"
+      VectorParams1D	      on
+    }
+  }
+  AnnotationDefaults {
+    HorizontalAlignment	    "center"
+    VerticalAlignment	    "middle"
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    FontName		    "Helvetica"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+    UseDisplayTextAsClickCallback off
+  }
+  LineDefaults {
+    FontName		    "Helvetica"
+    FontSize		    9
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+  }
+  System {
+    Name		    "New_Trading"
+    Location		    [6, 82, 1087, 691]
+    Open		    on
+    ModelBrowserVisibility  off
+    ModelBrowserWidth	    200
+    ScreenColor		    "white"
+    PaperOrientation	    "landscape"
+    PaperPositionMode	    "auto"
+    PaperType		    "a4letter"
+    PaperUnits		    "centimeters"
+    TiledPaperMargins	    [0.500000, 0.500000, 0.500000, 0.500000]
+    TiledPageScale	    1
+    ShowPageBoundaries	    off
+    ZoomFactor		    "100"
+    ReportName		    "simulink-default.rpt"
+    Block {
+      BlockType		      UniformRandomNumber
+      Name		      "Activate"
+      Position		      [125, 174, 155, 206]
+      BackgroundColor	      "yellow"
+      SampleTime	      "0"
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Controller"
+      Ports		      [9, 38, 0, 1]
+      Position		      [455, 262, 540, 648]
+      BackgroundColor	      "gray"
+      PermitHierarchicalResolution "ExplicitOnly"
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      MaskType		      "Stateflow"
+      MaskDescription	      "Stateflow diagram"
+      MaskDisplay	      "plot(sf('Private','sfblk','xIcon'),sf('Private','sfblk','yIcon'));text(0.5,0,sf('Private', 'sfblk', 'tIcon'),'HorizontalAl','Center','VerticalAl','Bottom');"
+      MaskSelfModifiable      on
+      MaskIconFrame	      off
+      MaskIconOpaque	      off
+      MaskIconRotate	      "none"
+      MaskIconUnits	      "autoscale"
+      System {
+	Name			"Controller"
+	Location		[257, 457, 812, 717]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"A4"
+	PaperUnits		"centimeters"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "ts1"
+	  Position		  [20, 101, 40, 119]
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "ts2"
+	  Position		  [20, 136, 40, 154]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "ts3"
+	  Position		  [20, 171, 40, 189]
+	  Port			  "3"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "ts4"
+	  Position		  [20, 206, 40, 224]
+	  Port			  "4"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "ts5"
+	  Position		  [20, 246, 40, 264]
+	  Port			  "5"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "ts6"
+	  Position		  [20, 281, 40, 299]
+	  Port			  "6"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "ts7"
+	  Position		  [20, 316, 40, 334]
+	  Port			  "7"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "ts8"
+	  Position		  [20, 351, 40, 369]
+	  Port			  "8"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "delay"
+	  Position		  [20, 386, 40, 404]
+	  Port			  "9"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  TriggerPort
+	  Name			  " input events "
+	  Ports			  [0, 1]
+	  Position		  [20, 426, 40, 444]
+	  TriggerType		  "either"
+	  ShowOutputPort	  on
+	}
+	Block {
+	  BlockType		  Demux
+	  Name			  " Demux "
+	  Ports			  [1, 1]
+	  Position		  [270, 1430, 320, 1470]
+	  Outputs		  "1"
+	}
+	Block {
+	  BlockType		  "S-Function"
+	  Name			  " SFunction "
+	  Tag			  "Stateflow S-Function New_Trading 1"
+	  Ports			  [10, 39]
+	  Position		  [180, 120, 230, 920]
+	  FunctionName		  "sf_sfun"
+	  PortCounts		  "[10 39]"
+	  EnableBusSupport	  off
+	  Port {
+	    PortNumber		    2
+	    Name		    "a1"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    3
+	    Name		    "b1"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    4
+	    Name		    "c1"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    5
+	    Name		    "d1"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    6
+	    Name		    "e1"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    7
+	    Name		    "f1"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    8
+	    Name		    "g1"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    9
+	    Name		    "i1"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    10
+	    Name		    "k1"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    11
+	    Name		    "m1"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    12
+	    Name		    "n1"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    13
+	    Name		    "p1"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    14
+	    Name		    "q1"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    15
+	    Name		    "r1"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    16
+	    Name		    "s1"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    17
+	    Name		    "t1"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    18
+	    Name		    "v1"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    19
+	    Name		    "x1"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    20
+	    Name		    "a2"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    21
+	    Name		    "b2"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    22
+	    Name		    "c2"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    23
+	    Name		    "d2"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    24
+	    Name		    "e2"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    25
+	    Name		    "f2"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    26
+	    Name		    "g2"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    27
+	    Name		    "i2"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    28
+	    Name		    "k2"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    29
+	    Name		    "m2"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    30
+	    Name		    "n2"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    31
+	    Name		    "p2"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    32
+	    Name		    "q2"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    33
+	    Name		    "r2"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    34
+	    Name		    "s2"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    35
+	    Name		    "t2"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    36
+	    Name		    "v2"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    37
+	    Name		    "x2"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    38
+	    Name		    "node"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    39
+	    Name		    "restart1"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Terminator
+	  Name			  " Terminator "
+	  Position		  [460, 1441, 480, 1459]
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "a1"
+	  Position		  [460, 101, 480, 119]
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "b1"
+	  Position		  [460, 136, 480, 154]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "c1"
+	  Position		  [460, 171, 480, 189]
+	  Port			  "3"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "d1"
+	  Position		  [460, 206, 480, 224]
+	  Port			  "4"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "e1"
+	  Position		  [460, 246, 480, 264]
+	  Port			  "5"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "f1"
+	  Position		  [460, 281, 480, 299]
+	  Port			  "6"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "g1"
+	  Position		  [460, 316, 480, 334]
+	  Port			  "7"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "i1"
+	  Position		  [460, 351, 480, 369]
+	  Port			  "8"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "k1"
+	  Position		  [460, 386, 480, 404]
+	  Port			  "9"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "m1"
+	  Position		  [460, 426, 480, 444]
+	  Port			  "10"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "n1"
+	  Position		  [460, 461, 480, 479]
+	  Port			  "11"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "p1"
+	  Position		  [460, 496, 480, 514]
+	  Port			  "12"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "q1"
+	  Position		  [460, 531, 480, 549]
+	  Port			  "13"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "r1"
+	  Position		  [460, 566, 480, 584]
+	  Port			  "14"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "s1"
+	  Position		  [460, 606, 480, 624]
+	  Port			  "15"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "t1"
+	  Position		  [460, 641, 480, 659]
+	  Port			  "16"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "v1"
+	  Position		  [460, 676, 480, 694]
+	  Port			  "17"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "x1"
+	  Position		  [460, 711, 480, 729]
+	  Port			  "18"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "a2"
+	  Position		  [460, 746, 480, 764]
+	  Port			  "19"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "b2"
+	  Position		  [460, 786, 480, 804]
+	  Port			  "20"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "c2"
+	  Position		  [460, 821, 480, 839]
+	  Port			  "21"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "d2"
+	  Position		  [460, 856, 480, 874]
+	  Port			  "22"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "e2"
+	  Position		  [460, 891, 480, 909]
+	  Port			  "23"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "f2"
+	  Position		  [460, 926, 480, 944]
+	  Port			  "24"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "g2"
+	  Position		  [460, 966, 480, 984]
+	  Port			  "25"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "i2"
+	  Position		  [460, 1001, 480, 1019]
+	  Port			  "26"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "k2"
+	  Position		  [460, 1036, 480, 1054]
+	  Port			  "27"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "m2"
+	  Position		  [460, 1071, 480, 1089]
+	  Port			  "28"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "n2"
+	  Position		  [460, 1106, 480, 1124]
+	  Port			  "29"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "p2"
+	  Position		  [460, 1146, 480, 1164]
+	  Port			  "30"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "q2"
+	  Position		  [460, 1181, 480, 1199]
+	  Port			  "31"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "r2"
+	  Position		  [460, 1216, 480, 1234]
+	  Port			  "32"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "s2"
+	  Position		  [460, 1251, 480, 1269]
+	  Port			  "33"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "t2"
+	  Position		  [460, 1286, 480, 1304]
+	  Port			  "34"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "v2"
+	  Position		  [460, 1326, 480, 1344]
+	  Port			  "35"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "x2"
+	  Position		  [460, 1361, 480, 1379]
+	  Port			  "36"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "node"
+	  Position		  [460, 1396, 480, 1414]
+	  Port			  "37"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "restart1"
+	  Position		  [460, 1431, 480, 1449]
+	  Port			  "38"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Line {
+	  SrcBlock		  " SFunction "
+	  SrcPort		  1
+	  DstBlock		  " Demux "
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "ts1"
+	  SrcPort		  1
+	  DstBlock		  " SFunction "
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "ts2"
+	  SrcPort		  1
+	  DstBlock		  " SFunction "
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "ts3"
+	  SrcPort		  1
+	  DstBlock		  " SFunction "
+	  DstPort		  3
+	}
+	Line {
+	  SrcBlock		  "ts4"
+	  SrcPort		  1
+	  DstBlock		  " SFunction "
+	  DstPort		  4
+	}
+	Line {
+	  SrcBlock		  "ts5"
+	  SrcPort		  1
+	  DstBlock		  " SFunction "
+	  DstPort		  5
+	}
+	Line {
+	  SrcBlock		  "ts6"
+	  SrcPort		  1
+	  DstBlock		  " SFunction "
+	  DstPort		  6
+	}
+	Line {
+	  SrcBlock		  "ts7"
+	  SrcPort		  1
+	  DstBlock		  " SFunction "
+	  DstPort		  7
+	}
+	Line {
+	  SrcBlock		  "ts8"
+	  SrcPort		  1
+	  DstBlock		  " SFunction "
+	  DstPort		  8
+	}
+	Line {
+	  SrcBlock		  "delay"
+	  SrcPort		  1
+	  DstBlock		  " SFunction "
+	  DstPort		  9
+	}
+	Line {
+	  SrcBlock		  " input events "
+	  SrcPort		  1
+	  DstBlock		  " SFunction "
+	  DstPort		  10
+	}
+	Line {
+	  Name			  "a1"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  2
+	  DstBlock		  "a1"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "b1"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  3
+	  DstBlock		  "b1"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "c1"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  4
+	  DstBlock		  "c1"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "d1"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  5
+	  DstBlock		  "d1"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "e1"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  6
+	  DstBlock		  "e1"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "f1"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  7
+	  DstBlock		  "f1"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "g1"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  8
+	  DstBlock		  "g1"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "i1"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  9
+	  DstBlock		  "i1"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "k1"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  10
+	  DstBlock		  "k1"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "m1"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  11
+	  DstBlock		  "m1"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "n1"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  12
+	  DstBlock		  "n1"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "p1"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  13
+	  DstBlock		  "p1"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "q1"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  14
+	  DstBlock		  "q1"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "r1"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  15
+	  DstBlock		  "r1"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "s1"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  16
+	  DstBlock		  "s1"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "t1"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  17
+	  DstBlock		  "t1"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "v1"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  18
+	  DstBlock		  "v1"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "x1"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  19
+	  DstBlock		  "x1"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "a2"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  20
+	  DstBlock		  "a2"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "b2"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  21
+	  DstBlock		  "b2"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "c2"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  22
+	  DstBlock		  "c2"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "d2"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  23
+	  DstBlock		  "d2"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "e2"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  24
+	  DstBlock		  "e2"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "f2"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  25
+	  DstBlock		  "f2"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "g2"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  26
+	  DstBlock		  "g2"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "i2"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  27
+	  DstBlock		  "i2"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "k2"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  28
+	  DstBlock		  "k2"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "m2"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  29
+	  DstBlock		  "m2"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "n2"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  30
+	  DstBlock		  "n2"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "p2"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  31
+	  DstBlock		  "p2"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "q2"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  32
+	  DstBlock		  "q2"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "r2"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  33
+	  DstBlock		  "r2"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "s2"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  34
+	  DstBlock		  "s2"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "t2"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  35
+	  DstBlock		  "t2"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "v2"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  36
+	  DstBlock		  "v2"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "x2"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  37
+	  DstBlock		  "x2"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "node"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  38
+	  DstBlock		  "node"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "restart1"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  39
+	  DstBlock		  "restart1"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  " Demux "
+	  SrcPort		  1
+	  DstBlock		  " Terminator "
+	  DstPort		  1
+	}
+      }
+    }
+    Block {
+      BlockType		      Demux
+      Name		      "Demux"
+      Ports		      [1, 9]
+      Position		      [345, 287, 355, 383]
+      BackgroundColor	      "black"
+      ShowName		      off
+      Outputs		      "9"
+      DisplayOption	      "bar"
+    }
+    Block {
+      BlockType		      Demux
+      Name		      "Demux1"
+      Ports		      [1, 9]
+      Position		      [240, 615, 330, 625]
+      Orientation	      "down"
+      BackgroundColor	      "black"
+      NamePlacement	      "alternate"
+      ShowName		      off
+      Outputs		      "9"
+      DisplayOption	      "bar"
+    }
+    Block {
+      BlockType		      Mux
+      Name		      "Mux"
+      Ports		      [19, 1]
+      Position		      [216, 215, 414, 225]
+      Orientation	      "down"
+      NamePlacement	      "alternate"
+      ShowName		      off
+      Inputs		      "19"
+      DisplayOption	      "bar"
+    }
+    Block {
+      BlockType		      Mux
+      Name		      "Mux1"
+      Ports		      [9, 1]
+      Position		      [235, 288, 245, 382]
+      ShowName		      off
+      Inputs		      "9"
+      DisplayOption	      "bar"
+    }
+    Block {
+      BlockType		      Mux
+      Name		      "Mux2"
+      Ports		      [18, 1]
+      Position		      [640, 380, 895, 390]
+      Orientation	      "down"
+      NamePlacement	      "alternate"
+      ShowName		      off
+      Inputs		      "18"
+      DisplayOption	      "bar"
+    }
+    Block {
+      BlockType		      Mux
+      Name		      "Mux3"
+      Ports		      [18, 1]
+      Position		      [640, 790, 895, 800]
+      Orientation	      "down"
+      NamePlacement	      "alternate"
+      ShowName		      off
+      Inputs		      "18"
+      DisplayOption	      "bar"
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "No halt"
+      Position		      [20, 30, 50, 60]
+      BackgroundColor	      "lightBlue"
+      Value		      "0"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+    }
+    Block {
+      BlockType		      Display
+      Name		      "Node_out"
+      Ports		      [1]
+      Position		      [415, 12, 505, 38]
+      BackgroundColor	      "lightBlue"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      ToWorkspace
+      Name		      "Occurrence log"
+      Position		      [920, 306, 1060, 354]
+      BackgroundColor	      "red"
+      VariableName	      "Occurrences"
+      MaxDataPoints	      "inf"
+      SampleTime	      "-1"
+      SaveFormat	      "Array"
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "On/Off Switch"
+      Ports		      [2, 1]
+      Position		      [145, 37, 175, 73]
+      BackgroundColor	      "lightBlue"
+      SourceBlock	      "simulink/Signal\nRouting/Manual Switch"
+      SourceType	      "Manual Switch"
+      ShowPortLabels	      "FromPortIcon"
+      SystemSampleTime	      "-1"
+      FunctionWithSeparateData off
+      RTWMemSecFuncInitTerm   "Inherit from model"
+      RTWMemSecFuncExecute    "Inherit from model"
+      RTWMemSecDataConstants  "Inherit from model"
+      RTWMemSecDataInternal   "Inherit from model"
+      RTWMemSecDataParameters "Inherit from model"
+      sw		      "1"
+      action		      "0"
+      varsize		      off
+    }
+    Block {
+      BlockType		      Stop
+      Name		      "Size Stop"
+      Position		      [482, 160, 518, 195]
+      Orientation	      "down"
+      BackgroundColor	      "red"
+      NamePlacement	      "alternate"
+    }
+    Block {
+      BlockType		      RelationalOperator
+      Name		      "Size check"
+      Position		      [335, 52, 365, 83]
+      BackgroundColor	      "lightBlue"
+      Operator		      "<="
+      InputSameDT	      off
+      LogicOutDataTypeMode    "boolean"
+      OutDataTypeStr	      "boolean"
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "Size halt"
+      Position		      [265, 34, 295, 66]
+      BackgroundColor	      "lightBlue"
+      Value		      "25000"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+    }
+    Block {
+      BlockType		      RelationalOperator
+      Name		      "State check"
+      Position		      [85, 87, 115, 118]
+      BackgroundColor	      "lightBlue"
+      Operator		      "=="
+      InputSameDT	      off
+      LogicOutDataTypeMode    "boolean"
+      OutDataTypeStr	      "boolean"
+    }
+    Block {
+      BlockType		      RelationalOperator
+      Name		      "State check 2"
+      Position		      [335, 102, 365, 133]
+      BackgroundColor	      "lightBlue"
+      Operator		      "=="
+      InputSameDT	      off
+      LogicOutDataTypeMode    "boolean"
+      OutDataTypeStr	      "boolean"
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "State halt"
+      Position		      [20, 80, 50, 110]
+      BackgroundColor	      "lightBlue"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "State halt-bis"
+      Position		      [265, 95, 295, 125]
+      BackgroundColor	      "lightBlue"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+    }
+    Block {
+      BlockType		      Stop
+      Name		      "Stop Simulation"
+      Position		      [207, 100, 243, 135]
+      Orientation	      "down"
+      BackgroundColor	      "red"
+      NamePlacement	      "alternate"
+    }
+    Block {
+      BlockType		      Display
+      Name		      "TD"
+      Ports		      [1]
+      Position		      [60, 750, 150, 780]
+      BackgroundColor	      "lightBlue"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "TS1"
+      Ports		      [1]
+      Position		      [355, 660, 445, 690]
+      BackgroundColor	      "lightBlue"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "TS2"
+      Ports		      [1]
+      Position		      [355, 705, 445, 735]
+      BackgroundColor	      "lightBlue"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "TS3"
+      Ports		      [1]
+      Position		      [355, 750, 445, 780]
+      BackgroundColor	      "lightBlue"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "TS4"
+      Ports		      [1]
+      Position		      [210, 660, 300, 690]
+      BackgroundColor	      "lightBlue"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "TS5"
+      Ports		      [1]
+      Position		      [210, 705, 300, 735]
+      BackgroundColor	      "lightBlue"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "TS6"
+      Ports		      [1]
+      Position		      [210, 750, 300, 780]
+      BackgroundColor	      "lightBlue"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "TS7"
+      Ports		      [1]
+      Position		      [60, 660, 150, 690]
+      BackgroundColor	      "lightBlue"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "TS8"
+      Ports		      [1]
+      Position		      [60, 705, 150, 735]
+      BackgroundColor	      "lightBlue"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Logic
+      Name		      "Terminal Check"
+      Ports		      [2, 1]
+      Position		      [440, 77, 470, 108]
+      AllPortsSameDT	      off
+      OutDataTypeMode	      "boolean"
+      OutDataTypeStr	      "boolean"
+    }
+    Block {
+      BlockType		      ToWorkspace
+      Name		      "Timestamp log"
+      Position		      [920, 371, 1060, 419]
+      BackgroundColor	      "red"
+      VariableName	      "Timestamp"
+      MaxDataPoints	      "inf"
+      SampleTime	      "-1"
+      SaveFormat	      "Array"
+    }
+    Block {
+      BlockType		      UniformRandomNumber
+      Name		      "Transition_delay"
+      Position		      [50, 569, 80, 601]
+      BackgroundColor	      "yellow"
+      Minimum		      "0"
+      Maximum		      "20"
+      Seed		      "cputime+37"
+      SampleTime	      "0"
+    }
+    Block {
+      BlockType		      UniformRandomNumber
+      Name		      "Transition_selection1"
+      Position		      [50, 209, 80, 241]
+      BackgroundColor	      "yellow"
+      Minimum		      "0"
+      Seed		      "cputime"
+      SampleTime	      "0"
+    }
+    Block {
+      BlockType		      UniformRandomNumber
+      Name		      "Transition_selection2"
+      Position		      [125, 249, 155, 281]
+      BackgroundColor	      "yellow"
+      Minimum		      "0"
+      Seed		      "cputime+45"
+      SampleTime	      "0"
+    }
+    Block {
+      BlockType		      UniformRandomNumber
+      Name		      "Transition_selection3"
+      Position		      [50, 299, 80, 331]
+      BackgroundColor	      "yellow"
+      Minimum		      "0"
+      Seed		      "cputime+90"
+      SampleTime	      "0"
+    }
+    Block {
+      BlockType		      UniformRandomNumber
+      Name		      "Transition_selection4"
+      Position		      [125, 339, 155, 371]
+      BackgroundColor	      "yellow"
+      Minimum		      "0"
+      Seed		      "cputime+135"
+      SampleTime	      "0"
+    }
+    Block {
+      BlockType		      UniformRandomNumber
+      Name		      "Transition_selection5"
+      Position		      [50, 389, 80, 421]
+      BackgroundColor	      "yellow"
+      Minimum		      "0"
+      Seed		      "cputime+180"
+      SampleTime	      "0"
+    }
+    Block {
+      BlockType		      UniformRandomNumber
+      Name		      "Transition_selection6"
+      Position		      [125, 429, 155, 461]
+      BackgroundColor	      "yellow"
+      Minimum		      "0"
+      Seed		      "cputime+180"
+      SampleTime	      "0"
+    }
+    Block {
+      BlockType		      UniformRandomNumber
+      Name		      "Transition_selection7"
+      Position		      [50, 479, 80, 511]
+      BackgroundColor	      "yellow"
+      Minimum		      "0"
+      Seed		      "cputime+185"
+      SampleTime	      "0"
+    }
+    Block {
+      BlockType		      UniformRandomNumber
+      Name		      "Transition_selection8"
+      Position		      [125, 519, 155, 551]
+      BackgroundColor	      "yellow"
+      Minimum		      "0"
+      Seed		      "cputime+180"
+      SampleTime	      "0"
+    }
+    Block {
+      BlockType		      Display
+      Name		      "a"
+      Ports		      [1]
+      Position		      [660, 15, 800, 35]
+      BackgroundColor	      "lightBlue"
+      ShowName		      off
+      Format		      "long"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "a_Timestamp"
+      Ports		      [1]
+      Position		      [660, 425, 800, 445]
+      BackgroundColor	      "lightBlue"
+      ShowName		      off
+      Format		      "long"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "b"
+      Ports		      [1]
+      Position		      [920, 30, 1060, 50]
+      BackgroundColor	      "lightBlue"
+      ShowName		      off
+      Format		      "long"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "b_Timestamp"
+      Ports		      [1]
+      Position		      [920, 440, 1060, 460]
+      BackgroundColor	      "lightBlue"
+      ShowName		      off
+      Format		      "long"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "c"
+      Ports		      [1]
+      Position		      [660, 45, 800, 65]
+      BackgroundColor	      "lightBlue"
+      ShowName		      off
+      Format		      "long"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "c_Timestamp"
+      Ports		      [1]
+      Position		      [660, 455, 800, 475]
+      BackgroundColor	      "lightBlue"
+      ShowName		      off
+      Format		      "long"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "d"
+      Ports		      [1]
+      Position		      [920, 60, 1060, 80]
+      BackgroundColor	      "lightBlue"
+      ShowName		      off
+      Format		      "long"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "d_Timestamp"
+      Ports		      [1]
+      Position		      [920, 470, 1060, 490]
+      BackgroundColor	      "lightBlue"
+      ShowName		      off
+      Format		      "long"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "e"
+      Ports		      [1]
+      Position		      [660, 75, 800, 95]
+      BackgroundColor	      "lightBlue"
+      ShowName		      off
+      Format		      "long"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "e_Timestamp"
+      Ports		      [1]
+      Position		      [660, 485, 800, 505]
+      BackgroundColor	      "lightBlue"
+      ShowName		      off
+      Format		      "long"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "f"
+      Ports		      [1]
+      Position		      [920, 90, 1060, 110]
+      BackgroundColor	      "lightBlue"
+      ShowName		      off
+      Format		      "long"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "f_Timestamp"
+      Ports		      [1]
+      Position		      [920, 500, 1060, 520]
+      BackgroundColor	      "lightBlue"
+      ShowName		      off
+      Format		      "long"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "g"
+      Ports		      [1]
+      Position		      [660, 105, 800, 125]
+      BackgroundColor	      "lightBlue"
+      ShowName		      off
+      Format		      "long"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "g_Timestamp"
+      Ports		      [1]
+      Position		      [660, 515, 800, 535]
+      BackgroundColor	      "lightBlue"
+      ShowName		      off
+      Format		      "long"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "i"
+      Ports		      [1]
+      Position		      [920, 120, 1060, 140]
+      BackgroundColor	      "lightBlue"
+      ShowName		      off
+      Format		      "long"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "i_Timestamp"
+      Ports		      [1]
+      Position		      [920, 530, 1060, 550]
+      BackgroundColor	      "lightBlue"
+      ShowName		      off
+      Format		      "long"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "k"
+      Ports		      [1]
+      Position		      [660, 135, 800, 155]
+      BackgroundColor	      "lightBlue"
+      ShowName		      off
+      Format		      "long"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "k_Timestamp"
+      Ports		      [1]
+      Position		      [660, 545, 800, 565]
+      BackgroundColor	      "lightBlue"
+      ShowName		      off
+      Format		      "long"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "m"
+      Ports		      [1]
+      Position		      [920, 150, 1060, 170]
+      BackgroundColor	      "lightBlue"
+      ShowName		      off
+      Format		      "long"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "m_Timestamp"
+      Ports		      [1]
+      Position		      [920, 560, 1060, 580]
+      BackgroundColor	      "lightBlue"
+      ShowName		      off
+      Format		      "long"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "n"
+      Ports		      [1]
+      Position		      [660, 165, 800, 185]
+      BackgroundColor	      "lightBlue"
+      ShowName		      off
+      Format		      "long"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "n_Timestamp"
+      Ports		      [1]
+      Position		      [660, 575, 800, 595]
+      BackgroundColor	      "lightBlue"
+      ShowName		      off
+      Format		      "long"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "p"
+      Ports		      [1]
+      Position		      [920, 180, 1060, 200]
+      BackgroundColor	      "lightBlue"
+      ShowName		      off
+      Format		      "long"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "p_Timestamp"
+      Ports		      [1]
+      Position		      [920, 590, 1060, 610]
+      BackgroundColor	      "lightBlue"
+      ShowName		      off
+      Format		      "long"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "q"
+      Ports		      [1]
+      Position		      [660, 195, 800, 215]
+      BackgroundColor	      "lightBlue"
+      ShowName		      off
+      Format		      "long"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "q_Timestamp"
+      Ports		      [1]
+      Position		      [660, 605, 800, 625]
+      BackgroundColor	      "lightBlue"
+      ShowName		      off
+      Format		      "long"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "r"
+      Ports		      [1]
+      Position		      [920, 210, 1060, 230]
+      BackgroundColor	      "lightBlue"
+      ShowName		      off
+      Format		      "long"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "r_Timestamp"
+      Ports		      [1]
+      Position		      [920, 620, 1060, 640]
+      BackgroundColor	      "lightBlue"
+      ShowName		      off
+      Format		      "long"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "s"
+      Ports		      [1]
+      Position		      [660, 225, 800, 245]
+      BackgroundColor	      "lightBlue"
+      ShowName		      off
+      Format		      "long"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "s_Timestamp"
+      Ports		      [1]
+      Position		      [660, 635, 800, 655]
+      BackgroundColor	      "lightBlue"
+      ShowName		      off
+      Format		      "long"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "t"
+      Ports		      [1]
+      Position		      [920, 240, 1060, 260]
+      BackgroundColor	      "lightBlue"
+      ShowName		      off
+      Format		      "long"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "t_Timestamp"
+      Ports		      [1]
+      Position		      [920, 650, 1060, 670]
+      BackgroundColor	      "lightBlue"
+      ShowName		      off
+      Format		      "long"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "v"
+      Ports		      [1]
+      Position		      [660, 255, 800, 275]
+      BackgroundColor	      "lightBlue"
+      ShowName		      off
+      Format		      "long"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "v_Timestamp"
+      Ports		      [1]
+      Position		      [660, 665, 800, 685]
+      BackgroundColor	      "lightBlue"
+      ShowName		      off
+      Format		      "long"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "x"
+      Ports		      [1]
+      Position		      [920, 270, 1060, 290]
+      BackgroundColor	      "lightBlue"
+      ShowName		      off
+      Format		      "long"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "x_Timestamp"
+      Ports		      [1]
+      Position		      [920, 680, 1060, 700]
+      BackgroundColor	      "lightBlue"
+      ShowName		      off
+      Format		      "long"
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      DiscretePulseGenerator
+      Name		      "Pulse\nGenerator1"
+      Ports		      [0, 1]
+      Position		      [200, 93, 245, 127]
+      IOType		      "siggen"
+      PulseType		      "Time based"
+      PulseWidth	      "50"
+    }
+    Line {
+      SrcBlock		      "State halt"
+      SrcPort		      1
+      DstBlock		      "State check"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "No halt"
+      SrcPort		      1
+      DstBlock		      "On/Off Switch"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "On/Off Switch"
+      SrcPort		      1
+      Points		      [45, 0]
+      DstBlock		      "Stop Simulation"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "State check"
+      SrcPort		      1
+      Points		      [0, -40]
+      DstBlock		      "On/Off Switch"
+      DstPort		      2
+    }
+    Line {
+      SrcBlock		      "Size halt"
+      SrcPort		      1
+      Points		      [20, 0]
+      DstBlock		      "Size check"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "State halt-bis"
+      SrcPort		      1
+      DstBlock		      "State check 2"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Size check"
+      SrcPort		      1
+      Points		      [25, 0; 0, 15]
+      DstBlock		      "Terminal Check"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Terminal Check"
+      SrcPort		      1
+      Points		      [25, 0]
+      DstBlock		      "Size Stop"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Mux"
+      SrcPort		      1
+      Points		      [0, 10; 180, 0]
+      DstBlock		      "Controller"
+      DstPort		      trigger
+    }
+    Line {
+      SrcBlock		      "State check 2"
+      SrcPort		      1
+      Points		      [25, 0; 0, -20]
+      DstBlock		      "Terminal Check"
+      DstPort		      2
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      37
+      Points		      [30, 0; 0, 170; -565, 0; 0, -630]
+      Branch {
+	Points			[305, 0; 0, -45]
+	DstBlock		"State check 2"
+	DstPort			2
+      }
+      Branch {
+	Points			[0, -40]
+	Branch {
+	  Points		  [60, 0]
+	  DstBlock		  "State check"
+	  DstPort		  2
+	}
+	Branch {
+	  Points		  [0, -105]
+	  DstBlock		  "Node_out"
+	  DstPort		  1
+	}
+      }
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      38
+      Points		      [25, 0; 0, 155; -555, 0; 0, -630; 235, 0; 0, -80; 70, 0]
+      DstBlock		      "Size check"
+      DstPort		      2
+    }
+    Line {
+      SrcBlock		      "Activate"
+      SrcPort		      1
+      Points		      [65, 0]
+      Branch {
+	Points			[10, 0]
+	Branch {
+	  Points		  [10, 0]
+	  Branch {
+	    Points		    [10, 0]
+	    Branch {
+	      Points		      [10, 0]
+	      Branch {
+		Points			[10, 0]
+		Branch {
+		  Points		  [10, 0]
+		  Branch {
+		    Points		    [10, 0]
+		    Branch {
+		    Points		    [10, 0]
+		    Branch {
+		    Points		    [10, 0]
+		    Branch {
+		    Points		    [10, 0]
+		    Branch {
+		    Points		    [10, 0]
+		    Branch {
+		    Points		    [10, 0]
+		    Branch {
+		    Points		    [10, 0]
+		    Branch {
+		    Points		    [10, 0]
+		    Branch {
+		    Points		    [10, 0]
+		    Branch {
+		    Points		    [10, 0]
+		    Branch {
+		    Points		    [10, 0]
+		    Branch {
+		    Points		    [10, 0]
+		    DstBlock		    "Mux"
+		    DstPort		    19
+		    }
+		    Branch {
+		    DstBlock		    "Mux"
+		    DstPort		    18
+		    }
+		    }
+		    Branch {
+		    DstBlock		    "Mux"
+		    DstPort		    17
+		    }
+		    }
+		    Branch {
+		    DstBlock		    "Mux"
+		    DstPort		    16
+		    }
+		    }
+		    Branch {
+		    DstBlock		    "Mux"
+		    DstPort		    15
+		    }
+		    }
+		    Branch {
+		    DstBlock		    "Mux"
+		    DstPort		    14
+		    }
+		    }
+		    Branch {
+		    DstBlock		    "Mux"
+		    DstPort		    13
+		    }
+		    }
+		    Branch {
+		    DstBlock		    "Mux"
+		    DstPort		    12
+		    }
+		    }
+		    Branch {
+		    DstBlock		    "Mux"
+		    DstPort		    11
+		    }
+		    }
+		    Branch {
+		    DstBlock		    "Mux"
+		    DstPort		    10
+		    }
+		    }
+		    Branch {
+		    DstBlock		    "Mux"
+		    DstPort		    9
+		    }
+		    }
+		    Branch {
+		    DstBlock		    "Mux"
+		    DstPort		    8
+		    }
+		  }
+		  Branch {
+		    DstBlock		    "Mux"
+		    DstPort		    7
+		  }
+		}
+		Branch {
+		  DstBlock		  "Mux"
+		  DstPort		  6
+		}
+	      }
+	      Branch {
+		DstBlock		"Mux"
+		DstPort			5
+	      }
+	    }
+	    Branch {
+	      DstBlock		      "Mux"
+	      DstPort		      4
+	    }
+	  }
+	  Branch {
+	    DstBlock		    "Mux"
+	    DstPort		    3
+	  }
+	}
+	Branch {
+	  DstBlock		  "Mux"
+	  DstPort		  2
+	}
+      }
+      Branch {
+	DstBlock		"Mux"
+	DstPort			1
+      }
+    }
+    Line {
+      SrcBlock		      "Transition_selection1"
+      SrcPort		      1
+      Points		      [135, 0]
+      DstBlock		      "Mux1"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Transition_selection2"
+      SrcPort		      1
+      Points		      [50, 0; 0, 40]
+      DstBlock		      "Mux1"
+      DstPort		      2
+    }
+    Line {
+      SrcBlock		      "Transition_selection3"
+      SrcPort		      1
+      DstBlock		      "Mux1"
+      DstPort		      3
+    }
+    Line {
+      SrcBlock		      "Transition_selection4"
+      SrcPort		      1
+      Points		      [0, -30]
+      DstBlock		      "Mux1"
+      DstPort		      4
+    }
+    Line {
+      SrcBlock		      "Transition_selection5"
+      SrcPort		      1
+      Points		      [110, 0; 0, -70]
+      DstBlock		      "Mux1"
+      DstPort		      5
+    }
+    Line {
+      SrcBlock		      "Transition_selection6"
+      SrcPort		      1
+      Points		      [40, 0; 0, -100]
+      DstBlock		      "Mux1"
+      DstPort		      6
+    }
+    Line {
+      SrcBlock		      "Transition_selection7"
+      SrcPort		      1
+      Points		      [120, 0; 0, -140]
+      DstBlock		      "Mux1"
+      DstPort		      7
+    }
+    Line {
+      SrcBlock		      "Transition_selection8"
+      SrcPort		      1
+      Points		      [50, 0; 0, -170]
+      DstBlock		      "Mux1"
+      DstPort		      8
+    }
+    Line {
+      SrcBlock		      "Transition_delay"
+      SrcPort		      1
+      Points		      [130, 0; 0, -210]
+      DstBlock		      "Mux1"
+      DstPort		      9
+    }
+    Line {
+      SrcBlock		      "Mux1"
+      SrcPort		      1
+      Points		      [0, 0; 35, 0]
+      Branch {
+	DstBlock		"Demux"
+	DstPort			1
+      }
+      Branch {
+	Labels			[1, 0]
+	DstBlock		"Demux1"
+	DstPort			1
+      }
+    }
+    Line {
+      SrcBlock		      "Demux"
+      SrcPort		      1
+      DstBlock		      "Controller"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Demux"
+      SrcPort		      2
+      Points		      [80, 0]
+      DstBlock		      "Controller"
+      DstPort		      2
+    }
+    Line {
+      SrcBlock		      "Demux"
+      SrcPort		      3
+      Points		      [75, 0; 0, 60]
+      DstBlock		      "Controller"
+      DstPort		      3
+    }
+    Line {
+      SrcBlock		      "Demux"
+      SrcPort		      4
+      Points		      [70, 0; 0, 90]
+      DstBlock		      "Controller"
+      DstPort		      4
+    }
+    Line {
+      SrcBlock		      "Demux"
+      SrcPort		      5
+      Points		      [65, 0; 0, 120]
+      DstBlock		      "Controller"
+      DstPort		      5
+    }
+    Line {
+      SrcBlock		      "Demux"
+      SrcPort		      6
+      Points		      [60, 0; 0, 150]
+      DstBlock		      "Controller"
+      DstPort		      6
+    }
+    Line {
+      SrcBlock		      "Demux"
+      SrcPort		      7
+      Points		      [55, 0; 0, 180]
+      DstBlock		      "Controller"
+      DstPort		      7
+    }
+    Line {
+      SrcBlock		      "Demux"
+      SrcPort		      8
+      Points		      [50, 0; 0, 215; 30, 0]
+      DstBlock		      "Controller"
+      DstPort		      8
+    }
+    Line {
+      SrcBlock		      "Demux"
+      SrcPort		      9
+      Points		      [45, 0; 0, 240]
+      DstBlock		      "Controller"
+      DstPort		      9
+    }
+    Line {
+      SrcBlock		      "Demux1"
+      SrcPort		      9
+      Points		      [0, 45]
+      DstBlock		      "TS1"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Demux1"
+      SrcPort		      8
+      Points		      [0, 90]
+      DstBlock		      "TS2"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Demux1"
+      SrcPort		      7
+      Points		      [0, 135]
+      DstBlock		      "TS3"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Demux1"
+      SrcPort		      6
+      Points		      [0, 25; -100, 0]
+      DstBlock		      "TS4"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Demux1"
+      SrcPort		      5
+      Points		      [0, 20; -100, 0; 0, 70]
+      DstBlock		      "TS5"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Demux1"
+      SrcPort		      4
+      Points		      [0, 15; -100, 0; 0, 120]
+      DstBlock		      "TS6"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Demux1"
+      SrcPort		      3
+      Points		      [0, 10; -220, 0]
+      DstBlock		      "TS7"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Demux1"
+      SrcPort		      2
+      Points		      [0, 5; -220, 0; 0, 85]
+      DstBlock		      "TS8"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Demux1"
+      SrcPort		      1
+      Points		      [-215, 0; 0, 135]
+      DstBlock		      "TD"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Mux2"
+      SrcPort		      1
+      Points		      [0, 5; 130, 0; 0, -70]
+      DstBlock		      "Occurrence log"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      1
+      Points		      [0, -245; 95, 0]
+      Branch {
+	DstBlock		"a"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, -15; 255, 0]
+	DstBlock		"Mux2"
+	DstPort			18
+      }
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      2
+      Points		      [5, 0; 0, -240; 340, 0]
+      Branch {
+	DstBlock		"b"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, 325]
+	DstBlock		"Mux2"
+	DstPort			17
+      }
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      3
+      Points		      [10, 0; 0, -235; 85, 0]
+      Branch {
+	DstBlock		"c"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, -10; 245, 0; 0, 315; -20, 0]
+	DstBlock		"Mux2"
+	DstPort			16
+      }
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      4
+      Points		      [15, 0; 0, -230; 320, 0]
+      Branch {
+	DstBlock		"d"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, 285; -30, 0]
+	DstBlock		"Mux2"
+	DstPort			15
+      }
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      5
+      Points		      [20, 0; 0, -225; 75, 0]
+      Branch {
+	Points			[0, -10; 235, 0; 0, 275; -40, 0]
+	DstBlock		"Mux2"
+	DstPort			14
+      }
+      Branch {
+	DstBlock		"e"
+	DstPort			1
+      }
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      6
+      Points		      [25, 0; 0, -220; 300, 0]
+      Branch {
+	DstBlock		"f"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, 245; -50, 0]
+	DstBlock		"Mux2"
+	DstPort			13
+      }
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      7
+      Points		      [30, 0; 0, -215; 65, 0]
+      Branch {
+	DstBlock		"g"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, -10; 225, 0; 0, 235; -60, 0]
+	DstBlock		"Mux2"
+	DstPort			12
+      }
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      8
+      Points		      [35, 0; 0, -210; 280, 0]
+      Branch {
+	DstBlock		"i"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, 205; -70, 0]
+	DstBlock		"Mux2"
+	DstPort			11
+      }
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      9
+      Points		      [40, 0; 0, -205; 55, 0]
+      Branch {
+	DstBlock		"k"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, -10; 215, 0; 0, 195; -80, 0]
+	DstBlock		"Mux2"
+	DstPort			10
+      }
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      10
+      Points		      [45, 0; 0, -200; 260, 0]
+      Branch {
+	DstBlock		"m"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, 165; -90, 0]
+	DstBlock		"Mux2"
+	DstPort			9
+      }
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      11
+      Points		      [50, 0; 0, -195; 45, 0]
+      Branch {
+	DstBlock		"n"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, -10; 205, 0; 0, 155; -100, 0]
+	DstBlock		"Mux2"
+	DstPort			8
+      }
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      12
+      Points		      [55, 0; 0, -190; 240, 0]
+      Branch {
+	DstBlock		"p"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, 125; -110, 0]
+	DstBlock		"Mux2"
+	DstPort			7
+      }
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      13
+      Points		      [60, 0; 0, -185; 35, 0]
+      Branch {
+	DstBlock		"q"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, -10; 195, 0; 0, 115; -120, 0]
+	DstBlock		"Mux2"
+	DstPort			6
+      }
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      14
+      Points		      [65, 0; 0, -180; 220, 0]
+      Branch {
+	DstBlock		"r"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, 85; -130, 0]
+	DstBlock		"Mux2"
+	DstPort			5
+      }
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      15
+      Points		      [70, 0; 0, -175; 25, 0]
+      Branch {
+	DstBlock		"s"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, -10; 185, 0; 0, 75; -140, 0]
+	DstBlock		"Mux2"
+	DstPort			4
+      }
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      16
+      Points		      [75, 0; 0, -170; 200, 0]
+      Branch {
+	DstBlock		"t"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, 45; -150, 0]
+	DstBlock		"Mux2"
+	DstPort			3
+      }
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      17
+      Points		      [80, 0; 0, -165; 15, 0]
+      Branch {
+	DstBlock		"v"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, -10; 175, 0; 0, 35; -160, 0]
+	DstBlock		"Mux2"
+	DstPort			2
+      }
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      18
+      Points		      [85, 0; 0, -160; 180, 0]
+      Branch {
+	DstBlock		"x"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, 5; -170, 0]
+	DstBlock		"Mux2"
+	DstPort			1
+      }
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      19
+      Points		      [90, 0; 0, -15; 10, 0]
+      Branch {
+	DstBlock		"a_Timestamp"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, -15; 250, 0]
+	DstBlock		"Mux3"
+	DstPort			18
+      }
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      20
+      Points		      [95, 0; 0, -10; 250, 0]
+      Branch {
+	DstBlock		"b_Timestamp"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, 325]
+	DstBlock		"Mux3"
+	DstPort			17
+      }
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      21
+      Points		      [100, 0; 0, -5]
+      Branch {
+	DstBlock		"c_Timestamp"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, -10; 240, 0; 0, 315; -20, 0]
+	DstBlock		"Mux3"
+	DstPort			16
+      }
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      22
+      Points		      [335, 0]
+      Branch {
+	DstBlock		"d_Timestamp"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, 285; -30, 0]
+	DstBlock		"Mux3"
+	DstPort			15
+      }
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      23
+      Points		      [100, 0; 0, 5]
+      Branch {
+	DstBlock		"e_Timestamp"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, -10; 230, 0; 0, 275; -40, 0]
+	DstBlock		"Mux3"
+	DstPort			14
+      }
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      24
+      Points		      [95, 0; 0, 10; 230, 0]
+      Branch {
+	DstBlock		"f_Timestamp"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, 245; -50, 0]
+	DstBlock		"Mux3"
+	DstPort			13
+      }
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      25
+      Points		      [90, 0; 0, 15; 10, 0]
+      Branch {
+	DstBlock		"g_Timestamp"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, -10; 220, 0; 0, 235; -60, 0]
+	DstBlock		"Mux3"
+	DstPort			12
+      }
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      26
+      Points		      [85, 0; 0, 20; 230, 0]
+      Branch {
+	DstBlock		"i_Timestamp"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, 205; -70, 0]
+	DstBlock		"Mux3"
+	DstPort			11
+      }
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      27
+      Points		      [80, 0; 0, 25; 20, 0]
+      Branch {
+	DstBlock		"k_Timestamp"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, -10; 210, 0; 0, 195; -80, 0]
+	DstBlock		"Mux3"
+	DstPort			10
+      }
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      28
+      Points		      [75, 0; 0, 30; 230, 0]
+      Branch {
+	DstBlock		"m_Timestamp"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, 165; -90, 0]
+	DstBlock		"Mux3"
+	DstPort			9
+      }
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      29
+      Points		      [70, 0; 0, 35; 30, 0]
+      Branch {
+	DstBlock		"n_Timestamp"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, -10; 200, 0; 0, 155; -100, 0]
+	DstBlock		"Mux3"
+	DstPort			8
+      }
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      30
+      Points		      [65, 0; 0, 40; 230, 0]
+      Branch {
+	DstBlock		"p_Timestamp"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, 125; -110, 0]
+	DstBlock		"Mux3"
+	DstPort			7
+      }
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      31
+      Points		      [60, 0; 0, 45; 40, 0]
+      Branch {
+	DstBlock		"q_Timestamp"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, -10; 190, 0; 0, 115; -120, 0]
+	DstBlock		"Mux3"
+	DstPort			6
+      }
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      32
+      Points		      [55, 0; 0, 50; 230, 0]
+      Branch {
+	DstBlock		"r_Timestamp"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, 85; -130, 0]
+	DstBlock		"Mux3"
+	DstPort			5
+      }
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      33
+      Points		      [50, 0; 0, 55; 50, 0]
+      Branch {
+	DstBlock		"s_Timestamp"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, -10; 180, 0; 0, 75; -140, 0]
+	DstBlock		"Mux3"
+	DstPort			4
+      }
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      34
+      Points		      [45, 0; 0, 60; 230, 0]
+      Branch {
+	DstBlock		"t_Timestamp"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, 45; -150, 0]
+	DstBlock		"Mux3"
+	DstPort			3
+      }
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      35
+      Points		      [40, 0; 0, 65; 60, 0]
+      Branch {
+	DstBlock		"v_Timestamp"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, -10; 170, 0; 0, 35; -160, 0]
+	DstBlock		"Mux3"
+	DstPort			2
+      }
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      36
+      Points		      [35, 0; 0, 70; 230, 0]
+      Branch {
+	DstBlock		"x_Timestamp"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, 5; -170, 0]
+	DstBlock		"Mux3"
+	DstPort			1
+      }
+    }
+    Line {
+      SrcBlock		      "Mux3"
+      SrcPort		      1
+      Points		      [135, 0]
+      DstBlock		      "Timestamp log"
+      DstPort		      1
+    }
+  }
+}
+# Finite State Machines
+#
+#    Stateflow Version 7.1 (R2008a) dated Feb  7 2008, 21:38:28
+#
+#
+
+
+Stateflow {
+  machine {
+    id			    1
+    name		    "New_Trading"
+    created		    "05-Oct-2007 15:58:53"
+    isLibrary		    0
+    firstTarget		    108
+    debug {
+      breakOn		      [1 0 0]
+      runTimeCheck	      [1 0 1 1]
+    }
+    sfVersion		    71014000.000003
+  }
+  chart {
+    id			    2
+    name		    "Controller"
+    windowPosition	    [187.5 20.25 960 644.25]
+    viewLimits		    [0 940.329 0 624.065]
+    zoomFactor		    1.026
+    transitionColor	    [0 0 0]
+    transitionLabelColor    [0 0 0.2509803921568627]
+    chartColor		    [1 1 1]
+    screen		    [1 1 1677 980 1.333333333333333]
+    treeNode		    [0 9 0 0]
+    firstTransition	    15
+    viewObj		    2
+    machine		    1
+    ssIdHighWaterMark	    104
+    decomposition	    CLUSTER_CHART
+    firstEvent		    40
+    firstData		    59
+    chartFileNumber	    1
+    disableImplicitCasting  1
+  }
+  state {
+    id			    3
+    labelString		    "S12\nen:state_time=0.0;"
+    position		    [28.9048 549.2769 72.059 27.8384]
+    fontSize		    8
+    chart		    2
+    treeNode		    [2 0 4 0]
+    subviewer		    2
+    ssIdNumber		    1
+    type		    OR_STATE
+    decomposition	    CLUSTER_STATE
+  }
+  state {
+    id			    4
+    labelString		    "S11"
+    position		    [193.137 548.5701 43.8265 27.1019]
+    fontSize		    8
+    chart		    2
+    treeNode		    [2 0 11 3]
+    subviewer		    2
+    ssIdNumber		    2
+    type		    OR_STATE
+    decomposition	    CLUSTER_STATE
+  }
+  state {
+    id			    5
+    labelString		    "S10"
+    position		    [195.2089 430.0345 43.8265 27.1019]
+    fontSize		    8
+    chart		    2
+    treeNode		    [2 0 14 13]
+    subviewer		    2
+    ssIdNumber		    3
+    type		    OR_STATE
+    decomposition	    CLUSTER_STATE
+  }
+  state {
+    id			    6
+    labelString		    "S3"
+    position		    [277.8233 48.8758 76.3553 27.4702]
+    fontSize		    8
+    chart		    2
+    treeNode		    [2 0 9 12]
+    subviewer		    2
+    ssIdNumber		    4
+    type		    OR_STATE
+    decomposition	    CLUSTER_STATE
+  }
+  state {
+    id			    7
+    labelString		    "S6"
+    position		    [316.7896 259.4059 43.8265 27.1019]
+    fontSize		    8
+    chart		    2
+    treeNode		    [2 0 10 14]
+    subviewer		    2
+    ssIdNumber		    5
+    type		    OR_STATE
+    decomposition	    CLUSTER_STATE
+  }
+  state {
+    id			    8
+    labelString		    "S4\nen:state_time=d2;"
+    position		    [442.1268 50.6861 79.407 57.284]
+    fontSize		    8
+    chart		    2
+    treeNode		    [2 0 12 10]
+    subviewer		    2
+    ssIdNumber		    6
+    type		    OR_STATE
+    decomposition	    CLUSTER_STATE
+  }
+  state {
+    id			    9
+    labelString		    "S1\nen:node=1;"
+    position		    [21.7094 48.8039 43.8265 27.1019]
+    fontSize		    8
+    chart		    2
+    treeNode		    [2 0 0 6]
+    subviewer		    2
+    ssIdNumber		    7
+    type		    OR_STATE
+    decomposition	    CLUSTER_STATE
+  }
+  state {
+    id			    10
+    labelString		    "S5"
+    position		    [104.9762 203.3972 43.8265 27.1019]
+    fontSize		    8
+    chart		    2
+    treeNode		    [2 0 8 7]
+    subviewer		    2
+    ssIdNumber		    8
+    type		    OR_STATE
+    decomposition	    CLUSTER_STATE
+  }
+  state {
+    id			    11
+    labelString		    "S8"
+    position		    [474.037 548.396 43.8265 27.1019]
+    fontSize		    8
+    chart		    2
+    treeNode		    [2 0 13 4]
+    subviewer		    2
+    ssIdNumber		    9
+    type		    OR_STATE
+    decomposition	    CLUSTER_STATE
+  }
+  state {
+    id			    12
+    labelString		    "S2"
+    position		    [139.3731 49.9181 71.1998 27.4702]
+    fontSize		    8
+    chart		    2
+    treeNode		    [2 0 6 8]
+    subviewer		    2
+    ssIdNumber		    10
+    type		    OR_STATE
+    decomposition	    CLUSTER_STATE
+  }
+  state {
+    id			    13
+    labelString		    "S9"
+    position		    [304.9769 432.7523 43.8265 27.1019]
+    fontSize		    8
+    chart		    2
+    treeNode		    [2 0 5 11]
+    subviewer		    2
+    ssIdNumber		    11
+    type		    OR_STATE
+    decomposition	    CLUSTER_STATE
+  }
+  state {
+    id			    14
+    labelString		    "S7"
+    position		    [477.4565 259.9877 43.8265 27.1019]
+    fontSize		    8
+    chart		    2
+    treeNode		    [2 0 7 5]
+    subviewer		    2
+    ssIdNumber		    12
+    type		    OR_STATE
+    decomposition	    CLUSTER_STATE
+  }
+  transition {
+    id			    15
+    labelString		    "/state_time=0.00;restart1=0.0;"
+    labelPosition	    [32.223 22.709 112.255 12.297]
+    fontSize		    8
+    src {
+      intersection	      [0 0 1 0.7333 30.6875 16.9395 0 -168]
+    }
+    dst {
+      id		      9
+      intersection	      [1 0 -1 0.2049 30.6875 48.8039 0 115.5765]
+    }
+    midPoint		    [30.6875 29.3037]
+    chart		    2
+    linkNode		    [2 0 23]
+    dataLimits		    [28.288 33.087 16.94 48.804]
+    subviewer		    2
+    drawStyle		    SMART
+    executionOrder	    1
+    ssIdNumber		    13
+  }
+  transition {
+    id			    16
+    labelString		    "r[ts8 >= 0.5 ]/r1++;r2=state_time+delay;state_time=r2;"
+    labelPosition	    [7.514 113.621 199.138 12.297]
+    fontSize		    8
+    src {
+      id		      10
+      intersection	      [1 0 -1 0.2254 114.8562 203.3972 0 -33.9465]
+    }
+    dst {
+      id		      8
+      intersection	      [4 -1 0 0.4529 442.1268 82.0254 0 25.9447]
+    }
+    midPoint		    [239.4535 97.1004]
+    chart		    2
+    linkNode		    [2 18 21]
+    dataLimits		    [114.856 442.127 79.625 203.397]
+    stampAngle		    NaN
+    subviewer		    2
+    drawStyle		    SMART
+    slide {
+      mode		      MIRROR_SLIDE
+      sticky		      BOTH_STICK
+    }
+    executionOrder	    1
+    ssIdNumber		    14
+  }
+  transition {
+    id			    17
+    labelString		    "a/a1++;a2=state_time+delay;state_time=a2;"
+    labelPosition	    [51.677 36.421 161.463 12.297]
+    fontSize		    8
+    src {
+      id		      9
+      intersection	      [2 1 0 0.5553 65.5359 63.8536 0 0]
+    }
+    dst {
+      id		      12
+      intersection	      [4 -1 0 0.4927 139.3731 63.8536 0 -1.5]
+    }
+    midPoint		    [99.799 63.8536]
+    chart		    2
+    linkNode		    [2 19 22]
+    dataLimits		    [65.536 139.373 61.454 66.254]
+    stampAngle		    NaN
+    subviewer		    2
+    drawStyle		    SMART
+    executionOrder	    1
+    ssIdNumber		    15
+  }
+  transition {
+    id			    18
+    labelString		    "c[ts1 < 0.5]/c1++;c2=state_time+delay;state_time=c2;"
+    labelPosition	    [71.29 83.839 198.369 12.297]
+    fontSize		    8
+    src {
+      id		      12
+      intersection	      [3 0 1 0.8658 148.9289 77.3883 0 -24.5893]
+    }
+    dst {
+      id		      9
+      intersection	      [3 0 1 0.4629 45.2477 75.9058 0 33.8391]
+    }
+    midPoint		    [93.7095 106.7334]
+    chart		    2
+    linkNode		    [2 22 16]
+    dataLimits		    [42.848 148.929 75.906 106.706]
+    stampAngle		    NaN
+    subviewer		    2
+    drawStyle		    SMART
+    slide {
+      mode		      MIRROR_SLIDE
+      sticky		      BOTH_STICK
+    }
+    executionOrder	    2
+    ssIdNumber		    16
+  }
+  transition {
+    id			    19
+    labelString		    "b[ts1 >= 0.5]/b1++;b2=state_time+delay;state_time=b2;"
+    labelPosition	    [161.936 23.173 202.982 12.297]
+    fontSize		    8
+    src {
+      id		      12
+      intersection	      [2 1 0 0.4686 210.5729 62.7906 0 1.875]
+    }
+    dst {
+      id		      6
+      intersection	      [4 -1 0 0.4935 277.8233 62.7906 0 -2.625]
+    }
+    midPoint		    [241.3994 62.7906]
+    chart		    2
+    linkNode		    [2 20 17]
+    dataLimits		    [210.573 277.823 60.391 65.191]
+    stampAngle		    NaN
+    subviewer		    2
+    drawStyle		    SMART
+    executionOrder	    1
+    ssIdNumber		    17
+  }
+  transition {
+    id			    20
+    labelString		    "d/d1++;d2=state_time+delay;state_time=d2;"
+    labelPosition	    [278.787 36.483 161.463 12.297]
+    fontSize		    8
+    src {
+      id		      6
+      intersection	      [2 1 0 0.4989 354.1786 62.5807 0 0.8916]
+    }
+    dst {
+      id		      8
+      intersection	      [4 -1 0 0.7924 442.1268 62.5807 0 -0.1554]
+    }
+    midPoint		    [395.8039 62.5807]
+    chart		    2
+    linkNode		    [2 39 19]
+    dataLimits		    [354.179 442.127 60.181 64.981]
+    stampAngle		    NaN
+    subviewer		    2
+    drawStyle		    SMART
+    executionOrder	    1
+    ssIdNumber		    18
+  }
+  transition {
+    id			    21
+    labelString		    "f[ts2 >= 0.4 & ts2 < 0.6]/f1++;f2=state_time+delay;state_time=f2;"
+    labelPosition	    [307.15 118.475 239.119 12.297]
+    fontSize		    8
+    src {
+      id		      8
+      intersection	      [3 0 1 0.1419 510.266 107.9701 0 0]
+    }
+    dst {
+      id		      8
+      intersection	      [2 1 0 0.637 521.5338 87.176 0 0]
+    }
+    midPoint		    [536.0506 110.7352]
+    chart		    2
+    linkNode		    [2 16 25]
+    dataLimits		    [510.266 538.318 84.776 114.858]
+    stampAngle		    NaN
+    subviewer		    2
+    slide {
+      sticky		      SRC_STICK
+      midPointSticky	      1
+    }
+    executionOrder	    2
+    ssIdNumber		    19
+  }
+  transition {
+    id			    22
+    labelString		    "restart/state_time=0.0;restart1++;"
+    labelPosition	    [38.053 244.333 125.326 12.297]
+    fontSize		    8
+    src {
+      id		      3
+      intersection	      [1 0 -1 0.1199 37.5439 549.2769 0 -16.1759]
+    }
+    dst {
+      id		      9
+      intersection	      [3 0 1 0.6387 37.5439 75.9058 0 17.6914]
+    }
+    midPoint		    [37.5439 306.5614]
+    chart		    2
+    linkNode		    [2 17 18]
+    dataLimits		    [35.144 39.944 75.906 549.277]
+    stampAngle		    NaN
+    subviewer		    2
+    drawStyle		    SMART
+    executionOrder	    1
+    ssIdNumber		    20
+  }
+  transition {
+    id			    23
+    labelString		    "d[ts2 >= 0.2 & ts2 < 0.4]/d1++;d2=state_time+delay;state_time=d2;"
+    labelPosition	    [302.629 2.191 245.27 12.297]
+    fontSize		    8
+    src {
+      id		      8
+      intersection	      [4 -1 0 0.6993 442.1268 67.9114 0 0]
+    }
+    dst {
+      id		      8
+      intersection	      [1 0 -1 0.623 491.5974 50.6861 0 0]
+    }
+    midPoint		    [443.2958 30.4949]
+    chart		    2
+    linkNode		    [2 15 39]
+    dataLimits		    [435.632 493.997 22.747 67.911]
+    stampAngle		    NaN
+    subviewer		    2
+    slide {
+      sticky		      SRC_STICK
+      midPointSticky	      1
+    }
+    executionOrder	    5
+    ssIdNumber		    21
+  }
+  transition {
+    id			    24
+    labelString		    "g[ts2 >= 0.6 & ts2 < 0.8]/g1++;g2=state_time+delay;state_time=g2;"
+    labelPosition	    [199.392 156.069 245.27 12.297]
+    fontSize		    8
+    src {
+      id		      8
+      intersection	      [3 0 1 0.7555 461.54 107.9701 0 -19.4132]
+    }
+    dst {
+      id		      10
+      intersection	      [2 1 0 0.5 148.8027 216.9482 0 13.551]
+    }
+    midPoint		    [364.9492 181.2217]
+    chart		    2
+    linkNode		    [2 25 26]
+    dataLimits		    [148.803 461.54 107.97 219.348]
+    stampAngle		    NaN
+    subviewer		    2
+    drawStyle		    SMART
+    slide {
+      mode		      MIRROR_SLIDE
+      sticky		      BOTH_STICK
+      midPointSticky	      1
+    }
+    executionOrder	    4
+    ssIdNumber		    22
+  }
+  transition {
+    id			    25
+    labelString		    "e[ts8 < 0.5]/e1++;e2=state_time+delay;state_time=e2;"
+    labelPosition	    [214.723 133.381 198.369 12.297]
+    fontSize		    8
+    src {
+      id		      10
+      intersection	      [1 0 -1 0.8777 143.4433 203.3972 0 -5.3594]
+    }
+    dst {
+      id		      8
+      intersection	      [4 -1 0 0.1561 442.1268 99.0261 0 8.944]
+    }
+    midPoint		    [257.0671 110.0522]
+    chart		    2
+    linkNode		    [2 21 24]
+    dataLimits		    [143.443 442.127 96.626 203.397]
+    stampAngle		    NaN
+    subviewer		    2
+    drawStyle		    SMART
+    slide {
+      mode		      MIRROR_SLIDE
+      sticky		      BOTH_STICK
+    }
+    executionOrder	    2
+    ssIdNumber		    23
+  }
+  transition {
+    id			    26
+    labelString		    "t[ts2 >= 0.8]/t1++;t2=state_time+delay;state_time=t2;"
+    labelPosition	    [348.081 210.033 193.755 12.297]
+    fontSize		    8
+    src {
+      id		      8
+      intersection	      [3 0 1 0.3773 491.577 107.9701 0 -49.4502]
+    }
+    dst {
+      id		      7
+      intersection	      [1 0 -1 0.572 341.8583 259.4059 0 -18.7577]
+    }
+    midPoint		    [411.8386 182.052]
+    chart		    2
+    linkNode		    [2 24 27]
+    dataLimits		    [339.458 491.577 107.97 259.406]
+    stampAngle		    NaN
+    subviewer		    2
+    drawStyle		    SMART
+    slide {
+      mode		      MIRROR_SLIDE
+      sticky		      BOTH_STICK
+    }
+    executionOrder	    3
+    ssIdNumber		    24
+  }
+  transition {
+    id			    27
+    labelString		    "i[ts3 >= 0.35 & ts3 < 0.65]/i1++;i2=state_time+delay;state_time=i2;"
+    labelPosition	    [299.718 241.071 242.194 12.297]
+    fontSize		    8
+    src {
+      id		      7
+      intersection	      [2 1 0 0.4658 360.6161 272.0291 0 -0.9279]
+    }
+    dst {
+      id		      14
+      intersection	      [4 -1 0 0.5557 477.4565 272.0291 0 0.9279]
+    }
+    midPoint		    [417.3156 272.0291]
+    chart		    2
+    linkNode		    [2 26 34]
+    dataLimits		    [360.616 477.457 269.629 274.429]
+    stampAngle		    NaN
+    subviewer		    2
+    drawStyle		    SMART
+    executionOrder	    1
+    ssIdNumber		    25
+  }
+  transition {
+    id			    28
+    labelString		    "v/v1++;v2=state_time + delay;state_time = v2;"
+    labelPosition	    [363.403 331.636 170.689 12.297]
+    fontSize		    8
+    src {
+      id		      14
+      intersection	      [3 0 1 0.3014 508.0727 287.0896 0 -13.75]
+    }
+    dst {
+      id		      11
+      intersection	      [1 0 -1 0.7766 508.0727 548.396 0 9.7488]
+    }
+    midPoint		    [508.0727 419.1627]
+    chart		    2
+    linkNode		    [2 29 35]
+    dataLimits		    [505.673 510.473 287.09 548.396]
+    stampAngle		    NaN
+    subviewer		    2
+    drawStyle		    SMART
+    executionOrder	    1
+    ssIdNumber		    26
+  }
+  transition {
+    id			    29
+    labelString		    "q[ts4 < 0.5]/q1++;q2=state_time+delay;state_time = q2;"
+    labelPosition	    [330.079 419.372 202.982 12.297]
+    fontSize		    8
+    src {
+      id		      11
+      intersection	      [1 0 -1 0.37 490.2522 548.396 0 -10.25]
+    }
+    dst {
+      id		      14
+      intersection	      [3 0 1 0.708 490.2522 287.0896 0 11]
+    }
+    midPoint		    [490.2522 416.3229]
+    chart		    2
+    linkNode		    [2 31 28]
+    dataLimits		    [487.852 492.652 287.09 548.396]
+    stampAngle		    NaN
+    subviewer		    2
+    drawStyle		    SMART
+    executionOrder	    1
+    ssIdNumber		    27
+  }
+  transition {
+    id			    30
+    labelString		    "x[ts4 >= 0.5]/x1++;x2=state_time+delay;state_time=x2;"
+    labelPosition	    [330.754 522.077 202.982 12.297]
+    fontSize		    8
+    src {
+      id		      11
+      intersection	      [4 -1 0 0.483 474.037 562.4064 0 -0.6746]
+    }
+    dst {
+      id		      13
+      intersection	      [3 0 1 0.5216 325.9435 459.8542 0 0.6746]
+    }
+    midPoint		    [373.6529 535.6169]
+    chart		    2
+    linkNode		    [2 38 36]
+    dataLimits		    [323.543 474.037 459.854 562.406]
+    stampAngle		    NaN
+    subviewer		    2
+    drawStyle		    SMART
+    executionOrder	    2
+    ssIdNumber		    28
+  }
+  transition {
+    id			    31
+    labelString		    "t[ts5 < 0.5]/t1++;t2 = state_time+delay;state_time=t2;"
+    labelPosition	    [280.277 356.122 193.755 12.297]
+    fontSize		    8
+    src {
+      id		      13
+      intersection	      [1 0 -1 0.8465 342.076 432.7523 0 -12.6236]
+    }
+    dst {
+      id		      7
+      intersection	      [3 0 1 0.423 342.076 286.5078 0 13.3598]
+    }
+    midPoint		    [344.4989 398.6234]
+    chart		    2
+    linkNode		    [2 32 29]
+    dataLimits		    [339.676 346.43 286.508 432.752]
+    stampAngle		    NaN
+    subviewer		    2
+    drawStyle		    SMART
+    executionOrder	    1
+    ssIdNumber		    29
+  }
+  transition {
+    id			    32
+    labelString		    "d[ts3 >= 0.65]/d1++;d2=state_time+delay;state_time=d2;"
+    labelPosition	    [130.523 387.442 207.595 12.297]
+    fontSize		    8
+    src {
+      id		      7
+      intersection	      [3 0 1 0.7966 325.7028 286.5078 0 -8.9132]
+    }
+    dst {
+      id		      5
+      intersection	      [1 0 -1 0.6597 224.1222 430.0345 0 -14.9132]
+    }
+    midPoint		    [271.6021 356.7801]
+    chart		    2
+    linkNode		    [2 34 31]
+    dataLimits		    [221.722 325.703 286.508 430.034]
+    stampAngle		    NaN
+    subviewer		    2
+    drawStyle		    SMART
+    slide {
+      mode		      MIRROR_SLIDE
+      sticky		      BOTH_STICK
+    }
+    executionOrder	    2
+    ssIdNumber		    30
+  }
+  transition {
+    id			    33
+    labelString		    "s[ts5 >= 0.5]/s1++;s2=state_time+delay;state_time=s2;"
+    labelPosition	    [143.288 408.447 202.982 12.297]
+    fontSize		    8
+    src {
+      id		      13
+      intersection	      [4 -1 0 0.4394 304.9769 447.9456 0 -0.885]
+    }
+    dst {
+      id		      5
+      intersection	      [2 1 0 0.6609 239.0354 447.9456 0 -0.2192]
+    }
+    midPoint		    [274.8333 447.9444]
+    chart		    2
+    linkNode		    [2 35 37]
+    dataLimits		    [239.035 304.977 445.546 450.346]
+    stampAngle		    NaN
+    subviewer		    2
+    drawStyle		    SMART
+    executionOrder	    2
+    ssIdNumber		    31
+  }
+  transition {
+    id			    34
+    labelString		    "k[ts3 < 0.35]/k1++;k2=state_time+delay;state_time=k2;"
+    labelPosition	    [113.864 299.118 199.906 12.297]
+    fontSize		    8
+    src {
+      id		      7
+      intersection	      [4 -1 0 0.3893 316.7896 275.9569 0 10.5509]
+    }
+    dst {
+      id		      3
+      intersection	      [1 0 -1 0.6717 77.3091 549.2769 0 -23.6547]
+    }
+    midPoint		    [145.878 369.9537]
+    chart		    2
+    linkNode		    [2 27 32]
+    dataLimits		    [74.909 316.79 275.957 549.277]
+    stampAngle		    NaN
+    subviewer		    2
+    drawStyle		    SMART
+    slide {
+      mode		      MIRROR_SLIDE
+      sticky		      BOTH_STICK
+    }
+    executionOrder	    3
+    ssIdNumber		    32
+  }
+  transition {
+    id			    35
+    labelString		    "k[ts6 < 0.5]/k1++;k2=state_time+delay;state_time=k2;"
+    labelPosition	    [10.11 463.726 195.293 12.297]
+    fontSize		    8
+    src {
+      id		      5
+      intersection	      [4 -1 0 0.4617 195.2089 444.6228 0 12.5136]
+    }
+    dst {
+      id		      3
+      intersection	      [1 0 -1 0.8759 92.0199 549.2769 0 -8.9439]
+    }
+    midPoint		    [122.7123 476.9657]
+    chart		    2
+    linkNode		    [2 28 33]
+    dataLimits		    [89.62 195.209 444.623 549.277]
+    stampAngle		    NaN
+    subviewer		    2
+    drawStyle		    SMART
+    slide {
+      mode		      MIRROR_SLIDE
+      sticky		      BOTH_STICK
+    }
+    executionOrder	    2
+    ssIdNumber		    33
+  }
+  transition {
+    id			    36
+    labelString		    "p[ts7 > 0.5]/p1++;p2=state_time+delay;state_time=p2;"
+    labelPosition	    [48.654 583.109 198.369 12.297]
+    fontSize		    8
+    src {
+      id		      4
+      intersection	      [4 -1 0 0.3267 193.137 566.8178 0 -2.1259]
+    }
+    dst {
+      id		      3
+      intersection	      [2 1 0 0.6301 100.9638 566.8178 0 4.6959]
+    }
+    midPoint		    [149.3073 566.8178]
+    chart		    2
+    linkNode		    [2 30 0]
+    dataLimits		    [100.964 193.137 564.418 569.218]
+    stampAngle		    NaN
+    subviewer		    2
+    drawStyle		    SMART
+    executionOrder	    2
+    ssIdNumber		    34
+  }
+  transition {
+    id			    37
+    labelString		    "m[ts6 >= 0.5]/m1++;m2=state_time+delay;state_time = m2;"
+    labelPosition	    [105.57 521.366 213.746 12.297]
+    fontSize		    8
+    src {
+      id		      5
+      intersection	      [3 0 1 0.7292 207.0791 457.1364 0 10.043]
+    }
+    dst {
+      id		      4
+      intersection	      [1 0 -1 0.3181 207.0791 548.5701 0 -10.043]
+    }
+    midPoint		    [207.0791 500.5802]
+    chart		    2
+    linkNode		    [2 33 38]
+    dataLimits		    [204.679 209.479 457.136 548.57]
+    stampAngle		    NaN
+    subviewer		    2
+    drawStyle		    SMART
+    executionOrder	    1
+    ssIdNumber		    35
+  }
+  transition {
+    id			    38
+    labelString		    "n[ts7 <= 0.5]/n1++;n2=state_time+delay;state_time=n2;"
+    labelPosition	    [133.899 495.885 202.982 12.297]
+    fontSize		    8
+    src {
+      id		      4
+      intersection	      [1 0 -1 0.8724 231.3712 548.5701 0 16.3218]
+    }
+    dst {
+      id		      5
+      intersection	      [3 0 1 0.1749 231.3712 457.1364 0 -16.3218]
+    }
+    midPoint		    [231.372 505.1263]
+    chart		    2
+    linkNode		    [2 37 30]
+    dataLimits		    [228.971 233.771 457.136 548.57]
+    stampAngle		    NaN
+    subviewer		    2
+    drawStyle		    SMART
+    executionOrder	    1
+    ssIdNumber		    36
+  }
+  transition {
+    id			    39
+    labelString		    "e[ts2 < 0.2]/e1++;e2=state_time+delay;state_time=e2;"
+    labelPosition	    [348.899 13.618 198.369 12.297]
+    fontSize		    8
+    src {
+      id		      8
+      intersection	      [1 0 -1 0.8027 505.8668 50.6861 0 0]
+    }
+    dst {
+      id		      8
+      intersection	      [2 1 0 0.3279 521.5338 69.4695 0 0]
+    }
+    midPoint		    [532.3698 40.801]
+    chart		    2
+    linkNode		    [2 23 20]
+    dataLimits		    [505.867 536.697 38.759 71.87]
+    stampAngle		    NaN
+    subviewer		    2
+    slide {
+      sticky		      SRC_STICK
+      midPointSticky	      1
+    }
+    executionOrder	    1
+    ssIdNumber		    37
+  }
+  event {
+    id			    40
+    ssIdNumber		    86
+    name		    "a"
+    linkNode		    [2 0 41]
+    scope		    INPUT_EVENT
+    trigger		    EITHER_EDGE_EVENT
+    machine		    1
+  }
+  event {
+    id			    41
+    ssIdNumber		    87
+    name		    "b"
+    linkNode		    [2 40 42]
+    scope		    INPUT_EVENT
+    trigger		    EITHER_EDGE_EVENT
+    machine		    1
+  }
+  event {
+    id			    42
+    ssIdNumber		    88
+    name		    "c"
+    linkNode		    [2 41 43]
+    scope		    INPUT_EVENT
+    trigger		    EITHER_EDGE_EVENT
+    machine		    1
+  }
+  event {
+    id			    43
+    ssIdNumber		    89
+    name		    "d"
+    linkNode		    [2 42 44]
+    scope		    INPUT_EVENT
+    trigger		    EITHER_EDGE_EVENT
+    machine		    1
+  }
+  event {
+    id			    44
+    ssIdNumber		    90
+    name		    "e"
+    linkNode		    [2 43 45]
+    scope		    INPUT_EVENT
+    trigger		    EITHER_EDGE_EVENT
+    machine		    1
+  }
+  event {
+    id			    45
+    ssIdNumber		    91
+    name		    "f"
+    linkNode		    [2 44 46]
+    scope		    INPUT_EVENT
+    trigger		    EITHER_EDGE_EVENT
+    machine		    1
+  }
+  event {
+    id			    46
+    ssIdNumber		    92
+    name		    "g"
+    linkNode		    [2 45 47]
+    scope		    INPUT_EVENT
+    trigger		    EITHER_EDGE_EVENT
+    machine		    1
+  }
+  event {
+    id			    47
+    ssIdNumber		    93
+    name		    "r"
+    linkNode		    [2 46 48]
+    scope		    INPUT_EVENT
+    trigger		    EITHER_EDGE_EVENT
+    machine		    1
+  }
+  event {
+    id			    48
+    ssIdNumber		    94
+    name		    "i"
+    linkNode		    [2 47 49]
+    scope		    INPUT_EVENT
+    trigger		    EITHER_EDGE_EVENT
+    machine		    1
+  }
+  event {
+    id			    49
+    ssIdNumber		    95
+    name		    "k"
+    linkNode		    [2 48 50]
+    scope		    INPUT_EVENT
+    trigger		    EITHER_EDGE_EVENT
+    machine		    1
+  }
+  event {
+    id			    50
+    ssIdNumber		    96
+    name		    "m"
+    linkNode		    [2 49 51]
+    scope		    INPUT_EVENT
+    trigger		    EITHER_EDGE_EVENT
+    machine		    1
+  }
+  event {
+    id			    51
+    ssIdNumber		    97
+    name		    "n"
+    linkNode		    [2 50 52]
+    scope		    INPUT_EVENT
+    trigger		    EITHER_EDGE_EVENT
+    machine		    1
+  }
+  event {
+    id			    52
+    ssIdNumber		    98
+    name		    "p"
+    linkNode		    [2 51 53]
+    scope		    INPUT_EVENT
+    trigger		    EITHER_EDGE_EVENT
+    machine		    1
+  }
+  event {
+    id			    53
+    ssIdNumber		    99
+    name		    "q"
+    linkNode		    [2 52 54]
+    scope		    INPUT_EVENT
+    trigger		    EITHER_EDGE_EVENT
+    machine		    1
+  }
+  event {
+    id			    54
+    ssIdNumber		    100
+    name		    "x"
+    linkNode		    [2 53 55]
+    scope		    INPUT_EVENT
+    trigger		    EITHER_EDGE_EVENT
+    machine		    1
+  }
+  event {
+    id			    55
+    ssIdNumber		    101
+    name		    "t"
+    linkNode		    [2 54 56]
+    scope		    INPUT_EVENT
+    trigger		    EITHER_EDGE_EVENT
+    machine		    1
+  }
+  event {
+    id			    56
+    ssIdNumber		    102
+    name		    "v"
+    linkNode		    [2 55 57]
+    scope		    INPUT_EVENT
+    trigger		    EITHER_EDGE_EVENT
+    machine		    1
+  }
+  event {
+    id			    57
+    ssIdNumber		    103
+    name		    "s"
+    linkNode		    [2 56 58]
+    scope		    INPUT_EVENT
+    trigger		    EITHER_EDGE_EVENT
+    machine		    1
+  }
+  event {
+    id			    58
+    ssIdNumber		    104
+    name		    "restart"
+    linkNode		    [2 57 0]
+    scope		    INPUT_EVENT
+    trigger		    EITHER_EDGE_EVENT
+    machine		    1
+  }
+  data {
+    id			    59
+    ssIdNumber		    38
+    name		    "ts1"
+    linkNode		    [2 0 60]
+    scope		    INPUT_DATA
+    machine		    1
+    props {
+      array {
+	size			"-1"
+      }
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    60
+    ssIdNumber		    39
+    name		    "a1"
+    linkNode		    [2 59 61]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    61
+    ssIdNumber		    40
+    name		    "b1"
+    linkNode		    [2 60 62]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    62
+    ssIdNumber		    41
+    name		    "c1"
+    linkNode		    [2 61 63]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    63
+    ssIdNumber		    42
+    name		    "d1"
+    linkNode		    [2 62 64]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    64
+    ssIdNumber		    43
+    name		    "e1"
+    linkNode		    [2 63 65]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    65
+    ssIdNumber		    44
+    name		    "f1"
+    linkNode		    [2 64 66]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    66
+    ssIdNumber		    45
+    name		    "g1"
+    linkNode		    [2 65 67]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    67
+    ssIdNumber		    46
+    name		    "i1"
+    linkNode		    [2 66 68]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    68
+    ssIdNumber		    47
+    name		    "k1"
+    linkNode		    [2 67 69]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    69
+    ssIdNumber		    48
+    name		    "m1"
+    linkNode		    [2 68 70]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    70
+    ssIdNumber		    49
+    name		    "n1"
+    linkNode		    [2 69 71]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    71
+    ssIdNumber		    50
+    name		    "p1"
+    linkNode		    [2 70 72]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    72
+    ssIdNumber		    51
+    name		    "q1"
+    linkNode		    [2 71 73]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    73
+    ssIdNumber		    52
+    name		    "r1"
+    linkNode		    [2 72 74]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    74
+    ssIdNumber		    53
+    name		    "s1"
+    linkNode		    [2 73 75]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    75
+    ssIdNumber		    54
+    name		    "t1"
+    linkNode		    [2 74 76]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    76
+    ssIdNumber		    55
+    name		    "v1"
+    linkNode		    [2 75 77]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    77
+    ssIdNumber		    56
+    name		    "x1"
+    linkNode		    [2 76 78]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    78
+    ssIdNumber		    57
+    name		    "ts2"
+    linkNode		    [2 77 79]
+    scope		    INPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    79
+    ssIdNumber		    58
+    name		    "ts3"
+    linkNode		    [2 78 80]
+    scope		    INPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    80
+    ssIdNumber		    59
+    name		    "ts4"
+    linkNode		    [2 79 81]
+    scope		    INPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    81
+    ssIdNumber		    60
+    name		    "ts5"
+    linkNode		    [2 80 82]
+    scope		    INPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    82
+    ssIdNumber		    61
+    name		    "ts6"
+    linkNode		    [2 81 83]
+    scope		    INPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    83
+    ssIdNumber		    62
+    name		    "ts7"
+    linkNode		    [2 82 84]
+    scope		    INPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    84
+    ssIdNumber		    63
+    name		    "ts8"
+    linkNode		    [2 83 85]
+    scope		    INPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    85
+    ssIdNumber		    64
+    name		    "delay"
+    linkNode		    [2 84 86]
+    scope		    INPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    86
+    ssIdNumber		    65
+    name		    "a2"
+    linkNode		    [2 85 87]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    87
+    ssIdNumber		    66
+    name		    "b2"
+    linkNode		    [2 86 88]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    88
+    ssIdNumber		    67
+    name		    "c2"
+    linkNode		    [2 87 89]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    89
+    ssIdNumber		    68
+    name		    "d2"
+    linkNode		    [2 88 90]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    90
+    ssIdNumber		    69
+    name		    "e2"
+    linkNode		    [2 89 91]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    91
+    ssIdNumber		    70
+    name		    "f2"
+    linkNode		    [2 90 92]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    92
+    ssIdNumber		    71
+    name		    "g2"
+    linkNode		    [2 91 93]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    93
+    ssIdNumber		    72
+    name		    "i2"
+    linkNode		    [2 92 94]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    94
+    ssIdNumber		    73
+    name		    "k2"
+    linkNode		    [2 93 95]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    95
+    ssIdNumber		    74
+    name		    "m2"
+    linkNode		    [2 94 96]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    96
+    ssIdNumber		    75
+    name		    "n2"
+    linkNode		    [2 95 97]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    97
+    ssIdNumber		    76
+    name		    "p2"
+    linkNode		    [2 96 98]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    98
+    ssIdNumber		    77
+    name		    "q2"
+    linkNode		    [2 97 99]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    99
+    ssIdNumber		    78
+    name		    "r2"
+    linkNode		    [2 98 100]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    100
+    ssIdNumber		    79
+    name		    "s2"
+    linkNode		    [2 99 101]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    101
+    ssIdNumber		    80
+    name		    "t2"
+    linkNode		    [2 100 102]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    102
+    ssIdNumber		    81
+    name		    "v2"
+    linkNode		    [2 101 103]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    103
+    ssIdNumber		    82
+    name		    "x2"
+    linkNode		    [2 102 104]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    104
+    ssIdNumber		    83
+    name		    "node"
+    linkNode		    [2 103 105]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    105
+    ssIdNumber		    84
+    name		    "restart1"
+    linkNode		    [2 104 106]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    106
+    ssIdNumber		    85
+    name		    "state_time"
+    linkNode		    [2 105 0]
+    scope		    LOCAL_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+	fixpt {
+	  scalingMode		  SF_FIXPT_BINARY_POINT
+	}
+      }
+    }
+    dataType		    "double"
+  }
+  instance {
+    id			    107
+    name		    "Controller"
+    machine		    1
+    chart		    2
+  }
+  target {
+    id			    108
+    name		    "sfun"
+    description		    "Default Simulink S-Function Target."
+    codeFlags		    " debug=1 overflow=1 echo=1"
+    machine		    1
+    linkNode		    [1 0 109]
+  }
+  target {
+    id			    109
+    codeFlags		    " comments=1 autocomments=0 emitdescriptions=1 statebitsets=1 databitsets=1 emitlogicalops=1 elseifdetection=1 constantfolding=1 redundantloadelimination=0 preservenames=0 preservenameswithparent=0 exportcharts=0 ioformat=0 initializer=0 multiinstanced=0"
+    machine		    1
+    linkNode		    [1 108 0]
+  }
+}

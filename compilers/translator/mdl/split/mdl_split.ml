@@ -1,0 +1,338 @@
+(***********************************************************************)
+(*                                                                     *)
+(*                        SciCos compiler                              *)
+(*                                                                     *)
+(*            Pierre Weis                                              *)
+(*                                                                     *)
+(*                               INRIA Rocquencourt                    *)
+(*                                                                     *)
+(*  Copyright 2010 INRIA                                               *)
+(*  Distributed only by permission.                                    *)
+(*                                                                     *)
+(***********************************************************************)
+
+(* $Id$ *)
+
+(* From explicit syntax with Simulink-style lines to
+   splitting blocks with Scicos-style lines. *)
+
+open Mdl_ast;;
+open Mdl_deep_ast;;
+open Mdl_basics_explicit_ast;;
+open Mdl_implementation_explicit_ast;;
+
+let split_error s =
+  Say.fatal_error (Printf.sprintf "Mdl_split: %s" s)
+;;
+
+let split_block_type = Explicit_block_source_type "Split";;
+
+let dummy_explicit_font = {
+  Mdl_basics_explicit_ast.
+  explicit_font_name = "Helvetica";
+  explicit_font_angle = Angle_oblique;
+  explicit_font_size = 12;
+  explicit_font_weight = Weight_bold;
+}
+;;
+
+let get_split i n =
+
+  let block_name = Printf.sprintf "_Split%d" i
+  and explicit_color = Deep_black
+  and explicit_ports_desc =
+    Mdl_ast_to_deep_ast.default_deep_ports_description 1 n
+  and dummy_position = {
+    xmin = 0;
+    ymin = 0;
+    xmax = 0;
+    ymax = 0;
+  } in
+
+  let explicit_block_graphical = {
+    Mdl_implementation_explicit_ast.
+    explicit_block_name = block_name;
+    explicit_block_background_color = explicit_color;
+    explicit_block_foreground_color = explicit_color;
+    explicit_block_mirror = true;
+    explicit_block_ports = [];
+    explicit_block_ports_description = explicit_ports_desc;
+    explicit_block_position = dummy_position;
+    explicit_block_rotation = 0;
+    explicit_block_show_name = false;
+  } in
+
+  let explicit_binding_table = Hashtbl.create 1 in
+
+  let explicit_block_optional_graphical = {
+    Mdl_implementation_explicit_ast.
+    explicit_block_drop_shadow = None;
+    explicit_block_font = dummy_explicit_font;
+    explicit_block_name_placement = None;
+    explicit_block_sid = None;
+    explicit_block_tag = None;
+  } in
+
+  let explicit_block_bindings = {
+    Mdl_implementation_explicit_ast.
+    explicit_block_parameters = explicit_binding_table;
+    explicit_block_specific_binding_table = explicit_binding_table;
+    explicit_block_graphical = explicit_block_graphical;
+    explicit_block_optional_graphical = explicit_block_optional_graphical;
+  } in
+
+  let explicit_block_body =
+    {
+      explicit_block_bindings = explicit_block_bindings;
+      explicit_block_array = None;
+      explicit_block_system = None;
+    } in
+
+  let split =
+    Explicit_block_reference
+      {
+        Mdl_implementation_explicit_ast.
+        explicit_block_ref_name = block_name;
+        explicit_block_ref_sid = None;
+        explicit_block_ref_type = split_block_type;
+        explicit_block_ref_source_block = "";
+        explicit_block_ref_body = explicit_block_body;
+        explicit_block_ref_known = true;
+      } in
+
+  i + 1, block_name, split
+;;
+
+(** {3 } *)
+
+(** Explicitation of all lines/branches into lines/split_blocks. *)
+
+open Mdl_implementation_explicit_ast;;
+
+let flatten_line_connection i accu blks explicit_line =
+  match explicit_line with
+  | Explicit_line_connection _explicit_line_body ->
+    i, accu, blks
+    (* Case no branches *)
+  | Explicit_line_directed _explicit_line_body ->
+    split_error "Line directed when a connection was expected"
+;;
+
+let make_connector name n =
+  {
+    connector_block = name;
+    connector_port = Port_number n;
+  }
+;;
+
+let rec flatten_line_directed i accu blks explicit_line =
+  match explicit_line with
+  | Explicit_line_connection _explicit_line_body ->
+    split_error "Line connection to flatten"
+    (* Case no branches *)
+  | Explicit_line_directed {
+      explicit_line_branches = [];
+      _;
+    } ->
+    (* Simply add the line to the resulting lines *)
+    i, (explicit_line :: accu), blks
+
+    (* Case branches *)
+  | Explicit_line_directed ({
+      explicit_line_branches = branches;
+      _;
+    } as explicit_line_body) ->
+    let n = List.length branches in
+    let i, split_name, split = get_split i n in
+    (* Destination of the line is the new split *)
+    let line =
+      Explicit_line_directed
+        { explicit_line_body with
+          explicit_line_destination = Some (make_connector split_name 1);
+          explicit_line_branches = [];
+        } in
+
+    (* Add the new line to the resulting lines *)
+    let accu = line :: accu in
+    (* Add the split block to the resulting blocks *)
+    let blks = split :: blks in
+    (* Cumulate new lines and blocks for all the branches *)
+    flatten_branches_directed i accu blks split_name branches
+
+and flatten_branches_directed i accu blks split_name branches =
+
+  let rec loop n i accu blks branches =
+    match branches with
+    | [] -> i, accu, blks
+    | Deep_branch_connection (_connect_type, _deep_branch_body) :: _ ->
+      split_error "Directed lines cannot lead to connection branches"
+    | Deep_branch_directed deep_branch_body :: branches ->
+      match deep_branch_body with
+      | {
+          deep_branch_source = None;
+          deep_branch_destination = Some dst_conn;
+          deep_branch_branches = [];
+          deep_branch_labels = labels_opt;
+          deep_branch_points = points_opt;
+        } ->
+        let line =
+          Explicit_line_directed
+            {
+              explicit_line_font = dummy_explicit_font;
+              explicit_line_source = make_connector split_name n;
+              explicit_line_name = None;
+              explicit_line_labels = labels_opt;
+              explicit_line_points = points_opt;
+              explicit_line_destination = Some dst_conn;
+              explicit_line_branches = [];
+            } in
+        let i, accu, blks = flatten_line_directed i accu blks line in
+        loop (n + 1) i accu blks branches
+      | {
+          deep_branch_source = None;
+          deep_branch_destination = Some dst_conn;
+          deep_branch_branches = _branches_n;
+          deep_branch_labels = _labels_opt;
+          deep_branch_points = _points_opt;
+        } ->
+        split_error (
+          Printf.sprintf "explicit branch with both destination (%S) and branches"
+            dst_conn.connector_block)
+
+      | {
+          deep_branch_source = Some src_conn;
+          deep_branch_destination = _dst_conn;
+          deep_branch_branches = _branches_n;
+          deep_branch_labels = _labels_opt;
+          deep_branch_points = _points_opt;
+        } ->
+        split_error (
+          Printf.sprintf "explicit branch with a source connector (%S)"
+            src_conn.connector_block)
+      | {
+          deep_branch_source = None;
+          deep_branch_destination = None;
+          deep_branch_branches = [];
+          deep_branch_labels = _labels_opt;
+          deep_branch_points = _points_opt;
+        } ->
+        split_error "explicit branch without destination"
+      | {
+          deep_branch_source = None;
+          deep_branch_destination = None;
+          deep_branch_branches = branches_n;
+          deep_branch_labels = labels_opt;
+          deep_branch_points = points_opt;
+        } ->
+        let line =
+          Explicit_line_directed
+            {
+              explicit_line_font = dummy_explicit_font;
+              explicit_line_source = make_connector split_name n;
+              explicit_line_name = None;
+              explicit_line_labels = labels_opt;
+              explicit_line_points = points_opt;
+              explicit_line_destination = None;
+              explicit_line_branches = branches_n;
+            } in
+        let i, accu, blks = flatten_line_directed i accu blks line in
+        loop (n + 1) i accu blks branches in
+
+  loop 1 i accu blks branches
+;;
+
+let (split_lines as rm_branches) = fun lines blks ->
+
+  let rec loop i accu blks = function
+  | [] -> List.rev accu, blks
+  | line :: lines ->
+    let i, accu, blks =
+      match line with
+      | Explicit_line_connection _explicit_line_body ->
+        flatten_line_connection i accu blks line
+      | Explicit_line_directed _explicit_line_body ->
+        flatten_line_directed i accu blks line in
+    loop i accu blks lines in
+
+  loop 0 [] blks lines
+;;
+
+let rec split_explicit_system = function
+  | {
+      explicit_system_name = _system_name; (* Mdl_ast. *)
+      explicit_system_location = _system_location; (* Mdl_ast. *)
+      explicit_system_bindings = _explicit_binding_table;
+      explicit_system_blocks = explicit_blocks;
+      explicit_system_lines = explicit_lines;
+      explicit_system_annotations = _explicit_annotations;
+    } as explicit_system ->
+
+    let lines, blocks = split_lines explicit_lines explicit_blocks in
+    let blocks =
+
+      let rec loop accu = function
+        | [] -> accu
+        | blk :: blks ->
+          let block =
+            match blk with
+            | Explicit_block_regular ({
+                explicit_block_reg_name = _block_name; (* Mdl_ast. *)
+                explicit_block_reg_sid = _explicit_sid_opt;
+                explicit_block_reg_type = _Sub_system; (* Mdl_ast. *)
+                explicit_block_reg_body = {
+                  explicit_block_bindings = _explicit_block_bindings;
+                  explicit_block_array = _explicit_array_opt;
+                  explicit_block_system = Some sub_system;
+                } as explicit_block_reg_body;
+                explicit_block_reg_known = _known;
+              } as explicit_block_body) ->
+              let sub_system = split_explicit_system sub_system in
+              Explicit_block_regular {
+                explicit_block_body with
+                explicit_block_reg_body = {
+                  explicit_block_reg_body with
+                  explicit_block_system = Some sub_system;
+                };
+              }
+            | Explicit_block_reference _explicit_block_reference -> blk
+            | Explicit_block_regular {
+                explicit_block_reg_body = {
+                  explicit_block_system = None;
+                  _;
+                };
+                _;
+              } -> blk in
+          loop (block :: accu) blks in
+
+      loop [] blocks in
+
+    {
+      explicit_system with
+      explicit_system_blocks = blocks;
+      explicit_system_lines = lines;
+    }
+;;
+
+let rec split_model = function
+ | {
+     explicit_model_body = explicit_model_body;
+     explicit_matdata = _matdata_records;
+     explicit_stateflow = _stateflow_section_items;
+   } as model ->
+   {
+     model with
+     explicit_model_body = split_model_body explicit_model_body;
+   }
+
+and split_model_body = function
+  | {
+      explicit_model_name = _model_name;
+      explicit_model_configuration = _explicit_model_configuration;
+      explicit_model_workspace = _explicit_model_workspace_opt;
+      explicit_model_system = explicit_system;
+    } as explicit_model_body ->
+    {
+      explicit_model_body with
+      explicit_model_system = split_explicit_system explicit_system;
+    }
+;;

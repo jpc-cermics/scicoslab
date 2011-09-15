@@ -1,0 +1,1662 @@
+Model {
+  Name			  "stopwatch"
+  Version		  7.0
+  MdlSubVersion		  0
+  GraphicalInterface {
+    NumRootInports	    0
+    NumRootOutports	    0
+    ParameterArgumentNames  ""
+    ComputedModelVersion    "1.66"
+    NumModelReferences	    0
+    NumTestPointedSignals   0
+  }
+  SavedCharacterEncoding  "US-ASCII"
+  SaveDefaultBlockParams  on
+  SampleTimeColors	  off
+  LibraryLinkDisplay	  "none"
+  WideLines		  off
+  ShowLineDimensions	  off
+  ShowPortDataTypes	  off
+  ShowLoopsOnError	  on
+  IgnoreBidirectionalLines off
+  ShowStorageClass	  off
+  ShowTestPointIcons	  on
+  ShowViewerIcons	  on
+  SortedOrder		  off
+  ExecutionContextIcon	  off
+  ShowLinearizationAnnotations on
+  ScopeRefreshTime	  0.035000
+  OverrideScopeRefreshTime on
+  DisableAllScopes	  off
+  DataTypeOverride	  "UseLocalSettings"
+  MinMaxOverflowLogging	  "UseLocalSettings"
+  MinMaxOverflowArchiveMode "Overwrite"
+  BlockNameDataTip	  off
+  BlockParametersDataTip  off
+  BlockDescriptionStringDataTip	off
+  ToolBar		  on
+  StatusBar		  on
+  BrowserShowLibraryLinks off
+  BrowserLookUnderMasks	  off
+  Created		  "Tue May  8 21:30:54 2007"
+  Creator		  "emh"
+  UpdateHistory		  "UpdateHistoryNever"
+  ModifiedByFormat	  "%<Auto>"
+  LastModifiedBy	  "peter"
+  ModifiedDateFormat	  "%<Auto>"
+  LastModifiedDate	  "Thu Nov  6 11:10:47 2008"
+  RTWModifiedTimeStamp	  0
+  ModelVersionFormat	  "1.%<AutoIncrement:66>"
+  ConfigurationManager	  "None"
+  SimulationMode	  "normal"
+  LinearizationMsg	  "none"
+  Profile		  off
+  ParamWorkspaceSource	  "MATLABWorkspace"
+  AccelSystemTargetFile	  "accel.tlc"
+  AccelTemplateMakefile	  "accel_default_tmf"
+  AccelMakeCommand	  "make_rtw"
+  TryForcingSFcnDF	  off
+  RecordCoverage	  off
+  CovPath		  "/"
+  CovSaveName		  "covdata"
+  CovMetricSettings	  "dw"
+  CovNameIncrementing	  off
+  CovHtmlReporting	  on
+  covSaveCumulativeToWorkspaceVar on
+  CovSaveSingleToWorkspaceVar on
+  CovCumulativeVarName	  "covCumulativeData"
+  CovCumulativeReport	  off
+  CovReportOnPause	  on
+  ExtModeBatchMode	  off
+  ExtModeEnableFloating	  on
+  ExtModeTrigType	  "manual"
+  ExtModeTrigMode	  "normal"
+  ExtModeTrigPort	  "1"
+  ExtModeTrigElement	  "any"
+  ExtModeTrigDuration	  1000
+  ExtModeTrigDurationFloating "auto"
+  ExtModeTrigHoldOff	  0
+  ExtModeTrigDelay	  0
+  ExtModeTrigDirection	  "rising"
+  ExtModeTrigLevel	  0
+  ExtModeArchiveMode	  "off"
+  ExtModeAutoIncOneShot	  off
+  ExtModeIncDirWhenArm	  off
+  ExtModeAddSuffixToVar	  off
+  ExtModeWriteAllDataToWs off
+  ExtModeArmWhenConnect	  on
+  ExtModeSkipDownloadWhenConnect off
+  ExtModeLogAll		  on
+  ExtModeAutoUpdateStatusClock off
+  BufferReuse		  on
+  ShowModelReferenceBlockVersion off
+  ShowModelReferenceBlockIO off
+  Array {
+    Type		    "Handle"
+    Dimension		    1
+    Simulink.ConfigSet {
+      $ObjectID		      1
+      Version		      "1.3.0"
+      Array {
+	Type			"Handle"
+	Dimension		7
+	Simulink.SolverCC {
+	  $ObjectID		  2
+	  Version		  "1.3.0"
+	  StartTime		  "0.0"
+	  StopTime		  "inf"
+	  AbsTol		  "auto"
+	  FixedStep		  "1e-4"
+	  InitialStep		  "auto"
+	  MaxNumMinSteps	  "-1"
+	  MaxOrder		  5
+	  ConsecutiveZCsStepRelTol "10*128*eps"
+	  MaxConsecutiveZCs	  "1000"
+	  ExtrapolationOrder	  4
+	  NumberNewtonIterations  1
+	  MaxStep		  "auto"
+	  MinStep		  "auto"
+	  MaxConsecutiveMinStep	  "1"
+	  RelTol		  "1e-3"
+	  SolverMode		  "Auto"
+	  Solver		  "ode3"
+	  SolverName		  "ode3"
+	  ZeroCrossControl	  "UseLocalSettings"
+	  AlgebraicLoopSolver	  "TrustRegion"
+	  SolverResetMethod	  "Fast"
+	  PositivePriorityOrder	  off
+	  AutoInsertRateTranBlk	  off
+	  SampleTimeConstraint	  "Unconstrained"
+	  RateTranMode		  "Deterministic"
+	}
+	Simulink.DataIOCC {
+	  $ObjectID		  3
+	  Version		  "1.3.0"
+	  Decimation		  "1"
+	  ExternalInput		  "[t, u]"
+	  FinalStateName	  "xFinal"
+	  InitialState		  "xInitial"
+	  LimitDataPoints	  on
+	  MaxDataPoints		  "1000"
+	  LoadExternalInput	  off
+	  LoadInitialState	  off
+	  SaveFinalState	  off
+	  SaveFormat		  "Array"
+	  SaveOutput		  on
+	  SaveState		  off
+	  SignalLogging		  on
+	  InspectSignalLogs	  off
+	  SaveTime		  on
+	  StateSaveName		  "xout"
+	  TimeSaveName		  "tout"
+	  OutputSaveName	  "yout"
+	  SignalLoggingName	  "logsout"
+	  OutputOption		  "RefineOutputTimes"
+	  OutputTimes		  "[]"
+	  Refine		  "1"
+	}
+	Simulink.OptimizationCC {
+	  $ObjectID		  4
+	  Array {
+	    Type		    "Cell"
+	    Dimension		    5
+	    Cell		    "ZeroExternalMemoryAtStartup"
+	    Cell		    "ZeroInternalMemoryAtStartup"
+	    Cell		    "InitFltsAndDblsToZero"
+	    Cell		    "OptimizeModelRefInitCode"
+	    Cell		    "NoFixptDivByZeroProtection"
+	    PropName		    "DisabledProps"
+	  }
+	  Version		  "1.3.0"
+	  BlockReduction	  on
+	  BooleanDataType	  on
+	  ConditionallyExecuteInputs on
+	  InlineParams		  off
+	  InlineInvariantSignals  on
+	  OptimizeBlockIOStorage  on
+	  BufferReuse		  on
+	  EnforceIntegerDowncast  on
+	  ExpressionFolding	  on
+	  ExpressionDepthLimit	  2147483647
+	  FoldNonRolledExpr	  on
+	  LocalBlockOutputs	  on
+	  RollThreshold		  5
+	  SystemCodeInlineAuto	  off
+	  StateBitsets		  off
+	  DataBitsets		  off
+	  UseTempVars		  off
+	  ZeroExternalMemoryAtStartup on
+	  ZeroInternalMemoryAtStartup on
+	  InitFltsAndDblsToZero	  on
+	  NoFixptDivByZeroProtection off
+	  EfficientFloat2IntCast  off
+	  OptimizeModelRefInitCode off
+	  LifeSpan		  "inf"
+	  BufferReusableBoundary  on
+	  SimCompilerOptimization "Off"
+	  AccelVerboseBuild	  off
+	}
+	Simulink.DebuggingCC {
+	  $ObjectID		  5
+	  Version		  "1.3.0"
+	  RTPrefix		  "error"
+	  ConsistencyChecking	  "none"
+	  ArrayBoundsChecking	  "none"
+	  SignalInfNanChecking	  "none"
+	  SignalRangeChecking	  "none"
+	  ReadBeforeWriteMsg	  "UseLocalSettings"
+	  WriteAfterWriteMsg	  "UseLocalSettings"
+	  WriteAfterReadMsg	  "UseLocalSettings"
+	  AlgebraicLoopMsg	  "warning"
+	  ArtificialAlgebraicLoopMsg "warning"
+	  SaveWithDisabledLinksMsg "warning"
+	  SaveWithParameterizedLinksMsg	"none"
+	  CheckSSInitialOutputMsg on
+	  CheckExecutionContextPreStartOutputMsg off
+	  CheckExecutionContextRuntimeOutputMsg	off
+	  SignalResolutionControl "TryResolveAllWithWarning"
+	  BlockPriorityViolationMsg "warning"
+	  MinStepSizeMsg	  "warning"
+	  TimeAdjustmentMsg	  "none"
+	  MaxConsecutiveZCsMsg	  "error"
+	  SolverPrmCheckMsg	  "warning"
+	  InheritedTsInSrcMsg	  "warning"
+	  DiscreteInheritContinuousMsg "warning"
+	  MultiTaskDSMMsg	  "warning"
+	  MultiTaskCondExecSysMsg "none"
+	  MultiTaskRateTransMsg	  "error"
+	  SingleTaskRateTransMsg  "none"
+	  TasksWithSamePriorityMsg "warning"
+	  SigSpecEnsureSampleTimeMsg "warning"
+	  CheckMatrixSingularityMsg "none"
+	  IntegerOverflowMsg	  "warning"
+	  Int32ToFloatConvMsg	  "warning"
+	  ParameterDowncastMsg	  "error"
+	  ParameterOverflowMsg	  "error"
+	  ParameterUnderflowMsg	  "none"
+	  ParameterPrecisionLossMsg "warning"
+	  ParameterTunabilityLossMsg "warning"
+	  UnderSpecifiedDataTypeMsg "none"
+	  UnnecessaryDatatypeConvMsg "none"
+	  VectorMatrixConversionMsg "none"
+	  InvalidFcnCallConnMsg	  "error"
+	  FcnCallInpInsideContextMsg "Use local settings"
+	  SignalLabelMismatchMsg  "none"
+	  UnconnectedInputMsg	  "warning"
+	  UnconnectedOutputMsg	  "warning"
+	  UnconnectedLineMsg	  "warning"
+	  SFcnCompatibilityMsg	  "none"
+	  UniqueDataStoreMsg	  "none"
+	  BusObjectLabelMismatch  "warning"
+	  RootOutportRequireBusObject "warning"
+	  AssertControl		  "UseLocalSettings"
+	  EnableOverflowDetection off
+	  ModelReferenceIOMsg	  "none"
+	  ModelReferenceVersionMismatchMessage "none"
+	  ModelReferenceIOMismatchMessage "none"
+	  ModelReferenceCSMismatchMessage "none"
+	  ModelReferenceSimTargetVerbose off
+	  UnknownTsInhSupMsg	  "warning"
+	  ModelReferenceDataLoggingMessage "warning"
+	  ModelReferenceSymbolNameMessage "warning"
+	  ModelReferenceExtraNoncontSigs "error"
+	  StateNameClashWarn	  "warning"
+	  StrictBusMsg		  "None"
+	  LoggingUnavailableSignals "error"
+	}
+	Simulink.HardwareCC {
+	  $ObjectID		  6
+	  Version		  "1.3.0"
+	  ProdBitPerChar	  8
+	  ProdBitPerShort	  16
+	  ProdBitPerInt		  32
+	  ProdBitPerLong	  32
+	  ProdIntDivRoundTo	  "Undefined"
+	  ProdEndianess		  "Unspecified"
+	  ProdWordSize		  32
+	  ProdShiftRightIntArith  on
+	  ProdHWDeviceType	  "32-bit Generic"
+	  TargetBitPerChar	  8
+	  TargetBitPerShort	  16
+	  TargetBitPerInt	  32
+	  TargetBitPerLong	  32
+	  TargetShiftRightIntArith on
+	  TargetIntDivRoundTo	  "Undefined"
+	  TargetEndianess	  "Unspecified"
+	  TargetWordSize	  32
+	  TargetTypeEmulationWarnSuppressLevel 0
+	  TargetPreprocMaxBitsSint 32
+	  TargetPreprocMaxBitsUint 32
+	  TargetHWDeviceType	  "Specified"
+	  TargetUnknown		  off
+	  ProdEqTarget		  on
+	}
+	Simulink.ModelReferenceCC {
+	  $ObjectID		  7
+	  Version		  "1.3.0"
+	  UpdateModelReferenceTargets "IfOutOfDateOrStructuralChange"
+	  CheckModelReferenceTargetMessage "error"
+	  ModelReferenceNumInstancesAllowed "Multi"
+	  ModelReferencePassRootInputsByReference on
+	  ModelReferenceMinAlgLoopOccurrences off
+	}
+	Simulink.RTWCC {
+	  $BackupClass		  "Simulink.RTWCC"
+	  $ObjectID		  8
+	  Array {
+	    Type		    "Cell"
+	    Dimension		    1
+	    Cell		    "IncludeHyperlinkInReport"
+	    PropName		    "DisabledProps"
+	  }
+	  Version		  "1.3.0"
+	  SystemTargetFile	  "grt.tlc"
+	  GenCodeOnly		  off
+	  MakeCommand		  "make_rtw"
+	  GenerateMakefile	  on
+	  TemplateMakefile	  "grt_default_tmf"
+	  GenerateReport	  off
+	  SaveLog		  off
+	  RTWVerbose		  on
+	  RetainRTWFile		  off
+	  ProfileTLC		  off
+	  TLCDebug		  off
+	  TLCCoverage		  off
+	  TLCAssert		  off
+	  ProcessScriptMode	  "Default"
+	  ConfigurationMode	  "Optimized"
+	  ConfigAtBuild		  off
+	  IncludeHyperlinkInReport off
+	  LaunchReport		  off
+	  TargetLang		  "C"
+	  IncludeBusHierarchyInRTWFileBlockHierarchyMap	off
+	  IncludeERTFirstTime	  on
+	  GenerateTraceInfo	  off
+	  RTWCompilerOptimization "Off"
+	  Array {
+	    Type		    "Handle"
+	    Dimension		    2
+	    Simulink.CodeAppCC {
+	      $ObjectID		      9
+	      Array {
+		Type			"Cell"
+		Dimension		9
+		Cell			"IgnoreCustomStorageClasses"
+		Cell			"InsertBlockDesc"
+		Cell			"SFDataObjDesc"
+		Cell			"SimulinkDataObjDesc"
+		Cell			"DefineNamingRule"
+		Cell			"SignalNamingRule"
+		Cell			"ParamNamingRule"
+		Cell			"InlinedPrmAccess"
+		Cell			"CustomSymbolStr"
+		PropName		"DisabledProps"
+	      }
+	      Version		      "1.3.0"
+	      ForceParamTrailComments off
+	      GenerateComments	      on
+	      IgnoreCustomStorageClasses on
+	      IncHierarchyInIds	      off
+	      MaxIdLength	      31
+	      PreserveName	      off
+	      PreserveNameWithParent  off
+	      ShowEliminatedStatement off
+	      IncAutoGenComments      off
+	      SimulinkDataObjDesc     off
+	      SFDataObjDesc	      off
+	      IncDataTypeInIds	      off
+	      MangleLength	      1
+	      CustomSymbolStrGlobalVar "$R$N$M"
+	      CustomSymbolStrType     "$N$R$M"
+	      CustomSymbolStrField    "$N$M"
+	      CustomSymbolStrFcn      "$R$N$M$F"
+	      CustomSymbolStrBlkIO    "rtb_$N$M"
+	      CustomSymbolStrTmpVar   "$N$M"
+	      CustomSymbolStrMacro    "$R$N$M"
+	      DefineNamingRule	      "None"
+	      ParamNamingRule	      "None"
+	      SignalNamingRule	      "None"
+	      InsertBlockDesc	      off
+	      SimulinkBlockComments   on
+	      EnableCustomComments    off
+	      InlinedPrmAccess	      "Literals"
+	      ReqsInCode	      off
+	    }
+	    Simulink.GRTTargetCC {
+	      $BackupClass	      "Simulink.TargetCC"
+	      $ObjectID		      10
+	      Array {
+		Type			"Cell"
+		Dimension		12
+		Cell			"IncludeMdlTerminateFcn"
+		Cell			"CombineOutputUpdateFcns"
+		Cell			"SuppressErrorStatus"
+		Cell			"ERTCustomFileBanners"
+		Cell			"GenerateSampleERTMain"
+		Cell			"MultiInstanceERTCode"
+		Cell			"PurelyIntegerCode"
+		Cell			"SupportNonFinite"
+		Cell			"SupportComplex"
+		Cell			"SupportAbsoluteTime"
+		Cell			"SupportContinuousTime"
+		Cell			"SupportNonInlinedSFcns"
+		PropName		"DisabledProps"
+	      }
+	      Version		      "1.3.0"
+	      TargetFcnLib	      "ansi_tfl_tmw.mat"
+	      TargetLibSuffix	      ""
+	      TargetPreCompLibLocation ""
+	      GenFloatMathFcnCalls    "ANSI_C"
+	      UtilityFuncGeneration   "Auto"
+	      GenerateFullHeader      on
+	      GenerateSampleERTMain   off
+	      GenerateTestInterfaces  off
+	      IsPILTarget	      off
+	      ModelReferenceCompliant on
+	      CompOptLevelCompliant   on
+	      IncludeMdlTerminateFcn  on
+	      CombineOutputUpdateFcns off
+	      SuppressErrorStatus     off
+	      IncludeFileDelimiter    "Auto"
+	      ERTCustomFileBanners    off
+	      SupportAbsoluteTime     on
+	      LogVarNameModifier      "rt_"
+	      MatFileLogging	      on
+	      MultiInstanceERTCode    off
+	      SupportNonFinite	      on
+	      SupportComplex	      on
+	      PurelyIntegerCode	      off
+	      SupportContinuousTime   on
+	      SupportNonInlinedSFcns  on
+	      EnableShiftOperators    on
+	      ParenthesesLevel	      "Nominal"
+	      PortableWordSizes	      off
+	      ModelStepFunctionPrototypeControlCompliant off
+	      ExtMode		      off
+	      ExtModeStaticAlloc      off
+	      ExtModeTesting	      off
+	      ExtModeStaticAllocSize  1000000
+	      ExtModeTransport	      0
+	      ExtModeMexFile	      "ext_comm"
+	      ExtModeIntrfLevel	      "Level1"
+	      RTWCAPISignals	      off
+	      RTWCAPIParams	      off
+	      RTWCAPIStates	      off
+	      GenerateASAP2	      off
+	    }
+	    PropName		    "Components"
+	  }
+	}
+	PropName		"Components"
+      }
+      Name		      "Configuration"
+      CurrentDlgPage	      "Solver"
+    }
+    PropName		    "ConfigurationSets"
+  }
+  Simulink.ConfigSet {
+    $PropName		    "ActiveConfigurationSet"
+    $ObjectID		    1
+  }
+  BlockDefaults {
+    Orientation		    "right"
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    NamePlacement	    "normal"
+    FontName		    "Helvetica"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+    ShowName		    on
+  }
+  BlockParameterDefaults {
+    Block {
+      BlockType		      Demux
+      Outputs		      "4"
+      DisplayOption	      "none"
+      BusSelectionMode	      off
+    }
+    Block {
+      BlockType		      Display
+      Format		      "short"
+      Decimation	      "10"
+      Floating		      off
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Inport
+      Port		      "1"
+      UseBusObject	      off
+      BusObject		      "BusObject"
+      BusOutputAsStruct	      off
+      PortDimensions	      "-1"
+      SampleTime	      "-1"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      DataType		      "auto"
+      OutDataType	      "fixdt(1,16,0)"
+      OutScaling	      "[]"
+      SignalType	      "auto"
+      SamplingMode	      "auto"
+      LatchByDelayingOutsideSignal off
+      LatchByCopyingInsideSignal off
+      Interpolate	      on
+    }
+    Block {
+      BlockType		      Outport
+      Port		      "1"
+      UseBusObject	      off
+      BusObject		      "BusObject"
+      BusOutputAsStruct	      off
+      PortDimensions	      "-1"
+      SampleTime	      "-1"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      DataType		      "auto"
+      OutDataType	      "fixdt(1,16,0)"
+      OutScaling	      "[]"
+      SignalType	      "auto"
+      SamplingMode	      "auto"
+      OutputWhenDisabled      "held"
+      InitialOutput	      "[]"
+    }
+    Block {
+      BlockType		      "S-Function"
+      FunctionName	      "system"
+      SFunctionModules	      "''"
+      PortCounts	      "[]"
+    }
+    Block {
+      BlockType		      SubSystem
+      ShowPortLabels	      "FromPortIcon"
+      Permissions	      "ReadWrite"
+      PermitHierarchicalResolution "All"
+      TreatAsAtomicUnit	      off
+      SystemSampleTime	      "-1"
+      RTWFcnNameOpts	      "Auto"
+      RTWFileNameOpts	      "Auto"
+      RTWMemSecFuncInitTerm   "Inherit from model"
+      RTWMemSecFuncExecute    "Inherit from model"
+      RTWMemSecDataConstants  "Inherit from model"
+      RTWMemSecDataInternal   "Inherit from model"
+      RTWMemSecDataParameters "Inherit from model"
+      SimViewingDevice	      off
+      DataTypeOverride	      "UseLocalSettings"
+      MinMaxOverflowLogging   "UseLocalSettings"
+    }
+    Block {
+      BlockType		      Switch
+      Criteria		      "u2 >= Threshold"
+      Threshold		      "0"
+      InputSameDT	      on
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeMode	      "Inherit via internal rule"
+      OutDataType	      "fixdt(1,16,0)"
+      OutScaling	      "[]"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      ZeroCross		      on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Terminator
+    }
+    Block {
+      BlockType		      TriggerPort
+      TriggerType	      "rising"
+      StatesWhenEnabling      "inherit"
+      ShowOutputPort	      off
+      OutputDataType	      "auto"
+      SampleTimeType	      "triggered"
+      SampleTime	      "1"
+      ZeroCross		      on
+    }
+    Block {
+      BlockType		      Constant
+      Value		      "1"
+      VectorParams1D	      on
+      SamplingMode	      "Sample based"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeMode	      "Inherit from 'Constant value'"
+      OutDataType	      "fixdt(1,16,0)"
+      ConRadixGroup	      "Use specified scaling"
+      OutScaling	      "[]"
+      SampleTime	      "inf"
+      FramePeriod	      "inf"
+    }
+    Block {
+      BlockType		      DiscretePulseGenerator
+      PulseType		      "Sample based"
+      TimeSource	      "Use simulation time"
+      Amplitude		      "1"
+      Period		      "2"
+      PulseWidth	      "1"
+      PhaseDelay	      "0"
+      SampleTime	      "1"
+      VectorParams1D	      on
+    }
+  }
+  AnnotationDefaults {
+    HorizontalAlignment	    "center"
+    VerticalAlignment	    "middle"
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    FontName		    "Helvetica"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+    UseDisplayTextAsClickCallback off
+  }
+  LineDefaults {
+    FontName		    "Helvetica"
+    FontSize		    9
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+  }
+  System {
+    Name		    "stopwatch"
+    Location		    [5, 303, 677, 806]
+    Open		    on
+    ModelBrowserVisibility  off
+    ModelBrowserWidth	    200
+    ScreenColor		    "white"
+    PaperOrientation	    "portrait"
+    PaperPositionMode	    "auto"
+    PaperType		    "A5"
+    PaperUnits		    "inches"
+    TiledPaperMargins	    [0.500000, 0.500000, 0.500000, 0.500000]
+    TiledPageScale	    1
+    ShowPageBoundaries	    off
+    ZoomFactor		    "100"
+    ReportName		    "simulink-default.rpt"
+    Block {
+      BlockType		      Constant
+      Name		      "Constant"
+      Position		      [105, 190, 135, 220]
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "Constant1"
+      Position		      [105, 125, 135, 155]
+      Value		      "0"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "Constant2"
+      Position		      [105, 325, 135, 355]
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "Constant3"
+      Position		      [105, 260, 135, 290]
+      Value		      "0"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "Constant4"
+      Position		      [105, 445, 135, 475]
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "Constant5"
+      Position		      [105, 380, 135, 410]
+      Value		      "0"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+    }
+    Block {
+      BlockType		      DiscretePulseGenerator
+      Name		      "Pulse\nGenerator"
+      Ports		      [0, 1]
+      Position		      [105, 33, 150, 67]
+      PulseType		      "Time based"
+      Period		      "1"
+      PulseWidth	      "50"
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "lap"
+      Ports		      [2, 1]
+      Position		      [185, 297, 215, 333]
+      SourceBlock	      "simulink/Signal\nRouting/Manual Switch"
+      SourceType	      "Manual Switch"
+      ShowPortLabels	      "FromPortIcon"
+      SystemSampleTime	      "-1"
+      FunctionWithSeparateData off
+      RTWMemSecFuncInitTerm   "Inherit from model"
+      RTWMemSecFuncExecute    "Inherit from model"
+      RTWMemSecDataConstants  "Inherit from model"
+      RTWMemSecDataInternal   "Inherit from model"
+      RTWMemSecDataParameters "Inherit from model"
+      sw		      "0"
+      action		      "0"
+      varsize		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "minutes"
+      Ports		      [1]
+      Position		      [495, 180, 585, 210]
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "run"
+      Ports		      [2, 1]
+      Position		      [185, 162, 215, 198]
+      SourceBlock	      "simulink/Signal\nRouting/Manual Switch"
+      SourceType	      "Manual Switch"
+      ShowPortLabels	      "FromPortIcon"
+      SystemSampleTime	      "-1"
+      FunctionWithSeparateData off
+      RTWMemSecFuncInitTerm   "Inherit from model"
+      RTWMemSecFuncExecute    "Inherit from model"
+      RTWMemSecDataConstants  "Inherit from model"
+      RTWMemSecDataInternal   "Inherit from model"
+      RTWMemSecDataParameters "Inherit from model"
+      sw		      "0"
+      action		      "0"
+      varsize		      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "seconds"
+      Ports		      [1]
+      Position		      [495, 245, 585, 275]
+      Decimation	      "1"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "stop-watch"
+      Ports		      [3, 2, 0, 1]
+      Position		      [290, 160, 430, 290]
+      PermitHierarchicalResolution "ExplicitOnly"
+      MinAlgLoopOccurrences   off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Array {
+	Type			"Handle"
+	Dimension		0
+	PropName		"AvailSigsLoadSave"
+      }
+      MaskType		      "Stateflow"
+      MaskDescription	      "Stateflow diagram"
+      MaskDisplay	      "plot(sf('Private','sfblk','xIcon'),sf('Private','sfblk','yIcon'));text(0.5,0,sf('Private', 'sfblk', 'tIcon'),'HorizontalAl','Center','VerticalAl','Bottom');"
+      MaskSelfModifiable      on
+      MaskIconFrame	      off
+      MaskIconOpaque	      off
+      MaskIconRotate	      "none"
+      MaskIconUnits	      "autoscale"
+      System {
+	Name			"stop-watch"
+	Location		[257, 457, 812, 717]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"portrait"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "run"
+	  Position		  [20, 101, 40, 119]
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "lap"
+	  Position		  [20, 136, 40, 154]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "store_recall"
+	  Position		  [20, 171, 40, 189]
+	  Port			  "3"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  TriggerPort
+	  Name			  "tick"
+	  Ports			  [0, 1]
+	  Position		  [20, 206, 40, 224]
+	  ShowOutputPort	  on
+	}
+	Block {
+	  BlockType		  Demux
+	  Name			  " Demux "
+	  Ports			  [1, 1]
+	  Position		  [270, 205, 320, 245]
+	  Outputs		  "1"
+	}
+	Block {
+	  BlockType		  "S-Function"
+	  Name			  " SFunction "
+	  Tag			  "Stateflow S-Function stopwatch 1"
+	  Ports			  [4, 3]
+	  Position		  [180, 102, 230, 203]
+	  FunctionName		  "sf_sfun"
+	  PortCounts		  "[4 3]"
+	  EnableBusSupport	  on
+	  Port {
+	    PortNumber		    2
+	    Name		    "minutes_out"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    3
+	    Name		    "seconds_out"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Terminator
+	  Name			  " Terminator "
+	  Position		  [460, 216, 480, 234]
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "minutes_out"
+	  Position		  [460, 101, 480, 119]
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "seconds_out"
+	  Position		  [460, 136, 480, 154]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Line {
+	  SrcBlock		  " SFunction "
+	  SrcPort		  1
+	  Points		  [0, 105]
+	  DstBlock		  " Demux "
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  " Demux "
+	  SrcPort		  1
+	  DstBlock		  " Terminator "
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "run"
+	  SrcPort		  1
+	  DstBlock		  " SFunction "
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "lap"
+	  SrcPort		  1
+	  Points		  [120, 0]
+	  DstBlock		  " SFunction "
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "store_recall"
+	  SrcPort		  1
+	  DstBlock		  " SFunction "
+	  DstPort		  3
+	}
+	Line {
+	  SrcBlock		  "tick"
+	  SrcPort		  1
+	  DstBlock		  " SFunction "
+	  DstPort		  4
+	}
+	Line {
+	  Name			  "minutes_out"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  2
+	  DstBlock		  "minutes_out"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "seconds_out"
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  3
+	  DstBlock		  "seconds_out"
+	  DstPort		  1
+	}
+      }
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "store_recall"
+      Ports		      [2, 1]
+      Position		      [185, 417, 215, 453]
+      SourceBlock	      "simulink/Signal\nRouting/Manual Switch"
+      SourceType	      "Manual Switch"
+      ShowPortLabels	      "FromPortIcon"
+      SystemSampleTime	      "-1"
+      FunctionWithSeparateData off
+      RTWMemSecFuncInitTerm   "Inherit from model"
+      RTWMemSecFuncExecute    "Inherit from model"
+      RTWMemSecDataConstants  "Inherit from model"
+      RTWMemSecDataInternal   "Inherit from model"
+      RTWMemSecDataParameters "Inherit from model"
+      sw		      "1"
+      action		      "0"
+      varsize		      off
+    }
+    Line {
+      SrcBlock		      "Constant1"
+      SrcPort		      1
+      Points		      [15, 0; 0, 30]
+      DstBlock		      "run"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Constant"
+      SrcPort		      1
+      Points		      [15, 0; 0, -15]
+      DstBlock		      "run"
+      DstPort		      2
+    }
+    Line {
+      SrcBlock		      "stop-watch"
+      SrcPort		      1
+      DstBlock		      "minutes"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "stop-watch"
+      SrcPort		      2
+      DstBlock		      "seconds"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "run"
+      SrcPort		      1
+      DstBlock		      "stop-watch"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Pulse\nGenerator"
+      SrcPort		      1
+      Points		      [205, 0]
+      DstBlock		      "stop-watch"
+      DstPort		      trigger
+    }
+    Line {
+      SrcBlock		      "Constant3"
+      SrcPort		      1
+      Points		      [15, 0; 0, 30]
+      DstBlock		      "lap"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Constant2"
+      SrcPort		      1
+      Points		      [15, 0; 0, -15]
+      DstBlock		      "lap"
+      DstPort		      2
+    }
+    Line {
+      SrcBlock		      "lap"
+      SrcPort		      1
+      Points		      [25, 0; 0, -90]
+      DstBlock		      "stop-watch"
+      DstPort		      2
+    }
+    Line {
+      SrcBlock		      "Constant5"
+      SrcPort		      1
+      Points		      [15, 0; 0, 30]
+      DstBlock		      "store_recall"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Constant4"
+      SrcPort		      1
+      Points		      [15, 0; 0, -15]
+      DstBlock		      "store_recall"
+      DstPort		      2
+    }
+    Line {
+      SrcBlock		      "store_recall"
+      SrcPort		      1
+      Points		      [55, 0]
+      DstBlock		      "stop-watch"
+      DstPort		      3
+    }
+  }
+}
+# Finite State Machines
+#
+#    Stateflow Version 6.7 (R2007b) dated Aug  7 2007, 16:20:55
+#
+#
+
+
+Stateflow {
+  machine {
+    id			    1
+    name		    "stopwatch"
+    created		    "08-May-2007 21:30:55"
+    isLibrary		    0
+    firstTarget		    35
+    debug {
+      animation		      [0 0]
+    }
+    sfVersion		    67014000.000001
+  }
+  chart {
+    id			    2
+    name		    "stop-watch"
+    windowPosition	    [187.2 58.4 1060 625.6]
+    viewLimits		    [0 1006.505 78.993 661.487]
+    zoomFactor		    0.993
+    screen		    [1 1 1920 1200 1.25]
+    treeNode		    [0 6 0 0]
+    viewObj		    2
+    machine		    1
+    subviewS {
+      y1		      78.993
+      zoomFactor	      0.993
+    }
+    decomposition	    SET_CHART
+    firstEvent		    24
+    firstData		    25
+    chartFileNumber	    1
+  }
+  state {
+    id			    3
+    labelString		    "Stopped"
+    position		    [50.5269 162.7726 422.1711 95.8291]
+    fontSize		    12
+    chart		    2
+    treeNode		    [6 0 0 4]
+    isGrouped		    1
+    subviewer		    2
+    type		    OR_STATE
+    decomposition	    CLUSTER_STATE
+  }
+  state {
+    id			    4
+    labelString		    "Started"
+    position		    [45.7822 347.3387 437.3931 260.3733]
+    fontSize		    12
+    chart		    2
+    treeNode		    [6 5 3 0]
+    firstTransition	    18
+    isGrouped		    1
+    subviewer		    2
+    type		    OR_STATE
+    decomposition	    CLUSTER_STATE
+  }
+  state {
+    id			    5
+    labelString		    "Count"
+    position		    [219.5506 456.154 90 60]
+    fontSize		    12
+    chart		    2
+    treeNode		    [4 0 0 0]
+    isGrouped		    1
+    subviewer		    2
+    type		    OR_STATE
+    decomposition	    CLUSTER_STATE
+  }
+  state {
+    id			    6
+    labelString		    "Watch"
+    position		    [15.0043 107.733 497.0361 516.5986]
+    fontSize		    12
+    chart		    2
+    treeNode		    [2 3 0 7]
+    firstTransition	    11
+    superState		    GROUPED
+    subviewer		    2
+    type		    AND_STATE
+    decomposition	    CLUSTER_STATE
+    executionOrder	    1
+  }
+  state {
+    id			    7
+    labelString		    "Memory"
+    position		    [527.0685 117.7765 446.1298 514.9708]
+    fontSize		    12
+    chart		    2
+    treeNode		    [2 8 6 0]
+    firstTransition	    21
+    firstJunction	    10
+    superState		    GROUPED
+    subviewer		    2
+    type		    AND_STATE
+    decomposition	    CLUSTER_STATE
+    executionOrder	    2
+  }
+  state {
+    id			    8
+    labelString		    "Engaged"
+    position		    [609.5915 188.1302 355.858 72.7491]
+    fontSize		    12
+    chart		    2
+    treeNode		    [7 0 0 9]
+    isGrouped		    1
+    subviewer		    2
+    type		    OR_STATE
+    decomposition	    CLUSTER_STATE
+  }
+  state {
+    id			    9
+    labelString		    "Disengaged"
+    position		    [606.7134 450.8388 356.8377 74.3237]
+    fontSize		    12
+    chart		    2
+    treeNode		    [7 0 8 0]
+    isGrouped		    1
+    subviewer		    2
+    type		    OR_STATE
+    decomposition	    CLUSTER_STATE
+  }
+  junction {
+    id			    10
+    position		    [591.265 359.9365 7]
+    chart		    2
+    linkNode		    [7 0 0]
+    isGrouped		    1
+    subviewer		    2
+    type		    CONNECTIVE_JUNCTION
+  }
+  transition {
+    id			    11
+    labelPosition	    [94.167 137.147 7.944 17.523]
+    fontSize		    12
+    src {
+      intersection	      [0 0 1 0 89.7669 124.3726 0 0]
+    }
+    dst {
+      id		      3
+      intersection	      [1 0 -1 0.0929 89.7669 162.7726 0 0]
+    }
+    midPoint		    [89.7669 140.1467]
+    chart		    2
+    linkNode		    [6 0 13]
+    isGrouped		    1
+    dataLimits		    [87.367 92.167 124.373 162.773]
+    subviewer		    2
+    drawStyle		    SMART
+    executionOrder	    1
+  }
+  transition {
+    id			    12
+    labelString		    "[run]/\nminutes:=0;minutes_out:=0;\nseconds:=0;seconds_out:=0;"
+    labelPosition	    [124.339 280.672 150.936 43.01]
+    fontSize		    12
+    src {
+      id		      3
+      intersection	      [3 -0 1 0.8548 111.8261 258.6017 0 149.7656]
+    }
+    dst {
+      id		      4
+      intersection	      [1 0 -1 0.151 111.8261 347.3387 0 -149.7656]
+    }
+    midPoint		    [111.8469 300.6385]
+    chart		    2
+    linkNode		    [6 13 0]
+    isGrouped		    1
+    dataLimits		    [109.426 114.226 258.602 347.339]
+    stampAngle		    nan
+    subviewer		    2
+    drawStyle		    SMART
+    executionOrder	    1
+  }
+  transition {
+    id			    13
+    labelString		    "[!run]"
+    labelPosition	    [404.647 294.106 27.804 17.523]
+    fontSize		    12
+    src {
+      id		      4
+      intersection	      [1 0 -1 0.8139 401.7733 347.3387 0 140.1544]
+    }
+    dst {
+      id		      3
+      intersection	      [3 -0 1 0.168 401.7733 258.6017 0 -140.1544]
+    }
+    midPoint		    [401.7669 305.3018]
+    chart		    2
+    linkNode		    [6 11 12]
+    isGrouped		    1
+    dataLimits		    [399.373 404.173 258.602 347.339]
+    stampAngle		    nan
+    subviewer		    2
+    drawStyle		    SMART
+    executionOrder	    1
+  }
+  transition {
+    id			    14
+    labelString		    "tick[(seconds==59) & !lap]/\nminutes:=minutes+1;\nseconds:=0;"
+    labelPosition	    [326.535 472.669 140.609 43.01]
+    fontSize		    12
+    src {
+      id		      5
+      intersection	      [2 1 0 0.7992 309.5506 504.1063 0 0]
+    }
+    dst {
+      id		      5
+      intersection	      [2 1 0 0.1912 309.5506 467.6263 0 0]
+    }
+    midPoint		    [322.9141 484.6775]
+    chart		    2
+    linkNode		    [4 16 15]
+    isGrouped		    1
+    dataLimits		    [309.551 323.264 465.226 504.106]
+    stampAngle		    nan
+    subviewer		    2
+    slide {
+      sticky		      SRC_STICK
+    }
+    executionOrder	    2
+  }
+  transition {
+    id			    15
+    labelString		    "tick[(seconds<59 & !lap)]/\nseconds:=seconds+1;"
+    labelPosition	    [66.036 475.992 132.665 30.267]
+    fontSize		    12
+    src {
+      id		      5
+      intersection	      [4 -1 0 0.1464 219.5506 507.3681 0 0]
+    }
+    dst {
+      id		      5
+      intersection	      [4 -1 0 0.8024 219.5506 468.0081 0 0]
+    }
+    midPoint		    [205.4685 486.4054]
+    chart		    2
+    linkNode		    [4 14 17]
+    isGrouped		    1
+    dataLimits		    [205.156 219.551 465.608 507.368]
+    stampAngle		    nan
+    subviewer		    2
+    slide {
+      sticky		      SRC_STICK
+    }
+    executionOrder	    4
+  }
+  transition {
+    id			    16
+    labelString		    "tick[(seconds==59) & lap]/\nminutes_out:=minutes+1;\nminutes:=minutes+1;\nseconds:=0;\nseconds_out:=0;"
+    labelPosition	    [118.783 379.008 137.431 68.498]
+    fontSize		    12
+    src {
+      id		      5
+      intersection	      [1 0 -1 0.1268 230.9669 456.154 0 0]
+    }
+    dst {
+      id		      5
+      intersection	      [1 0 -1 0.5748 271.2869 456.154 0 0]
+    }
+    midPoint		    [255.9269 434.1069]
+    chart		    2
+    linkNode		    [4 18 14]
+    isGrouped		    1
+    dataLimits		    [230.967 273.687 433.774 456.154]
+    stampAngle		    nan
+    subviewer		    2
+    slide {
+      sticky		      SRC_STICK
+      midPointSticky	      1
+    }
+    executionOrder	    1
+  }
+  transition {
+    id			    17
+    labelString		    "tick[(seconds<59 & lap)]/\nseconds_out:=seconds+1;\nseconds:=seconds+1;\nminutes_out:=minutes;"
+    labelPosition	    [197.766 540.088 139.02 55.754]
+    fontSize		    12
+    src {
+      id		      5
+      intersection	      [3 0 1 0.8198 235.7669 516.154 0 0]
+    }
+    dst {
+      id		      5
+      intersection	      [3 0 1 0.1478 296.2469 516.154 0 0]
+    }
+    midPoint		    [267.9778 535.5061]
+    chart		    2
+    linkNode		    [4 15 0]
+    isGrouped		    1
+    dataLimits		    [235.767 298.647 516.154 535.637]
+    stampAngle		    nan
+    subviewer		    2
+    slide {
+      sticky		      SRC_STICK
+    }
+    executionOrder	    3
+  }
+  transition {
+    id			    18
+    labelPosition	    [298.727 430.528 7.944 17.523]
+    fontSize		    12
+    src {
+      intersection	      [0 0 1 0 294.3269 417.754 0 0]
+    }
+    dst {
+      id		      5
+      intersection	      [1 0 -1 0.8308 294.3269 456.154 0 0]
+    }
+    midPoint		    [294.3269 433.5281]
+    chart		    2
+    linkNode		    [4 0 16]
+    isGrouped		    1
+    dataLimits		    [291.927 296.727 417.754 456.154]
+    subviewer		    2
+    drawStyle		    SMART
+    executionOrder	    1
+  }
+  transition {
+    id			    19
+    labelString		    "[!store_recall]/\nseconds:=mem_seconds;\nminutes:=mem_minutes;\nseconds_out:=mem_seconds;\nminutes_out:=mem_minutes;"
+    labelPosition	    [778.021 316.846 155.702 68.498]
+    fontSize		    12
+    src {
+      id		      8
+      intersection	      [3 0 1 0.075 938.7602 260.8793 0 -137.8071]
+    }
+    dst {
+      id		      9
+      intersection	      [1 0 -1 0.9306 938.7866 450.8388 0 137.8071]
+    }
+    midPoint		    [938.7751 355.7279]
+    chart		    2
+    linkNode		    [7 20 23]
+    isGrouped		    1
+    dataLimits		    [936.387 941.187 260.879 450.839]
+    stampAngle		    nan
+    subviewer		    2
+    drawStyle		    SMART
+    executionOrder	    1
+  }
+  transition {
+    id			    20
+    labelString		    "[store_recall]/\nmem_seconds:=seconds;\nmem_minutes:=minutes;"
+    labelPosition	    [646.936 323.681 133.459 43.01]
+    fontSize		    12
+    src {
+      id		      9
+      intersection	      [1 0 -1 0.102 643.1109 450.8388 0 -144.4155]
+    }
+    dst {
+      id		      8
+      intersection	      [3 0 1 0.9058 643.1133 260.8793 0 144.4155]
+    }
+    midPoint		    [643.105 355.9902]
+    chart		    2
+    linkNode		    [7 21 19]
+    isGrouped		    1
+    dataLimits		    [640.713 645.513 260.879 450.839]
+    stampAngle		    nan
+    subviewer		    2
+    drawStyle		    SMART
+    executionOrder	    1
+  }
+  transition {
+    id			    21
+    labelString		    "[store_recall]"
+    labelPosition	    [536.545 215.759 68.318 17.523]
+    fontSize		    12
+    src {
+      id		      10
+      intersection	      [0 0.7071 -0.7071 -1 596.2147 354.9868 0 0]
+    }
+    dst {
+      id		      8
+      intersection	      [4 -1 0 0.3275 609.5915 237.0539 0 0]
+    }
+    midPoint		    [593.6422 282.1631]
+    chart		    2
+    linkNode		    [7 0 20]
+    isGrouped		    1
+    dataLimits		    [590.05 609.591 234.654 354.987]
+    stampAngle		    -0.6025
+    subviewer		    2
+    drawStyle		    SMART
+    slide {
+      sticky		      BOTH_STICK
+      arcL		      23.8228
+      arcClockDir	      COUNTER_CLOCKWISE
+    }
+    executionOrder	    1
+  }
+  transition {
+    id			    22
+    labelPosition	    [534.626 512.397 7.944 17.523]
+    fontSize		    12
+    src {
+      id		      10
+      intersection	      [0 0.3162 0.9487 -1 593.4784 366.5774 0 0]
+    }
+    dst {
+      id		      9
+      intersection	      [4 -1 0 0.4793 606.7134 489.5391 0 0]
+    }
+    midPoint		    [584.8334 446.0652]
+    chart		    2
+    linkNode		    [7 23 0]
+    isGrouped		    1
+    dataLimits		    [584.016 606.713 366.577 491.939]
+    stampAngle		    0.1534
+    subviewer		    2
+    drawStyle		    SMART
+    slide {
+      sticky		      BOTH_STICK
+      arcL		      -38.6977
+    }
+    executionOrder	    2
+  }
+  transition {
+    id			    23
+    labelPosition	    [557.422 344.936 7.944 17.523]
+    fontSize		    12
+    src {
+      intersection	      [0 1 0 0 545.865 359.9365 0 0]
+    }
+    dst {
+      id		      10
+      intersection	      [0 -1 -0 -1 584.265 359.9365 0 0]
+    }
+    midPoint		    [561.6391 359.9365]
+    chart		    2
+    linkNode		    [7 19 22]
+    isGrouped		    1
+    dataLimits		    [545.865 584.265 357.537 362.337]
+    subviewer		    2
+    drawStyle		    SMART
+    executionOrder	    1
+  }
+  event {
+    id			    24
+    name		    "tick"
+    linkNode		    [2 0 0]
+    scope		    INPUT_EVENT
+    trigger		    RISING_EDGE_EVENT
+    machine		    1
+  }
+  data {
+    id			    25
+    name		    "run"
+    linkNode		    [2 0 26]
+    scope		    INPUT_DATA
+    machine		    1
+    props {
+      array {
+	size			"-1"
+      }
+      type {
+	primitive		SF_BOOLEAN_TYPE
+      }
+    }
+    dataType		    "boolean"
+    fixptType {
+      slope		      1
+      baseType		      SF_INT16_TYPE
+    }
+  }
+  data {
+    id			    26
+    name		    "minutes_out"
+    linkNode		    [2 25 27]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_UINT32_TYPE
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "uint32"
+    fixptType {
+      slope		      1
+      baseType		      SF_INT16_TYPE
+    }
+  }
+  data {
+    id			    27
+    name		    "seconds_out"
+    linkNode		    [2 26 28]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      range {
+	minimum			"0"
+	maximum			"59"
+      }
+      type {
+	primitive		SF_UINT8_TYPE
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "uint8"
+    fixptType {
+      slope		      1
+      baseType		      SF_INT16_TYPE
+    }
+  }
+  data {
+    id			    28
+    name		    "lap"
+    linkNode		    [2 27 29]
+    scope		    INPUT_DATA
+    machine		    1
+    props {
+      array {
+	size			"-1"
+      }
+      type {
+	primitive		SF_BOOLEAN_TYPE
+      }
+    }
+    dataType		    "boolean"
+    fixptType {
+      slope		      1
+      baseType		      SF_INT16_TYPE
+    }
+  }
+  data {
+    id			    29
+    name		    "seconds"
+    linkNode		    [2 28 30]
+    scope		    LOCAL_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_UINT8_TYPE
+      }
+    }
+    dataType		    "uint8"
+    fixptType {
+      slope		      1
+      baseType		      SF_INT16_TYPE
+    }
+  }
+  data {
+    id			    30
+    name		    "minutes"
+    linkNode		    [2 29 31]
+    scope		    LOCAL_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_UINT32_TYPE
+      }
+    }
+    dataType		    "uint32"
+    fixptType {
+      slope		      1
+      baseType		      SF_INT16_TYPE
+    }
+  }
+  data {
+    id			    31
+    name		    "mem_seconds"
+    linkNode		    [2 30 32]
+    scope		    LOCAL_DATA
+    machine		    1
+    props {
+      range {
+	minimum			"0"
+	maximum			"59"
+      }
+      type {
+	primitive		SF_UINT8_TYPE
+      }
+    }
+    dataType		    "uint8"
+    fixptType {
+      slope		      1
+      baseType		      SF_INT16_TYPE
+    }
+  }
+  data {
+    id			    32
+    name		    "mem_minutes"
+    linkNode		    [2 31 33]
+    scope		    LOCAL_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_UINT32_TYPE
+      }
+    }
+    dataType		    "uint32"
+    fixptType {
+      slope		      1
+      baseType		      SF_INT16_TYPE
+    }
+  }
+  data {
+    id			    33
+    name		    "store_recall"
+    linkNode		    [2 32 0]
+    scope		    INPUT_DATA
+    machine		    1
+    props {
+      array {
+	size			"-1"
+      }
+      type {
+	primitive		SF_BOOLEAN_TYPE
+      }
+    }
+    dataType		    "boolean"
+    fixptType {
+      slope		      1
+      baseType		      SF_INT16_TYPE
+    }
+  }
+  instance {
+    id			    34
+    name		    "stop-watch"
+    machine		    1
+    chart		    2
+  }
+  target {
+    id			    35
+    name		    "sfun"
+    description		    "Default Simulink S-Function Target."
+    codeFlags		    " debug=1 overflow=1 echo=1"
+    machine		    1
+    linkNode		    [1 0 0]
+  }
+}

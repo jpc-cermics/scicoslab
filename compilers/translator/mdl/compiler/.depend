@@ -1,0 +1,7 @@
+mdl_compile.cmi: ../basics/path.cmi ../inheritance/mdl_explicit_ast.cmi
+mdl_compile.cmo: ../basics/path.cmi ../inheritance/mdl_to_explicit_ast.cmo \
+    ../translation/mdl_to_code.cmi ../configuration/configuration.cmi \
+    mdl_compile.cmi
+mdl_compile.cmx: ../basics/path.cmx ../inheritance/mdl_to_explicit_ast.cmx \
+    ../translation/mdl_to_code.cmx ../configuration/configuration.cmx \
+    mdl_compile.cmi

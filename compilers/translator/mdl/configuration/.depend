@@ -1,0 +1,12 @@
+configuration.cmi: ../basics/path.cmi mdl_configuration.cmi \
+    ../basics/mdl_basics.cmi
+say.cmi:
+arguments.cmi: ../basics/path.cmi
+configuration.cmo: mdl_configuration.cmi ../basics/mdl_basics.cmi \
+    configuration.cmi
+configuration.cmx: mdl_configuration.cmi ../basics/mdl_basics.cmi \
+    configuration.cmi
+say.cmo: configuration.cmi say.cmi
+say.cmx: configuration.cmx say.cmi
+arguments.cmo: ../basics/path.cmi configuration.cmi arguments.cmi
+arguments.cmx: ../basics/path.cmx configuration.cmx arguments.cmi

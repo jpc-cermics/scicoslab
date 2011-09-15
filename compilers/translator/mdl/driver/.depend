@@ -1,0 +1,6 @@
+driver.cmo: ../translation/mdl_to_code.cmi ../parsing/main_gen.cmo \
+    ../configuration/configuration.cmi ../translation/code_to_scicoslab.cmi \
+    ../configuration/arguments.cmi
+driver.cmx: ../translation/mdl_to_code.cmx ../parsing/main_gen.cmx \
+    ../configuration/configuration.cmx ../translation/code_to_scicoslab.cmx \
+    ../configuration/arguments.cmx

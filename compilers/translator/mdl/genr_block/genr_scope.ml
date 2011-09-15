@@ -1,0 +1,94 @@
+(***********************************************************************)
+(*                                                                     *)
+(*                        SciCos compiler                              *)
+(*                                                                     *)
+(*            Pierre Weis                                              *)
+(*                                                                     *)
+(*                               INRIA Rocquencourt                    *)
+(*                                                                     *)
+(*  Copyright 2011 INRIA                                               *)
+(*  Distributed only by permission.                                    *)
+(*                                                                     *)
+(***********************************************************************)
+
+(* $Id: genr_compare_to_constant.ml 4384 2011-03-20 23:40:06Z weis $ *)
+
+open Mdl_block_types
+open Mdl_basics_explicit_ast
+open Concat_list
+open Instructions
+open Genr_utils
+open Genr_utilities
+open Genr_block
+;;
+
+let list_init n f =
+  let rec loop accu = function
+  | 0 -> accu
+  | n -> loop (f n :: accu) (n - 1) in
+  loop [] n
+;;
+
+let genr id desc =
+
+  let get_bound s =
+    let ib = Scanf.Scanning.from_string s in
+    let rec loop accu =
+      if Scanf.Scanning.end_of_input ib then List.rev accu else
+      Scanf.bscanf ib "%s@~" (fun s -> loop (s :: accu)) in
+    Printf.sprintf "[%s]" (String.concat "; " (loop [])) in
+
+  let num_in_ports = get_value_int desc "NumInputPorts"
+  and y_min = get_bound (get_value_string desc "YMin")
+  and y_max = get_bound (get_value_string desc "YMax")
+  and time_range = get_value_string desc "TimeRange"
+  and location = get_value_int_vector desc "Location"
+  and name = desc.block_explicit_name in
+
+  let string_of_int_pair (x, y) =
+    Printf.sprintf "[ %d; %d ]" x y in
+
+  let per =
+    if time_range = "auto" then "_final_simulation_time" else time_range
+  and sz =
+    string_of_int_pair (location.(2) - location.(0), location.(3) - location.(1))
+  and og =
+    string_of_int_pair (location.(0), location.(1)) in
+      (* loc(1:2)  // this is probably wrong- must be height-loc(2)+-sz(2) *)
+
+  let clrs = (Si "clrs", Sv "[ 1, 3, 5, 7, 9, 11, 13, 15 ]") in
+  let other_params = [
+    (Si "win", Sv "-1");
+    (Si "wpos", Sv og);
+    (Si "wdim", Sv sz);
+    (Si "ymin", Sv y_min);
+    (Si "ymax", Sv y_max);
+    (Si "per", Sv per);
+    (Si "N", Sv "15");
+    (Si "heritance", Sv "-1");
+    (Si "nom", Sv name);
+  ] in
+
+  let scicos_block_type, scicos_parameters =
+    match num_in_ports with
+    | 1 ->
+      (scicos_block_type_for (Explicit_block_type Scope)),
+      (clrs, other_params)
+    | _ ->
+      let in_sizes =
+        list_init num_in_ports (fun i -> string_of_int (- i)) in
+      let sizes =
+        let sz = String.concat ", " in_sizes in
+        Printf.sprintf "[ %s ]" sz in
+      (Sbt "CMSCOPE"),
+      ((Si "in", Sv sizes),
+       (clrs :: other_params)) in
+
+  list [
+    Instantiate_block (id, scicos_block_type);
+    Set_block_parameters (id, scicos_parameters);
+  ]
+;;
+
+add_translator (Explicit_block_type Scope) genr
+;;

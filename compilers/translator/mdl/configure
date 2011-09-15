@@ -1,0 +1,27 @@
+#!/bin/sh
+#(***********************************************************************)
+#(*                                                                     *)
+#(*                           Caml                                      *)
+#(*                                                                     *)
+#(*            Pierre Weis, projet Cristal, INRIA Rocquencourt          *)
+#(*                                                                     *)
+#(*  Copyright 2005 Institut National de Recherche en Informatique et   *)
+#(*  en Automatique.  Distributed only by permission.                   *)
+#(*                                                                     *)
+#(***********************************************************************)
+
+# $Id: configure,v 1.5 2007/03/28 16:59:03 blanqui Exp $
+
+# The script to configure Config.mk to set up the value of SRCROOTDIR.
+
+case $# in
+ 2) PREFIX=$1; SRCROOTDIR=$2;
+    ;;
+ 1) PREFIX=$1; SRCROOTDIR="`pwd`";
+    ;;
+ *) PREFIX="/usr/local"; SRCROOTDIR="`pwd`";
+    ;;
+esac
+
+
+(cd config && ./configure ${PREFIX} ${SRCROOTDIR})

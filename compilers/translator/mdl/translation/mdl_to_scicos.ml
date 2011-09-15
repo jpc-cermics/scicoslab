@@ -1,0 +1,720 @@
+(***********************************************************************)
+(*                                                                     *)
+(*                        SciCos compiler                              *)
+(*                                                                     *)
+(*            Pierre Weis                                              *)
+(*                                                                     *)
+(*                               INRIA Rocquencourt                    *)
+(*                                                                     *)
+(*  Copyright 2011 INRIA                                               *)
+(*  Distributed only by permission.                                    *)
+(*                                                                     *)
+(***********************************************************************)
+
+(* $Id$ *)
+
+(** From spit form tree to symbolic code for Scicos API. *)
+open Mdl_basics;;
+open Mdl_ast;;
+open Mdl_deep_ast;;
+open Mdl_basics_explicit_ast;;
+open Mdl_explicit_ast;;
+open Mdl_interface_explicit_ast;;
+open Mdl_implementation_explicit_ast;;
+open Mdl_split;;
+open Mdl_translation;;
+open Instructions;;
+open Genr_utils;;
+open Genr_block;;
+open Concat_list;;
+
+let find_deep_binding id bds =
+  List.find (fun bd -> bd.bound_ident = id) bds
+;;
+
+let find_deep_value id bds =
+  (find_deep_binding id bds).bound_value
+;;
+let find_deep_value_default id default bds =
+  try find_deep_value id bds with
+  | Not_found -> default
+;;
+
+let scicos_point location { deep_x = x; deep_y = y; } =
+  {
+    sp_x = float_of_int x;
+    sp_y = float_of_int (location.ymax - location.ymin - y);
+  }
+;;
+
+let scicos_origin location { xpos = x; ypos = y; } =
+  scicos_point location { deep_x = x; deep_y = y; }
+;;
+
+let scicos_line_point dpoint =
+  {
+    sp_x = float_of_int dpoint.deep_x;
+    sp_y = float_of_int (- dpoint.deep_y);
+  }
+;;
+
+let scicos_line_points = List.map scicos_line_point;;
+
+let scicos_location location =
+  let xmax = float_of_int location.xmax
+  and ymax = float_of_int location.ymax
+  and xmin = float_of_int location.xmin
+  and ymin = float_of_int location.ymin in
+  {
+    sl_xmin = xmin;
+    sl_xmax = xmax;
+    sl_ymin = ymin;
+    sl_ymax = ymax;
+  }
+;;
+
+let scicos_default_font_size =
+  let dfn = Configuration.get_default_font () in
+  dfn.font_size
+;;
+
+let scsm_id_default = Genr_utils.scsm
+;;
+
+let make_genr_info explicit_block_type explicit_block_bindings =
+  let ports_desc =
+    explicit_block_bindings.
+      explicit_block_graphical.explicit_block_ports_description in
+  let explicit_block_name =
+    explicit_block_bindings.
+      explicit_block_graphical.explicit_block_name in
+  let ebp_table = explicit_block_bindings.explicit_block_parameters in
+
+  {
+    Genr_block.block_arguments = ebp_table;
+    block_ports_description = ports_desc;
+    block_explicit_type = explicit_block_type;
+    block_explicit_name = explicit_block_name;
+  }
+;;
+
+let warn_port port_name dir src_block_name dst_block_name =
+  Say.warning (
+    Printf.sprintf
+      "In a line from %S to %S:\n  \
+       using port %s as %s"
+      src_block_name dst_block_name port_name dir
+    );
+;;
+
+let check_port_value src_block_name dst_block_name dir port_value =
+  let warn port_name =
+    warn_port port_name dir src_block_name dst_block_name in
+  match port_value with
+  | Port_number _ -> ()
+  | Port_enable -> warn "enable"
+  | Port_trigger -> warn "trigger"
+  | Port_state -> warn "state"
+  | Port_ident id -> warn ("ident " ^ id)
+;;
+
+let compile_lines tbl scsm_id explicit_lines =
+
+  let rec loop accu = function
+    | [] -> List.rev accu
+    | (  Explicit_line_connection line_body
+       | Explicit_line_directed line_body) :: lines ->
+      begin match line_body with
+      | {
+          explicit_line_destination = None;
+          _
+        } ->
+        assert false
+
+      | {
+          explicit_line_font = _;
+          explicit_line_source = ({
+            connector_block = src_block_name;
+            connector_port = src_port_value;
+          } as connector_src);
+          explicit_line_destination = Some ({
+            connector_block = dst_block_name;
+            connector_port = dst_port_value;
+          }  as connector_dst);
+          explicit_line_branches = _;
+          explicit_line_name = _;
+          explicit_line_labels = _;
+          explicit_line_points = line_points;
+        } ->
+
+        let check_port =
+          check_port_value src_block_name dst_block_name in
+
+        check_port "source" src_port_value;
+        check_port "destination" dst_port_value;
+
+        let points =
+          match line_points with
+          | None -> []
+          | Some points -> points in
+
+        let src_block_tag =
+          get_block_tag tbl src_block_name
+        and dst_block_tag =
+          get_block_tag tbl dst_block_name in
+
+        loop
+          (Add_explicit_link (
+             scsm_id,
+             (Cs (src_block_tag, connector_src)),
+             (Cd (dst_block_tag, connector_dst)),
+             scicos_line_points points) :: accu)
+          lines
+      end in
+
+  list (loop [] explicit_lines)
+;;
+
+let compile_annotations table scsm_id block_id system_location explicit_annotations =
+
+  let rec loop accu = function
+    | [] -> accu
+    |  {
+         explicit_annotation_name = annotation_name;
+         explicit_annotation_position = deep_annotation_position;
+         explicit_annotation_font = explicit_font;
+         explicit_annotation_graphical = _explicit_font_and_colors;
+         explicit_annotation_defaults = _explicit_annotation_defaults;
+       } :: annotations ->
+      assert (String.length annotation_name <> 0);
+    let parameters =
+      (Genr_utils.scicoslab_ident "txt",
+       Mdl_translation.scicoslab_value_of_deep_value
+         (Deep_string annotation_name)), [
+       (scicoslab_ident "font",
+        scicoslab_value_of_deep_value (scicos_font_value explicit_font));
+       (scicoslab_ident "siz",
+        scicoslab_value_of_deep_value (scicos_font_size explicit_font));
+       ] in
+
+    let add_block_instruct = add_dummy_block table scsm_id block_id in
+    let block_body =
+
+      let orig = scicos_origin system_location deep_annotation_position in
+      [
+        Instantiate_block (block_id, scicos_annotation_type);
+        Set_block_origin (block_id, orig);
+  (*
+          Set_block_size (block_id, );
+          Set_block_theta (block_id, );
+  *)
+        Set_block_parameters (block_id, parameters);
+        add_block_instruct;
+      ] in
+
+    loop (concat accu (list block_body)) annotations in
+
+  loop (list []) explicit_annotations
+;;
+
+let compile_graphics height ebg block_id genr_info =
+
+  let evtnin = 0
+  and evtnout = 0 in
+
+  let bg, fg =
+    scicos_color (ebg.explicit_block_background_color),
+    scicos_color (ebg.explicit_block_foreground_color) in
+
+  let scicos_geometry theta {
+    xmin = xmin; ymin = ymin;
+    xmax = xmax; ymax = ymax;
+  } =
+    let xmin = float xmin and ymin = float ymin
+    and xmax = float xmax and ymax = float ymax in
+    let w = xmax -. xmin in
+    let h = ymax -. ymin in
+
+    if (theta mod 180) <> 0 then
+      let size = {
+        ss_w = h;
+        ss_h = w;
+      } in
+      let origin = {
+        sp_x = xmin +. size.ss_h /. 2. -. size.ss_w /. 2.;
+        sp_y = height -. ymin -. size.ss_h /. 2. -. size.ss_w /. 2.;
+      } in
+      (origin, size)
+    else
+      let size = {
+          ss_w = w;
+          ss_h = h;
+      } in
+      let origin = {
+        sp_x = xmin;
+        sp_y = height -. ymin -. size.ss_h;
+      } in
+     (origin, size) in
+
+  let block_mirror = ebg.explicit_block_mirror
+  and block_name = ebg.explicit_block_name
+  and theta = ebg.explicit_block_rotation in
+
+  let add_show_name_instruction code =
+    if ebg.explicit_block_show_name
+    then Set_block_ident (block_id, block_name) :: code
+    else code
+  and origin, size =
+    scicos_geometry theta ebg.explicit_block_position in
+
+  let ports_desc = genr_info.block_ports_description in
+
+  if genr_info.block_explicit_type = Mdl_split.split_block_type
+  then
+
+    let origin = {
+        sp_x = -1.0;
+        sp_y = -1.0;
+    } in
+    Set_block_nin (block_id, ports_desc.port_nin) ::
+    Set_block_nout (block_id, ports_desc.port_nout) ::
+    [ Set_block_origin (block_id, origin); ]
+
+  else
+
+    Set_block_bg_color (block_id, bg) ::
+    Set_block_fg_color (block_id, fg) ::
+    Set_block_nin (block_id, ports_desc.port_nin) ::
+    Set_block_nout (block_id, ports_desc.port_nout) ::
+    Set_block_evtnin (block_id, evtnin) ::
+    Set_block_evtnout (block_id, evtnout) ::
+    Set_block_flip (block_id, block_mirror) ::
+    add_show_name_instruction [
+      Set_block_origin (block_id, origin);
+      Set_block_size (block_id, size);
+      Set_block_theta (block_id, float_of_int theta);
+    ]
+;;
+
+let make_sub_system_function_ident index =
+  let fun_name = Printf.sprintf "subsystem_%d" index in
+  index + 1,
+  Genr_utils.scicoslab_function_ident fun_name
+;;
+
+let get_mask_params mask_items =
+
+  let rec loop accu = function
+    | [] -> List.rev accu
+    | (var, var_code, prompt, v) :: mis ->
+      loop
+        ((
+           Si var, var_code, { param_prompt = prompt; param_value = v; }
+         ) :: accu)
+        mis in
+  loop [] mask_items
+;;
+
+let find_prompts prompt_string =
+  let ib = Scanf.Scanning.from_string prompt_string in
+  let rec loop accu =
+    if Scanf.Scanning.end_of_input ib then List.rev accu else
+    Scanf.bscanf ib "%s@|"
+      (fun prompt -> loop (prompt :: accu)) in
+  loop []
+;;
+
+let get_var_prompts mask_variables prompts =
+
+  let ib = Scanf.Scanning.from_string mask_variables in
+
+  let rec loop accu = function
+    | [] -> List.rev accu
+    | prompt :: prompts ->
+      if Scanf.Scanning.end_of_input ib then
+        Say.fatal_error "too many prompts for mask parameters" else
+      Scanf.bscanf ib "%s@=%_c%d@;"
+        (fun var var_code ->
+         let var_prompt = var, var_code, prompt in
+         loop (var_prompt :: accu) prompts) in
+
+  loop [] prompts
+;;
+
+let list_mapi f init =
+  let rec loop accu i = function
+    | [] -> List.rev accu
+    | x :: l -> loop (f i x :: accu) (i + 1) l in
+  loop [] init
+;;
+
+let make_var_prompts pref prompts =
+  list_mapi (fun var_code prompt ->
+    let var = Printf.sprintf "%s%d" pref var_code in
+    (var, var_code, prompt))
+    1 prompts
+;;
+
+let get_mask_items mask_value_string var_prompts =
+
+  let ib = Scanf.Scanning.from_string mask_value_string in
+
+  let rec loop accu = function
+  | [] -> List.rev accu
+  | (var, var_code, prompt) :: var_prompts ->
+    if Scanf.Scanning.end_of_input ib then
+      Say.fatal_error "not enough values for mask parameters" else
+    Scanf.bscanf ib "%s@|"
+      (fun v ->
+       let mask_item = var, var_code, prompt, Sv v in
+       loop (mask_item :: accu) var_prompts) in
+
+  loop [] var_prompts
+;;
+
+let get_mask_and_context is_field get_field =
+
+  let get_string_field fld =
+    scicoslab_string_of_deep_value (get_field fld).bound_value in
+
+  let get_with_fatal_error fld err_msg =
+    if is_field fld then get_string_field fld else
+    Say.fatal_error err_msg in
+
+  let get_with_default fld warn_msg default =
+    if is_field fld then get_string_field fld else
+    (Say.warning warn_msg; default) in
+
+  let prompt_string =
+    get_with_fatal_error
+      "MaskPromptString" "no prompt in mask" in
+  let prompts = find_prompts prompt_string in
+
+  let var_prompts =
+    if is_field "MaskVariables"
+    then get_var_prompts (get_string_field "MaskVariables") prompts
+    else make_var_prompts "Mask_" prompts in
+
+  let mask_items =
+    let mask_value_string =
+      get_with_fatal_error
+        "MaskValueString" "no values for parameters in mask" in
+    get_mask_items mask_value_string var_prompts in
+
+  let params = get_mask_params mask_items in
+
+  let title =
+    get_with_default
+      "MaskDescription" "No title in mask" "?" in
+
+  let script =
+    if is_field "MaskInitialisation"
+    then get_string_field "MaskInitialisation"
+    else "" in
+
+  {
+    mask_title = title;
+    mask_params = params;
+  },
+  script
+;;
+
+let translate_block table translator block_id genr_info =
+  Mdl_translation.reset_genr_table table;
+(*prerr_endline (Printf.sprintf "Translating %S" genr_info.block_explicit_name);*)
+  translator block_id genr_info
+;;
+
+let rec compile_blocks table system_location index system_funs blocks =
+
+  let height =
+    float_of_int
+      (system_location.ymax - system_location.ymin) in
+
+  let rec loop index funs code_accu = function
+    | [] -> index, funs, code_accu
+    | b :: bs ->
+
+      let block_id = Mdl_translation.get_block_ident table
+      and scsm_id = Mdl_translation.get_diagram_ident table in
+
+      let index, funs, code_block =
+
+        match b with
+        | Explicit_block_regular ({
+            explicit_block_reg_name = block_name;
+            explicit_block_reg_sid = _explicit_sid_opt;
+            explicit_block_reg_type = explicit_block_type;
+            explicit_block_reg_body = {
+              explicit_block_bindings = explicit_block_bindings;
+              explicit_block_array = _explicit_array_opt;
+              explicit_block_system = Some sub_system;
+            } as _explicit_block_reg_body;
+            explicit_block_reg_known = _known;
+          } as _explicit_block_body) ->
+
+          let genr_info =
+            make_genr_info explicit_block_type explicit_block_bindings in
+
+          let code_graphics =
+            let ebg = explicit_block_bindings.explicit_block_graphical in
+            compile_graphics height ebg block_id genr_info in
+
+          let index, sub_system_function_ident, funs =
+            compile_sub_system index funs sub_system in
+
+          let temp_id = "tmp_diag" in
+          let super_block_diagram_ident = Sdi temp_id in
+
+          let code_system =
+            cons
+              (Instantiate_super_block block_id)
+              (concat
+                 (list code_graphics)
+                 (list (
+                    Set_function_call
+                      (Si temp_id, sub_system_function_ident, []) ::
+                    mask_super_block
+                      block_id super_block_diagram_ident explicit_block_bindings
+                      (Fill_super_block (block_id, super_block_diagram_ident) ::
+                         [ add_block table scsm_id block_id block_name; ]))
+                 )
+              ) in
+
+          index,
+          funs,
+          code_system
+
+        | Explicit_block_regular {
+            explicit_block_reg_name = block_name;
+            explicit_block_reg_sid = _explicit_sid_opt;
+            explicit_block_reg_type = explicit_block_type;
+            explicit_block_reg_body = {
+              explicit_block_bindings = explicit_block_bindings;
+              explicit_block_array = _explicit_array_opt;
+              explicit_block_system = None;
+            };
+            explicit_block_reg_known = known;
+          }
+
+        | Explicit_block_reference {
+            explicit_block_ref_name = block_name;
+            explicit_block_ref_sid = _explicit_sid_opt;
+            explicit_block_ref_source_block = _;
+            explicit_block_ref_type = explicit_block_type;
+            explicit_block_ref_body = {
+              explicit_block_bindings = explicit_block_bindings;
+              explicit_block_array = _explicit_array_opt;
+              explicit_block_system = Some _;
+            };
+            explicit_block_ref_known = known;
+          }
+
+        | Explicit_block_reference {
+            explicit_block_ref_name = block_name;
+            explicit_block_ref_sid = _explicit_sid_opt;
+            explicit_block_ref_source_block = _;
+            explicit_block_ref_type = explicit_block_type;
+            explicit_block_ref_body = {
+              explicit_block_bindings = explicit_block_bindings;
+              explicit_block_array = _explicit_array_opt;
+              explicit_block_system = None;
+            };
+            explicit_block_ref_known = known;
+          } ->
+
+          let genr_info =
+            make_genr_info explicit_block_type explicit_block_bindings in
+
+          let code_graphics =
+            let ebg = explicit_block_bindings.explicit_block_graphical in
+            compile_graphics height ebg block_id genr_info in
+
+          let translator =
+            try find_translator explicit_block_type with
+            | Not_found ->
+              let ty =
+                if known
+                then Mdl_translation.not_yet_translated_block_type
+                else Mdl_translation.unknown_block_type in
+              try find_translator ty with
+              | _ -> assert false in
+
+          let block_code = translate_block table translator block_id genr_info in
+
+          index,
+          funs,
+          concat
+            block_code
+            (concat
+              (list code_graphics)
+              (list [ add_block table scsm_id block_id block_name; ])) in
+
+      loop index funs (concat code_accu code_block) bs in
+
+  loop index system_funs (list []) blocks
+
+and mask_super_block block_id super_scsm_id bindings code =
+  let ebb = bindings.explicit_block_specific_binding_table in
+  let is_field = Hashtbl.mem ebb in
+  let find_field = Hashtbl.find ebb in
+  if not (is_field "MaskValueString") then code else
+  let mask, script = get_mask_and_context is_field find_field in
+
+  Set_block_mask (block_id, mask) ::
+  (match script with
+   | "" -> code
+   | script ->
+     Set_diagram_context (super_scsm_id, Context_code script) ::
+     code)
+
+and compile_sub_system index funs = function
+  | {
+      explicit_system_name = system_name;
+      explicit_system_location = system_location;
+      explicit_system_bindings = _explicit_binding_table;
+      explicit_system_blocks = explicit_blocks;
+      explicit_system_lines = explicit_lines;
+      explicit_system_annotations = explicit_annotations;
+    } ->
+
+    let index, sub_system_function_ident =
+      make_sub_system_function_ident index in
+
+    let table = Mdl_translation.new_translation_table () in
+
+    let scsm_id =
+      Mdl_translation.get_diagram_ident table
+    and block_id =
+      Mdl_translation.get_block_ident table in
+
+    let index, funs, code_blocks =
+      compile_blocks table system_location index funs explicit_blocks in
+    let code_lines =
+      compile_lines table scsm_id explicit_lines in
+    let code_annotations =
+      compile_annotations table scsm_id block_id system_location explicit_annotations in
+    let zoom_factor = 1.0 in
+    let sci_color = scicos_color Deep_white in
+    let sci_location = scicos_location system_location in
+
+    let code_graphics = [
+      Instantiate_diagram (scsm_id);
+      Set_diagram_bg_color (scsm_id, sci_color);
+      Set_diagram_3d (scsm_id, true);
+      Set_diagram_zoom (scsm_id, zoom_factor);
+      Set_diagram_location (scsm_id, sci_location);
+      Set_diagram_name (scsm_id, system_name);
+    ] in
+
+    let function_code =
+      concat (list code_graphics)
+        (concat code_blocks
+           (concat code_lines
+              code_annotations)) in
+
+    index,
+    sub_system_function_ident,
+    Define_function (
+      scsm_id, sub_system_function_ident, [], function_code) ::
+    funs
+;;
+
+let compile_explicit_system _model_name explicit_system =
+  let _, sub_system_function_ident, system_funs =
+    compile_sub_system 0 [] explicit_system in
+  sub_system_function_ident, system_funs
+;;
+
+let rec compile_model = function
+  | {
+      explicit_model_body = explicit_model_body;
+      explicit_matdata = _matdata_records;
+      explicit_stateflow = _stateflow_section_items;
+    } ->
+    compile_model_body explicit_model_body
+
+and compile_model_body = function
+  | {
+      explicit_model_name = model_name;
+      explicit_model_configuration = {
+        explicit_graphical_parameters = _;
+        explicit_configuration_bindings = bindings;
+        explicit_vendor_bindings = _;
+        explicit_active_configuration = ac;
+        explicit_configurations = _;
+        explicit_configuration_id = _;
+      };
+      explicit_model_workspace = explicit_model_workspace;
+      explicit_model_system = explicit_system;
+    } ->
+    let sub_system_function_ident, system_funs =
+      compile_explicit_system model_name explicit_system in
+
+    let cmps = ac.deep_configuration_vendor_components in
+    let solver_cfg = List.assoc "SolverCC" cmps in
+
+    let find_value k = find_deep_value k solver_cfg in
+
+    let find_scicoslab_value k =
+      Mdl_translation.scicoslab_string_of_deep_value (find_value k) in
+
+    let final_simulation_time = find_scicoslab_value "StopTime" in
+
+    let scicos_simulation_parameters = {
+      ssp_abs_tol = find_scicoslab_value "AbsTol";
+      ssp_rel_tol = find_scicoslab_value "RelTol";
+      ssp_tim_tol =
+        Mdl_translation.scicoslab_string_of_deep_value (Deep_string "auto");
+      ssp_delta_t = final_simulation_time;
+      ssp_rt_scale =
+        Mdl_translation.scicoslab_string_of_deep_value (Deep_string "0");
+      ssp_solver = find_scicoslab_value "Solver";
+      ssp_max_step = find_scicoslab_value "MaxStep";
+    } in
+
+   let model_ident = Smi model_name in
+
+   let add_final_simulation_time_def ws =
+     Deep_code_workspace {
+       workspace_data_source = None;
+       workspace_code =
+         Printf.sprintf
+           "_final_simulation_time = %s" final_simulation_time;
+     } :: ws
+
+   and add_initfcn ws =
+     let ifi = "InitFcn" in
+     if not (Hashtbl.mem bindings ifi) then ws else
+     Deep_code_workspace {
+       workspace_data_source = None;
+       workspace_code =
+         scicoslab_string_of_deep_value (Hashtbl.find bindings ifi);
+     } :: ws
+
+   and add_preloadfcn ws =
+     let ifi = "PreloadFcn" in
+     if not (Hashtbl.mem bindings ifi) then ws else
+     Deep_code_workspace {
+       workspace_data_source = None;
+       workspace_code =
+         scicoslab_string_of_deep_value (Hashtbl.find bindings ifi);
+     } :: ws in
+
+   let workspace_instruction =
+     let workspace =
+       explicit_model_workspace @
+       List.fold_left (fun f g -> g f) []
+         [ add_initfcn; add_preloadfcn; add_final_simulation_time_def; ] in
+     Set_model_workspace (model_ident, workspace) in
+
+   let postlude = list [
+      Set_function_call (Si model_name, sub_system_function_ident, []);
+      Set_final_time (model_ident, Sv final_simulation_time);
+      Set_solver_parameters (model_ident, scicos_simulation_parameters);
+      workspace_instruction;
+      Evaluate_model (model_ident, Si (Configuration.get_model_target_ident ()));
+   ] in
+
+   concat (list (List.rev system_funs)) postlude
+;;

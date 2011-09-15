@@ -1,0 +1,6 @@
+main.cmo: ../../split/mdl_to_split_ast.cmi \
+    ../../inheritance/mdl_explicit_ast_print.cmo ../../parsing/main_gen.cmo \
+    ../../configuration/arguments.cmi
+main.cmx: ../../split/mdl_to_split_ast.cmx \
+    ../../inheritance/mdl_explicit_ast_print.cmx ../../parsing/main_gen.cmx \
+    ../../configuration/arguments.cmx

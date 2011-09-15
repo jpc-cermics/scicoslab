@@ -1,0 +1,737 @@
+(***********************************************************************)
+(*                                                                     *)
+(*                        SciCos compiler                              *)
+(*                                                                     *)
+(*            Pierre Weis                                              *)
+(*                                                                     *)
+(*                               INRIA Rocquencourt                    *)
+(*                                                                     *)
+(*  Copyright 2011 INRIA                                               *)
+(*  Distributed only by permission.                                    *)
+(*                                                                     *)
+(***********************************************************************)
+
+(* $Id$ *)
+
+open Instructions
+open Concat_list
+open Genr_utils
+open Genr_block
+open Mdl_ast
+open Mdl_deep_ast
+;;
+
+(** {6 General utilities} *)
+
+let warning s =
+  Say.warning (Printf.sprintf "in basic block translation, %s" s)
+;;
+
+let fatal_error s =
+  Say.fatal_error (Printf.sprintf "in basic block translation, %s" s)
+;;
+
+let raw_get_value desc =
+  let bindings = Hash_table.bindings desc.block_arguments in
+  fun ident ->
+    let v = List.assoc ident bindings in
+    v.Mdl_basics.bound_value
+;;
+
+let get_value desc ident =
+  try raw_get_value desc ident with
+  | Not_found ->
+    Say.fatal_error
+      (Printf.sprintf
+         "identifier %s was not found in the block list of arguments"
+         ident)
+;;
+
+let wrong_type ident s ty =
+  Say.fatal_error
+    (Printf.sprintf
+       "identifier %s is bound to %S, which is not of type %s"
+       ident s ty)
+;;
+
+let scicos_string ident = function
+  | Deep_string s -> s
+  |(Deep_array _ | Deep_vector _ | Deep_bindings _ | Deep_ident _
+  | Deep_int _ | Deep_float _ | Deep_bool _) ->
+    wrong_type ident "?" "string"
+;;
+
+let scicos_bool ident = function
+  | Deep_bool b -> b
+  | Deep_string ("on" | "off" as s )->
+    Say.warning
+      (Printf.sprintf "Implicit coercion of string %S to a boolean" s);
+    s = "on"
+  |(Deep_string _ | Deep_array _ | Deep_vector _ | Deep_bindings _
+  | Deep_ident _ | Deep_int _ | Deep_float _) ->
+    wrong_type ident "?" "bool"
+;;
+
+let scicos_int ident = function
+  | Deep_int i -> int_of_string i
+  | Deep_string s ->
+    begin
+    try
+      let i = int_of_string s in
+      Say.warning
+        (Printf.sprintf "Implicit coercion of string %S to an integer" s);
+      i
+    with
+    | Failure _ -> wrong_type ident s "int"
+    end
+  |(Deep_array _ | Deep_vector _ | Deep_bindings _
+  | Deep_ident _ | Deep_float _ | Deep_bool _) ->
+    wrong_type ident "?" "int"
+;;
+
+let scicos_float ident = function
+  | Deep_float i -> float_of_string i
+  | Deep_string s ->
+    begin
+    try
+      let i = float_of_string s in
+      Say.warning
+        (Printf.sprintf "Implicit coercion of string %S to a float" s);
+      i
+    with
+    | Failure _ -> wrong_type ident s "float"
+    end
+  |(Deep_array _ | Deep_vector _ | Deep_bindings _
+  | Deep_ident _ | Deep_int _ | Deep_bool _) ->
+    wrong_type ident "?" "float"
+;;
+
+let scicos_vector ident = function
+  | Deep_vector v -> Array.of_list v
+  |(Deep_array _ | Deep_bindings _ | Deep_ident _
+  | Deep_int _ | Deep_string _ | Deep_float _ | Deep_bool _) ->
+    wrong_type ident "?" "vector"
+;;
+
+let scicos_int_vector ident dv =
+  let v = scicos_vector ident dv in
+  Array.map (scicos_int ident) v
+;;
+
+let raw_get_value_string desc ident =
+  scicos_string ident (raw_get_value desc ident)
+;;
+
+let raw_get_value_bool desc ident =
+  scicos_bool ident (raw_get_value desc ident)
+;;
+
+let raw_get_value_int desc ident =
+  scicos_int ident (raw_get_value desc ident)
+;;
+
+let raw_get_value_float desc ident =
+  scicos_float ident (raw_get_value desc ident)
+;;
+
+let raw_get_value_int_vector desc ident =
+  scicos_int_vector ident (raw_get_value desc ident)
+;;
+
+let get_value_string desc ident =
+  scicos_string ident (get_value desc ident)
+;;
+
+let get_value_bool desc ident =
+  scicos_bool ident (get_value desc ident)
+;;
+
+let get_value_int desc ident =
+  scicos_int ident (get_value desc ident)
+;;
+
+let get_value_float desc ident =
+  scicos_float ident (get_value desc ident)
+;;
+
+let get_value_int_vector desc ident =
+  scicos_int_vector ident (get_value desc ident)
+;;
+
+let get_relop desc relop =
+  match get_value_string desc relop with
+  | "==" -> "0"
+  | "~=" -> "1"
+  | "<" -> "2"
+  | "<=" -> "3"
+  | ">" -> "4"
+  | ">=" -> "5"
+  | s ->
+    fatal_error (Printf.sprintf "Unknown comparison operator %S" s)
+;;
+
+let scicos_out_data_type = function
+  | Mdl_deep_ast.Deep_string "double" -> "1"
+  | Mdl_deep_ast.Deep_string "single" ->
+    warning (
+      "out data type single is not supported, double is used instead.");
+    "1"
+  | Mdl_deep_ast.Deep_string "int8" -> "5"
+  | Mdl_deep_ast.Deep_string "uint8" -> "8"
+  | Mdl_deep_ast.Deep_string "int16" -> "4"
+  | Mdl_deep_ast.Deep_string "uint16" -> "7"
+  | Mdl_deep_ast.Deep_string "int32" -> "3"
+  | Mdl_deep_ast.Deep_string "uint32" -> "6"
+  | Mdl_deep_ast.Deep_string "boolean" -> "9"
+  | Mdl_deep_ast.Deep_string s when
+      String.length s >= 7 &&
+      String.sub s 0 7 = "Inherit" -> "-1"
+  | Mdl_deep_ast.Deep_string s ->
+    warning
+      (Printf.sprintf
+         "out data type %S is not supported, double is used instead." s);
+    "1"
+  |(Deep_array _ | Deep_vector _ | Deep_bindings _ | Deep_ident _
+  | Deep_int _ | Deep_float _ | Deep_bool _) -> assert false
+;;
+
+let concat_instruction_lists = Concat_list.clist_of_lists
+;;
+
+(** {6 Block generators} *)
+
+let set_block_geometry block_id (x, y) =
+  let m = Configuration.get_block_geometry_magnification () in
+  [
+    Set_block_flip (block_id, false);
+    Set_block_origin (
+      block_id,
+      {
+        sp_x = float_of_int (m * x);
+        sp_y = float_of_int (m * y);
+      }
+    );
+  ]
+;;
+
+let add_block =
+  Mdl_translation.add_block Mdl_translation.genr_table
+;;
+
+let add_dummy_block =
+  Mdl_translation.add_dummy_block Mdl_translation.genr_table
+;;
+
+let add_block_body scsm_id block_id block_name block_body orig =
+  let add_instruction = add_block scsm_id block_id block_name in
+  block_body @ set_block_geometry block_id orig @ [ add_instruction; ]
+;;
+
+let add_block_body_in_scsm0 =
+  add_block_body Genr_utils.scsm0 Genr_utils.blk0
+;;
+
+let scicos_out_bool = function
+  | true -> "1"
+  | false -> "0"
+;;
+
+let scicos_out_int = string_of_int;;
+let scicos_out_float = string_of_float;;
+
+(*
+let add_link scsm_id src_tag src_port dst_tag dst_port points =
+  Add_explicit_link (scsm_id,
+    Cs (src_tag, {
+          Mdl_ast.connector_block = "";
+          connector_port = Mdl_ast.Port_number src_port;
+        }
+    ),
+    Cd (dst_tag, {
+          connector_block = "";
+          connector_port = Port_number dst_port;
+        }
+    ),
+    points)
+;;
+*)
+
+let get_block_tag block_name =
+  Mdl_translation.get_block_tag
+    Mdl_translation.genr_table block_name
+;;
+
+let add_link scsm_id src_name src_port dst_name dst_port points =
+  let src_tag = get_block_tag src_name
+  and dst_tag = get_block_tag dst_name in
+  Add_explicit_link (scsm_id,
+    Cs (src_tag, {
+          Mdl_ast.connector_block = src_name;
+          connector_port = Mdl_ast.Port_number src_port;
+        }
+    ),
+    Cd (dst_tag, {
+          connector_block = dst_name;
+          connector_port = Port_number dst_port;
+        }
+    ),
+    points
+  )
+;;
+
+let add_link_in_scsm0 = add_link Genr_utils.scsm0
+;;
+
+let add_event_link scsm_id src_tag src_port dst_tag dst_port points =
+  Add_event_link (scsm_id,
+    Cs (src_tag, {
+          connector_block = "";
+          connector_port = Port_number src_port;
+        }
+    ),
+    Cd (dst_tag, {
+          connector_block = "";
+          connector_port = Port_number dst_port;
+        }
+    ),
+    points
+  )
+;;
+
+let add_event_link scsm_id src_name src_port dst_name dst_port points =
+  let src_tag = get_block_tag src_name
+  and dst_tag = get_block_tag dst_name in
+  Add_event_link (scsm_id,
+    Cs (src_tag, {
+          Mdl_ast.connector_block = src_name;
+          connector_port = Mdl_ast.Port_number src_port;
+        }
+    ),
+    Cd (dst_tag, {
+          connector_block = dst_name;
+          connector_port = Port_number dst_port;
+        }
+    ),
+    points
+  )
+;;
+
+let add_event_link_in_scsm0 = add_event_link Genr_utils.scsm0
+;;
+
+let get_zero_crossing desc =
+  let zero_cross =
+    try raw_get_value_bool desc "ZeroCross" with
+    | Not_found ->
+      Say.warning
+        "ZeroCross was not found in the block parameters, \
+        using default (no zero crossing)";
+      false in
+  scicos_out_bool zero_cross
+;;
+
+let get_out_data_type desc =
+  let out_data_type_str =
+    try raw_get_value desc "OutDataTypeStr" with
+    | Not_found ->
+      Say.warning
+        "OutDataTypeStr was not found in the block parameters, \
+        using default (\"Inherit\" mode)";
+      Mdl_deep_ast.Deep_string "Inherit" in
+  scicos_out_data_type out_data_type_str
+;;
+
+let get_sample_time desc =
+  let sample_time =
+    try raw_get_value_string desc "SampleTime" with
+    | Not_found ->
+      Say.warning
+        "SampleTime was not found in the block parameters, \
+         using default (\"Inherit\" mode)";
+      "-1" in
+  sample_time
+;;
+
+let get_saturation desc =
+  let saturation =
+    try raw_get_value_bool desc "SaturateOnIntegerOverflow" with
+    | Not_found ->
+      Say.warning
+        "SaturateOnIntegerOverflow was not found in the block parameters, \
+        using default (no zero crossing)";
+      false in
+  scicos_out_bool saturation
+;;
+
+let create_empty_scsm scsm_id _nin _nout diagram_name =
+  [
+    Instantiate_diagram scsm_id;
+    Set_diagram_name (scsm_id, diagram_name);
+  ]
+;;
+
+(** Translation of simulink blocks that are just aliases for scicos blocks *)
+
+open Mdl_basics_explicit_ast;;
+open Mdl_block_types;;
+
+let scicos_block_type_for = function
+  | Explicit_block_type Abs -> Sbt "ABS_VALUEi"
+  | Explicit_block_type Clock -> Sbt "TIME_f"
+  | Explicit_block_type Constant -> Sbt "CONST_m"
+  | Explicit_block_type DataTypeConversion -> Sbt "CONVERT"
+  | Explicit_block_type Demux -> Sbt "DEMUX"
+  | Explicit_block_type Derivative -> Sbt "DERIV"
+  | Explicit_block_type DigitalClock -> Sbt "TIME_f"
+  | Explicit_block_type DiscretePulseGenerator -> Sbt "PULSE_SD"
+  | Explicit_block_type From -> Sbt "FROM"
+  | Explicit_block_type Gain -> Sbt "GAINBLK"
+  | Explicit_block_type Ground -> Sbt "Ground_g"
+  | Explicit_block_type Inport -> Sbt "IN_f"
+  | Explicit_block_type Integrator -> Sbt "INTEGRAL_m"
+  | Explicit_block_type Mux -> Sbt "MUX"
+  | Explicit_block_type Outport -> Sbt "OUT_f"
+  | Explicit_block_type Product -> Sbt "PRODUCT"
+  | Explicit_block_type RelationalOperator -> Sbt "RELATIONALOP"
+  | Explicit_block_type Scope -> Sbt "CSCOPE"
+  | Explicit_block_type Step -> Sbt "STEP_FUNC"
+  | Explicit_block_type Sum -> Sbt "SUMMATION"
+  | Explicit_block_type Switch -> Sbt "SWITCH2_s"
+  | Explicit_block_type ZeroOrderHold -> Sbt "SAMPHOLD_m"
+  | Explicit_block_type ZeroPole -> Sbt "CLR"
+  | Explicit_block_type (
+      (WhileIterator|Width|VariableTransportDelay|
+       UnitDelay|UniformRandomNumber|UnaryMinus|Trigonometry|TriggerPort|
+       TransportDelay|TransferFcn|ToWorkspace|ToFile|Terminator|SwitchCase|
+       SubSystem|Stop|StateSpace|Squeeze|Sin|Signum|SignalViewerScope|
+       SignalSpecification|SignalGenerator|SignalConversion|Sensor|Selector|
+       Saturate|SampleTimeMath|Rounding|Reshape|Relay|
+       Reference|RealImagToComplex|RateTransition|RateLimiter|RandomNumber|
+       Quantizer|Probe|PreLookup|Polyval|PermuteDimensions|PMIOPort|
+       PMComponent|MultiPortSwitch|ModelReference|MinMax|Merge|Memory|
+       Math|MagnitudeAngleToComplex|MATLABFcn|LookupNDDirect|Lookup2D|Lookup|
+       Logic|InportShadow|InitialCondition|If|HitCross|
+       GotoTagVisibility|Goto|FromWorkspace|FromFile|FrameConversion|
+       ForIterator|Fcn|EnablePort|ElementaryMath|DotProduct|Display|
+       DiscreteZeroPole|DiscreteTransferFcn|DiscreteStateSpace|
+       DiscreteIntegrator|DiscreteFir|DiscreteFilter|
+       DeadZone|DataStoreWrite|
+       DataStoreRead|DataStoreMemory|Concatenate|ComplexToRealImag|
+       ComplexToMagnitudeAngle|CombinatorialLogic|
+       BusToVector|BusSelector|BusCreator|BusAssignment|
+       Bias|Backlash|Assignment|Actuator|ActionPort|
+       S_Function|M_S_Function|Lookup_n_D|Interpolation_n_D)
+      as ty) ->
+    failwith
+      (Printf.sprintf "Simulink block %s has no Scicos counterpart"
+         (Mdl_block_types_print.string_of_block_type ty))
+  | Explicit_block_source_type "Compare To Constant" -> Sbt "RELATIONALOP"
+  | Explicit_block_source_type "Compare To Zero" -> Sbt "RELATIONALOP"
+  | Explicit_block_source_type "DFlipFlop" -> Sbt "DFLIPFLOP"
+  | Explicit_block_source_type "DLatch" -> Sbt "DLATCH"
+  | Explicit_block_source_type "JKFlipFlop" -> Sbt "JKFLIPFLOP"
+  | Explicit_block_source_type "Split" -> Sbt "SPLIT_f"
+  | Explicit_block_source_type "SRFlipFlop" -> Sbt "SRFLIPFLOP"
+  | Explicit_block_source_type ty ->
+    if ty = Mdl_translation.not_yet_translated_block_name then
+      Sbt Mdl_translation.not_yet_translated_block_name else
+    failwith (Printf.sprintf "Simulink block %s has no Scicos counterpart" ty)
+;;
+
+type scicos_block_argument = Scicos_arg of string;;
+
+type scicos_block_value =
+  | Simulink_arg of string
+  | Simulink_arg_bool of string
+  | Simulink_arg_int of string
+  | Simulink_arg_float of string
+  | Simulink_arg_sample_time
+  | Simulink_arg_out_data_type
+  | Simulink_arg_zero_crossing
+  | Simulink_arg_fun of scicos_block_value list * (string list -> string)
+  | Scicos_value of string
+;;
+
+type scicos_block_parameter = scicos_block_argument * scicos_block_value
+and scicos_block_parameters = scicos_block_parameter list;;
+
+let get_scicos_block_value desc =
+
+  let rec get_block_value = function
+    | Simulink_arg arg ->
+      Mdl_translation.scicoslab_string_of_deep_value (get_value desc arg)
+    | Simulink_arg_bool arg ->
+      scicos_out_bool (get_value_bool desc arg)
+    | Simulink_arg_int arg ->
+      scicos_out_int (get_value_int desc arg)
+    | Simulink_arg_float arg ->
+      scicos_out_float (get_value_float desc arg)
+    | Simulink_arg_sample_time ->
+      get_sample_time desc
+    | Simulink_arg_out_data_type ->
+      get_out_data_type desc
+    | Simulink_arg_zero_crossing ->
+      get_zero_crossing desc
+    | Simulink_arg_fun (args, get_fun) ->
+      get_fun (List.map get_block_value args)
+    | Scicos_value s -> s in
+
+  get_block_value
+;;
+
+let add_set_block_parameters (args : scicos_block_parameters) code block_id desc =
+  match args with
+  | [] -> code
+  | arg :: args ->
+    let scicos_parameters =
+      Ulist1.map
+        (fun (Scicos_arg sid, sbv) ->
+          let v = get_scicos_block_value desc sbv in
+          (Si sid, Sv v))
+        (arg, args) in
+
+    Set_block_parameters (block_id, scicos_parameters) :: code
+;;
+
+let genr_instructions_for block_type =
+  let ty = scicos_block_type_for block_type in
+  fun args code block_id desc ->
+    Instantiate_block (block_id, ty) ::
+    add_set_block_parameters args code block_id desc
+;;
+
+let genr_code_for_scicos_block_type ty =
+  fun args code block_id desc ->
+    list (
+      Instantiate_block (block_id, ty) ::
+      add_set_block_parameters args code block_id desc
+    )
+;;
+
+let genr_code_for simulink_block_type =
+  let ty = scicos_block_type_for simulink_block_type in
+  genr_code_for_scicos_block_type ty
+;;
+
+(* Registering utilities *)
+let add_scicos_translation simulink_block_type args code =
+  let genr = genr_code_for simulink_block_type args code in
+  Genr_block.add_translator simulink_block_type genr
+;;
+
+let add_scicos_equivalent block_type =
+  add_scicos_translation block_type [] []
+;;
+
+let add_conditional_translation simulink_block_type
+    get_block_type_args args code =
+  let genr block_id desc =
+    let scicos_block_type_for, scicos_args =
+      get_block_type_args (List.map (get_scicos_block_value desc) args) in
+    genr_code_for_scicos_block_type
+      scicos_block_type_for scicos_args code block_id desc in
+  Genr_block.add_translator simulink_block_type genr
+;;
+
+let absi_body block_id zcr =
+  let scicos_block_type =
+    scicos_block_type_for (Explicit_block_type Abs) in
+  let scicos_parameters = (Si "zcr", Sv zcr), [] in
+  [
+    Instantiate_block (block_id, scicos_block_type);
+    Set_block_parameters (block_id, scicos_parameters);
+  ]
+;;
+
+let absi scsm_id block_id block_name zcr orig =
+  let code = absi_body block_id zcr in
+  add_block_body scsm_id block_id block_name code orig
+;;
+
+let absi_in_scsm0 = absi Genr_utils.scsm0 Genr_utils.blk0
+;;
+
+let block_port_size = {
+  ss_w =
+   float_of_int (Configuration.get_block_port_width ());
+  ss_h =
+   float_of_int (Configuration.get_block_port_height ());
+}
+;;
+
+let in_port_body block_id i =
+  let scicos_parameters =
+    (Si "prt", Sv i), [
+    (Si "otsz", Sv "-1");
+    (Si "ot", Sv "-1");
+  ] in
+  [
+    Instantiate_block (block_id, Genr_utils.scicos_input_port_type);
+    Set_block_parameters (block_id, scicos_parameters);
+    Set_block_size (block_id, block_port_size);
+  ]
+;;
+
+let in_port scsm_id block_id block_name i orig =
+  let body = in_port_body block_id i in
+  add_block_body scsm_id block_id block_name body orig
+;;
+
+let in_port_in_scsm0 = in_port Genr_utils.scsm0 Genr_utils.blk0
+;;
+
+let in_ports scsm_id blk_ident nin =
+
+    let rec loop accu i =
+      if i > nin then accu else
+        let index = string_of_int i in
+        let block_name = "in" ^ index in
+        let orig = (0, nin - i) in
+        let lst = in_port scsm_id blk_ident block_name index orig in
+        loop (concat accu (list lst)) (i + 1) in
+
+    loop (list []) 1
+;;
+
+let out_port_body block_id i =
+  let scicos_parameters = (Si "prt", Sv i), [] in
+  [
+    Instantiate_block (block_id, Genr_utils.scicos_output_port_type);
+    Set_block_parameters (block_id, scicos_parameters);
+    Set_block_size (block_id, block_port_size);
+  ]
+;;
+
+let out_port scsm_id block_id block_name i orig =
+  let body = out_port_body block_id i in
+  add_block_body scsm_id block_id block_name body orig
+;;
+
+let out_port_in_scsm0 = out_port Genr_utils.scsm0 Genr_utils.blk0
+;;
+
+let out_ports width scsm_id blk_ident nout =
+
+    let rec loop accu i =
+      if i > nout then accu else
+        let index = string_of_int i in
+        let block_name = "out" ^ index in
+        let orig = (width, nout - i) in
+        let lst = out_port scsm_id blk_ident block_name index orig in
+        loop (cons_list lst accu) (i + 1) in
+    loop (list []) 1
+;;
+
+let samphold scsm_id block_id block_name out_data_type orig =
+  let scicos_parameters = (Si "it", Sv out_data_type), [] in
+  Instantiate_block (block_id, Sbt "SAMPHOLD_m") ::
+  set_block_geometry block_id orig @ [
+    Set_block_parameters (block_id, scicos_parameters);
+    add_block scsm_id block_id block_name;
+  ]
+;;
+
+let samphold_in_scsm0 = samphold Genr_utils.scsm0 Genr_utils.blk0
+;;
+
+let sample_clock scsm_id block_id block_name sample_time orig =
+  let scicos_parameters =
+    (Si "frequ", Sv sample_time), [
+    (Si "offset", Sv "0");
+  ] in
+  Instantiate_block (block_id, Sbt "SampleCLK") ::
+  set_block_geometry block_id orig @ [
+    Set_block_parameters (block_id, scicos_parameters);
+    add_block scsm_id block_id block_name;
+  ]
+;;
+
+let sample_clock_in_scsm0 = sample_clock Genr_utils.scsm0 Genr_utils.blk0
+;;
+
+let time_f scsm_id block_id block_name orig =
+  Instantiate_block (block_id, Sbt "TIME_f") ::
+  set_block_geometry block_id orig @ [
+    add_block scsm_id block_id block_name;
+  ]
+;;
+
+let time_f_in_scsm0 = time_f Genr_utils.scsm0 Genr_utils.blk0
+;;
+
+let virtual_clk0 scsm_id block_id block_name orig =
+  Instantiate_block (block_id, Sbt "VirtualCLK0") ::
+  set_block_geometry block_id orig @ [
+    add_block scsm_id block_id block_name;
+  ]
+;;
+
+let virtual_clk0_in_scsm0 = virtual_clk0 Genr_utils.scsm0 Genr_utils.blk0
+;;
+
+let relational_op scsm_id block_id block_name op zcr out_data_type orig =
+  let scicos_parameters =
+    (Si "rule", Sv op), [
+    (Si "zcr", Sv zcr);
+    (Si "Datatype", Sv out_data_type);
+  ] in
+  Instantiate_block (block_id, Sbt "RELATIONALOP") ::
+  set_block_geometry block_id orig @ [
+    Set_block_parameters (block_id, scicos_parameters);
+    add_block scsm_id block_id block_name;
+  ]
+;;
+
+let relational_op_in_scsm0 =
+  relational_op Genr_utils.scsm0 Genr_utils.blk0
+;;
+
+let convert scsm_id block_id block_name out_data_type saturation orig =
+  let sbt = scicos_block_type_for (Explicit_block_type DataTypeConversion) in
+  let scicos_parameters =
+    (Si "it", Sv "-1"), [
+    (Si "ot", Sv out_data_type);
+    (Si "np", Sv saturation);
+  ] in
+  Instantiate_block (block_id, sbt) ::
+  set_block_geometry block_id orig @ [
+    Set_block_parameters (block_id, scicos_parameters);
+    add_block scsm_id block_id block_name;
+  ]
+;;
+
+let convert_in_scsm0 = convert Genr_utils.scsm0 Genr_utils.blk0
+;;
+
+let super_block_in scsm_id block_id body =
+  let prelude = [
+    Instantiate_super_block block_id;
+    Instantiate_diagram scsm_id;
+    (*
+      Set_diagram_location (scsm_id, {
+        sl_xmin = 428.0;
+        sl_xmax = 124.0;
+        sl_ymin = 1058.0;
+        sl_ymax = 554.0;
+      });
+    *)
+  ] in
+
+  let postlude = [
+    Fill_super_block (block_id, scsm_id);
+  ] in
+
+  concat
+    (concat_instruction_lists (prelude :: body))
+    (list postlude)
+;;
+
+let super_block_in_scsm0 = super_block_in Genr_utils.scsm0
+;;
+
+let new_super_block () =
+  let scsm_id = Mdl_translation.new_genr_diagram_ident () in
+  let block_id = Mdl_translation.new_genr_block_ident () in
+  scsm_id, block_id
+;;
+

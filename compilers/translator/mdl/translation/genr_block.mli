@@ -1,0 +1,39 @@
+(***********************************************************************)
+(*                                                                     *)
+(*                        SciCos compiler                              *)
+(*                                                                     *)
+(*            Pierre Weis                                              *)
+(*                                                                     *)
+(*                               INRIA Rocquencourt                    *)
+(*                                                                     *)
+(*  Copyright 2011 INRIA                                               *)
+(*  Distributed only by permission.                                    *)
+(*                                                                     *)
+(***********************************************************************)
+
+(* $Id$ *)
+
+open Mdl_ast
+open Mdl_basics_explicit_ast
+open Mdl_implementation_explicit_ast
+open Instructions
+;;
+
+type genr_info = {
+  block_arguments : explicit_binding_table; (* Mdl_implementation_explicit_ast *)
+  block_ports_description : explicit_ports_description;
+  block_explicit_type : explicit_block_type;
+  block_explicit_name : explicit_block_name;
+}
+;;
+
+type block_translator = scicoslab_block_ident -> genr_info -> code;;
+
+val add_translator : explicit_block_type -> block_translator -> unit
+;;
+
+val find_translator : explicit_block_type -> block_translator
+;;
+
+val translation_error : string -> 'a
+;;

@@ -1,0 +1,15 @@
+## After changing, run
+##   svn propset svn:ignore -F .cvsignore -R .
+Config.mk
+mdl_lexer.ml
+mdl_parser.ml*
+*.cm*
+*.o
+mdl_*_file
+translated_block_list
+*.output
+*.bin
+*.byt
+*.annot
+simport
+mdl_compile

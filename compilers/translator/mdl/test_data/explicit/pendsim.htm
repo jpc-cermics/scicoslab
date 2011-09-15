@@ -1,0 +1,674 @@
+<TITLE>CTMS Example: Inverted Pendulum Modeling in Simulink</TITLE>
+<body bgcolor="#ffffff">
+<p>
+<center><img src="../../../header.gif" ></center>
+<hr>
+<p>
+<center>
+<font size=+3>Example: Modeling an Inverted Pendulum in Simulink<br></font> 
+</center>
+<p>
+<font size=+1>
+<a href=#Problem>Problem setup and design requirements</a><br>
+<a href=#equations>Force analysis and system equation setup</a><br>
+<a href=#Build>Building the model</a><br>
+<a href=#Open>Open-loop response</a><br>
+<a href=#Extract>Extracting a linearized model</a><br>
+<a href=#Control>Implementing PID control</a><br>
+<a href=#Closed>Closed-loop response</a><br>
+</font>
+<p>
+
+<a name=Problem></a>
+<h2>Problem setup and design requirements</h2>
+<p>
+
+
+The cart with an inverted pendulum, shown below, is "bumped" with an 
+impulse force, F.  Determine the dynamic equations of motion for the 
+system, and linearize about the pendulum's angle, theta = 0 (in other 
+words, assume that pendulum does not move more than a few degrees away 
+from 
+the vertical, chosen to be at an angle of 0).  Find a controller to 
+satisfy all of the design requirements given below.<P>
+
+<CENTER><IMG Align=Center SRC="../../../examples/pend/invpen.gif"></CENTER><P>
+
+
+For this example, let's assume that<P>
+
+
+<center>
+<table>
+  <tr><td> M <td> mass of the cart<td> 0.5 kg</tr>
+  <tr><td> m <td> mass of the pendulum <td> 0.2 kg</tr>
+  <tr><td> b <td> friction of the cart <td> 0.1 N/m/sec</tr>
+  <tr><td> l <td> length to pendulum center of mass <td> 0.3 m</tr>
+  <tr><td> I <td> inertia of the pendulum <td> 0.006 kg*m^2</tr>
+  <tr><td> F <td> force applied to the cart <td></tr>
+  <tr><td> x <td> cart position coordinate <td></tr>
+  <tr><td> theta <td> pendulum angle from vertical <td></tr>
+</table>
+</center>
+<p>
+
+In this example, we will implement a PID controller which can only be
+applied to a single-input-single-output (SISO) system,so we will be
+only interested in the control of the pendulums angle.  Therefore,
+none of the design criteria deal with the cart's position.  We will
+assume that the system starts at equilibrium, and experiences an
+impulse force of 1N.  The pendulum should return to its upright
+position within 5 seconds, and never move more than 0.05 radians away
+from the vertical.<P>
+
+The design requirements for this system are:<P>
+<ul>
+  <li>Settling time of less than 5 seconds.<BR>
+  <li>Pendulum angle never more than 0.05 radians from the vertical.<P>
+</ul>
+
+<a name=equations></a>
+<h2>Force analysis and system equation setup</h2>
+<p>
+
+Below are the two Free Body Diagrams of the system.<P>
+<CENTER><IMG Align=Center SRC="../../../examples/pend/invfbd.gif"></CENTER><P>
+
+This system is tricky to model in Simulink because of the physical
+constraint (the pin joint) between the cart and pendulum which reduces
+the degrees of freedom in the system.  Both the cart and the pendulum
+have one degree of freedom (X and theta, respectively).  We will then
+model Newton's equation for these two degrees of freedom.
+<center><IMG Align=Center SRC="eqns_1.gif"></center>
+
+It is necessary, however, to include the interaction forces N and P
+between the cart and the pendulum in order to model the dynamics.  The
+inclusion of these forces requires modeling the x and y dynamics of
+the pendulum in addition to its theta dynamics.  In the 
+M<FONT SIZE=-1>ATLAB</FONT> 
+tutorial <a href="../../../examples/pend/invpen.htm">pendulum
+modeling example</a> the interaction forces were solved for
+algebraically.  Generally, we would like to exploit the modeling power
+of Simulink and let the simulation take care of the algebra.
+Therefore, we will model the additional x and y equations for the
+pendulum.
+<center><IMG Align=Center SRC="eqns_2.gif"></center>
+
+However, xp and yp are exact functions of theta.  Therefore, we can
+represent their derivatives in terms of the derivatives of theta.
+<center><IMG Align=Center SRC="eqns_3.gif"></center>
+
+These expressions can then be substituted into the expressions for N
+and P.  Rather than continuing with algebra here, we will simply represent
+these equations in Simulink.
+<P>
+
+Simulink can work directly with nonlinear equations, so it is
+unnecessary to linearize these equations as it was in the <a
+href="../../../examples/pend/invpen.htm">M<FONT SIZE=-1>ATLAB</FONT> tutorials</a>.
+
+<a name=Build></a>
+<h2>Building the Model in Simulink</h2>
+First, we will model the states of the system in theta and x.  We will
+represent Newton's equations for the pendulum rotational inertia and
+the cart mass.
+<UL>
+  <LI>Open a new model window in Simulink, and resize it to give plenty
+      of room (this is a large model).  
+  <LI>Insert two integrators (from the Linear block library) near the bottom of your model and connect them in series.  
+  <LI>Draw a line from the second integrator and label it "theta".  (To
+      insert a label, double-click where you want the label to go.)
+  <LI>Label the line connecting the integrators "d/dt(theta)".
+  <LI>Draw a line leading to the first integrator and label it
+      "d2/dt2(theta)".
+  <LI>Insert a Gain block (from the Linear block library) to the left of
+      the first integrator and connect its output to the d2/dt2(theta) line.
+  <LI>Edit the gain value of this block by double clicking it and change
+      it to "1/I".
+  <LI>Change the label of this block to "Pendulum Inertia" by clicking
+      on the word "Gain".  (you can insert a newline in the label by
+      hitting return).
+  <LI>Insert a Sum block (from the Linear block library) 
+      to the left of the Pendulum Inertia block and connect its output to
+      the inertia's input.
+  <LI>Change the label of this block to Sum Torques on Pend.
+  <LI>Construct a similar set of elements near the top of your model
+      with the signals labeled with "x" rather than "theta".  The gain block
+      should have the value "1/M" with the label "Cart Mass", and the Sum
+      block should have the label "Sum Forces on Cart".
+  <LI>Edit the Sum Forces block and change its signs to "-+-".  This
+      represents the signs of the three horizontal forces acting on the cart.
+</UL>
+<CENTER><IMG Align=Center SRC="build001.gif"></CENTER><P>
+
+Now, we will add in two of the forces acting on the cart.
+<UL>
+  <LI>Insert a Gain block above the Cart Mass block.  Change its value
+      to "b" and its label to "damping".
+  <LI>Flip this block left-to-right by single clicking on it (to select
+      it) and selecting Flip Block from the Format menu (or hit Ctrl-F).
+  <LI>Tap a line off the d/dt(x) line (hold Ctrl while drawing the line)
+      and connect it to the input of the damping block.
+  <LI>Connect the output of the damping block to the topmost input of
+      the Sum Forces block.  The damping force then has a negative sign.
+  <LI>Insert an In block (from the Connections block library) to the
+      left of the Sum Forces block and change its label to "F".
+  <LI>Connect the output of the F in block to the middle (positive)
+      input of the Sum Forces block.
+</UL>
+<CENTER><IMG Align=Center SRC="build002.gif"></CENTER><P>
+
+Now, we will apply the forces N and P to both the cart and the
+pendulum.  These forces contribute torques to the pendulum with
+components "N L cos(theta) and P L sin(theta)".  Therefore, we need to
+construct these components.
+<UL>
+  <LI>Insert two Elementary Math blocks (from the Nonlinear block
+      library) and place them one above the other above the second theta
+      integrator.  These blocks can be used to generate simple functions
+      such as sin and cos.  
+  <LI>Edit upper Math block's value to "cos" and leave the lower Math
+      block's value "sin".
+  <LI>Label the upper (cos) block "Vertical" and the lower (sin) block
+      "Horizontal" to identify the components.
+  <LI>Flip each of these blocks left-to-right.
+  <LI>Tap a line off the theta line and connect it to the input of the
+      cos block.
+  <LI>Tap a line of the line you just drew and connect it to the input
+      of the sin block.
+  <LI>Insert a Gain block to the left of the cos block and change its
+      value to "l" (lowercase L) and its label to "Pend. Len."
+  <LI>Flip this block left-to-right and connect it to the output of the
+      cos block.
+  <LI>Copy this block to a position to the left of the sin block.  To do
+      this, select it (by single-clicking) and select Copy from the
+      Edit Menu and then Paste from the Edit menu (or hit Ctrl-C and
+      Ctrl-V).  Then, drag it to the proper position.
+  <LI>Connect the new Pend. Len.1 block to the output of the sin
+      block.
+  <LI>Draw long horizontal lines leading from both these
+      Pend. Len. blocks and label the upper one "l cos(theta)" and the
+      lower one "l sin(theta)".
+</UL>
+<CENTER><IMG Align=Center SRC="build003.gif"></CENTER><P>
+
+Now that the pendulum components are available, we can apply the
+forces N and P.  We will assume we can generate these forces, and just
+draw them coming from nowhere for now.
+<UL>
+  <LI>Insert two Product blocks (from the Nonlinear block library) next
+      to each other to the left and above the Sum Torques block.  
+      These will be used to
+      multiply the forces N and P by their appropriate components.
+  <LI>Rotate the left Product block 90 degrees.  To do this, select it
+      and select Rotate Block from the Format menu (or hit Ctrl-R).
+  <LI>Flip the other product block left-to-right and also rotate it 90 degrees.
+  <LI>Connect the left Product block's output to the lower input of the
+      Sum Torques block.
+  <LI>Connect the right Product block's output to the upper input of the
+      Sum Torques block.
+  <LI>Continue the l cos(theta) line and attach it to the right input of
+      the left Product block.
+  <LI>Continue the l sin(theta) line and attach it to the right input of
+      the right Product block.
+  <LI>Begin drawing a line from the open input of the right product
+      block.  Extend it up and the to the right.  Label the open end of this
+      line "P".
+  <LI>Begin drawing a line from the open input of the left product
+      block.  Extend it up and the to the right.  Label the open end of this
+      line "N".
+  <LI>Tap a line off the N line and connect it to the open input of the
+      Sum forces block.
+</UL>
+<CENTER><IMG Align=Center SRC="build004.gif"></CENTER><P>
+
+Next, we will represent the force N and P in terms of the pendulum's
+horizontal and vertical accelerations from Newton's laws.
+<UL>
+  <LI>Insert a Gain block to the right of the N open ended line and change its
+      value to "m" and its label to "Pend. Mass".
+  <LI>Flip this block left-to-right and connect it's to N line.
+  <LI>Copy this block to a position to the right of the open ended P
+      line and attach it to the P line.
+  <LI>Draw a line leading to the upper Pend. Mass block and label it
+      "d2/dt2(xp)".
+  <LI>Insert a Sum block to the right of the lower Pend. Mass block.
+  <LI>Flip this block left-to-right and connect its output to the input
+      of the lower Pend. Mass block.
+  <LI>Insert a Constant block (from the Sources block library) to the
+      right of the new Sum block, change its value to "g" and label it
+      "Gravity".
+  <LI>Connect the Gravity block to the upper (positive) input of the
+      newest Sum block.
+  <LI>Draw a line leading to the open input of the new Sum block and
+      label it "d2/dt2(yp)".
+</UL>
+<CENTER><IMG Align=Center SRC="build005.gif"></CENTER><P>
+
+Now, we will begin to produce the signals which contribute to
+d2/dt2(xp) and d2/dt2(yp).
+<UL>
+  <LI>Insert a Sum block to the right of the d2/dt2(yp) open end.
+  <LI>Change the Sum block's signs to "--" to represent the two terms
+      contributing to d2/dt2(yp).
+  <LI>Flip the Sum block left-to-right and connect it's output to the
+      d2/dt2(yp) signal.
+  <LI>Insert a Sum block to the right of the d2/dt2(xp) open end.
+  <LI>Change the Sum block's signs to "++-" to represent the three terms
+      contributing to d2/dt2(xp).
+  <LI>Flip the Sum block left-to-right and connect it's output to the
+      d2/dt2(xp) signal.
+  <LI>The first term of d2/dx2(xp) is d2/dx2(x).  Tap a line off the
+      d2/dx2(x) signal and connect it to the topmost (positive) input of
+      the newest Sum block.
+</UL>
+<CENTER><IMG Align=Center SRC="build006.gif"></CENTER><P>
+
+Now, we will generate the terms d2/dt2(theta)*lsin(theta) and
+d2/dt2(theta)*lcos(theta).
+<UL>
+  <LI>Insert two Product blocks next
+      to each other to the right and below the Sum block associated
+      with d2/dt2(yp).
+  <LI>Rotate the left Product block 90 degrees.
+  <LI>Flip the other product block left-to-right and also rotate it 90 degrees.
+  <LI>Tap a line off the l sin(theta) signal and connect it to the left
+      input of the left Product block.
+  <LI>Tap a line off the l cos(theta) signal and connect it to the right
+      input of the right Product block.
+  <LI>Tap a line off the d2/dt2(theta) signal and connect it to the
+      right input of the left Product block.
+  <LI>Tap a line of this new line and connect it to the left input of
+      the right Product block.
+</UL> 
+<CENTER><IMG Align=Center SRC="build007.gif"></CENTER><P>
+
+Now, we will generate the terms (d/dt(theta))^2*lsin(theta) and
+(d/dt(theta))^2*lcos(theta).
+<UL>
+  <LI>Insert two Product blocks next
+      to each other to the right and slightly above the previous pair of
+      Product blocks.
+  <LI>Rotate the left Product block 90 degrees.
+  <LI>Flip the other product block left-to-right and also rotate it 90 degrees.
+  <LI>Tap a line off the l cos(theta) signal and connect it to the left
+      input of the left Product block.
+  <LI>Tap a line off the l sin(theta) signal and connect it to the right
+      input of the right Product block.
+  <LI>Insert a third Product block and insert it slightly above the
+      d/dt(theta) line.  Label this block "d/dt(theta)^2".
+  <LI>Tap a line off the d/dt(theta) signal and connect it to the
+      left input of the lower Product block.
+  <LI>Tap a line of this new line and connect it to the right input of
+      the lower Product block.
+  <LI>Connect the output of the lower Product block to the free input of
+      the right upper Product block.
+  <LI>Tap a line of this new line and connect it to the free input of
+      the left upper Product block.
+</UL> 
+<CENTER><IMG Align=Center SRC="build008.gif"></CENTER><P>
+
+Finally, we will connect these signals to produce the pendulum
+acceleration signals.  In addition, we will create the system outputs
+x and theta.
+<UL>
+  <LI>Connect the d2/dt2(theta)*lsin(theta) Product block's output to
+      the lower (negative) input of the d2/dt2(yp) Sum block.
+  <LI>Connect the d2/dt2(theta)*lcos(theta) Product block's output to
+      the lower (negative) input of the d2/dt2(xp) Sum block.
+  <LI>Connect the d/dt(theta)^2*lcos(theta) Product block's output to
+      the upper (negative) input of the d2/dt2(yp) Sum block.
+  <LI>Connect the d/dt(theta)^2*lsin(theta) Product block's output to
+      the middle (positive) input of the d2/dt2(xp) Sum block.
+  <LI>Insert an Out block (from the Connections block library) 
+      attached to the theta signal.  Label this block "Theta".
+  <LI>Insert an Out block attached to the x signal.  Label this block
+      "x".  It should automatically be numbered 2.
+</UL>
+<CENTER><IMG Align=Center SRC="build009.gif"></CENTER><P>
+
+Now, save this model as <a href=pend.mdl>pend.mdl</a>.
+
+<a name=Open></a>
+<h2>Open-loop response</h2>
+To generate the open-loop response, it is necessary to contain
+this model in a subsystem block.
+<UL>
+  <LI>Create a new model window (select New from the File menu in
+      Simulink or hit Ctrl-N).
+  <LI>Insert a Subsystem block from the Connections block library.
+  <LI>Open the Subsystem block by double clicking on it.  You will see a
+      new model window labeled "Subsystem".
+  <LI>Open your previous model window named <a
+      href=pend.mdl>pend.mdl</a>.  Select all of the model components by
+      selecting Select All from the Edit menu (or hit Ctrl-A).
+  <LI>Copy the model into the paste buffer by selecting Copy from the
+      Edit menu (or hit Ctrl-C).
+  <LI>Paste the model into the Subsystem window by selecting Paste
+      from the Edit menu (or hit Ctrl-V) in the Subsystem window 
+  <LI>Close the Subsystem window.  You will see the Subsystem block in
+      the untitled window with one input terminal labeled F and two output
+      terminals labeled Theta and x.
+  <LI>Resize the Subsystem block to make the labels visible 
+      by selecting it and dragging one of the corners.
+  <LI>Label the Subsystem block "Inverted Pendulum".
+</UL>
+<CENTER><IMG Align=Center SRC="ol001.gif"></CENTER><P>
+
+Now, we will apply a unit impulse force input, and view the pendulum angle and
+cart position.  An impulse can not be exactly simulated, since it is
+an infinite signal for an infinitesimal time with time integral equal
+to 1.  Instead, we will use a pulse generator to generate a large but
+finite pulse for a small but finite time.  The magnitude of the pulse
+times the length of the pulse will equal 1.
+<UL>
+  <LI>Insert a Pulse Generator block from the Sources block library and
+      connect it to the F input of the Inverted Pendulum block.
+  <LI>Insert a Scope block (from the Sinks block library) 
+      and connect it to the Theta output of the Inverted Pendulum block.
+  <LI>Insert a Scope block and connect it to the x output of the
+      Inverted Pendulum block.
+  <LI>Edit the Pulse Generator block by double clicking on it.  You will
+      see the following dialog box.
+      <CENTER><IMG Align=Center SRC="ol003.gif"></CENTER>
+  <LI>Change the Period value to "10" (a long time between a chain of
+      impulses - we will be interested in only the first pulse).
+  <LI>Change the Duty Cycle value to ".01"  this corresponds to .01% of 10
+      seconds, or .001 seconds.
+  <LI>Change the Amplitude to 1000.  1000 times .001 equals 1, providing
+      an approximate unit impulse.
+  <LI>Close this dialog box.  You system will appear as shown below.
+</UL> 
+<CENTER><IMG Align=Center SRC="ol002.gif"></CENTER><P>
+We now need to set an appropriate simulation time to view the response.
+<UL>
+  <LI>Select Parameters from the Simulation menu.
+  <LI>Change the Stop Time value to 2 seconds.
+  <LI>Close this dialog box
+</UL>
+
+You can download a version of the system <a href=pendol.mdl>here</a>.
+Before running it, it is necessary to set the physical constants.
+Enter the following commands at the M<FONT SIZE=-1>ATLAB</FONT> prompt.
+<ul><pre>
+  M = .5;
+  m = 0.2;
+  b = 0.1;
+  i = 0.006;
+  g = 9.8;
+  l = 0.3;
+</pre></ul>
+
+Now, start the simulation (select Start from the Simulation menu or
+hit Ctrl-t). If you look at the M<FONT SIZE=-1>ATLAB</FONT> prompt, you will see some error
+messages concerning algebraic loops.  Due to the algebraic constraint
+in this system, there are closed loops in the model with no dynamics
+which must be resolved completely at each time step before dynamics
+are considered.  In general, this is not a problem, but often algebraic
+loops slow down the simulation, and can cause real problems if
+discontinuities exist within the loop (such as saturation, sign
+functions, etc.)
+<P>
+
+Open both Scopes and hit the autoscale buttons.  You will
+see the following for theta (left) and x (right).
+<CENTER><IMG Align=Center SRC="ol004.gif">
+<IMG Align=Center SRC="ol005.gif">
+</CENTER><P>
+Notice that the pendulum swings all the way around due to the impact,
+and the cart travels along with a jerky motion due to the pendulum.
+These simulations differ greatly from the M<FONT SIZE=-1>ATLAB</FONT> <a
+href=../../../examples/pend/invpen.htm>open loop simulations</a>
+because Simulink allows for fully nonlinear systems.
+
+
+<a name="Extract"></a>
+<h2>Extracting the linearized model into M<FONT SIZE=-1>ATLAB</FONT></h2>
+
+Since M<FONT SIZE=-1>ATLAB</FONT> can't deal with nonlinear systems directly, we cannot
+extract the exact model from Simulink into M<FONT SIZE=-1>ATLAB</FONT>.  However, a
+<i>linearized</i> model can be extracted.  This is done through the
+use of In and Out Connection blocks and the M<FONT SIZE=-1>ATLAB</FONT> function <font
+color=red>linmod</font>.  In the case of this example, will use the
+equivalent command <font color=red>linmod2</font>, which can better
+handle the numerical difficulties of this problem.
+<P>
+
+To extract a model, it is necessary to start with a model file with
+inputs and outputs defined as In and Out blocks.  Earlier in this
+tutorial this was done, and the file was saved as <a
+href="pend.mdl">pend.mdl</a>.  In this model, one input, F (the force
+on the cart) and two outputs, theta (pendulum angle from vertical) and
+x (position of the cart), were defined. When linearizing a model, it
+is necessary to choose an operating point about which to linearize.
+By default, the <font color=red>linmod2</font> command linearizes about
+a state vector of zero and zero input.  Since this is the point about
+which we would like to linearize, we do not need to specify any extra
+arguments in the command.  Since the system has two outputs, we will
+generate two transfer functions.
+<P>
+
+At the M<FONT SIZE=-1>ATLAB</FONT> prompt, enter the following commands
+<ul><pre>
+  [A,B,C,D]=<font color=red>linmod2</font>('pend')
+  [nums,den]=<font color=red>ss2tf</font>(A,B,C,D)
+  numtheta=nums(1,:)
+  numx=nums(2,:)
+</pre></ul>
+
+You will see the following output (along with algebraic loop error
+messages) providing a state-space model, two
+transfer function numerators, and one transfer function denominator
+(both transfer functions share the same denominator).
+<ul><pre>
+A =
+
+         0         0    1.0000         0
+         0         0         0    1.0000
+   31.1818    0.0000    0.0000   -0.4545
+    2.6727    0.0000    0.0000   -0.1818
+
+
+B =
+
+         0
+         0
+    4.5455
+    1.8182
+
+
+C =
+
+     1     0     0     0
+     0     1     0     0
+
+
+D =
+
+     0
+     0
+
+
+nums =
+
+         0    0.0000    4.5455    0.0000    0.0000
+         0    0.0000    1.8182    0.0000  -44.5455
+
+
+den =
+
+    1.0000    0.1818  -31.1818   -4.4545    0.0000
+
+
+numtheta =
+
+         0    0.0000    4.5455    0.0000    0.0000
+
+
+numx =
+
+         0    0.0000    1.8182    0.0000  -44.5455
+</pre></ul>
+
+To verify the model, we will generate an open-loop response.  At the
+M<FONT SIZE=-1>ATLAB</FONT> command line, enter the following commands.
+
+<ul><pre>
+  t=0:0.01:5;
+  <font color=red>impulse</font>(numtheta,den,t);
+  axis([0 1 0 60]);
+</pre></ul>
+
+You should get the following response for the angle of the pendulum.
+<P><CENTER><IMG Align=Center SRC="olimp.gif"></CENTER> <P>
+
+Note that this is identical to the impulse response obtained in the
+M<FONT SIZE=-1>ATLAB</FONT> tutorial <a href=../../../examples/pend/invpen.htm>pendulum
+modeling</a> example.  Since it is a linearized model, however, it is
+not the same as the fully-nonlinear impulse response obtained in
+Simulink.
+
+<a name="Control"></a>
+<h2>Implementing PID control</h2>
+
+In the <a href=../../../examples/pend/invpid.htm>pendulum PID
+control</a> example, a PID controller was designed with proportional,
+integral, and derivative gains equal to 100, 1, and 20, respectively.
+To implement this, we will start with our open-loop model of the
+inverted pendulum.  And add in both a control input and the
+disturbance impulse input to the plant.
+
+<ul>
+  <li>Open your Simulink model window you used to obtain the nonlinear
+      open-loop response. (<a href=pendol.mdl>pendol.mdl</a>)
+  <li>Delete the line connecting the Pulse Generator block to the
+      Inverted Pendulum block. (single-click on the line and select
+      Cut from the Edit menu or hit Ctrl-X).
+  <li>Move the Pulse Generator block to the upper left of the window.
+  <li>Insert a Sum block to the left of the Inverted Pendulum block.
+  <li>Connect the output of the Sum block to the Inverted Pendulum
+      block.
+  <li>Connect the Pulse generator to the upper (positive) input of the
+      Sum block.
+</ul>
+<CENTER><IMG Align=Center SRC="pid002.gif"></CENTER><P>
+
+Now, we will feed back the angle output.
+
+<ul>
+  <li>Insert a Sum block to the right and below the Pulse Generator block.
+  <li>Change the signs of the Sum block to "+-".
+  <li>Insert a Constant block (from the Sources block library) below
+      the Pulse generator.  Change its value to "0".  This is the
+      reference input.
+  <li>Connect the constant block to the upper (positive) input of the
+      second Sum block.
+  <li>Tap a line off the Theta output of the Inverted Pendulum block
+      and draw it down and to the left.  Extend this line and connect
+      it to the lower (negative) input of the second Sum block.
+</ul>
+<CENTER><IMG Align=Center SRC="pid003.gif"></CENTER><P>
+
+Now, we will insert a PID controller.
+<ul>
+  <li>Double-click on the Blocksets & Toolboxes icon in the main
+      Simulink window.  This will open a new window with two icons.
+  <li>In this new window, double-click on the SIMULINK extras icon.
+      This will open a window with icons similar to the main Simulink
+      window.
+  <li>Double-click on the Additional Linear block library icon.  This
+      will bring up a library of Linear blocks to augment the standard
+      Linear block library.
+  <li>Drag a PID Controller block into your model between the two
+      Sum blocks.
+  <li>Connect the output of the second Sum block to the input of the
+      PID block.
+  <li>Connect the PID output to the first Sum block's free input.
+</ul>
+<CENTER><IMG Align=Center SRC="pid004.gif"></CENTER><P>
+
+<ul>
+  <li>Edit the PID block by doubleclicking on it.
+  <li>Change the Proportional gain to 100, leave the Integral gain 1,
+      and change the Derivative gain to 20.
+  <li>Close this window.
+</ul>
+<CENTER><IMG Align=Center SRC="pid005.gif"></CENTER><P>
+
+You can download our version of the closed-loop system <a
+href=pendpid.mdl>here</a>
+
+<a name="Closed"></a>
+<h2>Closed-loop response</h2>
+
+We can now simulate the closed-loop system.  Be sure the physical
+parameters are set (if you just ran the open-loop response, they
+should still be set.)  Start the simulation, double-click on the Theta
+scope and hit the autoscale button.  You should see the following
+response:
+<CENTER><IMG Align=Center SRC="pid006.gif"></CENTER><P>
+
+This is identical to the closed-loop response obtained in the M<FONT SIZE=-1>ATLAB</FONT>
+tutorials.  Note that the PID controller handles the nonlinear system
+very well because the angle is very small (.04 radians).
+
+
+<hr>
+<dl>
+<dt><font size= +2><B>Simulink Examples</B></font><BR>
+<dd>
+<a href="../cruise/ccsim.htm">Cruise Control</a>  | 
+<a href="../motor/motorsim.htm">Motor Speed</a>  |
+<a href="../motor2/motor2s.htm">Motor Position</a>	|
+<a href="../susp/suspsim.htm">Bus Suspension</a>  | 
+Inverted Pendulum	|
+<a href="../pitch/pitchsim.htm">Pitch Controller</a>	|
+<a href="../ball/ballsim.htm">Ball and Beam</a>
+<P>
+
+<dt><font size= +2><B>Inverted Pendulum Examples</B></font><BR>
+<dd>
+<A HREF = "../../../examples/pend/invpen.htm">Modeling</A> |
+<A HREF = "../../../examples/pend/invpid.htm">PID</A>  |
+<A HREF = "../../../examples/pend/invrl.htm">Root Locus</A>  |
+<A HREF = "../../../examples/pend/invfr.htm">Frequency Response</A>  |
+<A HREF = "../../../examples/pend/invss.htm">State Space</A>  	|
+<a href = "../../../examples/pend/diginvss.htm">Digital Control</a> |
+Simulink
+<p>
+    
+<dt><font size= +2><B>Tutorials</B></font><BR>
+<dd> 
+<a href="../../../basic/basic.htm">M<FONT SIZE=-1>ATLAB</FONT> Basics</a> | 
+<a href="../../../model/model.htm">M<FONT SIZE=-1>ATLAB</FONT> Modeling</a> | 
+<a href = ../../../pid/pid.htm>PID</a> | 
+<a href="../../../rlocus/rlocus.htm">Root Locus</a> | 
+<a href="../../../freq/freq.htm">Frequency Response</a> | 
+<a href="../../../state/state.htm">State Space</a> | 
+<a href="../../../digital/digital.htm">Digital Control</a>	|
+<a href="../../basic/basic.htm">Simulink Basics</a>	|
+<a href="../../model/model.htm">Simulink Modeling</a>	|
+<a href ="../exsim.htm">Examples</a> 
+</dl>
+
+<center>
+<A HREF = "../../../index.htm"><IMG Align=Center hspace = 2 
+SRC="../../../home.gif"></A>
+<A HREF = "../../../extras/commands.htm"><IMG Align=Center hspace = 2
+SRC="../../../command.gif"></A>
+<A HREF = "../../../simulink/basic/blocklib.htm"><IMG Align=Center hspace = 2
+SRC="../../../blocks.gif"></A>
+<A HREF = "../../../textindx.htm"><IMG Align=Center hspace = 2
+SRC="../../../index.gif"></A><p>
+</center>
+
+</body>
+</html>
+
+
+
+
+
+	  
+	  
+

@@ -1,0 +1,100 @@
+Erreurs de traduction:
+-----------------------
+Done : Les blocs d'entrée et de sortie des super block sont mal instanciés. 
+Done : Dans le cas de traduction directe des blocs simulink Inport et Outport, comme type de blocs, "Port" est utilisé. Exemple:   
+
+   blk = instantiate_block ("Port");
+   params = struct();
+       params.prt = "1";
+
+   blk = instantiate_block ("Port");
+   params = struct();
+       params.prt = "1";
+       params.otsz = "-1";
+       params.ot = "-1";
+
+Il faut normalement remplacer le premier:
+   blk = instantiate_block ("Port");
+par 
+   blk = instantiate_block ("OUT_f");
+et le deuxième par
+   blk = instantiate_block ("IN_f");
+
+De plus, dans le cas où ces blocs sont synthétisés (et non traduits), il y a des erreurs dans les noms des paramètres (mais les types sont justes). exemple:
+
+   blk1 = instantiate_block ("IN_f");
+   params = struct();
+       params.p1 = "1";
+       params.p2 = "-1";
+       params.p3 = "-1";
+
+   blk1 = instantiate_block ("OUT_f");
+   params = struct();
+       params.p1 = "1";
+
+Ici p1, p2 et p3 ne sont pas corrects. 
+
+En fait, ces blocs sont très particuliers. Donc, comme on l'a fait pour le cas particulier des super block, on peut définir deux fonctions spécifiques pour les instancier. Par exemple utiliser
+   blk1 = instantiate_input_port_block ();
+à la place de
+   blk1 = instantiate_block ("IN_f");
+et
+  blk1 = instantiate_output_port_block ();
+à la place de
+   blk1 = instantiate_block ("OUT_f");
+
+
+
+Erreur quand on remplace un bloc inconnu par un super block
+-------------------------------------------------------------
+Done: Le diagramme scsm1 est construit mais il n'est pas placé à l'intérieur de blk. Il faut rajouter dans ce cas un
+   blk = fill_super_block (blk, scsm1);
+
+
+
+Erreur dans la création des links
+---------------------------------
+Done: Utilisation de "diagram" comme nom de variable au lieu de scs_m. Par exemple:
+   diagram = add_explicit_link (diagram, [block_tag65, "1"], [block_tag63, "1"], []);
+doit être
+   scs_m = add_explicit_link (scs_m, [block_tag65, "1"], [block_tag63, "1"], []);
+
+
+Erreur dans le cas des annotations
+-----------------------------------
+Done: Les annotations, traduites en blocs TEXT_f, ne sont pas rajoutées au diagramme. Par exemple:
+
+   blk = instantiate_block ("TEXT_f");
+   blk = set_block_origin (blk, [212, 19]);
+   params = struct();
+       params.annotation = """Treshold Calculation""";
+       params.size = "280";
+   blk = set_block_parameters (blk, params);
+
+endfunction;
+
+doit contenir 
+[scs_m, block_tag64] = add_block (scs_m, blk);
+avant endfunction.
+
+
+
+Erreur de tag
+--------------
+Exemple: dans BP_example.mdl.output, la variable block_tag49 est définie dans la fonction subsystem_5. Elle est utilisé là pour créer des links, mais aussi dans la fonction subsystem_3 où elle n'est pas définie.
+
+
+Erreur de définion des paramètres
+----------------------------------
+Il y a des double quotes spurious dans la définition des paramètres des blocs. exemple:
+params = struct();
+       params.prt = """3""";
+       params.otsz = "-1";
+       params.ot = "-1";
+doit être
+params = struct();
+       params.prt = "3";
+       params.otsz = "-1";
+       params.ot = "-1";
+
+On voit que les " en trop ne sont pas présents systèmatiquement.
