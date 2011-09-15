@@ -14,6 +14,7 @@
 
 # $Id: Params.mk,v 1.29 2011-06-21 15:45:36 weis Exp $
 
-INSTALL_DIR=$(ROOT_DIR)/scilab/bin
-EXE_EXT=.exe
 COMPILE=bin
+EXE_EXT=.exe
+
+include $(ROOT_DIR)/config/Config.mk

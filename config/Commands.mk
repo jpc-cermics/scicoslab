@@ -24,10 +24,6 @@
 # Simply write at the beginning of your Makefile:
 # include path_to_Config.mk/Config.mk
 
-# Where are the source files of the project on the development machine ?
-# This directory is set up using the configure script.
-SRC_ROOT_DIR=
-
 ML_FILES=
 MLI_FILES=
 
@@ -44,10 +40,12 @@ CP_CONFIG=-pRf
 CP=cp $(CP_CONFIG)
 CPC=cp -f
 CVS=cvs
+SVN=svn
 RM=rm -rf
 MV=mv -f
 TOUCH=touch
-CHMOD=chmod -R ug+w
+CHMOD=chmod
+CHMOD_R=$(CHMOD) -R ug+w
 SHELL=/bin/sh
 MKDIR=mkdir -p
 RMDIR=rm -rf
@@ -60,8 +58,8 @@ CAML_INCLUDES=
 CAML_BYT_INCLUDES=$(CAML_INCLUDES)
 CAML_BIN_INCLUDES=$(CAML_INCLUDES)
 
-CAML_FLAGS=-w A -warn-error A
-CAML_BYT_CONFIG=$(CAML_FLAGS) -g $(CAML_BYT_INCLUDES)
+CAML_FLAGS=-strict-sequence -warn-error A
+CAML_BYT_CONFIG=$(CAML_FLAGS) -w A -annot -g $(CAML_BYT_INCLUDES)
 CAML_BIN_CONFIG=$(CAML_FLAGS) $(CAML_BIN_INCLUDES)\
  -unsafe -noassert -inline 10000
 
@@ -81,12 +79,22 @@ CAML_LEX=ocamllex $(CAML_LEX_CONFIG)
 CAML_BYT_LIBR=ocamlc $(CAML_BYT_LIBR_CONFIG)
 CAML_BIN_LIBR=ocamlopt $(CAML_BIN_LIBR_CONFIG)
 
+# Tools: the pretty printer program generator
+CAML_PPG=ocamlppg
+
 # Tools: dependancies generation.
 CAML_DEP=ocamldep -slash $(CAMLC_INCLUDES)
 
+# Tools: the moca program generator
+CAML_MOCA_CONFIG=
+CAML_MOCA=ocaml_moca $(CAML_MOCA_CONFIG)
+
 # Tools: defining some macros for linking.
 WITH_BYT_UNIX=unix.cma -cclib -lunix
+WITH_BYT_STR=str.cma -cclib -lstr
+
 WITH_BIN_UNIX=$(WITH_BYT_UNIX:.cma=.cmxa)
+WITH_BIN_STR=$(WITH_BYT_STR:.cma=.cmxa)
 
 # Tools: documentation generation.
 CAML_DOC=ocamldoc
