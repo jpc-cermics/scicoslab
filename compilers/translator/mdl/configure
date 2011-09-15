@@ -12,15 +12,25 @@
 
 # $Id: configure,v 1.5 2007/03/28 16:59:03 blanqui Exp $
 
-# The script to configure Config.mk to set up the value of SRCROOTDIR.
+# The script to configure Config.mk to set up the value of SRCROOTDIR and the
+# value of the ${PREFIX} directory for installation.
+
+PREFIX_DEFAULT="/usr/local"
+SRC_ROOT_DIR_DEFAULT="`pwd`
+
+usage () {
+ echo "Usage: ./configure [prefix directory for installation (default ${PREFIX_DEFAULT})]"\
+      "[root directory for sources (default ${SRC_ROOT_DIR_DEFAULT})]";
+}
 
 case $# in
  2) PREFIX=$1; SRCROOTDIR=$2;
     ;;
  1) PREFIX=$1; SRCROOTDIR="`pwd`";
     ;;
- *) PREFIX="/usr/local"; SRCROOTDIR="`pwd`";
+ 0) PREFIX=$PREFIX_DEFAULT; SRCROOTDIR="`pwd`";
     ;;
+ *) usage; exit 2;;
 esac
 
 
