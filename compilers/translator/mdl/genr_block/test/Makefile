@@ -42,7 +42,7 @@ OTHER_BIN_OBJS=$(OTHER_BYT_OBJS:.cmo=.cmx)
 LINK_BYT_OBJS=$(OTHER_BYT_OBJS) $(BYT_OBJS)
 LINK_BIN_OBJS=$(LINK_BYT_OBJS:.cmo=.cmx)
 
-EXE=mdl_translate_file
+EXE=mdl_genr_block
 
 default: $(EXE)
 
