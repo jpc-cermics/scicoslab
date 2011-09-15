@@ -51,3 +51,10 @@ bannerize: bannerize_local bannerize_sub_dirs
 
 tarball:
 	echo "Not yet"
+
+identity:
+        find . -name '*.ml' -exec svn propset svn:keywords Id {} \;
+        find . -name '*.ml[ily]' -exec svn propset svn:keywords Id {} \;
+        find . -name 'Makefile' -exec svn propset svn:keywords Id {} \;
+        find . -name '*.mk' -exec svn propset svn:keywords Id {} \;
+        find . -name '*.mk.in' -exec svn propset svn:keywords Id {} \;
