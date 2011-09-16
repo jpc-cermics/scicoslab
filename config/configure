@@ -13,7 +13,7 @@
 #                                                                    #
 ######################################################################
 
-# $Id: configure Exp $
+# $Id$
 
 # The script to configure Params.mk to set up the value of INSTALL_DIR.
 

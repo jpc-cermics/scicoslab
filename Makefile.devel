@@ -14,7 +14,7 @@
 
 # This Makefile is only for ScicosLab developers
 
-# $Id:$
+# $Id$
 
 ROOT_DIR=.
 

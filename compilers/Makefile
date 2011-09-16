@@ -78,32 +78,31 @@ clean:
 distclean: clean
 
 identity:
-	FILES=`find . -type f -a -exec grep -l '\$$Id:' {} \; | grep -v .svn`; \
+	FILES=`find . -type f -a -exec grep -l '$$Id:' {} \; | grep -v .svn` &&\
 	for file in $$FILES; do\
-	  echo $$file &&\
-	  svn propset svn:keywords Id $$file; \
-	      IER=$$? &&\
-	      case $$IER in\
-	        0) ;;\
-	        *) echo "Cannot make $@ in sub directory $$d";\
-	           exit $$IER;;\
-	      esac;\
+	  svn propset svn:keywords "Id" $$file;\
+	  IER=$$? &&\
+	  case $$IER in\
+	    0) ;;\
+	    *) echo "Cannot make $@ for file $$file" &&\
+	       exit $$IER;;\
+	  esac;\
 	done
 
 ignore:
-	DIRS=`find . -type d | grep -v .svn`;\
+	DIRS=`find . -type d | grep -v .svn` &&\
 	for dir in $$DIRS; do\
-	  echo $$dir;\
+	  echo $$dir &&\
 	  if test -d $$dir/.svn; then\
 	    if test -r $$dir/.cvsignore; then\
 	      (cd $$dir &&\
 	       svn propset svn:ignore -F ./.cvsignore .);\
-	      IER=$$? &&\
-	      case $$IER in\
-	        0) ;;\
-	        *) echo "Cannot make $@ in sub directory $$dir";\
-	           exit $$IER;;\
-	      esac;\
 	    fi;\
 	  fi;\
+	  IER=$$? &&\
+	  case $$IER in\
+	    0) ;;\
+	    *) echo "Cannot make $@ in directory $$dir" &&\
+	       exit $$IER;;\
+	  esac;\
 	done

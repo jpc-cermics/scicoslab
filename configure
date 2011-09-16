@@ -13,7 +13,7 @@
 #                                                                    #
 ######################################################################
 
-# $Id: configure Exp $
+# $Id$
 
 PREFIX_INSTALL_DIR_DEFAULT="/usr/local"
 SRC_ROOT_DIR="$(pwd)"

@@ -13,7 +13,7 @@
 #                                                                    #
 ######################################################################
 
-# $Id: Caml.mk,v 1.29 2011-06-21 15:45:36 weis Exp $
+# $Id$
 
 # This Makefile defines generic rules to compile various kinds of Caml source
 # files and to automatically handle their dependencies.

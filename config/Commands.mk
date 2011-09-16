@@ -13,7 +13,7 @@
 #                                                                    #
 ######################################################################
 
-# $Id: Config.mk.in,v 1.23 2011-02-21 19:14:35 weis Exp $
+# $Id$
 
 # This Makefile is a generic configuration Makefile for Caml applications.
 # This Makefile is independent of the software to be built and
