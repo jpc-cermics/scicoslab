@@ -14,7 +14,7 @@
 
 # This Makefile is only for ScicosLab developers
 
-# $Id: Makefile weis Exp $
+# $Id:$
 
 ROOT_DIR=.
 
@@ -64,27 +64,31 @@ tarball:
 	echo "Not yet"
 
 identity:
-        ALL_FILES="`find . -type f -a -exec grep -l 'Id:' | grep -v .svn`" &&\
-	for file in $$ALL_FILES; do\
+	FILES=`find . -type f -a -exec grep -l '$$Id:' {} \; | grep -v .svn` &&\
+	for file in $$FILES; do\
 	  svn propset svn:keywords Id $$file;\
-          IER=$$? &&\
-          case $$IER in\
-           0) ;;\
-           *) echo "make $@ failed for $$d" && exit 1;;\
-          esac;\
+	  IER=$$? &&\
+	  case $$IER in\
+	    0) ;;\
+	    *) echo "make $@ failed for file $$file" &&\
+	       exit $$IER;;\
+	  esac;\
 	done
 
 ignore:
-	ALL_DIRS="`find . -type d | grep -v .svn`" &&\
-	for d in $$ALL_DIRS; do\
-	  echo $$d &&\
-	  if test -r $$d/.cvsignore; then\
-	    (cd $$d;\
-	     svn propset svn:ignore -F ./.cvsignore .);\
+	DIRS=`find . -type d | grep -v .svn` &&\
+	for dir in $$DIRS; do\
+	  echo $$dir &&\
+	  if test -d $$dir/.svn; then\
+	    if test -r $$dir/.cvsignore; then\
+	      (cd $$dir &&\
+	       svn propset svn:ignore -F ./.cvsignore .);\
+	    fi;\
 	  fi;\
 	  IER=$$? &&\
 	  case $$IER in\
-	   0) ;;\
-	   *) echo "make $@ failed for $$d" && exit 1;;\
+	    0) ;;\
+	    *) echo "make $@ failed for directory $$dir" &&\
+	       exit $$IER;;\
 	  esac;\
 	done
