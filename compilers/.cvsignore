@@ -2,8 +2,11 @@
 ##   svn propset svn:ignore -F .cvsignore -R .
 *.cm*
 *.o
+*.a
+*.annot
 *.output
+*.obj
+*.lib
 *.exe
 *.bin
 *.byt
-*.annot
