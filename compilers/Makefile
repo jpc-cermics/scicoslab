@@ -79,6 +79,30 @@ distclean: clean
 identity:
 	FILES=`find . -type f -a -exec grep -l '\$$Id:' {} \; | grep -v .svn`; \
 	for file in $$FILES; do\
-	  echo $$file;\
+	  echo $$file &&\
 	  svn propset svn:keywords Id $$file; \
+	      IER=$$? &&\
+	      case $$IER in\
+	        0) ;;\
+	        *) echo "Cannot make $@ in sub directory $$d";\
+	           exit $$IER;;\
+	      esac;\
+	done
+
+ignore:
+	DIRS=`find . -type d`;\
+	for d in $$DIRS; do\
+	  echo $$dir;\
+	  if test -d $$d/.svn; then\
+	    if test -r $$d/.cvsignore; then\
+	      (cd $$d &&\
+	       svn propset svn:keywords ignore -F ./.cvsignore);
+	      IER=$$? &&\
+	      case $$IER in\
+	        0) ;;\
+	        *) echo "Cannot make $@ in sub directory $$d";\
+	           exit $$IER;;\
+	      esac;\
+	    fi;\
+	  fi;\
 	done
