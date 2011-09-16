@@ -18,7 +18,7 @@ open Format;;
 (*  Distributed only by permission.                                    *)
 (*                                                                     *)
 (***********************************************************************)
-(* $Id: parsetree.mli,v 1.2 2011-04-11 15:07:14 weis Exp $ *)
+(* $Id$ *)
 open Deep_ast;;
 
 (* For unop and binop and label *)

@@ -11,7 +11,7 @@
 (*                                                                     *)
 (***********************************************************************)
 
-(* $Id: genr_compare_to_constant.ml 4384 2011-03-20 23:40:06Z weis $ *)
+(* $Id$ *)
 
 open Mdl_block_types
 open Mdl_basics_explicit_ast

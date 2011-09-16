@@ -18,7 +18,7 @@ open Location;;
 (*  Distributed only by permission.                                    *)
 (*                                                                     *)
 (***********************************************************************)
-(* $Id: location.mli 4118 2011-02-17 16:49:07Z weis $ *)
+(* $Id$ *)
 
 let rec print_position =
   function

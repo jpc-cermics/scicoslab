@@ -11,7 +11,7 @@
 (*                                                                     *)
 (***********************************************************************)
 
-(* $Id: print_ast.mli,v 1.1 2011-04-08 18:19:04 weis Exp $ *)
+(* $Id$ *)
 
 val pprint : Format.formatter -> Ast.expression -> unit
 ;;

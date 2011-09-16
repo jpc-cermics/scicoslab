@@ -11,7 +11,7 @@
 (*                                                                     *)
 (***********************************************************************)
 
-(* $Id: genr_aliases.ml 4291 2011-03-14 10:09:17Z weis $ *)
+(* $Id$ *)
 
 open Genr_utilities;;
 open Mdl_basics_explicit_ast;;

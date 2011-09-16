@@ -11,7 +11,7 @@
 (*                                                                     *)
 (***********************************************************************)
 
-(* $Id: genr_clock.ml 4059 2011-02-16 00:06:58Z weis $ *)
+(* $Id$ *)
 
 open Mdl_block_types
 open Mdl_basics_explicit_ast

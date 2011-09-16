@@ -14,7 +14,7 @@
 # We can register here what we know we must do, so that others can pick
 # something to do in case of unbearable inactivity period :)
 
-# $Id: Exp $
+# $Id$
 
 2011-03-14:
   - Define a virtual grid to position blocks into synthesized (super)

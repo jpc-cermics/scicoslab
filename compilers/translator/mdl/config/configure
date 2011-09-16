@@ -10,7 +10,7 @@
 #(*                                                                     *)
 #(***********************************************************************)
 
-# $Id: configure,v 1.5 2007/03/28 16:59:03 blanqui Exp $
+# $Id$
 
 # The script to configure Config.mk to set up the value of SRCROOTDIR.
 

@@ -16,7 +16,7 @@ open Format;;
 (*  Distributed only by permission.                                    *)
 (*                                                                     *)
 (***********************************************************************)
-(* $Id: parsetree.mli,v 1.2 2011-04-11 15:07:14 weis Exp $ *)
+(* $Id$ *)
 let rec print_operator = (function s -> print_quoted_string s);;
 
 let rec print_label = (function s -> print_quoted_string s);;

@@ -11,7 +11,7 @@
 (*                                                                     *)
 (***********************************************************************)
 
-(* $Id: location.mli 4118 2011-02-17 16:49:07Z weis $ *)
+(* $Id$ *)
 
 val print : Format.formatter -> Location.t -> unit;;
 val print_t : Location.t -> unit;;
