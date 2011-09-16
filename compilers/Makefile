@@ -12,7 +12,7 @@
 #                                                                    #
 ######################################################################
 
-# $Id: Makefile Exp $
+# $Id$
 
 ROOT_DIR=..
 
@@ -75,3 +75,10 @@ clean:
 	done
 
 distclean: clean
+
+identity:
+	FILES=`find . -type f -a -exec grep -l '\$$Id:' {} \; | grep -v .svn`; \
+	for file in $$FILES; do\
+	  echo $$file;\
+	  svn propset svn:keywords Id $$file; \
+	done
