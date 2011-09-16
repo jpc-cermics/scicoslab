@@ -25,8 +25,9 @@ SUB_DIRS=scilab compilers
 
 LOCAL_FILES_TO_BANNERIZE=Makefile Makefile.devel README configure
 
-.PHONY: default all bannerize bannerize_local bannerize_sub_dirs
-.PHONY: tarball
+.PHONY: default all
+.PHONY: bannerize bannerize_local bannerize_sub_dirs
+.PHONY: tarball identity ignore
 
 default: all
 
@@ -38,13 +39,23 @@ all:
 	echo "****************************************************";
 
 bannerize_local:
-	for i in $(LOCAL_FILES_TO_BANNERIZE); do \
-	  $(BH) -bft ml -bf $(ROOT_DIR)/config/banner ;
+	for file in $(LOCAL_FILES_TO_BANNERIZE); do\
+	  $(BH) -bft ml -bf $(ROOT_DIR)/config/banner $$file;\
+	  IER=$$? &&\
+	  case $$IER in\
+	   0) ;;\
+           *) exit 2;;\
+	  esac;\
 	done
 
 bannerize_sub_dirs:
-	for i in $(SUB_DIRS); do\
-	  (cd $$i && $(MAKE) $@);\
+	for d in $(SUB_DIRS); do\
+	  (cd $$d && $(MAKE) $@);\
+	  IER=$$? &&\
+	  case $$IER in\
+	   0) ;;\
+           *) echo "make $@ failed for $$d" && exit 1;;\
+	  esac;\
 	done
 
 bannerize: bannerize_local bannerize_sub_dirs
@@ -53,8 +64,27 @@ tarball:
 	echo "Not yet"
 
 identity:
-        find . -name '*.ml' -exec svn propset svn:keywords Id {} \;
-        find . -name '*.ml[ily]' -exec svn propset svn:keywords Id {} \;
-        find . -name 'Makefile' -exec svn propset svn:keywords Id {} \;
-        find . -name '*.mk' -exec svn propset svn:keywords Id {} \;
-        find . -name '*.mk.in' -exec svn propset svn:keywords Id {} \;
+        ALL_FILES="`find . -type f -a -exec grep -l 'Id:' | grep -v .svn`" &&\
+	for file in $$ALL_FILES; do\
+	  svn propset svn:keywords Id $$file;\
+          IER=$$? &&\
+          case $$IER in\
+           0) ;;\
+           *) echo "make $@ failed for $$d" && exit 1;;\
+          esac;\
+	done
+
+ignore:
+	ALL_DIRS="`find . -type d | grep -v .svn`" &&\
+	for d in $$ALL_DIRS; do\
+	  echo $$d &&\
+	  if test -r $$d/.cvsignore; then\
+	    (cd $$d;\
+	     svn propset svn:ignore -F ./.cvsignore .);\
+	  fi;\
+	  IER=$$? &&\
+	  case $$IER in\
+	   0) ;;\
+	   *) echo "make $@ failed for $$d" && exit 1;;\
+	  esac;\
+	done
