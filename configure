@@ -1,5 +1,4 @@
-#!/bin/sh -x
-
+#!/bin/sh
 ######################################################################
 #                                                                    #
 #                           ScicosLab                                #
@@ -42,5 +41,5 @@ for d in ${SUB_DIRS}; do
    0) echo "<-- Directory $SRC_ROOT_DIR/$d configured";;
    *) echo "Cannot configure sub directory $SRC_ROOT_DIR/$d";
       exit $ERR;;
-  esac
+  esac;
 done
