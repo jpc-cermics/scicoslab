@@ -5,6 +5,8 @@ mdl_lexer.ml
 mdl_parser.ml*
 *.cm*
 *.o
+*.a
+*.annot
 mdl_*_file
 *.output
 *.bin

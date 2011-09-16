@@ -14,11 +14,10 @@
 
 # $Id$
 
-ROOT_DIR=../../../..
-MAIN_DIR=../..
+ROOT_DIR=../..
+MAIN_DIR=..
 
-include $(ROOT_DIR)/config/Params.mk
-include $(MAIN_DIR)/config/Commands.mk
+include $(ROOT_DIR)/config/Config.mk
 
 ML_FILES=paksazi.ml
 MLI_FILES=
