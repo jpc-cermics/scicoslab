@@ -16,11 +16,10 @@
 
 PLATFORM=$(shell uname -s)
 
-ROOT_DIR=../../..
+ROOT_DIR=../..
+MAIN_DIR=.
 
 include $(ROOT_DIR)/config/Config.mk
-
-CAML_FLAGS=-w A -warn-error Ae
 
 CAML_BYT_LIBS=nums.cma
 CAML_BIN_LIBS=$(CAML_BYT_LIBS:.cma=.cmxa)
