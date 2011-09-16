@@ -36,5 +36,3 @@ all byt bin install clean distclean:
 	done
 
 distclean: clean
-
-
