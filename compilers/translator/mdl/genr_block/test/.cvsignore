@@ -1,0 +1,9 @@
+## After changing, run
+##   svn propset svn:ignore -F .cvsignore -R .
+*.cm*
+*.o
+*.output
+*.bin
+*.byt
+*.annot
+mdl_genr_block
