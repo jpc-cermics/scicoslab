@@ -91,17 +91,17 @@ identity:
 	done
 
 ignore:
-	DIRS=`find . -type d`;\
-	for d in $$DIRS; do\
+	DIRS=`find . -type d | grep -v .svn`;\
+	for dir in $$DIRS; do\
 	  echo $$dir;\
-	  if test -d $$d/.svn; then\
-	    if test -r $$d/.cvsignore; then\
-	      (cd $$d &&\
-	       svn propset svn:keywords ignore -F ./.cvsignore);
+	  if test -d $$dir/.svn; then\
+	    if test -r $$dir/.cvsignore; then\
+	      (cd $$dir &&\
+	       svn propset svn:ignore -F ./.cvsignore .);\
 	      IER=$$? &&\
 	      case $$IER in\
 	        0) ;;\
-	        *) echo "Cannot make $@ in sub directory $$d";\
+	        *) echo "Cannot make $@ in sub directory $$dir";\
 	           exit $$IER;;\
 	      esac;\
 	    fi;\
