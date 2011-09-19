@@ -6,8 +6,7 @@ function txt = script_gen(scs_m)
     txt=["txt($+1)=ID+"+"""%blk=instantiate_block(""""SUPER_f"""")"""
          "txt($+1)=ID+"+ """%blk.graphics.gr_i(1)="""" """"""" 
          txt
-         "txt($+1)=ID+"+"""%blk=fill_superblock(%blk,scsm0)"""
-        ]
+         "txt($+1)=ID+"+"""%blk=fill_superblock(%blk,scsm0)""" ]
 endfunction
 
 function scs_m=cleanup(scs_m)

@@ -8,8 +8,7 @@ function txt=addTransfer_Function_wit(txt,para,nin,nout)
     "u="+para.U0
     "F=[a"'*a,c"';c,0];G=[-a"'*b*u;y-d*u];"
     "xlam=F\G"
-    "X0=xlam(1:$-1)" 
-          ]
+    "X0=xlam(1:$-1)" ]
  
 
 
