@@ -16,7 +16,7 @@
 # value of the ${PREFIX} directory for installation.
 
 PREFIX_DEFAULT="/usr/local"
-SRC_ROOT_DIR_DEFAULT="`pwd`
+SRC_ROOT_DIR_DEFAULT="`pwd`"
 
 usage () {
  echo "Usage: ./configure [prefix directory for installation (default ${PREFIX_DEFAULT})]"\
