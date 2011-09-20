@@ -31,7 +31,7 @@ SUB_DIRS=$(STEPS)
 
 .PHONY: identity
 
-all:
+default: $(COMPILE)
 
 test_lex:
 	(cd parsing/test/lex && \
@@ -56,12 +56,5 @@ test_split:
 test_genr_block:
 	(cd genr_block && \
 	 $(MAKE) test)
-
-identity:
-	find . -name '*.ml' -exec svn propset svn:keywords Id {} \;
-	find . -name '*.ml[ily]' -exec svn propset svn:keywords Id {} \;
-	find . -name 'Makefile' -exec svn propset svn:keywords Id {} \;
-	find . -name '*.mk' -exec svn propset svn:keywords Id {} \;
-	find . -name '*.mk.in' -exec svn propset svn:keywords Id {} \;
 
 include $(ROOT_DIR)/config/Caml.mk

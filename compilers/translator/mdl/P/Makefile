@@ -69,7 +69,7 @@ $(EXE): $(EXE).bin
 
 ast_print.ml: ast.mli
 	$(RM) $@ && \
-	$(CAMLC_PPG) -f ast.mli -t $@-tmp && \
+	$(CAMLC_GEN) -f ast.mli -t $@-tmp && \
 	echo "open Ast;;" >> $@ && \
 	cat $@-tmp >> $@ && \
 	$(RM) $@-tmp && \
@@ -77,7 +77,7 @@ ast_print.ml: ast.mli
 
 deep_ast_print.ml: deep_ast.mli
 	$(RM) $@ && \
-	$(CAMLC_PPG) -f deep_ast.mli -t $@-tmp && \
+	$(CAMLC_GEN) -f deep_ast.mli -t $@-tmp && \
 	echo "open Deep_ast;;" >> $@ && \
 	cat $@-tmp >> $@ && \
 	$(RM) $@-tmp && \
@@ -85,7 +85,7 @@ deep_ast_print.ml: deep_ast.mli
 
 splice_ast_print.ml: splice_ast.mli
 	$(RM) $@ && \
-	$(CAMLC_PPG) -f splice_ast.mli -t $@-tmp && \
+	$(CAMLC_GEN) -f splice_ast.mli -t $@-tmp && \
 	echo "open Splice_ast;;" >> $@ && \
 	echo "open Deep_ast;;" >> $@ && \
 	echo "open Deep_ast_print;;" >> $@ && \
@@ -95,7 +95,7 @@ splice_ast_print.ml: splice_ast.mli
 
 machine_print.ml: machine.mli
 	$(RM) $@ && \
-	$(CAMLC_PPG) -f machine.mli -t $@-tmp && \
+	$(CAMLC_GEN) -f machine.mli -t $@-tmp && \
 	echo "open Machine;;" >> $@ && \
 	echo "open Deep_ast;;" >> $@ && \
 	echo "open Deep_ast_print;;" >> $@ && \

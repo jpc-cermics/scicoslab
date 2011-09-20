@@ -19,7 +19,7 @@ MAIN_DIR=../../..
 include $(ROOT_DIR)/config/Config.mk
 include $(MAIN_DIR)/Objs.mk
 
-CAML_INCLUDES=-I $(MAIN_DIR)/basics -I $(MAIN_DIR)/configuration -I $(MAIN_DIR)/parsing
+CAML_INCLUDES=-I +ocamlderive -I $(MAIN_DIR)/basics -I $(MAIN_DIR)/configuration -I $(MAIN_DIR)/parsing
 
 TEST_DATA_DIR=$(MAIN_DIR)/test_data
 MDI_LIST=$(TEST_DATA_DIR)/mdi_list
@@ -33,6 +33,7 @@ BYT_OBJS=$(CAML_FILES:.ml=.cmo)
 BIN_OBJS=$(BYT_OBJS:.cmo=.cmx)
 
 OTHER_BYT_OBJS=\
+ lib_print.cmo\
  $(BASICS_BYT_OBJS) $(CONFIGURATION_BYT_OBJS)\
  $(LEX_BYT_OBJS)\
  main_gen.cmo

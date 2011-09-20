@@ -31,6 +31,7 @@ BYT_OBJS=$(CAML_FILES:.ml=.cmo)
 BIN_OBJS=$(BYT_OBJS:.cmo=.cmx)
 
 OTHER_BYT_OBJS=\
+ lib_print.cmo\
  $(BASICS_BYT_OBJS) $(CONFIGURATION_BYT_OBJS)\
  $(LEX_BYT_OBJS) $(PARSE_BYT_OBJS)\
  $(DAST_BYT_OBJS) $(INHERITANCE_BYT_OBJS) $(SPLIT_BYT_OBJS)\
@@ -48,12 +49,12 @@ default: $(EXE)
 
 all: byt bin default
 
-byt: $(BYT_OBJS) $(EXE).byt
+byt: $(EXE).byt
 
 $(EXE).byt: $(BYT_OBJS)
 	$(CAML_BYT) -o $(EXE).byt $(LINK_BYT_OBJS)
 
-bin: $(BIN_OBJS) $(EXE).bin
+bin: $(EXE).bin
 
 $(EXE).bin: $(BIN_OBJS)
 	$(CAML_BIN) -o $(EXE).bin $(LINK_BIN_OBJS)

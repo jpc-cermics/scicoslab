@@ -20,6 +20,7 @@ include $(ROOT_DIR)/config/Config.mk
 include $(MAIN_DIR)/Objs.mk
 
 CAML_INCLUDES=\
+ -I +ocamlderive\
  -I $(MAIN_DIR)/basics -I $(MAIN_DIR)/configuration\
  -I $(MAIN_DIR)/parsing -I $(MAIN_DIR)/dast
 
@@ -51,33 +52,7 @@ mdl_explicit_ast_print.ml: mdl_explicit_ast.mli
 
 $(CAML_GENERATED_FILES):
 	$(RM) $@ && \
-	$(CAML_PPG) -f $(@:_print.ml=.mli) -t $@-tmp && \
-	echo "open Mdl_basics;;" > $@ && \
-	echo "open Mdl_basics_print;;" >> $@ && \
-	echo "open Mdl_block_types;;" >> $@ && \
-	echo "open Mdl_ast;;" >> $@ && \
-	echo "open Mdl_block_types_print;;" >> $@ && \
-	echo "open Mdl_ast_print;;" >> $@ && \
-	echo "open Mdl_deep_ast;;" >> $@ && \
-	echo "open Mdl_deep_ast_print;;" >> $@ && \
-	echo "open Mdl_basics_explicit_ast;;" >> $@ && \
-	echo "open Mdl_interface_explicit_ast;;" >> $@ && \
-	echo "open Mdl_implementation_explicit_ast;;" >> $@ && \
-	echo "open Mdl_explicit_ast;;" >> $@ && \
-	case $@ in\
-	  mdl_interface_explicit_ast_print.ml |\
-	  mdl_implementation_explicit_ast_print.ml )\
-	    echo "open Mdl_basics_explicit_ast_print;;" >> $@ &&\
-	    echo "open Mdl_configuration;;" >> $@ &&\
-	    echo "open Configuration;;" >> $@\
-	    ;;\
-	  mdl_explicit_ast_print.ml )\
-	    echo "open Mdl_interface_explicit_ast_print;;" >> $@ &&\
-	    echo "open Mdl_implementation_explicit_ast_print;;" >> $@\
-	    ;;\
-	esac && \
-	cat $@-tmp >> $@ && \
-	$(RM) $@-tmp && \
+	$(CAML_GEN) $(@:_print.ml=.mli) && \
 	$(CHMOD) a-w $@
 
 include $(ROOT_DIR)/config/Caml.mk

@@ -25,6 +25,7 @@ CAML_FILES=\
 CAML_SOURCES=
 
 CAML_INCLUDES=\
+ -I +ocamlderive\
  -I $(MAIN_DIR)/basics -I $(MAIN_DIR)/configuration\
  -I $(MAIN_DIR)/parsing -I $(MAIN_DIR)/dast\
  -I $(MAIN_DIR)/inheritance -I $(MAIN_DIR)/split\
@@ -34,6 +35,7 @@ BYT_OBJS=$(COMPILER_BYT_OBJS)
 BIN_OBJS=$(BYT_OBJS:.cmo=.cmx)
 
 OTHER_BYT_OBJS=\
+ lib_print.cmo\
  $(BASICS_BYT_OBJS) $(CONFIGURATION_BYT_OBJS)\
  $(LEX_BYT_OBJS) $(PARSE_BYT_OBJS)\
  $(DAST_BYT_OBJS) $(INHERITANCE_BYT_OBJS)\

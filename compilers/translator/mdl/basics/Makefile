@@ -36,6 +36,8 @@ ident_print.ml: ident.mli
 	$(CAML_GEN) ident.mli
 name_print.ml: name.mli
 	$(CAML_GEN) name.mli
+#path_print.ml: path.mli
+#	$(CAML_GEN) path.mli
 mdl_basics_print.ml: mdl_basics.mli
 	$(CAML_GEN) mdl_basics.mli
 

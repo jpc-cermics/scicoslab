@@ -25,15 +25,20 @@ CAML_FILES=$(CONFIGURATION_CAML_FILES)
 BYT_OBJS=$(CONFIGURATION_BYT_OBJS)
 BIN_OBJS=$(BYT_OBJS:.cmo=.cmx)
 
-CAML_INCLUDES=\
- -I $(MAIN_DIR)/basics
+CAML_GENERATED_FILES=\
+ mdl_configuration_print.ml
 
-default: byt bin
+default: $(COMPILE)
 
-all: default
+all: byt bin
 
-byt: $(BYT_OBJS)
+byt: $(CAML_GENERATED_FILES) $(BYT_OBJS)
 
-bin: $(BIN_OBJS)
+bin: $(CAML_GENERATED_FILES) $(BIN_OBJS)
+
+mdl_configuration_print.ml: mdl_configuration.mli
+	$(RM) $@ && \
+	$(CAML_GEN) mdl_configuration.mli && \
+	chmod -w $@
 
 include $(ROOT_DIR)/config/Caml.mk

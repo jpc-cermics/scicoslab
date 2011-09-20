@@ -26,11 +26,13 @@ BIN_OBJS=$(BYT_OBJS:.cmo=.cmx)
 
 SUB_DIRS=test
 
-all: translated_block_list byt bin
+default: $(COMPILE)
 
-byt: $(BYT_OBJS)
+all: byt bin
 
-bin: $(BIN_OBJS)
+byt: translated_block_list $(BYT_OBJS)
+
+bin: translated_block_list $(BIN_OBJS)
 
 translated_block_list:
 	ls *.ml > translated_block_list
