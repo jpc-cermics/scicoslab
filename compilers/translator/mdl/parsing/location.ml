@@ -42,7 +42,7 @@ let none =
   { loc_start = pos_none; loc_end = pos_none }
 ;;
 
-let print ppf { loc_start = loc_start; loc_end = loc_end } =
+let print_t ppf { loc_start = loc_start; loc_end = loc_end } =
   let file_name =
     let fname = loc_start.pos_fname in
     if fname <> "" then fname else Configuration.get_source_file () in
@@ -57,7 +57,4 @@ let print ppf { loc_start = loc_start; loc_end = loc_end } =
       "File \"%s\", line %d, character %d, line %d, character %d"
       file_name loc_start.pos_lnum (loc_start.pos_cnum - loc_start.pos_bol)
       loc_end.pos_lnum (loc_end.pos_cnum - loc_end.pos_bol)
-;;
-
-let print_t = print Format.std_formatter
 ;;

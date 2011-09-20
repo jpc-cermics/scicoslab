@@ -138,10 +138,6 @@ let string_of_block_type = function
   | ZeroPole -> "ZeroPole"
 ;;
 
-let fprint_block_type ppf ty =
+let print_block_type ppf ty =
   Format.fprintf ppf "%s" (string_of_block_type ty)
-;;
-
-let print_block_type ty =
-  Format.printf "%s" (string_of_block_type ty)
 ;;

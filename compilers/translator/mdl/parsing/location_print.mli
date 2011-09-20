@@ -13,5 +13,4 @@
 
 (* $Id$ *)
 
-val print : Format.formatter -> Location.t -> unit;;
-val print_t : Location.t -> unit;;
+val print_t : Format.formatter -> Location.t -> unit;;

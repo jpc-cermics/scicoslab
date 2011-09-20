@@ -1,690 +1,912 @@
-open Mdl_basics_print;;
-open Hash_table;;
-open Mdl_block_types_print;;
+(* Beginning of ocamlprintc generated code *)
+
 open Mdl_ast;;
-(* Camlpp generated file *)
-
-open Lib_pp;;
-open Format;;
 
 (***********************************************************************)
+
 (*                                                                     *)
+
 (*                        SciCos compiler                              *)
+
 (*                                                                     *)
+
 (*            Pierre Weis                                              *)
+
 (*                                                                     *)
+
 (*                               INRIA Rocquencourt                    *)
+
 (*                                                                     *)
+
 (*  Copyright 2009 INRIA                                               *)
+
 (*  Distributed only by permission.                                    *)
+
 (*                                                                     *)
+
 (***********************************************************************)
+
+
 (* $Id$ *)
+
+
 open Name;;
+
+open Name_print;;
 
 open Ident;;
 
+open Ident_print;;
+
 open Mdl_basics;;
+
+open Mdl_basics_print;;
 
 open Mdl_block_types;;
 
-let rec print_ast_node pr_a = function
-  {ast_loc = l_t; ast_desc = a; } ->
-    printf "@[<1>{"; printf "@[<1>ast_loc =@ "; Location_print.print_t l_t;
-    printf ";@]@ "; printf "@[<1>ast_desc =@ "; pr_a a; printf ";@]@ ";
-    printf "@,}@]";;
+open Mdl_block_types_print;;
+
+let rec print_ast_node pp_a ppf = function
+  { ast_loc = l_t; ast_desc = a; } ->
+    Format.fprintf ppf "@[<1>{"; Format.fprintf ppf "@[<1>ast_loc =@ ";
+    Location_print.print_t ppf l_t; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>ast_desc =@ "; pp_a ppf a;
+    Format.fprintf ppf ";@]@ "; Format.fprintf ppf "@,}@]"
+;;
 
 (*
 type name = Name.name ast_node
 and path = Name.path ast_node
 ;;
 *)
-let rec print_model_name = (function n -> print_name n)
 
-and print_prop_name = (function n -> print_name n)
 
-and print_block_name = (function n -> print_name n)
+let rec print_model_name = (fun ppf n -> print_name ppf n)
 
-and print_block_source_block = (function p -> print_path p)
+and print_prop_name = (fun ppf n -> print_name ppf n)
 
-and print_block_source_type = (function n -> print_name n)
+and print_block_name = (fun ppf n -> print_name ppf n)
 
-and print_line_name = (function n -> print_name n)
+and print_block_source_block = (fun ppf p -> print_path ppf p)
 
-and print_config_name = (function n -> print_name n)
+and print_block_source_type = (fun ppf n -> print_name ppf n)
 
-and print_backupclass_name = (function n -> print_name n)
+and print_line_name = (fun ppf n -> print_name ppf n)
 
-and print_system_name = (function n -> print_name n)
+and print_config_name = (fun ppf n -> print_name ppf n)
 
-and print_array_name = (function n -> print_name n)
+and print_backupclass_name = (fun ppf n -> print_name ppf n)
 
-and print_annotation_name = (function n -> print_name n)
+and print_system_name = (fun ppf n -> print_name ppf n)
 
-and print_ui_name = (function n -> print_name n);;
+and print_array_name = (fun ppf n -> print_name ppf n)
 
-let rec print_tag = (function n -> print_name n)
+and print_annotation_name = (fun ppf n -> print_name ppf n)
 
-and print_mirror = (function b -> print_bool b);;
+and print_ui_name = (fun ppf n -> print_name ppf n)
+;;
 
-let rec print_line_type = function  | Connection -> printf "Connection"
+let rec print_tag = (fun ppf n -> print_name ppf n)
 
-and print_connect_type = function
-  | Dest_src -> printf "Dest_src" | Dest_dest -> printf "Dest_dest"
-  | Src_dest -> printf "Src_dest" | Src_src -> printf "Src_src"
+and print_mirror = (fun ppf b -> Lib_print.print_bool ppf b)
+;;
 
-and print_array_type = function
-  | Struct -> printf "Struct" | Cell -> printf "Cell"
-  | Handle -> printf "Handle";;
+let rec print_line_type ppf = function
+  | Connection -> Format.fprintf ppf "Connection"
+
+and print_connect_type ppf = function
+  | Dest_src -> Format.fprintf ppf "Dest_src"
+  | Dest_dest -> Format.fprintf ppf "Dest_dest"
+  | Src_dest -> Format.fprintf ppf "Src_dest"
+  | Src_src -> Format.fprintf ppf "Src_src"
+
+and print_array_type ppf = function
+  | Struct -> Format.fprintf ppf "Struct" | Cell -> Format.fprintf ppf "Cell"
+  | Handle -> Format.fprintf ppf "Handle"
+;;
 
 let rec print_block_interface_parameter_type =
-  (function s -> print_quoted_string s);;
+  (fun ppf s -> Lib_print.print_quoted_string ppf s)
+;;
 
 (* in fact i > 0 *)
-let rec print_natural = (function i -> print_quoted_int i);;
 
-let rec print_file_name = (function s -> print_quoted_string s);;
+let rec print_natural = (fun ppf i -> Lib_print.print_quoted_int ppf i)
+;;
+
+let rec print_file_name = (fun ppf s -> Lib_print.print_quoted_string ppf s)
+;;
 
 let rec print_mdl_string =
-  (function (s, l_s) ->
-    printf "@[<1>("; print_quoted_string s; printf ",@ ";
-    print_list (print_quoted_string) l_s; printf ")@]");;
+  (fun ppf (s, s_l) ->
+    Format.fprintf ppf "@[<1>("; Format.fprintf ppf "@[<1>(";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf ",@ ";
+    Lib_print.print_List Lib_print.print_quoted_string ppf s_l;
+    Format.fprintf ppf ")@]"; Format.fprintf ppf "@,)@]")
+;;
 
 let rec print_integer_matrix =
-  (function a_a_i -> print_array (print_array (print_quoted_int)) a_a_i);;
+  (fun ppf i_a_a ->
+    Lib_print.print_Array (Lib_print.print_Array Lib_print.print_quoted_int)
+     ppf i_a_a)
+;;
 
 (* Polymorphic [ident_binding] type constructor is defined in
   module basics/[Mdl_basics] *)
+
 let rec print_binding =
-  (function i_m -> print_ident_binding (print_model_value) i_m)
+  (fun ppf m_i -> print_ident_binding print_model_value ppf m_i)
 
 and print_simple_binding =
-  (function i_s -> print_ident_binding (print_simple_value) i_s)
+  (fun ppf s_i -> print_ident_binding print_simple_value ppf s_i)
 
-and print_model_value = function
+and print_model_value ppf = function
   | Value_simple s ->
-     printf "@[<1>(%s@ " "Value_simple"; print_simple_value s; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Value_simple";
+     print_simple_value ppf s; Format.fprintf ppf ")@]"
   | Value_ident i ->
-     printf "@[<1>(%s@ " "Value_ident"; print_ident i; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Value_ident"; print_ident ppf i;
+     Format.fprintf ppf ")@]"
   | Value_bindings b ->
-     printf "@[<1>(%s@ " "Value_bindings"; print_bindings b; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Value_bindings"; print_bindings ppf b;
+     Format.fprintf ppf ")@]"
   | Value_vector s ->
-     printf "@[<1>(%s@ " "Value_vector"; print_simple_values s; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Value_vector";
+     print_simple_values ppf s; Format.fprintf ppf ")@]"
   | Value_array m ->
-     printf "@[<1>(%s@ " "Value_array"; print_model_values m; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Value_array"; print_model_values ppf m;
+     Format.fprintf ppf ")@]"
 
-and print_simple_value = function
-  | Bool b -> printf "@[<1>(%s@ " "Bool"; print_bool b; printf ")@]"
+and print_simple_value ppf = function
+  | Bool b ->
+     Format.fprintf ppf "@[<1>(%s@ " "Bool"; Lib_print.print_bool ppf b;
+     Format.fprintf ppf ")@]"
   | Float s ->
-     printf "@[<1>(%s@ " "Float"; print_quoted_string s; printf ")@]"
-  | Int s -> printf "@[<1>(%s@ " "Int"; print_quoted_string s; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Float";
+     Lib_print.print_quoted_string ppf s; Format.fprintf ppf ")@]"
+  | Int s ->
+     Format.fprintf ppf "@[<1>(%s@ " "Int";
+     Lib_print.print_quoted_string ppf s; Format.fprintf ppf ")@]"
   | String s ->
-     printf "@[<1>(%s@ " "String"; print_quoted_string s; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "String";
+     Lib_print.print_quoted_string ppf s; Format.fprintf ppf ")@]"
   | Mdl_string m ->
-     printf "@[<1>(%s@ " "Mdl_string"; print_mdl_string m; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Mdl_string"; print_mdl_string ppf m;
+     Format.fprintf ppf ")@]"
 
-and print_block_sid = function
+and print_block_sid ppf = function
   | Sid_natural n ->
-     printf "@[<1>(%s@ " "Sid_natural"; print_natural n; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Sid_natural"; print_natural ppf n;
+     Format.fprintf ppf ")@]"
   | Sid_string s ->
-     printf "@[<1>(%s@ " "Sid_string"; print_quoted_string s; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Sid_string";
+     Lib_print.print_quoted_string ppf s; Format.fprintf ppf ")@]"
 
-and print_bindings = (function l_b -> print_list (print_binding) l_b)
+and print_bindings =
+  (fun ppf b_l -> Lib_print.print_List print_binding ppf b_l)
 
 and print_simple_values =
-  (function l_s -> print_list (print_simple_value) l_s)
+  (fun ppf s_l -> Lib_print.print_List print_simple_value ppf s_l)
 
-and print_model_values = (function l_m -> print_list (print_model_value) l_m);;
+and print_model_values =
+  (fun ppf m_l -> Lib_print.print_List print_model_value ppf m_l)
+;;
 
-let rec print_poly_annotation_default pr_font_and_color = function
+let rec print_poly_annotation_default pp_font_and_color ppf = function
   | Horizontal_alignment h ->
-     printf "@[<1>(%s@ " "Horizontal_alignment";
-     print_horizontal_alignment h; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Horizontal_alignment";
+     print_horizontal_alignment ppf h; Format.fprintf ppf ")@]"
   | Text_as_click_cb b ->
-     printf "@[<1>(%s@ " "Text_as_click_cb"; print_bool b; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Text_as_click_cb";
+     Lib_print.print_bool ppf b; Format.fprintf ppf ")@]"
   | Click_fcn s ->
-     printf "@[<1>(%s@ " "Click_fcn"; print_quoted_string s; printf ")@]"
-  | Tex_mode b -> printf "@[<1>(%s@ " "Tex_mode"; print_bool b; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Click_fcn";
+     Lib_print.print_quoted_string ppf s; Format.fprintf ppf ")@]"
+  | Tex_mode b ->
+     Format.fprintf ppf "@[<1>(%s@ " "Tex_mode"; Lib_print.print_bool ppf b;
+     Format.fprintf ppf ")@]"
   | Vertical_alignment v ->
-     printf "@[<1>(%s@ " "Vertical_alignment"; print_vertical_alignment v;
-     printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Vertical_alignment";
+     print_vertical_alignment ppf v; Format.fprintf ppf ")@]"
   | Font_and_color f ->
-     printf "@[<1>(%s@ " "Font_and_color"; pr_font_and_color f; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Font_and_color";
+     pp_font_and_color ppf f; Format.fprintf ppf ")@]"
 
-and print_horizontal_alignment = function
-  | Alignment_Center -> printf "Alignment_Center"
-  | Alignment_Left -> printf "Alignment_Left"
-  | Alignment_Right -> printf "Alignment_Right"
+and print_horizontal_alignment ppf = function
+  | Alignment_Center -> Format.fprintf ppf "Alignment_Center"
+  | Alignment_Left -> Format.fprintf ppf "Alignment_Left"
+  | Alignment_Right -> Format.fprintf ppf "Alignment_Right"
 
-and print_vertical_alignment = function
-  | Alignment_Top -> printf "Alignment_Top"
-  | Alignment_Middle -> printf "Alignment_Middle"
-  | Alignment_Bottom -> printf "Alignment_Bottom";;
+and print_vertical_alignment ppf = function
+  | Alignment_Top -> Format.fprintf ppf "Alignment_Top"
+  | Alignment_Middle -> Format.fprintf ppf "Alignment_Middle"
+  | Alignment_Bottom -> Format.fprintf ppf "Alignment_Bottom"
+;;
 
-let rec print_font_item = function
+let rec print_font_item ppf = function
   | Font_angle s ->
-     printf "@[<1>(%s@ " "Font_angle"; print_quoted_string s; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Font_angle";
+     Lib_print.print_quoted_string ppf s; Format.fprintf ppf ")@]"
   | Font_name f ->
-     printf "@[<1>(%s@ " "Font_name"; print_font_name f; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Font_name"; print_font_name ppf f;
+     Format.fprintf ppf ")@]"
   | Font_size n ->
-     printf "@[<1>(%s@ " "Font_size"; print_natural n; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Font_size"; print_natural ppf n;
+     Format.fprintf ppf ")@]"
   | Font_weight s ->
-     printf "@[<1>(%s@ " "Font_weight"; print_quoted_string s; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Font_weight";
+     Lib_print.print_quoted_string ppf s; Format.fprintf ppf ")@]"
 
-and print_font_items = (function l_f -> print_list (print_font_item) l_f);;
+and print_font_items =
+  (fun ppf f_l -> Lib_print.print_List print_font_item ppf f_l)
+;;
 
-let rec print_font_and_color = function
+let rec print_font_and_color ppf = function
   | Background c ->
-     printf "@[<1>(%s@ " "Background"; print_color c; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Background"; print_color ppf c;
+     Format.fprintf ppf ")@]"
   | Drop_shadow b ->
-     printf "@[<1>(%s@ " "Drop_shadow"; print_bool b; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Drop_shadow";
+     Lib_print.print_bool ppf b; Format.fprintf ppf ")@]"
   | Font_item f ->
-     printf "@[<1>(%s@ " "Font_item"; print_font_item f; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Font_item"; print_font_item ppf f;
+     Format.fprintf ppf ")@]"
   | Foreground c ->
-     printf "@[<1>(%s@ " "Foreground"; print_color c; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Foreground"; print_color ppf c;
+     Format.fprintf ppf ")@]"
 
-and print_color = (function s -> print_quoted_string s);;
+and print_color = (fun ppf s -> Lib_print.print_quoted_string ppf s)
+;;
 
-let rec print_block_default = function
+let rec print_block_default ppf = function
   | Block_mirror m ->
-     printf "@[<1>(%s@ " "Block_mirror"; print_mirror m; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Block_mirror"; print_mirror ppf m;
+     Format.fprintf ppf ")@]"
   | Block_name_placement s ->
-     printf "@[<1>(%s@ " "Block_name_placement"; print_quoted_string s;
-     printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Block_name_placement";
+     Lib_print.print_quoted_string ppf s; Format.fprintf ppf ")@]"
   | Block_orientation s ->
-     printf "@[<1>(%s@ " "Block_orientation"; print_quoted_string s;
-     printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Block_orientation";
+     Lib_print.print_quoted_string ppf s; Format.fprintf ppf ")@]"
   | Block_rotation n ->
-     printf "@[<1>(%s@ " "Block_rotation"; print_natural n; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Block_rotation"; print_natural ppf n;
+     Format.fprintf ppf ")@]"
   | Block_show_name b ->
-     printf "@[<1>(%s@ " "Block_show_name"; print_bool b; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Block_show_name";
+     Lib_print.print_bool ppf b; Format.fprintf ppf ")@]"
   | Block_font_and_color f ->
-     printf "@[<1>(%s@ " "Block_font_and_color"; print_font_and_color f;
-     printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Block_font_and_color";
+     print_font_and_color ppf f; Format.fprintf ppf ")@]"
 
 and print_block_defaults =
-  (function l_b -> print_list (print_block_default) l_b);;
+  (fun ppf b_l -> Lib_print.print_List print_block_default ppf b_l)
+;;
 
-let rec print_block_parameter_defaults = function
-  {block_type = b; parameter_defaults = b0; } ->
-    printf "@[<1>{"; printf "@[<1>block_type =@ "; print_block_type b;
-    printf ";@]@ "; printf "@[<1>parameter_defaults =@ "; print_bindings b0;
-    printf ";@]@ "; printf "@,}@]"
+let rec print_block_parameter_defaults ppf = function
+  { block_type = b; parameter_defaults = b0; } ->
+    Format.fprintf ppf "@[<1>{"; Format.fprintf ppf "@[<1>block_type =@ ";
+    print_block_type ppf b; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>parameter_defaults =@ "; print_bindings ppf b0;
+    Format.fprintf ppf ";@]@ "; Format.fprintf ppf "@,}@]"
 
 and print_block_parameter_defaults_list =
-  (function l_b -> print_list (print_block_parameter_defaults) l_b);;
+  (fun ppf b_l ->
+    Lib_print.print_List print_block_parameter_defaults ppf b_l)
+;;
 
-let rec print_line_default = function
+let rec print_line_default ppf = function
   | Line_font_item f ->
-     printf "@[<1>(%s@ " "Line_font_item"; print_font_item f; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Line_font_item"; print_font_item ppf f;
+     Format.fprintf ppf ")@]"
 
 and print_line_defaults =
-  (function l_l -> print_list (print_line_default) l_l);;
+  (fun ppf l_l -> Lib_print.print_List print_line_default ppf l_l)
+;;
 
 let rec print_annotation_default =
-  (function p_f -> print_poly_annotation_default (print_font_and_color) p_f)
+  (fun ppf f_p -> print_poly_annotation_default print_font_and_color ppf f_p)
 
 and print_annotation_defaults =
-  (function l_a -> print_list (print_annotation_default) l_a);;
+  (fun ppf a_l -> Lib_print.print_List print_annotation_default ppf a_l)
+;;
 
-let rec print_line = function
-  | Line l -> printf "@[<1>(%s@ " "Line"; print_line_items l; printf ")@]"
+let rec print_line ppf = function
+  | Line l ->
+     Format.fprintf ppf "@[<1>(%s@ " "Line"; print_line_items ppf l;
+     Format.fprintf ppf ")@]"
 
-and print_line_items = (function l_l -> print_list (print_line_item) l_l)
+and print_line_items =
+  (fun ppf l_l -> Lib_print.print_List print_line_item ppf l_l)
 
-and print_line_item = function
+and print_line_item ppf = function
   | Line_name l ->
-     printf "@[<1>(%s@ " "Line_name"; print_line_name l; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Line_name"; print_line_name ppf l;
+     Format.fprintf ppf ")@]"
   | Line_type l ->
-     printf "@[<1>(%s@ " "Line_type"; print_line_type l; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Line_type"; print_line_type ppf l;
+     Format.fprintf ppf ")@]"
   | Line_labels l ->
-     printf "@[<1>(%s@ " "Line_labels"; print_labels l; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Line_labels"; print_labels ppf l;
+     Format.fprintf ppf ")@]"
   | Line_points p ->
-     printf "@[<1>(%s@ " "Line_points"; print_points p; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Line_points"; print_points ppf p;
+     Format.fprintf ppf ")@]"
   | Line_source s ->
-     printf "@[<1>(%s@ " "Line_source"; print_source s; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Line_source"; print_source ppf s;
+     Format.fprintf ppf ")@]"
   | Line_target t ->
-     printf "@[<1>(%s@ " "Line_target"; print_target t; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Line_target"; print_target ppf t;
+     Format.fprintf ppf ")@]"
   | Line_default l ->
-     printf "@[<1>(%s@ " "Line_default"; print_line_default l; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Line_default";
+     print_line_default ppf l; Format.fprintf ppf ")@]"
 
-and print_source = function
-  | Source c -> printf "@[<1>(%s@ " "Source"; print_connector c; printf ")@]"
+and print_source ppf = function
+  | Source c ->
+     Format.fprintf ppf "@[<1>(%s@ " "Source"; print_connector ppf c;
+     Format.fprintf ppf ")@]"
 
-and print_connector = function
-  {connector_block = b; connector_port = p; } ->
-    printf "@[<1>{"; printf "@[<1>connector_block =@ "; print_block_name b;
-    printf ";@]@ "; printf "@[<1>connector_port =@ "; print_port_value p;
-    printf ";@]@ "; printf "@,}@]"
+and print_connector ppf = function
+  { connector_block = b; connector_port = p; } ->
+    Format.fprintf ppf "@[<1>{";
+    Format.fprintf ppf "@[<1>connector_block =@ "; print_block_name ppf b;
+    Format.fprintf ppf ";@]@ "; Format.fprintf ppf "@[<1>connector_port =@ ";
+    print_port_value ppf p; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@,}@]"
 
-and print_port_value = function
-  | Port_trigger -> printf "Port_trigger"
-  | Port_enable -> printf "Port_enable" | Port_state -> printf "Port_state"
+and print_port_value ppf = function
+  | Port_trigger -> Format.fprintf ppf "Port_trigger"
+  | Port_enable -> Format.fprintf ppf "Port_enable"
+  | Port_state -> Format.fprintf ppf "Port_state"
   | Port_number n ->
-     printf "@[<1>(%s@ " "Port_number"; print_natural n; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Port_number"; print_natural ppf n;
+     Format.fprintf ppf ")@]"
   | Port_ident i ->
-     printf "@[<1>(%s@ " "Port_ident"; print_ident i; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Port_ident"; print_ident ppf i;
+     Format.fprintf ppf ")@]"
 
-and print_target = function
+and print_target ppf = function
   | Target_destination d ->
-     printf "@[<1>(%s@ " "Target_destination"; print_destination d;
-     printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Target_destination";
+     print_destination ppf d; Format.fprintf ppf ")@]"
   | Target_branch b ->
-     printf "@[<1>(%s@ " "Target_branch"; print_branch b; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Target_branch"; print_branch ppf b;
+     Format.fprintf ppf ")@]"
 
-and print_destination = function
+and print_destination ppf = function
   | Destination c ->
-     printf "@[<1>(%s@ " "Destination"; print_connector c; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Destination"; print_connector ppf c;
+     Format.fprintf ppf ")@]"
 
-and print_branch = function
+and print_branch ppf = function
   | Branch b ->
-     printf "@[<1>(%s@ " "Branch"; print_branch_items b; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Branch"; print_branch_items ppf b;
+     Format.fprintf ppf ")@]"
 
-and print_branch_item = function
+and print_branch_item ppf = function
   | Branch_type c ->
-     printf "@[<1>(%s@ " "Branch_type"; print_connect_type c; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Branch_type"; print_connect_type ppf c;
+     Format.fprintf ppf ")@]"
   | Branch_labels l ->
-     printf "@[<1>(%s@ " "Branch_labels"; print_labels l; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Branch_labels"; print_labels ppf l;
+     Format.fprintf ppf ")@]"
   | Branch_points p ->
-     printf "@[<1>(%s@ " "Branch_points"; print_points p; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Branch_points"; print_points ppf p;
+     Format.fprintf ppf ")@]"
   | Branch_source s ->
-     printf "@[<1>(%s@ " "Branch_source"; print_source s; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Branch_source"; print_source ppf s;
+     Format.fprintf ppf ")@]"
   | Branch_target t ->
-     printf "@[<1>(%s@ " "Branch_target"; print_target t; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Branch_target"; print_target ppf t;
+     Format.fprintf ppf ")@]"
 
-and print_branch_items = (function l_b -> print_list (print_branch_item) l_b)
+and print_branch_items =
+  (fun ppf b_l -> Lib_print.print_List print_branch_item ppf b_l)
 
-and print_points = (function i -> print_integer_matrix i)
+and print_points = (fun ppf i -> print_integer_matrix ppf i)
 
-and print_labels = (function i -> print_integer_matrix i)
+and print_labels = (fun ppf i -> print_integer_matrix ppf i)
 
-and print_lines = (function l_l -> print_list (print_line) l_l);;
+and print_lines = (fun ppf l_l -> Lib_print.print_List print_line ppf l_l)
+;;
 
-let rec print_annotation = function
+let rec print_annotation ppf = function
   | Annotation a ->
-     printf "@[<1>(%s@ " "Annotation"; print_annotation_items a; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Annotation";
+     print_annotation_items ppf a; Format.fprintf ppf ")@]"
 
 and print_annotation_items =
-  (function l_a -> print_list (print_annotation_item) l_a)
+  (fun ppf a_l -> Lib_print.print_List print_annotation_item ppf a_l)
 
-and print_annotation_item = function
+and print_annotation_item ppf = function
   | Annotation_name n ->
-     printf "@[<1>(%s@ " "Annotation_name"; print_name n; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Annotation_name"; print_name ppf n;
+     Format.fprintf ppf ")@]"
   | Annotation_position p ->
-     printf "@[<1>(%s@ " "Annotation_position"; print_position p;
-     printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Annotation_position";
+     print_position ppf p; Format.fprintf ppf ")@]"
   | Annotation_default a ->
-     printf "@[<1>(%s@ " "Annotation_default"; print_annotation_default a;
-     printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Annotation_default";
+     print_annotation_default ppf a; Format.fprintf ppf ")@]"
 
-and print_position = (function n -> print_naturals n)
+and print_position = (fun ppf n -> print_naturals ppf n)
 
-and print_naturals = (function l_n -> print_list (print_natural) l_n)
+and print_naturals =
+  (fun ppf n_l -> Lib_print.print_List print_natural ppf n_l)
 
-and print_annotations = (function l_a -> print_list (print_annotation) l_a);;
+and print_annotations =
+  (fun ppf a_l -> Lib_print.print_List print_annotation ppf a_l)
+;;
 
-let rec print_array_description = function
-  {array_type = a; array_dimension = d; array_bindings = a0;
-   array_propname = p; 
+let rec print_array_description ppf = function
+  {
+    array_type = a;
+    array_dimension = d;
+    array_bindings = a0;
+    array_propname = p;
   } ->
-    printf "@[<1>{"; printf "@[<1>array_type =@ "; print_array_type a;
-    printf ";@]@ "; printf "@[<1>array_dimension =@ "; print_dimension d;
-    printf ";@]@ "; printf "@[<1>array_bindings =@ "; print_array_items a0;
-    printf ";@]@ "; printf "@[<1>array_propname =@ "; print_prop_name p;
-    printf ";@]@ "; printf "@,}@]"
+    Format.fprintf ppf "@[<1>{"; Format.fprintf ppf "@[<1>array_type =@ ";
+    print_array_type ppf a; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>array_dimension =@ "; print_dimension ppf d;
+    Format.fprintf ppf ";@]@ "; Format.fprintf ppf "@[<1>array_bindings =@ ";
+    print_array_items ppf a0; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>array_propname =@ "; print_prop_name ppf p;
+    Format.fprintf ppf ";@]@ "; Format.fprintf ppf "@,}@]"
 
-and print_dimension = (function s -> print_simple_value s)
+and print_dimension = (fun ppf s -> print_simple_value ppf s)
 
-and print_array_items = (function l_a -> print_list (print_array_item) l_a)
+and print_array_items =
+  (fun ppf a_l -> Lib_print.print_List print_array_item ppf a_l)
 
-and print_array_item = function
+and print_array_item ppf = function
   | Array_name a ->
-     printf "@[<1>(%s@ " "Array_name"; print_array_name a; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Array_name"; print_array_name ppf a;
+     Format.fprintf ppf ")@]"
   | Array_binding b ->
-     printf "@[<1>(%s@ " "Array_binding"; print_binding b; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Array_binding"; print_binding ppf b;
+     Format.fprintf ppf ")@]"
   | Array_vendor_bindings (v, c, v0) ->
-     printf "@[<1>(%s@ " "Array_vendor_bindings"; printf "@[<1>(";
-     print_vendor_name v; printf ",@ "; print_config_name c; printf ",@ ";
-     print_vendor_items v0; printf ")@]"; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Array_vendor_bindings";
+     Format.fprintf ppf "@[<1>("; Format.fprintf ppf "@[<1>(";
+     print_vendor_name ppf v; Format.fprintf ppf ",@ ";
+     print_config_name ppf c; Format.fprintf ppf ",@ ";
+     print_vendor_items ppf v0; Format.fprintf ppf ")@]";
+     Format.fprintf ppf "@,)@]"; Format.fprintf ppf ")@]"
   | Array_configset (v, v0) ->
-     printf "@[<1>(%s@ " "Array_configset"; printf "@[<1>(";
-     print_vendor_name v; printf ",@ "; print_vendor_items v0; printf ")@]";
-     printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Array_configset";
+     Format.fprintf ppf "@[<1>("; Format.fprintf ppf "@[<1>(";
+     print_vendor_name ppf v; Format.fprintf ppf ",@ ";
+     print_vendor_items ppf v0; Format.fprintf ppf ")@]";
+     Format.fprintf ppf "@,)@]"; Format.fprintf ppf ")@]"
   | Array_sub_array a ->
-     printf "@[<1>(%s@ " "Array_sub_array"; print_array_description a;
-     printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Array_sub_array";
+     print_array_description ppf a; Format.fprintf ppf ")@]"
   | Array_custom_property a ->
-     printf "@[<1>(%s@ " "Array_custom_property";
-     print_array_custom_property a; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Array_custom_property";
+     print_array_custom_property ppf a; Format.fprintf ppf ")@]"
 
-and print_vendor_name = function
-  | Simulink -> printf "Simulink" | Scicos -> printf "Scicos"
-  | Ui u -> printf "@[<1>(%s@ " "Ui"; print_ui_name u; printf ")@]"
+and print_vendor_name ppf = function
+  | Simulink -> Format.fprintf ppf "Simulink"
+  | Scicos -> Format.fprintf ppf "Scicos"
+  | Ui u ->
+     Format.fprintf ppf "@[<1>(%s@ " "Ui"; print_ui_name ppf u;
+     Format.fprintf ppf ")@]"
 
-and print_vendor_items = (function l_v -> print_list (print_vendor_item) l_v)
+and print_vendor_items =
+  (fun ppf v_l -> Lib_print.print_List print_vendor_item ppf v_l)
 
-and print_vendor_item = function
+and print_vendor_item ppf = function
   | Vendor_backupclass b ->
-     printf "@[<1>(%s@ " "Vendor_backupclass"; print_backupclass_name b;
-     printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Vendor_backupclass";
+     print_backupclass_name ppf b; Format.fprintf ppf ")@]"
   | Vendor_binding a ->
-     printf "@[<1>(%s@ " "Vendor_binding"; print_array_item a; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Vendor_binding";
+     print_array_item ppf a; Format.fprintf ppf ")@]"
   | Vendor_object_id n ->
-     printf "@[<1>(%s@ " "Vendor_object_id"; print_natural n; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Vendor_object_id"; print_natural ppf n;
+     Format.fprintf ppf ")@]"
   | Vendor_propname p ->
-     printf "@[<1>(%s@ " "Vendor_propname"; print_prop_name p; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Vendor_propname";
+     print_prop_name ppf p; Format.fprintf ppf ")@]"
 
-and print_array_custom_property = function
-  {custom_property_type = b; custom_property_enum_str_pairs = e;
-   custom_property_name = p; custom_property_value = s; 
+and print_array_custom_property ppf = function
+  {
+    custom_property_type = b;
+    custom_property_enum_str_pairs = e;
+    custom_property_name = p;
+    custom_property_value = s;
   } ->
-    printf "@[<1>{"; printf "@[<1>custom_property_type =@ ";
-    print_block_interface_parameter_type b; printf ";@]@ ";
-    printf "@[<1>custom_property_enum_str_pairs =@ ";
-    print_enum_string_pairs e; printf ";@]@ ";
-    printf "@[<1>custom_property_name =@ "; print_prop_name p;
-    printf ";@]@ "; printf "@[<1>custom_property_value =@ ";
-    print_simple_value s; printf ";@]@ "; printf "@,}@]"
+    Format.fprintf ppf "@[<1>{";
+    Format.fprintf ppf "@[<1>custom_property_type =@ ";
+    print_block_interface_parameter_type ppf b; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>custom_property_enum_str_pairs =@ ";
+    print_enum_string_pairs ppf e; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>custom_property_name =@ ";
+    print_prop_name ppf p; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>custom_property_value =@ ";
+    print_simple_value ppf s; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@,}@]"
 
 and print_enum_string_pairs =
-  (function l_e -> print_list (print_enum_string_pair) l_e)
+  (fun ppf e_l -> Lib_print.print_List print_enum_string_pair ppf e_l)
 
 and print_enum_string_pair =
-  (function (s, n) ->
-    printf "@[<1>("; print_simple_value s; printf ",@ "; print_name n;
-    printf ")@]");;
+  (fun ppf (s, n) ->
+    Format.fprintf ppf "@[<1>("; Format.fprintf ppf "@[<1>(";
+    print_simple_value ppf s; Format.fprintf ppf ",@ "; print_name ppf n;
+    Format.fprintf ppf ")@]"; Format.fprintf ppf "@,)@]")
+;;
 
-let rec print_block = function
-  | Block b -> printf "@[<1>(%s@ " "Block"; print_block_items b; printf ")@]"
+let rec print_block ppf = function
+  | Block b ->
+     Format.fprintf ppf "@[<1>(%s@ " "Block"; print_block_items ppf b;
+     Format.fprintf ppf ")@]"
 
-and print_block_items = (function l_b -> print_list (print_block_item) l_b)
+and print_block_items =
+  (fun ppf b_l -> Lib_print.print_List print_block_item ppf b_l)
 
-and print_block_item = function
+and print_block_item ppf = function
   | Block_type b ->
-     printf "@[<1>(%s@ " "Block_type"; print_block_type b; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Block_type"; print_block_type ppf b;
+     Format.fprintf ppf ")@]"
   | Block_name b ->
-     printf "@[<1>(%s@ " "Block_name"; print_block_name b; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Block_name"; print_block_name ppf b;
+     Format.fprintf ppf ")@]"
   | Block_source_block b ->
-     printf "@[<1>(%s@ " "Block_source_block"; print_block_source_block b;
-     printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Block_source_block";
+     print_block_source_block ppf b; Format.fprintf ppf ")@]"
   | Block_source_type b ->
-     printf "@[<1>(%s@ " "Block_source_type"; print_block_source_type b;
-     printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Block_source_type";
+     print_block_source_type ppf b; Format.fprintf ppf ")@]"
   | Block_array a ->
-     printf "@[<1>(%s@ " "Block_array"; print_array_description a;
-     printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Block_array";
+     print_array_description ppf a; Format.fprintf ppf ")@]"
   | Block_system s ->
-     printf "@[<1>(%s@ " "Block_system"; print_system_section s; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Block_system";
+     print_system_section ppf s; Format.fprintf ppf ")@]"
   | Block_port b ->
-     printf "@[<1>(%s@ " "Block_port"; print_block_port b; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Block_port"; print_block_port ppf b;
+     Format.fprintf ppf ")@]"
   | Block_ports_description b ->
-     printf "@[<1>(%s@ " "Block_ports_description";
-     print_block_ports_description b; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Block_ports_description";
+     print_block_ports_description ppf b; Format.fprintf ppf ")@]"
   | Block_position p ->
-     printf "@[<1>(%s@ " "Block_position"; print_position p; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Block_position"; print_position ppf p;
+     Format.fprintf ppf ")@]"
   | Block_sid b ->
-     printf "@[<1>(%s@ " "Block_sid"; print_block_sid b; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Block_sid"; print_block_sid ppf b;
+     Format.fprintf ppf ")@]"
   | Block_tag s ->
-     printf "@[<1>(%s@ " "Block_tag"; print_simple_value s; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Block_tag"; print_simple_value ppf s;
+     Format.fprintf ppf ")@]"
   | Block_default b ->
-     printf "@[<1>(%s@ " "Block_default"; print_block_default b; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Block_default";
+     print_block_default ppf b; Format.fprintf ppf ")@]"
   | Block_binding b ->
-     printf "@[<1>(%s@ " "Block_binding"; print_binding b; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Block_binding"; print_binding ppf b;
+     Format.fprintf ppf ")@]"
 
-and print_block_ports_description = (function n -> print_naturals n)
+and print_block_ports_description = (fun ppf n -> print_naturals ppf n)
 
-and print_block_port = function
-  {port_number = n; port_name = p; port_bindings = b; } ->
-    printf "@[<1>{"; printf "@[<1>port_number =@ "; print_natural n;
-    printf ";@]@ "; printf "@[<1>port_name =@ "; print_port_name p;
-    printf ";@]@ "; printf "@[<1>port_bindings =@ "; print_bindings b;
-    printf ";@]@ "; printf "@,}@]"
+and print_block_port ppf = function
+  { port_number = n; port_name = p; port_bindings = b; } ->
+    Format.fprintf ppf "@[<1>{"; Format.fprintf ppf "@[<1>port_number =@ ";
+    print_natural ppf n; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>port_name =@ "; print_port_name ppf p;
+    Format.fprintf ppf ";@]@ "; Format.fprintf ppf "@[<1>port_bindings =@ ";
+    print_bindings ppf b; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@,}@]"
 
-and print_port_name = (function o_n -> print_option (print_name) o_n)
+and print_port_name =
+  (fun ppf n_o -> Lib_print.print_Option print_name ppf n_o)
 
-and print_system_section = function
-  {system_name = s; system_location = l; system_bindings = b;
-   system_blocks = b0; system_lines = l0; system_annotations = a; 
+and print_system_section ppf = function
+  {
+    system_name = s;
+    system_location = l;
+    system_bindings = b;
+    system_blocks = b0;
+    system_lines = l0;
+    system_annotations = a;
   } ->
-    printf "@[<1>{"; printf "@[<1>system_name =@ "; print_system_name s;
-    printf ";@]@ "; printf "@[<1>system_location =@ "; print_location l;
-    printf ";@]@ "; printf "@[<1>system_bindings =@ "; print_bindings b;
-    printf ";@]@ "; printf "@[<1>system_blocks =@ "; print_blocks b0;
-    printf ";@]@ "; printf "@[<1>system_lines =@ "; print_lines l0;
-    printf ";@]@ "; printf "@[<1>system_annotations =@ ";
-    print_annotations a; printf ";@]@ "; printf "@,}@]"
+    Format.fprintf ppf "@[<1>{"; Format.fprintf ppf "@[<1>system_name =@ ";
+    print_system_name ppf s; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>system_location =@ "; print_location ppf l;
+    Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>system_bindings =@ "; print_bindings ppf b;
+    Format.fprintf ppf ";@]@ "; Format.fprintf ppf "@[<1>system_blocks =@ ";
+    print_blocks ppf b0; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>system_lines =@ "; print_lines ppf l0;
+    Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>system_annotations =@ ";
+    print_annotations ppf a; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@,}@]"
 
-and print_location = (function n -> print_naturals n)
+and print_location = (fun ppf n -> print_naturals ppf n)
 
-and print_blocks = (function l_b -> print_list (print_block) l_b);;
+and print_blocks = (fun ppf b_l -> Lib_print.print_List print_block ppf b_l)
+;;
 
-let rec print_model_section = function
-  {model_name = m; configuration_set_parameters = c;
-   model_configurations = m0; model_configuration_id = m1;
-   workspace_section = w; block_defaults_section = b;
-   block_parameter_defaults_section = l_b; annotation_defaults_section = a;
-   line_defaults_section = l; system_section = s; 
+let rec print_model_section ppf = function
+  {
+    model_name = m;
+    configuration_set_parameters = c;
+    model_configurations = m0;
+    model_configuration_id = m1;
+    workspace_section = w;
+    block_defaults_section = b;
+    block_parameter_defaults_section = b_l;
+    annotation_defaults_section = a;
+    line_defaults_section = l;
+    system_section = s;
   } ->
-    printf "@[<1>{"; printf "@[<1>model_name =@ "; print_model_name m;
-    printf ";@]@ "; printf "@[<1>configuration_set_parameters =@ ";
-    print_configuration_set_parameters c; printf ";@]@ ";
-    printf "@[<1>model_configurations =@ "; print_model_configurations m0;
-    printf ";@]@ "; printf "@[<1>model_configuration_id =@ ";
-    print_model_configuration_id m1; printf ";@]@ ";
-    printf "@[<1>workspace_section =@ "; print_workspace_section w;
-    printf ";@]@ "; printf "@[<1>block_defaults_section =@ ";
-    print_block_defaults b; printf ";@]@ ";
-    printf "@[<1>block_parameter_defaults_section =@ ";
-    print_list (print_block_parameter_defaults) l_b; printf ";@]@ ";
-    printf "@[<1>annotation_defaults_section =@ ";
-    print_annotation_defaults a; printf ";@]@ ";
-    printf "@[<1>line_defaults_section =@ "; print_line_defaults l;
-    printf ";@]@ "; printf "@[<1>system_section =@ "; print_system_section s;
-    printf ";@]@ "; printf "@,}@]"
+    Format.fprintf ppf "@[<1>{"; Format.fprintf ppf "@[<1>model_name =@ ";
+    print_model_name ppf m; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>configuration_set_parameters =@ ";
+    print_configuration_set_parameters ppf c; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>model_configurations =@ ";
+    print_model_configurations ppf m0; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>model_configuration_id =@ ";
+    print_model_configuration_id ppf m1; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>workspace_section =@ ";
+    print_workspace_section ppf w; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>block_defaults_section =@ ";
+    print_block_defaults ppf b; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>block_parameter_defaults_section =@ ";
+    Lib_print.print_List print_block_parameter_defaults ppf b_l;
+    Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>annotation_defaults_section =@ ";
+    print_annotation_defaults ppf a; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>line_defaults_section =@ ";
+    print_line_defaults ppf l; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>system_section =@ "; print_system_section ppf s;
+    Format.fprintf ppf ";@]@ "; Format.fprintf ppf "@,}@]"
 
 and print_configuration_set_parameters =
-  (function l_c -> print_list (print_configuration_set_parameter) l_c)
+  (fun ppf c_l ->
+    Lib_print.print_List print_configuration_set_parameter ppf c_l)
 
-and print_configuration_set_parameter = function
+and print_configuration_set_parameter ppf = function
   | Configuration_graphical_interface g ->
-     printf "@[<1>(%s@ " "Configuration_graphical_interface";
-     print_graphical_interface_items g; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Configuration_graphical_interface";
+     print_graphical_interface_items ppf g; Format.fprintf ppf ")@]"
   | Configuration_binding s ->
-     printf "@[<1>(%s@ " "Configuration_binding"; print_simple_binding s;
-     printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Configuration_binding";
+     print_simple_binding ppf s; Format.fprintf ppf ")@]"
   | Configuration_vendor_bindings v ->
-     printf "@[<1>(%s@ " "Configuration_vendor_bindings";
-     print_vendor_binding v; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Configuration_vendor_bindings";
+     print_vendor_binding ppf v; Format.fprintf ppf ")@]"
 
-and print_vendor_binding = function
-  {vendor_name = v; config_name = c; vendor_items = v0; } ->
-    printf "@[<1>{"; printf "@[<1>vendor_name =@ "; print_vendor_name v;
-    printf ";@]@ "; printf "@[<1>config_name =@ "; print_config_name c;
-    printf ";@]@ "; printf "@[<1>vendor_items =@ "; print_vendor_items v0;
-    printf ";@]@ "; printf "@,}@]"
+and print_vendor_binding ppf = function
+  { vendor_name = v; config_name = c; vendor_items = v0; } ->
+    Format.fprintf ppf "@[<1>{"; Format.fprintf ppf "@[<1>vendor_name =@ ";
+    print_vendor_name ppf v; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>config_name =@ "; print_config_name ppf c;
+    Format.fprintf ppf ";@]@ "; Format.fprintf ppf "@[<1>vendor_items =@ ";
+    print_vendor_items ppf v0; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@,}@]"
 
 and print_graphical_interface_items =
-  (function l_g -> print_list (print_graphical_interface_item) l_g)
+  (fun ppf g_l ->
+    Lib_print.print_List print_graphical_interface_item ppf g_l)
 
-and print_graphical_interface_item = function
+and print_graphical_interface_item ppf = function
   | Graphical_inport i ->
-     printf "@[<1>(%s@ " "Graphical_inport"; print_io_port_binding_items i;
-     printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Graphical_inport";
+     print_io_port_binding_items ppf i; Format.fprintf ppf ")@]"
   | Graphical_inport_number n ->
-     printf "@[<1>(%s@ " "Graphical_inport_number"; print_natural n;
-     printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Graphical_inport_number";
+     print_natural ppf n; Format.fprintf ppf ")@]"
   | Graphical_outport_number n ->
-     printf "@[<1>(%s@ " "Graphical_outport_number"; print_natural n;
-     printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Graphical_outport_number";
+     print_natural ppf n; Format.fprintf ppf ")@]"
   | Graphical_outport i ->
-     printf "@[<1>(%s@ " "Graphical_outport"; print_io_port_binding_items i;
-     printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Graphical_outport";
+     print_io_port_binding_items ppf i; Format.fprintf ppf ")@]"
   | Graphical_binding b ->
-     printf "@[<1>(%s@ " "Graphical_binding"; print_binding b; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Graphical_binding";
+     print_binding ppf b; Format.fprintf ppf ")@]"
 
 and print_io_port_binding_items =
-  (function l_i -> print_list (print_io_port_binding_item) l_i)
+  (fun ppf i_l -> Lib_print.print_List print_io_port_binding_item ppf i_l)
 
-and print_io_port_binding_item = function
+and print_io_port_binding_item ppf = function
   | Io_port_name n ->
-     printf "@[<1>(%s@ " "Io_port_name"; print_name n; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Io_port_name"; print_name ppf n;
+     Format.fprintf ppf ")@]"
   | Io_port_binding b ->
-     printf "@[<1>(%s@ " "Io_port_binding"; print_binding b; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Io_port_binding"; print_binding ppf b;
+     Format.fprintf ppf ")@]"
 
-and print_model_configurations = (function a -> print_array_description a)
+and print_model_configurations = (fun ppf a -> print_array_description ppf a)
 
 and print_model_configuration_id =
-  (function o_c -> print_option (print_configuration_id) o_c)
+  (fun ppf c_o -> Lib_print.print_Option print_configuration_id ppf c_o)
 
-and print_configuration_id = function
-  {configuration_vendor = v; configuration_name = c;
-   configuration_propname = p; configuration_object_id = n; 
+and print_configuration_id ppf = function
+  {
+    configuration_vendor = v;
+    configuration_name = c;
+    configuration_propname = p;
+    configuration_object_id = n;
   } ->
-    printf "@[<1>{"; printf "@[<1>configuration_vendor =@ ";
-    print_vendor_name v; printf ";@]@ ";
-    printf "@[<1>configuration_name =@ "; print_config_name c;
-    printf ";@]@ "; printf "@[<1>configuration_propname =@ ";
-    print_prop_name p; printf ";@]@ ";
-    printf "@[<1>configuration_object_id =@ "; print_natural n;
-    printf ";@]@ "; printf "@,}@]"
+    Format.fprintf ppf "@[<1>{";
+    Format.fprintf ppf "@[<1>configuration_vendor =@ ";
+    print_vendor_name ppf v; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>configuration_name =@ ";
+    print_config_name ppf c; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>configuration_propname =@ ";
+    print_prop_name ppf p; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>configuration_object_id =@ ";
+    print_natural ppf n; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@,}@]"
 
 and print_workspace_section =
-  (function o_w -> print_option (print_workspace_section_items) o_w)
+  (fun ppf w_o ->
+    Lib_print.print_Option print_workspace_section_items ppf w_o)
 
 and print_workspace_section_items =
-  (function l_w -> print_list (print_workspace_section_item) l_w)
+  (fun ppf w_l -> Lib_print.print_List print_workspace_section_item ppf w_l)
 
-and print_workspace_section_item = function
+and print_workspace_section_item ppf = function
   | Wsdatasource_item s ->
-     printf "@[<1>(%s@ " "Wsdatasource_item"; print_quoted_string s;
-     printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Wsdatasource_item";
+     Lib_print.print_quoted_string ppf s; Format.fprintf ppf ")@]"
   | Wsmatfilename_item s ->
-     printf "@[<1>(%s@ " "Wsmatfilename_item"; print_quoted_string s;
-     printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Wsmatfilename_item";
+     Lib_print.print_quoted_string ppf s; Format.fprintf ppf ")@]"
   | Wsmcode_item s ->
-     printf "@[<1>(%s@ " "Wsmcode_item"; print_simple_value s; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Wsmcode_item";
+     print_simple_value ppf s; Format.fprintf ppf ")@]"
   | Wsmdlfiledata_item s ->
-     printf "@[<1>(%s@ " "Wsmdlfiledata_item"; print_quoted_string s;
-     printf ")@]";;
+     Format.fprintf ppf "@[<1>(%s@ " "Wsmdlfiledata_item";
+     Lib_print.print_quoted_string ppf s; Format.fprintf ppf ")@]"
+;;
 
-let rec print_matdata_section = (function m -> print_matdata_section_item m)
+let rec print_matdata_section =
+  (fun ppf m -> print_matdata_section_item ppf m)
 
-and print_matdata_section_item = function
-  {matdata_num_records = n; matdata_records = m; } ->
-    printf "@[<1>{"; printf "@[<1>matdata_num_records =@ "; print_natural n;
-    printf ";@]@ "; printf "@[<1>matdata_records =@ ";
-    print_matdata_records m; printf ";@]@ "; printf "@,}@]"
+and print_matdata_section_item ppf = function
+  { matdata_num_records = n; matdata_records = m; } ->
+    Format.fprintf ppf "@[<1>{";
+    Format.fprintf ppf "@[<1>matdata_num_records =@ "; print_natural ppf n;
+    Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>matdata_records =@ ";
+    print_matdata_records ppf m; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@,}@]"
 
 and print_matdata_records =
-  (function l_m -> print_list (print_matdata_record) l_m)
+  (fun ppf m_l -> Lib_print.print_List print_matdata_record ppf m_l)
 
-and print_matdata_record = function
-  {matdata_record_tag = t; matdata_record_data = s; } ->
-    printf "@[<1>{"; printf "@[<1>matdata_record_tag =@ "; print_tag t;
-    printf ";@]@ "; printf "@[<1>matdata_record_data =@ ";
-    print_quoted_string s; printf ";@]@ "; printf "@,}@]";;
+and print_matdata_record ppf = function
+  { matdata_record_tag = t; matdata_record_data = s; } ->
+    Format.fprintf ppf "@[<1>{";
+    Format.fprintf ppf "@[<1>matdata_record_tag =@ "; print_tag ppf t;
+    Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>matdata_record_data =@ ";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@,}@]"
+;;
 
 let rec print_stateflow_section =
-  (function s -> print_stateflow_section_items s)
+  (fun ppf s -> print_stateflow_section_items ppf s)
 
 and print_stateflow_section_items =
-  (function l_s -> print_list (print_stateflow_section_item) l_s)
+  (fun ppf s_l -> Lib_print.print_List print_stateflow_section_item ppf s_l)
 
-and print_stateflow_section_item = function
+and print_stateflow_section_item ppf = function
   | Stateflow_machine s ->
-     printf "@[<1>(%s@ " "Stateflow_machine"; print_stateflow_items s;
-     printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Stateflow_machine";
+     print_stateflow_items ppf s; Format.fprintf ppf ")@]"
   | Stateflow_target s ->
-     printf "@[<1>(%s@ " "Stateflow_target"; print_stateflow_items s;
-     printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Stateflow_target";
+     print_stateflow_items ppf s; Format.fprintf ppf ")@]"
   | Stateflow_chart s ->
-     printf "@[<1>(%s@ " "Stateflow_chart"; print_stateflow_items s;
-     printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Stateflow_chart";
+     print_stateflow_items ppf s; Format.fprintf ppf ")@]"
   | Stateflow_event s ->
-     printf "@[<1>(%s@ " "Stateflow_event"; print_stateflow_items s;
-     printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Stateflow_event";
+     print_stateflow_items ppf s; Format.fprintf ppf ")@]"
   | Stateflow_state s ->
-     printf "@[<1>(%s@ " "Stateflow_state"; print_stateflow_items s;
-     printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Stateflow_state";
+     print_stateflow_items ppf s; Format.fprintf ppf ")@]"
   | Stateflow_junction s ->
-     printf "@[<1>(%s@ " "Stateflow_junction"; print_stateflow_items s;
-     printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Stateflow_junction";
+     print_stateflow_items ppf s; Format.fprintf ppf ")@]"
   | Stateflow_transition s ->
-     printf "@[<1>(%s@ " "Stateflow_transition"; print_stateflow_items s;
-     printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Stateflow_transition";
+     print_stateflow_items ppf s; Format.fprintf ppf ")@]"
   | Stateflow_data s ->
-     printf "@[<1>(%s@ " "Stateflow_data"; print_stateflow_items s;
-     printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Stateflow_data";
+     print_stateflow_items ppf s; Format.fprintf ppf ")@]"
   | Stateflow_instance s ->
-     printf "@[<1>(%s@ " "Stateflow_instance"; print_stateflow_items s;
-     printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Stateflow_instance";
+     print_stateflow_items ppf s; Format.fprintf ppf ")@]"
 
 and print_stateflow_items =
-  (function l_s -> print_list (print_stateflow_item) l_s)
+  (fun ppf s_l -> Lib_print.print_List print_stateflow_item ppf s_l)
 
-and print_stateflow_item = function
+and print_stateflow_item ppf = function
   | Stateflow_binding b ->
-     printf "@[<1>(%s@ " "Stateflow_binding"; print_binding b; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Stateflow_binding";
+     print_binding ppf b; Format.fprintf ppf ")@]"
   | Stateflow_trigger i ->
-     printf "@[<1>(%s@ " "Stateflow_trigger"; print_ident i; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Stateflow_trigger"; print_ident ppf i;
+     Format.fprintf ppf ")@]"
   | Stateflow_chart_ref n ->
-     printf "@[<1>(%s@ " "Stateflow_chart_ref"; print_natural n; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Stateflow_chart_ref";
+     print_natural ppf n; Format.fprintf ppf ")@]"
   | Stateflow_machine_ref s ->
-     printf "@[<1>(%s@ " "Stateflow_machine_ref"; print_simple_value s;
-     printf ")@]";;
+     Format.fprintf ppf "@[<1>(%s@ " "Stateflow_machine_ref";
+     print_simple_value ppf s; Format.fprintf ppf ")@]"
+;;
 
 let rec print_block_interface_parameters =
-  (function l_b -> print_list (print_block_interface_parameter) l_b)
+  (fun ppf b_l ->
+    Lib_print.print_List print_block_interface_parameter ppf b_l)
 
 and print_block_interface_parameter =
-  (function i_b ->
-    print_ident_binding (print_block_interface_parameter_type) i_b);;
+  (fun ppf b_i ->
+    print_ident_binding print_block_interface_parameter_type ppf b_i)
+;;
 
-let rec print_block_interface = function
-  {block_interface_type = b; block_interface_source_type = b0;
-   block_interface_source_block = b1; block_interface_ports_description = b2;
-   block_interface_parameters = b3; 
+let rec print_block_interface ppf = function
+  {
+    block_interface_type = b;
+    block_interface_source_type = b0;
+    block_interface_source_block = b1;
+    block_interface_ports_description = b2;
+    block_interface_parameters = b3;
   } ->
-    printf "@[<1>{"; printf "@[<1>block_interface_type =@ ";
-    print_block_type b; printf ";@]@ ";
-    printf "@[<1>block_interface_source_type =@ ";
-    print_block_source_type b0; printf ";@]@ ";
-    printf "@[<1>block_interface_source_block =@ ";
-    print_block_source_block b1; printf ";@]@ ";
-    printf "@[<1>block_interface_ports_description =@ ";
-    print_block_ports_description b2; printf ";@]@ ";
-    printf "@[<1>block_interface_parameters =@ ";
-    print_block_interface_parameters b3; printf ";@]@ "; printf "@,}@]"
+    Format.fprintf ppf "@[<1>{";
+    Format.fprintf ppf "@[<1>block_interface_type =@ ";
+    print_block_type ppf b; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>block_interface_source_type =@ ";
+    print_block_source_type ppf b0; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>block_interface_source_block =@ ";
+    print_block_source_block ppf b1; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>block_interface_ports_description =@ ";
+    print_block_ports_description ppf b2; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>block_interface_parameters =@ ";
+    print_block_interface_parameters ppf b3; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@,}@]"
 
-and print_interface_section_item = function
-  | Block_interfaces l_b ->
-     printf "@[<1>(%s@ " "Block_interfaces";
-     print_list (print_block_interface) l_b; printf ")@]"
+and print_interface_section_item ppf = function
+  | Block_interfaces b_l ->
+     Format.fprintf ppf "@[<1>(%s@ " "Block_interfaces";
+     Lib_print.print_List print_block_interface ppf b_l;
+     Format.fprintf ppf ")@]"
 
-and print_interface_section = (function i -> print_interface_section_item i);;
+and print_interface_section =
+  (fun ppf i -> print_interface_section_item ppf i)
+;;
 
-let rec print_implementation_section_item = function
+let rec print_implementation_section_item ppf = function
   | Implementation_library m ->
-     printf "@[<1>(%s@ " "Implementation_library"; print_model_section m;
-     printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Implementation_library";
+     print_model_section ppf m; Format.fprintf ppf ")@]"
   | Implementation_matdata m ->
-     printf "@[<1>(%s@ " "Implementation_matdata"; print_matdata_section m;
-     printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Implementation_matdata";
+     print_matdata_section ppf m; Format.fprintf ppf ")@]"
   | Implementation_model m ->
-     printf "@[<1>(%s@ " "Implementation_model"; print_model_section m;
-     printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Implementation_model";
+     print_model_section ppf m; Format.fprintf ppf ")@]"
   | Implementation_stateflow s ->
-     printf "@[<1>(%s@ " "Implementation_stateflow";
-     print_stateflow_section s; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Implementation_stateflow";
+     print_stateflow_section ppf s; Format.fprintf ppf ")@]"
 
 and print_implementation_section =
-  (function l_i -> print_list (print_implementation_section_item) l_i);;
+  (fun ppf i_l ->
+    Lib_print.print_List print_implementation_section_item ppf i_l)
+;;
 
-let rec print_mdl_file = function
+let rec print_mdl_file ppf = function
   | Implementation i ->
-     printf "@[<1>(%s@ " "Implementation"; print_implementation_section i;
-     printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Implementation";
+     print_implementation_section ppf i; Format.fprintf ppf ")@]"
   | Interface i ->
-     printf "@[<1>(%s@ " "Interface"; print_interface_section i; printf ")@]";;
+     Format.fprintf ppf "@[<1>(%s@ " "Interface";
+     print_interface_section ppf i; Format.fprintf ppf ")@]"
+;;
 
-(* End of Camlpp generated code *)
+(* End of /usr/local/bin/ocamlprintc generated code *)

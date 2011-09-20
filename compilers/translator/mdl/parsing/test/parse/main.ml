@@ -15,8 +15,7 @@
 
 let treat_file ppf fname =
   let ast = Mdl_to_ast.read_mdl_file fname in
-  Format.fprintf ppf "%a@."
-    (fun _ppf -> Mdl_ast_print.print_mdl_file) ast
+  Format.fprintf ppf "%a@." Mdl_ast_print.print_mdl_file ast
 ;;
 
 let do_parse = Main_gen.do_phase "pars" treat_file;;
