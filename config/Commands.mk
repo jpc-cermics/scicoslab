@@ -82,7 +82,7 @@ CAML_BYT_LIBR=ocamlc $(CAML_BYT_LIBR_CONFIG)
 CAML_BIN_LIBR=ocamlopt $(CAML_BIN_LIBR_CONFIG)
 
 # Tools: the pretty printer program generator
-CAML_PPG=ocamlppg
+CAML_GEN=ocamlprintc
 
 # Tools: dependancies generation.
 CAML_DEP=ocamldep -slash $(CAMLC_INCLUDES)

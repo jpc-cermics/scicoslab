@@ -27,17 +27,23 @@
 # Simpy write at the end of your Makefile:
 # include path_to_Caml.mk/Caml.mk
 
-.PHONY: all bin byt clean cleandir configure depend beforedepend test
+.PHONY: default all bin byt clean cleandir configure depend beforedepend test
 
-# Main target
-all: $(COMPILE)
+# Default target
+default: $(COMPILE)
 
+# Main targets
 all byt bin:
 	@if test -n "$(SUB_DIRS)"; then\
 	  for i in $(SUB_DIRS); do\
 	    (echo "--> $$i" &&\
 	     cd $$i && $(MAKE) $@ &&\
-	     echo "<-- $$i") || exit 2;\
+	     echo "<-- $$i");\
+	    IER=$$? &&\
+	    case $$? in\
+	      0) ;;\
+	      *) exit $$IER;;\
+	    esac;\
 	  done;\
 	fi
 
@@ -67,7 +73,12 @@ clean clean-all depend::
 	  for i in $(SUB_DIRS); do\
 	    (echo "--> $$i" &&\
 	     cd $$i && $(MAKE) $@ &&\
-	     echo "<-- $$i") || exit 2;\
+	     echo "<-- $$i");\
+	    IER=$$? &&\
+	    case $$? in\
+	      0) ;;\
+	      *) exit $$IER;;\
+	    esac;\
 	  done;\
 	fi
 
