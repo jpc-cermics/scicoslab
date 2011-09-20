@@ -52,6 +52,3 @@ val find : file_name -> explicit_file_name;;
 
 val exists : file_name -> bool;;
 (** Test if a file with the given name exists in the current directory path. *)
-
-val print : Format.formatter -> t -> unit;;
-(** Print the given [Path.t] into the [Formatter.formatter]. *)

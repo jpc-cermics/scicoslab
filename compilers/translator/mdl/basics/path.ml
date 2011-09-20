@@ -81,13 +81,7 @@ let exists fname =
 let close_in ic =
   if ic != stdin then Pervasives.close_in ic
 ;;
+
 let close_out ic =
   if ic != stdout then Pervasives.close_out ic
-;;
-
-let print ppf path =
-  let rec print_path_elems ppf = function
-  | [] -> ()
-  | dir :: dirs -> Format.fprintf ppf "%S;" dir; print_path_elems ppf dirs in
-  Format.fprintf ppf "@[[ %a ]@]" print_path_elems path
 ;;
