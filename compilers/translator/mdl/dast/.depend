@@ -2,18 +2,20 @@ mdl_deep_ast.cmi: ../basics/name.cmi ../parsing/mdl_block_types.cmi \
     ../basics/mdl_basics.cmi ../parsing/mdl_ast.cmi ../basics/ident.cmi \
     ../basics/hash_table.cmi
 mdl_to_deep_ast.cmi: mdl_deep_ast.cmi ../basics/mdl_basics.cmi
-mdl_deep_ast_print.cmo: ../basics/name.cmi mdl_deep_ast.cmi \
-    ../parsing/mdl_block_types_print.cmo ../parsing/mdl_block_types.cmi \
-    ../basics/mdl_basics_print.cmo ../basics/mdl_basics.cmi \
-    ../parsing/mdl_ast_print.cmo ../parsing/mdl_ast.cmi ../basics/lib_pp.cmi \
-    ../basics/ident.cmi ../basics/hash_table_print.cmi \
-    ../basics/hash_table.cmi
-mdl_deep_ast_print.cmx: ../basics/name.cmx mdl_deep_ast.cmi \
-    ../parsing/mdl_block_types_print.cmx ../parsing/mdl_block_types.cmi \
-    ../basics/mdl_basics_print.cmx ../basics/mdl_basics.cmi \
-    ../parsing/mdl_ast_print.cmx ../parsing/mdl_ast.cmi ../basics/lib_pp.cmx \
-    ../basics/ident.cmx ../basics/hash_table_print.cmx \
-    ../basics/hash_table.cmx
+mdl_deep_ast_print.cmo: ../basics/name_print.cmo ../basics/name.cmi \
+    mdl_deep_ast.cmi ../parsing/mdl_block_types_print.cmo \
+    ../parsing/mdl_block_types.cmi ../basics/mdl_basics_print.cmo \
+    ../basics/mdl_basics.cmi ../parsing/mdl_ast_print.cmo \
+    ../parsing/mdl_ast.cmi /usr/local/lib/ocaml/ocamlderive/lib_print.cmi \
+    ../basics/ident_print.cmo ../basics/ident.cmi \
+    ../basics/hash_table_print.cmi
+mdl_deep_ast_print.cmx: ../basics/name_print.cmx ../basics/name.cmi \
+    mdl_deep_ast.cmi ../parsing/mdl_block_types_print.cmx \
+    ../parsing/mdl_block_types.cmi ../basics/mdl_basics_print.cmx \
+    ../basics/mdl_basics.cmi ../parsing/mdl_ast_print.cmx \
+    ../parsing/mdl_ast.cmi /usr/local/lib/ocaml/ocamlderive/lib_print.cmx \
+    ../basics/ident_print.cmx ../basics/ident.cmi \
+    ../basics/hash_table_print.cmx
 mdl_ast_to_deep_ast.cmo: ../configuration/say.cmi mdl_deep_ast.cmi \
     ../parsing/mdl_block_types_print.cmo ../parsing/mdl_block_types.cmi \
     ../basics/mdl_basics.cmi ../parsing/mdl_ast.cmi ../basics/hash_table.cmi \
