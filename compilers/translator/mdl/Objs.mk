@@ -33,6 +33,7 @@ BASICS_BYT_OBJS=\
  ident_print.cmo\
  name_print.cmo\
  path.cmo\
+ path_print.cmo\
  hash_table.cmo\
  hash_table_print.cmo\
  ulist1.cmo\
@@ -49,11 +50,13 @@ BASICS_CAML_FILES=\
 
 CONFIGURATION_BYT_OBJS=\
  configuration.cmo\
+ mdl_configuration_print.cmo\
  say.cmo\
  arguments.cmo\
 
 CONFIGURATION_CAML_FILES=\
  configuration.mli\
+ mdl_configuration.mli\
  say.mli\
  arguments.mli\
  $(CONFIGURATION_BYT_OBJS:.cmo=.ml)
@@ -91,10 +94,9 @@ DAST_BYT_OBJS=\
  mdl_ast_to_deep_ast.cmo\
  mdl_to_deep_ast.cmo\
 
-# mdl_ast_to_deep_ast.mli\
-
 DAST_CAML_FILES=\
  mdl_deep_ast.mli\
+ mdl_ast_to_deep_ast.mli\
  mdl_to_deep_ast.mli\
  $(DAST_BYT_OBJS:.cmo=.ml)
 
