@@ -1,4 +1,4 @@
-main.cmo: ../../inheritance/mdl_to_explicit_ast.cmo \
+main.cmo: ../../inheritance/mdl_to_explicit_ast.cmi \
     ../../inheritance/mdl_explicit_ast_print.cmo \
     ../../configuration/arguments.cmi
 main.cmx: ../../inheritance/mdl_to_explicit_ast.cmx \

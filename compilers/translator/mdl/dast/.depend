@@ -1,6 +1,8 @@
 mdl_deep_ast.cmi: ../basics/name.cmi ../parsing/mdl_block_types.cmi \
     ../basics/mdl_basics.cmi ../parsing/mdl_ast.cmi ../basics/ident.cmi \
     ../basics/hash_table.cmi
+mdl_ast_to_deep_ast.cmi: mdl_deep_ast.cmi ../basics/mdl_basics.cmi \
+    ../parsing/mdl_ast.cmi
 mdl_to_deep_ast.cmi: mdl_deep_ast.cmi ../basics/mdl_basics.cmi
 mdl_deep_ast_print.cmo: ../basics/name_print.cmo ../basics/name.cmi \
     mdl_deep_ast.cmi ../parsing/mdl_block_types_print.cmo \
@@ -19,12 +21,12 @@ mdl_deep_ast_print.cmx: ../basics/name_print.cmx ../basics/name.cmi \
 mdl_ast_to_deep_ast.cmo: ../configuration/say.cmi mdl_deep_ast.cmi \
     ../parsing/mdl_block_types_print.cmo ../parsing/mdl_block_types.cmi \
     ../basics/mdl_basics.cmi ../parsing/mdl_ast.cmi ../basics/hash_table.cmi \
-    ../configuration/configuration.cmi
+    ../configuration/configuration.cmi mdl_ast_to_deep_ast.cmi
 mdl_ast_to_deep_ast.cmx: ../configuration/say.cmx mdl_deep_ast.cmi \
     ../parsing/mdl_block_types_print.cmx ../parsing/mdl_block_types.cmi \
     ../basics/mdl_basics.cmi ../parsing/mdl_ast.cmi ../basics/hash_table.cmx \
-    ../configuration/configuration.cmx
-mdl_to_deep_ast.cmo: ../parsing/mdl_to_ast.cmi mdl_ast_to_deep_ast.cmo \
+    ../configuration/configuration.cmx mdl_ast_to_deep_ast.cmi
+mdl_to_deep_ast.cmo: ../parsing/mdl_to_ast.cmi mdl_ast_to_deep_ast.cmi \
     mdl_to_deep_ast.cmi
 mdl_to_deep_ast.cmx: ../parsing/mdl_to_ast.cmx mdl_ast_to_deep_ast.cmx \
     mdl_to_deep_ast.cmi
