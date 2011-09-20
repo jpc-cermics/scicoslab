@@ -22,6 +22,7 @@
 # See below for a template of make file.
 
 CAML_INCLUDES=\
+ -I +ocamlderive\
  -I $(MAIN_DIR)/basics -I $(MAIN_DIR)/configuration\
  -I $(MAIN_DIR)/parsing -I $(MAIN_DIR)/dast\
  -I $(MAIN_DIR)/inheritance -I $(MAIN_DIR)/split\
@@ -29,9 +30,8 @@ CAML_INCLUDES=\
  -I $(MAIN_DIR)/compiler -I $(MAIN_DIR)/driver
 
 BASICS_BYT_OBJS=\
- lib_pp.cmo\
- ident.cmo\
- name.cmo\
+ ident_print.cmo\
+ name_print.cmo\
  path.cmo\
  hash_table.cmo\
  hash_table_print.cmo\
@@ -39,7 +39,6 @@ BASICS_BYT_OBJS=\
  mdl_basics_print.cmo\
 
 BASICS_CAML_FILES=\
- lib_pp.mli\
  ident.mli\
  name.mli\
  path.mli\
@@ -92,9 +91,10 @@ DAST_BYT_OBJS=\
  mdl_ast_to_deep_ast.cmo\
  mdl_to_deep_ast.cmo\
 
+# mdl_ast_to_deep_ast.mli\
+
 DAST_CAML_FILES=\
  mdl_deep_ast.mli\
- mdl_ast_to_deep_ast.mli\
  mdl_to_deep_ast.mli\
  $(DAST_BYT_OBJS:.cmo=.ml)
 
