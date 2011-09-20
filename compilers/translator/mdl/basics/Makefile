@@ -24,17 +24,19 @@ CAML_FILES=$(BASICS_CAML_FILES)
 BYT_OBJS=$(BASICS_BYT_OBJS)
 BIN_OBJS=$(BYT_OBJS:.cmo=.cmx)
 
+default: $(COMPILE)
+
 all: byt bin
 
 byt: $(BYT_OBJS)
 
 bin: $(BIN_OBJS)
 
+ident_print.ml: ident.mli
+	$(CAML_GEN) ident.mli
+name_print.ml: name.mli
+	$(CAML_GEN) name.mli
 mdl_basics_print.ml: mdl_basics.mli
-	$(CAML_PPG) -f mdl_basics.mli -t $@-tmp
-	echo "open Mdl_basics;;" > $@
-	echo "open Hash_table;;" >> $@
-	cat $@-tmp >> $@
-	$(RM) $@-tmp
+	$(CAML_GEN) mdl_basics.mli
 
 include $(ROOT_DIR)/config/Caml.mk

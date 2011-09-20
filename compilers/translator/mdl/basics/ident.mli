@@ -14,6 +14,3 @@
 (* $Id$ *)
 
 type ident = string;;
-
-val print_ident : (* Format.formatter -> *)
-  ident -> unit;;

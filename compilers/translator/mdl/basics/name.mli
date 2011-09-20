@@ -15,12 +15,4 @@
 
 type name = string;;
 
-val print_name : (* Format.formatter -> *)
-  name -> unit
-;;
-
 type path = string;;
-
-val print_path :
-  path -> unit
-;;

@@ -30,5 +30,5 @@ let print pa pb ppf t =
   pl ppf (Hash_table.bindings t)
 ;;
 
-let print_t pa pb = print (fun _ -> pa) (fun _ -> pb) std_formatter
+let print_t = print
 ;;

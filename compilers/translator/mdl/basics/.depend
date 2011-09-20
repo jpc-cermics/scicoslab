@@ -1,16 +1,13 @@
-lib_pp.cmi:
 ident.cmi:
 name.cmi:
 path.cmi:
 hash_table.cmi:
 ulist1.cmi:
 mdl_basics.cmi: ident.cmi hash_table.cmi
-lib_pp.cmo: lib_pp.cmi
-lib_pp.cmx: lib_pp.cmi
-ident.cmo: lib_pp.cmi ident.cmi
-ident.cmx: lib_pp.cmx ident.cmi
-name.cmo: lib_pp.cmi name.cmi
-name.cmx: lib_pp.cmx name.cmi
+ident_print.cmo: /usr/local/lib/ocaml/ocamlderive/lib_print.cmi ident.cmi
+ident_print.cmx: /usr/local/lib/ocaml/ocamlderive/lib_print.cmx ident.cmi
+name_print.cmo: name.cmi /usr/local/lib/ocaml/ocamlderive/lib_print.cmi
+name_print.cmx: name.cmi /usr/local/lib/ocaml/ocamlderive/lib_print.cmx
 path.cmo: path.cmi
 path.cmx: path.cmi
 hash_table.cmo: hash_table.cmi
@@ -19,7 +16,9 @@ hash_table_print.cmo: hash_table.cmi hash_table_print.cmi
 hash_table_print.cmx: hash_table.cmx hash_table_print.cmi
 ulist1.cmo: ulist1.cmi
 ulist1.cmx: ulist1.cmi
-mdl_basics_print.cmo: mdl_basics.cmi lib_pp.cmi ident.cmi \
-    hash_table_print.cmi hash_table.cmi
-mdl_basics_print.cmx: mdl_basics.cmi lib_pp.cmx ident.cmx \
-    hash_table_print.cmx hash_table.cmx
+mdl_basics_print.cmo: mdl_basics.cmi \
+    /usr/local/lib/ocaml/ocamlderive/lib_print.cmi ident_print.cmo ident.cmi \
+    hash_table_print.cmi
+mdl_basics_print.cmx: mdl_basics.cmi \
+    /usr/local/lib/ocaml/ocamlderive/lib_print.cmx ident_print.cmx ident.cmi \
+    hash_table_print.cmx

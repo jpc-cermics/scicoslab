@@ -1,24 +1,39 @@
+(* Beginning of ocamlprintc generated code *)
+
+open Name;;
+
 (***********************************************************************)
+
 (*                                                                     *)
+
 (*                        SciCos compiler                              *)
+
 (*                                                                     *)
+
 (*            Pierre Weis                                              *)
+
 (*                                                                     *)
+
 (*                               INRIA Rocquencourt                    *)
+
 (*                                                                     *)
+
 (*  Copyright 2010 INRIA                                               *)
+
 (*  Distributed only by permission.                                    *)
+
 (*                                                                     *)
+
 (***********************************************************************)
 
-(* $Id$ *)
 
-type name = string;;
+(* $Id: name.mli 3955 2011-02-11 16:47:37Z weis $ *)
 
-let print_name id = Lib_pp.print_quoted_string (String.escaped id)
+
+let rec print_name = (fun ppf s -> Lib_print.print_quoted_string ppf s)
 ;;
 
-type path = string;;
-
-let print_path id = Lib_pp.print_quoted_string (String.escaped id)
+let rec print_path = (fun ppf s -> Lib_print.print_quoted_string ppf s)
 ;;
+
+(* End of /usr/local/bin/ocamlprintc generated code *)
