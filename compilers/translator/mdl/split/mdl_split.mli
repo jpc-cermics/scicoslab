@@ -11,7 +11,7 @@
 (*                                                                     *)
 (***********************************************************************)
 
-(* $Id: mdl_split.ml 4522 2011-04-04 22:18:07Z weis $ *)
+(* $Id$ *)
 
 (* From explicit syntax with Simulink-style lines to
    splitting blocks with Scicos-style lines. *)

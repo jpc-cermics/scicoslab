@@ -27,7 +27,7 @@ open Mdl_configuration;;
 (***********************************************************************)
 
 
-(* $Id: mdl_configuration.mli 4548 2011-04-07 10:10:47Z weis $ *)
+(* $Id$ *)
 
 
 open Mdl_basics;;

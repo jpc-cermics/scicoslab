@@ -11,7 +11,7 @@
 (*                                                                     *)
 (***********************************************************************)
 
-(* $Id: mdl_basics_to_explicit_ast.ml 4157 2011-02-17 23:00:11Z weis $ *)
+(* $Id$ *)
 
 (* From deep syntax to completely explicit inherited tree:
    - defaults sections are incorporated into values,

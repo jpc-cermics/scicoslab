@@ -11,7 +11,7 @@
 (*                                                                     *)
 (***********************************************************************)
 
-(* $Id: mdl_ast_to_deep_ast.ml 4624 2011-04-29 13:02:57Z weis $ *)
+(* $Id$ *)
 
 (* From parse tree to deep syntax:
    - we perform various validity checks on the tree obtained from the parser,

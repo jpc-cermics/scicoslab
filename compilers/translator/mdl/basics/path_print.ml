@@ -2,7 +2,7 @@
 
 open Path;;
 
-(* $Id: path.mli 4507 2011-04-04 08:10:42Z weis $ *)
+(* $Id$ *)
 
 
 let rec print_file_name = (fun ppf s -> Lib_print.print_quoted_string ppf s)

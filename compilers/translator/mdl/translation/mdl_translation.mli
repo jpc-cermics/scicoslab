@@ -11,7 +11,7 @@
 (*                                                                     *)
 (***********************************************************************)
 
-(* $Id: mdl_translation.ml 4550 2011-04-07 15:12:45Z weis $ *)
+(* $Id$ *)
 
 (** From explicit syntax with splitting blocks and Scicos-style lines, to real
    Scilab code.
