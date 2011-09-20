@@ -24,8 +24,8 @@ EXECUTABLES=\
  xml2translator/XML2Modelica\
  translator/modelica/translation/translator\
  scicosc/paksazi\
- modelicac/modelicac
-# translator/mdl/simport\
+ modelicac/modelicac\
+ translator/mdl/simport\
 
 .PHONY: all byt bin install clean distclean
 
