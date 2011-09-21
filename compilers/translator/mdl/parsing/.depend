@@ -18,22 +18,20 @@ mdl_ast.cmi: ../basics/name.cmi mdl_block_types.cmi ../basics/mdl_basics.cmi \
 mdl_parser.cmi: mdl_block_types.cmi mdl_ast.cmi
 mdl_to_ast.cmi: ../basics/mdl_basics.cmi mdl_ast.cmi
 main_gen.cmi:
-location_print.cmo: location.cmi \
-    /usr/local/lib/ocaml/ocamlderive/lib_print.cmi \
+location_print.cmo: location.cmi ../derive/lib_print.cmi \
     ../configuration/configuration.cmi location_print.cmi
-location_print.cmx: location.cmx \
-    /usr/local/lib/ocaml/ocamlderive/lib_print.cmx \
+location_print.cmx: location.cmx ../derive/lib_print.cmx \
     ../configuration/configuration.cmx location_print.cmi
 mdl_ast_print.cmo: ../basics/name_print.cmo ../basics/name.cmi \
     mdl_block_types_print.cmo mdl_block_types.cmi \
     ../basics/mdl_basics_print.cmo ../basics/mdl_basics.cmi mdl_ast.cmi \
-    location_print.cmi /usr/local/lib/ocaml/ocamlderive/lib_print.cmi \
-    ../basics/ident_print.cmo ../basics/ident.cmi
+    location_print.cmi ../derive/lib_print.cmi ../basics/ident_print.cmo \
+    ../basics/ident.cmi
 mdl_ast_print.cmx: ../basics/name_print.cmx ../basics/name.cmi \
     mdl_block_types_print.cmx mdl_block_types.cmi \
     ../basics/mdl_basics_print.cmx ../basics/mdl_basics.cmi mdl_ast.cmi \
-    location_print.cmx /usr/local/lib/ocaml/ocamlderive/lib_print.cmx \
-    ../basics/ident_print.cmx ../basics/ident.cmi
+    location_print.cmx ../derive/lib_print.cmx ../basics/ident_print.cmx \
+    ../basics/ident.cmi
 mdl_parser.cmo: mdl_parse_error.cmo mdl_block_types_print.cmo \
     mdl_block_types.cmi ../basics/mdl_basics.cmi mdl_ast.cmi location.cmi \
     mdl_parser.cmi
