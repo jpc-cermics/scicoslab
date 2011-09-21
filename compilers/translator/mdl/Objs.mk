@@ -22,12 +22,20 @@
 # See below for a template of make file.
 
 CAML_INCLUDES=\
- -I +ocamlderive\
+ -I $(MAIN_DIR)/derive\
  -I $(MAIN_DIR)/basics -I $(MAIN_DIR)/configuration\
  -I $(MAIN_DIR)/parsing -I $(MAIN_DIR)/dast\
  -I $(MAIN_DIR)/inheritance -I $(MAIN_DIR)/split\
  -I $(MAIN_DIR)/translation -I $(MAIN_DIR)/genr_block\
  -I $(MAIN_DIR)/compiler -I $(MAIN_DIR)/driver
+
+DERIVE_BYT_OBJS=\
+ lib_print.cmo\
+
+DERIVE_CAML_FILES=\
+ format_printer.mli\
+ lib_print.mli\
+ $(DERIVE_BYT_OBJS:.cmo=.ml)
 
 BASICS_BYT_OBJS=\
  ident_print.cmo\
