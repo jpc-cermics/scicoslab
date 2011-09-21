@@ -21,7 +21,7 @@ include $(ROOT_DIR)/config/Config.mk
 STEPS=\
  simulinklibs\
  test_data\
- basics configuration\
+ derive basics configuration\
  parsing dast inheritance split\
  translation genr_block\
  compiler\

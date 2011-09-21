@@ -25,7 +25,11 @@ GENERATED_BUILTIN_FILES=pervasives.mdi
 
 SUB_DIRS=
 
-all: $(MAIN_DIR)/test_data/$(GENERATED_BUILTIN_FILES)
+default: $(COMPILE)
+
+all: byt bin
+
+byt bin: $(MAIN_DIR)/test_data/$(GENERATED_BUILTIN_FILES)
 
 $(GENERATED_BUILTIN_FILES): $(MATLAB_GENERATOR)
 	$(MATLAB) < $(MATLAB_GENERATOR)

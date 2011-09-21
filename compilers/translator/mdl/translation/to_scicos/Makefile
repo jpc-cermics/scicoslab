@@ -22,21 +22,22 @@ CAML_FILES=\
  lib_pp.mli lib_pp.ml\
  print_mdl_value.ml
 
+# FIXME: To be persued of removed!
 #  mdl_to_scicos.ml
 
 CAMLFILES=$(CAML_FILES)
 CAML_SOURCES=$(CAML_FILES)
 
-CAMLINCLUDES=-I $(MAIN_DIR)/conf -I $(MAIN_DIR)/basics -I $(MAIN_DIR)/parsing
-
 BYT_OBJS=\
-  $(CAML_FILES:.ml=.cmo)
+ $(CAML_FILES:.ml=.cmo)
 BIN_OBJS=$(BYT_OBJS:.cmo=.cmx)
 
 SUB_DIRS=\
-  scicoslab
+ scicoslab
 
 .PHONY: test clean-generated
+
+deafult: $(COMPILE)
 
 all: byt bin
 

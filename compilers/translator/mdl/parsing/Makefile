@@ -29,8 +29,6 @@ CAML_GENERATED_FILES=\
  $(LEX_PARSE_GENERATED_FILES)\
  mdl_ast_print.ml
 
-CAML_INCLUDES=-I +ocamlderive -I $(MAIN_DIR)/basics -I $(MAIN_DIR)/configuration
-
 BYT_OBJS=$(LEX_BYT_OBJS) $(PARSE_BYT_OBJS)
 
 BIN_OBJS=$(BYT_OBJS:.cmo=.cmx)

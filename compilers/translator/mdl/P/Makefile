@@ -21,9 +21,6 @@ include $(MAIN_DIR)/Objs.mk
 
 include ./Objs.mk
 
-CAML_INCLUDES=\
- -I $(MAIN_DIR)/basics
-
 CAMLC_BYT_CONFIG=-w A -warn-error Ae -g $(CAMLC_INCLUDES)
 CAMLC_BIN_CONFIG=-w A -warn-error Ae $(CAMLC_INCLUDES)\
  -unsafe -noassert -inline 10000
@@ -37,6 +34,7 @@ CAML_GENERATED_FILES=\
 
 BYT_OBJS=$(POLISH_BYT_OBJS)
 OTHER_BYT_OBJS=\
+ $(DERIVE_BYT_OBJS)\
  $(BASICS_BYT_OBJS)
 
 BIN_OBJS=$(BYT_OBJS:.cmo=.cmx)
@@ -48,24 +46,29 @@ LINK_BIN_OBJS=$(LINK_BYT_OBJS:.cmo=.cmx)
 
 EXE=polish
 
-SUB_DIRS=
+.PHONY: exebyt exebin
 
 default: $(EXE)
 
-all: $(CAML_GENERATED_FILES) byt bin default
+all: byt bin
 
-byt: $(EXE).byt
+byt: $(CAML_GENERATED_FILES) $(EXE).byt exebyt
+
+bin: $(CAML_GENERATED_FILES) $(EXE).bin exebin
 
 $(EXE).byt: $(BYT_OBJS)
 	$(CAMLC_BYT) -o $(EXE).byt $(LINK_BYT_OBJS)
 
-bin: $(EXE).bin
-
 $(EXE).bin: $(BIN_OBJS)
 	$(CAMLC_BIN) -o $(EXE).bin $(LINK_BIN_OBJS)
 
-$(EXE): $(EXE).bin
+exebyt: $(EXE).byt
+	$(CPC) $(EXE).byt $(EXE)
+
+exebin: $(EXE).bin
 	$(CPC) $(EXE).bin $(EXE)
+
+$(EXE): $(COMPILE)
 
 ast_print.ml: ast.mli
 	$(RM) $@ && \

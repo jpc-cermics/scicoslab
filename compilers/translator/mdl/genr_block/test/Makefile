@@ -31,7 +31,7 @@ BYT_OBJS=$(CAML_FILES:.ml=.cmo)
 BIN_OBJS=$(BYT_OBJS:.cmo=.cmx)
 
 OTHER_BYT_OBJS=\
- lib_print.cmo\
+ $(DERIVE_BYT_OBJS)\
  $(BASICS_BYT_OBJS) $(CONFIGURATION_BYT_OBJS)\
  $(LEX_BYT_OBJS) $(PARSE_BYT_OBJS)\
  $(DAST_BYT_OBJS) $(INHERITANCE_BYT_OBJS) $(SPLIT_BYT_OBJS)\
@@ -45,22 +45,29 @@ LINK_BIN_OBJS=$(LINK_BYT_OBJS:.cmo=.cmx)
 
 EXE=mdl_genr_block
 
+.PHONY: exebyt exebin
+
 default: $(EXE)
 
-all: byt bin default
+all: byt bin
 
-byt: $(EXE).byt
+byt: $(EXE).byt exebyt
+
+bin: $(EXE).bin exebin
 
 $(EXE).byt: $(BYT_OBJS)
 	$(CAML_BYT) -o $(EXE).byt $(LINK_BYT_OBJS)
 
-bin: $(EXE).bin
-
 $(EXE).bin: $(BIN_OBJS)
 	$(CAML_BIN) -o $(EXE).bin $(LINK_BIN_OBJS)
 
-$(EXE): $(EXE).bin
+exebyt: $(EXE).byt
+	$(CPC) $(EXE).byt $(EXE)
+
+exebin: $(EXE).bin
 	$(CPC) $(EXE).bin $(EXE)
+
+$(EXE): $(COMPILE)
 
 test:: $(MDL_FILES) $(EXE)
 	@for i in `cat $(MDL_LIST)`; do\

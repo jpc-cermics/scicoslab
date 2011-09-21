@@ -26,6 +26,8 @@ BIN_OBJS=$(BYT_OBJS:.cmo=.cmx)
 
 SUB_DIRS=test
 
+default: $(COMPILE)
+
 all: byt bin
 
 byt: $(BYT_OBJS)

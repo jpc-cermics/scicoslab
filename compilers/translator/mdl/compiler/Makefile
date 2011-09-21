@@ -24,18 +24,11 @@ CAML_FILES=\
 
 CAML_SOURCES=
 
-CAML_INCLUDES=\
- -I +ocamlderive\
- -I $(MAIN_DIR)/basics -I $(MAIN_DIR)/configuration\
- -I $(MAIN_DIR)/parsing -I $(MAIN_DIR)/dast\
- -I $(MAIN_DIR)/inheritance -I $(MAIN_DIR)/split\
- -I $(MAIN_DIR)/translation -I $(MAIN_DIR)/genr_block
-
 BYT_OBJS=$(COMPILER_BYT_OBJS)
 BIN_OBJS=$(BYT_OBJS:.cmo=.cmx)
 
 OTHER_BYT_OBJS=\
- lib_print.cmo\
+ $(DERIVE_BYT_OBJS)\
  $(BASICS_BYT_OBJS) $(CONFIGURATION_BYT_OBJS)\
  $(LEX_BYT_OBJS) $(PARSE_BYT_OBJS)\
  $(DAST_BYT_OBJS) $(INHERITANCE_BYT_OBJS)\
@@ -49,24 +42,29 @@ LINK_BIN_OBJS=$(LINK_BYT_OBJS:.cmo=.cmx)
 
 EXE=mdl_compile
 
-SUB_DIRS=
+.PHONY: exebyt exebin
 
 default: $(EXE)
 
-all: byt bin default
+all: byt bin
 
-byt: $(EXE).byt
+byt: $(EXE).byt exebyt
+
+bin: $(EXE).bin exebin
 
 $(EXE).byt: $(BYT_OBJS)
 	$(CAML_BYT) -o $(EXE).byt $(LINK_BYT_OBJS)
 
-bin: $(EXE).bin
-
 $(EXE).bin: $(BIN_OBJS)
 	$(CAML_BIN) -o $(EXE).bin $(LINK_BIN_OBJS)
 
-$(EXE): $(EXE).bin
+exebyt: $(EXE).byt
+	$(CPC) $(EXE).byt $(EXE)
+
+exebin: $(EXE).bin
 	$(CPC) $(EXE).bin $(EXE)
+
+$(EXE): $(COMPILE)
 
 test:: $(MDL_FILES)
 	@for i in `cat $(MDL_FILES)`; do \

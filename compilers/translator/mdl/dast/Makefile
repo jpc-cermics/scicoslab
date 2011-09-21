@@ -19,12 +19,6 @@ MAIN_DIR=..
 include $(ROOT_DIR)/config/Config.mk
 include $(MAIN_DIR)/Objs.mk
 
-CAML_INCLUDES=\
- -I +ocamlderive\
- -I $(MAIN_DIR)/basics\
- -I $(MAIN_DIR)/configuration\
- -I $(MAIN_DIR)/parsing
-
 CAML_FILES=$(DAST_CAML_FILES)
 
 CAML_GENERATED_FILES=\
@@ -37,11 +31,13 @@ SUB_DIRS=test
 
 .PHONY: test
 
-all: $(CAML_GENERATED) byt bin
+default: $(COMPILE)
 
-byt: $(BYT_OBJS)
+all: byt bin
 
-bin: $(BIN_OBJS)
+byt: $(CAML_GENERATED) $(BYT_OBJS)
+
+bin: $(CAML_GENERATED) $(BIN_OBJS)
 
 mdl_deep_ast_print.ml: mdl_deep_ast.mli
 

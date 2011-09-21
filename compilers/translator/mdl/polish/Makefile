@@ -21,15 +21,12 @@ include $(MAIN_DIR)/Objs.mk
 
 include $(MAIN_DIR)/Objs.mk
 
-CAML_INCLUDES=\
- -I $(MAIN_DIR)/basics
-
 CAML_BYT_CONFIG=-w A -warn-error Ae -g $(CAML_INCLUDES)
 CAML_BIN_CONFIG=-w A -warn-error Ae $(CAML_INCLUDES)\
  -unsafe -noassert -inline 10000
 
 CAML_FILES=\
- $(POLISH_CAML_FILES)
+ $(POLISH_CAML_FILES)\
 
 CAML_GENERATED_FILES=\
  parser.mli parser.ml\
@@ -38,7 +35,7 @@ CAML_GENERATED_FILES=\
 
 BYT_OBJS=$(POLISH_BYT_OBJS)
 OTHER_BYT_OBJS=\
- $(BASICS_BYT_OBJS)
+ $(BASICS_BYT_OBJS)\
 
 BIN_OBJS=$(BYT_OBJS:.cmo=.cmx)
 
@@ -49,24 +46,29 @@ LINK_BIN_OBJS=$(LINK_BYT_OBJS:.cmo=.cmx)
 
 EXE=polish
 
-SUB_DIRS=
+.PHONY: exebyt exebin
 
 default: $(EXE)
 
-all: $(CAML_GENERATED_FILES) byt bin default
+all: byt bin
 
-byt: $(EXE).byt
+byt: $(EXE).byt exebyt
 
-$(EXE).byt: $(BYT_OBJS)
+bin: $(EXE).bin exebin
+
+$(EXE).byt: $(CAML_GENERATED_FILES) $(BYT_OBJS)
 	$(CAML_BYT) -o $(EXE).byt $(LINK_BYT_OBJS)
 
-bin: $(EXE).bin
-
-$(EXE).bin: $(BIN_OBJS)
+$(EXE).bin: $(CAML_GENERATED_FILES) $(BIN_OBJS)
 	$(CAML_BIN) -o $(EXE).bin $(LINK_BIN_OBJS)
 
-$(EXE): $(EXE).bin
+exebyt: $(EXE).byt
+	$(CPC) $(EXE).byt $(EXE)
+
+exebin: $(EXE).bin
 	$(CPC) $(EXE).bin $(EXE)
+
+$(EXE): $(COMPILE)
 
 lexer.ml: lexer.mll
 

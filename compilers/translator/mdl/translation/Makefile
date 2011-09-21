@@ -24,6 +24,8 @@ CAML_FILES=$(TRANSLATION_CAML_FILES)
 BYT_OBJS=$(TRANSLATION_BYT_OBJS)
 BIN_OBJS=$(BYT_OBJS:.cmo=.cmx)
 
+default: $(COMPILE)
+
 all: byt bin
 
 byt: $(BYT_OBJS)

@@ -36,6 +36,7 @@ ident_print.ml: ident.mli
 	$(CAML_GEN) ident.mli
 name_print.ml: name.mli
 	$(CAML_GEN) name.mli
+# FIXME: $(CAML_GEN) should be able to generate this one!
 #path_print.ml: path.mli
 #	$(CAML_GEN) path.mli
 mdl_basics_print.ml: mdl_basics.mli
