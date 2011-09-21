@@ -11,54 +11,34 @@
 (*                                                                   *)
 (*********************************************************************)
 
-(* $Id: lib_print.ml,v 1.14 2011-09-19 22:39:56 weis Exp $ *)
+(* $Id$ *)
 
-(* Runtime library for pretty-printers generated with ocamlderive.*)
+(* Runtime library for pretty-printers generated with ocamlderive. *)
 
-val print_quoted_string : Format.formatter -> string -> unit
-;;
+open Format_printer;;
 
-val print_quoted_char : Format.formatter -> char -> unit
-;;
+val print_bool : bool Format_printer.printer;;
+val print_quoted_string : string printer;;
+val print_quoted_char : char printer;;
+val print_quoted_int : int printer;;
+val print_quoted_float : float printer;;
 
-val print_quoted_int : Format.formatter -> int -> unit
-;;
+val print_List : ('a, 'a list) printer_lifter;;
+val print_Array : ('a, 'a array) printer_lifter;;
+val print_Option : ('a, 'a option) printer_lifter;;
 
-val print_quoted_float : Format.formatter -> float -> unit
-;;
-
-val print_List :
-  (Format.formatter -> 'a -> unit) -> Format.formatter -> 'a list -> unit
-;;
-
-val print_Array :
-  (Format.formatter -> 'a -> unit) -> Format.formatter -> 'a array -> unit
-;;
-
-val print_Option :
-  (Format.formatter -> 'a -> unit) -> Format.formatter -> 'a option -> unit
-;;
+val print_fun : ('a -> 'b) printer;;
+val print_poly : 'a printer;;
 
 val print_list :
-  (unit, Format.formatter, unit) format ->
-  (Format.formatter -> 'a -> unit) -> Format.formatter -> 'a list -> unit
+  ('a, Format.formatter, unit) format ->
+  ('b, 'b list) printer_lifter
 ;;
-
 val print_array :
-  (unit, Format.formatter, unit) format ->
-  (Format.formatter -> 'a -> unit) -> Format.formatter -> 'a array -> unit
+  ('a, Format.formatter, unit) format ->
+  ('b, 'b array) printer_lifter
 ;;
-
 val print_option :
-  (unit, Format.formatter, unit) format ->
-  (Format.formatter -> 'a -> unit) -> Format.formatter -> 'a option -> unit
-;;
-
-val print_bool : Format.formatter -> bool -> unit
-;;
-
-val print_poly : Format.formatter -> 'a -> unit
-;;
-
-val print_fun : Format.formatter -> 'a -> unit
+  ('a, Format.formatter, unit) format ->
+  ('b, 'b option) printer_lifter
 ;;

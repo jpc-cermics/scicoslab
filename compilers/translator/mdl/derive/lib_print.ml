@@ -11,7 +11,7 @@
 (*                                                                   *)
 (*********************************************************************)
 
-(* $Id: lib_print.ml,v 1.14 2011-09-19 22:39:56 weis Exp $ *)
+(* $Id$ *)
 
 (* Runtime library for pretty-printers generated with ocamlderive.*)
 
