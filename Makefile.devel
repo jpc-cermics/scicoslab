@@ -44,17 +44,17 @@ bannerize_local:
 	  IER=$$? &&\
 	  case $$IER in\
 	   0) ;;\
-	   *) exit 2;;\
+	   *) exit $$IER;;\
 	  esac;\
 	done
 
 bannerize_sub_dirs:
-	for d in $(SUB_DIRS); do\
-	  (cd $$d && $(MAKE) $@);\
+	for dir in $(SUB_DIRS); do\
+	  (cd $$dir && $(MAKE) $@);\
 	  IER=$$? &&\
 	  case $$IER in\
 	   0) ;;\
-	   *) echo "make $@ failed for $$d" && exit 1;;\
+	   *) echo "make $@ failed for $$dir" && exit $$IER;;\
 	  esac;\
 	done
 
