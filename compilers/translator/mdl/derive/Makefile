@@ -11,13 +11,15 @@
 #                                                                     #
 #*********************************************************************#
 
-# $Id: Makefile 4943 2011-09-20 21:21:18Z weis $
+# $Id$
 
 ROOT_DIR=../../../..
 MAIN_DIR=..
 
 include $(ROOT_DIR)/config/Config.mk
 include $(MAIN_DIR)/Objs.mk
+
+CAML_COMP_FLAGS=-warn-error A
 
 CAML_FILES=$(DERIVE_CAML_FILES)
 
