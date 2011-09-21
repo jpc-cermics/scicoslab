@@ -11,7 +11,7 @@
 (*                                                                   *)
 (*********************************************************************)
 
-(* $Id: format_printer.mli,v 1.7 2011-09-19 22:39:56 weis Exp $ *)
+(* $Id$ *)
 
 (** Runtime library for pretty-printers generated with ocamlderive. *)
 
