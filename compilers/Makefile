@@ -24,12 +24,23 @@ EXECUTABLES=\
  xml2translator/XML2Modelica\
  translator/modelica/translation/translator\
  scicosc/paksazi\
- modelicac/modelicac\
- translator/mdl/simport\
+ modelicac/modelicac
+
+IN_PROGRESS=translator/mdl/driver/simport\
 
 .PHONY: all byt bin install clean distclean
 
 all: $(COMPILE)
+	@for file in $(EXECUTABLES); do\
+	  command=$$(basename $$file) &&\
+	  $(CPC) $${file}_$(COMPILE)$(EXE_EXT) $(SRC_INSTALL_DIR)/$${command}$(EXE_EXT);\
+	   IER=$$? &&\
+	   case $$IER in\
+	    0) ;; \
+	    *) echo "Cannot make $@ in sub directory $$d";\
+	       exit $$IER;;\
+	   esac;\
+	done
 
 byt bin:
 	@for d in $(SUB_DIRS); do\
@@ -43,12 +54,16 @@ byt bin:
 	done
 
 install:
+	@if ! test -d $(PREFIX_INSTALL_DIR); then\
+	 (mkdir $(PREFIX_INSTALL_DIR); \
+	  mkdir $(PREFIX_INSTALL_DIR)/bin);\
+	fi;
 	@for file in $(EXECUTABLES); do\
 	  command=$$(basename $$file) &&\
-	  $(CPC) $${file}_$(COMPILE)$(EXE_EXT) $(INSTALL_DIR)/$${command}$(EXE_EXT);\
+	  $(CPC) $${file}_$(COMPILE)$(EXE_EXT) $(PREFIX_INSTALL_DIR)/bin/$${command}$(EXE_EXT);\
 	   IER=$$? &&\
 	   case $$IER in\
-	    0) ;; \
+	    0) ;;\
 	    *) echo "Cannot make $@ in sub directory $$d";\
 	       exit $$IER;;\
 	   esac;\
@@ -66,7 +81,7 @@ clean:
 	done &&\
 	for file in $(EXECUTABLES); do\
 	  command=$$(basename $$file) &&\
-	  $(RM) $(INSTALL_DIR)/$${command}$(EXE_EXT);\
+	  $(RM) $(SRC_INSTALL_DIR)/$${command}$(EXE_EXT);\
 	  IER=$$? &&\
 	  case $$IER in\
 	   0) ;;\
