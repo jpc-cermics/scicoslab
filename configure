@@ -35,7 +35,7 @@ for d in ${SUB_DIRS}; do
   echo "--> Configuring directory $d" &&
   (cd $d &&\
    PREFIX=\"${PREFIX_INSTALL_DIR}\" SRC_ROOT_DIR=\"${SRC_ROOT_DIR}\"\
-   ${SRC_ROOT_DIR}/$d/configure);
+   ${SRC_ROOT_DIR}/$d/configure --prefix=${PREFIX_INSTALL_DIR} );
   ERR=$? &&
   case $ERR in
    0) echo "<-- Directory $SRC_ROOT_DIR/$d configured";;
