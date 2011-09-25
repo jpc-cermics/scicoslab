@@ -32,7 +32,7 @@ default:
 
 bannerize_local:
 	for file in $(LOCAL_FILES_TO_BANNERIZE); do\
-	  $(BH) -bf banner $$file;\
+	  $(BH) -bf banner -bft make $$file;\
 	  IER=$$? &&\
 	  case $$IER in\
 	   0) ;;\

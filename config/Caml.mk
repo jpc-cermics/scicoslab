@@ -1,11 +1,10 @@
 ######################################################################
 #                                                                    #
-#                           Moca                                     #
+#                           ScicosLab                                #
 #                                                                    #
 #          Pierre Weis, INRIA Rocquencourt                           #
-#          Frédéric Blanqui, projet Protheo, INRIA Lorraine          #
 #                                                                    #
-#  Copyright 2005-2008,                                              #
+#  Copyright 2010-2011,                                              #
 #  Institut National de Recherche en Informatique et en Automatique. #
 #  All rights reserved.                                              #
 #                                                                    #
