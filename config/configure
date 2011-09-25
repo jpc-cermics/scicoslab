@@ -18,7 +18,7 @@
 # The script to configure Params.mk to set up the value of INSTALL_DIR.
 
 PREFIX_INSTALL_DIR=${PREFIX}
-SRC_INSTALL_DIR=${SRC_ROOT_DIR}/scilab/bin
+SRC_INSTALL_DIR=${SRC_ROOT_DIR}/scilab
 
 GENERATED=Config.mk
 
