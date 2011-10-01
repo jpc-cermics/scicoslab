@@ -1047,7 +1047,15 @@ function ninnout=under_connection(path_out,prt_out,nout,path_in,prt_in,nin,flagg
   path_out=path_out(k(1)) // "from" block number
   path_in=path_in(k(1))   // "to" block number
 
+  //##
+  codegen=%f
   if isdef('Code_gene_run') then
+    if ~ALL then
+      codegen=%t
+    end
+  end
+
+  if codegen then
     mxwin=maxi(winsid())
     path=path+1 // Consider locally compiled superblock as a superblock
     for k=1:size(path,'*')
@@ -1062,14 +1070,14 @@ function ninnout=under_connection(path_out,prt_out,nout,path_in,prt_in,nin,flagg
     if or(path_in<>path_out) then hilite_obj(path_in),end
     if flagg==1 then
       ninnout=evstr(dialog(['Hilited block(s) have connected ports ';
-		    'with  sizes that cannot be determined by the context';
-		  'what is the size of this link'],'[1,1]'))
+                    'with  sizes that cannot be determined by the context';
+                    'what is the size of this link'],'[1,1]'))
     else 
       ninnout=evstr(dialog(['Hilited block(s) have connected ports ';
-		    'with  types that cannot be determined by the context';
-		    'what is the type of this link'],'1'))
+                    'with  types that cannot be determined by the context';
+                    'what is the type of this link'],'1'))
     end
-	      
+      
     for k=size(path,'*'):-1:1,
       //** select the mxwin+k window and get the handle
       gh_del = scf(mxwin+k);
