@@ -1,17 +1,21 @@
-SHELL = /bin/sh
+.PHONY: default byt bin binary all
+.PHONY: contribs scilex-lib
+.PHONY: clean distclean
+.PHONY: man manclean tests
+.PHONY: install postinstall uninstall autoinstall
+.PHONY: cvsclean
+.PHONY: tarbindist
 
-binary:
+default: bin
+
+byt bin:
 	@if test -f .binary; then \
-		echo "Humm... this is a binary version"; \
 		config/findpath; \
 		(cd scripts; make); \
-		echo "Installation done"; \
 	else \
-		echo "***************************************"; \
-		echo "Humm... this is a source version."; \
-		echo "Please read the README_Unix file first."; \
-		echo "***************************************"; \
-	fi
+	   $(MAKE) all; \
+	fi && \
+	echo "Done"
 
 #SCIDIR=.
 include Path.incl
