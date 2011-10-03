@@ -22,7 +22,7 @@ SUB_DIRS=compilers scilab
 
 .PHONY: default all byt bin install clean distclean
 
-default: all
+default: $(COMPILE)
 
 install all byt bin clean distclean:
 	@for d in $(SUB_DIRS); do\
