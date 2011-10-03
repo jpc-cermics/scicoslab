@@ -28,19 +28,15 @@ EXECUTABLES=\
 
 IN_PROGRESS=translator/mdl/driver/simport\
 
+SRC_INSTALL_DIR=$(SRC_ROOT_DIR)/scilab
+
 .PHONY: all byt bin install clean distclean
 
-all: $(COMPILE)
-	@for file in $(EXECUTABLES); do\
-	  command=$$(basename $$file) &&\
-	  $(CPC) $${file}_$(COMPILE)$(EXE_EXT) $(SRC_INSTALL_DIR)/$${command}$(EXE_EXT);\
-	   IER=$$? &&\
-	   case $$IER in\
-	    0) ;; \
-	    *) echo "Cannot make $@ in sub directory $$d";\
-	       exit $$IER;;\
-	   esac;\
-	done
+.PHONY: all byt bin install install_src clean distclean
+
+default: $(COMPILE)
+
+all: byt bin
 
 byt bin:
 	@for d in $(SUB_DIRS); do\
@@ -51,7 +47,8 @@ byt bin:
 	    *) echo "Cannot make $@ in sub directory $$d";\
 	       exit $$IER;;\
 	   esac;\
-	done
+	done &&\
+	$(MAKE) install_src
 
 install:
 	@if ! test -d $(PREFIX_INSTALL_DIR); then\
@@ -69,7 +66,31 @@ install:
 	   esac;\
 	done
 
-clean:
+install_src:
+	@for file in $(EXECUTABLES); do\
+	  command=$$(basename $$file) &&\
+	  $(CPC) $${file}_$(COMPILE)$(EXE_EXT) $(SRC_INSTALL_DIR)/bin/$${command}$(EXE_EXT);\
+	   IER=$$? &&\
+	   case $$IER in\
+	    0) ;;\
+	    *) echo "Cannot make $@";\
+	       exit $$IER;;\
+	   esac;\
+	done
+
+clean_src:
+	@for file in $(EXECUTABLES); do\
+	  command=$$(basename $$file) &&\
+	  $(RM) $(SRC_INSTALL_DIR)/bin/$${command}$(EXE_EXT);\
+	   IER=$$? &&\
+	   case $$IER in\
+	    0) ;;\
+	    *) echo "Cannot make $@";\
+	       exit $$IER;;\
+	   esac;\
+	done
+
+clean: clean_src
 	@for d in $(SUB_DIRS); do\
 	  (cd $$d && $(MAKE) clean);\
 	  IER=$$? &&\
@@ -85,7 +106,7 @@ clean:
 	  IER=$$? &&\
 	  case $$IER in\
 	   0) ;;\
-	   *) echo "Cannot make $@ in sub directory $$d";\
+	   *) echo "Cannot make $@";\
 	      exit $$IER;;\
 	  esac;\
 	done
