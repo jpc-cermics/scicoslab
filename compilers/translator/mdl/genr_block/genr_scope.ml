@@ -65,7 +65,7 @@ let genr id desc =
     (Si "ymax", Sv y_max);
     (Si "per", Sv per);
     (Si "N", Sv "15");
-    (Si "heritance", Sv "-1");
+    (Si "heritance", Sv "1");
     (Si "nom", Sv name);
   ] in
 
