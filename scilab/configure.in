@@ -1576,6 +1576,8 @@ fi
 # check for WebKit
 #---------------------
 
+HELP_OBJS="helpvoid.o"
+
 if test xx"$with_webkit" = xx; then
    # default value is to check for webkit and use it if found.
    with_webkit=yes
@@ -1609,7 +1611,6 @@ GTKHTML=no
 if test "x${have_webkit}" = "xno" ; then
    ac_save_LIBS="$LIBS"
    LIBS=`pkg-config libgtkhtml-2.0 --cflags --libs`
-   HELP_OBJS=
    AC_CHECK_LIB(gtkhtml-2,html_document_open_stream,[GTKHTML=yes])
    if test "$GTKHTML" = no; then
       AC_MSG_WARN([Could not find webkit or the libgtkhtml-2.0 package.],)
