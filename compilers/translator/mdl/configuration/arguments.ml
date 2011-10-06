@@ -19,25 +19,17 @@ let get_usage () =
   let soft = Configuration.get_software_name () in
   Printf.sprintf
     "Usage: %s [options] <filename>\
-    \n  options are:\
-    \n    -I <directory-name>:\
-    \n       add the directory name argument to the search path for files\
-    \n    -d: trigger debugging\
-    \n    -dparse: trigger parser debugging\
-    \n    -v: set verbose mode\
-    \n    -version: print the version of the running software\
-    \n    -interface-version: print the version of compiled interfaces\
-    \n       compatible with this version of %s\
-    "
-    soft soft
+    \n  options are:"
+    soft
 ;;
 
 let usage () = prerr_endline (get_usage ()); exit 1;;
 
 let print_version () =
+  let soft = Configuration.get_software_name ()
+  and version = Configuration.get_interface_version () in
   Printf.eprintf "%s, version %s\n"
-    (Configuration.get_software_name ())
-    (Configuration.get_software_version ())
+    soft version
 ;;
 
 let print_interface_version () =
@@ -48,22 +40,19 @@ let parse_args () =
   Arg.parse [
     ("-I", Arg.String Path.push,
      "<directory-name>:\
-    \n   add the directory name argument to the search path for files");
+   \n   add the directory name argument to the search path for files");
     ("-dparse", Arg.Unit Configuration.set_parsing_debug,
-     ":\
-    \n   trigger parser debugging");
+     ": trigger parsing debugging");
     ("-d", Arg.Unit Configuration.set_parsing_debug,
-     ":\
-    \n   trigger debugging");
+     ": trigger general debugging");
     ("-v", Arg.Unit Configuration.set_verbose,
-     ":\
-    \n   set verbose mode");
+     ": set the verbose mode");
     ("-version", Arg.Unit print_version,
-     ":\
-    \n   print the version of the running software");
+     ": print the version of simport");
     ("-interface-version", Arg.Unit print_interface_version,
      ":\
-    \n   print the version of interfaces compatible with the running software");
+   \n   print the version of model interfaces compatible with \
+        this version of simport");
   ]
   Configuration.add_implementation_source_file
   (get_usage ())
