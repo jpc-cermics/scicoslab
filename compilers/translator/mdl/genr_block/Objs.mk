@@ -15,15 +15,17 @@
 
 GENR_BLOCK_BYT_OBJS=\
  genr_utilities.cmo\
+ genr_not_yet_translated.cmo\
  genr_aliases.cmo\
  genr_abs.cmo\
  genr_compare_to_constant.cmo genr_compare_to_zero.cmo\
  genr_data_type_conversion.cmo\
  genr_digital_clock.cmo\
- genr_not_yet_translated.cmo\
  genr_discrete_pulse_generator.cmo\
+ genr_merge.cmo\
  genr_relational_operator.cmo\
  genr_scope.cmo\
+ genr_unit_delay.cmo\
  genr_switch.cmo\
  genr_zero_order_hold.cmo\
 
