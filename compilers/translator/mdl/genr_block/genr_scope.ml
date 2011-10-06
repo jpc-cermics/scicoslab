@@ -29,7 +29,7 @@ let list_init n f =
   loop [] n
 ;;
 
-let genr id desc =
+let genr block_id desc =
 
   let get_bound s =
     let ib = Scanf.Scanning.from_string s in
@@ -85,8 +85,8 @@ let genr id desc =
        (clrs :: other_params)) in
 
   list [
-    Instantiate_block (id, scicos_block_type);
-    Set_block_parameters (id, scicos_parameters);
+    Instantiate_block (block_id, scicos_block_type);
+    Set_block_parameters (block_id, scicos_parameters);
   ]
 ;;
 

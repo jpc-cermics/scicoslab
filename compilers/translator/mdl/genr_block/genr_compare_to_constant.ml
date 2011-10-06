@@ -39,7 +39,7 @@ let genr_comparison const block_id desc =
     Genr_utilities.
     add_block_body_in_scsm0 constant_name
       (genr_instructions_for (Explicit_block_type Constant)
-         [Scicos_arg "C", Scicos_value const] [] blk0 desc)
+         [Scicos_arg "C", Scicos_value const] [] Genr_utils.blk0 desc)
       (0, 1) in
 
   let relational =
