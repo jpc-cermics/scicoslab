@@ -46,7 +46,7 @@ let genr id desc =
       let extract_activation =
         let block_body =
           [
-            Instantiate_block (blk0, Sbt "Extract_Activation");
+            Instantiate_block (Genr_utils.blk0, Sbt "Extract_Activation");
           ] in
         add_block_body_in_scsm0 extract_activation_name block_body (2, 1) in
       let split =

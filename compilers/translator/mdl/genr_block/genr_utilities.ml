@@ -386,6 +386,7 @@ let scicos_block_type_for = function
   | Explicit_block_type DiscretePulseGenerator -> Sbt "PULSE_SD"
   | Explicit_block_type From -> Sbt "FROM"
   | Explicit_block_type Gain -> Sbt "GAINBLK"
+  | Explicit_block_type Goto -> Sbt "Goto"
   | Explicit_block_type Ground -> Sbt "Ground_g"
   | Explicit_block_type Inport -> Sbt "IN_f"
   | Explicit_block_type Integrator -> Sbt "INTEGRAL_m"
@@ -399,19 +400,22 @@ let scicos_block_type_for = function
   | Explicit_block_type Switch -> Sbt "SWITCH2_s"
   | Explicit_block_type ZeroOrderHold -> Sbt "SAMPHOLD_m"
   | Explicit_block_type ZeroPole -> Sbt "CLR"
+  | Explicit_block_type UnitDelay -> Sbt "DOLLAR_m"
+  | Explicit_block_type Merge -> Sbt "NRMSOM_f"
   | Explicit_block_type (
-      (WhileIterator|Width|VariableTransportDelay|
-       UnitDelay|UniformRandomNumber|UnaryMinus|Trigonometry|TriggerPort|
+      (  WhileIterator | Width |
+         VariableTransportDelay |
+       UniformRandomNumber|UnaryMinus|Trigonometry|TriggerPort|
        TransportDelay|TransferFcn|ToWorkspace|ToFile|Terminator|SwitchCase|
        SubSystem|Stop|StateSpace|Squeeze|Sin|Signum|SignalViewerScope|
        SignalSpecification|SignalGenerator|SignalConversion|Sensor|Selector|
        Saturate|SampleTimeMath|Rounding|Reshape|Relay|
        Reference|RealImagToComplex|RateTransition|RateLimiter|RandomNumber|
        Quantizer|Probe|PreLookup|Polyval|PermuteDimensions|PMIOPort|
-       PMComponent|MultiPortSwitch|ModelReference|MinMax|Merge|Memory|
+       PMComponent|MultiPortSwitch|ModelReference|MinMax|Memory|
        Math|MagnitudeAngleToComplex|MATLABFcn|LookupNDDirect|Lookup2D|Lookup|
        Logic|InportShadow|InitialCondition|If|HitCross|
-       GotoTagVisibility|Goto|FromWorkspace|FromFile|FrameConversion|
+       GotoTagVisibility|FromWorkspace|FromFile|FrameConversion|
        ForIterator|Fcn|EnablePort|ElementaryMath|DotProduct|Display|
        DiscreteZeroPole|DiscreteTransferFcn|DiscreteStateSpace|
        DiscreteIntegrator|DiscreteFir|DiscreteFilter|
@@ -734,4 +738,3 @@ let new_super_block () =
   let block_id = Mdl_translation.new_genr_block_ident () in
   scsm_id, block_id
 ;;
-
