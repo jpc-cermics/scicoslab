@@ -87,6 +87,33 @@ add_scicos_translation
   []
 ;;
 
+(** Simulink block [Goto] *)
+
+let get_visibility = function
+  | [ "local" ] -> "1"
+  | [ "scoped" ] -> "2"
+  | [ "global" ] -> "3"
+  | [ s ] ->
+    Say.warning (Printf.sprintf
+      "Goto block translation: unexpected visibility %s\n\
+       Choosing local as visibility tag" s);
+    "1"
+  | _ -> assert false in
+
+add_scicos_translation
+  (simulink_block_type Goto)
+  [
+    (Scicos_arg "tag", Simulink_arg "GotoTag");
+    (Scicos_arg "tagvis",
+      Simulink_arg_fun ([
+       Simulink_arg "TagVisibility";
+      ], get_visibility)
+    );
+    (Scicos_arg "BS", Scicos_value "1");
+  ]
+  []
+;;
+
 (** Simulink block [Gain] *)
 let get_gain = function
   | [ g; mul; ] ->
