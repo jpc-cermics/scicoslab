@@ -24,9 +24,21 @@ SUB_DIRS=compilers scilab
 
 default: $(COMPILE)
 
-install all byt bin clean distclean:
+all byt bin clean distclean:
 	@for d in $(SUB_DIRS); do\
 	   (cd $$d && $(MAKE) $@);\
+	   IER=$$? &&\
+	   case $$IER in\
+	    0) ;;\
+	    *) echo "Cannot make $@ in sub directory $$d";\
+	      exit $$IER;;\
+	   esac;\
+	done
+
+install:
+	@for d in $(SUB_DIRS); do\
+	   (cd $$d &&\
+	    PREFIX=\"${PREFIX_INSTALL_DIR}\" $(MAKE) $@);\
 	   IER=$$? &&\
 	   case $$IER in\
 	    0) ;;\
