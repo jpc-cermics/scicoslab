@@ -1,10 +1,19 @@
 2011-03-29
 
-Revoir les arguments du bloc Scope.
+
+../driver/simport -I ../test_data ../test_data/explicite/crane_backup.mdl > crane_backup.sci
+grep ? crane_backup.sci | wc -l
+628
+
 Utiliser la techno scicos_block_parameters pour les blocs complexes avec
        fichier genr_ associé.
+
 Mettre le fichier genr_utilities dans le répertoire translation et l'utiliser
        pour la traduction.
+
+2011-10-06
+
+Done: Revoir les arguments du bloc Scope.
 
 2011-03-24
 
