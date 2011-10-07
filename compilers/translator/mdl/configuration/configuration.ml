@@ -62,7 +62,7 @@ let compiled_interface_file_name fname =
   interface_name fname ^ interface_compiled_file_suffix
 ;;
 
-let pervasives_name = "pervasives";;
+let pervasives_name = "mdl_pervasives";;
 let pervasives_interface_source_file =
   pervasives_name ^ interface_source_file_suffix
 ;;
