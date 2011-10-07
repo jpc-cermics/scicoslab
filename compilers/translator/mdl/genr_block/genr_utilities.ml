@@ -391,18 +391,19 @@ let scicos_block_type_for = function
   | Explicit_block_type Ground -> Sbt "Ground_g"
   | Explicit_block_type Inport -> Sbt "IN_f"
   | Explicit_block_type Integrator -> Sbt "INTEGRAL_m"
+  | Explicit_block_type Merge -> Sbt "NRMSOM_f"
   | Explicit_block_type Mux -> Sbt "MUX"
   | Explicit_block_type Outport -> Sbt "OUT_f"
   | Explicit_block_type Product -> Sbt "PRODUCT"
+  | Explicit_block_type Ramp -> Sbt "RAMP"
   | Explicit_block_type RelationalOperator -> Sbt "RELATIONALOP"
   | Explicit_block_type Scope -> Sbt "CSCOPE"
   | Explicit_block_type Step -> Sbt "STEP_FUNC"
   | Explicit_block_type Sum -> Sbt "SUMMATION"
   | Explicit_block_type Switch -> Sbt "SWITCH2_s"
+  | Explicit_block_type UnitDelay -> Sbt "DOLLAR_m"
   | Explicit_block_type ZeroOrderHold -> Sbt "SAMPHOLD_m"
   | Explicit_block_type ZeroPole -> Sbt "CLR"
-  | Explicit_block_type UnitDelay -> Sbt "DOLLAR_m"
-  | Explicit_block_type Merge -> Sbt "NRMSOM_f"
   | Explicit_block_type (
       (  WhileIterator | Width |
          VariableTransportDelay |
