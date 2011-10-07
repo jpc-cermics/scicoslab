@@ -366,6 +366,16 @@ add_scicos_translation
   []
 ;;
 
+(** Simulink block [Terminator] *)
+add_scicos_translation
+  (simulink_block_type Mdl_block_types.Terminator)
+  [
+    (Scicos_arg "in", Scicos_value "1");
+  ]
+  []
+;;
+
+
 (** Simulink block [ZeroPole] *)
 let get_num = function
   | [ gain; zeros; ] ->
