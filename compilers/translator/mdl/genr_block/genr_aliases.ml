@@ -270,6 +270,18 @@ add_conditional_translation
   []
 ;;
 
+(** Simulink block [Ramp] *)
+add_scicos_translation
+  (simulink_block_type Ramp)
+  [
+    (Scicos_arg "slope", Simulink_arg "slope");
+    (Scicos_arg "stt", Simulink_arg "start");
+    (Scicos_arg "iout", Simulink_arg "X0");
+  ]
+  []
+;;
+
+
 (** Fake Simulink block [Split] *)
 add_scicos_equivalent (simulink_block_source_type "Split")
 ;;
