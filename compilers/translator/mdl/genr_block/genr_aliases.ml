@@ -269,7 +269,7 @@ add_conditional_translation
 
 (** Simulink block [Ramp] *)
 add_scicos_translation
-  (simulink_block_type Ramp)
+  (simulink_block_source_type "Ramp")
   [
     (Scicos_arg "slope", Simulink_arg "slope");
     (Scicos_arg "stt", Simulink_arg "start");
