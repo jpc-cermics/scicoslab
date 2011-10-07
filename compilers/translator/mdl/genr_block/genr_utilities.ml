@@ -31,6 +31,15 @@ let fatal_error s =
   Say.fatal_error (Printf.sprintf "in basic block translation, %s" s)
 ;;
 
+let wrong_type ident s ty =
+  Say.fatal_error
+    (Printf.sprintf
+       "identifier %s is bound to %S, which is not of type %s"
+       ident s ty)
+;;
+
+(** {6 Simulink value retrieving and convertion functions} *)
+
 let raw_get_value desc =
   let bindings = Hash_table.bindings desc.block_arguments in
   fun ident ->
@@ -45,13 +54,6 @@ let get_value desc ident =
       (Printf.sprintf
          "identifier %s was not found in the block list of arguments"
          ident)
-;;
-
-let wrong_type ident s ty =
-  Say.fatal_error
-    (Printf.sprintf
-       "identifier %s is bound to %S, which is not of type %s"
-       ident s ty)
 ;;
 
 let scicos_string ident = function
@@ -169,6 +171,9 @@ let get_relop desc relop =
   | s ->
     fatal_error (Printf.sprintf "Unknown comparison operator %S" s)
 ;;
+
+(** {6 Simulink to Scicos type correspondance} *)
+
 
 let scicos_out_data_type = function
   | Mdl_deep_ast.Deep_string "double" -> "1"
@@ -319,6 +324,8 @@ let add_event_link scsm_id src_name src_port dst_name dst_port points =
 let add_event_link_in_scsm0 = add_event_link Genr_utils.scsm0
 ;;
 
+(** {6 Ubiquitous identificators value retrieving functions} *)
+
 let get_zero_crossing desc =
   let zero_cross =
     try raw_get_value_bool desc "ZeroCross" with
@@ -361,13 +368,6 @@ let get_saturation desc =
         using default (no zero crossing)";
       false in
   scicos_out_bool saturation
-;;
-
-let create_empty_scsm scsm_id _nin _nout diagram_name =
-  [
-    Instantiate_diagram scsm_id;
-    Set_diagram_name (scsm_id, diagram_name);
-  ]
 ;;
 
 (** Translation of simulink blocks that are just aliases for scicos blocks *)
@@ -518,7 +518,7 @@ let genr_code_for simulink_block_type =
   genr_code_for_scicos_block_type ty
 ;;
 
-(* Registering utilities *)
+(* Translation registering utilities *)
 let add_scicos_translation simulink_block_type args code =
   let genr = genr_code_for simulink_block_type args code in
   Genr_block.add_translator simulink_block_type genr
@@ -529,10 +529,12 @@ let add_scicos_equivalent block_type =
 ;;
 
 let add_conditional_translation simulink_block_type
-    get_block_type_args args code =
+    get_block_type_and_block_args args code =
+
   let genr block_id desc =
     let scicos_block_type_for, scicos_args =
-      get_block_type_args (List.map (get_scicos_block_value desc) args) in
+      get_block_type_and_block_args
+        (List.map (get_scicos_block_value desc) args) in
     genr_code_for_scicos_block_type
       scicos_block_type_for scicos_args code block_id desc in
   Genr_block.add_translator simulink_block_type genr
@@ -707,6 +709,14 @@ let convert scsm_id block_id block_name out_data_type saturation orig =
 
 let convert_in_scsm0 = convert Genr_utils.scsm0 Genr_utils.blk0
 ;;
+
+(*let create_empty_scsm scsm_id _nin _nout diagram_name =
+  [
+    Instantiate_diagram scsm_id;
+    Set_diagram_name (scsm_id, diagram_name);
+  ]
+;;
+*)
 
 let super_block_in scsm_id block_id body =
   let prelude = [
