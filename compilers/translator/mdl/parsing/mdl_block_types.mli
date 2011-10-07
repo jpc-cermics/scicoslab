@@ -88,6 +88,7 @@ type block_type =
    | Probe
    | Product
    | Quantizer
+   | Ramp
    | RandomNumber
    | RateLimiter
    | RateTransition

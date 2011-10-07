@@ -93,6 +93,7 @@ let string_of_block_type = function
   | Probe -> "Probe"
   | Product -> "Product"
   | Quantizer -> "Quantizer"
+  | Ramp -> "Ramp"
   | RandomNumber -> "RandomNumber"
   | RateLimiter -> "RateLimiter"
   | RateTransition -> "RateTransition"
