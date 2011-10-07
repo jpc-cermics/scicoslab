@@ -87,6 +87,16 @@ add_scicos_translation
   []
 ;;
 
+(** Simulink block [GotoTagVisibility] *)
+
+add_scicos_translation
+  (simulink_block_type GotoTagVisibility)
+  [
+    (Scicos_arg "tag", Simulink_arg "GotoTag");
+  ]
+  []
+;;
+
 (** Simulink block [Goto] *)
 
 let get_visibility = function
