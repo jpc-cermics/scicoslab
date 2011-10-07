@@ -386,7 +386,8 @@ let scicos_block_type_for = function
   | Explicit_block_type DiscretePulseGenerator -> Sbt "PULSE_SD"
   | Explicit_block_type From -> Sbt "FROM"
   | Explicit_block_type Gain -> Sbt "GAINBLK"
-  | Explicit_block_type Goto -> Sbt "Goto"
+  | Explicit_block_type Goto -> Sbt "GOTO"
+  | Explicit_block_type GotoTagVisibility -> Sbt "GotoTagVisibility"
   | Explicit_block_type Ground -> Sbt "Ground_g"
   | Explicit_block_type Inport -> Sbt "IN_f"
   | Explicit_block_type Integrator -> Sbt "INTEGRAL_m"
@@ -414,8 +415,7 @@ let scicos_block_type_for = function
        Quantizer|Probe|PreLookup|Polyval|PermuteDimensions|PMIOPort|
        PMComponent|MultiPortSwitch|ModelReference|MinMax|Memory|
        Math|MagnitudeAngleToComplex|MATLABFcn|LookupNDDirect|Lookup2D|Lookup|
-       Logic|InportShadow|InitialCondition|If|HitCross|
-       GotoTagVisibility|FromWorkspace|FromFile|FrameConversion|
+       Logic|InportShadow|InitialCondition|If|HitCross|FromWorkspace|FromFile|FrameConversion|
        ForIterator|Fcn|EnablePort|ElementaryMath|DotProduct|Display|
        DiscreteZeroPole|DiscreteTransferFcn|DiscreteStateSpace|
        DiscreteIntegrator|DiscreteFir|DiscreteFilter|
