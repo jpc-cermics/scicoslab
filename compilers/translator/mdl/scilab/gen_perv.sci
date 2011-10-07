@@ -57,8 +57,8 @@ for l=libs'
 end
 
 txt($+1)="}";
-mdelete("cospervasive.mdi")
-write('cospervasive.mdi',txt)
+mdelete("scicos_pervasives.mdi")
+write('scicos_pervasives.mdi',txt)
 
 function [params,descr,itemhelps,types]=get_params(fun)
  if type(fun)==10 then execstr("fun="+fun),end
