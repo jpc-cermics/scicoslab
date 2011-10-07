@@ -17,6 +17,18 @@ open Genr_utilities;;
 open Mdl_basics_explicit_ast;;
 open Instructions;;
 
+(** A List.replicate function. *)
+let list_replicate n x =
+
+  let rec loop accu = function
+  | 0 -> accu
+  | n -> loop (x :: accu) (n - 1) in
+
+  if n < 0 then
+    invalid_arg (Printf.sprintf "list_replicate: negative argument %d" n) else
+  loop [] n
+;;
+
 let add_scicos_translation =
   Genr_utilities.add_scicos_translation
 ;;
@@ -197,73 +209,58 @@ let get_sign_string accu =
   Printf.sprintf "[ %s ]" (String.concat ", " accu)
 ;;
 
-let list_replicate n x =
+let get_sign inputs =
 
-  let rec loop accu = function
-  | 0 -> accu
-  | n -> loop (x :: accu) (n - 1) in
+  let ib = Scanf.Scanning.from_string inputs in
 
-  if n < 0 then
-    invalid_arg (Printf.sprintf "list_replicate: negative argument %d" n) else
-  loop [] n
-;;
+  if Scanf.Scanning.end_of_input ib then
+    Say.fatal_error "Block Product with empty Inputs argument" else
 
-let get_sign = function
+  let rec loop accu =
+    if Scanf.Scanning.end_of_input ib then List.rev accu else
+    Scanf.bscanf ib "%c" (function
+    | '*' -> loop ("+1" :: accu)
+    | '/' -> loop ("-1" :: accu)
+    | c ->
+      Say.warning (Printf.sprintf
+        "Product block translation: unexpected character \
+         %C in Inputs argument"
+        c);
+      loop accu) in
+
+  Scanf.bscanf ib "%0c" (function
+  | '*' | '/' -> get_sign_string (loop [])
+  | '0' .. '9' ->
+    Scanf.bscanf ib "%d" (function n ->
+      get_sign_string (list_replicate n "+1")
+    )
+  | _ -> get_sign_string [ inputs; ]
+  ) in
+
+let get_scicos_block_type_and_block_args = function
   | [ inputs; ty; ] ->
     if ty <> "1" || ty <> "-1" then
       Say.warning "Block Product only works for doubles, using doubles";
 
-    let ib = Scanf.Scanning.from_string inputs in
+    if inputs = "/" then begin
+      Say.warning
+        "Block Product with only one \"/\" argument, using scicos \
+         block INVBLK";
 
-    let rec loop accu =
-      if Scanf.Scanning.end_of_input ib then List.rev accu else
-      Scanf.bscanf ib "%c" (function
-      | '*' -> loop ("+1" :: accu)
-      | '/' -> loop ("-1" :: accu)
-      | c ->
-        Say.warning (Printf.sprintf
-          "Product block translation: unexpected character \
-           %C in Inputs argument"
-          c);
-        loop accu) in
-
-    if Scanf.Scanning.end_of_input ib then
-      Say.fatal_error "Block Product with empty Inputs argument" else
-    Scanf.bscanf ib "%0c" (function
-    | '*' | '/' -> get_sign_string (loop [])
-    | '0' .. '9' ->
-      Scanf.bscanf ib "%d" (function n ->
-        get_sign_string (list_replicate n "+1")
-      )
-    | _ -> get_sign_string [ inputs; ]
-    )
-
+      Sbt "INVBLK", [ ]
+    end else
+      scicos_block_type_for (simulink_block_type Product),
+      [ (Scicos_arg "sgn",
+         Scicos_value (get_sign inputs));
+        (*
+           (Scicos_arg "satur", Simulink_arg_bool "SaturateOnIntegerOverflow");
+        *)
+      ]
   | _ -> assert false in
-
-let get_scicos_block_type_args = function
-  | [ inputs; ty; ] when inputs = "/" ->
-    if ty <> "1" || ty <> "-1" then
-      Say.warning "Block Product only works for doubles, using doubles";
-
-    Say.warning
-      "Block Product with only one \"/\" argument, using scicos \
-       block INVBLK";
-    Sbt "INVBLK",
-    [
-      (* *)
-    ]
-  | args ->
-    scicos_block_type_for (simulink_block_type Product),
-    [ (Scicos_arg "sgn",
-       Scicos_value (get_sign args));
-      (*
-      (Scicos_arg "satur", Simulink_arg_bool "SaturateOnIntegerOverflow");
-      *)
-    ] in
 
 add_conditional_translation
   (simulink_block_type Product)
-  get_scicos_block_type_args [
+  get_scicos_block_type_and_block_args [
      Simulink_arg "Inputs";
      Simulink_arg_out_data_type;
   ]
@@ -291,6 +288,42 @@ add_scicos_translation
   (simulink_block_source_type "SRFlipFlop")
   [
     (Scicos_arg "init", Simulink_arg "initial_condition");
+  ]
+  []
+;;
+
+let is_empty s =
+  let ib = Scanf.Scanning.from_string s in
+  Scanf.Scanning.end_of_input ib ||
+  let k _ _ = false in
+  Scanf.kscanf ib k " [ ] " true
+;;
+
+(** Simulink block [StateSpace] *)
+let get_scicos_block_type_and_block_args = function
+  | [ a; ] ->
+    if is_empty a
+    then
+      Sbt "GAINBLK",
+      [
+        Scicos_arg "gain", Simulink_arg "D";
+        Scicos_arg "over", Scicos_value "0";
+      ]
+    else
+      Sbt "CLSS",
+      [
+        (Scicos_arg "A", Simulink_arg "A");
+        (Scicos_arg "B", Simulink_arg "B");
+        (Scicos_arg "C", Simulink_arg "C");
+        (Scicos_arg "D", Simulink_arg "D");
+        (Scicos_arg "x0", Simulink_arg "X0");
+      ]
+  | _ -> assert false in
+
+add_conditional_translation
+  (simulink_block_type StateSpace)
+  get_scicos_block_type_and_block_args [
+     Simulink_arg "A";
   ]
   []
 ;;
