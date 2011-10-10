@@ -35,17 +35,17 @@ function [y,x]=csim(u,dt,sl,x0,tol)
   if rhs<3 then error(39),end
   sltyp=typeof(sl)
   if and(sltyp<>['state-space' 'rational']) then 
-    error(msprintf(_("%s: Wrong type for input argument #%d: %s data structure expected.\n"),"csim",3,"syslin"))
+    error("csim: Invalid input parameter (3rd)")
   end
   if sltyp=='rational' then sl=tf2ss(sl),end
   if sl.dt<>'c' then 
     warning(msprintf(("%s: Input argument %d is assumed continuous time.\n"),"csim",1));
-  end
+   end
   //
   [a,b,c,d]=sl(2:5);
   if type(d)==2&degree(d)>0 then 
     d=coeff(d,0);
-    warning(msprintf(("%s: Direct feedthrough set to its zero degree coefficient.\n"),"csim"));
+    warning(msprintf(("%s: Direct feedthrough D set to its zero degree coefficient.\n"),"csim"));
   end
   [maxx,mb]=size(d);
   [ma,mbxx]=size(a);
