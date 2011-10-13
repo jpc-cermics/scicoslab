@@ -87,7 +87,7 @@ add_scicos_equivalent (simulink_block_source_type "DFlipFlop")
 
 (** Simulink block [Display] *)
 
-let get_scicos_block_type_and_block_args format floating decimation =
+let get_scicos_block_type_and_block_args _desc format floating decimation =
 
   let scicos_block_type = scicos_block_type_for (simulink_block_type Display) in
 
@@ -226,8 +226,7 @@ add_scicos_translation
 ;;
 
 (** Simulink block [Logic] *)
-let get_scicos_logical_operator st op =
-  if st = else
+let get_scicos_logical_operator op =
   match op with
   | "AND" -> 0
   | "OR" -> 1
@@ -344,7 +343,7 @@ let get_sign inputs =
   | _ -> get_sign_string [ inputs; ]
   ) in
 
-let get_scicos_block_type_and_block_args inputs ty =
+let get_scicos_block_type_and_block_args _desc inputs ty =
   if ty <> "1" || ty <> "-1" then
     Say.warning "Block Product only works for doubles, using doubles";
 
@@ -403,7 +402,7 @@ let is_empty s =
 ;;
 
 (** Simulink block [StateSpace] *)
-let get_scicos_block_type_and_block_args a =
+let get_scicos_block_type_and_block_args _desc a =
   if is_empty a
   then
     Sbt "GAINBLK",
