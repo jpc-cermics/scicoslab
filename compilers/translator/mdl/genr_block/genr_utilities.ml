@@ -384,6 +384,7 @@ let scicos_block_type_for = function
   | Explicit_block_type Derivative -> Sbt "DERIV"
   | Explicit_block_type DigitalClock -> Sbt "TIME_f"
   | Explicit_block_type DiscretePulseGenerator -> Sbt "PULSE_SD"
+  | Explicit_block_type Display -> Sbt "AFFICH_m"
   | Explicit_block_type From -> Sbt "FROM"
   | Explicit_block_type Gain -> Sbt "GAINBLK"
   | Explicit_block_type Goto -> Sbt "GOTO"
@@ -391,6 +392,7 @@ let scicos_block_type_for = function
   | Explicit_block_type Ground -> Sbt "Ground_g"
   | Explicit_block_type Inport -> Sbt "IN_f"
   | Explicit_block_type Integrator -> Sbt "INTEGRAL_m"
+  | Explicit_block_type Logic -> Sbt "LOGICAL_OP"
   | Explicit_block_type Merge -> Sbt "NRMSOM_f"
   | Explicit_block_type Mux -> Sbt "MUX"
   | Explicit_block_type Outport -> Sbt "OUT_f"
@@ -401,6 +403,8 @@ let scicos_block_type_for = function
   | Explicit_block_type Sum -> Sbt "SUMMATION"
   | Explicit_block_type Switch -> Sbt "SWITCH2_s"
   | Explicit_block_type Terminator -> Sbt "MUX"
+  | Explicit_block_type TransferFcn -> Sbt "CLR"
+  | Explicit_block_type TransportDelay -> Sbt "TIME_DELAY"
   | Explicit_block_type UnitDelay -> Sbt "DOLLAR_m"
   | Explicit_block_type ZeroOrderHold -> Sbt "SAMPHOLD_m"
   | Explicit_block_type ZeroPole -> Sbt "CLR"
@@ -408,7 +412,7 @@ let scicos_block_type_for = function
       (  WhileIterator | Width |
          VariableTransportDelay |
        UniformRandomNumber|UnaryMinus|Trigonometry|TriggerPort|
-       TransportDelay|TransferFcn|ToWorkspace|ToFile|SwitchCase|
+       ToWorkspace|ToFile|SwitchCase|
        SubSystem|Stop|StateSpace|Squeeze|Sin|Signum|SignalViewerScope|
        SignalSpecification|SignalGenerator|SignalConversion|Sensor|Selector|
        Saturate|SampleTimeMath|Rounding|Reshape|Relay|
@@ -416,8 +420,8 @@ let scicos_block_type_for = function
        Quantizer|Probe|PreLookup|Polyval|PermuteDimensions|PMIOPort|
        PMComponent|MultiPortSwitch|ModelReference|MinMax|Memory|
        Math|MagnitudeAngleToComplex|MATLABFcn|LookupNDDirect|Lookup2D|Lookup|
-       Logic|InportShadow|InitialCondition|If|HitCross|FromWorkspace|FromFile|FrameConversion|
-       ForIterator|Fcn|EnablePort|ElementaryMath|DotProduct|Display|
+       InportShadow|InitialCondition|If|HitCross|FromWorkspace|FromFile|FrameConversion|
+       ForIterator|Fcn|EnablePort|ElementaryMath|DotProduct|
        DiscreteZeroPole|DiscreteTransferFcn|DiscreteStateSpace|
        DiscreteIntegrator|DiscreteFir|DiscreteFilter|
        DeadZone|DataStoreWrite|
@@ -436,6 +440,7 @@ let scicos_block_type_for = function
   | Explicit_block_source_type "DLatch" -> Sbt "DLATCH"
   | Explicit_block_source_type "Ramp" -> Sbt "Ramp"
   | Explicit_block_source_type "JKFlipFlop" -> Sbt "JKFLIPFLOP"
+  | Explicit_block_source_type "Manual Switch" -> Sbt "TKSWITCH"
   | Explicit_block_source_type "Split" -> Sbt "SPLIT_f"
   | Explicit_block_source_type "SRFlipFlop" -> Sbt "SRFLIPFLOP"
   | Explicit_block_source_type ty ->
@@ -454,7 +459,14 @@ type scicos_block_value =
   | Simulink_arg_sample_time
   | Simulink_arg_out_data_type
   | Simulink_arg_zero_crossing
-  | Simulink_arg_fun of scicos_block_value list * (string list -> string)
+  | Simulink_arg_fun1 of
+      (string -> string) * scicos_block_value
+  | Simulink_arg_fun2 of
+      (string -> string -> string) * scicos_block_value  * scicos_block_value
+  | Simulink_arg_fun3 of
+      (string -> string -> string -> string) *
+      scicos_block_value * scicos_block_value * scicos_block_value
+  | Simulink_arg_fun of (string list -> string) * scicos_block_value list
   | Scicos_value of string
 ;;
 
@@ -478,7 +490,14 @@ let get_scicos_block_value desc =
       get_out_data_type desc
     | Simulink_arg_zero_crossing ->
       get_zero_crossing desc
-    | Simulink_arg_fun (args, get_fun) ->
+    | Simulink_arg_fun1 (get_fun, arg) ->
+      get_fun (get_block_value arg)
+    | Simulink_arg_fun2 (get_fun, arg1, arg2) ->
+      get_fun (get_block_value arg1) (get_block_value arg2)
+    | Simulink_arg_fun3 (get_fun, arg1, arg2, arg3) ->
+      get_fun
+        (get_block_value arg1) (get_block_value arg2) (get_block_value arg3)
+    | Simulink_arg_fun (get_fun, args) ->
       get_fun (List.map get_block_value args)
     | Scicos_value s -> s in
 
@@ -506,17 +525,17 @@ let genr_instructions_for block_type =
     add_set_block_parameters args code block_id desc
 ;;
 
-let genr_code_for_scicos_block_type ty =
+let genr_code_for_scicos_block_type scicos_ty =
   fun args code block_id desc ->
     list (
-      Instantiate_block (block_id, ty) ::
+      Instantiate_block (block_id, scicos_ty) ::
       add_set_block_parameters args code block_id desc
     )
 ;;
 
 let genr_code_for simulink_block_type =
-  let ty = scicos_block_type_for simulink_block_type in
-  genr_code_for_scicos_block_type ty
+  let scicos_ty = scicos_block_type_for simulink_block_type in
+  genr_code_for_scicos_block_type scicos_ty
 ;;
 
 (* Translation registering utilities *)
@@ -529,17 +548,62 @@ let add_scicos_equivalent block_type =
   add_scicos_translation block_type [] []
 ;;
 
-let add_conditional_translation simulink_block_type
-    get_block_type_and_block_args args code =
+let add_scicos_conditional_translation_gen applyer
+    simulink_block_type
+    get_block_type_and_block_args
+    args code =
+
+  let genr block_id desc =
+    let scicos_block_type, scicos_args =
+      applyer get_block_type_and_block_args desc args in
+    genr_code_for_scicos_block_type
+      scicos_block_type scicos_args code block_id desc in
+  Genr_block.add_translator simulink_block_type genr
+;;
+
+let add_scicos_conditional_translation1 =
+  let applyer get_block_type_and_block_args desc arg =
+    get_block_type_and_block_args desc (get_scicos_block_value desc arg) in
+  add_scicos_conditional_translation_gen applyer
+;;
+
+let add_scicos_conditional_translation2 =
+  let applyer get_scicos_block_type_and_block_args desc (arg1, arg2) =
+    get_scicos_block_type_and_block_args desc
+      (get_scicos_block_value desc arg1)
+      (get_scicos_block_value desc arg2) in
+  add_scicos_conditional_translation_gen applyer
+;;
+
+let add_scicos_conditional_translation3 =
+  let applyer get_scicos_block_type_and_block_args desc (arg1, arg2, arg3) =
+    get_scicos_block_type_and_block_args desc
+      (get_scicos_block_value desc arg1)
+      (get_scicos_block_value desc arg2)
+      (get_scicos_block_value desc arg3) in
+  add_scicos_conditional_translation_gen applyer
+;;
+
+let add_scicos_conditional_translation =
+  let applyer get_scicos_block_type_and_block_args desc args =
+    get_scicos_block_type_and_block_args desc
+      (List.map (get_scicos_block_value desc) args) in
+  add_scicos_conditional_translation_gen applyer
+;;
+
+(*
+let add_scicos_conditional_translation simulink_block_type
+    get_scicos_block_type_and_block_args args code =
 
   let genr block_id desc =
     let scicos_block_type_for, scicos_args =
-      get_block_type_and_block_args
+      get_scicos_block_type_and_block_args desc
         (List.map (get_scicos_block_value desc) args) in
     genr_code_for_scicos_block_type
       scicos_block_type_for scicos_args code block_id desc in
   Genr_block.add_translator simulink_block_type genr
 ;;
+*)
 
 let absi_body block_id zcr =
   let scicos_block_type =
