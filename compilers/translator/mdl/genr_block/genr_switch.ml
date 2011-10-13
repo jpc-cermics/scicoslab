@@ -41,15 +41,15 @@ let genr id desc =
 
   let rec get_op criteria =
     match criteria with
-    | _ when criteria = default_criteria -> 0
+    | c when c = default_criteria -> 0
     | "u2 > Threshold" -> 1
     | "u2 ~= 0" -> 2
-    | s ->
+    | c ->
       Genr_utilities.warning
         (Printf.sprintf
            "Unsupported criterion in Switch block: \
             using %S instead of %S."
-           default_criteria s);
+           default_criteria c);
       get_op default_criteria in
 
   let op = get_op criteria in
