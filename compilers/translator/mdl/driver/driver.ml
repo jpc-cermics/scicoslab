@@ -15,10 +15,13 @@
 
 open Configuration;;
 
-let treat_file ppf fname =
-  let code = Mdl_to_code.read_mdl_file fname in
-  Format.fprintf ppf "%a@."
-    Code_to_scicoslab.print_translated_file code
+let treat_file _ppf fname =
+  if Configuration.is_implementation_source_file_name fname then begin
+    Mdl_compile.compile fname;
+    Mdl_compile.translate_implementation_compiled_file
+      (Configuration.implementation_compiled_file_name fname);
+  end else
+    Mdl_compile.compile fname;
 ;;
 
 let do_compile = Main_gen.do_phase "compil" treat_file;;

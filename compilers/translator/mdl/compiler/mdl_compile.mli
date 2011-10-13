@@ -29,6 +29,8 @@ val read_implementation_compiled_file : Path.file_name ->
   Mdl_explicit_ast.explicit_mdl_file
 ;;
 
-val compile :
-  Path.file_name -> unit
+val translate_implementation_compiled_file : Path.file_name -> unit
+;;
+
+val compile : Path.file_name -> unit
 ;;

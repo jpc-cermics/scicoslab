@@ -13,6 +13,6 @@
 
 (* $Id$ *)
 
-val compile_model : 
+val compile_model :
   Mdl_implementation_explicit_ast.explicit_model -> Instructions.code
 ;;
