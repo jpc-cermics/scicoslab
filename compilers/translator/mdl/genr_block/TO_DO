@@ -1,3 +1,11 @@
+2011-10-11
+
+* genr_switch.ml should disappear: simulink block Switch is an alias for
+  scicoslab SWITCH2_s:
+* genr_logic.ml should also disappear, if nxor is treated normally, i.e. the
+  scicoslab LOGICAL_OP block is extended to deal with operator
+  nxor; then Logic is LOGICAL_OP with parameter rule bound to block.Operator
+
 2011-03-29
 
 
