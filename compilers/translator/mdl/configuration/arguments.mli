@@ -13,6 +13,15 @@
 
 (* $Id$ *)
 
+type error =
+  | Fatal_error of string
+;;
+
+exception Error of error;;
+
+val report_error : Format.formatter -> error -> unit
+;;
+
 val main :
   (Format.formatter -> Path.file_name -> unit) ->
   Format.formatter -> unit

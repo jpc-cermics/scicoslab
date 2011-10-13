@@ -21,12 +21,15 @@ type interface_version = string;;
 
 type interface_name = string;;
 
+type target_language =
+  | ScicosLab
+;;
+
 type configuration = {
 
           pervasives_name : interface_name;
 
   mutable interface_source_files : Mdl_basics.file_name list;
-  mutable implementation_source_files : file_name list;
   mutable init_path : Path.t;
 
   mutable verbose : bool;
@@ -43,6 +46,7 @@ type configuration = {
 
   mutable source_file : file_name;
   mutable target_file : file_name;
+  mutable target_language : target_language;
 
   mutable window_width : natural;
   mutable window_height : natural;

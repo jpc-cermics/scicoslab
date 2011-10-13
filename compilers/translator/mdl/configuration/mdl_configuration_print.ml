@@ -45,11 +45,14 @@ let rec print_interface_name =
   (fun ppf s -> Lib_print.print_quoted_string ppf s)
 ;;
 
+let rec print_target_language ppf = function
+  | ScicosLab -> Format.fprintf ppf "ScicosLab"
+;;
+
 let rec print_configuration ppf = function
   {
     pervasives_name = i;
     interface_source_files = m_f_l;
-    implementation_source_files = f_l;
     init_path = p_t;
     verbose = b;
     debug = b0;
@@ -62,6 +65,7 @@ let rec print_configuration ppf = function
     implementation_compiled_file_suffix = s3;
     source_file = f;
     target_file = f0;
+    target_language = t;
     window_width = n;
     window_height = n0;
     diagram_left_margin = n1;
@@ -83,14 +87,12 @@ let rec print_configuration ppf = function
     print_interface_name ppf i; Format.fprintf ppf ";@]@ ";
     Format.fprintf ppf "@[<1>interface_source_files =@ ";
     Lib_print.print_List Mdl_basics_print.print_file_name ppf m_f_l;
-    Format.fprintf ppf ";@]@ ";
-    Format.fprintf ppf "@[<1>implementation_source_files =@ ";
-    Lib_print.print_List print_file_name ppf f_l; Format.fprintf ppf ";@]@ ";
-    Format.fprintf ppf "@[<1>init_path =@ "; Path_print.print_t ppf p_t;
-    Format.fprintf ppf ";@]@ "; Format.fprintf ppf "@[<1>verbose =@ ";
-    Lib_print.print_bool ppf b; Format.fprintf ppf ";@]@ ";
-    Format.fprintf ppf "@[<1>debug =@ "; Lib_print.print_bool ppf b0;
-    Format.fprintf ppf ";@]@ "; Format.fprintf ppf "@[<1>software_name =@ ";
+    Format.fprintf ppf ";@]@ "; Format.fprintf ppf "@[<1>init_path =@ ";
+    Path_print.print_t ppf p_t; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>verbose =@ "; Lib_print.print_bool ppf b;
+    Format.fprintf ppf ";@]@ "; Format.fprintf ppf "@[<1>debug =@ ";
+    Lib_print.print_bool ppf b0; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>software_name =@ ";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf ";@]@ ";
     Format.fprintf ppf "@[<1>software_version =@ "; print_version ppf v;
     Format.fprintf ppf ";@]@ ";
@@ -107,6 +109,8 @@ let rec print_configuration ppf = function
     Format.fprintf ppf "@[<1>source_file =@ "; print_file_name ppf f;
     Format.fprintf ppf ";@]@ "; Format.fprintf ppf "@[<1>target_file =@ ";
     print_file_name ppf f0; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>target_language =@ ";
+    print_target_language ppf t; Format.fprintf ppf ";@]@ ";
     Format.fprintf ppf "@[<1>window_width =@ "; print_natural ppf n;
     Format.fprintf ppf ";@]@ "; Format.fprintf ppf "@[<1>window_height =@ ";
     print_natural ppf n0; Format.fprintf ppf ";@]@ ";

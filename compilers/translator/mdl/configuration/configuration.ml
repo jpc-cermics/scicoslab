@@ -16,6 +16,8 @@
 open Mdl_basics;;
 open Mdl_configuration;;
 
+exception Fatal_error of string;;
+
 let print_version ppf v = Format.fprintf ppf "%s" v;;
 let print_interface_version = print_version;;
 let print_version v = Format.fprintf Format.std_formatter "%s" v;;
@@ -43,9 +45,10 @@ let interface_source_file_suffix = ".mdi"
 and interface_compiled_file_suffix = ".mdio"
 and implementation_source_file_suffix = ".mdl"
 and implementation_compiled_file_suffix = ".mdlo"
+and implementation_translated_file_suffix = ".sci"
 ;;
 
-let compiled_implementation_file_name fname =
+let implementation_compiled_file_name fname =
   if Filename.check_suffix fname implementation_source_file_suffix then
     (Filename.chop_suffix fname implementation_source_file_suffix) ^
     implementation_compiled_file_suffix else
@@ -58,8 +61,18 @@ let interface_name fname =
   failwith (Printf.sprintf "%s is not a valid interface file name" fname)
 ;;
 
-let compiled_interface_file_name fname =
+let interface_compiled_file_name fname =
   interface_name fname ^ interface_compiled_file_suffix
+;;
+
+let implementation_translated_file_name fname =
+  if Filename.check_suffix fname implementation_source_file_suffix then
+    (Filename.chop_suffix fname implementation_source_file_suffix) ^
+    implementation_translated_file_suffix else
+  if Filename.check_suffix fname implementation_compiled_file_suffix then
+    (Filename.chop_suffix fname implementation_compiled_file_suffix) ^
+    implementation_translated_file_suffix else
+  failwith (Printf.sprintf "%s is not a valid implementation file name" fname)
 ;;
 
 let pervasives_name = "mdl_pervasives";;
@@ -83,7 +96,6 @@ let conf = {
   Mdl_configuration.
   pervasives_name = pervasives_name;
   interface_source_files = builtin_interface_source_files;
-  implementation_source_files = [];
   init_path = builtin_path;
 
   verbose = false;
@@ -100,6 +112,7 @@ let conf = {
 
   source_file = builtin_source_file;
   target_file = builtin_target_file;
+  target_language = ScicosLab;
 
   window_width = 1920;
   window_height = 1200;
@@ -125,6 +138,18 @@ let conf = {
 }
 ;;
 
+let get_target_language () = conf.target_language;;
+let set_target_language lang =
+  match lang with
+  | "ScicosLab" ->
+    let lang = ScicosLab in
+    conf.target_language <- lang
+  | lang ->
+    raise (Fatal_error (
+      Printf.sprintf "target language %S is not (yet) supported" lang)
+    )
+;;
+
 let get_interface_source_files () = conf.interface_source_files;;
 let add_interface_source_file fname =
   conf.interface_source_files <- fname :: conf.interface_source_files
@@ -132,11 +157,6 @@ let add_interface_source_file fname =
 
 let get_init_path () = conf.init_path;;
 let set_init_path p = conf.init_path <- p;;
-
-let get_implementation_source_files () = conf.implementation_source_files;;
-let add_implementation_source_file fname =
-  conf.implementation_source_files <- fname :: conf.implementation_source_files
-;;
 
 let set_verbose, get_verbose =
   (fun () -> conf.verbose <- true),
@@ -204,10 +224,12 @@ let get_pervasives_name () = conf.pervasives_name;;
 
 let is_interface_source_file_name fname =
   Filename.check_suffix fname conf.interface_source_file_suffix
-;;
-
-let is_implementation_source_file_name fname =
+and is_implementation_source_file_name fname =
   Filename.check_suffix fname conf.implementation_source_file_suffix
+and is_implementation_compiled_file_name fname =
+  Filename.check_suffix fname conf.implementation_compiled_file_suffix
+and is_interface_compiled_file_name fname =
+  Filename.check_suffix fname conf.interface_compiled_file_suffix
 ;;
 
 let add_suffix fname suffix = fname ^ suffix;;

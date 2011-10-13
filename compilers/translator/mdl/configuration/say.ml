@@ -15,14 +15,15 @@
 
 let warning s =
   prerr_endline (
-   Printf.sprintf "%s warning: %s"
-     (Configuration.get_software_name ()) s)
+    Printf.sprintf "%s warning: %s"
+      (Configuration.get_software_name ()) s
+  )
 ;;
 
 let fatal_error s =
   prerr_endline (
-   Printf.sprintf "%s: fatal error, %s"
-     (Configuration.get_software_name ()) s
+    Printf.sprintf "%s: fatal error, %s"
+      (Configuration.get_software_name ()) s
   );
   failwith s
 ;;

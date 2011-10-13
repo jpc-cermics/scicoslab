@@ -15,11 +15,17 @@
 
 open Configuration;;
 
+type error =
+  | Fatal_error of string
+;;
+
+exception Error of error;;
+
 let get_usage () =
   let soft = Configuration.get_software_name () in
   Printf.sprintf
     "Usage: %s [options] <filename>\
-    \n  options are:"
+   \n  options are:"
     soft
 ;;
 
@@ -40,11 +46,15 @@ let parse_args () =
   Arg.parse [
     ("-I", Arg.String Path.push,
      "<directory-name>:\
-   \n   add the directory name argument to the search path for files");
+    \n   add the directory name argument to the search path for files");
     ("-dparse", Arg.Unit Configuration.set_parsing_debug,
      ": trigger parsing debugging");
     ("-d", Arg.Unit Configuration.set_parsing_debug,
      ": trigger general debugging");
+    ("-c", Arg.String Configuration.set_source_file,
+     ": compile only the source file argument");
+    ("-trans <lang>", Arg.String Configuration.set_target_language,
+     ": translate compiled file to <lang> source file (default <lang> is scicoslab)");
     ("-v", Arg.Unit Configuration.set_verbose,
      ": set the verbose mode");
     ("-version", Arg.Unit print_version,
@@ -54,13 +64,19 @@ let parse_args () =
    \n   print the version of model interfaces compatible with \
         this version of simport");
   ]
-  Configuration.add_implementation_source_file
+  Configuration.set_source_file
   (get_usage ())
 ;;
 
 let main do_file ppf =
   Path.init (Configuration.get_init_path ());
   parse_args ();
-  let fnames = get_implementation_source_files () in
-  List.iter (do_file ppf) fnames
+  let fname = get_source_file () in
+  do_file ppf fname
+;;
+
+let report_error ppf = function
+  | Fatal_error s ->
+    let soft = Configuration.get_software_name () in
+    Format.fprintf ppf "%s: fatal error %s" soft s
 ;;

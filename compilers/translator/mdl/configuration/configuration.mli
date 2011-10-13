@@ -15,17 +15,19 @@
 
 open Mdl_basics;;
 
+exception Fatal_error of string;;
+
 (*val print_version : Format.formatter -> version -> unit;;*)
 val print_version : Mdl_configuration.version -> unit;;
 val print_interface_version : Mdl_configuration.interface_version -> unit;;
 
 val get_pervasives_name : unit -> Mdl_configuration.interface_name;;
 
+val get_target_language : unit -> Mdl_configuration.target_language;;
+val set_target_language : string -> unit;;
+
 val get_interface_source_files : unit -> Mdl_basics.file_name list;;
 val add_interface_source_file : file_name -> unit;;
-
-val get_implementation_source_files : unit -> file_name list;;
-val add_implementation_source_file : file_name -> unit;;
 
 val set_verbose : unit -> unit;;
 val get_verbose : unit -> bool;;
@@ -44,12 +46,12 @@ val get_target_file : unit -> file_name;;
 val interface_name : file_name -> Mdl_configuration.interface_name;;
 val interface_compiled_file_name : file_name -> file_name;;
 val implementation_compiled_file_name : file_name -> file_name;;
+val implementation_translated_file_name : file_name -> file_name;;
 
 val is_interface_source_file_name : file_name -> bool;;
 val is_implementation_source_file_name : file_name -> bool;;
-
-val compiled_implementation_file_name : file_name -> file_name;;
-val compiled_interface_file_name : file_name -> file_name;;
+val is_implementation_compiled_file_name : file_name -> bool;;
+val is_interface_compiled_file_name : file_name -> bool;;
 
 val set_default_font : Mdl_basics.font -> unit;;
 val get_default_font : unit -> font;;
