@@ -41,3 +41,11 @@ clean::
 	$(RM) translated_block_list
 
 include $(ROOT_DIR)/config/Caml.mk
+
+toto: crane_backup.sci
+
+crane_backup.sci:
+	../driver/simport -I ../test_data ../test_data/explicit/crane_backup.mdl
+
+clean::
+	rm -f crane_backup.sci
