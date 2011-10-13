@@ -85,6 +85,51 @@ add_scicos_equivalent (simulink_block_type Derivative)
 add_scicos_equivalent (simulink_block_source_type "DFlipFlop")
 ;;
 
+(** Simulink block [Display] *)
+
+let get_scicos_block_type_and_block_args format floating decimation =
+
+  let scicos_block_type = scicos_block_type_for (simulink_block_type Display) in
+
+  if floating <> "0" then
+    Say.warning (Printf.sprintf
+      "Display block translation: unsupported floating %S" floating);
+  if decimation <> "1" then
+    Say.warning (Printf.sprintf
+      "Display block translation: unsupported decimation %S" decimation);
+
+  let add_nt_nd args =
+    match format with
+    | "long" ->
+      (Scicos_arg "nt", Scicos_value "12") ::
+      (Scicos_arg "nd", Scicos_value "5") :: args
+    | "short" ->
+      (Scicos_arg "nt", Scicos_value "6") ::
+      (Scicos_arg "nd", Scicos_value "3") :: args
+    | format ->
+     Say.warning (Printf.sprintf
+       "Display block translation: unsupported format %S" format);
+     (Scicos_arg "nt", Scicos_value "12") ::
+     (Scicos_arg "nd", Scicos_value "5") :: args in
+
+  let scicos_block_args =
+    (Scicos_arg "in", Scicos_value "[-1, 1]") ::
+    (Scicos_arg "font", Scicos_value "1") ::
+    (Scicos_arg "fontsize", Scicos_value "1") ::
+    (Scicos_arg "colr", Scicos_value "1") ::
+    add_nt_nd [ (Scicos_arg "herit", Scicos_value "1"); ] in
+
+  scicos_block_type, scicos_block_args in
+
+add_scicos_conditional_translation3
+  (simulink_block_type Display)
+  get_scicos_block_type_and_block_args
+  (Simulink_arg "Format",
+   Simulink_arg "Floating",
+   Simulink_arg "Decimation")
+  []
+;;
+
 (** Simulink block [DLatch] *)
 add_scicos_equivalent (simulink_block_source_type "DLatch")
 ;;
@@ -112,51 +157,45 @@ add_scicos_translation
 (** Simulink block [Goto] *)
 
 let get_visibility = function
-  | [ "local" ] -> "1"
-  | [ "scoped" ] -> "2"
-  | [ "global" ] -> "3"
-  | [ s ] ->
+  | "local" -> "1"
+  | "scoped" -> "2"
+  | "global" -> "3"
+  | s ->
     Say.warning (Printf.sprintf
       "Goto block translation: unexpected visibility %s\n\
        Choosing local as visibility tag" s);
-    "1"
-  | _ -> assert false in
+    "1" in
 
 add_scicos_translation
   (simulink_block_type Goto)
   [
     (Scicos_arg "tag", Simulink_arg "GotoTag");
     (Scicos_arg "tagvis",
-      Simulink_arg_fun ([
-       Simulink_arg "TagVisibility";
-      ], get_visibility)
-    );
+     Simulink_arg_fun1 (
+       get_visibility, Simulink_arg "TagVisibility"));
     (Scicos_arg "BS", Scicos_value "1");
   ]
   []
 ;;
 
 (** Simulink block [Gain] *)
-let get_gain = function
-  | [ g; mul; ] ->
-    let diag_flag = "Element-wise" in
-    let l = String.length diag_flag in
+let get_gain g mul =
+  let diag_flag = "Element-wise" in
+  let diag_flag_len = String.length diag_flag in
 (*Say.debug "*** mul is %S\n" mul;*)
-    if String.length mul >= l &&
-       String.sub mul 0 l = diag_flag
-    then Printf.sprintf "diag (%s)" g
-    else g
- | [] | _ :: _ -> assert false in
+  if String.length mul >= diag_flag_len &&
+     String.sub mul 0 diag_flag_len = diag_flag
+  then Printf.sprintf "diag (%s)" g
+  else g in
 
 add_scicos_translation
   (simulink_block_type Gain)
   [
     (Scicos_arg "gain",
-     Simulink_arg_fun ([
-       Simulink_arg "Gain";
-       Simulink_arg "Multiplication";
-     ], get_gain)
-    );
+     Simulink_arg_fun2 (
+       get_gain,
+       Simulink_arg "Gain",
+       Simulink_arg "Multiplication"));
     (Scicos_arg "over", Simulink_arg_bool "SaturateOnIntegerOverflow");
   ]
   []
@@ -182,6 +221,74 @@ add_scicos_translation
   (simulink_block_source_type "JKFlipFlop")
   [
     (Scicos_arg "init", Simulink_arg "initial_condition");
+  ]
+  []
+;;
+
+(** Simulink block [Logic] *)
+let get_scicos_logical_operator st op =
+  if st = else
+  match op with
+  | "AND" -> 0
+  | "OR" -> 1
+  | "NAND" -> 2
+  | "NOR" -> 3
+  | "XOR" -> 4
+  | "NOT" -> 5
+  | "NXOR" -> 6
+  | s ->
+    Genr_utilities.fatal_error
+      (Printf.sprintf "Logic block: unsupported logical operator %S" s)
+;;
+
+(*
+let get_scicos_block_type_and_block_args st =
+  if st = "-1" then begin
+    Genr_utilities.warning "Not inherited Logic block are not supported";
+    Genr_not_yet_translated.genr , ;
+  end else
+  
+let get_tp = ... in
+
+let get_nin st op n =
+  if op = 5 || op = 6 then 1 else n in
+
+add_scicos_conditional_translation1
+  (simulink_block_type Mdl_block_types.Logic)
+  get_scicos_block_type_and_block_args Simulink_arg_sample_time
+  []
+;;
+  [
+    (Scicos_arg "nin",
+     Simulink_arg_fun3 (
+       get_nin,
+       Simulink_arg "operator",
+       Simulink_arg "Inputs");
+    (Scicos_arg "rule",
+     Simulink_arg_fun2 (
+       get_scicos_logical_operator,
+       Simulink_arg_sample_time,
+       Simulink_arg "operator"));
+    (Scicos_arg "Datatype", Simulink_arg_out_data_type);
+    (Scicos_arg "tp", Scicos_value "0");
+  ]
+  []
+;;
+*)
+
+(** Simulink block [Manual_switch] *)
+let get_sw sw =
+  Printf.sprintf "%s + 1" sw in
+
+add_scicos_translation
+  (simulink_block_source_type "Manual Switch")
+  [
+    (Scicos_arg "sw",
+     Simulink_arg_fun1 (get_sw, Simulink_arg "sw"));
+    (Scicos_arg "act",
+     Simulink_arg "action");
+(* Field varsize is not there on all mdl models.
+   (Scicos_arg "varsize", Simulink_arg_bool "varsize"); *)
   ]
   []
 ;;
@@ -237,33 +344,30 @@ let get_sign inputs =
   | _ -> get_sign_string [ inputs; ]
   ) in
 
-let get_scicos_block_type_and_block_args = function
-  | [ inputs; ty; ] ->
-    if ty <> "1" || ty <> "-1" then
-      Say.warning "Block Product only works for doubles, using doubles";
+let get_scicos_block_type_and_block_args inputs ty =
+  if ty <> "1" || ty <> "-1" then
+    Say.warning "Block Product only works for doubles, using doubles";
 
-    if inputs = "/" then begin
-      Say.warning
-        "Block Product with only one \"/\" argument, using scicos \
-         block INVBLK";
+  if inputs = "/" then begin
+    Say.warning
+      "Block Product with only one \"/\" argument, using scicos \
+       block INVBLK";
+    Sbt "INVBLK", [ ]
+  end else
+    scicos_block_type_for (simulink_block_type Product),
+    [ (Scicos_arg "sgn",
+       Scicos_value (get_sign inputs));
+      (*
+         (Scicos_arg "satur", Simulink_arg_bool "SaturateOnIntegerOverflow");
+      *)
+    ] in
 
-      Sbt "INVBLK", [ ]
-    end else
-      scicos_block_type_for (simulink_block_type Product),
-      [ (Scicos_arg "sgn",
-         Scicos_value (get_sign inputs));
-        (*
-           (Scicos_arg "satur", Simulink_arg_bool "SaturateOnIntegerOverflow");
-        *)
-      ]
-  | _ -> assert false in
-
-add_conditional_translation
+add_scicos_conditional_translation2
   (simulink_block_type Product)
-  get_scicos_block_type_and_block_args [
-     Simulink_arg "Inputs";
-     Simulink_arg_out_data_type;
-  ]
+  get_scicos_block_type_and_block_args (
+    Simulink_arg "Inputs",
+    Simulink_arg_out_data_type
+  )
   []
 ;;
 
@@ -277,7 +381,6 @@ add_scicos_translation
   ]
   []
 ;;
-
 
 (** Fake Simulink block [Split] *)
 add_scicos_equivalent (simulink_block_source_type "Split")
@@ -300,31 +403,27 @@ let is_empty s =
 ;;
 
 (** Simulink block [StateSpace] *)
-let get_scicos_block_type_and_block_args = function
-  | [ a; ] ->
-    if is_empty a
-    then
-      Sbt "GAINBLK",
-      [
-        Scicos_arg "gain", Simulink_arg "D";
-        Scicos_arg "over", Scicos_value "0";
-      ]
-    else
-      Sbt "CLSS",
-      [
-        (Scicos_arg "A", Simulink_arg "A");
-        (Scicos_arg "B", Simulink_arg "B");
-        (Scicos_arg "C", Simulink_arg "C");
-        (Scicos_arg "D", Simulink_arg "D");
-        (Scicos_arg "x0", Simulink_arg "X0");
-      ]
-  | _ -> assert false in
+let get_scicos_block_type_and_block_args a =
+  if is_empty a
+  then
+    Sbt "GAINBLK",
+    [
+      (Scicos_arg "gain", Simulink_arg "D");
+      (Scicos_arg "over", Scicos_value "0");
+    ]
+  else
+    Sbt "CLSS",
+    [
+      (Scicos_arg "A", Simulink_arg "A");
+      (Scicos_arg "B", Simulink_arg "B");
+      (Scicos_arg "C", Simulink_arg "C");
+      (Scicos_arg "D", Simulink_arg "D");
+      (Scicos_arg "x0", Simulink_arg "X0");
+    ] in
 
-add_conditional_translation
+add_scicos_conditional_translation1
   (simulink_block_type StateSpace)
-  get_scicos_block_type_and_block_args [
-     Simulink_arg "A";
-  ]
+  get_scicos_block_type_and_block_args (Simulink_arg "A")
   []
 ;;
 
@@ -340,26 +439,24 @@ add_scicos_translation
 ;;
 
 (** Simulink block [Sum] *)
-let get_sign = function
-  | [ inputs; ] ->
-    let ib = Scanf.Scanning.from_string inputs in
-    let rec loop accu =
-      if Scanf.Scanning.end_of_input ib then List.rev accu else
-      Scanf.bscanf ib "%c" (function
-      | '+' -> loop ("+1" :: accu)
-      | '-' -> loop ("-1" :: accu)
-      | _ -> loop accu) in
-    get_sign_string (loop [])
-  | _ -> assert false in
+let get_sign inputs =
+  let ib = Scanf.Scanning.from_string inputs in
+  let rec loop accu =
+    if Scanf.Scanning.end_of_input ib then List.rev accu else
+    Scanf.bscanf ib "%c" (function
+    | '+' -> loop ("+1" :: accu)
+    | '-' -> loop ("-1" :: accu)
+    | _ -> loop accu) in
+  get_sign_string (loop []) in
 
 add_scicos_translation
   (simulink_block_type Sum)
   [
     (Scicos_arg "Datatype", Simulink_arg_out_data_type);
     (Scicos_arg "sgn",
-     Simulink_arg_fun ([
-       Simulink_arg "Inputs";
-     ], get_sign)
+     Simulink_arg_fun1 (
+       get_sign,
+       Simulink_arg "Inputs")
     );
     (Scicos_arg "satur", Simulink_arg_bool "SaturateOnIntegerOverflow");
   ]
@@ -375,36 +472,59 @@ add_scicos_translation
   []
 ;;
 
+(** Simulink block [TransferFcn] *)
+let get_component n =
+  Printf.sprintf "poly(mtlb_fliplr(%s),\"s\",\"coeff\")" n in
+
+add_scicos_translation
+  (simulink_block_type Mdl_block_types.TransferFcn)
+  [
+    (Scicos_arg "num",
+     Simulink_arg_fun1 (
+       get_component,
+       Simulink_arg "Numerator"));
+    (Scicos_arg "den",
+     Simulink_arg_fun1 (
+       get_component,
+       Simulink_arg "Denominator"));
+  ]
+  []
+;;
+
+(** Simulink block [TransportDelay] *)
+add_scicos_translation
+  (simulink_block_type TransportDelay)
+  [
+    (Scicos_arg "T", Simulink_arg "DelayTime");
+    (Scicos_arg "init", Simulink_arg "InitialOutput");
+    (Scicos_arg "N", Simulink_arg "BufferSize");
+  ]
+  []
+;;
 
 (** Simulink block [ZeroPole] *)
-let get_num = function
-  | [ gain; zeros; ] ->
-    let num =
-      Printf.sprintf "%s * poly (%s, \"z\", \"root\")" gain zeros in
-    Printf.sprintf "poly (%s, \"s\", \"coeff\")" num
-  | _ -> assert false in
+let get_num gain zeros =
+  let num =
+    Printf.sprintf "%s * poly (%s, \"z\", \"root\")" gain zeros in
+  Printf.sprintf "poly (%s, \"s\", \"coeff\")" num in
 
-let get_den = function
-  | [ poles; ] ->
-    let den =
-      Printf.sprintf "poly (%s, \"z\", \"root\")" poles in
-    Printf.sprintf "poly (%s, \"s\", \"coeff\")" den
-  | _ -> assert false in
+let get_den poles =
+  let den =
+    Printf.sprintf "poly (%s, \"z\", \"root\")" poles in
+  Printf.sprintf "poly (%s, \"s\", \"coeff\")" den in
 
 add_scicos_translation
   (simulink_block_type ZeroPole)
   [
     (Scicos_arg "num",
-     Simulink_arg_fun ([
-       Simulink_arg "Gain";
-       Simulink_arg "Zeros";
-     ], get_num)
-    );
+     Simulink_arg_fun2 (
+       get_num,
+       Simulink_arg "Gain",
+       Simulink_arg "Zeros"));
     (Scicos_arg "den",
-     Simulink_arg_fun ([
-       Simulink_arg "Poles";
-     ], get_den)
-    );
+     Simulink_arg_fun1 (
+       get_den,
+       Simulink_arg "Poles"));
   ]
   []
 ;;
