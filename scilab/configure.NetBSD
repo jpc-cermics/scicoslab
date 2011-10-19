@@ -13,6 +13,6 @@ PATH=/usr/pkg/bin:/usr/local/bin:$PATH
 
 export PKG_CONFIG_PATH=/usr/pkg/lib/pkgconfig:/usr/X11R7/lib/pkgconfig
 
-export LD_LIBRARY_PATH=/lib:/usr/lib:/usr/pkg/lib:/usr/X11R7/lib:/usr/local/lib
+#export LD_LIBRARY_PATH=/lib:/usr/lib:/usr/X11R7/lib:/usr/pkg/lib:/usr/local/lib
 
 ./autogen.sh

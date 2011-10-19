@@ -452,7 +452,7 @@ case "$host" in
     MAKEFILE_TARGET=Makefile.linux
    ;;
   # Linux gnu: x86_64 distributions added by cdh 2004-09-29
-  x86_64-*-linux-gnu |   x86_64-linux-gnu )
+  x86_64-*-linux-gnu | x86_64-linux-gnu )
     MALLOC=malloc.o
     AC_DEFINE(WITH_MALLOC_REP,[], [use malloc replacement function for stack allocation ])
 
@@ -460,11 +460,11 @@ case "$host" in
        CC_OPTIONS="${CC_OPTIONS} -Dlinux -DNARROWPROTO -mp"
        CC_PICFLAGS="-fPIC"
        # -cm remove comments displays, -w90  -w95 remove warnings abort f90 f95 non standard
-       FC_OPTIONS="${FC_OPTIONS}  -cm -w90 -w95 -mp "
+       FC_OPTIONS="${FC_OPTIONS} -cm -w90 -w95 -mp"
        CC_LDFLAGS="${CC_LDFLAGS} -Wl,-relax"
-       FC_LDFLAGS="${FC_LDFLAGS} -ldl  -lPEPCF90 -Wl,-relax "
+       FC_LDFLAGS="${FC_LDFLAGS} -ldl -lPEPCF90 -Wl,-relax"
        LD=xild
-       LD_LDFLAGS="${LDFLAGS} -lPEPCF90 -Wl,-relax "
+       LD_LDFLAGS="${LDFLAGS} -lPEPCF90 -Wl,-relax"
     else
        # CC_PLAT_OPTIONS is optional, and is used to add CPU specific code generation tuning for
        # Athlon64 presumably
@@ -479,7 +479,7 @@ case "$host" in
        FC_OPTIONS="${FC_OPTIONS} $CC_PLAT_OPTIONS"
        FC_LDFLAGS="${FC_LDFLAGS} -ldl -rdynamic -Wl,-relax"
        CC_LDFLAGS="${CC_LDFLAGS} -ldl -rdynamic -Wl,-relax"
-       LDFLAGS="${LDFLAGS} -Wl,-relax "
+       LDFLAGS="${LDFLAGS} -Wl,-relax"
     fi
     if test "$with_intelcompilers" = no; then
       GCCFIX=fix.o
@@ -706,7 +706,7 @@ case "$host" in
     AC_MSG_CHECKING([if the linker accepts --export-dynamic])
     AC_TRY_LINK(,,
       AC_MSG_RESULT(yes)
-       LD_LDFLAGS=["$LD_LDFLAGS  --export-dynamic"],
+       LD_LDFLAGS=["$LD_LDFLAGS --export-dynamic"],
        AC_MSG_RESULT(no))
     LDFLAGS="$ac_save_LDFLAGS"
     CC_LDFLAGS="${LDFLAGS} ${LIEEELIB}"
@@ -714,16 +714,16 @@ case "$host" in
     #    LIBS="$LIBS -L/usr/pkg/lib"
     # C compiler
     if test X"$CC" = Xcc; then
-        CC_OPTIONS="${CC_OPTIONS}  -Dnetbsd"
-        CC_LDFLAGS="${CC_LDFLAGS} -Wl,-R${X11BASE}/lib"
+        CC_OPTIONS="${CC_OPTIONS} -Dnetbsd"
+        CC_LDFLAGS="${CC_LDFLAGS} -Wl,-L${X11BASE}/lib"
     else
-        CC_OPTIONS="${CC_OPTIONS}  -Dnetbsd"
+        CC_OPTIONS="${CC_OPTIONS} -Dnetbsd"
     fi
     CC_PICFLAGS='-fPIC'
-    FC_LDFLAGS="${FC_LDFLAGS}  -Wl,-R${X11BASE}/lib"
+    FC_LDFLAGS="${FC_LDFLAGS} -Wl,-L${X11BASE}/lib"
     FC_PICFLAGS='-fPIC'
     LD=ld
-    LDFLAGS="${LDFLAGS} -R${X11BASE}/lib"
+    LDFLAGS="${LDFLAGS} -L${X11BASE}/lib"
     #
     # malloc.o should be used on netbsd 64bits only
     #
@@ -758,7 +758,7 @@ case "$host" in
      # -L/sw/lib is needed during configure but seams not best place
      # CC_OPTIONS="${CC_OPTIONS}  -I${LIBPATH}/include -L${LIBPATH}/lib"
      # for macports
-     CC_OPTIONS="${CC_OPTIONS}  -I${LIBPATH_PREFIX}/include -L${LIBPATH_PREFIX}/lib"
+     CC_OPTIONS="${CC_OPTIONS} -I${LIBPATH_PREFIX}/include -L${LIBPATH_PREFIX}/lib"
      CC_PICFLAGS='-fPIC'
      LIBS="$LIBS -L${LIBPATH_PREFIX}/lib"
      # script shell f77 have bugs, get ours
