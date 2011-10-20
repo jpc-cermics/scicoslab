@@ -22,6 +22,7 @@ GENR_BLOCK_BYT_OBJS=\
  genr_data_type_conversion.cmo\
  genr_digital_clock.cmo\
  genr_discrete_pulse_generator.cmo\
+ genr_fcn.cmo \
  genr_merge.cmo\
  genr_relational_operator.cmo\
  genr_scope.cmo\
@@ -53,4 +54,3 @@ GENR_BLOCK_CAML_FILES=\
 ## genr_split.ml\
 ## genr_sr_flip_flop.ml\
 # genr_switch.ml\
-

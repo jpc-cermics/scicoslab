@@ -21,8 +21,8 @@ open Instructions;;
 let list_replicate n x =
 
   let rec loop accu = function
-  | 0 -> accu
-  | n -> loop (x :: accu) (n - 1) in
+    | 0 -> accu
+    | n -> loop (x :: accu) (n - 1) in
 
   if n < 0 then
     invalid_arg (Printf.sprintf "list_replicate: negative argument %d" n) else

@@ -385,6 +385,7 @@ let scicos_block_type_for = function
   | Explicit_block_type DigitalClock -> Sbt "TIME_f"
   | Explicit_block_type DiscretePulseGenerator -> Sbt "PULSE_SD"
   | Explicit_block_type Display -> Sbt "AFFICH_m"
+  | Explicit_block_type Fcn -> Sbt "EXPRESSION"
   | Explicit_block_type From -> Sbt "FROM"
   | Explicit_block_type Gain -> Sbt "GAINBLK"
   | Explicit_block_type Goto -> Sbt "GOTO"
@@ -421,7 +422,7 @@ let scicos_block_type_for = function
        PMComponent|MultiPortSwitch|ModelReference|MinMax|Memory|
        Math|MagnitudeAngleToComplex|MATLABFcn|LookupNDDirect|Lookup2D|Lookup|
        InportShadow|InitialCondition|If|HitCross|FromWorkspace|FromFile|FrameConversion|
-       ForIterator|Fcn|EnablePort|ElementaryMath|DotProduct|
+       ForIterator|EnablePort|ElementaryMath|DotProduct|
        DiscreteZeroPole|DiscreteTransferFcn|DiscreteStateSpace|
        DiscreteIntegrator|DiscreteFir|DiscreteFilter|
        DeadZone|DataStoreWrite|

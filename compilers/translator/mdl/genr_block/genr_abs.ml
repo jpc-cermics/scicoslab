@@ -47,7 +47,8 @@ let genr block_id desc =
    let absi =
      Genr_utilities.absi_in_scsm0 absi_name zcr (2, 0) in
    let sample_clock =
-     Genr_utilities.sample_clock_in_scsm0 sample_clock_name sample_time (1, 1) in
+     Genr_utilities.sample_clock_in_scsm0
+       sample_clock_name sample_time (1, 1) in
 
    let links = [
      Genr_utilities.add_link_in_scsm0 in_port_name 1 samphold_name 1 [];

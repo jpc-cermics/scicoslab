@@ -22,7 +22,10 @@ open Genr_utilities
 open Genr_block
 ;;
 
-let scicos_block_type = Sbt "PULSE_SD";;
+let scicos_block_type =
+  Genr_utilities.scicos_block_type_for
+    (Explicit_block_type DiscretePulseGenerator)
+;;
 
 let genr block_id desc =
 
@@ -34,7 +37,7 @@ let genr block_id desc =
   let period = get_value "Period" in
   let pulse_width = get_value "PulseWidth" in
   let phase_delay = get_value "PhaseDelay" in
-  let sample_time = get_value "SampleTime" in
+  let sample_time = get_sample_time desc in
 
   let non_time_based_generator () =
     Say.warning "DiscretePulseGenerator: \

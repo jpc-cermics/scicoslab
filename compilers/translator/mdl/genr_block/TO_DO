@@ -8,7 +8,6 @@
 
 2011-03-29
 
-
 ../driver/simport -I ../test_data ../test_data/explicite/crane_backup.mdl > crane_backup.sci
 grep ? crane_backup.sci | wc -l
 628
