@@ -16,6 +16,10 @@
 
 # $Id$
 
+2011-10-20:
+  Read a .m file for constant definitions: otherwise translation is not
+  possible.
+
 2011-03-14:
   - Define a virtual grid to position blocks into synthesized (super)
   blocks. This should be either,
