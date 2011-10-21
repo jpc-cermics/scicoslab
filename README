@@ -4,19 +4,19 @@
 #                                                                    #
 #          Pierre Weis, INRIA Rocquencourt                           #
 #                                                                    #
-#  Copyright 2011-                                                   #
+#  Copyright 2010-2011,                                              #
 #  Institut National de Recherche en Informatique et en Automatique. #
 #  All rights reserved.                                              #
 #                                                                    #
-#  This file is distributed under the terms of the Q Public License. #
+#  This file is distributed under the terms of the BSD License.      #
 #                                                                    #
 ######################################################################
 
-# Id: Exp $
+# $Id$
 
 The repository for scicoslab.
 
-** To get the sources up-and-runnong, you first need to execute:
+** To get the sources up-and-running, you first need to execute:
 
 cd "directory for scicoslab sources"/scilab; ./autogen.sh
 
