@@ -1,0 +1,34 @@
+2011-10-11
+
+* genr_switch.ml should disappear: simulink block Switch is an alias for
+  scicoslab SWITCH2_s:
+* genr_logic.ml should also disappear, if nxor is treated normally, i.e. the
+  scicoslab LOGICAL_OP block is extended to deal with operator
+  nxor; then Logic is LOGICAL_OP with parameter rule bound to block.Operator
+
+2011-03-29
+
+../driver/simport -I ../test_data ../test_data/explicite/crane_backup.mdl > crane_backup.sci
+grep ? crane_backup.sci | wc -l
+628
+
+Utiliser la techno scicos_block_parameters pour les blocs complexes avec
+       fichier genr_ associé.
+
+Mettre le fichier genr_utilities dans le répertoire translation et l'utiliser
+       pour la traduction.
+
+2011-10-06
+
+Done: Revoir les arguments du bloc Scope.
+
+2011-03-24
+
+Done: Revoir links in blocks RelationalOperator and ZeroPole and ZeroOrderHold
+Done: DC Motor with magnet? is not in pervasives, could be translated by hand
+      after pricing to the consumer
+Done: Linear transducer, not in pervasives
+Done: PID Controller? should be translated by hand
+Done: Scope should be translated
+Done: Step
+Done: Revoir get_sign in Sum
