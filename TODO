@@ -42,6 +42,6 @@
 * simulink translator: implement the rest of basic blocks, try to get some
   useful input from other developers ?
 
-* matexp: "matrice expression" embedded language
+* matexp: "matrice expression" embedded language -> matronly or matrila.
 
 
