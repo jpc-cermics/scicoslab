@@ -1,16 +1,16 @@
-######################################################################
-#                                                                    #
-#                           ScicosLab                                #
-#                                                                    #
-#          Pierre Weis, INRIA Rocquencourt                           #
-#                                                                    #
-#  Copyright 2010-2011,                                              #
-#  Institut National de Recherche en Informatique et en Automatique. #
-#  All rights reserved.                                              #
-#                                                                    #
-#  This file is distributed under the terms of the BSD License.      #
-#                                                                    #
-######################################################################
+#######################################################################
+#                                                                     #
+#                           ScicosLab                                 #
+#                                                                     #
+#          Pierre Weis, INRIA Rocquencourt                            #
+#                                                                     #
+#  Copyright 2010-2011,                                               #
+#  Institut National de Recherche en Informatique et en Automatique.  #
+#  All rights reserved.                                               #
+#                                                                     #
+#  This file is distributed under the terms of the BSD License.       #
+#                                                                     #
+#######################################################################
 
 # This Makefile is only for ScicosLab developers
 
@@ -23,7 +23,7 @@ include $(ROOT_DIR)/config/Commands.mk
 
 SUB_DIRS=config scilab compilers
 
-LOCAL_FILES_TO_BANNERIZE=Makefile Makefile.devel README configure
+LOCAL_FILES_TO_BANNERIZE=Makefile Makefile.devel README configure TODO
 
 .PHONY: default all
 .PHONY: bannerize bannerize_local bannerize_sub_dirs
