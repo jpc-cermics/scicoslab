@@ -10,8 +10,8 @@ bin/scilex: scilex-lib
 	if test $$x -ne 0; then \
 		$(RM) $@; \
 		echo "linking"; \
-		$(FC) $(FFLAGS) -o $@ $(MAINSCI) $(DEFAULTS) $(FC_LDFLAGS) $(LIBR)\
-			$(TCLTK_LIBS) $(XLIBS) $(TERMCAPLIB); \
+		$(FC) $(FFLAGS) -o $@ $(MAINSCI) $(DEFAULTS)  $(LIBR)\
+			$(TCLTK_LIBS) $(XLIBS) $(TERMCAPLIB) $(FC_LDFLAGS); \
 	else \
 		echo bin/scilex is up to date ; \
 	fi
