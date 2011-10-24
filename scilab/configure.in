@@ -733,7 +733,8 @@ case "$host" in
        AC_DEFINE(WITH_MALLOC_REP,[], [use malloc replacement function for stack allocation ])
        ;;
     esac
-    MAKEFILE_TARGET=Makefile.netbsd
+    # shared with linux 
+    MAKEFILE_TARGET=Makefile.linux 
    ;;
 # OpenBSD systems
   *-*-openbsd*)
@@ -1496,7 +1497,7 @@ if test "$with_gtk2" = yes; then
     VTE=no
     AC_CHECK_LIB(vte,vte_terminal_new,[VTE=yes])
     if test "$VTE" = no; then
-       AC_MSG_WARN([you should install vte and vte-devel ],)
+         AC_MSG_ERROR([you should install vte and vte-devel ],)
     else
          TERM_NAME=vte
          TERM_LDFLAGS=VTE_LDFLAGS
