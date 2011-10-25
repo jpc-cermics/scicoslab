@@ -2078,7 +2078,7 @@ int intmodel2blk(fname,fname_len)
   Block.nmode  = *((double *)(&ilh[4]));
   Block.mode  = NULL;
   if (Block.nmode!=0) {
-    if ((Block.mode=(int *) MALLOC(Block.nmode*sizeof(double)))==NULL) {
+    if ((Block.mode=(int *) MALLOC(Block.nmode*sizeof(int)))==NULL) {
       for(j=0;j<Block.nin;j++) FREE(Block.inptr[j]);
       FREE(Block.inptr);
       FREE(Block.insz);
