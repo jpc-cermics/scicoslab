@@ -2704,7 +2704,9 @@ proc PopUp { w numpage} {
     wm maxsize  $www 310 520
     wm iconname $www "TE"
     wm protocol $www WM_DELETE_WINDOW "closeTicksWindow $www"
-    grab set $www
+# next line commented out to fix bug 4651 happening on linux only:
+# see  http://bugzilla.scilab.org/show_bug.cgi?id=4651
+#    grab set $www
 #    bell -displayof $w
     
     set topf  [frame $www.topf]
