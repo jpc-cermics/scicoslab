@@ -40,6 +40,22 @@ proc getcompletions {tok {mode ""}} {
 
     set compl [list ]
 
+    # user functions must be colorized in real time NOW (and not when idle)
+    # because the $mode array must be up-to-date concerning function names
+    # when getting the possible completion candidates below
+    # if this colorization is not done, then it's easy to propose obsolete
+    # function names:
+    #    open source of, say  abcd.sci
+    #    wait a bit for user function colorization (the corresponding
+    #      checkbox must be set in the options menu)
+    #    close the file
+    #    without waiting (don't give a chance for dowhenidle to execute
+    #    the pending docolorizeuserfun), open source of again on  abcd
+    #    ----> both the libfun abcd.sci and the user function abcd are
+    #          proposed, but the latter has already been closed. Selecting
+    #          the latter would trigger a bug
+    docolorizeuserfun
+
     # recover the tags list from the mode
     if {$mode == ""} {
         set mode $listoffile("[gettextareacur]",language)

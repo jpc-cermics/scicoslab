@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2009 - Francois Vogel
+#  Copyright (C) 2004-2011 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -58,6 +58,11 @@
 #           what is retrieved from where() must be converted (physical in function
 #           -> logical by proc physlineinfuntologline before going into
 #          $bptsprops($ID,funline)
+#
+#   $bptsprops($ID,funphysline):
+#     Physical line number (in function) corresponding to $bptsprops($ID,funline),
+#     in other words the logical line number but counting continued lines as any
+#     other (non continued) line
 #
 #   $bptsprops($ID,enable):
 #     If this is true the breakpoint identified by $ID is taken into account
@@ -141,7 +146,7 @@ proc where2bptID {fun lin {condconvertphystolog false}} {
 # if there is no match, return -1
     global bptsprops
     if {$condconvertphystolog} {
-        set lin [condphyslineinfuntologline $fun $lin]
+        set lin [condphyslinetologline $fun $lin]
     }
     set indexsandfuns [array get bptsprops *,funname]
     foreach {arindex arfun} $indexsandfuns {
@@ -334,7 +339,7 @@ proc taglowerbreakpoint {textarea othertag} {
     }
 }
 
-proc createbreakpoint {textarea i1 i2 nameoffun lineinfun condexpr} {
+proc createbreakpoint {textarea i1 i2 nameoffun lineinfun contlines condexpr} {
 # create a new breakpoint, i.e.:
 #  - tag from $i1 to $i2 in $textarea
 #  - create new entries in the bptsprops array
@@ -349,6 +354,7 @@ proc createbreakpoint {textarea i1 i2 nameoffun lineinfun condexpr} {
 
     set bptsprops($newID,funname) $nameoffun
     set bptsprops($newID,funline) $lineinfun
+    set bptsprops($newID,funphysline) [expr {$lineinfun + $contlines}]
     set bptsprops($newID,enable) true
     set bptsprops($newID,expression) $condexpr
     set bptsprops($newID,curexpvalue) ""
@@ -378,6 +384,7 @@ proc deletebreakpoint {textarea bpttag nameoffun lineinfun} {
     delbptingui $ID
     unset bptsprops($ID,funname)
     unset bptsprops($ID,funline)
+    unset bptsprops($ID,funphysline)
     unset bptsprops($ID,enable)
     unset bptsprops($ID,expression)
     unset bptsprops($ID,curexpvalue)
@@ -414,6 +421,7 @@ proc insertremove_bp {{buf "current"}} {
         if {$infun != {}} {
             set nameoffun [lindex $infun 0]
             set lineinfun [lindex $infun 1]
+            set contlines [lindex $infun 4]
             if {$lineinfun == 1} {
                 set canbreakpoint false
             }
@@ -430,7 +438,7 @@ proc insertremove_bp {{buf "current"}} {
             set bpttaghere [isbreakpointedplace $textarea $i1]
             if {$bpttaghere == ""} {
                 # this place is not already breakpointed, then create a new breakpoint
-                createbreakpoint $textarea $i1 $i2 $nameoffun $lineinfun "%t"
+                createbreakpoint $textarea $i1 $i2 $nameoffun $lineinfun $contlines "%t"
             } else {
                 # there is an existing breakpoint here, then delete it
                 deletebreakpoint $textarea $bpttaghere $nameoffun $lineinfun
@@ -468,11 +476,12 @@ proc insertremovedebug_bp {textarea} {
             # function declaration line
             set nameoffun [lindex $infun 0]
             set lineinfun [lindex $infun 1]
+            set contlines [lindex $infun 4]
             set setbptlineinfun [expr {[condloglinetophyslineinfun $nameoffun $lineinfun] - 1}]
             set bpttaghere [isbreakpointedplace $textarea $i1]
             if {$bpttaghere == ""} {
                 # this place is not already breakpointed, then create a new breakpoint
-                createbreakpoint $textarea $i1 $i2 $nameoffun $lineinfun "%t"
+                createbreakpoint $textarea $i1 $i2 $nameoffun $lineinfun $contlines "%t"
                 set setbpcomm "setbpt(\"$nameoffun\",$setbptlineinfun);"
                 append setbptonreallybreakpointedlinescmd $setbpcomm
                 ScilabEval_lt $setbpcomm "seq"
@@ -700,7 +709,7 @@ proc reshape_bp {} {
             if {[llength $ta_ranges_ID] > 0} {
                 set tawithID $ta
                 foreach {tstart tstop} $ta_ranges_ID {}
-                # the tag breakpoint_$ID can be in only one textarea, so we an break here
+                # the tag breakpoint_$ID can be in only one textarea, so we break here
                 break
             }
         }
@@ -716,7 +725,8 @@ proc reshape_bp {} {
             # or the line number changed
             set nameoffun [lindex $infun 0]
             set lineinfun [lindex $infun 1]
-            # here the assignment of the new values to bptsprops($ID,funname) and bptsprops($ID,funline)
+            set contlines [lindex $infun 4]
+            # here the assignment of the new value to bptsprops($ID,funname)
             # should be done only if the new value is different from the current one,
             # and if it is the case the bpts gui must be sorted!!
             #   --> for the funname change only
@@ -726,6 +736,7 @@ proc reshape_bp {} {
                 sortbptsgui $nameoffun
             }
             set bptsprops($ID,funline) $lineinfun
+            set bptsprops($ID,funphysline) [expr {$lineinfun + $contlines}]
             # bptsprops($newID,enable), bptsprops($ID,expression), bptsprops($ID,conditiontype),
             # bptsprops($ID,watched), bptsprops($ID,hitcount), bptsprops($ID,hitcountcondition)
             # and bptsprops($ID,hitcountthreshold) don't need to be updated

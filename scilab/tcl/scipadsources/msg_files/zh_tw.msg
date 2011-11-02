@@ -45,6 +45,8 @@
 ::msgcat::mcset zh_tw "&Close" "關閉(&C)"
 ::msgcat::mcset zh_tw "Error " "錯誤 "
 ::msgcat::mcset zh_tw "The file" "檔案"
+::msgcat::mcset zh_tw "Revert confirm?" "確定恢復原狀 ?"
+::msgcat::mcset zh_tw "replacements done" "完成取代動作"
 
 
 # colorize.tcl
@@ -330,7 +332,6 @@
                       "檔案內容已變更，你希儲存變更嗎 ?"
 ::msgcat::mcset zh_tw "Revert" "恢復"
 ::msgcat::mcset zh_tw "to saved?" "原狀後存起?"
-::msgcat::mcset zh_tw "Revert Confirm?" "確定恢復原狀 ?"
 ::msgcat::mcset zh_tw "Unreadable file" "檔案無法讀取!"
 ::msgcat::mcset zh_tw "exists but is not readable!" "檔案存在但不可讀!"
 ::msgcat::mcset zh_tw "This file is rather large and colorization might take\
@@ -350,7 +351,6 @@
 ::msgcat::mcset zh_tw "could not be found in" "無法在 .. 找到"
 ::msgcat::mcset zh_tw "could not be found in any of the opened files !"\
                       "無法在開啟之檔案內找到 !"
-::msgcat::mcset zh_tw "replacements done" "完成取代動作"
 ::msgcat::mcset zh_tw "Find" "尋找"
 ::msgcat::mcset zh_tw "No match found in the selection for"\
                       "選擇區內找不到相符者"
@@ -388,7 +388,6 @@
 ::msgcat::mcset zh_tw "Wrapped around" "繞過去"
 ::msgcat::mcset zh_tw "Back at the first file searched!"\
                       "回到第一個找到的檔案!"
-::msgcat::mcset zh_tw "No more matches" "無法再找到相符的"
 ::msgcat::mcset zh_tw "The string to regexp search for cannot be compiled by\
                        Tcl.\nCheck again, maybe certain characters should be\
                        escaped."\
@@ -515,7 +514,7 @@
 ::msgcat::mcset zh_tw credits_translations_message \
                       "各國語文翻譯:\n 瑞典文\
                        Gunnar Lindholm 2005.\n 挪威文 Torbjørn Pettersen\
-                       2005.\n 德文   Dirk Reusch 2005.\n 波蘭文\
+                       2005.\n 德文   Dirk Reusch 2005-2010.\n 波蘭文\
                        Bartosz Kosiorek 2005.\n 西班牙文 Juan Nicolás\
                        Quesada 2006.\n 中文 李運璋 2007.\n 丹麥文\
                        Kim B. Hansen 2007."
@@ -629,7 +628,7 @@
 ::msgcat::mcset zh_tw "Ask for &big files" "檔案過大時詢問"
 ::msgcat::mcset zh_tw "&Never" "不須要"
 ::msgcat::mcset zh_tw "Colorize \'&strings\'" "多色顯示"
-::msgcat::mcset zh_tw "Line n&umbers" "行號(&u)"
+::msgcat::mcset zh_tw "&Line numbers" "行號(&L)"
 ::msgcat::mcset zh_tw "&Hide" "隱藏(H)"
 ::msgcat::mcset zh_tw "&Left aligned" "左邊對齊(L)"
 ::msgcat::mcset zh_tw "&Right aligned" "右邊對齊(R)"
@@ -687,7 +686,7 @@
 ::msgcat::mcset zh_tw "Adding &translations..." "協助翻譯 Scipad...(&T)"
 ::msgcat::mcset zh_tw "Adding Scipad Translations..." "協助翻譯 Scipad..."
 ::msgcat::mcset zh_tw "&Bugs \& wishlist" "已知臭蟲及計畫工作(&B)"
-::msgcat::mcset zh_tw "Scipad Known bugs" "Scipad 已知臭蟲 "
+::msgcat::mcset zh_tw "Scipad known bugs" "Scipad 已知臭蟲 "
 ::msgcat::mcset zh_tw "Change&log" "變動(&l)"
 ::msgcat::mcset zh_tw "Changes in the Scipad codebase"\
                       "Scipad 程式碼之變動"
@@ -827,7 +826,7 @@
 ::msgcat::mcset zh_tw "BREAKPOINTCOLOR" "停止點背景"
 ::msgcat::mcset zh_tw "LFUNCOLOR" "程式庫函數"
 ::msgcat::mcset zh_tw "PDEFCOLOR" "系統變數"
-::msgcat::mcset zh_tw "FOUNDTEXTCOLOR" "符合條件之文字"
+::msgcat::mcset zh_tw "CURFOUNDTEXTCOLOR" "符合條件之文字"
 ::msgcat::mcset zh_tw "CONTLINECOLOR" "連續行"
 ::msgcat::mcset zh_tw "USERFUNCOLOR" "使用者定義之函數"
 

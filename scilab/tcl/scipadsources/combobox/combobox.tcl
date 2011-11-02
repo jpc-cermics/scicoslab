@@ -28,7 +28,7 @@
 #         $widgets(frame)   configure -background $background
 #    because it makes the combobox flash whenever the mouse enters/leaves it when
 #    the -relief option is used, which is an issue when placing the combobox in
-#    a toolbar (the -relief option is modified when hoovering the combobox, and
+#    a toolbar (the -relief option is modified when hovering the combobox, and
 #    again when the mouse goes away)
 #    The problem is not fully understood, however it can be reproduced in wish with
 #    the following simple script:

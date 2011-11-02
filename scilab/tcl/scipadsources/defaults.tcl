@@ -24,7 +24,7 @@
 # See the file scipad/license.txt
 #
 
-#############
+##########################################################################
 # Flags to trim Scipad to the host environment
 # (host computer OS, underlying Tcl/Tk version...)
 
@@ -74,10 +74,10 @@ set Tkbug3021557_shows_up true
 
 # End of flags to trim Scipad to the host environment
 # (host computer OS, underlying Tcl/Tk version...)
-#############
+##########################################################################
 
 
-#############
+##########################################################################
 # Flags to trim Scipad to the host Scilab version
 
 # On Windows the cursor blink was once disabled because of what is explained at
@@ -123,10 +123,10 @@ if {$Scilab5 && !$standaloneScipad} {
 # but there is no workaround implemented in Scipad for them, therefore no flag here
 
 # End of flags to trim Scipad to the host Scilab version
-#############
+##########################################################################
 
 
-#############
+##########################################################################
 # Saved preferences
 #
 # all one needs in order to add a new retrievable preference is:
@@ -137,10 +137,11 @@ if {$Scilab5 && !$standaloneScipad} {
 #  - if needed, assign an initial fallback value here
 
 # group here for convenience all the color settings
-set bgcolors {BGCOLOR BGLNMARGCOLOR SELCOLOR \
-        BREAKPOINTCOLOR FOUNDTEXTCOLOR CONTLINECOLOR \
-        MODELICAANNOTATIONCOLOR}
-set fgcolors {FGCOLOR FGLNMARGCOLOR CURCOLOR PARCOLOR BRAKCOLOR \
+set bgcolors {BGCOLOR BGLNMARGCOLOR BGMLMARGCOLOR SELCOLOR \
+        BREAKPOINTCOLOR ANYFOUNDTEXTCOLOR CURFOUNDTEXTCOLOR \
+        CONTLINECOLOR MODELICAANNOTATIONCOLOR}
+set fgcolors {FGCOLOR FGLNMARGCOLOR FGUSMLMARGCOLOR FGSMLMARGCOLOR \
+        CURCOLOR PARCOLOR BRAKCOLOR \
         BRACCOLOR PUNCOLOR INTFCOLOR COMMCOLOR OPCOLOR QTXTCOLOR \
         REMCOLOR XMLCOLOR NUMCOLOR LFUNCOLOR PDEFCOLOR SCICCOLOR \
         USERFUNCOLOR USERVARCOLOR \
@@ -150,13 +151,13 @@ set fgcolors {FGCOLOR FGLNMARGCOLOR CURCOLOR PARCOLOR BRAKCOLOR \
         MODELICASTRINGCOLOR MODELICACOMMENTCOLOR}
 set colorpref "$bgcolors $fgcolors"
 
-# those are the preferences which are going to be saved
+# those are the preferences which are going to be saved (unconditionally, i.e. always)
 set listofpref "$colorpref wordWrap \
        WMGEOMETRY WMSTATE printCommand indentspaces tabsizeinchars \
        usekeywordindent filenamesdisplaytype maxrecentfiles maxrecentencodings \
        scilabSingleQuotedStrings tabinserts lang completionbinding \
        showContinuedLines filebackupdepth bindstyle doubleclickscheme \
-       colorizeenable windowsmenusorting linenumbersmargins linenumberstype \
+       colorizeenable windowsmenusorting linenumbersmargin linenumberstype \
        ScilabErrorMessageBox colorizeuserfuns colorizeuservars \
        autoreleasecolorization showclosureXcross \
        exitwhenlastclosed autodetectencodinginxmlfiles \
@@ -165,48 +166,25 @@ set listofpref "$colorpref wordWrap \
        highlightmatchingchars loadpreviouslyopenedfilesonstartup \
        detectbinaryfiles \
        scipadupdatelasttimecheckedsecs scipadupdatecheckinterval \
-       maintoolbarvisibleflag maintoolbarsmalliconsflag"
+       maintoolbarvisibleflag maintoolbarsmalliconsflag \
+       autodetectproxy forcedproxyhost forcedproxyport \
+       proxyauthentication rememberauthentication \
+       findresultsinnewwindow"
+
+# those are the preferences which are going to be saved (unconditionally, i.e. always)
+# as lists
 set listofpref_list { listofrecentfiles listofrecentencodings textFont menuFont \
-       layoutstructureatendofprevsession }
+       layoutstructureatendofprevsession \
+       findtextcombolistvar replacetextcombolistvar glopatterncombolistvar indirectorycombolistvar }
+
+# those are the preferences which are going to be saved conditionally
+# each item is a list of two elements  {thepref cond}
+# if $cond is true, then thepref gets saved
+set listofcondpref { {geturlauthheaders rememberauthentication} }
 
 # default options which can be overriden
+setallcolorstodefault
 set wordWrap "none"
-set BGCOLOR "snow1"
-set BGLNMARGCOLOR lightgrey
-set FGCOLOR "black"
-set FGLNMARGCOLOR black
-set CURCOLOR "red"
-set PARCOLOR "magenta3"
-set BRAKCOLOR "DarkGoldenrod4"
-set BRACCOLOR "red"
-set PUNCOLOR "turquoise4"
-set INTFCOLOR "blue2"
-set COMMCOLOR "magenta4"
-set PDEFCOLOR "purple"
-set LFUNCOLOR "cyan4"
-set SCICCOLOR "OrangeRed"
-set OPCOLOR "blue4"
-set QTXTCOLOR "red4"
-set REMCOLOR "green4"
-set XMLCOLOR "orange"
-set NUMCOLOR "yellow4"
-set SELCOLOR "PaleGreen"    ;# _background_ selection color - the foreground sel color is calculated in proc TextStyles
-set BREAKPOINTCOLOR "pink"
-set FOUNDTEXTCOLOR "green2"
-set CONTLINECOLOR "lemonchiffon"
-set USERFUNCOLOR {#02a5f2}
-set USERVARCOLOR {#b90746}
-set MODELICAPUNCOLOR $PUNCOLOR
-set MODELICAPARCOLOR $PARCOLOR
-set MODELICABRAKCOLOR $BRAKCOLOR
-set MODELICABRACCOLOR $BRACCOLOR
-set MODELICAOPCOLOR $OPCOLOR
-set MODELICANUMBERCOLOR $NUMCOLOR
-set MODELICAKEYWORDCOLOR $COMMCOLOR
-set MODELICAINTROPCOLOR $INTFCOLOR
-set MODELICASTRINGCOLOR $QTXTCOLOR
-set MODELICACOMMENTCOLOR $REMCOLOR
-set MODELICAANNOTATIONCOLOR $CONTLINECOLOR
 set WMGEOMETRY 600x480
 set WMSTATE normal
 set printCommand lpr
@@ -226,8 +204,9 @@ set filebackupdepth 0
 set bindstyle "mac-pc"
 set doubleclickscheme "Scilab"  ;# "Scilab" or "Windows" or "Linux"
 set windowsmenusorting "openorder" ; # "openorder", or "alphabeticorder", or "MRUorder"
-set linenumbersmargins "right" ; # "hide" (line numbers are not displayed), or "left" (they are left-aligned), or "right" (right-aligned)
-set linenumberstype "logical" ; # "physical" (line numbers in the file) or "logical" (line numbers in Scilab functions)
+set linenumbersmargin "right" ; # "hide" (line numbers are not displayed), or "left" (they are left-aligned), or "right" (right-aligned)
+set linenumberstype "logical_ignorecontlines" ; # "physical" (line numbers in the file) or "logical" (line numbers in Scilab functions) or "logical_ignorecontlines" (logical, but continued lines ignored, which makes it identical to line numbers reported by error messages in Scilab/Scicoslab)
+set modifiedlinemargin "show" ; # "show" (modified line tags margin not displayed) or "hide" (it is displayed)
 set ScilabErrorMessageBox true
 set colorizeenable "always"     ;# "always" or "ask" or "never"
 set colorizeuserfuns "yes"
@@ -241,7 +220,7 @@ set currenteolchar "detect"  ; # "detect" or "crlf" (Windows) or "cr" (Macintosh
 set showuservartooltips "always"  ; # "always", "debug" or "never"
 set hideModelicaannot false      ;# COMMON to all textareas (for the time being <TODO>)
 set highlightModelicaannot false ;# COMMON to all textareas 
-set highlightmatchingchars "hoover"  ;# "hoover" or "cursor" or "both" or "never"
+set highlightmatchingchars "hover"  ;# "hover" or "cursor" or "both" or "never"
 set layoutstructureatendofprevsession [list ]
 set loadpreviouslyopenedfilesonstartup true
 set detectbinaryfiles true
@@ -249,13 +228,24 @@ set scipadupdatelasttimecheckedsecs 0  ;# zero so that the first time Scipad is 
 set scipadupdatecheckinterval oneweek
 set maintoolbarvisibleflag true
 set maintoolbarsmalliconsflag true
+set findtextcombolistvar [list ]
+set replacetextcombolistvar [list ]
+set glopatterncombolistvar [list ]
+set indirectorycombolistvar [list ]
+set autodetectproxy true       ; # true means: autodetect proxy name and port (this is done by the autoproxy package)
+set forcedproxyhost localhost  ; # may be a name (such as localhost or myproxy.com) or an IP address (e.g. 192.168.0.200)
+set forcedproxyport 8118       ; # localhost:8118 is the configuration for privoxy (my testing conf...)
+set proxyauthentication false
+set geturlauthheaders [list ]  ; # the base64-encoded thing may be saved in the preferences file
+set rememberauthentication false
+set findresultsinnewwindow true
 
 # End of saved preferences
-#############
+##########################################################################
 
 setdefaultfonts
 
-#############
+##########################################################################
 # Other non-preferences initial settings
 
 # Select the Scilab locale when starting Scipad for the first time
@@ -304,8 +294,8 @@ set textreplacecursorwidth 6        ; # in pixels
 set textreplacecursorborderwidth 0  ; # in pixels
 
 # Drag and drop feature initial state
-set mouseoversel "false"
-set dndinitiated "false"
+set mouseoversel false
+set dndinitiated false
 
 # this array will contain frame ids such that $pwframe($textarea) is the
 # frame pathname in which $textarea is packed, or "none" if it is not packed
@@ -322,22 +312,46 @@ set currentencoding $defaultencoding
 set nbfilessimultaneouslybeingopened 0
 set maxnbfilessimultaneouslybeingopened 100
 
+# identifier of the mark denoting an unsaved modified line,
+# and a saved modified line
+set unsavedmodifiedmarkID 0
+set   savedmodifiedmarkID 0
 
-#############
+# width in pixels of the margin displaying visual clues about
+# what lines were modified since opening of the file, and since
+# last save action
+set modifiedlinemarginpixelwidth 5
+
+# maximum number of entries allowed in listboxes of comboboxes
+# receiving user input from their entry field
+# (so far this is used in the find/replace comboboxes only)
+set maxnbentriesindropdownlistboxes 20
+
+# when opening files the line endings are checked, this flag says if the outcome
+# of this check shall be shown to the user (true) or not (false)
+# this is intentionally not a user preference, however this setting can be modified
+# by the user each time the line endings check procedure shows something, so that
+# Scipad will be silent for the rest of the session
+set showlineendingswarningsonfileopen true
+
+##########################################################################
 # source the user preferences file if any
 # this must happen after the locale selection from Scilab's getlanguage() above
+
 set preffilename $env(SCIHOME)/.SciPadPreferences.tcl
 catch {source $preffilename}
-#############
 
-# ensure the menu option setting for line numbers is consistent with
+##########################################################################
+
+# ensure the menu option settings for margins are consistent with
 # the default or the value from the preferences file
-set linenumbersmarginsmenusetting $linenumbersmargins
+set linenumbersmarginmenusetting  $linenumbersmargin
+set modifiedlinemarginmenusetting $modifiedlinemargin
 
 # recompute $textfontsize and $menufontsize from the preferences file fonts
 settextandmenufontsize
 
-#############
+##########################################################################
 # Additional packages
 
 # add path for finding the additional packages in Scilab binary versions
@@ -345,10 +359,9 @@ settextandmenufontsize
 # and in the development tree
 # for tkdnd:   $env(SCIINSTALLPATH)/modules/tclsci/tcl
 # for msgcat:  works in Scilab 5.1.1 with the same addition in ::auto_path 
-# Note: Scicoslab-4.3 contains both tkdnd and msgcat packages in its
-#       distribution - Nothing more to do for Scicoslab? Check with the
-#       final 4.4...!
-if {$Scilab5} {
+# Note: On Windows, Scicoslab-4.4.1 contains both tkdnd and msgcat packages
+#       in its distribution
+if {$Scilab5 && !$standaloneScipad} {
     lappend ::auto_path $env(SCIINSTALLPATH)/modules/tclsci/tcl
 } else {
     lappend ::auto_path $env(SCIINSTALLPATH)/tcl
@@ -435,22 +448,12 @@ if {[catch {package require msgcat}] == 0} {
     proc mcmax {args} {return [eval "::msgcat::mcmax $args"]}
 }
 
-
 # drag and drop capability using TkDnD
 if { [catch {package require tkdnd}] == 0 } {
     # package is present and loaded
-    set TkDnDloaded "true"
+    set TkDnDloaded true
 } else {
-    set TkDnDloaded "false"
-}
-
-
-# http is used for checking the internet for an updated Scipad version
-if { [catch {package require http}] == 0 } {
-    # package is present and loaded
-    set httploaded "true"
-} else {
-    set httploaded "false"
+    set TkDnDloaded false
 }
 
 
@@ -462,8 +465,64 @@ namespace import ::scrolledframe::scrolledframe
 namespace import ::combobox::combobox
 
 
+# http is used for checking the internet for an updated Scipad version
+if { [catch {package require http}] == 0 } {
+    # package is present and loaded
+    set httploaded true
+} else {
+    set httploaded false
+}
+
+
+# autoproxy
+# this package is not distributed with Scilab nor with Scicoslab
+# but it is needed for automatic detection of the proxy configuration
+# it has the following dependencies:
+#    http
+#        the http package is distributed with Scicoslab and with Scilab
+#        ==> no problem, package require http should succeed, and anyway
+#        variable $httploaded is here to deal with all cases
+#    uri
+#    base64
+#        these two packages are not distributed with Scicoslab/Scilab
+#        they are therefore distributed with Scipad
+#        both are pure Tcl packages
+#        none of these packages are  package required  here because they
+#        are sourced in scipad.tcl
+#    registry (only on Windows - on other OSs this is not a dependency)
+#        this package is not distributed with Scicoslab, only with Scilab
+#        it is therefore distributed with Scipad
+#        however this is a package distributed in binary form
+#        Linux: the package is not needed and is completely ignored
+#        Win 32 bits / 64 bits : the package is made available through
+#        the adequate addition in $::auto_path
+# note that  namespace import ::autoproxy::*  is not done here because the
+# fully qualified proc names are always used
+if {$tcl_platform(platform) eq "windows"} {
+    if {$tcl_platform(wordSize) == 4} {
+        # 4 bytes is 32 bits
+        lappend ::auto_path [file join $sourcedir proxy registry_win32]
+    } else {
+        # 64 bits ($tcl_platform(wordSize) is probably 8)
+        lappend ::auto_path [file join $sourcedir proxy registry_win64]
+    }
+}
+if { [catch {package require registry}] == 0 } {
+    # package could be loaded (in particular, no platform (32/64 bits) mismatch)
+    set registryloaded true
+} else {
+    set registryloaded false
+}
+
+if {$httploaded && $registryloaded} {
+    set internetpackagesloaded true
+} else {
+    set internetpackagesloaded false
+}
+
+
 # End of additional packages
-#############
+##########################################################################
 
 
 # variable used to track changes to the initial buffer
@@ -500,14 +559,14 @@ set checkifanythingchangedondisk_running false
 set searchinfilesalreadyrunning 0
 
 # variable used to detect buffer changes between two Find Next commands
-# with F3
+# with Ctrl-F3
 set buffermodifiedsincelastsearch false
 
 # default find/replace direction
 set SearchDir "forwards"
 
 # find/replace color tags
-set REPLACEDTEXTCOLOR $FOUNDTEXTCOLOR
+set REPLACEDTEXTCOLOR $CURFOUNDTEXTCOLOR
 set FAKESELCOLOR $SELCOLOR
 
 # no item is selected by default in the tags list of the find/replace dialog
@@ -545,6 +604,9 @@ set show_displaybusystate true
 # by default when opening the find dialog, force recursivity for search in files
 set recursesearchindir 1
 
+# init value when the mouse never hovered any clickable link
+set mouseoverlink ""
+
 ##########################################################################
 # URLs definitions
 
@@ -560,6 +622,12 @@ set ScilabBugzillaURL {http://bugzilla.scilab.org}
 # single place in Scipad where the Scipad project page URL is defined
 set ScipadprojectatSourceForgeURL {http://sourceforge.net/p/scipad}
 
+# ticket entry point at the Scipad project website
+set ticketentrypointatScipadprojectatSourceForgeURL {http://sourceforge.net/p/scipad/tickets}
+
+# download entry point at the Scipad project website
+set downloadentrypointatScipadprojectatSourceForgeURL {https://sourceforge.net/projects/scipad/files}
+
 # URL where the Scipad debugger internals are described
 set scipaddebuggerinnerworkingsdescriptionURL {http://wiki.scilab.org/Scipad_debugger_inner_beauties}
 
@@ -569,6 +637,7 @@ set scipaddebuggerinnerworkingsdescriptionURL {http://wiki.scilab.org/Scipad_deb
 # which is requesting a web service from SourceForge for discovering
 # the latest version
 # if latest version checking fails for no apparent reason, check this first!
+# and check html content of this URL second!
 set latestscipadversionURL {http://sourceforge.net/projects/scipad/best_release.html}
 
 # End of URLs definitions
@@ -718,8 +787,8 @@ set rationalnumberREpat_rep      {\m((\.\d+)|(\d+(\.\d*)?))\M}
 
 # Scilab operators
 set Scilab_operatorREpat {}
-append Scilab_operatorREpat {|>=|<=|==|<>|~=}
-append Scilab_operatorREpat {|\.*\.|\.\/\.|\.\\\.|\.^|\.*|\.\/|\.+|\.\-|\.'|\.\\|\\\.}
+append Scilab_operatorREpat {>=|<=|==|<>|~=}
+append Scilab_operatorREpat {|\.\*\.|\.\/\.|\.\\\.|\.\^|\.\*|\.\/|\.'|\.\\|\\\.}
 append Scilab_operatorREpat {|['\^*\/+\-\\><=$|&~]}
 
 ###
@@ -811,6 +880,29 @@ set Modelica_singlelinecomment_RE {//[^\n]*}
 
 # Modelica (potentially) multiline comment, i.e. comment as   /* ... */
 set Modelica_multilinecomment_RE {/\*(?:[^\*]*|(?:[^\*]*\*[^/])*)*\*/}
+
+###
+
+# regular expression matching an URL
+# The following one borrowed from  http://wiki.tcl.tk/15536  is far from
+# being perfect, but it does the job most of the time:
+#   set urlREpat {(?:[[:alpha:]]?)(?:\w){2,7}:(?://?)(?:[^[:space:]>"]*)}
+# However, since we anyway now distribute the uri package with Scipad
+# let's just use the regexp it provides
+# only the http scheme will be considered here
+# the other schemes (returned by set ::uri::schemes) are not taken into
+# account to avoid a too complex regular expression, which could slow down
+# the matching quite a lot. As a consequence, neither scheme from
+# {ftp file gopher mailto news wais prospero ldap} is considered, which
+# is not believed to be much of a problem since they are much less frequent
+# than http
+set urlREpat $::uri::http::url
+# the regexp the uri package provides needs to be modified so that:
+#    - https is accepted in addition to http
+#    - the regexp does not report the submatches (this is required for
+#      using the regexp in proc colorizetag)
+set urlREpat [string replace $urlREpat 0 3 (http|https)]
+set urlREpat [string map {( (?:} $urlREpat]
 
 ###
 

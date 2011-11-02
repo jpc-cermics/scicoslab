@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2009 - Francois Vogel
+#  Copyright (C) 2004-2011 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -49,7 +49,8 @@ proc printsetup_unix {} {
 
     set print $pad.print
     catch {destroy $print}
-    toplevel $print
+    toplevel $print -class Dialog
+    wm transient $print $pad
     wm withdraw $print
     setscipadicon $print
     wm title $print [mc "Print Setup"]

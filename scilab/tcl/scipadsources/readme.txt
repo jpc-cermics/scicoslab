@@ -60,16 +60,15 @@ installed.
 
 This package has been developed and tested on Windows, mainly on Vista.
 
-It is also working on Linux, but not with the very latest Scilab 5.3.0beta4.
-On Linux, if you want to use Scipad with Scilab and not with Scicoslab,
-please use Scilab 5.2.2.
+It is also working on Linux, but testing on this platform is a bit less
+complete.
 
-Attempts to have Scipad work with Scilab 5.3.0beta4 on Linux all failed.
-
-This is due to BUG #7954 of Scilab 5:
+Note that Scipad worked with Scilab up to version 5.2.2 (inclusive), but
+could not be launched with Scilab 5.3.0 nor 5.3.1 due to bug #7954 of
+Scilab 5:
   http://bugzilla.scilab.org/show_bug.cgi?id=7954
-
- --> UNTIL THIS BUG GETS FIXED, SCIPAD CANNOT WORK WITH SCILAB 5.3 ON LINUX! <--
+This bug has now been fixed, and Scipad can again be launched with
+Scilab 5.3.2 or later.
 
 Please refer to the detailed tested combinations at the end of the present
 readme file.
@@ -104,10 +103,11 @@ Installation steps are:
      Then quit Scilab 5 and restart it
 
   d. Now install Scipad with the following set of commands, replacing <MYDIR>
-     by the folder where you unzipped the package, and X.YY by the Scipad
+     by the folder where you saved the package, and X.YY by the Scipad
      version number:
 
         scipver = "X.YY";
+        atomsSetConfig("offLine","True");
         atomsInstall(<MYDIR>+"/scipad-"+scipver+"-Scilab5.zip");
         if ~exists("atomsinternalslib") then
           load("SCI/modules/atoms/macros/atoms_internals/lib");
@@ -115,13 +115,8 @@ Installation steps are:
         execstr("exec("""+atomsGetInstalledPath(["scipad" scipver])+"/builder.sce"",-1)");
         atomsLoad("scipad");
 
-     Note: Even if this aims at installing Scipad from a locally available
-           package, atoms will need an internet connection when launching
-           atomsInstall. For some reason the process wants to download a
-           file  repository+"/TOOLBOXES/"+ARCH+"/"+OSNAME+".gz"
-           atomsSetConfig("offLine","true") does not help since it funnily
-           wants to do the same thing whereas one precisely tries to tell
-           atoms there is no network
+     Note: <MYDIR> must be the fully expanded directory name, it must not
+           use the ~ alias for the user home directory
 
   e. You can then launch Scipad, e.g. through the command:
 
@@ -139,13 +134,24 @@ Installation steps are:
 
   a. Download the package:    scipad-X.YY.-Scicoslab.zip
 
-  b. Uncompress it somewhere
+  b. Uncompress it somewhere, say in a directory <MYDIR>
+     <MYDIR> is a path ending with /scipad-X.YY-Scicoslab
 
-  c. Copy/paste the *content* of the unzipped directory into the installation
-     directory of ScicosLab (accept overwriting of existing files) - Note that
-     this requires root privileges
+  c. In Scicoslab, type SCI to know the installation directory of ScicosLab.
+     This folder is referred to below as <SCI>
+     Quit Scicoslab.
 
-  d. Open ScicosLab with root privileges (Linux: sudo scicoslab) and issue:
+  d. Copy/paste the *content* of the unzipped directory into the installation
+     directory of ScicosLab.
+     Note that this requires root privileges, and that you may be asked to
+     accept overwriting of existing files.
+       on Linux: sudo cp -r <MYDIR>/* <SCI>
+
+  e. Open ScicosLab with root/admin privileges, i.e.:
+       on Linux: sudo scicoslab
+       on Windows (Vista or 7): Execute as administrator
+
+  f. In ScicosLab, issue:
 
         genlib("utillib");
 
@@ -153,9 +159,9 @@ Installation steps are:
      be loaded into Scilab because utillib is a protected variable"
      may appear (depending on versions), and can be ignored.
 
-  e. Quit ScicosLab.
+  g. Quit ScicosLab.
 
-  f. Reopen ScicosLab and enjoy:
+  h. Reopen ScicosLab and enjoy:
 
         scipad()
 
@@ -245,51 +251,125 @@ a newer version) by following the same installation steps as provided above.
 The same recipe as for a Scicoslab environment should be used.
 
 
+-------------------------------
+-- 32 bits vs 64 bits issues --
+-------------------------------
+
+Scipad runs in a 32 bits or 64 bits Tcl environment.
+There are however a few subtleties, in particular concerning the DnD (drag and
+drop) feature.
+
+
+Scilab 5 environment (binary versions for Linux or Windows):
+------------------------------------------------------------
+
+    Scipad can be installed in Scilab 5 32 bits or 64 bits version.
+
+    Scilab 5.x 32 bits binary is shipped with a Tcl/Tk 32 bits version, and
+    with a 32 bits tkdnd library. The drag and drop feature
+    of Scipad is directly supported.
+
+    Scilab 5.x 64 bits binary is shipped with a Tcl/Tk 64 bits version, but
+    without the tkdnd library. Therefore, if Scipad is installed in a 64 bits
+    version of Scilab 5.x:
+        On Linux: The tkdnd package may or may not be found by Scipad at
+                  startup.
+                  If it is found, it is because it is already present on the
+                  system, perhaps because it is part of Scicoslab (see below).
+                  If it is not found, the corresponding warning can be ignored
+                  safely (but the DnD feature will obviously not be present),
+                  or the package must be installed (the easiest is to pick it
+                  from the Scicoslab website).
+        On Windows: The tkdnd package will not be found by Scipad at startup.
+                  There is currently no way to have DnD working in Scipad
+                  running in a 64 bits Windows version of Scilab 5.x. The way
+                  to go would be to compile under Windows x64 from the
+                  following sources:
+                    cvs -d:pserver:anonymous@tkdnd.cvs.sourceforge.net:/cvsroot/tkdnd login   (empty password)
+                    cvs -z3 -d:pserver:anonymous@tkdnd.cvs.sourceforge.net:/cvsroot/tkdnd co -P tkdnd
+                  Note that the CVS repository of the tkdnd project must be
+                  used since it provides the sources for tkdnd 1.x. The SVN
+                  repository contains tkdnd2.x, which is not yet working
+                  (missing drag on Linux, and DnD not working at all with Gnome, for instance).
+
+
+Scicoslab environment on Windows:
+---------------------------------
+
+    Scicoslab 4.4.1 binary is a 32 bits version only. It is shipped with a 32
+    bits Tcl/Tk version and a 32 bits tkdnd library. The drag and drop feature
+    of Scipad is directly supported.
+
+
+Scicoslab environment on Linux:
+-------------------------------
+
+    Scicoslab 4.4.1 binaries are 32 bits or 64 bits versions. They are shipped
+    without Tcl/Tk nor tkdnd, which are dependencies of Scicoslab. The
+    Scicoslab website provides 32 bits and 64 bits tkdnd packages that must
+    be installed separately in order to get the drag and drop feature of
+    Scipad.
+
+
+Standalone Scipad:
+------------------
+
+    Scipad runs in a 32 bits or 64 bits Tcl environment.
+    Care must be taken when giving <TK85PATH> (see above) such that the tkdnd
+    library in this folder be compatible with the Tcl/Tk version running
+    Scipad, i.e. 32 bits and 64 bits binaries must not be mixed. For instance
+    running Scipad in standalone mode in a 64 bits Tcl/Tk environment and
+    setting <TK85PATH> to point to a 32 bits tkdnd library will result in the
+    "tkdnd package not found" error message.
+
+
 --------------------------------------------
 -- COMBINATIONS TESTED, WITH TEST RESULTS --
 --------------------------------------------
 
-The following combinations have been tested (with Scipad 8.54):
+The following combinations have been tested (with Scipad 8.63):
+All Scilab/Scicoslab versions are 32 bits binaries.
 
-
-  WINDOWS VISTA 64 bits (Scilab/Scicoslab still 32 bits binaries)
+  WINDOWS VISTA (64 bits)
                                          Install    Run     DnD
-    Scilab 5.3.0beta4, atoms, allusers :   ok       ok      ok
-    Scilab 5.3.0beta4, atoms, user     :   ok       ok      ok
-    Scilab 5.1.1, Scipad as module     :   ok       ok(1)   not tested
-    Scicoslab 4.4b7                    :   ok       ok      ok
+    Scilab 5.3.3                       :   ok       ok      ok
+    Scicoslab 4.4                      :   ok       ok      ok
     Scilab 4.1.2                       :   ok       ok      ok
-    Standalone                         :    -       ok      not tested
+    Standalone                         :    -       ok      ok
 
 
-  WINDOWS 7
+  WINDOWS 7 (32 bits)
                                          Install    Run     DnD
-    Scilab 5.3.0beta4, atoms           :   ok       ok      ok
-    Scicoslab 4.4b7                    :   ok       ok      ok
+    Scilab 5.3.3                       :   ok       ok      ok
+    Scicoslab 4.4                      :   ok       ok      ok
 
-  
-  LINUX UBUNTU 10.04 Lucid Lynx
+
+  LINUX UBUNTU 10.04.1 Lucid Lynx (32 bits)
                                          Install    Run     DnD
-    Scilab 5.3.0beta4, atoms           :   ok       KO(2)
-    Scilab 5.2.2                       :   ok       ok      ok
-    Scicoslab 4.4b7                    :   ok       ok      KO(3)
+    Scilab 5.3 nightly build 19Mar2011 :   ok       ok      ok
+    Scicoslab 4.4                      :   ok       ok      ok
 
 
-  LINUX FEDORA 13
+  LINUX UBUNTU 10.10 Maverick Meerkat (32 bits)
                                          Install    Run     DnD
-    Scilab 5.3.0beta4, atoms           :   ok       KO(2)
-    Scilab 5.2.2                       :   ok       ok      ok
-    Scicoslab 4.4b7 (4)                :   ok       ok      ok
+    Scilab 5.3 nightly build 18Mar2011 :   ok       ok      ok
+    Scicoslab 4.4                      :   ok       ok      ok
 
 
-  DEBIAN LENNY 5.0.6
+  LINUX FEDORA 14 (32 bits)
                                          Install    Run     DnD
-    Scilab 5.3.0beta4, atoms           :   ok       KO(2)
-    Scilab 5.2.2                       :   ok       ok      ok
-    Scicoslab 4.4b7                    :   ok       ok      KO(3)
+    Scilab 5.3.1                       :   ok       KO(1)
+    Scilab 5.3 nightly build 18Mar2011 :   ok       ok      ok
+    Scicoslab 4.4                      :   ok       ok      ok
 
- (1) with an error message on help chapter during loader.sce
- (2) hangs because of BUG 7954
- (3) tkdnd package can't be found, for some reason
- (4) binary version package for Fedora 12
+
+  LINUX DEBIAN 6.0.0 Squeeze (32 bits)
+                                         Install    Run     DnD
+    Scilab 5.3 nightly build 18Mar2011 :   ok       ok      KO(2)
+    Scicoslab 4.4                      :   -(3)     -       -
+
+ (1) Due to Scilab bug 7954 not fixed in this Scilab 5 version
+ (2) tkdnd package cannot be found (for other linuxes, it is provided as part
+     of the Scicoslab installation)
+ (3) No Scicoslab package available for this platform at the time of testing
 

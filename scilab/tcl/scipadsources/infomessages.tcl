@@ -64,6 +64,7 @@ proc dokeyposn {textarea} {
     global MenuEntryId
     global Scilab5
     global funnamewhereinsertcursoris
+    global linenumberstype
 
     # update the status bars data
     $pad.statusind configure -state normal
@@ -102,7 +103,12 @@ proc dokeyposn {textarea} {
         } else {
             # display logical line number in current buffer
             set funname ""
-            set contlines [countcontlines $textarea 1.0 $indexin]
+            if {$linenumberstype eq "logical"} {
+                set contlines [countcontlines $textarea 1.0 $indexin]
+            } else {
+                # $linenumberstype eq "logical_ignorecontlines"
+                set contlines 0
+            }
             set logicline [$textarea index "$indexin - $contlines l"]
             scan $logicline "%d.%d" ylogicpos xlogicpos
             $pad.statusind2 configure -text [concat [mc "Logical line:"] $ylogicpos]
@@ -192,7 +198,7 @@ proc dokeyposn {textarea} {
     show_matching_char_at_cursor $textarea $indexin
 }
 
-proc modifiedtitle {textarea {panesonly "false"}} {
+proc modifiedtitle {textarea {panesonly "all_notjustpanes"}} {
 # Set the Scipad window title to the name of the file displayed in $textarea
 # and add tags (modified, readonly, encoding (if different from the system
 # encoding at Scipad startup))
@@ -203,7 +209,12 @@ proc modifiedtitle {textarea {panesonly "false"}} {
     global pad applicationname listoffile listoftextarea
     global MenuEntryId
     global defaultencoding
-    global ScipadVersion_major ScipadVersion_minor
+    global ScipadVersion
+
+    # warning: don't make a test on $listoffile("$textarea",eolchar) in this proc
+    #          because it may be called by proc openfile while precisey setting
+    #          $listoffile("$textarea",eolchar) through proc warnifchangedlineendings,
+    #          and there would be a Tcl error since this variable would not yet exist
 
     if {[lsearch $listoftextarea $textarea] == -1} {
         # catch the race condition: the textarea has already been destroyed
@@ -244,8 +255,8 @@ proc modifiedtitle {textarea {panesonly "false"}} {
         set mod3 ""
     }
 
-    if {$panesonly == "false"} {
-        wm title $pad "$applicationname $ScipadVersion_major.$ScipadVersion_minor - $fname$mod0$mod1$mod2$mod3"
+    if {$panesonly == "all_notjustpanes"} {
+        wm title $pad "$applicationname $ScipadVersion - $fname$mod0$mod1$mod2$mod3"
     }
 
     if {[isdisplayed $textarea]} {
@@ -254,15 +265,15 @@ proc modifiedtitle {textarea {panesonly "false"}} {
     }
 
     if {[ismodified $textarea] && \
-          $listoffile("$textarea",thetime) !=0 && \
+          $listoffile("$textarea",new) == 0 && \
           !$listoffile("$textarea",binary)} { 
         $pad.filemenu.files entryconfigure \
           $MenuEntryId($pad.filemenu.files.[mcra "&Revert..."]) -state normal
-        bindenable $pad {revertsaved \[gettextareacur\]}
+        bindenable $pad {revertsaved [gettextareacur]}
     } else {
         $pad.filemenu.files entryconfigure \
           $MenuEntryId($pad.filemenu.files.[mcra "&Revert..."]) -state disabled
-        binddisable $pad {revertsaved \[gettextareacur\]}
+        binddisable $pad {revertsaved [gettextareacur]}
     }
 }
 
@@ -284,11 +295,11 @@ proc displaybusystate {} {
 # itself as long as $pad.statusmes (hence the main window) exists
 # when set to false the global variable show_displaybusystate prevents
 # from doing anything
-    global sciprompt pad led_scilabbusy
+    global pad led_scilabbusy
     global show_displaybusystate
     if {[info exists pad]} {
         if {$show_displaybusystate} {
-            if {[string compare $sciprompt -1] == 0} {
+            if {[isscilabbusy "nomessage"]} {
                 set bok [catch {$pad.statusmes configure -background orange}]
                 if {[istoplevelopen watch]} { 
                     $led_scilabbusy itemconfigure all -image led_scilabbusy_busy

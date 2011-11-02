@@ -39,6 +39,8 @@
 ::msgcat::mcset se "Untitled" "Namnlös"
 ::msgcat::mcset se "Close" "Stäng"
 ::msgcat::mcset se "&Close" "&Stäng"
+::msgcat::mcset se "Revert confirm?" "Bekräfta återgång ?"
+::msgcat::mcset se "replacements done" "ersättningar utförda"
 
 
 # colorize.tcl
@@ -153,13 +155,11 @@
                    "Innehållet i denna fil kan ha ändrats, will du spara dina ändringar?"
 ::msgcat::mcset se "Revert" "Återgå till tidigare version"
     ::msgcat::mcset se "to saved?" "?"
-::msgcat::mcset se "Revert Confirm?" "Bekräfta återgång ?"
 
 
 # findreplace.tcl
 ::msgcat::mcset se "The string" "Strängen"
     ::msgcat::mcset se "could not be found in" "kan inte hittas"
-::msgcat::mcset se "replacements done" "ersättningar utförda"
 ::msgcat::mcset se "Find" "Finn"
 ::msgcat::mcset se "No match found in the selection for" \
                    "Ingen träff i den markerade delen för"
@@ -197,7 +197,7 @@
                     Diverse förbättringar, i synnerhet debuggingverktygen av François Vogel 2004-2011."
 ::msgcat::mcset se credits_translations_message \
                    "Översättning till svenska av Gunnar Lindholm 2005.\n\
-                    Översättning till tyska av Dirk Reusch 2005."
+                    Översättning till tyska av Dirk Reusch 2005-2010."
 
 
 # infomessages.tcl
@@ -407,7 +407,7 @@
 ::msgcat::mcset se "BREAKPOINTCOLOR" "Brytpunktsfärg"
 ::msgcat::mcset se "LFUNCOLOR" "Biblioteksrutiner"
 ::msgcat::mcset se "PDEFCOLOR" "Fördefinierade variabler"
-::msgcat::mcset se "FOUNDTEXTCOLOR" "Funnen text"
+::msgcat::mcset se "CURFOUNDTEXTCOLOR" "Funnen text"
 
 
 #overriding tcl-core dialogs (many are actually already found in 

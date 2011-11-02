@@ -43,6 +43,9 @@
 ::msgcat::mcset ja_jp "The file" "ファイル"
 ::msgcat::mcset ja_jp "Function" "関数"
 ::msgcat::mcset ja_jp "Line" "行"
+::msgcat::mcset ja_jp "Revert confirm?" "戻ります、確認?してください"
+::msgcat::mcset ja_jp "No action taken" "いかなる活動も取られません"
+::msgcat::mcset ja_jp "replacements done" "変更完了"
 
 
 # colorize.tcl
@@ -131,7 +134,6 @@
                        breakpoints?"\
                       "全てのブレークポイントを削除しても良いですか?"
 ::msgcat::mcset ja_jp "All breakpoints deleted" "全てのブレークポイントは削除されました"
-::msgcat::mcset ja_jp "No action taken" "いかなる活動も取られません"
 ::msgcat::mcset ja_jp "No breakpoint!" "ブレークポイントではありません!"
 
 
@@ -393,7 +395,6 @@
                       "ファイルは変えられたかもしれません、変更分を保存しますか?"
 ::msgcat::mcset ja_jp "Revert" "戻す"
 ::msgcat::mcset ja_jp "to saved?" "保存しますか?"
-::msgcat::mcset ja_jp "Revert Confirm?" "戻ります、確認?してください"
 ::msgcat::mcset ja_jp "Unreadable file" "読めないファイル"
 ::msgcat::mcset ja_jp "exists but is not readable!"\
                       "存在しますが読みやすくありません!"
@@ -415,7 +416,6 @@
 ::msgcat::mcset ja_jp "could not be found in" "見つけられません"
 ::msgcat::mcset ja_jp "could not be found in any of the opened files !"\
                       "開かれたファイルのいずれにも見つけられません!"
-::msgcat::mcset ja_jp "replacements done" "変更完了"
 ::msgcat::mcset ja_jp "Find" "検索"
 ::msgcat::mcset ja_jp "No match found in the selection for"\
                       "一致したものは選択から見つかりません"
@@ -453,7 +453,6 @@
 ::msgcat::mcset ja_jp "Wrapped around" "検索が終わりました"
 ::msgcat::mcset ja_jp "Back at the first file searched!"\
                       "最初のファイルを見つけて戻りました!"
-::msgcat::mcset ja_jp "No more matches" "これ以上の一致はありません"
 ::msgcat::mcset ja_jp "The string to regexp search for cannot be compiled by\
                        Tcl.\nCheck again, maybe certain characters should be\
                        escaped."\
@@ -697,17 +696,17 @@
 ::msgcat::mcset ja_jp "Colorize \'&strings\'" "文字列の色付け(&s)"
 ::msgcat::mcset ja_jp "Colorize user &functions" "ユーザ関数の色付け(&u)"
 ::msgcat::mcset ja_jp "Show c&ontinued lines" "継続行の表示(&o)"
-::msgcat::mcset ja_jp "Line n&umbers" "行番号(&u)"
+::msgcat::mcset ja_jp "&Line numbers" "行番号(&L)"
 ::msgcat::mcset ja_jp "&Hide" "隠す(&H)"
 ::msgcat::mcset ja_jp "&Left aligned" "左に並べる(&L)"
 ::msgcat::mcset ja_jp "&Right aligned" "右に並べる(&R)"
-::msgcat::mcset ja_jp "&Physical" "物理的(&P)"
-::msgcat::mcset ja_jp "L&ogical" "論理的(&o)"
 ::msgcat::mcset ja_jp "Word &wrap" "ワードラップ(&w)"
 ::msgcat::mcset ja_jp "&Double-click behavior" "ダブル-クリックの挙動(&D)"
 ::msgcat::mcset ja_jp "&Linux" "Linux(&L)"
 ::msgcat::mcset ja_jp "Windo&ws" "Windows(&w)"
 ::msgcat::mcset ja_jp "&Scilab" "Scilab(&S)"
+::msgcat::mcset ja_jp "&Physical" "物理的(&P)"
+::msgcat::mcset ja_jp "L&ogical (with continued lines sharing the same line number)" "論理的(&o) (with continued lines sharing the same line number)"
 ::msgcat::mcset ja_jp "&Tabs and indentation" "タブとインデント(&T)"
 ::msgcat::mcset ja_jp "Tab inserts &spaces" "タブ空白の挿入(&s)"
 ::msgcat::mcset ja_jp "&Indentation spaces" "インデント空白(&I)"
@@ -762,7 +761,7 @@
 ::msgcat::mcset ja_jp "Adding Scipad Translations..."\
                       "Scipad 翻訳の追加..."
 ::msgcat::mcset ja_jp "&Bugs \& wishlist" "バグと希望リスト"
-::msgcat::mcset ja_jp "Scipad Known bugs" "Scipadの既知のバグ"
+::msgcat::mcset ja_jp "Scipad known bugs" "Scipadの既知のバグ"
 ::msgcat::mcset ja_jp "Change&log" "変更ログ(&l)"
 ::msgcat::mcset ja_jp "Changes in the Scipad codebase"\
                       "Scipad コードベースに変更"

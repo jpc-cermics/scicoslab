@@ -56,7 +56,8 @@ proc configurefoo_bp {} {
 
     set conf $pad.conf
     catch {destroy $conf}
-    toplevel $conf
+    toplevel $conf -class Dialog
+    wm transient $conf $pad
     # the configure box will be deiconified later selectively,
     # depending on the type of file (.sce, .sci, mixed)
     wm withdraw $conf
@@ -361,7 +362,7 @@ proc OKconf_bp {w} {
     set funname [$funnamecombo get]
     if {$funname ne ""} {
         foreach {parametersOK varargincase} [checkarglist $funname] {}
-        if {$parametersOK == "true"} {
+        if {$parametersOK} {
             set strargs ""
             for {set i 0} {$i < [$listboxinput size]} {incr i} {
                 set argvalue [$listboxinputval get $i]
@@ -426,8 +427,8 @@ proc checkarglist {funname} {
     append pat $funlineREpat1 {(?:} $escfunname {)} $funlineREpat2
 
     set varargincase false
-    set parametersOK "false"
-    set found "false"
+    set parametersOK false
+    set found false
     foreach textarea [filteroutpeers $listoftextarea] {
         set allfun [regexp -all -inline -indices -- $pat [$textarea get "1.0" end]]
 # <TODO>: if the above returns more than one match that is not in a comment
@@ -443,7 +444,7 @@ proc checkarglist {funname} {
             set star [$textarea index "1.0 + $i c"]
             if {[lsearch [$textarea tag names $star] "textquoted"] == -1 && \
                 [lsearch [$textarea tag names $star] "rem2"] == -1 } {
-                set found "true"
+                set found true
                 set stop [$textarea index "1.0 + $j c + 1 c"]
                 set funline [$textarea get $star $stop]
                 set funline [trimcontandcomments $funline]
@@ -451,8 +452,8 @@ proc checkarglist {funname} {
                 set clpar [string first "\)" $funline]
                 set listvars [string range $funline [expr {$oppar + 1}] [expr {$clpar - 1}]]
                 set listvars [string map {, " "} $listvars]
-                set parametersOK "true"
-                set orderOK "true"
+                set parametersOK true
+                set orderOK true
                 foreach {varargincase listvars} [hasvarargin $listvars] {}
                 if {$varargincase} {
                     # (true) varargin case
@@ -463,8 +464,8 @@ proc checkarglist {funname} {
                     set i 0
                     foreach var $listvars {
                         if {$var != [lindex $funvars($funname) $i]} {
-                            set orderOK "false"
-                            set parametersOK "false"
+                            set orderOK false
+                            set parametersOK false
                             break
                         } else {
                             incr i
@@ -485,7 +486,7 @@ proc checkarglist {funname} {
                             # therefore the debugger will not run in this case
                             # moreover, giving more arguments than expected is
                             # error 58 in Scilab (varargin is not used here)
-                            set parametersOK "false"
+                            set parametersOK false
                             break
                         }
                     }
@@ -493,15 +494,15 @@ proc checkarglist {funname} {
             }
         }
     }
-    if {$found == "false"} {
+    if {!$found} {
         set tit [mc "Error in selected function name or arguments"]
         tk_messageBox -message [concat [mc "The selected function has not been found in the opened files, maybe it was deleted since last configuration of the debugger.\nUse button \""] \
                                        [mc "Obtain"] \
                                        [mc "\" to refresh the list of available functions."] ] \
                       -icon warning -title $tit -parent $conf
     } else {
-        if {$parametersOK != "true" } {
-            if {$orderOK == "false"} {
+        if {!$parametersOK} {
+            if {!$orderOK} {
                 set mes [concat [mc "Function name or input arguments do not match definition\
                          of the function"] $funname [mc "in the file!\n\nCheck function\
                          name and arguments (names, order) in the configuration dialog.\

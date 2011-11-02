@@ -24,7 +24,7 @@
 # See the file scipad/license.txt
 #
 
-# in sync at least with v8.61
+# in sync at least with v8.67
 
 
 # Warning: this file MUST use the utf-8 encoding when saved on disk
@@ -60,9 +60,11 @@
                     "Credits:\n\
                      - Georgios Petasis (tkdnd, toolbar)\n\
                      - Donal K. Fellows (progressbar)\n\
-                     - Keith Nash the late Ulis (scrollableframe)\n\
+                     - Keith Nash and the late Ulis (scrollableframe)\n\
                      - Bryan Oakley (combobox)\n\
                      - The Tango Desktop Project (http://tango.freedesktop.org/) (icons)\n\
+                     - Pat Thoyts (autoproxy)\n\
+                     - Matthias Zenker (tests and feedback)\n\
                      - All contributors to comp.lang.tcl\
                        and to the Tcler's wiki (http://wiki.tcl.tk) from which Scipad\
                        borrowed several implementation ideas."
@@ -72,7 +74,7 @@
                      - French by François Vogel 2011\n\
                      - Swedish by Gunnar Lindholm 2005\n\
                      - Norwegian by Torbjørn Pettersen 2005\n\
-                     - German by Dirk Reusch 2005\n\
+                     - German by Dirk Reusch 2005-2010\n\
                      - Polish by Bartosz Kosiorek 2005\n\
                      - Spanish by Juan Nicolás Quesada 2006\n\
                      - Chinese by Yung-Jang Lee 2007\n\
@@ -104,8 +106,11 @@
 #preference variables description
 ::msgcat::mcset en_us "BGCOLOR" "Edit area background"
 ::msgcat::mcset en_us "BGLNMARGCOLOR" "Line numbers background"
+::msgcat::mcset en_us "BGMLMARGCOLOR" "Modified lines indicator background"
 ::msgcat::mcset en_us "FGCOLOR" "Plain text"
 ::msgcat::mcset en_us "FGLNMARGCOLOR" "Line numbers foreground"
+::msgcat::mcset en_us "FGUSMLMARGCOLOR" "Unsaved modified lines indicator foreground"
+::msgcat::mcset en_us "FGSMLMARGCOLOR" "Saved modified lines indicator foreground"
 ::msgcat::mcset en_us "CURCOLOR" "Cursor"
 ::msgcat::mcset en_us "PARCOLOR" "Parentheses ()"
 ::msgcat::mcset en_us "BRAKCOLOR" "Brackets \\\[\\\]"
@@ -123,7 +128,8 @@
 ::msgcat::mcset en_us "BREAKPOINTCOLOR" "Breakpoint background"
 ::msgcat::mcset en_us "LFUNCOLOR" "Library functions"
 ::msgcat::mcset en_us "PDEFCOLOR" "Predefined variables"
-::msgcat::mcset en_us "FOUNDTEXTCOLOR" "Matched text"
+::msgcat::mcset en_us "CURFOUNDTEXTCOLOR" "Currently matched text"
+::msgcat::mcset en_us "ANYFOUNDTEXTCOLOR" "Matched text"
 ::msgcat::mcset en_us "CONTLINECOLOR" "Continued line"
 ::msgcat::mcset en_us "USERFUNCOLOR" "User defined functions"
 ::msgcat::mcset en_us "USERVARCOLOR" "User defined variables"

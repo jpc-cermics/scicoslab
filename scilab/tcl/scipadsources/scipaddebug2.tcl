@@ -53,7 +53,7 @@ if {$debuglog} {
     gettextareacur settextareacur countcontlines reshape_bp \
     undoredo sreverse lreverse commonPrefix \
     iscontinuedline getstartofcontline getendofcontline \
-    colorize remalltags tagcontline \
+    colorize remalltags remalltags_strcomincompat tagcontline \
     colorizestringsandcomments_sd colorizestringsandcomments \
     backgroundcolorize dobackgroundcolorize \
     getstartofcolorization getendofcolorization \
@@ -74,11 +74,13 @@ if {$debuglog} {
     escapequotes \
     updatelinenumbersmargin updatelinenumbersmargin_physical \
     updatelinenumbersmargin_logical doupdatelinenumbersmargin_logical \
+    updatemodifiedlinemargin \
     setTextAnchor_scipad \
     showmessagemissingtkdndpackage \
-    checkfornewerscipadversion timeintervalsecs \
+    timeintervalsecs \
     show_matching_char show_matching_char_at_cursor show_matching_char_at_mouse \
     getfindbsregexpcorrbscharandsearchdir getindofsymbol2 \
+    isscilabbusy \
     ]
 #    set excludedScipadprocs [list displaybusystate istoplevelopen]
 

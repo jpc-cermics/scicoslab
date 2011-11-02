@@ -45,21 +45,12 @@ set dynamickeywords_running false
     set pad .scipad
 
     if {$Scilab5} {
-        if {!$Scipad_through_atoms} {
-            # paths for Scilab5, Scipad installed as a regular module
-            set moduledir $env(SCIPADINSTALLPATH)
-            set sourcedir [file join "$moduledir" "tcl"]
-            set intmacdir [file join "$moduledir" "macros" "scipad_internals"]
-            set scicosdir [file join "$env(SCIINSTALLPATH)" "modules" "scicos" "macros" "scicos_scicos"]
-            set blocksdir [file join "$env(SCIINSTALLPATH)" "modules" "scicos_blocks" "macros"]
-        } else {
-            # paths for Scilab5, Scipad installed through atoms
-            set moduledir $env(SCIPADINSTALLPATH)
-            set sourcedir [file join "$moduledir" "tcl"]
-            set intmacdir [file join "$moduledir" "macros" "scipad_internals"]
-            set scicosdir [file join "$env(SCIINSTALLPATH)" "modules" "scicos" "macros" "scicos_scicos"]
-            set blocksdir [file join "$env(SCIINSTALLPATH)" "modules" "scicos_blocks" "macros"]
-        }
+        # paths for Scilab5, Scipad installed through atoms
+        set moduledir $env(SCIPADINSTALLPATH)
+        set sourcedir [file join "$moduledir" "tcl"]
+        set intmacdir [file join "$moduledir" "macros" "scipad_internals"]
+        set scicosdir [file join "$env(SCIINSTALLPATH)" "modules" "scicos" "macros" "scicos_scicos"]
+        set blocksdir [file join "$env(SCIINSTALLPATH)" "modules" "scicos_blocks" "macros"]
     } else {
         # paths for Scilab4 and Scicoslab
         set moduledir $env(SCIPADINSTALLPATH)
@@ -91,11 +82,15 @@ set dynamickeywords_running false
     source [file join $sourcedir filecommands.tcl]
     source [file join $sourcedir print.tcl]
     source [file join $sourcedir cutcopypaste.tcl]
+    source [file join $sourcedir findreplaceengine.tcl]
     source [file join $sourcedir findreplace.tcl]
+    source [file join $sourcedir findincremental.tcl]
     source [file join $sourcedir findinfiles.tcl]
     source [file join $sourcedir gotoline.tcl]
     source [file join $sourcedir marginlinenumbers.tcl]
+    source [file join $sourcedir marginmodifiedline.tcl]
     source [file join $sourcedir peerslayout.tcl]
+    source [file join $sourcedir colors.tcl]
     source [file join $sourcedir colorize.tcl]
     source [file join $sourcedir completion.tcl]
     source [file join $sourcedir modselection.tcl]
@@ -119,18 +114,29 @@ set dynamickeywords_running false
     source [file join $sourcedir scipadupdate.tcl]
     source [file join $sourcedir toolbar.tcl]
     source [file join $sourcedir toolbartools.tcl]
+    source [file join $sourcedir proxy uri.tcl]   ; # order matters (dependencies)
+    source [file join $sourcedir proxy base64.tcl]
+    source [file join $sourcedir proxy autoproxy.tcl]
 
     # now all the pure main level code
     source [file join $sourcedir defaults.tcl]
     source [file join $sourcedir mainwindow.tcl]
     source [file join $sourcedir db_init.tcl]
+
+    initswitchablebindings
     source [file join $sourcedir commonbindings.tcl]
 
     # additional initial state operations, now that all the widgets have been set
     load_words
 
+    # source the switchable bindings, i.e. fill in the bindset array
+    # this is intentionally done after sourcing commonbindings.tcl
+    # so that overwrite can happen, if any, when running rebind below
     loadbindings
 
+    initinternetconnectionsettings
+
+    # menues must exist before executing proc rebind
     createmenues
 
     # main toolbar
@@ -139,6 +145,7 @@ set dynamickeywords_running false
     # set initial debug state
     setdbstate "NoDebug"
 
+    # now that the menues exist, really set the bindings (using the bindset array)
     rebind
 
     # the following update makes background tasks work on Linux
@@ -149,7 +156,7 @@ set dynamickeywords_running false
     # if sufficient time has passed since last check, have a look whether
     # the Scipad project has released a newer version on the Internet,
     # and reschedule checks periodically
-    checkfornewerscipadversion
+    periodiccheckfornewerscipadversion
 
     # finally source debug settings that must be executed after the procs definition
     source [file join $sourcedir scipaddebug2.tcl]

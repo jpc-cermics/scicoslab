@@ -79,7 +79,7 @@ proc update_bubble_uservar {type widgetname mousexy textarea} {
 proc update_bubble_panetitle {type widgetname mousexy textarea} {
 # Manage the popup bubbles that display the fullname of a textarea packed in a pane
     global listoffile filenamesdisplaytype
-    if {$filenamesdisplaytype != "full"} {
+    if {$filenamesdisplaytype ne "full" || [ispanetitletruncated $textarea]} {
         update_bubble $type $widgetname $mousexy $listoffile("$textarea",fullname)
     }
 }
@@ -191,8 +191,11 @@ proc update_bubble {type widgetname mousexy bubbletxt {longontimeflag false}} {
         label $bubble.txt -text $bubbletxt -relief flat -bd 0 \
                           -highlightthickness 0 -bg PaleGoldenrod \
                           -font $menuFont -justify left
-        if {[$widgetname cget -state] eq "disabled"} {
-            $bubble.txt configure -state disabled
+        # catched since not all widgets support the -state option (e.g. frame)
+        catch {
+            if {[$widgetname cget -state] eq "disabled"} {
+                $bubble.txt configure -state disabled
+            }
         }
         pack $bubble.txt -side left
         update idletasks
@@ -308,8 +311,8 @@ proc show_matching_char_at_cursor {w ind} {
             catch {show_matching_char leave $ind $w}
         }
     } else {
-        # $highlightmatchingchars eq "never" || $highlightmatchingchars eq "hoover"
-        # do nothing ("hoover" is handled by a bindings from proc TextStyles)
+        # $highlightmatchingchars eq "never" || $highlightmatchingchars eq "hover"
+        # do nothing ("hover" is handled by a bindings from proc TextStyles)
     }
 }
 
@@ -320,7 +323,7 @@ proc show_matching_char_at_mouse {type w} {
     global pad highlightmatchingchars
 
     set mousexy [winfo pointerxy $pad]
-    if {$highlightmatchingchars eq "both" || $highlightmatchingchars eq "hoover"} {
+    if {$highlightmatchingchars eq "both" || $highlightmatchingchars eq "hover"} {
         # show_matching_char catched because textarea $w may become closed
         # during execution, which would otherwise throw an error
         # the reason why this may happen is that the binding triggering

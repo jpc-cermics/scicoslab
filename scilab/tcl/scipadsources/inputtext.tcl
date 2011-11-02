@@ -133,6 +133,7 @@ proc blinkbrace {w pos brace} {
     set brace [string range $brace end end]
 
     # do not consider anything else than a parenthesis, a bracket or a brace
+    # this was needed to work around bug 1542 http://bugzilla.scilab.org/show_bug.cgi?id=1542
     # note: originally this was   if {[regexp \\$brace "\{\}\[\]\(\)"] == 0} {...}
     #       but this suffered from interpretation of escapes, e.g. what if $brace is the letter p?
     #       we would get regexp \p "\{\}\[\]\(\)", and since \p is not a valid escape sequence
@@ -521,15 +522,14 @@ proc puttext {w text insertorreplace} {
 
     set i2 [$w index insert]
 
-    if {$i1 != $i2} {
-        set uplimit [$w index "$i1 linestart"]
-        set dnlimit [$w index "$i2 lineend"]
-        set uplimit_cl [getstartofcolorization $w $i1]
-        set dnlimit_cl [getendofcolorization $w $i2]
-        colorize $w $uplimit $dnlimit $uplimit_cl $dnlimit_cl
-        backgroundcolorizetasks
-        tagcontlines $w
-    }
+    set uplimit [$w index "$i1 linestart"]
+    set dnlimit [$w index "$i2 lineend"]
+    set uplimit_cl [getstartofcolorization $w $i1]
+    set dnlimit_cl [getendofcolorization $w $i2]
+    colorize $w $uplimit $dnlimit $uplimit_cl $dnlimit_cl
+    backgroundcolorizetasks
+    tagcontlines $w
+    setunsavedmodifiedline $w $uplimit $dnlimit
 
     reshape_bp
 
@@ -541,25 +541,6 @@ proc puttext {w text insertorreplace} {
 
     restorecursorblink ; # see comments above
 }
-
-proc setTextAnchor_scipad {w} {
-# this sets the anchor of textarea $w at the insert cursor position
-# it contains a bulletproof wrapper to the Tk private function
-# ::tk::TextAnchor which gets the anchor mark name of textarea $w
-# (which is not the same for all peers for instance)
-# this wrapper takes care of private functions changes that
-# can happen since ::tk::TextAnchor is not part of the public
-# interface of the text widget
-    if {[catch {::tk::TextAnchor $w} anchorname] == 0} {
-        $w mark set $anchorname insert
-        # gravity of anchor mark left unchanged - see
-        # proc ::tk::TextButton1 for how to manage it if needed
-    } else {
-        # no fallback if ::tk::TextAnchor does no longer exist
-        # in the Tk version running Scipad
-    }
-}
-
 
 proc printtime {} {
 # procedure to set the time

@@ -44,6 +44,9 @@
 ::msgcat::mcset it_it "The file" "Il file"
 ::msgcat::mcset it_it "Function" "Funzione"
 ::msgcat::mcset it_it "Line" "Linea"
+::msgcat::mcset it_it "Revert confirm?" "Conferma recupero?"
+::msgcat::mcset it_it "No action taken" "Nessun cambiamento effettuato"
+::msgcat::mcset it_it "replacements done" "sostituzioni effettuate"
 
 
 # colorize.tcl
@@ -141,7 +144,6 @@
                        breakpoints?"\
                       "Sicuro di voler cancellare tutti i punti d'arresto_"
 ::msgcat::mcset it_it "All breakpoints deleted" "Tutti gli arresti eliminati"
-::msgcat::mcset it_it "No action taken" "Nessun cambiamento effettuato"
 ::msgcat::mcset it_it "No breakpoint!" "Nessun punto d'arresto!"
 
 
@@ -422,7 +424,6 @@
                        registrare la nuova versione?"
 ::msgcat::mcset it_it "Revert" "Ritornare alla versione di"
 ::msgcat::mcset it_it "to saved?" "salvata sul disco?"
-::msgcat::mcset it_it "Revert Confirm?" "Conferma recupero?"
 ::msgcat::mcset it_it "Unreadable file" "File illeggibile!"
 ::msgcat::mcset it_it "exists but is not readable!"\
                       "esiste, ma non è leggibile!"
@@ -444,7 +445,6 @@
 ::msgcat::mcset it_it "could not be found in" "\] non è stata trovata in"
 ::msgcat::mcset it_it "could not be found in any of the opened files !"\
                       "\] non è stata trovata in nessuno dei files aperti!"
-::msgcat::mcset it_it "replacements done" "sostituzioni effettuate"
 ::msgcat::mcset it_it "Find" "Cerca"
 ::msgcat::mcset it_it "No match found in the selection for"\
                       "Nessuna occorrenza di \["
@@ -484,7 +484,7 @@
 ::msgcat::mcset it_it "Wrapped around" "Continuato oltre la fine"
 ::msgcat::mcset it_it "Back at the first file searched!"\
                       "Di nuovo al primo file esaminato!"
-::msgcat::mcset it_it "No more matches" "Nessuna altra corrispondenza"
+::msgcat::mcset it_it "No more matches in this file" "Nessuna altra corrispondenza in questo file"
 ::msgcat::mcset it_it "The string to regexp search for cannot be compiled by\
                        Tcl.\nCheck again, maybe certain characters should be\
                        escaped."\
@@ -618,7 +618,7 @@
                     "Traduzioni: \n   italiano, Enrico Segre 2010; \n   norvegese, Torbjørn\
                        Pettersen 2005; \n   polacco, Bartosz Kosiorek 2005;\
                        \n   svedese, Gunnar Lindholm 2005; \n   tedesco,\
-                       Dirk Reusch 2005; \n   spagnolo, Juan Nicolás\
+                       Dirk Reusch 2005-2010; \n   spagnolo, Juan Nicolás\
                        Quesada 2006;\n   cinese,  Yung-Jang Lee 2007;\n  \
                        danese, Kim B. Hansen, 2007."
 ::msgcat::mcset it_it "Scipad_is_released_under_GPL"\
@@ -737,7 +737,7 @@
 ::msgcat::mcset it_it "Colorize \'&strings\'" "Colora &\'stringhe\'"
 ::msgcat::mcset it_it "Colorize user &functions" "Colora funzioni &utente"
 ::msgcat::mcset it_it "Show c&ontinued lines" "Colora linee &incomplete"
-::msgcat::mcset it_it "Line n&umbers" "N&umeri di linea"
+::msgcat::mcset it_it "&Line numbers" "&Numeri di linea"
 ::msgcat::mcset it_it "&Hide" "&Nascosti"
 ::msgcat::mcset it_it "&Left aligned" "Allineati a &sinistra"
 ::msgcat::mcset it_it "&Right aligned" "Allineati a &destra"
@@ -796,7 +796,7 @@
 ::msgcat::mcset it_it "Adding Scipad Translations..."\
                       "Creare una nuova traduzione di Scipad:"
 ::msgcat::mcset it_it "&Bugs \& wishlist" "&Bachi \& richieste"
-::msgcat::mcset it_it "Scipad Known bugs" "Bachi noti in Scipad"
+::msgcat::mcset it_it "Scipad known bugs" "Bachi noti in Scipad"
 ::msgcat::mcset it_it "Change&log" "Cronologia &modifiche"
 ::msgcat::mcset it_it "Changes in the Scipad codebase"\
                       "Cronologia delle modifiche al codice di Scipad"
@@ -965,7 +965,7 @@
 ::msgcat::mcset it_it "BREAKPOINTCOLOR" "Punti d'arresto"
 ::msgcat::mcset it_it "LFUNCOLOR" "Funzioni di libreria"
 ::msgcat::mcset it_it "PDEFCOLOR" "Variabili predefinite"
-::msgcat::mcset it_it "FOUNDTEXTCOLOR" "Testo trovato"
+::msgcat::mcset it_it "CURFOUNDTEXTCOLOR" "Testo trovato"
 ::msgcat::mcset it_it "CONTLINECOLOR" "Linea incompleta"
 ::msgcat::mcset it_it "USERFUNCOLOR" "Funzioni utente"
 

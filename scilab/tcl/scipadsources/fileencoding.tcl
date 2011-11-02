@@ -27,10 +27,47 @@
 ##################################################
 # file encoding procs
 ##################################################
+
+proc changeencoding {} {
+# if the current textarea shows a file that was never saved before,
+#   set the encoding property of the current buffer to be the encoding
+#   currently selected in the encoding options menu
+# otherwise
+#   do the same but also reload the file from disk after having asked
+#   the user for confirmation (existing changes, if any, are lost)
+    global pad currentencoding listoffile
+
+    setencoding
+
+    set textarea [gettextareacur]
+
+    if {$listoffile("$textarea",new) == 0} {
+        # the current textarea shows a file that exists on disk
+
+        set tit [mc "Reload confirm?"]
+        set mes [mc "The encoding that will be used when saving file"]
+        append mes " " $listoffile("$textarea",fullname) " "
+        append mes [mc "has just been modified to"]
+        append mes " " $currentencoding ".\n\n"
+        append mes [mc "Shall Scipad now additionally reload this file from disk using this new encoding?"]
+        if {[ismodified $textarea]} {
+            append mes "\n" ">>>>  " [mc "Warning: your existing changes will be lost!"] "  <<<<"
+        }
+
+        set answ [tk_messageBox -message $mes -type yesno -icon question -title $tit -parent $pad]
+
+        if {$answ eq yes} {
+            revertsaved $textarea NoConfirm
+        }
+
+    }
+
+}
+
 proc setencoding {} {
 # set the encoding property of the current buffer to be the encoding
-# currently selected in the encoding options menu
-# this proc is called when selecting any option of this menu
+# currently selected in the encoding options menu,
+# and add this encoding to the list of recent encodings
     global currentencoding listoffile
 
     set textarea [gettextareacur]
@@ -65,7 +102,7 @@ proc detectencoding {filename} {
 # this is done by looking for the encoding name in the prolog
 # of the file
 # if detection fails for any reason, the current encoding name is returned
-# if detection succeeds, then the returned string it is an encoding name
+# if detection succeeds, then the returned string is an encoding name
 # among the list of known encodings
 
     global xml_prologstart_RE_rep currentencoding

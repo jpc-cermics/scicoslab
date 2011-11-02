@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2009 - Francois Vogel
+#  Copyright (C) 2004-2011 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -454,7 +454,7 @@ proc getlinenumbersranges {stepscope messagetype} {
             set callingfuncline [lindex $callstacklines 1]
             # whatever the Scilab environment, $callingfuncline must be logical
             # in order to be provided in getlistofancillaries, therefore convert conditionally
-            set callingfuncline [condphyslineinfuntologline $callingfunction $callingfuncline]
+            set callingfuncline [condphyslinetologline $callingfunction $callingfuncline]
             set lfanclist [getlistofancillaries $taofcallingfunction $callingfunction "libfun" $callingfuncline]
             foreach libfunanc $lfanclist {
                 # don't breakpoint debugger ancillaries

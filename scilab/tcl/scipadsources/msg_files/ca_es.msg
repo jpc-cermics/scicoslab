@@ -44,6 +44,9 @@
 ::msgcat::mcset ca_es "The file" "El fitxer"
 ::msgcat::mcset ca_es "Function" "Funció"
 ::msgcat::mcset ca_es "Line" "Línia"
+::msgcat::mcset ca_es "Revert confirm?" "Confirmeu la tornada?"
+::msgcat::mcset ca_es "No action taken" "No s'ha realitzat cap acció"
+::msgcat::mcset ca_es "replacements done" "reemplaçaments fets"
 
 
 # colorize.tcl
@@ -112,7 +115,6 @@
 ::msgcat::mcset ca_es "Are you sure you want to delete all the existing breakpoints?"\
                       "Esteu segur que voleu eliminar tots els punts d'interrupció?"
 ::msgcat::mcset ca_es "All breakpoints deleted" "S'ha eliminat tots els punts d'interrupció"
-::msgcat::mcset ca_es "No action taken" "No s'ha realitzat cap acció"
 ::msgcat::mcset ca_es "No breakpoint!" "No hi ha cap punt d'interrupció."
 
 
@@ -288,7 +290,6 @@
                       "El contingut d'aquest fitxer pot haver canviat, voleu desar-lo?"
 ::msgcat::mcset ca_es "Revert" "Tornar el"
     ::msgcat::mcset ca_es "to saved?" "a la versió desada?"
-::msgcat::mcset ca_es "Revert Confirm?" "Confirmeu la tornada?"
 ::msgcat::mcset ca_es "Unreadable file" "El fitxer no es pot llegir!"
 ::msgcat::mcset ca_es "exists but is not readable!" "existeix, però no es pot llegir!"
 ::msgcat::mcset ca_es "Error message:" "Missatge d'error:"
@@ -305,7 +306,6 @@
 ::msgcat::mcset ca_es "The string" "La cadena '"
     ::msgcat::mcset ca_es "could not be found in" "' no s'ha trobat a"
     ::msgcat::mcset ca_es "could not be found in any of the opened files !" "' no s'ha trobat a cap dels fitxers oberts."
-::msgcat::mcset ca_es "replacements done" "reemplaçaments fets"
 ::msgcat::mcset ca_es "Find" "Cerca"
 ::msgcat::mcset ca_es "No match found in the selection for" "No s'ha trobat cap coincidència de"
     ::msgcat::mcset ca_es "\nWould you like to look for it in the entire text?" "\nVoleu cercar a la resta del text?"
@@ -337,7 +337,6 @@
                       "Heu entrat una cadena buida. Esteu segur que voleu cercar entre els noms de fitxer?"
 ::msgcat::mcset ca_es "Wrapped around" "Continuarà des del començament"
 ::msgcat::mcset ca_es "Back at the first file searched!" "Es tornarà a cercar des del primer fitxer."
-::msgcat::mcset ca_es "No more matches" "No hi ha més coincidències"
 ::msgcat::mcset ca_es "The string to regexp search for cannot be compiled by Tcl.\nCheck again, maybe certain characters should be escaped."\
                       "La cadena amb expressions regulars a cercar no es pot compilar.\nComproveu si hi ha algun caràcter que hauria d'anar precedit per \'\\\'."
 ::msgcat::mcset ca_es "Any single character" "Qualsevol caràcter"
@@ -455,7 +454,7 @@
                        "Traduccions:\n\
                         . Suec, Gunnar Lindholm 2005.\n\
                         . Noruec, Torbjørn Pettersen 2005.\n\
-                        . Alemany, Dirk Reusch 2005.\n\
+                        . Alemany, Dirk Reusch 2005-2010.\n\
                         . Polac, Bartosz Kosiorek 2005.\n\
                         . Espanyol, Juan Nicolás Quesada 2006.\n\
                         . Xinès, Yung-Jang Lee 2007.\n\
@@ -573,17 +572,17 @@
         ::msgcat::mcset ca_es "Colorize \'&strings\'" "Acoloreix \'ca&denes\'"
         ::msgcat::mcset ca_es "Colorize user &functions" "Acoloreix les funcions d'&usuari"
         ::msgcat::mcset ca_es "Show c&ontinued lines" "Mostra les línies &incompletes"
-    ::msgcat::mcset ca_es "Line n&umbers" "&Números de línia"
+    ::msgcat::mcset ca_es "&Line numbers" "&Números de línia"
         ::msgcat::mcset ca_es "&Hide" "A&maga"
         ::msgcat::mcset ca_es "&Left aligned" "Alinea a l'es&querra"
         ::msgcat::mcset ca_es "&Right aligned" "Alinea a la dre&ta"
-        ::msgcat::mcset ca_es "&Physical" "&Físiques"
-        ::msgcat::mcset ca_es "L&ogical" "&Lògiques"
     ::msgcat::mcset ca_es "Word &wrap" "A&justa a la paraula"
     ::msgcat::mcset ca_es "&Double-click behavior" "Com&portament del doble clic"
         ::msgcat::mcset ca_es "&Linux" "&Linux"
         ::msgcat::mcset ca_es "Windo&ws" "&Windows"
         ::msgcat::mcset ca_es "&Scilab" "&Scilab"
+        ::msgcat::mcset ca_es "&Physical" "&Físiques"
+        ::msgcat::mcset ca_es "L&ogical (with continued lines sharing the same line number)" "&Lògiques (with continued lines sharing the same line number)"
     ::msgcat::mcset ca_es "&Tabs and indentation" "&Tabulacions i sagnats"
         ::msgcat::mcset ca_es "Tab inserts &spaces" "Tab afegeix e&spais"
         ::msgcat::mcset ca_es "&Indentation spaces" "&Espais de sagnat"
@@ -639,7 +638,7 @@
     ::msgcat::mcset ca_es "Adding &translations..." "&Traducció de l'Scipad..."
         ::msgcat::mcset ca_es "Adding Scipad Translations..." "&Crear una nova traducció de l'Scipad:"
     ::msgcat::mcset ca_es "&Bugs \& wishlist" "&Errors \& destitjos"
-        ::msgcat::mcset ca_es "Scipad Known bugs" "Errors &coneguts de l'Scipad"
+        ::msgcat::mcset ca_es "Scipad known bugs" "Errors &coneguts de l'Scipad"
     ::msgcat::mcset ca_es "Change&log" "Re&gistre de canvis"
         ::msgcat::mcset ca_es "Changes in the Scipad codebase" "&Canvis al codi base de l'Scipad"
 
@@ -761,7 +760,7 @@
 ::msgcat::mcset ca_es "BREAKPOINTCOLOR" "Punts d'interrupció"
 ::msgcat::mcset ca_es "LFUNCOLOR" "Funcions de llibreria"
 ::msgcat::mcset ca_es "PDEFCOLOR" "Variables predefinides"
-::msgcat::mcset ca_es "FOUNDTEXTCOLOR" "Text trobat"
+::msgcat::mcset ca_es "CURFOUNDTEXTCOLOR" "Text trobat"
 ::msgcat::mcset ca_es "CONTLINECOLOR" "Línies incompletes"
 ::msgcat::mcset ca_es "USERFUNCOLOR" "Funcions d'usuari"
 

@@ -31,21 +31,37 @@
 proc undo {textarea} {
 # Performs an undo
     global listoffile
+
+    foreach ta [getfullpeerset $textarea] {
+        push_redo_modifiedlinetags $ta
+    }
+
     undoredo $textarea <<Undo>>
+
     foreach ta [getfullpeerset $textarea] {
         incr listoffile("$ta",undostackdepth) -1
         incr listoffile("$ta",redostackdepth)
+        pop_undo_modifiedlinetags $ta
     }
+    updatemodifiedlinemargin_allpeers $textarea
 }
 
 proc redo {textarea} {
 # Performs a redo
     global listoffile
+
+    foreach ta [getfullpeerset $textarea] {
+        push_undo_modifiedlinetags $ta
+    }
+
     undoredo $textarea <<Redo>>
+
     foreach ta [getfullpeerset $textarea] {
         incr listoffile("$ta",undostackdepth)
         incr listoffile("$ta",redostackdepth) -1
+        pop_redo_modifiedlinetags $ta
     }
+    updatemodifiedlinemargin_allpeers $textarea
 }
 
 proc undoredo {textarea action} {
@@ -53,13 +69,28 @@ proc undoredo {textarea action} {
 # or redo, a string comparison between before and after the operation
 # is done. A better mechanism has been asked for in Tk request 1217222
 # http://sourceforge.net/tracker/?func=detail&aid=1217222&group_id=12997&atid=362997
+
     global buffermodifiedsincelastsearch
-    global linenumbersmargins
-    if {[IsBufferEditable] == "No"} {return}
+    global linenumbersmargin modifiedlinemargin
+
+    if {[IsBufferEditable] == "No"} {
+        return
+    }
+
     $textarea tag remove sel 1.0 end
+
+    # get a snapshot of the text before the undo or redo
     set bef [$textarea get 1.0 end]
+
+    # perform undo or redo
     event generate $textarea $action
+
+    # get a snapshot of the text after the undo or redo
     set aft [$textarea get 1.0 end]
+
+    # find out limits of the change undergone in the undo or redo:
+    #   - index i1 denoting the position of the first character changed
+    #   - index i2 denoting the position of the last  character changed
     set pref [commonPrefix $bef $aft]
     set i1 [$textarea index "1.0 + [string length $pref] chars"]
     set pref [commonPrefix [sreverse $bef] [sreverse $aft]]
@@ -69,6 +100,9 @@ proc undoredo {textarea action} {
         set i1 $i2
         set i2 $tmp
     }
+
+    # colorize and tag continued lines in the required range,
+    # and do other necessary updates
     set uplimit [$textarea index "$i1 linestart"]
     set dnlimit [$textarea index "$i2 lineend"]
     set uplimit_cl [getstartofcolorization $textarea $i1]
@@ -79,16 +113,24 @@ proc undoredo {textarea action} {
     reshape_bp
     keyposn $textarea
     set buffermodifiedsincelastsearch true
+
     # explicitely calling updatelinenumbersmargin is needed when the
     # undo/redo operation occurs in a textarea that does entirely fit
     # in the alloted space (i.e. the scrollbars are disabled)
-    if {$linenumbersmargins != "hide"} {
+    if {$linenumbersmargin ne "hide"} {
         foreach ta [getfullpeerset $textarea] {
             if {[isdisplayed $ta]} {
                 updatelinenumbersmargin $ta
             }
         }
     }
+    # explicitely calling updatemodifiedlinemargin is NOT needed
+    # because this will be done at the end of undo or redo processing by
+    # proc pop_undo_modifiedlinetags and proc pop_redo_modifiedlinetags
+    # in fact calling updatemodifiedlinemargin must not be done here
+    # because the modified line tags are not up-to-date at this point
+    # (they will be only in the two above pop_... procs)
+
     # properly set anchor in textarea to follow the insert cursor
     # otherwise next Shift-Button-1 click creates a selection from
     # the previous anchor point (last Button-1 click usually)
@@ -104,17 +146,58 @@ proc startatomicedit {ta} {
         foreach peerta [getfullpeerset $ta] {
             incr listoffile("$peerta",undostackdepth)
             set listoffile("$peerta",redostackdepth) 0
+            push_undo_modifiedlinetags $peerta
+            reset_redo_modifiedlinetags $peerta
         }
     }
     return $oldSeparator
 }
 
 proc endatomicedit {ta oldSeparator} {
-    global listoffile
     if {$oldSeparator} {
         $ta edit separator
         $ta configure -autoseparators 1
+        updatemodifiedlinemargin_allpeers $ta
     }
+}
+
+proc push_undo_modifiedlinetags {ta} {
+# get the current state of modified line tags and save it on the undo stack of such states
+    global listoffile
+    lappend listoffile("$ta",undostackmodifiedlinetags) [getmodifiedlinetags $ta]
+}
+
+proc push_redo_modifiedlinetags {ta} {
+# get the current state of modified line tags and save it on the redo stack of such states
+    global listoffile
+    lappend listoffile("$ta",redostackmodifiedlinetags) [getmodifiedlinetags $ta]
+}
+
+proc pop_undo_modifiedlinetags {ta} {
+# get the last item from the undo stack of modified line tags and restore this state
+    global listoffile
+    set modlinetags [lindex $listoffile("$ta",undostackmodifiedlinetags) end]
+    set listoffile("$ta",undostackmodifiedlinetags) [lreplace $listoffile("$ta",undostackmodifiedlinetags) end end]
+    setmodifiedlinetags $ta $modlinetags
+}
+
+proc pop_redo_modifiedlinetags {ta} {
+# get the last item from the redo stack of modified line tags and restore this state
+    global listoffile
+    set modlinetags [lindex $listoffile("$ta",redostackmodifiedlinetags) end]
+    set listoffile("$ta",redostackmodifiedlinetags) [lreplace $listoffile("$ta",redostackmodifiedlinetags) end end]
+    setmodifiedlinetags $ta $modlinetags
+}
+
+proc reset_redo_modifiedlinetags {ta} {
+# reset the redo stack of modified line tags to the empty list
+    global listoffile
+    set listoffile("$ta",redostackmodifiedlinetags) [list ]
+}
+
+proc forcemodified {textarea} {
+# Force the modified flag of $textarea to be set
+    $textarea edit modified true
 }
 
 proc isanymodified {} {
@@ -173,6 +256,8 @@ proc resetmodified {textarea {clearstacks "keepundoredostacks"}} {
         if {$clearstacks == "clearundoredostacks"} {
             set listoffile("$ta",undostackdepth) 0
             set listoffile("$ta",redostackdepth) 0
+            set listoffile("$ta",undostackmodifiedlinetags) [list ]
+            set listoffile("$ta",redostackmodifiedlinetags) [list ]
         }
         # Tk 8.4 sends automatically a <<Modified>> event to a text widget when
         # editing the modified flag of this text widget, but 8.5 does only when

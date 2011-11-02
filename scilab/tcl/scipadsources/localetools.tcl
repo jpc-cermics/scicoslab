@@ -160,7 +160,11 @@ proc getavailablelocales {} {
     set loclist [list ]
     set msgFiles [lsort [globtails $msgsdir *.msg]]
     foreach m $msgFiles {
-        lappend loclist [file rootname $m]
+        # for some reason $m might be empty under cygwin
+        # this is probably due to the /cygdrive/ syntax for paths
+        if {$m ne ""} {
+            lappend loclist [file rootname $m]
+        }
     }
     return $loclist
 }

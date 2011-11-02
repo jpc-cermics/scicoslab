@@ -45,10 +45,14 @@ proc deletetext {} {
         set first [$textareacur index insert]
         set last $first
     } else {
+        $textareacur mark set leftbound [lindex $selindices 0]
+        $textareacur mark gravity leftbound left
+        $textareacur mark set rightbound [lindex $selindices end]
+        $textareacur mark gravity rightbound right
         # text deletion must be done at once and not range by range!
         eval "$textareacur delete $selindices"
-        set first [lindex $selindices 0  ]
-        set last  [lindex $selindices end]
+        set first [$textareacur index leftbound]
+        set last [$textareacur index rightbound]
     }
 
     set uplimit [$textareacur index "$first linestart"]
@@ -57,6 +61,7 @@ proc deletetext {} {
     set dnlimit_cl [getendofcolorization $textareacur $last]
     colorize $textareacur $uplimit $dnlimit $uplimit_cl $dnlimit_cl
     backgroundcolorizetasks
+    setunsavedmodifiedline $textareacur $uplimit $dnlimit
     tagcontlines $textareacur
     reshape_bp
     $textareacur see insert
@@ -85,15 +90,20 @@ proc backspacetext {} {
     set sepflag [startatomicedit $textareacur]
 
     set selindices [gettaselind $textareacur any]
+
     if {$selindices == {}} {
         $textareacur delete "insert-1c" "insert"
         set first [$textareacur index insert]
         set last $first
     } else {
+        $textareacur mark set leftbound [lindex $selindices 0]
+        $textareacur mark gravity leftbound left
+        $textareacur mark set rightbound [lindex $selindices end]
+        $textareacur mark gravity rightbound right
         # text deletion must be done at once and not range by range!
         eval "$textareacur delete $selindices"
-        set first [lindex $selindices 0  ]
-        set last  [lindex $selindices end]
+        set first [$textareacur index leftbound]
+        set last [$textareacur index rightbound]
     }
 
     set uplimit [$textareacur index "$first linestart"]
@@ -102,6 +112,7 @@ proc backspacetext {} {
     set dnlimit_cl [getendofcolorization $textareacur $last]
     colorize $textareacur $uplimit $dnlimit $uplimit_cl $dnlimit_cl
     backgroundcolorizetasks
+    setunsavedmodifiedline $textareacur $uplimit $dnlimit
     tagcontlines $textareacur
     reshape_bp
     $textareacur see insert
@@ -135,11 +146,13 @@ proc cuttext {mode {tocutinblockmode ""}} {
 
     global buffermodifiedsincelastsearch
 
-    if {[IsBufferEditable] == "No"} {return}
+    if {[IsBufferEditable] eq "No"} {
+        return
+    }
 
     set textareacur [gettextareacur]
 
-    if {$mode == "block" && $tocutinblockmode != ""} {
+    if {$mode eq "block" && $tocutinblockmode ne ""} {
         set dndmode true
     } else {
         set dndmode false
@@ -149,7 +162,9 @@ proc cuttext {mode {tocutinblockmode ""}} {
         set selindices $tocutinblockmode
     } else {
         set selindices [gettaselind $textareacur any]
-        if {$selindices == {}} {return}
+        if {$selindices eq {}} {
+            return
+        }
     }
 
     stopcursorblink ; # see comments in proc puttext
@@ -157,7 +172,7 @@ proc cuttext {mode {tocutinblockmode ""}} {
     set sepflag [startatomicedit $textareacur]
 
     if {!$dndmode} {
-        sendtoclipboard $textareacur $selindices
+        sendtaregiontoclipboard $textareacur $selindices
     }
 
     # save first sel position, so that the cursor can be placed there
@@ -167,15 +182,19 @@ proc cuttext {mode {tocutinblockmode ""}} {
     set firstselpos [lindex $selindices 0]
     set i1 $firstselpos
     set i2 [lindex $selindices end] ; # an overkill, but how else?
+    # mark tempcutmark is used to identify the end of the modified
+    # area without having to deal with recomputing indices
+    $textareacur mark set tempcutmark $i2
+    $textareacur mark gravity tempcutmark right
 
     # now cut it! note that tk_textCut being designed to work with a
     # single range selection, this command cannot be used here directly
     # text deletion must be done at once and not range by range!
-    if {$mode == "normal"} {
+    if {$mode eq "normal"} {
         # normal cut
         eval "$textareacur delete $selindices"
     } else {
-        # $mode == "block", this is block cut
+        # $mode eq "block", this is block cut
         blockcuttext $textareacur $selindices
     }
 
@@ -186,6 +205,8 @@ proc cuttext {mode {tocutinblockmode ""}} {
     set dnlimit_cl [getendofcolorization $textareacur $i2]
     colorize $textareacur $uplimit $dnlimit $uplimit_cl $dnlimit_cl
     backgroundcolorizetasks
+    setunsavedmodifiedline $textareacur $uplimit tempcutmark
+    $textareacur mark unset tempcutmark
     tagcontlines $textareacur
     reshape_bp
     if {!$dndmode} {
@@ -223,7 +244,7 @@ proc blockcuttext {w selindices} {
             incr charcount [expr {$linelength + 1}]
         }
     }
-    if {$selindicestodelete != {}} {
+    if {$selindicestodelete ne {}} {
         eval "$w delete $selindicestodelete"
     }
 }
@@ -242,18 +263,9 @@ proc copytext {} {
 
     # now copy it! note that tk_textCopy being designed to work with a
     # single range selection, this command cannot be used here directly
-    sendtoclipboard $textareacur $selindices
+    sendtaregiontoclipboard $textareacur $selindices
 
     restorecursorblink ; # see comments in proc puttext
-}
-
-proc sendtoclipboard {ta indices} {
-# copy in the clipboard the text identified by $indices in textarea $ta
-# $indices is a list of $start $stop text widget indices
-# warning: this list is supposed to identify contiguous lines, i.e. a block
-#          selection
-    clipboard clear -displayof $ta
-    clipboard append -displayof $ta [gettatextstring $ta $indices]
 }
 
 proc pastetext {mode {topasteinblockmode ""}} {
@@ -290,19 +302,24 @@ proc pastetext {mode {topasteinblockmode ""}} {
 
     set sepflag [startatomicedit $textareacur]
 
-    # if there is a selection, delete it before pasting
-    # if the selection is a block selection, collapse it first
-    # down to its first range
-    if {[gettaselind $textareacur single] != {}} {
-        $textareacur delete sel.first sel.last
+    # delete the selection content if there is one,
+    # so that (block or normal) pasting will appear to
+    # have replaced it
+    set selindices [gettaselind $textareacur any]
+    if {$selindices eq {}} {
+        set i1 [$textareacur index insert]
+    } else {
+        set i1 [$textareacur index sel.first]
+        eval "$textareacur delete $selindices"
+        $textareacur mark set insert $i1
     }
 
     # now paste it!
-    # note that the replace mode is not tested: paste is always an insert,
-    # whether in normal or in block mode
-    # this is a choice: if the user wants to paste over existing text he
-    # should select this text first
-    set i1 [$textareacur index insert]
+    # note that the replace mode (the one with the fat insert cursor)
+    # is not tested: paste is always an insert whether in normal or
+    # in block mode, and this is a choice: if the user wants to paste
+    # over existing text he should select this text first, even when
+    # in replace mode
     if {$mode == "normal"} {
         # normal paste
         $textareacur insert insert $topaste
@@ -332,6 +349,7 @@ proc pastetext {mode {topasteinblockmode ""}} {
     set dnlimit_cl [getendofcolorization $textareacur $i2]
     colorize $textareacur $uplimit $dnlimit $uplimit_cl $dnlimit_cl
     backgroundcolorizetasks
+    setunsavedmodifiedline $textareacur $uplimit $dnlimit
     tagcontlines $textareacur
     reshape_bp
     $textareacur see insert
@@ -349,48 +367,94 @@ proc pastetext {mode {topasteinblockmode ""}} {
 proc button2copypaste {w x y} {
 # we have to write a full proc for this because we need
 # to take care of colorization, insert only when editable, etc
-# <TODO> This is very old code, needs to be looked at again
+#
+# On Linux (checked on Ubuntu 10.10 Maverick Meerkat), this feature:
+#   - does not change the clipboard content
+#   - unselects the X selection, but an additional button-2 click
+#     will paste the same string again, even if there is no selection
+#   - honors the replace mode (in Kate for instance), not only the
+#     insert mode
+#   - honors block selections and perform a block paste in such a case
+#
+# <TODO>: Block selections are not really supported: All selected text
+#         is currently concatenated in a single line and pasted as is
+#         at the target position - should block paste instead
 
-    set textareacur [gettextareacur]
+    global button2copypastebuffer
 
     # the target textarea gets focused, even if paste is forbidden there
-    if {[IsBufferEditable] == "No"} {
+    if {[IsBufferEditable] eq "No"} {
         focustextarea $w
         return
     }
 
-    stopcursorblink ; # see comments in proc puttext
-
-    if {[catch {selection get}] == 0} {
-        set sepflag [startatomicedit $textareacur]
-        clipboard clear
-        set ct [selection get]
-        clipboard append $ct
-        selection clear
-        showtext $w ; # see comment on showtext below
-        $w mark set insert [TextClosestGap_scipad $w $x $y]
-        pastetext normal
-        endatomicedit $textareacur $sepflag
+    # retrieve the X selection, or use the previously pasted string
+    if {![catch {selection get -displayof $w -selection PRIMARY} topaste]} {
+        # there is a primary X selection
+        set button2copypastebuffer $topaste
     } else {
-        # in principle, focustextarea $w would be enough here since $w is
-        # already visible (it has just been clicked!)
-        # but because of Scilab bug 1544, [selection get] might last 10 s
-        # or so during which the Tcl event loop is active, allowing the user
-        # to Ctrl-n or anything else that switches buffers and hides the one
-        # that was Button-2 clicked for pasting. Then one of the following
-        # errors would be triggered:
-        #   can't read "listoffile(".scipad.new1",displayedname)": no such element in array
-        #   invalid command name "none"
-        # Even without bug 1544, using proc showtext instead of focustextarea
-        # is an extra precaution that could indeed be needed because it also
-        # lauches recolorization of user functions, which might change on paste
-        showtext $w
+        # there is no primary X selection
+        if {![info exists button2copypastebuffer]} {
+            # button-2 was used with no previous X selection,
+            # can't paste anything
+            return
+        } else {
+            # do nothing: reuse the previously pasted string
+            # already stored in button2copypastebuffer
+        }
     }
 
-    # there is still one glitch - the cursor returns at the beginning
-    # of the insertion point (why?) - but not on windows !
-    # also in windows this works as a sort of "drop selection here", but
-    # with glitches (which ones?)
+    stopcursorblink ; # see comments in proc puttext
+
+    set sepflag [startatomicedit $w]
+
+    # in principle, focustextarea $w would be enough here since $w is
+    # already visible (it has just been clicked!)
+    # but because of Scilab bug 1544, [selection get] might last 10 s
+    # or so during which the Tcl event loop is active, allowing the user
+    # to Ctrl-n or anything else that switches buffers and hides the one
+    # that was Button-2 clicked for pasting. Then one of the following
+    # errors would be triggered:
+    #   can't read "listoffile(".scipad.new1",displayedname)": no such element in array
+    #   invalid command name "none"
+    # Even without bug 1544, using proc showtext instead of focustextarea
+    # is an extra precaution that could indeed be needed because it also
+    # lauches recolorization of user functions, which might change on paste
+    showtext $w
+    $w mark set insert [TextClosestGap_scipad $w $x $y]
+
+    # unselect the X selection:
+    #   - remove it (applies to the selection wherever it is, be it
+    #                in Scipad or not)
+    #   - and remove the sel tag from the Scipad textarea
+    selection clear -displayof $w -selection PRIMARY
+    $w tag remove sel 1.0 end
+
+    puttext $w $button2copypastebuffer "replaceallowed"
+
+    endatomicedit $w $sepflag
 
     restorecursorblink ; # see comments in proc puttext
+}
+
+proc copyfullfilepathtoclipboard {ta} {
+# copy the full pathname of the buffer displayed in textarea $ta
+# and paste it into the clipboard
+    global listoffile
+	sendtoclipboard $ta $listoffile("$ta",fullname)
+}
+
+proc sendtaregiontoclipboard {ta indices} {
+# copy in the clipboard the text identified by $indices in textarea $ta
+# $indices is a list of $start $stop text widget indices
+# warning: this list is supposed to identify contiguous lines, i.e. a block
+#          selection
+	sendtoclipboard $ta [gettatextstring $ta $indices]
+}
+
+proc sendtoclipboard {ta sometext} {
+# copy in the clipboard the text $sometext
+# the textarea name $ta is needed for the -displayof option
+    clipboard clear -displayof $ta
+    clipboard append -displayof $ta $sometext
 }

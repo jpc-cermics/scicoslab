@@ -15,7 +15,7 @@
 # - Removed unused variables here and there
 #
 # - Reworked the bindings and options in proc addwidget such that the relief and
-#   background are no longer changed when hoovering over non-button widgets in a
+#   background are no longer changed when hovering over non-button widgets in a
 #   toolbar, which should not happen IMHO
 #
 # - CreateToolbarWindow:

@@ -24,6 +24,89 @@
 # See the file scipad/license.txt
 #
 
+if {[catch {rename ::tk::TextClosestGap ::tk::TextClosestGap_original} dropthis] == 0 } {
+
+    # ::tk::TextClosestGap from Tk is now known as ::tk::TextClosestGap_original
+    # Now redefine ::tk::TextClosestGap so that it no longer gives the position
+    # in $w which is closest to the point where the mouse was when clicked,
+    # but so that it is now just [$w index @$x,$y], but only when TextClosestGap_original
+    # results in a change of line
+    # This is wanted in normal editing, because the following behavior is
+    # not desired:
+    #      say there is a line with text not filling the entire display
+    #      width of the textarea. Click on that line between the last
+    #      character and the right border of the textarea. If the click
+    #      occurred closer to the last character than to the right border
+    #      then the cursor is placed right after the last character (correct).
+    #      Otherwise the cursor jumps to character zero of next line, which
+    #      is surprising. This is the behavior of ::tk::TextClosestGap_original.
+    # By redefining ::tk::TextClosestGap here, this is avoided because on button-1
+    # mouse click the Text class binding (bind Text <Button-1>) fires, which
+    # launches tk::TextButton1 %W %x %y, which in turn uses ::tk::TextClosestGap
+    # to set the insert position in the textarea. Redefining the latter allows to
+    # "fix" the unwanted (but standard) behaviour with no further action since
+    # it's the redefined proc that will be launched by tk::TextButton1
+    # The original ::tk::TextClosestGap from Tk is still available under its
+    # new name ::tk::TextClosestGap_original, and this is used when clicking
+    # does not result (through TextClosestGap_original) in a change of line,
+    # and also for block selections in TextClosestGap_scipad 
+    # Other procs in the Tk text widget that use the original ::tk::TextClosestGap
+    # are ::tk::TextSelectTo and ::tk::TextPasteSelection: using the redefined
+    # ::tk::TextClosestGap instead of the original one looks beneficial as well
+    # for these two procs
+
+    proc ::tk::TextClosestGap {w x y} {
+        set TCGorig_pos [$w index [::tk::TextClosestGap_original $w $x $y]]
+        set at_pos      [$w index @$x,$y]
+        if {[$w compare [$w index "$TCGorig_pos linestart"] == [$w index "$at_pos linestart"]]} {
+            return $TCGorig_pos
+        } else {
+            return $at_pos
+        }
+    }
+
+    proc TextClosestGap_scipad {w x y} {
+    # this is a bulletproof wrapper to the Tk private function
+    # ::tk::TextClosestGap which is useful for block selections
+    # since ::tk::TextClosestGap is not part of the public interface
+    # of the text widget, a fallback using only public interface
+    # functions must exist to guard against private functions changes
+    # in Tk
+    # The bulletproofing is done in the catch above in the if statement,
+    # therefore this proc is just:
+        return [::tk::TextClosestGap_original $w $x $y]
+    }
+
+} else {
+
+    # ::tk::TextClosestGap does not exist (I doubt there is any Tk version
+    # fulfilling this condition, but in this case don't make any attempt around it!)
+
+    proc TextClosestGap_scipad {w x y} {
+    # see comments in the other branch of this if statement
+        return [$w index @$x,$y]
+    }
+}
+
+proc setTextAnchor_scipad {w} {
+# this sets the anchor of textarea $w at the insert cursor position
+# it contains a bulletproof wrapper to the Tk private function
+# ::tk::TextAnchor which gets the anchor mark name of textarea $w
+# (which is not the same for all peers for instance)
+# this wrapper takes care of private functions changes that
+# can happen since ::tk::TextAnchor is not part of the public
+# interface of the text widget
+    if {[catch {::tk::TextAnchor $w} anchorname] == 0} {
+        $w mark set $anchorname insert
+        # gravity of anchor mark left unchanged - see
+        # proc ::tk::TextButton1 for how to manage it if needed
+    } else {
+        # no fallback if ::tk::TextAnchor does no longer exist
+        # in the Tk version running Scipad
+    }
+}
+
+
 proc gettextareacur {} {
     global textareacur
     return $textareacur
@@ -82,11 +165,11 @@ proc dupWidgetOption {widget name} {
 proc TextStyles {t} {
     global colorpref
     foreach c1 $colorpref {global $c1}
-    global actbptextFont
-    global linenumbersmargins
+    global actbptextFont textunderlinedFont
+    global linenumbersmargin modifiedlinemargin
     global pad listoffile
 
-    set REPLACEDTEXTCOLOR $FOUNDTEXTCOLOR
+    set REPLACEDTEXTCOLOR $CURFOUNDTEXTCOLOR
     set FAKESELCOLOR $SELCOLOR
 
     $t configure -foreground $FGCOLOR -insertbackground $CURCOLOR \
@@ -124,7 +207,8 @@ proc TextStyles {t} {
     $t tag configure activebreakpoint -font $actbptextFont \
         -relief raised -borderwidth 2
 
-    $t tag configure foundtext -background $FOUNDTEXTCOLOR
+    $t tag configure anyfoundtext -background $ANYFOUNDTEXTCOLOR
+    $t tag configure curfoundtext -background $CURFOUNDTEXTCOLOR
     $t tag configure replacedtext -background $REPLACEDTEXTCOLOR
     $t tag configure fakeselection -background $FAKESELCOLOR
 
@@ -142,15 +226,25 @@ proc TextStyles {t} {
     $t tag configure Modelica_string      -foreground $MODELICASTRINGCOLOR
     $t tag configure Modelica_comment     -foreground $MODELICACOMMENTCOLOR
 
-    if {$linenumbersmargins != "hide" && [isdisplayed $t]} {
+    if {[isdisplayed $t]} {
         set tapwfr [getpaneframename $t]
-        $tapwfr.margin configure -background $BGLNMARGCOLOR -foreground $FGLNMARGCOLOR
+        if {$linenumbersmargin ne "hide"} {
+            $tapwfr.marginln configure -background $BGLNMARGCOLOR -foreground $FGLNMARGCOLOR
+        }
+        if {$modifiedlinemargin ne "hide"} {
+            $tapwfr.propagationoffframe.marginml configure -background $BGMLMARGCOLOR
+            $tapwfr.propagationoffframe.marginml tag configure unsavedmodifiedline -background $FGUSMLMARGCOLOR
+            $tapwfr.propagationoffframe.marginml tag configure   savedmodifiedline -background $FGSMLMARGCOLOR
+        }
     }
 
+    $t tag configure clickablelink -font $textunderlinedFont
+
+    # bindings for user variable content display in a tooltip
     $t tag bind uservar <Enter> "update_bubble_uservar enter %W \[winfo pointerxy $pad\] $t"
     $t tag bind uservar <Leave> "update_bubble_uservar leave %W \[winfo pointerxy $pad\] $t"
 
-    # bindings for showing the matching parenthesis when hoovering the mouse over them
+    # bindings for showing the matching parenthesis when hovering the mouse over them
     # the <Motion> event is needed to trigger highlighting of adjacent characters, e.g. (((abcde)))
     $t tag bind parenthesis <Enter>  "show_matching_char_at_mouse enter $t"
     $t tag bind parenthesis <Motion> "show_matching_char_at_mouse leave $t; \
@@ -176,6 +270,38 @@ proc TextStyles {t} {
     $t tag bind Modelica_brace       <Motion> "show_matching_char_at_mouse leave $t; \
                                                show_matching_char_at_mouse enter $t"
     $t tag bind Modelica_brace       <Leave>  "show_matching_char_at_mouse leave $t"
+
+    # bindings for clickable items tooltipping (URLs, library functions, scicos functions)
+    $t tag bind url     <Enter> {clickableitem_enter %W %x %y url}
+    $t tag bind url     <Leave> {clickableitem_leave %W url}
+    $t tag bind libfun  <Enter> {clickableitem_enter %W %x %y libfun}
+    $t tag bind libfun  <Leave> {clickableitem_leave %W libfun}
+    $t tag bind scicos  <Enter> {clickableitem_enter %W %x %y scicos}
+    $t tag bind scicos  <Leave> {clickableitem_leave %W scicos}
+    $t tag bind userfun <Enter> {clickableitem_enter %W %x %y userfun}
+    $t tag bind userfun <Leave> {clickableitem_leave %W userfun}
+}
+
+proc clickableitem_enter {w x y tagname} {
+    global pad mouseoverlink
+    $w configure -cursor hand2
+    set stasto [$w tag prevrange $tagname @$x,$y]
+    if {$stasto eq ""} {
+        # happened once to me, must be due to a race condition
+        return
+    }
+    foreach {sta sto} $stasto {}
+    $w tag add clickablelink $sta $sto
+    set mouseoverlink "mouseover$tagname"
+    update_bubble enter $w [winfo pointerxy $pad] [mc "Ctrl+click to follow the link"] true
+}
+
+proc clickableitem_leave {w tagname} {
+    global pad mouseoverlink
+    $w configure -cursor xterm
+    $w tag remove clickablelink 1.0 end
+    set mouseoverlink ""
+    update_bubble leave $w [winfo pointerxy $pad] [mc "Ctrl+click to follow the link"] true
 }
 
 proc setwingeom {wintoset} {
@@ -184,11 +310,10 @@ proc setwingeom {wintoset} {
 # the window is also set to be of fixed size (i.e. non resizable)
 # note: this proc must obviously be called after the content of $wintoset
 # has been created
-    global pad
     wm resizable $wintoset 0 0
-    set myx [expr {([winfo screenwidth  $pad]/2) - \
+    set myx [expr {([winfo screenwidth  $wintoset]/2) - \
                 ([winfo reqwidth  $wintoset]/2)}]
-    set myy [expr {([winfo screenheight $pad]/2) - \
+    set myy [expr {([winfo screenheight $wintoset]/2) - \
                 ([winfo reqheight $wintoset]/2)}]
     if {$myx >= 0 && $myy >=0} {
         wm geometry $wintoset +$myx+$myy
@@ -196,8 +321,8 @@ proc setwingeom {wintoset} {
         # the window to center has at least one of its dimensions larger
         # than the screen
         # positioning will not work correctly on all wm, therefore
-        # abort and let the window manager plase the window
-        # even if it will not be centred
+        # abort and let the window manager place the window
+        # even if it will not be centered
     }
 }
 
@@ -280,7 +405,7 @@ proc highlighttextarea {textarea} {
         #     invoked from within
         # "focustextarea .scipad.new4 "
         #     invoked from within
-        # "if {$dndinitiated == "true"} {  set dndinitiated "false" ;  } else {  if {[info exists listoffile(".scipad.new4",fullname)]} {  focustextarea .scipad....}}"
+        # "if {$dndinitiated} {  set dndinitiated false ;  } else {  if {[info exists listoffile(".scipad.new4",fullname)]} {  focustextarea .scipad....}}"
         #     (command bound to event)
         #
         tk_messageBox -message "Unexpected condition triggered in proc highlighttextarea for $textarea. Clicking OK in this dialog will display the full error message. Please report and detail precisely what you were doing when this happened."
@@ -327,7 +452,181 @@ proc intmiddleind {ta low high} {
     # no validity check for $low and $high: speed is more important
     scan $low  "%d." lowl
     scan $high "%d." highl
+    # int() function intentionally used here, don't change
+    # without knowing what you do!
     set midl [expr {int(($lowl + $highl) / 2)}]
     set mid [$ta index "$midl.0"]
     return $mid
+}
+
+
+####
+# Here use a workaround since there seem to be a bug
+# in Tk with respect to $ta mark next $ind that apparently returns
+# only marks set in $ta from $ta, and not marks set from a peer
+# of $ta (BUG! marks should be shared between peers!)
+#
+# See:
+#   https://groups.google.com/group/comp.lang.tcl/browse_thread/thread/61e065bc28709f6f
+# and Tk bug 3288113:
+#   https://sourceforge.net/tracker/?func=detail&aid=3288113&group_id=12997&atid=112997
+# See also Tk bug 3288121:
+#   https://sourceforge.net/tracker/?func=detail&aid=3288121&group_id=12997&atid=112997
+#
+####
+
+if {0} {
+
+    # use this when Tk bug 3288113 is fixed!
+
+proc getmarknames {ta sta sto} {
+# return the list of all mark names in textarea $ta that can be
+# found between the gap just before index $sta (inclusive, even
+# if this mark has gravity left) and the gap just before index
+# $sto (not included)
+# multiple marks at the same index are returned, not just the first
+# mark of a given index
+# the naive implementation:
+#    foreach amark [$ta mark names]
+#        if mark index is between $sta and $sto then
+#            add it to the return list of mark names
+#        else
+#        end
+#    end
+# is very inefficient when there is a large number of marks
+# and only a small part (compared to its full size) of $ta
+# shall be searched (i.e. when $sta and $sto are close to
+# each other)
+# therefore, in such a case, it is better to use the following
+# implementation based on  $ta mark next $index
+
+    # normalize indices
+    set sta [$ta index $sta]
+    set sto [$ta index $sto]
+    # favor performance: no check that $sta < $sto for instance
+
+    set listofmarks [list ]
+
+    # get first mark of the requested range, use *index* $sta
+    set amark [$ta mark next $sta]
+    if {$amark ne {}} {
+        set indofamark [$ta index $amark]
+        # now loop on marks until after $sto
+        while {[$ta compare $indofamark < $sto]} {
+            lappend listofmarks $amark
+            # get next mark, use *mark name* $amark, thus retrieving
+            # further marks possibly at the same index
+            set amark [$ta mark next $amark]
+            if {$amark ne {}} {
+                set indofamark [$ta index $amark]
+            } else {
+                # no mark anymore in the text widget $ta,
+                # go out of the while loop
+                set indofamark $sto
+            }
+        }
+    }
+
+    return $listofmarks
+}
+
+
+} else {
+
+    # use this until Tk bug 3288113 gets fixed!
+
+proc getmarknames {ta sta sto} {
+# get all marks from text widget $ta and from all its peers,
+# and return a list without duplicates
+#
+# This should not be needed but due to Tk bug 3288113, unfortunately
+# one cannot count on $ta mark next $ind when $ta has peers from
+# which marks have been set
+# getmarknames_onepeer is called for each peer and the results from
+# all of them get merged
+# note1: getmarknames_onepeer is exactly getmarknames above for the
+#        case "Tk bug 3288113 fixed"
+# note2: getmarknames_onepeer is sometimes still not enough (see the
+#        BUGS file)
+
+    set listofmarks [list ]
+    foreach apeer [getfullpeerset $ta] {
+        foreach amark [getmarknames_onepeer $apeer $sta $sto] {
+            lappend listofmarks $amark
+        }
+    }
+    # sorting is to benefit from the -unique option,
+    # which removes duplicates
+    set listofmarks [lsort -unique $listofmarks]
+    return $listofmarks
+}
+
+proc getmarknames_onepeer {ta sta sto} {
+# return the list of all mark names in textarea $ta that can be
+# found between the gap just before index $sta (inclusive, even
+# if this mark has gravity left) and the gap just before index
+# $sto (not included)
+# multiple marks at the same index are returned, not just the first
+# mark of a given index
+# the naive implementation:
+#    foreach amark [$ta mark names]
+#        if mark index is between $sta and $sto then
+#            add it to the return list of mark names
+#        else
+#        end
+#    end
+# is very inefficient when there is a large number of marks
+# and only a small part (compared to its full size) of $ta
+# shall be searched (i.e. when $sta and $sto are close to
+# each other)
+# therefore, in such a case, it is better to use the following
+# implementation based on  $ta mark next $index
+
+    # normalize indices
+    set sta [$ta index $sta]
+    set sto [$ta index $sto]
+    # favor performance: no check that $sta < $sto for instance
+
+    set listofmarks [list ]
+
+    # get first mark of the requested range, use *index* $sta
+    set amark [$ta mark next $sta]
+    if {$amark ne {}} {
+        set indofamark [$ta index $amark]
+        # now loop on marks until after $sto
+        while {[$ta compare $indofamark < $sto]} {
+            lappend listofmarks $amark
+            # get next mark, use *mark name* $amark, thus retrieving
+            # further marks possibly at the same index
+            set amark [$ta mark next $amark]
+            if {$amark ne {}} {
+                set indofamark [$ta index $amark]
+            } else {
+                # no mark anymore in the text widget $ta,
+                # go out of the while loop
+                set indofamark $sto
+            }
+        }
+    }
+
+    return $listofmarks
+}
+
+    # this is the naive implementation, which works always since
+    # it is based on $ta mark names and not on $ta mark next
+    # BUT it is deadly slow when there is a large number of marks
+    # and since proc updatemodifiedlinemargin calls it repeatedly
+    # with "$pos $pos+1c" arguments
+#    proc getmarknames {ta sta sto} {
+#        set sta [$ta index $sta]
+#        set sto [$ta index $sto]
+#        set listofmarks [list ]
+#        foreach amark [$ta mark names] {
+#            if {[$ta compare $amark >= $sta] && [$ta compare $amark <= $sto]} {
+#                lappend listofmarks $amark
+#            }
+#        }
+#        return $listofmarks
+#    }
+
 }

@@ -91,43 +91,83 @@ proc platformeolchar {} {
     }
 }
 
-proc warnifchangedlineendings {eolchar fileisbin} {
+proc warnifchangedlineendings {textarea filenam eolchar fileisbin} {
 # for binary files ($fileisbin is true):
 #   return [platformeolchar], as a default value that should not be used
 # for non-binary files ($fileisbin is false):
 #   if $eolchar is "mixed", display a warning message, set line endings
 #   selection (options menu) to [platformeolchar] and return [platformeolchar]
 #   otherwise return $eolchar
+
     global pad tcl_platform currenteolchar
+    global showlineendingswarningsonfileopen
+
     if {$fileisbin} {
         return [platformeolchar]
     }
+
     if {$eolchar eq "mixed"} {
-        set mes [concat [mc "This file contains mixed (inconsistent) line ending characters."] \
-                        [mc "When saving this file, it will receive consistent line endings as selected in the Options menu."] \
-                ]
-        set tit [mc "Inconsistent line endings"]
-        tk_messageBox -message $mes -icon warning -title $tit -parent $pad
+ 
+        if {$showlineendingswarningsonfileopen} {
+            set tit [mc "Inconsistent line endings"]
+            set mes [mc "Inconsistent line endings in file:"]
+            append mes "  " $filenam
+            append mes "\n\n" [mc "This file contains mixed (inconsistent) line ending characters."]
+            append mes "\n\n" [mc "When saving this file, it will receive consistent line endings as selected in the Options menu."]
+            append mes "\n\n" [mc "Do you want to stop seeing this warning?"]
+            set answ [tk_messageBox -message $mes -icon warning -title $tit -type yesno -parent $pad]
+            switch -- $answ {
+                yes {set showlineendingswarningsonfileopen false}
+                no  {set showlineendingswarningsonfileopen true}
+            }
+        }
+        foreach ta [getfullpeerset $textarea] {
+            forcemodified $ta
+            modifiedtitle $ta
+        }
         return [platformeolchar]
+
     } else {
+
         # $eolchar ne "mixed"
+
         if {$currenteolchar ne "detect"} {
+
             if {$eolchar ne $currenteolchar} {
-                set mes [concat [mc "This file is using"] $eolchar [mc "as its line ending character."] \
-                                [mc "Warning: when saving this file, it will receive"] $currenteolchar \
-                                [mc "line endings unless you change this in the Options menu."] \
-                        ]
-                set tit [mc "Change of line endings"]
-                tk_messageBox -message $mes -icon warning -title $tit -parent $pad
+                if {$showlineendingswarningsonfileopen} {
+                    set tit [mc "Change of line endings"]
+                    set mes [mc "Change of line endings in file:"]
+                    append mes "  " $filenam
+                    append mes "\n\n" [mc "This file is using"] "  \"" $eolchar "\"  " [mc "as its line ending character."]
+                    append mes "\n"  [mc "Warning: when saving this file, it will receive"] "  \"" $currenteolchar
+                    append mes "\"  " [mc "line endings unless you change this in the Options menu."]
+                    append mes "\n\n" [mc "Do you want to stop seeing this warning?"]
+                    set answ [tk_messageBox -message $mes -icon warning -title $tit -type yesno -parent $pad]
+                    switch -- $answ {
+                        yes {set showlineendingswarningsonfileopen false}
+                        no  {set showlineendingswarningsonfileopen true}
+                    }
+                }
+                foreach ta [getfullpeerset $textarea] {
+                    forcemodified $ta
+                    modifiedtitle $ta
+                }
+
             } else {
+
                 # $eolchar eq $currenteolchar
                 # no message to display: the selection in the options menu is identical
                 # to the line endings already used by the file
             }
+
             return $eolchar
+
         } else {
+
             # $currenteolchar eq "detect"
             return  $eolchar
         }
+
     }
+
 }

@@ -38,6 +38,8 @@
 ::msgcat::mcset da_dk "Untitled" "Unavngivet"
 ::msgcat::mcset da_dk "Close" "Luk"
 ::msgcat::mcset da_dk "&Close" "&Luk"
+::msgcat::mcset da_dk "Revert confirm?" "Bekræft tilbageførsel?"
+::msgcat::mcset da_dk "replacements done" "erstatninger udført"
 
 
 # colorize.tcl
@@ -160,7 +162,6 @@
 ::msgcat::mcset da_dk "The contents of this file may have changed, do you wish to save your changes?" "Indholdet af filen er måske ændret, vil du gemme dine ændringer?"
 ::msgcat::mcset da_dk "Revert" "Før tilbage til versionen gemt i"
     ::msgcat::mcset da_dk "to saved?" "?"
-::msgcat::mcset da_dk "Revert Confirm?" "Bekræft tilbageførsel?"
 ::msgcat::mcset da_dk "Unreadable file" "Ulæselig fil"
 ::msgcat::mcset da_dk "exists but is not readable!" "men er ikke læselig!"
 
@@ -169,7 +170,6 @@
 ::msgcat::mcset da_dk "The string" "Strengen"
     ::msgcat::mcset da_dk "could not be found in" "kunne ikke findes i"
     ::msgcat::mcset da_dk "could not be found in any of the opened files !" "kunne ikke findes i nogen af de åbnede filer!"
-::msgcat::mcset da_dk "replacements done" "erstatninger udført"
 ::msgcat::mcset da_dk "Find" "Find"
 ::msgcat::mcset da_dk "No match found in the selection for" "Strengen"
     ::msgcat::mcset da_dk "\nWould you like to look for it in the entire text?" "blev ikke fundet i markeringen.\nVil du søge efter dem i hele teksten?"
@@ -192,7 +192,6 @@
 ::msgcat::mcset da_dk "In directory:" "I destinationen:"
 ::msgcat::mcset da_dk "Wrapped around" "Ombrudt"
 ::msgcat::mcset da_dk "Back at the first file searched!" "Tilbage til den først søgte fil!"
-::msgcat::mcset da_dk "No more matches" "Ikke flere resultater"
 ::msgcat::mcset da_dk "The string to regexp search for cannot be compiled by Tcl.\nCheck again, maybe certain characters should be escaped." \
                    "Søgestrengen er ugyldig (umulig at kompilere med Tcl).\nTjek igen, måske skal visse tegn undgås."
 
@@ -238,7 +237,7 @@
 ::msgcat::mcset da_dk credits_translations_message \
                    "Svensk oversættelse af Gunnar Lindholm 2005.\n\
                     Norsk oversættelse af Torbjørn Pettersen 2005.\n\
-                    Tysk oversættelse af Dirk Reusch 2005.\n\
+                    Tysk oversættelse af Dirk Reusch 2005-2010.\n\
                     Polsk oversættelse af Bartosz Kosiorek 2005.\n\
                     Spansk oversættelse af Nicolás Quesada 2006.\n\
                     Dansk oversættelse af Kim B. Hansen 2006."
@@ -379,7 +378,7 @@
     ::msgcat::mcset da_dk "Adding &translations..." "&Tilføj oversættelser..."
         ::msgcat::mcset da_dk "Adding Scipad Translations..." "Tilføj Scipad-oversættelser..."
     ::msgcat::mcset da_dk "&Bugs \& wishlist" "&Bugs \& ønskeliste"
-        ::msgcat::mcset da_dk "Scipad Known bugs" "Kende Scipad-bugs"
+        ::msgcat::mcset da_dk "Scipad known bugs" "Kende Scipad-bugs"
     ::msgcat::mcset da_dk "Change&log" "&Ændringer"
         ::msgcat::mcset da_dk "Changes in the Scipad codebase" "Ændringer i Scipad-kodebasen"
 
@@ -467,7 +466,7 @@
 ::msgcat::mcset da_dk "BREAKPOINTCOLOR" "Stoppunktbaggrund"
 ::msgcat::mcset da_dk "LFUNCOLOR" "Bibliotek-funktioner"
 ::msgcat::mcset da_dk "PDEFCOLOR" "Prædefinerede variable"
-::msgcat::mcset da_dk "FOUNDTEXTCOLOR" "Funden tekst"
+::msgcat::mcset da_dk "CURFOUNDTEXTCOLOR" "Funden tekst"
 ::msgcat::mcset da_dk "CONTLINECOLOR" "Fortsat linie"
 
 

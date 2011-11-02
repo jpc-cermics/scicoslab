@@ -40,6 +40,8 @@
 ::msgcat::mcset es_es "Untitled" "Sin Título"
 ::msgcat::mcset es_es "Close" "Cerrar"
 ::msgcat::mcset es_es "&Close" "&Cerrar"
+::msgcat::mcset es_es "Revert confirm?" "Confirma recuperación?"
+::msgcat::mcset es_es "replacements done" "sustituciones efectuadas"
 
 
 # colorize.tcl
@@ -184,7 +186,6 @@
                     desea guardar los cambios?"
 ::msgcat::mcset es_es "Revert" "Regresar a la versión de"
 ::msgcat::mcset es_es "to saved?" "al guardado?"
-::msgcat::mcset es_es "Revert Confirm?" "Confirma recuperación?"
 ::msgcat::mcset es_es "Unreadable file" "Archivo ilegible!"
 ::msgcat::mcset es_es "exists but is not readable!" "Existe pero no es legible!"
 
@@ -195,7 +196,6 @@
 ::msgcat::mcset es_es "could not be found in" "\] no se pudo encotrar en"
 ::msgcat::mcset es_es "could not be found in any of the opened files !"\
                    "\] no pudo ser encontrada en ninguno de los archivos abiertos!"
-::msgcat::mcset es_es "replacements done" "sustituciones efectuadas"
 ::msgcat::mcset es_es "Find" "Buscar"
 ::msgcat::mcset es_es "No match found in the selection for"\
                    "No se encontró nada en la selección\["
@@ -223,7 +223,7 @@
 #la anterior seguramente esta mal...
 ::msgcat::mcset es_es "Back at the first file searched!"\
                    "Volver al primer archivo buscado!"
-::msgcat::mcset es_es "No more matches" "No hay más correspondencias"
+::msgcat::mcset es_es "No more matches in this file" "No hay más correspondencias en este archivo"
 ::msgcat::mcset es_es "The string to regexp search for cannot be compiled by\
                     Tcl.\nCheck again, maybe certain characters should be\
                     escaped."\
@@ -276,7 +276,7 @@
 ::msgcat::mcset es_es credits_translations_message \
                    "Traducción: \n   noruego, Torbjrn Pettersen 2005; \n  \
                     polaco, Bartosz Kosiorek 2005; \n   sueco, Gunnar\
-                    Lindholm 2005; \n   alemán, Dirk Reusch 2005; \n   español, Nicolás Quesada 2006."
+                    Lindholm 2005; \n   alemán, Dirk Reusch 2005-2010; \n   español, Nicolás Quesada 2006."
 
 
 # infomessages.tcl
@@ -424,7 +424,7 @@
 ::msgcat::mcset es_es "Adding Scipad Translations..."\
                    "Añadiendo traducciones de Scipad:"
 ::msgcat::mcset es_es "&Bugs \& wishlist" "&Errores \& Lista de Deseos"
-::msgcat::mcset es_es "Scipad Known bugs" "Errores conocidos"
+::msgcat::mcset es_es "Scipad known bugs" "Errores conocidos"
 ::msgcat::mcset es_es "Change&log" "Cronologia de &modificación"
 ::msgcat::mcset es_es "Changes in the Scipad codebase"\
                    "Cambios en el código base de Scipad"
@@ -537,7 +537,7 @@
 ::msgcat::mcset es_es "BREAKPOINTCOLOR" "Punto de límite"
 ::msgcat::mcset es_es "LFUNCOLOR" "Función de biblioteca"
 ::msgcat::mcset es_es "PDEFCOLOR" "Variable predefinida"
-::msgcat::mcset es_es "FOUNDTEXTCOLOR" "Texto encontrado"
+::msgcat::mcset es_es "CURFOUNDTEXTCOLOR" "Texto encontrado"
 ::msgcat::mcset es_es "CONTLINECOLOR" "Línea incompleta"
 
 #overriding tcl-core dialogs (many are actually already found in

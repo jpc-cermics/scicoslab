@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2010 - Francois Vogel
+#  Copyright (C) 2004-2011 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -42,6 +42,7 @@ sbind Text <Control-o> {}
 sbind $pad <Control-o>     {showopenwin currenttile}
 sbind $pad <Control-Key-4> {showopenwin horizontal}
 sbind $pad <Control-Key-5> {showopenwin vertical}
+sbind $pad <Control-Key-6> {opensourceof}
 
 sbind Text <Control-z> {undo [gettextareacur]}
 sbind Text <Control-Z> {redo [gettextareacur]}
@@ -49,7 +50,11 @@ sbind Text <Control-Z> {redo [gettextareacur]}
 
 sbind $pad <Control-f> {findtextdialog find}
 sbind $pad <Control-r> {findtextdialog replace}
-sbind $pad <F3> {findnext}
+sbind $pad <F3>        {incsearchnext}
+# binding for <Shift-F3> to proc incsearchprevious is done in commonbindings.tcl
+# (it is a platform dependant binding)
+sbind $pad <Control-F3>       {findnext}
+sbind $pad <Control-Shift-F3> {reversefindnext}
 
 sbind Text <Control-x> {cuttext normal}
 sbind Text <Control-X> {cuttext block}
@@ -73,8 +78,13 @@ sbind $pad <Control-a> {selectall}
 
 
 sbind $pad <Control-w> {closecurfile yesnocancel} 
+sbind $pad <Control-W> {closeallreallyall} 
+
 sbind $pad <Control-n> {filesetasnew}
-sbind $pad <Control-q> {idleexitapp_yesnocancel}
+
+sbind $pad <Control-q> {exitapp_yesnocancel}
+sbind $pad <Alt-F4>    {exitapp_yesnocancel}
+
 sbind $pad <Control-g> {gotoline}
 sbind $pad <Control-p> {selectprint [gettextareacur]}
 sbind $pad <Control-P> {printsetup}
@@ -87,11 +97,8 @@ sbind $pad <Control-Alt-m> {togglecomments}
 
 sbind $pad <Control-l> {execfile}
 sbind $pad <Control-L> {execallfiles}
+sbind $pad <Control-Alt-l> {execfile_tocursor}
 sbind $pad <Control-y> {execselection}
-
-sbind Text <Button-3> {showpopup2}
-sbind Text <Shift-Button-3> {showpopup3}
-sbind Text <Control-Button-3> {showpopupfont}
 
 sbind $pad <Control-B> {showwhichfun}
 
@@ -104,13 +111,28 @@ sbind $pad <Control-F1> {helpword}
 sbind $pad <Control-d> {IndentSel}
 sbind $pad <Control-D> {UnIndentSel}
 
-sbind $pad <F7> {nextbuffer all}
+sbind $pad <Control-j> {tolowercase}
+sbind $pad <Control-J> {touppercase}
+sbind $pad <Control-Alt-j> {switchcase}
+sbind $pad <Control-Alt-J> {capitalize}
+
 sbind $pad <F6> {prevbuffer all}
-sbind $pad <Control-F7> {nextbuffer visible}
+sbind $pad <F7> {nextbuffer all}
 sbind $pad <Control-F6> {prevbuffer visible}
+sbind $pad <Control-F7> {nextbuffer visible}
+sbind $pad <Shift-F6> {switchbuffersinpane "current" "backward"}
+sbind $pad <Shift-F7> {switchbuffersinpane "current" "forward"}
 
 sbind $pad <F4> {importmatlab}
 
 sbind $pad <Control-R> {revertsaved [gettextareacur]}
 
 sbind Text <Control-slash> {openlibfunsource [[gettextareacur] index insert]}
+
+sbind $pad <Control-Key-1> {maximizebuffer}
+sbind $pad <Control-Key-2> {splitwindow vertical "" tile}
+sbind $pad <Control-Key-3> {splitwindow horizontal "" tile}
+if {$Tk85} {
+    sbind $pad <Control-Alt-Key-2> {splitwindow vertical "" file}
+    sbind $pad <Control-Alt-Key-3> {splitwindow horizontal "" file}
+}

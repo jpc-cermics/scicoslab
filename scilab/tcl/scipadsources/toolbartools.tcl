@@ -24,21 +24,30 @@
 # See the file scipad/license.txt
 #
 
-proc createmaintoolbar {} {
-# construct the main toolbar of Scipad
+proc gettgactionsiconsdirtouse {} {
+# return the directory in which the small or large tango icons
+# are stored, as a function of the corresponding preference
 
-    global pad MenuEntryId maintoolbarsmalliconsflag
+    global maintoolbarsmalliconsflag
     global tgactionssmalliconsdir tgactionslargeiconsdir
-    global maintoolbarframe maintoolbarframe_tb1
-    global maintoolbarframe_tb1_buttonnames
-    global textFont maxcharinascilabname
 
     if {$maintoolbarsmalliconsflag} {
         set tgactionsiconsdirtouse $tgactionssmalliconsdir
     } else {
         set tgactionsiconsdirtouse $tgactionslargeiconsdir
     }
+    return $tgactionsiconsdirtouse
+}
 
+proc createmaintoolbar {} {
+# construct the main toolbar of Scipad
+
+    global pad MenuEntryId
+    global maintoolbarframe maintoolbarframe_tb1
+    global maintoolbarframe_tb1_buttonnames
+    global textFont maxcharinascilabname
+
+    set tgactionsiconsdirtouse [gettgactionsiconsdirtouse]
     image create photo icon_document_new         -file [file join $tgactionsiconsdirtouse "document-new.gif"]
     image create photo icon_document_open        -file [file join $tgactionsiconsdirtouse "document-open.gif"]
     image create photo icon_document_save        -file [file join $tgactionsiconsdirtouse "document-save.gif"]

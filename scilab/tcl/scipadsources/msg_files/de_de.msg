@@ -45,6 +45,9 @@
 ::msgcat::mcset de_de "Function" "Funktion"
 ::msgcat::mcset de_de "Line" "Zeile"
 ::msgcat::mcset de_de "Error" "Fehler"
+::msgcat::mcset de_de "Revert confirm?" "Verwerfen best\u00E4tigen?"
+::msgcat::mcset de_de "No action taken" "Es wurde nichts verändert"
+::msgcat::mcset de_de "replacements done" "Ersetzungen ausgef\u00FChrt"
 
 
 # colorize.tcl
@@ -143,7 +146,6 @@
                       "Möchten Sie wirklich alle Stoppunkte löschen?"
 ::msgcat::mcset de_de "All breakpoints deleted"\
                       "Alle Stoppunkte wurden gelöscht"
-::msgcat::mcset de_de "No action taken" "Es wurde nichts verändert"
 ::msgcat::mcset de_de "No breakpoint!" "Kein Stoppunkt!"
 
 
@@ -439,6 +441,8 @@
 ::msgcat::mcset de_de "Do you want Scipad to close it?"\
                       "Möchten Sie, daß Scipad die Datei schließt?"
 ::msgcat::mcset de_de "File has vanished!" "Die Datei ist verschwunden!"
+::msgcat::mcset de_de "Inconsistent line endings" "Inkonsistente Zeilenenden"
+::msgcat::mcset de_de "Inconsistent line endings in file:" "Inkonsistente Zeilenenden in Datei :"
 ::msgcat::mcset de_de "This file contains mixed (inconsistent) line ending\
                        characters."\
                       "Diese Datei enthält verschiedene (inkonsistente)\
@@ -448,9 +452,10 @@
                       "Diese Datei erhält beim nächsten Speichern\
                        konsistente (im Menü Optionen gewählte)\
                        Zeilenendezeichen."
-::msgcat::mcset de_de "Inconsistent line endings" "Inkonsistente Zeilenenden"
 ::msgcat::mcset de_de "This file is using" "Diese Datei verwendet"
 ::msgcat::mcset de_de "as its line ending character." "als Zeilenendezeichen."
+::msgcat::mcset de_de "Change of line endings" "Veränderung der Zeilenenden"
+::msgcat::mcset de_de "Change of line endings in file:" "Veränderung der Zeilenenden in Datei :"
 ::msgcat::mcset de_de "Warning: when saving this file, it will receive"\
                       "Warnung: Beim Speichern dieser Datei werden die\
                        Zeilenendezeichen durch"
@@ -458,7 +463,6 @@
                        menu."\
                       "ersetzt, falls im Menü \"Options\" nichts anderes\
                        gewählt wird."
-::msgcat::mcset de_de "Change of line endings" "Veränderung der Zeilenenden"
 ::msgcat::mcset de_de "Save as" "Speichern unter"
 ::msgcat::mcset de_de "Scilab files" "Scilab-Dateien"
 ::msgcat::mcset de_de "Scicos files" "Scicos-Dateien"
@@ -473,7 +477,6 @@
 ::msgcat::mcset de_de "Revert"\
                       "M\u00F6chten Sie auf die gespeicherte Version von"
 ::msgcat::mcset de_de "to saved?" "zur\u00FCckgreifen?"
-::msgcat::mcset de_de "Revert Confirm?" "Verwerfen best\u00E4tigen?"
 ::msgcat::mcset de_de "Unreadable file" "Unlesbare Datei!"
 ::msgcat::mcset de_de "exists but is not readable!"\
                       "existiert, ist aber unlesbar!"
@@ -500,7 +503,6 @@
 ::msgcat::mcset de_de "could not be found in any of the opened files !"\
                       "konnte in keiner der ge\u00F6ffneten Dateien gefunden\
                        werden!"
-::msgcat::mcset de_de "replacements done" "Ersetzungen ausgef\u00FChrt"
 ::msgcat::mcset de_de "Find" "Suchen"
 ::msgcat::mcset de_de "No match found in the selection for" "Die Zeichenkette"
 ::msgcat::mcset de_de "\nWould you like to look for it in the entire text?"\
@@ -542,7 +544,7 @@
 ::msgcat::mcset de_de "Wrapped around" "Zeilenumbruch"
 ::msgcat::mcset de_de "Back at the first file searched!"\
                       "Erste Datei der Suche wurde wieder erreicht !"
-::msgcat::mcset de_de "No more matches" "Keine weiteren Suchergebnisse"
+::msgcat::mcset de_de "No more matches in this file" "Keine weiteren Suchergebnisse in diese Datei"
 ::msgcat::mcset de_de "The string to regexp search for cannot be compiled by\
                        Tcl.\nCheck again, maybe certain characters should be\
                        escaped."\
@@ -848,17 +850,17 @@
                       "Benutzerdefinierte &Variablen farbig"
 ::msgcat::mcset de_de "&Auto release (favor performance)"\
                       "&Automatisch abschalten (für höhere Leistung)"
-::msgcat::mcset de_de "Line n&umbers" "&Zeilennummern"
+::msgcat::mcset de_de "&Line numbers" "&Zeilennummern"
 ::msgcat::mcset de_de "&Hide" "&Verstecken"
 ::msgcat::mcset de_de "&Left aligned" "&Linksb\u00FCndig"
 ::msgcat::mcset de_de "&Right aligned" "&Rechtsb\u00FCndig"
-::msgcat::mcset de_de "&Physical" "&Physisch"
-::msgcat::mcset de_de "L&ogical" "L&ogisch"
 ::msgcat::mcset de_de "Word &wrap" "&Automatischer Zeilenumbruch"
 ::msgcat::mcset de_de "&Double-click behavior" "Doppel&klick-Verhalten"
 ::msgcat::mcset de_de "&Linux" "&Linux"
 ::msgcat::mcset de_de "Windo&ws" "Windo&ws"
 ::msgcat::mcset de_de "&Scilab" "&Scilab"
+::msgcat::mcset de_de "&Physical" "&Physisch"
+::msgcat::mcset de_de "L&ogical (with continued lines sharing the same line number)" "L&ogisch (with continued lines sharing the same line number)"
 ::msgcat::mcset de_de "&Tabs and indentation" "&Tabulatoren und Einr\u00FCcken"
 ::msgcat::mcset de_de "Tab inserts &spaces"\
                       "&Tabulator f\u00FCgt Leerzeichen ein"
@@ -939,7 +941,7 @@
 ::msgcat::mcset de_de "Adding Scipad Translations..."\
                       "Scipad \u00DCbersetzungen hinzuf\u00FCgen..."
 ::msgcat::mcset de_de "&Bugs \& wishlist" "&Fehler \& W\u00FCnsche"
-::msgcat::mcset de_de "Scipad Known bugs" "Bekannte Fehler in Scipad"
+::msgcat::mcset de_de "Scipad known bugs" "Bekannte Fehler in Scipad"
 ::msgcat::mcset de_de "Change&log" "&Liste der \u00C4nderungen"
 ::msgcat::mcset de_de "Changes in the Scipad codebase"\
                       "\u00C4nderungen im Scipad Programm"
@@ -1139,7 +1141,7 @@
 ::msgcat::mcset de_de "BREAKPOINTCOLOR" "Stoppunkte"
 ::msgcat::mcset de_de "LFUNCOLOR" "Bibliotheksfunktionen"
 ::msgcat::mcset de_de "PDEFCOLOR" "Vordefinierte Variablen"
-::msgcat::mcset de_de "FOUNDTEXTCOLOR" "Suchergebnisse"
+::msgcat::mcset de_de "CURFOUNDTEXTCOLOR" "Suchergebnisse"
 ::msgcat::mcset de_de "CONTLINECOLOR" "Fortgesetzte Zeile"
 ::msgcat::mcset de_de "USERFUNCOLOR" "Benutzerdefinierte Funktionen"
 ::msgcat::mcset de_de "USERVARCOLOR" "Benutzerdefinierte Variablen"

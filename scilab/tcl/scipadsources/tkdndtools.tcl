@@ -33,15 +33,18 @@ proc tkdndbind {w} {
     global debuglog logbindings logchildrenbindings
 
     # Abort if TkDnD package is not available
-    if {$TkDnDloaded != "true"} {
+    if {!$TkDnDloaded} {
         bind $w <ButtonRelease-1>  { \
             endblockselection %W ; \
             if {[info exists listoffile("%W",fullname)]} { \
-                focustextarea %W ; \
+                if {[isdisplayed %W]} { \
+                    focustextarea %W ; \
+                } \
             } \
         }
         bind $w <Control-Button-1> { \
             %W tag remove sel 1.0 end ; \
+            followlink %W %x %y ; \
         }
         # bindings for block selection
         bind $w <Shift-Control-Button-1> { \
@@ -124,7 +127,7 @@ proc tkdndbind {w} {
         }
 
         restorecursorblink ; # needed for drags from the outside
-        set dndinitiated "false"
+        set dndinitiated false
         if {[info exists dnddroppos]} {
             unset dnddroppos
         }
@@ -136,7 +139,7 @@ proc tkdndbind {w} {
     }
 
     dnd bindtarget $w text/plain <Drag> {
-        set dndreallystarted "true"
+        set dndreallystarted true
         set dnddroppos [%W index @%x,%y]
         %W mark set insert $dnddroppos
         %W see insert
@@ -163,11 +166,12 @@ proc tkdndbind {w} {
     }
 
     # break prevents class binding from triggering
-    bind $w <Button-1>         { if {[Button1BindTextArea %W %x %y] == "true"} {break} }
-    bind $w <Control-Button-1> { if {[Button1BindTextArea %W %x %y] == "true"} { \
+    bind $w <Button-1>         { if {[Button1BindTextArea %W %x %y]} {break} }
+    bind $w <Control-Button-1> { if {[Button1BindTextArea %W %x %y]} { \
                                      break ; \
                                  } else { \
                                      %W tag remove sel 1.0 end ; \
+                                     followlink %W %x %y ; \
                                  } \
                                }
     # if {[info exists listoffile("%W",fullname)]} in the else clause below
@@ -178,8 +182,8 @@ proc tkdndbind {w} {
     # events to the first buffer ($pad.new1), and when these events come
     # to Scipad this buffer has already been closed thanks to the automagical
     # close of the initial buffer
-    bind $w <ButtonRelease-1>  { if {$dndinitiated == "true"} { \
-                                     set dndinitiated "false" ; \
+    bind $w <ButtonRelease-1>  { if {$dndinitiated} { \
+                                     set dndinitiated false ; \
                                  } else { \
                                      endblockselection %W ; \
                                      if {[info exists listoffile("%W",fullname)]} { \
@@ -189,23 +193,23 @@ proc tkdndbind {w} {
                                      } \
                                  } \
                                }
-    bind $w <Button1-Leave>    { if {$dndinitiated == "true"} {break} }
-    bind $w <Double-Button-1>  { if {$dndinitiated == "true"} {break} }
-    bind $w <Triple-Button-1>  { if {$dndinitiated == "true"} {break} }
-    bind $w <Button1-Motion>   { if {$dndinitiated == "true"} {break} }
+    bind $w <Button1-Leave>    { if {$dndinitiated} {break} }
+    bind $w <Double-Button-1>  { if {$dndinitiated} {break} }
+    bind $w <Triple-Button-1>  { if {$dndinitiated} {break} }
+    bind $w <Button1-Motion>   { if {$dndinitiated} {break} }
 
     # bindings for block selection
-    bind $w <Shift-Control-Button-1> { if {[Button1BindTextArea %W %x %y] == "false"} { \
+    bind $w <Shift-Control-Button-1> { if {![Button1BindTextArea %W %x %y]} { \
                                            startblockselection %W %x %y ; \
                                            break ; \
                                        } \
                                      }
-    bind $w <Shift-Control-Button1-Motion> { if {$dndinitiated == "false"} { \
+    bind $w <Shift-Control-Button1-Motion> { if {!$dndinitiated} { \
                                                  selectblock %W %x %y ; \
                                                  break ; \
                                              } \
                                            }
-    bind $w <Shift-Control-ButtonRelease-1> { if {$dndinitiated == "false"} { \
+    bind $w <Shift-Control-ButtonRelease-1> { if {!$dndinitiated} { \
                                                  endblockselection %W ; \
                                                  break ; \
                                               } \
@@ -216,8 +220,8 @@ proc tkdndbind {w} {
     bind $w <Shift-Control-Button1-Leave> { break }
 
     # nice cursor change when mouse is over the selection
-    $w tag bind sel <Enter> {%W configure -cursor hand2 ; set mouseoversel "true"}
-    $w tag bind sel <Leave> {%W configure -cursor xterm ; set mouseoversel "false"}
+    $w tag bind sel <Enter> {%W configure -cursor hand2 ; set mouseoversel true}
+    $w tag bind sel <Leave> {%W configure -cursor xterm ; set mouseoversel false}
 
     # debug log settings: log bindings for the new textarea
     if {$debuglog && $logbindings && $logchildrenbindings} {
@@ -243,7 +247,7 @@ proc Button1BindTextArea { w x y } {
     global dndinitiated savedsel savedseli dndreallystarted
     global mouseoversel dnd_issourceblocksel
 
-    # note: when dndreallystarted is "false", the Text class binding fires
+    # note: when dndreallystarted is false, the Text class binding fires
     # after this proc (no "break" in the binding that launched this proc),
     # and in that Text class binding the insert point is normally set to
     # [::tk::TextClosestGap $w $x $y] which is slightly different from
@@ -252,11 +256,11 @@ proc Button1BindTextArea { w x y } {
     $w mark set insert @$x,$y
     $w see insert
 
-    set dndreallystarted "false"
+    set dndreallystarted false
     set savedseli [gettaselind $w any]
     if {$savedseli != ""} {
         if {$mouseoversel} {
-            set dndinitiated "true"
+            set dndinitiated true
             set savedsel [gettatextstring $w $savedseli]
             set dnd_issourceblocksel [expr {[llength $savedseli] != 2}]
             stopcursorblink
@@ -383,7 +387,7 @@ proc dndbinddirentrybox {w} {
     global TkDnDloaded
 
     # Abort if TkDnD package is not available
-    if {$TkDnDloaded != "true"} {
+    if {!$TkDnDloaded} {
         showmessagemissingtkdndpackage
         return
     }

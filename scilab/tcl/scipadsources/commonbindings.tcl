@@ -68,10 +68,22 @@ bind Text <quotedbl>     {if {{%A} != {{}}} {insblinkquote %W %A}}
 
 bind Text <Up>    {+ setTextAnchor_scipad %W}
 bind Text <Down>  {+ setTextAnchor_scipad %W}
-bind Text <Left>  {+ setTextAnchor_scipad %W}
-bind Text <Right> {+ setTextAnchor_scipad %W}
+
+if {$Tk86} {
+    # in Tk 8.6, the <Left> and <Right> events have been replaced by
+    # <<PrevChar>> and <<NextChar>> virtual events
+    bind Text <<PrevChar>> {+ setTextAnchor_scipad %W}
+    bind Text <<NextChar>> {+ setTextAnchor_scipad %W}
+} else {
+    bind Text <Left>       {+ setTextAnchor_scipad %W}
+    bind Text <Right>      {+ setTextAnchor_scipad %W}
+}
+
 
 bind Text <<Modified>> {changedmodified %W}
+
+
+bind Text <Double-Button-1> {+ setTextAnchor_scipad %W}
 
 
 bind Text <ButtonRelease-2> {button2copypaste %W %x %y}
@@ -105,10 +117,6 @@ if {[tk windowingsystem] eq "win32"} {
     event add    <<Redo>> <Control-Key-Z> <Control-Lock-Key-z>
 }
 
-bind Text <Button-3> {showpopup2}
-bind Text <Shift-Button-3> {showpopup3}
-bind Text <Control-Button-3> {showpopupfont}
-
 bind $pad <Control-B> {showwhichfun}
 
 # remove the default bind ctrl-d=delete char
@@ -127,16 +135,9 @@ bind $pad <Control-MouseWheel> {if {%D<0} { \
                                 } \
                                }
 
-
-bind Text <Shift-Control-Button-3> {set ind [%W index current]; showpopupsource $ind}
-
-bind $pad <Control-Key-1> "$pad.filemenu.wind invoke 1"
-bind $pad <Control-Key-2> "$pad.filemenu.wind invoke 2"
-bind $pad <Control-Key-3> "$pad.filemenu.wind invoke 3"
-if {$Tk85} {
-    bind $pad <Control-Alt-Key-2> "$pad.filemenu.wind invoke 4"
-    bind $pad <Control-Alt-Key-3> "$pad.filemenu.wind invoke 5"
-}
+bind Text <Button-3>               {showpopup_contextual}
+bind Text <Control-Button-3>       {showpopup_options}
+bind Text <Shift-Control-Button-3> {showpopup_navigation %W %x %y}
 
 # For Tk 8.5 and above, the behavior on external resize is driven by
 # the option -stretch always
@@ -162,12 +163,12 @@ set Shift_F12  {"XF86_Switch_VT_12" "Shift-F12" "Shift-SunF37"}
 
 # warning: this binding might be erased by the completion binding
 # set later in this file, depending on the user preference (completion
-# options menu). Moreover, if the binded script changes, proc
+# options menu). Moreover, if the bound script changes, proc
 # SetCompletionBinding must be updated accordingly
 pbind Text $Shift_Tab {UnIndentSel ; break}
 
 pbind $pad $Shift_F1 {aboutme}
-pbind $pad $Shift_F3 {reversefindnext}
+pbind $pad $Shift_F3 {incsearchprevious}
 
 # bindings for KP_ keys in linux (how come that NumLock on means %s & 16? 
 # From http://wiki.tcl.tk/4238, we understand that %s & 8 is expected)

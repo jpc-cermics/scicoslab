@@ -250,6 +250,7 @@ proc writesave {textarea nametosave} {
         # be none!)
         if {[catch {writefileondisk $textarea $nametosave}] == 0} {
             resetmodified $textarea
+            setsavedmodifiedline $textarea
             foreach ta [getfullpeerset $textarea] {
                 set listoffile("$ta",thetime) [file mtime $nametosave]
                 if {!$listoffile("$ta",binary)} {
@@ -350,19 +351,25 @@ proc writefileondisk {textarea nametosave {backupskip 0} {forceplatformeol 0}} {
 }
 
 proc savepreferences {} {
-  global env listofpref listofpref_list
+
+  global env listofpref listofpref_list listofcondpref
   global defaultencoding
+
   set preffilename [file join $env(SCIHOME) .SciPadPreferences.tcl]
+
   catch {
+
     set preffile [open $preffilename w]
     # the preferences file is always saved with the default platform system encoding
     # this avoids to source it later in an encoding different than the platform
     # native encoding, which is a feature available only from Tcl 8.5 onwards
     fconfigure $preffile -encoding $defaultencoding
+
     foreach opt $listofpref {
         global $opt
         puts $preffile [concat "set $opt" \{[set $opt]\}]
     }
+
     foreach opt $listofpref_list {
         global $opt
         set value ""
@@ -371,8 +378,20 @@ proc savepreferences {} {
         }
         puts $preffile "set $opt \[list $value\]"
     }
+
+    foreach elt $listofcondpref {
+        foreach {opt cond} $elt {
+            global $opt $cond
+            if {[set $cond]} {
+                puts $preffile [concat "set $opt" \{[set $opt]\}]
+            }
+        }
+    }
+
     close $preffile
+
   }
+
 }
 
 proc backupfile { fname { levels 10 } } {

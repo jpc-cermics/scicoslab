@@ -128,7 +128,8 @@
 
 proc packnewbuffer {textarea targetpw forcetitlebar {whereafter ""} {wherebefore ""}} {
 # this packs a textarea buffer in a new pane that will be added in an existing panedwindow
-    global pad textfontsize menuFont linenumbersmargins wordWrap showclosureXcross
+    global pad textfontsize menuFont wordWrap showclosureXcross
+    global linenumbersmargin modifiedlinemargin
     global Tk85
 
     # everything is packed in a frame whose name is provided by createpaneframename
@@ -144,7 +145,7 @@ proc packnewbuffer {textarea targetpw forcetitlebar {whereafter ""} {wherebefore
     frame $tapwfr.topbar.f
     button $tapwfr.topbar.f.clbutton -text [mc "Close"] \
         -font $menuFont \
-        -command "focustextarea $textarea; closecurtile yesnocancel"
+        -command "buttonclosetile $textarea"
     grid $tapwfr.topbar.f.clbutton -row 0 -column 0 -sticky we
     button $tapwfr.topbar.f.hibutton -text [mc "Hide"] -font $menuFont \
         -command "hidetext $textarea"
@@ -187,10 +188,11 @@ proc packnewbuffer {textarea targetpw forcetitlebar {whereafter ""} {wherebefore
 
     $targetpw paneconfigure $tapwfr -after $whereafter -before $wherebefore
 
+    # a canvas is used to draw the little cross allowing to close files
     canvas $tapwfr.clcanvas -width 18 -height 18 -background lightgrey
     $tapwfr.clcanvas create line 6 6 14 14 -width 2
     $tapwfr.clcanvas create line 6 14 14 6 -width 2
-    bind $tapwfr.clcanvas <Button-1> "focustextarea $textarea; closecurfile yesnocancel"
+    bind $tapwfr.clcanvas <Button-1> "crossclosefile $textarea"
 
     bind $tapwfr.clcanvas  <Enter> "update_bubble enter %W \[winfo pointerxy $pad\] \[mc \"Close file (all tiles)\"\]"
     bind $tapwfr.clcanvas  <Leave> "update_bubble leave %W \[winfo pointerxy $pad\] \[mc \"Close file (all tiles)\"\]"
@@ -208,8 +210,10 @@ proc packnewbuffer {textarea targetpw forcetitlebar {whereafter ""} {wherebefore
                                               $pad.filemenu.wind invoke 1"
     bind $tapwfr.panetitle <Double-Button-1> "focustextarea $textarea; \
                                               $pad.filemenu.wind invoke 1"
-    bind $tapwfr.topbar             <Button-2>        {switchbuffersinpane %W}
-    bind $tapwfr.panetitle          <Button-2>        {switchbuffersinpane %W}
+    bind $tapwfr.topbar             <Button-2>        {switchbuffersinpane %W "forward"}
+    bind $tapwfr.panetitle          <Button-2>        {switchbuffersinpane %W "forward"}
+    bind $tapwfr.topbar             <Button-3>        {showpopup_tiletitle %W}
+    bind $tapwfr.panetitle          <Button-3>        {showpopup_tiletitle %W}
     bind $tapwfr.panetitle          <Enter> "update_bubble_panetitle enter %W \[winfo pointerxy $pad\] $textarea"
     bind $tapwfr.panetitle          <Leave> "update_bubble_panetitle leave %W \[winfo pointerxy $pad\] $textarea"
     bind $tapwfr.topbar.f.clbutton  <Enter> "update_bubble enter %W \[winfo pointerxy $pad\] \[mc \"Close this tile\"\]"
@@ -234,8 +238,12 @@ proc packnewbuffer {textarea targetpw forcetitlebar {whereafter ""} {wherebefore
     $textarea configure -xscrollcommand "managescroll $tapwfr.xscroll"
     $textarea configure -yscrollcommand "managescroll $tapwfr.yscroll"
 
-    if {$linenumbersmargins != "hide"} {
+    if {$linenumbersmargin ne "hide"} {
         addlinenumbersmargin $textarea
+    }
+
+    if {$modifiedlinemargin ne "hide"} {
+        addmodifiedlinemargin $textarea
     }
 
     spacesashesevenly $targetpw
@@ -264,9 +272,9 @@ proc packbuffer {textarea} {
         $curtapwfr.xscroll configure -command "$textarea xview"
     }
 
-    $curtapwfr.topbar.f.clbutton configure -command "focustextarea $textarea; closecurtile yesnocancel"
+    $curtapwfr.topbar.f.clbutton configure -command "buttonclosetile $textarea"
     $curtapwfr.topbar.f.hibutton configure -command "hidetext $textarea"
-    bind $curtapwfr.clcanvas  <Button-1> "focustextarea $textarea; closecurfile yesnocancel"
+    bind $curtapwfr.clcanvas  <Button-1> "crossclosefile $textarea"
 
     bind $curtapwfr.clcanvas  <Enter> "update_bubble enter %W \[winfo pointerxy $pad\] \[mc \"Close file (all tiles)\"\]"
     bind $curtapwfr.clcanvas  <Leave> "update_bubble leave %W \[winfo pointerxy $pad\] \[mc \"Close file (all tiles)\"\]"
@@ -277,8 +285,10 @@ proc packbuffer {textarea} {
                                                  $pad.filemenu.wind invoke 1"
     bind $curtapwfr.panetitle <Double-Button-1> "focustextarea $textarea; \
                                                  $pad.filemenu.wind invoke 1"
-    bind $curtapwfr.topbar             <Button-2>        {switchbuffersinpane %W}
-    bind $curtapwfr.panetitle          <Button-2>        {switchbuffersinpane %W}
+    bind $curtapwfr.topbar             <Button-2>        {switchbuffersinpane %W "forward"}
+    bind $curtapwfr.panetitle          <Button-2>        {switchbuffersinpane %W "forward"}
+    bind $curtapwfr.topbar             <Button-3>        {showpopup_tiletitle %W}
+    bind $curtapwfr.panetitle          <Button-3>        {showpopup_tiletitle %W}
     bind $curtapwfr.panetitle          <Enter> "update_bubble_panetitle enter %W \[winfo pointerxy $pad\] $textarea"
     bind $curtapwfr.panetitle          <Leave> "update_bubble_panetitle leave %W \[winfo pointerxy $pad\] $textarea"
     bind $curtapwfr.topbar.f.clbutton  <Enter> "update_bubble enter %W \[winfo pointerxy $pad\] \[mc \"Close this tile\"\]"
@@ -344,9 +354,13 @@ proc hidetext {textarea} {
 # this is different from closing a tile since hiding keeps the textarea
 # entry in the windows menu (and in listoftexarea)
 # it is purely an unpacking action
-    global pad listoftextarea pwframe tileprocalreadyrunning
 
+    global pad listoftextarea pwframe
+    global restorelayoutrunning tileprocalreadyrunning
+
+    if {$restorelayoutrunning} {return}
     if {$tileprocalreadyrunning} {return}
+
     disablemenuesbinds
 
     # unpack the textarea
@@ -375,9 +389,22 @@ proc focustextarea {textarea} {
     # focustextarea is called after closure of the current file
     set oldta [gettextareacur]
     if {[winfo exists $oldta]} {
-        if {($oldta != $textarea) && [gettaselind $oldta any] != ""} {
+        if {($oldta ne $textarea) && [gettaselind $oldta any] != ""} {
             $oldta tag remove sel 1.0 end
         }
+    }
+
+    # when switching buffers, the find process shall be reset
+    # (but not when just clicking in the current textarea)
+    # if this is not done then searching in a buffer then
+    # switching then find next highlights in the second textarea
+    # at the position of the match in the first textarea,
+    # which is obviously wrong
+    # warning: this is not a resetfind, but a forgetlistofmatch
+    # because indofcurrentbuf must not be erased otherwise find
+    # in multiple files will not work
+    if {$oldta ne $textarea} {
+        forgetlistofmatch
     }
 
     # set the new buffer as current
@@ -392,7 +419,11 @@ proc focustextarea {textarea} {
     highlighttextarea $textarea
     TextStyles $textarea
     set textareaid [gettaidfromwidgetname $textarea]
-    set buffermodifiedsincelastsearch true
+
+    # buffer were switched (even when clicking in the same buffer),
+    # therefore the start point of incremental search must be reset
+    # to the insert cursor position in the current textarea
+    setincsearchstartpoint
 }
 
 proc maximizebuffer {} {
@@ -570,28 +601,32 @@ proc createnewemptytextarea {} {
 
     incr winopened
 
-    dupWidgetOption [gettextareacur] $pad.new$winopened
+    set ta $pad.new$winopened
 
-    set listoffile("$pad.new$winopened",fullname) [mc "Untitled"]$winopened.sce
-    set listoffile("$pad.new$winopened",displayedname) [mc "Untitled"]$winopened.sce
-    set listoffile("$pad.new$winopened",new) 1
-    set listoffile("$pad.new$winopened",thetime) 0
-    set listoffile("$pad.new$winopened",language) "scilab"
-    setlistoffile_colorize "$pad.new$winopened" ""
-    set listoffile("$pad.new$winopened",readonly) 0
-    set listoffile("$pad.new$winopened",binary) 0
-    set listoffile("$pad.new$winopened",undostackdepth) 0
-    set listoffile("$pad.new$winopened",redostackdepth) 0
-    set listoffile("$pad.new$winopened",progressbar_id) ""
-    set listoffile("$pad.new$winopened",encoding) $defaultencoding
-    set listoffile("$pad.new$winopened",eolchar) [platformeolchar]
-    lappend listoftextarea $pad.new$winopened
+    dupWidgetOption [gettextareacur] $ta
 
-    addwindowsmenuentry $winopened $listoffile("$pad.new$winopened",displayedname)
+    set listoffile("$ta",fullname) [mc "Untitled"]$winopened.sce
+    set listoffile("$ta",displayedname) [mc "Untitled"]$winopened.sce
+    set listoffile("$ta",new) 1
+    set listoffile("$ta",thetime) 0
+    set listoffile("$ta",language) "scilab"
+    setlistoffile_colorize $ta ""
+    set listoffile("$ta",readonly) 0
+    set listoffile("$ta",binary) 0
+    set listoffile("$ta",undostackdepth) 0
+    set listoffile("$ta",redostackdepth) 0
+    set listoffile("$ta",undostackmodifiedlinetags) [list ]
+    set listoffile("$ta",redostackmodifiedlinetags) [list ]
+    set listoffile("$ta",progressbar_id) ""
+    set listoffile("$ta",encoding) $defaultencoding
+    set listoffile("$ta",eolchar) [platformeolchar]
+    lappend listoftextarea $ta
+
+    addwindowsmenuentry $winopened $listoffile("$ta",displayedname)
 
     newfilebind
     showinfo [mc "New script"]
-    return $pad.new$winopened
+    return $ta
 }
 
 proc createpeertextwidget {ta} {
@@ -638,12 +673,14 @@ proc createpeertextwidget {ta} {
     set listoffile("$newta",binary) $listoffile("$ta",binary)
     set listoffile("$newta",undostackdepth) $listoffile("$ta",undostackdepth)
     set listoffile("$newta",redostackdepth) $listoffile("$ta",redostackdepth)
+    set listoffile("$newta",undostackmodifiedlinetags) $listoffile("$ta",undostackmodifiedlinetags)
+    set listoffile("$newta",redostackmodifiedlinetags) $listoffile("$ta",redostackmodifiedlinetags)
     set listoffile("$newta",progressbar_id) $listoffile("$ta",progressbar_id)
     set listoffile("$newta",encoding) $listoffile("$ta",encoding)
     set listoffile("$newta",eolchar) $listoffile("$ta",eolchar)
     lappend listoftextarea $newta
 
-    addwindowsmenuentry $winopened $listoffile("$pad.new$winopened",displayedname)
+    addwindowsmenuentry $winopened $listoffile("$newta",displayedname)
 
     newfilebind
     showinfo [mc "New view on the same file"]
@@ -756,6 +793,17 @@ proc gettaidfromwidgetname {w} {
         tk_messageBox -message "Unexpected widget was received by proc gettaidfromwidgetname: $w"
     }
     return $taid
+}
+
+proc ispanetitletruncated {ta} {
+# return true if and only if the pane title is truncated, i.e. when it
+# cannot be seen because the Scipad window is not large enough
+    set tapwfr [getpaneframename $ta]
+    if {[winfo rootx $tapwfr.topbar] < [winfo rootx $tapwfr.panetitle]} {
+        return false
+    } else {
+        return true
+    }
 }
 
 proc createpaneframename {textarea targetpw} {
@@ -882,13 +930,13 @@ proc mergepanedwindows2 {pwname} {
 
     # merge only when [$pwname panes] contains simple elements, i.e
     # frames or panedwindows with one single pane
-    set pwinside "false"
-    set doit "true"
+    set pwinside false
+    set doit true
     foreach pa [$pwname panes] {
         if {[isapanedwindow $pa]} {
-            set pwinside "false"
+            set pwinside true
             if {[llength [$pa panes]] != 1} {
-                set doit "false"
+                set doit false
                 break
             }
         } else {
@@ -900,17 +948,17 @@ proc mergepanedwindows2 {pwname} {
     # and if there is more than one pane,
     # i.e. if all the children are frames and if there is more than one child,
     # then don't merge
-    if {$pwinside == "false" && [llength [$pwname panes]] != 1} {
-        set doit "false"
+    if {!$pwinside && [llength [$pwname panes]] != 1} {
+        set doit false
     }
 
     # determine parent panedwindow name
     set parpw [getpwname $pwname]
     if {$parpw == $pad} {
-        set doit "false"
+        set doit false
     }
 
-    if {$doit == "true"} {
+    if {$doit} {
         # save position (in the packing order) of the panedwindow to destroy
         set ind [expr {[lsearch [$parpw panes] $pwname] - 1}]
         if {$ind != -1} {
@@ -1450,7 +1498,7 @@ proc restorelayoutstructure {struct} {
         # which is wanted because it has to be controlled (as opposed
         # to left to the first openfile encountered in the process
         # that follows)
-        filesetasnew
+        filesetasnew "NoRestoreLayoutRunningCheck"
         set sandboxta [gettextareacur]
     }
 
@@ -1473,6 +1521,10 @@ proc restorelayoutstructure {struct} {
     } else {
         set stilltherearevisibleta false
     }
+
+    # must be before closecurfile below,
+    # otherwise closecurfile does nothing
+    set restorelayoutrunning false
 
     # delete the temporary textarea and its associated pane
     if {$stilltherearehiddenta || $stilltherearevisibleta} {
@@ -1506,8 +1558,6 @@ proc restorelayoutstructure {struct} {
                  The following files were ignored"] ":\n\n$notfoundfiles"] \
             -icon warning -title [mc "Ignored files"] -type ok -parent $pad
     }
-
-    set restorelayoutrunning false
 }
 
 proc repackhiddenlayout {hiddennodes sandboxta} {
@@ -1719,7 +1769,8 @@ proc managescroll {scrbar a b} {
 # to redefine a lot of bindings relative to the textarea view adjustment
 # such as MouseWheel, Key-Return, Key-Down, etc - quick and elegant
 # solution
-    global listoftextarea linenumbersmargins
+    global listoftextarea
+    global linenumbersmargin modifiedlinemargin
 
     catch {$scrbar set $a $b}
 
@@ -1735,21 +1786,31 @@ proc managescroll {scrbar a b} {
         if {[string range $scrbar end-6 end] eq "yscroll"} {
             set ta [gettafromwidget [winfo parent $scrbar]]
             if {[lsearch -exact $listoftextarea $ta] != -1} {
-                if {$linenumbersmargins != "hide"} {
+                if {$linenumbersmargin ne "hide"} {
                     updatelinenumbersmargin $ta
+                }
+                if {$modifiedlinemargin ne "hide"} {
+                    updatemodifiedlinemargin $ta
                 }
             }
         }
     }
 }
 
-proc switchbuffersinpane {w} {
+proc switchbuffersinpane {w dir} {
 # switch buffers inside a single pane - only the hidden buffers are switched
 # the cycling happens in an order that depends on the sorting scheme selected
-# for the windows menu
+# for the windows menu, the scan direction being given by $dir (either
+# "forward" or anything else that will be interpreted as "backward")
+# $w either is "current" meaning the current textarea shall be switched,
+# or is the name of a widget that is part of the title bar of the currently
+# active tile
 
-    # do as if the user had clicked inside the textarea corresponding to $w
-    event generate $w <ButtonRelease-1>
+    if {$w ne "current"} {
+        # do as if the user had clicked inside the textarea corresponding to $w
+        # which makes it the current one
+        event generate $w <ButtonRelease-1>
+    }
 
     # select what hidden textarea to display
     set talist [getlistofhiddenta]
@@ -1762,9 +1823,16 @@ proc switchbuffersinpane {w} {
         foreach {ta lab mtim} $item {}
         lappend talist $ta
     }
-    set toshow [expr {[lsearch $talist $tacur] + 1}]
-    if {$toshow == [llength $talist]} {
-        set toshow 0
+    if {$dir eq "forward"} {
+		set toshow [expr {[lsearch $talist $tacur] + 1}]
+		if {$toshow == [llength $talist]} {
+			set toshow 0
+		}
+    } else {
+		set toshow [expr {[lsearch $talist $tacur] - 1}]
+		if {$toshow == -1} {
+			set toshow [expr {[llength $talist] - 1}]
+		}
     }
 
     # switch to the selected one

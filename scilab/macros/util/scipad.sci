@@ -84,66 +84,72 @@ function scipad(varargin)
         end
     end
 
-    // Find out the Scipad version, and in the Scilab-5 case
-    // whether Scipad is installed as a regular module or through atoms
-    // Indeed in Scilab-5 environments, Scipad may be installed
-    // as a regular module i.e. in SCI/modules/scipad
-    // or by atoms, either in the "allusers" zone, i.e. in SCI/contrib/scipad/<version_number>
-    //              or     in the "user"     zone, i.e. in SCIHOME/atoms/scipad/<version_number>
+    // Find out the Scipad version
+    // Convention: Scipad version numbers follow the "%d.%d-%s" format
+    //             at least the "%d.%d" should be present
+    //             if there is something after "%d.%d", then it is textual version
+    //             details
+    //             the first character of the version details shall be - (otherwise
+    //             the version details are ignored)
+    //             at the end of the version number processing one have:
+    //               ScipadVerString: the full version string
+    //               ScipadVer_major: the major version number (float)
+    //               ScipadVer_minor: the minor version number (float)
+    //               ScipadVer_details: either "" or any string (including the leading -)
+    // Note: when installed by atoms (Scilab 5), the installation directory
+    // of Scipad is either the "allusers" zone, i.e. SCI/contrib/scipad/<version_number>
+    //              or     the "user"     zone, i.e. SCIHOME/atoms/scipad/<version_number>
     if Scilab5 then
-        ierr = execstr("ScipadVer=getversion(""scipad"")","errcatch");
-        if ierr == 0 then
-            // Scipad is a regular module distributed with Scilab,
-            // as opposed to an atoms package
-            Scipad_through_atoms = %f;
-            ScipadVer_major = msprintf("%d",ScipadVer(1));
-            ScipadVer_minor = msprintf("%d",ScipadVer(2));
-            if ScipadVer(3) == 0 then
-                ScipadVerString = """" + ScipadVer_major + "." + ScipadVer_minor + " - " + getversion("scipad","string_info") + """"
-            else
-                ScipadVerString = """" + ScipadVer_major + "." + ScipadVer_minor + "." + msprintf("%d",ScipadVer(3)) + " - " + getversion("scipad","string_info") + """"
-            end
+        // Scipad has been installed in Scilab 5 as an atoms package
+        // load the internal atoms library because two atoms functions are needed
+        // in scipad.sci:    atomsGetInstalledVers    and    atomsGetInstalledPath
+        // Warning: the atomsinternalslib variable MUST be cleared before
+        //          source-ing the Tcl files since these files will run
+        //          dynamickeywords.sce and the latter would populate the words
+        //          array with names from atomsinternalslib. This is bad since
+        //          these names will later be unknown (because the load is in the
+        //          context of the present function scipad) when trying from
+        //          Scipad to Open source of...
+        if ~exists("atomsinternalslib") then
+          load("SCI/modules/atoms/macros/atoms_internals/lib");
+        end
+        // find out what Scipad version we will be running,
+        // and where it is installed
+        ScipadVerString     = atomsGetInstalledVers("scipad");
+        scipadrootpath_sci5 = atomsGetInstalledPath(["scipad" ScipadVerString])
+        // clear NOW, i.e.:
+        //       after use of the last function from atomsinternalslib
+        //   and before the source-ing of the Tcl files, which will run
+        //       dynamickeywords.sce and populate the words array with names
+        //       that are in fact unknown later when running Open source of...
+        clear atomsinternalslib
+        // Scipad versions are supposed to follow the %d.%d scanf format
+        [nbscanned,ScipadVer_major,ScipadVer_minor,ScipadVer_details] = msscanf(ScipadVerString,"%d.%d-%s")
+        // last safeguard in case ScipadVerString has unexpected content
+        if nbscanned < 2 then
+          warning("Unexpected Scipad version could not be parsed: "+ScipadVerString);
+          ScipadVer_major   = "{}";
+          ScipadVer_minor   = "{}";
+          ScipadVer_details = "{}";
         else
-            // Scipad has been installed as an atoms package
-            Scipad_through_atoms = %t;
-            // load the internal atoms library because two atoms functions are needed
-            // in scipad.sci:    atomsGetInstalledVers    and    atomsGetInstalledPath
-            // Warning: the atomsinternalslib variable MUST be cleared before
-            //          source-ing the Tcl files since these files will run
-            //          dynamickeywords.sce and the latter would populate the words
-            //          array with names from atomsinternalslib. This is bad since
-            //          these names will later be unknown (because the load in in the
-            //          context of the present function scipad) when trying from
-            //          Scipad to Open source of...
-            if ~exists("atomsinternalslib") then
-              load("SCI/modules/atoms/macros/atoms_internals/lib");
-            end
-            // find out what Scipad version we will be running
-            ScipadVerString = atomsGetInstalledVers("scipad");
-            // Scipad versions are supposed to follow the %d.%d scanf format
-            [nbscanned,ScipadVer_major,ScipadVer_minor] = msscanf(ScipadVerString,"%d.%d")
-            // last safeguard in case ScipadVerString has unexpected content
-            if nbscanned <> 2 then
-              warning("Unexpected Scipad version could not be parsed: "+ScipadVerString);
-              ScipadVer_major = "";
-              ScipadVer_minor = "";
-            else
-              ScipadVer_major = msprintf("%d",ScipadVer_major);
-              ScipadVer_minor = msprintf("%d",ScipadVer_minor);
-            end
+          ScipadVer_major   = msprintf("%d",ScipadVer_major);
+          ScipadVer_minor   = msprintf("%d",ScipadVer_minor);
+          if nbscanned == 3 then
+            ScipadVer_details = "-" + ScipadVer_details;
+          else
+            ScipadVer_details = "{}";
+          end
         end
     else
         // Scilab 4 or Scicoslab environment
-        // don't set variable Scipad_through_atoms
-        // since it is anyway not used if ~Scilab5
-        
         // Scipad version is set automatically here
         // when making the release for Scicoslab
         // Warning: don't change even a space here, or change
         //          makeScipadReleases.tcl accordingly
-        ScipadVerString = "8.63";
-        ScipadVer_major = "8";
-        ScipadVer_minor = "63";
+        ScipadVerString   = "8.68";
+        ScipadVer_major   = "8";
+        ScipadVer_minor   = "68";
+        ScipadVer_details = "{}";
     end
 
     // Make some workarounds for Scilab4-like trees (this includes Scicoslab)
@@ -224,22 +230,17 @@ function scipad(varargin)
         else
             TCL_EvalStr("set Scicoslab 0","scipad")
         end
-        if Scilab5 then
-            if Scipad_through_atoms then
-                TCL_EvalStr("set Scipad_through_atoms 1","scipad")
-            else
-                TCL_EvalStr("set Scipad_through_atoms 0","scipad")
-            end
-        end
 
         // ScipadVerString can be any string
         // ScipadVer_major and ScipadVer_minor are either the empty string
         // or a number (possibly with several digits), i.e. a  %d  scanf
         // format - this must not be changed since Scipad versions will be
         // compared later when searching for an update on the Internet
+        // ScipadVer_details is the empty string or any string starting with -
         TCL_EvalStr("set ScipadVersion "+ScipadVerString,"scipad")
         TCL_EvalStr("set ScipadVersion_major "+ScipadVer_major,"scipad")
         TCL_EvalStr("set ScipadVersion_minor "+ScipadVer_minor,"scipad")
+        TCL_EvalStr("set ScipadVersion_details "+ScipadVer_details,"scipad")
 
         if exists("SCIHOME") then
             if getos() == "Windows" then
@@ -265,31 +266,14 @@ function scipad(varargin)
         end
 
         if Scilab5 then
-            if ~Scipad_through_atoms then
-                // Scipad in Scilab 5, installed as a regular module
-                if getos() == "Windows" then
-                    TCL_EvalStr("set env(SCIPADINSTALLPATH) """+strsubst(SCI+"/modules/scipad","\","/")+"""","scipad")
-                else
-                    TCL_EvalStr("set env(SCIPADINSTALLPATH) """+pathconvert(SCI+"/modules/scipad",%f,%t)+"""","scipad")
-                end
-                TCL_EvalStr("source """+SCI+"/modules/scipad/tcl/scipad.tcl""","scipad")
+            // Scipad in Scilab 5, installed through atoms
+            scipadrootpath_sci5 = pathconvert(scipadrootpath_sci5,%f,%t); // expand SCI
+            if getos() == "Windows" then
+                TCL_EvalStr("set env(SCIPADINSTALLPATH) """+strsubst(scipadrootpath_sci5,"\","/")+"""","scipad")
+                TCL_EvalStr("source """+strsubst(scipadrootpath_sci5,"\","/")+"/tcl/scipad.tcl""","scipad")
             else
-                // Scipad in Scilab 5, installed through atoms
-                scipadrootpath = atomsGetInstalledPath(["scipad" ScipadVerString])
-                // clear NOW, i.e.:
-                //       after use of the last function from atomsinternalslib
-                //   and before the source-ing of the Tcl files, which will run
-                //       dynamickeywords.sce and populate the words array with names
-                //       that are in fact unknown later when running Open source of...
-                clear atomsinternalslib
-                scipadrootpath = pathconvert(scipadrootpath,%f,%t); // expand SCI
-                if getos() == "Windows" then
-                    TCL_EvalStr("set env(SCIPADINSTALLPATH) """+strsubst(scipadrootpath,"\","/")+"""","scipad")
-                    TCL_EvalStr("source """+strsubst(scipadrootpath,"\","/")+"/tcl/scipad.tcl""","scipad")
-                else
-                    TCL_EvalStr("set env(SCIPADINSTALLPATH) """+pathconvert(scipadrootpath,%f,%t)+"""","scipad")
-                    TCL_EvalStr("source """+scipadrootpath+"/tcl/scipad.tcl""","scipad")
-                end
+                TCL_EvalStr("set env(SCIPADINSTALLPATH) """+pathconvert(scipadrootpath_sci5,%f,%t)+"""","scipad")
+                TCL_EvalStr("source """+scipadrootpath_sci5+"/tcl/scipad.tcl""","scipad")
             end
         else
           // Scipad in Scilab 4 or Scicoslab
@@ -319,7 +303,7 @@ function scipad(varargin)
                         a=string(eval(libmacro));libpath=a(1)
                         if ~isempty(libpath) then
                             validfile=%t;
-                            // the correspondance between function and file name it is tacitly assumed
+                            // the correspondence between function and file name is tacitly assumed
                             filetoopen=pathconvert(libpath+f+".sci",%f)
                         else
                             // should never happen
@@ -347,6 +331,7 @@ function scipad(varargin)
                 else
                     warning(gettext("Scipad cannot open a ")+typeof(f)+gettext(" object!"))
                 end
+                // prepare the file name for being used from within Tcl
                 if validfile then
                     // Tcl handles the filenames correctly with any path separator but on
                     // Windows the separator is \ and in Tcl this is an escape. We cannot
@@ -369,6 +354,7 @@ function scipad(varargin)
                     // is used. But then the file opening should be queued after the loading of keywords,
                     // which means the following nested complication is needed
                     TCL_EvalStr("ScilabEval {TCL_EvalStr(""openfile {"+ filetoopen +"}"",""scipad"")} ""seq"" ")
+                    // instead of the much simpler (but wrongly queued) following statement
                     // TCL_EvalStr("openfile """+filetoopen+"""","scipad")
                 end
             end  // end of "for i=1:nfiles"

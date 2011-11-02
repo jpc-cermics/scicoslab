@@ -31,21 +31,25 @@ setscipadicon $pad
 set winopened 1
 set textareaid $winopened
 settextareacur $pad.new$winopened
-set listoftextarea [list [gettextareacur]]
 
-set listoffile("$pad.new$winopened",fullname) "[mc "Untitled"]$winopened.sce"
-set listoffile("$pad.new$winopened",displayedname) "[mc "Untitled"]$winopened.sce"
-set listoffile("$pad.new$winopened",new)  1; # is not an opened file from disk
-set listoffile("$pad.new$winopened",thetime) 0; # set the time of the last modify
-set listoffile("$pad.new$winopened",readonly) 0; # file can be written
-set listoffile("$pad.new$winopened",binary) 0; # file is text (not binary)
-set listoffile("$pad.new$winopened",language) "scilab"; 
-setlistoffile_colorize "$pad.new$winopened" ""; 
-set listoffile("$pad.new$winopened",undostackdepth) 0; # used to enable/disable the undo menu entry
-set listoffile("$pad.new$winopened",redostackdepth) 0; # used to enable/disable the redo menu entry
-set listoffile("$pad.new$winopened",progressbar_id) ""; # colorization progressbar identifier
-set listoffile("$pad.new$winopened",encoding) $defaultencoding
-set listoffile("$pad.new$winopened",eolchar) [platformeolchar]
+set ta [gettextareacur]
+set listoftextarea [list $ta]
+
+set listoffile("$ta",fullname)       "[mc "Untitled"]$winopened.sce"
+set listoffile("$ta",displayedname)  "[mc "Untitled"]$winopened.sce"
+set listoffile("$ta",new)            1; # is not an opened file from disk
+set listoffile("$ta",thetime)        0; # set the time of the last modify
+set listoffile("$ta",readonly)       0; # file can be written
+set listoffile("$ta",binary)         0; # file is text (not binary)
+set listoffile("$ta",language)       "scilab"; 
+setlistoffile_colorize "$ta"         ""; 
+set listoffile("$ta",undostackdepth) 0; # used to enable/disable the undo menu entry
+set listoffile("$ta",redostackdepth) 0; # used to enable/disable the redo menu entry
+set listoffile("$ta",undostackmodifiedlinetags) [list ]
+set listoffile("$ta",redostackmodifiedlinetags) [list ]
+set listoffile("$ta",progressbar_id) ""; # colorization progressbar identifier
+set listoffile("$ta",encoding)       $defaultencoding
+set listoffile("$ta",eolchar)        [platformeolchar]
 
 array unset chset  ; # see description of this array at the top of colorize.tcl
 array unset words  ; # see description of this array at the top of colorize.tcl
@@ -54,8 +58,8 @@ array unset words  ; # see description of this array at the top of colorize.tcl
 eval destroy [winfo children $pad]
 wm iconname $pad $applicationname
 
-# catch the kill of the windowmanager
-wm protocol $pad WM_DELETE_WINDOW {idleexitapp_yesnocancel}
+# catch the kill from the window manager
+wm protocol $pad WM_DELETE_WINDOW {exitapp_yesnocancel}
 
 wm minsize $pad 1 1 
 

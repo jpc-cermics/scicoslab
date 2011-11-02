@@ -27,56 +27,91 @@
 ##################################################
 # revert to saved version of current buffer
 ##################################################
+
 proc revertsaved {textarea {ConfirmFlag "ConfirmNeeded"}} {
-    global listoffile pad
+# revert the file displayed in $textarea to its latest saved version
+    global pad listoffile
+
     set thefile $listoffile("$textarea",fullname) 
-    if [file exists $thefile] {
-        # check for the perverse case that someone changed the file to unreadable
-        # in the meantime
-        if {[fileunreadable $thefile]} {return}
-        if {$ConfirmFlag == "ConfirmNeeded"} {
-            set answer [tk_messageBox \
-                -message [concat [mc "Revert"] $thefile [mc "to saved?"] ] \
-                -type yesno -icon question -title [mc "Revert Confirm?"] \
-                -parent $pad ]
-        } else {
-            set answer "yes"
+
+    # check for the perverse case that someone deleted or changed the file
+    # to unreadable
+    if {![fileexistsondisk $textarea]} {
+        return
+    }
+    if {[fileunreadable $thefile]} {
+        return
+    }
+
+    if {$ConfirmFlag eq "ConfirmNeeded"} {
+        set answer [tk_messageBox \
+            -message [concat [mc "Revert"] $thefile [mc "to saved?"] ] \
+            -type yesno -icon question -title [mc "Revert confirm?"] \
+            -parent $pad]
+    } else {
+        set answer "yes"
+    }
+
+    if {$answer eq "yes"} {
+
+        # save cursor position in the not yet reverted textarea,
+        # so that it can be restored at the end (for all peers)
+        # the position after reverting is not necessary the same
+        # but when it's close this feature is useful
+        set cursorpos [list ]
+        foreach ta [getfullpeerset $textarea] {
+            lappend cursorpos [$ta index insert]
         }
-        if {$answer == yes} {
-            # properly removing breakpoints in Scipad is mandatory here
-            # otherwise the bptsprops entries are not unset - see details
-            # in proc deletebreakpoint
-            # if in a debug session, this will also remove the breakpoints
-            # from Scilab
-            removebpt_scipad $textarea
-            # temporary set to non binary, otherwise the textarea is not editable
-            # this is really needed since proc checkiffilechangedondisk changes this
-            # flag before calling proc revertsaved
-            set listoffile("$textarea",binary) 0 ; TextStyles $textarea
-            # only now proceed in reverting the textarea to its saved content
-            set oldfile [open $thefile r]
-            fconfigure $oldfile -encoding $listoffile("$textarea",encoding)
-            set cursorpos [$textarea index insert]
-            $textarea delete 1.0 end 
-            while {![eof $oldfile]} {
-                $textarea insert end [read -nonewline $oldfile ] 
-            }
-            $textarea mark set insert $cursorpos
-            close $oldfile
-            set listoffile("$textarea",readonly) [fileunwritable $thefile]
+
+        # properly removing breakpoints in Scipad is mandatory here
+        # otherwise the bptsprops entries are not unset - see details
+        # in proc deletebreakpoint
+        # if in a debug session, this will also remove the breakpoints
+        # from Scilab
+        removebpt_scipad $textarea
+
+        # temporary set to non binary, otherwise the textarea is not editable
+        # this is really needed since proc checkiffilechangedondisk changes this
+        # flag before calling proc revertsaved
+        set listoffile("$textarea",binary) 0
+        TextStyles $textarea
+
+        # only now proceed with reverting the textarea to its saved content
+        set oldfile [open $thefile r]
+        fconfigure $oldfile -encoding $listoffile("$textarea",encoding)
+        $textarea delete 1.0 end 
+        while {![eof $oldfile]} {
+            $textarea insert end [read -nonewline $oldfile ] 
+        }
+        close $oldfile
+
+        resetmodified $textarea "clearundoredostacks"
+
+        set unwritflag [fileunwritable $thefile]
+        set modtimflag [file mtime $thefile]
+        set binaryflag [fileisbinary $thefile]
+        set eolchrflag [warnifchangedlineendings $textarea $thefile [getfilelineendingchar $thefile] $binaryflag]
+        foreach ta [getfullpeerset $textarea] {
+            set listoffile("$ta",readonly) $unwritflag
             # the file on disk may have been changed in the meantime
             # by someone who has perversely turned it into a binary file
-            set listoffile("$textarea",binary) [fileisbinary $thefile]
-            resetmodified $textarea "clearundoredostacks"
-            foreach ta [getfullpeerset $textarea] {
-                set listoffile("$ta",thetime) [file mtime $thefile]
-            }
-            showtext $textarea
-            $textarea see $cursorpos
-            backgroundcolorize $textarea
-            tagcontlines $textarea
+            set listoffile("$ta",binary) $binaryflag
+            TextStyles $ta
+            set listoffile("$ta",eolchar) $eolchrflag
+            set listoffile("$ta",thetime) $modtimflag
+            setmodifiedlinetags $ta {}
         }
+
+        showtext $textarea
+        foreach ta [getfullpeerset $textarea] thecursorpos $cursorpos {
+            $ta mark set insert $thecursorpos
+            $ta see $thecursorpos
+        }
+        backgroundcolorize $textarea
+        tagcontlines $textarea
+        updatemodifiedlinemargin_allpeers $textarea
     }
+
 }
 
 proc checkiffilechangedondisk {textarea} {

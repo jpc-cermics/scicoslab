@@ -24,70 +24,6 @@
 # See the file scipad/license.txt
 #
 
-if {[catch {rename ::tk::TextClosestGap ::tk::TextClosestGap_original} dropthis] == 0 } {
-
-    # ::tk::TextClosestGap from Tk is now known as ::tk::TextClosestGap_original
-    # Now redefine ::tk::TextClosestGap so that it no longer gives the position
-    # in $w which is closest to the point where the mouse was when clicked,
-    # but so that it is now just [$w index @$x,$y], but only when TextClosestGap_original
-    # results in a change of line
-    # This is wanted in normal editing, because the following behavior is
-    # not desired:
-    #      say there is a line with text not filling the entire display
-    #      width of the textarea. Click on that line between the last
-    #      character and the right border of the textarea. If the click
-    #      occurred closer to the last character than to the right border
-    #      then the cursor is placed right after the last character (correct).
-    #      Otherwise the cursor jumps to character zero of next line, which
-    #      is surprising. This is the behavior of ::tk::TextClosestGap_original.
-    # By redefining ::tk::TextClosestGap here, this is avoided because on button-1
-    # mouse click the Text class binding (bind Text <Button-1>) fires, which
-    # launches tk::TextButton1 %W %x %y, which in turn uses ::tk::TextClosestGap
-    # to set the insert position in the textarea. Redefining the latter allows to
-    # "fix" the unwanted (but standard) behaviour with no further action since
-    # it's the redefined proc that will be launched by tk::TextButton1
-    # The original ::tk::TextClosestGap from Tk is still available under its
-    # new name ::tk::TextClosestGap_original, and this is used when clicking
-    # does not result (through TextClosestGap_original) in a change of line,
-    # and also for block selections in TextClosestGap_scipad 
-    # Other procs in the Tk text widget that use the original ::tk::TextClosestGap
-    # are ::tk::TextSelectTo and ::tk::TextPasteSelection: using the redefined
-    # ::tk::TextClosestGap instead of the original one looks beneficial as well
-    # for these two procs
-
-    proc ::tk::TextClosestGap {w x y} {
-        set TCGorig_pos [$w index [::tk::TextClosestGap_original $w $x $y]]
-        set at_pos      [$w index @$x,$y]
-        if {[$w compare [$w index "$TCGorig_pos linestart"] == [$w index "$at_pos linestart"]]} {
-            return $TCGorig_pos
-        } else {
-            return $at_pos
-        }
-    }
-
-    proc TextClosestGap_scipad {w x y} {
-    # this is a bulletproof wrapper to the Tk private function
-    # ::tk::TextClosestGap which is useful for block selections
-    # since ::tk::TextClosestGap is not part of the public interface
-    # of the text widget, a fallback using only public interface
-    # functions must exist to guard against private functions changes
-    # in Tk
-    # The bulletproofing is done in the catch above in the if statement,
-    # therefore this proc is just:
-        return [::tk::TextClosestGap_original $w $x $y]
-    }
-
-} else {
-
-    # ::tk::TextClosestGap does not exist (I doubt there is any Tk version
-    # fulfilling this condition, but in this case don't make any attempt around it!)
-
-    proc TextClosestGap_scipad {w x y} {
-    # see comments in the other branch of this if statement
-        return [$w index @$x,$y]
-    }
-}
-
 proc selectall {} {
     # end position to select is end-1c so that the final \n in the textarea
     # is not selected (it is anyway not part of the actual text entered by
@@ -307,9 +243,12 @@ proc CommentSel {} {
 
     set ta [gettextareacur]
 
+    set savedinsertindex [$ta index insert]
+
     set sepflag [startatomicedit $ta]
 
-    if {[gettaselind $ta any] == {}} {
+    set selindices [gettaselind $ta any]
+    if {$selindices == {}} {
         # if there is no selection, simply insert // at the insert point
         puttext $ta "//" "forceinsert"
 
@@ -317,13 +256,43 @@ proc CommentSel {} {
         # there is a selection in the current textarea
         # note: do NOT extend selection to the beginning of the line!
 
-        # insert // at the beginning of the selected string and at each
-        # newline, but not after the last newline, if the selection ends
-        # at column 0 - note that this matches empty lines (correct)
-        apply_RE_to_sel_text $ta {^(?!\Z)} "//"
+        # we don't want a comment sign be inserted at the beginning of
+        # the last line when the selection ends at column 0, thus in
+        # this case trim the selection one char to the left
+        set lastselpos [lindex $selindices end]
+        if {[$ta compare "$lastselpos linestart" == $lastselpos]} {
+            set flagtrimmed true
+            $ta tag remove sel "$lastselpos - 1 c"
+        } else {
+            set flagtrimmed false
+        }
+        # note that now there might be no selection left if the initial
+        # selection was just an empty line, thus the test on
+        #  $currentlastselpos ne {}  below
+
+        # insert // at the beginning of each line (the regsub in
+        # proc apply_RE_to_sel_text has -line option)
+        apply_RE_to_sel_text $ta {^} "//"
+
+        # restore full selection if it was trimmed above (otherwise
+        # this is dealt with in proc apply_RE_to_sel_text)
+        if {$flagtrimmed} {
+            set currentlastselpos [lindex [gettaselind $ta any] end]
+            if {$currentlastselpos ne {}} {
+                $ta tag add sel "$currentlastselpos lineend"
+            } else {
+                # restore the removed selected char (apply_RE_to_sel_text
+                # did not change anything, this happens only for a single
+                # empty slected line)
+                $ta tag add sel "$lastselpos - 1 c"
+            }
+        }
     }
 
     endatomicedit $ta $sepflag
+
+    $ta mark set insert $savedinsertindex
+    $ta see $savedinsertindex
 
     # update menues contextually
     keyposn $ta
@@ -337,6 +306,8 @@ proc UnCommentSel {} {
     if {[IsBufferEditable] == "No"} {return}
 
     set ta [gettextareacur]
+
+    set savedinsertindex [$ta index insert]
 
     set sepflag [startatomicedit $ta]
 
@@ -356,6 +327,9 @@ proc UnCommentSel {} {
     }
 
     endatomicedit $ta $sepflag
+
+    $ta mark set insert $savedinsertindex
+    $ta see $savedinsertindex
 
     # update menues contextually
     keyposn $ta
@@ -380,6 +354,9 @@ proc IndentSel {} {
     }
 
     set ta [gettextareacur]
+
+    set savedinsertindex [$ta index insert]
+
     set selindices [gettaselind $ta any]
 
     if {$selindices == {}} {
@@ -418,12 +395,10 @@ proc IndentSel {} {
                 IndentSel
             }
         } else {
-            # insert $skip at the beginning of the selected string and at each
-            # newline, but not after the last newline, if the selection ends at
-            # column 0 - moreover, do not modify (match) empty lines, so that
-            # there is no need to clean up lines which would otherwise contain
-            # only spaces
-            apply_RE_to_sel_text $ta {^(.)(?!\Z)} "$skip\\1"
+            # insert $skip at the beginning of each line of the selection,
+            # but do not modify (match) empty lines, so that there is no need
+            # to clean up lines which would otherwise contain only spaces
+            apply_RE_to_sel_text $ta {^(.+)} "$skip\\1"
         }
 
         endatomicedit $ta $sepflag
@@ -431,6 +406,9 @@ proc IndentSel {} {
         # update menues contextually
         keyposn $ta
     }
+
+    $ta mark set insert $savedinsertindex
+    $ta see $savedinsertindex
 }
 
 proc UnIndentSel {} {
@@ -443,6 +421,9 @@ proc UnIndentSel {} {
     if {[IsBufferEditable] == "No"} {return}
 
     set ta [gettextareacur]
+
+    set savedinsertindex [$ta index insert]
+
     set selindices [gettaselind $ta any]
 
     if {$selindices == {}} {
@@ -472,6 +453,9 @@ proc UnIndentSel {} {
         # update menues contextually
         keyposn $ta
     }
+
+    $ta mark set insert $savedinsertindex
+    $ta see $savedinsertindex
 }
 
 proc apply_RE_to_sel_text {ta REpat repltext} {
@@ -495,10 +479,12 @@ proc apply_RE_to_sel_text {ta REpat repltext} {
     # split $selindices into single lines, so that undo will work
     # (see comments below)
     set tempselindices [list ]
+    set splitflags [list ]
     foreach {sta sto} $selindices {
         if {[$ta compare [$ta index "$sta linestart"] == [$ta index "$sto linestart"]]} {
             # $sta and $sto denote indices on the same line
             lappend tempselindices $sta $sto
+            lappend splitflags false
         } else {
             # $sta and $sto denote indices on different lines
             set splitsta $sta
@@ -507,8 +493,10 @@ proc apply_RE_to_sel_text {ta REpat repltext} {
                 lappend tempselindices $splitsta $splitsto
                 set splitsta [$ta index "$splitsta + 1 line linestart"]
                 set splitsto [$ta index "$splitsta lineend"]
+                lappend splitflags true
             }
             lappend tempselindices $splitsta $sto
+            lappend splitflags false
         }
     }
     set selindices $tempselindices
@@ -517,7 +505,7 @@ proc apply_RE_to_sel_text {ta REpat repltext} {
     $ta tag remove sel 1.0 end
     set newselindices [list ]
 
-    foreach {sta sto} $selindices {
+    foreach {sta sto} $selindices splitflag $splitflags {
         # these marks will maintain the selection boundaries correctly
         # even during puttext below
         $ta mark set leftbound [$ta index $sta]
@@ -529,6 +517,9 @@ proc apply_RE_to_sel_text {ta REpat repltext} {
 
         # for each line of the (possibly multiline, but contiguous) selection,
         # replace any text matching $REpat by a new text $repltext
+        # warning: assumption is made at the caller level that regsub
+        #          is performed here with -line option, thus don't change
+        #          that without thinking twice
         set nbreplaceinthisline [regsub -all -line -- $REpat $seltext $repltext newtext]
 
         if {$nbreplaceinthisline > 0} {
@@ -550,7 +541,11 @@ proc apply_RE_to_sel_text {ta REpat repltext} {
         }
 
         # save new selection bounds, and cleanup marks
-        lappend newselindices [$ta index leftbound] [$ta index rightbound]
+        if {$splitflag} {
+            lappend newselindices [$ta index leftbound] [$ta index "rightbound + 1 c"]
+        } else {
+            lappend newselindices [$ta index leftbound] [$ta index rightbound]
+        }
         $ta mark unset leftbound rightbound
     }
 
@@ -866,6 +861,277 @@ proc convertspacestotabsinsel {} {
         endatomicedit $ta $sepflag
 
         # update menues contextually
+        keyposn $ta
+    }
+}
+
+proc convertsinglequotestodoublequotes {} {
+# turn single quotes in the selection into double quotes
+# the textquoted tag is used to avoid dealing with the case
+# of the transpose operator
+# note: block selection is supported
+
+    global pad listoffile scilabSingleQuotedStrings
+    global Scheme backgroundtasksallowed
+
+    set ta [gettextareacur]
+
+    if {$listoffile("$ta",language) ne "scilab"} {
+        set tit [mc "Single quotes to double quotes"]
+        set mes [concat [mc "This function works only with Scilab language files."] \
+                        [mc "Do you want to switch to the Scilab sheme?"] ]
+        set answ [tk_messageBox -message $mes -icon warning -title $tit -type yesno -parent $pad]
+        if {$answ eq yes} {
+            # do colorisation in foreground otherwise it may not be over
+            # when looking for single quotes to switch to double quotes
+            set old_backgroundtasksallowed $backgroundtasksallowed
+            set backgroundtasksallowed false
+            set Scheme "scilab"
+            changelanguage $Scheme
+            set backgroundtasksallowed $old_backgroundtasksallowed
+        } else {
+            return
+        }
+    }
+
+    if {!$scilabSingleQuotedStrings} {
+        set tit [mc "Single quotes to double quotes"]
+        set mes [concat [mc "This function needs colorization of single quoted strings."] \
+                        [mc "Should Scipad colorize these strings from now on?"] ]
+        set answ [tk_messageBox -message $mes -icon warning -title $tit -type yesno -parent $pad]
+        if {$answ eq yes} {
+            # do colorisation in foreground otherwise it may not be over
+            # when looking for single quotes to switch to double quotes
+            set old_backgroundtasksallowed $backgroundtasksallowed
+            set backgroundtasksallowed false
+            set scilabSingleQuotedStrings yes
+            refreshQuotedStrings
+            set backgroundtasksallowed $old_backgroundtasksallowed
+        } else {
+            return
+        }
+    }
+
+    set selindices [gettaselind $ta any]
+
+    if {$selindices == {}} {
+        # no current selection: do nothing
+        showinfo [mc "No text selected!"]
+
+    } else {
+
+        # find out the ranges with textquoted tag within the selection
+
+        set textquotedranges [$ta tag ranges textquoted]
+        set listofsinquotpos [list ]
+        foreach {selsta selsto} $selindices {
+            foreach {quosta quosto} $textquotedranges {
+                # note: deciding about <= >= < or > required quite a lot of thinking
+                #       therefore don't change without knowing!
+                if {[$ta compare $quosto <= $selsta]} {
+                    # selection entirely after the string, no index to record
+                    continue
+                }
+                if {[$ta compare $selsto <= $quosta]} {
+                    # selection entirely before the string, no index to record
+                    continue
+                }
+                if {[$ta compare $quosta < $selsta]} {
+                    if {[$ta compare $quosto <= $selsto]} {
+                        # selection starts strictly inside the string and ends after end of string
+                        lappend listofsinquotpos [$ta index "$quosto - 1 c"]
+                    } else {
+                        # selection entirely included in the quoted string, no index to record
+                        continue
+                    }
+                } else {
+                     if {[$ta compare $quosto <= $selsto]} {
+                        # selection spans the complete quoted string
+                        lappend listofsinquotpos $quosta
+                        lappend listofsinquotpos [$ta index "$quosto - 1 c"]
+                    } else {
+                        # selection starts before the string and ends inside the string
+                        lappend listofsinquotpos $quosta
+                    }
+                }
+            }
+        }
+
+        # replace each single quote delimiter by a double quote
+
+        set savedinsertindex [$ta index insert]
+
+        # prevent puttext from messing selections
+        $ta tag remove sel 1.0 end
+
+        set sepflag [startatomicedit $ta]
+
+        set nbrepldone 0
+        foreach pos $listofsinquotpos {
+            if {[$ta get $pos] eq {'}} {
+                $ta mark set insert $pos
+                $ta delete $pos
+                puttext $ta {"} "forceinsert"
+                incr nbrepldone
+            } else {
+                # the delimiter is a double quote: don't replace, so that
+                # the undo stack is clean from replacement of " by the same "
+            }
+        }
+
+        endatomicedit $ta $sepflag
+
+        # restore the (possibly block) selection and the insert cursor position
+        eval "$ta tag add sel $selindices"
+        $ta mark set insert $savedinsertindex
+        $ta see $savedinsertindex
+
+        # update menues contextually
+        keyposn $ta
+
+        showinfo "$nbrepldone [mc "replacements done"]"
+    }
+}
+
+proc touppercase {} {
+    toupperorlowercase true
+}
+
+proc tolowercase {} {
+    toupperorlowercase false
+}
+
+proc toupperorlowercase {upper} {
+# turn each character of the selection to uppercase if $upper is true,
+# or to lowercase if $upper is false
+# note: block selection is supported
+
+    set ta [gettextareacur]
+
+    set selindices [gettaselind $ta any]
+
+    if {$selindices == {}} {
+        # no current selection: do nothing
+        showinfo [mc "No text selected!"]
+
+    } else {
+        set sepflag [startatomicedit $ta]
+
+        $ta tag remove sel 1.0 end
+
+        foreach {sta sto} $selindices {
+            if {$upper} {
+                set converted [string toupper [$ta get $sta $sto]]
+            } else {
+                set converted [string tolower [$ta get $sta $sto]]
+            }
+            $ta mark set insert $sta
+            $ta delete $sta $sto
+            puttext $ta $converted "forceinsert"
+        }
+
+        # restore selection (indices did not change in the process)
+        foreach {sta sto} $selindices {
+            $ta tag add sel $sta $sto
+        }
+
+        endatomicedit $ta $sepflag
+
+        # update menues contextually
+        keyposn $ta
+    }
+}
+
+proc capitalize {} {
+    switchcaseorcapitalize true
+}
+
+proc switchcase {} {
+    switchcaseorcapitalize false
+}
+
+proc switchcaseorcapitalize {toupperonly} {
+# if there is a selection:
+#   turn each first character of each word of the selection to uppercase
+#   (if $toupperonly is true), or switch case of first letter of words (otherwise)
+#   note: block selection is supported
+#   note: for the sake of simplicity of coding, the definition of a "word"
+#         does not take into account the tcl_wordchars and tcl_nonwordchars
+#         regular expressions - could be done, but let's first give it a try
+#         by just saying a "word" is obtained simply by splitting a string
+#         based on " " (space) characters only - <TODO>
+# if there is no selection:
+#   capitalize (if $toupperonly is true), or switch case (otherwise)
+#   of the character to the right of the insert cursor, and move
+#   the insertion cursor one character to the right (i.e. right after
+#   the character that was just modified)
+
+    set ta [gettextareacur]
+
+    set selindices [gettaselind $ta any]
+
+    if {$selindices == {}} {
+
+        # no current selection, capitalize the character
+        # at the right of the insert cursor
+
+        set sepflag [startatomicedit $ta]
+
+        set insertpos [$ta index insert]
+        set nextchar [$ta get $insertpos]
+        if {!$toupperonly} {
+            if {[string is upper $nextchar]} {
+                set converted [string tolower $nextchar]
+            } else {
+                set converted [string toupper $nextchar]
+            }
+        } else {
+            set converted [string toupper $nextchar]
+        }
+        $ta delete $insertpos
+        puttext $ta $converted "forceinsert"
+
+        # place the insert cursor right after the converted character
+        $ta mark set insert "$insertpos + 1 c"
+
+        endatomicedit $ta $sepflag
+
+        keyposn $ta
+
+    } else {
+        set sepflag [startatomicedit $ta]
+
+        $ta tag remove sel 1.0 end
+
+        set splitchars " "
+
+        foreach {sta sto} $selindices {
+            set thewords [split [$ta get $sta $sto] $splitchars]
+            set convertedsel [list ]
+            foreach aword $thewords {
+                if {!$toupperonly} {
+                    if {[string is upper [string index $aword 0]]} {
+                        lappend convertedsel [string tolower $aword 0 0]
+                    } else {
+                        lappend convertedsel [string toupper $aword 0 0]
+                    }
+                } else {
+                    lappend convertedsel [string toupper $aword 0 0]
+                }
+            }
+            set converted [join $convertedsel $splitchars]
+            $ta mark set insert $sta
+            $ta delete $sta $sto
+            puttext $ta $converted "forceinsert"
+        }
+
+        # restore selection (indices did not change in the process)
+        foreach {sta sto} $selindices {
+            $ta tag add sel $sta $sto
+        }
+
+        endatomicedit $ta $sepflag
+
         keyposn $ta
     }
 }

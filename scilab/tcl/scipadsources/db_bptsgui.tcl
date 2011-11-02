@@ -299,6 +299,7 @@ proc addbptingui {ID} {
     global textFont
     global bptsguicondtypecombolistvar bptsguihitcountcondcombolistvar
     global bptsprops
+    global linenumberstype
 
     # do nothing if the breakpoints properties window is not open
     # it will be refreshed on opening
@@ -317,8 +318,12 @@ proc addbptingui {ID} {
             -textvariable bptsprops($ID,funname) \
             -width $funcolwidth
     label $cfr.funline$ID -font $textFont -relief groove -takefocus 0 \
-            -textvariable bptsprops($ID,funline) \
             -width $lincolwidth
+    if {$linenumberstype ne "logical_ignorecontlines"} {
+        $cfr.funline$ID configure -textvariable bptsprops($ID,funline)
+    } else {
+        $cfr.funline$ID configure -textvariable bptsprops($ID,funphysline)
+    }
     checkbutton $cfr.enable$ID -font $textFont -relief groove \
             -variable bptsprops($ID,enable) -onvalue true -offvalue false \
             -width $enacolwidth \
@@ -751,5 +756,13 @@ proc sortbptsgui {nameoffun} {
         set ID [where2bptID $nameoffun $aline]
         delbptingui $ID
         addbptingui $ID
+    }
+}
+
+proc switchdisplayedlinenumbersinbptsgui {} {
+# arrange for logical line numbers or physical line numbers in functions
+# to be displayed by the breakpoints gui
+    if {[istoplevelopen bptsgui]} {
+        showbptgui_bp
     }
 }

@@ -49,6 +49,7 @@ proc updateactbreakpointtag {{activeline -1} {activemacro -1}} {
     global afilewasopenedbyuabpt     ; # used indirectly in proc checkendofdebug_bp
     global Scilab5 Scicoslab
     global curbptta curbptpos
+    global linenumberstype
 
     removeallactive_bp
 
@@ -101,16 +102,16 @@ proc updateactbreakpointtag {{activeline -1} {activemacro -1}} {
         set uabpt_opened_a_file false
 
         set ta [lindex $funtogoto 1]
+        set funstartind [lindex $funtogoto 2]
+        set offsetline1continued [getnboftaggedcontlinesmakingfunfirstline $ta $funstartind]
         if {$Scilab5 || $Scicoslab} {
             # the index where skipline must check is the position of the physical
             # line (in function) where the debug has stopped (whereas the active
             # breakpoint and the insert cursor will be positioned on the first
             # physical line starting the logical line containing the physical
-            # line in the function - see also proc isnocodeorcondcontline
+            # line in the function) - see also proc isnocodeorcondcontline
             # also, don't forget the special case of the function first line,
             # which may be a continued line
-            set funstartind [lindex $funtogoto 2]
-            set offsetline1continued [getnboftaggedcontlinesmakingfunfirstline $ta $funstartind]
             set linewhereskiplinechecks [expr {$offsetline1continued + $activeline}]
             set typeoflineforcheck "physical"
         } else {
@@ -123,7 +124,17 @@ proc updateactbreakpointtag {{activeline -1} {activemacro -1}} {
         }
 
         # go to the logical line in the function, and tag it as the active breakpoint
-        set activeline [condphyslineinfuntologline $activemacro $activeline]
+        if {$linenumberstype eq "logical"} {
+            set activeline [condphyslinetologline $activemacro $activeline]
+        } else {
+            # $linenumberstype eq "logical_ignorecontlines", or "physical"
+            # normally there should be nothing to do: physical lines in function (i.e.
+            # logical lines ignoring continued lines) are shown (and used by proc
+            # dogotoline since it receives "logical" as first argument)
+            # BUT one has to take the special case of a continued first logical line
+            # into account
+            set activeline [expr {$offsetline1continued + $activeline}]
+        }
         dogotoline "logical" $activeline "function" $funtogoto
         set actpos [$ta index insert]
         $ta tag add activebreakpoint "$actpos linestart" "$actpos lineend"

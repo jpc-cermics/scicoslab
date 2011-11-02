@@ -33,12 +33,15 @@ proc opensourceof {} {
     global pad menuFont textFont
     global opensoflb opensofbOK
     global Tk85
+    global restorelayoutrunning
 
+    if {$restorelayoutrunning} {return}
     if {[isscilabbusy 0]} {return}
 
     set opensof $pad.opensof
     catch {destroy $opensof}
-    toplevel $opensof
+    toplevel $opensof -class Dialog
+    wm transient $opensof $pad
     wm withdraw $opensof
     setscipadicon $opensof
     wm title $opensof [mc "Open source of..."]
@@ -313,12 +316,15 @@ proc showopenwin {tiledisplay} {
 # created by splitting the current one horizontally
 # in which case $tiledisplay == "horizontal", or
 # vertically in which case $tiledisplay == "vertical"
-    global pad winopened listoffile
+    global pad listoffile
     global startdir
-    global tileprocalreadyrunning
     global bug2672_shows_up Tk85
     global preselectedfilterinopensaveboxes
+    global restorelayoutrunning tileprocalreadyrunning
+
+    if {$restorelayoutrunning} {return}
     if {$tileprocalreadyrunning} {return}
+
     showinfo [mc "Open file"]
 
     # if the current textarea does not have an associated pathname, then
@@ -428,11 +434,10 @@ proc openfile {file {tiledisplay "currenttile"} {encodingtouse ""}} {
             if {[file exists $file]} {
                 if {![fileunreadable $file]} {
                     set fileisbin [fileisbinary $file]
-                    notopenedfile $file $fileisbin
-                    set listoffile("$pad.new$winopened",thetime) [file mtime $file]
-                    set listoffile("$pad.new$winopened",new) 0
-                    set listoffile("$pad.new$winopened",eolchar) \
-                            [warnifchangedlineendings [getfilelineendingchar $file] $fileisbin]
+                    notopenedfile $file $fileisbin  ; # increments $winopened
+                    set ta $pad.new$winopened
+                    set listoffile("$ta",thetime) [file mtime $file]
+                    set listoffile("$ta",new) 0
                     # unless otherwise specified, use the encoding selected in the options/encoding menu
                     # check also that $encodingtouse matches a known encoding, if not (partial install
                     # of Tcl or other reason), switch to the current encoding for opening the file
@@ -442,30 +447,34 @@ proc openfile {file {tiledisplay "currenttile"} {encodingtouse ""}} {
                     shownewbuffer $file $tiledisplay $encodingtouse
                     # this must be done after shownewbuffer because the textarea must be in
                     # the normal state to receive the data read from the disk
-                    set listoffile("$pad.new$winopened",binary) $fileisbin
+                    set listoffile("$ta",binary) $fileisbin
                     # update the options menu and encoding property in listoffile
                     set currentencoding $encodingtouse
                     setencoding
+                    # this needs to be done at the end because proc warnifchangedlineendings
+                    # may call proc modifiedtitle, which needs most of the info in $listoffile("$ta",...)
+                    set listoffile("$ta",eolchar) [warnifchangedlineendings $ta $file [getfilelineendingchar $file] $fileisbin]
                 } else {
                     # nothing to do, return with no new file opened
                     return 0
                 }
             } else {
-                notopenedfile $file 0
-                set listoffile("$pad.new$winopened",thetime) 0
-                set listoffile("$pad.new$winopened",new) 1
-                set listoffile("$pad.new$winopened",eolchar) [platformeolchar]
-                set listoffile("$pad.new$winopened",binary) 0
-                lappend listoftextarea $pad.new$winopened
+                notopenedfile $file 0  ; # increments $winopened
+                set ta $pad.new$winopened
+                set listoffile("$ta",thetime) 0
+                set listoffile("$ta",new) 1
+                set listoffile("$ta",eolchar) [platformeolchar]
+                set listoffile("$ta",binary) 0
+                lappend listoftextarea $ta
                 if {$closeinitialbufferallowed} {
                     set closeinitialbufferallowed false
                     byebyeta $pad.new1 opennewemptyfile
                 }
-                showtext $pad.new$winopened
+                showtext $ta
                 RefreshWindowsMenuLabelsWrtPruning
             }
-            $pad.new$winopened mark set insert "1.0"
-            keyposn $pad.new$winopened
+            $ta mark set insert "1.0"
+            keyposn $ta
             newfilebind
         } else {
             fileisopen $file
@@ -504,67 +513,71 @@ proc notopenedfile {file fileisbin} {
 
     incr winopened
 
-    dupWidgetOption [gettextareacur] $pad.new$winopened
+    set ta $pad.new$winopened
 
-    set listoffile("$pad.new$winopened",fullname) [file normalize $file]
-    set listoffile("$pad.new$winopened",displayedname) \
-            [file tail $listoffile("$pad.new$winopened",fullname)]
-    set listoffile("$pad.new$winopened",language) [extenstolang $file]
-    setlistoffile_colorize "$pad.new$winopened" $listoffile("$pad.new$winopened",fullname)
-    set listoffile("$pad.new$winopened",new) 0
+    dupWidgetOption [gettextareacur] $ta
+
+    set listoffile("$ta",fullname) [file normalize $file]
+    set listoffile("$ta",displayedname) [file tail $listoffile("$ta",fullname)]
+    set listoffile("$ta",language) [extenstolang $file]
+    setlistoffile_colorize $ta  $listoffile("$ta",fullname)
+    set listoffile("$ta",new) 0
 
     if {[file exists $file]} {
         if {$fileisbin} {
-            set listoffile("$pad.new$winopened",readonly) 1
+            set listoffile("$ta",readonly) 1
         } else {
-            set listoffile("$pad.new$winopened",readonly) [fileunwritable $file]
+            set listoffile("$ta",readonly) [fileunwritable $file]
         }
     } else {
-        set listoffile("$pad.new$winopened",readonly) 0
+        set listoffile("$ta",readonly) 0
     }
 
     # force the binary flag to false and call TextStyles, so that when
     # reading the file right after this there will be no disabled state
     # of the textarea that would prevent from inputting the data into
-    # the textarea - the correct value of listoffile("$pad.new$winopened",binary)
+    # the textarea - the correct value of listoffile("$ta",binary)
     # is set in proc openfile, and proc TextStyles is called again
     # by proc shownewbuffer -> proc showtext
-    set listoffile("$pad.new$winopened",binary) 0 ; TextStyles $pad.new$winopened
+    set listoffile("$ta",binary) 0 ; TextStyles $ta
 
-    set listoffile("$pad.new$winopened",undostackdepth) 0
-    set listoffile("$pad.new$winopened",redostackdepth) 0
-    set listoffile("$pad.new$winopened",progressbar_id) ""
+    set listoffile("$ta",undostackdepth) 0
+    set listoffile("$ta",redostackdepth) 0
+    set listoffile("$ta",undostackmodifiedlinetags) [list ]
+    set listoffile("$ta",redostackmodifiedlinetags) [list ]
+    set listoffile("$ta",progressbar_id) ""
 
     if {$autodetectencodinginxmlfiles} {
         # automatic detection of encoding (for xml files)
         set detenc [detectencoding $file]
-        set listoffile("$pad.new$winopened",encoding) $detenc
+        set listoffile("$ta",encoding) $detenc
         set currentencoding $detenc
         setencoding
     } else {
         # no auto-detection of encoding, just use the current encoding
         # selected in the options/encoding menu
-        set listoffile("$pad.new$winopened",encoding) $currentencoding
+        set listoffile("$ta",encoding) $currentencoding
     }
 
-    addwindowsmenuentry $winopened $listoffile("$pad.new$winopened",displayedname)
+    addwindowsmenuentry $winopened $listoffile("$ta",displayedname)
 }
 
 proc shownewbuffer {file tiledisplay encodingtouse} {
     global pad winopened closeinitialbufferallowed
-    openfileondisk $pad.new$winopened $file $tiledisplay $encodingtouse
-    resetmodified $pad.new$winopened "clearundoredostacks"
+    set ta $pad.new$winopened
+    openfileondisk $ta $file $tiledisplay $encodingtouse
+    resetmodified $ta "clearundoredostacks"
     # colorization must be launched before showing the textarea
     # so that foreground colorization while stepping into
     # libfun ancillaries works (example with calfrq)
-    backgroundcolorize $pad.new$winopened
-    tagcontlines $pad.new$winopened
+    backgroundcolorize $ta
+    tagcontlines $ta
     if {$tiledisplay == "currenttile"} {
-        showtext $pad.new$winopened
+        showtext $ta
     } else {
         set closeinitialbufferallowed false
         # pack the new buffer in a split window
-        splitwindow $tiledisplay $pad.new$winopened
+        splitwindow $tiledisplay $ta
     }
     RefreshWindowsMenuLabelsWrtPruning
     AddRecentFile [file normalize $file]
@@ -572,10 +585,11 @@ proc shownewbuffer {file tiledisplay encodingtouse} {
 
 proc newfilebind {} {
     global pad winopened textareaid
-    bind $pad.new$winopened <KeyRelease> {catch {keyposn %W}}
-    TextStyles $pad.new$winopened
+    set ta $pad.new$winopened
+    bind $ta <KeyRelease> {catch {keyposn %W}}
+    TextStyles $ta
     set textareaid $winopened
-    tkdndbind $pad.new$winopened
+    tkdndbind $ta
 }
 
 proc fileisopen {file} {

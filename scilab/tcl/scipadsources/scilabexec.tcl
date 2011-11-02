@@ -24,36 +24,64 @@
 # See the file scipad/license.txt
 #
 
+proc execfile_tocursor {} {
+# launch execfile for the current buffer, but only the text before the
+# insert cursor is taken into account
+
+    set curta [gettextareacur]
+
+    # copy the relevant text part to a temporary textarea
+    # it must be a textarea, not just a text widget because
+    # the listoffile array is used by execfile on it later
+    set tempta [createnewemptytextarea]
+    $tempta insert 1.0 [$curta get 1.0 insert]
+
+    # exec it (the file is never displayed)
+    execfile $tempta
+
+    # forget about the temporary thing whatever the result
+    # of execfile is (error messages and so on are dealt with
+    # directly in proc execfile), don't ask for saving
+    closelistofta $tempta {}
+}
+
 proc execallfiles {} {
-# launch execfile for all opened buffers
+# launch execfile for all opened, colorized, Scilab scheme, buffers
 # but ask for confirmation for files having level zero code
-    global listoftextarea pad
+    global listoffile listoftextarea pad
 
     # order of execution is the order in $listoftextarea,
     # i.e. it is always the file opening order, regardless
     # of $windowsmenusorting
  
-    set dontexec false
+    # filter out any file not having Scilab scheme or not colorized
+    set tatoexec [list ]
     foreach ta [filteroutpeers $listoftextarea] {
-        if {[buffercontainspauseorabort $ta]} {
-            set dontexec true
-            break
+        if {$listoffile("$ta",language) eq "scilab" && $listoffile("$ta",colorize)} {
+            lappend tatoexec $ta
         }
     }
-    if {$dontexec} {
+ 
+    foreach ta $tatoexec {
+        foreach {hasunsupcode unsupstatements} [buffercontainsunsupportedstatements $ta] {}
+        if {$hasunsupcode} {
         set answ [tk_messageBox -icon warning -type ok -parent $pad \
-            -title [mc "Unsupported code found"] \
-            -message [mc "File contains instructions pause and/or abort. This cannot be executed from Scipad.\nYou should comment or remove these instructions.\nFor more details please see bugs 1093, 1483 and 3169."] ]
+            -title [concat [mc "Unsupported code found"] : [file tail $listoffile("$ta",fullname)]] \
+            -message [concat \
+                      [mc "File contains unsupported instructions"] \
+                      ($unsupstatements). \
+                      [mc "This cannot be executed from Scipad.\nYou should comment or remove these instructions.\nFor more details please see ticket #12 at Scipad website."] ] ]
         return
+        }
     }
 
     set execthisbuffer [list ] 
-    foreach ta [filteroutpeers $listoftextarea] {
+    foreach ta $tatoexec {
         if {[bufferhaslevelzerocode $ta]} {
             # Mixed .sce/.sci
             showtext $ta
             set answ [tk_messageBox -icon question -type yesno -parent $pad \
-                    -title [mc "Main level code found"] \
+                    -title [concat [mc "Main level code found"] : [file tail $listoffile("$ta",fullname)]] \
                     -message [mc "File contains main level code.\nLoad into Scilab anyway?"] ]
             switch -- $answ {
                 yes {lappend execthisbuffer true }
@@ -65,7 +93,7 @@ proc execallfiles {} {
         }
     }
 
-    foreach ta [filteroutpeers $listoftextarea] execthis $execthisbuffer {
+    foreach ta $tatoexec execthis $execthisbuffer {
         if {!$execthis} {
             continue
         }
@@ -123,10 +151,15 @@ proc execfile {{buf "current"} {getpath false}} {
         return $outval
     }
 
-    if {[buffercontainspauseorabort $textarea]} {
+    foreach {hasunsupcode unsupstatements} [buffercontainsunsupportedstatements $textarea] {}
+
+    if {$hasunsupcode} {
         set answ [tk_messageBox -icon warning -type ok -parent $pad \
-            -title [mc "Unsupported code found"] \
-            -message [mc "File contains instructions pause and/or abort. This cannot be executed from Scipad.\nYou should comment or remove these instructions.\nFor more details please see bugs 1093, 1483 and 3169."] ]
+            -title [concat [mc "Unsupported code found"] : [file tail $listoffile("$textarea",fullname)]] \
+            -message [concat \
+                      [mc "File contains unsupported instructions"] \
+                      ($unsupstatements). \
+                      [mc "This cannot be executed from Scipad.\nYou should comment or remove these instructions.\nFor more details please see ticket #12 at Scipad website."] ] ]
         set outval 4
         return $outval
     }
@@ -188,60 +221,41 @@ proc execfile {{buf "current"} {getpath false}} {
 proc execselection {} {
 # run the Scipad selection in Scilab
 # note: block selection is supported
-    global tcl_platform pad
+
+    global pad listoffile
 
     # execselection cannot be executed since it needs the colorization results
-    if {[colorizationinprogress]} {return}
+    if {[colorizationinprogress]} {
+        return
+    }
 
-    if {[isscilabbusy 2]} {return}
+    # abort if Scilab is busy
+    if {[isscilabbusy 2]} {
+        return
+    }
 
     set textareacur [gettextareacur]
+
+    # abort if the language scheme is whatever but "scilab"
+    # (justification: comments (as meant by the Scilab syntax) will be trimmed down below)
+    if {$listoffile("$textareacur",language) ne "scilab"} {
+        return
+    }
+
     set selindices [gettaselind $textareacur any]
-    if {$selindices != ""} {
-        set f [gettatextstring $textareacur $selindices]
-        #SciEval does not digest multilines, nor comments. The following hacks are
-        # not optimal - they can produce very long lines, and get confused about
-        # quoted strings containing //.
-        #strip comments from // to \n (note - \n stays, as the interpreter allows
-        #    "...//bla\n rest" ) (NOTE: this way strings like "...//..." are truncated
-        #    -- FIXIT -- has to use tag textquoted information)
-        regsub -all -line "//.*(\\n|\\Z)" $f "\n" f1
-        unset f
-        # remove trailing white space
-        regsub -all -line "^\\s*" $f1 " " f2
-        unset f1
-        #join continued lines
-        regsub -all -line "\\.{2,} *\\n" $f2 "" f3
-        unset f2
-        #join multilines with ";"
-        regsub -all -line "\\n" $f3 ";" comm
-        unset f3
-        # last hack - add a final endfunction if there is an unterminated
-        # function in the selection: TODO (try to involve proc whichfun)
-        # Things are complicated because the selection may either include
-        #  the originating "function" or not
-        set i1 [$textareacur index sel.first]
-        set i2 [$textareacur index sel.last]
-#TODO ES 9/10/03
-#        if { $i2>$i1 } {
-#            set funselstart [lindex [whichfun $i1 $textareacur] 0]
-#            set funselend [lindex [whichfun $i2 $textareacur] 0]
-#        } else {
-#            set funselstart [lindex [whichfun $i2 $textareacur] 0]
-#            set funselend [lindex [whichfun $i1 $textareacur] 0]
-#        }
-#        tk_messageBox -message $funselstart"--"$funselend
-#        if { $funselend !={} && $funselstart == {}} {
-#            append comm ",endfunction"}
-#            if { $funselend !={} && $funselstart != $funselend} {
-#                tk_messageBox -message \
-#                    "How do you pretend Scilab to evaluate the bottom of a function definition without its header?"
-#                return
-#        }
-        # Besides, I'd like to see screen output too.
-        regsub -all -line "\"" $comm "\"\"" dispcomm
-        regsub -all -line "'" $dispcomm "''" dispcomm1
-        unset dispcomm
+
+    if {$selindices ne ""} {
+
+        # ScilabEval does not digest multilines directly, they have to be
+        # concatenated first.
+        # Comments could in principle be passed to ScilabEval, but
+        # since multilines are joined in a single line we have to strip
+        # comments off
+        set comm [trimcontandcomments_usetaginfo $textareacur $selindices]
+
+        # echo the command in the Scilab shell
+        regsub -all -line {"} $comm     {""} dispcomm
+        regsub -all -line {'} $dispcomm {''} dispcomm1
         # The following test is to cope with string length limits in C language using %s
         # The hardwired limit in character length is 509-13 since (quote from the MSDN
         # Library - Oct 2001):
@@ -253,9 +267,11 @@ proc execselection {} {
         # above which the string is not displayed. Anyway, more than this is very hard
         # to read in the Scilab shell.
         if {[string length $dispcomm1] < 496} {
-            ScilabEval_lt "mprintf(\"%s\\n\",\"$dispcomm1\")"
+            ScilabEval_lt "mprintf(\"%s\\n\",\"$dispcomm1\")" seq
         }
-        ScilabEval_lt $comm
+
+        ScilabEval_lt $comm seq
+
         # this is in case the evaluated script modifies a file opened in Scipad
         checkifanythingchangedondisk $pad
     }
@@ -422,7 +438,9 @@ proc createhelpfile {whatkind} {
 
 proc xmlhelpfile {} {
 # save the file and call xmlfiletohtml (in Scilab 4 or Scicoslab),
-# or do nothing (in Scilab 5) because of bug 3015
+# or do nothing (in Scilab 5) because of bug 3015 and because
+# xmlfiletohtml was removed from Scilab 5 on 29 August 2011
+# (this is bug 3431)
 
     global listoffile
     global Scilab5
@@ -635,10 +653,23 @@ proc blinkline {li ma {nb 3}} {
 # Scilab-4.1.2, or physical in Scicoslab-4.x (x>=4) and in Scilab 5.
 # Warning: This proc is also used from outside of Scipad by edit_error
     global SELCOLOR
+    global linenumberstype
     set funtogoto [funnametofunnametafunstart $ma]
     if {$funtogoto != ""} {
         set w [lindex $funtogoto 1]
-        set li [condphyslineinfuntologline $ma $li]
+        if {$linenumberstype eq "logical"} {
+            set li [condphyslinetologline $ma $li]
+        } else {
+            # $linenumberstype eq "logical_ignorecontlines", or "physical"
+            # normally there should be nothing to do: physical lines in function (i.e.
+            # logical lines ignoring continued lines) are shown (and used by proc
+            # dogotoline since it receives "logical" as first argument)
+            # BUT one has to take the special case of a continued first logical line
+            # into account
+            set funstartind [lindex $funtogoto 2]
+            set offsetline1continued [getnboftaggedcontlinesmakingfunfirstline $w $funstartind]
+            set li [expr {$offsetline1continued + $li}]
+        }
         dogotoline "logical" $li "function" $funtogoto
         set i1 [$w index "insert linestart"]
         set i2 [$w index "insert lineend + 1c"]

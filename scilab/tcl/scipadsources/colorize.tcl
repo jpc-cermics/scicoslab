@@ -172,21 +172,33 @@ proc colorize {w ista iend ista_cl iend_cl} {
 }
 
 proc remalltags {w begin ende} {
+# remove all tags identifying remarkable strings, including those which are
+# compatible with strings and comments, i.e. those which can be used inside
+# Scilab strings and comments
+
+    remalltags_strcomincompat $w $begin $ende
+
+    $w tag remove url $begin $ende
+}
+
+proc remalltags_strcomincompat {w begin ende} {
+# remove all tags identifying remarkable strings but don't touch those which
+# are compatible with strings and comments
 
     $w tag remove parenthesis $begin $ende
-    $w tag remove bracket $begin $ende
-    $w tag remove brace $begin $ende
-    $w tag remove punct $begin $ende
-    $w tag remove operator $begin $ende
-    $w tag remove number $begin $ende
-    $w tag remove intfun $begin $ende
-    $w tag remove command $begin $ende
-    $w tag remove predef $begin $ende
-    $w tag remove libfun $begin $ende
-    $w tag remove scicos $begin $ende
-    $w tag remove rem2 $begin $ende
-    $w tag remove xmltag $begin $ende
-    $w tag remove textquoted $begin $ende
+    $w tag remove bracket     $begin $ende
+    $w tag remove brace       $begin $ende
+    $w tag remove punct       $begin $ende
+    $w tag remove operator    $begin $ende
+    $w tag remove number      $begin $ende
+    $w tag remove intfun      $begin $ende
+    $w tag remove command     $begin $ende
+    $w tag remove predef      $begin $ende
+    $w tag remove libfun      $begin $ende
+    $w tag remove scicos      $begin $ende
+    $w tag remove rem2        $begin $ende
+    $w tag remove xmltag      $begin $ende
+    $w tag remove textquoted  $begin $ende
     # tag userfun is deleted in proc docolorizeuserfun
     # tag uservar is deleted in proc docolorizeuservar
 
@@ -215,6 +227,7 @@ proc colorize_scilab {w ista iend ista_cl iend_cl} {
     global Scilab_operatorREpat
     global floatingpointnumberREpat
     global snRE
+    global urlREpat
 
     set searchedstr [$w get $ista $iend]
 
@@ -285,6 +298,9 @@ proc colorize_scilab {w ista iend ista_cl iend_cl} {
         set previ $i
     }
 
+    # urls
+    colorizetag $w $urlREpat url $searchedstr $ista
+
     # process colorization for remarkable items possibly spanning multiple lines
 
     # Text quoted with single/double quotes as textquoted, and Scilab remarks
@@ -304,6 +320,7 @@ proc colorize_modelica {w ista iend ista_cl iend_cl} {
     global Modelica_operatorREpat
     global Modelica_floatingpointnumberREpat
     global Modelica_keywordlike_RE
+    global urlREpat
 
     set searchedstr [$w get $ista $iend]
 
@@ -382,6 +399,9 @@ proc colorize_modelica {w ista iend ista_cl iend_cl} {
     # the example case is   initial   (keyword)   and   initial()   (intrinsic operator)
     $w tag lower Modelica_keyword Modelica_introp
 
+    # urls
+    colorizetag $w $urlREpat url $searchedstr $ista
+
     # process colorization for remarkable items possibly spanning multiple lines
 
     # Modelica strings and comments
@@ -398,7 +418,7 @@ proc colorize_xml {w ista iend ista_cl iend_cl} {
 # here:   $listoffile("$w",language)   must be   "xml"
 
     global words chset
-    global floatingpointnumberREpat
+    global floatingpointnumberREpat urlREpat
 
     set searchedstr [$w get $ista $iend]
 
@@ -425,6 +445,9 @@ proc colorize_xml {w ista iend ista_cl iend_cl} {
     # properly dealt with here (<TODO>)
     colorizetag $w {<[^>]*>} xmltag $searchedstr $ista
 
+    # urls
+    colorizetag $w $urlREpat url $searchedstr $ista
+
     # process colorization for remarkable items possibly spanning multiple lines
 
     # Text quoted with single/double quotes as textquoted
@@ -440,7 +463,7 @@ proc colorize_none {w ista iend ista_cl iend_cl} {
 # here:   $listoffile("$w",language)   must be   "none"
 
     global words chset
-    global floatingpointnumberREpat
+    global floatingpointnumberREpat urlREpat
 
     set searchedstr [$w get $ista $iend]
 
@@ -457,6 +480,9 @@ proc colorize_none {w ista iend ista_cl iend_cl} {
 
     # numbers can contain +-. therefore follows operator colorization
     colorizetag_submatchvar $w $floatingpointnumberREpat number $searchedstr $ista
+
+    # urls
+    colorizetag $w $urlREpat url $searchedstr $ista
 
     # process colorization for remarkable items possibly spanning multiple lines
 
@@ -639,7 +665,7 @@ proc colorizestringsandcomments_scilab {w thebegin theend textcommfullRE separat
                     # we matched at the opening quote - no adjustment to $ind
                 }
                 # textquoted deletes any other tag
-                remalltags $w $ind stop
+                remalltags_strcomincompat $w $ind stop
                 $w tag add textquoted $ind stop
                 set done true
             } else {
@@ -672,13 +698,13 @@ proc colorizestringsandcomments_scilab {w thebegin theend textcommfullRE separat
                     # colorize string part of the line
                     set scolstart [$w index "$colstart + [lindex $strpart 0] c"]
                     set scolstop  [$w index "$colstart + [lindex $strpart 1] c + 1 c"]
-                    remalltags $w $scolstart $scolstop
+                    remalltags_strcomincompat $w $scolstart $scolstop
                     $w tag add textquoted $scolstart $scolstop
                     # colorize comment part of the line
                     if {$commpart != {}} {
                         set ccolstart [$w index "$colstart + [lindex $commpart 0] c"]
                         set ccolstop  [$w index "$colstart + [lindex $commpart 1] c + 1 c"]
-                        remalltags $w $ccolstart $ccolstop
+                        remalltags_strcomincompat $w $ccolstart $ccolstop
                         $w tag add rem2 $ccolstart $ccolstop
                     }
                     set colstart [$w index "$colstart + [lindex $res1 1] c + 1 c"]
@@ -688,7 +714,7 @@ proc colorizestringsandcomments_scilab {w thebegin theend textcommfullRE separat
                 }
                 # treat the special case of the last line, which is not a
                 # continued line (doesn't match $separationRE)
-                remalltags $w $colstart stop
+                remalltags_strcomincompat $w $colstart stop
                 $w tag add textquoted $colstart stop
                 set done true
             } else {
@@ -704,7 +730,7 @@ proc colorizestringsandcomments_scilab {w thebegin theend textcommfullRE separat
                 # we're really in the third case
                 $w mark set stop "$ind +$num c"
                 # rem2 deletes any other tag
-                remalltags $w $ind stop
+                remalltags_strcomincompat $w $ind stop
                 $w tag add rem2 $ind stop
                 set done true
             } else {
@@ -759,7 +785,7 @@ proc colorizestringsandcomments_xml_or_none {w thebegin theend textcommfullRE se
             # we matched at the opening quote - no adjustment to $ind
         }
         # textquoted deletes any other tag
-        remalltags $w $ind stop
+        remalltags_strcomincompat $w $ind stop
         $w tag add textquoted $ind stop
         set previ $i
     }
@@ -1371,7 +1397,7 @@ proc docolorizeModelicastrings {} {
                 # now remove the Modelica_comment tag in strings that may contain it
                 # anyway, Modelica_string deletes any other tag
                 foreach {star stop} [$ta tag ranges Modelica_string] {
-                    remalltags $ta $star $stop
+                    remalltags_strcomincompat $ta $star $stop
                     $ta tag add Modelica_string $star $stop
                 }
             }
@@ -1531,43 +1557,6 @@ proc schememenus {textarea} {
     # nothing special to set if {$listoffile("$textarea",language) eq "modelica"}
 }
 
-proc colormenuoption {c} {
-# called when changing a color option from menu. Chooses the new color and
-# refreshes whatever needed
-    global bgcolors fgcolors listoftextarea pad
-    foreach c1 "$bgcolors $fgcolors" {global $c1}
-    set newcol [tk_chooseColor -initialcolor [set $c] -title [mc $c]]
-    if {$newcol != ""} {
-        set $c $newcol
-        set i 0
-        # refresh all the colors of the menu labels (one was changed)
-        # We rely on BGCOLOR and  FGCOLOR to be surely members of the
-        # color lists
-        foreach c $bgcolors {
-            incr i
-            $pad.filemenu.options.colors entryconfigure $i \
-               -background [set $c] -foreground $FGCOLOR  -activeforeground $FGCOLOR
-        }
-        foreach c $fgcolors {
-            incr i
-            $pad.filemenu.options.colors entryconfigure $i \
-               -foreground [set $c]  -activeforeground [set $c]\
-               -background $BGCOLOR
-        }
-        updateactiveforegroundcolormenu
-        # refresh all color settings for all the opened buffers (only one
-        # color was changed)
-        # we need to do it also for peers, because TextStyles is not only tag
-        # management, it is also configuration of the text widget itself
-        # ($FGCOLOR $BGCOLOR $CURCOLOR $SELCOLOR and more)
-        foreach i $listoftextarea {
-            TextStyles $i
-        }
-        tagcontlinesinallbuffers
-        tagModelicaannotationsinallbuffers
-    }
-}
-
 proc refreshQuotedStrings {} {
     global listoftextarea
     showinfo [mc "Wait seconds while recolorizing file"]
@@ -1660,90 +1649,24 @@ proc getendofcolorization {w ind} {
     return $dnlimit
 }
 
-proc updateactiveforegroundcolormenu {} {
-    global pad
-    for {set i 0} {$i<=[$pad.filemenu.options.colors index last]} {incr i} {
-        if {[$pad.filemenu.options.colors type $i] != "separator" && [$pad.filemenu.options.colors type $i] != "tearoff"} {
-                $pad.filemenu.options.colors entryconfigure $i -activebackground [shade \
-                        [$pad.filemenu.options.colors entrycget $i -activeforeground] \
-                        [$pad.filemenu.options.colors entrycget $i -background] 0.5]
-        }
-    }
-}
-
-# shade --
-#
-#   Returns a shade between two colors
-#
-# Arguments:
-#   orig    start #rgb color
-#   dest    #rgb color to shade towards
-#   frac    fraction (0.0-1.0) to move $orig towards $dest
-#
-# This proc was copied from http://aspn.activestate.com/ASPN/Cookbook/Tcl/Recipe/133529
-# Since errors were found e.g. for   shade black green2 0.8   when trying to use this color,
-# format "\#%02x%02x%02x"  was changed into  format "\#%4.4x%4.4x%4.4x"
-#
-proc shade {orig dest frac} {
-    global pad
-    if {$frac >= 1.0} { return $dest } elseif {$frac <= 0.0} { return $orig }
-    foreach {origR origG origB} [rgb2dec $orig] \
-            {destR destG destB} [rgb2dec $dest] {
-         set shade [format "\#%4.4x%4.4x%4.4x" \
-            [expr {int($origR+double($destR-$origR)*$frac)}] \
-            [expr {int($origG+double($destG-$origG)*$frac)}] \
-            [expr {int($origB+double($destB-$origB)*$frac)}]]
-    return $shade
-    }
-}
-
-# rgb2dec --
-#
-#   Turns #rgb into 3 elem list of decimal vals.
-#
-# Arguments:
-#   cv   The #rgb hex of the color to translate, or a known color name
-# Results:
-#   List of three decimal numbers, corresponding to #RRRRGGGGBBBB color
-#
-# This proc was inspired by http://aspn.activestate.com/ASPN/Cookbook/Tcl/Recipe/133529
-# and changed by Donald Arsenau based on a discussion on comp.lang.tcl. See:
-# http://groups.google.fr/group/comp.lang.tcl/browse_thread/thread/83264d872c0f13cc/e65d91f5f4261239
-#
-proc rgb2dec cv {
-    set c [string tolower $cv]
-    if {[catch {winfo rgb . $c} rgb]} {
-        error "bad color value \"$cv\""
-    }
-    return $rgb
-}
-
 proc tagModelicaannotationsinallbuffers {} {
     global listoftextarea
+    global modifiedlinemargin linenumbersmargin
     foreach w [filteroutpeers $listoftextarea] {
         tagModelicaannotations $w
         # updatelinenumbersmargin needed to refresh the line numbers
         # in the margin when the text is shorter than the
         # space in the Scipad window (when it's longer a scroll is
         # triggered which in turn launches updatelinenumbersmargin
-        updatelinenumbersmargin $w
+        if {[isdisplayed $w]} {
+            if {$linenumbersmargin ne "hide"} {
+                updatelinenumbersmargin $w
+            }
+            if {$modifiedlinemargin ne "hide"} {
+                updatemodifiedlinemargin $w
+            }
+        }
     }
-}
-
-proc blackorwhite {cv} {
-# return "black" or "white" according to which is more contrasted
-# to the color name (or hex value #rgb) $cv
-# e.g.  blackorwhite PaleGreen   returns  "black"
-  foreach {r g b} [rgb2dec $cv] {}
-  set r [expr {$r/65535.}]
-  set g [expr {$g/65535.}]
-  set b [expr {$b/65535.}]
-  set lum [expr {0.3*$r+0.59*$g+0.11*$b}]
-  if {$lum >= 0.5} {
-    return black
-  } else {
-    return white
-  }
 }
 
 proc tagModelicaannotations {w} {

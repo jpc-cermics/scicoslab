@@ -71,7 +71,8 @@ proc choosefonts {} {
     # create geometry and widgets
     set fch $pad.fch
     catch {destroy $fch}
-    toplevel $fch
+    toplevel $fch -class Dialog
+    wm transient $fch $pad
     wm withdraw $fch
     setscipadicon $fch
     wm title $fch [mc "Choose font"]
@@ -215,11 +216,11 @@ proc updatesamplefont {{notused ""}} {
 proc updatefont {{fontsource "newfont"}} {
 # if $fontsource == "newfont", apply the font selected in the chooser,
 # otherwise update all fonts taking into account their new sizes
-    global textFont menuFont actbptextFont textsmallerFont
+    global textFont menuFont actbptextFont textsmallerFont textunderlinedFont
     global pad listoftextarea watch firsttimeinshowwatch
     global showwatchvariablesarea showcallstackarea    
     global usefontfor textfontsize menufontsize
-    global linenumbersmargins
+    global linenumbersmargin modifiedlinemargin
 
     if {$fontsource == "newfont"} {
         if {$usefontfor == "textfont"} {
@@ -269,6 +270,11 @@ proc updatefont {{fontsource "newfont"}} {
     set textsmallerFont [lreplace $textsmallerFont $sizevalueindex $sizevalueindex \
             [expr {round( ($textfontsize - round(2*[tk scaling])) / [tk scaling] )} ]]
 
+    # $textunderlinedFont is $textFont with -underline 1
+    set textunderlinedFont [fontactual_positivesize $textFont]
+    set underlinevalueindex [expr {[lsearch $textunderlinedFont "-underline"] + 1}]
+    set textunderlinedFont [lreplace $textunderlinedFont $underlinevalueindex $underlinevalueindex 1]
+
     # change the font of all of the entries in the menu tree and status bar
     set allmenus1 "$pad.statusind $pad.statusind2 $pad.statusmes $pad.filemenu"
     set allmenus ""
@@ -281,6 +287,7 @@ proc updatefont {{fontsource "newfont"}} {
 
     # this must be done for all textareas, including peers
     foreach textarea $listoftextarea {
+        TextStyles $textarea
         $textarea configure -font $textFont
         $textarea tag configure activebreakpoint -font $actbptextFont
         if {[isdisplayed $textarea]} {
@@ -288,8 +295,14 @@ proc updatefont {{fontsource "newfont"}} {
             $tapwfr.panetitle         configure -font $menuFont
             $tapwfr.topbar.f.clbutton configure -font $menuFont
             $tapwfr.topbar.f.hibutton configure -font $menuFont
-            if {$linenumbersmargins != "hide"} {
-                $tapwfr.margin configure -font $textFont
+            if {$linenumbersmargin ne "hide"} {
+                $tapwfr.marginln configure -font $textFont
+            }
+            # the same must be done for the margin hosting modified line tags
+            # even if no text is written in this margin, otherwise misalignment
+            # with the textarea occurs
+            if {$modifiedlinemargin ne "hide"} {
+                $tapwfr.propagationoffframe.marginml configure -font $textFont
             }
         }
     }

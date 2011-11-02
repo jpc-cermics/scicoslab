@@ -42,15 +42,15 @@ proc AddRecentFile {filename} {
     global pad listofrecentfiles maxrecentfiles nbrecentfiles
     if {$maxrecentfiles == 0} {return}
     # first check if the new entry is already present
-    set present "false"
+    set present false
     for {set i 0} {$i<$nbrecentfiles} {incr i} {
         if {[lindex $listofrecentfiles $i] == $filename} {
-            set present "true"
+            set present true
             set pospresent $i
         }
     }
     set rec1ind [GetFirstRecentFileInd]
-    if {$present == "false"} {
+    if {!$present} {
         # add the new entry
         if {$nbrecentfiles == 0} {
             incr rec1ind
@@ -179,15 +179,15 @@ proc AddRecentEncoding {encod} {
         return
     }
     # first check if the new entry is already present
-    set present "false"
+    set present false
     for {set i 0} {$i<$nbrecentencodings} {incr i} {
         if {[lindex $listofrecentencodings $i] eq $encod} {
-            set present "true"
+            set present true
             set pospresent $i
         }
     }
     set rec1ind [GetFirstRecentEncodingInd]
-    if {$present == "false"} {
+    if {!$present} {
         # add the new entry
         if {$nbrecentencodings == 0} {
             incr rec1ind
@@ -201,7 +201,7 @@ proc AddRecentEncoding {encod} {
             # [list [lindex $listofrecentencodings $i]] automatically escapes special characters
             $pad.filemenu.options.opencloseexit.encodings insert $rec1ind radiobutton \
                        -label [lindex $listofrecentencodings 0] \
-                       -command "setencoding" \
+                       -command "changeencoding" \
                        -value [lindex $listofrecentencodings 0] -variable currentencoding
             # update menu entries (required to update the numbers)
             UpdateRecentEncodingsLabels $rec1ind
@@ -242,7 +242,7 @@ proc UpdateRecentEncodingsLabels {rec1ind} {
         set ind [expr {$rec1ind + $i}]
         $pad.filemenu.options.opencloseexit.encodings entryconfigure $ind \
                    -label $lab \
-                   -command "setencoding" \
+                   -command "changeencoding" \
                    -value [lindex $listofrecentencodings $i] -variable currentencoding
         if {$i<9} {
             $pad.filemenu.options.opencloseexit.encodings entryconfigure $ind -underline 0
@@ -263,7 +263,7 @@ proc BuildInitialRecentEncodingsList {} {
         }
         $pad.filemenu.options.opencloseexit.encodings add radiobutton \
                    -label $lab \
-                   -command "setencoding" \
+                   -command "changeencoding" \
                    -value [lindex $listofrecentencodings $i] -variable currentencoding
         if {$i<9} {
             set ind [$pad.filemenu.options.opencloseexit.encodings index end]

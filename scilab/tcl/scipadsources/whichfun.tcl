@@ -31,6 +31,8 @@ proc whichfun {indexin textarea} {
 # If yes : return a list with the following data:
 #       $funname   : function name
 #       $lineinfun : logical line number of $indexin in function $funname
+#                    (this is always the logical line number taking the continued
+#                    lines into account)
 #       $funline   : definition line of the function, e.g. [a,b]=foo(c,d)
 #       $precfun   : index where $funname definition starts (position of the f
 #                    of the word "function")
@@ -250,10 +252,18 @@ proc getallfunctionsareasintextarea {ta} {
 proc getfunandlogicallineandnestlevelatpos {ta allfunctionsareas pos} {
 # return the function name, logical line number in $funname and nesting level
 # at position $pos:  { $funname $lineinfun $nestinglevel }
-#   if $pos is a level zero position, i.e. if it is out of any function, then return zero
-#   if $pos is in a first level function, return 1
-#   if $pos is a first level nested function in a first level function, return 2
-#   and so on...
+#   $funname  : name of the function
+#   $lineinfun: line number in that function - this is the logical line number
+#               if $linenumberstype eq "logical", or the logical line number
+#               while ignoring continued lines (i.e. continued lines count
+#               as normal lines) if if $linenumberstype eq "logical_ignorecontlines"
+#   $nestinglevel:
+#     if $pos is a level zero position, i.e. if it is out of any function, then return zero
+#     if $pos is in a first level function, return 1
+#     if $pos is a first level nested function in a first level function, return 2
+#     and so on...
+
+    global linenumberstype
 
     set pos [$ta index $pos]
 
@@ -271,13 +281,18 @@ proc getfunandlogicallineandnestlevelatpos {ta allfunctionsareas pos} {
 
     # this algorithm works for nested functions because $allfunctionsareas is
     # ordered: the order is the order of the functions definition in the buffer,
-    # including nested functions. The last time both ifs below are true is the
-    # most nested function position at $pos, which is precisely what is wanted
+    # including nested functions. The last time both inner ifs below are true is
+    # the most nested function position at $pos, which is precisely what is wanted
     foreach {fun precfun endfunc} $allfunctionsareas {
         if {[$ta compare $pos >= $precfun]} {
             if {[$ta compare $pos <= $endfunc]} {
                 set funname $fun
-                set contlines [countcontlines $ta $precfun $pos]
+                if {$linenumberstype eq "logical"} {
+                    set contlines [countcontlines $ta $precfun $pos]
+                } else {
+                    # $linenumberstype eq "logical_ignorecontlines"
+                    set contlines 0
+                }
                 scan $precfun "%d." beginfunline 
                 scan $pos "%d." ypos
                 set lineinfun [expr {$ypos - $beginfunline - $contlines + 1}]
@@ -582,7 +597,8 @@ proc getallfunsinalltextareas {} {
 }
 
 proc getallfunsintextarea {{buf "current"}} {
-# Get all the functions defined in the given textarea (only if scheme is scilab)
+# Get all the functions defined in the given textarea (only if scheme is scilab
+# and if the file is colorized - otherwise return as if there is no function)
 # Return a list {$buf $some_results_of_whichfun}
 # Continued lines and comments are trimmed so that the function definition line
 # returned constitutes a single line
@@ -617,6 +633,9 @@ proc getallfunsintextarea {{buf "current"}} {
     }
 
     # return if colorization of the buffer is switched off
+    # (colorization info is needed because it is tested that
+    # what is found by the regexp is not a commented or
+    # textquoted function, but a regular one)
     if {!$listoffile("$textarea",colorize)} {
         return {$textarea { "0NoFunInBuf" 0 0 }}
     }
@@ -666,6 +685,24 @@ proc getlistofallfunidsinalltextareas {} {
 # { funcname1 textarea1 funstartline1 funcname2 textarea2 funstartline2 ...}
     set funidslist {}
     set fundefs [getallfunsinalltextareas]
+    foreach {ta fundefsinta} $fundefs {
+        foreach {funcname funcline funstartline} $fundefsinta {
+            if {$funcname != "0NoFunInBuf"} {
+                lappend funidslist $funcname $ta $funstartline
+            }
+        }
+    }
+    return $funidslist
+}
+
+proc getlistoffunidsincurrenttextarea {} {
+# obtain all the functions defined in the current textarea, and create a flat list
+# containing function name, textarea where this function is defined and physical
+# line number where the function definition starts. Format is:
+# { funcname1 textarea funstartline1 funcname2 textarea funstartline2 ...}
+    set ta [gettextareacur]
+    set funidslist {}
+    set fundefs [getallfunsintextarea "current"]
     foreach {ta fundefsinta} $fundefs {
         foreach {funcname funcline funstartline} $fundefsinta {
             if {$funcname != "0NoFunInBuf"} {
@@ -848,11 +885,88 @@ proc funnametofunnametafunstart {functionname} {
 proc trimcontandcomments {str} {
 # remove comments and continued lines from $str and return the resulting
 # string
+# warning: this does not use the textquoted tag information, it only
+#          uses the regular expressions for matching comments and continued lines
+#          therefore it shall be used only when there is no risk of having
+#          strings like  a =" dxkierf //ez ef"  in $str
+#          such an example is the function definition line of a Scilab script
     global scommRE scontRE2
     regsub -all -- $scontRE2 $str  "" str2
     regsub -all -- $scommRE  $str2 "" str2
     set str2 [string trim $str2]
     return $str2
+}
+
+proc trimcontandcomments_usetaginfo {ta indices} {
+# remove comments from the text in textarea $ta, remove continued line marks,
+# concatenate multilines with a semicolon, and return the resulting string
+# the portion of text to consider is delimited by the indices in $indices, which
+# can contain several start/stop indices (i.e. $indices is a list of an even
+# number of indices denoting increasing positions in $ta)
+# this proc does use the textquoted tag information, so that strings
+# like  a =" dxkierf //ez ef"  will not get their comment-like part removed
+
+    global scommRE scontRE1
+
+    set fullstr ""
+    foreach {sta sto} $indices {
+
+        # 1. Remove comments
+        set str ""
+        set substr [$ta get $sta $sto]
+        set substrsta $sta
+        # get all comment candidate strings
+        set allmatch [regexp -all -inline -indices -- $scommRE $substr]
+        foreach amatch $allmatch {
+            foreach {i j} $amatch {}
+            set nocomment false
+            # index in $ta of the first slash starting the comment candidate
+            set postotest [$ta index "$sta + $i c"]
+            while {[lsearch [$ta tag names $postotest] "textquoted"] != -1} {
+                # this match is not a comment, it's quoted text also matching
+                # the comment regular expression (which is basic: // followed
+                # by anything until eol)
+                # in this case, repeat the search until no match or real comment
+                # (i.e. not textquoted) be found - this is needed for:
+                #   s = "abc // def"  // here my comment
+                #   a = 1
+                # which would otherwise result in the concatenated:
+                # s = "abc // def"  // here my comment ; a = 1
+                # and Scilab would ignore s2 = ... when interpreting this
+                set subsubstr [$ta get "$postotest + 1 c" $sto]
+                set newmatch [regexp -inline -indices -- $scommRE $subsubstr]
+                if {$newmatch eq {}} {
+                    set nocomment true
+                    break
+                }
+                foreach {ii jj} [lindex $newmatch 0] {}
+                set postotest [$ta index "$postotest + 1 c + $ii c"]
+            }
+            if {!$nocomment} {
+                # a real comment has been found - don't include it
+                # in the constructed string
+                append str [$ta get $substrsta $postotest]
+                set substrsta [$ta index "$sta + $j c + 1 c"]
+            }
+        }
+        # don't forget to add the last part of the substring
+        append str [$ta get $substrsta $sto]
+
+        # 2. remove leading white space in each line (keep just one space,
+        #    or if there was no space then add a leading one)
+        regsub -all -line -- {^\s*} $str " " str2
+
+        # 3. join continued lines
+        regsub -all -line -- $scontRE1 $str2 "" str3
+
+        # 4. join multilines with ";"
+        regsub -all -line -- {\n} $str3 ";" str4
+
+        # 5. concatenate to fullstr (case of a block selection)
+        append fullstr $str4 ";"
+    }
+
+    return $fullstr
 }
 
 proc extractfunnamefromfunline {str} {
@@ -899,6 +1013,17 @@ proc isnocodeorcondcontline {w ind} {
         }
     }
     return false
+}
+
+proc islevelzeroindex {w ind} {
+# return true if the index $ind in textarea $w denotes a level zero
+# position, i.e. if it is not inside a function
+# return false otherwise
+    if {[whichfun $ind $w] eq ""} {
+        return true
+    } else {
+        return false
+    }
 }
 
 proc bufferhaslevelzerocode {w} {
@@ -1083,12 +1208,20 @@ proc getallnonlevelzerocode {} {
     return $allfuntexts
 }
 
-proc buffercontainspauseorabort {ta} {
-# return true if the code in buffer $ta (in any function or in non level zero code)
-# contains either a pause or an abort statement which is not commented
-# return false otherwise
+proc buffercontainsunsupportedstatements {ta} {
+# check if the code in buffer $ta contains unsupported statements, i.e.
+# code that will make the underlying Scilab or Scicoslab interpreter unstable
+# if it gets executed from Scipad
+# In Scilab 5, forbidden statements are pause and abort (in any function or
+# in non level zero code)
+# In !$Scilab5, forbidden statements are abort in any function (but abort is
+# allowed in level zero code)
+# if unsupported code is found, return {true $str}
+#                     otherwise return {false $str}
+# where $str is a string formatted for display in an error message
 
     global listoffile
+    global Scilab5
 
     # return if the language is anything but scilab
     if {$listoffile("$ta",language) ne "scilab"} {
@@ -1100,17 +1233,28 @@ proc buffercontainspauseorabort {ta} {
         return false
     }
 
+    if {$Scilab5} {
+        set forbiddenstatementsstring "pause, abort"
+    } else {
+        set forbiddenstatementsstring "abort"
+    }
+
+    set forbiddenstatements_RE [string map {", " ")|("} $forbiddenstatementsstring]
+    set forbiddenstatements_RE "\\m($forbiddenstatements_RE)\\M"
+
     set foundone false
     set sta 1.0
     set sto end
 
-    # check if there is any "pause" or "abort" statement in the buffer,
+    # check if there is any forbidden statement in the buffer,
     # while avoiding any quoted or commented text
-    set amatch [$ta search -exact -regexp "\\m(pause)|(abort)\\M" $sta $sto]
+    set amatch [$ta search -exact -regexp $forbiddenstatements_RE $sta $sto]
     if {$amatch ne ""} {
         while {[lsearch [$ta tag names $amatch] "textquoted"] !=-1 || \
-               [lsearch [$ta tag names $amatch] "rem2"      ] !=-1} {
-            set amatch [$ta search -exact -regexp "\\m(pause)|(abort)\\M" "$amatch+5c" $sto]
+               [lsearch [$ta tag names $amatch] "rem2"      ] !=-1 || \
+               ( !$Scilab5 && [islevelzeroindex $ta $amatch] )} {
+            # <TODO> next line works because both pause and abort have exactly 5 characters
+            set amatch [$ta search -exact -regexp $forbiddenstatements_RE "$amatch+5c" $sto]
             if {$amatch eq ""} {
                 break
             }
@@ -1120,7 +1264,7 @@ proc buffercontainspauseorabort {ta} {
         set foundone true
     }
 
-    return $foundone
+    return [list $foundone $forbiddenstatementsstring]
 }
 
 proc condloglinetophyslineinfun {funname linenumber} {
@@ -1169,6 +1313,13 @@ proc loglinetophyslineinfun_dicho {funname logline} {
             set cursta [$ta index $funstartind]
             set cursto [$ta index $endfunc]
             set curmid [intmiddleind $ta $cursta $cursto]
+            if {[$ta compare $curmid == $cursta]} {
+                # happens for functions composed of only two lines (the function
+                # declaration line and the endfunction line), with $logline
+                # being 1 or 2
+                # the logical line received is also the physical line to return
+                return $logline
+            }
 
             set found false
             while {!$found} {
@@ -1308,7 +1459,7 @@ proc loglinetophyslineinfun_linear {funname logline} {
 
 }
 
-proc condphyslineinfuntologline {funname linenumber} {
+proc condphyslinetologline {funname linenumber} {
 # conditional compatibility wrapper for physical/logical line numbers
 # from the different target environments in which Scipad is intended
 # to run

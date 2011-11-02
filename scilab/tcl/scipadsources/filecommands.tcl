@@ -75,6 +75,8 @@
 #       The displayed name does not contain the underlined number shown
 #       in the Windows menu - This number is only found in the -label of
 #       this menu
+#       However the displayed name includes the appended peer id <id>,
+#       if the textarea has peers
 #
 #     $listoffile("$ta",new)
 #       0: file was opened from disk
@@ -107,6 +109,14 @@
 #     $listoffile("$ta",redostackdepth)
 #       Depth of the redo stack. Used for enabling/disabling the redo menu entry
 #
+#     $listoffile("$ta",undostackmodifiedlinetags)
+#       Undo stack containing modified line tags (the colored tags showing what
+#       lines were unsaved and modified, or saved and modified)
+#
+#     $listoffile("$ta",redostackmodifiedlinetags)
+#       Redo stack containing modified line tags (the colored tags showing what
+#       lines were unsaved and modified, or saved and modified)
+#
 #     $listoffile("$ta",progressbar_id)
 #       If colorization is in progress, this is the progressbar identifier
 #       Otherwise it's an empty string
@@ -123,8 +133,8 @@
 #     $listoffile("$ta",eolchar)
 #       Line ending character used by the file on disk at the time of reading
 #       the file content from disk
-#       This may be "crlf", "cr", "lf" (the "mixed" case defaults to
-#       [platformeolchar], see proc warnifchangedlineendings
+#       This may be "crlf", "cr", or "lf" (the "mixed" case defaults to
+#       [platformeolchar], see proc warnifchangedlineendings)
 #
 #   The windows menu entries are radionbuttons, with the following
 #   properties:

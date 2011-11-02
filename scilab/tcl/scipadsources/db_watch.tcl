@@ -1192,9 +1192,9 @@ proc createsetinscishellcomm {setofvars} {
             set onecomm "$var=[string range $watchvarsprops($var,value) 0 $oppar]);"
             set fullcommlist $onecomm
             set start [expr {$oppar + 1}]
-            set anotherelt "true"
+            set anotherelt true
             set curind 0
-            while {$anotherelt == "true"} {
+            while {$anotherelt} {
                 # Parse for next element
                 set i $start
                 set nestlevel 0
@@ -1219,7 +1219,7 @@ proc createsetinscishellcomm {setofvars} {
                 if {$nestlevel == -1} {
                     # We went out of the while because $nestlevel == -1, which means
                     # that we have just reached the end of the elements list
-                    set anotherelt "false"
+                    set anotherelt false
                     incr i -1
                 }
                 incr curind

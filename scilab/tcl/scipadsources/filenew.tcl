@@ -27,33 +27,43 @@
 ##################################################
 # procs for brand new buffers
 ##################################################
-proc filesetasnew {} {
+proc filesetasnew {{checkforrestorelayoutrunning "checkit"}} {
     global winopened listoffile
     global listoftextarea pad
     global defaultencoding
     global closeinitialbufferallowed
+    global restorelayoutrunning
+
+    if {$checkforrestorelayoutrunning ne "NoRestoreLayoutRunningCheck"} {
+        if {$restorelayoutrunning} {
+            return
+        }
+    }
 
     # ensure that the cursor is changed to the default cursor
     event generate [gettextareacur] <Leave>
 
     incr winopened
-    dupWidgetOption [gettextareacur] $pad.new$winopened
-    set listoffile("$pad.new$winopened",fullname) [mc "Untitled"]$winopened.sce
-    set listoffile("$pad.new$winopened",displayedname) [mc "Untitled"]$winopened.sce
-    set listoffile("$pad.new$winopened",new) 1
-    set listoffile("$pad.new$winopened",thetime) 0
-    set listoffile("$pad.new$winopened",language) "scilab"
-    setlistoffile_colorize "$pad.new$winopened" ""
-    set listoffile("$pad.new$winopened",readonly) 0
-    set listoffile("$pad.new$winopened",binary) 0
-    set listoffile("$pad.new$winopened",undostackdepth) 0
-    set listoffile("$pad.new$winopened",redostackdepth) 0
-    set listoffile("$pad.new$winopened",progressbar_id) ""
-    set listoffile("$pad.new$winopened",encoding) $defaultencoding
-    set listoffile("$pad.new$winopened",eolchar) [platformeolchar]
-    lappend listoftextarea $pad.new$winopened
+    set ta $pad.new$winopened
+    dupWidgetOption [gettextareacur] $ta
+    set listoffile("$ta",fullname) [mc "Untitled"]$winopened.sce
+    set listoffile("$ta",displayedname) [mc "Untitled"]$winopened.sce
+    set listoffile("$ta",new) 1
+    set listoffile("$ta",thetime) 0
+    set listoffile("$ta",language) "scilab"
+    setlistoffile_colorize $ta ""
+    set listoffile("$ta",readonly) 0
+    set listoffile("$ta",binary) 0
+    set listoffile("$ta",undostackdepth) 0
+    set listoffile("$ta",redostackdepth) 0
+    set listoffile("$ta",undostackmodifiedlinetags) [list ]
+    set listoffile("$ta",redostackmodifiedlinetags) [list ]
+    set listoffile("$ta",progressbar_id) ""
+    set listoffile("$ta",encoding) $defaultencoding
+    set listoffile("$ta",eolchar) [platformeolchar]
+    lappend listoftextarea $ta
 
-    addwindowsmenuentry $winopened $listoffile("$pad.new$winopened",displayedname)
+    addwindowsmenuentry $winopened $listoffile("$ta",displayedname)
     RefreshWindowsMenuLabelsWrtPruning
 
     newfilebind
@@ -62,6 +72,6 @@ proc filesetasnew {} {
         set closeinitialbufferallowed false
         byebyeta $pad.new1 opennewemptyfile
     }
-    showtext $pad.new$winopened
-    resetmodified $pad.new$winopened "clearundoredostacks"
+    showtext $ta
+    resetmodified $ta "clearundoredostacks"
 }

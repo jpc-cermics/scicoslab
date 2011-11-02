@@ -61,10 +61,18 @@ proc sortcombolistboxMRUfirst {comboname selectedvalue} {
     }
 }
 
-proc insertentrycontentincombolistbox {comboname} {
+proc insertentrycontentincombolistbox {comboname {nosizelimit false}} {
 # insert the entry box content of a combobox in the topmost place
 # of its listbox, if it's not already in the listbox
 # an empty entry content is ignored
+# if the optional nosizelimit parameter is NOT given (or false),
+# then the number of entries in the listbox is at maximum equal to the
+# global  $maxnbentriesindropdownlistboxes  (i.e. inserting a new item
+# in the listbox will delete the last entry if needed)
+# if the optional nosizelimit parameter IS given, then the number of
+# entries in the listbox is not limited
+
+    global maxnbentriesindropdownlistboxes
 
     # get the entry content
     set entrycontent [$comboname get]
@@ -78,6 +86,17 @@ proc insertentrycontentincombolistbox {comboname} {
 
     if {$ind == -1} {
         $comboname list insert 0 $entrycontent
+        if {!$nosizelimit} {
+            set nbofelts [$comboname list size]
+            if {$nbofelts > $maxnbentriesindropdownlistboxes} {
+                $comboname list delete end
+            } else {
+                # nothing to do: number of entries is lower than the requested maximum
+            }
+        } else {
+            # no request for keeping the number of entries in the listbox
+            # below a threshold, therefore do nothing
+        }
     } else {
         # the entry content is already somewhere in the listbox,
         # then do nothing

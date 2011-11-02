@@ -41,6 +41,8 @@
 ::msgcat::mcset no "&Close" "&Lukk"
 ::msgcat::mcset no "Error " "Feil "
 ::msgcat::mcset no "The file" "Filen"
+::msgcat::mcset no "Revert confirm?" "Bekreft lasting av tidligere versjon?"
+::msgcat::mcset no "replacements done" "erstattninger utført"
 
 
 # colorize.tcl
@@ -335,7 +337,6 @@
                     endringene dine?"
 ::msgcat::mcset no "Revert" "Gå tilbake"
 ::msgcat::mcset no "to saved?" "til tidligere versjon?"
-::msgcat::mcset no "Revert Confirm?" "Bekreft lasting av tidligere versjon?"
 ::msgcat::mcset no "Unreadable file" "Ikke lesbar fil!"
 ::msgcat::mcset no "exists but is not readable!"\
                    "eksisterer men er ikke lesbar!"
@@ -356,7 +357,6 @@
 ::msgcat::mcset no "could not be found in" "ble ikke funnet"
 ::msgcat::mcset no "could not be found in any of the opened files !"\
                    "ble ikke funnet i noen av de åpne filene!"
-::msgcat::mcset no "replacements done" "erstattninger utført"
 ::msgcat::mcset no "Find" "Søk"
 ::msgcat::mcset no "No match found in the selection for"\
                    "Ingen treff i den markerte delen av"
@@ -394,7 +394,6 @@
 ::msgcat::mcset no "Wrapped around" "Wrapped around"
 ::msgcat::mcset no "Back at the first file searched!"\
                    "Tilbake ved første fil som ble gjennomsøkt!"
-::msgcat::mcset no "No more matches" "Ingen flere søketreff"
 ::msgcat::mcset no "The string to regexp search for cannot be compiled by\
                     Tcl.\nCheck again, maybe certain characters should be\
                     escaped."\
@@ -626,7 +625,7 @@
 ::msgcat::mcset no "Ask for &big files" "Spør for store filer"
 ::msgcat::mcset no "&Never" "Aldri"
 ::msgcat::mcset no "Colorize \'&strings\'" "Fargelegg \'&strenger\'"
-::msgcat::mcset no "Line n&umbers" "Linjenummer"
+::msgcat::mcset no "&Line numbers" "&Linjenummer"
 ::msgcat::mcset no "&Hide" "Skjul"
 ::msgcat::mcset no "&Left aligned" "Venstrejustert"
 ::msgcat::mcset no "&Right aligned" "Høyrejustert"
@@ -685,7 +684,7 @@
 ::msgcat::mcset no "Adding Scipad Translations..."\
                    "Bidra med oversettelser av Scipad:"
 ::msgcat::mcset no "&Bugs \& wishlist" "Scipad bugs and wishlist"
-::msgcat::mcset no "Scipad Known bugs" "Kjente feil i Scipad"
+::msgcat::mcset no "Scipad known bugs" "Kjente feil i Scipad"
 ::msgcat::mcset no "Change&log" "Endringslogg"
 ::msgcat::mcset no "Changes in the Scipad codebase" "Endringer i koden til Scipad"
 
@@ -816,7 +815,7 @@
 ::msgcat::mcset no "BREAKPOINTCOLOR" "Farge for stoppsignal"
 ::msgcat::mcset no "LFUNCOLOR" "Biblioteksrutiner"
 ::msgcat::mcset no "PDEFCOLOR" "Predefinierte variabler"
-::msgcat::mcset no "FOUNDTEXTCOLOR" "Funnet tekst"
+::msgcat::mcset no "CURFOUNDTEXTCOLOR" "Funnet tekst"
 ::msgcat::mcset no "CONTLINECOLOR" "Ufullstendige linjer"
 ::msgcat::mcset no "USERFUNCOLOR" "Farge for brukerfunksjoner"
 

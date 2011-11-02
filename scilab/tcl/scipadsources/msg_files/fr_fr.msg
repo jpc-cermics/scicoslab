@@ -25,7 +25,7 @@
 #
 
 # Scipad texts in French by Francois Vogel
-# in sync at least with v8.63
+# in sync at least with v8.67
 
 
 # commons
@@ -49,6 +49,10 @@
 ::msgcat::mcset fr_fr "Ignored files" "Fichiers ignorés"
 ::msgcat::mcset fr_fr "Please visit the Scipad project page at" \
                       "Veuillez visiter la page du projet Scipad :"
+::msgcat::mcset fr_fr "Revert confirm?" "Confirmer revenir ?"
+::msgcat::mcset fr_fr "No action taken" "Aucun changement effectué"
+::msgcat::mcset fr_fr "replacements done" "remplacements effectués"
+::msgcat::mcset fr_fr "Error message:" "Message d'erreur :"
 
 
 # colorize.tcl
@@ -57,6 +61,8 @@
                     Please try again when finished." \
                    "Action interdite durant la colorisation. Veuillez réessayer plus tard."
 ::msgcat::mcset fr_fr "Command forbidden during colorization" "Commande interdite durant la colorisation"
+::msgcat::mcset fr_fr "Are you sure you want to revert all the current colors to their default?" \
+                   "Etes-vous sûr de vouloir revenir aux couleurs par défaut ?"
 
 
 # completion.tcl
@@ -119,7 +125,6 @@
 ::msgcat::mcset fr_fr "Are you sure you want to delete all the existing breakpoints?" \
                    "Etes-vous sûr de vouloir supprimer tous les points d'arrêt ?"
 ::msgcat::mcset fr_fr "All breakpoints deleted" "Points d'arrêt supprimés"
-::msgcat::mcset fr_fr "No action taken" "Aucun changement effectué"
 ::msgcat::mcset fr_fr "No breakpoint!" "Aucun point d'arrêt !"
 
 
@@ -329,18 +334,21 @@
     ::msgcat::mcset fr_fr "Do you want Scipad to close it?" "Voulez-vous que Scipad le ferme?"
     ::msgcat::mcset fr_fr "It will now be closed since it is a binary file." "Il va maintenant être fermé car il s'agit d'un fichier binaire."
 ::msgcat::mcset fr_fr "File has vanished!" "Le fichier a disparu !"
+::msgcat::mcset fr_fr "Inconsistent line endings" "Fins de ligne incohérentes"
+::msgcat::mcset fr_fr "Inconsistent line endings in file:" "Fins de ligne incohérentes dans le fichier :"
 ::msgcat::mcset fr_fr "This file contains mixed (inconsistent) line ending characters." \
                       "Ce fichier contient plusieurs caractères de fin de ligne différents."
 ::msgcat::mcset fr_fr "When saving this file, it will receive consistent line endings as selected in the Options menu." \
                       "Au moment de la sauvegarde, les fins de ligne seront remplacées par le caractère sélectionné dans le menu Options."
-::msgcat::mcset fr_fr "Inconsistent line endings" "Fins de ligne incohérentes"
+::msgcat::mcset fr_fr "Do you want to stop seeing this warning?" "Voulez-vous que Scipad cesse d'afficher cet avertissement ?"
+::msgcat::mcset fr_fr "Change of line endings" "Modification des fins de ligne"
+::msgcat::mcset fr_fr "Change of line endings in file:" "Modification des fins de ligne du fichier :"
 ::msgcat::mcset fr_fr "This file is using" "Ce fichier utilise"
 ::msgcat::mcset fr_fr "as its line ending character." "comme caractère de fin de ligne."
 ::msgcat::mcset fr_fr "Warning: when saving this file, it will receive" \
                       "Attention, au moment de la sauvegarde les fins de ligne seront remplacées par le caractère"
 ::msgcat::mcset fr_fr "line endings unless you change this in the Options menu." \
                       "à moins que ce choix soit modifié dans le menu Options."
-::msgcat::mcset fr_fr "Change of line endings" "Modification des fins de ligne"
 ::msgcat::mcset fr_fr "Save as" "Enregistrer sous"
 ::msgcat::mcset fr_fr "Scilab files" "Fichiers Scilab"
 ::msgcat::mcset fr_fr "Scicos files" "Fichiers Scicos"
@@ -350,10 +358,8 @@
 ::msgcat::mcset fr_fr "The contents of this file may have changed, do you wish to save your changes?" "Voulez-vous enregistrer les modifications apportées à ce fichier ?"
 ::msgcat::mcset fr_fr "Revert" "Revenir à la version enregistrée de"
     ::msgcat::mcset fr_fr "to saved?" "?"
-::msgcat::mcset fr_fr "Revert Confirm?" "Confirmer revenir ?"
 ::msgcat::mcset fr_fr "Unreadable file" "Fichier illisible!"
 ::msgcat::mcset fr_fr "exists but is not readable!" "existe mais ne peut pas être lu!"
-::msgcat::mcset fr_fr "Error message:" "Message d'erreur :"
 ::msgcat::mcset fr_fr "This file is rather large and colorization might take some time.\n\nColorize anyway?" \
                    "Ce fichier est de grande taille et sa colorisation peut être longue.\n\nColorer tout de même?"
 ::msgcat::mcset fr_fr "File size warning" "Avertissement relatif à la taille du fichier"
@@ -363,13 +369,18 @@
                        "est un raccourci Windows et ne sera pas ouvert !"
 
 
+# findincremental.tcl
+::msgcat::mcset fr_fr "<Esc>" "<Echap>"
+
+
 # findreplace.tcl
 ::msgcat::mcset fr_fr "Dialog box already open!" "Boîte de dialogue déjà ouverte!"
 ::msgcat::mcset fr_fr "The string" "La chaîne"
     ::msgcat::mcset fr_fr "could not be found in" "n'a pu être trouvée dans"
     ::msgcat::mcset fr_fr "could not be found in any of the opened files !" "n'a pu être trouvée dans aucun des fichiers ouverts !"
-::msgcat::mcset fr_fr "replacements done" "remplacements effectués"
 ::msgcat::mcset fr_fr "Find" "Rechercher"
+::msgcat::mcset fr_fr "Fill in to search in files, leave empty to search for files in a directory" \
+                      "Remplir pour chercher dans des fichiers, laisser vide pour chercher des fichiers dans un répertoire"
 ::msgcat::mcset fr_fr "No match found in the selection for" "La chaîne"
     ::msgcat::mcset fr_fr "\nWould you like to look for it in the entire text?" "n'a pu être trouvée dans la sélection.\nVoulez-vous rechercher dans la totalité du texte ?"
 ::msgcat::mcset fr_fr "You are searching for an empty string!" "La chaîne à rechercher est vide!"
@@ -395,12 +406,17 @@
 ::msgcat::mcset fr_fr "Include &hidden files" "Inclure les fichiers c&achés"
 ::msgcat::mcset fr_fr "In files/file types:" "Dans les fichiers/types :"
 ::msgcat::mcset fr_fr "In directory:" "Dans le répertoire :"
+::msgcat::mcset fr_fr "Supported shortcuts: SCI, SCIHOME, ~ (user home directory)" \
+                      "Raccourcis utilisables: SCI, SCIHOME, ~ (répertoire de base de l'utilisateur)"
+::msgcat::mcset fr_fr "Resul&ts in a new window" "&Résultats dans une nouvelle fenêtre"
 ::msgcat::mcset fr_fr "Search for file names" "Rechercher dans les noms des fichiers"
 ::msgcat::mcset fr_fr "You have given an empty search string. Are you sure you want to search among file names?" \
                    "La chaîne à rechercher est vide. Etes-vous sûr de vouloir rechercher parmi les noms des fichiers ?"
 ::msgcat::mcset fr_fr "Wrapped around" "Rebouclé"
-::msgcat::mcset fr_fr "Back at the first file searched!" "Revenu au premier fichier !"
-::msgcat::mcset fr_fr "No more matches" "Pas d'autre correspondance"
+::msgcat::mcset fr_fr "Search in all opened files" "Recherche dans tous les fichiers ouverts"
+::msgcat::mcset fr_fr "Back at the first file searched!" "De retour au premier fichier !"
+::msgcat::mcset fr_fr "Do you want the search to go on?" "Voulez-vous continuer la recherche ?"
+::msgcat::mcset fr_fr "No more matches in this file" "Pas d'autre correspondance dans ce fichier"
 ::msgcat::mcset fr_fr "The string to regexp search for cannot be compiled by Tcl.\nCheck again, maybe certain characters should be escaped." \
                    "L'expression régulière entrée est invalide (impossible à compiler).\nVérifiez, il se peut que le caractère d'échappement \\ doive précéder certains caractères."
 ::msgcat::mcset fr_fr "Any single character" "Un caractère quelconque"
@@ -451,7 +467,13 @@
 ::msgcat::mcset fr_fr "Constructing file list:" "Construction de la liste des fichiers:"
 ::msgcat::mcset fr_fr "&Previous" "&Précédent"
 ::msgcat::mcset fr_fr "&Next" "&Suivant"
+::msgcat::mcset fr_fr "&Open all matching files" "&Ouvrir tous les fichiers"
 ::msgcat::mcset fr_fr "Scipad search results" "Résultats de recherche Scipad"
+::msgcat::mcset fr_fr "Outdated match" "Résultat de recherche périmé"
+::msgcat::mcset fr_fr "This match result is no longer valid, probably due to some editing action in the file since the search was performed." \
+                      "Ce résultat de recherche n'est plus valide, probablement parce que le fichier a été édité depuis le moment où la recherche a été faite."
+::msgcat::mcset fr_fr "You should run a new search to update the match results." \
+                      "Vous devriez lancer une nouvelle recherche pour mettre à jour les résultats."
 
 
 # fonts.tcl
@@ -535,6 +557,8 @@
                      - Keith Nash et feu Ulis (scrollableframe)\n\
                      - Bryan Oakley (combobox)\n\
                      - The Tango Desktop Project (http://tango.freedesktop.org/) (icones)\n\
+                     - Pat Thoyts (autoproxy)\n\
+                     - Matthias Zenker (tests et feedback)\n\
                      - Tous les contributeurs de comp.lang.tcl\
                        et ceux du wiki Tcl (http://wiki.tcl.tk) dont Scipad\
                        a emprunté plusieurs idées d'implémentation."
@@ -544,7 +568,7 @@
                      - Français, François Vogel 2011\n\
                      - Suédois, Gunnar Lindholm 2005\n\
                      - Norvégien, Torbjørn Pettersen 2005\n\
-                     - Allemand, Dirk Reusch 2005\n\
+                     - Allemand, Dirk Reusch 2005-2010\n\
                      - Polonais, Bartosz Kosiorek 2005\n\
                      - Espagnol, Juan Nicolás Quesada 2006\n\
                      - Chinois, Yung-Jang Lee 2007\n\
@@ -552,6 +576,10 @@
                      - Catalan, Oriol González 2009\n\
                      - Japonais, Hiroshi Saito 2009."
 ::msgcat::mcset fr_fr Scipad_is_released_under_GPL "Scipad est un logiciel sous licence GPL"
+::msgcat::mcset fr_fr "View URL" "Visualisation d'une URL"
+::msgcat::mcset fr_fr "An error happened when launching your browser." "Une erreur s'est produite lors du démarrage de votre browser."
+::msgcat::mcset fr_fr "Command launched:" "Commande exécutée :"
+::msgcat::mcset fr_fr "Sorry, no browser found for platform:" "Désolé, aucun browser trouvé pour la plateforme :"
 
 
 # infomessages.tcl
@@ -629,15 +657,23 @@
     ::msgcat::mcset fr_fr "Convert each selected group of spaces into &one tab" "Convertir chaque &groupe d'espaces sélectionnés en une tabulation"
     ::msgcat::mcset fr_fr "Remove trailing blan&ks in selection" "Su&pprimer les blancs en fin de sélection"
     ::msgcat::mcset fr_fr "ROT&13 selection" "ROT&13 sur la sélection"
+    ::msgcat::mcset fr_fr "Turn &single to double quoted string in selection" "Convertir les guillemets simples s&électionnés en guillemets doubles"
+    ::msgcat::mcset fr_fr "Selection to upper case" "Mettre la sélection en majuscules"
+    ::msgcat::mcset fr_fr "Selection to lower case" "Mettre la sélection en minuscules"
+    ::msgcat::mcset fr_fr "Switch case of first letter of words" "Changer la casse de la première lettre des mots"
+    ::msgcat::mcset fr_fr "Capitalize words" "Mettre la première lettre des mots en majuscules"
 
     # menues.tcl - Search menu
+    ::msgcat::mcset fr_fr "&Incremental search..." "Recherche &incrémentale..."
     ::msgcat::mcset fr_fr "&Find..." "&Rechercher..."
     ::msgcat::mcset fr_fr "Find &Next" "Rechercher &suivant"
+    ::msgcat::mcset fr_fr "Find &Previous" "Rechercher pré&cédent"
     ::msgcat::mcset fr_fr "&Replace..." "Rem&placer..."
     ::msgcat::mcset fr_fr "&Goto Line..." "&Atteindre..."
 
     # menues.tcl - Exec menu
     ::msgcat::mcset fr_fr "&Load into Scilab" "&Charger dans Scilab"
+    ::msgcat::mcset fr_fr "Load into Scilab (to &cursor)" "Charger dans Scilab (jusqu'au c&urseur)"
     ::msgcat::mcset fr_fr "Load &all into Scilab" "Charger &tout dans Scilab"
     ::msgcat::mcset fr_fr "&Evaluate selection" "&Evaluer la sélection"
 
@@ -673,6 +709,7 @@
     # menues.tcl - Options menu
     ::msgcat::mcset fr_fr "&Fonts..." "&Polices..."
     ::msgcat::mcset fr_fr "&Colors" "&Couleurs"
+        ::msgcat::mcset fr_fr "&Revert all colors to default" "&Revenir aux couleurs par défaut"
     ::msgcat::mcset fr_fr "Colori&zation" "C&olorisation"
         ::msgcat::mcset fr_fr "Colorize on file o&pen" "Colorisation à l'&ouverture des fichiers"
             ::msgcat::mcset fr_fr "&Always" "&Toujours"
@@ -683,13 +720,13 @@
         ::msgcat::mcset fr_fr "Colorize user &functions" "Colorer les &fonctions utilisateur"
         ::msgcat::mcset fr_fr "Colorize user &variables" "Colorer les &variables utilisateur"
         ::msgcat::mcset fr_fr "&Auto release (favor performance)" "Désengagement &auto (favoriser la performance)"
-    ::msgcat::mcset fr_fr "Line n&umbers" "N&uméros de ligne"
-        ::msgcat::mcset fr_fr "&Hide" "&Masqués"
-        ::msgcat::mcset fr_fr "&Left aligned" "Alignés à &gauche"
-        ::msgcat::mcset fr_fr "&Right aligned" "Alignés à &droite"
-        ::msgcat::mcset fr_fr "&Physical" "&Physiques"
-        ::msgcat::mcset fr_fr "L&ogical" "&Logiques"
-    ::msgcat::mcset fr_fr "Tool&bar" "&Barre d'outils"
+    ::msgcat::mcset fr_fr "&Margins" "&Marges"
+        ::msgcat::mcset fr_fr "&Line numbers" "&Numéros de ligne"
+            ::msgcat::mcset fr_fr "&Hide" "&Masquer"
+            ::msgcat::mcset fr_fr "&Left aligned" "Aligner à &gauche"
+            ::msgcat::mcset fr_fr "&Right aligned" "Aligner à &droite"
+         ::msgcat::mcset fr_fr "&Modified lines" "Lignes &modifiées"
+   ::msgcat::mcset fr_fr "Tool&bar" "&Barre d'outils"
         ::msgcat::mcset fr_fr "&Visible" "&Visible"
         ::msgcat::mcset fr_fr "&Small icons" "&Petites icones"
     ::msgcat::mcset fr_fr "Word &wrap" "&Retour à la ligne automatique"
@@ -697,6 +734,10 @@
         ::msgcat::mcset fr_fr "&Linux" "&Linux"
         ::msgcat::mcset fr_fr "Windo&ws" "Windo&ws"
         ::msgcat::mcset fr_fr "&Scilab" "&Scilab"
+    ::msgcat::mcset fr_fr "Line numbe&rs type" "Type de n&uméros de lignes"
+        ::msgcat::mcset fr_fr "&Physical" "&Physiques"
+        ::msgcat::mcset fr_fr "L&ogical (with continued lines sharing the same line number)" "&Logiques (les lignes incomplètes font partie d'une même ligne logique)"
+        ::msgcat::mcset fr_fr "Logical (&same as error messages/whereami)" "Logiques (&mêmes numéros que les messages d'erreurs/whereami)"
     ::msgcat::mcset fr_fr "&Tabs and indentation" "Tabs et &indentation"
         ::msgcat::mcset fr_fr "Tab inserts &spaces" "Tab insère des &espaces"
         ::msgcat::mcset fr_fr "&Indentation spaces" "&Dimension de l'indentation (espaces)"
@@ -745,17 +786,26 @@
         ::msgcat::mcset fr_fr "&Always" "&Toujours"
         ::msgcat::mcset fr_fr "Only when &debugging" "Seulement durant le &debug"
     ::msgcat::mcset fr_fr "&Highlight matching \( \) \\\[ \\\] \{ \}" "Mettre en v&aleur les \( \) \\\[ \\\] \{ \} associés"
-        ::msgcat::mcset fr_fr "When &hoovering with the mouse" "Sur passage de la &souris"
+        ::msgcat::mcset fr_fr "When &hovering with the mouse" "Sur passage de la &souris"
         ::msgcat::mcset fr_fr "When the &cursor is nearby" "Sur position du &curseur"
         ::msgcat::mcset fr_fr "In &both cases" "Dans les &deux cas"
 #        ::msgcat::mcset fr_fr "&Never" "&Jamais" ;# defined in the "commons" section
-    ::msgcat::mcset fr_fr "Chec&k for Scipad updates" "Vérifier les mises à &jour de Scipad"
-        ::msgcat::mcset fr_fr "Every &day" "Chaque jou&r"
-        ::msgcat::mcset fr_fr "Every &week" "Chaque &semaine"
-        ::msgcat::mcset fr_fr "Every &month" "Chaque &mois"
-#        ::msgcat::mcset fr_fr "&Never" "&Jamais" ;# defined in the "commons" section
+    ::msgcat::mcset fr_fr "Scipad &updates" "Mises à &jour de Scipad"
+        ::msgcat::mcset fr_fr "&Check for Scipad updates" "&Vérifier les mises à jour de Scipad"
+            ::msgcat::mcset fr_fr "Every &day" "Chaque jou&r"
+            ::msgcat::mcset fr_fr "Every &week" "Chaque &semaine"
+            ::msgcat::mcset fr_fr "Every &month" "Chaque &mois"
+#            ::msgcat::mcset fr_fr "&Never" "&Jamais" ;# defined in the "commons" section
+        ::msgcat::mcset fr_fr "&Internet connection" "Connexion &Internet"
+            ::msgcat::mcset fr_fr "Auto&detect proxy configuration (presence, host name and port)" \
+                                  "Auto&détecter la configuration proxy (présence, nom et port)"
+            ::msgcat::mcset fr_fr "&Set proxy name/IP and port" "Définir le nom ou l'IP du &proxy et son port"
+            ::msgcat::mcset fr_fr "Use proxy &authentication" "Utiliser une &authentification"
+            ::msgcat::mcset fr_fr "Set &login and password" "Définir le &nom d'utilisateur et le mot de passe"
+            ::msgcat::mcset fr_fr "&Remember authentication across sessions" "&Enregistrer les données d'authentification"
 
     # menues.tcl - Windows menu
+    ::msgcat::mcset fr_fr "Opened Files" "Fichiers ouverts"
     ::msgcat::mcset fr_fr "&Maximize" "&Maximiser"
     ::msgcat::mcset fr_fr "&Split" "&Diviser"
     ::msgcat::mcset fr_fr "S&plit (side by side)" "Diviser (&côte à côte)"
@@ -763,8 +813,13 @@
     ::msgcat::mcset fr_fr "Spl&it file (side by side)" "Diviser le fichier (cô&te à côte)"
     ::msgcat::mcset fr_fr "Tile all &vertically" "Aligner &verticalement"
     ::msgcat::mcset fr_fr "Tile all &horizontally" "Aligner &horizontalement"
-    ::msgcat::mcset fr_fr "Space sashes &evenly" "Homo&généiser"
-    ::msgcat::mcset fr_fr "Opened Files" "Fichiers ouverts"
+    ::msgcat::mcset fr_fr "Space sashes &evenly" "Homo&généiser la taille des vues"
+    ::msgcat::mcset fr_fr "Show previous buffer" "Montrer le buffer précédent"
+    ::msgcat::mcset fr_fr "Show next buffer" "Montrer le buffer suivant"
+    ::msgcat::mcset fr_fr "Switch focus to previous already visible buffer" "Basculer vers le buffer précédent déjà visible"
+    ::msgcat::mcset fr_fr "Switch focus to next already visible buffer" "Basculer vers le buffer suivant déjà visible"
+    ::msgcat::mcset fr_fr "Show previous hidden buffer in the current tile" "Montrer le buffer caché précédent dans la vue courante"
+    ::msgcat::mcset fr_fr "Show next hidden buffer in the current tile" "Montrer le buffer caché suivant dans la vue courante"
 
     # menues.tcl - Help menu
     ::msgcat::mcset fr_fr "&Help..." "&Aide..."
@@ -772,15 +827,26 @@
     ::msgcat::mcset fr_fr "&About" "A &propos"
     ::msgcat::mcset fr_fr "Check for newer Scipad &versions" "Vérifier la disponibilité de mises à &jour de Scipad"
     ::msgcat::mcset fr_fr "&Bugs \& wishlist" "&Bugs \& souhaits"
-        ::msgcat::mcset fr_fr "Scipad Known bugs" "Bugs connus de Scipad"
+        ::msgcat::mcset fr_fr "Scipad known bugs" "Bugs connus de Scipad"
     ::msgcat::mcset fr_fr "Change&log" "Liste des &modifications de Scipad"
         ::msgcat::mcset fr_fr "Changes in the Scipad codebase" "Liste des modifications dans le code source de Scipad"
     ::msgcat::mcset fr_fr "Adding &translations" "&Traduire Scipad"
         ::msgcat::mcset fr_fr "Adding Scipad Translations" "Ajouter une nouvelle traduction de Scipad"
+    ::msgcat::mcset fr_fr "&Scipad website" "Site web &Scipad"
+    ::msgcat::mcset fr_fr "&Report a Scipad bug" "&Rapporter un bug de Scipad"
 
 
 # modselection.tcl
 ::msgcat::mcset fr_fr "No text selected!" "Pas de texte sélectionné !"
+::msgcat::mcset fr_fr "Single quotes to double quotes" "Guillemets simples vers guillements doubles"
+::msgcat::mcset fr_fr "This function works only with Scilab language files." \
+                      "Cette fonction n'est applicable qu'aux fichiers en langage Scilab."
+::msgcat::mcset fr_fr "Do you want to switch to the Scilab sheme?" \
+                      "Voulez-vous commuter vers le langage Scilab?"
+::msgcat::mcset fr_fr "This function needs colorization of single quoted strings." \
+                      "Cette fonction nécessite que les chaînes délimitées par des guillemets simples soient colorisées."
+::msgcat::mcset fr_fr "Should Scipad colorize these strings from now on?" \
+                      "Faut-il dorénavant coloriser ces chaînes de caractères ?"
 
 
 # peerslayout.tcl
@@ -797,10 +863,13 @@
 
 
 # popupmenus.tcl
-::msgcat::mcset fr_fr "Open the source of" "Ouvrir le source de"
 ::msgcat::mcset fr_fr "AddWatch" "Ajouter %s comme espion"
 ::msgcat::mcset fr_fr "AddGenExp" "Ajouter %s comme expression générique"
+::msgcat::mcset fr_fr "Open the source of" "Ouvrir le source de"
 ::msgcat::mcset fr_fr "Jump to" "Sauter à"
+::msgcat::mcset fr_fr "Jump to (open file)" "Sauter à (ouvrir le fichier)"
+::msgcat::mcset fr_fr "Close all but this" "Fermer tout sauf ceci"
+::msgcat::mcset fr_fr "Copy full path and filename" "Copier le nom et le chemin complet"
 
 
 # print.tcl
@@ -809,8 +878,10 @@
 
 
 # scilabexec.tcl
-::msgcat::mcset fr_fr "File contains instructions pause and/or abort. This cannot be executed from Scipad.\nYou should comment or remove these instructions.\nFor more details please see bugs 1093, 1483 and 3169." \
-                   "Ce fichier contient l'instruction pause et/ou abort. Il n'est pas possible de l'exécuter depuis Scipad.\nVous devriez commenter ou supprimer ces instructions.\nPour plus d'information voir les bugs 1093, 1483 et 3169."
+::msgcat::mcset fr_fr "Unsupported code found" "Instructions non supportées identifiées"
+::msgcat::mcset fr_fr "File contains unsupported instructions" "Ce fichier contient des instructions non supportées"
+::msgcat::mcset fr_fr "This cannot be executed from Scipad.\nYou should comment or remove these instructions.\nFor more details please see ticket #12 at Scipad website." \
+                   "Il n'est pas possible de l'exécuter depuis Scipad.\nVous devriez commenter ou supprimer ces instructions.\nPour plus d'information voir le ticket #12 sur le site web de Scipad."
 #::msgcat::mcset fr_fr "Main level code found" "Présence de code hors fonction"   # (already defined elsewhere)
 ::msgcat::mcset fr_fr "This file contains main level code.\nLoad into Scilab anyway?" \
                    "Ce fichier contient du code hors définition de fonction.\nCharger tout de même dans Scilab ?"
@@ -882,18 +953,42 @@
 
 
 # scipadupdate.tcl
+::msgcat::mcset fr_fr "Detected proxy" "Proxy détecté"
+::msgcat::mcset fr_fr "Detected proxy is:" "Le proxy détecté est :"
+::msgcat::mcset fr_fr "Host:" "Hôte :"
+::msgcat::mcset fr_fr "Port:" "Port :"
+::msgcat::mcset fr_fr "No proxy settings could be detected.\nScipad will assume that Internet connection does not go through a proxy." \
+                      "Aucun paramétrage de proxy n'a été détecté.\nScipad supposera que la connexion à Internet est directe."
+::msgcat::mcset fr_fr "At least one package required to access the Internet was not found." \
+                      "Au moins un package nécessaire à la connexion Internet n'a pas été trouvé."
 ::msgcat::mcset fr_fr "Check for updates" "Vérification des mises à jour"
+::msgcat::mcset fr_fr "The returned error was:" "L'erreur retournée est:"
+::msgcat::mcset fr_fr "Timeout occurred." \
+                      "Pas de réponse du serveur dans le délai imparti (timeout)."
+::msgcat::mcset fr_fr "Error when parsing the returned information from the Scipad website." \
+                      "Erreur durant l'analyse du contenu retourné par le site web Scipad."
+::msgcat::mcset fr_fr "No version information locally set (probable reason: Scipad running in standalone mode)." \
+                      "Pas d'information de version stockée localement (cause probable: Scipad en mode standalone)."
 ::msgcat::mcset fr_fr "Unable to check availability of a new version." \
                       "Impossible de vérifier la disponibilité de nouvelles versions."
-::msgcat::mcset fr_fr "Please visit" "Veuillez visiter"
-::msgcat::mcset fr_fr "to get it." "pour l'obtenir."
+::msgcat::mcset fr_fr "Do you want to attempt connecting to the Scipad website using your default browser?" \
+                      "Voulez-vous tenter de vous connecter au site web Scipad via votre browser par défaut?"
 ::msgcat::mcset fr_fr "Your version of Scipad is up-to-date." "Votre version de Scipad est à jour."
 ::msgcat::mcset fr_fr "A new version of Scipad is available." "Une nouvelle version de Scipad est disponible."
-::msgcat::mcset fr_fr "Inconsistent version numbers found." "Identification de numéros de version incohérents."
-::msgcat::mcset fr_fr "The version from web site is not supposed to be older that your version!" \
-                      "La version sur Internet devrait être identique ou plus récente que la vôtre !"
 ::msgcat::mcset fr_fr "Your version of Scipad:" "Votre version de Scipad :"
 ::msgcat::mcset fr_fr "Current version is:" "Version disponible plus récente :"
+::msgcat::mcset fr_fr "Please visit" "Veuillez visiter"
+::msgcat::mcset fr_fr "to get it." "pour l'obtenir."
+::msgcat::mcset fr_fr "Do you want to browse to this website now?" "Voulez-vous vous connecter maintenant à ce site?"
+::msgcat::mcset fr_fr "Inconsistent version numbers found." "Identification de numéros de version incohérents."
+::msgcat::mcset fr_fr "The version from web site is not supposed to be older than your version!" \
+                      "La version sur Internet devrait être identique ou plus récente que la vôtre !"
+::msgcat::mcset fr_fr "Proxy settings" "Paramètres du proxy"
+::msgcat::mcset fr_fr "Proxy name or IP address:" "Nom du proxy ou adresse IP :"
+::msgcat::mcset fr_fr "Proxy port:" "Port du proxy :"
+::msgcat::mcset fr_fr "Proxy authentication settings" "Paramètres d'authentification du proxy"
+::msgcat::mcset fr_fr "User name:" "Nom d'utilisateur:"
+::msgcat::mcset fr_fr "Password:" "Mot de passe :"
 
 
 # tkdndtools.tcl
@@ -930,8 +1025,11 @@
 #preference variables description
 ::msgcat::mcset fr_fr "BGCOLOR" "Arrière-plan de la zone d'édition"
 ::msgcat::mcset fr_fr "BGLNMARGCOLOR" "Arrière-plan des numéros de ligne"
+::msgcat::mcset fr_fr "BGMLMARGCOLOR" "Arrière-plan des indicateurs de ligne modifiée"
 ::msgcat::mcset fr_fr "FGCOLOR" "Texte brut"
 ::msgcat::mcset fr_fr "FGLNMARGCOLOR" "Texte des numéros de ligne"
+::msgcat::mcset fr_fr "FGUSMLMARGCOLOR" "Indicateurs de ligne modifiée non sauvée"
+::msgcat::mcset fr_fr "FGSMLMARGCOLOR" "Indicateurs de ligne modifiée sauvée"
 ::msgcat::mcset fr_fr "CURCOLOR" "Curseur"
 ::msgcat::mcset fr_fr "PARCOLOR" "Parenthèses ()"
 ::msgcat::mcset fr_fr "BRAKCOLOR" "Crochets \\\[\\\]"
@@ -949,7 +1047,8 @@
 ::msgcat::mcset fr_fr "BREAKPOINTCOLOR" "Point d'arrêt"
 ::msgcat::mcset fr_fr "LFUNCOLOR" "Fonctions de librairie"
 ::msgcat::mcset fr_fr "PDEFCOLOR" "Variables prédéfinies"
-::msgcat::mcset fr_fr "FOUNDTEXTCOLOR" "Texte trouvé"
+::msgcat::mcset fr_fr "CURFOUNDTEXTCOLOR" "Texte trouvé courant"
+::msgcat::mcset fr_fr "ANYFOUNDTEXTCOLOR" "Texte trouvé"
 ::msgcat::mcset fr_fr "CONTLINECOLOR" "Ligne incomplète"
 ::msgcat::mcset fr_fr "USERFUNCOLOR" "Fonctions utilisateur"
 ::msgcat::mcset fr_fr "USERVARCOLOR" "Variables utilisateur"

@@ -27,11 +27,12 @@
 proc createmenues {} {
 # about performance of this proc, see comments in proc msgcat::mcunknown
     global pad tcl_platform bgcolors fgcolors
-    global sourcedir moduledir msgsdir binddir
+    global sourcedir moduledir msgsdir
     global listoffile listoftextarea bindset
     global FirstBufferNameInWindowsMenu
     global FirstMRUFileNameInFileMenu
     global FirstMRUEncodingInOptEncMenu
+    global FirstColorEntryInOptionsColorsMenu
     global Shift_Tab
     foreach c1 "$bgcolors $fgcolors" {global $c1}
     global Tk85
@@ -39,6 +40,7 @@ proc createmenues {} {
     global autodetectencodinginxmlfiles
     global currenteolchar
     global Tkbug3021557_shows_up
+    global ScipadprojectatSourceForgeURL ticketentrypointatScipadprojectatSourceForgeURL
 
     #destroy old menues (used when changing language)
     foreach w [winfo children $pad.filemenu] {
@@ -60,7 +62,7 @@ proc createmenues {} {
         eval "$pad.filemenu.files.openintile add command \
                    [me "&vertical tile"]   [ca {showopenwin vertical}]"
     eval "$pad.filemenu.files add command [me "Op&en source of..."] \
-                   -command \"opensourceof\" "
+                   [ca {opensourceof}] "
     eval "$pad.filemenu.files add command [me "&Save"] [ca {filetosavecur}]"
     eval "$pad.filemenu.files add command [me "Save &as..."]\
                    [ca {filesaveascur}]"
@@ -105,8 +107,7 @@ proc createmenues {} {
         eval "$pad.filemenu.files.closeall add command \
                    [me "&hidden views"] [ca {closeallhiddenta}]"
     $pad.filemenu.files add separator
-    eval "$pad.filemenu.files add command [me "E&xit"] \
-                   [ca idleexitapp_yesnocancel]"
+    eval "$pad.filemenu.files add command [me "E&xit"] [ca exitapp_yesnocancel]"
     bind $pad.filemenu.files <<MenuSelect>> {+showinfo_menu_file %W}
 
     #edit menu
@@ -151,16 +152,34 @@ proc createmenues {} {
     $pad.filemenu.edit add separator
     eval "$pad.filemenu.edit add command [me "ROT&13 selection"] \
                [ca rot13substitute]"
+    $pad.filemenu.edit add separator
+    eval "$pad.filemenu.edit add command [me "Turn &single to double quoted string in selection"] \
+               [ca convertsinglequotestodoublequotes]"
+    $pad.filemenu.edit add separator
+    eval "$pad.filemenu.edit add command [me "Selection to lower case"] \
+               [ca tolowercase]"
+    eval "$pad.filemenu.edit add command [me "Selection to upper case"] \
+               [ca touppercase]"
+    eval "$pad.filemenu.edit add command [me "Switch case of first letter of words"] \
+               [ca switchcase]"
+    eval "$pad.filemenu.edit add command [me "Capitalize words"] \
+               [ca capitalize]"
 
     #search menu
     menu $pad.filemenu.search -tearoff 1
     eval "$pad.filemenu add cascade [me "&Search"] \
                -menu $pad.filemenu.search  "
+    eval "$pad.filemenu.search add command [me "&Incremental search..."] \
+               [ca {incsearchnext}]"
+    $pad.filemenu.search add separator
     eval "$pad.filemenu.search add command [me "&Find..."] \
                [ca {findtextdialog find}]"
     eval "$pad.filemenu.search add command [me "Find &Next"] [ca findnext]"
+    eval "$pad.filemenu.search add command [me "Find &Previous"] [ca reversefindnext]"
+    $pad.filemenu.search add separator
     eval "$pad.filemenu.search add command [me "&Replace..."] \
                [ca {findtextdialog replace}]"
+    $pad.filemenu.search add separator
     eval "$pad.filemenu.search add command [me "&Goto Line..."] [ca gotoline]"
 
     # exec menu
@@ -168,6 +187,8 @@ proc createmenues {} {
     eval "$pad.filemenu add cascade [me "E&xecute"] -menu $pad.filemenu.exec "
     eval "$pad.filemenu.exec add command [me "&Load into Scilab"] \
               [ca execfile]"
+    eval "$pad.filemenu.exec add command [me "Load into Scilab (to &cursor)"] \
+              [ca execfile_tocursor]"
     eval "$pad.filemenu.exec add command [me "Load &all into Scilab"] \
               [ca execallfiles]"
     eval "$pad.filemenu.exec add command [me "&Evaluate selection"] \
@@ -263,14 +284,18 @@ proc createmenues {} {
     eval "$pad.filemenu.options add cascade [me "&Colors"] \
                -menu $pad.filemenu.options.colors"
         menu $pad.filemenu.options.colors -tearoff 1
+        eval "$pad.filemenu.options.colors add command [me "&Revert all colors to default"] \
+                  [ca updateallcolorstodefault]"
+        $pad.filemenu.options.colors add separator
+        set FirstColorEntryInOptionsColorsMenu [expr {[$pad.filemenu.options.colors index last] + 1}]
         foreach c $bgcolors {
             eval "$pad.filemenu.options.colors add command [me "$c"] \
-                -command {colormenuoption $c} -background \[set $c\]\
+                -command {changecolor $c} -background \[set $c\]\
                 -foreground $FGCOLOR -activeforeground $FGCOLOR"
         }
         foreach c $fgcolors {
             eval "$pad.filemenu.options.colors add command [me "$c"] \
-                -command {colormenuoption $c} -foreground \[set $c\] \
+                -command {changecolor $c} -foreground \[set $c\] \
                 -activeforeground \[set $c\] -background $BGCOLOR"
         }
         updateactiveforegroundcolormenu
@@ -318,25 +343,28 @@ proc createmenues {} {
                        -state disabled"
         }
 
-    menu $pad.filemenu.options.linenumbers -tearoff 0
-    eval "$pad.filemenu.options add cascade [me "Line n&umbers"] \
-      -menu $pad.filemenu.options.linenumbers"
-        eval "$pad.filemenu.options.linenumbers add radiobutton [me "&Hide"] \
-          -command {togglelinenumbersmargins}\
-          -value hide -variable linenumbersmarginsmenusetting"
-        eval "$pad.filemenu.options.linenumbers add radiobutton [me "&Left aligned"] \
-          -command {togglelinenumbersmargins}\
-          -value left -variable linenumbersmarginsmenusetting"
-        eval "$pad.filemenu.options.linenumbers add radiobutton [me "&Right aligned"] \
-          -command {togglelinenumbersmargins}\
-          -value right -variable linenumbersmarginsmenusetting"
-        $pad.filemenu.options.linenumbers add separator
-        eval "$pad.filemenu.options.linenumbers add radiobutton [me "&Physical"] \
-          -command {togglelinenumberstype}\
-          -value physical -variable linenumberstype"
-        eval "$pad.filemenu.options.linenumbers add radiobutton [me "L&ogical"] \
-          -command {togglelinenumberstype}\
-          -value logical -variable linenumberstype"
+    menu $pad.filemenu.options.margins -tearoff 0
+    eval "$pad.filemenu.options add cascade [me "&Margins"] \
+      -menu $pad.filemenu.options.margins"
+      menu $pad.filemenu.options.margins.linenumbers -tearoff 0
+      eval "$pad.filemenu.options.margins add cascade [me "&Line numbers"] \
+        -menu $pad.filemenu.options.margins.linenumbers"
+          eval "$pad.filemenu.options.margins.linenumbers add radiobutton [me "&Hide"] \
+            -command {togglelinenumbersmargin}\
+            -value hide -variable linenumbersmarginmenusetting"
+          eval "$pad.filemenu.options.margins.linenumbers add radiobutton [me "&Left aligned"] \
+            -command {togglelinenumbersmargin}\
+            -value left -variable linenumbersmarginmenusetting"
+          eval "$pad.filemenu.options.margins.linenumbers add radiobutton [me "&Right aligned"] \
+            -command {togglelinenumbersmargin}\
+            -value right -variable linenumbersmarginmenusetting"
+      menu $pad.filemenu.options.margins.modifiedlines -tearoff 0
+      eval "$pad.filemenu.options.margins add cascade [me "&Modified lines"] \
+        -menu $pad.filemenu.options.margins.modifiedlines"
+          eval "$pad.filemenu.options.margins.modifiedlines add checkbutton [me "&Hide"] \
+            -command {togglemodifiedlinemargin}\
+            -offvalue show -onvalue hide -variable modifiedlinemarginmenusetting"
+
     menu $pad.filemenu.options.toolbar -tearoff 0
     eval "$pad.filemenu.options add cascade [me "Tool&bar"] \
       -menu $pad.filemenu.options.toolbar"
@@ -365,8 +393,8 @@ proc createmenues {} {
     eval "$pad.filemenu.options add cascade [me "&Highlight matching \( \) \\\[ \\\] \{ \}"] \
            -menu $pad.filemenu.options.highlightpbb "
         eval "$pad.filemenu.options.highlightpbb add radiobutton \
-          [me "When &hoovering with the mouse"] \
-          -value hoover -variable highlightmatchingchars"
+          [me "When &hovering with the mouse"] \
+          -value hover -variable highlightmatchingchars"
          eval "$pad.filemenu.options.highlightpbb add radiobutton \
           [me "When the &cursor is nearby"] \
           -value cursor -variable highlightmatchingchars"
@@ -390,6 +418,18 @@ proc createmenues {} {
         eval "$pad.filemenu.options.doubleclick add radiobutton [me "&Scilab"] \
               -value Scilab -variable doubleclickscheme \
               -command \"updatedoubleclickscheme\" "
+    menu $pad.filemenu.options.linenumberstype -tearoff 0
+    eval "$pad.filemenu.options add cascade [me "Line numbe&rs type"]\
+      -menu $pad.filemenu.options.linenumberstype"
+        eval "$pad.filemenu.options.linenumberstype add radiobutton [me "&Physical"] \
+          -command {togglelinenumberstype}\
+          -value physical -variable linenumberstype"
+        eval "$pad.filemenu.options.linenumberstype add radiobutton [me "L&ogical (with continued lines sharing the same line number)"] \
+          -command {togglelinenumberstype}\
+          -value logical -variable linenumberstype"
+        eval "$pad.filemenu.options.linenumberstype add radiobutton [me "Logical (&same as error messages/whereami)"] \
+          -command {togglelinenumberstype}\
+          -value logical_ignorecontlines -variable linenumberstype"
     eval "$pad.filemenu.options add cascade [me "&Tabs and indentation"] \
                -menu $pad.filemenu.options.tabs"
         menu $pad.filemenu.options.tabs -tearoff 0
@@ -468,29 +508,19 @@ proc createmenues {} {
     eval "$pad.filemenu.options add cascade [me "&Locale"] \
            -menu $pad.filemenu.options.locale "
     foreach l [getavailablelocales] {
-        # for some reason $l might be empty under cygwin
-        # this is probably due to the /cygdrive/ syntax for paths
-        if {$l != ""} {
-            eval "$pad.filemenu.options.locale add radiobutton \
-                [me [concat $l locale]] \
-                -variable lang -value $l -command relocalize"
-        }
+        eval "$pad.filemenu.options.locale add radiobutton \
+            [me [concat $l locale]] \
+            -variable lang -value $l -command relocalize"
     }
 # feature enabled yet not 100% ok (see bindings/issues.txt) - teasing!
     menu $pad.filemenu.options.bindings -tearoff 0
     eval "$pad.filemenu.options add cascade [me "B&indings style"] \
            -menu $pad.filemenu.options.bindings "
-    set BindFiles [lsort [globtails $binddir *.tcl]]
-    foreach m $BindFiles {
-        set l [file rootname $m]
-        # for some reason $l might be empty under cygwin
-        # this is probably due to the /cygdrive/ syntax for paths
-        if {$l != ""} {
+    foreach bindstyleentry [getswitchablebindnames] {
 # REMOVE -state disabled below to make this option menu work
-            eval "$pad.filemenu.options.bindings add radiobutton \
-                [me $l]  -state disabled \
-                -variable bindstyle -value $l -command \"rebind\"" 
-        }
+        eval "$pad.filemenu.options.bindings add radiobutton \
+            [me $bindstyleentry] -state disabled \
+            -variable bindstyle -value $bindstyleentry -command \"rebind\"" 
     }
     menu $pad.filemenu.options.opencloseexit -tearoff 0
     eval "$pad.filemenu.options add cascade [me "Open/Close files, E&xit"] \
@@ -512,7 +542,7 @@ proc createmenues {} {
                 menu $pad.filemenu.options.opencloseexit.encodings.more -tearoff 1
                 foreach en [lsort -dictionary [encoding names]] {
                     $pad.filemenu.options.opencloseexit.encodings.more add radiobutton -label $en \
-                        -command {setencoding} -value $en -variable currentencoding
+                        -command {changeencoding} -value $en -variable currentencoding
                 }
             set recentencodingsnumbmenu [tk_optionMenu $pad.filemenu.options.opencloseexit.encodings.recente \
                             maxrecentencodings 0 1 2 3 4 5 6 7 8 9 10]
@@ -570,25 +600,47 @@ proc createmenues {} {
         eval "$pad.filemenu.options.messageboxes add radiobutton \
             [me "Copied in a &message box"] \
              -value true -variable ScilabErrorMessageBox"
-    menu $pad.filemenu.options.checkforupdates -tearoff 0
-    eval "$pad.filemenu.options add cascade [me "Chec&k for Scipad updates"] \
-           -menu $pad.filemenu.options.checkforupdates "
+    menu $pad.filemenu.options.scipadupdates -tearoff 0
+    eval "$pad.filemenu.options add cascade [me "Scipad &updates"] \
+           -menu $pad.filemenu.options.scipadupdates "
+        eval "$pad.filemenu.options.scipadupdates add cascade [me "&Check for Scipad updates"] \
+                   -menu $pad.filemenu.options.scipadupdates.checkforupdates"
+            menu $pad.filemenu.options.scipadupdates.checkforupdates -tearoff 0
 # debug entry
-#        eval "$pad.filemenu.options.checkforupdates add radiobutton \
-#            [me "Every minute"] \
-#             -value oneminute -variable scipadupdatecheckinterval"
-        eval "$pad.filemenu.options.checkforupdates add radiobutton \
-            [me "Every &day"] \
-             -value oneday -variable scipadupdatecheckinterval"
-        eval "$pad.filemenu.options.checkforupdates add radiobutton \
-            [me "Every &week"] \
-             -value oneweek -variable scipadupdatecheckinterval"
-        eval "$pad.filemenu.options.checkforupdates add radiobutton \
-            [me "Every &month"] \
-             -value onemonth -variable scipadupdatecheckinterval"
-        eval "$pad.filemenu.options.checkforupdates add radiobutton \
-            [me "&Never"] \
-             -value never -variable scipadupdatecheckinterval"
+#            eval "$pad.filemenu.options.scipadupdates.checkforupdates add radiobutton \
+#                [me "Every minute"] \
+#                 -value oneminute -variable scipadupdatecheckinterval"
+            eval "$pad.filemenu.options.scipadupdates.checkforupdates add radiobutton \
+                [me "Every &day"] \
+                 -value oneday -variable scipadupdatecheckinterval"
+            eval "$pad.filemenu.options.scipadupdates.checkforupdates add radiobutton \
+                [me "Every &week"] \
+                 -value oneweek -variable scipadupdatecheckinterval"
+            eval "$pad.filemenu.options.scipadupdates.checkforupdates add radiobutton \
+                [me "Every &month"] \
+                 -value onemonth -variable scipadupdatecheckinterval"
+            eval "$pad.filemenu.options.scipadupdates.checkforupdates add radiobutton \
+                [me "&Never"] \
+                 -value never -variable scipadupdatecheckinterval"
+        eval "$pad.filemenu.options.scipadupdates add cascade [me "&Internet connection"] \
+                   -menu $pad.filemenu.options.scipadupdates.connect"
+            menu $pad.filemenu.options.scipadupdates.connect -tearoff 0
+            eval "$pad.filemenu.options.scipadupdates.connect add checkbutton \
+                [me "Auto&detect proxy configuration (presence, host name and port)"] \
+                 -offvalue false -onvalue true -variable autodetectproxy \
+                 -command cb_menu_autodetectproxy "
+            eval "$pad.filemenu.options.scipadupdates.connect add command \
+                [me "&Set proxy name/IP and port"] [ca inputproxyhostandport]"
+            $pad.filemenu.options.scipadupdates.connect add separator
+            eval "$pad.filemenu.options.scipadupdates.connect add checkbutton \
+                [me "Use proxy &authentication"] \
+                 -offvalue false -onvalue true -variable proxyauthentication \
+                 -command cb_menu_useproxyauth "
+            eval "$pad.filemenu.options.scipadupdates.connect add command \
+                [me "Set &login and password"] [ca inputproxyauthenticationdata]"
+            eval "$pad.filemenu.options.scipadupdates.connect add checkbutton \
+                [me "&Remember authentication across sessions"] \
+                 -offvalue false -onvalue true -variable rememberauthentication "
 
     # windows menu
     menu $pad.filemenu.wind -tearoff 1 -title [mc "Opened Files"]
@@ -596,18 +648,16 @@ proc createmenues {} {
 # the bindings for the next 3 items need to invoke the item itself instead
 # of a proc -- therefore we leave them hardwired
     eval "$pad.filemenu.wind add command [me "&Maximize"] \
-               -command \"maximizebuffer\" -accelerator Ctrl+1 "
+            [ca {maximizebuffer}] "
     eval "$pad.filemenu.wind add command [me "&Split"] \
-               -command \"splitwindow vertical \\\"\\\" tile\" -accelerator Ctrl+2 "
+            [ca {splitwindow vertical "" tile}] "
     eval "$pad.filemenu.wind add command [me "S&plit (side by side)"] \
-               -command \"splitwindow horizontal \\\"\\\" tile\" -accelerator Ctrl+3 "
+            [ca {splitwindow horizontal "" tile}] "
     if {$Tk85} {
         eval "$pad.filemenu.wind add command [me "Sp&lit file"] \
-                   -command \"splitwindow vertical \\\"\\\" file\" \
-                   -accelerator Ctrl+Alt+2 "
+                   [ca {splitwindow vertical "" file}] "
         eval "$pad.filemenu.wind add command [me "Spl&it file (side by side)"] \
-                   -command \"splitwindow horizontal \\\"\\\" file\" \
-                   -accelerator Ctrl+Alt+3 "
+                   [ca {splitwindow horizontal "" file}] "
     }
     eval "$pad.filemenu.wind add command [me "Tile all &vertically"] \
                -command \"tileallbuffers vertical\" "
@@ -616,10 +666,23 @@ proc createmenues {} {
     eval "$pad.filemenu.wind add command [me "Space sashes &evenly"] \
                -command \"spaceallsashesevenly\" "
     $pad.filemenu.wind add separator
+    eval "$pad.filemenu.wind add command [me "Show previous buffer"] \
+               [ca {prevbuffer all}] "
+    eval "$pad.filemenu.wind add command [me "Show next buffer"] \
+               [ca {nextbuffer all}] "
+    eval "$pad.filemenu.wind add command [me "Switch focus to previous already visible buffer"] \
+               [ca {prevbuffer visible}] "
+    eval "$pad.filemenu.wind add command [me "Switch focus to next already visible buffer"] \
+               [ca {nextbuffer visible}] "
+    eval "$pad.filemenu.wind add command [me "Show previous hidden buffer in the current tile"] \
+               [ca {switchbuffersinpane "current" "backward"}] "
+    eval "$pad.filemenu.wind add command [me "Show next hidden buffer in the current tile"] \
+               [ca {switchbuffersinpane "current" "forward"}] "
+    $pad.filemenu.wind add separator
     set FirstBufferNameInWindowsMenu [expr {[$pad.filemenu.wind index last] + 1}]
     foreach ta $listoftextarea {
-        set winopened [gettaidfromwidgetname $ta]
-        addwindowsmenuentry $winopened $listoffile("$ta",displayedname)
+        set taid [gettaidfromwidgetname $ta]
+        addwindowsmenuentry $taid $listoffile("$ta",displayedname)
     }
     bind $pad.filemenu.wind <<MenuSelect>> {+showinfo_menu_wind %W}
 
@@ -633,14 +696,14 @@ proc createmenues {} {
     eval "$pad.filemenu.help add command [me "&About"] \
              -command aboutme -accelerator Shift+F1"
     eval "$pad.filemenu.help add command [me "Check for newer Scipad &versions"] \
-             -command {checkwebfornewerscipadversion}"
+             -command {userrequestcheckfornewerscipadversion}"
     $pad.filemenu.help add separator
     eval "$pad.filemenu.help add command [me "Change&log"] \
            -command {textbox [file join {$moduledir} changelog.txt] \
            \"[mc "Changes in the Scipad codebase"]\"}"
     eval "$pad.filemenu.help add command [me "&Bugs \& wishlist"] \
             -command {textbox [file join {$moduledir} BUGS] \
-             \"[mc "Scipad Known bugs"]\"}"
+             \"[mc "Scipad known bugs"]\"}"
     eval "$pad.filemenu.help add command [me "Adding &translations"] \
              -command {textbox [file join $msgsdir AddingTranslations.txt] \
               \"[mc "Adding Scipad Translations"]\"}"
@@ -649,6 +712,11 @@ proc createmenues {} {
 #    eval "$pad.filemenu.help add command \
 #            [me "&edit msg file"] \
 #            -command {openfile [file join $msgsdir \$lang.msg]}"
+    $pad.filemenu.help add separator
+    eval "$pad.filemenu.help add command [me "&Scipad website"] \
+             -command {invokebrowser $ScipadprojectatSourceForgeURL}"
+    eval "$pad.filemenu.help add command [me "&Report a Scipad bug"] \
+             -command {invokebrowser $ticketentrypointatScipadprojectatSourceForgeURL}"
 
     # now make the menu bar visible
     $pad configure -menu $pad.filemenu 
@@ -665,6 +733,9 @@ proc createmenues {} {
     # make the normal/disable state of uservar tooltips entry of the options menu
     # consistent with colorization enabling of user variables
     togglegreyuservartooltipsoptions
+
+    # enable/disable the proxy options menu entries
+    togglegreyproxyoptions
 }
 
 proc disablemenuesbinds {} {
@@ -685,7 +756,9 @@ proc disablemenuesbinds {} {
     # Windows menu entries
     set lasttoset [expr {$FirstBufferNameInWindowsMenu - 2}]
     for {set i 1} {$i<=$lasttoset} {incr i} {
-        $pad.filemenu.wind entryconfigure $i -state disabled
+        if {[$pad.filemenu.wind type $i] ne "separator"} {
+            $pad.filemenu.wind entryconfigure $i -state disabled
+        }
     }
     bind $pad <Control-Key-1> ""
     bind $pad <Control-Key-2> ""
@@ -715,7 +788,9 @@ proc restoremenuesbinds {} {
     # Windows menu entries
     set lasttoset [expr {$FirstBufferNameInWindowsMenu - 2}]
     for {set i 1} {$i<=$lasttoset} {incr i} {
-        $pad.filemenu.wind entryconfigure $i -state normal
+        if {[$pad.filemenu.wind type $i] ne "separator"} {
+            $pad.filemenu.wind entryconfigure $i -state normal
+        }
     }
     bind $pad <Control-Key-1> "$pad.filemenu.wind invoke 1"
     bind $pad <Control-Key-2> "$pad.filemenu.wind invoke 2"
@@ -1031,54 +1106,43 @@ proc filteroutmenuclones {listofwidgets} {
     return $nomenubar
 }
 
-proc concatmenues {menu1 menu2} {
-# make a menu from the items in menu1 and in menu2
-# the returned menu contains all items from both menues modulo the following:
+proc concatmenues {listofmenues} {
+# make a menu from the menues listed in $listofmenues
+# the returned menu contains all items from all menues modulo the following:
 #   1. the tearoff entry, if present, is removed
-#   2. the entries from menu2 are separated from the entries from menu1 by a
-#      separator
+#   2. the entries from menu_i are separated from the entries from menu_i+1
+#      by a separator
 #   3. cascade entries are not supported (thus ignored)
 #   4. underlines are removed
 #   5. shortcuts (accelerators) are removed (to avoid duplicates)
     global pad
     catch {destroy $pad.retmenu}
-    menu $pad.retmenu -tearoff 0
-    for {set i 0} {$i<=[$menu1 index last]} {incr i} {
-        if {[$menu1 type $i] == "command" || \
-            [$menu1 type $i] == "radiobutton" || \
-            [$menu1 type $i] == "checkbutton"} {
-            $pad.retmenu add [$menu1 type $i]
-            foreach optioninfo [$menu1 entryconfigure $i] {
-                foreach {optname synoptname classname defval curval} $optioninfo {
-                    $pad.retmenu entryconfigure [$pad.retmenu index last] $optname $curval
+    menu $pad.retmenu
+    foreach amenu $listofmenues {
+        for {set i 0} {$i<=[$amenu index last]} {incr i} {
+            if {[$amenu type $i] eq "command" || \
+                [$amenu type $i] eq "radiobutton" || \
+                [$amenu type $i] eq "checkbutton"} {
+                $pad.retmenu add [$amenu type $i]
+                foreach optioninfo [$amenu entryconfigure $i] {
+                    foreach {optname synoptname classname defval curval} $optioninfo {
+                        $pad.retmenu entryconfigure [$pad.retmenu index last] $optname $curval
+                    }
                 }
+                $pad.retmenu entryconfigure [$pad.retmenu index last] -accelerator "" -underline -1
+            } elseif {[$amenu type $i] eq "separator"} {
+                $pad.retmenu add separator
+            } elseif {[$amenu type $i] eq "tearoff"} {
+                # cascade items not supported
+                # tearoff item ignored
             }
-            $pad.retmenu entryconfigure [$pad.retmenu index last] -accelerator "" -underline -1
-        } elseif {[$menu1 type $i] == "separator"} {
-            $pad.retmenu add separator
-        } else {
-            # cascade items not supported
-            # tearoff item ignored
         }
+        $pad.retmenu add separator
     }
-    $pad.retmenu add separator
-    for {set i 0} {$i<=[$menu2 index last]} {incr i} {
-        if {[$menu2 type $i] == "command" || \
-            [$menu2 type $i] == "radiobutton" || \
-            [$menu2 type $i] == "checkbutton"} {
-            $pad.retmenu add [$menu2 type $i]
-            foreach optioninfo [$menu2 entryconfigure $i] {
-                foreach {optname synoptname classname defval curval} $optioninfo {
-                    $pad.retmenu entryconfigure [$pad.retmenu index last] $optname $curval
-                }
-            }
-            $pad.retmenu entryconfigure [$pad.retmenu index last] -accelerator "" -underline -1
-        } elseif {[$menu2 type $i] == "separator"} {
-            $pad.retmenu add separator
-        } else {
-            # cascade items not supported
-        }
-    }
+    # remove the spurious separator at the bottom of the result menu
+    $pad.retmenu delete end
+    # explicitely remove the tearoff entry
+    $pad.retmenu configure -tearoff 0
     return $pad.retmenu
 }
 
@@ -1089,8 +1153,92 @@ proc togglegreyuservartooltipsoptions {} {
 # tooltips in the options menu, depending on the value of $colorizeuservars
     global colorizeuservars pad MenuEntryId
     if {$colorizeuservars} {
-        $pad.filemenu.options entryconfigure $MenuEntryId($pad.filemenu.options.[mcra "User &variables tooltips"]) -state normal
+        $pad.filemenu.options entryconfigure \
+                $MenuEntryId($pad.filemenu.options.[mcra "User &variables tooltips"]) \
+                -state normal
     } else {
-        $pad.filemenu.options entryconfigure $MenuEntryId($pad.filemenu.options.[mcra "User &variables tooltips"]) -state disabled
+        $pad.filemenu.options entryconfigure \
+                $MenuEntryId($pad.filemenu.options.[mcra "User &variables tooltips"]) \
+                -state disabled
+    }
+}
+
+proc togglegreyproxyoptions {} {
+# grey out as required the Internet connection sub-menu entries in the options menu
+
+    global pad MenuEntryId internetpackagesloaded
+    global useaproxy autodetectproxy proxyauthentication rememberauthentication
+
+    if {!$internetpackagesloaded} {
+        $pad.filemenu.options entryconfigure \
+                $MenuEntryId($pad.filemenu.options.[mcra "Scipad &updates"]) \
+                -state disabled
+        # "Check for newer Scipad versions" is not greyed out, since a message
+        # box will tell the user that required packages could not be found
+        return
+    }
+
+    if {$useaproxy} {
+
+        # a proxy was either autodetected or manually set
+
+        # if autodetect is geared in, one should not be able to set host name
+        # and port manually (clearer for the user about what info is really used
+        # for the connection)
+        if {$autodetectproxy} {
+            $pad.filemenu.options.scipadupdates.connect entryconfigure \
+                    $MenuEntryId($pad.filemenu.options.scipadupdates.connect.[mcra "&Set proxy name/IP and port"]) \
+                    -state disabled
+        } else {
+            $pad.filemenu.options.scipadupdates.connect entryconfigure \
+                    $MenuEntryId($pad.filemenu.options.scipadupdates.connect.[mcra "&Set proxy name/IP and port"]) \
+                    -state normal
+        }
+
+        # use of authentication is possible for any proxy, be it autodetected or not
+        $pad.filemenu.options.scipadupdates.connect entryconfigure \
+                $MenuEntryId($pad.filemenu.options.scipadupdates.connect.[mcra "Use proxy &authentication"]) \
+                -state normal
+
+        # if proxy authentication is requested, then ungrey the two related items
+        if {$proxyauthentication} {
+            $pad.filemenu.options.scipadupdates.connect entryconfigure \
+                    $MenuEntryId($pad.filemenu.options.scipadupdates.connect.[mcra "Set &login and password"]) \
+                    -state normal
+            $pad.filemenu.options.scipadupdates.connect entryconfigure \
+                    $MenuEntryId($pad.filemenu.options.scipadupdates.connect.[mcra "&Remember authentication across sessions"]) \
+                    -state normal
+        } else {
+            $pad.filemenu.options.scipadupdates.connect entryconfigure \
+                    $MenuEntryId($pad.filemenu.options.scipadupdates.connect.[mcra "Set &login and password"]) \
+                    -state disabled
+            set rememberauthentication false
+            $pad.filemenu.options.scipadupdates.connect entryconfigure \
+                    $MenuEntryId($pad.filemenu.options.scipadupdates.connect.[mcra "&Remember authentication across sessions"]) \
+                    -state disabled
+        }
+
+    } else {
+
+        # $useaproxy is false, i.e. autodetection did not find any proxy
+        # therefore Scipad supposes the Internet connection is direct
+        # and all options are greyed but "Autodetect proxy"
+        # "Use authentication" and "Rmemeber authentication" are unset so
+        # that it's clearer in the menu that no proxy will be used, and so
+        # that Scipad will not save login/password in the preferences file
+        $pad.filemenu.options.scipadupdates.connect entryconfigure \
+                $MenuEntryId($pad.filemenu.options.scipadupdates.connect.[mcra "&Set proxy name/IP and port"]) \
+                -state disabled
+        set proxyauthentication false
+        $pad.filemenu.options.scipadupdates.connect entryconfigure \
+                $MenuEntryId($pad.filemenu.options.scipadupdates.connect.[mcra "Use proxy &authentication"]) \
+                -state disabled
+        $pad.filemenu.options.scipadupdates.connect entryconfigure \
+                $MenuEntryId($pad.filemenu.options.scipadupdates.connect.[mcra "Set &login and password"]) \
+                -state disabled
+        set rememberauthentication false
+        $pad.filemenu.options.scipadupdates.connect entryconfigure \
+                $MenuEntryId($pad.filemenu.options.scipadupdates.connect.[mcra "&Remember authentication across sessions"]) \
+                -state disabled
     }
 }

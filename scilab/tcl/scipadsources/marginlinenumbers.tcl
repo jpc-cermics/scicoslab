@@ -24,16 +24,24 @@
 # See the file scipad/license.txt
 #
 
+#####################################################################
+# Note: maybe the canvas approach, as opposed
+#       to the text widget approach used here,
+#       has definite advantages
+# <TODO> Check the canvas approach here and give it a try:
+#    http://wiki.tcl.tk/20916
+#    http://groups.google.com/group/comp.lang.tcl/browse_thread/thread/a18c3ee98542d2fb
+#####################################################################
+
 proc updatelinenumbersmargin {ta} {
     global linenumberstype
     if {[colorizationinprogress nomessage]} {
         return
     }
-    if {$linenumberstype == "physical"} {
-        updatelinenumbersmargin_physical $ta
-    } else {
-        # $linenumberstype == "logical"
-        updatelinenumbersmargin_logical $ta
+    switch -- $linenumberstype {
+        "physical"                {updatelinenumbersmargin_physical $ta}
+        "logical"                 -
+        "logical_ignorecontlines" {updatelinenumbersmargin_logical $ta}
     }
 }
 
@@ -78,13 +86,13 @@ proc updatelinenumbersmargin_physical {ta} {
 # might be better than mine, however the line numbers are just literally
 # inserted at beginnings of lines, so copy & paste of multiple lines
 # would need toggling line numbers off first)
-    global linenumbersmargins
+    global linenumbersmargin
 
-    # assert: when entering this proc, we have $linenumbersmargins != "hide"
+    # assert: when entering this proc, we have $linenumbersmargin ne "hide"
 
     # assert: when entering this proc, [isdisplayed $ta] is true
 
-    set tamargin [getpaneframename $ta].margin
+    set tamargin [getpaneframename $ta].marginln
 
     # start modifying margin content
     $tamargin configure -state normal
@@ -127,7 +135,7 @@ proc updatelinenumbersmargin_physical {ta} {
             # stop immediately writing line numbers in the margin
             break
         }
-        if {$linenumbersmargins == "right"} {
+        if {$linenumbersmargin eq "right"} {
             set spacepad [string repeat " " [expr {$nbyendchar - [string length $linenum]}]]
         } else {
             # spacepad is the empty string
@@ -188,7 +196,10 @@ proc doupdatelinenumbersmargin_logical {ta} {
 # Algorithm is quite the same as in proc updatelinenumbersmargin_physical
 # but has been adapted to display logical line numbers and dealing with
 # special cases at functions boundary lines
-# wrapped lines and Scilab continued lines are properly taken into account
+# the logical line numbers displayed take the continued lines into account
+# if $linenumberstype eq "logical", or continued lines are counted the same
+# as any other line if $linenumberstype eq "logical_ignorecontlines"
+# wrapped lines are properly taken into account in any case
 #
 # note 1: the algorithm does not deal with the case of functions defined
 #         multiple times in the same buffer - line numbering will be wrong
@@ -213,9 +224,10 @@ proc doupdatelinenumbersmargin_logical {ta} {
 #              than doupdatelinenumbersmargin_logical
 
     global listoffile
-    global linenumbersmargins
+    global linenumbersmargin
+    global linenumberstype
 
-    # assert: when entering this proc, we have $linenumbersmargins != "hide"
+    # assert: when entering this proc, we have $linenumbersmargin != "hide"
 
     # assert: when entering this proc, [isdisplayed $ta] is true
 
@@ -224,7 +236,7 @@ proc doupdatelinenumbersmargin_logical {ta} {
         return
     }
 
-    set tamargin [getpaneframename $ta].margin
+    set tamargin [getpaneframename $ta].marginln
 
     # start modifying margin content
     $tamargin configure -state normal
@@ -251,7 +263,11 @@ proc doupdatelinenumbersmargin_logical {ta} {
 
     # initialization values
     set contlinesindexstop [$ta index @0,0]
-    set nbcontlinesbefore [countcontlines $ta "1.0" $contlinesindexstop]
+    if {$linenumberstype eq "logical"} {
+        set nbcontlinesbefore [countcontlines $ta "1.0" $contlinesindexstop]
+    } else {
+        set nbcontlinesbefore 0
+    }
     set allfunctionsareas [getallfunctionsareasintextarea $ta]
     set pos [$ta index @$winfowidth,0]
     set posinlastiteration -1.0
@@ -259,11 +275,16 @@ proc doupdatelinenumbersmargin_logical {ta} {
     if {[lindex $funandlineandnest 0] ne ""} {
         foreach {currentfunname prevline_p1 curnestlevel} $funandlineandnest {}
     } else {
-        # we're out of any function and displaying logical line numbers,
-        # thus physical line numbers in the textarea must be corrected
-        # according to the number of previous continued lines
-        # $contlinesindexstop is maintained to avoid the costly call to
-        # [countcontlines $ta "1.0" ...] i.e. from the beginning of the textarea
+        # we're out of any function and displaying logical line numbers,thus:
+        # if $linenumberstype eq "logical":
+        #   physical line numbers in the textarea must be corrected
+        #   according to the number of previous continued lines
+        #   $contlinesindexstop is maintained to avoid the costly call to
+        #   [countcontlines $ta "1.0" ...] i.e. from the beginning of the textarea
+        # if $linenumberstype eq "logical_ignorecontlines"
+        #   continued lines are ignored thus physical line numbers in the textarea
+        #   must be displayed unchanged, which is achieved since $nbcontlinesbefore
+        #   is zero (see the "if" on $linenumberstype above)
         set currentfunname ""
         scan $contlinesindexstop "%d." prevline_p1
         set prevline_p1 [expr {$prevline_p1 - $nbcontlinesbefore}]
@@ -333,12 +354,20 @@ proc doupdatelinenumbersmargin_logical {ta} {
             }
 
         } else {
-            # we're out of any function and displaying logical line numbers,
-            # thus physical line numbers in the textarea must be corrected
-            # according to the number of previous continued lines
+            # we're out of any function and displaying logical line numbers, thus:
+            # if $linenumberstype eq "logical":
+            #   physical line numbers in the textarea must be corrected
+            #   according to the number of previous continued lines
+            # if $linenumberstype eq "logical_ignorecontlines"
+            #   continued lines are ignored thus physical line numbers in the textarea
+            #   must be displayed unchanged
             set newcontlinesindexstop [$ta index @0,$curheight]
             scan $newcontlinesindexstop "%d." linenum
-            incr nbcontlinesbefore [countcontlines $ta $contlinesindexstop $newcontlinesindexstop]
+            if {$linenumberstype eq "logical"} {
+                incr nbcontlinesbefore [countcontlines $ta $contlinesindexstop $newcontlinesindexstop]
+            } else {
+                # nothing to do, nbcontlinesbefore keeps its value (zero)
+            }
             set linenum [expr {$linenum - $nbcontlinesbefore}]
             set contlinesindexstop $newcontlinesindexstop
             set curnestlevel 0
@@ -390,10 +419,10 @@ proc doupdatelinenumbersmargin_logical {ta} {
 
         # pad with spaces according to alignment and nesting level,
         # and display line numbers in the margin
-        if {$linenumbersmargins == "right"} {
+        if {$linenumbersmargin eq "right"} {
             set spacepad [string repeat " " [expr {$nbyendchar * ( $curnestlevel + 1 ) - [string length $linenum]}]]
         } else {
-            # $linenumbersmargins == "left"
+            # $linenumbersmargin eq "left"
             set spacepad [string repeat " " [expr {$nbyendchar * $curnestlevel}]]
         }
         $tamargin insert end "$spacepad$linenum\n"
@@ -429,34 +458,39 @@ proc doupdatelinenumbersmargin_logical {ta} {
     }
 }
 
-proc togglelinenumbersmargins {} {
+proc togglelinenumbersmargin {} {
 # for all visible textareas, show or hide line numbers in a textarea margin
-# when entering this proc, $linenumbersmarginsmenusetting has the newly
-# selected value in the options menu, and $linenumbersmargins is the old
+# when entering this proc, $linenumbersmarginmenusetting has the newly
+# selected value in the options menu, and $linenumbersmargin is the old
 # value
-    global linenumbersmargins linenumbersmarginsmenusetting
+# note: the reason why there is both linenumbersmargin and linenumbersmarginmenusetting
+#       is that this allows to make checks in this proc, which implements some
+#       sort of very basic state machine, in turn allowing for not bothering to 
+#       check $linenumbersmargin in proc showlinenumbersmargin and hidelinenumbersmargin
+
+    global linenumbersmargin linenumbersmarginmenusetting
 
     # nothing to do if the selected option is the same as the old one
-    if {$linenumbersmargins == $linenumbersmarginsmenusetting} {
+    if {$linenumbersmargin eq $linenumbersmarginmenusetting} {
         return
     }
 
-    if {$linenumbersmargins == "hide"} {
+    if {$linenumbersmargin eq "hide"} {
         # from "hide" to "left" or "right"
-        showlinenumbersmargins
-    } elseif {$linenumbersmarginsmenusetting == "hide"} {
+        showlinenumbersmargin
+    } elseif {$linenumbersmarginmenusetting eq "hide"} {
         # from "left" or "right" to "hide"
-        hidelinenumbersmargins
+        hidelinenumbersmargin
     } else {
         # from "left" to "right", or from "right" to "left"
-        hidelinenumbersmargins ; update idletasks
-        showlinenumbersmargins
+        hidelinenumbersmargin ; update idletasks
+        showlinenumbersmargin
     }
 
-    set linenumbersmargins $linenumbersmarginsmenusetting
+    set linenumbersmargin $linenumbersmarginmenusetting
 }
 
-proc showlinenumbersmargins {} {
+proc showlinenumbersmargin {} {
 # for all visible textareas, show line numbers in a textarea margin
     global listoftextarea
     foreach ta $listoftextarea {
@@ -469,29 +503,31 @@ proc showlinenumbersmargins {} {
 proc addlinenumbersmargin {ta} {
 # create a textarea margin where line numbers will be displayed
     global textFont bgcolors fgcolors
+    global modifiedlinemargin
     foreach c1 "$bgcolors $fgcolors" {global $c1}
 
     set tapwfr [getpaneframename $ta]
+    set tamargin $tapwfr.marginln
 
     # margin for line numbers
     # -width 1 ensures that the bottom scrollbar shows up
     # whatever the size of the textarea
     # the correct -width is anyway set in proc updatelinenumbersmargin
-    text $tapwfr.margin -bd 0 -font $textFont \
+    text $tamargin -bd 0 -highlightthickness 0 -font $textFont \
             -background $BGLNMARGCOLOR -foreground $FGLNMARGCOLOR \
             -height 1 -width 1 -takefocus 0 -state disabled -cursor draft_large
 
     # let the user think he cannot select in the margin
-    $tapwfr.margin configure -selectbackground [$tapwfr.margin cget -background]
-    $tapwfr.margin configure -selectforeground [$tapwfr.margin cget -foreground]
-    $tapwfr.margin configure -selectborderwidth 0
+    $tamargin configure -selectbackground [$tamargin cget -background]
+    $tamargin configure -selectforeground [$tamargin cget -foreground]
+    $tamargin configure -selectborderwidth 0
 
     # define bindings to allow selection of text lines from the margin displaying
     # the line numbers
     # this is achieved by defining bindings for the margin that execute
     # the corresponding Text class binding, but for the textarea widget, not for
     # the margin itself
-    bind $tapwfr.margin <Button-1> { \
+    bind $tamargin <Button-1> { \
             set ta [gettafromwidget [winfo parent %W]] ; \
             if {[info exists listoffile("$ta",fullname)]} { \
                 focustextarea $ta ; \
@@ -506,7 +542,7 @@ proc addlinenumbersmargin {ta} {
     # before a new one gets launched - otherwise multiple instances of tk::TextAutoScan
     # start running in parallel and become therefore impossible to stop (tk::CancelRepeat)
     # because only one afterId is stored in tk::Priv(afterId)
-    bind $tapwfr.margin <Button1-Motion> { \
+    bind $tamargin <Button1-Motion> { \
             set ta [gettafromwidget [winfo parent %W]] ; \
             if {[info exists listoffile("$ta",fullname)]} { \
                 eval [string map [list %%W $ta %%x 0 %%y %y] [bind Text <Button1-Motion>]] ; \
@@ -515,13 +551,13 @@ proc addlinenumbersmargin {ta} {
                 focustextarea $ta ; \
             } ; break ; \
           }
-    bind $tapwfr.margin <Shift-1> { \
+    bind $tamargin <Shift-1> { \
             set ta [gettafromwidget [winfo parent %W]] ; \
             if {[info exists listoffile("$ta",fullname)]} { \
                 eval [string map [list %%W $ta %%x 0 %%y %y] [bind Text <Shift-1>]] ; \
             } ; break ; \
           }
-    bind $tapwfr.margin <ButtonRelease-1> { \
+    bind $tamargin <ButtonRelease-1> { \
             set ta [gettafromwidget [winfo parent %W]] ; \
             if {[info exists listoffile("$ta",fullname)]} { \
                 eval [string map [list %%W $ta %%x %x %%y %y] [bind Text <ButtonRelease-1>]] ; \
@@ -530,20 +566,25 @@ proc addlinenumbersmargin {ta} {
           }
 
     # prevent unwanted Text class bindings from triggering
-    bind $tapwfr.margin <Button-3> {break}
-    bind $tapwfr.margin <Shift-Button-3> {break}
-    bind $tapwfr.margin <Control-Button-3> {break}
-    bind $tapwfr.margin <ButtonRelease-2> {break}
-    bind $tapwfr.margin <Button-2> {break}
-    bind $tapwfr.margin <MouseWheel> {break}
+    bind $tamargin <Button-3> {break}
+    bind $tamargin <Shift-Button-3> {break}
+    bind $tamargin <Control-Button-3> {break}
+    bind $tamargin <ButtonRelease-2> {break}
+    bind $tamargin <Button-2> {break}
+    bind $tamargin <MouseWheel> {break}
 
-    pack $tapwfr.margin -in $tapwfr.topleft -before $ta -side left \
-            -expand 0 -fill both -padx 2
+    pack $tamargin -in $tapwfr.topleft -before $ta -side left \
+            -expand 0 -fill both -padx 0
+
+    # ensure this margin is the leftmost margin
+    if {[winfo exists $tapwfr.propagationoffframe]} {
+        pack configure $tamargin -before $tapwfr.propagationoffframe
+    }
 
     updatelinenumbersmargin $ta
 }
 
-proc hidelinenumbersmargins {} {
+proc hidelinenumbersmargin {} {
 # for all visible textareas, hide line numbers from the textarea margin
     global listoftextarea
     foreach ta $listoftextarea {
@@ -556,14 +597,20 @@ proc hidelinenumbersmargins {} {
 proc removelinenumbersmargin {ta} {
 # remove a textarea margin where line numbers are displayed
     set tapwfr [getpaneframename $ta]
-    pack forget $tapwfr.margin
-    destroy $tapwfr.margin
+    pack forget $tapwfr.marginln
+    destroy $tapwfr.marginln
 }
 
 proc togglelinenumberstype {} {
-# for all visible textareas, switch between physical and logical line numbers
+# for all visible textareas, switch the type of line numbers
 # in a textarea margin
-    global linenumberstype pad
-    hidelinenumbersmargins ; update idletasks
-    showlinenumbersmargins
+    hidelinenumbersmargin ; update idletasks
+    showlinenumbersmargin
+    # keyposn needed to update the logical line number in the
+    # status bar, which may change when switching between the
+    # two logical line numbers schemes
+    keyposn [gettextareacur]
+    # if the breakpoints gui is open, the displayed line numbers
+    # may need to be updated
+    switchdisplayedlinenumbersinbptsgui
 }

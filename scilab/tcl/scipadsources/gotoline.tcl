@@ -63,7 +63,8 @@ proc gotoline {} {
     # Create dialog geometry and pack widgets
     set gotln $pad.gotln
     catch {destroy $gotln}
-    toplevel $gotln
+    toplevel $gotln -class Dialog
+    wm transient $gotln $pad
     wm withdraw $gotln
     setscipadicon $gotln
     wm title $gotln [mc "Goto Line?"]
@@ -165,6 +166,13 @@ proc gotoline {} {
 
     # validation of the line number entry to prevent the user to enter nasty things
     $gotln.f1.en1 configure -validate all -vcmd "updateOKbuttonstategoto $gotln %P"
+
+    # if there is exactly one function, then preselect it
+    # the test on $funtogoto is here to make this happen only the first
+    # time the gotoline is opened
+    if {[llength $allfunnames] == 1 && [stringifyfunid $funtogoto] eq $unklabel} {
+        $gotln.f2.combo select 0
+    }
 }
 
 proc updatefuntogotowithselectedfunincombo {comboname selectedvalue} {
@@ -229,6 +237,7 @@ proc dogotoline {{physlogic_ "useglobals"} {linetogo_ ""} {curfileorfun_ ""} {fu
 # global variables below (this is required and sufficient)
 
     global physlogic linetogo curfileorfun funtogoto
+    global linenumberstype
 
     # if no input parameter is given, use the globals
     if {$physlogic_ == "useglobals"} {
@@ -257,7 +266,12 @@ proc dogotoline {{physlogic_ "useglobals"} {linetogo_ ""} {curfileorfun_ ""} {fu
             while {$linetogo_ != $curlogicline && [$ta compare $curphysline < $endpos]} {
                 incr offset
                 set curphysline [$ta index "$offset.0"]
-                set contlines [countcontlines $ta 1.0 $curphysline]
+                if {$linenumberstype eq "logical"} {
+                    set contlines [countcontlines $ta 1.0 $curphysline]
+                } else {
+                    # $linenumberstype eq "logical_ignorecontlines"
+                    set contlines 0
+                }
                 set curlogicline [$ta index "$curphysline - $contlines l"]
             }
             $ta mark set insert $curphysline
@@ -286,9 +300,14 @@ proc dogotoline {{physlogic_ "useglobals"} {linetogo_ ""} {curfileorfun_ ""} {fu
             } else {
                 # target line is after the beginning of the function definition
                 if {[lindex $infun 0] != [lindex $funtogoto_ 0]} {
-                    # target line is after the end of the function definition,
-                    # we will jump to the start of the function definition instead
-                    showinfo [mc "Outside of function definition"]
+                    # target line is either after the end of the function definition,
+                    # or we're going to line 1 of a function nested in another one (with
+                    # indentation)
+                    # we will jump to the start of the function definition in both cases
+                    # but the showinfo message shall show up only in the first case
+                    if {$linetogo_ != 1} {
+                        showinfo [mc "Outside of function definition"]
+                    }
                     set absoluteline [$textarea index [lindex $funtogoto_ 2]]
                 } else {
                     # target position is between function and endfunction lines (inclusive)
@@ -308,7 +327,12 @@ proc dogotoline {{physlogic_ "useglobals"} {linetogo_ ""} {curfileorfun_ ""} {fu
             set nbcl 0
             while {[expr {$offset - $nbcl + 1}] != $linetogo_} {
                 incr offset
-                set nbcl [countcontlines $textarea $funstart "$funstart + $offset l"]
+                if {$linenumberstype eq "logical"} {
+                    set nbcl [countcontlines $textarea $funstart "$funstart + $offset l"]
+                } else {
+                    # $linenumberstype eq "logical_ignorecontlines"
+                    set nbcl 0
+                }
             }
             set infun [whichfun [$textarea index "$funstart + $offset l"] $textarea]
             if {[lindex $infun 0] == [lindex $funtogoto_ 0]} {

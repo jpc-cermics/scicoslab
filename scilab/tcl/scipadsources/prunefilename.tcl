@@ -292,9 +292,9 @@ proc CreateUnambiguousPrunedNames {talist} {
     set completetalist $talist
     set ta1 [lindex $talist [expr {[llength $talist] - 1}]]
     set talist [lreplace $talist end end]
-    set leveltokeep "true"
+    set leveltokeep true
     set nleveltokeep 0
-    while {$leveltokeep == "true"} {
+    while {$leveltokeep} {
         incr nleveltokeep
         foreach ta $talist {
             incr ind("$ta") -1
@@ -303,7 +303,7 @@ proc CreateUnambiguousPrunedNames {talist} {
         set tocompare [lindex $elts("$ta1") $ind("$ta1")]
         foreach ta $talist {
             if { [lindex $elts("$ta") $ind("$ta")] != $tocompare } {
-                set leveltokeep "false"
+                set leveltokeep false
             }
         }
     }

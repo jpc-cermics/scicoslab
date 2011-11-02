@@ -149,3 +149,100 @@ if {0} {
     wm resizable $tbox 1 1
     wm deiconify $tbox
 }
+
+proc followlink {ta x y} {
+# get the url that the mouse cursor is currently hovering
+# and invoke the external browser with this url as parameter
+    global mouseoverlink words
+
+    # the content of the variable mouseoverlink is a string starting
+    # by "mouseover" immediately followed by a text tag name
+    set nbmatched [scan $mouseoverlink "mouseover%s" tagname]
+    if {$nbmatched <= 0} {
+        # should only happen when no link was hovered before,
+        # (in this case $mouseoverlink is "" as set in defaults.tcl)
+        return
+    }
+
+    # get the tagged text, this is the link to follow
+    set linkrange [$ta tag prevrange $tagname @$x,$y]
+    foreach {sta sto} $linkrange {}
+    set linkedtext [$ta get $sta $sto]
+
+    switch -- $mouseoverlink {
+
+        mouseoverurl {
+            invokebrowser $linkedtext
+        }
+
+        mouseoverlibfun -
+
+        mouseoverscicos {
+            opensourcecommand $tagname $linkedtext
+        }
+
+        mouseoveruserfun {
+            set nameinitial [string range $linkedtext 0 0]
+            set candidates $words(scilab.userfun.$nameinitial)
+            for {set i 0} {$i<[llength $candidates]} {incr i} {
+                if {[lindex [lindex $candidates $i] 0] eq $linkedtext} {
+                    # after idle needed to execute first the binding on
+                    # <ButtonRelease-1>, which repositions the insert cursor
+                    # and would mask the gotoline result otherwise
+                    after idle "dogotoline physical 1 function [list [lindex $candidates $i]]"
+                    break
+                }
+            }
+        }
+
+        default {
+            # should never happen, unless programming error
+            return
+        }
+
+    }
+}
+
+proc invokebrowser {url} {
+# launch an internet browser with $url
+# this proc was adapted from Cameron Laird's original version
+# at  http://wiki.tcl.tk/557
+
+    global pad tcl_platform
+
+    switch $tcl_platform(platform) {
+        "windows" {
+                   set command "[auto_execok start] {} [list $url]"
+                  }
+        "unix"   {
+                   foreach browser {firefox mozilla netscape iexplorer opera lynx
+                                    rekonq epiphany galeon konqueror amaya
+                                    browsex links elinks w3m mosaic} {
+                       set executable [auto_execok $browser]
+                       if {[string length $executable]} {
+                           set command [list $executable $url]
+                           break
+                       }
+                   }
+                  }
+        "default" {
+                  }
+    }
+
+    if {[info exists command]} {
+        if {[catch {eval exec "$command" &} err]} {
+            set tit [mc "View URL"]
+            set mes [mc "An error happened when launching your browser."]
+            append mes "\n\n" [mc "Command launched:"] "\n    " $command
+            append mes "\n\n" [mc "Error message:"] "\n    " $err
+            tk_messageBox -message $mes -icon error -title $tit -type ok -parent $pad
+        } else {
+            # do nothing: everything is OK!
+        }
+    } else {
+        set tit [mc "View URL"]
+        set mes [mc "Sorry, no browser found for platform:"]
+        append mes " $tcl_platform(os), $tcl_platform(platform)"
+        tk_messageBox -message $mes -icon error -title $tit -type ok -parent $pad
+    }
+}

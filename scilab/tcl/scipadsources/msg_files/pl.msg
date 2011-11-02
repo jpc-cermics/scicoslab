@@ -39,6 +39,8 @@
 ::msgcat::mcset pl "Untitled" "BezNazwy"
 ::msgcat::mcset pl "Close" "Zamknij"
 ::msgcat::mcset pl "&Close" "&Zamknij"
+::msgcat::mcset pl "Revert confirm?" "Potwierdzenie przywr\u00F3cenia"
+::msgcat::mcset pl "replacements done" "Zamienianie zako\u0144czone"
 
 
 # colorize.tcl
@@ -191,7 +193,6 @@
                    mog\u0142a ulec zmianie. Czy chcesz zapisa\u0107 zmiany?"
 ::msgcat::mcset pl "Revert" "Przywr\u00F3ci\u0107 do wersji zapisanej w pliku"
 ::msgcat::mcset pl "to saved?" "?"
-::msgcat::mcset pl "Revert Confirm?" "Potwierdzenie przywr\u00F3cenia"
 
 
 # findreplace.tcl
@@ -199,7 +200,6 @@
 ::msgcat::mcset pl "could not be found in" "nie zosta\u0142 znaleziony w"
 ::msgcat::mcset pl "could not be found in any of the opened files !"\
                    "nie zosta\u0142 znaleziony, w \u017Cadnym otwartym pliku !"
-::msgcat::mcset pl "replacements done" "Zamienianie zako\u0144czone"
 ::msgcat::mcset pl "Find" "Znajd\u017A"
 ::msgcat::mcset pl "No match found in the selection for"\
                    "Nie znaleziono w zaznaczeniu"
@@ -227,7 +227,6 @@
 ::msgcat::mcset pl "In directory:" "W katalogu :"
 ::msgcat::mcset pl "Back at the first file searched!"\
                    "Powr\u00F3cono do pierwszego przeszukiwanego pliku!"
-::msgcat::mcset pl "No more matches" "Nie znaleziono nic pasuj\u0105cego"
 
 
 # findinfiles.tcl
@@ -280,7 +279,7 @@
                   "Autorem szwedzkiej\
                    lokalizacji jest Lindholm 2005.\n Norweskej lokalizacji\
                    jest Torbj\u0159rn Pettersen 2005.\n Niemieckiej lokalizacji\
-                   jest Dirk Reusch 2005.\n Polskiej lokalizacji jest\
+                   jest Dirk Reusch 2005-2010.\n Polskiej lokalizacji jest\
                    Bartosz Kosiorek 2005."
 
 
@@ -537,7 +536,7 @@
 ::msgcat::mcset pl "BREAKPOINTCOLOR" "Pu\u0142apki"
 ::msgcat::mcset pl "LFUNCOLOR" "Funkcji bibliotecznych"
 ::msgcat::mcset pl "PDEFCOLOR" "Predefiniowanych zmiennych"
-::msgcat::mcset pl "FOUNDTEXTCOLOR" "Znalezionego tekstu"
+::msgcat::mcset pl "CURFOUNDTEXTCOLOR" "Znalezionego tekstu"
 
 
 #overriding tcl-core dialogs (many are actually already found in

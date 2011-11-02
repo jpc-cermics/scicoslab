@@ -58,6 +58,23 @@ proc knowntypes {} {
     return $types
 }
 
+proc knownextensions {} {
+# return a flat list of all known extensions (not including *.* nor *)
+# limited to the extension only (i.e. .xyz and not *.xyz)
+# this is achieved by parsing the output of knowntypes, which is perhaps
+# a bit more work than hardcoding the result, but it's more generic
+    set exts [list ]
+    foreach kntype [knowntypes] {
+        foreach {typename listofextensions} $kntype {}
+        foreach ext $listofextensions {
+            if {$ext ne "*.*" && $ext ne "*"} {
+                lappend exts [string range $ext 1 end]
+            }
+        }
+    }
+    return $exts
+}
+
 proc extenstoknowntypes {exttomatch} {
 # given a file extension (including the leading dot) $exttomatch such as .xzy
 # return the localized name of the file type from the known types
@@ -466,4 +483,31 @@ proc escapequotes {filename} {
     set esc_f [string map {' ''} $filename]
     set esc_f [string map {\" \"\"} $esc_f]
     return $esc_f
+}
+
+proc expandSCI {filepath} {
+# if $filepath starts with SCI, replace SCI in $filepath by
+# the full Scilab installation path and return the modified filepath
+# (and ditto for SCIHOME)
+# otherwise return the unmodified $filepath
+    global env
+    if {$filepath eq "SCI"} {
+        set filepath $env(SCIINSTALLPATH)
+    } else {
+        set startchars [string range $filepath 0 3]
+        if {($startchars eq {SCI/}) || ($startchars eq {SCI\\})} {
+            set filepath [file join $env(SCIINSTALLPATH) [string range $filepath 4 end]]
+        } else {
+            if {$filepath eq "SCIHOME"} {
+                set filepath $env(SCIHOME)
+            } else {
+                set startchars [string range $filepath 0 6]
+                if {($startchars eq {SCIHOME/}) || ($startchars eq {SCIHOME\\})} {
+                    set filepath [file join $env(SCIHOME) [string range $filepath 7 end]]
+                } else {
+                }
+            }
+        }
+    }
+    return $filepath
 }

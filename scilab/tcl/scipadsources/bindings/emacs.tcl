@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2010 - Francois Vogel
+#  Copyright (C) 2004-2011 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -62,13 +62,13 @@ sbind Text <Control-f> {} ; # avoids selection deletion on find box open
 sbind $pad <Control-x><Control-f> {showopenwin currenttile}
 sbind $pad <Control-Key-4> {showopenwin horizontal}
 sbind $pad <Control-Key-5> {showopenwin vertical}
+sbind $pad <Control-Key-6> {opensourceof}
 
 sbind Text <Control-underscore> {undo [gettextareacur]}
 sbind Text <Control-Z> {redo [gettextareacur]}
 
 #sbind $pad <Control-f> {findtextdialog find}
 sbind $pad <Alt-percent> {findtextdialog replace}
-sbind $pad <F3> {findnext}
 
 sbind Text <Control-w> {cuttext normal}
 sbind Text <Control-W> {cuttext block}
@@ -94,7 +94,7 @@ sbind Text <Control-x><h> {selectall}
 sbind $pad <Control-x><Key-k> {closecurfile yesnocancel}
 sbind Text <Control-x><Key-k> {closecurfile yesnocancel; break}
 #sbind $pad <Control-x><Control-f> {filesetasnew}
-sbind $pad <Control-x><Control-c> {idleexitapp_yesnocancel}
+sbind $pad <Control-x><Control-c> {exitapp_yesnocancel}
 sbind $pad <Control-g> {gotoline}
 #sbind $pad <Control-p> {selectprint [gettextareacur]}
 sbind $pad <Control-P> {printsetup}
@@ -105,14 +105,7 @@ sbind $pad <Control-m> {CommentSel}
 sbind $pad <Control-M> {UnCommentSel}
 sbind $pad <Control-Alt-m> {togglecomments}
 
-#sbind $pad <Control-l> {execfile}
-#sbind $pad <Control-L> {execallfiles}
-
 sbind $pad <Alt-exclam> {execselection}
-
-sbind Text <Button-3> {showpopup2}
-sbind Text <Shift-Button-3> {showpopup3}
-sbind Text <Control-Button-3> {showpopupfont}
 
 #sbind $pad <Control-B> {showwhichfun}
 
@@ -127,11 +120,6 @@ sbind $pad <Control-h><Control-f> {helpword}
 #sbind Text <Control-d> ""
 sbind $pad <Control-Alt-backslash> {IndentSel}
 sbind $pad <Control-D> {UnIndentSel}
-
-sbind $pad <F7> {nextbuffer all}
-sbind $pad <F6> {prevbuffer all}
-sbind $pad <Control-F7> {nextbuffer visible}
-sbind $pad <Control-F6> {prevbuffer visible}
 
 sbind $pad <F4> {importmatlab}
 

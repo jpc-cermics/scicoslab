@@ -35,11 +35,13 @@
 #   closeallbutcurrentfileclosepeers
 #   closeallviewsofcurrenttabutcurrentview
 #   closeallhiddenta
+#   crossclosefile
 #   closecurfile
 #       |->    closelistofta
 #                   |->     filetosave
 #                   |->     closecurta
 #
+#   buttonclosetile
 #   closecurtile
 #       |->    closecurta
 #   
@@ -207,11 +209,23 @@ proc closeallhiddenta {} {
     showtext $curta
 }
 
+proc crossclosefile {ta} {
+# called when closing a file by clicking on the little cross at the right
+# $ta is the textarea displaying the file
+    global restorelayoutrunning
+    if {$restorelayoutrunning} {return}
+    focustextarea $ta
+    closecurfile yesnocancel
+}
+
 proc closecurfile {quittype} {
 # close current file, i.e. close the current textarea and also
 # all its peers
 # confirmation for saving is asked only once (of course, the information
 # in peers is the same information displayed several times)
+
+    global restorelayoutrunning
+    if {$restorelayoutrunning} {return}
 
     set curta [gettextareacur]
 
@@ -234,6 +248,15 @@ proc closecurfile {quittype} {
     }
 }
 
+proc buttonclosetile {ta} {
+# called when closing a tile by clicking on the "Close" button
+# $ta is the textarea to close
+    global restorelayoutrunning
+    if {$restorelayoutrunning} {return}
+    focustextarea $ta
+    closecurtile yesnocancel
+}
+
 proc closecurtile {quittype} {
 # close current tile
 # this proc closes the current tile, i.e. the current textarea
@@ -243,6 +266,14 @@ proc closecurtile {quittype} {
 # if the current textarea has no peers, the normal confirmation
 # process is required (which is mandatory to prevent the user from
 # loosing data)
+# important note:
+#   closecurtile does not check for $restorelayoutrunning because
+#   it is never called by a user action without previous filtering
+#   on $restorelayoutrunning, see proc buttonclosetile
+#   if closecurtile was to be called directly without previous such
+#   filtering, then one would need to add if {$restorelayoutrunning} {return}
+#   and proc restorelayoutstructure would fail to close the temporary
+#   textarea 
     if {[llength [getpeerlist [gettextareacur]]] >= 1} {
         closecurta "NoSaveQuestion"
     } else {
@@ -415,6 +446,8 @@ proc byebyeta {textarea forceexit} {
         unset listoffile("$textarea",binary)
         unset listoffile("$textarea",undostackdepth)
         unset listoffile("$textarea",redostackdepth)
+        unset listoffile("$textarea",undostackmodifiedlinetags)
+        unset listoffile("$textarea",redostackmodifiedlinetags)
         unset listoffile("$textarea",progressbar_id)
         unset listoffile("$textarea",encoding)
         unset listoffile("$textarea",eolchar)

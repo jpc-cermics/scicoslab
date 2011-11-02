@@ -31,7 +31,7 @@
 # High level architecure of the quitting procs:
 #
 # quit from Scipad:
-#   idleexitapp_yesnocancel
+#   exitapp_yesnocancel
 #       |->    doexitapp
 #                   |->      closelistofta
 #       |->     killscipad
@@ -74,7 +74,7 @@ proc killscipad {} {
     unset pad
 }
 
-proc idleexitapp_yesnocancel {} {
+proc exitapp_yesnocancel {} {
 # exit Scipad
 # this proc is called when quitting Scipad from Scipad (file menu, or
 # upper-right cross of the window)
@@ -82,8 +82,10 @@ proc idleexitapp_yesnocancel {} {
 # this is the proc normally used for exiting from Scipad
 # when exiting from Scilab, cancel is not possible and proc exitapp
 # shall be used instead
-# note about the catch below: see proc idleexitapp
-    if {[catch {after idle {doexitapp yesnocancel}}]} {after idle {killscipad}}
+# note about the catch below: see proc exitapp
+    global restorelayoutrunning
+    if {$restorelayoutrunning} {return}
+    if {[catch {doexitapp yesnocancel}]} {killscipad}
 }
 
 proc exitapp {} {
@@ -100,16 +102,22 @@ proc exitapp {} {
 #   exitapp will fail for instance when the user tries to close Scipad
 #   using [x] or File/Exit when Scipad is opening files at the same time
 #   (dnd of a directory with many files)
-    if {[catch {after idle {doexitapp yesno}}]} {after idle {killscipad}}
+    if {[catch {doexitapp yesno}]} {killscipad}
 }
 
 proc doexitapp {quittype} {
 # exit Scipad
 # this proc is called by proc idleexitapp only
     global listoftextarea
+    global globalsearchID
 
     # stop searching in files
-    cancelsearchinfiles
+    if {[info exists globalsearchID]} {
+        cancelsearchinfiles $globalsearchID
+    } else {
+        # no search in files has been done in that Scipad session
+        # no specific action is then required to cancel them
+    }
 
     # stop debugger and clean Scilab state
     if {[getdbstate] == "DebugInProgress"} {

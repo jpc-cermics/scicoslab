@@ -1,6 +1,167 @@
-Francois VOGEL, 24/02/11
+Francois VOGEL, 02/11/11
   * Automatic conversion to the ScicosLab environment
-  * version --> 8.63-Scicoslab
+  * version --> 8.68-Scicoslab
+
+Francois VOGEL, 02/11/11
+ * Fixed ticket #13 (emacs bindings mixed with mac-pc bindings)
+ * Fixed bugs with incremental search:
+    . F3, find a match, insert a line before the match, F3 --> wrong
+      highlighting
+    . The searched string could keep the red color even if there was
+      a match
+ * Fixed: only Scilab scheme colorized buffers shall be executed on
+   Load all into Scilab
+ * Fixed: new Scipad version check failed due to a change in the content
+   of the queried SourceForge page
+ * version --> 8.68
+
+Francois VOGEL, 14/09/11
+ * Added incremental search feature
+ * Added "Load into Scilab (to cursor)" feature
+ * Library functions, Scicos functions and user functions are directly
+   clickable to jump to their source code (in an existing buffer, or by
+   opening the corresponding file from disk if necessary)
+ * Added "Jump to (open file)" action for ctrl + shift + right click on an
+   unknown name in the text - this looks for a file of this name in the same
+   folder as the current textarea and opens it if there is one
+ * Shift+F6/F7 switches hidden buffers in the current tile
+ * Added some menu items in the popup shown on right-clicking a pane title
+   (close all but this, split file)
+ * All matches are highlighted simultaneously when finding/replacing
+ * Browsing search results is now possible during search in files
+ * Added a button "Open all matching files" in the find in files search
+   results dialog (use case: search in files for a word, open all files
+   containing at least one match, replace in all opened files)
+ * Changing the encoding now reloads the current file from disk after user
+   confirmation (use case: open a file, observe the encoding used is not
+   the good one, change the encoding)
+ * Fixed malfunctioning buttons of the match results window in case of
+   multiple instances
+ * Fixed replace bug showing the "not found" message box twice when the
+   searched string could not be found. Now the first "replace" launches a
+   "find next" if not already on a match, and any later "replace" triggers
+   a replace followed by a find next
+ * Fixed: Browsing results of search in files could highlight the wrong part
+   of the text if some editing action did take place between the search in
+   the file and the browsing of the corresponding match results
+ * Fixed: Find next highlighted wrong matches after having switched buffers
+ * Fixed potential error when hovering a clickable URL
+ * Fixed "Out of function definition" message wrongly shown when going to
+   line 1 of a nested function
+ * Fixed: "Revert to saved" feature did not reset the modified line tags,
+   and moved the insert cursor to the end of each peer view of the reverted
+   file - additionally several internal properties were not updated
+ * Fixed: the binding for "Revert to saved" (Ctrl-R) was always active
+ * Fixed: Find launched through the Ctrl-F3 key (no find dialog open) could
+   trigger an error with no match and the user wanting to extend the
+   selection
+ * Worked around yet another apparent slowdown of Scipad when periodically
+   checking for updates
+ * Rationalized the popup menues
+ * Added entries in the windows menu to help remembering about the very
+   common "switch buffer" actions (F6/F7 and variations)
+ * version --> 8.67
+
+Francois VOGEL, 05/08/11
+ * URLs are clickable and get displayed in any available external web browser
+ * It is now possible to have more than one results window for find in files
+ * Added a new line numbers display scheme which is identical to logical line
+   numbers but continued lines are counted the same as any other line. This
+   is the same as physical line numbers that would be reset at each function
+   start. The debugger is not touched by this change, only the margin and the
+   status line displaying line numbers, and the goto line feature. Error lines
+   reported in error messages correspond to this new line numbering scheme
+   (this is aka "whereami scheme")
+ * Added new edit actions: turn single quote string delimiters into double
+   quotes, to lower case, to upper case, switch case of first letter of words,
+   and capitalize words
+ * Expanded the editor() macro to support filepaths, linenumbers and function
+   names (same prototype as in Scilab 5)
+ * Fixed bug introduced in r265 (Scipad 8.65): restoring the previous session
+   layout did not correctly close the temporary buffer when there was hidden
+   files
+ * Fixed bug introduced in r58 (Scipad 8.59): search/replace in multiple files
+   did no longer work
+ * Fixed: double clicking for selecting a word, followed by keyboard arrows
+   produced unexpected selection adjustment
+ * Fixed bug when commenting a single empty selected line
+ * Fixed messages about invalid internal links in the Scipad help files that
+   showed up when installing Scipad in Scilab 5.3
+ * Added bindings:
+     - Control-W for close all files overall
+     - Alt-F4 for exit Scipad
+ * Usability: When there is exactly one function among the buffers, then
+   preselect it in the gotoline dialog
+ * Added right-click action on pane titles showing a popup menu proposing to
+   copy the pathname to the clipboard
+ * Added convenient entries in the Help menu for reaching useful web sites
+ * Files with mixed line endings or with line endings not matching the user
+   preference in the Options menu are flagged as modified on opening
+ * The user can prevent the line endings dialog from displaying for each file,
+   which is especially useful during drag and drop of a directory or large
+   number of files
+ * version --> 8.66
+
+Francois VOGEL, 19/06/11
+ * Searching for Scipad updates:
+     - no longer is a blocking call
+     - supports a proxy, with autodetection (or user forced name and port)
+       and optional authentication
+ * Supported Scipad version numbers are now %d.%d or %d.%d-%s
+ * The directory entry in the find in files dialog now supports SCI and
+   SCIHOME shortcuts (and ~ as well, this has always been the case)
+ * Added tooltips in the find/replace dialog to advertise features
+ * Fixed ticket #12: it is again possible to exec buffers containing pause
+   statements
+ * Fixed bug with Tcl/Tk 8.6b1: the left and right arrow keys did no longer
+   move the insertion cursor
+ * Fixed bug: the modified line tag was not shown when uncommenting a line
+   that contained only //
+ * Fixed: comment/uncomment and indent/unindent did place the insert cursor
+   at the end of the selected text, which was misleading when the width of
+   the textarea is not large enough to display the entire line since the
+   indentation spaces or // chars could then not be seen
+ * Fixed: bulletproofed previous session restoring process against some
+   concurrent user actions (close tiles or files, hide, new, open, exit)
+   that could trigger Tcl errors
+ * Fixed: searching in hidden files could fail if there was more than one
+   hidden file per directory
+ * Fixed: Tooltips on pane titles now show up also if the full filepath is
+   truncated by the width of the Scipad window
+ * Shortened the name condphyslineinfuntologline to condphyslinetologline
+   since it was causing a warning for truncation when genlib("utillib")
+   during Scipad installation
+ * Added the -class Dialog option to dialog toplevels (most window manager
+   handle dialogs differently to application windows), and made some dialogs
+   transient of the main toplevel
+ * Removed version.xml, and suppressed the obsolete possibility to install
+   Scipad in Scilab 5 as a regular module (i.e. not through atoms)
+ * version --> 8.65
+
+Francois VOGEL, 12/04/11
+ * Fixed bug about executing strings containing "//" (this was reported
+   in Scilab as bug 9132)
+ * Added a margin showing which lines are currently modified in the edited
+   file
+ * Contents of comboboxes of the find/replace dialog is kept across Scipad
+   sessions
+ * Reworked button-2 copy/paste
+ * Added command "Revert all colors to default"
+ * Fixed bug: indent selection did not work for lines containing exactly one
+   character
+ * Fixed bug: commenting empty lines did no longer work since Scipad 8.62
+ * Fixed bug: Open source of... quickly after closing a buffer could propose
+   obsolete function names because the most recent colorization run for user
+   functions was not yet done
+ * Fixed bug: changing a preference color triggered an error if there was
+   hidden textareas
+ * Fixed bug: behaviour of block paste was not correct when a block selection
+   was existing when calling block paste
+ * Fixed bug: when closing Scilab or Scicoslab while an unsaved file was open
+   in Scipad, a Tcl error could pop up or Scipad could be killed by Scilab
+   exit process before the data in Scipad could be saved - This bug had been
+   introduced in Scipad 8.49
+ * version --> 8.64
 
 Francois VOGEL, 24/02/11
  * Added a combobox in the main toolbar, showing all functions from all
@@ -204,7 +365,7 @@ Francois VOGEL, 01/07/10
  * version --> 8.49
 
 Francois VOGEL, 28/06/10
- * Scipad highlights matching parenthesis, brackets and braces when hoovering
+ * Scipad highlights matching parenthesis, brackets and braces when hovering
    the mouse above them, or moving the cursor, or both - this behavior is a
    saved preference
  * Fixed typo preventing File/Revert from working
@@ -487,7 +648,7 @@ Francois VOGEL, 16/09/09
    package require Tk (better since it does not need gettklib()) - this is
    also a better fix for bugs 1436 and 2879 (--> libtk8.5.so:cannot open
    shared object file: no such file or directory)
- * Simplified proc blinkline by using proc condphyslineinfuntologline
+ * Simplified proc blinkline by using proc condphyslinetologline
  * Removed mentions of bug 2393 (macrovar doesn't reset lasterror) since
    it is fixed in all environments that Scipad is targeting
  * Removed mentions of bug 2474 (delbpt() corrupts the stack) since it is
@@ -1073,7 +1234,7 @@ Francois VOGEL, 23/07/07
 
 Francois VOGEL, 22/07/07
  * The -blockcursor option is used with Tk 8.5 for the replace cursor
- * The replace mode is binded to both Insert and KP_Insert
+ * The replace mode is bound to both Insert and KP_Insert
  * version --> 6.120
 
 Francois VOGEL, 22/07/07
@@ -2874,7 +3035,7 @@ Francois VOGEL, 20/07/05
    in the Scipad title bar on closing a buffer when many are opened
  * Fixed: when previous exit was done in horizontal panes mode, the next
    restart used vertical orientation
- * Double-Button-1 on tile title binded to maximization of the clicked buffer
+ * Double-Button-1 on tile title bound to maximization of the clicked buffer
  * Added accelerators for tile mode in windows menu
  * Better centering of the label in the tile title
  * version --> 5.22
@@ -3485,8 +3646,8 @@ Francois VOGEL, 13/02/05
    Reference: http://wiki.tcl.tk/3665 (magic ampersand)
  * Some bindings changed in the Find and Replace dialogs. Bindings are now
    locale-independent, as well as shortcuts (accelerators in menues).
- * Select all is now binded to Ctrl+a instead of Ctrl+/
- * Open function source is now binded to Ctrl+/ instead of F8 (reserved for
+ * Select all is now bound to Ctrl+a instead of Ctrl+/
+ * Open function source is now bound to Ctrl+/ instead of F8 (reserved for
    the debugger step by step commands) 
  * version --> 3.27
 

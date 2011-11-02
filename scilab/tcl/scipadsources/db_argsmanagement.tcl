@@ -81,7 +81,8 @@ proc Addarg_bp {w focusbut leftwin {rightwin "norightwin"}} {
     }
 
     set adda $w.adda
-    toplevel $adda
+    toplevel $adda -class Dialog
+    wm transient $adda $w
     wm withdraw $adda
     setscipadicon $adda
     if {!$calledfromwatch_exps} {
@@ -148,8 +149,8 @@ proc Addarg_bp {w focusbut leftwin {rightwin "norightwin"}} {
     pack $adda.f.f9 -expand 1 -fill x -pady 4
     pack $adda.f -expand 1 -fill x
 
-    bind $adda <Return> "OKadda_bp $selecteditem $leftwin $rightwin ; destroy $adda"
-    bind $adda <Escape> "Canceladda_bp $adda $selecteditem $leftwin"
+    bind $adda <Return> "$adda.f.f9.buttonOK invoke"
+    bind $adda <Escape> "$adda.f.f9.buttonCancel invoke"
 
     bind $adda <Alt-[fb $adda.f.cbox1]>           "$adda.f.cbox1 invoke"
     bind $adda <Alt-[fb $adda.f.f9.buttonCancel]> "$adda.f.f9.buttonCancel invoke"
@@ -172,7 +173,7 @@ proc Addarg_bp {w focusbut leftwin {rightwin "norightwin"}} {
     wm deiconify $adda
 }
 
-proc OKadda_bp {pos leftwin rightwin {forceget "false"}} {
+proc OKadda_bp {pos leftwin rightwin {forceget false}} {
 # Close the add argument dialog and take the values of its fields into account
     global unklabel
     global argname argvalue
@@ -198,11 +199,11 @@ proc OKadda_bp {pos leftwin rightwin {forceget "false"}} {
 
         # 2. Check whether the variable was already entered in the calling (watch or configure) box
         set leftwinelts [$leftwin get 0 end]
-        set alreadyexists "false"
+        set alreadyexists false
         set eltindex 0
         foreach elt $leftwinelts {
             if {$argname == $elt} {
-                set alreadyexists "true"
+                set alreadyexists true
                 break
             } else {
                 incr eltindex
@@ -210,7 +211,7 @@ proc OKadda_bp {pos leftwin rightwin {forceget "false"}} {
         }
 
         # 3. In certain cases one cannot add variables when Scilab is busy
-        if {$alreadyexists == "false" && \
+        if {!$alreadyexists && \
             $calledfromwatch_vars && \
             ($argvalue == "" || $getvaluefromscilab == 1 || $argvalue == $unklabel) } {
             # the proc was called from the variables area of the watch window,
@@ -224,9 +225,9 @@ proc OKadda_bp {pos leftwin rightwin {forceget "false"}} {
                 return
             }
         }
-        if {$alreadyexists == "true" && \
+        if {$alreadyexists && \
             $calledfromwatch_vars && \
-            ($getvaluefromscilab == 1 || $forceget == "true") } {
+            ($getvaluefromscilab == 1 || $forceget) } {
             # the proc was called from variables area of the the watch window,
             # $argname does already exist and $argvalue will in fine be forced
             # to Scilab's value
@@ -251,7 +252,7 @@ proc OKadda_bp {pos leftwin rightwin {forceget "false"}} {
         # previously got the non editable warning message box, so all non
         # editable variables are prevented from being redefined, not only the
         # nolocal ones
-        if {$alreadyexists == "true" && \
+        if {$alreadyexists && \
             $calledfromwatch_vars && \
             ![isvareditable $argname]} {
             if {$pos == -1} {set pos 0}
@@ -283,7 +284,7 @@ proc OKadda_bp {pos leftwin rightwin {forceget "false"}} {
         if {$calledfromconfigure} {
             set funname [$funnamecombo get]
         }
-        if {$alreadyexists == "false"} {
+        if {!$alreadyexists} {
             # a new variable was added in the add box
             $leftwin selection clear $pos
             # set insert position after the currently selected item
@@ -330,11 +331,11 @@ proc OKadda_bp {pos leftwin rightwin {forceget "false"}} {
             } elseif {$calledfromwatch_vars} {
                 # the proc was called from the variables area of the watch window
                 if {$argvalue == ""} {set argvalue $unklabel}
-                if {$getvaluefromscilab == 1} {set forceget "true"}
+                if {$getvaluefromscilab == 1} {set forceget true}
                 set watchvarsprops($argname,value) $argvalue
                 set watchvarsprops($argname,tysi) $unklabel
                 set watchvarsprops($argname,editable) true
-                if {$forceget == "true"} {
+                if {$forceget} {
                     getonewatchvarfromshell $argname
                     set fullcomm "TCL_EvalStr(\"updatewatch_bp\",\"scipad\");"
                     ScilabEval_lt $fullcomm "seq"
@@ -473,7 +474,7 @@ proc quickAddWatch_bp {texttoadd typeofquickadd} {
         # set value to "" so that OKadda_bp will get it from the shell
         set argvalue ""
         set getvaluefromscilab 1
-        OKadda_bp -1 $lbvarname $lbvarval "true"
+        OKadda_bp -1 $lbvarname $lbvarval true
     } else {
         # $typeofquickadd eq "genericexpression"
         OKadda_bp -1 $genexpwidget "norightwin"
