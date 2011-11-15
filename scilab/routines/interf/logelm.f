@@ -274,7 +274,7 @@ c
          ni=istk(li+i)
          if(ni.ne.0) then
             do 01 ii=0,ni-1
-               stk(l+ii)=(i+1)+(istk(ip+ii)-1)*m1
+               stk(l+ii)=(i+1)+dble(istk(ip+ii)-1)*dble(m1) ! fix for bug 10266
  01         continue
             l=l+ni
             ip=ip+ni
@@ -315,7 +315,7 @@ c     order the index column wise
       lstk(top+1)=l2+nt
       if(nt.eq.0) return
       do 18 k=0,nt-1
-         stk(l2+k)=float(int((stk(lr+k)-1.0d0)/m1)+1)
+         stk(l2+k)=aint((stk(lr+k)-1.0d0)/m1+1.d0)
          stk(lr+k)=stk(lr+k)-(stk(l2+k)-1.0d+0)*m1
  18   continue
 
