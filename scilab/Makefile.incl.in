@@ -105,6 +105,6 @@ WIN32LIBS=-mwindows -lwsock32 -lshell32 -lcomctl32 -lwinspool -lm
 WINLIBS = $(TCLTK_LIBS) $(EXPAT_LIBS) $(WIN32LIBS)
 LINKEROPT= $(LD_LDFLAGS)
 # Ressource compiler
-RC=windres
-RCVARS=-O coff
+RC = @RC@
+RCVARS = -O coff
 
