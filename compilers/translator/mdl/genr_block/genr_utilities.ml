@@ -439,7 +439,7 @@ let scicos_block_type_for = function
   | Explicit_block_source_type "Compare To Zero" -> Sbt "RELATIONALOP"
   | Explicit_block_source_type "DFlipFlop" -> Sbt "DFLIPFLOP"
   | Explicit_block_source_type "DLatch" -> Sbt "DLATCH"
-  | Explicit_block_source_type "Ramp" -> Sbt "Ramp"
+  | Explicit_block_source_type "Ramp" -> Sbt "RAMP"
   | Explicit_block_source_type "JKFlipFlop" -> Sbt "JKFLIPFLOP"
   | Explicit_block_source_type "Manual Switch" -> Sbt "TKSWITCH"
   | Explicit_block_source_type "Split" -> Sbt "SPLIT_f"
