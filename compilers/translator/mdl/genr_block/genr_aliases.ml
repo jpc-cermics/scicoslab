@@ -501,16 +501,15 @@ add_scicos_translation
   []
 ;;
 
-(** Simulink block [ZeroPole] *)
+(** Simulink block [ZeroPole]
+    num = gain * poly (zeros, z, root)
+    poly (num, s, coeff).
+*)
 let get_num gain zeros =
-  let num =
-    Printf.sprintf "%s * poly (%s, \"z\", \"root\")" gain zeros in
-  Printf.sprintf "poly (%s, \"s\", \"coeff\")" num in
+  Printf.sprintf "%s * poly(%s, \"s\", \"root\")" gain zeros in
 
 let get_den poles =
-  let den =
-    Printf.sprintf "poly (%s, \"z\", \"root\")" poles in
-  Printf.sprintf "poly (%s, \"s\", \"coeff\")" den in
+  Printf.sprintf "poly(%s, \"s\", \"root\")" poles in
 
 add_scicos_translation
   (simulink_block_type ZeroPole)
