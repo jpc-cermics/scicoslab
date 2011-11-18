@@ -16,6 +16,10 @@
 
 # $Id$
 
+2011-11-18:
+  Revise (or devise) an install target for mdl. In particular, simport should
+  be install in directory $(PREFIX)/bin.
+
 2011-10-20:
   Read a .m file for constant definitions: otherwise translation is not
   possible.
