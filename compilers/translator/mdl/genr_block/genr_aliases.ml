@@ -185,7 +185,7 @@ let get_gain g mul =
 (*Say.debug "*** mul is %S\n" mul;*)
   if String.length mul >= diag_flag_len &&
      String.sub mul 0 diag_flag_len = diag_flag
-  then Printf.sprintf "diag (%s)" g
+  then Printf.sprintf "diag(%s)" g
   else g in
 
 add_scicos_translation
@@ -244,9 +244,9 @@ let get_scicos_logical_operator op =
 let get_scicos_block_type_and_block_args st =
   if st = "-1" then begin
     Genr_utilities.warning "Not inherited Logic block are not supported";
-    Genr_not_yet_translated.genr , ;
+    Genr_not_yet_translated.genr ,;
   end else
-  
+
 let get_tp = ... in
 
 let get_nin st op n =

@@ -23,6 +23,7 @@ GENR_BLOCK_BYT_OBJS=\
  genr_digital_clock.cmo\
  genr_discrete_pulse_generator.cmo\
  genr_fcn.cmo \
+ genr_integrator.cmo \
  genr_merge.cmo\
  genr_relational_operator.cmo\
  genr_scope.cmo\
