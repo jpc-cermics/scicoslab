@@ -53,6 +53,8 @@ let parse_args () =
      ": trigger general debugging");
     ("-c", Arg.String Configuration.set_source_file,
      ": compile only the source file argument");
+    ("-o", Arg.String Configuration.set_target_file,
+     ": compile to the source file argument");
     ("-trans <lang>", Arg.String Configuration.set_target_language,
      ": translate compiled file to <lang> source file (default <lang> is scicoslab)");
     ("-v", Arg.Unit Configuration.set_verbose,
