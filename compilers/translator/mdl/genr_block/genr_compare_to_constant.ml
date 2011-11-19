@@ -52,8 +52,8 @@ let genr_comparison const block_id desc =
         (Si "Datatype", Sv out_data_type);
       ] in
       [
-        Instantiate_block (block_id, scicos_block_type);
-        Set_block_parameters (block_id, scicos_parameters);
+        Instantiate_block (Genr_utils.blk0, scicos_block_type);
+        Set_block_parameters (Genr_utils.blk0, scicos_parameters);
       ] in
 
     add_block_body_in_scsm0 relational_name relational_body (1, 0) in
