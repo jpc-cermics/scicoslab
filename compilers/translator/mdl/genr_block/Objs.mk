@@ -28,6 +28,7 @@ GENR_BLOCK_BYT_OBJS=\
  genr_relational_operator.cmo\
  genr_saturate.cmo \
  genr_scope.cmo\
+ genr_signum.cmo\
  genr_unit_delay.cmo\
  genr_switch.cmo\
  genr_zero_order_hold.cmo\
