@@ -58,14 +58,17 @@ function [scs_m,obj_num] = add_event_link(scs_m,from,to,points)
     idx = find(typin==-1)
     xin=xin(idx);    yin=yin(idx);    typin=typin(idx)
 
-      k = to(2)
-      xi = xin(k); yi = yin(k); typi = typin(k);
+    k = to(2)
+    xi = xin(k); yi = yin(k); typi = typin(k);
 
+    if [xi;yi] <> [] then   
       xxx=rotate([xi;yi],...
                  theta*%pi/180,...
                  [orig(1)+sz(1)/2;orig(2)+sz(2)/2]);
-      xi=xxx(1);
-      yi=xxx(2);
+    end
+
+    xi=xxx(1);
+    yi=xxx(2);
 
         port_number = k ;
         if cip(port_number)<>0 then

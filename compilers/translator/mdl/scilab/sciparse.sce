@@ -380,7 +380,7 @@ function [ll,i]=getmodel(txt)
 endfunction
 
 function _bl=loadpervasive()
-  f=MDL+"simulinklibs/pervasives.mdi"   
+  f=MDL+"simulinklibs\mdl_pervasives.mdi"   
   txt=read(f,-1,1,'(a)') ;
   _bl=struct();
   [ll,i] = gettree(txt,0);  

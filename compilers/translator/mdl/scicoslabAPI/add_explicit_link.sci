@@ -69,12 +69,13 @@ end
   
         xi = xin(k); yi = yin(k); typi = typin(k);
 
-        xxx=rotate([xi;yi],...
+    if [xi;yi] <> [] then   
+         xxx=rotate([xi;yi],...
                  theta*%pi/180,...
                  [orig(1)+sz(1)/2;orig(2)+sz(2)/2]);
         xi=xxx(1);
         yi=xxx(2);
-
+   end
 
         if typo<>typi
       	 error(['Selected ports don''t have the same type'

@@ -400,6 +400,7 @@ let scicos_block_type_for = function
   | Explicit_block_type Product -> Sbt "PRODUCT"
   | Explicit_block_type RelationalOperator -> Sbt "RELATIONALOP"
   | Explicit_block_type Scope -> Sbt "CSCOPE"
+  | Explicit_block_type Saturate -> Sbt "SATURATION"
   | Explicit_block_type Step -> Sbt "STEP_FUNC"
   | Explicit_block_type Sum -> Sbt "SUMMATION"
   | Explicit_block_type Switch -> Sbt "SWITCH2_s"
@@ -416,7 +417,7 @@ let scicos_block_type_for = function
        ToWorkspace|ToFile|SwitchCase|
        SubSystem|Stop|StateSpace|Squeeze|Sin|Signum|SignalViewerScope|
        SignalSpecification|SignalGenerator|SignalConversion|Sensor|Selector|
-       Saturate|SampleTimeMath|Rounding|Reshape|Relay|
+       SampleTimeMath|Rounding|Reshape|Relay|
        Reference|RealImagToComplex|RateTransition|RateLimiter|RandomNumber|
        Quantizer|Probe|PreLookup|Polyval|PermuteDimensions|PMIOPort|
        PMComponent|MultiPortSwitch|ModelReference|MinMax|Memory|

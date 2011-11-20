@@ -51,7 +51,7 @@ let genr block_id desc =
      add_block_body_in_scsm0 dollar_name
        (genr_instructions_for (Explicit_block_type UnitDelay)
           [ Scicos_arg "a", Scicos_value x0;
-            Scicos_arg "inh", Scicos_value "1"; ]
+            Scicos_arg "inh", Scicos_value "0"; ]
           [] blk0 desc)
        (2, 0) in
     let sample_clock =
