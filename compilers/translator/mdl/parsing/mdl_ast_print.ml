@@ -65,6 +65,8 @@ let rec print_model_name = (fun ppf n -> print_name ppf n)
 
 and print_prop_name = (fun ppf n -> print_name ppf n)
 
+and print_class_name = (fun ppf n -> print_name ppf n)
+
 and print_block_name = (fun ppf n -> print_name ppf n)
 
 and print_block_source_block = (fun ppf p -> print_path ppf p)
@@ -129,6 +131,9 @@ let rec print_integer_matrix =
   (fun ppf i_a_a ->
     Lib_print.print_Array (Lib_print.print_Array Lib_print.print_quoted_int)
      ppf i_a_a)
+;;
+
+let rec print_object_id = (fun ppf n -> print_natural ppf n)
 ;;
 
 (* Polymorphic [ident_binding] type constructor is defined in
@@ -502,9 +507,9 @@ and print_vendor_item ppf = function
   | Vendor_binding a ->
      Format.fprintf ppf "@[<1>(%s@ " "Vendor_binding";
      print_array_item ppf a; Format.fprintf ppf ")@]"
-  | Vendor_object_id n ->
-     Format.fprintf ppf "@[<1>(%s@ " "Vendor_object_id"; print_natural ppf n;
-     Format.fprintf ppf ")@]"
+  | Vendor_object_id o ->
+     Format.fprintf ppf "@[<1>(%s@ " "Vendor_object_id";
+     print_object_id ppf o; Format.fprintf ppf ")@]"
   | Vendor_propname p ->
      Format.fprintf ppf "@[<1>(%s@ " "Vendor_propname";
      print_prop_name ppf p; Format.fprintf ppf ")@]"
@@ -676,6 +681,39 @@ and print_configuration_set_parameter ppf = function
   | Configuration_vendor_bindings v ->
      Format.fprintf ppf "@[<1>(%s@ " "Configuration_vendor_bindings";
      print_vendor_binding ppf v; Format.fprintf ppf ")@]"
+  | Configuration_object_binding o ->
+     Format.fprintf ppf "@[<1>(%s@ " "Configuration_object_binding";
+     print_object_binding ppf o; Format.fprintf ppf ")@]"
+
+and print_object_binding ppf = function
+  {
+    object_propname = p;
+    object_id = o;
+    object_classname = c;
+    object_items = o0;
+  } ->
+    Format.fprintf ppf "@[<1>{";
+    Format.fprintf ppf "@[<1>object_propname =@ "; print_prop_name ppf p;
+    Format.fprintf ppf ";@]@ "; Format.fprintf ppf "@[<1>object_id =@ ";
+    print_object_id ppf o; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>object_classname =@ "; print_class_name ppf c;
+    Format.fprintf ppf ";@]@ "; Format.fprintf ppf "@[<1>object_items =@ ";
+    print_object_items ppf o0; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@,}@]"
+
+and print_object_items =
+  (fun ppf o_l -> Lib_print.print_List print_object_item ppf o_l)
+
+and print_object_item ppf = function
+  | Object_vendor_binding v ->
+     Format.fprintf ppf "@[<1>(%s@ " "Object_vendor_binding";
+     print_vendor_item ppf v; Format.fprintf ppf ")@]"
+  | Object_binding b ->
+     Format.fprintf ppf "@[<1>(%s@ " "Object_binding"; print_binding ppf b;
+     Format.fprintf ppf ")@]"
+  | Object_array a ->
+     Format.fprintf ppf "@[<1>(%s@ " "Object_array"; print_array_item ppf a;
+     Format.fprintf ppf ")@]"
 
 and print_vendor_binding ppf = function
   { vendor_name = v; config_name = c; vendor_items = v0; } ->

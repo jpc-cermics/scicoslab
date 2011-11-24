@@ -106,6 +106,7 @@ let print_lexem ppf = function
   | NUMROOTINPORTS -> print_keyword ppf "NumRootInports"
   | NUMROOTOUTPORTS -> print_keyword ppf "NumRootOutports"
   | ORIENTATION -> print_keyword ppf "Orientation"
+  | OBJECT -> print_keyword ppf "Object"
   | OUTPORT -> print_keyword ppf "Outport"
   | BLOCKINTERFACEPARAMETERS -> print_keyword ppf "BlockInterfaceParameters"
   | POINTS -> print_keyword ppf "Points"

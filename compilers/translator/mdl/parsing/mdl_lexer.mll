@@ -178,6 +178,7 @@ let keyword_table = Hashtbl.create 111;;
 List.iter
  (fun (kwd, tok) -> Hashtbl.add keyword_table kwd tok) [
   "$BackupClass", DOLLAR_BACKUPCLASS;
+  "$ClassName", DOLLAR_CLASSNAME;
   "$ObjectID", DOLLAR_OBJECTID;
   "$PropName", DOLLAR_PROPNAME;
   "Annotation", ANNOTATION;
@@ -235,6 +236,7 @@ List.iter
   "NumRecords", NUMRECORDS;
   "NumRootInports", NUMROOTINPORTS;
   "NumRootOutports", NUMROOTOUTPORTS;
+  "Object", OBJECT;
   "Orientation", ORIENTATION;
   "Outport", OUTPORT;
   "on", BOOL true;

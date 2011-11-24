@@ -32,6 +32,7 @@ and path = Name.path ast_node
 
 type model_name = name
 and prop_name = name
+and class_name = name
 and block_name = name
 and block_source_block = path
 and block_source_type = name
@@ -76,6 +77,9 @@ type mdl_string = string * string list
 ;;
 
 type integer_matrix = int array array
+;;
+
+type object_id = natural
 ;;
 
 (* Polymorphic [ident_binding] type constructor is defined in
@@ -272,7 +276,7 @@ and vendor_items = vendor_item list
 and vendor_item =
   | Vendor_backupclass of backupclass_name
   | Vendor_binding of array_item
-  | Vendor_object_id of natural
+  | Vendor_object_id of object_id
   | Vendor_propname of prop_name
 
 and array_custom_property = {
@@ -349,6 +353,20 @@ and configuration_set_parameter =
   | Configuration_graphical_interface of graphical_interface_items
   | Configuration_binding of simple_binding
   | Configuration_vendor_bindings of vendor_binding
+  | Configuration_object_binding of object_binding
+
+and object_binding = {
+  object_propname : prop_name;
+  object_id : object_id;
+  object_classname : class_name;
+  object_items : object_items;
+}
+
+and object_items = object_item list
+and object_item =
+  | Object_vendor_binding of vendor_item
+  | Object_binding of binding
+  | Object_array of array_item
 
 and vendor_binding = {
   vendor_name : vendor_name;

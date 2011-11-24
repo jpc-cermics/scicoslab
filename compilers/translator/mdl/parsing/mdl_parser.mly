@@ -302,6 +302,7 @@ let mdl_bool_of_string loc = function
 %token DOLLAR_BACKUPCLASS
 %token DOLLAR_OBJECTID
 %token DOLLAR_PROPNAME
+%token DOLLAR_CLASSNAME
 %token ANNOTATION
 %token ANNOTATIONDEFAULTS
 %token ARRAY
@@ -355,6 +356,7 @@ let mdl_bool_of_string loc = function
 %token NUMRECORDS
 %token NUMROOTINPORTS
 %token NUMROOTOUTPORTS
+%token OBJECT
 %token ORIENTATION
 %token OUTPORT
 %token BLOCKINTERFACEPARAMETERS
@@ -590,6 +592,8 @@ configuration_set_parameters:
 configuration_set_parameter_item:
   | GRAPHICALINTERFACE OPEN_BRACE graphical_interface_items CLOSE_BRACE
     { Configuration_graphical_interface $3 }
+  | OBJECT OPEN_BRACE object_items CLOSE_BRACE
+    { Configuration_object_binding $3 }
   | IDENT DOT IDENT OPEN_BRACE vendor_bindings CLOSE_BRACE
     { Configuration_vendor_bindings {
         vendor_name = make_vendor $1;
@@ -628,6 +632,18 @@ io_port_bindings:
 io_port_binding_item:
   | NAME STRING { Io_port_name $2 }
   | binding { Io_port_binding $1 }
+;
+
+object_items:
+  | { [] }
+  | object_item object_items
+    { $1 :: $2 }
+;
+
+object_item:
+  | vendor_dollar_binding { Object_vendor_binding $1 }
+  | binding { Object_binding $1 }
+  | array_description { Object_array $1 }
 ;
 
 bindings:
@@ -1284,10 +1300,15 @@ vendor_dollar_binding:
   | dollar_propname { Vendor_propname $1 }
   | dollar_backupclass { Vendor_backupclass $1 }
   | dollar_object_id { Vendor_object_id $1 }
+  | dollar_classname { Vendor_class_name $1 }
 ;
 
 dollar_propname:
   | DOLLAR_PROPNAME STRING { $2 }
+;
+
+dollar_classname:
+  | DOLLAR_CLASSNAME STRING { $2 }
 ;
 
 dollar_backupclass:
