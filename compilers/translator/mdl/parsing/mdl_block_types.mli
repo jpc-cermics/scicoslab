@@ -18,6 +18,7 @@ type block_type =
    | Abs
    | ActionPort
    | Actuator
+   | Assertion
    | Assignment
    | Backlash
    | Bias

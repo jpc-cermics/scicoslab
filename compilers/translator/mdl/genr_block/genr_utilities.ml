@@ -365,7 +365,7 @@ let get_saturation desc =
     | Not_found ->
       Say.warning
         "SaturateOnIntegerOverflow was not found in the block parameters, \
-        using default (no zero crossing)";
+         using default (no zero crossing)";
       false in
   scicos_out_bool saturation
 ;;
@@ -431,7 +431,7 @@ let scicos_block_type_for = function
        DataStoreRead|DataStoreMemory|Concatenate|ComplexToRealImag|
        ComplexToMagnitudeAngle|CombinatorialLogic|
        BusToVector|BusSelector|BusCreator|BusAssignment|
-       Bias|Backlash|Assignment|Actuator|ActionPort|
+       Bias|Backlash|Assignment|Assertion|Actuator|ActionPort|
        S_Function|M_S_Function|Lookup_n_D|Interpolation_n_D)
       as ty) ->
     failwith

@@ -41,10 +41,10 @@ let saturation_body block_id out_min out_max zcr =
 let genr block_id desc =
 
   let sample_time = Genr_utilities.get_sample_time desc
-  and zcr = Genr_utilities.get_zero_crossing desc 
+  and zcr = Genr_utilities.get_zero_crossing desc
   and out_min = Genr_utilities.get_value_string desc "LowerLimit"
   and out_max = Genr_utilities.get_value_string desc "UpperLimit"
-in
+  in
 
   match sample_time with
   | "-1" ->
@@ -90,7 +90,7 @@ in
      links;
    ] in
 
- super_block_in_scsm0 block_id super_body
+  super_block_in_scsm0 block_id super_body
 ;;
 
 add_translator (Explicit_block_type Saturate) genr

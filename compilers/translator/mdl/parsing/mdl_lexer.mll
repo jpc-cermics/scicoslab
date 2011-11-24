@@ -52,6 +52,7 @@ List.iter
     "Abs", Abs;
     "ActionPort", ActionPort;
     "Actuator", Actuator;
+    "Assertion", Assertion;
     "Assignment", Assignment;
     "Backlash", Backlash;
     "Bias", Bias;

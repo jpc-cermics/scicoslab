@@ -23,6 +23,7 @@ let string_of_block_type = function
   | Abs -> "Abs"
   | ActionPort -> "ActionPort"
   | Actuator -> "Actuator"
+  | Assertion -> "Assertion"
   | Assignment -> "Assignment"
   | Backlash -> "Backlash"
   | Bias -> "Bias"
