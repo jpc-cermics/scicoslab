@@ -6,8 +6,8 @@ CYGWIN="/cygwin/"
 CYGWIN=""
 
 FILE=$1
-DIR=`dirname $FILE`
-INC=$DIR/../
+DIR=`dirname $0`
+INC=$DIR/../test_data/
 
 SCILAB_RUN_FILE=/tmp/run.sce
 
@@ -16,7 +16,8 @@ SCICOSLAB_API_DIR=`cd $COMMAND_DIR_NAME; pwd`
 
 PWD=`pwd`
 
-echo $INC
+echo "Includes are found in $INC";
+
 $COMMAND_DIR_NAME/../driver/simport -I $INC $FILE &&
 rm -f $SCILAB_RUN_FILE &&
 (
