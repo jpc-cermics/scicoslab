@@ -22,6 +22,14 @@ open Genr_utilities
 open Genr_block
 ;;
 
+let simulink_block_type =
+  Mdl_basics_explicit_ast.Explicit_block_source_type "Compare To Constant"
+;;
+
+let scicos_block_type =
+  scicos_block_type_for simulink_block_type
+;;
+
 let genr_comparison const block_id desc =
 
   let op = Genr_utilities.get_relop desc "relop"
@@ -43,7 +51,6 @@ let genr_comparison const block_id desc =
       (0, 1) in
 
   let relational =
-    let scicos_block_type = Sbt "RELATIONALOP" in
 
     let relational_body =
       let scicos_parameters =
@@ -81,5 +88,5 @@ let genr block_id desc =
   genr_comparison const block_id desc
 ;;
 
-add_translator (Explicit_block_source_type "Compare To Constant") genr
+add_translator simulink_block_type genr
 ;;

@@ -423,7 +423,8 @@ let scicos_block_type_for = function
        Quantizer|Probe|PreLookup|Polyval|PermuteDimensions|PMIOPort|
        PMComponent|MultiPortSwitch|ModelReference|MinMax|Memory|
        Math|MagnitudeAngleToComplex|MATLABFcn|LookupNDDirect|Lookup2D|Lookup|
-       InportShadow|InitialCondition|If|HitCross|FromWorkspace|FromFile|FrameConversion|
+       InportShadow|InitialCondition|If|HitCross|FromWorkspace|FromFile|
+       FrameConversion|
        ForIterator|EnablePort|ElementaryMath|DotProduct|
        DiscreteZeroPole|DiscreteTransferFcn|DiscreteStateSpace|
        DiscreteIntegrator|DiscreteFir|DiscreteFilter|
@@ -446,6 +447,17 @@ let scicos_block_type_for = function
   | Explicit_block_source_type "Manual Switch" -> Sbt "TKSWITCH"
   | Explicit_block_source_type "Split" -> Sbt "SPLIT_f"
   | Explicit_block_source_type "SRFlipFlop" -> Sbt "SRFLIPFLOP"
+
+  | Explicit_block_source_type "Checks_Gradient" -> Sbt "Checks_Gradient"
+  | Explicit_block_source_type "Checks_DGap" -> Sbt "Checks_DGap"
+  | Explicit_block_source_type "Checks_DRange" -> Sbt "Checks_DRange"
+  | Explicit_block_source_type "Checks_SGap" -> Sbt "Checks_SGap"
+  | Explicit_block_source_type "Checks_SRange" -> Sbt "Checks_SRange"
+  | Explicit_block_source_type "Checks_DMin" -> Sbt "Checks_DMin"
+  | Explicit_block_source_type "Checks_DMax" -> Sbt "Checks_DMax"
+  | Explicit_block_source_type "Checks_Resolution" -> Sbt "Checks_Resolution"
+  | Explicit_block_source_type "Checks_SMin" -> Sbt "Checks_SMin"
+  | Explicit_block_source_type "Checks_SMax" -> Sbt "Checks_SMax"
   | Explicit_block_source_type ty ->
     if ty = Mdl_translation.not_yet_translated_block_name then
       Sbt Mdl_translation.not_yet_translated_block_name else
