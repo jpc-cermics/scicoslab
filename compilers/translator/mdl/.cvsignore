@@ -6,6 +6,8 @@ mdl_parser.ml*
 *.cm*
 *.o
 mdl_*_file
+*.mdlo
+*.mdli
 translated_block_list
 *.output
 *.bin
