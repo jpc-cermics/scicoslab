@@ -5,7 +5,7 @@ builtin_source_type='Simulink';
 
 txt=cell(1);indx=1;
 simulink;
-libs={'cstblocks','cstextras','simulink_extras/Additional Discrete','simulink_extras/Additional Linear','simulink_extras/Flip Flops','simulink_extras/Additional Sinks','simulink/Additional Math & Discrete','simulink/Additional Math & Discrete/Additional Discrete','simulink/Continuous','simulink/Discontinuities','simulink/Discrete','simulink/Logic and Bit Operations','simulink/Lookup Tables','simulink/Math Operations','simulink/Model Verification','simulink/Ports & Subsystems','simulink/Signal Routing','simulink/Signal Attributes','simulink/Sinks','simulink/Sources','simulink/User-Defined Functions'};
+libs={'simulink/Model Verification'};
 
 for i=1:size(libs,2)
     libsimu=libs{i};
