@@ -32,7 +32,7 @@ mdi_list:
 	ls *.mdi > $@
 
 clean::
-	$(RM) mdl_list
-	$(RM) mdi_list
+	$(RM) mdl_list mdi_list
+	$(RM) mdl_implicit_list mdl_explicit_list
 
 include $(ROOT_DIR)/config/Caml.mk
