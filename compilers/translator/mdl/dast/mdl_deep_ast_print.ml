@@ -577,6 +577,7 @@ let rec print_deep_model_configuration_section ppf = function
     deep_graphical_parameters = g_l;
     deep_configuration_bindings = i_d_h_t;
     deep_vendor_bindings = v;
+    deep_object_bindings = o;
     deep_model_configurations = d;
     deep_model_configuration_id = m;
   } ->
@@ -589,6 +590,8 @@ let rec print_deep_model_configuration_section ppf = function
     Format.fprintf ppf ";@]@ ";
     Format.fprintf ppf "@[<1>deep_vendor_bindings =@ ";
     print_vendor_bindings ppf v; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>deep_object_bindings =@ ";
+    print_object_bindings ppf o; Format.fprintf ppf ";@]@ ";
     Format.fprintf ppf "@[<1>deep_model_configurations =@ ";
     print_deep_model_configurations ppf d; Format.fprintf ppf ";@]@ ";
     Format.fprintf ppf "@[<1>deep_model_configuration_id =@ ";
@@ -597,6 +600,9 @@ let rec print_deep_model_configuration_section ppf = function
 
 and print_vendor_bindings =
   (fun ppf v_l -> Lib_print.print_List print_vendor_binding ppf v_l)
+
+and print_object_bindings =
+  (fun ppf o_l -> Lib_print.print_List print_object_binding ppf o_l)
 
 and print_deep_model_configurations =
   (fun ppf d_l ->

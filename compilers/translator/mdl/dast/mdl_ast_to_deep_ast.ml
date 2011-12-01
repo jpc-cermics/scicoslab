@@ -1282,7 +1282,7 @@ let check_uniq_cs o v n =
 let deep_items items =
   let rec loop acc = function
     | [] -> acc
-    | (Vendor_object_id _ | Vendor_backupclass _ |
+    | (Vendor_object_id _ | Vendor_backupclass _ | Vendor_classname _ |
        Vendor_propname _) :: t ->
       loop acc t
     | Vendor_binding b :: t ->
@@ -1319,7 +1319,7 @@ let deep_config_set l =
           get_o "components array" cmp_o;
         deep_configuration_name = get_o "name of configset" no;
       }
-    | (Vendor_propname _ |
+    | (Vendor_propname _ | Vendor_classname _ |
        Vendor_backupclass _) as x :: t ->
       loop (no, ido, x :: acc_vb, cmp_o) t
     | Vendor_binding b as x :: t ->
@@ -1361,19 +1361,22 @@ let deep_model_configurations conf =
 ;;
 
 let separate_configuration_parameters csp =
-  let rec loop gr_params vendor_bindings bindings = function
-  | [] -> (gr_params, vendor_bindings, bindings)
+  let rec loop gr_params vendor_bindings obindings bindings = function
+  | [] -> (gr_params, vendor_bindings, obindings, bindings)
   | Configuration_graphical_interface graphical_interface_items :: t ->
-    loop (graphical_interface_items @ gr_params) vendor_bindings bindings t
+    loop (graphical_interface_items @ gr_params)
+         vendor_bindings obindings bindings t
   | Configuration_binding {
       Mdl_basics.bound_ident = id; bound_value = v;
     } :: t ->
-    loop gr_params vendor_bindings
+    loop gr_params vendor_bindings obindings
       ((id, deep_simple_model_value v) :: bindings) t
   | Configuration_vendor_bindings bdg :: t ->
-    loop gr_params (bdg :: vendor_bindings) bindings t in
+    loop gr_params (bdg :: vendor_bindings) obindings bindings t
+  | Configuration_object_binding bdg :: t ->
+    loop gr_params vendor_bindings (bdg :: obindings) bindings t in
 
-  loop [] [] [] csp
+  loop [] [] [] [] csp
 ;;
 
 let deep_model_body = function
@@ -1391,7 +1394,7 @@ let deep_model_body = function
   } ->
 
   let dmcs = deep_model_configurations mcs in
-  let gr_params, vendor_bindings, bindings =
+  let gr_params, vendor_bindings, object_bindings, bindings =
     separate_configuration_parameters csp in
   let dmc =
     {
@@ -1399,6 +1402,7 @@ let deep_model_body = function
      deep_graphical_parameters = gr_params;
      deep_configuration_bindings = Hash_table.of_bindings bindings;
      deep_vendor_bindings = vendor_bindings;
+     deep_object_bindings = object_bindings;
      deep_model_configurations = dmcs;
      deep_model_configuration_id = mcid;
     } in
