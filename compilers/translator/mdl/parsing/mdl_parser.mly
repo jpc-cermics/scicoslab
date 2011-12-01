@@ -84,6 +84,43 @@ let make_object_id loc s =
     wrong_integer loc s reason
 ;;
 
+let make_object_binding items =
+
+  let rec classify accu = function
+    | idopt, classopt, propopt, [] -> idopt, classopt, propopt, List.rev accu
+    | None, classopt, propopt,
+      Object_vendor_binding (Vendor_object_id id) :: items ->
+      classify accu (Some id, classopt, propopt, items)
+    | Some _, _classopt, _propopt,
+      Object_vendor_binding (Vendor_object_id _id) :: _items ->
+      failwith "object id multiply defined"
+    | idopt, None, propopt,
+      Object_vendor_binding (Vendor_classname class_name) :: items ->
+      classify accu (idopt, Some class_name, propopt, items)
+    | _, Some _, _propopt,
+      Object_vendor_binding (Vendor_classname _class_name) :: _items ->
+      failwith "object class name multiply defined"
+    | idopt, classopt, None,
+      Object_vendor_binding (Vendor_propname propname) :: items ->
+      classify accu (idopt, classopt, Some propname, items)
+    | _, _, Some _,
+      Object_vendor_binding (Vendor_propname _propname) :: _items ->
+      failwith "object prop name multiply defined"
+    | idopt, classopt, propopt,
+      item :: items ->
+      classify (item :: accu) (idopt, classopt, propopt, items) in
+
+  match classify [] (None, None, None, items) with
+  | Some object_id, Some class_name, Some propname, items ->
+    {
+      object_id = object_id;
+      object_classname = class_name;
+      object_propname = propname;
+      object_items = items;
+    }
+  | _ -> assert false
+;;
+
 let make_mdl_location loc ints =
   let construct = "a location" in
   List.map (make_int construct loc) ints
@@ -593,7 +630,7 @@ configuration_set_parameter_item:
   | GRAPHICALINTERFACE OPEN_BRACE graphical_interface_items CLOSE_BRACE
     { Configuration_graphical_interface $3 }
   | OBJECT OPEN_BRACE object_items CLOSE_BRACE
-    { Configuration_object_binding $3 }
+    { Configuration_object_binding (make_object_binding $3) }
   | IDENT DOT IDENT OPEN_BRACE vendor_bindings CLOSE_BRACE
     { Configuration_vendor_bindings {
         vendor_name = make_vendor $1;
@@ -757,7 +794,8 @@ int_vector:
 /** Section configuration set **/
 
 configuration_set_section:
-  | VENDOR DOT CONFIGSET OPEN_BRACE dollar_propname dollar_object_id CLOSE_BRACE
+  | VENDOR DOT CONFIGSET
+    OPEN_BRACE dollar_propname dollar_object_id CLOSE_BRACE
     { Some
       {
         configuration_vendor = make_vendor $1;
@@ -1297,10 +1335,10 @@ vendor_binding:
 ;
 
 vendor_dollar_binding:
-  | dollar_propname { Vendor_propname $1 }
-  | dollar_backupclass { Vendor_backupclass $1 }
   | dollar_object_id { Vendor_object_id $1 }
-  | dollar_classname { Vendor_class_name $1 }
+  | dollar_classname { Vendor_classname $1 }
+  | dollar_backupclass { Vendor_backupclass $1 }
+  | dollar_propname { Vendor_propname $1 }
 ;
 
 dollar_propname:

@@ -274,10 +274,11 @@ and vendor_name =
 and vendor_items = vendor_item list
 
 and vendor_item =
-  | Vendor_backupclass of backupclass_name
-  | Vendor_binding of array_item
   | Vendor_object_id of object_id
+  | Vendor_classname of class_name
+  | Vendor_backupclass of backupclass_name
   | Vendor_propname of prop_name
+  | Vendor_binding of array_item
 
 and array_custom_property = {
   custom_property_type : block_interface_parameter_type;
@@ -356,9 +357,9 @@ and configuration_set_parameter =
   | Configuration_object_binding of object_binding
 
 and object_binding = {
-  object_propname : prop_name;
   object_id : object_id;
   object_classname : class_name;
+  object_propname : prop_name;
   object_items : object_items;
 }
 
@@ -366,7 +367,7 @@ and object_items = object_item list
 and object_item =
   | Object_vendor_binding of vendor_item
   | Object_binding of binding
-  | Object_array of array_item
+  | Object_array of array_description
 
 and vendor_binding = {
   vendor_name : vendor_name;

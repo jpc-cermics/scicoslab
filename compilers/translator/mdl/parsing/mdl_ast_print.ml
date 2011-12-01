@@ -501,18 +501,21 @@ and print_vendor_items =
   (fun ppf v_l -> Lib_print.print_List print_vendor_item ppf v_l)
 
 and print_vendor_item ppf = function
-  | Vendor_backupclass b ->
-     Format.fprintf ppf "@[<1>(%s@ " "Vendor_backupclass";
-     print_backupclass_name ppf b; Format.fprintf ppf ")@]"
-  | Vendor_binding a ->
-     Format.fprintf ppf "@[<1>(%s@ " "Vendor_binding";
-     print_array_item ppf a; Format.fprintf ppf ")@]"
   | Vendor_object_id o ->
      Format.fprintf ppf "@[<1>(%s@ " "Vendor_object_id";
      print_object_id ppf o; Format.fprintf ppf ")@]"
+  | Vendor_classname c ->
+     Format.fprintf ppf "@[<1>(%s@ " "Vendor_classname";
+     print_class_name ppf c; Format.fprintf ppf ")@]"
+  | Vendor_backupclass b ->
+     Format.fprintf ppf "@[<1>(%s@ " "Vendor_backupclass";
+     print_backupclass_name ppf b; Format.fprintf ppf ")@]"
   | Vendor_propname p ->
      Format.fprintf ppf "@[<1>(%s@ " "Vendor_propname";
      print_prop_name ppf p; Format.fprintf ppf ")@]"
+  | Vendor_binding a ->
+     Format.fprintf ppf "@[<1>(%s@ " "Vendor_binding";
+     print_array_item ppf a; Format.fprintf ppf ")@]"
 
 and print_array_custom_property ppf = function
   {
@@ -687,16 +690,16 @@ and print_configuration_set_parameter ppf = function
 
 and print_object_binding ppf = function
   {
-    object_propname = p;
     object_id = o;
     object_classname = c;
+    object_propname = p;
     object_items = o0;
   } ->
-    Format.fprintf ppf "@[<1>{";
-    Format.fprintf ppf "@[<1>object_propname =@ "; print_prop_name ppf p;
-    Format.fprintf ppf ";@]@ "; Format.fprintf ppf "@[<1>object_id =@ ";
+    Format.fprintf ppf "@[<1>{"; Format.fprintf ppf "@[<1>object_id =@ ";
     print_object_id ppf o; Format.fprintf ppf ";@]@ ";
     Format.fprintf ppf "@[<1>object_classname =@ "; print_class_name ppf c;
+    Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>object_propname =@ "; print_prop_name ppf p;
     Format.fprintf ppf ";@]@ "; Format.fprintf ppf "@[<1>object_items =@ ";
     print_object_items ppf o0; Format.fprintf ppf ";@]@ ";
     Format.fprintf ppf "@,}@]"
@@ -712,8 +715,8 @@ and print_object_item ppf = function
      Format.fprintf ppf "@[<1>(%s@ " "Object_binding"; print_binding ppf b;
      Format.fprintf ppf ")@]"
   | Object_array a ->
-     Format.fprintf ppf "@[<1>(%s@ " "Object_array"; print_array_item ppf a;
-     Format.fprintf ppf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Object_array";
+     print_array_description ppf a; Format.fprintf ppf ")@]"
 
 and print_vendor_binding ppf = function
   { vendor_name = v; config_name = c; vendor_items = v0; } ->

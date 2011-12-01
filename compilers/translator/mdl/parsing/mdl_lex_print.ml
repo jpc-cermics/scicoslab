@@ -55,6 +55,7 @@ let print_lexem ppf = function
   | UDATA -> print_keyword ppf "Data"
   | DATARECORD -> print_keyword ppf "DataRecord"
   | DATATYPE -> print_keyword ppf "DataType"
+  | DOLLAR_CLASSNAME -> print_keyword ppf "$ClassName"
   | DOLLAR_BACKUPCLASS -> print_keyword ppf "$BackupClass"
   | DOLLAR_OBJECTID -> print_keyword ppf "$ObjectId"
   | DOLLAR_PROPNAME -> print_keyword ppf "$PropName"
