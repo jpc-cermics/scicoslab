@@ -66,7 +66,7 @@ end
         xi=[],yi=[]
     else
         [xin,yin,typin] = getinputs(o2)
-  
+pause  
         xi = xin(k); yi = yin(k); typi = typin(k);
 
     if [xi;yi] <> [] then   

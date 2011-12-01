@@ -432,6 +432,9 @@ rule token = parse
     { token lexbuf }
 
   (* Numbers *)
+  | unsigned_decimal_literal 'U'
+    { INT (Lexing.lexeme lexbuf) }
+
   | (sign ?) (unsigned_decimal_literal)
     (('.' unsigned_decimal_literal* )? as fractional_part)
     ((scientific_notation decimal_literal)? as exponent_part)
