@@ -3383,4 +3383,312 @@ Block {
 	icon : "enum"
  }
 }
+Block {
+	BlockType	"S-Function"
+	SourceType	"Constant Ramp"
+	SourceBlock	"dspsigops/Constant Ramp"
+	Ports	[1,1]
+	BlockInterfaceParameters {
+	L : "enum"
+	dim : "string"
+	Slope : "string"
+	Offset : "string"
+	additionalParams : "boolean"
+	allowOverrides : "boolean"
+	dataType : "enum"
+	isSigned : "boolean"
+	wordLen : "string"
+	udDataType : "string"
+	fracBitsMode : "enum"
+	numFracBits : "string"
+ }
+}
+Block {
+	BlockType	"S-Function"
+	SourceType	"Convolution"
+	SourceBlock	"dspsigops/Convolution"
+	Ports	[2,1]
+	BlockInterfaceParameters {
+	domain : "enum"
+	additionalParams : "boolean"
+	allowOverrides : "boolean"
+	outputMode : "enum"
+	outputWordLength : "string"
+	outputFracLength : "string"
+	accumMode : "enum"
+	accumWordLength : "string"
+	accumFracLength : "string"
+	prodOutputMode : "enum"
+	prodOutputWordLength : "string"
+	prodOutputFracLength : "string"
+	roundingMode : "enum"
+	overflowMode : "boolean"
+	LockScale : "boolean"
+ }
+}
+Block {
+	BlockType	"S-Function"
+	SourceType	"Delay"
+	SourceBlock	"dspsigops/Delay"
+	Ports	[1,1]
+	BlockInterfaceParameters {
+	dly_unit : "enum"
+	delay : "string"
+	ic_detail : "boolean"
+	dif_ic_for_ch : "boolean"
+	dif_ic_for_dly : "boolean"
+	ic : "string"
+	reset_popup : "enum"
+ }
+}
+Block {
+	BlockType	"S-Function"
+	SourceType	"Downsample"
+	SourceBlock	"dspsigops/Downsample"
+	Ports	[1,1]
+	BlockInterfaceParameters {
+	N : "string"
+	phase : "string"
+	ic : "string"
+	smode : "enum"
+	fmode : "enum"
+ }
+}
+Block {
+	BlockType	"S-Function"
+	SourceType	"Interpolation"
+	SourceBlock	"dspsigops/Interpolation"
+	Ports	[1,1]
+	BlockInterfaceParameters {
+	InterpSource : "enum"
+	InterpPoints : "string"
+	InterpMode : "enum"
+	InterpL : "string"
+	InterpR : "string"
+	InterpAlpha : "string"
+	InvalidMode : "enum"
+ }
+}
+Block {
+	BlockType	"S-Function"
+	SourceType	"NCO"
+	SourceBlock	"dspsigops/NCO"
+	Ports	[1,1]
+	BlockInterfaceParameters {
+	AccIncSrc : "enum"
+	AccInc : "string"
+	PhaseOffsetSrc : "enum"
+	PhaseOffset : "string"
+	AccumWL : "string"
+	HasDither : "boolean"
+	DitherWL : "string"
+	PNgeneratorLength : "string"
+	HasPhaseQuantizer : "boolean"
+	TableDepth : "string"
+	HasOutputPhaseError : "boolean"
+	Formula : "enum"
+	DataType : "enum"
+	OutputWL : "string"
+	OutputFL : "string"
+	CompMethod : "enum"
+	SampleTime : "string"
+	SamplesPerFrame : "string"
+ }
+}
+Block {
+	BlockType	"S-Function"
+	SourceType	"Offset"
+	SourceBlock	"dspsigops/Offset"
+	Ports	[4,2]
+	BlockInterfaceParameters {
+	mode : "enum"
+	numDatOffPair : "string"
+	outWidthSpec : "enum"
+	outWidth : "string"
+	actionOutRange : "enum"
+ }
+}
+Block {
+	BlockType	"S-Function"
+	SourceType	"Pad"
+	SourceBlock	"dspsigops/Pad"
+	Ports	[1,1]
+	BlockInterfaceParameters {
+	padAlong : "enum"
+	dimsToPad : "string"
+	valSrc : "enum"
+	padVal : "string"
+	spec : "enum"
+	padNumOutRowsSpecMethod : "enum"
+	numOutRows : "string"
+	padNumOutColsSpecMethod : "enum"
+	numOutCols : "string"
+	isVarDimsMode : "boolean"
+	padBeginning : "string"
+	padEnd : "string"
+	outSizeMode : "enum"
+	outSize : "string"
+	padSigAt : "enum"
+	trunc_flag : "enum"
+	outputMode : "enum"
+	outputWordLength : "string"
+	outputFracLength : "string"
+	accumMode : "enum"
+	accumWordLength : "string"
+	accumFracLength : "string"
+	roundingMode : "enum"
+	overflowMode : "boolean"
+	LockScale : "boolean"
+	truncOrWrapMode : "enum"
+	wrap_flag : "enum"
+ }
+}
+Block {
+	BlockType	"S-Function"
+	SourceType	"Peak Finder"
+	SourceBlock	"dspsigops/Peak Finder"
+	Ports	[1,1]
+	BlockInterfaceParameters {
+	polarity : "enum"
+	outputIdx : "boolean"
+	outputVal : "boolean"
+	maxPeaks : "string"
+	NoiseDistinguish : "boolean"
+	thresh : "string"
+	additionalParams : "boolean"
+	allowOverrides : "boolean"
+	roundingMode : "enum"
+	overflowMode : "boolean"
+ }
+}
+Block {
+	BlockType	"S-Function"
+	SourceType	"Repeat"
+	SourceBlock	"dspsigops/Repeat"
+	Ports	[1,1]
+	BlockInterfaceParameters {
+	N : "string"
+	ic : "string"
+	mode : "enum"
+ }
+}
+Block {
+	BlockType	SubSystem
+	SourceType	"Sample and Hold"
+	SourceBlock	"dspsigops/Sample\nand Hold"
+	Ports	[1,1,0,1]
+	BlockInterfaceParameters {
+	trig : "enum"
+	initCond : "string"
+	latchinput : "boolean"
+ }
+}
+Block {
+	BlockType	SubSystem
+	SourceType	"Triggered Signal From Workspace"
+	SourceBlock	"dspsigops/Triggered Signal\nFrom Workspace"
+	Ports	[0,1,0,1]
+	BlockInterfaceParameters {
+	Signal : "string"
+	TriggerType : "enum"
+	ic : "string"
+	SamplesPerFrame : "string"
+	OutputAfterFinalValue : "enum"
+ }
+}
+Block {
+	BlockType	"S-Function"
+	SourceType	"Unwrap"
+	SourceBlock	"dspsigops/Unwrap"
+	Ports	[1,1]
+	BlockInterfaceParameters {
+	running : "boolean"
+	tol : "string"
+ }
+}
+Block {
+	BlockType	"S-Function"
+	SourceType	"Upsample"
+	SourceBlock	"dspsigops/Upsample"
+	Ports	[1,1]
+	BlockInterfaceParameters {
+	N : "string"
+	phase : "string"
+	ic : "string"
+	mode : "enum"
+ }
+}
+Block {
+	BlockType	"S-Function"
+	SourceType	"Variable Fractional Delay"
+	SourceBlock	"dspsigops/Variable\nFractional Delay"
+	Ports	[2,1]
+	BlockInterfaceParameters {
+	mode : "enum"
+	dmax : "string"
+	L : "string"
+	R : "string"
+	alpha : "string"
+	ic : "string"
+ }
+}
+Block {
+	BlockType	"S-Function"
+	SourceType	"Variable Integer Delay"
+	SourceBlock	"dspsigops/Variable\nInteger Delay"
+	Ports	[2,1]
+	BlockInterfaceParameters {
+	dmax : "string"
+	ic : "string"
+ }
+}
+Block {
+	BlockType	"S-Function"
+	SourceType	"Window Function"
+	SourceBlock	"dspsigops/Window\nFunction"
+	Ports	[1,1]
+	BlockInterfaceParameters {
+	winmode : "enum"
+	wintype : "enum"
+	sampmode : "enum"
+	samptime : "string"
+	N : "string"
+	Rs : "string"
+	beta : "string"
+	winsamp : "enum"
+	UserWindow : "string"
+	OptParams : "boolean"
+	UserParams : "string"
+	additionalParams : "boolean"
+	allowOverrides : "boolean"
+	dataType : "enum"
+	isSigned : "boolean"
+	wordLen : "string"
+	udDataType : "string"
+	fracBitsMode : "enum"
+	numFracBits : "string"
+	firstCoeffMode : "enum"
+	firstCoeffWordLength : "string"
+	firstCoeffFracLength : "string"
+	prodOutputMode : "enum"
+	prodOutputWordLength : "string"
+	prodOutputFracLength : "string"
+	outputMode : "enum"
+	outputWordLength : "string"
+	outputFracLength : "string"
+	roundingMode : "enum"
+	overflowMode : "boolean"
+	LockScale : "boolean"
+	numSidelobes : "string"
+	sidelobeLevel : "string"
+ }
+}
+Block {
+	BlockType	"S-Function"
+	SourceType	"Zero Crossing"
+	SourceBlock	"dspsigops/Zero Crossing"
+	Ports	[1,1]
+	BlockInterfaceParameters {
+ }
+}
 }
