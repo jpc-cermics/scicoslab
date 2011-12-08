@@ -1,10 +1,19 @@
+2011-12-10
+
+InitFcn, StopFcn, PreLoadFcn
+
+StopFcn n'a pas de sens: devrait être fait en dehors du schéma
+
+Corriger les commentaires de simulink pour en produire du scilab.
+
 2011-10-11
 
 * genr_switch.ml should disappear: simulink block Switch is an alias for
   scicoslab SWITCH2_s: not yet
 * genr_logic.ml should also disappear, if nxor is treated normally, i.e. the
-  scicoslab LOGICAL_OP block is extended to deal with operator
-  nxor; then Logic is LOGICAL_OP with parameter rule bound to block.Operator
+  scicoslab LOGICAL_OP block is extended to deal with operator nxor;
+  then Logic is LOGICAL_OP with parameter rule bound to block.Operator
+  Done: nxor is in logical_op.
 
 2011-03-29
 
