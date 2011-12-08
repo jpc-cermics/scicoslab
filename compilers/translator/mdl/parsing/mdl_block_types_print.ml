@@ -42,6 +42,7 @@ let string_of_block_type = function
   | DataStoreWrite -> "DataStoreWrite"
   | DataTypeConversion -> "DataTypeConversion"
   | DeadZone -> "DeadZone"
+  | Delay -> "Delay"
   | Demux -> "Demux"
   | Derivative -> "Derivative"
   | DigitalClock -> "DigitalClock"

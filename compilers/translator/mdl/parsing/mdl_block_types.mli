@@ -37,6 +37,7 @@ type block_type =
    | DataStoreWrite
    | DataTypeConversion
    | DeadZone
+   | Delay
    | Demux
    | Derivative
    | DigitalClock
