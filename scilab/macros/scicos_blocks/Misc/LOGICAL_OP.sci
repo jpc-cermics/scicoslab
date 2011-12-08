@@ -1,8 +1,8 @@
 function [x,y,typ]=LOGICAL_OP(job,arg1,arg2)
 x=[];y=[];typ=[]
 select job
- case 'plot' then
-  VOP=['AND', 'OR', 'NAND', 'NOR', 'XOR','NOT']
+case 'plot' then
+  VOP=['AND', 'OR', 'NAND', 'NOR', 'XOR', 'NOT', 'NXOR']
   OPER=VOP(evstr( arg1.graphics.exprs(2))+1)
   standard_draw(arg1)
 case 'getinputs' then
@@ -19,7 +19,7 @@ case 'set' then
   while %t do
     [ok,nin,rule,Datatype,tp,exprs]=getvalue('Set parameters',..
 	['Number of inputs';..
-	 'Operator: AND (0), OR (1), NAND (2), NOR (3), XOR (4), NOT (5)'
+	 'Operator: AND (0), OR (1), NAND (2), NOR (3), XOR (4), NOT (5), NXOR (6)'
          'Datatype (-1=inherit 1=double 3=int32 ...)';..
          'Bitwise Rule(0=No 1=yes)'],..
 	list('vec',1,'vec',1,'vec',1,'vec',1),exprs)
@@ -27,8 +27,8 @@ case 'set' then
     nin=int(nin);rule=int(rule);tp=int(tp)
     if nin<1 then
       message('Number of inputs must be >=1 ');ok=%f
-    elseif (rule<0)|(rule>5) then
-      message('Incorrect operator '+string(rule)+' ; must be 0 to 5.');ok=%f
+    elseif (rule<0)|(rule>6) then
+      message('Incorrect operator '+string(rule)+' ; must be 0 to 6.');ok=%f
     elseif (rule==5)&(nin>1) then
       message('Only one input allowed for NOT operation')
       nin=1
@@ -70,7 +70,7 @@ case 'compile' then
      end
      model.ipar=model.ipar(1)
    else
-     if Datatype==3|Datatype==9 then 
+     if Datatype==3|Datatype==9 then
 	  model.sim=list('logicalop_i32',4)
      elseif Datatype==4 then
 	  model.sim=list('logicalop_i16',4)
@@ -82,8 +82,8 @@ case 'compile' then
 	  model.sim=list('logicalop_ui16',4)
      elseif Datatype==8 then
 	  model.sim=list('logicalop_ui8',4)
-     else 
-          error("Datatype is not supported")
+     else
+          error("Datatype '+string(Datatype)+'is not supported")
      end
    end
 
