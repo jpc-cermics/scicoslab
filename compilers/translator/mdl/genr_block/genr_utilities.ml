@@ -380,6 +380,7 @@ let scicos_block_type_for = function
   | Explicit_block_type Clock -> Sbt "TIME_f"
   | Explicit_block_type Constant -> Sbt "CONST_m"
   | Explicit_block_type DataTypeConversion -> Sbt "CONVERT"
+  | Explicit_block_type Delay -> Sbt "DELAY_f"
   | Explicit_block_type Demux -> Sbt "DEMUX"
   | Explicit_block_type Derivative -> Sbt "DERIV"
   | Explicit_block_type DigitalClock -> Sbt "TIME_f"
