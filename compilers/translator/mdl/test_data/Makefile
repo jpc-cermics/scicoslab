@@ -18,7 +18,7 @@ MAIN_DIR=..
 
 include $(ROOT_DIR)/config/Config.mk
 
-all: mdi_list mdl_list
+all bin byt: mdi_list mdl_list
 
 mdl_list: mdl_explicit_list mdl_implicit_list
 	$(CPC) mdl_explicit_list mdl_list
