@@ -440,7 +440,6 @@ fi
 #echo QQQQQQQQQQ $lt_lt_prog_compiler_pic_F77 $lt_prog_compiler_pic_F77_works
 #echo QQQQQQQQQQ $lt_lt_prog_compiler_pic_CXX $lt_prog_compiler_pic_CXX_works
 
-
 case "$host" in
   # Linux ELF: all standard distributions
   i*86-*-linux-gnu | i*86-*-linux |  i*-pc-linux-gnu )
@@ -456,7 +455,7 @@ case "$host" in
   x86_64-*-linux-gnu | x86_64-linux-gnu )
     MALLOC=malloc.o
     AC_DEFINE(WITH_MALLOC_REP,[], [use malloc replacement function for stack allocation ])
-
+    #FORTRAN_POINTERS=yes 
     if test X"$CC" = X"$ICC" ; then
        CC_OPTIONS="${CC_OPTIONS} -Dlinux -DNARROWPROTO -mp"
        CC_PICFLAGS="-fPIC"
@@ -777,6 +776,22 @@ case "$host" in
     ;;
 esac
 
+
+if test "$FORTRAN_POINTERS" = "yes" ; then 
+   AC_DEFINE(WITH_MALLOC_FPTR,[],[use fortran pointers])
+   FC_OPTIONS="${FC_OPTIONS} -fcray-pointer" 
+   ALLOCPTR=
+   ALLOCSTD=void
+   MSTD=c
+   MFPTR=
+   INIFPTR=1 
+else
+   ALLOCPTR=void
+   ALLOCSTD=
+   MSTD=
+   MFPTR=c
+   INIFPTR=0
+fi 
 
 #-------------------------------------------
 # define WITH_GFORTRAN if GFORTRAN is used
@@ -1942,6 +1957,11 @@ AC_SUBST(DATE)
 AC_SUBST(HELP_OBJS)
 AC_SUBST(SCICOS)
 
+AC_SUBST(ALLOCPTR)
+AC_SUBST(ALLOCSTD)
+AC_SUBST(MSTD)
+AC_SUBST(MFPTR)
+AC_SUBST(INIFPTR)
 
 AC_OUTPUT(Makefile
           Makemex
@@ -1991,6 +2011,10 @@ AC_OUTPUT(Makefile
           scripts/Makefile
           scripts/scilab.g
           scripts/scilab-gtk.g
+	  routines/system/storeglobal.f
+	  routines/interf/matsys.f
+	  routines/stack.h
+	  routines/system/inisci.f
          )
 
 echo
