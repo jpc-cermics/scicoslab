@@ -153,3 +153,52 @@ void C2F(freemem)(void)
   if (the_ps != NULL) SCISTACKFREE(the_ps);
 }
 
+
+/* jpc 2011: new routines using fortran pointers.
+ *
+ */
+
+int C2F(scimemp)(integer *n, double **stkptr)
+{
+  static double *p1=NULL;
+  if ( *n <= 0) return 0;
+  /* add 1 for alignment problems */
+  double dsize = ((double) sizeof(double)) * (*n + 1);
+  size_t ulsize = sizeof(double) * (*n + 1);
+  if ( dsize != (double) ulsize)
+    {
+      unsigned long pos = MAXLONG/sizeof(double);  
+      sciprint("stacksize requested size is too big (max < %lu)\r\n",pos);
+    }
+  else 
+    {
+      p1 = SCISTACKMALLOC((ulsize));
+    }
+  if (p1 != NULL) 
+    {
+      *stkptr = p1;
+    }
+  else 
+    {
+      sciprint("No space to allocate Scilab stack\r\n");
+      exit(1); 
+      *stkptr=0;
+    }
+  return(0);
+}
+
+int C2F(scimemcheck)(double **stkptr)
+{
+  sciprint("Value stk(1) %f\n",*stkptr[0]);
+  return 0;
+}
+
+void C2F(freememp)(double **stkptr)
+{
+  if ( *stkptr != NULL) 
+    {
+      SCISTACKFREE(*stkptr);
+      *stkptr = NULL;
+    }
+}
+
