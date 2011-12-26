@@ -80,12 +80,17 @@ c     variable has not been found in the variables
          endif
          return
       endif
+c      call cvname(idstk(1,k),buf,1)
+c      write(06,*) 'testing variable with ', buf(1:nlgh), fin 
+
       if (.not.eqid(idstk(1,k), id)) go to 21
+c      write(06,*) ' ok ', buf(1:nlgh), fin 
 c
 c     variable has been found in position k
       if(infstk(k).eq.2) then
 c     .  found a pointer on a global variable
          kg=istk(iadr(lstk(k))+2)
+c         write(06,*) 'is a pointer to global' ,kg 
 c     .  does global variable variable really exists
          if (kg.gt.gtop.or.(.not.eqid(idstk(1,kg),id))) then
             if (fin.ne.-6) then
@@ -96,6 +101,7 @@ c     .  does global variable variable really exists
             return
          endif
          if(fin.eq.-3.or.fin.eq.-2) k=kg
+c         write(06,*) 'la on est content',kg
       endif
 
       if(fin.eq.-1.or.fin.eq.-5.or.fin.eq.-6) then
@@ -105,6 +111,7 @@ c     .  does global variable variable really exists
       endif
       lk = lstk(k)
       ilk=iadr(lk)
+c      write(06,*) 'on regarde la variable en lk',lk,'fin=',0
 c 
 c     perform operation on the found variable
       if(fin.eq.-4) goto 31
@@ -167,9 +174,13 @@ c     .     copy the value
       endif
 c     
 c     copy the variable at the top of the stack
+
+c      write(06,*) 'copy on top of the stack'
+
       if(istk(ilk).lt.0) then
 c     if indirect variable copy the variable pointed by
          k=istk(ilk+2)
+c         write(06,*) 'indirection to copy ',k
          if(k.eq.0) then
 c     .     indirection to a list entry
 
@@ -188,7 +199,13 @@ c     .     indirection to a list entry
          endif
       endif
  25   top = top+1
-      if (.not.vcopyobj(' ',k,top)) return
+      if (.not.vcopyobj(' ',k,top)) then 
+c         write(06,*) 'copy failed from',k,'to',top
+         return
+      else
+c         write(06,*) 'copy ok from',k,'to',top
+      endif
+c      write(06,*) ' update instk top ',infstk(k)
       infstk(top)=infstk(k)
       if(infstk(top).ne.2) infstk(top)=0
  27   call putid(idstk(1,top),id)
