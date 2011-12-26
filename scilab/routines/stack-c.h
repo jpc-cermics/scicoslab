@@ -114,13 +114,21 @@ static int c_local;
 #define Err C2F(iop).err
 #define Leps_sci  *stk(C2F(vstk).leps) 
 
+typedef struct { double r, i; } doublecomplex;
+
+#ifdef WITH_MALLOC_FPTR
+#define stk(x)  (((double *)        (*((double **) &C2F(stack).stkptr))) + x-1 )
+#define istk(x) (((int *)           (*((double **) &C2F(stack).stkptr))) + x-1 )
+#define sstk(x) (((float *)         (*((double **) &C2F(stack).stkptr))) + x-1 )
+#define cstk(x) (((char *)          (*((double **) &C2F(stack).stkptr))) + x-1 )
+#define zstk(x) (((doublecomplex *) (*((double **) &C2F(stack).stkptr))) + x-1 )
+#else 
 #define stk(x)  ( C2F(stack).Stk + x-1 )
 #define istk(x) (((int *) C2F(stack).Stk) + x-1 )
 #define sstk(x) (((float *) C2F(stack).Stk) + x-1 )
 #define cstk(x) (((char *) C2F(stack).Stk) + x-1 )
-typedef struct { double r, i; } doublecomplex;
 #define zstk(x) (((doublecomplex *) C2F(stack).Stk) + x-1 )
-
+#endif 
 
 #define Lstk(x) (((integer *) C2F(vstk).lstk) + x-1 )
 #define Infstk(x) (((integer *) C2F(vstk).infstk) + x-1 )
