@@ -27,6 +27,7 @@
 /* psiz  defines recursion size */
 #define psiz 4096  
 
+/* nsiz  defines ? */
 #define nsiz 6  
 
 /* lsiz  dim. of vector containing the command line */
@@ -48,12 +49,13 @@
 /**
  * @TODO : add comment 
  */
+
 typedef struct 
 {
-#ifdef USE_DYNAMIC_STACK
-	double *Stk;
-#else
-	double Stk[vsiz];
+#ifdef WITH_MALLOC_FPTR
+  double **stkptr;
+#else 
+  double Stk[vsiz];
 #endif
 } STACK_struct;
 
