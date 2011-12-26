@@ -130,6 +130,9 @@
 /* gtkhtml */
 #undef WITH_GTKHTML
 
+/* use fortran pointers */
+#undef WITH_MALLOC_FPTR
+
 /* use malloc replacement function for stack allocation */
 #undef WITH_MALLOC_REP
 

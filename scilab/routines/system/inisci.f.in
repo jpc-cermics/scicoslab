@@ -48,6 +48,7 @@ c     ippty: interfaces properties
       integer idloc(nsiz)
       integer offset,goffset
       integer iadr,sadr
+      logical ifptr
 c     
       double precision  iov(2)
       character*(nlgh) vname 
@@ -218,8 +219,10 @@ c     .  -----
 c     
 c     . initial values for number of local and global variables
       isiz=isizt-768
+      
+      ifptr= @INIFPTR@
 
-      if (@INIFPTR@) then 
+      if (ifptr) then 
 c     .  memory allocation
          offset=0
          lstk(1) = offset+1
@@ -273,7 +276,7 @@ c     1 $, 6 booleans , 4 real scalar, 2 2x1 real array, 1 string
      $     + 2*(sadr(3)+2)
      $     + 1*(sadr(6+nbuf)+1)
 c     keep values in a common 
-      if (@INIFPTR@) then 
+      if (ifptr) then 
          stksizr=vsizr
          stklpvar=lpvar
          stksizg=vsizg

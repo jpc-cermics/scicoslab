@@ -3039,8 +3039,8 @@ c     jpc December 2011
       integer p, iadr,sadr
       logical checkrhs,checklhs,cremat,getscalar,eqid 
 c     local variable 
-      double precision stkn(*)
-      pointer (stkptrn,stkn)
+@MFPTR@      double precision stkn(*)
+@MFPTR@      pointer (stkptrn,stkn)
 c
       iadr(l)=l+l-1
       sadr(l)=(l/2)+1
@@ -3136,8 +3136,9 @@ c     jpc December 2011
       integer p, iadr,sadr
       logical checkrhs,checklhs,cremat,getscalar,eqid 
 c     local variable 
-      double precision stkn(*)
-      pointer (stkptrn,stkn)
+@MSTD@       double precision stkn(1)
+@MFPTR@      double precision stkn(*)
+@MFPTR@      pointer (stkptrn,stkn)
 c
       iadr(l)=l+l-1
       sadr(l)=(l/2)+1
