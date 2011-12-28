@@ -2,7 +2,13 @@ function []=playsnd(y,rate,bits,aplay)
 // play signal y at sample rate rate 
 // bits is unused 
   [lhs,rhs]=argn(0);
-  if rhs <= 3 aplay='aplay'; end 
+  if rhs <= 3 then 
+    if getos() == 'Darwin' then
+      aplay = 'afplay'
+    else
+      aplay = 'aplay'; 
+    end
+  end
   if rhs <= 2 bits=16; end 
   if rhs <= 1 rate=22050; end 
   if MSDOS  then
