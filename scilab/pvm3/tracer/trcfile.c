@@ -1,6 +1,4 @@
 
-
-
 /*
  *         Tracer version 1.0:  A Trace File Generator for PVM
  *           Oak Ridge National Laboratory, Oak Ridge TN.
