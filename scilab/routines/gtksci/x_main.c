@@ -127,7 +127,13 @@ void C2F(realmain)()
     /*initTCLTK();
     flushTKEvents();*/
   #endif
-  
+
+#ifdef __APPLE__
+  /* avoid a gtk warning about locale */
+  gtk_disable_setlocale();
+  setlocale(LC_ALL,"");
+#endif 
+
   if ( no_window == 0 ) 
     {
       char *shmid= getenv("SHMID");
