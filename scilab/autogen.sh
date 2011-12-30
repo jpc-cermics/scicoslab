@@ -5,6 +5,16 @@ ACLOCAL_FLAGS="-I config"
 srcdir=`dirname $0`
 test -z "$srcdir" && srcdir=.
 
+# libtool is named glibtool on mac osX 
+
+if test `uname -s` = Darwin ; then
+    LIBTOOL=glibtool
+    LIBTOOLIZE=glibtoolize
+else
+    LIBTOOL=libtool
+    LIBTOOLIZE=libtoolize
+fi
+
 DIE=0
 
 (test -f $srcdir/configure.in) || {
