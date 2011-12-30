@@ -756,6 +756,7 @@ case "$host" in
 # Darwin/MacOSX
   *-*-darwin*)
      STRIP=echo
+     FORTRAN_POINTERS=yes 
      # -L/sw/lib is needed during configure but seams not best place
      # CC_OPTIONS="${CC_OPTIONS}  -I${LIBPATH}/include -L${LIBPATH}/lib"
      # for macports
