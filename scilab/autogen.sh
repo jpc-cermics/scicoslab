@@ -55,7 +55,7 @@ DIE=0
 }
 
 (grep "^A[CM]_PROG_LIBTOOL" $srcdir/configure.in >/dev/null) && {
-  (libtool --version) < /dev/null > /dev/null 2>&1 || {
+  ($LIBTOOL --version) < /dev/null > /dev/null 2>&1 || {
     echo
     echo "**Error**: You must have \`libtool' installed."
     echo "You can get it from: ftp://ftp.gnu.org/pub/gnu/"
@@ -81,7 +81,7 @@ DIE=0
   NO_AUTOMAKE=yes
 }
 
-(libtoolize --version) < /dev/null > /dev/null 2>&1 || {
+($LIBTOOLIZE --version) < /dev/null > /dev/null 2>&1 || {
   echo
   echo "**Error**: You must have \`libtoolize' installed."
   DIE=1
@@ -150,7 +150,7 @@ do
       fi
       if grep "^A[CM]_PROG_LIBTOOL" configure.in >/dev/null; then
           echo "Running libtoolize --force --copy"
-          libtoolize --force --copy
+          $LIBTOOLIZE --force --copy
       fi
       # old versions of libtoolize do not copy libtool.m4
       if test -f  config/libtool.m4 ; then
