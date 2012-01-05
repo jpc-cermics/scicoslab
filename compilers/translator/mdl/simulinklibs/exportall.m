@@ -5,7 +5,7 @@ builtin_source_type='Simulink';
 
 txt=cell(1);indx=1;
 simulink;
-libs={'simulink/Model Verification'};
+libs={'simulink/Math Operations'};
 
 for i=1:size(libs,2)
     libsimu=libs{i};

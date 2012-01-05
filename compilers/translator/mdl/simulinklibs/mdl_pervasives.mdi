@@ -1781,6 +1781,22 @@ Block {
  }
 }
 Block {
+	BlockType	DotProduct
+	SourceType	Simulink
+	SourceBlock	"simulink/Math\nOperations/Dot Product"
+	Ports	[2,1]
+	BlockInterfaceParameters {
+	SampleTime : "string"
+	InputSameDT : "boolean"
+	OutMin : "string"
+	OutMax : "string"
+	OutDataTypeStr : "string"
+	LockScale : "boolean"
+	RndMeth : "enum"
+	SaturateOnIntegerOverflow : "boolean"
+ }
+}
+Block {
 	BlockType	Gain
 	SourceType	Simulink
 	SourceBlock	"simulink/Math\nOperations/Gain"
