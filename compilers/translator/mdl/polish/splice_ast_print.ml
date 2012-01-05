@@ -1,96 +1,148 @@
+(* Beginning of ocamlprintc generated code *)
+
 open Splice_ast;;
-open Ast;;
-open Ast_print;;
-open Deep_ast;;
-open Deep_ast_print;;
-(* Camlpp generated file *)
-
-open Lib_pp;;
-open Format;;
 
 (***********************************************************************)
+
 (*                                                                     *)
+
 (*                        SciCos compiler                              *)
+
 (*                                                                     *)
+
 (*            Pierre Weis                                              *)
+
 (*                                                                     *)
+
 (*                               INRIA Rocquencourt                    *)
+
 (*                                                                     *)
+
 (*  Copyright 2009 INRIA                                               *)
+
 (*  Distributed only by permission.                                    *)
+
 (*                                                                     *)
+
 (***********************************************************************)
+
+
 (* $Id$ *)
+
+
 open Ast;;
+
+open Ast_print;;
 
 (* For list1 *)
+
 open Deep_ast;;
 
+open Deep_ast_print;;
+
 (* For unop and binop and label *)
-let rec print_expression = function
-  | S_colon -> printf "S_colon" | S_dollar -> printf "S_dollar"
+
+
+let rec print_expression ppf = function
+  | S_colon -> Format.fprintf ppf "S_colon"
+  | S_dollar -> Format.fprintf ppf "S_dollar"
   | S_number s ->
-     printf "@[<1>(%s@ " "S_number"; print_quoted_string s; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "S_number";
+     Lib_print.print_quoted_string ppf s; Format.fprintf ppf ")@]"
   | S_string s ->
-     printf "@[<1>(%s@ " "S_string"; print_quoted_string s; printf ")@]"
-  | S_matrix l_l_e ->
-     printf "@[<1>(%s@ " "S_matrix";
-     print_list (print_list (print_expression)) l_l_e; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "S_string";
+     Lib_print.print_quoted_string ppf s; Format.fprintf ppf ")@]"
+  | S_matrix e_l_l ->
+     Format.fprintf ppf "@[<1>(%s@ " "S_matrix";
+     Lib_print.print_List (Lib_print.print_List print_expression) ppf e_l_l;
+     Format.fprintf ppf ")@]"
   | S_variable s ->
-     printf "@[<1>(%s@ " "S_variable"; print_quoted_string s; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "S_variable";
+     Lib_print.print_quoted_string ppf s; Format.fprintf ppf ")@]"
   | S_parameter i ->
-     printf "@[<1>(%s@ " "S_parameter"; print_quoted_int i; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "S_parameter";
+     Lib_print.print_quoted_int ppf i; Format.fprintf ppf ")@]"
   | S_if (e, e0, e1) ->
-     printf "@[<1>(%s@ " "S_if"; printf "@[<1>("; print_expression e;
-     printf ",@ "; print_expression e0; printf ",@ "; print_expression e1;
-     printf ")@]"; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "S_if"; Format.fprintf ppf "@[<1>(";
+     Format.fprintf ppf "@[<1>("; print_expression ppf e;
+     Format.fprintf ppf ",@ "; print_expression ppf e0;
+     Format.fprintf ppf ",@ "; print_expression ppf e1;
+     Format.fprintf ppf ")@]"; Format.fprintf ppf "@,)@]";
+     Format.fprintf ppf ")@]"
   | S_switch s ->
-     printf "@[<1>(%s@ " "S_switch"; print_switch_desc s; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "S_switch"; print_switch_desc ppf s;
+     Format.fprintf ppf ")@]"
   | S_unary (u, e) ->
-     printf "@[<1>(%s@ " "S_unary"; printf "@[<1>("; print_unop u;
-     printf ",@ "; print_expression e; printf ")@]"; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "S_unary"; Format.fprintf ppf "@[<1>(";
+     Format.fprintf ppf "@[<1>("; print_unop ppf u; Format.fprintf ppf ",@ ";
+     print_expression ppf e; Format.fprintf ppf ")@]";
+     Format.fprintf ppf "@,)@]"; Format.fprintf ppf ")@]"
   | S_binary (b, e, e0) ->
-     printf "@[<1>(%s@ " "S_binary"; printf "@[<1>("; print_binop b;
-     printf ",@ "; print_expression e; printf ",@ "; print_expression e0;
-     printf ")@]"; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "S_binary"; Format.fprintf ppf "@[<1>(";
+     Format.fprintf ppf "@[<1>("; print_binop ppf b;
+     Format.fprintf ppf ",@ "; print_expression ppf e;
+     Format.fprintf ppf ",@ "; print_expression ppf e0;
+     Format.fprintf ppf ")@]"; Format.fprintf ppf "@,)@]";
+     Format.fprintf ppf ")@]"
   | S_ternary (t, e, e0, e1) ->
-     printf "@[<1>(%s@ " "S_ternary"; printf "@[<1>("; print_ternop t;
-     printf ",@ "; print_expression e; printf ",@ "; print_expression e0;
-     printf ",@ "; print_expression e1; printf ")@]"; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "S_ternary";
+     Format.fprintf ppf "@[<1>("; Format.fprintf ppf "@[<1>(";
+     print_ternop ppf t; Format.fprintf ppf ",@ "; print_expression ppf e;
+     Format.fprintf ppf ",@ "; print_expression ppf e0;
+     Format.fprintf ppf ",@ "; print_expression ppf e1;
+     Format.fprintf ppf ")@]"; Format.fprintf ppf "@,)@]";
+     Format.fprintf ppf ")@]"
   | S_quaternary (q, e, e0, e1, e2) ->
-     printf "@[<1>(%s@ " "S_quaternary"; printf "@[<1>("; print_quaternop q;
-     printf ",@ "; print_expression e; printf ",@ "; print_expression e0;
-     printf ",@ "; print_expression e1; printf ",@ "; print_expression e2;
-     printf ")@]"; printf ")@]"
-  | S_apply (e, l_e) ->
-     printf "@[<1>(%s@ " "S_apply"; printf "@[<1>("; print_expression e;
-     printf ",@ "; print_list (print_expression) l_e; printf ")@]";
-     printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "S_quaternary";
+     Format.fprintf ppf "@[<1>("; Format.fprintf ppf "@[<1>(";
+     print_quaternop ppf q; Format.fprintf ppf ",@ "; print_expression ppf e;
+     Format.fprintf ppf ",@ "; print_expression ppf e0;
+     Format.fprintf ppf ",@ "; print_expression ppf e1;
+     Format.fprintf ppf ",@ "; print_expression ppf e2;
+     Format.fprintf ppf ")@]"; Format.fprintf ppf "@,)@]";
+     Format.fprintf ppf ")@]"
+  | S_apply (e, e_l) ->
+     Format.fprintf ppf "@[<1>(%s@ " "S_apply"; Format.fprintf ppf "@[<1>(";
+     Format.fprintf ppf "@[<1>("; print_expression ppf e;
+     Format.fprintf ppf ",@ "; Lib_print.print_List print_expression ppf e_l;
+     Format.fprintf ppf ")@]"; Format.fprintf ppf "@,)@]";
+     Format.fprintf ppf ")@]"
   | S_record_access (e, l) ->
-     printf "@[<1>(%s@ " "S_record_access"; printf "@[<1>(";
-     print_expression e; printf ",@ "; print_label l; printf ")@]";
-     printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "S_record_access";
+     Format.fprintf ppf "@[<1>("; Format.fprintf ppf "@[<1>(";
+     print_expression ppf e; Format.fprintf ppf ",@ "; print_label ppf l;
+     Format.fprintf ppf ")@]"; Format.fprintf ppf "@,)@]";
+     Format.fprintf ppf ")@]"
   | S_paren e ->
-     printf "@[<1>(%s@ " "S_paren"; print_expression e; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "S_paren"; print_expression ppf e;
+     Format.fprintf ppf ")@]"
   | S_bracket e ->
-     printf "@[<1>(%s@ " "S_bracket"; print_expression e; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "S_bracket"; print_expression ppf e;
+     Format.fprintf ppf ")@]"
   | S_splice e ->
-     printf "@[<1>(%s@ " "S_splice"; print_expression e; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "S_splice"; print_expression ppf e;
+     Format.fprintf ppf ")@]"
 
-and print_switch_desc = function
-  {sswitch_subject = e; sswitch_cases = c; sswitch_default = e0; } ->
-    printf "@[<1>{"; printf "@[<1>sswitch_subject =@ "; print_expression e;
-    printf ";@]@ "; printf "@[<1>sswitch_cases =@ "; print_clauses c;
-    printf ";@]@ "; printf "@[<1>sswitch_default =@ "; print_expression e0;
-    printf ";@]@ "; printf "@,}@]"
+and print_switch_desc ppf = function
+  { sswitch_subject = e; sswitch_cases = c; sswitch_default = e0; } ->
+    Format.fprintf ppf "@[<1>{";
+    Format.fprintf ppf "@[<1>sswitch_subject =@ "; print_expression ppf e;
+    Format.fprintf ppf ";@]@ "; Format.fprintf ppf "@[<1>sswitch_cases =@ ";
+    print_clauses ppf c; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>sswitch_default =@ "; print_expression ppf e0;
+    Format.fprintf ppf ";@]@ "; Format.fprintf ppf "@,}@]"
 
-and print_clauses = (function l_c -> print_list (print_clause) l_c)
+and print_clauses =
+  (fun ppf c_l -> Lib_print.print_List print_clause ppf c_l)
 
 and print_clause =
-  (function (l_p, e) ->
-    printf "@[<1>("; print_list (print_pattern) l_p; printf ",@ ";
-    print_expression e; printf ")@]")
+  (fun ppf (p_l, e) ->
+    Format.fprintf ppf "@[<1>("; Format.fprintf ppf "@[<1>(";
+    Lib_print.print_List print_pattern ppf p_l; Format.fprintf ppf ",@ ";
+    print_expression ppf e; Format.fprintf ppf ")@]";
+    Format.fprintf ppf "@,)@]")
 
-and print_pattern = (function e -> print_expression e);;
+and print_pattern = (fun ppf e -> print_expression ppf e)
+;;
 
-(* End of Camlpp generated code *)
+(* End of /usr/local/bin/ocamlprintc generated code *)

@@ -1,28 +1,42 @@
+(* Beginning of ocamlprintc generated code *)
+
 open Machine;;
+
 open Deep_ast;;
+
 open Deep_ast_print;;
-(* Camlpp generated file *)
-
-open Lib_pp;;
-open Format;;
-
-open Deep_ast;;
 
 (* For unop and binop *)
-let rec print_instruction = function
+
+
+let rec print_instruction ppf = function
   | Quote f ->
-     printf "@[<1>(%s@ " "Quote"; print_quoted_float f; printf ")@]"
-  | Push -> printf "Push" | Pop -> printf "Pop" | Accu -> printf "Accu"
+     Format.fprintf ppf "@[<1>(%s@ " "Quote";
+     Lib_print.print_quoted_float ppf f; Format.fprintf ppf ")@]"
+  | Push -> Format.fprintf ppf "Push" | Pop -> Format.fprintf ppf "Pop"
+  | Accu -> Format.fprintf ppf "Accu"
   | Get_param i ->
-     printf "@[<1>(%s@ " "Get_param"; print_quoted_int i; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Get_param";
+     Lib_print.print_quoted_int ppf i; Format.fprintf ppf ")@]"
   | Get_global i ->
-     printf "@[<1>(%s@ " "Get_global"; print_quoted_int i; printf ")@]"
-  | Unary u -> printf "@[<1>(%s@ " "Unary"; print_unop u; printf ")@]"
-  | Binary b -> printf "@[<1>(%s@ " "Binary"; print_binop b; printf ")@]"
-  | Ternary t -> printf "@[<1>(%s@ " "Ternary"; print_ternop t; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "Get_global";
+     Lib_print.print_quoted_int ppf i; Format.fprintf ppf ")@]"
+  | Unary u ->
+     Format.fprintf ppf "@[<1>(%s@ " "Unary"; print_unop ppf u;
+     Format.fprintf ppf ")@]"
+  | Binary b ->
+     Format.fprintf ppf "@[<1>(%s@ " "Binary"; print_binop ppf b;
+     Format.fprintf ppf ")@]"
+  | Ternary t ->
+     Format.fprintf ppf "@[<1>(%s@ " "Ternary"; print_ternop ppf t;
+     Format.fprintf ppf ")@]"
   | Quaternary q ->
-     printf "@[<1>(%s@ " "Quaternary"; print_quaternop q; printf ")@]";;
+     Format.fprintf ppf "@[<1>(%s@ " "Quaternary"; print_quaternop ppf q;
+     Format.fprintf ppf ")@]"
+;;
 
-let rec print_code = (function l_i -> print_list (print_instruction) l_i);;
+let rec print_code =
+  (fun ppf i_l -> Lib_print.print_List print_instruction ppf i_l)
+;;
 
-(* End of Camlpp generated code *)
+(* End of /usr/local/bin/ocamlprintc generated code *)

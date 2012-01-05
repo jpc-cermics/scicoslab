@@ -80,51 +80,36 @@ let print_globals ppf glbs =
 ;;
 
 let treat_ast config ast =
-  if config.print_ast then begin
-    Ast_print.print_expression ast;
-    print_newline ();
-  end;
+  if config.print_ast then
+    Format.printf "%a@." Ast_print.print_expression ast;
 
   if config.print_scope_ast then Format.printf "@.Scoping:@.";
   let ast = Scoping.scope ast in
-  if config.print_scope_ast then begin
-    Ast_print.print_expression ast;
-    print_newline ();
-  end;
+  if config.print_scope_ast then
+    Format.printf "%a@." Ast_print.print_expression ast;
 
   if config.print_transl_ast then Format.printf "@.Translating:@.";
   let ast = Transl.translate ast in
-  if config.print_transl_ast then begin
-    Deep_ast_print.print_expression ast;
-    print_newline ();
-  end;
+  if config.print_transl_ast then
+    Format.printf "%a@." Deep_ast_print.print_expression ast;
 
   if config.print_splice_ast then Format.printf "@.Splicing:@.";
   let ast = Splicing.splice ast in
-  if config.print_splice_ast then begin
-    Splice_ast_print.print_expression ast;
-    print_newline ();
-  end;
+  if config.print_splice_ast then
+    Format.printf "%a@." Splice_ast_print.print_expression ast;
 
   if config.print_idx then Format.printf "@.Compiling:@.";
   let idx, globals, code = Compile.compile ast in
-  if config.print_idx then begin
+  if config.print_idx then
     Format.printf "@.Final idx: %d@." idx;
-  end;
-  if config.print_globals then begin
+  if config.print_globals then
     Format.printf "Globals are:@ %a@." print_globals globals;
-  end;
-  if config.print_code then begin
-    Format.printf "Code is:@.";
-    Machine_print.print_code code;
-    print_newline ();
-  end;
+  if config.print_code then
+    Format.printf "Code is:@.%a@." Machine_print.print_code code;
 
   let ast = Polish.polish ast in
-  if config.print_polish then begin
-    Format.printf "@.Polishing:@.";
-    Format.printf "%a@." Print_polish.print ast;
-  end;
+  if config.print_polish then
+    Format.printf "@.Polishing:@.%a@." Print_polish.print ast;
 
   ast
 ;;

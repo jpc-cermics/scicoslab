@@ -1,144 +1,223 @@
-open Ast;;
-open Ast_print;;
+(* Beginning of ocamlprintc generated code *)
+
 open Deep_ast;;
-(* Camlpp generated file *)
-
-open Lib_pp;;
-open Format;;
 
 (***********************************************************************)
+
 (*                                                                     *)
+
 (*                        SciCos compiler                              *)
+
 (*                                                                     *)
+
 (*            Pierre Weis                                              *)
+
 (*                                                                     *)
+
 (*                               INRIA Rocquencourt                    *)
+
 (*                                                                     *)
+
 (*  Copyright 2009 INRIA                                               *)
+
 (*  Distributed only by permission.                                    *)
+
 (*                                                                     *)
+
 (***********************************************************************)
+
+
 (* $Id$ *)
+
+
 open Ast;;
 
-let rec print_unop = function
-  | Uabs -> printf "Uabs" | Uand -> printf "Uand" | Uacos -> printf "Uacos"
-  | Uacosh -> printf "Uacosh" | Uasin -> printf "Uasin"
-  | Uasinh -> printf "Uasinh" | Uatan -> printf "Uatan"
-  | Uatanh -> printf "Uatanh" | Uceil -> printf "Uceil"
-  | Ucolon -> printf "Ucolon" | Ucos -> printf "Ucos"
-  | Ucosh -> printf "Ucosh" | Uexp -> printf "Uexp" | Uexpm -> printf "Uexpm"
-  | Ufloor -> printf "Ufloor" | Uint -> printf "Uint" | Uinv -> printf "Uinv"
-  | Ulog -> printf "Ulog" | Ulog10 -> printf "Ulog10"
-  | Ulogm -> printf "Ulogm" | Uor -> printf "Uor" | Umin -> printf "Umin"
-  | Umax -> printf "Umax" | Uminus -> printf "Uminus" | Unot -> printf "Unot"
-  | Ureshape -> printf "Ureshape" | Uround -> printf "Uround"
-  | Usign -> printf "Usign" | Usin -> printf "Usin" | Usinh -> printf "Usinh"
-  | Usizeprod -> printf "Usizeprod" | Usizecol -> printf "Usizecol"
-  | Usizerow -> printf "Usizerow" | Usum -> printf "Usum"
-  | Usumcol -> printf "Usumcol" | Usumrow -> printf "Usumrow"
-  | Usvd -> printf "Usvd"
-  | Utranspose -> printf "Utranspose" | Uctranspose -> printf "Uctranspose"
-  | Usqrt -> printf "Usqrt" | Utan -> printf "Utan" | Utanh -> printf "Utanh"
-  | Ueye -> printf "Ueye";;
+open Ast_print;;
 
-let rec print_binop = function
-  | Badd -> printf "Badd" | Bsub -> printf "Bsub" | Bmul -> printf "Bmul"
-  | Bdiv -> printf "Bdiv" | Bexp -> printf "Bexp" | Bldiv -> printf "Bldiv"
-  | Beq -> printf "Beq" | Blt -> printf "Blt" | Bgt -> printf "Bgt"
-  | Ble -> printf "Ble" | Bge -> printf "Bge" | Bne -> printf "Bne"
-  | Blor -> printf "Blor" | Bland -> printf "Bland" | Blne -> printf "Blne"
-  | Bmin -> printf "Bmin" | Bmax -> printf "Bmax" | Batan2 -> printf "Batan2"
-  | Bmulm -> printf "Bmulm" | Bdivm -> printf "Bdivm"
-  | Bldivm -> printf "Bldivm" | Bexpm -> printf "Bexpm"
-  | Bhconc -> printf "Bhconc" | Bvconc -> printf "Bvconc"
-  | Bextract -> printf "Bextract"
-  | Bextract_all_columns -> printf "Bextract_all_columns"
-  | Bextract_all_rows -> printf "Bextract_all_rows"
-  | Bremove -> printf "Bremove"
-  | Bremove_all_columns -> printf "Bremove_all_columns"
-  | Bremove_all_rows -> printf "Bremove_all_rows" | Brange -> printf "Brange"
-  | Bassign -> printf "Bassign" | Bones -> printf "Bones"
-  | Bzeros -> printf "Bzeros";;
+let rec print_unop ppf = function
+  | Uabs -> Format.fprintf ppf "Uabs" | Uand -> Format.fprintf ppf "Uand"
+  | Uacos -> Format.fprintf ppf "Uacos"
+  | Uacosh -> Format.fprintf ppf "Uacosh"
+  | Uasin -> Format.fprintf ppf "Uasin"
+  | Uasinh -> Format.fprintf ppf "Uasinh"
+  | Uatan -> Format.fprintf ppf "Uatan"
+  | Uatanh -> Format.fprintf ppf "Uatanh"
+  | Uceil -> Format.fprintf ppf "Uceil"
+  | Ucolon -> Format.fprintf ppf "Ucolon" | Ucos -> Format.fprintf ppf "Ucos"
+  | Ucosh -> Format.fprintf ppf "Ucosh" | Uexp -> Format.fprintf ppf "Uexp"
+  | Uexpm -> Format.fprintf ppf "Uexpm"
+  | Ufloor -> Format.fprintf ppf "Ufloor" | Uint -> Format.fprintf ppf "Uint"
+  | Uinv -> Format.fprintf ppf "Uinv" | Ulog -> Format.fprintf ppf "Ulog"
+  | Ulog10 -> Format.fprintf ppf "Ulog10"
+  | Ulogm -> Format.fprintf ppf "Ulogm" | Uor -> Format.fprintf ppf "Uor"
+  | Umin -> Format.fprintf ppf "Umin" | Umax -> Format.fprintf ppf "Umax"
+  | Uminus -> Format.fprintf ppf "Uminus" | Unot -> Format.fprintf ppf "Unot"
+  | Ureshape -> Format.fprintf ppf "Ureshape"
+  | Uround -> Format.fprintf ppf "Uround"
+  | Usign -> Format.fprintf ppf "Usign" | Usin -> Format.fprintf ppf "Usin"
+  | Usinh -> Format.fprintf ppf "Usinh"
+  | Usizeprod -> Format.fprintf ppf "Usizeprod"
+  | Usizecol -> Format.fprintf ppf "Usizecol"
+  | Usizerow -> Format.fprintf ppf "Usizerow"
+  | Usum -> Format.fprintf ppf "Usum"
+  | Usumcol -> Format.fprintf ppf "Usumcol"
+  | Usumrow -> Format.fprintf ppf "Usumrow"
+  | Usvd -> Format.fprintf ppf "Usvd"
+  | Utranspose -> Format.fprintf ppf "Utranspose"
+  | Uctranspose -> Format.fprintf ppf "Uctranspose"
+  | Usqrt -> Format.fprintf ppf "Usqrt" | Utan -> Format.fprintf ppf "Utan"
+  | Utanh -> Format.fprintf ppf "Utanh" | Ueye -> Format.fprintf ppf "Ueye"
+;;
 
-let rec print_ternop = function
-  | Textract -> printf "Textract" | Trange -> printf "Trange"
-  | Tassign -> printf "Tassign"
-  | Tassign_all_columns -> printf "Tassign_all_columns"
-  | Tassign_all_rows -> printf "Tassign_all_rows"
-  | Tmatrix -> printf "Tmatrix" | Tdotif -> printf "Tdotif";;
+let rec print_binop ppf = function
+  | Badd -> Format.fprintf ppf "Badd" | Bsub -> Format.fprintf ppf "Bsub"
+  | Bmul -> Format.fprintf ppf "Bmul" | Bdiv -> Format.fprintf ppf "Bdiv"
+  | Bexp -> Format.fprintf ppf "Bexp" | Bldiv -> Format.fprintf ppf "Bldiv"
+  | Beq -> Format.fprintf ppf "Beq" | Blt -> Format.fprintf ppf "Blt"
+  | Bgt -> Format.fprintf ppf "Bgt" | Ble -> Format.fprintf ppf "Ble"
+  | Bge -> Format.fprintf ppf "Bge" | Bne -> Format.fprintf ppf "Bne"
+  | Blor -> Format.fprintf ppf "Blor" | Bland -> Format.fprintf ppf "Bland"
+  | Blne -> Format.fprintf ppf "Blne" | Bmin -> Format.fprintf ppf "Bmin"
+  | Bmax -> Format.fprintf ppf "Bmax" | Batan2 -> Format.fprintf ppf "Batan2"
+  | Bmulm -> Format.fprintf ppf "Bmulm" | Bdivm -> Format.fprintf ppf "Bdivm"
+  | Bldivm -> Format.fprintf ppf "Bldivm"
+  | Bexpm -> Format.fprintf ppf "Bexpm"
+  | Bhconc -> Format.fprintf ppf "Bhconc"
+  | Bvconc -> Format.fprintf ppf "Bvconc"
+  | Bextract -> Format.fprintf ppf "Bextract"
+  | Bextract_all_columns -> Format.fprintf ppf "Bextract_all_columns"
+  | Bextract_all_rows -> Format.fprintf ppf "Bextract_all_rows"
+  | Bremove -> Format.fprintf ppf "Bremove"
+  | Bremove_all_columns -> Format.fprintf ppf "Bremove_all_columns"
+  | Bremove_all_rows -> Format.fprintf ppf "Bremove_all_rows"
+  | Brange -> Format.fprintf ppf "Brange"
+  | Bassign -> Format.fprintf ppf "Bassign"
+  | Bones -> Format.fprintf ppf "Bones"
+  | Bzeros -> Format.fprintf ppf "Bzeros"
+;;
 
-let rec print_sci_op = function  | Dotswitch -> printf "Dotswitch";;
+let rec print_ternop ppf = function
+  | Textract -> Format.fprintf ppf "Textract"
+  | Trange -> Format.fprintf ppf "Trange"
+  | Tassign -> Format.fprintf ppf "Tassign"
+  | Tassign_all_columns -> Format.fprintf ppf "Tassign_all_columns"
+  | Tassign_all_rows -> Format.fprintf ppf "Tassign_all_rows"
+  | Tmatrix -> Format.fprintf ppf "Tmatrix"
+  | Tdotif -> Format.fprintf ppf "Tdotif"
+;;
 
-let rec print_quaternop = function
-  | Qassign -> printf "Qassign" | Qdotswitchcase -> printf "Qdotswitchcase";;
+let rec print_sci_op ppf = function
+  | Dotswitch -> Format.fprintf ppf "Dotswitch"
+;;
 
-let rec print_label = (function s -> print_quoted_string s);;
+let rec print_quaternop ppf = function
+  | Qassign -> Format.fprintf ppf "Qassign"
+  | Qdotswitchcase -> Format.fprintf ppf "Qdotswitchcase"
+;;
 
-let rec print_expression = function
-  | D_colon -> printf "D_colon" | D_dollar -> printf "D_dollar"
+let rec print_label = (fun ppf s -> Lib_print.print_quoted_string ppf s)
+;;
+
+let rec print_expression ppf = function
+  | D_colon -> Format.fprintf ppf "D_colon"
+  | D_dollar -> Format.fprintf ppf "D_dollar"
   | D_number s ->
-     printf "@[<1>(%s@ " "D_number"; print_quoted_string s; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "D_number";
+     Lib_print.print_quoted_string ppf s; Format.fprintf ppf ")@]"
   | D_string s ->
-     printf "@[<1>(%s@ " "D_string"; print_quoted_string s; printf ")@]"
-  | D_matrix l_l_e ->
-     printf "@[<1>(%s@ " "D_matrix";
-     print_list (print_list (print_expression)) l_l_e; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "D_string";
+     Lib_print.print_quoted_string ppf s; Format.fprintf ppf ")@]"
+  | D_matrix e_l_l ->
+     Format.fprintf ppf "@[<1>(%s@ " "D_matrix";
+     Lib_print.print_List (Lib_print.print_List print_expression) ppf e_l_l;
+     Format.fprintf ppf ")@]"
   | D_variable s ->
-     printf "@[<1>(%s@ " "D_variable"; print_quoted_string s; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "D_variable";
+     Lib_print.print_quoted_string ppf s; Format.fprintf ppf ")@]"
   | D_parameter i ->
-     printf "@[<1>(%s@ " "D_parameter"; print_quoted_int i; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "D_parameter";
+     Lib_print.print_quoted_int ppf i; Format.fprintf ppf ")@]"
   | D_accu e ->
-     printf "@[<1>(%s@ " "D_accu"; print_expression e; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "D_accu"; print_expression ppf e;
+     Format.fprintf ppf ")@]"
   | D_if (e, e0, e1) ->
-     printf "@[<1>(%s@ " "D_if"; printf "@[<1>("; print_expression e;
-     printf ",@ "; print_expression e0; printf ",@ "; print_expression e1;
-     printf ")@]"; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "D_if"; Format.fprintf ppf "@[<1>(";
+     Format.fprintf ppf "@[<1>("; print_expression ppf e;
+     Format.fprintf ppf ",@ "; print_expression ppf e0;
+     Format.fprintf ppf ",@ "; print_expression ppf e1;
+     Format.fprintf ppf ")@]"; Format.fprintf ppf "@,)@]";
+     Format.fprintf ppf ")@]"
   | D_switch s ->
-     printf "@[<1>(%s@ " "D_switch"; print_switch_desc s; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "D_switch"; print_switch_desc ppf s;
+     Format.fprintf ppf ")@]"
   | D_unary (u, e) ->
-     printf "@[<1>(%s@ " "D_unary"; printf "@[<1>("; print_unop u;
-     printf ",@ "; print_expression e; printf ")@]"; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "D_unary"; Format.fprintf ppf "@[<1>(";
+     Format.fprintf ppf "@[<1>("; print_unop ppf u; Format.fprintf ppf ",@ ";
+     print_expression ppf e; Format.fprintf ppf ")@]";
+     Format.fprintf ppf "@,)@]"; Format.fprintf ppf ")@]"
   | D_binary (b, e, e0) ->
-     printf "@[<1>(%s@ " "D_binary"; printf "@[<1>("; print_binop b;
-     printf ",@ "; print_expression e; printf ",@ "; print_expression e0;
-     printf ")@]"; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "D_binary"; Format.fprintf ppf "@[<1>(";
+     Format.fprintf ppf "@[<1>("; print_binop ppf b;
+     Format.fprintf ppf ",@ "; print_expression ppf e;
+     Format.fprintf ppf ",@ "; print_expression ppf e0;
+     Format.fprintf ppf ")@]"; Format.fprintf ppf "@,)@]";
+     Format.fprintf ppf ")@]"
   | D_ternary (t, e, e0, e1) ->
-     printf "@[<1>(%s@ " "D_ternary"; printf "@[<1>("; print_ternop t;
-     printf ",@ "; print_expression e; printf ",@ "; print_expression e0;
-     printf ",@ "; print_expression e1; printf ")@]"; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "D_ternary";
+     Format.fprintf ppf "@[<1>("; Format.fprintf ppf "@[<1>(";
+     print_ternop ppf t; Format.fprintf ppf ",@ "; print_expression ppf e;
+     Format.fprintf ppf ",@ "; print_expression ppf e0;
+     Format.fprintf ppf ",@ "; print_expression ppf e1;
+     Format.fprintf ppf ")@]"; Format.fprintf ppf "@,)@]";
+     Format.fprintf ppf ")@]"
   | D_quaternary (q, e, e0, e1, e2) ->
-     printf "@[<1>(%s@ " "D_quaternary"; printf "@[<1>("; print_quaternop q;
-     printf ",@ "; print_expression e; printf ",@ "; print_expression e0;
-     printf ",@ "; print_expression e1; printf ",@ "; print_expression e2;
-     printf ")@]"; printf ")@]"
-  | D_apply (e, l_e) ->
-     printf "@[<1>(%s@ " "D_apply"; printf "@[<1>("; print_expression e;
-     printf ",@ "; print_list (print_expression) l_e; printf ")@]";
-     printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "D_quaternary";
+     Format.fprintf ppf "@[<1>("; Format.fprintf ppf "@[<1>(";
+     print_quaternop ppf q; Format.fprintf ppf ",@ "; print_expression ppf e;
+     Format.fprintf ppf ",@ "; print_expression ppf e0;
+     Format.fprintf ppf ",@ "; print_expression ppf e1;
+     Format.fprintf ppf ",@ "; print_expression ppf e2;
+     Format.fprintf ppf ")@]"; Format.fprintf ppf "@,)@]";
+     Format.fprintf ppf ")@]"
+  | D_apply (e, e_l) ->
+     Format.fprintf ppf "@[<1>(%s@ " "D_apply"; Format.fprintf ppf "@[<1>(";
+     Format.fprintf ppf "@[<1>("; print_expression ppf e;
+     Format.fprintf ppf ",@ "; Lib_print.print_List print_expression ppf e_l;
+     Format.fprintf ppf ")@]"; Format.fprintf ppf "@,)@]";
+     Format.fprintf ppf ")@]"
   | D_record_access (e, l) ->
-     printf "@[<1>(%s@ " "D_record_access"; printf "@[<1>(";
-     print_expression e; printf ",@ "; print_label l; printf ")@]";
-     printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "D_record_access";
+     Format.fprintf ppf "@[<1>("; Format.fprintf ppf "@[<1>(";
+     print_expression ppf e; Format.fprintf ppf ",@ "; print_label ppf l;
+     Format.fprintf ppf ")@]"; Format.fprintf ppf "@,)@]";
+     Format.fprintf ppf ")@]"
   | D_bracket e ->
-     printf "@[<1>(%s@ " "D_bracket"; print_expression e; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "D_bracket"; print_expression ppf e;
+     Format.fprintf ppf ")@]"
   | D_paren e ->
-     printf "@[<1>(%s@ " "D_paren"; print_expression e; printf ")@]"
+     Format.fprintf ppf "@[<1>(%s@ " "D_paren"; print_expression ppf e;
+     Format.fprintf ppf ")@]"
 
-and print_switch_desc = function
-  {dswitch_subject = e; dswitch_cases = c; dswitch_default = e0; } ->
-    printf "@[<1>{"; printf "@[<1>dswitch_subject =@ "; print_expression e;
-    printf ";@]@ "; printf "@[<1>dswitch_cases =@ "; print_clauses c;
-    printf ";@]@ "; printf "@[<1>dswitch_default =@ "; print_expression e0;
-    printf ";@]@ "; printf "@,}@]"
+and print_switch_desc ppf = function
+  { dswitch_subject = e; dswitch_cases = c; dswitch_default = e0; } ->
+    Format.fprintf ppf "@[<1>{";
+    Format.fprintf ppf "@[<1>dswitch_subject =@ "; print_expression ppf e;
+    Format.fprintf ppf ";@]@ "; Format.fprintf ppf "@[<1>dswitch_cases =@ ";
+    print_clauses ppf c; Format.fprintf ppf ";@]@ ";
+    Format.fprintf ppf "@[<1>dswitch_default =@ "; print_expression ppf e0;
+    Format.fprintf ppf ";@]@ "; Format.fprintf ppf "@,}@]"
 
-and print_clauses = (function l_c -> print_list (print_clause) l_c)
+and print_clauses =
+  (fun ppf c_l -> Lib_print.print_List print_clause ppf c_l)
 
 and print_clause =
-  (function (l_p, e) ->
-    printf "@[<1>("; print_list (print_pattern) l_p; printf ",@ ";
-    print_expression e; printf ")@]")
+  (fun ppf (p_l, e) ->
+    Format.fprintf ppf "@[<1>("; Format.fprintf ppf "@[<1>(";
+    Lib_print.print_List print_pattern ppf p_l; Format.fprintf ppf ",@ ";
+    print_expression ppf e; Format.fprintf ppf ")@]";
+    Format.fprintf ppf "@,)@]")
 
-and print_pattern = (function e -> print_expression e);;
+and print_pattern = (fun ppf e -> print_expression ppf e)
+;;
 
-(* End of Camlpp generated code *)
+(* End of /usr/local/bin/ocamlprintc generated code *)

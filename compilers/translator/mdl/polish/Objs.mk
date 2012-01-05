@@ -1,3 +1,15 @@
+CAML_INCLUDES=\
+ -I $(MAIN_DIR)/basics\
+ -I $(MAIN_DIR)/derive\
+
+DERIVE_BYT_OBJS=\
+ lib_print.cmo\
+
+DERIVE_CAML_FILES=\
+ format_printer.mli\
+ lib_print.mli\
+ $(DERIVE_BYT_OBJS:.cmo=.ml)
+
 POLISH_BYT_OBJS=\
  ast_print.cmo\
  ast_pprint.cmo\
@@ -20,15 +32,10 @@ POLISH_BYT_OBJS=\
 
 POLISH_CAML_FILES=\
  ast.mli\
- ast_print.mli\
- deep_ast_print.mli\
  deep_ast_pprint.mli\
  scoping.mli\
  deep_ast.mli\
- ast_print.mli\
- splice_ast_print.mli\
  splice_ast_pprint.mli\
  machine.mli\
- machine_print.mli\
  treat_polish.mli\
- $(POLISH_BYT_OBJS:.cmo=.ml)
+ $(POLISH_BYT_OBJS:.cmo=.ml)\

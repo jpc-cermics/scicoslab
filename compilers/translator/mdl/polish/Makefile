@@ -13,13 +13,16 @@
 
 # $Id$
 
-ROOT_DIR=../../../..
-MAIN_DIR=.
+MAKE_FILES_DIR=../../../..
+ROOT_DIR=$(MAKE_FILES_DIR)
+MAIN_DIR=..
 
-include $(ROOT_DIR)/config/Config.mk
-include $(MAIN_DIR)/Objs.mk
+POLISH_DIR=.
+
+include $(MAKE_FILES_DIR)/config/Config.mk
 
 include $(MAIN_DIR)/Objs.mk
+include $(POLISH_DIR)/Objs.mk
 
 CAML_BYT_CONFIG=-w A -warn-error Ae -g $(CAML_INCLUDES)
 CAML_BIN_CONFIG=-w A -warn-error Ae $(CAML_INCLUDES)\
@@ -35,6 +38,7 @@ CAML_GENERATED_FILES=\
 
 BYT_OBJS=$(POLISH_BYT_OBJS)
 OTHER_BYT_OBJS=\
+ $(DERIVE_BYT_OBJS)\
  $(BASICS_BYT_OBJS)\
 
 BIN_OBJS=$(BYT_OBJS:.cmo=.cmx)
@@ -70,49 +74,29 @@ exebin: $(EXE).bin
 
 $(EXE): $(COMPILE)
 
+parser.mli: parser.mly
+parser.ml: parser.mly
+
 lexer.ml: lexer.mll
 
-parser.ml: parser.mly
-parser.mli: parser.mly
-
 ast_print.ml: ast.mli
-	$(RM) $@ && \
-	$(CAML_GEN) -f ast.mli -t $@-tmp && \
-	echo "open Ast;;" >> $@ && \
-	cat $@-tmp >> $@ && \
-	$(RM) $@-tmp && \
+	$(RM) $@ &&\
+	$(CAML_GEN) -f ast.mli -t $@ &&\
 	$(CHMOD) a-w $@
 
 deep_ast_print.ml: deep_ast.mli
-	$(RM) $@ && \
-	$(CAML_GEN) -f deep_ast.mli -t $@-tmp && \
-	echo "open Ast;;" >> $@ && \
-	echo "open Ast_print;;" >> $@ && \
-	echo "open Deep_ast;;" >> $@ && \
-	cat $@-tmp >> $@ && \
-	$(RM) $@-tmp && \
+	$(RM) $@ &&\
+	$(CAML_GEN) -f deep_ast.mli -t $@ &&\
 	$(CHMOD) a-w $@
 
 splice_ast_print.ml: splice_ast.mli
-	$(RM) $@ && \
-	$(CAML_GEN) -f splice_ast.mli -t $@-tmp && \
-	echo "open Splice_ast;;" >> $@ && \
-	echo "open Ast;;" >> $@ && \
-	echo "open Ast_print;;" >> $@ && \
-	echo "open Deep_ast;;" >> $@ && \
-	echo "open Deep_ast_print;;" >> $@ && \
-	cat $@-tmp >> $@ && \
-	$(RM) $@-tmp && \
+	$(RM) $@ &&\
+	$(CAML_GEN) -f splice_ast.mli -t $@ &&\
 	$(CHMOD) a-w $@
 
 machine_print.ml: machine.mli
-	$(RM) $@ && \
-	$(CAML_GEN) -f machine.mli -t $@-tmp && \
-	echo "open Machine;;" >> $@ && \
-	echo "open Deep_ast;;" >> $@ && \
-	echo "open Deep_ast_print;;" >> $@ && \
-	cat $@-tmp >> $@ && \
-	$(RM) $@-tmp && \
+	$(RM) $@ &&\
+	$(CAML_GEN) -f machine.mli -t $@ &&\
 	$(CHMOD) a-w $@
 
 test::
@@ -120,4 +104,4 @@ test::
 clean::
 	$(RM) $(EXE) $(EXE).b* *.output
 
-include $(ROOT_DIR)/config/Caml.mk
+include $(MAKE_FILES_DIR)/config/Caml.mk
