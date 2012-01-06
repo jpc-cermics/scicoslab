@@ -55,6 +55,23 @@ let scicos_block_type ty =
 
 open Mdl_block_types;;
 
+(** Simulink blocks for checking assertions, blocks [Checks_*]. *)
+List.iter
+  (fun ty -> add_scicos_equivalent (simulink_block_source_type ty))
+  [
+    "Checks_DGap";
+    "Checks_DMin";
+    "Checks_DMax";
+    "Checks_DRange";
+    "Checks_Gradient";
+    "Checks_Resolution";
+    "Checks_SGap";
+    "Checks_SMin";
+    "Checks_SMax";
+    "Checks_SRange";
+  ]
+;;
+
 (** Simulink block [Clock] *)
 add_scicos_equivalent (simulink_block_type Mdl_block_types.Clock)
 ;;

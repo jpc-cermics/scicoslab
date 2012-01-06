@@ -388,6 +388,7 @@ let scicos_block_type_for = function
   | Explicit_block_type Display -> Sbt "AFFICH_m"
   | Explicit_block_type Fcn -> Sbt "EXPRESSION"
   | Explicit_block_type From -> Sbt "FROM"
+  | Explicit_block_type FromWorkspace -> failwith "not yet implemented"
   | Explicit_block_type Gain -> Sbt "GAINBLK"
   | Explicit_block_type Goto -> Sbt "GOTO"
   | Explicit_block_type GotoTagVisibility -> Sbt "GotoTagVisibility"
@@ -407,6 +408,7 @@ let scicos_block_type_for = function
   | Explicit_block_type Sum -> Sbt "SUMMATION"
   | Explicit_block_type Switch -> Sbt "SWITCH2_s"
   | Explicit_block_type Terminator -> Sbt "MUX"
+  | Explicit_block_type ToWorkspace -> failwith "Not yet implemented"
   | Explicit_block_type TransferFcn -> Sbt "CLR"
   | Explicit_block_type TransportDelay -> Sbt "TIME_DELAY"
   | Explicit_block_type UnitDelay -> Sbt "DOLLAR_m"
@@ -416,7 +418,7 @@ let scicos_block_type_for = function
       (  WhileIterator | Width |
          VariableTransportDelay |
        UniformRandomNumber|UnaryMinus|Trigonometry|TriggerPort|
-       ToWorkspace|ToFile|SwitchCase|
+       ToFile|SwitchCase|
        SubSystem|Stop|StateSpace|Squeeze|Sin|SignalViewerScope|
        SignalSpecification|SignalGenerator|SignalConversion|Sensor|Selector|
        SampleTimeMath|Rounding|Reshape|Relay|
@@ -424,7 +426,7 @@ let scicos_block_type_for = function
        Quantizer|Probe|PreLookup|Polyval|PermuteDimensions|PMIOPort|
        PMComponent|MultiPortSwitch|ModelReference|MinMax|Memory|
        Math|MagnitudeAngleToComplex|MATLABFcn|LookupNDDirect|Lookup2D|Lookup|
-       InportShadow|InitialCondition|If|HitCross|FromWorkspace|FromFile|
+       InportShadow|InitialCondition|If|HitCross|FromFile|
        FrameConversion|
        ForIterator|EnablePort|ElementaryMath|DotProduct|
        DiscreteZeroPole|DiscreteTransferFcn|DiscreteStateSpace|
@@ -437,7 +439,7 @@ let scicos_block_type_for = function
        S_Function|M_S_Function|Lookup_n_D|Interpolation_n_D)
       as ty) ->
     failwith
-      (Printf.sprintf "Simulink block %s has no Scicos counterpart"
+      (Printf.sprintf "Simulink block %s has no Scicos counterpart yet"
          (Mdl_block_types_print.string_of_block_type ty))
   | Explicit_block_source_type "Compare To Constant" -> Sbt "RELATIONALOP"
   | Explicit_block_source_type "Compare To Zero" -> Sbt "RELATIONALOP"
@@ -449,16 +451,16 @@ let scicos_block_type_for = function
   | Explicit_block_source_type "Split" -> Sbt "SPLIT_f"
   | Explicit_block_source_type "SRFlipFlop" -> Sbt "SRFLIPFLOP"
 
-  | Explicit_block_source_type "Checks_Gradient" -> Sbt "Checks_Gradient"
   | Explicit_block_source_type "Checks_DGap" -> Sbt "Checks_DGap"
-  | Explicit_block_source_type "Checks_DRange" -> Sbt "Checks_DRange"
-  | Explicit_block_source_type "Checks_SGap" -> Sbt "Checks_SGap"
-  | Explicit_block_source_type "Checks_SRange" -> Sbt "Checks_SRange"
   | Explicit_block_source_type "Checks_DMin" -> Sbt "Checks_DMin"
   | Explicit_block_source_type "Checks_DMax" -> Sbt "Checks_DMax"
+  | Explicit_block_source_type "Checks_DRange" -> Sbt "Checks_DRange"
+  | Explicit_block_source_type "Checks_Gradient" -> Sbt "Checks_Gradient"
   | Explicit_block_source_type "Checks_Resolution" -> Sbt "Checks_Resolution"
+  | Explicit_block_source_type "Checks_SGap" -> Sbt "Checks_SGap"
   | Explicit_block_source_type "Checks_SMin" -> Sbt "Checks_SMin"
   | Explicit_block_source_type "Checks_SMax" -> Sbt "Checks_SMax"
+  | Explicit_block_source_type "Checks_SRange" -> Sbt "Checks_SRange"
   | Explicit_block_source_type ty ->
     if ty = Mdl_translation.not_yet_translated_block_name then
       Sbt Mdl_translation.not_yet_translated_block_name else
