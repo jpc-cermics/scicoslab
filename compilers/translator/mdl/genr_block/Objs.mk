@@ -35,8 +35,9 @@ GENR_BLOCK_BYT_OBJS=\
 
 GENR_BLOCK_CAML_FILES=\
  genr_abs.mli\
- $(GENR_BLOCK_BYT_OBJS:.cmo=.ml)
+ $(GENR_BLOCK_BYT_OBJS:.cmo=.ml)\
 
+# Files that have been removed from objs
 # genr_abs.ml\
 ## genr_clock.ml\
 ## genr_constant.ml\
