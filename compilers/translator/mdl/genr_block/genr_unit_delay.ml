@@ -22,6 +22,9 @@ open Genr_utilities
 open Genr_block
 ;;
 
+let mdl_block_type = Explicit_block_type UnitDelay;;
+let scicos_block_type = scicos_block_type_for mdl_block_type;;
+
 let genr block_id desc =
 
   let x0 = Genr_utilities.get_value_string desc "X0"
@@ -29,8 +32,6 @@ let genr block_id desc =
 
   match sample_time with
   | "-1" ->
-    let scicos_block_type =
-      scicos_block_type_for (Explicit_block_type UnitDelay) in
     let scicos_parameters = (Si "a", Sv x0), [ Si "inh", Sv "1"; ] in
     list [
       Instantiate_block (block_id, scicos_block_type);
@@ -45,15 +46,15 @@ let genr block_id desc =
     let in_port =
       Genr_utilities.in_port_in_scsm0 in_port_name "1" (0, 0) in
     let out_port =
-      Genr_utilities.out_port_in_scsm0 out_port_name "1" (3, 0) in
+      Genr_utilities.out_port_in_scsm0 out_port_name "1" (2, 0) in
     let dollar =
      Genr_utilities.
      add_block_body_in_scsm0 dollar_name
-       (genr_instructions_for (Explicit_block_type UnitDelay)
+       (genr_instructions_for mdl_block_type
           [ Scicos_arg "a", Scicos_value x0;
             Scicos_arg "inh", Scicos_value "0"; ]
           [] blk0 desc)
-       (2, 0) in
+       (1, 0) in
     let sample_clock =
       Genr_utilities.sample_clock_in_scsm0 sample_clock_name sample_time (1, 1) in
 
@@ -75,5 +76,5 @@ let genr block_id desc =
     super_block_in_scsm0 block_id super_body
 ;;
 
-add_translator (Explicit_block_type UnitDelay) genr
+add_translator mdl_block_type genr
 ;;
