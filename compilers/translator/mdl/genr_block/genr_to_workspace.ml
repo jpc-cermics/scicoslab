@@ -22,7 +22,9 @@ open Genr_utilities
 open Genr_block
 ;;
 
-let mdl_block_type = Explicit_block_type ToWorkspace;;
+let mdl_block_type =
+  Mdl_basics_explicit_ast.Explicit_block_type ToWorkspace
+;;
 let scicos_block_type = scicos_block_type_for mdl_block_type;;
 
 let genr block_id desc =
@@ -41,14 +43,15 @@ let genr block_id desc =
   match sample_time with
   | "-1" ->
     let scicos_parameters =
-      (Si "varnam", Sv variable_name), [
-       Si "nz", Sv max_data_points;
-       Si "herit", Sv "1"; ] in
+      (Si "nz", Sv max_data_points), [
+      Si "varnam", Sv variable_name;
+      Si "herit", Sv "1"; ] in
     list [
       Instantiate_block (block_id, scicos_block_type);
       Set_block_parameters (block_id, scicos_parameters);
     ]
   | _ ->
+
     let in_port_name = "in"
     and to_workspace_name = "to_workspace"
     and sample_clock_name = "sample_clock" in
@@ -56,16 +59,16 @@ let genr block_id desc =
     let in_port =
       Genr_utilities.in_port_in_scsm0 in_port_name "1" (0, 0) in
     let to_workspace =
-     Genr_utilities.
-     add_block_body_in_scsm0 to_workspace_name
-       (genr_instructions_for mdl_block_type
-          [
-            Scicos_arg "varnam", Scicos_value variable_name;
-            Scicos_arg "nz", Scicos_value max_data_points;
-            Scicos_arg "herit", Scicos_value "0";
-          ]
-          [] blk0 desc)
-       (2, 0) in
+      Genr_utilities.
+      add_block_body_in_scsm0 to_workspace_name
+        (genr_instructions_for mdl_block_type
+           [
+             Scicos_arg "nz", Scicos_value max_data_points;
+             Scicos_arg "varnam", Scicos_value variable_name;
+             Scicos_arg "herit", Scicos_value "0";
+           ]
+           [] blk0 desc)
+        (1, 0) in
     let sample_clock =
       Genr_utilities.sample_clock_in_scsm0 sample_clock_name sample_time (1, 1) in
 
