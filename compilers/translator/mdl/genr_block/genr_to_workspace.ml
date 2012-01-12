@@ -1,0 +1,89 @@
+(***********************************************************************)
+(*                                                                     *)
+(*                        SciCos compiler                              *)
+(*                                                                     *)
+(*            Pierre Weis                                              *)
+(*                                                                     *)
+(*                               INRIA Rocquencourt                    *)
+(*                                                                     *)
+(*  Copyright 2011 INRIA                                               *)
+(*  Distributed only by permission.                                    *)
+(*                                                                     *)
+(***********************************************************************)
+
+(* $Id: genr_to_workspace.ml 4552 2011-04-07 16:58:16Z weis $ *)
+
+open Mdl_block_types
+open Mdl_basics_explicit_ast
+open Concat_list
+open Instructions
+open Genr_utils
+open Genr_utilities
+open Genr_block
+;;
+
+let mdl_block_type = Explicit_block_type ToWorkspace;;
+let scicos_block_type = scicos_block_type_for mdl_block_type;;
+
+let genr block_id desc =
+
+  let variable_name = Genr_utilities.get_value_string desc "VariableName"
+  and max_data_points = Genr_utilities.get_value_string desc "MaxDataPoints"
+  and decimation = Genr_utilities.get_value_string desc "Decimation"
+  and sample_time = Genr_utilities.get_sample_time desc in
+
+  if decimation <> "1" then
+    Say.warning
+      (Printf.sprintf
+         "genr_to_workspace: decimation factor %s not supported, set to 1"
+         decimation);
+
+  match sample_time with
+  | "-1" ->
+    let scicos_parameters =
+      (Si "varnam", Sv variable_name), [
+       Si "nz", Sv max_data_points;
+       Si "herit", Sv "1"; ] in
+    list [
+      Instantiate_block (block_id, scicos_block_type);
+      Set_block_parameters (block_id, scicos_parameters);
+    ]
+  | _ ->
+    let in_port_name = "in"
+    and to_workspace_name = "to_workspace"
+    and sample_clock_name = "sample_clock" in
+
+    let in_port =
+      Genr_utilities.in_port_in_scsm0 in_port_name "1" (0, 0) in
+    let to_workspace =
+     Genr_utilities.
+     add_block_body_in_scsm0 to_workspace_name
+       (genr_instructions_for mdl_block_type
+          [
+            Scicos_arg "varnam", Scicos_value variable_name;
+            Scicos_arg "nz", Scicos_value max_data_points;
+            Scicos_arg "herit", Scicos_value "0";
+          ]
+          [] blk0 desc)
+       (2, 0) in
+    let sample_clock =
+      Genr_utilities.sample_clock_in_scsm0 sample_clock_name sample_time (1, 1) in
+
+    let links = [
+      Genr_utilities.add_link_in_scsm0 in_port_name 1 to_workspace_name 1 [];
+      Genr_utilities.add_event_link_in_scsm0
+        sample_clock_name 1 to_workspace_name 1 [];
+    ] in
+
+    let super_body = [
+      in_port;
+      to_workspace;
+      sample_clock;
+      links;
+    ] in
+
+    super_block_in_scsm0 block_id super_body
+;;
+
+add_translator mdl_block_type genr
+;;
