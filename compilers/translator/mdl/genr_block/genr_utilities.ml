@@ -65,7 +65,7 @@ let scicos_string ident = function
 
 let scicos_bool ident = function
   | Deep_bool b -> b
-  | Deep_string ("on" | "off" as s )->
+  | Deep_string ("on" | "off" as s) ->
     Say.warning
       (Printf.sprintf "Implicit coercion of string %S to a boolean" s);
     s = "on"
@@ -388,7 +388,7 @@ let scicos_block_type_for = function
   | Explicit_block_type Display -> Sbt "AFFICH_m"
   | Explicit_block_type Fcn -> Sbt "EXPRESSION"
   | Explicit_block_type From -> Sbt "FROM"
-  | Explicit_block_type FromWorkspace -> failwith "not yet implemented"
+  | Explicit_block_type FromWorkspace -> Sbt "FROMWS"
   | Explicit_block_type Gain -> Sbt "GAINBLK"
   | Explicit_block_type Goto -> Sbt "GOTO"
   | Explicit_block_type GotoTagVisibility -> Sbt "GotoTagVisibility"
@@ -408,7 +408,7 @@ let scicos_block_type_for = function
   | Explicit_block_type Sum -> Sbt "SUMMATION"
   | Explicit_block_type Switch -> Sbt "SWITCH2_s"
   | Explicit_block_type Terminator -> Sbt "MUX"
-  | Explicit_block_type ToWorkspace -> failwith "Not yet implemented"
+  | Explicit_block_type ToWorkspace -> Sbt "TOWS_c"
   | Explicit_block_type TransferFcn -> Sbt "CLR"
   | Explicit_block_type TransportDelay -> Sbt "TIME_DELAY"
   | Explicit_block_type UnitDelay -> Sbt "DOLLAR_m"
