@@ -25,6 +25,8 @@ GENR_BLOCK_BYT_OBJS=\
  genr_fcn.cmo\
  genr_from_workspace.cmo\
  genr_integrator.cmo\
+ genr_lookup.cmo\
+ genr_lookup2d.cmo\
  genr_merge.cmo\
  genr_relational_operator.cmo\
  genr_saturate.cmo\
