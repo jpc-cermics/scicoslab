@@ -22,9 +22,10 @@ open Genr_utilities
 open Genr_block
 ;;
 
-let simulink_block_type =
-   Mdl_basics_explicit_ast.Explicit_block_type Abs
+let mdl_block_type =
+  Mdl_basics_explicit_ast.Explicit_block_type Abs
 ;;
+let scicos_block_type = scicos_block_type_for mdl_block_type;;
 
 let genr block_id desc =
 
@@ -33,7 +34,13 @@ let genr block_id desc =
   and sample_time = Genr_utilities.get_sample_time desc in
 
   match sample_time with
-  | "-1" -> list (Genr_utilities.absi_body block_id zcr)
+  | "-1" ->
+    let scicos_parameters = (Si "zcr", Sv zcr), [] in
+    list [
+      Instantiate_block (block_id, scicos_block_type);
+      Set_block_parameters (block_id, scicos_parameters);
+    ]
+
   | _ ->
 
     let in_port_name = "in"
@@ -49,7 +56,14 @@ let genr block_id desc =
     let samphold =
       Genr_utilities.samphold_in_scsm0 samphold_name out_data_type (1, 0) in
     let absi =
-      Genr_utilities.absi_in_scsm0 absi_name zcr (2, 0) in
+      Genr_utilities.
+      add_block_body_in_scsm0 absi_name
+        (genr_instructions_for mdl_block_type
+           [
+             Scicos_arg "zcr", Scicos_value zcr;
+           ]
+           [] blk0 desc)
+        (2, 0) in
     let sample_clock =
       Genr_utilities.sample_clock_in_scsm0
         sample_clock_name sample_time (1, 1) in
@@ -74,5 +88,5 @@ let genr block_id desc =
   super_block_in_scsm0 block_id super_body
 ;;
 
-add_translator simulink_block_type genr
+add_translator mdl_block_type genr
 ;;

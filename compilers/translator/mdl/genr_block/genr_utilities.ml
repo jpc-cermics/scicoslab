@@ -388,7 +388,7 @@ let scicos_block_type_for = function
   | Explicit_block_type Display -> Sbt "AFFICH_m"
   | Explicit_block_type Fcn -> Sbt "EXPRESSION"
   | Explicit_block_type From -> Sbt "FROM"
-  | Explicit_block_type FromWorkspace -> Sbt "FROMWS"
+  | Explicit_block_type FromWorkspace -> Sbt "FROMWSB"
   | Explicit_block_type Gain -> Sbt "GAINBLK"
   | Explicit_block_type Goto -> Sbt "GOTO"
   | Explicit_block_type GotoTagVisibility -> Sbt "GotoTagVisibility"
@@ -396,6 +396,8 @@ let scicos_block_type_for = function
   | Explicit_block_type Inport -> Sbt "IN_f"
   | Explicit_block_type Integrator -> Sbt "INTEGRAL_m"
   | Explicit_block_type Logic -> Sbt "LOGICAL_OP"
+  | Explicit_block_type Lookup -> Sbt "LOOKUP_c"
+  | Explicit_block_type Lookup2D -> Sbt "LOOKUP2D"
   | Explicit_block_type Merge -> Sbt "NRMSOM_f"
   | Explicit_block_type Mux -> Sbt "MUX"
   | Explicit_block_type Outport -> Sbt "OUT_f"
@@ -425,7 +427,7 @@ let scicos_block_type_for = function
        Reference|RealImagToComplex|RateTransition|RateLimiter|RandomNumber|
        Quantizer|Probe|PreLookup|Polyval|PermuteDimensions|PMIOPort|
        PMComponent|MultiPortSwitch|ModelReference|MinMax|Memory|
-       Math|MagnitudeAngleToComplex|MATLABFcn|LookupNDDirect|Lookup2D|Lookup|
+       Math|MagnitudeAngleToComplex|MATLABFcn|LookupNDDirect|
        InportShadow|InitialCondition|If|HitCross|FromFile|
        FrameConversion|
        ForIterator|EnablePort|ElementaryMath|DotProduct|
@@ -622,24 +624,6 @@ let add_scicos_conditional_translation simulink_block_type
   Genr_block.add_translator simulink_block_type genr
 ;;
 *)
-
-let absi_body block_id zcr =
-  let scicos_block_type =
-    scicos_block_type_for (Explicit_block_type Abs) in
-  let scicos_parameters = (Si "zcr", Sv zcr), [] in
-  [
-    Instantiate_block (block_id, scicos_block_type);
-    Set_block_parameters (block_id, scicos_parameters);
-  ]
-;;
-
-let absi scsm_id block_id block_name zcr orig =
-  let code = absi_body block_id zcr in
-  add_block_body scsm_id block_id block_name code orig
-;;
-
-let absi_in_scsm0 = absi Genr_utils.scsm0 Genr_utils.blk0
-;;
 
 let block_port_size = {
   ss_w =
