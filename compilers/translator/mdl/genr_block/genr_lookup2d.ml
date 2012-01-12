@@ -23,7 +23,7 @@ open Genr_block
 ;;
 
 let mdl_block_type =
-  Mdl_basics_explicit_ast.Explicit_block_type Lookup
+  Mdl_basics_explicit_ast.Explicit_block_type Lookup2D
 ;;
 let scicos_block_type = scicos_block_type_for mdl_block_type;;
 
