@@ -88,26 +88,24 @@ let make_object_binding items =
 
   let rec classify accu = function
     | idopt, classopt, propopt, [] -> idopt, classopt, propopt, List.rev accu
-    | None, classopt, propopt,
-      Object_vendor_binding (Vendor_object_id id) :: items ->
-      classify accu (Some id, classopt, propopt, items)
-    | Some _, _classopt, _propopt,
-      Object_vendor_binding (Vendor_object_id _id) :: _items ->
-      failwith "object id multiply defined"
-    | idopt, None, propopt,
-      Object_vendor_binding (Vendor_classname class_name) :: items ->
-      classify accu (idopt, Some class_name, propopt, items)
-    | _, Some _, _propopt,
-      Object_vendor_binding (Vendor_classname _class_name) :: _items ->
-      failwith "object class name multiply defined"
-    | idopt, classopt, None,
-      Object_vendor_binding (Vendor_propname propname) :: items ->
-      classify accu (idopt, classopt, Some propname, items)
-    | _, _, Some _,
-      Object_vendor_binding (Vendor_propname _propname) :: _items ->
-      failwith "object prop name multiply defined"
     | idopt, classopt, propopt,
-      item :: items ->
+      Object_vendor_binding (Vendor_object_id id) :: items ->
+      if idopt <> None then failwith "object id multiply defined" else
+      classify accu (Some id, classopt, propopt, items)
+    | idopt, classopt, propopt,
+      Object_vendor_binding (Vendor_classname class_name) :: items ->
+      if classopt <> None then failwith "object class name multiply defined" else
+      classify accu (idopt, Some class_name, propopt, items)
+    | idopt, classopt, propopt,
+      Object_vendor_binding (Vendor_propname propname) :: items ->
+      if propopt <> None then failwith "object prop name multiply defined" else
+      classify accu (idopt, classopt, Some propname, items)
+    | idopt, classopt, propopt,
+      (Object_vendor_binding (Vendor_backupclass _) |
+       Object_vendor_binding (Vendor_binding _) as item) :: _items ->
+      classify (item :: accu) (idopt, classopt, propopt, items)
+    | idopt, classopt, propopt,
+      (Object_binding _ | Object_array _ as item) :: items ->
       classify (item :: accu) (idopt, classopt, propopt, items) in
 
   match classify [] (None, None, None, items) with
