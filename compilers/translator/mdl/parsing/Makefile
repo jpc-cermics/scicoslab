@@ -47,12 +47,12 @@ bin: $(CAML_GENERATED_FILES) $(BIN_OBJS)
 
 location_print.ml: location.mli
 	$(RM) $@ &&\
-	$(CAML_GEN) -f mdl_ast.mli -t $@ &&\
+	$(CAML_GEN) -f $< -t $@ &&\
 	$(CHMOD) a-w $@
 
 mdl_ast_print.ml: mdl_ast.mli
 	$(RM) $@ &&\
-	$(CAML_GEN) -f mdl_ast.mli -t $@ &&\
+	$(CAML_GEN) -f $< -t $@ &&\
 	$(CHMOD) a-w $@
 
 mdl_parser.mli: mdl_parser.mly
