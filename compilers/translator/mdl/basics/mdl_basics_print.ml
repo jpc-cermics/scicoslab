@@ -1,6 +1,6 @@
 (* Beginning of ocamlprintc generated code *)
 
-open Mdl_basics;;
+open Basics/mdl_basics;;
 
 (***********************************************************************)
 

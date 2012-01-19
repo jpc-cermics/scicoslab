@@ -1,6 +1,6 @@
 (* Beginning of ocamlprintc generated code *)
 
-open Ident;;
+open Basics/ident;;
 
 (***********************************************************************)
 

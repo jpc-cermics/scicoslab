@@ -1,6 +1,6 @@
 (* Beginning of ocamlprintc generated code *)
 
-open Name;;
+open Basics/name;;
 
 (***********************************************************************)
 
