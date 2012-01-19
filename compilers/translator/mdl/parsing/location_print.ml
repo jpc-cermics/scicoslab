@@ -6,18 +6,17 @@ open Location;;
 
 (***********************************************************************)
 (*                                                                     *)
-(*                        FoCaLize compiler                            *)
+(*                        SciCos compiler                              *)
 (*                                                                     *)
 (*            Pierre Weis                                              *)
-(*            Damien Doligez                                           *)
-(*            François Pessaux                                         *)
 (*                                                                     *)
-(*                               LIP6  --  INRIA Rocquencourt          *)
+(*                               INRIA Rocquencourt                    *)
 (*                                                                     *)
-(*  Copyright 2007, 2008 LIP6 and INRIA                                *)
+(*  Copyright 2010 INRIA                                               *)
 (*  Distributed only by permission.                                    *)
 (*                                                                     *)
 (***********************************************************************)
+
 (* $Id$ *)
 
 let rec print_position ppf =
@@ -31,13 +30,15 @@ let rec print_position ppf =
      print_quoted_int ppf i0;
      fprintf ppf ";@]@ "; fprintf ppf "@[<1>pos_cnum =@ ";
      print_quoted_int ppf i1;
-     fprintf ppf ";@]@ "; fprintf ppf "@,}@]";;
+     fprintf ppf ";@]@ "; fprintf ppf "@,}@]"
+;;
 
 let rec print_t ppf = function
   {loc_start = p; loc_end = p0; } ->
     fprintf ppf "@[<1>{"; fprintf ppf "@[<1>loc_start =@ "; print_position ppf p;
     fprintf ppf ";@]@ "; fprintf ppf "@[<1>loc_end =@ "; print_position ppf p0;
-    fprintf ppf ";@]@ "; fprintf ppf "@,}@]";;
+    fprintf ppf ";@]@ "; fprintf ppf "@,}@]"
+;;
 
 (** The location of an AST node,
     beginning and ending position of its corresponding source text. *)
