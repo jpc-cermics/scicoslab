@@ -5,3 +5,4 @@ mdi_list
 mdl_implicit_list
 mdl_explicit_list
 mdl_pervasives.mdi
+*.mdlo
