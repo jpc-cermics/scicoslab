@@ -31,14 +31,14 @@ val print_fun : ('a -> 'b) printer;;
 val print_poly : 'a printer;;
 
 val print_list :
-  ('a, Format.formatter, unit) format ->
-  ('b, 'b list) printer_lifter
+  (unit, Format.formatter, unit) format ->
+  ('a, 'a list) printer_lifter
 ;;
 val print_array :
-  ('a, Format.formatter, unit) format ->
-  ('b, 'b array) printer_lifter
+  (unit, Format.formatter, unit) format ->
+  ('a, 'a array) printer_lifter
 ;;
 val print_option :
-  ('a, Format.formatter, unit) format ->
-  ('b, 'b option) printer_lifter
+  (unit, Format.formatter, unit) format ->
+  ('a, 'a option) printer_lifter
 ;;

@@ -125,6 +125,7 @@ let print_fun ppf _ =
   fprintf ppf "%s" "<fun>"
 ;;
 
+(*
 (******************************
 
 let print_list fmt f ppf l =
@@ -266,6 +267,7 @@ print_v [|1;2;3|];;
 *)
 
 *********************************************)
+*)
 
 (*
  Local Variables:
