@@ -21,40 +21,36 @@ include $(ROOT_DIR)/config/Config.mk
 STEPS=\
  simulinklibs\
  test_data\
- derive basics configuration\
- parsing dast inheritance split\
- translation genr_block\
+ derive\
+ basics\
+ configuration\
+ parsing\
+ dast\
+ inheritance\
+ split\
+ translation\
+ genr_block\
  compiler\
- driver
+ driver\
 
-SUB_DIRS=$(STEPS)
+include Objs.mk
 
-.PHONY: identity
+CAML_FILES=$(MDL_CAML_FILES)
+CAML_INCLUDES=$(MDL_CAML_INCLUDES)
+CAML_GENERATED_FILES=$(MDL_CAML_GENERATED_FILES)
 
 default: $(COMPILE)
 
-test_lex:
-	(cd parsing/test/lex && \
-	 $(MAKE) test)
+byt: $(MDL_CAML_FILES) $(MDL_BYT_OBJS)
 
-test_parse:
-	(cd parsing/test/parse && \
-	 $(MAKE) test)
-
-test_dast:
-	(cd dast && \
-	 $(MAKE) test)
-
-test_inheritance:
-	(cd inheritance && \
-	 $(MAKE) test)
-
-test_split:
-	(cd split && \
-	 $(MAKE) test)
-
-test_genr_block:
-	(cd genr_block && \
-	 $(MAKE) test)
+bin: $(MDL_CAML_FILES) $(MDL_BIN_OBJS)
 
 include $(ROOT_DIR)/config/Caml.mk
+
+.SUFFIX:_print.ml
+
+_print.ml.mli:
+	$(RM) $@ &&\
+	$(CAML_GEN) -f $< -t $@ &&\
+	$(CHMOD) a-w $@
+

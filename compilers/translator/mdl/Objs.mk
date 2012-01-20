@@ -21,157 +21,335 @@
 # each make file that needs to link and build a Caml executable.
 # See below for a template of make file.
 
-CAML_INCLUDES=\
+DERIVE_DIR=$(MAIN_DIR)/derive
+BASICS_DIR=$(MAIN_DIR)/basics
+CONFIGURATION_DIR=$(MAIN_DIR)/configuration
+PARSING_DIR=$(MAIN_DIR)/parsing
+DAST_DIR=$(MAIN_DIR)/dast
+INHERITANCE_DIR=$(MAIN_DIR)/inheritance
+SPLIT_DIR=$(MAIN_DIR)/split
+TRANSLATION_DIR=$(MAIN_DIR)/translation
+GENR_BLOCK_DIR=$(MAIN_DIR)/genr_block
+COMPILER_DIR=$(MAIN_DIR)/compiler
+DRIVER_DIR=$(MAIN_DIR)/driver
+
+MDL_CAML_INCLUDES=\
  -I $(MAIN_DIR)/derive\
- -I $(MAIN_DIR)/basics -I $(MAIN_DIR)/configuration\
- -I $(MAIN_DIR)/parsing -I $(MAIN_DIR)/dast\
- -I $(MAIN_DIR)/inheritance -I $(MAIN_DIR)/split\
- -I $(MAIN_DIR)/translation -I $(MAIN_DIR)/genr_block\
- -I $(MAIN_DIR)/compiler -I $(MAIN_DIR)/driver
+ -I $(MAIN_DIR)/basics\
+ -I $(MAIN_DIR)/configuration\
+ -I $(MAIN_DIR)/parsing\
+ -I $(MAIN_DIR)/dast\
+ -I $(MAIN_DIR)/inheritance\
+ -I $(MAIN_DIR)/split\
+ -I $(MAIN_DIR)/translation\
+ -I $(MAIN_DIR)/genr_block\
+ -I $(MAIN_DIR)/compiler\
+ -I $(MAIN_DIR)/driver\
 
 DERIVE_BYT_OBJS=\
- lib_print.cmo\
+ $(DERIVE_DIR)/lib_print.cmo\
 
 DERIVE_CAML_FILES=\
- format_printer.mli\
- lib_print.mli\
- $(DERIVE_BYT_OBJS:.cmo=.ml)
+ $(DERIVE_DIR)/format_printer.mli\
+ $(DERIVE_DIR)/lib_print.mli\
+ $(DERIVE_BYT_OBJS:.cmo=.ml)\
+
+DERIVE_CAML_GENERATED_FILES=\
 
 BASICS_BYT_OBJS=\
- ident_print.cmo\
- name_print.cmo\
- path.cmo\
- path_print.cmo\
- hash_table.cmo\
- hash_table_print.cmo\
- ulist1.cmo\
- mdl_basics_print.cmo\
+ $(BASICS_DIR)/ident_print.cmo\
+ $(BASICS_DIR)/name_print.cmo\
+ $(BASICS_DIR)/path.cmo\
+ $(BASICS_DIR)/path_print.cmo\
+ $(BASICS_DIR)/hash_table.cmo\
+ $(BASICS_DIR)/hash_table_print.cmo\
+ $(BASICS_DIR)/ulist1.cmo\
+ $(BASICS_DIR)/mdl_basics_print.cmo\
 
 BASICS_CAML_FILES=\
- ident.mli\
- name.mli\
- path.mli\
- hash_table.mli\
- ulist1.mli\
- mdl_basics.mli\
- $(BASICS_BYT_OBJS:.cmo=.ml)
+ $(BASICS_DIR)/ident.mli\
+ $(BASICS_DIR)/name.mli\
+ $(BASICS_DIR)/path.mli\
+ $(BASICS_DIR)/hash_table.mli\
+ $(BASICS_DIR)/ulist1.mli\
+ $(BASICS_DIR)/mdl_basics.mli\
+ $(BASICS_BYT_OBJS:.cmo=.ml)\
+
+BASICS_CAML_GENERATED_FILES=\
+ $(BASICS_DIR)/ident_print.ml\
+ $(BASICS_DIR)/name_print.ml\
+ $(BASICS_DIR)/mdl_basics_print.ml\
+
+$(BASICS_DIR)/ident_print.ml: $(BASICS_DIR)/ident.mli
+	$(RM) $@ &&\
+	$(CAML_GEN) -f $< -t $@ &&\
+	$(CHMOD) a-w $@
+$(BASICS_DIR)/name_print.ml: $(BASICS_DIR)/name.mli
+	$(RM) $@ &&\
+	$(CAML_GEN) -f $< -t $@ &&\
+	$(CHMOD) a-w $@
+#$(BASICS_DIR)/path_print.ml: $(BASICS_DIR)/path.mli
+#	$(RM) $@ &&\
+#	$(CAML_GEN) -f $< -t $@ &&\
+#	$(CHMOD) a-w $@
+$(BASICS_DIR)/mdl_basics_print.ml: $(BASICS_DIR)/mdl_basics.mli
+	$(RM) $@ &&\
+	$(CAML_GEN) -f $< -t $@ &&\
+	$(CHMOD) a-w $@
 
 CONFIGURATION_BYT_OBJS=\
- configuration.cmo\
- mdl_configuration_print.cmo\
- say.cmo\
- arguments.cmo\
+ $(CONFIGURATION_DIR)/configuration.cmo\
+ $(CONFIGURATION_DIR)/mdl_configuration_print.cmo\
+ $(CONFIGURATION_DIR)/say.cmo\
+ $(CONFIGURATION_DIR)/arguments.cmo\
 
 CONFIGURATION_CAML_FILES=\
- configuration.mli\
- mdl_configuration.mli\
- say.mli\
- arguments.mli\
- $(CONFIGURATION_BYT_OBJS:.cmo=.ml)
+ $(CONFIGURATION_DIR)/configuration.mli\
+ $(CONFIGURATION_DIR)/mdl_configuration.mli\
+ $(CONFIGURATION_DIR)/say.mli\
+ $(CONFIGURATION_DIR)/arguments.mli\
+ $(CONFIGURATION_BYT_OBJS:.cmo=.ml)\
+
+CONFIGURATION_CAML_GENERATED_FILES=\
+ $(CONFIGURATION_DIR)/mdl_configuration_print.ml\
+
+$(CONFIGURATION_DIR)/mdl_configuration_print.ml: $(CONFIGURATION_DIR)/mdl_configuration.mli
+	$(RM) $@ &&\
+	$(CAML_GEN) -f $< -t $@ &&\
+	$(CHMOD) a-w $@
 
 LEX_BYT_OBJS=\
- location.cmo\
- mdl_block_types_print.cmo\
- mdl_lexer.cmo\
- mdl_parse_error.cmo\
- mdl_lex_print.cmo\
- mdl_to_tokens.cmo\
+ $(PARSING_DIR)/location.cmo\
+ $(PARSING_DIR)/mdl_block_types_print.cmo\
+ $(PARSING_DIR)/mdl_lexer.cmo\
+ $(PARSING_DIR)/mdl_parse_error.cmo\
+ $(PARSING_DIR)/mdl_lex_print.cmo\
+ $(PARSING_DIR)/mdl_to_tokens.cmo\
 
 LEX_CAML_FILES=\
- location.mli\
- mdl_to_tokens.mli\
- $(LEX_BYT_OBJS:.cmo=.ml)
+ $(PARSING_DIR)/location.mli\
+ $(PARSING_DIR)/mdl_to_tokens.mli\
+ $(LEX_BYT_OBJS:.cmo=.ml)\
+
+LEX_CAML_GENERATED_FILES=\
+ $(PARSING_DIR)/mdl_lexer.ml\
 
 PARSE_BYT_OBJS=\
- location_print.cmo\
- mdl_ast_print.cmo\
- mdl_parser.cmo\
- mdl_to_ast.cmo\
- main_gen.cmo\
+ $(PARSING_DIR)/location_print.cmo\
+ $(PARSING_DIR)/mdl_ast_print.cmo\
+ $(PARSING_DIR)/mdl_parser.cmo\
+ $(PARSING_DIR)/mdl_to_ast.cmo\
+ $(PARSING_DIR)/main_gen.cmo\
 
 PARSE_CAML_FILES=\
- location_print.mli\
- mdl_ast.mli\
- mdl_parser.mli\
- mdl_to_ast.mli\
- main_gen.mli\
- $(PARSE_BYT_OBJS:.cmo=.ml)
+ $(PARSING_DIR)/location_print.mli\
+ $(PARSING_DIR)/mdl_ast.mli\
+ $(PARSING_DIR)/mdl_parser.mli\
+ $(PARSING_DIR)/mdl_to_ast.mli\
+ $(PARSING_DIR)/main_gen.mli\
+ $(PARSE_BYT_OBJS:.cmo=.ml)\
+
+PARSE_CAML_GENERATED_FILES=\
+ $(PARSING_DIR)/mdl_ast_print.ml\
+ $(PARSING_DIR)/mdl_parser.mli\
+ $(PARSING_DIR)/mdl_parser.ml\
+
+$(PARSING_DIR)/mdl_ast_print.ml: $(PARSING_DIR)/mdl_ast.mli
+	$(RM) $@ &&\
+	$(CAML_GEN) -f $< -t $@ &&\
+	$(CHMOD) a-w $@
 
 DAST_BYT_OBJS=\
- mdl_deep_ast_print.cmo\
- mdl_ast_to_deep_ast.cmo\
- mdl_to_deep_ast.cmo\
+ $(DAST_DIR)/mdl_deep_ast_print.cmo\
+ $(DAST_DIR)/mdl_ast_to_deep_ast.cmo\
+ $(DAST_DIR)/mdl_to_deep_ast.cmo\
 
 DAST_CAML_FILES=\
- mdl_deep_ast.mli\
- mdl_ast_to_deep_ast.mli\
- mdl_to_deep_ast.mli\
- $(DAST_BYT_OBJS:.cmo=.ml)
+ $(DAST_DIR)/mdl_deep_ast.mli\
+ $(DAST_DIR)/mdl_ast_to_deep_ast.mli\
+ $(DAST_DIR)/mdl_to_deep_ast.mli\
+ $(DAST_BYT_OBJS:.cmo=.ml)\
+
+DAST_CAML_GENERATED_FILES=\
+ $(DAST_DIR)/mdl_deep_ast_print.ml\
+
+ $(DAST_DIR)/mdl_deep_ast_print.ml: $(DAST_DIR)/mdl_deep_ast.mli
+	$(RM) $@ &&\
+	$(CAML_GEN) -f $< -t $@ &&\
+	$(CHMOD) a-w $@
 
 INHERITANCE_BYT_OBJS=\
- mdl_basics_to_explicit_ast.cmo\
- mdl_interface_to_explicit_ast.cmo\
- mdl_implementation_to_explicit_ast.cmo\
- mdl_to_explicit_ast.cmo\
- mdl_basics_explicit_ast_print.cmo\
- mdl_interface_explicit_ast_print.cmo\
- mdl_implementation_explicit_ast_print.cmo\
- mdl_explicit_ast_print.cmo\
+ $(INHERITANCE_DIR)/mdl_basics_to_explicit_ast.cmo\
+ $(INHERITANCE_DIR)/mdl_interface_to_explicit_ast.cmo\
+ $(INHERITANCE_DIR)/mdl_implementation_to_explicit_ast.cmo\
+ $(INHERITANCE_DIR)/mdl_to_explicit_ast.cmo\
+ $(INHERITANCE_DIR)/mdl_basics_explicit_ast_print.cmo\
+ $(INHERITANCE_DIR)/mdl_interface_explicit_ast_print.cmo\
+ $(INHERITANCE_DIR)/mdl_implementation_explicit_ast_print.cmo\
+ $(INHERITANCE_DIR)/mdl_explicit_ast_print.cmo\
 
 INHERITANCE_CAML_FILES=\
- mdl_basics_explicit_ast.mli\
- mdl_basics_to_explicit_ast.mli\
- mdl_interface_explicit_ast.mli\
- mdl_interface_to_explicit_ast.mli\
- mdl_implementation_explicit_ast.mli\
- mdl_implementation_to_explicit_ast.mli\
- mdl_explicit_ast.mli\
- mdl_to_explicit_ast.mli\
- $(INHERITANCE_BYT_OBJS:.cmo=.ml)
+ $(INHERITANCE_DIR)/mdl_basics_explicit_ast.mli\
+ $(INHERITANCE_DIR)/mdl_basics_to_explicit_ast.mli\
+ $(INHERITANCE_DIR)/mdl_interface_explicit_ast.mli\
+ $(INHERITANCE_DIR)/mdl_interface_to_explicit_ast.mli\
+ $(INHERITANCE_DIR)/mdl_implementation_explicit_ast.mli\
+ $(INHERITANCE_DIR)/mdl_implementation_to_explicit_ast.mli\
+ $(INHERITANCE_DIR)/mdl_explicit_ast.mli\
+ $(INHERITANCE_DIR)/mdl_to_explicit_ast.mli\
+ $(INHERITANCE_BYT_OBJS:.cmo=.ml)\
+
+INHERITANCE_CAML_GENERATED_FILES=\
+ $(INHERITANCE_DIR)/mdl_basics_explicit_ast_print.ml\
+ $(INHERITANCE_DIR)/mdl_interface_explicit_ast_print.ml\
+ $(INHERITANCE_DIR)/mdl_implementation_explicit_ast_print.ml\
+ $(INHERITANCE_DIR)/mdl_explicit_ast_print.ml\
+
+$(INHERITANCE_DIR)/mdl_basics_explicit_ast_print.ml:\
+ $(INHERITANCE_DIR)/mdl_basics_explicit_ast.mli
+	$(RM) $@ &&\
+	$(CAML_GEN) -f $< -t $@ &&\
+	$(CHMOD) a-w $@
+
+$(INHERITANCE_DIR)/mdl_interface_explicit_ast_print.ml:\
+ $(INHERITANCE_DIR)/mdl_interface_explicit_ast.mli
+	$(RM) $@ &&\
+	$(CAML_GEN) -f $< -t $@ &&\
+	$(CHMOD) a-w $@
+
+$(INHERITANCE_DIR)/mdl_implementation_explicit_ast_print.ml:\
+ $(INHERITANCE_DIR)/mdl_implementation_explicit_ast.mli
+	$(RM) $@ &&\
+	$(CAML_GEN) -f $< -t $@ &&\
+	$(CHMOD) a-w $@
+
+$(INHERITANCE_DIR)/mdl_explicit_ast_print.ml:\
+ $(INHERITANCE_DIR)/mdl_explicit_ast.mli
+	$(RM) $@ &&\
+	$(CAML_GEN) -f $< -t $@ &&\
+	$(CHMOD) a-w $@
 
 SPLIT_BYT_OBJS=\
- mdl_split.cmo\
- mdl_to_split_ast.cmo\
+ $(SPLIT_DIR)/mdl_split.cmo\
+ $(SPLIT_DIR)/mdl_to_split_ast.cmo\
 
 SPLIT_CAML_FILES=\
- mdl_split.mli\
- mdl_to_split_ast.mli\
- $(SPLIT_BYT_OBJS:.cmo=.ml)
+ $(SPLIT_DIR)/mdl_split.mli\
+ $(SPLIT_DIR)/mdl_to_split_ast.mli\
+ $(SPLIT_BYT_OBJS:.cmo=.ml)\
+
+SPLIT_CAML_GENERATED_FILES=\
 
 TRANSLATION_BYT_OBJS=\
- concat_list.cmo\
- genr_utils.cmo\
- genr_block.cmo\
- mdl_translation.cmo\
- mdl_to_scicos.cmo\
- mdl_to_code.cmo\
- code_to_scicoslab.cmo\
+ $(TRANSLATION_DIR)/concat_list.cmo\
+ $(TRANSLATION_DIR)/genr_utils.cmo\
+ $(TRANSLATION_DIR)/genr_block.cmo\
+ $(TRANSLATION_DIR)/mdl_translation.cmo\
+ $(TRANSLATION_DIR)/mdl_to_scicos.cmo\
+ $(TRANSLATION_DIR)/mdl_to_code.cmo\
+ $(TRANSLATION_DIR)/code_to_scicoslab.cmo\
 
 TRANSLATION_CAML_FILES=\
- concat_list.mli\
- genr_utils.mli\
- genr_block.mli\
- mdl_translation.mli\
- mdl_to_scicos.mli\
- mdl_to_code.mli\
- code_to_scicoslab.mli\
- $(TRANSLATION_BYT_OBJS:.cmo=.ml)
+ $(TRANSLATION_DIR)/concat_list.mli\
+ $(TRANSLATION_DIR)/genr_utils.mli\
+ $(TRANSLATION_DIR)/genr_block.mli\
+ $(TRANSLATION_DIR)/mdl_translation.mli\
+ $(TRANSLATION_DIR)/mdl_to_scicos.mli\
+ $(TRANSLATION_DIR)/mdl_to_code.mli\
+ $(TRANSLATION_DIR)/code_to_scicoslab.mli\
+ $(TRANSLATION_BYT_OBJS:.cmo=.ml)\
 
-include $(MAIN_DIR)/genr_block/Objs.mk
+TRANSLATION_CAML_GENERATED_FILES=\
+
+GENR_BLOCK_BYT_OBJS=\
+ $(GENR_BLOCK_DIR)/genr_utilities.cmo\
+ $(GENR_BLOCK_DIR)/genr_not_yet_translated.cmo\
+ $(GENR_BLOCK_DIR)/genr_aliases.cmo\
+ $(GENR_BLOCK_DIR)/genr_abs.cmo\
+ $(GENR_BLOCK_DIR)/genr_compare_to_constant.cmo\
+ $(GENR_BLOCK_DIR)/genr_compare_to_zero.cmo\
+ $(GENR_BLOCK_DIR)/genr_data_type_conversion.cmo\
+ $(GENR_BLOCK_DIR)/genr_digital_clock.cmo\
+ $(GENR_BLOCK_DIR)/genr_discrete_pulse_generator.cmo\
+ $(GENR_BLOCK_DIR)/genr_fcn.cmo\
+ $(GENR_BLOCK_DIR)/genr_from_workspace.cmo\
+ $(GENR_BLOCK_DIR)/genr_integrator.cmo\
+ $(GENR_BLOCK_DIR)/genr_lookup.cmo\
+ $(GENR_BLOCK_DIR)/genr_lookup2d.cmo\
+ $(GENR_BLOCK_DIR)/genr_merge.cmo\
+ $(GENR_BLOCK_DIR)/genr_relational_operator.cmo\
+ $(GENR_BLOCK_DIR)/genr_saturate.cmo\
+ $(GENR_BLOCK_DIR)/genr_scope.cmo\
+ $(GENR_BLOCK_DIR)/genr_signum.cmo\
+ $(GENR_BLOCK_DIR)/genr_unit_delay.cmo\
+ $(GENR_BLOCK_DIR)/genr_switch.cmo\
+ $(GENR_BLOCK_DIR)/genr_to_workspace.cmo\
+ $(GENR_BLOCK_DIR)/genr_zero_order_hold.cmo\
+
+GENR_BLOCK_CAML_FILES=\
+$(GENR_BLOCK_DIR)/genr_abs.mli\
+ $(GENR_BLOCK_BYT_OBJS:.cmo=.ml)\
+
+GENR_BLOCK_CAML_GENERATED_FILES=\
 
 COMPILER_BYT_OBJS=\
- mdl_compile.cmo\
+ $(COMPILER_DIR)/mdl_compile.cmo\
 
 COMPILER_CAML_FILES=\
- mdl_compile.mli\
- $(COMPILER_BYT_OBJS:.cmo=.ml)
+ $(COMPILER_DIR)/mdl_compile.mli\
+ $(COMPILER_BYT_OBJS:.cmo=.ml)\
+
+COMPILER_CAML_GENERATED_FILES=\
 
 DRIVER_BYT_OBJS=\
- driver.cmo\
+ $(DRIVER_DIR)/driver.cmo\
 
 DRIVER_CAML_FILES=\
- driver.mli\
- $(DRIVER_BYT_OBJS:.cmo=.ml)
+ $(DRIVER_BYT_OBJS:.cmo=.ml)\
+
+DRIVER_CAML_GENERATED_FILES=\
+
+MDL_BYT_OBJS=\
+ $(DERIVE_BYT_OBJS)\
+ $(BASICS_BYT_OBJS)\
+ $(CONFIGURATION_BYT_OBJS)\
+ $(LEX_BYT_OBJS)\
+ $(PARSE_BYT_OBJS)\
+ $(DAST_BYT_OBJS)\
+ $(INHERITANCE_BYT_OBJS)\
+ $(SPLIT_BYT_OBJS)\
+ $(TRANSLATION_BYT_OBJS)\
+ $(GENR_BLOCK_BYT_OBJS)\
+ $(COMPILER_BYT_OBJS)\
+ $(DRIVER_BYT_OBJS)\
+
+MDL_CAML_FILES=\
+ $(DERIVE_CAML_FILES)\
+ $(BASICS_CAML_FILES)\
+ $(CONFIGURATION_CAML_FILES)\
+ $(LEX_CAML_FILES)\
+ $(PARSE_CAML_FILES)\
+ $(DAST_CAML_FILES)\
+ $(INHERITANCE_CAML_FILES)\
+ $(SPLIT_CAML_FILES)\
+ $(TRANSLATION_CAML_FILES)\
+ $(GENR_BLOCK_CAML_FILES)\
+ $(COMPILER_CAML_FILES)\
+ $(DRIVER_CAML_FILES)\
+
+MDL_CAML_GENERATED_FILES=\
+ $(DERIVE_CAML_GENERATED_FILES)\
+ $(BASICS_CAML_GENERATED_FILES)\
+ $(CONFIGURATION_CAML_GENERATED_FILES)\
+ $(LEX_CAML_GENERATED_FILES)\
+ $(PARSE_CAML_GENERATED_FILES)\
+ $(DAST_CAML_GENERATED_FILES)\
+ $(INHERITANCE_CAML_GENERATED_FILES)\
+ $(SPLIT_CAML_GENERATED_FILES)\
+ $(TRANSLATION_CAML_GENERATED_FILES)\
+ $(GENR_BLOCK_CAML_GENERATED_FILES)\
+ $(COMPILER_CAML_GENERATED_FILES)\
+ $(DRIVER_CAML_GENERATED_FILES)\
 
 ############################################################
 #
