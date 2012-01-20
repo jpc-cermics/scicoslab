@@ -22,6 +22,10 @@ default: info
 
 include Objs.mk
 
+PREREQUISITE_DIRS=\
+ simulinklibs\
+ test_data\
+
 STEPS=\
  simulinklibs\
  test_data\
@@ -51,10 +55,14 @@ EXE=simport
 
 .PHONY: exebyt exebin
 
-byt: $(CAML_FILES) $(BYT_OBJS) $(EXE).byt exebyt
+byt: $(CAML_FILES) exebyt
 
 bin: $(CAML_FILES) $(BIN_OBJS) $(EXE).bin exebin
 
+prerequisites:
+	for i in $(PREREQUISITE_DIRS); do\
+	  (cd $$i && $(MAKE) all);\
+	done
 
 exebyt: $(EXE).byt
 	$(CPC) $(EXE).byt $(EXE)
@@ -71,6 +79,9 @@ $(EXE).bin: $(LINK_BIN_OBJS)
 clean::
 	$(RM) $(EXE) $(EXE).b*
 
+clean-all::
+	cd test_data && $(MAKE) @@
+
 info:
 	@echo &&\
 	echo "CAML_FILES are" &&\
@@ -85,5 +96,8 @@ info:
 	echo "CAML_GENERATED_FILES are" &&\
 	echo $(CAML_GENERATED_FILES) &&\
 	echo
+
+test: prerequisites
+	cd test_data && $(MAKE) all compile
 
 include $(ROOT_DIR)/config/Caml.mk
