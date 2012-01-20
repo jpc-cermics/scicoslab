@@ -80,7 +80,7 @@ clean::
 	$(RM) $(EXE) $(EXE).b*
 
 clean-all::
-	cd test_data && $(MAKE) @@
+	(cd test_data && $(MAKE) clean-all)
 
 info:
 	@echo &&\
@@ -98,6 +98,6 @@ info:
 	echo
 
 test: prerequisites
-	cd test_data && $(MAKE) all compile
+	(cd test_data && $(MAKE) all compile)
 
 include $(ROOT_DIR)/config/Caml.mk
