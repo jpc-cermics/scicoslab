@@ -303,7 +303,8 @@ add_scicos_translation
      Simulink_arg_fun1 (get_sw, Simulink_arg "sw"));
     (Scicos_arg "act",
      Simulink_arg "action");
-(* Field varsize is not there on all mdl models.
+(* Fixme:
+   Field varsize is not there on all mdl models.
    (Scicos_arg "varsize", Simulink_arg_bool "varsize"); *)
   ]
   []
