@@ -1,6 +1,7 @@
 #!/bin/sh
 
 SCILAB="scilab"
+SIMPORT="../simport"
 
 CYGWIN="/cygwin/"
 CYGWIN=""
@@ -18,7 +19,7 @@ PWD=`pwd`
 
 echo "Includes are found in $INC";
 
-$COMMAND_DIR_NAME/../driver/simport -I $INC $FILE &&
+$SIMPORT -I $INC $FILE &&
 rm -f $SCILAB_RUN_FILE &&
 (
 cat > $SCILAB_RUN_FILE <<EOF
