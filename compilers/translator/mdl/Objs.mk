@@ -287,7 +287,7 @@ GENR_BLOCK_BYT_OBJS=\
  $(GENR_BLOCK_DIR)/genr_zero_order_hold.cmo\
 
 GENR_BLOCK_CAML_FILES=\
-$(GENR_BLOCK_DIR)/genr_abs.mli\
+ $(GENR_BLOCK_DIR)/genr_abs.mli\
  $(GENR_BLOCK_BYT_OBJS:.cmo=.ml)\
 
 GENR_BLOCK_CAML_GENERATED_FILES=\
