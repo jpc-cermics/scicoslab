@@ -39,8 +39,10 @@ CAML_FILES=$(MDL_CAML_FILES)
 CAML_INCLUDES=$(MDL_CAML_INCLUDES)
 CAML_GENERATED_FILES=$(MDL_CAML_GENERATED_FILES)
 
-BYT_OBJS=$(MLDL_BYT_OBJS)
+BYT_OBJS=$(MDL_BYT_OBJS)
 BIN_OBJS=$(BYT_OBJS:.cmo=.cmx)
+
+COMPILE=byt
 
 default: $(COMPILE)
 
@@ -48,12 +50,12 @@ byt: $(CAML_FILES) $(BYT_OBJS)
 
 bin: $(CAML_FILES) $(BIN_OBJS)
 
+info:
+	@echo &&\
+	echo "CAML_FILES are" &&\
+	echo $(CAML_FILES) &&\
+	echo "BYT_OBJS are" &&\
+	echo $(BYT_OBJS) &&\
+	echo
+
 include $(ROOT_DIR)/config/Caml.mk
-
-.SUFFIX:_print.ml
-
-_print.ml.mli:
-	$(RM) $@ &&\
-	$(CAML_GEN) -f $< -t $@ &&\
-	$(CHMOD) a-w $@
-
