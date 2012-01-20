@@ -1,821 +1,697 @@
-function scs_m=%subsystem_2()
-    scs_m=instantiate_diagram()
-    scs_m=set_diag_bkgcolor(scs_m,8)
-    scs_m = set_diag_3D(scs_m,1)
-    scs_m = set_diagram_location(scs_m,[478,336,772,550],1)
-    scs_m = set_diagram_name(scs_m,"Lddif1")
-    %blk=instantiate_block("IN_f")
-    %exprs=["1","-1","-1"]
-    %blk=set_block_parameters(%blk,%exprs)
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,0)
-    %blk=set_block_nout(%blk,1)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_ident(%blk,"y, z")
-    %blk=set_block_orig(%blk,[10,164])
-    %blk=set_block_sz(%blk,[20,20])
-    %blk=set_block_theta(%blk,0)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("EXPRESSION")
-    %blk=set_block_parameters(%blk,["1";"u1(n*m+n*n+m)";"0"])
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,1)
-    %blk=set_block_nout(%blk,1)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_ident(%blk,"Fcn")
-    %blk=set_block_orig(%blk,[145,70])
-    %blk=set_block_sz(%blk,[50,18])
-    %blk=set_block_theta(%blk,0)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("SUPER_f")
-    %blk.graphics.gr_i(1)=" "
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,1)
-    %blk=set_block_nout(%blk,1)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_orig(%blk,[55,164])
-    %blk=set_block_sz(%blk,[50,20])
-    %blk=set_block_theta(%blk,0)
-    %context=...
-        ["//   S-Function";
-        "FunctionName=""lddif_s""";
-        "Parameters=""m, n, L, d, poc, kov, ts""";
-        "SFunctionModules=""''''''''"""]
-    scsm1=instantiate_diagram()
-    scsm1 = set_diagram_name(scsm1,"LDDIF")
-    scsm1=set_diagram_context(scsm1,%context)
-    %blk1=instantiate_block("IN_f")
-    %exprs=["1","-1","-1"]
-    %blk1=set_block_parameters(%blk1,%exprs)
-    %blk1=set_block_orig(%blk1,[10,30])
-    %blk1=set_block_sz(%blk1,[15,10])
-    [scsm1,%l] = add_block(scsm1,%blk1)
-    %blk1=instantiate_block("OUT_f")
-    %exprs="1"
-    %blk1=set_block_parameters(%blk1,%exprs)
-    %blk1=set_block_orig(%blk1,[350,30])
-    %blk1=set_block_sz(%blk1,[15,10])
-    [scsm1,%l] = add_block(scsm1,%blk1)
-    %blk=fill_superblock(%blk,scsm1)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("SUPER_f")
-    %blk.graphics.gr_i(1)=" "
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,1)
-    %blk=set_block_nout(%blk,1)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_orig(%blk,[145,122])
-    %blk=set_block_sz(%blk,[60,24])
-    %blk=set_block_theta(%blk,0)
-    %context=...
-        ["//   Selector";
-        "NumberOfDimensions="": """"string""""""";
-        "IndexMode=""One-based""";
-        "IndexOptionArray="": """"matrix""""""";
-        "IndexParamArray="": """"matrix""""""";
-        "OutputSizeArray="": """"matrix""""""";
-        "InputPortWidth=""n*m+n*n+m""";
-        "SampleTime="": """"string""""""";
-        "IndexOptions="": """"string""""""";
-        "Indices="": """"string""""""";
-        "OutputSizes="": """"string"""""""]
-    scsm1=instantiate_diagram()
-    scsm1 = set_diagram_name(scsm1,"Selector2")
-    scsm1=set_diagram_context(scsm1,%context)
-    %blk1=instantiate_block("IN_f")
-    %exprs=["1","-1","-1"]
-    %blk1=set_block_parameters(%blk1,%exprs)
-    %blk1=set_block_orig(%blk1,[10,30])
-    %blk1=set_block_sz(%blk1,[15,10])
-    [scsm1,%l] = add_block(scsm1,%blk1)
-    %blk1=instantiate_block("OUT_f")
-    %exprs="1"
-    %blk1=set_block_parameters(%blk1,%exprs)
-    %blk1=set_block_orig(%blk1,[350,30])
-    %blk1=set_block_sz(%blk1,[15,10])
-    [scsm1,%l] = add_block(scsm1,%blk1)
-    %blk=fill_superblock(%blk,scsm1)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("SUPER_f")
-    %blk.graphics.gr_i(1)=" "
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,1)
-    %blk=set_block_nout(%blk,1)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_orig(%blk,[145,162])
-    %blk=set_block_sz(%blk,[60,24])
-    %blk=set_block_theta(%blk,0)
-    %context=...
-        ["//   Selector";
-        "NumberOfDimensions="": """"string""""""";
-        "IndexMode=""One-based""";
-        "IndexOptionArray="": """"matrix""""""";
-        "IndexParamArray="": """"matrix""""""";
-        "OutputSizeArray="": """"matrix""""""";
-        "InputPortWidth=""n*m+n*n+m""";
-        "SampleTime="": """"string""""""";
-        "IndexOptions="": """"string""""""";
-        "Indices="": """"string""""""";
-        "OutputSizes="": """"string"""""""]
-    scsm1=instantiate_diagram()
-    scsm1 = set_diagram_name(scsm1,"Selector3")
-    scsm1=set_diagram_context(scsm1,%context)
-    %blk1=instantiate_block("IN_f")
-    %exprs=["1","-1","-1"]
-    %blk1=set_block_parameters(%blk1,%exprs)
-    %blk1=set_block_orig(%blk1,[10,30])
-    %blk1=set_block_sz(%blk1,[15,10])
-    [scsm1,%l] = add_block(scsm1,%blk1)
-    %blk1=instantiate_block("OUT_f")
-    %exprs="1"
-    %blk1=set_block_parameters(%blk1,%exprs)
-    %blk1=set_block_orig(%blk1,[350,30])
-    %blk1=set_block_sz(%blk1,[15,10])
-    [scsm1,%l] = add_block(scsm1,%blk1)
-    %blk=fill_superblock(%blk,scsm1)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("OUT_f")
-    %exprs="1"
-    %blk=set_block_parameters(%blk,%exprs)
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,1)
-    %blk=set_block_nout(%blk,0)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_ident(%blk,"theta")
-    %blk=set_block_orig(%blk,[230,163])
-    %blk=set_block_sz(%blk,[20,22])
-    %blk=set_block_theta(%blk,0)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("OUT_f")
-    %exprs="2"
-    %blk=set_block_parameters(%blk,%exprs)
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,1)
-    %blk=set_block_nout(%blk,0)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_ident(%blk,"covariance\nmatrix")
-    %blk=set_block_orig(%blk,[230,123])
-    %blk=set_block_sz(%blk,[20,22])
-    %blk=set_block_theta(%blk,0)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("OUT_f")
-    %exprs="3"
-    %blk=set_block_parameters(%blk,%exprs)
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,1)
-    %blk=set_block_nout(%blk,0)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_ident(%blk,"prediction\nerror")
-    %blk=set_block_orig(%blk,[230,68])
-    %blk=set_block_sz(%blk,[20,22])
-    %blk=set_block_theta(%blk,0)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("SPLIT_f")
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,1)
-    %blk=set_block_nout(%blk,2)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_orig(%blk,[%nan,%nan])
-    %blk=set_block_sz(%blk,[0,0])
-    %blk=set_block_theta(%blk,0)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("SPLIT_f")
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,1)
-    %blk=set_block_nout(%blk,2)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_orig(%blk,[%nan,%nan])
-    %blk=set_block_sz(%blk,[0,0])
-    %blk=set_block_theta(%blk,0)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    scs_m = add_explicit_link(scs_m,[2,1],[8,1],[])
-    scs_m = add_explicit_link(scs_m,[5,1],[6,1],[])
-    scs_m = add_explicit_link(scs_m,[4,1],[7,1],[])
-    scs_m = add_explicit_link(scs_m,[3,1],[9,1],[10,0])
-    scs_m = add_explicit_link(scs_m,[9,1],[10,1],[0,-40])
-    scs_m = add_explicit_link(scs_m,[10,1],[2,1],[0,-55])
-    scs_m = add_explicit_link(scs_m,[10,2],[4,1],[])
-    scs_m = add_explicit_link(scs_m,[9,2],[5,1],[])
-    scs_m = add_explicit_link(scs_m,[1,1],[3,1],[])
-endfunction
-   
-function scs_m=%subsystem_1()
-    scs_m=instantiate_diagram()
-    scs_m=set_diag_bkgcolor(scs_m,8)
-    scs_m = set_diag_3D(scs_m,1)
-    scs_m = set_diagram_location(scs_m,[237,176,526,339],1)
-    scs_m = set_diagram_name(scs_m,"Continuous Filter")
-    %blk=instantiate_block("IN_f")
-    %exprs=["1","-1","-1"]
-    %blk=set_block_parameters(%blk,%exprs)
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,0)
-    %blk=set_block_nout(%blk,1)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_ident(%blk,"y")
-    %blk=set_block_orig(%blk,[20,118])
-    %blk=set_block_sz(%blk,[20,20])
-    %blk=set_block_theta(%blk,0)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("IN_f")
-    %exprs=["2","-1","-1"]
-    %blk=set_block_parameters(%blk,%exprs)
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,0)
-    %blk=set_block_nout(%blk,1)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_ident(%blk,"u")
-    %blk=set_block_orig(%blk,[20,53])
-    %blk=set_block_sz(%blk,[20,20])
-    %blk=set_block_theta(%blk,0)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("CLSS")
-    %exprs=["Au";"Bu";"Cu";"Du";"scale_IC(0,Au)"]
-    %blk=set_block_parameters(%blk,%exprs)
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,1)
-    %blk=set_block_nout(%blk,1)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_ident(%blk,"Continuous filter - u")
-    %blk=set_block_orig(%blk,[60,42])
-    %blk=set_block_sz(%blk,[105,42])
-    %blk=set_block_theta(%blk,0)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("CLSS")
-    %exprs=["Ay";"By";"Cy";"Dy";"scale_IC(0,Ay)"]
-    %blk=set_block_parameters(%blk,%exprs)
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,1)
-    %blk=set_block_nout(%blk,1)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_ident(%blk,"Continuous filter - y")
-    %blk=set_block_orig(%blk,[60,107])
-    %blk=set_block_sz(%blk,[105,42])
-    %blk=set_block_theta(%blk,0)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("MUX")
-    %exprs="2"
-    %blk=set_block_parameters(%blk,%exprs)
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,2)
-    %blk=set_block_nout(%blk,1)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_orig(%blk,[210,74])
-    %blk=set_block_sz(%blk,[5,33])
-    %blk=set_block_theta(%blk,0)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("OUT_f")
-    %exprs="1"
-    %blk=set_block_parameters(%blk,%exprs)
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,1)
-    %blk=set_block_nout(%blk,0)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_ident(%blk,"y, z")
-    %blk=set_block_orig(%blk,[255,78])
-    %blk=set_block_sz(%blk,[20,20])
-    %blk=set_block_theta(%blk,0)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    scs_m = add_explicit_link(scs_m,[1,1],[4,1],[])
-    scs_m = add_explicit_link(scs_m,[2,1],[3,1],[])
-    scs_m = add_explicit_link(scs_m,[4,1],[5,1],[15,0;0,-30])
-    scs_m = add_explicit_link(scs_m,[3,1],[5,2],[15,0;0,20])
-    scs_m = add_explicit_link(scs_m,[5,1],[6,1],[])
-endfunction
-   
-function scs_m=%subsystem_0()
-    scs_m=instantiate_diagram()
-    scs_m=set_diag_bkgcolor(scs_m,8)
-    scs_m = set_diag_3D(scs_m,1)
-    scs_m = set_diagram_location(scs_m,[437,226,1197,553],1)
-    scs_m = set_diagram_name(scs_m,"ad035s")
-    %blk=instantiate_block("SUPER_f")
-    %blk.graphics.gr_i(1)=" "
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,2)
-    %blk=set_block_nout(%blk,1)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%f)
-    %blk=set_block_ident(%blk,"Continuous Filter")
-    %blk=set_block_orig(%blk,[400,187])
-    %blk=set_block_sz(%blk,[55,75])
-    %blk=set_block_theta(%blk,0)
-    %blk=fill_superblock(%blk,%subsystem_1())
-    %context=..
-    [" ";
-    "// Display mode";
-    "mode(0);";
-    " ";
-    "// Display warning for floating point exception";
-    "ieee(1);";
-    " ";
-    "// State-space realisation of continuous-time MIMO filters";
-    "//";
-    "// Input:";
-    "//    y1(t), ..., yn(t), u1(t), ..., um(t)";
-    "// Output:";
-    "//    y(t), y''''(t), y''''''''(t) ..., u(t), u''''(t), ...";
-    " ";
-    "// Calculation of the denominator with multiple time constant tc";
-    " ";
-    "// !! L.10: Unknown function par not converted, original calling sequence used";
-    "in = par(1);// !! L.10: Unknown function par not converted, original calling sequence used";
-    "out = par(2);";
-    "den = 1;";
-    "// ! L.12: mtlb(men) can be replaced by men() or men whether men is an M-file or not";
-    " ";
-    "for i = mtlb_imp(1,mtlb(men))";
-    "  // ! L.13: mtlb(tc) can be replaced by tc() or tc whether tc is an M-file or not";
-    "  den = clean(convol([mtlb(tc),1],den));";
-    "end;";
-    "// ! L.15: mtlb(men) can be replaced by men() or men whether men is an M-file or not";
-    "%v0 = den(mtlb_imp(2,mtlb_a(mtlb(men),1)))/den(1);a = %v0(:,$:-1:1);";
-    " ";
-    "// State-space realisation of the output filter";
-    " ";
-    "// ! L.19: mtlb(men) can be replaced by men() or men whether men is an M-file or not";
-    "// ! L.19: real(out*mtlb_s(mtlb(men),1)) may be replaced by:";
-    "// !    --> out*mtlb_s(mtlb(men),1) if out*mtlb_s(mtlb(men),1) is Real";
-    "// ! L.19: real(out) may be replaced by:";
-    "// !    --> out if out is Real";
-    "A0 = zeros(real(out*mtlb_s(mtlb(men),1)),real(out));";
-    "// ! L.20: mtlb(men) can be replaced by men() or men whether men is an M-file or not";
-    "// ! L.20: real(out*mtlb_s(mtlb(men),1)) may be replaced by:";
-    "// !    --> out*mtlb_s(mtlb(men),1) if out*mtlb_s(mtlb(men),1) is Real";
-    "A1 = mtlb_eye(out*mtlb_s(mtlb(men),1));";
-    "// ! L.21: mtlb(men) can be replaced by men() or men whether men is an M-file or not";
-    " ";
-    "for i = mtlb_imp(1,mtlb(men))";
-    "  // ! L.22: real(out) may be replaced by:";
-    "  // !    --> out if out is Real";
-    "  A2(mtlb_imp(1,out),mtlb_imp(mtlb_a(out*(i-1),1),i*out)) = -a(i)*mtlb_eye(out);";
-    "end;";
-    "Ay = [A0,A1;A2];";
-    "// ! L.25: mtlb(men) can be replaced by men() or men whether men is an M-file or not";
-    "// ! L.25: real(out*mtlb_s(mtlb(men),1)) may be replaced by:";
-    "// !    --> out*mtlb_s(mtlb(men),1) if out*mtlb_s(mtlb(men),1) is Real";
-    "// ! L.25: real(out) may be replaced by:";
-    "// !    --> out if out is Real";
-    "B0 = zeros(real(out*mtlb_s(mtlb(men),1)),real(out));";
-    "// ! L.26: real(out) may be replaced by:";
-    "// !    --> out if out is Real";
-    "// ! L.26: real(out) may be replaced by:";
-    "// !    --> out if out is Real";
-    "B1 = eye(real(out),real(out));";
-    "By = [B0;B1];";
-    " ";
-    "// ! L.29: mtlb(men) can be replaced by men() or men whether men is an M-file or not";
-    "// ! L.29: real(mtlb_a(out*mtlb_s(mtlb(men),1),out)) may be replaced by:";
-    "// !    --> mtlb_a(out*mtlb_s(mtlb(men),1),out) if mtlb_a(out*mtlb_s(mtlb(men),1),out) is Real";
-    "C0 = -mtlb_eye(mtlb_a(out*mtlb_s(mtlb(men),1),out));// ! L.29: real(out) may be replaced by:";
-    "// !    --> out if out is Real";
-    "C0(mtlb_imp(1,out),mtlb_imp(1,out)) = mtlb_eye(out);";
-    "// ! L.30: mtlb(men) can be replaced by men() or men whether men is an M-file or not";
-    " ";
-    "for i = mtlb_imp(1,mtlb(men))";
-    "  // ! L.31: real(out) may be replaced by:";
-    "  // !    --> out if out is Real";
-    "  C1(mtlb_imp(1,out),mtlb_imp(mtlb_a(out*(i-1),1),i*out)) = a(i)*mtlb_eye(out);";
-    "end;";
-    "Cy = [C0;C1]/den(1);";
-    "// ! L.34: real(out) may be replaced by:";
-    "// !    --> out if out is Real";
-    "// ! L.34: real(out) may be replaced by:";
-    "// !    --> out if out is Real";
-    "Dy = -[zeros(real(out),real(out));By]/den(1);";
-    " ";
-    "// State-space realisation of the input filter";
-    " ";
-    "// ! L.38: mtlb(men) can be replaced by men() or men whether men is an M-file or not";
-    "// ! L.38: real(in*mtlb_s(mtlb(men),1)) may be replaced by:";
-    "// !    --> in*mtlb_s(mtlb(men),1) if in*mtlb_s(mtlb(men),1) is Real";
-    "// ! L.38: real(in) may be replaced by:";
-    "// !    --> in if in is Real";
-    "a0 = zeros(real(in*mtlb_s(mtlb(men),1)),real(in));";
-    "// ! L.39: mtlb(men) can be replaced by men() or men whether men is an M-file or not";
-    "// ! L.39: real(in*mtlb_s(mtlb(men),1)) may be replaced by:";
-    "// !    --> in*mtlb_s(mtlb(men),1) if in*mtlb_s(mtlb(men),1) is Real";
-    "a1 = mtlb_eye(in*mtlb_s(mtlb(men),1));";
-    "// ! L.40: mtlb(men) can be replaced by men() or men whether men is an M-file or not";
-    " ";
-    "for i = mtlb_imp(1,mtlb(men))";
-    "  // ! L.41: real(in) may be replaced by:";
-    "  // !    --> in if in is Real";
-    "  a2(mtlb_imp(1,in),mtlb_imp(mtlb_a(in*(i-1),1),i*in)) = -a(i)*mtlb_eye(in);";
-    "end;";
-    "Au = [a0,a1;a2];";
-    "// ! L.44: mtlb(men) can be replaced by men() or men whether men is an M-file or not";
-    "// ! L.44: real(in*mtlb_s(mtlb(men),1)) may be replaced by:";
-    "// !    --> in*mtlb_s(mtlb(men),1) if in*mtlb_s(mtlb(men),1) is Real";
-    "// ! L.44: real(in) may be replaced by:";
-    "// !    --> in if in is Real";
-    "b0 = zeros(real(in*mtlb_s(mtlb(men),1)),real(in));";
-    "// ! L.45: real(in) may be replaced by:";
-    "// !    --> in if in is Real";
-    "// ! L.45: real(in) may be replaced by:";
-    "// !    --> in if in is Real";
-    "b1 = eye(real(in),real(in));";
-    "Bu = [b0;b1];";
-    "// ! L.47: mtlb(cit) can be replaced by cit() or cit whether cit is an M-file or not";
-    "// ! L.47: mtlb(men) can be replaced by men() or men whether men is an M-file or not";
-    " ";
-    "if mtlb_logic(mtlb(cit),""=="",mtlb(men)) then";
-    "  // ! L.48: mtlb(cit) can be replaced by cit() or cit whether cit is an M-file or not";
-    "  // ! L.48: real(mtlb_a(in*mtlb_s(mtlb(cit),1),in)) may be replaced by:";
-    "  // !    --> mtlb_a(in*mtlb_s(mtlb(cit),1),in) if mtlb_a(in*mtlb_s(mtlb(cit),1),in) is Real";
-    "  c0 = mtlb_eye(mtlb_a(in*mtlb_s(mtlb(cit),1),in));";
-    "  // ! L.49: mtlb(cit) can be replaced by cit() or cit whether cit is an M-file or not";
-    " ";
-    "  for i = mtlb_imp(1,mtlb(cit))";
-    "    // ! L.50: real(in) may be replaced by:";
-    "    // !    --> in if in is Real";
-    "    c1(mtlb_imp(1,in),mtlb_imp(mtlb_a(in*(i-1),1),i*in)) = -a(i)*mtlb_eye(in);";
-    "  end;";
-    "  Cu = [c0;c1]/den(1);";
-    "  // ! L.53: mtlb(cit) can be replaced by cit() or cit whether cit is an M-file or not";
-    "  // ! L.53: real(mtlb_a(in*mtlb_s(mtlb(cit),1),in)) may be replaced by:";
-    "  // !    --> mtlb_a(in*mtlb_s(mtlb(cit),1),in) if mtlb_a(in*mtlb_s(mtlb(cit),1),in) is Real";
-    "  // ! L.53: real(in) may be replaced by:";
-    "  // !    --> in if in is Real";
-    "  // ! L.53: real(in) may be replaced by:";
-    "  // !    --> in if in is Real";
-    "  Du = [zeros(real(mtlb_a(in*mtlb_s(mtlb(cit),1),in)),real(in));mtlb_eye(in)]/den(1);";
-    "else";
-    "  // ! L.55: mtlb(cit) can be replaced by cit() or cit whether cit is an M-file or not";
-    "  // ! L.55: real(in*mtlb_a(mtlb(cit),1)) may be replaced by:";
-    "  // !    --> in*mtlb_a(mtlb(cit),1) if in*mtlb_a(mtlb(cit),1) is Real";
-    "  c0 = mtlb_eye(in*mtlb_a(mtlb(cit),1));";
-    "  // ! L.56: mtlb(cit) can be replaced by cit() or cit whether cit is an M-file or not";
-    "  // ! L.56: mtlb(men) can be replaced by men() or men whether men is an M-file or not";
-    "  // ! L.56: mtlb(cit) can be replaced by cit() or cit whether cit is an M-file or not";
-    "  // ! L.56: real(in*mtlb_a(mtlb(cit),1)) may be replaced by:";
-    "  // !    --> in*mtlb_a(mtlb(cit),1) if in*mtlb_a(mtlb(cit),1) is Real";
-    "  // ! L.56: real(mtlb_s(mtlb_s(mtlb(men),mtlb(cit)),1)*in) may be replaced by:";
-    "  // !    --> mtlb_s(mtlb_s(mtlb(men),mtlb(cit)),1)*in if mtlb_s(mtlb_s(mtlb(men),mtlb(cit)),1)*in is Real";
-    "  c1 = zeros(real(in*mtlb_a(mtlb(cit),1)),real(mtlb_s(mtlb_s(mtlb(men),mtlb(cit)),1)*in));";
-    "  Cu = [c0,c1]/den(1);";
-    "  // ! L.58: mtlb(cit) can be replaced by cit() or cit whether cit is an M-file or not";
-    "  // ! L.58: real(in*mtlb_a(mtlb(cit),1)) may be replaced by:";
-    "  // !    --> in*mtlb_a(mtlb(cit),1) if in*mtlb_a(mtlb(cit),1) is Real";
-    "  // ! L.58: real(in) may be replaced by:";
-    "  // !    --> in if in is Real";
-    "  Du = zeros(real(in*mtlb_a(mtlb(cit),1)),real(in));";
-    "end;"]
-    %blk = set_superblock_context(%blk,%context)
-    %params_values=["[2,2]";"[0]";"[1]";"[.5]"]
-    %param_num=["par";"cit";"men";"tc"]
-    %param_prompts=[" No. of inputs and outputs -  [in,out]:";" Numerator degree -  [dn]:";" Denominator degree -  [dd]:";" Time constant of the filter - [Tc]: "]
-    %ptitle="C-filter:  Continuous filters \nAuthors: Lubos Cirka and Miroslav Fikar\n              1998 - 2006"
-    %blk=create_mask(%blk,%params_values,%param_num,%param_prompts,%ptitle)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("CLSS")
-    %exprs=["[0.000000 0.000000; 0.000000 0.000000]";"[-0.954998 0.296613; -0.296613 -0.954998]";"[1.850072 2.070503; -1.254067 -2.384020]";"[4.761906 -8.142857; -3.309525 6.690476]";"scale_IC(0,[0.000000 0.000000; 0.000000 0.000000])"]
-    %blk=set_block_parameters(%blk,%exprs)
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,1)
-    %blk=set_block_nout(%blk,1)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_ident(%blk,"Controller")
-    %blk=set_block_orig(%blk,[180,90])
-    %blk=set_block_sz(%blk,[60,34])
-    %blk=set_block_theta(%blk,0)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("MUX")
-    %blk=set_block_parameters(%blk,"1")
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,1)
-    %blk=set_block_nout(%blk,0)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%f)
-    %blk=set_block_ident(%blk,"Cov. matrix")
-    %blk=set_block_orig(%blk,[230,212])
-    %blk=set_block_sz(%blk,[20,20])
-    %blk=set_block_theta(%blk,0)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("SUPER_f")
-    %blk.graphics.gr_i(1)=" "
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,1)
-    %blk=set_block_nout(%blk,3)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%f)
-    %blk=set_block_ident(%blk,"Lddif1")
-    %blk=set_block_orig(%blk,[320,181])
-    %blk=set_block_sz(%blk,[60,82])
-    %blk=set_block_theta(%blk,0)
-    %blk=fill_superblock(%blk,%subsystem_2())
-    %context=..
-    [" ";
-    "// Display mode";
-    "mode(0);";
-    " ";
-    "// Display warning for floating point exception";
-    "ieee(1);";
-    " ";
-    "// !! L.1: Unknown function par not converted, original calling sequence used";
-    "n = par(1);// !! L.1: Unknown function par not converted, original calling sequence used";
-    "m = par(2);"]
-    %blk = set_superblock_context(%blk,%context)
-    %params_values=["[4,2]";"[0.985]";"[0.01]";"[0 0 0 0 0 0 0 0]";"[10e6]";"ts"]
-    %param_num=["par";"L";"d";"poc";"kov";"ts"]
-    %param_prompts=[" No. of estimated parameters and outputs - [n,m]:";" Exponential forgetting - [L]:";" Bittanti''s correction - [d]:";" Initial parameter estimates - [theta(1) ... theta(n)]:";" Covariance matrix (see help, standard - [10e6]):";" Sampling period - [ts]:"]
-    %ptitle="LDDIF: + Bittanti''s corrections \nAuthors: Lubos Cirka and Miroslav Fikar\n              1998 - 2004"
-    %blk=create_mask(%blk,%params_values,%param_num,%param_prompts,%ptitle)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("MUX")
-    %exprs="3"
-    %blk=set_block_parameters(%blk,%exprs)
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,3)
-    %blk=set_block_nout(%blk,1)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_orig(%blk,[520,60])
-    %blk=set_block_sz(%blk,[5,94])
-    %blk=set_block_theta(%blk,0)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("MUX")
-    %blk=set_block_parameters(%blk,"1")
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,1)
-    %blk=set_block_nout(%blk,0)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%f)
-    %blk=set_block_ident(%blk,"Pred. error")
-    %blk=set_block_orig(%blk,[270,187])
-    %blk=set_block_sz(%blk,[20,20])
-    %blk=set_block_theta(%blk,0)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("SUPER_f")
-    %blk.graphics.gr_i(1)=" "
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,1)
-    %blk=set_block_nout(%blk,1)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_ident(%blk,"Process")
-    %blk=set_block_orig(%blk,[430,88])
-    %blk=set_block_sz(%blk,[45,38])
-    %blk=set_block_theta(%blk,0)
-    %context=...
-        ["//   LTI Block";"sys=""G""";"IC=""[0]"""]
-    scsm1=instantiate_diagram()
-    scsm1 = set_diagram_name(scsm1,"Process")
-    scsm1=set_diagram_context(scsm1,%context)
-    %blk1=instantiate_block("IN_f")
-    %exprs=["1","-1","-1"]
-    %blk1=set_block_parameters(%blk1,%exprs)
-    %blk1=set_block_orig(%blk1,[10,30])
-    %blk1=set_block_sz(%blk1,[15,10])
-    [scsm1,%l] = add_block(scsm1,%blk1)
-    %blk1=instantiate_block("OUT_f")
-    %exprs="1"
-    %blk1=set_block_parameters(%blk1,%exprs)
-    %blk1=set_block_orig(%blk1,[350,30])
-    %blk1=set_block_sz(%blk1,[15,10])
-    [scsm1,%l] = add_block(scsm1,%blk1)
-    %blk=fill_superblock(%blk,scsm1)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("SUPER_f")
-    %blk.graphics.gr_i(1)=" "
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,1)
-    %blk=set_block_nout(%blk,0)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_ident(%blk,"ST MIMO continuous\ncontroller design")
-    %blk=set_block_orig(%blk,[195,117])
-    %blk=set_block_sz(%blk,[30,60])
-    %blk=set_block_theta(%blk,90)
-    %context=...
-        ["//   S-Function";
-        "FunctionName=""st2i2ocon""";
-        "Parameters=""ts""";
-        "SFunctionModules=""''''''''"""]
-    scsm1=instantiate_diagram()
-    scsm1 = set_diagram_name(scsm1,"ST MIMO continuous\ncontroller design")
-    scsm1=set_diagram_context(scsm1,%context)
-    %blk1=instantiate_block("IN_f")
-    %exprs=["1","-1","-1"]
-    %blk1=set_block_parameters(%blk1,%exprs)
-    %blk1=set_block_orig(%blk1,[10,30])
-    %blk1=set_block_sz(%blk1,[15,10])
-    [scsm1,%l] = add_block(scsm1,%blk1)
-    %blk=fill_superblock(%blk,scsm1)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("CSCOPE")
-    %exprs=["1 3 5 7 9 11 13 15";"-1";"[6,488]";"[434,310]";"[-25]";"[20]";"20";"20";"1";"Scope"]
-    %blk=set_block_parameters(%blk,%exprs)
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,1)
-    %blk=set_block_nout(%blk,0)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_ident(%blk,"Scope")
-    %blk=set_block_orig(%blk,[580,91])
-    %blk=set_block_sz(%blk,[30,32])
-    %blk=set_block_theta(%blk,0)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("STEP_FUNC")
-    %exprs=["15";"[1 2]";"[1.5 2.5]"]
-    %blk=set_block_parameters(%blk,%exprs)
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,0)
-    %blk=set_block_nout(%blk,1)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_ident(%blk,"Step")
-    %blk=set_block_orig(%blk,[15,92])
-    %blk=set_block_sz(%blk,[30,30])
-    %blk=set_block_theta(%blk,0)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("SUMMATION")
-    %blk=set_block_parameters(%blk,["1";"[1,-1]";"0"])
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,2)
-    %blk=set_block_nout(%blk,1)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_orig(%blk,[75,97])
-    %blk=set_block_sz(%blk,[20,20])
-    %blk=set_block_theta(%blk,0)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("TOWS_c")
-    %exprs=["10000";"data";"1"]
-    %blk=set_block_parameters(%blk,%exprs)
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,1)
-    %blk=set_block_nout(%blk,0)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_ident(%blk,"To Workspace")
-    %blk=set_block_orig(%blk,[570,187])
-    %blk=set_block_sz(%blk,[50,30])
-    %blk=set_block_theta(%blk,0)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("TOWS_c")
-    %exprs=["10000";"param";"1"]
-    %blk=set_block_parameters(%blk,%exprs)
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,1)
-    %blk=set_block_nout(%blk,0)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_ident(%blk,"To Workspace1")
-    %blk=set_block_orig(%blk,[565,277])
-    %blk=set_block_sz(%blk,[50,30])
-    %blk=set_block_theta(%blk,0)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("SPLIT_f")
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,1)
-    %blk=set_block_nout(%blk,2)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_orig(%blk,[%nan,%nan])
-    %blk=set_block_sz(%blk,[0,0])
-    %blk=set_block_theta(%blk,0)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("SPLIT_f")
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,1)
-    %blk=set_block_nout(%blk,2)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_orig(%blk,[%nan,%nan])
-    %blk=set_block_sz(%blk,[0,0])
-    %blk=set_block_theta(%blk,0)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("SPLIT_f")
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,1)
-    %blk=set_block_nout(%blk,3)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_orig(%blk,[%nan,%nan])
-    %blk=set_block_sz(%blk,[0,0])
-    %blk=set_block_theta(%blk,0)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("SPLIT_f")
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,1)
-    %blk=set_block_nout(%blk,2)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_orig(%blk,[%nan,%nan])
-    %blk=set_block_sz(%blk,[0,0])
-    %blk=set_block_theta(%blk,0)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("SPLIT_f")
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,1)
-    %blk=set_block_nout(%blk,2)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_orig(%blk,[%nan,%nan])
-    %blk=set_block_sz(%blk,[0,0])
-    %blk=set_block_theta(%blk,0)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("SPLIT_f")
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,1)
-    %blk=set_block_nout(%blk,2)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_orig(%blk,[%nan,%nan])
-    %blk=set_block_sz(%blk,[0,0])
-    %blk=set_block_theta(%blk,0)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    scs_m = add_explicit_link(scs_m,[10,1],[14,1],[5,0])
-    scs_m = add_explicit_link(scs_m,[14,1],[11,1],[])
-    scs_m = add_explicit_link(scs_m,[14,2],[5,3],[0,-80;450,0])
-    scs_m = add_explicit_link(scs_m,[11,1],[2,1],[])
-    scs_m = add_explicit_link(scs_m,[4,2],[3,1],[])
-    scs_m = add_explicit_link(scs_m,[4,3],[6,1],[])
-    scs_m = add_explicit_link(scs_m,[4,1],[15,1],[-65,0])
-    scs_m = add_explicit_link(scs_m,[15,1],[8,1],[-40,0])
-    scs_m = add_explicit_link(scs_m,[15,2],[13,1],[0,45])
-    scs_m = add_explicit_link(scs_m,[7,1],[16,1],[15,0])
-    scs_m = add_explicit_link(scs_m,[16,1],[5,2],[])
-    scs_m = add_explicit_link(scs_m,[16,2],[11,2],[0,-65;-410,0])
-    scs_m = add_explicit_link(scs_m,[16,3],[1,1],[0,135])
-    scs_m = add_explicit_link(scs_m,[5,1],[17,1],[15,0])
-    scs_m = add_explicit_link(scs_m,[17,1],[12,1],[0,95])
-    scs_m = add_explicit_link(scs_m,[17,2],[9,1],[])
-    scs_m = add_explicit_link(scs_m,[1,1],[4,1],[])
-    scs_m = add_explicit_link(scs_m,[2,1],[18,1],[165,0])
-    scs_m = add_explicit_link(scs_m,[18,1],[7,1],[])
-    scs_m = add_explicit_link(scs_m,[18,2],[19,1],[0,30;60,0])
-    scs_m = add_explicit_link(scs_m,[19,1],[5,1],[])
-    scs_m = add_explicit_link(scs_m,[19,2],[1,2],[])
-endfunction
-   
-scsm1=%subsystem_0();
-scsm1 = set_final_time(scsm1,25);
-scsm1 = set_solver_parameters(scsm1,["auto";"1e-3";"auto";"25";"0";"1";"auto"]);
-%workSpace=..
-["_final_simulation_time=25;";
-" ";
-"// Display mode";
-"mode(0);";
-" ";
-"// Display warning for floating point exception";
-"ieee(1);";
-" ";
-"// ! L.1: mtlb(ad035init) can be replaced by ad035init() or ad035init whether ad035init is an M-file or not";
-"// !! L.1: Unknown function ad035init not converted, original calling sequence used";
-"ad035init"]
-scsm1=set_model_workspace(scsm1,%workSpace);
-scs_m=evaluate_model(scsm1,%scicos_context);
+// Automatically generated by simport version 0.1.0
+// from MDL source file explicit/ad035s.mdl
+
+function scsm = subsystem_1 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [478, 336, 772, 550]);
+   scsm = set_diagram_name (scsm, "Lddif1");
+   blk = instantiate_block ("OUT_f");
+   params = struct();
+       params.prt = "3";
+   blk = set_block_parameters (blk, params);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "prediction\nerror");
+   blk = set_block_origin (blk, [230, 68]);
+   blk = set_block_size (blk, [20, 22]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag] = add_block (scsm, blk);
+   blk = instantiate_block ("OUT_f");
+   params = struct();
+       params.prt = "2";
+   blk = set_block_parameters (blk, params);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "covariance\nmatrix");
+   blk = set_block_origin (blk, [230, 123]);
+   blk = set_block_size (blk, [20, 22]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag0] = add_block (scsm, blk);
+   blk = instantiate_block ("OUT_f");
+   params = struct();
+       params.prt = "1";
+   blk = set_block_parameters (blk, params);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "theta");
+   blk = set_block_origin (blk, [230, 163]);
+   blk = set_block_size (blk, [20, 22]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag1] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_icon_text (blk, "Selector?");
+   scsm1 = instantiate_diagram ();
+   scsm1 = set_diagram_name (scsm1, "Selector");
+   ctx = ...
+         ["//InputPortWidth = ""n*m+n*n+m""";
+         "//IndexMode = ""One-based"""];
+   scsm1 = set_diagram_context (scsm1, ctx);
+   blk1 = instantiate_block ("IN_f");
+   params = struct();
+       params.prt = "1";
+       params.otsz = "-1";
+       params.ot = "-1";
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [10, 10]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag2] = add_block (scsm1, blk1);
+   blk1 = instantiate_block ("OUT_f");
+   params = struct();
+       params.prt = "1";
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [450, 10]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag3] = add_block (scsm1, blk1);
+   blk = fill_super_block (blk, scsm1);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 1);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_origin (blk, [145, 162]);
+   blk = set_block_size (blk, [60, 24]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag2] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_icon_text (blk, "Selector?");
+   scsm1 = instantiate_diagram ();
+   scsm1 = set_diagram_name (scsm1, "Selector");
+   ctx = ...
+         ["//InputPortWidth = ""n*m+n*n+m""";
+         "//IndexMode = ""One-based"""];
+   scsm1 = set_diagram_context (scsm1, ctx);
+   blk1 = instantiate_block ("IN_f");
+   params = struct();
+       params.prt = "1";
+       params.otsz = "-1";
+       params.ot = "-1";
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [10, 10]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag3] = add_block (scsm1, blk1);
+   blk1 = instantiate_block ("OUT_f");
+   params = struct();
+       params.prt = "1";
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [450, 10]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag4] = add_block (scsm1, blk1);
+   blk = fill_super_block (blk, scsm1);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 1);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_origin (blk, [145, 122]);
+   blk = set_block_size (blk, [60, 24]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag3] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_icon_text (blk, "S_Function?");
+   scsm1 = instantiate_diagram ();
+   scsm1 = set_diagram_name (scsm1, "S_Function");
+   blk1 = instantiate_block ("IN_f");
+   params = struct();
+       params.prt = "1";
+       params.otsz = "-1";
+       params.ot = "-1";
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [10, 10]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag4] = add_block (scsm1, blk1);
+   blk1 = instantiate_block ("OUT_f");
+   params = struct();
+       params.prt = "1";
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [450, 10]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag5] = add_block (scsm1, blk1);
+   blk = fill_super_block (blk, scsm1);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 1);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_origin (blk, [55, 164]);
+   blk = set_block_size (blk, [50, 20]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag4] = add_block (scsm, blk);
+   blk = instantiate_block ("EXPRESSION");
+   params = struct();
+       params.%nin = "1";
+       params.%exx = "u(n*m+n*n+m)";
+       params.%usenz = "0";
+   blk = set_block_parameters (blk, params);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 1);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Fcn");
+   blk = set_block_origin (blk, [145, 70]);
+   blk = set_block_size (blk, [50, 18]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag5] = add_block (scsm, blk);
+   blk = instantiate_block ("IN_f");
+   params = struct();
+       params.prt = "1";
+       params.otsz = "-1";
+       params.ot = "-1";
+   blk = set_block_parameters (blk, params);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 1);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "y, z");
+   blk = set_block_origin (blk, [10, 164]);
+   blk = set_block_size (blk, [20, 20]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag6] = add_block (scsm, blk);
+   blk = instantiate_block ("SPLIT_f");
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 2);
+   blk = set_block_origin (blk, [-1, -1]);
+   [scsm, block_tag7] = add_block (scsm, blk);
+   blk = instantiate_block ("SPLIT_f");
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 2);
+   blk = set_block_origin (blk, [-1, -1]);
+   [scsm, block_tag8] = add_block (scsm, blk);
+   scsm = add_explicit_link (scsm, [block_tag6, "1"], [block_tag4, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag4, "1"], [block_tag7, "1"], [10, 0]);
+   scsm = add_explicit_link (scsm, [block_tag7, "1"], [block_tag2, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag7, "2"], [block_tag8, "1"], [0, -40]);
+   scsm = add_explicit_link (scsm, [block_tag8, "1"], [block_tag3, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag8, "2"], [block_tag5, "1"], [0, -55]);
+   scsm = add_explicit_link (scsm, [block_tag3, "1"], [block_tag0, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag2, "1"], [block_tag1, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag5, "1"], [block_tag, "1"], []);
+
+endfunction;
+
+function scsm = subsystem_2 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [237, 176, 526, 339]);
+   scsm = set_diagram_name (scsm, "Continuous Filter");
+   blk = instantiate_block ("OUT_f");
+   params = struct();
+       params.prt = "1";
+   blk = set_block_parameters (blk, params);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "y, z");
+   blk = set_block_origin (blk, [255, 78]);
+   blk = set_block_size (blk, [20, 20]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag] = add_block (scsm, blk);
+   blk = instantiate_block ("MUX");
+   params = struct();
+       params.in = "2";
+   blk = set_block_parameters (blk, params);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 2);
+   blk = set_block_nout (blk, 1);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_origin (blk, [210, 74]);
+   blk = set_block_size (blk, [5, 33]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag0] = add_block (scsm, blk);
+   blk = instantiate_block ("CLSS");
+   params = struct();
+       params.A = "Ay";
+       params.B = "By";
+       params.C = "Cy";
+       params.D = "Dy";
+       params.x0 = "0";
+   blk = set_block_parameters (blk, params);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 1);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Continuous filter - y");
+   blk = set_block_origin (blk, [60, 107]);
+   blk = set_block_size (blk, [105, 42]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag1] = add_block (scsm, blk);
+   blk = instantiate_block ("CLSS");
+   params = struct();
+       params.A = "Au";
+       params.B = "Bu";
+       params.C = "Cu";
+       params.D = "Du";
+       params.x0 = "0";
+   blk = set_block_parameters (blk, params);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 1);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Continuous filter - u");
+   blk = set_block_origin (blk, [60, 42]);
+   blk = set_block_size (blk, [105, 42]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag2] = add_block (scsm, blk);
+   blk = instantiate_block ("IN_f");
+   params = struct();
+       params.prt = "2";
+       params.otsz = "-1";
+       params.ot = "-1";
+   blk = set_block_parameters (blk, params);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 1);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "u");
+   blk = set_block_origin (blk, [20, 53]);
+   blk = set_block_size (blk, [20, 20]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag3] = add_block (scsm, blk);
+   blk = instantiate_block ("IN_f");
+   params = struct();
+       params.prt = "1";
+       params.otsz = "-1";
+       params.ot = "-1";
+   blk = set_block_parameters (blk, params);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 1);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "y");
+   blk = set_block_origin (blk, [20, 118]);
+   blk = set_block_size (blk, [20, 20]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag4] = add_block (scsm, blk);
+   scsm = add_explicit_link (scsm, [block_tag0, "1"], [block_tag, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag2, "1"], [block_tag0, "2"], [15, 0; 0, 20]);
+   scsm = add_explicit_link (scsm, [block_tag1, "1"], [block_tag0, "1"], [15, 0; 0, -30]);
+   scsm = add_explicit_link (scsm, [block_tag3, "1"], [block_tag2, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag4, "1"], [block_tag1, "1"], []);
+
+endfunction;
+
+function scsm = subsystem_0 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [437, 226, 1197, 553]);
+   scsm = set_diagram_name (scsm, "ad035s");
+   blk = instantiate_block ("TOWS_c");
+   params = struct();
+       params.nz = "inf";
+       params.varnam = "param";
+       params.herit = "1";
+   blk = set_block_parameters (blk, params);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "To Workspace1");
+   blk = set_block_origin (blk, [565, 277]);
+   blk = set_block_size (blk, [50, 30]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag] = add_block (scsm, blk);
+   blk = instantiate_block ("TOWS_c");
+   params = struct();
+       params.nz = "inf";
+       params.varnam = "data";
+       params.herit = "1";
+   blk = set_block_parameters (blk, params);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "To Workspace");
+   blk = set_block_origin (blk, [570, 187]);
+   blk = set_block_size (blk, [50, 30]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag0] = add_block (scsm, blk);
+   blk = instantiate_block ("SUMMATION");
+   params = struct();
+       params.Datatype = "-1";
+       params.sgn = "[ +1, -1 ]";
+       params.satur = "1";
+   blk = set_block_parameters (blk, params);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 2);
+   blk = set_block_nout (blk, 1);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_origin (blk, [75, 97]);
+   blk = set_block_size (blk, [20, 20]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag1] = add_block (scsm, blk);
+   blk = instantiate_block ("STEP_FUNC");
+   params = struct();
+       params.tim = "15";
+       params.be = "[1 2]";
+       params.af = "[1.5 2.5]";
+   blk = set_block_parameters (blk, params);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 1);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Step");
+   blk = set_block_origin (blk, [15, 92]);
+   blk = set_block_size (blk, [30, 30]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag2] = add_block (scsm, blk);
+   blk = instantiate_block ("CSCOPE");
+   params = struct();
+       params.clrs = "[ 1, 3, 5, 7, 9, 11, 13, 15 ]";
+       params.win = "-1";
+       params.wpos = "[ 6; 488 ]";
+       params.wdim = "[ 434; 310 ]";
+       params.ymin = "[-25]";
+       params.ymax = "[20]";
+       params.per = "20";
+       params.N = "15";
+       params.heritance = "1";
+       params.nom = "Scope";
+   blk = set_block_parameters (blk, params);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Scope");
+   blk = set_block_origin (blk, [580, 91]);
+   blk = set_block_size (blk, [30, 32]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag3] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_icon_text (blk, "S_Function?");
+   scsm1 = instantiate_diagram ();
+   scsm1 = set_diagram_name (scsm1, "S_Function");
+   blk1 = instantiate_block ("IN_f");
+   params = struct();
+       params.prt = "1";
+       params.otsz = "-1";
+       params.ot = "-1";
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [10, 10]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag4] = add_block (scsm1, blk1);
+   blk = fill_super_block (blk, scsm1);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 1);
+   blk = set_block_ident (blk, "ST MIMO continuous\ncontroller design");
+   blk = set_block_origin (blk, [195, 117]);
+   blk = set_block_size (blk, [30, 60]);
+   blk = set_block_theta (blk, 270);
+   [scsm, block_tag4] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_icon_text (blk, "LTI Block?");
+   scsm1 = instantiate_diagram ();
+   scsm1 = set_diagram_name (scsm1, "LTI Block");
+   ctx = ...
+         ["//IC = ""[0]""";
+         "//sys = ""G"""];
+   scsm1 = set_diagram_context (scsm1, ctx);
+   blk1 = instantiate_block ("IN_f");
+   params = struct();
+       params.prt = "1";
+       params.otsz = "-1";
+       params.ot = "-1";
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [10, 10]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag5] = add_block (scsm1, blk1);
+   blk1 = instantiate_block ("OUT_f");
+   params = struct();
+       params.prt = "1";
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [450, 10]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag6] = add_block (scsm1, blk1);
+   blk = fill_super_block (blk, scsm1);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 1);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Process");
+   blk = set_block_origin (blk, [430, 88]);
+   blk = set_block_size (blk, [45, 38]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag5] = add_block (scsm, blk);
+   blk = instantiate_block ("MUX");
+   params = struct();
+       params.in = "1";
+   blk = set_block_parameters (blk, params);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 1);
+   blk = set_block_ident (blk, "Pred. error");
+   blk = set_block_origin (blk, [270, 187]);
+   blk = set_block_size (blk, [20, 20]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag6] = add_block (scsm, blk);
+   blk = instantiate_block ("MUX");
+   params = struct();
+       params.in = "3";
+   blk = set_block_parameters (blk, params);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 3);
+   blk = set_block_nout (blk, 1);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_origin (blk, [520, 60]);
+   blk = set_block_size (blk, [5, 94]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag7] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 3);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 1);
+   blk = set_block_ident (blk, "Lddif1");
+   blk = set_block_origin (blk, [320, 181]);
+   blk = set_block_size (blk, [60, 82]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_1 ();
+   params = struct();
+       params.par.value = "[4,2]";
+       params.par.prompt = " No. of estimated parameters and outputs - [n,m]:";
+       params.L.value = "[0.985]";
+       params.L.prompt = " Exponential forgetting - [L]:";
+       params.d.value = "[0.01]";
+       params.d.prompt = " Bittanti''s correction - [d]:";
+       params.poc.value = "[0 0 0 0 0 0 0 0]";
+       params.poc.prompt = " Initial parameter estimates - [theta(1) ... theta(n)]:";
+       params.kov.value = "[10e6]";
+       params.kov.prompt = " Covariance matrix (see help, standard - [10e6]):";
+       params.ts.value = "ts";
+       params.ts.prompt = " Sampling period - [ts]:"
+   blk = set_block_mask (blk, params, "LDDIF: + Bittanti''s corrections \nAuthors: Lubos Cirka and Miroslav Fikar\n              1998 - 2004");
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag8] = add_block (scsm, blk);
+   blk = instantiate_block ("MUX");
+   params = struct();
+       params.in = "1";
+   blk = set_block_parameters (blk, params);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 1);
+   blk = set_block_ident (blk, "Cov. matrix");
+   blk = set_block_origin (blk, [230, 212]);
+   blk = set_block_size (blk, [20, 20]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag9] = add_block (scsm, blk);
+   blk = instantiate_block ("CLSS");
+   params = struct();
+       params.A = "[0.000000 0.000000; 0.000000 0.000000]";
+       params.B = "[-0.954998 0.296613; -0.296613 -0.954998]";
+       params.C = "[1.850072 2.070503; -1.254067 -2.384020]";
+       params.D = "[4.761906 -8.142857; -3.309525 6.690476]";
+       params.x0 = "0";
+   blk = set_block_parameters (blk, params);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 1);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Controller");
+   blk = set_block_origin (blk, [180, 90]);
+   blk = set_block_size (blk, [60, 34]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag10] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 2);
+   blk = set_block_nout (blk, 1);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 1);
+   blk = set_block_ident (blk, "Continuous Filter");
+   blk = set_block_origin (blk, [400, 187]);
+   blk = set_block_size (blk, [55, 75]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_2 ();
+   params = struct();
+       params.par.value = "[2,2]";
+       params.par.prompt = " No. of inputs and outputs -  [in,out]:";
+       params.cit.value = "[0]";
+       params.cit.prompt = " Numerator degree -  [dn]:";
+       params.men.value = "[1]";
+       params.men.prompt = " Denominator degree -  [dd]:";
+       params.tc.value = "[.5]";
+       params.tc.prompt = " Time constant of the filter - [Tc]: "
+   blk = set_block_mask (blk, params, "C-filter:  Continuous filters \nAuthors: Lubos Cirka and Miroslav Fikar\n              1998 - 2006");
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag11] = add_block (scsm, blk);
+   blk = instantiate_block ("SPLIT_f");
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 2);
+   blk = set_block_origin (blk, [-1, -1]);
+   [scsm, block_tag12] = add_block (scsm, blk);
+   blk = instantiate_block ("SPLIT_f");
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 2);
+   blk = set_block_origin (blk, [-1, -1]);
+   [scsm, block_tag13] = add_block (scsm, blk);
+   blk = instantiate_block ("SPLIT_f");
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 2);
+   blk = set_block_origin (blk, [-1, -1]);
+   [scsm, block_tag14] = add_block (scsm, blk);
+   blk = instantiate_block ("SPLIT_f");
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 3);
+   blk = set_block_origin (blk, [-1, -1]);
+   [scsm, block_tag15] = add_block (scsm, blk);
+   blk = instantiate_block ("SPLIT_f");
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 2);
+   blk = set_block_origin (blk, [-1, -1]);
+   [scsm, block_tag16] = add_block (scsm, blk);
+   blk = instantiate_block ("SPLIT_f");
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 2);
+   blk = set_block_origin (blk, [-1, -1]);
+   [scsm, block_tag17] = add_block (scsm, blk);
+   scsm = add_explicit_link (scsm, [block_tag10, "1"], [block_tag12, "1"], [165, 0]);
+   scsm = add_explicit_link (scsm, [block_tag12, "1"], [block_tag13, "1"], [0, 30; 60, 0]);
+   scsm = add_explicit_link (scsm, [block_tag13, "1"], [block_tag11, "2"], []);
+   scsm = add_explicit_link (scsm, [block_tag13, "2"], [block_tag7, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag12, "2"], [block_tag5, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag11, "1"], [block_tag8, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag7, "1"], [block_tag14, "1"], [15, 0]);
+   scsm = add_explicit_link (scsm, [block_tag14, "1"], [block_tag3, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag14, "2"], [block_tag0, "1"], [0, 95]);
+   scsm = add_explicit_link (scsm, [block_tag5, "1"], [block_tag15, "1"], [15, 0]);
+   scsm = add_explicit_link (scsm, [block_tag15, "1"], [block_tag11, "1"], [0, 135]);
+   scsm = add_explicit_link (scsm, [block_tag15, "2"], [block_tag1, "2"], [0, -65; -410, 0]);
+   scsm = add_explicit_link (scsm, [block_tag15, "3"], [block_tag7, "2"], []);
+   scsm = add_explicit_link (scsm, [block_tag8, "1"], [block_tag16, "1"], [-65, 0]);
+   scsm = add_explicit_link (scsm, [block_tag16, "1"], [block_tag, "1"], [0, 45]);
+   scsm = add_explicit_link (scsm, [block_tag16, "2"], [block_tag4, "1"], [-40, 0]);
+   scsm = add_explicit_link (scsm, [block_tag8, "3"], [block_tag6, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag8, "2"], [block_tag9, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag1, "1"], [block_tag10, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag2, "1"], [block_tag17, "1"], [5, 0]);
+   scsm = add_explicit_link (scsm, [block_tag17, "1"], [block_tag7, "3"], [0, -80; 450, 0]);
+   scsm = add_explicit_link (scsm, [block_tag17, "2"], [block_tag1, "1"], []);
+
+endfunction;
+ad035s = subsystem_0 ();
+ad035s = set_final_time (ad035s, "25");
+tol = [ "auto"; "1e-3"; "auto"; "25"; "0"; "ode45"; "auto" ];
+ad035s = set_solver_parameters (ad035s, tol);
+wks = ...
+      ["_final_simulation_time = 25"];
+ad035s = set_model_workspace (ad035s, wks);
+
+ad035s = evaluate_model (ad035s, %scicos_context);
+
+scsm = ad035s;

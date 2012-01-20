@@ -1,271 +1,236 @@
-function scs_m=%subsystem_1()
-    scs_m=instantiate_diagram()
-    scs_m=set_diag_bkgcolor(scs_m,8)
-    scs_m = set_diag_3D(scs_m,1)
-    scs_m = set_diagram_location(scs_m,[98,267,744,691],1)
-    scs_m = set_diagram_name(scs_m,"More Info")
-endfunction
-   
-function scs_m=%subsystem_0()
-    scs_m=instantiate_diagram()
-    scs_m=set_diag_bkgcolor(scs_m,8)
-    scs_m = set_diag_3D(scs_m,1)
-    scs_m = set_diagram_location(scs_m,[12,82,657,428],1)
-    scs_m = set_diagram_name(scs_m,"sldemo_tableplot")
-    %blk=instantiate_block("DEMUX")
-    %exprs="2"
-    %blk=set_block_parameters(%blk,%exprs)
-    %blk=set_block_bkgcolor(%blk,1)
-    %blk=set_block_nin(%blk,1)
-    %blk=set_block_nout(%blk,2)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_orig(%blk,[260,103])
-    %blk=set_block_sz(%blk,[5,51])
-    %blk=set_block_theta(%blk,0)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("SUPER_f")
-    %blk.graphics.gr_i(1)=" "
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,2)
-    %blk=set_block_nout(%blk,1)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_ident(%blk,"Look-Up Table (n-D)")
-    %blk=set_block_orig(%blk,[310,101])
-    %blk=set_block_sz(%blk,[55,55])
-    %blk=set_block_theta(%blk,0)
-    %context=...
-        ["//   Lookup_n-D";
-        "NumberOfTableDimensions=""2""";
-        "BreakpointsForDimension1=""one""";
-        "BreakpointsForDimension2=""two""";
-        "BreakpointsForDimension3=""[1:3]""";
-        "BreakpointsForDimension4=""[1:3]""";
-        "BreakpointsForDimension5=""[1:3]""";
-        "BreakpointsForDimension6=""[1:3]""";
-        "BreakpointsForDimension7=""[1:3]""";
-        "BreakpointsForDimension8=""[1:3]""";
-        "BreakpointsForDimension9=""[1:3]""";
-        "BreakpointsForDimension10=""[1:3]""";
-        "BreakpointsForDimension11=""[1:3]""";
-        "BreakpointsForDimension12=""[1:3]""";
-        "BreakpointsForDimension13=""[1:3]""";
-        "BreakpointsForDimension14=""[1:3]""";
-        "BreakpointsForDimension15=""[1:3]""";
-        "BreakpointsForDimension16=""[1:3]""";
-        "BreakpointsForDimension17=""[1:3]""";
-        "BreakpointsForDimension18=""[1:3]""";
-        "BreakpointsForDimension19=""[1:3]""";
-        "BreakpointsForDimension20=""[1:3]""";
-        "BreakpointsForDimension21=""[1:3]""";
-        "BreakpointsForDimension22=""[1:3]""";
-        "BreakpointsForDimension23=""[1:3]""";
-        "BreakpointsForDimension24=""[1:3]""";
-        "BreakpointsForDimension25=""[1:3]""";
-        "BreakpointsForDimension26=""[1:3]""";
-        "BreakpointsForDimension27=""[1:3]""";
-        "BreakpointsForDimension28=""[1:3]""";
-        "BreakpointsForDimension29=""[1:3]""";
-        "BreakpointsForDimension30=""[1:3]""";
-        "IndexSearchMethod=""Binary search""";
-        "BeginIndexSearchUsingPreviousIndexResult=0";
-        "UseOneInputPortForAllInputData=0";
-        "Table=""tab''''""";
-        "InterpMethod=""Linear""";
-        "ExtrapMethod=""Linear""";
-        "ProcessOutOfRangeInput=""None""";
-        "UseLastTableValue=0";
-        "SampleTime=""-1""";
-        "InputSameDT=1";
-        "OutMin=""[]""";
-        "OutMax=""[]""";
-        "OutDataTypeStr=""Inherit: Same as first input""";
-        "LockScale=0";
-        "RndMeth=""Floor""";
-        "FractionDataTypeStr=""Inherit: Inherit via internal rule"""]
-    scsm1=instantiate_diagram()
-    scsm1 = set_diagram_name(scsm1,"Look-Up Table (n-D)")
-    scsm1=set_diagram_context(scsm1,%context)
-    %blk1=instantiate_block("IN_f")
-    %exprs=["1","-1","-1"]
-    %blk1=set_block_parameters(%blk1,%exprs)
-    %blk1=set_block_orig(%blk1,[10,30])
-    %blk1=set_block_sz(%blk1,[15,10])
-    [scsm1,%l] = add_block(scsm1,%blk1)
-    %blk1=instantiate_block("IN_f")
-    %exprs=["2","-1","-1"]
-    %blk1=set_block_parameters(%blk1,%exprs)
-    %blk1=set_block_orig(%blk1,[10,60])
-    %blk1=set_block_sz(%blk1,[15,10])
-    [scsm1,%l] = add_block(scsm1,%blk1)
-    %blk1=instantiate_block("OUT_f")
-    %exprs="1"
-    %blk1=set_block_parameters(%blk1,%exprs)
-    %blk1=set_block_orig(%blk1,[350,30])
-    %blk1=set_block_sz(%blk1,[15,10])
-    [scsm1,%l] = add_block(scsm1,%blk1)
-    %blk=fill_superblock(%blk,scsm1)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("SUPER_f")
-    %blk.graphics.gr_i(1)=" "
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,0)
-    %blk=set_block_nout(%blk,0)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_orig(%blk,[580,303])
-    %blk=set_block_sz(%blk,[24,23])
-    %blk=set_block_theta(%blk,0)
-    %blk=fill_superblock(%blk,%subsystem_1())
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("SUPER_f")
-    %blk.graphics.gr_i(1)=" "
-    scsm0=instantiate_diagram()
-    scsm0=set_diag_bkgcolor(scsm0,8)
-    scsm0 = set_diagram_location(scsm0,[399,94,1029,524],1.4)
-    %context=..
-    " "
-    scsm0 = set_diagram_context(scsm0,%context)
-    %blk0=instantiate_block("OUT_f")
-    %blk0=set_block_bkgcolor(%blk0,8)
-    %blk0=set_block_flip(%blk0,%t)
-    %blk0=set_block_ident(%blk0,'")
-    %blk0=set_block_orig(%blk0,[368.17067,208.41067])
-    %blk0=set_block_sz(%blk0,[20,20])
-    %blk0=set_block_theta(%blk0,0)
-    %exprs=..
-    "1"
-    %blk0=set_block_parameters(%blk0,%exprs)
-    [scsm0,%l] = add_block(scsm0,%blk0)
-    %blk0=instantiate_block("GENSIN_f")
-    %blk0=set_block_bkgcolor(%blk0,8)
-    %blk0=set_block_flip(%blk0,%t)
-    %blk0=set_block_ident(%blk0,'")
-    %blk0=set_block_orig(%blk0,[149.63733,208.41067])
-    %blk0=set_block_sz(%blk0,[60,40])
-    %blk0=set_block_theta(%blk0,0)
-    %exprs=..
-    ["[22.5, 25]";"[1.714, 1]";"[%pi, 0]"]
-    %blk0=set_block_parameters(%blk0,%exprs)
-    [scsm0,%l] = add_block(scsm0,%blk0)
-    %blk0=instantiate_block("SUMMATION")
-    %blk0=set_block_bkgcolor(%blk0,8)
-    %blk0=set_block_flip(%blk0,%t)
-    %blk0=set_block_ident(%blk0,'")
-    %blk0=set_block_orig(%blk0,[288.97067,188.41067])
-    %blk0=set_block_sz(%blk0,[40,60])
-    %blk0=set_block_theta(%blk0,0)
-    %exprs=..
-    ["1";"[1;1]";"0"]
-    %blk0=set_block_parameters(%blk0,%exprs)
-    [scsm0,%l] = add_block(scsm0,%blk0)
-    %blk0=instantiate_block("CONST_m")
-    %blk0=set_block_bkgcolor(%blk0,8)
-    %blk0=set_block_flip(%blk0,%t)
-    %blk0=set_block_ident(%blk0,'")
-    %blk0=set_block_orig(%blk0,[197.304,147.344])
-    %blk0=set_block_sz(%blk0,[40,40])
-    %blk0=set_block_theta(%blk0,0)
-    %exprs=..
-    "[22.5, 45]"
-    %blk0=set_block_parameters(%blk0,%exprs)
-    [scsm0,%l] = add_block(scsm0,%blk0)
-    scsm0 = add_explicit_link(scsm0,[4,1],[3,2],[])
-    scsm0 = add_explicit_link(scsm0,[2,1],[3,1],[])
-    scsm0 = add_explicit_link(scsm0,[3,1],[1,1],[])
-    %blk=fill_superblock(%blk,scsm0)
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,0)
-    %blk=set_block_nout(%blk,1)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_ident(%blk,"Wavy\nSource")
-    %blk=set_block_orig(%blk,[130,111])
-    %blk=set_block_sz(%blk,[30,30])
-    %blk=set_block_theta(%blk,0)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("OUT_f")
-    %exprs="1"
-    %blk=set_block_parameters(%blk,%exprs)
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,1)
-    %blk=set_block_nout(%blk,0)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_ident(%blk,"Out1")
-    %blk=set_block_orig(%blk,[460,119])
-    %blk=set_block_sz(%blk,[30,14])
-    %blk=set_block_theta(%blk,0)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    scs_m = add_explicit_link(scs_m,[2,1],[5,1],[])
-    scs_m = add_explicit_link(scs_m,[4,1],[1,1],[])
-    scs_m = add_explicit_link(scs_m,[1,1],[2,1],[])
-    scs_m = add_explicit_link(scs_m,[1,2],[2,2],[])
-    %blk=instantiate_block("TEXT_f")
-    %exprs=..
-    ["- Run the model\n- Use the ""Rotate 3-D"" button on the figure toolbar \n  to grab, rotate, and view the surface\n- Change interpolation/extrapolation in the Model Explorer\n- Re-run the model to see the effects";
-    "2";
-    "5"]
-    %blk=set_block_parameters(%blk,%exprs)
-    %blk=set_block_orig(%blk,[-299,178])
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("TEXT_f")
-    %exprs=..
-    ["Look-Up Table algorithm selection demo";"2";"7"]
-    %blk=set_block_parameters(%blk,%exprs)
-    %blk=set_block_orig(%blk,[-37,305])
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("TEXT_f")
-    %exprs=..
-    ["Copyright 1990-2007 The MathWorks, Inc.";"2";"3"]
-    %blk=set_block_parameters(%blk,%exprs)
-    %blk=set_block_orig(%blk,[106,24])
-    [scs_m,%l] = add_block(scs_m,%blk)
-endfunction
-   
-scsm1=%subsystem_0();
-scsm1 = set_final_time(scsm1,22);
-scsm1 = set_solver_parameters(scsm1,["auto";"1e-3";"auto";"22";"0";"1";"auto"]);
-%workSpace=..
-["_final_simulation_time=22;";
-" ";
-"// Display mode";
-"mode(0);";
-" ";
-"// Display warning for floating point exception";
-"ieee(1);";
-" ";
-"// !! L.1: Matlab toolbox(es) function get_param not converted, original calling sequence used";
-"mh = get_param(""sldemo_tableplot"",""object"");";
-"// !! L.2: Matlab toolbox(es) function get_param not converted, original calling sequence used";
-"luth = get_param(""sldemo_tableplot/Look-Up Table (n-D)"",""object"");";
-"// !! L.3: Unknown function hda not converted, original calling sequence used";
-"hda(.view(mh));";
-"// !! L.4: Unknown function hda not converted, original calling sequence used";
-"hda(.view(luth));";
-" ";
-"// Display mode";
-"mode(0);";
-" ";
-"// Display warning for floating point exception";
-"ieee(1);";
-" ";
-"loadmatfile(""sldemo_tableplot_data"");";
-"// !! L.2: Matlab function figure not yet converted";
-"tabfig = mtlb(figure);";
-"// ! L.3: mtlb(daexplr) can be replaced by daexplr() or daexplr whether daexplr is an M-file or not";
-"hda = mtlb(daexplr);";
-"// !! L.4: Matlab function set not yet converted, original calling sequence used";
-"// L.4: Name conflict: function name changed from set to %set";
-"%set(hda,""position"",[6,458,1077,544]);";
-"// !! L.5: Matlab function set not yet converted, original calling sequence used";
-"// L.5: Name conflict: function name changed from set to %set";
-"%set(tabfig,""Position"",[550,415,674,510]);"]
-scsm1=set_model_workspace(scsm1,%workSpace);
-scs_m=evaluate_model(scsm1,%scicos_context);
+// Automatically generated by simport version 0.1.0
+// from MDL source file explicit/sldemo_tableplot.mdl
+
+function scsm = subsystem_1 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [98, 267, 744, 691]);
+   scsm = set_diagram_name (scsm, "More Info");
+
+endfunction;
+
+function scsm = subsystem_0 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [12, 82, 657, 428]);
+   scsm = set_diagram_name (scsm, "sldemo_tableplot");
+   blk = instantiate_block ("OUT_f");
+   params = struct();
+       params.prt = "1";
+   blk = set_block_parameters (blk, params);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Out1");
+   blk = set_block_origin (blk, [460, 119]);
+   blk = set_block_size (blk, [30, 14]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_icon_text (blk, "Sin?");
+   scsm1 = instantiate_diagram ();
+   scsm1 = set_diagram_name (scsm1, "Sin");
+   ctx = ...
+         ["//SampleTime = ""0""";
+         "//Amplitude = ""[22.5, 25]""";
+         "//Offset = ""0""";
+         "//Bias = ""[22.5, 45]""";
+         "//Frequency = ""[1.714, 1]""";
+         "//Phase = ""[pi, 0]""";
+         "//VectorParams1D = ""1""";
+         "//TimeSource = ""Use simulation time""";
+         "//Samples = ""10""";
+         "//SineType = ""Time based"""];
+   scsm1 = set_diagram_context (scsm1, ctx);
+   blk1 = instantiate_block ("OUT_f");
+   params = struct();
+       params.prt = "1";
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [450, 10]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag0] = add_block (scsm1, blk1);
+   blk = fill_super_block (blk, scsm1);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 1);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Wavy\nSource");
+   blk = set_block_origin (blk, [130, 111]);
+   blk = set_block_size (blk, [30, 30]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag0] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_origin (blk, [580, 303]);
+   blk = set_block_size (blk, [24, 23]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_1 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag1] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_icon_text (blk, "Lookup_n_D?");
+   scsm1 = instantiate_diagram ();
+   scsm1 = set_diagram_name (scsm1, "Lookup_n_D");
+   ctx = ...
+         ["//OutDataTypeStr = ""Inherit: Same as first input""";
+         "//BreakpointsForDimension16 = ""[1:3]""";
+         "//BreakpointsForDimension15 = ""[1:3]""";
+         "//BreakpointsForDimension14 = ""[1:3]""";
+         "//IndexSearchMethod = ""Binary search""";
+         "//BreakpointsForDimension13 = ""[1:3]""";
+         "//SampleTime = ""-1""";
+         "//BreakpointsForDimension12 = ""[1:3]""";
+         "//BreakpointsForDimension11 = ""[1:3]""";
+         "//BreakpointsForDimension10 = ""[1:3]""";
+         "//ProcessOutOfRangeInput = ""None""";
+         "//BreakpointsForDimension9 = ""[1:3]""";
+         "//BreakpointsForDimension8 = ""[1:3]""";
+         "//BreakpointsForDimension7 = ""[1:3]""";
+         "//BreakpointsForDimension6 = ""[1:3]""";
+         "//BreakpointsForDimension5 = ""[1:3]""";
+         "//BreakpointsForDimension4 = ""[1:3]""";
+         "//BreakpointsForDimension3 = ""[1:3]""";
+         "//BreakpointsForDimension2 = ""two""";
+         "//ExtrapMethod = ""Linear""";
+         "//BreakpointsForDimension1 = ""one""";
+         "//RndMeth = ""Floor""";
+         "//UseOneInputPortForAllInputData = ""0""";
+         "//Table = ""tab''''""";
+         "//OutMax = ""[]""";
+         "//OutMin = ""[]""";
+         "//FractionDataTypeStr = ""Inherit: Inherit via internal rule""";
+         "//BreakpointsForDimension30 = ""[1:3]""";
+         "//NumberOfTableDimensions = ""2""";
+         "//InterpMethod = ""Linear""";
+         "//BreakpointsForDimension29 = ""[1:3]""";
+         "//LockScale = ""0""";
+         "//UseLastTableValue = ""0""";
+         "//BreakpointsForDimension28 = ""[1:3]""";
+         "//BreakpointsForDimension27 = ""[1:3]""";
+         "//BreakpointsForDimension26 = ""[1:3]""";
+         "//BreakpointsForDimension25 = ""[1:3]""";
+         "//BreakpointsForDimension24 = ""[1:3]""";
+         "//BreakpointsForDimension23 = ""[1:3]""";
+         "//BreakpointsForDimension22 = ""[1:3]""";
+         "//BreakpointsForDimension21 = ""[1:3]""";
+         "//BreakpointsForDimension20 = ""[1:3]""";
+         "//InputSameDT = ""1""";
+         "//BreakpointsForDimension19 = ""[1:3]""";
+         "//BeginIndexSearchUsingPreviousIndexResult = ""0""";
+         "//BreakpointsForDimension18 = ""[1:3]""";
+         "//BreakpointsForDimension17 = ""[1:3]"""];
+   scsm1 = set_diagram_context (scsm1, ctx);
+   blk1 = instantiate_block ("IN_f");
+   params = struct();
+       params.prt = "1";
+       params.otsz = "-1";
+       params.ot = "-1";
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [10, 10]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag3] = add_block (scsm1, blk1);
+   blk1 = instantiate_block ("IN_f");
+   params = struct();
+       params.prt = "2";
+       params.otsz = "-1";
+       params.ot = "-1";
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [10, 60]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag2] = add_block (scsm1, blk1);
+   blk1 = instantiate_block ("OUT_f");
+   params = struct();
+       params.prt = "1";
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [450, 10]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag4] = add_block (scsm1, blk1);
+   blk = fill_super_block (blk, scsm1);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 2);
+   blk = set_block_nout (blk, 1);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Look-Up Table (n-D)");
+   blk = set_block_origin (blk, [310, 101]);
+   blk = set_block_size (blk, [55, 55]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag2] = add_block (scsm, blk);
+   blk = instantiate_block ("DEMUX");
+   params = struct();
+       params.out = "2";
+   blk = set_block_parameters (blk, params);
+   blk = set_block_bg_color (blk, [0, 0, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 2);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_origin (blk, [260, 103]);
+   blk = set_block_size (blk, [5, 51]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag3] = add_block (scsm, blk);
+   scsm = add_explicit_link (scsm, [block_tag3, "2"], [block_tag2, "2"], []);
+   scsm = add_explicit_link (scsm, [block_tag3, "1"], [block_tag2, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag0, "1"], [block_tag3, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag2, "1"], [block_tag, "1"], []);
+   blk = instantiate_block ("TEXT_f");
+   blk = set_block_origin (blk, [107, 248]);
+   params = struct();
+       params.txt = "- Run the model\n- Use the ""Rotate 3-D"" button on the figure toolbar \n  to grab, rotate, and view the surface\n- Change interpolation/extrapolation in the Model Explorer\n- Re-run the model to see the effects";
+       params.font = "2";
+       params.siz = "4";
+   blk = set_block_parameters (blk, params);
+   [scsm, block_tag4] = add_block (scsm, blk);
+   blk = instantiate_block ("TEXT_f");
+   blk = set_block_origin (blk, [305, 323]);
+   params = struct();
+       params.txt = "Look-Up Table algorithm selection demo";
+       params.font = "2";
+       params.siz = "4";
+   blk = set_block_parameters (blk, params);
+   [scsm, block_tag5] = add_block (scsm, blk);
+   blk = instantiate_block ("TEXT_f");
+   blk = set_block_origin (blk, [301, 34]);
+   params = struct();
+       params.txt = "Copyright 1990-2007 The MathWorks, Inc.";
+       params.font = "2";
+       params.siz = "4";
+   blk = set_block_parameters (blk, params);
+   [scsm, block_tag6] = add_block (scsm, blk);
+
+endfunction;
+sldemo_tableplot = subsystem_0 ();
+sldemo_tableplot = set_final_time (sldemo_tableplot, "22");
+tol = [ "auto"; "1e-3"; "auto"; "22"; "0"; "ode2"; "auto" ];
+sldemo_tableplot = set_solver_parameters (sldemo_tableplot, tol);
+wks = ...
+      ["_final_simulation_time = 22";
+      "mh = get_param(''sldemo_tableplot'',''object''); \nluth = get_param(''sldemo_tableplot/Look-Up Table (n-D)'',''object''); \nhda.view(mh);\nhda.view(luth);"];
+sldemo_tableplot = set_model_workspace (sldemo_tableplot, wks);
+
+sldemo_tableplot = evaluate_model (sldemo_tableplot, %scicos_context);
+
+scsm = sldemo_tableplot;

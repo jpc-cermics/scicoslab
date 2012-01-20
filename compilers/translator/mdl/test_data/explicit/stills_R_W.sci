@@ -1,269 +1,306 @@
-function scs_m=%subsystem_7()
-    scs_m=instantiate_diagram()
-    scs_m=set_diag_bkgcolor(scs_m,8)
-    scs_m = set_diag_3D(scs_m,1)
-    scs_m = set_diagram_location(scs_m,[433,403,931,703],1)
-    scs_m = set_diagram_name(scs_m,"Run")
-endfunction
-   
-function scs_m=%subsystem_6()
-    scs_m=instantiate_diagram()
-    scs_m=set_diag_bkgcolor(scs_m,8)
-    scs_m = set_diag_3D(scs_m,1)
-    scs_m = set_diagram_location(scs_m,[433,403,931,703],1)
-    scs_m = set_diagram_name(scs_m,"Reset")
-endfunction
-   
-function scs_m=%subsystem_5()
-    scs_m=instantiate_diagram()
-    scs_m=set_diag_bkgcolor(scs_m,8)
-    scs_m = set_diag_3D(scs_m,1)
-    scs_m = set_diagram_location(scs_m,[433,403,931,703],1)
-    scs_m = set_diagram_name(scs_m,"Load Project")
-endfunction
-   
-function scs_m=%subsystem_4()
-    scs_m=instantiate_diagram()
-    scs_m=set_diag_bkgcolor(scs_m,8)
-    scs_m = set_diag_3D(scs_m,1)
-    scs_m = set_diagram_location(scs_m,[433,403,931,703],1)
-    scs_m = set_diagram_name(scs_m,"Halt")
-endfunction
-   
-function scs_m=%subsystem_3()
-    scs_m=instantiate_diagram()
-    scs_m=set_diag_bkgcolor(scs_m,8)
-    scs_m = set_diag_3D(scs_m,1)
-    scs_m = set_diagram_location(scs_m,[433,403,931,703],1)
-    scs_m = set_diagram_name(scs_m,"Generate Code \n& \nCreate Project")
-endfunction
-   
-function scs_m=%subsystem_2()
-    scs_m=instantiate_diagram()
-    scs_m=set_diag_bkgcolor(scs_m,8)
-    scs_m = set_diag_3D(scs_m,1)
-    scs_m = set_diagram_location(scs_m,[433,403,931,703],1)
-    scs_m = set_diagram_name(scs_m,"Close Active Project")
-endfunction
-   
-function scs_m=%subsystem_1()
-    scs_m=instantiate_diagram()
-    scs_m=set_diag_bkgcolor(scs_m,8)
-    scs_m = set_diag_3D(scs_m,1)
-    scs_m = set_diagram_location(scs_m,[433,403,931,703],1)
-    scs_m = set_diagram_name(scs_m,"Build Project")
-endfunction
-   
-function scs_m=%subsystem_0()
-    scs_m=instantiate_diagram()
-    scs_m=set_diag_bkgcolor(scs_m,8)
-    scs_m = set_diag_3D(scs_m,1)
-    scs_m = set_diagram_location(scs_m,[224,165,815,623],1)
-    scs_m = set_diagram_name(scs_m,"stills_R_W")
-    %blk=instantiate_block("SUPER_f")
-    %blk.graphics.gr_i(1)=" "
-    %blk=set_block_bkgcolor(%blk,29)
-    %blk=set_block_nin(%blk,0)
-    %blk=set_block_nout(%blk,0)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_ident(%blk,"Build Project")
-    %blk=set_block_orig(%blk,[205,227])
-    %blk=set_block_sz(%blk,[100,42])
-    %blk=set_block_theta(%blk,0)
-    %blk=fill_superblock(%blk,%subsystem_1())
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("SUPER_f")
-    %blk.graphics.gr_i(1)=" "
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,0)
-    %blk=set_block_nout(%blk,0)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_ident(%blk,"C6416DSK")
-    %blk=set_block_orig(%blk,[486,226])
-    %blk=set_block_sz(%blk,[66,45])
-    %blk=set_block_theta(%blk,0)
-    %context=...
-        "//   Target Preferences"
-    scsm1=instantiate_diagram()
-    scsm1 = set_diagram_name(scsm1,"C6416DSK")
-    scsm1=set_diagram_context(scsm1,%context)
-    %blk=fill_superblock(%blk,scsm1)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("SUPER_f")
-    %blk.graphics.gr_i(1)=" "
-    %blk=set_block_bkgcolor(%blk,29)
-    %blk=set_block_nin(%blk,0)
-    %blk=set_block_nout(%blk,0)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_ident(%blk,"Close Active Project")
-    %blk=set_block_orig(%blk,[80,62])
-    %blk=set_block_sz(%blk,[100,42])
-    %blk=set_block_theta(%blk,0)
-    %blk=fill_superblock(%blk,%subsystem_2())
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("SUPER_f")
-    %blk.graphics.gr_i(1)=" "
-    %blk=set_block_bkgcolor(%blk,27)
-    %blk=set_block_nin(%blk,0)
-    %blk=set_block_nout(%blk,1)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_orig(%blk,[95,338])
-    %blk=set_block_sz(%blk,[90,40])
-    %blk=set_block_theta(%blk,0)
-    %context=...
-        "//   From RTDX"
-    scsm1=instantiate_diagram()
-    scsm1 = set_diagram_name(scsm1,"From RTDX")
-    scsm1=set_diagram_context(scsm1,%context)
-    %blk1=instantiate_block("OUT_f")
-    %exprs="1"
-    %blk1=set_block_parameters(%blk1,%exprs)
-    %blk1=set_block_orig(%blk1,[350,30])
-    %blk1=set_block_sz(%blk1,[15,10])
-    [scsm1,%l] = add_block(scsm1,%blk1)
-    %blk=fill_superblock(%blk,scsm1)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("SUPER_f")
-    %blk.graphics.gr_i(1)=" "
-    %blk=set_block_bkgcolor(%blk,29)
-    %blk=set_block_nin(%blk,0)
-    %blk=set_block_nout(%blk,0)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_ident(%blk,"Generate Code \n& \nCreate Project")
-    %blk=set_block_orig(%blk,[85,227])
-    %blk=set_block_sz(%blk,[100,42])
-    %blk=set_block_theta(%blk,0)
-    %blk=fill_superblock(%blk,%subsystem_3())
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("SUPER_f")
-    %blk.graphics.gr_i(1)=" "
-    %blk=set_block_bkgcolor(%blk,29)
-    %blk=set_block_nin(%blk,0)
-    %blk=set_block_nout(%blk,0)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_ident(%blk,"Halt")
-    %blk=set_block_orig(%blk,[335,137])
-    %blk=set_block_sz(%blk,[100,42])
-    %blk=set_block_theta(%blk,0)
-    %blk=fill_superblock(%blk,%subsystem_4())
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("SUPER_f")
-    %blk.graphics.gr_i(1)=" "
-    %blk=set_block_bkgcolor(%blk,8)
-    %blk=set_block_nin(%blk,1)
-    %blk=set_block_nout(%blk,1)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_ident(%blk,"Image Data Type\nConversion")
-    %blk=set_block_orig(%blk,[235,343])
-    %blk=set_block_sz(%blk,[95,30])
-    %blk=set_block_theta(%blk,0)
-    %context=...
-        "//   Image Data Type Conversion"
-    scsm1=instantiate_diagram()
-    scsm1 = set_diagram_name(scsm1,"Image Data Type\nConversion")
-    scsm1=set_diagram_context(scsm1,%context)
-    %blk1=instantiate_block("IN_f")
-    %exprs=["1","-1","-1"]
-    %blk1=set_block_parameters(%blk1,%exprs)
-    %blk1=set_block_orig(%blk1,[10,30])
-    %blk1=set_block_sz(%blk1,[15,10])
-    [scsm1,%l] = add_block(scsm1,%blk1)
-    %blk1=instantiate_block("OUT_f")
-    %exprs="1"
-    %blk1=set_block_parameters(%blk1,%exprs)
-    %blk1=set_block_orig(%blk1,[350,30])
-    %blk1=set_block_sz(%blk1,[15,10])
-    [scsm1,%l] = add_block(scsm1,%blk1)
-    %blk=fill_superblock(%blk,scsm1)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("SUPER_f")
-    %blk.graphics.gr_i(1)=" "
-    %blk=set_block_bkgcolor(%blk,29)
-    %blk=set_block_nin(%blk,0)
-    %blk=set_block_nout(%blk,0)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_ident(%blk,"Load Project")
-    %blk=set_block_orig(%blk,[325,227])
-    %blk=set_block_sz(%blk,[100,42])
-    %blk=set_block_theta(%blk,0)
-    %blk=fill_superblock(%blk,%subsystem_5())
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("SUPER_f")
-    %blk.graphics.gr_i(1)=" "
-    %blk=set_block_bkgcolor(%blk,29)
-    %blk=set_block_nin(%blk,0)
-    %blk=set_block_nout(%blk,0)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_ident(%blk,"Reset")
-    %blk=set_block_orig(%blk,[80,137])
-    %blk=set_block_sz(%blk,[100,42])
-    %blk=set_block_theta(%blk,0)
-    %blk=fill_superblock(%blk,%subsystem_6())
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("SUPER_f")
-    %blk.graphics.gr_i(1)=" "
-    %blk=set_block_bkgcolor(%blk,29)
-    %blk=set_block_nin(%blk,0)
-    %blk=set_block_nout(%blk,0)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_ident(%blk,"Run")
-    %blk=set_block_orig(%blk,[210,137])
-    %blk=set_block_sz(%blk,[100,42])
-    %blk=set_block_theta(%blk,0)
-    %blk=fill_superblock(%blk,%subsystem_7())
-    [scs_m,%l] = add_block(scs_m,%blk)
-    %blk=instantiate_block("SUPER_f")
-    %blk.graphics.gr_i(1)=" "
-    %blk=set_block_bkgcolor(%blk,27)
-    %blk=set_block_nin(%blk,1)
-    %blk=set_block_nout(%blk,0)
-    %blk=set_block_evtnin(%blk,0)
-    %blk=set_block_evtnout(%blk,0)
-    %blk=set_block_flip(%blk,%t)
-    %blk=set_block_orig(%blk,[370,338])
-    %blk=set_block_sz(%blk,[90,40])
-    %blk=set_block_theta(%blk,0)
-    %context=...
-        "//   To RTDX"
-    scsm1=instantiate_diagram()
-    scsm1 = set_diagram_name(scsm1,"To RTDX")
-    scsm1=set_diagram_context(scsm1,%context)
-    %blk1=instantiate_block("IN_f")
-    %exprs=["1","-1","-1"]
-    %blk1=set_block_parameters(%blk1,%exprs)
-    %blk1=set_block_orig(%blk1,[10,30])
-    %blk1=set_block_sz(%blk1,[15,10])
-    [scsm1,%l] = add_block(scsm1,%blk1)
-    %blk=fill_superblock(%blk,scsm1)
-    [scs_m,%l] = add_block(scs_m,%blk)
-    scs_m = add_explicit_link(scs_m,[4,1],[7,1],[])
-    scs_m = add_explicit_link(scs_m,[7,1],[11,1],[])
-endfunction
-   
-scsm1=%subsystem_0();
-scsm1 = set_final_time(scsm1,100000);
-scsm1 = set_solver_parameters(scsm1,["auto";"1e-3";"auto";"Inf";"0";"1";"auto"]);
-%workSpace=..
-"_final_simulation_time=Inf;"
-scsm1=set_model_workspace(scsm1,%workSpace);
-scs_m=evaluate_model(scsm1,%scicos_context);
+// Automatically generated by simport version 0.1.0
+// from MDL source file explicit/stills_R_W.mdl
+
+function scsm = subsystem_1 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [433, 403, 931, 703]);
+   scsm = set_diagram_name (scsm, "Run");
+
+endfunction;
+
+function scsm = subsystem_2 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [433, 403, 931, 703]);
+   scsm = set_diagram_name (scsm, "Reset");
+
+endfunction;
+
+function scsm = subsystem_3 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [433, 403, 931, 703]);
+   scsm = set_diagram_name (scsm, "Load Project");
+
+endfunction;
+
+function scsm = subsystem_4 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [433, 403, 931, 703]);
+   scsm = set_diagram_name (scsm, "Halt");
+
+endfunction;
+
+function scsm = subsystem_5 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [433, 403, 931, 703]);
+   scsm = set_diagram_name (scsm, "Generate Code \n& \nCreate Project");
+
+endfunction;
+
+function scsm = subsystem_6 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [433, 403, 931, 703]);
+   scsm = set_diagram_name (scsm, "Close Active Project");
+
+endfunction;
+
+function scsm = subsystem_7 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [433, 403, 931, 703]);
+   scsm = set_diagram_name (scsm, "Build Project");
+
+endfunction;
+
+function scsm = subsystem_0 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [224, 165, 815, 623]);
+   scsm = set_diagram_name (scsm, "stills_R_W");
+   blk = instantiate_super_block ();
+   blk = set_block_icon_text (blk, "To RTDX?");
+   scsm1 = instantiate_diagram ();
+   scsm1 = set_diagram_name (scsm1, "To RTDX");
+   blk1 = instantiate_block ("IN_f");
+   params = struct();
+       params.prt = "1";
+       params.otsz = "-1";
+       params.ot = "-1";
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [10, 10]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag] = add_block (scsm1, blk1);
+   blk = fill_super_block (blk, scsm1);
+   blk = set_block_bg_color (blk, [1, 0.647059, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_origin (blk, [370, 338]);
+   blk = set_block_size (blk, [90, 40]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 0.796078, 0.592157]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Run");
+   blk = set_block_origin (blk, [210, 137]);
+   blk = set_block_size (blk, [100, 42]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_1 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag0] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 0.796078, 0.592157]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Reset");
+   blk = set_block_origin (blk, [80, 137]);
+   blk = set_block_size (blk, [100, 42]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_2 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag1] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 0.796078, 0.592157]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Load Project");
+   blk = set_block_origin (blk, [325, 227]);
+   blk = set_block_size (blk, [100, 42]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_3 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag2] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_icon_text (blk, "Image Data Type Conversion?");
+   scsm1 = instantiate_diagram ();
+   scsm1 = set_diagram_name (scsm1, "Image Data Type Conversion");
+   blk1 = instantiate_block ("IN_f");
+   params = struct();
+       params.prt = "1";
+       params.otsz = "-1";
+       params.ot = "-1";
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [10, 10]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag3] = add_block (scsm1, blk1);
+   blk1 = instantiate_block ("OUT_f");
+   params = struct();
+       params.prt = "1";
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [450, 10]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag4] = add_block (scsm1, blk1);
+   blk = fill_super_block (blk, scsm1);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 1);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Image Data Type\nConversion");
+   blk = set_block_origin (blk, [235, 343]);
+   blk = set_block_size (blk, [95, 30]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag3] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 0.796078, 0.592157]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Halt");
+   blk = set_block_origin (blk, [335, 137]);
+   blk = set_block_size (blk, [100, 42]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_4 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag4] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 0.796078, 0.592157]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Generate Code \n& \nCreate Project");
+   blk = set_block_origin (blk, [85, 227]);
+   blk = set_block_size (blk, [100, 42]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_5 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag5] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_icon_text (blk, "From RTDX?");
+   scsm1 = instantiate_diagram ();
+   scsm1 = set_diagram_name (scsm1, "From RTDX");
+   blk1 = instantiate_block ("OUT_f");
+   params = struct();
+       params.prt = "1";
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [450, 10]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag6] = add_block (scsm1, blk1);
+   blk = fill_super_block (blk, scsm1);
+   blk = set_block_bg_color (blk, [1, 0.647059, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 1);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_origin (blk, [95, 338]);
+   blk = set_block_size (blk, [90, 40]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag6] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 0.796078, 0.592157]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Close Active Project");
+   blk = set_block_origin (blk, [80, 62]);
+   blk = set_block_size (blk, [100, 42]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_6 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag7] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_icon_text (blk, "Target Preferences?");
+   scsm1 = instantiate_diagram ();
+   scsm1 = set_diagram_name (scsm1, "Target Preferences");
+   blk = fill_super_block (blk, scsm1);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "C6416DSK");
+   blk = set_block_origin (blk, [486, 226]);
+   blk = set_block_size (blk, [66, 45]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag8] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 0.796078, 0.592157]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Build Project");
+   blk = set_block_origin (blk, [205, 227]);
+   blk = set_block_size (blk, [100, 42]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_7 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag9] = add_block (scsm, blk);
+   scsm = add_explicit_link (scsm, [block_tag3, "1"], [block_tag, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag6, "1"], [block_tag3, "1"], []);
+
+endfunction;
+stills_R_W = subsystem_0 ();
+stills_R_W = set_final_time (stills_R_W, "inf");
+tol = [ "auto"; "1e-3"; "auto"; "inf"; "0"; "FixedStepDiscrete"; "auto" ];
+stills_R_W = set_solver_parameters (stills_R_W, tol);
+wks = ...
+      ["_final_simulation_time = inf"];
+stills_R_W = set_model_workspace (stills_R_W, wks);
+
+stills_R_W = evaluate_model (stills_R_W, %scicos_context);
+
+scsm = stills_R_W;
