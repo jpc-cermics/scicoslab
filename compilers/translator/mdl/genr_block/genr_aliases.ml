@@ -242,56 +242,6 @@ add_scicos_translation
   []
 ;;
 
-(** Simulink block [Logic] *)
-let get_scicos_logical_operator op =
-  match op with
-  | "AND" -> 0
-  | "OR" -> 1
-  | "NAND" -> 2
-  | "NOR" -> 3
-  | "XOR" -> 4
-  | "NOT" -> 5
-  | "NXOR" -> 6
-  | s ->
-    Genr_utilities.fatal_error
-      (Printf.sprintf "Logic block: unsupported logical operator %S" s)
-;;
-
-(*
-let get_scicos_block_type_and_block_args st =
-  if st = "-1" then begin
-    Genr_utilities.warning "Not inherited Logic block are not supported";
-    Genr_not_yet_translated.genr ,;
-  end else
-
-let get_tp = ... in
-
-let get_nin st op n =
-  if op = 5 || op = 6 then 1 else n in
-
-add_scicos_conditional_translation1
-  (simulink_block_type Mdl_block_types.Logic)
-  get_scicos_block_type_and_block_args Simulink_arg_sample_time
-  []
-;;
-  [
-    (Scicos_arg "nin",
-     Simulink_arg_fun3 (
-       get_nin,
-       Simulink_arg "operator",
-       Simulink_arg "Inputs");
-    (Scicos_arg "rule",
-     Simulink_arg_fun2 (
-       get_scicos_logical_operator,
-       Simulink_arg_sample_time,
-       Simulink_arg "operator"));
-    (Scicos_arg "Datatype", Simulink_arg_out_data_type);
-    (Scicos_arg "tp", Scicos_value "0");
-  ]
-  []
-;;
-*)
-
 (** Simulink block [Manual_switch] *)
 let get_sw sw =
   Printf.sprintf "%s + 1" sw in
