@@ -1,5 +1,0 @@
-lib_pp.cmi:
-lib_pp.cmo: lib_pp.cmi
-lib_pp.cmx: lib_pp.cmi
-print_mdl_value.cmo: lib_pp.cmi
-print_mdl_value.cmx: lib_pp.cmx
