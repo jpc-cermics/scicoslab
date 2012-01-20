@@ -26,13 +26,13 @@
 # Simpy write at the end of your Makefile:
 # include path_to_Caml.mk/Caml.mk
 
-.PHONY: default all bin byt clean cleandir configure depend beforedepend test
+.PHONY: default all bin byt clean clean-spurious configure depend test
 
 # Default target
 default: $(COMPILE)
 
 # Main targets
-all byt bin:
+all byt bin: $(CAML_FILES)
 	@if test -n "$(SUB_DIRS)"; then\
 	  for i in $(SUB_DIRS); do\
 	    (echo "--> $$i" &&\
@@ -47,25 +47,33 @@ all byt bin:
 	fi
 
 # Generic clean up
-cleandir:
-	$(RM) *.cm[ioxa] *.cmxa *.o *.a *.annot *.output *.obj *.lib \
-	 *~ .*~ a.out .\#*
+EXT_TO_CLEAN=.cm* .o .a .annot .output .obj .lib
 
-clean:: cleandir
+clean::
+	for EXT in $(EXT_TO_CLEAN); do\
+	  find . -name *$$EXT -exec $(RM) {} \; ;\
+	done
+
 #	($(MAKE) depend) || exit $$?
 
+SPURIOUS_EXT_TO_CLEAN=*~ .*~ a.out .\#*
+
+clean-spurious:
+	for EXT in $(SPURIOUS_EXT_TO_CLEAN); do\
+	  find . -name $$EXT -exec $(RM) {} \; ;\
+	done
+
 clean-all::
-	$(MAKE) clean
-	$(RM) $(CAML_GENERATED_FILES)
+	$(MAKE) clean &&\
+	$(MAKE) clean-spurious &&\
+	$(RM) $(CAML_GENERATED_FILES) &&\
 	$(MAKE) depend
 
 configure:: cleandir
 
 # Rebuilding dependencies
-depend:: $(CAML_FILES) beforedepend
+depend:: $(CAML_FILES)
 	$(CAML_DEP) $(CAML_INCLUDES) $(CAML_FILES) > .depend
-
-beforedepend: $(CAML_GENERATED_FILES)
 
 clean clean-all depend::
 	@if test -n "$(SUB_DIRS)"; then\
@@ -103,11 +111,11 @@ clean clean-all depend::
 	$(CAML_YAC) $<
 
 .mlin.ml:
-	$(RM) $@
+	$(RM) $@ &&\
 	$(HTMLCCONF) -i $< -o $@
 
 .mliin.mli:
-	$(RM) $@
+	$(RM) $@ &&\
 	$(HTMLCCONF) -i $< -o $@
 
 include .depend
