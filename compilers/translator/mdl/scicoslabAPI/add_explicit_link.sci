@@ -1,6 +1,6 @@
 function [scs_m,obj_num] = add_explicit_link(scs_m,lfrom,lto,points)
 // if to is a split of id_splitXX then the split is moved
- rhs=argn(2)  
+ rhs=argn(2)
 
 [from,nok1]=evstr(lfrom)
 [to,nok2]=evstr(lto)
@@ -66,10 +66,9 @@ end
         xi=[],yi=[]
     else
         [xin,yin,typin] = getinputs(o2)
-pause  
         xi = xin(k); yi = yin(k); typi = typin(k);
 
-    if [xi;yi] <> [] then   
+    if [xi;yi] <> [] then
          xxx=rotate([xi;yi],...
                  theta*%pi/180,...
                  [orig(1)+sz(1)/2;orig(2)+sz(2)/2]);
@@ -78,14 +77,14 @@ pause
    end
 
         if typo<>typi
-      	 error(['Selected ports don''t have the same type'
+          error(['Selected ports don''t have the same type'
                  'The port at the origin of the link has type '+string(typo);
                  'the port at the end has type '+string(typin(k))+'.'])
         end
     end
     port_number = k ;
     if ip(port_number)<>0 then
-	   warning('Selected port is already connected.')
+      warning('Selected port is already connected.')
     end
 
   clr=default_color(typo)
@@ -105,7 +104,7 @@ pause
   obj_num=length(scs_m.objs)
 
   //update connected blocks
- 
+
   outin=['out','in']
 
   scs_m.objs(from_node(1))=mark_prt(scs_m.objs(from_node(1)),from_node(2),outin(from_node(3)+1),typ,obj_num)
