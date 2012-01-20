@@ -58,6 +58,7 @@ let genr block_id desc =
       Si "yy", Sv column_index;
       Si "zz", Sv table;
       Si "Method", Sv sci_method;
+      Si "graf", Sv "n";
     ] in
     list [
       Instantiate_block (block_id, scicos_block_type);
@@ -87,6 +88,7 @@ let genr block_id desc =
              Scicos_arg "yy", Scicos_value table;
              Scicos_arg "zz", Scicos_value column_index;
              Scicos_arg "Method", Scicos_value sci_method;
+             Scicos_arg "graf", Scicos_value "n";
            ]
            [] blk0 desc)
         (2, 0) in
