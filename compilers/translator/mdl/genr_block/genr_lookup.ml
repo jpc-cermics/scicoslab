@@ -66,8 +66,8 @@ let genr block_id desc =
 
   | _ ->
 
-    let in_port_name = "in"
-    and out_port_name = "out"
+    let in_port_name = "in_port"
+    and out_port_name = "out_port"
     and samphold_name = "samphold"
     and lookup_name = "lookup"
     and sample_clock_name = "sample_clock" in
