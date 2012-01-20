@@ -16,6 +16,20 @@
 
 # $Id$
 
+2012-01-20: (FD)
+  Les blocks à rajouter dans scicos pour faire les vérifications du projet P,
+  sont:
+        "Checks_Gradient"
+        "Checks_DGap"
+        "Checks_DRange"
+        "Checks_SGap"
+        "Checks_SRange"
+        "Checks_DMin"
+        "Checks_DMax"
+        "Checks_Resolution"
+        "Checks_SMin"
+        "Checks_SMax"
+
 2011-11-18:
   Revise (or devise) an install target for mdl. In particular, simport should
   be install in directory $(PREFIX)/bin.
