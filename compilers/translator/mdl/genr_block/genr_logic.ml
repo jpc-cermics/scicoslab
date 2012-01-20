@@ -22,9 +22,25 @@ open Genr_utilities
 open Genr_block
 ;;
 
-let simulink_block_type = Explicit_block_type Logic;;
+(** Simulink block [Logic] *)
+
+let mdl_block_type = Explicit_block_type Logic;;
 let scicos_block_type =
-  Genr_utilities.scicos_block_type_for simulink_block_type
+  Genr_utilities.scicos_block_type_for mdl_block_type
+;;
+
+let get_scicos_logical_operator op =
+  match op with
+  | "AND" -> "0"
+  | "OR" -> "1"
+  | "NAND" -> "2"
+  | "NOR" -> "3"
+  | "XOR" -> "4"
+  | "NOT" -> "5"
+  | "NXOR" -> "6"
+  | s ->
+    Genr_utilities.fatal_error
+      (Printf.sprintf "Logic block: unsupported logical operator %S" s)
 ;;
 
 let genr block_id desc =
@@ -32,9 +48,14 @@ let genr block_id desc =
   let out_data_type = Genr_utilities.get_out_data_type desc in
   let sample_time = Genr_utilities.get_sample_time desc in
 
+  let operator =
+    get_scicos_logical_operator
+      (Genr_utilities.get_value_string desc "Operator") in
+
+  let nin = Genr_utilities.get_value_string desc "Inputs" in
+
   match sample_time with
   | "-1" ->
-    (* Only supported case *)
     (* This simply is a Scicos LOGICAL_OP block, with
        nin, rule, Datatype, tp.
        From simulink block Logic
@@ -45,38 +66,50 @@ let genr block_id desc =
         OutDataTypeStr : "string"
         SampleTime : "string"
     *)
+    let scicos_parameters =
+      (Si "nin", Sv nin), [
+       Si "rule", Sv operator;
+       Si "Datatype", Sv out_data_type;
+       Si "tp", Sv "0";
+    ] in
+    list [
+      Instantiate_block (block_id, scicos_block_type);
+      Set_block_parameters (block_id, scicos_parameters);
+    ]
 
-    genr_code_for (Explicit_block_type DataTypeConversion)
-      [ Scicos_arg "it", Scicos_value "-1";
-        Scicos_arg "ot", Scicos_value out_data_type;
-        Scicos_arg "np", Scicos_value saturation; ]
-      [] block_id desc
+  | _ ->
 
-    let in_port_name = "in"
+    let in_port_name = "in_port"
+    and out_port_name = "out_port"
     and samphold_name = "samphold"
-    and sample_clock_name = "sample_clock"
-    and convert_name = "convert"
-    and out_port_name = "out_port" in
+    and logic_name = "logic"
+    and sample_clock_name = "sample_clock" in
 
     let in_port =
       Genr_utilities.in_port_in_scsm0 in_port_name "1" (0, 0) in
-
     let samphold =
       Genr_utilities.samphold_in_scsm0 samphold_name out_data_type (1, 0) in
-
     let sample_clock =
       Genr_utilities.sample_clock_in_scsm0 sample_clock_name sample_time (1, 1) in
-
-    let convert =
-      Genr_utilities.convert_in_scsm0 convert_name out_data_type saturation (2, 0) in
-
+    let logic =
+      Genr_utilities.
+      add_block_body_in_scsm0 logic_name
+        (genr_instructions_for mdl_block_type
+           [
+             Scicos_arg "nin", Scicos_value nin;
+             Scicos_arg "rule", Scicos_value operator;
+             Scicos_arg "Datatype", Scicos_value out_data_type;
+             Scicos_arg "tp", Scicos_value "0";
+           ]
+           [] blk0 desc)
+        (2, 0) in
     let out_port =
       Genr_utilities.out_port_in_scsm0 out_port_name "1" (3, 0) in
 
     let links = [
       Genr_utilities.add_link_in_scsm0 in_port_name 1 samphold_name 1 [];
-      add_link_in_scsm0 samphold_name 1 convert_name 1 [];
-      add_link_in_scsm0 convert_name 1 out_port_name 1 [];
+      add_link_in_scsm0 samphold_name 1 logic_name 1 [];
+      add_link_in_scsm0 logic_name 1 out_port_name 1 [];
       Genr_utilities.add_event_link_in_scsm0
         sample_clock_name 1 samphold_name 1 [];
     ] in
@@ -85,20 +118,13 @@ let genr block_id desc =
       in_port;
       samphold;
       sample_clock;
-      convert;
+      logic;
       out_port;
       links;
     ] in
 
-    super_block_in_scsm0 block_id super_body
-
-  | sample_time ->
-    (* Not inherited logic block not supported *)
-    Say.warning
-      (Printf.sprintf
-         "Logic block: unsupported not inherited logical block");
-    (* Generate a fake super block for the not inherited logic block *)
+  super_block_in_scsm0 block_id super_body
 ;;
 
-Genr_block.add_translator simulink_block_type genr
+Genr_block.add_translator mdl_block_type genr
 ;;
