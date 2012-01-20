@@ -24,9 +24,9 @@ include $(MAKE_FILES_DIR)/config/Config.mk
 include $(MAIN_DIR)/Objs.mk
 include $(POLISH_DIR)/Objs.mk
 
-CAML_BYT_CONFIG=-w A -warn-error Ae -g $(CAML_INCLUDES)
-CAML_BIN_CONFIG=-w A -warn-error Ae $(CAML_INCLUDES)\
- -unsafe -noassert -inline 10000
+#CAML_BYT_CONFIG=-w A -warn-error Ae -g $(CAML_INCLUDES)
+#CAML_BIN_CONFIG=-w A -warn-error Ae $(CAML_INCLUDES)\
+# -unsafe -noassert -inline 10000
 
 CAML_FILES=\
  $(POLISH_CAML_FILES)\
@@ -60,10 +60,10 @@ byt: $(EXE).byt exebyt
 
 bin: $(EXE).bin exebin
 
-$(EXE).byt: $(CAML_GENERATED_FILES) $(BYT_OBJS)
+$(EXE).byt: $(CAML_GENERATED_FILES) $(LINK_BYT_OBJS)
 	$(CAML_BYT) -o $(EXE).byt $(LINK_BYT_OBJS)
 
-$(EXE).bin: $(CAML_GENERATED_FILES) $(BIN_OBJS)
+$(EXE).bin: $(CAML_GENERATED_FILES) $(LINK_BIN_OBJS)
 	$(CAML_BIN) -o $(EXE).bin $(LINK_BIN_OBJS)
 
 exebyt: $(EXE).byt

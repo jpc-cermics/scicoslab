@@ -1,41 +1,67 @@
+#*********************************************************************#
+#                                                                     #
+#                        SciCos compiler                              #
+#                                                                     #
+#            Pierre Weis                                              #
+#                                                                     #
+#                               INRIA Rocquencourt                    #
+#                                                                     #
+#  Copyright 2011 INRIA                                               #
+#  Distributed only by permission.                                    #
+#                                                                     #
+#*********************************************************************#
+
+# $Id: Objs.mk 4954 2011-09-21 09:11:17Z weis $
+
+# The list of all the Caml compiled objects to make in this project.
+# Each source directory has its specific make variable associated
+# with the relevant list of object files.
+#
+# This file is shared and supposed to be included by
+# each make file that needs to link and build a Caml executable.
+# See below for a template of make file.
+
+DERIVE_DIR=$(MAIN_DIR)/derive
+POLISH_DIR=$(MAIN_DIR)/polish
+
 CAML_INCLUDES=\
  -I $(MAIN_DIR)/basics\
  -I $(MAIN_DIR)/derive\
 
 DERIVE_BYT_OBJS=\
- lib_print.cmo\
+ $(DERIVE_DIR)/lib_print.cmo\
 
 DERIVE_CAML_FILES=\
- format_printer.mli\
- lib_print.mli\
+ $(DERIVE_DIR)/format_printer.mli\
+ $(DERIVE_DIR)/lib_print.mli\
  $(DERIVE_BYT_OBJS:.cmo=.ml)
 
 POLISH_BYT_OBJS=\
- ast_print.cmo\
- ast_pprint.cmo\
- lexer.cmo\
- parser.cmo\
- scoping.cmo\
- transl.cmo\
- deep_ast_print.cmo\
- deep_ast_pprint.cmo\
- splice_ast_print.cmo\
- splice_ast_pprint.cmo\
- splicing.cmo\
- machine_print.cmo\
- exec.cmo\
- compile.cmo\
- polish.cmo\
- print_polish.cmo\
- treat_polish.cmo\
- main_polish.cmo\
+ $(POLISH_DIR)/ast_print.cmo\
+ $(POLISH_DIR)/ast_pprint.cmo\
+ $(POLISH_DIR)/lexer.cmo\
+ $(POLISH_DIR)/parser.cmo\
+ $(POLISH_DIR)/scoping.cmo\
+ $(POLISH_DIR)/transl.cmo\
+ $(POLISH_DIR)/deep_ast_print.cmo\
+ $(POLISH_DIR)/deep_ast_pprint.cmo\
+ $(POLISH_DIR)/splice_ast_print.cmo\
+ $(POLISH_DIR)/splice_ast_pprint.cmo\
+ $(POLISH_DIR)/splicing.cmo\
+ $(POLISH_DIR)/machine_print.cmo\
+ $(POLISH_DIR)/exec.cmo\
+ $(POLISH_DIR)/compile.cmo\
+ $(POLISH_DIR)/polish.cmo\
+ $(POLISH_DIR)/print_polish.cmo\
+ $(POLISH_DIR)/treat_polish.cmo\
+ $(POLISH_DIR)/main_polish.cmo\
 
 POLISH_CAML_FILES=\
- ast.mli\
- deep_ast_pprint.mli\
- scoping.mli\
- deep_ast.mli\
- splice_ast_pprint.mli\
- machine.mli\
- treat_polish.mli\
+ $(POLISH_DIR)/ast.mli\
+ $(POLISH_DIR)/deep_ast_pprint.mli\
+ $(POLISH_DIR)/scoping.mli\
+ $(POLISH_DIR)/deep_ast.mli\
+ $(POLISH_DIR)/splice_ast_pprint.mli\
+ $(POLISH_DIR)/machine.mli\
+ $(POLISH_DIR)/treat_polish.mli\
  $(POLISH_BYT_OBJS:.cmo=.ml)\
