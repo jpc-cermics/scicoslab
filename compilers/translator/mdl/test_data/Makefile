@@ -18,6 +18,8 @@ MAIN_DIR=..
 
 include $(ROOT_DIR)/config/Config.mk
 
+SIMPORT=../simport
+
 all bin byt: mdi_list mdl_list
 
 mdl_list: mdl_explicit_list mdl_implicit_list
@@ -31,8 +33,14 @@ mdl_implicit_list:
 mdi_list:
 	ls *.mdi > $@
 
+compile:
+	for file in `ls explicit/*.mdl`; do \
+	  $(SIMPORT) $$file; \
+	done
+
 clean::
 	$(RM) mdl_list mdi_list
 	$(RM) mdl_implicit_list mdl_explicit_list
 
-include $(ROOT_DIR)/config/Caml.mk
+clean-all::
+	$(RM) explicit/*.sci
