@@ -18,6 +18,10 @@ MAIN_DIR=.
 
 include $(ROOT_DIR)/config/Config.mk
 
+default: info
+
+include Objs.mk
+
 STEPS=\
  simulinklibs\
  test_data\
@@ -33,8 +37,6 @@ STEPS=\
  compiler\
  driver\
 
-include Objs.mk
-
 CAML_FILES=$(MDL_CAML_FILES)
 CAML_INCLUDES=$(MDL_CAML_INCLUDES)
 CAML_GENERATED_FILES=$(MDL_CAML_GENERATED_FILES)
@@ -42,20 +44,46 @@ CAML_GENERATED_FILES=$(MDL_CAML_GENERATED_FILES)
 BYT_OBJS=$(MDL_BYT_OBJS)
 BIN_OBJS=$(BYT_OBJS:.cmo=.cmx)
 
-COMPILE=byt
+LINK_BYT_OBJS=$(BYT_OBJS)
+LINK_BIN_OBJS=$(BIN_OBJS)
 
-default: $(COMPILE)
+EXE=simport
 
-byt: $(CAML_FILES) $(BYT_OBJS)
+.PHONY: exebyt exebin
 
-bin: $(CAML_FILES) $(BIN_OBJS)
+byt: $(CAML_FILES) $(BYT_OBJS) $(EXE).byt exebyt
+
+bin: $(CAML_FILES) $(BIN_OBJS) $(EXE).bin exebin
+
+
+exebyt: $(EXE).byt
+	$(CPC) $(EXE).byt $(EXE)
+
+exebin: $(EXE).bin
+	$(CPC) $(EXE).bin $(EXE)
+
+$(EXE).byt: $(LINK_BYT_OBJS)
+	$(CAML_BYT) -o $(EXE).byt $(LINK_BYT_OBJS)
+
+$(EXE).bin: $(LINK_BIN_OBJS)
+	$(CAML_BIN) -o $(EXE).bin $(LINK_BIN_OBJS)
+
+clean::
+	$(RM) $(EXE) $(EXE).b*
 
 info:
 	@echo &&\
 	echo "CAML_FILES are" &&\
 	echo $(CAML_FILES) &&\
+	echo &&\
 	echo "BYT_OBJS are" &&\
 	echo $(BYT_OBJS) &&\
+	echo &&\
+	echo "CAML_INCLUDES are" &&\
+	echo $(CAML_INCLUDES) &&\
+	echo &&\
+	echo "CAML_GENERATED_FILES are" &&\
+	echo $(CAML_GENERATED_FILES) &&\
 	echo
 
 include $(ROOT_DIR)/config/Caml.mk

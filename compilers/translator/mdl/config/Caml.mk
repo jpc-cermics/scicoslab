@@ -53,14 +53,7 @@
 .PHONY: all bin byt clean cleandir clean-all configure depend beforedepend
 
 # Main target
-all:
-	@if test -n "$(SUB_DIRS)"; then\
-	  for i in $(SUB_DIRS); do\
-	    (echo "--> $$i" &&\
-	     cd $$i && $(MAKE) $@ &&\
-	     echo "<-- $$i") || exit 2;\
-	  done;\
-	fi
+all: byt bin
 
 # Generic clean up
 cleandir:

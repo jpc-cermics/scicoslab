@@ -84,14 +84,17 @@ $(BASICS_DIR)/ident_print.ml: $(BASICS_DIR)/ident.cmi
 	$(RM) $(BASICS_DIR)/ident_print.ml &&\
 	$(CAML_GEN) $(BASICS_DIR)/ident.mli &&\
 	$(CHMOD) a-w $@
+
 $(BASICS_DIR)/name_print.ml: $(BASICS_DIR)/name.cmi
 	$(RM) $(BASICS_DIR)/name_print.ml &&\
 	$(CAML_GEN) $(BASICS_DIR)/name.mli &&\
 	$(CHMOD) a-w $@
+
 #$(BASICS_DIR)/path_print.ml: $(BASICS_DIR)/path.cmi
 #	$(RM) $@ &&\
 #	$(CAML_GEN) -f $< -t $@ &&\
 #	$(CHMOD) a-w $@
+
 $(BASICS_DIR)/mdl_basics_print.ml: $(BASICS_DIR)/mdl_basics.cmi
 	$(RM) $(BASICS_DIR)/mdl_basics_print.ml &&\
 	$(CAML_GEN) $(BASICS_DIR)/mdl_basics.mli &&\
