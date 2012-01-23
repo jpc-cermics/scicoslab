@@ -22,7 +22,11 @@ open Genr_utils
 open Genr_utilities
 ;;
 
-let scicos_block_type = Sbt "SWITCH2_s";;
+let mdl_block_type =
+  Mdl_basics_explicit_ast.Explicit_block_type Switch
+;;
+
+let scicos_block_type = scicos_block_type_for mdl_block_type;;
 
 let genr id desc =
 
@@ -71,5 +75,5 @@ let genr id desc =
   ]
 ;;
 
-add_translator (Explicit_block_type Switch) genr
+add_translator mdl_block_type genr
 ;;

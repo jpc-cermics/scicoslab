@@ -11,7 +11,7 @@
 (*                                                                     *)
 (***********************************************************************)
 
-(* $Id: genr_discrete_pulse_generator.ml 4552 2011-04-07 16:58:16Z weis $ *)
+(* $Id: genr_fcn.ml 4552 2011-04-07 16:58:16Z weis $ *)
 
 open Mdl_block_types
 open Mdl_basics_explicit_ast
@@ -22,21 +22,8 @@ open Genr_utilities
 open Genr_block
 ;;
 
-(*
-        Ports        [1,1]
-        BlockInterfaceParameters {
-        Expr : "string"
-        SampleTime : "string"
-
-        SourceType "EXPRESSION"
-        SourceBlock "scsmisclib"
-        Ports    [2,1,0,0]
-        BlockInterfaceParameters {
-        %nin : "string"
-        %exx : "string"
-        %usenz : "string"
-*)
-let mdl_block_type = Explicit_block_type Fcn
+let mdl_block_type =
+  Explicit_block_type Fcn
 ;;
 
 let scicos_block_type =

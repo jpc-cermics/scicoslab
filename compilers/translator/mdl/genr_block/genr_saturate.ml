@@ -22,9 +22,11 @@ open Genr_utilities
 open Genr_block
 ;;
 
-let scicos_block_type =
-  scicos_block_type_for (Explicit_block_type Saturate)
+let mdl_block_type =
+  Mdl_basics_explicit_ast.Explicit_block_type Saturate
 ;;
+
+let scicos_block_type = scicos_block_type_for mdl_block_type;;
 
 let saturation_body block_id out_min out_max zcr =
   let scicos_parameters =
@@ -93,5 +95,5 @@ let genr block_id desc =
   super_block_in_scsm0 block_id super_body
 ;;
 
-add_translator (Explicit_block_type Saturate) genr
+add_translator mdl_block_type genr
 ;;

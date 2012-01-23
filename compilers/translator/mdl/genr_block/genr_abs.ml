@@ -25,7 +25,9 @@ open Genr_block
 let mdl_block_type =
   Mdl_basics_explicit_ast.Explicit_block_type Abs
 ;;
-let scicos_block_type = scicos_block_type_for mdl_block_type;;
+let scicos_block_type =
+  Genr_utilities.scicos_block_type_for mdl_block_type
+;;
 
 let genr block_id desc =
 

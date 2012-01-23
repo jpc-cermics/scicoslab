@@ -22,6 +22,11 @@ open Genr_utilities
 open Genr_block
 ;;
 
+let mdl_block_type =
+  Mdl_basics_explicit_ast.Explicit_block_type ZeroOrderHold
+;;
+let scicos_block_type = scicos_block_type_for mdl_block_type;;
+
 let genr id desc =
 
   let sample_time = Genr_utilities.get_sample_time desc in
@@ -44,16 +49,14 @@ let genr id desc =
       and split_name = "split" in
 
       let extract_activation =
-        let block_body =
-          [
-            Instantiate_block (Genr_utils.blk0, Sbt "Extract_Activation");
-          ] in
+        let block_body = [
+          Instantiate_block (Genr_utils.blk0, Sbt "Extract_Activation");
+        ] in
         add_block_body_in_scsm0 extract_activation_name block_body (2, 1) in
       let split =
-        let block_body =
-          [
-            Instantiate_block (blk0, Sbt "SPLIT_f");
-          ] in
+        let block_body = [
+          Instantiate_block (blk0, Sbt "SPLIT_f");
+        ] in
         add_block_body_in_scsm0 split_name block_body (1, 0) in
 
       let links = [
@@ -66,9 +69,7 @@ let genr id desc =
       ] in
 
       [
-        (* 1, 0 *)
         split;
-        (* 2, 1 *)
         extract_activation;
         links;
       ]
@@ -88,18 +89,14 @@ let genr id desc =
       ] in
 
       [
-        (* 2, 1 *)
         sample_clock;
         links;
       ] in
 
   let super_body =
   (
-    (* 0, 0 *)
     in_port ::
-    (* 3, 0 *)
     out_port ::
-    (* 2, 0 *)
     samphold ::
     inside_super_body
   ) in
@@ -107,5 +104,5 @@ let genr id desc =
   super_block_in_scsm0 id super_body
 ;;
 
-add_translator (Explicit_block_type ZeroOrderHold) genr
+add_translator mdl_block_type genr
 ;;

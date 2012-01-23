@@ -22,9 +22,11 @@ open Genr_utilities
 open Genr_block
 ;;
 
+let mdl_block_type =
+  Mdl_basics_explicit_ast.Explicit_block_type DiscretePulseGenerator
+;;
 let scicos_block_type =
-  Genr_utilities.scicos_block_type_for
-    (Explicit_block_type DiscretePulseGenerator)
+  Genr_utilities.scicos_block_type_for mdl_block_type
 ;;
 
 let genr block_id desc =

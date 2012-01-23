@@ -22,6 +22,12 @@ open Genr_utilities
 open Genr_block
 ;;
 
+let mdl_block_type =
+  Mdl_basics_explicit_ast.Explicit_block_type RelationalOperator
+;;
+
+let scicos_block_type = scicos_block_type_for mdl_block_type;;
+
 let genr id desc =
 
   let op = Genr_utilities.get_relop desc "Operator"
@@ -95,28 +101,19 @@ let genr id desc =
       ] in
 
       [
-        (* 2, 3 *)
         sample_clock;
-        (* 1, 1 *)
         samphold1;
-        (* 1, 0 *)
         samphold2;
-        (* 2, 2 *)
         clock_split;
         links;
       ] in
 
   let super_body =
   (
-    (* 0, 1 *)
     in_port1 ::
-    (* 0, 0 *)
     in_port2 ::
-    (* 4, 1 *)
     out_port ::
-    (* 2, 1 *)
     relational_op ::
-    (* 3, 1 *)
     convert ::
     inside_super_body
   ) in
@@ -124,5 +121,5 @@ let genr id desc =
   super_block_in_scsm0 id super_body
 ;;
 
-add_translator (Explicit_block_type RelationalOperator) genr
+add_translator mdl_block_type genr
 ;;

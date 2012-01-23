@@ -22,6 +22,11 @@ open Genr_utilities
 open Genr_block
 ;;
 
+let mdl_block_type =
+  Mdl_basics_explicit_ast.Explicit_block_type DataTypeConversion
+;;
+let scicos_block_type = scicos_block_type_for mdl_block_type;;
+
 let genr block_id desc =
 
    (* OutMin= para.OutMin  // not supported
@@ -85,5 +90,5 @@ let genr block_id desc =
     super_block_in_scsm0 block_id super_body
 ;;
 
-add_translator (Explicit_block_type DataTypeConversion) genr
+add_translator mdl_block_type genr
 ;;

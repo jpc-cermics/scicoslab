@@ -22,6 +22,12 @@ open Genr_utilities
 open Genr_block
 ;;
 
+let mdl_block_type =
+  Mdl_basics_explicit_ast.Explicit_block_type Scope
+;;
+
+let scicos_block_type = scicos_block_type_for mdl_block_type;;
+
 let list_init n f =
   let rec loop accu = function
   | 0 -> accu
@@ -72,7 +78,7 @@ let genr block_id desc =
   let scicos_block_type, scicos_parameters =
     match num_in_ports with
     | 1 ->
-      (scicos_block_type_for (Explicit_block_type Scope)),
+      scicos_block_type,
       (clrs, other_params)
     | _ ->
       let in_sizes =
@@ -90,5 +96,5 @@ let genr block_id desc =
   ]
 ;;
 
-add_translator (Explicit_block_type Scope) genr
+add_translator mdl_block_type genr
 ;;

@@ -22,6 +22,12 @@ open Genr_utilities
 open Genr_block
 ;;
 
+let mdl_block_type =
+  Mdl_basics_explicit_ast.Explicit_block_type Merge
+;;
+
+let scicos_block_type = scicos_block_type_for mdl_block_type;;
+
 let genr block_id desc =
 
   let inputs =
@@ -44,9 +50,6 @@ let genr block_id desc =
   Say.warning (Printf.sprintf
     "Merge block translation: InputPortOffsets is not supported");
 
-
-  let scicos_block_type =
-    scicos_block_type_for (Explicit_block_type Merge) in
   let scicos_parameters = (Si "nin", Sv inputs), [ ] in
 
   list [
@@ -55,5 +58,5 @@ let genr block_id desc =
   ]
 ;;
 
-add_translator (Explicit_block_type Merge) genr
+add_translator mdl_block_type genr
 ;;

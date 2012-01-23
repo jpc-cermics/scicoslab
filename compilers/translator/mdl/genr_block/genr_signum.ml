@@ -22,9 +22,11 @@ open Genr_utilities
 open Genr_block
 ;;
 
-let scicos_block_type =
-  scicos_block_type_for (Explicit_block_type Signum)
+let mdl_block_type =
+  Mdl_basics_explicit_ast.Explicit_block_type Signum
 ;;
+
+let scicos_block_type = scicos_block_type_for mdl_block_type;;
 
 let signum_body block_id zcr =
   let scicos_parameters =
@@ -39,8 +41,7 @@ let signum_body block_id zcr =
 let genr block_id desc =
 
   let sample_time = Genr_utilities.get_sample_time desc
-  and zcr = Genr_utilities.get_zero_crossing desc 
-in
+  and zcr = Genr_utilities.get_zero_crossing desc in
 
   match sample_time with
   | "-1" ->
@@ -89,5 +90,5 @@ in
  super_block_in_scsm0 block_id super_body
 ;;
 
-add_translator (Explicit_block_type Signum) genr
+add_translator mdl_block_type genr
 ;;

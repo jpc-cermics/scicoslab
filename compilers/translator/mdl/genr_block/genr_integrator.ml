@@ -51,10 +51,10 @@ let genr block_id desc =
       [] block_id desc
 
   | "none", "external" ->
-    failwith "not yet"
+    failwith "Integrator: external not yet implemented"
   | ("rising" | "falling" | "either" | "level" | "level hold"), _ ->
     Say.warning
-      "This configuration of Integrator Simulink block \
+      "This configuration of the Integrator Simulink block \
        is not supported yet";
     Genr_not_yet_translated.genr block_id desc
   | external_reset, _ ->

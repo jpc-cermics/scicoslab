@@ -161,12 +161,25 @@ add_scicos_translation
   []
 ;;
 
-(** Simulink block [GotoTagVisibility] *)
+(** Simulink block [Gain] *)
+let get_gain g mul =
+  let diag_flag = "Element-wise" in
+  let diag_flag_len = String.length diag_flag in
+(*Say.debug "*** mul is %S\n" mul;*)
+  if String.length mul >= diag_flag_len &&
+     String.sub mul 0 diag_flag_len = diag_flag
+  then Printf.sprintf "diag(%s)" g
+  else g in
 
 add_scicos_translation
-  (simulink_block_type GotoTagVisibility)
+  (simulink_block_type Gain)
   [
-    (Scicos_arg "tag", Simulink_arg "GotoTag");
+    (Scicos_arg "gain",
+     Simulink_arg_fun2 (
+       get_gain,
+       Simulink_arg "Gain",
+       Simulink_arg "Multiplication"));
+    (Scicos_arg "over", Simulink_arg_bool "SaturateOnIntegerOverflow");
   ]
   []
 ;;
@@ -195,25 +208,12 @@ add_scicos_translation
   []
 ;;
 
-(** Simulink block [Gain] *)
-let get_gain g mul =
-  let diag_flag = "Element-wise" in
-  let diag_flag_len = String.length diag_flag in
-(*Say.debug "*** mul is %S\n" mul;*)
-  if String.length mul >= diag_flag_len &&
-     String.sub mul 0 diag_flag_len = diag_flag
-  then Printf.sprintf "diag(%s)" g
-  else g in
+(** Simulink block [GotoTagVisibility] *)
 
 add_scicos_translation
-  (simulink_block_type Gain)
+  (simulink_block_type GotoTagVisibility)
   [
-    (Scicos_arg "gain",
-     Simulink_arg_fun2 (
-       get_gain,
-       Simulink_arg "Gain",
-       Simulink_arg "Multiplication"));
-    (Scicos_arg "over", Simulink_arg_bool "SaturateOnIntegerOverflow");
+    (Scicos_arg "tag", Simulink_arg "GotoTag");
   ]
   []
 ;;
