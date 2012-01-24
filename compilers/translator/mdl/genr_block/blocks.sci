@@ -55,12 +55,12 @@ Relay.sci
 Saturate.sci -> As super block
 Scope.sci -> As super block
 Signum.sci -> As super block
-Sin.sci
+Sin.sci -> As super block : TO BE REVISITED
 Split.sci -> As scicos equivalent
 SRFlipFlop.sci -> As direct translation
 StateSpace.sci -> As conditional translation
 Step.sci -> As direct translation
-Stop.sci
+Stop.sci -> As super block : TO BE REVISITED
 Sum.sci -> As semi direct translation
 Switch.sci -> As super block
 Terminator.sci -> As scicos equivalent
