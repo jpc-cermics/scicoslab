@@ -41,20 +41,21 @@ let genr block_id desc =
   and bias = get_value "Bias"
   and samples = get_value "Samples" in
 
-    let scicos_parameters =
-      (Si "Of", Sv offset), [
-      (Si "Ph", Sv phase);
-      (Si "Fr", Sv frequency);
-      (Si "A", Sv amplitude);
-      (Si "B", Sv bias);
-      (Si "S", Sv samples);
-      ] in
+  let sine_type = get_value "SineType"
+  and sample_time = Genr_utilities.get_sample_time desc in
 
-  let sample_time = Genr_utilities.get_sample_time desc in
+  let scicos_parameters =
+    (Si "Of", Sv offset), [
+    (Si "Ph", Sv phase);
+    (Si "Fr", Sv frequency);
+    (Si "A", Sv amplitude);
+    (Si "B", Sv bias);
+    (Si "S", Sv samples);
+    ] in
 
-  let ty = get_value "SineType" in
+(* From here need to FIXME *)
 
-  match ty with
+  match sine_type with
   | "Time based" -> ignore scicos_parameters; failwith "Not yet"
 
   | _ty ->
