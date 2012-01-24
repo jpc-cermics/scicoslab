@@ -283,7 +283,9 @@ GENR_BLOCK_BYT_OBJS=\
  $(GENR_BLOCK_DIR)/genr_merge.cmo\
  $(GENR_BLOCK_DIR)/genr_relational_operator.cmo\
  $(GENR_BLOCK_DIR)/genr_saturate.cmo\
+ $(GENR_BLOCK_DIR)/genr_sin.cmo\
  $(GENR_BLOCK_DIR)/genr_scope.cmo\
+ $(GENR_BLOCK_DIR)/genr_stop.cmo\
  $(GENR_BLOCK_DIR)/genr_signum.cmo\
  $(GENR_BLOCK_DIR)/genr_unit_delay.cmo\
  $(GENR_BLOCK_DIR)/genr_switch.cmo\

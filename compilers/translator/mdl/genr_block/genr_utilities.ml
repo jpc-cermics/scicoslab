@@ -406,9 +406,11 @@ let scicos_block_type_for = function
   | Explicit_block_type Scope -> Sbt "CSCOPE"
   | Explicit_block_type Saturate -> Sbt "SATURATION"
   | Explicit_block_type Signum -> Sbt "SIGNUM"
+  | Explicit_block_type Sin -> Sbt "GENSIN_f"
   | Explicit_block_type Step -> Sbt "STEP_FUNC"
   | Explicit_block_type Sum -> Sbt "SUMMATION"
   | Explicit_block_type Switch -> Sbt "SWITCH2_s"
+  | Explicit_block_type Stop -> Sbt "END_c"
   | Explicit_block_type Terminator -> Sbt "MUX"
   | Explicit_block_type ToWorkspace -> Sbt "TOWS_c"
   | Explicit_block_type TransferFcn -> Sbt "CLR"
@@ -421,7 +423,7 @@ let scicos_block_type_for = function
          VariableTransportDelay |
        UniformRandomNumber|UnaryMinus|Trigonometry|TriggerPort|
        ToFile|SwitchCase|
-       SubSystem|Stop|StateSpace|Squeeze|Sin|SignalViewerScope|
+       SubSystem|StateSpace|Squeeze|SignalViewerScope|
        SignalSpecification|SignalGenerator|SignalConversion|Sensor|Selector|
        SampleTimeMath|Rounding|Reshape|Relay|
        Reference|RealImagToComplex|RateTransition|RateLimiter|RandomNumber|
