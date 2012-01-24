@@ -28,13 +28,13 @@ let mdl_block_type =
 
 let scicos_block_type = scicos_block_type_for mdl_block_type;;
 
-let genr id desc =
+let genr block_id desc =
 
   let sample_time = Genr_utilities.get_sample_time desc in
 
   if sample_time <> "-1" then begin
     Genr_utilities.warning "Not inherited Logic blocks are not supported";
-    Genr_not_yet_translated.genr id desc
+    Genr_not_yet_translated.genr block_id desc
   end else
 
   let zcr = Genr_utilities.get_zero_crossing desc
@@ -70,8 +70,8 @@ let genr id desc =
     ] in
 
   list [
-    Instantiate_block (id, scicos_block_type);
-    Set_block_parameters (id, scicos_parameters);
+    Instantiate_block (block_id, scicos_block_type);
+    Set_block_parameters (block_id, scicos_parameters);
   ]
 ;;
 

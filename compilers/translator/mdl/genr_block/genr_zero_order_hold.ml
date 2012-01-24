@@ -27,7 +27,7 @@ let mdl_block_type =
 ;;
 let scicos_block_type = scicos_block_type_for mdl_block_type;;
 
-let genr id desc =
+let genr block_id desc =
 
   let sample_time = Genr_utilities.get_sample_time desc in
 
@@ -101,7 +101,7 @@ let genr id desc =
     inside_super_body
   ) in
 
-  super_block_in_scsm0 id super_body
+  super_block_in_scsm0 block_id super_body
 ;;
 
 add_translator mdl_block_type genr
