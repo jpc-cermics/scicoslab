@@ -42,7 +42,7 @@ let genr block_id desc =
   and samples = get_value "Samples" in
 
     let scicos_parameters =
-      (Si "Of", Sv offsetf), [
+      (Si "Of", Sv offset), [
       (Si "Ph", Sv phase);
       (Si "Fr", Sv frequency);
       (Si "A", Sv amplitude);
@@ -52,12 +52,12 @@ let genr block_id desc =
 
   let sample_time = Genr_utilities.get_sample_time desc in
 
-  let ty = Genr_utilities.get "SineType" in
+  let ty = get_value "SineType" in
 
   match ty with
-  | "Time based" -> failwith "Not yet"
+  | "Time based" -> ignore scicos_parameters; failwith "Not yet"
 
-  | ty ->
+  | _ty ->
 
   let in_name = "in"
   and out_name = "out"
