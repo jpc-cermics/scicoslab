@@ -76,7 +76,8 @@ let genr block_id desc =
     let virtual_clk0 =
       Genr_utilities.virtual_clk0_in_scsm0 virtual_clk0_name (1, 1) in
     let sample_clock =
-      Genr_utilities.sample_clock_in_scsm0 sample_clock_name sample_time (1, 2) in
+      Genr_utilities.sample_clock_in_scsm0
+        sample_clock_name sample_time (1, 2) in
 
     let links = [
       Genr_utilities.add_link_in_scsm0 pulse_sd_name 1 out_port_name 1 [];
