@@ -72,6 +72,6 @@ Trigonometry.sci
 UniformRandomNumber.sci
 UnitDelay.sci -> As super block
 XY_scope.sci
-Zero_order_Hold.sci : TO BE REVISITED
+#Zero_order_Hold.sci : -> ZeroOrderHold
 ZeroOrderHold.sci -> As super block
 ZeroPole.sci -> As semi direct translation
