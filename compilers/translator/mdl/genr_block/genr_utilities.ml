@@ -547,12 +547,16 @@ let genr_instructions_for block_type =
     add_set_block_parameters args code block_id desc
 ;;
 
-let genr_code_for_scicos_block_type scicos_ty =
+let genr_instructions_for_scicos_block_type scicos_ty =
   fun args code block_id desc ->
-    list (
       Instantiate_block (block_id, scicos_ty) ::
       add_set_block_parameters args code block_id desc
-    )
+;;
+
+let genr_code_for_scicos_block_type scicos_ty =
+  fun args code block_id desc ->
+    list (Instantiate_block (block_id, scicos_ty) ::
+      add_set_block_parameters args code block_id desc)
 ;;
 
 let genr_code_for simulink_block_type =
