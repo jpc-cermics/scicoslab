@@ -6,15 +6,40 @@
 #                                                                     #
 #                               INRIA Rocquencourt                    #
 #                                                                     #
-#  Copyright 2010 INRIA                                               #
+#  Copyright 2010-2012 INRIA                                          #
 #  Distributed only by permission.                                    #
 #                                                                     #
 #*********************************************************************#
+
+# %Id$
 
 # We can register here what we know we must do, so that others can pick
 # something to do in case of unbearable inactivity period :)
 
 # $Id$
+
+2012-01-25:
+
+Sub-directories of this directory:
+
+- Directory mdl: the simulink import
+- Directory P: nothing meaningful yet, should be an executable prototype for
+  P.
+- Directory Polish: math_expression
+
+A kind of parser/splicer for matrix expressions (may be the expression part
+of an embedded matlab language) has been written and is freely available in the
+examples of OCaml (sub-directory parsing/matrix_expressions).
+
+We should enrich matrix_expressions to get variable bindings (identifier definition)
+and if_then_else, for, while.
+
+Other problem: do not duplicate the work between ENPC and INRIA. It implies
+sharing as much as possible code and technology. So:
+- which parser do we use ?
+- which splicer/polish generator do we use ?
+
+How do we do to meet together with Alan ?
 
 2012-01-20: (FD)
   Les blocks à rajouter dans scicos pour faire les vérifications du projet P,
