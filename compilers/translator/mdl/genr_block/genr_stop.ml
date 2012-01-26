@@ -25,82 +25,65 @@ open Genr_block
 let mdl_block_type =
   Mdl_basics_explicit_ast.Explicit_block_type Stop
 ;;
+
 let scicos_block_type = scicos_block_type_for mdl_block_type;;
 
 let genr block_id desc =
 
-  let sample_time = Genr_utilities.get_sample_time desc in
-
   let in_name = "in"
-  and out_name = "out"
-  and samphold_name = "samphold" in
+  and absi_name = "abs_value"
+  and if_then_else_name = "if_then_else"
+  and end_c_name = "end" in
 
-  let in_port = Genr_utilities.in_port_in_scsm0 in_name "1" (0, 0) in
-  let out_port = Genr_utilities.out_port_in_scsm0 out_name "1" (3, 0) in
+  let zcr = "0" in
 
-  let samphold =
-    Genr_utilities.samphold_in_scsm0 samphold_name "-1" (2, 0) in
+  let in_port =
+    Genr_utilities.in_port_in_scsm0 in_name "1" (0, 1) in
+  let absi =
+    let scicos_block_type = Sbt "ABS_VALUEi" in
+    Genr_utilities.
+    add_block_body_in_scsm0 absi_name
+      (genr_instructions_for_scicos_block_type scicos_block_type
+         [
+           Scicos_arg "zcr", Scicos_value zcr;
+         ]
+         [] blk0 desc)
+      (1, 1) in
+  let if_then_else =
+    let scicos_block_type = Sbt "IFTHEL_f" in
+    Genr_utilities.
+    add_block_body_in_scsm0 if_then_else_name
+      (genr_instructions_for_scicos_block_type scicos_block_type
+         [
+           Scicos_arg "inh", Scicos_value "0";
+           Scicos_arg "nmod", Scicos_value zcr;
+         ]
+         [] blk0 desc)
+      (2, 1) in
+  let end_c =
+    Genr_utilities.
+    add_block_body_in_scsm0 if_then_else_name
+      (genr_instructions_for mdl_block_type
+         [
+           Scicos_arg "tf", Scicos_value "0";
+         ]
+         [] blk0 desc)
+      (2, 0) in
 
-  let inside_super_body =
-    match sample_time with
-    | "-1" ->
+  let links = [
+    Genr_utilities.
+    add_link_in_scsm0 in_name 1 absi_name 1 [];
+    add_link_in_scsm0 absi_name 1 if_then_else_name 1 [];
+    add_event_link_in_scsm0 if_then_else_name 1 end_c_name 1 [];
+  ] in
 
-      let extract_activation_name = "extract_activation"
-      and split_name = "split" in
-
-      let extract_activation =
-        let block_body = [
-          Instantiate_block (Genr_utils.blk0, Sbt "Extract_Activation");
-        ] in
-        add_block_body_in_scsm0 extract_activation_name block_body (2, 1) in
-      let split =
-        let block_body = [
-          Instantiate_block (blk0, Sbt "SPLIT_f");
-        ] in
-        add_block_body_in_scsm0 split_name block_body (1, 0) in
-
-      let links = [
-        Genr_utilities.
-        add_link_in_scsm0 in_name 1 split_name 1 [];
-        add_link_in_scsm0 split_name 1 samphold_name 1 [];
-        add_link_in_scsm0 split_name 2 extract_activation_name 1 [];
-        add_link_in_scsm0 samphold_name 1 out_name 1 [];
-        add_event_link_in_scsm0 samphold_name 1 extract_activation_name 1 [];
-      ] in
-
-      [
-        split;
-        extract_activation;
-        links;
-      ]
-
-    | _ ->
-
-      let sample_clock_name = "sample_clock" in
-
-      let sample_clock =
-        Genr_utilities.sample_clock_in_scsm0
-          sample_clock_name sample_time (2, 1) in
-
-      let links = [
-        Genr_utilities.
-        add_link_in_scsm0 in_name 1 samphold_name 1 [];
-        add_link_in_scsm0 samphold_name 1 out_name 1 [];
-        add_event_link_in_scsm0 sample_clock_name 1 samphold_name 1 [];
-      ] in
-
-      [
-        sample_clock;
-        links;
-      ] in
-
-  let super_body =
-  (
-    in_port ::
-    out_port ::
-    samphold ::
-    inside_super_body
-  ) in
+  let super_body = [
+    in_port;
+    absi;
+    if_then_else;
+    end_c;
+    links;
+  ] in
 
   super_block_in_scsm0 block_id super_body
 ;;
