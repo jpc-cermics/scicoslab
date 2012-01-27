@@ -370,7 +370,7 @@ let get_saturation desc =
   scicos_out_bool saturation
 ;;
 
-(** Translation of simulink blocks that are just aliases for scicos blocks *)
+(** Translation of mdl blocks that are just aliases for scicos blocks *)
 
 open Mdl_basics_explicit_ast;;
 open Mdl_block_types;;
@@ -385,6 +385,7 @@ let scicos_block_type_for = function
   | Explicit_block_type Derivative -> Sbt "DERIV"
   | Explicit_block_type DigitalClock -> Sbt "TIME_f"
   | Explicit_block_type DiscretePulseGenerator -> Sbt "PULSE_SD"
+  | Explicit_block_type DiscreteZeroPole -> Sbt "DLR"
   | Explicit_block_type Display -> Sbt "AFFICH_m"
   | Explicit_block_type Fcn -> Sbt "EXPRESSION"
   | Explicit_block_type From -> Sbt "FROM"
@@ -419,31 +420,60 @@ let scicos_block_type_for = function
   | Explicit_block_type ZeroOrderHold -> Sbt "SAMPHOLD_m"
   | Explicit_block_type ZeroPole -> Sbt "CLR"
   | Explicit_block_type (
-      (  WhileIterator | Width |
-         VariableTransportDelay |
-       UniformRandomNumber|UnaryMinus|Trigonometry|TriggerPort|
-       ToFile|SwitchCase|
-       SubSystem|StateSpace|Squeeze|SignalViewerScope|
-       SignalSpecification|SignalGenerator|SignalConversion|Sensor|Selector|
-       SampleTimeMath|Rounding|Reshape|Relay|
-       Reference|RealImagToComplex|RateTransition|RateLimiter|RandomNumber|
-       Quantizer|Probe|PreLookup|Polyval|PermuteDimensions|PMIOPort|
-       PMComponent|MultiPortSwitch|ModelReference|MinMax|Memory|
-       Math|MagnitudeAngleToComplex|MATLABFcn|LookupNDDirect|
-       InportShadow|InitialCondition|If|HitCross|FromFile|
-       FrameConversion|
-       ForIterator|EnablePort|ElementaryMath|DotProduct|
-       DiscreteZeroPole|DiscreteTransferFcn|DiscreteStateSpace|
-       DiscreteIntegrator|DiscreteFir|DiscreteFilter|
-       DeadZone|DataStoreWrite|
-       DataStoreRead|DataStoreMemory|Concatenate|ComplexToRealImag|
-       ComplexToMagnitudeAngle|CombinatorialLogic|
-       BusToVector|BusSelector|BusCreator|BusAssignment|
-       Bias|Backlash|Assignment|Assertion|Actuator|ActionPort|
-       S_Function|M_S_Function|Lookup_n_D|Interpolation_n_D)
+       ActionPort | Actuator | Assertion | Assignment |
+
+       Backlash | Bias |
+       BusAssignment | BusCreator | BusSelector | BusToVector |
+
+       CombinatorialLogic | ComplexToMagnitudeAngle | ComplexToRealImag |
+       Concatenate |
+
+       DataStoreMemory | DataStoreRead | DataStoreWrite |
+       DeadZone |
+       DiscreteFilter | DiscreteFir | DiscreteIntegrator |
+       DiscreteStateSpace | DiscreteTransferFcn |
+       DotProduct |
+
+       ElementaryMath | EnablePort |
+
+       ForIterator | FrameConversion | FromFile |
+
+       HitCross |
+
+       If | InitialCondition | InportShadow | Interpolation_n_D |
+
+       LookupNDDirect | Lookup_n_D |
+
+       M_S_Function | MATLABFcn |
+       MagnitudeAngleToComplex | Math |
+       Memory | MinMax | ModelReference | MultiPortSwitch |
+
+       PMComponent | PMIOPort |
+       PermuteDimensions | Polyval | PreLookup | Probe |
+
+       Quantizer |
+
+       RandomNumber | RateLimiter | RateTransition |
+       RealImagToComplex | Reference |
+       Relay | Reshape | Rounding |
+
+       S_Function | SampleTimeMath | Selector | Sensor |
+       SignalConversion | SignalGenerator | SignalSpecification |
+       SignalViewerScope |
+       Squeeze | StateSpace | SubSystem | SwitchCase |
+
+       ToFile |
+       TriggerPort | Trigonometry |
+
+       UnaryMinus | UniformRandomNumber |
+
+       VariableTransportDelay |
+
+       Width | WhileIterator
+
       as ty) ->
     failwith
-      (Printf.sprintf "Simulink block %s has no Scicos counterpart yet"
+      (Printf.sprintf "Mdl block %s has no Scicos counterpart yet"
          (Mdl_block_types_print.string_of_block_type ty))
   | Explicit_block_source_type "Compare To Constant" -> Sbt "RELATIONALOP"
   | Explicit_block_source_type "Compare To Zero" -> Sbt "RELATIONALOP"
@@ -468,7 +498,7 @@ let scicos_block_type_for = function
   | Explicit_block_source_type ty ->
     if ty = Mdl_translation.not_yet_translated_block_name then
       Sbt Mdl_translation.not_yet_translated_block_name else
-    failwith (Printf.sprintf "Simulink block %s has no Scicos counterpart" ty)
+    failwith (Printf.sprintf "Mdl block %s has no Scicos counterpart yet" ty)
 ;;
 
 type scicos_block_argument = Scicos_arg of string;;
@@ -559,15 +589,15 @@ let genr_code_for_scicos_block_type scicos_ty =
       add_set_block_parameters args code block_id desc)
 ;;
 
-let genr_code_for simulink_block_type =
-  let scicos_ty = scicos_block_type_for simulink_block_type in
+let genr_code_for mdl_block_type =
+  let scicos_ty = scicos_block_type_for mdl_block_type in
   genr_code_for_scicos_block_type scicos_ty
 ;;
 
 (* Translation registering utilities *)
-let add_scicos_translation simulink_block_type args code =
-  let genr = genr_code_for simulink_block_type args code in
-  Genr_block.add_translator simulink_block_type genr
+let add_scicos_translation mdl_block_type args code =
+  let genr = genr_code_for mdl_block_type args code in
+  Genr_block.add_translator mdl_block_type genr
 ;;
 
 let add_scicos_equivalent block_type =
@@ -575,7 +605,7 @@ let add_scicos_equivalent block_type =
 ;;
 
 let add_scicos_conditional_translation_gen applyer
-    simulink_block_type
+    mdl_block_type
     get_block_type_and_block_args
     args code =
 
@@ -584,7 +614,7 @@ let add_scicos_conditional_translation_gen applyer
       applyer get_block_type_and_block_args desc args in
     genr_code_for_scicos_block_type
       scicos_block_type scicos_args code block_id desc in
-  Genr_block.add_translator simulink_block_type genr
+  Genr_block.add_translator mdl_block_type genr
 ;;
 
 let add_scicos_conditional_translation1 =
@@ -618,7 +648,7 @@ let add_scicos_conditional_translation =
 ;;
 
 (*
-let add_scicos_conditional_translation simulink_block_type
+let add_scicos_conditional_translation mdl_block_type
     get_scicos_block_type_and_block_args args code =
 
   let genr block_id desc =
@@ -627,7 +657,7 @@ let add_scicos_conditional_translation simulink_block_type
         (List.map (get_scicos_block_value desc) args) in
     genr_code_for_scicos_block_type
       scicos_block_type_for scicos_args code block_id desc in
-  Genr_block.add_translator simulink_block_type genr
+  Genr_block.add_translator mdl_block_type genr
 ;;
 *)
 
