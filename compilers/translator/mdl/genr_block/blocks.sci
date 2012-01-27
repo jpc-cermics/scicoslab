@@ -35,7 +35,7 @@ Ground.sci -> As scicos equivalent
 InitialXCondition.sci
 Inport.sci -> As direct translation
 Integer_Delay.sci
-Integrator.sci -> As super block
+Integrator.sci -> As super block (TO BE REVISITED)
 JKFlipFlop.sci -> As direct translation
 Logic.sci -> As super block
 Lookup2D.sci -> As super block
