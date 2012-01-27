@@ -12,7 +12,7 @@ Clock.sci -> As scicos equivalent
     "Checks_SMax" -> As scicos equivalent
     "Checks_SRange" -> As scicos equivalent
 Compare_To_Constant.sci -> As super block
-Compare_To_Zero.sci -> As partial evaluation
+Compare_To_Zero.sci -> As partial evaluation of Compare_To_Constant
 Constant.sci -> As direct translation
 DataTypeConversion.sci -> As super block TO BE REVISITED!
 Demux.sci -> As direct translation
@@ -60,7 +60,7 @@ Split.sci -> As scicos equivalent
 SRFlipFlop.sci -> As direct translation
 StateSpace.sci -> As conditional translation
 Step.sci -> As direct translation
-Stop.sci -> As super block : TO BE REVISITED
+Stop.sci -> As super block
 Sum.sci -> As semi direct translation
 Switch.sci -> As super block
 Terminator.sci -> As scicos equivalent
