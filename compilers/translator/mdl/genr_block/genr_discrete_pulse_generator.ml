@@ -104,5 +104,5 @@ let genr block_id desc =
   code
 ;;
 
-add_translator (Explicit_block_type DiscretePulseGenerator) genr
+add_translator mdl_block_type genr
 ;;

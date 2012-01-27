@@ -24,6 +24,10 @@ open Mdl_translation
 open Genr_utilities
 ;;
 
+let mdl_block_type =
+  Mdl_translation.not_yet_translated_block_type
+;;
+
 let genr block_id desc =
 
 (** A fake block for a regular block that does not have a generator yet. *)
@@ -114,5 +118,5 @@ let genr block_id desc =
         (list [ Instructions.Fill_super_block (block_id, diagram1); ])))
 ;;
 
-add_translator Mdl_translation.not_yet_translated_block_type genr
+add_translator mdl_block_type genr
 ;;

@@ -22,12 +22,12 @@ open Genr_utilities
 open Genr_block
 ;;
 
-let simulink_block_type =
+let mdl_block_type =
   Mdl_basics_explicit_ast.Explicit_block_source_type "Compare To Constant"
 ;;
 
 let scicos_block_type =
-  scicos_block_type_for simulink_block_type
+  scicos_block_type_for mdl_block_type
 ;;
 
 let genr_comparison const block_id desc =
@@ -89,5 +89,5 @@ let genr block_id desc =
   genr_comparison const block_id desc
 ;;
 
-add_translator simulink_block_type genr
+add_translator mdl_block_type genr
 ;;
