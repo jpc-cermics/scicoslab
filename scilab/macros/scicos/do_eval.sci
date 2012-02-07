@@ -195,6 +195,10 @@ for %kk=1:%nx
           end
         else
           if flag=='XML' then ok=%f;return;end
+          if ~isequal(ier,0) then
+            //%err_mess_eval=[%err_mess_eval;'Error in gui '+o.gui+': '+lasterror()]
+            printf("%s\n",['Error in gui '+o.gui';lasterror()])
+          end
         end
       end
       if flag=='XML' then
