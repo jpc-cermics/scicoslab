@@ -56,6 +56,11 @@ void C2F(settmpdir)(void)
 	  }
 	  else
 	  {
+		  if (!GetShortPathName(TmpDirDefault,TmpDirDefault,PATH_MAX))
+	  	  {
+		  	  MessageBox(NULL,"Can''t convert Windows temporary directory to short name format","Error",MB_ICONERROR);
+		  	  exit(1);
+	  	  }
 		  sprintf(tmp_dir,"%sSCI_TMP_%d_",TmpDirDefault,(int) getpid());
 	  }
 
