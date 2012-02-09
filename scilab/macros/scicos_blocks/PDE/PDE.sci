@@ -28,129 +28,137 @@ case 'set' then
   graphics=arg1.graphics;label=graphics.exprs
   model=arg1.model;  
   params_pde=label(1);
-  
+
+
   while %t do
     [ln,fun]=where();  
     if (fun(3) == "clickin") then // cas standard    
-      [ok,a_domaine,b_domaine,discr,signe,choix,type_meth,degre,Nbr_maillage,..
-       CI,CI1,CLa_type,CLa_exp,CLb_type,CLb_exp,oper,a1,b1,a2,b2,a3,b3,a4,b4,a5,b5,..
-       a6,b6,a7,b7,k,mesures,params_pde]=IHM_EDP(params_pde);
-      if ok then 
-	return;
-      end
+
+      [nok,a_domaine,b_domaine,discr,signe,choix,type_meth,degre,Nbr_maillage,..
+         CI,CI1,CLa_type,CLa_exp,CLb_type,CLb_exp,oper,a1,b1,a2,b2,a3,b3,a4,b4,a5,b5,..
+         a6,b6,a7,b7,k,mesures,params_pde]=IHM_EDP(params_pde);
     else
-      if exists('%scicos_context') then
-        // evaluation du context
-        [ok,a_domaine,b_domaine,discr,signe,choix,type_meth,degre,Nbr_maillage,..
+      [nok,a_domaine,b_domaine,discr,signe,choix,type_meth,degre,Nbr_maillage,..
          CI,CI1,CLa_type,CLa_exp,CLb_type,CLb_exp,oper,a1,b1,a2,b2,a3,b3,a4,b4,a5,b5,..
          a6,b6,a7,b7,k,mesures,params_pde]=setvalue_IHM_EDP(params_pde);
-      end
     end
-    
+
+    if nok then break,end
+
     //**********************************
     // Get the name of the file
     //***********************************
-    okk=%f;rdnom='PDE';ok1=%t;
-    while %t do
-      [okk,rdnom,lab]=getvalue('PLEASE, GIVE US THE BLOCK''s NAME. ',..
-			       'New block''s name :',list('str',1),label(3));
-	
-      if okk==%f then ok1=%f;return; end
-      label(3)=lab;
-      rdnom=stripblanks(rdnom);     
-      if rdnom==emptystr() then 
-        ok1=%f;x_message('sorry C file name not defined');
-      end
-      if ok1 then break,end
+    rdnom=label(3)
+    if stripblanks(rdnom)==emptystr() then
+       global PDE_counter
+       if isempty(PDE_counter) then PDE_counter=0,else PDE_counter=PDE_counter+1,end
+       rdnom='PDE_'+string(PDE_counter)
     end
-    
+    label(3)=rdnom;
+
+
+    ok=%t
     // arbre de decision
     if (choix == 0) then
       // Choix automatique 
-      ind4=strindex(a4,'x');
-      ind1=strindex(a1,'x');
-      ind2=strindex(a2,'x');
-      if (ind4~=[] | ind1~=[] | ind2~=[]) then 
-        if (signe == 1) then,
+      if is_x_dep([a1;a2;a4]) then 
+        if (signe == 1) then
           delta=1;
-        elseif (signe == 2) then,
+        elseif (signe == 2) then
           delta=-1;
-        elseif (signe == 0) then,
+        elseif (signe == 0) then
           delta=0;
         else
-          x_message(['le discriminant n''est pas constant,'; 'Vous devez choisir son signe dans l''IHM']);
-          return;
+          message(['le discriminant n''est pas constant,'; 'Vous devez choisir son signe dans l''IHM']);
+          ok=%f
         end
       else
-        delta=evstr(a4)^2-4*evstr(a1)*evstr(a2);
+        delta = delta_eval(a1,a2,a4,%scicos_context)
       end
-      if (delta==[]) then, delta=0; end        
-      type_meth=arbre_decision(delta); 
+      if ok then type_meth=arbre_decision(delta); end
     end
-    // a voir si c'est à rajouter pour ne pas regenerer dans le cas d'eval
-    //if ~ok then
-	     [flag_type,rdnom,DF_type,tt]=translate(CI,CI1,CLa_type,CLa_exp,CLb_type,CLb_exp,oper,type_meth,degre,a_domaine,..
-	      b_domaine,Nbr_maillage,a1,b1,a2,b2,a3,b3,a4,b4,a5,b5,a6,b6,a7,b7,rdnom,mesures);
-    //else
-    //   tt=label(3);
-    //end
     
-    // augmentation du systeme avec les noeuds fictifs
-    Nbr=Nbr_maillage;
-    if ((CLa_type == 1) & (DF_type == 0 | DF_type == 1)) | ((CLb_type == 1) & (DF_type == 0 | DF_type == 2)) then
-         Nbr=Nbr+1;
-    end 
+    if ok then
+        // a voir si c'est à rajouter pour ne pas regenerer dans le cas d'eval
+        //if ~ok then
+        cmdt=["[a_value,b_value,mesures,degre,Nbr_maillage]=stringtoval(a_domaine,b_domaine,mesures,degre,Nbr_maillage,%scicos_context)";
+        "[flag_type,rdnom,DF_type,tt]=translate(CI,CI1,CLa_type,CLa_exp,CLb_type,CLb_exp,oper,type_meth,...
+              degre,a_value,b_value,Nbr_maillage,a1,b1,a2,b2,a3,b3,a4,b4,a5,b5,a6,b6,a7,b7,rdnom,mesures)"];
+
+        ierr=execstr(cmdt,'errcatch' )
+        if ierr<>0 then
+            if (fun(3) == "clickin") then 
+               message(lasterror())
+            else
+               disp(lasterror())
+            end
+            ok=%f
+         end
+        //else
+        //   tt=label(3);
+        //end
+        if ok then
+          // augmentation du systeme avec les noeuds fictifs
+          Nbr=Nbr_maillage;
+          if ((CLa_type==1) & (DF_type==0 | DF_type==1)) | ((CLb_type==1) & (DF_type==0 | DF_type==2)) then
+             Nbr=Nbr+1;
+          end 
  
-    if ( mesures ==[]) then
-      out=Nbr_maillage;
-    else
-      out=[Nbr_maillage;size(mesures,'*')];
-    end
-    if (flag_type == 1) then 
-      // explicite
-      model.sim=list(rdnom,2004);
-      if (find(oper == 1) ~= []) then
-        model.state=zeros(2*Nbr_maillage,1);  
-      else
-        model.state=zeros(Nbr_maillage,1);
-      end
-    elseif (flag_type == 2) then 
-      model.sim=list(rdnom,12004);
-      if (find(oper == 1) ~= []) then
-        if (type_meth ==3 & (find(oper == 2) ~= [] | find(oper == 4) ~= [])) then
-          model.state=zeros(6*Nbr_maillage,1);
-        elseif (type_meth == 1) then
-          model.state=zeros(4*Nbr,1);
-        else 
-          model.state=zeros(4*Nbr_maillage,1);
-        end
-      else
-        if (type_meth == 3 & (find(oper == 2) ~= [] | find(oper == 4) ~= [])) then
-          model.state=zeros(4*Nbr_maillage,1);
-        elseif (type_meth == 1) then
-          model.state=zeros(2*Nbr,1);
-        else
-          model.state=zeros(2*Nbr_maillage,1);
-        end
-      end
-    end
-     
-    // Ecriture, compilation et linkage du code
-    // if (fun(3) == "clickin") then  
-      // always ulink and link 
-      [ok1]=CFORTREDP(rdnom,tt);
-      if ~ok1 then break,end
-    //end
+          if isempty(mesures) then
+            out=Nbr_maillage;
+          else
+            out=[Nbr_maillage;size(mesures,'*')];
+          end
+          if (flag_type == 1) then 
+          // explicite
+             model.sim=list(rdnom,2004);
+             if (find(oper == 1) ~= []) then
+               model.state=zeros(2*Nbr_maillage,1);  
+             else
+               model.state=zeros(Nbr_maillage,1);
+             end
+          elseif (flag_type == 2) then 
+             model.sim=list(rdnom,12004);
+             if (find(oper == 1) ~= []) then
+                if (type_meth ==3 & (find(oper == 2) ~= [] | find(oper == 4) ~= [])) then
+                   model.state=zeros(6*Nbr_maillage,1);
+                elseif (type_meth == 1) then
+                   model.state=zeros(4*Nbr,1);
+                else 
+                   model.state=zeros(4*Nbr_maillage,1);
+                end
+             else
+                if (type_meth == 3 & (find(oper == 2) ~= [] | find(oper == 4) ~= [])) then
+                  model.state=zeros(4*Nbr_maillage,1);
+                elseif (type_meth == 1) then
+                  model.state=zeros(2*Nbr,1);
+                else
+                  model.state=zeros(2*Nbr_maillage,1);
+                end
+             end
+          end
+
+          // Ecriture, compilation et linkage du code
+          // if (fun(3) == "clickin") then  
+          // always ulink and link 
+          [ok]=CFORTREDP(rdnom,tt);
+          //end
  
-    if ~ok then
-  	   [model,graphics,ok]=check_io(model,graphics,ones(k,1),out(:),[],[])
+          if ok then
+  	   [model,graphics,ok]=..
+             set_io(model,graphics,list(ones(k,2),ones(k,1)),list([out(:),ones(out(:))],ones(out(:))),[],[])
+           if ok then
+             label(1)=params_pde;
+             label(2)=tt;
+             graphics.exprs=label;
+             x.graphics=graphics;
+             x.model=model;
+             break
+           end
+          end
+        end
     end
-    label(1)=params_pde;
-    label(2)=tt;
-    graphics.exprs=label;
-    x.graphics=graphics;
-    x.model=model;
-    break
+    if ~(fun(3) == "clickin") then break,end
   end
   
 case 'define' then
@@ -177,5 +185,35 @@ case 'define' then
   x=standard_define([4 4],model,label,gr_i)
   
 end
+endfunction
+
+function delta = delta_eval(a1,a2,a4,%scicos_context)
+   %mm=getfield(1,%scicos_context)
+   for %mi=%mm(3:$)
+      ierr=execstr(%mi+'=%scicos_context(%mi)','errcatch')
+      if ierr<>0 then
+        break
+      end
+   end
+   delta=evstr(a4)^2-4*evstr(a1)*evstr(a2);
+   if isempty(delta) then delta=0; end        
+endfunction
+
+
+
+
+function [%a,%b,%c,%d,%e] = stringtoval(%a,%b,%c,%d,%e,%scicos_context)
+   %mm=getfield(1,%scicos_context)
+   for %mi=%mm(3:$)
+      ierr=execstr(%mi+'=%scicos_context(%mi)','errcatch')
+      if ierr<>0 then
+        break
+      end
+   end
+   %a=evstr(%a)
+   %b=evstr(%b)
+   %c=evstr(%c)
+   %d=evstr(%d)
+   %e=evstr(%e)
 endfunction
 
