@@ -25,25 +25,10 @@ function [equations,impl_type]=gen_code_FEM(A,B1,B2,C1,C2,C3,F3,oper,N,..
   sep=[',','*','/'];
  
   // prise en compte des conditions aux limites par dualisation
-  if (kbc(1) == 1) then
-    x=a;
-    if (find(oper == 4) ~= []) then
-      Cla4='-'+mulf3v(b4,msprintfv(evstr(a4)),'xd[0]');
-    end
-    if (find(oper == 2) ~= []) then
-      Cla2=mulf3v(msprintfv(evstr(a2)),b2,vbc(1));
-    end
-  end
-  if (kbc(2) == 1) then
-    x=b;
-    if (find(oper == 4) ~= []) then
-      Clb4=mulf3v(b4,msprintfv(evstr(a4)),'xd['+string(N)+']');
-    end
-    if (find(oper == 2) ~= []) then
-      Clb2=mulf3v(msprintfv(evstr(a2)),b2,vbc(2));
-    end
-  end    
-  //*******************************************************
+
+
+  [Cla2,Cla4,Clb2,Clb4]=dual_eval(a,b,oper,a2,a4,b2,b4,vbc,kbc,N)
+
     
   if ( find(oper == 1) ~= []) then
   // cas d2u/dt2 ==> implicite
@@ -154,3 +139,36 @@ function [equations,impl_type]=gen_code_FEM(A,B1,B2,C1,C2,C3,F3,oper,N,..
   
 endfunction
 
+
+function [%Cla2,%Cla4,%Clb2,%Clb4]=dual_eval(%a,%b,%oper,%a2,%a4,%b2,%b4,%vbc,%kbc,%N)
+
+  if (%kbc(1) == 1) then
+
+
+   %mm=getfield(1,%scicos_context)
+   for %mi=%mm(3:$)
+      ierr=execstr(%mi+'=%scicos_context(%mi)','errcatch')
+      if ierr<>0 then
+        break
+      end
+   end
+
+
+    x=%a;
+    if (find(%oper == 4) ~= []) then
+      %Cla4='-'+mulf3v(%b4,msprintfv(evstr(%a4)),'xd[0]');
+    end
+    if (find(%oper == 2) ~= []) then
+      %Cla2=mulf3v(msprintfv(evstr(%a2)),%b2,%vbc(1));
+    end
+  end
+  if (%kbc(2) == 1) then
+    x=%b;
+    if (find(%oper == 4) ~= []) then
+      %Clb4=mulf3v(%b4,msprintfv(evstr(%a4)),'xd['+string(%N)+']');
+    end
+    if (find(%oper == 2) ~= []) then
+      %Clb2=mulf3v(msprintfv(evstr(%a2)),%b2,%vbc(2));
+    end
+  end    
+endfunction
