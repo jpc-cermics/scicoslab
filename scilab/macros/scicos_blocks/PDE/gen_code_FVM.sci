@@ -25,12 +25,8 @@ function [equations,flag_type,impl_type]=gen_code_FVM(a1,b1,a2,b2,a3,b3,a4,b4,..
   sep=[',','*','/']; 
   coef51=[];coef52=[];coef1=[];coef2=[];cla=[];clb=[];clua=[];club=[];
   
-  for i=1:size(xn,1)
-    x=xn(i);
-    a1_ev(i)=evstr(a1); a2_ev(i)=evstr(a2); a3_ev(i)=evstr(a3);
-    a4_ev(i)=evstr(a4); a5_ev(i)=evstr(a5); a6_ev(i)=evstr(a6); 
-    a7_ev(i)=evstr(a7);
-  end
+  [a1_ev,a2_ev,a3_ev,a4_ev,a5_ev,a6_ev,a7_]=eval_a(xn,a1,a2,a3,a4,a5,a6,a7) 
+
   if ((find(oper == 2) ==[]) & (find(oper == 4) ==[]) ) then
     // cas oper5 sans oper2 et oper4
     if (find(oper == 5) ~=[] ) then
@@ -106,12 +102,15 @@ function [equations,flag_type,impl_type]=gen_code_FVM(a1,b1,a2,b2,a3,b3,a4,b4,..
     
   else
     // cas oper2 ou oper4
-    if (find(oper == 2) ~=[] ) then
+//RN    if (find(oper == 2) ~=[] ) then
+    if (find(oper == 2) ~=[] | find(oper == 4) ~=[] ) then  //RN
+
       [coef1,coef2,coef21,coef22]=Disc2_5_FVM1d(h,kbc,2,N,xn,xw,a2);
       clua=mulfv(msprintfv(full(coef22(1))),vbc(1));
       club=mulfv(msprintfv(full(coef22(N))),vbc(2));
     end
-    
+
+
     if ( find(oper == 1) ~= []) then
       // cas d2u/dt2
       flag_type=2;
@@ -199,3 +198,25 @@ function [equations,flag_type,impl_type]=gen_code_FVM(a1,b1,a2,b2,a3,b3,a4,b4,..
   end
 endfunction
 
+function [%a1_ev,%a2_ev,%a3_ev,%a4_ev,%a5_ev,%a6_ev,%a7_ev]=eval_a(%xn,%a1,%a2,%a3,%a4,%a5,%a6,%a7)
+
+
+   %mm=getfield(1,%scicos_context)
+   for %mi=%mm(3:$)
+      ierr=execstr(%mi+'=%scicos_context(%mi)','errcatch')
+      if ierr<>0 then
+        break
+      end
+   end
+
+  for i=1:size(xn,1)
+    x=xn(i);
+    a1_=evstr(%a1); a2_=evstr(%a2); a3_=evstr(%a3);
+    a4_=evstr(%a4); a5_=evstr(%a5); a6_=evstr(%a6); 
+    a7_=evstr(%a7);
+    %a1_ev(i)=a1_; %a2_ev(i)=a2_; %a3_ev(i)=a3_;
+    %a4_ev(i)=a4_; %a5_ev(i)=a5_; %a6_ev(i)=a6_; 
+    %a7_ev(i)=a7_;
+  end
+
+endfunction
