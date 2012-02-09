@@ -24,10 +24,10 @@ function [coef1,coef2,coef21,coef22]=Disc2_5_FVM1d(h,kbc,operi,N,xn,xw,a1)
   coef1=[]; coef2=[]; coef21=[]; coef22=[];
   coef1=spzeros(N,N);
   coef2=spzeros(N,1);
-  x=xw;
-  a1_evw=evstr(a1).*ones(N+1,1);
-  x=xn;
-  a1_evn=evstr(a1).*ones(N,1);
+
+  [a1_evw,a1_evn]=eval_a1(a1,xw,xn,N)
+
+
   
   if (operi == 5) then
     // cas oper5    
@@ -95,4 +95,27 @@ function [coef1,coef2,coef21,coef22]=Disc2_5_FVM1d(h,kbc,operi,N,xn,xw,a1)
     end    
   end
   
+endfunction
+
+function  [%a1_evw,%a1_evn]=eval_a1(%a1,%xw,%xn,%N)
+ if size(%xw,'*')==1 then
+  x=%xw;
+  %a1_evw=evstr(%a1).*ones(%N+1,1);
+ else
+  %a1_evw=zeros(%N+1,1)
+  for %ii=1:%N+1 
+    x=%xw(%ii)
+    %a1_evw(%ii)=evstr(%a1)
+  end
+ end
+ if size(%xn,'*')==1 then
+  x=%xn;
+  %a1_evn=evstr(%a1).*ones(%N,1);  
+ else
+  %a1_evn=zeros(%N,1)
+  for %ii=1:%N
+    x=%xn(%ii);
+    %a1_evn(%ii)=evstr(%a1)
+  end
+ end
 endfunction
