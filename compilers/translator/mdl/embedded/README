@@ -1,0 +1,39 @@
+(***********************************************************************)
+(*                                                                     *)
+(*                        Caml examples                                *)
+(*                                                                     *)
+(*            Pierre Weis                                              *)
+(*                                                                     *)
+(*                        INRIA Rocquencourt                           *)
+(*                                                                     *)
+(*  Copyright (c) 1994-2011, INRIA                                     *)
+(*  All rights reserved.                                               *)
+(*                                                                     *)
+(*  Distributed under the BSD license.                                 *)
+(*                                                                     *)
+(***********************************************************************)
+
+# $Id: README,v 1.2 2012-01-26 13:09:22 weis Exp $
+
+Directory matrix_expression.
+
+- Parsing/lexing a simple language of mathematical expressions.
+
+- Perform a simple treatment on abstract syntax trees; namely translating
+  some function expressions into simple algebraic counterparts (see module
+  Transl). Then the translated expressions are spliced into compile-time
+  known expressions and expressions that need dynamic evaluation.
+
+To compile it:
+
+make
+
+To clean it:
+
+make clean
+
+To run it:
+
+./polish -s "1 + 2"
+./polish -s "x + 3"
+./polish -s "sqrt (1) + 2"
