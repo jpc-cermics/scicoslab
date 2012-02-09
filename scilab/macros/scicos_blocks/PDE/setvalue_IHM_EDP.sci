@@ -44,8 +44,9 @@ function [ok,a_domaine,b_domaine,discr,signe,choix,type_meth,degre,Nbr_maillage,
     end
   end
   // mise a jour des differents informations de l'IHM 
-  a_domaine = evstr(params_pde.a);
-  b_domaine = evstr(params_pde.b);
+  a_domaine = params_pde.a;
+  b_domaine = params_pde.b;
+
   choixman=evstr(params_pde.rad_manuel);
   if (choixman) then
     // Choix (0 : Automatique, 1 : Manuel)
@@ -56,19 +57,21 @@ function [ok,a_domaine,b_domaine,discr,signe,choix,type_meth,degre,Nbr_maillage,
     discr=1; 
   end
   type_meth=evstr(params_pde.methode);
-  degre = evstr(params_pde.degre);
-  Nbr_maillage=evstr(params_pde.nnode);
-  execstr('a1=params_pde.a1'); execstr('b1=params_pde.b1');
-  execstr('a2=params_pde.a2'); execstr('b2=params_pde.b2');
-  execstr('a3=params_pde.a3'); execstr('b3=params_pde.b3');
-  execstr('a4=params_pde.a4'); execstr('b4=params_pde.b4');
-  execstr('a5=params_pde.a5'); execstr('b5=params_pde.b5');
-  execstr('a6=params_pde.a6'); execstr('b6=params_pde.b6');
-  execstr('a7=params_pde.a7'); execstr('b7=params_pde.b7');
-  mesures = evstr(params_pde.points);
-  execstr('CI=params_pde.CI'); execstr('CI1=params_pde.dCI');
-  CLa_type=evstr(params_pde.CLa); execstr('CLa_exp=params_pde.CLa_exp'); 
-  CLb_type=evstr(params_pde.CLb); execstr('CLb_exp=params_pde.CLb_exp');
+  degre = params_pde.degre;
+  Nbr_maillage=params_pde.nnode;
+  a1=params_pde.a1; b1=params_pde.b1;
+  a2=params_pde.a2; b2=params_pde.b2;
+  a3=params_pde.a3; b3=params_pde.b3;
+  a4=params_pde.a4; b4=params_pde.b4;
+  a5=params_pde.a5; b5=params_pde.b5;
+  a6=params_pde.a6; b6=params_pde.b6;
+  a7=params_pde.a7; b7=params_pde.b7;
+  mesures = params_pde.points;
+  CI=params_pde.CI; CI1=params_pde.dCI;
+  CLa_type=evstr(params_pde.CLa); 
+  CLa_exp=params_pde.CLa_exp; 
+  CLb_type=evstr(params_pde.CLb); 
+  CLb_exp=params_pde.CLb_exp;
   k=0;
   if (params_pde.check_op1 == '1') then
     oper=[oper;1];
