@@ -26,40 +26,23 @@
 # Simpy write at the end of your Makefile:
 # include path_to_Caml.mk/Caml.mk
 
-.PHONY: default all bin byt clean clean-spurious configure depend test
-
-# Default target
-default: $(COMPILE)
+.PHONY: default all bin byt clean clean-all clean-spurious configure depend test
 
 # Main targets
-all byt bin: $(CAML_FILES)
-	@if test -n "$(SUB_DIRS)"; then\
-	  for i in $(SUB_DIRS); do\
-	    (echo "--> $$i" &&\
-	     cd $$i && $(MAKE) $@ &&\
-	     echo "<-- $$i");\
-	    IER=$$? &&\
-	    case $$? in\
-	      0) ;;\
-	      *) exit $$IER;;\
-	    esac;\
-	  done;\
-	fi
+all: byt bin
 
 # Generic clean up
 EXT_TO_CLEAN=.cm* .o .a .annot .output .obj .lib
 
 clean::
-	for EXT in $(EXT_TO_CLEAN); do\
+	@for EXT in $(EXT_TO_CLEAN); do\
 	  find . -name *$$EXT -exec $(RM) {} \; ;\
 	done
-
-#	($(MAKE) depend) || exit $$?
 
 SPURIOUS_EXT_TO_CLEAN=*~ .*~ a.out .\#*
 
 clean-spurious:
-	for EXT in $(SPURIOUS_EXT_TO_CLEAN); do\
+	@for EXT in $(SPURIOUS_EXT_TO_CLEAN); do\
 	  find . -name $$EXT -exec $(RM) {} \; ;\
 	done
 
@@ -74,20 +57,6 @@ configure:: cleandir
 # Rebuilding dependencies
 depend:: $(CAML_FILES)
 	$(CAML_DEP) $(CAML_INCLUDES) $(CAML_FILES) > .depend
-
-clean clean-all depend::
-	@if test -n "$(SUB_DIRS)"; then\
-	  for i in $(SUB_DIRS); do\
-	    (echo "--> $$i" &&\
-	     cd $$i && $(MAKE) $@ &&\
-	     echo "<-- $$i");\
-	    IER=$$? &&\
-	    case $$? in\
-	      0) ;;\
-	      *) exit $$IER;;\
-	    esac;\
-	  done;\
-	fi
 
 # Compilation rules
 .SUFFIXES:
