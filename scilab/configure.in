@@ -892,7 +892,7 @@ AC_MSG_CHECKING([if iargc name in Fortran library is _gfortran_iargc])
 EOF
 fcompile='$FC -c conftest.f  >>config.log 2>&1'
 if eval $fcompile ; then
-   output=`nm $NMOPT conftest.o|grep _gfortran_iargc 2>&1`
+   output=`$NM $NMOPT conftest.o|grep _gfortran_iargc 2>&1`
    if test ! -z "$output" ; then
         AC_MSG_RESULT([yes])
         AC_DEFINE(WITH_GFORTRAN,[],[Fortran compiler is gfortran (only used in getarg.c)])
@@ -1095,19 +1095,19 @@ eval "$FC1 -c pipof.f > /dev/null 2>&1"
 FC_LEADING_UNDERSCORE=no
 FC_TRAILING_UNDERSCORE=no
 
-output=`nm $NMOPT pipof.o|grep _pipof 2>&1`
+output=`$NM $NMOPT pipof.o|grep _pipof 2>&1`
 if test ! -z "$output"; then
   FC_LEADING_UNDERSCORE=yes
   FC_TRAILING_UNDERSCORE=no
 fi
 
-output=`nm $NMOPT pipof.o|grep pipof_ 2>&1`
+output=`$NM $NMOPT pipof.o|grep pipof_ 2>&1`
 if test ! -z "$output"; then
   FC_LEADING_UNDERSCORE=no
   FC_TRAILING_UNDERSCORE=yes
 fi
 
-output=`nm $NMOPT pipof.o|grep _pipof_ 2>&1`
+output=`$NM $NMOPT pipof.o|grep _pipof_ 2>&1`
 if test ! -z "$output"; then
   FC_LEADING_UNDERSCORE=yes
   FC_TRAILING_UNDERSCORE=yes
