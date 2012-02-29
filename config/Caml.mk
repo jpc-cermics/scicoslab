@@ -36,14 +36,14 @@ EXT_TO_CLEAN=.cm* .o .a .annot .output .obj .lib
 
 clean::
 	@for EXT in $(EXT_TO_CLEAN); do\
-	  find . -name *$$EXT -exec $(RM) {} \; ;\
+	  find . -name "*$$EXT" -exec $(RM) "{}" \; ;\
 	done
 
 SPURIOUS_EXT_TO_CLEAN=*~ .*~ a.out .\#*
 
 clean-spurious:
 	@for EXT in $(SPURIOUS_EXT_TO_CLEAN); do\
-	  find . -name $$EXT -exec $(RM) {} \; ;\
+	  find . -name "$$EXT" -exec $(RM) "{}" \; ;\
 	done
 
 clean-all::
