@@ -6,6 +6,8 @@ function bOK=configure_msvc()
 if MSDOS then
   msvc=findmsvccompiler();
   select msvc,
+case 'msvc100pro' then
+      bOK=setmsvc100pro()
  case 'msvc100express' then
       bOK=setmsvc100express()
   case 'msvc90pro' then
@@ -37,6 +39,56 @@ else
 end
 endfunction
 //-----------------------------------------------------------------------------
+
+function bOK=setmsvc100pro()
+if MSDOS then
+  MSVSDir=winqueryreg('HKEY_LOCAL_MACHINE','Software\Microsoft\VisualStudio\10.0\Setup\VS\Pro','ProductDir');
+  if ( part(MSVSDir,length(MSVSDir)) == '\' ) then MSVSDir=part(MSVSDir,1:length(MSVSDir)-1);end;
+  
+  err=setenv('VSINSTALLDIR',MSVSDir);
+  if (err == %F) then bOK=%F,return,end
+
+  SDK =  winqueryreg('HKEY_LOCAL_MACHINE', ..
+                          'Software\Microsoft\Microsoft SDKs\Windows', ..
+                          'CurrentInstallFolder');
+  if SDK <> '' then
+      err = setenv('WindowsSdkDir',SDK);
+      if (err == %F) then bOK = %F,return,end
+  end
+  
+  MSVCDir=MSVSDir+'\VC';
+  err=setenv('VCINSTALLDIR',MSVCDir);
+  if (err == %F) then bOK=%F,return,end
+  
+  DevEnvDir=MSVSDir+'\Common7\IDE';
+  err=setenv('DevEnvDir',DevEnvDir);
+  if (err == %F) then bOK=%F,return,end
+  
+  PATH=getenv('PATH','ndef');
+  if (PATH =='ndef') then  bOK=%F,return,end
+  
+  err=setenv('PATH',DevEnvDir+';'+MSVCDir+'\bin;'+MSVSDir+'\Common7\Tools;'+MSVSDir+'\VCPackages;'+..
+               '\VC\ce\dll;'+MSVCDir+'\VCPackages;'+PATH+";"+WSCI+"\bin;");
+  if (err == %F) then bOK=%F,return,end
+  
+  INCLUDE=getenv('INCLUDE','');  
+  INCLUDE=MSVCDir+'\INCLUDE;'+SDK+'INCLUDE;'+INCLUDE;
+    
+  err=setenv("INCLUDE",INCLUDE);
+  if (err == %F) then bOK=%F,return,end
+  
+  LIB=getenv('LIB','');  
+  LIB=MSVCDir+'\LIB;'+SDK+'lib;'+LIB;
+  err=setenv("LIB",LIB);
+  if (err == %F) then bOK=%F,return,end
+  
+  bOK=%T
+else
+  bOK=%F;
+end
+endfunction
+//-----------------------------------------------------------------------------
+
 
 
 function bOK=setmsvc100express()
