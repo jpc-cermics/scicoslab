@@ -1,11 +1,10 @@
 ######################################################################
 #                                                                    #
-#                           Moca                                     #
+#                           ScicosLab                                #
 #                                                                    #
 #          Pierre Weis, INRIA Rocquencourt                           #
-#          Frédéric Blanqui, projet Protheo, INRIA Lorraine          #
 #                                                                    #
-#  Copyright 2005-2008,                                              #
+#  Copyright 2010-2011,                                              #
 #  Institut National de Recherche en Informatique et en Automatique. #
 #  All rights reserved.                                              #
 #                                                                    #
@@ -27,115 +26,69 @@
 # Simpy write at the end of your Makefile:
 # include path_to_Caml.mk/Caml.mk
 
-# This Makefile uses three Makefile variables to be defined locally, in each
-# directory:
-# - SUB_DIRS: the list of sub-directories of the current directory,
-# - CAML_GENERATED_FILES: the list of files to be removed in the target
-#   [clean_all], in case we need to clean everything.
-# - CAML_FILES: the list of files used to compute the dependencies,
-#
-# SUB_DIRS and CAML_GENERATED_FILES must be bound manually in each directory.
-# In contrast, CAML_FILES is defined ``semi-automatically'' as follows:
-#
-# Normally, the shared Objs.mk file defines the list of byt object files for
-# the current directory (listed in linking order) in two Makefile variables:
-#
-#<current directory name>_BYT_OBJS=\
-# mdl_compile.cmo\
-#
-#<current directory name>_CAML_FILES=\
-# mdl_compile.mli\
-# $(<current directory name>_BYT_OBJS:.cmo=.ml)
-#
-# So that CAML_FILES is simply defined as:
-#CAML_FILES=$(<current directory name>_BYT_OBJS)
+.PHONY: default all bin byt clean clean-all clean-spurious configure depend test
 
-.PHONY: all bin byt clean cleandir clean-all configure depend beforedepend
-
-# Main target
+# Main targets
 all: byt bin
 
 # Generic clean up
-cleandir:
-	$(RM) *.cm[ioxa] *.cmxa *.o *.a \
-	 *~ .*~ a.out *.output *.annot *.obj .\#*
+EXT_TO_CLEAN=.cm* .o .a .annot .output .obj .lib
 
-clean:: cleandir
+clean::
+	@for EXT in $(EXT_TO_CLEAN); do\
+	  find . -name "*$$EXT" -exec $(RM) "{}" \; ;\
+	done
+
+SPURIOUS_EXT_TO_CLEAN=*~ .*~ a.out .\#*
+
+clean-spurious:
+	@for EXT in $(SPURIOUS_EXT_TO_CLEAN); do\
+	  find . -name "$$EXT" -exec $(RM) "{}" \; ;\
+	done
 
 clean-all::
-	$(MAKE) clean
-	$(RM) $(CAML_GENERATED_FILES)
+	$(MAKE) clean &&\
+	$(MAKE) clean-spurious &&\
+	$(RM) $(CAML_GENERATED_FILES) &&\
 	$(MAKE) depend
 
 configure:: cleandir
 
 # Rebuilding dependencies
-depend:: beforedepend
-	$(CAMLC_DEP) $(CAML_FILES) > .depend
-
-beforedepend: $(CAML_GENERATED_FILES)
-
-clean clean-all depend test::
-	@if test -n "$(SUB_DIRS)"; then\
-	  for i in $(SUB_DIRS); do\
-	    (echo "--> $$i" &&\
-	     cd $$i && $(MAKE) $@ &&\
-	     echo "<-- $$i") || exit 2;\
-	  done;\
-	fi
+depend:: $(CAML_FILES)
+	$(CAML_DEP) $(CAML_INCLUDES) $(CAML_FILES) > .depend
 
 # Compilation rules
 .SUFFIXES:
-.SUFFIXES: .cmx .cmxa .cmo .cmi .cma .ml .mli .mlin .mliin .mlm .mlms .mll .mly .obj
-.SUFFIXES: .htm .html .shtml .data .1 .man
+.SUFFIXES: .cmx .cmxa .cmo .cmi .cma .ml .mli .mll .mly .mlin .mliin
 
 .ml.cmo:
-	$(CAMLC_BYT) -c $<
+	@echo "compiling $<"
+	@$(CAML_BYT) -c $<
+
 .mli.cmi:
-	$(CAMLC_BYT) -c $<
+	@echo "compiling $<"
+	@$(CAML_BYT) -c $<
 
 .ml.cmx:
-	$(CAMLC_BIN) -c $<
+	@echo "compiling $<"
+	@$(CAML_BIN) -c $<
 
 .mll.ml:
-	$(CAMLC_LEX) $<
+	$(CAML_LEX) $<
 
 .mly.ml:
-	$(CAMLC_YAC) $<
+	$(CAML_YAC) $<
 
 .mly.mli:
-	$(CAMLC_YAC) $<
-
-.mlm.ml:
-	$(MOCAC) $<
-
-.mlm.mli:
-	$(MOCAC) $<
-
-.mlms.ml:
-	$(MOCAC) $<
-
-.mlms.mli:
-	$(MOCAC) $<
-
-.data.html:
-	$(RM) $@
-	$(HTMLC) -i $< -o $@
-
-.shtml.html:
-	$(RM) $@
-	$(HTMLC) -i $< -o $@
-
-.html.htm:
-	$(RM) $@
-	$(HTMLC) -i $< -o $@
-
-.man.1:
-	$(RM) $@
-	$(HTMLC) -f $< -t $@
+	$(CAML_YAC) $<
 
 .mlin.ml:
-	$(RM) $@
+	$(RM) $@ &&\
+	$(HTMLCCONF) -i $< -o $@
+
+.mliin.mli:
+	$(RM) $@ &&\
 	$(HTMLCCONF) -i $< -o $@
 
 include .depend
