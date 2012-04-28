@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2011 - Francois Vogel
+#  Copyright (C) 2004-2012 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -23,108 +23,6 @@
 #
 # See the file scipad/license.txt
 #
-
-##########################################################################
-# Flags to trim Scipad to the host environment
-# (host computer OS, underlying Tcl/Tk version...)
-
-
-# On Vista (osVersion is 6.0) there is bug 2672 which happens with the 8.4
-# series of Tcl/Tk only
-# This flag allows for easy checking whether the workaround for this
-# bug must be geared in or not
-
-if {$tcl_platform(platform) == "windows" && $tcl_platform(osVersion) == "6.0" && !$Tk85} {
-    # don't use the -parent option in tk_get*File
-    set bug2672_shows_up true
-} else {
-    # use the -parent option in tk_get*File
-    set bug2672_shows_up false
-}
-
-
-# On Linux with Tk8.5, there is bug 2776 which prevents from choosing
-# multiple files in the tk_getOpenFile dialog
-# This is a Tk bug, see the full details at:
-# http://sourceforge.net/tracker/index.php?func=detail&aid=1904322&group_id=12997&atid=112997
-# Here is the workaround - This should be removed when Tk bug 112997 gets
-# fixed in Tk 8.5.x or at least it should be tuned so that it is geared
-# in only for Tk 8.5.0 -> Tk 8.5.x but not in Tk 8.5.y with y > x
-
-if {$tcl_platform(platform) == "unix" && $Tk85} {
-    # gear in the workaround for Tk bug 112997
-    option add *__tk_filedialog*takeFocus 0
-} else {
-    # nothing to do
-}
-
-
-# Hide/show Modelica annotations is based on text elision
-# This does not work correctly in any Tcl/Tk version at least up to 8.4.19,
-# 8.5.8 and 8.6.0 beta 3
-# In 8.4.x : there is no concept of display char, therefore moving the cursor
-#            does move it inside elided text while this text is not visible,
-#            thus making the user think the cursor has disappeared
-# In 8.5.x and 8.6.x : there is a concept of elided text but moving the
-#            cursor inside it may freeze the Tk interpreter. This is a
-#            showstopper for the show/hide annotations feature
-
-set Tkbug3021557_shows_up true
-
-
-# End of flags to trim Scipad to the host environment
-# (host computer OS, underlying Tcl/Tk version...)
-##########################################################################
-
-
-##########################################################################
-# Flags to trim Scipad to the host Scilab version
-
-# On Windows the cursor blink was once disabled because of what is explained at
-# http://groups.google.fr/group/comp.soft-sys.math.scilab/browse_thread/thread/b07a13adc073623d/b4e07072205c0435
-# On Linux the cursor blink was once disabled because of bug 865 (originated in
-# bug 473)
-# now both issues have been fixed, therefore:
-
-set cursorblink true
-
-
-# The break command can only be used with Scilab versions having bug 2384 fixed
-# Currently (26/08/07), this is done in svn trunk and BUILD4 branches
-# but nowhere else, e.g. in Scicoslab
-# Checked again (19/09/08) in scilab-gtk-4.2: it is fixed (thus also in Scicoslab)
-# The flag below allows for easy adjustment of Scipad to Scilab versions,
-# especially with backported Scipad versions in mind
-# Bug 2384 in fact fixes the sync seq options of ScilabEval (interruptibility)
-
-set bug2384_fixed true
-
-
-# The debugger has been broken by the operational team of the Scilab Consortium
-# and they could not fix the situation on time for Scilab 5 release, despite
-# Scilab 5 has been delayed more than one year. Their desperate request is that
-# the debugger be unplugged from Scilab 5...
-
-if {$Scilab5 && !$standaloneScipad} {
-    set bug2789_fixed false
-} else {
-    # Scilab 4.x, Scilab-Gtk, any Scicoslab, or stand-alone Scipad
-    set bug2789_fixed true
-}
-
-
-# There are other bugs, such as:
-#
-#   2226 (concurrent launch of many Scipad): Fixed in trunk, not fixed in BUILD4
-#        nor in scilab-gtk as of 26/08/07, nor in scilab-gtk-4.2, nor in Scicoslab-4.3
-#        04/07/09: Indeed the fix for 2226 is based on exists("SCIPADISSTARTING","nolocal")
-#        which is available only in Scilab 5 environment
-#
-# but there is no workaround implemented in Scipad for them, therefore no flag here
-
-# End of flags to trim Scipad to the host Scilab version
-##########################################################################
-
 
 ##########################################################################
 # Saved preferences
@@ -286,12 +184,32 @@ set applicationname "Scipad"
 set Scheme scilab
 set ColorizeIt true ;# NOT common to all textareas: refreshed with $listoffile("$ta",colorize) everytime it's needed
 
-# by default, the cursor in textareas is the insert cursor
+# Insert cursors
+# By default, the insert cursor in textareas is the I-shaped cursor
+# The block cursor is emulated in Tk 8.4 (result is not very good),
+# but it is a real block cursor in Tk 8.5
+# In Tk 8.4:
+#   I-cursor has     -insertwidth $textinsertcursorwidth
+#                    -insertborderwidth $textinsertcursorborderwidth
+#                    -insertbackground $CURCOLOR
+#   Block cursor has -insertwidth $textreplacecursorwidth
+#                    -insertborderwidth $textreplacecursorborderwidth
+#                    -insertbackground $CURCOLOR
+# In Tk 8.5:
+#   I-cursor and block cursor both have
+#                    -insertwidth $textinsertcursorwidth
+#                    -insertborderwidth $textinsertcursorborderwidth
+#                    -insertbackground $CURCOLOR
+#   and I-cursor is     -blockcursor false
+#       Block cursor is -blockcursor true
+#   The I-cursor width in pixels is $textinsertcursorwidth
+#   The block cursor width in pixels is (pixels occupied by 1 character
+#                                        + $textinsertcursorwidth)
 set textinsertmode true
 set textinsertcursorwidth 3         ; # in pixels
-set textinsertcursorborderwidth 2   ; # in pixels
-set textreplacecursorwidth 6        ; # in pixels
-set textreplacecursorborderwidth 0  ; # in pixels
+set textinsertcursorborderwidth 2   ; # in pixels, inside $textinsertcursorwidth
+set textreplacecursorwidth 6        ; # in pixels (only used if {!$Tk85})
+set textreplacecursorborderwidth 0  ; # in pixels, inside $textreplacecursorborderwidth (only used if {!$Tk85})
 
 # Drag and drop feature initial state
 set mouseoversel false
@@ -448,12 +366,40 @@ if {[catch {package require msgcat}] == 0} {
     proc mcmax {args} {return [eval "::msgcat::mcmax $args"]}
 }
 
+
 # drag and drop capability using TkDnD
+
 if { [catch {package require tkdnd}] == 0 } {
-    # package is present and loaded
+    # package could be loaded from somewhere
+    # (i.e. it is available from outside of Scipad)
     set TkDnDloaded true
 } else {
-    set TkDnDloaded false
+    # try to load the tkdnd package provided with Scipad
+    # (only for Windows, and only 32 bits version is
+    # available)
+    if {$tcl_platform(platform) eq "windows"} {
+        lappend ::auto_path [file join $sourcedir tkdnd win32]
+        if { [catch {package require tkdnd}] == 0 } {
+            # package could be loaded
+            # (and Scipad is running in a 32 bits Scilab environment)
+            set TkDnDloaded true
+        } else {
+            # remove the path and any info for 32 bits package
+            # unfortunately no 64 bits tkdnd is available for now
+            #  package forget  is needed for an upcoming  package require
+            # to succeed since it failed previously in folder win32
+            # because of wrong architecture
+            package forget tkdnd
+            set ::auto_path [lreplace $::auto_path end end]
+            set TkDnDloaded false
+        }
+    } else {
+        # Linux or MacOSX environment
+        # the tkdnd package is supposed to be either provided with Scilab
+        # or installed separately (Scicoslab solution)
+        # in either case,  package require  above should have succeeded
+        set TkDnDloaded false
+    }
 }
 
 
@@ -490,7 +436,8 @@ if { [catch {package require http}] == 0 } {
 #        none of these packages are  package required  here because they
 #        are sourced in scipad.tcl
 #    registry (only on Windows - on other OSs this is not a dependency)
-#        this package is not distributed with Scicoslab, only with Scilab
+#        this package is not distributed with Scicoslab, neither with
+#        Scilab-5.4.0-alpha-1 (but it was up to Scilab-5.3.3)
 #        it is therefore distributed with Scipad
 #        however this is a package distributed in binary form
 #        Linux: the package is not needed and is completely ignored
@@ -499,19 +446,55 @@ if { [catch {package require http}] == 0 } {
 # note that  namespace import ::autoproxy::*  is not done here because the
 # fully qualified proc names are always used
 if {$tcl_platform(platform) eq "windows"} {
-    if {$tcl_platform(wordSize) == 4} {
-        # 4 bytes is 32 bits
-        lappend ::auto_path [file join $sourcedir proxy registry_win32]
+    if { [catch {package require registry}] == 0 } {
+        # package could be loaded from somewhere
+        # (i.e. it is available from outside of Scipad)
+        set registryloaded true
     } else {
-        # 64 bits ($tcl_platform(wordSize) is probably 8)
-        lappend ::auto_path [file join $sourcedir proxy registry_win64]
+        # try to load the registry package provided with Scipad
+        # here one must guess if the 32 bits or 64 bits version of
+        # the package shall be loaded
+        # decision based on  if {$tcl_platform(wordSize) == 4}
+        # does not make it: $tcl_platform(wordSize) is 4 even when
+        # running a 64 bits version of Scilab in a 64 bits OS (Vista)
+        # reason unknown.
+        # Perhaps tcl_platform(pointerSize) could help, but this is not
+        # available in Tcl 8.4
+        # In any case, first:
+        # try the 32 bits package provided with Scipad
+        lappend ::auto_path [file join $sourcedir proxy registry_win32]
+        if { [catch {package require registry}] == 0 } {
+            # package could be loaded
+            # (and Scipad is running in a 32 bits Scilab environment)
+            set registryloaded true
+        } else {
+            # remove the path and any info for 32 bits package, and
+            # try the 64 bits package provided with Scipad
+            #  package forget  is needed for the next  package require  to
+            # succeed since it failed previously in folder registry_win32
+            # because of wrong architecture (specifically: Scilab x64 is
+            # running in a 64 bits platform, and attempt was made to load
+            # the 32 bits registry package). It tried to load the 32 bits
+            # package, and still knows the package ifneeded info, which
+            # must be removed before trying to load the 64 bits version of
+            # the registry package
+            package forget registry
+            set ::auto_path [lreplace $::auto_path end end]
+            lappend ::auto_path [file join $sourcedir proxy registry_win64]
+            if { [catch {package require registry}] == 0 } {
+                # package could be loaded
+                # (and Scipad is running in a 64 bits Scilab environment)
+                set registryloaded true
+            } else {
+                set registryloaded false
+            }
+        }
     }
-}
-if { [catch {package require registry}] == 0 } {
-    # package could be loaded (in particular, no platform (32/64 bits) mismatch)
-    set registryloaded true
 } else {
-    set registryloaded false
+    # package is not needed on Linux, let's say it's available
+    # otherwise flags depending on $registryloaded, such as
+    # $internetpackagesloaded, will get later a wrong value
+    set registryloaded true
 }
 
 if {$httploaded && $registryloaded} {

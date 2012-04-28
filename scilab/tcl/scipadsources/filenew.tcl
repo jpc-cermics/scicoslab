@@ -50,6 +50,7 @@ proc filesetasnew {{checkforrestorelayoutrunning "checkit"}} {
     set listoffile("$ta",displayedname) [mc "Untitled"]$winopened.sce
     set listoffile("$ta",new) 1
     set listoffile("$ta",thetime) 0
+    set listoffile("$ta",disksize) 0
     set listoffile("$ta",language) "scilab"
     setlistoffile_colorize $ta ""
     set listoffile("$ta",readonly) 0

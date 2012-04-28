@@ -39,7 +39,8 @@ Many thanks for your reports! Enjoy!
  On Vista this happens sooner than on XP, i.e. as soon as watching
  d=rand(1,234) for instance (while d=rand(1,233) is still OK). The limit
  seems to be the 32k boundary (counting pixels used to display the string)
- This is Tk bug 1449858.
+ This is Tk bug 1449858:
+ http://sourceforge.net/tracker/?func=detail&aid=1449858&group_id=12997&atid=112997
 
 -watching a list containing a list with an undefined
  element resets the watched variable to an empty list (perhaps proc
@@ -160,20 +161,6 @@ See http://bugzilla.scilab.org/show_bug.cgi?id=6807#c1
  This is Tk bug 1449858.
 
 -the encoding setting sometimes unexpectedly switches to utf-8. Can't reproduce.
-
--missing modified line tag in the following case:
-  . fresh scipad, no previous session layout
-  . ctrl+alt+(shift+)2 to tile vertically the initial textarea
-  . type any character in the new tile (the modified line tag shows up in both
-    tiles)
-  . push the close button of the tile
-  ---> the modified line tag is not shown in the initial tile
- This is due to $ta mark next $i in proc getmarknames_onepeer not returning the
- expected mark (while $ta mark names does), i.e. this is Tk bug #3288113:
- http://sourceforge.net/tracker/?func=detail&aid=3288113&group_id=12997&atid=112997
-
--With Scilab 5 only, quitting Scilab does not ask for saving modifications opened
- in Scipad. This is Scilab 5 bug 9798: http://bugzilla.scilab.org/show_bug.cgi?id=9798
 
 
 -------------------------------------------------------------------------------
@@ -346,6 +333,11 @@ See http://bugzilla.scilab.org/show_bug.cgi?id=6807#c1
         endfunction
      warning: don't forget to add this function in the debugger_fun_ancillaries
      list! (perhaps rename it to avoid potential name collision)
+
+-use type 0 in FormatStringsForWatch ?
+ see:
+   http://bugzilla.scilab.org/show_bug.cgi?id=4813
+   http://bugzilla.scilab.org/show_bug.cgi?id=10307
 
 
 -------------------------------
@@ -625,7 +617,7 @@ http://groups.google.fr/group/comp.soft-sys.math.scilab/browse_thread/thread/ff7
  use it instead of the built-in editor
  Obs.: exec-ing the Scipad's editor function makes the scinotes button run
        Scipad (as desired) and no longer scinotes
-       but addind this simple exec in the .start does not work
+       but adding this simple exec in the .start does not work
 
 -Add a "Console show" checkbox in the system menu of Scipad (even when not
  running standalone):  http://wiki.tcl.tk/1006
@@ -654,9 +646,20 @@ http://groups.google.fr/group/comp.soft-sys.math.scilab/browse_thread/thread/ff7
  but this should probably be done in the status bar and not in a tooltip,
  see proc showinfo_menu_file, showinfo_menu_wind
 
--re-implement some text widget native bindings, such as control-t (reverse the
- order of the two characters to the right of the insertion cursor) and control-k
- (delete from the insertion cursor to the end of its line)
+-make <MouseWheel> work when focus is in the entry widget of the incremental
+ search toolbar, or when the find/replace dialog is open
+
+-create a 64 bits tkdnd dll and make it available in Scipad
+
+-(once Scipad 8.70 gets released) update
+   http://sourceforge.net/p/scipad/wiki/32%20bits%20vs%2064%20bits
+ since Scipad now distributes tkdnd for win32
+
+-"offLine" was renamed to "offline" in Scilab 5.4.0:
+http://gitweb.scilab.org/?p=scilab.git;a=commitdiff;h=b4632428214c737bd047d54808fa25dba6c38706
+ The old spelling is however still supported, therefore Scipad should
+ probably NOT implement this change right now, otherwise compatibility
+ with older Scilab versions would be lost
 
 
 -------------------------------------------------------------------------------
@@ -796,7 +799,7 @@ http://groups.google.fr/group/comp.soft-sys.math.scilab/browse_thread/thread/ff7
  length of the scroll box changes. 
  This is actually fixed in Tk 8.5: http://www.tcl.tk/cgi-bin/tct/tip/155.html
  No workaround available in 8.4, this is a deep Tk core issue.
- On Windows, both Scicoslab-4.4 and Scilab-5 no use Tcl/Tk 8.5.
+ On Windows, both Scicoslab-4.4 and Scilab-5 now use Tcl/Tk 8.5.
  ON Linux, Tcl/Tk is not provided with the Sci* distribution, and old systems
  might still have Tcl/Tk 8.4.
 
@@ -813,12 +816,12 @@ http://groups.google.fr/group/comp.soft-sys.math.scilab/browse_thread/thread/ff7
  Since Scicoslab-4.4 uses Tcl/Tk 8.5.9, this is no longer an issue (I checked).
  Only Scilab 5.3.0 to 5.3.3 (uses Tcl/Tk 8.5.2) are still impacted.
 
-- Dropping a lot of files (a few hundreds) on Scipad may hang Scipad. Beware
-  when dropping directories since their contents are opened recursively!
-  --> The fix implemented limits the number of files that Scipad accepts to open
-      simultaneously. The arbitrary limit is choosen to be 100 files.
-      Notwithstanding this fix, the underlying cause for the slowdown when
-      opening many files is not clear nor fixed.
+-Dropping a lot of files (a few hundreds) on Scipad may hang Scipad. Beware
+ when dropping directories since their contents are opened recursively!
+ --> The fix implemented limits the number of files that Scipad accepts to open
+     simultaneously. The arbitrary limit is choosen to be 100 files.
+     Notwithstanding this fix, the underlying cause for the slowdown when
+     opening many files is not clear nor fixed.
 
 -Improve further the regexps for continued lines detection, the goal being
  to detect only legal (in the Scilab parser sense) continued lines.
@@ -863,6 +866,6 @@ http://groups.google.fr/group/comp.soft-sys.math.scilab/browse_thread/thread/ff7
   -insertunfocussed for text widgets (TIP #197) - would be quite useful when
       Scipad is used by plotprofile (currently, the line clicked in the
       graphics window is highlighted in Scipad, but it cannot be seen unless
-      the user gives the focus to Scipad
+      the user gives the focus to Scipad)
   check out the list of 8.6 features at:
   http://www.slideshare.net/activestate/tcl-86features

@@ -39,6 +39,7 @@ set listoffile("$ta",fullname)       "[mc "Untitled"]$winopened.sce"
 set listoffile("$ta",displayedname)  "[mc "Untitled"]$winopened.sce"
 set listoffile("$ta",new)            1; # is not an opened file from disk
 set listoffile("$ta",thetime)        0; # set the time of the last modify
+set listoffile("$ta",disksize)       0; # set the size of the file on disk
 set listoffile("$ta",readonly)       0; # file can be written
 set listoffile("$ta",binary)         0; # file is text (not binary)
 set listoffile("$ta",language)       "scilab"; 

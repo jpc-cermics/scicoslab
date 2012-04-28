@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2011 - Francois Vogel
+#  Copyright (C) 2004-2012 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -55,7 +55,7 @@
                     Modified by Scilab Consortium.\n\
                     Revised by Enrico Segre 2003-2006.\n\
                     Miscellaneous improvements, particularly debug tools,\
-                    by François Vogel 2004-2011."
+                    by François Vogel 2004-2012."
 ::msgcat::mcset en_us credits_message \
                     "Credits:\n\
                      - Georgios Petasis (tkdnd, toolbar)\n\
@@ -70,8 +70,8 @@
                        borrowed several implementation ideas."
 ::msgcat::mcset en_us credits_translations_message \
                     "Translations credits:\n\
-                     - Italian by Enrico Segre 2010\n\
-                     - French by François Vogel 2011\n\
+                     - Italian by Enrico Segre 2003-2010\n\
+                     - French by François Vogel 2004-2012\n\
                      - Swedish by Gunnar Lindholm 2005\n\
                      - Norwegian by Torbjørn Pettersen 2005\n\
                      - German by Dirk Reusch 2005-2010\n\

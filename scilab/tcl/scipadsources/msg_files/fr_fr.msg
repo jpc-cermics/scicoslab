@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2011 - Francois Vogel
+#  Copyright (C) 2004-2012 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -25,7 +25,7 @@
 #
 
 # Scipad texts in French by Francois Vogel
-# in sync at least with v8.67
+# in sync at least with v8.69
 
 
 # commons
@@ -549,7 +549,7 @@
                    "Créé par Joseph Acosta, joeja@mindspring.com.\n\
                     Modifié par le Consortium Scilab.\n\
                     Amélioré par Enrico Segre 2003-2006.\n\
-                    Améliorations diverses, dont outils de débug, par François Vogel 2004-2011."
+                    Améliorations diverses, dont outils de débug, par François Vogel 2004-2012."
 ::msgcat::mcset fr_fr credits_message \
                     "Remerciements :\n\
                      - Georgios Petasis (tkdnd, toolbar)\n\
@@ -564,8 +564,8 @@
                        a emprunté plusieurs idées d'implémentation."
 ::msgcat::mcset fr_fr credits_translations_message \
                     "Traductions :\n\
-                     - Italien, Enrico Segre 2010\n\
-                     - Français, François Vogel 2011\n\
+                     - Italien, Enrico Segre 2003-2010\n\
+                     - Français, François Vogel 2004-2012\n\
                      - Suédois, Gunnar Lindholm 2005\n\
                      - Norvégien, Torbjørn Pettersen 2005\n\
                      - Allemand, Dirk Reusch 2005-2010\n\
@@ -656,6 +656,7 @@
     ::msgcat::mcset fr_fr "Convert &each selected tab into spaces" "Con&vertir chaque tabulation sélectionnée en espaces"
     ::msgcat::mcset fr_fr "Convert each selected group of spaces into &one tab" "Convertir chaque &groupe d'espaces sélectionnés en une tabulation"
     ::msgcat::mcset fr_fr "Remove trailing blan&ks in selection" "Su&pprimer les blancs en fin de sélection"
+    ::msgcat::mcset fr_fr "Transpose two c&haracters" "Transposer deux caract&ères"
     ::msgcat::mcset fr_fr "ROT&13 selection" "ROT&13 sur la sélection"
     ::msgcat::mcset fr_fr "Turn &single to double quoted string in selection" "Convertir les guillemets simples s&électionnés en guillemets doubles"
     ::msgcat::mcset fr_fr "Selection to upper case" "Mettre la sélection en majuscules"

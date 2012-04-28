@@ -149,6 +149,8 @@ proc createmenues {} {
                [ca convertspacestotabsinsel]"
     eval "$pad.filemenu.edit add command [me "Remove trailing blan&ks in selection"] \
                [ca removetrailingblanksinsel]"
+    eval "$pad.filemenu.edit add command [me "Transpose two c&haracters"] \
+               [ca transposechars]"
     $pad.filemenu.edit add separator
     eval "$pad.filemenu.edit add command [me "ROT&13 selection"] \
                [ca rot13substitute]"

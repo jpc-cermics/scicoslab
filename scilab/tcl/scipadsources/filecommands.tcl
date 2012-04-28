@@ -98,7 +98,10 @@
 #       1: file is detected to be a binary file (note this detection may fail)
 #
 #     $listoffile("$ta",thetime)
-#       Time of the last file modification on disk
+#       Time of the last file modification on disk by Scipad
+#
+#     $listoffile("$ta",disksize)
+#       Size of the file on disk when last opened or saved by Scipad
 #
 #     $listoffile("$ta",language)
 #       Language scheme. Currently can be scilab, xml, modelica or none

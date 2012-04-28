@@ -436,7 +436,8 @@ proc openfile {file {tiledisplay "currenttile"} {encodingtouse ""}} {
                     set fileisbin [fileisbinary $file]
                     notopenedfile $file $fileisbin  ; # increments $winopened
                     set ta $pad.new$winopened
-                    set listoffile("$ta",thetime) [file mtime $file]
+                    set listoffile("$ta",thetime)  [file mtime $file]
+                    set listoffile("$ta",disksize) [file size  $file]
                     set listoffile("$ta",new) 0
                     # unless otherwise specified, use the encoding selected in the options/encoding menu
                     # check also that $encodingtouse matches a known encoding, if not (partial install
@@ -461,7 +462,8 @@ proc openfile {file {tiledisplay "currenttile"} {encodingtouse ""}} {
             } else {
                 notopenedfile $file 0  ; # increments $winopened
                 set ta $pad.new$winopened
-                set listoffile("$ta",thetime) 0
+                set listoffile("$ta",thetime)  0
+                set listoffile("$ta",disksize) 0
                 set listoffile("$ta",new) 1
                 set listoffile("$ta",eolchar) [platformeolchar]
                 set listoffile("$ta",binary) 0

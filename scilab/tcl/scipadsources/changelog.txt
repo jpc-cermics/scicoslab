@@ -1,6 +1,40 @@
-Francois VOGEL, 02/11/11
+Francois VOGEL, 28/04/12
   * Automatic conversion to the ScicosLab environment
-  * version --> 8.68-Scicoslab
+  * version --> 8.70-Scicoslab
+
+Francois VOGEL, 28/04/12
+ * version --> 8.71
+
+Francois VOGEL, 22/01/12
+ * Fixed bug with block selection: the starting place was difficult to set
+   properly when in word wrap mode
+ * Fixed non working incremental search with special characters, e.g. "ini
+ * Bug fixed and better efficiency in showing the green/yellow modified
+   lines tags, since I fixed Tk bugs 3288113 and 3288121 about marks in the
+   text widget
+ * Hide/show Modelica annotations can now be selected in the options menu
+   since I fixed Tk bug 3021557 concerning text elision
+ * tkdnd is now distributed with Scipad (win32 only)
+ * Pushed copyrights to 2012
+ * version --> 8.70
+
+Francois VOGEL, 18/12/11
+ * Fixed non detection of changes of file on disk: file content may change
+   even if the modified time does not (happens at least for Thunderbird
+   log file) -> file size must be checked
+ * Fixed: new Scipad version availability check failed:
+     . in any 64 bits Windows environment not providing the registry
+       package, such as Scilab-5.4.0-alpha-1
+     . in any Linux environment, due to wrong dependency on the registry
+       package
+ * Improved usability of incremental search feature:
+     . preselect the search term when the dialog shows up
+     . preselect the search term when finding next/previous
+     . removed bell ringing when the search wraps
+     . launch search only when the user finished typing instead of after
+       each character typed
+ * Added feature "Transpose characters" (control-t)
+ * version --> 8.69
 
 Francois VOGEL, 02/11/11
  * Fixed ticket #13 (emacs bindings mixed with mac-pc bindings)

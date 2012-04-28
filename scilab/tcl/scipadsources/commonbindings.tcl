@@ -35,7 +35,6 @@ bind all <Alt-H> {}
 # edit while debug are correctly treated
 #bind Text <Control-h> {backspacetext}
 bind Text <Control-k> {}
-bind Text <Control-t> {}
 bind Text <Control-i> {}
 bind Text <Control-f> {} ; # avoids selection deletion on find box open
 

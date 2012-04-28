@@ -440,6 +440,7 @@ proc byebyeta {textarea forceexit} {
         unset listoffile("$textarea",displayedname)
         unset listoffile("$textarea",new)
         unset listoffile("$textarea",thetime)
+        unset listoffile("$textarea",disksize)
         unset listoffile("$textarea",language)
         unset listoffile("$textarea",colorize)
         unset listoffile("$textarea",readonly)

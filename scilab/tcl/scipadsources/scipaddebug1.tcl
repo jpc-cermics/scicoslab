@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2011 - Francois Vogel
+#  Copyright (C) 2004-2012 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -30,48 +30,6 @@
 
 
 #############
-# Detect Tcl and Tk versions and set global flags to true if versions are >= 8.5
-#                                                     and if versions are >= 8.6
-#
-# This is used to improve Scipad when used with recent Tcl/Tk without
-# preventing its use with older ladies
-#
-# Note that if, say, $Tk86 is assessed to be true below, then $Tk85 will be as well.
-# Therefore tests such as  if {$Tk85} {dostuff}  must be understood as "if Tk version
-# is *_at_least_ 8.5_*, then dostuff (as opposed to exact 8.5 version checking)
-#
-# ex of 8.5 use: a. -strictlimits option in find/replace
-#                b. -stretch always option for panedwindows
-#                c. proc timestamp uses clock milliseconds
-#                d. peer text widgets are used when splitting
-#                e. Tk bug 1169429 (relative to cursor blinking) is fixed, workaround hack removed
-#                f. -topmost option of toplevels used also on Linux
-#                g. string reverse (TIP #272) is used during undo/redo, improving performance drastically
-#                h. the replace cursor is a nice looking block cursor
-#
-# ex of 8.6 use: a. bug fixed: events name changed for <Left> and <Right> keys Text class bindings
-
-if { [package vcompare $tcl_version 8.5] >= 0 } {
-    set Tcl85 1
-} else {
-    set Tcl85 0
-}
-if { [package vcompare $tk_version 8.5] >= 0 } {
-    set Tk85 1
-} else {
-    set Tk85 0
-}
-if { [package vcompare $tk_version 8.6] >= 0 } {
-    set Tk86 1
-} else {
-    set Tk86 0
-}
-
-# End of Tcl/Tk versions detection
-#############
-
-
-#############
 # Debug settings for RamDebugger
 
 # Don't forget to set this setting to no before committing!
@@ -90,56 +48,6 @@ catch {
 }
 
 # End of debug settings for RamDebugger
-#############
-
-
-#############
-# Debug settings in case Scipad is launched outside of Scilab, e.g. from wish
-
-# Warning: "sync" "seq" option is mandatory so that colorization
-#          works with scipad somefile.sci
-if {[catch {ScilabEval ";" "sync" "seq"}] != 0} {
-
-    # Define ScilabEval to a void function, if it is unknown. This is
-    # useful in order to run scipad outside of scilab (e.g. to debug it)
-    proc ScilabEval args {
-        # catched because may be called before the main window is ready
-        # to display the message, or before the localization procs such
-        # as mc are sourced
-        catch {showinfo [mc "NOT CONNECTED TO SCILAB"]}
-        puts $args
-    }
-    set sciprompt 0
-
-    # hide the superfluous toplevel created by wish by default
-    wm withdraw .
-
-    # show the console in a fixed screen position and size
-    if {$tcl_platform(platform) != "unix"} {
-        console show
-        console eval {wm geometry . 80x25+0+0}
-        console title "Scipad debug"
-    }
-
-    # give a value to tmpdir (when Scipad is launched from Scilab,
-    # this is done in scipad.sci)
-    set tmpdir $env(SCIHOME)
-
-    # deiconify now with no need to have Scilab running since
-    # ScilabEval "TCL_EvalStr(\"wm deiconify $pad\",\"scipad\")" "seq"
-    # at the end of scipad.tcl won't run - anyway, dynamickeywords is
-    # not executed
-    after idle {wm deiconify $pad}
-
-    set standaloneScipad true
-
-} else {
-
-    set standaloneScipad false
-
-}
-
-# End of debug settings in case Scipad is launched outside of Scilab, e.g. from wish
 #############
 
 
@@ -169,6 +77,7 @@ set backgroundtasksallowed true
 
 # End of debug settings for the background tasks
 #############
+
 
 #############
 # Debug settings to trace when certain variables are changed

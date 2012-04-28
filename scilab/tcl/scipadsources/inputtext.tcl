@@ -442,6 +442,44 @@ proc inserttab {w} {
     set buffermodifiedsincelastsearch true
 }
 
+proc transposechars {} {
+# transpose the characters on either side of the insertion cursor in the
+# current textarea, unless the cursor is at the end of the line
+# in this case transpose the two characters to the left of the cursor
+# in any case, the cursor ends up to the right of the transposed characters
+# (this is a reimplementation of the native procedure ::tk::TextTranspose
+# from which this code is inspired and augmented)
+# the selection, if any, is cleared
+
+    set ta [gettextareacur]
+
+    set pos insert
+
+    # move the insert cursor just after the two chars to transpose
+    if {[$ta compare $pos != "$pos lineend"]} {
+        set pos [$ta index "$pos + 1 char"]
+    }
+
+    # abort if too close from the beginning of the textarea
+    if {[$ta compare "$pos - 1 char" == 1.0]} {
+        return
+    }
+
+    # abort if too close from the beginning of the line, i.e.
+    # don't transpose first character of a line with the last
+    # character of the previous line (my personal taste!)
+    if {[$ta compare "$pos - 2 char linestart" != "$pos linestart"]} {
+        return
+    }
+
+    set new [$ta get "$pos - 1 char"][$ta get  "$pos - 2 char"]
+
+    $ta tag remove sel 1.0 end
+    $ta tag add sel "$pos - 2 char" $pos
+    puttext $ta $new "forceinsert"
+
+}
+
 proc puttext {w text insertorreplace} {
 # input text $text in textarea $w
 # note: existing block selection, if any, gets collapsed in the process

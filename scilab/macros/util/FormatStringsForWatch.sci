@@ -117,6 +117,9 @@ function [svar,tysi,editable] = FormatStringsForWatch(var)
       //case by case
       select tvar
 
+//      case 0 then
+// <TODO> type 0 is not documented yet, see Scilab bug 10307
+
       case 1 then  // real or complex matrix
         [nr,nc] = size(var);
         if ~toolarge then

@@ -608,7 +608,8 @@ proc createnewemptytextarea {} {
     set listoffile("$ta",fullname) [mc "Untitled"]$winopened.sce
     set listoffile("$ta",displayedname) [mc "Untitled"]$winopened.sce
     set listoffile("$ta",new) 1
-    set listoffile("$ta",thetime) 0
+    set listoffile("$ta",thetime)  0
+    set listoffile("$ta",disksize) 0
     set listoffile("$ta",language) "scilab"
     setlistoffile_colorize $ta ""
     set listoffile("$ta",readonly) 0
@@ -666,7 +667,8 @@ proc createpeertextwidget {ta} {
     set listoffile("$newta",fullname) $listoffile("$ta",fullname)
     set listoffile("$newta",displayedname) $dispname
     set listoffile("$newta",new) $listoffile("$ta",new)
-    set listoffile("$newta",thetime) $listoffile("$ta",thetime)
+    set listoffile("$newta",thetime)  $listoffile("$ta",thetime)
+    set listoffile("$newta",disksize) $listoffile("$ta",disksize)
     set listoffile("$newta",language) $listoffile("$ta",language)
     set listoffile("$newta",colorize) $listoffile("$ta",colorize)
     set listoffile("$newta",readonly) $listoffile("$ta",readonly)

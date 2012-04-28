@@ -89,6 +89,7 @@ proc revertsaved {textarea {ConfirmFlag "ConfirmNeeded"}} {
 
         set unwritflag [fileunwritable $thefile]
         set modtimflag [file mtime $thefile]
+        set disksize   [file size $thefile]
         set binaryflag [fileisbinary $thefile]
         set eolchrflag [warnifchangedlineendings $textarea $thefile [getfilelineendingchar $thefile] $binaryflag]
         foreach ta [getfullpeerset $textarea] {
@@ -97,8 +98,9 @@ proc revertsaved {textarea {ConfirmFlag "ConfirmNeeded"}} {
             # by someone who has perversely turned it into a binary file
             set listoffile("$ta",binary) $binaryflag
             TextStyles $ta
-            set listoffile("$ta",eolchar) $eolchrflag
-            set listoffile("$ta",thetime) $modtimflag
+            set listoffile("$ta",eolchar)  $eolchrflag
+            set listoffile("$ta",thetime)  $modtimflag
+            set listoffile("$ta",disksize) $disksize
             setmodifiedlinetags $ta {}
         }
 
@@ -131,7 +133,8 @@ proc checkiffilechangedondisk {textarea} {
             # An a posteriori rationale: the decision whether to keep the version
             # on disk or the one in memory is itself the most recent editing action.
             foreach ta [getfullpeerset $textarea] {
-                set listoffile("$ta",thetime) [file mtime $listoffile("$textarea",fullname)]
+                set listoffile("$ta",thetime)  [file mtime $listoffile("$textarea",fullname)]
+                set listoffile("$ta",disksize) [file size  $listoffile("$textarea",fullname)]
                 # check [fileisbinary ] instead of $listoffile("$textarea",binary)
                 # to deal with the perverse case the external application
                 # changed the type of the file

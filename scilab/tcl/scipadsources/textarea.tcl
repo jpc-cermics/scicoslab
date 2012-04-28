@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2011 - Francois Vogel
+#  Copyright (C) 2004-2012 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -460,24 +460,9 @@ proc intmiddleind {ta low high} {
 }
 
 
-####
-# Here use a workaround since there seem to be a bug
-# in Tk with respect to $ta mark next $ind that apparently returns
-# only marks set in $ta from $ta, and not marks set from a peer
-# of $ta (BUG! marks should be shared between peers!)
-#
-# See:
-#   https://groups.google.com/group/comp.lang.tcl/browse_thread/thread/61e065bc28709f6f
-# and Tk bug 3288113:
-#   https://sourceforge.net/tracker/?func=detail&aid=3288113&group_id=12997&atid=112997
-# See also Tk bug 3288121:
-#   https://sourceforge.net/tracker/?func=detail&aid=3288121&group_id=12997&atid=112997
-#
-####
+if {!$Tkbug3288113_shows_up} {
 
-if {0} {
-
-    # use this when Tk bug 3288113 is fixed!
+    # This is used in recent Tk versions having bug 3288113 fixed!
 
 proc getmarknames {ta sta sto} {
 # return the list of all mark names in textarea $ta that can be
@@ -533,21 +518,31 @@ proc getmarknames {ta sta sto} {
 
 } else {
 
-    # use this until Tk bug 3288113 gets fixed!
+    # This is used in older Tk versions still exhibiting bug 3288113!
 
 proc getmarknames {ta sta sto} {
 # get all marks from text widget $ta and from all its peers,
 # and return a list without duplicates
 #
 # This should not be needed but due to Tk bug 3288113, unfortunately
-# one cannot count on $ta mark next $ind when $ta has peers from
+# one cannot count on  $ta mark next $ind  when $ta has peers from
 # which marks have been set
 # getmarknames_onepeer is called for each peer and the results from
 # all of them get merged
 # note1: getmarknames_onepeer is exactly getmarknames above for the
 #        case "Tk bug 3288113 fixed"
-# note2: getmarknames_onepeer is sometimes still not enough (see the
-#        BUGS file)
+# note2: getmarknames_onepeer is sometimes still not enough - test case:
+#        missing modified line tag in the following case:
+#          . fresh scipad, no previous session layout
+#          . ctrl+alt+(shift+)2 to tile vertically the initial textarea
+#          . type any character in the new tile (the modified line tag
+#            shows up in both tiles)
+#          . push the close button of the tile
+#         ---> the modified line tag is not shown in the initial tile
+#         This is due to $ta mark next $i in proc getmarknames_onepeer
+#         not returning the expected mark (while $ta mark names does),
+#         i.e. this is Tk bug #3288113:
+#         http://sourceforge.net/tracker/?func=detail&aid=3288113&group_id=12997&atid=112997
 
     set listofmarks [list ]
     foreach apeer [getfullpeerset $ta] {

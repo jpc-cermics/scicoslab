@@ -252,7 +252,8 @@ proc writesave {textarea nametosave} {
             resetmodified $textarea
             setsavedmodifiedline $textarea
             foreach ta [getfullpeerset $textarea] {
-                set listoffile("$ta",thetime) [file mtime $nametosave]
+                set listoffile("$ta",thetime)  [file mtime $nametosave]
+                set listoffile("$ta",disksize) [file size  $nametosave]
                 if {!$listoffile("$ta",binary)} {
                     set listoffile("$ta",readonly) $readonlyflag
                 } else {

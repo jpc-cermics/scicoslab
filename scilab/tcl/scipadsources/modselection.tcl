@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2011 - Francois Vogel
+#  Copyright (C) 2004-2012 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -114,6 +114,9 @@ proc startblockselection {w x y} {
 # initiate a block selection
     global wordWrap pad MenuEntryId blockseltoggledwordwrap blockselanchor
 
+    # save the original (before un-wordwrap) pointed position
+    set selstartpos [$w index @$x,$y]
+
     # temporarily force no word wrapping
     if {$wordWrap != "none"} {
         $pad.filemenu.options invoke $MenuEntryId($pad.filemenu.options.[mcra "Word &wrap"])
@@ -122,7 +125,16 @@ proc startblockselection {w x y} {
         set blockseltoggledwordwrap false
     }
 
-    set blockselanchor [list $x $y]
+    # the block selection anchor must be the character pointed
+    # to when starting the block selection -> the block selection
+    # anchor is $selstartpos corrected by the amount of y space
+    # that moved up when un-wordwrapping
+    foreach {px py} [winfo pointerxy $w] {} ; # in screen coordinate system
+    set pxw [expr {$px - [winfo rootx $w]}] ; # in $w coordinate system
+    set pyw [expr {$py - [winfo rooty $w]}]
+    set nypix [$w count -update -ypixels $selstartpos @$pxw,$pyw]
+    set blockselanchor [list $x [expr {$y - $nypix}]]
+
     $w tag remove sel 1.0 end
 }
 

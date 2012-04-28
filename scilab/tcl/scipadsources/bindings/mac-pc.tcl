@@ -29,9 +29,7 @@
 #delete "native" text sbindings in the textarea -- we want all text
 # manipulation to pass through our procs, so that e.g. colorization and
 # edit while debug are correctly treated
-sbind Text <Control-h> {backspacetext}
 sbind Text <Control-k> {}
-sbind Text <Control-t> {}
 sbind Text <Control-i> {}
 sbind Text <Control-f> {} ; # avoids selection deletion on find box open
 # remove the default sbind ctrl-d=delete char
@@ -62,6 +60,9 @@ sbind $pad <Control-c> {copytext}
 sbind Text <Control-v> {pastetext normal}
 sbind Text <Control-V> {pastetext block}
 sbind Text <Delete>    {deletetext}
+
+sbind Text <Control-h> {backspacetext}
+sbind Text <Control-t> {transposechars}
 
 #cut-copy-paste for entries
 sbind Entry <Control-x> [bind Entry <<Cut>>]

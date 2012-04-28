@@ -239,11 +239,17 @@ proc filehaschangedondisk {ta} {
 #        its last saving time is different from the modify date retrieved
 #        from the file on disk
 #      or
+#        its last size is different from the size retrieved
+#        from the file on disk
+#      or
 #        its readonly flag changed (this is checked only for non-binary files)
 #   0  otherwise
     global listoffile
     if {[fileexistsondisk $ta]} {
         if {[filetimeondiskisdifferent $ta]} {
+            return 1
+        }
+        if {[filesizeondiskisdifferent $ta]} {
             return 1
         }
         if {!$listoffile("$ta",binary)} {
@@ -280,6 +286,18 @@ proc filetimeondiskisdifferent {ta} {
 #   0  otherwise
     global listoffile
     if {$listoffile("$ta",thetime) != [file mtime $listoffile("$ta",fullname)]} {
+        return 1
+    }
+    return 0
+}
+
+proc filesizeondiskisdifferent {ta} {
+# return value:
+#   1  the file size on disk is different from the size as known by
+#      Scipad
+#   0  otherwise
+    global listoffile
+    if {$listoffile("$ta",disksize) != [file size $listoffile("$ta",fullname)]} {
         return 1
     }
     return 0

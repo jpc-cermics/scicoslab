@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2011 - Francois Vogel
+#  Copyright (C) 2004-2012 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -28,7 +28,8 @@ proc showincremfindcontrols {} {
 # display the incremental find controls
 # and initiate the incremental search (i.e. set the start point)
 
-    global pad textFont menuFont normalentryforeground
+    global pad textFont menuFont
+    global normalentryforeground normalentryselectforeground
 
     set incfind $pad.incfind
 
@@ -101,16 +102,26 @@ proc showincremfindcontrols {} {
     bind $incfind.entry <Shift-Return> {incsearchprevious}
     bind $incfind.entry <Escape>       {closeincremfindcontrols}
 
-    focus $incfind.entry
-    $incfind.entry icursor end
+    focusincsearchentry
 
     # get the normal background color
     # do this once only, when opening the incremental find controls for
     # the first time - if we would do this at each opening we could get
     # the wrong color if the previous search did not find any match
     if {![info exists normalentryforeground]} {
-        set normalentryforeground [$incfind.entry cget -foreground]
+        set normalentryforeground       [$incfind.entry cget -foreground]
+        set normalentryselectforeground [$incfind.entry cget -selectforeground]
     }
+}
+
+proc focusincsearchentry {} {
+# set the focus to the search term in the incremental search dialog
+# and select this whole search term
+    global pad
+    set incfind $pad.incfind
+    focus $incfind.entry
+    $incfind.entry selection range 0 end
+    $incfind.entry icursor end
 }
 
 proc incsearchsetvisualcuenomatch {} {
@@ -118,15 +129,17 @@ proc incsearchsetvisualcuenomatch {} {
 # search did not find any match
     global pad
     set incfind $pad.incfind
-    $incfind.entry configure -foreground red
+    $incfind.entry configure -foreground red \
+                             -selectforeground red
 }
 
 proc incsearchsetvisualcueamatch {} {
 # set a visual cue so that the user realizes the incremental
 # search did find at least one match
-    global pad normalentryforeground
+    global pad normalentryforeground normalentryselectforeground
     set incfind $pad.incfind
-    $incfind.entry configure -foreground $normalentryforeground
+    $incfind.entry configure -foreground $normalentryforeground \
+                             -selectforeground $normalentryselectforeground
 }
 
 proc resetincsearch {} {
@@ -140,6 +153,38 @@ proc resetincsearch {} {
 }
 
 proc launchnewincsearch {searchedstr} {
+# launch a launchnewincsearch command in background
+# launchnewincsearch is a bit long for very large buffers
+# if many launchnewincsearch are waiting for execution, there can be many
+# launchnewincsearch commands pending -> first delete them since they
+# are now pointless and launch only the latest command
+# launchnewincsearch is catched to deal more easily with buffers that
+# were closed before the command could be processed
+
+    global backgroundtasksallowed
+    global launchnewincsearch_command_id
+
+    if {$backgroundtasksallowed} {
+
+        if {![info exists launchnewincsearch_command_id]} {
+            set launchnewincsearch_command_id [list ]
+        }
+
+        after cancel $launchnewincsearch_command_id
+
+        set launchnewincsearch_command_id \
+                [after 500 [list after 1 [list catch [list dolaunchnewincsearch [escapespecialchars $searchedstr] ] ] ]]
+
+    } else {
+
+        dolaunchnewincsearch [escapespecialchars $searchedstr]
+
+    }
+
+    return true ; # because launchnewincsearch is a -validatecommand
+}
+
+proc dolaunchnewincsearch {searchedstr} {
 # run an incremental search from the starting point, with a new
 # search string $searchstr
 # output value is always true (this is a -validatecommand proc)
@@ -147,8 +192,6 @@ proc launchnewincsearch {searchedstr} {
     resetincsearch
 
     incsearchfindit $searchedstr "forwards"
-
-    return true
 }
 
 proc launchnewincsearch_newopt {} {
@@ -173,6 +216,8 @@ proc incsearchprevious {} {
         showincremfindcontrols
     }
 
+    focusincsearchentry
+
     incsearchfindit $incsearchstring "backwards"
 }
 
@@ -187,10 +232,12 @@ proc incsearchnext {} {
         showincremfindcontrols
     }
 
+    focusincsearchentry
+
     incsearchfindit $incsearchstring "forwards"
 }
 
-proc incsearchfindit {sstr dir} {
+proc incsearchfindit {tosearchfor dir} {
 # do find the first (or next) match for incremental search
 
     global pad incsearchstartpoint
@@ -198,7 +245,7 @@ proc incsearchfindit {sstr dir} {
     global buffermodifiedsincelastsearch
 
     # no point in searching for an empty string
-    if {$sstr eq ""} {
+    if {$tosearchfor eq ""} {
         removeallfindreplacetags
         return
     }
@@ -208,7 +255,6 @@ proc incsearchfindit {sstr dir} {
     }
 
     set ta [lindex $incsearchstartpoint 0]
-    set tosearchfor [escapespecialchars $sstr] 
 
     set findres [findit thiswidgetdoesnotexist $pad false $ta \
                         $tosearchfor $incmatchcase "standard" \

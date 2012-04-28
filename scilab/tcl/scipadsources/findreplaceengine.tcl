@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2011 - Francois Vogel
+#  Copyright (C) 2004-2012 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -84,6 +84,8 @@ proc findit {w pw mulfilcontext textarea tosearchfor cas reg sinsel whword tags 
     if {$listofmatch == {}} {
         # no match has been found
 
+        $textarea tag remove curfoundtext 1.0 end
+
         # switch to next buffer if the search has to be done on all buffers
         if {$mulfilcontext} {
             return "mustswitchnow"
@@ -122,7 +124,6 @@ proc findit {w pw mulfilcontext textarea tosearchfor cas reg sinsel whword tags 
     # if search wrapped, tell the user
     if {$wraparound} {
         showinfo [mc "Wrapped around"]
-        bell
     } else {
         delinfo
     }
@@ -275,7 +276,6 @@ proc replaceit {w pw mulfilcontext textarea tosearchfor cas reg sinsel whword ta
     # if search wrapped, tell the user when replacing items one by one only
     if {$wraparound && $replacesingle} {
         showinfo [mc "Wrapped around"]
-        bell
     } else {
         delinfo
     }
