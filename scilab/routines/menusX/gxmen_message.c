@@ -277,7 +277,7 @@ int ExposeMessageWindow1(void)
 				   GTK_DIALOG_MODAL | GTK_DIALOG_DESTROY_WITH_PARENT,
 				   GTK_MESSAGE_INFO,
 				   GTK_BUTTONS_OK,
-				   msg_utf8);
+				   "%s",msg_utf8);
   g_signal_connect (dialog, "response",  G_CALLBACK (gtk_widget_destroy),  NULL);
   gtk_widget_show (dialog);
   if ( alloc == TRUE) g_free (msg_utf8);
