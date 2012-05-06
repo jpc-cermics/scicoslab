@@ -45,12 +45,12 @@ for (i=0; i<nnodes; i++)
 
 void Display_Vector_String(int nnodes, double *v,char *s)
 {
-int i;
-for (i=0; i<nnodes; i++)
-  {
-    printf(s);
-    printf("(%d)= %g\n",i,v[i]);
-  }
+  int i;
+  for (i=0; i<nnodes; i++)
+    {
+      printf("%s",s);
+      printf("(%d)= %g\n",i,v[i]);
+    }
 }
 
 void Display_Sparse_Matrix(int narcs, int *ij,double *A)

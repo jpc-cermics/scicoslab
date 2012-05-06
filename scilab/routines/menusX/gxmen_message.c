@@ -271,7 +271,7 @@ int ExposeMessageWindow1(void)
 {
   int alloc; 
   GtkWidget *dialog;
-  char *msg_utf8 = sci_convert_to_utf8(ScilabMessage.string,&alloc);
+  gchar *msg_utf8 = sci_convert_to_utf8(ScilabMessage.string,&alloc);
 
   dialog = gtk_message_dialog_new (GTK_WINDOW (window),
 				   GTK_DIALOG_MODAL | GTK_DIALOG_DESTROY_WITH_PARENT,

@@ -324,7 +324,7 @@ int LOGGER_log( char *format, ...)
   case _LOGGER_SYSLOG:
 #ifndef _MSC_VER
 #ifndef __MINGW32__ 
-    syslog(_LOGGER_syslog_mode,output);
+    syslog(_LOGGER_syslog_mode,"%s",output);
 #endif
 #endif
     break;
