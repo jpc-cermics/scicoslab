@@ -11,7 +11,7 @@
 #############################################################################
 SCI="SCILAB_DIRECTORY"
 export SCI
-
+export UBUNTU_MENUPROXY=0
 if test "$DISPLAY" = ""; then
   DISPLAY="unix:0.0"
 fi
