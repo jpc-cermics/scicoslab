@@ -86,9 +86,9 @@ write('datacos',txt)
 mdelete('mlcos.sci')
 
 if MSDOS then
-    unix_g(pathconvert(SCI)+"bin\paksazi.exe")
+    unix_s(pathconvert(SCI)+"bin\paksazi.exe")
 else
-    unix_g(SCI+"/bin/paksazi.exe")
+    unix_s(SCI+"/bin/paksazi.exe")
 end
 
 getf mlcos.sci
