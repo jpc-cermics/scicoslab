@@ -14,19 +14,19 @@
  *
  */
 
-
-/* BETTER: xvertext now does rotation at any angle!!
- *
- * BEWARE: function arguments have CHANGED since version 2.0!!
- */
-
-/* ********************************************************************** */
+#include "../config.h"
 
 #ifdef WIN32 
 /* this file is not used on WIN32 */
 void w_rottext_win32_void(void){} ;
 #else 
 
+#ifdef WITH_GTK
+/* this file is not used with GTK */
+void w_rottext_gtk_void(void){} ;
+#else
+
+/* X11 part */
 
 #include "fig.h"
 #include "resources.h"
@@ -1641,3 +1641,5 @@ XPoint
     return xp_out;
 }
 #endif 
+#endif 
+

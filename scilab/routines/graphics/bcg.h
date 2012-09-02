@@ -11,7 +11,7 @@
 #include <gtk/gtk.h>
 #else
 #include <X11/Xlib.h>
-#include <X11/Intrinsic.h>
+#include <X11/Intrinsic.h> 
 #endif 
 #endif 
 
