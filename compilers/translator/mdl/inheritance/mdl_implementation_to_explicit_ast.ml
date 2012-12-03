@@ -25,7 +25,6 @@ open Mdl_basics_explicit_ast;;
 open Mdl_basics_to_explicit_ast;;
 open Mdl_interface_explicit_ast;;
 open Mdl_implementation_explicit_ast;;
-open Mdl_explicit_ast;;
 
 let configuration_font_default =
   Mdl_ast_to_deep_ast.deep_font (Configuration.get_default_font ())
@@ -86,10 +85,12 @@ let inherit_default_in_deep_font =
     Put it another way, this call returns a new version of [deep_font] with
     unset fields inherited from those set in [dfn].*)
 
+(*******
 let inherit_default_in_deep_font_option default_deep_font = function
   | None -> default_deep_font
   | Some deep_font -> inherit_default_in_deep_font default_deep_font deep_font
 ;;
+********)
 
 let inherit_default_option_in_deep_font_option font_default_opt font_opt =
   let deep_font =

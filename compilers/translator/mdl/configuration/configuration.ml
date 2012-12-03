@@ -13,22 +13,24 @@
 
 (* $Id$ *)
 
-open Mdl_basics;;
 open Mdl_configuration;;
 
 exception Fatal_error of string;;
 
+(*
 let print_version ppf v = Format.fprintf ppf "%s" v;;
-let print_interface_version = print_version;;
-let print_version v = Format.fprintf Format.std_formatter "%s" v;;
 let print_interface_version = print_version;;
 let print_interface_name ppf iname =
   Format.fprintf ppf "%s" iname
 ;;
+*)
+let print_version v = Format.fprintf Format.std_formatter "%s" v;;
+let print_interface_version = print_version;;
+(*
 let print_interface_name iname =
   Format.fprintf Format.std_formatter "%s" iname
 ;;
-
+*)
 let mdl_translator_name = "simport";;
 let mdl_translator_version = "0.1.0";;
 let mdl_interface_version = "1.0.0";;
@@ -48,12 +50,14 @@ and implementation_compiled_file_suffix = ".mdlo"
 and implementation_translated_file_suffix = ".sci"
 ;;
 
+(*
 let implementation_compiled_file_name fname =
   if Filename.check_suffix fname implementation_source_file_suffix then
     (Filename.chop_suffix fname implementation_source_file_suffix) ^
     implementation_compiled_file_suffix else
   failwith (Printf.sprintf "%s is not a valid implementation file name" fname)
 ;;
+*)
 
 let interface_name fname =
   if Filename.check_suffix fname interface_source_file_suffix then
@@ -61,9 +65,11 @@ let interface_name fname =
   failwith (Printf.sprintf "%s is not a valid interface file name" fname)
 ;;
 
+(*
 let interface_compiled_file_name fname =
   interface_name fname ^ interface_compiled_file_suffix
 ;;
+*)
 
 let implementation_translated_file_name fname =
   if Filename.check_suffix fname implementation_source_file_suffix then

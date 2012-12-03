@@ -17,11 +17,7 @@
 open Mdl_basics;;
 open Mdl_ast;;
 open Mdl_deep_ast;;
-open Mdl_basics_explicit_ast;;
-open Mdl_explicit_ast;;
-open Mdl_interface_explicit_ast;;
 open Mdl_implementation_explicit_ast;;
-open Mdl_split;;
 open Mdl_translation;;
 open Instructions;;
 open Genr_utils;;
@@ -35,10 +31,13 @@ let find_deep_binding id bds =
 let find_deep_value id bds =
   (find_deep_binding id bds).bound_value
 ;;
+
+(*********
 let find_deep_value_default id default bds =
   try find_deep_value id bds with
   | Not_found -> default
 ;;
+**********)
 
 let scicos_point location { deep_x = x; deep_y = y; } =
   {
@@ -73,6 +72,7 @@ let scicos_location location =
   }
 ;;
 
+(*****
 let scicos_default_font_size =
   let dfn = Configuration.get_default_font () in
   dfn.font_size
@@ -80,6 +80,7 @@ let scicos_default_font_size =
 
 let scsm_id_default = Genr_utils.scsm
 ;;
+*****)
 
 let make_genr_info explicit_block_type explicit_block_bindings =
   let ports_desc =

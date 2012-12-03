@@ -17,7 +17,6 @@
    We treat here our interface semantics for MDL files, in particular the
    predefined pervasives list of blocks, as defined in file "pervasives.mdi".
 *)
-open Mdl_ast;;
 open Mdl_deep_ast;;
 open Mdl_basics_to_explicit_ast;;
 open Mdl_basics_explicit_ast;;
@@ -165,17 +164,20 @@ let hash_table_append table eibt_bl =
 ;;
 *)
 
+(******
 let enter_explicit_interface intf_tbl intf =
   Hashtbl.add intf_tbl intf.ei_name intf
 ;;
+*******)
 
-let save_compiled_interface_oc, load_compiled_interface_ic =
+let _save_compiled_interface_oc, load_compiled_interface_ic =
   (fun oc (intf : explicit_interface) ->
    Marshal.to_channel oc intf []),
   (fun ic ->
    (Marshal.from_channel ic : explicit_interface))
 ;;
 
+(********
 let save_compiled_interface_file fname intf =
   let oc =
     try open_out fname with
@@ -186,6 +188,7 @@ let save_compiled_interface_file fname intf =
   save_compiled_interface_oc oc intf;
   close_out oc;
 ;;
+*********)
 
 let load_compiled_interface_file fname =
   let ic =

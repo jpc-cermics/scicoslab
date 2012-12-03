@@ -13,7 +13,6 @@
 
 (* $Id$ *)
 
-open Mdl_block_types
 open Mdl_deep_ast
 open Mdl_basics_explicit_ast
 open Concat_list

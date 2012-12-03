@@ -27,7 +27,7 @@ let rec cons x l =
     concat (cons x l1) l2
 ;;
 
-let rec cons_list l c =
+let cons_list l c =
   match l with
   | [] -> c
   | l -> concat (list l) c

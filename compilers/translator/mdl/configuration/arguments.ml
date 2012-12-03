@@ -29,7 +29,7 @@ let get_usage () =
     soft
 ;;
 
-let usage () = prerr_endline (get_usage ()); exit 1;;
+(*let usage () = prerr_endline (get_usage ()); exit 1;;*)
 
 let print_version () =
   let soft = Configuration.get_software_name ()

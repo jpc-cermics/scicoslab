@@ -14,7 +14,6 @@
 (* $Id: genr_abs.ml 5063 2011-11-24 17:55:38Z weis $ *)
 
 open Mdl_block_types
-open Mdl_basics_explicit_ast
 open Concat_list
 open Instructions
 open Genr_utils

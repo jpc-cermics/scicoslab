@@ -14,7 +14,6 @@
 (* $Id$ *)
 
 open Genr_utilities;;
-open Mdl_basics_explicit_ast;;
 open Instructions;;
 
 (** A List.replicate function. *)

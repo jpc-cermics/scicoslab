@@ -18,8 +18,6 @@
    - no more default sections in the resulting trees: all fields are explicit
      and checked with respect to various type constraints or range constraints.
 *)
-open Mdl_block_types;;
-open Mdl_ast;;
 open Mdl_deep_ast;;
 open Mdl_basics_explicit_ast;;
 

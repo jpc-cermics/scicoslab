@@ -29,30 +29,14 @@ open Mdl_basics_explicit_ast;;
 
 (* $Id$ *)
 
-
-open Ident;;
-
-open Ident_print;;
-
-open Mdl_basics;;
-
 open Mdl_basics_print;;
-
-open Mdl_block_types;;
-
 open Mdl_block_types_print;;
-
-open Mdl_ast;;
-
 open Mdl_ast_print;;
-
-open Mdl_deep_ast;;
-
 open Mdl_deep_ast_print;;
 
 (* Explicit version of basic types *)
 
-let rec print_explicit_value = (fun ppf d -> print_deep_value ppf d)
+let print_explicit_value = (fun ppf d -> print_deep_value ppf d)
 
 and print_explicit_color = (fun ppf d -> print_deep_color ppf d)
 
@@ -80,7 +64,7 @@ and print_explicit_show_name = (fun ppf b -> Lib_print.print_bool ppf b)
 and print_explicit_sid = (fun ppf d -> print_deep_sid ppf d)
 ;;
 
-let rec print_explicit_font ppf = function
+let print_explicit_font ppf = function
   {
     explicit_font_name = f;
     explicit_font_angle = f0;
@@ -99,7 +83,7 @@ let rec print_explicit_font ppf = function
     Format.fprintf ppf "@,}@]"
 ;;
 
-let rec print_explicit_block_type ppf = function
+let print_explicit_block_type ppf = function
   | Explicit_block_type b ->
      Format.fprintf ppf "@[<1>(%s@ " "Explicit_block_type";
      print_block_type ppf b; Format.fprintf ppf ")@]"

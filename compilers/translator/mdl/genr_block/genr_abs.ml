@@ -14,7 +14,6 @@
 (* $Id$ *)
 
 open Mdl_block_types
-open Mdl_basics_explicit_ast
 open Concat_list
 open Instructions
 open Genr_utils

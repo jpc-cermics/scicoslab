@@ -1,7 +1,5 @@
 (* Camlpp generated file *)
 
-open Format;;
-open Lib_print;;
 open Location;;
 
 (***********************************************************************)
@@ -19,7 +17,8 @@ open Location;;
 
 (* $Id$ *)
 
-let rec print_position ppf =
+(*
+let print_position ppf =
   function
    {pos_fname = s; pos_lnum = i; pos_bol = i0; pos_cnum = i1; } ->
      fprintf ppf "@[<1>{"; fprintf ppf "@[<1>pos_fname =@ ";
@@ -33,12 +32,13 @@ let rec print_position ppf =
      fprintf ppf ";@]@ "; fprintf ppf "@,}@]"
 ;;
 
-let rec print_t ppf = function
+let print_t ppf = function
   {loc_start = p; loc_end = p0; } ->
     fprintf ppf "@[<1>{"; fprintf ppf "@[<1>loc_start =@ "; print_position ppf p;
     fprintf ppf ";@]@ "; fprintf ppf "@[<1>loc_end =@ "; print_position ppf p0;
     fprintf ppf ";@]@ "; fprintf ppf "@,}@]"
 ;;
+*)
 
 (** The location of an AST node,
     beginning and ending position of its corresponding source text. *)

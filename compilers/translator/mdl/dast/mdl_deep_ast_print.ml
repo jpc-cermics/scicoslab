@@ -36,31 +36,15 @@ open Mdl_deep_ast;;
      values with associated so-called property lists.
 *)
 
-
-open Ident;;
-
 open Ident_print;;
-
-open Name;;
-
-open Name_print;;
-
-open Mdl_basics;;
-
 open Mdl_basics_print;;
-
-open Mdl_block_types;;
-
 open Mdl_block_types_print;;
-
-open Mdl_ast;;
-
 open Mdl_ast_print;;
 
 (** {3 Deep values} *)
 
 
-let rec print_component_name =
+let print_component_name =
   (fun ppf s -> Lib_print.print_quoted_string ppf s)
 ;;
 
@@ -198,19 +182,19 @@ and print_deep_annotation_position ppf = function
     Format.fprintf ppf ";@]@ "; Format.fprintf ppf "@,}@]"
 ;;
 
-let rec print_deep_orientation ppf = function
+let print_deep_orientation ppf = function
   | Orientation_right -> Format.fprintf ppf "Orientation_right"
   | Orientation_left -> Format.fprintf ppf "Orientation_left"
   | Orientation_up -> Format.fprintf ppf "Orientation_up"
   | Orientation_down -> Format.fprintf ppf "Orientation_down"
 ;;
 
-let rec print_deep_placement ppf = function
+let print_deep_placement ppf = function
   | Deep_placement_normal -> Format.fprintf ppf "Deep_placement_normal"
   | Deep_placement_alternate -> Format.fprintf ppf "Deep_placement_alternate"
 ;;
 
-let rec print_deep_font_and_color ppf = function
+let print_deep_font_and_color ppf = function
   | Deep_background d ->
      Format.fprintf ppf "@[<1>(%s@ " "Deep_background";
      print_deep_color ppf d; Format.fprintf ppf ")@]"
@@ -228,7 +212,7 @@ let rec print_deep_font_and_color ppf = function
 (** {6 Implementations} *)
 
 
-let rec print_deep_ports_description ppf = function
+let print_deep_ports_description ppf = function
   {
     port_nin = n;
     port_nout = n0;
@@ -303,7 +287,7 @@ and print_deep_annotation_default =
 and print_deep_line_default = (fun ppf d -> print_deep_font ppf d)
 ;;
 
-let rec print_deep_model_defaults ppf = function
+let print_deep_model_defaults ppf = function
   {
     deep_model_block_defaults = d;
     deep_model_block_parameter_defaults = d_l;
@@ -690,7 +674,7 @@ and print_deep_model_file_data_workspace_item ppf = function
     Format.fprintf ppf ";@]@ "; Format.fprintf ppf "@,}@]"
 ;;
 
-let rec print_deep_model_implementation ppf = function
+let print_deep_model_implementation ppf = function
   { deep_model_body = d; deep_model_matdata = m; deep_model_stateflow = s; } ->
     Format.fprintf ppf "@[<1>{";
     Format.fprintf ppf "@[<1>deep_model_body =@ ";
@@ -741,7 +725,7 @@ and print_deep_block_interface_bindings =
     Lib_print.print_List print_deep_block_interface_binding ppf d_l)
 ;;
 
-let rec print_deep_block_interface ppf = function
+let print_deep_block_interface ppf = function
   | Deep_block_interface_simulink b_d ->
      Format.fprintf ppf "@[<1>(%s@ " "Deep_block_interface_simulink";
      print_deep_block_interface_body print_block_type ppf b_d;
@@ -765,7 +749,7 @@ and print_deep_block_interfaces =
   (fun ppf d_l -> Lib_print.print_List print_deep_block_interface ppf d_l)
 ;;
 
-let rec print_deep_implementation ppf = function
+let print_deep_implementation ppf = function
   | Deep_implementation_model d ->
      Format.fprintf ppf "@[<1>(%s@ " "Deep_implementation_model";
      print_deep_model_implementation ppf d; Format.fprintf ppf ")@]"
@@ -774,7 +758,7 @@ let rec print_deep_implementation ppf = function
      print_deep_model_implementation ppf d; Format.fprintf ppf ")@]"
 ;;
 
-let rec print_deep_mdl_file ppf = function
+let print_deep_mdl_file ppf = function
   | Deep_implementation d ->
      Format.fprintf ppf "@[<1>(%s@ " "Deep_implementation";
      print_deep_implementation ppf d; Format.fprintf ppf ")@]"

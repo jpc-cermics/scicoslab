@@ -18,10 +18,7 @@
    - no more default sections in the resulting trees: all fields are explicit
      and checked with respect to various type or range constraints.
 *)
-open Mdl_ast;;
 open Mdl_deep_ast;;
-open Mdl_explicit_ast;;
-open Mdl_interface_to_explicit_ast;;
 
 let read_mdl_file fname =
   let dast = Mdl_to_deep_ast.read_mdl_file fname in

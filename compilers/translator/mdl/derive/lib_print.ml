@@ -67,7 +67,7 @@ let print_quoted_float ppf f =
 
 (* Iterators *)
 let print_List f ppf l =
-  let rec pl ppf l =
+  let pl ppf l =
     List.iter (fun x -> fprintf ppf "%a;@ " f x) l in
   fprintf ppf "@[<2>[@ %a@,]@]" pl l
 ;;

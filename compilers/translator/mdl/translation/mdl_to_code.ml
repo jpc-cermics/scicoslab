@@ -15,8 +15,6 @@
 
 (** From explicit syntax to split syntax tree. *)
 open Mdl_explicit_ast;;
-open Mdl_split;;
-
 
 let read_mdl_file fname =
   let east = Mdl_to_split_ast.read_mdl_file fname in

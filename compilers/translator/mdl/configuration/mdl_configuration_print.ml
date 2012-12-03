@@ -29,27 +29,24 @@ open Mdl_configuration;;
 
 (* $Id$ *)
 
-
-open Mdl_basics;;
-
 open Mdl_basics_print;;
 
-let rec print_version = (fun ppf s -> Lib_print.print_quoted_string ppf s)
+let print_version = (fun ppf s -> Lib_print.print_quoted_string ppf s)
 ;;
 
-let rec print_interface_version =
+let print_interface_version =
   (fun ppf s -> Lib_print.print_quoted_string ppf s)
 ;;
 
-let rec print_interface_name =
+let print_interface_name =
   (fun ppf s -> Lib_print.print_quoted_string ppf s)
 ;;
 
-let rec print_target_language ppf = function
+let print_target_language ppf = function
   | ScicosLab -> Format.fprintf ppf "ScicosLab"
 ;;
 
-let rec print_configuration ppf = function
+let print_configuration ppf = function
   {
     pervasives_name = i;
     interface_source_files = m_f_l;

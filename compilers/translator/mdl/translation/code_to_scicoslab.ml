@@ -155,10 +155,12 @@ type comment =
   | Not_commented
 ;;
 
+(*
 let comment_fmt fmt = function
   | Commented -> "//" ^^ fmt
   | Not_commented -> fmt
 ;;
+*)
 
 let print_context ppf =
 
@@ -176,7 +178,7 @@ let print_context ppf =
         flush_str_formatter () in
       Format.fprintf ppf "%a" print_scicoslab_value (Sv line) in
 
-  let rec pr_bindings comment =
+  let pr_bindings comment =
     let pr_binding = print_binding comment in
     let rec loop ppf = function
       | [] -> ()

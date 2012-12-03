@@ -29,31 +29,16 @@ open Mdl_implementation_explicit_ast;;
 
 (* $Id$ *)
 
-
-open Ident;;
-
 open Ident_print;;
-
-open Mdl_basics;;
-
 open Mdl_basics_print;;
-
-open Mdl_ast;;
-
 open Mdl_ast_print;;
-
-open Mdl_deep_ast;;
-
 open Mdl_deep_ast_print;;
-
-open Mdl_basics_explicit_ast;;
-
 open Mdl_basics_explicit_ast_print;;
 
-let rec print_explicit_block_name = (fun ppf b -> print_block_name ppf b)
+let print_explicit_block_name = (fun ppf b -> print_block_name ppf b)
 ;;
 
-let rec print_explicit_block_graphical ppf = function
+let print_explicit_block_graphical ppf = function
   {
     explicit_block_name = e;
     explicit_block_background_color = e0;
@@ -87,7 +72,7 @@ let rec print_explicit_block_graphical ppf = function
     Format.fprintf ppf "@,}@]"
 ;;
 
-let rec print_explicit_block_optional_graphical ppf = function
+let print_explicit_block_optional_graphical ppf = function
   {
     explicit_block_drop_shadow = e_o;
     explicit_block_font = e;
@@ -112,11 +97,11 @@ let rec print_explicit_block_optional_graphical ppf = function
     Format.fprintf ppf ";@]@ "; Format.fprintf ppf "@,}@]"
 ;;
 
-let rec print_explicit_binding_table =
+let print_explicit_binding_table =
   (fun ppf e_i -> print_ident_binding_table print_explicit_value ppf e_i)
 ;;
 
-let rec print_explicit_block_bindings ppf = function
+let print_explicit_block_bindings ppf = function
   {
     explicit_block_parameters = e;
     explicit_block_specific_binding_table = e0;

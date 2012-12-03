@@ -15,7 +15,6 @@
 
 open Instructions
 open Concat_list
-open Genr_utils
 open Genr_block
 open Mdl_ast
 open Mdl_deep_ast
@@ -287,6 +286,7 @@ let add_link scsm_id src_name src_port dst_name dst_port points =
 let add_link_in_scsm0 = add_link Genr_utils.scsm0
 ;;
 
+(*****
 let add_event_link scsm_id src_tag src_port dst_tag dst_port points =
   Add_event_link (scsm_id,
     Cs (src_tag, {
@@ -302,6 +302,7 @@ let add_event_link scsm_id src_tag src_port dst_tag dst_port points =
     points
   )
 ;;
+****)
 
 let add_event_link scsm_id src_name src_port dst_name dst_port points =
   let src_tag = get_block_tag src_name

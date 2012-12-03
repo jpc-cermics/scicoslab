@@ -13,8 +13,6 @@
 
 (* $Id$ *)
 
-open Configuration;;
-
 let treat_file _ppf fname =
   if Configuration.is_implementation_source_file_name fname then begin
     Mdl_compile.compile fname;

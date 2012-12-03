@@ -14,7 +14,6 @@
 (* $Id: genr_to_workspace.ml 4552 2011-04-07 16:58:16Z weis $ *)
 
 open Mdl_block_types
-open Mdl_basics_explicit_ast
 open Concat_list
 open Instructions
 open Genr_utils

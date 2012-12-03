@@ -29,24 +29,15 @@ open Mdl_ast;;
 
 (* $Id$ *)
 
-
-open Name;;
-
 open Name_print;;
-
-open Ident;;
 
 open Ident_print;;
 
-open Mdl_basics;;
-
 open Mdl_basics_print;;
-
-open Mdl_block_types;;
 
 open Mdl_block_types_print;;
 
-let rec print_ast_node pp_a ppf = function
+let print_ast_node pp_a ppf = function
   { ast_loc = l_t; ast_desc = a; } ->
     Format.fprintf ppf "@[<1>{"; Format.fprintf ppf "@[<1>ast_loc =@ ";
     Location_print.print_t ppf l_t; Format.fprintf ppf ";@]@ ";
@@ -61,7 +52,7 @@ and path = Name.path ast_node
 *)
 
 
-let rec print_model_name = (fun ppf n -> print_name ppf n)
+let print_model_name = (fun ppf n -> print_name ppf n)
 
 and print_prop_name = (fun ppf n -> print_name ppf n)
 
@@ -88,12 +79,12 @@ and print_annotation_name = (fun ppf n -> print_name ppf n)
 and print_ui_name = (fun ppf n -> print_name ppf n)
 ;;
 
-let rec print_tag = (fun ppf n -> print_name ppf n)
+let print_tag = (fun ppf n -> print_name ppf n)
 
 and print_mirror = (fun ppf b -> Lib_print.print_bool ppf b)
 ;;
 
-let rec print_line_type ppf = function
+let print_line_type ppf = function
   | Connection -> Format.fprintf ppf "Connection"
 
 and print_connect_type ppf = function
@@ -107,19 +98,19 @@ and print_array_type ppf = function
   | Handle -> Format.fprintf ppf "Handle"
 ;;
 
-let rec print_block_interface_parameter_type =
+let print_block_interface_parameter_type =
   (fun ppf s -> Lib_print.print_quoted_string ppf s)
 ;;
 
 (* in fact i > 0 *)
 
-let rec print_natural = (fun ppf i -> Lib_print.print_quoted_int ppf i)
+let print_natural = (fun ppf i -> Lib_print.print_quoted_int ppf i)
 ;;
 
-let rec print_file_name = (fun ppf s -> Lib_print.print_quoted_string ppf s)
+let print_file_name = (fun ppf s -> Lib_print.print_quoted_string ppf s)
 ;;
 
-let rec print_mdl_string =
+let print_mdl_string =
   (fun ppf (s, s_l) ->
     Format.fprintf ppf "@[<1>("; Format.fprintf ppf "@[<1>(";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf ",@ ";
@@ -127,13 +118,13 @@ let rec print_mdl_string =
     Format.fprintf ppf ")@]"; Format.fprintf ppf "@,)@]")
 ;;
 
-let rec print_integer_matrix =
+let print_integer_matrix =
   (fun ppf i_a_a ->
     Lib_print.print_Array (Lib_print.print_Array Lib_print.print_quoted_int)
      ppf i_a_a)
 ;;
 
-let rec print_object_id = (fun ppf n -> print_natural ppf n)
+let print_object_id = (fun ppf n -> print_natural ppf n)
 ;;
 
 (* Polymorphic [ident_binding] type constructor is defined in
@@ -941,7 +932,7 @@ and print_implementation_section =
     Lib_print.print_List print_implementation_section_item ppf i_l)
 ;;
 
-let rec print_mdl_file ppf = function
+let print_mdl_file ppf = function
   | Implementation i ->
      Format.fprintf ppf "@[<1>(%s@ " "Implementation";
      print_implementation_section ppf i; Format.fprintf ppf ")@]"

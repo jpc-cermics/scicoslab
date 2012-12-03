@@ -14,10 +14,7 @@
 (* $Id$ *)
 
 (** From explicit syntax to split syntax tree. *)
-open Mdl_ast;;
-open Mdl_deep_ast;;
 open Mdl_explicit_ast;;
-open Mdl_interface_to_explicit_ast;;
 open Mdl_split;;
 
 let read_mdl_file fname =

@@ -29,18 +29,15 @@ open Mdl_basics;;
 
 (* $Id$ *)
 
-
-open Ident;;
-
 open Ident_print;;
 
 (* In fact natural should be private, to ensure
   that a natural is indeed positive. *)
 
-let rec print_natural = (fun ppf i -> Lib_print.print_quoted_int ppf i)
+let print_natural = (fun ppf i -> Lib_print.print_quoted_int ppf i)
 ;;
 
-let rec print_file_name = (fun ppf s -> Lib_print.print_quoted_string ppf s)
+let print_file_name = (fun ppf s -> Lib_print.print_quoted_string ppf s)
 
 and print_dir_name = (fun ppf s -> Lib_print.print_quoted_string ppf s)
 

@@ -1,11 +1,9 @@
 (* Beginning of ocamlprintc generated code *)
 
-open Path;;
-
 (* $Id$ *)
 
 
-let rec print_file_name = (fun ppf s -> Lib_print.print_quoted_string ppf s)
+let print_file_name = (fun ppf s -> Lib_print.print_quoted_string ppf s)
 
 and print_dir_name = (fun ppf s -> Lib_print.print_quoted_string ppf s)
 
@@ -16,7 +14,7 @@ and print_explicit_file_name =
 (** The name of a file, the name of a directory, and the explicit name of a
     file. *)
 
-let rec print_t =
+let print_t =
   (fun ppf d_l -> Lib_print.print_List print_dir_name ppf d_l)
 ;;
 

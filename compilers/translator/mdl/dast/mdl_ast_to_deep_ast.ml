@@ -154,9 +154,11 @@ and deep_binding = function
     { bdg with Mdl_basics.bound_value = deep_model_value v; }
 ;;
 
+(*
 let deep_dimension = deep_simple_model_value
 and deep_font_item font_item = font_item
-and deep_tag_item = deep_simple_model_value
+*)
+let deep_tag_item = deep_simple_model_value
 
 and deep_block_binding = deep_binding
 ;;
@@ -243,6 +245,7 @@ and deep_font_weight = function
   | s -> deep_ast_error (Printf.sprintf "unknown font weight %S" s)
 ;;
 
+(****
 let add_font_item df = function
   | Font_angle fta ->
     { df with deep_font_angle = Some (deep_font_angle fta); }
@@ -263,6 +266,7 @@ let deep_font_of_font_item =
   } in
   add_font_item df
 ;;
+****)
 
 let deep_font = function
   | {
@@ -347,6 +351,7 @@ let deep_orientation = function
   | s -> deep_ast_error (Printf.sprintf "unknown orientation %s" s)
 ;;
 
+(*******
 type classified_block_items = {
   ty_opt : block_type option;
   ty_na : block_name option;
@@ -526,6 +531,7 @@ let classify_block_items blis =
   } in
   loop init_classified blis
 ;;
+****)
 
 let deep_block_type_name blis =
   let rec loop
@@ -1056,6 +1062,7 @@ let rec deep_system ss =
 
 (** {6 Models} *)
 
+(*******
 let deep_model_block_property_defaults dbs =
   let rec loop fis accu = function
   | [] ->
@@ -1081,6 +1088,7 @@ let deep_model_block_property_defaults dbs =
 
 let deep_model_annotation_defaults = deep_model_block_property_defaults;;
 let deep_model_line_defaults = deep_model_block_property_defaults;;
+*******)
 
 let deep_block_parameter_defaults
     { block_type = bl_type;

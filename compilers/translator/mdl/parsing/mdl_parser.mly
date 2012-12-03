@@ -21,6 +21,7 @@ let while_parsing construct =
   Printf.sprintf "while parsing %s" construct
 ;;
 
+(*******
 let mk_loc () = {
   Location.loc_start = Parsing.symbol_start_pos ();
   Location.loc_end = Parsing.symbol_end_pos ();
@@ -32,6 +33,7 @@ let mk desc = {
   ast_desc = desc;
 }
 ;;
+ ********)
 
 (* Error notification helpers *)
 let not_an_integer loc s reason =

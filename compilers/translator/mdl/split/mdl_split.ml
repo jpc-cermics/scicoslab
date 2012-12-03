@@ -241,7 +241,7 @@ and flatten_branches_directed i accu blks split_name branches =
   loop 1 i accu blks branches
 ;;
 
-let (split_lines as rm_branches) = fun lines blks ->
+let (split_lines as _rm_branches) = fun lines blks ->
 
   let rec loop i accu blks = function
   | [] -> List.rev accu, blks
