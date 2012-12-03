@@ -97,11 +97,13 @@ module Make(H: HashableType): (S with type elt = H.t) =
           s.data <- ndata;
       end
 
+(*
     let rec bucket_too_long n bucket =
       if n < 0 then true else
       match Weak.get bucket n with
         | None -> false
         | _ -> bucket_too_long (n - 1) bucket
+*)
 
     let find_or_add elt_as_atoms s =
       let equalfun = s.equal

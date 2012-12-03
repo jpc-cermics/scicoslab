@@ -335,7 +335,7 @@ let rec instantiate_main_class ctx modifs ccl =
     }
 
 and instantiate_main_components ctx modifs lccpnts =
-  let rec instantiate_main_component modifs' ccpnt = match ccpnt with
+  let instantiate_main_component modifs' ccpnt = match ccpnt with
       | Compilation.Parameter param ->
           InstantiatedParameter (instantiate_main_parameter ctx modifs' param)
       | Compilation.Variable var ->
@@ -394,7 +394,7 @@ and instantiate_class ctx modifs ccl =
     }
 
 and instantiate_components ctx modifs lccpnts =
-  let rec instantiate_component modifs' ccpnt = match ccpnt with
+  let instantiate_component modifs' ccpnt = match ccpnt with
       | Compilation.Parameter (param) ->
           InstantiatedParameter (instantiate_parameter ctx modifs' param)
       | Compilation.Variable (var) ->
@@ -1380,7 +1380,7 @@ and check_function_type ctx lccl _iexprs =
     | _ -> failwith "check_function_type: invalid function declaration"
 
 and instantiate_if_alternatives ctx tex_type alts =
-  let rec instantiate_if_alternative (cexpr, cexpr') (tex_type, ialts) =
+  let instantiate_if_alternative (cexpr, cexpr') (tex_type, ialts) =
     let iexpr = instantiate_expression ctx cexpr
     and iexpr' = instantiate_expression ctx cexpr' in
     begin match iexpr.tex_type, iexpr'.tex_type, tex_type with
@@ -1802,14 +1802,14 @@ and update_equation path = function
       When iwhen_clauses
 
 and update_if_clauses path iif_clauses =
-  let rec update_if_clause (iexpr, iequs) =
+  let update_if_clause (iexpr, iequs) =
     let iexpr = update_typed_expression path iexpr
     and iequs = update_equations path iequs in
     iexpr, iequs
   in List.map update_if_clause iif_clauses
 
 and update_when_clauses path iwhen_clauses =
-  let rec update_when_clause (iexpr, iwhen_equs) =
+  let update_when_clause (iexpr, iwhen_equs) =
     let iexpr' = update_typed_expression path iexpr
     and iwhen_equs' =
       List.map
@@ -2016,14 +2016,14 @@ and flatten_equation = function
       [When iwhen_clauses]
 
 and flatten_if_clauses iif_clauses =
-  let rec flatten_if_clause (iexpr, iequs) =
+  let flatten_if_clause (iexpr, iequs) =
     let iexpr = flatten_typed_expression iexpr
     and iequs = flatten_equations iequs in
     iexpr, iequs
   in List.map flatten_if_clause iif_clauses
 
 and flatten_when_clauses iwhen_clauses =
-  let rec flatten_when_clause (iexpr, iwhen_equs) =
+  let flatten_when_clause (iexpr, iwhen_equs) =
     let iexpr' = flatten_typed_expression iexpr
     and iwhen_equs' =
       List.map

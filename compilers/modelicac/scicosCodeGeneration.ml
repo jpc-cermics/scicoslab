@@ -170,7 +170,7 @@ let collect_surfaces model =
     []
     model.equations
 
-let rec is_atomic expr = match nature expr with
+let is_atomic expr = match nature expr with
   | BooleanValue _ | Constant _ | Derivative _ | DiscreteVariable _ | Number _ |
     Parameter _ | Variable _ | Integer _ | String _ -> true
   | _ -> false
@@ -307,7 +307,7 @@ let bufferize_float f model_info =
   else
     Printf.bprintf model_info.code_buffer "%s" s
 
-let rec bufferize_rhs model_info tabs modes_on lhs expr =
+let bufferize_rhs model_info tabs modes_on lhs expr =
   let bufferize_parameter i =
     let j = model_info.final_index_of_integer_parameters.(i) in
     if j <> -1 then Printf.bprintf model_info.code_buffer "ipar[%d]" j
@@ -476,6 +476,7 @@ let rec bufferize_rhs model_info tabs modes_on lhs expr =
             Printf.bprintf model_info.code_buffer ")"
     with
       | Not_found -> assert false
+(*
   and bufferize_expressions_under prec name = function
     | [] -> ()
     | [expr'] -> bufferize_expression_under prec expr'
@@ -483,6 +484,7 @@ let rec bufferize_rhs model_info tabs modes_on lhs expr =
         bufferize_expression_under prec expr';
         Printf.bprintf model_info.code_buffer "%s" name;
         bufferize_expressions_under prec name exprs'
+*)
   and bufferize_infix_operator expr name exprs' =
     try
       let record = ExpressionTable.find model_info.occurrence_table expr in
@@ -670,7 +672,7 @@ let rec bufferize_rhs model_info tabs modes_on lhs expr =
           ArrayStore.add model_info.real_arrays (dims, exprs) pointer;
           Array.iteri
             (fun i expr ->
-              for i = 1 to tabs do
+              for _i = 1 to tabs do
                 Printf.bprintf model_info.code_buffer "\t"
               done;
               Printf.bprintf
@@ -699,7 +701,7 @@ let rec bufferize_rhs model_info tabs modes_on lhs expr =
                     (fun acc arg -> bufferize_arrays acc arg)
                     0
                     args in
-                for i = 1 to tabs do
+                for _i = 1 to tabs do
                   Printf.bprintf model_info.code_buffer "\t"
                 done;
                 Printf.bprintf model_info.code_buffer "v%d = " i;
@@ -717,7 +719,7 @@ let rec bufferize_rhs model_info tabs modes_on lhs expr =
             | None when record.occurrences > 1 ->
                 let i = next_index model_info in
                 bufferize_children_if_necessary expr;
-                for i = 1 to tabs do
+                for _i = 1 to tabs do
                   Printf.bprintf model_info.code_buffer "\t"
                 done;
                 Printf.bprintf model_info.code_buffer "v%d = " i;
@@ -730,7 +732,7 @@ let rec bufferize_rhs model_info tabs modes_on lhs expr =
         end in
   ArrayStore.clear model_info.real_arrays;
   bufferize_intermediate_variables_if_necessary expr;
-  for i = 1 to tabs do
+  for _i = 1 to tabs do
     Printf.bprintf model_info.code_buffer "\t"
   done;
   Printf.bprintf model_info.code_buffer "%s" lhs;
@@ -1389,11 +1391,13 @@ let generate_c_function_prototype oc name in_types out_types =
   | _ -> failwith "generate_c_function_prototype: unsupported function type" 
 
 let generate_code _path filename fun_name model with_jac _ init =
+(*
   let rec to_filename = function
     | [] -> ""
     | [s] -> s
     | s :: ss -> s ^ "/" ^ to_filename ss
-  and to_der_id s =
+*)
+  let to_der_id s =
     let i = try String.index s '[' - 2 with Not_found -> String.length s - 1 in
     try
       let n = String.rindex_from s i '.' + 1 in

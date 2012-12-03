@@ -753,7 +753,7 @@ and compile_component_path ctx ctx' level cpnt_ref =
         assert false (* Never applied to this kind of context *)
 
 and compile_subscripts ctx subscripts =
-  let rec compile_subscript = function
+  let compile_subscript = function
     | ParseTree.All -> Indefinite
     | ParseTree.Subscript expr ->
         Definite (compile_expression ctx expr)

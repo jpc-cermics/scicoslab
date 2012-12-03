@@ -146,13 +146,14 @@ let union nodes nodes' =
     nodes
     nodes'
 
+(*
 let intersection nodes nodes' =
   List.fold_left
     (fun acc node ->
       if List.exists (( == ) node) nodes then node :: acc else acc)
     []
     nodes'
-
+*)
 
 (* Node collections *)
 

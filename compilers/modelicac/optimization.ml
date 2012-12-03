@@ -193,7 +193,7 @@ let get_start_value id variables_map =
     | None -> zero
     | Some lexpr -> Lazy.force lexpr
 
-let rec symbolic_expression_of_expression inl_par maps iexpr =
+let symbolic_expression_of_expression inl_par maps iexpr =
   let rec symbolic_argument_of_argument = function
       | Instantiation.ScalarArgument iexpr ->
           ScalarArgument (symbolic_expression_of_expression' iexpr)
@@ -1081,6 +1081,7 @@ let create_index_array a p =
   Array.iteri (fun i x -> if p x then begin indexes.(i) <- !j; incr j end) a;
   indexes
 
+(*
 let final_index_of_integer_parameters model =
   create_index_array model.parameters (fun par -> par.p_type = IntegerType)
 
@@ -1089,7 +1090,7 @@ let final_index_of_string_parameters model =
 
 let final_index_of_real_parameters model =
   create_index_array model.parameters (fun par -> par.p_type = RealType)
-
+*)
 let final_index_of_variables model =
   create_index_array model.equations (fun equation -> not equation.solved)
 
