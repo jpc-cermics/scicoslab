@@ -36,13 +36,15 @@ byt: $(CMIS) $(CMOS) $(BYT_EXE)
 
 $(BYT_EXE):
 	$(CAML_BYT) -o $(BYT_EXE) $(CMOS)
+	$(CPC) $(BYT_EXE) $(EXE)$(EXE_EXT)
 
 bin: $(CMIS) $(CMXS) $(BIN_EXE)
 
 $(BIN_EXE):
 	$(CAML_BIN) -o $(BIN_EXE) $(CMXS)
+	$(CPC) $(BIN_EXE) $(EXE)$(EXE_EXT)
 
 clean::
-	$(RM) $(BYT_EXE) $(BIN_EXE)
+	$(RM) $(BYT_EXE) $(BIN_EXE) $(EXE)$(EXE_EXT)
 
 include $(ROOT_DIR)/config/Caml.mk
