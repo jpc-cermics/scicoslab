@@ -22,8 +22,6 @@
 
 (* Exception handler module *)
 
-open Parser
-
 type execution_step =
   | NameResolution
   | Instantiation of Instantiation.instance_nature
@@ -36,7 +34,7 @@ let display s =
 let print_offset =
   function s ->
       Printf.printf "\n";
-      for i = 1 to 3 do print_string s done;
+      for _i = 1 to 3 do print_string s done;
       Printf.printf " "
 
 let display_header exn err_msg =

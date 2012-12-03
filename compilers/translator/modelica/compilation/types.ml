@@ -388,7 +388,7 @@ and compare_predefined_types pt pt' = match pt.base_type, pt'.base_type with
 (* Printing utilities *)
 
 let fprint_tabs oc offset =
-  for i = 1 to offset do Printf.fprintf oc "\t" done
+  for _i = 1 to offset do Printf.fprintf oc "\t" done
 
 let rec fprint_class_type oc id cl_type =
   if cl_type.partial then Printf.fprintf oc "partial ";
@@ -545,11 +545,13 @@ let rec string_of_kind kind = match kind with
   | Package -> "package "
   | Function -> "function "
 
+(*
 and string_of_dynamic_scope dyn_scope = match dyn_scope with
   | None -> ""
   | Some Inner -> "inner "
   | Some Outer -> "outer "
   | Some InnerOuter -> "inner outer "
+*)
 
 and string_of_class_specifier cl_spec =
   let string_of_dimension dim = match dim with

@@ -700,7 +700,7 @@ and resolve_named_elements ctx elts other_elts =
   resolve_elements add_named_elements elts other_elts
 
 and resolve_class_annotation ctx ann =
-  let rec resolve_class_annotation' cl_modif =
+  let resolve_class_annotation' cl_modif =
     let add_annotation_information arg acc = match arg.Syntax.nature with
       | Syntax.ElementModification (
           None,
@@ -1247,11 +1247,13 @@ and bool_of_redeclare = function
   | None -> false
   | Some Syntax.Redeclare -> true
 
+(*
 and resolve_type_constraint _ctx elt_def = match elt_def.Syntax.nature with
   | Syntax.ClassDefinitionElement (_, _, []) |
     Syntax.ComponentClauseElement (_, _, []) -> None
   | Syntax.ClassDefinitionElement (_, _, _ :: _) |
     Syntax.ComponentClauseElement (_, _, _ :: _) -> assert false
+*)
 
 and declared_elements ctx elt_def = match elt_def.Syntax.nature with
   | Syntax.ClassDefinitionElement (_, def, _) ->
@@ -3955,7 +3957,7 @@ and resolve_vector_elements ctx expr exprs =
 
 and resolve_and ctx expr arg arg' =
   let resolve_and' cpnt_type cpnt_type' =
-    let rec and_type cl_spec cl_spec' = match cl_spec, cl_spec' with
+    let and_type cl_spec cl_spec' = match cl_spec, cl_spec' with
       | Types.PredefinedType {
           Types.base_type = Types.BooleanType;
           attributes = _;
@@ -4026,7 +4028,7 @@ and resolve_and ctx expr arg arg' =
 
 and resolve_or ctx expr arg arg' =
   let resolve_or' cpnt_type cpnt_type' =
-    let rec or_type cl_spec cl_spec' = match cl_spec, cl_spec' with
+    let or_type cl_spec cl_spec' = match cl_spec, cl_spec' with
       | Types.PredefinedType {
           Types.base_type = Types.BooleanType;
           attributes = _;
@@ -4178,7 +4180,7 @@ and resolve_addition ctx expr arg arg' =
 
 and resolve_comparison ctx expr kind arg arg' =
   let resolve_comparison' cpnt_type cpnt_type' =
-    let rec comparison_type cl_spec cl_spec' = match cl_spec, cl_spec' with
+    let comparison_type cl_spec cl_spec' = match cl_spec, cl_spec' with
       | Types.PredefinedType {
           Types.base_type = Types.IntegerType | Types.RealType;
           attributes = _;
@@ -4535,7 +4537,7 @@ and resolve_multiplication ctx expr arg arg' =
 
 and resolve_power ctx expr arg arg' =
   let resolve_power' cpnt_type cpnt_type' =
-    let rec power_type cl_spec cl_spec' = match cl_spec, cl_spec' with
+    let power_type cl_spec cl_spec' = match cl_spec, cl_spec' with
       | Types.ArrayType
           (Types.ConstantDimension n, Types.ArrayType
             (Types.ConstantDimension n', _)),
@@ -4764,7 +4766,7 @@ and resolve_unary_minus ctx expr arg =
 
 and resolve_not ctx expr arg =
   let resolve_not' cpnt_type =
-    let rec not_type cl_spec = match cl_spec with
+    let not_type cl_spec = match cl_spec with
       | Types.PredefinedType {
           Types.base_type = Types.BooleanType;
           attributes = _;
@@ -4906,12 +4908,14 @@ and scalar_element_nature elt_nat =
     | Types.ClassElement _ | Types.ComponentTypeElement _ |
       Types.PredefinedTypeElement _ -> elt_nat
 
+(*
 and resolve_lhs_expression ctx _expr =
   raise (CompilError
     {err_msg = ["_NotYetImplemented";
                 "_ExternalCallWithLeftHandSideExpr"];
      err_info = [];
      err_ctx = ctx})
+*)
 
 and resolve_subscripts ctx expr cl_spec subs =
   let rec resolve_subscripts' n cl_spec subs = match cl_spec, subs with
@@ -5243,10 +5247,12 @@ and string_of_bin_oper_kind kind = match kind with
   | Power -> " ^ "
   | Minus -> " - "
 
+(*
 and string_of_un_oper_kind kind = match kind with
   | Not -> " not "
   | UnaryMinus -> "- "
   | UnaryPlus -> "+ "
+*)
 
 and apply_binary_coercions exprs =
   let base_type expr =

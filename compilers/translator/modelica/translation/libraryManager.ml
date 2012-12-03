@@ -20,7 +20,7 @@
  *
  *)
 
-let evaluate x = Lazy.force x
+(*let evaluate x = Lazy.force x*)
 
 let rec parse_stored_libraries lib_paths =
   List.fold_left parse_library [] lib_paths

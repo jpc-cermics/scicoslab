@@ -18,7 +18,7 @@ ROOT_DIR=../../../..
 
 include $(ROOT_DIR)/config/Config.mk
 
-CAML_FLAGS=-w A -warn-error Ae
+CAML_COMP_FLAGS=-w A -warn-error Ae
 CAML_INCLUDES=-I ../parsing -I ../compilation -I ../instantiation -I ../exceptionHandling
 CAML_BYT_LIBS=../parsing/parsing.cma ../compilation/compilation.cma ../instantiation/instantiation.cma ../exceptionHandling/exceptionHandling.cma unix.cma
 

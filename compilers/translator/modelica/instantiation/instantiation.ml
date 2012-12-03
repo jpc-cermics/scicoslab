@@ -133,7 +133,7 @@ and equation_or_algorithm_clause =
   | EquationClause of NameResolve.validity * equation list Lazy.t
   | AlgorithmClause of NameResolve.validity * algorithm list Lazy.t
 
-and validity = Initial | Permanent
+(*and validity = Initial | Permanent*)
 
 and equation = (equation_desc list, NameResolve.equation) node
 
@@ -239,9 +239,10 @@ exception InstantError of error_description;;
 
 (* Utilities *)
 
+(*
 let levels = ref 0
 
-let spaces () = for i = 1 to !levels do Printf.printf "  " done
+let spaces () = for _i = 1 to !levels do Printf.printf "  " done
 
 let nest i =
   spaces (); Printf.printf "ForContext %ld\n" i;
@@ -254,6 +255,7 @@ let nest2 i =
 let unnest () =
   decr levels;
   spaces (); Printf.printf "Leaving ForContext\n"
+*)
 
 let evaluate x = Lazy.force x
 
@@ -541,7 +543,7 @@ and create_instance ctx modifs rhs elt_loc flow var inout cl_def cmt =
     | ElementModification (Modification (modifs', _)) -> modifs' @ modifs
     | ElementModification (Assignment _ | Equality _) -> modifs
     | ElementRedeclaration _ -> modifs in
-  let rec declaration_equation modifs rhs =
+  let declaration_equation modifs rhs =
     let rec declaration_equation' = function
       | [] -> None
       | {
@@ -1179,7 +1181,7 @@ and evaluate_indexed_access ctx expr exprs =
   | _ -> IndexedAccess (expr, exprs)
 
 and evaluate_local_identifier ctx level id =
-  let rec evaluate_local_identifier' ctx inst level =
+  let evaluate_local_identifier' ctx inst level =
     match level, ctx.parent_context with
       | 0, _ -> instance_field_access ctx inst id
       | _, Some ctx -> evaluate_local_identifier ctx (level - 1) id
@@ -2333,8 +2335,10 @@ and size expr i = match expr, i with
   | Vector exprs, _ when i > 0 -> size exprs.(0) (i - 1)
   | _ -> invalid_arg "_IndexOutOfBound"
 
+(*
 and sizes expr =
   Array.init (ndims expr) (size expr)
+*)
 
 and ndims expr =
   let rec ndims' i expr = match expr with
@@ -2359,7 +2363,7 @@ and scalar_elements expr = match expr with
   | _ -> [ expr ]
 
 (* for debug*)
-
+(********
 and generate_expression oc = function
   | BinaryOperation (bin_op, expr, expr') ->
       generate_binary_operation oc bin_op expr expr'
@@ -2523,4 +2527,4 @@ and ident_of_path path =
       Printf.sprintf "`%s`" (ident_of_path' path)
   | Index _i :: _path -> assert false
 ;;
-
+*)
