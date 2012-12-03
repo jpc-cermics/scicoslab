@@ -18,7 +18,7 @@ ROOT_DIR=../..
 
 include $(ROOT_DIR)/config/Config.mk
 
-CAML_FLAGS=-w A -warn-error Ae
+CAML_COMP_FLAGS=-w A -warn-error Ae
 
 ML_FILES=\
  xMLTree.ml linenum.ml stringParser.ml stringLexer.ml xMLParser.ml xMLLexer.ml\
