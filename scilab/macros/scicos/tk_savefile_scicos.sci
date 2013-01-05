@@ -37,7 +37,11 @@ function p=tk_savefile_scicos(file_mask,path,Title,ini)
   end
   if exists('title','local')==1 then Title=title,end
   if exists('Title','local')==1 then arg=arg+' -title ""'+Title+'""',end
-  if exists('ini','local')==1 then arg=arg+' -initialfile ""'+ini+'.cos""',end
+  // work around Tk bugs 3071836 and 3146418 (crash in Tk on tk_getSaveFile)
+  // by not using the -initialfile option on Win with Tk 8.5.9
+  if ~(MSDOS & (TCL_EvalStr("info patchlevel")=="8.5.9")) then
+    if exists('ini','local')==1 then arg=arg+' -initialfile ""'+ini+'.cos""',end
+  end
   TCL_EvalStr('set scifilepath [tk_getSaveFile'+arg+']')
   p=TCL_GetVar('scifilepath')
   if MSDOS then
