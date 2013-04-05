@@ -34,6 +34,11 @@ type data = {
 }
 ;;
 
+
+let close_out oc = Pervasives.flush oc; 
+  Pervasives.close_out oc
+;;
+
 let rec read_data ib data =
   let rec read_blk ib blk =
     try
@@ -383,8 +388,9 @@ let sci_print_file_error err_blks err_msg filename =
   fprintf oc "%s" (sci_print_error err_blks err_msg);
   fprintf oc "%s"
     "ordptr=[],ordclk=[],critical=[],ztyp_blocks=[],dup=[],cord=[],oord=[],zord=[],iord=[],ok=0";
-  fprintf oc "%s" "\nendfunction";
-  close_out oc
+  fprintf oc "%s" "\nendfunction\n";
+  close_out oc;
+  raise AlgebraicLoop
 ;;
 
 let test_alg_loop blklst =
@@ -401,8 +407,7 @@ let test_alg_loop blklst =
               (fun i bl l ->
                if bl.in_component then i :: l else l)
               blklst [] in
-          sci_print_file_error err_blks "Algebraic event loop" "mlcos.sci";
-          raise AlgebraicLoop);
+          sci_print_file_error err_blks "Algebraic event loop" "mlcos.sci");
         bl.in_component <- true;
         for i = 1 to Array.length bl.ev_outs - 1 do
           SetOrderedports.iter (fun x -> g x.blk) bl.ev_outs.(i)
@@ -419,8 +424,7 @@ let test_alg_loop blklst =
                    (fun i bl l ->
                     if bl.in_component then i :: l else l)
                    blklst [] in
-               sci_print_file_error err_blks "Algebraic event loop" "mlcos.sci";
-               raise AlgebraicLoop))
+               sci_print_file_error err_blks "Algebraic event loop" "mlcos.sci"))
             bl.reg_outs.(i)
         done in
     SetOrderedblocks.iter g
@@ -603,8 +607,7 @@ let pre_order blklst primarylist level str =
       (fun node ->
        if node.is_active = level then (
          if node == current_node then (
-           sci_print_file_error [node.number] "Algebraic loop" "mlcos.sci";
-           raise AlgebraicLoop);
+           sci_print_file_error [node.number] "Algebraic loop" "mlcos.sci");
          if node.not_visited then visit1' node level str;
          if not node.in_component then
            current_node.root <- min node.root current_node.root
@@ -784,8 +787,7 @@ let ordonnance blklst port level =
         | _ ->
           sci_print_file_error
             (block_list_to_num_list ki)
-            "Algebraic loop" "mlcos.sci";
-          raise AlgebraicLoop in
+            "Algebraic loop" "mlcos.sci" in 
       let ord = List.fold_left g ord k in
       to_move_down :=
         List.filter
