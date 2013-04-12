@@ -1,34 +1,6 @@
-(* Beginning of ocamlprintc generated code *)
+(* Beginning of ocamlprintc-3.3+dev4 generated code *)
 
-(***********************************************************************)
-
-(*                                                                     *)
-
-(*                        SciCos compiler                              *)
-
-(*                                                                     *)
-
-(*            Pierre Weis                                              *)
-
-(*                                                                     *)
-
-(*                               INRIA Rocquencourt                    *)
-
-(*                                                                     *)
-
-(*  Copyright 2010 INRIA                                               *)
-
-(*  Distributed only by permission.                                    *)
-
-(*                                                                     *)
-
-(***********************************************************************)
-
-
-(* $Id$ *)
-
-
-let print_ident = (fun ppf s -> Lib_print.print_quoted_string ppf s)
+let print_ident ppf = function | s -> Lib_print.print_quoted_string ppf s
 ;;
 
-(* End of /usr/local/bin/ocamlprintc generated code *)
+(* End of ocamlprintc-3.3+dev4 generated code *)

@@ -839,17 +839,21 @@ let deep_block deep_system (Block blis) =
 
 let deep_annotation_fields ais =
 
-  let rec loop name_opt pos_opt fis facs accu = function
-  | [] -> (name_opt, pos_opt, List.rev fis, List.rev facs, List.rev accu)
+  let rec loop name_opt sid_opt pos_opt fis facs accu = function
+  | [] -> (name_opt, sid_opt, pos_opt, List.rev fis, List.rev facs, List.rev accu)
   | ai :: ais ->
     match ai with
     | Annotation_name name ->
       if name_opt = None then
-        loop (Some name) pos_opt fis facs accu ais
+        loop (Some name) sid_opt pos_opt fis facs accu ais
       else deep_ast_error "multiple annotation name definition"
+    | Annotation_sid sid ->
+      if sid_opt = None then
+        loop name_opt (Some sid) pos_opt fis facs accu ais
+      else deep_ast_error "multiple annotation sid definition"
     | Annotation_position pos ->
       if pos_opt = None then
-        loop name_opt (Some (deep_annotation_position pos)) fis facs accu ais
+        loop name_opt sid_opt (Some (deep_annotation_position pos)) fis facs accu ais
       else deep_ast_error "multiple annotation position definition"
     | Annotation_default annotation_default ->
       match annotation_default with
@@ -858,16 +862,16 @@ let deep_annotation_fields ais =
       | Tex_mode _
       | Vertical_alignment _
       | Click_fcn _ ->
-        loop name_opt pos_opt fis facs (annotation_default :: accu) ais
+        loop name_opt sid_opt pos_opt fis facs (annotation_default :: accu) ais
       | Font_and_color fac ->
         begin match fac with
         | Font_item fit ->
-          loop name_opt pos_opt (fit :: fis) facs accu ais
+          loop name_opt sid_opt pos_opt (fit :: fis) facs accu ais
         | Background _ | Drop_shadow _ | Foreground _ ->
-          loop name_opt pos_opt fis (fac :: facs) accu ais
+          loop name_opt sid_opt pos_opt fis (fac :: facs) accu ais
         end in
 
-  loop None None [] [] [] ais
+  loop None None None [] [] [] ais
 ;;
 
 let deep_annotation_default annotation_default =
@@ -886,12 +890,13 @@ let deep_annotations annotations =
     | [] -> List.rev accu
     | (Annotation ais) :: annotations ->
       match deep_annotation_fields ais with
-      | (None, _, _, _, _)
-      | (Some "", _, _, _, _) ->
+      | (None, _, _, _, _, _)
+      | (Some "", _, _, _, _, _) ->
         Say.warning "an annotation without text was dropped";
         loop accu annotations
-      | (_, None, _, _, _) -> deep_ast_error "annotation position was missing"
-      | (Some name, Some position, fis, facs, ads) ->
+      | (_, _, None, _, _, _) -> deep_ast_error "annotation position was missing"
+      | (Some name, None, Some position, fis, facs, ads)
+      | (Some name, Some _, Some position, fis, facs, ads) ->
         let deep_annotation =
           {
             deep_annotation_name = name;

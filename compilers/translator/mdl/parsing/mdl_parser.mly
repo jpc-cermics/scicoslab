@@ -222,7 +222,7 @@ type defaults_section =
   | Line_defaults_section of line_default list
 ;;
 
-let make_model loc mn csp mcl mcid wsl dsl ss =
+let make_model loc mn csp mcl mcid wsl _cgl dsl ss =
   let init_model = {
     model_name = mn;
     configuration_set_parameters = csp;
@@ -576,10 +576,11 @@ library_sections:
   model_descriptions
   configuration_set_section
   wsdata_section
+  code_generation_bindings
   defaults_sections
   system_section
   { let loc = Location.symbol_rloc () in
-    make_library loc $1 $2 $3 $4 $5 $6 $7 }
+    make_library loc $1 $2 $3 $4 $5 $6 $7 $8 }
 ;
 
 /** Section model **/
@@ -595,10 +596,11 @@ model_sections:
   model_descriptions
   configuration_set_section
   wsdata_section
+  code_generation_bindings
   defaults_sections
   system_section
   { let loc = Location.symbol_rloc () in
-    make_model loc $1 $2 $3 $4 $5 $6 $7 }
+    make_model loc $1 $2 $3 $4 $5 $6 $7 $8}
 ;
 
 name_section:
@@ -645,6 +647,11 @@ configuration_binding:
   | binding_name simple_binding_value
     { mk_binding $1 $2 }
 ;
+
+code_generation_bindings:
+  | { [] }
+  | configuration_binding code_generation_bindings { $1 :: $2 }
+ ;
 
 graphical_interface_items:
   | { [] }
@@ -1267,6 +1274,7 @@ annotation_items:
 annotation_item:
   | name_section { Annotation_name $1 }
   | block_position { Annotation_position $1 }
+  | block_sid { Annotation_sid $1 }
   | annotation_default { Annotation_default $1 }
 
 /** Section model description list **/
