@@ -25,8 +25,6 @@
 - XML description of the initialization problem
 - XML description of abstract relations in the initialization problem *)
 
-open ErrorDico (* To have access to GenericError *)
-
 (** {4 Definition of types } *)
 
 type flat_instance =

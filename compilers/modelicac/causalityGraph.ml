@@ -27,7 +27,7 @@ type t = Graph of bool ref * nodes
 and nodes = node array
 and node =
   {
-    contents : int;
+    node_contents : int;
     mutable index : int;
     mutable not_visited : bool;
     mutable root : node;
@@ -63,11 +63,11 @@ let visit1 nodes =
             current_node.next_nodes;
         if current_node.root == current_node then begin
             current_node.in_component <- true;
-            let comp_ref = ref [current_node.contents] in
+            let comp_ref = ref [current_node.node_contents] in
             while (not (empty stack) && gt (top stack) current_node) do
                 let node = pop stack in
                 node.in_component <- true;
-                comp_ref := node.contents :: !comp_ref
+                comp_ref := node.node_contents :: !comp_ref
             done;
             res_ref := !comp_ref :: !res_ref
         end else push current_node stack
@@ -89,7 +89,7 @@ let create size =
         (fun i ->
             let rec node =
               {
-                contents = i;
+                node_contents = i;
                 index = 0;
                 not_visited = true;
                 root = node;
@@ -113,9 +113,9 @@ let print_with print_fun (Graph (_, nodes)) =
         (fun node ->
             List.iter
                 (fun node' ->
-                    print_fun node.contents;
+                    print_fun node.node_contents;
                     print_string " --> ";
-                    print_fun node'.contents;
+                    print_fun node'.node_contents;
                     print_newline ())
                 node.next_nodes)
         nodes

@@ -20,7 +20,7 @@
 #                                                                    #
 ######################################################################
 
-# $Id: Config.mk.in 4925 2011-09-16 22:48:46Z weis $
+# $Id: Config.mk.in 5234 2012-04-19 10:48:34Z chancelier $
 
 SRC_ROOT_DIR=
 PREFIX_INSTALL_DIR=
