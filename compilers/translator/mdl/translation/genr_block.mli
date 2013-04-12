@@ -13,7 +13,6 @@
 
 (* $Id$ *)
 
-open Mdl_ast
 open Mdl_basics_explicit_ast
 open Mdl_implementation_explicit_ast
 open Instructions

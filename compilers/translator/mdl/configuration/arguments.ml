@@ -15,12 +15,6 @@
 
 open Configuration;;
 
-type error =
-  | Fatal_error of string
-;;
-
-exception Error of error;;
-
 let get_usage () =
   let soft = Configuration.get_software_name () in
   Printf.sprintf
@@ -77,8 +71,3 @@ let main do_file ppf =
   do_file ppf fname
 ;;
 
-let report_error ppf = function
-  | Fatal_error s ->
-    let soft = Configuration.get_software_name () in
-    Format.fprintf ppf "%s: fatal error %s" soft s
-;;

@@ -20,7 +20,6 @@
 *)
 
 open Ident;;
-open Name;;
 open Mdl_basics;;
 open Mdl_block_types;;
 open Mdl_ast;;

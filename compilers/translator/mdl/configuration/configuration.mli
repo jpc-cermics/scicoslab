@@ -15,7 +15,14 @@
 
 open Mdl_basics;;
 
-exception Fatal_error of string;;
+type error =
+  | Fatal_error of string
+;;
+
+exception Error of error;;
+
+val report_error : Format.formatter -> error -> unit
+;;
 
 (*val print_version : Format.formatter -> version -> unit;;*)
 val print_version : Mdl_configuration.version -> unit;;

@@ -15,7 +15,13 @@
 
 open Mdl_configuration;;
 
-exception Fatal_error of string;;
+type error =
+  | Fatal_error of string
+;;
+
+exception Error of error;;
+
+let fatal_error s = raise (Error (Fatal_error s));;
 
 (*
 let print_version ppf v = Format.fprintf ppf "%s" v;;
@@ -151,8 +157,8 @@ let set_target_language lang =
     let lang = ScicosLab in
     conf.target_language <- lang
   | lang ->
-    raise (Fatal_error (
-      Printf.sprintf "target language %S is not (yet) supported" lang)
+    fatal_error (
+      Printf.sprintf "target language %S is not (yet) supported" lang
     )
 ;;
 
@@ -265,3 +271,8 @@ let get_implementation_compiled_file_suffix () =
   implementation_compiled_file_suffix
 ;;
 
+let report_error ppf = function
+  | Fatal_error s ->
+    let soft = get_software_name () in
+    Format.fprintf ppf "%s: fatal error %s" soft s
+;;

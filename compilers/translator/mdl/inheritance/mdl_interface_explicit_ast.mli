@@ -14,7 +14,6 @@
 (* $Id$ *)
 
 open Ident;;
-open Mdl_basics;;
 open Mdl_ast;;
 open Mdl_deep_ast;;
 open Mdl_basics_explicit_ast;;
