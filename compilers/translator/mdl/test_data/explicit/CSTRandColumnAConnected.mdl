@@ -1,0 +1,2995 @@
+Model {
+  Name			  "CSTRandColumnAConnected"
+  Version		  7.9
+  MdlSubVersion		  0
+  GraphicalInterface {
+    NumRootInports	    0
+    NumRootOutports	    0
+    ParameterArgumentNames  ""
+    ComputedModelVersion    "1.121"
+    NumModelReferences	    0
+    NumTestPointedSignals   0
+  }
+  SavedCharacterEncoding  "windows-1252"
+  SaveDefaultBlockParams  on
+  ScopeRefreshTime	  0.035000
+  OverrideScopeRefreshTime on
+  DisableAllScopes	  off
+  DataTypeOverride	  "UseLocalSettings"
+  DataTypeOverrideAppliesTo "AllNumericTypes"
+  MinMaxOverflowLogging	  "UseLocalSettings"
+  MinMaxOverflowArchiveMode "Overwrite"
+  FPTRunName		  "Run 1"
+  MaxMDLFileLineLength	  120
+  InitFcn		  "parameters"
+  Created		  "Sat Mar 15 21:37:54 2008"
+  Creator		  "Antonio Carlos"
+  UpdateHistory		  "UpdateHistoryNever"
+  ModifiedByFormat	  "%<Auto>"
+  LastModifiedBy	  "vladimim"
+  ModifiedDateFormat	  "%<Auto>"
+  LastModifiedDate	  "Fri Oct 26 16:50:49 2012"
+  RTWModifiedTimeStamp	  273165644
+  ModelVersionFormat	  "1.%<AutoIncrement:121>"
+  ConfigurationManager	  "None"
+  SampleTimeColors	  off
+  SampleTimeAnnotations	  off
+  LibraryLinkDisplay	  "none"
+  WideLines		  off
+  ShowLineDimensions	  off
+  ShowPortDataTypes	  off
+  ShowDesignRanges	  off
+  ShowLoopsOnError	  on
+  IgnoreBidirectionalLines off
+  ShowStorageClass	  off
+  ShowTestPointIcons	  on
+  ShowSignalResolutionIcons on
+  ShowViewerIcons	  on
+  SortedOrder		  off
+  ExecutionContextIcon	  off
+  ShowLinearizationAnnotations on
+  BlockNameDataTip	  off
+  BlockParametersDataTip  off
+  BlockDescriptionStringDataTip	off
+  ToolBar		  on
+  StatusBar		  on
+  BrowserShowLibraryLinks off
+  BrowserLookUnderMasks	  off
+  SimulationMode	  "normal"
+  LinearizationMsg	  "none"
+  Profile		  off
+  ParamWorkspaceSource	  "MATLABWorkspace"
+  AccelSystemTargetFile	  "accel.tlc"
+  AccelTemplateMakefile	  "accel_default_tmf"
+  AccelMakeCommand	  "make_rtw"
+  TryForcingSFcnDF	  off
+  RecordCoverage	  off
+  CovPath		  "/"
+  CovSaveName		  "covdata"
+  CovMetricSettings	  "dw"
+  CovNameIncrementing	  off
+  CovHtmlReporting	  on
+  CovForceBlockReductionOff on
+  covSaveCumulativeToWorkspaceVar on
+  CovSaveSingleToWorkspaceVar on
+  CovCumulativeVarName	  "covCumulativeData"
+  CovCumulativeReport	  off
+  CovReportOnPause	  on
+  CovModelRefEnable	  "Off"
+  CovExternalEMLEnable	  off
+  ExtModeBatchMode	  off
+  ExtModeEnableFloating	  on
+  ExtModeTrigType	  "manual"
+  ExtModeTrigMode	  "normal"
+  ExtModeTrigPort	  "1"
+  ExtModeTrigElement	  "any"
+  ExtModeTrigDuration	  1000
+  ExtModeTrigDurationFloating "auto"
+  ExtModeTrigHoldOff	  0
+  ExtModeTrigDelay	  0
+  ExtModeTrigDirection	  "rising"
+  ExtModeTrigLevel	  0
+  ExtModeArchiveMode	  "off"
+  ExtModeAutoIncOneShot	  off
+  ExtModeIncDirWhenArm	  off
+  ExtModeAddSuffixToVar	  off
+  ExtModeWriteAllDataToWs off
+  ExtModeArmWhenConnect	  on
+  ExtModeSkipDownloadWhenConnect off
+  ExtModeLogAll		  on
+  ExtModeAutoUpdateStatusClock on
+  BufferReuse		  on
+  ShowModelReferenceBlockVersion off
+  ShowModelReferenceBlockIO off
+  Array {
+    Type		    "Handle"
+    Dimension		    1
+    Simulink.ConfigSet {
+      $ObjectID		      1
+      Version		      "1.12.0"
+      Array {
+	Type			"Handle"
+	Dimension		9
+	Simulink.SolverCC {
+	  $ObjectID		  2
+	  Version		  "1.12.0"
+	  StartTime		  "0.0"
+	  StopTime		  "2000"
+	  AbsTol		  "auto"
+	  FixedStep		  "0.01"
+	  InitialStep		  "auto"
+	  MaxNumMinSteps	  "-1"
+	  MaxOrder		  5
+	  ZcThreshold		  "auto"
+	  ConsecutiveZCsStepRelTol "10*128*eps"
+	  MaxConsecutiveZCs	  "1000"
+	  ExtrapolationOrder	  4
+	  NumberNewtonIterations  1
+	  MaxStep		  "1"
+	  MinStep		  "1e-9"
+	  MaxConsecutiveMinStep	  "1"
+	  RelTol		  "1e-9"
+	  SolverMode		  "Auto"
+	  EnableConcurrentExecution off
+	  ConcurrentTasks	  off
+	  Solver		  "ode15s"
+	  SolverName		  "ode15s"
+	  SolverJacobianMethodControl "auto"
+	  ShapePreserveControl	  "DisableAll"
+	  ZeroCrossControl	  "DisableAll"
+	  ZeroCrossAlgorithm	  "Adaptive"
+	  AlgebraicLoopSolver	  "LineSearch"
+	  SolverResetMethod	  "Fast"
+	  PositivePriorityOrder	  off
+	  AutoInsertRateTranBlk	  off
+	  SampleTimeConstraint	  "Unconstrained"
+	  InsertRTBMode		  "Whenever possible"
+	}
+	Simulink.DataIOCC {
+	  $ObjectID		  3
+	  Version		  "1.12.0"
+	  Decimation		  "1"
+	  ExternalInput		  "[t, u]"
+	  FinalStateName	  "xFinal"
+	  InitialState		  "xInitial"
+	  LimitDataPoints	  on
+	  MaxDataPoints		  "1000"
+	  LoadExternalInput	  off
+	  LoadInitialState	  off
+	  SaveFinalState	  off
+	  SaveCompleteFinalSimState on
+	  SaveFormat		  "Array"
+	  SignalLoggingSaveFormat "ModelDataLogs"
+	  SaveOutput		  off
+	  SaveState		  off
+	  SignalLogging		  on
+	  DSMLogging		  on
+	  InspectSignalLogs	  off
+	  SaveTime		  off
+	  ReturnWorkspaceOutputs  off
+	  StateSaveName		  "xout"
+	  TimeSaveName		  "tout"
+	  OutputSaveName	  "yout"
+	  SignalLoggingName	  "logsout"
+	  DSMLoggingName	  "dsmout"
+	  OutputOption		  "RefineOutputTimes"
+	  OutputTimes		  "[]"
+	  ReturnWorkspaceOutputsName "out"
+	  Refine		  "1"
+	}
+	Simulink.OptimizationCC {
+	  $ObjectID		  4
+	  Version		  "1.12.0"
+	  Array {
+	    Type		    "Cell"
+	    Dimension		    4
+	    Cell		    "ZeroExternalMemoryAtStartup"
+	    Cell		    "ZeroInternalMemoryAtStartup"
+	    Cell		    "NoFixptDivByZeroProtection"
+	    Cell		    "OptimizeModelRefInitCode"
+	    PropName		    "DisabledProps"
+	  }
+	  BlockReduction	  on
+	  BooleanDataType	  on
+	  ConditionallyExecuteInputs on
+	  InlineParams		  off
+	  UseIntDivNetSlope	  off
+	  UseFloatMulNetSlope	  off
+	  UseSpecifiedMinMax	  off
+	  InlineInvariantSignals  off
+	  OptimizeBlockIOStorage  on
+	  BufferReuse		  on
+	  EnhancedBackFolding	  off
+	  StrengthReduction	  off
+	  ExpressionFolding	  on
+	  BooleansAsBitfields	  off
+	  BitfieldContainerType	  "uint_T"
+	  EnableMemcpy		  on
+	  MemcpyThreshold	  64
+	  PassReuseOutputArgsAs	  "Structure reference"
+	  ExpressionDepthLimit	  2147483647
+	  FoldNonRolledExpr	  on
+	  LocalBlockOutputs	  on
+	  RollThreshold		  5
+	  SystemCodeInlineAuto	  off
+	  StateBitsets		  off
+	  DataBitsets		  off
+	  UseTempVars		  off
+	  ZeroExternalMemoryAtStartup on
+	  ZeroInternalMemoryAtStartup on
+	  InitFltsAndDblsToZero	  on
+	  NoFixptDivByZeroProtection off
+	  EfficientFloat2IntCast  off
+	  EfficientMapNaN2IntZero on
+	  OptimizeModelRefInitCode off
+	  LifeSpan		  "inf"
+	  MaxStackSize		  "Inherit from target"
+	  BufferReusableBoundary  on
+	  SimCompilerOptimization "Off"
+	  AccelVerboseBuild	  off
+	  ParallelExecutionInRapidAccelerator on
+	}
+	Simulink.DebuggingCC {
+	  $ObjectID		  5
+	  Version		  "1.12.0"
+	  RTPrefix		  "error"
+	  ConsistencyChecking	  "none"
+	  ArrayBoundsChecking	  "none"
+	  SignalInfNanChecking	  "none"
+	  SignalRangeChecking	  "none"
+	  ReadBeforeWriteMsg	  "UseLocalSettings"
+	  WriteAfterWriteMsg	  "UseLocalSettings"
+	  WriteAfterReadMsg	  "UseLocalSettings"
+	  AlgebraicLoopMsg	  "warning"
+	  ArtificialAlgebraicLoopMsg "warning"
+	  SaveWithDisabledLinksMsg "warning"
+	  SaveWithParameterizedLinksMsg	"none"
+	  CheckSSInitialOutputMsg on
+	  UnderspecifiedInitializationDetection	"Classic"
+	  MergeDetectMultiDrivingBlocksExec "none"
+	  CheckExecutionContextPreStartOutputMsg off
+	  CheckExecutionContextRuntimeOutputMsg	off
+	  SignalResolutionControl "UseLocalSettings"
+	  BlockPriorityViolationMsg "warning"
+	  MinStepSizeMsg	  "warning"
+	  TimeAdjustmentMsg	  "none"
+	  MaxConsecutiveZCsMsg	  "error"
+	  MaskedZcDiagnostic	  "warning"
+	  IgnoredZcDiagnostic	  "warning"
+	  SolverPrmCheckMsg	  "warning"
+	  InheritedTsInSrcMsg	  "warning"
+	  DiscreteInheritContinuousMsg "warning"
+	  MultiTaskDSMMsg	  "error"
+	  MultiTaskCondExecSysMsg "error"
+	  MultiTaskRateTransMsg	  "error"
+	  SingleTaskRateTransMsg  "none"
+	  TasksWithSamePriorityMsg "warning"
+	  SigSpecEnsureSampleTimeMsg "warning"
+	  CheckMatrixSingularityMsg "none"
+	  IntegerOverflowMsg	  "warning"
+	  Int32ToFloatConvMsg	  "warning"
+	  ParameterDowncastMsg	  "error"
+	  ParameterOverflowMsg	  "error"
+	  ParameterUnderflowMsg	  "none"
+	  ParameterPrecisionLossMsg "warning"
+	  ParameterTunabilityLossMsg "warning"
+	  FixptConstUnderflowMsg  "none"
+	  FixptConstOverflowMsg	  "none"
+	  FixptConstPrecisionLossMsg "none"
+	  UnderSpecifiedDataTypeMsg "none"
+	  UnnecessaryDatatypeConvMsg "none"
+	  VectorMatrixConversionMsg "none"
+	  InvalidFcnCallConnMsg	  "error"
+	  FcnCallInpInsideContextMsg "Use local settings"
+	  SignalLabelMismatchMsg  "none"
+	  UnconnectedInputMsg	  "warning"
+	  UnconnectedOutputMsg	  "warning"
+	  UnconnectedLineMsg	  "warning"
+	  SFcnCompatibilityMsg	  "none"
+	  FrameProcessingCompatibilityMsg "warning"
+	  UniqueDataStoreMsg	  "none"
+	  BusObjectLabelMismatch  "warning"
+	  RootOutportRequireBusObject "warning"
+	  AssertControl		  "UseLocalSettings"
+	  EnableOverflowDetection off
+	  ModelReferenceIOMsg	  "none"
+	  ModelReferenceMultiInstanceNormalModeStructChecksumCheck "error"
+	  ModelReferenceVersionMismatchMessage "none"
+	  ModelReferenceIOMismatchMessage "none"
+	  ModelReferenceCSMismatchMessage "none"
+	  UnknownTsInhSupMsg	  "warning"
+	  ModelReferenceDataLoggingMessage "warning"
+	  ModelReferenceSymbolNameMessage "warning"
+	  ModelReferenceExtraNoncontSigs "error"
+	  StateNameClashWarn	  "warning"
+	  SimStateInterfaceChecksumMismatchMsg "warning"
+	  SimStateOlderReleaseMsg "error"
+	  InitInArrayFormatMsg	  "warning"
+	  StrictBusMsg		  "Warning"
+	  BusNameAdapt		  "WarnAndRepair"
+	  NonBusSignalsTreatedAsBus "none"
+	  LoggingUnavailableSignals "error"
+	  BlockIODiagnostic	  "none"
+	  SFUnusedDataAndEventsDiag "warning"
+	  SFUnexpectedBacktrackingDiag "warning"
+	  SFInvalidInputDataAccessInChartInitDiag "warning"
+	  SFNoUnconditionalDefaultTransitionDiag "warning"
+	  SFTransitionOutsideNaturalParentDiag "warning"
+	  SFUnconditionalTransitionShadowingDiag "warning"
+	}
+	Simulink.HardwareCC {
+	  $ObjectID		  6
+	  Version		  "1.12.0"
+	  ProdBitPerChar	  8
+	  ProdBitPerShort	  16
+	  ProdBitPerInt		  32
+	  ProdBitPerLong	  32
+	  ProdBitPerFloat	  32
+	  ProdBitPerDouble	  64
+	  ProdBitPerPointer	  32
+	  ProdLargestAtomicInteger "Char"
+	  ProdLargestAtomicFloat  "None"
+	  ProdIntDivRoundTo	  "Undefined"
+	  ProdEndianess		  "Unspecified"
+	  ProdWordSize		  32
+	  ProdShiftRightIntArith  on
+	  ProdHWDeviceType	  "32-bit Generic"
+	  TargetBitPerChar	  8
+	  TargetBitPerShort	  16
+	  TargetBitPerInt	  32
+	  TargetBitPerLong	  32
+	  TargetBitPerFloat	  32
+	  TargetBitPerDouble	  64
+	  TargetBitPerPointer	  32
+	  TargetLargestAtomicInteger "Char"
+	  TargetLargestAtomicFloat "None"
+	  TargetShiftRightIntArith on
+	  TargetIntDivRoundTo	  "Undefined"
+	  TargetEndianess	  "Unspecified"
+	  TargetWordSize	  32
+	  TargetTypeEmulationWarnSuppressLevel 0
+	  TargetPreprocMaxBitsSint 32
+	  TargetPreprocMaxBitsUint 32
+	  TargetHWDeviceType	  "Specified"
+	  TargetUnknown		  off
+	  ProdEqTarget		  on
+	}
+	Simulink.ModelReferenceCC {
+	  $ObjectID		  7
+	  Version		  "1.12.0"
+	  UpdateModelReferenceTargets "IfOutOfDateOrStructuralChange"
+	  CheckModelReferenceTargetMessage "error"
+	  EnableParallelModelReferenceBuilds off
+	  ParallelModelReferenceErrorOnInvalidPool on
+	  ParallelModelReferenceMATLABWorkerInit "None"
+	  ModelReferenceNumInstancesAllowed "Multi"
+	  PropagateVarSize	  "Infer from blocks in model"
+	  ModelReferencePassRootInputsByReference on
+	  ModelReferenceMinAlgLoopOccurrences off
+	  PropagateSignalLabelsOutOfModel off
+	  SupportModelReferenceSimTargetCustomCode off
+	}
+	Simulink.SFSimCC {
+	  $ObjectID		  8
+	  Version		  "1.12.0"
+	  SFSimEnableDebug	  on
+	  SFSimOverflowDetection  on
+	  SFSimEcho		  on
+	  SimBlas		  on
+	  SimCtrlC		  on
+	  SimExtrinsic		  on
+	  SimIntegrity		  on
+	  SimUseLocalCustomCode	  off
+	  SimParseCustomCode	  on
+	  SimBuildMode		  "sf_incremental_build"
+	}
+	Simulink.RTWCC {
+	  $BackupClass		  "Simulink.RTWCC"
+	  $ObjectID		  9
+	  Version		  "1.12.0"
+	  Array {
+	    Type		    "Cell"
+	    Dimension		    1
+	    Cell		    "IncludeHyperlinkInReport"
+	    PropName		    "DisabledProps"
+	  }
+	  SystemTargetFile	  "grt.tlc"
+	  GenCodeOnly		  off
+	  MakeCommand		  "make_rtw"
+	  GenerateMakefile	  on
+	  TemplateMakefile	  "grt_default_tmf"
+	  GenerateReport	  off
+	  SaveLog		  off
+	  RTWVerbose		  on
+	  RetainRTWFile		  off
+	  ProfileTLC		  off
+	  TLCDebug		  off
+	  TLCCoverage		  off
+	  TLCAssert		  off
+	  ProcessScriptMode	  "Default"
+	  ConfigurationMode	  "Optimized"
+	  ConfigAtBuild		  off
+	  RTWUseLocalCustomCode	  off
+	  RTWUseSimCustomCode	  off
+	  IncludeHyperlinkInReport off
+	  LaunchReport		  off
+	  TargetLang		  "C"
+	  IncludeBusHierarchyInRTWFileBlockHierarchyMap	off
+	  IncludeERTFirstTime	  off
+	  GenerateTraceInfo	  off
+	  GenerateTraceReport	  off
+	  GenerateTraceReportSl	  off
+	  GenerateTraceReportSf	  off
+	  GenerateTraceReportEml  off
+	  GenerateCodeInfo	  off
+	  GenerateWebview	  off
+	  GenerateCodeMetricsReport off
+	  GenerateCodeReplacementReport	off
+	  RTWCompilerOptimization "Off"
+	  CheckMdlBeforeBuild	  "Off"
+	  CustomRebuildMode	  "OnUpdate"
+	  Array {
+	    Type		    "Handle"
+	    Dimension		    2
+	    Simulink.CodeAppCC {
+	      $ObjectID		      10
+	      Version		      "1.12.0"
+	      Array {
+		Type			"Cell"
+		Dimension		16
+		Cell			"IgnoreCustomStorageClasses"
+		Cell			"InsertBlockDesc"
+		Cell			"SFDataObjDesc"
+		Cell			"SimulinkDataObjDesc"
+		Cell			"DefineNamingRule"
+		Cell			"SignalNamingRule"
+		Cell			"ParamNamingRule"
+		Cell			"InlinedPrmAccess"
+		Cell			"CustomSymbolStr"
+		Cell			"CustomSymbolStrGlobalVar"
+		Cell			"CustomSymbolStrType"
+		Cell			"CustomSymbolStrField"
+		Cell			"CustomSymbolStrFcn"
+		Cell			"CustomSymbolStrBlkIO"
+		Cell			"CustomSymbolStrTmpVar"
+		Cell			"CustomSymbolStrMacro"
+		PropName		"DisabledProps"
+	      }
+	      ForceParamTrailComments off
+	      GenerateComments	      on
+	      IgnoreCustomStorageClasses on
+	      IgnoreTestpoints	      off
+	      IncHierarchyInIds	      off
+	      MaxIdLength	      31
+	      PreserveName	      off
+	      PreserveNameWithParent  off
+	      ShowEliminatedStatement off
+	      IncAutoGenComments      off
+	      SimulinkDataObjDesc     off
+	      SFDataObjDesc	      off
+	      MATLABFcnDesc	      off
+	      IncDataTypeInIds	      off
+	      MangleLength	      1
+	      CustomSymbolStrGlobalVar "$R$N$M"
+	      CustomSymbolStrType     "$N$R$M"
+	      CustomSymbolStrField    "$N$M"
+	      CustomSymbolStrFcn      "$R$N$M$F"
+	      CustomSymbolStrFcnArg   "rt$I$N$M"
+	      CustomSymbolStrBlkIO    "rtb_$N$M"
+	      CustomSymbolStrTmpVar   "$N$M"
+	      CustomSymbolStrMacro    "$R$N$M"
+	      DefineNamingRule	      "None"
+	      ParamNamingRule	      "None"
+	      SignalNamingRule	      "None"
+	      InsertBlockDesc	      off
+	      InsertPolySpaceComments off
+	      SimulinkBlockComments   on
+	      MATLABSourceComments    off
+	      EnableCustomComments    off
+	      InlinedPrmAccess	      "Literals"
+	      ReqsInCode	      off
+	      UseSimReservedNames     off
+	    }
+	    Simulink.GRTTargetCC {
+	      $BackupClass	      "Simulink.TargetCC"
+	      $ObjectID		      11
+	      Version		      "1.12.0"
+	      Array {
+		Type			"Cell"
+		Dimension		14
+		Cell			"IncludeMdlTerminateFcn"
+		Cell			"CombineOutputUpdateFcns"
+		Cell			"SuppressErrorStatus"
+		Cell			"ERTCustomFileBanners"
+		Cell			"GenerateSampleERTMain"
+		Cell			"GenerateTestInterfaces"
+		Cell			"ModelStepFunctionPrototypeControlCompliant"
+		Cell			"MultiInstanceERTCode"
+		Cell			"PurelyIntegerCode"
+		Cell			"PortableWordSizes"
+		Cell			"SupportComplex"
+		Cell			"SupportAbsoluteTime"
+		Cell			"SupportContinuousTime"
+		Cell			"SupportNonInlinedSFcns"
+		PropName		"DisabledProps"
+	      }
+	      TargetFcnLib	      "ansi_tfl_tmw.mat"
+	      TargetLibSuffix	      ""
+	      TargetPreCompLibLocation ""
+	      CodeReplacementLibrary  "ANSI_C"
+	      UtilityFuncGeneration   "Auto"
+	      ERTMultiwordTypeDef     "System defined"
+	      CodeExecutionProfiling  off
+	      ERTMultiwordLength      256
+	      MultiwordLength	      2048
+	      GenerateFullHeader      on
+	      GenerateSampleERTMain   off
+	      GenerateTestInterfaces  off
+	      IsPILTarget	      off
+	      ModelReferenceCompliant on
+	      ParMdlRefBuildCompliant on
+	      CompOptLevelCompliant   on
+	      ConcurrentExecutionCompliant on
+	      IncludeMdlTerminateFcn  on
+	      GeneratePreprocessorConditionals "Disable all"
+	      CombineOutputUpdateFcns off
+	      CombineSignalStateStructs	off
+	      SuppressErrorStatus     off
+	      ERTFirstTimeCompliant   off
+	      IncludeFileDelimiter    "Auto"
+	      ERTCustomFileBanners    off
+	      SupportAbsoluteTime     on
+	      LogVarNameModifier      "rt_"
+	      MatFileLogging	      on
+	      MultiInstanceERTCode    off
+	      SupportNonFinite	      on
+	      SupportComplex	      on
+	      PurelyIntegerCode	      off
+	      SupportContinuousTime   on
+	      SupportNonInlinedSFcns  on
+	      SupportVariableSizeSignals off
+	      EnableShiftOperators    on
+	      ParenthesesLevel	      "Nominal"
+	      PortableWordSizes	      off
+	      ModelStepFunctionPrototypeControlCompliant off
+	      CPPClassGenCompliant    off
+	      AutosarCompliant	      off
+	      GRTInterface	      on
+	      UseMalloc		      off
+	      ExtMode		      off
+	      ExtModeStaticAlloc      off
+	      ExtModeTesting	      off
+	      ExtModeStaticAllocSize  1000000
+	      ExtModeTransport	      0
+	      ExtModeMexFile	      "ext_comm"
+	      ExtModeIntrfLevel	      "Level1"
+	      RTWCAPISignals	      off
+	      RTWCAPIParams	      off
+	      RTWCAPIStates	      off
+	      RTWCAPIRootIO	      off
+	      GenerateASAP2	      off
+	    }
+	    PropName		    "Components"
+	  }
+	}
+	hdlcoderui.hdlcc {
+	  $ObjectID		  12
+	  Version		  "1.12.0"
+	  Description		  "HDL Coder custom configuration component"
+	  Name			  "HDL Coder"
+	}
+	PropName		"Components"
+      }
+      Name		      "Configuration"
+      CurrentDlgPage	      "Data Import//Export"
+      ConfigPrmDlgPosition     [ 480, 20, 1441, 997 ] 
+    }
+    PropName		    "ConfigurationSets"
+  }
+  Simulink.ConfigSet {
+    $PropName		    "ActiveConfigurationSet"
+    $ObjectID		    1
+  }
+  ExplicitPartitioning	  off
+  BlockDefaults {
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    NamePlacement	    "normal"
+    FontName		    "Helvetica"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+    ShowName		    on
+    BlockRotation	    0
+    BlockMirror		    off
+  }
+  AnnotationDefaults {
+    HorizontalAlignment	    "center"
+    VerticalAlignment	    "middle"
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    FontName		    "Helvetica"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+    UseDisplayTextAsClickCallback off
+  }
+  LineDefaults {
+    FontName		    "Helvetica"
+    FontSize		    9
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+  }
+  BlockParameterDefaults {
+    Block {
+      BlockType		      BusCreator
+      Inputs		      "4"
+      DisplayOption	      "none"
+      OutDataTypeStr	      "Inherit: auto"
+      NonVirtualBus	      off
+    }
+    Block {
+      BlockType		      Constant
+      Value		      "1"
+      VectorParams1D	      on
+      SamplingMode	      "Sample based"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: Inherit from 'Constant value'"
+      LockScale		      off
+      SampleTime	      "inf"
+      FramePeriod	      "inf"
+      PreserveConstantTs      off
+    }
+    Block {
+      BlockType		      Display
+      Format		      "short"
+      Decimation	      "10"
+      Floating		      off
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Fcn
+      Expr		      "sin(u[1])"
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      M-S-Function
+      FunctionName	      "matlabfile"
+      DisplayMFileStacktrace  on
+    }
+    Block {
+      BlockType		      Mux
+      Inputs		      "4"
+      DisplayOption	      "none"
+      UseBusObject	      off
+      BusObject		      "BusObject"
+      NonVirtualBus	      off
+    }
+    Block {
+      BlockType		      Scope
+      ModelBased	      off
+      TickLabels	      "OneTimeTick"
+      ZoomMode		      "on"
+      Grid		      "on"
+      TimeRange		      "auto"
+      YMin		      "-5"
+      YMax		      "5"
+      SaveToWorkspace	      off
+      SaveName		      "ScopeData"
+      DataFormat	      "Array"
+      LimitDataPoints	      on
+      MaxDataPoints	      "5000"
+      Decimation	      "1"
+      SampleInput	      off
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Step
+      Time		      "1"
+      Before		      "0"
+      After		      "1"
+      SampleTime	      "-1"
+      VectorParams1D	      on
+      ZeroCross		      on
+    }
+    Block {
+      BlockType		      Sum
+      IconShape		      "rectangular"
+      Inputs		      "++"
+      CollapseMode	      "All dimensions"
+      CollapseDim	      "1"
+      InputSameDT	      on
+      AccumDataTypeStr	      "Inherit: Inherit via internal rule"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: Same as first input"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      ToWorkspace
+      VariableName	      "simulink_output"
+      MaxDataPoints	      "1000"
+      Decimation	      "1"
+      SampleTime	      "0"
+      SaveFormat	      "Array"
+      FixptAsFi		      off
+      NumInputs		      "1"
+    }
+    Block {
+      BlockType		      TransportDelay
+      DelayTime		      "1"
+      InitialOutput	      "0"
+      BufferSize	      "1024"
+      FixedBuffer	      off
+      TransDelayFeedthrough   off
+      PadeOrder		      "0"
+    }
+  }
+  System {
+    Name		    "CSTRandColumnAConnected"
+    Location		    [2, 74, 1918, 1149]
+    Open		    on
+    ModelBrowserVisibility  off
+    ModelBrowserWidth	    200
+    ScreenColor		    "white"
+    PaperOrientation	    "landscape"
+    PaperPositionMode	    "auto"
+    PaperType		    "usletter"
+    PaperUnits		    "inches"
+    TiledPaperMargins	    [0.500000, 0.500000, 0.500000, 0.500000]
+    TiledPageScale	    1
+    ShowPageBoundaries	    off
+    ZoomFactor		    "100"
+    ReportName		    "simulink-default.rpt"
+    SIDHighWatermark	    "190"
+    Block {
+      BlockType		      M-S-Function
+      Name		      "\n "
+      SID		      "10"
+      Ports		      [7, 6]
+      Position		      [1125, 332, 1220, 718]
+      DropShadow	      on
+      FontName		      "Times New Roman"
+      FontSize		      14
+      FunctionName	      "sf_columnA"
+      Port {
+	PortNumber		1
+	Name			"xD"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+      Port {
+	PortNumber		2
+	Name			"xB"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+      Port {
+	PortNumber		3
+	Name			"MD"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+      Port {
+	PortNumber		4
+	Name			"MB"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+      Port {
+	PortNumber		5
+	Name			"x"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "   MB \nsetpoint"
+      SID		      "99"
+      Position		      [172, 905, 238, 945]
+      ZOrder		      -5
+      BlockRotation	      270
+      ForegroundColor	      "orange"
+      FontName		      "Times New Roman"
+      FontSize		      14
+      Value		      "147.5"
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "   MD \nsetpoint"
+      SID		      "109"
+      Position		      [672, 935, 728, 965]
+      ZOrder		      -5
+      BlockRotation	      270
+      ForegroundColor	      "orange"
+      FontName		      "Times New Roman"
+      FontSize		      14
+      Value		      "212.5"
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "   Mr \nsetpoint"
+      SID		      "79"
+      Position		      [512, 705, 568, 735]
+      ZOrder		      -5
+      BlockRotation	      270
+      ForegroundColor	      "orange"
+      FontName		      "Times New Roman"
+      FontSize		      14
+      Value		      "2800"
+    }
+    Block {
+      BlockType		      Constant
+      Name		      " xB setpoint"
+      SID		      "133"
+      Position		      [1155, 1030, 1245, 1065]
+      ZOrder		      -5
+      BlockRotation	      270
+      ForegroundColor	      "orange"
+      FontName		      "Times New Roman"
+      FontSize		      14
+      Value		      "0.010485"
+    }
+    Block {
+      BlockType		      Sum
+      Name		      "B"
+      SID		      "51"
+      Ports		      [3, 1]
+      Position		      [955, 764, 985, 796]
+      ZOrder		      -2
+      ForegroundColor	      "blue"
+      FontName		      "Times New Roman"
+      FontSize		      14
+      Inputs		      "+++"
+      InputSameDT	      off
+      OutDataTypeStr	      "Inherit: Inherit via internal rule"
+      SaturateOnIntegerOverflow	off
+    }
+    Block {
+      BlockType		      Step
+      Name		      "B - step"
+      SID		      "93"
+      Position		      [850, 785, 880, 815]
+      ZOrder		      -22
+      Time		      "2"
+      After		      "460/60*0.1*0"
+      SampleTime	      "0"
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "Bottom flow rate\n(nominal)"
+      SID		      "53"
+      Position		      [755, 754, 810, 786]
+      ZOrder		      -5
+      ForegroundColor	      "blue"
+      FontName		      "Times New Roman"
+      FontSize		      14
+      Value		      "460/60"
+    }
+    Block {
+      BlockType		      BusCreator
+      Name		      "Bus\nCreator"
+      SID		      "169"
+      Ports		      [4, 1]
+      Position		      [1750, 967, 1760, 1028]
+      ZOrder		      -2
+      ShowName		      off
+      DisplayOption	      "bar"
+    }
+    Block {
+      BlockType		      M-S-Function
+      Name		      "CSTR"
+      SID		      "19"
+      Ports		      [6, 3]
+      Position		      [365, 294, 605, 521]
+      ZOrder		      -3
+      DropShadow	      on
+      FontName		      "Times New Roman"
+      FontSize		      14
+      FunctionName	      "sf_CSTR"
+      Port {
+	PortNumber		2
+	Name			"xR=zF"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+      Port {
+	PortNumber		3
+	Name			"Mr"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+    }
+    Block {
+      BlockType		      ToWorkspace
+      Name		      "Condenser holdup"
+      SID		      "124"
+      Ports		      [1]
+      Position		      [1595, 815, 1655, 845]
+      ZOrder		      -7
+      ForegroundColor	      "red"
+      FontName		      "Times New Roman"
+      FontSize		      14
+      VariableName	      "MD"
+      MaxDataPoints	      "inf"
+      SampleTime	      "-1"
+      SaveFormat	      "Structure With Time"
+    }
+    Block {
+      BlockType		      Sum
+      Name		      "D"
+      SID		      "50"
+      Ports		      [3, 1]
+      Position		      [1015, 669, 1045, 701]
+      ZOrder		      -2
+      ForegroundColor	      "blue"
+      FontName		      "Times New Roman"
+      FontSize		      14
+      Inputs		      "+++"
+      InputSameDT	      off
+      OutDataTypeStr	      "Inherit: Inherit via internal rule"
+      SaturateOnIntegerOverflow	off
+    }
+    Block {
+      BlockType		      Step
+      Name		      "D - step"
+      SID		      "92"
+      Position		      [755, 680, 785, 710]
+      ZOrder		      -22
+      Time		      "2"
+      After		      "498/60*0.1*0"
+      SampleTime	      "0"
+    }
+    Block {
+      BlockType		      Display
+      Name		      "Display"
+      SID		      "22"
+      Ports		      [1]
+      Position		      [1530, 63, 1630, 307]
+      ZOrder		      -1
+      FontName		      "Times New Roman"
+      FontSize		      14
+      Decimation	      "2"
+      Lockdown		      off
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "Distillate flow rate\n(nominal)"
+      SID		      "52"
+      Position		      [830, 660, 895, 690]
+      ZOrder		      -5
+      ForegroundColor	      "blue"
+      FontName		      "Times New Roman"
+      FontSize		      14
+      Value		      "498/60"
+    }
+    Block {
+      BlockType		      Sum
+      Name		      "F0"
+      SID		      "45"
+      Ports		      [3, 1]
+      Position		      [185, 279, 215, 311]
+      ZOrder		      -2
+      ForegroundColor	      "blue"
+      FontName		      "Times New Roman"
+      FontSize		      14
+      Inputs		      "+++"
+      InputSameDT	      off
+      OutDataTypeStr	      "Inherit: Inherit via internal rule"
+      SaturateOnIntegerOverflow	off
+    }
+    Block {
+      BlockType		      Step
+      Name		      "F0 - step"
+      SID		      "88"
+      Position		      [70, 325, 100, 355]
+      ZOrder		      -22
+      Time		      "200"
+      After		      "460/60*0.1"
+      SampleTime	      "0"
+    }
+    Block {
+      BlockType		      Step
+      Name		      "F0 - step1"
+      SID		      "190"
+      Position		      [40, 395, 70, 425]
+      ZOrder		      -22
+      Time		      "1400"
+      After		      "-460/60*0.1*0"
+      SampleTime	      "0"
+    }
+    Block {
+      BlockType		      Fcn
+      Name		      "Fcn"
+      SID		      "188"
+      Position		      [1410, 995, 1470, 1045]
+      ZOrder		      -1
+      Expr		      "log(u/(1-u))"
+    }
+    Block {
+      BlockType		      Fcn
+      Name		      "Fcn1"
+      SID		      "189"
+      Position		      [1163, 965, 1227, 1010]
+      ZOrder		      -1
+      BlockRotation	      270
+      Expr		      "log(u/(1-u))"
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "Feed composition"
+      SID		      "160"
+      Position		      [120, 364, 160, 396]
+      ZOrder		      -5
+      ForegroundColor	      "green"
+      FontName		      "Times New Roman"
+      FontSize		      14
+      Value		      "[0.9 0.1]"
+      Port {
+	PortNumber		1
+	Name			"zF0"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "Feed liquid fraction"
+      SID		      "23"
+      Position		      [890, 430, 920, 460]
+      ZOrder		      -5
+      ForegroundColor	      "green"
+      FontName		      "Times New Roman"
+      FontSize		      14
+    }
+    Block {
+      BlockType		      Sum
+      Name		      "Fs"
+      SID		      "47"
+      Ports		      [3, 1]
+      Position		      [245, 583, 275, 617]
+      ZOrder		      -2
+      ForegroundColor	      "blue"
+      FontName		      "Times New Roman"
+      FontSize		      14
+      Inputs		      "+++"
+      InputSameDT	      off
+      OutDataTypeStr	      "Inherit: Inherit via internal rule"
+      SaturateOnIntegerOverflow	off
+    }
+    Block {
+      BlockType		      Step
+      Name		      "Fs - step "
+      SID		      "89"
+      Position		      [80, 630, 110, 660]
+      ZOrder		      -22
+      Time		      "2"
+      After		      "958/60*0.1*0"
+      SampleTime	      "0"
+    }
+    Block {
+      BlockType		      Sum
+      Name		      "LT"
+      SID		      "48"
+      Ports		      [3, 1]
+      Position		      [985, 494, 1015, 526]
+      ZOrder		      -2
+      ForegroundColor	      "blue"
+      FontName		      "Times New Roman"
+      FontSize		      14
+      Inputs		      "+++"
+      InputSameDT	      off
+      OutDataTypeStr	      "Inherit: Inherit via internal rule"
+      SaturateOnIntegerOverflow	off
+    }
+    Block {
+      BlockType		      Step
+      Name		      "LT - step"
+      SID		      "90"
+      Position		      [765, 505, 795, 535]
+      ZOrder		      -22
+      Time		      "20"
+      After		      "778/60*0.1*0"
+      SampleTime	      "0"
+    }
+    Block {
+      BlockType		      ToWorkspace
+      Name		      "Logarithmic product composition"
+      SID		      "183"
+      Ports		      [1]
+      Position		      [1595, 1005, 1655, 1035]
+      ZOrder		      -7
+      ForegroundColor	      "red"
+      FontName		      "Times New Roman"
+      FontSize		      14
+      VariableName	      "logXb"
+      MaxDataPoints	      "inf"
+      SampleTime	      "-1"
+      SaveFormat	      "Structure With Time"
+    }
+    Block {
+      BlockType		      TransportDelay
+      Name		      "MB"
+      SID		      "150"
+      Ports		      [1, 1]
+      Position		      [1265, 545, 1295, 575]
+      ZOrder		      -10
+      DelayTime		      "0.1"
+      InitialOutput	      "147.5"
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "MB PI controller"
+      SID		      "100"
+      Ports		      [1, 1]
+      Position		      [170, 839, 245, 881]
+      ZOrder		      -6
+      BlockMirror	      on
+      ForegroundColor	      "orange"
+      NamePlacement	      "alternate"
+      LibraryVersion	      "1.260"
+      FontName		      "Times New Roman"
+      FontSize		      14
+      SourceBlock	      "simulink/Continuous/PID Controller"
+      SourceType	      "PID 1dof"
+      Controller	      "PI"
+      TimeDomain	      "Continuous-time"
+      SampleTime	      "1"
+      IntegratorMethod	      "Forward Euler"
+      FilterMethod	      "Forward Euler"
+      Form		      "Parallel"
+      P			      " -1/2"
+      I			      "-1/8/2"
+      D			      "0"
+      N			      "100"
+      InitialConditionSource  "internal"
+      InitialConditionForIntegrator "0"
+      InitialConditionForFilter	"0"
+      ExternalReset	      "none"
+      IgnoreLimit	      off
+      ZeroCross		      on
+      LimitOutput	      on
+      UpperSaturationLimit    "inf"
+      LowerSaturationLimit    "-460/60"
+      LinearizeAsGain	      off
+      AntiWindupMode	      "clamping"
+      Kb		      "1"
+      TrackingMode	      off
+      Kt		      "1"
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	off
+      LockScale		      off
+      PParamMin		      "[]"
+      PParamMax		      "[]"
+      PParamDataTypeStr	      "Inherit: Inherit via internal rule"
+      IParamMin		      "[]"
+      IParamMax		      "[]"
+      IParamDataTypeStr	      "Inherit: Inherit via internal rule"
+      DParamMin		      "[]"
+      DParamMax		      "[]"
+      DParamDataTypeStr	      "Inherit: Inherit via internal rule"
+      NParamMin		      "[]"
+      NParamMax		      "[]"
+      NParamDataTypeStr	      "Inherit: Inherit via internal rule"
+      KbParamMin	      "[]"
+      KbParamMax	      "[]"
+      KbParamDataTypeStr      "Inherit: Inherit via internal rule"
+      KtParamMin	      "[]"
+      KtParamMax	      "[]"
+      KtParamDataTypeStr      "Inherit: Inherit via internal rule"
+      POutMin		      "[]"
+      POutMax		      "[]"
+      POutDataTypeStr	      "Inherit: Inherit via internal rule"
+      IOutMin		      "[]"
+      IOutMax		      "[]"
+      IOutDataTypeStr	      "Inherit: Inherit via internal rule"
+      DOutMin		      "[]"
+      DOutMax		      "[]"
+      DOutDataTypeStr	      "Inherit: Inherit via internal rule"
+      NOutMin		      "[]"
+      NOutMax		      "[]"
+      NOutDataTypeStr	      "Inherit: Inherit via internal rule"
+      KbOutMin		      "[]"
+      KbOutMax		      "[]"
+      KbOutDataTypeStr	      "Inherit: Inherit via internal rule"
+      KtOutMin		      "[]"
+      KtOutMax		      "[]"
+      KtOutDataTypeStr	      "Inherit: Inherit via internal rule"
+      IntegratorOutMin	      "[]"
+      IntegratorOutMax	      "[]"
+      IntegratorOutDataTypeStr "Inherit: Inherit via internal rule"
+      FilterOutMin	      "[]"
+      FilterOutMax	      "[]"
+      FilterOutDataTypeStr    "Inherit: Inherit via internal rule"
+      SumOutMin		      "[]"
+      SumOutMax		      "[]"
+      SumOutDataTypeStr	      "Inherit: Inherit via internal rule"
+      SumI1OutMin	      "[]"
+      SumI1OutMax	      "[]"
+      SumI1OutDataTypeStr     "Inherit: Inherit via internal rule"
+      SumI2OutMin	      "[]"
+      SumI2OutMax	      "[]"
+      SumI2OutDataTypeStr     "Inherit: Inherit via internal rule"
+      SumI3OutMin	      "[]"
+      SumI3OutMax	      "[]"
+      SumI3OutDataTypeStr     "Inherit: Inherit via internal rule"
+      SumDOutMin	      "[]"
+      SumDOutMax	      "[]"
+      SumDOutDataTypeStr      "Inherit: Inherit via internal rule"
+      SumAccumDataTypeStr     "Inherit: Inherit via internal rule"
+      SumI1AccumDataTypeStr   "Inherit: Inherit via internal rule"
+      SumI2AccumDataTypeStr   "Inherit: Inherit via internal rule"
+      SumI3AccumDataTypeStr   "Inherit: Inherit via internal rule"
+      SumDAccumDataTypeStr    "Inherit: Inherit via internal rule"
+      SaturationOutMin	      "[]"
+      SaturationOutMax	      "[]"
+      SaturationOutDataTypeStr "Inherit: Same as input"
+      IntegratorContinuousStateAttributes "''"
+      IntegratorStateMustResolveToSignalObject off
+      IntegratorRTWStateStorageClass "Auto"
+      FilterContinuousStateAttributes "''"
+      FilterStateMustResolveToSignalObject off
+      FilterRTWStateStorageClass "Auto"
+    }
+    Block {
+      BlockType		      TransportDelay
+      Name		      "MD"
+      SID		      "154"
+      Ports		      [1, 1]
+      Position		      [1265, 480, 1295, 510]
+      ZOrder		      -10
+      DelayTime		      "0.1"
+      InitialOutput	      "212.5"
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "MD PI Controller"
+      SID		      "110"
+      Ports		      [1, 1]
+      Position		      [565, 875, 630, 915]
+      ZOrder		      -6
+      BlockMirror	      on
+      ForegroundColor	      "orange"
+      NamePlacement	      "alternate"
+      LibraryVersion	      "1.260"
+      FontName		      "Times New Roman"
+      FontSize		      14
+      SourceBlock	      "simulink/Continuous/PID Controller"
+      SourceType	      "PID 1dof"
+      Controller	      "PI"
+      TimeDomain	      "Continuous-time"
+      SampleTime	      "1"
+      IntegratorMethod	      "Forward Euler"
+      FilterMethod	      "Forward Euler"
+      Form		      "Parallel"
+      P			      "-1/4"
+      I			      "-1/16/4"
+      D			      "0"
+      N			      "100"
+      InitialConditionSource  "internal"
+      InitialConditionForIntegrator "0"
+      InitialConditionForFilter	"0"
+      ExternalReset	      "none"
+      IgnoreLimit	      off
+      ZeroCross		      on
+      LimitOutput	      on
+      UpperSaturationLimit    "inf"
+      LowerSaturationLimit    "-498/60"
+      LinearizeAsGain	      off
+      AntiWindupMode	      "clamping"
+      Kb		      "1"
+      TrackingMode	      off
+      Kt		      "1"
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	off
+      LockScale		      off
+      PParamMin		      "[]"
+      PParamMax		      "[]"
+      PParamDataTypeStr	      "Inherit: Inherit via internal rule"
+      IParamMin		      "[]"
+      IParamMax		      "[]"
+      IParamDataTypeStr	      "Inherit: Inherit via internal rule"
+      DParamMin		      "[]"
+      DParamMax		      "[]"
+      DParamDataTypeStr	      "Inherit: Inherit via internal rule"
+      NParamMin		      "[]"
+      NParamMax		      "[]"
+      NParamDataTypeStr	      "Inherit: Inherit via internal rule"
+      KbParamMin	      "[]"
+      KbParamMax	      "[]"
+      KbParamDataTypeStr      "Inherit: Inherit via internal rule"
+      KtParamMin	      "[]"
+      KtParamMax	      "[]"
+      KtParamDataTypeStr      "Inherit: Inherit via internal rule"
+      POutMin		      "[]"
+      POutMax		      "[]"
+      POutDataTypeStr	      "Inherit: Inherit via internal rule"
+      IOutMin		      "[]"
+      IOutMax		      "[]"
+      IOutDataTypeStr	      "Inherit: Inherit via internal rule"
+      DOutMin		      "[]"
+      DOutMax		      "[]"
+      DOutDataTypeStr	      "Inherit: Inherit via internal rule"
+      NOutMin		      "[]"
+      NOutMax		      "[]"
+      NOutDataTypeStr	      "Inherit: Inherit via internal rule"
+      KbOutMin		      "[]"
+      KbOutMax		      "[]"
+      KbOutDataTypeStr	      "Inherit: Inherit via internal rule"
+      KtOutMin		      "[]"
+      KtOutMax		      "[]"
+      KtOutDataTypeStr	      "Inherit: Inherit via internal rule"
+      IntegratorOutMin	      "[]"
+      IntegratorOutMax	      "[]"
+      IntegratorOutDataTypeStr "Inherit: Inherit via internal rule"
+      FilterOutMin	      "[]"
+      FilterOutMax	      "[]"
+      FilterOutDataTypeStr    "Inherit: Inherit via internal rule"
+      SumOutMin		      "[]"
+      SumOutMax		      "[]"
+      SumOutDataTypeStr	      "Inherit: Inherit via internal rule"
+      SumI1OutMin	      "[]"
+      SumI1OutMax	      "[]"
+      SumI1OutDataTypeStr     "Inherit: Inherit via internal rule"
+      SumI2OutMin	      "[]"
+      SumI2OutMax	      "[]"
+      SumI2OutDataTypeStr     "Inherit: Inherit via internal rule"
+      SumI3OutMin	      "[]"
+      SumI3OutMax	      "[]"
+      SumI3OutDataTypeStr     "Inherit: Inherit via internal rule"
+      SumDOutMin	      "[]"
+      SumDOutMax	      "[]"
+      SumDOutDataTypeStr      "Inherit: Inherit via internal rule"
+      SumAccumDataTypeStr     "Inherit: Inherit via internal rule"
+      SumI1AccumDataTypeStr   "Inherit: Inherit via internal rule"
+      SumI2AccumDataTypeStr   "Inherit: Inherit via internal rule"
+      SumI3AccumDataTypeStr   "Inherit: Inherit via internal rule"
+      SumDAccumDataTypeStr    "Inherit: Inherit via internal rule"
+      SaturationOutMin	      "[]"
+      SaturationOutMax	      "[]"
+      SaturationOutDataTypeStr "Inherit: Same as input"
+      IntegratorContinuousStateAttributes "''"
+      IntegratorStateMustResolveToSignalObject off
+      IntegratorRTWStateStorageClass "Auto"
+      FilterContinuousStateAttributes "''"
+      FilterStateMustResolveToSignalObject off
+      FilterRTWStateStorageClass "Auto"
+    }
+    Block {
+      BlockType		      Step
+      Name		      "Mb setpoint step"
+      SID		      "113"
+      Position		      [320, 885, 350, 915]
+      ZOrder		      -22
+      BlockRotation	      270
+      ForegroundColor	      "orange"
+      Time		      "2"
+      After		      "147.5*0.1*0"
+      SampleTime	      "0"
+    }
+    Block {
+      BlockType		      Step
+      Name		      "Md setpoint step"
+      SID		      "120"
+      Position		      [585, 965, 615, 995]
+      ZOrder		      -22
+      BlockRotation	      270
+      ForegroundColor	      "orange"
+      Time		      "2"
+      After		      "212.5*0.1*0"
+      SampleTime	      "0"
+    }
+    Block {
+      BlockType		      TransportDelay
+      Name		      "Mr"
+      SID		      "149"
+      Ports		      [1, 1]
+      Position		      [640, 470, 675, 500]
+      ZOrder		      -10
+      DelayTime		      "0.1"
+      InitialOutput	      "2800"
+    }
+    Block {
+      BlockType		      Step
+      Name		      "Mr setpoint step"
+      SID		      "118"
+      Position		      [395, 705, 425, 735]
+      ZOrder		      -22
+      BlockRotation	      270
+      ForegroundColor	      "orange"
+      Time		      "2"
+      After		      "2800*0.01*0"
+      SampleTime	      "0"
+    }
+    Block {
+      BlockType		      Mux
+      Name		      "Mux"
+      SID		      "30"
+      Ports		      [11, 1]
+      Position		      [1455, 91, 1480, 259]
+      ZOrder		      -12
+      ShowName		      off
+      FontName		      "Times New Roman"
+      FontSize		      14
+      Inputs		      "11"
+      DisplayOption	      "bar"
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "Nominal feed flow rate"
+      SID		      "17"
+      Position		      [55, 270, 110, 300]
+      ZOrder		      -5
+      ForegroundColor	      "blue"
+      FontName		      "Times New Roman"
+      FontSize		      14
+      Value		      "460/60"
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "Nominal reactor outflow rate, Fs"
+      SID		      "27"
+      Position		      [70, 574, 125, 606]
+      ZOrder		      -5
+      ForegroundColor	      "blue"
+      FontName		      "Times New Roman"
+      FontSize		      14
+      Value		      "958/60"
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "PID Controller"
+      SID		      "77"
+      Ports		      [1, 1]
+      Position		      [370, 635, 435, 675]
+      ZOrder		      -6
+      BlockMirror	      on
+      ForegroundColor	      "orange"
+      NamePlacement	      "alternate"
+      LibraryVersion	      "1.260"
+      FontName		      "Times New Roman"
+      FontSize		      14
+      SourceBlock	      "simulink/Continuous/PID Controller"
+      SourceType	      "PID 1dof"
+      Controller	      "PI"
+      TimeDomain	      "Continuous-time"
+      SampleTime	      "1"
+      IntegratorMethod	      "Forward Euler"
+      FilterMethod	      "Forward Euler"
+      Form		      "Parallel"
+      P			      "-1"
+      I			      "-0.25"
+      D			      "0"
+      N			      "100"
+      InitialConditionSource  "internal"
+      InitialConditionForIntegrator "0"
+      InitialConditionForFilter	"0"
+      ExternalReset	      "none"
+      IgnoreLimit	      off
+      ZeroCross		      on
+      LimitOutput	      on
+      UpperSaturationLimit    "inf"
+      LowerSaturationLimit    "-958/60"
+      LinearizeAsGain	      off
+      AntiWindupMode	      "clamping"
+      Kb		      "1"
+      TrackingMode	      off
+      Kt		      "1"
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	off
+      LockScale		      off
+      PParamMin		      "[]"
+      PParamMax		      "[]"
+      PParamDataTypeStr	      "Inherit: Inherit via internal rule"
+      IParamMin		      "[]"
+      IParamMax		      "[]"
+      IParamDataTypeStr	      "Inherit: Inherit via internal rule"
+      DParamMin		      "[]"
+      DParamMax		      "[]"
+      DParamDataTypeStr	      "Inherit: Inherit via internal rule"
+      NParamMin		      "[]"
+      NParamMax		      "[]"
+      NParamDataTypeStr	      "Inherit: Inherit via internal rule"
+      KbParamMin	      "[]"
+      KbParamMax	      "[]"
+      KbParamDataTypeStr      "Inherit: Inherit via internal rule"
+      KtParamMin	      "[]"
+      KtParamMax	      "[]"
+      KtParamDataTypeStr      "Inherit: Inherit via internal rule"
+      POutMin		      "[]"
+      POutMax		      "[]"
+      POutDataTypeStr	      "Inherit: Inherit via internal rule"
+      IOutMin		      "[]"
+      IOutMax		      "[]"
+      IOutDataTypeStr	      "Inherit: Inherit via internal rule"
+      DOutMin		      "[]"
+      DOutMax		      "[]"
+      DOutDataTypeStr	      "Inherit: Inherit via internal rule"
+      NOutMin		      "[]"
+      NOutMax		      "[]"
+      NOutDataTypeStr	      "Inherit: Inherit via internal rule"
+      KbOutMin		      "[]"
+      KbOutMax		      "[]"
+      KbOutDataTypeStr	      "Inherit: Inherit via internal rule"
+      KtOutMin		      "[]"
+      KtOutMax		      "[]"
+      KtOutDataTypeStr	      "Inherit: Inherit via internal rule"
+      IntegratorOutMin	      "[]"
+      IntegratorOutMax	      "[]"
+      IntegratorOutDataTypeStr "Inherit: Inherit via internal rule"
+      FilterOutMin	      "[]"
+      FilterOutMax	      "[]"
+      FilterOutDataTypeStr    "Inherit: Inherit via internal rule"
+      SumOutMin		      "[]"
+      SumOutMax		      "[]"
+      SumOutDataTypeStr	      "Inherit: Inherit via internal rule"
+      SumI1OutMin	      "[]"
+      SumI1OutMax	      "[]"
+      SumI1OutDataTypeStr     "Inherit: Inherit via internal rule"
+      SumI2OutMin	      "[]"
+      SumI2OutMax	      "[]"
+      SumI2OutDataTypeStr     "Inherit: Inherit via internal rule"
+      SumI3OutMin	      "[]"
+      SumI3OutMax	      "[]"
+      SumI3OutDataTypeStr     "Inherit: Inherit via internal rule"
+      SumDOutMin	      "[]"
+      SumDOutMax	      "[]"
+      SumDOutDataTypeStr      "Inherit: Inherit via internal rule"
+      SumAccumDataTypeStr     "Inherit: Inherit via internal rule"
+      SumI1AccumDataTypeStr   "Inherit: Inherit via internal rule"
+      SumI2AccumDataTypeStr   "Inherit: Inherit via internal rule"
+      SumI3AccumDataTypeStr   "Inherit: Inherit via internal rule"
+      SumDAccumDataTypeStr    "Inherit: Inherit via internal rule"
+      SaturationOutMin	      "[]"
+      SaturationOutMax	      "[]"
+      SaturationOutDataTypeStr "Inherit: Same as input"
+      IntegratorContinuousStateAttributes "''"
+      IntegratorStateMustResolveToSignalObject off
+      IntegratorRTWStateStorageClass "Auto"
+      FilterContinuousStateAttributes "''"
+      FilterStateMustResolveToSignalObject off
+      FilterRTWStateStorageClass "Auto"
+    }
+    Block {
+      BlockType		      Scope
+      Name		      "Plot"
+      SID		      "13"
+      Ports		      [3]
+      Position		      [1530, 384, 1625, 516]
+      FontName		      "Times New Roman"
+      FontSize		      14
+      Floating		      off
+      Location		      [5, 48, 1925, 1169]
+      Open		      off
+      NumInputPorts	      "3"
+      ZoomMode		      "yonly"
+      List {
+	ListType		AxesTitles
+	axes1			"%<SignalLabel>"
+	axes2			"%<SignalLabel>"
+	axes3			"%<SignalLabel>"
+      }
+      List {
+	ListType		ScopeGraphics
+	FigureColor		"[0.5 0.5 0.5]"
+	AxesColor		"[0 0 0]"
+	AxesTickColor		"[1 1 1]"
+	LineColors		"[1 1 0;1 0 1;0 1 1;1 0 0;0 1 0;0 0 1]"
+	LineStyles		"-|-|-|-|-|-"
+	LineWidths		"[0.5 0.5 0.5 0.5 0.5 0.5]"
+	MarkerStyles		"none|none|none|none|none|none"
+      }
+      ShowLegends	      off
+      TimeRange		      "10"
+      YMin		      "2.77556e-17~10~2660"
+      YMax		      "0.8~220~2940"
+      SaveToWorkspace	      on
+      SaveName		      "y"
+      DataFormat	      "StructureWithTime"
+      MaxDataPoints	      "5000000"
+      SampleTime	      "0"
+    }
+    Block {
+      BlockType		      ToWorkspace
+      Name		      "Product composition"
+      SID		      "126"
+      Ports		      [1]
+      Position		      [1595, 940, 1655, 970]
+      ZOrder		      -7
+      ForegroundColor	      "red"
+      FontName		      "Times New Roman"
+      FontSize		      14
+      VariableName	      "Xb"
+      MaxDataPoints	      "inf"
+      SampleTime	      "-1"
+      SaveFormat	      "Structure With Time"
+    }
+    Block {
+      BlockType		      TransportDelay
+      Name		      "RCY-1"
+      SID		      "152"
+      Ports		      [1, 1]
+      Position		      [710, 80, 740, 110]
+      ZOrder		      -10
+      BlockMirror	      on
+      NamePlacement	      "alternate"
+      DelayTime		      "0.1"
+      InitialOutput	      "0.8147"
+    }
+    Block {
+      BlockType		      TransportDelay
+      Name		      "RCY-2"
+      SID		      "153"
+      Ports		      [1, 1]
+      Position		      [645, 120, 675, 150]
+      ZOrder		      -10
+      BlockMirror	      on
+      NamePlacement	      "alternate"
+      DelayTime		      "0.1"
+      InitialOutput	      "498/60"
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "Reaction constant"
+      SID		      "161"
+      Position		      [105, 480, 165, 510]
+      ZOrder		      -5
+      ForegroundColor	      "green"
+      FontName		      "Times New Roman"
+      FontSize		      14
+      Value		      "0.341/60"
+      Port {
+	PortNumber		1
+	Name			"k1"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+    }
+    Block {
+      BlockType		      ToWorkspace
+      Name		      "Reactor holdup"
+      SID		      "114"
+      Ports		      [1]
+      Position		      [1595, 755, 1655, 785]
+      ZOrder		      -7
+      ForegroundColor	      "red"
+      FontName		      "Times New Roman"
+      FontSize		      14
+      VariableName	      "Mr"
+      MaxDataPoints	      "inf"
+      SampleTime	      "-1"
+      SaveFormat	      "Structure With Time"
+    }
+    Block {
+      BlockType		      ToWorkspace
+      Name		      "Reboiler holdup"
+      SID		      "125"
+      Ports		      [1]
+      Position		      [1595, 875, 1655, 905]
+      ZOrder		      -7
+      ForegroundColor	      "red"
+      FontName		      "Times New Roman"
+      FontSize		      14
+      VariableName	      "MB"
+      MaxDataPoints	      "inf"
+      SampleTime	      "-1"
+      SaveFormat	      "Structure With Time"
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "Reflux flow rate\n(nominal)"
+      SID		      "32"
+      Position		      [830, 486, 890, 514]
+      ZOrder		      -5
+      ForegroundColor	      "blue"
+      FontName		      "Times New Roman"
+      FontSize		      14
+      Value		      "778/60"
+    }
+    Block {
+      BlockType		      Scope
+      Name		      "Scope"
+      SID		      "108"
+      Ports		      [8]
+      Position		      [1775, 660, 1855, 845]
+      ZOrder		      -3
+      Floating		      off
+      Location		      [1921, 48, 3841, 1199]
+      Open		      off
+      NumInputPorts	      "8"
+      ZoomMode		      "yonly"
+      List {
+	ListType		AxesTitles
+	axes1			"%<SignalLabel>"
+	axes2			"%<SignalLabel>"
+	axes3			"%<SignalLabel>"
+	axes4			"%<SignalLabel>"
+	axes5			"%<SignalLabel>"
+	axes6			"%<SignalLabel>"
+	axes7			"%<SignalLabel>"
+	axes8			"%<SignalLabel>"
+      }
+      List {
+	ListType		ScopeGraphics
+	FigureColor		"[0.501960784313725 0.501960784313725 0.501960784313725]"
+	AxesColor		"[0 0 0]"
+	AxesTickColor		"[1 1 1]"
+	LineColors		"[1 0 0;1 0 1;0 1 1;1 0 0;0 1 0;0 0 1]"
+	LineStyles		"-|-|-|-|-|-"
+	LineWidths		"[0.5 0.5 0.5 0.5 0.5 0.5]"
+	MarkerStyles		"none|none|none|none|none|none"
+      }
+      ShowLegends	      on
+      LegendLocations	      "0.94783     0.95004    0.036458    0.017666\n0.94835     0.83015    0.035937    0.017666\n"
+      "0.94523     0.71025    0.039062    0.017666\n0.94991     0.59036    0.034375    0.017666\n0.94575     0.47046   "
+      " 0.038542    0.017666\n0.95043     0.35056    0.033854    0.017666\n0.94783     0.23154    0.036458    0.017666\n"
+      "0.94679     0.11164      0.0375    0.017666"
+      TimeRange		      "1000"
+      YMin		      "2799.9~15~212.5~5~146.75~7.6~0.01~20"
+      YMax		      "2800.6~60~217.5~50~149~8.6~0.022~65"
+      SaveName		      "MBBresponse"
+      DataFormat	      "StructureWithTime"
+      MaxDataPoints	      "10000"
+      SampleTime	      "0"
+    }
+    Block {
+      BlockType		      Sum
+      Name		      "Sum"
+      SID		      "78"
+      Ports		      [3, 1]
+      Position		      [485, 645, 505, 665]
+      ZOrder		      -32
+      BlockMirror	      on
+      ForegroundColor	      "orange"
+      NamePlacement	      "alternate"
+      ShowName		      off
+      FontName		      "Times New Roman"
+      FontSize		      14
+      IconShape		      "round"
+      Inputs		      "|-++"
+      InputSameDT	      off
+      OutDataTypeStr	      "Inherit: Inherit via internal rule"
+      SaturateOnIntegerOverflow	off
+    }
+    Block {
+      BlockType		      Sum
+      Name		      "Sum1"
+      SID		      "101"
+      Ports		      [3, 1]
+      Position		      [285, 850, 305, 870]
+      ZOrder		      -32
+      BlockMirror	      on
+      ForegroundColor	      "orange"
+      NamePlacement	      "alternate"
+      ShowName		      off
+      FontName		      "Times New Roman"
+      FontSize		      14
+      IconShape		      "round"
+      Inputs		      "|-++"
+      InputSameDT	      off
+      OutDataTypeStr	      "Inherit: Inherit via internal rule"
+      SaturateOnIntegerOverflow	off
+    }
+    Block {
+      BlockType		      Sum
+      Name		      "Sum2"
+      SID		      "111"
+      Ports		      [3, 1]
+      Position		      [660, 885, 680, 905]
+      ZOrder		      -32
+      BlockMirror	      on
+      ForegroundColor	      "orange"
+      NamePlacement	      "alternate"
+      ShowName		      off
+      FontName		      "Times New Roman"
+      FontSize		      14
+      IconShape		      "round"
+      Inputs		      "|-++"
+      InputSameDT	      off
+      OutDataTypeStr	      "Inherit: Inherit via internal rule"
+      SaturateOnIntegerOverflow	off
+    }
+    Block {
+      BlockType		      Sum
+      Name		      "Sum3"
+      SID		      "136"
+      Ports		      [3, 1]
+      Position		      [1125, 915, 1145, 935]
+      ZOrder		      -32
+      BlockMirror	      on
+      ForegroundColor	      "orange"
+      NamePlacement	      "alternate"
+      ShowName		      off
+      FontName		      "Times New Roman"
+      FontSize		      14
+      IconShape		      "round"
+      Inputs		      "|-++"
+      InputSameDT	      off
+      OutDataTypeStr	      "Inherit: Inherit via internal rule"
+      SaturateOnIntegerOverflow	off
+    }
+    Block {
+      BlockType		      ToWorkspace
+      Name		      "To Workspace"
+      SID		      "116"
+      Ports		      [1]
+      Position		      [1795, 985, 1855, 1015]
+      ZOrder		      -7
+      VariableName	      "U"
+      MaxDataPoints	      "inf"
+      SampleTime	      "-1"
+      SaveFormat	      "Structure With Time"
+    }
+    Block {
+      BlockType		      ToWorkspace
+      Name		      "Tray compositions"
+      SID		      "35"
+      Ports		      [1]
+      Position		      [1555, 545, 1615, 575]
+      ZOrder		      -7
+      FontName		      "Times New Roman"
+      FontSize		      14
+      VariableName	      "x"
+      MaxDataPoints	      "inf"
+      SampleTime	      "-1"
+      SaveFormat	      "Structure With Time"
+    }
+    Block {
+      BlockType		      ToWorkspace
+      Name		      "Tray holdups"
+      SID		      "36"
+      Ports		      [1]
+      Position		      [1555, 610, 1615, 640]
+      ZOrder		      -7
+      FontName		      "Times New Roman"
+      FontSize		      14
+      VariableName	      "M"
+      MaxDataPoints	      "inf"
+      SampleTime	      "-1"
+      SaveFormat	      "Structure With Time"
+    }
+    Block {
+      BlockType		      Sum
+      Name		      "VB"
+      SID		      "49"
+      Ports		      [3, 1]
+      Position		      [945, 589, 975, 621]
+      ZOrder		      -2
+      ForegroundColor	      "blue"
+      FontName		      "Times New Roman"
+      FontSize		      14
+      Inputs		      "+++"
+      InputSameDT	      off
+      OutDataTypeStr	      "Inherit: Inherit via internal rule"
+      SaturateOnIntegerOverflow	off
+    }
+    Block {
+      BlockType		      Step
+      Name		      "VB - step "
+      SID		      "91"
+      Position		      [860, 605, 890, 635]
+      ZOrder		      -22
+      Time		      "10"
+      After		      "-1276/60*0.1"
+      SampleTime	      "0"
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "Vapor flow rate\n(nominal)"
+      SID		      "33"
+      Position		      [755, 580, 815, 610]
+      ZOrder		      -5
+      ForegroundColor	      "blue"
+      FontName		      "Times New Roman"
+      FontSize		      14
+      Value		      "1276/60"
+    }
+    Block {
+      BlockType		      Sum
+      Name		      "k1"
+      SID		      "162"
+      Ports		      [2, 1]
+      Position		      [250, 486, 280, 519]
+      ZOrder		      -2
+      ForegroundColor	      "green"
+      FontName		      "Times New Roman"
+      FontSize		      14
+      InputSameDT	      off
+      OutDataTypeStr	      "Inherit: Inherit via internal rule"
+      SaturateOnIntegerOverflow	off
+    }
+    Block {
+      BlockType		      Step
+      Name		      "k1 - step"
+      SID		      "163"
+      Position		      [170, 535, 200, 565]
+      ZOrder		      -22
+      ForegroundColor	      "green"
+      Time		      "400"
+      After		      "-0.341/60*0.4"
+      SampleTime	      "0"
+    }
+    Block {
+      BlockType		      TransportDelay
+      Name		      "xB"
+      SID		      "155"
+      Ports		      [1, 1]
+      Position		      [1265, 415, 1295, 445]
+      ZOrder		      -10
+      DelayTime		      "5"
+      InitialOutput	      "0.010485015594760"
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "xB PI Controller"
+      SID		      "134"
+      Ports		      [1, 1]
+      Position		      [1030, 905, 1095, 945]
+      ZOrder		      -6
+      BlockMirror	      on
+      ForegroundColor	      "orange"
+      NamePlacement	      "alternate"
+      LibraryVersion	      "1.260"
+      FontName		      "Times New Roman"
+      FontSize		      14
+      SourceBlock	      "simulink/Continuous/PID Controller"
+      SourceType	      "PID 1dof"
+      Controller	      "PI"
+      TimeDomain	      "Continuous-time"
+      SampleTime	      "1"
+      IntegratorMethod	      "Forward Euler"
+      FilterMethod	      "Forward Euler"
+      Form		      "Parallel"
+      P			      "-3"
+      I			      "-3/6.3"
+      D			      "0"
+      N			      "100"
+      InitialConditionSource  "internal"
+      InitialConditionForIntegrator "0"
+      InitialConditionForFilter	"0"
+      ExternalReset	      "none"
+      IgnoreLimit	      off
+      ZeroCross		      on
+      LimitOutput	      on
+      UpperSaturationLimit    "2*1276/60"
+      LowerSaturationLimit    "-1276/60"
+      LinearizeAsGain	      off
+      AntiWindupMode	      "clamping"
+      Kb		      "1"
+      TrackingMode	      off
+      Kt		      "1"
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	off
+      LockScale		      off
+      PParamMin		      "[]"
+      PParamMax		      "[]"
+      PParamDataTypeStr	      "Inherit: Inherit via internal rule"
+      IParamMin		      "[]"
+      IParamMax		      "[]"
+      IParamDataTypeStr	      "Inherit: Inherit via internal rule"
+      DParamMin		      "[]"
+      DParamMax		      "[]"
+      DParamDataTypeStr	      "Inherit: Inherit via internal rule"
+      NParamMin		      "[]"
+      NParamMax		      "[]"
+      NParamDataTypeStr	      "Inherit: Inherit via internal rule"
+      KbParamMin	      "[]"
+      KbParamMax	      "[]"
+      KbParamDataTypeStr      "Inherit: Inherit via internal rule"
+      KtParamMin	      "[]"
+      KtParamMax	      "[]"
+      KtParamDataTypeStr      "Inherit: Inherit via internal rule"
+      POutMin		      "[]"
+      POutMax		      "[]"
+      POutDataTypeStr	      "Inherit: Inherit via internal rule"
+      IOutMin		      "[]"
+      IOutMax		      "[]"
+      IOutDataTypeStr	      "Inherit: Inherit via internal rule"
+      DOutMin		      "[]"
+      DOutMax		      "[]"
+      DOutDataTypeStr	      "Inherit: Inherit via internal rule"
+      NOutMin		      "[]"
+      NOutMax		      "[]"
+      NOutDataTypeStr	      "Inherit: Inherit via internal rule"
+      KbOutMin		      "[]"
+      KbOutMax		      "[]"
+      KbOutDataTypeStr	      "Inherit: Inherit via internal rule"
+      KtOutMin		      "[]"
+      KtOutMax		      "[]"
+      KtOutDataTypeStr	      "Inherit: Inherit via internal rule"
+      IntegratorOutMin	      "[]"
+      IntegratorOutMax	      "[]"
+      IntegratorOutDataTypeStr "Inherit: Inherit via internal rule"
+      FilterOutMin	      "[]"
+      FilterOutMax	      "[]"
+      FilterOutDataTypeStr    "Inherit: Inherit via internal rule"
+      SumOutMin		      "[]"
+      SumOutMax		      "[]"
+      SumOutDataTypeStr	      "Inherit: Inherit via internal rule"
+      SumI1OutMin	      "[]"
+      SumI1OutMax	      "[]"
+      SumI1OutDataTypeStr     "Inherit: Inherit via internal rule"
+      SumI2OutMin	      "[]"
+      SumI2OutMax	      "[]"
+      SumI2OutDataTypeStr     "Inherit: Inherit via internal rule"
+      SumI3OutMin	      "[]"
+      SumI3OutMax	      "[]"
+      SumI3OutDataTypeStr     "Inherit: Inherit via internal rule"
+      SumDOutMin	      "[]"
+      SumDOutMax	      "[]"
+      SumDOutDataTypeStr      "Inherit: Inherit via internal rule"
+      SumAccumDataTypeStr     "Inherit: Inherit via internal rule"
+      SumI1AccumDataTypeStr   "Inherit: Inherit via internal rule"
+      SumI2AccumDataTypeStr   "Inherit: Inherit via internal rule"
+      SumI3AccumDataTypeStr   "Inherit: Inherit via internal rule"
+      SumDAccumDataTypeStr    "Inherit: Inherit via internal rule"
+      SaturationOutMin	      "[]"
+      SaturationOutMax	      "[]"
+      SaturationOutDataTypeStr "Inherit: Same as input"
+      IntegratorContinuousStateAttributes "''"
+      IntegratorStateMustResolveToSignalObject off
+      IntegratorRTWStateStorageClass "Auto"
+      FilterContinuousStateAttributes "''"
+      FilterStateMustResolveToSignalObject off
+      FilterRTWStateStorageClass "Auto"
+    }
+    Block {
+      BlockType		      Step
+      Name		      "xB setpoint step"
+      SID		      "135"
+      Position		      [1030, 995, 1060, 1025]
+      ZOrder		      -22
+      BlockRotation	      270
+      ForegroundColor	      "orange"
+      Time		      "20"
+      After		      "0.01048*0.1*0"
+      SampleTime	      "0"
+    }
+    Block {
+      BlockType		      Sum
+      Name		      "zF0"
+      SID		      "165"
+      Ports		      [2, 1]
+      Position		      [265, 406, 295, 439]
+      ZOrder		      -2
+      ForegroundColor	      "green"
+      FontName		      "Times New Roman"
+      FontSize		      14
+      InputSameDT	      off
+      OutDataTypeStr	      "Inherit: Inherit via internal rule"
+      SaturateOnIntegerOverflow	off
+    }
+    Block {
+      BlockType		      Step
+      Name		      "zF0 - step"
+      SID		      "164"
+      Position		      [175, 425, 205, 455]
+      ZOrder		      -22
+      ForegroundColor	      "green"
+      Time		      "100"
+      After		      "0"
+      SampleTime	      "0"
+    }
+    Line {
+      Name		      "xD"
+      FontName		      "Times New Roman"
+      FontSize		      14
+      Labels		      [0, 0]
+      SrcBlock		      "\n "
+      SrcPort		      1
+      Points		      [50, 0; 0, -270]
+      Branch {
+	Labels			[1, 0]
+	Points			[165, 0]
+	DstBlock		"Mux"
+	DstPort			1
+      }
+      Branch {
+	Labels			[1, 1]
+	DstBlock		"RCY-1"
+	DstPort			1
+      }
+    }
+    Line {
+      Name		      "xB"
+      FontName		      "Times New Roman"
+      FontSize		      14
+      Labels		      [0, 1]
+      SrcBlock		      "\n "
+      SrcPort		      2
+      DstBlock		      "xB"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Reflux flow rate\n(nominal)"
+      SrcPort		      1
+      DstBlock		      "LT"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Vapor flow rate\n(nominal)"
+      SrcPort		      1
+      DstBlock		      "VB"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "D"
+      SrcPort		      1
+      Points		      [10, 0]
+      Branch {
+	Points			[10, 0; 0, -50]
+	Branch {
+	  DstBlock		  "\n "
+	  DstPort		  6
+	}
+	Branch {
+	  Points		  [0, -520]
+	  Branch {
+	    DstBlock		    "Mux"
+	    DstPort		    2
+	  }
+	  Branch {
+	    Points		    [-245, 0; -10, 20]
+	    DstBlock		    "RCY-2"
+	    DstPort		    1
+	  }
+	}
+      }
+      Branch {
+	Points			[0, 125; 635, 0]
+	Branch {
+	  Points		  [0, 180]
+	  DstBlock		  "Bus\nCreator"
+	  DstPort		  2
+	}
+	Branch {
+	  Points		  [65, 0]
+	  DstBlock		  "Scope"
+	  DstPort		  4
+	}
+      }
+    }
+    Line {
+      SrcBlock		      "Nominal feed flow rate"
+      SrcPort		      1
+      DstBlock		      "F0"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Feed liquid fraction"
+      SrcPort		      1
+      Points		      [45, 0; 0, 25]
+      DstBlock		      "\n "
+      DstPort		      3
+    }
+    Line {
+      SrcBlock		      "Nominal reactor outflow rate, Fs"
+      SrcPort		      1
+      DstBlock		      "Fs"
+      DstPort		      1
+    }
+    Line {
+      Name		      "MD"
+      FontName		      "Times New Roman"
+      FontSize		      14
+      Labels		      [0, 0]
+      SrcBlock		      "\n "
+      SrcPort		      3
+      DstBlock		      "MD"
+      DstPort		      1
+    }
+    Line {
+      Name		      "MB"
+      FontName		      "Times New Roman"
+      FontSize		      14
+      Labels		      [0, 0]
+      SrcBlock		      "\n "
+      SrcPort		      4
+      DstBlock		      "MB"
+      DstPort		      1
+    }
+    Line {
+      Name		      "x"
+      FontName		      "Times New Roman"
+      FontSize		      14
+      Labels		      [2, 1]
+      SrcBlock		      "\n "
+      SrcPort		      5
+      Points		      [260, 0; 0, -65]
+      Branch {
+	Points			[0, -155]
+	DstBlock		"Plot"
+	DstPort			1
+      }
+      Branch {
+	DstBlock		"Tray compositions"
+	DstPort			1
+      }
+    }
+    Line {
+      SrcBlock		      "\n "
+      SrcPort		      6
+      Points		      [280, 0; 0, -65]
+      Branch {
+	Points			[0, -175]
+	DstBlock		"Plot"
+	DstPort			2
+      }
+      Branch {
+	DstBlock		"Tray holdups"
+	DstPort			1
+      }
+    }
+    Line {
+      SrcBlock		      "Mux"
+      SrcPort		      1
+      Points		      [30, 0]
+      DstBlock		      "Display"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "CSTR"
+      SrcPort		      1
+      Points		      [0, 25; 155, 0]
+      Branch {
+	Labels			[1, 0]
+	DstBlock		"\n "
+	DstPort			1
+      }
+      Branch {
+	Points			[0, -200]
+	DstBlock		"Mux"
+	DstPort			5
+      }
+    }
+    Line {
+      Name		      "xR=zF"
+      FontName		      "Times New Roman"
+      FontSize		      14
+      Labels		      [2, 1]
+      SrcBlock		      "CSTR"
+      SrcPort		      2
+      Points		      [0, 5; 175, 0]
+      Branch {
+	Labels			[2, 0]
+	Points			[0, -240]
+	DstBlock		"Mux"
+	DstPort			6
+      }
+      Branch {
+	DstBlock		"\n "
+	DstPort			2
+      }
+    }
+    Line {
+      SrcBlock		      "F0"
+      SrcPort		      1
+      Points		      [35, 0; 0, 95]
+      DstBlock		      "CSTR"
+      DstPort		      3
+    }
+    Line {
+      SrcBlock		      "Fs"
+      SrcPort		      1
+      Points		      [15, 0]
+      Branch {
+	Points			[30, 0; 0, -105]
+	DstBlock		"CSTR"
+	DstPort			6
+      }
+      Branch {
+	Points			[0, 160; 1410, 0]
+	Branch {
+	  Points		  [0, 215]
+	  DstBlock		  "Bus\nCreator"
+	  DstPort		  1
+	}
+	Branch {
+	  Points		  [45, 0; 0, -70]
+	  DstBlock		  "Scope"
+	  DstPort		  2
+	}
+      }
+    }
+    Line {
+      Labels		      [0, 0]
+      SrcBlock		      "LT"
+      SrcPort		      1
+      Points		      [35, 0]
+      Branch {
+	Points			[5, 0; 0, 15]
+	DstBlock		"\n "
+	DstPort			4
+      }
+      Branch {
+	Points			[0, -275]
+	DstBlock		"Mux"
+	DstPort			10
+      }
+    }
+    Line {
+      SrcBlock		      "VB"
+      SrcPort		      1
+      Points		      [25, 0]
+      Branch {
+	Points			[35, 0]
+	Branch {
+	  Points		  [10, 0; 0, -25]
+	  DstBlock		  "\n "
+	  DstPort		  5
+	}
+	Branch {
+	  Points		  [0, -355]
+	  DstBlock		  "Mux"
+	  DstPort		  11
+	}
+      }
+      Branch {
+	Labels			[2, 0]
+	Points			[0, 305; 680, 0]
+	Branch {
+	  Points		  [60, 0; 0, -70]
+	  DstBlock		  "Scope"
+	  DstPort		  8
+	}
+	Branch {
+	  Points		  [0, 110]
+	  DstBlock		  "Bus\nCreator"
+	  DstPort		  4
+	}
+      }
+    }
+    Line {
+      SrcBlock		      "B"
+      SrcPort		      1
+      Points		      [30, 0]
+      Branch {
+	Points			[65, 0; 0, -90]
+	Branch {
+	  DstBlock		  "\n "
+	  DstPort		  7
+	}
+	Branch {
+	  Points		  [0, -560]
+	  DstBlock		  "Mux"
+	  DstPort		  3
+	}
+      }
+      Branch {
+	Points			[0, 80; 695, 0]
+	Branch {
+	  Points		  [35, 0; 0, -70]
+	  DstBlock		  "Scope"
+	  DstPort		  6
+	}
+	Branch {
+	  Points		  [0, 145]
+	  DstBlock		  "Bus\nCreator"
+	  DstPort		  3
+	}
+      }
+    }
+    Line {
+      SrcBlock		      "Distillate flow rate\n(nominal)"
+      SrcPort		      1
+      DstBlock		      "D"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Bottom flow rate\n(nominal)"
+      SrcPort		      1
+      DstBlock		      "B"
+      DstPort		      1
+    }
+    Line {
+      Name		      "Mr"
+      FontName		      "Times New Roman"
+      FontSize		      14
+      Labels		      [0, 1]
+      SrcBlock		      "CSTR"
+      SrcPort		      3
+      DstBlock		      "Mr"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Sum"
+      SrcPort		      1
+      DstBlock		      "PID Controller"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "   Mr \nsetpoint"
+      SrcPort		      1
+      Points		      [0, -3; -24, 0]
+      DstBlock		      "Sum"
+      DstPort		      2
+    }
+    Line {
+      SrcBlock		      "F0 - step"
+      SrcPort		      1
+      Points		      [45, 0; 0, -45]
+      DstBlock		      "F0"
+      DstPort		      2
+    }
+    Line {
+      SrcBlock		      "Fs - step "
+      SrcPort		      1
+      Points		      [85, 0; 0, -45]
+      DstBlock		      "Fs"
+      DstPort		      2
+    }
+    Line {
+      SrcBlock		      "LT - step"
+      SrcPort		      1
+      Points		      [5, 0; 0, 30; 145, 0; 0, -40]
+      DstBlock		      "LT"
+      DstPort		      2
+    }
+    Line {
+      Labels		      [0, 0]
+      SrcBlock		      "VB - step "
+      SrcPort		      1
+      Points		      [10, 0; 0, -15]
+      DstBlock		      "VB"
+      DstPort		      2
+    }
+    Line {
+      SrcBlock		      "D - step"
+      SrcPort		      1
+      Points		      [0, 35; 160, 0; 0, -45]
+      DstBlock		      "D"
+      DstPort		      2
+    }
+    Line {
+      SrcBlock		      "B - step"
+      SrcPort		      1
+      Points		      [10, 0; 0, -20]
+      DstBlock		      "B"
+      DstPort		      2
+    }
+    Line {
+      SrcBlock		      "Sum1"
+      SrcPort		      1
+      DstBlock		      "MB PI controller"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "   MD \nsetpoint"
+      SrcPort		      1
+      Points		      [0, -23]
+      DstBlock		      "Sum2"
+      DstPort		      2
+    }
+    Line {
+      SrcBlock		      "Sum2"
+      SrcPort		      1
+      DstBlock		      "MD PI Controller"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "   MB \nsetpoint"
+      SrcPort		      1
+      Points		      [90, 0]
+      DstBlock		      "Sum1"
+      DstPort		      3
+    }
+    Line {
+      SrcBlock		      "Mb setpoint step"
+      SrcPort		      1
+      Points		      [0, -10; -10, 0]
+      DstBlock		      "Sum1"
+      DstPort		      2
+    }
+    Line {
+      SrcBlock		      "Mr setpoint step"
+      SrcPort		      1
+      Points		      [85, 0]
+      DstBlock		      "Sum"
+      DstPort		      3
+    }
+    Line {
+      SrcBlock		      "Md setpoint step"
+      SrcPort		      1
+      Points		      [0, -30; 70, 0]
+      DstBlock		      "Sum2"
+      DstPort		      3
+    }
+    Line {
+      SrcBlock		      "Sum3"
+      SrcPort		      1
+      DstBlock		      "xB PI Controller"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "RCY-1"
+      SrcPort		      1
+      Points		      [-410, 0; 0, 260]
+      DstBlock		      "CSTR"
+      DstPort		      2
+    }
+    Line {
+      SrcBlock		      "RCY-2"
+      SrcPort		      1
+      Points		      [-320, 0; 0, 185]
+      DstBlock		      "CSTR"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "MD"
+      SrcPort		      1
+      Points		      [40, 0]
+      Branch {
+	Points			[0, -305]
+	DstBlock		"Mux"
+	DstPort			7
+      }
+      Branch {
+	Points			[0, 335]
+	Branch {
+	  Labels		  [2, 0]
+	  Points		  [0, -87; -649, 0]
+	  DstBlock		  "Sum2"
+	  DstPort		  1
+	}
+	Branch {
+	  Points		  [130, 0]
+	  Branch {
+	    DstBlock		    "Condenser holdup"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, -115]
+	    DstBlock		    "Scope"
+	    DstPort		    3
+	  }
+	}
+      }
+    }
+    Line {
+      SrcBlock		      "xB"
+      SrcPort		      1
+      Points		      [0, 0]
+      Branch {
+	Points			[10, 0; 0, -285]
+	DstBlock		"Mux"
+	DstPort			4
+      }
+      Branch {
+	Points			[0, 525; 60, 0]
+	Branch {
+	  Points		  [0, 65]
+	  DstBlock		  "Fcn"
+	  DstPort		  1
+	}
+	Branch {
+	  Points		  [200, 0]
+	  Branch {
+	    DstBlock		    "Product composition"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, -140]
+	    DstBlock		    "Scope"
+	    DstPort		    7
+	  }
+	}
+      }
+    }
+    Line {
+      SrcBlock		      "MB"
+      SrcPort		      1
+      Points		      [20, 0]
+      Branch {
+	Points			[45, 0; 0, -355]
+	DstBlock		"Mux"
+	DstPort			8
+      }
+      Branch {
+	Points			[0, 290]
+	Branch {
+	  Points		  [-964, 0; 0, -2]
+	  DstBlock		  "Sum1"
+	  DstPort		  1
+	}
+	Branch {
+	  Points		  [0, 40; 120, 0]
+	  Branch {
+	    DstBlock		    "Reboiler holdup"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, -125]
+	    DstBlock		    "Scope"
+	    DstPort		    5
+	  }
+	}
+      }
+    }
+    Line {
+      SrcBlock		      "Mr"
+      SrcPort		      1
+      Points		      [5, 0]
+      Branch {
+	Points			[115, 0; 0, -180; 585, 0]
+	Branch {
+	  Points		  [0, -85]
+	  DstBlock		  "Mux"
+	  DstPort		  9
+	}
+	Branch {
+	  Points		  [0, 215]
+	  Branch {
+	    Points		    [130, 0]
+	    DstBlock		    "Plot"
+	    DstPort		    3
+	  }
+	  Branch {
+	    Points		    [0, 250; 65, 0]
+	    Branch {
+	      DstBlock		      "Reactor holdup"
+	      DstPort		      1
+	    }
+	    Branch {
+	      Points		      [0, -105]
+	      DstBlock		      "Scope"
+	      DstPort		      1
+	    }
+	  }
+	}
+      }
+      Branch {
+	Points			[0, 158]
+	DstBlock		"Sum"
+	DstPort			1
+      }
+    }
+    Line {
+      SrcBlock		      "xB setpoint step"
+      SrcPort		      1
+      Points		      [0, -25; 90, 0]
+      DstBlock		      "Sum3"
+      DstPort		      3
+    }
+    Line {
+      Name		      "k1"
+      FontName		      "Times New Roman"
+      FontSize		      14
+      Labels		      [1, 1]
+      SrcBlock		      "Reaction constant"
+      SrcPort		      1
+      DstBlock		      "k1"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "k1 - step"
+      SrcPort		      1
+      Points		      [30, 0]
+      DstBlock		      "k1"
+      DstPort		      2
+    }
+    Line {
+      SrcBlock		      "zF0 - step"
+      SrcPort		      1
+      Points		      [15, 0; 0, -10]
+      DstBlock		      "zF0"
+      DstPort		      2
+    }
+    Line {
+      Name		      "zF0"
+      Labels		      [0, 0]
+      SrcBlock		      "Feed composition"
+      SrcPort		      1
+      Points		      [50, 0; 0, 35]
+      DstBlock		      "zF0"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "zF0"
+      SrcPort		      1
+      DstBlock		      "CSTR"
+      DstPort		      4
+    }
+    Line {
+      SrcBlock		      "k1"
+      SrcPort		      1
+      Points		      [30, 0; 0, -45]
+      DstBlock		      "CSTR"
+      DstPort		      5
+    }
+    Line {
+      SrcBlock		      "MB PI controller"
+      SrcPort		      1
+      Points		      [-40, 0; 0, -70]
+      DstBlock		      "B"
+      DstPort		      3
+    }
+    Line {
+      SrcBlock		      "MD PI Controller"
+      SrcPort		      1
+      Points		      [-25, 0; 0, 130; 460, 0; 0, -330]
+      DstBlock		      "D"
+      DstPort		      3
+    }
+    Line {
+      SrcBlock		      "Bus\nCreator"
+      SrcPort		      1
+      DstBlock		      "To Workspace"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "PID Controller"
+      SrcPort		      1
+      Points		      [-135, 0]
+      DstBlock		      "Fs"
+      DstPort		      3
+    }
+    Line {
+      SrcBlock		      "Fcn"
+      SrcPort		      1
+      Points		      [15, 0]
+      Branch {
+	DstBlock		"Sum3"
+	DstPort			1
+      }
+      Branch {
+	DstBlock		"Logarithmic product composition"
+	DstPort			1
+      }
+    }
+    Line {
+      SrcBlock		      " xB setpoint"
+      SrcPort		      1
+      DstBlock		      "Fcn1"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "xB PI Controller"
+      SrcPort		      1
+      Points		      [-95, 0]
+      DstBlock		      "VB"
+      DstPort		      3
+    }
+    Line {
+      SrcBlock		      "Fcn1"
+      SrcPort		      1
+      Points		      [0, -23]
+      DstBlock		      "Sum3"
+      DstPort		      2
+    }
+    Line {
+      SrcBlock		      "F0 - step1"
+      SrcPort		      1
+      Points		      [55, 0; 0, -50; 40, 0]
+      DstBlock		      "F0"
+      DstPort		      3
+    }
+    Annotation {
+      SID		      "24"
+      Name		      "F0"
+      Position		      [89, 284]
+      ForegroundColor	      "blue"
+      FontName		      "Times New Roman"
+      FontSize		      14
+    }
+    Annotation {
+      SID		      "34"
+      Name		      "M"
+      Position		      [1486, 679]
+      FontName		      "Times New Roman"
+      FontSize		      14
+    }
+    Annotation {
+      SID		      "38"
+      Name		      "Reactor"
+      Position		      [482, 557]
+      FontName		      "Times New Roman"
+      FontSize		      20
+      FontWeight	      "bold"
+    }
+    Annotation {
+      SID		      "40"
+      Name		      "Separator"
+      Position		      [1177, 757]
+      FontName		      "Times New Roman"
+      FontSize		      20
+      FontWeight	      "bold"
+    }
+    Annotation {
+      SID		      "41"
+      Name		      "Column A"
+      Position		      [1174, 733]
+      FontName		      "Times New Roman"
+      FontSize		      14
+    }
+    Annotation {
+      SID		      "44"
+      Name		      "F"
+      Position		      [707, 344]
+      FontName		      "Times New Roman"
+      FontSize		      14
+    }
+    Annotation {
+      SID		      "55"
+      Name		      "- PARAMETERS"
+      Position		      [168, 169]
+      ForegroundColor	      "green"
+      FontName		      "Trebuchet MS"
+      FontSize		      20
+      FontWeight	      "bold"
+      FontAngle		      "italic"
+    }
+    Annotation {
+      SID		      "56"
+      Name		      "- INPUTS"
+      Position		      [138, 199]
+      ForegroundColor	      "blue"
+      FontName		      "Trebuchet MS"
+      FontSize		      20
+      FontWeight	      "bold"
+      FontAngle		      "italic"
+    }
+    Annotation {
+      SID		      "57"
+      Name		      "Reactor and distillation column with recycle"
+      Position		      [817, 39]
+      FontName		      "Trajan Pro"
+      FontSize		      36
+      FontWeight	      "bold"
+      FontAngle		      "italic"
+    }
+    Annotation {
+      SID		      "61"
+      Name		      "xD"
+      Position		      [1649, 79]
+      FontName		      "Times New Roman"
+      FontSize		      14
+      FontWeight	      "bold"
+    }
+    Annotation {
+      SID		      "62"
+      Name		      "D"
+      Position		      [1649, 104]
+      FontName		      "Times New Roman"
+      FontSize		      14
+      FontWeight	      "bold"
+    }
+    Annotation {
+      SID		      "63"
+      Name		      "B"
+      Position		      [1649, 124]
+      FontName		      "Times New Roman"
+      FontSize		      14
+      FontWeight	      "bold"
+    }
+    Annotation {
+      SID		      "64"
+      Name		      "zF"
+      Position		      [1649, 189]
+      FontName		      "Times New Roman"
+      FontSize		      14
+      FontWeight	      "bold"
+    }
+    Annotation {
+      SID		      "65"
+      Name		      "xB"
+      Position		      [1649, 144]
+      FontName		      "Times New Roman"
+      FontSize		      14
+      FontWeight	      "bold"
+    }
+    Annotation {
+      SID		      "66"
+      Name		      "MD"
+      Position		      [1651, 213]
+      FontName		      "Times New Roman"
+      FontSize		      14
+      FontWeight	      "bold"
+    }
+    Annotation {
+      SID		      "67"
+      Name		      "MB"
+      Position		      [1651, 233]
+      FontName		      "Times New Roman"
+      FontSize		      14
+      FontWeight	      "bold"
+    }
+    Annotation {
+      SID		      "68"
+      Name		      "Mr"
+      Position		      [1651, 253]
+      FontName		      "Times New Roman"
+      FontSize		      14
+      FontWeight	      "bold"
+    }
+    Annotation {
+      SID		      "69"
+      Name		      "F"
+      Position		      [1651, 168]
+      FontName		      "Times New Roman"
+      FontSize		      14
+      FontWeight	      "bold"
+    }
+    Annotation {
+      SID		      "74"
+      Position		      [832, 504]
+    }
+    Annotation {
+      SID		      "73"
+      Position		      [106, 286]
+    }
+    Annotation {
+      SID		      "71"
+      Position		      [344, 637]
+      FontName		      "Times New Roman"
+      FontSize		      14
+    }
+    Annotation {
+      SID		      "70"
+      Position		      [1026, 52]
+    }
+    Annotation {
+      SID		      "83"
+      Position		      [159, 563]
+    }
+    Annotation {
+      SID		      "128"
+      Name		      "- MEASURMENTS"
+      Position		      [178, 139]
+      ForegroundColor	      "red"
+      FontName		      "Trebuchet MS"
+      FontSize		      20
+      FontWeight	      "bold"
+      FontAngle		      "italic"
+    }
+    Annotation {
+      SID		      "141"
+      Position		      [1272, 769]
+    }
+    Annotation {
+      SID		      "142"
+      Position		      [407, 647]
+      ForegroundColor	      "orange"
+    }
+    Annotation {
+      SID		      "145"
+      Position		      [865, 797]
+    }
+    Annotation {
+      SID		      "159"
+      Name		      "- PI CONTROLLERS"
+      Position		      [183, 109]
+      ForegroundColor	      "orange"
+      FontName		      "Trebuchet MS"
+      FontSize		      20
+      FontWeight	      "bold"
+      FontAngle		      "italic"
+    }
+    Annotation {
+      SID		      "166"
+      Position		      [164, 588]
+    }
+    Annotation {
+      SID		      "176"
+      Name		      "LT"
+      Position		      [1651, 273]
+      FontName		      "Times New Roman"
+      FontSize		      14
+      FontWeight	      "bold"
+    }
+    Annotation {
+      SID		      "177"
+      Name		      "VB"
+      Position		      [1651, 293]
+      FontName		      "Times New Roman"
+      FontSize		      14
+      FontWeight	      "bold"
+    }
+  }
+}
