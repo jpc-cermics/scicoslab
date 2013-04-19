@@ -417,6 +417,7 @@ let mdl_bool_of_string loc = function
 %token TAG
 %token TARGET
 %token TEXMODE
+%token TEXT
 %token TRANSITION
 %token TRIGGER
 %token TYPE
@@ -606,6 +607,11 @@ model_sections:
 name_section:
   | NAME STRING { $2 }
   | NAME IDENT  { $2 }
+;
+
+annotation_name_section:
+  | name_section { $1 }
+  | TEXT STRING { $2 }
 ;
 
 defaults_sections:
@@ -811,7 +817,7 @@ configuration_set_section:
         configuration_object_id = $6;
       }
     }
-   | { None }
+  | { None }
 ;
 
 dollar_object_id:
@@ -851,7 +857,8 @@ block_default:
 /** Section block parameter defaults section **/
 
 block_parameter_defaults_section:
-  BLOCKPARAMETERDEFAULTS OPEN_BRACE block_parameter_defaults_list CLOSE_BRACE { $3 }
+  | BLOCKPARAMETERDEFAULTS OPEN_BRACE block_parameter_defaults_list CLOSE_BRACE
+    { $3 }
 ;
 
 block_parameter_defaults_list:
@@ -1272,7 +1279,7 @@ annotation_items:
 ;
 
 annotation_item:
-  | name_section { Annotation_name $1 }
+  | annotation_name_section { Annotation_name $1 }
   | block_position { Annotation_position $1 }
   | block_sid { Annotation_sid $1 }
   | annotation_default { Annotation_default $1 }
@@ -1285,6 +1292,18 @@ model_descriptions:
 
 array_description:
   | ARRAY OPEN_BRACE array_contents CLOSE_BRACE { $3 }
+  | {
+      {
+        array_type =
+          begin
+            let loc = Location.symbol_rloc () in
+            mk_array_type loc "Handle"
+          end;
+        array_dimension = Int "1";
+        array_bindings = [];
+        array_propname = "ConfigurationSets";
+      }
+    }
 ;
 
 array_contents:

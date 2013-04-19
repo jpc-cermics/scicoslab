@@ -269,6 +269,7 @@ List.iter
   "state", STATE;
   "Tag", TAG;
   "target", TARGET;
+  "Text", TEXT;
   "TeXMode", TEXMODE;
   "transition", TRANSITION;
   "trigger", TRIGGER;

@@ -327,7 +327,13 @@ let inherit_deep_bindings
 
   let bpds = deep_model_defaults.deep_model_block_parameter_defaults in
   let bpd =
-    List.find (fun bpd -> bpd.deep_block_type = deep_block_type) bpds in
+    try
+      List.find (fun bpd -> bpd.deep_block_type = deep_block_type) bpds
+    with
+    | Not_found ->
+      failwith (
+        Printf.sprintf "defaults for block type %s not found"
+          (Mdl_block_types_print.string_of_block_type deep_block_type)) in
   let deep_bindings_table =
     binding_table_of_list deep_bindings in
   let deep_defaults_table =

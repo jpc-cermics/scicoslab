@@ -141,5 +141,6 @@ let print_lexem ppf = function
   | WSDATASOURCE -> print_keyword ppf "WSDataSource"
   | WSMDLFILEDATA -> print_keyword ppf "WSMdlFileData"
   | LOCATION -> print_keyword ppf "Location"
+  | TEXT -> print_keyword ppf "Text"
   | TEXMODE -> print_keyword ppf "TeXMode"
 ;;

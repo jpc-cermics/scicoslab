@@ -845,20 +845,9 @@ Model {
 		    PaperUnits		    "inches"
 		    ZoomFactor		    "100"
 		    Annotation {
-		    Position		    [227, 12]
+		    Position		    [227, 13]
 		    VerticalAlignment	    "top"
 		    Text		    "This clutch control block determi"
-"nes the clutch state given the req'd clutch output torque \nand speed (labell"
-"ed as gearbox input torque and speed), and the gear number history.\n        "
-"                  conditions                                                 "
-"                      clutch state\ngear is being shifted OR (trq <~ 0 AND (e"
-"ngine is                                     1 == disengaged\nclutched to avo"
-"id compression braking OR spd < idle))                                       "
-"                       \n\n(trq >~ 0) AND (spd < launch speed) AND clutch    "
-"                                   2 == slipping     \nwas not engaged during"
-" previous time step                                                          "
-"       \n\nneither of above sets of conditions are met                       "
-"                   3 == engaged"
 		    }
 		    }
 		    }
@@ -4782,7 +4771,7 @@ Model {
 		    PaperUnits		    "inches"
 		    ZoomFactor		    "100"
 		    Annotation {
-		    Position		    [227, 12]
+		    Position		    [227, 14]
 		    VerticalAlignment	    "top"
 		    Text		    "This gearbox control block comput"
 "es the current gear number given the gearbox's\nreq'd output torque and speed"
