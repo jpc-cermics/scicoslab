@@ -459,9 +459,11 @@ let scicos_block_type_for = function
        Relay | Reshape | Rounding |
 
        S_Function | SampleTimeMath | Selector | Sensor |
-       SignalConversion | SignalGenerator | SignalSpecification |
+       SignalConversion |
+       SignalFromWorkspace | SignalGenerator | SignalSpecification |
+       SignalToWorkspace |
        SignalViewerScope |
-       Squeeze | StateSpace | SubSystem | SwitchCase |
+       Squeeze | Sqrt | StateSpace | SubSystem | SwitchCase |
 
        ToFile |
        TriggerPort | Trigonometry |

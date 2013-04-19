@@ -103,10 +103,13 @@ List.iter
     "Inport", Inport;
     "InportShadow", InportShadow;
     "Integrator", Integrator;
+    "Interpolation_n-D", Interpolation_n_D;
     "Logic", Logic;
     "Lookup", Lookup;
     "Lookup2D", Lookup2D;
+    "Lookup_n-D", Lookup_n_D;
     "LookupNDDirect", LookupNDDirect;
+    "M-S-Function", M_S_Function;
     "MATLABFcn", MATLABFcn;
     "MagnitudeAngleToComplex", MagnitudeAngleToComplex;
     "Math", Math;
@@ -135,17 +138,21 @@ List.iter
     "Relay", Relay;
     "Reshape", Reshape;
     "Rounding", Rounding;
+    "S-Function", S_Function;
     "SampleTimeMath", SampleTimeMath;
     "Saturate", Saturate;
     "Scope", Scope;
     "Selector", Selector;
     "Sensor", Sensor;
     "SignalConversion", SignalConversion;
+    "SignalFromWorkspace", SignalFromWorkspace;
     "SignalGenerator", SignalGenerator;
+    "SignalToWorkspace", SignalToWorkspace;
     "SignalSpecification", SignalSpecification;
     "SignalViewerScope", SignalViewerScope;
     "Signum", Signum;
     "Sin", Sin;
+    "Sqrt", Sqrt;
     "Squeeze", Squeeze;
     "StateSpace", StateSpace;
     "Step", Step;
@@ -281,8 +288,7 @@ let token_of_ident s =
   try Hashtbl.find keyword_table s with
   | Not_found ->
   try BLOCKTYPENAME (Hashtbl.find block_type_table s) with
-  | Not_found ->
-  IDENT s
+  | Not_found -> IDENT s
 ;;
 
 let token_of_number fractional_part exponent_part lexem =
@@ -413,7 +419,7 @@ let inside_ident =
     lowercase_alphabetic
   | uppercase_alphabetic
   | decimal_digit
-  | '_'
+  | '_' | '-'
 
 let ident =
     lowercase_alphabetic inside_ident*

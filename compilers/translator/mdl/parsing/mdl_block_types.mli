@@ -105,11 +105,14 @@ type block_type =
    | Selector
    | Sensor
    | SignalConversion
+   | SignalFromWorkspace
    | SignalGenerator
    | SignalSpecification
+   | SignalToWorkspace
    | SignalViewerScope
    | Signum
    | Sin
+   | Sqrt
    | Squeeze
    | StateSpace
    | Step
