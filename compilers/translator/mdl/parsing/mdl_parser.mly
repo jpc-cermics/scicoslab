@@ -222,7 +222,7 @@ type defaults_section =
   | Line_defaults_section of line_default list
 ;;
 
-let make_model loc mn csp mcl mcid wsl _cgl dsl ss =
+let make_model loc mn csp mcl mcid _cgl wsl dsl ss =
   let init_model = {
     model_name = mn;
     configuration_set_parameters = csp;
@@ -575,8 +575,8 @@ library_sections:
   configuration_set_parameters
   model_descriptions
   configuration_set_section
-  wsdata_section
   code_generation_bindings
+  wsdata_section
   defaults_sections
   system_section
   { let loc = Location.symbol_rloc () in
@@ -595,8 +595,8 @@ model_sections:
   configuration_set_parameters
   model_descriptions
   configuration_set_section
-  wsdata_section
   code_generation_bindings
+  wsdata_section
   defaults_sections
   system_section
   { let loc = Location.symbol_rloc () in
