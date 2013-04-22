@@ -176,7 +176,8 @@ let compile_lines tbl scsm_id explicit_lines =
   list (loop [] explicit_lines)
 ;;
 
-let compile_annotations table scsm_id block_id system_location explicit_annotations =
+let compile_annotations
+    table scsm_id block_id system_location explicit_annotations =
 
   let rec loop accu = function
     | [] -> accu
@@ -446,7 +447,8 @@ let get_mask_and_context is_field get_field =
 
 let translate_block table translator block_id genr_info =
   Mdl_translation.reset_genr_table table;
-(*prerr_endline (Printf.sprintf "Translating %S" genr_info.block_explicit_name);*)
+  (*prerr_endline
+      (Printf.sprintf "Translating %S" genr_info.block_explicit_name);*)
   translator block_id genr_info
 ;;
 
@@ -499,9 +501,10 @@ let rec compile_blocks table system_location index system_funs blocks =
                  (list (
                     Set_function_call
                       (Si temp_id, sub_system_function_ident, []) ::
-                    mask_super_block
-                      block_id super_block_diagram_ident explicit_block_bindings
-                      (Fill_super_block (block_id, super_block_diagram_ident) ::
+                    mask_super_block block_id
+                      super_block_diagram_ident explicit_block_bindings
+                      (Fill_super_block
+                         (block_id, super_block_diagram_ident) ::
                          [ add_block table scsm_id block_id block_name; ]))
                  )
               ) in
@@ -565,7 +568,8 @@ let rec compile_blocks table system_location index system_funs blocks =
               try find_translator ty with
               | _ -> assert false in
 
-          let block_code = translate_block table translator block_id genr_info in
+          let block_code =
+            translate_block table translator block_id genr_info in
 
           index,
           funs,
@@ -618,7 +622,8 @@ and compile_sub_system index funs = function
     let code_lines =
       compile_lines table scsm_id explicit_lines in
     let code_annotations =
-      compile_annotations table scsm_id block_id system_location explicit_annotations in
+      compile_annotations table scsm_id block_id system_location
+        explicit_annotations in
     let zoom_factor = 1.0 in
     let sci_color = scicos_color Deep_white in
     let sci_location = scicos_location system_location in
