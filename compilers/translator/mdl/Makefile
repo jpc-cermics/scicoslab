@@ -18,7 +18,7 @@ MAIN_DIR=.
 
 include $(ROOT_DIR)/config/Config.mk
 
-default: info
+default: all
 
 include Objs.mk
 

@@ -35,11 +35,17 @@ let list_init n f =
 
 let genr block_id desc =
 
-  let get_bound s =
-    let ib = Scanf.Scanning.from_string s in
+  let get_bound bound_string =
+    let ib = Scanf.Scanning.from_string bound_string in
     let rec loop accu =
       if Scanf.Scanning.end_of_input ib then List.rev accu else
-      Scanf.bscanf ib "%s@~" (fun s -> loop (s :: accu)) in
+      try
+        Scanf.bscanf ib "%s@~" (fun s -> loop (s :: accu)) with
+      | Scanf.Scan_failure s
+      | Failure s ->
+        failwith (Printf.sprintf
+           "Genr_scope.genr: while scanning %S, encountered %s"
+           bound_string s) in
     Printf.sprintf "[%s]" (String.concat "; " (loop [])) in
 
   let num_in_ports = get_value_int desc "NumInputPorts"

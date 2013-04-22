@@ -191,7 +191,7 @@
     ./configuration/say.cmi ./inheritance/mdl_interface_explicit_ast.cmi \
     ./inheritance/mdl_implementation_explicit_ast.cmi \
     ./inheritance/mdl_explicit_ast.cmi ./dast/mdl_deep_ast.cmi \
-    ./parsing/mdl_block_types.cmi \
+    ./parsing/mdl_block_types_print.cmo ./parsing/mdl_block_types.cmi \
     ./inheritance/mdl_basics_to_explicit_ast.cmi \
     ./inheritance/mdl_basics_explicit_ast.cmi ./basics/mdl_basics.cmi \
     ./dast/mdl_ast_to_deep_ast.cmi ./parsing/mdl_ast.cmi \
@@ -201,7 +201,7 @@
     ./configuration/say.cmx ./inheritance/mdl_interface_explicit_ast.cmi \
     ./inheritance/mdl_implementation_explicit_ast.cmi \
     ./inheritance/mdl_explicit_ast.cmi ./dast/mdl_deep_ast.cmi \
-    ./parsing/mdl_block_types.cmi \
+    ./parsing/mdl_block_types_print.cmx ./parsing/mdl_block_types.cmi \
     ./inheritance/mdl_basics_to_explicit_ast.cmx \
     ./inheritance/mdl_basics_explicit_ast.cmi ./basics/mdl_basics.cmi \
     ./dast/mdl_ast_to_deep_ast.cmx ./parsing/mdl_ast.cmi \

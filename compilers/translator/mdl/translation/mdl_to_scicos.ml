@@ -322,7 +322,15 @@ let find_prompts prompt_string =
     if Scanf.Scanning.end_of_input ib then List.rev accu else
     Scanf.bscanf ib "%s@|"
       (fun prompt -> loop (prompt :: accu)) in
-  loop []
+  try
+    loop []
+  with
+  | Scanf.Scan_failure s
+  | Failure s ->
+    failwith
+      (Printf.sprintf "find_prompts: while scanning %S, encountered %s"
+         prompt_string
+         s)
 ;;
 
 let get_var_prompts mask_variables prompts =
@@ -334,12 +342,20 @@ let get_var_prompts mask_variables prompts =
     | prompt :: prompts ->
       if Scanf.Scanning.end_of_input ib then
         Say.fatal_error "too many prompts for mask parameters" else
-      Scanf.bscanf ib "%s@=%_c%d@;"
+      Scanf.bscanf ib "%s@=%_c%d;"
         (fun var var_code ->
          let var_prompt = var, var_code, prompt in
          loop (var_prompt :: accu) prompts) in
 
-  loop [] prompts
+  try
+    loop [] prompts
+  with
+  | Scanf.Scan_failure s
+  | Failure s ->
+    failwith
+      (Printf.sprintf "get_var_prompts: while scanning %S, encountered %s"
+         mask_variables
+         s)
 ;;
 
 let list_mapi f init =
@@ -370,7 +386,15 @@ let get_mask_items mask_value_string var_prompts =
        let mask_item = var, var_code, prompt, Sv v in
        loop (mask_item :: accu) var_prompts) in
 
-  loop [] var_prompts
+  try
+   loop [] var_prompts
+  with
+  | Scanf.Scan_failure s
+  | Failure s ->
+    failwith
+      (Printf.sprintf "get_mask_items: while scanning %S, encountered %s"
+         mask_value_string
+         s)
 ;;
 
 let get_mask_and_context is_field get_field =
@@ -714,8 +738,15 @@ and compile_model_body = function
       Set_final_time (model_ident, Sv final_simulation_time);
       Set_solver_parameters (model_ident, scicos_simulation_parameters);
       workspace_instruction;
-      Evaluate_model (model_ident, Si (Configuration.get_model_target_ident ()));
+      Evaluate_model
+       (model_ident, Si (Configuration.get_model_target_ident ()));
    ] in
 
    concat (list (List.rev system_funs)) postlude
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

@@ -35,7 +35,9 @@ mdi_list:
 
 compile:
 	for file in `ls explicit/*.mdl`; do \
-	  $(SIMPORT) $$file; \
+	  echo "--> Processing $$file" && \
+	  $(SIMPORT) $$file && \
+	  echo "<-- $$file done"; \
 	done
 
 clean::

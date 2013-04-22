@@ -493,3 +493,9 @@ add_scicos_translation
   ]
   []
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)
