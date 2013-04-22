@@ -523,7 +523,8 @@ stateflow_section_item:
   | STATE OPEN_BRACE stateflow_items CLOSE_BRACE { Stateflow_state $3 }
   | JUNCTION OPEN_BRACE stateflow_items CLOSE_BRACE { Stateflow_junction $3 }
   | EVENT OPEN_BRACE stateflow_items CLOSE_BRACE { Stateflow_event $3 }
-  | TRANSITION OPEN_BRACE stateflow_items CLOSE_BRACE { Stateflow_transition $3 }
+  | TRANSITION OPEN_BRACE stateflow_items CLOSE_BRACE
+    { Stateflow_transition $3 }
   | LDATA OPEN_BRACE stateflow_items CLOSE_BRACE { Stateflow_data $3 }
   | INSTANCE OPEN_BRACE stateflow_items CLOSE_BRACE { Stateflow_instance $3 }
 ;
@@ -607,11 +608,6 @@ model_sections:
 name_section:
   | NAME STRING { $2 }
   | NAME IDENT  { $2 }
-;
-
-annotation_name_section:
-  | name_section { $1 }
-  | TEXT STRING { $2 }
 ;
 
 defaults_sections:
@@ -857,7 +853,9 @@ block_default:
 /** Section block parameter defaults section **/
 
 block_parameter_defaults_section:
-  | BLOCKPARAMETERDEFAULTS OPEN_BRACE block_parameter_defaults_list CLOSE_BRACE
+  | BLOCKPARAMETERDEFAULTS OPEN_BRACE
+      block_parameter_defaults_list
+    CLOSE_BRACE
     { $3 }
 ;
 
@@ -928,17 +926,19 @@ location:
 /** Section system section **/
 
 system_section:
-  SYSTEM OPEN_BRACE name_section location bindings blocks lines annotations CLOSE_BRACE
-  {
+  | SYSTEM OPEN_BRACE
+      name_section location bindings blocks lines annotations
+    CLOSE_BRACE
     {
-      system_name = $3;
-      system_location = $4;
-      system_bindings = $5;
-      system_blocks = $6;
-      system_lines = $7;
-      system_annotations = $8;
+      {
+        system_name = $3;
+        system_location = $4;
+        system_bindings = $5;
+        system_blocks = $6;
+        system_lines = $7;
+        system_annotations = $8;
+      }
     }
-  }
 ;
 
 block_interface:
@@ -1278,8 +1278,13 @@ annotation_items:
   | annotation_item annotation_items { $1 :: $2 }
 ;
 
+annotation_name:
+  | name_section { $1 }
+  | TEXT STRING { $2 }
+;
+
 annotation_item:
-  | annotation_name_section { Annotation_name $1 }
+  | annotation_name { Annotation_name $1 }
   | block_position { Annotation_position $1 }
   | block_sid { Annotation_sid $1 }
   | annotation_default { Annotation_default $1 }
@@ -1292,6 +1297,7 @@ model_descriptions:
 
 array_description:
   | ARRAY OPEN_BRACE array_contents CLOSE_BRACE { $3 }
+/*
   | {
       {
         array_type =
@@ -1304,6 +1310,7 @@ array_description:
         array_propname = "ConfigurationSets";
       }
     }
+*/
 ;
 
 array_contents:
