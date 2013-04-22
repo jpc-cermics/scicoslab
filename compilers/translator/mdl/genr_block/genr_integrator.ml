@@ -34,8 +34,7 @@ let genr block_id desc =
   and x0 = get_value_string desc "InitialCondition" in *)
   let external_reset = get_value_string desc "ExternalReset"
   and initial_condition_source =
-    get_value_string desc "InitialConditionSource"
- in
+    get_value_string desc "InitialConditionSource" in
 
   match external_reset, initial_condition_source with
   | "none", "internal" ->
@@ -48,16 +47,20 @@ let genr block_id desc =
       [] block_id desc
 
   | "none", "external" ->
-    failwith "Integrator: external not yet implemented"
-  | ("rising" | "falling" | "either" | "level" | "level hold"), _ ->
+    failwith
+      "Integrator Simulink block translation: external not yet implemented"
+  | ("rising" | "falling" | "either" | "level" | "level hold" as s), _ ->
     Say.warning
-      "This configuration of the Integrator Simulink block \
-       is not supported yet";
+      (Printf.sprintf
+         "Integrator Simulink block translation: \
+          %S configuration is not yet implemented" s);
     Genr_not_yet_translated.genr block_id desc
   | external_reset, _ ->
     (* FIXME not a failwith *)
     failwith
-      (Printf.sprintf "Integrator translation: unknown reset %s" external_reset)
+      (Printf.sprintf
+         "Integrator Simuling block translation: unknown reset %s"
+         external_reset)
 ;;
 
 add_translator mdl_block_type genr
