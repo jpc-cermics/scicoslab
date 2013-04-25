@@ -586,6 +586,10 @@ let print_translated_file ppf code =
     // from MDL source file %s"
       (Configuration.get_source_file ()) in
 
-  Format.fprintf ppf "@[<v>%s@ %s@ %a@]" banner source_file
+  let prelude = "pi = %pi; inf = %inf; NaN = %nan;" in
+
+  Format.fprintf ppf "@[<v>%s@ %s@ %s@ %a@]"
+    banner source_file
+    prelude
     print_code code
 ;;

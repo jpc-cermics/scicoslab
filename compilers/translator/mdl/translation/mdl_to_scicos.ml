@@ -710,7 +710,8 @@ and compile_model_body = function
        workspace_data_source = None;
        workspace_code =
          Printf.sprintf
-           "_final_simulation_time = %s" final_simulation_time;
+           "pi=%%pi; inf=%%inf; NaN=%%nan; \
+            _final_simulation_time = %s" final_simulation_time;
      } :: ws
 
    and add_initfcn ws =
