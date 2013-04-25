@@ -1,6 +1,6 @@
 function [scs_m,obj_num] = add_event_link(scs_m,from,to,points)
 
- rhs=argn(2)  
+ rhs=argn(2)
  if rhs<4 then points=[],end
 
     from=evstr(from)
@@ -43,7 +43,7 @@ function [scs_m,obj_num] = add_event_link(scs_m,from,to,points)
     xl=xo
     yl=yo
 
- 
+
     kto = to(1)
     o2 = scs_m.objs(kto);
     graphics2 = o2.graphics;
@@ -61,7 +61,7 @@ function [scs_m,obj_num] = add_event_link(scs_m,from,to,points)
     k = to(2)
     xi = xin(k); yi = yin(k); typi = typin(k);
 
-    if [xi;yi] <> [] then   
+    if [xi;yi] <> [] then
       xxx=rotate([xi;yi],...
                  theta*%pi/180,...
                  [orig(1)+sz(1)/2;orig(2)+sz(2)/2]);
@@ -72,8 +72,8 @@ function [scs_m,obj_num] = add_event_link(scs_m,from,to,points)
 
         port_number = k ;
         if cip(port_number)<>0 then
-          scs_m.objs(kto).graphics.pein = k; 
-	  warning('Selected port is already connected.')
+          scs_m.objs(kto).graphics.pein = k;
+          warning('Selected port is already connected.')
         end
 
   clr=default_color(typo)
@@ -91,7 +91,7 @@ function [scs_m,obj_num] = add_event_link(scs_m,from,to,points)
   obj_num=length(scs_m.objs)
 
   //update connected blocks
- 
+
   outin=['out','in']
 
   scs_m.objs(from_node(1))=mark_prt(scs_m.objs(from_node(1)),from_node(2),outin(from_node(3)+1),typ,obj_num)

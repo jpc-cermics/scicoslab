@@ -65,7 +65,7 @@ let genr block_id desc =
   let end_c =
     let nports = (0, 0) in
     Genr_utilities.
-    add_block_body_in_scsm0 if_then_else_name
+    add_block_body_in_scsm0 end_c_name
       (genr_instructions_for mdl_block_type
          [
            Scicos_arg "tf", Scicos_value "0";
