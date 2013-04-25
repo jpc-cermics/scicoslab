@@ -49,16 +49,6 @@ let genr block_id desc =
       [] block_id desc
 
   | "none", "external" ->
-    (* FIXME not a failwith *)
-    failwith
-      "Integrator Simulink block translation: external not yet implemented"
-  | ("rising" | "falling" | "either" | "level" | "level hold" as s), _ ->
-    Say.warning
-      (Printf.sprintf
-         "Integrator Simulink block translation: \
-          %S configuration is not yet implemented" s);
-    Genr_not_yet_translated.genr block_id desc
-  | _external_reset, _ ->
     let in_port1_name = "in1"
     and in_port2_name = "in2"
     and out_port_name = "out"
@@ -72,20 +62,23 @@ let genr block_id desc =
     let out_port =
       Genr_utilities.out_port_in_scsm0 out_port_name "1" (3, 0) in
     let integrator =
+      let nports = (2, 1) in
       Genr_utilities.
       add_block_body_in_scsm0 integrator_name
         (genr_instructions_for mdl_block_type
            [
             Scicos_arg "x0", Simulink_arg "InitialCondition";
-            Scicos_arg "reinit", Scicos_value "0";
+            Scicos_arg "reinit", Scicos_value "1";
             Scicos_arg "satur", Simulink_arg_bool "LimitOutput";
             Scicos_arg "maxp", Simulink_arg "UpperSaturationLimit";
             Scicos_arg "lowp", Simulink_arg "LowerSaturationLimit";
            ]
            [] blk0 desc)
+        nports
         (1, 0) in
 
     let event_gen =
+      let nports = (0, 0) in
       Genr_utilities.
       add_block_body_in_scsm0 event_gen_name
         (genr_instructions_for_scicos_block_type (Sbt "EVTGEN_f")
@@ -94,6 +87,7 @@ let genr block_id desc =
            ]
 
            [] blk0 desc)
+        nports
         (1, 1) in
 
     let links = [
@@ -112,114 +106,20 @@ let genr block_id desc =
       links;
     ] in
 
-  super_block_in_scsm0 block_id super_body
+    super_block_in_scsm0 block_id super_body
+  | ("rising" | "falling" | "either" | "level" | "level hold" as s), _ ->
+    Say.warning
+      (Printf.sprintf
+         "Integrator Simulink block translation: \
+          %S configuration is not yet implemented" s);
+    Genr_not_yet_translated.genr block_id desc
+  | s, _ ->
+    Say.warning
+      (Printf.sprintf
+         "Integrator Simulink block translation: \
+          unknown configuration %S" s);
+    Genr_not_yet_translated.genr block_id desc
 ;;
 
 add_translator mdl_block_type genr
 ;;
-
-(*
-function txt=addIntegrator(txt,para,nin,nout)
-
-    if para.LimitOutput==off then sat="0", else sat="1",end
-    maxp=para.UpperSaturationLimit
-    minp=para.LowerSaturationLimit
-    x0=para.InitialCondition
-  if para.ExternalReset=="none" & para.InitialConditionSource=="internal" then
-    txt($+1)=ID+"%blk=instantiate_block('"INTEGRAL_m'")"
-    txt($+1)=ID+'%exprs='+sci2exp([x0;"0";sat;maxp;minp],0)
-    txt($+1)=ID+"%blk=set_block_parameters(%blk,%exprs)"
-  elseif para.ExternalReset=="none" & para.InitialConditionSource=="external" then
-
-txt($+1)=ID+"%blk=instantiate_block(""SUPER_f"")"
-txt($+1)=ID+"%blk.graphics.gr_i(1)="" """
-txt($+1)=ID+"scsm0=instantiate_diagram()"
-txt($+1)=ID+"scsm0=set_diag_bkgcolor(scsm0,8)"
-txt($+1)=ID+"scsm0 = set_diagram_location(scsm0,[423,142,1053,572],1.4)"
-
-txt($+1)=ID+"%blk0=instantiate_block(""IN_f"")"
-txt($+1)=ID+"%blk0=set_block_bkgcolor(%blk0,8)"
-txt($+1)=ID+"%blk0=set_block_flip(%blk0,%t)"
-txt($+1)=ID+"%blk0=set_block_ident(%blk0,''"")"
-txt($+1)=ID+"%blk0=set_block_orig(%blk0,[157.704,247.07733])"
-txt($+1)=ID+"%blk0=set_block_sz(%blk0,[20,20])"
-txt($+1)=ID+"%blk0=set_block_theta(%blk0,0)"
-txt($+1)=ID+"%exprs=.."
-txt($+1)=ID+"[""1"";""-1"";""-1""]"
-txt($+1)=ID+"%blk0=set_block_parameters(%blk0,%exprs)"
-txt($+1)=ID+"[scsm0,%l] = add_block(scsm0,%blk0)"
-txt($+1)=ID+"%blk0=instantiate_block(""OUT_f"")"
-txt($+1)=ID+"%blk0=set_block_bkgcolor(%blk0,8)"
-txt($+1)=ID+"%blk0=set_block_flip(%blk0,%t)"
-txt($+1)=ID+"%blk0=set_block_ident(%blk0,''"")"
-txt($+1)=ID+"%blk0=set_block_orig(%blk0,[374.03733,207.944])"
-txt($+1)=ID+"%blk0=set_block_sz(%blk0,[20,20])"
-txt($+1)=ID+"%blk0=set_block_theta(%blk0,0)"
-txt($+1)=ID+"%exprs=.."
-txt($+1)=ID+"""1"""
-txt($+1)=ID+"%blk0=set_block_parameters(%blk0,%exprs)"
-txt($+1)=ID+"[scsm0,%l] = add_block(scsm0,%blk0)"
-txt($+1)=ID+"%blk0=instantiate_block(""INTEGRAL_m"")"
-
-txt($+1)=ID+"%blk0=set_block_nin(%blk0,"+string(2)+")"
-txt($+1)=ID+"%blk0=set_block_evtnin(%blk0,"+string(1)+")"
-
-txt($+1)=ID+"%blk0=set_block_bkgcolor(%blk0,8)"
-txt($+1)=ID+"%blk0=set_block_flip(%blk0,%t)"
-txt($+1)=ID+"%blk0=set_block_ident(%blk0,''"")"
-txt($+1)=ID+"%blk0=set_block_orig(%blk0,[280.904,197.944])"
-txt($+1)=ID+"%blk0=set_block_sz(%blk0,[40,40])"
-txt($+1)=ID+"%blk0=set_block_theta(%blk0,0)"
-txt($+1)=ID+"%exprs=.."
-txt($+1)=ID+sci2exp([x0;"1";sat;maxp;minp],0)
-txt($+1)=ID+"%blk0=set_block_parameters(%blk0,%exprs)"
-txt($+1)=ID+"[scsm0,%l] = add_block(scsm0,%blk0)"
-txt($+1)=ID+"%blk0=instantiate_block(""IN_f"")"
-txt($+1)=ID+"%blk0=set_block_bkgcolor(%blk0,8)"
-txt($+1)=ID+"%blk0=set_block_flip(%blk0,%t)"
-txt($+1)=ID+"%blk0=set_block_ident(%blk0,''"")"
-txt($+1)=ID+"%blk0=set_block_orig(%blk0,[155.504,182.544])"
-txt($+1)=ID+"%blk0=set_block_sz(%blk0,[20,20])"
-txt($+1)=ID+"%blk0=set_block_theta(%blk0,0)"
-txt($+1)=ID+"%exprs=.."
-txt($+1)=ID+"[""2"";""-1"";""-1""]"
-txt($+1)=ID+"%blk0=set_block_parameters(%blk0,%exprs)"
-txt($+1)=ID+"[scsm0,%l] = add_block(scsm0,%blk0)"
-txt($+1)=ID+"scsm0 = add_explicit_link(scsm0,[4,1],[3,2],[])"
-txt($+1)=ID+"scsm0 = add_explicit_link(scsm0,[3,1],[2,1],[])"
-txt($+1)=ID+"scsm0 = add_explicit_link(scsm0,[1,1],[3,1],[])"
-txt($+1)=ID+"%blk0=instantiate_block(""EVTGEN_f"")"
-txt($+1)=ID+"%blk0=set_block_bkgcolor(%blk0,8)"
-txt($+1)=ID+"%blk0=set_block_flip(%blk0,%t)"
-txt($+1)=ID+"%blk0=set_block_ident(%blk0,''"")"
-txt($+1)=ID+"%blk0=set_block_orig(%blk0,[280.904,299.144])"
-txt($+1)=ID+"%blk0=set_block_sz(%blk0,[40,40])"
-txt($+1)=ID+"%blk0=set_block_theta(%blk0,0)"
-txt($+1)=ID+"%exprs=.."
-txt($+1)=ID+"""0"""
-txt($+1)=ID+"%blk0=set_block_parameters(%blk0,%exprs)"
-txt($+1)=ID+"[scsm0,%l] = add_block(scsm0,%blk0)"
-txt($+1)=ID+"scsm0 = add_event_link(scsm0,[8,1],[3,1],[])"
-
-txt($+1)=ID+"%blk=fill_superblock(%blk,scsm0)"
-
-  else
-    warning('This configuration of Integrator not supported yet.'),
-    txt($+1)=ID+"%blk=instantiate_block('"SUPER_f'")"
-    txt($+1)=ID+"%blk.graphics.gr_i(1)='" '""
-    diagName="Integrator"
-
-   context='//   Integrator'
-   paras=getfield(1,para)
-   np=size(paras,"*")-2
-   for ii=1:np
-       context(ii+1)=paras(2+ii)+"="+sci2exp(para(paras(2+ii)),0)
-   end
-
-   txt=create_empty_scsm1(txt,nin,nout,context,diagName)
-   txt($+1)=ID+"%blk=fill_superblock(%blk,scsm1)"
-
-  end
-endfunction
-
-*)

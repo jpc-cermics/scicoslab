@@ -40,15 +40,18 @@ let genr_comparison const block_id desc =
   let in_port = Genr_utilities.in_port_in_scsm0 in_port_name "1" (0, 0) in
   let out_port = Genr_utilities.out_port_in_scsm0 out_port_name "1" (2, 0) in
   let constant =
+    let nports = (0, 1) in
     let scicos_block_type = Sbt "CONST_f" in
     Genr_utilities.
     add_block_body_in_scsm0 constant_name
       (genr_instructions_for_scicos_block_type scicos_block_type
          [Scicos_arg "C", Scicos_value const] [] Genr_utils.blk0 desc)
+      nports
       (0, 1) in
 
   let relational =
 
+    let nports = (1, 1) in
     let relational_body =
       let scicos_parameters =
         (Si "rule", Sv op), [
@@ -60,7 +63,7 @@ let genr_comparison const block_id desc =
         Set_block_parameters (Genr_utils.blk0, scicos_parameters);
       ] in
 
-    add_block_body_in_scsm0 relational_name relational_body (1, 0) in
+    add_block_body_in_scsm0 relational_name relational_body nports (1, 0) in
 
   let links = [
     Genr_utilities.

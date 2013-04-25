@@ -48,13 +48,15 @@ let genr block_id desc =
     let out_port =
       Genr_utilities.out_port_in_scsm0 out_port_name "1" (2, 0) in
     let dollar =
-     Genr_utilities.
-     add_block_body_in_scsm0 dollar_name
-       (genr_instructions_for mdl_block_type
-          [ Scicos_arg "a", Scicos_value x0;
-            Scicos_arg "inh", Scicos_value "0"; ]
-          [] blk0 desc)
-       (1, 0) in
+      let nports = (1, 1) in
+      Genr_utilities.
+      add_block_body_in_scsm0 dollar_name
+        (genr_instructions_for mdl_block_type
+           [ Scicos_arg "a", Scicos_value x0;
+             Scicos_arg "inh", Scicos_value "0"; ]
+           [] blk0 desc)
+        nports
+        (1, 0) in
     let sample_clock =
       Genr_utilities.sample_clock_in_scsm0 sample_clock_name sample_time (1, 1) in
 

@@ -70,18 +70,20 @@ let genr block_id desc =
     let out_port =
       Genr_utilities.out_port_in_scsm0 out_port_name "1" (1, 0) in
     let to_workspace =
-     Genr_utilities.
-     add_block_body_in_scsm0 to_workspace_name
-       (genr_instructions_for mdl_block_type
-          [
-            Scicos_arg "varnam", Scicos_value variable_name;
-            Scicos_arg "Method", Scicos_value interpolate;
-            Scicos_arg "ZC", Scicos_value zcr;
-            Scicos_arg "OutEnd",
-              Scicos_value (method_of_output_after output_after_final_value);
-          ]
-          [] blk0 desc)
-       (0, 0) in
+      let nports = (1, 0) in
+      Genr_utilities.
+      add_block_body_in_scsm0 to_workspace_name
+        (genr_instructions_for mdl_block_type
+           [
+             Scicos_arg "varnam", Scicos_value variable_name;
+             Scicos_arg "Method", Scicos_value interpolate;
+             Scicos_arg "ZC", Scicos_value zcr;
+             Scicos_arg "OutEnd",
+               Scicos_value (method_of_output_after output_after_final_value);
+           ]
+           [] blk0 desc)
+        nports
+        (0, 0) in
     let sample_clock =
       Genr_utilities.sample_clock_in_scsm0 sample_clock_name sample_time (0, 1) in
 

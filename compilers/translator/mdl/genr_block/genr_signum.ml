@@ -62,8 +62,9 @@ let genr block_id desc =
    let samphold =
      Genr_utilities.samphold_in_scsm0 samphold_name out_data_type (1, 0) in
    let signum =
+     let nports = (1, 1) in
      let body = signum_body Genr_utils.blk0 zcr in
-     Genr_utilities.add_block_body_in_scsm0 signum_name body (2, 0) in
+     Genr_utilities.add_block_body_in_scsm0 signum_name body nports (2, 0) in
    let sample_clock =
      Genr_utilities.sample_clock_in_scsm0
        sample_clock_name sample_time (1, 1) in

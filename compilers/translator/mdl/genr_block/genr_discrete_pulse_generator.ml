@@ -68,8 +68,9 @@ let genr block_id desc =
     let out_port = Genr_utilities.out_port_in_scsm0 out_port_name "1" (1, 0) in
 
     let pulse_sd =
+      let nports = (0, 1) in
       let body = time_source_generator Genr_utils.blk0 in
-      Genr_utilities.add_block_body_in_scsm0 pulse_sd_name body (0, 0) in
+      Genr_utilities.add_block_body_in_scsm0 pulse_sd_name body nports (0, 0) in
 
     let virtual_clk0 =
       Genr_utilities.virtual_clk0_in_scsm0 virtual_clk0_name (1, 1) in

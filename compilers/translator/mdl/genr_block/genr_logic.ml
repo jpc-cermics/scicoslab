@@ -91,6 +91,7 @@ let genr block_id desc =
     let sample_clock =
       Genr_utilities.sample_clock_in_scsm0 sample_clock_name sample_time (1, 1) in
     let logic =
+      let nports = (1, 1) in
       Genr_utilities.
       add_block_body_in_scsm0 logic_name
         (genr_instructions_for mdl_block_type
@@ -101,6 +102,7 @@ let genr block_id desc =
              Scicos_arg "tp", Scicos_value "0";
            ]
            [] blk0 desc)
+        nports
         (2, 0) in
     let out_port =
       Genr_utilities.out_port_in_scsm0 out_port_name "1" (3, 0) in

@@ -204,9 +204,11 @@ let concat_instruction_lists = Concat_list.clist_of_lists
 
 (** {6 Block generators} *)
 
-let set_block_geometry block_id (x, y) =
+let set_block_geometry block_id (nin, nout) (x, y) =
   let m = Configuration.get_block_geometry_magnification () in
   [
+    Set_block_nin (block_id, nin);
+    Set_block_nout (block_id, nout);
     Set_block_flip (block_id, false);
     Set_block_origin (
       block_id,
@@ -226,9 +228,11 @@ let add_dummy_block =
   Mdl_translation.add_dummy_block Mdl_translation.genr_table
 ;;
 
-let add_block_body scsm_id block_id block_name block_body orig =
+let add_block_body scsm_id block_id block_name block_body nports orig =
   let add_instruction = add_block scsm_id block_id block_name in
-  block_body @ set_block_geometry block_id orig @ [ add_instruction; ]
+  block_body @
+  set_block_geometry block_id nports orig @
+  [ add_instruction; ]
 ;;
 
 let add_block_body_in_scsm0 =
@@ -573,8 +577,8 @@ let add_set_block_parameters (args : scicos_block_parameters) code block_id desc
     Set_block_parameters (block_id, scicos_parameters) :: code
 ;;
 
-let genr_instructions_for block_type =
-  let ty = scicos_block_type_for block_type in
+let genr_instructions_for mdl_block_type =
+  let ty = scicos_block_type_for mdl_block_type in
   fun args code block_id desc ->
     Instantiate_block (block_id, ty) ::
     add_set_block_parameters args code block_id desc
@@ -686,8 +690,9 @@ let in_port_body block_id i =
 ;;
 
 let in_port scsm_id block_id block_name i orig =
+  let nports = (0, 1) in
   let body = in_port_body block_id i in
-  add_block_body scsm_id block_id block_name body orig
+  add_block_body scsm_id block_id block_name body nports orig
 ;;
 
 let in_port_in_scsm0 = in_port Genr_utils.scsm0 Genr_utils.blk0
@@ -695,15 +700,15 @@ let in_port_in_scsm0 = in_port Genr_utils.scsm0 Genr_utils.blk0
 
 let in_ports scsm_id blk_ident nin =
 
-    let rec loop accu i =
-      if i > nin then accu else
-        let index = string_of_int i in
-        let block_name = "in" ^ index in
-        let orig = (0, nin - i) in
-        let lst = in_port scsm_id blk_ident block_name index orig in
-        loop (concat accu (list lst)) (i + 1) in
+  let rec loop accu i =
+    if i > nin then accu else
+      let index = string_of_int i in
+      let block_name = "in" ^ index in
+      let orig = (0, nin - i) in
+      let lst = in_port scsm_id blk_ident block_name index orig in
+      loop (concat accu (list lst)) (i + 1) in
 
-    loop (list []) 1
+  loop (list []) 1
 ;;
 
 let out_port_body block_id i =
@@ -717,28 +722,29 @@ let out_port_body block_id i =
 
 let out_port scsm_id block_id block_name i orig =
   let body = out_port_body block_id i in
-  add_block_body scsm_id block_id block_name body orig
+  let nports = (1, 0) in
+  add_block_body scsm_id block_id block_name body nports orig
 ;;
 
 let out_port_in_scsm0 = out_port Genr_utils.scsm0 Genr_utils.blk0
 ;;
 
 let out_ports width scsm_id blk_ident nout =
-
-    let rec loop accu i =
-      if i > nout then accu else
-        let index = string_of_int i in
-        let block_name = "out" ^ index in
-        let orig = (width, nout - i) in
-        let lst = out_port scsm_id blk_ident block_name index orig in
-        loop (cons_list lst accu) (i + 1) in
-    loop (list []) 1
+  let rec loop accu i =
+    if i > nout then accu else
+      let index = string_of_int i in
+      let block_name = "out" ^ index in
+      let orig = (width, nout - i) in
+      let lst = out_port scsm_id blk_ident block_name index orig in
+      loop (cons_list lst accu) (i + 1) in
+  loop (list []) 1
 ;;
 
 let samphold scsm_id block_id block_name out_data_type orig =
   let scicos_parameters = (Si "it", Sv out_data_type), [] in
   Instantiate_block (block_id, Sbt "SAMPHOLD_m") ::
-  set_block_geometry block_id orig @ [
+  let nports = (1, 1) in
+  set_block_geometry block_id nports orig @ [
     Set_block_parameters (block_id, scicos_parameters);
     add_block scsm_id block_id block_name;
   ]
@@ -747,13 +753,36 @@ let samphold scsm_id block_id block_name out_data_type orig =
 let samphold_in_scsm0 = samphold Genr_utils.scsm0 Genr_utils.blk0
 ;;
 
+let split scsm_id block_id block_name orig =
+  let nports = (1, 3) in
+  Instantiate_block (block_id, Sbt "SPLIT_f") ::
+  set_block_geometry block_id nports orig @ [
+    add_block scsm_id block_id block_name;
+  ]
+;;
+
+let split_in_scsm0 = split Genr_utils.scsm0 Genr_utils.blk0
+;;
+
+let split_event scsm_id block_id block_name orig =
+  let nports = (0, 0) in
+  Instantiate_block (block_id, Sbt "CLKSPLIT_f") ::
+  set_block_geometry block_id nports orig @ [
+    add_block scsm_id block_id block_name;
+  ]
+;;
+
+let split_event_in_scsm0 = split_event Genr_utils.scsm0 Genr_utils.blk0
+;;
+
 let sample_clock scsm_id block_id block_name sample_time orig =
   let scicos_parameters =
     (Si "frequ", Sv sample_time), [
     (Si "offset", Sv "0");
   ] in
+  let nports = (0, 0) in
   Instantiate_block (block_id, Sbt "SampleCLK") ::
-  set_block_geometry block_id orig @ [
+  set_block_geometry block_id nports orig @ [
     Set_block_parameters (block_id, scicos_parameters);
     add_block scsm_id block_id block_name;
   ]
@@ -763,8 +792,9 @@ let sample_clock_in_scsm0 = sample_clock Genr_utils.scsm0 Genr_utils.blk0
 ;;
 
 let time_f scsm_id block_id block_name orig =
+  let nports = (0, 1) in
   Instantiate_block (block_id, Sbt "TIME_f") ::
-  set_block_geometry block_id orig @ [
+  set_block_geometry block_id nports orig @ [
     add_block scsm_id block_id block_name;
   ]
 ;;
@@ -773,8 +803,9 @@ let time_f_in_scsm0 = time_f Genr_utils.scsm0 Genr_utils.blk0
 ;;
 
 let virtual_clk0 scsm_id block_id block_name orig =
+  let nports = (0, 0) in
   Instantiate_block (block_id, Sbt "VirtualCLK0") ::
-  set_block_geometry block_id orig @ [
+  set_block_geometry block_id nports orig @ [
     add_block scsm_id block_id block_name;
   ]
 ;;
@@ -783,13 +814,14 @@ let virtual_clk0_in_scsm0 = virtual_clk0 Genr_utils.scsm0 Genr_utils.blk0
 ;;
 
 let relational_op scsm_id block_id block_name op zcr out_data_type orig =
+  let nports = (1, 1) in
   let scicos_parameters =
     (Si "rule", Sv op), [
     (Si "zcr", Sv zcr);
     (Si "Datatype", Sv out_data_type);
   ] in
   Instantiate_block (block_id, Sbt "RELATIONALOP") ::
-  set_block_geometry block_id orig @ [
+  set_block_geometry block_id nports orig @ [
     Set_block_parameters (block_id, scicos_parameters);
     add_block scsm_id block_id block_name;
   ]
@@ -800,6 +832,7 @@ let relational_op_in_scsm0 =
 ;;
 
 let convert scsm_id block_id block_name out_data_type saturation orig =
+  let nports = (1, 1) in
   let sbt = scicos_block_type_for (Explicit_block_type DataTypeConversion) in
   let scicos_parameters =
     (Si "it", Sv "-1"), [
@@ -807,7 +840,7 @@ let convert scsm_id block_id block_name out_data_type saturation orig =
     (Si "np", Sv saturation);
   ] in
   Instantiate_block (block_id, sbt) ::
-  set_block_geometry block_id orig @ [
+  set_block_geometry block_id nports orig @ [
     Set_block_parameters (block_id, scicos_parameters);
     add_block scsm_id block_id block_name;
   ]

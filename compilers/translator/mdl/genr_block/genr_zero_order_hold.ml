@@ -15,7 +15,6 @@
 
 open Mdl_block_types
 open Instructions
-open Genr_utils
 open Genr_utilities
 open Genr_block
 ;;
@@ -47,15 +46,12 @@ let genr block_id desc =
       and split_name = "split" in
 
       let extract_activation =
+        let nports = (1, 0) in
         let block_body = [
           Instantiate_block (Genr_utils.blk0, Sbt "Extract_Activation");
         ] in
-        add_block_body_in_scsm0 extract_activation_name block_body (2, 1) in
-      let split =
-        let block_body = [
-          Instantiate_block (blk0, Sbt "SPLIT_f");
-        ] in
-        add_block_body_in_scsm0 split_name block_body (1, 0) in
+        add_block_body_in_scsm0 extract_activation_name block_body nports (2, 1) in
+      let split = split_in_scsm0 split_name (1, 0) in
 
       let links = [
         Genr_utilities.

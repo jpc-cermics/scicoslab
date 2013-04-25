@@ -66,19 +66,29 @@ let genr block_id desc =
 
   | _ ->
 
-    let in_port_name = "in"
+    let in_port1_name = "in1"
+    and in_port2_name = "in2"
     and out_port_name = "out"
-    and samphold_name = "samphold"
+    and samphold1_name = "samphold1"
+    and samphold2_name = "samphold2"
+    and split_event_name = "split_event"
     and lookup_name = "lookup"
     and sample_clock_name = "sample_clock" in
 
-    let in_port =
-      Genr_utilities.in_port_in_scsm0 in_port_name "1" (0, 0) in
+    let in_port1 =
+      Genr_utilities.in_port_in_scsm0 in_port1_name "1" (0, 0) in
+    let in_port2 =
+      Genr_utilities.in_port_in_scsm0 in_port2_name "2" (0, 1) in
     let out_port =
       Genr_utilities.out_port_in_scsm0 out_port_name "1" (3, 0) in
-    let samphold =
-      Genr_utilities.samphold_in_scsm0 samphold_name out_data_type (1, 0) in
+    let split_event =
+      Genr_utilities.split_event_in_scsm0 split_event_name (1, 2) in
+    let samphold1 =
+      Genr_utilities.samphold_in_scsm0 samphold1_name out_data_type (1, 0) in
+    let samphold2 =
+      Genr_utilities.samphold_in_scsm0 samphold2_name out_data_type (1, 1) in
     let lookup =
+      let nports = (2, 1) in
       Genr_utilities.
       add_block_body_in_scsm0 lookup_name
         (genr_instructions_for mdl_block_type
@@ -90,23 +100,33 @@ let genr block_id desc =
              Scicos_arg "graf", Scicos_value "n";
            ]
            [] blk0 desc)
+        nports
         (2, 0) in
     let sample_clock =
       Genr_utilities.sample_clock_in_scsm0
-        sample_clock_name sample_time (1, 1) in
+        sample_clock_name sample_time (1, 3) in
 
     let links = [
-      Genr_utilities.add_link_in_scsm0 in_port_name 1 samphold_name 1 [];
-      add_link_in_scsm0 samphold_name 1 lookup_name 1 [];
+      Genr_utilities.add_link_in_scsm0 in_port1_name 1 samphold1_name 1 [];
+      Genr_utilities.add_link_in_scsm0 in_port2_name 1 samphold2_name 1 [];
+      add_link_in_scsm0 samphold1_name 1 lookup_name 1 [];
+      add_link_in_scsm0 samphold2_name 1 lookup_name 2 [];
       add_link_in_scsm0 lookup_name 1 out_port_name 1 [];
       Genr_utilities.add_event_link_in_scsm0
-        sample_clock_name 1 lookup_name 1 [];
+        sample_clock_name 1 split_event_name 1 [];
+      Genr_utilities.add_event_link_in_scsm0
+        split_event_name 1 samphold1_name 1 [];
+      Genr_utilities.add_event_link_in_scsm0
+        split_event_name 2 samphold2_name 1 [];
     ] in
 
     let super_body = [
-      in_port;
+      in_port1;
+      in_port2;
       out_port;
-      samphold;
+      split_event;
+      samphold1;
+      samphold2;
       lookup;
       sample_clock;
       links;

@@ -14,8 +14,6 @@
 (* $Id$ *)
 
 open Mdl_block_types
-open Instructions
-open Genr_utils
 open Genr_utilities
 open Genr_block
 ;;
@@ -77,12 +75,7 @@ let genr block_id desc =
       let sample_clock = sample_clock_in_scsm0 sample_clock_name sample_time (2, 3) in
       let samphold1 = samphold_in_scsm0 samphold1_name out_data_type (1, 1) in
       let samphold2 = samphold_in_scsm0 samphold2_name out_data_type (1, 0) in
-      let clock_split =
-        let block_body =
-          [
-            Instantiate_block (blk0, Sbt "CLKSPLIT_f");
-          ] in
-        add_block_body_in_scsm0 clock_split_name block_body (2, 2) in
+      let clock_split = split_in_scsm0 clock_split_name (2, 2) in
 
       let links = [
         Genr_utilities.

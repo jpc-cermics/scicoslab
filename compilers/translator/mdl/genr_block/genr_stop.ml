@@ -39,6 +39,7 @@ let genr block_id desc =
     Genr_utilities.in_port_in_scsm0 in_name "1" (0, 1) in
   let absi =
     let scicos_block_type = Sbt "ABS_VALUEi" in
+    let nports = (1, 1) in
     Genr_utilities.
     add_block_body_in_scsm0 absi_name
       (genr_instructions_for_scicos_block_type scicos_block_type
@@ -46,9 +47,11 @@ let genr block_id desc =
            Scicos_arg "zcr", Scicos_value zcr;
          ]
          [] blk0 desc)
+      nports
       (1, 1) in
   let if_then_else =
     let scicos_block_type = Sbt "IFTHEL_f" in
+    let nports = (1, 0) in
     Genr_utilities.
     add_block_body_in_scsm0 if_then_else_name
       (genr_instructions_for_scicos_block_type scicos_block_type
@@ -57,8 +60,10 @@ let genr block_id desc =
            Scicos_arg "nmod", Scicos_value zcr;
          ]
          [] blk0 desc)
+      nports
       (2, 1) in
   let end_c =
+    let nports = (0, 0) in
     Genr_utilities.
     add_block_body_in_scsm0 if_then_else_name
       (genr_instructions_for mdl_block_type
@@ -66,6 +71,7 @@ let genr block_id desc =
            Scicos_arg "tf", Scicos_value "0";
          ]
          [] blk0 desc)
+      nports
       (2, 0) in
 
   let links = [
