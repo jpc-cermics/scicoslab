@@ -55,9 +55,12 @@ let genr block_id desc =
   match sine_type with
   | "Time based" ->
     ignore scicos_parameters;
-    failwith
+(* failwith *)
+    Say.warning
       "Sin Simulink block translation: \
-       \"Time Based\" type not yet implemented"
+       \"Time Based\" type not yet implemented";
+    Genr_not_yet_translated.genr block_id desc
+
   | _ty ->
 
   let in_name = "in"
