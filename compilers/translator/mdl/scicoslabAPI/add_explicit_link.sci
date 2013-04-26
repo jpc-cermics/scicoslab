@@ -40,7 +40,7 @@ end
 
       port_number=k
       if op(port_number)<>0 then
-          warning('Selected port is already connected.'),pause
+          error('Selected port is already connected.')
       end
       typpfrom='out'
 
