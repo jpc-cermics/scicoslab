@@ -11,7 +11,7 @@
 (*                                                                     *)
 (***********************************************************************)
 
-(* $Id: genr_to_workspace.ml 4552 2011-04-07 16:58:16Z weis $ *)
+(* $Id: genr_from_workspace.ml 4552 2011-04-07 16:58:16Z weis $ *)
 
 open Mdl_block_types
 open Mdl_basics_explicit_ast
@@ -64,15 +64,15 @@ let genr block_id desc =
     ]
   | _ ->
     let out_port_name = "out"
-    and to_workspace_name = "to_workspace"
+    and from_workspace_name = "from_workspace"
     and sample_clock_name = "sample_clock" in
 
     let out_port =
       Genr_utilities.out_port_in_scsm0 out_port_name "1" (1, 0) in
-    let to_workspace =
-      let nports = (1, 0) in
+    let from_workspace =
+      let nports = (0, 1) in
       Genr_utilities.
-      add_block_body_in_scsm0 to_workspace_name
+      add_block_body_in_scsm0 from_workspace_name
         (genr_instructions_for mdl_block_type
            [
              Scicos_arg "varnam", Scicos_value variable_name;
@@ -88,14 +88,14 @@ let genr block_id desc =
       Genr_utilities.sample_clock_in_scsm0 sample_clock_name sample_time (0, 1) in
 
     let links = [
-      Genr_utilities.add_link_in_scsm0 to_workspace_name 1 out_port_name 1 [];
+      Genr_utilities.add_link_in_scsm0 from_workspace_name 1 out_port_name 1 [];
       Genr_utilities.add_event_link_in_scsm0
-        sample_clock_name 1 to_workspace_name 1 [];
+        sample_clock_name 1 from_workspace_name 1 [];
     ] in
 
     let super_body = [
       out_port;
-      to_workspace;
+      from_workspace;
       sample_clock;
       links;
     ] in

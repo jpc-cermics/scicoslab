@@ -814,7 +814,7 @@ let virtual_clk0_in_scsm0 = virtual_clk0 Genr_utils.scsm0 Genr_utils.blk0
 ;;
 
 let relational_op scsm_id block_id block_name op zcr out_data_type orig =
-  let nports = (1, 1) in
+  let nports = (2, 1) in
   let scicos_parameters =
     (Si "rule", Sv op), [
     (Si "zcr", Sv zcr);
