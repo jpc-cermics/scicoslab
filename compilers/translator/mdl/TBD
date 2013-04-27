@@ -58,6 +58,19 @@ DiscreteTransferFcn
 //StateMustResolveToSignalObject = "0"
 //Numerator = "0.05"
 
+DiscreteFilter
+//SampleTime = "Ts"
+//RTWStateStorageClass = "Auto"
+//Denominator = "A"
+//StateMustResolveToSignalObject = "0"
+//Numerator = "[1]"
+
+"simulink/Sources/Band-Limited\nWhite Noise" (Reference)
+//Cov = "NP"
+//Ts = "Ts"
+//seed = "[23341]"
+//VectorParams1D = "1"
+
 Quantizer
 //SampleTime = "Ts"
 //LinearizeAsGain = "1"
@@ -189,4 +202,8 @@ Fatal error: exception Failure("Mdl_split: explicit branch without destination")
 Fatal error: exception Failure("Sin Simulink block translation: "Time Based" type not yet implemented")
 
 Fatal error:  "identifier InitialOutput was not found in the block" in SysUpr.mdl
+
+> ~/scicoslab/compilers/translator/mdl/scicoslabAPI
+$ ../simport -I ../ ../test_data/explicit/BEST_Default_Program_Simulink_07_23_12.mdl
+Fatal error: exception Parsing.Parse_error
 
