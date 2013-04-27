@@ -1,0 +1,192 @@
+
+This file contains the next developments for Simulink import in three categories:
+new blocks to be added, enhancements and errors.
+
+I- Blocks to develop
+
+Delay   http://www.mathworks.com/help/simulink/slref/delay.html
+//reset_popup = "None"
+//delay = "1"
+//dly_unit = "Samples"
+//ic_detail = "0"
+//ic = "0"
+//dif_ic_for_dly = "0"
+//dif_ic_for_ch = "0"
+
+
+Integer Delay  "simulink/Discrete/Integer Delay" ??
+//vinit = "-inf"
+//NumDelays = "1"
+//samptime = "-1"
+
+SignalGenerator  http://www.mathworks.com/help/simulink/slref/signalgenerator.html
+//Amplitude = "0.5"
+//Frequency = "0.500000"
+//WaveForm = "square"
+//VectorParams1D = "1"
+//Units = "rad/sec"
+//TimeSource = "Use simulation time"
+
+Band-Limited White Noise  http://www.mathworks.com/help/simulink/slref/bandlimitedwhitenoise.html 
+//Cov = "1"
+//Ts = "0.1"
+//seed = "[23341]"
+//VectorParams1D = "on"
+
+
+CombinatorialLogic   http://www.mathworks.com/help/simulink/slref/combinatoriallogic.html
+//SampleTime = "-1"
+//TruthTable = "[0 1;0 1;1 0;0 1;1 0;0 1;1 0;1 0]"
+
+MinMax  http://www.mathworks.com/help/simulink/slref/minmax.html
+//OutDataTypeStr = "Inherit: Inherit via internal rule"
+//SampleTime = "-1"
+//SaturateOnIntegerOverflow = "1"
+//Inputs = "2"
+//RndMeth = "Floor"
+//OutMax = "[]"
+//OutMin = "[]"
+//LockScale = "0"
+//ZeroCross = "1"
+//Function = "min"
+//InputSameDT = "1"
+
+DiscreteTransferFcn
+//SampleTime = "-1"
+//RTWStateStorageClass = "Auto"
+//Denominator = "[1 -0.95]"
+//StateMustResolveToSignalObject = "0"
+//Numerator = "0.05"
+
+Quantizer
+//SampleTime = "Ts"
+//LinearizeAsGain = "1"
+//QuantizationInterval = "2^-N"
+
+
+"Saturation\nDynamic"    http://www.mathworks.com/help/simulink/slref/saturationdynamic.html
+//OutDataTypeStr = "Inherit: Same as second input"
+//OutScaling = "2^-10"
+//OutDataType = "sfix(16)"
+//RndMeth = "Floor"
+//OutMax = "[]"
+//OutMin = "[]"
+//OutputDataTypeScalingMode = "Same as second input"
+//LockScale = "off"
+//DoSatur = "off"
+
+
+DiscretePulseGenerator   http://faculty.petra.ac.id/resmana/private/matlab-help/toolbox/simulink/discretepulsegenerator.html
+//SampleTime = "0.01"
+//Amplitude = "1"
+//PulseType = "Sample based"
+//PulseWidth = "20"
+//PhaseDelay = "0"
+//VectorParams1D = "1"
+//Period = "40"
+//TimeSource = "Use simulation time"
+
+Selector  http://www.mathworks.com/help/simulink/slref/selector.html
+//SampleTime = "-1"
+//IndexOptions = "Index vector (dialog)"
+//Indices = "1"
+//OutputSizes = "1"
+//NumberOfDimensions = "1"
+//InputPortWidth = "5"
+//IndexMode = "One-based"
+
+Math
+//SampleTime = "-1"
+//SaturateOnIntegerOverflow = "1"
+//Operator = "sqrt"
+//OutputSignalType = "auto"
+//RndMeth = "Floor"
+//OutMax = "[]"
+//OutMin = "[]"
+//LockScale = "0"
+
+Trigonometry
+//SampleTime = "-1"
+//Operator = "sin"
+//OutputSignalType = "auto"
+
+Probe
+//ProbeDimensionsDataType = "double"
+//ProbeFramedSignal = "0"
+//ProbeWidth = "0"
+//ProbeFrameDataType = "double"
+//ProbeSignalDimensions = "0"
+//ProbeComplexSignal = "0"
+//ProbeComplexityDataType = "double"
+//ProbeSampleTimeDataType = "double"
+//ProbeWidthDataType = "double"
+//ProbeSampleTime = "1"
+
+SignalSpecification
+//OutDataTypeStr = "Inherit: auto"
+//SignalType = "auto"
+//Dimensions = "-1"
+//SampleTime = "-1"
+//SamplingMode = "auto"
+//OutMax = "[]"
+//OutMin = "[]"
+
+
+II- Enhancements
+
+Reference blocktype produces an empty superblock with no info in context. Example:
+    Block {
+      BlockType		      Reference
+      Name		      "Valve/Cylinder/Piston\n Force Assembly 1"
+      Ports		      [4, 3]
+      Position		      [168, 330, 227, 465]
+      Orientation	      "up"
+      BackgroundColor	      "[0.294118, 0.592157, 0.772549]"
+      NamePlacement	      "alternate"
+      SourceBlock	      "hydlib/Valve//Cylinder//Piston Force Assembly"
+      SourceType	      "ValveCylinderPistonForceAssy"
+      ShowPortLabels	      "FromPortIcon"
+      SystemSampleTime	      "-1"
+      FunctionWithSeparateData off
+      RTWMemSecFuncInitTerm   "Inherit from model"
+      RTWMemSecFuncExecute    "Inherit from model"
+      RTWMemSecDataConstants  "Inherit from model"
+      RTWMemSecDataInternal   "Inherit from model"
+      RTWMemSecDataParameters "Inherit from model"
+      C1		      "C1"
+      Ac		      "Ac"
+      Cd		      "Cd"
+      rho		      "rho"
+      V30		      "V30"
+      beta		      "Beta"
+      p30		      "9.81*M/2/Ac"
+      assemblyName	      "forceLeft"
+    }
+
+Same for S-Function. Example:
+	Block {
+	  BlockType		  "S-Function"
+	  Name			  "S-Function"
+	  Ports			  [1]
+	  Position		  [315, 50, 405, 80]
+	  FunctionName		  "sldemo_tanksfun"
+	  Parameters		  "inflow,outflow,lolim,hilim,area"
+	  EnableBusSupport	  off
+	}
+
+
+III- Errors
+
+$ ./show_schema.sh ../test_data/explicit/project1.mdl
+Includes are found in ./../test_data/
+simport warning: an annotation without text was dropped
+simport warning: Line directed without source was dropped
+simport warning: Line directed without source was dropped
+simport: fatal error, Mdl_split: explicit branch without destination
+Fatal error: exception Failure("Mdl_split: explicit branch without destination")
+
+
+Fatal error: exception Failure("Sin Simulink block translation: "Time Based" type not yet implemented")
+
+Fatal error:  "identifier InitialOutput was not found in the block" in SysUpr.mdl
+
