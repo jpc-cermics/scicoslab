@@ -123,6 +123,17 @@ Trigonometry
 //Operator = "sin"
 //OutputSignalType = "auto"
 
+Relay
+//OutDataTypeStr = "Inherit: Inherit via back propagation"
+//SampleTime = "-1"
+//OnOutputValue = "1"
+//OutMax = "[]"
+//OutMin = "[]"
+//OffOutputValue = "0"
+//OnSwitchValue = "psirdref+Deltapsi"
+//ZeroCross = "1"
+//OffSwitchValue = "psirdref-Deltapsi"
+
 Probe
 //ProbeDimensionsDataType = "double"
 //ProbeFramedSignal = "0"
@@ -143,6 +154,31 @@ SignalSpecification
 //SamplingMode = "auto"
 //OutMax = "[]"
 //OutMin = "[]"
+
+"simulink/Discrete/Discrete Derivative"  (Reference)
+//OutDataTypeStr = "Inherit: Inherit via internal rule"
+//gainval = "1.0"
+//OutScaling = "2^-10"
+//OutDataType = "fixdt(1, 16)"
+//RndMeth = "Floor"
+//OutMax = "[]"
+//OutMin = "[]"
+//OutputDataTypeScalingMode = "Inherit via internal rule"
+//ICPrevScaledInput = "0.0"
+//LockScale = "0"
+//DoSatur = "0"
+
+"simulink/Sources/Repeating\nSequence\nStair"
+//OutDataTypeStr = "double"
+//OutScaling = "2^-12"
+//OutDataType = "fixdt(0,8)"
+//OutValues = "[1 2 3 4 5].''"
+//ConRadixGroup = "Best Precision: Vector-wise"
+//OutMax = "[]"
+//OutMin = "[]"
+//OutputDataTypeScalingMode = "double"
+//tsamp = "1"
+//LockScale = "0"
 
 
 II- Enhancements
@@ -206,4 +242,11 @@ Fatal error:  "identifier InitialOutput was not found in the block" in SysUpr.md
 > ~/scicoslab/compilers/translator/mdl/scicoslabAPI
 $ ../simport -I ../ ../test_data/explicit/BEST_Default_Program_Simulink_07_23_12.mdl
 Fatal error: exception Parsing.Parse_error
+
+$ ./show_schema.sh ../test_data/explicit/HalfCarSuspensionModel02.mdl
+Includes are found in ./../test_data/
+simport warning: OutDataTypeStr was not found in the block parameters, using default ("Inherit" mode)
+simport: fatal error, identifier Table was not found in the block list of arguments
+Fatal error: exception Failure("identifier Table was not found in the block list of arguments")
+
 
