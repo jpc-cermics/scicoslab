@@ -724,7 +724,7 @@ and compile_model_body = function
      } :: ws
 
    and add_preloadfcn ws =
-     let ifi = "PreloadFcn" in
+     let ifi = "PreLoadFcn" in
      if not (Hashtbl.mem bindings ifi) then ws else
      Deep_code_workspace {
        workspace_data_source = None;
