@@ -223,6 +223,31 @@ Same for S-Function. Example:
 	  EnableBusSupport	  off
 	}
 
+//////// Corrected by replacing PreloadFcn by PreLoadFcn in mdl_to_scicos.ml ////
+preload function not put in the context. Example cruise_control.mdl:
+  SavedCharacterEncoding  "windows-1252"
+  PreLoadFcn		  "m = 1000;\nalpha = [40, 25, 16, 12, 10];\nTm = 190;\nwm = 420;\nbeta = 0.4;\nCr = 0.01;\nrho = 1.3;\n"
+  "Cd = 0.32;\nA = 2.4;\ng = 9.8;\ntheta = 0;\ngear = 3;"
+  SaveDefaultBlockParams  on
+////////
+
+Problem with the text in PreLoadFcn, obtain the following context:
+m = 1000;\nalpha = [40, 25, 16, 12, 10];\nTm = 190;\nwm = 420;\nbeta = 0.4;\nCr = 0.01;\nrho = 1.3;\nCd = 0.32;\nA = 2.4;\ng = 9.8;\ntheta = 0;\ngear = 3;
+instead of 
+m = 1000;
+alpha = [40, 25, 16, 12, 10];
+Tm = 190;
+wm = 420;
+beta = 0.4;
+Cr = 0.01;
+rho = 1.3;
+Cd = 0.32;
+A = 2.4;
+g = 9.8;
+theta = 0;
+gear = 3;
+
+
 
 III- Errors
 
