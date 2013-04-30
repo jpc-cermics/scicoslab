@@ -21,12 +21,17 @@ open Mdl_deep_ast;;
 open Instructions;;
 open Genr_utils;;
 
-let not_yet_translated_block_name = "NotYetTranslated";;
+let not_yet_translated_block_name = "Not Yet Translated Simulink block";;
 let not_yet_translated_block_type =
   Mdl_basics_explicit_ast.Explicit_block_source_type
-   not_yet_translated_block_name
+    not_yet_translated_block_name
 ;;
-let unknown_block_type = not_yet_translated_block_type;;
+
+let unknown_block_name = "Unknown Simulink block";;
+let unknown_block_type =
+  Mdl_basics_explicit_ast.Explicit_block_source_type
+    unknown_block_name
+;;
 
 let not_yet_translated_block_mark =
   Configuration.get_not_yet_translated_mark ()
