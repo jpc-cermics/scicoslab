@@ -20,7 +20,8 @@ type expression =
    | E_colon
    | E_dollar
    | E_number of string
-   | E_matrix of expression list
+   | E_string of string
+   | E_matrix of expression list list
    | E_variable of string
    | E_parameter of string
    | E_if of expression * expression * expression
@@ -28,8 +29,15 @@ type expression =
    | E_unary of operator * expression
    | E_apply of expression * expression list
    | E_record_access of expression * label
+   | E_switch of switch_desc
    | E_bracket of expression
    | E_paren of expression
+
+and switch_desc = {
+  switch_subject : expression;
+  switch_cases : (expression * expression) list;
+  switch_default : expression;
+}
 ;;
 
 type command =

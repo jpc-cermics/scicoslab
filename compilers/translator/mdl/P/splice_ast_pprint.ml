@@ -19,6 +19,7 @@ open Splice_ast;;
 let rec pprint ppf = function
   | S_colon -> fprintf ppf "%s" ":"
   | S_dollar -> fprintf ppf "%s" "$"
+  | S_string n -> fprintf ppf "%S" n
   | S_number n -> fprintf ppf "%s" n
   | S_matrix exprs -> fprintf ppf "%a" print_elems exprs
   | S_variable v -> fprintf ppf "%s" v

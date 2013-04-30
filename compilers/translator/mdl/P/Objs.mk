@@ -20,14 +20,11 @@ POLISH_BYT_OBJS=\
 
 POLISH_CAML_FILES=\
  ast.mli\
- ast_print.mli\
- deep_ast_print.mli\
+ ast_pprint.mli\
+ deep_ast_pprint.mli\
  scoping.mli\
  deep_ast.mli\
- ast_print.mli\
- splice_ast_print.mli\
  splice_ast_pprint.mli\
  machine.mli\
- machine_print.mli\
  treat_polish.mli\
  $(POLISH_BYT_OBJS:.cmo=.ml)

@@ -195,8 +195,10 @@ let inside_lowercase_infix_symbolic =
 let start_lowercase_prefix_symbolic = [ '~' ]
 
 (* Symbolic identifiers. *)
-let lowercase_infix_symbol = start_lowercase_infix_symbolic inside_lowercase_infix_symbolic *
-let lowercase_prefix_symbol = start_lowercase_prefix_symbolic symbolic*
+let lowercase_infix_symbol =
+  start_lowercase_infix_symbolic inside_lowercase_infix_symbolic *
+let lowercase_prefix_symbol =
+  start_lowercase_prefix_symbolic symbolic*
 
 (** {3 The main lexer. *)
 
@@ -250,4 +252,3 @@ rule token = parse
               (Lexing.lexeme_char lexbuf 0),
               lexbuf.lex_start_p,
               lexbuf.lex_curr_p)) }
-

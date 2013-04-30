@@ -79,7 +79,8 @@ type expression =
    | D_colon
    | D_dollar
    | D_number of string
-   | D_matrix of expression list
+   | D_string of string
+   | D_matrix of expression list list
    | D_variable of string
    | D_parameter of int
    | D_accu of expression
@@ -87,9 +88,17 @@ type expression =
    | D_unary of unop * expression
    | D_binary of binop * expression * expression
    | D_ternary of ternop * expression * expression * expression
-   | D_quaternary of quaternop * expression * expression * expression * expression
+   | D_quaternary of
+       quaternop * expression * expression * expression * expression
    | D_apply of expression * expression list
    | D_record_access of expression * label
+   | D_switch of switch_desc
    | D_bracket of expression
    | D_paren of expression
+
+and switch_desc = {
+  dswitch_subject : expression;
+  dswitch_cases : (expression * expression) list;
+  dswitch_default : expression;
+}
 ;;

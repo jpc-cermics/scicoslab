@@ -78,9 +78,8 @@ let string_of_unop = function
   | Ucolon -> "column_wise"
   | Ueye -> "mtlb_eye"
   | op ->
-  try Hashtbl.find unop_inv_table op
-  with
-  | Not_found -> assert false
+    try Hashtbl.find unop_inv_table op with
+    | Not_found -> assert false
 ;;
 
 let binop_list = [
@@ -233,14 +232,15 @@ let mk_uminus n =
 
 let make_paren exp =
   match exp with
-  | D_dollar -> exp
+  | D_dollar
   | D_colon -> exp
   | D_number s ->
     if String.length s = 0 then assert false else
     if s.[0] = '-' then D_paren exp else exp
-  | D_matrix _ -> exp
-  | D_variable _ -> exp
-  | D_parameter _ -> exp
+  | D_string _
+  | D_matrix _
+  | D_variable _
+  | D_parameter _
   | D_accu _ -> exp
   | D_if (_, _, _)
   | D_unary (_, _)
@@ -249,6 +249,7 @@ let make_paren exp =
   | D_quaternary (_, _, _, _, _)
   | D_apply (_, _) -> D_paren exp
   | D_record_access (_, _) -> exp
+  | D_switch _
   | D_bracket _ -> exp
   | D_paren _ -> exp
 ;;
@@ -347,7 +348,9 @@ let rec transl i =
       and op = transl_size_op i in
       D_unary (op, v)
     | E_number n -> D_number n
-    | E_matrix exps -> D_matrix (List.map loop exps)
+    | E_string n -> D_string n
+    | E_matrix expss ->
+      D_matrix (List.map (List.map loop) expss)
     | E_variable v -> D_variable (transl_variable v)
     | E_parameter v -> D_parameter (transl_parameter v)
     | E_if (cond, e_then, e_else) ->
@@ -367,12 +370,14 @@ let rec transl i =
         D_binary (Bextract_all_columns, p_e, transl (Pleft p_idx) e_arg1)
       | [ e_arg1; e_arg2; ] ->
         D_ternary
-          (Textract, p_e, transl (Pleft p_idx) e_arg1, transl (Pright p_idx) e_arg2)
+          (Textract, p_e,
+           transl (Pleft p_idx) e_arg1, transl (Pright p_idx) e_arg2)
       | _ ->
         let nargs = List.length e_args in
         transl_error
           (Printf.sprintf
-             "illegal extraction of parameter %d with %d arguments" p_idx nargs)
+             "illegal extraction of parameter %d with %d arguments"
+             p_idx nargs)
       end
 
     | E_apply (E_variable v, e_args)
@@ -410,11 +415,17 @@ let rec transl i =
       let e_args = List.map transl_parens e_args in
       begin match e_args with
       | [ e_arg; ] ->
-        D_apply (D_record_access (loop e1, label), [ transl (Vboth e_f) e_arg ])
+        D_apply (
+          D_record_access (loop e1, label),
+          [ transl (Vboth e_f) e_arg ])
       | [ e_arg1; e_arg2; ] ->
-        D_apply (D_record_access (loop e1, label), [ transl (Vleft e_f) e_arg1; transl (Vright e_f) e_arg2 ])
+        D_apply (
+          D_record_access (loop e1, label),
+          [ transl (Vleft e_f) e_arg1; transl (Vright e_f) e_arg2 ])
       | e_args ->
-        D_apply (D_record_access (loop e1, label), List.map (transl (Snone e_f)) e_args)
+        D_apply (
+          D_record_access (loop e1, label),
+          List.map (transl (Snone e_f)) e_args)
       end
 
     | E_apply (E_paren e_f, e_args)
@@ -430,8 +441,8 @@ let rec transl i =
       | [ e_arg1; E_colon; ] ->
         D_binary (Bextract_all_columns, e_f, transl (Aleft e_f) e_arg1)
       | [ e_arg1; e_arg2; ] ->
-        D_ternary
-          (Textract, e_f, transl (Aleft e_f) e_arg1, transl (Aright e_f) e_arg2)
+        D_ternary (Textract,
+           e_f, transl (Aleft e_f) e_arg1, transl (Aright e_f) e_arg2)
       | _ ->
         let nargs = List.length e_args in
         transl_error
@@ -557,14 +568,17 @@ let rec transl i =
         begin match op with
         | "hypot" -> sqrt (square x + square y)
         | "pow" | "power" -> make_paren x ^ make_paren y
-        | "rem" -> x - int_part (make_paren ((make_paren x / make_paren y))) * make_paren y
+        | "rem" ->
+          let q = make_paren x / make_paren y in
+          x - int_part (make_paren q) * make_paren y
         | ":" ->  D_bracket (D_binary (transl_infix_op op, x, y))
         | op -> D_binary (transl_infix_op op, x, y)
         end
-      | E_record_access (e1, label) ->
-        D_record_access (loop e1, label)
-      | E_bracket exp -> D_bracket (loop exp)
-      | E_paren exp -> D_paren (loop exp)
+    | E_record_access (e1, label) ->
+      D_record_access (loop e1, label)
+    | E_switch _ -> assert false
+    | E_bracket exp -> D_bracket (loop exp)
+    | E_paren exp -> D_paren (loop exp)
 
   and transl_parens = function
     | E_paren e -> transl_parens e

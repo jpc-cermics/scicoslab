@@ -1,3 +1,18 @@
+(***********************************************************************)
+(*                                                                     *)
+(*                        SciCos compiler                              *)
+(*                                                                     *)
+(*            Pierre Weis                                              *)
+(*                                                                     *)
+(*                               INRIA Rocquencourt                    *)
+(*                                                                     *)
+(*  Copyright 2009 INRIA                                               *)
+(*  Distributed only by permission.                                    *)
+(*                                                                     *)
+(***********************************************************************)
+
+(* $Id: ast_pprint.ml 4906 2011-09-16 16:01:33Z weis $ *)
+
 open Splice_ast;;
 open Machine;;
 
@@ -32,6 +47,7 @@ let rev_compile (globals, xglobals) =
   let rec loop idx code = function
     | S_colon -> assert false
     | S_dollar -> assert false
+    | S_string _ -> assert false
     | S_number n -> idx, Quote (float_of_string n) :: code
     | S_matrix _ -> assert false
     | S_parameter i -> idx, Get_param i :: code

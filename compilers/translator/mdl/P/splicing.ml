@@ -24,7 +24,7 @@ let un_splice exp =
   | S_unary (_, _) | S_binary (_, _, _)
   | S_ternary (_, _, _, _) | S_quaternary (_, _, _, _, _)
   | S_if (_, _, _)
-  | S_parameter _ | S_variable _ | S_number _ | S_matrix _ ->
+  | S_parameter _ | S_variable _ | S_string _ | S_number _ | S_matrix _ ->
     assert false
 ;;
 
@@ -36,7 +36,7 @@ let is_spliced exp =
   | S_binary (_, _, _) | S_unary (_, _)
   | S_quaternary (_, _, _, _, _) | S_ternary (_, _, _, _)
   | S_if (_, _, _)
-  | S_parameter _ | S_variable _ | S_number _ | S_matrix _
+  | S_parameter _ | S_variable _ | S_string _ | S_number _ | S_matrix _
   | S_dollar | S_colon -> false
 ;;
 
@@ -58,18 +58,23 @@ let rec full_un_splice exp =
   | S_paren e -> S_paren (full_un_splice e)
   | S_bracket e -> S_bracket (full_un_splice e)
   | S_record_access (e1, e2) -> S_record_access (full_un_splice e1, e2)
-  | S_apply (e1, e2) -> S_apply (full_un_splice e1, List.map full_un_splice e2)
-  | S_unary (e1, e2) -> S_unary (e1, full_un_splice e2)
-  | S_binary (e1, e2, e3) -> S_binary (e1, full_un_splice e2, full_un_splice e3)
+  | S_apply (e1, e2) ->
+    S_apply (full_un_splice e1, List.map full_un_splice e2)
+  | S_unary (e1, e2) ->
+    S_unary (e1, full_un_splice e2)
+  | S_binary (e1, e2, e3) ->
+    S_binary (e1, full_un_splice e2, full_un_splice e3)
   | S_ternary (e1, e2, e3, e4) ->
     S_ternary (e1, full_un_splice e2, full_un_splice e3, full_un_splice e4)
   | S_quaternary (e1, e2, e3, e4, e5) ->
     S_quaternary (
       e1, full_un_splice e2, full_un_splice e3,
       full_un_splice e4, full_un_splice e5)
-  | S_if (e1, e2, e3) -> S_if (full_un_splice e1, full_un_splice e2, full_un_splice e3)
-  | S_parameter _ -> exp
-  | S_variable _ -> exp
+  | S_if (e1, e2, e3) ->
+    S_if (full_un_splice e1, full_un_splice e2, full_un_splice e3)
+  | S_parameter _
+  | S_variable _
+  | S_string _
   | S_number _ -> exp
   | S_matrix exps -> S_matrix (List.map full_un_splice exps)
 ;;
@@ -78,12 +83,15 @@ let rec splice exp =
   match exp with
   | D_dollar -> S_splice S_dollar
   | D_colon -> S_splice S_colon
+  | D_string s -> S_splice (S_string s)
   | D_number n -> S_splice (S_number n)
-  | D_matrix e_elems ->
+  | D_matrix _e_elems -> assert false
+(*
     let e_elems = List.map splice e_elems in
     if List.for_all is_spliced e_elems
       then S_splice (S_matrix (List.map un_splice e_elems))
     else S_matrix (e_elems)
+*)
   | D_variable v -> S_splice (S_variable v)
   | D_parameter i -> S_parameter i
   | D_accu e ->
@@ -134,6 +142,7 @@ let rec splice exp =
     if is_spliced e
     then S_splice (S_record_access (un_splice e, label))
     else S_record_access (e, label)
+  | D_switch _ -> assert false
   | D_bracket e ->
     let e = splice e in
     if is_spliced e

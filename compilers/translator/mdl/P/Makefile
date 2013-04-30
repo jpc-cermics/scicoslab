@@ -21,8 +21,10 @@ include $(MAIN_DIR)/Objs.mk
 
 include ./Objs.mk
 
-CAMLC_BYT_CONFIG=-w A -warn-error Ae -g $(CAMLC_INCLUDES)
-CAMLC_BIN_CONFIG=-w A -warn-error Ae $(CAMLC_INCLUDES)\
+CAML_INCLUDES=-I +ocamlgen
+
+CAML_BYT_CONFIG=-w A -warn-error Ae -g $(CAML_INCLUDES)
+CAML_BIN_CONFIG=-w A -warn-error Ae $(CAML_INCLUDES)\
  -unsafe -noassert -inline 10000
 
 CAML_FILES=\
@@ -34,7 +36,7 @@ CAML_GENERATED_FILES=\
 
 BYT_OBJS=$(POLISH_BYT_OBJS)
 OTHER_BYT_OBJS=\
- $(DERIVE_BYT_OBJS)\
+ $(CAML_GEN_BYT_OBJS)\
  $(BASICS_BYT_OBJS)
 
 BIN_OBJS=$(BYT_OBJS:.cmo=.cmx)
@@ -57,10 +59,10 @@ byt: $(CAML_GENERATED_FILES) $(EXE).byt exebyt
 bin: $(CAML_GENERATED_FILES) $(EXE).bin exebin
 
 $(EXE).byt: $(BYT_OBJS)
-	$(CAMLC_BYT) -o $(EXE).byt $(LINK_BYT_OBJS)
+	$(CAML_BYT) -o $(EXE).byt $(LINK_BYT_OBJS)
 
 $(EXE).bin: $(BIN_OBJS)
-	$(CAMLC_BIN) -o $(EXE).bin $(LINK_BIN_OBJS)
+	$(CAML_BIN) -o $(EXE).bin $(LINK_BIN_OBJS)
 
 exebyt: $(EXE).byt
 	$(CPC) $(EXE).byt $(EXE)
@@ -71,40 +73,16 @@ exebin: $(EXE).bin
 $(EXE): $(COMPILE)
 
 ast_print.ml: ast.mli
-	$(RM) $@ && \
-	$(CAMLC_GEN) -f ast.mli -t $@-tmp && \
-	echo "open Ast;;" >> $@ && \
-	cat $@-tmp >> $@ && \
-	$(RM) $@-tmp && \
-	$(CHMOD) a-w $@
+	$(CAML_GEN) -f ast.mli -t $@
 
 deep_ast_print.ml: deep_ast.mli
-	$(RM) $@ && \
-	$(CAMLC_GEN) -f deep_ast.mli -t $@-tmp && \
-	echo "open Deep_ast;;" >> $@ && \
-	cat $@-tmp >> $@ && \
-	$(RM) $@-tmp && \
-	$(CHMOD) a-w $@
+	$(CAML_GEN) -f deep_ast.mli -t $@
 
 splice_ast_print.ml: splice_ast.mli
-	$(RM) $@ && \
-	$(CAMLC_GEN) -f splice_ast.mli -t $@-tmp && \
-	echo "open Splice_ast;;" >> $@ && \
-	echo "open Deep_ast;;" >> $@ && \
-	echo "open Deep_ast_print;;" >> $@ && \
-	cat $@-tmp >> $@ && \
-	$(RM) $@-tmp && \
-	$(CHMOD) a-w $@
+	$(CAML_GEN) -f splice_ast.mli -t $@
 
 machine_print.ml: machine.mli
-	$(RM) $@ && \
-	$(CAMLC_GEN) -f machine.mli -t $@-tmp && \
-	echo "open Machine;;" >> $@ && \
-	echo "open Deep_ast;;" >> $@ && \
-	echo "open Deep_ast_print;;" >> $@ && \
-	cat $@-tmp >> $@ && \
-	$(RM) $@-tmp && \
-	$(CHMOD) a-w $@
+	$(CAML_GEN) -f machine.mli -t $@
 
 test::
 
