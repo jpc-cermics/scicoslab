@@ -27,3 +27,9 @@ let do_compile = Main_gen.do_phase "compil" treat_file;;
 let main ppf = Arguments.main do_compile ppf;;
 
 main Format.std_formatter;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)
