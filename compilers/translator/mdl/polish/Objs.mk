@@ -21,20 +21,11 @@
 # each make file that needs to link and build a Caml executable.
 # See below for a template of make file.
 
-DERIVE_DIR=$(MAIN_DIR)/derive
 POLISH_DIR=$(MAIN_DIR)/polish
 
 CAML_INCLUDES=\
  -I $(MAIN_DIR)/basics\
- -I $(MAIN_DIR)/derive\
-
-DERIVE_BYT_OBJS=\
- $(DERIVE_DIR)/lib_print.cmo\
-
-DERIVE_CAML_FILES=\
- $(DERIVE_DIR)/format_printer.mli\
- $(DERIVE_DIR)/lib_print.mli\
- $(DERIVE_BYT_OBJS:.cmo=.ml)
+ -I +ocamlgen\
 
 POLISH_BYT_OBJS=\
  $(POLISH_DIR)/ast_print.cmo\

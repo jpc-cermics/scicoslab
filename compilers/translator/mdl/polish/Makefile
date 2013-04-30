@@ -24,9 +24,11 @@ include $(MAKE_FILES_DIR)/config/Config.mk
 include $(MAIN_DIR)/Objs.mk
 include $(POLISH_DIR)/Objs.mk
 
-#CAML_BYT_CONFIG=-w A -warn-error Ae -g $(CAML_INCLUDES)
-#CAML_BIN_CONFIG=-w A -warn-error Ae $(CAML_INCLUDES)\
-# -unsafe -noassert -inline 10000
+CAML_INCLUDES=-I +ocamlgen
+
+CAML_BYT_CONFIG=-w A -warn-error Ae -g $(CAML_INCLUDES)
+CAML_BIN_CONFIG=-w A -warn-error Ae $(CAML_INCLUDES)\
+ -unsafe -noassert -inline 10000
 
 CAML_FILES=\
  $(POLISH_CAML_FILES)\
@@ -38,7 +40,7 @@ CAML_GENERATED_FILES=\
 
 BYT_OBJS=$(POLISH_BYT_OBJS)
 OTHER_BYT_OBJS=\
- $(DERIVE_BYT_OBJS)\
+ $(CAML_GEN_BYT_OBJS)\
  $(BASICS_BYT_OBJS)\
 
 BIN_OBJS=$(BYT_OBJS:.cmo=.cmx)
@@ -74,30 +76,17 @@ exebin: $(EXE).bin
 
 $(EXE): $(COMPILE)
 
-parser.mli: parser.mly
-parser.ml: parser.mly
-
-lexer.ml: lexer.mll
-
 ast_print.ml: ast.mli
-	$(RM) $@ &&\
-	$(CAML_GEN) -f ast.mli -t $@ &&\
-	$(CHMOD) a-w $@
+	$(CAML_GEN) -f ast.mli -t $@
 
 deep_ast_print.ml: deep_ast.mli
-	$(RM) $@ &&\
-	$(CAML_GEN) -f deep_ast.mli -t $@ &&\
-	$(CHMOD) a-w $@
+	$(CAML_GEN) -f deep_ast.mli -t $@
 
 splice_ast_print.ml: splice_ast.mli
-	$(RM) $@ &&\
-	$(CAML_GEN) -f splice_ast.mli -t $@ &&\
-	$(CHMOD) a-w $@
+	$(CAML_GEN) -f splice_ast.mli -t $@
 
 machine_print.ml: machine.mli
-	$(RM) $@ &&\
-	$(CAML_GEN) -f machine.mli -t $@ &&\
-	$(CHMOD) a-w $@
+	$(CAML_GEN) -f machine.mli -t $@
 
 test::
 
