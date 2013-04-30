@@ -16,10 +16,18 @@ function [ok,txt]=do_api_save(scs_m)
         end
         txt($+1)='blk = set_block_parameters (blk, params);';
     end
-    if type(o.graphics.gr_i)<>10 then
-        cmap=get(sdf(),"color_map");col=cmap( o.graphics.gr_i(2),:);
-        txt($+1)=sprintf('blk = set_block_bg_color (blk, %s);',sci2exp(col));
+    if type(o.graphics.gr_i)<>10  then
+        cmap=get(sdf(),"color_map");
+        if isempty(o.graphics.gr_i(2)) then 
+           col=[1,1,1]
+        else
+           col=cmap( o.graphics.gr_i(2),:);
+        end
+    else
+        col=[1,1,1]
     end
+    txt($+1)=sprintf('blk = set_block_bg_color (blk, %s);',sci2exp(col));
+
     // txt($+1)=sprintf('blk = set_block_fg_color (blk, %s);',;
     txt($+1)=sprintf('blk = set_block_nin (blk, %d);',size( o.graphics.pin,'*'));
     txt($+1)=sprintf('blk = set_block_nout (blk, %d);',size( o.graphics.pout,'*'));
@@ -33,12 +41,12 @@ function [ok,txt]=do_api_save(scs_m)
     txt($+1)=sprintf('[scsm, block_tag_%d] = add_block (scsm, blk);',blk_num);
   endfunction
   
-  function [txt,count]=do_api_model(scsm,count)
+  function [txt,count]=do_api_model(scs_m,count)
   // returns text coding internal diagram of a super block.
   // and 
   // printf("In api model ");pause model
     count = count+1;
-        cmap=get(sdf(),"color_map");    col=scsm.props.options.Background(1);
+        cmap=get(sdf(),"color_map");    col=scs_m.props.options.Background(1);
     col=cmap( col,:);
     txt1=sprintf('function scsm=subsystem_%d () ',count);
     txt1($+1)='  '+sprintf('scsm = instantiate_diagram ();');
@@ -47,9 +55,9 @@ function [ok,txt]=do_api_save(scs_m)
       txt1($+1)='  '+sprintf('scsm = set_model_workspace(scsm,%s)',sci2exp(context,0))
     end
     txt1($+1)='  '+sprintf('scsm = set_diagram_bg_color (scsm, %s);',sci2exp(col));
-    txt1($+1)='  '+sprintf('scsm = set_diagram_3d (scsm, %d);', bool2s(scsm.props.options("3D")(1)));
-    if length(scsm.props.wpar) >= 13 then 
-      txt1($+1)='  '+sprintf('scsm = set_diagram_zoom (scsm, %d);',scsm.props.wpar(13));
+    txt1($+1)='  '+sprintf('scsm = set_diagram_3d (scsm, %d);', bool2s(scs_m.props.options("3D")(1)));
+    if length(scs_m.props.wpar) >= 13 then 
+      txt1($+1)='  '+sprintf('scsm = set_diagram_zoom (scsm, %f);',scs_m.props.wpar(13));
     else
       txt1($+1)='  '+sprintf('scsm = set_diagram_zoom (scsm, 1);');
     end
@@ -60,8 +68,8 @@ function [ok,txt]=do_api_save(scs_m)
        sz=scs_m.props.wpar(1:2);pos=scs_m.props.wpar(5:6);loc=[pos,sz+pos]
     end
     txt1($+1)='  '+sprintf('scsm = set_diagram_location (scsm, %s);',sci2exp(loc,0));
-    txt1($+1)='   scsm = set_diagram_name (scsm,'+sci2exp(scsm.props.title(1),0)+')';
-    [blocks,head]= do_api_save_rec(scsm,count);
+    txt1($+1)='   scsm = set_diagram_name (scsm,'+sci2exp(scs_m.props.title(1),0)+')';
+    [blocks,head]= do_api_save_rec(scs_m,count);
     txt1=[txt1;'  '+blocks];
     txt1($+1)='endfunction';
     txt=[head;txt1];
@@ -95,9 +103,17 @@ function [ok,txt]=do_api_save(scs_m)
       txt($+1)='  '+sprintf('scsm = set_model_workspace(scsm,%s)',sci2exp(context,0))
     end
     if type(o.graphics.gr_i)<>10 then
-        cmap=get(sdf(),"color_map");col=cmap( o.graphics.gr_i(2),:);
-        txt($+1)=sprintf('blk = set_block_bg_color (blk, %s);',sci2exp(col));
+        cmap=get(sdf(),"color_map");
+        if isempty(o.graphics.gr_i(2)) then 
+           col=[1,1,1]
+        else
+           col=cmap( o.graphics.gr_i(2),:);
+        end
+    else
+        col=[1,1,1]
     end
+    txt($+1)=sprintf('blk = set_block_bg_color (blk, %s);',sci2exp(col));
+
     // txt($+1)=sprintf('blk = set_block_fg_color (blk, %s);',;
     txt($+1)=sprintf('blk = set_block_nin (blk, %d);',size( o.graphics.pin,'*'));
     txt($+1)=sprintf('blk = set_block_nout (blk, %d);',size( o.graphics.pout,'*'));
@@ -177,16 +193,10 @@ function [ok,txt]=do_api_save(scs_m)
     
   txt=do_api_model(scs_m,0);
 
-    context=scs_m.props.context
-    if ~isempty(context) then
-      context=sprintf('scsm = set_model_workspace(scsm,%s)',sci2exp(context,0))
-    end
-  
   last=[ 'scsm = subsystem_1 ();';
 	 'scsm = set_final_time (scsm, ""40"");';
 	 'tol = [ ""auto""; ""1e-3""; ""auto""; ""40""; ""0""; ""ode45""; ""auto"" ];';
 	 'scsm = set_solver_parameters (scsm, tol);';
-	 context
 	 'scsm = evaluate_model (scsm);'];
   txt=[txt;last];
 
