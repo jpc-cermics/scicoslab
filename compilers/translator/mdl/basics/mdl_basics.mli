@@ -16,7 +16,7 @@
 open Ident;;
 
 (* In fact natural should be private, to ensure
-  that a natural is indeed positive. *)
+   that a natural is indeed positive. *)
 type natural = int
 ;;
 

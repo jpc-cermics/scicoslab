@@ -16,3 +16,9 @@
 type name = string;;
 
 type path = string;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)
