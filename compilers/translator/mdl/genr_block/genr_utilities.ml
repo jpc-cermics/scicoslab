@@ -434,9 +434,12 @@ let scicos_block_type_for = function
        Concatenate |
 
        DataStoreMemory | DataStoreRead | DataStoreWrite |
+
        DeadZone |
+
        DiscreteFilter | DiscreteFir | DiscreteIntegrator |
        DiscreteStateSpace | DiscreteTransferFcn |
+
        DotProduct |
 
        ElementaryMath | EnablePort |
@@ -450,6 +453,7 @@ let scicos_block_type_for = function
        LookupNDDirect | Lookup_n_D |
 
        M_S_Function | MATLABFcn |
+
        MagnitudeAngleToComplex | Math |
        Memory | MinMax | ModelReference | MultiPortSwitch |
 
@@ -463,10 +467,12 @@ let scicos_block_type_for = function
        Relay | Reshape | Rounding |
 
        S_Function | SampleTimeMath | Selector | Sensor |
+
        SignalConversion |
        SignalFromWorkspace | SignalGenerator | SignalSpecification |
        SignalToWorkspace |
        SignalViewerScope |
+
        Squeeze | Sqrt | StateSpace | SubSystem | SwitchCase |
 
        ToFile |

@@ -86,3 +86,8 @@ let string_of_explicit_block_type = function
   | Explicit_block_source_type bst ->
     Printf.sprintf "(reference to sub-system or s-function) %S" bst
 ;;
+
+let name_of_explicit_block_type = function
+  | Explicit_block_type bt -> Mdl_block_types_print.string_of_block_type bt
+  | Explicit_block_source_type bst -> bst
+;;

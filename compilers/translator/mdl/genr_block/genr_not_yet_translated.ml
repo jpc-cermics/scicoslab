@@ -14,7 +14,6 @@
 (* $Id$ *)
 
 open Mdl_deep_ast
-open Mdl_basics_explicit_ast
 open Concat_list
 open Instructions
 open Genr_utils
@@ -37,10 +36,7 @@ let genr block_id desc =
   and explicit_block_type = desc.block_explicit_type in
 
   let block_type_name =
-    match explicit_block_type with
-    | Explicit_block_type block_type ->
-      Mdl_block_types_print.string_of_block_type block_type
-    | Explicit_block_source_type s -> s in
+    Mdl_basics_to_explicit_ast.name_of_explicit_block_type explicit_block_type in
 
   let diagram1 = Sdi "scsm1" in
 
