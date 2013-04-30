@@ -28,7 +28,7 @@ CAML_BIN_CONFIG=-w A -warn-error Ae $(CAML_INCLUDES)\
  -unsafe -noassert -inline 10000
 
 CAML_FILES=\
- $(POLISH_CAML_FILES)
+ $(POLISH_CAML_FILES)\
 
 CAML_GENERATED_FILES=\
  parser.mli parser.ml\
@@ -37,7 +37,7 @@ CAML_GENERATED_FILES=\
 BYT_OBJS=$(POLISH_BYT_OBJS)
 OTHER_BYT_OBJS=\
  $(CAML_GEN_BYT_OBJS)\
- $(BASICS_BYT_OBJS)
+ $(BASICS_BYT_OBJS)\
 
 BIN_OBJS=$(BYT_OBJS:.cmo=.cmx)
 
