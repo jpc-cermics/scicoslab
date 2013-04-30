@@ -13,7 +13,8 @@
 
 (* $Id$ *)
 
-(* From deep syntax to completely explicit inherited tree:
+(* From deep syntax to completely explicit inherited tre
+e:
    We treat here our interface semantics for MDL files, in particular the
    predefined pervasives list of blocks, as defined in file "pervasives.mdi".
 *)

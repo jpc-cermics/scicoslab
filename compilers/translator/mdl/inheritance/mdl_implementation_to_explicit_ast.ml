@@ -16,7 +16,7 @@
 (* From deep syntax to completely explicit inherited tree:
    - defaults sections are incorporated into values,
    - no more default sections in the resulting trees: all fields are explicit
-     and checked with respect to various type constraints or range constraints.
+     and checked with respect to various type or range constraints.
 *)
 
 open Mdl_basics;;
@@ -59,16 +59,20 @@ let inherit_default_in_deep_font =
 
   let add_name dfn = function
     | None -> dfn
-    | Some _ as fn_name -> { dfn with Mdl_deep_ast.deep_font_name = fn_name; }
+    | Some _ as fn_name ->
+      { dfn with Mdl_deep_ast.deep_font_name = fn_name; }
   and add_angle dfn = function
     | None -> dfn
-    | Some _ as fn_angle -> { dfn with Mdl_deep_ast.deep_font_angle = fn_angle; }
+    | Some _ as fn_angle ->
+      { dfn with Mdl_deep_ast.deep_font_angle = fn_angle; }
   and add_size dfn = function
     | None -> dfn
-    | Some _ as fn_sz -> { dfn with Mdl_deep_ast.deep_font_size = fn_sz; }
+    | Some _ as fn_sz ->
+      { dfn with Mdl_deep_ast.deep_font_size = fn_sz; }
   and add_weight dfn = function
     | None -> dfn
-    | Some _ as fn_wt -> { dfn with Mdl_deep_ast.deep_font_weight = fn_wt; } in
+    | Some _ as fn_wt ->
+      { dfn with Mdl_deep_ast.deep_font_weight = fn_wt; } in
 
   fun default_deep_font deep_font ->
 
@@ -80,17 +84,6 @@ let inherit_default_in_deep_font =
         deep_font.deep_font_size)
       deep_font.deep_font_weight
 ;;
-(** [inherit_default_in_deep_font dfn deep_font] returns [dfn] with
-    all fields set in [deep_font] copied.
-    Put it another way, this call returns a new version of [deep_font] with
-    unset fields inherited from those set in [dfn].*)
-
-(*******
-let inherit_default_in_deep_font_option default_deep_font = function
-  | None -> default_deep_font
-  | Some deep_font -> inherit_default_in_deep_font default_deep_font deep_font
-;;
-********)
 
 let inherit_default_option_in_deep_font_option font_default_opt font_opt =
   let deep_font =
@@ -153,24 +146,24 @@ let separate_deep_block_properties deep_block_items =
         loop {
           got with
           id_position = Some deep_position;
-        } bds deep_block_items
-        else explicit_error "Duplicated block position specification"
+        } bds deep_block_items else
+        explicit_error "Duplicated block position specification"
 
       | Deep_block_sid sid ->
         if got.id_sid = None then
         loop {
           got with
           id_sid = Some sid;
-        } bds deep_block_items
-        else explicit_error "Duplicated block sid specification"
+        } bds deep_block_items else
+        explicit_error "Duplicated block sid specification"
 
       | Deep_block_tag deep_value ->
         if got.id_tag = None then
         loop {
           got with
           id_tag = Some deep_value;
-        } bds deep_block_items
-        else explicit_error "Duplicated tag specification"
+        } bds deep_block_items else
+        explicit_error "Duplicated tag specification"
 
       | Deep_block_binding deep_binding ->
         (* FIXME: should verify uniqueness of binding! *)
@@ -185,16 +178,16 @@ let separate_deep_block_properties deep_block_items =
            loop {
              got with
              id_mirror = Some bool;
-           } bds deep_block_items
-           else explicit_error "Duplicated block mirror specification"
+           } bds deep_block_items else
+           explicit_error "Duplicated block mirror specification"
 
          | Deep_block_name_placement deep_placement ->
            if got.id_name_placement = None then
            loop {
              got with
              id_name_placement = Some deep_placement;
-           } bds deep_block_items
-           else explicit_error "Duplicated name placement specification"
+           } bds deep_block_items else
+           explicit_error "Duplicated name placement specification"
 
          | Deep_block_orientation deep_orientation ->
            if got.id_orientation = None then
@@ -202,40 +195,40 @@ let separate_deep_block_properties deep_block_items =
              got with
              id_orientation =
                Some (explicit_orientation deep_orientation);
-           } bds deep_block_items
-           else explicit_error "Duplicated block orientation specification"
+           } bds deep_block_items else
+           explicit_error "Duplicated block orientation specification"
 
          | Deep_block_rotation natural ->
            if got.id_rotation = None then
            loop {
              got with
              id_rotation = Some natural;
-           } bds deep_block_items
-           else explicit_error "Duplicated block rotation specification"
+           } bds deep_block_items else
+           explicit_error "Duplicated block rotation specification"
 
          | Deep_block_show_name b ->
            if got.id_show_name = None then
            loop {
              got with
              id_show_name = Some b;
-           } bds deep_block_items
-           else explicit_error "Duplicated show name specification"
+           } bds deep_block_items else
+           explicit_error "Duplicated show name specification"
 
          | Deep_block_ports deep_port_bodies ->
            if got.id_ports = None then
            loop {
              got with
              id_ports = Some deep_port_bodies;
-           } bds deep_block_items
-           else explicit_error "Duplicated ports specification"
+           } bds deep_block_items else
+           explicit_error "Duplicated ports specification"
 
          | Deep_block_ports_description ports_desc ->
            if got.id_ports_description = None then
            loop {
              got with
              id_ports_description = Some ports_desc;
-           } bds deep_block_items
-           else explicit_error "Duplicated block ports specification"
+           } bds deep_block_items else
+           explicit_error "Duplicated block ports specification"
 
          | Deep_block_font_and_color deep_font_and_color ->
            (match deep_font_and_color with
@@ -245,32 +238,32 @@ let separate_deep_block_properties deep_block_items =
               loop {
                 got with
                 id_background_color = Some deep_color;
-              } bds deep_block_items
-              else explicit_error "Duplicated block background color specification"
+              } bds deep_block_items else
+              explicit_error "Duplicated block background color specification"
 
             | Deep_drop_shadow b ->
               if got.id_drop_shadow = None then
               loop {
                 got with
                 id_drop_shadow = Some b;
-              } bds deep_block_items
-              else explicit_error "Duplicated block drop shadow specification"
+              } bds deep_block_items else
+              explicit_error "Duplicated block drop shadow specification"
 
             | Deep_foreground deep_color ->
               if got.id_foreground_color = None then
               loop {
                 got with
                 id_foreground_color = Some deep_color;
-              } bds deep_block_items
-              else explicit_error "Duplicated block foreground color specification"
+              } bds deep_block_items else
+              explicit_error "Duplicated block foreground color specification"
 
             | Deep_font deep_font ->
               if got.id_font = None then
               loop {
                 got with
                 id_font = Some deep_font;
-              } bds deep_block_items
-              else explicit_error "Duplicated block font specification"
+              } bds deep_block_items else
+              explicit_error "Duplicated block font specification"
            )
         )
   in
@@ -427,7 +420,8 @@ let separate_deep_bindings
   deep_block_parameters_table, deep_bindings_table
 ;;
 
-let inherit_intrinsic_properties deep_model_defaults (ip as _intrinsic_properties) =
+let inherit_intrinsic_properties deep_model_defaults
+    (ip as _intrinsic_properties) =
 
   let deep_block_defaults = deep_model_defaults.deep_model_block_defaults in
   let defaults_intrinsic_properties, _ =
@@ -436,13 +430,18 @@ let inherit_intrinsic_properties deep_model_defaults (ip as _intrinsic_propertie
   {
     id_background_color =
       (let opt = ip.id_background_color in
-       if opt = None then defaults_intrinsic_properties.id_background_color else opt);
+       if opt = None
+       then defaults_intrinsic_properties.id_background_color
+       else opt);
     id_drop_shadow =
       (let opt = ip.id_drop_shadow in
-       if opt = None then defaults_intrinsic_properties.id_drop_shadow else opt);
+       if opt = None
+       then defaults_intrinsic_properties.id_drop_shadow
+       else opt);
     id_foreground_color =
       (let opt = ip.id_foreground_color in
-       if opt = None then defaults_intrinsic_properties.id_foreground_color
+       if opt = None
+       then defaults_intrinsic_properties.id_foreground_color
        else opt);
     id_font =
       (let deep_font =
@@ -453,7 +452,9 @@ let inherit_intrinsic_properties deep_model_defaults (ip as _intrinsic_propertie
        Some deep_font);
     id_mirror =
       (let opt = ip.id_mirror in
-       if opt = None then defaults_intrinsic_properties.id_mirror else opt);
+       if opt = None
+       then defaults_intrinsic_properties.id_mirror
+       else opt);
     id_name_placement =
       (let opt = ip.id_name_placement in
        if opt = None
@@ -461,28 +462,44 @@ let inherit_intrinsic_properties deep_model_defaults (ip as _intrinsic_propertie
        else opt);
     id_orientation =
       (let opt = ip.id_orientation in
-       if opt = None then defaults_intrinsic_properties.id_orientation else opt);
+       if opt = None
+       then defaults_intrinsic_properties.id_orientation
+       else opt);
     id_ports =
       (let opt = ip.id_ports in
-       if opt = None then defaults_intrinsic_properties.id_ports else opt);
+       if opt = None
+       then defaults_intrinsic_properties.id_ports
+       else opt);
     id_ports_description =
       (let opt = ip.id_ports_description in
-       if opt = None then defaults_intrinsic_properties.id_ports_description else opt);
+       if opt = None
+       then defaults_intrinsic_properties.id_ports_description
+       else opt);
     id_position =
       (let opt = ip.id_position in
-       if opt = None then defaults_intrinsic_properties.id_position else opt);
+       if opt = None
+       then defaults_intrinsic_properties.id_position
+       else opt);
     id_rotation =
       (let opt = ip.id_rotation in
-       if opt = None then defaults_intrinsic_properties.id_rotation else opt);
+       if opt = None
+       then defaults_intrinsic_properties.id_rotation
+       else opt);
     id_show_name =
       (let opt = ip.id_show_name in
-       if opt = None then defaults_intrinsic_properties.id_show_name else opt);
+       if opt = None
+       then defaults_intrinsic_properties.id_show_name
+       else opt);
     id_sid =
       (let opt = ip.id_sid in
-       if opt = None then defaults_intrinsic_properties.id_sid else opt);
+       if opt = None
+       then defaults_intrinsic_properties.id_sid
+       else opt);
     id_tag =
       (let opt = ip.id_tag in
-       if opt = None then defaults_intrinsic_properties.id_tag else opt);
+       if opt = None
+       then defaults_intrinsic_properties.id_tag
+       else opt);
   }
 ;;
 
@@ -552,7 +569,8 @@ let create_explicit_block_all_bindings
         match ports_desc with
         | None ->
           let explicit_block_interface =
-            find_explicit_block_interface explicit_interfaces explicit_block_type in
+            find_explicit_block_interface
+              explicit_interfaces explicit_block_type in
           explicit_block_interface.ebi_ports_description
         | Some ports_desc -> ports_desc in
       let ports =
@@ -611,11 +629,14 @@ let create_explicit_block_all_bindings
   (* Need to separate the list [deep_bindings] into the block parameter
      bindings and other bindings.
      Need to inherit defaults before the separation. *)
-(*  List.iter (enter_binding explicit_block_specific_binding_table) explicit_block_bindings;*)
+  (*  List.iter
+        (enter_binding explicit_block_specific_binding_table)
+        explicit_block_bindings;*)
 
   {
     explicit_block_parameters = explicit_block_parameters_table;
-    explicit_block_specific_binding_table = explicit_block_specific_binding_table;
+    explicit_block_specific_binding_table =
+      explicit_block_specific_binding_table;
     explicit_block_graphical = explicit_block_graphical;
     explicit_block_optional_graphical = explicit_block_optional_graphical;
   }
@@ -635,7 +656,8 @@ let explicit_line default_font deep_line_source deep_line =
       deep_line_labels = deep_line_labels;
       deep_line_points = deep_line_points;
   } =
-    let explicit_font = explicit_font_of_deep_font (Some default_font) deep_font_opt in
+    let explicit_font =
+      explicit_font_of_deep_font (Some default_font) deep_font_opt in
     {
       explicit_line_font = explicit_font;
       explicit_line_source = deep_line_source;
@@ -768,8 +790,10 @@ let inherit_annotation_graphical mdfcs deep_font_and_colors =
 ;;
 
 let explicit_annotation deep_model_defaults deep_annotation =
-  let model_annotation_defaults = deep_model_defaults.deep_model_annotation_defaults in
-  let (font_default_opt, mdfcs, dads) = fields_of_annotation_defaults model_annotation_defaults in
+  let model_annotation_defaults =
+    deep_model_defaults.deep_model_annotation_defaults in
+  let (font_default_opt, mdfcs, dads) =
+    fields_of_annotation_defaults model_annotation_defaults in
 
   match deep_annotation with
   | {
@@ -1001,9 +1025,8 @@ let explicit_model_body
       explicit_model_name = model_name;
       explicit_model_configuration =
         explicit_model_configuration deep_model_configuration;
-      (*  explicit_defaults = explicit_defaults; *)
       explicit_model_system =
-        explicit_system (*tenv*)
+        explicit_system
           explicit_interfaces deep_model_defaults deep_system;
       explicit_model_workspace = deep_model_workspace;
     }
@@ -1015,13 +1038,13 @@ let make_explicit_model
   match dml with
   | {
       deep_model_body = deep_model_body;
-      deep_model_matdata = matdata_records; (*Mdl_ast.*)
+      deep_model_matdata = matdata_records;
       deep_model_stateflow = stateflow_section_items;
     } ->
     {
       explicit_model_body =
         explicit_model_body explicit_interfaces deep_model_body;
-      explicit_matdata = matdata_records; (*Mdl_ast.*)
+      explicit_matdata = matdata_records;
       explicit_stateflow = stateflow_section_items;
     }
 ;;
