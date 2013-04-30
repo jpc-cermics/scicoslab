@@ -14,7 +14,7 @@
 (* $Id$ *)
 
 (* From explicit syntax with Simulink-style lines to
-   splitting blocks with Scicos-style lines. *)
+   splitting blocks witnh Scicos-style lines. *)
 
 open Mdl_ast;;
 open Mdl_deep_ast;;
@@ -196,7 +196,8 @@ and flatten_branches_directed i accu blks split_name branches =
           deep_branch_points = _points_opt;
         } ->
         split_error (
-          Printf.sprintf "explicit branch with both destination (%S) and branches"
+          Printf.sprintf
+            "explicit branch with both destination (%S) and branches"
             dst_conn.connector_block)
 
       | {
@@ -259,8 +260,8 @@ let (split_lines as _rm_branches) = fun lines blks ->
 
 let rec split_explicit_system = function
   | {
-      explicit_system_name = _system_name; (* Mdl_ast. *)
-      explicit_system_location = _system_location; (* Mdl_ast. *)
+      explicit_system_name = _system_name;
+      explicit_system_location = _system_location;
       explicit_system_bindings = _explicit_binding_table;
       explicit_system_blocks = explicit_blocks;
       explicit_system_lines = explicit_lines;
@@ -276,9 +277,9 @@ let rec split_explicit_system = function
           let block =
             match blk with
             | Explicit_block_regular ({
-                explicit_block_reg_name = _block_name; (* Mdl_ast. *)
+                explicit_block_reg_name = _block_name;
                 explicit_block_reg_sid = _explicit_sid_opt;
-                explicit_block_reg_type = _Sub_system; (* Mdl_ast. *)
+                explicit_block_reg_type = _Sub_system;
                 explicit_block_reg_body = {
                   explicit_block_bindings = _explicit_block_bindings;
                   explicit_block_array = _explicit_array_opt;

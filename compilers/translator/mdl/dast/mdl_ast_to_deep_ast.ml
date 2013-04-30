@@ -858,6 +858,7 @@ let deep_annotation_fields ais =
     | Annotation_default annotation_default ->
       match annotation_default with
       | Horizontal_alignment _
+      | Interpreter _
       | Text_as_click_cb _
       | Tex_mode _
       | Vertical_alignment _
@@ -877,6 +878,7 @@ let deep_annotation_fields ais =
 let deep_annotation_default annotation_default =
   match annotation_default with
   | Horizontal_alignment _
+  | Interpreter _
   | Text_as_click_cb _
   | Tex_mode _
   | Vertical_alignment _
@@ -1120,6 +1122,7 @@ let deep_annotation_defaults ads =
     | ad :: ads ->
       match ad with
       | Horizontal_alignment _
+      | Interpreter _
       | Text_as_click_cb _
       | Tex_mode _
       | Vertical_alignment _

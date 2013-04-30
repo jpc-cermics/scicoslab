@@ -32,13 +32,6 @@ let find_deep_value id bds =
   (find_deep_binding id bds).bound_value
 ;;
 
-(*********
-let find_deep_value_default id default bds =
-  try find_deep_value id bds with
-  | Not_found -> default
-;;
-**********)
-
 let scicos_point location { deep_x = x; deep_y = y; } =
   {
     sp_x = float_of_int x;
@@ -71,16 +64,6 @@ let scicos_location location =
     sl_ymax = ymax;
   }
 ;;
-
-(*****
-let scicos_default_font_size =
-  let dfn = Configuration.get_default_font () in
-  dfn.font_size
-;;
-
-let scsm_id_default = Genr_utils.scsm
-;;
-*****)
 
 let make_genr_info explicit_block_type explicit_block_bindings =
   let ports_desc =
@@ -567,7 +550,7 @@ let rec compile_blocks table system_location index system_funs blocks =
                   Say.fatal_error
                     (Printf.sprintf "block %S is unknown"
                        (Mdl_basics_to_explicit_ast.name_of_explicit_block_type
-                          explicit_block_type)) in 
+                          explicit_block_type)) in
 
               try find_translator ty with
               | _ -> assert false in

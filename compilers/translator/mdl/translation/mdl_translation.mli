@@ -13,7 +13,13 @@
 
 (* $Id$ *)
 
-(** From explicit syntax with splitting blocks and Scicos-style lines, to real
+(** From explicit syntax with splitting blocks and Scicos-style lines
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)
+, to real
    Scilab code.
 *)
 

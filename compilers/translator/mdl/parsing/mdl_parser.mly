@@ -21,20 +21,6 @@ let while_parsing construct =
   Printf.sprintf "while parsing %s" construct
 ;;
 
-(*******
-let mk_loc () = {
-  Location.loc_start = Parsing.symbol_start_pos ();
-  Location.loc_end = Parsing.symbol_end_pos ();
-}
-;;
-
-let mk desc = {
-  ast_loc = mk_loc ();
-  ast_desc = desc;
-}
-;;
- ********)
-
 (* Error notification helpers *)
 let not_an_integer loc s reason =
   raise (Error (loc, Not_an_integer (s, reason)))
@@ -375,6 +361,7 @@ let mdl_bool_of_string loc = function
 %token GRAPHICALINTERFACE
 %token HORIZONTALALIGNMENT
 %token INPORT
+%token INTERPRETER
 %token INSTANCE
 %token JUNCTION
 %token LABELS
@@ -899,6 +886,7 @@ annotation_default:
   | text_as_click_cb { Text_as_click_cb $1 }
   | text_click_fcn { Click_fcn $1 }
   | tex_mode_option { Tex_mode $1 }
+  | interpreter { Interpreter $1 }
 ;
 
 /** Section line defaults section **/
@@ -1096,6 +1084,10 @@ tex_mode_option:
   | TEXMODE STRING {
     let loc = Location.symbol_rloc () in
     mdl_bool_of_string loc $2 }
+;
+
+interpreter:
+  | INTERPRETER STRING { $2 }
 ;
 
 block_tag:
@@ -1424,3 +1416,11 @@ enumstrpairs:
   | ENUMSTRPAIRS OPEN_BRACE value_string_pair_list CLOSE_BRACE
     { $3 }
 ;
+
+/*
+
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+
+*/

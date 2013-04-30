@@ -16,7 +16,7 @@
 open Hash_table;;
 open Mdl_ast;;
 
-open Name;;
+open Name   ;;
 
 open Ident;;
 

@@ -17,29 +17,6 @@ open Location;;
 
 (* $Id$ *)
 
-(*
-let print_position ppf =
-  function
-   {pos_fname = s; pos_lnum = i; pos_bol = i0; pos_cnum = i1; } ->
-     fprintf ppf "@[<1>{"; fprintf ppf "@[<1>pos_fname =@ ";
-     print_quoted_string ppf s;
-     fprintf ppf ";@]@ "; fprintf ppf "@[<1>pos_lnum =@ ";
-     print_quoted_int ppf i;
-     fprintf ppf ";@]@ "; fprintf ppf "@[<1>pos_bol =@ ";
-     print_quoted_int ppf i0;
-     fprintf ppf ";@]@ "; fprintf ppf "@[<1>pos_cnum =@ ";
-     print_quoted_int ppf i1;
-     fprintf ppf ";@]@ "; fprintf ppf "@,}@]"
-;;
-
-let print_t ppf = function
-  {loc_start = p; loc_end = p0; } ->
-    fprintf ppf "@[<1>{"; fprintf ppf "@[<1>loc_start =@ "; print_position ppf p;
-    fprintf ppf ";@]@ "; fprintf ppf "@[<1>loc_end =@ "; print_position ppf p0;
-    fprintf ppf ";@]@ "; fprintf ppf "@,}@]"
-;;
-*)
-
 (** The location of an AST node,
     beginning and ending position of its corresponding source text. *)
 

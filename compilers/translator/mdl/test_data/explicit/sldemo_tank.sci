@@ -822,7 +822,7 @@ function scsm = subsystem_6 ()
    blk0 = set_block_origin (blk0, [400, 100]);
    [scsm0, block_tag4] = add_block (scsm0, blk0);
    blk0 = instantiate_block ("RELATIONALOP");
-   blk0 = set_block_nin (blk0, 1);
+   blk0 = set_block_nin (blk0, 2);
    blk0 = set_block_nout (blk0, 1);
    blk0 = set_block_flip (blk0, 0);
    blk0 = set_block_origin (blk0, [200, 100]);
@@ -1328,7 +1328,8 @@ sldemo_tank = set_final_time (sldemo_tank, "170");
 tol = [ "1e-6"; "1e-3"; "auto"; "170"; "0"; "ode1"; "auto" ];
 sldemo_tank = set_solver_parameters (sldemo_tank, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 170"];
+      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 170";
+      "sldemo_tankgui"];
 sldemo_tank = set_model_workspace (sldemo_tank, wks);
 
 sldemo_tank = evaluate_model (sldemo_tank, %scicos_context);

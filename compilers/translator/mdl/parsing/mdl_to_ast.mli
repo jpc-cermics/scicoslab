@@ -14,3 +14,9 @@
 (* $Id$ *)
 
 val read_mdl_file : Mdl_basics.file_name -> Mdl_ast.mdl_file;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

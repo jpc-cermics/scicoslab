@@ -137,3 +137,9 @@ type block_type =
    | ZeroOrderHold
    | ZeroPole
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

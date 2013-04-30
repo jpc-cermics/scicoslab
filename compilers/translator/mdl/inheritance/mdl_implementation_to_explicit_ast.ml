@@ -726,6 +726,7 @@ let fields_of_annotation_defaults model_annotation_defaults =
   | mad :: mads ->
     match mad with
     | Mdl_ast.Horizontal_alignment _
+    | Mdl_ast.Interpreter _
     | Mdl_ast.Text_as_click_cb _
     | Mdl_ast.Tex_mode _
     | Mdl_ast.Vertical_alignment _
@@ -746,16 +747,19 @@ let inherit_annotation_defaults dads deep_annotation_defaults =
   let same_dad dad1 dad2 =
     match dad1, dad2 with
     | Mdl_ast.Horizontal_alignment _, Mdl_ast.Horizontal_alignment _
+    | Mdl_ast.Interpreter _, Mdl_ast.Interpreter _
     | Mdl_ast.Text_as_click_cb _, Mdl_ast.Text_as_click_cb _
     | Mdl_ast.Tex_mode _, Mdl_ast.Tex_mode _
     | Mdl_ast.Vertical_alignment _, Mdl_ast.Vertical_alignment _
     | Mdl_ast.Click_fcn _, Mdl_ast.Click_fcn _ -> true
     | Mdl_ast.Font_and_color _, Mdl_ast.Font_and_color _ -> assert false
     | (Mdl_ast.Horizontal_alignment _ |
+       Mdl_ast.Interpreter _ |
        Mdl_ast.Text_as_click_cb _ | Mdl_ast.Tex_mode _ |
        Mdl_ast.Vertical_alignment _ | Mdl_ast.Font_and_color _ |
        Mdl_ast.Click_fcn _),
       (Mdl_ast.Horizontal_alignment _ |
+       Mdl_ast.Interpreter _ |
        Mdl_ast.Text_as_click_cb _ | Mdl_ast.Tex_mode _ |
        Mdl_ast.Vertical_alignment _ | Mdl_ast.Font_and_color _ |
        Mdl_ast.Click_fcn _) -> false in

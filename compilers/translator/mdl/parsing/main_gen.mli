@@ -16,3 +16,8 @@
 val do_phase : string -> ('a -> string -> unit) -> 'a -> string -> unit
 ;;
 
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

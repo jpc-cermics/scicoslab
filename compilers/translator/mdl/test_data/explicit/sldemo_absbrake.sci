@@ -404,7 +404,8 @@ sldemo_absbrake = set_final_time (sldemo_absbrake, "25");
 tol = [ "1e-6"; "1e-3"; "auto"; "25"; "0"; "ode45"; ".01" ];
 sldemo_absbrake = set_solver_parameters (sldemo_absbrake, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 25"];
+      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 25";
+      "% Load initialization data\n\nsldemo_absdata;"];
 sldemo_absbrake = set_model_workspace (sldemo_absbrake, wks);
 
 sldemo_absbrake = evaluate_model (sldemo_absbrake, %scicos_context);

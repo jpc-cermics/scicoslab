@@ -3,15 +3,15 @@ module ScicosLab : LANGUAGE = struct
   let language_name = "ScicosLab";;
   type scicos_for_simulink =
     | Simulink_Interpolation_n_D
-    | Arithmetic of 
+    | Arithmetic of
     | Scope
     ...
-  ;;
+;;
   let block_name_of = function
   (* Gives the true name of the implemented block in Scicos. *)
     | Interpolation_n_D -> string_of (Simulink_Interpolation_n_D)
     ...
-  ;;
+;;
   let string_of_scicos_block_type = function
     | _ -> "toto"
     | Interpolation_n_D -> string_of (Simulink_Interpolation_n_D)
@@ -30,7 +30,13 @@ module ScicosLab : LANGUAGE = struct
     | CombinatorialLogic -> "CombinatorialLogic"
     | ComplexToMagnitudeAngle -> "ComplexToMagnitudeAngle"
     | ComplexToRealImag -> "ComplexToRealImag"
-    | Concatenate -> "Concatenate"
+    | Con
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)
+catenate -> "Concatenate"
     | Constant -> "Constant"
     | DataStoreMemory -> "DataStoreMemory"
     | DataStoreRead -> "DataStoreRead"
@@ -127,7 +133,7 @@ module ScicosLab : LANGUAGE = struct
     | Width -> "Width"
     | ZeroOrderHold -> "ZeroOrderHold"
     | ZeroPole -> "ZeroPole"
-    ;;
+;;
 end
 ;;
 
@@ -161,7 +167,7 @@ let rec print_program_for_scicos = function
     print_string (Printf.sprintf "blk=instantiate_block(%S)\n" sbl_type)
 ;;
 
-and print_scicos_block 
+and print_scicos_block
 
 
 

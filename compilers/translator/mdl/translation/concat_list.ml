@@ -1,6 +1,21 @@
+(***********************************************************************)
+(*                                                                     *)
+(*                        SciCos compiler                              *)
+(*                                                                     *)
+(*            Pierre Weis                                              *)
+(*                                                                     *)
+(*                               INRIA Rocquencourt                    *)
+(*                                                                     *)
+(*  Copyright 2010 INRIA                                               *)
+(*  Distributed only by permission.                                    *)
+(*                                                                     *)
+(***********************************************************************)
+
+(* $Id$ *)
+
 type 'a clist =
-| List of 'a list
-| Concat of 'a clist * 'a clist
+  | List of 'a list
+  | Concat of 'a clist * 'a clist
 ;;
 
 let rec length = function

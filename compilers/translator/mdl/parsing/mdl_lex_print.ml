@@ -89,6 +89,7 @@ let print_lexem ppf = function
   | GRAPHICALINTERFACE -> print_keyword ppf "GraphicalInterface"
   | HORIZONTALALIGNMENT -> print_keyword ppf "HorizontalAlignment"
   | INPORT -> print_keyword ppf "Inport"
+  | INTERPRETER -> print_keyword ppf "Interpreter"
   | INSTANCE -> print_keyword ppf "Instance"
   | JUNCTION -> print_keyword ppf "junction"
   | LABELS -> print_keyword ppf "Labels"
@@ -132,7 +133,8 @@ let print_lexem ppf = function
   | TRANSITION -> print_keyword ppf "transition"
   | TRIGGER -> print_keyword ppf "trigger"
   | TYPE -> print_keyword ppf "Type"
-  | USEDISPLAYTEXTASCLICKCALLBACK -> print_keyword ppf "UseDisplayTextAsClickCallBack"
+  | USEDISPLAYTEXTASCLICKCALLBACK ->
+    print_keyword ppf "UseDisplayTextAsClickCallBack"
   | VALUE ->  print_keyword ppf "VALUE"
   | VENDOR s ->  Format.fprintf ppf "VENDOR %S" s
   | VERTICALALIGNMENT -> print_keyword ppf "VerticalAlignment"

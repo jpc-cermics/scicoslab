@@ -16,7 +16,13 @@
 (** The set of instructions to generate Scicos schemes.
 *)
 
-open Mdl_ast;;
+open Mdl_ast
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)
+;;
 open Mdl_deep_ast;;
 
 type diagram_name = string
@@ -112,7 +118,8 @@ type scicos_simulation_parameters = {
 
 type instruction =
   | Add_block of
-      scicoslab_diagram_ident * scicoslab_block_tag_ident * scicoslab_block_ident
+      scicoslab_diagram_ident * scicoslab_block_tag_ident *
+      scicoslab_block_ident
   | Add_event_link of
       scicoslab_diagram_ident * connector_src * connector_dst *
       scicos_point list
@@ -122,7 +129,8 @@ type instruction =
 (*  | Define_context of scicoslab_ident * context
   | Define_workspace of scicoslab_ident * workspace *)
   | Define_function of
-      scicoslab_diagram_ident * scicoslab_function_ident * scicoslab_ident list * code
+      scicoslab_diagram_ident * scicoslab_function_ident *
+      scicoslab_ident list * code
   | Evaluate_model of scicoslab_model_ident * scicoslab_ident
   | Fill_super_block of scicoslab_block_ident * scicoslab_diagram_ident
   | Instantiate_block of scicoslab_block_ident * scicos_block_type

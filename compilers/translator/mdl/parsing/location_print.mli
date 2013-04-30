@@ -14,3 +14,9 @@
 (* $Id$ *)
 
 val print_t : Format.formatter -> Location.t -> unit;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

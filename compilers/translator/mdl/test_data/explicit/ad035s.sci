@@ -690,7 +690,8 @@ ad035s = set_final_time (ad035s, "25");
 tol = [ "auto"; "1e-3"; "auto"; "25"; "0"; "ode45"; "auto" ];
 ad035s = set_solver_parameters (ad035s, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 25"];
+      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 25";
+      "ad035init"];
 ad035s = set_model_workspace (ad035s, wks);
 
 ad035s = evaluate_model (ad035s, %scicos_context);

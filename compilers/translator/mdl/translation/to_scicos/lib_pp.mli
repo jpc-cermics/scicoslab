@@ -14,7 +14,7 @@
 val print_bool : Format.formatter -> bool -> unit;;
 val print_quoted_string : Format.formatter -> string -> unit;;
 val print_quoted_char : Format.formatter -> char -> unit;;
-val print_quoted_int : Format.formatter -> int -> unit;;
+val print_quoted_int : Format.formatter ->    int -> unit;;
 val print_quoted_float : Format.formatter -> float -> unit;;
 val print_poly : Format.formatter -> 'a -> unit;;
 

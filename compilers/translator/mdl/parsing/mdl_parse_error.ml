@@ -16,8 +16,6 @@
 type reason = string;;
 
 type error =
-(* FIXME
-  | Unclosed of Location.t * string * Location.t * string *)
   | Wrong_integer of string * reason
   | Not_an_integer of string * reason
   | Duplicated_defaults_section of string
@@ -32,11 +30,7 @@ type error =
 
 exception Error of Location.t * error;;
 
-(*val report_error: Format.formatter -> error -> unit;;*)
 let report_error ppf = function
-(*  | Unclosed (opening_loc, opening, closing_loc, closing) ->
-    Format.fprintf ppf "%aSyntax error" Location.print loc
-*)
   | Wrong_integer (i, reason) ->
     Format.fprintf ppf "wrong integer ``%s'', %s" i reason
 

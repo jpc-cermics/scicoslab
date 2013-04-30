@@ -16,7 +16,7 @@ let print_ast_node pp_a ppf = function
     Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@,}@]"
 ;;
 
-let print_model_name ppf = function | n -> print_name ppf n
+let print_model_name ppf = function | n_n -> Name_print.print_name ppf n_n
 
 and print_prop_name ppf = function | n -> print_name ppf n
 
@@ -24,7 +24,8 @@ and print_class_name ppf = function | n -> print_name ppf n
 
 and print_block_name ppf = function | n -> print_name ppf n
 
-and print_block_source_block ppf = function | p -> print_path ppf p
+and print_block_source_block ppf = function
+  | n_p -> Name_print.print_path ppf n_p
 
 and print_block_source_type ppf = function | n -> print_name ppf n
 
@@ -149,9 +150,15 @@ and print_model_values ppf = function
 ;;
 
 let rec print_poly_annotation_default pp_font_and_color ppf = function
+  | Mdl_ast.Font_and_color f ->
+    Format.fprintf ppf "@[<1>%s@ " "Font_and_color"; pp_font_and_color ppf f;
+    Format.fprintf ppf "%,@]"
   | Mdl_ast.Horizontal_alignment h ->
     Format.fprintf ppf "@[<1>%s@ " "Horizontal_alignment";
     print_horizontal_alignment ppf h; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Vertical_alignment v ->
+    Format.fprintf ppf "@[<1>%s@ " "Vertical_alignment";
+    print_vertical_alignment ppf v; Format.fprintf ppf "%,@]"
   | Mdl_ast.Text_as_click_cb b ->
     Format.fprintf ppf "@[<1>%s@ " "Text_as_click_cb";
     Lib_print.print_bool ppf b; Format.fprintf ppf "%,@]"
@@ -161,12 +168,9 @@ let rec print_poly_annotation_default pp_font_and_color ppf = function
   | Mdl_ast.Tex_mode b ->
     Format.fprintf ppf "@[<1>%s@ " "Tex_mode"; Lib_print.print_bool ppf b;
     Format.fprintf ppf "%,@]"
-  | Mdl_ast.Vertical_alignment v ->
-    Format.fprintf ppf "@[<1>%s@ " "Vertical_alignment";
-    print_vertical_alignment ppf v; Format.fprintf ppf "%,@]"
-  | Mdl_ast.Font_and_color f ->
-    Format.fprintf ppf "@[<1>%s@ " "Font_and_color"; pp_font_and_color ppf f;
-    Format.fprintf ppf "%,@]"
+  | Mdl_ast.Interpreter s ->
+    Format.fprintf ppf "@[<1>%s@ " "Interpreter";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
 
 and print_horizontal_alignment ppf = function
   | Mdl_ast.Alignment_Center -> Format.fprintf ppf "%s" "Alignment_Center"

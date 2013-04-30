@@ -19,7 +19,7 @@ open Instructions
 ;;
 
 type genr_info = {
-  block_arguments : explicit_binding_table; (* Mdl_implementation_explicit_ast *)
+  block_arguments : explicit_binding_table;
   block_ports_description : explicit_ports_description;
   block_explicit_type : explicit_block_type;
   block_explicit_name : explicit_block_name;

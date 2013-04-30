@@ -845,6 +845,9 @@ Model {
     Block {
       BlockType		      TransportDelay
       Name		      "Transport\nDelay"
+      InitialInput	      "0"
+      DelayTime		      "1"
+      BufferSize              "1024"
       Position		      [640, 100, 670, 130]
       FontSize		      12
     }

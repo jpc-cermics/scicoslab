@@ -24,17 +24,11 @@ type 'a ast_node = {
 }
 ;;
 
-(*
-type name = Name.name ast_node
-and path = Name.path ast_node
-;;
-*)
-
-type model_name = name
+type model_name = Name.name
 and prop_name = name
 and class_name = name
 and block_name = name
-and block_source_block = path
+and block_source_block = Name.path
 and block_source_type = name
 and line_name = name
 and config_name = name
@@ -112,12 +106,13 @@ and model_values = model_value list
 ;;
 
 type 'font_and_color poly_annotation_default =
+  | Font_and_color of 'font_and_color
   | Horizontal_alignment of horizontal_alignment
+  | Vertical_alignment of vertical_alignment
   | Text_as_click_cb of bool
   | Click_fcn of string
   | Tex_mode of bool
-  | Vertical_alignment of vertical_alignment
-  | Font_and_color of 'font_and_color
+  | Interpreter of string
 
 and horizontal_alignment =
   | Alignment_Center
@@ -481,3 +476,9 @@ type mdl_file =
    | Implementation of implementation_section
    | Interface of interface_section
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)
