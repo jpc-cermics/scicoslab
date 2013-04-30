@@ -69,7 +69,8 @@ let genr block_id desc =
     let expression =
       let nports = (1, 1) in
       let body = expression_body Genr_utils.blk0 expr in
-      Genr_utilities.add_block_body_in_scsm0 expression_name body nports (2, 0) in
+      Genr_utilities.add_block_body_in_scsm0
+        expression_name body nports (2, 0) in
     let sample_clock =
       Genr_utilities.sample_clock_in_scsm0
         sample_clock_name sample_time (1, 1) in

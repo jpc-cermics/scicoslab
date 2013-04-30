@@ -89,7 +89,8 @@ let genr block_id desc =
     let samphold =
       Genr_utilities.samphold_in_scsm0 samphold_name out_data_type (1, 0) in
     let sample_clock =
-      Genr_utilities.sample_clock_in_scsm0 sample_clock_name sample_time (1, 1) in
+      Genr_utilities.sample_clock_in_scsm0
+        sample_clock_name sample_time (1, 1) in
     let logic =
       let nports = (1, 1) in
       Genr_utilities.

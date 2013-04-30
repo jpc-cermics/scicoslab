@@ -23,8 +23,8 @@ let list_replicate n x =
     | 0 -> accu
     | n -> loop (x :: accu) (n - 1) in
 
-  if n < 0 then
-    invalid_arg (Printf.sprintf "list_replicate: negative argument %d" n) else
+  if n < 0 then invalid_arg (
+    Printf.sprintf "list_replicate: negative argument %d" n) else
   loop [] n
 ;;
 
@@ -459,7 +459,7 @@ add_scicos_translation
 
 (** Simulink block [TransportDelay] *)
 add_scicos_translation
-  (simulink_block_type TransportDelay)
+  (simulink_block_type Mdl_block_types.TransportDelay)
   [
     (Scicos_arg "T", Simulink_arg "DelayTime");
     (Scicos_arg "init", Simulink_arg "InitialOutput");
@@ -479,7 +479,7 @@ let get_den poles =
   Printf.sprintf "poly(%s, \"s\", \"root\")" poles in
 
 add_scicos_translation
-  (simulink_block_type ZeroPole)
+  (simulink_block_type Mdl_block_types.ZeroPole)
   [
     (Scicos_arg "num",
      Simulink_arg_fun2 (

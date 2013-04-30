@@ -56,13 +56,16 @@ let genr block_id desc =
       Genr_utilities.in_port_in_scsm0 in_port_name "1" (0, 0) in
 
     let samphold =
-      Genr_utilities.samphold_in_scsm0 samphold_name out_data_type (1, 0) in
+      Genr_utilities.samphold_in_scsm0
+        samphold_name out_data_type (1, 0) in
 
     let sample_clock =
-      Genr_utilities.sample_clock_in_scsm0 sample_clock_name sample_time (1, 1) in
+      Genr_utilities.sample_clock_in_scsm0
+        sample_clock_name sample_time (1, 1) in
 
     let convert =
-      Genr_utilities.convert_in_scsm0 convert_name out_data_type saturation (2, 0) in
+      Genr_utilities.convert_in_scsm0
+        convert_name out_data_type saturation (2, 0) in
 
     let out_port =
       Genr_utilities.out_port_in_scsm0 out_port_name "1" (3, 0) in

@@ -36,7 +36,8 @@ let genr block_id desc =
   and explicit_block_type = desc.block_explicit_type in
 
   let block_type_name =
-    Mdl_basics_to_explicit_ast.name_of_explicit_block_type explicit_block_type in
+    Mdl_basics_to_explicit_ast.name_of_explicit_block_type
+      explicit_block_type in
 
   let diagram1 = Sdi "scsm1" in
 

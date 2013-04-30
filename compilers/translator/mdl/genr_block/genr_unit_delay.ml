@@ -58,7 +58,8 @@ let genr block_id desc =
         nports
         (1, 0) in
     let sample_clock =
-      Genr_utilities.sample_clock_in_scsm0 sample_clock_name sample_time (1, 1) in
+      Genr_utilities.sample_clock_in_scsm0
+        sample_clock_name sample_time (1, 1) in
 
     let links = [
       Genr_utilities.add_link_in_scsm0 in_port_name 1 dollar_name 1 [];

@@ -85,7 +85,8 @@ let genr block_id desc =
         let block_body = [
           Instantiate_block (Genr_utils.blk0, Sbt "Extract_Activation");
         ] in
-        add_block_body_in_scsm0 extract_activation_name block_body nports (2, 1) in
+        add_block_body_in_scsm0
+          extract_activation_name block_body nports (2, 1) in
       let split = split_in_scsm0 split_name (1, 0) in
 
       let links = [

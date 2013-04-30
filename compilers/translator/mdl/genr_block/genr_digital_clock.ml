@@ -45,10 +45,12 @@ let genr block_id desc =
     Genr_utilities.virtual_clk0_in_scsm0 virtual_clk0_name (1, 1) in
 
   let sample_clock =
-    Genr_utilities.sample_clock_in_scsm0 sample_clock_name sample_time (1, 2) in
+    Genr_utilities.sample_clock_in_scsm0
+      sample_clock_name sample_time (1, 2) in
 
   let convert =
-    Genr_utilities.convert_in_scsm0 convert_name out_data_type sat (1, 0) in
+    Genr_utilities.convert_in_scsm0
+      convert_name out_data_type sat (1, 0) in
 
   let links = [
     Genr_utilities.add_link_in_scsm0 time_f_name 1 convert_name 1 [];

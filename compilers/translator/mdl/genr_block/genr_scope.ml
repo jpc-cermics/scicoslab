@@ -61,7 +61,8 @@ let genr block_id desc =
   let per =
     if time_range = "auto" then "_final_simulation_time" else time_range
   and sz =
-    string_of_int_pair (location.(2) - location.(0), location.(3) - location.(1))
+    string_of_int_pair
+      (location.(2) - location.(0), location.(3) - location.(1))
   and og =
     string_of_int_pair (location.(0), location.(1)) in
       (* loc(1:2)  // this is probably wrong- must be height-loc(2)+-sz(2) *)

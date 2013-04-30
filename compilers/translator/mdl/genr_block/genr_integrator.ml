@@ -94,7 +94,8 @@ let genr block_id desc =
       Genr_utilities.add_link_in_scsm0 in_port1_name 1 integrator_name 1 [];
       add_link_in_scsm0 in_port2_name 1 integrator_name 2 [];
       add_link_in_scsm0 integrator_name 1 out_port_name 1 [];
-      Genr_utilities.add_event_link_in_scsm0  event_gen_name 1 integrator_name 1 [];
+      Genr_utilities.add_event_link_in_scsm0
+        event_gen_name 1 integrator_name 1 [];
     ] in
 
     let super_body = [
