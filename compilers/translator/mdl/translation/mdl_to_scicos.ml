@@ -505,7 +505,7 @@ let rec compile_blocks table system_location index system_funs blocks =
               explicit_block_array = _explicit_array_opt;
               explicit_block_system = None;
             };
-            explicit_block_reg_known = known;
+            explicit_block_reg_known = _known;
           }
 
         | Explicit_block_reference {
@@ -518,7 +518,7 @@ let rec compile_blocks table system_location index system_funs blocks =
               explicit_block_array = _explicit_array_opt;
               explicit_block_system = Some _;
             };
-            explicit_block_ref_known = known;
+            explicit_block_ref_known = _known;
           }
 
         | Explicit_block_reference {
@@ -531,7 +531,7 @@ let rec compile_blocks table system_location index system_funs blocks =
               explicit_block_array = _explicit_array_opt;
               explicit_block_system = None;
             };
-            explicit_block_ref_known = known;
+            explicit_block_ref_known = _known;
           } ->
 
           let genr_info =
@@ -545,12 +545,14 @@ let rec compile_blocks table system_location index system_funs blocks =
             try find_translator explicit_block_type with
             | Not_found ->
               let ty =
+              (*
                 if known then Mdl_translation.not_yet_translated_block_type
                 else
                   Say.fatal_error
                     (Printf.sprintf "block %S is unknown"
                        (Mdl_basics_to_explicit_ast.name_of_explicit_block_type
-                          explicit_block_type)) in
+                          explicit_block_type)) *)
+                Mdl_translation.not_yet_translated_block_type in
 
               try find_translator ty with
               | _ -> assert false in
