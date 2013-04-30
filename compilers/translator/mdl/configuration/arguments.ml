@@ -50,15 +50,16 @@ let parse_args () =
     ("-o", Arg.String Configuration.set_target_file,
      ": compile to the source file argument");
     ("-trans <lang>", Arg.String Configuration.set_target_language,
-     ": translate compiled file to <lang> source file (default <lang> is scicoslab)");
+     ": translate compiled file to <lang> source file\
+    \n  (default <lang> is scicoslab)");
     ("-v", Arg.Unit Configuration.set_verbose,
      ": set the verbose mode");
     ("-version", Arg.Unit print_version,
      ": print the version of simport");
     ("-interface-version", Arg.Unit print_interface_version,
      ":\
-   \n   print the version of model interfaces compatible with \
-        this version of simport");
+   \n   print the version of model interfaces compatible with\
+   \n   this version of simport");
   ]
   Configuration.set_source_file
   (get_usage ())
