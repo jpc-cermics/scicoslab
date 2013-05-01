@@ -23,7 +23,7 @@ function [txt]= do_api_diagram(scs_m,counti)
        sz=scs_m.props.wpar(1:2);pos=scs_m.props.wpar(5:6);loc=[pos,sz+pos]
     end
     txt($+1)='  '+sprintf('scsm = set_diagram_location (scsm, %s);',sci2exp(loc,0));
-    txt($+1)='   scsm = set_diagram_name (scsm,'+sci2exp(scs_m.props.title(1),0)+')';
+    txt($+1)='  scsm = set_diagram_name (scsm,'+sci2exp(scs_m.props.title(1),0)+')';
 
     for %kk=1:length(scs_m.objs)
       o=scs_m.objs(%kk)
@@ -121,8 +121,8 @@ function [txt]=do_api_txt(scs_m)
   txt=do_api_diagram(scs_m,0);
   txt($+1)=sprintf('scsm = subsystem_%d ();',0);
   txt($+1)=sprintf('scsm = set_final_time (scsm, ""%d"");',scs_m.props.tf);
-  txt($+1)='tol = [ ""auto""; ""1e-3""; ""auto""; ""40""; ""0""; ""ode45""; ""auto"" ];';
-  txt($+1)='scsm = set_solver_parameters (scsm, tol);';
+  txt($+1)='tol = sci2exp(scs_m.props.tol,0)'
+  txt($+1)='scsm = set_solver_parameters (scsm,tol);';
   txt($+1)='scsm = evaluate_model (scsm);';
 endfunction
 
