@@ -50,7 +50,13 @@ function [txt]= do_api_diagram(scs_m,counti)
             txt($+1)='blk = set_block_mask (blk, params, ""?"");';
             txt($+1)='blk = fill_super_block (blk, tmp_diag);';
             txt=[do_api_diagram(o.model.rpar,count);txt];
-	  elseif (model.sim(1)=='csuper' | model.sim(1)=='super' |  o.model.sim(1)=='asuper')
+	  elseif (model.sim(1)=='csuper') then
+            txt($+1)=sprintf('blk = instantiate_block (""%s"");',o.gui);
+            count=count+1
+            txt($+1)=sprintf('tmp_diag = subsystem_%d ()',count);
+            txt($+1)='blk = fill_super_block (blk, tmp_diag);';
+            txt=[do_api_diagram(o.model.rpar,count);txt]; 
+	  elseif ( model.sim(1)=='super' |  o.model.sim(1)=='asuper') then
             txt($+1)=sprintf('blk = instantiate_super_block ();');
             count=count+1
             txt($+1)=sprintf('tmp_diag = subsystem_%d ()',count);
