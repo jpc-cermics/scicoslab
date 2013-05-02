@@ -828,6 +828,25 @@ let deep_block deep_system (Block blis) =
       deep_block_ref_source_block = bl_src_block;
       deep_block_ref_body = bl_body_elements;
     } else
+  if bl_type = S_Function then
+    let (bl_src_type, bl_src_block, blis) =
+      let src_ty_opt =
+         match src_ty_opt with
+         | None -> Some "Simulink"
+         | opt -> opt in
+      let src_bl_opt =
+        match src_bl_opt with
+        | None -> Some ""
+        | opt -> opt in
+      deep_block_source_block src_ty_opt src_bl_opt blis in
+    let bl_body_elements = deep_block_body_elements deep_system blis in
+    Deep_block_reference {
+      deep_block_ref_name = bl_name;
+      deep_block_ref_sid = bl_sid;
+      deep_block_ref_source_type = bl_src_type;
+      deep_block_ref_source_block = bl_src_block;
+      deep_block_ref_body = bl_body_elements;
+    } else
   let bl_body_elements = deep_block_body_elements deep_system blis in
   Deep_block_regular {
     deep_block_reg_name = bl_name;
@@ -1522,8 +1541,7 @@ let deep_block_interface {
         deep_ports_description bl_ports_desc;
       deep_block_interface_parameters = bl_dips;
     } else
-  if bl_type = S_Function &&
-     bl_src_type <> native_s_function_src_type then
+  if bl_type = S_Function && bl_src_type <> native_s_function_src_type then
     Deep_block_interface_s_function {
       deep_block_interface_type = bl_src_type;
       deep_block_interface_source_block = bl_src_blk;
