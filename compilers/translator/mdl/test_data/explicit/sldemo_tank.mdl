@@ -866,6 +866,7 @@ Model {
 	  Position		  [315, 50, 405, 80]
 	  FunctionName		  "sldemo_tanksfun"
 	  Parameters		  "inflow,outflow,lolim,hilim,area"
+	  Rmine			  "Nik"
 	  EnableBusSupport	  off
 	}
 	Line {

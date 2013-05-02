@@ -1,6 +1,6 @@
 # $Revision: 1.1.6.5 $
 Model {
-  Name			  "sldemo_\af14"
+  Name			  "sldemo_f14"
   Version		  7.1
   MdlSubVersion		  0
   GraphicalInterface {
@@ -1662,9 +1662,10 @@ Model {
 	  Ports			  [0, 1]
 	  Position		  [40, 30, 70, 60]
 	  SourceBlock		  "simulink/Sources/Band-Limited\nWhite Noise"
-	  SourceType		  "Band-Limited White Noise."
+	  SourceType		  "ZZBand-Limited White Noise."
 	  ShowPortLabels	  "on"
 	  Cov			  "1"
+	  ZZRA			  "1"
 	  Ts			  "0.1"
 	  seed			  "[23341]"
 	  VectorParams1D	  "on"
