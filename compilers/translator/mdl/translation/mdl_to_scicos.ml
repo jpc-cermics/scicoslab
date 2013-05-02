@@ -65,15 +65,17 @@ let scicos_location location =
   }
 ;;
 
-let make_genr_info explicit_block_type explicit_block_bindings =
+let make_genr_info explicit_block_type known explicit_block_bindings =
   let ports_desc =
     explicit_block_bindings.
       explicit_block_graphical.explicit_block_ports_description in
   let explicit_block_name =
     explicit_block_bindings.
       explicit_block_graphical.explicit_block_name in
-  let ebp_table = explicit_block_bindings.explicit_block_parameters in
-
+  let ebp_table =
+    if known
+    then explicit_block_bindings.explicit_block_parameters
+    else explicit_block_bindings.explicit_block_specific_binding_table in
   {
     Genr_block.block_arguments = ebp_table;
     block_ports_description = ports_desc;
@@ -460,11 +462,11 @@ let rec compile_blocks table system_location index system_funs blocks =
               explicit_block_array = _explicit_array_opt;
               explicit_block_system = Some sub_system;
             } as _explicit_block_reg_body;
-            explicit_block_reg_known = _known;
+            explicit_block_reg_known = known;
           } as _explicit_block_body) ->
 
           let genr_info =
-            make_genr_info explicit_block_type explicit_block_bindings in
+            make_genr_info explicit_block_type known explicit_block_bindings in
 
           let code_graphics =
             let ebg = explicit_block_bindings.explicit_block_graphical in
@@ -505,7 +507,7 @@ let rec compile_blocks table system_location index system_funs blocks =
               explicit_block_array = _explicit_array_opt;
               explicit_block_system = None;
             };
-            explicit_block_reg_known = _known;
+            explicit_block_reg_known = known;
           }
 
         | Explicit_block_reference {
@@ -518,7 +520,7 @@ let rec compile_blocks table system_location index system_funs blocks =
               explicit_block_array = _explicit_array_opt;
               explicit_block_system = Some _;
             };
-            explicit_block_ref_known = _known;
+            explicit_block_ref_known = known;
           }
 
         | Explicit_block_reference {
@@ -531,11 +533,11 @@ let rec compile_blocks table system_location index system_funs blocks =
               explicit_block_array = _explicit_array_opt;
               explicit_block_system = None;
             };
-            explicit_block_ref_known = _known;
+            explicit_block_ref_known = known;
           } ->
 
           let genr_info =
-            make_genr_info explicit_block_type explicit_block_bindings in
+            make_genr_info explicit_block_type known explicit_block_bindings in
 
           let code_graphics =
             let ebg = explicit_block_bindings.explicit_block_graphical in
