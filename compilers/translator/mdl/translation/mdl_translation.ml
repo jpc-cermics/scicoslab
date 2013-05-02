@@ -13,8 +13,8 @@
 
 (* $Id$ *)
 
-(** From explicit syntax with splitting blocks and Scicos-style lines,    to real
-   Scilab code.
+(** From explicit syntax with splitting blocks and Scicos-style lines,
+   to real Scilab code.
 *)
 
 open Mdl_deep_ast;;
