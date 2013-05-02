@@ -317,13 +317,9 @@ let token_of_strings (s, ss as mstring) =
 
 let update_loc lexbuf fname line absolute chars =
   let pos = lexbuf.lex_curr_p in
-  let new_fname =
-    match fname with
-    | None -> pos.pos_fname
-    | Some s -> s in
   lexbuf.lex_curr_p <- {
     pos with
-    pos_fname = new_fname;
+    pos_fname = fname;
     pos_lnum = if absolute then line else pos.pos_lnum + line;
     pos_bol = pos.pos_cnum - chars;
   }
@@ -331,7 +327,7 @@ let update_loc lexbuf fname line absolute chars =
 
 (** Add one to the current line counter of the file being lexed. *)
 let incr_line_num lexbuf =
-  update_loc lexbuf None 1 false 0
+  update_loc lexbuf (Configuration.get_source_file ()) 1 false 0
 ;;
 
 (** {6 Lexing the string tokens} *)
@@ -522,8 +518,8 @@ and string = parse
     { raise
         (Error
            (Illegal_escape (Lexing.lexeme lexbuf),
-           lexbuf.lex_start_p,
-           lexbuf.lex_curr_p)) }
+            lexbuf.lex_start_p,
+            lexbuf.lex_curr_p)) }
   | '\"' whites newline whites '\"'
     { incr_line_num lexbuf;
       string lexbuf }

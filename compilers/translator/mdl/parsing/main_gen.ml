@@ -23,9 +23,11 @@ let do_phase phase treat_file ppf fname =
   with
   | Mdl_lexer.Error (e, pos_begin, pos_end) ->
     Format.fprintf Format.err_formatter
-      "Lexical error: file %s, from char %d to char %d, %a"
+      "Lexical error: file %s, line %d, from char %d to char %d, %a@."
       pos_begin.Lexing.pos_fname
-      pos_begin.Lexing.pos_lnum pos_end.Lexing.pos_lnum
+      pos_begin.Lexing.pos_lnum
+      pos_begin.Lexing.pos_bol
+      pos_end.Lexing.pos_cnum
       Mdl_lexer.report_error e
   | Mdl_parse_error.Error (loc, e) ->
     Format.fprintf Format.err_formatter
