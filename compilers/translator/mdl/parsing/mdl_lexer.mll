@@ -289,8 +289,8 @@ let token_of_ident s =
   assert (String.length s > 0);
   try Hashtbl.find keyword_table s with
   | Not_found ->
-  try BLOCKTYPENAME (Hashtbl.find block_type_table s) with
-  | Not_found -> IDENT s
+    try BLOCKTYPENAME (Hashtbl.find block_type_table s) with
+    | Not_found -> IDENT s
 ;;
 
 let token_of_number fractional_part exponent_part lexem =
@@ -457,7 +457,8 @@ rule token = parse
       | _ -> assert false end;
       let s = get_stored_string () in
       strings lexbuf;
-      token_of_strings (s, get_string_queue ()) }
+      token_of_strings (s, get_string_queue ())
+    }
 
   (* Identifiers *)
   | ident
