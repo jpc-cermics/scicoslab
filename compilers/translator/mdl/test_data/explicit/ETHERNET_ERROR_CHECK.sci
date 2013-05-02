@@ -477,7 +477,7 @@ function scsm = subsystem_4 ()
        params.zcr = "1";
        params.Datatype = "-1";
    blk0 = set_block_parameters (blk0, params);
-   blk0 = set_block_nin (blk0, 1);
+   blk0 = set_block_nin (blk0, 2);
    blk0 = set_block_nout (blk0, 1);
    blk0 = set_block_flip (blk0, 0);
    blk0 = set_block_origin (blk0, [100, 0]);
@@ -537,7 +537,7 @@ function scsm = subsystem_4 ()
        params.zcr = "1";
        params.Datatype = "-1";
    blk0 = set_block_parameters (blk0, params);
-   blk0 = set_block_nin (blk0, 1);
+   blk0 = set_block_nin (blk0, 2);
    blk0 = set_block_nout (blk0, 1);
    blk0 = set_block_flip (blk0, 0);
    blk0 = set_block_origin (blk0, [100, 0]);
@@ -1110,7 +1110,8 @@ ETHERNET_ERROR_CHECK = set_final_time (ETHERNET_ERROR_CHECK, "10000*T");
 tol = [ "auto"; "1e-3"; "auto"; "10000*T"; "0"; "ode45"; "auto" ];
 ETHERNET_ERROR_CHECK = set_solver_parameters (ETHERNET_ERROR_CHECK, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10000*T"];
+      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10000*T";
+      "R=10e6;    % Bit rate\nT=1/R;      % Bit duration\nfL=2e6;     % Lower frequency of cable characteristic\nfH=80e6;  % Upper frequency of cable characteristic\n"];
 ETHERNET_ERROR_CHECK = set_model_workspace (ETHERNET_ERROR_CHECK, wks);
 
 ETHERNET_ERROR_CHECK = evaluate_model (ETHERNET_ERROR_CHECK, %scicos_context);

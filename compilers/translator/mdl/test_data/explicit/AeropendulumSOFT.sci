@@ -431,7 +431,7 @@ function scsm = subsystem_4 ()
    blk0 = set_block_origin (blk0, [400, 100]);
    [scsm0, block_tag5] = add_block (scsm0, blk0);
    blk0 = instantiate_block ("RELATIONALOP");
-   blk0 = set_block_nin (blk0, 1);
+   blk0 = set_block_nin (blk0, 2);
    blk0 = set_block_nout (blk0, 1);
    blk0 = set_block_flip (blk0, 0);
    blk0 = set_block_origin (blk0, [200, 100]);
@@ -568,7 +568,7 @@ function scsm = subsystem_4 ()
        params.zcr = "1";
        params.Datatype = "-1";
    blk0 = set_block_parameters (blk0, params);
-   blk0 = set_block_nin (blk0, 1);
+   blk0 = set_block_nin (blk0, 2);
    blk0 = set_block_nout (blk0, 1);
    blk0 = set_block_flip (blk0, 0);
    blk0 = set_block_origin (blk0, [100, 0]);
@@ -2561,6 +2561,7 @@ tol = [ "auto"; "1e-3"; "auto"; "60"; "0"; "FixedStepDiscrete"; "auto" ];
 AeropendulumSoftRTBangBang = set_solver_parameters (AeropendulumSoftRTBangBang, tol);
 wks = ...
       ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 60";
+      "u0=21;         \nSlope=80;     \nClag=1;\nClead=1;\nclagd=1; \nclead=1;";
       "out = instrfind;\ndelete(out);\ns = serial(''COM5'');\nset(s,''BaudRate'',19200);\nset(s,''InputBufferSize'',2);\nfopen(s);"];
 AeropendulumSoftRTBangBang = set_model_workspace (AeropendulumSoftRTBangBang, wks);
 

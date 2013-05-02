@@ -4655,7 +4655,7 @@ function scsm = subsystem_15 ()
        params.zcr = "0";
        params.Datatype = "-1";
    blk0 = set_block_parameters (blk0, params);
-   blk0 = set_block_nin (blk0, 1);
+   blk0 = set_block_nin (blk0, 2);
    blk0 = set_block_nout (blk0, 1);
    blk0 = set_block_flip (blk0, 0);
    blk0 = set_block_origin (blk0, [100, 0]);
@@ -4904,7 +4904,7 @@ function scsm = subsystem_17 ()
    blk0 = set_block_origin (blk0, [400, 100]);
    [scsm0, block_tag4] = add_block (scsm0, blk0);
    blk0 = instantiate_block ("RELATIONALOP");
-   blk0 = set_block_nin (blk0, 1);
+   blk0 = set_block_nin (blk0, 2);
    blk0 = set_block_nout (blk0, 1);
    blk0 = set_block_flip (blk0, 0);
    blk0 = set_block_origin (blk0, [200, 100]);
@@ -4978,7 +4978,7 @@ function scsm = subsystem_17 ()
    blk0 = set_block_origin (blk0, [400, 100]);
    [scsm0, block_tag5] = add_block (scsm0, blk0);
    blk0 = instantiate_block ("RELATIONALOP");
-   blk0 = set_block_nin (blk0, 1);
+   blk0 = set_block_nin (blk0, 2);
    blk0 = set_block_nout (blk0, 1);
    blk0 = set_block_flip (blk0, 0);
    blk0 = set_block_origin (blk0, [200, 100]);
@@ -8483,7 +8483,7 @@ function scsm = subsystem_19 ()
        params.zcr = "0";
        params.Datatype = "-1";
    blk0 = set_block_parameters (blk0, params);
-   blk0 = set_block_nin (blk0, 1);
+   blk0 = set_block_nin (blk0, 2);
    blk0 = set_block_nout (blk0, 1);
    blk0 = set_block_flip (blk0, 0);
    blk0 = set_block_origin (blk0, [100, 0]);
@@ -9008,7 +9008,8 @@ tol = [ "auto"; "1e-3"; "auto"; "5"; "0"; "ode45"; "auto" ];
 hopper = set_solver_parameters (hopper, tol);
 wks = ...
       ["robot = planar_hopper(5);\nhopper_dyn(robot);   % hack: see hopper_dyn source code for details\nhopper_ctact_pv(robot);  % hack: see hopper_ctact_pv source code for details\nnv = robot.NB;\nnpt = robot.npt;\nq_init = zeros(nv,1);\nqdot_init=zeros(nv,1);\nq_init(2) = .6;    % initial height of robot\nqdot_init(1)=1; %initial velocity of the robot in the x direction\nsample_t = .001;\n\n\n\n";
-      "pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 5"];
+      "pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 5";
+      "Kd = 0;"];
 hopper = set_model_workspace (hopper, wks);
 
 hopper = evaluate_model (hopper, %scicos_context);

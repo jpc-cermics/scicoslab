@@ -681,7 +681,8 @@ cruise_control = set_final_time (cruise_control, "25");
 tol = [ "auto"; "1e-3"; "auto"; "25"; "0"; "ode45"; "0.1" ];
 cruise_control = set_solver_parameters (cruise_control, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 25"];
+      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 25";
+      "m = 1000;\nalpha = [40, 25, 16, 12, 10];\nTm = 190;\nwm = 420;\nbeta = 0.4;\nCr = 0.01;\nrho = 1.3;\nCd = 0.32;\nA = 2.4;\ng = 9.8;\ntheta = 0;\ngear = 3;"];
 cruise_control = set_model_workspace (cruise_control, wks);
 
 cruise_control = evaluate_model (cruise_control, %scicos_context);

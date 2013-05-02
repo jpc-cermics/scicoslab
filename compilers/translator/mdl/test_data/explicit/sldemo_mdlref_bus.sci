@@ -308,7 +308,8 @@ sldemo_mdlref_bus = set_final_time (sldemo_mdlref_bus, "30");
 tol = [ "auto"; "1e-3"; "auto"; "30"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_mdlref_bus = set_solver_parameters (sldemo_mdlref_bus, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 30"];
+      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 30";
+      "load sldemo_mdlref_counter_bus.mat"];
 sldemo_mdlref_bus = set_model_workspace (sldemo_mdlref_bus, wks);
 
 sldemo_mdlref_bus = evaluate_model (sldemo_mdlref_bus, %scicos_context);

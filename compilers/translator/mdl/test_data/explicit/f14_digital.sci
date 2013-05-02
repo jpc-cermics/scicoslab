@@ -1063,7 +1063,7 @@ function scsm = subsystem_9 ()
    blk0 = set_block_origin (blk0, [400, 100]);
    [scsm0, block_tag4] = add_block (scsm0, blk0);
    blk0 = instantiate_block ("RELATIONALOP");
-   blk0 = set_block_nin (blk0, 1);
+   blk0 = set_block_nin (blk0, 2);
    blk0 = set_block_nout (blk0, 1);
    blk0 = set_block_flip (blk0, 0);
    blk0 = set_block_origin (blk0, [200, 100]);
@@ -1157,7 +1157,7 @@ function scsm = subsystem_9 ()
        params.zcr = "0";
        params.Datatype = "-1";
    blk0 = set_block_parameters (blk0, params);
-   blk0 = set_block_nin (blk0, 1);
+   blk0 = set_block_nin (blk0, 2);
    blk0 = set_block_nout (blk0, 1);
    blk0 = set_block_flip (blk0, 0);
    blk0 = set_block_origin (blk0, [100, 0]);
@@ -2289,7 +2289,7 @@ function scsm = subsystem_12 ()
    blk0 = set_block_origin (blk0, [400, 100]);
    [scsm0, block_tag4] = add_block (scsm0, blk0);
    blk0 = instantiate_block ("RELATIONALOP");
-   blk0 = set_block_nin (blk0, 1);
+   blk0 = set_block_nin (blk0, 2);
    blk0 = set_block_nout (blk0, 1);
    blk0 = set_block_flip (blk0, 0);
    blk0 = set_block_origin (blk0, [200, 100]);
@@ -2383,7 +2383,7 @@ function scsm = subsystem_12 ()
        params.zcr = "0";
        params.Datatype = "-1";
    blk0 = set_block_parameters (blk0, params);
-   blk0 = set_block_nin (blk0, 1);
+   blk0 = set_block_nin (blk0, 2);
    blk0 = set_block_nout (blk0, 1);
    blk0 = set_block_flip (blk0, 0);
    blk0 = set_block_origin (blk0, [100, 0]);
@@ -3524,7 +3524,8 @@ f14_digital = set_final_time (f14_digital, "60");
 tol = [ "1e-6"; "1e-4"; "auto"; "60"; "0"; "ode45"; "auto" ];
 f14_digital = set_solver_parameters (f14_digital, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 60"];
+      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 60";
+      "load f14_digital_data.mat\n"];
 f14_digital = set_model_workspace (f14_digital, wks);
 
 f14_digital = evaluate_model (f14_digital, %scicos_context);

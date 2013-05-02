@@ -1270,7 +1270,7 @@ function scsm = subsystem_6 ()
    blk0 = set_block_origin (blk0, [400, 100]);
    [scsm0, block_tag4] = add_block (scsm0, blk0);
    blk0 = instantiate_block ("RELATIONALOP");
-   blk0 = set_block_nin (blk0, 1);
+   blk0 = set_block_nin (blk0, 2);
    blk0 = set_block_nout (blk0, 1);
    blk0 = set_block_flip (blk0, 0);
    blk0 = set_block_origin (blk0, [200, 100]);
@@ -6198,7 +6198,8 @@ aero_guidance = set_final_time (aero_guidance, "20");
 tol = [ "1e-6"; "1e-3"; "auto"; "20"; "0"; "ode45"; "auto" ];
 aero_guidance = set_solver_parameters (aero_guidance, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 20"];
+      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 20";
+      "aero_guid_dat"];
 aero_guidance = set_model_workspace (aero_guidance, wks);
 
 aero_guidance = evaluate_model (aero_guidance, %scicos_context);

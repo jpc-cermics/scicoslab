@@ -639,7 +639,8 @@ tol = [ "auto"; "0.001"; "auto"; "20"; "0"; "ode5"; "auto" ];
 UNIM513tune1 = set_solver_parameters (UNIM513tune1, tol);
 wks = ...
       ["DataTag0";
-      "pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 20"];
+      "pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 20";
+      "Kd=0\nKp=0\nKi=0\nload UNIM513tune1_optim"];
 UNIM513tune1 = set_model_workspace (UNIM513tune1, wks);
 
 UNIM513tune1 = evaluate_model (UNIM513tune1, %scicos_context);

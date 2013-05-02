@@ -395,7 +395,7 @@ function scsm = subsystem_4 ()
    blk0 = set_block_origin (blk0, [400, 100]);
    [scsm0, block_tag4] = add_block (scsm0, blk0);
    blk0 = instantiate_block ("RELATIONALOP");
-   blk0 = set_block_nin (blk0, 1);
+   blk0 = set_block_nin (blk0, 2);
    blk0 = set_block_nout (blk0, 1);
    blk0 = set_block_flip (blk0, 0);
    blk0 = set_block_origin (blk0, [200, 100]);
@@ -2223,7 +2223,7 @@ function scsm = subsystem_8 ()
    blk0 = set_block_origin (blk0, [400, 100]);
    [scsm0, block_tag7] = add_block (scsm0, blk0);
    blk0 = instantiate_block ("RELATIONALOP");
-   blk0 = set_block_nin (blk0, 1);
+   blk0 = set_block_nin (blk0, 2);
    blk0 = set_block_nout (blk0, 1);
    blk0 = set_block_flip (blk0, 0);
    blk0 = set_block_origin (blk0, [200, 100]);
@@ -3616,7 +3616,7 @@ function scsm = subsystem_17 ()
    blk0 = set_block_origin (blk0, [400, 100]);
    [scsm0, block_tag4] = add_block (scsm0, blk0);
    blk0 = instantiate_block ("RELATIONALOP");
-   blk0 = set_block_nin (blk0, 1);
+   blk0 = set_block_nin (blk0, 2);
    blk0 = set_block_nout (blk0, 1);
    blk0 = set_block_flip (blk0, 0);
    blk0 = set_block_origin (blk0, [200, 100]);
@@ -5881,7 +5881,7 @@ function scsm = subsystem_26 ()
    blk0 = set_block_origin (blk0, [400, 100]);
    [scsm0, block_tag6] = add_block (scsm0, blk0);
    blk0 = instantiate_block ("RELATIONALOP");
-   blk0 = set_block_nin (blk0, 1);
+   blk0 = set_block_nin (blk0, 2);
    blk0 = set_block_nout (blk0, 1);
    blk0 = set_block_flip (blk0, 0);
    blk0 = set_block_origin (blk0, [200, 100]);
@@ -7535,7 +7535,8 @@ timing_recovery_2Q = set_final_time (timing_recovery_2Q, ".1");
 tol = [ "auto"; "1e-3"; "auto"; ".1"; "0"; "FixedStepDiscrete"; "1/(10*D*Fsymbol)" ];
 timing_recovery_2Q = set_solver_parameters (timing_recovery_2Q, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = .1"];
+      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = .1";
+      "Fsymbol=1e6;\nD=8;  % decimation / interpolation \nFdelay = 5;  % rrc filter delay\nAlpha = 0.25;  % excess BW\nrrc_coef=rcosine(1,D,''fir/sqrt'',Alpha,Fdelay);\nrrc_coef=rrc_coef/sum(rrc_coef);\nCarrier_Freq = 21.4e6;\nb3 = [1/6 -1/2  1/2 -1/6];\nb2 = [1/2 -1    1/2  0];\nb1 = [1/3  1/2 -1    1/6];\nb0 = [0    1    0    0];\n"];
 timing_recovery_2Q = set_model_workspace (timing_recovery_2Q, wks);
 
 timing_recovery_2Q = evaluate_model (timing_recovery_2Q, %scicos_context);

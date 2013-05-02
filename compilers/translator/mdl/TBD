@@ -4,6 +4,7 @@ new blocks to be added, enhancements and errors.
 
 I- Blocks to develop
 
+Alan -> to develop in Scicos
 Delay   http://www.mathworks.com/help/simulink/slref/delay.html
 //reset_popup = "None"
 //delay = "1"
@@ -14,11 +15,13 @@ Delay   http://www.mathworks.com/help/simulink/slref/delay.html
 //dif_ic_for_ch = "0"
 
 
+Alan -> to develop in Scicos
 Integer Delay  "simulink/Discrete/Integer Delay" ??
 //vinit = "-inf"
 //NumDelays = "1"
 //samptime = "-1"
 
+Alan -> to develop in Scicos
 SignalGenerator  http://www.mathworks.com/help/simulink/slref/signalgenerator.html
 //Amplitude = "0.5"
 //Frequency = "0.500000"
@@ -27,13 +30,14 @@ SignalGenerator  http://www.mathworks.com/help/simulink/slref/signalgenerator.ht
 //Units = "rad/sec"
 //TimeSource = "Use simulation time"
 
-Band-Limited White Noise  http://www.mathworks.com/help/simulink/slref/bandlimitedwhitenoise.html 
+Alan -> to develop in Scicos
+Band-Limited White Noise  http://www.mathworks.com/help/simulink/slref/bandlimitedwhitenoise.html
 //Cov = "1"
 //Ts = "0.1"
 //seed = "[23341]"
 //VectorParams1D = "on"
 
-
+Alan -> to develop in Scicos
 CombinatorialLogic   http://www.mathworks.com/help/simulink/slref/combinatoriallogic.html
 //SampleTime = "-1"
 //TruthTable = "[0 1;0 1;1 0;0 1;1 0;0 1;1 0;1 0]"
@@ -65,6 +69,7 @@ DiscreteFilter
 //StateMustResolveToSignalObject = "0"
 //Numerator = "[1]"
 
+Alan -> to develop in Scicos
 "simulink/Sources/Band-Limited\nWhite Noise" (Reference)
 //Cov = "NP"
 //Ts = "Ts"
@@ -76,7 +81,7 @@ Quantizer
 //LinearizeAsGain = "1"
 //QuantizationInterval = "2^-N"
 
-
+Alan -> to develop in Scicos
 "Saturation\nDynamic"    http://www.mathworks.com/help/simulink/slref/saturationdynamic.html
 //OutDataTypeStr = "Inherit: Same as second input"
 //OutScaling = "2^-10"
@@ -99,6 +104,7 @@ DiscretePulseGenerator   http://faculty.petra.ac.id/resmana/private/matlab-help/
 //Period = "40"
 //TimeSource = "Use simulation time"
 
+Alan -> to develop in Scicos ?
 Selector  http://www.mathworks.com/help/simulink/slref/selector.html
 //SampleTime = "-1"
 //IndexOptions = "Index vector (dialog)"
@@ -108,6 +114,7 @@ Selector  http://www.mathworks.com/help/simulink/slref/selector.html
 //InputPortWidth = "5"
 //IndexMode = "One-based"
 
+Alan -> to develop in Scicos
 Math
 //SampleTime = "-1"
 //SaturateOnIntegerOverflow = "1"
@@ -123,7 +130,7 @@ Trigonometry
 //Operator = "sin"
 //OutputSignalType = "auto"
 
-Relay
+Relay --> Hysteresis ?
 //OutDataTypeStr = "Inherit: Inherit via back propagation"
 //SampleTime = "-1"
 //OnOutputValue = "1"
@@ -134,7 +141,8 @@ Relay
 //ZeroCross = "1"
 //OffSwitchValue = "psirdref-Deltapsi"
 
-Probe
+Probe --> ??
+Alan could explore that block ?
 //ProbeDimensionsDataType = "double"
 //ProbeFramedSignal = "0"
 //ProbeWidth = "0"
@@ -155,6 +163,7 @@ SignalSpecification
 //OutMax = "[]"
 //OutMin = "[]"
 
+Alan -> to develop in Scicos
 "simulink/Discrete/Discrete Derivative"  (Reference)
 //OutDataTypeStr = "Inherit: Inherit via internal rule"
 //gainval = "1.0"
@@ -168,6 +177,7 @@ SignalSpecification
 //LockScale = "0"
 //DoSatur = "0"
 
+Alan -> to develop in Scicos
 "simulink/Sources/Repeating\nSequence\nStair"
 //OutDataTypeStr = "double"
 //OutScaling = "2^-12"
@@ -180,48 +190,48 @@ SignalSpecification
 //tsamp = "1"
 //LockScale = "0"
 
-
 II- Enhancements
 
-Reference blocktype produces an empty superblock with no info in context. Example:
+Reference blocktype produces an empty superblock with no info in
+context. Example:
     Block {
-      BlockType		      Reference
-      Name		      "Valve/Cylinder/Piston\n Force Assembly 1"
-      Ports		      [4, 3]
-      Position		      [168, 330, 227, 465]
-      Orientation	      "up"
-      BackgroundColor	      "[0.294118, 0.592157, 0.772549]"
-      NamePlacement	      "alternate"
-      SourceBlock	      "hydlib/Valve//Cylinder//Piston Force Assembly"
-      SourceType	      "ValveCylinderPistonForceAssy"
-      ShowPortLabels	      "FromPortIcon"
-      SystemSampleTime	      "-1"
+      BlockType         Reference
+      Name              "Valve/Cylinder/Piston\n Force Assembly 1"
+      Ports             [4, 3]
+      Position          [168, 330, 227, 465]
+      Orientation       "up"
+      BackgroundColor   "[0.294118, 0.592157, 0.772549]"
+      NamePlacement     "alternate"
+      SourceBlock       "hydlib/Valve//Cylinder//Piston Force Assembly"
+      SourceType        "ValveCylinderPistonForceAssy"
+      ShowPortLabels    "FromPortIcon"
+      SystemSampleTime  "-1"
       FunctionWithSeparateData off
       RTWMemSecFuncInitTerm   "Inherit from model"
       RTWMemSecFuncExecute    "Inherit from model"
       RTWMemSecDataConstants  "Inherit from model"
       RTWMemSecDataInternal   "Inherit from model"
       RTWMemSecDataParameters "Inherit from model"
-      C1		      "C1"
-      Ac		      "Ac"
-      Cd		      "Cd"
-      rho		      "rho"
-      V30		      "V30"
-      beta		      "Beta"
-      p30		      "9.81*M/2/Ac"
-      assemblyName	      "forceLeft"
+      C1              "C1"
+      Ac              "Ac"
+      Cd              "Cd"
+      rho             "rho"
+      V30             "V30"
+      beta            "Beta"
+      p30             "9.81*M/2/Ac"
+      assemblyName    "forceLeft"
     }
 
 Same for S-Function. Example:
-	Block {
-	  BlockType		  "S-Function"
-	  Name			  "S-Function"
-	  Ports			  [1]
-	  Position		  [315, 50, 405, 80]
-	  FunctionName		  "sldemo_tanksfun"
-	  Parameters		  "inflow,outflow,lolim,hilim,area"
-	  EnableBusSupport	  off
-	}
+        Block {
+          BlockType     "S-Function"
+          Name          "S-Function"
+          Ports         [1]
+          Position      [315, 50, 405, 80]
+          FunctionName  "sldemo_tanksfun"
+          Parameters    "inflow,outflow,lolim,hilim,area"
+          EnableBusSupport off
+        }
 
 
 

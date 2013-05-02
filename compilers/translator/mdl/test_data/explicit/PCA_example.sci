@@ -873,7 +873,8 @@ PCA_example = set_final_time (PCA_example, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 PCA_example = set_solver_parameters (PCA_example, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0";
+      "RTWConfigurationCB(''preloadfcn'', bdroot);load data"];
 PCA_example = set_model_workspace (PCA_example, wks);
 
 PCA_example = evaluate_model (PCA_example, %scicos_context);

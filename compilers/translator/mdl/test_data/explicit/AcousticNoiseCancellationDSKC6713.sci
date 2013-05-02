@@ -90,7 +90,7 @@ function scsm = subsystem_1 ()
    blk0 = set_block_origin (blk0, [400, 100]);
    [scsm0, block_tag3] = add_block (scsm0, blk0);
    blk0 = instantiate_block ("RELATIONALOP");
-   blk0 = set_block_nin (blk0, 1);
+   blk0 = set_block_nin (blk0, 2);
    blk0 = set_block_nout (blk0, 1);
    blk0 = set_block_flip (blk0, 0);
    blk0 = set_block_origin (blk0, [200, 100]);
@@ -470,7 +470,8 @@ AcousticNoiseCancellationDSKC6713 = set_final_time (AcousticNoiseCancellationDSK
 tol = [ "auto"; "1e-3"; "auto"; "inf"; "0"; "FixedStepDiscrete"; "auto" ];
 AcousticNoiseCancellationDSKC6713 = set_solver_parameters (AcousticNoiseCancellationDSKC6713, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = inf"];
+      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = inf";
+      "load dspwlets;"];
 AcousticNoiseCancellationDSKC6713 = set_model_workspace (AcousticNoiseCancellationDSKC6713, wks);
 
 AcousticNoiseCancellationDSKC6713 = evaluate_model (AcousticNoiseCancellationDSKC6713, %scicos_context);
