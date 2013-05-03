@@ -22,10 +22,5 @@ let warning s =
 ;;
 
 let fatal_error s =
-  prerr_endline (
-    Printf.sprintf "%s: fatal error, %s"
-      (Configuration.get_software_name ()) s
-  );
-  flush stderr;
-  failwith s
+  raise (Configuration.Error (Configuration.Fatal_error s))
 ;;

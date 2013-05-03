@@ -210,7 +210,7 @@ let set_block_tag translation_table block_name block_tag =
 (*prerr_endline (Printf.sprintf "Adding %S in the tag table" block_name);*)
   let tbl = translation_table.table in
   if Hashtbl.mem tbl block_name then
-    failwith (
+    Say.fatal_error (
       Printf.sprintf "block tag table: attempt to store %S twice" block_name);
   Hashtbl.add tbl block_name block_tag
 ;;

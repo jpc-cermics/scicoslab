@@ -324,7 +324,7 @@ let inherit_deep_bindings
       List.find (fun bpd -> bpd.deep_block_type = deep_block_type) bpds
     with
     | Not_found ->
-      failwith (
+      explicit_error (
         Printf.sprintf "defaults for block type %s not found"
           (Mdl_block_types_print.string_of_block_type deep_block_type)) in
   let deep_bindings_table =

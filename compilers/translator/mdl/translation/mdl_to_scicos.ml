@@ -313,7 +313,7 @@ let find_prompts prompt_string =
   with
   | Scanf.Scan_failure s
   | Failure s ->
-    failwith
+    Say.fatal_error
       (Printf.sprintf "find_prompts: while scanning %S, encountered %s"
          prompt_string
          s)
@@ -338,7 +338,7 @@ let get_var_prompts mask_variables prompts =
   with
   | Scanf.Scan_failure s
   | Failure s ->
-    failwith
+    Say.fatal_error
       (Printf.sprintf "get_var_prompts: while scanning %S, encountered %s"
          mask_variables
          s)
@@ -377,7 +377,7 @@ let get_mask_items mask_value_string var_prompts =
   with
   | Scanf.Scan_failure s
   | Failure s ->
-    failwith
+    Say.fatal_error
       (Printf.sprintf "get_mask_items: while scanning %S, encountered %s"
          mask_value_string
          s)

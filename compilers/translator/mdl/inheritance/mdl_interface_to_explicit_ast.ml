@@ -136,7 +136,7 @@ let enter_mdl_interface_source_file eibt_tbl fname =
 let check_interface_version intf =
   let v = intf.ei_version in
   if not (v = Configuration.get_interface_version ()) then
-  failwith (
+  explicit_error (
     Printf.sprintf
       "enter_explicit_interface: interface in %s has version %s, \
        which is not compatible with the current %s interface version (%s)"
@@ -183,7 +183,7 @@ let save_compiled_interface_file fname intf =
   let oc =
     try open_out fname with
     | Sys_error s ->
-      failwith
+      explicit_error
         (Printf.sprintf
            "save_compiled_interface: %s was not found (%s)" fname s) in
   save_compiled_interface_oc oc intf;
@@ -195,7 +195,7 @@ let load_compiled_interface_file fname =
   let ic =
     try Path.open_in fname with
     | Sys_error s ->
-      failwith
+      explicit_error
         (Printf.sprintf
            "load_compiled_interface: %s was not found (%s)" fname s) in
   let intf = load_compiled_interface_ic ic in
@@ -214,7 +214,7 @@ let load_source_interface_file fname =
   let f =
     try Path.find fname with
     | Sys_error s ->
-      failwith
+      explicit_error
         (Printf.sprintf
            "load_source_interface: %s was not found (%s)" fname s) in
   let intf = read_interface_source_file f in

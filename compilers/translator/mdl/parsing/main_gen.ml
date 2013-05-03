@@ -37,4 +37,6 @@ let do_phase phase treat_file ppf fname =
       loc.Location.loc_start.Lexing.pos_bol
       loc.Location.loc_end.Lexing.pos_cnum
       Mdl_parse_error.report_error e
+  | Configuration.Error err ->
+    Configuration.report_error Format.err_formatter err
 ;;

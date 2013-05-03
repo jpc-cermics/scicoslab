@@ -78,15 +78,18 @@ let make_object_binding items =
     | idopt, classopt, propopt, [] -> idopt, classopt, propopt, List.rev accu
     | idopt, classopt, propopt,
       Object_vendor_binding (Vendor_object_id id) :: items ->
-      if idopt <> None then failwith "object id multiply defined" else
+      if idopt <> None then
+        Say.fatal_error "object id multiply defined" else
       classify accu (Some id, classopt, propopt, items)
     | idopt, classopt, propopt,
       Object_vendor_binding (Vendor_classname class_name) :: items ->
-      if classopt <> None then failwith "object class name multiply defined" else
+      if classopt <> None then
+        Say.fatal_error "object class name multiply defined" else
       classify accu (idopt, Some class_name, propopt, items)
     | idopt, classopt, propopt,
       Object_vendor_binding (Vendor_propname propname) :: items ->
-      if propopt <> None then failwith "object prop name multiply defined" else
+      if propopt <> None then
+        Say.fatal_error "object prop name multiply defined" else
       classify accu (idopt, classopt, Some propname, items)
     | idopt, classopt, propopt,
       (Object_vendor_binding (Vendor_backupclass _) |

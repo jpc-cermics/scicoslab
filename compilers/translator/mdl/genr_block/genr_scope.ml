@@ -43,9 +43,10 @@ let genr block_id desc =
         Scanf.bscanf ib "%s@~" (fun s -> loop (s :: accu)) with
       | Scanf.Scan_failure s
       | Failure s ->
-        failwith (Printf.sprintf
-           "Genr_scope.genr: while scanning %S, encountered %s"
-           bound_string s) in
+        Say.fatal_error
+          (Printf.sprintf
+             "Genr_scope.genr: while scanning %S, encountered %s"
+             bound_string s) in
     Printf.sprintf "[%s]" (String.concat "; " (loop [])) in
 
   let num_in_ports = get_value_int desc "NumInputPorts"

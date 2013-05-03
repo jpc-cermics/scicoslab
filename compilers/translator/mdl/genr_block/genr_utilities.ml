@@ -23,35 +23,60 @@ open Mdl_deep_ast
 (** {6 General utilities} *)
 
 let warning s =
-  Say.warning (Printf.sprintf "in basic block translation, %s" s)
+  Say.warning (Printf.sprintf
+    "in block translation,\
+   \n    %s" s)
 ;;
 
 let fatal_error s =
-  Say.fatal_error (Printf.sprintf "in basic block translation, %s" s)
+  Say.fatal_error
+    (Printf.sprintf
+       "in block translation,\
+      \n    %s" s)
 ;;
 
 let wrong_type ident s ty =
   Say.fatal_error
     (Printf.sprintf
-       "identifier %s is bound to %S, which is not of type %s"
+       "in block translation,\
+      \n    identifier %s is bound to %S which is not of type %s"
        ident s ty)
 ;;
 
 (** {6 Simulink value retrieving and convertion functions} *)
 
-let raw_get_value desc =
-  let bindings = Hash_table.bindings desc.block_arguments in
+let raw_get_value genr_info =
+  let bindings = Hash_table.bindings genr_info.block_arguments in
   fun ident ->
     let v = List.assoc ident bindings in
     v.Mdl_basics.bound_value
 ;;
 
-let get_value desc ident =
-  try raw_get_value desc ident with
+let print_explicit_block_type ppf = function
+  | Mdl_basics_explicit_ast.Explicit_block_type b ->
+    Format.fprintf ppf "@[<1>block type %a@]%!"
+      Mdl_block_types_print.print_block_type b
+  | Mdl_basics_explicit_ast.Explicit_block_source_type b ->
+    Format.fprintf ppf "@[<1>block source type %a@]%!"
+      Mdl_ast_print.print_block_source_type b
+;;
+
+let string_of_explicit_block_type ebt =
+  let b = Buffer.create 64 in
+  let ppf = Format.formatter_of_buffer b in
+  print_explicit_block_type ppf ebt;
+  Buffer.contents b
+;;
+
+let get_value genr_info ident =
+  try raw_get_value genr_info ident with
   | Not_found ->
-    Say.fatal_error
+    fatal_error
       (Printf.sprintf
-         "identifier %s was not found in the block list of arguments"
+         "block %s has %s:\
+        \n    it must have argument %s"
+         genr_info.block_explicit_name
+         (string_of_explicit_block_type genr_info.block_explicit_type)
          ident)
 ;;
 
@@ -65,7 +90,7 @@ let scicos_string ident = function
 let scicos_bool ident = function
   | Deep_bool b -> b
   | Deep_string ("on" | "off" as s) ->
-    Say.warning
+    warning
       (Printf.sprintf "Implicit coercion of string %S to a boolean" s);
     s = "on"
   |(Deep_string _ | Deep_array _ | Deep_vector _ | Deep_bindings _
@@ -79,7 +104,7 @@ let scicos_int ident = function
     begin
     try
       let i = int_of_string s in
-      Say.warning
+      warning
         (Printf.sprintf "Implicit coercion of string %S to an integer" s);
       i
     with
@@ -96,7 +121,7 @@ let scicos_float ident = function
     begin
     try
       let i = float_of_string s in
-      Say.warning
+      warning
         (Printf.sprintf "Implicit coercion of string %S to a float" s);
       i
     with
@@ -119,48 +144,48 @@ let scicos_int_vector ident dv =
   Array.map (scicos_int ident) v
 ;;
 
-let raw_get_value_string desc ident =
-  scicos_string ident (raw_get_value desc ident)
+let raw_get_value_string genr_info ident =
+  scicos_string ident (raw_get_value genr_info ident)
 ;;
 
-let raw_get_value_bool desc ident =
-  scicos_bool ident (raw_get_value desc ident)
+let raw_get_value_bool genr_info ident =
+  scicos_bool ident (raw_get_value genr_info ident)
 ;;
 
-let raw_get_value_int desc ident =
-  scicos_int ident (raw_get_value desc ident)
+let raw_get_value_int genr_info ident =
+  scicos_int ident (raw_get_value genr_info ident)
 ;;
 
-let raw_get_value_float desc ident =
-  scicos_float ident (raw_get_value desc ident)
+let raw_get_value_float genr_info ident =
+  scicos_float ident (raw_get_value genr_info ident)
 ;;
 
-let raw_get_value_int_vector desc ident =
-  scicos_int_vector ident (raw_get_value desc ident)
+let raw_get_value_int_vector genr_info ident =
+  scicos_int_vector ident (raw_get_value genr_info ident)
 ;;
 
-let get_value_string desc ident =
-  scicos_string ident (get_value desc ident)
+let get_value_string genr_info ident =
+  scicos_string ident (get_value genr_info ident)
 ;;
 
-let get_value_bool desc ident =
-  scicos_bool ident (get_value desc ident)
+let get_value_bool genr_info ident =
+  scicos_bool ident (get_value genr_info ident)
 ;;
 
-let get_value_int desc ident =
-  scicos_int ident (get_value desc ident)
+let get_value_int genr_info ident =
+  scicos_int ident (get_value genr_info ident)
 ;;
 
-let get_value_float desc ident =
-  scicos_float ident (get_value desc ident)
+let get_value_float genr_info ident =
+  scicos_float ident (get_value genr_info ident)
 ;;
 
-let get_value_int_vector desc ident =
-  scicos_int_vector ident (get_value desc ident)
+let get_value_int_vector genr_info ident =
+  scicos_int_vector ident (get_value genr_info ident)
 ;;
 
-let get_relop desc relop =
-  match get_value_string desc relop with
+let get_relop genr_info relop =
+  match get_value_string genr_info relop with
   | "==" -> "0"
   | "~=" -> "1"
   | "<" -> "2"
@@ -168,7 +193,10 @@ let get_relop desc relop =
   | ">" -> "4"
   | ">=" -> "5"
   | s ->
-    fatal_error (Printf.sprintf "Unknown comparison operator %S" s)
+    fatal_error
+      (Printf.sprintf
+         "block %s calls unknown comparison operator %S"
+         genr_info.block_explicit_name s)
 ;;
 
 (** {6 Simulink to Scicos type correspondance} *)
@@ -331,46 +359,46 @@ let add_event_link_in_scsm0 = add_event_link Genr_utils.scsm0
 
 (** {6 Ubiquitous identificators value retrieving functions} *)
 
-let get_zero_crossing desc =
+let get_zero_crossing genr_info =
   let zero_cross =
-    try raw_get_value_bool desc "ZeroCross" with
+    try raw_get_value_bool genr_info "ZeroCross" with
     | Not_found ->
-      Say.warning
-        "ZeroCross was not found in the block parameters, \
-        using default (no zero crossing)";
+      warning
+        "ZeroCross was not found in the block arguments,\
+       \n   using default (no zero crossing)";
       false in
   scicos_out_bool zero_cross
 ;;
 
-let get_out_data_type desc =
+let get_out_data_type genr_info =
   let out_data_type_str =
-    try raw_get_value desc "OutDataTypeStr" with
+    try raw_get_value genr_info "OutDataTypeStr" with
     | Not_found ->
-      Say.warning
-        "OutDataTypeStr was not found in the block parameters, \
-        using default (\"Inherit\" mode)";
+      warning
+        "OutDataTypeStr was not found in the block arguments,\
+       \n    using default (\"Inherit\" mode)";
       Mdl_deep_ast.Deep_string "Inherit" in
   scicos_out_data_type out_data_type_str
 ;;
 
-let get_sample_time desc =
+let get_sample_time genr_info =
   let sample_time =
-    try raw_get_value_string desc "SampleTime" with
+    try raw_get_value_string genr_info "SampleTime" with
     | Not_found ->
-      Say.warning
-        "SampleTime was not found in the block parameters, \
-         using default (\"Inherit\" mode)";
+      warning
+        "SampleTime was not found in the block arguments,\
+       \n    using default (\"Inherit\" mode)";
       "-1" in
   sample_time
 ;;
 
-let get_saturation desc =
+let get_saturation genr_info =
   let saturation =
-    try raw_get_value_bool desc "SaturateOnIntegerOverflow" with
+    try raw_get_value_bool genr_info "SaturateOnIntegerOverflow" with
     | Not_found ->
-      Say.warning
-        "SaturateOnIntegerOverflow was not found in the block parameters, \
-         using default (no zero crossing)";
+      warning
+        "SaturateOnIntegerOverflow was not found in the block arguments,\
+       \n    using default (no zero crossing)";
       false in
   scicos_out_bool saturation
 ;;
@@ -485,7 +513,7 @@ let scicos_block_type_for = function
        Width | WhileIterator
 
       as ty) ->
-    failwith
+    fatal_error
       (Printf.sprintf "Mdl block %s has no Scicos counterpart yet"
          (Mdl_block_types_print.string_of_block_type ty))
   | Explicit_block_source_type "Compare To Constant" -> Sbt "RELATIONALOP"
@@ -511,7 +539,8 @@ let scicos_block_type_for = function
   | Explicit_block_source_type ty ->
     if ty = Mdl_translation.not_yet_translated_block_name then
       Sbt Mdl_translation.not_yet_translated_block_name else
-    failwith (Printf.sprintf "Mdl block %s has no Scicos counterpart yet" ty)
+    fatal_error
+      (Printf.sprintf "Mdl block %s has no Scicos counterpart yet" ty)
 ;;
 
 type scicos_block_argument = Scicos_arg of string;;
@@ -538,23 +567,23 @@ type scicos_block_value =
 type scicos_block_parameter = scicos_block_argument * scicos_block_value
 and scicos_block_parameters = scicos_block_parameter list;;
 
-let get_scicos_block_value desc =
+let get_scicos_block_value genr_info =
 
   let rec get_block_value = function
     | Simulink_arg arg ->
-      Mdl_translation.scicoslab_string_of_deep_value (get_value desc arg)
+      Mdl_translation.scicoslab_string_of_deep_value (get_value genr_info arg)
     | Simulink_arg_bool arg ->
-      scicos_out_bool (get_value_bool desc arg)
+      scicos_out_bool (get_value_bool genr_info arg)
     | Simulink_arg_int arg ->
-      scicos_out_int (get_value_int desc arg)
+      scicos_out_int (get_value_int genr_info arg)
     | Simulink_arg_float arg ->
-      scicos_out_float (get_value_float desc arg)
+      scicos_out_float (get_value_float genr_info arg)
     | Simulink_arg_sample_time ->
-      get_sample_time desc
+      get_sample_time genr_info
     | Simulink_arg_out_data_type ->
-      get_out_data_type desc
+      get_out_data_type genr_info
     | Simulink_arg_zero_crossing ->
-      get_zero_crossing desc
+      get_zero_crossing genr_info
     | Simulink_arg_fun1 (get_fun, arg) ->
       get_fun (get_block_value arg)
     | Simulink_arg_fun2 (get_fun, arg1, arg2) ->
@@ -569,14 +598,14 @@ let get_scicos_block_value desc =
   get_block_value
 ;;
 
-let add_set_block_parameters (args : scicos_block_parameters) code block_id desc =
+let add_set_block_parameters (args : scicos_block_parameters) code block_id genr_info =
   match args with
   | [] -> code
   | arg :: args ->
     let scicos_parameters =
       Ulist1.map
         (fun (Scicos_arg sid, sbv) ->
-          let v = get_scicos_block_value desc sbv in
+          let v = get_scicos_block_value genr_info sbv in
           (Si sid, Sv v))
         (arg, args) in
 
@@ -585,21 +614,21 @@ let add_set_block_parameters (args : scicos_block_parameters) code block_id desc
 
 let genr_instructions_for mdl_block_type =
   let ty = scicos_block_type_for mdl_block_type in
-  fun args code block_id desc ->
+  fun args code block_id genr_info ->
     Instantiate_block (block_id, ty) ::
-    add_set_block_parameters args code block_id desc
+    add_set_block_parameters args code block_id genr_info
 ;;
 
 let genr_instructions_for_scicos_block_type scicos_ty =
-  fun args code block_id desc ->
+  fun args code block_id genr_info ->
       Instantiate_block (block_id, scicos_ty) ::
-      add_set_block_parameters args code block_id desc
+      add_set_block_parameters args code block_id genr_info
 ;;
 
 let genr_code_for_scicos_block_type scicos_ty =
-  fun args code block_id desc ->
+  fun args code block_id genr_info ->
     list (Instantiate_block (block_id, scicos_ty) ::
-      add_set_block_parameters args code block_id desc)
+      add_set_block_parameters args code block_id genr_info)
 ;;
 
 let genr_code_for mdl_block_type =
@@ -622,41 +651,41 @@ let add_scicos_conditional_translation_gen applyer
     get_block_type_and_block_args
     args code =
 
-  let genr block_id desc =
+  let genr block_id genr_info =
     let scicos_block_type, scicos_args =
-      applyer get_block_type_and_block_args desc args in
+      applyer get_block_type_and_block_args genr_info args in
     genr_code_for_scicos_block_type
-      scicos_block_type scicos_args code block_id desc in
+      scicos_block_type scicos_args code block_id genr_info in
   Genr_block.add_translator mdl_block_type genr
 ;;
 
 let add_scicos_conditional_translation1 =
-  let applyer get_block_type_and_block_args desc arg =
-    get_block_type_and_block_args desc (get_scicos_block_value desc arg) in
+  let applyer get_block_type_and_block_args genr_info arg =
+    get_block_type_and_block_args genr_info (get_scicos_block_value genr_info arg) in
   add_scicos_conditional_translation_gen applyer
 ;;
 
 let add_scicos_conditional_translation2 =
-  let applyer get_scicos_block_type_and_block_args desc (arg1, arg2) =
-    get_scicos_block_type_and_block_args desc
-      (get_scicos_block_value desc arg1)
-      (get_scicos_block_value desc arg2) in
+  let applyer get_scicos_block_type_and_block_args genr_info (arg1, arg2) =
+    get_scicos_block_type_and_block_args genr_info
+      (get_scicos_block_value genr_info arg1)
+      (get_scicos_block_value genr_info arg2) in
   add_scicos_conditional_translation_gen applyer
 ;;
 
 let add_scicos_conditional_translation3 =
-  let applyer get_scicos_block_type_and_block_args desc (arg1, arg2, arg3) =
-    get_scicos_block_type_and_block_args desc
-      (get_scicos_block_value desc arg1)
-      (get_scicos_block_value desc arg2)
-      (get_scicos_block_value desc arg3) in
+  let applyer get_scicos_block_type_and_block_args genr_info (arg1, arg2, arg3) =
+    get_scicos_block_type_and_block_args genr_info
+      (get_scicos_block_value genr_info arg1)
+      (get_scicos_block_value genr_info arg2)
+      (get_scicos_block_value genr_info arg3) in
   add_scicos_conditional_translation_gen applyer
 ;;
 
 let add_scicos_conditional_translation =
-  let applyer get_scicos_block_type_and_block_args desc args =
-    get_scicos_block_type_and_block_args desc
-      (List.map (get_scicos_block_value desc) args) in
+  let applyer get_scicos_block_type_and_block_args genr_info args =
+    get_scicos_block_type_and_block_args genr_info
+      (List.map (get_scicos_block_value genr_info) args) in
   add_scicos_conditional_translation_gen applyer
 ;;
 
@@ -664,12 +693,12 @@ let add_scicos_conditional_translation =
 let add_scicos_conditional_translation mdl_block_type
     get_scicos_block_type_and_block_args args code =
 
-  let genr block_id desc =
+  let genr block_id genr_info =
     let scicos_block_type_for, scicos_args =
-      get_scicos_block_type_and_block_args desc
-        (List.map (get_scicos_block_value desc) args) in
+      get_scicos_block_type_and_block_args genr_info
+        (List.map (get_scicos_block_value genr_info) args) in
     genr_code_for_scicos_block_type
-      scicos_block_type_for scicos_args code block_id desc in
+      scicos_block_type_for scicos_args code block_id genr_info in
   Genr_block.add_translator mdl_block_type genr
 ;;
 *)

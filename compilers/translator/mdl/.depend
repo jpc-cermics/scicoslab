@@ -94,14 +94,14 @@
     ./parsing/mdl_block_types_print.cmx ./basics/mdl_basics_print.cmx \
     ./parsing/mdl_ast.cmi ./parsing/location_print.cmx ./derive/lib_print.cmx \
     ./basics/ident_print.cmx
-./parsing/mdl_parser.cmo : ./parsing/mdl_parse_error.cmo \
-    ./parsing/mdl_block_types_print.cmo ./parsing/mdl_block_types.cmi \
-    ./basics/mdl_basics.cmi ./parsing/mdl_ast.cmi ./parsing/location.cmi \
-    ./parsing/mdl_parser.cmi
-./parsing/mdl_parser.cmx : ./parsing/mdl_parse_error.cmx \
-    ./parsing/mdl_block_types_print.cmx ./parsing/mdl_block_types.cmi \
-    ./basics/mdl_basics.cmi ./parsing/mdl_ast.cmi ./parsing/location.cmx \
-    ./parsing/mdl_parser.cmi
+./parsing/mdl_parser.cmo : ./configuration/say.cmi \
+    ./parsing/mdl_parse_error.cmo ./parsing/mdl_block_types_print.cmo \
+    ./parsing/mdl_block_types.cmi ./basics/mdl_basics.cmi \
+    ./parsing/mdl_ast.cmi ./parsing/location.cmi ./parsing/mdl_parser.cmi
+./parsing/mdl_parser.cmx : ./configuration/say.cmx \
+    ./parsing/mdl_parse_error.cmx ./parsing/mdl_block_types_print.cmx \
+    ./parsing/mdl_block_types.cmi ./basics/mdl_basics.cmi \
+    ./parsing/mdl_ast.cmi ./parsing/location.cmx ./parsing/mdl_parser.cmi
 ./parsing/mdl_to_ast.cmo : ./basics/path.cmi ./parsing/mdl_parser.cmi \
     ./parsing/mdl_lexer.cmo ./parsing/mdl_to_ast.cmi
 ./parsing/mdl_to_ast.cmx : ./basics/path.cmx ./parsing/mdl_parser.cmx \
@@ -305,16 +305,18 @@
     ./inheritance/mdl_basics_to_explicit_ast.cmx \
     ./inheritance/mdl_basics_explicit_ast.cmi ./translation/instructions.cmi \
     ./basics/hash_table.cmx ./translation/genr_block.cmi
-./translation/mdl_translation.cmo : ./dast/mdl_deep_ast.cmi \
-    ./inheritance/mdl_basics_explicit_ast.cmi ./basics/mdl_basics.cmi \
-    ./translation/instructions.cmi ./basics/hash_table.cmi \
-    ./translation/genr_utils.cmi ./translation/genr_block.cmi \
-    ./configuration/configuration.cmi ./translation/mdl_translation.cmi
-./translation/mdl_translation.cmx : ./dast/mdl_deep_ast.cmi \
-    ./inheritance/mdl_basics_explicit_ast.cmi ./basics/mdl_basics.cmi \
-    ./translation/instructions.cmi ./basics/hash_table.cmx \
-    ./translation/genr_utils.cmx ./translation/genr_block.cmx \
-    ./configuration/configuration.cmx ./translation/mdl_translation.cmi
+./translation/mdl_translation.cmo : ./configuration/say.cmi \
+    ./dast/mdl_deep_ast.cmi ./inheritance/mdl_basics_explicit_ast.cmi \
+    ./basics/mdl_basics.cmi ./translation/instructions.cmi \
+    ./basics/hash_table.cmi ./translation/genr_utils.cmi \
+    ./translation/genr_block.cmi ./configuration/configuration.cmi \
+    ./translation/mdl_translation.cmi
+./translation/mdl_translation.cmx : ./configuration/say.cmx \
+    ./dast/mdl_deep_ast.cmi ./inheritance/mdl_basics_explicit_ast.cmi \
+    ./basics/mdl_basics.cmi ./translation/instructions.cmi \
+    ./basics/hash_table.cmx ./translation/genr_utils.cmx \
+    ./translation/genr_block.cmx ./configuration/configuration.cmx \
+    ./translation/mdl_translation.cmi
 ./translation/mdl_to_scicos.cmo : ./configuration/say.cmi \
     ./translation/mdl_translation.cmi ./split/mdl_split.cmi \
     ./inheritance/mdl_implementation_explicit_ast.cmi ./dast/mdl_deep_ast.cmi \
@@ -349,7 +351,7 @@
     ./configuration/say.cmi ./translation/mdl_translation.cmi \
     ./dast/mdl_deep_ast.cmi ./parsing/mdl_block_types_print.cmo \
     ./parsing/mdl_block_types.cmi ./inheritance/mdl_basics_explicit_ast.cmi \
-    ./basics/mdl_basics.cmi ./parsing/mdl_ast.cmi \
+    ./basics/mdl_basics.cmi ./parsing/mdl_ast_print.cmo ./parsing/mdl_ast.cmi \
     ./translation/instructions.cmi ./basics/hash_table.cmi \
     ./translation/genr_utils.cmi ./translation/genr_block.cmi \
     ./configuration/configuration.cmi ./translation/concat_list.cmi
@@ -357,7 +359,7 @@
     ./configuration/say.cmx ./translation/mdl_translation.cmx \
     ./dast/mdl_deep_ast.cmi ./parsing/mdl_block_types_print.cmx \
     ./parsing/mdl_block_types.cmi ./inheritance/mdl_basics_explicit_ast.cmi \
-    ./basics/mdl_basics.cmi ./parsing/mdl_ast.cmi \
+    ./basics/mdl_basics.cmi ./parsing/mdl_ast_print.cmx ./parsing/mdl_ast.cmi \
     ./translation/instructions.cmi ./basics/hash_table.cmx \
     ./translation/genr_utils.cmx ./translation/genr_block.cmx \
     ./configuration/configuration.cmx ./translation/concat_list.cmx
@@ -505,22 +507,24 @@
     ./translation/instructions.cmi ./translation/genr_utils.cmx \
     ./genr_block/genr_utilities.cmx ./translation/genr_block.cmx \
     ./translation/concat_list.cmx
-./genr_block/genr_sin.cmo : ./parsing/mdl_block_types.cmi \
-    ./inheritance/mdl_basics_explicit_ast.cmi ./translation/instructions.cmi \
-    ./translation/genr_utils.cmi ./genr_block/genr_utilities.cmo \
-    ./genr_block/genr_not_yet_translated.cmo ./translation/genr_block.cmi
-./genr_block/genr_sin.cmx : ./parsing/mdl_block_types.cmi \
-    ./inheritance/mdl_basics_explicit_ast.cmi ./translation/instructions.cmi \
-    ./translation/genr_utils.cmx ./genr_block/genr_utilities.cmx \
-    ./genr_block/genr_not_yet_translated.cmx ./translation/genr_block.cmx
-./genr_block/genr_scope.cmo : ./parsing/mdl_block_types.cmi \
-    ./inheritance/mdl_basics_explicit_ast.cmi ./translation/instructions.cmi \
-    ./genr_block/genr_utilities.cmo ./translation/genr_block.cmi \
-    ./translation/concat_list.cmi
-./genr_block/genr_scope.cmx : ./parsing/mdl_block_types.cmi \
-    ./inheritance/mdl_basics_explicit_ast.cmi ./translation/instructions.cmi \
-    ./genr_block/genr_utilities.cmx ./translation/genr_block.cmx \
-    ./translation/concat_list.cmx
+./genr_block/genr_sin.cmo : ./configuration/say.cmi \
+    ./parsing/mdl_block_types.cmi ./inheritance/mdl_basics_explicit_ast.cmi \
+    ./translation/instructions.cmi ./translation/genr_utils.cmi \
+    ./genr_block/genr_utilities.cmo ./genr_block/genr_not_yet_translated.cmo \
+    ./translation/genr_block.cmi
+./genr_block/genr_sin.cmx : ./configuration/say.cmx \
+    ./parsing/mdl_block_types.cmi ./inheritance/mdl_basics_explicit_ast.cmi \
+    ./translation/instructions.cmi ./translation/genr_utils.cmx \
+    ./genr_block/genr_utilities.cmx ./genr_block/genr_not_yet_translated.cmx \
+    ./translation/genr_block.cmx
+./genr_block/genr_scope.cmo : ./configuration/say.cmi \
+    ./parsing/mdl_block_types.cmi ./inheritance/mdl_basics_explicit_ast.cmi \
+    ./translation/instructions.cmi ./genr_block/genr_utilities.cmo \
+    ./translation/genr_block.cmi ./translation/concat_list.cmi
+./genr_block/genr_scope.cmx : ./configuration/say.cmx \
+    ./parsing/mdl_block_types.cmi ./inheritance/mdl_basics_explicit_ast.cmi \
+    ./translation/instructions.cmi ./genr_block/genr_utilities.cmx \
+    ./translation/genr_block.cmx ./translation/concat_list.cmx
 ./genr_block/genr_stop.cmo : ./parsing/mdl_block_types.cmi \
     ./inheritance/mdl_basics_explicit_ast.cmi ./translation/instructions.cmi \
     ./translation/genr_utils.cmi ./genr_block/genr_utilities.cmo \
@@ -575,11 +579,11 @@
     ./translation/genr_block.cmx
 ./compiler/mdl_compile.cmi : ./basics/path.cmi \
     ./inheritance/mdl_explicit_ast.cmi
-./compiler/mdl_compile.cmo : ./basics/path.cmi \
+./compiler/mdl_compile.cmo : ./configuration/say.cmi ./basics/path.cmi \
     ./inheritance/mdl_to_explicit_ast.cmi ./translation/mdl_to_code.cmi \
     ./configuration/configuration.cmi ./translation/code_to_scicoslab.cmi \
     ./compiler/mdl_compile.cmi
-./compiler/mdl_compile.cmx : ./basics/path.cmx \
+./compiler/mdl_compile.cmx : ./configuration/say.cmx ./basics/path.cmx \
     ./inheritance/mdl_to_explicit_ast.cmx ./translation/mdl_to_code.cmx \
     ./configuration/configuration.cmx ./translation/code_to_scicoslab.cmx \
     ./compiler/mdl_compile.cmi

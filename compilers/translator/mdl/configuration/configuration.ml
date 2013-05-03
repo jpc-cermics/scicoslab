@@ -250,5 +250,6 @@ let get_implementation_compiled_file_suffix () =
 let report_error ppf = function
   | Fatal_error s ->
     let soft = get_software_name () in
-    Format.fprintf ppf "%s: fatal error %s" soft s
+    Format.fprintf ppf
+      "@[<v 5>%s: fatal error %s@]@." soft s
 ;;

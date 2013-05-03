@@ -73,6 +73,6 @@ let compile fname =
   then compile_implementation fname else
   if Configuration.is_implementation_compiled_file_name fname
   then translate_implementation_compiled_file fname else
-  failwith
-    (Printf.sprintf "simport: do not know what to do with %S" fname)
+  Say.fatal_error
+    (Printf.sprintf "do not know what to do with %S" fname)
 ;;
