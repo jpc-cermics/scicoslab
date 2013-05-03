@@ -15,6 +15,7 @@ let print_interface_name ppf = function
 
 let print_target_language ppf = function
   | Mdl_configuration.ScicosLab -> Format.fprintf ppf "%s" "ScicosLab"
+  | Mdl_configuration.Nsp -> Format.fprintf ppf "%s" "Nsp"
 ;;
 
 let print_configuration ppf = function

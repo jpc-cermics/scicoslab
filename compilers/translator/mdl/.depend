@@ -289,6 +289,7 @@
 ./translation/mdl_to_code.cmi : ./basics/mdl_basics.cmi \
     ./translation/instructions.cmi
 ./translation/code_to_scicoslab.cmi : ./translation/instructions.cmi
+./translation/code_to_nsp.cmi : ./translation/instructions.cmi
 ./translation/concat_list.cmo : ./translation/concat_list.cmi
 ./translation/concat_list.cmx : ./translation/concat_list.cmi
 ./translation/genr_utils.cmo : ./translation/instructions.cmi \
@@ -345,6 +346,14 @@
     ./parsing/mdl_ast.cmi ./translation/instructions.cmi \
     ./configuration/configuration.cmx ./translation/concat_list.cmx \
     ./translation/code_to_scicoslab.cmi
+./translation/code_to_nsp.cmo : ./dast/mdl_deep_ast.cmi \
+    ./parsing/mdl_ast.cmi ./translation/instructions.cmi \
+    ./configuration/configuration.cmi ./translation/concat_list.cmi \
+    ./translation/code_to_nsp.cmi
+./translation/code_to_nsp.cmx : ./dast/mdl_deep_ast.cmi \
+    ./parsing/mdl_ast.cmi ./translation/instructions.cmi \
+    ./configuration/configuration.cmx ./translation/concat_list.cmx \
+    ./translation/code_to_nsp.cmi
 ./genr_block/genr_abs.cmi : ./translation/instructions.cmi \
     ./translation/genr_block.cmi
 ./genr_block/genr_utilities.cmo : ./basics/ulist1.cmi \

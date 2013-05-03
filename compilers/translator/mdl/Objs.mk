@@ -252,6 +252,7 @@ TRANSLATION_BYT_OBJS=\
  $(TRANSLATION_DIR)/mdl_to_scicos.cmo\
  $(TRANSLATION_DIR)/mdl_to_code.cmo\
  $(TRANSLATION_DIR)/code_to_scicoslab.cmo\
+ $(TRANSLATION_DIR)/code_to_nsp.cmo\
 
 TRANSLATION_CAML_FILES=\
  $(TRANSLATION_DIR)/concat_list.mli\
@@ -261,6 +262,7 @@ TRANSLATION_CAML_FILES=\
  $(TRANSLATION_DIR)/mdl_to_scicos.mli\
  $(TRANSLATION_DIR)/mdl_to_code.mli\
  $(TRANSLATION_DIR)/code_to_scicoslab.mli\
+ $(TRANSLATION_DIR)/code_to_nsp.mli\
  $(TRANSLATION_BYT_OBJS:.cmo=.ml)\
 
 TRANSLATION_CAML_GENERATED_FILES=\
