@@ -55,3 +55,9 @@ type explicit_interface = {
 
 type explicit_interfaces = explicit_interface list
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

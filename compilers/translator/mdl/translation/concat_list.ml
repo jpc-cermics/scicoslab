@@ -73,3 +73,9 @@ let list_of_clist cl =
 let clist_of_lists ls =
   List.fold_left (fun accu l -> concat accu (list l)) (list []) ls
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

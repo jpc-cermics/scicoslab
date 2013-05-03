@@ -267,3 +267,9 @@ let report_error ppf = function
     Format.fprintf ppf
       "@[<v 5>%s: fatal error %s@]@." soft s
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

@@ -21,3 +21,9 @@ type explicit_mdl_file =
    | Explicit_library of explicit_model
    | Explicit_interface of explicit_interface
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

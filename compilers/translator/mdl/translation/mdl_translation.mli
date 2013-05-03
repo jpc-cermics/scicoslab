@@ -13,14 +13,8 @@
 
 (* $Id$ *)
 
-(** From explicit syntax with splitting blocks and Scicos-style lines
-(*
- Local Variables:
-  compile-command: "cd ..; make"
-  End:
-*)
-, to real
-   Scilab code.
+(** From explicit syntax with splitting blocks and Scicos-style lines,
+   to real simport code.
 *)
 
 type block_name = string
@@ -115,3 +109,9 @@ val add_dummy_block :
   Instructions.scicoslab_diagram_ident ->
   Instructions.scicoslab_block_ident -> Instructions.instruction
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

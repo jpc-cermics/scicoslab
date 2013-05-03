@@ -21,3 +21,9 @@ let genr = Genr_compare_to_constant.genr_comparison "0";;
 
 Genr_block.add_translator mdl_block_type genr
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

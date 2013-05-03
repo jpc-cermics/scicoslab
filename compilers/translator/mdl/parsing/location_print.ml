@@ -38,3 +38,9 @@ let print_t ppf { loc_start = loc_start; loc_end = loc_end } =
 ;;
 
 (* End of Camlpp generated code *)
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

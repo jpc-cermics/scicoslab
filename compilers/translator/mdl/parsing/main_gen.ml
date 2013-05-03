@@ -40,3 +40,9 @@ let do_phase phase treat_file ppf fname =
   | Configuration.Error err ->
     Configuration.report_error Format.err_formatter err
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

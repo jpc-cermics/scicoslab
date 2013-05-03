@@ -25,3 +25,9 @@ let read_mdl_file fname =
   | Explicit_interface _explicit_interface_table ->
     Concat_list.list []
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

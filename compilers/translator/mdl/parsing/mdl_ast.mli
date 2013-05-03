@@ -482,3 +482,9 @@ type mdl_file =
   compile-command: "cd ..; make"
   End:
 *)
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

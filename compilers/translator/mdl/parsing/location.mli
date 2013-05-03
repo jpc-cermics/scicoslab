@@ -32,3 +32,9 @@ type t = {
 val none : t;;
 
 val symbol_rloc : unit -> t;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

@@ -24,3 +24,9 @@ let warning s =
 let fatal_error s =
   raise (Configuration.Error (Configuration.Fatal_error s))
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

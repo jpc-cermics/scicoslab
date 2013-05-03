@@ -171,3 +171,9 @@ type instruction =
 
 and code = instruction Concat_list.clist
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

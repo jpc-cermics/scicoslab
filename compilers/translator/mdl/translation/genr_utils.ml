@@ -44,3 +44,9 @@ let blk1 = scicoslab_block 1;;
 let scsm = scicoslab_diagram_ident "scsm";;
 let scsm0 = scicoslab_diagram 0;;
 let scsm1 = scicoslab_diagram 1;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

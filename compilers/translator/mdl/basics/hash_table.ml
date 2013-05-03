@@ -29,3 +29,9 @@ let of_bindings bindings =
   List.iter (fun (k, v) -> Hashtbl.add t k v) bindings;
   t
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

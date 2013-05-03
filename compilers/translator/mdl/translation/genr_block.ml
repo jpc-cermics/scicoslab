@@ -50,3 +50,9 @@ let add_translator explicit_block_type block_translator =
 let find_translator explicit_block_type =
   Hashtbl.find translator_table explicit_block_type
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

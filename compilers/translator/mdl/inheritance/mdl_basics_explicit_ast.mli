@@ -46,3 +46,9 @@ type explicit_block_type =
    | Explicit_block_type of block_type
    | Explicit_block_source_type of block_source_type
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

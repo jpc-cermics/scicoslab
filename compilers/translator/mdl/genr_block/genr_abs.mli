@@ -17,3 +17,9 @@ val genr :
   Instructions.scicoslab_block_ident ->
   Genr_block.genr_info -> Instructions.code
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

@@ -1584,3 +1584,9 @@ let mdl_file_to_deep_ast = function
   | Mdl_ast.Interface interface_section ->
     Deep_interface (deep_interface_section interface_section)
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

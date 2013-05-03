@@ -42,3 +42,9 @@ val print_option :
   (unit, Format.formatter, unit) format ->
   ('a, 'a option) printer_lifter
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

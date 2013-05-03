@@ -32,3 +32,9 @@ let print pa pb ppf t =
 
 let print_t = print
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

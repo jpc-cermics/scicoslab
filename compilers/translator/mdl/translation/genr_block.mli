@@ -36,3 +36,9 @@ val find_translator : explicit_block_type -> block_translator
 
 val translation_error : string -> 'a
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

@@ -1424,3 +1424,9 @@ enumstrpairs:
   | ENUMSTRPAIRS OPEN_BRACE value_string_pair_list CLOSE_BRACE
     { $3 }
 ;
+
+/*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*/

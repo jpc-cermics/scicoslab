@@ -38,3 +38,9 @@ val iter : ('a -> unit) -> 'a clist -> unit
 val map :  ('a -> 'b) -> 'a clist -> 'b clist
 ;;
 
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

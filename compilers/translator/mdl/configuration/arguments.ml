@@ -78,3 +78,9 @@ let main do_file ppf =
     Configuration.report_error Format.err_formatter err
 ;;
 
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

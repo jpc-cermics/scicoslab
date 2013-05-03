@@ -18,3 +18,9 @@ val implementation_to_explicit_ast :
   Mdl_deep_ast.deep_implementation ->
   Mdl_explicit_ast.explicit_mdl_file
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

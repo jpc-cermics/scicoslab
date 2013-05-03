@@ -109,3 +109,9 @@ val get_implementation_source_file_suffix : unit -> suffix
 ;;
 val get_implementation_compiled_file_suffix : unit -> suffix
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

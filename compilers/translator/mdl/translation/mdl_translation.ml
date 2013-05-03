@@ -261,3 +261,9 @@ let add_dummy_block translation_table diagram_id block_id =
   let block_tag = new_block_tag translation_table in
   Add_block (diagram_id, block_tag, block_id)
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

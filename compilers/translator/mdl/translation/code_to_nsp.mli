@@ -18,3 +18,9 @@
 
 val print_translated_file : Format.formatter -> Instructions.code -> unit
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

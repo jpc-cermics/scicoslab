@@ -93,3 +93,9 @@ let genr block_id desc =
 
 add_translator mdl_block_type genr
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

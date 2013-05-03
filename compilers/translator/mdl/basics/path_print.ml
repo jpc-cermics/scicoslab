@@ -21,3 +21,9 @@ let print_t =
 (** A directory path is a list of directory names. *)
 
 (* End of /usr/local/bin/ocamlprintc generated code *)
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

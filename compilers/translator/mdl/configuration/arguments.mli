@@ -19,3 +19,9 @@ val main :
 ;;
 (** [Arguments.main do_file ppf] applies the function [do_file] to all
   the file arguments of the command defined via [Arguments.main]. *)
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

@@ -22,7 +22,7 @@ open Mdl_basics_explicit_ast;;
 type explicit_block_name = block_name;;
 
 type explicit_block_graphical = {
-  explicit_block_name : explicit_block_name; (* Mdl_ast. *)
+  explicit_block_name : explicit_block_name;
   explicit_block_background_color : explicit_color;
   explicit_block_foreground_color : explicit_color;
   explicit_block_mirror : explicit_mirror;
@@ -69,7 +69,8 @@ type explicit_block_bindings = {
       bindings defined in the block, properly stored in a table of bindings,
     - field [explicit_block_graphical]: the graphical properties of the
       block, as specified or inherited,
-    - field [explicit_block_optional_graphical]: other (optional) graphical properties.
+    - field [explicit_block_optional_graphical]: other (optional)
+      graphical properties.
 *)
 ;;
 
@@ -80,16 +81,16 @@ type explicit_block =
   | Explicit_block_regular of explicit_block_regular
 
 and explicit_block_reference = {
-  explicit_block_ref_name : block_name; (* Mdl_ast. *)
+  explicit_block_ref_name : block_name;
   explicit_block_ref_sid : explicit_sid option;
   explicit_block_ref_type : explicit_block_type;
-  explicit_block_ref_source_block : block_source_block; (* Mdl_ast. *)
+  explicit_block_ref_source_block : block_source_block;
   explicit_block_ref_body : explicit_block_body;
   explicit_block_ref_known : bool;
 }
 
 and explicit_block_regular = {
-  explicit_block_reg_name : block_name; (* Mdl_ast. *)
+  explicit_block_reg_name : block_name;
   explicit_block_reg_sid : explicit_sid option;
   explicit_block_reg_type : explicit_block_type;
   explicit_block_reg_body : explicit_block_body;
@@ -103,7 +104,7 @@ and explicit_block_body = {
 }
 
 and explicit_system = {
-  explicit_system_name : system_name; (* Mdl_ast. *)
+  explicit_system_name : system_name;
   explicit_system_location : deep_location;
   explicit_system_bindings : explicit_binding_table;
   explicit_system_blocks : explicit_blocks;
@@ -149,7 +150,7 @@ and explicit_annotation_default = deep_annotation_default
 
 type explicit_model = {
   explicit_model_body : explicit_model_body;
-  explicit_matdata : matdata_records; (* Mdl_ast. *)
+  explicit_matdata : matdata_records;
   explicit_stateflow : stateflow_section_items;
 }
 
@@ -171,3 +172,9 @@ and explicit_model_configuration = {
   explicit_configuration_id : model_configuration_id;
 }
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

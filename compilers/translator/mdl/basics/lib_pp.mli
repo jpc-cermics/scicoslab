@@ -20,3 +20,9 @@ val print_quoted_float : float -> unit;;
 val print_list : ('a -> unit) -> 'a list -> unit;;
 val print_array : ('a -> unit) -> 'a array -> unit;;
 val print_option : ('a -> unit) -> 'a option -> unit;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

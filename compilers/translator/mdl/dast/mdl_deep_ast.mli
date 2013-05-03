@@ -405,3 +405,9 @@ type deep_mdl_file =
    | Deep_implementation of deep_implementation
    | Deep_interface of deep_interface
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

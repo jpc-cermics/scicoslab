@@ -76,3 +76,9 @@ let compile fname =
   Say.fatal_error
     (Printf.sprintf "do not know what to do with %S" fname)
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

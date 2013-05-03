@@ -40,21 +40,8 @@ let none =
   { loc_start = pos_none; loc_end = pos_none }
 ;;
 
-(*****
-let print_t ppf { loc_start = loc_start; loc_end = loc_end } =
-  let file_name =
-    let fname = loc_start.pos_fname in
-    if fname <> "" then fname else Configuration.get_source_file () in
-  if loc_start.pos_lnum = loc_end.pos_lnum then
-   (* Starts and ends on a same line. *)
-    Format.fprintf ppf "File \"%s\", line %d, characters %d-%d"
-      file_name loc_start.pos_lnum
-      (loc_start.pos_cnum - loc_start.pos_bol)
-      (loc_end.pos_cnum - loc_end.pos_bol)
-  else
-    Format.fprintf ppf
-      "File \"%s\", line %d, character %d, line %d, character %d"
-      file_name loc_start.pos_lnum (loc_start.pos_cnum - loc_start.pos_bol)
-      loc_end.pos_lnum (loc_end.pos_cnum - loc_end.pos_bol)
-;;
-********)
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

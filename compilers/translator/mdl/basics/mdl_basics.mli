@@ -45,3 +45,9 @@ type font = {
 
 and font_name = string
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

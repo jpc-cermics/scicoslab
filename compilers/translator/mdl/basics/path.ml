@@ -53,10 +53,11 @@ let kfind_in_path f path s =
    do_in path
 (** val kfind_in_path : (explicit_file_name -> 'a) -> t -> file_name -> 'a;;
   [kfind_in_path f path s] applies [f] on any file named [s] in
-   the path, and returns the result of the first call that does not
-   fail by raising the exception [Sys_error]. For instance,
-   [kfind_in_path open_in (Path.get ()) "foo"] searches the current path for a file
-   ["foo"] and returns an input channel to that file. *)
+  the path, and returns the result of the first call that does not
+  fail by raising the exception [Sys_error].
+  For instance, [kfind_in_path open_in (Path.get ()) "foo"] searches the
+  current path for a file ["foo"] and returns an input channel to that
+  file. *)
 ;;
 
 let kfind f fname =
@@ -85,3 +86,9 @@ let close_in ic =
 let close_out ic =
   if ic != stdout then Pervasives.close_out ic
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

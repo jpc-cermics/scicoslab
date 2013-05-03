@@ -593,3 +593,9 @@ let print_translated_file ppf code =
     prelude
     print_code code
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

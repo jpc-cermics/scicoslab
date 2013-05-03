@@ -61,3 +61,9 @@ let report_error ppf = function
   | Invalid_string_specification (s, reason) ->
     Format.fprintf ppf "invalid string specification ``%s'' %s" s reason
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

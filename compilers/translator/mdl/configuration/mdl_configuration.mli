@@ -73,3 +73,9 @@ type configuration = {
   mutable model_target_ident : string;
 }
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

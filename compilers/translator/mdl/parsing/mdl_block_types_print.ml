@@ -146,3 +146,9 @@ let string_of_block_type = function
 let print_block_type ppf ty =
   Format.fprintf ppf "%s" (string_of_block_type ty)
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

@@ -14,7 +14,13 @@
 (* $Id$ *)
 
 (* From explicit syntax with Simulink-style lines to
-   splitting blocks with Scicos-style lines. *)
+   splitting blocks with Scicos-style 
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)
+lines. *)
 
 val split_block_type : Mdl_basics_explicit_ast.explicit_block_type
 ;;

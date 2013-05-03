@@ -14,3 +14,9 @@
 (* $Id$ *)
 
 type ident = string;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

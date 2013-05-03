@@ -81,3 +81,9 @@ let print_bool = function
 let print_poly _ = print_string "<poly>";;
 
 (* End of runtime library *)
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

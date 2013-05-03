@@ -923,3 +923,9 @@ let new_super_block () =
   let block_id = Mdl_translation.new_genr_block_ident () in
   scsm_id, block_id
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

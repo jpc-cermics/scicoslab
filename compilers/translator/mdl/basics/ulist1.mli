@@ -104,3 +104,8 @@ val max_snd_assoc : ('a -> 'a -> int) -> ('b * 'a) list1 -> 'b * 'a;;
 (** [max_snd_assoc l] returns the leftmost element of the list of pairs
    [l] with the maximum second component. *)
 
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

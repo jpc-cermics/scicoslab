@@ -337,3 +337,9 @@ and split_model_body = function
       explicit_model_system = split_explicit_system explicit_system;
     }
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

@@ -34,3 +34,9 @@ val translate_implementation_compiled_file : Path.file_name -> unit
 
 val compile : Path.file_name -> unit
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

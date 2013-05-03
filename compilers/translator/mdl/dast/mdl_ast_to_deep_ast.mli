@@ -29,3 +29,9 @@ val default_deep_ports_description :
 val mdl_file_to_deep_ast : Mdl_ast.mdl_file -> Mdl_deep_ast.deep_mdl_file
 ;;
 
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

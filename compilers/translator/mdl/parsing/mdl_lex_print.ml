@@ -146,3 +146,9 @@ let print_lexem ppf = function
   | TEXT -> print_keyword ppf "Text"
   | TEXMODE -> print_keyword ppf "TeXMode"
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

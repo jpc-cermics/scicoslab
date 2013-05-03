@@ -13,8 +13,7 @@
 
 (* $Id$ *)
 
-(* From deep syntax to completely explicit inherited tre
-e:
+(* From deep syntax to completely explicit inherited tree:
    We treat here our interface semantics for MDL files, in particular the
    predefined pervasives list of blocks, as defined in file "pervasives.mdi".
 *)
@@ -253,3 +252,9 @@ let interface_to_explicit_ast (Deep_block_interfaces dis) =
   enter_explicit_block_interface eibt_tbl dis;
   Mdl_explicit_ast.Explicit_interface explicit_interface
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

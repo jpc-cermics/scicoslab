@@ -1065,3 +1065,9 @@ let implementation_to_explicit_ast
     Mdl_explicit_ast.Explicit_library
       (make_explicit_library explicit_interfaces dml)
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

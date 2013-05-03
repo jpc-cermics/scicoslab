@@ -143,3 +143,9 @@ type block_type =
   compile-command: "cd ..; make"
   End:
 *)
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

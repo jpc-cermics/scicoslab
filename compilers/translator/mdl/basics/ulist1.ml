@@ -64,3 +64,9 @@ let max_snd_assoc cmp (x0, l) =
     (fun (_, y0 as x0) (_, y as x) ->
       if cmp y0 y < 0 then x else x0)
     x0 l;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)
