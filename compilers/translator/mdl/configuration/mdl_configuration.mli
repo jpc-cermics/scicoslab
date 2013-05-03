@@ -23,6 +23,7 @@ type interface_name = string;;
 
 type target_language =
   | ScicosLab
+  | Nsp
 ;;
 
 type configuration = {

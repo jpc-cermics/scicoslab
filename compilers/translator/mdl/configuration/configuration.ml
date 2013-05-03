@@ -131,6 +131,9 @@ let set_target_language lang =
   | "ScicosLab" ->
     let lang = ScicosLab in
     conf.target_language <- lang
+  | "nsp" | "NSP" | "Nsp" ->
+    let lang = Nsp in
+    conf.target_language <- lang
   | lang ->
     fatal_error (
       Printf.sprintf "target language %S is not (yet) supported" lang
