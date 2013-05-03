@@ -19,7 +19,8 @@ exception Empty;;
 
 type file_name = string
 and dir_name = string
-and explicit_file_name = string;;
+and explicit_file_name = string
+and file_suffix = string;;
 (** The name of a file, the name of a directory, and the explicit name of a
     file. *)
 

@@ -150,8 +150,8 @@ let rec deep_model_value = function
 and deep_bindings bds = List.map deep_binding bds
 
 and deep_binding = function
-  | { Mdl_basics.bound_ident = _; bound_value = v; } as bdg ->
-    { bdg with Mdl_basics.bound_value = deep_model_value v; }
+  | { Binding.bound_ident = _; bound_value = v; } as bdg ->
+    { bdg with Binding.bound_value = deep_model_value v; }
 ;;
 
 (*
@@ -1402,7 +1402,7 @@ let separate_configuration_parameters csp =
     loop (graphical_interface_items @ gr_params)
          vendor_bindings obindings bindings t
   | Configuration_binding {
-      Mdl_basics.bound_ident = id; bound_value = v;
+      Binding.bound_ident = id; bound_value = v;
     } :: t ->
     loop gr_params vendor_bindings obindings
       ((id, deep_simple_model_value v) :: bindings) t
@@ -1513,8 +1513,8 @@ let deep_block_interface_parameter_type = function
 
 let deep_block_interface_parameter bl_ip = {
    bl_ip with
-   Mdl_basics.bound_value =
-     deep_block_interface_parameter_type bl_ip.Mdl_basics.bound_value;
+   Binding.bound_value =
+     deep_block_interface_parameter_type bl_ip.Binding.bound_value;
 }
 ;;
 

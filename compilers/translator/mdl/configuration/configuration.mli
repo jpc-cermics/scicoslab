@@ -33,8 +33,8 @@ val get_pervasives_name : unit -> Mdl_configuration.interface_name;;
 val get_target_language : unit -> Mdl_configuration.target_language;;
 val set_target_language : string -> unit;;
 
-val get_interface_source_files : unit -> Mdl_basics.file_name list;;
-val add_interface_source_file : file_name -> unit;;
+val get_interface_source_files : unit -> Path.file_name list;;
+val add_interface_source_file : Path.file_name -> unit;;
 
 val set_verbose : unit -> unit;;
 val get_verbose : unit -> bool;;
@@ -50,21 +50,21 @@ val get_warnings : unit -> bool;;
 
 val set_parsing_debug : unit -> unit;;
 
-val set_source_file : file_name -> unit;;
-val get_source_file : unit -> file_name;;
+val set_source_file : Path.file_name -> unit;;
+val get_source_file : unit -> Path.file_name;;
 
-val set_target_file : file_name -> unit;;
-val get_target_file : unit -> file_name;;
+val set_target_file : Path.file_name -> unit;;
+val get_target_file : unit -> Path.file_name;;
 
-val interface_name : file_name -> Mdl_configuration.interface_name;;
-val interface_compiled_file_name : file_name -> file_name;;
-val implementation_compiled_file_name : file_name -> file_name;;
-val implementation_translated_file_name : file_name -> file_name;;
+val interface_name : Path.file_name -> Mdl_configuration.interface_name;;
+val interface_compiled_file_name : Path.file_name -> Path.file_name;;
+val implementation_compiled_file_name : Path.file_name -> Path.file_name;;
+val implementation_translated_file_name : Path.file_name -> Path.file_name;;
 
-val is_interface_source_file_name : file_name -> bool;;
-val is_implementation_source_file_name : file_name -> bool;;
-val is_implementation_compiled_file_name : file_name -> bool;;
-val is_interface_compiled_file_name : file_name -> bool;;
+val is_interface_source_file_name : Path.file_name -> bool;;
+val is_implementation_source_file_name : Path.file_name -> bool;;
+val is_implementation_compiled_file_name : Path.file_name -> bool;;
+val is_interface_compiled_file_name : Path.file_name -> bool;;
 
 val set_default_font : Mdl_basics.font -> unit;;
 val get_default_font : unit -> font;;
@@ -101,13 +101,13 @@ val get_mean_block_bindings : unit -> Mdl_basics.natural;;
 val get_max_block_types : unit -> natural;;
 val get_mean_block_parameters : unit -> natural;;
 
-val get_interface_source_file_suffix : unit -> suffix
+val get_interface_source_file_suffix : unit -> Path.file_suffix
 ;;
-val get_interface_compiled_file_suffix : unit -> suffix
+val get_interface_compiled_file_suffix : unit -> Path.file_suffix
 ;;
-val get_implementation_source_file_suffix : unit -> suffix
+val get_implementation_source_file_suffix : unit -> Path.file_suffix
 ;;
-val get_implementation_compiled_file_suffix : unit -> suffix
+val get_implementation_compiled_file_suffix : unit -> Path.file_suffix
 ;;
 
 (*

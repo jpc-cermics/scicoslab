@@ -135,8 +135,8 @@ let rec scicoslab_string_of_deep_value = function
 
 and scicoslab_deep_binding bdg =
   Printf.sprintf "%S, %s"
-    bdg.Mdl_basics.bound_ident
-    (scicoslab_string_of_deep_value bdg.Mdl_basics.bound_value)
+    bdg.Binding.bound_ident
+    (scicoslab_string_of_deep_value bdg.Binding.bound_value)
 ;;
 
 let scicoslab_value_of_deep_value dv =
@@ -147,8 +147,8 @@ let scicos_evaluation_context ebp_table =
   let evaluation_context = Hash_table.values ebp_table in
   List.map
     (fun bdg ->
-     (Genr_utils.scicoslab_ident bdg.Mdl_basics.bound_ident,
-       scicoslab_value_of_deep_value (bdg.Mdl_basics.bound_value)))
+     (Genr_utils.scicoslab_ident bdg.Binding.bound_ident,
+       scicoslab_value_of_deep_value (bdg.Binding.bound_value)))
     evaluation_context
 ;;
 

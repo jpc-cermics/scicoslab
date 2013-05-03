@@ -29,7 +29,7 @@ open Mdl_ast;;
 type component_name = string
 ;;
 
-type deep_binding = deep_value ident_binding (*Mdl_basics.ident_binding*)
+type deep_binding = deep_value Binding.ident_binding
 
 and deep_value =
   | Deep_bool of bool
@@ -361,7 +361,7 @@ type deep_model_implementation = {
 (** {6 Interfaces} *)
 
 type deep_block_interface_binding =
-  deep_block_interface_parameter_type ident_binding
+  deep_block_interface_parameter_type Binding.ident_binding
 and deep_block_interface_parameter_type =
   | Parameter_type_bool
   | Parameter_type_string

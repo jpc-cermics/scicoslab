@@ -14,7 +14,6 @@
 (* $Id$ *)
 
 open Ident;;
-open Mdl_basics;;
 open Mdl_ast;;
 open Mdl_deep_ast;;
 open Mdl_basics_explicit_ast;;
@@ -51,7 +50,7 @@ type explicit_block_optional_graphical = {
     Potentially useful for translation to ScicosLab. *)
 ;;
 
-type explicit_binding_table = explicit_value ident_binding_table
+type explicit_binding_table = explicit_value Binding.ident_binding_table
 (** A table that defines bindings of a block: it can specifies the value of
  proper block parameters as well as other bindings of a block. *)
 ;;

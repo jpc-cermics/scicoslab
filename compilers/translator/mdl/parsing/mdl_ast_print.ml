@@ -4,6 +4,8 @@ open Name_print;;
 
 open Ident_print;;
 
+open Binding_print;;
+
 open Mdl_basics_print;;
 
 open Mdl_block_types_print;;
@@ -112,7 +114,7 @@ and print_simple_value ppf = function
 ;;
 
 let print_simple_binding ppf = function
-  | s_i -> print_ident_binding print_simple_value ppf s_i
+  | s_b_i -> Binding_print.print_ident_binding print_simple_value ppf s_b_i
 ;;
 
 let rec print_model_values ppf = function
@@ -139,7 +141,7 @@ and print_bindings ppf = function
   | b_l -> Lib_print.print_List print_binding ppf b_l
 
 and print_binding ppf = function
-  | m_i -> print_ident_binding print_model_value ppf m_i
+  | m_b_i -> Binding_print.print_ident_binding print_model_value ppf m_b_i
 ;;
 
 let rec print_poly_annotation_default pp_font_and_color ppf = function

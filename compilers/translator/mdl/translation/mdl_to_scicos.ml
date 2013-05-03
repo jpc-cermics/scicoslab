@@ -14,7 +14,6 @@
 (* $Id$ *)
 
 (** From spit form tree to symbolic code for Scicos API. *)
-open Mdl_basics;;
 open Mdl_ast;;
 open Mdl_deep_ast;;
 open Mdl_implementation_explicit_ast;;
@@ -25,11 +24,11 @@ open Genr_block;;
 open Concat_list;;
 
 let find_deep_binding id bds =
-  List.find (fun bd -> bd.bound_ident = id) bds
+  List.find (fun bd -> bd.Binding.bound_ident = id) bds
 ;;
 
 let find_deep_value id bds =
-  (find_deep_binding id bds).bound_value
+  (find_deep_binding id bds).Binding.bound_value
 ;;
 
 let scicos_point location { deep_x = x; deep_y = y; } =
@@ -386,7 +385,7 @@ let get_mask_items mask_value_string var_prompts =
 let get_mask_and_context is_field get_field =
 
   let get_string_field fld =
-    scicoslab_string_of_deep_value (get_field fld).bound_value in
+    scicoslab_string_of_deep_value (get_field fld).Binding.bound_value in
 
   let get_with_fatal_error fld err_msg =
     if is_field fld then get_string_field fld else

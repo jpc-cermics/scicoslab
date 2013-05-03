@@ -2,8 +2,6 @@
 
 open Ident_print;;
 
-open Mdl_basics_print;;
-
 open Mdl_ast_print;;
 
 open Mdl_deep_ast_print;;
@@ -73,7 +71,8 @@ let print_explicit_block_optional_graphical ppf = function
 ;;
 
 let print_explicit_binding_table ppf = function
-  | e_i -> print_ident_binding_table print_explicit_value ppf e_i
+  | e_b_i ->
+    Binding_print.print_ident_binding_table print_explicit_value ppf e_b_i
 ;;
 
 let print_explicit_block_bindings ppf = function

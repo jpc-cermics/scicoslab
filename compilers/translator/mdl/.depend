@@ -7,7 +7,8 @@
 ./basics/path.cmi :
 ./basics/hash_table.cmi :
 ./basics/ulist1.cmi :
-./basics/mdl_basics.cmi : ./basics/ident.cmi ./basics/hash_table.cmi
+./basics/binding.cmi : ./basics/ident.cmi ./basics/hash_table.cmi
+./basics/mdl_basics.cmi :
 ./basics/ident_print.cmo : ./derive/lib_print.cmi
 ./basics/ident_print.cmx : ./derive/lib_print.cmx
 ./basics/name_print.cmo : ./derive/lib_print.cmi
@@ -24,12 +25,14 @@
     ./basics/hash_table_print.cmi
 ./basics/ulist1.cmo : ./basics/ulist1.cmi
 ./basics/ulist1.cmx : ./basics/ulist1.cmi
+./basics/binding_print.cmo : ./derive/lib_print.cmi ./basics/ident_print.cmo \
+    ./basics/hash_table_print.cmi ./basics/binding.cmi
+./basics/binding_print.cmx : ./derive/lib_print.cmx ./basics/ident_print.cmx \
+    ./basics/hash_table_print.cmx ./basics/binding.cmi
 ./basics/mdl_basics_print.cmo : ./basics/mdl_basics.cmi \
-    ./derive/lib_print.cmi ./basics/ident_print.cmo \
-    ./basics/hash_table_print.cmi
+    ./derive/lib_print.cmi
 ./basics/mdl_basics_print.cmx : ./basics/mdl_basics.cmi \
-    ./derive/lib_print.cmx ./basics/ident_print.cmx \
-    ./basics/hash_table_print.cmx
+    ./derive/lib_print.cmx
 ./configuration/configuration.cmi : ./basics/path.cmi \
     ./configuration/mdl_configuration.cmi ./basics/mdl_basics.cmi
 ./configuration/mdl_configuration.cmi : ./basics/path.cmi \

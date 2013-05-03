@@ -13,7 +13,7 @@ let print_component_name ppf = function
 ;;
 
 let rec print_deep_binding ppf = function
-  | d_i -> print_ident_binding print_deep_value ppf d_i
+  | d_b_i -> Binding_print.print_ident_binding print_deep_value ppf d_b_i
 
 and print_deep_value ppf = function
   | Mdl_deep_ast.Deep_bool b ->
@@ -669,8 +669,9 @@ let print_deep_model_implementation ppf = function
 ;;
 
 let rec print_deep_block_interface_binding ppf = function
-  | d_i ->
-    print_ident_binding print_deep_block_interface_parameter_type ppf d_i
+  | d_b_i ->
+    Binding_print.print_ident_binding
+     print_deep_block_interface_parameter_type ppf d_b_i
 
 and print_deep_block_interface_parameter_type ppf = function
   | Mdl_deep_ast.Parameter_type_bool ->

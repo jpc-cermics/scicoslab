@@ -30,7 +30,7 @@ open Mdl_interface_explicit_ast;;
 let make_ebip_tbl block_parameters =
   let (ebip_tbl : explicit_block_interface_parameters_table) =
     Hashtbl.create (Configuration.get_mean_block_parameters ()) in
-  let enter_parameter { Mdl_basics.bound_ident = id; bound_value = v; } =
+  let enter_parameter { Binding.bound_ident = id; bound_value = v; } =
     (* FIXME: should verify parameter uniqueness. *)
     Hashtbl.add ebip_tbl id v in
   List.iter enter_parameter block_parameters;

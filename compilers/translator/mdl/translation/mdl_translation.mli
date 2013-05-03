@@ -65,7 +65,7 @@ val scicoslab_value_of_deep_value :
 ;;
 
 val scicos_evaluation_context :
-  ('a, Mdl_deep_ast.deep_value Mdl_basics.ident_binding) Hash_table.t ->
+  ('a, Mdl_deep_ast.deep_value Binding.ident_binding) Hash_table.t ->
   (Instructions.scicoslab_ident * Instructions.scicoslab_value) list
 
 val new_translation_table : unit -> translation_table

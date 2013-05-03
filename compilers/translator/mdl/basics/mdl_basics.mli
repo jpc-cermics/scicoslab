@@ -13,27 +13,9 @@
 
 (* $Id$ *)
 
-open Ident;;
-
 (* In fact natural should be private, to ensure
    that a natural is indeed positive. *)
 type natural = int
-;;
-
-type file_name = string
-and dir_name = string
-and explicit_file_name = string
-and suffix = string
-;;
-
-type 'a ident_binding = {
-  bound_ident : ident;
-  bound_value : 'a;
-}
-
-and 'a ident_bindings = ('a ident_binding) list
-
-and 'a ident_binding_table = (ident, 'a ident_binding) Hash_table.t
 ;;
 
 type font = {

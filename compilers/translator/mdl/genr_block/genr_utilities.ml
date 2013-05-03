@@ -49,7 +49,7 @@ let raw_get_value genr_info =
   let bindings = Hash_table.bindings genr_info.block_arguments in
   fun ident ->
     let v = List.assoc ident bindings in
-    v.Mdl_basics.bound_value
+    v.Binding.bound_value
 ;;
 
 let print_explicit_block_type ppf = function

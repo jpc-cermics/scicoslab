@@ -64,6 +64,7 @@ BASICS_BYT_OBJS=\
  $(BASICS_DIR)/hash_table.cmo\
  $(BASICS_DIR)/hash_table_print.cmo\
  $(BASICS_DIR)/ulist1.cmo\
+ $(BASICS_DIR)/binding_print.cmo\
  $(BASICS_DIR)/mdl_basics_print.cmo\
 
 BASICS_CAML_FILES=\
@@ -72,33 +73,32 @@ BASICS_CAML_FILES=\
  $(BASICS_DIR)/path.mli\
  $(BASICS_DIR)/hash_table.mli\
  $(BASICS_DIR)/ulist1.mli\
+ $(BASICS_DIR)/binding.mli\
  $(BASICS_DIR)/mdl_basics.mli\
  $(BASICS_BYT_OBJS:.cmo=.ml)\
 
 BASICS_CAML_GENERATED_FILES=\
  $(BASICS_DIR)/ident_print.ml\
  $(BASICS_DIR)/name_print.ml\
+ $(BASICS_DIR)/binding_print.ml\
  $(BASICS_DIR)/mdl_basics_print.ml\
 
 $(BASICS_DIR)/ident_print.ml: $(BASICS_DIR)/ident.mli
-	$(RM) $(BASICS_DIR)/ident_print.ml &&\
-	$(CAML_GEN) $(BASICS_DIR)/ident.mli &&\
-	$(CHMOD) a-w $@
+	$(CAML_GEN) $(BASICS_DIR)/ident.mli
 
 $(BASICS_DIR)/name_print.ml: $(BASICS_DIR)/name.mli
-	$(RM) $(BASICS_DIR)/name_print.ml &&\
-	$(CAML_GEN) $(BASICS_DIR)/name.mli &&\
-	$(CHMOD) a-w $@
+	$(CAML_GEN) $(BASICS_DIR)/name.mli
 
 #$(BASICS_DIR)/path_print.ml: $(BASICS_DIR)/path.mli
 #	$(RM) $@ &&\
 #	$(CAML_GEN) -f $< -t $@ &&\
 #	$(CHMOD) a-w $@
 
+$(BASICS_DIR)/binding_print.ml: $(BASICS_DIR)/binding.mli
+	$(CAML_GEN) $(BASICS_DIR)/binding.mli
+
 $(BASICS_DIR)/mdl_basics_print.ml: $(BASICS_DIR)/mdl_basics.mli
-	$(RM) $(BASICS_DIR)/mdl_basics_print.ml &&\
-	$(CAML_GEN) $(BASICS_DIR)/mdl_basics.mli &&\
-	$(CHMOD) a-w $@
+	$(CAML_GEN) $(BASICS_DIR)/mdl_basics.mli
 
 CONFIGURATION_BYT_OBJS=\
  $(CONFIGURATION_DIR)/configuration.cmo\
@@ -118,9 +118,7 @@ CONFIGURATION_CAML_GENERATED_FILES=\
 
 $(CONFIGURATION_DIR)/mdl_configuration_print.ml:\
  $(CONFIGURATION_DIR)/mdl_configuration.mli
-	$(RM) $(CONFIGURATION_DIR)/mdl_configuration_print.ml &&\
-	$(CAML_GEN) $(CONFIGURATION_DIR)/mdl_configuration.mli &&\
-	$(CHMOD) a-w $@
+	$(CAML_GEN) $(CONFIGURATION_DIR)/mdl_configuration.mli
 
 LEX_BYT_OBJS=\
  $(PARSING_DIR)/location.cmo\
@@ -159,9 +157,7 @@ PARSE_CAML_GENERATED_FILES=\
  $(PARSING_DIR)/mdl_parser.ml\
 
 $(PARSING_DIR)/mdl_ast_print.ml: $(PARSING_DIR)/mdl_ast.mli
-	$(RM) $(PARSING_DIR)/mdl_ast_print.ml &&\
-	$(CAML_GEN) $(PARSING_DIR)/mdl_ast.mli &&\
-	$(CHMOD) a-w $@
+	$(CAML_GEN) $(PARSING_DIR)/mdl_ast.mli
 
 DAST_BYT_OBJS=\
  $(DAST_DIR)/mdl_deep_ast_print.cmo\
@@ -178,9 +174,7 @@ DAST_CAML_GENERATED_FILES=\
  $(DAST_DIR)/mdl_deep_ast_print.ml\
 
 $(DAST_DIR)/mdl_deep_ast_print.ml: $(DAST_DIR)/mdl_deep_ast.mli
-	$(RM) $(DAST_DIR)/mdl_deep_ast_print.ml &&\
-	$(CAML_GEN) $(DAST_DIR)/mdl_deep_ast.mli &&\
-	$(CHMOD) a-w $@
+	$(CAML_GEN) $(DAST_DIR)/mdl_deep_ast.mli
 
 INHERITANCE_BYT_OBJS=\
  $(INHERITANCE_DIR)/mdl_basics_to_explicit_ast.cmo\
@@ -211,27 +205,19 @@ INHERITANCE_CAML_GENERATED_FILES=\
 
 $(INHERITANCE_DIR)/mdl_basics_explicit_ast_print.ml:\
  $(INHERITANCE_DIR)/mdl_basics_explicit_ast.mli
-	$(RM) $(INHERITANCE_DIR)/mdl_basics_explicit_ast_print.ml &&\
-	$(CAML_GEN) $(INHERITANCE_DIR)/mdl_basics_explicit_ast.mli &&\
-	$(CHMOD) a-w $@
+	$(CAML_GEN) $(INHERITANCE_DIR)/mdl_basics_explicit_ast.mli
 
 $(INHERITANCE_DIR)/mdl_interface_explicit_ast_print.ml:\
  $(INHERITANCE_DIR)/mdl_interface_explicit_ast.mli
-	$(RM) $(INHERITANCE_DIR)/mdl_interface_explicit_ast_print.ml &&\
-	$(CAML_GEN) $(INHERITANCE_DIR)/mdl_interface_explicit_ast.mli &&\
-	$(CHMOD) a-w $@
+	$(CAML_GEN) $(INHERITANCE_DIR)/mdl_interface_explicit_ast.mli
 
 $(INHERITANCE_DIR)/mdl_implementation_explicit_ast_print.ml:\
  $(INHERITANCE_DIR)/mdl_implementation_explicit_ast.mli
-	$(RM) $(INHERITANCE_DIR)/mdl_implementation_explicit_ast_print.ml &&\
-	$(CAML_GEN) $(INHERITANCE_DIR)/mdl_implementation_explicit_ast.mli &&\
-	$(CHMOD) a-w $@
+	$(CAML_GEN) $(INHERITANCE_DIR)/mdl_implementation_explicit_ast.mli
 
 $(INHERITANCE_DIR)/mdl_explicit_ast_print.ml:\
  $(INHERITANCE_DIR)/mdl_explicit_ast.mli
-	$(RM) $(INHERITANCE_DIR)/mdl_explicit_ast_print.ml &&\
-	$(CAML_GEN) $(INHERITANCE_DIR)/mdl_explicit_ast.mli &&\
-	$(CHMOD) a-w $@
+	$(CAML_GEN) $(INHERITANCE_DIR)/mdl_explicit_ast.mli
 
 SPLIT_BYT_OBJS=\
  $(SPLIT_DIR)/mdl_split.cmo\

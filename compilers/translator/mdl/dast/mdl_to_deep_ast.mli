@@ -13,7 +13,7 @@
 
 (* $Id$ *)
 
-val read_mdl_file : Mdl_basics.file_name -> Mdl_deep_ast.deep_mdl_file;;
+val read_mdl_file : Path.file_name -> Mdl_deep_ast.deep_mdl_file;;
 
 (*
  Local Variables:

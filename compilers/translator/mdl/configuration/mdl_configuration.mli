@@ -30,7 +30,7 @@ type configuration = {
 
           pervasives_name : interface_name;
 
-  mutable interface_source_files : Mdl_basics.file_name list;
+  mutable interface_source_files : Path.file_name list;
   mutable init_path : Path.t;
 
   mutable verbose : bool;
@@ -46,8 +46,8 @@ type configuration = {
           implementation_source_file_suffix : string;
           implementation_compiled_file_suffix : string;
 
-  mutable source_file : file_name;
-  mutable target_file : file_name;
+  mutable source_file : Path.file_name;
+  mutable target_file : Path.file_name;
   mutable target_language : target_language;
 
   mutable window_width : natural;

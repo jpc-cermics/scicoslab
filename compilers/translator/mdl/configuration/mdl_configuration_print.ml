@@ -21,7 +21,7 @@ let print_target_language ppf = function
 let print_configuration ppf = function
   | {
       Mdl_configuration.pervasives_name = i;
-      Mdl_configuration.interface_source_files = m_f_l;
+      Mdl_configuration.interface_source_files = p_f_l;
       Mdl_configuration.init_path = p_t;
       Mdl_configuration.verbose = b;
       Mdl_configuration.debug = b0;
@@ -33,8 +33,8 @@ let print_configuration ppf = function
       Mdl_configuration.interface_compiled_file_suffix = s1;
       Mdl_configuration.implementation_source_file_suffix = s2;
       Mdl_configuration.implementation_compiled_file_suffix = s3;
-      Mdl_configuration.source_file = f;
-      Mdl_configuration.target_file = f0;
+      Mdl_configuration.source_file = p_f;
+      Mdl_configuration.target_file = p_f0;
       Mdl_configuration.target_language = t;
       Mdl_configuration.window_width = n;
       Mdl_configuration.window_height = n0;
@@ -56,7 +56,7 @@ let print_configuration ppf = function
     Format.fprintf ppf "%,@[<1>pervasives_name =@ ";
     print_interface_name ppf i; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>interface_source_files =@ ";
-    Lib_print.print_List Mdl_basics_print.print_file_name ppf m_f_l;
+    Lib_print.print_List Path_print.print_file_name ppf p_f_l;
     Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@[<1>init_path =@ ";
     Path_print.print_t ppf p_t; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>verbose =@ "; Lib_print.print_bool ppf b;
@@ -78,10 +78,10 @@ let print_configuration ppf = function
     Lib_print.print_quoted_string ppf s2; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>implementation_compiled_file_suffix =@ ";
     Lib_print.print_quoted_string ppf s3; Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>source_file =@ "; print_file_name ppf f;
-    Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>target_file =@ "; print_file_name ppf f0;
-    Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>source_file =@ ";
+    Path_print.print_file_name ppf p_f; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>target_file =@ ";
+    Path_print.print_file_name ppf p_f0; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>target_language =@ ";
     print_target_language ppf t; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>window_width =@ "; print_natural ppf n;

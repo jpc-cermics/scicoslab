@@ -13,7 +13,7 @@
 
 (* $Id$ *)
 
-val read_mdl_file : Mdl_basics.file_name ->
+val read_mdl_file : Path.file_name ->
   Instructions.code
 ;;
 

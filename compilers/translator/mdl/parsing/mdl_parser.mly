@@ -188,7 +188,7 @@ let make_vendor = function
 ;;
 
 let mk_binding id v =
-  { Mdl_basics.bound_ident = id; bound_value = v; }
+  { Binding.bound_ident = id; bound_value = v; }
 ;;
 
 let make_block_interface_parameter pname ptype =

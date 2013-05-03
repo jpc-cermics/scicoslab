@@ -15,6 +15,7 @@
 
 open Name;;
 open Ident;;
+open Binding;;
 open Mdl_basics;;
 open Mdl_block_types;;
 
@@ -76,7 +77,7 @@ type object_id = natural
 ;;
 
 (* Polymorphic [ident_binding] type constructor is defined in
-  module basics/[Mdl_basics] *)
+  module basics/[Binding] *)
 type simple_values = simple_value list
 and simple_value =
   | Bool of bool
@@ -86,7 +87,7 @@ and simple_value =
   | Mdl_string of mdl_string
 ;;
 
-type simple_binding = simple_value ident_binding
+type simple_binding = simple_value Binding.ident_binding
 ;;
 
 type model_values = model_value list
@@ -98,7 +99,7 @@ and model_value =
   | Value_array of model_values
 
 and bindings = binding list
-and binding = model_value ident_binding
+and binding = model_value Binding.ident_binding
 ;;
 
 type 'font_and_color poly_annotation_default =

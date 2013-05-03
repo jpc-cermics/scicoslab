@@ -19,7 +19,6 @@
      and checked with respect to various type or range constraints.
 *)
 
-open Mdl_basics;;
 open Mdl_deep_ast;;
 open Mdl_basics_explicit_ast;;
 open Mdl_basics_to_explicit_ast;;
@@ -295,7 +294,7 @@ let separate_deep_block_properties deep_block_items =
 let binding_table_of_list bds =
   let tbl = Hashtbl.create 73 in
   let enter_binding bd =
-    let { bound_ident = id; bound_value = _; } = bd in
+    let { Binding.bound_ident = id; bound_value = _; } = bd in
     if Hashtbl.mem tbl id then
       Say.warning
         (Printf.sprintf
