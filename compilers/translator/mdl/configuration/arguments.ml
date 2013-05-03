@@ -49,8 +49,8 @@ let parse_args () =
      ": compile only the source file argument");
     ("-o", Arg.String Configuration.set_target_file,
      ": compile to the source file argument");
-    ("-trans <lang>", Arg.String Configuration.set_target_language,
-     ": translate compiled file to <lang> source file\
+    ("-target-language", Arg.String Configuration.set_target_language,
+     "<lang>: translate compiled file to <lang> source file\
     \n  (default <lang> is scicoslab)");
     ("-v", Arg.Unit Configuration.set_verbose,
      ": set the verbose mode");
@@ -68,9 +68,13 @@ let parse_args () =
 ;;
 
 let main do_file ppf =
-  Path.init (Configuration.get_init_path ());
-  parse_args ();
-  let fname = get_source_file () in
-  do_file ppf fname
+  try
+    Path.init (Configuration.get_init_path ());
+    parse_args ();
+    let fname = get_source_file () in
+    do_file ppf fname
+  with
+  | Configuration.Error err ->
+    Configuration.report_error Format.err_formatter err
 ;;
 
