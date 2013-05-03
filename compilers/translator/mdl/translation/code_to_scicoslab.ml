@@ -13,8 +13,7 @@
 
 (* $Id$ *)
 
-(** The set of instructions to generate Scicos schemes.
-*)
+(** The set of instructions to generate Scicos schemes. *)
 
 open Mdl_ast;;
 open Mdl_deep_ast;;
@@ -250,7 +249,8 @@ let print_workspace ppf workspace =
 
   let rec pr_workspace_items ppf = function
     | [] -> ()
-    | [ workspace_item ] -> Format.fprintf ppf "%a" print_workspace_item workspace_item
+    | [ workspace_item ] ->
+      Format.fprintf ppf "%a" print_workspace_item workspace_item
     | workspace_item :: workspace_items ->
       Format.fprintf ppf "%a;@ %a"
         print_workspace_item workspace_item
