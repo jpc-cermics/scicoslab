@@ -14,11 +14,11 @@
 (* $Id$ *)
 
 let warning s =
+  if Configuration.get_warnings () then
   prerr_endline (
     Printf.sprintf "%s warning: %s"
       (Configuration.get_software_name ()) s
-  );
-  flush stderr;
+  )
 ;;
 
 let fatal_error s =

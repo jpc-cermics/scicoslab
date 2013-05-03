@@ -155,6 +155,11 @@ let set_debug, get_debug =
   (fun () -> conf.debug)
 ;;
 
+let set_warnings, get_warnings =
+  (fun () -> conf.warnings <- true),
+  (fun () -> conf.warnings)
+;;
+
 let set_no_warnings, get_no_warnings =
   (fun () -> conf.warnings <- false),
   (fun () -> not conf.warnings)
