@@ -942,13 +942,13 @@ block_interface_body:
     block_source_type
     block_source_block
     block_ports_description
-    block_interface_parameters {
-      make_block_interface_body $1 $2 $3 $4 $5
-    }
+    block_interface_parameters
+    { make_block_interface_body $1 $2 $3 $4 $5 }
 ;
 
 block_interface_parameters:
-  | BLOCKINTERFACEPARAMETERS OPEN_BRACE block_interface_params CLOSE_BRACE { $3 }
+  | BLOCKINTERFACEPARAMETERS OPEN_BRACE block_interface_params CLOSE_BRACE
+    { $3 }
 ;
 
 block_interface_params:
@@ -957,7 +957,10 @@ block_interface_params:
 ;
 
 block_interface_param:
-  | interface_binding_name COLON STRING { make_block_interface_parameter $1 $3 }
+  | interface_binding_name COLON STRING
+    { make_block_interface_parameter $1 $3 }
+  | interface_binding_name COLON IDENT
+    { make_block_interface_parameter $1 $3 }
 ;
 
 interface_binding_name:

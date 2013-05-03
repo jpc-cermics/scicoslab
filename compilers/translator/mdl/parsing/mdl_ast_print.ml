@@ -64,11 +64,10 @@ and print_array_type ppf = function
   | Mdl_ast.Handle -> Format.fprintf ppf "%s" "Handle"
 ;;
 
-let print_block_interface_parameter_type ppf = function
-  | s -> Lib_print.print_quoted_string ppf s
-;;
+let rec print_naturals ppf = function
+  | n_l -> Lib_print.print_List print_natural ppf n_l
 
-let print_natural ppf = function | i -> Lib_print.print_quoted_int ppf i
+and print_natural ppf = function | i -> Lib_print.print_quoted_int ppf i
 ;;
 
 let print_file_name ppf = function | s -> Lib_print.print_quoted_string ppf s
@@ -91,11 +90,33 @@ let print_integer_matrix ppf = function
 let print_object_id ppf = function | n -> print_natural ppf n
 ;;
 
-let rec print_binding ppf = function
-  | m_i -> print_ident_binding print_model_value ppf m_i
+let rec print_simple_values ppf = function
+  | s_l -> Lib_print.print_List print_simple_value ppf s_l
 
-and print_simple_binding ppf = function
+and print_simple_value ppf = function
+  | Mdl_ast.Bool b ->
+    Format.fprintf ppf "@[<1>%s@ " "Bool"; Lib_print.print_bool ppf b;
+    Format.fprintf ppf "%,@]"
+  | Mdl_ast.Float s ->
+    Format.fprintf ppf "@[<1>%s@ " "Float";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Int s ->
+    Format.fprintf ppf "@[<1>%s@ " "Int";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Mdl_ast.String s ->
+    Format.fprintf ppf "@[<1>%s@ " "String";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Mdl_string m ->
+    Format.fprintf ppf "@[<1>%s@ " "Mdl_string"; print_mdl_string ppf m;
+    Format.fprintf ppf "%,@]"
+;;
+
+let print_simple_binding ppf = function
   | s_i -> print_ident_binding print_simple_value ppf s_i
+;;
+
+let rec print_model_values ppf = function
+  | m_l -> Lib_print.print_List print_model_value ppf m_l
 
 and print_model_value ppf = function
   | Mdl_ast.Value_simple s ->
@@ -114,39 +135,11 @@ and print_model_value ppf = function
     Format.fprintf ppf "@[<1>%s@ " "Value_array"; print_model_values ppf m;
     Format.fprintf ppf "%,@]"
 
-and print_simple_value ppf = function
-  | Mdl_ast.Bool b ->
-    Format.fprintf ppf "@[<1>%s@ " "Bool"; Lib_print.print_bool ppf b;
-    Format.fprintf ppf "%,@]"
-  | Mdl_ast.Float s ->
-    Format.fprintf ppf "@[<1>%s@ " "Float";
-    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
-  | Mdl_ast.Int s ->
-    Format.fprintf ppf "@[<1>%s@ " "Int";
-    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
-  | Mdl_ast.String s ->
-    Format.fprintf ppf "@[<1>%s@ " "String";
-    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
-  | Mdl_ast.Mdl_string m ->
-    Format.fprintf ppf "@[<1>%s@ " "Mdl_string"; print_mdl_string ppf m;
-    Format.fprintf ppf "%,@]"
-
-and print_block_sid ppf = function
-  | Mdl_ast.Sid_natural n ->
-    Format.fprintf ppf "@[<1>%s@ " "Sid_natural"; print_natural ppf n;
-    Format.fprintf ppf "%,@]"
-  | Mdl_ast.Sid_string s ->
-    Format.fprintf ppf "@[<1>%s@ " "Sid_string";
-    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
-
 and print_bindings ppf = function
   | b_l -> Lib_print.print_List print_binding ppf b_l
 
-and print_simple_values ppf = function
-  | s_l -> Lib_print.print_List print_simple_value ppf s_l
-
-and print_model_values ppf = function
-  | m_l -> Lib_print.print_List print_model_value ppf m_l
+and print_binding ppf = function
+  | m_i -> print_ident_binding print_model_value ppf m_i
 ;;
 
 let rec print_poly_annotation_default pp_font_and_color ppf = function
@@ -394,10 +387,15 @@ and print_annotation_item ppf = function
     Format.fprintf ppf "@[<1>%s@ " "Annotation_default";
     print_annotation_default ppf a; Format.fprintf ppf "%,@]"
 
-and print_position ppf = function | n -> print_naturals ppf n
+and print_block_sid ppf = function
+  | Mdl_ast.Sid_natural n ->
+    Format.fprintf ppf "@[<1>%s@ " "Sid_natural"; print_natural ppf n;
+    Format.fprintf ppf "%,@]"
+  | Mdl_ast.Sid_string s ->
+    Format.fprintf ppf "@[<1>%s@ " "Sid_string";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
 
-and print_naturals ppf = function
-  | n_l -> Lib_print.print_List print_natural ppf n_l
+and print_position ppf = function | n -> print_naturals ppf n
 
 and print_annotations ppf = function
   | a_l -> Lib_print.print_List print_annotation ppf a_l
@@ -494,6 +492,9 @@ and print_array_custom_property ppf = function
     Format.fprintf ppf "%,@[<1>custom_property_value =@ ";
     print_simple_value ppf s; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@,}@]"
+
+and print_block_interface_parameter_type ppf = function
+  | s -> Lib_print.print_quoted_string ppf s
 
 and print_enum_string_pairs ppf = function
   | e_l -> Lib_print.print_List print_enum_string_pair ppf e_l
@@ -862,7 +863,7 @@ and print_block_interface_parameter ppf = function
   | b_i -> print_ident_binding print_block_interface_parameter_type ppf b_i
 ;;
 
-let rec print_block_interface ppf = function
+let print_block_interface ppf = function
   | {
       Mdl_ast.block_interface_type = b;
       Mdl_ast.block_interface_source_type = b0;
@@ -882,18 +883,22 @@ let rec print_block_interface ppf = function
     Format.fprintf ppf "%,@[<1>block_interface_parameters =@ ";
     print_block_interface_parameters ppf b3; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@,}@]"
+;;
+
+let rec print_interface_section ppf = function
+  | i -> print_interface_section_item ppf i
 
 and print_interface_section_item ppf = function
   | Mdl_ast.Block_interfaces b_l ->
     Format.fprintf ppf "@[<1>%s@ " "Block_interfaces";
     Lib_print.print_List print_block_interface ppf b_l;
     Format.fprintf ppf "%,@]"
-
-and print_interface_section ppf = function
-  | i -> print_interface_section_item ppf i
 ;;
 
-let rec print_implementation_section_item ppf = function
+let rec print_implementation_section ppf = function
+  | i_l -> Lib_print.print_List print_implementation_section_item ppf i_l
+
+and print_implementation_section_item ppf = function
   | Mdl_ast.Implementation_library m ->
     Format.fprintf ppf "@[<1>%s@ " "Implementation_library";
     print_model_section ppf m; Format.fprintf ppf "%,@]"
@@ -906,9 +911,6 @@ let rec print_implementation_section_item ppf = function
   | Mdl_ast.Implementation_stateflow s ->
     Format.fprintf ppf "@[<1>%s@ " "Implementation_stateflow";
     print_stateflow_section ppf s; Format.fprintf ppf "%,@]"
-
-and print_implementation_section ppf = function
-  | i_l -> Lib_print.print_List print_implementation_section_item ppf i_l
 ;;
 
 let print_mdl_file ppf = function
