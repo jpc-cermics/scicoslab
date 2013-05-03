@@ -58,10 +58,9 @@ and array_type =
   | Handle
 ;;
 
-type block_interface_parameter_type = string;;
-
-(* in fact i > 0 *)
-type natural = int
+type naturals = natural list
+and natural = int
+(* In fact positive integers *)
 ;;
 
 type file_name = string
@@ -78,10 +77,19 @@ type object_id = natural
 
 (* Polymorphic [ident_binding] type constructor is defined in
   module basics/[Mdl_basics] *)
-type binding = model_value ident_binding
+type simple_values = simple_value list
+and simple_value =
+  | Bool of bool
+  | Float of string
+  | Int of string
+  | String of string
+  | Mdl_string of mdl_string
+;;
 
-and simple_binding = simple_value ident_binding
+type simple_binding = simple_value ident_binding
+;;
 
+type model_values = model_value list
 and model_value =
   | Value_simple of simple_value
   | Value_ident of ident
@@ -89,20 +97,8 @@ and model_value =
   | Value_vector of simple_values
   | Value_array of model_values
 
-and simple_value =
-  | Bool of bool
-  | Float of string
-  | Int of string
-  | String of string
-  | Mdl_string of mdl_string
-
-and block_sid =
-  | Sid_natural of natural
-  | Sid_string of string
-
 and bindings = binding list
-and simple_values = simple_value list
-and model_values = model_value list
+and binding = model_value ident_binding
 ;;
 
 type 'font_and_color poly_annotation_default =
@@ -237,8 +233,11 @@ and annotation_item =
   | Annotation_position of position
   | Annotation_default of annotation_default
 
+and block_sid =
+  | Sid_natural of natural
+  | Sid_string of string
+
 and position = naturals
-and naturals = natural list
 
 and annotations = annotation list
 ;;
@@ -282,6 +281,8 @@ and array_custom_property = {
   custom_property_name : prop_name;
   custom_property_value : simple_value;
 }
+
+and block_interface_parameter_type = string
 
 and enum_string_pairs = enum_string_pair list
 
@@ -398,7 +399,6 @@ and configuration_id = {
 and workspace_section = workspace_section_items option
 
 and workspace_section_items = workspace_section_item list
-
 and workspace_section_item =
   | Wsdatasource_item of string
   | Wsmatfilename_item of string
@@ -414,7 +414,6 @@ and matdata_section_item = {
 }
 
 and matdata_records = matdata_record list
-
 and matdata_record = {
   matdata_record_tag : tag;
   matdata_record_data : string;
@@ -444,7 +443,6 @@ and stateflow_item =
 ;;
 
 type block_interface_parameters = block_interface_parameter list
-
 and block_interface_parameter =
   block_interface_parameter_type ident_binding
 ;;
@@ -456,32 +454,26 @@ type block_interface = {
   block_interface_ports_description : block_ports_description;
   block_interface_parameters : block_interface_parameters;
 }
-
-and interface_section_item =
-  | Block_interfaces of block_interface list
-
-and interface_section = interface_section_item
 ;;
 
-type implementation_section_item =
+type interface_section = interface_section_item
+and interface_section_item =
+  | Block_interfaces of block_interface list
+;;
+
+type implementation_section = implementation_section_item list
+and implementation_section_item =
    | Implementation_library of model_section
    | Implementation_matdata of matdata_section
    | Implementation_model of model_section
    | Implementation_stateflow of stateflow_section
 
-and implementation_section = implementation_section_item list
 ;;
 
 type mdl_file =
    | Implementation of implementation_section
    | Interface of interface_section
 ;;
-
-(*
- Local Variables:
-  compile-command: "cd ..; make"
-  End:
-*)
 
 (*
  Local Variables:
