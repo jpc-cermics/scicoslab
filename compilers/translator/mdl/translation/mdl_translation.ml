@@ -182,7 +182,7 @@ let get_block_tag translation_table block_name =
   then Hashtbl.find tbl block_name else
   Genr_block.translation_error
     (Printf.sprintf
-       "block tag table: Simulink block %S has no Scicoslab associated \
+       "block tag table: Simulink block %S has no associated \
         tag identifier." block_name)
 ;;
 
