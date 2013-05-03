@@ -54,6 +54,8 @@ let parse_args () =
     \n  (default <lang> is scicoslab)");
     ("-v", Arg.Unit Configuration.set_verbose,
      ": set the verbose mode");
+    ("-no-warnings", Arg.Unit Configuration.set_no_warnings,
+     ": set the no warnings mode");
     ("-version", Arg.Unit print_version,
      ": print the version of simport");
     ("-interface-version", Arg.Unit print_interface_version,

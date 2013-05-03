@@ -86,6 +86,7 @@ let conf = {
 
   verbose = false;
   debug = false;
+  warnings = true;
 
   software_name = mdl_translator_name;
   software_version = mdl_translator_version;
@@ -152,6 +153,11 @@ let set_verbose, get_verbose =
 let set_debug, get_debug =
   (fun () -> conf.debug <- true),
   (fun () -> conf.debug)
+;;
+
+let set_no_warnings, get_no_warnings =
+  (fun () -> conf.warnings <- false),
+  (fun () -> not conf.warnings)
 ;;
 
 let set_default_font, get_default_font =

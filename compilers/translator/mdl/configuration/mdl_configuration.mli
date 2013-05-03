@@ -34,6 +34,7 @@ type configuration = {
 
   mutable verbose : bool;
   mutable debug : bool;
+  mutable warnings : bool;
 
           software_name : string;
           software_version : version;

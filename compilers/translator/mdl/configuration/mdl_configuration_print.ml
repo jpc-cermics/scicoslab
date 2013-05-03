@@ -24,6 +24,7 @@ let print_configuration ppf = function
       Mdl_configuration.init_path = p_t;
       Mdl_configuration.verbose = b;
       Mdl_configuration.debug = b0;
+      Mdl_configuration.warnings = b1;
       Mdl_configuration.software_name = s;
       Mdl_configuration.software_version = v;
       Mdl_configuration.interface_version = i0;
@@ -60,6 +61,8 @@ let print_configuration ppf = function
     Format.fprintf ppf "%,@[<1>verbose =@ "; Lib_print.print_bool ppf b;
     Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@[<1>debug =@ ";
     Lib_print.print_bool ppf b0; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>warnings =@ "; Lib_print.print_bool ppf b1;
+    Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>software_name =@ ";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>software_version =@ "; print_version ppf v;

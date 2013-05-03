@@ -42,6 +42,9 @@ val get_verbose : unit -> bool;;
 val set_debug : unit -> unit;;
 val get_debug : unit -> bool;;
 
+val set_no_warnings : unit -> unit;;
+val get_no_warnings : unit -> bool;;
+
 val set_parsing_debug : unit -> unit;;
 
 val set_source_file : file_name -> unit;;
