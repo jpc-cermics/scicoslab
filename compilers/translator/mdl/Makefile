@@ -36,6 +36,7 @@ STEPS=\
  dast\
  inheritance\
  split\
+ matlab\
  translation\
  genr_block\
  compiler\
@@ -101,4 +102,3 @@ test: prerequisites
 	(cd test_data && $(MAKE) all compile)
 
 include $(ROOT_DIR)/config/Caml.mk
-

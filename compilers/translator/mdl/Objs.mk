@@ -28,6 +28,7 @@ PARSING_DIR=$(MAIN_DIR)/parsing
 DAST_DIR=$(MAIN_DIR)/dast
 INHERITANCE_DIR=$(MAIN_DIR)/inheritance
 SPLIT_DIR=$(MAIN_DIR)/split
+MATLAB_DIR=$(MAIN_DIR)/matlab
 TRANSLATION_DIR=$(MAIN_DIR)/translation
 GENR_BLOCK_DIR=$(MAIN_DIR)/genr_block
 COMPILER_DIR=$(MAIN_DIR)/compiler
@@ -41,6 +42,8 @@ MDL_CAML_INCLUDES=\
  -I $(MAIN_DIR)/dast\
  -I $(MAIN_DIR)/inheritance\
  -I $(MAIN_DIR)/split\
+ -I $(MAIN_DIR)/matlab/parsing\
+ -I $(MAIN_DIR)/matlab/translating\
  -I $(MAIN_DIR)/translation\
  -I $(MAIN_DIR)/genr_block\
  -I $(MAIN_DIR)/compiler\
@@ -230,6 +233,21 @@ SPLIT_CAML_FILES=\
 
 SPLIT_CAML_GENERATED_FILES=\
 
+# Here, we should also have
+# $(MATLAB_DIR)/parser/m_lexer.cmo\
+# $(MATLAB_DIR)/parser/m_parser.cmo\
+# and the like ...
+MATLAB_BYT_OBJS=\
+ $(MATLAB_DIR)/translating/m_to_nsp.cmo\
+ $(MATLAB_DIR)/translating/m_to_scicoslab.cmo\
+
+MATLAB_CAML_FILES=\
+ $(MATLAB_DIR)/translating/m_to_nsp.mli\
+ $(MATLAB_DIR)/translating/m_to_scicoslab.mli\
+ $(MATLAB_BYT_OBJS:.cmo=.ml)\
+
+MATLAB_CAML_GENERATED_FILES=\
+
 TRANSLATION_BYT_OBJS=\
  $(TRANSLATION_DIR)/concat_list.cmo\
  $(TRANSLATION_DIR)/genr_utils.cmo\
@@ -313,6 +331,7 @@ MDL_BYT_OBJS=\
  $(DAST_BYT_OBJS)\
  $(INHERITANCE_BYT_OBJS)\
  $(SPLIT_BYT_OBJS)\
+ $(MATLAB_BYT_OBJS)\
  $(TRANSLATION_BYT_OBJS)\
  $(GENR_BLOCK_BYT_OBJS)\
  $(COMPILER_BYT_OBJS)\
@@ -327,6 +346,7 @@ MDL_CAML_FILES=\
  $(DAST_CAML_FILES)\
  $(INHERITANCE_CAML_FILES)\
  $(SPLIT_CAML_FILES)\
+ $(MATLAB_CAML_FILES)\
  $(TRANSLATION_CAML_FILES)\
  $(GENR_BLOCK_CAML_FILES)\
  $(COMPILER_CAML_FILES)\
@@ -341,6 +361,7 @@ MDL_CAML_GENERATED_FILES=\
  $(DAST_CAML_GENERATED_FILES)\
  $(INHERITANCE_CAML_GENERATED_FILES)\
  $(SPLIT_CAML_GENERATED_FILES)\
+ $(MATLAB_CAML_GENERATED_FILES)\
  $(TRANSLATION_CAML_GENERATED_FILES)\
  $(GENR_BLOCK_CAML_GENERATED_FILES)\
  $(COMPILER_CAML_GENERATED_FILES)\

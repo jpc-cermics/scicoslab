@@ -282,6 +282,14 @@
 ./split/mdl_to_split_ast.cmx : ./inheritance/mdl_to_explicit_ast.cmx \
     ./split/mdl_split.cmx ./inheritance/mdl_explicit_ast.cmi \
     ./split/mdl_to_split_ast.cmi
+./matlab/translating/m_to_nsp.cmi : ./basics/path.cmi
+./matlab/translating/m_to_scicoslab.cmi : ./basics/path.cmi
+./matlab/translating/m_to_nsp.cmo : ./matlab/translating/m_to_nsp.cmi
+./matlab/translating/m_to_nsp.cmx : ./matlab/translating/m_to_nsp.cmi
+./matlab/translating/m_to_scicoslab.cmo : \
+    ./matlab/translating/m_to_scicoslab.cmi
+./matlab/translating/m_to_scicoslab.cmx : \
+    ./matlab/translating/m_to_scicoslab.cmi
 ./translation/concat_list.cmi :
 ./translation/genr_utils.cmi : ./translation/instructions.cmi
 ./translation/genr_block.cmi : \
