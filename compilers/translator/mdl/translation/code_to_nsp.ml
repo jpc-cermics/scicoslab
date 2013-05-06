@@ -546,7 +546,7 @@ let rec print_instruction ppf = function
       print_scicoslab_ident id
       print_scicoslab_function_ident fun_id
       print_scicoslab_idents scicoslab_idents
-  | Translate_script (id, msci) ->
+  | Translate_matlab_script (id, msci) ->
     Format.fprintf ppf
       "%a = mat2sci (%a)"
       print_scicoslab_ident id
