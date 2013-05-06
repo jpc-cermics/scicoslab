@@ -625,13 +625,6 @@ let create_explicit_block_all_bindings
           (Configuration.get_source_file ()) block_name s);
       assert false in
 
-  (* Need to separate the list [deep_bindings] into the block parameter
-     bindings and other bindings.
-     Need to inherit defaults before the separation. *)
-  (*  List.iter
-        (enter_binding explicit_block_specific_binding_table)
-        explicit_block_bindings;*)
-
   {
     explicit_block_parameters = explicit_block_parameters_table;
     explicit_block_specific_binding_table =
