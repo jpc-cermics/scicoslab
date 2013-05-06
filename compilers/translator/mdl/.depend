@@ -443,16 +443,6 @@
 ./genr_block/genr_digital_clock.cmx : ./parsing/mdl_block_types.cmi \
     ./inheritance/mdl_basics_explicit_ast.cmi ./genr_block/genr_utilities.cmx \
     ./translation/genr_block.cmx
-./genr_block/genr_discrete_filter.cmo : ./parsing/mdl_block_types.cmi \
-    ./inheritance/mdl_basics_explicit_ast.cmi ./translation/instructions.cmi \
-    ./genr_block/genr_utilities.cmo \
-    ./genr_block/genr_discrete_transfer_fcn.cmo ./translation/genr_block.cmi \
-    ./translation/concat_list.cmi
-./genr_block/genr_discrete_filter.cmx : ./parsing/mdl_block_types.cmi \
-    ./inheritance/mdl_basics_explicit_ast.cmi ./translation/instructions.cmi \
-    ./genr_block/genr_utilities.cmx \
-    ./genr_block/genr_discrete_transfer_fcn.cmx ./translation/genr_block.cmx \
-    ./translation/concat_list.cmx
 ./genr_block/genr_discrete_pulse_generator.cmo : ./configuration/say.cmi \
     ./parsing/mdl_block_types.cmi ./inheritance/mdl_basics_explicit_ast.cmi \
     ./translation/instructions.cmi ./translation/genr_utils.cmi \
@@ -465,22 +455,30 @@
     ./translation/genr_block.cmx ./translation/concat_list.cmx
 ./genr_block/genr_discrete_transfer_fcn.cmo : ./parsing/mdl_block_types.cmi \
     ./inheritance/mdl_basics_explicit_ast.cmi ./translation/instructions.cmi \
-    ./genr_block/genr_utilities.cmo ./translation/genr_block.cmi \
-    ./translation/concat_list.cmi
+    ./translation/genr_utils.cmi ./genr_block/genr_utilities.cmo \
+    ./translation/genr_block.cmi ./translation/concat_list.cmi
 ./genr_block/genr_discrete_transfer_fcn.cmx : ./parsing/mdl_block_types.cmi \
     ./inheritance/mdl_basics_explicit_ast.cmi ./translation/instructions.cmi \
-    ./genr_block/genr_utilities.cmx ./translation/genr_block.cmx \
-    ./translation/concat_list.cmx
-./genr_block/genr_fcn.cmo : ./dast/mdl_deep_ast.cmi \
-    ./parsing/mdl_block_types.cmi ./inheritance/mdl_basics_explicit_ast.cmi \
-    ./translation/instructions.cmi ./translation/genr_utils.cmi \
-    ./genr_block/genr_utilities.cmo ./translation/genr_block.cmi \
-    ./translation/concat_list.cmi
-./genr_block/genr_fcn.cmx : ./dast/mdl_deep_ast.cmi \
-    ./parsing/mdl_block_types.cmi ./inheritance/mdl_basics_explicit_ast.cmi \
-    ./translation/instructions.cmi ./translation/genr_utils.cmx \
-    ./genr_block/genr_utilities.cmx ./translation/genr_block.cmx \
-    ./translation/concat_list.cmx
+    ./translation/genr_utils.cmx ./genr_block/genr_utilities.cmx \
+    ./translation/genr_block.cmx ./translation/concat_list.cmx
+./genr_block/genr_discrete_filter.cmo : ./parsing/mdl_block_types.cmi \
+    ./inheritance/mdl_basics_explicit_ast.cmi ./genr_block/genr_utilities.cmo \
+    ./genr_block/genr_discrete_transfer_fcn.cmo ./translation/genr_block.cmi
+./genr_block/genr_discrete_filter.cmx : ./parsing/mdl_block_types.cmi \
+    ./inheritance/mdl_basics_explicit_ast.cmi ./genr_block/genr_utilities.cmx \
+    ./genr_block/genr_discrete_transfer_fcn.cmx ./translation/genr_block.cmx
+./genr_block/mdl_to_fcn_expression.cmo :
+./genr_block/mdl_to_fcn_expression.cmx :
+./genr_block/genr_fcn.cmo : ./genr_block/mdl_to_fcn_expression.cmo \
+    ./dast/mdl_deep_ast.cmi ./parsing/mdl_block_types.cmi \
+    ./inheritance/mdl_basics_explicit_ast.cmi ./translation/instructions.cmi \
+    ./translation/genr_utils.cmi ./genr_block/genr_utilities.cmo \
+    ./translation/genr_block.cmi ./translation/concat_list.cmi
+./genr_block/genr_fcn.cmx : ./genr_block/mdl_to_fcn_expression.cmx \
+    ./dast/mdl_deep_ast.cmi ./parsing/mdl_block_types.cmi \
+    ./inheritance/mdl_basics_explicit_ast.cmi ./translation/instructions.cmi \
+    ./translation/genr_utils.cmx ./genr_block/genr_utilities.cmx \
+    ./translation/genr_block.cmx ./translation/concat_list.cmx
 ./genr_block/genr_from_workspace.cmo : ./configuration/say.cmi \
     ./parsing/mdl_block_types.cmi ./inheritance/mdl_basics_explicit_ast.cmi \
     ./translation/instructions.cmi ./translation/genr_utils.cmi \

@@ -43,7 +43,7 @@ let expression_body block_id expr =
 
 let genr block_id desc =
 
-  let expr = Genr_utilities.get_value_string desc "Expr"
+  let expr = Mdl_to_fcn_expression.of_string (Genr_utilities.get_value_string desc "Expr")
   and sample_time = Genr_utilities.get_sample_time desc in
 
   match sample_time with
