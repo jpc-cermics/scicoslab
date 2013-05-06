@@ -29,12 +29,18 @@ val print_version : Mdl_configuration.version -> unit;;
 val print_interface_version : Mdl_configuration.interface_version -> unit;;
 
 val get_pervasives_name : unit -> Mdl_configuration.interface_name;;
+(*val get_pervasives_source_file_name : unit -> Mdl_configuration.interface_source_file_name;;
+val get_pervasives_compiled_file_name : unit -> Mdl_configuration.interface_compiled_file_name;;*)
 
 val get_target_language : unit -> Mdl_configuration.target_language;;
 val set_target_language : string -> unit;;
 
-val get_interface_source_files : unit -> Path.file_name list;;
-val add_interface_source_file : Path.file_name -> unit;;
+val get_interface_source_files :
+  unit -> Mdl_configuration.interface_source_file_name list
+;;
+val add_interface_source_file :
+  Mdl_configuration.interface_source_file_name -> unit
+;;
 
 val set_verbose : unit -> unit;;
 val get_verbose : unit -> bool;;
@@ -56,10 +62,28 @@ val get_source_file : unit -> Path.file_name;;
 val set_target_file : Path.file_name -> unit;;
 val get_target_file : unit -> Path.file_name;;
 
-val interface_name : Path.file_name -> Mdl_configuration.interface_name;;
-val interface_compiled_file_name : Path.file_name -> Path.file_name;;
-val implementation_compiled_file_name : Path.file_name -> Path.file_name;;
-val implementation_translated_file_name : Path.file_name -> Path.file_name;;
+val interface_name : Path.file_name -> Path.file_name;;
+
+val interface_source_file_name :
+  Path.file_name -> Mdl_configuration.interface_source_file_name
+;;
+val interface_compiled_file_name :
+  Path.file_name -> Mdl_configuration.interface_compiled_file_name
+;;
+
+val implementation_name : Path.file_name -> Path.file_name;;
+
+val implementation_source_file_name :
+  Path.file_name -> Mdl_configuration.implementation_source_file_name
+;;
+val implementation_compiled_file_name :
+  Path.file_name -> Mdl_configuration.implementation_compiled_file_name
+;;
+
+val implementation_translated_file_name :
+  Mdl_configuration.interface_source_file_name ->
+  Mdl_configuration.implementation_translated_file_name
+;;
 
 val is_interface_source_file_name : Path.file_name -> bool;;
 val is_implementation_source_file_name : Path.file_name -> bool;;

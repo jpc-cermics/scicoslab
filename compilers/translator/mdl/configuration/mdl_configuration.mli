@@ -21,6 +21,14 @@ type interface_version = string;;
 
 type interface_name = string;;
 
+type interface_source_file_name = Path.file_name;;
+type interface_compiled_file_name = Path.file_name;;
+
+type implementation_source_file_name = Path.file_name;;
+type implementation_compiled_file_name = Path.file_name;;
+
+type implementation_translated_file_name = Path.file_name;;
+
 type target_language =
   | ScicosLab
   | Nsp
@@ -41,10 +49,11 @@ type configuration = {
           software_version : version;
           interface_version : interface_version;
 
-          interface_source_file_suffix : string;
-          interface_compiled_file_suffix : string;
-          implementation_source_file_suffix : string;
-          implementation_compiled_file_suffix : string;
+          interface_source_file_suffix : Path.file_suffix;
+          interface_compiled_file_suffix : Path.file_suffix;
+          implementation_source_file_suffix : Path.file_suffix;
+          implementation_compiled_file_suffix : Path.file_suffix;
+          implementation_translated_file_suffix : Path.file_suffix;
 
   mutable source_file : Path.file_name;
   mutable target_file : Path.file_name;

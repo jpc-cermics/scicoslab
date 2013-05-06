@@ -13,6 +13,26 @@ let print_interface_name ppf = function
   | s -> Lib_print.print_quoted_string ppf s
 ;;
 
+let print_interface_source_file_name ppf = function
+  | p_f -> Path_print.print_file_name ppf p_f
+;;
+
+let print_interface_compiled_file_name ppf = function
+  | p_f -> Path_print.print_file_name ppf p_f
+;;
+
+let print_implementation_source_file_name ppf = function
+  | p_f -> Path_print.print_file_name ppf p_f
+;;
+
+let print_implementation_compiled_file_name ppf = function
+  | p_f -> Path_print.print_file_name ppf p_f
+;;
+
+let print_implementation_translated_file_name ppf = function
+  | p_f -> Path_print.print_file_name ppf p_f
+;;
+
 let print_target_language ppf = function
   | Mdl_configuration.ScicosLab -> Format.fprintf ppf "%s" "ScicosLab"
   | Mdl_configuration.Nsp -> Format.fprintf ppf "%s" "Nsp"
@@ -29,12 +49,13 @@ let print_configuration ppf = function
       Mdl_configuration.software_name = s;
       Mdl_configuration.software_version = v;
       Mdl_configuration.interface_version = i0;
-      Mdl_configuration.interface_source_file_suffix = s0;
-      Mdl_configuration.interface_compiled_file_suffix = s1;
-      Mdl_configuration.implementation_source_file_suffix = s2;
-      Mdl_configuration.implementation_compiled_file_suffix = s3;
-      Mdl_configuration.source_file = p_f;
-      Mdl_configuration.target_file = p_f0;
+      Mdl_configuration.interface_source_file_suffix = p_f;
+      Mdl_configuration.interface_compiled_file_suffix = p_f0;
+      Mdl_configuration.implementation_source_file_suffix = p_f1;
+      Mdl_configuration.implementation_compiled_file_suffix = p_f2;
+      Mdl_configuration.implementation_translated_file_suffix = p_f3;
+      Mdl_configuration.source_file = p_f4;
+      Mdl_configuration.target_file = p_f5;
       Mdl_configuration.target_language = t;
       Mdl_configuration.window_width = n;
       Mdl_configuration.window_height = n0;
@@ -49,8 +70,8 @@ let print_configuration ppf = function
       Mdl_configuration.block_port_width = n7;
       Mdl_configuration.block_port_height = n8;
       Mdl_configuration.block_geometry_magnification = n9;
-      Mdl_configuration.not_yet_translated_mark = s4;
-      Mdl_configuration.model_target_ident = s5;
+      Mdl_configuration.not_yet_translated_mark = s0;
+      Mdl_configuration.model_target_ident = s1;
     } ->
     Format.fprintf ppf "%,@[<1>{@,";
     Format.fprintf ppf "%,@[<1>pervasives_name =@ ";
@@ -71,17 +92,19 @@ let print_configuration ppf = function
     Format.fprintf ppf "%,@[<1>interface_version =@ ";
     print_interface_version ppf i0; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>interface_source_file_suffix =@ ";
-    Lib_print.print_quoted_string ppf s0; Format.fprintf ppf "%,;@]@ ";
+    Path_print.print_file_suffix ppf p_f; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>interface_compiled_file_suffix =@ ";
-    Lib_print.print_quoted_string ppf s1; Format.fprintf ppf "%,;@]@ ";
+    Path_print.print_file_suffix ppf p_f0; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>implementation_source_file_suffix =@ ";
-    Lib_print.print_quoted_string ppf s2; Format.fprintf ppf "%,;@]@ ";
+    Path_print.print_file_suffix ppf p_f1; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>implementation_compiled_file_suffix =@ ";
-    Lib_print.print_quoted_string ppf s3; Format.fprintf ppf "%,;@]@ ";
+    Path_print.print_file_suffix ppf p_f2; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>implementation_translated_file_suffix =@ ";
+    Path_print.print_file_suffix ppf p_f3; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>source_file =@ ";
-    Path_print.print_file_name ppf p_f; Format.fprintf ppf "%,;@]@ ";
+    Path_print.print_file_name ppf p_f4; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>target_file =@ ";
-    Path_print.print_file_name ppf p_f0; Format.fprintf ppf "%,;@]@ ";
+    Path_print.print_file_name ppf p_f5; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>target_language =@ ";
     print_target_language ppf t; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>window_width =@ "; print_natural ppf n;
@@ -111,9 +134,9 @@ let print_configuration ppf = function
     Format.fprintf ppf "%,@[<1>block_geometry_magnification =@ ";
     print_natural ppf n9; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>not_yet_translated_mark =@ ";
-    Lib_print.print_quoted_string ppf s4; Format.fprintf ppf "%,;@]@ ";
+    Lib_print.print_quoted_string ppf s0; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>model_target_ident =@ ";
-    Lib_print.print_quoted_string ppf s5; Format.fprintf ppf "%,;@]@ ";
+    Lib_print.print_quoted_string ppf s1; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@,}@]"
 ;;
 

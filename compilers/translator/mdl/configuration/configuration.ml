@@ -45,26 +45,18 @@ and implementation_compiled_file_suffix = ".mdlo"
 and implementation_translated_file_suffix = ".sci"
 ;;
 
-let interface_name fname =
-  if Filename.check_suffix fname interface_source_file_suffix then
-    (Filename.chop_suffix fname interface_source_file_suffix) else
-  failwith (Printf.sprintf "%s is not a valid interface file name" fname)
-;;
-
-let implementation_translated_file_name fname =
-  if Filename.check_suffix fname implementation_source_file_suffix then
-    (Filename.chop_suffix fname implementation_source_file_suffix) ^
-    implementation_translated_file_suffix else
-  if Filename.check_suffix fname implementation_compiled_file_suffix then
-    (Filename.chop_suffix fname implementation_compiled_file_suffix) ^
-    implementation_translated_file_suffix else
-  failwith (Printf.sprintf "%s is not a valid implementation file name" fname)
-;;
+let add_suffix fname suffix = fname ^ suffix;;
 
 let pervasives_name = "mdl_pervasives";;
-let pervasives_interface_source_file =
-  pervasives_name ^ interface_source_file_suffix
+let pervasives_interface_source_file_name =
+  add_suffix pervasives_name interface_source_file_suffix
 ;;
+(*
+let pervasives_interface_compiled_file_name =
+  add_suffix pervasives_name interface_compiled_file_suffix
+;;
+*)
+let builtin_interface_source_files = [ pervasives_interface_source_file_name; ];;
 
 let builtin_path = ["."];;
 
@@ -76,7 +68,7 @@ and builtin_mean_block_types = 101
 and builtin_mean_block_parameters = 3
 ;;
 
-let builtin_interface_source_files = [ pervasives_interface_source_file; ];;
+let builtin_target_language = ScicosLab;;
 
 let conf = {
   Mdl_configuration.
@@ -96,10 +88,11 @@ let conf = {
   interface_compiled_file_suffix = interface_compiled_file_suffix;
   implementation_source_file_suffix = implementation_source_file_suffix;
   implementation_compiled_file_suffix = implementation_compiled_file_suffix;
+  implementation_translated_file_suffix = implementation_translated_file_suffix;
 
   source_file = builtin_source_file;
   target_file = builtin_target_file;
-  target_language = ScicosLab;
+  target_language = builtin_target_language;
 
   window_width = 1920;
   window_height = 1200;
@@ -179,23 +172,13 @@ let get_software_name () = conf.software_name;;
 let get_software_version () = conf.software_version;;
 let get_interface_version () = conf.interface_version;;
 
-let set_source_file fname =
-  conf.source_file <- fname
-;;
-let get_source_file () =
-  conf.source_file
-;;
+let set_source_file fname = conf.source_file <- fname;;
+let get_source_file () = conf.source_file;;
 
-let set_target_file fname =
-  conf.target_file <- fname
-;;
-let get_target_file () =
-  conf.target_file
-;;
+let set_target_file fname = conf.target_file <- fname;;
+let get_target_file () = conf.target_file;;
 
-let set_model_target_ident s =
-  conf.model_target_ident <- s
-;;
+let set_model_target_ident s = conf.model_target_ident <- s;;
 
 let get_mean_block_bindings () = conf.mean_block_bindings;;
 let get_max_block_types () = conf.max_block_types;;
@@ -224,17 +207,101 @@ let get_model_target_ident () = conf.model_target_ident;;
 
 let get_pervasives_name () = conf.pervasives_name;;
 
-let is_interface_source_file_name fname =
-  Filename.check_suffix fname conf.interface_source_file_suffix
-and is_implementation_source_file_name fname =
-  Filename.check_suffix fname conf.implementation_source_file_suffix
-and is_implementation_compiled_file_name fname =
-  Filename.check_suffix fname conf.implementation_compiled_file_suffix
-and is_interface_compiled_file_name fname =
-  Filename.check_suffix fname conf.interface_compiled_file_suffix
+let get_interface_source_file_suffix () =
+  conf.interface_source_file_suffix
+;;
+let get_interface_compiled_file_suffix () =
+  conf.interface_compiled_file_suffix
+;;
+let get_implementation_source_file_suffix () =
+  conf.implementation_source_file_suffix
+;;
+let get_implementation_compiled_file_suffix () =
+  conf.implementation_compiled_file_suffix
 ;;
 
-let add_suffix fname suffix = fname ^ suffix;;
+let get_implementation_translated_file_suffix () =
+  conf.implementation_translated_file_suffix
+;;
+
+(*
+let add_interface_source_suffix fname =
+  add_suffix fname (get_interface_source_file_suffix ())
+;;
+let add_interface_compiled_suffix fname =
+  add_suffix fname (get_interface_compiled_file_suffix ())
+;;
+*)
+
+let add_implementation_source_suffix fname =
+  add_suffix fname (get_implementation_source_file_suffix ())
+;;
+
+(*
+let add_implementation_compiled_suffix fname =
+  add_suffix fname (get_implementation_compiled_file_suffix ())
+;;
+*)
+let add_implementation_translated_file_suffix fname =
+  add_suffix fname (get_implementation_translated_file_suffix ())
+;;
+
+let is_interface_source_file_name fname =
+  Filename.check_suffix fname (get_interface_source_file_suffix ())
+and is_implementation_source_file_name fname =
+  Filename.check_suffix fname (get_implementation_source_file_suffix ())
+and is_implementation_compiled_file_name fname =
+  Filename.check_suffix fname (get_implementation_compiled_file_suffix ())
+and is_interface_compiled_file_name fname =
+  Filename.check_suffix fname (get_interface_compiled_file_suffix ())
+;;
+
+let interface_name fname =
+  if is_interface_source_file_name fname then
+    Filename.chop_suffix fname (get_interface_source_file_suffix ()) else
+  failwith (Printf.sprintf "%s is not a valid interface file name" fname)
+;;
+
+let interface_source_file_name fname =
+  if is_interface_source_file_name fname then
+    Path.find fname else
+  Path.find (add_suffix fname (get_interface_source_file_suffix ()))
+;;
+
+(*
+let interface_compiled_file_name fname =
+  if is_interface_compiled_file_name fname then Path.find fname else
+  Path.find (add_interface_compiled_suffix fname)
+;;
+*)
+
+let implementation_name fname =
+  if is_implementation_source_file_name fname then
+    (Filename.chop_suffix fname implementation_source_file_suffix) else
+  failwith (Printf.sprintf "%s is not a valid implementation file name" fname)
+;;
+
+let implementation_source_file_name fname =
+  if is_implementation_source_file_name fname then Path.find fname else
+  Path.find (add_implementation_source_suffix fname)
+;;
+
+(*
+let implementation_compiled_file_name fname =
+  if is_implementation_compiled_file_name fname then Path.find fname else
+  Path.find (add_implementation_compiled_suffix fname)
+;;
+*)
+
+let implementation_translated_file_name fname =
+  if is_implementation_source_file_name fname then
+    add_implementation_translated_file_suffix
+      (Filename.chop_suffix fname implementation_source_file_suffix) else
+  if is_implementation_compiled_file_name fname then
+    add_implementation_translated_file_suffix
+      (Filename.chop_suffix fname implementation_compiled_file_suffix) else
+  failwith (Printf.sprintf "%s is not a valid implementation file name" fname)
+;;
 
 let interface_compiled_file_name fname =
   add_suffix
@@ -246,19 +313,6 @@ let implementation_compiled_file_name fname =
   add_suffix
     (Filename.chop_suffix fname conf.implementation_source_file_suffix)
     conf.implementation_compiled_file_suffix
-;;
-
-let get_interface_source_file_suffix () =
-  interface_source_file_suffix
-;;
-let get_interface_compiled_file_suffix () =
-  interface_compiled_file_suffix
-;;
-let get_implementation_source_file_suffix () =
-  implementation_source_file_suffix
-;;
-let get_implementation_compiled_file_suffix () =
-  implementation_compiled_file_suffix
 ;;
 
 let report_error ppf = function
