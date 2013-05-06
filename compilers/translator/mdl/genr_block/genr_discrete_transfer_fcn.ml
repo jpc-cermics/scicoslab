@@ -35,7 +35,7 @@ let genr block_id genr_info =
   let sample_time = Genr_utilities.get_sample_time genr_info in
 
   let get_component n =
-    Printf.sprintf "poly(mtlb_fliplr(%s),\"s\",\"coeff\")" n in
+    Printf.sprintf "poly(mtlb_fliplr(%s),\"z\",\"coeff\")" n in
 
    let num = get_component (get_value "Numerator")
    and den = get_component (get_value "Denominator") in
