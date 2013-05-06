@@ -16,13 +16,7 @@
 (** The set of instructions to generate Scicos schemes.
 *)
 
-open Mdl_ast
-(*
- Local Variables:
-  compile-command: "cd ..; make"
-  End:
-*)
-;;
+open Mdl_ast;;
 open Mdl_deep_ast;;
 
 type diagram_name = string
@@ -166,7 +160,7 @@ type instruction =
   | Set_model_workspace of scicoslab_model_ident * workspace
   | Set_solver_parameters of
       scicoslab_model_ident * scicos_simulation_parameters
-  | Translate_script of scicoslab_ident * scicoslab_ident
+  | Translate_matlab_script of scicoslab_ident * scicoslab_ident
   | Comment of string
 
 and code = instruction Concat_list.clist

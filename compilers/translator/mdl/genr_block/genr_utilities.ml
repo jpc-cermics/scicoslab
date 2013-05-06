@@ -318,24 +318,6 @@ let add_link scsm_id src_name src_port dst_name dst_port points =
 let add_link_in_scsm0 = add_link Genr_utils.scsm0
 ;;
 
-(*****
-let add_event_link scsm_id src_tag src_port dst_tag dst_port points =
-  Add_event_link (scsm_id,
-    Cs (src_tag, {
-          connector_block = "";
-          connector_port = Port_number src_port;
-        }
-    ),
-    Cd (dst_tag, {
-          connector_block = "";
-          connector_port = Port_number dst_port;
-        }
-    ),
-    points
-  )
-;;
-****)
-
 let add_event_link scsm_id src_name src_port dst_name dst_port points =
   let src_tag = get_block_tag src_name
   and dst_tag = get_block_tag dst_name in
@@ -516,16 +498,6 @@ let scicos_block_type_for = function
     fatal_error
       (Printf.sprintf "Mdl block %s has no Scicos counterpart yet"
          (Mdl_block_types_print.string_of_block_type ty))
-  | Explicit_block_source_type "Compare To Constant" -> Sbt "RELATIONALOP"
-  | Explicit_block_source_type "Compare To Zero" -> Sbt "RELATIONALOP"
-  | Explicit_block_source_type "DFlipFlop" -> Sbt "DFLIPFLOP"
-  | Explicit_block_source_type "DLatch" -> Sbt "DLATCH"
-  | Explicit_block_source_type "Ramp" -> Sbt "RAMP"
-  | Explicit_block_source_type "JKFlipFlop" -> Sbt "JKFLIPFLOP"
-  | Explicit_block_source_type "Manual Switch" -> Sbt "TKSWITCH"
-  | Explicit_block_source_type "Split" -> Sbt "SPLIT_f"
-  | Explicit_block_source_type "SRFlipFlop" -> Sbt "SRFLIPFLOP"
-
   | Explicit_block_source_type "Checks_DGap" -> Sbt "Checks_DGap"
   | Explicit_block_source_type "Checks_DMin" -> Sbt "Checks_DMin"
   | Explicit_block_source_type "Checks_DMax" -> Sbt "Checks_DMax"
@@ -536,6 +508,17 @@ let scicos_block_type_for = function
   | Explicit_block_source_type "Checks_SMin" -> Sbt "Checks_SMin"
   | Explicit_block_source_type "Checks_SMax" -> Sbt "Checks_SMax"
   | Explicit_block_source_type "Checks_SRange" -> Sbt "Checks_SRange"
+
+  | Explicit_block_source_type "Compare To Constant" -> Sbt "RELATIONALOP"
+  | Explicit_block_source_type "Compare To Zero" -> Sbt "RELATIONALOP"
+  | Explicit_block_source_type "DFlipFlop" -> Sbt "DFLIPFLOP"
+  | Explicit_block_source_type "DLatch" -> Sbt "DLATCH"
+  | Explicit_block_source_type "Ramp" -> Sbt "RAMP"
+  | Explicit_block_source_type "JKFlipFlop" -> Sbt "JKFLIPFLOP"
+  | Explicit_block_source_type "Manual Switch" -> Sbt "TKSWITCH"
+  | Explicit_block_source_type "Split" -> Sbt "SPLIT_f"
+  | Explicit_block_source_type "SRFlipFlop" -> Sbt "SRFLIPFLOP"
+
   | Explicit_block_source_type ty ->
     if ty = Mdl_translation.not_yet_translated_block_name then
       Sbt Mdl_translation.not_yet_translated_block_name else

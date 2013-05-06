@@ -1,3 +1,6 @@
+2013-05-04
+* Implement M_S_Function MATLABFcn S_Function
+
 2011-12-10
 
 InitFcn, StopFcn, PreLoadFcn
