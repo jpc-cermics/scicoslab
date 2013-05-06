@@ -39,10 +39,12 @@
     ./basics/mdl_basics.cmi
 ./configuration/say.cmi :
 ./configuration/arguments.cmi : ./basics/path.cmi
-./configuration/configuration.cmo : ./configuration/mdl_configuration.cmi \
-    ./basics/mdl_basics.cmi ./configuration/configuration.cmi
-./configuration/configuration.cmx : ./configuration/mdl_configuration.cmi \
-    ./basics/mdl_basics.cmi ./configuration/configuration.cmi
+./configuration/configuration.cmo : ./basics/path.cmi \
+    ./configuration/mdl_configuration.cmi ./basics/mdl_basics.cmi \
+    ./configuration/configuration.cmi
+./configuration/configuration.cmx : ./basics/path.cmx \
+    ./configuration/mdl_configuration.cmi ./basics/mdl_basics.cmi \
+    ./configuration/configuration.cmi
 ./configuration/mdl_configuration_print.cmo : ./basics/path_print.cmo \
     ./configuration/mdl_configuration.cmi ./basics/mdl_basics_print.cmo \
     ./derive/lib_print.cmi

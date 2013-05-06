@@ -81,10 +81,14 @@ BASICS_CAML_FILES=\
  $(BASICS_BYT_OBJS:.cmo=.ml)\
 
 BASICS_CAML_GENERATED_FILES=\
+ $(BASICS_DIR)/path_print.ml\
  $(BASICS_DIR)/ident_print.ml\
  $(BASICS_DIR)/name_print.ml\
  $(BASICS_DIR)/binding_print.ml\
  $(BASICS_DIR)/mdl_basics_print.ml\
+
+$(BASICS_DIR)/path_print.ml: $(BASICS_DIR)/path.mli
+	$(CAML_GEN) $(BASICS_DIR)/path.mli
 
 $(BASICS_DIR)/ident_print.ml: $(BASICS_DIR)/ident.mli
 	$(CAML_GEN) $(BASICS_DIR)/ident.mli
