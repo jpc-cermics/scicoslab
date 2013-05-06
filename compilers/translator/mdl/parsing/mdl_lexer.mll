@@ -492,7 +492,7 @@ rule token = parse
 
 and strings = parse
   | whites newline whites (*'\"'*)
-    (* FIXME*)
+    (* FIXME *)
     { reset_string_queue (); }
 
 and string = parse

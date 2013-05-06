@@ -400,6 +400,8 @@ let scicos_block_type_for = function
   | Explicit_block_type Derivative -> Sbt "DERIV"
   | Explicit_block_type DigitalClock -> Sbt "TIME_f"
   | Explicit_block_type DiscretePulseGenerator -> Sbt "PULSE_SD"
+  | Explicit_block_type DiscreteFilter
+  | Explicit_block_type DiscreteTransferFcn
   | Explicit_block_type DiscreteZeroPole -> Sbt "DLR"
   | Explicit_block_type Display -> Sbt "AFFICH_m"
   | Explicit_block_type Fcn -> Sbt "EXPRESSION"
@@ -445,10 +447,8 @@ let scicos_block_type_for = function
 
        DataStoreMemory | DataStoreRead | DataStoreWrite |
 
-       DeadZone |
-
-       DiscreteFilter | DiscreteFir | DiscreteIntegrator |
-       DiscreteStateSpace | DiscreteTransferFcn |
+       DeadZone | DiscreteFir | DiscreteIntegrator |
+       DiscreteStateSpace |
 
        DotProduct |
 
