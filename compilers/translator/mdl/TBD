@@ -255,4 +255,6 @@ simport warning: OutDataTypeStr was not found in the block parameters, using def
 simport: fatal error, identifier Table was not found in the block list of arguments
 Fatal error: exception Failure("identifier Table was not found in the block list of arguments")
 
+Lookup block type used to have a parameter named OutputValues. This has changed to Table. So old mdl files refer to OutputValues which no longer exists. A solution to support both would be to test the presence of these parameters in the genr_lookup and translate accordingly.
+
 
