@@ -889,9 +889,12 @@ function scsm = subsystem_5 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_block_icon_text (blk, "S-Function?");
+   blk = set_block_icon_text (blk, "Simulink?");
    scsm1 = instantiate_diagram ();
-   scsm1 = set_diagram_name (scsm1, "S-Function");
+   scsm1 = set_diagram_name (scsm1, "Simulink");
+   ctx = ...
+         ["//FunctionName = ""sf_sfun"""];
+   scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -2665,6 +2668,7 @@ tol = [ "auto"; "1e-3"; "auto"; "10000"; "0"; "ode45"; "0.25" ];
 aero_atc = set_solver_parameters (aero_atc, tol);
 wks = ...
       ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10000";
+      "aero_atcgui;\npathname = [fileparts(which(''aero_atc'')) filesep];\nevalin(''base'',[''radar=imread(['''''' pathname '''''',''''images/atc_radar.bmp''''],''''bmp'''');'']);\nevalin(''base'',[''plane=imread(['''''' pathname '''''',''''images/atc_737.bmp''''],''''bmp'''');'']);\nevalin(''base'',[''weather=imread(['''''' pathname '''''',''''images/atc_weather.bmp''''],''''bmp'''');'']);";
       "aero_init_atc"];
 aero_atc = set_model_workspace (aero_atc, wks);
 

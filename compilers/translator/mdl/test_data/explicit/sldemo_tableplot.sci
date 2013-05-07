@@ -229,6 +229,7 @@ tol = [ "auto"; "1e-3"; "auto"; "22"; "0"; "ode2"; "auto" ];
 sldemo_tableplot = set_solver_parameters (sldemo_tableplot, tol);
 wks = ...
       ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 22";
+      "load sldemo_tableplot_data;\ntabfig = figure;\nhda = daexplr;\nset(hda, ''position'', [6 458 1077 544] );\nset( tabfig, ''Position'', [550, 415, 674, 510] );\n";
       "mh = get_param(''sldemo_tableplot'',''object''); \nluth = get_param(''sldemo_tableplot/Look-Up Table (n-D)'',''object''); \nhda.view(mh);\nhda.view(luth);"];
 sldemo_tableplot = set_model_workspace (sldemo_tableplot, wks);
 
