@@ -778,6 +778,23 @@ let samphold scsm_id block_id block_name out_data_type orig =
 let samphold_in_scsm0 = samphold Genr_utils.scsm0 Genr_utils.blk0
 ;;
 
+let sampholds scsm_id block_id out_data_type nhold =
+
+  let rec loop samphold_names accu i =
+    if i > nhold then samphold_names, accu else
+      let index = string_of_int i in
+      let block_name = "samphold" ^ index in
+      let orig = (1, nhold - i) in
+      let lst = samphold scsm_id block_id block_name out_data_type orig in
+      loop (block_name :: samphold_names) (concat accu (list lst)) (i + 1) in
+
+  let samphold_names, code = loop [] (list []) 1 in
+  List.rev samphold_names, code
+;;
+
+let sampholds_in_scsm0 = sampholds Genr_utils.scsm0 Genr_utils.blk0
+;;
+
 let split scsm_id block_id block_name orig =
   let nports = (1, 3) in
   Instantiate_block (block_id, Sbt "SPLIT_f") ::

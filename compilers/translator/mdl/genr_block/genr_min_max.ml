@@ -35,6 +35,17 @@ let rev_map_i_start start f l =
   loop [] start l
 ;;
 
+let rev_map_i_start2 start f l1 l2 =
+  let rec loop accu i l1 l2 =
+    match l1, l2 with
+    | [], [] -> accu
+    | x :: l1, y :: l2 -> loop (f i x y :: accu) (i + 1) l1 l2
+    | _, _ ->
+     failwith "rev_map_i_start2: \
+              the two list arguments should have the same length" in
+  loop [] start l1 l2
+;;
+
 let genr block_id genr_info =
 
   let get_value = Genr_utilities.get_value_string genr_info in
@@ -66,18 +77,31 @@ let genr block_id genr_info =
       Set_block_parameters (block_id, scicos_parameters);
     ]
 
-  | "+1" ->
+  | _ ->
 
-    let int_nin = int_of_string nin in
+    let int_nin = int_of_string nin
+    and out_data_type = Genr_utilities.get_out_data_type genr_info in
 
     let in_names, in_ports =
       Genr_utilities.in_ports_in_scm0 int_nin in
 
+    let samphold_names, sampholds =
+      Genr_utilities.sampholds_in_scsm0 out_data_type int_nin in
+
+    let split_event_name = "split_event"
+    and sample_clock_name = "sample_clock" in
+
     let out_port_name = "out"
     and max_min_name = "max_min" in
 
+    let split_event =
+      Genr_utilities.split_event_in_scsm0 split_event_name (1, int_nin) in
+    let sample_clock =
+      Genr_utilities.sample_clock_in_scsm0
+        sample_clock_name sample_time (1, int_nin + 1) in
+
     let out_port =
-      Genr_utilities.out_port_in_scsm0 out_port_name "1" (2, 0) in
+      Genr_utilities.out_port_in_scsm0 out_port_name "1" (3, 0) in
 
     let max_min =
       let nports = (int_nin, 1) in
@@ -91,35 +115,57 @@ let genr block_id genr_info =
            ]
            [] blk0 genr_info)
         nports
-        (1, 0) in
+        (2, 0) in
 
     let in_links =
+      rev_map_i_start2 1
+        (fun _i in_port_name samphold_name ->
+         add_link_in_scsm0 in_port_name 1 samphold_name 1 [])
+        in_names
+        samphold_names in
+
+    let samphold_max_min_links =
       rev_map_i_start 1
-        (fun i in_port_name ->
-         add_link_in_scsm0 in_port_name 1 max_min_name i [])
-        in_names in
+        (fun i samphold_port_name ->
+         add_link_in_scsm0 samphold_port_name 1 max_min_name i [])
+        samphold_names in
+
+    let samphold_split_links =
+      rev_map_i_start 1
+        (fun i samphold_port_name ->
+         add_event_link_in_scsm0 split_event_name i samphold_port_name 1 [])
+        samphold_names in
 
     let links = [
+      Genr_utilities.add_event_link_in_scsm0
+        sample_clock_name 1 split_event_name 1 [];
       add_link_in_scsm0 max_min_name 1 out_port_name 1 [];
     ] in
 
     let in_ports = list_of_clist in_ports in
+    let sampholds = list_of_clist sampholds in
 
     let super_body =
     [
       in_ports;
+      sampholds;
+      split_event;
+      sample_clock;
       out_port;
       max_min;
       in_links;
+      samphold_max_min_links;
+      samphold_split_links;
       links;
     ] in
 
     super_block_in_scsm0 block_id super_body
-
+(*
   | s ->
     Say.warning (
       Printf.sprintf "MinMax block with sample time %s not yet supported" s);
     Genr_not_yet_translated.genr block_id genr_info
+*)
 ;;
 
 add_translator mdl_block_type genr
