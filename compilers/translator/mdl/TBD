@@ -55,19 +55,14 @@ MinMax  http://www.mathworks.com/help/simulink/slref/minmax.html
 //Function = "min"
 //InputSameDT = "1"
 
-DiscreteTransferFcn
-//SampleTime = "-1"
-//RTWStateStorageClass = "Auto"
-//Denominator = "[1 -0.95]"
-//StateMustResolveToSignalObject = "0"
-//Numerator = "0.05"
 
-DiscreteFilter
-//SampleTime = "Ts"
-//RTWStateStorageClass = "Auto"
-//Denominator = "A"
-//StateMustResolveToSignalObject = "0"
-//Numerator = "[1]"
+
+Develop the counterpart of the MATLABFcn block which calls 
+the matlab interpreter.
+Careful: variables may be defined in InitFcn and startFcn, 
+and used in MATLABFcn expression. The expression uses u, u(), 
+and no u at all in case of a simple function call such as "sin".
+Note that the expression may not define a variable.
 
 Alan -> to develop in Scicos
 "simulink/Sources/Band-Limited\nWhite Noise" (Reference)
