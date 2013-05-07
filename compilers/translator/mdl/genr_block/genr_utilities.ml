@@ -417,6 +417,7 @@ let scicos_block_type_for = function
   | Explicit_block_type Lookup -> Sbt "LOOKUP_c"
   | Explicit_block_type Lookup2D -> Sbt "LOOKUP2D"
   | Explicit_block_type Merge -> Sbt "NRMSOM_f"
+  | Explicit_block_type MinMax -> Sbt "MAXMIN"
   | Explicit_block_type Mux -> Sbt "MUX"
   | Explicit_block_type Outport -> Sbt "OUT_f"
   | Explicit_block_type Product -> Sbt "PRODUCT"
@@ -465,7 +466,7 @@ let scicos_block_type_for = function
        M_S_Function | MATLABFcn |
 
        MagnitudeAngleToComplex | Math |
-       Memory | MinMax | ModelReference | MultiPortSwitch |
+       Memory | ModelReference | MultiPortSwitch |
 
        PMComponent | PMIOPort |
        PermuteDimensions | Polyval | PreLookup | Probe |
@@ -548,7 +549,8 @@ type scicos_block_value =
 ;;
 
 type scicos_block_parameter = scicos_block_argument * scicos_block_value
-and scicos_block_parameters = scicos_block_parameter list;;
+and scicos_block_parameters = scicos_block_parameter list
+;;
 
 let get_scicos_block_value genr_info =
 
@@ -718,16 +720,19 @@ let in_port_in_scsm0 = in_port Genr_utils.scsm0 Genr_utils.blk0
 
 let in_ports scsm_id blk_ident nin =
 
-  let rec loop accu i =
-    if i > nin then accu else
+  let rec loop in_names accu i =
+    if i > nin then in_names, accu else
       let index = string_of_int i in
       let block_name = "in" ^ index in
       let orig = (0, nin - i) in
       let lst = in_port scsm_id blk_ident block_name index orig in
-      loop (concat accu (list lst)) (i + 1) in
+      loop (block_name :: in_names) (concat accu (list lst)) (i + 1) in
 
-  loop (list []) 1
+  let in_names, code = loop [] (list []) 1 in
+  List.rev in_names, code
 ;;
+
+let in_ports_in_scm0 = in_ports Genr_utils.scsm0 Genr_utils.blk0;;
 
 let out_port_body block_id i =
   let scicos_parameters = (Si "prt", Sv i), [] in
@@ -757,6 +762,8 @@ let out_ports width scsm_id blk_ident nout =
       loop (cons_list lst accu) (i + 1) in
   loop (list []) 1
 ;;
+
+let out_ports_in_scm0 width = out_ports width Genr_utils.scsm0 Genr_utils.blk0;;
 
 let samphold scsm_id block_id block_name out_data_type orig =
   let scicos_parameters = (Si "it", Sv out_data_type), [] in

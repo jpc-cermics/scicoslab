@@ -28,11 +28,11 @@ let scicos_block_type =
   Genr_utilities.scicos_block_type_for mdl_block_type
 ;;
 
-let genr block_id desc =
+let genr block_id genr_info =
 
-  let zcr = Genr_utilities.get_zero_crossing desc
-  and out_data_type = Genr_utilities.get_out_data_type desc
-  and sample_time = Genr_utilities.get_sample_time desc in
+  let zcr = Genr_utilities.get_zero_crossing genr_info
+  and out_data_type = Genr_utilities.get_out_data_type genr_info
+  and sample_time = Genr_utilities.get_sample_time genr_info in
 
   match sample_time with
   | "-1" ->
@@ -64,7 +64,7 @@ let genr block_id desc =
            [
              Scicos_arg "zcr", Scicos_value zcr;
            ]
-           [] blk0 desc)
+           [] blk0 genr_info)
         nports
         (2, 0) in
     let sample_clock =
