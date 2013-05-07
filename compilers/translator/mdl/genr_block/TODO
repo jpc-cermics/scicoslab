@@ -1,6 +1,20 @@
 2013-05-04
 * Implement M_S_Function MATLABFcn S_Function
 
+M_S_Function: Could be translated with S-Function translated with scicos
+  GENERIC block.
+  S_function with pure MatLab
+  matlab source code dans un fichier externe
+  Dans le bloc: name, parameters, adresse du fichier matlab.
+
+MATLABFcn: To do with a new block
+  Call the interpreter to compute a Matlab expression with a result
+  Ex: "sin"
+
+S_Function:
+  Same as M_S_Function for external languages (interface through a kind of
+  Foreign language interface (FFI), DLL.
+
 2011-12-10
 
 InitFcn, StopFcn, PreLoadFcn
