@@ -58,7 +58,7 @@ let genr block_id genr_info =
   and nin = get_value "Inputs" in
 
   match sample_time with
-  | "-1" when nin = "1" ->
+  | "-1" ->
     let scicos_parameters =
       (Si "mm", Sv mm), [ Si "nin", Sv nin; Si "zcr", Sv zcr ] in
     list [
@@ -66,7 +66,7 @@ let genr block_id genr_info =
       Set_block_parameters (block_id, scicos_parameters);
     ]
 
-  | "-1" ->
+  | "+1" ->
 
     let int_nin = int_of_string nin in
 

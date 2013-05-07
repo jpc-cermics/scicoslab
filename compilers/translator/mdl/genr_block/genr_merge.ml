@@ -52,6 +52,7 @@ let genr block_id desc =
 
   list [
     Instantiate_block (block_id, scicos_block_type);
+    Set_block_nin (block_id, int_of_string inputs);
     Set_block_parameters (block_id, scicos_parameters);
   ]
 ;;
