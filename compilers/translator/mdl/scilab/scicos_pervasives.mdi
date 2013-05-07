@@ -280,6 +280,16 @@
  }
   Block {
         BlockType "S-Function"
+        SourceType "TKSWITCH"
+        SourceBlock "scsbranchinglib"
+        Ports    [2,1,1,0]
+        BlockInterfaceParameters {
+        ch : "string"
+        inh : "string"
+  }
+ }
+  Block {
+        BlockType "S-Function"
         SourceType "ANDLOG_f"
         SourceBlock "scseventslib"
         Ports    [0,1,2,0]
@@ -338,16 +348,6 @@
  }
   Block {
         BlockType "S-Function"
-        SourceType "EVTDLY"
-        SourceBlock "scseventslib"
-        Ports    [0,0,1,1]
-        BlockInterfaceParameters {
-        dt : "string"
-        ff : "string"
-  }
- }
-  Block {
-        BlockType "S-Function"
         SourceType "EVTDLY_f"
         SourceBlock "scseventslib"
         Ports    [0,0,1,1]
@@ -377,12 +377,32 @@
  }
   Block {
         BlockType "S-Function"
+        SourceType "EVTDLY"
+        SourceBlock "scseventslib"
+        Ports    [0,0,1,1]
+        BlockInterfaceParameters {
+        dt : "string"
+        ff : "string"
+  }
+ }
+  Block {
+        BlockType "S-Function"
         SourceType "freq_div"
         SourceBlock "scseventslib"
         Ports    [0,0,1,1]
         BlockInterfaceParameters {
         %ph : "string"
         %df : "string"
+  }
+ }
+  Block {
+        BlockType "S-Function"
+        SourceType "FreqDiv"
+        SourceBlock "scseventslib"
+        Ports    [0,0,1,1]
+        BlockInterfaceParameters {
+        scicos_context.i : "string"
+        scicos_context.n : "string"
   }
  }
   Block {
@@ -898,6 +918,18 @@
  }
   Block {
         BlockType "S-Function"
+        SourceType "FromWS"
+        SourceBlock "scssourceslib"
+        Ports    [0,1,0,0]
+        BlockInterfaceParameters {
+        scicos_context.v : "string"
+        scicos_context.IM : "string"
+        scicos_context.zcr : "string"
+        scicos_context.O : "string"
+  }
+ }
+  Block {
+        BlockType "S-Function"
         SourceType "Ground_g"
         SourceBlock "scssourceslib"
         Ports    [0,1,0,0]
@@ -969,6 +1001,18 @@
   Block {
         BlockType "S-Function"
         SourceType "PULSE_SC"
+        SourceBlock "scssourceslib"
+        Ports    [0,1,0,0]
+        BlockInterfaceParameters {
+        scicos_context.E : "string"
+        scicos_context.W : "string"
+        scicos_context.F : "string"
+        scicos_context.A : "string"
+  }
+ }
+  Block {
+        BlockType "S-Function"
+        SourceType "PULSE_SD"
         SourceBlock "scssourceslib"
         Ports    [0,1,0,0]
         BlockInterfaceParameters {
@@ -1134,6 +1178,17 @@
         BlockInterfaceParameters {
         frequ : "string"
         offset : "string"
+  }
+ }
+  Block {
+        BlockType "S-Function"
+        SourceType "STEP_FUNC"
+        SourceBlock "scssourceslib"
+        Ports    [0,1,0,0]
+        BlockInterfaceParameters {
+        scicos_context.s1 : "string"
+        scicos_context.s2 : "string"
+        scicos_context.s3 : "string"
   }
  }
   Block {
@@ -1376,15 +1431,6 @@
  }
   Block {
         BlockType "S-Function"
-        SourceType "INTEGRAL_f"
-        SourceBlock "scslinearlib"
-        Ports    [1,1,0,0]
-        BlockInterfaceParameters {
-        x0 : "string"
-  }
- }
-  Block {
-        BlockType "S-Function"
         SourceType "INTEGRAL_m"
         SourceBlock "scslinearlib"
         Ports    [1,1,0,0]
@@ -1394,6 +1440,15 @@
         satur : "string"
         maxp : "string"
         lowp : "string"
+  }
+ }
+  Block {
+        BlockType "S-Function"
+        SourceType "INTEGRAL_f"
+        SourceBlock "scslinearlib"
+        Ports    [1,1,0,0]
+        BlockInterfaceParameters {
+        x0 : "string"
   }
  }
   Block {
@@ -1539,390 +1594,9 @@
  }
   Block {
         BlockType "S-Function"
-        SourceType "ABS_VALUE"
-        SourceBlock "scsnonlinearlib"
-        Ports    [1,1,0,0]
-        BlockInterfaceParameters {
-        zcr : "string"
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "ABS_VALUEi"
-        SourceBlock "scsnonlinearlib"
-        Ports    [1,1,0,0]
-        BlockInterfaceParameters {
-        zcr : "string"
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "ABSBLK_f"
-        SourceBlock "scsnonlinearlib"
-        Ports    [1,1,0,0]
-        BlockInterfaceParameters {
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "COSBLK_f"
-        SourceBlock "scsnonlinearlib"
-        Ports    [1,1,0,0]
-        BlockInterfaceParameters {
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "DLRADAPT_f"
-        SourceBlock "scsnonlinearlib"
-        Ports    [2,1,1,0]
-        BlockInterfaceParameters {
-        p : "string"
-        rn : "string"
-        rd : "string"
-        g : "string"
-        last_u : "string"
-        last_y : "string"
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "EXPBLK_m"
-        SourceBlock "scsnonlinearlib"
-        Ports    [1,1,0,0]
-        BlockInterfaceParameters {
-        a : "string"
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "EXPBLK_f"
-        SourceBlock "scsnonlinearlib"
-        Ports    [1,1,0,0]
-        BlockInterfaceParameters {
-        a : "string"
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "FSV_f"
-        SourceBlock "scsnonlinearlib"
-        Ports    [1,1,0,0]
-        BlockInterfaceParameters {
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "INVBLK"
-        SourceBlock "scsnonlinearlib"
-        Ports    [1,1,0,0]
-        BlockInterfaceParameters {
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "INVBLK_f"
-        SourceBlock "scsnonlinearlib"
-        Ports    [1,1,0,0]
-        BlockInterfaceParameters {
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "INTRPLBLK_f"
-        SourceBlock "scsnonlinearlib"
-        Ports    [1,1,0,0]
-        BlockInterfaceParameters {
-        a : "string"
-        b : "string"
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "INTRP2BLK_f"
-        SourceBlock "scsnonlinearlib"
-        Ports    [2,1,0,0]
-        BlockInterfaceParameters {
-        a : "string"
-        b : "string"
-        c : "string"
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "LOOKUP_f"
-        SourceBlock "scsnonlinearlib"
-        Ports    [1,1,0,0]
-        BlockInterfaceParameters {
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "LOOKUP_c"
-        SourceBlock "scsnonlinearlib"
-        Ports    [1,1,0,0]
-        BlockInterfaceParameters {
-        Method : "string"
-        xx : "string"
-        yy : "string"
-        extrapo : "string"
-        graf : "string"
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "LOOKUP2D"
-        SourceBlock "scsnonlinearlib"
-        Ports    [2,1,0,0]
-        BlockInterfaceParameters {
-        xx : "string"
-        yy : "string"
-        zz : "string"
-        Method : "string"
-        graf : "string"
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "LOGBLK_f"
-        SourceBlock "scsnonlinearlib"
-        Ports    [1,1,0,0]
-        BlockInterfaceParameters {
-        a : "string"
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "MIN_f"
-        SourceBlock "scsnonlinearlib"
-        Ports    [1,1,0,0]
-        BlockInterfaceParameters {
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "MAXMIN"
-        SourceBlock "scsnonlinearlib"
-        Ports    [1,1,0,0]
-        BlockInterfaceParameters {
-        mm : "string"
-        nin : "string"
-        zcr : "string"
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "MAX_f"
-        SourceBlock "scsnonlinearlib"
-        Ports    [1,1,0,0]
-        BlockInterfaceParameters {
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "PRODUCT"
-        SourceBlock "scsnonlinearlib"
-        Ports    [2,1,0,0]
-        BlockInterfaceParameters {
-        sgn : "string"
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "PROD_f"
-        SourceBlock "scsnonlinearlib"
-        Ports    [2,1,0,0]
-        BlockInterfaceParameters {
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "POWBLK_f"
-        SourceBlock "scsnonlinearlib"
-        Ports    [1,1,0,0]
-        BlockInterfaceParameters {
-        a : "string"
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "QUANT_f"
-        SourceBlock "scsnonlinearlib"
-        Ports    [1,1,0,0]
-        BlockInterfaceParameters {
-        pas : "string"
-        meth : "string"
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "SINBLK_f"
-        SourceBlock "scsnonlinearlib"
-        Ports    [1,1,0,0]
-        BlockInterfaceParameters {
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "SIGNUM"
-        SourceBlock "scsnonlinearlib"
-        Ports    [1,1,0,0]
-        BlockInterfaceParameters {
-        zcr : "string"
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "SATURATION"
-        SourceBlock "scsnonlinearlib"
-        Ports    [1,1,0,0]
-        BlockInterfaceParameters {
-        maxp : "string"
-        minp : "string"
-        zeroc : "string"
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "SAT_f"
-        SourceBlock "scsnonlinearlib"
-        Ports    [1,1,0,0]
-        BlockInterfaceParameters {
-        minp : "string"
-        maxp : "string"
-        pente : "string"
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "TrigFun"
-        SourceBlock "scsnonlinearlib"
-        Ports    [1,1,0,0]
-        BlockInterfaceParameters {
-        fun : "string"
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "TANBLK_f"
-        SourceBlock "scsnonlinearlib"
-        Ports    [1,1,0,0]
-        BlockInterfaceParameters {
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "BITSET"
-        SourceBlock "scsintegeroplib"
-        Ports    [1,1,0,0]
-        BlockInterfaceParameters {
-        Datatype : "string"
-        bit : "string"
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "BITCLEAR"
-        SourceBlock "scsintegeroplib"
-        Ports    [1,1,0,0]
-        BlockInterfaceParameters {
-        Datatype : "string"
-        bit : "string"
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "CONVERT"
-        SourceBlock "scsintegeroplib"
-        Ports    [1,1,0,0]
-        BlockInterfaceParameters {
-        it : "string"
-        ot : "string"
-        np : "string"
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "DLATCH"
-        SourceBlock "scsintegeroplib"
-        Ports    [2,2,0,0]
-        BlockInterfaceParameters {
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "DFLIPFLOP"
-        SourceBlock "scsintegeroplib"
-        Ports    [3,2,0,0]
-        BlockInterfaceParameters {
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "EXTRACTBITS"
-        SourceBlock "scsintegeroplib"
-        Ports    [1,1,0,0]
-        BlockInterfaceParameters {
-        Datatype : "string"
-        rule : "string"
-        bit : "string"
-        scal : "string"
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "INTMUL"
-        SourceBlock "scsintegeroplib"
-        Ports    [2,1,0,0]
-        BlockInterfaceParameters {
-        Datatype : "string"
-        np : "string"
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "JKFLIPFLOP"
-        SourceBlock "scsintegeroplib"
-        Ports    [3,2,0,0]
-        BlockInterfaceParameters {
-        init : "string"
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "LOGIC"
-        SourceBlock "scsintegeroplib"
-        Ports    [2,1,1,0]
-        BlockInterfaceParameters {
-        mat : "string"
-        herit : "string"
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "SRFLIPFLOP"
-        SourceBlock "scsintegeroplib"
-        Ports    [2,2,0,0]
-        BlockInterfaceParameters {
-        init : "string"
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "SHIFT"
-        SourceBlock "scsintegeroplib"
-        Ports    [1,1,0,0]
-        BlockInterfaceParameters {
-        Datatype : "string"
-        nb : "string"
-        np : "string"
-  }
- }
-  Block {
-        BlockType "S-Function"
         SourceType "AUTOMAT"
         SourceBlock "scsmisclib"
-        Ports    [2,2,0,1]
+        Ports    [2,2,1,1]
         BlockInterfaceParameters {
   }
  }
@@ -1983,6 +1657,17 @@
  }
   Block {
         BlockType "S-Function"
+        SourceType "BACKLASH"
+        SourceBlock "scsmisclib"
+        Ports    [1,1,0,0]
+        BlockInterfaceParameters {
+        ini : "string"
+        gap : "string"
+        zcr : "string"
+  }
+ }
+  Block {
+        BlockType "S-Function"
         SourceType "BOUNCE"
         SourceBlock "scsmisclib"
         Ports    [0,2,0,0]
@@ -1996,17 +1681,6 @@
         yd : "string"
         g : "string"
         C : "string"
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "BACKLASH"
-        SourceBlock "scsmisclib"
-        Ports    [1,1,0,0]
-        BlockInterfaceParameters {
-        ini : "string"
-        gap : "string"
-        zcr : "string"
   }
  }
   Block {
@@ -2110,14 +1784,6 @@
  }
   Block {
         BlockType "S-Function"
-        SourceType "DEBUG_SCICOS"
-        SourceBlock "scsmisclib"
-        Ports    [0,0,0,0]
-        BlockInterfaceParameters {
-  }
- }
-  Block {
-        BlockType "S-Function"
         SourceType "DEADBAND"
         SourceBlock "scsmisclib"
         Ports    [1,1,0,0]
@@ -2125,6 +1791,14 @@
         maxp : "string"
         minp : "string"
         zeroc : "string"
+  }
+ }
+  Block {
+        BlockType "S-Function"
+        SourceType "DEBUG_SCICOS"
+        SourceBlock "scsmisclib"
+        Ports    [0,0,0,0]
+        BlockInterfaceParameters {
   }
  }
   Block {
@@ -2173,6 +1847,24 @@
  }
   Block {
         BlockType "S-Function"
+        SourceType "ENDBLOCK"
+        SourceBlock "scsmisclib"
+        Ports    [0,0,0,0]
+        BlockInterfaceParameters {
+        scicos_context.tf : "string"
+  }
+ }
+  Block {
+        BlockType "S-Function"
+        SourceType "Edge_Trig"
+        SourceBlock "scsmisclib"
+        Ports    [1,0,0,1]
+        BlockInterfaceParameters {
+        scicos_context.i : "string"
+  }
+ }
+  Block {
+        BlockType "S-Function"
         SourceType "func_block"
         SourceBlock "scsmisclib"
         Ports    [1,1,0,0]
@@ -2214,6 +1906,29 @@
  }
   Block {
         BlockType "S-Function"
+        SourceType "generic_block2"
+        SourceBlock "scsmisclib"
+        Ports    [1,1,0,0]
+        BlockInterfaceParameters {
+        junction_name : "string"
+        funtyp : "string"
+        i : "string"
+        o : "string"
+        ci : "string"
+        co : "string"
+        xx : "string"
+        z : "string"
+        rpar : "string"
+        ipar : "string"
+        nmode : "string"
+        nzcr : "string"
+        auto0 : "string"
+        depu : "string"
+        dept : "string"
+  }
+ }
+  Block {
+        BlockType "S-Function"
         SourceType "generic_block3"
         SourceBlock "scsmisclib"
         Ports    [1,1,0,0]
@@ -2232,29 +1947,6 @@
         rpar : "string"
         ipar : "string"
         opar : "string"
-        nmode : "string"
-        nzcr : "string"
-        auto0 : "string"
-        depu : "string"
-        dept : "string"
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "generic_block2"
-        SourceBlock "scsmisclib"
-        Ports    [1,1,0,0]
-        BlockInterfaceParameters {
-        junction_name : "string"
-        funtyp : "string"
-        i : "string"
-        o : "string"
-        ci : "string"
-        co : "string"
-        xx : "string"
-        z : "string"
-        rpar : "string"
-        ipar : "string"
         nmode : "string"
         nzcr : "string"
         auto0 : "string"
@@ -2285,14 +1977,6 @@
  }
   Block {
         BlockType "S-Function"
-        SourceType "Loop_Breaker"
-        SourceBlock "scsmisclib"
-        Ports    [1,1,0,0]
-        BlockInterfaceParameters {
-  }
- }
-  Block {
-        BlockType "S-Function"
         SourceType "LOGICAL_OP"
         SourceBlock "scsmisclib"
         Ports    [2,1,0,0]
@@ -2301,6 +1985,14 @@
         rule : "string"
         Datatype : "string"
         tp : "string"
+  }
+ }
+  Block {
+        BlockType "S-Function"
+        SourceType "Loop_Breaker"
+        SourceBlock "scsmisclib"
+        Ports    [1,1,0,0]
+        BlockInterfaceParameters {
   }
  }
   Block {
@@ -2407,31 +2099,6 @@
  }
   Block {
         BlockType "S-Function"
-        SourceType "SPLIT_f"
-        SourceBlock "scsmisclib"
-        Ports    [1,3,0,0]
-        BlockInterfaceParameters {
-  }
- }
-  Block {
-        BlockType "S-Function"
-        SourceType "scifunc_block"
-        SourceBlock "scsmisclib"
-        Ports    [1,1,0,0]
-        BlockInterfaceParameters {
-        i : "string"
-        o : "string"
-        ci : "string"
-        co : "string"
-        xx : "string"
-        z : "string"
-        rpar : "string"
-        auto0 : "string"
-        deptime : "string"
-  }
- }
-  Block {
-        BlockType "S-Function"
         SourceType "scifunc_block_m"
         SourceBlock "scsmisclib"
         Ports    [1,1,0,0]
@@ -2472,6 +2139,31 @@
         auto0 : "string"
         depu : "string"
         dept : "string"
+  }
+ }
+  Block {
+        BlockType "S-Function"
+        SourceType "SPLIT_f"
+        SourceBlock "scsmisclib"
+        Ports    [1,3,0,0]
+        BlockInterfaceParameters {
+  }
+ }
+  Block {
+        BlockType "S-Function"
+        SourceType "scifunc_block"
+        SourceBlock "scsmisclib"
+        Ports    [1,1,0,0]
+        BlockInterfaceParameters {
+        i : "string"
+        o : "string"
+        ci : "string"
+        co : "string"
+        xx : "string"
+        z : "string"
+        rpar : "string"
+        auto0 : "string"
+        deptime : "string"
   }
  }
   Block {
