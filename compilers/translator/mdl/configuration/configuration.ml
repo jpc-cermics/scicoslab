@@ -92,6 +92,9 @@ let conf = {
 
   source_file = builtin_source_file;
   target_file = builtin_target_file;
+
+  matlab_source_file = builtin_source_file;
+
   target_language = builtin_target_language;
 
   window_width = 1920;
@@ -177,6 +180,9 @@ let get_source_file () = conf.source_file;;
 
 let set_target_file fname = conf.target_file <- fname;;
 let get_target_file () = conf.target_file;;
+
+let set_matlab_source_file fname = conf.matlab_source_file <- fname;;
+let get_matlab_source_file () = conf.matlab_source_file;;
 
 let set_model_target_ident s = conf.model_target_ident <- s;;
 

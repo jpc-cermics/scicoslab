@@ -56,6 +56,7 @@ let print_configuration ppf = function
       Mdl_configuration.implementation_translated_file_suffix = p_f3;
       Mdl_configuration.source_file = p_f4;
       Mdl_configuration.target_file = p_f5;
+      Mdl_configuration.matlab_source_file = p_f6;
       Mdl_configuration.target_language = t;
       Mdl_configuration.window_width = n;
       Mdl_configuration.window_height = n0;
@@ -105,6 +106,8 @@ let print_configuration ppf = function
     Path_print.print_file_name ppf p_f4; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>target_file =@ ";
     Path_print.print_file_name ppf p_f5; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>matlab_source_file =@ ";
+    Path_print.print_file_name ppf p_f6; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>target_language =@ ";
     print_target_language ppf t; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>window_width =@ "; print_natural ppf n;

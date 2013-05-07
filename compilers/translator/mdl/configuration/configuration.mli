@@ -59,6 +59,9 @@ val set_parsing_debug : unit -> unit;;
 val set_source_file : Path.file_name -> unit;;
 val get_source_file : unit -> Path.file_name;;
 
+val set_matlab_source_file : Path.file_name -> unit;;
+val get_matlab_source_file : unit -> Path.file_name;;
+
 val set_target_file : Path.file_name -> unit;;
 val get_target_file : unit -> Path.file_name;;
 

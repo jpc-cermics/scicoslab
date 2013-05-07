@@ -52,6 +52,8 @@ let parse_args () =
     ("-target-language", Arg.String Configuration.set_target_language,
      "<lang>: translate compiled file to <lang> source file\
     \n  (default <lang> is scicoslab)");
+    ("-matlab-file", Arg.String Configuration.set_matlab_source_file,
+     "<lang>: set the MatLab source file companion of a MDL file");
     ("-v", Arg.Unit Configuration.set_verbose,
      ": set the verbose mode");
     ("-no-warnings", Arg.Unit Configuration.set_no_warnings,

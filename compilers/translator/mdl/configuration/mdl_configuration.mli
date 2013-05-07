@@ -57,6 +57,9 @@ type configuration = {
 
   mutable source_file : Path.file_name;
   mutable target_file : Path.file_name;
+
+  mutable matlab_source_file : Path.file_name;
+
   mutable target_language : target_language;
 
   mutable window_width : natural;
