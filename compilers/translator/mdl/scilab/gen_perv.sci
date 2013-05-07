@@ -1,10 +1,13 @@
 load SCI/macros/scicos/lib
 load SCI/macros/scicos_blocks/Misc/lib
 load SCI/macros/scicos_blocks/Linear/lib
+load SCI/macros/scicos_blocks/Nonlinear/lib
 load SCI/macros/scicos_blocks/Sources/lib
 load SCI/macros/scicos_blocks/Sinks/lib
 load SCI/macros/scicos_blocks/Events/lib
 load SCI/macros/scicos_blocks/Branching/lib
+getd(".");
+
 
 prob=[];
 
@@ -13,6 +16,7 @@ libs=["scsbranchinglib"
       "scssinkslib"
       "scssourceslib"
       "scslinearlib"
+      "scsnonlinearlib"
       "scsmisclib" ];
 
 
@@ -45,7 +49,7 @@ for l=libs'
 //      ti=1
       for i=1:size(params,"*")
 //       partype=types(ti)
-         partype="string"
+         partype="string";
 //         if partype=="mat" then ti=ti+3; else ti=ti+2;end
          txtb($+1)="       "+params(i)+" : "+sci2exp(partype);
       end
