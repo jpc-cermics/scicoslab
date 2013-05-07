@@ -396,6 +396,7 @@ function scsm = subsystem_0 ()
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("NRMSOM_f");
+   blk = set_block_nin (blk, 2);
    params = struct();
        params.nin = "2";
    blk = set_block_parameters (blk, params);
