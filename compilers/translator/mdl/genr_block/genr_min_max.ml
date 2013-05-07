@@ -28,6 +28,13 @@ let scicos_block_type =
   Genr_utilities.scicos_block_type_for mdl_block_type
 ;;
 
+let rev_map_i_start start f l =
+  let rec loop accu i = function
+    | [] -> accu
+    | x :: l -> loop (f i x :: accu) (i + 1) l in
+  loop [] start l
+;;
+
 let genr block_id genr_info =
 
   let get_value = Genr_utilities.get_value_string genr_info in
@@ -87,7 +94,7 @@ let genr block_id genr_info =
         (1, 0) in
 
     let in_links =
-      List.mapi
+      rev_map_i_start 1
         (fun i in_port_name ->
          add_link_in_scsm0 in_port_name 1 max_min_name i [])
         in_names in
