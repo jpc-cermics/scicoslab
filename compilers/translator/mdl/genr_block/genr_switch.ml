@@ -31,7 +31,7 @@ let genr block_id desc =
   let sample_time = Genr_utilities.get_sample_time desc in
 
   if sample_time <> "-1" then begin
-    Genr_utilities.warning "Not inherited Logic blocks are not supported";
+    Genr_utilities.warning "Not inherited Switch block is not supported";
     Genr_not_yet_translated.genr block_id desc
   end else
 
