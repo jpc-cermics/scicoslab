@@ -15,12 +15,22 @@ function [scs_m,obj_num] = add_event_link(scs_m,from,to,points)
     op    = graphics1.pout
     impi  = graphics1.pin
     cop   = graphics1.peout
+
+    kfrom=from(1)
+    k=from(2)
+
+    port_number = k ;
+    if size(cop,"*") < port_number then
+       o1.graphics.peout(k) = 0;
+       scs_m.objs(kfrom)=o1;
+    elseif cop(port_number)<>0 then
+          warning('Selected event port is already connected.')
+    end
     [xout,yout,typout]=getoutputs(o1)
 
     idx = find(typout==-1)
     xout=xout(idx);    yout=yout(idx);    typout=typout(idx)
-
-    k=from(2)
+pause
     xo=xout(k);yo=yout(k);typo=typout(k)
 
     xxx=rotate([xo;yo],...
@@ -32,10 +42,6 @@ function [scs_m,obj_num] = add_event_link(scs_m,from,to,points)
 
     // Check if selected port is already connected and get port type ('in' or 'out')
 
-      port_number=k
-      if cop(port_number)<>0 then
-          warning('Selected event port is already connected.'),pause
-      end
       typpfrom='out'
 
 
@@ -57,7 +63,7 @@ function [scs_m,obj_num] = add_event_link(scs_m,from,to,points)
     k = to(2)
     port_number = k ;
     if size(cip,"*") < port_number then
-       o2.graphics.pein = k;
+       o2.graphics.pein(k) = 0;
        scs_m.objs(kto)=o2;
     elseif cip(port_number)<>0 then
        error('Selected port is already connected.')
