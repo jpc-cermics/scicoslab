@@ -42,20 +42,6 @@ CombinatorialLogic   http://www.mathworks.com/help/simulink/slref/combinatoriall
 //SampleTime = "-1"
 //TruthTable = "[0 1;0 1;1 0;0 1;1 0;0 1;1 0;1 0]"
 
-MinMax  http://www.mathworks.com/help/simulink/slref/minmax.html
-//OutDataTypeStr = "Inherit: Inherit via internal rule"
-//SampleTime = "-1"
-//SaturateOnIntegerOverflow = "1"
-//Inputs = "2"
-//RndMeth = "Floor"
-//OutMax = "[]"
-//OutMin = "[]"
-//LockScale = "0"
-//ZeroCross = "1"
-//Function = "min"
-//InputSameDT = "1"
-
-
 
 Develop the counterpart of the MATLABFcn block which calls 
 the matlab interpreter.
@@ -125,17 +111,6 @@ Trigonometry
 //Operator = "sin"
 //OutputSignalType = "auto"
 
-Relay --> Hysteresis ?
-//OutDataTypeStr = "Inherit: Inherit via back propagation"
-//SampleTime = "-1"
-//OnOutputValue = "1"
-//OutMax = "[]"
-//OutMin = "[]"
-//OffOutputValue = "0"
-//OnSwitchValue = "psirdref+Deltapsi"
-//ZeroCross = "1"
-//OffSwitchValue = "psirdref-Deltapsi"
-
 Probe --> ??
 Alan could explore that block ?
 //ProbeDimensionsDataType = "double"
@@ -185,7 +160,24 @@ Alan -> to develop in Scicos
 //tsamp = "1"
 //LockScale = "0"
 
+We have assumed that the following blocks exist in Scicos:
+    "Checks_DGap";
+    "Checks_DMin";
+    "Checks_DMax";
+    "Checks_DRange";
+    "Checks_Gradient";
+    "Checks_Resolution";
+    "Checks_SGap";
+    "Checks_SMin";
+    "Checks_SMax";
+    "Checks_SRange";
+They must be developed.
+
+
 II- Enhancements
+
+Integral block when using state output must become a superblock.
+
 
 Reference blocktype produces an empty superblock with no info in
 context. Example:
