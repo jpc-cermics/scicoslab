@@ -30,7 +30,6 @@ function [scs_m,obj_num] = add_event_link(scs_m,from,to,points)
 
     idx = find(typout==-1)
     xout=xout(idx);    yout=yout(idx);    typout=typout(idx)
-pause
     xo=xout(k);yo=yout(k);typo=typout(k)
 
     xxx=rotate([xo;yo],...
