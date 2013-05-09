@@ -494,6 +494,24 @@ add_scicos_translation
   []
 ;;
 
+
+(** Simulink block [Relay]
+*)
+
+add_scicos_translation
+  (simulink_block_type Mdl_block_types.Relay)
+  [
+    (Scicos_arg "high_lim", Simulink_arg "OnSwitchValue");
+    (Scicos_arg "low_lim", Simulink_arg "OffSwitchValue");
+    (Scicos_arg "out_high", Simulink_arg "OnOutputValue");
+    (Scicos_arg "out_low", Simulink_arg "OffOutputValue");
+    (Scicos_arg "nzz", Simulink_arg_bool "ZeroCross");
+  ]
+  []
+;;
+
+
+
 (*
  Local Variables:
   compile-command: "cd ..; make"

@@ -423,6 +423,7 @@ let scicos_block_type_for = function
   | Explicit_block_type Outport -> Sbt "OUT_f"
   | Explicit_block_type Product -> Sbt "PRODUCT"
   | Explicit_block_type RelationalOperator -> Sbt "RELATIONALOP"
+  | Explicit_block_type Relay -> Sbt "HYSTHERESIS"
   | Explicit_block_type Scope -> Sbt "CSCOPE"
   | Explicit_block_type Saturate -> Sbt "SATURATION"
   | Explicit_block_type Signum -> Sbt "SIGNUM"
@@ -476,7 +477,7 @@ let scicos_block_type_for = function
 
        RandomNumber | RateLimiter | RateTransition |
        RealImagToComplex | Reference |
-       Relay | Reshape | Rounding |
+       Reshape | Rounding |
 
        S_Function | SampleTimeMath | Selector | Sensor |
 
