@@ -494,10 +494,7 @@ add_scicos_translation
   []
 ;;
 
-
-(** Simulink block [Relay]
-*)
-
+(** Simulink block [Relay] *)
 add_scicos_translation
   (simulink_block_type Mdl_block_types.Relay)
   [
@@ -509,8 +506,6 @@ add_scicos_translation
   ]
   []
 ;;
-
-
 
 (*
  Local Variables:
