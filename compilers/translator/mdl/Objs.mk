@@ -297,6 +297,8 @@ GENR_BLOCK_BYT_OBJS=\
  $(GENR_BLOCK_DIR)/genr_merge.cmo\
  $(GENR_BLOCK_DIR)/genr_min_max.cmo\
  $(GENR_BLOCK_DIR)/genr_mport_switch.cmo\
+ $(GENR_BLOCK_DIR)/genr_random_number.cmo\
+ $(GENR_BLOCK_DIR)/genr_uniform_random_number.cmo\
  $(GENR_BLOCK_DIR)/genr_relational_operator.cmo\
  $(GENR_BLOCK_DIR)/genr_saturate.cmo\
  $(GENR_BLOCK_DIR)/genr_sin.cmo\

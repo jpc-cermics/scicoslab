@@ -422,6 +422,8 @@ let scicos_block_type_for = function
   | Explicit_block_type Mux -> Sbt "MUX"
   | Explicit_block_type Outport -> Sbt "OUT_f"
   | Explicit_block_type Product -> Sbt "PRODUCT"
+  | Explicit_block_type RandomNumber
+  | Explicit_block_type UniformRandomNumber -> Sbt "RAND_m"
   | Explicit_block_type RelationalOperator -> Sbt "RELATIONALOP"
   | Explicit_block_type Relay -> Sbt "HYSTHERESIS"
   | Explicit_block_type Scope -> Sbt "CSCOPE"
@@ -475,7 +477,7 @@ let scicos_block_type_for = function
 
        Quantizer |
 
-       RandomNumber | RateLimiter | RateTransition |
+       RateLimiter | RateTransition |
        RealImagToComplex | Reference |
        Reshape | Rounding |
 
@@ -491,7 +493,7 @@ let scicos_block_type_for = function
        ToFile |
        TriggerPort | Trigonometry |
 
-       UnaryMinus | UniformRandomNumber |
+       UnaryMinus |
 
        VariableTransportDelay |
 
