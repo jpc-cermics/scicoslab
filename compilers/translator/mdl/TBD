@@ -42,13 +42,12 @@ CombinatorialLogic   http://www.mathworks.com/help/simulink/slref/combinatoriall
 //SampleTime = "-1"
 //TruthTable = "[0 1;0 1;1 0;0 1;1 0;0 1;1 0;1 0]"
 
-
-Develop the counterpart of the MATLABFcn block which calls 
+Develop the counterpart of the MATLABFcn block which calls
 the matlab interpreter.
-Careful: variables may be defined in InitFcn and startFcn, 
-and used in MATLABFcn expression. The expression uses u, u(), 
+Careful: variables may be defined in InitFcn and startFcn,
+and used in MATLABFcn expression. The expression uses u, u(),
 and no u at all in case of a simple function call such as "sin".
-Note that the expression may not define a variable.
+Note that the expression can not define a variable.
 
 Alan -> to develop in Scicos
 "simulink/Sources/Band-Limited\nWhite Noise" (Reference)
@@ -73,7 +72,6 @@ Alan -> to develop in Scicos
 //OutputDataTypeScalingMode = "Same as second input"
 //LockScale = "off"
 //DoSatur = "off"
-
 
 DiscretePulseGenerator   http://faculty.petra.ac.id/resmana/private/matlab-help/toolbox/simulink/discretepulsegenerator.html
 //SampleTime = "0.01"
@@ -173,11 +171,9 @@ We have assumed that the following blocks exist in Scicos:
     "Checks_SRange";
 They must be developed.
 
-
 II- Enhancements
 
 Integral block when using state output must become a superblock.
-
 
 Reference blocktype produces an empty superblock with no info in
 context. Example:
@@ -220,8 +216,6 @@ Same for S-Function. Example:
           EnableBusSupport off
         }
 
-
-
 III- Errors
 
 $ ./show_schema.sh ../test_data/explicit/project1.mdl
@@ -247,6 +241,9 @@ simport warning: OutDataTypeStr was not found in the block parameters, using def
 simport: fatal error, identifier Table was not found in the block list of arguments
 Fatal error: exception Failure("identifier Table was not found in the block list of arguments")
 
-Lookup block type used to have a parameter named OutputValues. This has changed to Table. So old mdl files refer to OutputValues which no longer exists. A solution to support both would be to test the presence of these parameters in the genr_lookup and translate accordingly.
+Lookup block type used to have a parameter named OutputValues. This has
+changed to Table, so old mdl files refer to OutputValues which no longer
+exists. A solution to support both would be to test the presence of these
+parameters in the genr_lookup and translate accordingly.
 
 

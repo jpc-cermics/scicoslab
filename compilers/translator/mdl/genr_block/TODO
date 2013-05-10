@@ -3,17 +3,19 @@
 
 M_S_Function: Could be translated with S-Function translated with scicos
   GENERIC block.
-  S_function with pure MatLab
-  matlab source code dans un fichier externe
+  Similar to S_function but uses pure MatLab expression source code, or
+  matlab source code in an erternal file.
   Dans le bloc: name, parameters, adresse du fichier matlab.
 
 MATLABFcn: To do with a new block
   Call the interpreter to compute a Matlab expression with a result
+  uses implicit variables u1, u2, ... with the MatLab conventions:
+  u(1), u[1], or even u1. Worst, u may be omitted:
   Ex: "sin"
 
 S_Function:
   Same as M_S_Function for external languages (interface through a kind of
-  Foreign language interface (FFI), DLL.
+  Foreign language interface (FFI), or DLL).
 
 2011-12-10
 
