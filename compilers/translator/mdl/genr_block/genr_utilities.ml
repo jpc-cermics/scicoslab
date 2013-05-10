@@ -438,6 +438,7 @@ let scicos_block_type_for = function
   | Explicit_block_type ToWorkspace -> Sbt "TOWS_c"
   | Explicit_block_type TransferFcn -> Sbt "CLR"
   | Explicit_block_type TransportDelay -> Sbt "TIME_DELAY"
+  | Explicit_block_type Trigonometry -> Sbt "TrigFun"
   | Explicit_block_type UnitDelay -> Sbt "DOLLAR_m"
   | Explicit_block_type ZeroOrderHold -> Sbt "SAMPHOLD_m"
   | Explicit_block_type ZeroPole -> Sbt "CLR"
@@ -491,7 +492,7 @@ let scicos_block_type_for = function
        Squeeze | Sqrt | StateSpace | SubSystem | SwitchCase |
 
        ToFile |
-       TriggerPort | Trigonometry |
+       TriggerPort |
 
        UnaryMinus |
 

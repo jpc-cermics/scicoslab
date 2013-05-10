@@ -308,6 +308,7 @@ GENR_BLOCK_BYT_OBJS=\
  $(GENR_BLOCK_DIR)/genr_unit_delay.cmo\
  $(GENR_BLOCK_DIR)/genr_switch.cmo\
  $(GENR_BLOCK_DIR)/genr_to_workspace.cmo\
+ $(GENR_BLOCK_DIR)/genr_trigonometry.cmo\
  $(GENR_BLOCK_DIR)/genr_zero_order_hold.cmo\
 
 GENR_BLOCK_CAML_FILES=\

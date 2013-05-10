@@ -14,6 +14,7 @@
 (* $Id: genr_sin.ml 5170 2012-01-23 17:52:54Z weis $ *)
 
 open Mdl_block_types
+open Concat_list
 open Instructions
 open Genr_utilities
 open Genr_block
@@ -31,37 +32,60 @@ let genr block_id desc =
 
   let get_value = Genr_utilities.get_value_string desc in
 
-  let offset = get_value "Offset"
-  and phase = get_value "Phase"
+  let phase = get_value "Phase"
   and frequency = get_value "Frequency"
   and amplitude = get_value "Amplitude"
-  and bias = get_value "Bias"
-  and samples = get_value "Samples" in
+  and bias = get_value "Bias" in
 
   let sine_type = get_value "SineType"
-  and sample_time = Genr_utilities.get_sample_time desc in
+  and time_source = get_value "TimeSource"
+  (* and sample_time = Genr_utilities.get_sample_time desc *) in
 
-  let scicos_parameters =
-    (Si "Of", Sv offset), [
-    (Si "Ph", Sv phase);
-    (Si "Fr", Sv frequency);
-    (Si "A", Sv amplitude);
-    (Si "B", Sv bias);
-    (Si "S", Sv samples);
-    ] in
+  match time_source, sine_type with
+  | "Use simulation time", "Time based" ->
+    if bias="0" then (
+       let scicos_parameters = (Si "M", Sv amplitude), 
+                               [Si "F", Sv frequency ;
+                                Si "P", Sv phase ] in
+       list [
+         Instantiate_block (block_id, scicos_block_type);
+         Set_block_parameters (block_id, scicos_parameters);
+       ]
+                    )
+    else (
+      Say.warning
+        "Sin Simulink block translation: \
+         non zero bias not yet supported";
+      Genr_not_yet_translated.genr block_id desc
+         )
 
-(* From here need to FIXME *)
-
-  match sine_type with
-  | "Time based" ->
-    ignore scicos_parameters;
+  | "Use simulation time", "Sample based" ->
     Say.warning
       "Sin Simulink block translation: \
-       \"Time Based\" type not yet implemented";
+       \"Frame Based\" type not yet implemented";
     Genr_not_yet_translated.genr block_id desc
 
-  | _ty ->
+  | "Use external signal", "Time based" ->
+    Say.warning
+      "Sin Simulink block translation: \
+       \"Use external signal\" option not yet implemented";
+    Genr_not_yet_translated.genr block_id desc
 
+
+  | "Use external signal", "Sample based" ->
+    Say.warning
+      "Sin Simulink block translation: \
+       \"Frame Based\" type not yet implemented";
+    Genr_not_yet_translated.genr block_id desc
+
+ | t1, t2 ->
+    Say.warning
+       (Printf.sprintf "Sin Simulink block translation: \
+       time source %s or sine type %s not yet implemented" t1 t2);
+    Genr_not_yet_translated.genr block_id desc    
+;;
+
+(*
   let in_name = "in"
   and out_name = "out"
   and samphold_name = "samphold" in
@@ -133,6 +157,7 @@ let genr block_id desc =
 
   super_block_in_scsm0 block_id super_body
 ;;
+*)
 
 add_translator mdl_block_type genr
 ;;
