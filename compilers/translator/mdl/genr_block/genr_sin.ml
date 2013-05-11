@@ -39,26 +39,71 @@ let genr block_id desc =
 
   let sine_type = get_value "SineType"
   and time_source = get_value "TimeSource"
-  (* and sample_time = Genr_utilities.get_sample_time desc *) in
+  and sample_time = Genr_utilities.get_sample_time desc in
 
+
+  let time_source_generator block_id =
+    
+  let scicos_parameters = (Si "M", Sv amplitude), 
+                          [Si "F", Sv frequency ;
+                           Si "P", Sv phase ] in
+  [
+      Instantiate_block (block_id, scicos_block_type);
+      Set_block_parameters (block_id, scicos_parameters);
+  ] in
+
+  let sample_time_source_generator ty  =
+
+  let out_port_name = "out"
+  and sin_name = "sin"
+  and virtual_clk0_name = "virtual_clk0"
+  and sample_clock_name = "sample_clock" in
+
+  let out_port = Genr_utilities.out_port_in_scsm0 out_port_name "1" (1, 0) in
+
+  let sin =
+    let nports = (0, 1) in
+    let body = time_source_generator Genr_utils.blk0 in
+      Genr_utilities.add_block_body_in_scsm0
+        sin_name body nports (0, 0) in
+
+  let virtual_clk0 =
+    Genr_utilities.virtual_clk0_in_scsm0 virtual_clk0_name (1, 1) in
+  let sample_clock =
+    Genr_utilities.sample_clock_in_scsm0
+      sample_clock_name ty (1, 2) in
+
+  let links = [
+    Genr_utilities.add_link_in_scsm0 sin_name 1 out_port_name 1 [];
+    Genr_utilities.add_event_link_in_scsm0
+       sample_clock_name 1 virtual_clk0_name 1 [];
+  ] in
+
+  let super_body = [
+    out_port;
+    sin;
+    virtual_clk0;
+    sample_clock;
+    links;
+  ] in
+  Genr_utilities.super_block_in_scsm0 block_id super_body  in
+
+
+  let code =
   match time_source, sine_type with
-  | "Use simulation time", "Time based" ->
-    if bias="0" then (
-       let scicos_parameters = (Si "M", Sv amplitude), 
-                               [Si "F", Sv frequency ;
-                                Si "P", Sv phase ] in
-       list [
-         Instantiate_block (block_id, scicos_block_type);
-         Set_block_parameters (block_id, scicos_parameters);
-       ]
-                    )
+  | "Use simulation time", "Time based" -> 
+    if bias="0" then 
+      match sample_time with
+      | "0" -> list (time_source_generator block_id)
+      | ty ->  sample_time_source_generator ty
+                    
     else (
       Say.warning
         "Sin Simulink block translation: \
          non zero bias not yet supported";
       Genr_not_yet_translated.genr block_id desc
          )
-
+    
   | "Use simulation time", "Sample based" ->
     Say.warning
       "Sin Simulink block translation: \
@@ -79,10 +124,12 @@ let genr block_id desc =
     Genr_not_yet_translated.genr block_id desc
 
  | t1, t2 ->
-    Say.warning
+    (Say.warning
        (Printf.sprintf "Sin Simulink block translation: \
        time source %s or sine type %s not yet implemented" t1 t2);
-    Genr_not_yet_translated.genr block_id desc    
+    Genr_not_yet_translated.genr block_id desc)    in
+
+ code
 ;;
 
 (*

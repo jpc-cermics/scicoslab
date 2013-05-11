@@ -729,7 +729,7 @@ Model {
       BlockType		      StateSpace
       Name		      "Furuta Pendulum"
       Position		      [600, 108, 660, 142]
-      A			      "[0 1 0 0;   0 -b_c/J -(m_p*g*l_c/J) 0;   0 0 0 1;   0 (l_c*b_c)/(l_p*J) (g/l_p)+(m_p*g*l_c^2)/(J*l"
+      A			      "[0 1 0 0;    0 -b_c/J -(m_p*g*l_c/J) 0   0 0 0 1   0 (l_c*b_c)/(l_p*J) (g/l_p)+(m_p*g*l_c^2)/(J*l"
       "_p) 0]"
       B			      "[0;1/J;0;-l_c/(l_p*J)]"
       C			      "eye(4)"

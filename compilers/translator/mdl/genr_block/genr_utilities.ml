@@ -404,6 +404,7 @@ let scicos_block_type_for = function
   | Explicit_block_type DiscreteTransferFcn
   | Explicit_block_type DiscreteZeroPole -> Sbt "DLR"
   | Explicit_block_type Display -> Sbt "AFFICH_m"
+  | Explicit_block_type DotProduct -> Sbt "MATMUL"
   | Explicit_block_type Fcn -> Sbt "EXPRESSION"
   | Explicit_block_type From -> Sbt "FROM"
   | Explicit_block_type FromWorkspace -> Sbt "FROMWSB"
@@ -455,8 +456,6 @@ let scicos_block_type_for = function
 
        DeadZone | DiscreteFir | DiscreteIntegrator |
        DiscreteStateSpace |
-
-       DotProduct |
 
        ElementaryMath | EnablePort |
 
@@ -519,6 +518,7 @@ let scicos_block_type_for = function
   | Explicit_block_source_type "Compare To Zero" -> Sbt "RELATIONALOP"
   | Explicit_block_source_type "DFlipFlop" -> Sbt "DFLIPFLOP"
   | Explicit_block_source_type "DLatch" -> Sbt "DLATCH"
+  | Explicit_block_source_type "Dot Product" -> Sbt  "MATMUL"
   | Explicit_block_source_type "Ramp" -> Sbt "RAMP"
   | Explicit_block_source_type "JKFlipFlop" -> Sbt "JKFLIPFLOP"
   | Explicit_block_source_type "Manual Switch" -> Sbt "TKSWITCH"
