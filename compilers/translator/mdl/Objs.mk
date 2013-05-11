@@ -302,6 +302,7 @@ GENR_BLOCK_BYT_OBJS=\
  $(GENR_BLOCK_DIR)/genr_uniform_random_number.cmo\
  $(GENR_BLOCK_DIR)/genr_relational_operator.cmo\
  $(GENR_BLOCK_DIR)/genr_saturate.cmo\
+ $(GENR_BLOCK_DIR)/genr_signal_generator.cmo\
  $(GENR_BLOCK_DIR)/genr_sin.cmo\
  $(GENR_BLOCK_DIR)/genr_scope.cmo\
  $(GENR_BLOCK_DIR)/genr_stop.cmo\

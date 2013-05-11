@@ -1,6 +1,6 @@
 Model {
   Name			  "bd_par_auto2"
-  Version		  4.1.1
+  Version		  4.1
   SampleTimeColors	  off
   LibraryLinkDisplay	  "all"
   WideLines		  off

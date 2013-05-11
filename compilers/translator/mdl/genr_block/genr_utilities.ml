@@ -429,6 +429,7 @@ let scicos_block_type_for = function
   | Explicit_block_type Relay -> Sbt "HYSTHERESIS"
   | Explicit_block_type Scope -> Sbt "CSCOPE"
   | Explicit_block_type Saturate -> Sbt "SATURATION"
+  | Explicit_block_type SignalGenerator -> Sbt "GENSIN_f"
   | Explicit_block_type Signum -> Sbt "SIGNUM"
   | Explicit_block_type Sin -> Sbt "GENSIN_f"
   | Explicit_block_type Step -> Sbt "STEP_FUNC"
@@ -484,7 +485,7 @@ let scicos_block_type_for = function
        S_Function | SampleTimeMath | Selector | Sensor |
 
        SignalConversion |
-       SignalFromWorkspace | SignalGenerator | SignalSpecification |
+       SignalFromWorkspace | SignalSpecification |
        SignalToWorkspace |
        SignalViewerScope |
 
