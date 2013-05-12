@@ -31,13 +31,6 @@ SignalGenerator  http://www.mathworks.com/help/simulink/slref/signalgenerator.ht
 //TimeSource = "Use simulation time"
 
 Alan -> to develop in Scicos
-Band-Limited White Noise  http://www.mathworks.com/help/simulink/slref/bandlimitedwhitenoise.html
-//Cov = "1"
-//Ts = "0.1"
-//seed = "[23341]"
-//VectorParams1D = "on"
-
-Alan -> to develop in Scicos
 CombinatorialLogic   http://www.mathworks.com/help/simulink/slref/combinatoriallogic.html
 //SampleTime = "-1"
 //TruthTable = "[0 1;0 1;1 0;0 1;1 0;0 1;1 0;1 0]"
@@ -50,18 +43,6 @@ and no u at all in case of a simple function call such as "sin".
 Note that the expression can not define a variable.
 
 Alan -> to develop in Scicos
-"simulink/Sources/Band-Limited\nWhite Noise" (Reference)
-//Cov = "NP"
-//Ts = "Ts"
-//seed = "[23341]"
-//VectorParams1D = "1"
-
-Quantizer
-//SampleTime = "Ts"
-//LinearizeAsGain = "1"
-//QuantizationInterval = "2^-N"
-
-Alan -> to develop in Scicos
 "Saturation\nDynamic"    http://www.mathworks.com/help/simulink/slref/saturationdynamic.html
 //OutDataTypeStr = "Inherit: Same as second input"
 //OutScaling = "2^-10"
@@ -72,42 +53,6 @@ Alan -> to develop in Scicos
 //OutputDataTypeScalingMode = "Same as second input"
 //LockScale = "off"
 //DoSatur = "off"
-
-DiscretePulseGenerator   http://faculty.petra.ac.id/resmana/private/matlab-help/toolbox/simulink/discretepulsegenerator.html
-//SampleTime = "0.01"
-//Amplitude = "1"
-//PulseType = "Sample based"
-//PulseWidth = "20"
-//PhaseDelay = "0"
-//VectorParams1D = "1"
-//Period = "40"
-//TimeSource = "Use simulation time"
-
-Alan -> to develop in Scicos ?
-Selector  http://www.mathworks.com/help/simulink/slref/selector.html
-//SampleTime = "-1"
-//IndexOptions = "Index vector (dialog)"
-//Indices = "1"
-//OutputSizes = "1"
-//NumberOfDimensions = "1"
-//InputPortWidth = "5"
-//IndexMode = "One-based"
-
-Alan -> to develop in Scicos
-Math
-//SampleTime = "-1"
-//SaturateOnIntegerOverflow = "1"
-//Operator = "sqrt"
-//OutputSignalType = "auto"
-//RndMeth = "Floor"
-//OutMax = "[]"
-//OutMin = "[]"
-//LockScale = "0"
-
-Trigonometry
-//SampleTime = "-1"
-//Operator = "sin"
-//OutputSignalType = "auto"
 
 Probe --> ??
 Alan could explore that block ?
@@ -144,19 +89,6 @@ Alan -> to develop in Scicos
 //ICPrevScaledInput = "0.0"
 //LockScale = "0"
 //DoSatur = "0"
-
-Alan -> to develop in Scicos
-"simulink/Sources/Repeating\nSequence\nStair"
-//OutDataTypeStr = "double"
-//OutScaling = "2^-12"
-//OutDataType = "fixdt(0,8)"
-//OutValues = "[1 2 3 4 5].''"
-//ConRadixGroup = "Best Precision: Vector-wise"
-//OutMax = "[]"
-//OutMin = "[]"
-//OutputDataTypeScalingMode = "double"
-//tsamp = "1"
-//LockScale = "0"
 
 We have assumed that the following blocks exist in Scicos:
     "Checks_DGap";
@@ -218,22 +150,8 @@ Same for S-Function. Example:
 
 III- Errors
 
-$ ./show_schema.sh ../test_data/explicit/project1.mdl
-Includes are found in ./../test_data/
-simport warning: an annotation without text was dropped
-simport warning: Line directed without source was dropped
-simport warning: Line directed without source was dropped
-simport: fatal error, Mdl_split: explicit branch without destination
-Fatal error: exception Failure("Mdl_split: explicit branch without destination")
-
-
-Fatal error: exception Failure("Sin Simulink block translation: "Time Based" type not yet implemented")
-
 Fatal error:  "identifier InitialOutput was not found in the block" in SysUpr.mdl
 
-> ~/scicoslab/compilers/translator/mdl/scicoslabAPI
-$ ../simport -I ../ ../test_data/explicit/BEST_Default_Program_Simulink_07_23_12.mdl
-Fatal error: exception Parsing.Parse_error
 
 $ ./show_schema.sh ../test_data/explicit/HalfCarSuspensionModel02.mdl
 Includes are found in ./../test_data/
@@ -245,5 +163,6 @@ Lookup block type used to have a parameter named OutputValues. This has
 changed to Table, so old mdl files refer to OutputValues which no longer
 exists. A solution to support both would be to test the presence of these
 parameters in the genr_lookup and translate accordingly.
+Other blocks such as Selector have also changed their parameters over time.
 
-
+The "tag" scicos parameter in blocks Goto, From and GotoTagVisibility come from the Simulink parameter "GotoTag" in Genr_aliases.ml. But "tag" must be placed inside double-quotes. For example if the GotoTag is V then tag must be "V". Need a function encapsulate the parameter from Simulink into double-quotes. 
