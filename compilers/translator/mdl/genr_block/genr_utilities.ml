@@ -392,6 +392,7 @@ open Mdl_block_types;;
 
 let scicos_block_type_for = function
   | Explicit_block_type Abs -> Sbt "ABS_VALUEi"
+  | Explicit_block_type Backlash -> Sbt "BACKLASH"
   | Explicit_block_type Clock -> Sbt "TIME_f"
   | Explicit_block_type Constant -> Sbt "CONST_m"
   | Explicit_block_type DataTypeConversion -> Sbt "CONVERT"
@@ -430,6 +431,7 @@ let scicos_block_type_for = function
   | Explicit_block_type Relay -> Sbt "HYSTHERESIS"
   | Explicit_block_type Scope -> Sbt "CSCOPE"
   | Explicit_block_type Saturate -> Sbt "SATURATION"
+  | Explicit_block_type Selector -> Sbt "EXTRACTOR"
   | Explicit_block_type SignalGenerator -> Sbt "GENSIN_f"
   | Explicit_block_type Signum -> Sbt "SIGNUM"
   | Explicit_block_type Sin -> Sbt "GENSIN_f"
@@ -449,7 +451,7 @@ let scicos_block_type_for = function
   | Explicit_block_type (
        ActionPort | Actuator | Assertion | Assignment |
 
-       Backlash | Bias |
+       Bias |
        BusAssignment | BusCreator | BusSelector | BusToVector |
 
        CombinatorialLogic | ComplexToMagnitudeAngle | ComplexToRealImag |
@@ -484,7 +486,7 @@ let scicos_block_type_for = function
        RealImagToComplex | Reference |
        Reshape | Rounding |
 
-       S_Function | SampleTimeMath | Selector | Sensor |
+       S_Function | SampleTimeMath | Sensor |
 
        SignalConversion |
        SignalFromWorkspace | SignalSpecification |

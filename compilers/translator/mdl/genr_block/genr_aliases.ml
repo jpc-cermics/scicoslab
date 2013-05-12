@@ -518,6 +518,16 @@ add_scicos_translation
   []
 ;;
 
+(** Simulink block [Algebraic Constraint] *)
+add_scicos_translation
+  (simulink_block_source_type "Algebraic Constraint")
+  [
+    (Scicos_arg "x0", Simulink_arg "z0");
+  ]
+  []
+;;
+
+
 (*
  Local Variables:
   compile-command: "cd ..; make"
