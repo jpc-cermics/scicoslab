@@ -418,6 +418,7 @@ let scicos_block_type_for = function
   | Explicit_block_type Logic -> Sbt "LOGICAL_OP"
   | Explicit_block_type Lookup -> Sbt "LOOKUP_c"
   | Explicit_block_type Lookup2D -> Sbt "LOOKUP2D"
+  | Explicit_block_type Math -> Sbt "EXPBLK_m"
   | Explicit_block_type Merge -> Sbt "NRMSOM_f"
   | Explicit_block_type MinMax -> Sbt "MAXMIN"
   | Explicit_block_type MultiPortSwitch -> Sbt "M_SWITCH"
@@ -475,7 +476,7 @@ let scicos_block_type_for = function
 
        M_S_Function | MATLABFcn |
 
-       MagnitudeAngleToComplex | Math |
+       MagnitudeAngleToComplex |
        Memory | ModelReference |
 
        PMComponent | PMIOPort |

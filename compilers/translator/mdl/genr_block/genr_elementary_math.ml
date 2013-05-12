@@ -42,6 +42,13 @@ let genr block_id genr_info =
       Set_block_parameters (block_id, scicos_parameters);
     ]
 
+  | "10^u"  ->  
+    let scicos_parameters = (Si "a", Sv "10"), [] in
+    list [
+      Instantiate_block (block_id, Sbt "EXPBLK_m");
+      Set_block_parameters (block_id, scicos_parameters);
+    ]
+
   | "Log"  ->  
     let scicos_parameters = (Si "a", Sv "exp(0)"), [] in
     list [

@@ -297,6 +297,7 @@ GENR_BLOCK_BYT_OBJS=\
  $(GENR_BLOCK_DIR)/genr_logic.cmo\
  $(GENR_BLOCK_DIR)/genr_lookup.cmo\
  $(GENR_BLOCK_DIR)/genr_lookup2d.cmo\
+ $(GENR_BLOCK_DIR)/genr_math.cmo\
  $(GENR_BLOCK_DIR)/genr_merge.cmo\
  $(GENR_BLOCK_DIR)/genr_min_max.cmo\
  $(GENR_BLOCK_DIR)/genr_mport_switch.cmo\
