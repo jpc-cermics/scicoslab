@@ -525,10 +525,12 @@ let scicos_block_type_for = function
   | Explicit_block_source_type "DLatch" -> Sbt "DLATCH"
   | Explicit_block_source_type "Dot Product" -> Sbt  "MATMUL"
   | Explicit_block_source_type "Ramp" -> Sbt "RAMP"
+  | Explicit_block_source_type "Repeating table" -> Sbt "CURVE_c"
   | Explicit_block_source_type "JKFlipFlop" -> Sbt "JKFLIPFLOP"
   | Explicit_block_source_type "Manual Switch" -> Sbt "TKSWITCH"
   | Explicit_block_source_type "Split" -> Sbt "SPLIT_f"
   | Explicit_block_source_type "SRFlipFlop" -> Sbt "SRFLIPFLOP"
+  | Explicit_block_source_type "XY scope." -> Sbt "CSCOPXY"
 
   | Explicit_block_source_type ty ->
     if ty = Mdl_translation.not_yet_translated_block_name then
