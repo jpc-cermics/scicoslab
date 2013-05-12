@@ -424,6 +424,7 @@ let scicos_block_type_for = function
   | Explicit_block_type Mux -> Sbt "MUX"
   | Explicit_block_type Outport -> Sbt "OUT_f"
   | Explicit_block_type Product -> Sbt "PRODUCT"
+  | Explicit_block_type Quantizer -> Sbt "QUANT_f"
   | Explicit_block_type RandomNumber
   | Explicit_block_type UniformRandomNumber -> Sbt "RAND_m"
   | Explicit_block_type RateLimiter -> Sbt "RATELIMITER"
@@ -479,8 +480,6 @@ let scicos_block_type_for = function
 
        PMComponent | PMIOPort |
        PermuteDimensions | Polyval | PreLookup | Probe |
-
-       Quantizer |
 
        RateTransition |
        RealImagToComplex | Reference |

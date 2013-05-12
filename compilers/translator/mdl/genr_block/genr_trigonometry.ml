@@ -77,7 +77,7 @@ let genr block_id genr_info =
       add_link_in_scsm0 samphold_name 1 trigonometry_name 1 [];
       add_link_in_scsm0 trigonometry_name 1 out_port_name 1 [];
       Genr_utilities.add_event_link_in_scsm0
-        sample_clock_name 1 trigonometry_name 1 [];
+        sample_clock_name 1 samphold_name 1 [];
     ] in
 
     let super_body = [
