@@ -425,6 +425,7 @@ let scicos_block_type_for = function
   | Explicit_block_type Product -> Sbt "PRODUCT"
   | Explicit_block_type RandomNumber
   | Explicit_block_type UniformRandomNumber -> Sbt "RAND_m"
+  | Explicit_block_type RateLimiter -> Sbt "RATELIMITER"
   | Explicit_block_type RelationalOperator -> Sbt "RELATIONALOP"
   | Explicit_block_type Relay -> Sbt "HYSTHERESIS"
   | Explicit_block_type Scope -> Sbt "CSCOPE"
@@ -478,7 +479,7 @@ let scicos_block_type_for = function
 
        Quantizer |
 
-       RateLimiter | RateTransition |
+       RateTransition |
        RealImagToComplex | Reference |
        Reshape | Rounding |
 

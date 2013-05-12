@@ -507,6 +507,17 @@ add_scicos_translation
   []
 ;;
 
+
+(** Simulink block [RateLimiter] *)
+add_scicos_translation
+  (simulink_block_type Mdl_block_types.RateLimiter)
+  [
+    (Scicos_arg "maxp", Simulink_arg "RisingSlewLimit");
+    (Scicos_arg "minp", Simulink_arg "FallingSlewLimit");
+  ]
+  []
+;;
+
 (*
  Local Variables:
   compile-command: "cd ..; make"
