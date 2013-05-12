@@ -280,6 +280,7 @@ GENR_BLOCK_BYT_OBJS=\
  $(GENR_BLOCK_DIR)/genr_not_yet_translated.cmo\
  $(GENR_BLOCK_DIR)/genr_aliases.cmo\
  $(GENR_BLOCK_DIR)/genr_abs.cmo\
+ $(GENR_BLOCK_DIR)/genr_backlash.cmo\
  $(GENR_BLOCK_DIR)/genr_compare_to_constant.cmo\
  $(GENR_BLOCK_DIR)/genr_compare_to_zero.cmo\
  $(GENR_BLOCK_DIR)/genr_data_type_conversion.cmo\
@@ -288,6 +289,7 @@ GENR_BLOCK_BYT_OBJS=\
  $(GENR_BLOCK_DIR)/genr_discrete_transfer_fcn.cmo\
  $(GENR_BLOCK_DIR)/genr_discrete_filter.cmo\
  $(GENR_BLOCK_DIR)/genr_dot_product.cmo\
+ $(GENR_BLOCK_DIR)/genr_elementary_math.cmo\
  $(GENR_BLOCK_DIR)/mdl_to_fcn_expression.cmo\
  $(GENR_BLOCK_DIR)/genr_fcn.cmo\
  $(GENR_BLOCK_DIR)/genr_from_workspace.cmo\

@@ -441,6 +441,7 @@ let scicos_block_type_for = function
   | Explicit_block_type ToWorkspace -> Sbt "TOWS_c"
   | Explicit_block_type TransferFcn -> Sbt "CLR"
   | Explicit_block_type TransportDelay -> Sbt "TIME_DELAY"
+  | Explicit_block_type ElementaryMath -> Sbt "TrigFun"
   | Explicit_block_type Trigonometry -> Sbt "TrigFun"
   | Explicit_block_type UnitDelay -> Sbt "DOLLAR_m"
   | Explicit_block_type ZeroOrderHold -> Sbt "SAMPHOLD_m"
@@ -459,7 +460,7 @@ let scicos_block_type_for = function
        DeadZone | DiscreteFir | DiscreteIntegrator |
        DiscreteStateSpace |
 
-       ElementaryMath | EnablePort |
+       EnablePort |
 
        ForIterator | FrameConversion | FromFile |
 
@@ -516,6 +517,7 @@ let scicos_block_type_for = function
   | Explicit_block_source_type "Checks_SMax" -> Sbt "Checks_SMax"
   | Explicit_block_source_type "Checks_SRange" -> Sbt "Checks_SRange"
 
+  | Explicit_block_source_type "Algebraic Constraint" -> Sbt "CONSTRAINT_c"
   | Explicit_block_source_type "Compare To Constant" -> Sbt "RELATIONALOP"
   | Explicit_block_source_type "Compare To Zero" -> Sbt "RELATIONALOP"
   | Explicit_block_source_type "DFlipFlop" -> Sbt "DFLIPFLOP"
