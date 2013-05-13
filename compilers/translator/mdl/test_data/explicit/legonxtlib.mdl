@@ -1,0 +1,2245 @@
+Library {
+  Name			  "legonxtlib"
+  Version		  8.0
+  MdlSubVersion		  0
+  SavedCharacterEncoding  "US-ASCII"
+  LibraryType		  "BlockLibrary"
+  SaveDefaultBlockParams  on
+  ScopeRefreshTime	  0.035000
+  OverrideScopeRefreshTime on
+  DisableAllScopes	  off
+  FPTRunName		  "Active"
+  MaxMDLFileLineLength	  120
+  PreSaveFcn		  "realtime.internal.setBlockPositions(gcs, 'LEGO MINDSTORMS NXT', 2011, 3);"
+  Object {
+    $PropName		    "BdWindowsInfo"
+    $ObjectID		    1
+    $ClassName		    "Simulink.BDWindowsInfo"
+    Object {
+      $PropName		      "WindowsInfo"
+      $ObjectID		      2
+      $ClassName	      "Simulink.WindowInfo"
+      IsActive		      [1]
+      Location		      [100.0, 100.0, 560.0, 770.0]
+      Object {
+	$PropName		"ModelBrowserInfo"
+	$ObjectID		3
+	$ClassName		"Simulink.ModelBrowserInfo"
+	Visible			[0]
+	DockPosition		"Left"
+	Width			[50]
+	Height			[50]
+	Filter			[11]
+      }
+      Object {
+	$PropName		"ExplorerBarInfo"
+	$ObjectID		4
+	$ClassName		"Simulink.ExplorerBarInfo"
+	Visible			[0]
+      }
+      Object {
+	$PropName		"EditorsInfo"
+	$ObjectID		5
+	$ClassName		"Simulink.EditorInfo"
+	IsActive		[1]
+	ViewObjType		"SimulinkTopLevel"
+	LoadSaveID		"0"
+	Extents			[524.0, 698.0]
+	ZoomFactor		[1.0]
+	Offset			[0.0, 0.0]
+      }
+    }
+  }
+  Created		  "Mon Feb 14 15:11:57 2011"
+  Creator		  "The MathWorks Inc."
+  UpdateHistory		  "UpdateHistoryNever"
+  ModifiedDateFormat	  "%<Auto>"
+  LastModifiedDate	  "Tue Jul 24 12:06:19 2012"
+  RTWModifiedTimeStamp	  265032379
+  ModelVersionFormat	  "1.%<AutoIncrement:274>"
+  ConfigurationManager	  "None"
+  SampleTimeColors	  off
+  SampleTimeAnnotations	  off
+  LibraryLinkDisplay	  "none"
+  WideLines		  off
+  ShowLineDimensions	  off
+  ShowPortDataTypes	  off
+  ShowDesignRanges	  off
+  ShowLoopsOnError	  on
+  IgnoreBidirectionalLines off
+  ShowStorageClass	  off
+  ShowTestPointIcons	  on
+  ShowSignalResolutionIcons on
+  ShowViewerIcons	  on
+  SortedOrder		  off
+  ExecutionContextIcon	  off
+  ShowLinearizationAnnotations on
+  BlockNameDataTip	  off
+  BlockParametersDataTip  off
+  BlockDescriptionStringDataTip	off
+  ToolBar		  off
+  StatusBar		  off
+  BrowserShowLibraryLinks off
+  BrowserLookUnderMasks	  off
+  SimulationMode	  "normal"
+  LinearizationMsg	  "none"
+  Profile		  off
+  ParamWorkspaceSource	  "MATLABWorkspace"
+  RecordCoverage	  off
+  CovSaveName		  "covdata"
+  CovMetricSettings	  "dw"
+  CovNameIncrementing	  off
+  CovHtmlReporting	  on
+  CovForceBlockReductionOff on
+  covSaveCumulativeToWorkspaceVar on
+  CovSaveSingleToWorkspaceVar on
+  CovCumulativeReport	  off
+  CovReportOnPause	  on
+  CovModelRefEnable	  "Off"
+  CovExternalEMLEnable	  off
+  ExtModeBatchMode	  off
+  ExtModeEnableFloating	  on
+  ExtModeTrigType	  "manual"
+  ExtModeTrigMode	  "normal"
+  ExtModeTrigPort	  "1"
+  ExtModeTrigElement	  "any"
+  ExtModeTrigDuration	  1000
+  ExtModeTrigDurationFloating "auto"
+  ExtModeTrigHoldOff	  0
+  ExtModeTrigDelay	  0
+  ExtModeTrigDirection	  "rising"
+  ExtModeTrigLevel	  0
+  ExtModeArchiveMode	  "off"
+  ExtModeAutoIncOneShot	  off
+  ExtModeIncDirWhenArm	  off
+  ExtModeAddSuffixToVar	  off
+  ExtModeWriteAllDataToWs off
+  ExtModeArmWhenConnect	  on
+  ExtModeSkipDownloadWhenConnect off
+  ExtModeLogAll		  on
+  ExtModeAutoUpdateStatusClock on
+  ShowModelReferenceBlockVersion off
+  ShowModelReferenceBlockIO off
+  Array {
+    Type		    "Handle"
+    Dimension		    1
+    Simulink.ConfigSet {
+      $ObjectID		      6
+      Version		      "1.12.1"
+      Array {
+	Type			"Handle"
+	Dimension		8
+	Simulink.SolverCC {
+	  $ObjectID		  7
+	  Version		  "1.12.1"
+	  StartTime		  "0.0"
+	  StopTime		  "10.0"
+	  AbsTol		  "auto"
+	  FixedStep		  "auto"
+	  InitialStep		  "auto"
+	  MaxNumMinSteps	  "-1"
+	  MaxOrder		  5
+	  ZcThreshold		  "auto"
+	  ConsecutiveZCsStepRelTol "10*128*eps"
+	  MaxConsecutiveZCs	  "1000"
+	  ExtrapolationOrder	  4
+	  NumberNewtonIterations  1
+	  MaxStep		  "auto"
+	  MinStep		  "auto"
+	  MaxConsecutiveMinStep	  "1"
+	  RelTol		  "1e-3"
+	  SolverMode		  "Auto"
+	  EnableConcurrentExecution off
+	  ConcurrentTasks	  off
+	  Solver		  "ode45"
+	  SolverName		  "ode45"
+	  SolverJacobianMethodControl "auto"
+	  ShapePreserveControl	  "DisableAll"
+	  ZeroCrossControl	  "UseLocalSettings"
+	  ZeroCrossAlgorithm	  "Nonadaptive"
+	  AlgebraicLoopSolver	  "TrustRegion"
+	  SolverResetMethod	  "Fast"
+	  PositivePriorityOrder	  off
+	  AutoInsertRateTranBlk	  off
+	  SampleTimeConstraint	  "Unconstrained"
+	  InsertRTBMode		  "Whenever possible"
+	}
+	Simulink.DataIOCC {
+	  $ObjectID		  8
+	  Version		  "1.12.1"
+	  Decimation		  "1"
+	  ExternalInput		  "[t, u]"
+	  FinalStateName	  "xFinal"
+	  InitialState		  "xInitial"
+	  LimitDataPoints	  on
+	  MaxDataPoints		  "1000"
+	  LoadExternalInput	  off
+	  LoadInitialState	  off
+	  SaveFinalState	  off
+	  SaveCompleteFinalSimState off
+	  SaveFormat		  "Array"
+	  SignalLoggingSaveFormat "ModelDataLogs"
+	  SaveOutput		  on
+	  SaveState		  off
+	  SignalLogging		  on
+	  DSMLogging		  on
+	  InspectSignalLogs	  off
+	  SaveTime		  on
+	  ReturnWorkspaceOutputs  off
+	  StateSaveName		  "xout"
+	  TimeSaveName		  "tout"
+	  OutputSaveName	  "yout"
+	  SignalLoggingName	  "logsout"
+	  DSMLoggingName	  "dsmout"
+	  OutputOption		  "RefineOutputTimes"
+	  OutputTimes		  "[]"
+	  ReturnWorkspaceOutputsName "out"
+	  Refine		  "1"
+	}
+	Simulink.OptimizationCC {
+	  $ObjectID		  9
+	  Version		  "1.12.1"
+	  Array {
+	    Type		    "Cell"
+	    Dimension		    8
+	    Cell		    "BooleansAsBitfields"
+	    Cell		    "PassReuseOutputArgsAs"
+	    Cell		    "PassReuseOutputArgsThreshold"
+	    Cell		    "ZeroExternalMemoryAtStartup"
+	    Cell		    "ZeroInternalMemoryAtStartup"
+	    Cell		    "OptimizeModelRefInitCode"
+	    Cell		    "NoFixptDivByZeroProtection"
+	    Cell		    "UseSpecifiedMinMax"
+	    PropName		    "DisabledProps"
+	  }
+	  BlockReduction	  on
+	  BooleanDataType	  on
+	  ConditionallyExecuteInputs on
+	  InlineParams		  off
+	  UseIntDivNetSlope	  off
+	  UseFloatMulNetSlope	  off
+	  UseSpecifiedMinMax	  off
+	  InlineInvariantSignals  off
+	  OptimizeBlockIOStorage  on
+	  BufferReuse		  on
+	  EnhancedBackFolding	  off
+	  StrengthReduction	  off
+	  ExpressionFolding	  on
+	  BooleansAsBitfields	  off
+	  BitfieldContainerType	  "uint_T"
+	  EnableMemcpy		  on
+	  MemcpyThreshold	  64
+	  PassReuseOutputArgsAs	  "Structure reference"
+	  ExpressionDepthLimit	  2147483647
+	  FoldNonRolledExpr	  on
+	  LocalBlockOutputs	  on
+	  RollThreshold		  5
+	  SystemCodeInlineAuto	  off
+	  StateBitsets		  off
+	  DataBitsets		  off
+	  UseTempVars		  off
+	  ZeroExternalMemoryAtStartup on
+	  ZeroInternalMemoryAtStartup on
+	  InitFltsAndDblsToZero	  off
+	  NoFixptDivByZeroProtection off
+	  EfficientFloat2IntCast  off
+	  EfficientMapNaN2IntZero on
+	  OptimizeModelRefInitCode off
+	  LifeSpan		  "inf"
+	  MaxStackSize		  "Inherit from target"
+	  BufferReusableBoundary  on
+	  SimCompilerOptimization "Off"
+	  AccelVerboseBuild	  off
+	  ParallelExecutionInRapidAccelerator on
+	}
+	Simulink.DebuggingCC {
+	  $ObjectID		  10
+	  Version		  "1.12.1"
+	  RTPrefix		  "error"
+	  ConsistencyChecking	  "none"
+	  ArrayBoundsChecking	  "none"
+	  SignalInfNanChecking	  "none"
+	  SignalRangeChecking	  "none"
+	  ReadBeforeWriteMsg	  "UseLocalSettings"
+	  WriteAfterWriteMsg	  "UseLocalSettings"
+	  WriteAfterReadMsg	  "UseLocalSettings"
+	  AlgebraicLoopMsg	  "warning"
+	  ArtificialAlgebraicLoopMsg "warning"
+	  SaveWithDisabledLinksMsg "warning"
+	  SaveWithParameterizedLinksMsg	"warning"
+	  CheckSSInitialOutputMsg on
+	  UnderspecifiedInitializationDetection	"Classic"
+	  MergeDetectMultiDrivingBlocksExec "none"
+	  CheckExecutionContextPreStartOutputMsg off
+	  CheckExecutionContextRuntimeOutputMsg	off
+	  SignalResolutionControl "UseLocalSettings"
+	  BlockPriorityViolationMsg "warning"
+	  MinStepSizeMsg	  "warning"
+	  TimeAdjustmentMsg	  "none"
+	  MaxConsecutiveZCsMsg	  "error"
+	  MaskedZcDiagnostic	  "warning"
+	  IgnoredZcDiagnostic	  "warning"
+	  SolverPrmCheckMsg	  "warning"
+	  InheritedTsInSrcMsg	  "warning"
+	  DiscreteInheritContinuousMsg "warning"
+	  MultiTaskDSMMsg	  "error"
+	  MultiTaskCondExecSysMsg "error"
+	  MultiTaskRateTransMsg	  "error"
+	  SingleTaskRateTransMsg  "none"
+	  TasksWithSamePriorityMsg "warning"
+	  SigSpecEnsureSampleTimeMsg "warning"
+	  CheckMatrixSingularityMsg "none"
+	  IntegerOverflowMsg	  "warning"
+	  Int32ToFloatConvMsg	  "warning"
+	  ParameterDowncastMsg	  "error"
+	  ParameterOverflowMsg	  "error"
+	  ParameterUnderflowMsg	  "none"
+	  ParameterPrecisionLossMsg "warning"
+	  ParameterTunabilityLossMsg "warning"
+	  FixptConstUnderflowMsg  "none"
+	  FixptConstOverflowMsg	  "none"
+	  FixptConstPrecisionLossMsg "none"
+	  UnderSpecifiedDataTypeMsg "none"
+	  UnnecessaryDatatypeConvMsg "none"
+	  VectorMatrixConversionMsg "none"
+	  InvalidFcnCallConnMsg	  "error"
+	  FcnCallInpInsideContextMsg "UseLocalSettings"
+	  SignalLabelMismatchMsg  "none"
+	  UnconnectedInputMsg	  "warning"
+	  UnconnectedOutputMsg	  "warning"
+	  UnconnectedLineMsg	  "warning"
+	  SFcnCompatibilityMsg	  "none"
+	  FrameProcessingCompatibilityMsg "warning"
+	  UniqueDataStoreMsg	  "none"
+	  BusObjectLabelMismatch  "warning"
+	  RootOutportRequireBusObject "warning"
+	  AssertControl		  "UseLocalSettings"
+	  EnableOverflowDetection off
+	  ModelReferenceIOMsg	  "none"
+	  ModelReferenceMultiInstanceNormalModeStructChecksumCheck "error"
+	  ModelReferenceVersionMismatchMessage "none"
+	  ModelReferenceIOMismatchMessage "none"
+	  ModelReferenceCSMismatchMessage "none"
+	  UnknownTsInhSupMsg	  "warning"
+	  ModelReferenceDataLoggingMessage "warning"
+	  ModelReferenceSymbolNameMessage "warning"
+	  ModelReferenceExtraNoncontSigs "error"
+	  StateNameClashWarn	  "warning"
+	  SimStateInterfaceChecksumMismatchMsg "warning"
+	  SimStateOlderReleaseMsg "error"
+	  InitInArrayFormatMsg	  "warning"
+	  StrictBusMsg		  "ErrorLevel1"
+	  BusNameAdapt		  "WarnAndRepair"
+	  NonBusSignalsTreatedAsBus "none"
+	  LoggingUnavailableSignals "error"
+	  BlockIODiagnostic	  "none"
+	  SFUnusedDataAndEventsDiag "warning"
+	  SFUnexpectedBacktrackingDiag "warning"
+	  SFInvalidInputDataAccessInChartInitDiag "warning"
+	  SFNoUnconditionalDefaultTransitionDiag "warning"
+	  SFTransitionOutsideNaturalParentDiag "warning"
+	  SFUnconditionalTransitionShadowingDiag "warning"
+	  SFUndirectedBroadcastEventsDiag "warning"
+	  SFTransitionActionBeforeConditionDiag	"warning"
+	}
+	Simulink.HardwareCC {
+	  $ObjectID		  11
+	  Version		  "1.12.1"
+	  ProdBitPerChar	  8
+	  ProdBitPerShort	  16
+	  ProdBitPerInt		  32
+	  ProdBitPerLong	  32
+	  ProdBitPerFloat	  32
+	  ProdBitPerDouble	  64
+	  ProdBitPerPointer	  32
+	  ProdLargestAtomicInteger "Char"
+	  ProdLargestAtomicFloat  "None"
+	  ProdIntDivRoundTo	  "Undefined"
+	  ProdEndianess		  "Unspecified"
+	  ProdWordSize		  32
+	  ProdShiftRightIntArith  on
+	  ProdHWDeviceType	  "32-bit Generic"
+	  TargetBitPerChar	  8
+	  TargetBitPerShort	  16
+	  TargetBitPerInt	  32
+	  TargetBitPerLong	  32
+	  TargetBitPerFloat	  32
+	  TargetBitPerDouble	  64
+	  TargetBitPerPointer	  32
+	  TargetLargestAtomicInteger "Char"
+	  TargetLargestAtomicFloat "None"
+	  TargetShiftRightIntArith on
+	  TargetIntDivRoundTo	  "Undefined"
+	  TargetEndianess	  "Unspecified"
+	  TargetWordSize	  32
+	  TargetTypeEmulationWarnSuppressLevel 0
+	  TargetPreprocMaxBitsSint 32
+	  TargetPreprocMaxBitsUint 32
+	  TargetHWDeviceType	  "Specified"
+	  TargetUnknown		  off
+	  ProdEqTarget		  on
+	}
+	Simulink.ModelReferenceCC {
+	  $ObjectID		  12
+	  Version		  "1.12.1"
+	  UpdateModelReferenceTargets "IfOutOfDateOrStructuralChange"
+	  CheckModelReferenceTargetMessage "error"
+	  EnableParallelModelReferenceBuilds off
+	  ParallelModelReferenceErrorOnInvalidPool on
+	  ParallelModelReferenceMATLABWorkerInit "None"
+	  ModelReferenceNumInstancesAllowed "Multi"
+	  PropagateVarSize	  "Infer from blocks in model"
+	  ModelReferencePassRootInputsByReference on
+	  ModelReferenceMinAlgLoopOccurrences off
+	  PropagateSignalLabelsOutOfModel off
+	  SupportModelReferenceSimTargetCustomCode off
+	}
+	Simulink.SFSimCC {
+	  $ObjectID		  13
+	  Version		  "1.12.1"
+	  SFSimEnableDebug	  on
+	  SFSimOverflowDetection  on
+	  SFSimEcho		  on
+	  SimBlas		  on
+	  SimCtrlC		  on
+	  SimExtrinsic		  on
+	  SimIntegrity		  on
+	  SimUseLocalCustomCode	  off
+	  SimParseCustomCode	  on
+	  SimBuildMode		  "sf_incremental_build"
+	}
+	Simulink.RTWCC {
+	  $BackupClass		  "Simulink.RTWCC"
+	  $ObjectID		  14
+	  Version		  "1.12.1"
+	  Array {
+	    Type		    "Cell"
+	    Dimension		    8
+	    Cell		    "IncludeHyperlinkInReport"
+	    Cell		    "GenerateTraceInfo"
+	    Cell		    "GenerateTraceReport"
+	    Cell		    "GenerateTraceReportSl"
+	    Cell		    "GenerateTraceReportSf"
+	    Cell		    "GenerateTraceReportEml"
+	    Cell		    "GenerateSLWebview"
+	    Cell		    "GenerateCodeMetricsReport"
+	    PropName		    "DisabledProps"
+	  }
+	  SystemTargetFile	  "grt.tlc"
+	  GenCodeOnly		  off
+	  MakeCommand		  "make_rtw"
+	  GenerateMakefile	  on
+	  PackageGeneratedCodeAndArtifacts off
+	  TemplateMakefile	  "grt_default_tmf"
+	  GenerateReport	  off
+	  SaveLog		  off
+	  RTWVerbose		  on
+	  RetainRTWFile		  off
+	  ProfileTLC		  off
+	  TLCDebug		  off
+	  TLCCoverage		  off
+	  TLCAssert		  off
+	  ProcessScriptMode	  "Default"
+	  ConfigurationMode	  "Optimized"
+	  ConfigAtBuild		  off
+	  RTWUseLocalCustomCode	  off
+	  RTWUseSimCustomCode	  off
+	  IncludeHyperlinkInReport off
+	  LaunchReport		  off
+	  PortableWordSizes	  off
+	  GenerateErtSFunction	  off
+	  CreateSILPILBlock	  "None"
+	  CodeExecutionProfiling  off
+	  CodeExecutionProfileVariable "executionProfile"
+	  CodeProfilingSaveOptions "SummaryOnly"
+	  CodeProfilingInstrumentation off
+	  TargetLang		  "C"
+	  IncludeBusHierarchyInRTWFileBlockHierarchyMap	off
+	  IncludeERTFirstTime	  off
+	  GenerateTraceInfo	  off
+	  GenerateTraceReport	  off
+	  GenerateTraceReportSl	  off
+	  GenerateTraceReportSf	  off
+	  GenerateTraceReportEml  off
+	  GenerateCodeInfo	  off
+	  GenerateWebview	  off
+	  GenerateCodeMetricsReport off
+	  GenerateCodeReplacementReport	off
+	  RTWCompilerOptimization "Off"
+	  CheckMdlBeforeBuild	  "Off"
+	  CustomRebuildMode	  "OnUpdate"
+	  Array {
+	    Type		    "Handle"
+	    Dimension		    2
+	    Simulink.CodeAppCC {
+	      $ObjectID		      15
+	      Version		      "1.12.1"
+	      Array {
+		Type			"Cell"
+		Dimension		21
+		Cell			"IgnoreCustomStorageClasses"
+		Cell			"IgnoreTestpoints"
+		Cell			"InsertBlockDesc"
+		Cell			"InsertPolySpaceComments"
+		Cell			"SFDataObjDesc"
+		Cell			"MATLABFcnDesc"
+		Cell			"SimulinkDataObjDesc"
+		Cell			"DefineNamingRule"
+		Cell			"SignalNamingRule"
+		Cell			"ParamNamingRule"
+		Cell			"InlinedPrmAccess"
+		Cell			"CustomSymbolStr"
+		Cell			"CustomSymbolStrGlobalVar"
+		Cell			"CustomSymbolStrType"
+		Cell			"CustomSymbolStrField"
+		Cell			"CustomSymbolStrFcn"
+		Cell			"CustomSymbolStrFcnArg"
+		Cell			"CustomSymbolStrBlkIO"
+		Cell			"CustomSymbolStrTmpVar"
+		Cell			"CustomSymbolStrMacro"
+		Cell			"ReqsInCode"
+		PropName		"DisabledProps"
+	      }
+	      ForceParamTrailComments off
+	      GenerateComments	      on
+	      IgnoreCustomStorageClasses on
+	      IgnoreTestpoints	      off
+	      IncHierarchyInIds	      off
+	      MaxIdLength	      31
+	      PreserveName	      off
+	      PreserveNameWithParent  off
+	      ShowEliminatedStatement off
+	      OperatorAnnotations     off
+	      IncAutoGenComments      off
+	      SimulinkDataObjDesc     off
+	      SFDataObjDesc	      off
+	      MATLABFcnDesc	      off
+	      IncDataTypeInIds	      off
+	      MangleLength	      1
+	      CustomSymbolStrGlobalVar "$R$N$M"
+	      CustomSymbolStrType     "$N$R$M"
+	      CustomSymbolStrField    "$N$M"
+	      CustomSymbolStrFcn      "$R$N$M$F"
+	      CustomSymbolStrFcnArg   "rt$I$N$M"
+	      CustomSymbolStrBlkIO    "rtb_$N$M"
+	      CustomSymbolStrTmpVar   "$N$M"
+	      CustomSymbolStrMacro    "$R$N$M"
+	      DefineNamingRule	      "None"
+	      ParamNamingRule	      "None"
+	      SignalNamingRule	      "None"
+	      InsertBlockDesc	      off
+	      InsertPolySpaceComments off
+	      SimulinkBlockComments   on
+	      MATLABSourceComments    off
+	      EnableCustomComments    off
+	      InternalIdentifier      "Classic"
+	      InlinedPrmAccess	      "Literals"
+	      ReqsInCode	      off
+	      UseSimReservedNames     off
+	    }
+	    Simulink.GRTTargetCC {
+	      $BackupClass	      "Simulink.TargetCC"
+	      $ObjectID		      16
+	      Version		      "1.12.1"
+	      Array {
+		Type			"Cell"
+		Dimension		16
+		Cell			"GeneratePreprocessorConditionals"
+		Cell			"IncludeMdlTerminateFcn"
+		Cell			"CombineOutputUpdateFcns"
+		Cell			"SuppressErrorStatus"
+		Cell			"ERTCustomFileBanners"
+		Cell			"GenerateSampleERTMain"
+		Cell			"GenerateTestInterfaces"
+		Cell			"ModelStepFunctionPrototypeControlCompliant"
+		Cell			"CPPClassGenCompliant"
+		Cell			"MultiInstanceERTCode"
+		Cell			"PurelyIntegerCode"
+		Cell			"SupportComplex"
+		Cell			"SupportAbsoluteTime"
+		Cell			"SupportContinuousTime"
+		Cell			"SupportNonInlinedSFcns"
+		Cell			"PortableWordSizes"
+		PropName		"DisabledProps"
+	      }
+	      TargetFcnLib	      "ansi_tfl_table_tmw.mat"
+	      TargetLibSuffix	      ""
+	      TargetPreCompLibLocation ""
+	      CodeReplacementLibrary  "ANSI_C"
+	      UtilityFuncGeneration   "Auto"
+	      ERTMultiwordTypeDef     "System defined"
+	      ERTMultiwordLength      256
+	      MultiwordLength	      2048
+	      GenerateFullHeader      on
+	      GenerateSampleERTMain   off
+	      GenerateTestInterfaces  off
+	      IsPILTarget	      off
+	      ModelReferenceCompliant on
+	      ParMdlRefBuildCompliant on
+	      CompOptLevelCompliant   on
+	      ConcurrentExecutionCompliant on
+	      IncludeMdlTerminateFcn  on
+	      GeneratePreprocessorConditionals "Disable all"
+	      CombineOutputUpdateFcns off
+	      CombineSignalStateStructs	off
+	      SuppressErrorStatus     off
+	      ERTFirstTimeCompliant   off
+	      IncludeFileDelimiter    "Auto"
+	      ERTCustomFileBanners    off
+	      SupportAbsoluteTime     on
+	      LogVarNameModifier      "rt_"
+	      MatFileLogging	      on
+	      MultiInstanceERTCode    off
+	      SupportNonFinite	      on
+	      SupportComplex	      on
+	      PurelyIntegerCode	      off
+	      SupportContinuousTime   on
+	      SupportNonInlinedSFcns  on
+	      SupportVariableSizeSignals off
+	      EnableShiftOperators    on
+	      ParenthesesLevel	      "Nominal"
+	      ModelStepFunctionPrototypeControlCompliant off
+	      CPPClassGenCompliant    off
+	      AutosarCompliant	      off
+	      GRTInterface	      on
+	      UseMalloc		      off
+	      ExtMode		      off
+	      ExtModeStaticAlloc      off
+	      ExtModeTesting	      off
+	      ExtModeStaticAllocSize  1000000
+	      ExtModeTransport	      0
+	      ExtModeMexFile	      "ext_comm"
+	      ExtModeIntrfLevel	      "Level1"
+	      RTWCAPISignals	      off
+	      RTWCAPIParams	      off
+	      RTWCAPIStates	      off
+	      RTWCAPIRootIO	      off
+	      GenerateASAP2	      off
+	    }
+	    PropName		    "Components"
+	  }
+	}
+	PropName		"Components"
+      }
+      Name		      "Configuration"
+      CurrentDlgPage	      "Solver"
+      ConfigPrmDlgPosition     [ 520, 285, 1400, 915 ] 
+    }
+    PropName		    "ConfigurationSets"
+  }
+  ExplicitPartitioning	  off
+  BlockDefaults {
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    NamePlacement	    "normal"
+    FontName		    "Helvetica"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+    ShowName		    on
+    BlockRotation	    0
+    BlockMirror		    off
+  }
+  AnnotationDefaults {
+    HorizontalAlignment	    "center"
+    VerticalAlignment	    "middle"
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    FontName		    "Helvetica"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+    UseDisplayTextAsClickCallback off
+  }
+  LineDefaults {
+    FontName		    "Helvetica"
+    FontSize		    9
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+  }
+  MaskDefaults {
+    SelfModifiable	    "off"
+    IconFrame		    "on"
+    IconOpaque		    "on"
+    RunInitForIconRedraw    "off"
+    IconRotate		    "none"
+    PortRotate		    "default"
+    IconUnits		    "autoscale"
+  }
+  MaskParameterDefaults {
+    Evaluate		    "on"
+    Tunable		    "on"
+    NeverSave		    "off"
+    Internal		    "off"
+    ReadOnly		    "off"
+    Enabled		    "on"
+    Visible		    "on"
+    ToolTip		    "on"
+  }
+  BlockParameterDefaults {
+    Block {
+      BlockType		      DataTypeConversion
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: Inherit via back propagation"
+      LockScale		      off
+      ConvertRealWorld	      "Real World Value (RWV)"
+      RndMeth		      "Zero"
+      SaturateOnIntegerOverflow	on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Inport
+      Port		      "1"
+      OutputFunctionCall      off
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: auto"
+      LockScale		      off
+      BusOutputAsStruct	      off
+      PortDimensions	      "-1"
+      VarSizeSig	      "Inherit"
+      SampleTime	      "-1"
+      SignalType	      "auto"
+      SamplingMode	      "auto"
+      LatchByDelayingOutsideSignal off
+      LatchInputForFeedbackSignals off
+      Interpolate	      on
+    }
+    Block {
+      BlockType		      S-Function
+      FunctionName	      "system"
+      SFunctionModules	      "''"
+      PortCounts	      "[]"
+      SFunctionDeploymentMode off
+    }
+    Block {
+      BlockType		      SubSystem
+      ShowPortLabels	      "FromPortIcon"
+      Permissions	      "ReadWrite"
+      PermitHierarchicalResolution "All"
+      TreatAsAtomicUnit	      off
+      CheckFcnCallInpInsideContextMsg off
+      SystemSampleTime	      "-1"
+      RTWFcnNameOpts	      "Auto"
+      RTWFileNameOpts	      "Auto"
+      RTWMemSecFuncInitTerm   "Inherit from model"
+      RTWMemSecFuncExecute    "Inherit from model"
+      RTWMemSecDataConstants  "Inherit from model"
+      RTWMemSecDataInternal   "Inherit from model"
+      RTWMemSecDataParameters "Inherit from model"
+      SimViewingDevice	      off
+      DataTypeOverride	      "UseLocalSettings"
+      DataTypeOverrideAppliesTo	"AllNumericTypes"
+      MinMaxOverflowLogging   "UseLocalSettings"
+      SFBlockType	      "NONE"
+      Variant		      off
+      GeneratePreprocessorConditionals off
+    }
+  }
+  System {
+    Name		    "legonxtlib"
+    Location		    [100, 100, 660, 870]
+    Open		    on
+    ModelBrowserVisibility  off
+    ModelBrowserWidth	    200
+    ScreenColor		    "white"
+    PaperOrientation	    "landscape"
+    PaperPositionMode	    "auto"
+    PaperType		    "usletter"
+    PaperUnits		    "inches"
+    TiledPaperMargins	    [0.500000, 0.500000, 0.500000, 0.500000]
+    TiledPageScale	    1
+    ShowPageBoundaries	    off
+    ZoomFactor		    "100"
+    ReportName		    "simulink-default.rpt"
+    SIDHighWatermark	    "219"
+    Block {
+      BlockType		      S-Function
+      Name		      "Acceleration Sensor"
+      SID		      "110"
+      Ports		      [0, 3]
+      Position		      [35, 60, 155, 120]
+      ZOrder		      -5
+      InitFcn		      "realtime.validateBlock('LEGO MINDSTORMS NXT', gcbh, 'realtime.internal.legoValidateBlock', get_p"
+      "aram(gcbh, 'MaskType'))"
+      FunctionName	      "nxt_accel_sensor"
+      Parameters	      "portNumber, sampleTime"
+      EnableBusSupport	      off
+      Object {
+	$PropName		"MaskObject"
+	$ObjectID		17
+	$ClassName		"Simulink.Mask"
+	Type			"LEGO MINDSTORMS NXT Acceleration Sensor"
+	Description		"Outputs linear acceleration for three axes. Measures -2g to +2g with approximately 200 counts per g. Se"
+	"lect the NXT brick input port parameter to which this sensor is connected."
+	Help			"eval('realtime.helpView(''LEGO MINDSTORMS NXT'', ''legonxtlibnxtaccelerationsensor'')') \n"
+	Initialization		"realtime.internal.nxtAccelSensorCallback('MaskInitialization');\n"
+	SelfModifiable		"on"
+	Display			"[data, map]=imread('accel_sensor.gif');pic=ind2rgb(data,map);image(pic,[0.32 0.25 0.35 0.55]);\ntext(0.5, "
+	"0.15, 'Port 1', 'horizontalAlignment', 'center');\nport_label('output', 1, 'X');\nport_label('output', 2, 'Y');\nport"
+	"_label('output', 3, 'Z');\ncolor('blue');\ntext(0.65, 0.87, 'LEGO', 'horizontalAlignment', 'left');\n"
+	IconUnits		"normalized"
+	Array {
+	  Type			  "Simulink.MaskParameter"
+	  Dimension		  2
+	  Object {
+	    $ObjectID		    18
+	    Type		    "popup"
+	    Array {
+	      Type		      "Cell"
+	      Dimension		      4
+	      Cell		      "1"
+	      Cell		      "2"
+	      Cell		      "3"
+	      Cell		      "4"
+	      PropName		      "TypeOptions"
+	    }
+	    Name		    "portNumber"
+	    Prompt		    "NXT brick input port:"
+	    Value		    "1"
+	    Tunable		    "off"
+	  }
+	  Object {
+	    $ObjectID		    19
+	    Type		    "edit"
+	    Name		    "sampleTime"
+	    Prompt		    "Sample time:"
+	    Value		    "0.1"
+	    Tunable		    "off"
+	  }
+	  PropName		  "Parameters"
+	}
+      }
+    }
+    Block {
+      BlockType		      S-Function
+      Name		      "Battery"
+      SID		      "21"
+      Ports		      [0, 1]
+      Position		      [190, 60, 310, 120]
+      ZOrder		      -5
+      InitFcn		      "realtime.validateBlock('LEGO MINDSTORMS NXT', gcbh, '')"
+      FunctionName	      "nxt_battery"
+      Parameters	      "sampleTime"
+      EnableBusSupport	      off
+      Object {
+	$PropName		"MaskObject"
+	$ObjectID		20
+	$ClassName		"Simulink.Mask"
+	Type			"LEGO MINDSTORMS NXT Battery"
+	Description		"Outputs battery voltage in millivolts (mV), approximately 9000 mV when fully charged."
+	Help			"eval('realtime.helpView(''LEGO MINDSTORMS NXT'', ''legonxtlibnxtbattery'')') \n"
+	Initialization		"realtime.internal.nxtBatteryCallback('MaskInitialization');\n"
+	SelfModifiable		"on"
+	Display			"[data, map]=imread('battery.gif');pic=ind2rgb(data,map);image(pic,[0.32 0.25 0.35 0.55]);\ncolor('blue');\n"
+	"text(0.65, 0.87, 'LEGO', 'horizontalAlignment', 'left');\ncolor('black');\nport_label('output', 1, '');\n"
+	IconUnits		"normalized"
+	Object {
+	  $PropName		  "Parameters"
+	  $ObjectID		  21
+	  $ClassName		  "Simulink.MaskParameter"
+	  Type			  "edit"
+	  Name			  "sampleTime"
+	  Prompt		  "Sample time:"
+	  Value			  "0.1"
+	  Tunable		  "off"
+	}
+      }
+    }
+    Block {
+      BlockType		      S-Function
+      Name		      "Button"
+      SID		      "18"
+      Ports		      [0, 1]
+      Position		      [190, 145, 310, 205]
+      ZOrder		      -5
+      InitFcn		      "realtime.validateBlock('LEGO MINDSTORMS NXT', gcbh, '')"
+      FunctionName	      "nxt_button"
+      Parameters	      "buttonType, sampleTime"
+      EnableBusSupport	      off
+      Object {
+	$PropName		"MaskObject"
+	$ObjectID		22
+	$ClassName		"Simulink.Mask"
+	Type			"LEGO MINDSTORMS NXT Button"
+	Description		"Outputs the status of the selected button: pressed (1) or not pressed (0)."
+	Help			"eval('realtime.helpView(''LEGO MINDSTORMS NXT'', ''legonxtlibnxtbutton'')') \n"
+	Initialization		"realtime.internal.nxtButtonCallback('MaskInitialization');\n"
+	SelfModifiable		"on"
+	Display			"[data, map]=imread('button.gif');pic=ind2rgb(data,map);image(pic,[0.32 0.25 0.35 0.55]);\ncolor('blue');\n"
+	"text(0.65, 0.87, 'LEGO', 'horizontalAlignment', 'left');\ncolor('black');\nport_label('output', 1, '');\n"
+	IconUnits		"normalized"
+	Array {
+	  Type			  "Simulink.MaskParameter"
+	  Dimension		  2
+	  Object {
+	    $ObjectID		    23
+	    Type		    "popup"
+	    Array {
+	      Type		      "Cell"
+	      Dimension		      2
+	      Cell		      "Middle orange"
+	      Cell		      "Right arrow"
+	      PropName		      "TypeOptions"
+	    }
+	    Name		    "buttonType"
+	    Prompt		    "Button:"
+	    Value		    "Middle orange"
+	    Tunable		    "off"
+	  }
+	  Object {
+	    $ObjectID		    24
+	    Type		    "edit"
+	    Name		    "sampleTime"
+	    Prompt		    "Sample time:"
+	    Value		    "0.1"
+	    Tunable		    "off"
+	  }
+	  PropName		  "Parameters"
+	}
+      }
+    }
+    Block {
+      BlockType		      S-Function
+      Name		      "Color Sensor"
+      SID		      "210"
+      Ports		      [0, 3]
+      Position		      [345, 145, 465, 205]
+      ZOrder		      -5
+      InitFcn		      "realtime.validateBlock('LEGO MINDSTORMS NXT', gcbh, 'realtime.internal.legoValidateBlock', get_p"
+      "aram(gcbh, 'MaskType'))"
+      FunctionName	      "nxt_color_sensor"
+      Parameters	      "portNumber, sensorType, sensorLight, outputMode, sampleTime"
+      EnableBusSupport	      off
+      Object {
+	$PropName		"MaskObject"
+	$ObjectID		25
+	$ClassName		"Simulink.Mask"
+	Type			"LEGO MINDSTORMS NXT Color Sensor"
+	Description		"Outputs RGB (red, green, blue) color levels or light intensity. Select the NXT brick input port paramet"
+	"er to which this sensor is connected. Set the Sensor type parameter to Color to output RGB color levels. Set the Sens"
+	"or type parameter to Light to output the light intensity. \n\nWhen Sensor type parameter is set to Light: 1) Use the "
+	"Emitted light parameter to select the color of light to emit. 2) Use the Output mode parameter to select whether to o"
+	"utput a normalized value (0-100, dark to light) or raw A/D value (0-1023, dark to light).  \n"
+	Help			"eval('realtime.helpView(''LEGO MINDSTORMS NXT'', ''legonxtlibnxtcolorsensor'')')\n"
+	Initialization		"realtime.internal.nxtColorSensorCallback('MaskInitialization');\n"
+	SelfModifiable		"on"
+	Display			"[data, map]=imread('color_sensor.gif');pic=ind2rgb(data,map);image(pic,[0.32 0.25 0.35 0.55]);\ntext(0.5, "
+	"0.15, 'Port 1', 'horizontalAlignment', 'center');\nport_label('output', 1, 'R');\nport_label('output', 2, 'G');\nport"
+	"_label('output', 3, 'B');\ncolor('blue');\ntext(0.65, 0.87, 'LEGO', 'horizontalAlignment', 'left');\n"
+	IconUnits		"normalized"
+	Array {
+	  Type			  "Simulink.MaskParameter"
+	  Dimension		  5
+	  Object {
+	    $ObjectID		    26
+	    Type		    "popup"
+	    Array {
+	      Type		      "Cell"
+	      Dimension		      4
+	      Cell		      "1"
+	      Cell		      "2"
+	      Cell		      "3"
+	      Cell		      "4"
+	      PropName		      "TypeOptions"
+	    }
+	    Name		    "portNumber"
+	    Prompt		    "NXT brick input port:"
+	    Value		    "1"
+	    Tunable		    "off"
+	  }
+	  Object {
+	    $ObjectID		    27
+	    Type		    "popup"
+	    Array {
+	      Type		      "Cell"
+	      Dimension		      2
+	      Cell		      "Color"
+	      Cell		      "Light"
+	      PropName		      "TypeOptions"
+	    }
+	    Name		    "sensorType"
+	    Prompt		    "Sensor type:"
+	    Value		    "Color"
+	    Tunable		    "off"
+	    Callback		    "realtime.internal.nxtColorSensorCallback('SensorType');"
+	  }
+	  Object {
+	    $ObjectID		    28
+	    Type		    "popup"
+	    Array {
+	      Type		      "Cell"
+	      Dimension		      5
+	      Cell		      "Red"
+	      Cell		      "Green"
+	      Cell		      "Blue"
+	      Cell		      "White"
+	      Cell		      "None"
+	      PropName		      "TypeOptions"
+	    }
+	    Name		    "sensorLight"
+	    Prompt		    "Emitted light:"
+	    Value		    "Red"
+	    Tunable		    "off"
+	    Visible		    "off"
+	  }
+	  Object {
+	    $ObjectID		    29
+	    Type		    "popup"
+	    Array {
+	      Type		      "Cell"
+	      Dimension		      2
+	      Cell		      "Normalized (0 -100)"
+	      Cell		      "Raw A/D (0 - 1023)"
+	      PropName		      "TypeOptions"
+	    }
+	    Name		    "outputMode"
+	    Prompt		    "Output mode:"
+	    Value		    "Normalized (0 -100)"
+	    Tunable		    "off"
+	    Visible		    "off"
+	  }
+	  Object {
+	    $ObjectID		    30
+	    Type		    "edit"
+	    Name		    "sampleTime"
+	    Prompt		    "Sample time:"
+	    Value		    "0.1"
+	    Tunable		    "off"
+	  }
+	  PropName		  "Parameters"
+	}
+      }
+    }
+    Block {
+      BlockType		      S-Function
+      Name		      "Encoder"
+      SID		      "140"
+      Ports		      [0, 1]
+      Position		      [35, 230, 155, 290]
+      ZOrder		      -5
+      InitFcn		      "realtime.validateBlock('LEGO MINDSTORMS NXT', gcbh, 'realtime.internal.legoValidateBlock', get_p"
+      "aram(gcbh, 'MaskType'))"
+      FunctionName	      "nxt_encoder"
+      Parameters	      "portNumber, opMode, sampleTime"
+      EnableBusSupport	      off
+      Object {
+	$PropName		"MaskObject"
+	$ObjectID		31
+	$ClassName		"Simulink.Mask"
+	Type			"LEGO MINDSTORMS NXT Encoder"
+	Description		"Outputs cumulative rotation of the wheel on the LEGO MINDSTORMS NXT Interactive Servo Motor, in degrees"
+	". This value does not wrap around after reaching 360 degrees. Select the NXT brick output port parameter to which thi"
+	"s sensor is connected. Use Reset mode parameter to specify when to reset the rotation measurement. When Reset mode pa"
+	"rameter is set to Reset by external signal, the block takes an int8 value from input port to trigger the reset."
+	Help			"eval('realtime.helpView(''LEGO MINDSTORMS NXT'', ''legonxtlibnxtencoder'')')\n"
+	Initialization		"realtime.internal.nxtEncoderCallback('MaskInitialization');\n"
+	SelfModifiable		"on"
+	Display			"[data, map]=imread('encoder.gif');pic=ind2rgb(data,map);image(pic,[0.32 0.25 0.35 0.55]);\ntext(0.5, 0.15,"
+	" 'Port A', 'horizontalAlignment', 'center');\nport_label('output', 1, '');\ncolor('blue');\ntext(0.65, 0.87, 'LEGO', "
+	"'horizontalAlignment', 'left');\n"
+	IconUnits		"normalized"
+	Array {
+	  Type			  "Simulink.MaskParameter"
+	  Dimension		  3
+	  Object {
+	    $ObjectID		    32
+	    Type		    "popup"
+	    Array {
+	      Type		      "Cell"
+	      Dimension		      3
+	      Cell		      "A"
+	      Cell		      "B"
+	      Cell		      "C"
+	      PropName		      "TypeOptions"
+	    }
+	    Name		    "portNumber"
+	    Prompt		    "NXT brick outport port:"
+	    Value		    "A"
+	    Tunable		    "off"
+	  }
+	  Object {
+	    $ObjectID		    33
+	    Type		    "popup"
+	    Array {
+	      Type		      "Cell"
+	      Dimension		      3
+	      Cell		      "No reset"
+	      Cell		      "Reset at each sample time"
+	      Cell		      "Reset by external signal"
+	      PropName		      "TypeOptions"
+	    }
+	    Name		    "opMode"
+	    Prompt		    "Reset mode:"
+	    Value		    "No reset"
+	    Tunable		    "off"
+	  }
+	  Object {
+	    $ObjectID		    34
+	    Type		    "edit"
+	    Name		    "sampleTime"
+	    Prompt		    "Sample time:"
+	    Value		    "0.1"
+	    Tunable		    "off"
+	  }
+	  PropName		  "Parameters"
+	}
+      }
+    }
+    Block {
+      BlockType		      S-Function
+      Name		      "Gyro Sensor"
+      SID		      "95"
+      Ports		      [0, 1]
+      Position		      [190, 230, 310, 290]
+      ZOrder		      -5
+      InitFcn		      "realtime.validateBlock('LEGO MINDSTORMS NXT', gcbh, 'realtime.internal.legoValidateBlock', get_p"
+      "aram(gcbh, 'MaskType'))"
+      FunctionName	      "nxt_gyro_sensor"
+      Parameters	      "portNumber, outputMode, offset, sampleTime"
+      EnableBusSupport	      off
+      Object {
+	$PropName		"MaskObject"
+	$ObjectID		35
+	$ClassName		"Simulink.Mask"
+	Type			"LEGO MINDSTORMS NXT Gyro Sensor"
+	Description		"Outputs the rate of rotation from a single-axis HiTechnic NXT Gyro Sensor. Select the NXT brick input p"
+	"ort parameter to which this sensor is connected. Use Offset value parameter to correct for bias in the sensor. Use Ou"
+	"tput mode to select whether to output the rotation rate in degrees per second or raw A/D value."
+	Help			"eval('realtime.helpView(''LEGO MINDSTORMS NXT'', ''legonxtlibnxtgyrosensor'')')\n"
+	Initialization		"realtime.internal.nxtGyroSensorCallback('MaskInitialization');\n"
+	SelfModifiable		"on"
+	Display			"[data, map]=imread('gyro_sensor.gif');pic=ind2rgb(data,map);image(pic,[0.32 0.25 0.35 0.55]);\ntext(0.5, 0"
+	".15, 'Port 1', 'horizontalAlignment', 'center');\nport_label('output', 1, '');\ncolor('blue');\ntext(0.65, 0.87, 'LEG"
+	"O', 'horizontalAlignment', 'left');\n"
+	IconUnits		"normalized"
+	Array {
+	  Type			  "Simulink.MaskParameter"
+	  Dimension		  4
+	  Object {
+	    $ObjectID		    36
+	    Type		    "popup"
+	    Array {
+	      Type		      "Cell"
+	      Dimension		      4
+	      Cell		      "1"
+	      Cell		      "2"
+	      Cell		      "3"
+	      Cell		      "4"
+	      PropName		      "TypeOptions"
+	    }
+	    Name		    "portNumber"
+	    Prompt		    "NXT brick input port:"
+	    Value		    "1"
+	    Tunable		    "off"
+	  }
+	  Object {
+	    $ObjectID		    37
+	    Type		    "popup"
+	    Array {
+	      Type		      "Cell"
+	      Dimension		      2
+	      Cell		      "Rotation rate (-360 - 360)"
+	      Cell		      "Raw A/D (0 - 1023)"
+	      PropName		      "TypeOptions"
+	    }
+	    Name		    "outputMode"
+	    Prompt		    "Output mode:"
+	    Value		    "Rotation rate (-360 - 360)"
+	    Tunable		    "off"
+	    Callback		    "realtime.internal.nxtGyroSensorCallback('outputMode');"
+	  }
+	  Object {
+	    $ObjectID		    38
+	    Type		    "edit"
+	    Name		    "offset"
+	    Prompt		    "Offset:"
+	    Value		    "600"
+	    Tunable		    "off"
+	  }
+	  Object {
+	    $ObjectID		    39
+	    Type		    "edit"
+	    Name		    "sampleTime"
+	    Prompt		    "Sample time:"
+	    Value		    "0.1"
+	    Tunable		    "off"
+	  }
+	  PropName		  "Parameters"
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "LCD"
+      SID		      "112"
+      Ports		      [1]
+      Position		      [345, 230, 465, 290]
+      ZOrder		      -10
+      InitFcn		      "realtime.validateBlock('LEGO MINDSTORMS NXT', gcbh, '')"
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      Object {
+	$PropName		"MaskObject"
+	$ObjectID		40
+	$ClassName		"Simulink.Mask"
+	Type			"LEGO MINDSTORMS NXT LCD"
+	Description		"Displays the numeric value from the block input port. The display truncates the input value to show onl"
+	"y the integer portion. Use Display at line parameter to select the row. Use Display format parameter to select the fo"
+	"rmat of the number: decimal or hexadecimal."
+	Help			"eval('realtime.helpView(''LEGO MINDSTORMS NXT'', ''legonxtlibnxtlcd'')')\n"
+	Initialization		"realtime.internal.nxtLcdSysCallback;"
+	SelfModifiable		"on"
+	Display			"[data, map]=imread('LCD.gif');pic=ind2rgb(data,map);image(pic,[0.32 0.25 0.35 0.55]);\nlineText = sprintf("
+	"'Line %d', slcdLine);\ntext(0.5, 0.15, lineText, 'horizontalAlignment', 'center');\nport_label('input', 1, '');\ncolo"
+	"r('blue');\ntext(0.65, 0.87, 'LEGO', 'horizontalAlignment', 'left');\n"
+	IconUnits		"normalized"
+	Array {
+	  Type			  "Simulink.MaskParameter"
+	  Dimension		  3
+	  Object {
+	    $ObjectID		    41
+	    Type		    "edit"
+	    Name		    "slcdStr"
+	    Prompt		    "Display label (maximum  8 characters):"
+	    Value		    ""
+	    Evaluate		    "off"
+	    Tunable		    "off"
+	  }
+	  Object {
+	    $ObjectID		    42
+	    Type		    "popup"
+	    Array {
+	      Type		      "Cell"
+	      Dimension		      8
+	      Cell		      "1"
+	      Cell		      "2"
+	      Cell		      "3"
+	      Cell		      "4"
+	      Cell		      "5"
+	      Cell		      "6"
+	      Cell		      "7"
+	      Cell		      "8"
+	      PropName		      "TypeOptions"
+	    }
+	    Name		    "slcdLine"
+	    Prompt		    "Display at line:"
+	    Value		    "1"
+	    Tunable		    "off"
+	  }
+	  Object {
+	    $ObjectID		    43
+	    Type		    "popup"
+	    Array {
+	      Type		      "Cell"
+	      Dimension		      2
+	      Cell		      "Decimal"
+	      Cell		      "Hex"
+	      PropName		      "TypeOptions"
+	    }
+	    Name		    "slcdFormat"
+	    Prompt		    "Display format:"
+	    Value		    "Decimal"
+	    Tunable		    "off"
+	  }
+	  PropName		  "Parameters"
+	}
+      }
+      System {
+	Name			"LCD"
+	Location		[1016, 301, 1425, 601]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	SIDHighWatermark	"213"
+	Block {
+	  BlockType		  Inport
+	  Name			  "In1"
+	  SID			  "112:113"
+	  Position		  [25, 48, 55, 62]
+	  ZOrder		  -1
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  DataTypeConversion
+	  Name			  "Data Type Conversion"
+	  SID			  "112:111"
+	  Position		  [80, 38, 155, 72]
+	  ZOrder		  -5
+	  OutDataTypeStr	  "int32"
+	  RndMeth		  "Floor"
+	  SaturateOnIntegerOverflow off
+	}
+	Block {
+	  BlockType		  S-Function
+	  Name			  "LCD"
+	  SID			  "112:93"
+	  Ports			  [1]
+	  Position		  [205, 25, 315, 85]
+	  ZOrder		  -5
+	  FunctionName		  "nxt_lcd"
+	  Parameters		  "lcdStr1, lcdLine, lcdFormat"
+	  EnableBusSupport	  off
+	  Object {
+	    $PropName		    "MaskObject"
+	    $ObjectID		    44
+	    $ClassName		    "Simulink.Mask"
+	    Type		    "NXT LCD"
+	    Description		    "Displays a number on NXT LCD screen"
+	    Initialization	    "lcdStr1= [uint8(lcdStr) uint8(0)];\n"
+	    SelfModifiable	    "on"
+	    Display		    "color('blue');\ntext(0.65, 0.87, 'LEGO', 'horizontalAlignment', 'left');\ncolor('black');\nport_lab"
+	    "el('input', 1, '');\n"
+	    IconUnits		    "normalized"
+	    Array {
+	      Type		      "Simulink.MaskParameter"
+	      Dimension		      3
+	      Object {
+		$ObjectID		45
+		Type			"edit"
+		Name			"lcdStr"
+		Prompt			"Prefix String (MAX 8 Characters):"
+		Value			""
+		Evaluate		"off"
+		Tunable			"off"
+	      }
+	      Object {
+		$ObjectID		46
+		Type			"popup"
+		Array {
+		  Type			  "Cell"
+		  Dimension		  8
+		  Cell			  "1"
+		  Cell			  "2"
+		  Cell			  "3"
+		  Cell			  "4"
+		  Cell			  "5"
+		  Cell			  "6"
+		  Cell			  "7"
+		  Cell			  "8"
+		  PropName		  "TypeOptions"
+		}
+		Name			"lcdLine"
+		Prompt			"Display at Line:"
+		Value			"1"
+		Tunable			"off"
+	      }
+	      Object {
+		$ObjectID		47
+		Type			"popup"
+		Array {
+		  Type			  "Cell"
+		  Dimension		  2
+		  Cell			  "Decimal"
+		  Cell			  "Hex"
+		  PropName		  "TypeOptions"
+		}
+		Name			"lcdFormat"
+		Prompt			"Display Format:"
+		Value			"Decimal"
+		Tunable			"off"
+	      }
+	      PropName		      "Parameters"
+	    }
+	  }
+	}
+	Line {
+	  SrcBlock		  "Data Type Conversion"
+	  SrcPort		  1
+	  DstBlock		  "LCD"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "In1"
+	  SrcPort		  1
+	  DstBlock		  "Data Type Conversion"
+	  DstPort		  1
+	}
+      }
+    }
+    Block {
+      BlockType		      S-Function
+      Name		      "Light Sensor"
+      SID		      "211"
+      Ports		      [0, 1]
+      Position		      [35, 315, 155, 375]
+      ZOrder		      2
+      InitFcn		      "realtime.validateBlock('LEGO MINDSTORMS NXT', gcbh, 'realtime.internal.legoValidateBlock', get_p"
+      "aram(gcbh, 'MaskType'))"
+      FunctionName	      "nxt_light_sensor"
+      Parameters	      "portNumber, outputMode, lightOn, sampleTime"
+      EnableBusSupport	      off
+      Object {
+	$PropName		"MaskObject"
+	$ObjectID		48
+	$ClassName		"Simulink.Mask"
+	Type			"LEGO MINDSTORMS NXT Light Sensor"
+	Description		"Outputs the intensity of light. Select the NXT brick input port parameter to which this sensor is conne"
+	"cted. Use Output mode parameter to select whether to output a normalized value (0-100, dark to light) or raw A/D valu"
+	"e (1023-0, dark to light)."
+	Help			"eval('realtime.helpView(''LEGO MINDSTORMS NXT'', ''legonxtlibnxtlightsensor'')')"
+	Initialization		"realtime.internal.nxtLightSensorCallback('MaskInitialization');\n"
+	SelfModifiable		"on"
+	Display			"[data, map]=imread('light_sensor.gif');pic=ind2rgb(data,map);image(pic,[0.32 0.25 0.35 0.55]);\ntext(0.5, "
+	"0.15, 'Port 1', 'horizontalAlignment', 'center');\nport_label('output', 1, '');\ncolor('blue');\ntext(0.65, 0.87, 'LE"
+	"GO', 'horizontalAlignment', 'left');\n"
+	IconUnits		"normalized"
+	Array {
+	  Type			  "Simulink.MaskParameter"
+	  Dimension		  4
+	  Object {
+	    $ObjectID		    49
+	    Type		    "popup"
+	    Array {
+	      Type		      "Cell"
+	      Dimension		      4
+	      Cell		      "1"
+	      Cell		      "2"
+	      Cell		      "3"
+	      Cell		      "4"
+	      PropName		      "TypeOptions"
+	    }
+	    Name		    "portNumber"
+	    Prompt		    "NXT brick input port:"
+	    Value		    "1"
+	    Tunable		    "off"
+	  }
+	  Object {
+	    $ObjectID		    50
+	    Type		    "popup"
+	    Array {
+	      Type		      "Cell"
+	      Dimension		      2
+	      Cell		      "Normalized (0 -100)"
+	      Cell		      "Raw A/D (1023 - 0)"
+	      PropName		      "TypeOptions"
+	    }
+	    Name		    "outputMode"
+	    Prompt		    "Output mode:"
+	    Value		    "Normalized (0 -100)"
+	    Tunable		    "off"
+	  }
+	  Object {
+	    $ObjectID		    51
+	    Type		    "checkbox"
+	    Name		    "lightOn"
+	    Prompt		    "Turn on red LED"
+	    Value		    "on"
+	    Tunable		    "off"
+	  }
+	  Object {
+	    $ObjectID		    52
+	    Type		    "edit"
+	    Name		    "sampleTime"
+	    Prompt		    "Sample time:"
+	    Value		    "0.1"
+	    Tunable		    "off"
+	  }
+	  PropName		  "Parameters"
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Motor"
+      SID		      "115"
+      Ports		      [1]
+      Position		      [190, 315, 310, 375]
+      ZOrder		      -12
+      InitFcn		      "realtime.validateBlock('LEGO MINDSTORMS NXT', gcbh, '')"
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      Object {
+	$PropName		"MaskObject"
+	$ObjectID		53
+	$ClassName		"Simulink.Mask"
+	Type			"LEGO MINDSTORMS NXT Motor"
+	Description		"Controls the speed of the motor based on the value (-100 - 100) of the block input port. Select the NXT"
+	" brick output port parameter to which the motor is connected. When the block input value is zero, Stop action paramet"
+	"er determines whether the motor actively brakes or passively coasts."
+	Help			"eval('realtime.helpView(''LEGO MINDSTORMS NXT'', ''legonxtlibnxtmotor'')')\n"
+	Initialization		"realtime.internal.nxtMotorSysCallback;\n"
+	SelfModifiable		"on"
+	Display			"[data, map]=imread('motor.gif');pic=ind2rgb(data,map);image(pic,[0.32 0.25 0.35 0.55]);\nswitch sportNumbe"
+	"r\n    case 1\n        text(0.5, 0.15, 'Port A', 'horizontalAlignment', 'center');\n    case 2\n        text(0.5, 0.1"
+	"5, 'Port B', 'horizontalAlignment', 'center');\n    case 3\n        text(0.5, 0.15, 'Port C', 'horizontalAlignment', "
+	"'center');\nend\nport_label('input', 1, '');\ncolor('blue');\ntext(0.65, 0.87, 'LEGO', 'horizontalAlignment', 'left')"
+	";\n"
+	IconUnits		"normalized"
+	Array {
+	  Type			  "Simulink.MaskParameter"
+	  Dimension		  2
+	  Object {
+	    $ObjectID		    54
+	    Type		    "popup"
+	    Array {
+	      Type		      "Cell"
+	      Dimension		      3
+	      Cell		      "A"
+	      Cell		      "B"
+	      Cell		      "C"
+	      PropName		      "TypeOptions"
+	    }
+	    Name		    "sportNumber"
+	    Prompt		    "NXT brick output port:"
+	    Value		    "A"
+	    Tunable		    "off"
+	  }
+	  Object {
+	    $ObjectID		    55
+	    Type		    "popup"
+	    Array {
+	      Type		      "Cell"
+	      Dimension		      2
+	      Cell		      "Coast"
+	      Cell		      "Brake"
+	      PropName		      "TypeOptions"
+	    }
+	    Name		    "sstopAction"
+	    Prompt		    "Stop action:"
+	    Value		    "Brake"
+	    Tunable		    "off"
+	  }
+	  PropName		  "Parameters"
+	}
+      }
+      System {
+	Name			"Motor"
+	Location		[507, 159, 897, 461]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	SIDHighWatermark	"213"
+	Block {
+	  BlockType		  Inport
+	  Name			  "In1"
+	  SID			  "115:116"
+	  Position		  [25, 48, 55, 62]
+	  ZOrder		  -1
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  DataTypeConversion
+	  Name			  "Data Type Conversion"
+	  SID			  "115:114"
+	  Position		  [80, 38, 155, 72]
+	  ZOrder		  -5
+	  OutDataTypeStr	  "int8"
+	  RndMeth		  "Floor"
+	}
+	Block {
+	  BlockType		  S-Function
+	  Name			  "Motor"
+	  SID			  "115:78"
+	  Ports			  [1]
+	  Position		  [185, 25, 295, 85]
+	  ZOrder		  -5
+	  FunctionName		  "nxt_motor"
+	  Parameters		  "portNumber, stopAction"
+	  EnableBusSupport	  off
+	  Object {
+	    $PropName		    "MaskObject"
+	    $ObjectID		    56
+	    $ClassName		    "Simulink.Mask"
+	    Type		    "NXT Motor"
+	    Description		    "Sets motor speed and action when stopped."
+	    Initialization	    "\n"
+	    SelfModifiable	    "on"
+	    Display		    "port_label('input', 1, '');\ncolor('blue');\ntext(0.65, 0.87, 'LEGO', 'horizontalAlignment', 'left'"
+	    ");\n"
+	    IconUnits		    "normalized"
+	    Array {
+	      Type		      "Simulink.MaskParameter"
+	      Dimension		      2
+	      Object {
+		$ObjectID		57
+		Type			"popup"
+		Array {
+		  Type			  "Cell"
+		  Dimension		  3
+		  Cell			  "A"
+		  Cell			  "B"
+		  Cell			  "C"
+		  PropName		  "TypeOptions"
+		}
+		Name			"portNumber"
+		Prompt			"NXT Outport Port:"
+		Value			"A"
+		Tunable			"off"
+	      }
+	      Object {
+		$ObjectID		58
+		Type			"popup"
+		Array {
+		  Type			  "Cell"
+		  Dimension		  2
+		  Cell			  "Coast"
+		  Cell			  "Brake"
+		  PropName		  "TypeOptions"
+		}
+		Name			"stopAction"
+		Prompt			"Stop Action:"
+		Value			"Brake"
+		Tunable			"off"
+	      }
+	      PropName		      "Parameters"
+	    }
+	  }
+	}
+	Line {
+	  SrcBlock		  "Data Type Conversion"
+	  SrcPort		  1
+	  DstBlock		  "Motor"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "In1"
+	  SrcPort		  1
+	  DstBlock		  "Data Type Conversion"
+	  DstPort		  1
+	}
+      }
+    }
+    Block {
+      BlockType		      S-Function
+      Name		      "Receive via Bluetooth(R) Connection"
+      SID		      "208"
+      Ports		      [0, 2]
+      Position		      [345, 60, 465, 120]
+      ZOrder		      -5
+      InitFcn		      "realtime.validateBlock('LEGO MINDSTORMS NXT', gcbh, 'realtime.internal.legoValidateBlock', get_p"
+      "aram(gcbh, 'MaskType'))"
+      FunctionName	      "nxt_bt_receive"
+      Parameters	      "mailbox, dataType, dataSize, sampleTime"
+      EnableBusSupport	      off
+      Object {
+	$PropName		"MaskObject"
+	$ObjectID		59
+	$ClassName		"Simulink.Mask"
+	Type			"LEGO MINDSTORMS NXT Receive via Bluetooth(R) Connection"
+	Description		"Receives data over a Bluetooth connection from another NXT brick. The other NXT brick must be represent"
+	"ed by a different model, and must contain a Send via Bluetooth(R) Connection block. Set the Mailbox parameter for bot"
+	"h blocks to the same number. \n\nMatch the Data type parameter with the data type of the incoming data. Match the Mes"
+	"sage size (elements) parameter with the number of elements in the incoming data. \n\nFor example, if the data type of"
+	" the incoming data is single and the dimensions are [2x2], set the Data type parameter to single and set the Message "
+	"size (elements) parameter to 4. \n\nThe maximum allowed message size in bytes is 64."
+	Help			"eval('realtime.helpView(''LEGO MINDSTORMS NXT'', ''legonxtlibnxtbtreceive'')') \n"
+	Initialization		"realtime.internal.nxtBtReceiveCallback('MaskInitialization');\n"
+	SelfModifiable		"on"
+	Display			"text(0.5, 0.15, 'Mailbox 1', 'horizontalAlignment', 'center');\nport_label('output', 1, 'Data');\nport_lab"
+	"el('output', 2, 'Size');\ncolor('blue');\ntext(0.65, 0.87, 'LEGO', 'horizontalAlignment', 'left');\n"
+	IconUnits		"normalized"
+	Array {
+	  Type			  "Simulink.MaskParameter"
+	  Dimension		  4
+	  Object {
+	    $ObjectID		    60
+	    Type		    "popup"
+	    Array {
+	      Type		      "Cell"
+	      Dimension		      5
+	      Cell		      "1"
+	      Cell		      "2"
+	      Cell		      "3"
+	      Cell		      "4"
+	      Cell		      "5"
+	      PropName		      "TypeOptions"
+	    }
+	    Name		    "mailbox"
+	    Prompt		    "Mailbox:"
+	    Value		    "1"
+	    Tunable		    "off"
+	  }
+	  Object {
+	    $ObjectID		    61
+	    Type		    "popup"
+	    Array {
+	      Type		      "Cell"
+	      Dimension		      8
+	      Cell		      "uint8"
+	      Cell		      "int8"
+	      Cell		      "uint16"
+	      Cell		      "int16"
+	      Cell		      "uint32"
+	      Cell		      "int32"
+	      Cell		      "single"
+	      Cell		      "double"
+	      PropName		      "TypeOptions"
+	    }
+	    Name		    "dataType"
+	    Prompt		    "Data type:"
+	    Value		    "uint8"
+	    Tunable		    "off"
+	  }
+	  Object {
+	    $ObjectID		    62
+	    Type		    "edit"
+	    Name		    "dataSize"
+	    Prompt		    "Message size (elements):"
+	    Value		    "1"
+	    Tunable		    "off"
+	  }
+	  Object {
+	    $ObjectID		    63
+	    Type		    "edit"
+	    Name		    "sampleTime"
+	    Prompt		    "Sample time:"
+	    Value		    "0.1"
+	    Tunable		    "off"
+	  }
+	  PropName		  "Parameters"
+	}
+      }
+    }
+    Block {
+      BlockType		      S-Function
+      Name		      "Send via Bluetooth(R) Connection"
+      SID		      "209"
+      Ports		      [1]
+      Position		      [35, 145, 155, 205]
+      ZOrder		      -5
+      InitFcn		      "realtime.validateBlock('LEGO MINDSTORMS NXT', gcbh, 'realtime.internal.legoValidateBlock', get_p"
+      "aram(gcbh, 'MaskType'))"
+      FunctionName	      "nxt_bt_send"
+      Parameters	      "mailbox"
+      EnableBusSupport	      off
+      Object {
+	$PropName		"MaskObject"
+	$ObjectID		64
+	$ClassName		"Simulink.Mask"
+	Type			"LEGO MINDSTORMS NXT Send via Bluetooth(R) Connection"
+	Description		"Sends data over a Bluetooth connection to another NXT brick. The other NXT brick must be represented by"
+	" a different model, and must contain a Receive via Bluetooth(R) Connection block. Set the Mailbox parameter for both "
+	"blocks to the same number. \n\nThe maximum data size for the block input is 64 bytes. The supported data types for th"
+	"e block input are uint8, int8, uint16, int16, uint32, int32, single, and double. \n\n"
+	Help			"eval('realtime.helpView(''LEGO MINDSTORMS NXT'', ''legonxtlibnxtbtsend'')') \n"
+	Initialization		"realtime.internal.nxtBtSendCallback('MaskInitialization');\n"
+	SelfModifiable		"on"
+	Display			"text(0.5, 0.15, 'Mailbox 1', 'horizontalAlignment', 'center');\nport_label('input', 1, '');\ncolor('blue')"
+	";\ntext(0.65, 0.87, 'LEGO', 'horizontalAlignment', 'left');\n"
+	IconUnits		"normalized"
+	Object {
+	  $PropName		  "Parameters"
+	  $ObjectID		  65
+	  $ClassName		  "Simulink.MaskParameter"
+	  Type			  "popup"
+	  Array {
+	    Type		    "Cell"
+	    Dimension		    5
+	    Cell		    "1"
+	    Cell		    "2"
+	    Cell		    "3"
+	    Cell		    "4"
+	    Cell		    "5"
+	    PropName		    "TypeOptions"
+	  }
+	  Name			  "mailbox"
+	  Prompt		  "Mailbox:"
+	  Value			  "1"
+	  Tunable		  "off"
+	}
+      }
+    }
+    Block {
+      BlockType		      S-Function
+      Name		      "Sound Sensor"
+      SID		      "92"
+      Ports		      [0, 1]
+      Position		      [345, 315, 465, 375]
+      ZOrder		      -5
+      InitFcn		      "realtime.validateBlock('LEGO MINDSTORMS NXT', gcbh, 'realtime.internal.legoValidateBlock', get_p"
+      "aram(gcbh, 'MaskType'))"
+      FunctionName	      "nxt_sound_sensor"
+      Parameters	      "portNumber, outputMode, sampleTime"
+      EnableBusSupport	      off
+      Object {
+	$PropName		"MaskObject"
+	$ObjectID		66
+	$ClassName		"Simulink.Mask"
+	Type			"LEGO MINDSTORMS NXT Sound Sensor"
+	Description		"Outputs the sound level. Select the NXT brick input port parameter to which the sensor is connected. Us"
+	"e Output mode parameter to select whether to output a normalized value (0 - 100, silent to loud) or raw A/D value (10"
+	"23 - 0, silent to loud). "
+	Help			"eval('realtime.helpView(''LEGO MINDSTORMS NXT'', ''legonxtlibnxtsoundsensor'')')\n"
+	Initialization		"realtime.internal.nxtSoundSensorCallback('MaskInitialization');\n"
+	SelfModifiable		"on"
+	Display			"[data, map]=imread('sound_sensor.gif');pic=ind2rgb(data,map);image(pic,[0.32 0.25 0.35 0.55]);\ntext(0.5, "
+	"0.15, 'Port 1', 'horizontalAlignment', 'center');\nport_label('output', 1, '');\ncolor('blue');\ntext(0.65, 0.87, 'LE"
+	"GO', 'horizontalAlignment', 'left');\n"
+	IconUnits		"normalized"
+	Array {
+	  Type			  "Simulink.MaskParameter"
+	  Dimension		  3
+	  Object {
+	    $ObjectID		    67
+	    Type		    "popup"
+	    Array {
+	      Type		      "Cell"
+	      Dimension		      4
+	      Cell		      "1"
+	      Cell		      "2"
+	      Cell		      "3"
+	      Cell		      "4"
+	      PropName		      "TypeOptions"
+	    }
+	    Name		    "portNumber"
+	    Prompt		    "NXT brick input port:"
+	    Value		    "1"
+	    Tunable		    "off"
+	  }
+	  Object {
+	    $ObjectID		    68
+	    Type		    "popup"
+	    Array {
+	      Type		      "Cell"
+	      Dimension		      2
+	      Cell		      "Normalized (0 - 100)"
+	      Cell		      "Raw A/D (1023 - 0)"
+	      PropName		      "TypeOptions"
+	    }
+	    Name		    "outputMode"
+	    Prompt		    "Output mode:"
+	    Value		    "Normalized (0 - 100)"
+	    Tunable		    "off"
+	  }
+	  Object {
+	    $ObjectID		    69
+	    Type		    "edit"
+	    Name		    "sampleTime"
+	    Prompt		    "Sample time:"
+	    Value		    "0.1"
+	    Tunable		    "off"
+	  }
+	  PropName		  "Parameters"
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Speaker"
+      SID		      "214"
+      Ports		      [2]
+      Position		      [35, 400, 155, 460]
+      ZOrder		      -14
+      InitFcn		      "realtime.validateBlock('LEGO MINDSTORMS NXT', gcbh, '')"
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      Object {
+	$PropName		"MaskObject"
+	$ObjectID		70
+	$ClassName		"Simulink.Mask"
+	Type			"LEGO MINDSTORMS NXT Speaker"
+	Description		"Plays a tone through the NXT brick built-in speaker. The Freq block input port controls the tone freque"
+	"ncy in Hertz (Hz). The Vol block input port controls the tone volume (0-100). Speaker duration (ms) parameter sets th"
+	"e length of time the speaker plays the tone in milliseconds (ms). Use Input mode parameter to select block input port"
+	"s for frequency, volume, or both."
+	Help			"eval('realtime.helpView(''LEGO MINDSTORMS NXT'', ''legonxtlibnxtspeaker'')')\n"
+	Initialization		"realtime.internal.nxtSpeakerSysCallback('MaskInitialization');"
+	SelfModifiable		"on"
+	Display			"inputMode = get_param(gcb, 'sinputMode');\nif (isequal(inputMode, 'Volume only'))\n    port_label('input',"
+	" 1, 'Vol');\nelseif (isequal(inputMode, 'Frequency only'))\n    port_label('input', 1, 'Freq');\nelse\n    port_label"
+	"('input', 1, 'Freq');\n    port_label('input', 2, 'Vol');\nend\n[data, map]=imread('speaker.gif');pic=ind2rgb(data,ma"
+	"p);image(pic,[0.32 0.25 0.35 0.55]);\ncolor('blue');\ntext(0.65, 0.87, 'LEGO', 'horizontalAlignment', 'left');\n"
+	IconUnits		"normalized"
+	Array {
+	  Type			  "Simulink.MaskParameter"
+	  Dimension		  4
+	  Object {
+	    $ObjectID		    71
+	    Type		    "popup"
+	    Array {
+	      Type		      "Cell"
+	      Dimension		      3
+	      Cell		      "Frequency only"
+	      Cell		      "Volume only"
+	      Cell		      "Frequency and volume"
+	      PropName		      "TypeOptions"
+	    }
+	    Name		    "sinputMode"
+	    Prompt		    "Input mode:"
+	    Value		    "Frequency and volume"
+	    Tunable		    "off"
+	    Callback		    "realtime.internal.nxtSpeakerSysCallback('inputMode');"
+	  }
+	  Object {
+	    $ObjectID		    72
+	    Type		    "edit"
+	    Name		    "sspeakerFreq"
+	    Prompt		    "Frequency (Hz):"
+	    Value		    "100"
+	    Visible		    "off"
+	  }
+	  Object {
+	    $ObjectID		    73
+	    Type		    "edit"
+	    Name		    "sspeakerVolume"
+	    Prompt		    "Volume (0 - 100):"
+	    Value		    "50"
+	    Visible		    "off"
+	  }
+	  Object {
+	    $ObjectID		    74
+	    Type		    "edit"
+	    Name		    "sspeakerDuration"
+	    Prompt		    "Speaker duration (ms):"
+	    Value		    "100"
+	    Tunable		    "off"
+	  }
+	  PropName		  "Parameters"
+	}
+      }
+      System {
+	Name			"Speaker"
+	Location		[39, 551, 480, 881]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	SIDHighWatermark	"219"
+	Block {
+	  BlockType		  Inport
+	  Name			  "In1"
+	  SID			  "214:215"
+	  Position		  [25, 73, 55, 87]
+	  ZOrder		  -1
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "In2"
+	  SID			  "214:216"
+	  Position		  [25, 38, 55, 52]
+	  ZOrder		  -1
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  DataTypeConversion
+	  Name			  "Data Type Conversion"
+	  SID			  "214:217"
+	  Position		  [85, 63, 160, 97]
+	  ZOrder		  -5
+	  OutDataTypeStr	  "uint32"
+	  RndMeth		  "Floor"
+	}
+	Block {
+	  BlockType		  DataTypeConversion
+	  Name			  "Data Type Conversion1"
+	  SID			  "214:218"
+	  Position		  [85, 28, 160, 62]
+	  ZOrder		  -5
+	  OutDataTypeStr	  "uint32"
+	  RndMeth		  "Floor"
+	}
+	Block {
+	  BlockType		  S-Function
+	  Name			  "Speaker"
+	  SID			  "214:219"
+	  Ports			  [2]
+	  Position		  [250, 30, 360, 90]
+	  ZOrder		  -5
+	  FunctionName		  "nxt_speaker"
+	  Parameters		  "inputMode, speakerFreq, speakerVolume, speakerDuration"
+	  EnableBusSupport	  off
+	  Object {
+	    $PropName		    "MaskObject"
+	    $ObjectID		    75
+	    $ClassName		    "Simulink.Mask"
+	    Type		    "NXT Speaker"
+	    Description		    "Plays a tone on speaker."
+	    Initialization	    "\n"
+	    SelfModifiable	    "on"
+	    Display		    "inputMode = get_param(gcb, 'inputMode');\nif (isequal(inputMode, 'Volume only'))\n    port_label('i"
+	    "nput', 1, 'Vol In');\nelseif (isequal(inputMode, 'Frequency only'))\n    port_label('input', 1, 'Freq In');\nelse"
+	    "\n    port_label('input', 1, 'Freq In');\n    port_label('input', 2, 'Vol In');\nend\ncolor('blue');\ntext(0.65, "
+	    "0.87, 'LEGO', 'horizontalAlignment', 'left');    \n"
+	    IconUnits		    "normalized"
+	    Array {
+	      Type		      "Simulink.MaskParameter"
+	      Dimension		      4
+	      Object {
+		$ObjectID		76
+		Type			"popup"
+		Array {
+		  Type			  "Cell"
+		  Dimension		  3
+		  Cell			  "Frequency only"
+		  Cell			  "Volume only"
+		  Cell			  "Frequency and volume"
+		  PropName		  "TypeOptions"
+		}
+		Name			"inputMode"
+		Prompt			"Input mode:"
+		Value			"Frequency and volume"
+		Tunable			"off"
+		Callback		"realtime.internal.nxtSpeakerCallback('inputMode');"
+	      }
+	      Object {
+		$ObjectID		77
+		Type			"edit"
+		Name			"speakerFreq"
+		Prompt			"Frequency:"
+		Value			"100"
+		Visible			"off"
+	      }
+	      Object {
+		$ObjectID		78
+		Type			"edit"
+		Name			"speakerVolume"
+		Prompt			"Volume:"
+		Value			"50"
+		Visible			"off"
+	      }
+	      Object {
+		$ObjectID		79
+		Type			"edit"
+		Name			"speakerDuration"
+		Prompt			"Speaker duration:"
+		Value			"100"
+		Tunable			"off"
+	      }
+	      PropName		      "Parameters"
+	    }
+	  }
+	}
+	Line {
+	  SrcBlock		  "Data Type Conversion1"
+	  SrcPort		  1
+	  Points		  [10, 25; 70, 30]
+	  DstBlock		  "Speaker"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "In2"
+	  SrcPort		  1
+	  DstBlock		  "Data Type Conversion1"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Data Type Conversion"
+	  SrcPort		  1
+	  Points		  [0, -35]
+	  DstBlock		  "Speaker"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "In1"
+	  SrcPort		  1
+	  DstBlock		  "Data Type Conversion"
+	  DstPort		  1
+	}
+      }
+    }
+    Block {
+      BlockType		      S-Function
+      Name		      "Timer"
+      SID		      "19"
+      Ports		      [0, 1]
+      Position		      [190, 400, 310, 460]
+      ZOrder		      -5
+      InitFcn		      "realtime.validateBlock('LEGO MINDSTORMS NXT', gcbh, '')"
+      FunctionName	      "nxt_timer"
+      Parameters	      "sampleTime"
+      EnableBusSupport	      off
+      Object {
+	$PropName		"MaskObject"
+	$ObjectID		80
+	$ClassName		"Simulink.Mask"
+	Type			"LEGO MINDSTORMS NXT Timer"
+	Description		"Outputs the elapsed time in milliseconds (ms) since the LEGO MINDSTORMS NXT application was started. "
+	Help			"eval('realtime.helpView(''LEGO MINDSTORMS NXT'', ''legonxtlibnxttimer'')')\n"
+	Initialization		"realtime.internal.nxtTimerCallback('MaskInitialization');\n"
+	SelfModifiable		"on"
+	Display			"[data, map]=imread('timer.gif');pic=ind2rgb(data,map);image(pic,[0.32 0.25 0.35 0.55]);\ncolor('blue');\nt"
+	"ext(0.65, 0.87, 'LEGO', 'horizontalAlignment', 'left');\ncolor('black');\nport_label('output', 1, '');\n"
+	IconUnits		"normalized"
+	Object {
+	  $PropName		  "Parameters"
+	  $ObjectID		  81
+	  $ClassName		  "Simulink.MaskParameter"
+	  Type			  "edit"
+	  Name			  "sampleTime"
+	  Prompt		  "Sample time:"
+	  Value			  "0.1"
+	  Tunable		  "off"
+	}
+      }
+    }
+    Block {
+      BlockType		      S-Function
+      Name		      "Touch Sensor"
+      SID		      "8"
+      Ports		      [0, 1]
+      Position		      [345, 400, 465, 460]
+      ZOrder		      -5
+      InitFcn		      "realtime.validateBlock('LEGO MINDSTORMS NXT', gcbh, 'realtime.internal.legoValidateBlock', get_p"
+      "aram(gcbh, 'MaskType'))"
+      FunctionName	      "nxt_touch_sensor"
+      Parameters	      "portNumber, sampleTime"
+      EnableBusSupport	      off
+      Object {
+	$PropName		"MaskObject"
+	$ObjectID		82
+	$ClassName		"Simulink.Mask"
+	Type			"LEGO MINDSTORMS NXT Touch Sensor"
+	Description		"Outputs the touch sensor status: pressed (1) or not pressed (0). Select the NXT brick input port parame"
+	"ter to which this sensor is connected."
+	Help			"eval('realtime.helpView(''LEGO MINDSTORMS NXT'', ''legonxtlibnxttouchsensor'')')\n"
+	Initialization		"realtime.internal.nxtTouchSensorCallback('MaskInitialization');\n"
+	SelfModifiable		"on"
+	Display			"[data, map]=imread('touch_sensor.gif');pic=ind2rgb(data,map);image(pic,[0.32 0.25 0.35 0.55]);\ntext(0.5, "
+	"0.15, 'Port 1', 'horizontalAlignment', 'center');\nport_label('output', 1, '');\ncolor('blue');\ntext(0.65, 0.87, 'LE"
+	"GO', 'horizontalAlignment', 'left');\n"
+	IconUnits		"normalized"
+	Array {
+	  Type			  "Simulink.MaskParameter"
+	  Dimension		  2
+	  Object {
+	    $ObjectID		    83
+	    Type		    "popup"
+	    Array {
+	      Type		      "Cell"
+	      Dimension		      4
+	      Cell		      "1"
+	      Cell		      "2"
+	      Cell		      "3"
+	      Cell		      "4"
+	      PropName		      "TypeOptions"
+	    }
+	    Name		    "portNumber"
+	    Prompt		    "NXT brick input port:"
+	    Value		    "1"
+	    Tunable		    "off"
+	  }
+	  Object {
+	    $ObjectID		    84
+	    Type		    "edit"
+	    Name		    "sampleTime"
+	    Prompt		    "Sample time:"
+	    Value		    "0.1"
+	    Tunable		    "off"
+	  }
+	  PropName		  "Parameters"
+	}
+      }
+    }
+    Block {
+      BlockType		      S-Function
+      Name		      "Ultrasonic Sensor"
+      SID		      "10"
+      Ports		      [0, 1]
+      Position		      [35, 485, 155, 545]
+      ZOrder		      -5
+      InitFcn		      "realtime.validateBlock('LEGO MINDSTORMS NXT', gcbh, 'realtime.internal.legoValidateBlock', get_p"
+      "aram(gcbh, 'MaskType'))"
+      FunctionName	      "nxt_ultrasonic_sensor"
+      Parameters	      "PortNumber, sampleTime"
+      EnableBusSupport	      off
+      Object {
+	$PropName		"MaskObject"
+	$ObjectID		85
+	$ClassName		"Simulink.Mask"
+	Type			"LEGO MINDSTORMS NXT Ultrasonic Sensor"
+	Description		"Outputs the distance (0 - 255) in centimeters (cm) from the sensor to an object. Select the NXT brick i"
+	"nput port parameter to which this sensor is connected. "
+	Help			"eval('realtime.helpView(''LEGO MINDSTORMS NXT'', ''legonxtlibnxtultrasonicsensor'')')\n\n"
+	Initialization		"realtime.internal.nxtUltrasonicSensorCallback('MaskInitialization');\n"
+	SelfModifiable		"on"
+	Display			"[data, map]=imread('ultrasonic_sensor.gif');pic=ind2rgb(data,map);image(pic,[0.32 0.25 0.35 0.55]);\ntext("
+	"0.5, 0.15, 'Port 1', 'horizontalAlignment', 'center');\nport_label('output', 1, '');\ncolor('blue');\ntext(0.65, 0.87"
+	", 'LEGO', 'horizontalAlignment', 'left');\n"
+	IconUnits		"normalized"
+	Array {
+	  Type			  "Simulink.MaskParameter"
+	  Dimension		  2
+	  Object {
+	    $ObjectID		    86
+	    Type		    "popup"
+	    Array {
+	      Type		      "Cell"
+	      Dimension		      4
+	      Cell		      "1"
+	      Cell		      "2"
+	      Cell		      "3"
+	      Cell		      "4"
+	      PropName		      "TypeOptions"
+	    }
+	    Name		    "PortNumber"
+	    Prompt		    "NXT brick input port:"
+	    Value		    "1"
+	    Tunable		    "off"
+	  }
+	  Object {
+	    $ObjectID		    87
+	    Type		    "edit"
+	    Name		    "sampleTime"
+	    Prompt		    "Sample time:"
+	    Value		    "0.1"
+	    Tunable		    "off"
+	  }
+	  PropName		  "Parameters"
+	}
+      }
+    }
+    Annotation {
+      SID		      "212"
+      Name		      "Copyright 2011-2012 The MathWorks, Inc."
+      Position		      [250, 618]
+      VerticalAlignment	      "top"
+      FontName		      "Arial"
+    }
+    Annotation {
+      SID		      "213"
+      Name		      "LEGO MINDSTORMS NXT"
+      Position		      [250, 30]
+      VerticalAlignment	      "top"
+      FontName		      "Arial"
+      FontSize		      14
+      FontWeight	      "bold"
+    }
+  }
+}

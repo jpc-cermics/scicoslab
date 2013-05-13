@@ -1,0 +1,2906 @@
+Model {
+  Name			  "engine_cl_fixed_scaled"
+  Version		  7.6
+  MdlSubVersion		  0
+  GraphicalInterface {
+    NumRootInports	    0
+    NumRootOutports	    0
+    ParameterArgumentNames  ""
+    ComputedModelVersion    "1.149"
+    NumModelReferences	    0
+    NumTestPointedSignals   1
+    TestPointedSignal {
+      SignalName	      "error"
+      FullBlockPath	      "engine_cl_fixed_scaled/Controller/error"
+      LogSignal		      1
+      MaxPoints		      5000
+      Decimation	      2
+    }
+  }
+  SavedCharacterEncoding  "windows-1252"
+  PreLoadFcn		  "Kp=0.0061;\nKi=0.0131;\nKd=4.4078e-004;\nN=10.3005;"
+  SaveDefaultBlockParams  on
+  ScopeRefreshTime	  0.035000
+  OverrideScopeRefreshTime on
+  DisableAllScopes	  off
+  DataTypeOverride	  "UseLocalSettings"
+  DataTypeOverrideAppliesTo "AllNumericTypes"
+  MinMaxOverflowLogging	  "UseLocalSettings"
+  MinMaxOverflowArchiveMode "Overwrite"
+  MaxMDLFileLineLength	  120
+  CloseFcn		  "rtwprivate ssgencode ModelCloseRequest engine_cl_fixed_scaled"
+  Created		  "Wed Mar 31 11:47:22 2004"
+  Creator		  "The MathWorks Inc."
+  UpdateHistory		  "UpdateHistoryNever"
+  ModifiedByFormat	  "%<Auto>"
+  LastModifiedBy	  "aturevsk"
+  ModifiedDateFormat	  "%<Auto>"
+  LastModifiedDate	  "Tue Sep 07 14:04:31 2010"
+  RTWModifiedTimeStamp	  205769063
+  ModelVersionFormat	  "1.%<AutoIncrement:149>"
+  ConfigurationManager	  "None"
+  SampleTimeColors	  on
+  SampleTimeAnnotations	  off
+  LibraryLinkDisplay	  "none"
+  WideLines		  off
+  ShowLineDimensions	  off
+  ShowPortDataTypes	  on
+  ShowLoopsOnError	  on
+  IgnoreBidirectionalLines off
+  ShowStorageClass	  off
+  ShowTestPointIcons	  on
+  ShowSignalResolutionIcons on
+  ShowViewerIcons	  on
+  SortedOrder		  off
+  ExecutionContextIcon	  off
+  ShowLinearizationAnnotations on
+  BlockNameDataTip	  off
+  BlockParametersDataTip  off
+  BlockDescriptionStringDataTip	off
+  ToolBar		  on
+  StatusBar		  on
+  BrowserShowLibraryLinks off
+  BrowserLookUnderMasks	  off
+  SimulationMode	  "normal"
+  LinearizationMsg	  "none"
+  Profile		  off
+  ParamWorkspaceSource	  "MATLABWorkspace"
+  AccelSystemTargetFile	  "accel.tlc"
+  AccelTemplateMakefile	  "accel_default_tmf"
+  AccelMakeCommand	  "make_rtw"
+  TryForcingSFcnDF	  off
+  RecordCoverage	  off
+  CovPath		  "/"
+  CovSaveName		  "covdata"
+  CovMetricSettings	  "dw"
+  CovNameIncrementing	  off
+  CovHtmlReporting	  on
+  CovForceBlockReductionOff on
+  covSaveCumulativeToWorkspaceVar on
+  CovSaveSingleToWorkspaceVar on
+  CovCumulativeVarName	  "covCumulativeData"
+  CovCumulativeReport	  off
+  CovReportOnPause	  on
+  CovModelRefEnable	  "Off"
+  CovExternalEMLEnable	  off
+  ExtModeBatchMode	  off
+  ExtModeEnableFloating	  on
+  ExtModeTrigType	  "manual"
+  ExtModeTrigMode	  "normal"
+  ExtModeTrigPort	  "1"
+  ExtModeTrigElement	  "any"
+  ExtModeTrigDuration	  1000
+  ExtModeTrigDurationFloating "auto"
+  ExtModeTrigHoldOff	  0
+  ExtModeTrigDelay	  0
+  ExtModeTrigDirection	  "rising"
+  ExtModeTrigLevel	  0
+  ExtModeArchiveMode	  "off"
+  ExtModeAutoIncOneShot	  off
+  ExtModeIncDirWhenArm	  off
+  ExtModeAddSuffixToVar	  off
+  ExtModeWriteAllDataToWs off
+  ExtModeArmWhenConnect	  on
+  ExtModeSkipDownloadWhenConnect off
+  ExtModeLogAll		  on
+  ExtModeAutoUpdateStatusClock on
+  BufferReuse		  off
+  ShowModelReferenceBlockVersion off
+  ShowModelReferenceBlockIO off
+  Array {
+    Type		    "Handle"
+    Dimension		    1
+    Simulink.ConfigSet {
+      $ObjectID		      1
+      Version		      "1.10.0"
+      Array {
+	Type			"Handle"
+	Dimension		8
+	Simulink.SolverCC {
+	  $ObjectID		  2
+	  Version		  "1.10.0"
+	  StartTime		  "0"
+	  StopTime		  "15"
+	  AbsTol		  "auto"
+	  FixedStep		  "auto"
+	  InitialStep		  "auto"
+	  MaxNumMinSteps	  "-1"
+	  MaxOrder		  5
+	  ZcThreshold		  "auto"
+	  ConsecutiveZCsStepRelTol "10*128*eps"
+	  MaxConsecutiveZCs	  "1000"
+	  ExtrapolationOrder	  4
+	  NumberNewtonIterations  1
+	  MaxStep		  "0.01"
+	  MinStep		  "auto"
+	  MaxConsecutiveMinStep	  "1"
+	  RelTol		  "1e-3"
+	  SolverMode		  "Auto"
+	  ConcurrentTasks	  off
+	  Solver		  "ode45"
+	  SolverName		  "ode45"
+	  SolverJacobianMethodControl "auto"
+	  ShapePreserveControl	  "DisableAll"
+	  ZeroCrossControl	  "UseLocalSettings"
+	  ZeroCrossAlgorithm	  "Nonadaptive"
+	  AlgebraicLoopSolver	  "TrustRegion"
+	  SolverResetMethod	  "Fast"
+	  PositivePriorityOrder	  off
+	  AutoInsertRateTranBlk	  off
+	  SampleTimeConstraint	  "Unconstrained"
+	  InsertRTBMode		  "Whenever possible"
+	}
+	Simulink.DataIOCC {
+	  $ObjectID		  3
+	  Version		  "1.10.0"
+	  Decimation		  "1"
+	  ExternalInput		  "[0 0]"
+	  FinalStateName	  "xFinal"
+	  InitialState		  "xstr"
+	  LimitDataPoints	  off
+	  MaxDataPoints		  "1000"
+	  LoadExternalInput	  off
+	  LoadInitialState	  off
+	  SaveFinalState	  off
+	  SaveCompleteFinalSimState off
+	  SaveFormat		  "StructureWithTime"
+	  SaveOutput		  off
+	  SaveState		  off
+	  SignalLogging		  on
+	  DSMLogging		  on
+	  InspectSignalLogs	  off
+	  SaveTime		  off
+	  ReturnWorkspaceOutputs  off
+	  StateSaveName		  "xout"
+	  TimeSaveName		  "tout"
+	  OutputSaveName	  "yout"
+	  SignalLoggingName	  "sigsout"
+	  DSMLoggingName	  "dsmout"
+	  OutputOption		  "RefineOutputTimes"
+	  OutputTimes		  "[]"
+	  ReturnWorkspaceOutputsName "out"
+	  Refine		  "1"
+	}
+	Simulink.OptimizationCC {
+	  $ObjectID		  4
+	  Version		  "1.10.0"
+	  BlockReduction	  on
+	  BooleanDataType	  on
+	  ConditionallyExecuteInputs on
+	  InlineParams		  on
+	  UseIntDivNetSlope	  off
+	  UseSpecifiedMinMax	  off
+	  InlineInvariantSignals  off
+	  OptimizeBlockIOStorage  on
+	  BufferReuse		  off
+	  EnhancedBackFolding	  off
+	  StrengthReduction	  off
+	  ExpressionFolding	  on
+	  BooleansAsBitfields	  off
+	  BitfieldContainerType	  "uint_T"
+	  EnableMemcpy		  on
+	  MemcpyThreshold	  64
+	  PassReuseOutputArgsAs	  "Structure reference"
+	  ExpressionDepthLimit	  2147483647
+	  FoldNonRolledExpr	  on
+	  LocalBlockOutputs	  on
+	  RollThreshold		  5
+	  SystemCodeInlineAuto	  off
+	  StateBitsets		  off
+	  DataBitsets		  off
+	  UseTempVars		  off
+	  ZeroExternalMemoryAtStartup on
+	  ZeroInternalMemoryAtStartup on
+	  InitFltsAndDblsToZero	  on
+	  NoFixptDivByZeroProtection off
+	  EfficientFloat2IntCast  off
+	  EfficientMapNaN2IntZero on
+	  OptimizeModelRefInitCode on
+	  LifeSpan		  "1"
+	  MaxStackSize		  "Inherit from target"
+	  BufferReusableBoundary  on
+	  SimCompilerOptimization "Off"
+	  AccelVerboseBuild	  off
+	}
+	Simulink.DebuggingCC {
+	  $ObjectID		  5
+	  Version		  "1.10.0"
+	  RTPrefix		  "error"
+	  ConsistencyChecking	  "none"
+	  ArrayBoundsChecking	  "none"
+	  SignalInfNanChecking	  "none"
+	  SignalRangeChecking	  "none"
+	  ReadBeforeWriteMsg	  "UseLocalSettings"
+	  WriteAfterWriteMsg	  "UseLocalSettings"
+	  WriteAfterReadMsg	  "UseLocalSettings"
+	  AlgebraicLoopMsg	  "warning"
+	  ArtificialAlgebraicLoopMsg "warning"
+	  SaveWithDisabledLinksMsg "warning"
+	  SaveWithParameterizedLinksMsg	"none"
+	  CheckSSInitialOutputMsg on
+	  UnderspecifiedInitializationDetection	"Classic"
+	  MergeDetectMultiDrivingBlocksExec "none"
+	  CheckExecutionContextPreStartOutputMsg on
+	  CheckExecutionContextRuntimeOutputMsg	on
+	  SignalResolutionControl "TryResolveAllWithWarning"
+	  BlockPriorityViolationMsg "warning"
+	  MinStepSizeMsg	  "warning"
+	  TimeAdjustmentMsg	  "none"
+	  MaxConsecutiveZCsMsg	  "error"
+	  MaskedZcDiagnostic	  "warning"
+	  IgnoredZcDiagnostic	  "warning"
+	  SolverPrmCheckMsg	  "warning"
+	  InheritedTsInSrcMsg	  "none"
+	  DiscreteInheritContinuousMsg "warning"
+	  MultiTaskDSMMsg	  "warning"
+	  MultiTaskCondExecSysMsg "error"
+	  MultiTaskRateTransMsg	  "error"
+	  SingleTaskRateTransMsg  "none"
+	  TasksWithSamePriorityMsg "warning"
+	  SigSpecEnsureSampleTimeMsg "warning"
+	  CheckMatrixSingularityMsg "none"
+	  IntegerOverflowMsg	  "warning"
+	  Int32ToFloatConvMsg	  "warning"
+	  ParameterDowncastMsg	  "error"
+	  ParameterOverflowMsg	  "error"
+	  ParameterUnderflowMsg	  "none"
+	  ParameterPrecisionLossMsg "none"
+	  ParameterTunabilityLossMsg "warning"
+	  FixptConstUnderflowMsg  "none"
+	  FixptConstOverflowMsg	  "none"
+	  FixptConstPrecisionLossMsg "none"
+	  UnderSpecifiedDataTypeMsg "none"
+	  UnnecessaryDatatypeConvMsg "none"
+	  VectorMatrixConversionMsg "none"
+	  InvalidFcnCallConnMsg	  "error"
+	  FcnCallInpInsideContextMsg "Use local settings"
+	  SignalLabelMismatchMsg  "none"
+	  UnconnectedInputMsg	  "warning"
+	  UnconnectedOutputMsg	  "warning"
+	  UnconnectedLineMsg	  "warning"
+	  SFcnCompatibilityMsg	  "none"
+	  UniqueDataStoreMsg	  "none"
+	  BusObjectLabelMismatch  "warning"
+	  RootOutportRequireBusObject "warning"
+	  AssertControl		  "UseLocalSettings"
+	  EnableOverflowDetection off
+	  ModelReferenceIOMsg	  "none"
+	  ModelReferenceMultiInstanceNormalModeStructChecksumCheck "error"
+	  ModelReferenceVersionMismatchMessage "none"
+	  ModelReferenceIOMismatchMessage "none"
+	  ModelReferenceCSMismatchMessage "none"
+	  UnknownTsInhSupMsg	  "warning"
+	  ModelReferenceDataLoggingMessage "warning"
+	  ModelReferenceSymbolNameMessage "warning"
+	  ModelReferenceExtraNoncontSigs "error"
+	  StateNameClashWarn	  "warning"
+	  SimStateInterfaceChecksumMismatchMsg "warning"
+	  InitInArrayFormatMsg	  "warning"
+	  StrictBusMsg		  "None"
+	  BusNameAdapt		  "WarnAndRepair"
+	  NonBusSignalsTreatedAsBus "none"
+	  LoggingUnavailableSignals "error"
+	  BlockIODiagnostic	  "none"
+	  SFUnusedDataAndEventsDiag "warning"
+	  SFUnexpectedBacktrackingDiag "warning"
+	  SFInvalidInputDataAccessInChartInitDiag "warning"
+	  SFNoUnconditionalDefaultTransitionDiag "warning"
+	  SFTransitionOutsideNaturalParentDiag "warning"
+	}
+	Simulink.HardwareCC {
+	  $ObjectID		  6
+	  Version		  "1.10.0"
+	  ProdBitPerChar	  8
+	  ProdBitPerShort	  16
+	  ProdBitPerInt		  16
+	  ProdBitPerLong	  32
+	  ProdBitPerFloat	  32
+	  ProdBitPerDouble	  64
+	  ProdBitPerPointer	  16
+	  ProdLargestAtomicInteger "Char"
+	  ProdLargestAtomicFloat  "None"
+	  ProdIntDivRoundTo	  "Undefined"
+	  ProdEndianess		  "Unspecified"
+	  ProdWordSize		  16
+	  ProdShiftRightIntArith  on
+	  ProdHWDeviceType	  "Generic->16-bit Embedded Processor"
+	  TargetBitPerChar	  8
+	  TargetBitPerShort	  16
+	  TargetBitPerInt	  32
+	  TargetBitPerLong	  32
+	  TargetBitPerFloat	  32
+	  TargetBitPerDouble	  64
+	  TargetBitPerPointer	  32
+	  TargetLargestAtomicInteger "Char"
+	  TargetLargestAtomicFloat "None"
+	  TargetShiftRightIntArith on
+	  TargetIntDivRoundTo	  "Undefined"
+	  TargetEndianess	  "Unspecified"
+	  TargetWordSize	  32
+	  TargetTypeEmulationWarnSuppressLevel 0
+	  TargetPreprocMaxBitsSint 32
+	  TargetPreprocMaxBitsUint 32
+	  TargetHWDeviceType	  "Specified"
+	  TargetUnknown		  off
+	  ProdEqTarget		  on
+	}
+	Simulink.ModelReferenceCC {
+	  $ObjectID		  7
+	  Version		  "1.10.0"
+	  UpdateModelReferenceTargets "IfOutOfDateOrStructuralChange"
+	  CheckModelReferenceTargetMessage "error"
+	  EnableParallelModelReferenceBuilds off
+	  ParallelModelReferenceErrorOnInvalidPool on
+	  ParallelModelReferenceMATLABWorkerInit "None"
+	  ModelReferenceNumInstancesAllowed "Multi"
+	  PropagateVarSize	  "Infer from blocks in model"
+	  ModelReferencePassRootInputsByReference on
+	  ModelReferenceMinAlgLoopOccurrences off
+	  PropagateSignalLabelsOutOfModel off
+	  SupportModelReferenceSimTargetCustomCode off
+	}
+	Simulink.SFSimCC {
+	  $ObjectID		  8
+	  Version		  "1.10.0"
+	  SFSimEnableDebug	  on
+	  SFSimOverflowDetection  on
+	  SFSimEcho		  on
+	  SimBlas		  on
+	  SimCtrlC		  on
+	  SimExtrinsic		  on
+	  SimIntegrity		  on
+	  SimUseLocalCustomCode	  off
+	  SimParseCustomCode	  on
+	  SimBuildMode		  "sf_incremental_build"
+	}
+	Simulink.RTWCC {
+	  $BackupClass		  "Simulink.RTWCC"
+	  $ObjectID		  9
+	  Version		  "1.10.0"
+	  SystemTargetFile	  "ert.tlc"
+	  GenCodeOnly		  on
+	  MakeCommand		  "make_rtw"
+	  GenerateMakefile	  on
+	  TemplateMakefile	  "ert_default_tmf"
+	  Description		  "Real-Time Workshop Embedded Coder"
+	  GenerateReport	  on
+	  SaveLog		  off
+	  RTWVerbose		  on
+	  RetainRTWFile		  off
+	  ProfileTLC		  off
+	  TLCDebug		  off
+	  TLCCoverage		  off
+	  TLCAssert		  off
+	  ProcessScriptMode	  "Default"
+	  ConfigurationMode	  "Optimized"
+	  ProcessScript		  "ert_make_rtw_hook"
+	  ConfigAtBuild		  off
+	  RTWUseLocalCustomCode	  off
+	  RTWUseSimCustomCode	  off
+	  IncludeHyperlinkInReport off
+	  LaunchReport		  on
+	  TargetLang		  "C"
+	  IncludeBusHierarchyInRTWFileBlockHierarchyMap	off
+	  IncludeERTFirstTime	  off
+	  GenerateTraceInfo	  off
+	  GenerateTraceReport	  off
+	  GenerateTraceReportSl	  off
+	  GenerateTraceReportSf	  off
+	  GenerateTraceReportEml  off
+	  GenerateCodeInfo	  off
+	  GenerateSLWebview	  off
+	  RTWCompilerOptimization "Off"
+	  Array {
+	    Type		    "Cell"
+	    Dimension		    3
+	    Cell		    "Execution efficiency"
+	    Cell		    "ROM efficiency"
+	    Cell		    "RAM efficiency"
+	    PropName		    "ObjectivePriorities"
+	  }
+	  CheckMdlBeforeBuild	  "Off"
+	  CustomRebuildMode	  "OnUpdate"
+	  Array {
+	    Type		    "Handle"
+	    Dimension		    2
+	    Simulink.CodeAppCC {
+	      $ObjectID		      10
+	      Version		      "1.10.0"
+	      Array {
+		Type			"Cell"
+		Dimension		2
+		Cell			"ShowEliminatedStatement"
+		Cell			"ForceParamTrailComments"
+		PropName		"DisabledProps"
+	      }
+	      ForceParamTrailComments off
+	      GenerateComments	      off
+	      IgnoreCustomStorageClasses off
+	      IgnoreTestpoints	      off
+	      IncHierarchyInIds	      off
+	      MaxIdLength	      31
+	      PreserveName	      off
+	      PreserveNameWithParent  off
+	      ShowEliminatedStatement off
+	      IncAutoGenComments      off
+	      SimulinkDataObjDesc     off
+	      SFDataObjDesc	      off
+	      MATLABFcnDesc	      off
+	      IncDataTypeInIds	      off
+	      MangleLength	      1
+	      CustomSymbolStrGlobalVar "$N$M"
+	      CustomSymbolStrType     "$N$M"
+	      CustomSymbolStrField    "$N$M"
+	      CustomSymbolStrFcn      "$R$N$M"
+	      CustomSymbolStrFcnArg   "rt$I$N$M"
+	      CustomSymbolStrBlkIO    "$N$M"
+	      CustomSymbolStrTmpVar   "$N$M"
+	      CustomSymbolStrMacro    "$R$N$M"
+	      DefineNamingRule	      "None"
+	      ParamNamingRule	      "None"
+	      SignalNamingRule	      "None"
+	      InsertBlockDesc	      off
+	      InsertPolySpaceComments off
+	      SimulinkBlockComments   off
+	      MATLABSourceComments    off
+	      EnableCustomComments    off
+	      InlinedPrmAccess	      "Literals"
+	      ReqsInCode	      off
+	      UseSimReservedNames     off
+	    }
+	    Simulink.ERTTargetCC {
+	      $BackupClass	      "Simulink.TargetCC"
+	      $ObjectID		      11
+	      Version		      "1.10.0"
+	      TargetFcnLib	      "ansi_tfl_table_tmw.mat"
+	      TargetLibSuffix	      ""
+	      TargetPreCompLibLocation ""
+	      TargetFunctionLibrary   "ANSI_C"
+	      UtilityFuncGeneration   "Auto"
+	      ERTMultiwordTypeDef     "System defined"
+	      ERTCodeCoverageTool     "None"
+	      ERTMultiwordLength      256
+	      MultiwordLength	      2048
+	      GenerateFullHeader      on
+	      GenerateSampleERTMain   on
+	      GenerateTestInterfaces  off
+	      IsPILTarget	      off
+	      ModelReferenceCompliant on
+	      ParMdlRefBuildCompliant on
+	      CompOptLevelCompliant   on
+	      IncludeMdlTerminateFcn  off
+	      GeneratePreprocessorConditionals "Use local settings"
+	      CombineOutputUpdateFcns on
+	      CombineSignalStateStructs	off
+	      SuppressErrorStatus     on
+	      ERTFirstTimeCompliant   on
+	      IncludeFileDelimiter    "Auto"
+	      ERTCustomFileBanners    on
+	      SupportAbsoluteTime     on
+	      LogVarNameModifier      "rt_"
+	      MatFileLogging	      off
+	      MultiInstanceERTCode    off
+	      SupportNonFinite	      on
+	      SupportComplex	      on
+	      PurelyIntegerCode	      off
+	      SupportContinuousTime   off
+	      SupportNonInlinedSFcns  off
+	      SupportVariableSizeSignals off
+	      EnableShiftOperators    on
+	      ParenthesesLevel	      "Nominal"
+	      PortableWordSizes	      on
+	      ModelStepFunctionPrototypeControlCompliant on
+	      CPPClassGenCompliant    on
+	      AutosarCompliant	      off
+	      GenerateErtSFunction    off
+	      CreateSILPILBlock	      "None"
+	      GenerateASAP2	      off
+	      ExtMode		      off
+	      ExtModeTransport	      0
+	      ExtModeStaticAlloc      off
+	      ExtModeStaticAllocSize  1000000
+	      ExtModeTesting	      off
+	      ExtModeMexFile	      "ext_comm"
+	      ExtModeIntrfLevel	      "Level1"
+	      InlinedParameterPlacement	"NonHierarchical"
+	      TargetOS		      "BareBoardExample"
+	      MultiInstanceErrorCode  "Error"
+	      RateGroupingCode	      on
+	      RootIOFormat	      "Individual arguments"
+	      RTWCAPISignals	      off
+	      RTWCAPIParams	      off
+	      RTWCAPIStates	      off
+	      ERTSrcFileBannerTemplate "ert_code_template.cgt"
+	      ERTHdrFileBannerTemplate "ert_code_template.cgt"
+	      ERTDataSrcFileTemplate  "ert_code_template.cgt"
+	      ERTDataHdrFileTemplate  "ert_code_template.cgt"
+	      ERTCustomFileTemplate   "example_file_process.tlc"
+	      CoverageDialogOpen      "off"
+	      ModuleNamingRule	      "Unspecified"
+	      SignalDisplayLevel      10
+	      ParamTuneLevel	      10
+	      GlobalDataDefinition    "Auto"
+	      DataDefinitionFile      "global.c"
+	      GlobalDataReference     "Auto"
+	      ERTFilePackagingFormat  "Modular"
+	      DataReferenceFile	      "global.h"
+	      GRTInterface	      off
+	      PreserveExpressionOrder off
+	      PreserveIfCondition     off
+	      ConvertIfToSwitch	      off
+	      PreserveExternInFcnDecls on
+	      EnableUserReplacementTypes off
+	      Array {
+		Type			"Struct"
+		Dimension		1
+		MATStruct {
+		  double		  ""
+		  single		  ""
+		  int32			  ""
+		  int16			  ""
+		  int8			  ""
+		  uint32		  ""
+		  uint16		  ""
+		  uint8			  ""
+		  boolean		  ""
+		  int			  ""
+		  uint			  ""
+		  char			  ""
+		}
+		PropName		"ReplacementTypes"
+	      }
+	      MemSecPackage	      "--- None ---"
+	      MemSecDataConstants     "Default"
+	      MemSecDataIO	      "Default"
+	      MemSecDataInternal      "Default"
+	      MemSecDataParameters    "Default"
+	      MemSecFuncInitTerm      "Default"
+	      MemSecFuncExecute	      "Default"
+	    }
+	    PropName		    "Components"
+	  }
+	}
+	PropName		"Components"
+      }
+      Name		      "Configuration"
+      CurrentDlgPage	      "Real-Time Workshop"
+      ConfigPrmDlgPosition    " [ 964, 154, 1844, 1081 ] "
+    }
+    PropName		    "ConfigurationSets"
+  }
+  Simulink.ConfigSet {
+    $PropName		    "ActiveConfigurationSet"
+    $ObjectID		    1
+  }
+  WSMdlFileData		  "DataTag0"
+  BlockDefaults {
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    NamePlacement	    "normal"
+    FontName		    "Helvetica"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+    ShowName		    on
+    BlockRotation	    0
+    BlockMirror		    off
+  }
+  AnnotationDefaults {
+    HorizontalAlignment	    "center"
+    VerticalAlignment	    "middle"
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    FontName		    "Helvetica"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+    UseDisplayTextAsClickCallback off
+  }
+  LineDefaults {
+    FontName		    "Helvetica"
+    FontSize		    9
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+  }
+  BlockParameterDefaults {
+    Block {
+      BlockType		      Constant
+      Value		      "1"
+      VectorParams1D	      on
+      SamplingMode	      "Sample based"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: Inherit from 'Constant value'"
+      LockScale		      off
+      SampleTime	      "inf"
+      FramePeriod	      "inf"
+      PreserveConstantTs      off
+    }
+    Block {
+      BlockType		      DataTypeConversion
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: Inherit via back propagation"
+      LockScale		      off
+      ConvertRealWorld	      "Real World Value (RWV)"
+      RndMeth		      "Zero"
+      SaturateOnIntegerOverflow	on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      DiscreteIntegrator
+      IntegratorMethod	      "Integration: Forward Euler"
+      gainval		      "1.0"
+      ExternalReset	      "none"
+      InitialConditionSource  "internal"
+      InitialCondition	      "0"
+      InitialConditionMode    "State and output"
+      SampleTime	      "1"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: Inherit via internal rule"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	off
+      LimitOutput	      off
+      UpperSaturationLimit    "inf"
+      LowerSaturationLimit    "-inf"
+      ShowSaturationPort      off
+      ShowStatePort	      off
+      IgnoreLimit	      off
+      StateMustResolveToSignalObject off
+      RTWStateStorageClass    "Auto"
+    }
+    Block {
+      BlockType		      Fcn
+      Expr		      "sin(u[1])"
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Gain
+      Gain		      "1"
+      Multiplication	      "Element-wise(K.*u)"
+      ParamMin		      "[]"
+      ParamMax		      "[]"
+      ParamDataTypeStr	      "Inherit: Same as input"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: Same as input"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Inport
+      Port		      "1"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: auto"
+      LockScale		      off
+      BusOutputAsStruct	      off
+      PortDimensions	      "-1"
+      VarSizeSig	      "Inherit"
+      SampleTime	      "-1"
+      SignalType	      "auto"
+      SamplingMode	      "auto"
+      LatchByDelayingOutsideSignal off
+      LatchInputForFeedbackSignals off
+      Interpolate	      on
+    }
+    Block {
+      BlockType		      Integrator
+      ExternalReset	      "none"
+      InitialConditionSource  "internal"
+      InitialCondition	      "0"
+      LimitOutput	      off
+      UpperSaturationLimit    "inf"
+      LowerSaturationLimit    "-inf"
+      ShowSaturationPort      off
+      ShowStatePort	      off
+      AbsoluteTolerance	      "auto"
+      IgnoreLimit	      off
+      ZeroCross		      on
+      ContinuousStateAttributes	"''"
+    }
+    Block {
+      BlockType		      MinMax
+      Function		      "min"
+      Inputs		      "1"
+      InputSameDT	      on
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: Inherit via internal rule"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      ZeroCross		      on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Mux
+      Inputs		      "4"
+      DisplayOption	      "none"
+      UseBusObject	      off
+      BusObject		      "BusObject"
+      NonVirtualBus	      off
+    }
+    Block {
+      BlockType		      Outport
+      Port		      "1"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: auto"
+      LockScale		      off
+      BusOutputAsStruct	      off
+      PortDimensions	      "-1"
+      VarSizeSig	      "Inherit"
+      SampleTime	      "-1"
+      SignalType	      "auto"
+      SamplingMode	      "auto"
+      SourceOfInitialOutputValue "Dialog"
+      OutputWhenDisabled      "held"
+      InitialOutput	      "[]"
+    }
+    Block {
+      BlockType		      Product
+      Inputs		      "2"
+      Multiplication	      "Element-wise(.*)"
+      CollapseMode	      "All dimensions"
+      CollapseDim	      "1"
+      InputSameDT	      on
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: Same as first input"
+      LockScale		      off
+      RndMeth		      "Zero"
+      SaturateOnIntegerOverflow	on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Saturate
+      UpperLimitSource	      "Dialog"
+      UpperLimit	      "0.5"
+      LowerLimitSource	      "Dialog"
+      LowerLimit	      "-0.5"
+      LinearizeAsGain	      on
+      ZeroCross		      on
+      SampleTime	      "-1"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: Same as input"
+      LockScale		      off
+      RndMeth		      "Floor"
+    }
+    Block {
+      BlockType		      SignalViewerScope
+      Floating		      off
+      ModelBased	      off
+      TickLabels	      "OneTimeTick"
+      ZoomMode		      "on"
+      Grid		      "on"
+      TimeRange		      "auto"
+      YMin		      "-5"
+      YMax		      "5"
+      SaveToWorkspace	      off
+      SaveName		      "ScopeData"
+      LimitDataPoints	      on
+      MaxDataPoints	      "5000"
+      Decimation	      "1"
+      SampleInput	      off
+      SampleTime	      "0"
+      Disabled		      off
+      ScrollMode	      on
+    }
+    Block {
+      BlockType		      Signum
+      ZeroCross		      on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Step
+      Time		      "1"
+      Before		      "0"
+      After		      "1"
+      SampleTime	      "-1"
+      VectorParams1D	      on
+      ZeroCross		      on
+    }
+    Block {
+      BlockType		      SubSystem
+      ShowPortLabels	      "FromPortIcon"
+      Permissions	      "ReadWrite"
+      PermitHierarchicalResolution "All"
+      TreatAsAtomicUnit	      off
+      CheckFcnCallInpInsideContextMsg off
+      SystemSampleTime	      "-1"
+      RTWFcnNameOpts	      "Auto"
+      RTWFileNameOpts	      "Auto"
+      RTWMemSecFuncInitTerm   "Inherit from model"
+      RTWMemSecFuncExecute    "Inherit from model"
+      RTWMemSecDataConstants  "Inherit from model"
+      RTWMemSecDataInternal   "Inherit from model"
+      RTWMemSecDataParameters "Inherit from model"
+      SimViewingDevice	      off
+      DataTypeOverride	      "UseLocalSettings"
+      DataTypeOverrideAppliesTo	"AllNumericTypes"
+      MinMaxOverflowLogging   "UseLocalSettings"
+      Variant		      off
+      GeneratePreprocessorConditionals off
+    }
+    Block {
+      BlockType		      Sum
+      IconShape		      "rectangular"
+      Inputs		      "++"
+      CollapseMode	      "All dimensions"
+      CollapseDim	      "1"
+      InputSameDT	      on
+      AccumDataTypeStr	      "Inherit: Inherit via internal rule"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: Same as first input"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Switch
+      Criteria		      "u2 >= Threshold"
+      Threshold		      "0"
+      InputSameDT	      on
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: Inherit via internal rule"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      ZeroCross		      on
+      SampleTime	      "-1"
+      AllowDiffInputSizes     off
+    }
+    Block {
+      BlockType		      VariableTransportDelay
+      VariableDelayType	      "Variable time delay"
+      MaximumDelay	      "1"
+      InitialOutput	      "0"
+      MaximumPoints	      "1024"
+      FixedBuffer	      off
+      ZeroDelay		      off
+      TransDelayFeedthrough   off
+      PadeOrder		      "0"
+      AbsoluteTolerance	      "auto"
+      ContinuousStateAttributes	"''"
+    }
+    Block {
+      BlockType		      ZeroOrderHold
+      SampleTime	      "1"
+    }
+  }
+  System {
+    Name		    "engine_cl_fixed_scaled"
+    Location		    [-10, 100, 707, 410]
+    Open		    on
+    ModelBrowserVisibility  off
+    ModelBrowserWidth	    200
+    ScreenColor		    "white"
+    PaperOrientation	    "landscape"
+    PaperPositionMode	    "auto"
+    PaperType		    "usletter"
+    PaperUnits		    "inches"
+    TiledPaperMargins	    [0.500000, 0.500000, 0.500000, 0.500000]
+    TiledPageScale	    1
+    ShowPageBoundaries	    off
+    ZoomFactor		    "125"
+    ReportName		    "simulink-default.rpt"
+    SIDHighWatermark	    "148"
+    Block {
+      BlockType		      SubSystem
+      Name		      "Controller"
+      SID		      "139"
+      Ports		      [1, 1]
+      Position		      [255, 38, 325, 132]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      MinMaxOverflowLogging   "MinMaxAndOverflow"
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      Port {
+	PortNumber		1
+	Name			"throttle"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+      System {
+	Name			"Controller"
+	Location		[406, 548, 638, 636]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"112"
+	Block {
+	  BlockType		  Inport
+	  Name			  "error"
+	  SID			  "140"
+	  Position		  [25, 103, 55, 117]
+	  IconDisplay		  "Port number"
+	  Port {
+	    PortNumber		    1
+	    Name		    "error"
+	    PropagatedSignals	    "error"
+	    TestPoint		    on
+	    RTWStorageClass	    "Auto"
+	    DataLogging		    on
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  DataTypeConversion
+	  Name			  "Data Type Conversion"
+	  SID			  "142"
+	  Position		  [105, 93, 180, 127]
+	  OutDataTypeStr	  "fixdt(1,16,4)"
+	  RndMeth		  "Floor"
+	  SaturateOnIntegerOverflow off
+	  Port {
+	    PortNumber		    1
+	    Name		    "errorf"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  DataTypeConversion
+	  Name			  "Data Type Conversion1"
+	  SID			  "143"
+	  Position		  [415, 93, 490, 127]
+	  OutDataTypeStr	  "double"
+	  RndMeth		  "Floor"
+	  SaturateOnIntegerOverflow off
+	}
+	Block {
+	  BlockType		  SubSystem
+	  Name			  "Fixed"
+	  SID			  "137"
+	  Ports			  [1, 1]
+	  Position		  [255, 60, 340, 160]
+	  DialogController	  "pidpack.PIDConfig.pidDDGCreate"
+	  DialogControllerArgs	  "DataTag1"
+	  DeleteFcn		  "pidpack.PIDConfig.closeTuner(gcbh)"
+	  ModelCloseFcn		  "pidpack.PIDConfig.closeTuner(gcbh)"
+	  NameChangeFcn		  "pidpack.PIDConfig.updateTunerName(gcbh)"
+	  MinAlgLoopOccurrences	  off
+	  PropExecContextOutsideSubsystem off
+	  RTWSystemCode		  "Auto"
+	  FunctionWithSeparateData off
+	  Opaque		  off
+	  RequestExecContextInheritance	off
+	  MaskHideContents	  off
+	  MaskType		  "PID 1dof"
+	  MaskDescription	  "This block implements continuous- and discrete-time PID control algorithms and includes advanced"
+	  " features such as anti-windup, external reset, and signal tracking. You can tune the PID gains automatically using "
+	  "the 'Tune...' button (requires Simulink Control Design)."
+	  MaskPromptString	  "Controller:|Time-domain:|Sample time (-1 for inherited):|Integrator method:|Filter method:|Cont"
+	  "roller form:|Proportional (P):|Integral (I):|Derivative (D):|Filter coefficient (N):|Source:|Integrator:|Filter:|Ex"
+	  "ternal reset:|Ignore reset when linearizing|Enable zero-crossing detection|Limit output|Upper saturation limit:|Low"
+	  "er saturation limit:|Ignore saturation when linearizing|Anti-windup method:|Back-calculation coefficient (Kb):|Enab"
+	  "le tracking mode|Tracking coefficient (Kt):|Integer rounding mode:|Saturate on integer overflow|Lock data type sett"
+	  "ings against changes by the fixed-point tools|P parameter minimum:|P parameter maximum:|P parameter:|I parameter mi"
+	  "nimum:|I parameter maximum:|I parameter:|D parameter minimum:|D parameter maximum:|D parameter:|N parameter minimum"
+	  ":|N parameter maximum:|N parameter:|Kb parameter minimum:|Kb parameter maximum:|Kb parameter:|Kt parameter minimum:"
+	  "|Kt parameter maximum:|Kt parameter:|P product output minimum:|P product output maximum:|P product output:|I produc"
+	  "t output minimum:|I product output maximum:|I product output:|D product output minimum:|D product output maximum:|D"
+	  " product output:|N product output minimum:|N product output maximum:|N product output: |Kb product output minimum:|"
+	  "Kb product output maximum:|Kb product output:|Kt product output minimum:|Kt product output maximum:|Kt product outp"
+	  "ut:|Integrator output minimum:|Integrator output maximum:|Integrator output:|Filter output minimum:|Filter output m"
+	  "aximum:|Filter output:|Sum output minimum:|Sum output maximum:|Sum output:|SumI1 output minimum:|SumI1 output maxim"
+	  "um:|SumI1 output:|SumI2 output minimum:|SumI2 output maximum:|SumI2 output:|SumI3 output minimum:|SumI3 output maxi"
+	  "mum:|SumI3 output:|SumD output minimum:|SumD output maximum:|SumD output:|Accumulator of Sum:|Accumulator of SumI1:"
+	  "|Accumulator of SumI2:|Accumulator of SumI3:|Accumulator of SumD:|Saturation output minimum:|Saturation output maxi"
+	  "mum:|Saturation output:|State name: (e.g., 'position')|State name:|State name must resolve to Simulink signal objec"
+	  "t|Real-Time Workshop storage class:|Real-Time Workshop storage type qualifier:|State name: (e.g., 'position')|State"
+	  " name:|State name must resolve to Simulink signal object|Real-Time Workshop storage class:|Real-Time Workshop stora"
+	  "ge type qualifier:"
+	  MaskStyleString	  "popup(PID|PI|PD|P|I),popup(Continuous-time|Discrete-time),edit,popup(Forward Euler|Backward Eule"
+	  "r|Trapezoidal),popup(Forward Euler|Backward Euler|Trapezoidal),popup(Ideal|Parallel),edit,edit,edit,edit,popup(inte"
+	  "rnal|external),edit,edit,popup(none|rising|falling|either|level),checkbox,checkbox,checkbox,edit,edit,checkbox,popu"
+	  "p(none|back-calculation|clamping),edit,checkbox,edit,popup(Ceiling|Convergent|Floor|Nearest|Round|Simplest|Zero),ch"
+	  "eckbox,checkbox,min,max,unidt({a=30|28|29|}{i=Inherit: Inherit via internal rule|Inherit: Same as input}{b=double|s"
+	  "ingle|int8|uint8|int16|uint16|int32|uint32}{s=UDTBinaryPointMode|UDTSlopeBiasMode|UDTBestPrecisionMode}{g=UDTSigned"
+	  "Sign|UDTUnsignedSign}),min,max,unidt({a=33|31|32|}{i=Inherit: Inherit via internal rule|Inherit: Same as input}{b=d"
+	  "ouble|single|int8|uint8|int16|uint16|int32|uint32}{s=UDTBinaryPointMode|UDTSlopeBiasMode|UDTBestPrecisionMode}{g=UD"
+	  "TSignedSign|UDTUnsignedSign}),min,max,unidt({a=36|34|35|}{i=Inherit: Inherit via internal rule|Inherit: Same as inp"
+	  "ut}{b=double|single|int8|uint8|int16|uint16|int32|uint32}{s=UDTBinaryPointMode|UDTSlopeBiasMode|UDTBestPrecisionMod"
+	  "e}{g=UDTSignedSign|UDTUnsignedSign}),min,max,unidt({a=39|37|38|}{i=Inherit: Inherit via internal rule|Inherit: Same"
+	  " as input}{b=double|single|int8|uint8|int16|uint16|int32|uint32}{s=UDTBinaryPointMode|UDTSlopeBiasMode|UDTBestPreci"
+	  "sionMode}{g=UDTSignedSign|UDTUnsignedSign}),min,max,unidt({a=42|40|41|}{i=Inherit: Inherit via internal rule|Inheri"
+	  "t: Same as input}{b=double|single|int8|uint8|int16|uint16|int32|uint32}{s=UDTBinaryPointMode|UDTSlopeBiasMode|UDTBe"
+	  "stPrecisionMode}{g=UDTSignedSign|UDTUnsignedSign}),min,max,unidt({a=45|43|44|}{i=Inherit: Inherit via internal rule"
+	  "|Inherit: Same as input}{b=double|single|int8|uint8|int16|uint16|int32|uint32}{s=UDTBinaryPointMode|UDTSlopeBiasMod"
+	  "e|UDTBestPrecisionMode}{g=UDTSignedSign|UDTUnsignedSign}),min,max,unidt({a=48|46|47|}{i=Inherit: Inherit via intern"
+	  "al rule|Inherit: Inherit via back propagation|Inherit: Same as input}{b=double|single|int8|uint8|int16|uint16|int32"
+	  "|uint32}{s=UDTBinaryPointMode|UDTSlopeBiasMode}{g=UDTSignedSign|UDTUnsignedSign}),min,max,unidt({a=51|49|50|}{i=Inh"
+	  "erit: Inherit via internal rule|Inherit: Inherit via back propagation|Inherit: Same as input}{b=double|single|int8|"
+	  "uint8|int16|uint16|int32|uint32}{s=UDTBinaryPointMode|UDTSlopeBiasMode}{g=UDTSignedSign|UDTUnsignedSign}),min,max,u"
+	  "nidt({a=54|52|53|}{i=Inherit: Inherit via internal rule|Inherit: Inherit via back propagation|Inherit: Same as inpu"
+	  "t}{b=double|single|int8|uint8|int16|uint16|int32|uint32}{s=UDTBinaryPointMode|UDTSlopeBiasMode}{g=UDTSignedSign|UDT"
+	  "UnsignedSign}),min,max,unidt({a=57|55|56|}{i=Inherit: Inherit via internal rule|Inherit: Inherit via back propagati"
+	  "on|Inherit: Same as input}{b=double|single|int8|uint8|int16|uint16|int32|uint32}{s=UDTBinaryPointMode|UDTSlopeBiasM"
+	  "ode}{g=UDTSignedSign|UDTUnsignedSign}),min,max,unidt({a=60|58|59|}{i=Inherit: Inherit via internal rule|Inherit: In"
+	  "herit via back propagation|Inherit: Same as input}{b=double|single|int8|uint8|int16|uint16|int32|uint32}{s=UDTBinar"
+	  "yPointMode|UDTSlopeBiasMode}{g=UDTSignedSign|UDTUnsignedSign}),min,max,unidt({a=63|61|62|}{i=Inherit: Inherit via i"
+	  "nternal rule|Inherit: Inherit via back propagation|Inherit: Same as input}{b=double|single|int8|uint8|int16|uint16|"
+	  "int32|uint32}{s=UDTBinaryPointMode|UDTSlopeBiasMode}{g=UDTSignedSign|UDTUnsignedSign}),min,max,unidt({a=66|64|65|}{"
+	  "i=Inherit: Inherit via internal rule|Inherit: Inherit via back propagation}{b=double|single|int8|uint8|int16|uint16"
+	  "|int32|uint32}{s=UDTBinaryPointMode|UDTSlopeBiasMode}{g=UDTSignedSign|UDTUnsignedSign}),min,max,unidt({a=69|67|68|}"
+	  "{i=Inherit: Inherit via internal rule|Inherit: Inherit via back propagation}{b=double|single|int8|uint8|int16|uint1"
+	  "6|int32|uint32}{s=UDTBinaryPointMode|UDTSlopeBiasMode}{g=UDTSignedSign|UDTUnsignedSign}),min,max,unidt({a=72|70|71|"
+	  "}{i=Inherit: Inherit via internal rule|Inherit: Inherit via back propagation|Inherit: Same as first input|Inherit: "
+	  "Same as accumulator}{b=double|single|int8|uint8|int16|uint16|int32|uint32}{s=UDTBinaryPointMode|UDTSlopeBiasMode}{g"
+	  "=UDTSignedSign|UDTUnsignedSign}),min,max,unidt({a=75|73|74|}{i=Inherit: Inherit via internal rule|Inherit: Inherit "
+	  "via back propagation|Inherit: Same as first input|Inherit: Same as accumulator}{b=double|single|int8|uint8|int16|ui"
+	  "nt16|int32|uint32}{s=UDTBinaryPointMode|UDTSlopeBiasMode}{g=UDTSignedSign|UDTUnsignedSign}),min,max,unidt({a=78|76|"
+	  "77|}{i=Inherit: Inherit via internal rule|Inherit: Inherit via back propagation|Inherit: Same as first input|Inheri"
+	  "t: Same as accumulator}{b=double|single|int8|uint8|int16|uint16|int32|uint32}{s=UDTBinaryPointMode|UDTSlopeBiasMode"
+	  "}{g=UDTSignedSign|UDTUnsignedSign}),min,max,unidt({a=81|79|80|}{i=Inherit: Inherit via internal rule|Inherit: Inher"
+	  "it via back propagation|Inherit: Same as first input|Inherit: Same as accumulator}{b=double|single|int8|uint8|int16"
+	  "|uint16|int32|uint32}{s=UDTBinaryPointMode|UDTSlopeBiasMode}{g=UDTSignedSign|UDTUnsignedSign}),min,max,unidt({a=84|"
+	  "82|83|}{i=Inherit: Inherit via internal rule|Inherit: Inherit via back propagation|Inherit: Same as first input|Inh"
+	  "erit: Same as accumulator}{b=double|single|int8|uint8|int16|uint16|int32|uint32}{s=UDTBinaryPointMode|UDTSlopeBiasM"
+	  "ode}{g=UDTSignedSign|UDTUnsignedSign}),unidt({a=85|||}{i=Inherit: Inherit via internal rule|Inherit: Same as first "
+	  "input}{b=double|single|int8|uint8|int16|uint16|int32|uint32}{s=UDTBinaryPointMode|UDTSlopeBiasMode}{g=UDTSignedSign"
+	  "|UDTUnsignedSign}),unidt({a=86|||}{i=Inherit: Inherit via internal rule|Inherit: Same as first input}{b=double|sing"
+	  "le|int8|uint8|int16|uint16|int32|uint32}{s=UDTBinaryPointMode|UDTSlopeBiasMode}{g=UDTSignedSign|UDTUnsignedSign}),u"
+	  "nidt({a=87|||}{i=Inherit: Inherit via internal rule|Inherit: Same as first input}{b=double|single|int8|uint8|int16|"
+	  "uint16|int32|uint32}{s=UDTBinaryPointMode|UDTSlopeBiasMode}{g=UDTSignedSign|UDTUnsignedSign}),unidt({a=88|||}{i=Inh"
+	  "erit: Inherit via internal rule|Inherit: Same as first input}{b=double|single|int8|uint8|int16|uint16|int32|uint32}"
+	  "{s=UDTBinaryPointMode|UDTSlopeBiasMode}{g=UDTSignedSign|UDTUnsignedSign}),unidt({a=89|||}{i=Inherit: Inherit via in"
+	  "ternal rule|Inherit: Same as first input}{b=double|single|int8|uint8|int16|uint16|int32|uint32}{s=UDTBinaryPointMod"
+	  "e|UDTSlopeBiasMode}{g=UDTSignedSign|UDTUnsignedSign}),min,max,unidt({a=92|90|91|}{i=Inherit: Inherit via back propa"
+	  "gation|Inherit: Same as input}{b=double|single|int8|uint8|int16|uint16|int32|uint32}{s=UDTBinaryPointMode|UDTSlopeB"
+	  "iasMode}{g=UDTSignedSign|UDTUnsignedSign}),edit,edit,checkbox,popup(Auto|ExportedGlobal|ImportedExtern|ImportedExte"
+	  "rnPointer),edit,edit,edit,checkbox,popup(Auto|ExportedGlobal|ImportedExtern|ImportedExternPointer),edit"
+	  MaskVariables		  "Controller=&1;TimeDomain=&2;SampleTime=@3;IntegratorMethod=&4;FilterMethod=&5;Form=&6;P=@7;I=@8;D"
+	  "=@9;N=@10;InitialConditionSource=&11;InitialConditionForIntegrator=@12;InitialConditionForFilter=@13;ExternalReset="
+	  "&14;IgnoreLimit=&15;ZeroCross=&16;LimitOutput=&17;UpperSaturationLimit=@18;LowerSaturationLimit=@19;LinearizeAsGain"
+	  "=&20;AntiWindupMode=&21;Kb=@22;TrackingMode=&23;Kt=@24;RndMeth=&25;SaturateOnIntegerOverflow=&26;LockScale=&27;PPar"
+	  "amMin=@28;PParamMax=@29;PParamDataTypeStr=@30;IParamMin=@31;IParamMax=@32;IParamDataTypeStr=@33;DParamMin=@34;DPara"
+	  "mMax=@35;DParamDataTypeStr=@36;NParamMin=@37;NParamMax=@38;NParamDataTypeStr=@39;KbParamMin=@40;KbParamMax=@41;KbPa"
+	  "ramDataTypeStr=@42;KtParamMin=@43;KtParamMax=@44;KtParamDataTypeStr=@45;POutMin=@46;POutMax=@47;POutDataTypeStr=@48"
+	  ";IOutMin=@49;IOutMax=@50;IOutDataTypeStr=@51;DOutMin=@52;DOutMax=@53;DOutDataTypeStr=@54;NOutMin=@55;NOutMax=@56;NO"
+	  "utDataTypeStr=@57;KbOutMin=@58;KbOutMax=@59;KbOutDataTypeStr=@60;KtOutMin=@61;KtOutMax=@62;KtOutDataTypeStr=@63;Int"
+	  "egratorOutMin=@64;IntegratorOutMax=@65;IntegratorOutDataTypeStr=@66;FilterOutMin=@67;FilterOutMax=@68;FilterOutData"
+	  "TypeStr=@69;SumOutMin=@70;SumOutMax=@71;SumOutDataTypeStr=@72;SumI1OutMin=@73;SumI1OutMax=@74;SumI1OutDataTypeStr=@"
+	  "75;SumI2OutMin=@76;SumI2OutMax=@77;SumI2OutDataTypeStr=@78;SumI3OutMin=@79;SumI3OutMax=@80;SumI3OutDataTypeStr=@81;"
+	  "SumDOutMin=@82;SumDOutMax=@83;SumDOutDataTypeStr=@84;SumAccumDataTypeStr=@85;SumI1AccumDataTypeStr=@86;SumI2AccumDa"
+	  "taTypeStr=@87;SumI3AccumDataTypeStr=@88;SumDAccumDataTypeStr=@89;SaturationOutMin=@90;SaturationOutMax=@91;Saturati"
+	  "onOutDataTypeStr=@92;IntegratorContinuousStateAttributes=&93;IntegratorStateIdentifier=&94;IntegratorStateMustResol"
+	  "veToSignalObject=&95;IntegratorRTWStateStorageClass=&96;IntegratorRTWStateStorageTypeQualifier=&97;FilterContinuous"
+	  "StateAttributes=&98;FilterStateIdentifier=&99;FilterStateMustResolveToSignalObject=&100;FilterRTWStateStorageClass="
+	  "&101;FilterRTWStateStorageTypeQualifier=&102;"
+	  MaskTunableValueString  "off,off,off,off,off,off,on,on,on,on,off,off,off,off,off,off,off,off,off,off,off,on,off,on,"
+	  "off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off"
+	  ",off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,of"
+	  "f,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off"
+	  MaskCallbackString	  "|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||"
+	  "||||||||"
+	  MaskEnableString	  "on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,off,off,off,off,off,on,off,on,on,on,on,on,on"
+	  ",on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,"
+	  "on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,off,off,off,on,on,off,off,off"
+	  MaskVisibilityString	  "on,on,off,off,off,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,off,on,on,on,on,on,on,on,"
+	  "on,on,on,on,on,on,on,on,on,on,off,off,off,off,off,off,on,on,on,on,on,on,on,on,on,on,on,on,off,off,off,off,off,off,o"
+	  "ff,off,off,off,off,off,on,on,on,off,off,off,off,off,off,off,off,off,on,on,on,on,off,off,off,on,off,off,off,on,off,o"
+	  "ff,off,off,on,off,off,off,off"
+	  MaskToolTipString	  "on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,o"
+	  "n,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on"
+	  ",on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on"
+	  MaskInitialization	  "pidpack.PIDConfig.configPID(gcbh);"
+	  MaskSelfModifiable	  on
+	  MaskDisplay		  "disp('PID(z)')\nport_label('input',1, '');\nport_label('output',1, '');"
+	  MaskIconFrame		  on
+	  MaskIconOpaque	  on
+	  MaskIconRotate	  "none"
+	  MaskPortRotate	  "default"
+	  MaskIconUnits		  "pixels"
+	  MaskValueString	  "PID|Discrete-time|0.01|Forward Euler|Forward Euler|Parallel|Kp|Ki|Kd|N|internal|9|0|none|off|on|"
+	  "off|inf|-inf|off|none|1|off|1|Floor|off|off|[]|[]|fixdt(1,16,22)|[]|[]|fixdt(1,16,21)|[]|[]|fixdt(1,16,26)|[]|[]|fi"
+	  "xdt(1,16,11)|[]|[]|Inherit: Inherit via internal rule|[]|[]|Inherit: Inherit via internal rule|[]|[]|fixdt(1,16,11)"
+	  "|[]|[]|fixdt(1,16,10)|[]|[]|fixdt(1,16,15)|[]|[]|fixdt(1,16,11)|[]|[]|Inherit: Inherit via internal rule|[]|[]|Inhe"
+	  "rit: Inherit via internal rule|[]|[]|fixdt(1,16,10)|[]|[]|fixdt(1,16,15)|[]|[]|fixdt(1,16,10)|[]|[]|Inherit: Inheri"
+	  "t via internal rule|[]|[]|Inherit: Inherit via internal rule|[]|[]|Inherit: Inherit via internal rule|[]|[]|fixdt(1"
+	  ",16,15)|fixdt(1,16,10)|Inherit: Inherit via internal rule|Inherit: Inherit via internal rule|Inherit: Inherit via i"
+	  "nternal rule|fixdt(1,16,15)|[]|[]|Inherit: Same as input|''||off|Auto||''||off|Auto|"
+	  MaskRunInitForIconRedraw on
+	  MaskCapabilities	  "slmaskedcaps(gcbh)"
+	  Port {
+	    PortNumber		    1
+	    Name		    "throttle "
+	    PropagatedSignals	    "throttle"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  System {
+	    Name		    "Fixed"
+	    Location		    [400, 200, 1100, 600]
+	    Open		    off
+	    ModelBrowserVisibility  off
+	    ModelBrowserWidth	    200
+	    ScreenColor		    "white"
+	    PaperOrientation	    "landscape"
+	    PaperPositionMode	    "auto"
+	    PaperType		    "usletter"
+	    PaperUnits		    "inches"
+	    TiledPaperMargins	    [0.500000, 0.500000, 0.500000, 0.500000]
+	    TiledPageScale	    1
+	    ShowPageBoundaries	    off
+	    ZoomFactor		    "100"
+	    SIDHighWatermark	    "1662"
+	    SIDPrevWatermark	    "1662"
+	    Block {
+	      BlockType		      Inport
+	      Name		      "u"
+	      SID		      "137:1"
+	      Position		      [25, 115, 45, 135]
+	      IconDisplay	      "Port number"
+	      SampleTime	      "SampleTime"
+	      Port {
+		PortNumber		1
+		Name			"error"
+		PropagatedSignals	"errorf"
+		mpt.Signal {
+		  $PropName		  "SignalObject"
+		  $ObjectID		  12
+		  mpt.CustomRTWInfoSignal {
+		    $PropName		    "RTWInfo"
+		    $ObjectID		    13
+		    StorageClass	    "ExportedGlobal"
+		    CustomStorageClass	    "Global"
+		    SimulinkCSC.AttribClass_mpt_Global {
+		    $PropName		    "CustomAttributes"
+		    $ObjectID		    14
+		    MemorySection	    "Default"
+		    PersistenceLevel	    1
+		    }
+		  }
+		  Description		  ""
+		  DataType		  "auto"
+		  Min			  -Inf
+		  Max			  Inf
+		  DocUnits		  ""
+		  Dimensions		  [-1.0]
+		  DimensionsMode	  "auto"
+		  Complexity		  "auto"
+		  SampleTime		  [-1.0]
+		  SamplingMode		  "auto"
+		  InitialValue		  ""
+		  Simulink.LoggingInfo {
+		    $PropName		    "LoggingInfo"
+		    $ObjectID		    15
+		    DataLogging		    0
+		    NameMode		    0
+		    LoggingName		    ""
+		    DecimateData	    0
+		    Decimation		    2
+		    LimitDataPoints	    0
+		    MaxPoints		    5000
+		  }
+		}
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "Derivative Gain"
+	      SID		      "137:1658"
+	      Position		      [260, 215, 290, 245]
+	      DisableCoverage	      on
+	      Gain		      "D"
+	      ParamMin		      "DParamMin"
+	      ParamMax		      "DParamMax"
+	      ParamDataTypeStr	      "DParamDataTypeStr"
+	      OutMin		      "DOutMin"
+	      OutMax		      "DOutMax"
+	      OutDataTypeStr	      "DOutDataTypeStr"
+	      SaturateOnIntegerOverflow	off
+	    }
+	    Block {
+	      BlockType		      DiscreteIntegrator
+	      Name		      "Filter"
+	      SID		      "137:1660"
+	      Ports		      [1, 1]
+	      Position		      [470, 268, 545, 332]
+	      BlockMirror	      on
+	      DisableCoverage	      on
+	      IntegratorMethod	      "Integration: Forward Euler"
+	      ExternalReset	      "none"
+	      InitialConditionSource  "internal"
+	      InitialCondition	      "InitialConditionForFilter"
+	      InitialConditionMode    "State only (most efficient)"
+	      SampleTime	      "-1"
+	      OutMin		      "FilterOutMin"
+	      OutMax		      "FilterOutMax"
+	      OutDataTypeStr	      "FilterOutDataTypeStr"
+	      ICPrevOutput	      "DiscIntNeverNeededParam"
+	      ICPrevScaledInput	      "DiscIntNeverNeededParam"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "Filter Coefficient"
+	      SID		      "137:1661"
+	      Position		      [490, 215, 520, 245]
+	      DisableCoverage	      on
+	      Gain		      "N"
+	      ParamMin		      "NParamMin"
+	      ParamMax		      "NParamMax"
+	      ParamDataTypeStr	      "NParamDataTypeStr"
+	      OutMin		      "NOutMin"
+	      OutMax		      "NOutMax"
+	      OutDataTypeStr	      "NOutDataTypeStr"
+	      SaturateOnIntegerOverflow	off
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "Integral Gain"
+	      SID		      "137:1657"
+	      Position		      [260, 110, 290, 140]
+	      DisableCoverage	      on
+	      Gain		      "I"
+	      ParamMin		      "IParamMin"
+	      ParamMax		      "IParamMax"
+	      ParamDataTypeStr	      "IParamDataTypeStr"
+	      OutMin		      "IOutMin"
+	      OutMax		      "IOutMax"
+	      OutDataTypeStr	      "IOutDataTypeStr"
+	      SaturateOnIntegerOverflow	off
+	    }
+	    Block {
+	      BlockType		      DiscreteIntegrator
+	      Name		      "Integrator"
+	      SID		      "137:1659"
+	      Ports		      [1, 1]
+	      Position		      [390, 93, 465, 157]
+	      DisableCoverage	      on
+	      IntegratorMethod	      "Integration: Forward Euler"
+	      ExternalReset	      "none"
+	      InitialConditionSource  "internal"
+	      InitialCondition	      "InitialConditionForIntegrator"
+	      InitialConditionMode    "State only (most efficient)"
+	      SampleTime	      "-1"
+	      OutMin		      "IntegratorOutMin"
+	      OutMax		      "IntegratorOutMax"
+	      OutDataTypeStr	      "IntegratorOutDataTypeStr"
+	      ICPrevOutput	      "DiscIntNeverNeededParam"
+	      ICPrevScaledInput	      "DiscIntNeverNeededParam"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "Proportional Gain"
+	      SID		      "137:1656"
+	      Position		      [260, 20, 290, 50]
+	      DisableCoverage	      on
+	      Gain		      "P"
+	      ParamMin		      "PParamMin"
+	      ParamMax		      "PParamMax"
+	      ParamDataTypeStr	      "PParamDataTypeStr"
+	      OutMin		      "POutMin"
+	      OutMax		      "POutMax"
+	      OutDataTypeStr	      "POutDataTypeStr"
+	      SaturateOnIntegerOverflow	off
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "Sum"
+	      SID		      "137:1655"
+	      Ports		      [3, 1]
+	      Position		      [570, 115, 590, 135]
+	      IconShape		      "round"
+	      Inputs		      "+++"
+	      InputSameDT	      off
+	      AccumDataTypeStr	      "SumAccumDataTypeStr"
+	      OutMin		      "SumOutMin"
+	      OutMax		      "SumOutMax"
+	      OutDataTypeStr	      "SumOutDataTypeStr"
+	      SaturateOnIntegerOverflow	off
+	      Port {
+		PortNumber		1
+		Name			"throttle"
+		mpt.Signal {
+		  $PropName		  "SignalObject"
+		  $ObjectID		  16
+		  mpt.CustomRTWInfoSignal {
+		    $PropName		    "RTWInfo"
+		    $ObjectID		    17
+		    StorageClass	    "ExportedGlobal"
+		    CustomStorageClass	    "Global"
+		    SimulinkCSC.AttribClass_mpt_Global {
+		    $PropName		    "CustomAttributes"
+		    $ObjectID		    18
+		    MemorySection	    "Default"
+		    PersistenceLevel	    1
+		    }
+		  }
+		  Description		  ""
+		  DataType		  "auto"
+		  Min			  -Inf
+		  Max			  Inf
+		  DocUnits		  ""
+		  Dimensions		  [-1.0]
+		  DimensionsMode	  "auto"
+		  Complexity		  "auto"
+		  SampleTime		  [-1.0]
+		  SamplingMode		  "auto"
+		  InitialValue		  ""
+		  Simulink.LoggingInfo {
+		    $PropName		    "LoggingInfo"
+		    $ObjectID		    19
+		    DataLogging		    0
+		    NameMode		    0
+		    LoggingName		    ""
+		    DecimateData	    0
+		    Decimation		    2
+		    LimitDataPoints	    0
+		    MaxPoints		    5000
+		  }
+		}
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "SumD"
+	      SID		      "137:1662"
+	      Ports		      [2, 1]
+	      Position		      [390, 220, 410, 240]
+	      DisableCoverage	      on
+	      IconShape		      "round"
+	      Inputs		      "|+-"
+	      InputSameDT	      off
+	      AccumDataTypeStr	      "SumDAccumDataTypeStr"
+	      OutMin		      "SumDOutMin"
+	      OutMax		      "SumDOutMax"
+	      OutDataTypeStr	      "SumDOutDataTypeStr"
+	      SaturateOnIntegerOverflow	off
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "y"
+	      SID		      "137:10"
+	      Position		      [765, 115, 785, 135]
+	      IconDisplay	      "Port number"
+	      InitialOutput	      "0"
+	    }
+	    Line {
+	      Name		      "error"
+	      SrcBlock		      "u"
+	      SrcPort		      1
+	      Points		      [0, 0]
+	      Branch {
+		DstBlock		"Integral Gain"
+		DstPort			1
+	      }
+	      Branch {
+		Points			[175, 0; 0, 105]
+		DstBlock		"Derivative Gain"
+		DstPort			1
+	      }
+	      Branch {
+		Labels			[1, 0]
+		Points			[175, 0; 0, -90]
+		DstBlock		"Proportional Gain"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "Integral Gain"
+	      SrcPort		      1
+	      DstBlock		      "Integrator"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Derivative Gain"
+	      SrcPort		      1
+	      DstBlock		      "SumD"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "SumD"
+	      SrcPort		      1
+	      DstBlock		      "Filter Coefficient"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Filter Coefficient"
+	      SrcPort		      1
+	      Points		      [0, 0]
+	      Branch {
+		Points			[45, 0; 0, 70]
+		DstBlock		"Filter"
+		DstPort			1
+	      }
+	      Branch {
+		Points			[55, 0]
+		DstBlock		"Sum"
+		DstPort			3
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "Filter"
+	      SrcPort		      1
+	      Points		      [-65, 0]
+	      DstBlock		      "SumD"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Integrator"
+	      SrcPort		      1
+	      DstBlock		      "Sum"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Proportional Gain"
+	      SrcPort		      1
+	      Points		      [285, 0]
+	      DstBlock		      "Sum"
+	      DstPort		      1
+	    }
+	    Line {
+	      Name		      "throttle"
+	      Labels		      [0, 0]
+	      SrcBlock		      "Sum"
+	      SrcPort		      1
+	      DstBlock		      "y"
+	      DstPort		      1
+	    }
+	  }
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "throttle"
+	  SID			  "141"
+	  Position		  [580, 103, 610, 117]
+	  IconDisplay		  "Port number"
+	}
+	Line {
+	  Name			  "error"
+	  Labels		  [0, 0]
+	  SrcBlock		  "error"
+	  SrcPort		  1
+	  DstBlock		  "Data Type Conversion"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "throttle "
+	  Labels		  [0, 0; 0, 0]
+	  SrcBlock		  "Fixed"
+	  SrcPort		  1
+	  DstBlock		  "Data Type Conversion1"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "errorf"
+	  Labels		  [0, 0]
+	  SrcBlock		  "Data Type Conversion"
+	  SrcPort		  1
+	  DstBlock		  "Fixed"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Data Type Conversion1"
+	  SrcPort		  1
+	  DstBlock		  "throttle"
+	  DstPort		  1
+	}
+	Annotation {
+	  Position		  [513, 136]
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Engine"
+      SID		      "145"
+      Ports		      [1, 1]
+      Position		      [380, 35, 505, 135]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      Port {
+	PortNumber		1
+	Name			"speed"
+	PropagatedSignals	"Speed"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+      System {
+	Name			"Engine"
+	Location		[152, 115, 771, 324]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "Throttle"
+	  SID			  "146"
+	  Position		  [25, 38, 55, 52]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  SubSystem
+	  Name			  "Combustion"
+	  SID			  "69"
+	  Ports			  [2, 1]
+	  Position		  [370, 60, 425, 140]
+	  DropShadow		  on
+	  NamePlacement		  "alternate"
+	  MinAlgLoopOccurrences	  off
+	  PropExecContextOutsideSubsystem off
+	  RTWSystemCode		  "Auto"
+	  FunctionWithSeparateData off
+	  RTWMemSecFuncInitTerm	  "Default"
+	  RTWMemSecFuncExecute	  "Default"
+	  RTWMemSecDataConstants  "Default"
+	  RTWMemSecDataInternal	  "Default"
+	  RTWMemSecDataParameters "Default"
+	  Opaque		  off
+	  RequestExecContextInheritance	off
+	  MaskHideContents	  off
+	  System {
+	    Name		    "Combustion"
+	    Location		    [71, 559, 976, 774]
+	    Open		    off
+	    ModelBrowserVisibility  off
+	    ModelBrowserWidth	    200
+	    ScreenColor		    "white"
+	    PaperOrientation	    "landscape"
+	    PaperPositionMode	    "auto"
+	    PaperType		    "usletter"
+	    PaperUnits		    "inches"
+	    TiledPaperMargins	    [0.500000, 0.500000, 0.500000, 0.500000]
+	    TiledPageScale	    1
+	    ShowPageBoundaries	    off
+	    ZoomFactor		    "100"
+	    Block {
+	      BlockType		      Inport
+	      Name		      "Air Charge"
+	      SID		      "70"
+	      Position		      [45, 25, 65, 45]
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "N"
+	      SID		      "71"
+	      Position		      [160, 130, 180, 150]
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      Mux
+	      Name		      "Mux"
+	      SID		      "72"
+	      Ports		      [4, 1]
+	      Position		      [225, 17, 230, 158]
+	      BackgroundColor	      "black"
+	      ShowName		      off
+	      DisplayOption	      "bar"
+	    }
+	    Block {
+	      BlockType		      Constant
+	      Name		      "Spark Advance"
+	      SID		      "73"
+	      Position		      [45, 94, 80, 116]
+	      Value		      "15.0"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "Stoichiometric Fuel"
+	      SID		      "74"
+	      Position		      [125, 56, 175, 84]
+	      Gain		      "1/14.6"
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "Sum"
+	      SID		      "75"
+	      Ports		      [2, 1]
+	      Position		      [810, 85, 830, 105]
+	      ShowName		      off
+	      IconShape		      "round"
+	    }
+	    Block {
+	      BlockType		      Fcn
+	      Name		      "Torque Gen"
+	      SID		      "76"
+	      Position		      [280, 50, 795, 80]
+	      Expr		      "-181.3 + 379.36*u[1] + 21.91*u[1]/u[2] - (0.85*u[1]*u[1])/(u[2]*u[2]) + 0.26*u[3] - 0.0028*u[3]*u["
+	      "3] "
+	    }
+	    Block {
+	      BlockType		      Fcn
+	      Name		      "Torque Gen2"
+	      SID		      "77"
+	      Position		      [280, 103, 795, 137]
+	      Expr		      "0.027*u[4] - 0.000107*u[4]*u[4] + 0.00048*u[4]*u[3] + 2.55*u[3]*u[1] - 0.05*u[3]*u[3]*u[1]"
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "Torque"
+	      SID		      "78"
+	      Position		      [855, 85, 875, 105]
+	      IconDisplay	      "Port number"
+	      InitialOutput	      "0"
+	    }
+	    Line {
+	      SrcBlock		      "Stoichiometric Fuel"
+	      SrcPort		      1
+	      DstBlock		      "Mux"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Spark Advance"
+	      SrcPort		      1
+	      DstBlock		      "Mux"
+	      DstPort		      3
+	    }
+	    Line {
+	      SrcBlock		      "N"
+	      SrcPort		      1
+	      DstBlock		      "Mux"
+	      DstPort		      4
+	    }
+	    Line {
+	      SrcBlock		      "Air Charge"
+	      SrcPort		      1
+	      Points		      [15, 0]
+	      Branch {
+		Points			[0, 35]
+		DstBlock		"Stoichiometric Fuel"
+		DstPort			1
+	      }
+	      Branch {
+		DstBlock		"Mux"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "Mux"
+	      SrcPort		      1
+	      Points		      [20, 0]
+	      Branch {
+		Points			[0, -25]
+		DstBlock		"Torque Gen"
+		DstPort			1
+	      }
+	      Branch {
+		Points			[0, 30]
+		DstBlock		"Torque Gen2"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "Torque Gen2"
+	      SrcPort		      1
+	      DstBlock		      "Sum"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Torque Gen"
+	      SrcPort		      1
+	      Points		      [20, 0]
+	      DstBlock		      "Sum"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Sum"
+	      SrcPort		      1
+	      DstBlock		      "Torque"
+	      DstPort		      1
+	    }
+	    Annotation {
+	      Name		      "Engine Torque"
+	      Position		      [426, 187]
+	      FontSize		      16
+	      FontWeight	      "bold"
+	    }
+	  }
+	}
+	Block {
+	  BlockType		  SubSystem
+	  Name			  "Drag Torque"
+	  SID			  "79"
+	  Ports			  [0, 1]
+	  Position		  [380, 154, 435, 186]
+	  DropShadow		  on
+	  MinAlgLoopOccurrences	  off
+	  PropExecContextOutsideSubsystem off
+	  RTWSystemCode		  "Auto"
+	  FunctionWithSeparateData off
+	  RTWMemSecFuncInitTerm	  "Default"
+	  RTWMemSecFuncExecute	  "Default"
+	  RTWMemSecDataConstants  "Default"
+	  RTWMemSecDataInternal	  "Default"
+	  RTWMemSecDataParameters "Default"
+	  Opaque		  off
+	  RequestExecContextInheritance	off
+	  MaskHideContents	  off
+	  System {
+	    Name		    "Drag Torque"
+	    Location		    [668, 439, 912, 616]
+	    Open		    off
+	    ModelBrowserVisibility  off
+	    ModelBrowserWidth	    200
+	    ScreenColor		    "white"
+	    PaperOrientation	    "landscape"
+	    PaperPositionMode	    "auto"
+	    PaperType		    "usletter"
+	    PaperUnits		    "inches"
+	    TiledPaperMargins	    [0.500000, 0.500000, 0.500000, 0.500000]
+	    TiledPageScale	    1
+	    ShowPageBoundaries	    off
+	    ZoomFactor		    "100"
+	    Block {
+	      BlockType		      Step
+	      Name		      "Step"
+	      SID		      "80"
+	      Position		      [20, 25, 40, 45]
+	      Time		      "2"
+	      Before		      "25"
+	      After		      "25"
+	      SampleTime	      "0"
+	    }
+	    Block {
+	      BlockType		      Step
+	      Name		      "Step1"
+	      SID		      "81"
+	      Position		      [20, 90, 40, 110]
+	      Time		      "8"
+	      After		      "0"
+	      SampleTime	      "0"
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "Sum1"
+	      SID		      "82"
+	      Ports		      [2, 1]
+	      Position		      [110, 60, 130, 80]
+	      ShowName		      off
+	      IconShape		      "round"
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "Load"
+	      SID		      "83"
+	      Position		      [185, 60, 205, 80]
+	      IconDisplay	      "Port number"
+	      InitialOutput	      "0"
+	    }
+	    Line {
+	      SrcBlock		      "Step1"
+	      SrcPort		      1
+	      Points		      [75, 0]
+	      DstBlock		      "Sum1"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Step"
+	      SrcPort		      1
+	      Points		      [75, 0]
+	      DstBlock		      "Sum1"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Sum1"
+	      SrcPort		      1
+	      DstBlock		      "Load"
+	      DstPort		      1
+	    }
+	    Annotation {
+	      Name		      "Torque Disturbances"
+	      Position		      [126, 156]
+	      FontSize		      14
+	      FontWeight	      "bold"
+	    }
+	  }
+	}
+	Block {
+	  BlockType		  SubSystem
+	  Name			  "Induction to \nPower Stroke Delay"
+	  SID			  "85"
+	  Ports			  [2, 1]
+	  Position		  [255, 49, 325, 111]
+	  DropShadow		  on
+	  MinAlgLoopOccurrences	  off
+	  PropExecContextOutsideSubsystem off
+	  RTWSystemCode		  "Auto"
+	  FunctionWithSeparateData off
+	  RTWMemSecFuncInitTerm	  "Default"
+	  RTWMemSecFuncExecute	  "Default"
+	  RTWMemSecDataConstants  "Default"
+	  RTWMemSecDataInternal	  "Default"
+	  RTWMemSecDataParameters "Default"
+	  Opaque		  off
+	  RequestExecContextInheritance	off
+	  MaskHideContents	  off
+	  System {
+	    Name		    "Induction to \nPower Stroke Delay"
+	    Location		    [791, 889, 1127, 1081]
+	    Open		    off
+	    ModelBrowserVisibility  off
+	    ModelBrowserWidth	    200
+	    ScreenColor		    "white"
+	    PaperOrientation	    "landscape"
+	    PaperPositionMode	    "auto"
+	    PaperType		    "usletter"
+	    PaperUnits		    "inches"
+	    TiledPaperMargins	    [0.500000, 0.500000, 0.500000, 0.500000]
+	    TiledPageScale	    1
+	    ShowPageBoundaries	    off
+	    ZoomFactor		    "100"
+	    Block {
+	      BlockType		      Inport
+	      Name		      "Air charge"
+	      SID		      "86"
+	      Position		      [20, 43, 50, 57]
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "N"
+	      SID		      "87"
+	      Position		      [20, 93, 50, 107]
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      Constant
+	      Name		      "Constant2"
+	      SID		      "88"
+	      Position		      [55, 135, 85, 165]
+	      Value		      "pi"
+	    }
+	    Block {
+	      BlockType		      Product
+	      Name		      "Divide1"
+	      SID		      "89"
+	      Ports		      [2, 1]
+	      Position		      [120, 127, 150, 158]
+	      Inputs		      "/*"
+	      InputSameDT	      off
+	      OutDataTypeStr	      "Inherit: Inherit via internal rule"
+	      RndMeth		      "Floor"
+	      SaturateOnIntegerOverflow	off
+	    }
+	    Block {
+	      BlockType		      VariableTransportDelay
+	      Name		      "dM/dt delay"
+	      SID		      "90"
+	      Ports		      [2, 1]
+	      Position		      [195, 62, 225, 93]
+	      MaximumDelay	      "10"
+	      InitialOutput	      "0.152"
+	      MaximumPoints	      "10240"
+	      TransDelayFeedthrough   on
+	      PadeOrder		      "2"
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "Air Charge"
+	      SID		      "91"
+	      Position		      [270, 73, 300, 87]
+	      IconDisplay	      "Port number"
+	    }
+	    Line {
+	      SrcBlock		      "dM/dt delay"
+	      SrcPort		      1
+	      DstBlock		      "Air Charge"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Constant2"
+	      SrcPort		      1
+	      DstBlock		      "Divide1"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "N"
+	      SrcPort		      1
+	      Points		      [50, 0]
+	      DstBlock		      "Divide1"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Divide1"
+	      SrcPort		      1
+	      Points		      [25, 0]
+	      DstBlock		      "dM/dt delay"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Air charge"
+	      SrcPort		      1
+	      Points		      [125, 0]
+	      DstBlock		      "dM/dt delay"
+	      DstPort		      1
+	    }
+	  }
+	}
+	Block {
+	  BlockType		  SubSystem
+	  Name			  "Load\nDynamics"
+	  SID			  "127"
+	  Ports			  [2, 1]
+	  Position		  [480, 82, 520, 158]
+	  DropShadow		  on
+	  MinAlgLoopOccurrences	  off
+	  PropExecContextOutsideSubsystem off
+	  RTWSystemCode		  "Auto"
+	  FunctionWithSeparateData off
+	  RTWMemSecFuncInitTerm	  "Default"
+	  RTWMemSecFuncExecute	  "Default"
+	  RTWMemSecDataConstants  "Default"
+	  RTWMemSecDataInternal	  "Default"
+	  RTWMemSecDataParameters "Default"
+	  Opaque		  off
+	  RequestExecContextInheritance	off
+	  MaskHideContents	  off
+	  System {
+	    Name		    "Load\nDynamics"
+	    Location		    [128, 890, 498, 1038]
+	    Open		    off
+	    ModelBrowserVisibility  off
+	    ModelBrowserWidth	    200
+	    ScreenColor		    "white"
+	    PaperOrientation	    "landscape"
+	    PaperPositionMode	    "auto"
+	    PaperType		    "usletter"
+	    PaperUnits		    "inches"
+	    TiledPaperMargins	    [0.500000, 0.500000, 0.500000, 0.500000]
+	    TiledPageScale	    1
+	    ShowPageBoundaries	    off
+	    ZoomFactor		    "100"
+	    Block {
+	      BlockType		      Inport
+	      Name		      "Teng"
+	      SID		      "128"
+	      Position		      [40, 25, 60, 45]
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "Tload"
+	      SID		      "129"
+	      Position		      [40, 85, 60, 105]
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "Inverse Inertia,\n1/J"
+	      SID		      "130"
+	      Position		      [165, 51, 215, 79]
+	      Gain		      "1/0.14"
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "Sum"
+	      SID		      "131"
+	      Ports		      [2, 1]
+	      Position		      [110, 55, 130, 75]
+	      ShowName		      off
+	      IconShape		      "round"
+	      Inputs		      "+-"
+	    }
+	    Block {
+	      BlockType		      Integrator
+	      Name		      "w = T/J\nw0 = 209 rad/s"
+	      SID		      "132"
+	      Ports		      [1, 1]
+	      Position		      [250, 47, 270, 83]
+	      InitialCondition	      "209.48"
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "N"
+	      SID		      "133"
+	      Position		      [305, 55, 325, 75]
+	      IconDisplay	      "Port number"
+	      InitialOutput	      "0"
+	    }
+	    Line {
+	      SrcBlock		      "Inverse Inertia,\n1/J"
+	      SrcPort		      1
+	      DstBlock		      "w = T/J\nw0 = 209 rad/s"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "w = T/J\nw0 = 209 rad/s"
+	      SrcPort		      1
+	      DstBlock		      "N"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Sum"
+	      SrcPort		      1
+	      DstBlock		      "Inverse Inertia,\n1/J"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Teng"
+	      SrcPort		      1
+	      Points		      [55, 0]
+	      DstBlock		      "Sum"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Tload"
+	      SrcPort		      1
+	      Points		      [55, 0]
+	      DstBlock		      "Sum"
+	      DstPort		      2
+	    }
+	  }
+	}
+	Block {
+	  BlockType		  SubSystem
+	  Name			  "Throttle & Manifold"
+	  SID			  "95"
+	  Ports			  [2, 1]
+	  Position		  [80, 28, 180, 97]
+	  DropShadow		  on
+	  MinAlgLoopOccurrences	  off
+	  PropExecContextOutsideSubsystem off
+	  RTWSystemCode		  "Auto"
+	  FunctionWithSeparateData off
+	  RTWMemSecFuncInitTerm	  "Default"
+	  RTWMemSecFuncExecute	  "Default"
+	  RTWMemSecDataConstants  "Default"
+	  RTWMemSecDataInternal	  "Default"
+	  RTWMemSecDataParameters "Default"
+	  Opaque		  off
+	  RequestExecContextInheritance	off
+	  MaskHideContents	  off
+	  System {
+	    Name		    "Throttle & Manifold"
+	    Location		    [77, 408, 657, 761]
+	    Open		    off
+	    ModelBrowserVisibility  off
+	    ModelBrowserWidth	    200
+	    ScreenColor		    "white"
+	    PaperOrientation	    "landscape"
+	    PaperPositionMode	    "auto"
+	    PaperType		    "usletter"
+	    PaperUnits		    "inches"
+	    TiledPaperMargins	    [0.500000, 0.500000, 0.500000, 0.500000]
+	    TiledPageScale	    1
+	    ShowPageBoundaries	    off
+	    ZoomFactor		    "100"
+	    Block {
+	      BlockType		      Inport
+	      Name		      "Throttle Ang."
+	      SID		      "96"
+	      Position		      [30, 50, 50, 70]
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "Engine Speed, N"
+	      SID		      "97"
+	      Position		      [130, 220, 150, 240]
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      Saturate
+	      Name		      "0 <= theta <= 90"
+	      SID		      "98"
+	      Ports		      [1, 1]
+	      Position		      [115, 48, 135, 72]
+	      NamePlacement	      "alternate"
+	      InputPortMap	      "u0"
+	      UpperLimit	      "90"
+	      LowerLimit	      "0"
+	    }
+	    Block {
+	      BlockType		      Constant
+	      Name		      "Atmospheric\nPressure, Pa\n(bar)"
+	      SID		      "99"
+	      Position		      [100, 110, 120, 130]
+	      Value		      "1.0"
+	    }
+	    Block {
+	      BlockType		      SubSystem
+	      Name		      "Intake Manifold"
+	      SID		      "100"
+	      Ports		      [2, 2]
+	      Position		      [215, 178, 450, 247]
+	      MinAlgLoopOccurrences   off
+	      PropExecContextOutsideSubsystem off
+	      RTWSystemCode	      "Auto"
+	      FunctionWithSeparateData off
+	      RTWMemSecFuncInitTerm   "Default"
+	      RTWMemSecFuncExecute    "Default"
+	      RTWMemSecDataConstants  "Default"
+	      RTWMemSecDataInternal   "Default"
+	      RTWMemSecDataParameters "Default"
+	      Opaque		      off
+	      RequestExecContextInheritance off
+	      MaskHideContents	      off
+	      System {
+		Name			"Intake Manifold"
+		Location		[28, 852, 701, 1111]
+		Open			off
+		ModelBrowserVisibility	off
+		ModelBrowserWidth	200
+		ScreenColor		"white"
+		PaperOrientation	"landscape"
+		PaperPositionMode	"auto"
+		PaperType		"usletter"
+		PaperUnits		"inches"
+		TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+		TiledPageScale		1
+		ShowPageBoundaries	off
+		ZoomFactor		"100"
+		Block {
+		  BlockType		  Inport
+		  Name			  "mdot Input \n(g/s)"
+		  SID			  "101"
+		  Position		  [30, 80, 50, 100]
+		  IconDisplay		  "Port number"
+		}
+		Block {
+		  BlockType		  Inport
+		  Name			  "N (rad/sec)"
+		  SID			  "102"
+		  Position		  [225, 140, 245, 160]
+		  Port			  "2"
+		  IconDisplay		  "Port number"
+		}
+		Block {
+		  BlockType		  Fcn
+		  Name			  "Convert to mass charge"
+		  SID			  "103"
+		  Position		  [510, 64, 575, 86]
+		  Expr			  "p(1)*u(2)+p(2)*u(1)+p(3)*u(1)*u(1)+p(4)*u(1)*u(2)+p(5)"
+		}
+		Block {
+		  BlockType		  Mux
+		  Name			  "Mux"
+		  SID			  "104"
+		  Ports			  [2, 1]
+		  Position		  [325, 61, 330, 179]
+		  BackgroundColor	  "black"
+		  ShowName		  off
+		  Inputs		  "2"
+		  DisplayOption		  "bar"
+		}
+		Block {
+		  BlockType		  Fcn
+		  Name			  "Pumping1"
+		  SID			  "105"
+		  Position		  [370, 109, 435, 131]
+		  Expr			  "-0.366 + 0.08979*u[1]*u[2] - 0.0337*u[2]*u[1]*u[1] + 0.0001*u[1]*u[2]*u[2]"
+		}
+		Block {
+		  BlockType		  Gain
+		  Name			  "RT/Vm"
+		  SID			  "106"
+		  Position		  [145, 70, 240, 110]
+		  Gain			  "0.41328"
+		}
+		Block {
+		  BlockType		  Sum
+		  Name			  "Sum"
+		  SID			  "107"
+		  Ports			  [2, 1]
+		  Position		  [100, 80, 120, 100]
+		  ShowName		  off
+		  IconShape		  "round"
+		  Inputs		  "|+-"
+		}
+		Block {
+		  BlockType		  Integrator
+		  Name			  "p0 = 0.543 bar"
+		  SID			  "108"
+		  Ports			  [1, 1]
+		  Position		  [260, 61, 290, 119]
+		  InitialCondition	  ".543"
+		}
+		Block {
+		  BlockType		  Outport
+		  Name			  "Air charge"
+		  SID			  "109"
+		  Position		  [620, 65, 640, 85]
+		  IconDisplay		  "Port number"
+		  InitialOutput		  "0"
+		}
+		Block {
+		  BlockType		  Outport
+		  Name			  "Manifold Pressure,\nPm (bar)"
+		  SID			  "110"
+		  Position		  [405, 15, 425, 35]
+		  Port			  "2"
+		  IconDisplay		  "Port number"
+		  InitialOutput		  "0"
+		}
+		Line {
+		  SrcBlock		  "Pumping1"
+		  SrcPort		  1
+		  Points		  [25, 0; 0, 90; -355, 0]
+		  DstBlock		  "Sum"
+		  DstPort		  2
+		}
+		Line {
+		  SrcBlock		  "Sum"
+		  SrcPort		  1
+		  DstBlock		  "RT/Vm"
+		  DstPort		  1
+		}
+		Line {
+		  SrcBlock		  "p0 = 0.543 bar"
+		  SrcPort		  1
+		  Points		  [5, 0]
+		  Branch {
+		    Points		    [0, -65]
+		    DstBlock		    "Manifold Pressure,\nPm (bar)"
+		    DstPort		    1
+		  }
+		  Branch {
+		    DstBlock		    "Mux"
+		    DstPort		    1
+		  }
+		}
+		Line {
+		  SrcBlock		  "Mux"
+		  SrcPort		  1
+		  Points		  [10, 0]
+		  Branch {
+		    DstBlock		    "Pumping1"
+		    DstPort		    1
+		  }
+		  Branch {
+		    Points		    [0, -45]
+		    DstBlock		    "Convert to mass charge"
+		    DstPort		    1
+		  }
+		}
+		Line {
+		  SrcBlock		  "N (rad/sec)"
+		  SrcPort		  1
+		  DstBlock		  "Mux"
+		  DstPort		  2
+		}
+		Line {
+		  SrcBlock		  "RT/Vm"
+		  SrcPort		  1
+		  DstBlock		  "p0 = 0.543 bar"
+		  DstPort		  1
+		}
+		Line {
+		  SrcBlock		  "mdot Input \n(g/s)"
+		  SrcPort		  1
+		  DstBlock		  "Sum"
+		  DstPort		  1
+		}
+		Line {
+		  SrcBlock		  "Convert to mass charge"
+		  SrcPort		  1
+		  DstBlock		  "Air charge"
+		  DstPort		  1
+		}
+		Annotation {
+		  Name			  "Intake Manifold Vacuum"
+		  Position		  [267, 243]
+		  FontSize		  16
+		  FontWeight		  "bold"
+		}
+	      }
+	    }
+	    Block {
+	      BlockType		      SubSystem
+	      Name		      "Throttle"
+	      SID		      "111"
+	      Ports		      [3, 1]
+	      Position		      [180, 48, 485, 132]
+	      MinAlgLoopOccurrences   off
+	      PropExecContextOutsideSubsystem off
+	      RTWSystemCode	      "Auto"
+	      FunctionWithSeparateData off
+	      RTWMemSecFuncInitTerm   "Default"
+	      RTWMemSecFuncExecute    "Default"
+	      RTWMemSecDataConstants  "Default"
+	      RTWMemSecDataInternal   "Default"
+	      RTWMemSecDataParameters "Default"
+	      Opaque		      off
+	      RequestExecContextInheritance off
+	      MaskHideContents	      off
+	      System {
+		Name			"Throttle"
+		Location		[379, 147, 963, 592]
+		Open			off
+		ModelBrowserVisibility	off
+		ModelBrowserWidth	200
+		ScreenColor		"white"
+		PaperOrientation	"landscape"
+		PaperPositionMode	"auto"
+		PaperType		"usletter"
+		PaperUnits		"inches"
+		TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+		TiledPageScale		1
+		ShowPageBoundaries	off
+		ZoomFactor		"100"
+		Block {
+		  BlockType		  Inport
+		  Name			  "Throttle Angle,\ntheta (deg)"
+		  SID			  "112"
+		  Position		  [65, 65, 85, 85]
+		  NamePlacement		  "alternate"
+		  IconDisplay		  "Port number"
+		}
+		Block {
+		  BlockType		  Inport
+		  Name			  "Manifold Pressure,\nPm (bar)"
+		  SID			  "113"
+		  Position		  [65, 110, 85, 130]
+		  Port			  "2"
+		  IconDisplay		  "Port number"
+		}
+		Block {
+		  BlockType		  Inport
+		  Name			  "Atmospheric Pressure,\nPa (bar) "
+		  SID			  "114"
+		  Position		  [65, 180, 85, 200]
+		  Port			  "3"
+		  IconDisplay		  "Port number"
+		}
+		Block {
+		  BlockType		  MinMax
+		  Name			  "MinMax"
+		  SID			  "115"
+		  Ports			  [2, 1]
+		  Position		  [240, 100, 265, 215]
+		  ShowName		  off
+		  Function		  "min"
+		  Inputs		  "2"
+		  Port {
+		    PortNumber		    1
+		    Name		    "pratio"
+		    RTWStorageClass	    "Auto"
+		    DataLoggingNameMode	    "SignalName"
+		  }
+		}
+		Block {
+		  BlockType		  Product
+		  Name			  "Product"
+		  SID			  "116"
+		  Ports			  [3, 1]
+		  Position		  [470, 22, 490, 338]
+		  ShowName		  off
+		  Inputs		  "3"
+		}
+		Block {
+		  BlockType		  Product
+		  Name			  "Product1"
+		  SID			  "117"
+		  Ports			  [2, 1]
+		  Position		  [180, 112, 210, 143]
+		  ShowName		  off
+		  Inputs		  "*/"
+		}
+		Block {
+		  BlockType		  Product
+		  Name			  "Product2"
+		  SID			  "118"
+		  Ports			  [2, 1]
+		  Position		  [180, 167, 210, 198]
+		  ShowName		  off
+		  Inputs		  "/*"
+		}
+		Block {
+		  BlockType		  Constant
+		  Name			  "Sonic Flow "
+		  SID			  "119"
+		  Position		  [345, 190, 365, 210]
+		  Value			  "1.0"
+		}
+		Block {
+		  BlockType		  Sum
+		  Name			  "Sum"
+		  SID			  "120"
+		  Ports			  [2, 1]
+		  Position		  [150, 275, 170, 295]
+		  ShowName		  off
+		  IconShape		  "round"
+		  Inputs		  "+-|"
+		}
+		Block {
+		  BlockType		  Switch
+		  Name			  "Switch"
+		  SID			  "121"
+		  Position		  [420, 148, 445, 212]
+		  ShowName		  off
+		  Threshold		  "0.5"
+		}
+		Block {
+		  BlockType		  Fcn
+		  Name			  "f(theta)"
+		  SID			  "122"
+		  Position		  [110, 64, 440, 86]
+		  NamePlacement		  "alternate"
+		  Expr			  "2.821 - 0.05231*u + 0.10299*u*u - 0.00063*u*u*u"
+		}
+		Block {
+		  BlockType		  Signum
+		  Name			  "flow direction"
+		  SID			  "123"
+		  Position		  [300, 269, 335, 301]
+		}
+		Block {
+		  BlockType		  Fcn
+		  Name			  "g(pratio)"
+		  SID			  "124"
+		  Position		  [315, 148, 390, 172]
+		  NamePlacement		  "alternate"
+		  Expr			  "2*sqrt(u - u*u)"
+		}
+		Block {
+		  BlockType		  Outport
+		  Name			  "Throttle \nFlow, mdot\n (g/s)"
+		  SID			  "125"
+		  Position		  [535, 170, 555, 190]
+		  IconDisplay		  "Port number"
+		  InitialOutput		  "0"
+		}
+		Line {
+		  SrcBlock		  "f(theta)"
+		  SrcPort		  1
+		  DstBlock		  "Product"
+		  DstPort		  1
+		}
+		Line {
+		  SrcBlock		  "Product"
+		  SrcPort		  1
+		  DstBlock		  "Throttle \nFlow, mdot\n (g/s)"
+		  DstPort		  1
+		}
+		Line {
+		  SrcBlock		  "Throttle Angle,\ntheta (deg)"
+		  SrcPort		  1
+		  DstBlock		  "f(theta)"
+		  DstPort		  1
+		}
+		Line {
+		  Name			  "pratio"
+		  Labels		  [1, 0]
+		  SrcBlock		  "MinMax"
+		  SrcPort		  1
+		  Points		  [20, 0]
+		  Branch {
+		    DstBlock		    "g(pratio)"
+		    DstPort		    1
+		  }
+		  Branch {
+		    Points		    [0, 20]
+		    DstBlock		    "Switch"
+		    DstPort		    2
+		  }
+		}
+		Line {
+		  SrcBlock		  "Sum"
+		  SrcPort		  1
+		  DstBlock		  "flow direction"
+		  DstPort		  1
+		}
+		Line {
+		  SrcBlock		  "flow direction"
+		  SrcPort		  1
+		  DstBlock		  "Product"
+		  DstPort		  3
+		}
+		Line {
+		  SrcBlock		  "Switch"
+		  SrcPort		  1
+		  DstBlock		  "Product"
+		  DstPort		  2
+		}
+		Line {
+		  SrcBlock		  "Sonic Flow "
+		  SrcPort		  1
+		  DstBlock		  "Switch"
+		  DstPort		  3
+		}
+		Line {
+		  SrcBlock		  "g(pratio)"
+		  SrcPort		  1
+		  DstBlock		  "Switch"
+		  DstPort		  1
+		}
+		Line {
+		  SrcBlock		  "Atmospheric Pressure,\nPa (bar) "
+		  SrcPort		  1
+		  Points		  [70, 0]
+		  Branch {
+		    Points		    [0, -55]
+		    DstBlock		    "Product1"
+		    DstPort		    2
+		  }
+		  Branch {
+		    Points		    [0, 0]
+		    Branch {
+		    DstBlock		    "Product2"
+		    DstPort		    2
+		    }
+		    Branch {
+		    DstBlock		    "Sum"
+		    DstPort		    1
+		    }
+		  }
+		}
+		Line {
+		  SrcBlock		  "Product1"
+		  SrcPort		  1
+		  DstBlock		  "MinMax"
+		  DstPort		  1
+		}
+		Line {
+		  SrcBlock		  "Product2"
+		  SrcPort		  1
+		  DstBlock		  "MinMax"
+		  DstPort		  2
+		}
+		Line {
+		  SrcBlock		  "Manifold Pressure,\nPm (bar)"
+		  SrcPort		  1
+		  Points		  [40, 0]
+		  Branch {
+		    DstBlock		    "Product1"
+		    DstPort		    1
+		  }
+		  Branch {
+		    Points		    [0, 55]
+		    Branch {
+		    DstBlock		    "Product2"
+		    DstPort		    1
+		    }
+		    Branch {
+		    Points		    [0, 110]
+		    DstBlock		    "Sum"
+		    DstPort		    2
+		    }
+		  }
+		}
+		Annotation {
+		  Name			  "Throttle Flow vs. Valve Angle and Pressure"
+		  Position		  [291, 372]
+		  FontSize		  16
+		  FontWeight		  "bold"
+		}
+	      }
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "Air charge"
+	      SID		      "126"
+	      Position		      [510, 185, 530, 205]
+	      IconDisplay	      "Port number"
+	      InitialOutput	      "0"
+	    }
+	    Line {
+	      SrcBlock		      "Atmospheric\nPressure, Pa\n(bar)"
+	      SrcPort		      1
+	      DstBlock		      "Throttle"
+	      DstPort		      3
+	    }
+	    Line {
+	      SrcBlock		      "Intake Manifold"
+	      SrcPort		      1
+	      DstBlock		      "Air charge"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Intake Manifold"
+	      SrcPort		      2
+	      Points		      [20, 0; 0, 40; -410, 0; 0, -180]
+	      DstBlock		      "Throttle"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Engine Speed, N"
+	      SrcPort		      1
+	      DstBlock		      "Intake Manifold"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Throttle"
+	      SrcPort		      1
+	      Points		      [35, 0; 0, 70; -325, 0]
+	      DstBlock		      "Intake Manifold"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Throttle Ang."
+	      SrcPort		      1
+	      DstBlock		      "0 <= theta <= 90"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "0 <= theta <= 90"
+	      SrcPort		      1
+	      DstBlock		      "Throttle"
+	      DstPort		      1
+	    }
+	    Annotation {
+	      Name		      "Air Intake Dynamics"
+	      Position		      [302, 318]
+	      FontSize		      16
+	      FontWeight	      "bold"
+	    }
+	  }
+	}
+	Block {
+	  BlockType		  Gain
+	  Name			  "rad/s\nto rpm"
+	  SID			  "134"
+	  Position		  [575, 103, 615, 137]
+	  NamePlacement		  "alternate"
+	  Gain			  "30/pi"
+	  Port {
+	    PortNumber		    1
+	    Name		    "Speed"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "Speed"
+	  SID			  "147"
+	  Position		  [660, 113, 690, 127]
+	  IconDisplay		  "Port number"
+	}
+	Line {
+	  SrcBlock		  "Throttle & Manifold"
+	  SrcPort		  1
+	  DstBlock		  "Induction to \nPower Stroke Delay"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Load\nDynamics"
+	  SrcPort		  1
+	  Points		  [20, 0]
+	  Branch {
+	    Points		    [0, 90; -195, 0]
+	    Branch {
+	      Points		      [0, -90]
+	      DstBlock		      "Combustion"
+	      DstPort		      2
+	    }
+	    Branch {
+	      Points		      [-140, 0]
+	      Branch {
+		Points			[0, -115]
+		DstBlock		"Induction to \nPower Stroke Delay"
+		DstPort			2
+	      }
+	      Branch {
+		Points			[-165, 0; 0, -130]
+		DstBlock		"Throttle & Manifold"
+		DstPort			2
+	      }
+	    }
+	  }
+	  Branch {
+	    DstBlock		    "rad/s\nto rpm"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "Combustion"
+	  SrcPort		  1
+	  DstBlock		  "Load\nDynamics"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Drag Torque"
+	  SrcPort		  1
+	  Points		  [25, 0]
+	  DstBlock		  "Load\nDynamics"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "Induction to \nPower Stroke Delay"
+	  SrcPort		  1
+	  DstBlock		  "Combustion"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Throttle"
+	  SrcPort		  1
+	  DstBlock		  "Throttle & Manifold"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "Speed"
+	  Labels		  [0, 0; 0, 0]
+	  SrcBlock		  "rad/s\nto rpm"
+	  SrcPort		  1
+	  DstBlock		  "Speed"
+	  DstPort		  1
+	}
+      }
+    }
+    Block {
+      BlockType		      Step
+      Name		      "Speed\nref"
+      SID		      "93"
+      Position		      [20, 75, 40, 95]
+      Time		      "2"
+      Before		      "2000"
+      After		      "2200"
+      Port {
+	PortNumber		1
+	Name			"ref"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+    }
+    Block {
+      BlockType		      Sum
+      Name		      "Sum"
+      SID		      "136"
+      Ports		      [2, 1]
+      Position		      [110, 75, 130, 95]
+      ShowName		      off
+      IconShape		      "round"
+      Inputs		      "|+-"
+      InputSameDT	      off
+      OutDataTypeStr	      "Inherit: Inherit via internal rule"
+      SaturateOnIntegerOverflow	off
+    }
+    Block {
+      BlockType		      ZeroOrderHold
+      Name		      "Zero-Order\nHold"
+      SID		      "148"
+      Position		      [170, 70, 205, 100]
+      ShowName		      off
+      SampleTime	      "0.01"
+      Port {
+	PortNumber		1
+	Name			"error"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+    }
+    Block {
+      BlockType		      SignalViewerScope
+      Name		      "Scope"
+      SID		      "138"
+      Ports		      []
+      Position		      [20, 15, 60, 55]
+      IOType		      "viewer"
+      List {
+	ListType		IOSignalStrings
+	set0ParseKeys		"12,9"
+	set0Sigs		"Speed ref:o1Engine:o1"
+	set1ParseKeys		"13"
+	set1Sigs		"Controller:o1"
+      }
+      Location		      [720, 75, 1019, 434]
+      Open		      on
+      NumInputPorts	      "2"
+      List {
+	ListType		AxesTitles
+	axes1			"%<SignalLabel>"
+	axes2			"%<SignalLabel>"
+      }
+      ShowDataMarkers	      off
+      ShowLegends	      off
+      TimeRange		      "15"
+      YMin		      "1900~8"
+      YMax		      "2300~12"
+      DataFormat	      "Array"
+      MaxDataPoints	      "7500"
+      RefreshTime	      0.035000
+    }
+    Line {
+      Name		      "speed"
+      Labels		      [0, 0]
+      SrcBlock		      "Engine"
+      SrcPort		      1
+      Points		      [45, 0; 0, 110; -435, 0]
+      DstBlock		      "Sum"
+      DstPort		      2
+    }
+    Line {
+      Name		      "ref"
+      Labels		      [0, 0; 0, 0]
+      SrcBlock		      "Speed\nref"
+      SrcPort		      1
+      DstBlock		      "Sum"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Sum"
+      SrcPort		      1
+      DstBlock		      "Zero-Order\nHold"
+      DstPort		      1
+    }
+    Line {
+      Name		      "throttle"
+      Labels		      [0, 0]
+      SrcBlock		      "Controller"
+      SrcPort		      1
+      DstBlock		      "Engine"
+      DstPort		      1
+    }
+    Line {
+      Name		      "error"
+      Labels		      [0, 0]
+      SrcBlock		      "Zero-Order\nHold"
+      SrcPort		      1
+      DstBlock		      "Controller"
+      DstPort		      1
+    }
+  }
+}
+MatData {
+  NumRecords		  2
+  DataRecord {
+    Tag			    DataTag1
+    Data		    "  %)30     .    :     8    (     0         %    \"     $    !     0         .    .     8    (    !     "
+    "     %    \"     $    '     0         0    !P   $]P96Y&8VX "
+  }
+  DataRecord {
+    Tag			    DataTag0
+    Data		    "  %)30     .    X     8    (     @         %    \"     $    !     0         %  0 !@    $    ,    3F%M90"
+    "  5F%L=64       X    P    !@    @    $          4    (     0    $    !         !   0!P    #@   %@    &    \"     8"
+    "         !0    @    %     0    $         \"0   \"@   #!.SD9FX84OP1S\\ROK,<<_$;8/%2R/LK\\&TI -O=\\_/_G%6+2*A*(_"
+  }
+}
