@@ -150,6 +150,7 @@ add_scicos_conditional_translation3
 add_scicos_equivalent (simulink_block_source_type "DLatch")
 ;;
 
+
 (** Simulink block [From] *)
 add_scicos_translation
   (simulink_block_type From)
@@ -526,7 +527,6 @@ add_scicos_translation
   ]
   []
 ;;
-
 
 (*
  Local Variables:

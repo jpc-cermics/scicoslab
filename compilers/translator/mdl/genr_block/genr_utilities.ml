@@ -404,6 +404,7 @@ let scicos_block_type_for = function
   | Explicit_block_type DiscreteFilter
   | Explicit_block_type DiscreteTransferFcn
   | Explicit_block_type DiscreteZeroPole -> Sbt "DLR"
+  | Explicit_block_type DiscreteStateSpace -> Sbt "DLSS"
   | Explicit_block_type Display -> Sbt "AFFICH_m"
   | Explicit_block_type DotProduct -> Sbt "MATMUL"
   | Explicit_block_type Fcn -> Sbt "EXPRESSION"
@@ -433,6 +434,7 @@ let scicos_block_type_for = function
   | Explicit_block_type Relay -> Sbt "HYSTHERESIS"
   | Explicit_block_type Scope -> Sbt "CSCOPE"
   | Explicit_block_type Saturate -> Sbt "SATURATION"
+  | Explicit_block_type StateSpace -> Sbt "CLSS"
   | Explicit_block_type Selector -> Sbt "EXTRACTOR"
   | Explicit_block_type SignalGenerator -> Sbt "GENSIN_f"
   | Explicit_block_type Signum -> Sbt "SIGNUM"
@@ -462,7 +464,6 @@ let scicos_block_type_for = function
        DataStoreMemory | DataStoreRead | DataStoreWrite |
 
        DeadZone | DiscreteFir | DiscreteIntegrator |
-       DiscreteStateSpace |
 
        EnablePort |
 
@@ -493,7 +494,7 @@ let scicos_block_type_for = function
        SignalToWorkspace |
        SignalViewerScope |
 
-       Squeeze | Sqrt | StateSpace | SubSystem | SwitchCase |
+       Squeeze | Sqrt | SubSystem | SwitchCase |
 
        ToFile |
        TriggerPort |

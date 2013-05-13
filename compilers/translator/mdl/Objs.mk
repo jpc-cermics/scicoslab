@@ -288,6 +288,7 @@ GENR_BLOCK_BYT_OBJS=\
  $(GENR_BLOCK_DIR)/genr_discrete_pulse_generator.cmo\
  $(GENR_BLOCK_DIR)/genr_discrete_transfer_fcn.cmo\
  $(GENR_BLOCK_DIR)/genr_discrete_filter.cmo\
+ $(GENR_BLOCK_DIR)/genr_discrete_state_space.cmo\
  $(GENR_BLOCK_DIR)/genr_dot_product.cmo\
  $(GENR_BLOCK_DIR)/genr_elementary_math.cmo\
  $(GENR_BLOCK_DIR)/mdl_to_fcn_expression.cmo\
