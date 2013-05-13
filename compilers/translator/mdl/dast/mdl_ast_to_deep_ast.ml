@@ -154,10 +154,6 @@ and deep_binding = function
     { bdg with Binding.bound_value = deep_model_value v; }
 ;;
 
-(*
-let deep_dimension = deep_simple_model_value
-and deep_font_item font_item = font_item
-*)
 let deep_tag_item = deep_simple_model_value
 
 and deep_block_binding = deep_binding
@@ -245,29 +241,6 @@ and deep_font_weight = function
   | s -> deep_ast_error (Printf.sprintf "unknown font weight %S" s)
 ;;
 
-(****
-let add_font_item df = function
-  | Font_angle fta ->
-    { df with deep_font_angle = Some (deep_font_angle fta); }
-  | Font_name ftn ->
-    { df with deep_font_name = Some ftn; }
-  | Font_size fts ->
-    { df with deep_font_size = Some fts; }
-  | Font_weight ftw ->
-    { df with deep_font_weight = Some (deep_font_weight ftw); }
-;;
-
-let deep_font_of_font_item =
-  let df = {
-    deep_font_name = None;
-    deep_font_angle = None;
-    deep_font_size = None;
-    deep_font_weight = None;
-  } in
-  add_font_item df
-;;
-****)
-
 let deep_font = function
   | {
       Mdl_basics.font_name = fn;
@@ -350,188 +323,6 @@ let deep_orientation = function
   | "down" -> Orientation_down
   | s -> deep_ast_error (Printf.sprintf "unknown orientation %s" s)
 ;;
-
-(*******
-type classified_block_items = {
-  ty_opt : block_type option;
-  ty_na : block_name option;
-  src_bl_opt : block_source_block option;
-  src_ty_opt : block_source_type option;
-  arr_opt : array_description option;
-  sys_opt : system_section option;
-  port_opt : block_port option;
-  ports_description_opt : block_ports_description option;
-  pos_opt : position option;
-  sid_opt : block_sid option;
-  tag_opt : simple_value option;
-  bl_defaults : block_defaults;
-  cls_block_defaults : cls_block_defaults;
-  bindings : bindings;
-}
-
-and cls_block_defaults = {
-  mirror_opt : mirror option;
-}
-;;
-
-let classify_block_items blis =
-  let rec loop cls = function
-  | [] -> cls
-  | bli :: blis ->
-    match bli with
-    | Block_type bl_type ->
-      loop { cls with ty_opt = deep_type_opt bl_type cls.ty_opt; } blis
-    | Block_name bl_name ->
-      loop { cls with ty_na = deep_name_opt bl_name cls.ty_na; } blis
-    | Block_sid bl_sid ->
-      loop { cls with sid_opt = deep_sid_opt bl_sid cls.sid_opt; } blis
-    | Block_source_block bl_src_block ->
-      loop {
-        cls with
-        src_bl_opt = deep_source_block_opt bl_src_block cls.src_bl_opt;
-      } blis
-    | Block_source_type bl_src_type ->
-      loop {
-        cls with
-        src_ty_opt = deep_source_type_opt bl_src_type cls.src_ty_opt;
-      } blis
-    | Block_array bl_ar ->
-      loop { cls with
-        arr_opt = deep_array_opt bl_ar cls.arr_opt;
-      } blis
-    | Block_system bl_sys ->
-      loop { cls with
-        sys_opt = deep_system_opt bl_sys cls.sys_opt;
-      } blis
-    | Block_port bl_port ->
-      loop { cls with
-        port_opt = deep_port_opt bl_port cls.port_opt;
-      } blis
-    | Block_ports_description bl_ports_description ->
-      loop {
-        cls with
-        ports_description_opt =
-          deep_ports_description_opt
-            bl_ports_description cls.ports_description_opt;
-      } blis
-    | Block_position bl_pos ->
-      loop {
-        cls with
-        pos_opt = deep_position_opt bl_pos cls.pos_opt;
-      } blis
-    | Block_tag bl_tag ->
-      loop {
-        cls with
-        tag_opt = deep_tag_opt bl_tag cls.tag_opt;
-      } blis
-    | Block_default bl_def ->
-      loop {
-        cls with
-        bl_defaults = bl_def :: cls.bl_defaults;
-      } blis
-    | Block_binding bl_binding ->
-      loop {
-        cls with
-        bindings = bl_binding :: cls.bindings;
-      } blis
-
-  and deep_type_opt bl_type = function
-    | None -> Some bl_type
-    | Some bl_ty ->
-      deep_ast_error
-        (Printf.sprintf "block type defined twice as %s and %s"
-           (Mdl_block_types_print.string_of_block_type bl_ty)
-           (Mdl_block_types_print.string_of_block_type bl_type))
-
-  and deep_name_opt bl_name = function
-    | None -> Some bl_name
-    | Some bl_na ->
-      deep_ast_error
-        (Printf.sprintf "block name defined twice as %S and %S"
-           bl_na bl_name)
-
-  and deep_sid_opt bl_sid = function
-    | None -> Some bl_sid
-    | Some bl_si ->
-      deep_ast_error
-        (Printf.sprintf "block sid defined twice as ``%s'' and ``%s''"
-           (string_of_block_sid bl_si) (string_of_block_sid bl_sid))
-
-  and deep_source_block_opt bl_src_block = function
-    | None -> Some bl_src_block
-    | Some bl_src ->
-      deep_ast_error
-        (Printf.sprintf "block source path defined twice as %S and %S"
-           bl_src bl_src_block)
-
-  and deep_source_type_opt bl_src_type = function
-    | None -> Some bl_src_type
-    | Some bl_ty ->
-      deep_ast_error
-        (Printf.sprintf "block source type defined twice as %S and %S"
-           bl_ty bl_src_type)
-
-  and deep_array_opt bl_arr = function
-    | None -> Some bl_arr
-    | Some _ ->
-      deep_ast_error
-        (Printf.sprintf "block array defined twice")
-
-  and deep_system_opt bl_sys = function
-    | None -> Some bl_sys
-    | Some _ ->
-      deep_ast_error
-        (Printf.sprintf "block system defined twice")
-
-  and deep_port_opt bl_port = function
-    | None -> Some bl_port
-    | Some bl_pt ->
-      deep_ast_error
-        (Printf.sprintf "block port defined twice with numbers %d and %d"
-           bl_port.port_number bl_pt.port_number)
-
-  and deep_ports_description_opt bl_ports_description = function
-  | None -> Some bl_ports_description
-  | Some _bl_pts ->
-    deep_ast_error
-      (Printf.sprintf "block ports defined twice")
-
-  and deep_position_opt bl_position = function
-  | None -> Some bl_position
-  | Some _bl_pos ->
-    deep_ast_error
-      (Printf.sprintf "block position defined twice")
-
-  and deep_tag_opt bl_tag = function
-  | None -> Some bl_tag
-  | Some _bl_tg ->
-    deep_ast_error
-      (Printf.sprintf "block tag defined twiced")
-  in
-
-  let init_cls_block_defaults = {
-    mirror_opt = None;
-  } in
-
-  let init_classified = {
-    ty_opt = None;
-    ty_na = None;
-    sid_opt = None;
-    src_ty_opt = None;
-    src_bl_opt = None;
-    sys_opt = None;
-    arr_opt = None;
-    port_opt = None;
-    ports_description_opt = None;
-    pos_opt = None;
-    tag_opt = None;
-    bl_defaults = [];
-    cls_block_defaults = init_cls_block_defaults;
-    bindings = [];
-  } in
-  loop init_classified blis
-;;
-****)
 
 let deep_block_type_name blis =
   let rec loop
@@ -1088,34 +879,6 @@ let rec deep_system ss =
 
 (** {6 Models} *)
 
-(*******
-let deep_model_block_property_defaults dbs =
-  let rec loop fis accu = function
-  | [] ->
-    let font = deep_font_of_font_items fis in
-    Deep_block_font_and_color (Deep_font font) :: accu
-  | db :: dbs ->
-    match db with
-    | Block_mirror _
-    | Block_name_placement _
-    | Block_orientation _
-    | Block_rotation _
-    | Block_show_name _ as db ->
-      loop fis (deep_block_default db :: accu) dbs
-    | Block_font_and_color fc ->
-      begin match fc with
-      | Font_item fitem ->
-        loop (fitem :: fis) accu dbs
-      | Background _ | Drop_shadow _ | Foreground _ ->
-        loop fis (deep_block_default db :: accu) dbs
-      end in
-   loop [] [] dbs
-;;
-
-let deep_model_annotation_defaults = deep_model_block_property_defaults;;
-let deep_model_line_defaults = deep_model_block_property_defaults;;
-*******)
-
 let deep_block_parameter_defaults
     { block_type = bl_type;
       parameter_defaults = bindings; } =
@@ -1271,42 +1034,6 @@ let deep_workspace_section wss =
          %d items (instead of 1 or 2)"
          (List.length l))
 ;;
-(*
-let deep_configuration_sections csp =
-  let get_object_id l =
-    let rec loop (ido, acc_bindings, acc as accu) = function
-      | [] -> accu
-      | Vendor_object_id id :: t ->
-        if ido = None then loop (Some id, acc_bindings, acc) t else
-        deep_ast_error "duplicated configuration set object id"
-      | Vendor_binding b :: t -> loop (ido, b :: acc_bindings, acc) t
-      | (Vendor_backupclass _ | Vendor_propname _) as x :: t ->
-        loop (ido, acc_bindings, x :: acc) t in
-    match loop (None, [], []) l with
-    | Some id, bd, acc -> id, bd, acc
-    | None , _, _ -> deep_ast_error "no configuration set object id found" in
-  let rec loop (gr_accu, bd_accu, vbd_accu as accu) = function
-    | [] -> accu
-    | Configuration_graphical_interface graphical_interface_items :: t ->
-      loop (graphical_interface_items :: gr_accu, bd_accu, vbd_accu) t
-    | Configuration_binding binding :: t ->
-      loop (gr_accu, binding :: bd_accu, vbd_accu) t
-    | Configuration_vendor_bindings
-        (vendor_name, config_name, vendor_items) :: t ->
-      let object_id, bindings, spec = get_object_id vendor_items in
-      let vbd = {
-        deep_configuration_object_id = object_id;
-        deep_configuration_vendor_bindings = bindings;
-        deep_configuration_vendor_special = spec;
-        deep_configuration_vendor_name = vendor_name;
-        deep_configuration_name = config_name;
-      } in
-      loop (gr_accu, bd_accu, vbd :: vbd_accu) t
-
-  in
-  loop ([], [], []) csp
-;;
-*)
 
 let check_uniq_cs o v n =
   if o <> None
@@ -1433,7 +1160,6 @@ let deep_model_body = function
     separate_configuration_parameters csp in
   let dmc =
     {
-(*     deep_configuration_set_sections = csss; *)
      deep_graphical_parameters = gr_params;
      deep_configuration_bindings = Hash_table.of_bindings bindings;
      deep_vendor_bindings = vendor_bindings;
@@ -1521,7 +1247,7 @@ let deep_block_interface_parameter bl_ip = {
 let native_sub_system_src_type = "Virtual Subsystem"
 and native_s_function_src_type = "Function-Call Generator"
 (* To recognize the S-function and Sub-System simulink primitive block
-  definition. *)
+   definition. *)
 ;;
 
 let deep_block_interface {
