@@ -148,7 +148,7 @@ let scicos_evaluation_context ebp_table =
   List.map
     (fun bdg ->
      (Genr_utils.scicoslab_ident bdg.Binding.bound_ident,
-       scicoslab_value_of_deep_value (bdg.Binding.bound_value)))
+      scicoslab_value_of_deep_value bdg.Binding.bound_value))
     evaluation_context
 ;;
 
