@@ -32,7 +32,7 @@ let genr block_id genr_info =
 
   let get_value = Genr_utilities.get_value_string genr_info in
 
-  let sample_time = Genr_utilities.get_sample_time genr_info 
+  let sample_time = Genr_utilities.get_sample_time genr_info
   and operator = get_value "Operator" in
 
   match sample_time with

@@ -38,15 +38,14 @@ let genr block_id genr_info =
   and index_options = get_value "IndexOptions"
   and indices = get_value "Indices" in
 
-  let get_ind () = match index_mode with
-                  | "One-based" -> indices
-                  | _ -> Printf.sprintf "(%s)+1" indices
-  in
+  let get_ind () =
+    match index_mode with
+    | "One-based" -> indices
+    | _ -> Printf.sprintf "(%s)+1" indices in
 
   match number_of_dimensions, index_options with
   | "1", "Index vector (dialog)" ->
-    (
-    match sample_time with
+    begin match sample_time with
     | "-1" ->
       let scicos_parameters = (Si "ind", Sv (get_ind ())), [] in
       list [
@@ -103,12 +102,12 @@ let genr block_id genr_info =
       ] in
 
     super_block_in_scsm0 block_id super_body
-    )
-  | t1, t2 ->  
+    end
+  | t1, t2 ->
     Say.warning
       (Printf.sprintf "Selector Simulink block translation: \
-      Case of number of dimensions %s and index options %s not yet implemented" t1 t2);
-       Genr_not_yet_translated.genr block_id genr_info
+         Case of number of dimensions %s and index options %s not yet implemented" t1 t2);
+    Genr_not_yet_translated.genr block_id genr_info
 ;;
 
 add_translator mdl_block_type genr

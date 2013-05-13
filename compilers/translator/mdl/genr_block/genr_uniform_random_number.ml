@@ -14,8 +14,6 @@
 (* $Id: genr_abs.ml 5365 2013-05-07 13:54:20Z weis $ *)
 
 open Mdl_block_types
-open Concat_list
-open Instructions
 open Genr_utils
 open Genr_utilities
 open Genr_block
@@ -32,13 +30,13 @@ let genr block_id genr_info =
 
     let get_value = Genr_utilities.get_value_string genr_info in
 
-    let sample_time = Genr_utilities.get_sample_time genr_info 
-    and maxi = get_value "Maximum" 
-    and mini = get_value "Minimum" 
+    let sample_time = Genr_utilities.get_sample_time genr_info
+    and maxi = get_value "Maximum"
+    and mini = get_value "Minimum"
     and seed = get_value "Seed" in
 
     let get_b mini maxi = Printf.sprintf "(%s) - (%s)" maxi mini
-    and get_seed seed = Printf.sprintf "[%s,0]" seed in 
+    and get_seed seed = Printf.sprintf "[%s,0]" seed in
 
     let out_port_name = "out"
     and rand_name = "rand"

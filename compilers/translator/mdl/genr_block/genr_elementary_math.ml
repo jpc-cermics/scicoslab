@@ -16,8 +16,6 @@
 open Mdl_block_types
 open Concat_list
 open Instructions
-open Genr_utils
-open Genr_utilities
 open Genr_block
 ;;
 
@@ -35,28 +33,28 @@ let genr block_id genr_info =
   let operator = get_value "Operator" in
 
   match operator with
-  | "Exp"  ->  
+  | "Exp"  ->
     let scicos_parameters = (Si "a", Sv "exp(0)"), [] in
     list [
       Instantiate_block (block_id, Sbt "EXPBLK_m");
       Set_block_parameters (block_id, scicos_parameters);
     ]
 
-  | "10^u"  ->  
+  | "10^u"  ->
     let scicos_parameters = (Si "a", Sv "10"), [] in
     list [
       Instantiate_block (block_id, Sbt "EXPBLK_m");
       Set_block_parameters (block_id, scicos_parameters);
     ]
 
-  | "Log"  ->  
+  | "Log"  ->
     let scicos_parameters = (Si "a", Sv "exp(0)"), [] in
     list [
       Instantiate_block (block_id, Sbt "LOGBLK_m");
       Set_block_parameters (block_id, scicos_parameters);
     ]
 
-  | "Log10"  ->  
+  | "Log10"  ->
     let scicos_parameters = (Si "a", Sv "10"), [] in
     list [
       Instantiate_block (block_id, Sbt "LOGBLK_m");
@@ -75,7 +73,6 @@ let genr block_id genr_info =
       Instantiate_block (block_id, scicos_block_type);
       Set_block_parameters (block_id, scicos_parameters);
     ]
-
 ;;
 
 add_translator mdl_block_type genr

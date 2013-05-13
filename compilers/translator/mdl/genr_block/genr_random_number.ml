@@ -14,8 +14,6 @@
 (* $Id: genr_abs.ml 5365 2013-05-07 13:54:20Z weis $ *)
 
 open Mdl_block_types
-open Concat_list
-open Instructions
 open Genr_utils
 open Genr_utilities
 open Genr_block
@@ -32,9 +30,9 @@ let genr block_id genr_info =
 
     let get_value = Genr_utilities.get_value_string genr_info in
 
-    let sample_time = Genr_utilities.get_sample_time genr_info 
-    and mean = get_value "Mean" 
-    and variance = get_value "Variance" 
+    let sample_time = Genr_utilities.get_sample_time genr_info
+    and mean = get_value "Mean"
+    and variance = get_value "Variance"
     and seed = get_value "Seed" in
 
     let out_port_name = "out"

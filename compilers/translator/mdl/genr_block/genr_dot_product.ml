@@ -14,7 +14,6 @@
 (* $Id: genr_abs.ml 5063 2011-11-24 17:55:38Z weis $ *)
 
 open Mdl_block_types
-open Concat_list
 open Instructions
 open Genr_utils
 open Genr_utilities
@@ -28,7 +27,7 @@ let scicos_block_type = scicos_block_type_for mdl_block_type;;
 
 let genr block_id desc =
 
-  (* let SaturateOnIntegerOverflow = 
+  (* let SaturateOnIntegerOverflow =
     // NOT SUPPORTED BECAUSE MATTRAN DOES NOT SUPPORT INTEGERS *)
 
   let out_data_type = Genr_utilities.get_out_data_type desc
@@ -83,7 +82,7 @@ let genr block_id desc =
         (2, 1) in
 
 
-let super_body = 
+let super_body =
   (
   match sample_time with
   | "-1" ->
