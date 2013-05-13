@@ -42,9 +42,11 @@ let genr block_id desc =
   let in_port2 = Genr_utilities.in_port_in_scsm0 in2_name "2" (0, 0) in
   let out_port = Genr_utilities.out_port_in_scsm0 out_name "1" (4, 1) in
 
+  let inherit_data_type = "-1" in
+
   let relational_op =
     Genr_utilities.relational_op_in_scsm0
-      relational_op_name op zcr out_data_type (2, 1) in
+      relational_op_name op zcr inherit_data_type (2, 1) in
 
   let convert =
     let saturation = "0" in
@@ -76,8 +78,8 @@ let genr block_id desc =
 
       let sample_clock =
         sample_clock_in_scsm0 sample_clock_name sample_time (2, 3) in
-      let samphold1 = samphold_in_scsm0 samphold1_name out_data_type (1, 1) in
-      let samphold2 = samphold_in_scsm0 samphold2_name out_data_type (1, 0) in
+      let samphold1 = samphold_in_scsm0 samphold1_name inherit_data_type (1, 1) in
+      let samphold2 = samphold_in_scsm0 samphold2_name inherit_data_type (1, 0) in
       let clock_split = split_in_scsm0 clock_split_name (2, 2) in
 
       let links = [
