@@ -43,9 +43,11 @@ let genr block_id genr_info =
 
   let get_st () =
     match st with
-    | "-1" ->  Say.warning
-                 "XY Graph Simulink block translation: \
-         inherited sample time not supported; using 0.01"; "0.01"
+    | "-1" ->
+      Say.warning
+        "XY Graph Simulink block translation: \
+         inherited sample time not supported; using 0.01";
+      "0.01"
     | ty -> ty in
 
   let in_port1_name = "in1"

@@ -34,12 +34,14 @@ let genr block_id genr_info =
 
   let get_value = Genr_utilities.get_value_string genr_info in
   let quantization_interval = get_value "QuantizationInterval"
-  and meth =  "1" in
+  and meth = "1" in
 
   match sample_time with
   | "-1" ->
-    let scicos_parameters = (Si "pas", Sv quantization_interval), 
-                            [Si "meth", Sv meth] in
+    let scicos_parameters =
+      (Si "pas", Sv quantization_interval), [
+       Si "meth", Sv meth;
+    ] in
     list [
       Instantiate_block (block_id, scicos_block_type);
       Set_block_parameters (block_id, scicos_parameters);

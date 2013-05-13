@@ -38,22 +38,25 @@ let genr block_id desc =
   and frequency = get_value "Frequency"
   and units = get_value "Units" in
 
-  let get_F () =  
-      if units="Hertz" then Printf.sprintf "2*pi*(%s)" frequency else frequency 
-  in
+  let get_F () =
+    if units = "Hertz"
+    then Printf.sprintf "2*pi*(%s)" frequency
+    else frequency in
 
   match time_source with
-  | "Use simulation time" -> (
-    match wave_form with
+  | "Use simulation time" ->
+    begin match wave_form with
     | "sine" ->
 
-      let scicos_parameters = (Si "M", Sv amplitude), 
-                              [Si "F", Sv (get_F ());
-                               Si "P", Sv "0" ] in
+      let scicos_parameters =
+        (Si "M", Sv amplitude), [
+         Si "F", Sv (get_F ());
+         Si "P", Sv "0";
+      ] in
       list [
         Instantiate_block (block_id, scicos_block_type);
         Set_block_parameters (block_id, scicos_parameters);
-      ] 
+      ]
 
     | "square" ->
 
@@ -61,26 +64,28 @@ let genr block_id desc =
       and get_Amax () = Printf.sprintf "abs(%s)" amplitude
       and get_rule () = Printf.sprintf "(%s>=0) + 2*(%s<0)" amplitude amplitude in
 
-      let scicos_parameters = (Si "Amin", Sv (get_Amin ())), 
-                              [Si "Amax", Sv (get_Amax ());
-                               Si "rule", Sv (get_rule ());
-                               Si "F", Sv (get_F ())] in
+      let scicos_parameters =
+        (Si "Amin", Sv (get_Amin ())), [
+         Si "Amax", Sv (get_Amax ());
+         Si "rule", Sv (get_rule ());
+         Si "F", Sv (get_F ());
+      ] in
       list [
         Instantiate_block (block_id, Sbt "GEN_SQR");
         Set_block_parameters (block_id, scicos_parameters);
-      ] 
+      ]
 
-    | w ->  
+    | w ->
        Say.warning
         (Printf.sprintf "Signal generator Simulink block translation: \
          Waveform %s not yet implemented" w);
        Genr_not_yet_translated.genr block_id desc
-                                )
+    end
   | ts -> Say.warning
         (Printf.sprintf "Signal generator Simulink block translation: \
          Time source %s not yet implemented" ts);
        Genr_not_yet_translated.genr block_id desc
-  in
+;;
 
 add_translator mdl_block_type genr
 ;;

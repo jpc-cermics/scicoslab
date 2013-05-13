@@ -36,65 +36,58 @@ let genr block_id genr_info =
 
   match sample_time with
   | "-1" ->
-    (
-    match operator with
-    | "exp"  ->  
+    begin match operator with
+    | "exp"  ->
       let scicos_parameters = (Si "a", Sv "exp(0)"), [] in
       list [
         Instantiate_block (block_id, scicos_block_type);
         Set_block_parameters (block_id, scicos_parameters);
       ]
-  
-    | "10^u"  ->  
+    | "10^u"  ->
       let scicos_parameters = (Si "a", Sv "10"), [] in
       list [
         Instantiate_block (block_id, scicos_block_type);
         Set_block_parameters (block_id, scicos_parameters);
       ]
-  
-    | "log"  ->  
+    | "log"  ->
       let scicos_parameters = (Si "a", Sv "exp(0)"), [] in
       list [
         Instantiate_block (block_id, Sbt "LOGBLK_m");
         Set_block_parameters (block_id, scicos_parameters);
       ]
-  
-    | "log10"  ->  
+    | "log10"  ->
       let scicos_parameters = (Si "a", Sv "10"), [] in
       list [
         Instantiate_block (block_id, Sbt "LOGBLK_m");
         Set_block_parameters (block_id, scicos_parameters);
       ]
-  
-  
     | "reciprocal" ->
       list [
         Instantiate_block (block_id, Sbt "INVBLK");
       ]
-  
     | "square" ->
       let scicos_parameters = (Si "a", Sv "2"), [] in
       list [
         Instantiate_block (block_id, Sbt "POWBLK_f");
         Set_block_parameters (block_id, scicos_parameters);
       ]
-  
-    | t  -> (Say.warning
-       (Printf.sprintf "Math Simulink block translation: \
-       Operator %s not yet implemented" t);
-    Genr_not_yet_translated.genr block_id genr_info)
-    )
-
-  | _ when not (operator="exp" || operator="10^u"  || operator="log"
-                          || operator="log10" || operator="reciprocal" 
-                          || operator="square")  ->
-         (Say.warning
-           (Printf.sprintf "Math Simulink block translation: \
-            Operator %s not yet implemented" operator);
-         Genr_not_yet_translated.genr block_id genr_info)
-
+    | t  ->
+      Say.warning
+        (Printf.sprintf
+           "Math Simulink block translation: \
+            Operator %s not yet implemented" t);
+      Genr_not_yet_translated.genr block_id genr_info
+    end
+  | _ when not (
+    operator = "exp" || operator = "10^u" || operator = "log" ||
+    operator="log10" || operator="reciprocal" || operator = "square"
+    ) ->
+    Say.warning
+      (Printf.sprintf
+          "Math Simulink block translation: \
+           Operator %s not yet implemented" operator);
+    Genr_not_yet_translated.genr block_id genr_info
   | _ ->
-
     let in_port_name = "in"
     and out_port_name = "out"
     and samphold_name = "samphold"
@@ -109,9 +102,9 @@ let genr block_id genr_info =
       Genr_utilities.out_port_in_scsm0 out_port_name "1" (3, 0) in
     let samphold =
       Genr_utilities.samphold_in_scsm0 samphold_name inherit_data_type (1, 0) in
-    let math = (match operator with
-
-      | "exp"  ->  
+    let math =
+      match operator with
+      | "exp"  ->
          let nports = (1, 1) in
          Genr_utilities.
          add_block_body_in_scsm0 math_name
@@ -121,9 +114,8 @@ let genr block_id genr_info =
               ]
               [] blk0 genr_info)
            nports
-           (2, 0) 
-
-      | "10^u"  ->  
+           (2, 0)
+      | "10^u"  ->
          let nports = (1, 1) in
          Genr_utilities.
          add_block_body_in_scsm0 math_name
@@ -133,9 +125,8 @@ let genr block_id genr_info =
               ]
               [] blk0 genr_info)
            nports
-           (2, 0) 
-
-      | "log"  ->  
+           (2, 0)
+      | "log"  ->
          let nports = (1, 1) in
          Genr_utilities.
          add_block_body_in_scsm0 math_name
@@ -145,9 +136,8 @@ let genr block_id genr_info =
               ]
               [] blk0 genr_info)
            nports
-           (2, 0) 
-
-      | "log10"  ->  
+           (2, 0)
+      | "log10"  ->
          let nports = (1, 1) in
          Genr_utilities.
          add_block_body_in_scsm0 math_name
@@ -157,9 +147,8 @@ let genr block_id genr_info =
               ]
               [] blk0 genr_info)
            nports
-           (2, 0) 
-
-      | "reciprocal"  ->  
+           (2, 0)
+      | "reciprocal"  ->
          let nports = (1, 1) in
          Genr_utilities.
          add_block_body_in_scsm0 math_name
@@ -168,9 +157,8 @@ let genr block_id genr_info =
               ]
               [] blk0 genr_info)
            nports
-           (2, 0) 
-
-      | "square"  ->  
+           (2, 0)
+      | "square"  ->
          let nports = (1, 1) in
          Genr_utilities.
          add_block_body_in_scsm0 math_name
@@ -180,10 +168,9 @@ let genr block_id genr_info =
               ]
               [] blk0 genr_info)
            nports
-           (2, 0) 
-      | _ -> failwith "This cannot happen."
-        )
-    in
+           (2, 0)
+      | _ -> assert false in
+
     let sample_clock =
       Genr_utilities.sample_clock_in_scsm0
         sample_clock_name sample_time (1, 1) in

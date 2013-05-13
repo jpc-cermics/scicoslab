@@ -275,23 +275,6 @@ let scicos_out_bool = function
 let scicos_out_int = string_of_int;;
 let scicos_out_float = string_of_float;;
 
-(*
-let add_link scsm_id src_tag src_port dst_tag dst_port points =
-  Add_explicit_link (scsm_id,
-    Cs (src_tag, {
-          Mdl_ast.connector_block = "";
-          connector_port = Mdl_ast.Port_number src_port;
-        }
-    ),
-    Cd (dst_tag, {
-          connector_block = "";
-          connector_port = Port_number dst_port;
-        }
-    ),
-    points)
-;;
-*)
-
 let get_block_tag block_name =
   Mdl_translation.get_block_tag
     Mdl_translation.genr_table block_name
@@ -688,20 +671,6 @@ let add_scicos_conditional_translation =
   add_scicos_conditional_translation_gen applyer
 ;;
 
-(*
-let add_scicos_conditional_translation mdl_block_type
-    get_scicos_block_type_and_block_args args code =
-
-  let genr block_id genr_info =
-    let scicos_block_type_for, scicos_args =
-      get_scicos_block_type_and_block_args genr_info
-        (List.map (get_scicos_block_value genr_info) args) in
-    genr_code_for_scicos_block_type
-      scicos_block_type_for scicos_args code block_id genr_info in
-  Genr_block.add_translator mdl_block_type genr
-;;
-*)
-
 let block_port_size = {
   ss_w =
    float_of_int (Configuration.get_block_port_width ());
@@ -905,26 +874,10 @@ let convert scsm_id block_id block_name out_data_type saturation orig =
 let convert_in_scsm0 = convert Genr_utils.scsm0 Genr_utils.blk0
 ;;
 
-(*let create_empty_scsm scsm_id _nin _nout diagram_name =
-  [
-    Instantiate_diagram scsm_id;
-    Set_diagram_name (scsm_id, diagram_name);
-  ]
-;;
-*)
-
 let super_block_in scsm_id block_id body =
   let prelude = [
     Instantiate_super_block block_id;
     Instantiate_diagram scsm_id;
-    (*
-      Set_diagram_location (scsm_id, {
-        sl_xmin = 428.0;
-        sl_xmax = 124.0;
-        sl_ymin = 1058.0;
-        sl_ymax = 554.0;
-      });
-    *)
   ] in
 
   let postlude = [

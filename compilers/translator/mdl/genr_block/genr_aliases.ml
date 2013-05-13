@@ -102,7 +102,6 @@ add_scicos_equivalent (simulink_block_source_type "DFlipFlop")
 ;;
 
 (** Simulink block [Display] *)
-
 let get_scicos_block_type_and_block_args _desc format floating decimation =
 
   let scicos_block_type = scicos_block_type_for (simulink_block_type Display) in
@@ -185,7 +184,6 @@ add_scicos_translation
 ;;
 
 (** Simulink block [Goto] *)
-
 let get_visibility = function
   | "local" -> "1"
   | "scoped" -> "2"
@@ -209,7 +207,6 @@ add_scicos_translation
 ;;
 
 (** Simulink block [GotoTagVisibility] *)
-
 add_scicos_translation
   (simulink_block_type GotoTagVisibility)
   [
