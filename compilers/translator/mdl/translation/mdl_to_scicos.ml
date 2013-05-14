@@ -301,44 +301,50 @@ let get_mask_params mask_items =
   loop [] mask_items
 ;;
 
-let find_prompts prompt_string =
-  let ib = Scanf.Scanning.from_string prompt_string in
+let find_mask_prompts mask_prompt_string =
+  let ib = Scanf.Scanning.from_string mask_prompt_string in
   let rec loop accu =
     if Scanf.Scanning.end_of_input ib then List.rev accu else
     Scanf.bscanf ib "%s@|"
-      (fun prompt -> loop (prompt :: accu)) in
+      (fun mask_prompt -> loop (mask_prompt :: accu)) in
   try
     loop []
   with
   | Scanf.Scan_failure s
   | Failure s ->
     Say.fatal_error
-      (Printf.sprintf "find_prompts: while scanning %S, encountered %s"
-         prompt_string
+      (Printf.sprintf
+         "Mdl_to_scicos.find_mask_prompts: \
+          while scanning %S, encountered error %s"
+         mask_prompt_string
          s)
 ;;
 
-let get_var_prompts mask_variables prompts =
+let get_mask_variables mask_variables mask_prompts =
 
   let ib = Scanf.Scanning.from_string mask_variables in
 
   let rec loop accu = function
     | [] -> List.rev accu
-    | prompt :: prompts ->
+    | mask_prompt :: mask_prompts ->
       if Scanf.Scanning.end_of_input ib then
-        Say.fatal_error "too many prompts for mask parameters" else
-      Scanf.bscanf ib "%s@=%_c%d;"
-        (fun var var_code ->
-         let var_prompt = var, var_code, prompt in
-         loop (var_prompt :: accu) prompts) in
+        Say.fatal_error
+          "Mdl_to_scicos.get_mask_variables: \
+           too many mask prompts for mask parameters"
+      else
+        Scanf.bscanf ib "%s@=%_c%d;"
+          (fun var var_code ->
+           let mask_variable = var, var_code, mask_prompt in
+           loop (mask_variable :: accu) mask_prompts) in
 
   try
-    loop [] prompts
+    loop [] mask_prompts
   with
   | Scanf.Scan_failure s
   | Failure s ->
     Say.fatal_error
-      (Printf.sprintf "get_var_prompts: while scanning %S, encountered %s"
+      (Printf.sprintf
+         "Mdl_to_scicos.get_mask_variables: while scanning %S, encountered %s"
          mask_variables
          s)
 ;;
@@ -350,66 +356,86 @@ let list_mapi f init =
   loop [] init
 ;;
 
-let make_var_prompts pref prompts =
+let make_mask_variables pref prompts =
   list_mapi (fun var_code prompt ->
     let var = Printf.sprintf "%s%d" pref var_code in
     (var, var_code, prompt))
     1 prompts
 ;;
 
-let get_mask_items mask_value_string var_prompts =
+let get_mask_items mask_value_string mask_vars =
 
   let ib = Scanf.Scanning.from_string mask_value_string in
 
   let rec loop accu = function
   | [] -> List.rev accu
-  | (var, var_code, prompt) :: var_prompts ->
+  | (var, var_code, prompt) :: mask_vars ->
     if Scanf.Scanning.end_of_input ib then
-      Say.fatal_error "not enough values for mask parameters" else
-    Scanf.bscanf ib "%s@|"
+      Say.fatal_error
+        "Mdl_to_scicos.get_mask_items: \
+         not enough values for mask parameters" else
+    Scanf.bscanf ib "|%[^|]"
       (fun v ->
        let mask_item = var, var_code, prompt, Sv v in
-       loop (mask_item :: accu) var_prompts) in
+       loop (mask_item :: accu) mask_vars) in
 
   try
-   loop [] var_prompts
+    match mask_vars with
+    | [] ->
+      if String.length mask_value_string = 0 then [] else
+      Say.fatal_error
+        "Mdl_to_scicos.get_mask_items: \
+         too many values for mask parameters"
+    | (var, var_code, prompt) :: mask_vars ->
+      Scanf.bscanf ib "%[^|]"
+        (fun v ->
+         let mask_item = var, var_code, prompt, Sv v in
+         loop [ mask_item ] mask_vars)
   with
   | Scanf.Scan_failure s
   | Failure s ->
     Say.fatal_error
-      (Printf.sprintf "get_mask_items: while scanning %S, encountered %s"
+      (Printf.sprintf
+         "Mdl_to_scicos.get_mask_items: \
+          while scanning %S, encountered %s"
          mask_value_string
          s)
 ;;
 
 let get_mask_and_context is_field get_field =
 
-  let get_string_field fld =
-    scicoslab_string_of_deep_value (get_field fld).Binding.bound_value in
+  let get_string_field field =
+    scicoslab_string_of_deep_value (get_field field).Binding.bound_value in
 
-  let get_with_fatal_error fld err_msg =
-    if is_field fld then get_string_field fld else
+  let get_with_fatal_error field err_msg =
+    if is_field field then get_string_field field else
     Say.fatal_error err_msg in
 
-  let get_with_default fld warn_msg default =
-    if is_field fld then get_string_field fld else
-    (Say.warning warn_msg; default) in
+  let get_with_default field warn_msg default =
+    if is_field field
+    then
+      get_string_field field
+    else begin
+      Say.warning warn_msg;
+      default
+    end in
 
-  let prompt_string =
+  let mask_prompt_string =
     get_with_fatal_error
-      "MaskPromptString" "no prompt in mask" in
-  let prompts = find_prompts prompt_string in
+      "MaskPromptString" "no prompt string in mask" in
 
-  let var_prompts =
+  let mask_prompts = find_mask_prompts mask_prompt_string in
+
+  let mask_variables =
     if is_field "MaskVariables"
-    then get_var_prompts (get_string_field "MaskVariables") prompts
-    else make_var_prompts "Mask_" prompts in
+    then get_mask_variables (get_string_field "MaskVariables") mask_prompts
+    else make_mask_variables "Mask_" mask_prompts in
 
   let mask_items =
     let mask_value_string =
       get_with_fatal_error
         "MaskValueString" "no values for parameters in mask" in
-    get_mask_items mask_value_string var_prompts in
+    get_mask_items mask_value_string mask_variables in
 
   let params = get_mask_params mask_items in
 
