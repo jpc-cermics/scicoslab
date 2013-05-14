@@ -432,14 +432,11 @@ and print_array_item ppf = function
   | Mdl_ast.Array_binding b ->
     Format.fprintf ppf "@[<1>%s@ " "Array_binding"; print_binding ppf b;
     Format.fprintf ppf "%,@]"
-  | Mdl_ast.Array_vendor_bindings (v, c, v0) ->
-    Format.fprintf ppf "@[<1>%s@ " "Array_vendor_bindings";
-    Format.fprintf ppf "%,@[<1>(@,"; print_vendor_name ppf v;
-    Format.fprintf ppf "%,,@ "; print_config_name ppf c;
-    Format.fprintf ppf "%,,@ "; print_vendor_items ppf v0;
-    Format.fprintf ppf "%,@,)@]"; Format.fprintf ppf "%,@]"
-  | Mdl_ast.Array_configset (v, v0) ->
-    Format.fprintf ppf "@[<1>%s@ " "Array_configset";
+  | Mdl_ast.Array_vendor_binding v ->
+    Format.fprintf ppf "@[<1>%s@ " "Array_vendor_binding";
+    print_vendor_binding ppf v; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Array_vendor_configset (v, v0) ->
+    Format.fprintf ppf "@[<1>%s@ " "Array_vendor_configset";
     Format.fprintf ppf "%,@[<1>(@,"; print_vendor_name ppf v;
     Format.fprintf ppf "%,,@ "; print_vendor_items ppf v0;
     Format.fprintf ppf "%,@,)@]"; Format.fprintf ppf "%,@]"
@@ -450,12 +447,19 @@ and print_array_item ppf = function
     Format.fprintf ppf "@[<1>%s@ " "Array_custom_property";
     print_array_custom_property ppf a; Format.fprintf ppf "%,@]"
 
-and print_vendor_name ppf = function
-  | Mdl_ast.Simulink -> Format.fprintf ppf "%s" "Simulink"
-  | Mdl_ast.Scicos -> Format.fprintf ppf "%s" "Scicos"
-  | Mdl_ast.Ui u ->
-    Format.fprintf ppf "@[<1>%s@ " "Ui"; print_ui_name ppf u;
-    Format.fprintf ppf "%,@]"
+and print_vendor_binding ppf = function
+  | {
+      Mdl_ast.vendor_name = v;
+      Mdl_ast.config_name = c;
+      Mdl_ast.vendor_items = v0;
+    } ->
+    Format.fprintf ppf "%,@[<1>{@,";
+    Format.fprintf ppf "%,@[<1>vendor_name =@ "; print_vendor_name ppf v;
+    Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>config_name =@ "; print_config_name ppf c;
+    Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>vendor_items =@ "; print_vendor_items ppf v0;
+    Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@,}@]"
 
 and print_vendor_items ppf = function
   | v_l -> Lib_print.print_List print_vendor_item ppf v_l
@@ -475,6 +479,13 @@ and print_vendor_item ppf = function
     Format.fprintf ppf "%,@]"
   | Mdl_ast.Vendor_binding a ->
     Format.fprintf ppf "@[<1>%s@ " "Vendor_binding"; print_array_item ppf a;
+    Format.fprintf ppf "%,@]"
+
+and print_vendor_name ppf = function
+  | Mdl_ast.Simulink -> Format.fprintf ppf "%s" "Simulink"
+  | Mdl_ast.Scicos -> Format.fprintf ppf "%s" "Scicos"
+  | Mdl_ast.Ui u ->
+    Format.fprintf ppf "@[<1>%s@ " "Ui"; print_ui_name ppf u;
     Format.fprintf ppf "%,@]"
 
 and print_array_custom_property ppf = function
@@ -563,17 +574,29 @@ and print_block_port ppf = function
   | {
       Mdl_ast.port_number = n;
       Mdl_ast.port_name = p;
-      Mdl_ast.port_bindings = b;
+      Mdl_ast.port_bindings = p0;
     } ->
     Format.fprintf ppf "%,@[<1>{@,";
     Format.fprintf ppf "%,@[<1>port_number =@ "; print_natural ppf n;
     Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@[<1>port_name =@ ";
     print_port_name ppf p; Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>port_bindings =@ "; print_bindings ppf b;
-    Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@,}@]"
+    Format.fprintf ppf "%,@[<1>port_bindings =@ ";
+    print_port_bindings ppf p0; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@,}@]"
 
 and print_port_name ppf = function
   | n_o -> Lib_print.print_Option print_name ppf n_o
+
+and print_port_bindings ppf = function
+  | p_l -> Lib_print.print_List print_port_binding ppf p_l
+
+and print_port_binding ppf = function
+  | Mdl_ast.Port_binding b ->
+    Format.fprintf ppf "@[<1>%s@ " "Port_binding"; print_binding ppf b;
+    Format.fprintf ppf "%,@]"
+  | Mdl_ast.Port_vendor_binding v ->
+    Format.fprintf ppf "@[<1>%s@ " "Port_vendor_binding";
+    print_vendor_binding ppf v; Format.fprintf ppf "%,@]"
 
 and print_system_section ppf = function
   | {
@@ -652,8 +675,8 @@ and print_configuration_set_parameter ppf = function
   | Mdl_ast.Configuration_binding s ->
     Format.fprintf ppf "@[<1>%s@ " "Configuration_binding";
     print_simple_binding ppf s; Format.fprintf ppf "%,@]"
-  | Mdl_ast.Configuration_vendor_bindings v ->
-    Format.fprintf ppf "@[<1>%s@ " "Configuration_vendor_bindings";
+  | Mdl_ast.Configuration_vendor_binding v ->
+    Format.fprintf ppf "@[<1>%s@ " "Configuration_vendor_binding";
     print_vendor_binding ppf v; Format.fprintf ppf "%,@]"
   | Mdl_ast.Configuration_object_binding o ->
     Format.fprintf ppf "@[<1>%s@ " "Configuration_object_binding";
@@ -689,20 +712,6 @@ and print_object_item ppf = function
   | Mdl_ast.Object_array a ->
     Format.fprintf ppf "@[<1>%s@ " "Object_array";
     print_array_description ppf a; Format.fprintf ppf "%,@]"
-
-and print_vendor_binding ppf = function
-  | {
-      Mdl_ast.vendor_name = v;
-      Mdl_ast.config_name = c;
-      Mdl_ast.vendor_items = v0;
-    } ->
-    Format.fprintf ppf "%,@[<1>{@,";
-    Format.fprintf ppf "%,@[<1>vendor_name =@ "; print_vendor_name ppf v;
-    Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>config_name =@ "; print_config_name ppf c;
-    Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>vendor_items =@ "; print_vendor_items ppf v0;
-    Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@,}@]"
 
 and print_graphical_interface_items ppf = function
   | g_l -> Lib_print.print_List print_graphical_interface_item ppf g_l

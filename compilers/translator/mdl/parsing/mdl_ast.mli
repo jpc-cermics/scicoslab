@@ -257,15 +257,16 @@ and array_items = array_item list
 and array_item =
   | Array_name of array_name
   | Array_binding of binding
-  | Array_vendor_bindings of vendor_name * config_name * vendor_items
-  | Array_configset of vendor_name * vendor_items
+  | Array_vendor_binding of vendor_binding
+  | Array_vendor_configset of vendor_name * vendor_items
   | Array_sub_array of array_description
   | Array_custom_property of array_custom_property
 
-and vendor_name =
-  | Simulink
-  | Scicos
-  | Ui of ui_name
+and vendor_binding = {
+  vendor_name : vendor_name;
+  config_name : config_name;
+  vendor_items : vendor_items;
+}
 
 and vendor_items = vendor_item list
 
@@ -275,6 +276,11 @@ and vendor_item =
   | Vendor_backupclass of backupclass_name
   | Vendor_propname of prop_name
   | Vendor_binding of array_item
+
+and vendor_name =
+  | Simulink
+  | Scicos
+  | Ui of ui_name
 
 and array_custom_property = {
   custom_property_type : block_interface_parameter_type;
@@ -315,10 +321,15 @@ and block_ports_description = naturals
 and block_port = {
   port_number : natural;
   port_name : port_name;
-  port_bindings : bindings;
+  port_bindings : port_bindings;
 }
 
 and port_name = name option
+
+and port_bindings = port_binding list
+and port_binding =
+  | Port_binding of binding
+  | Port_vendor_binding of vendor_binding
 
 and system_section = {
   system_name : system_name;
@@ -351,7 +362,7 @@ and configuration_set_parameters = configuration_set_parameter list
 and configuration_set_parameter =
   | Configuration_graphical_interface of graphical_interface_items
   | Configuration_binding of simple_binding
-  | Configuration_vendor_bindings of vendor_binding
+  | Configuration_vendor_binding of vendor_binding
   | Configuration_object_binding of object_binding
 
 and object_binding = {
@@ -366,12 +377,6 @@ and object_item =
   | Object_vendor_binding of vendor_item
   | Object_binding of binding
   | Object_array of array_description
-
-and vendor_binding = {
-  vendor_name : vendor_name;
-  config_name : config_name;
-  vendor_items : vendor_items;
-}
 
 and graphical_interface_items = graphical_interface_item list
 and graphical_interface_item =

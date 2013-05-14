@@ -165,6 +165,16 @@ let deep_placement = function
   | s -> deep_ast_error (Printf.sprintf "unknown placement %S" s)
 ;;
 
+let deep_port_bindings bds =
+
+  let rec loop accu = function
+  | [] -> accu
+  | Port_binding binding :: l -> loop (deep_binding binding :: accu) l
+  | Port_vendor_binding _vendor_binding :: l ->  loop accu l in
+
+  loop [] bds
+;;
+
 let deep_block_port = function
   | {
       port_number = num;
@@ -174,7 +184,7 @@ let deep_block_port = function
     {
       deep_port_number = num;
       deep_port_name = name;
-      deep_port_bindings = deep_bindings bindings;
+      deep_port_bindings = deep_port_bindings bindings;
     }
 ;;
 
@@ -1051,18 +1061,21 @@ let deep_items items =
       begin match b with
       | Array_binding b -> loop (deep_binding b :: acc) t
       | Array_name _ -> loop acc t
-      | Array_vendor_bindings _ -> assert false
-      | Array_configset _ -> assert false
+      | Array_vendor_configset (_, _) -> assert false
+      | Array_vendor_binding _ -> assert false
       | Array_sub_array _ -> loop acc t
       | Array_custom_property _ -> assert false
       end in
   loop [] items
 ;;
 
+let deep_vendor_binding { vendor_name = _vendor_name; config_name = config_name; vendor_items = items; } =
+  (config_name, deep_items items)
+;;
+
 let deep_component = function
-  | Array_vendor_bindings (_, name, items) ->
-    (name, deep_items items)
-  | Array_name _ | Array_binding _ | Array_configset _
+  | Array_vendor_binding vendor_binding -> deep_vendor_binding vendor_binding
+  | Array_name _ | Array_binding _ | Array_vendor_configset (_, _)
   | Array_sub_array _ | Array_custom_property _ ->
     assert false
 ;;
@@ -1096,8 +1109,8 @@ let deep_config_set l =
         } ->
         let l = List.map deep_component bdgs in
         loop (no, ido, acc_vb, check_uniq_cs cmp_o l "components array") t
-      | Array_binding _ | Array_vendor_bindings _
-      | Array_configset _ | Array_custom_property _ ->
+        | Array_binding _ | Array_vendor_binding _
+        | Array_vendor_configset (_, _) | Array_custom_property _ ->
         loop (no, ido, x :: acc_vb, cmp_o) t
       end
     | Vendor_object_id i :: t ->
@@ -1113,10 +1126,10 @@ let deep_model_configurations conf =
         array_propname = _;
       } = conf in
   let fold_cf_set l = function
-    | Array_configset (_vn, vi) ->
+    | Array_vendor_configset (_vn, vi) ->
       deep_config_set vi :: l
     | Array_name _ | Array_binding _
-    | Array_vendor_bindings _ | Array_sub_array _
+    | Array_vendor_binding _ | Array_sub_array _
     | Array_custom_property _ ->
       l in
   List.fold_left fold_cf_set [] bdgs
@@ -1133,7 +1146,7 @@ let separate_configuration_parameters csp =
     } :: t ->
     loop gr_params vendor_bindings obindings
       ((id, deep_simple_model_value v) :: bindings) t
-  | Configuration_vendor_bindings bdg :: t ->
+  | Configuration_vendor_binding bdg :: t ->
     loop gr_params (bdg :: vendor_bindings) obindings bindings t
   | Configuration_object_binding bdg :: t ->
     loop gr_params vendor_bindings (bdg :: obindings) bindings t in

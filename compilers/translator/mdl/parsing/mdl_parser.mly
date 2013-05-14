@@ -72,6 +72,20 @@ let make_object_id loc s =
     wrong_integer loc s reason
 ;;
 
+let make_vendor = function
+  | "Simulink" -> Simulink
+  | "Scicos" -> Scicos
+  | s -> Ui s
+;;
+
+let make_vendor_binding vendor config_name vendor_items =
+  {
+    vendor_name = make_vendor vendor;
+    config_name = config_name;
+    vendor_items = vendor_items;
+  }
+;;
+
 let make_object_binding items =
 
   let rec classify accu = function
@@ -179,12 +193,6 @@ let make_matdata_section_item loc nr rs =
   let construct = "a matdata section" in
   let nr = make_int construct loc nr in
   { matdata_num_records = nr; matdata_records = rs; }
-;;
-
-let make_vendor = function
-  | "Simulink" -> Simulink
-  | "Scicos" -> Scicos
-  | s -> Ui s
 ;;
 
 let mk_binding id v =
@@ -625,8 +633,8 @@ configuration_set_parameter_item:
     { Configuration_graphical_interface $3 }
   | OBJECT OPEN_BRACE object_items CLOSE_BRACE
     { Configuration_object_binding (make_object_binding $3) }
-  | IDENT DOT IDENT OPEN_BRACE vendor_bindings CLOSE_BRACE
-    { Configuration_vendor_bindings {
+  | IDENT DOT IDENT OPEN_BRACE vendor_items CLOSE_BRACE
+    { Configuration_vendor_binding {
         vendor_name = make_vendor $1;
         config_name = $3;
         vendor_items = $5;
@@ -1126,13 +1134,28 @@ block_position:
 ;
 
 port_name:
-    { None }
+  | { None }
   | name_section { Some $1 }
 ;
 
 port_body:
-  | PORTNUMBER natural port_name simple_bindings
+  | PORTNUMBER natural port_name port_bindings
     { { port_number = $2; port_name = $3; port_bindings = $4; } }
+;
+
+port_bindings:
+  | { [] }
+  | port_binding port_bindings
+    { $1 :: $2 }
+;
+
+port_binding:
+  | binding_name simple_binding_value
+    { Port_binding (mk_binding $1 (Value_simple $2)) }
+  | VENDOR DOT IDENT OPEN_BRACE vendor_items CLOSE_BRACE
+    { Port_vendor_binding (make_vendor_binding $1 $3 $5) }
+  | IDENT DOT IDENT OPEN_BRACE vendor_items CLOSE_BRACE
+    { Port_vendor_binding (make_vendor_binding $1 $3 $5) }
 ;
 
 block_binding:
@@ -1149,6 +1172,7 @@ natural_or_string:
   | STRING { let _i = make_natural Location.none $1 in String $1}
 ;
 
+/*
 simple_bindings:
   | { [] }
   | simple_binding simple_bindings
@@ -1159,6 +1183,7 @@ simple_binding:
   | binding_name simple_binding_value
     { mk_binding $1 (Value_simple $2) }
 ;
+*/
 
 lines:
   | { [] }
@@ -1344,24 +1369,25 @@ array_item:
     { Array_binding $1 }
   | name_section
     { Array_name $1 }
-  | VENDOR DOT IDENT OPEN_BRACE vendor_bindings CLOSE_BRACE
-    { Array_vendor_bindings (make_vendor $1, $3, $5) }
-  | VENDOR DOT CONFIGSET OPEN_BRACE vendor_bindings CLOSE_BRACE
-    { Array_configset (make_vendor $1, $5) }
-  | IDENT DOT IDENT OPEN_BRACE vendor_bindings CLOSE_BRACE
-    { Array_vendor_bindings (make_vendor $1, $3, $5) }
+  | VENDOR DOT IDENT OPEN_BRACE vendor_items CLOSE_BRACE
+    { Array_vendor_binding (make_vendor_binding $1 $3 $5) }
+  | VENDOR DOT CONFIGSET OPEN_BRACE vendor_items CLOSE_BRACE
+/*    { Array_vendor_binding (make_vendor_binding $1 "ConfigSet" $5) }*/
+    { Array_vendor_configset (make_vendor $1, $5) }
+  | IDENT DOT IDENT OPEN_BRACE vendor_items CLOSE_BRACE
+    { Array_vendor_binding (make_vendor_binding $1 $3 $5) }
   | CUSTOMPROPERTY OPEN_BRACE custom_property_bindings CLOSE_BRACE
     { Array_custom_property $3 }
   | array_description
     { Array_sub_array $1 }
 ;
 
-vendor_bindings:
+vendor_items:
   | { [] }
-  | vendor_binding vendor_bindings { $1 :: $2 }
+  | vendor_item vendor_items { $1 :: $2 }
 ;
 
-vendor_binding:
+vendor_item:
   | vendor_dollar_binding { $1 }
   | array_item { Vendor_binding $1 }
 ;
