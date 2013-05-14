@@ -274,6 +274,7 @@ let scicos_out_bool = function
 
 let scicos_out_int = string_of_int;;
 let scicos_out_float = string_of_float;;
+let scicos_out_string s = Printf.sprintf "\"%s\"" s;;
 
 let get_block_tag block_name =
   Mdl_translation.get_block_tag
@@ -528,6 +529,7 @@ type scicos_block_argument = Scicos_arg of string;;
 
 type scicos_block_value =
   | Simulink_arg of string
+  | Simulink_arg_string of string
   | Simulink_arg_bool of string
   | Simulink_arg_int of string
   | Simulink_arg_float of string
@@ -554,6 +556,8 @@ let get_scicos_block_value genr_info =
   let rec get_block_value = function
     | Simulink_arg arg ->
       Mdl_translation.scicoslab_string_of_deep_value (get_value genr_info arg)
+    | Simulink_arg_string arg ->
+      scicos_out_string (get_value_string genr_info arg)
     | Simulink_arg_bool arg ->
       scicos_out_bool (get_value_bool genr_info arg)
     | Simulink_arg_int arg ->
