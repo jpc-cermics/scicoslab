@@ -154,7 +154,7 @@ add_scicos_equivalent (simulink_block_source_type "DLatch")
 add_scicos_translation
   (simulink_block_type From)
   [
-    (Scicos_arg "tag", Simulink_arg "GotoTag");
+    (Scicos_arg "tag", Simulink_arg_string "GotoTag");
     (Scicos_arg "BS", Scicos_value "1");
   ]
   []
@@ -197,7 +197,7 @@ let get_visibility = function
 add_scicos_translation
   (simulink_block_type Goto)
   [
-    (Scicos_arg "tag", Simulink_arg "GotoTag");
+    (Scicos_arg "tag", Simulink_arg_string "GotoTag");
     (Scicos_arg "tagvis",
      Simulink_arg_fun1 (
        get_visibility, Simulink_arg "TagVisibility"));
@@ -210,7 +210,7 @@ add_scicos_translation
 add_scicos_translation
   (simulink_block_type GotoTagVisibility)
   [
-    (Scicos_arg "tag", Simulink_arg "GotoTag");
+    (Scicos_arg "tag", Simulink_arg_string "GotoTag");
   ]
   []
 ;;
