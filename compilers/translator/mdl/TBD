@@ -163,11 +163,12 @@ exists. A solution to support both would be to test the presence of these
 parameters in the genr_lookup and translate accordingly.
 Other blocks such as Selector have also changed their parameters over time.
 
-The "tag" scicos parameter in blocks Goto, From and GotoTagVisibility come
-from the Simulink parameter "GotoTag" in Genr_aliases.ml. But "tag" must be
-placed inside double-quotes. For example if the GotoTag is V then tag must be
-"V". Need a function encapsulate the parameter from Simulink into
-double-quotes.
+The "tag" scicos parameter in blocks Goto (from file Tracking_Ball.mdl), From
+(from file Tracking_Ball.mdl) and GotoTagVisibility (from file
+Tracking_Ball.mdl) comes from the Simulink parameter "GotoTag" in
+Genr_aliases.ml. But "tag" must be placed inside double-quotes. For example
+if the GotoTag is V then tag must be "V". Need a function encapsulate the
+parameter from Simulink into double-quotes.
 
 IV- Misc.
 
