@@ -13,8 +13,7 @@
 
 (* $Id$ *)
 
-(** The set of instructions to generate Scicos schemes.
-*)
+(** The set of instructions to generate Scicos schemes. *)
 
 open Mdl_ast;;
 open Mdl_deep_ast;;
@@ -72,8 +71,8 @@ type context =
 type workspace = Mdl_implementation_explicit_ast.explicit_model_workspace
 ;;
 
-type connector_src = Cs of scicoslab_block_tag_ident * connector
-and connector_dst = Cd of scicoslab_block_tag_ident * connector
+type connector_src = Cs of scicoslab_block_tag_ident * Mdl_ast.connector
+and connector_dst = Cd of scicoslab_block_tag_ident * Mdl_ast.connector
 ;;
 
 type scicos_point = {
