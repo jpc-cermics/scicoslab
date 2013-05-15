@@ -525,6 +525,16 @@ add_scicos_translation
   []
 ;;
 
+(** Simulink block [RateLimiter] *)
+add_scicos_translation
+  (simulink_block_type Mdl_block_types.BusCreator)
+  [
+    (Scicos_arg "in", Simulink_arg "Inputs");
+  ]
+  []
+;;
+
+
 (*
  Local Variables:
   compile-command: "cd ..; make"

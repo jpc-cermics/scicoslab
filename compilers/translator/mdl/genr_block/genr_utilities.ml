@@ -377,6 +377,7 @@ open Mdl_block_types;;
 let scicos_block_type_for = function
   | Explicit_block_type Abs -> Sbt "ABS_VALUEi"
   | Explicit_block_type Backlash -> Sbt "BACKLASH"
+  | Explicit_block_type BusCreator -> Sbt "MUX"
   | Explicit_block_type Clock -> Sbt "TIME_f"
   | Explicit_block_type Constant -> Sbt "CONST_m"
   | Explicit_block_type DataTypeConversion -> Sbt "CONVERT"
@@ -441,7 +442,7 @@ let scicos_block_type_for = function
        ActionPort | Actuator | Assertion | Assignment |
 
        Bias |
-       BusAssignment | BusCreator | BusSelector | BusToVector |
+       BusAssignment | BusSelector | BusToVector |
 
        CombinatorialLogic | ComplexToMagnitudeAngle | ComplexToRealImag |
        Concatenate |
@@ -508,6 +509,8 @@ let scicos_block_type_for = function
   | Explicit_block_source_type "Algebraic Constraint" -> Sbt "CONSTRAINT_c"
   | Explicit_block_source_type "Compare To Constant" -> Sbt "RELATIONALOP"
   | Explicit_block_source_type "Compare To Zero" -> Sbt "RELATIONALOP"
+  | Explicit_block_source_type "CelsiusToFahrenheit" -> Sbt "EXPRESSION"
+  | Explicit_block_source_type "FahrenheitToCelsius" -> Sbt "EXPRESSION"
   | Explicit_block_source_type "DFlipFlop" -> Sbt "DFLIPFLOP"
   | Explicit_block_source_type "DLatch" -> Sbt "DLATCH"
   | Explicit_block_source_type "Dot Product" -> Sbt  "MATMUL"
