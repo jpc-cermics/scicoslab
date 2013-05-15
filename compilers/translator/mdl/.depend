@@ -272,12 +272,14 @@
     ./inheritance/mdl_explicit_ast.cmi
 ./split/mdl_split.cmo : ./configuration/say.cmi \
     ./inheritance/mdl_implementation_explicit_ast.cmi ./dast/mdl_deep_ast.cmi \
-    ./inheritance/mdl_basics_explicit_ast.cmi ./dast/mdl_ast_to_deep_ast.cmi \
-    ./parsing/mdl_ast.cmi ./split/mdl_split.cmi
+    ./parsing/mdl_block_types.cmi ./inheritance/mdl_basics_explicit_ast.cmi \
+    ./dast/mdl_ast_to_deep_ast.cmi ./parsing/mdl_ast.cmi \
+    ./split/mdl_split.cmi
 ./split/mdl_split.cmx : ./configuration/say.cmx \
     ./inheritance/mdl_implementation_explicit_ast.cmi ./dast/mdl_deep_ast.cmi \
-    ./inheritance/mdl_basics_explicit_ast.cmi ./dast/mdl_ast_to_deep_ast.cmx \
-    ./parsing/mdl_ast.cmi ./split/mdl_split.cmi
+    ./parsing/mdl_block_types.cmi ./inheritance/mdl_basics_explicit_ast.cmi \
+    ./dast/mdl_ast_to_deep_ast.cmx ./parsing/mdl_ast.cmi \
+    ./split/mdl_split.cmi
 ./split/mdl_to_split_ast.cmo : ./inheritance/mdl_to_explicit_ast.cmi \
     ./split/mdl_split.cmi ./inheritance/mdl_explicit_ast.cmi \
     ./split/mdl_to_split_ast.cmi
