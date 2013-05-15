@@ -399,6 +399,7 @@ let scicos_block_type_for = function
   | Explicit_block_type GotoTagVisibility -> Sbt "GotoTagVisibility"
   | Explicit_block_type Ground -> Sbt "Ground_g"
   | Explicit_block_type Inport -> Sbt "IN_f"
+  | Explicit_block_type InportShadow -> Sbt "SPLIT_f"
   | Explicit_block_type Integrator -> Sbt "INTEGRAL_m"
   | Explicit_block_type Logic -> Sbt "LOGICAL_OP"
   | Explicit_block_type Lookup -> Sbt "LOOKUP_c"
@@ -455,7 +456,7 @@ let scicos_block_type_for = function
 
        HitCross |
 
-       If | InitialCondition | InportShadow | Interpolation_n_D |
+       If | InitialCondition | Interpolation_n_D |
 
        LookupNDDirect | Lookup_n_D |
 
