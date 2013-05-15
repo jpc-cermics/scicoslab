@@ -38,9 +38,9 @@ let dummy_explicit_font = {
 
 let get_split i n =
 
-  let block_name = Printf.sprintf "_Split%d" i
-  and explicit_color = Deep_black
-  and explicit_ports_desc =
+  let split_block_name = Printf.sprintf "_Split%d" i
+  and split_color = Deep_black
+  and split_ports_desc =
     Mdl_ast_to_deep_ast.default_deep_ports_description 1 n
   and dummy_position = {
     xmin = 0;
@@ -49,22 +49,20 @@ let get_split i n =
     ymax = 0;
   } in
 
-  let explicit_block_graphical = {
+  let split_block_graphical = {
     Mdl_implementation_explicit_ast.
-    explicit_block_name = block_name;
-    explicit_block_background_color = explicit_color;
-    explicit_block_foreground_color = explicit_color;
+    explicit_block_name = split_block_name;
+    explicit_block_background_color = split_color;
+    explicit_block_foreground_color = split_color;
     explicit_block_mirror = true;
     explicit_block_ports = [];
-    explicit_block_ports_description = explicit_ports_desc;
+    explicit_block_ports_description = split_ports_desc;
     explicit_block_position = dummy_position;
     explicit_block_rotation = 0;
     explicit_block_show_name = false;
   } in
 
-  let explicit_binding_table = Hashtbl.create 1 in
-
-  let explicit_block_optional_graphical = {
+  let split_block_optional_graphical = {
     Mdl_implementation_explicit_ast.
     explicit_block_drop_shadow = None;
     explicit_block_font = dummy_explicit_font;
@@ -73,39 +71,36 @@ let get_split i n =
     explicit_block_tag = None;
   } in
 
-  let explicit_block_bindings = {
+  let split_binding_table = Hashtbl.create 1 in
+
+  let split_block_bindings = {
     Mdl_implementation_explicit_ast.
-    explicit_block_parameters = explicit_binding_table;
-    explicit_block_specific_binding_table = explicit_binding_table;
-    explicit_block_graphical = explicit_block_graphical;
-    explicit_block_optional_graphical = explicit_block_optional_graphical;
+    explicit_block_parameters = split_binding_table;
+    explicit_block_specific_binding_table = split_binding_table;
+    explicit_block_graphical = split_block_graphical;
+    explicit_block_optional_graphical = split_block_optional_graphical;
   } in
 
-  let explicit_block_body =
-    {
-      explicit_block_bindings = explicit_block_bindings;
+  let split_block_body = {
+      explicit_block_bindings = split_block_bindings;
       explicit_block_array = None;
       explicit_block_system = None;
-    } in
+  } in
 
-  let split =
-    Explicit_block_reference
-      {
-        Mdl_implementation_explicit_ast.
-        explicit_block_ref_name = block_name;
-        explicit_block_ref_sid = None;
-        explicit_block_ref_type = split_block_type;
-        explicit_block_ref_source_block = "";
-        explicit_block_ref_body = explicit_block_body;
-        explicit_block_ref_known = true;
-      } in
+  let split_block = {
+      Mdl_implementation_explicit_ast.
+      explicit_block_ref_name = split_block_name;
+      explicit_block_ref_sid = None;
+      explicit_block_ref_type = split_block_type;
+      explicit_block_ref_source_block = "";
+      explicit_block_ref_body = split_block_body;
+      explicit_block_ref_known = true;
+  } in
 
-  i + 1, block_name, split
+  i + 1, split_block_name, Explicit_block_reference split_block
 ;;
 
-(** {3 } *)
-
-(** Explicitation of all lines/branches into lines/split_blocks. *)
+(** {3 Explicitation of all lines/branches into lines/split_blocks} *)
 
 open Mdl_implementation_explicit_ast;;
 
@@ -115,14 +110,13 @@ let flatten_line_connection i accu blks explicit_line =
     i, accu, blks
     (* Case no branches *)
   | Explicit_line_directed _explicit_line_body ->
-    split_error "Line directed when a connection was expected"
+    split_error "Line directed encountered when a connection was expected"
 ;;
 
-let make_connector name n =
-  {
+let make_connector name n = {
     connector_block = name;
     connector_port = Port_number n;
-  }
+}
 ;;
 
 let rec flatten_line_directed i accu blks explicit_line =
@@ -258,6 +252,40 @@ let (split_lines as _rm_branches) = fun lines blks ->
   loop 0 [] blks lines
 ;;
 
+let split_inport_shadow_block _block_name block lines _blocks =
+
+(*
+  let find_inport_block block_name blocks = ... in
+
+  let inport_block =
+    find_inport_block block_name blocks in
+*)
+  let lines = lines in
+
+  let split_block = block in
+
+  lines, split_block
+;;
+
+let split_inport_shadow lines blocks =
+
+  let rec loop accu_blks lines blks =
+    match blks with
+    | [] -> lines, accu_blks
+    | (Explicit_block_regular {
+         explicit_block_reg_name = block_name;
+         explicit_block_reg_type = Explicit_block_type Mdl_block_types.InportShadow;
+         _
+       } as block) :: blks ->
+      let lines, blk =
+        split_inport_shadow_block block_name block lines blocks in
+      loop (blk :: accu_blks) lines blks
+    | blk :: blks ->
+      loop (blk :: accu_blks) lines blks in
+
+  loop [] lines blocks
+;;
+
 let rec split_explicit_system = function
   | {
       explicit_system_name = _system_name;
@@ -269,6 +297,8 @@ let rec split_explicit_system = function
     } as explicit_system ->
 
     let lines, blocks = split_lines explicit_lines explicit_blocks in
+    let lines, blocks = split_inport_shadow lines blocks in
+
     let blocks =
 
       let rec loop accu = function
@@ -295,14 +325,14 @@ let rec split_explicit_system = function
                   explicit_block_system = Some sub_system;
                 };
               }
-            | Explicit_block_reference _explicit_block_reference -> blk
             | Explicit_block_regular {
                 explicit_block_reg_body = {
                   explicit_block_system = None;
                   _;
                 };
                 _;
-              } -> blk in
+              } -> blk
+            | Explicit_block_reference _explicit_block_reference -> blk in
           loop (block :: accu) blks in
 
       loop [] blocks in
