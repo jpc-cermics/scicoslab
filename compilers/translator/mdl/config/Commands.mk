@@ -58,11 +58,11 @@ CAML_INCLUDES=
 CAML_BYT_INCLUDES=$(CAML_INCLUDES)
 CAML_BIN_INCLUDES=$(CAML_INCLUDES)
 
-CAML_COMP_FLAGS=-strict-sequence -warn-error A
-CAML_COMP_FLAGS=-strict-sequence 
-CAML_BYT_FLAGS=$(CAML_COMP_FLAGS) -w A -annot -g
-CAML_BYT_FLAGS=$(CAML_COMP_FLAGS) -w "A-4" 
-CAML_BIN_FLAGS=$(CAML_COMP_FLAGS) -w Ae -unsafe -noassert -inline 10000
+#CAML_COMP_FLAGS=-strict-sequence -warn-error A
+CAML_COMP_FLAGS=-strict-sequence
+#CAML_BYT_FLAGS=$(CAML_COMP_FLAGS) -w A -warn-error e -annot -g
+CAML_BYT_FLAGS=$(CAML_COMP_FLAGS) -w "A-4"
+#CAML_BIN_FLAGS=$(CAML_COMP_FLAGS) -w Ae -unsafe -noassert -inline 10000
 CAML_BIN_FLAGS=$(CAML_COMP_FLAGS) -w "Ae-4" -unsafe -noassert -inline 10000
 
 CAML_BYT_CONFIG=$(CAML_BYT_FLAGS) $(CAML_BYT_INCLUDES)

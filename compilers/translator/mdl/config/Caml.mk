@@ -26,7 +26,8 @@
 # Simpy write at the end of your Makefile:
 # include path_to_Caml.mk/Caml.mk
 
-.PHONY: default all bin byt clean clean-all clean-spurious configure depend test
+.PHONY: default all bin byt clean clean-all clean-spurious
+.PHONY: configure depend test
 
 # Main targets
 all: byt bin
