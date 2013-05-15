@@ -13,8 +13,9 @@
 
 # $Id$
 
-ROOT_DIR=../../..
+#ROOT_DIR=../../..
 MAIN_DIR=.
+ROOT_DIR=.
 
 include $(ROOT_DIR)/config/Config.mk
 
@@ -62,7 +63,7 @@ bin: $(CAML_FILES) $(BIN_OBJS) $(EXE).bin exebin
 
 prerequisites:
 	for i in $(PREREQUISITE_DIRS); do\
-	  (cd $$i && $(MAKE) all);\
+	  (\cd $$i && $(MAKE) all);\
 	done
 
 exebyt: $(EXE).byt
@@ -77,11 +78,17 @@ $(EXE).byt: $(LINK_BYT_OBJS)
 $(EXE).bin: $(LINK_BIN_OBJS)
 	$(CAML_BIN) -o $(EXE).bin $(LINK_BIN_OBJS)
 
-clean::
-	$(RM) $(EXE) $(EXE).b*
+test: prerequisites
+	(cd test_data && $(MAKE) all compile)
+
+clean-test:
+	@(cd test_data && $(MAKE) clean-all)
 
 clean-all::
-	(cd test_data && $(MAKE) clean-all)
+	@$(MAKE) clean-test
+
+clean::
+	$(RM) $(EXE) $(EXE).b*
 
 info:
 	@echo &&\
@@ -93,12 +100,21 @@ info:
 	echo &&\
 	echo "CAML_INCLUDES are" &&\
 	echo $(CAML_INCLUDES) &&\
+	echo "CAML_BYT_INCLUDES are" &&\
+	echo $(CAML_BYT_INCLUDES) &&\
+	echo "CAML_COMP_FLAGS are" &&\
+	echo $(CAML_COMP_FLAGS) &&\
+	echo "CAML_BYT_FLAGS are" &&\
+	echo $(CAML_BYT_FLAGS) &&\
+	echo "CAML_BIN_FLAGS are" &&\
+	echo $(CAML_BIN_FLAGS) &&\
+	echo "CAML_BYT is" &&\
+	echo $(CAML_BYT) &&\
+	echo "CAML_BIN is" &&\
+	echo $(CAML_BIN) &&\
 	echo &&\
 	echo "CAML_GENERATED_FILES are" &&\
 	echo $(CAML_GENERATED_FILES) &&\
 	echo
-
-test: prerequisites
-	(cd test_data && $(MAKE) all compile)
 
 include $(ROOT_DIR)/config/Caml.mk
