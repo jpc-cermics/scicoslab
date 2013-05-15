@@ -341,7 +341,8 @@ and print_deep_block_regular pp_a ppf = function
     Lib_print.print_List pp_a ppf a_l; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@,}@]"
 
-and print_deep_sid ppf = function | b -> print_block_sid ppf b
+and print_deep_sid ppf = function
+  | m_b -> Mdl_ast_print.print_block_sid ppf m_b
 ;;
 
 let rec print_deep_block_item ppf = function

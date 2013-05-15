@@ -203,7 +203,7 @@ and 'a deep_block_regular = {
   deep_block_reg_body : 'a list;
 }
 
-and deep_sid = block_sid (* Mdl_ast.block_sid *)
+and deep_sid = Mdl_ast.block_sid
 ;;
 
 type deep_block_item =
