@@ -122,13 +122,12 @@ and vertical_alignment =
   | Alignment_Bottom
 ;;
 
-type font_item =
+type font_items = font_item list
+and font_item =
   | Font_angle of string
   | Font_name of font_name
   | Font_size of natural
   | Font_weight of string
-
-and font_items = font_item list
 ;;
 
 type font_and_color =
@@ -140,39 +139,37 @@ type font_and_color =
 and color = string
 ;;
 
-type block_default =
+type block_defaults = block_default list
+and block_default =
   | Block_mirror of mirror
   | Block_name_placement of string
   | Block_orientation of string
   | Block_rotation of natural
   | Block_show_name of bool
   | Block_font_and_color of font_and_color
-and block_defaults = block_default list
 ;;
 
-type block_parameter_defaults = {
+type block_parameter_defaults_list = block_parameter_defaults list
+and block_parameter_defaults = {
   block_type : block_type;
   parameter_defaults : bindings;
 }
-
-and block_parameter_defaults_list = block_parameter_defaults list
 ;;
 
-type line_default =
+type line_defaults = line_default list
+and line_default =
   | Line_font_item of font_item
-
-and line_defaults = line_default list
 ;;
 
-type annotation_default = font_and_color poly_annotation_default
-and annotation_defaults = annotation_default list
+type annotation_defaults = annotation_default list
+and annotation_default = font_and_color poly_annotation_default
 ;;
 
-type line =
+type lines = line list
+and line =
   | Line of line_items
 
 and line_items = line_item list
-
 and line_item =
   | Line_name of line_name
   | Line_type of line_type
@@ -184,6 +181,10 @@ and line_item =
 
 and source =
   | Source of connector
+
+and target =
+  | Target_destination of destination
+  | Target_branch of branch
 
 and connector = {
   connector_block : block_name;
@@ -197,16 +198,13 @@ and port_value =
   | Port_number of natural
   | Port_ident of ident
 
-and target =
-  | Target_destination of destination
-  | Target_branch of branch
-
 and destination =
   | Destination of connector
 
 and branch =
   | Branch of branch_items
 
+and branch_items = branch_item list
 and branch_item =
   | Branch_type of connect_type
   | Branch_labels of labels
@@ -214,20 +212,16 @@ and branch_item =
   | Branch_source of source
   | Branch_target of target
 
-and branch_items = branch_item list
-
 and points = integer_matrix
 
 and labels = integer_matrix
-
-and lines = line list
 ;;
 
-type annotation =
+type annotations = annotation list
+and annotation =
   | Annotation of annotation_items
 
 and annotation_items = annotation_item list
-
 and annotation_item =
   | Annotation_name of name
   | Annotation_sid of block_sid
@@ -239,8 +233,6 @@ and block_sid =
   | Sid_string of string
 
 and position = naturals
-
-and annotations = annotation list
 ;;
 
 type array_description = {
@@ -253,7 +245,6 @@ type array_description = {
 and dimension = simple_value
 
 and array_items = array_item list
-
 and array_item =
   | Array_name of array_name
   | Array_binding of binding
@@ -269,7 +260,6 @@ and vendor_binding = {
 }
 
 and vendor_items = vendor_item list
-
 and vendor_item =
   | Vendor_object_id of object_id
   | Vendor_classname of class_name
@@ -292,15 +282,14 @@ and array_custom_property = {
 and block_interface_parameter_type = string
 
 and enum_string_pairs = enum_string_pair list
-
 and enum_string_pair = (simple_value * name)
 ;;
 
-type block =
+type blocks = block list
+and block =
   | Block of block_items
 
 and block_items = block_item list
-
 and block_item =
   | Block_type of block_type
   | Block_name of block_name
@@ -341,8 +330,6 @@ and system_section = {
 }
 
 and location = naturals
-
-and blocks = block list
 ;;
 
 type model_section = {

@@ -178,7 +178,10 @@ and print_vertical_alignment ppf = function
   | Mdl_ast.Alignment_Bottom -> Format.fprintf ppf "%s" "Alignment_Bottom"
 ;;
 
-let rec print_font_item ppf = function
+let rec print_font_items ppf = function
+  | f_l -> Lib_print.print_List print_font_item ppf f_l
+
+and print_font_item ppf = function
   | Mdl_ast.Font_angle s ->
     Format.fprintf ppf "@[<1>%s@ " "Font_angle";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
@@ -191,9 +194,6 @@ let rec print_font_item ppf = function
   | Mdl_ast.Font_weight s ->
     Format.fprintf ppf "@[<1>%s@ " "Font_weight";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
-
-and print_font_items ppf = function
-  | f_l -> Lib_print.print_List print_font_item ppf f_l
 ;;
 
 let rec print_font_and_color ppf = function
@@ -213,7 +213,10 @@ let rec print_font_and_color ppf = function
 and print_color ppf = function | s -> Lib_print.print_quoted_string ppf s
 ;;
 
-let rec print_block_default ppf = function
+let rec print_block_defaults ppf = function
+  | b_l -> Lib_print.print_List print_block_default ppf b_l
+
+and print_block_default ppf = function
   | Mdl_ast.Block_mirror m ->
     Format.fprintf ppf "@[<1>%s@ " "Block_mirror"; print_mirror ppf m;
     Format.fprintf ppf "%,@]"
@@ -232,12 +235,12 @@ let rec print_block_default ppf = function
   | Mdl_ast.Block_font_and_color f ->
     Format.fprintf ppf "@[<1>%s@ " "Block_font_and_color";
     print_font_and_color ppf f; Format.fprintf ppf "%,@]"
-
-and print_block_defaults ppf = function
-  | b_l -> Lib_print.print_List print_block_default ppf b_l
 ;;
 
-let rec print_block_parameter_defaults ppf = function
+let rec print_block_parameter_defaults_list ppf = function
+  | b_l -> Lib_print.print_List print_block_parameter_defaults ppf b_l
+
+and print_block_parameter_defaults ppf = function
   | { Mdl_ast.block_type = b; Mdl_ast.parameter_defaults = b0; } ->
     Format.fprintf ppf "%,@[<1>{@,";
     Format.fprintf ppf "%,@[<1>block_type =@ "; print_block_type ppf b;
@@ -245,28 +248,28 @@ let rec print_block_parameter_defaults ppf = function
     Format.fprintf ppf "%,@[<1>parameter_defaults =@ ";
     print_bindings ppf b0; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@,}@]"
-
-and print_block_parameter_defaults_list ppf = function
-  | b_l -> Lib_print.print_List print_block_parameter_defaults ppf b_l
 ;;
 
-let rec print_line_default ppf = function
+let rec print_line_defaults ppf = function
+  | l_l -> Lib_print.print_List print_line_default ppf l_l
+
+and print_line_default ppf = function
   | Mdl_ast.Line_font_item f ->
     Format.fprintf ppf "@[<1>%s@ " "Line_font_item"; print_font_item ppf f;
     Format.fprintf ppf "%,@]"
-
-and print_line_defaults ppf = function
-  | l_l -> Lib_print.print_List print_line_default ppf l_l
 ;;
 
-let rec print_annotation_default ppf = function
-  | f_p -> print_poly_annotation_default print_font_and_color ppf f_p
-
-and print_annotation_defaults ppf = function
+let rec print_annotation_defaults ppf = function
   | a_l -> Lib_print.print_List print_annotation_default ppf a_l
+
+and print_annotation_default ppf = function
+  | f_p -> print_poly_annotation_default print_font_and_color ppf f_p
 ;;
 
-let rec print_line ppf = function
+let rec print_lines ppf = function
+  | l_l -> Lib_print.print_List print_line ppf l_l
+
+and print_line ppf = function
   | Mdl_ast.Line l ->
     Format.fprintf ppf "@[<1>%s@ " "Line"; print_line_items ppf l;
     Format.fprintf ppf "%,@]"
@@ -302,6 +305,14 @@ and print_source ppf = function
     Format.fprintf ppf "@[<1>%s@ " "Source"; print_connector ppf c;
     Format.fprintf ppf "%,@]"
 
+and print_target ppf = function
+  | Mdl_ast.Target_destination d ->
+    Format.fprintf ppf "@[<1>%s@ " "Target_destination";
+    print_destination ppf d; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Target_branch b ->
+    Format.fprintf ppf "@[<1>%s@ " "Target_branch"; print_branch ppf b;
+    Format.fprintf ppf "%,@]"
+
 and print_connector ppf = function
   | { Mdl_ast.connector_block = b; Mdl_ast.connector_port = p; } ->
     Format.fprintf ppf "%,@[<1>{@,";
@@ -321,14 +332,6 @@ and print_port_value ppf = function
     Format.fprintf ppf "@[<1>%s@ " "Port_ident"; print_ident ppf i;
     Format.fprintf ppf "%,@]"
 
-and print_target ppf = function
-  | Mdl_ast.Target_destination d ->
-    Format.fprintf ppf "@[<1>%s@ " "Target_destination";
-    print_destination ppf d; Format.fprintf ppf "%,@]"
-  | Mdl_ast.Target_branch b ->
-    Format.fprintf ppf "@[<1>%s@ " "Target_branch"; print_branch ppf b;
-    Format.fprintf ppf "%,@]"
-
 and print_destination ppf = function
   | Mdl_ast.Destination c ->
     Format.fprintf ppf "@[<1>%s@ " "Destination"; print_connector ppf c;
@@ -338,6 +341,9 @@ and print_branch ppf = function
   | Mdl_ast.Branch b ->
     Format.fprintf ppf "@[<1>%s@ " "Branch"; print_branch_items ppf b;
     Format.fprintf ppf "%,@]"
+
+and print_branch_items ppf = function
+  | b_l -> Lib_print.print_List print_branch_item ppf b_l
 
 and print_branch_item ppf = function
   | Mdl_ast.Branch_type c ->
@@ -356,18 +362,15 @@ and print_branch_item ppf = function
     Format.fprintf ppf "@[<1>%s@ " "Branch_target"; print_target ppf t;
     Format.fprintf ppf "%,@]"
 
-and print_branch_items ppf = function
-  | b_l -> Lib_print.print_List print_branch_item ppf b_l
-
 and print_points ppf = function | i -> print_integer_matrix ppf i
 
 and print_labels ppf = function | i -> print_integer_matrix ppf i
-
-and print_lines ppf = function
-  | l_l -> Lib_print.print_List print_line ppf l_l
 ;;
 
-let rec print_annotation ppf = function
+let rec print_annotations ppf = function
+  | a_l -> Lib_print.print_List print_annotation ppf a_l
+
+and print_annotation ppf = function
   | Mdl_ast.Annotation a ->
     Format.fprintf ppf "@[<1>%s@ " "Annotation";
     print_annotation_items ppf a; Format.fprintf ppf "%,@]"
@@ -398,9 +401,6 @@ and print_block_sid ppf = function
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
 
 and print_position ppf = function | n -> print_naturals ppf n
-
-and print_annotations ppf = function
-  | a_l -> Lib_print.print_List print_annotation ppf a_l
 ;;
 
 let rec print_array_description ppf = function
@@ -519,7 +519,10 @@ and print_enum_string_pair ppf = function
     Format.fprintf ppf "%,@,)@]"
 ;;
 
-let rec print_block ppf = function
+let rec print_blocks ppf = function
+  | b_l -> Lib_print.print_List print_block ppf b_l
+
+and print_block ppf = function
   | Mdl_ast.Block b ->
     Format.fprintf ppf "@[<1>%s@ " "Block"; print_block_items ppf b;
     Format.fprintf ppf "%,@]"
@@ -623,9 +626,6 @@ and print_system_section ppf = function
     Format.fprintf ppf "%,@,}@]"
 
 and print_location ppf = function | n -> print_naturals ppf n
-
-and print_blocks ppf = function
-  | b_l -> Lib_print.print_List print_block ppf b_l
 ;;
 
 let rec print_model_section ppf = function
