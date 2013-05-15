@@ -440,6 +440,8 @@ rule token = parse
   | unsigned_decimal_literal 'U'
     { INT (Lexing.lexeme lexbuf) }
 
+  | "NaN"
+    { FLOAT (Lexing.lexeme lexbuf) }
   | (sign ?) ("inf" | "Inf")
     { FLOAT (Lexing.lexeme lexbuf) }
 
