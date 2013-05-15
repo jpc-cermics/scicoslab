@@ -19,6 +19,9 @@ val warning : string -> unit
 val fatal_error : string -> 'a
 ;;
 
+val debug : string -> unit
+;;
+
 (*
  Local Variables:
   compile-command: "cd ..; make"

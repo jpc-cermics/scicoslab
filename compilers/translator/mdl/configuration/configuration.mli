@@ -16,7 +16,7 @@
 open Mdl_basics;;
 
 type error =
-  | Fatal_error of string
+   | Fatal_error of string
 ;;
 
 exception Error of error;;
