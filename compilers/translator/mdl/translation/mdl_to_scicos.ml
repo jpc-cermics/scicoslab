@@ -457,8 +457,8 @@ let get_mask_and_context is_field get_field =
 
 let translate_block table translator block_id genr_info =
   Mdl_translation.reset_genr_table table;
-  (*prerr_endline
-      (Printf.sprintf "Translating %S" genr_info.block_explicit_name);*)
+  Say.debug (
+    Printf.sprintf "Translating block %S" genr_info.block_explicit_name);
   translator block_id genr_info
 ;;
 
@@ -523,6 +523,30 @@ let rec compile_blocks table system_location index system_funs blocks =
           funs,
           code_system
 
+(* FIXME: no reference block can have a sub system ?
+   Put it another way: a Reference block should not have
+   an explicit_block_system field. This would simplify this code and some
+   other parts of the translator and should be enforced by the mdl_deep_ast
+   type definition reflecting the distinct bodies for Reference and Regular blocks.
+*)
+        | Explicit_block_reference {
+            explicit_block_ref_name = block_name;
+            explicit_block_ref_sid = _explicit_sid_opt;
+            explicit_block_ref_source_block = _;
+            explicit_block_ref_type = _explicit_block_type;
+            explicit_block_ref_body = {
+              explicit_block_bindings = _explicit_block_bindings;
+              explicit_block_array = _explicit_array_opt;
+              explicit_block_system = Some _;
+            };
+            explicit_block_ref_known = _known;
+          } ->
+          Say.debug (Printf.sprintf
+            "Block %s is a Reference and has a sub system!"
+            block_name
+          );
+          assert false
+
         | Explicit_block_regular {
             explicit_block_reg_name = block_name;
             explicit_block_reg_sid = _explicit_sid_opt;
@@ -533,19 +557,6 @@ let rec compile_blocks table system_location index system_funs blocks =
               explicit_block_system = None;
             };
             explicit_block_reg_known = known;
-          }
-
-        | Explicit_block_reference {
-            explicit_block_ref_name = block_name;
-            explicit_block_ref_sid = _explicit_sid_opt;
-            explicit_block_ref_source_block = _;
-            explicit_block_ref_type = explicit_block_type;
-            explicit_block_ref_body = {
-              explicit_block_bindings = explicit_block_bindings;
-              explicit_block_array = _explicit_array_opt;
-              explicit_block_system = Some _;
-            };
-            explicit_block_ref_known = known;
           }
 
         | Explicit_block_reference {
@@ -761,7 +772,7 @@ and compile_model_body = function
       Set_solver_parameters (model_ident, scicos_simulation_parameters);
       workspace_instruction;
       Evaluate_model
-       (model_ident, Si (Configuration.get_model_target_ident ()));
+        (model_ident, Si (Configuration.get_model_target_ident ()));
    ] in
 
    concat (list (List.rev system_funs)) postlude

@@ -505,7 +505,6 @@ add_scicos_translation
   []
 ;;
 
-
 (** Simulink block [RateLimiter] *)
 add_scicos_translation
   (simulink_block_type Mdl_block_types.RateLimiter)
@@ -525,15 +524,21 @@ add_scicos_translation
   []
 ;;
 
-(** Simulink block [RateLimiter] *)
-add_scicos_translation
+(** Simulink block [BusCreator] *)
+let get_scicos_block_type_and_block_args _desc nin =
+  Say.warning (Printf.sprintf
+    "BusCreator not supported yet: using Mux block instead.");
+  let scicos_block_type = scicos_block_type_for (simulink_block_type BusCreator) in
+  let scicos_block_args =
+    [ Scicos_arg "in", Scicos_value nin ] in
+
+  scicos_block_type, scicos_block_args in
+
+add_scicos_conditional_translation1
   (simulink_block_type Mdl_block_types.BusCreator)
-  [
-    (Scicos_arg "in", Simulink_arg "Inputs");
-  ]
+  get_scicos_block_type_and_block_args (Simulink_arg "Inputs")
   []
 ;;
-
 
 (*
  Local Variables:

@@ -400,7 +400,7 @@ let scicos_block_type_for = function
   | Explicit_block_type GotoTagVisibility -> Sbt "GotoTagVisibility"
   | Explicit_block_type Ground -> Sbt "Ground_g"
   | Explicit_block_type Inport -> Sbt "IN_f"
-  | Explicit_block_type InportShadow -> Sbt "SPLIT_f"
+  | Explicit_block_type InportShadow -> assert false
   | Explicit_block_type Integrator -> Sbt "INTEGRAL_m"
   | Explicit_block_type Logic -> Sbt "LOGICAL_OP"
   | Explicit_block_type Lookup -> Sbt "LOOKUP_c"
@@ -420,7 +420,7 @@ let scicos_block_type_for = function
   | Explicit_block_type Relay -> Sbt "HYSTHERESIS"
   | Explicit_block_type Scope -> Sbt "CSCOPE"
   | Explicit_block_type Saturate -> Sbt "SATURATION"
-  | Explicit_block_type StateSpace -> Sbt "CLSS"
+  | Explicit_block_type StateSpace -> assert false
   | Explicit_block_type Selector -> Sbt "EXTRACTOR"
   | Explicit_block_type SignalGenerator -> Sbt "GENSIN_f"
   | Explicit_block_type Signum -> Sbt "SIGNUM"
@@ -495,6 +495,9 @@ let scicos_block_type_for = function
     fatal_error
       (Printf.sprintf "Mdl block %s has no Scicos counterpart yet"
          (Mdl_block_types_print.string_of_block_type ty))
+  | Explicit_block_source_type "Algebraic Constraint" -> Sbt "CONSTRAINT_c"
+  | Explicit_block_source_type "CelsiusToFahrenheit" -> Sbt "EXPRESSION"
+
   | Explicit_block_source_type "Checks_DGap" -> Sbt "Checks_DGap"
   | Explicit_block_source_type "Checks_DMin" -> Sbt "Checks_DMin"
   | Explicit_block_source_type "Checks_DMax" -> Sbt "Checks_DMax"
@@ -506,18 +509,16 @@ let scicos_block_type_for = function
   | Explicit_block_source_type "Checks_SMax" -> Sbt "Checks_SMax"
   | Explicit_block_source_type "Checks_SRange" -> Sbt "Checks_SRange"
 
-  | Explicit_block_source_type "Algebraic Constraint" -> Sbt "CONSTRAINT_c"
   | Explicit_block_source_type "Compare To Constant" -> Sbt "RELATIONALOP"
   | Explicit_block_source_type "Compare To Zero" -> Sbt "RELATIONALOP"
-  | Explicit_block_source_type "CelsiusToFahrenheit" -> Sbt "EXPRESSION"
-  | Explicit_block_source_type "FahrenheitToCelsius" -> Sbt "EXPRESSION"
   | Explicit_block_source_type "DFlipFlop" -> Sbt "DFLIPFLOP"
   | Explicit_block_source_type "DLatch" -> Sbt "DLATCH"
   | Explicit_block_source_type "Dot Product" -> Sbt  "MATMUL"
-  | Explicit_block_source_type "Ramp" -> Sbt "RAMP"
-  | Explicit_block_source_type "Repeating table" -> Sbt "CURVE_c"
+  | Explicit_block_source_type "FahrenheitToCelsius" -> Sbt "EXPRESSION"
   | Explicit_block_source_type "JKFlipFlop" -> Sbt "JKFLIPFLOP"
   | Explicit_block_source_type "Manual Switch" -> Sbt "TKSWITCH"
+  | Explicit_block_source_type "Ramp" -> Sbt "RAMP"
+  | Explicit_block_source_type "Repeating table" -> Sbt "CURVE_c"
   | Explicit_block_source_type "Split" -> Sbt "SPLIT_f"
   | Explicit_block_source_type "SRFlipFlop" -> Sbt "SRFLIPFLOP"
   | Explicit_block_source_type "XY scope." -> Sbt "CSCOPXY"
@@ -525,7 +526,7 @@ let scicos_block_type_for = function
   | Explicit_block_source_type ty ->
     if ty = Mdl_translation.not_yet_translated_block_name then
       Sbt Mdl_translation.not_yet_translated_block_name else
-    fatal_error
+    Say.fatal_error
       (Printf.sprintf "Mdl block %s has no Scicos counterpart yet" ty)
 ;;
 
