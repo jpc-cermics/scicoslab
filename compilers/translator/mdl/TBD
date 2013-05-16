@@ -4,12 +4,10 @@ new blocks to be added, enhancements and errors.
 
 I- Blocks to develop
 
-
-Bias, 
+Reshape
+Bias,
 Sin (in the case of non-zero-bias)
 Math: support for mod (2 inputs)
-
-
 
 Alan -> to develop in Scicos
 Delay   http://www.mathworks.com/help/simulink/slref/delay.html
@@ -159,7 +157,6 @@ III- Errors
 Mask initialization must be included in the context (MaskInitialization).
 See in scilab version.
 In Tracking_ball maks initialization is not included in .sci.
-
 
 Fatal error:  "identifier InitialOutput was not found in the block" in SysUpr.mdl
 
