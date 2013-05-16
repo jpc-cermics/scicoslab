@@ -36,6 +36,11 @@ let print_interface_version () =
   Printf.eprintf "%s\n" (Configuration.get_interface_version ())
 ;;
 
+let set_general_debug () =
+  Configuration.set_debug ();
+  Configuration.set_parsing_debug ();
+;;
+
 let parse_args () =
   Arg.parse [
     ("-I", Arg.String Path.push,
@@ -43,8 +48,10 @@ let parse_args () =
     \n   add the directory name argument to the search path for files");
     ("-dparse", Arg.Unit Configuration.set_parsing_debug,
      ": trigger parsing debugging");
-    ("-d", Arg.Unit Configuration.set_parsing_debug,
+    ("-d", Arg.Unit Configuration.set_debug,
      ": trigger general debugging");
+    ("-debug", Arg.Unit set_general_debug,
+     ": trigger general debugging and parsing debugging");
     ("-c", Arg.String Configuration.set_source_file,
      ": compile only the source file argument");
     ("-o", Arg.String Configuration.set_target_file,
