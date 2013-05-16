@@ -266,7 +266,7 @@ function scsm = subsystem_0 ()
        params.J.prompt = "Inertia"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
-         mat2sci ("Kt=Kt;\nKe=Kt;\nL=L;\nR=R;\nB=B;\nJ=J;");
+         "Kt=Kt;\nKe=Kt;\nL=L;\nR=R;\nB=B;\nJ=J;";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);

@@ -296,10 +296,10 @@ let get_mask_params mask_items =
 
   let rec loop accu = function
     | [] -> List.rev accu
-    | (var, var_code, prompt, v) :: mis ->
+    | (var, var_num, prompt, v) :: mis ->
       loop
         ((
-           Si var, var_code, { param_prompt = prompt; param_value = v; }
+           Si var, var_num, { param_prompt = prompt; param_value = v; }
          ) :: accu)
         mis in
   loop [] mask_items
@@ -336,10 +336,19 @@ let get_mask_variables mask_variables mask_prompts =
           "Mdl_to_scicos.get_mask_variables: \
            too many mask prompts for mask parameters"
       else
-        Scanf.bscanf ib "%s@=%_c%d;"
-          (fun var var_code ->
-           let mask_variable = var, var_code, mask_prompt in
-           loop (mask_variable :: accu) mask_prompts) in
+        Scanf.bscanf ib "%s@=%c%d;"
+          (fun var var_code var_num ->
+           match var_code with
+           | '&' | '@' ->
+             let mask_variable = var, var_num, mask_prompt in
+             loop (mask_variable :: accu) mask_prompts
+           | c ->
+             Say.fatal_error
+               (Printf.sprintf
+                  "Mdl_to_scicos.get_mask_variables: \
+                   while scanning %S, encountered %C char separator"
+                  mask_variables
+                  c)) in
 
   try
     loop [] mask_prompts
@@ -361,9 +370,9 @@ let list_mapi f init =
 ;;
 
 let make_mask_variables pref prompts =
-  list_mapi (fun var_code prompt ->
-    let var = Printf.sprintf "%s%d" pref var_code in
-    (var, var_code, prompt))
+  list_mapi (fun var_num prompt ->
+    let var = Printf.sprintf "%s%d" pref var_num in
+    (var, var_num, prompt))
     1 prompts
 ;;
 
@@ -373,14 +382,14 @@ let get_mask_items mask_value_string mask_vars =
 
   let rec loop accu = function
   | [] -> List.rev accu
-  | (var, var_code, prompt) :: mask_vars ->
+  | (var, var_num, prompt) :: mask_vars ->
     if Scanf.Scanning.end_of_input ib then
       Say.fatal_error
         "Mdl_to_scicos.get_mask_items: \
          not enough values for mask parameters" else
     Scanf.bscanf ib "|%[^|]"
       (fun v ->
-       let mask_item = var, var_code, prompt, Sv v in
+       let mask_item = var, var_num, prompt, Sv v in
        loop (mask_item :: accu) mask_vars) in
 
   try
@@ -390,10 +399,10 @@ let get_mask_items mask_value_string mask_vars =
       Say.fatal_error
         "Mdl_to_scicos.get_mask_items: \
          too many values for mask parameters"
-    | (var, var_code, prompt) :: mask_vars ->
+    | (var, var_num, prompt) :: mask_vars ->
       Scanf.bscanf ib "%[^|]"
         (fun v ->
-         let mask_item = var, var_code, prompt, Sv v in
+         let mask_item = var, var_num, prompt, Sv v in
          loop [ mask_item ] mask_vars)
   with
   | Scanf.Scan_failure s
@@ -433,7 +442,7 @@ let get_mask_and_context is_field get_field =
   let mask_variables =
     if is_field "MaskVariables"
     then get_mask_variables (get_string_field "MaskVariables") mask_prompts
-    else make_mask_variables "Mask_" mask_prompts in
+    else make_mask_variables "m_a_s_k_" mask_prompts in
 
   let mask_items =
     let mask_value_string =
@@ -447,14 +456,60 @@ let get_mask_and_context is_field get_field =
     get_with_default
       "MaskDescription" "No title in mask" "?" in
 
+  let substitute_arobas mask_variables script =
+
+    let mask_variables =
+      Array.of_list
+        (List.sort (fun (_, i, _) (_, j, _) -> Pervasives.compare i j)
+           mask_variables) in
+
+    let get_mask_variable i =
+      let var, _, _ = mask_variables.(i) in var in
+
+    let ib = Scanf.Scanning.from_string script in
+    let b = Buffer.create (6 * String.length script) in
+
+    let rec loop () =
+      if Scanf.Scanning.end_of_input ib then Buffer.contents b else
+      Scanf.bscanf ib "%c"
+        (function
+         | ('&' | '@') as c ->
+           if Scanf.Scanning.end_of_input ib then go_on c else
+           Scanf.bscanf ib "%0c"
+             (function
+              | '1' .. '9' ->
+                Scanf.bscanf ib "%d"
+                  (function i ->
+                   Buffer.add_string b (get_mask_variable (i - 1)); loop ())
+              | _ -> go_on c)
+         | c -> go_on c)
+
+    and go_on c = Buffer.add_char b c; loop () in
+
+    try
+      loop ()
+    with
+    | Scanf.Scan_failure s
+    | Failure s ->
+      Say.fatal_error
+        (Printf.sprintf
+           "Mdl_to_scicos.get_mask_and_context: \
+            while scanning %S, encountered error %s"
+           script
+           s) in
+
+  let get_script mask_initialisation =
+    let script = get_string_field mask_initialisation in
+    substitute_arobas mask_variables script in
+
   let script =
     if is_field mask_initialisation
-    then Some (get_string_field mask_initialisation)
+    then Some (get_script mask_initialisation)
     else
-     (Say.debug (Printf.sprintf
-        "%s was not found: considered as an empty script"
-        mask_initialisation);
-      None) in
+      (Say.debug (Printf.sprintf
+         "%s was not found: considered as an empty script"
+         mask_initialisation);
+       None) in
 
   {
     mask_title = title;

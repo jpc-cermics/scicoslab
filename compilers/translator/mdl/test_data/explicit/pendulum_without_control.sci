@@ -450,13 +450,13 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_1 ();
    params = struct();
-       params.Mask_1.value = "[0.1, 0, 0, 0]";
-       params.Mask_1.prompt = "Initial Conditions (angle, angular velocity, cart position and cart velocity):";
-       params.Mask_2.value = "[1,1,1, 9.8]";
-       params.Mask_2.prompt = "Physical Specifications (pole length, pole mass, cart mass and g):"
+       params.m_a_s_k_1.value = "[0.1, 0, 0, 0]";
+       params.m_a_s_k_1.prompt = "Initial Conditions (angle, angular velocity, cart position and cart velocity):";
+       params.m_a_s_k_2.value = "[1,1,1, 9.8]";
+       params.m_a_s_k_2.prompt = "Physical Specifications (pole length, pole mass, cart mass and g):"
    blk = set_block_mask (blk, params, "Inverted Pendulum (cart & pole)");
    ctx = ...
-         mat2sci ("init_cond = @1; specs = @2;l=specs(1)/2;m=specs(2);mc=specs(3);g=specs(4);");
+         "init_cond = m_a_s_k_1; specs = m_a_s_k_2;l=specs(1)/2;m=specs(2);mc=specs(3);g=specs(4);";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag3] = add_block (scsm, blk);

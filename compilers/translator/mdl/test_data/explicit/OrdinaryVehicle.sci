@@ -1545,7 +1545,7 @@ function scsm = subsystem_0 ()
        params.switchOff.prompt = "Enable switch off (1=possible to switch off engine, 0=not possible)"
    blk = set_block_mask (blk, params, "This block simulates the behaviour of a combustion engine. The block is based on a consumption map.\n\nInput:\n=====\n	w_gear		Speed of the fly wheel [rad/s]\n	dw_gear	Acceleration of the fly wheel [rad/s^2]\n	T_gear		Torque on the fly wheel [Nm]\n\nOutput:\n======\n	P_CE		Power produced by the combustion engine [W]\n\n");
    ctx = ...
-         mat2sci ("init_CE_map;");
+         "init_CE_map;";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);

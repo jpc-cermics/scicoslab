@@ -662,13 +662,13 @@ function scsm = subsystem_3 ()
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_4 ();
    params = struct();
-       params.Mask_1.value = "0";
-       params.Mask_1.prompt = "Initial Condition:";
-       params.Mask_2.value = ".1";
-       params.Mask_2.prompt = "Sample Time:"
+       params.m_a_s_k_1.value = "0";
+       params.m_a_s_k_1.prompt = "Initial Condition:";
+       params.m_a_s_k_2.value = ".1";
+       params.m_a_s_k_2.prompt = "Sample Time:"
    blk = set_block_mask (blk, params, "Discrete-Time Integrator:");
    ctx = ...
-         mat2sci ("X0=@1;Ts=@2;");
+         "X0=m_a_s_k_1;Ts=m_a_s_k_2;";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag2] = add_block (scsm, blk);
@@ -686,13 +686,13 @@ function scsm = subsystem_3 ()
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_5 ();
    params = struct();
-       params.Mask_1.value = "0";
-       params.Mask_1.prompt = "Initial Condition:";
-       params.Mask_2.value = ".1";
-       params.Mask_2.prompt = "Sample Time:"
+       params.m_a_s_k_1.value = "0";
+       params.m_a_s_k_1.prompt = "Initial Condition:";
+       params.m_a_s_k_2.value = ".1";
+       params.m_a_s_k_2.prompt = "Sample Time:"
    blk = set_block_mask (blk, params, "Discrete-Time Integrator:");
    ctx = ...
-         mat2sci ("X0=@1;Ts=@2;");
+         "X0=m_a_s_k_1;Ts=m_a_s_k_2;";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag3] = add_block (scsm, blk);
@@ -1113,13 +1113,13 @@ function scsm = subsystem_6 ()
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_7 ();
    params = struct();
-       params.Mask_1.value = "0";
-       params.Mask_1.prompt = "Initial Condition:";
-       params.Mask_2.value = ".1";
-       params.Mask_2.prompt = "Sample Time:"
+       params.m_a_s_k_1.value = "0";
+       params.m_a_s_k_1.prompt = "Initial Condition:";
+       params.m_a_s_k_2.value = ".1";
+       params.m_a_s_k_2.prompt = "Sample Time:"
    blk = set_block_mask (blk, params, "Discrete-Time Integrator:");
    ctx = ...
-         mat2sci ("X0=@1;Ts=@2;");
+         "X0=m_a_s_k_1;Ts=m_a_s_k_2;";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag2] = add_block (scsm, blk);
@@ -1137,13 +1137,13 @@ function scsm = subsystem_6 ()
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_8 ();
    params = struct();
-       params.Mask_1.value = "0";
-       params.Mask_1.prompt = "Initial Condition:";
-       params.Mask_2.value = ".1";
-       params.Mask_2.prompt = "Sample Time:"
+       params.m_a_s_k_1.value = "0";
+       params.m_a_s_k_1.prompt = "Initial Condition:";
+       params.m_a_s_k_2.value = ".1";
+       params.m_a_s_k_2.prompt = "Sample Time:"
    blk = set_block_mask (blk, params, "Discrete-Time Integrator:");
    ctx = ...
-         mat2sci ("X0=@1;Ts=@2;");
+         "X0=m_a_s_k_1;Ts=m_a_s_k_2;";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag3] = add_block (scsm, blk);

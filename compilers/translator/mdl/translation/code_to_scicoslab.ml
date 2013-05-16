@@ -164,7 +164,7 @@ let comment_fmt fmt = function
 let print_context ppf =
 
   let print_matlab_script ppf script =
-    Format.fprintf ppf "mat2sci (%a)" print_scicoslab_value (Sv script) in
+    Format.fprintf ppf "%a" print_scicoslab_value (Sv script) in
 
   let print_binding comment ppf (Si id, Sv v) =
     match comment with
@@ -547,8 +547,9 @@ let rec print_instruction ppf = function
       print_scicoslab_function_ident fun_id
       print_scicoslab_idents scicoslab_idents
   | Translate_matlab_script (id, msci) ->
+(* FIXME *)
     Format.fprintf ppf
-      "%a = mat2sci (%a)"
+      "%a = %a"
       print_scicoslab_ident id
       print_scicoslab_ident msci
   | Comment s ->

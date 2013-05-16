@@ -1817,7 +1817,7 @@ function scsm = subsystem_0 ()
        params.xestInit.prompt = "Initial Condition"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
-         mat2sci ("alpha    = 5 * pi/180;\nepsMeas  = pi/1000; % measurement quantization\nepsSpeed = 1e-6;\nepsAlpha = 1e-6;\n\nwmmax  =  100 * pi;\nwmmin  = -100 * pi;\nwlmax  =  wmmax;\nwlmin  =  wmmin;\nthmmin =  -Inf;\nthmmax = Inf;\nthlmin = -Inf;\nthlmax = Inf;\n\numax  =  5;\numin  = -5;");
+         "alpha    = 5 * pi/180;\nepsMeas  = pi/1000; % measurement quantization\nepsSpeed = 1e-6;\nepsAlpha = 1e-6;\n\nwmmax  =  100 * pi;\nwmmin  = -100 * pi;\nwlmax  =  wmmax;\nwlmin  =  wmmin;\nthmmin =  -Inf;\nthmmax = Inf;\nthlmin = -Inf;\nthlmax = Inf;\n\numax  =  5;\numin  = -5;";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag10] = add_block (scsm, blk);

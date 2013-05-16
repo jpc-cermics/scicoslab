@@ -2102,7 +2102,7 @@ function scsm = subsystem_0 ()
        params.tstring.prompt = "Figure title in single ''quotes'':"
    blk = set_block_mask (blk, params, "Process control graphs in Figure window.\nEnter plotting ranges and line type.");
    ctx = ...
-         mat2sci ("ax = [0, Tend,ylimits(1),ylimits(2)];dt=-1;");
+         "ax = [0, Tend,ylimits(1),ylimits(2)];dt=-1;";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag9] = add_block (scsm, blk);
@@ -2181,7 +2181,7 @@ function scsm = subsystem_0 ()
        params.tstring.prompt = "Figure title in single ''quotes'':"
    blk = set_block_mask (blk, params, "Process control graphs in Figure window.\nEnter plotting ranges and line type.");
    ctx = ...
-         mat2sci ("ax = [0, Tend,ylimits(1),ylimits(2)];dt=-1;");
+         "ax = [0, Tend,ylimits(1),ylimits(2)];dt=-1;";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag13] = add_block (scsm, blk);
@@ -2228,7 +2228,7 @@ function scsm = subsystem_0 ()
        params.tstring.prompt = "Figure title in single ''quotes'':"
    blk = set_block_mask (blk, params, "Process control graphs in Figure window.\nEnter plotting ranges and line type.");
    ctx = ...
-         mat2sci ("ax = [0, Tend,ylimits(1),ylimits(2)];dt=-1;");
+         "ax = [0, Tend,ylimits(1),ylimits(2)];dt=-1;";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag15] = add_block (scsm, blk);
@@ -2308,7 +2308,7 @@ function scsm = subsystem_0 ()
        params.tstring.prompt = "Figure title in single ''quotes'':"
    blk = set_block_mask (blk, params, "Process control graphs in Figure window.\nEnter plotting ranges and line type.");
    ctx = ...
-         mat2sci ("ax = [0, Tend,ylimits(1),ylimits(2)];dt=-1;");
+         "ax = [0, Tend,ylimits(1),ylimits(2)];dt=-1;";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag19] = add_block (scsm, blk);
@@ -2340,7 +2340,7 @@ function scsm = subsystem_0 ()
        params.tstring.prompt = "Figure title in single ''quotes'':"
    blk = set_block_mask (blk, params, "Process control graphs in Figure window.\nEnter plotting ranges and line type.");
    ctx = ...
-         mat2sci ("ax = [0, Tend,ylimits(1),ylimits(2)];dt=-1;");
+         "ax = [0, Tend,ylimits(1),ylimits(2)];dt=-1;";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag20] = add_block (scsm, blk);
