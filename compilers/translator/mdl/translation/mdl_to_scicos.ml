@@ -23,6 +23,10 @@ open Genr_utils;;
 open Genr_block;;
 open Concat_list;;
 
+let mask_initialisation = "MaskInitialization";;
+
+let string_of_scicos_block_ident (Sbi s) = s;;
+
 let find_deep_binding id bds =
   List.find (fun bd -> bd.Binding.bound_ident = id) bds
 ;;
@@ -444,9 +448,13 @@ let get_mask_and_context is_field get_field =
       "MaskDescription" "No title in mask" "?" in
 
   let script =
-    if is_field "MaskInitialisation"
-    then get_string_field "MaskInitialisation"
-    else "" in
+    if is_field mask_initialisation
+    then Some (get_string_field mask_initialisation)
+    else
+     (Say.debug (Printf.sprintf
+        "%s was not found: considered as an empty script"
+        mask_initialisation);
+      None) in
 
   {
     mask_title = title;
@@ -614,15 +622,27 @@ and mask_super_block block_id super_scsm_id bindings code =
   let ebb = bindings.explicit_block_specific_binding_table in
   let is_field = Hashtbl.mem ebb in
   let find_field = Hashtbl.find ebb in
-  if not (is_field "MaskValueString") then code else
+  if not (is_field "MaskValueString")
+  then code
+  else begin
+    Say.warning "a true masked block";
+
   let mask, script = get_mask_and_context is_field find_field in
 
   Set_block_mask (block_id, mask) ::
   (match script with
-   | "" -> code
-   | script ->
+   | None ->
+     Say.debug (Printf.sprintf
+       "No script defined in mask for block %s"
+       (string_of_scicos_block_ident block_id));
+     code
+   | Some script ->
+     Say.debug (Printf.sprintf
+       "Script in mask %S added to context for block %s"
+       script (string_of_scicos_block_ident block_id));
      Set_diagram_context (super_scsm_id, Context_code script) ::
      code)
+  end
 
 and compile_sub_system index funs = function
   | {
