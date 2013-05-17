@@ -37,6 +37,11 @@ val find_translator : explicit_block_type -> block_translator
 val translation_error : string -> 'a
 ;;
 
+val print_block_identity : Format.formatter -> genr_info -> unit
+;;
+val block_identity : genr_info -> string
+;;
+
 (*
  Local Variables:
   compile-command: "cd ..; make"

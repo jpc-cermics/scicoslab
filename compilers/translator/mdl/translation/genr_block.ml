@@ -51,6 +51,18 @@ let find_translator explicit_block_type =
   Hashtbl.find translator_table explicit_block_type
 ;;
 
+let block_identity genr_info =
+  let block_type = genr_info.block_explicit_type in
+  let block_name = genr_info.block_explicit_name in
+  Printf.sprintf "block %s, with type %s"
+    block_name
+    (Mdl_basics_to_explicit_ast.name_of_explicit_block_type block_type)
+;;
+
+let print_block_identity ppf genr_info =
+  Format.fprintf ppf "%s" (block_identity genr_info)
+;;
+
 (*
  Local Variables:
   compile-command: "cd ..; make"
