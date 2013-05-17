@@ -35,16 +35,16 @@ let genr block_id genr_info =
   and periodic_option = "y"
   and graf = "n" in
 
-
   let out_port_name = "out"
   and curv_c_name = "curv_c"
   and sample_clock_name = "sample_clock" in
-  
+
   let sample_time = Genr_utilities.get_sample_time genr_info in
 
-  let sample_time = match sample_time with
-                     | "-1"-> "0"
-                     | t -> t           in
+  let sample_time =
+    match sample_time with
+    | "-1"-> "0"
+    | t -> t in
 
   let out_port =
     Genr_utilities.out_port_in_scsm0 out_port_name "1" (1, 0) in

@@ -13,7 +13,6 @@
 
 (* $Id: genr_abs.ml 5389 2013-05-12 14:58:04Z ramin $ *)
 
-open Mdl_block_types
 open Concat_list
 open Instructions
 open Genr_utils
