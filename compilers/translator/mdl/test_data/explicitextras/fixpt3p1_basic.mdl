@@ -1,0 +1,4972 @@
+# $Revision: 1.1.6.2 $
+Library {
+  Name			  "fixpt3p1_basic"
+  Version		  7.9
+  MdlSubVersion		  0
+  SavedCharacterEncoding  "US-ASCII"
+  LibraryType		  "BlockLibrary"
+  SaveDefaultBlockParams  on
+  LockLinksToLibrary	  on
+  ScopeRefreshTime	  0.035000
+  OverrideScopeRefreshTime on
+  DisableAllScopes	  off
+  FPTRunName		  "Run 1"
+  MaxMDLFileLineLength	  120
+  Created		  "Wed Jul 01 14:00:45 1998"
+  Creator		  "The MathWorks Inc."
+  UpdateHistory		  "UpdateHistoryNever"
+  ModifiedDateFormat	  "%<Auto>"
+  LastModifiedDate	  "Thu Dec 29 04:46:56 2011"
+  RTWModifiedTimeStamp	  247034816
+  ModelVersionFormat	  "1.%<AutoIncrement:847>"
+  ConfigurationManager	  "none"
+  SampleTimeColors	  off
+  SampleTimeAnnotations	  off
+  LibraryLinkDisplay	  "all"
+  WideLines		  off
+  ShowLineDimensions	  off
+  ShowPortDataTypes	  off
+  ShowDesignRanges	  off
+  ShowLoopsOnError	  on
+  IgnoreBidirectionalLines off
+  ShowStorageClass	  off
+  ShowTestPointIcons	  on
+  ShowSignalResolutionIcons on
+  ShowViewerIcons	  on
+  SortedOrder		  off
+  ExecutionContextIcon	  off
+  ShowLinearizationAnnotations on
+  BlockNameDataTip	  off
+  BlockParametersDataTip  on
+  BlockDescriptionStringDataTip	off
+  ToolBar		  on
+  StatusBar		  on
+  BrowserShowLibraryLinks off
+  BrowserLookUnderMasks	  on
+  SimulationMode	  "normal"
+  LinearizationMsg	  "none"
+  Profile		  off
+  ParamWorkspaceSource	  "MATLABWorkspace"
+  RecordCoverage	  off
+  CovSaveName		  "covdata"
+  CovMetricSettings	  "d"
+  CovNameIncrementing	  off
+  CovHtmlReporting	  on
+  CovForceBlockReductionOff on
+  covSaveCumulativeToWorkspaceVar on
+  CovSaveSingleToWorkspaceVar on
+  CovCumulativeReport	  off
+  CovReportOnPause	  on
+  CovModelRefEnable	  "Off"
+  CovExternalEMLEnable	  off
+  ExtModeBatchMode	  off
+  ExtModeEnableFloating	  on
+  ExtModeTrigType	  "manual"
+  ExtModeTrigMode	  "normal"
+  ExtModeTrigPort	  "1"
+  ExtModeTrigElement	  "any"
+  ExtModeTrigDuration	  1000
+  ExtModeTrigDurationFloating "auto"
+  ExtModeTrigHoldOff	  0
+  ExtModeTrigDelay	  0
+  ExtModeTrigDirection	  "rising"
+  ExtModeTrigLevel	  0
+  ExtModeArchiveMode	  "off"
+  ExtModeAutoIncOneShot	  off
+  ExtModeIncDirWhenArm	  off
+  ExtModeAddSuffixToVar	  off
+  ExtModeWriteAllDataToWs off
+  ExtModeArmWhenConnect	  on
+  ExtModeSkipDownloadWhenConnect off
+  ExtModeLogAll		  on
+  ExtModeAutoUpdateStatusClock off
+  ShowModelReferenceBlockVersion off
+  ShowModelReferenceBlockIO off
+  Array {
+    Type		    "Handle"
+    Dimension		    1
+    Simulink.ConfigSet {
+      $ObjectID		      1
+      Version		      "1.12.0"
+      Array {
+	Type			"Handle"
+	Dimension		8
+	Simulink.SolverCC {
+	  $ObjectID		  2
+	  Version		  "1.12.0"
+	  StartTime		  "0.0"
+	  StopTime		  "10.0"
+	  AbsTol		  "auto"
+	  FixedStep		  "auto"
+	  InitialStep		  "auto"
+	  MaxNumMinSteps	  "-1"
+	  MaxOrder		  5
+	  ZcThreshold		  "auto"
+	  ConsecutiveZCsStepRelTol "10*128*eps"
+	  MaxConsecutiveZCs	  "1000"
+	  ExtrapolationOrder	  4
+	  NumberNewtonIterations  1
+	  MaxStep		  "auto"
+	  MinStep		  "auto"
+	  MaxConsecutiveMinStep	  "1"
+	  RelTol		  "1e-3"
+	  SolverMode		  "SingleTasking"
+	  EnableConcurrentExecution off
+	  ConcurrentTasks	  off
+	  Solver		  "ode45"
+	  SolverName		  "ode45"
+	  SolverJacobianMethodControl "auto"
+	  ShapePreserveControl	  "DisableAll"
+	  ZeroCrossControl	  "UseLocalSettings"
+	  ZeroCrossAlgorithm	  "Nonadaptive"
+	  AlgebraicLoopSolver	  "TrustRegion"
+	  SolverResetMethod	  "Fast"
+	  PositivePriorityOrder	  off
+	  AutoInsertRateTranBlk	  off
+	  SampleTimeConstraint	  "Unconstrained"
+	  InsertRTBMode		  "Whenever possible"
+	}
+	Simulink.DataIOCC {
+	  $ObjectID		  3
+	  Version		  "1.12.0"
+	  Decimation		  "1"
+	  ExternalInput		  "[t, u]"
+	  FinalStateName	  "xFinal"
+	  InitialState		  "xInitial"
+	  LimitDataPoints	  on
+	  MaxDataPoints		  "1000"
+	  LoadExternalInput	  off
+	  LoadInitialState	  off
+	  SaveFinalState	  off
+	  SaveCompleteFinalSimState off
+	  SaveFormat		  "Array"
+	  SignalLoggingSaveFormat "ModelDataLogs"
+	  SaveOutput		  on
+	  SaveState		  off
+	  SignalLogging		  on
+	  DSMLogging		  on
+	  InspectSignalLogs	  off
+	  SaveTime		  on
+	  ReturnWorkspaceOutputs  off
+	  StateSaveName		  "xout"
+	  TimeSaveName		  "tout"
+	  OutputSaveName	  "yout"
+	  SignalLoggingName	  "logsout"
+	  DSMLoggingName	  "dsmout"
+	  OutputOption		  "RefineOutputTimes"
+	  OutputTimes		  "[]"
+	  ReturnWorkspaceOutputsName "out"
+	  Refine		  "1"
+	}
+	Simulink.OptimizationCC {
+	  $ObjectID		  4
+	  Version		  "1.12.0"
+	  Array {
+	    Type		    "Cell"
+	    Dimension		    4
+	    Cell		    "ZeroExternalMemoryAtStartup"
+	    Cell		    "ZeroInternalMemoryAtStartup"
+	    Cell		    "NoFixptDivByZeroProtection"
+	    Cell		    "OptimizeModelRefInitCode"
+	    PropName		    "DisabledProps"
+	  }
+	  BlockReduction	  on
+	  BooleanDataType	  off
+	  ConditionallyExecuteInputs on
+	  InlineParams		  off
+	  UseIntDivNetSlope	  off
+	  UseFloatMulNetSlope	  off
+	  UseSpecifiedMinMax	  off
+	  InlineInvariantSignals  on
+	  OptimizeBlockIOStorage  on
+	  BufferReuse		  on
+	  EnhancedBackFolding	  off
+	  StrengthReduction	  off
+	  ExpressionFolding	  on
+	  BooleansAsBitfields	  off
+	  BitfieldContainerType	  "uint_T"
+	  EnableMemcpy		  on
+	  MemcpyThreshold	  64
+	  PassReuseOutputArgsAs	  "Structure reference"
+	  ExpressionDepthLimit	  2147483647
+	  FoldNonRolledExpr	  on
+	  LocalBlockOutputs	  on
+	  RollThreshold		  5
+	  SystemCodeInlineAuto	  off
+	  StateBitsets		  off
+	  DataBitsets		  off
+	  UseTempVars		  off
+	  ZeroExternalMemoryAtStartup on
+	  ZeroInternalMemoryAtStartup on
+	  InitFltsAndDblsToZero	  on
+	  NoFixptDivByZeroProtection off
+	  EfficientFloat2IntCast  off
+	  EfficientMapNaN2IntZero on
+	  OptimizeModelRefInitCode off
+	  LifeSpan		  "inf"
+	  MaxStackSize		  "Inherit from target"
+	  BufferReusableBoundary  on
+	  SimCompilerOptimization "Off"
+	  AccelVerboseBuild	  off
+	  ParallelExecutionInRapidAccelerator on
+	}
+	Simulink.DebuggingCC {
+	  $ObjectID		  5
+	  Version		  "1.12.0"
+	  RTPrefix		  "error"
+	  ConsistencyChecking	  "none"
+	  ArrayBoundsChecking	  "none"
+	  SignalInfNanChecking	  "none"
+	  SignalRangeChecking	  "none"
+	  ReadBeforeWriteMsg	  "UseLocalSettings"
+	  WriteAfterWriteMsg	  "UseLocalSettings"
+	  WriteAfterReadMsg	  "UseLocalSettings"
+	  AlgebraicLoopMsg	  "warning"
+	  ArtificialAlgebraicLoopMsg "warning"
+	  SaveWithDisabledLinksMsg "warning"
+	  SaveWithParameterizedLinksMsg	"none"
+	  CheckSSInitialOutputMsg on
+	  UnderspecifiedInitializationDetection	"Classic"
+	  MergeDetectMultiDrivingBlocksExec "none"
+	  CheckExecutionContextPreStartOutputMsg on
+	  CheckExecutionContextRuntimeOutputMsg	on
+	  SignalResolutionControl "TryResolveAllWithWarning"
+	  BlockPriorityViolationMsg "warning"
+	  MinStepSizeMsg	  "warning"
+	  TimeAdjustmentMsg	  "none"
+	  MaxConsecutiveZCsMsg	  "error"
+	  MaskedZcDiagnostic	  "warning"
+	  IgnoredZcDiagnostic	  "warning"
+	  SolverPrmCheckMsg	  "none"
+	  InheritedTsInSrcMsg	  "warning"
+	  DiscreteInheritContinuousMsg "warning"
+	  MultiTaskDSMMsg	  "warning"
+	  MultiTaskCondExecSysMsg "none"
+	  MultiTaskRateTransMsg	  "error"
+	  SingleTaskRateTransMsg  "none"
+	  TasksWithSamePriorityMsg "warning"
+	  SigSpecEnsureSampleTimeMsg "warning"
+	  CheckMatrixSingularityMsg "none"
+	  IntegerOverflowMsg	  "warning"
+	  Int32ToFloatConvMsg	  "warning"
+	  ParameterDowncastMsg	  "error"
+	  ParameterOverflowMsg	  "error"
+	  ParameterUnderflowMsg	  "none"
+	  ParameterPrecisionLossMsg "warning"
+	  ParameterTunabilityLossMsg "warning"
+	  FixptConstUnderflowMsg  "none"
+	  FixptConstOverflowMsg	  "none"
+	  FixptConstPrecisionLossMsg "none"
+	  UnderSpecifiedDataTypeMsg "none"
+	  UnnecessaryDatatypeConvMsg "none"
+	  VectorMatrixConversionMsg "none"
+	  InvalidFcnCallConnMsg	  "error"
+	  FcnCallInpInsideContextMsg "Enable All"
+	  SignalLabelMismatchMsg  "none"
+	  UnconnectedInputMsg	  "warning"
+	  UnconnectedOutputMsg	  "warning"
+	  UnconnectedLineMsg	  "warning"
+	  SFcnCompatibilityMsg	  "none"
+	  FrameProcessingCompatibilityMsg "warning"
+	  UniqueDataStoreMsg	  "none"
+	  BusObjectLabelMismatch  "warning"
+	  RootOutportRequireBusObject "warning"
+	  AssertControl		  "UseLocalSettings"
+	  EnableOverflowDetection off
+	  ModelReferenceIOMsg	  "none"
+	  ModelReferenceMultiInstanceNormalModeStructChecksumCheck "error"
+	  ModelReferenceVersionMismatchMessage "none"
+	  ModelReferenceIOMismatchMessage "none"
+	  ModelReferenceCSMismatchMessage "none"
+	  UnknownTsInhSupMsg	  "warning"
+	  ModelReferenceDataLoggingMessage "warning"
+	  ModelReferenceSymbolNameMessage "warning"
+	  ModelReferenceExtraNoncontSigs "error"
+	  StateNameClashWarn	  "warning"
+	  SimStateInterfaceChecksumMismatchMsg "warning"
+	  SimStateOlderReleaseMsg "error"
+	  InitInArrayFormatMsg	  "warning"
+	  StrictBusMsg		  "None"
+	  BusNameAdapt		  "WarnAndRepair"
+	  NonBusSignalsTreatedAsBus "none"
+	  LoggingUnavailableSignals "error"
+	  BlockIODiagnostic	  "none"
+	  SFUnusedDataAndEventsDiag "warning"
+	  SFUnexpectedBacktrackingDiag "warning"
+	  SFInvalidInputDataAccessInChartInitDiag "warning"
+	  SFNoUnconditionalDefaultTransitionDiag "warning"
+	  SFTransitionOutsideNaturalParentDiag "warning"
+	  SFUnconditionalTransitionShadowingDiag "warning"
+	}
+	Simulink.HardwareCC {
+	  $ObjectID		  6
+	  Version		  "1.12.0"
+	  ProdBitPerChar	  8
+	  ProdBitPerShort	  16
+	  ProdBitPerInt		  32
+	  ProdBitPerLong	  32
+	  ProdBitPerFloat	  32
+	  ProdBitPerDouble	  64
+	  ProdBitPerPointer	  32
+	  ProdLargestAtomicInteger "Char"
+	  ProdLargestAtomicFloat  "None"
+	  ProdIntDivRoundTo	  "Undefined"
+	  ProdEndianess		  "Unspecified"
+	  ProdWordSize		  32
+	  ProdShiftRightIntArith  on
+	  ProdHWDeviceType	  "32-bit Generic"
+	  TargetBitPerChar	  8
+	  TargetBitPerShort	  16
+	  TargetBitPerInt	  32
+	  TargetBitPerLong	  32
+	  TargetBitPerFloat	  32
+	  TargetBitPerDouble	  64
+	  TargetBitPerPointer	  32
+	  TargetLargestAtomicInteger "Char"
+	  TargetLargestAtomicFloat "None"
+	  TargetShiftRightIntArith on
+	  TargetIntDivRoundTo	  "Undefined"
+	  TargetEndianess	  "Unspecified"
+	  TargetWordSize	  32
+	  TargetTypeEmulationWarnSuppressLevel 0
+	  TargetPreprocMaxBitsSint 32
+	  TargetPreprocMaxBitsUint 32
+	  TargetHWDeviceType	  "Specified"
+	  TargetUnknown		  on
+	  ProdEqTarget		  on
+	}
+	Simulink.ModelReferenceCC {
+	  $ObjectID		  7
+	  Version		  "1.12.0"
+	  UpdateModelReferenceTargets "IfOutOfDateOrStructuralChange"
+	  CheckModelReferenceTargetMessage "error"
+	  EnableParallelModelReferenceBuilds off
+	  ParallelModelReferenceErrorOnInvalidPool on
+	  ParallelModelReferenceMATLABWorkerInit "None"
+	  ModelReferenceNumInstancesAllowed "Multi"
+	  PropagateVarSize	  "Infer from blocks in model"
+	  ModelReferencePassRootInputsByReference on
+	  ModelReferenceMinAlgLoopOccurrences off
+	  PropagateSignalLabelsOutOfModel off
+	  SupportModelReferenceSimTargetCustomCode off
+	}
+	Simulink.SFSimCC {
+	  $ObjectID		  8
+	  Version		  "1.12.0"
+	  SFSimEnableDebug	  on
+	  SFSimOverflowDetection  on
+	  SFSimEcho		  on
+	  SimBlas		  on
+	  SimCtrlC		  on
+	  SimExtrinsic		  on
+	  SimIntegrity		  on
+	  SimUseLocalCustomCode	  off
+	  SimParseCustomCode	  on
+	  SimBuildMode		  "sf_incremental_build"
+	}
+	Simulink.RTWCC {
+	  $BackupClass		  "Simulink.RTWCC"
+	  $ObjectID		  9
+	  Version		  "1.12.0"
+	  Array {
+	    Type		    "Cell"
+	    Dimension		    1
+	    Cell		    "IncludeHyperlinkInReport"
+	    PropName		    "DisabledProps"
+	  }
+	  SystemTargetFile	  "grt.tlc"
+	  GenCodeOnly		  off
+	  MakeCommand		  "make_rtw"
+	  GenerateMakefile	  on
+	  TemplateMakefile	  "grt_default_tmf"
+	  GenerateReport	  off
+	  SaveLog		  off
+	  RTWVerbose		  on
+	  RetainRTWFile		  off
+	  ProfileTLC		  off
+	  TLCDebug		  off
+	  TLCCoverage		  off
+	  TLCAssert		  off
+	  ProcessScriptMode	  "Default"
+	  ConfigurationMode	  "Optimized"
+	  ConfigAtBuild		  off
+	  RTWUseLocalCustomCode	  off
+	  RTWUseSimCustomCode	  off
+	  IncludeHyperlinkInReport off
+	  LaunchReport		  off
+	  TargetLang		  "C"
+	  IncludeBusHierarchyInRTWFileBlockHierarchyMap	off
+	  IncludeERTFirstTime	  on
+	  GenerateTraceInfo	  off
+	  GenerateTraceReport	  off
+	  GenerateTraceReportSl	  off
+	  GenerateTraceReportSf	  off
+	  GenerateTraceReportEml  off
+	  GenerateCodeInfo	  off
+	  GenerateWebview	  off
+	  GenerateCodeMetricsReport off
+	  GenerateCodeReplacementReport	off
+	  RTWCompilerOptimization "Off"
+	  CheckMdlBeforeBuild	  "Off"
+	  CustomRebuildMode	  "OnUpdate"
+	  Array {
+	    Type		    "Handle"
+	    Dimension		    2
+	    Simulink.CodeAppCC {
+	      $ObjectID		      10
+	      Version		      "1.12.0"
+	      Array {
+		Type			"Cell"
+		Dimension		9
+		Cell			"IgnoreCustomStorageClasses"
+		Cell			"InsertBlockDesc"
+		Cell			"SFDataObjDesc"
+		Cell			"SimulinkDataObjDesc"
+		Cell			"DefineNamingRule"
+		Cell			"SignalNamingRule"
+		Cell			"ParamNamingRule"
+		Cell			"InlinedPrmAccess"
+		Cell			"CustomSymbolStr"
+		PropName		"DisabledProps"
+	      }
+	      ForceParamTrailComments off
+	      GenerateComments	      on
+	      IgnoreCustomStorageClasses on
+	      IgnoreTestpoints	      off
+	      IncHierarchyInIds	      off
+	      MaxIdLength	      31
+	      PreserveName	      off
+	      PreserveNameWithParent  off
+	      ShowEliminatedStatement off
+	      IncAutoGenComments      off
+	      SimulinkDataObjDesc     off
+	      SFDataObjDesc	      off
+	      MATLABFcnDesc	      off
+	      IncDataTypeInIds	      off
+	      MangleLength	      1
+	      CustomSymbolStrGlobalVar "$R$N$M"
+	      CustomSymbolStrType     "$N$R$M"
+	      CustomSymbolStrField    "$N$M"
+	      CustomSymbolStrFcn      "$R$N$M$F"
+	      CustomSymbolStrFcnArg   "rt$I$N$M"
+	      CustomSymbolStrBlkIO    "rtb_$N$M"
+	      CustomSymbolStrTmpVar   "$N$M"
+	      CustomSymbolStrMacro    "$R$N$M"
+	      DefineNamingRule	      "None"
+	      ParamNamingRule	      "None"
+	      SignalNamingRule	      "None"
+	      InsertBlockDesc	      off
+	      InsertPolySpaceComments off
+	      SimulinkBlockComments   on
+	      MATLABSourceComments    off
+	      EnableCustomComments    off
+	      InlinedPrmAccess	      "Literals"
+	      ReqsInCode	      off
+	      UseSimReservedNames     off
+	    }
+	    Simulink.GRTTargetCC {
+	      $BackupClass	      "Simulink.TargetCC"
+	      $ObjectID		      11
+	      Version		      "1.12.0"
+	      Array {
+		Type			"Cell"
+		Dimension		11
+		Cell			"IncludeMdlTerminateFcn"
+		Cell			"CombineOutputUpdateFcns"
+		Cell			"SuppressErrorStatus"
+		Cell			"ERTCustomFileBanners"
+		Cell			"GenerateSampleERTMain"
+		Cell			"MultiInstanceERTCode"
+		Cell			"PurelyIntegerCode"
+		Cell			"SupportNonInlinedSFcns"
+		Cell			"SupportComplex"
+		Cell			"SupportAbsoluteTime"
+		Cell			"SupportContinuousTime"
+		PropName		"DisabledProps"
+	      }
+	      TargetFcnLib	      "ansi_tfl_tmw.mat"
+	      TargetLibSuffix	      ""
+	      TargetPreCompLibLocation ""
+	      CodeReplacementLibrary  "ANSI_C"
+	      UtilityFuncGeneration   "Auto"
+	      ERTMultiwordTypeDef     "System defined"
+	      CodeExecutionProfiling  off
+	      ERTMultiwordLength      256
+	      MultiwordLength	      2048
+	      GenerateFullHeader      on
+	      GenerateSampleERTMain   off
+	      GenerateTestInterfaces  off
+	      IsPILTarget	      off
+	      ModelReferenceCompliant on
+	      ParMdlRefBuildCompliant on
+	      CompOptLevelCompliant   on
+	      ConcurrentExecutionCompliant on
+	      IncludeMdlTerminateFcn  on
+	      GeneratePreprocessorConditionals "Disable all"
+	      CombineOutputUpdateFcns off
+	      CombineSignalStateStructs	off
+	      SuppressErrorStatus     off
+	      ERTFirstTimeCompliant   off
+	      IncludeFileDelimiter    "Auto"
+	      ERTCustomFileBanners    off
+	      SupportAbsoluteTime     on
+	      LogVarNameModifier      "rt_"
+	      MatFileLogging	      on
+	      MultiInstanceERTCode    off
+	      SupportNonFinite	      on
+	      SupportComplex	      on
+	      PurelyIntegerCode	      off
+	      SupportContinuousTime   on
+	      SupportNonInlinedSFcns  on
+	      SupportVariableSizeSignals off
+	      EnableShiftOperators    on
+	      ParenthesesLevel	      "Nominal"
+	      PortableWordSizes	      off
+	      ModelStepFunctionPrototypeControlCompliant off
+	      CPPClassGenCompliant    off
+	      AutosarCompliant	      off
+	      GRTInterface	      on
+	      UseMalloc		      off
+	      ExtMode		      off
+	      ExtModeStaticAlloc      off
+	      ExtModeTesting	      off
+	      ExtModeStaticAllocSize  1000000
+	      ExtModeTransport	      0
+	      ExtModeMexFile	      "ext_comm"
+	      ExtModeIntrfLevel	      "Level1"
+	      RTWCAPISignals	      off
+	      RTWCAPIParams	      off
+	      RTWCAPIStates	      off
+	      RTWCAPIRootIO	      off
+	      GenerateASAP2	      off
+	    }
+	    PropName		    "Components"
+	  }
+	}
+	PropName		"Components"
+      }
+      Name		      "Configuration"
+      CurrentDlgPage	      "Solver"
+      ConfigPrmDlgPosition     [ 200, 197, 1080, 827 ] 
+    }
+    PropName		    "ConfigurationSets"
+  }
+  ExplicitPartitioning	  off
+  BlockDefaults {
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    NamePlacement	    "normal"
+    FontName		    "Helvetica"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+    ShowName		    on
+    BlockRotation	    0
+    BlockMirror		    off
+  }
+  AnnotationDefaults {
+    HorizontalAlignment	    "center"
+    VerticalAlignment	    "middle"
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    FontName		    "Helvetica"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+    UseDisplayTextAsClickCallback off
+  }
+  LineDefaults {
+    FontName		    "Helvetica"
+    FontSize		    9
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+  }
+  BlockParameterDefaults {
+    Block {
+      BlockType		      Constant
+      Value		      "1"
+      VectorParams1D	      on
+      SamplingMode	      "Sample based"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: Inherit from 'Constant value'"
+      LockScale		      off
+      SampleTime	      "inf"
+      FramePeriod	      "inf"
+      PreserveConstantTs      off
+    }
+    Block {
+      BlockType		      Gain
+      Gain		      "1"
+      Multiplication	      "Element-wise(K.*u)"
+      ParamMin		      "[]"
+      ParamMax		      "[]"
+      ParamDataTypeStr	      "Inherit: Same as input"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: Same as input"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Ground
+    }
+    Block {
+      BlockType		      Inport
+      Port		      "1"
+      OutputFunctionCall      off
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: auto"
+      LockScale		      off
+      BusOutputAsStruct	      off
+      PortDimensions	      "-1"
+      VarSizeSig	      "Inherit"
+      SampleTime	      "-1"
+      SignalType	      "auto"
+      SamplingMode	      "auto"
+      LatchByDelayingOutsideSignal off
+      LatchInputForFeedbackSignals off
+      Interpolate	      on
+    }
+    Block {
+      BlockType		      Logic
+      Operator		      "AND"
+      Inputs		      "2"
+      IconShape		      "rectangular"
+      AllPortsSameDT	      on
+      OutDataTypeStr	      "Inherit: Logical (see Configuration Parameters: Optimization)"
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      MinMax
+      Function		      "min"
+      Inputs		      "1"
+      InputSameDT	      on
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: Inherit via internal rule"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      ZeroCross		      on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Outport
+      Port		      "1"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: auto"
+      LockScale		      off
+      BusOutputAsStruct	      off
+      PortDimensions	      "-1"
+      VarSizeSig	      "Inherit"
+      SampleTime	      "-1"
+      SignalType	      "auto"
+      SamplingMode	      "auto"
+      SourceOfInitialOutputValue "Dialog"
+      OutputWhenDisabled      "held"
+      InitialOutput	      "[]"
+    }
+    Block {
+      BlockType		      RateLimiter
+      RisingSlewLimit	      "1"
+      FallingSlewLimit	      "-1"
+      SampleTimeMode	      "continuous"
+      InitialCondition	      "0"
+      LinearizeAsGain	      on
+    }
+    Block {
+      BlockType		      RelationalOperator
+      Operator		      ">="
+      InputSameDT	      on
+      OutDataTypeStr	      "Inherit: Logical (see Configuration Parameters: Optimization)"
+      ZeroCross		      on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      SubSystem
+      ShowPortLabels	      "FromPortIcon"
+      Permissions	      "ReadWrite"
+      PermitHierarchicalResolution "All"
+      TreatAsAtomicUnit	      off
+      CheckFcnCallInpInsideContextMsg off
+      SystemSampleTime	      "-1"
+      RTWFcnNameOpts	      "Auto"
+      RTWFileNameOpts	      "Auto"
+      RTWMemSecFuncInitTerm   "Inherit from model"
+      RTWMemSecFuncExecute    "Inherit from model"
+      RTWMemSecDataConstants  "Inherit from model"
+      RTWMemSecDataInternal   "Inherit from model"
+      RTWMemSecDataParameters "Inherit from model"
+      SimViewingDevice	      off
+      DataTypeOverride	      "UseLocalSettings"
+      DataTypeOverrideAppliesTo	"AllNumericTypes"
+      MinMaxOverflowLogging   "UseLocalSettings"
+      SFBlockType	      "NONE"
+      Variant		      off
+      GeneratePreprocessorConditionals off
+    }
+    Block {
+      BlockType		      Sum
+      IconShape		      "rectangular"
+      Inputs		      "++"
+      CollapseMode	      "All dimensions"
+      CollapseDim	      "1"
+      InputSameDT	      on
+      AccumDataTypeStr	      "Inherit: Inherit via internal rule"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: Same as first input"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Switch
+      Criteria		      "u2 >= Threshold"
+      Threshold		      "0"
+      InputSameDT	      on
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: Inherit via internal rule"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      ZeroCross		      on
+      SampleTime	      "-1"
+      AllowDiffInputSizes     off
+    }
+    Block {
+      BlockType		      UnitDelay
+      X0		      "0"
+      InputProcessing	      "Inherited"
+      SampleTime	      "1"
+      StateMustResolveToSignalObject off
+      RTWStateStorageClass    "Auto"
+      HasFrameUpgradeWarning  on
+    }
+  }
+  System {
+    Name		    "fixpt3p1_basic"
+    Location		    [44, 86, 572, 465]
+    Open		    on
+    ModelBrowserVisibility  on
+    ModelBrowserWidth	    212
+    ScreenColor		    "white"
+    PaperOrientation	    "landscape"
+    PaperPositionMode	    "auto"
+    PaperType		    "usletter"
+    PaperUnits		    "inches"
+    TiledPaperMargins	    [0.500000, 0.500000, 0.500000, 0.500000]
+    TiledPageScale	    1
+    ShowPageBoundaries	    off
+    ZoomFactor		    "100"
+    ReportName		    "simulink-default.rpt"
+    SIDHighWatermark	    "57"
+    Block {
+      BlockType		      SubSystem
+      Name		      "Average"
+      SID		      "1"
+      Ports		      [2, 1]
+      Position		      [440, 430, 510, 465]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      MaskType		      "Fixed-Point Average"
+      MaskDescription	      "Compute the average of the two inputs."
+      MaskHelp		      "fpbhelp('average');"
+      MaskSelfModifiable      on
+      MaskDisplay	      "fprintf('(u1+u2) / 2')\npatch([2 2 10 10 4 4 8 8 4 4 2 ],[2 10 10 8 8 6 6 4 4 2 2 ],[0 0 0],'"
+      "bottom-right');"
+      MaskIconFrame	      on
+      MaskIconOpaque	      on
+      MaskIconRotate	      "none"
+      MaskPortRotate	      "default"
+      MaskIconUnits	      "normalized"
+      System {
+	Name			"Average"
+	Location		[222, 94, 1009, 538]
+	Open			off
+	ModelBrowserVisibility	on
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	SIDHighWatermark	"8"
+	Block {
+	  BlockType		  Inport
+	  Name			  "U1"
+	  SID			  "1:1"
+	  Position		  [15, 133, 45, 147]
+	  FontName		  "Arial"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "U2"
+	  SID			  "1:2"
+	  Position		  [15, 173, 45, 187]
+	  FontName		  "Arial"
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nDuplicate"
+	  SID			  "1:3"
+	  Ports			  [3]
+	  Position		  [540, 256, 580, 324]
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nDuplicate"
+	  SourceType		  "Data Type Duplicate"
+	  NumInputPorts		  "3"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nPropagation"
+	  SID			  "1:4"
+	  Ports			  [3]
+	  Position		  [375, 35, 415, 75]
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nPropagation"
+	  SourceType		  "Data Type Propagation"
+	  PropDataTypeMode	  "Inherit via propagation rule"
+	  PropDataType		  "sfix(16)"
+	  IfRefDouble		  "double"
+	  IfRefSingle		  "single"
+	  IsSigned		  "IsSigned1"
+	  NumBitsBase		  "NumBits1"
+	  NumBitsMult		  "2"
+	  NumBitsAdd		  "0"
+	  NumBitsAllowFinal	  "1:128"
+	  PropScalingMode	  "Inherit via propagation rule"
+	  PropScaling		  "2^-10"
+	  ValuesUsedBestPrec	  "[5 -7]"
+	  SlopeBase		  "Slope1"
+	  SlopeMult		  "1"
+	  SlopeAdd		  "0"
+	  BiasBase		  "Bias1+Bias2"
+	  BiasMult		  "1"
+	  BiasAdd		  "0"
+	}
+	Block {
+	  BlockType		  Gain
+	  Name			  "FixPt\nGain"
+	  SID			  "1:5"
+	  Position		  [445, 145, 485, 185]
+	  Gain			  "0.5"
+	  ParamDataTypeStr	  "fixdt(0,8,1)"
+	  OutDataTypeStr	  "Inherit: Inherit via back propagation"
+	  SaturateOnIntegerOverflow off
+	}
+	Block {
+	  BlockType		  Sum
+	  Name			  "FixPt\nSum"
+	  SID			  "1:6"
+	  Ports			  [2, 1]
+	  Position		  [155, 136, 200, 194]
+	  InputSameDT		  off
+	  OutDataTypeStr	  "Inherit: Inherit via back propagation"
+	  SaturateOnIntegerOverflow off
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "Y"
+	  SID			  "1:7"
+	  Position		  [590, 158, 620, 172]
+	  FontName		  "Arial"
+	  IconDisplay		  "Port number"
+	  InitialOutput		  "0"
+	}
+	Line {
+	  SrcBlock		  "FixPt\nGain"
+	  SrcPort		  1
+	  Points		  [0, 0; 30, 0]
+	  Branch {
+	    DstBlock		    "Y"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 105]
+	    DstBlock		    "FixPt\nData Type\nDuplicate"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "U1"
+	  SrcPort		  1
+	  Points		  [50, 0]
+	  Branch {
+	    Points		    [20, 0]
+	    Branch {
+	      Points		      [20, 0]
+	      DstBlock		      "FixPt\nSum"
+	      DstPort		      1
+	    }
+	    Branch {
+	      Points		      [0, -100; 225, 0]
+	      Branch {
+		DstBlock		"FixPt\nData Type\nPropagation"
+		DstPort			1
+	      }
+	      Branch {
+		Points			[0, 15]
+		DstBlock		"FixPt\nData Type\nPropagation"
+		DstPort			2
+	      }
+	    }
+	  }
+	  Branch {
+	    Points		    [0, 170]
+	    DstBlock		    "FixPt\nData Type\nDuplicate"
+	    DstPort		    3
+	  }
+	}
+	Line {
+	  SrcBlock		  "U2"
+	  SrcPort		  1
+	  Points		  [85, 0]
+	  Branch {
+	    DstBlock		    "FixPt\nSum"
+	    DstPort		    2
+	  }
+	  Branch {
+	    Points		    [0, 110]
+	    DstBlock		    "FixPt\nData Type\nDuplicate"
+	    DstPort		    2
+	  }
+	}
+	Line {
+	  SrcBlock		  "FixPt\nSum"
+	  SrcPort		  1
+	  Points		  [40, 0]
+	  Branch {
+	    DstBlock		    "FixPt\nGain"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, -95]
+	    DstBlock		    "FixPt\nData Type\nPropagation"
+	    DstPort		    3
+	  }
+	}
+	Annotation {
+	  SID			  "1:8"
+	  Name			  "Power of 2 Style Shift Block \nshould replace Gain Block"
+	  Position		  [364, 240]
+	  FontSize		  20
+	  FontWeight		  "bold"
+	}
+      }
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "Bit Clear"
+      SID		      "2"
+      Ports		      [1, 1]
+      Position		      [90, 957, 125, 993]
+      LibraryVersion	      "1.257"
+      SourceBlock	      "simulink/Logic and Bit\nOperations/Bit Clear"
+      SourceType	      "Bit Clear"
+      iBit		      "0"
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "Bit Set"
+      SID		      "3"
+      Ports		      [1, 1]
+      Position		      [20, 957, 55, 993]
+      LibraryVersion	      "1.257"
+      SourceBlock	      "simulink/Logic and Bit\nOperations/Bit Set"
+      SourceType	      "Bit Set"
+      iBit		      "0"
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Closed Interval"
+      SID		      "4"
+      Ports		      [1, 1]
+      Position		      [20, 642, 55, 678]
+      FontName		      "Arial"
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      MaskType		      "Fixed-Point Closed Interval"
+      MaskDescription	      "If the input is in the closed interval between the lower limit and the upper limit, then "
+      "the output is TRUE, otherwise it is FALSE."
+      MaskPromptString	      "Upper limit:|Lower Limit:"
+      MaskStyleString	      "edit,edit"
+      MaskVariables	      "uplimit=@1;lowlimit=@2;"
+      MaskTunableValueString  "on,on"
+      MaskCallbackString      "|"
+      MaskEnableString	      "on,on"
+      MaskVisibilityString    "on,on"
+      MaskToolTipString	      "on,on"
+      MaskDisplay	      "plot([0 1],[0.3 0.3],[0.3 0.3],[0 1],[0 0.2 0.2 0.55 0.55 1],[0.35 0.35 0.6 0.6 0.35 0.35]);\n"
+      "patch([2 2 10 10 4 4 8 8 4 4 2 ],[2 10 10 8 8 6 6 4 4 2 2 ],[0 0 0],'bottom-right');"
+      MaskIconFrame	      on
+      MaskIconOpaque	      on
+      MaskIconRotate	      "none"
+      MaskPortRotate	      "default"
+      MaskIconUnits	      "normalized"
+      MaskValueString	      "4|2"
+      System {
+	Name			"Closed Interval"
+	Location		[596, 74, 1119, 477]
+	Open			off
+	ModelBrowserVisibility	on
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "u"
+	  SID			  "5"
+	  Position		  [35, 13, 65, 27]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nDuplicate"
+	  SID			  "6"
+	  Ports			  [3]
+	  Position		  [160, 15, 200, 55]
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nDuplicate"
+	  SourceType		  "Data Type Duplicate"
+	  NumInputPorts		  "3"
+	}
+	Block {
+	  BlockType		  Logic
+	  Name			  "FixPt\nLogical\nOperator"
+	  SID			  "7"
+	  Ports			  [2, 1]
+	  Position		  [265, 170, 305, 210]
+	  AllPortsSameDT	  off
+	  OutDataTypeStr	  "uint(8)"
+	}
+	Block {
+	  BlockType		  RelationalOperator
+	  Name			  "FixPt\nRelational\nOperator"
+	  SID			  "8"
+	  Ports			  [2, 1]
+	  Position		  [160, 115, 200, 155]
+	  Operator		  "<="
+	  InputSameDT		  off
+	  OutDataTypeStr	  "uint(8)"
+	  ZeroCross		  off
+	}
+	Block {
+	  BlockType		  RelationalOperator
+	  Name			  "FixPt\nRelational\nOperator1"
+	  SID			  "9"
+	  Ports			  [2, 1]
+	  Position		  [160, 205, 200, 245]
+	  Operator		  "<="
+	  InputSameDT		  off
+	  OutDataTypeStr	  "uint(8)"
+	  ZeroCross		  off
+	}
+	Block {
+	  BlockType		  Constant
+	  Name			  "Lower Limit"
+	  SID			  "10"
+	  Position		  [20, 105, 60, 145]
+	  Value			  "lowlimit"
+	  OutDataTypeStr	  "Inherit: Inherit via back propagation"
+	}
+	Block {
+	  BlockType		  Constant
+	  Name			  "Upper Limit"
+	  SID			  "11"
+	  Position		  [20, 215, 60, 255]
+	  Value			  "uplimit"
+	  OutDataTypeStr	  "Inherit: Inherit via back propagation"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "y"
+	  SID			  "12"
+	  Position		  [330, 183, 360, 197]
+	  IconDisplay		  "Port number"
+	}
+	Line {
+	  SrcBlock		  "Lower Limit"
+	  SrcPort		  1
+	  Points		  [45, 0]
+	  Branch {
+	    DstBlock		    "FixPt\nRelational\nOperator"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, -90]
+	    DstBlock		    "FixPt\nData Type\nDuplicate"
+	    DstPort		    2
+	  }
+	}
+	Line {
+	  SrcBlock		  "Upper Limit"
+	  SrcPort		  1
+	  Points		  [0, 0; 60, 0]
+	  Branch {
+	    DstBlock		    "FixPt\nRelational\nOperator1"
+	    DstPort		    2
+	  }
+	  Branch {
+	    Points		    [0, -185]
+	    DstBlock		    "FixPt\nData Type\nDuplicate"
+	    DstPort		    3
+	  }
+	}
+	Line {
+	  SrcBlock		  "FixPt\nRelational\nOperator"
+	  SrcPort		  1
+	  Points		  [45, 0]
+	  DstBlock		  "FixPt\nLogical\nOperator"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "FixPt\nRelational\nOperator1"
+	  SrcPort		  1
+	  Points		  [45, 0]
+	  DstBlock		  "FixPt\nLogical\nOperator"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "u"
+	  SrcPort		  1
+	  Points		  [0, 0; 15, 0]
+	  Branch {
+	    DstBlock		    "FixPt\nData Type\nDuplicate"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 125]
+	    Branch {
+	      DstBlock		      "FixPt\nRelational\nOperator"
+	      DstPort		      2
+	    }
+	    Branch {
+	      Points		      [0, 70]
+	      DstBlock		      "FixPt\nRelational\nOperator1"
+	      DstPort		      1
+	    }
+	  }
+	}
+	Line {
+	  SrcBlock		  "FixPt\nLogical\nOperator"
+	  SrcPort		  1
+	  DstBlock		  "y"
+	  DstPort		  1
+	}
+      }
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "Decrement\nReal World"
+      SID		      "13"
+      Ports		      [1, 1]
+      Position		      [510, 877, 545, 913]
+      LibraryVersion	      "1.257"
+      SourceBlock	      "simulink/Additional Math\n& Discrete/Additional Math:\nIncrement - Decrement/Decrement\nReal "
+      "World"
+      SourceType	      "Real World Value Decrement"
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "Decrement\nStored Integer"
+      SID		      "14"
+      Ports		      [1, 1]
+      Position		      [650, 877, 685, 913]
+      LibraryVersion	      "1.257"
+      SourceBlock	      "simulink/Additional Math\n& Discrete/Additional Math:\nIncrement - Decrement/Decrement\nStore"
+      "d Integer"
+      SourceType	      "Stored Integer Value Decrement"
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "Decrement\nTo Zero"
+      SID		      "15"
+      Ports		      [1, 1]
+      Position		      [160, 432, 265, 468]
+      LibraryVersion	      "1.257"
+      SourceBlock	      "simulink/Additional Math\n& Discrete/Additional Math:\nIncrement - Decrement/Decrement\nTo Ze"
+      "ro"
+      SourceType	      "Decrement To Zero"
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "Decrement Time\nTo Zero"
+      SID		      "16"
+      Ports		      [1, 1]
+      Position		      [300, 432, 405, 468]
+      LibraryVersion	      "1.257"
+      SourceBlock	      "simulink/Additional Math\n& Discrete/Additional Math:\nIncrement - Decrement/Decrement Time\n"
+      "To Zero"
+      SourceType	      "Decrement Time To Zero"
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "Detect\nChange"
+      SID		      "17"
+      Ports		      [1, 1]
+      Position		      [230, 807, 300, 843]
+      LibraryVersion	      "1.257"
+      SourceBlock	      "simulink/Logic and Bit\nOperations/Detect\nChange"
+      SourceType	      "Detect Change"
+      vinit		      "0"
+      InputProcessing	      "Inherited"
+      OutDataTypeStr	      "uint8"
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "Detect\nDecrease"
+      SID		      "18"
+      Ports		      [1, 1]
+      Position		      [125, 807, 195, 843]
+      LibraryVersion	      "1.257"
+      SourceBlock	      "simulink/Logic and Bit\nOperations/Detect\nDecrease"
+      SourceType	      "Detect Decrease"
+      vinit		      "0.0"
+      InputProcessing	      "Inherited"
+      OutDataTypeStr	      "uint8"
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "Detect\nIncrease"
+      SID		      "19"
+      Ports		      [1, 1]
+      Position		      [20, 807, 90, 843]
+      LibraryVersion	      "1.257"
+      SourceBlock	      "simulink/Logic and Bit\nOperations/Detect\nIncrease"
+      SourceType	      "Detect Increase"
+      vinit		      "0.0"
+      InputProcessing	      "Inherited"
+      OutDataTypeStr	      "uint8"
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "Detect Fall\nNegative"
+      SID		      "20"
+      Ports		      [1, 1]
+      Position		      [230, 878, 300, 922]
+      LibraryVersion	      "1.257"
+      SourceBlock	      "simulink/Logic and Bit\nOperations/Detect Fall\nNegative"
+      SourceType	      "Detect Fall Negative"
+      vinit		      "0"
+      InputProcessing	      "Inherited"
+      OutDataTypeStr	      "uint8"
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "Detect Fall\nNonpositive"
+      SID		      "21"
+      Ports		      [1, 1]
+      Position		      [335, 878, 405, 922]
+      LibraryVersion	      "1.257"
+      SourceBlock	      "simulink/Logic and Bit\nOperations/Detect Fall\nNonpositive"
+      SourceType	      "Detect Fall Nonpositive"
+      vinit		      "0"
+      InputProcessing	      "Inherited"
+      OutDataTypeStr	      "uint8"
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "Detect Rise\nNonnegative"
+      SID		      "22"
+      Ports		      [1, 1]
+      Position		      [125, 878, 195, 922]
+      LibraryVersion	      "1.257"
+      SourceBlock	      "simulink/Logic and Bit\nOperations/Detect Rise\nNonnegative"
+      SourceType	      "Detect Rise Nonnegative"
+      vinit		      "0"
+      InputProcessing	      "Inherited"
+      OutDataTypeStr	      "uint8"
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "Detect Rise\nPositive"
+      SID		      "23"
+      Ports		      [1, 1]
+      Position		      [20, 878, 90, 922]
+      LibraryVersion	      "1.257"
+      SourceBlock	      "simulink/Logic and Bit\nOperations/Detect Rise\nPositive"
+      SourceType	      "Detect Rise Positive"
+      vinit		      "0"
+      InputProcessing	      "Inherited"
+      OutDataTypeStr	      "uint8"
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "Dynamic\nDead Zone"
+      SID		      "24"
+      Ports		      [3, 1]
+      Position		      [125, 1027, 195, 1063]
+      LibraryVersion	      "1.257"
+      SourceBlock	      "simulink/Discontinuities/Dead Zone\nDynamic"
+      SourceType	      "Dead Zone Dynamic"
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "Dynamic\nSaturation"
+      SID		      "25"
+      Ports		      [3, 1]
+      Position		      [20, 1027, 90, 1063]
+      LibraryVersion	      "1.257"
+      SourceBlock	      "simulink/Discontinuities/Saturation\nDynamic"
+      SourceType	      "Saturation Dynamic"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: Same as second input"
+      OutputDataTypeScalingMode	"Same as second input"
+      OutDataType	      "fixdt(1, 16)"
+      OutScaling	      "2^-10"
+      LockScale		      off
+      RndMeth		      "Floor"
+      DoSatur		      off
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "EQ Constant"
+      SID		      "26"
+      Ports		      [1, 1]
+      Position		      [300, 572, 335, 608]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      MaskType		      "Fixed-Point Equal To Constant"
+      MaskDescription	      "Determine if a signal is equal to a constant."
+      MaskHelp		      "fpbhelp('eqconstant');"
+      MaskPromptString	      "Constant value:"
+      MaskStyleString	      "edit"
+      MaskVariables	      "const=@1;"
+      MaskTunableValueString  "on"
+      MaskCallbackString      "fixptdialog(gcbh)"
+      MaskEnableString	      "on"
+      MaskVisibilityString    "on"
+      MaskToolTipString	      "on"
+      MaskInitialization      "if length(const) == 1\n str = ['== ',num2str(const)];\nelse\n  str = '== C';\nend"
+      MaskSelfModifiable      on
+      MaskDisplay	      "disp(str)\npatch([2 2 10 10 4 4 8 8 4 4 2 ],[2 10 10 8 8 6 6 4 4 2 2 ],[0 0 0],'bottom-right'"
+      ");"
+      MaskIconFrame	      on
+      MaskIconOpaque	      on
+      MaskIconRotate	      "none"
+      MaskPortRotate	      "default"
+      MaskIconUnits	      "normalized"
+      MaskValueString	      "3.0"
+      System {
+	Name			"EQ Constant"
+	Location		[594, 455, 1203, 682]
+	Open			off
+	ModelBrowserVisibility	on
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	SIDHighWatermark	"5"
+	Block {
+	  BlockType		  Inport
+	  Name			  "u"
+	  SID			  "26:1"
+	  Position		  [35, 28, 65, 42]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Constant
+	  Name			  "FixPt\nConstant"
+	  SID			  "26:2"
+	  Position		  [60, 50, 100, 90]
+	  Value			  "const"
+	  OutDataTypeStr	  "Inherit: Inherit via back propagation"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nDuplicate"
+	  SID			  "26:3"
+	  Ports			  [2]
+	  Position		  [165, 118, 210, 182]
+	  ShowName		  off
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nDuplicate"
+	  SourceType		  "Data Type Duplicate"
+	  NumInputPorts		  "2"
+	}
+	Block {
+	  BlockType		  RelationalOperator
+	  Name			  "FixPt\nRelational\nOperator"
+	  SID			  "26:4"
+	  Ports			  [2, 1]
+	  Position		  [165, 16, 205, 89]
+	  ShowName		  off
+	  Operator		  "=="
+	  InputSameDT		  off
+	  OutDataTypeStr	  "uint(8)"
+	  ZeroCross		  off
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "y"
+	  SID			  "26:5"
+	  Position		  [290, 48, 320, 62]
+	  IconDisplay		  "Port number"
+	}
+	Line {
+	  SrcBlock		  "FixPt\nRelational\nOperator"
+	  SrcPort		  1
+	  DstBlock		  "y"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "FixPt\nConstant"
+	  SrcPort		  1
+	  Points		  [0, 0; 30, 0]
+	  Branch {
+	    Points		    [0, 95]
+	    DstBlock		    "FixPt\nData Type\nDuplicate"
+	    DstPort		    2
+	  }
+	  Branch {
+	    DstBlock		    "FixPt\nRelational\nOperator"
+	    DstPort		    2
+	  }
+	}
+	Line {
+	  SrcBlock		  "u"
+	  SrcPort		  1
+	  Points		  [0, 0; 75, 0]
+	  Branch {
+	    Points		    [0, 100]
+	    DstBlock		    "FixPt\nData Type\nDuplicate"
+	    DstPort		    1
+	  }
+	  Branch {
+	    DstBlock		    "FixPt\nRelational\nOperator"
+	    DstPort		    1
+	  }
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "EnabledState"
+      SID		      "27"
+      Ports		      [2, 2]
+      Position		      [490, 1024, 555, 1086]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      MaskType		      "Fixed-Point Reset Enabled State"
+      MaskDescription	      "Resetable Enabled State\nStart\n  Xold = 0.0\nOutput\n  If E % Enabled\n     Xnew = Xcalc"
+      "\n  else\n     Xnew = Xold % Stays the same\n  end\nUpdate\n    Xold = Xnew"
+      MaskHelp		      "fpbhelp('enabledstate');"
+      MaskSelfModifiable      on
+      MaskDisplay	      "fprintf('State')\npatch([2 2 10 10 4 4 8 8 4 4 2 ],[2 10 10 8 8 6 6 4 4 2 2 ],[0 0 0],'bottom"
+      "-right');"
+      MaskIconFrame	      on
+      MaskIconOpaque	      off
+      MaskIconRotate	      "none"
+      MaskPortRotate	      "default"
+      MaskIconUnits	      "normalized"
+      System {
+	Name			"EnabledState"
+	Location		[334, 453, 983, 753]
+	Open			off
+	ModelBrowserVisibility	on
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	SIDHighWatermark	"7"
+	Block {
+	  BlockType		  Inport
+	  Name			  "E"
+	  SID			  "27:1"
+	  Position		  [60, 83, 90, 97]
+	  IconDisplay		  "Port number"
+	  Port {
+	    PortNumber		    1
+	    Name		    "Enable"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Xcalc"
+	  SID			  "27:2"
+	  Position		  [15, 38, 45, 52]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nDuplicate1"
+	  SID			  "27:3"
+	  Ports			  [3]
+	  Position		  [365, 191, 405, 249]
+	  ShowName		  off
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nDuplicate"
+	  SourceType		  "Data Type Duplicate"
+	  NumInputPorts		  "3"
+	}
+	Block {
+	  BlockType		  Switch
+	  Name			  "FixPt\nSwitch3"
+	  SID			  "27:4"
+	  Position		  [145, 21, 185, 159]
+	  ShowName		  off
+	  Threshold		  "1"
+	  InputSameDT		  off
+	  OutDataTypeStr	  "Inherit: Inherit via back propagation"
+	  SaturateOnIntegerOverflow off
+	  ZeroCross		  off
+	  Port {
+	    PortNumber		    1
+	    Name		    "Xnew"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  UnitDelay
+	  Name			  "FixPt\nUnit Delay1"
+	  SID			  "27:5"
+	  Position		  [280, 70, 320, 110]
+	  ShowName		  off
+	  X0			  "0.0"
+	  SampleTime		  "-1"
+	  Port {
+	    PortNumber		    1
+	    Name		    "Xold"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "Xnew"
+	  SID			  "27:6"
+	  Position		  [380, 23, 410, 37]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "Xold"
+	  SID			  "27:7"
+	  Position		  [380, 83, 410, 97]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	}
+	Line {
+	  Name			  "Enable"
+	  Labels		  [0, 0]
+	  SrcBlock		  "E"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nSwitch3"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "Xcalc"
+	  SrcPort		  1
+	  Points		  [0, 0]
+	  Branch {
+	    Points		    [0, 195]
+	    DstBlock		    "FixPt\nData Type\nDuplicate1"
+	    DstPort		    3
+	  }
+	  Branch {
+	    DstBlock		    "FixPt\nSwitch3"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  Name			  "Xnew"
+	  Labels		  [0, 0]
+	  SrcBlock		  "FixPt\nSwitch3"
+	  SrcPort		  1
+	  Points		  [55, 0]
+	  Branch {
+	    Points		    [0, -60]
+	    DstBlock		    "Xnew"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 130]
+	    DstBlock		    "FixPt\nData Type\nDuplicate1"
+	    DstPort		    2
+	  }
+	  Branch {
+	    DstBlock		    "FixPt\nUnit Delay1"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  Name			  "Xold"
+	  Labels		  [0, 0]
+	  SrcBlock		  "FixPt\nUnit Delay1"
+	  SrcPort		  1
+	  Points		  [15, 0]
+	  Branch {
+	    DstBlock		    "Xold"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 110]
+	    Branch {
+	      Points		      [-220, 0; 0, -65]
+	      DstBlock		      "FixPt\nSwitch3"
+	      DstPort		      3
+	    }
+	    Branch {
+	      DstBlock		      "FixPt\nData Type\nDuplicate1"
+	      DstPort		      1
+	    }
+	  }
+	}
+      }
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "Equals Zero"
+      SID		      "28"
+      Ports		      [1, 1]
+      Position		      [360, 509, 390, 541]
+      LibraryVersion	      "1.257"
+      SourceBlock	      "simulink/Logic and Bit\nOperations/Compare\nTo Zero"
+      SourceType	      "Compare To Zero"
+      relop		      "=="
+      OutDataTypeStr	      "uint8"
+      ZeroCross		      on
+    }
+    Block {
+      BlockType		      RateLimiter
+      Name		      "FixPt\nRate Limiter"
+      SID		      "29"
+      Position		      [230, 1027, 265, 1063]
+      RisingSlewLimit	      "2"
+      FallingSlewLimit	      "-2"
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "FixPt Sine"
+      SID		      "30"
+      Ports		      [1, 1]
+      Position		      [545, 432, 615, 468]
+      LibraryVersion	      "1.257"
+      SourceBlock	      "simulink/Lookup\nTables/Sine"
+      SourceType	      "Sine and Cosine"
+      Formula		      "sin(2*pi*u)"
+      NumDataPoints	      "(2^5)+1"
+      OutputWordLength	      "16"
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "FreeCounter"
+      SID		      "31"
+      Ports		      [0, 1]
+      Position		      [160, 957, 195, 993]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      MaskType		      "Fixed-Point Free Counter"
+      MaskDescription	      "This block is a counter that overflows back to zero after it has reached the maximum valu"
+      "e possible for the specified number of bits. The count is always initialized to zero.  The output is normally an"
+      " unsigned integer.\n\nWARNING: This block is intended to overflow.  When global doubles override is on, this blo"
+      "ck will not wrap back to zero as expected."
+      MaskHelp		      "fpbhelp('freecounter');"
+      MaskPromptString	      "Number of Bits|Sample time:"
+      MaskStyleString	      "edit,edit"
+      MaskVariables	      "NumBits=@1;tsamp=@2;"
+      MaskTunableValueString  "on,on"
+      MaskCallbackString      "|"
+      MaskEnableString	      "on,on"
+      MaskVisibilityString    "on,on"
+      MaskToolTipString	      "on,on"
+      MaskSelfModifiable      on
+      MaskDisplay	      "plot( 0.05+0.9/8*[0 1 1 2 2 3 3 4 4 5 5 6 6 7 7 8 8], 0.3+0.65/3*[0 0 1 1 2 2 3 3 0 0 1 1 2 2"
+      " 3 3 0] )\npatch([2 2 10 10 4 4 8 8 4 4 2 ],[2 10 10 8 8 6 6 4 4 2 2 ],[0 0 0],'bottom-right');"
+      MaskIconFrame	      on
+      MaskIconOpaque	      on
+      MaskIconRotate	      "none"
+      MaskPortRotate	      "default"
+      MaskIconUnits	      "normalized"
+      MaskValueString	      "16|-1"
+      System {
+	Name			"FreeCounter"
+	Location		[73, 403, 745, 833]
+	Open			off
+	ModelBrowserVisibility	on
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	SIDHighWatermark	"4"
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nPropagation"
+	  SID			  "31:1"
+	  Ports			  [3]
+	  Position		  [130, 95, 170, 135]
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nPropagation"
+	  SourceType		  "Data Type Propagation"
+	  PropDataTypeMode	  "Specify via dialog"
+	  PropDataType		  "uint(NumBits)"
+	  IfRefDouble		  "double"
+	  IfRefSingle		  "single"
+	  IsSigned		  "IsSigned1 or IsSigned2"
+	  NumBitsBase		  "max([NumBits1 NumBits2])"
+	  NumBitsMult		  "1"
+	  NumBitsAdd		  "0"
+	  NumBitsAllowFinal	  "1:128"
+	  PropScalingMode	  "Specify via dialog"
+	  PropScaling		  "1"
+	  ValuesUsedBestPrec	  "[5 -7]"
+	  SlopeBase		  "min([Slope1 Slope2])"
+	  SlopeMult		  "1"
+	  SlopeAdd		  "0"
+	  BiasBase		  "Bias1"
+	  BiasMult		  "1"
+	  BiasAdd		  "0"
+	}
+	Block {
+	  BlockType		  UnitDelay
+	  Name			  "FixPt\nUnit Delay2"
+	  SID			  "31:2"
+	  Position		  [140, 40, 180, 80]
+	  ShowName		  off
+	  X0			  "0.0"
+	  SampleTime		  "tsamp"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "Increment\nReal World"
+	  SID			  "31:3"
+	  Ports			  [1, 1]
+	  Position		  [30, 42, 65, 78]
+	  FontName		  "Arial"
+	  SourceBlock		  "fixpt3p1_basic/Increment\nReal World"
+	  SourceType		  "Fixed-Point Real World Value Increment"
+	  ShowPortLabels	  on
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "y"
+	  SID			  "31:4"
+	  Position		  [280, 53, 310, 67]
+	  IconDisplay		  "Port number"
+	}
+	Line {
+	  SrcBlock		  "Increment\nReal World"
+	  SrcPort		  1
+	  Points		  [0, 0; 25, 0]
+	  Branch {
+	    DstBlock		    "FixPt\nUnit Delay2"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 40]
+	    Branch {
+	      DstBlock		      "FixPt\nData Type\nPropagation"
+	      DstPort		      1
+	    }
+	    Branch {
+	      Points		      [0, 15]
+	      Branch {
+		Points			[0, 15]
+		DstBlock		"FixPt\nData Type\nPropagation"
+		DstPort			3
+	      }
+	      Branch {
+		DstBlock		"FixPt\nData Type\nPropagation"
+		DstPort			2
+	      }
+	    }
+	  }
+	}
+	Line {
+	  SrcBlock		  "FixPt\nUnit Delay2"
+	  SrcPort		  1
+	  Points		  [20, 0; 5, 0]
+	  Branch {
+	    DstBlock		    "y"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, -45; -195, 0]
+	    DstBlock		    "Increment\nReal World"
+	    DstPort		    1
+	  }
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "GE Constant"
+      SID		      "32"
+      Ports		      [1, 1]
+      Position		      [90, 572, 125, 608]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      MaskType		      "Fixed-Point Greater Than or Equal To Constant"
+      MaskDescription	      "Determine if a signal is greater than or equal to a constant."
+      MaskHelp		      "fpbhelp('geconstant');"
+      MaskPromptString	      "Constant value:"
+      MaskStyleString	      "edit"
+      MaskVariables	      "const=@1;"
+      MaskTunableValueString  "on"
+      MaskCallbackString      "fixptdialog(gcbh)"
+      MaskEnableString	      "on"
+      MaskVisibilityString    "on"
+      MaskToolTipString	      "on"
+      MaskInitialization      "if length(const) == 1\n str = ['>= ',num2str(const)];\nelse\n  str = '>= C';\nend"
+      MaskSelfModifiable      on
+      MaskDisplay	      "disp(str)\npatch([2 2 10 10 4 4 8 8 4 4 2 ],[2 10 10 8 8 6 6 4 4 2 2 ],[0 0 0],'bottom-right'"
+      ");"
+      MaskIconFrame	      on
+      MaskIconOpaque	      on
+      MaskIconRotate	      "none"
+      MaskPortRotate	      "default"
+      MaskIconUnits	      "normalized"
+      MaskValueString	      "3.0"
+      System {
+	Name			"GE Constant"
+	Location		[590, 459, 1199, 686]
+	Open			off
+	ModelBrowserVisibility	on
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	SIDHighWatermark	"5"
+	Block {
+	  BlockType		  Inport
+	  Name			  "u"
+	  SID			  "32:1"
+	  Position		  [35, 28, 65, 42]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Constant
+	  Name			  "FixPt\nConstant"
+	  SID			  "32:2"
+	  Position		  [60, 50, 100, 90]
+	  Value			  "const"
+	  OutDataTypeStr	  "Inherit: Inherit via back propagation"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nDuplicate"
+	  SID			  "32:3"
+	  Ports			  [2]
+	  Position		  [165, 118, 210, 182]
+	  ShowName		  off
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nDuplicate"
+	  SourceType		  "Data Type Duplicate"
+	  NumInputPorts		  "2"
+	}
+	Block {
+	  BlockType		  RelationalOperator
+	  Name			  "FixPt\nRelational\nOperator"
+	  SID			  "32:4"
+	  Ports			  [2, 1]
+	  Position		  [165, 16, 205, 89]
+	  ShowName		  off
+	  InputSameDT		  off
+	  OutDataTypeStr	  "uint(8)"
+	  ZeroCross		  off
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "y"
+	  SID			  "32:5"
+	  Position		  [290, 48, 320, 62]
+	  IconDisplay		  "Port number"
+	}
+	Line {
+	  SrcBlock		  "u"
+	  SrcPort		  1
+	  Points		  [0, 0; 75, 0]
+	  Branch {
+	    DstBlock		    "FixPt\nRelational\nOperator"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 100]
+	    DstBlock		    "FixPt\nData Type\nDuplicate"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "FixPt\nConstant"
+	  SrcPort		  1
+	  Points		  [0, 0; 30, 0]
+	  Branch {
+	    DstBlock		    "FixPt\nRelational\nOperator"
+	    DstPort		    2
+	  }
+	  Branch {
+	    Points		    [0, 95]
+	    DstBlock		    "FixPt\nData Type\nDuplicate"
+	    DstPort		    2
+	  }
+	}
+	Line {
+	  SrcBlock		  "FixPt\nRelational\nOperator"
+	  SrcPort		  1
+	  DstBlock		  "y"
+	  DstPort		  1
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "GT Constant"
+      SID		      "33"
+      Ports		      [1, 1]
+      Position		      [20, 572, 55, 608]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      MaskType		      "Fixed-Point Strictly Greater Than Constant"
+      MaskDescription	      "Determine if a signal is strictly greater than a constant."
+      MaskHelp		      "fpbhelp('gtconstant');"
+      MaskPromptString	      "Constant value:"
+      MaskStyleString	      "edit"
+      MaskVariables	      "const=@1;"
+      MaskTunableValueString  "on"
+      MaskCallbackString      "fixptdialog(gcbh)"
+      MaskEnableString	      "on"
+      MaskVisibilityString    "on"
+      MaskToolTipString	      "on"
+      MaskInitialization      "if length(const) == 1\n str = ['> ',num2str(const)];\nelse\n  str = '> C';\nend"
+      MaskSelfModifiable      on
+      MaskDisplay	      "disp(str)\npatch([2 2 10 10 4 4 8 8 4 4 2 ],[2 10 10 8 8 6 6 4 4 2 2 ],[0 0 0],'bottom-right'"
+      ");"
+      MaskIconFrame	      on
+      MaskIconOpaque	      on
+      MaskIconRotate	      "none"
+      MaskPortRotate	      "default"
+      MaskIconUnits	      "normalized"
+      MaskValueString	      "3.0"
+      System {
+	Name			"GT Constant"
+	Location		[588, 461, 1209, 688]
+	Open			off
+	ModelBrowserVisibility	on
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	SIDHighWatermark	"5"
+	Block {
+	  BlockType		  Inport
+	  Name			  "u"
+	  SID			  "33:1"
+	  Position		  [35, 28, 65, 42]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Constant
+	  Name			  "FixPt\nConstant"
+	  SID			  "33:2"
+	  Position		  [60, 50, 100, 90]
+	  Value			  "const"
+	  OutDataTypeStr	  "Inherit: Inherit via back propagation"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nDuplicate"
+	  SID			  "33:3"
+	  Ports			  [2]
+	  Position		  [165, 118, 210, 182]
+	  ShowName		  off
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nDuplicate"
+	  SourceType		  "Data Type Duplicate"
+	  NumInputPorts		  "2"
+	}
+	Block {
+	  BlockType		  RelationalOperator
+	  Name			  "FixPt\nRelational\nOperator"
+	  SID			  "33:4"
+	  Ports			  [2, 1]
+	  Position		  [165, 16, 205, 89]
+	  ShowName		  off
+	  Operator		  ">"
+	  InputSameDT		  off
+	  OutDataTypeStr	  "uint(8)"
+	  ZeroCross		  off
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "y"
+	  SID			  "33:5"
+	  Position		  [290, 48, 320, 62]
+	  IconDisplay		  "Port number"
+	}
+	Line {
+	  SrcBlock		  "FixPt\nRelational\nOperator"
+	  SrcPort		  1
+	  DstBlock		  "y"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "FixPt\nConstant"
+	  SrcPort		  1
+	  Points		  [0, 0; 30, 0]
+	  Branch {
+	    Points		    [0, 95]
+	    DstBlock		    "FixPt\nData Type\nDuplicate"
+	    DstPort		    2
+	  }
+	  Branch {
+	    DstBlock		    "FixPt\nRelational\nOperator"
+	    DstPort		    2
+	  }
+	}
+	Line {
+	  SrcBlock		  "u"
+	  SrcPort		  1
+	  Points		  [0, 0; 75, 0]
+	  Branch {
+	    Points		    [0, 100]
+	    DstBlock		    "FixPt\nData Type\nDuplicate"
+	    DstPort		    1
+	  }
+	  Branch {
+	    DstBlock		    "FixPt\nRelational\nOperator"
+	    DstPort		    1
+	  }
+	}
+      }
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "GoToSimulinkLibrary"
+      SID		      "34"
+      Ports		      []
+      Position		      [13, 13, 490, 334]
+      BackgroundColor	      "cyan"
+      ShowName		      off
+      LibraryVersion	      "1.1761"
+      FontName		      "Arial"
+      FontSize		      14
+      FontWeight	      "bold"
+      SourceBlock	      "fixpt_lib_4/GoToSimulinkLibrary"
+      SourceType	      "GoToSimulinkLibrary"
+      ShowPortLabels	      "FromPortIcon"
+      SystemSampleTime	      "-1"
+      FunctionWithSeparateData off
+      RTWMemSecFuncInitTerm   "Inherit from model"
+      RTWMemSecFuncExecute    "Inherit from model"
+      RTWMemSecDataConstants  "Inherit from model"
+      RTWMemSecDataInternal   "Inherit from model"
+      RTWMemSecDataParameters "Inherit from model"
+      GeneratePreprocessorConditionals off
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "Increment\nReal World"
+      SID		      "35"
+      Ports		      [1, 1]
+      Position		      [440, 877, 475, 913]
+      LibraryVersion	      "1.257"
+      SourceBlock	      "simulink/Additional Math\n& Discrete/Additional Math:\nIncrement - Decrement/Increment\nReal "
+      "World"
+      SourceType	      "Real World Value Increment"
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "Increment\nStored Integer"
+      SID		      "36"
+      Ports		      [1, 1]
+      Position		      [580, 877, 615, 913]
+      LibraryVersion	      "1.257"
+      SourceBlock	      "simulink/Additional Math\n& Discrete/Additional Math:\nIncrement - Decrement/Increment\nStore"
+      "d Integer"
+      SourceType	      "Stored Integer Value Increment"
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "LE Constant"
+      SID		      "37"
+      Ports		      [1, 1]
+      Position		      [230, 572, 265, 608]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      MaskType		      "Fixed-Point Less Than Or Equal To Constant"
+      MaskDescription	      "Determine if a signal is less than or equal to a constant."
+      MaskHelp		      "fpbhelp('leconstant');"
+      MaskPromptString	      "Constant value:"
+      MaskStyleString	      "edit"
+      MaskVariables	      "const=@1;"
+      MaskTunableValueString  "on"
+      MaskCallbackString      "fixptdialog(gcbh)"
+      MaskEnableString	      "on"
+      MaskVisibilityString    "on"
+      MaskToolTipString	      "on"
+      MaskInitialization      "if length(const) == 1\n str = ['<= ',num2str(const)];\nelse\n  str = '<= C';\nend"
+      MaskSelfModifiable      on
+      MaskDisplay	      "disp(str)\npatch([2 2 10 10 4 4 8 8 4 4 2 ],[2 10 10 8 8 6 6 4 4 2 2 ],[0 0 0],'bottom-right'"
+      ");"
+      MaskIconFrame	      on
+      MaskIconOpaque	      on
+      MaskIconRotate	      "none"
+      MaskPortRotate	      "default"
+      MaskIconUnits	      "normalized"
+      MaskValueString	      "3.0"
+      System {
+	Name			"LE Constant"
+	Location		[594, 455, 1215, 682]
+	Open			off
+	ModelBrowserVisibility	on
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	SIDHighWatermark	"5"
+	Block {
+	  BlockType		  Inport
+	  Name			  "u"
+	  SID			  "37:1"
+	  Position		  [35, 28, 65, 42]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Constant
+	  Name			  "FixPt\nConstant"
+	  SID			  "37:2"
+	  Position		  [60, 50, 100, 90]
+	  Value			  "const"
+	  OutDataTypeStr	  "Inherit: Inherit via back propagation"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nDuplicate"
+	  SID			  "37:3"
+	  Ports			  [2]
+	  Position		  [165, 118, 210, 182]
+	  ShowName		  off
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nDuplicate"
+	  SourceType		  "Data Type Duplicate"
+	  NumInputPorts		  "2"
+	}
+	Block {
+	  BlockType		  RelationalOperator
+	  Name			  "FixPt\nRelational\nOperator"
+	  SID			  "37:4"
+	  Ports			  [2, 1]
+	  Position		  [165, 16, 205, 89]
+	  ShowName		  off
+	  Operator		  "<="
+	  InputSameDT		  off
+	  OutDataTypeStr	  "uint(8)"
+	  ZeroCross		  off
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "y"
+	  SID			  "37:5"
+	  Position		  [290, 48, 320, 62]
+	  IconDisplay		  "Port number"
+	}
+	Line {
+	  SrcBlock		  "u"
+	  SrcPort		  1
+	  Points		  [0, 0; 75, 0]
+	  Branch {
+	    DstBlock		    "FixPt\nRelational\nOperator"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 100]
+	    DstBlock		    "FixPt\nData Type\nDuplicate"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "FixPt\nConstant"
+	  SrcPort		  1
+	  Points		  [0, 0; 30, 0]
+	  Branch {
+	    DstBlock		    "FixPt\nRelational\nOperator"
+	    DstPort		    2
+	  }
+	  Branch {
+	    Points		    [0, 95]
+	    DstBlock		    "FixPt\nData Type\nDuplicate"
+	    DstPort		    2
+	  }
+	}
+	Line {
+	  SrcBlock		  "FixPt\nRelational\nOperator"
+	  SrcPort		  1
+	  DstBlock		  "y"
+	  DstPort		  1
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "LT Constant"
+      SID		      "38"
+      Ports		      [1, 1]
+      Position		      [160, 572, 195, 608]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      MaskType		      "Fixed-Point Strictly Less Than Constant"
+      MaskDescription	      "Determine if a signal is strictly less than a constant."
+      MaskHelp		      "fpbhelp('ltconstant');"
+      MaskPromptString	      "Constant value:"
+      MaskStyleString	      "edit"
+      MaskVariables	      "const=@1;"
+      MaskTunableValueString  "on"
+      MaskCallbackString      "fixptdialog(gcbh)"
+      MaskEnableString	      "on"
+      MaskVisibilityString    "on"
+      MaskToolTipString	      "on"
+      MaskInitialization      "if length(const) == 1\n str = ['< ',num2str(const)];\nelse\n  str = '< C';\nend"
+      MaskSelfModifiable      on
+      MaskDisplay	      "disp(str)\npatch([2 2 10 10 4 4 8 8 4 4 2 ],[2 10 10 8 8 6 6 4 4 2 2 ],[0 0 0],'bottom-right'"
+      ");"
+      MaskIconFrame	      on
+      MaskIconOpaque	      on
+      MaskIconRotate	      "none"
+      MaskPortRotate	      "default"
+      MaskIconUnits	      "normalized"
+      MaskValueString	      "3.0"
+      System {
+	Name			"LT Constant"
+	Location		[590, 459, 1199, 686]
+	Open			off
+	ModelBrowserVisibility	on
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	SIDHighWatermark	"5"
+	Block {
+	  BlockType		  Inport
+	  Name			  "u"
+	  SID			  "38:1"
+	  Position		  [35, 28, 65, 42]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Constant
+	  Name			  "FixPt\nConstant"
+	  SID			  "38:2"
+	  Position		  [60, 50, 100, 90]
+	  Value			  "const"
+	  OutDataTypeStr	  "Inherit: Inherit via back propagation"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nDuplicate"
+	  SID			  "38:3"
+	  Ports			  [2]
+	  Position		  [165, 118, 210, 182]
+	  ShowName		  off
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nDuplicate"
+	  SourceType		  "Data Type Duplicate"
+	  NumInputPorts		  "2"
+	}
+	Block {
+	  BlockType		  RelationalOperator
+	  Name			  "FixPt\nRelational\nOperator"
+	  SID			  "38:4"
+	  Ports			  [2, 1]
+	  Position		  [165, 16, 205, 89]
+	  ShowName		  off
+	  Operator		  "<"
+	  InputSameDT		  off
+	  OutDataTypeStr	  "uint(8)"
+	  ZeroCross		  off
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "y"
+	  SID			  "38:5"
+	  Position		  [290, 48, 320, 62]
+	  IconDisplay		  "Port number"
+	}
+	Line {
+	  SrcBlock		  "FixPt\nRelational\nOperator"
+	  SrcPort		  1
+	  DstBlock		  "y"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "FixPt\nConstant"
+	  SrcPort		  1
+	  Points		  [0, 0; 30, 0]
+	  Branch {
+	    Points		    [0, 95]
+	    DstBlock		    "FixPt\nData Type\nDuplicate"
+	    DstPort		    2
+	  }
+	  Branch {
+	    DstBlock		    "FixPt\nRelational\nOperator"
+	    DstPort		    2
+	  }
+	}
+	Line {
+	  SrcBlock		  "u"
+	  SrcPort		  1
+	  Points		  [0, 0; 75, 0]
+	  Branch {
+	    Points		    [0, 100]
+	    DstBlock		    "FixPt\nData Type\nDuplicate"
+	    DstPort		    1
+	  }
+	  Branch {
+	    DstBlock		    "FixPt\nRelational\nOperator"
+	    DstPort		    1
+	  }
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "LimitedCounter"
+      SID		      "39"
+      Ports		      [0, 1]
+      Position		      [230, 957, 265, 993]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      MaskType		      "Fixed-Point Limited Counter"
+      MaskDescription	      "This block is a counter that wraps back to zero after it has output the specified upper l"
+      "imit.  The count is always initialized to zero.  The output is normally an unsigned integer of 8, 16, or 32 bits"
+      ".  The smallest number of bits needed to represent the upper limit is used. "
+      MaskHelp		      "fpbhelp('limitedcounter');"
+      MaskPromptString	      "Upper limit:|Sample time:"
+      MaskStyleString	      "edit,edit"
+      MaskVariables	      "uplimit=@1;tsamp=@2;"
+      MaskTunableValueString  "on,on"
+      MaskCallbackString      "|"
+      MaskEnableString	      "on,on"
+      MaskVisibilityString    "on,on"
+      MaskToolTipString	      "on,on"
+      MaskInitialization      "upMax = max(uplimit);\nif upMax <= (2^8-1)\n  nbits = 8;\nelseif upMax <= (2^16-1)\n  n"
+      "bits = 16;\nelseif upMax <= (2^32-1)\n  nbits = 32;\nelseif upMax <= (2^64-1)\n  nbits = 64;\nelse\n  nbits = 12"
+      "8;\nend"
+      MaskSelfModifiable      on
+      MaskDisplay	      "plot( 0.15+0.8/8*[0 1 1 2 2 3 3 4 4 5 5 6 6 7 7 8 8], 0.3+0.65/3*[0 0 1 1 2 2 3 3 0 0 1 1 2 2"
+      " 3 3 0] )\ntext(0.05,0.85,'lim')\npatch([2 2 10 10 4 4 8 8 4 4 2 ],[2 10 10 8 8 6 6 4 4 2 2 ],[0 0 0],'bottom-ri"
+      "ght');"
+      MaskIconFrame	      on
+      MaskIconOpaque	      on
+      MaskIconRotate	      "none"
+      MaskPortRotate	      "default"
+      MaskIconUnits	      "normalized"
+      MaskValueString	      "7|-1"
+      System {
+	Name			"LimitedCounter"
+	Location		[111, 436, 753, 748]
+	Open			off
+	ModelBrowserVisibility	on
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	SIDHighWatermark	"8"
+	Block {
+	  BlockType		  Constant
+	  Name			  "FixPt\nConstant2"
+	  SID			  "39:1"
+	  Position		  [25, 104, 65, 136]
+	  ShowName		  off
+	  Value			  "uplimit"
+	  OutDataTypeStr	  "uint(nbits)"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nDuplicate1"
+	  SID			  "39:2"
+	  Ports			  [4]
+	  Position		  [350, 189, 390, 271]
+	  ShowName		  off
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nDuplicate"
+	  SourceType		  "Data Type Duplicate"
+	  NumInputPorts		  "4"
+	}
+	Block {
+	  BlockType		  RelationalOperator
+	  Name			  "FixPt\nRelational\nOperator"
+	  SID			  "39:3"
+	  Ports			  [2, 1]
+	  Position		  [155, 58, 190, 142]
+	  ShowName		  off
+	  Operator		  "<="
+	  InputSameDT		  off
+	  OutDataTypeStr	  "uint(8)"
+	  ZeroCross		  off
+	}
+	Block {
+	  BlockType		  Switch
+	  Name			  "FixPt\nSwitch"
+	  SID			  "39:4"
+	  Position		  [265, 24, 305, 176]
+	  ShowName		  off
+	  Threshold		  "1"
+	  InputSameDT		  off
+	  OutDataTypeStr	  "Inherit: Inherit via back propagation"
+	  SaturateOnIntegerOverflow off
+	  ZeroCross		  off
+	}
+	Block {
+	  BlockType		  UnitDelay
+	  Name			  "FixPt\nUnit Delay2"
+	  SID			  "39:5"
+	  Position		  [375, 80, 415, 120]
+	  ShowName		  off
+	  X0			  "0.0"
+	  SampleTime		  "tsamp"
+	}
+	Block {
+	  BlockType		  Ground
+	  Name			  "Ground"
+	  SID			  "39:6"
+	  Position		  [200, 140, 220, 160]
+	  ShowName		  off
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "Increment\nReal World"
+	  SID			  "39:7"
+	  Ports			  [1, 1]
+	  Position		  [30, 32, 65, 68]
+	  ShowName		  off
+	  FontName		  "Arial"
+	  SourceBlock		  "fixpt3p1_basic/Increment\nReal World"
+	  SourceType		  "Fixed-Point Real World Value Increment"
+	  ShowPortLabels	  on
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "y"
+	  SID			  "39:8"
+	  Position		  [515, 93, 545, 107]
+	  IconDisplay		  "Port number"
+	}
+	Line {
+	  SrcBlock		  "FixPt\nConstant2"
+	  SrcPort		  1
+	  Points		  [0, 0; 50, 0]
+	  Branch {
+	    Points		    [0, 140]
+	    DstBlock		    "FixPt\nData Type\nDuplicate1"
+	    DstPort		    4
+	  }
+	  Branch {
+	    DstBlock		    "FixPt\nRelational\nOperator"
+	    DstPort		    2
+	  }
+	}
+	Line {
+	  SrcBlock		  "FixPt\nRelational\nOperator"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nSwitch"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "FixPt\nUnit Delay2"
+	  SrcPort		  1
+	  Points		  [20, 0; 5, 0]
+	  Branch {
+	    Points		    [0, -90; -430, 0]
+	    DstBlock		    "Increment\nReal World"
+	    DstPort		    1
+	  }
+	  Branch {
+	    DstBlock		    "y"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "FixPt\nSwitch"
+	  SrcPort		  1
+	  Points		  [0, 0; 20, 0]
+	  Branch {
+	    DstBlock		    "FixPt\nUnit Delay2"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 100]
+	    DstBlock		    "FixPt\nData Type\nDuplicate1"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "Increment\nReal World"
+	  SrcPort		  1
+	  Points		  [0, 0; 45, 0]
+	  Branch {
+	    Points		    [135, 0]
+	    Branch {
+	      Points		      [0, 190]
+	      DstBlock		      "FixPt\nData Type\nDuplicate1"
+	      DstPort		      3
+	    }
+	    Branch {
+	      DstBlock		      "FixPt\nSwitch"
+	      DstPort		      1
+	    }
+	  }
+	  Branch {
+	    Points		    [0, 30]
+	    DstBlock		    "FixPt\nRelational\nOperator"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "Ground"
+	  SrcPort		  1
+	  Points		  [0, 0; 10, 0]
+	  Branch {
+	    DstBlock		    "FixPt\nSwitch"
+	    DstPort		    3
+	  }
+	  Branch {
+	    Points		    [0, 70]
+	    DstBlock		    "FixPt\nData Type\nDuplicate1"
+	    DstPort		    2
+	  }
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "MaxLog"
+      SID		      "40"
+      Ports		      [1, 1]
+      Position		      [90, 432, 125, 468]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      MaskType		      "Fixed-Point Running Maximum"
+      MaskDescription	      "Output is the maximum value of the input since the simulation began.\n\nThe initial value"
+      " is currently set to zero!!!!!!"
+      MaskHelp		      "fpbhelp('maxlog');"
+      MaskSelfModifiable      on
+      MaskDisplay	      "disp('max\\nlog')\npatch([2 2 10 10 4 4 8 8 4 4 2 ],[2 10 10 8 8 6 6 4 4 2 2 ],[0 0 0],'botto"
+      "m-right');"
+      MaskIconFrame	      on
+      MaskIconOpaque	      on
+      MaskIconRotate	      "none"
+      MaskPortRotate	      "default"
+      MaskIconUnits	      "normalized"
+      System {
+	Name			"MaxLog"
+	Location		[292, 333, 920, 553]
+	Open			off
+	ModelBrowserVisibility	on
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	SIDHighWatermark	"5"
+	Block {
+	  BlockType		  Inport
+	  Name			  "u"
+	  SID			  "40:1"
+	  Position		  [20, 23, 50, 37]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nDuplicate"
+	  SID			  "40:2"
+	  Ports			  [3]
+	  Position		  [200, 120, 240, 160]
+	  ShowName		  off
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nDuplicate"
+	  SourceType		  "Data Type Duplicate"
+	  NumInputPorts		  "3"
+	}
+	Block {
+	  BlockType		  UnitDelay
+	  Name			  "FixPt\nUnit Delay"
+	  SID			  "40:3"
+	  Position		  [225, 20, 265, 60]
+	  ShowName		  off
+	  X0			  "0.0"
+	  SampleTime		  "-1"
+	}
+	Block {
+	  BlockType		  MinMax
+	  Name			  "max low"
+	  SID			  "40:4"
+	  Ports			  [2, 1]
+	  Position		  [95, 20, 135, 60]
+	  ShowName		  off
+	  Function		  "max"
+	  Inputs		  "2"
+	  InputSameDT		  off
+	  OutDataTypeStr	  "Inherit: Inherit via back propagation"
+	  SaturateOnIntegerOverflow off
+	  ZeroCross		  off
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "y"
+	  SID			  "40:5"
+	  Position		  [390, 33, 420, 47]
+	  IconDisplay		  "Port number"
+	}
+	Line {
+	  SrcBlock		  "max low"
+	  SrcPort		  1
+	  Points		  [0, 0; 25, 0]
+	  Branch {
+	    Points		    [0, 85]
+	    DstBlock		    "FixPt\nData Type\nDuplicate"
+	    DstPort		    1
+	  }
+	  Branch {
+	    DstBlock		    "FixPt\nUnit Delay"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "u"
+	  SrcPort		  1
+	  Points		  [0, 0; 15, 0]
+	  Branch {
+	    Points		    [0, 125]
+	    DstBlock		    "FixPt\nData Type\nDuplicate"
+	    DstPort		    3
+	  }
+	  Branch {
+	    DstBlock		    "max low"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "FixPt\nUnit Delay"
+	  SrcPort		  1
+	  Points		  [0, 0; 20, 0]
+	  Branch {
+	    Points		    [0, 60; -170, 0]
+	    Branch {
+	      Points		      [0, 40]
+	      DstBlock		      "FixPt\nData Type\nDuplicate"
+	      DstPort		      2
+	    }
+	    Branch {
+	      Points		      [-40, 0]
+	      DstBlock		      "max low"
+	      DstPort		      2
+	    }
+	  }
+	  Branch {
+	    DstBlock		    "y"
+	    DstPort		    1
+	  }
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "MinLog"
+      SID		      "41"
+      Ports		      [1, 1]
+      Position		      [20, 432, 55, 468]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      MaskType		      "Fixed-Point Running Minimum"
+      MaskDescription	      "Output is the minimum value of the input since the simulation began.\n\nThe initial value"
+      " is currently set to zero!!!!!!"
+      MaskHelp		      "fpbhelp('minlog');"
+      MaskSelfModifiable      on
+      MaskDisplay	      "disp('min\\nlog')\npatch([2 2 10 10 4 4 8 8 4 4 2 ],[2 10 10 8 8 6 6 4 4 2 2 ],[0 0 0],'botto"
+      "m-right');"
+      MaskIconFrame	      on
+      MaskIconOpaque	      on
+      MaskIconRotate	      "none"
+      MaskPortRotate	      "default"
+      MaskIconUnits	      "normalized"
+      System {
+	Name			"MinLog"
+	Location		[476, 102, 1020, 325]
+	Open			off
+	ModelBrowserVisibility	on
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	SIDHighWatermark	"5"
+	Block {
+	  BlockType		  Inport
+	  Name			  "u"
+	  SID			  "41:1"
+	  Position		  [20, 28, 50, 42]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nDuplicate"
+	  SID			  "41:2"
+	  Ports			  [3]
+	  Position		  [200, 125, 240, 165]
+	  ShowName		  off
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nDuplicate"
+	  SourceType		  "Data Type Duplicate"
+	  NumInputPorts		  "3"
+	}
+	Block {
+	  BlockType		  UnitDelay
+	  Name			  "FixPt\nUnit Delay"
+	  SID			  "41:3"
+	  Position		  [215, 25, 255, 65]
+	  ShowName		  off
+	  X0			  "0.0"
+	  SampleTime		  "-1"
+	}
+	Block {
+	  BlockType		  MinMax
+	  Name			  "min"
+	  SID			  "41:4"
+	  Ports			  [2, 1]
+	  Position		  [95, 25, 135, 65]
+	  ShowName		  off
+	  Inputs		  "2"
+	  InputSameDT		  off
+	  OutDataTypeStr	  "Inherit: Inherit via back propagation"
+	  SaturateOnIntegerOverflow off
+	  ZeroCross		  off
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "y"
+	  SID			  "41:5"
+	  Position		  [370, 38, 400, 52]
+	  IconDisplay		  "Port number"
+	}
+	Line {
+	  SrcBlock		  "FixPt\nUnit Delay"
+	  SrcPort		  1
+	  Points		  [15, 0; 20, 0]
+	  Branch {
+	    Points		    [0, 0; 0, 60; -175, 0]
+	    Branch {
+	      Points		      [-40, 0]
+	      DstBlock		      "min"
+	      DstPort		      2
+	    }
+	    Branch {
+	      Points		      [0, 40]
+	      DstBlock		      "FixPt\nData Type\nDuplicate"
+	      DstPort		      2
+	    }
+	  }
+	  Branch {
+	    DstBlock		    "y"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "u"
+	  SrcPort		  1
+	  Points		  [0, 0; 15, 0]
+	  Branch {
+	    DstBlock		    "min"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 125]
+	    DstBlock		    "FixPt\nData Type\nDuplicate"
+	    DstPort		    3
+	  }
+	}
+	Line {
+	  SrcBlock		  "min"
+	  SrcPort		  1
+	  Points		  [0, 0; 25, 0]
+	  Branch {
+	    DstBlock		    "FixPt\nUnit Delay"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 85]
+	    DstBlock		    "FixPt\nData Type\nDuplicate"
+	    DstPort		    1
+	  }
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "NE Constant"
+      SID		      "42"
+      Ports		      [1, 1]
+      Position		      [370, 572, 405, 608]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      MaskType		      "Fixed-Point Not Equal To Constant"
+      MaskDescription	      "Determine if a signal is not equal to a constant."
+      MaskHelp		      "fpbhelp('neconstant');"
+      MaskPromptString	      "Constant value:"
+      MaskStyleString	      "edit"
+      MaskVariables	      "const=@1;"
+      MaskTunableValueString  "on"
+      MaskCallbackString      "fixptdialog(gcbh)"
+      MaskEnableString	      "on"
+      MaskVisibilityString    "on"
+      MaskToolTipString	      "on"
+      MaskInitialization      "if length(const) == 1\n str = ['~= ',num2str(const)];\nelse\n  str = '~= C';\nend"
+      MaskSelfModifiable      on
+      MaskDisplay	      "disp(str)\npatch([2 2 10 10 4 4 8 8 4 4 2 ],[2 10 10 8 8 6 6 4 4 2 2 ],[0 0 0],'bottom-right'"
+      ");"
+      MaskIconFrame	      on
+      MaskIconOpaque	      on
+      MaskIconRotate	      "none"
+      MaskPortRotate	      "default"
+      MaskIconUnits	      "normalized"
+      MaskValueString	      "3.0"
+      System {
+	Name			"NE Constant"
+	Location		[598, 451, 1207, 678]
+	Open			off
+	ModelBrowserVisibility	on
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	SIDHighWatermark	"5"
+	Block {
+	  BlockType		  Inport
+	  Name			  "u"
+	  SID			  "42:1"
+	  Position		  [35, 28, 65, 42]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Constant
+	  Name			  "FixPt\nConstant"
+	  SID			  "42:2"
+	  Position		  [60, 50, 100, 90]
+	  Value			  "const"
+	  OutDataTypeStr	  "Inherit: Inherit via back propagation"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nDuplicate"
+	  SID			  "42:3"
+	  Ports			  [2]
+	  Position		  [165, 118, 210, 182]
+	  ShowName		  off
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nDuplicate"
+	  SourceType		  "Data Type Duplicate"
+	  NumInputPorts		  "2"
+	}
+	Block {
+	  BlockType		  RelationalOperator
+	  Name			  "FixPt\nRelational\nOperator"
+	  SID			  "42:4"
+	  Ports			  [2, 1]
+	  Position		  [165, 16, 205, 89]
+	  ShowName		  off
+	  Operator		  "~="
+	  InputSameDT		  off
+	  OutDataTypeStr	  "uint(8)"
+	  ZeroCross		  off
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "y"
+	  SID			  "42:5"
+	  Position		  [290, 48, 320, 62]
+	  IconDisplay		  "Port number"
+	}
+	Line {
+	  SrcBlock		  "u"
+	  SrcPort		  1
+	  Points		  [0, 0; 75, 0]
+	  Branch {
+	    DstBlock		    "FixPt\nRelational\nOperator"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 100]
+	    DstBlock		    "FixPt\nData Type\nDuplicate"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "FixPt\nConstant"
+	  SrcPort		  1
+	  Points		  [0, 0; 30, 0]
+	  Branch {
+	    DstBlock		    "FixPt\nRelational\nOperator"
+	    DstPort		    2
+	  }
+	  Branch {
+	    Points		    [0, 95]
+	    DstBlock		    "FixPt\nData Type\nDuplicate"
+	    DstPort		    2
+	  }
+	}
+	Line {
+	  SrcBlock		  "FixPt\nRelational\nOperator"
+	  SrcPort		  1
+	  DstBlock		  "y"
+	  DstPort		  1
+	}
+      }
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "Negative"
+      SID		      "43"
+      Ports		      [1, 1]
+      Position		      [295, 509, 325, 541]
+      LibraryVersion	      "1.257"
+      SourceBlock	      "simulink/Logic and Bit\nOperations/Compare\nTo Zero"
+      SourceType	      "Compare To Zero"
+      relop		      "<"
+      OutDataTypeStr	      "uint8"
+      ZeroCross		      on
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "Nonnegative"
+      SID		      "44"
+      Ports		      [1, 1]
+      Position		      [225, 509, 255, 541]
+      LibraryVersion	      "1.257"
+      SourceBlock	      "simulink/Logic and Bit\nOperations/Compare\nTo Zero"
+      SourceType	      "Compare To Zero"
+      relop		      ">="
+      OutDataTypeStr	      "uint8"
+      ZeroCross		      on
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "Nonpositive"
+      SID		      "45"
+      Ports		      [1, 1]
+      Position		      [155, 509, 185, 541]
+      LibraryVersion	      "1.257"
+      SourceBlock	      "simulink/Logic and Bit\nOperations/Compare\nTo Zero"
+      SourceType	      "Compare To Zero"
+      relop		      "<="
+      OutDataTypeStr	      "uint8"
+      ZeroCross		      on
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "Not Zero"
+      SID		      "46"
+      Ports		      [1, 1]
+      Position		      [90, 509, 120, 541]
+      LibraryVersion	      "1.257"
+      SourceBlock	      "simulink/Logic and Bit\nOperations/Compare\nTo Zero"
+      SourceType	      "Compare To Zero"
+      relop		      "~="
+      OutDataTypeStr	      "uint8"
+      ZeroCross		      on
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "Positive"
+      SID		      "47"
+      Ports		      [1, 1]
+      Position		      [25, 509, 55, 541]
+      LibraryVersion	      "1.257"
+      SourceBlock	      "simulink/Logic and Bit\nOperations/Compare\nTo Zero"
+      SourceType	      "Compare To Zero"
+      relop		      ">"
+      OutDataTypeStr	      "uint8"
+      ZeroCross		      on
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "RepeatingStairSequence"
+      SID		      "48"
+      Ports		      [0, 1]
+      Position		      [130, 646, 170, 684]
+      LibraryVersion	      "1.257"
+      SourceBlock	      "simulink/Sources/Repeating\nSequence\nStair"
+      SourceType	      "Repeating Sequence Stair"
+      OutValues		      "[3 1 4 2 1].'"
+      tsamp		      "-1"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "sfix(16)"
+      OutputDataTypeScalingMode	"Specify via dialog"
+      OutDataType	      "sfix(16)"
+      ConRadixGroup	      "Best Precision: Vector-wise"
+      OutScaling	      "2^-10"
+      LockScale		      off
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "ResetEnabledState"
+      SID		      "49"
+      Ports		      [4, 2]
+      Position		      [300, 1027, 360, 1088]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      MaskType		      "Fixed-Point Reset Enabled State"
+      MaskDescription	      "Resetable Enabled State\nStart\n  Xold = 0.0\nOutput\n  If R % Reset\n     Xnew = IV\n  e"
+      "lseif E % Enabled\n     Xnew = Xcalc\n  else\n     Xnew = Xold % Stays the same\n  end\nUpdate\n    Xold = Xnew"
+      MaskHelp		      "fpbhelp('resetenabledstate');"
+      MaskSelfModifiable      on
+      MaskDisplay	      "fprintf('State')\npatch([2 2 10 10 4 4 8 8 4 4 2 ],[2 10 10 8 8 6 6 4 4 2 2 ],[0 0 0],'bottom"
+      "-right');"
+      MaskIconFrame	      on
+      MaskIconOpaque	      off
+      MaskIconRotate	      "none"
+      MaskPortRotate	      "default"
+      MaskIconUnits	      "normalized"
+      System {
+	Name			"ResetEnabledState"
+	Location		[200, 614, 943, 914]
+	Open			off
+	ModelBrowserVisibility	on
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	SIDHighWatermark	"10"
+	Block {
+	  BlockType		  Inport
+	  Name			  "E"
+	  SID			  "49:1"
+	  Position		  [60, 118, 90, 132]
+	  IconDisplay		  "Port number"
+	  Port {
+	    PortNumber		    1
+	    Name		    "Enable"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "R"
+	  SID			  "49:2"
+	  Position		  [195, 83, 225, 97]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	  Port {
+	    PortNumber		    1
+	    Name		    "Reset"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "IV"
+	  SID			  "49:3"
+	  Position		  [195, 48, 225, 62]
+	  Port			  "3"
+	  IconDisplay		  "Port number"
+	  Port {
+	    PortNumber		    1
+	    Name		    "Initial Value"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Xcalc"
+	  SID			  "49:4"
+	  Position		  [15, 73, 45, 87]
+	  Port			  "4"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nDuplicate1"
+	  SID			  "49:5"
+	  Ports			  [5]
+	  Position		  [505, 190, 545, 270]
+	  ShowName		  off
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nDuplicate"
+	  SourceType		  "Data Type Duplicate"
+	  NumInputPorts		  "5"
+	}
+	Block {
+	  BlockType		  Switch
+	  Name			  "FixPt\nSwitch1"
+	  SID			  "49:6"
+	  Position		  [300, 35, 340, 145]
+	  ShowName		  off
+	  Threshold		  "1"
+	  InputSameDT		  off
+	  OutDataTypeStr	  "Inherit: Inherit via back propagation"
+	  SaturateOnIntegerOverflow off
+	  ZeroCross		  off
+	  Port {
+	    PortNumber		    1
+	    Name		    "Xnew"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Switch
+	  Name			  "FixPt\nSwitch3"
+	  SID			  "49:7"
+	  Position		  [145, 56, 185, 194]
+	  ShowName		  off
+	  Threshold		  "1"
+	  InputSameDT		  off
+	  OutDataTypeStr	  "Inherit: Inherit via back propagation"
+	  SaturateOnIntegerOverflow off
+	  ZeroCross		  off
+	}
+	Block {
+	  BlockType		  UnitDelay
+	  Name			  "FixPt\nUnit Delay1"
+	  SID			  "49:8"
+	  Position		  [395, 70, 435, 110]
+	  ShowName		  off
+	  X0			  "0.0"
+	  SampleTime		  "-1"
+	  Port {
+	    PortNumber		    1
+	    Name		    "Xold"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "Xnew"
+	  SID			  "49:9"
+	  Position		  [530, 13, 560, 27]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "Xold"
+	  SID			  "49:10"
+	  Position		  [530, 83, 560, 97]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	}
+	Line {
+	  Name			  "Reset"
+	  Labels		  [0, 0]
+	  SrcBlock		  "R"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nSwitch1"
+	  DstPort		  2
+	}
+	Line {
+	  Name			  "Xnew"
+	  Labels		  [0, 0]
+	  SrcBlock		  "FixPt\nSwitch1"
+	  SrcPort		  1
+	  Points		  [0, 0; 5, 0]
+	  Branch {
+	    DstBlock		    "FixPt\nUnit Delay1"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 125]
+	    DstBlock		    "FixPt\nData Type\nDuplicate1"
+	    DstPort		    2
+	  }
+	  Branch {
+	    Points		    [0, -70]
+	    DstBlock		    "Xnew"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  Name			  "Xold"
+	  Labels		  [0, 0]
+	  SrcBlock		  "FixPt\nUnit Delay1"
+	  SrcPort		  1
+	  Points		  [0, 0; 40, 0]
+	  Branch {
+	    Points		    [0, 110]
+	    Branch {
+	      DstBlock		      "FixPt\nData Type\nDuplicate1"
+	      DstPort		      1
+	    }
+	    Branch {
+	      Points		      [-360, 0; 0, -30]
+	      DstBlock		      "FixPt\nSwitch3"
+	      DstPort		      3
+	    }
+	  }
+	  Branch {
+	    DstBlock		    "Xold"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "FixPt\nSwitch3"
+	  SrcPort		  1
+	  Points		  [-15, 0; 95, 0]
+	  Branch {
+	    DstBlock		    "FixPt\nSwitch1"
+	    DstPort		    3
+	  }
+	  Branch {
+	    Points		    [0, 120]
+	    DstBlock		    "FixPt\nData Type\nDuplicate1"
+	    DstPort		    4
+	  }
+	}
+	Line {
+	  SrcBlock		  "Xcalc"
+	  SrcPort		  1
+	  Points		  [0, 0]
+	  Branch {
+	    DstBlock		    "FixPt\nSwitch3"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 180]
+	    DstBlock		    "FixPt\nData Type\nDuplicate1"
+	    DstPort		    5
+	  }
+	}
+	Line {
+	  Name			  "Initial Value"
+	  Labels		  [0, 0]
+	  SrcBlock		  "IV"
+	  SrcPort		  1
+	  Points		  [0, 0; 55, 0]
+	  Branch {
+	    DstBlock		    "FixPt\nSwitch1"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 175]
+	    DstBlock		    "FixPt\nData Type\nDuplicate1"
+	    DstPort		    3
+	  }
+	}
+	Line {
+	  Name			  "Enable"
+	  Labels		  [0, 0]
+	  SrcBlock		  "E"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nSwitch3"
+	  DstPort		  2
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "ResetState"
+      SID		      "50"
+      Ports		      [3, 2]
+      Position		      [395, 1024, 455, 1086]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      MaskType		      "Fixed-Point Reset State"
+      MaskDescription	      "Resetable State\nStart\n  Xold = 0.0\nOutput\n  If R % Reset\n     Xnew = IV\n  else\n   "
+      "  Xnew = Xcalc\n  end\nUpdate\n    Xold = Xnew"
+      MaskHelp		      "fpbhelp('resetstate');"
+      MaskSelfModifiable      on
+      MaskDisplay	      "fprintf('State')\npatch([2 2 10 10 4 4 8 8 4 4 2 ],[2 10 10 8 8 6 6 4 4 2 2 ],[0 0 0],'bottom"
+      "-right');"
+      MaskIconFrame	      on
+      MaskIconOpaque	      off
+      MaskIconRotate	      "none"
+      MaskPortRotate	      "default"
+      MaskIconUnits	      "normalized"
+      System {
+	Name			"ResetState"
+	Location		[201, 452, 876, 752]
+	Open			off
+	ModelBrowserVisibility	on
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	SIDHighWatermark	"8"
+	Block {
+	  BlockType		  Inport
+	  Name			  "R"
+	  SID			  "50:1"
+	  Position		  [195, 83, 225, 97]
+	  IconDisplay		  "Port number"
+	  Port {
+	    PortNumber		    1
+	    Name		    "Reset"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "IV"
+	  SID			  "50:2"
+	  Position		  [195, 48, 225, 62]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	  Port {
+	    PortNumber		    1
+	    Name		    "Initial Value"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Xcalc"
+	  SID			  "50:3"
+	  Position		  [195, 118, 225, 132]
+	  Port			  "3"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nDuplicate1"
+	  SID			  "50:4"
+	  Ports			  [4]
+	  Position		  [505, 140, 545, 220]
+	  ShowName		  off
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nDuplicate"
+	  SourceType		  "Data Type Duplicate"
+	  NumInputPorts		  "4"
+	}
+	Block {
+	  BlockType		  Switch
+	  Name			  "FixPt\nSwitch1"
+	  SID			  "50:5"
+	  Position		  [300, 35, 340, 145]
+	  ShowName		  off
+	  Threshold		  "1"
+	  InputSameDT		  off
+	  OutDataTypeStr	  "Inherit: Inherit via back propagation"
+	  SaturateOnIntegerOverflow off
+	  ZeroCross		  off
+	  Port {
+	    PortNumber		    1
+	    Name		    "Xnew"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  UnitDelay
+	  Name			  "FixPt\nUnit Delay1"
+	  SID			  "50:6"
+	  Position		  [395, 70, 435, 110]
+	  ShowName		  off
+	  X0			  "0.0"
+	  SampleTime		  "-1"
+	  Port {
+	    PortNumber		    1
+	    Name		    "Xold"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "Xnew"
+	  SID			  "50:7"
+	  Position		  [530, 13, 560, 27]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "Xold"
+	  SID			  "50:8"
+	  Position		  [530, 83, 560, 97]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	}
+	Line {
+	  Name			  "Initial Value"
+	  Labels		  [0, 0]
+	  SrcBlock		  "IV"
+	  SrcPort		  1
+	  Points		  [0, 0; 55, 0]
+	  Branch {
+	    Points		    [0, 135]
+	    DstBlock		    "FixPt\nData Type\nDuplicate1"
+	    DstPort		    3
+	  }
+	  Branch {
+	    DstBlock		    "FixPt\nSwitch1"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "Xcalc"
+	  SrcPort		  1
+	  Points		  [35, 0]
+	  Branch {
+	    Points		    [0, 85]
+	    DstBlock		    "FixPt\nData Type\nDuplicate1"
+	    DstPort		    4
+	  }
+	  Branch {
+	    DstBlock		    "FixPt\nSwitch1"
+	    DstPort		    3
+	  }
+	}
+	Line {
+	  Name			  "Xold"
+	  Labels		  [0, 0]
+	  SrcBlock		  "FixPt\nUnit Delay1"
+	  SrcPort		  1
+	  Points		  [0, 0; 40, 0]
+	  Branch {
+	    DstBlock		    "Xold"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 60]
+	    DstBlock		    "FixPt\nData Type\nDuplicate1"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  Name			  "Xnew"
+	  Labels		  [0, 0]
+	  SrcBlock		  "FixPt\nSwitch1"
+	  SrcPort		  1
+	  Points		  [0, 0; 5, 0]
+	  Branch {
+	    Points		    [0, -70]
+	    DstBlock		    "Xnew"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 80]
+	    DstBlock		    "FixPt\nData Type\nDuplicate1"
+	    DstPort		    2
+	  }
+	  Branch {
+	    DstBlock		    "FixPt\nUnit Delay1"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  Name			  "Reset"
+	  Labels		  [0, 0]
+	  SrcBlock		  "R"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nSwitch1"
+	  DstPort		  2
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Unit Delay E"
+      SID		      "51"
+      Ports		      [2, 1]
+      Position		      [405, 709, 465, 771]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      MaskType		      "Fixed-Point Unit Delay Enable"
+      MaskDescription	      "Enabled Unit Delay\nStart\n  x = IC   % Initial Condition\nOutput\n  y = IC   % Initial C"
+      "ondition\nUpdate\n  If E   % Enabled\n     x = u\n  else\n     % x stays the same\n  end"
+      MaskHelp		      "fpbhelp('unitdelaye');"
+      MaskPromptString	      "Initial condition:|Sample time:"
+      MaskStyleString	      "edit,edit"
+      MaskVariables	      "vinit=@1;tsamp=@2;"
+      MaskTunableValueString  "on,on"
+      MaskCallbackString      "|"
+      MaskEnableString	      "on,on"
+      MaskVisibilityString    "on,on"
+      MaskToolTipString	      "on,on"
+      MaskSelfModifiable      on
+      MaskDisplay	      "dpoly(1,[1 0],'z')\npatch([2 2 10 10 4 4 8 8 4 4 2 ],[2 10 10 8 8 6 6 4 4 2 2 ],[0 0 0],'bott"
+      "om-right');"
+      MaskIconFrame	      on
+      MaskIconOpaque	      off
+      MaskIconRotate	      "none"
+      MaskPortRotate	      "default"
+      MaskIconUnits	      "normalized"
+      MaskValueString	      "0.0|-1"
+      System {
+	Name			"Unit Delay E"
+	Location		[290, 75, 1261, 915]
+	Open			off
+	ModelBrowserVisibility	on
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	SIDHighWatermark	"6"
+	Block {
+	  BlockType		  Inport
+	  Name			  "u"
+	  SID			  "51:1"
+	  Position		  [15, 168, 45, 182]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "E"
+	  SID			  "51:2"
+	  Position		  [60, 213, 90, 227]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	  Port {
+	    PortNumber		    1
+	    Name		    "Enable"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nDuplicate1"
+	  SID			  "51:3"
+	  Ports			  [3]
+	  Position		  [505, 290, 545, 370]
+	  ShowName		  off
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nDuplicate"
+	  SourceType		  "Data Type Duplicate"
+	  NumInputPorts		  "3"
+	}
+	Block {
+	  BlockType		  Switch
+	  Name			  "FixPt\nSwitch3"
+	  SID			  "51:4"
+	  Position		  [145, 151, 185, 289]
+	  ShowName		  off
+	  Threshold		  "1"
+	  InputSameDT		  off
+	  OutDataTypeStr	  "Inherit: Inherit via back propagation"
+	  SaturateOnIntegerOverflow off
+	  ZeroCross		  off
+	  Port {
+	    PortNumber		    1
+	    Name		    "Xnew"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  UnitDelay
+	  Name			  "FixPt\nUnit Delay1"
+	  SID			  "51:5"
+	  Position		  [395, 200, 435, 240]
+	  ShowName		  off
+	  X0			  "vinit"
+	  SampleTime		  "tsamp"
+	  Port {
+	    PortNumber		    1
+	    Name		    "Xold"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "y"
+	  SID			  "51:6"
+	  Position		  [540, 213, 570, 227]
+	  ShowName		  off
+	  IconDisplay		  "Port number"
+	}
+	Line {
+	  Name			  "Xold"
+	  Labels		  [0, 0]
+	  SrcBlock		  "FixPt\nUnit Delay1"
+	  SrcPort		  1
+	  Points		  [0, 0; 45, 0]
+	  Branch {
+	    Points		    [0, 85]
+	    Branch {
+	      DstBlock		      "FixPt\nData Type\nDuplicate1"
+	      DstPort		      1
+	    }
+	    Branch {
+	      Points		      [-355, 0]
+	      DstBlock		      "FixPt\nSwitch3"
+	      DstPort		      3
+	    }
+	  }
+	  Branch {
+	    DstBlock		    "y"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  Name			  "Xnew"
+	  Labels		  [0, 0]
+	  SrcBlock		  "FixPt\nSwitch3"
+	  SrcPort		  1
+	  Points		  [-15, 0; 95, 0]
+	  Branch {
+	    Points		    [0, 110]
+	    DstBlock		    "FixPt\nData Type\nDuplicate1"
+	    DstPort		    2
+	  }
+	  Branch {
+	    Labels		    [1, 0]
+	    DstBlock		    "FixPt\nUnit Delay1"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "u"
+	  SrcPort		  1
+	  Points		  [0, 0]
+	  Branch {
+	    DstBlock		    "FixPt\nSwitch3"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 180]
+	    DstBlock		    "FixPt\nData Type\nDuplicate1"
+	    DstPort		    3
+	  }
+	}
+	Line {
+	  Name			  "Enable"
+	  Labels		  [0, 0]
+	  SrcBlock		  "E"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nSwitch3"
+	  DstPort		  2
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Unit Delay E IC"
+      SID		      "52"
+      Ports		      [3, 1]
+      Position		      [310, 709, 370, 771]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      MaskType		      "Fixed-Point Unit Delay Enable Initial_Condition"
+      MaskDescription	      "Enabled Unit Delay with External Initial Condition\nStart\n  x = IC   % Initial Condition"
+      "\nOutput\n  y = IC   % Initial Condition\nUpdate\n  If E   % Enabled\n     x = u\n  else\n     % x stays the sam"
+      "e\n  end"
+      MaskHelp		      "fpbhelp('unitdelayeic');"
+      MaskPromptString	      "Sample time:"
+      MaskStyleString	      "edit"
+      MaskVariables	      "tsamp=@1;"
+      MaskTunableValueString  "on"
+      MaskEnableString	      "on"
+      MaskVisibilityString    "on"
+      MaskToolTipString	      "on"
+      MaskSelfModifiable      on
+      MaskDisplay	      "dpoly(1,[1 0],'z')\npatch([2 2 10 10 4 4 8 8 4 4 2 ],[2 10 10 8 8 6 6 4 4 2 2 ],[0 0 0],'bott"
+      "om-right');"
+      MaskIconFrame	      on
+      MaskIconOpaque	      off
+      MaskIconRotate	      "none"
+      MaskPortRotate	      "default"
+      MaskIconUnits	      "normalized"
+      MaskValueString	      "-1"
+      System {
+	Name			"Unit Delay E IC"
+	Location		[19, 74, 1019, 727]
+	Open			off
+	ModelBrowserVisibility	on
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"86"
+	SIDHighWatermark	"11"
+	Block {
+	  BlockType		  Inport
+	  Name			  "u"
+	  SID			  "52:1"
+	  Position		  [15, 168, 45, 182]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "E"
+	  SID			  "52:2"
+	  Position		  [60, 213, 90, 227]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	  Port {
+	    PortNumber		    1
+	    Name		    "Enable"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "IC"
+	  SID			  "52:3"
+	  Position		  [195, 143, 225, 157]
+	  Port			  "3"
+	  IconDisplay		  "Port number"
+	  Port {
+	    PortNumber		    1
+	    Name		    "Initial Value"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Constant
+	  Name			  "FixPt\nConstant"
+	  SID			  "52:4"
+	  Position		  [490, 110, 530, 150]
+	  ShowName		  off
+	  Value			  "0"
+	  OutDataTypeStr	  "uint(8)"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nDuplicate1"
+	  SID			  "52:5"
+	  Ports			  [4]
+	  Position		  [515, 315, 555, 395]
+	  ShowName		  off
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nDuplicate"
+	  SourceType		  "Data Type Duplicate"
+	  NumInputPorts		  "4"
+	}
+	Block {
+	  BlockType		  Switch
+	  Name			  "FixPt\nSwitch2"
+	  SID			  "52:6"
+	  Position		  [745, 49, 790, 211]
+	  ShowName		  off
+	  Threshold		  "1"
+	  InputSameDT		  off
+	  OutDataTypeStr	  "Inherit: Inherit via back propagation"
+	  SaturateOnIntegerOverflow off
+	  ZeroCross		  off
+	}
+	Block {
+	  BlockType		  Switch
+	  Name			  "FixPt\nSwitch3"
+	  SID			  "52:7"
+	  Position		  [145, 151, 185, 289]
+	  ShowName		  off
+	  Threshold		  "1"
+	  InputSameDT		  off
+	  OutDataTypeStr	  "Inherit: Inherit via back propagation"
+	  SaturateOnIntegerOverflow off
+	  ZeroCross		  off
+	  Port {
+	    PortNumber		    1
+	    Name		    "Xnew"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  UnitDelay
+	  Name			  "FixPt\nUnit Delay1"
+	  SID			  "52:8"
+	  Position		  [395, 165, 435, 205]
+	  ShowName		  off
+	  X0			  "0.0"
+	  SampleTime		  "tsamp"
+	  Port {
+	    PortNumber		    1
+	    Name		    "Xold"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  UnitDelay
+	  Name			  "FixPt\nUnit Delay2"
+	  SID			  "52:9"
+	  Position		  [580, 110, 620, 150]
+	  ShowName		  off
+	  X0			  "1"
+	  SampleTime		  "tsamp"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "y"
+	  SID			  "52:10"
+	  Position		  [865, 123, 895, 137]
+	  ShowName		  off
+	  IconDisplay		  "Port number"
+	}
+	Line {
+	  Name			  "Xold"
+	  Labels		  [0, 0]
+	  SrcBlock		  "FixPt\nUnit Delay1"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nSwitch2"
+	  DstPort		  3
+	}
+	Line {
+	  SrcBlock		  "FixPt\nSwitch2"
+	  SrcPort		  1
+	  Points		  [10, 0]
+	  Branch {
+	    Points		    [0, 175; -315, 0]
+	    Branch {
+	      Points		      [0, 20]
+	      DstBlock		      "FixPt\nData Type\nDuplicate1"
+	      DstPort		      1
+	    }
+	    Branch {
+	      Points		      [-360, 0]
+	      DstBlock		      "FixPt\nSwitch3"
+	      DstPort		      3
+	    }
+	  }
+	  Branch {
+	    DstBlock		    "y"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "FixPt\nUnit Delay2"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nSwitch2"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "FixPt\nConstant"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nUnit Delay2"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "Xnew"
+	  Labels		  [0, 0; 1, 0]
+	  SrcBlock		  "FixPt\nSwitch3"
+	  SrcPort		  1
+	  Points		  [155, 0; 5, 0]
+	  Branch {
+	    Points		    [30, 0]
+	    DstBlock		    "FixPt\nUnit Delay1"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 125]
+	    DstBlock		    "FixPt\nData Type\nDuplicate1"
+	    DstPort		    2
+	  }
+	}
+	Line {
+	  SrcBlock		  "u"
+	  SrcPort		  1
+	  Points		  [0, 0]
+	  Branch {
+	    DstBlock		    "FixPt\nSwitch3"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 210]
+	    DstBlock		    "FixPt\nData Type\nDuplicate1"
+	    DstPort		    4
+	  }
+	}
+	Line {
+	  Name			  "Initial Value"
+	  Labels		  [0, 0]
+	  SrcBlock		  "IC"
+	  SrcPort		  1
+	  Points		  [0, 0; 55, 0]
+	  Branch {
+	    Points		    [0, 215]
+	    DstBlock		    "FixPt\nData Type\nDuplicate1"
+	    DstPort		    3
+	  }
+	  Branch {
+	    Points		    [0, -75]
+	    DstBlock		    "FixPt\nSwitch2"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  Name			  "Enable"
+	  Labels		  [0, 0]
+	  SrcBlock		  "E"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nSwitch3"
+	  DstPort		  2
+	}
+	Annotation {
+	  SID			  "52:11"
+	  Name			  "External Initial Conditon is achieved here by wiring blocks,\nbut this is not efficient.  This functional"
+	  "ly needs to\nbe compiled into a block."
+	  Position		  [521, 39]
+	  FontName		  "Arial"
+	  FontSize		  14
+	  FontWeight		  "bold"
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Unit Delay E R IC"
+      SID		      "53"
+      Ports		      [4, 1]
+      Position		      [20, 712, 80, 773]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      MaskType		      "Fixed-Point Unit Delay Reset Enable Initial_Condition"
+      MaskDescription	      "Resetable Enabled Unit Delay with External Initial Condition\nStart\n  x = IC   % Initial"
+      " Condition\nOutput\n  If R   % Reset\n     y = IC   % Initial Condition\n  else\n     y = x\n  end\nUpdate\n  If"
+      " R   % Reset\n     x = IC   % Initial Condition\n  elseif E   % Enabled\n     x = u\n  else\n     % x stays the "
+      "same\n  end"
+      MaskHelp		      "fpbhelp('unitdelayeric');"
+      MaskPromptString	      "Sample time:"
+      MaskStyleString	      "edit"
+      MaskVariables	      "tsamp=@1;"
+      MaskTunableValueString  "on"
+      MaskEnableString	      "on"
+      MaskVisibilityString    "on"
+      MaskToolTipString	      "on"
+      MaskSelfModifiable      on
+      MaskDisplay	      "dpoly(1,[1 0],'z')\npatch([2 2 10 10 4 4 8 8 4 4 2 ],[2 10 10 8 8 6 6 4 4 2 2 ],[0 0 0],'bott"
+      "om-right');"
+      MaskIconFrame	      on
+      MaskIconOpaque	      off
+      MaskIconRotate	      "none"
+      MaskPortRotate	      "default"
+      MaskIconUnits	      "normalized"
+      MaskValueString	      "-1"
+      System {
+	Name			"Unit Delay E R IC"
+	Location		[205, 74, 1124, 509]
+	Open			off
+	ModelBrowserVisibility	on
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	SIDHighWatermark	"14"
+	Block {
+	  BlockType		  Inport
+	  Name			  "u"
+	  SID			  "53:1"
+	  Position		  [15, 168, 45, 182]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "E"
+	  SID			  "53:2"
+	  Position		  [60, 213, 90, 227]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	  Port {
+	    PortNumber		    1
+	    Name		    "Enable"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "R"
+	  SID			  "53:3"
+	  Position		  [195, 178, 225, 192]
+	  Port			  "3"
+	  IconDisplay		  "Port number"
+	  Port {
+	    PortNumber		    1
+	    Name		    "Reset"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "IC"
+	  SID			  "53:4"
+	  Position		  [195, 143, 225, 157]
+	  Port			  "4"
+	  IconDisplay		  "Port number"
+	  Port {
+	    PortNumber		    1
+	    Name		    "Initial Value"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Constant
+	  Name			  "FixPt\nConstant"
+	  SID			  "53:5"
+	  Position		  [490, 125, 530, 165]
+	  ShowName		  off
+	  Value			  "0"
+	  OutDataTypeStr	  "uint(8)"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nDuplicate1"
+	  SID			  "53:6"
+	  Ports			  [5]
+	  Position		  [505, 315, 545, 395]
+	  ShowName		  off
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nDuplicate"
+	  SourceType		  "Data Type Duplicate"
+	  NumInputPorts		  "5"
+	}
+	Block {
+	  BlockType		  Logic
+	  Name			  "FixPt\nLogical\nOperator"
+	  SID			  "53:7"
+	  Ports			  [2, 1]
+	  Position		  [675, 92, 715, 163]
+	  NamePlacement		  "alternate"
+	  ShowName		  off
+	  Operator		  "OR"
+	  AllPortsSameDT	  off
+	  OutDataTypeStr	  "uint(8)"
+	}
+	Block {
+	  BlockType		  Switch
+	  Name			  "FixPt\nSwitch1"
+	  SID			  "53:8"
+	  Position		  [300, 130, 340, 240]
+	  ShowName		  off
+	  Threshold		  "1"
+	  InputSameDT		  off
+	  OutDataTypeStr	  "Inherit: Inherit via back propagation"
+	  SaturateOnIntegerOverflow off
+	  ZeroCross		  off
+	  Port {
+	    PortNumber		    1
+	    Name		    "Xnew"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Switch
+	  Name			  "FixPt\nSwitch2"
+	  SID			  "53:9"
+	  Position		  [745, 49, 790, 211]
+	  ShowName		  off
+	  Threshold		  "1"
+	  InputSameDT		  off
+	  OutDataTypeStr	  "Inherit: Inherit via back propagation"
+	  SaturateOnIntegerOverflow off
+	  ZeroCross		  off
+	}
+	Block {
+	  BlockType		  Switch
+	  Name			  "FixPt\nSwitch3"
+	  SID			  "53:10"
+	  Position		  [145, 151, 185, 289]
+	  ShowName		  off
+	  Threshold		  "1"
+	  InputSameDT		  off
+	  OutDataTypeStr	  "Inherit: Inherit via back propagation"
+	  SaturateOnIntegerOverflow off
+	  ZeroCross		  off
+	}
+	Block {
+	  BlockType		  UnitDelay
+	  Name			  "FixPt\nUnit Delay1"
+	  SID			  "53:11"
+	  Position		  [395, 165, 435, 205]
+	  ShowName		  off
+	  X0			  "0.0"
+	  SampleTime		  "tsamp"
+	  Port {
+	    PortNumber		    1
+	    Name		    "Xold"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  UnitDelay
+	  Name			  "FixPt\nUnit Delay2"
+	  SID			  "53:12"
+	  Position		  [580, 125, 620, 165]
+	  ShowName		  off
+	  X0			  "1"
+	  SampleTime		  "tsamp"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "y"
+	  SID			  "53:13"
+	  Position		  [865, 123, 895, 137]
+	  ShowName		  off
+	  IconDisplay		  "Port number"
+	}
+	Line {
+	  Name			  "Enable"
+	  Labels		  [0, 0]
+	  SrcBlock		  "E"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nSwitch3"
+	  DstPort		  2
+	}
+	Line {
+	  Name			  "Initial Value"
+	  Labels		  [0, 0]
+	  SrcBlock		  "IC"
+	  SrcPort		  1
+	  Points		  [0, 0; 55, 0]
+	  Branch {
+	    Points		    [0, 0]
+	    Branch {
+	      DstBlock		      "FixPt\nSwitch1"
+	      DstPort		      1
+	    }
+	    Branch {
+	      Points		      [0, -75]
+	      DstBlock		      "FixPt\nSwitch2"
+	      DstPort		      1
+	    }
+	  }
+	  Branch {
+	    Points		    [0, 205]
+	    DstBlock		    "FixPt\nData Type\nDuplicate1"
+	    DstPort		    3
+	  }
+	}
+	Line {
+	  SrcBlock		  "u"
+	  SrcPort		  1
+	  Points		  [0, 0]
+	  Branch {
+	    Points		    [0, 210]
+	    DstBlock		    "FixPt\nData Type\nDuplicate1"
+	    DstPort		    5
+	  }
+	  Branch {
+	    DstBlock		    "FixPt\nSwitch3"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "FixPt\nSwitch3"
+	  SrcPort		  1
+	  Points		  [-15, 0; 95, 0]
+	  Branch {
+	    Points		    [0, 150]
+	    DstBlock		    "FixPt\nData Type\nDuplicate1"
+	    DstPort		    4
+	  }
+	  Branch {
+	    DstBlock		    "FixPt\nSwitch1"
+	    DstPort		    3
+	  }
+	}
+	Line {
+	  Name			  "Xnew"
+	  Labels		  [0, 0]
+	  SrcBlock		  "FixPt\nSwitch1"
+	  SrcPort		  1
+	  Points		  [0, 0; 5, 0]
+	  Branch {
+	    Points		    [0, 155]
+	    DstBlock		    "FixPt\nData Type\nDuplicate1"
+	    DstPort		    2
+	  }
+	  Branch {
+	    DstBlock		    "FixPt\nUnit Delay1"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  Name			  "Reset"
+	  Labels		  [0, 0]
+	  SrcBlock		  "R"
+	  SrcPort		  1
+	  Points		  [0, 0; 50, 0]
+	  Branch {
+	    DstBlock		    "FixPt\nSwitch1"
+	    DstPort		    2
+	  }
+	  Branch {
+	    Points		    [0, -75]
+	    DstBlock		    "FixPt\nLogical\nOperator"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "FixPt\nConstant"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nUnit Delay2"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "FixPt\nUnit Delay2"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nLogical\nOperator"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "FixPt\nSwitch2"
+	  SrcPort		  1
+	  Points		  [10, 0]
+	  Branch {
+	    DstBlock		    "y"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 175; -315, 0]
+	    Branch {
+	      Points		      [-360, 0]
+	      DstBlock		      "FixPt\nSwitch3"
+	      DstPort		      3
+	    }
+	    Branch {
+	      DstBlock		      "FixPt\nData Type\nDuplicate1"
+	      DstPort		      1
+	    }
+	  }
+	}
+	Line {
+	  Name			  "Xold"
+	  Labels		  [0, 0]
+	  SrcBlock		  "FixPt\nUnit Delay1"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nSwitch2"
+	  DstPort		  3
+	}
+	Line {
+	  SrcBlock		  "FixPt\nLogical\nOperator"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nSwitch2"
+	  DstPort		  2
+	}
+	Annotation {
+	  SID			  "53:14"
+	  Name			  "External Initial Conditon is achieved here by wiring blocks,\nbut this is not efficient.  This functional"
+	  "ly needs to\nbe compiled into a block."
+	  Position		  [521, 39]
+	  FontName		  "Arial"
+	  FontSize		  14
+	  FontWeight		  "bold"
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Unit Delay IC"
+      SID		      "54"
+      Ports		      [2, 1]
+      Position		      [210, 709, 275, 771]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      MaskType		      "Fixed-Point Unit Delay Initial_Condition"
+      MaskDescription	      "Unit Delay with External Initial Condition\nStart\n  x = IC   % Initial Condition\nOutput"
+      "\n  y = x\nUpdate\n  x = u"
+      MaskHelp		      "fpbhelp('unitdelayic');"
+      MaskPromptString	      "Sample time:"
+      MaskStyleString	      "edit"
+      MaskVariables	      "tsamp=@1;"
+      MaskTunableValueString  "on"
+      MaskEnableString	      "on"
+      MaskVisibilityString    "on"
+      MaskToolTipString	      "on"
+      MaskSelfModifiable      on
+      MaskDisplay	      "dpoly(1,[1 0],'z')\npatch([2 2 10 10 4 4 8 8 4 4 2 ],[2 10 10 8 8 6 6 4 4 2 2 ],[0 0 0],'bott"
+      "om-right');"
+      MaskIconFrame	      on
+      MaskIconOpaque	      off
+      MaskIconRotate	      "none"
+      MaskPortRotate	      "default"
+      MaskIconUnits	      "normalized"
+      MaskValueString	      "-1"
+      System {
+	Name			"Unit Delay IC"
+	Location		[21, 74, 805, 454]
+	Open			off
+	ModelBrowserVisibility	on
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	SIDHighWatermark	"9"
+	Block {
+	  BlockType		  Inport
+	  Name			  "u"
+	  SID			  "54:1"
+	  Position		  [25, 173, 55, 187]
+	  IconDisplay		  "Port number"
+	  Port {
+	    PortNumber		    1
+	    Name		    "Xnew"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "IC"
+	  SID			  "54:2"
+	  Position		  [25, 138, 55, 152]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	  Port {
+	    PortNumber		    1
+	    Name		    "Initial Value"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Constant
+	  Name			  "FixPt\nConstant"
+	  SID			  "54:3"
+	  Position		  [320, 105, 360, 145]
+	  ShowName		  off
+	  Value			  "0"
+	  OutDataTypeStr	  "uint(8)"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nDuplicate1"
+	  SID			  "54:4"
+	  Ports			  [3]
+	  Position		  [335, 250, 375, 330]
+	  ShowName		  off
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nDuplicate"
+	  SourceType		  "Data Type Duplicate"
+	  NumInputPorts		  "3"
+	}
+	Block {
+	  BlockType		  Switch
+	  Name			  "FixPt\nSwitch2"
+	  SID			  "54:5"
+	  Position		  [575, 44, 620, 206]
+	  ShowName		  off
+	  Threshold		  "1"
+	  InputSameDT		  off
+	  OutDataTypeStr	  "Inherit: Inherit via back propagation"
+	  SaturateOnIntegerOverflow off
+	  ZeroCross		  off
+	}
+	Block {
+	  BlockType		  UnitDelay
+	  Name			  "FixPt\nUnit Delay1"
+	  SID			  "54:6"
+	  Position		  [225, 160, 265, 200]
+	  ShowName		  off
+	  X0			  "0.0"
+	  SampleTime		  "tsamp"
+	  Port {
+	    PortNumber		    1
+	    Name		    "Xold"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  UnitDelay
+	  Name			  "FixPt\nUnit Delay2"
+	  SID			  "54:7"
+	  Position		  [430, 105, 470, 145]
+	  ShowName		  off
+	  X0			  "1"
+	  SampleTime		  "tsamp"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "y"
+	  SID			  "54:8"
+	  Position		  [695, 118, 725, 132]
+	  ShowName		  off
+	  IconDisplay		  "Port number"
+	}
+	Line {
+	  Name			  "Initial Value"
+	  Labels		  [0, 0]
+	  SrcBlock		  "IC"
+	  SrcPort		  1
+	  Points		  [0, 0; 55, 0]
+	  Branch {
+	    Points		    [0, 170]
+	    DstBlock		    "FixPt\nData Type\nDuplicate1"
+	    DstPort		    3
+	  }
+	  Branch {
+	    Points		    [0, -75]
+	    DstBlock		    "FixPt\nSwitch2"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  Name			  "Xnew"
+	  Labels		  [0, 0; 1, 0]
+	  SrcBlock		  "u"
+	  SrcPort		  1
+	  Points		  [120, 0]
+	  Branch {
+	    Points		    [0, 110]
+	    DstBlock		    "FixPt\nData Type\nDuplicate1"
+	    DstPort		    2
+	  }
+	  Branch {
+	    DstBlock		    "FixPt\nUnit Delay1"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "FixPt\nConstant"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nUnit Delay2"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "FixPt\nUnit Delay2"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nSwitch2"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "FixPt\nSwitch2"
+	  SrcPort		  1
+	  Points		  [0, 0; 10, 0]
+	  Branch {
+	    Points		    [0, 110; -315, 0]
+	    DstBlock		    "FixPt\nData Type\nDuplicate1"
+	    DstPort		    1
+	  }
+	  Branch {
+	    DstBlock		    "y"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  Name			  "Xold"
+	  Labels		  [0, 0]
+	  SrcBlock		  "FixPt\nUnit Delay1"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nSwitch2"
+	  DstPort		  3
+	}
+	Annotation {
+	  SID			  "54:9"
+	  Name			  "External Initial Conditon is achieved here by wiring blocks,\nbut this is not efficient.  This functional"
+	  "ly needs to\nbe compiled into a block."
+	  Position		  [351, 34]
+	  FontName		  "Arial"
+	  FontSize		  14
+	  FontWeight		  "bold"
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Unit Delay R IC"
+      SID		      "55"
+      Ports		      [3, 1]
+      Position		      [115, 709, 175, 771]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      MaskType		      "Fixed-Point Unit Delay Reset Initial_Condition"
+      MaskDescription	      "Resetable Unit Delay with External Initial Condition\nStart\n  x = IC   % Initial Conditi"
+      "on\nOutput\n  If R   % Reset\n     y = IC   % Initial Condition\n  else\n     y = x\n  end\nUpdate\n  If R   % R"
+      "eset\n     x = IC   % Initial Condition\n  else\n     x = u\n  end"
+      MaskHelp		      "fpbhelp('unitdelayric');"
+      MaskPromptString	      "Sample time:"
+      MaskStyleString	      "edit"
+      MaskVariables	      "tsamp=@1;"
+      MaskTunableValueString  "on"
+      MaskEnableString	      "on"
+      MaskVisibilityString    "on"
+      MaskToolTipString	      "on"
+      MaskSelfModifiable      on
+      MaskDisplay	      "dpoly(1,[1 0],'z')\npatch([2 2 10 10 4 4 8 8 4 4 2 ],[2 10 10 8 8 6 6 4 4 2 2 ],[0 0 0],'bott"
+      "om-right');"
+      MaskIconFrame	      on
+      MaskIconOpaque	      off
+      MaskIconRotate	      "none"
+      MaskPortRotate	      "default"
+      MaskIconUnits	      "normalized"
+      MaskValueString	      "-1"
+      System {
+	Name			"Unit Delay R IC"
+	Location		[150, 164, 934, 544]
+	Open			off
+	ModelBrowserVisibility	on
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	SIDHighWatermark	"12"
+	Block {
+	  BlockType		  Inport
+	  Name			  "u"
+	  SID			  "55:1"
+	  Position		  [25, 208, 55, 222]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "R"
+	  SID			  "55:2"
+	  Position		  [25, 173, 55, 187]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	  Port {
+	    PortNumber		    1
+	    Name		    "Reset"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "IC"
+	  SID			  "55:3"
+	  Position		  [25, 138, 55, 152]
+	  Port			  "3"
+	  IconDisplay		  "Port number"
+	  Port {
+	    PortNumber		    1
+	    Name		    "Initial Value"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Constant
+	  Name			  "FixPt\nConstant"
+	  SID			  "55:4"
+	  Position		  [320, 120, 360, 160]
+	  ShowName		  off
+	  Value			  "0"
+	  OutDataTypeStr	  "uint(8)"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nDuplicate1"
+	  SID			  "55:5"
+	  Ports			  [4]
+	  Position		  [335, 250, 375, 330]
+	  ShowName		  off
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nDuplicate"
+	  SourceType		  "Data Type Duplicate"
+	  NumInputPorts		  "4"
+	}
+	Block {
+	  BlockType		  Logic
+	  Name			  "FixPt\nLogical\nOperator"
+	  SID			  "55:6"
+	  Ports			  [2, 1]
+	  Position		  [505, 87, 545, 158]
+	  NamePlacement		  "alternate"
+	  ShowName		  off
+	  Operator		  "OR"
+	  AllPortsSameDT	  off
+	  OutDataTypeStr	  "uint(8)"
+	}
+	Block {
+	  BlockType		  Switch
+	  Name			  "FixPt\nSwitch1"
+	  SID			  "55:7"
+	  Position		  [130, 125, 170, 235]
+	  ShowName		  off
+	  Threshold		  "1"
+	  InputSameDT		  off
+	  OutDataTypeStr	  "Inherit: Inherit via back propagation"
+	  SaturateOnIntegerOverflow off
+	  ZeroCross		  off
+	  Port {
+	    PortNumber		    1
+	    Name		    "Xnew"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Switch
+	  Name			  "FixPt\nSwitch2"
+	  SID			  "55:8"
+	  Position		  [575, 44, 620, 206]
+	  ShowName		  off
+	  Threshold		  "1"
+	  InputSameDT		  off
+	  OutDataTypeStr	  "Inherit: Inherit via back propagation"
+	  SaturateOnIntegerOverflow off
+	  ZeroCross		  off
+	}
+	Block {
+	  BlockType		  UnitDelay
+	  Name			  "FixPt\nUnit Delay1"
+	  SID			  "55:9"
+	  Position		  [225, 160, 265, 200]
+	  ShowName		  off
+	  X0			  "0.0"
+	  SampleTime		  "tsamp"
+	  Port {
+	    PortNumber		    1
+	    Name		    "Xold"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  UnitDelay
+	  Name			  "FixPt\nUnit Delay2"
+	  SID			  "55:10"
+	  Position		  [410, 120, 450, 160]
+	  ShowName		  off
+	  X0			  "1"
+	  SampleTime		  "tsamp"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "y"
+	  SID			  "55:11"
+	  Position		  [695, 118, 725, 132]
+	  ShowName		  off
+	  IconDisplay		  "Port number"
+	}
+	Line {
+	  SrcBlock		  "FixPt\nLogical\nOperator"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nSwitch2"
+	  DstPort		  2
+	}
+	Line {
+	  Name			  "Xold"
+	  Labels		  [0, 0]
+	  SrcBlock		  "FixPt\nUnit Delay1"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nSwitch2"
+	  DstPort		  3
+	}
+	Line {
+	  SrcBlock		  "FixPt\nSwitch2"
+	  SrcPort		  1
+	  Points		  [0, 0; 10, 0]
+	  Branch {
+	    DstBlock		    "y"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 110; -315, 0]
+	    DstBlock		    "FixPt\nData Type\nDuplicate1"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "FixPt\nUnit Delay2"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nLogical\nOperator"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "FixPt\nConstant"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nUnit Delay2"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "Reset"
+	  Labels		  [0, 0]
+	  SrcBlock		  "R"
+	  SrcPort		  1
+	  Points		  [0, 0; 50, 0]
+	  Branch {
+	    Points		    [0, -75]
+	    DstBlock		    "FixPt\nLogical\nOperator"
+	    DstPort		    1
+	  }
+	  Branch {
+	    DstBlock		    "FixPt\nSwitch1"
+	    DstPort		    2
+	  }
+	}
+	Line {
+	  Name			  "Xnew"
+	  Labels		  [0, 0]
+	  SrcBlock		  "FixPt\nSwitch1"
+	  SrcPort		  1
+	  Points		  [0, 0; 5, 0]
+	  Branch {
+	    DstBlock		    "FixPt\nUnit Delay1"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 100]
+	    DstBlock		    "FixPt\nData Type\nDuplicate1"
+	    DstPort		    2
+	  }
+	}
+	Line {
+	  SrcBlock		  "u"
+	  SrcPort		  1
+	  Points		  [0, 0; 40, 0]
+	  Branch {
+	    DstBlock		    "FixPt\nSwitch1"
+	    DstPort		    3
+	  }
+	  Branch {
+	    Points		    [0, 105]
+	    DstBlock		    "FixPt\nData Type\nDuplicate1"
+	    DstPort		    4
+	  }
+	}
+	Line {
+	  Name			  "Initial Value"
+	  Labels		  [0, 0]
+	  SrcBlock		  "IC"
+	  SrcPort		  1
+	  Points		  [0, 0; 55, 0]
+	  Branch {
+	    Points		    [0, 155]
+	    DstBlock		    "FixPt\nData Type\nDuplicate1"
+	    DstPort		    3
+	  }
+	  Branch {
+	    Points		    [0, 0]
+	    Branch {
+	      Points		      [0, -75]
+	      DstBlock		      "FixPt\nSwitch2"
+	      DstPort		      1
+	    }
+	    Branch {
+	      DstBlock		      "FixPt\nSwitch1"
+	      DstPort		      1
+	    }
+	  }
+	}
+	Annotation {
+	  SID			  "55:12"
+	  Name			  "External Initial Conditon is achieved here by wiring blocks,\nbut this is not efficient.  This functional"
+	  "ly needs to\nbe compiled into a block."
+	  Position		  [351, 34]
+	  FontName		  "Arial"
+	  FontSize		  14
+	  FontWeight		  "bold"
+	}
+      }
+    }
+    Annotation {
+      SID		      "56"
+      Name		      "Fixed-Point Library Version 3.1\nBasic Helper Blocks"
+      Position		      [237, 387]
+      FontName		      "Arial"
+    }
+    Annotation {
+      SID		      "57"
+      Name		      "Copyright 1994-2004 The MathWorks, Inc."
+      Position		      [239, 413]
+      FontName		      "Arial"
+    }
+  }
+}
