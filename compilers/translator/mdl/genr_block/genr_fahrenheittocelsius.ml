@@ -37,9 +37,11 @@ let genr block_id genr_info =
 
   match sample_time with
   | "-1" ->
-    let scicos_parameters = (Si "%nin", Sv nin), 
-                            [Si "%exx", Sv exx;
-                             Si "%usenz", Sv zcr] in
+    let scicos_parameters =
+      (Si "%nin", Sv nin), [
+       Si "%exx", Sv exx;
+       Si "%usenz", Sv zcr;
+    ] in
     list [
       Instantiate_block (block_id, scicos_block_type);
       Set_block_parameters (block_id, scicos_parameters);
@@ -51,7 +53,7 @@ let genr block_id genr_info =
     and out_port_name = "out"
     and samphold_name = "samphold"
     and fahrenheittocelsius_name = "fahrenheittocelsius"
-    and sample_clock_name = "sample_clock"  
+    and sample_clock_name = "sample_clock"
     and out_data_type = "-1" in
 
     let in_port =
@@ -65,12 +67,12 @@ let genr block_id genr_info =
       Genr_utilities.
       add_block_body_in_scsm0 fahrenheittocelsius_name
         (genr_instructions_for mdl_block_type
-           [
-             Scicos_arg "%nin", Scicos_value nin;
-             Scicos_arg "%exx", Scicos_value exx;
-             Scicos_arg "%usenz", Scicos_value zcr;
-           ]
-           [] blk0 genr_info)
+          [
+            Scicos_arg "%nin", Scicos_value nin;
+            Scicos_arg "%exx", Scicos_value exx;
+            Scicos_arg "%usenz", Scicos_value zcr;
+          ]
+          [] blk0 genr_info)
         nports
         (2, 0) in
     let sample_clock =

@@ -358,21 +358,21 @@
     ./translation/mdl_to_scicos.cmx ./inheritance/mdl_explicit_ast.cmi \
     ./translation/concat_list.cmx ./translation/mdl_to_code.cmi
 ./translation/code_to_scicoslab.cmo : ./dast/mdl_deep_ast.cmi \
-    ./parsing/mdl_ast.cmi ./translation/instructions.cmi \
-    ./configuration/configuration.cmi ./translation/concat_list.cmi \
-    ./translation/code_to_scicoslab.cmi
+    ./parsing/mdl_ast.cmi ./matlab/translating/m_to_scicoslab.cmi \
+    ./translation/instructions.cmi ./configuration/configuration.cmi \
+    ./translation/concat_list.cmi ./translation/code_to_scicoslab.cmi
 ./translation/code_to_scicoslab.cmx : ./dast/mdl_deep_ast.cmi \
-    ./parsing/mdl_ast.cmi ./translation/instructions.cmi \
-    ./configuration/configuration.cmx ./translation/concat_list.cmx \
-    ./translation/code_to_scicoslab.cmi
+    ./parsing/mdl_ast.cmi ./matlab/translating/m_to_scicoslab.cmx \
+    ./translation/instructions.cmi ./configuration/configuration.cmx \
+    ./translation/concat_list.cmx ./translation/code_to_scicoslab.cmi
 ./translation/code_to_nsp.cmo : ./dast/mdl_deep_ast.cmi \
-    ./parsing/mdl_ast.cmi ./translation/instructions.cmi \
-    ./configuration/configuration.cmi ./translation/concat_list.cmi \
-    ./translation/code_to_nsp.cmi
+    ./parsing/mdl_ast.cmi ./matlab/translating/m_to_nsp.cmi \
+    ./translation/instructions.cmi ./configuration/configuration.cmi \
+    ./translation/concat_list.cmi ./translation/code_to_nsp.cmi
 ./translation/code_to_nsp.cmx : ./dast/mdl_deep_ast.cmi \
-    ./parsing/mdl_ast.cmi ./translation/instructions.cmi \
-    ./configuration/configuration.cmx ./translation/concat_list.cmx \
-    ./translation/code_to_nsp.cmi
+    ./parsing/mdl_ast.cmi ./matlab/translating/m_to_nsp.cmx \
+    ./translation/instructions.cmi ./configuration/configuration.cmx \
+    ./translation/concat_list.cmx ./translation/code_to_nsp.cmi
 ./genr_block/genr_abs.cmi : ./translation/instructions.cmi \
     ./translation/genr_block.cmi
 ./genr_block/genr_utilities.cmo : ./basics/ulist1.cmi \
@@ -643,6 +643,12 @@
     ./inheritance/mdl_basics_explicit_ast.cmi ./translation/genr_utils.cmi \
     ./genr_block/genr_utilities.cmo ./translation/genr_block.cmi
 ./genr_block/genr_repeating_table.cmx : \
+    ./inheritance/mdl_basics_explicit_ast.cmi ./translation/genr_utils.cmx \
+    ./genr_block/genr_utilities.cmx ./translation/genr_block.cmx
+./genr_block/genr_repeating_sequence_interpolated.cmo : \
+    ./inheritance/mdl_basics_explicit_ast.cmi ./translation/genr_utils.cmi \
+    ./genr_block/genr_utilities.cmo ./translation/genr_block.cmi
+./genr_block/genr_repeating_sequence_interpolated.cmx : \
     ./inheritance/mdl_basics_explicit_ast.cmi ./translation/genr_utils.cmx \
     ./genr_block/genr_utilities.cmx ./translation/genr_block.cmx
 ./genr_block/genr_saturate.cmo : ./dast/mdl_deep_ast.cmi \

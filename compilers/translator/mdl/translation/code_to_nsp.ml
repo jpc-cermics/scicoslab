@@ -161,15 +161,20 @@ let comment_fmt fmt = function
 ;;
 *)
 
-let print_context ppf =
+let print_matlab_script ppf script =
+  Format.fprintf ppf "%a"
+    print_scicoslab_value
+    (Sv (M_to_nsp.translate script))
+;;
 
-  let print_script ppf script =
-    Format.fprintf ppf "mat2sci (%a)" print_scicoslab_value (Sv script) in
+let print_context ppf =
 
   let print_binding comment ppf (Si id, Sv v) =
     match comment with
     | Not_commented ->
-      Format.fprintf ppf "%s = %a" id print_scicoslab_value (Sv v)
+      Format.fprintf ppf "%s = %a"
+        id
+        print_matlab_script v
     | Commented ->
       let line =
         Format.fprintf
@@ -191,10 +196,11 @@ let print_context ppf =
   let print_bindings comment ppf bindings =
     let binding, bindings = bindings in
     Format.fprintf ppf "@[<v>[%a]@]"
-      (pr_bindings comment) (binding :: bindings) in
+      (pr_bindings comment)
+      (binding :: bindings) in
 
   function
-  | Context_code script -> print_script ppf script
+  | Context_code script -> print_matlab_script ppf script
   | Context_bindings bindings -> print_bindings Not_commented ppf bindings
   | Context_info bindings -> print_bindings Commented ppf bindings
 ;;
@@ -262,7 +268,7 @@ let print_workspace ppf workspace =
 let print_scicoslab_block_parameters ppf scicos_block_parameters =
   let print_binding ppf (Si id, Sv v) =
     Format.fprintf ppf "params.%s = %a"
-      id print_scicoslab_value (Sv v) in
+      id print_matlab_script v in
 
   let rec pr_bindings ppf = function
     | [] -> ()
@@ -281,7 +287,7 @@ let print_scicoslab_mask_parameters ppf mask_params =
     Format.fprintf ppf "params.%s.value = %a;@ "
       id print_scicoslab_value (Sv v);
     Format.fprintf ppf "params.%s.prompt = %a"
-      id print_scicoslab_value (Sv prompt) in
+      id print_matlab_script prompt in
 
   let rec pr_bindings ppf = function
     | [] -> ()
@@ -471,14 +477,14 @@ let rec print_instruction ppf = function
       print_scicoslab_diagram_ident scsm_id
       print_scicoslab_color scicos_color
   | Set_diagram_context (scsm_id, context) ->
-    let sci = Si "ctx" in
+    let ctx = Si "ctx" in
     Format.fprintf ppf "%a = ...@       %a;@ "
-      print_scicoslab_ident sci
+      print_scicoslab_ident ctx
       print_context context;
     Format.fprintf ppf "%a = set_diagram_context (%a, %a)"
       print_scicoslab_diagram_ident scsm_id
       print_scicoslab_diagram_ident scsm_id
-      print_scicoslab_ident sci
+      print_scicoslab_ident ctx
   | Set_diagram_location (scsm_id, scsm_loc) ->
     Format.fprintf ppf "%a = set_diagram_location (%a, %a)"
       print_scicoslab_diagram_ident scsm_id
@@ -516,14 +522,14 @@ let rec print_instruction ppf = function
       print_scicoslab_model_ident mod_id
       print_scicoslab_value (Sv model_name)
   | Set_model_workspace (mod_id, workspace) ->
-    let sci = Si "wks" in
+    let wks = Si "wks" in
     Format.fprintf ppf "%a = ...@       %a;@ "
-      print_scicoslab_ident sci
+      print_scicoslab_ident wks
       print_workspace workspace;
     Format.fprintf ppf "%a = set_model_workspace (%a, %a)"
       print_scicoslab_model_ident mod_id
       print_scicoslab_model_ident mod_id
-      print_scicoslab_ident sci
+      print_scicoslab_ident wks
   | Set_solver_parameters (mod_id, scicos_simulation_parameters) ->
     let tol = Si "tol" in
     Format.fprintf ppf "%a = %a;@ "
@@ -548,9 +554,9 @@ let rec print_instruction ppf = function
       print_scicoslab_idents scicoslab_idents
   | Translate_matlab_script (id, msci) ->
     Format.fprintf ppf
-      "%a = mat2sci (%a)"
+      "%a = %a"
       print_scicoslab_ident id
-      print_scicoslab_ident msci
+      print_matlab_script msci
   | Comment s ->
     Format.fprintf ppf "//%s" s
 

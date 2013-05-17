@@ -37,9 +37,11 @@ let genr block_id genr_info =
 
   match sample_time with
   | "-1" ->
-    let scicos_parameters = (Si "%nin", Sv nin), 
-                            [Si "%exx", Sv exx;
-                             Si "%usenz", Sv zcr] in
+    let scicos_parameters =
+      (Si "%nin", Sv nin), [
+       Si "%exx", Sv exx;
+       Si "%usenz", Sv zcr;
+    ] in
     list [
       Instantiate_block (block_id, scicos_block_type);
       Set_block_parameters (block_id, scicos_parameters);
@@ -51,7 +53,7 @@ let genr block_id genr_info =
     and out_port_name = "out"
     and samphold_name = "samphold"
     and celsiustofahrenheit_name = "celsiustofahrenheit"
-    and sample_clock_name = "sample_clock" 
+    and sample_clock_name = "sample_clock"
     and out_data_type = "-1"
     in
 

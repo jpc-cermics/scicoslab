@@ -161,15 +161,20 @@ let comment_fmt fmt = function
 ;;
 *)
 
-let print_context ppf =
+let print_matlab_script ppf script =
+  Format.fprintf ppf "%a"
+    print_scicoslab_value
+    (Sv (M_to_scicoslab.translate script))
+;;
 
-  let print_matlab_script ppf script =
-    Format.fprintf ppf "%a" print_scicoslab_value (Sv script) in
+let print_context ppf =
 
   let print_binding comment ppf (Si id, Sv v) =
     match comment with
     | Not_commented ->
-      Format.fprintf ppf "%s = %a" id print_scicoslab_value (Sv v)
+      Format.fprintf ppf "%s = %a"
+        id
+        print_matlab_script v
     | Commented ->
       let line =
         Format.fprintf
@@ -191,7 +196,8 @@ let print_context ppf =
   let print_bindings comment ppf bindings =
     let binding, bindings = bindings in
     Format.fprintf ppf "@[<v>[%a]@]"
-      (pr_bindings comment) (binding :: bindings) in
+      (pr_bindings comment)
+      (binding :: bindings) in
 
   function
   | Context_code script -> print_matlab_script ppf script
@@ -262,7 +268,7 @@ let print_workspace ppf workspace =
 let print_scicoslab_block_parameters ppf scicos_block_parameters =
   let print_binding ppf (Si id, Sv v) =
     Format.fprintf ppf "params.%s = %a"
-      id print_scicoslab_value (Sv v) in
+      id print_matlab_script v in
 
   let rec pr_bindings ppf = function
     | [] -> ()
@@ -277,11 +283,11 @@ let print_scicoslab_block_parameters ppf scicos_block_parameters =
 
 let print_scicoslab_mask_parameters ppf mask_params =
   let print_binding ppf
-      (Si id, _var_code, { param_prompt = prompt; param_value = v; }) =
+      (Si id, _var_code, { param_prompt = prompt; param_value = Sv v; }) =
     Format.fprintf ppf "params.%s.value = %a;@ "
-      id print_scicoslab_value v;
+      id print_matlab_script v;
     Format.fprintf ppf "params.%s.prompt = %a"
-      id print_scicoslab_value (Sv prompt) in
+      id print_matlab_script prompt in
 
   let rec pr_bindings ppf = function
     | [] -> ()
@@ -547,11 +553,10 @@ let rec print_instruction ppf = function
       print_scicoslab_function_ident fun_id
       print_scicoslab_idents scicoslab_idents
   | Translate_matlab_script (id, msci) ->
-(* FIXME *)
     Format.fprintf ppf
       "%a = %a"
       print_scicoslab_ident id
-      print_scicoslab_ident msci
+      print_matlab_script msci
   | Comment s ->
     Format.fprintf ppf "//%s" s
 
