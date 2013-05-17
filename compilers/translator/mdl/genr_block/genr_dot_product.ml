@@ -37,15 +37,17 @@ let genr block_id desc =
   let out_data_type = Genr_utilities.get_out_data_type desc
   and sample_time = Genr_utilities.get_sample_time desc in
 
-  let get_dtype () = (* MATTRAN only supports real and complex *)
+  let get_dtype () =
+     (* MATTRAN only supports real and complex *)
      match out_data_type with
      | "1"
-     | "2" -> out_data_type
+     | "2"
+     | "-1" -> out_data_type
      |  s  ->
         Say.warning
           (Printf.sprintf
              "Dot Product Simulink block translation: \
-              Real is used in place of Data type %s" s);
+              double is used in place of Data type %s" s);
         "1" in
 
   let in_port1_name = "in1"
