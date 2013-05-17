@@ -22,25 +22,37 @@ open Mdl_deep_ast
 
 (** {6 General utilities} *)
 
-let warning s =
+let warning w =
   Say.warning (Printf.sprintf
     "in block translation,\
-   \n    %s" s)
+   \n    %s" w)
 ;;
 
-let fatal_error s =
-  Say.fatal_error
-    (Printf.sprintf
-       "in block translation,\
-      \n    %s" s)
+let fatal_error err =
+  Say.fatal_error (Printf.sprintf
+    "in block translation,\
+   \n    %s" err)
 ;;
 
 let wrong_type ident s ty =
-  Say.fatal_error
-    (Printf.sprintf
-       "in block translation,\
-      \n    identifier %s is bound to %S which is not of type %s"
-       ident s ty)
+  Say.fatal_error (Printf.sprintf
+    "in block translation,\
+   \n    identifier %s is bound to %S which is not of type %s"
+    ident s ty)
+;;
+
+let warning_with_info genr_info w =
+  warning (Printf.sprintf
+    "%s,\
+   \n    %s"
+    (Genr_block.block_identity genr_info) w)
+;;
+
+let fatal_error_with_info genr_info err =
+  fatal_error (Printf.sprintf
+    "%s,\
+   \n    %s"
+    (Genr_block.block_identity genr_info) err)
 ;;
 
 (** {6 Simulink value retrieving and convertion functions} *)
@@ -71,12 +83,9 @@ let string_of_explicit_block_type ebt =
 let get_value genr_info ident =
   try raw_get_value genr_info ident with
   | Not_found ->
-    fatal_error
+    fatal_error_with_info genr_info
       (Printf.sprintf
-         "block %s has %s:\
-        \n    it must have argument %s"
-         genr_info.block_explicit_name
-         (string_of_explicit_block_type genr_info.block_explicit_type)
+         "block must have argument %s"
          ident)
 ;;
 
@@ -193,10 +202,10 @@ let get_relop genr_info relop =
   | ">" -> "4"
   | ">=" -> "5"
   | s ->
-    fatal_error
+    fatal_error_with_info genr_info
       (Printf.sprintf
-         "block %s calls unknown comparison operator %S"
-         genr_info.block_explicit_name s)
+         "unknown comparison operator %S"
+         s)
 ;;
 
 (** {6 Simulink to Scicos type correspondance} *)
@@ -329,7 +338,7 @@ let get_zero_crossing genr_info =
   let zero_cross =
     try raw_get_value_bool genr_info "ZeroCross" with
     | Not_found ->
-      warning
+      warning_with_info genr_info
         "ZeroCross was not found in the block arguments,\
        \n   using default (no zero crossing)";
       false in
@@ -340,10 +349,13 @@ let get_out_data_type genr_info =
   let out_data_type_str =
     try raw_get_value genr_info "OutDataTypeStr" with
     | Not_found ->
-      warning
-        "OutDataTypeStr was not found in the block arguments,\
-       \n    using default (\"Inherit\" mode)";
-      Mdl_deep_ast.Deep_string "Inherit" in
+(* FIXME *)
+      try raw_get_value genr_info "OutDataTypeStr" with
+      | Not_found ->
+        warning_with_info genr_info
+          "OutDataTypeStr was not found in the block arguments,\
+         \n    using default (\"Inherit\" mode)";
+        Mdl_deep_ast.Deep_string "Inherit" in
   scicos_out_data_type out_data_type_str
 ;;
 
@@ -351,10 +363,12 @@ let get_sample_time genr_info =
   let sample_time =
     try raw_get_value_string genr_info "SampleTime" with
     | Not_found ->
-      warning
-        "SampleTime was not found in the block arguments,\
-       \n    using default (\"Inherit\" mode)";
-      "-1" in
+      try raw_get_value_string genr_info "tsamp" with
+      | Not_found ->
+        warning_with_info genr_info
+          "SampleTime nor tsamp was found in the block arguments,\
+         \n    using default (\"Inherit\" mode)";
+        "-1" in
   sample_time
 ;;
 
@@ -362,7 +376,7 @@ let get_saturation genr_info =
   let saturation =
     try raw_get_value_bool genr_info "SaturateOnIntegerOverflow" with
     | Not_found ->
-      warning
+      warning_with_info genr_info
         "SaturateOnIntegerOverflow was not found in the block arguments,\
        \n    using default (no zero crossing)";
       false in
