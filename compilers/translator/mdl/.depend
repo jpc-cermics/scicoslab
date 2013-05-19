@@ -286,6 +286,36 @@
 ./split/mdl_to_split_ast.cmx : ./inheritance/mdl_to_explicit_ast.cmx \
     ./split/mdl_split.cmx ./inheritance/mdl_explicit_ast.cmi \
     ./split/mdl_to_split_ast.cmi
+./embedded/embedded_ast.cmi :
+./embedded/embedded_ast_pprint.cmi : ./embedded/embedded_ast.cmi
+./embedded/embedded_deep_ast.cmi :
+./embedded/embedded_deep_ast_pprint.cmi : ./embedded/embedded_deep_ast.cmi
+./embedded/embedded_scoping.cmi :
+./embedded/embedded_splice_ast.cmi :
+./embedded/embedded_splice_ast_pprint.cmi : \
+    ./embedded/embedded_splice_ast.cmi
+./embedded/embedded_ast_pprint.cmo : ./embedded/embedded_ast.cmi \
+    ./embedded/embedded_ast_pprint.cmi
+./embedded/embedded_ast_pprint.cmx : ./embedded/embedded_ast.cmi \
+    ./embedded/embedded_ast_pprint.cmi
+./embedded/embedded_deep_ast_pprint.cmo : ./embedded/embedded_transl.cmo \
+    ./embedded/embedded_deep_ast.cmi ./embedded/embedded_deep_ast_pprint.cmi
+./embedded/embedded_deep_ast_pprint.cmx : ./embedded/embedded_transl.cmx \
+    ./embedded/embedded_deep_ast.cmi ./embedded/embedded_deep_ast_pprint.cmi
+./embedded/embedded_scoping.cmo : ./embedded/embedded_scoping.cmi
+./embedded/embedded_scoping.cmx : ./embedded/embedded_scoping.cmi
+./embedded/embedded_splice_ast_pprint.cmo : ./embedded/embedded_transl.cmo \
+    ./embedded/embedded_splice_ast.cmi ./embedded/embedded_deep_ast.cmi \
+    ./embedded/embedded_splice_ast_pprint.cmi
+./embedded/embedded_splice_ast_pprint.cmx : ./embedded/embedded_transl.cmx \
+    ./embedded/embedded_splice_ast.cmi ./embedded/embedded_deep_ast.cmi \
+    ./embedded/embedded_splice_ast_pprint.cmi
+./embedded/embedded_splicing.cmo :
+./embedded/embedded_splicing.cmx :
+./embedded/embedded_transl.cmo : ./embedded/embedded_deep_ast.cmi \
+    ./embedded/embedded_ast.cmi
+./embedded/embedded_transl.cmx : ./embedded/embedded_deep_ast.cmi \
+    ./embedded/embedded_ast.cmi
 ./matlab/translating/m_to_nsp.cmi : ./basics/path.cmi
 ./matlab/translating/m_to_scicoslab.cmi : ./basics/path.cmi
 ./matlab/translating/m_to_nsp.cmo : ./matlab/translating/m_to_nsp.cmi
@@ -501,19 +531,19 @@
     ./inheritance/mdl_basics_explicit_ast.cmi ./translation/instructions.cmi \
     ./genr_block/genr_utilities.cmx ./translation/genr_block.cmx \
     ./translation/concat_list.cmx
-./genr_block/genr_celsiustofahrenheit.cmo : ./parsing/mdl_block_types.cmi \
+./genr_block/genr_celsiustofahrenheit.cmo : \
     ./inheritance/mdl_basics_explicit_ast.cmi ./translation/instructions.cmi \
     ./translation/genr_utils.cmi ./genr_block/genr_utilities.cmo \
     ./translation/genr_block.cmi ./translation/concat_list.cmi
-./genr_block/genr_celsiustofahrenheit.cmx : ./parsing/mdl_block_types.cmi \
+./genr_block/genr_celsiustofahrenheit.cmx : \
     ./inheritance/mdl_basics_explicit_ast.cmi ./translation/instructions.cmi \
     ./translation/genr_utils.cmx ./genr_block/genr_utilities.cmx \
     ./translation/genr_block.cmx ./translation/concat_list.cmx
-./genr_block/genr_fahrenheittocelsius.cmo : ./parsing/mdl_block_types.cmi \
+./genr_block/genr_fahrenheittocelsius.cmo : \
     ./inheritance/mdl_basics_explicit_ast.cmi ./translation/instructions.cmi \
     ./translation/genr_utils.cmi ./genr_block/genr_utilities.cmo \
     ./translation/genr_block.cmi ./translation/concat_list.cmi
-./genr_block/genr_fahrenheittocelsius.cmx : ./parsing/mdl_block_types.cmi \
+./genr_block/genr_fahrenheittocelsius.cmx : \
     ./inheritance/mdl_basics_explicit_ast.cmi ./translation/instructions.cmi \
     ./translation/genr_utils.cmx ./genr_block/genr_utilities.cmx \
     ./translation/genr_block.cmx ./translation/concat_list.cmx

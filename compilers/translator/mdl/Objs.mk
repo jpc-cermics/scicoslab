@@ -28,6 +28,7 @@ PARSING_DIR=$(MAIN_DIR)/parsing
 DAST_DIR=$(MAIN_DIR)/dast
 INHERITANCE_DIR=$(MAIN_DIR)/inheritance
 SPLIT_DIR=$(MAIN_DIR)/split
+EMBEDDED_DIR=$(MAIN_DIR)/embedded
 MATLAB_DIR=$(MAIN_DIR)/matlab
 TRANSLATION_DIR=$(MAIN_DIR)/translation
 GENR_BLOCK_DIR=$(MAIN_DIR)/genr_block
@@ -35,19 +36,22 @@ COMPILER_DIR=$(MAIN_DIR)/compiler
 DRIVER_DIR=$(MAIN_DIR)/driver
 
 MDL_CAML_INCLUDES=\
- -I $(MAIN_DIR)/derive\
- -I $(MAIN_DIR)/basics\
- -I $(MAIN_DIR)/configuration\
- -I $(MAIN_DIR)/parsing\
- -I $(MAIN_DIR)/dast\
- -I $(MAIN_DIR)/inheritance\
- -I $(MAIN_DIR)/split\
- -I $(MAIN_DIR)/matlab/parsing\
- -I $(MAIN_DIR)/matlab/translating\
- -I $(MAIN_DIR)/translation\
- -I $(MAIN_DIR)/genr_block\
- -I $(MAIN_DIR)/compiler\
- -I $(MAIN_DIR)/driver\
+ -I $(DERIVE_DIR)\
+ -I $(BASICS_DIR)\
+ -I $(CONFIGURATION_DIR)\
+ -I $(PARSING_DIR)\
+ -I $(DAST_DIR)\
+ -I $(INHERITANCE_DIR)\
+ -I $(SPLIT_DIR)\
+ -I $(EMBEDDED_DIR)\
+ -I $(MATLAB_DIR)/parsing\
+ -I $(MATLAB_DIR)/translating\
+ -I $(TRANSLATION_DIR)\
+ -I $(GENR_BLOCK_DIR)\
+ -I $(COMPILER_DIR)\
+ -I $(DRIVER_DIR)\
+
+# Directory derive
 
 DERIVE_BYT_OBJS=\
  $(DERIVE_DIR)/lib_print.cmo\
@@ -58,6 +62,8 @@ DERIVE_CAML_FILES=\
  $(DERIVE_BYT_OBJS:.cmo=.ml)\
 
 DERIVE_CAML_GENERATED_FILES=\
+
+# Directory basics
 
 BASICS_BYT_OBJS=\
  $(BASICS_DIR)/ident_print.cmo\
@@ -96,16 +102,13 @@ $(BASICS_DIR)/ident_print.ml: $(BASICS_DIR)/ident.mli
 $(BASICS_DIR)/name_print.ml: $(BASICS_DIR)/name.mli
 	$(CAML_GEN) $(BASICS_DIR)/name.mli
 
-#$(BASICS_DIR)/path_print.ml: $(BASICS_DIR)/path.mli
-#	$(RM) $@ &&\
-#	$(CAML_GEN) -f $< -t $@ &&\
-#	$(CHMOD) a-w $@
-
 $(BASICS_DIR)/binding_print.ml: $(BASICS_DIR)/binding.mli
 	$(CAML_GEN) $(BASICS_DIR)/binding.mli
 
 $(BASICS_DIR)/mdl_basics_print.ml: $(BASICS_DIR)/mdl_basics.mli
 	$(CAML_GEN) $(BASICS_DIR)/mdl_basics.mli
+
+# Directory configuration
 
 CONFIGURATION_BYT_OBJS=\
  $(CONFIGURATION_DIR)/configuration.cmo\
@@ -126,6 +129,8 @@ CONFIGURATION_CAML_GENERATED_FILES=\
 $(CONFIGURATION_DIR)/mdl_configuration_print.ml:\
  $(CONFIGURATION_DIR)/mdl_configuration.mli
 	$(CAML_GEN) $(CONFIGURATION_DIR)/mdl_configuration.mli
+
+# Directory parsing
 
 LEX_BYT_OBJS=\
  $(PARSING_DIR)/location.cmo\
@@ -166,6 +171,8 @@ PARSE_CAML_GENERATED_FILES=\
 $(PARSING_DIR)/mdl_ast_print.ml: $(PARSING_DIR)/mdl_ast.mli
 	$(CAML_GEN) $(PARSING_DIR)/mdl_ast.mli
 
+# Directory dast
+
 DAST_BYT_OBJS=\
  $(DAST_DIR)/mdl_deep_ast_print.cmo\
  $(DAST_DIR)/mdl_ast_to_deep_ast.cmo\
@@ -182,6 +189,8 @@ DAST_CAML_GENERATED_FILES=\
 
 $(DAST_DIR)/mdl_deep_ast_print.ml: $(DAST_DIR)/mdl_deep_ast.mli
 	$(CAML_GEN) $(DAST_DIR)/mdl_deep_ast.mli
+
+# Directory inheritance
 
 INHERITANCE_BYT_OBJS=\
  $(INHERITANCE_DIR)/mdl_basics_to_explicit_ast.cmo\
@@ -226,6 +235,8 @@ $(INHERITANCE_DIR)/mdl_explicit_ast_print.ml:\
  $(INHERITANCE_DIR)/mdl_explicit_ast.mli
 	$(CAML_GEN) $(INHERITANCE_DIR)/mdl_explicit_ast.mli
 
+# Directory split
+
 SPLIT_BYT_OBJS=\
  $(SPLIT_DIR)/mdl_split.cmo\
  $(SPLIT_DIR)/mdl_to_split_ast.cmo\
@@ -236,6 +247,30 @@ SPLIT_CAML_FILES=\
  $(SPLIT_BYT_OBJS:.cmo=.ml)\
 
 SPLIT_CAML_GENERATED_FILES=\
+
+# Directory embedded
+
+EMBEDDED_BYT_OBJS=\
+ $(EMBEDDED_DIR)/embedded_ast_pprint.cmo\
+ $(EMBEDDED_DIR)/embedded_deep_ast_pprint.cmo\
+ $(EMBEDDED_DIR)/embedded_scoping.cmo\
+ $(EMBEDDED_DIR)/embedded_splice_ast_pprint.cmo\
+ $(EMBEDDED_DIR)/embedded_splicing.cmo\
+ $(EMBEDDED_DIR)/embedded_transl.cmo\
+
+EMBEDDED_CAML_FILES=\
+ $(EMBEDDED_DIR)/embedded_ast.mli\
+ $(EMBEDDED_DIR)/embedded_ast_pprint.mli\
+ $(EMBEDDED_DIR)/embedded_deep_ast.mli\
+ $(EMBEDDED_DIR)/embedded_deep_ast_pprint.mli\
+ $(EMBEDDED_DIR)/embedded_scoping.mli\
+ $(EMBEDDED_DIR)/embedded_splice_ast.mli\
+ $(EMBEDDED_DIR)/embedded_splice_ast_pprint.mli\
+ $(EMBEDDED_BYT_OBJS:.cmo=.ml)\
+
+EMBEDDED_CAML_GENERATED_FILES=\
+
+# Directory matlab
 
 # Here, we should also have
 # $(MATLAB_DIR)/parser/m_lexer.cmo\
@@ -251,6 +286,8 @@ MATLAB_CAML_FILES=\
  $(MATLAB_BYT_OBJS:.cmo=.ml)\
 
 MATLAB_CAML_GENERATED_FILES=\
+
+# Directory translation
 
 TRANSLATION_BYT_OBJS=\
  $(TRANSLATION_DIR)/concat_list.cmo\
@@ -274,6 +311,8 @@ TRANSLATION_CAML_FILES=\
  $(TRANSLATION_BYT_OBJS:.cmo=.ml)\
 
 TRANSLATION_CAML_GENERATED_FILES=\
+
+# Directory genr
 
 GENR_BLOCK_BYT_OBJS=\
  $(GENR_BLOCK_DIR)/genr_utilities.cmo\
@@ -330,6 +369,8 @@ GENR_BLOCK_CAML_FILES=\
 
 GENR_BLOCK_CAML_GENERATED_FILES=\
 
+# Directory compiler
+
 COMPILER_BYT_OBJS=\
  $(COMPILER_DIR)/mdl_compile.cmo\
 
@@ -339,6 +380,8 @@ COMPILER_CAML_FILES=\
 
 COMPILER_CAML_GENERATED_FILES=\
 
+# Directory driver
+
 DRIVER_BYT_OBJS=\
  $(DRIVER_DIR)/driver.cmo\
 
@@ -346,6 +389,8 @@ DRIVER_CAML_FILES=\
  $(DRIVER_BYT_OBJS:.cmo=.ml)\
 
 DRIVER_CAML_GENERATED_FILES=\
+
+# Directory mdl
 
 MDL_BYT_OBJS=\
  $(DERIVE_BYT_OBJS)\
@@ -356,6 +401,7 @@ MDL_BYT_OBJS=\
  $(DAST_BYT_OBJS)\
  $(INHERITANCE_BYT_OBJS)\
  $(SPLIT_BYT_OBJS)\
+ $(EMBEDDED_BYT_OBJS)\
  $(MATLAB_BYT_OBJS)\
  $(TRANSLATION_BYT_OBJS)\
  $(GENR_BLOCK_BYT_OBJS)\
@@ -371,6 +417,7 @@ MDL_CAML_FILES=\
  $(DAST_CAML_FILES)\
  $(INHERITANCE_CAML_FILES)\
  $(SPLIT_CAML_FILES)\
+ $(EMBEDDED_CAML_FILES)\
  $(MATLAB_CAML_FILES)\
  $(TRANSLATION_CAML_FILES)\
  $(GENR_BLOCK_CAML_FILES)\
@@ -386,6 +433,7 @@ MDL_CAML_GENERATED_FILES=\
  $(DAST_CAML_GENERATED_FILES)\
  $(INHERITANCE_CAML_GENERATED_FILES)\
  $(SPLIT_CAML_GENERATED_FILES)\
+ $(EMBEDDED_CAML_GENERATED_FILES)\
  $(MATLAB_CAML_GENERATED_FILES)\
  $(TRANSLATION_CAML_GENERATED_FILES)\
  $(GENR_BLOCK_CAML_GENERATED_FILES)\
