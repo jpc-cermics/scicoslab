@@ -128,7 +128,7 @@ let get_scicos_block_type_and_block_args _desc format floating decimation =
      (Scicos_arg "nd", Scicos_value "5") :: args in
 
   let scicos_block_args =
-    (Scicos_arg "in", Scicos_value "[-1, 1]") ::
+    (Scicos_arg "in", Scicos_value "[-1, -2]") ::
     (Scicos_arg "font", Scicos_value "1") ::
     (Scicos_arg "fontsize", Scicos_value "1") ::
     (Scicos_arg "colr", Scicos_value "1") ::
