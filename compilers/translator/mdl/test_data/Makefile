@@ -25,9 +25,61 @@ all bin byt: mdi_list mdl_list
 mdl_list: mdl_explicit_list mdl_implicit_list
 	$(CPC) mdl_explicit_list mdl_list
 
+TEST_SUBDIRS=\
+ explicit\
+ explicit_extras\
+ explicit_P/various\
+ explicit_P/blocks/Abs\
+ explicit_P/blocks/Concatenate\
+ explicit_P/blocks/DiscreteTimeIntegrator\
+ explicit_P/blocks/FunctionBlock\
+ explicit_P/blocks/LogicalOperator\
+ explicit_P/blocks/MinMax\
+ explicit_P/blocks/Product\
+ explicit_P/blocks/Selector\
+ explicit_P/blocks/Switch\
+ explicit_P/blocks/BitwiseOperator\
+ explicit_P/blocks/Constant\
+ explicit_P/blocks/DiscreteTransferFcn\
+ explicit_P/blocks/Gain\
+ explicit_P/blocks/Lookup\
+ explicit_P/blocks/MultiportSwitch\
+ explicit_P/blocks/RelationalOp\
+ explicit_P/blocks/Signum\
+ explicit_P/blocks/Trigonometry\
+ explicit_P/blocks/CompareToConstant\
+ explicit_P/blocks/DataStore\
+ explicit_P/blocks/Divide\
+ explicit_P/blocks/GotoFrom\
+ explicit_P/blocks/Math\
+ explicit_P/blocks/Mux\
+ explicit_P/blocks/Rounding\
+ explicit_P/blocks/SubSystem\
+ explicit_P/blocks/UnitDelay\
+ explicit_P/blocks/ompareToZero\
+ explicit_P/blocks/DataTypeConversion\
+ explicit_P/blocks/ForIterator\
+ explicit_P/blocks/Inport\
+ explicit_P/blocks/Merge\
+ explicit_P/blocks/Outport\
+ explicit_P/blocks/Saturate\
+ explicit_P/blocks/Sum\
+ explicit_P/blocks/ZeroOrderHold\
+ explicit_P/features/Enabled\
+ explicit_P/features/functioncall\
+ explicit_P/features/masks\
+ explicit_P/features/optimisation\
+ explicit_P/features/sequencing\
+ explicit_P/features/SubSystems\
+ explicit_P/features/Triggered\
+
 mdl_explicit_list:
-	ls explicit/*.mdl > $@
-	ls explicitextras/*.mdl >> $@
+	$(RM) $@ && $(TOUCH) $@ \
+	for dir in $(TEST_SUBDIRS); do \
+	  for file in `ls $$dir/*.mdl`; do \
+	    echod $$file >> $@; \
+	  done; \
+	done
 
 mdl_implicit_list:
 	ls implicit/*.mdl > $@
@@ -36,15 +88,12 @@ mdi_list:
 	ls *.mdi > $@
 
 compile:
-	for file in `ls explicit/*.mdl`; do \
-	  echo "--> Processing $$file" && \
-	  $(SIMPORT) $$file && \
-	  echo "<-- $$file done"; \
-	done
-	for file in `ls explicitextras/*.mdl`; do \
-	  echo "--> Processing $$file" && \
-	  $(SIMPORT) $$file && \
-	  echo "<-- $$file done"; \
+	for dir in $(TEST_SUBDIRS); do \
+	  for file in `ls $$dir/*.mdl`; do \
+	    echo "--> Processing $$file" && \
+	    $(SIMPORT) $$file && \
+	    echo "<-- $$file done"; \
+	  done; \
 	done
 
 clean::
@@ -52,4 +101,6 @@ clean::
 	$(RM) mdl_implicit_list mdl_explicit_list
 
 clean-all::
-	$(RM) explicit/*.sci
+	for dir in $(TEST_SUBDIRS); do \
+	  $(RM) $$dir/*.sci; \
+	done
