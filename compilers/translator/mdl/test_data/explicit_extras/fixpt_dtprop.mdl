@@ -1,0 +1,3401 @@
+# $Revision: 1.1.6.2.6.1 $
+Library {
+  Name			  "fixpt_dtprop"
+  Version		  7.9
+  MdlSubVersion		  0
+  SavedCharacterEncoding  "US-ASCII"
+  LibraryType		  "BlockLibrary"
+  SaveDefaultBlockParams  on
+  LockLinksToLibrary	  on
+  ScopeRefreshTime	  0.035000
+  OverrideScopeRefreshTime on
+  DisableAllScopes	  off
+  FPTRunName		  "Run 1"
+  MaxMDLFileLineLength	  120
+  Created		  "Fri Jun 16 17:37:51 2000"
+  Creator		  "The MathWorks Inc."
+  UpdateHistory		  "UpdateHistoryNever"
+  ModifiedDateFormat	  "%<Auto>"
+  LastModifiedDate	  "Thu Dec 29 04:46:48 2011"
+  RTWModifiedTimeStamp	  247034808
+  ModelVersionFormat	  "1.%<AutoIncrement:33>"
+  ConfigurationManager	  "none"
+  SampleTimeColors	  off
+  SampleTimeAnnotations	  off
+  LibraryLinkDisplay	  "none"
+  WideLines		  off
+  ShowLineDimensions	  off
+  ShowPortDataTypes	  off
+  ShowDesignRanges	  off
+  ShowLoopsOnError	  on
+  IgnoreBidirectionalLines off
+  ShowStorageClass	  off
+  ShowTestPointIcons	  on
+  ShowSignalResolutionIcons on
+  ShowViewerIcons	  on
+  SortedOrder		  off
+  ExecutionContextIcon	  off
+  ShowLinearizationAnnotations on
+  BlockNameDataTip	  off
+  BlockParametersDataTip  off
+  BlockDescriptionStringDataTip	off
+  ToolBar		  on
+  StatusBar		  off
+  BrowserShowLibraryLinks off
+  BrowserLookUnderMasks	  off
+  SimulationMode	  "normal"
+  LinearizationMsg	  "none"
+  Profile		  off
+  ParamWorkspaceSource	  "MATLABWorkspace"
+  RecordCoverage	  off
+  CovSaveName		  "covdata"
+  CovMetricSettings	  "dw"
+  CovNameIncrementing	  off
+  CovHtmlReporting	  on
+  CovForceBlockReductionOff on
+  covSaveCumulativeToWorkspaceVar on
+  CovSaveSingleToWorkspaceVar on
+  CovCumulativeReport	  off
+  CovReportOnPause	  on
+  CovModelRefEnable	  "Off"
+  CovExternalEMLEnable	  off
+  ExtModeBatchMode	  off
+  ExtModeEnableFloating	  on
+  ExtModeTrigType	  "manual"
+  ExtModeTrigMode	  "normal"
+  ExtModeTrigPort	  "1"
+  ExtModeTrigElement	  "any"
+  ExtModeTrigDuration	  1000
+  ExtModeTrigDurationFloating "auto"
+  ExtModeTrigHoldOff	  0
+  ExtModeTrigDelay	  0
+  ExtModeTrigDirection	  "rising"
+  ExtModeTrigLevel	  0
+  ExtModeArchiveMode	  "off"
+  ExtModeAutoIncOneShot	  off
+  ExtModeIncDirWhenArm	  off
+  ExtModeAddSuffixToVar	  off
+  ExtModeWriteAllDataToWs off
+  ExtModeArmWhenConnect	  on
+  ExtModeSkipDownloadWhenConnect off
+  ExtModeLogAll		  on
+  ExtModeAutoUpdateStatusClock off
+  ShowModelReferenceBlockVersion off
+  ShowModelReferenceBlockIO off
+  Array {
+    Type		    "Handle"
+    Dimension		    1
+    Simulink.ConfigSet {
+      $ObjectID		      1
+      Version		      "1.12.0"
+      Array {
+	Type			"Handle"
+	Dimension		8
+	Simulink.SolverCC {
+	  $ObjectID		  2
+	  Version		  "1.12.0"
+	  StartTime		  "0.0"
+	  StopTime		  "10.0"
+	  AbsTol		  "auto"
+	  FixedStep		  "auto"
+	  InitialStep		  "auto"
+	  MaxNumMinSteps	  "-1"
+	  MaxOrder		  5
+	  ZcThreshold		  "auto"
+	  ConsecutiveZCsStepRelTol "10*128*eps"
+	  MaxConsecutiveZCs	  "1000"
+	  ExtrapolationOrder	  4
+	  NumberNewtonIterations  1
+	  MaxStep		  "auto"
+	  MinStep		  "auto"
+	  MaxConsecutiveMinStep	  "1"
+	  RelTol		  "1e-3"
+	  SolverMode		  "SingleTasking"
+	  EnableConcurrentExecution off
+	  ConcurrentTasks	  off
+	  Solver		  "ode45"
+	  SolverName		  "ode45"
+	  SolverJacobianMethodControl "auto"
+	  ShapePreserveControl	  "DisableAll"
+	  ZeroCrossControl	  "UseLocalSettings"
+	  ZeroCrossAlgorithm	  "Nonadaptive"
+	  AlgebraicLoopSolver	  "TrustRegion"
+	  SolverResetMethod	  "Fast"
+	  PositivePriorityOrder	  off
+	  AutoInsertRateTranBlk	  off
+	  SampleTimeConstraint	  "Unconstrained"
+	  InsertRTBMode		  "Whenever possible"
+	}
+	Simulink.DataIOCC {
+	  $ObjectID		  3
+	  Version		  "1.12.0"
+	  Decimation		  "1"
+	  ExternalInput		  "[t, u]"
+	  FinalStateName	  "xFinal"
+	  InitialState		  "xInitial"
+	  LimitDataPoints	  on
+	  MaxDataPoints		  "1000"
+	  LoadExternalInput	  off
+	  LoadInitialState	  off
+	  SaveFinalState	  off
+	  SaveCompleteFinalSimState off
+	  SaveFormat		  "Array"
+	  SignalLoggingSaveFormat "ModelDataLogs"
+	  SaveOutput		  on
+	  SaveState		  off
+	  SignalLogging		  on
+	  DSMLogging		  on
+	  InspectSignalLogs	  off
+	  SaveTime		  on
+	  ReturnWorkspaceOutputs  off
+	  StateSaveName		  "xout"
+	  TimeSaveName		  "tout"
+	  OutputSaveName	  "yout"
+	  SignalLoggingName	  "logsout"
+	  DSMLoggingName	  "dsmout"
+	  OutputOption		  "RefineOutputTimes"
+	  OutputTimes		  "[]"
+	  ReturnWorkspaceOutputsName "out"
+	  Refine		  "1"
+	}
+	Simulink.OptimizationCC {
+	  $ObjectID		  4
+	  Version		  "1.12.0"
+	  Array {
+	    Type		    "Cell"
+	    Dimension		    8
+	    Cell		    "BooleansAsBitfields"
+	    Cell		    "PassReuseOutputArgsAs"
+	    Cell		    "PassReuseOutputArgsThreshold"
+	    Cell		    "ZeroExternalMemoryAtStartup"
+	    Cell		    "ZeroInternalMemoryAtStartup"
+	    Cell		    "OptimizeModelRefInitCode"
+	    Cell		    "NoFixptDivByZeroProtection"
+	    Cell		    "UseSpecifiedMinMax"
+	    PropName		    "DisabledProps"
+	  }
+	  BlockReduction	  off
+	  BooleanDataType	  off
+	  ConditionallyExecuteInputs on
+	  InlineParams		  off
+	  UseIntDivNetSlope	  off
+	  UseFloatMulNetSlope	  off
+	  UseSpecifiedMinMax	  off
+	  InlineInvariantSignals  off
+	  OptimizeBlockIOStorage  on
+	  BufferReuse		  on
+	  EnhancedBackFolding	  off
+	  StrengthReduction	  off
+	  ExpressionFolding	  on
+	  BooleansAsBitfields	  off
+	  BitfieldContainerType	  "uint_T"
+	  EnableMemcpy		  on
+	  MemcpyThreshold	  64
+	  PassReuseOutputArgsAs	  "Structure reference"
+	  ExpressionDepthLimit	  2147483647
+	  FoldNonRolledExpr	  on
+	  LocalBlockOutputs	  on
+	  RollThreshold		  5
+	  SystemCodeInlineAuto	  off
+	  StateBitsets		  off
+	  DataBitsets		  off
+	  UseTempVars		  off
+	  ZeroExternalMemoryAtStartup on
+	  ZeroInternalMemoryAtStartup on
+	  InitFltsAndDblsToZero	  off
+	  NoFixptDivByZeroProtection off
+	  EfficientFloat2IntCast  off
+	  EfficientMapNaN2IntZero on
+	  OptimizeModelRefInitCode off
+	  LifeSpan		  "inf"
+	  MaxStackSize		  "Inherit from target"
+	  BufferReusableBoundary  on
+	  SimCompilerOptimization "Off"
+	  AccelVerboseBuild	  off
+	  ParallelExecutionInRapidAccelerator on
+	}
+	Simulink.DebuggingCC {
+	  $ObjectID		  5
+	  Version		  "1.12.0"
+	  RTPrefix		  "error"
+	  ConsistencyChecking	  "none"
+	  ArrayBoundsChecking	  "none"
+	  SignalInfNanChecking	  "none"
+	  SignalRangeChecking	  "none"
+	  ReadBeforeWriteMsg	  "UseLocalSettings"
+	  WriteAfterWriteMsg	  "UseLocalSettings"
+	  WriteAfterReadMsg	  "UseLocalSettings"
+	  AlgebraicLoopMsg	  "warning"
+	  ArtificialAlgebraicLoopMsg "warning"
+	  SaveWithDisabledLinksMsg "warning"
+	  SaveWithParameterizedLinksMsg	"none"
+	  CheckSSInitialOutputMsg on
+	  UnderspecifiedInitializationDetection	"Classic"
+	  MergeDetectMultiDrivingBlocksExec "none"
+	  CheckExecutionContextPreStartOutputMsg off
+	  CheckExecutionContextRuntimeOutputMsg	off
+	  SignalResolutionControl "TryResolveAllWithWarning"
+	  BlockPriorityViolationMsg "warning"
+	  MinStepSizeMsg	  "warning"
+	  TimeAdjustmentMsg	  "none"
+	  MaxConsecutiveZCsMsg	  "error"
+	  MaskedZcDiagnostic	  "warning"
+	  IgnoredZcDiagnostic	  "warning"
+	  SolverPrmCheckMsg	  "none"
+	  InheritedTsInSrcMsg	  "warning"
+	  DiscreteInheritContinuousMsg "warning"
+	  MultiTaskDSMMsg	  "warning"
+	  MultiTaskCondExecSysMsg "none"
+	  MultiTaskRateTransMsg	  "error"
+	  SingleTaskRateTransMsg  "none"
+	  TasksWithSamePriorityMsg "warning"
+	  SigSpecEnsureSampleTimeMsg "warning"
+	  CheckMatrixSingularityMsg "none"
+	  IntegerOverflowMsg	  "warning"
+	  Int32ToFloatConvMsg	  "warning"
+	  ParameterDowncastMsg	  "error"
+	  ParameterOverflowMsg	  "error"
+	  ParameterUnderflowMsg	  "none"
+	  ParameterPrecisionLossMsg "warning"
+	  ParameterTunabilityLossMsg "warning"
+	  FixptConstUnderflowMsg  "none"
+	  FixptConstOverflowMsg	  "none"
+	  FixptConstPrecisionLossMsg "none"
+	  UnderSpecifiedDataTypeMsg "none"
+	  UnnecessaryDatatypeConvMsg "none"
+	  VectorMatrixConversionMsg "none"
+	  InvalidFcnCallConnMsg	  "error"
+	  FcnCallInpInsideContextMsg "Enable All"
+	  SignalLabelMismatchMsg  "none"
+	  UnconnectedInputMsg	  "warning"
+	  UnconnectedOutputMsg	  "warning"
+	  UnconnectedLineMsg	  "warning"
+	  SFcnCompatibilityMsg	  "none"
+	  FrameProcessingCompatibilityMsg "warning"
+	  UniqueDataStoreMsg	  "none"
+	  BusObjectLabelMismatch  "warning"
+	  RootOutportRequireBusObject "warning"
+	  AssertControl		  "UseLocalSettings"
+	  EnableOverflowDetection off
+	  ModelReferenceIOMsg	  "none"
+	  ModelReferenceMultiInstanceNormalModeStructChecksumCheck "error"
+	  ModelReferenceVersionMismatchMessage "none"
+	  ModelReferenceIOMismatchMessage "none"
+	  ModelReferenceCSMismatchMessage "none"
+	  UnknownTsInhSupMsg	  "warning"
+	  ModelReferenceDataLoggingMessage "warning"
+	  ModelReferenceSymbolNameMessage "warning"
+	  ModelReferenceExtraNoncontSigs "error"
+	  StateNameClashWarn	  "warning"
+	  SimStateInterfaceChecksumMismatchMsg "warning"
+	  SimStateOlderReleaseMsg "error"
+	  InitInArrayFormatMsg	  "warning"
+	  StrictBusMsg		  "None"
+	  BusNameAdapt		  "WarnAndRepair"
+	  NonBusSignalsTreatedAsBus "none"
+	  LoggingUnavailableSignals "error"
+	  BlockIODiagnostic	  "none"
+	  SFUnusedDataAndEventsDiag "warning"
+	  SFUnexpectedBacktrackingDiag "warning"
+	  SFInvalidInputDataAccessInChartInitDiag "warning"
+	  SFNoUnconditionalDefaultTransitionDiag "warning"
+	  SFTransitionOutsideNaturalParentDiag "warning"
+	  SFUnconditionalTransitionShadowingDiag "warning"
+	}
+	Simulink.HardwareCC {
+	  $ObjectID		  6
+	  Version		  "1.12.0"
+	  ProdBitPerChar	  8
+	  ProdBitPerShort	  16
+	  ProdBitPerInt		  32
+	  ProdBitPerLong	  32
+	  ProdBitPerFloat	  32
+	  ProdBitPerDouble	  64
+	  ProdBitPerPointer	  32
+	  ProdLargestAtomicInteger "Char"
+	  ProdLargestAtomicFloat  "None"
+	  ProdIntDivRoundTo	  "Undefined"
+	  ProdEndianess		  "Unspecified"
+	  ProdWordSize		  32
+	  ProdShiftRightIntArith  on
+	  ProdHWDeviceType	  "32-bit Generic"
+	  TargetBitPerChar	  8
+	  TargetBitPerShort	  16
+	  TargetBitPerInt	  32
+	  TargetBitPerLong	  32
+	  TargetBitPerFloat	  32
+	  TargetBitPerDouble	  64
+	  TargetBitPerPointer	  32
+	  TargetLargestAtomicInteger "Char"
+	  TargetLargestAtomicFloat "None"
+	  TargetShiftRightIntArith on
+	  TargetIntDivRoundTo	  "Undefined"
+	  TargetEndianess	  "Unspecified"
+	  TargetWordSize	  32
+	  TargetTypeEmulationWarnSuppressLevel 0
+	  TargetPreprocMaxBitsSint 32
+	  TargetPreprocMaxBitsUint 32
+	  TargetHWDeviceType	  "Specified"
+	  TargetUnknown		  on
+	  ProdEqTarget		  on
+	}
+	Simulink.ModelReferenceCC {
+	  $ObjectID		  7
+	  Version		  "1.12.0"
+	  UpdateModelReferenceTargets "IfOutOfDateOrStructuralChange"
+	  CheckModelReferenceTargetMessage "error"
+	  EnableParallelModelReferenceBuilds off
+	  ParallelModelReferenceErrorOnInvalidPool on
+	  ParallelModelReferenceMATLABWorkerInit "None"
+	  ModelReferenceNumInstancesAllowed "Multi"
+	  PropagateVarSize	  "Infer from blocks in model"
+	  ModelReferencePassRootInputsByReference on
+	  ModelReferenceMinAlgLoopOccurrences off
+	  PropagateSignalLabelsOutOfModel off
+	  SupportModelReferenceSimTargetCustomCode off
+	}
+	Simulink.SFSimCC {
+	  $ObjectID		  8
+	  Version		  "1.12.0"
+	  SFSimEnableDebug	  on
+	  SFSimOverflowDetection  on
+	  SFSimEcho		  on
+	  SimBlas		  on
+	  SimCtrlC		  on
+	  SimExtrinsic		  on
+	  SimIntegrity		  on
+	  SimUseLocalCustomCode	  off
+	  SimParseCustomCode	  on
+	  SimBuildMode		  "sf_incremental_build"
+	}
+	Simulink.RTWCC {
+	  $BackupClass		  "Simulink.RTWCC"
+	  $ObjectID		  9
+	  Version		  "1.12.0"
+	  Array {
+	    Type		    "Cell"
+	    Dimension		    8
+	    Cell		    "IncludeHyperlinkInReport"
+	    Cell		    "GenerateTraceInfo"
+	    Cell		    "GenerateTraceReport"
+	    Cell		    "GenerateTraceReportSl"
+	    Cell		    "GenerateTraceReportSf"
+	    Cell		    "GenerateTraceReportEml"
+	    Cell		    "GenerateSLWebview"
+	    Cell		    "GenerateCodeMetricsReport"
+	    PropName		    "DisabledProps"
+	  }
+	  SystemTargetFile	  "grt.tlc"
+	  GenCodeOnly		  off
+	  MakeCommand		  "make_rtw"
+	  GenerateMakefile	  on
+	  TemplateMakefile	  "grt_default_tmf"
+	  GenerateReport	  off
+	  SaveLog		  off
+	  RTWVerbose		  on
+	  RetainRTWFile		  off
+	  ProfileTLC		  off
+	  TLCDebug		  off
+	  TLCCoverage		  off
+	  TLCAssert		  off
+	  ProcessScriptMode	  "Default"
+	  ConfigurationMode	  "Optimized"
+	  ConfigAtBuild		  off
+	  RTWUseLocalCustomCode	  off
+	  RTWUseSimCustomCode	  off
+	  IncludeHyperlinkInReport off
+	  LaunchReport		  off
+	  TargetLang		  "C"
+	  IncludeBusHierarchyInRTWFileBlockHierarchyMap	off
+	  IncludeERTFirstTime	  on
+	  GenerateTraceInfo	  off
+	  GenerateTraceReport	  off
+	  GenerateTraceReportSl	  off
+	  GenerateTraceReportSf	  off
+	  GenerateTraceReportEml  off
+	  GenerateCodeInfo	  off
+	  GenerateWebview	  off
+	  GenerateCodeMetricsReport off
+	  GenerateCodeReplacementReport	off
+	  RTWCompilerOptimization "Off"
+	  CheckMdlBeforeBuild	  "Off"
+	  CustomRebuildMode	  "OnUpdate"
+	  Array {
+	    Type		    "Handle"
+	    Dimension		    2
+	    Simulink.CodeAppCC {
+	      $ObjectID		      10
+	      Version		      "1.12.0"
+	      Array {
+		Type			"Cell"
+		Dimension		21
+		Cell			"IgnoreCustomStorageClasses"
+		Cell			"IgnoreTestpoints"
+		Cell			"InsertBlockDesc"
+		Cell			"InsertPolySpaceComments"
+		Cell			"SFDataObjDesc"
+		Cell			"MATLABFcnDesc"
+		Cell			"SimulinkDataObjDesc"
+		Cell			"DefineNamingRule"
+		Cell			"SignalNamingRule"
+		Cell			"ParamNamingRule"
+		Cell			"InlinedPrmAccess"
+		Cell			"CustomSymbolStr"
+		Cell			"CustomSymbolStrGlobalVar"
+		Cell			"CustomSymbolStrType"
+		Cell			"CustomSymbolStrField"
+		Cell			"CustomSymbolStrFcn"
+		Cell			"CustomSymbolStrFcnArg"
+		Cell			"CustomSymbolStrBlkIO"
+		Cell			"CustomSymbolStrTmpVar"
+		Cell			"CustomSymbolStrMacro"
+		Cell			"ReqsInCode"
+		PropName		"DisabledProps"
+	      }
+	      ForceParamTrailComments off
+	      GenerateComments	      on
+	      IgnoreCustomStorageClasses on
+	      IgnoreTestpoints	      off
+	      IncHierarchyInIds	      off
+	      MaxIdLength	      31
+	      PreserveName	      off
+	      PreserveNameWithParent  off
+	      ShowEliminatedStatement off
+	      IncAutoGenComments      off
+	      SimulinkDataObjDesc     off
+	      SFDataObjDesc	      off
+	      MATLABFcnDesc	      off
+	      IncDataTypeInIds	      off
+	      MangleLength	      1
+	      CustomSymbolStrGlobalVar "$R$N$M"
+	      CustomSymbolStrType     "$N$R$M"
+	      CustomSymbolStrField    "$N$M"
+	      CustomSymbolStrFcn      "$R$N$M$F"
+	      CustomSymbolStrFcnArg   "rt$I$N$M"
+	      CustomSymbolStrBlkIO    "rtb_$N$M"
+	      CustomSymbolStrTmpVar   "$N$M"
+	      CustomSymbolStrMacro    "$R$N$M"
+	      DefineNamingRule	      "None"
+	      ParamNamingRule	      "None"
+	      SignalNamingRule	      "None"
+	      InsertBlockDesc	      off
+	      InsertPolySpaceComments off
+	      SimulinkBlockComments   on
+	      MATLABSourceComments    off
+	      EnableCustomComments    off
+	      InlinedPrmAccess	      "Literals"
+	      ReqsInCode	      off
+	      UseSimReservedNames     off
+	    }
+	    Simulink.GRTTargetCC {
+	      $BackupClass	      "Simulink.TargetCC"
+	      $ObjectID		      11
+	      Version		      "1.12.0"
+	      Array {
+		Type			"Cell"
+		Dimension		16
+		Cell			"GeneratePreprocessorConditionals"
+		Cell			"IncludeMdlTerminateFcn"
+		Cell			"CombineOutputUpdateFcns"
+		Cell			"SuppressErrorStatus"
+		Cell			"ERTCustomFileBanners"
+		Cell			"GenerateSampleERTMain"
+		Cell			"GenerateTestInterfaces"
+		Cell			"ModelStepFunctionPrototypeControlCompliant"
+		Cell			"CPPClassGenCompliant"
+		Cell			"MultiInstanceERTCode"
+		Cell			"PurelyIntegerCode"
+		Cell			"SupportComplex"
+		Cell			"SupportAbsoluteTime"
+		Cell			"SupportContinuousTime"
+		Cell			"SupportNonInlinedSFcns"
+		Cell			"PortableWordSizes"
+		PropName		"DisabledProps"
+	      }
+	      TargetFcnLib	      "ansi_tfl_table_tmw.mat"
+	      TargetLibSuffix	      ""
+	      TargetPreCompLibLocation ""
+	      CodeReplacementLibrary  "ANSI_C"
+	      UtilityFuncGeneration   "Auto"
+	      ERTMultiwordTypeDef     "System defined"
+	      CodeExecutionProfiling  off
+	      ERTMultiwordLength      256
+	      MultiwordLength	      2048
+	      GenerateFullHeader      on
+	      GenerateSampleERTMain   off
+	      GenerateTestInterfaces  off
+	      IsPILTarget	      off
+	      ModelReferenceCompliant on
+	      ParMdlRefBuildCompliant on
+	      CompOptLevelCompliant   on
+	      ConcurrentExecutionCompliant on
+	      IncludeMdlTerminateFcn  on
+	      GeneratePreprocessorConditionals "Disable all"
+	      CombineOutputUpdateFcns off
+	      CombineSignalStateStructs	off
+	      SuppressErrorStatus     off
+	      ERTFirstTimeCompliant   off
+	      IncludeFileDelimiter    "Auto"
+	      ERTCustomFileBanners    off
+	      SupportAbsoluteTime     on
+	      LogVarNameModifier      "rt_"
+	      MatFileLogging	      on
+	      MultiInstanceERTCode    off
+	      SupportNonFinite	      on
+	      SupportComplex	      on
+	      PurelyIntegerCode	      off
+	      SupportContinuousTime   on
+	      SupportNonInlinedSFcns  on
+	      SupportVariableSizeSignals off
+	      EnableShiftOperators    on
+	      ParenthesesLevel	      "Nominal"
+	      PortableWordSizes	      off
+	      ModelStepFunctionPrototypeControlCompliant off
+	      CPPClassGenCompliant    off
+	      AutosarCompliant	      off
+	      GRTInterface	      on
+	      UseMalloc		      off
+	      ExtMode		      off
+	      ExtModeStaticAlloc      off
+	      ExtModeTesting	      off
+	      ExtModeStaticAllocSize  1000000
+	      ExtModeTransport	      0
+	      ExtModeMexFile	      "ext_comm"
+	      ExtModeIntrfLevel	      "Level1"
+	      RTWCAPISignals	      off
+	      RTWCAPIParams	      off
+	      RTWCAPIStates	      off
+	      RTWCAPIRootIO	      off
+	      GenerateASAP2	      off
+	    }
+	    PropName		    "Components"
+	  }
+	}
+	PropName		"Components"
+      }
+      Name		      "Configuration"
+      CurrentDlgPage	      "Solver"
+      ConfigPrmDlgPosition     [ 511, 233, 1391, 863 ] 
+    }
+    PropName		    "ConfigurationSets"
+  }
+  ExplicitPartitioning	  off
+  BlockDefaults {
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    NamePlacement	    "normal"
+    FontName		    "MS Sans Serif"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+    ShowName		    on
+    BlockRotation	    0
+    BlockMirror		    off
+  }
+  AnnotationDefaults {
+    HorizontalAlignment	    "center"
+    VerticalAlignment	    "middle"
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    FontName		    "MS Sans Serif"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+    UseDisplayTextAsClickCallback off
+  }
+  LineDefaults {
+    FontName		    "MS Sans Serif"
+    FontSize		    9
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+  }
+  BlockParameterDefaults {
+    Block {
+      BlockType		      Ground
+    }
+    Block {
+      BlockType		      Inport
+      Port		      "1"
+      OutputFunctionCall      off
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: auto"
+      LockScale		      off
+      BusOutputAsStruct	      off
+      PortDimensions	      "-1"
+      VarSizeSig	      "Inherit"
+      SampleTime	      "-1"
+      SignalType	      "auto"
+      SamplingMode	      "auto"
+      LatchByDelayingOutsideSignal off
+      LatchInputForFeedbackSignals off
+      Interpolate	      on
+    }
+    Block {
+      BlockType		      Outport
+      Port		      "1"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: auto"
+      LockScale		      off
+      BusOutputAsStruct	      off
+      PortDimensions	      "-1"
+      VarSizeSig	      "Inherit"
+      SampleTime	      "-1"
+      SignalType	      "auto"
+      SamplingMode	      "auto"
+      SourceOfInitialOutputValue "Dialog"
+      OutputWhenDisabled      "held"
+      InitialOutput	      "[]"
+    }
+    Block {
+      BlockType		      SubSystem
+      ShowPortLabels	      "FromPortIcon"
+      Permissions	      "ReadWrite"
+      PermitHierarchicalResolution "All"
+      TreatAsAtomicUnit	      off
+      CheckFcnCallInpInsideContextMsg off
+      SystemSampleTime	      "-1"
+      RTWFcnNameOpts	      "Auto"
+      RTWFileNameOpts	      "Auto"
+      RTWMemSecFuncInitTerm   "Inherit from model"
+      RTWMemSecFuncExecute    "Inherit from model"
+      RTWMemSecDataConstants  "Inherit from model"
+      RTWMemSecDataInternal   "Inherit from model"
+      RTWMemSecDataParameters "Inherit from model"
+      SimViewingDevice	      off
+      DataTypeOverride	      "UseLocalSettings"
+      DataTypeOverrideAppliesTo	"AllNumericTypes"
+      MinMaxOverflowLogging   "UseLocalSettings"
+      SFBlockType	      "NONE"
+      Variant		      off
+      GeneratePreprocessorConditionals off
+    }
+  }
+  System {
+    Name		    "fixpt_dtprop"
+    Location		    [326, 61, 865, 708]
+    Open		    on
+    ModelBrowserVisibility  off
+    ModelBrowserWidth	    200
+    ScreenColor		    "white"
+    PaperOrientation	    "landscape"
+    PaperPositionMode	    "auto"
+    PaperType		    "usletter"
+    PaperUnits		    "inches"
+    TiledPaperMargins	    [0.500000, 0.500000, 0.500000, 0.500000]
+    TiledPageScale	    1
+    ShowPageBoundaries	    off
+    ZoomFactor		    "100"
+    ReportName		    "simulink-default.rpt"
+    SIDHighWatermark	    "124"
+    Block {
+      BlockType		      SubSystem
+      Name		      "Data Type Police\nBoth Signed or\nBoth Unsigned"
+      SID		      "1"
+      Ports		      [2]
+      Position		      [290, 549, 325, 596]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      System {
+	Name			"Data Type Police\nBoth Signed or\nBoth Unsigned"
+	Location		[631, 399, 1220, 761]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "U1"
+	  SID			  "2"
+	  Position		  [15, 23, 45, 37]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "U2"
+	  SID			  "3"
+	  Position		  [15, 193, 45, 207]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "Force any float to Double\neverything else to 8 bits\nwith nominal scaling\nbut signed or unsigned like r"
+	  "ef"
+	  SID			  "4"
+	  Ports			  [3]
+	  Position		  [120, 15, 195, 115]
+	  LibraryVersion	  "1.255"
+	  FontName		  "Helvetica"
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nPropagation"
+	  SourceType		  "Data Type Propagation"
+	  PropDataTypeMode	  "Inherit via propagation rule"
+	  PropDataType		  "ufix(8)"
+	  IfRefDouble		  "double"
+	  IfRefSingle		  "double"
+	  IsSigned		  "IsSigned1"
+	  NumBitsBase		  "NumBits1"
+	  NumBitsMult		  "0"
+	  NumBitsAdd		  "8"
+	  NumBitsAllowFinal	  "1:128"
+	  PropScalingMode	  "Specify via dialog"
+	  PropScaling		  "1"
+	  ValuesUsedBestPrec	  "[5 -7]"
+	  SlopeBase		  "Slope1"
+	  SlopeMult		  "0"
+	  SlopeAdd		  "1"
+	  BiasBase		  "Bias1"
+	  BiasMult		  "1"
+	  BiasAdd		  "0"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "Force any float to Double\neverything else to 8 bits\nwith nominal scaling\nbut signed or unsigned like r"
+	  "ef1"
+	  SID			  "5"
+	  Ports			  [3]
+	  Position		  [120, 185, 195, 285]
+	  LibraryVersion	  "1.255"
+	  FontName		  "Helvetica"
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nPropagation"
+	  SourceType		  "Data Type Propagation"
+	  PropDataTypeMode	  "Inherit via propagation rule"
+	  PropDataType		  "ufix(8)"
+	  IfRefDouble		  "double"
+	  IfRefSingle		  "double"
+	  IsSigned		  "IsSigned1"
+	  NumBitsBase		  "NumBits1"
+	  NumBitsMult		  "0"
+	  NumBitsAdd		  "8"
+	  NumBitsAllowFinal	  "1:128"
+	  PropScalingMode	  "Specify via dialog"
+	  PropScaling		  "1"
+	  ValuesUsedBestPrec	  "[5 -7]"
+	  SlopeBase		  "Slope1"
+	  SlopeMult		  "0"
+	  SlopeAdd		  "1"
+	  BiasBase		  "Bias1"
+	  BiasMult		  "1"
+	  BiasAdd		  "0"
+	}
+	Block {
+	  BlockType		  Ground
+	  Name			  "Ground"
+	  SID			  "6"
+	  Position		  [15, 90, 35, 110]
+	  FontName		  "Helvetica"
+	}
+	Line {
+	  SrcBlock		  "U1"
+	  SrcPort		  1
+	  Points		  [40, 0]
+	  Branch {
+	    DstBlock		    "Force any float to Double\neverything else to 8 bits\nwith nominal scaling\nbut signed or unsigned"
+	    " like ref"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 35]
+	    DstBlock		    "Force any float to Double\neverything else to 8 bits\nwith nominal scaling\nbut signed or unsigned"
+	    " like ref"
+	    DstPort		    2
+	  }
+	}
+	Line {
+	  SrcBlock		  "Ground"
+	  SrcPort		  1
+	  Points		  [35, 0]
+	  Branch {
+	    Points		    [0, 170]
+	    DstBlock		    "Force any float to Double\neverything else to 8 bits\nwith nominal scaling\nbut signed or unsigned"
+	    " like ref1"
+	    DstPort		    3
+	  }
+	  Branch {
+	    DstBlock		    "Force any float to Double\neverything else to 8 bits\nwith nominal scaling\nbut signed or unsigned"
+	    " like ref"
+	    DstPort		    3
+	  }
+	}
+	Line {
+	  SrcBlock		  "U2"
+	  SrcPort		  1
+	  Points		  [0, 0; 45, 0]
+	  Branch {
+	    Points		    [0, 35]
+	    DstBlock		    "Force any float to Double\neverything else to 8 bits\nwith nominal scaling\nbut signed or unsigned"
+	    " like ref1"
+	    DstPort		    2
+	  }
+	  Branch {
+	    DstBlock		    "Force any float to Double\neverything else to 8 bits\nwith nominal scaling\nbut signed or unsigned"
+	    " like ref1"
+	    DstPort		    1
+	  }
+	}
+	Annotation {
+	  SID			  "118"
+	  Name			  "Ignores Floating Point Types"
+	  Position		  [413, 165]
+	  FontSize		  18
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Data Type Police\nEqual Biases"
+      SID		      "7"
+      Ports		      [2]
+      Position		      [190, 449, 225, 496]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      System {
+	Name			"Data Type Police\nEqual Biases"
+	Location		[619, 399, 1231, 740]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "U1"
+	  SID			  "8"
+	  Position		  [15, 23, 45, 37]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "U2"
+	  SID			  "9"
+	  Position		  [15, 178, 45, 192]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Ground
+	  Name			  "Ground"
+	  SID			  "10"
+	  Position		  [15, 90, 35, 110]
+	  FontName		  "Helvetica"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "Put Reference Bias \nOn a ufix(8) with Slope 1.0"
+	  SID			  "11"
+	  Ports			  [3]
+	  Position		  [120, 15, 195, 115]
+	  LibraryVersion	  "1.255"
+	  FontName		  "Helvetica"
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nPropagation"
+	  SourceType		  "Data Type Propagation"
+	  PropDataTypeMode	  "Specify via dialog"
+	  PropDataType		  "ufix(8)"
+	  IfRefDouble		  "double"
+	  IfRefSingle		  "double"
+	  IsSigned		  "IsSigned1"
+	  NumBitsBase		  "NumBits1"
+	  NumBitsMult		  "1"
+	  NumBitsAdd		  "0"
+	  NumBitsAllowFinal	  "1:128"
+	  PropScalingMode	  "Inherit via propagation rule"
+	  PropScaling		  "2^-10"
+	  ValuesUsedBestPrec	  "[5 -7]"
+	  SlopeBase		  "Slope1"
+	  SlopeMult		  "0"
+	  SlopeAdd		  "1"
+	  BiasBase		  "Bias1"
+	  BiasMult		  "1"
+	  BiasAdd		  "0"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "Put Reference Bias \nOn a ufix(8) with Slope 1.0  b"
+	  SID			  "12"
+	  Ports			  [3]
+	  Position		  [125, 170, 200, 270]
+	  LibraryVersion	  "1.255"
+	  FontName		  "Helvetica"
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nPropagation"
+	  SourceType		  "Data Type Propagation"
+	  PropDataTypeMode	  "Specify via dialog"
+	  PropDataType		  "ufix(8)"
+	  IfRefDouble		  "double"
+	  IfRefSingle		  "double"
+	  IsSigned		  "IsSigned1"
+	  NumBitsBase		  "NumBits1"
+	  NumBitsMult		  "1"
+	  NumBitsAdd		  "0"
+	  NumBitsAllowFinal	  "1:128"
+	  PropScalingMode	  "Inherit via propagation rule"
+	  PropScaling		  "2^-10"
+	  ValuesUsedBestPrec	  "[5 -7]"
+	  SlopeBase		  "Slope1"
+	  SlopeMult		  "0"
+	  SlopeAdd		  "1"
+	  BiasBase		  "Bias1"
+	  BiasMult		  "1"
+	  BiasAdd		  "0"
+	}
+	Line {
+	  SrcBlock		  "U1"
+	  SrcPort		  1
+	  Points		  [40, 0]
+	  Branch {
+	    Points		    [0, 35]
+	    DstBlock		    "Put Reference Bias \nOn a ufix(8) with Slope 1.0"
+	    DstPort		    2
+	  }
+	  Branch {
+	    DstBlock		    "Put Reference Bias \nOn a ufix(8) with Slope 1.0"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "Ground"
+	  SrcPort		  1
+	  Points		  [35, 0]
+	  Branch {
+	    Points		    [0, 155]
+	    DstBlock		    "Put Reference Bias \nOn a ufix(8) with Slope 1.0  b"
+	    DstPort		    3
+	  }
+	  Branch {
+	    DstBlock		    "Put Reference Bias \nOn a ufix(8) with Slope 1.0"
+	    DstPort		    3
+	  }
+	}
+	Line {
+	  SrcBlock		  "U2"
+	  SrcPort		  1
+	  Points		  [45, 0]
+	  Branch {
+	    Points		    [0, 35]
+	    DstBlock		    "Put Reference Bias \nOn a ufix(8) with Slope 1.0  b"
+	    DstPort		    2
+	  }
+	  Branch {
+	    DstBlock		    "Put Reference Bias \nOn a ufix(8) with Slope 1.0  b"
+	    DstPort		    1
+	  }
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Data Type Police\nEqual Precisions"
+      SID		      "13"
+      Ports		      [2]
+      Position		      [290, 449, 325, 496]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      System {
+	Name			"Data Type Police\nEqual Precisions"
+	Location		[942, 216, 1554, 557]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "U1"
+	  SID			  "14"
+	  Position		  [15, 23, 45, 37]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "U2"
+	  SID			  "15"
+	  Position		  [15, 178, 45, 192]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Ground
+	  Name			  "Ground"
+	  SID			  "16"
+	  Position		  [15, 90, 35, 110]
+	  FontName		  "Helvetica"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "Put Reference Slope\nOn a ufix(8) with Bias 0.0 a"
+	  SID			  "17"
+	  Ports			  [3]
+	  Position		  [120, 15, 195, 115]
+	  LibraryVersion	  "1.255"
+	  FontName		  "Helvetica"
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nPropagation"
+	  SourceType		  "Data Type Propagation"
+	  PropDataTypeMode	  "Specify via dialog"
+	  PropDataType		  "ufix(8)"
+	  IfRefDouble		  "double"
+	  IfRefSingle		  "double"
+	  IsSigned		  "IsSigned1"
+	  NumBitsBase		  "NumBits1"
+	  NumBitsMult		  "1"
+	  NumBitsAdd		  "0"
+	  NumBitsAllowFinal	  "1:128"
+	  PropScalingMode	  "Inherit via propagation rule"
+	  PropScaling		  "2^-10"
+	  ValuesUsedBestPrec	  "[5 -7]"
+	  SlopeBase		  "Slope1"
+	  SlopeMult		  "1"
+	  SlopeAdd		  "0"
+	  BiasBase		  "Bias1"
+	  BiasMult		  "0"
+	  BiasAdd		  "0"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "Put Reference Slope\nOn a ufix(8) with Bias 0.0 a1"
+	  SID			  "18"
+	  Ports			  [3]
+	  Position		  [125, 170, 200, 270]
+	  LibraryVersion	  "1.255"
+	  FontName		  "Helvetica"
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nPropagation"
+	  SourceType		  "Data Type Propagation"
+	  PropDataTypeMode	  "Specify via dialog"
+	  PropDataType		  "ufix(8)"
+	  IfRefDouble		  "double"
+	  IfRefSingle		  "double"
+	  IsSigned		  "IsSigned1"
+	  NumBitsBase		  "NumBits1"
+	  NumBitsMult		  "1"
+	  NumBitsAdd		  "0"
+	  NumBitsAllowFinal	  "1:128"
+	  PropScalingMode	  "Inherit via propagation rule"
+	  PropScaling		  "2^-10"
+	  ValuesUsedBestPrec	  "[5 -7]"
+	  SlopeBase		  "Slope1"
+	  SlopeMult		  "1"
+	  SlopeAdd		  "0"
+	  BiasBase		  "Bias1"
+	  BiasMult		  "0"
+	  BiasAdd		  "0"
+	}
+	Line {
+	  SrcBlock		  "U2"
+	  SrcPort		  1
+	  Points		  [45, 0]
+	  Branch {
+	    DstBlock		    "Put Reference Slope\nOn a ufix(8) with Bias 0.0 a1"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 35]
+	    DstBlock		    "Put Reference Slope\nOn a ufix(8) with Bias 0.0 a1"
+	    DstPort		    2
+	  }
+	}
+	Line {
+	  SrcBlock		  "Ground"
+	  SrcPort		  1
+	  Points		  [35, 0]
+	  Branch {
+	    DstBlock		    "Put Reference Slope\nOn a ufix(8) with Bias 0.0 a"
+	    DstPort		    3
+	  }
+	  Branch {
+	    Points		    [0, 155]
+	    DstBlock		    "Put Reference Slope\nOn a ufix(8) with Bias 0.0 a1"
+	    DstPort		    3
+	  }
+	}
+	Line {
+	  SrcBlock		  "U1"
+	  SrcPort		  1
+	  Points		  [40, 0]
+	  Branch {
+	    DstBlock		    "Put Reference Slope\nOn a ufix(8) with Bias 0.0 a"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 35]
+	    DstBlock		    "Put Reference Slope\nOn a ufix(8) with Bias 0.0 a"
+	    DstPort		    2
+	  }
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Data Type Police\nNo Bias"
+      SID		      "19"
+      Ports		      [1]
+      Position		      [90, 452, 125, 498]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      System {
+	Name			"Data Type Police\nNo Bias"
+	Location		[590, 391, 1134, 585]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "U"
+	  SID			  "20"
+	  Position		  [50, 33, 80, 47]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nPropagation"
+	  SID			  "21"
+	  Ports			  [3]
+	  Position		  [135, 25, 210, 125]
+	  LibraryVersion	  "1.255"
+	  FontName		  "Helvetica"
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nPropagation"
+	  SourceType		  "Data Type Propagation"
+	  PropDataTypeMode	  "Inherit via propagation rule"
+	  PropDataType		  "sfix(16)"
+	  IfRefDouble		  "double"
+	  IfRefSingle		  "single"
+	  IsSigned		  "IsSigned1"
+	  NumBitsBase		  "NumBits1"
+	  NumBitsMult		  "1"
+	  NumBitsAdd		  "0"
+	  NumBitsAllowFinal	  "1:128"
+	  PropScalingMode	  "Inherit via propagation rule"
+	  PropScaling		  "2^-10"
+	  ValuesUsedBestPrec	  "[5 -7]"
+	  SlopeBase		  "Slope1"
+	  SlopeMult		  "1"
+	  SlopeAdd		  "0"
+	  BiasBase		  "Bias1"
+	  BiasMult		  "0"
+	  BiasAdd		  "0"
+	}
+	Line {
+	  SrcBlock		  "U"
+	  SrcPort		  1
+	  Points		  [10, 0]
+	  Branch {
+	    Points		    [0, 35]
+	    Branch {
+	      Points		      [0, 35]
+	      DstBlock		      "FixPt\nData Type\nPropagation"
+	      DstPort		      3
+	    }
+	    Branch {
+	      DstBlock		      "FixPt\nData Type\nPropagation"
+	      DstPort		      2
+	    }
+	  }
+	  Branch {
+	    DstBlock		    "FixPt\nData Type\nPropagation"
+	    DstPort		    1
+	  }
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Data Type Police\nNo Floating Point"
+      SID		      "22"
+      Ports		      [1]
+      Position		      [390, 452, 425, 498]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      System {
+	Name			"Data Type Police\nNo Floating Point"
+	Location		[629, 401, 1241, 742]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "U1"
+	  SID			  "23"
+	  Position		  [15, 23, 45, 37]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "Force any float to Double\neverything else to uint8"
+	  SID			  "24"
+	  Ports			  [3]
+	  Position		  [120, 15, 195, 115]
+	  LibraryVersion	  "1.255"
+	  FontName		  "Helvetica"
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nPropagation"
+	  SourceType		  "Data Type Propagation"
+	  PropDataTypeMode	  "Inherit via propagation rule"
+	  PropDataType		  "ufix(8)"
+	  IfRefDouble		  "double"
+	  IfRefSingle		  "double"
+	  IsSigned		  "FALSE"
+	  NumBitsBase		  "NumBits1"
+	  NumBitsMult		  "0"
+	  NumBitsAdd		  "8"
+	  NumBitsAllowFinal	  "1:128"
+	  PropScalingMode	  "Specify via dialog"
+	  PropScaling		  "1"
+	  ValuesUsedBestPrec	  "[5 -7]"
+	  SlopeBase		  "Slope1"
+	  SlopeMult		  "0"
+	  SlopeAdd		  "1"
+	  BiasBase		  "Bias1"
+	  BiasMult		  "1"
+	  BiasAdd		  "0"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "Force any float to Single\neverything else to uint8"
+	  SID			  "25"
+	  Ports			  [3]
+	  Position		  [125, 170, 200, 270]
+	  LibraryVersion	  "1.255"
+	  FontName		  "Helvetica"
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nPropagation"
+	  SourceType		  "Data Type Propagation"
+	  PropDataTypeMode	  "Inherit via propagation rule"
+	  PropDataType		  "ufix(8)"
+	  IfRefDouble		  "single"
+	  IfRefSingle		  "single"
+	  IsSigned		  "FALSE"
+	  NumBitsBase		  "NumBits1"
+	  NumBitsMult		  "0"
+	  NumBitsAdd		  "8"
+	  NumBitsAllowFinal	  "1:128"
+	  PropScalingMode	  "Specify via dialog"
+	  PropScaling		  "1"
+	  ValuesUsedBestPrec	  "[5 -7]"
+	  SlopeBase		  "Slope1"
+	  SlopeMult		  "0"
+	  SlopeAdd		  "1"
+	  BiasBase		  "Bias1"
+	  BiasMult		  "1"
+	  BiasAdd		  "0"
+	}
+	Block {
+	  BlockType		  Ground
+	  Name			  "Ground"
+	  SID			  "26"
+	  Position		  [15, 90, 35, 110]
+	  FontName		  "Helvetica"
+	}
+	Line {
+	  SrcBlock		  "Ground"
+	  SrcPort		  1
+	  Points		  [35, 0]
+	  Branch {
+	    DstBlock		    "Force any float to Double\neverything else to uint8"
+	    DstPort		    3
+	  }
+	  Branch {
+	    Points		    [0, 155]
+	    DstBlock		    "Force any float to Single\neverything else to uint8"
+	    DstPort		    3
+	  }
+	}
+	Line {
+	  SrcBlock		  "U1"
+	  SrcPort		  1
+	  Points		  [40, 0]
+	  Branch {
+	    DstBlock		    "Force any float to Double\neverything else to uint8"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 35]
+	    Branch {
+	      DstBlock		      "Force any float to Double\neverything else to uint8"
+	      DstPort		      2
+	    }
+	    Branch {
+	      Points		      [0, 120]
+	      Branch {
+		Points			[0, 35]
+		DstBlock		"Force any float to Single\neverything else to uint8"
+		DstPort			2
+	      }
+	      Branch {
+		DstBlock		"Force any float to Single\neverything else to uint8"
+		DstPort			1
+	      }
+	    }
+	  }
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Data Type Police\nSigned Only"
+      SID		      "27"
+      Ports		      [1]
+      Position		      [190, 552, 225, 598]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      System {
+	Name			"Data Type Police\nSigned Only"
+	Location		[737, 125, 1206, 298]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "U"
+	  SID			  "28"
+	  Position		  [15, 23, 45, 37]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nPropagation"
+	  SID			  "29"
+	  Ports			  [3]
+	  Position		  [120, 15, 195, 115]
+	  LibraryVersion	  "1.255"
+	  FontName		  "Helvetica"
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nPropagation"
+	  SourceType		  "Data Type Propagation"
+	  PropDataTypeMode	  "Inherit via propagation rule"
+	  PropDataType		  "ufix(8)"
+	  IfRefDouble		  "double"
+	  IfRefSingle		  "single"
+	  IsSigned		  "TRUE"
+	  NumBitsBase		  "NumBits1"
+	  NumBitsMult		  "1"
+	  NumBitsAdd		  "0"
+	  NumBitsAllowFinal	  "1:128"
+	  PropScalingMode	  "Inherit via propagation rule"
+	  PropScaling		  "1"
+	  ValuesUsedBestPrec	  "[5 -7]"
+	  SlopeBase		  "Slope1"
+	  SlopeMult		  "1"
+	  SlopeAdd		  "0"
+	  BiasBase		  "Bias1"
+	  BiasMult		  "1"
+	  BiasAdd		  "0"
+	}
+	Line {
+	  SrcBlock		  "U"
+	  SrcPort		  1
+	  Points		  [40, 0]
+	  Branch {
+	    Points		    [0, 35]
+	    Branch {
+	      Points		      [0, 35]
+	      DstBlock		      "FixPt\nData Type\nPropagation"
+	      DstPort		      3
+	    }
+	    Branch {
+	      DstBlock		      "FixPt\nData Type\nPropagation"
+	      DstPort		      2
+	    }
+	  }
+	  Branch {
+	    DstBlock		    "FixPt\nData Type\nPropagation"
+	    DstPort		    1
+	  }
+	}
+	Annotation {
+	  SID			  "119"
+	  Name			  "Ignores Floating Point Types"
+	  Position		  [338, 65]
+	  FontSize		  18
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Data Type Police\nUnsigned Only"
+      SID		      "30"
+      Ports		      [1]
+      Position		      [90, 552, 125, 598]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      System {
+	Name			"Data Type Police\nUnsigned Only"
+	Location		[167, 223, 650, 402]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "U"
+	  SID			  "31"
+	  Position		  [15, 23, 45, 37]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nPropagation"
+	  SID			  "32"
+	  Ports			  [3]
+	  Position		  [120, 15, 195, 115]
+	  LibraryVersion	  "1.255"
+	  FontName		  "Helvetica"
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nPropagation"
+	  SourceType		  "Data Type Propagation"
+	  PropDataTypeMode	  "Inherit via propagation rule"
+	  PropDataType		  "ufix(8)"
+	  IfRefDouble		  "double"
+	  IfRefSingle		  "single"
+	  IsSigned		  "FALSE"
+	  NumBitsBase		  "NumBits1"
+	  NumBitsMult		  "1"
+	  NumBitsAdd		  "0"
+	  NumBitsAllowFinal	  "1:128"
+	  PropScalingMode	  "Inherit via propagation rule"
+	  PropScaling		  "1"
+	  ValuesUsedBestPrec	  "[5 -7]"
+	  SlopeBase		  "Slope1"
+	  SlopeMult		  "1"
+	  SlopeAdd		  "0"
+	  BiasBase		  "Bias1"
+	  BiasMult		  "1"
+	  BiasAdd		  "0"
+	}
+	Line {
+	  SrcBlock		  "U"
+	  SrcPort		  1
+	  Points		  [40, 0]
+	  Branch {
+	    DstBlock		    "FixPt\nData Type\nPropagation"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 35]
+	    Branch {
+	      DstBlock		      "FixPt\nData Type\nPropagation"
+	      DstPort		      2
+	    }
+	    Branch {
+	      Points		      [0, 35]
+	      DstBlock		      "FixPt\nData Type\nPropagation"
+	      DstPort		      3
+	    }
+	  }
+	}
+	Annotation {
+	  SID			  "120"
+	  Name			  "Ignores Floating Point Types"
+	  Position		  [338, 60]
+	  FontSize		  18
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Data Type Prop\nAddition Rule"
+      SID		      "33"
+      Ports		      [3]
+      Position		      [290, 352, 325, 398]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      System {
+	Name			"Data Type Prop\nAddition Rule"
+	Location		[208, 442, 730, 631]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "Ref1"
+	  SID			  "34"
+	  Position		  [50, 33, 80, 47]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Ref2"
+	  SID			  "35"
+	  Position		  [50, 68, 80, 82]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Prop"
+	  SID			  "36"
+	  Position		  [50, 103, 80, 117]
+	  Port			  "3"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nPropagation"
+	  SID			  "37"
+	  Ports			  [3]
+	  Position		  [125, 25, 200, 125]
+	  LibraryVersion	  "1.255"
+	  FontName		  "Helvetica"
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nPropagation"
+	  SourceType		  "Data Type Propagation"
+	  PropDataTypeMode	  "Inherit via propagation rule"
+	  PropDataType		  "sfix(16)"
+	  IfRefDouble		  "double"
+	  IfRefSingle		  "single"
+	  IsSigned		  "IsSigned1 or IsSigned2"
+	  NumBitsBase		  "max([NumBits1 NumBits2])"
+	  NumBitsMult		  "1"
+	  NumBitsAdd		  "0"
+	  NumBitsAllowFinal	  "1:128"
+	  PropScalingMode	  "Inherit via propagation rule"
+	  PropScaling		  "2^-10"
+	  ValuesUsedBestPrec	  "[5 -7]"
+	  SlopeBase		  "max([PosRange1 PosRange2])"
+	  SlopeMult		  "1"
+	  SlopeAdd		  "0"
+	  BiasBase		  "Bias1+Bias2"
+	  BiasMult		  "1"
+	  BiasAdd		  "0"
+	}
+	Line {
+	  SrcBlock		  "Ref2"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "Ref1"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Prop"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  3
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Data Type Prop\nDivision Rule"
+      SID		      "38"
+      Ports		      [3]
+      Position		      [190, 352, 225, 398]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      System {
+	Name			"Data Type Prop\nDivision Rule"
+	Location		[359, 446, 881, 635]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "Ref1"
+	  SID			  "39"
+	  Position		  [50, 33, 80, 47]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Ref2"
+	  SID			  "40"
+	  Position		  [50, 68, 80, 82]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Prop"
+	  SID			  "41"
+	  Position		  [50, 103, 80, 117]
+	  Port			  "3"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nPropagation"
+	  SID			  "42"
+	  Ports			  [3]
+	  Position		  [125, 25, 200, 125]
+	  LibraryVersion	  "1.255"
+	  FontName		  "Helvetica"
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nPropagation"
+	  SourceType		  "Data Type Propagation"
+	  PropDataTypeMode	  "Inherit via propagation rule"
+	  PropDataType		  "sfix(16)"
+	  IfRefDouble		  "double"
+	  IfRefSingle		  "single"
+	  IsSigned		  "IsSigned1 or IsSigned2"
+	  NumBitsBase		  "max([NumBits1 NumBits2])"
+	  NumBitsMult		  "1"
+	  NumBitsAdd		  "0"
+	  NumBitsAllowFinal	  "1:128"
+	  PropScalingMode	  "Inherit via propagation rule"
+	  PropScaling		  "2^-10"
+	  ValuesUsedBestPrec	  "[5 -7]"
+	  SlopeBase		  "Slope1/Slope2"
+	  SlopeMult		  "1"
+	  SlopeAdd		  "0"
+	  BiasBase		  "Bias1/Bias2"
+	  BiasMult		  "1"
+	  BiasAdd		  "0"
+	}
+	Line {
+	  SrcBlock		  "Prop"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  3
+	}
+	Line {
+	  SrcBlock		  "Ref1"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Ref2"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  2
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Data Type Prop\nDuplicate"
+      SID		      "43"
+      Ports		      [2]
+      Position		      [40, 49, 75, 96]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      System {
+	Name			"Data Type Prop\nDuplicate"
+	Location		[586, 387, 1130, 581]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "Ref"
+	  SID			  "44"
+	  Position		  [50, 33, 80, 47]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Prop"
+	  SID			  "45"
+	  Position		  [55, 103, 85, 117]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nPropagation"
+	  SID			  "46"
+	  Ports			  [3]
+	  Position		  [125, 25, 200, 125]
+	  LibraryVersion	  "1.255"
+	  FontName		  "Helvetica"
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nPropagation"
+	  SourceType		  "Data Type Propagation"
+	  PropDataTypeMode	  "Inherit via propagation rule"
+	  PropDataType		  "sfix(16)"
+	  IfRefDouble		  "double"
+	  IfRefSingle		  "single"
+	  IsSigned		  "IsSigned1"
+	  NumBitsBase		  "NumBits1"
+	  NumBitsMult		  "1"
+	  NumBitsAdd		  "0"
+	  NumBitsAllowFinal	  "1:128"
+	  PropScalingMode	  "Inherit via propagation rule"
+	  PropScaling		  "2^-10"
+	  ValuesUsedBestPrec	  "[5 -7]"
+	  SlopeBase		  "Slope1"
+	  SlopeMult		  "1"
+	  SlopeAdd		  "0"
+	  BiasBase		  "Bias1"
+	  BiasMult		  "1"
+	  BiasAdd		  "0"
+	}
+	Line {
+	  SrcBlock		  "Prop"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  3
+	}
+	Line {
+	  SrcBlock		  "Ref"
+	  SrcPort		  1
+	  Points		  [10, 0]
+	  Branch {
+	    Points		    [0, 35]
+	    DstBlock		    "FixPt\nData Type\nPropagation"
+	    DstPort		    2
+	  }
+	  Branch {
+	    DstBlock		    "FixPt\nData Type\nPropagation"
+	    DstPort		    1
+	  }
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Data Type Prop\nHalf the Bits\nSame Precision"
+      SID		      "47"
+      Ports		      [2]
+      Position		      [340, 49, 375, 96]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      System {
+	Name			"Data Type Prop\nHalf the Bits\nSame Precision"
+	Location		[586, 379, 1130, 573]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "Ref"
+	  SID			  "48"
+	  Position		  [50, 33, 80, 47]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Prop"
+	  SID			  "49"
+	  Position		  [55, 103, 85, 117]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nPropagation"
+	  SID			  "50"
+	  Ports			  [3]
+	  Position		  [125, 25, 200, 125]
+	  LibraryVersion	  "1.255"
+	  FontName		  "Helvetica"
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nPropagation"
+	  SourceType		  "Data Type Propagation"
+	  PropDataTypeMode	  "Inherit via propagation rule"
+	  PropDataType		  "sfix(16)"
+	  IfRefDouble		  "single"
+	  IfRefSingle		  "single"
+	  IsSigned		  "IsSigned1"
+	  NumBitsBase		  "NumBits1"
+	  NumBitsMult		  "0.5"
+	  NumBitsAdd		  "0"
+	  NumBitsAllowFinal	  "1:128"
+	  PropScalingMode	  "Inherit via propagation rule"
+	  PropScaling		  "2^-10"
+	  ValuesUsedBestPrec	  "[5 -7]"
+	  SlopeBase		  "Slope1"
+	  SlopeMult		  "1"
+	  SlopeAdd		  "0"
+	  BiasBase		  "Bias1"
+	  BiasMult		  "1"
+	  BiasAdd		  "0"
+	}
+	Line {
+	  SrcBlock		  "Prop"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  3
+	}
+	Line {
+	  SrcBlock		  "Ref"
+	  SrcPort		  1
+	  Points		  [10, 0]
+	  Branch {
+	    Points		    [0, 35]
+	    DstBlock		    "FixPt\nData Type\nPropagation"
+	    DstPort		    2
+	  }
+	  Branch {
+	    DstBlock		    "FixPt\nData Type\nPropagation"
+	    DstPort		    1
+	  }
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Data Type Prop\nHalf the Bits\nSame Range"
+      SID		      "51"
+      Ports		      [2]
+      Position		      [440, 49, 475, 96]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      System {
+	Name			"Data Type Prop\nHalf the Bits\nSame Range"
+	Location		[588, 377, 1132, 571]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "Ref"
+	  SID			  "52"
+	  Position		  [50, 33, 80, 47]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Prop"
+	  SID			  "53"
+	  Position		  [55, 103, 85, 117]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nPropagation"
+	  SID			  "54"
+	  Ports			  [3]
+	  Position		  [125, 25, 200, 125]
+	  LibraryVersion	  "1.255"
+	  FontName		  "Helvetica"
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nPropagation"
+	  SourceType		  "Data Type Propagation"
+	  PropDataTypeMode	  "Inherit via propagation rule"
+	  PropDataType		  "sfix(16)"
+	  IfRefDouble		  "single"
+	  IfRefSingle		  "single"
+	  IsSigned		  "IsSigned1"
+	  NumBitsBase		  "NumBits1"
+	  NumBitsMult		  "0.5"
+	  NumBitsAdd		  "0"
+	  NumBitsAllowFinal	  "1:128"
+	  PropScalingMode	  "Inherit via propagation rule"
+	  PropScaling		  "2^-10"
+	  ValuesUsedBestPrec	  "[5 -7]"
+	  SlopeBase		  "PosRange1"
+	  SlopeMult		  "1"
+	  SlopeAdd		  "0"
+	  BiasBase		  "Bias1"
+	  BiasMult		  "1"
+	  BiasAdd		  "0"
+	}
+	Line {
+	  SrcBlock		  "Ref"
+	  SrcPort		  1
+	  Points		  [10, 0]
+	  Branch {
+	    DstBlock		    "FixPt\nData Type\nPropagation"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 35]
+	    DstBlock		    "FixPt\nData Type\nPropagation"
+	    DstPort		    2
+	  }
+	}
+	Line {
+	  SrcBlock		  "Prop"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  3
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Data Type Prop\nLeast Bits\nLeast Precision"
+      SID		      "55"
+      Ports		      [3]
+      Position		      [290, 252, 325, 298]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      System {
+	Name			"Data Type Prop\nLeast Bits\nLeast Precision"
+	Location		[355, 450, 877, 639]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "Ref1"
+	  SID			  "56"
+	  Position		  [50, 33, 80, 47]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Ref2"
+	  SID			  "57"
+	  Position		  [50, 68, 80, 82]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Prop"
+	  SID			  "58"
+	  Position		  [50, 103, 80, 117]
+	  Port			  "3"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nPropagation"
+	  SID			  "59"
+	  Ports			  [3]
+	  Position		  [125, 25, 200, 125]
+	  LibraryVersion	  "1.255"
+	  FontName		  "Helvetica"
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nPropagation"
+	  SourceType		  "Data Type Propagation"
+	  PropDataTypeMode	  "Inherit via propagation rule"
+	  PropDataType		  "sfix(16)"
+	  IfRefDouble		  "double"
+	  IfRefSingle		  "single"
+	  IsSigned		  "IsSigned1 or IsSigned2"
+	  NumBitsBase		  "min([NumBits1 NumBits2])"
+	  NumBitsMult		  "1"
+	  NumBitsAdd		  "0"
+	  NumBitsAllowFinal	  "1:128"
+	  PropScalingMode	  "Inherit via propagation rule"
+	  PropScaling		  "2^-10"
+	  ValuesUsedBestPrec	  "[5 -7]"
+	  SlopeBase		  "max([Slope1 Slope2])"
+	  SlopeMult		  "1"
+	  SlopeAdd		  "0"
+	  BiasBase		  "max([Bias1 Bias2])"
+	  BiasMult		  "1"
+	  BiasAdd		  "0"
+	}
+	Line {
+	  SrcBlock		  "Ref2"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "Ref1"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Prop"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  3
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Data Type Prop\nLeast Bits\nLeast Range"
+      SID		      "60"
+      Ports		      [3]
+      Position		      [390, 252, 425, 298]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      System {
+	Name			"Data Type Prop\nLeast Bits\nLeast Range"
+	Location		[357, 448, 879, 637]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "Ref1"
+	  SID			  "61"
+	  Position		  [50, 33, 80, 47]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Ref2"
+	  SID			  "62"
+	  Position		  [50, 68, 80, 82]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Prop"
+	  SID			  "63"
+	  Position		  [50, 103, 80, 117]
+	  Port			  "3"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nPropagation"
+	  SID			  "64"
+	  Ports			  [3]
+	  Position		  [125, 25, 200, 125]
+	  LibraryVersion	  "1.255"
+	  FontName		  "Helvetica"
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nPropagation"
+	  SourceType		  "Data Type Propagation"
+	  PropDataTypeMode	  "Inherit via propagation rule"
+	  PropDataType		  "sfix(16)"
+	  IfRefDouble		  "double"
+	  IfRefSingle		  "single"
+	  IsSigned		  "IsSigned1 or IsSigned2"
+	  NumBitsBase		  "min([NumBits1 NumBits2])"
+	  NumBitsMult		  "1"
+	  NumBitsAdd		  "0"
+	  NumBitsAllowFinal	  "1:128"
+	  PropScalingMode	  "Inherit via propagation rule"
+	  PropScaling		  "2^-10"
+	  ValuesUsedBestPrec	  "[5 -7]"
+	  SlopeBase		  "min([PosRange1 PosRange2])"
+	  SlopeMult		  "1"
+	  SlopeAdd		  "0"
+	  BiasBase		  "min([Bias1 Bias2])"
+	  BiasMult		  "1"
+	  BiasAdd		  "0"
+	}
+	Line {
+	  SrcBlock		  "Prop"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  3
+	}
+	Line {
+	  SrcBlock		  "Ref1"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Ref2"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  2
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Data Type Prop\nLeast Bits\nMost Precision"
+      SID		      "65"
+      Ports		      [3]
+      Position		      [90, 252, 125, 298]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      System {
+	Name			"Data Type Prop\nLeast Bits\nMost Precision"
+	Location		[353, 452, 875, 641]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "Ref1"
+	  SID			  "66"
+	  Position		  [50, 33, 80, 47]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Ref2"
+	  SID			  "67"
+	  Position		  [50, 68, 80, 82]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Prop"
+	  SID			  "68"
+	  Position		  [50, 103, 80, 117]
+	  Port			  "3"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nPropagation"
+	  SID			  "69"
+	  Ports			  [3]
+	  Position		  [125, 25, 200, 125]
+	  LibraryVersion	  "1.255"
+	  FontName		  "Helvetica"
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nPropagation"
+	  SourceType		  "Data Type Propagation"
+	  PropDataTypeMode	  "Inherit via propagation rule"
+	  PropDataType		  "sfix(16)"
+	  IfRefDouble		  "double"
+	  IfRefSingle		  "single"
+	  IsSigned		  "IsSigned1 or IsSigned2"
+	  NumBitsBase		  "min([NumBits1 NumBits2])"
+	  NumBitsMult		  "1"
+	  NumBitsAdd		  "0"
+	  NumBitsAllowFinal	  "1:128"
+	  PropScalingMode	  "Inherit via propagation rule"
+	  PropScaling		  "2^-10"
+	  ValuesUsedBestPrec	  "[5 -7]"
+	  SlopeBase		  "min([Slope1 Slope2])"
+	  SlopeMult		  "1"
+	  SlopeAdd		  "0"
+	  BiasBase		  "min([Bias1 Bias2])"
+	  BiasMult		  "1"
+	  BiasAdd		  "0"
+	}
+	Line {
+	  SrcBlock		  "Prop"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  3
+	}
+	Line {
+	  SrcBlock		  "Ref1"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Ref2"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  2
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Data Type Prop\nLeast Bits\nMost Range"
+      SID		      "70"
+      Ports		      [3]
+      Position		      [190, 252, 225, 298]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      System {
+	Name			"Data Type Prop\nLeast Bits\nMost Range"
+	Location		[355, 450, 877, 639]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "Ref1"
+	  SID			  "71"
+	  Position		  [50, 33, 80, 47]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Ref2"
+	  SID			  "72"
+	  Position		  [50, 68, 80, 82]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Prop"
+	  SID			  "73"
+	  Position		  [50, 103, 80, 117]
+	  Port			  "3"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nPropagation"
+	  SID			  "74"
+	  Ports			  [3]
+	  Position		  [125, 25, 200, 125]
+	  LibraryVersion	  "1.255"
+	  FontName		  "Helvetica"
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nPropagation"
+	  SourceType		  "Data Type Propagation"
+	  PropDataTypeMode	  "Inherit via propagation rule"
+	  PropDataType		  "sfix(16)"
+	  IfRefDouble		  "double"
+	  IfRefSingle		  "single"
+	  IsSigned		  "IsSigned1 or IsSigned2"
+	  NumBitsBase		  "min([NumBits1 NumBits2])"
+	  NumBitsMult		  "1"
+	  NumBitsAdd		  "0"
+	  NumBitsAllowFinal	  "1:128"
+	  PropScalingMode	  "Inherit via propagation rule"
+	  PropScaling		  "2^-10"
+	  ValuesUsedBestPrec	  "[5 -7]"
+	  SlopeBase		  "max([PosRange1 PosRange2])"
+	  SlopeMult		  "1"
+	  SlopeAdd		  "0"
+	  BiasBase		  "max([Bias1 Bias2])"
+	  BiasMult		  "1"
+	  BiasAdd		  "0"
+	}
+	Line {
+	  SrcBlock		  "Ref2"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "Ref1"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Prop"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  3
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Data Type Prop\nMost Bits\nLeast Precision"
+      SID		      "75"
+      Ports		      [3]
+      Position		      [290, 152, 325, 198]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      System {
+	Name			"Data Type Prop\nMost Bits\nLeast Precision"
+	Location		[353, 452, 875, 641]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "Ref1"
+	  SID			  "76"
+	  Position		  [50, 33, 80, 47]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Ref2"
+	  SID			  "77"
+	  Position		  [50, 68, 80, 82]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Prop"
+	  SID			  "78"
+	  Position		  [50, 103, 80, 117]
+	  Port			  "3"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nPropagation"
+	  SID			  "79"
+	  Ports			  [3]
+	  Position		  [125, 25, 200, 125]
+	  LibraryVersion	  "1.255"
+	  FontName		  "Helvetica"
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nPropagation"
+	  SourceType		  "Data Type Propagation"
+	  PropDataTypeMode	  "Inherit via propagation rule"
+	  PropDataType		  "sfix(16)"
+	  IfRefDouble		  "double"
+	  IfRefSingle		  "single"
+	  IsSigned		  "IsSigned1 or IsSigned2"
+	  NumBitsBase		  "max([NumBits1 NumBits2])"
+	  NumBitsMult		  "1"
+	  NumBitsAdd		  "0"
+	  NumBitsAllowFinal	  "1:128"
+	  PropScalingMode	  "Inherit via propagation rule"
+	  PropScaling		  "2^-10"
+	  ValuesUsedBestPrec	  "[5 -7]"
+	  SlopeBase		  "max([Slope1 Slope2])"
+	  SlopeMult		  "1"
+	  SlopeAdd		  "0"
+	  BiasBase		  "max([Bias1 Bias2])"
+	  BiasMult		  "1"
+	  BiasAdd		  "0"
+	}
+	Line {
+	  SrcBlock		  "Prop"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  3
+	}
+	Line {
+	  SrcBlock		  "Ref1"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Ref2"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  2
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Data Type Prop\nMost Bits\nLeast Range"
+      SID		      "80"
+      Ports		      [3]
+      Position		      [390, 152, 425, 198]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      System {
+	Name			"Data Type Prop\nMost Bits\nLeast Range"
+	Location		[355, 450, 877, 639]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "Ref1"
+	  SID			  "81"
+	  Position		  [50, 33, 80, 47]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Ref2"
+	  SID			  "82"
+	  Position		  [50, 68, 80, 82]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Prop"
+	  SID			  "83"
+	  Position		  [50, 103, 80, 117]
+	  Port			  "3"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nPropagation"
+	  SID			  "84"
+	  Ports			  [3]
+	  Position		  [125, 25, 200, 125]
+	  LibraryVersion	  "1.255"
+	  FontName		  "Helvetica"
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nPropagation"
+	  SourceType		  "Data Type Propagation"
+	  PropDataTypeMode	  "Inherit via propagation rule"
+	  PropDataType		  "sfix(16)"
+	  IfRefDouble		  "double"
+	  IfRefSingle		  "single"
+	  IsSigned		  "IsSigned1 or IsSigned2"
+	  NumBitsBase		  "max([NumBits1 NumBits2])"
+	  NumBitsMult		  "1"
+	  NumBitsAdd		  "0"
+	  NumBitsAllowFinal	  "1:128"
+	  PropScalingMode	  "Inherit via propagation rule"
+	  PropScaling		  "2^-10"
+	  ValuesUsedBestPrec	  "[5 -7]"
+	  SlopeBase		  "min([PosRange1 PosRange2])"
+	  SlopeMult		  "1"
+	  SlopeAdd		  "0"
+	  BiasBase		  "min([Bias1 Bias2])"
+	  BiasMult		  "1"
+	  BiasAdd		  "0"
+	}
+	Line {
+	  SrcBlock		  "Ref2"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "Ref1"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Prop"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  3
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Data Type Prop\nMost Bits\nMost Precision"
+      SID		      "85"
+      Ports		      [3]
+      Position		      [90, 152, 125, 198]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      System {
+	Name			"Data Type Prop\nMost Bits\nMost Precision"
+	Location		[351, 454, 873, 643]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "Ref1"
+	  SID			  "86"
+	  Position		  [50, 33, 80, 47]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Ref2"
+	  SID			  "87"
+	  Position		  [50, 68, 80, 82]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Prop"
+	  SID			  "88"
+	  Position		  [50, 103, 80, 117]
+	  Port			  "3"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nPropagation"
+	  SID			  "89"
+	  Ports			  [3]
+	  Position		  [125, 25, 200, 125]
+	  LibraryVersion	  "1.255"
+	  FontName		  "Helvetica"
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nPropagation"
+	  SourceType		  "Data Type Propagation"
+	  PropDataTypeMode	  "Inherit via propagation rule"
+	  PropDataType		  "sfix(16)"
+	  IfRefDouble		  "double"
+	  IfRefSingle		  "single"
+	  IsSigned		  "IsSigned1 or IsSigned2"
+	  NumBitsBase		  "max([NumBits1 NumBits2])"
+	  NumBitsMult		  "1"
+	  NumBitsAdd		  "0"
+	  NumBitsAllowFinal	  "1:128"
+	  PropScalingMode	  "Inherit via propagation rule"
+	  PropScaling		  "2^-10"
+	  ValuesUsedBestPrec	  "[5 -7]"
+	  SlopeBase		  "min([Slope1 Slope2])"
+	  SlopeMult		  "1"
+	  SlopeAdd		  "0"
+	  BiasBase		  "min([Bias1 Bias2])"
+	  BiasMult		  "1"
+	  BiasAdd		  "0"
+	}
+	Line {
+	  SrcBlock		  "Ref2"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "Ref1"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Prop"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  3
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Data Type Prop\nMost Bits\nMost Range"
+      SID		      "90"
+      Ports		      [3]
+      Position		      [190, 152, 225, 198]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      System {
+	Name			"Data Type Prop\nMost Bits\nMost Range"
+	Location		[353, 452, 875, 641]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "Ref1"
+	  SID			  "91"
+	  Position		  [50, 33, 80, 47]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Ref2"
+	  SID			  "92"
+	  Position		  [50, 68, 80, 82]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Prop"
+	  SID			  "93"
+	  Position		  [50, 103, 80, 117]
+	  Port			  "3"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nPropagation"
+	  SID			  "94"
+	  Ports			  [3]
+	  Position		  [125, 25, 200, 125]
+	  LibraryVersion	  "1.255"
+	  FontName		  "Helvetica"
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nPropagation"
+	  SourceType		  "Data Type Propagation"
+	  PropDataTypeMode	  "Inherit via propagation rule"
+	  PropDataType		  "sfix(16)"
+	  IfRefDouble		  "double"
+	  IfRefSingle		  "single"
+	  IsSigned		  "IsSigned1 or IsSigned2"
+	  NumBitsBase		  "max([NumBits1 NumBits2])"
+	  NumBitsMult		  "1"
+	  NumBitsAdd		  "0"
+	  NumBitsAllowFinal	  "1:128"
+	  PropScalingMode	  "Inherit via propagation rule"
+	  PropScaling		  "2^-10"
+	  ValuesUsedBestPrec	  "[5 -7]"
+	  SlopeBase		  "max([PosRange1 PosRange2])"
+	  SlopeMult		  "1"
+	  SlopeAdd		  "0"
+	  BiasBase		  "max([Bias1 Bias2])"
+	  BiasMult		  "1"
+	  BiasAdd		  "0"
+	}
+	Line {
+	  SrcBlock		  "Prop"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  3
+	}
+	Line {
+	  SrcBlock		  "Ref1"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Ref2"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  2
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Data Type Prop\nMultiplication Rule"
+      SID		      "95"
+      Ports		      [3]
+      Position		      [90, 352, 125, 398]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      System {
+	Name			"Data Type Prop\nMultiplication Rule"
+	Location		[357, 448, 879, 637]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "Ref1"
+	  SID			  "96"
+	  Position		  [50, 33, 80, 47]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Ref2"
+	  SID			  "97"
+	  Position		  [50, 68, 80, 82]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Prop"
+	  SID			  "98"
+	  Position		  [50, 103, 80, 117]
+	  Port			  "3"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nPropagation"
+	  SID			  "99"
+	  Ports			  [3]
+	  Position		  [125, 25, 200, 125]
+	  LibraryVersion	  "1.255"
+	  FontName		  "Helvetica"
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nPropagation"
+	  SourceType		  "Data Type Propagation"
+	  PropDataTypeMode	  "Inherit via propagation rule"
+	  PropDataType		  "sfix(16)"
+	  IfRefDouble		  "double"
+	  IfRefSingle		  "single"
+	  IsSigned		  "IsSigned1 or IsSigned2"
+	  NumBitsBase		  "NumBits1+NumBits2"
+	  NumBitsMult		  "1"
+	  NumBitsAdd		  "0"
+	  NumBitsAllowFinal	  "1:128"
+	  PropScalingMode	  "Inherit via propagation rule"
+	  PropScaling		  "2^-10"
+	  ValuesUsedBestPrec	  "[5 -7]"
+	  SlopeBase		  "Slope1*Slope2"
+	  SlopeMult		  "1"
+	  SlopeAdd		  "0"
+	  BiasBase		  "Bias1*Bias2"
+	  BiasMult		  "1"
+	  BiasAdd		  "0"
+	}
+	Line {
+	  SrcBlock		  "Ref2"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "Ref1"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Prop"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  3
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Data Type Prop\nSubtraction Rule"
+      SID		      "100"
+      Ports		      [3]
+      Position		      [390, 352, 425, 398]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      System {
+	Name			"Data Type Prop\nSubtraction Rule"
+	Location		[365, 444, 887, 633]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "Ref1"
+	  SID			  "101"
+	  Position		  [50, 33, 80, 47]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Ref2"
+	  SID			  "102"
+	  Position		  [50, 68, 80, 82]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Prop"
+	  SID			  "103"
+	  Position		  [50, 103, 80, 117]
+	  Port			  "3"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nPropagation"
+	  SID			  "104"
+	  Ports			  [3]
+	  Position		  [125, 25, 200, 125]
+	  LibraryVersion	  "1.255"
+	  FontName		  "Helvetica"
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nPropagation"
+	  SourceType		  "Data Type Propagation"
+	  PropDataTypeMode	  "Inherit via propagation rule"
+	  PropDataType		  "sfix(16)"
+	  IfRefDouble		  "double"
+	  IfRefSingle		  "single"
+	  IsSigned		  "IsSigned1 or IsSigned2"
+	  NumBitsBase		  "max([NumBits1 NumBits2])"
+	  NumBitsMult		  "1"
+	  NumBitsAdd		  "0"
+	  NumBitsAllowFinal	  "1:128"
+	  PropScalingMode	  "Inherit via propagation rule"
+	  PropScaling		  "2^-10"
+	  ValuesUsedBestPrec	  "[5 -7]"
+	  SlopeBase		  "max([PosRange1 PosRange2])"
+	  SlopeMult		  "1"
+	  SlopeAdd		  "0"
+	  BiasBase		  "Bias1-Bias2"
+	  BiasMult		  "1"
+	  BiasAdd		  "0"
+	}
+	Line {
+	  SrcBlock		  "Prop"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  3
+	}
+	Line {
+	  SrcBlock		  "Ref1"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Ref2"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  2
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Data Type Prop\nTwice the Bits\nSame Precision"
+      SID		      "105"
+      Ports		      [2]
+      Position		      [140, 49, 175, 96]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      System {
+	Name			"Data Type Prop\nTwice the Bits\nSame Precision"
+	Location		[580, 361, 1124, 555]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "Ref"
+	  SID			  "106"
+	  Position		  [50, 33, 80, 47]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Prop"
+	  SID			  "107"
+	  Position		  [55, 103, 85, 117]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nPropagation"
+	  SID			  "108"
+	  Ports			  [3]
+	  Position		  [125, 25, 200, 125]
+	  LibraryVersion	  "1.255"
+	  FontName		  "Helvetica"
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nPropagation"
+	  SourceType		  "Data Type Propagation"
+	  PropDataTypeMode	  "Inherit via propagation rule"
+	  PropDataType		  "sfix(16)"
+	  IfRefDouble		  "double"
+	  IfRefSingle		  "double"
+	  IsSigned		  "IsSigned1"
+	  NumBitsBase		  "NumBits1"
+	  NumBitsMult		  "2"
+	  NumBitsAdd		  "0"
+	  NumBitsAllowFinal	  "1:128"
+	  PropScalingMode	  "Inherit via propagation rule"
+	  PropScaling		  "2^-10"
+	  ValuesUsedBestPrec	  "[5 -7]"
+	  SlopeBase		  "Slope1"
+	  SlopeMult		  "1"
+	  SlopeAdd		  "0"
+	  BiasBase		  "Bias1"
+	  BiasMult		  "1"
+	  BiasAdd		  "0"
+	}
+	Line {
+	  SrcBlock		  "Ref"
+	  SrcPort		  1
+	  Points		  [10, 0]
+	  Branch {
+	    DstBlock		    "FixPt\nData Type\nPropagation"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 35]
+	    DstBlock		    "FixPt\nData Type\nPropagation"
+	    DstPort		    2
+	  }
+	}
+	Line {
+	  SrcBlock		  "Prop"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  3
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Data Type Prop\nTwice the Bits\nSame Range"
+      SID		      "109"
+      Ports		      [2]
+      Position		      [240, 49, 275, 96]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      System {
+	Name			"Data Type Prop\nTwice the Bits\nSame Range"
+	Location		[582, 383, 1126, 577]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "Ref"
+	  SID			  "110"
+	  Position		  [50, 33, 80, 47]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Prop"
+	  SID			  "111"
+	  Position		  [55, 103, 85, 117]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nPropagation"
+	  SID			  "112"
+	  Ports			  [3]
+	  Position		  [125, 25, 200, 125]
+	  LibraryVersion	  "1.255"
+	  FontName		  "Helvetica"
+	  SourceBlock		  "simulink/Signal\nAttributes/Data Type\nPropagation"
+	  SourceType		  "Data Type Propagation"
+	  PropDataTypeMode	  "Inherit via propagation rule"
+	  PropDataType		  "sfix(16)"
+	  IfRefDouble		  "double"
+	  IfRefSingle		  "double"
+	  IsSigned		  "IsSigned1"
+	  NumBitsBase		  "NumBits1"
+	  NumBitsMult		  "2"
+	  NumBitsAdd		  "0"
+	  NumBitsAllowFinal	  "1:128"
+	  PropScalingMode	  "Inherit via propagation rule"
+	  PropScaling		  "2^-10"
+	  ValuesUsedBestPrec	  "[5 -7]"
+	  SlopeBase		  "PosRange1"
+	  SlopeMult		  "1"
+	  SlopeAdd		  "0"
+	  BiasBase		  "Bias1"
+	  BiasMult		  "1"
+	  BiasAdd		  "0"
+	}
+	Line {
+	  SrcBlock		  "Prop"
+	  SrcPort		  1
+	  DstBlock		  "FixPt\nData Type\nPropagation"
+	  DstPort		  3
+	}
+	Line {
+	  SrcBlock		  "Ref"
+	  SrcPort		  1
+	  Points		  [10, 0]
+	  Branch {
+	    Points		    [0, 35]
+	    DstBlock		    "FixPt\nData Type\nPropagation"
+	    DstPort		    2
+	  }
+	  Branch {
+	    DstBlock		    "FixPt\nData Type\nPropagation"
+	    DstPort		    1
+	  }
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "FixPt\nStrip Scaling"
+      SID		      "113"
+      Ports		      [1, 1]
+      Position		      [390, 551, 425, 599]
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      Opaque		      off
+      RequestExecContextInheritance off
+      MaskHideContents	      off
+      MaskType		      "Fixed-Point Strip Scaling"
+      MaskDescription	      "SimulinkBlocks:fixpt_dtprop:FixedPointStripScaling_MD"
+      MaskDisplay	      "fprintf('Strip')"
+      MaskIconFrame	      on
+      MaskIconOpaque	      on
+      MaskIconRotate	      "none"
+      MaskPortRotate	      "default"
+      MaskIconUnits	      "autoscale"
+      System {
+	Name			"FixPt\nStrip Scaling"
+	Location		[722, 374, 1143, 710]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "In"
+	  SID			  "114"
+	  Position		  [50, 33, 80, 47]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nData Type\nPropagation"
+	  SID			  "115"
+	  Ports			  [3]
+	  Position		  [125, 25, 200, 125]
+	  FontName		  "Helvetica"
+	  SourceBlock		  "fixpt3/FixPt\nData Type\nPropagation"
+	  SourceType		  "Fixed-Point Data Type Propagation"
+	  PropDataTypeMode	  "Inherit via propagation rule"
+	  PropDataType		  "sfix(16)"
+	  IfRefDouble		  "double"
+	  IfRefSingle		  "single"
+	  IsSigned		  "IsSigned1"
+	  NumBitsBase		  "NumBits1"
+	  NumBitsMult		  "1"
+	  NumBitsAdd		  "0"
+	  NumBitsAllowFinal	  "[8,16,32]"
+	  PropScalingMode	  "Specify via dialog"
+	  PropScaling		  "1"
+	  SlopeBase		  "Slope1"
+	  SlopeMult		  "0"
+	  SlopeAdd		  "1"
+	  BiasBase		  "Bias1"
+	  BiasMult		  "1"
+	  BiasAdd		  "0"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "FixPt\nGateway Out"
+	  SID			  "116"
+	  Ports			  [1, 1]
+	  Position		  [140, 185, 180, 225]
+	  FontName		  "Helvetica"
+	  SourceBlock		  "fixpt3/FixPt\nGateway Out"
+	  SourceType		  "Fixed-Point Gateway Out"
+	  OutRealWorld		  "Stored Integer"
+	  OutBuiltInType	  "auto"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "Out1"
+	  SID			  "117"
+	  Position		  [285, 198, 315, 212]
+	  FontName		  "Helvetica"
+	  IconDisplay		  "Port number"
+	}
+	Line {
+	  SrcBlock		  "In"
+	  SrcPort		  1
+	  Points		  [10, 0]
+	  Branch {
+	    DstBlock		    "FixPt\nData Type\nPropagation"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 35]
+	    Branch {
+	      DstBlock		      "FixPt\nData Type\nPropagation"
+	      DstPort		      2
+	    }
+	    Branch {
+	      Points		      [0, 130]
+	      DstBlock		      "FixPt\nGateway Out"
+	      DstPort		      1
+	    }
+	  }
+	}
+	Line {
+	  SrcBlock		  "FixPt\nGateway Out"
+	  SrcPort		  1
+	  Points		  [30, 0]
+	  Branch {
+	    Points		    [0, 0; 0, -35; -105, 0]
+	    DstBlock		    "FixPt\nData Type\nPropagation"
+	    DstPort		    3
+	  }
+	  Branch {
+	    DstBlock		    "Out1"
+	    DstPort		    1
+	  }
+	}
+	Annotation {
+	  SID			  "121"
+	  Name			  "Force Scaling to be nominal,\nslope == 1.0\nbias == 0.0"
+	  Position		  [280, 72]
+	}
+	Annotation {
+	  SID			  "122"
+	  Name			  "Gateway Out set to \"auto\"\nwhich is similar to \n\"Inherit via back propagation\""
+	  Position		  [154, 282]
+	}
+      }
+    }
+    Annotation {
+      SID		      "123"
+      Position		      [130, 25]
+    }
+    Annotation {
+      SID		      "124"
+      Name		      "Example Uses of Data Type Propagation Block"
+      Position		      [257, 17]
+      FontName		      "Helvetica"
+      FontSize		      14
+      FontWeight	      "bold"
+    }
+  }
+}
