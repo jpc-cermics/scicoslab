@@ -64,32 +64,37 @@ depend:: $(CAML_FILES)
 .SUFFIXES: .cmx .cmxa .cmo .cmi .cma .ml .mli .mll .mly .mlin .mliin
 
 .ml.cmo:
-	@echo "compiling $<"
-	@$(CAML_BYT) -c $<
+	@echo "Compiling $<" && \
+	$(CAML_BYT) -c $<
 
 .mli.cmi:
-	@echo "compiling $<"
-	@$(CAML_BYT) -c $<
+	@echo "Compiling $<" && \
+	$(CAML_BYT) -c $<
 
 .ml.cmx:
-	@echo "compiling $<"
-	@$(CAML_BIN) -c $<
+	@echo "Binary compiling $<" && \
+	$(CAML_BIN) -c $<
 
 .mll.ml:
+	@echo "Compiling lexer $<" && \
 	$(CAML_LEX) $<
 
 .mly.ml:
+	@echo "Compiling parser $<" && \
 	$(CAML_YAC) $<
 
 .mly.mli:
+	@echo "Compiling parser $<" && \
 	$(CAML_YAC) $<
 
 .mlin.ml:
-	$(RM) $@ &&\
+	@echo "Expanding $<" && \
+	$(RM) $@ && \
 	$(HTMLCCONF) -i $< -o $@
 
 .mliin.mli:
-	$(RM) $@ &&\
+	@echo "Expanding $<" && \
+	$(RM) $@ && \
 	$(HTMLCCONF) -i $< -o $@
 
 include .depend
