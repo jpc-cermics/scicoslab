@@ -15,7 +15,7 @@
 
 (* $Id: ast_pprint.ml,v 1.1 2011-08-08 19:09:58 weis Exp $ *)
 
-open Ast;;
+open Embedded_ast;;
 open Format;;
 
 let rec pprint ppf = function
@@ -93,3 +93,9 @@ and pprint_clause ppf = function
 and pprint_pats ppf pats =
   fprintf ppf "list(%a)" print_args pats
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

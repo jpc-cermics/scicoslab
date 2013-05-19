@@ -15,5 +15,11 @@
 
 (* $Id: deep_ast_pprint.mli,v 1.1 2011-08-08 19:09:58 weis Exp $ *)
 
-val pprint : Format.formatter -> Deep_ast.expression -> unit
+val pprint : Format.formatter -> Embedded_deep_ast.expression -> unit
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

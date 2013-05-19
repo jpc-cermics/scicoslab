@@ -15,23 +15,23 @@
 
 (* $Id: deep_ast_pprint.ml,v 1.1 2011-08-08 19:09:58 weis Exp $ *)
 
-open Deep_ast;;
+open Embedded_deep_ast;;
 open Format;;
 
-let rec print_unop ppf op =
-  fprintf ppf "%s" (Transl.string_of_unop op)
+let print_unop ppf op =
+  fprintf ppf "%s" (Embedded_transl.string_of_unop op)
 ;;
 
-let rec print_binop ppf op =
-  fprintf ppf "%s" (Transl.string_of_binop op)
+let print_binop ppf op =
+  fprintf ppf "%s" (Embedded_transl.string_of_binop op)
 ;;
 
-let rec print_ternop ppf op =
-  fprintf ppf "%s" (Transl.string_of_ternop op)
+let print_ternop ppf op =
+  fprintf ppf "%s" (Embedded_transl.string_of_ternop op)
 ;;
 
-let rec print_quaternop ppf op =
-  fprintf ppf "%s" (Transl.string_of_quaternop op)
+let print_quaternop ppf op =
+  fprintf ppf "%s" (Embedded_transl.string_of_quaternop op)
 ;;
 
 let rec pprint ppf = function
@@ -77,7 +77,7 @@ let rec pprint ppf = function
     fprintf ppf "%a (%a)"
       print_unop op
       pprint x
-  | D_binary (op, x, y) when Transl.is_prefix_binop op ->
+  | D_binary (op, x, y) when Embedded_transl.is_prefix_binop op ->
     fprintf ppf "%a (%a, %a)"
       print_binop op
       pprint x
@@ -121,3 +121,9 @@ and print_matrix_elems ppf = function
     print_args ppf line;
     List.iter (function line -> fprintf ppf "; %a" print_args line) lines
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

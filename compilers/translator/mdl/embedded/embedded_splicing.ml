@@ -15,8 +15,8 @@
 
 (* $Id: splicing.ml,v 1.1 2011-08-08 19:09:58 weis Exp $ *)
 
-open Deep_ast;;
-open Splice_ast;;
+open Embedded_deep_ast;;
+open Embedded_splice_ast;;
 
 let un_splice exp =
   match exp with
@@ -277,3 +277,9 @@ and fully_un_splice_clauses cls =
     (List.map fully_un_splice pats, fully_un_splice e) in
   List.map fully_un_splice_clause cls
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

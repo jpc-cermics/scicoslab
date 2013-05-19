@@ -8,6 +8,12 @@ BASICS_BYT_OBJS=\
  basics/ulist1.cmo\
  basics/mdl_basics_print.cmo\
 
+ basics/hash_table_print.ml: basics/hash_table.mli
+	ocamlprintc $<
+
+ basics/mdl_basics_print.ml: basics/mdl_basics.mli
+	ocamlprintc $<
+
 BASICS_MLI_FILES=\
  basics/lib_pp.mli\
  basics/ident.mli\
@@ -22,45 +28,45 @@ BASICS_MLI_FILES=\
 BASICS_ML_FILES=\
  $(BASICS_BYT_OBJS:.cmo=.ml)
 
-POLISH_BYT_OBJS=\
- ast_print.cmo\
- ast_pprint.cmo\
- lexer.cmo\
- parser.cmo\
- scoping.cmo\
- transl.cmo\
- deep_ast_print.cmo\
- deep_ast_pprint.cmo\
- splice_ast_print.cmo\
- splice_ast_pprint.cmo\
- splicing.cmo\
- polish.cmo\
- print_polish.cmo\
- treat_polish.cmo\
- main_polish.cmo\
+EMBEDDED_BYT_OBJS=\
+ embedded_ast_print.cmo\
+ embedded_ast_pprint.cmo\
+ embedded_lexer.cmo\
+ embedded_parser.cmo\
+ embedded_scoping.cmo\
+ embedded_transl.cmo\
+ embedded_deep_ast_print.cmo\
+ embedded_deep_ast_pprint.cmo\
+ embedded_splice_ast_print.cmo\
+ embedded_splice_ast_pprint.cmo\
+ embedded_splicing.cmo\
+ embedded_polish.cmo\
+ embedded_print_polish.cmo\
+ embedded_treat.cmo\
+ embedded_main.cmo\
 
-POLISH_MLI_FILES=\
- ast.mli\
- ast_print.mli\
- deep_ast_print.mli\
- deep_ast_pprint.mli\
- scoping.mli\
- deep_ast.mli\
- ast_print.mli\
- splice_ast_print.mli\
- splice_ast_pprint.mli\
- treat_polish.mli\
+EMBEDDED_MLI_FILES=\
+ embedded_ast.mli\
+ embedded_ast_print.mli\
+ embedded_deep_ast_print.mli\
+ embedded_deep_ast_pprint.mli\
+ embedded_scoping.mli\
+ embedded_deep_ast.mli\
+ embedded_ast_print.mli\
+ embedded_splice_ast_print.mli\
+ embedded_splice_ast_pprint.mli\
+ embedded_treat_embedded.mli\
 
-POLISH_ML_FILES=\
- $(POLISH_BYT_OBJS:.cmo=.ml)
+EMBEDDED_ML_FILES=\
+ $(EMBEDDED_BYT_OBJS:.cmo=.ml)
 
 ML_FILES=\
  $(BASICS_ML_FILES)\
- $(POLISH_ML_FILES)
+ $(EMBEDDED_ML_FILES)
 
 MLI_FILES=\
  $(BASICS_MLI_FILES)\
- $(POLISH_MLI_FILES)
+ $(EMBEDDED_MLI_FILES)
 
 CAML_FILES=\
  $(MLI_FILES)\

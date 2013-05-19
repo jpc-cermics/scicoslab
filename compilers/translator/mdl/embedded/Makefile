@@ -19,8 +19,6 @@ ROOT_DIR=.
 
 include $(ROOT_DIR)/config/Config.mk
 
-include $(ROOT_DIR)/Objs.mk
-
 CAMLC_INCLUDES=\
  -I $(ROOT_DIR)/basics
 
@@ -29,12 +27,12 @@ CAMLC_BIN_CONFIG=-w A -warn-error Ae $(CAMLC_INCLUDES)\
  -unsafe -noassert -inline 10000
 
 GENERATED_MLI_FILES=\
- parser.mli\
+ embedded_parser.mli\
 
 GENERATED_ML_FILES=\
- parser.ml\
- lexer.ml\
- ast_print.ml deep_ast_print.ml splice_ast_print.ml\
+ embedded_parser.ml\
+ embedded_lexer.ml\
+ embedded_ast_print.ml embedded_deep_ast_print.ml embedded_splice_ast_print.ml\
 
 GENERATED_CAML_FILES=\
  $(GENERATED_MLI_FILES)\
@@ -72,40 +70,14 @@ $(EXE).bin: $(LINK_BIN_OBJS)
 $(EXE): $(EXE).bin
 	$(CPC) $(EXE).bin $(EXE)
 
-#lexer.ml: lexer.mll
+embedded_ast_print.ml: embedded_ast.mli
+	$(CAML_GEN) embedded_ast.mli
 
-#parser.ml: parser.mly
-#parser.mli: parser.mly
+embedded_deep_ast_print.ml: embedded_deep_ast.mli
+	$(CAML_GEN) embedded_deep_ast.mli
 
-ast_print.ml: ast.mli
-	$(RM) $@ &&\
-	$(CAMLC_PPG) -f ast.mli -t $@-tmp &&\
-	echo "open Ast;;" >> $@ &&\
-	cat $@-tmp >> $@ &&\
-	$(RM) $@-tmp &&\
-	$(CHMOD) a-w $@
-
-deep_ast_print.ml: deep_ast.mli
-	$(RM) $@ &&\
-	$(CAMLC_PPG) -f deep_ast.mli -t $@-tmp &&\
-	echo "open Ast;;" >> $@ &&\
-	echo "open Ast_print;;" >> $@ &&\
-	echo "open Deep_ast;;" >> $@ &&\
-	cat $@-tmp >> $@ &&\
-	$(RM) $@-tmp &&\
-	$(CHMOD) a-w $@
-
-splice_ast_print.ml: splice_ast.mli
-	$(RM) $@ &&\
-	$(CAMLC_PPG) -f splice_ast.mli -t $@-tmp &&\
-	echo "open Splice_ast;;" >> $@ &&\
-	echo "open Ast;;" >> $@ &&\
-	echo "open Ast_print;;" >> $@ &&\
-	echo "open Deep_ast;;" >> $@ &&\
-	echo "open Deep_ast_print;;" >> $@ &&\
-	cat $@-tmp >> $@ &&\
-	$(RM) $@-tmp &&\
-	$(CHMOD) a-w $@
+embedded_splice_ast_print.ml: embedded_splice_ast.mli
+	$(CAMLC_PPG) embedded_splice_ast.mli
 
 test::
 
@@ -114,5 +86,7 @@ clean::
 	$(RM) $(LINK_BYT_OBJS:.cmo=.o) $(LINK_BYT_OBJS:.cmo=.annot)\
 	   $(MLI_FILES:.mli=.cmi) &&\
 	$(RM) $(EXE) $(EXE).b* *.output
+
+include $(ROOT_DIR)/Objs.mk
 
 include $(ROOT_DIR)/config/Caml.mk

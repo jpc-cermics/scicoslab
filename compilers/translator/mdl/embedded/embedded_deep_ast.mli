@@ -15,8 +15,6 @@
 
 (* $Id: deep_ast.mli,v 1.1 2011-08-08 19:09:58 weis Exp $ *)
 
-open Ast;;
-
 type unop =
    | Uabs
    | Uand
@@ -123,3 +121,9 @@ and clause = pattern list * expression
 
 and pattern = expression
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)
