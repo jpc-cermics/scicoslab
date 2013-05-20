@@ -15,7 +15,7 @@
 
 (* $Id: scoping.ml,v 1.1 2011-08-08 19:09:58 weis Exp $ *)
 
-open Ast;;
+open Embedded_ast;;
 
 let scope_binary_operator op =
   match op with
@@ -180,3 +180,9 @@ and scope_function exp =
   | E_colon | E_dollar ->
     failwith (Printf.sprintf "illegal function")
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

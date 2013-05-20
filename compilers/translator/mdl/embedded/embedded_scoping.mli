@@ -15,4 +15,10 @@
 
 (* $Id: scoping.mli,v 1.1 2011-08-08 19:09:58 weis Exp $ *)
 
-val scope : Ast.expression -> Ast.expression;;
+val scope : Embedded_ast.expression -> Embedded_ast.expression;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)
