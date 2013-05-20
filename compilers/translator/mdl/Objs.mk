@@ -252,11 +252,11 @@ SPLIT_CAML_GENERATED_FILES=\
 
 EMBEDDED_BYT_OBJS=\
  $(EMBEDDED_DIR)/embedded_ast_pprint.cmo\
+ $(EMBEDDED_DIR)/embedded_transl.cmo\
  $(EMBEDDED_DIR)/embedded_deep_ast_pprint.cmo\
  $(EMBEDDED_DIR)/embedded_scoping.cmo\
  $(EMBEDDED_DIR)/embedded_splice_ast_pprint.cmo\
  $(EMBEDDED_DIR)/embedded_splicing.cmo\
- $(EMBEDDED_DIR)/embedded_transl.cmo\
 
 EMBEDDED_CAML_FILES=\
  $(EMBEDDED_DIR)/embedded_ast.mli\
