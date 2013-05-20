@@ -261,7 +261,11 @@ let (split_lines as _rm_branches) = fun lines blks ->
 
 let get_inport_port_value block_name explicit_block_bindings =
   try
-    List.assoc "Port" explicit_block_bindings with
+    let bdg =
+      Hashtbl.find
+        explicit_block_bindings.explicit_block_parameters "Port" in
+    bdg.Binding.bound_value
+  with
   | Not_found ->
     split_error (Printf.sprintf
       "No Port value in Inport (shadow) %s block bindings"
@@ -270,84 +274,113 @@ let get_inport_port_value block_name explicit_block_bindings =
 
 let has_input_port block_num blk =
   match blk with
-  | Explicit_block_reference _explicit_block_reference -> false
   | Explicit_block_regular
       {
          explicit_block_reg_name = block_name;
          explicit_block_reg_type = Explicit_block_type Mdl_block_types.Inport;
-         explicit_block_reg_body =
-           {
-              explicit_block_bindings = explicit_block_bindings;
-              _;
-            };
+         explicit_block_reg_body = {
+           explicit_block_bindings = explicit_block_bindings;
+           _;
+         };
          _
       } -> get_inport_port_value block_name explicit_block_bindings = block_num
+  | Explicit_block_reference _explicit_block_reference -> false
+  | Explicit_block_regular _explicit_block_regular -> false
 ;;
 
-let change_to_split inport_block inport_shadow_block inport_shadow_block_name lines =
+let change_to_split inport_block_name inport_shadow_block_name lines =
   let inport_split = get_split_shadow inport_shadow_block_name in
   let lines_from_inport_block =
     List.map (fun line ->
       match line with
-      | Explicit_line_directed {
-          explicit_line_source = line;
+      | Explicit_line_directed ({
+          explicit_line_source = {
+            Mdl_ast.connector_block = block_name;
+            Mdl_ast.connector_port = _;
+          };
           _;
-        } ->
-        Explicit_line_directed
-          { explicit_line_body with
-            explicit_line_destination = Some (make_connector split_name 1);
-          }
+        } as explicit_line_body) ->
+        if block_name = inport_block_name then
+          Explicit_line_directed
+            { explicit_line_body with
+              explicit_line_source = make_connector inport_shadow_block_name 1;
+            }
+        else line
       | line -> line)
-      lines in
-    let line =
-    {
-       inport_shadow_block (*with*)
-    } in
-  let lines = lines in
+    lines in
+  let line =
+    Explicit_line_directed {
+      explicit_line_font = dummy_explicit_font;
+      explicit_line_source =
+        make_connector inport_block_name 1;
+      explicit_line_destination =
+        Some (make_connector inport_shadow_block_name 1);
+      explicit_line_branches = [];
+      explicit_line_name = None;
+      explicit_line_labels = None;
+      explicit_line_points = None;
+  } in
+  let lines = line :: lines_from_inport_block in
   lines, inport_split
 ;;
 
-let split_inport_shadow_block i block block_name explicit_block_bindings lines blocks =
+let get_block_regular_name blk =
+  match blk with
+  | Explicit_block_regular
+      {
+         explicit_block_reg_name = block_name;
+         _
+      } -> block_name
+  | Explicit_block_reference _explicit_block_reference -> assert false
+;;
 
-  let find_inport_block block_name blocks =
-    let block_num = get_inport_port_value block_name explicit_block_bindings in
+let split_inport_shadow_block inport_shadow_block_name
+    inport_shadow_block_bindings lines blocks =
+
+  let inport_block =
+    let block_num =
+      get_inport_port_value
+        inport_shadow_block_name inport_shadow_block_bindings in
     try
        List.find (fun blk -> has_input_port block_num blk) blocks with
     | Not_found ->
       split_error (Printf.sprintf
         "Inportshadow block %s contains reference to non existent InputPort block with port number %s"
-        block_name block_num) in
+        inport_shadow_block_name "block_num") in
 
-  let inport_block = find_inport_block block_name blocks in
+  let inport_block_name = get_block_regular_name inport_block in
 
-  let i, lines, inport_split = change_to_split i inport_block block lines in
+  let lines, inport_split =
+    change_to_split inport_block_name inport_shadow_block_name lines in
 
-  i, lines, inport_split
+  lines, inport_split
 ;;
 
 let split_inport_shadow lines blocks =
 
-  let rec loop i accu_blks lines blks =
+  let rec loop accu_blks lines blks =
     match blks with
-    | [] -> i, lines, accu_blks
-    | (Explicit_block_regular {
-         explicit_block_reg_name = block_name;
+    | [] -> lines, accu_blks
+    | Explicit_block_regular {
+         explicit_block_reg_name = inport_shadow_block_name;
          explicit_block_reg_type = Explicit_block_type Mdl_block_types.InportShadow;
          explicit_block_reg_body = {
-           explicit_block_bindings = explicit_block_bindings;
+           explicit_block_bindings = inport_shadow_block_bindings;
            _;
-         } as explicit_block_reg_body;
+         };
          _
-       } as block) :: blks ->
-      let i, lines, blk =
-        split_inport_shadow_block i block block_name explicit_block_bindings lines blocks in
-      loop i (blk :: accu_blks) lines blks
+       } :: blks ->
+      let lines, blk =
+        split_inport_shadow_block
+          inport_shadow_block_name inport_shadow_block_bindings
+            lines blocks in
+      loop (blk :: accu_blks) lines blks
    | (Explicit_block_reference _explicit_block_reference as blk) :: blks ->
-     loop i (blk :: accu_blks) lines blks
+     loop (blk :: accu_blks) lines blks
    | blk :: blks ->
-      loop i (blk :: accu_blks) lines blks in
+      loop (blk :: accu_blks) lines blks in
 
-  loop 0 [] lines blocks
+  loop [] lines blocks
 ;;
 
 let rec split_explicit_system = function

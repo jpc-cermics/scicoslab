@@ -273,12 +273,12 @@
 ./split/mdl_split.cmo : ./configuration/say.cmi \
     ./inheritance/mdl_implementation_explicit_ast.cmi ./dast/mdl_deep_ast.cmi \
     ./parsing/mdl_block_types.cmi ./inheritance/mdl_basics_explicit_ast.cmi \
-    ./dast/mdl_ast_to_deep_ast.cmi ./parsing/mdl_ast.cmi \
+    ./dast/mdl_ast_to_deep_ast.cmi ./parsing/mdl_ast.cmi ./basics/binding.cmi \
     ./split/mdl_split.cmi
 ./split/mdl_split.cmx : ./configuration/say.cmx \
     ./inheritance/mdl_implementation_explicit_ast.cmi ./dast/mdl_deep_ast.cmi \
     ./parsing/mdl_block_types.cmi ./inheritance/mdl_basics_explicit_ast.cmi \
-    ./dast/mdl_ast_to_deep_ast.cmx ./parsing/mdl_ast.cmi \
+    ./dast/mdl_ast_to_deep_ast.cmx ./parsing/mdl_ast.cmi ./basics/binding.cmi \
     ./split/mdl_split.cmi
 ./split/mdl_to_split_ast.cmo : ./inheritance/mdl_to_explicit_ast.cmi \
     ./split/mdl_split.cmi ./inheritance/mdl_explicit_ast.cmi \
@@ -290,8 +290,8 @@
 ./embedded/embedded_ast_pprint.cmi : ./embedded/embedded_ast.cmi
 ./embedded/embedded_deep_ast.cmi :
 ./embedded/embedded_deep_ast_pprint.cmi : ./embedded/embedded_deep_ast.cmi
-./embedded/embedded_scoping.cmi :
-./embedded/embedded_splice_ast.cmi :
+./embedded/embedded_scoping.cmi : ./embedded/embedded_ast.cmi
+./embedded/embedded_splice_ast.cmi : ./embedded/embedded_deep_ast.cmi
 ./embedded/embedded_splice_ast_pprint.cmi : \
     ./embedded/embedded_splice_ast.cmi
 ./embedded/embedded_ast_pprint.cmo : ./embedded/embedded_ast.cmi \
@@ -302,16 +302,20 @@
     ./embedded/embedded_deep_ast.cmi ./embedded/embedded_deep_ast_pprint.cmi
 ./embedded/embedded_deep_ast_pprint.cmx : ./embedded/embedded_transl.cmx \
     ./embedded/embedded_deep_ast.cmi ./embedded/embedded_deep_ast_pprint.cmi
-./embedded/embedded_scoping.cmo : ./embedded/embedded_scoping.cmi
-./embedded/embedded_scoping.cmx : ./embedded/embedded_scoping.cmi
+./embedded/embedded_scoping.cmo : ./embedded/embedded_ast.cmi \
+    ./embedded/embedded_scoping.cmi
+./embedded/embedded_scoping.cmx : ./embedded/embedded_ast.cmi \
+    ./embedded/embedded_scoping.cmi
 ./embedded/embedded_splice_ast_pprint.cmo : ./embedded/embedded_transl.cmo \
     ./embedded/embedded_splice_ast.cmi ./embedded/embedded_deep_ast.cmi \
     ./embedded/embedded_splice_ast_pprint.cmi
 ./embedded/embedded_splice_ast_pprint.cmx : ./embedded/embedded_transl.cmx \
     ./embedded/embedded_splice_ast.cmi ./embedded/embedded_deep_ast.cmi \
     ./embedded/embedded_splice_ast_pprint.cmi
-./embedded/embedded_splicing.cmo :
-./embedded/embedded_splicing.cmx :
+./embedded/embedded_splicing.cmo : ./embedded/embedded_splice_ast.cmi \
+    ./embedded/embedded_deep_ast.cmi
+./embedded/embedded_splicing.cmx : ./embedded/embedded_splice_ast.cmi \
+    ./embedded/embedded_deep_ast.cmi
 ./embedded/embedded_transl.cmo : ./embedded/embedded_deep_ast.cmi \
     ./embedded/embedded_ast.cmi
 ./embedded/embedded_transl.cmx : ./embedded/embedded_deep_ast.cmi \
