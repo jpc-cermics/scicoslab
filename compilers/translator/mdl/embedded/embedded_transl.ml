@@ -63,8 +63,9 @@ let unop_list = [
 ;;
 
 let unop_table, unop_inv_table =
-  let t = Hashtbl.create 31
-  and xt = Hashtbl.create 31 in
+  let len = 2 * List.length unop_list + 1 in
+  let t = Hashtbl.create len
+  and xt = Hashtbl.create len in
   List.iter
     (fun (s, op) ->
      Hashtbl.add t s op;
@@ -136,8 +137,9 @@ let is_prefix_binop = function
 ;;
 
 let binop_table, binop_inv_table =
-  let t = Hashtbl.create 31
-  and xt = Hashtbl.create 31 in
+  let len = 2 * List.length binop_list + 1 in
+  let t = Hashtbl.create len
+  and xt = Hashtbl.create len in
   List.iter
     (fun (s, op) ->
        Hashtbl.add t s op;
@@ -168,8 +170,9 @@ let ternop_list = [
 ;;
 
 let ternop_table, ternop_inv_table =
-  let t = Hashtbl.create 31
-  and xt = Hashtbl.create 31 in
+  let len = 2 * List.length ternop_list + 1 in
+  let t = Hashtbl.create len
+  and xt = Hashtbl.create len in
   List.iter
     (fun (s, op) ->
        Hashtbl.add t s op;
@@ -195,8 +198,9 @@ let quaternop_list = [
 ;;
 
 let quaternop_table, quaternop_inv_table =
-  let t = Hashtbl.create 31
-  and xt = Hashtbl.create 31 in
+  let len = 2 * List.length quaternop_list + 1 in
+  let t = Hashtbl.create len
+  and xt = Hashtbl.create len in
   List.iter
     (fun (s, op) ->
        Hashtbl.add t s op;
@@ -217,8 +221,9 @@ let string_of_quaternop op =
 ;;
 
 let sci_op_table, sci_op_inv_table =
-  let t = Hashtbl.create 31
-  and xt = Hashtbl.create 31 in
+  let len = 2 * List.length sci_op_list + 1 in
+  let t = Hashtbl.create len
+  and xt = Hashtbl.create len in
   List.iter
     (fun (s, op) ->
        Hashtbl.add t s op;
