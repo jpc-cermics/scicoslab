@@ -47,6 +47,11 @@ and switch_desc = {
 and pattern = expression
 ;;
 
+type command =
+   | C_if of expression * command * command
+   | C_paren of command
+;;
+
 (*
  Local Variables:
   compile-command: "cd ..; make"

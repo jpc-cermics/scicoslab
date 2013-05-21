@@ -18,7 +18,7 @@
 (* Prelude part: this is pure Caml. *)
 
 open Lexing;;
-open Parser;;
+open Embedded_parser;;
 
 (** {6 Lexing errors} *)
 
@@ -339,3 +339,9 @@ and string = parse
   | _
     { store_string_char (Lexing.lexeme_char lexbuf 0);
       string lexbuf }
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

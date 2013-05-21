@@ -14,7 +14,7 @@
 
 (* $Id: parser.mly 4906 2011-09-16 16:01:33Z weis $ *)
 
-open Ast;;
+open Embedded_ast;;
 
 let mk_infix_application e1 op e2 = E_binary (op, e1, e2);;
 
@@ -23,6 +23,7 @@ let mk_unary_application op e1 = E_unary (op, e1);;
 %}
 
 %token EOF
+%token END
 
 %token <string> IDENT /* Lower case ident (e.g. x, cos, _1, or _xY) */
 %token <string> PARAM /* Bloc parameter (e.g. u, u1, or u20) */
@@ -31,6 +32,7 @@ let mk_unary_application op e1 = E_unary (op, e1);;
 
 /* Basic constants */
 %token <string> FLOAT
+%token <string> STRING
 
 /* Arithmetic operators */
 %token <string> TILDA_OP
@@ -84,6 +86,7 @@ let mk_unary_application op e1 = E_unary (op, e1);;
 %token ELSE
 %token FI
 
+%token DOT
 %token DOT_IF
 %token DOT_THEN
 %token DOT_ELSE
@@ -140,7 +143,7 @@ let mk_unary_application op e1 = E_unary (op, e1);;
 %nonassoc LBRACE
 
 %start file
-%type <Ast.command list> file
+%type <Embedded_ast.command list> file
 %%
 
 file:
@@ -150,6 +153,8 @@ file:
 expr:
   | FLOAT
     { E_number $1 }
+  | STRING
+    { E_string $1 }
   | IDENT
     { E_variable $1 }
   | DOLLAR
@@ -272,3 +277,11 @@ commands:
   | { [] }
   | command SEMI commands { $1 :: $3 }
 ;
+
+/*
+
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+
+*/

@@ -288,6 +288,7 @@
     ./split/mdl_to_split_ast.cmi
 ./embedded/embedded_ast.cmi :
 ./embedded/embedded_ast_pprint.cmi : ./embedded/embedded_ast.cmi
+./embedded/embedded_parser.cmi : ./embedded/embedded_ast.cmi
 ./embedded/embedded_deep_ast.cmi :
 ./embedded/embedded_deep_ast_pprint.cmi : ./embedded/embedded_deep_ast.cmi
 ./embedded/embedded_scoping.cmi : ./embedded/embedded_ast.cmi
@@ -298,6 +299,16 @@
     ./embedded/embedded_ast_pprint.cmi
 ./embedded/embedded_ast_pprint.cmx : ./embedded/embedded_ast.cmi \
     ./embedded/embedded_ast_pprint.cmi
+./embedded/embedded_parser.cmo : ./embedded/embedded_ast.cmi \
+    ./embedded/embedded_parser.cmi
+./embedded/embedded_parser.cmx : ./embedded/embedded_ast.cmi \
+    ./embedded/embedded_parser.cmi
+./embedded/embedded_lexer.cmo : ./embedded/embedded_parser.cmi
+./embedded/embedded_lexer.cmx : ./embedded/embedded_parser.cmx
+./embedded/embedded_transl.cmo : ./embedded/embedded_deep_ast.cmi \
+    ./embedded/embedded_ast.cmi
+./embedded/embedded_transl.cmx : ./embedded/embedded_deep_ast.cmi \
+    ./embedded/embedded_ast.cmi
 ./embedded/embedded_deep_ast_pprint.cmo : ./embedded/embedded_transl.cmo \
     ./embedded/embedded_deep_ast.cmi ./embedded/embedded_deep_ast_pprint.cmi
 ./embedded/embedded_deep_ast_pprint.cmx : ./embedded/embedded_transl.cmx \
@@ -316,10 +327,6 @@
     ./embedded/embedded_deep_ast.cmi
 ./embedded/embedded_splicing.cmx : ./embedded/embedded_splice_ast.cmi \
     ./embedded/embedded_deep_ast.cmi
-./embedded/embedded_transl.cmo : ./embedded/embedded_deep_ast.cmi \
-    ./embedded/embedded_ast.cmi
-./embedded/embedded_transl.cmx : ./embedded/embedded_deep_ast.cmi \
-    ./embedded/embedded_ast.cmi
 ./matlab/translating/m_to_nsp.cmi : ./basics/path.cmi
 ./matlab/translating/m_to_scicoslab.cmi : ./basics/path.cmi
 ./matlab/translating/m_to_nsp.cmo : ./matlab/translating/m_to_nsp.cmi

@@ -252,6 +252,8 @@ SPLIT_CAML_GENERATED_FILES=\
 
 EMBEDDED_BYT_OBJS=\
  $(EMBEDDED_DIR)/embedded_ast_pprint.cmo\
+ $(EMBEDDED_DIR)/embedded_parser.cmo\
+ $(EMBEDDED_DIR)/embedded_lexer.cmo\
  $(EMBEDDED_DIR)/embedded_transl.cmo\
  $(EMBEDDED_DIR)/embedded_deep_ast_pprint.cmo\
  $(EMBEDDED_DIR)/embedded_scoping.cmo\
@@ -261,6 +263,7 @@ EMBEDDED_BYT_OBJS=\
 EMBEDDED_CAML_FILES=\
  $(EMBEDDED_DIR)/embedded_ast.mli\
  $(EMBEDDED_DIR)/embedded_ast_pprint.mli\
+ $(EMBEDDED_DIR)/embedded_parser.mli\
  $(EMBEDDED_DIR)/embedded_deep_ast.mli\
  $(EMBEDDED_DIR)/embedded_deep_ast_pprint.mli\
  $(EMBEDDED_DIR)/embedded_scoping.mli\
@@ -269,6 +272,9 @@ EMBEDDED_CAML_FILES=\
  $(EMBEDDED_BYT_OBJS:.cmo=.ml)\
 
 EMBEDDED_CAML_GENERATED_FILES=\
+ $(EMBEDDED_DIR)/embedded_parser.mli\
+ $(EMBEDDED_DIR)/embedded_parser.ml\
+ $(EMBEDDED_DIR)/embedded_lexer.ml\
 
 # Directory matlab
 
