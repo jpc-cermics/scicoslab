@@ -278,10 +278,48 @@ EMBEDDED_CAML_GENERATED_FILES=\
 
 # Directory matlab
 
-# Here, we should also have
-# $(MATLAB_DIR)/parser/m_lexer.cmo\
-# $(MATLAB_DIR)/parser/m_parser.cmo\
-# and the like ...
+MATLAB_LEX_BYT_OBJS=\
+ $(MATLAB_DIR)/parsing/myformat.cmo\
+ $(MATLAB_DIR)/parsing/mtlb_lexer.cmo\
+ $(MATLAB_DIR)/parsing/mtlb_to_ast.cmo\
+ $(MATLAB_DIR)/parsing/mtlb_ast_funs.cmo\
+ $(MATLAB_DIR)/parsing/mtlb_ast_print.cmo\
+ $(MATLAB_DIR)/parsing/mtlb_ast_to_source.cmo\
+ $(MATLAB_DIR)/parsing/mtlb_parser_print.cmo\
+ $(MATLAB_DIR)/parsing/mtlb_ast_print.cmo\
+
+MATLAB_LEX_CAML_FILES=\
+ $(MATLAB_DIR)/parsing/mtlb_ast.mli\
+ $(MATLAB_DIR)/parsing/mtlb_to_ast.mli\
+ $(MATLAB_DIR)/parsing/mtlb_parser.mli\
+ $(LEX_BYT_OBJS:.cmo=.ml)\
+
+MATLAB_LEX_CAML_GENERATED_FILES=\
+ $(MATLAB_DIR)/parsing/mtlb_lexer.ml\
+
+MATLAB_LEX_BYT_OBJS=
+MATLAB_LEX_CAML_FILES=
+MATLAB_LEX_CAML_GENERATED_FILES=
+
+MATLAB_PARSE_BYT_OBJS=\
+ $(MATLAB_DIR)/parsing/mtlb_ast_print.cmo\
+ $(MATLAB_DIR)/parsing/mtlb_parser.cmo\
+ $(MATLAB_DIR)/parsing/mtlb_to_ast.cmo\
+
+MATLAB_PARSE_CAML_FILES=\
+ $(MATLAB_DIR)/parsing/mtlb_ast.mli\
+ $(MATLAB_DIR)/parsing/mtlb_parser.mli\
+ $(MATLAB_DIR)/parsing/mtlb_to_ast.mli\
+ $(MATLAB_PARSE_BYT_OBJS:.cmo=.ml)\
+
+MATLAB_PARSE_CAML_GENERATED_FILES=\
+ $(MATLAB_DIR)/parsing/mtlb_parser.mli\
+ $(MATLAB_DIR)/parsing/mtlb_parser.ml\
+
+MATLAB_PARSE_BYT_OBJS=
+MATLAB_PARSE_CAML_FILES=
+MATLAB_PARSE_CAML_GENERATED_FILES=
+
 MATLAB_BYT_OBJS=\
  $(MATLAB_DIR)/translating/m_to_nsp.cmo\
  $(MATLAB_DIR)/translating/m_to_scicoslab.cmo\
@@ -408,6 +446,8 @@ MDL_BYT_OBJS=\
  $(INHERITANCE_BYT_OBJS)\
  $(SPLIT_BYT_OBJS)\
  $(EMBEDDED_BYT_OBJS)\
+ $(MATLAB_LEX_BYT_OBJS)\
+ $(MATLAB_PARSE_BYT_OBJS)\
  $(MATLAB_BYT_OBJS)\
  $(TRANSLATION_BYT_OBJS)\
  $(GENR_BLOCK_BYT_OBJS)\
@@ -424,6 +464,8 @@ MDL_CAML_FILES=\
  $(INHERITANCE_CAML_FILES)\
  $(SPLIT_CAML_FILES)\
  $(EMBEDDED_CAML_FILES)\
+ $(MATLAB_LEX_CAML_FILES)\
+ $(MATLAB_PARSE_CAML_FILES)\
  $(MATLAB_CAML_FILES)\
  $(TRANSLATION_CAML_FILES)\
  $(GENR_BLOCK_CAML_FILES)\
@@ -440,6 +482,8 @@ MDL_CAML_GENERATED_FILES=\
  $(INHERITANCE_CAML_GENERATED_FILES)\
  $(SPLIT_CAML_GENERATED_FILES)\
  $(EMBEDDED_CAML_GENERATED_FILES)\
+ $(MATLAB_LEX_CAML_GENERATED_FILES)\
+ $(MATLAB_PARSE_CAML_GENERATED_FILES)\
  $(MATLAB_CAML_GENERATED_FILES)\
  $(TRANSLATION_CAML_GENERATED_FILES)\
  $(GENR_BLOCK_CAML_GENERATED_FILES)\
