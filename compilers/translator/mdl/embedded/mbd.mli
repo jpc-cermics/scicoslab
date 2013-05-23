@@ -16,19 +16,19 @@
 (* $Id: polish.ml,v 1.2 2011-08-11 15:50:40 weis Exp $ *)
 
 val polish_exp :
-  string list * Embedded_ast.operator list ->
-  Embedded_splice_ast.expression ->
-  string list * Embedded_ast.operator list
+  string list * Mbd_ast.operator list ->
+  Mbd_splice_ast.expression ->
+  string list * Mbd_ast.operator list
 ;;
 
 val polish_exp_args :
-  string list * Embedded_ast.operator list ->
-  Embedded_splice_ast.pattern list ->
-  string list * Embedded_ast.operator list
+  string list * Mbd_ast.operator list ->
+  Mbd_splice_ast.pattern list ->
+  string list * Mbd_ast.operator list
 ;;
 
 val polish :
-  Embedded_splice_ast.expression -> string list * Embedded_ast.operator list
+  Mbd_splice_ast.expression -> string list * Mbd_ast.operator list
 ;;
 
 (*

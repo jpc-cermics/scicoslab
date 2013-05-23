@@ -15,10 +15,10 @@
 
 (* $Id: main_polish.ml,v 1.2 2011-08-11 15:51:44 weis Exp $ *)
 
-module Treat = Treat_polish;;
+module Treat = Mbd_treat;;
 
 let usage () =
-  prerr_endline "polish [-d] [ -s <\"string\"> | -c <filename> ]";
+  prerr_endline "mbd [-d] [ -s <\"string\"> | -c <filename> ]";
   exit 2;
 ;;
 
@@ -38,7 +38,7 @@ let main () =
   | 3 -> treat_args argv 1
   | 4 ->
     if argv.(1) <> "-d" then usage () else begin
-      Treat_polish.set_debug ();
+      Mbd_treat.set_debug ();
       treat_args argv 2;
     end
   | _ -> usage ()

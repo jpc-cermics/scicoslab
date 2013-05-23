@@ -16,7 +16,7 @@
 (* $Id: splice_ast_pprint.ml,v 1.3 2011-08-19 13:25:37 weis Exp $ *)
 
 open Format;;
-open Embedded_splice_ast;;
+open Mbd_splice_ast;;
 
 let rec pprint ppf = function
   | S_colon -> fprintf ppf "%s" ":"
@@ -28,7 +28,7 @@ let rec pprint ppf = function
   | S_parameter p -> fprintf ppf "u%d" p
   | S_if (cond, e_then, e_else) ->
     fprintf ppf "%s(%a, %a, %a)"
-    (Embedded_transl.string_of_ternop Embedded_deep_ast.Tdotif)
+    (Mbd_transl.string_of_ternop Mbd_deep_ast.Tdotif)
     pprint cond pprint e_then pprint e_else
   | S_switch {
       sswitch_subject = s;
@@ -57,38 +57,38 @@ let rec pprint ppf = function
       fprintf ppf "%a" pprint d in
 
     fprintf ppf "%s(%a, %a%a)"
-    (Embedded_transl.string_of_sci_op Embedded_deep_ast.Dotswitch)
+    (Mbd_transl.string_of_sci_op Mbd_deep_ast.Dotswitch)
     pprint s pprint_clauses cls pprint_default d
   | S_apply (e_f, e_args) ->
     fprintf ppf "%a(%a)"
     pprint e_f print_args e_args
   | S_unary (op, x) ->
-    let op = Embedded_transl.string_of_unop op in
+    let op = Mbd_transl.string_of_unop op in
     fprintf ppf "%s(%a)" op pprint x
   | S_binary (op, x, y) ->
-    if Embedded_transl.is_prefix_binop op then
+    if Mbd_transl.is_prefix_binop op then
       fprintf ppf "%s(%a, %a)"
-        (Embedded_transl.string_of_binop op)
+        (Mbd_transl.string_of_binop op)
         pprint x
         pprint y else
-    if op = Embedded_deep_ast.Bhconc || op = Embedded_deep_ast.Bvconc then
+    if op = Mbd_deep_ast.Bhconc || op = Mbd_deep_ast.Bvconc then
       fprintf ppf "%a%s %a"
         pprint x
-        (Embedded_transl.string_of_binop op)
+        (Mbd_transl.string_of_binop op)
         pprint y else
     fprintf ppf "%a%s%a"
       pprint x
-      (Embedded_transl.string_of_binop op)
+      (Mbd_transl.string_of_binop op)
       pprint y
   | S_ternary (op, x, y, z) ->
     fprintf ppf "%s(%a, %a, %a)"
-      (Embedded_transl.string_of_ternop op)
+      (Mbd_transl.string_of_ternop op)
       pprint x
       pprint y
       pprint z
   | S_quaternary (op, x, y, z, t) ->
     fprintf ppf "%s(%a, %a, %a, %a)"
-      (Embedded_transl.string_of_quaternop op)
+      (Mbd_transl.string_of_quaternop op)
       pprint x
       pprint y
       pprint z

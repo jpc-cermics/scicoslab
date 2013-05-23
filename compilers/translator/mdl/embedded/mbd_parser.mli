@@ -52,4 +52,4 @@ type token =
   | DOT_FI
 
 val file :
-  (Lexing.lexbuf  -> token) -> Lexing.lexbuf -> Embedded_ast.command list
+  (Lexing.lexbuf  -> token) -> Lexing.lexbuf -> Mbd_ast.command list

@@ -15,23 +15,23 @@
 
 (* $Id: deep_ast_pprint.ml,v 1.1 2011-08-08 19:09:58 weis Exp $ *)
 
-open Embedded_deep_ast;;
+open Mbd_deep_ast;;
 open Format;;
 
 let print_unop ppf op =
-  fprintf ppf "%s" (Embedded_transl.string_of_unop op)
+  fprintf ppf "%s" (Mbd_transl.string_of_unop op)
 ;;
 
 let print_binop ppf op =
-  fprintf ppf "%s" (Embedded_transl.string_of_binop op)
+  fprintf ppf "%s" (Mbd_transl.string_of_binop op)
 ;;
 
 let print_ternop ppf op =
-  fprintf ppf "%s" (Embedded_transl.string_of_ternop op)
+  fprintf ppf "%s" (Mbd_transl.string_of_ternop op)
 ;;
 
 let print_quaternop ppf op =
-  fprintf ppf "%s" (Embedded_transl.string_of_quaternop op)
+  fprintf ppf "%s" (Mbd_transl.string_of_quaternop op)
 ;;
 
 let rec pprint ppf = function
@@ -77,7 +77,7 @@ let rec pprint ppf = function
     fprintf ppf "%a (%a)"
       print_unop op
       pprint x
-  | D_binary (op, x, y) when Embedded_transl.is_prefix_binop op ->
+  | D_binary (op, x, y) when Mbd_transl.is_prefix_binop op ->
     fprintf ppf "%a (%a, %a)"
       print_binop op
       pprint x

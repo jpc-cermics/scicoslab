@@ -50,7 +50,7 @@ let config = ref polish_config;;
 let set_debug () = config := debug_config;;
 
 let parse lexbuf =
-  Parser.file Lexer.token lexbuf
+  Mbd_parser.file Lexer.token lexbuf
 ;;
 
 let parse_file fname =
@@ -70,42 +70,42 @@ let print_globals ppf glbs =
   let pr_glbs ppf glbs =
     for i = 0 to Array.length glbs - 1 do
       Format.fprintf ppf "@ %d : %a; @ " (i + 1)
-        Splice_ast_pprint.pprint glbs.(i)
+        Mbd_splice_ast_pprint.pprint glbs.(i)
     done in
   Format.fprintf ppf "[@[<v 2>%a@]@.]" pr_glbs glbs
 ;;
 
 let treat_ast config ast =
   if config.print_ast then begin
-    Ast_print.print_expression ast;
+    Mbd_ast_print.print_expression ast;
     print_newline ();
   end;
 
   if config.print_scope_ast then Format.printf "@.Scoping:@.";
-  let ast = Scoping.scope ast in
+  let ast = Mbd_scoping.scope ast in
   if config.print_scope_ast then begin
-    Ast_print.print_expression ast;
+    Mbd_ast_print.print_expression ast;
     print_newline ();
   end;
 
   if config.print_transl_ast then Format.printf "@.Translating:@.";
-  let ast = Transl.translate ast in
+  let ast = Mbd_transl.translate ast in
   if config.print_transl_ast then begin
-    Deep_ast_print.print_expression ast;
+    Mbd_deep_ast_print.print_expression ast;
     print_newline ();
   end;
 
   if config.print_splice_ast then Format.printf "@.Splicing:@.";
-  let ast = Splicing.splice ast in
+  let ast = Mbd_splicing.splice ast in
   if config.print_splice_ast then begin
     Splice_ast_print.print_expression ast;
     print_newline ();
   end;
 
-  let (_accu_args, _accu_ops as ast) = Polish.polish ast in
-  if config.print_polish then begin
-    Format.printf "@.Polishing:@.";
-    Format.printf "%a@." Print_polish.print ast;
+  let (_accu_args, _accu_ops as ast) = Mbd.mbd ast in
+  if config.print_mbd then begin
+    Format.printf "@.Mbding:@.";
+    Format.printf "%a@." Mbd_print_mbd.print ast;
   end;
 
   ast

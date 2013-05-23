@@ -12,9 +12,10 @@
 (*  Distributed under the BSD license.                                 *)
 (*                                                                     *)
 (***********************************************************************)
+
 open Machine;;
 
-open Deep_ast;;
+open Mbd_deep_ast;;
 
 let sum _x = 0.0;;
 let sumcol _x = 0.0;;
@@ -39,7 +40,7 @@ let bzeros _x _y = 0.0;;
 
 let apply_unary unop x =
   match unop with
-  | Deep_ast.Uabs -> abs_float x
+  | Mbd_deep_ast.Uabs -> abs_float x
   | Uand -> 1.
   | Uacos -> acos x
   | Uacosh -> log (x +. sqrt (x *. x -. 1.))
@@ -86,7 +87,7 @@ let apply_unary unop x =
 
 let apply_binary binop x y =
   match binop with
-  | Deep_ast.Badd -> x +. y
+  | Mbd_deep_ast.Badd -> x +. y
   | Bsub -> x -. y
   | Bmul -> x *. y
   | Bdiv -> x /. y
@@ -116,18 +117,18 @@ let apply_binary binop x y =
 
 let apply_ternary ternop x y z =
   match ternop with
-  | Deep_ast.Textract -> z +. x +. y
-  | Deep_ast.Trange -> z +. x +. y
-  | Deep_ast.Tassign -> tassign x y z
-  | Deep_ast.Tassign_all_columns -> tassign_all_columns x y z
-  | Deep_ast.Tassign_all_rows -> tassign_all_rows x y z
-  | Deep_ast.Tmatrix -> tmatrix x y z
-  | Deep_ast.Tdotif -> tdotif x y z
+  | Mbd_deep_ast.Textract -> z +. x +. y
+  | Mbd_deep_ast.Trange -> z +. x +. y
+  | Mbd_deep_ast.Tassign -> tassign x y z
+  | Mbd_deep_ast.Tassign_all_columns -> tassign_all_columns x y z
+  | Mbd_deep_ast.Tassign_all_rows -> tassign_all_rows x y z
+  | Mbd_deep_ast.Tmatrix -> tmatrix x y z
+  | Mbd_deep_ast.Tdotif -> tdotif x y z
 ;;
 
 let apply_quaternary quaternop x y z t =
   match quaternop with
-  | Deep_ast.Qassign -> qassign x y z t
+  | Mbd_deep_ast.Qassign -> qassign x y z t
   | Qdotswitchcase -> qdotswitchcase x y z t
 ;;
 

@@ -14,7 +14,7 @@
 
 (* $Id: parser.mly 4906 2011-09-16 16:01:33Z weis $ *)
 
-open Embedded_ast;;
+open Mbd_ast;;
 
 let mk_infix_application e1 op e2 = E_binary (op, e1, e2);;
 
@@ -143,7 +143,7 @@ let mk_unary_application op e1 = E_unary (op, e1);;
 %nonassoc LBRACE
 
 %start file
-%type <Embedded_ast.command list> file
+%type <Mbd_ast.command list> file
 %%
 
 file:

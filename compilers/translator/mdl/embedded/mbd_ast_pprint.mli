@@ -15,7 +15,7 @@
 
 (* $Id: ast_pprint.mli,v 1.1 2011-08-08 19:09:58 weis Exp $ *)
 
-val pprint : Format.formatter -> Embedded_ast.expression -> unit
+val pprint : Format.formatter -> Mbd_ast.expression -> unit
 ;;
 
 (*

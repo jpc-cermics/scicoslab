@@ -15,8 +15,8 @@
 
 (* $Id: splicing.ml,v 1.1 2011-08-08 19:09:58 weis Exp $ *)
 
-open Embedded_deep_ast;;
-open Embedded_splice_ast;;
+open Mbd_deep_ast;;
+open Mbd_splice_ast;;
 
 let un_splice exp =
   match exp with

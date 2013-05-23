@@ -15,7 +15,7 @@
 
 (* $Id: scoping.mli,v 1.1 2011-08-08 19:09:58 weis Exp $ *)
 
-val scope : Embedded_ast.expression -> Embedded_ast.expression;;
+val scope : Mbd_ast.expression -> Mbd_ast.expression;;
 
 (*
  Local Variables:

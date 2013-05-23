@@ -15,8 +15,8 @@
 
 (* $Id: transl.ml,v 1.1 2011-08-08 19:09:58 weis Exp $ *)
 
-open Embedded_ast;;
-open Embedded_deep_ast;;
+open Mbd_ast;;
+open Mbd_deep_ast;;
 
 let transl_error s =
   Printf.eprintf "transl: fatal error %s\n" s;
@@ -330,9 +330,9 @@ type size_side =
    | Vleft of string
    | Vright of string
    | Vboth of string
-   | Aboth of Embedded_deep_ast.expression
-   | Aright of Embedded_deep_ast.expression
-   | Aleft of Embedded_deep_ast.expression
+   | Aboth of Mbd_deep_ast.expression
+   | Aright of Mbd_deep_ast.expression
+   | Aleft of Mbd_deep_ast.expression
    | Snone of string
 ;;
 

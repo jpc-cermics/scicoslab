@@ -15,8 +15,8 @@
 
 (* $Id: splice_ast_pprint.mli,v 1.1 2011-08-08 19:09:58 weis Exp $ *)
 
-val pprint: Format.formatter -> Embedded_splice_ast.expression -> unit;;
-val pstring_of_spliced_expression: Embedded_splice_ast.expression -> string;;
+val pprint: Format.formatter -> Mbd_splice_ast.expression -> unit;;
+val pstring_of_spliced_expression: Mbd_splice_ast.expression -> string;;
 
 (*
  Local Variables:

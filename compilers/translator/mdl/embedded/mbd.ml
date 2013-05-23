@@ -15,7 +15,7 @@
 
 (* $Id: polish.ml,v 1.2 2011-08-11 15:50:40 weis Exp $ *)
 
-open Embedded_splice_ast;;
+open Mbd_splice_ast;;
 
 let rec polish_exp
     ((accu_args : string list),
@@ -31,7 +31,7 @@ let rec polish_exp
          let hconc accu elt =
            let accu_args, accu_ops = polish_exp accu elt in
            accu_args,
-           Embedded_transl.string_of_binop Embedded_deep_ast.Bhconc ::
+           Mbd_transl.string_of_binop Mbd_deep_ast.Bhconc ::
            accu_ops in
          let code_line accu line =
            ( match line with
@@ -41,7 +41,7 @@ let rec polish_exp
                let accu_args, accu_ops =
                  List.fold_left hconc (accu_args, accu_ops) line2 in
                accu_args,
-               Embedded_transl.string_of_binop Embedded_deep_ast.Bvconc ::
+               Mbd_transl.string_of_binop Mbd_deep_ast.Bvconc ::
                accu_ops
            ) in
          let code_line2 accu line =
@@ -61,7 +61,7 @@ let rec polish_exp
     let accu_args, accu_ops =
       polish_exp (polish_exp (polish_exp accu cond) e_then) e_else in
     accu_args,
-    Embedded_transl.string_of_ternop Embedded_deep_ast.Tdotif ::
+    Mbd_transl.string_of_ternop Mbd_deep_ast.Tdotif ::
     accu_ops
   | S_switch  {
       sswitch_subject = e;
@@ -87,8 +87,8 @@ let rec polish_exp
            let accu_args, accu_ops =
              polish_exp (polish_exp accu pat) eci in
            accu_args,
-           Embedded_transl.string_of_quaternop
-             Embedded_deep_ast.Qdotswitchcase ::
+           Mbd_transl.string_of_quaternop
+             Mbd_deep_ast.Qdotswitchcase ::
            accu_ops
          | _ -> assert false)
       accu
@@ -98,19 +98,19 @@ let rec polish_exp
     polish_exp (polish_exp_args accu e_args) e_f
   | S_unary (op, x) ->
     let accu_args, accu_ops = polish_exp accu x in
-    accu_args, Embedded_transl.string_of_unop op :: accu_ops
+    accu_args, Mbd_transl.string_of_unop op :: accu_ops
   | S_binary (op, x, y) ->
     let accu_args, accu_ops =
       polish_exp (polish_exp accu x) y in
-    accu_args, Embedded_transl.string_of_binop op :: accu_ops
+    accu_args, Mbd_transl.string_of_binop op :: accu_ops
   | S_ternary (op, x, y, z) ->
     let accu_args, accu_ops =
       polish_exp (polish_exp (polish_exp accu x) y) z in
-    accu_args, Embedded_transl.string_of_ternop op :: accu_ops
+    accu_args, Mbd_transl.string_of_ternop op :: accu_ops
   | S_quaternary (op, x, y, z, t) ->
     let accu_args, accu_ops =
       polish_exp (polish_exp (polish_exp (polish_exp accu x) y) z) t in
-    accu_args, Embedded_transl.string_of_quaternop op :: accu_ops
+    accu_args, Mbd_transl.string_of_quaternop op :: accu_ops
   | S_record_access (e1, label) ->
     let accu_args, accu_ops = polish_exp accu e1 in
     let accu_args, accu_ops = "tmp" :: accu_args, "bind" :: accu_ops in
@@ -119,8 +119,8 @@ let rec polish_exp
   | S_bracket e ->
     polish_exp accu e
   | S_splice e ->
-    let e = Embedded_splicing.fully_un_splice e in
-    let arg = Embedded_splice_ast_pprint.pstring_of_spliced_expression e in
+    let e = Mbd_splicing.fully_un_splice e in
+    let arg = Mbd_splice_ast_pprint.pstring_of_spliced_expression e in
     arg :: accu_args, "eval" :: accu_ops
   | S_paren e ->
     polish_exp accu e

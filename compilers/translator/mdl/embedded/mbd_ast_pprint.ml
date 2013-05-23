@@ -15,7 +15,7 @@
 
 (* $Id: ast_pprint.ml,v 1.1 2011-08-08 19:09:58 weis Exp $ *)
 
-open Embedded_ast;;
+open Mbd_ast;;
 open Format;;
 
 let rec pprint ppf = function

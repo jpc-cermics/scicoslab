@@ -15,7 +15,7 @@
 
 (* $Id: scoping.ml,v 1.1 2011-08-08 19:09:58 weis Exp $ *)
 
-open Embedded_ast;;
+open Mbd_ast;;
 
 let scope_binary_operator op =
   match op with

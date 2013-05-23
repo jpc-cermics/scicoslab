@@ -18,7 +18,7 @@
 (* Prelude part: this is pure Caml. *)
 
 open Lexing;;
-open Embedded_parser;;
+open Mbd_parser;;
 
 (** {6 Lexing errors} *)
 
