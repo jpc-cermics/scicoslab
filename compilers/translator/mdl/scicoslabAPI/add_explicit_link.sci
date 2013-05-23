@@ -62,20 +62,18 @@ end
     k = to(2)
 
     if and(orig==-1) then
-
         xi=[],yi=[]
     else
         [xin,yin,typin] = getinputs(o2)
-if k > size(xin,"*") then pause; end
         xi = xin(k); yi = yin(k); typi = typin(k);
 
-    if [xi;yi] <> [] then
-         xxx=rotate([xi;yi],...
+        if [xi;yi] <> [] then
+           xxx=rotate([xi;yi],...
                  theta*%pi/180,...
                  [orig(1)+sz(1)/2;orig(2)+sz(2)/2]);
-        xi=xxx(1);
-        yi=xxx(2);
-   end
+          xi=xxx(1);
+          yi=xxx(2);
+        end
 
         if typo<>typi
           error(['Selected ports don''t have the same type'
@@ -94,6 +92,12 @@ if k > size(xin,"*") then pause; end
 
 
   xl = [cumsum([xo;points(:,1)]')';xi];  yl = [cumsum([yo;points(:,2)]')';yi]
+
+  if size(xl,"*")==1 then
+      xl=[xl;xl]
+      yl=[yl;yl]
+  end
+
   lk=scicos_link(xx=xl,yy=yl,ct=[clr,typ],from=from_node,to=to_node)
   if typ==3 then
     lk.thick=[2 2]
