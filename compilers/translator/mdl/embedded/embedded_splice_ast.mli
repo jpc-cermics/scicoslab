@@ -18,12 +18,13 @@
 open Embedded_deep_ast;;
 (* For unop and binop and label *)
 
-type expression =
+type expressions = expression list
+andd expression =
    | S_colon
    | S_dollar
    | S_number of string
    | S_string of string
-   | S_matrix of expression list list
+   | S_matrix of expressions list
    | S_variable of string
    | S_parameter of int
    | S_if of expression * expression * expression
@@ -33,7 +34,7 @@ type expression =
    | S_ternary of ternop * expression * expression * expression
    | S_quaternary of
        quaternop * expression * expression * expression * expression
-   | S_apply of expression * expression list
+   | S_apply of expression * expressions
    | S_record_access of expression * label
    | S_paren of expression
    | S_bracket of expression
@@ -46,9 +47,9 @@ and switch_desc = {
 }
 
 and clauses = clause list
+and clause = patterns * expression
 
-and clause = pattern list * expression
-
+and patterns = pattern list
 and pattern = expression
 ;;
 
