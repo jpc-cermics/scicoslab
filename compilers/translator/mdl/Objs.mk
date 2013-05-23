@@ -262,7 +262,8 @@ EMBEDDED_BYT_OBJS=\
  $(EMBEDDED_DIR)/mbd.cmo\
  $(EMBEDDED_DIR)/mbd_print_polish.cmo\
  $(EMBEDDED_DIR)/mbd_treat.cmo\
- $(EMBEDDED_DIR)/mbd_main.cmo\
+
+# $(EMBEDDED_DIR)/mbd_main.cmo\
 
 EMBEDDED_CAML_FILES=\
  $(EMBEDDED_DIR)/mbd_ast.mli\

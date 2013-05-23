@@ -345,7 +345,8 @@ let split_inport_shadow_block inport_shadow_block_name
        List.find (fun blk -> has_input_port block_num blk) blocks with
     | Not_found ->
       split_error (Printf.sprintf
-        "Inportshadow block %s contains reference to non existent InputPort block with port number %s"
+        "Inportshadow block %s contains reference to \
+         non existent InputPort block with port number %s"
         inport_shadow_block_name "block_num") in
 
   let inport_block_name = get_block_regular_name inport_block in
@@ -370,10 +371,12 @@ let split_inport_shadow lines blocks =
          };
          _
        } :: blks ->
+      Say.debug (Printf.sprintf
+        "Split: Block %s is an inport shadow block" inport_shadow_block_name);
       let lines, blk =
         split_inport_shadow_block
           inport_shadow_block_name inport_shadow_block_bindings
-            lines blocks in
+          lines blocks in
       loop (blk :: accu_blks) lines blks
    | (Explicit_block_reference _explicit_block_reference as blk) :: blks ->
      loop (blk :: accu_blks) lines blks

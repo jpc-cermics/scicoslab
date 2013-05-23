@@ -359,9 +359,12 @@ let find_explicit_block_interface
 
   try loop explicit_block_type explicit_interfaces with
   | Not_found ->
+    let ty_name = string_of_explicit_block_type explicit_block_type in
     Say.warning
-      (Printf.sprintf "Type %s not found in pervasives; please add it."
-        (string_of_explicit_block_type explicit_block_type));
+      (Printf.sprintf
+         "Type %s not found in pervasives; please add it. \
+          Replacing block type %s by an empty super block."
+         ty_name ty_name);
     loop explicit_block_type_unknown explicit_interfaces
 ;;
 

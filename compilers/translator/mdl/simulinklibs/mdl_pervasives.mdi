@@ -2152,6 +2152,29 @@ Block {
  }
 }
 Block {
+	BlockType	InportShadow
+	SourceType	Simulink
+	SourceBlock	"simulink/Ports &\nSubsystems/In1"
+	Ports	[0,1]
+	BlockInterfaceParameters {
+	Port : "string"
+	IconDisplay : "enum"
+	UseBusObject : "boolean"
+	BusObject : "string"
+	BusOutputAsStruct : "boolean"
+	PortDimensions : "string"
+	SampleTime : "string"
+	OutMin : "string"
+	OutMax : "string"
+	OutDataTypeStr : "string"
+	SignalType : "enum"
+	SamplingMode : "enum"
+	LatchByDelayingOutsideSignal : "boolean"
+	LatchByCopyingInsideSignal : "boolean"
+	Interpolate : "boolean"
+ }
+}
+Block {
 	BlockType	EnablePort
 	SourceType	Simulink
 	SourceBlock	"simulink/Ports &\nSubsystems/Enable"

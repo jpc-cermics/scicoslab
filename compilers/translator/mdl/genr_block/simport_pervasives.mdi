@@ -37,6 +37,24 @@ Block {
   }
 }
 
+Block {
+  BlockType Inport
+  Ports [0,1]
+  BlockInterfaceParameters {
+  Port : string
+  OutDataTypeStr : string
+ }
+}
+
+Block {
+  BlockType InportShadow
+  Ports [0,1]
+  BlockInterfaceParameters {
+  Port : string
+  OutDataTypeStr : string
+ }
+}
+
 // End of the Simulink block description
 
 // A special block for the importer: not a Simulink block.
@@ -47,7 +65,7 @@ Block {
   }
 }
 
-
+// To be revised
 Block {
   BlockType ActionPort
   SourceType Simulink

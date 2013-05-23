@@ -350,8 +350,6 @@
     ./embedded/mbd_parser.cmx ./embedded/mbd_lexer.cmx \
     ./embedded/mbd_deep_ast_pprint.cmx ./embedded/mbd_ast_pprint.cmx \
     ./embedded/mbd.cmx ./embedded/mbd_treat.cmi
-./embedded/mbd_main.cmo : ./embedded/mbd_treat.cmi
-./embedded/mbd_main.cmx : ./embedded/mbd_treat.cmx
 ./matlab/translating/m_to_nsp.cmi : ./basics/path.cmi
 ./matlab/translating/m_to_scicoslab.cmi : ./basics/path.cmi
 ./matlab/translating/m_to_nsp.cmo : ./matlab/translating/m_to_nsp.cmi
