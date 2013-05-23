@@ -385,6 +385,9 @@ and print_annotation_item ppf = function
   | Mdl_ast.Annotation_sid b ->
     Format.fprintf ppf "@[<1>%s@ " "Annotation_sid"; print_block_sid ppf b;
     Format.fprintf ppf "%,@]"
+  | Mdl_ast.Annotation_tag s ->
+    Format.fprintf ppf "@[<1>%s@ " "Annotation_tag";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
   | Mdl_ast.Annotation_position p ->
     Format.fprintf ppf "@[<1>%s@ " "Annotation_position";
     print_position ppf p; Format.fprintf ppf "%,@]"
