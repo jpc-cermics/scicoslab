@@ -671,6 +671,8 @@ let deep_annotation_fields ais =
       if sid_opt = None then
         loop name_opt (Some sid) pos_opt fis facs accu ais
       else deep_ast_error "multiple annotation sid definition"
+    | Annotation_tag _tag ->
+        loop name_opt sid_opt pos_opt fis facs accu ais
     | Annotation_position pos ->
       if pos_opt = None then
         loop name_opt sid_opt (Some (deep_annotation_position pos)) fis facs accu ais
