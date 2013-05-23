@@ -19,7 +19,7 @@ open Embedded_deep_ast;;
 (* For unop and binop and label *)
 
 type expressions = expression list
-andd expression =
+and expression =
    | S_colon
    | S_dollar
    | S_number of string
