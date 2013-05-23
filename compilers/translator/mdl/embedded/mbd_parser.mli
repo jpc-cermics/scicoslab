@@ -53,3 +53,5 @@ type token =
 
 val file :
   (Lexing.lexbuf  -> token) -> Lexing.lexbuf -> Mbd_ast.command list
+val expr :
+  (Lexing.lexbuf  -> token) -> Lexing.lexbuf -> Mbd_ast.expression

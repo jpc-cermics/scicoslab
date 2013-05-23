@@ -25,6 +25,8 @@ type config = {
   print_transl_ast : bool;
   print_splice_ast : bool;
   print_mbd : bool;
+  ppf : Format.formatter;
+  eppf : Format.formatter;
 }
 ;;
 
@@ -34,6 +36,8 @@ let mbd_config = {
   print_transl_ast = false;
   print_splice_ast = false;
   print_mbd = true;
+  ppf = std_formatter;
+  eppf = err_formatter;
 }
 ;;
 
@@ -43,6 +47,8 @@ let debug_config = {
   print_transl_ast = true;
   print_splice_ast = true;
   print_mbd = true;
+  ppf = std_formatter;
+  eppf = err_formatter;
 }
 ;;
 
@@ -50,7 +56,7 @@ let config = ref mbd_config;;
 let set_debug () = config := debug_config;;
 
 let parse lexbuf =
-  Mbd_parser.file Lexer.token lexbuf
+  Mbd_parser.expr Mbd_lexer.token lexbuf
 ;;
 
 let parse_file fname =
@@ -76,49 +82,52 @@ let print_globals ppf glbs =
 ;;
 
 let treat_ast config ast =
+
+  let eppf = config.eppf in
+
   if config.print_ast then begin
-    Mbd_ast_print.print_expression ast;
-    print_newline ();
+    Format.fprintf eppf "%a@."
+      Mbd_ast_pprint.pprint ast
   end;
 
   if config.print_scope_ast then Format.printf "@.Scoping:@.";
   let ast = Mbd_scoping.scope ast in
   if config.print_scope_ast then begin
-    Mbd_ast_print.print_expression ast;
-    print_newline ();
+    Format.fprintf eppf "%a@."
+      Mbd_ast_pprint.pprint ast
   end;
 
   if config.print_transl_ast then Format.printf "@.Translating:@.";
   let ast = Mbd_transl.translate ast in
   if config.print_transl_ast then begin
-    Mbd_deep_ast_print.print_expression ast;
-    print_newline ();
+    Format.fprintf eppf "%a@."
+      Mbd_deep_ast_pprint.pprint ast
   end;
 
   if config.print_splice_ast then Format.printf "@.Splicing:@.";
   let ast = Mbd_splicing.splice ast in
   if config.print_splice_ast then begin
-    Splice_ast_print.print_expression ast;
-    print_newline ();
+    Format.fprintf eppf "%a@."
+      Mbd_splice_ast_pprint.pprint ast
   end;
 
   let (_accu_args, _accu_ops as ast) = Mbd.mbd ast in
   if config.print_mbd then begin
-    Format.printf "@.Mbding:@.";
-    Format.printf "%a@." Mbd_print_mbd.print ast;
+    Format.printf "@.Polishing:@.";
+    Format.printf "%a@." Mbd_print_polish.print ast;
   end;
 
   ast
 ;;
 
 let treat_file_gen config fname =
-  if config.print_ast then Format.printf "@.Parsing:@.";
+  if config.print_ast then Format.fprintf config.eppf "@.Parsing:@.";
   let ast = parse_file fname in
   treat_ast config ast
 ;;
 
 let treat_string_gen config s =
-  if config.print_ast then Format.printf "@.Parsing:@.";
+  if config.print_ast then Format.fprintf config.eppf "@.Parsing:@.";
   let ast = parse_string s in
   treat_ast config ast
 ;;
@@ -128,3 +137,9 @@ let treat_file f = treat_file_gen !config f
 
 let treat_string s = treat_string_gen !config s
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)

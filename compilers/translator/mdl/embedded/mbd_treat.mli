@@ -18,5 +18,10 @@
 type operator = string;;
 
 val set_debug : unit -> unit;;
+
+val print_globals :
+  Format.formatter -> Mbd_splice_ast.expression array -> unit
+;;
+
 val treat_file : string -> (string list * operator list);;
 val treat_string : string -> (string list * operator list);;

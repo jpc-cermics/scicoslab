@@ -144,6 +144,8 @@ let mk_unary_application op e1 = E_unary (op, e1);;
 
 %start file
 %type <Mbd_ast.command list> file
+%start expr
+%type <Mbd_ast.expression> expr
 %%
 
 file:
@@ -177,34 +179,37 @@ expr:
   | expr AMPER_AMPER_OP expr
     { mk_infix_application $1 $2 $3 }
 
-    | expr COLON_EQUAL expr
-      { mk_infix_application $1 ":=" $3 }
+  | expr COLON_EQUAL expr
+    { mk_infix_application $1 ":=" $3 }
 
-    | expr EQ_OP expr
-      { mk_infix_application $1 $2 $3 }
-    | expr LT_OP expr
-      { mk_infix_application $1 $2 $3 }
-    | expr GT_OP expr
-      { mk_infix_application $1 $2 $3 }
-    | expr NE_OP expr
-      { mk_infix_application $1 $2 $3 }
+  | expr EQ_OP expr
+    { mk_infix_application $1 $2 $3 }
+  | expr LT_OP expr
+    { mk_infix_application $1 $2 $3 }
+  | expr GT_OP expr
+    { mk_infix_application $1 $2 $3 }
+  | expr NE_OP expr
+    { mk_infix_application $1 $2 $3 }
 
   | expr PLUS_OP expr
     { mk_infix_application $1 $2 $3 }
-    | expr DASH_OP expr
-      { mk_infix_application $1 $2 $3 }
+  | expr DASH_OP expr
+    { mk_infix_application $1 $2 $3 }
+
   | expr STAR_OP expr
     { mk_infix_application $1 $2 $3 }
-    | expr SLASH_OP expr
-      { mk_infix_application $1 $2 $3 }
-    | expr BACKSLASH_OP expr
-      { mk_infix_application $1 $2 $3 }
-    | expr PERCENT_OP expr
-      { mk_infix_application $1 $2 $3 }
+  | expr SLASH_OP expr
+    { mk_infix_application $1 $2 $3 }
+  | expr BACKSLASH_OP expr
+    { mk_infix_application $1 $2 $3 }
+  | expr PERCENT_OP expr
+    { mk_infix_application $1 $2 $3 }
+
   | expr HAT_OP expr
     { mk_infix_application $1 $2 $3 }
   | expr STAR_STAR_OP expr
     { mk_infix_application $1 $2 $3 }
+
   | expr DOT_OP label
     { E_record_access ($1, $3) }
   | expr DOT_SLASH_OP expr
