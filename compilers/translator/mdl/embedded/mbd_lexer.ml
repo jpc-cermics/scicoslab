@@ -171,7 +171,7 @@ let char_for_character = function
   | 'r' -> '\r'
   | c ->
     failwith
-      (Printf.sprintf "polish: lexer error, unknown escaped character %C" c)
+      (Printf.sprintf "mbd: lexer error, unknown escaped character %C" c)
 ;;
 
 

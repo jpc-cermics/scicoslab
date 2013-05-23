@@ -13,7 +13,7 @@
 (*                                                                     *)
 (***********************************************************************)
 
-(* $Id: treat_polish.ml,v 1.2 2011-08-11 15:51:27 weis Exp $ *)
+(* $Id: mbd_treat.ml,v 1.2 2011-08-11 15:51:27 weis Exp $ *)
 
 open Format;;
 
@@ -24,16 +24,16 @@ type config = {
   print_scope_ast : bool;
   print_transl_ast : bool;
   print_splice_ast : bool;
-  print_polish : bool;
+  print_mbd : bool;
 }
 ;;
 
-let polish_config = {
+let mbd_config = {
   print_ast = false;
   print_scope_ast = false;
   print_transl_ast = false;
   print_splice_ast = false;
-  print_polish = true;
+  print_mbd = true;
 }
 ;;
 
@@ -42,11 +42,11 @@ let debug_config = {
   print_scope_ast = true;
   print_transl_ast = true;
   print_splice_ast = true;
-  print_polish = true;
+  print_mbd = true;
 }
 ;;
 
-let config = ref polish_config;;
+let config = ref mbd_config;;
 let set_debug () = config := debug_config;;
 
 let parse lexbuf =
