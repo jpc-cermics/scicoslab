@@ -880,6 +880,12 @@ parameter_default:
 ;
 
 /** Section annotation defaults section **/
+annotation_tag:
+  | TAG STRING
+    { $2 }
+;
+
+
 
 annotation_defaults_section:
   ANNOTATIONDEFAULTS OPEN_BRACE annotation_defaults CLOSE_BRACE { $3 }
@@ -1310,6 +1316,7 @@ annotation_item:
   | annotation_name { Annotation_name $1 }
   | block_position { Annotation_position $1 }
   | block_sid { Annotation_sid $1 }
+  | annotation_tag { Annotation_tag $1 }
   | annotation_default { Annotation_default $1 }
 
 /** Section model description list **/

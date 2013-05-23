@@ -225,6 +225,7 @@ and annotation_items = annotation_item list
 and annotation_item =
   | Annotation_name of name
   | Annotation_sid of block_sid
+  | Annotation_tag of string
   | Annotation_position of position
   | Annotation_default of annotation_default
 
