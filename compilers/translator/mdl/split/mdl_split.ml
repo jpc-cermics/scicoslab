@@ -303,7 +303,7 @@ let change_to_split inport_block_name inport_shadow_block_name lines =
         if block_name = inport_block_name then
           Explicit_line_directed
             { explicit_line_body with
-              explicit_line_source = make_connector inport_shadow_block_name 1;
+              explicit_line_source = make_connector inport_shadow_block_name 2;
             }
         else line
       | line -> line)
