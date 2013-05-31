@@ -77,7 +77,7 @@ mdl_explicit_list:
 	$(RM) $@ && $(TOUCH) $@ \
 	for dir in $(TEST_SUBDIRS); do \
 	  for file in `ls $$dir/*.mdl`; do \
-	    echod $$file >> $@; \
+	    echo $$file >> $@; \
 	  done; \
 	done
 
@@ -90,9 +90,7 @@ mdi_list:
 compile:
 	for dir in $(TEST_SUBDIRS); do \
 	  for file in `ls $$dir/*.mdl`; do \
-	    echo "--> Processing $$file" && \
-	    $(SIMPORT) $$file && \
-	    echo "<-- $$file done"; \
+	    $(MAKE) $${file}.sci; \
 	  done; \
 	done
 
@@ -104,3 +102,11 @@ clean-all::
 	for dir in $(TEST_SUBDIRS); do \
 	  $(RM) $$dir/*.sci; \
 	done
+
+.SUFFIXES: .mdl .sci
+
+.mdl.sci:
+	    echo "--> Processing $$file" && \
+	    $(SIMPORT) $< && \
+	    echo "<-- $$file done"
+
