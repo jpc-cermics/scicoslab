@@ -66,10 +66,8 @@ and print_array_type ppf = function
   | Mdl_ast.Handle -> Format.fprintf ppf "%s" "Handle"
 ;;
 
-let rec print_naturals ppf = function
-  | n_l -> Lib_print.print_List print_natural ppf n_l
-
-and print_natural ppf = function | i -> Lib_print.print_quoted_int ppf i
+let print_naturals ppf = function
+  | m_n_l -> Lib_print.print_List Mdl_basics_print.print_natural ppf m_n_l
 ;;
 
 let print_file_name ppf = function | s -> Lib_print.print_quoted_string ppf s

@@ -59,9 +59,7 @@ and array_type =
   | Handle
 ;;
 
-type naturals = natural list
-and natural = int
-(* In fact positive integers *)
+type naturals = Mdl_basics.natural list
 ;;
 
 type file_name = string

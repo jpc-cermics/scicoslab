@@ -109,8 +109,6 @@ let get_split_shadow block_name = get_split_gen block_name 2
 
 (** {3 Explicitation of all lines/branches into lines/split_blocks} *)
 
-open Mdl_implementation_explicit_ast;;
-
 let flatten_line_connection i accu blks explicit_line =
   match explicit_line with
   | Explicit_line_connection _explicit_line_body ->
