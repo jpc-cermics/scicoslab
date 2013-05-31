@@ -55,7 +55,7 @@ type param_mask_value = {
 
 type mask = {
   mask_title : string;
-  mask_params : (scicoslab_ident * natural * param_mask_value) list;
+  mask_params : (scicoslab_ident * Mdl_basics.natural * param_mask_value) list;
 }
 ;;
 
@@ -131,15 +131,15 @@ type instruction =
   | Instantiate_diagram of scicoslab_diagram_ident
   | Set_block_bg_color of scicoslab_block_ident * scicos_color
   | Set_block_fg_color of scicoslab_block_ident * scicos_color
-  | Set_block_evtnin of scicoslab_block_ident * natural
-  | Set_block_evtnout of scicoslab_block_ident * natural
+  | Set_block_evtnin of scicoslab_block_ident * Mdl_basics.natural
+  | Set_block_evtnout of scicoslab_block_ident * Mdl_basics.natural
   | Set_block_flip of scicoslab_block_ident * bool
   | Set_block_icon of scicoslab_block_ident * scicoslab_code
   | Set_block_icon_text of scicoslab_block_ident * text
   | Set_block_ident of scicoslab_block_ident * block_name
   | Set_block_mask of scicoslab_block_ident * mask
-  | Set_block_nin of scicoslab_block_ident * natural
-  | Set_block_nout of scicoslab_block_ident * natural
+  | Set_block_nin of scicoslab_block_ident * Mdl_basics.natural
+  | Set_block_nout of scicoslab_block_ident * Mdl_basics.natural
   | Set_block_origin of scicoslab_block_ident * scicos_point
   | Set_block_parameters of scicoslab_block_ident * scicos_block_parameters
   | Set_block_size of scicoslab_block_ident * scicos_size

@@ -257,16 +257,16 @@ let set_block_geometry block_id (nin, nout) (x, y) =
   ]
 ;;
 
-let add_block =
+let genr_add_block =
   Mdl_translation.add_block Mdl_translation.genr_table
 ;;
 
-let add_dummy_block =
+let genr_add_dummy_block =
   Mdl_translation.add_dummy_block Mdl_translation.genr_table
 ;;
 
 let add_block_body scsm_id block_id block_name block_body nports orig =
-  let add_instruction = add_block scsm_id block_id block_name in
+  let add_instruction = genr_add_block scsm_id block_id block_name in
   block_body @
   set_block_geometry block_id nports orig @
   [ add_instruction; ]
@@ -695,7 +695,7 @@ let add_scicos_conditional_translation =
   add_scicos_conditional_translation_gen applyer
 ;;
 
-let block_port_size = {
+let default_block_port_size = {
   ss_w =
    float_of_int (Configuration.get_block_port_width ());
   ss_h =
@@ -712,7 +712,7 @@ let in_port_body block_id i =
   [
     Instantiate_block (block_id, Genr_utils.scicos_input_port_type);
     Set_block_parameters (block_id, scicos_parameters);
-    Set_block_size (block_id, block_port_size);
+    Set_block_size (block_id, default_block_port_size);
   ]
 ;;
 
@@ -746,7 +746,7 @@ let out_port_body block_id i =
   [
     Instantiate_block (block_id, Genr_utils.scicos_output_port_type);
     Set_block_parameters (block_id, scicos_parameters);
-    Set_block_size (block_id, block_port_size);
+    Set_block_size (block_id, default_block_port_size);
   ]
 ;;
 
@@ -778,7 +778,7 @@ let samphold scsm_id block_id block_name out_data_type orig =
   let nports = (1, 1) in
   set_block_geometry block_id nports orig @ [
     Set_block_parameters (block_id, scicos_parameters);
-    add_block scsm_id block_id block_name;
+    genr_add_block scsm_id block_id block_name;
   ]
 ;;
 
@@ -806,7 +806,7 @@ let split scsm_id block_id block_name orig =
   let nports = (1, 3) in
   Instantiate_block (block_id, Sbt "SPLIT_f") ::
   set_block_geometry block_id nports orig @ [
-    add_block scsm_id block_id block_name;
+    genr_add_block scsm_id block_id block_name;
   ]
 ;;
 
@@ -817,7 +817,7 @@ let split_event scsm_id block_id block_name orig =
   let nports = (0, 0) in
   Instantiate_block (block_id, Sbt "CLKSPLIT_f") ::
   set_block_geometry block_id nports orig @ [
-    add_block scsm_id block_id block_name;
+    genr_add_block scsm_id block_id block_name;
   ]
 ;;
 
@@ -833,7 +833,7 @@ let sample_clock scsm_id block_id block_name sample_time orig =
   Instantiate_block (block_id, Sbt "SampleCLK") ::
   set_block_geometry block_id nports orig @ [
     Set_block_parameters (block_id, scicos_parameters);
-    add_block scsm_id block_id block_name;
+    genr_add_block scsm_id block_id block_name;
   ]
 ;;
 
@@ -844,7 +844,7 @@ let time_f scsm_id block_id block_name orig =
   let nports = (0, 1) in
   Instantiate_block (block_id, Sbt "TIME_f") ::
   set_block_geometry block_id nports orig @ [
-    add_block scsm_id block_id block_name;
+    genr_add_block scsm_id block_id block_name;
   ]
 ;;
 
@@ -855,7 +855,7 @@ let virtual_clk0 scsm_id block_id block_name orig =
   let nports = (0, 0) in
   Instantiate_block (block_id, Sbt "VirtualCLK0") ::
   set_block_geometry block_id nports orig @ [
-    add_block scsm_id block_id block_name;
+    genr_add_block scsm_id block_id block_name;
   ]
 ;;
 
@@ -872,7 +872,7 @@ let relational_op scsm_id block_id block_name op zcr out_data_type orig =
   Instantiate_block (block_id, Sbt "RELATIONALOP") ::
   set_block_geometry block_id nports orig @ [
     Set_block_parameters (block_id, scicos_parameters);
-    add_block scsm_id block_id block_name;
+    genr_add_block scsm_id block_id block_name;
   ]
 ;;
 
@@ -891,7 +891,7 @@ let convert scsm_id block_id block_name out_data_type saturation orig =
   Instantiate_block (block_id, sbt) ::
   set_block_geometry block_id nports orig @ [
     Set_block_parameters (block_id, scicos_parameters);
-    add_block scsm_id block_id block_name;
+    genr_add_block scsm_id block_id block_name;
   ]
 ;;
 

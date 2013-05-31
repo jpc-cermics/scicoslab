@@ -60,8 +60,8 @@ let genr block_id desc =
             diagram_bottom_margin +.
             block_vertical_spacing *. (float (n - 1));
         });
-        Set_block_size (blk_ident, block_port_size);
-        add_dummy_block diagram1 blk_ident;
+        Set_block_size (blk_ident, default_block_port_size);
+        genr_add_dummy_block diagram1 blk_ident;
       ] in
       loop (cons_list lst accu) (n - 1) in
     loop (list []) nin in
@@ -85,7 +85,7 @@ let genr block_id desc =
             block_vertical_spacing *. (float (n - 1));
         });
         Set_block_size (blk_ident, block_port_size);
-        add_dummy_block diagram1 blk_ident;
+        genr_add_dummy_block diagram1 blk_ident;
       ] in
       loop (cons_list lst accu) (n - 1) in
     loop (list []) nout in
