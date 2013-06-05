@@ -238,6 +238,8 @@ List.iter
   "ListType", LISTTYPE;
   "Location", LOCATION;
   "machine", MACHINE;
+  "MaskDefaults", MASKDEFAULTS;
+  "MaskParameterDefaults", MASKPARAMETERDEFAULTS;
   "MatData", MATDATA;
   "Model", MODEL;
   "Name", NAME;

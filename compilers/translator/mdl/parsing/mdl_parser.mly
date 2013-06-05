@@ -110,7 +110,7 @@ let make_object_binding items =
        Object_vendor_binding (Vendor_binding _) as item) :: _items ->
       classify (item :: accu) (idopt, classopt, propopt, items)
     | idopt, classopt, propopt,
-      (Object_binding _ | Object_array _ as item) :: items ->
+      (Object_item _ | Object_binding _ | Object_array _ as item) :: items ->
       classify (item :: accu) (idopt, classopt, propopt, items) in
 
   match classify [] (None, None, None, items) with
@@ -217,6 +217,8 @@ type defaults_section =
   | Block_parameter_defaults_section of block_parameter_defaults list
   | Annotation_defaults_section of annotation_default list
   | Line_defaults_section of line_default list
+  | Mask_defaults_section of mask_default list
+  | Mask_parameter_defaults_section of mask_parameter_default list
 ;;
 
 let make_model loc mn csp mcl mcid _cgl wsl dsl ss =
@@ -249,6 +251,9 @@ let make_model loc mn csp mcl mcid _cgl wsl dsl ss =
     if accu.block_parameter_defaults_section = [] then
       loop {accu with block_parameter_defaults_section = l} defaults else
     duplicated_defaults_section loc "block_parameter_defaults_section"
+  | (Mask_defaults_section _ |
+     Mask_parameter_defaults_section _) :: defaults ->
+    loop accu defaults
   | [] -> accu in
   loop init_model dsl
 ;;
@@ -384,6 +389,8 @@ let mdl_bool_of_string loc = function
 %token LISTTYPE
 %token LOCATION
 %token MACHINE
+%token MASKDEFAULTS
+%token MASKPARAMETERDEFAULTS
 %token MATDATA
 %token MODEL
 %token NAME
@@ -634,8 +641,6 @@ configuration_set_parameters:
 configuration_set_parameter_item:
   | GRAPHICALINTERFACE OPEN_BRACE graphical_interface_items CLOSE_BRACE
     { Configuration_graphical_interface $3 }
-  | OBJECT OPEN_BRACE object_items CLOSE_BRACE
-    { Configuration_object_binding (make_object_binding $3) }
   | IDENT DOT IDENT OPEN_BRACE vendor_items CLOSE_BRACE
     { Configuration_vendor_binding {
         vendor_name = make_vendor $1;
@@ -643,12 +648,14 @@ configuration_set_parameter_item:
         vendor_items = $5;
       }
     }
-  | configuration_binding { Configuration_binding $1 }
+  | configuration_binding { $1 }
 ;
 
 configuration_binding:
   | binding_name simple_binding_value
-    { mk_binding $1 $2 }
+    { Configuration_binding (mk_binding $1 $2) }
+  | OBJECT OPEN_BRACE object_items CLOSE_BRACE
+    { Configuration_object_binding (make_object_binding $3) }
 ;
 
 code_generation_bindings:
@@ -691,6 +698,8 @@ object_item:
   | vendor_dollar_binding { Object_vendor_binding $1 }
   | binding { Object_binding $1 }
   | array_description { Object_array $1 }
+  | OBJECT OPEN_BRACE object_items CLOSE_BRACE
+    { Object_item (make_object_binding $3) }
 ;
 
 bindings:

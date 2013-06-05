@@ -159,6 +159,12 @@ and line_default =
   | Line_font_item of font_item
 ;;
 
+type mask_defaults = mask_default list
+and mask_default = binding
+and mask_parameter_defaults = mask_parameter_default list
+and mask_parameter_default = bindings
+;;
+
 type annotation_defaults = annotation_default list
 and annotation_default = font_and_color poly_annotation_default
 ;;
@@ -360,6 +366,7 @@ and object_binding = {
 
 and object_items = object_item list
 and object_item =
+  | Object_item of object_binding
   | Object_vendor_binding of vendor_item
   | Object_binding of binding
   | Object_array of array_description

@@ -257,6 +257,17 @@ and print_line_default ppf = function
     Format.fprintf ppf "%,@]"
 ;;
 
+let rec print_mask_defaults ppf = function
+  | m_l -> Lib_print.print_List print_mask_default ppf m_l
+
+and print_mask_default ppf = function | b -> print_binding ppf b
+
+and print_mask_parameter_defaults ppf = function
+  | m_l -> Lib_print.print_List print_mask_parameter_default ppf m_l
+
+and print_mask_parameter_default ppf = function | b -> print_bindings ppf b
+;;
+
 let rec print_annotation_defaults ppf = function
   | a_l -> Lib_print.print_List print_annotation_default ppf a_l
 
@@ -704,6 +715,9 @@ and print_object_items ppf = function
   | o_l -> Lib_print.print_List print_object_item ppf o_l
 
 and print_object_item ppf = function
+  | Mdl_ast.Object_item o ->
+    Format.fprintf ppf "@[<1>%s@ " "Object_item"; print_object_binding ppf o;
+    Format.fprintf ppf "%,@]"
   | Mdl_ast.Object_vendor_binding v ->
     Format.fprintf ppf "@[<1>%s@ " "Object_vendor_binding";
     print_vendor_item ppf v; Format.fprintf ppf "%,@]"

@@ -100,6 +100,8 @@ let print_lexem ppf = function
   | LIST -> print_keyword ppf "List"
   | LISTTYPE -> print_keyword ppf "ListType"
   | MACHINE -> print_keyword ppf "machine"
+  | MASKDEFAULTS -> print_keyword ppf "MaskDefaults"
+  | MASKPARAMETERDEFAULTS -> print_keyword ppf "MaskParameterDefaults"
   | MATDATA -> print_keyword ppf "MatData"
   | MODEL -> print_keyword ppf "Model"
   | NAME -> print_keyword ppf "Name"
