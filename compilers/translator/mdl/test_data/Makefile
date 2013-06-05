@@ -90,7 +90,7 @@ mdi_list:
 compile:
 	for dir in $(TEST_SUBDIRS); do \
 	  for file in `ls $$dir/*.mdl`; do \
-	    $(MAKE) $${file}.sci; \
+	    $(MAKE) $$dir/$$(basename $${file} .mdl).sci; \
 	  done; \
 	done
 
@@ -103,10 +103,10 @@ clean-all::
 	  $(RM) $$dir/*.sci; \
 	done
 
+.SUFFIXES:
 .SUFFIXES: .mdl .sci
 
 .mdl.sci:
-	    echo "--> Processing $$file" && \
-	    $(SIMPORT) $< && \
-	    echo "<-- $$file done"
-
+	echo "--> Processing $<" && \
+	  $(SIMPORT) $< && \
+	echo "<-- $@ done"
