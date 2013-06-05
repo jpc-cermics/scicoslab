@@ -200,7 +200,7 @@ Genr_aliases.ml. But "tag" must be placed inside double-quotes. For example
 if the GotoTag is V then tag must be "V". Need a function encapsulate the
 parameter from Simulink into double-quotes.
 
-Block type InportShadow should be supported. Example in sldemo_hardstop.mdl.
+Done: Block type InportShadow should be supported. Example in sldemo_hardstop.mdl.
 
 IV- .Parser problems:
 
@@ -209,7 +209,7 @@ IV- .Parser problems:
 ==============================================
 
 ==============================================
-- test_data/explicitextras/sldemo_househeat.mdl   (same for sldemo_hydrod.mdl sldemo_radar.mdl  sldemo_tc_blocks.mdl...)
+- test_data/explicitextras/sldemo_househeat.mdl   (same for sldemo_hydrod.mdl sldemo_radar.mdl sldemo_tc_blocks.mdl...)
 The problem seems to be the sequence:
 
   ExplicitPartitioning	  off
@@ -219,15 +219,15 @@ The problem seems to be the sequence:
 ==============================================
 
 ==============================================
-- mdl/test_data/explicitextras/sldemo_fuelsys.mdl. Parser breaks.
+DONE - mdl/test_data/explicitextras/sldemo_fuelsys.mdl. Parser breaks.
 Problem is
    Annotation {
       SID                      "211"
       Name                      "?"
       Tag                      "DemoInfo"
       Position                      [43, 299]
-  
-Tag in Annotation is not supported. 
+
+Tag in Annotation is not supported.
 ==============================================
 
 ==============================================

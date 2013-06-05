@@ -138,6 +138,7 @@ let print_lexem ppf = function
   | VALUE ->  print_keyword ppf "VALUE"
   | VENDOR s ->  Format.fprintf ppf "VENDOR %S" s
   | VERTICALALIGNMENT -> print_keyword ppf "VerticalAlignment"
+  | WSMATLABCODE -> print_keyword ppf "WSMATLABCode"
   | WSMCODE -> print_keyword ppf "WSMCode"
   | WSMATFILENAME -> print_keyword ppf "WSMATFileName"
   | WSDATASOURCE -> print_keyword ppf "WSDataSource"

@@ -54,11 +54,11 @@ val ternop_table : (string, Mbd_deep_ast.ternop) Hashtbl.t
 ;;
 val ternop_inv_table : (Mbd_deep_ast.ternop, string) Hashtbl.t
 ;;
-*)
 val ternop_of_string : string -> Mbd_deep_ast.ternop
 ;;
 val string_of_ternop : Mbd_deep_ast.ternop -> string
 ;;
+*)
 (*
 val quaternop_list : (string * Mbd_deep_ast.quaternop) list
 ;;
@@ -66,21 +66,21 @@ val quaternop_table : (string, Mbd_deep_ast.quaternop) Hashtbl.t
 ;;
 val quaternop_inv_table : (Mbd_deep_ast.quaternop, string) Hashtbl.t
 ;;
-*)
 val quaternop_of_string : string -> Mbd_deep_ast.quaternop
 ;;
 val string_of_quaternop : Mbd_deep_ast.quaternop -> string
 ;;
+*)
 (*
 val sci_op_table : (string, Mbd_deep_ast.sci_op) Hashtbl.t
 ;;
 val sci_op_inv_table : (Mbd_deep_ast.sci_op, string) Hashtbl.t
 ;;
-*)
 val sci_op_of_string : string -> Mbd_deep_ast.sci_op
 ;;
 val string_of_sci_op : Mbd_deep_ast.sci_op -> string
 ;;
+*)
 (*
 val transl_prefix_op : Mbd_ast.operator -> Mbd_deep_ast.unop
 ;;
