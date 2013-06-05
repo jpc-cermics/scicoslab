@@ -19,8 +19,9 @@ polyval
 integrator state output
 initialcondition
 //MATLABFcn
+SinCos block (2 outputs sin and cos)
 
-
+Alan -> 1/u should accept matrices (elementwise inversion)
 
 Alan -> to develop in Scicos
 Delay   http://www.mathworks.com/help/simulink/slref/delay.html
@@ -169,7 +170,14 @@ III- Errors
 
 Mask initialization must be included in the context (MaskInitialization).
 See in scilab version.
-In Tracking_ball maks initialization is not included in .sci.
+In Tracking_ball mask initialization is not included in .sci.
+It is now included but the string is not converted to scilab string. For example in
+explicit/dcmotor.sci we find:
+   ctx = ...
+         "Kt=Kt;\nKe=Kt;\nL=L;\nR=R;\nB=B;\nJ=J;";
+   tmp_diag = set_diagram_context (tmp_diag, ctx);
+The \n in the string breaks the evaluation of the string. The function set_diagram_context
+must use the matlab importer to handle this?
 
 Fatal error:  "identifier InitialOutput was not found in the block" in SysUpr.mdl
 
