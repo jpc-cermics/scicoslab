@@ -331,6 +331,9 @@ MATLAB_PARSE_CAML_GENERATED_FILES=\
  $(MATLAB_DIR)/parsing/mtlb_parser.mli\
  $(MATLAB_DIR)/parsing/mtlb_parser.ml\
 
+$(MATLAB_DIR)/parsing/mtlb_ast_print.ml: $(MATLAB_DIR)/parsing/mtlb_ast.mli
+	$(CAML_GEN) $(MATLAB_DIR)/parsing/mtlb_ast.mli
+
 MATLAB_PARSE_BYT_OBJS=
 MATLAB_PARSE_CAML_FILES=
 MATLAB_PARSE_CAML_GENERATED_FILES=
