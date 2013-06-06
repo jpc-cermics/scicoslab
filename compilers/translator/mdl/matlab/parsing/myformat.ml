@@ -674,7 +674,6 @@ and pp_open_vbox state indent = pp_open_box_gen state indent Pp_vbox
 
 and pp_open_hvbox state indent = pp_open_box_gen state indent Pp_hvbox
 and pp_open_hovbox state indent = pp_open_box_gen state indent Pp_hovbox
-and pp_open_mbox state indent = pp_open_box_gen state indent Pp_mbox
 and pp_open_box state indent = pp_open_box_gen state indent Pp_box;;
 
 (* Print a new line after printing all queued text
@@ -951,7 +950,6 @@ let open_hbox = pp_open_hbox std_formatter
 and open_vbox = pp_open_vbox std_formatter
 and open_hvbox = pp_open_hvbox std_formatter
 and open_hovbox = pp_open_hovbox std_formatter
-and open_mbox = pp_open_mbox std_formatter
 and open_box = pp_open_box std_formatter
 and close_box = pp_close_box std_formatter
 and open_tag = pp_open_tag std_formatter
@@ -1367,6 +1365,3 @@ at_exit print_flush
 
 let pp_set_m state bool = state.pp_m <- bool;;
 let pp_get_m state () = state.pp_m;;
-
-
-
