@@ -296,7 +296,6 @@ EMBEDDED_CAML_GENERATED_FILES=\
 MATLAB_LEX_BYT_OBJS=\
  $(MATLAB_DIR)/parsing/myformat.cmo\
  $(MATLAB_DIR)/parsing/mtlb_lexer.cmo\
- $(MATLAB_DIR)/parsing/mtlb_to_ast.cmo\
  $(MATLAB_DIR)/parsing/mtlb_ast_funs.cmo\
  $(MATLAB_DIR)/parsing/mtlb_ast_print.cmo\
  $(MATLAB_DIR)/parsing/mtlb_ast_to_source.cmo\
@@ -319,7 +318,6 @@ MATLAB_LEX_CAML_GENERATED_FILES=
 MATLAB_PARSE_BYT_OBJS=\
  $(MATLAB_DIR)/parsing/mtlb_ast_print.cmo\
  $(MATLAB_DIR)/parsing/mtlb_parser.cmo\
- $(MATLAB_DIR)/parsing/mtlb_to_ast.cmo\
 
 MATLAB_PARSE_CAML_FILES=\
  $(MATLAB_DIR)/parsing/mtlb_ast.mli\
