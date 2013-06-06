@@ -1562,6 +1562,7 @@ tol = [ "1e-6"; "1e-4"; "auto"; "60"; "0"; "ode45"; "auto" ];
 slAccelDemoF14 = set_solver_parameters (slAccelDemoF14, tol);
 wks = ...
       ["DataTag0";
+      "f14dat\n";
       "pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 60"];
 slAccelDemoF14 = set_model_workspace (slAccelDemoF14, wks);
 
