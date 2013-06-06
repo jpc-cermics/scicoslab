@@ -28,9 +28,9 @@ let scicos_block_type = scicos_block_type_for mdl_block_type;;
 let genr block_id genr_info =
 
   let x0 =
-    if Genr_utilities.exists_parameter genr_info "X0"
+    if Genr_utilities.exists_argument genr_info "X0"
     then Genr_utilities.get_value_string genr_info "X0"
-    else Genr_utilities.get_value_string genr_info "InitialCondition"
+    else Genr_utilities.get_parameter_value_string genr_info "InitialCondition"
   and sample_time = Genr_utilities.get_sample_time genr_info in
 
   match sample_time with
