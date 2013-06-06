@@ -294,19 +294,18 @@ EMBEDDED_CAML_GENERATED_FILES=\
 # Directory matlab
 
 MATLAB_LEX_BYT_OBJS=\
+ $(MATLAB_DIR)/parsing/mtlb_location.cmo\
+ $(MATLAB_DIR)/parsing/ast_node.cmo\
+ $(MATLAB_DIR)/parsing/ast_node_utils.cmo\
  $(MATLAB_DIR)/parsing/myformat.cmo\
  $(MATLAB_DIR)/parsing/mtlb_lexer.cmo\
  $(MATLAB_DIR)/parsing/mtlb_ast_funs.cmo\
- $(MATLAB_DIR)/parsing/mtlb_ast_print.cmo\
- $(MATLAB_DIR)/parsing/mtlb_ast_to_source.cmo\
  $(MATLAB_DIR)/parsing/mtlb_parser_print.cmo\
- $(MATLAB_DIR)/parsing/mtlb_ast_print.cmo\
 
 MATLAB_LEX_CAML_FILES=\
  $(MATLAB_DIR)/parsing/mtlb_ast.mli\
- $(MATLAB_DIR)/parsing/mtlb_to_ast.mli\
  $(MATLAB_DIR)/parsing/mtlb_parser.mli\
- $(LEX_BYT_OBJS:.cmo=.ml)\
+ $(MATLAB_LEX_BYT_OBJS:.cmo=.ml)\
 
 MATLAB_LEX_CAML_GENERATED_FILES=\
  $(MATLAB_DIR)/parsing/mtlb_lexer.ml\
@@ -316,13 +315,16 @@ MATLAB_LEX_CAML_FILES=
 MATLAB_LEX_CAML_GENERATED_FILES=
 
 MATLAB_PARSE_BYT_OBJS=\
- $(MATLAB_DIR)/parsing/mtlb_ast_print.cmo\
+ $(MATLAB_DIR)/parsing/mtlb_location.cmo\
+ $(MATLAB_DIR)/parsing/ast_node_utils.cmo\
+ $(MATLAB_DIR)/parsing/myformat.cmo\
+ $(MATLAB_DIR)/parsing/mtlb_ast_funs.cmo\
+ $(MATLAB_DIR)/parsing/mtlb_ast_to_source.cmo\
  $(MATLAB_DIR)/parsing/mtlb_parser.cmo\
 
 MATLAB_PARSE_CAML_FILES=\
  $(MATLAB_DIR)/parsing/mtlb_ast.mli\
  $(MATLAB_DIR)/parsing/mtlb_parser.mli\
- $(MATLAB_DIR)/parsing/mtlb_to_ast.mli\
  $(MATLAB_PARSE_BYT_OBJS:.cmo=.ml)\
 
 MATLAB_PARSE_CAML_GENERATED_FILES=\
