@@ -2065,7 +2065,7 @@ Model {
     }
     Annotation {
       SID		      "62"
-      Position		      [-26, 210]
+      Position		      [26, 210]
     }
     Annotation {
       SID		      "63"
