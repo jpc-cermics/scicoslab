@@ -124,7 +124,7 @@ let mk_expr_list  x =
 // Where to start.
 
 %start implementation_file
-%type <Mtlb_ast.parsing Mtlb_ast.ast> implementation_file
+%type <Mtlb_ast.parsing Mtlb_ast.implementation_file> implementation_file
 
 %%
 

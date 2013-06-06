@@ -18,18 +18,18 @@ let m_2_nsp m_ast = m_ast;;
 
 (* Translating a Matlab file *)
 let translate_file ppf fname =
-  let m_ast = parse_file fname in
+  let m_ast = Mtlb_to_ast.read_mtlb_file fname in
   let nsp_ast = m_2_nsp m_ast in
-  pp_nsp ppf nsp_ast;
+  Mtlb_ast_to_source.pp_nsp ppf nsp_ast;
 ;;
 
 (* Translating a Matlab string *)
 let translate_string s =
-  let m_ast = parse_string s in
+  let m_ast = Mtlb_to_ast.read_mtlb_string s in
   let nsp_ast = m_2_nsp m_ast in
-  let ppf = Format.str_formatter in
-  pp_nsp ppf nsp_ast;
-  Format.flush_str_formatter ()
+  let ppf = Myformat.str_formatter in
+  Mtlb_ast_to_source.pp_nsp ppf nsp_ast;
+  Myformat.flush_str_formatter ()
 ;;
 
 (*

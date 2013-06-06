@@ -14,11 +14,17 @@
 (* Auxiliary type for reporting syntax errors *)
 
 type error =
-    Unclosed of Location.t * string * Location.t * string
-  | Other of Location.t
+  | Unclosed of Mtlb_location.t * string * Mtlb_location.t * string
+  | Other of Mtlb_location.t
+;;
 
-exception Error of error
-exception Escape_error
+exception Error of error;;
+exception Escape_error;;
 
-val report_error: error -> unit
+val report_error: error -> unit;;
 
+(*
+ Local Variables:
+  compile-command: "cd ../..; make"
+  End:
+*)

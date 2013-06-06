@@ -20,8 +20,8 @@ type parsing = | ParsingMtlb;;
 
 (* Abstract syntax tree produced by parsing *)
 
-type 'info ast = ('info ast_desc, 'info) ast_node
-and  'info ast_desc = Ast of 'info exprs list
+type 'info implementation_file = ('info implementation_file_desc, 'info) ast_node
+and  'info implementation_file_desc = Ast of 'info exprs list
 
 and 'info exprs = ('info exprs_desc, 'info ) ast_node
 and 'info exprs_desc = 'info exprsep list
@@ -231,7 +231,7 @@ and 'info return_list_desc =
     EmptyReturn
    | Return of 'info identifier list
 
-and 'info compare= ('info compare_desc, 'info ) ast_node
+and 'info compare = ('info compare_desc, 'info ) ast_node
 and 'info compare_desc = 'info op_compare_desc * string
 and 'info op_compare_desc =  Lt | Le | Eq | Ne | Ge | Gt
 
@@ -239,7 +239,7 @@ and 'info stars = ('info stars_desc, 'info ) ast_node
 and 'info stars_desc = 'info op_stars_desc * string
 and 'info op_stars_desc = Star | Dot_star
 
-and 'info divs= ('info divs_desc, 'info ) ast_node
+and 'info divs = ('info divs_desc, 'info ) ast_node
 and 'info divs_desc =  'info op_divs_desc * string
 and 'info op_divs_desc =  Slash | Bslash | Dot_slash | Dot_bslash
 ;;

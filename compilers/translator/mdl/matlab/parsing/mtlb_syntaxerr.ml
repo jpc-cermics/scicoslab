@@ -7,41 +7,36 @@
 
 (* Auxiliary type for reporting syntax errors *)
 
-open Format;;
-
 type error =
-    Unclosed of Location.t * string * Location.t * string
-  | Other of Location.t
+  | Unclosed of Mtlb_location.t * string * Mtlb_location.t * string
+  | Other of Mtlb_location.t
+;;
 
-exception Error of error
-exception Escape_error
+exception Error of error;;
+exception Escape_error;;
 
 let report_error = function
-    Unclosed(opening_loc, opening, closing_loc, closing) ->
-      if String.length "xxx" = 0
-      then begin
-        print_string "Syntax error: '";
-        print_string closing;
-        print_string "' expected, the highlighted '";
-        print_string opening;
-        print_string "' might be unmatched"
-      end else begin
-        Location.print Format.std_formatter closing_loc;
-        print_string "Syntax error: '";
-        print_string closing;
-        print_string "' expected"; force_newline();
-        Location.print Format.std_formatter opening_loc;
-        print_string "This '";
-        print_string opening;
-        print_string "' might be unmatched"
-      end
+  | Unclosed(opening_loc, opening, closing_loc, closing) ->
+    Format.eprintf
+      "@[<v>\
+       %a@ \
+       Syntax error: '%s' expected@ \
+       %a@ \
+       This '%s' might be unmatched@ \
+       @]"
+      Mtlb_location.print closing_loc closing
+      Mtlb_location.print opening_loc opening
   | Other loc ->
-      Location.print Format.std_formatter loc;
-      print_string "Syntax error"
-
+    Format.eprintf
+      "@[<v>\
+       %a@ \
+       Syntax error@ \
+       @]"
+      Mtlb_location.print loc
+;;
 
 (*
  Local Variables:
-  compile-command: "cd ..; make"
+  compile-command: "cd ../..; make"
   End:
 *)

@@ -295,36 +295,28 @@ EMBEDDED_CAML_GENERATED_FILES=\
 
 MATLAB_LEX_BYT_OBJS=\
  $(MATLAB_DIR)/parsing/mtlb_location.cmo\
- $(MATLAB_DIR)/parsing/ast_node.cmo\
- $(MATLAB_DIR)/parsing/ast_node_utils.cmo\
- $(MATLAB_DIR)/parsing/myformat.cmo\
  $(MATLAB_DIR)/parsing/mtlb_lexer.cmo\
- $(MATLAB_DIR)/parsing/mtlb_ast_funs.cmo\
- $(MATLAB_DIR)/parsing/mtlb_parser_print.cmo\
 
 MATLAB_LEX_CAML_FILES=\
- $(MATLAB_DIR)/parsing/mtlb_ast.mli\
- $(MATLAB_DIR)/parsing/mtlb_parser.mli\
+ $(MATLAB_DIR)/parsing/mtlb_location.mli\
+ $(MATLAB_DIR)/parsing/ast_node.mli\
  $(MATLAB_LEX_BYT_OBJS:.cmo=.ml)\
 
 MATLAB_LEX_CAML_GENERATED_FILES=\
  $(MATLAB_DIR)/parsing/mtlb_lexer.ml\
 
-MATLAB_LEX_BYT_OBJS=
-MATLAB_LEX_CAML_FILES=
-MATLAB_LEX_CAML_GENERATED_FILES=
-
 MATLAB_PARSE_BYT_OBJS=\
- $(MATLAB_DIR)/parsing/mtlb_location.cmo\
  $(MATLAB_DIR)/parsing/ast_node_utils.cmo\
  $(MATLAB_DIR)/parsing/myformat.cmo\
  $(MATLAB_DIR)/parsing/mtlb_ast_funs.cmo\
  $(MATLAB_DIR)/parsing/mtlb_ast_to_source.cmo\
+ $(MATLAB_DIR)/parsing/mtlb_syntaxerr.cmo\
  $(MATLAB_DIR)/parsing/mtlb_parser.cmo\
  $(MATLAB_DIR)/parsing/mtlb_to_ast.cmo\
 
 MATLAB_PARSE_CAML_FILES=\
  $(MATLAB_DIR)/parsing/mtlb_ast.mli\
+ $(MATLAB_DIR)/parsing/mtlb_syntaxerr.mli\
  $(MATLAB_DIR)/parsing/mtlb_parser.mli\
  $(MATLAB_DIR)/parsing/mtlb_to_ast.mli\
  $(MATLAB_PARSE_BYT_OBJS:.cmo=.ml)\
@@ -336,22 +328,18 @@ MATLAB_PARSE_CAML_GENERATED_FILES=\
 $(MATLAB_DIR)/parsing/mtlb_ast_print.ml: $(MATLAB_DIR)/parsing/mtlb_ast.mli
 	$(CAML_GEN) $(MATLAB_DIR)/parsing/mtlb_ast.mli
 
-#MATLAB_PARSE_BYT_OBJS=
-#MATLAB_PARSE_CAML_FILES=
-#MATLAB_PARSE_CAML_GENERATED_FILES=
-
-MATLAB_BYT_OBJS=\
- $(MATLAB_DIR)/translating/m_to_nsp.cmo\
+MATLAB_TRANSLATING_BYT_OBJS=\
  $(MATLAB_DIR)/translating/m_transl.cmo\
+ $(MATLAB_DIR)/translating/m_to_nsp.cmo\
  $(MATLAB_DIR)/translating/m_to_scicoslab.cmo\
 
-MATLAB_CAML_FILES=\
- $(MATLAB_DIR)/translating/m_to_nsp.mli\
+MATLAB_TRANSLATING_CAML_FILES=\
  $(MATLAB_DIR)/translating/m_transl.mli\
+ $(MATLAB_DIR)/translating/m_to_nsp.mli\
  $(MATLAB_DIR)/translating/m_to_scicoslab.mli\
- $(MATLAB_BYT_OBJS:.cmo=.ml)\
+ $(MATLAB_TRANSLATING_BYT_OBJS:.cmo=.ml)\
 
-MATLAB_CAML_GENERATED_FILES=\
+MATLAB_TRANSLATING_CAML_GENERATED_FILES=\
 
 # Directory translation
 
@@ -470,7 +458,7 @@ MDL_BYT_OBJS=\
  $(EMBEDDED_BYT_OBJS)\
  $(MATLAB_LEX_BYT_OBJS)\
  $(MATLAB_PARSE_BYT_OBJS)\
- $(MATLAB_BYT_OBJS)\
+ $(MATLAB_TRANSLATING_BYT_OBJS)\
  $(TRANSLATION_BYT_OBJS)\
  $(GENR_BLOCK_BYT_OBJS)\
  $(COMPILER_BYT_OBJS)\
@@ -488,7 +476,7 @@ MDL_CAML_FILES=\
  $(EMBEDDED_CAML_FILES)\
  $(MATLAB_LEX_CAML_FILES)\
  $(MATLAB_PARSE_CAML_FILES)\
- $(MATLAB_CAML_FILES)\
+ $(MATLAB_TRANSLATING_CAML_FILES)\
  $(TRANSLATION_CAML_FILES)\
  $(GENR_BLOCK_CAML_FILES)\
  $(COMPILER_CAML_FILES)\
@@ -506,7 +494,7 @@ MDL_CAML_GENERATED_FILES=\
  $(EMBEDDED_CAML_GENERATED_FILES)\
  $(MATLAB_LEX_CAML_GENERATED_FILES)\
  $(MATLAB_PARSE_CAML_GENERATED_FILES)\
- $(MATLAB_CAML_GENERATED_FILES)\
+ $(MATLAB_TRANSLATING_CAML_GENERATED_FILES)\
  $(TRANSLATION_CAML_GENERATED_FILES)\
  $(GENR_BLOCK_CAML_GENERATED_FILES)\
  $(COMPILER_CAML_GENERATED_FILES)\

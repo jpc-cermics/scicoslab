@@ -14,9 +14,6 @@
 
 (* Entry points in the parser *)
 
-open Location;;
-open Mtlb_ast;;
-
 let parse lexbuf =
   try
     let ast = Mtlb_parser.implementation_file Mtlb_lexer.token lexbuf in
@@ -29,9 +26,9 @@ let parse lexbuf =
   | Mtlb_syntaxerr.Error _ as err -> raise err
   | Parsing.Parse_error | Mtlb_syntaxerr.Escape_error ->
       let loc1 =
-        { Location.loc_beg = lexbuf.Lexing.lex_start_p;
-          Location.loc_end = lexbuf.Lexing.lex_curr_p} in
-      raise Mtlb_syntaxerr.Error (Mtlb_syntaxerr.Other loc1)
+        { Mtlb_location.loc_beg = lexbuf.Lexing.lex_start_p;
+          Mtlb_location.loc_end = lexbuf.Lexing.lex_curr_p} in
+      raise (Mtlb_syntaxerr.Error (Mtlb_syntaxerr.Other loc1))
 ;;
 
 (* Parse a file *)
@@ -54,7 +51,7 @@ let parse_file fname =
 (* Parse a string *)
 
 let parse_string s =
-  let lexbuf = Lexing.from_string ic in
+  let lexbuf = Lexing.from_string s in
   Mtlb_location.init lexbuf (Printf.sprintf "<string: %s>" s);
   parse lexbuf
 ;;

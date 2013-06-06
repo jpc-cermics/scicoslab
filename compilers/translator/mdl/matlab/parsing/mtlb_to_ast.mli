@@ -14,8 +14,8 @@
 
 (* Entry points in the parser *)
 
-val read_mtlb_file : Path.file_name -> Mtlb_ast.implementation_file;;
-val read_mtlb_string : string -> Mtlb_ast.implementation_file;;
+val read_mtlb_file : Path.file_name -> Mtlb_ast.parsing Mtlb_ast.implementation_file;;
+val read_mtlb_string : string -> Mtlb_ast.parsing Mtlb_ast.implementation_file;;
 
 (*
  Local Variables:
