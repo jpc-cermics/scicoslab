@@ -108,7 +108,7 @@ let exprseps_assign_split = function
 let rec exprseps_list_assign_split flag co assign rest = function 
     [] -> (co,assign,rest)
   | x::xs -> 
-      if flag & (exprseps_are_comments x) then 
+      if flag && (exprseps_are_comments x) then 
 	exprseps_list_assign_split flag (x::co) assign rest xs
       else
 	(* first expression which is not a comment *) 
@@ -181,7 +181,7 @@ let rec exprs_list_split flag co assign rest exprs_list =
   match exprs_list with 
   | [] -> (co,assign,rest)
   | x :: xs -> 
-      if flag & (exprs_are_comments x) then 
+      if flag && (exprs_are_comments x) then 
 	exprs_list_split flag (x::co) assign rest xs
       else
 	(* first expression which is not a comment *) 
@@ -333,6 +333,6 @@ and fct_extract_r l fc =
 
 (*
  Local Variables:
-  compile-command: "cd ..; make"
+  compile-command: "cd ../..; make"
   End:
 *)
