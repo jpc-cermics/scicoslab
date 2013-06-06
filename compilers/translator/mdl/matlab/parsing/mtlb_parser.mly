@@ -1,4 +1,3 @@
-
 %{
 
 (***********************************************************************)
@@ -16,24 +15,21 @@
 (***********************************************************************)
 
 open Mtlb_ast;;
-open Mtlb_ast_to_source;;
 open Mtlb_ast_funs;;
-
-(* *)
 
 let rec mk_expr_list1  = function
   | [] ->  []
-  | { Ast_node.ast_desc=Sep(y);_}::({ Ast_node.ast_desc=Expr(x);_} as e2)::elts 
+  | { Ast_node.ast_desc=Sep(y);_}::({ Ast_node.ast_desc=Expr(x);_} as e2)::elts
       -> ( {e2 with Ast_node.ast_desc=Exprsep(x,y);} :: mk_expr_list1 elts)
   | _ -> []
 
 let rec check_expr_list = function
   | [] -> true
-  | { Ast_node.ast_desc=Sep(_);_}::{ Ast_node.ast_desc=Expr(_);_}::elts 
+  | { Ast_node.ast_desc=Sep(_);_}::{ Ast_node.ast_desc=Expr(_);_}::elts
     -> check_expr_list elts
   | _ -> false
 
-let rec mk_expr_list  x =
+let mk_expr_list  x =
   if false && (check_expr_list x)= false then
     (
      Format.printf "%s" "BUG \n";
@@ -41,56 +37,6 @@ let rec mk_expr_list  x =
     );
   List.rev (mk_expr_list1 x)
 ;;
-
-(* counts the EOF ended functions and the end ended function *)
-
-let rec ast_check_fct exprs =
-  fct_count_exprs_list exprs
-
-and fct_count_exprs_list  = function
-    [] -> (0,0)
-  | elt::elts ->
-      let (a,b)= (fct_count_exprsep_list elt.Ast_node.ast_desc) in
-      let (c,d)= (fct_count_exprs_list elts) in
-      (a+c,b+d);
-
-and  fct_count_exprsep_list = function
-    [] -> (0,0)
-  | elt::elts ->
-      let (a,b)= fct_count_exprsep elt.Ast_node.ast_desc in
-      let (c,d)= fct_count_exprsep_list elts in
-      (a+c,b+d);
-
-and fct_count_exprsep = function
-  | Exprsep(e1,_) ->
-      ( match e1.Ast_node.ast_desc with 
-      | Command(e2) -> 
-	  ( match e2.Ast_node.ast_desc with 
-	  | MFunction(x) -> fct_count_mfunction x
-	  | _ -> (0,0))
-      | _ -> (0,0))
-
-
-and fct_count_mfunction node = 
-  match node.Ast_node.ast_desc with 
-  | FunctionNoRet ( _ ,{Ast_node.ast_desc= Body ( _ , opt_list, x );_} ) ->
-      fct_count_fun opt_list x
-  | FunctionNoRet ( _ ,{Ast_node.ast_desc= SimpleBody ( opt_list,x);_} ) ->
-      fct_count_fun opt_list x
-  | Function ( _ , _ ,{Ast_node.ast_desc= Body ( _ , opt_list,x);_} ) ->
-      fct_count_fun opt_list x
-  | Function ( _ , _ ,{Ast_node.ast_desc= SimpleBody ( opt_list,x);_} ) ->
-      fct_count_fun opt_list x
-
-and fct_count_fun opt_list x =
-  let (a,b) = fct_count_exprs_list opt_list.Ast_node.ast_desc in
-  let (c,d) = fct_count_end x.Ast_node.ast_desc in
-  (a+c,b+d)
-
-and fct_count_end =function
-  | End_fun -> (0,1)
-  | Eof_fun -> (1,0)
-
 %}
 
 /* Tokens */
@@ -187,18 +133,18 @@ implementation_file : exprs1 EOF
    let (a,b) = (fct_count_exprs_list exprs) in
    if ( a > 1 && b = 0) then
    Ast(fct_extract exprs)
-   else *) 
+   else *)
    mk (Ast(exprs))
     }
   | SPACE exprs1 EOF
     {
      let exprs = List.rev $2 in
-     (* XXXX 
+     (* XXXX
      let (a,b) = (fct_count_exprs_list exprs) in
      if ( a > 1 && b = 0) then
        Ast(fct_extract exprs)
      else
-	*) 
+        *)
      mk (Ast(exprs))
    }
 
@@ -232,15 +178,15 @@ lexpr2 :  sep1 lsep       {  ($2) }
 lexpr3:
   | expr                   { [$1] }
   | expr1                  { [$1] }
-/*  | WCMD                   
+/*  | WCMD
     {
      let (a,b,c)= $1 in
      (mk (Expr(mk (WordListCmd((mk a),b)))))::[ (mk (Sep(c)))]
     }
-  | lexpr3 WCMD            
+  | lexpr3 WCMD
     {
      let (a,b,c)= $2 in
-     ((mk (Expr(mk (WordListCmd(a,b)))))::[ (mk (Sep(c)))]) @ $1 
+     ((mk (Expr(mk (WordListCmd(a,b)))))::[ (mk (Sep(c)))]) @ $1
     }
 */
   | lexpr3 sep1 expr       { $3 :: ($2 @ $1) }
@@ -255,14 +201,14 @@ lexpr3:
  * separateurs
  */
 
-sep1: 
+sep1:
   | COMMA             { [(mk (Sep((mk Comma))))] }
   | SEMICOLUMN        { [(mk (Sep((mk Semi))))]  }
   | sep1 COMMA        { $1 }
   | sep1 SEMICOLUMN   { $1 }
 ;
 
-lsep : 
+lsep :
   | NEWLINE {  [] }
 /*  | NEWLINE_WCMD { let (a,b,_) = $1 in [[Exprsep(WordListCmd(a,b),Newline)]] } */
   | lsep NEWLINE { $1 }
@@ -278,12 +224,12 @@ lsep :
  * and possibly ended by a comment
  */
 
-expr1:  
+expr1:
   | PCOMMENT  { mk ( Expr(mk (Pcomments($1)))); }
   | DCOMMENT  { mk ( Expr(mk (Dcomments($1)))); }
 ;
 
-expr: 
+expr:
   | expression  { mk ( Expr(mk (Expression($1)))); }
   | command     { mk ( Expr(mk (Command($1)))); }
 // XXXX                | word_list_cmd     { mk ( Expr($1)); }
@@ -303,12 +249,12 @@ superclass_identifier: SUPERCLASSREF    { mk $1; }
 meta_identifier: METAQUERY  { mk $1; }
 ;
 
-string: 
+string:
   | DQ_STRING  { mk ( ConstantString("DQ", $1) ); }
   | SQ_STRING  { mk ( ConstantString("SQ", $1) ); }
 ;
 
-constant: 
+constant:
   | NUM        { mk ( Constant ("NUM", $1) ); }
   | IMAG_NUM   { mk ( Constant ("IMAG_NUM", $1) ); }
   | string     { mk ( String($1) ); }
@@ -329,13 +275,13 @@ mexprs1 : {[]}
   | mexprs2 mexpr3 sep2 { (mk (mk_expr_list ((mk (Sep($3))) :: $2))) ::$1}
   | mexprs2 mexpr3  { (mk (mk_expr_list ((mk (Sep(mk Newline))) :: $2))) ::$1 }
 
-mexprs2 : 
+mexprs2 :
   | lsep1           { [] }
   | mexpr2          { [($1)] }
   | mexprs2 mexpr2  { $2 :: $1 }
 ;
 
-mexpr2 : 
+mexpr2 :
   | sep2 lsep1              { (mk [])}
   | mexpr3 lsep1            { mk (mk_expr_list ((mk (Sep($2))) :: $1)) }
   | sep2 mexpr3 lsep1       { mk (mk_expr_list ((mk (Sep($3))) :: $2)) }
@@ -350,25 +296,25 @@ mexpr3:
   | mexpr3 msep1 expr1 { $3 :: (mk (Sep($2))) :: $1 }
   | mexpr3 expr1       { $2 :: (mk (Sep(mk Sep_None))) :: $1 }
 
-mexpr: 
+mexpr:
   | zexpression
       { mk (Expr((mk (Expression($1))))); }
   | COMMENTS
       { mk (Expr((mk (Comments($1))))); }
 ;
 
-msep1: 
+msep1:
   | COMMA          { mk Comma; }
   | SEMICOLUMN     { mk Semi; }
 ;
 
-lsep1: 
+lsep1:
   | NEWLINE { mk Newline; }
   | NEWLINE_SEMICOLUMN { mk Newline; }
   | lsep1 NEWLINE { mk Newline; }
   | lsep1 NEWLINE  NEWLINE_SEMICOLUMN { mk Newline; }
 
-sep2: 
+sep2:
   | COMMA          { mk Comma; }
   | SEMICOLUMN     { mk Semi; }
   | sep2 COMMA     { $1 }
@@ -380,16 +326,16 @@ sep2:
  *  this is an octave extension to authorize newlines
  */
 
-paren_arg_list: 
+paren_arg_list:
   | parg         { $1 }
   | paren_arg_list opt_oper_sep COMMA opt_oper_sep parg { $1 @ $5 }
 
-parg: 
+parg:
   | zexpression { [(mk (ArgExpression $1))] }
   | COLON       { [(mk ArgColon)] }
 ;
 
-primary_expr: 
+primary_expr:
   | identifier                { mk ( PexpIdentifier $1 ); }
   | constant                  { mk ( PexpConstant $1 ); }
   | ATMARK identifier         { mk ( PexpFcnHandle $2 ); }
@@ -431,14 +377,14 @@ oper_expr:
   | oper_expr DIVS oper_expr           { mk ( Op_divs (mk $2, $1,  $3); ); }
 ;
 
-colon_expr:  
+colon_expr:
   | oper_expr  { [$1] }
   | oper_expr COLON oper_expr  { $3 :: [$1] }
   | oper_expr COLON oper_expr COLON  oper_expr { $5:: $3 :: [$1] }
 
 ;
 
-simple_expr: 
+simple_expr:
   | colon_expr                        { mk ( ColonExpr(List.rev $1) ); }
   | simple_expr LSHIFT simple_expr    { mk ( SexpBinaryOp ("<<", $1,  $3); ); }
   | simple_expr RSHIFT simple_expr    { mk ( SexpBinaryOp (">>", $1,  $3); ); }
@@ -450,7 +396,7 @@ simple_expr:
 ;
 
 assign_expr:
-  | simple_expr EQUAL expression     
+  | simple_expr EQUAL expression
     { mk ( Assign("=",(mk (LhsSimple($1))), $3) ); }
   | LBRACKET mexpr3 RBRACKET_EQUAL expression
     {
@@ -459,7 +405,7 @@ assign_expr:
     }
 
 assign_ext_expr:
-  | simple_expr EQUAL_EXT expression 
+  | simple_expr EQUAL_EXT expression
     { mk ( Assign($2, (mk (LhsSimple($1))),$3) ); }
   | LBRACKET mexpr3 RBRACKET_EQUAL_EXT expression
     {
@@ -467,7 +413,7 @@ assign_ext_expr:
      mk (Assign($3,(mk (LhsArgs(mk l))), $4));
    }
 
-expression: 
+expression:
   | simple_expr                   { mk ( SimpleExpr $1 ); }
   | assign_expr                   { mk ( AssignExpr $1 ); }
   | assign_ext_expr               { mk ( AssignExpr $1 ); }
@@ -480,7 +426,7 @@ expression:
 /* special expression which can contain end
  */
 
-zprimary_expr   : 
+zprimary_expr   :
   | identifier               { mk ( PexpIdentifier $1 ); }
   | END                      { mk ( PexpIdentifier (mk "end") ); }
   | constant                 { mk ( PexpConstant $1 ); }
@@ -492,7 +438,7 @@ zprimary_expr   :
   | LPAREN zexpression RPAREN { mk ( PexpExpression $2 ); }
 ;
 
-zoper_expr: 
+zoper_expr:
   | zprimary_expr                { mk (PrimaryExpr $1); }
   | zoper_expr  ADD_ADD          %prec UADD_ADD     { mk (PostfixOp ("++", $1)); }
   | zoper_expr  MINUS_MINUS      %prec UMINUS_MINUS { mk (PostfixOp ("--", $1)); }
@@ -507,34 +453,34 @@ zoper_expr:
   | ADD_ADD  zoper_expr  %prec UADD_ADD      { mk (PrefixOpUnary ("++", $2)); }
   | MINUS_MINUS  zoper_expr  %prec UMINUS_MINUS  { mk (PrefixOpUnary ("--", $2)); }
   | NOT  zoper_expr         { mk (PrefixOpUnary ("!", $2)); }
-      
+
   | ADD  zoper_expr %prec UADD          { mk (PrefixOpUnary ("+", $2)); }
   | ADDW zoper_expr %prec UADD          { mk (PrefixOpUnary ("+", $2)); }
-      
+
   | MINUS  zoper_expr %prec UMINUS          { mk (PrefixOpUnary ("-", $2)); }
   | MINUSW zoper_expr %prec UMINUS          { mk (PrefixOpUnary ("-", $2)); }
-      
+
   | zoper_expr  POW   zoper_expr { mk (BinaryOp ("^", $1,  $3)); }
   | zoper_expr  DOT_POW  zoper_expr       { mk (BinaryOp (".^", $1,  $3)); }
-      
+
   | zoper_expr ADD  zoper_expr           { mk (BinaryOp ("+", $1,  $3)); }
   | zoper_expr ADDW  zoper_expr          { mk (BinaryOp ("+", $1,  $3)); }
-      
+
   | zoper_expr MINUS  zoper_expr           { mk (BinaryOp ("-", $1,  $3)); }
   | zoper_expr MINUSW  zoper_expr          { mk (BinaryOp ("-", $1,  $3)); }
-      
+
   | zoper_expr  STARS   zoper_expr        { mk (Op_stars (mk $2, $1,  $3 )); }
   | zoper_expr  DIVS   zoper_expr        { mk (Op_divs (mk $2, $1,  $3 )); }
   | zoper_expr  DOT_ADD  zoper_expr      { mk (BinaryOp (".+", $1,  $3)); }
   | zoper_expr  DOT_MINUS  zoper_expr    { mk (BinaryOp (".-", $1,  $3)); }
 ;
 
-zcolon_expr: 
+zcolon_expr:
   | zoper_expr  { [$1] }
   | zcolon_expr COLON zoper_expr  { $3 :: $1 }
 ;
 
-zsimple_expr: 
+zsimple_expr:
   | zcolon_expr                          { mk (ColonExpr(List.rev $1)); }
   | zsimple_expr  LSHIFT  zsimple_expr   { mk (SexpBinaryOp ("<<", $1,  $3)); }
   | zsimple_expr  RSHIFT  zsimple_expr   { mk (SexpBinaryOp (">>", $1,  $3)); }
@@ -546,7 +492,7 @@ zsimple_expr:
 ;
 
 zassign_expr:
-  |  zsimple_expr EQUAL zexpression     
+  |  zsimple_expr EQUAL zexpression
       { mk (Assign("=",mk (LhsSimple($1)), $3)) }
   | LBRACKET mexpr3 RBRACKET_EQUAL zexpression
       {
@@ -554,8 +500,8 @@ zassign_expr:
        mk (Assign("=",mk (LhsArgs(mk l)), $4))
      }
 
-zassign_ext_expr: 
-  | zsimple_expr EQUAL_EXT zexpression 
+zassign_ext_expr:
+  | zsimple_expr EQUAL_EXT zexpression
     { mk ( Assign($2,(mk (LhsSimple($1))),$3)) }
   | LBRACKET mexpr3 RBRACKET_EQUAL_EXT zexpression
     {
@@ -563,28 +509,28 @@ zassign_ext_expr:
      mk (Assign($3,(mk (LhsArgs(mk l))), $4))
    }
 
-zexpression: 
+zexpression:
   | zsimple_expr                   { mk (SimpleExpr $1) }
   | zassign_expr                   { mk (AssignExpr $1) }
   | zassign_ext_expr               { mk (AssignExpr $1) }
-  | ATMARK param_list SPACE zexpression  
+  | ATMARK param_list SPACE zexpression
     { mk (AnonFcnHandle($2,$4)) }
-  | ATMARK param_list COMMA zexpression  
+  | ATMARK param_list COMMA zexpression
     { mk (AnonFcnHandle($2,$4)) }
-  | ATMARK param_list SEMICOLUMN zexpression  
+  | ATMARK param_list SEMICOLUMN zexpression
     { mk (AnonFcnHandle($2,$4)) }
-  | ATMARK param_list zexpression  
+  | ATMARK param_list zexpression
     { mk (AnonFcnHandle($2,$3)) }
 ;
 
 /*  Word-list command, ugly matlab stuff (not finished)  */
 
 /*
-word_list_cmd: 
+word_list_cmd:
   | identifier SPACE word_list
     { (mk (WordListCmd($1,List.rev $3))); }
 ;
-word_list: 
+word_list:
   | identifier           { [$1] }
   | word_list SPACE identifier { $3 :: $1 }
 ;
@@ -605,27 +551,27 @@ command:
 
 /* Declarations */
 
-declaration: 
+declaration:
   | GLOBAL decl1         { mk (Global(List.rev $2)) }
   | STATIC decl1         { mk (Static(List.rev $2)) }
 ;
 
-decl1: 
+decl1:
   | identifier          { [(mk (Declare($1)))] }
-  | identifier EQUAL simple_expr 
+  | identifier EQUAL simple_expr
     { [(mk (DeclareSet($1,(mk (SimpleExpr $3)))))] }
-  | decl1 SPACE identifier    
+  | decl1 SPACE identifier
     { (mk (Declare($3))) :: $1 }
-  | decl1 SPACE identifier EQUAL simple_expr 
+  | decl1 SPACE identifier EQUAL simple_expr
     { (mk (DeclareSet($3,(mk (SimpleExpr($5)))))) :: $1 }
 ;
 
 /*  switch  */
 
-switch_command: 
-  | SWITCH expression END  
+switch_command:
+  | SWITCH expression END
     { mk (Switch($2,(mk (Cases([]))))); }
-  | SWITCH expression case_list END 
+  | SWITCH expression case_list END
     { mk (Switch($2,$3)); }
   | SWITCH expression switch_comments case_list END
     { mk (Switch($2,$4)); }
@@ -643,21 +589,21 @@ switch_comments:
   | switch_comments expr1         { "\n" }
 ;
 
-case_list: 
+case_list:
   | default_case                  { mk (DefaultCase $1); }
   | case_list1                    { mk (Cases(List.rev $1)); }
   | case_list1 default_case       { mk (CasesOther(List.rev($1),$2)); }
 ;
 
-case_list1: 
+case_list1:
   | switch_case                   { [$1] }
   | case_list1 switch_case        { $2 :: $1 }
 ;
 
-switch_case: 
+switch_case:
   | CASE exprs1
     {
-     (* $2 is Mtlb_ast.parsing Mtlb_ast.exprs list *) 
+     (* $2 is Mtlb_ast.parsing Mtlb_ast.exprs list *)
      let (co,expr,rest) = exprs_list_split true [] [] [] (List.rev $2) in
      mk (Case(mk co,mk expr,mk rest));
     }
@@ -667,14 +613,14 @@ switch_case:
     }
 ;
 
-default_case: 
+default_case:
   | OTHERWISE exprs1 { mk (Otherwize(mk (List.rev $2))); }
 ;
 
 /* If command */
 
-if_command: 
-  | IF if_cmd_list END 
+if_command:
+  | IF if_cmd_list END
     { mk (IfCommand($2)) }
 ;
 
@@ -683,23 +629,23 @@ if_cmd_list:
   | if_cmd_list1 else_clause  { mk (IfCmdWithElse(List.rev $1,$2)) }
 ;
 
-if_cmd_list1: 
+if_cmd_list1:
   | exprs1
     {
      let (co,expr,rest) = exprs_list_split true [] [] []
-	 (List.rev $1) in
+         (List.rev $1) in
      [(mk (If(mk co,mk expr,mk rest)))]
-    } 
+    }
   | expression SPACE exprs1
     {
      (* ici expression ne peut être un commentaire *)
      [(mk (If(mk [], mk [mk [mk (Exprsep(mk (Expression($1)),mk Newline))]],mk $3)))]
     }
-  | if_cmd_list1 elseif_clause 
+  | if_cmd_list1 elseif_clause
     { $2 :: $1 }
 ;
 
-elseif_clause: 
+elseif_clause:
   | ELSEIF expression SPACE exprs1
     {
      let (co,expr,rest) = exprs_list_split true [] [] []
@@ -713,13 +659,13 @@ elseif_clause:
      mk (ElseIf(mk co,mk expr,mk rest))
     }
 
-else_clause: 
+else_clause:
   |  ELSE exprs1 { mk (Else(mk (List.rev $2))); }
 ;
 
 /* for loops */
 
-loop_command: 
+loop_command:
   | WHILE exprs1 END
     {
      let (co,expr,rest) = exprs_list_split true [] [] []
@@ -731,7 +677,7 @@ loop_command:
      (* ici expression ne peut être un commentaire *)
      mk (WhileCommand(mk [], mk [mk [mk (Exprsep(mk (Expression($2)),mk Newline))]],mk $4));
     }
-  | DO exprs1 UNTIL expression     
+  | DO exprs1 UNTIL expression
     { mk (DoUntilCommand(mk (List.rev $2), $4));  }
   | FOR exprs1 END
     {
@@ -747,7 +693,7 @@ loop_command:
 
 /* jumps */
 
-jump_command: 
+jump_command:
   | BREAK            { mk Break }
   | CONTINUE         { mk Continue }
   | FUNC_RET         { mk FReturn }
@@ -755,7 +701,7 @@ jump_command:
 
 /* Exceptions */
 
-except_command: 
+except_command:
   | UNWIND exprs1 CLEANUP exprs1 END
     {  mk (UnwindCommand (mk (List.rev $2),mk (List.rev $4))); }
   | TRY exprs1 CATCH exprs1 END
@@ -774,12 +720,12 @@ param_list1:
   | param_list2 { mk (ParamList(List.rev $1)); }
 ;
 
-param_list2: 
-  | identifier opt_oper_sep 
+param_list2:
+  | identifier opt_oper_sep
     { [(mk (Declare($1)))] }
-  | identifier EQUAL simple_expr opt_oper_sep 
+  | identifier EQUAL simple_expr opt_oper_sep
     { [(mk (DeclareSet($1,(mk (SimpleExpr($3))))))] }
-  | param_list2 COMMA opt_oper_sep identifier    
+  | param_list2 COMMA opt_oper_sep identifier
     { (mk (Declare($4))) :: $1 }
   | param_list2 COMMA opt_oper_sep identifier EQUAL simple_expr
     { (mk (DeclareSet($4,(mk (SimpleExpr($6)))))) ::$1 }
@@ -788,13 +734,13 @@ param_list2:
 /* returned values by a function (return_list in function return_list=f(...) )
  */
 
-return_list: 
+return_list:
   | identifier EQUAL { mk (Return([$1]));  }
-  | LBRACKET return_list1 RBRACKET_EQUAL 
+  | LBRACKET return_list1 RBRACKET_EQUAL
     { mk (Return(List.rev $2)); }
 ;
 
-return_list1: 
+return_list1:
   | { [] } // empty
   | identifier { [$1] }
   | return_list1 COMMA identifier { $3 :: $1 }
@@ -807,20 +753,20 @@ mfunction:
   | FUNCTION return_list fcn_name function2 { mk (Function($2,$3,$4));  }
 ;
 
-fcn_name: 
+fcn_name:
   | identifier { $1 }
   | GET DOT identifier { $3 }
   | SET DOT identifier { $3 }
 ;
 
-function2:  
-  | LPAREN param_list1 RPAREN exprs1 endfun   
+function2:
+  | LPAREN param_list1 RPAREN exprs1 endfun
     { mk (Body($2,mk (List.rev $4),$5)); }
-  | fsep exprs1 endfun     
+  | fsep exprs1 endfun
     { mk (SimpleBody(mk (List.rev $2),$3)); }
 ;
 
-fsep: 
+fsep:
   | COMMA       { "," }
   | SEMICOLUMN  { ";" }
   | NEWLINE     { "\n" }
@@ -836,7 +782,7 @@ endfun:
 
 /* misc */
 
-opt_oper_sep: 
+opt_oper_sep:
   | { "void" }
   | NEWLINE { "\n" }
 ;
@@ -844,6 +790,6 @@ opt_oper_sep:
 
 /*
  Local Variables:
-  compile-command: "cd ..; make"
+  compile-command: "cd ../..; make"
   End:
 */

@@ -286,6 +286,32 @@
 ./split/mdl_to_split_ast.cmx : ./inheritance/mdl_to_explicit_ast.cmx \
     ./split/mdl_split.cmx ./inheritance/mdl_explicit_ast.cmi \
     ./split/mdl_to_split_ast.cmi
+./matlab/parsing/mtlb_ast.cmi : ./matlab/parsing/ast_node.cmi
+./matlab/parsing/mtlb_parser.cmi : ./matlab/parsing/mtlb_ast.cmi
+./matlab/parsing/mtlb_location.cmo : ./matlab/parsing/mtlb_location.cmi
+./matlab/parsing/mtlb_location.cmx : ./matlab/parsing/mtlb_location.cmi
+./matlab/parsing/ast_node_utils.cmo : ./matlab/parsing/mtlb_location.cmi \
+    ./matlab/parsing/ast_node.cmi ./matlab/parsing/ast_node_utils.cmi
+./matlab/parsing/ast_node_utils.cmx : ./matlab/parsing/mtlb_location.cmx \
+    ./matlab/parsing/ast_node.cmi ./matlab/parsing/ast_node_utils.cmi
+./matlab/parsing/myformat.cmo : ./matlab/parsing/myformat.cmi
+./matlab/parsing/myformat.cmx : ./matlab/parsing/myformat.cmi
+./matlab/parsing/mtlb_ast_funs.cmo : ./matlab/parsing/mtlb_ast.cmi \
+    ./matlab/parsing/ast_node_utils.cmi ./matlab/parsing/ast_node.cmi
+./matlab/parsing/mtlb_ast_funs.cmx : ./matlab/parsing/mtlb_ast.cmi \
+    ./matlab/parsing/ast_node_utils.cmx ./matlab/parsing/ast_node.cmi
+./matlab/parsing/mtlb_ast_to_source.cmo : ./matlab/parsing/myformat.cmi \
+    ./matlab/parsing/mtlb_ast.cmi ./matlab/parsing/ast_node.cmi
+./matlab/parsing/mtlb_ast_to_source.cmx : ./matlab/parsing/myformat.cmx \
+    ./matlab/parsing/mtlb_ast.cmi ./matlab/parsing/ast_node.cmi
+./matlab/parsing/mtlb_parser.cmo : ./matlab/parsing/myformat.cmi \
+    ./matlab/parsing/mtlb_ast_to_source.cmo \
+    ./matlab/parsing/mtlb_ast_funs.cmo ./matlab/parsing/mtlb_ast.cmi \
+    ./matlab/parsing/ast_node.cmi ./matlab/parsing/mtlb_parser.cmi
+./matlab/parsing/mtlb_parser.cmx : ./matlab/parsing/myformat.cmx \
+    ./matlab/parsing/mtlb_ast_to_source.cmx \
+    ./matlab/parsing/mtlb_ast_funs.cmx ./matlab/parsing/mtlb_ast.cmi \
+    ./matlab/parsing/ast_node.cmi ./matlab/parsing/mtlb_parser.cmi
 ./matlab/translating/m_to_nsp.cmi : ./basics/path.cmi
 ./matlab/translating/m_to_scicoslab.cmi : ./basics/path.cmi
 ./matlab/translating/m_to_nsp.cmo : ./matlab/translating/m_to_nsp.cmi
