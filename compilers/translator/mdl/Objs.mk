@@ -311,6 +311,10 @@ MATLAB_PARSE_BYT_OBJS=\
  $(MATLAB_DIR)/parsing/mtlb_ast_funs.cmo\
  $(MATLAB_DIR)/parsing/mtlb_ast_to_source.cmo\
  $(MATLAB_DIR)/parsing/mtlb_syntaxerr.cmo\
+ $(MATLAB_DIR)/parsing/lexing_print.cmo\
+ $(MATLAB_DIR)/parsing/mtlb_location_print.cmo\
+ $(MATLAB_DIR)/parsing/ast_node_print.cmo\
+ $(MATLAB_DIR)/parsing/mtlb_ast_print.cmo\
  $(MATLAB_DIR)/parsing/mtlb_parser.cmo\
  $(MATLAB_DIR)/parsing/mtlb_to_ast.cmo\
 
@@ -322,8 +326,17 @@ MATLAB_PARSE_CAML_FILES=\
  $(MATLAB_PARSE_BYT_OBJS:.cmo=.ml)\
 
 MATLAB_PARSE_CAML_GENERATED_FILES=\
+ $(MATLAB_DIR)/parsing/mtlb_location_print.ml\
+ $(MATLAB_DIR)/parsing/ast_node_print.ml\
+ $(MATLAB_DIR)/parsing/mtlb_ast_print.ml\
  $(MATLAB_DIR)/parsing/mtlb_parser.mli\
  $(MATLAB_DIR)/parsing/mtlb_parser.ml\
+
+$(MATLAB_DIR)/parsing/mtlb_location_print.ml: $(MATLAB_DIR)/parsing/mtlb_location.mli
+	$(CAML_GEN) $(MATLAB_DIR)/parsing/mtlb_location.mli
+
+$(MATLAB_DIR)/parsing/ast_node_print.ml: $(MATLAB_DIR)/parsing/ast_node.mli
+	$(CAML_GEN) $(MATLAB_DIR)/parsing/ast_node.mli
 
 $(MATLAB_DIR)/parsing/mtlb_ast_print.ml: $(MATLAB_DIR)/parsing/mtlb_ast.mli
 	$(CAML_GEN) $(MATLAB_DIR)/parsing/mtlb_ast.mli
