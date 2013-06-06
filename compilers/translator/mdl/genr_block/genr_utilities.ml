@@ -57,7 +57,14 @@ let fatal_error_with_info genr_info err =
 
 (** {6 Simulink value retrieving and convertion functions} *)
 
+let exists_parameter genr_info ident = Hashtbl.mem genr_info.block_arguments ident;;
+
 let raw_get_value genr_info =
+(*
+ fun ident ->
+  let v = Hashtbl.find genr_info.block_arguments ident in
+  v.Binding.bound_value
+*)
   let bindings = Hash_table.bindings genr_info.block_arguments in
   fun ident ->
     let v = List.assoc ident bindings in

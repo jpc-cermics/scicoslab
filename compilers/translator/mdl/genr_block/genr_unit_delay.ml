@@ -25,10 +25,13 @@ open Genr_block
 let mdl_block_type = Explicit_block_type UnitDelay;;
 let scicos_block_type = scicos_block_type_for mdl_block_type;;
 
-let genr block_id desc =
+let genr block_id genr_info =
 
-  let x0 = Genr_utilities.get_value_string desc "X0"
-  and sample_time = Genr_utilities.get_sample_time desc in
+  let x0 =
+    if Genr_utilities.exists_parameter genr_info "X0"
+    then Genr_utilities.get_value_string genr_info "X0"
+    else Genr_utilities.get_value_string genr_info "InitialCondition"
+  and sample_time = Genr_utilities.get_sample_time genr_info in
 
   match sample_time with
   | "-1" ->
@@ -54,7 +57,7 @@ let genr block_id desc =
         (genr_instructions_for mdl_block_type
            [ Scicos_arg "a", Scicos_value x0;
              Scicos_arg "inh", Scicos_value "0"; ]
-           [] blk0 desc)
+           [] blk0 genr_info)
         nports
         (1, 0) in
     let sample_clock =

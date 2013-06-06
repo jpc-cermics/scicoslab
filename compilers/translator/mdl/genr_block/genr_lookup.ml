@@ -39,13 +39,16 @@ let rec get_method_extrapo = function
     get_method_extrapo "Interpolation-Extrapolation"
 ;;
 
-let genr block_id desc =
+let genr block_id genr_info =
 
-  let input_values = Genr_utilities.get_value_string desc "InputValues"
-  and out_data_type = Genr_utilities.get_out_data_type desc
-  and table = Genr_utilities.get_value_string desc "Table"
-  and lookup_meth = Genr_utilities.get_value_string desc "LookUpMeth"
-  and sample_time = Genr_utilities.get_sample_time desc in
+  let input_values = Genr_utilities.get_value_string genr_info "InputValues"
+  and out_data_type = Genr_utilities.get_out_data_type genr_info
+  and table =
+    if Genr_utilities.exists_parameter genr_info "Table"
+    then Genr_utilities.get_value_string genr_info "Table"
+    else Genr_utilities.get_value_string genr_info "OutputValues"
+  and lookup_meth = Genr_utilities.get_value_string genr_info "LookUpMeth"
+  and sample_time = Genr_utilities.get_sample_time genr_info in
 
   let sci_method, sci_extrapo = get_method_extrapo lookup_meth in
 
@@ -89,7 +92,7 @@ let genr block_id desc =
            Scicos_arg "extrapo", Scicos_value sci_extrapo;
            Scicos_arg "graf", Scicos_value "n";
            ]
-           [] blk0 desc)
+           [] blk0 genr_info)
         nports
         (2, 0) in
     let sample_clock =
