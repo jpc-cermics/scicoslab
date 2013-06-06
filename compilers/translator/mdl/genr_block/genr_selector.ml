@@ -30,13 +30,37 @@ let scicos_block_type =
 
 let genr block_id genr_info =
 
+  let get_value = Genr_utilities.get_value_string genr_info in
   let sample_time = Genr_utilities.get_sample_time genr_info in
 
-  let get_value = Genr_utilities.get_value_string genr_info in
-  let number_of_dimensions = get_value "NumberOfDimensions"
-  and index_mode = get_value "IndexMode"
-  and index_options = get_value "IndexOptions"
-  and indices = get_value "Indices" in
+  let number_of_dimensions_name = "NumberOfDimensions"
+  and index_mode_name = "IndexMode"
+  and index_options_name = "IndexOptions"
+  and indices_name = "Indices"
+  and elements_name = "Elements" in
+
+  let default_number_of_dimensions_value = "1"
+  and default_index_options_value = "Index vector (dialog)" in
+
+  let number_of_dimensions =
+    if Genr_utilities.exists_argument genr_info number_of_dimensions_name
+    then
+      Genr_utilities.get_value_string genr_info number_of_dimensions_name
+    else
+      default_number_of_dimensions_value
+
+  and index_mode = Genr_utilities.get_value_string genr_info index_mode_name
+
+  and index_options =
+    if Genr_utilities.exists_argument genr_info index_options_name
+    then
+      Genr_utilities.get_value_string genr_info index_options_name
+    else
+      default_index_options_value
+
+  and indices =
+    if Genr_utilities.exists_argument genr_info indices_name
+    then get_value indices_name else get_parameter_value_string genr_info elements_name in
 
   let get_ind () =
     match index_mode with
@@ -44,7 +68,7 @@ let genr block_id genr_info =
     | _ -> Printf.sprintf "(%s)+1" indices in
 
   match number_of_dimensions, index_options with
-  | "1", "Index vector (dialog)" ->
+  | "1", index_options when index_options = default_index_options_value ->
     begin match sample_time with
     | "-1" ->
       let scicos_parameters = (Si "ind", Sv (get_ind ())), [] in
@@ -61,7 +85,7 @@ let genr block_id genr_info =
       and extractor_name = "extractor"
       and sample_clock_name = "sample_clock" in
 
-     let inherit_data_type = "-1" in
+      let inherit_data_type = "-1" in
 
       let in_port =
         Genr_utilities.in_port_in_scsm0 in_port_name "1" (0, 0) in

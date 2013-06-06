@@ -57,7 +57,8 @@ let fatal_error_with_info genr_info err =
 
 (** {6 Simulink value retrieving and convertion functions} *)
 
-let exists_parameter genr_info ident = Hashtbl.mem genr_info.block_arguments ident;;
+let exists_argument genr_info ident = Hashtbl.mem genr_info.block_arguments ident;;
+let exists_parameter genr_info ident = Hashtbl.mem genr_info.block_bindings ident;;
 
 let raw_get_value genr_info =
 (*
@@ -66,6 +67,18 @@ let raw_get_value genr_info =
   v.Binding.bound_value
 *)
   let bindings = Hash_table.bindings genr_info.block_arguments in
+  fun ident ->
+    let v = List.assoc ident bindings in
+    v.Binding.bound_value
+;;
+
+let raw_get_parameter_value genr_info =
+(*
+ fun ident ->
+  let v = Hashtbl.find genr_info.block_arguments ident in
+  v.Binding.bound_value
+*)
+  let bindings = Hash_table.bindings genr_info.block_bindings in
   fun ident ->
     let v = List.assoc ident bindings in
     v.Binding.bound_value
@@ -93,6 +106,15 @@ let get_value genr_info ident =
     fatal_error_with_info genr_info
       (Printf.sprintf
          "block must have argument %s"
+         ident)
+;;
+
+let get_parameter_value genr_info ident =
+  try raw_get_parameter_value genr_info ident with
+  | Not_found ->
+    fatal_error_with_info genr_info
+      (Printf.sprintf
+         "block must have parameter binding for %s"
          ident)
 ;;
 
@@ -164,6 +186,10 @@ let raw_get_value_string genr_info ident =
   scicos_string ident (raw_get_value genr_info ident)
 ;;
 
+let raw_get_parameter_value_string genr_info ident =
+  scicos_string ident (raw_get_parameter_value genr_info ident)
+;;
+
 let raw_get_value_bool genr_info ident =
   scicos_bool ident (raw_get_value genr_info ident)
 ;;
@@ -182,6 +208,10 @@ let raw_get_value_int_vector genr_info ident =
 
 let get_value_string genr_info ident =
   scicos_string ident (get_value genr_info ident)
+;;
+
+let get_parameter_value_string genr_info ident =
+  scicos_string ident (get_parameter_value genr_info ident)
 ;;
 
 let get_value_bool genr_info ident =

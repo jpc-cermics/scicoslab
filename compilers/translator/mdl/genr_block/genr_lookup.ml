@@ -41,12 +41,15 @@ let rec get_method_extrapo = function
 
 let genr block_id genr_info =
 
+  let table_name = "Table"
+  and output_values_name = "OutputValues" in
+
   let input_values = Genr_utilities.get_value_string genr_info "InputValues"
   and out_data_type = Genr_utilities.get_out_data_type genr_info
   and table =
-    if Genr_utilities.exists_parameter genr_info "Table"
-    then Genr_utilities.get_value_string genr_info "Table"
-    else Genr_utilities.get_value_string genr_info "OutputValues"
+    if Genr_utilities.exists_argument genr_info table_name
+    then Genr_utilities.get_value_string genr_info table_name
+    else Genr_utilities.get_parameter_value_string genr_info output_values_name
   and lookup_meth = Genr_utilities.get_value_string genr_info "LookUpMeth"
   and sample_time = Genr_utilities.get_sample_time genr_info in
 

@@ -75,12 +75,14 @@ let make_genr_info explicit_block_type known explicit_block_bindings =
   let explicit_block_name =
     explicit_block_bindings.
       explicit_block_graphical.explicit_block_name in
+  let block_parameters = explicit_block_bindings.explicit_block_parameters
+  and block_bindings =
+    explicit_block_bindings.explicit_block_specific_binding_table in
   let ebp_table =
-    if known
-    then explicit_block_bindings.explicit_block_parameters
-    else explicit_block_bindings.explicit_block_specific_binding_table in
+    if known then block_parameters else block_bindings in
   {
     Genr_block.block_arguments = ebp_table;
+    block_bindings = block_bindings;
     block_ports_description = ports_desc;
     block_explicit_type = explicit_block_type;
     block_explicit_name = explicit_block_name;
