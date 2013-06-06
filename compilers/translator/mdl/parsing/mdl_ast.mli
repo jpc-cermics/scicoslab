@@ -59,20 +59,15 @@ and array_type =
   | Handle
 ;;
 
-type naturals = Mdl_basics.natural list
-;;
+type naturals = Mdl_basics.natural list;;
 
-type file_name = string
-;;
+type file_name = string;;
 
-type mdl_string = string * string list
-;;
+type mdl_string = string * string list;;
 
-type integer_matrix = int array array
-;;
+type integer_matrix = int array array;;
 
-type object_id = natural
-;;
+type object_id = natural;;
 
 (* Polymorphic [ident_binding] type constructor is defined in
   module basics/[Binding] *)
@@ -85,8 +80,7 @@ and simple_value =
   | Mdl_string of mdl_string
 ;;
 
-type simple_binding = simple_value Binding.ident_binding
-;;
+type simple_binding = simple_value Binding.ident_binding;;
 
 type model_values = model_value list
 and model_value =
@@ -468,7 +462,6 @@ and implementation_section_item =
    | Implementation_matdata of matdata_section
    | Implementation_model of model_section
    | Implementation_stateflow of stateflow_section
-
 ;;
 
 type mdl_file =

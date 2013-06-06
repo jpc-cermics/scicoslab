@@ -321,10 +321,12 @@ MATLAB_PARSE_BYT_OBJS=\
  $(MATLAB_DIR)/parsing/mtlb_ast_funs.cmo\
  $(MATLAB_DIR)/parsing/mtlb_ast_to_source.cmo\
  $(MATLAB_DIR)/parsing/mtlb_parser.cmo\
+ $(MATLAB_DIR)/parsing/mtlb_to_ast.cmo\
 
 MATLAB_PARSE_CAML_FILES=\
  $(MATLAB_DIR)/parsing/mtlb_ast.mli\
  $(MATLAB_DIR)/parsing/mtlb_parser.mli\
+ $(MATLAB_DIR)/parsing/mtlb_to_ast.mli\
  $(MATLAB_PARSE_BYT_OBJS:.cmo=.ml)\
 
 MATLAB_PARSE_CAML_GENERATED_FILES=\
@@ -340,10 +342,12 @@ $(MATLAB_DIR)/parsing/mtlb_ast_print.ml: $(MATLAB_DIR)/parsing/mtlb_ast.mli
 
 MATLAB_BYT_OBJS=\
  $(MATLAB_DIR)/translating/m_to_nsp.cmo\
+ $(MATLAB_DIR)/translating/m_transl.cmo\
  $(MATLAB_DIR)/translating/m_to_scicoslab.cmo\
 
 MATLAB_CAML_FILES=\
  $(MATLAB_DIR)/translating/m_to_nsp.mli\
+ $(MATLAB_DIR)/translating/m_transl.mli\
  $(MATLAB_DIR)/translating/m_to_scicoslab.mli\
  $(MATLAB_BYT_OBJS:.cmo=.ml)\
 

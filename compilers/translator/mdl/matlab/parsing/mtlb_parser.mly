@@ -789,7 +789,6 @@ opt_oper_sep:
   | NEWLINE { "\n" }
 ;
 
-
 /*
  Local Variables:
   compile-command: "cd ../..; make"
