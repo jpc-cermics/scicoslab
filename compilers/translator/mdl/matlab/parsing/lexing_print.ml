@@ -35,6 +35,6 @@ let print_position ppf = function
 
 (*
  Local Variables:
-  compile-command: "cd ..; make"
+  compile-command: "cd ../..; make"
   End:
 *)
