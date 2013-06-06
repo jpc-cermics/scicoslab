@@ -41,11 +41,11 @@ let error (reason, start_p, curr_p) =
 
 let report_error ppf = function
   | Illegal_character c ->
-      Myformat.fprintf ppf "Illegal character %C" c
+      Format.fprintf ppf "Illegal character %C" c
   | Unterminated_comment ->
-      Myformat.fprintf ppf "Unterminated comment"
+      Format.fprintf ppf "Unterminated comment"
   | Unterminated_string ->
-      Myformat.fprintf ppf "Unterminated string"
+      Format.fprintf ppf "Unterminated string"
 ;;
 
 (* functions from bdl location.ml *)
@@ -59,12 +59,12 @@ let mk_loc loc_start loc_end = {
 let myprint ppf { Location.loc_start = loc_start; Location.loc_end = loc_end; } =
   if loc_start.pos_lnum = loc_end.pos_lnum then
     (* Starts and ends on a same line. *)
-    Myformat.fprintf ppf
+    Format.fprintf ppf
       "File \"%s\", line %d, characters %d-%d"
-      loc_start.pos_fname loc_start.pos_lnum
+       loc_start.pos_fname loc_start.pos_lnum
       (loc_start.pos_cnum - loc_start.pos_bol) (loc_end.pos_cnum - loc_end.pos_bol)
   else
-    Myformat.fprintf ppf
+    Format.fprintf ppf
       "File \"%s\", line %d, character %d, line %d, character %d"
       loc_start.pos_fname loc_start.pos_lnum (loc_start.pos_cnum - loc_start.pos_bol)
       loc_end.pos_lnum (loc_end.pos_cnum - loc_end.pos_bol)
@@ -73,7 +73,7 @@ let myprint ppf { Location.loc_start = loc_start; Location.loc_end = loc_end; } 
 let report_lexical_error ppf = function
   | Error (r, sp, ep) ->
     let loc = mk_loc sp ep in
-    Myformat.fprintf ppf
+    Format.fprintf ppf
       "%a@.Lexical error: %a@."
       myprint loc
       report_error r
