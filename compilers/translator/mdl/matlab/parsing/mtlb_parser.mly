@@ -22,12 +22,14 @@ let rec mk_expr_list1  = function
   | { Ast_node.ast_desc=Sep(y);_}::({ Ast_node.ast_desc=Expr(x);_} as e2)::elts
       -> ( {e2 with Ast_node.ast_desc=Exprsep(x,y);} :: mk_expr_list1 elts)
   | _ -> []
+;;
 
 let rec check_expr_list = function
   | [] -> true
   | { Ast_node.ast_desc=Sep(_);_}::{ Ast_node.ast_desc=Expr(_);_}::elts
     -> check_expr_list elts
   | _ -> false
+;;
 
 let mk_expr_list  x =
   if false && (check_expr_list x)= false then
