@@ -270,6 +270,11 @@ and print_deep_annotation_default ppf = function
   | d_p -> print_poly_annotation_default print_deep_font_and_color ppf d_p
 
 and print_deep_line_default ppf = function | d -> print_deep_font ppf d
+
+and print_deep_mask_defaults ppf = function | d -> print_deep_bindings ppf d
+
+and print_deep_mask_parameter_defaults ppf = function
+  | d -> print_deep_bindings ppf d
 ;;
 
 let print_deep_model_defaults ppf = function
@@ -278,6 +283,8 @@ let print_deep_model_defaults ppf = function
       Mdl_deep_ast.deep_model_block_parameter_defaults = d_l;
       Mdl_deep_ast.deep_model_annotation_defaults = d0;
       Mdl_deep_ast.deep_model_line_defaults = d1;
+      Mdl_deep_ast.deep_model_mask_defaults = d2;
+      Mdl_deep_ast.deep_model_mask_parameter_defaults = d3;
     } ->
     Format.fprintf ppf "%,@[<1>{@,";
     Format.fprintf ppf "%,@[<1>deep_model_block_defaults =@ ";
@@ -289,6 +296,10 @@ let print_deep_model_defaults ppf = function
     print_deep_annotation_defaults ppf d0; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>deep_model_line_defaults =@ ";
     print_deep_line_default ppf d1; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>deep_model_mask_defaults =@ ";
+    print_deep_mask_defaults ppf d2; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>deep_model_mask_parameter_defaults =@ ";
+    print_deep_mask_parameter_defaults ppf d3; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@,}@]"
 ;;
 

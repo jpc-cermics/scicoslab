@@ -162,7 +162,7 @@ and line_default =
 type mask_defaults = mask_default list
 and mask_default = binding
 and mask_parameter_defaults = mask_parameter_default list
-and mask_parameter_default = bindings
+and mask_parameter_default = binding
 ;;
 
 type annotation_defaults = annotation_default list
@@ -347,6 +347,8 @@ type model_section = {
   block_parameter_defaults_section : block_parameter_defaults list;
   annotation_defaults_section : annotation_defaults;
   line_defaults_section : line_defaults;
+  mask_defaults_section : mask_defaults;
+  mask_parameter_defaults_section : mask_parameter_defaults;
   system_section : system_section;
 }
 

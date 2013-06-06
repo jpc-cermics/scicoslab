@@ -906,6 +906,9 @@ let deep_line_defaults lfits =
   deep_font_of_font_items fits
 ;;
 
+let deep_mask_defaults = List.map deep_binding;;
+let deep_mask_parameter_defaults = List.map deep_binding;; 
+
 let deep_annotation_defaults ads =
 
   let rec loop fis accu ads =
@@ -1167,6 +1170,8 @@ let deep_model_body = function
    block_parameter_defaults_section = bpd;
    annotation_defaults_section = ads;
    line_defaults_section = lds;
+   mask_defaults_section = mds;
+   mask_parameter_defaults_section = mpd;
    system_section = ss;
   } ->
 
@@ -1192,6 +1197,10 @@ let deep_model_body = function
        deep_annotation_defaults ads;
      deep_model_line_defaults =
        deep_line_defaults lds;
+     deep_model_mask_defaults =
+       deep_mask_defaults mds;
+     deep_model_mask_parameter_defaults =
+       deep_mask_parameter_defaults mpd;
     } in
   let ds = deep_system ss in
   let dwss = deep_workspace_section wss in

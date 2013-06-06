@@ -169,13 +169,20 @@ and deep_annotation_defaults = deep_annotation_default list
 and deep_annotation_default = deep_font_and_color poly_annotation_default
 
 and deep_line_default = deep_font
+
+and deep_mask_defaults = deep_bindings
+and deep_mask_parameter_defaults = deep_bindings
 ;;
+
+
 
 type deep_model_defaults = {
   deep_model_block_defaults : deep_block_defaults;
   deep_model_block_parameter_defaults : deep_block_parameter_defaults list;
   deep_model_annotation_defaults : deep_annotation_defaults;
   deep_model_line_defaults : deep_line_default;
+  deep_model_mask_defaults : deep_mask_defaults;
+  deep_model_mask_parameter_defaults : deep_mask_parameter_defaults;
 }
 (** The defaults that the model gives:
     - the graphical defaults standing for all the blocks,

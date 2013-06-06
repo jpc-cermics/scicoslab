@@ -232,6 +232,8 @@ let make_model loc mn csp mcl mcid _cgl wsl dsl ss =
     block_parameter_defaults_section = [];
     annotation_defaults_section = [];
     line_defaults_section = [];
+    mask_defaults_section = [];
+    mask_parameter_defaults_section = [];
     system_section = ss;
   } in
   let rec loop accu = function
@@ -239,6 +241,10 @@ let make_model loc mn csp mcl mcid _cgl wsl dsl ss =
     if accu.block_defaults_section = [] then
       loop {accu with block_defaults_section = l} defaults else
     duplicated_defaults_section loc "block_defaults_section"
+  | Block_parameter_defaults_section l :: defaults ->
+    if accu.block_parameter_defaults_section = [] then
+      loop {accu with block_parameter_defaults_section = l} defaults else
+    duplicated_defaults_section loc "block_parameter_defaults_section"
   | Annotation_defaults_section l :: defaults ->
     if accu.annotation_defaults_section = [] then
       loop {accu with annotation_defaults_section = l} defaults else
@@ -247,13 +253,14 @@ let make_model loc mn csp mcl mcid _cgl wsl dsl ss =
     if accu.line_defaults_section = [] then
       loop {accu with line_defaults_section = l} defaults else
     duplicated_defaults_section loc "line_defaults_section"
-  | Block_parameter_defaults_section l :: defaults ->
-    if accu.block_parameter_defaults_section = [] then
-      loop {accu with block_parameter_defaults_section = l} defaults else
-    duplicated_defaults_section loc "block_parameter_defaults_section"
-  | (Mask_defaults_section _ |
-     Mask_parameter_defaults_section _) :: defaults ->
-    loop accu defaults
+  | Mask_defaults_section l :: defaults ->
+    if accu.mask_defaults_section = [] then
+      loop {accu with mask_defaults_section = l} defaults else
+    duplicated_defaults_section loc "mask_defaults_section"
+  | Mask_parameter_defaults_section l :: defaults ->
+    if accu.mask_parameter_defaults_section = [] then
+      loop {accu with mask_parameter_defaults_section = l} defaults else
+    duplicated_defaults_section loc "mask_parameter_defaults_section"
   | [] -> accu in
   loop init_model dsl
 ;;
@@ -628,6 +635,8 @@ defaults_section:
   | block_parameter_defaults_section { Block_parameter_defaults_section $1 }
   | annotation_defaults_section { Annotation_defaults_section $1 }
   | line_defaults_section { Line_defaults_section $1 }
+  | mask_defaults_section { Mask_defaults_section $1 }
+  | mask_parameter_defaults_section { Mask_parameter_defaults_section $1 }
 ;
 
 /** Section configuration set parameters **/
@@ -931,6 +940,31 @@ line_defaults:
 
 line_default:
   | font_item { Line_font_item $1 }
+;
+
+/** Section mask defaults section **/
+
+mask_defaults_section:
+  | MASKDEFAULTS OPEN_BRACE mask_defaults CLOSE_BRACE { $3 }
+;
+
+mask_defaults:
+  | { [] }
+  | mask_default mask_defaults { $1 :: $2 }
+;
+
+mask_default:
+  | binding { $1 }
+;
+
+mask_parameter_defaults_section:
+  | MASKPARAMETERDEFAULTS OPEN_BRACE mask_parameter_defaults CLOSE_BRACE
+    { $3 }
+;
+
+mask_parameter_defaults:
+  | { [] }
+  | binding mask_parameter_defaults { $1 :: $2 }
 ;
 
 location:

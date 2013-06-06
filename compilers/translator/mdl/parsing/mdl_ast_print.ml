@@ -265,7 +265,7 @@ and print_mask_default ppf = function | b -> print_binding ppf b
 and print_mask_parameter_defaults ppf = function
   | m_l -> Lib_print.print_List print_mask_parameter_default ppf m_l
 
-and print_mask_parameter_default ppf = function | b -> print_bindings ppf b
+and print_mask_parameter_default ppf = function | b -> print_binding ppf b
 ;;
 
 let rec print_annotation_defaults ppf = function
@@ -651,6 +651,8 @@ let rec print_model_section ppf = function
       Mdl_ast.block_parameter_defaults_section = b_l;
       Mdl_ast.annotation_defaults_section = a;
       Mdl_ast.line_defaults_section = l;
+      Mdl_ast.mask_defaults_section = m2;
+      Mdl_ast.mask_parameter_defaults_section = m3;
       Mdl_ast.system_section = s;
     } ->
     Format.fprintf ppf "%,@[<1>{@,";
@@ -673,6 +675,10 @@ let rec print_model_section ppf = function
     print_annotation_defaults ppf a; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>line_defaults_section =@ ";
     print_line_defaults ppf l; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>mask_defaults_section =@ ";
+    print_mask_defaults ppf m2; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>mask_parameter_defaults_section =@ ";
+    print_mask_parameter_defaults ppf m3; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>system_section =@ ";
     print_system_section ppf s; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@,}@]"
