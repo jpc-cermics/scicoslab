@@ -295,8 +295,17 @@ DONE
 test_data/explicit_extras/sldemo_mdlref_variants.mdl
 Model variants ; intéressant !
 
+test_data/explicit_extras/slprimes.mdl
+Unexpected Tag?
+
+test_data/explicit_extras/sldemo_tc_blocks.mdl
+Problem here:
+  ExplicitPartitioning	  off
+  WSDataSource		  "MAT-File"
+  WSSourceFileName	  "sldemo_tc_blocks_data.mat"
+
 
 
 V- Misc. notes:
 - foto.mdl contains a few simscape componoents -> Nice demo
-- test_data/explicitextras/sldemo_metro.mdl -> Algebraic loop detected
+- test_data/explicit_extras/sldemo_metro.mdl -> Algebraic loop detected
