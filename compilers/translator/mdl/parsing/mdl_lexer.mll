@@ -52,6 +52,7 @@ List.iter
     "Abs", Abs;
     "ActionPort", ActionPort;
     "Actuator", Actuator;
+    "ArithShift", ArithShift;
     "Assertion", Assertion;
     "Assignment", Assignment;
     "Backlash", Backlash;
@@ -70,6 +71,7 @@ List.iter
     "DataStoreRead", DataStoreRead;
     "DataStoreWrite", DataStoreWrite;
     "DataTypeConversion", DataTypeConversion;
+    "DataTypeDuplicate", DataTypeDuplicate;
     "DeadZone", DeadZone;
     "Delay", Delay;
     "Demux", Demux;
@@ -87,11 +89,15 @@ List.iter
     "ElementaryMath", ElementaryMath;
     "EnablePort", EnablePort;
     "Fcn", Fcn;
+    "Find", Find;
+    "ForEach", ForEach;
     "ForIterator", ForIterator;
     "FrameConversion", FrameConversion;
     "From", From;
     "FromFile", FromFile;
     "FromWorkspace", FromWorkspace;
+    "FunctionCallSplit", FunctionCallSplit;
+    "FunctionCallFeedbackLatch", FunctionCallFeedbackLatch;
     "Gain", Gain;
     "Goto", Goto;
     "GotoTagVisibility", GotoTagVisibility;
@@ -142,6 +148,7 @@ List.iter
     "SampleTimeMath", SampleTimeMath;
     "Saturate", Saturate;
     "Scope", Scope;
+    "SecondOrderIntegrator", SecondOrderIntegrator;
     "Selector", Selector;
     "Sensor", Sensor;
     "SignalConversion", SignalConversion;
@@ -171,6 +178,7 @@ List.iter
     "UnaryMinus", UnaryMinus;
     "UniformRandomNumber", UniformRandomNumber;
     "UnitDelay", UnitDelay;
+    "Unbuffer", Unbuffer;
     "VariableTransportDelay", VariableTransportDelay;
     "Width", Width;
     "WhileIterator", WhileIterator;

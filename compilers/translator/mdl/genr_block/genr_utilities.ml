@@ -542,6 +542,9 @@ let scicos_block_type_for = function
 
        Width | WhileIterator
 
+       |Unbuffer|SecondOrderIntegrator|FunctionCallSplit|
+        ForEach|DataTypeDuplicate|ArithShift|Find|FunctionCallFeedbackLatch
+
       as ty) ->
     fatal_error
       (Printf.sprintf "Mdl block %s has no Scicos counterpart yet"

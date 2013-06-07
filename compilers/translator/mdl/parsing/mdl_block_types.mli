@@ -18,6 +18,7 @@ type block_type =
    | Abs
    | ActionPort
    | Actuator
+   | ArithShift
    | Assertion
    | Assignment
    | Backlash
@@ -36,6 +37,7 @@ type block_type =
    | DataStoreRead
    | DataStoreWrite
    | DataTypeConversion
+   | DataTypeDuplicate
    | DeadZone
    | Delay
    | Demux
@@ -53,11 +55,15 @@ type block_type =
    | ElementaryMath
    | EnablePort
    | Fcn
+   | Find
+   | ForEach
    | ForIterator
    | FrameConversion
    | From
    | FromFile
    | FromWorkspace
+   | FunctionCallSplit
+   | FunctionCallFeedbackLatch
    | Gain
    | Goto
    | GotoTagVisibility
@@ -102,6 +108,7 @@ type block_type =
    | SampleTimeMath
    | Saturate
    | Scope
+   | SecondOrderIntegrator
    | Selector
    | Sensor
    | SignalConversion
@@ -129,6 +136,7 @@ type block_type =
    | TriggerPort
    | Trigonometry
    | UnaryMinus
+   | Unbuffer
    | UniformRandomNumber
    | UnitDelay
    | VariableTransportDelay
