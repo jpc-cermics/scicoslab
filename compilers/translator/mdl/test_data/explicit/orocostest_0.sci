@@ -62,8 +62,8 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "DataPort");
    ctx = ...
          ["//AttributesFormatString = ""Value=%<dpvalue>""";
-         "//dpdesc = ""Port''''s Description""";
-         "//dpvalue = ""0.0"""];
+         "//dpvalue = ""0.0""";
+         "//dpdesc = ""Port''''s Description"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -100,8 +100,8 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "DataPort");
    ctx = ...
          ["//AttributesFormatString = ""Value=%<dpvalue>""";
-         "//dpdesc = ""Port''''s Description""";
-         "//dpvalue = ""0.0"""];
+         "//dpvalue = ""0.0""";
+         "//dpdesc = ""Port''''s Description"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
