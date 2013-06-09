@@ -286,7 +286,6 @@ DONE
 Version 8 issues:
 - test_data/explicit/lego_selfbalance.mdl is version 8.0. Parser breaks.
 - test_data/explicit/legonxtlib.mdl is version 8.0 (library). Parser breaks.
-
 ==============================================
 
 ================
@@ -314,11 +313,12 @@ test_data/explicit/lib_fuel_cell_new.mdl
 Library issue?
 ==============================================
 
+================
+PARTIALLY(?) DONE: Blocktype Unbuffer still not implemented.
 ==============================================
 test_data/explicit/FxLMS_SC_IRTest.mdl
 unknown blocktype Unbuffer?
 ==============================================
-DONE
 
 ==============================================
 test_data/explicit_extras/f14autopilot.mdl

@@ -58,7 +58,8 @@ and array_type =
   | Cell
   | Handle
 
-and object_type = string
+and object_type = name
+and matstruct_type = name
 ;;
 
 type naturals = Mdl_basics.natural list;;
@@ -253,6 +254,7 @@ and array_item =
   | Array_vendor_configset of vendor_name * vendor_items
   | Array_sub_array of array_description
   | Array_custom_property of array_custom_property
+  | Array_matstruct of matstruct_items
 
 and vendor_binding = {
   vendor_name : vendor_name;
@@ -279,6 +281,11 @@ and array_custom_property = {
   custom_property_name : prop_name;
   custom_property_value : simple_value;
 }
+
+and matstruct_items = matstruct_item list
+and matstruct_item =
+  | Matstruct_type of matstruct_type
+  | Matstruct_binding of binding
 
 and block_interface_parameter_type = string
 
@@ -337,6 +344,7 @@ and port_bindings = port_binding list
 and port_binding =
   | Port_binding of binding
   | Port_vendor_binding of vendor_binding
+  | Port_array of array_description
 
 and system_section = {
   system_name : system_name;

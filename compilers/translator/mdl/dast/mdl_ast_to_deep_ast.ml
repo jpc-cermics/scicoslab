@@ -170,7 +170,8 @@ let deep_port_bindings bds =
   let rec loop accu = function
   | [] -> accu
   | Port_binding binding :: l -> loop (deep_binding binding :: accu) l
-  | Port_vendor_binding _vendor_binding :: l ->  loop accu l in
+  | Port_vendor_binding _vendor_binding :: l -> loop accu l
+  | Port_array _array :: l -> loop accu l in
 
   loop [] bds
 ;;
@@ -1082,6 +1083,7 @@ let deep_items items =
       | Array_vendor_binding _ -> assert false
       | Array_sub_array _ -> loop acc t
       | Array_custom_property _ -> assert false
+      | Array_matstruct _ -> assert false
       end in
   loop [] items
 ;;
@@ -1093,8 +1095,7 @@ let deep_vendor_binding { vendor_name = _vendor_name; config_name = config_name;
 let deep_component = function
   | Array_vendor_binding vendor_binding -> deep_vendor_binding vendor_binding
   | Array_name _ | Array_binding _ | Array_vendor_configset (_, _)
-  | Array_sub_array _ | Array_custom_property _ ->
-    assert false
+  | Array_sub_array _ | Array_custom_property _ | Array_matstruct _ -> assert false
 ;;
 
 let get_o name = function
@@ -1127,7 +1128,8 @@ let deep_config_set l =
         let l = List.map deep_component bdgs in
         loop (no, ido, acc_vb, check_uniq_cs cmp_o l "components array") t
         | Array_binding _ | Array_vendor_binding _
-        | Array_vendor_configset (_, _) | Array_custom_property _ ->
+        | Array_vendor_configset (_, _) | Array_custom_property _
+        | Array_matstruct _ ->
         loop (no, ido, x :: acc_vb, cmp_o) t
       end
     | Vendor_object_id i :: t ->
@@ -1147,8 +1149,8 @@ let deep_model_configurations conf =
       deep_config_set vi :: l
     | Array_name _ | Array_binding _
     | Array_vendor_binding _ | Array_sub_array _
-    | Array_custom_property _ ->
-      l in
+    | Array_custom_property _
+    | Array_matstruct _ -> l in
   List.fold_left fold_cf_set [] bdgs
 ;;
 

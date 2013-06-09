@@ -401,6 +401,7 @@ let mdl_bool_of_string loc = function
 %token MASKDEFAULTS
 %token MASKPARAMETERDEFAULTS
 %token MATDATA
+%token MATSTRUCT
 %token MODEL
 %token NAME
 %token NAMEPLACEMENT
@@ -1217,6 +1218,7 @@ port_binding:
     { Port_vendor_binding (make_vendor_binding $1 $3 $5) }
   | IDENT DOT IDENT OPEN_BRACE vendor_items CLOSE_BRACE
     { Port_vendor_binding (make_vendor_binding $1 $3 $5) }
+  | array_description { Port_array $1 }
 ;
 
 block_binding:
@@ -1442,6 +1444,23 @@ array_item:
     { Array_custom_property $3 }
   | array_description
     { Array_sub_array $1 }
+  | matstruct_description
+    { Array_matstruct $1 }
+;
+
+matstruct_description:
+  | MATSTRUCT OPEN_BRACE matstruct_items CLOSE_BRACE
+    { $3 }
+;
+
+matstruct_items:
+  | { [] }
+  | matstruct_item matstruct_items { $1 :: $2 }
+;
+
+matstruct_item:
+  | TYPE STRING { Matstruct_type $2 }
+  | binding { Matstruct_binding $1 }
 ;
 
 vendor_items:

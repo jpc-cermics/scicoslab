@@ -250,6 +250,7 @@ List.iter
   "MaskDefaults", MASKDEFAULTS;
   "MaskParameterDefaults", MASKPARAMETERDEFAULTS;
   "MatData", MATDATA;
+  "MATStruct", MATSTRUCT;
   "Model", MODEL;
   "Name", NAME;
   "NamePlacement", NAMEPLACEMENT;

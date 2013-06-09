@@ -65,8 +65,9 @@ and print_array_type ppf = function
   | Mdl_ast.Cell -> Format.fprintf ppf "%s" "Cell"
   | Mdl_ast.Handle -> Format.fprintf ppf "%s" "Handle"
 
-and print_object_type ppf = function
-  | s -> Lib_print.print_quoted_string ppf s
+and print_object_type ppf = function | n -> print_name ppf n
+
+and print_matstruct_type ppf = function | n -> print_name ppf n
 ;;
 
 let print_naturals ppf = function
@@ -461,6 +462,9 @@ and print_array_item ppf = function
   | Mdl_ast.Array_custom_property a ->
     Format.fprintf ppf "@[<1>%s@ " "Array_custom_property";
     print_array_custom_property ppf a; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Array_matstruct m ->
+    Format.fprintf ppf "@[<1>%s@ " "Array_matstruct";
+    print_matstruct_items ppf m; Format.fprintf ppf "%,@]"
 
 and print_vendor_binding ppf = function
   | {
@@ -520,6 +524,17 @@ and print_array_custom_property ppf = function
     Format.fprintf ppf "%,@[<1>custom_property_value =@ ";
     print_simple_value ppf s; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@,}@]"
+
+and print_matstruct_items ppf = function
+  | m_l -> Lib_print.print_List print_matstruct_item ppf m_l
+
+and print_matstruct_item ppf = function
+  | Mdl_ast.Matstruct_type m ->
+    Format.fprintf ppf "@[<1>%s@ " "Matstruct_type";
+    print_matstruct_type ppf m; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Matstruct_binding b ->
+    Format.fprintf ppf "@[<1>%s@ " "Matstruct_binding"; print_binding ppf b;
+    Format.fprintf ppf "%,@]"
 
 and print_block_interface_parameter_type ppf = function
   | s -> Lib_print.print_quoted_string ppf s
@@ -656,6 +671,9 @@ and print_port_binding ppf = function
   | Mdl_ast.Port_vendor_binding v ->
     Format.fprintf ppf "@[<1>%s@ " "Port_vendor_binding";
     print_vendor_binding ppf v; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Port_array a ->
+    Format.fprintf ppf "@[<1>%s@ " "Port_array";
+    print_array_description ppf a; Format.fprintf ppf "%,@]"
 
 and print_system_section ppf = function
   | {

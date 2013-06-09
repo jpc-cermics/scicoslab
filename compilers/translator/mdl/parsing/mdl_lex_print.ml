@@ -104,6 +104,7 @@ let print_lexem ppf = function
   | MASKDEFAULTS -> print_keyword ppf "MaskDefaults"
   | MASKPARAMETERDEFAULTS -> print_keyword ppf "MaskParameterDefaults"
   | MATDATA -> print_keyword ppf "MatData"
+  | MATSTRUCT -> print_keyword ppf "MATStruct"
   | MODEL -> print_keyword ppf "Model"
   | NAME -> print_keyword ppf "Name"
   | NAMEPLACEMENT -> print_keyword ppf "NamePlacement"
