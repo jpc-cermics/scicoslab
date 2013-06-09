@@ -320,6 +320,8 @@ test_data/explicit/FxLMS_SC_IRTest.mdl
 unknown blocktype Unbuffer?
 ==============================================
 
+================
+PARTIALLY(?) DONE: MATStruct description still not implemented.
 ==============================================
 test_data/explicit_extras/f14autopilot.mdl
 ==============================================
