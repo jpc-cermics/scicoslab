@@ -64,6 +64,9 @@ and print_array_type ppf = function
   | Mdl_ast.Struct -> Format.fprintf ppf "%s" "Struct"
   | Mdl_ast.Cell -> Format.fprintf ppf "%s" "Cell"
   | Mdl_ast.Handle -> Format.fprintf ppf "%s" "Handle"
+
+and print_object_type ppf = function
+  | s -> Lib_print.print_quoted_string ppf s
 ;;
 
 let print_naturals ppf = function
@@ -531,6 +534,44 @@ and print_enum_string_pair ppf = function
     Format.fprintf ppf "%,@,)@]"
 ;;
 
+let rec print_object_binding ppf = function
+  | {
+      Mdl_ast.object_id = o;
+      Mdl_ast.object_classname = c;
+      Mdl_ast.object_propname = p;
+      Mdl_ast.object_items = o0;
+    } ->
+    Format.fprintf ppf "%,@[<1>{@,";
+    Format.fprintf ppf "%,@[<1>object_id =@ "; print_object_id ppf o;
+    Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>object_classname =@ "; print_class_name ppf c;
+    Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>object_propname =@ "; print_prop_name ppf p;
+    Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>object_items =@ "; print_object_items ppf o0;
+    Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@,}@]"
+
+and print_object_items ppf = function
+  | o_l -> Lib_print.print_List print_object_item ppf o_l
+
+and print_object_item ppf = function
+  | Mdl_ast.Object_item o ->
+    Format.fprintf ppf "@[<1>%s@ " "Object_item"; print_object_binding ppf o;
+    Format.fprintf ppf "%,@]"
+  | Mdl_ast.Object_vendor_binding v ->
+    Format.fprintf ppf "@[<1>%s@ " "Object_vendor_binding";
+    print_vendor_item ppf v; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Object_binding b ->
+    Format.fprintf ppf "@[<1>%s@ " "Object_binding"; print_binding ppf b;
+    Format.fprintf ppf "%,@]"
+  | Mdl_ast.Object_array a ->
+    Format.fprintf ppf "@[<1>%s@ " "Object_array";
+    print_array_description ppf a; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Object_type o ->
+    Format.fprintf ppf "@[<1>%s@ " "Object_type"; print_object_type ppf o;
+    Format.fprintf ppf "%,@]"
+;;
+
 let rec print_blocks ppf = function
   | b_l -> Lib_print.print_List print_block ppf b_l
 
@@ -558,6 +599,9 @@ and print_block_item ppf = function
   | Mdl_ast.Block_array a ->
     Format.fprintf ppf "@[<1>%s@ " "Block_array";
     print_array_description ppf a; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Block_object o ->
+    Format.fprintf ppf "@[<1>%s@ " "Block_object";
+    print_object_binding ppf o; Format.fprintf ppf "%,@]"
   | Mdl_ast.Block_system s ->
     Format.fprintf ppf "@[<1>%s@ " "Block_system";
     print_system_section ppf s; Format.fprintf ppf "%,@]"
@@ -699,40 +743,6 @@ and print_configuration_set_parameter ppf = function
   | Mdl_ast.Configuration_object_binding o ->
     Format.fprintf ppf "@[<1>%s@ " "Configuration_object_binding";
     print_object_binding ppf o; Format.fprintf ppf "%,@]"
-
-and print_object_binding ppf = function
-  | {
-      Mdl_ast.object_id = o;
-      Mdl_ast.object_classname = c;
-      Mdl_ast.object_propname = p;
-      Mdl_ast.object_items = o0;
-    } ->
-    Format.fprintf ppf "%,@[<1>{@,";
-    Format.fprintf ppf "%,@[<1>object_id =@ "; print_object_id ppf o;
-    Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>object_classname =@ "; print_class_name ppf c;
-    Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>object_propname =@ "; print_prop_name ppf p;
-    Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>object_items =@ "; print_object_items ppf o0;
-    Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@,}@]"
-
-and print_object_items ppf = function
-  | o_l -> Lib_print.print_List print_object_item ppf o_l
-
-and print_object_item ppf = function
-  | Mdl_ast.Object_item o ->
-    Format.fprintf ppf "@[<1>%s@ " "Object_item"; print_object_binding ppf o;
-    Format.fprintf ppf "%,@]"
-  | Mdl_ast.Object_vendor_binding v ->
-    Format.fprintf ppf "@[<1>%s@ " "Object_vendor_binding";
-    print_vendor_item ppf v; Format.fprintf ppf "%,@]"
-  | Mdl_ast.Object_binding b ->
-    Format.fprintf ppf "@[<1>%s@ " "Object_binding"; print_binding ppf b;
-    Format.fprintf ppf "%,@]"
-  | Mdl_ast.Object_array a ->
-    Format.fprintf ppf "@[<1>%s@ " "Object_array";
-    print_array_description ppf a; Format.fprintf ppf "%,@]"
 
 and print_graphical_interface_items ppf = function
   | g_l -> Lib_print.print_List print_graphical_interface_item ppf g_l

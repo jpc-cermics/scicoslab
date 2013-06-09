@@ -363,6 +363,7 @@ let deep_block_type_name blis =
         (deep_source_type bl_src_type src_ty_opt) src_bl_opt
         accu blis
     | Block_array _
+    | Block_object _
     | Block_system _
     | Block_port _
     | Block_ports_description _
@@ -495,6 +496,8 @@ let deep_block_items blis =
         Printf.sprintf "spurious block type %S" bl_source_type)
     | Block_array _bl_array_description ->
       deep_ast_error "spurious array description in block parameter defaults"
+    | Block_object _ ->
+      deep_ast_error "spurious object description in block parameter defaults"
     | Block_system _bl_system_section ->
       deep_ast_error "spurious system section in block parameter defaults"
     | Block_port bl_port ->
@@ -544,14 +547,16 @@ let deep_block_items blis =
 ;;
 
 let deep_block_array_system blis =
-  let rec loop ar_opt sy_opt accu = function
-  | [] -> (ar_opt, sy_opt, accu)
+  let rec loop ar_opt sy_opt obj_opt accu = function
+  | [] -> (ar_opt, sy_opt, obj_opt, accu)
   | bli :: blis ->
     match bli with
     | Block_array bl_array ->
-      loop (check_array bl_array ar_opt) sy_opt accu blis
+      loop (check_array bl_array ar_opt) sy_opt obj_opt accu blis
     | Block_system bl_system ->
-      loop ar_opt (check_system bl_system sy_opt) accu blis
+      loop ar_opt (check_system bl_system sy_opt) obj_opt accu blis
+    | Block_object bl_obj ->
+      loop ar_opt sy_opt (check_object bl_obj obj_opt) accu blis
     | Block_type _
     | Block_name _
     | Block_source_block _
@@ -562,19 +567,22 @@ let deep_block_array_system blis =
     | Block_sid _
     | Block_tag _
     | Block_default _
-    | Block_binding _ as bli -> loop ar_opt sy_opt (bli :: accu) blis
+    | Block_binding _ as bli -> loop ar_opt sy_opt obj_opt (bli :: accu) blis
   and check_array bl_array = function
     | None -> Some bl_array
     | Some _bl_ar -> deep_ast_error "block array defined twice"
   and check_system bl_system = function
     | None -> Some bl_system
-    | Some _bl_sy -> deep_ast_error "block system defined twice" in
-  loop None None [] blis
+    | Some _bl_sy -> deep_ast_error "block system defined twice"
+  and check_object bl_object = function
+    | None -> Some bl_object
+    | Some _bl_sy -> deep_ast_error "block object defined twice" in
+  loop None None None [] blis
 ;;
 
 let deep_block_body_elements deep_system blis =
   match deep_block_array_system blis with
-  | (ar_opt, sy_opt, blis) ->
+  | (ar_opt, sy_opt, obj_opt, blis) ->
 
     let deep_block_bindings = function
     | [] -> []
@@ -583,16 +591,20 @@ let deep_block_body_elements deep_system blis =
     let bl_bindings =
       deep_block_bindings (deep_block_items blis) in
 
-    match (ar_opt, sy_opt) with
-    | (Some bl_array, Some bl_system) ->
+    match ar_opt, sy_opt, obj_opt with
+    | Some bl_array, Some bl_system, Some _
+    | Some bl_array, Some bl_system, None ->
       Deep_block_array bl_array ::
       Deep_block_system (deep_system bl_system) ::
       bl_bindings
-    | (None, Some bl_system) ->
-      Deep_block_system (deep_system bl_system) :: bl_bindings
-    | (Some bl_array, None) ->
+    | Some bl_array, None, Some _
+    | Some bl_array, None, None ->
       Deep_block_array bl_array :: bl_bindings
-    | (None, None) -> bl_bindings
+    | None, Some bl_system, Some _
+    | None, Some bl_system, None ->
+      Deep_block_system (deep_system bl_system) :: bl_bindings
+    | None, None, None
+    | None, None, Some _ -> bl_bindings
 ;;
 
 let deep_block_fields blis =

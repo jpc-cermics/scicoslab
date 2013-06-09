@@ -57,6 +57,8 @@ and array_type =
   | Struct
   | Cell
   | Handle
+
+and object_type = string
 ;;
 
 type naturals = Mdl_basics.natural list;;
@@ -284,6 +286,22 @@ and enum_string_pairs = enum_string_pair list
 and enum_string_pair = (simple_value * name)
 ;;
 
+type object_binding = {
+  object_id : object_id;
+  object_classname : class_name;
+  object_propname : prop_name;
+  object_items : object_items;
+}
+
+and object_items = object_item list
+and object_item =
+  | Object_item of object_binding
+  | Object_vendor_binding of vendor_item
+  | Object_binding of binding
+  | Object_array of array_description
+  | Object_type of object_type
+;;
+
 type blocks = block list
 and block =
   | Block of block_items
@@ -295,6 +313,7 @@ and block_item =
   | Block_source_block of block_source_block
   | Block_source_type of block_source_type
   | Block_array of array_description
+  | Block_object of object_binding
   | Block_system of system_section
   | Block_port of block_port
   | Block_ports_description of block_ports_description
@@ -352,20 +371,6 @@ and configuration_set_parameter =
   | Configuration_binding of simple_binding
   | Configuration_vendor_binding of vendor_binding
   | Configuration_object_binding of object_binding
-
-and object_binding = {
-  object_id : object_id;
-  object_classname : class_name;
-  object_propname : prop_name;
-  object_items : object_items;
-}
-
-and object_items = object_item list
-and object_item =
-  | Object_item of object_binding
-  | Object_vendor_binding of vendor_item
-  | Object_binding of binding
-  | Object_array of array_description
 
 and graphical_interface_items = graphical_interface_item list
 and graphical_interface_item =

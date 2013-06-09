@@ -297,6 +297,8 @@ test_data/explicit/flightcode.mdl
 This mdl file looks strange but it is a version 8 and does not parse.
 ==============================================
 
+================
+PARTIALLY(?) DONE: it parses and compile, but the new stuff is ignored.
 ==============================================
 test_data/explicit/modell_flistank_mdl.mdl
 Issue with Matlab function: interesting to investigate

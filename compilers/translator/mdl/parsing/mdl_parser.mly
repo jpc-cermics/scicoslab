@@ -110,7 +110,8 @@ let make_object_binding items =
        Object_vendor_binding (Vendor_binding _) as item) :: _items ->
       classify (item :: accu) (idopt, classopt, propopt, items)
     | idopt, classopt, propopt,
-      (Object_item _ | Object_binding _ | Object_array _ as item) :: items ->
+      (Object_item _ | Object_binding _
+       | Object_array _ | Object_type _ as item) :: items ->
       classify (item :: accu) (idopt, classopt, propopt, items) in
 
   match classify [] (None, None, None, items) with
@@ -664,8 +665,8 @@ configuration_set_parameter_item:
 configuration_binding:
   | binding_name simple_binding_value
     { Configuration_binding (mk_binding $1 $2) }
-  | OBJECT OPEN_BRACE object_items CLOSE_BRACE
-    { Configuration_object_binding (make_object_binding $3) }
+  | object_binding
+    { Configuration_object_binding $1 }
 ;
 
 code_generation_bindings:
@@ -699,6 +700,11 @@ io_port_binding_item:
   | binding { Io_port_binding $1 }
 ;
 
+object_binding:
+  | OBJECT OPEN_BRACE object_items CLOSE_BRACE
+    { make_object_binding $3 }
+;
+
 object_items:
   | { [] }
   | object_item object_items
@@ -709,8 +715,8 @@ object_item:
   | vendor_dollar_binding { Object_vendor_binding $1 }
   | binding { Object_binding $1 }
   | array_description { Object_array $1 }
-  | OBJECT OPEN_BRACE object_items CLOSE_BRACE
-    { Object_item (make_object_binding $3) }
+  | object_binding { Object_item $1 }
+  | TYPE STRING { Object_type $2 }
 ;
 
 bindings:
@@ -1059,6 +1065,7 @@ block_item:
   /* FIXME: Is this one a bug?
      Found in only one example as an array of size 0! */
   | array_description { Block_array $1 }
+  | object_binding { Block_object $1 }
   | system_section { Block_system $1 }
   | dimension
     { Block_binding (mk_binding "Dimension" (Value_simple $1)) }
