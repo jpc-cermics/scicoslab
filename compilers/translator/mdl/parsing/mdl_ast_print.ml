@@ -44,6 +44,8 @@ and print_array_name ppf = function | n -> print_name ppf n
 and print_annotation_name ppf = function | n -> print_name ppf n
 
 and print_ui_name ppf = function | n -> print_name ppf n
+
+and print_matstruct_name ppf = function | n -> print_name ppf n
 ;;
 
 let print_tag ppf = function | n -> print_name ppf n
@@ -532,6 +534,9 @@ and print_matstruct_item ppf = function
   | Mdl_ast.Matstruct_type m ->
     Format.fprintf ppf "@[<1>%s@ " "Matstruct_type";
     print_matstruct_type ppf m; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Matstruct_name m ->
+    Format.fprintf ppf "@[<1>%s@ " "Matstruct_name";
+    print_matstruct_name ppf m; Format.fprintf ppf "%,@]"
   | Mdl_ast.Matstruct_binding b ->
     Format.fprintf ppf "@[<1>%s@ " "Matstruct_binding"; print_binding ppf b;
     Format.fprintf ppf "%,@]"

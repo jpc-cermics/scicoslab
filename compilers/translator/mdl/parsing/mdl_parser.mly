@@ -1460,6 +1460,7 @@ matstruct_items:
 
 matstruct_item:
   | TYPE STRING { Matstruct_type $2 }
+  | NAME STRING { Matstruct_name $2 }
   | binding { Matstruct_binding $1 }
 ;
 

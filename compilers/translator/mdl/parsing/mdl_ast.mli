@@ -38,6 +38,7 @@ and system_name = name
 and array_name = name
 and annotation_name = name
 and ui_name = name
+and matstruct_name = name
 ;;
 
 type tag = name
@@ -285,6 +286,7 @@ and array_custom_property = {
 and matstruct_items = matstruct_item list
 and matstruct_item =
   | Matstruct_type of matstruct_type
+  | Matstruct_name of matstruct_name
   | Matstruct_binding of binding
 
 and block_interface_parameter_type = string
