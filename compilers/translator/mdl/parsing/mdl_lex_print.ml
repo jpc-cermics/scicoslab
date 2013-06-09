@@ -79,6 +79,7 @@ let print_lexem ppf = function
   | DSTBLOCK -> print_keyword ppf "DstBlock"
   | DSTPORT -> print_keyword ppf "DstPort"
   | ENABLE -> print_keyword ppf "enable"
+  | ENABLEPORT -> print_keyword ppf "Enableport"
   | ENUMSTRPAIRS -> print_keyword ppf "EnumStrPairs"
   | EVENT -> print_keyword ppf "event"
   | FONTANGLE -> print_keyword ppf "FontAngle"

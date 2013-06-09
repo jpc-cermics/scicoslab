@@ -738,6 +738,9 @@ and print_graphical_interface_items ppf = function
   | g_l -> Lib_print.print_List print_graphical_interface_item ppf g_l
 
 and print_graphical_interface_item ppf = function
+  | Mdl_ast.Graphical_enableport i ->
+    Format.fprintf ppf "@[<1>%s@ " "Graphical_enableport";
+    print_io_port_binding_items ppf i; Format.fprintf ppf "%,@]"
   | Mdl_ast.Graphical_inport i ->
     Format.fprintf ppf "@[<1>%s@ " "Graphical_inport";
     print_io_port_binding_items ppf i; Format.fprintf ppf "%,@]"

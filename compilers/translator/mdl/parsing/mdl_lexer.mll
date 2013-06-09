@@ -224,6 +224,7 @@ List.iter
   "DstBlock", DSTBLOCK;
   "DstPort", DSTPORT;
   "enable", ENABLE;
+  "Enableport", ENABLEPORT;
   "EnumStrPairs", ENUMSTRPAIRS;
   "event", EVENT;
   "FontAngle", FONTANGLE;

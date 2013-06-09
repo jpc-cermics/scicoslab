@@ -375,6 +375,7 @@ let mdl_bool_of_string loc = function
 %token DSTPORT
 %token ENUMSTRPAIRS
 %token ENABLE
+%token ENABLEPORT
 %token EVENT
 %token FONTANGLE
 %token FONTNAME
@@ -683,6 +684,7 @@ graphical_interface_item:
   | NUMROOTOUTPORTS natural { Graphical_outport_number $2 }
   | INPORT OPEN_BRACE io_port_bindings CLOSE_BRACE { Graphical_inport $3 }
   | OUTPORT OPEN_BRACE io_port_bindings CLOSE_BRACE { Graphical_outport $3 }
+  | ENABLEPORT OPEN_BRACE io_port_bindings CLOSE_BRACE { Graphical_enableport $3 }
   | binding { Graphical_binding $1 }
 ;
 

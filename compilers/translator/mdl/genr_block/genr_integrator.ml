@@ -29,11 +29,6 @@ let scicos_block_type =
 
 let genr block_id desc =
 
-(* let saturation = get_value_bool desc "LimitOutput" in
-
-  let maxp = get_value_int desc "UpperSaturationLimit"
-  and lowp = get_value_int desc "LowerSaturationLimit"
-  and x0 = get_value_string desc "InitialCondition" in *)
   let external_reset = get_value_string desc "ExternalReset"
   and initial_condition_source =
     get_value_string desc "InitialConditionSource" in
