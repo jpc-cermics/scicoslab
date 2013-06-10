@@ -332,6 +332,8 @@ Unknonwn blocktype DataTypeDuplicate?
 ==============================================
 DONE
 
+================
+PARTIALLY(?) DONE: MATStruct description still not implemented.
 ==============================================
 test_data/explicit_extras/simulink.mdl
 Unknonwn blocktype ArithShift and more...
@@ -362,11 +364,15 @@ Unknonwn blocktype ForEach
 DONE
 ==============================================
 
+================
+PARTIALLY(?) DONE: MATStruct description still not implemented.
 ==============================================
 test_data/explicit_extras/sldemo_mdlref_variants.mdl
 Model variants ; intéressant !
 ==============================================
 
+================
+PARTIALLY(?) DONE: State binding in blocks still not implemented.
 ==============================================
 test_data/explicit_extras/slprimes.mdl
 Unexpected Tag?
