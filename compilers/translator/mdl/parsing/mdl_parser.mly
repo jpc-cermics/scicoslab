@@ -628,21 +628,7 @@ name_section:
   | NAME IDENT  { $2 }
 ;
 
-defaults_sections:
-  | { [] }
-  | defaults_section defaults_sections { $1 :: $2 }
-;
-
-defaults_section:
-  | block_defaults_section { Block_defaults_section $1 }
-  | block_parameter_defaults_section { Block_parameter_defaults_section $1 }
-  | annotation_defaults_section { Annotation_defaults_section $1 }
-  | line_defaults_section { Line_defaults_section $1 }
-  | mask_defaults_section { Mask_defaults_section $1 }
-  | mask_parameter_defaults_section { Mask_parameter_defaults_section $1 }
-;
-
-/** Section configuration set parameters **/
+/** Sub-section configuration set parameters **/
 
 configuration_set_parameters:
   | { [] }
@@ -662,18 +648,6 @@ configuration_set_parameter_item:
     }
   | configuration_binding { $1 }
 ;
-
-configuration_binding:
-  | binding_name simple_binding_value
-    { Configuration_binding (mk_binding $1 $2) }
-  | object_binding
-    { Configuration_object_binding $1 }
-;
-
-code_generation_bindings:
-  | { [] }
-  | configuration_binding code_generation_bindings { $1 :: $2 }
- ;
 
 graphical_interface_items:
   | { [] }
@@ -701,6 +675,18 @@ io_port_binding_item:
   | binding { Io_port_binding $1 }
 ;
 
+configuration_binding:
+  | configuration_binding_name simple_binding_value
+    { Configuration_binding (mk_binding $1 $2) }
+  | object_binding
+    { Configuration_object_binding $1 }
+;
+
+configuration_binding_name:
+  | TAG { "Tag" }
+  | IDENT { $1 }
+;
+
 object_binding:
   | OBJECT OPEN_BRACE object_items CLOSE_BRACE
     { make_object_binding $3 }
@@ -718,6 +704,58 @@ object_item:
   | array_description { Object_array $1 }
   | object_binding { Object_item $1 }
   | TYPE STRING { Object_type $2 }
+;
+
+vendor_items:
+  | { [] }
+  | vendor_item vendor_items { $1 :: $2 }
+;
+
+vendor_item:
+  | vendor_dollar_binding { $1 }
+  | array_item { Vendor_binding $1 }
+;
+
+vendor_dollar_binding:
+  | dollar_object_id { Vendor_object_id $1 }
+  | dollar_classname { Vendor_classname $1 }
+  | dollar_backupclass { Vendor_backupclass $1 }
+  | dollar_propname { Vendor_propname $1 }
+;
+
+dollar_propname:
+  | DOLLAR_PROPNAME STRING { $2 }
+;
+
+dollar_classname:
+  | DOLLAR_CLASSNAME STRING { $2 }
+;
+
+dollar_backupclass:
+  DOLLAR_BACKUPCLASS STRING { $2 }
+;
+
+/** Sub-section code_generation_bindings **/
+
+code_generation_bindings:
+  | { [] }
+  | configuration_binding code_generation_bindings { $1 :: $2 }
+ ;
+
+/** Sub-section default_sections **/
+
+defaults_sections:
+  | { [] }
+  | defaults_section defaults_sections { $1 :: $2 }
+;
+
+defaults_section:
+  | block_defaults_section { Block_defaults_section $1 }
+  | block_parameter_defaults_section { Block_parameter_defaults_section $1 }
+  | annotation_defaults_section { Annotation_defaults_section $1 }
+  | line_defaults_section { Line_defaults_section $1 }
+  | mask_defaults_section { Mask_defaults_section $1 }
+  | mask_parameter_defaults_section { Mask_parameter_defaults_section $1 }
 ;
 
 bindings:
@@ -849,7 +887,6 @@ dollar_object_id:
   { let loc = Location.symbol_rloc () in
      make_object_id loc $2 }
 ;
-
 
 /** Section block defaults section **/
 block_defaults_section:
@@ -1062,6 +1099,7 @@ block_item:
   | block_position { Block_position $1 }
   | block_tag { Block_tag $1 }
   | block_sid { Block_sid $1 }
+  | block_state { Block_state $1 }
   | block_binding { Block_binding $1 }
   /* FIXME: Is this one a bug?
      Found in only one example as an array of size 0! */
@@ -1073,15 +1111,6 @@ block_item:
   | block_default { Block_default $1 }
 ;
 
-block_source_block:
-  | SOURCEBLOCK STRING { $2 }
-;
-
-block_source_type:
-   | SOURCETYPE STRING { $2 }
-   | SOURCETYPE VENDOR { $2 }
-;
-
 block_type:
   | BLOCKTYPE OUTPORT { Mdl_block_types.Outport }
   | BLOCKTYPE INPORT { Mdl_block_types.Inport }
@@ -1091,8 +1120,55 @@ block_type:
       mk_block_type_from_string_spec loc $2 }
 ;
 
+block_source_block:
+  | SOURCEBLOCK STRING { $2 }
+;
+
+block_source_type:
+   | SOURCETYPE STRING { $2 }
+   | SOURCETYPE VENDOR { $2 }
+;
+
 block_name:
   | name_section { $1 }
+;
+
+block_port:
+  | PORT OPEN_BRACE port_body CLOSE_BRACE
+    { Block_port $3 }
+  | PORT simple_binding_value
+    { Block_binding (mk_binding "Port" (Value_simple $2)) }
+;
+
+block_ports_description:
+  | PORTS natural_vector
+    { $2 }
+;
+
+block_position:
+  | POSITION natural_vector
+    { $2 }
+;
+
+block_tag:
+  | TAG simple_binding_value
+    { $2 }
+;
+
+block_sid:
+  | SID natural
+    { Sid_natural $2 }
+  | SID STRING
+    { Sid_string $2 }
+;
+
+block_state:
+  | STATE simple_binding_value
+    { $2 }
+;
+
+block_binding:
+  | binding { $1 }
 ;
 
 background:
@@ -1166,35 +1242,6 @@ interpreter:
   | INTERPRETER STRING { $2 }
 ;
 
-block_tag:
-  | TAG simple_binding_value
-    { $2 }
-;
-
-block_sid:
-  | SID natural
-    { Sid_natural $2 }
-  | SID STRING
-    { Sid_string $2 }
-;
-
-block_port:
-  | PORT OPEN_BRACE port_body CLOSE_BRACE
-    { Block_port $3 }
-  | PORT simple_binding_value
-    { Block_binding (mk_binding "Port" (Value_simple $2)) }
-;
-
-block_ports_description:
-  | PORTS natural_vector
-    { $2 }
-;
-
-block_position:
-  | POSITION natural_vector
-    { $2 }
-;
-
 port_name:
   | { None }
   | name_section { Some $1 }
@@ -1219,10 +1266,6 @@ port_binding:
   | IDENT DOT IDENT OPEN_BRACE vendor_items CLOSE_BRACE
     { Port_vendor_binding (make_vendor_binding $1 $3 $5) }
   | array_description { Port_array $1 }
-;
-
-block_binding:
-  | binding { $1 }
 ;
 
 natural:
@@ -1462,35 +1505,6 @@ matstruct_item:
   | TYPE STRING { Matstruct_type $2 }
   | NAME STRING { Matstruct_name $2 }
   | binding { Matstruct_binding $1 }
-;
-
-vendor_items:
-  | { [] }
-  | vendor_item vendor_items { $1 :: $2 }
-;
-
-vendor_item:
-  | vendor_dollar_binding { $1 }
-  | array_item { Vendor_binding $1 }
-;
-
-vendor_dollar_binding:
-  | dollar_object_id { Vendor_object_id $1 }
-  | dollar_classname { Vendor_classname $1 }
-  | dollar_backupclass { Vendor_backupclass $1 }
-  | dollar_propname { Vendor_propname $1 }
-;
-
-dollar_propname:
-  | DOLLAR_PROPNAME STRING { $2 }
-;
-
-dollar_classname:
-  | DOLLAR_CLASSNAME STRING { $2 }
-;
-
-dollar_backupclass:
-  DOLLAR_BACKUPCLASS STRING { $2 }
 ;
 
 custom_property_bindings:

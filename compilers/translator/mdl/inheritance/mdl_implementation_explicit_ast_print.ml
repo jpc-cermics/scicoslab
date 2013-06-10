@@ -51,7 +51,8 @@ let print_explicit_block_optional_graphical ppf = function
       Mdl_implementation_explicit_ast.explicit_block_font = e;
       Mdl_implementation_explicit_ast.explicit_block_name_placement = e_o0;
       Mdl_implementation_explicit_ast.explicit_block_sid = e_o1;
-      Mdl_implementation_explicit_ast.explicit_block_tag = e_o2;
+      Mdl_implementation_explicit_ast.explicit_block_state = e_o2;
+      Mdl_implementation_explicit_ast.explicit_block_tag = e_o3;
     } ->
     Format.fprintf ppf "%,@[<1>{@,";
     Format.fprintf ppf "%,@[<1>explicit_block_drop_shadow =@ ";
@@ -65,8 +66,11 @@ let print_explicit_block_optional_graphical ppf = function
     Format.fprintf ppf "%,@[<1>explicit_block_sid =@ ";
     Lib_print.print_Option print_explicit_sid ppf e_o1;
     Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>explicit_block_state =@ ";
+    Lib_print.print_Option print_explicit_state ppf e_o2;
+    Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>explicit_block_tag =@ ";
-    Lib_print.print_Option print_explicit_tag ppf e_o2;
+    Lib_print.print_Option print_explicit_tag ppf e_o3;
     Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@,}@]"
 ;;
 

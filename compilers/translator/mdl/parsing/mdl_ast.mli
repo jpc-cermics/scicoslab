@@ -328,6 +328,7 @@ and block_item =
   | Block_ports_description of block_ports_description
   | Block_position of position
   | Block_sid of block_sid
+  | Block_state of simple_value
   | Block_tag of simple_value
   | Block_default of block_default
   | Block_binding of binding

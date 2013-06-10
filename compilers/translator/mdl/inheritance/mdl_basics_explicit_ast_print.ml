@@ -18,6 +18,8 @@ and print_explicit_mirror ppf = function | b -> Lib_print.print_bool ppf b
 
 and print_explicit_position ppf = function | d -> print_deep_position ppf d
 
+and print_explicit_state ppf = function | d -> print_deep_state ppf d
+
 and print_explicit_tag ppf = function | d -> print_deep_tag ppf d
 
 and print_explicit_port ppf = function | d -> print_deep_port ppf d

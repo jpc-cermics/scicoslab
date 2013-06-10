@@ -637,6 +637,9 @@ and print_block_item ppf = function
   | Mdl_ast.Block_sid b ->
     Format.fprintf ppf "@[<1>%s@ " "Block_sid"; print_block_sid ppf b;
     Format.fprintf ppf "%,@]"
+  | Mdl_ast.Block_state s ->
+    Format.fprintf ppf "@[<1>%s@ " "Block_state"; print_simple_value ppf s;
+    Format.fprintf ppf "%,@]"
   | Mdl_ast.Block_tag s ->
     Format.fprintf ppf "@[<1>%s@ " "Block_tag"; print_simple_value ppf s;
     Format.fprintf ppf "%,@]"

@@ -67,6 +67,7 @@ let get_split_gen split_block_name n =
     explicit_block_font = dummy_explicit_font;
     explicit_block_name_placement = None;
     explicit_block_sid = None;
+    explicit_block_state = None;
     explicit_block_tag = None;
   } in
 

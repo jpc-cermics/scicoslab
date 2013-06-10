@@ -154,7 +154,8 @@ and deep_binding = function
     { bdg with Binding.bound_value = deep_model_value v; }
 ;;
 
-let deep_tag_item = deep_simple_model_value
+let deep_state_item = deep_simple_model_value
+and deep_tag_item = deep_simple_model_value
 
 and deep_block_binding = deep_binding
 ;;
@@ -369,6 +370,7 @@ let deep_block_type_name blis =
     | Block_port _
     | Block_ports_description _
     | Block_position _
+    | Block_state _
     | Block_tag _
     | Block_default _
     | Block_binding _ as bli ->
@@ -515,6 +517,10 @@ let deep_block_items blis =
         blis
     | Block_sid sid ->
       loop fis port_bodies (Deep_block_sid sid :: accu) blis
+    | Block_state bl_simple_model_value ->
+      loop fis port_bodies
+        (Deep_block_state (deep_state_item bl_simple_model_value) :: accu)
+        blis
     | Block_tag bl_simple_model_value ->
       loop fis port_bodies
         (Deep_block_tag (deep_tag_item bl_simple_model_value) :: accu)
@@ -566,6 +572,7 @@ let deep_block_array_system blis =
     | Block_ports_description _
     | Block_position _
     | Block_sid _
+    | Block_state _
     | Block_tag _
     | Block_default _
     | Block_binding _ as bli -> loop ar_opt sy_opt obj_opt (bli :: accu) blis

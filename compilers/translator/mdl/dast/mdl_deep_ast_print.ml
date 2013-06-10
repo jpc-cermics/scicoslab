@@ -146,6 +146,8 @@ and print_deep_port ppf = function
 and print_deep_ports ppf = function
   | d_l -> Lib_print.print_List print_deep_port ppf d_l
 
+and print_deep_state ppf = function | d -> print_deep_value ppf d
+
 and print_deep_tag ppf = function | d -> print_deep_value ppf d
 
 and print_deep_rotation ppf = function | n -> print_natural ppf n
@@ -363,6 +365,9 @@ let rec print_deep_block_item ppf = function
   | Mdl_deep_ast.Deep_block_sid d ->
     Format.fprintf ppf "@[<1>%s@ " "Deep_block_sid"; print_deep_sid ppf d;
     Format.fprintf ppf "%,@]"
+  | Mdl_deep_ast.Deep_block_state d ->
+    Format.fprintf ppf "@[<1>%s@ " "Deep_block_state";
+    print_deep_state ppf d; Format.fprintf ppf "%,@]"
   | Mdl_deep_ast.Deep_block_tag d ->
     Format.fprintf ppf "@[<1>%s@ " "Deep_block_tag"; print_deep_tag ppf d;
     Format.fprintf ppf "%,@]"

@@ -100,6 +100,7 @@ and deep_port = {
 
 and deep_ports = deep_port list
 
+and deep_state = deep_value
 and deep_tag = deep_value
 and deep_rotation = natural
 and deep_mirror = bool
@@ -216,6 +217,7 @@ and deep_sid = Mdl_ast.block_sid
 type deep_block_item =
   | Deep_block_position of deep_position
   | Deep_block_sid of deep_sid
+  | Deep_block_state of deep_state
   | Deep_block_tag of deep_tag
   | Deep_block_default of deep_block_default
   | Deep_block_binding of deep_binding

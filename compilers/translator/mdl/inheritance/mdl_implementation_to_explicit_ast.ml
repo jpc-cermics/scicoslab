@@ -116,6 +116,7 @@ type intrinsic_properties = {
   id_rotation : explicit_rotation option;
   id_show_name : bool option;
   id_sid : explicit_sid option;
+  id_state : explicit_state option;
   id_tag : explicit_tag option;
 }
 
@@ -155,6 +156,14 @@ let separate_deep_block_properties deep_block_items =
           id_sid = Some sid;
         } bds deep_block_items else
         explicit_error "Duplicated block sid specification"
+
+      | Deep_block_state deep_value ->
+        if got.id_state = None then
+        loop {
+          got with
+          id_state = Some deep_value;
+        } bds deep_block_items else
+        explicit_error "Duplicated state specification"
 
       | Deep_block_tag deep_value ->
         if got.id_tag = None then
@@ -281,6 +290,7 @@ let separate_deep_block_properties deep_block_items =
     id_ports = None;
     id_ports_description = None;
     id_font = None;
+    id_state = None;
     id_tag = None;
   } [] deep_block_items
 
@@ -497,6 +507,11 @@ let inherit_intrinsic_properties deep_model_defaults
        if opt = None
        then defaults_intrinsic_properties.id_sid
        else opt);
+    id_state =
+      (let opt = ip.id_state in
+       if opt = None
+       then defaults_intrinsic_properties.id_state
+       else opt);
     id_tag =
       (let opt = ip.id_tag in
        if opt = None
@@ -564,6 +579,7 @@ let create_explicit_block_all_bindings
         id_orientation = _ori;
         id_ports = (ports : Mdl_deep_ast.deep_ports option);
         id_font = Some deep_font;
+        id_state = state;
         id_tag = tag;
         id_ports_description = ports_desc;
       } ->
@@ -593,6 +609,7 @@ let create_explicit_block_all_bindings
       },
       {
         explicit_block_font = explicit_font_of_full_deep_font deep_font;
+        explicit_block_state = state;
         explicit_block_tag = tag;
         explicit_block_drop_shadow = ds;
         explicit_block_name_placement = np;
@@ -611,6 +628,7 @@ let create_explicit_block_all_bindings
         id_orientation = _ori;
         id_ports = ports;
         id_font = font;
+        id_state = _state;
         id_tag = _tag;
         id_ports_description = ports_desc;
       } ->

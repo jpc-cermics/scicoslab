@@ -24,6 +24,7 @@ and explicit_color = deep_color
 and explicit_rotation = natural
 and explicit_mirror = bool
 and explicit_position = deep_position
+and explicit_state = deep_state
 and explicit_tag = deep_tag
 and explicit_port = deep_port
 and explicit_ports = deep_ports

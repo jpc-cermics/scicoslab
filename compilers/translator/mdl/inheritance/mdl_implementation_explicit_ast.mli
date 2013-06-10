@@ -44,6 +44,7 @@ type explicit_block_optional_graphical = {
   explicit_block_font : explicit_font;
   explicit_block_name_placement : explicit_placement option;
   explicit_block_sid : explicit_sid option;
+  explicit_block_state : explicit_state option;
   explicit_block_tag : explicit_tag option;
 }
 (** Optional properties that may not be defined at all.
