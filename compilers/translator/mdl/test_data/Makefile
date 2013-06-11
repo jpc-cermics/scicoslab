@@ -19,6 +19,7 @@ MAIN_DIR=..
 include $(ROOT_DIR)/config/Config.mk
 
 SIMPORT=../simport
+SIMPORT_FLAGS=no-warnings
 
 all bin byt: mdi_list mdl_list
 
@@ -30,40 +31,40 @@ TEST_SUBDIRS=\
  explicit_extras\
  explicit_P/various\
  explicit_P/blocks/Abs\
- explicit_P/blocks/Concatenate\
- explicit_P/blocks/DiscreteTimeIntegrator\
- explicit_P/blocks/FunctionBlock\
- explicit_P/blocks/LogicalOperator\
- explicit_P/blocks/MinMax\
- explicit_P/blocks/Product\
- explicit_P/blocks/Selector\
- explicit_P/blocks/Switch\
  explicit_P/blocks/BitwiseOperator\
- explicit_P/blocks/Constant\
- explicit_P/blocks/DiscreteTransferFcn\
- explicit_P/blocks/Gain\
- explicit_P/blocks/Lookup\
- explicit_P/blocks/MultiportSwitch\
- explicit_P/blocks/RelationalOp\
- explicit_P/blocks/Signum\
- explicit_P/blocks/Trigonometry\
  explicit_P/blocks/CompareToConstant\
+ explicit_P/blocks/CompareToZero\
+ explicit_P/blocks/Concatenate\
+ explicit_P/blocks/Constant\
  explicit_P/blocks/DataStore\
- explicit_P/blocks/Divide\
- explicit_P/blocks/GotoFrom\
- explicit_P/blocks/Math\
- explicit_P/blocks/Mux\
- explicit_P/blocks/Rounding\
- explicit_P/blocks/SubSystem\
- explicit_P/blocks/UnitDelay\
- explicit_P/blocks/ompareToZero\
  explicit_P/blocks/DataTypeConversion\
+ explicit_P/blocks/DiscreteTimeIntegrator\
+ explicit_P/blocks/DiscreteTransferFcn\
+ explicit_P/blocks/Divide\
  explicit_P/blocks/ForIterator\
+ explicit_P/blocks/FunctionBlock\
+ explicit_P/blocks/Gain\
+ explicit_P/blocks/GotoFrom\
  explicit_P/blocks/Inport\
+ explicit_P/blocks/LogicalOperator\
+ explicit_P/blocks/Lookup\
+ explicit_P/blocks/Math\
  explicit_P/blocks/Merge\
+ explicit_P/blocks/MinMax\
+ explicit_P/blocks/MultiportSwitch\
+ explicit_P/blocks/Mux\
  explicit_P/blocks/Outport\
+ explicit_P/blocks/Product\
+ explicit_P/blocks/RelationalOp\
+ explicit_P/blocks/Rounding\
  explicit_P/blocks/Saturate\
+ explicit_P/blocks/Selector\
+ explicit_P/blocks/Signum\
+ explicit_P/blocks/SubSystem\
  explicit_P/blocks/Sum\
+ explicit_P/blocks/Switch\
+ explicit_P/blocks/Trigonometry\
+ explicit_P/blocks/UnitDelay\
  explicit_P/blocks/ZeroOrderHold\
  explicit_P/features/Enabled\
  explicit_P/features/functioncall\
@@ -72,10 +73,12 @@ TEST_SUBDIRS=\
  explicit_P/features/sequencing\
  explicit_P/features/SubSystems\
  explicit_P/features/Triggered\
+ explicit_P/various\
 
 mdl_explicit_list:
-	$(RM) $@ && $(TOUCH) $@ \
+	$(RM) $@ && $(TOUCH) $@; \
 	for dir in $(TEST_SUBDIRS); do \
+	echo $$dir; \
 	  for file in `ls $$dir/*.mdl`; do \
 	    echo $$file >> $@; \
 	  done; \
@@ -108,5 +111,5 @@ clean-all::
 
 .mdl.sci:
 	echo "--> Processing $<" && \
-	  $(SIMPORT) $< && \
+	  $(SIMPORT) $(SIMPORT_FLAGS) $< && \
 	echo "<-- $@ done"
