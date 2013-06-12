@@ -120,7 +120,7 @@ let get_parameter_value genr_info ident =
 
 let scicos_string ident = function
   | Deep_string s -> s
-  |(Deep_array _ | Deep_vector _ | Deep_bindings _ | Deep_ident _
+  |(Deep_matrix _ | Deep_vector _ | Deep_bindings _ | Deep_ident _
   | Deep_int _ | Deep_float _ | Deep_bool _) ->
     wrong_type ident "?" "string"
 ;;
@@ -131,7 +131,7 @@ let scicos_bool ident = function
     warning
       (Printf.sprintf "Implicit coercion of string %S to a boolean" s);
     s = "on"
-  |(Deep_string _ | Deep_array _ | Deep_vector _ | Deep_bindings _
+  |(Deep_string _ | Deep_matrix _ | Deep_vector _ | Deep_bindings _
   | Deep_ident _ | Deep_int _ | Deep_float _) ->
     wrong_type ident "?" "bool"
 ;;
@@ -148,7 +148,7 @@ let scicos_int ident = function
     with
     | Failure _ -> wrong_type ident s "int"
     end
-  |(Deep_array _ | Deep_vector _ | Deep_bindings _
+  |(Deep_matrix _ | Deep_vector _ | Deep_bindings _
   | Deep_ident _ | Deep_float _ | Deep_bool _) ->
     wrong_type ident "?" "int"
 ;;
@@ -165,14 +165,14 @@ let scicos_float ident = function
     with
     | Failure _ -> wrong_type ident s "float"
     end
-  |(Deep_array _ | Deep_vector _ | Deep_bindings _
+  |(Deep_matrix _ | Deep_vector _ | Deep_bindings _
   | Deep_ident _ | Deep_int _ | Deep_bool _) ->
     wrong_type ident "?" "float"
 ;;
 
 let scicos_vector ident = function
   | Deep_vector v -> Array.of_list v
-  |(Deep_array _ | Deep_bindings _ | Deep_ident _
+  |(Deep_matrix _ | Deep_bindings _ | Deep_ident _
   | Deep_int _ | Deep_string _ | Deep_float _ | Deep_bool _) ->
     wrong_type ident "?" "vector"
 ;;
@@ -269,7 +269,7 @@ let scicos_out_data_type = function
       (Printf.sprintf
          "out data type %S is not supported, double is used instead." s);
     "1"
-  |(Deep_array _ | Deep_vector _ | Deep_bindings _ | Deep_ident _
+  |(Deep_matrix _ | Deep_vector _ | Deep_bindings _ | Deep_ident _
   | Deep_int _ | Deep_float _ | Deep_bool _) -> assert false
 ;;
 

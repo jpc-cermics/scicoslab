@@ -131,7 +131,7 @@ let rec scicoslab_string_of_deep_value = function
       (String.concat "; " (List.map scicoslab_deep_binding bds))
   | Deep_vector dv ->
     String.concat "" (List.map scicoslab_string_of_deep_value dv)
-  | Deep_array _ -> assert false
+  | Deep_matrix _ -> assert false
 
 and scicoslab_deep_binding bdg =
   Printf.sprintf "%S, %s"

@@ -34,7 +34,7 @@ let bool_of_deep_value message = function
   | Deep_ident _(*ident*)
   | Deep_bindings _(*deep_bindings*)
   | Deep_vector _(*deep_list*)
-  | Deep_array _(*deep_value_list*) ->
+  | Deep_matrix _(*deep_value_list*) ->
     explicit_error (Printf.sprintf "Unknown boolean for %s" message)
 ;;
 
@@ -46,7 +46,7 @@ let string_of_deep_value message = function
   | Deep_ident _(*ident*)
   | Deep_bindings _(*deep_bindings*)
   | Deep_vector _(*deep_value_list*)
-  | Deep_array _(*deep_value_list*) ->
+  | Deep_matrix _(*deep_value_list*) ->
     explicit_error (Printf.sprintf "Unknown string for %s" message)
 ;;
 
@@ -60,7 +60,7 @@ let natural_of_deep_value message = function
   | Deep_ident _(*ident*)
   | Deep_bindings _(*deep_bindings*)
   | Deep_vector _(*deep_value_list*)
-  | Deep_array _(*deep_value_list*) ->
+  | Deep_matrix _(*deep_value_list*) ->
     explicit_error (Printf.sprintf "Unknown natural for %s" message)
 ;;
 
@@ -73,7 +73,7 @@ let natural_list_of_deep_value message = function
   | Deep_string _(*string*)
   | Deep_ident _(*ident*)
   | Deep_bindings _(*deep_bindings*)
-  | Deep_array _(*deep_value_list*) ->
+  | Deep_matrix _(*deep_value_list*) ->
     explicit_error (Printf.sprintf "Unknown value list for %s" message)
 ;;
 

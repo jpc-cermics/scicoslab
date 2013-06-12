@@ -39,7 +39,7 @@ and deep_value =
   | Deep_ident of ident
   | Deep_bindings of deep_bindings
   | Deep_vector of deep_values
-  | Deep_array of deep_values
+  | Deep_matrix of deep_values
 
 and deep_bindings = deep_binding list
 and deep_values = deep_value list
@@ -285,7 +285,7 @@ and deep_system = {
 
 and deep_location = deep_position
 
-and deep_array_description = array_description
+and deep_array_description = Mdl_ast.array_description
 
 and deep_lines = deep_line list
 and deep_annotations = deep_annotation list
@@ -313,7 +313,7 @@ type deep_model_configuration_section = {
   deep_vendor_bindings : vendor_bindings;
   deep_object_bindings : object_bindings;
   deep_model_configurations : deep_model_configurations;
-  deep_model_configuration_id : model_configuration_id;
+  deep_model_configuration_set_section : model_configuration_set_section;
 }
 
 and vendor_bindings = vendor_binding list
@@ -323,10 +323,10 @@ and object_bindings = object_binding list
 and deep_model_configurations = deep_model_configuration list
 
 and deep_model_configuration = {
+  deep_configuration_name : config_name;
   deep_configuration_object_id : natural;
   deep_configuration_vendor_bindings : vendor_items;
   deep_configuration_vendor_components : vendor_components;
-  deep_configuration_name : config_name;
 }
 
 and vendor_components = vendor_component list
@@ -362,8 +362,8 @@ and deep_model_file_data_workspace_item = {
 
 type deep_model_implementation = {
   deep_model_body : deep_model_body;
-  deep_model_matdata : matdata_records; (*Mdl_ast.*)
-  deep_model_stateflow : stateflow_section_items;
+  deep_model_matdata : Mdl_ast.matdata_records;
+  deep_model_stateflow : Mdl_ast.stateflow_section_items;
 }
 ;;
 

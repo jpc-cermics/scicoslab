@@ -122,7 +122,18 @@ let make_object_binding items =
       object_propname = propname;
       object_items = items;
     }
-  | _ -> assert false
+  | Some object_id, None, Some _propname, _items ->
+    Say.fatal_error
+      (Printf.sprintf "object_id %d has no class name" object_id)
+  | Some object_id, Some _, None, _items ->
+    Say.fatal_error
+      (Printf.sprintf "object_id %d has no prop name" object_id)
+  | Some object_id, None, None, _items ->
+    Say.fatal_error
+      (Printf.sprintf "object_id %d has no class nor prop name" object_id)
+  | None, _, _, _items ->
+    Say.fatal_error "object without object id"
+(*  | _ -> assert false*)
 ;;
 
 let make_mdl_location loc ints =
@@ -147,7 +158,7 @@ let make_integer_matrix loc =
       not_an_integer loc "not a number" reason in
 
   let make_integer_vector = function
-  | Value_simple _ | Value_ident _ | Value_bindings _ | Value_array _ ->
+  | Value_simple _ | Value_ident _ | Value_bindings _ | Value_matrix _ ->
     assert false
   | Value_vector v -> Array.of_list (List.map make_integer v) in
 
@@ -156,7 +167,7 @@ let make_integer_matrix loc =
     assert false
   | Value_vector _ as vect ->
     Array.of_list [make_integer_vector vect]
-  | Value_array a ->
+  | Value_matrix a ->
     Array.of_list (List.map make_integer_vector a)
 ;;
 
@@ -222,12 +233,12 @@ type defaults_section =
   | Mask_parameter_defaults_section of mask_parameter_default list
 ;;
 
-let make_model loc mn csp mcl mcid _cgl wsl dsl ss =
+let make_model loc mn csp mcl mcss _cgl wsl dsl ss =
   let init_model = {
     model_name = mn;
     configuration_set_parameters = csp;
     model_configurations = mcl;
-    model_configuration_id = mcid;
+    model_configuration_set_section = mcss;
     workspace_section = wsl;
     block_defaults_section = [];
     block_parameter_defaults_section = [];
@@ -287,7 +298,7 @@ let mk_horizontal_alignment loc = function
   | "center" -> Alignment_Center
   | "left" -> Alignment_Left
   | "right" -> Alignment_Right
-  | s ->  error loc ( Unknown_alignment s)
+  | s ->  error loc (Unknown_alignment s)
 ;;
 
 let mk_vertical_alignment loc = function
@@ -593,8 +604,8 @@ library_section:
 library_sections:
   name_section
   configuration_set_parameters
-  model_descriptions
-  configuration_set_section
+  model_configurations
+  model_configuration_set_section
   code_generation_bindings
   wsdata_section
   defaults_sections
@@ -613,8 +624,8 @@ model_section:
 model_sections:
   name_section
   configuration_set_parameters
-  model_descriptions
-  configuration_set_section
+  model_configurations
+  model_configuration_set_section
   code_generation_bindings
   wsdata_section
   defaults_sections
@@ -660,7 +671,8 @@ graphical_interface_item:
   | NUMROOTOUTPORTS natural { Graphical_outport_number $2 }
   | INPORT OPEN_BRACE io_port_bindings CLOSE_BRACE { Graphical_inport $3 }
   | OUTPORT OPEN_BRACE io_port_bindings CLOSE_BRACE { Graphical_outport $3 }
-  | ENABLEPORT OPEN_BRACE io_port_bindings CLOSE_BRACE { Graphical_enableport $3 }
+  | ENABLEPORT OPEN_BRACE io_port_bindings CLOSE_BRACE
+    { Graphical_enableport $3 }
   | binding { Graphical_binding $1 }
 ;
 
@@ -812,7 +824,7 @@ simple_binding_value_array:
   | simple_binding_value_vector
     SEMICOLON
     simple_binding_value_vector_semicolons
-    { Value_array ($1 :: $3) }
+    { Value_matrix ($1 :: $3) }
 ;
 
 simple_binding_value_vector:
@@ -868,7 +880,7 @@ int_vector:
 
 /** Section configuration set **/
 
-configuration_set_section:
+model_configuration_set_section:
   | VENDOR DOT CONFIGSET
     OPEN_BRACE dollar_propname dollar_object_id CLOSE_BRACE
     { Some
@@ -885,7 +897,7 @@ configuration_set_section:
 dollar_object_id:
   DOLLAR_OBJECTID INT
   { let loc = Location.symbol_rloc () in
-     make_object_id loc $2 }
+    make_object_id loc $2 }
 ;
 
 /** Section block defaults section **/
@@ -1421,8 +1433,9 @@ annotation_item:
 
 /** Section model description list **/
 
-model_descriptions:
-  | array_description { $1 }
+model_configurations:
+  | { [] }
+  | array_description model_configurations { $1 :: $2}
 ;
 
 array_description:
@@ -1489,6 +1502,8 @@ array_item:
     { Array_sub_array $1 }
   | matstruct_description
     { Array_matstruct $1 }
+  | object_binding
+    { Array_object $1 }
 ;
 
 matstruct_description:

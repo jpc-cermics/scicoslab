@@ -92,7 +92,7 @@ and model_value =
   | Value_ident of ident
   | Value_bindings of bindings
   | Value_vector of simple_values
-  | Value_array of model_values
+  | Value_matrix of model_values
 
 and bindings = binding list
 and binding = model_value Binding.ident_binding
@@ -256,6 +256,7 @@ and array_item =
   | Array_sub_array of array_description
   | Array_custom_property of array_custom_property
   | Array_matstruct of matstruct_items
+  | Array_object of object_binding
 
 and vendor_binding = {
   vendor_name : vendor_name;
@@ -293,9 +294,8 @@ and block_interface_parameter_type = string
 
 and enum_string_pairs = enum_string_pair list
 and enum_string_pair = (simple_value * name)
-;;
 
-type object_binding = {
+and object_binding = {
   object_id : object_id;
   object_classname : class_name;
   object_propname : prop_name;
@@ -365,7 +365,7 @@ type model_section = {
   model_name : model_name;
   configuration_set_parameters : configuration_set_parameters;
   model_configurations : model_configurations;
-  model_configuration_id : model_configuration_id;
+  model_configuration_set_section : model_configuration_set_section;
   workspace_section : workspace_section;
   block_defaults_section : block_defaults;
   block_parameter_defaults_section : block_parameter_defaults list;
@@ -397,11 +397,11 @@ and io_port_binding_item =
   | Io_port_name of name
   | Io_port_binding of binding
 
-and model_configurations = array_description
+and model_configurations = array_description list
 
-and model_configuration_id = configuration_id option
+and model_configuration_set_section = configuration_set option
 
-and configuration_id = {
+and configuration_set = {
   configuration_vendor : vendor_name;
   configuration_name : config_name;
   configuration_propname : prop_name;

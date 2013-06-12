@@ -1,6 +1,6 @@
 
-This file contains the next developments for Simulink import in three categories:
-new blocks to be added, enhancements and errors.
+This file contains the next developments for Simulink import in three
+categories: new blocks to be added, enhancements and errors.
 
 I- Blocks to develop
 --------------------
@@ -13,8 +13,8 @@ Math: support for mod (2 inputs)
 Extension of MATMUL and MATTRAN to accept integer data types.
 downsample, upsample and repeat.
 
-      SourceBlock	      "simulink/Continuous/PID Controller"
-      SourceType	      "PID 1dof"
+      SourceBlock             "simulink/Continuous/PID Controller"
+      SourceType              "PID 1dof"
 http://www.mathworks.com/help/simulink/slref/pidcontroller.html
 
 polyval
@@ -198,8 +198,8 @@ explicit/dcmotor.sci we find:
    ctx = ...
          "Kt=Kt;\nKe=Kt;\nL=L;\nR=R;\nB=B;\nJ=J;";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
-The \n in the string breaks the evaluation of the string. The function set_diagram_context
-must use the matlab importer to handle this?
+The \n in the string breaks the evaluation of the string. The function
+set_diagram_context must use the matlab importer to handle this?
 
 We do use: M_to_scicoslab.translate script; unfortunately this function is
 still identity!
@@ -261,9 +261,9 @@ DONE
 - test_data/explicitextras/sldemo_househeat.mdl   (same for sldemo_hydrod.mdl sldemo_radar.mdl sldemo_tc_blocks.mdl...)
 The problem seems to be the sequence:
 
-  ExplicitPartitioning	  off
-  WSDataSource		  "MATLAB Code"
-  WSMATLABCode		  "% load initial conditions and physical properties from file\n\nsldemo_househeat_data"
+  ExplicitPartitioning          off
+  WSDataSource          "MATLAB Code"
+  WSMATLABCode          "% load initial conditions and physical properties from file\n\nsldemo_househeat_data"
 ==============================================
 
 ================
@@ -381,9 +381,9 @@ Unexpected Tag?
 ==============================================
 test_data/explicit_extras/sldemo_tc_blocks.mdl
 Problem here:
-  ExplicitPartitioning	  off
-  WSDataSource		  "MAT-File"
-  WSSourceFileName	  "sldemo_tc_blocks_data.mat"
+  ExplicitPartitioning          off
+  WSDataSource          "MAT-File"
+  WSSourceFileName          "sldemo_tc_blocks_data.mat"
 ==============================================
 
 V- Misc. notes:

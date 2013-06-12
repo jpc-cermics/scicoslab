@@ -137,8 +137,8 @@ and print_model_value ppf = function
   | Mdl_ast.Value_vector s ->
     Format.fprintf ppf "@[<1>%s@ " "Value_vector"; print_simple_values ppf s;
     Format.fprintf ppf "%,@]"
-  | Mdl_ast.Value_array m ->
-    Format.fprintf ppf "@[<1>%s@ " "Value_array"; print_model_values ppf m;
+  | Mdl_ast.Value_matrix m ->
+    Format.fprintf ppf "@[<1>%s@ " "Value_matrix"; print_model_values ppf m;
     Format.fprintf ppf "%,@]"
 
 and print_bindings ppf = function
@@ -467,6 +467,9 @@ and print_array_item ppf = function
   | Mdl_ast.Array_matstruct m ->
     Format.fprintf ppf "@[<1>%s@ " "Array_matstruct";
     print_matstruct_items ppf m; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Array_object o ->
+    Format.fprintf ppf "@[<1>%s@ " "Array_object";
+    print_object_binding ppf o; Format.fprintf ppf "%,@]"
 
 and print_vendor_binding ppf = function
   | {
@@ -552,9 +555,8 @@ and print_enum_string_pair ppf = function
     Format.fprintf ppf "%,@[<1>(@,"; print_simple_value ppf s;
     Format.fprintf ppf "%,,@ "; print_name ppf n;
     Format.fprintf ppf "%,@,)@]"
-;;
 
-let rec print_object_binding ppf = function
+and print_object_binding ppf = function
   | {
       Mdl_ast.object_id = o;
       Mdl_ast.object_classname = c;
@@ -715,7 +717,7 @@ let rec print_model_section ppf = function
       Mdl_ast.model_name = m;
       Mdl_ast.configuration_set_parameters = c;
       Mdl_ast.model_configurations = m0;
-      Mdl_ast.model_configuration_id = m1;
+      Mdl_ast.model_configuration_set_section = m1;
       Mdl_ast.workspace_section = w;
       Mdl_ast.block_defaults_section = b;
       Mdl_ast.block_parameter_defaults_section = b_l;
@@ -732,8 +734,9 @@ let rec print_model_section ppf = function
     print_configuration_set_parameters ppf c; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>model_configurations =@ ";
     print_model_configurations ppf m0; Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>model_configuration_id =@ ";
-    print_model_configuration_id ppf m1; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>model_configuration_set_section =@ ";
+    print_model_configuration_set_section ppf m1;
+    Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>workspace_section =@ ";
     print_workspace_section ppf w; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>block_defaults_section =@ ";
@@ -805,12 +808,12 @@ and print_io_port_binding_item ppf = function
     Format.fprintf ppf "%,@]"
 
 and print_model_configurations ppf = function
-  | a -> print_array_description ppf a
+  | a_l -> Lib_print.print_List print_array_description ppf a_l
 
-and print_model_configuration_id ppf = function
-  | c_o -> Lib_print.print_Option print_configuration_id ppf c_o
+and print_model_configuration_set_section ppf = function
+  | c_o -> Lib_print.print_Option print_configuration_set ppf c_o
 
-and print_configuration_id ppf = function
+and print_configuration_set ppf = function
   | {
       Mdl_ast.configuration_vendor = v;
       Mdl_ast.configuration_name = c;

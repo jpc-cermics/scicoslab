@@ -777,7 +777,7 @@ and compile_model_body = function
         explicit_vendor_bindings = _;
         explicit_active_configuration = ac;
         explicit_configurations = _;
-        explicit_configuration_id = _;
+        explicit_configuration_set_section = _;
       };
       explicit_model_workspace = explicit_model_workspace;
       explicit_model_system = explicit_system;

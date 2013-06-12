@@ -145,7 +145,7 @@ let rec deep_model_value = function
   | Value_ident ident -> Deep_ident ident
   | Value_bindings bindings -> Deep_bindings (deep_bindings bindings)
   | Value_vector svs -> Deep_vector (List.map deep_simple_model_value svs)
-  | Value_array vs -> Deep_array (List.map deep_model_value vs)
+  | Value_matrix vs -> Deep_matrix (List.map deep_model_value vs)
 
 and deep_bindings bds = List.map deep_binding bds
 
@@ -962,7 +962,7 @@ let deep_simulink_code wsv =
   | Deep_bool _
   | Deep_float _
   | Deep_int _
-  | Deep_array _
+  | Deep_matrix _
   | Deep_vector _
   | Deep_bindings _
   | Deep_ident _ ->
@@ -1091,18 +1091,23 @@ let deep_items items =
       | Array_sub_array _ -> loop acc t
       | Array_custom_property _ -> assert false
       | Array_matstruct _ -> assert false
+      | Array_object _ -> assert false
       end in
   loop [] items
 ;;
 
-let deep_vendor_binding { vendor_name = _vendor_name; config_name = config_name; vendor_items = items; } =
+let deep_vendor_binding {
+  vendor_name = _vendor_name;
+  config_name = config_name;
+  vendor_items = items; } =
   (config_name, deep_items items)
 ;;
 
 let deep_component = function
   | Array_vendor_binding vendor_binding -> deep_vendor_binding vendor_binding
   | Array_name _ | Array_binding _ | Array_vendor_configset (_, _)
-  | Array_sub_array _ | Array_custom_property _ | Array_matstruct _ -> assert false
+  | Array_sub_array _ | Array_custom_property _
+  | Array_matstruct _ | Array_object _ -> assert false
 ;;
 
 let get_o name = function
@@ -1136,7 +1141,7 @@ let deep_config_set l =
         loop (no, ido, acc_vb, check_uniq_cs cmp_o l "components array") t
         | Array_binding _ | Array_vendor_binding _
         | Array_vendor_configset (_, _) | Array_custom_property _
-        | Array_matstruct _ ->
+        | Array_matstruct _ | Array_object _ ->
         loop (no, ido, x :: acc_vb, cmp_o) t
       end
     | Vendor_object_id i :: t ->
@@ -1144,21 +1149,28 @@ let deep_config_set l =
   loop (None, None, [], None) l
 ;;
 
-let deep_model_configurations conf =
-  let {
-        array_type = _;
-        array_dimension = _;
-        array_bindings = bdgs;
-        array_propname = _;
-      } = conf in
-  let fold_cf_set l = function
-    | Array_vendor_configset (_vn, vi) ->
-      deep_config_set vi :: l
-    | Array_name _ | Array_binding _
-    | Array_vendor_binding _ | Array_sub_array _
-    | Array_custom_property _
-    | Array_matstruct _ -> l in
-  List.fold_left fold_cf_set [] bdgs
+let deep_model_configurations confs =
+  let deep_model_configuration conf =
+    let {
+          array_type = _;
+          array_dimension = _;
+          array_bindings = bdgs;
+          array_propname = _;
+        } = conf in
+    let fold_cf_set l = function
+      | Array_vendor_configset (_vn, vi) ->
+        deep_config_set vi :: l
+      | Array_name _ | Array_binding _
+      | Array_vendor_binding _ | Array_sub_array _
+      | Array_custom_property _
+      | Array_matstruct _ | Array_object _ -> l in
+    List.fold_left fold_cf_set [] bdgs in
+
+  match confs with
+  | [] -> []
+  | [ conf ] -> deep_model_configuration conf
+  | _conf :: _confs ->
+    deep_ast_error "more than one configuration set_section in model"
 ;;
 
 let separate_configuration_parameters csp =
@@ -1185,7 +1197,7 @@ let deep_model_body = function
    model_name = name;
    configuration_set_parameters = csp;
    model_configurations = mcs;
-   model_configuration_id = mcid;
+   model_configuration_set_section = mcss;
    workspace_section = wss;
    block_defaults_section = bds;
    block_parameter_defaults_section = bpd;
@@ -1199,14 +1211,14 @@ let deep_model_body = function
   let dmcs = deep_model_configurations mcs in
   let gr_params, vendor_bindings, object_bindings, bindings =
     separate_configuration_parameters csp in
-  let dmc =
+  let dmc_section =
     {
      deep_graphical_parameters = gr_params;
      deep_configuration_bindings = Hash_table.of_bindings bindings;
      deep_vendor_bindings = vendor_bindings;
      deep_object_bindings = object_bindings;
      deep_model_configurations = dmcs;
-     deep_model_configuration_id = mcid;
+     deep_model_configuration_set_section = mcss;
     } in
   let dmd =
     {
@@ -1227,7 +1239,7 @@ let deep_model_body = function
   let dwss = deep_workspace_section wss in
   {
    deep_model_name = name;
-   deep_model_configuration_section = dmc;
+   deep_model_configuration_section = dmc_section;
    deep_model_workspace = dwss;
    deep_model_defaults = dmd;
    deep_model_system = ds;

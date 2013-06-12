@@ -37,8 +37,8 @@ and print_deep_value ppf = function
   | Mdl_deep_ast.Deep_vector d ->
     Format.fprintf ppf "@[<1>%s@ " "Deep_vector"; print_deep_values ppf d;
     Format.fprintf ppf "%,@]"
-  | Mdl_deep_ast.Deep_array d ->
-    Format.fprintf ppf "@[<1>%s@ " "Deep_array"; print_deep_values ppf d;
+  | Mdl_deep_ast.Deep_matrix d ->
+    Format.fprintf ppf "@[<1>%s@ " "Deep_matrix"; print_deep_values ppf d;
     Format.fprintf ppf "%,@]"
 
 and print_deep_bindings ppf = function
@@ -531,7 +531,7 @@ and print_deep_system ppf = function
 and print_deep_location ppf = function | d -> print_deep_position ppf d
 
 and print_deep_array_description ppf = function
-  | a -> print_array_description ppf a
+  | m_a -> Mdl_ast_print.print_array_description ppf m_a
 
 and print_deep_lines ppf = function
   | d_l -> Lib_print.print_List print_deep_line ppf d_l
@@ -553,7 +553,7 @@ let rec print_deep_model_configuration_section ppf = function
       Mdl_deep_ast.deep_vendor_bindings = v;
       Mdl_deep_ast.deep_object_bindings = o;
       Mdl_deep_ast.deep_model_configurations = d;
-      Mdl_deep_ast.deep_model_configuration_id = m;
+      Mdl_deep_ast.deep_model_configuration_set_section = m;
     } ->
     Format.fprintf ppf "%,@[<1>{@,";
     Format.fprintf ppf "%,@[<1>deep_graphical_parameters =@ ";
@@ -568,9 +568,9 @@ let rec print_deep_model_configuration_section ppf = function
     print_object_bindings ppf o; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>deep_model_configurations =@ ";
     print_deep_model_configurations ppf d; Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>deep_model_configuration_id =@ ";
-    print_model_configuration_id ppf m; Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@,}@]"
+    Format.fprintf ppf "%,@[<1>deep_model_configuration_set_section =@ ";
+    print_model_configuration_set_section ppf m;
+    Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@,}@]"
 
 and print_vendor_bindings ppf = function
   | v_l -> Lib_print.print_List print_vendor_binding ppf v_l
@@ -583,20 +583,20 @@ and print_deep_model_configurations ppf = function
 
 and print_deep_model_configuration ppf = function
   | {
+      Mdl_deep_ast.deep_configuration_name = c;
       Mdl_deep_ast.deep_configuration_object_id = n;
       Mdl_deep_ast.deep_configuration_vendor_bindings = v;
       Mdl_deep_ast.deep_configuration_vendor_components = v0;
-      Mdl_deep_ast.deep_configuration_name = c;
     } ->
     Format.fprintf ppf "%,@[<1>{@,";
+    Format.fprintf ppf "%,@[<1>deep_configuration_name =@ ";
+    print_config_name ppf c; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>deep_configuration_object_id =@ ";
     print_natural ppf n; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>deep_configuration_vendor_bindings =@ ";
     print_vendor_items ppf v; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>deep_configuration_vendor_components =@ ";
     print_vendor_components ppf v0; Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>deep_configuration_name =@ ";
-    print_config_name ppf c; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@,}@]"
 
 and print_vendor_components ppf = function
@@ -672,17 +672,18 @@ and print_deep_model_file_data_workspace_item ppf = function
 let print_deep_model_implementation ppf = function
   | {
       Mdl_deep_ast.deep_model_body = d;
-      Mdl_deep_ast.deep_model_matdata = m;
-      Mdl_deep_ast.deep_model_stateflow = s;
+      Mdl_deep_ast.deep_model_matdata = m_m;
+      Mdl_deep_ast.deep_model_stateflow = m_s;
     } ->
     Format.fprintf ppf "%,@[<1>{@,";
     Format.fprintf ppf "%,@[<1>deep_model_body =@ ";
     print_deep_model_body ppf d; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>deep_model_matdata =@ ";
-    print_matdata_records ppf m; Format.fprintf ppf "%,;@]@ ";
+    Mdl_ast_print.print_matdata_records ppf m_m;
+    Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>deep_model_stateflow =@ ";
-    print_stateflow_section_items ppf s; Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@,}@]"
+    Mdl_ast_print.print_stateflow_section_items ppf m_s;
+    Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@,}@]"
 ;;
 
 let rec print_deep_block_interface_binding ppf = function

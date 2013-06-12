@@ -1004,7 +1004,7 @@ let explicit_model_configuration deep_model_configuration_section =
   let active_conf =
     find_active_conf
       deep_model_configuration_section.deep_model_configurations
-      deep_model_configuration_section.deep_model_configuration_id in
+      deep_model_configuration_section.deep_model_configuration_set_section in
   {
     explicit_graphical_parameters =
       deep_model_configuration_section.deep_graphical_parameters;
@@ -1015,8 +1015,8 @@ let explicit_model_configuration deep_model_configuration_section =
     explicit_active_configuration = active_conf;
     explicit_configurations =
       deep_model_configuration_section.deep_model_configurations;
-    explicit_configuration_id =
-      deep_model_configuration_section.deep_model_configuration_id;
+    explicit_configuration_set_section =
+      deep_model_configuration_section.deep_model_configuration_set_section;
   }
 ;;
 

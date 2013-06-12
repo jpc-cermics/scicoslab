@@ -169,7 +169,7 @@ and explicit_model_configuration = {
   explicit_vendor_bindings : vendor_bindings;
   explicit_active_configuration : deep_model_configuration;
   explicit_configurations : deep_model_configurations;
-  explicit_configuration_id : model_configuration_id;
+  explicit_configuration_set_section : model_configuration_set_section;
 }
 ;;
 

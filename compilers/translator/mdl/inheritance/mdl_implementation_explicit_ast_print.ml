@@ -317,7 +317,7 @@ and print_explicit_model_configuration ppf = function
       Mdl_implementation_explicit_ast.explicit_vendor_bindings = v;
       Mdl_implementation_explicit_ast.explicit_active_configuration = d;
       Mdl_implementation_explicit_ast.explicit_configurations = d0;
-      Mdl_implementation_explicit_ast.explicit_configuration_id = m;
+      Mdl_implementation_explicit_ast.explicit_configuration_set_section = m;
     } ->
     Format.fprintf ppf "%,@[<1>{@,";
     Format.fprintf ppf "%,@[<1>explicit_graphical_parameters =@ ";
@@ -332,9 +332,9 @@ and print_explicit_model_configuration ppf = function
     print_deep_model_configuration ppf d; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>explicit_configurations =@ ";
     print_deep_model_configurations ppf d0; Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>explicit_configuration_id =@ ";
-    print_model_configuration_id ppf m; Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@,}@]"
+    Format.fprintf ppf "%,@[<1>explicit_configuration_set_section =@ ";
+    print_model_configuration_set_section ppf m;
+    Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@,}@]"
 ;;
 
 (* End of ocamlprintc-3.3+dev4 generated code *)
