@@ -58,6 +58,7 @@ and array_type =
   | Struct
   | Cell
   | Handle
+  | Array_type of string
 
 and object_type = name
 and matstruct_type = name

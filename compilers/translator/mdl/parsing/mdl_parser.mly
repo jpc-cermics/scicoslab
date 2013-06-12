@@ -298,11 +298,11 @@ let mk_vertical_alignment loc = function
   | s -> error loc (Unknown_alignment s)
 ;;
 
-let mk_array_type loc = function
+let mk_array_type _loc = function
   | "Cell" -> Cell
   | "Handle" -> Handle
   | "Struct" -> Struct
-  | s -> error loc (Unknown_array_type s)
+  | s -> Array_type s
 ;;
 
 let mk_block_type_from_string_spec loc = function

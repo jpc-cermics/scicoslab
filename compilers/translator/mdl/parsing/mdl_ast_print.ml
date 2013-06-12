@@ -66,6 +66,9 @@ and print_array_type ppf = function
   | Mdl_ast.Struct -> Format.fprintf ppf "%s" "Struct"
   | Mdl_ast.Cell -> Format.fprintf ppf "%s" "Cell"
   | Mdl_ast.Handle -> Format.fprintf ppf "%s" "Handle"
+  | Mdl_ast.Array_type s ->
+    Format.fprintf ppf "@[<1>%s@ " "Array_type";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
 
 and print_object_type ppf = function | n -> print_name ppf n
 
