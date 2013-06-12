@@ -19,7 +19,7 @@ MAIN_DIR=..
 include $(ROOT_DIR)/config/Config.mk
 
 SIMPORT=../simport
-SIMPORT_FLAGS=no-warnings
+SIMPORT_FLAGS=-no-warnings
 
 all bin byt: mdi_list mdl_list
 
@@ -91,7 +91,7 @@ mdi_list:
 	ls *.mdi > $@
 
 compile:
-	for dir in $(TEST_SUBDIRS); do \
+	@for dir in $(TEST_SUBDIRS); do \
 	  for file in `ls $$dir/*.mdl`; do \
 	    $(MAKE) $$dir/$$(basename $${file} .mdl).sci; \
 	  done; \
@@ -102,7 +102,7 @@ clean::
 	$(RM) mdl_implicit_list mdl_explicit_list
 
 clean-all::
-	for dir in $(TEST_SUBDIRS); do \
+	@for dir in $(TEST_SUBDIRS); do \
 	  $(RM) $$dir/*.sci; \
 	done
 
@@ -113,3 +113,17 @@ clean-all::
 	echo "--> Processing $<" && \
 	  $(SIMPORT) $(SIMPORT_FLAGS) $< && \
 	echo "<-- $@ done"
+
+clean-all::
+	$(RM) .depend && touch .depend && \
+	$(MAKE) depend
+
+depend:
+	@for dir in $(TEST_SUBDIRS); do \
+	  for file in `ls $$dir/*.mdl`; do \
+	    echo $$dir/$$(basename $${file} .mdl).sci: $${file} >> .depend; \
+	  done; \
+	done
+
+
+include .depend
