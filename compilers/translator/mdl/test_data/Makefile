@@ -115,11 +115,12 @@ clean-all::
 	echo "<-- $@ done"
 
 clean-all::
-	$(RM) .depend && touch .depend && \
+	$(RM) .depend && $(TOUCH) .depend && \
 	$(MAKE) depend
 
 depend:
-	@for dir in $(TEST_SUBDIRS); do \
+	@$(RM) .depend && $(TOUCH) .depend && \
+	for dir in $(TEST_SUBDIRS); do \
 	  for file in `ls $$dir/*.mdl`; do \
 	    echo $$dir/$$(basename $${file} .mdl).sci: $${file} >> .depend; \
 	  done; \
