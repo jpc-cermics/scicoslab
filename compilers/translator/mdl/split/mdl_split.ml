@@ -363,7 +363,8 @@ let split_inport_shadow lines blocks =
     | [] -> lines, accu_blks
     | Explicit_block_regular {
          explicit_block_reg_name = inport_shadow_block_name;
-         explicit_block_reg_type = Explicit_block_type Mdl_block_types.InportShadow;
+         explicit_block_reg_type =
+           Explicit_block_type Mdl_block_types.InportShadow;
          explicit_block_reg_body = {
            explicit_block_bindings = inport_shadow_block_bindings;
            _;

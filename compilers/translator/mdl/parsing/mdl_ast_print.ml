@@ -559,16 +559,18 @@ and print_enum_string_pair ppf = function
 and print_object_binding ppf = function
   | {
       Mdl_ast.object_id = o;
-      Mdl_ast.object_classname = c;
-      Mdl_ast.object_propname = p;
+      Mdl_ast.object_classname = c_o;
+      Mdl_ast.object_propname = p_o;
       Mdl_ast.object_items = o0;
     } ->
     Format.fprintf ppf "%,@[<1>{@,";
     Format.fprintf ppf "%,@[<1>object_id =@ "; print_object_id ppf o;
     Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>object_classname =@ "; print_class_name ppf c;
+    Format.fprintf ppf "%,@[<1>object_classname =@ ";
+    Lib_print.print_Option print_class_name ppf c_o;
     Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>object_propname =@ "; print_prop_name ppf p;
+    Format.fprintf ppf "%,@[<1>object_propname =@ ";
+    Lib_print.print_Option print_prop_name ppf p_o;
     Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>object_items =@ "; print_object_items ppf o0;
     Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@,}@]"

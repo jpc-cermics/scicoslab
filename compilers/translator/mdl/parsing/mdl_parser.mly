@@ -115,25 +115,15 @@ let make_object_binding items =
       classify (item :: accu) (idopt, classopt, propopt, items) in
 
   match classify [] (None, None, None, items) with
-  | Some object_id, Some class_name, Some propname, items ->
+  | Some object_id, class_name_opt, propname_opt, items ->
     {
       object_id = object_id;
-      object_classname = class_name;
-      object_propname = propname;
+      object_classname = class_name_opt;
+      object_propname = propname_opt;
       object_items = items;
     }
-  | Some object_id, None, Some _propname, _items ->
-    Say.fatal_error
-      (Printf.sprintf "object_id %d has no class name" object_id)
-  | Some object_id, Some _, None, _items ->
-    Say.fatal_error
-      (Printf.sprintf "object_id %d has no prop name" object_id)
-  | Some object_id, None, None, _items ->
-    Say.fatal_error
-      (Printf.sprintf "object_id %d has no class nor prop name" object_id)
   | None, _, _, _items ->
     Say.fatal_error "object without object id"
-(*  | _ -> assert false*)
 ;;
 
 let make_mdl_location loc ints =

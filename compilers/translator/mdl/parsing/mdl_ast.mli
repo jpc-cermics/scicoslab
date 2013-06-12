@@ -297,8 +297,8 @@ and enum_string_pair = (simple_value * name)
 
 and object_binding = {
   object_id : object_id;
-  object_classname : class_name;
-  object_propname : prop_name;
+  object_classname : class_name option;
+  object_propname : prop_name option;
   object_items : object_items;
 }
 
