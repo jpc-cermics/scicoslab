@@ -16,6 +16,7 @@
 
 let parse lexbuf =
   try
+    Mtlb_lexer.init ();
     let ast = Mtlb_parser.implementation_file Mtlb_lexer.token lexbuf in
     Parsing.clear_parser();
     ast

@@ -15,17 +15,9 @@
 open Mtlb_ast;;
 open Myformat;;
 
-(* Misc *)
-
-let rec pp_nsp ppf ast =
-  print_ast_desc ppf ast.Ast_node.ast_desc
-
-and print_ast_desc ppf = function
-    Ast(exprs) -> fprintf ppf "@[<v>@,%a@]@." print_exprs_list exprs;
-
 (* multi line *)
 
-and print_exprs_list ppf = function
+let rec print_exprs_list ppf = function
     [] -> ()
   | elt::elts ->
       let desc = elt.Ast_node.ast_desc in
@@ -59,7 +51,7 @@ and print_exprsep_1 ppf last elt =
       sep_desc
 
 and print_sep ppf = function
-  Comma -> fprintf ppf "%s" ",";
+  | Comma -> fprintf ppf "%s" ",";
   | Newline -> fprintf ppf "%s" "";
   | Semi -> fprintf ppf ";";
   | Sep_None -> fprintf ppf "%s" "";
@@ -544,6 +536,15 @@ and print_rowelt ppf rowelt =
   match rowelt.Ast_node.ast_desc with
   | Exprsep(x,sep) ->
       fprintf ppf "%a%a@," print_expr x print_sep sep.Ast_node.ast_desc;
+;;
+
+(* Misc *)
+
+let rec pp_nsp ppf ast =
+  print_ast_desc ppf ast.Ast_node.ast_desc
+
+and print_ast_desc ppf = function
+    Ast(exprs) -> fprintf ppf "@[<v>%a@]%!" print_exprs_list exprs;
 ;;
 
 (*
