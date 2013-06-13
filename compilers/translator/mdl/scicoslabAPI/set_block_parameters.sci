@@ -10,7 +10,7 @@ for params_name=parnames
   exprs($+1)=params(params_name)
 end
 
-if blk.GUI=="TEXT_f" then
+if blk.gui=="TEXT_f" then
    exprs(1)=evstr(exprs(1))
 end
 
