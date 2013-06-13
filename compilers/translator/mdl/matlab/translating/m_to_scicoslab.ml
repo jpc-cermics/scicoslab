@@ -15,17 +15,12 @@
 
 (** The procedures to translate MatLab code to Scicoslab code. *)
 
-let print ppf fname =
-  let ib = Scanf.Scanning.from_file fname in
-  while not (Scanf.Scanning.end_of_input ib) do
-    Scanf.bscanf ib "%s@\n"
-      (fun line -> Format.fprintf ppf "%s@." line)
-  done
-;;
+let print _ppf =
+  M_transl_to_scicoslab.translate_file Myformat.std_formatter;;
 (** Reads a MatLab file, translates it to ScicosLab, and prints
     the translation onto the formatter argument. *)
 
-let translate s = s;;
+let translate = M_transl_to_scicoslab.translate_string;;
 (** Reads a string that contains a MatLab expression and
     returns its translation to ScicosLab as a string. *)
 
