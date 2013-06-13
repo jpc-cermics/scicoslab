@@ -145,6 +145,7 @@ let print_lexem ppf = function
   | WSMATLABCODE -> print_keyword ppf "WSMATLABCode"
   | WSMCODE -> print_keyword ppf "WSMCode"
   | WSMATFILENAME -> print_keyword ppf "WSMATFileName"
+  | WSSOURCEFILENAME -> print_keyword ppf "WSSOURCEFileName"
   | WSDATASOURCE -> print_keyword ppf "WSDataSource"
   | WSMDLFILEDATA -> print_keyword ppf "WSMdlFileData"
   | LOCATION -> print_keyword ppf "Location"

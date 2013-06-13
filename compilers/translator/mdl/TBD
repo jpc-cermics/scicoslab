@@ -2,10 +2,10 @@
 This file contains the next developments for Simulink import in three
 categories: new blocks to be added, enhancements and errors.
 
-I- Blocks to develop
---------------------
+I- Translation to Scicos add
+----------------------------
 
-Reshape
+UnaryMinus (PW)
 Bias,
 Sin (in the case of non-zero-bias)
 Math: support for mod (2 inputs)
@@ -20,8 +20,21 @@ http://www.mathworks.com/help/simulink/slref/pidcontroller.html
 polyval
 integrator state output
 initialcondition
+
 //MATLABFcn
+Develop the counterpart of the MATLABFcn block which calls
+the matlab interpreter.
+Careful: variables may be defined in InitFcn and startFcn,
+and used in MATLABFcn expression. The expression uses u, u(),
+and no u at all in case of a simple function call such as "sin".
+Note that the expression can not define a variable.
+
 SinCos block (2 outputs sin and cos)
+
+II- Scicos Blocks to develop
+----------------------------
+
+Alan -> Reshape (to be named Matrix ?)
 
 Alan -> 1/u should accept matrices (elementwise inversion)
 
@@ -55,13 +68,6 @@ CombinatorialLogic   http://www.mathworks.com/help/simulink/slref/combinatoriall
 //SampleTime = "-1"
 //TruthTable = "[0 1;0 1;1 0;0 1;1 0;0 1;1 0;1 0]"
 
-Develop the counterpart of the MATLABFcn block which calls
-the matlab interpreter.
-Careful: variables may be defined in InitFcn and startFcn,
-and used in MATLABFcn expression. The expression uses u, u(),
-and no u at all in case of a simple function call such as "sin".
-Note that the expression can not define a variable.
-
 Alan -> to develop in Scicos
 "Saturation\nDynamic"    http://www.mathworks.com/help/simulink/slref/saturationdynamic.html
 //OutDataTypeStr = "Inherit: Same as second input"
@@ -87,7 +93,7 @@ Alan could explore that block ?
 //ProbeWidthDataType = "double"
 //ProbeSampleTime = "1"
 
-SignalSpecification
+Alan -> SignalSpecification
 //OutDataTypeStr = "Inherit: auto"
 //SignalType = "auto"
 //Dimensions = "-1"
@@ -123,17 +129,21 @@ We have assumed that the following blocks exist in Scicos:
     "Checks_SRange";
 They must be developed.
 
-II- Enhancements
+III- Enhancements
 --------------------
 
 ================
 TO BE DETAILED. WHAT'S THE EXACT PROBLEM ???
 ================
 Integral block when using state output must become a superblock.
+Add those enhancements in genr_integral.ml.
 ================
 
 ================
-TO BE DETAILED. IN WHICH MDL FILE ???
+DONE
+================
+=================
+TO BE DETAILED. IN WHICH MDL FILE ???  -> explicit/sldemo_hydrod.mdl
 ================
 Reference blocktype produces an empty superblock with no info in
 context. Example:
@@ -166,7 +176,10 @@ context. Example:
     }
 
 ================
-IN WHICH MDL FILE ???
+DONE
+================
+================
+IN WHICH MDL FILE ??? -> explicit/sldemo_tank.mdl
 ================
 Same for S-Function. Example:
         Block {
@@ -182,7 +195,6 @@ Same for S-Function. Example:
 
 III- Errors
 --------------------
-
 
 ================
 DONE
@@ -220,12 +232,18 @@ Fatal error: exception Failure("identifier Table was not found in the block list
 ================
 
 ================
-TO BE DETAILED. IN WHICH MDL FILE ???
+DONE
+================
+================
+TO BE DETAILED. IN WHICH MDL FILE ??? -> explicit_extras/simulink.mdl
 ================
 Lookup block type used to have a parameter named OutputValues. This has
 changed to Table, so old mdl files refer to OutputValues which no longer
 exists. A solution to support both would be to test the presence of these
 parameters in the genr_lookup and translate accordingly.
+================
+
+================
 Other blocks such as Selector have also changed their parameters over time.
 TO BE DETAILED. WHICH PARAMETERS, IN WHICH MDL FILE ???
 ================
@@ -303,10 +321,13 @@ test_data/explicit/modell_flistank_mdl.mdl
 Issue with Matlab function: interesting to investigate
 ==============================================
 
+================
+DONE
 ==============================================
 test_data/explicit/UMN_UAV_lab_lib.mdl
 ==============================================
 
+=> Gives configuration set section not found.
 ==============================================
 Remaining Version 7 issues:
 test_data/explicit/lib_fuel_cell_new.mdl
@@ -315,6 +336,9 @@ Library issue?
 
 ================
 PARTIALLY(?) DONE: Blocktype Unbuffer still not implemented.
+
+Block Unbuffer cannot be translated in Scicos --> ??
+Alan could explore that block ?
 ==============================================
 test_data/explicit/FxLMS_SC_IRTest.mdl
 unknown blocktype Unbuffer?
@@ -326,11 +350,12 @@ PARTIALLY(?) DONE: MATStruct description still not implemented.
 test_data/explicit_extras/f14autopilot.mdl
 ==============================================
 
+================
+DONE
 ==============================================
 test_data/explicit_extras/fixpt3p1.mdl
 Unknonwn blocktype DataTypeDuplicate?
 ==============================================
-DONE
 
 ================
 PARTIALLY(?) DONE: MATStruct description still not implemented.
@@ -346,22 +371,25 @@ simport: fatal error Inheritance: defaults for block type DiscreteTransferFcn no
 library issue?
 ==============================================
 
+================
+DONE
 ==============================================
 test_data/explicit_extras/sl_subsys_fcncall11.mdl
 Unknonwn blocktype FunctionCallSplit
-DONE
 ==============================================
 
+================
+DONE
 ==============================================
 test_data/explicit_extras/sldemo_bounce.mdl
 Unknonwn blocktype SecondOrderIntegrator
-DONE
 ==============================================
 
+================
+DONE
 ==============================================
 test_data/explicit_extras/sldemo_bus_arrays.mdl
 Unknonwn blocktype ForEach
-DONE
 ==============================================
 
 ================
@@ -372,7 +400,9 @@ Model variants ; intéressant !
 ==============================================
 
 ================
-PARTIALLY(?) DONE: State binding in blocks still not implemented.
+DONE
+================
+State binding in blocks is a regular parameter.
 ==============================================
 test_data/explicit_extras/slprimes.mdl
 Unexpected Tag?
@@ -387,5 +417,5 @@ Problem here:
 ==============================================
 
 V- Misc. notes:
-- foto.mdl contains a few simscape componoents -> Nice demo
+- foto.mdl contains a few simscape components -> Nice demo
 - test_data/explicit_extras/sldemo_metro.mdl -> Algebraic loop detected

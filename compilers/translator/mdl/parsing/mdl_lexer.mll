@@ -292,6 +292,7 @@ List.iter
   "VerticalAlignment", VERTICALALIGNMENT;
   "WSDataSource", WSDATASOURCE;
   "WSMATFileName", WSMATFILENAME;
+  "WSSourceFileName", WSSOURCEFILENAME;
   "WSMATLABCode", WSMATLABCODE;
   "WSMCode", WSMCODE;
   "WSMdlFileData", WSMDLFILEDATA;

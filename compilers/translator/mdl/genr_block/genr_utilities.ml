@@ -249,17 +249,17 @@ let get_relop genr_info relop =
 
 
 let scicos_out_data_type = function
-  | Mdl_deep_ast.Deep_string "double" -> "1"
-  | Mdl_deep_ast.Deep_string "single" ->
+  | Mdl_deep_ast.Deep_string ("double" | "float(\'double\')") -> "1"
+  | Mdl_deep_ast.Deep_string ("single" | "float(\'single\')") ->
     warning (
       "out data type single is not supported, double is used instead.");
     "1"
-  | Mdl_deep_ast.Deep_string "int8" -> "5"
-  | Mdl_deep_ast.Deep_string "uint8" -> "8"
-  | Mdl_deep_ast.Deep_string "int16" -> "4"
-  | Mdl_deep_ast.Deep_string "uint16" -> "7"
-  | Mdl_deep_ast.Deep_string "int32" -> "3"
-  | Mdl_deep_ast.Deep_string "uint32" -> "6"
+  | Mdl_deep_ast.Deep_string ("int8" | "int(8)") -> "5"
+  | Mdl_deep_ast.Deep_string ("uint8" | "uint(8)") -> "8"
+  | Mdl_deep_ast.Deep_string ("int16" | "int(16)") -> "4"
+  | Mdl_deep_ast.Deep_string ("uint16" | "uint(16)") -> "7"
+  | Mdl_deep_ast.Deep_string ("int32" | "int(32)") -> "3"
+  | Mdl_deep_ast.Deep_string ("uint32" | "uint(32)") -> "6"
   | Mdl_deep_ast.Deep_string "boolean" -> "9"
   | Mdl_deep_ast.Deep_string s when
       String.length s >= 7 &&

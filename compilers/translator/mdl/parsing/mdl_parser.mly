@@ -442,6 +442,7 @@ let mdl_bool_of_string loc = function
 %token VERTICALALIGNMENT
 %token WSDATASOURCE
 %token WSMATFILENAME
+%token WSSOURCEFILENAME
 %token WSMATLABCODE
 %token WSMCODE
 %token WSMDLFILEDATA
@@ -581,6 +582,8 @@ wsdata_section_item:
   | WSMDLFILEDATA STRING
     { Wsmdlfiledata_item $2 }
   | WSMATFILENAME STRING
+    { Wsmatfilename_item $2 }
+  | WSSOURCEFILENAME STRING
     { Wsmatfilename_item $2 }
 ;
 
