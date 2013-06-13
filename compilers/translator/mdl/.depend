@@ -349,24 +349,36 @@
     ./matlab/parsing/mtlb_syntaxerr.cmx ./matlab/parsing/mtlb_parser.cmx \
     ./matlab/parsing/mtlb_location.cmx ./matlab/parsing/mtlb_lexer.cmx \
     ./matlab/parsing/mtlb_to_ast.cmi
-./matlab/translating/m_transl.cmi : ./basics/path.cmi \
+./matlab/translating/m_transl_to_nsp.cmi : ./basics/path.cmi \
+    ./matlab/parsing/myformat.cmi
+./matlab/translating/m_transl_to_scicoslab.cmi : ./basics/path.cmi \
     ./matlab/parsing/myformat.cmi
 ./matlab/translating/m_to_nsp.cmi : ./basics/path.cmi \
     ./matlab/parsing/myformat.cmi
 ./matlab/translating/m_to_scicoslab.cmi : ./basics/path.cmi
-./matlab/translating/m_transl.cmo : ./matlab/parsing/myformat.cmi \
+./matlab/translating/m_transl_to_nsp.cmo : ./matlab/parsing/myformat.cmi \
     ./matlab/parsing/mtlb_to_ast.cmi ./matlab/parsing/mtlb_ast_to_source.cmo \
-    ./matlab/translating/m_transl.cmi
-./matlab/translating/m_transl.cmx : ./matlab/parsing/myformat.cmx \
+    ./matlab/translating/m_transl_to_nsp.cmi
+./matlab/translating/m_transl_to_nsp.cmx : ./matlab/parsing/myformat.cmx \
     ./matlab/parsing/mtlb_to_ast.cmx ./matlab/parsing/mtlb_ast_to_source.cmx \
-    ./matlab/translating/m_transl.cmi
-./matlab/translating/m_to_nsp.cmo : ./matlab/translating/m_transl.cmi \
+    ./matlab/translating/m_transl_to_nsp.cmi
+./matlab/translating/m_transl_to_scicoslab.cmo : \
+    ./matlab/parsing/myformat.cmi ./matlab/parsing/mtlb_to_ast.cmi \
+    ./matlab/parsing/mtlb_ast_to_source.cmo \
+    ./matlab/translating/m_transl_to_scicoslab.cmi
+./matlab/translating/m_transl_to_scicoslab.cmx : \
+    ./matlab/parsing/myformat.cmx ./matlab/parsing/mtlb_to_ast.cmx \
+    ./matlab/parsing/mtlb_ast_to_source.cmx \
+    ./matlab/translating/m_transl_to_scicoslab.cmi
+./matlab/translating/m_to_nsp.cmo : ./matlab/translating/m_transl_to_nsp.cmi \
     ./matlab/translating/m_to_nsp.cmi
-./matlab/translating/m_to_nsp.cmx : ./matlab/translating/m_transl.cmx \
+./matlab/translating/m_to_nsp.cmx : ./matlab/translating/m_transl_to_nsp.cmx \
     ./matlab/translating/m_to_nsp.cmi
-./matlab/translating/m_to_scicoslab.cmo : \
+./matlab/translating/m_to_scicoslab.cmo : ./matlab/parsing/myformat.cmi \
+    ./matlab/translating/m_transl_to_scicoslab.cmi \
     ./matlab/translating/m_to_scicoslab.cmi
-./matlab/translating/m_to_scicoslab.cmx : \
+./matlab/translating/m_to_scicoslab.cmx : ./matlab/parsing/myformat.cmx \
+    ./matlab/translating/m_transl_to_scicoslab.cmx \
     ./matlab/translating/m_to_scicoslab.cmi
 ./translation/concat_list.cmi :
 ./translation/genr_utils.cmi : ./translation/instructions.cmi

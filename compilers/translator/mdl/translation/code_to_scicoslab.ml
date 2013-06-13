@@ -162,6 +162,14 @@ let comment_fmt fmt = function
 *)
 
 let print_matlab_script ppf script =
+
+(*prerr_endline (Printf.sprintf "print_matlab_script: \"%s\"" script);
+
+  let scicoslab_script =
+    M_to_scicoslab.translate script in
+
+prerr_endline (Printf.sprintf "scicoslab_script result: \"%s\"" scicoslab_script);*)
+
   Format.fprintf ppf "%a"
     print_scicoslab_value
     (Sv (M_to_scicoslab.translate script))
@@ -286,8 +294,8 @@ let print_scicoslab_mask_parameters ppf mask_params =
       (Si id, _var_code, { param_prompt = prompt; param_value = Sv v; }) =
     Format.fprintf ppf "params.%s.value = %a;@ "
       id print_matlab_script v;
-    Format.fprintf ppf "params.%s.prompt = %a"
-      id print_matlab_script prompt in
+    Format.fprintf ppf "params.%s.prompt = %s"
+      id prompt in
 
   let rec pr_bindings ppf = function
     | [] -> ()
@@ -553,6 +561,8 @@ let rec print_instruction ppf = function
       print_scicoslab_function_ident fun_id
       print_scicoslab_idents scicoslab_idents
   | Translate_matlab_script (id, msci) ->
+prerr_endline (Printf.sprintf "Translate_matlab_script %s" msci);
+
     Format.fprintf ppf
       "%a = %a"
       print_scicoslab_ident id

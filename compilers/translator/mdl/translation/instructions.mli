@@ -55,7 +55,8 @@ type param_mask_value = {
 
 type mask = {
   mask_title : string;
-  mask_params : (scicoslab_ident * Mdl_basics.natural * param_mask_value) list;
+  mask_params :
+    (scicoslab_ident * Mdl_basics.natural * param_mask_value) list;
 }
 ;;
 

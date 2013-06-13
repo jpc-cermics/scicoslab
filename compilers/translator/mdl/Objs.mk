@@ -342,12 +342,14 @@ $(MATLAB_DIR)/parsing/mtlb_ast_print.ml: $(MATLAB_DIR)/parsing/mtlb_ast.mli
 	$(CAML_GEN) $(MATLAB_DIR)/parsing/mtlb_ast.mli
 
 MATLAB_TRANSLATING_BYT_OBJS=\
- $(MATLAB_DIR)/translating/m_transl.cmo\
+ $(MATLAB_DIR)/translating/m_transl_to_nsp.cmo\
+ $(MATLAB_DIR)/translating/m_transl_to_scicoslab.cmo\
  $(MATLAB_DIR)/translating/m_to_nsp.cmo\
  $(MATLAB_DIR)/translating/m_to_scicoslab.cmo\
 
 MATLAB_TRANSLATING_CAML_FILES=\
- $(MATLAB_DIR)/translating/m_transl.mli\
+ $(MATLAB_DIR)/translating/m_transl_to_nsp.mli\
+ $(MATLAB_DIR)/translating/m_transl_to_scicoslab.mli\
  $(MATLAB_DIR)/translating/m_to_nsp.mli\
  $(MATLAB_DIR)/translating/m_to_scicoslab.mli\
  $(MATLAB_TRANSLATING_BYT_OBJS:.cmo=.ml)\

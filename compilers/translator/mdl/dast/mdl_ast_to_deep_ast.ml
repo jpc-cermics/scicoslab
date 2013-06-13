@@ -498,11 +498,14 @@ let deep_block_items blis =
       deep_ast_error (
         Printf.sprintf "spurious block type %S" bl_source_type)
     | Block_array _bl_array_description ->
-      deep_ast_error "spurious array description in block parameter defaults"
+      deep_ast_error
+        "spurious array description in block parameter defaults"
     | Block_object _ ->
-      deep_ast_error "spurious object description in block parameter defaults"
+      deep_ast_error
+        "spurious object description in block parameter defaults"
     | Block_system _bl_system_section ->
-      deep_ast_error "spurious system section in block parameter defaults"
+      deep_ast_error
+        "spurious system section in block parameter defaults"
     | Block_port bl_port ->
       loop fis (deep_block_port bl_port :: port_bodies) accu blis
     | Block_ports_description bl_ports_description ->
@@ -575,7 +578,8 @@ let deep_block_array_system blis =
     | Block_state _
     | Block_tag _
     | Block_default _
-    | Block_binding _ as bli -> loop ar_opt sy_opt obj_opt (bli :: accu) blis
+    | Block_binding _ as bli ->
+      loop ar_opt sy_opt obj_opt (bli :: accu) blis
   and check_array bl_array = function
     | None -> Some bl_array
     | Some _bl_ar -> deep_ast_error "block array defined twice"
@@ -617,7 +621,8 @@ let deep_block_body_elements deep_system blis =
 
 let deep_block_fields blis =
   match deep_block_type_name blis with
-  | (Some bl_type, Some bl_name, bl_sid_opt, src_ty_opt, src_bl_opt, blis) ->
+  | (Some bl_type, Some bl_name,
+     bl_sid_opt, src_ty_opt, src_bl_opt, blis) ->
     (bl_type, bl_name, bl_sid_opt, src_ty_opt, src_bl_opt, blis)
   | (None, _, _, _, _, _) ->
      deep_ast_error "missing block type"
@@ -680,7 +685,9 @@ let deep_block deep_system (Block blis) =
 let deep_annotation_fields ais =
 
   let rec loop name_opt sid_opt pos_opt fis facs accu = function
-  | [] -> (name_opt, sid_opt, pos_opt, List.rev fis, List.rev facs, List.rev accu)
+  | [] ->
+    (name_opt, sid_opt, pos_opt,
+     List.rev fis, List.rev facs, List.rev accu)
   | ai :: ais ->
     match ai with
     | Annotation_name name ->
@@ -695,7 +702,8 @@ let deep_annotation_fields ais =
         loop name_opt sid_opt pos_opt fis facs accu ais
     | Annotation_position pos ->
       if pos_opt = None then
-        loop name_opt sid_opt (Some (deep_annotation_position pos)) fis facs accu ais
+        loop name_opt sid_opt
+          (Some (deep_annotation_position pos)) fis facs accu ais
       else deep_ast_error "multiple annotation position definition"
     | Annotation_default annotation_default ->
       match annotation_default with
@@ -705,7 +713,8 @@ let deep_annotation_fields ais =
       | Tex_mode _
       | Vertical_alignment _
       | Click_fcn _ ->
-        loop name_opt sid_opt pos_opt fis facs (annotation_default :: accu) ais
+        loop name_opt sid_opt
+          pos_opt fis facs (annotation_default :: accu) ais
       | Font_and_color fac ->
         begin match fac with
         | Font_item fit ->
@@ -738,7 +747,8 @@ let deep_annotations annotations =
       | (Some "", _, _, _, _, _) ->
         Say.warning "an annotation without text was dropped";
         loop accu annotations
-      | (_, _, None, _, _, _) -> deep_ast_error "annotation position was missing"
+      | (_, _, None, _, _, _) ->
+        deep_ast_error "annotation position was missing"
       | (Some name, None, Some position, fis, facs, ads)
       | (Some name, Some _, Some position, fis, facs, ads) ->
         let deep_annotation =

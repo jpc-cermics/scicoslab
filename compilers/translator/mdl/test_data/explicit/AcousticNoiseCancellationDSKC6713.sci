@@ -436,7 +436,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [403, 325]);
    params = struct();
-       params.txt = "Denoising using LMS Algorithm";
+       params.txt = "''Denoising using LMS Algorithm''";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -444,7 +444,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [463, 155]);
    params = struct();
-       params.txt = "Switch Postion 0 = Straight Through";
+       params.txt = "''Switch Postion 0 = Straight Through''";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -452,7 +452,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [668, 210]);
    params = struct();
-       params.txt = "Switch Position 1 = LMS Signal Denoising";
+       params.txt = "''Switch Position 1 = LMS Signal Denoising''";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -561,7 +561,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [298, 253]);
    params = struct();
-       params.txt = "Acoustic Noise Cancellation for TI C6713 DSK";
+       params.txt = "''Acoustic Noise Cancellation for TI C6713 DSK''";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

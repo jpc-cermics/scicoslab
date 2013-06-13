@@ -171,18 +171,19 @@ let compile_annotations
 
   let rec loop accu = function
     | [] -> accu
-    |  {
+    | {
          explicit_annotation_name = annotation_name;
          explicit_annotation_position = deep_annotation_position;
          explicit_annotation_font = explicit_font;
          explicit_annotation_graphical = _explicit_font_and_colors;
          explicit_annotation_defaults = _explicit_annotation_defaults;
-       } :: annotations ->
+      } :: annotations ->
       assert (String.length annotation_name <> 0);
     let parameters =
       (Genr_utils.scicoslab_ident "txt",
        Mdl_translation.scicoslab_value_of_deep_value
-         (Deep_string annotation_name)), [
+         (Deep_string
+            (Mdl_translation.matlab_script_of_name annotation_name))), [
        (scicoslab_ident "font",
         scicoslab_value_of_deep_value (scicos_font_value explicit_font));
        (scicoslab_ident "siz",
@@ -799,10 +800,12 @@ and compile_model_body = function
       ssp_abs_tol = find_scicoslab_value "AbsTol";
       ssp_rel_tol = find_scicoslab_value "RelTol";
       ssp_tim_tol =
-        Mdl_translation.scicoslab_string_of_deep_value (Deep_string "auto");
+        Mdl_translation.scicoslab_string_of_deep_value
+         (Deep_string "auto");
       ssp_delta_t = final_simulation_time;
       ssp_rt_scale =
-        Mdl_translation.scicoslab_string_of_deep_value (Deep_string "0");
+        Mdl_translation.scicoslab_string_of_deep_value
+          (Deep_string "0");
       ssp_solver = find_scicoslab_value "Solver";
       ssp_max_step = find_scicoslab_value "MaxStep";
     } in

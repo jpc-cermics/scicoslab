@@ -58,6 +58,8 @@ val scicos_color : Mdl_deep_ast.deep_color -> Instructions.scicos_color
 ;;
 val scicoslab_string_of_deep_value : Mdl_deep_ast.deep_value -> Ident.ident
 ;;
+val matlab_script_of_name : string -> string;;
+
 val scicoslab_deep_binding : Mdl_deep_ast.deep_binding -> string
 ;;
 val scicoslab_value_of_deep_value :

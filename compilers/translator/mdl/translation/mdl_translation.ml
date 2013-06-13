@@ -14,7 +14,7 @@
 (* $Id$ *)
 
 (** From explicit syntax with splitting blocks and Scicos-style lines,
-   to real Scilab code.
+   to real Scicoslab code.
 *)
 
 open Mdl_deep_ast;;
@@ -143,6 +143,32 @@ let scicoslab_value_of_deep_value dv =
   Sv (scicoslab_string_of_deep_value dv)
 ;;
 
+let matlab_script_of_name =
+
+  let correct_string accu s =
+
+    let lim = String.length s - 1 in
+
+    let rec loop i =
+      if i <= lim then
+        (begin
+          match s.[i] with
+          | '\'' -> Buffer.add_string accu "\'\'"
+          | '\n' -> Buffer.add_string accu "\\n"
+          | c -> Buffer.add_char accu c
+         end;
+         loop (i + 1)) in
+
+      loop 0 in
+
+  (fun s ->
+   let accu = Buffer.create (String.length s + 2) in
+   Buffer.add_char accu '\'';
+   correct_string accu s;
+   Buffer.add_char accu '\'';
+   Buffer.contents accu)
+;;
+
 let scicos_evaluation_context ebp_table =
   let evaluation_context = Hash_table.values ebp_table in
   List.map
@@ -211,7 +237,8 @@ let set_block_tag translation_table block_name block_tag =
   let tbl = translation_table.table in
   if Hashtbl.mem tbl block_name then
     Say.fatal_error (
-      Printf.sprintf "block tag table: attempt to store %S twice" block_name);
+      Printf.sprintf
+        "block tag table: attempt to store %S twice" block_name);
   Hashtbl.add tbl block_name block_tag
 ;;
 
