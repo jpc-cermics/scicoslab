@@ -986,7 +986,7 @@ let deep_workspace_section wss =
   | Some [
       Wsdatasource_item _;
       (Wsdatasource_item _ | Wsmatfilename_item _ |
-       Wsmdlfiledata_item _);
+       Wssourcefilename_item _ | Wsmdlfiledata_item _);
     ] ->
     deep_ast_error (
        Printf.sprintf
@@ -1006,6 +1006,11 @@ let deep_workspace_section wss =
            Printf.sprintf
              "wrong workspace data specification, \
               duplicated file name item %S" s)
+      | Wssourcefilename_item s ->
+        deep_ast_error (
+           Printf.sprintf
+             "wrong workspace data specification, \
+              duplicated source file name item %S" s)
       | Wsmcode_item _ ->
         deep_ast_error (
            Printf.sprintf
@@ -1033,7 +1038,8 @@ let deep_workspace_section wss =
       Deep_code_workspace dcw; ]
   | Some [
       (Wsmcode_item _ | Wsmdlfiledata_item _);
-      (Wsdatasource_item _ | Wsmatfilename_item _ |
+      (Wsdatasource_item _ |
+       Wsmatfilename_item _ | Wssourcefilename_item _ |
        Wsmcode_item _ | Wsmdlfiledata_item _);
     ] ->
     deep_ast_error (
@@ -1044,7 +1050,8 @@ let deep_workspace_section wss =
   | Some [ Wsdatasource_item _; ] ->
       Say.warning "annotation without text was encountered";
       []
-  | Some [ (Wsmatfilename_item _ | Wsmcode_item _); ] ->
+  | Some [ (Wsmatfilename_item _ | Wssourcefilename_item _ |
+            Wsmcode_item _); ] ->
     deep_ast_error (
       Printf.sprintf
         "wrong workspace specification, \
@@ -1060,7 +1067,8 @@ let deep_workspace_section wss =
 
   | Some (
       ([] |
-       (Wsdatasource_item _ | Wsmatfilename_item _ |
+       (Wsdatasource_item _ |
+        Wsmatfilename_item _ | Wssourcefilename_item _ |
         Wsmcode_item _ | Wsmdlfiledata_item _) :: _)
        as l) ->
     deep_ast_error (

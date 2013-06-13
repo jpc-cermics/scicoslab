@@ -584,7 +584,7 @@ wsdata_section_item:
   | WSMATFILENAME STRING
     { Wsmatfilename_item $2 }
   | WSSOURCEFILENAME STRING
-    { Wsmatfilename_item $2 }
+    { Wssourcefilename_item $2 }
 ;
 
 /** Section library **/

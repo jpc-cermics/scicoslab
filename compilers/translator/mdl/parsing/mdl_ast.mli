@@ -415,6 +415,7 @@ and workspace_section_items = workspace_section_item list
 and workspace_section_item =
   | Wsdatasource_item of string
   | Wsmatfilename_item of string
+  | Wssourcefilename_item of string
   | Wsmcode_item of simple_value
   | Wsmdlfiledata_item of string
 ;;

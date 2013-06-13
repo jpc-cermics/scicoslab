@@ -114,7 +114,8 @@ let print_lexem ppf = function
   | ORIENTATION -> print_keyword ppf "Orientation"
   | OBJECT -> print_keyword ppf "Object"
   | OUTPORT -> print_keyword ppf "Outport"
-  | BLOCKINTERFACEPARAMETERS -> print_keyword ppf "BlockInterfaceParameters"
+  | BLOCKINTERFACEPARAMETERS ->
+    print_keyword ppf "BlockInterfaceParameters"
   | POINTS -> print_keyword ppf "Points"
   | PORT -> print_keyword ppf "Port"
   | PORTNUMBER -> print_keyword ppf "PortNumber"

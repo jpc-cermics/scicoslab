@@ -849,6 +849,9 @@ and print_workspace_section_item ppf = function
   | Mdl_ast.Wsmatfilename_item s ->
     Format.fprintf ppf "@[<1>%s@ " "Wsmatfilename_item";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Wssourcefilename_item s ->
+    Format.fprintf ppf "@[<1>%s@ " "Wssourcefilename_item";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
   | Mdl_ast.Wsmcode_item s ->
     Format.fprintf ppf "@[<1>%s@ " "Wsmcode_item"; print_simple_value ppf s;
     Format.fprintf ppf "%,@]"
