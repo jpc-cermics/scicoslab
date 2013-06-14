@@ -70,6 +70,13 @@ IV- Errors
 ================
 DONE
 ================
+Fatal error:  "identifier InitialOutput was not found in the block"
+in explicit/SysUpr.mdl
+================
+
+================
+DONE
+================
 Mask initialization must be included in the context (MaskInitialization).
 See in scilab version.
 In Tracking_ball mask initialization is not included in .sci.

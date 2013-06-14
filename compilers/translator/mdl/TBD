@@ -143,16 +143,11 @@ IV- Errors
 --------------------
 
 ================
-Fatal error:  "identifier InitialOutput was not found in the block"
-in explicit/SysUpr.mdl
-================
-
-================
 Other blocks such as Selector have also changed their parameters over time.
 TO BE DETAILED. WHICH PARAMETERS, IN WHICH MDL FILE ???
 ================
 
-IV- .Parser problems:
+V- Parser problems:
 
 ================
 PARTIALLY(?) DONE: it parses, but the new stuff is ignored.
@@ -200,6 +195,6 @@ Problem here:
   WSSourceFileName          "sldemo_tc_blocks_data.mat"
 ==============================================
 
-V- Misc. notes:
+VI- Misc. notes:
 - foto.mdl contains a few simscape components -> Nice demo
 - test_data/explicit_extras/sldemo_metro.mdl -> Algebraic loop detected
