@@ -163,16 +163,16 @@ let comment_fmt fmt = function
 
 let print_matlab_script ppf script =
 
-(*prerr_endline (Printf.sprintf "print_matlab_script: \"%s\"" script);
-
   let scicoslab_script =
-    M_to_scicoslab.translate script in
-
-prerr_endline (Printf.sprintf "scicoslab_script result: \"%s\"" scicoslab_script);*)
+    try M_to_scicoslab.translate script with
+    | x ->
+      prerr_endline
+        (Printf.sprintf "M_to_scicoslab failed for script: \"%s\"" script);
+      raise x in
 
   Format.fprintf ppf "%a"
     print_scicoslab_value
-    (Sv (M_to_scicoslab.translate script))
+    (Sv scicoslab_script)
 ;;
 
 let print_context ppf =

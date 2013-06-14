@@ -1,0 +1,441 @@
+M_to_scicoslab failed for script: "LMS Filter Inputs and Outputs"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/AcousticNoiseCancellation.sci] Error 2
+M_to_scicoslab failed for script: "drogue radius"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/aerial_recovery.sci] Error 2
+M_to_scicoslab failed for script: "[1 3 2 3]  "
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/aero_atc.sci] Error 2
+M_to_scicoslab failed for script: "Jet Commands"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/aero_dap3dof.sci] Error 2
+M_to_scicoslab failed for script: "hypot(u[1],u[2])"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/aero_guidance.sci] Error 2
+M_to_scicoslab failed for script: "(-1/(J/(R^2)+m))*(m*g*sin(u[3])-m*u[1]*(u[4])^2)"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/ballcl.sci] Error 2
+M_to_scicoslab failed for script: "(-1/(J/(R^2)+m))*(m*g*sin(u[3])-m*u[1]*(u[4])^2)"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/ballol.sci] Error 2
+M_to_scicoslab failed for script: "Ball position"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/BasketBallShot.sci] Error 2
+simport: fatal error Inheritance: defaults for block type Clock not found
+M_to_scicoslab failed for script: "DV(x)F(x)"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/bibo.sci] Error 2
+M_to_scicoslab failed for script: "Theta e"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/BLDC_speed_control.sci] Error 2
+M_to_scicoslab failed for script: "W actual"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/Chapt1_Ex3_Matlab_Simulink.sci] Error 2
+M_to_scicoslab failed for script: "exp(-u[1]^2/(2*0.0005))"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/crane_backup.sci] Error 2
+M_to_scicoslab failed for script: "m * g * Cr + 0.5 * rho * Cd * A * (u[1])^2 "
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/cruise_control.sci] Error 2
+M_to_scicoslab failed for script: "m * g * Cr + 0.5 * rho * Cd * A * (u[1])^2 "
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/cruise_ctrl.sci] Error 2
+simport: fatal error Inheritance: defaults for block type Demux not found
+M_to_scicoslab failed for script: "(Fc+30.0e6)*2*pi "
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/dc_2.sci] Error 2
+M_to_scicoslab failed for script: "u[1]*u[3]+(1.7320508*u[2]-u[1])*u[4]*0.5+(-u[1]-1.7320508*u[2])*u[5]*0.5"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/Detailed_PMSG_one_machine.sci] Error 2
+M_to_scicoslab failed for script: "Controle Linear"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/diagrama12_Digital_Observador.sci] Error 2
+M_to_scicoslab failed for script: "y1Lin x y1NLin
+y2Lin x y2NLin"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/diagrama3.sci] Error 2
+M_to_scicoslab failed for script: "scope 1"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/dstat_4leg.sci] Error 2
+M_to_scicoslab failed for script: "Couple
+ estimé
+/ couple"
+Fatal error: exception Mtlb_lexer.Error(_, _, _)
+make[1]: *** [explicit/DTC.sci] Error 2
+M_to_scicoslab failed for script: "Forward Euler"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/engine_cl_fixed_scaled.sci] Error 2
+M_to_scicoslab failed for script: "-181.3 + 379.36*u[1] + 21.91*u[1]/u[2] - (0.85*u[1]*u[1])/(u[2]*u[2]) + 0.26*u[3] - 0.0028*u[3]*u[3] "
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/engine_cl_tuned.sci] Error 2
+M_to_scicoslab failed for script: "-181.3 + 379.36*u[1] + 21.91*u[1]/u[2] - (0.85*u[1]*u[1])/(u[2]*u[2]) + 0.26*u[3] - 0.0028*u[3]*u[3] "
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/engine_ol.sci] Error 2
+M_to_scicoslab failed for script: "-181.3 + 379.36*u[1] + 21.91*u[1]/u[2] - (0.85*u[1]*u[1])/(u[2]*u[2]) + 0.26*u[3] - 0.0028*u[3]*u[3] "
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/EngineOL.sci] Error 2
+M_to_scicoslab failed for script: "u[1]*sqrt(u[2]/1.2)"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/example2.sci] Error 2
+M_to_scicoslab failed for script: "Act. Cmd."
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/f14_digital.sci] Error 2
+M_to_scicoslab failed for script: "Out phi"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/fpendulum.sci] Error 2
+M_to_scicoslab failed for script: "0.7             "
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/hopper.sci] Error 2
+M_to_scicoslab failed for script: "Random Carrier"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/inverter.sci] Error 2
+M_to_scicoslab failed for script: "Controller Output"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/KMU417ProcessCtrl8_PIDdemo1Bora.sci] Error 2
+M_to_scicoslab failed for script: "Scope y"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/Lab8Problem3.sci] Error 2
+M_to_scicoslab failed for script: "Scope -
+F"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/las1_6.sci] Error 2
+Fatal error: exception Parsing.Parse_error
+make[1]: *** [explicit/legonxtlib.sci] Error 2
+simport: fatal error Inheritance: configuration set section not found
+M_to_scicoslab failed for script: "8002378.186788814  "
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/Line_Flow_4lump_with_and_without_Acc.sci] Error 2
+M_to_scicoslab failed for script: "DV(x)f(x)"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/lyapunov.sci] Error 2
+M_to_scicoslab failed for script: "maxrecords "
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/meart_host_60.sci] Error 2
+M_to_scicoslab failed for script: "Anglular velocity"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/model3.sci] Error 2
+M_to_scicoslab failed for script: "192.38.56.117"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/mtlab_demo.sci] Error 2
+M_to_scicoslab failed for script: "Couple
+ estimé
+/ couple"
+Fatal error: exception Mtlb_lexer.Error(_, _, _)
+make[1]: *** [explicit/New_DTC.sci] Error 2
+M_to_scicoslab failed for script: "(u[1]/m - g*sin(u[3])*cos(u[3]) + l*power(u[2],2)*sin(u[3]))/(M/m + power(sin(u[3]),2))"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/penddemo.sci] Error 2
+M_to_scicoslab failed for script: "Commande
+(retour d'état)"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/Pendule_et_frottements_71.sci] Error 2
+M_to_scicoslab failed for script: "Commande
+(retour d'état)"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/Pendule_et_frottements.sci] Error 2
+M_to_scicoslab failed for script: "sin(u[1])"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/pendulum_without_control.sci] Error 2
+M_to_scicoslab failed for script: "Angle of
+ Pendulum"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/pen.sci] Error 2
+M_to_scicoslab failed for script: "-181.3 + 379.36*u[1] + 21.91*u[1]/u[2] - (0.85*u[1]*u[1])/(u[2]*u[2]) + 0.26*u[3] - 0.0028*u[3]*u[3] "
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/PILEngineCLwArduino_Rel.sci] Error 2
+M_to_scicoslab failed for script: "r et y"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/PredicteurSmith.sci] Error 2
+simport: fatal error Mdl_split: explicit branch without destination
+M_to_scicoslab failed for script: "65              "
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/Project2.sci] Error 2
+M_to_scicoslab failed for script: "% calculation of PV module parameters
+% limitation: constant temperature
+Ns = round(Voc/0.61); % default number of cells in series
+Vt = 26e-3; % thermal voltage
+G = Isc/1000; % irradiation to short-circuit current gain
+Vmpc = Vr/Ns; % cell voltage at rated Pmax
+Vocc = Voc/Ns; % cell open-circuit voltage
+Rmpp = Vmpc/Ir; % cell load resistance at Pmax
+%
+Rp = 100*Vocc/Isc; % initial value for Rp
+Vdm = Vocc; % initial value for Vdm
+%
+% iterative solution for model parameters: Io, Rs, Rp
+for i=1:10
+%
+ Idm = Isc - Ir - Vdm/Rp; % pn-junction (diode) current at MPP
+ Io = (Isc-Vocc/Rp)/(exp(Vocc/Vt)-1); % pn-junction reverse saturation current
+ Vdm = Vt*log(Idm/Io+1); % pn-junction (diode) voltage at MPP
+ Rs = (Vdm-Vmpc)/Ir; % cell series resistance
+ Rd = (Rmpp - Rs)*Rp/(Rp-Rmpp+Rs); % diode incremental resistance at MPP
+ Idm = Vt/Rd; % diode current at MPP based on incremental resistance
+ Rp = Vdm/(Isc-Ir-Idm); % cell parallel resistance
+%
+end
+%"
+Fatal error: exception Mtlb_lexer.Error(_, _, _)
+make[1]: *** [explicit/pv_array.sci] Error 2
+M_to_scicoslab failed for script: "% calculation of PV module parameters
+% limitation: constant temperature
+Ns = round(Voc/0.61); % default number of cells in series
+Vt = 26e-3; % thermal voltage
+G = Isc/1000; % irradiation to short-circuit current gain
+Vmpc = Vr/Ns; % cell voltage at rated Pmax
+Vocc = Voc/Ns; % cell open-circuit voltage
+Rmpp = Vmpc/Ir; % cell load resistance at Pmax
+%
+Rp = 100*Vocc/Isc; % initial value for Rp
+Vdm = Vocc; % initial value for Vdm
+%
+% iterative solution for model parameters: Io, Rs, Rp
+for i=1:10
+%
+ Idm = Isc - Ir - Vdm/Rp; % pn-junction (diode) current at MPP
+ Io = (Isc-Vocc/Rp)/(exp(Vocc/Vt)-1); % pn-junction reverse saturation current
+ Vdm = Vt*log(Idm/Io+1); % pn-junction (diode) voltage at MPP
+ Rs = (Vdm-Vmpc)/Ir; % cell series resistance
+ Rd = (Rmpp - Rs)*Rp/(Rp-Rmpp+Rs); % diode incremental resistance at MPP
+ Idm = Vt/Rd; % diode current at MPP based on incremental resistance
+ Rp = Vdm/(Isc-Ir-Idm); % cell parallel resistance
+%
+end
+%"
+Fatal error: exception Mtlb_lexer.Error(_, _, _)
+make[1]: *** [explicit/pv_characteristic.sci] Error 2
+M_to_scicoslab failed for script: "Carrier Recovery Signals"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/QAMx_Synchronization_DT.sci] Error 2
+M_to_scicoslab failed for script: "Carrier Recovery Signals"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/QAMx_Synchronization_Mixed_CT_DT.sci] Error 2
+M_to_scicoslab failed for script: "(0.2 * (360 / 1.296e6)) * (cos(u * 2 * pi * (512/360))) "
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/RCN829Encoder.sci] Error 2
+M_to_scicoslab failed for script: "All Out"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/RIOCPGDemo.sci] Error 2
+M_to_scicoslab failed for script: "Torque input "
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/robot_adaptive_control.sci] Error 2
+M_to_scicoslab failed for script: "controlo [N]"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/seg_dyn.sci] Error 2
+M_to_scicoslab failed for script: "u[1]*Thw+R0"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/simACC.sci] Error 2
+M_to_scicoslab failed for script: "Data Capture"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/SimpleParameterID.sci] Error 2
+M_to_scicoslab failed for script: "-u[1]-.5*u[2]*abs(u[2])"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/SimuComTempsMin.sci] Error 2
+M_to_scicoslab failed for script: "Commande continue"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/simul_univ_continu_71.sci] Error 2
+M_to_scicoslab failed for script: "Commande continue"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/simul_univ_continu.sci] Error 2
+M_to_scicoslab failed for script: "Commande
+ discrète"
+Fatal error: exception Mtlb_lexer.Error(_, _, _)
+make[1]: *** [explicit/simul_univ_discret.sci] Error 2
+M_to_scicoslab failed for script: "u[2]-(u[2]-u[3])*exp(-(pi*0.004*0.05*23.8)/(u[1]*1007))"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/sldemo_auto_climatecontrol.sci] Error 2
+M_to_scicoslab failed for script: "-181.3 + 379.36*u[1] + 21.91*u[1]/u[2] - (0.85*u[1]*u[1])/(u[2]*u[2]) + 0.26*u[3] - 0.0028*u[3]*u[3] "
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/sldemo_engine.sci] Error 2
+M_to_scicoslab failed for script: "-181.3 + 379.36*u[1] + 21.91*u[1]/u[2] - (0.85*u[1]*u[1])/(u[2]*u[2]) + 0.26*u[3] - 0.0028*u[3]*u[3] "
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/sldemo_enginewc.sci] Error 2
+M_to_scicoslab failed for script: "100             "
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/sldemo_flipflop.sci] Error 2
+M_to_scicoslab failed for script: "(1-tanh(4*(u[1]-14.6)))/2"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/sldemo_fuelsys.sci] Error 2
+M_to_scicoslab failed for script: "z (purple), za (blue) 
+& zb (yellow) (m)"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/sldemo_hydrod.sci] Error 2
+M_to_scicoslab failed for script: "(1/2*(u[3]^2 + u[4]^2) + g*(L-sqrt( L^2-u[1]^2-u[2]^2)))/TotalEnergy"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/sldemo_solvers.sci] Error 2
+M_to_scicoslab failed for script: "feature error2"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/sl_partitioned.sci] Error 2
+M_to_scicoslab failed for script: "Switching Signal1"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/switch_example.sci] Error 2
+M_to_scicoslab failed for script: "System output"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/switch_sim.sci] Error 2
+M_to_scicoslab failed for script: "u[2]*((((u[1]>lb)+(u[2]>=0))>0) * (((u[1]<ub)+(u[2]<=0))>0))"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/TanqueFuzzy02.sci] Error 2
+M_to_scicoslab failed for script: "Master Force Est."
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/teleoperator_exp.sci] Error 2
+M_to_scicoslab failed for script: "4.690836960098364e+001   "
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/ThreeTankModelIITBombay.sci] Error 2
+M_to_scicoslab failed for script: "Carrier Recovery Signals"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/timing_recovery_1.sci] Error 2
+M_to_scicoslab failed for script: "Symbol Clock
+and Data"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/timing_recovery_2Q.sci] Error 2
+M_to_scicoslab failed for script: "Specify via Dialog"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/Tracking_Ball.sci] Error 2
+M_to_scicoslab failed for script: "qd error"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/vloop_test.sci] Error 2
+M_to_scicoslab failed for script: "Scope 1"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/wahadlo_model.sci] Error 2
+M_to_scicoslab failed for script: "w-w*"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit/zueb2_ex6.sci] Error 2
+M_to_scicoslab failed for script: "[1 3 2 3]  "
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit_extras/aero_atc.sci] Error 2
+M_to_scicoslab failed for script: "Jet Commands"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit_extras/aero_dap3dof.sci] Error 2
+M_to_scicoslab failed for script: "hypot(u[1],u[2])"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit_extras/aero_guidance.sci] Error 2
+M_to_scicoslab failed for script: "hypot(u[1],u[2])"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit_extras/aero_radmod.sci] Error 2
+M_to_scicoslab failed for script: "u[1]+u[2]*sin(u[4])*tan(u[5])+u[3]*cos(u[4])*tan(u[5])"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit_extras/aerospace.sci] Error 2
+M_to_scicoslab failed for script: "1-2*(u[2]>u[1])"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit_extras/autopilot_plane.sci] Error 2
+M_to_scicoslab failed for script: "Bus Output"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit_extras/busdemo.sci] Error 2
+M_to_scicoslab failed for script: "Act. Cmd."
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit_extras/f14_digital.sci] Error 2
+M_to_scicoslab failed for script: "Angle of 
+Attack"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit_extras/f14.sci] Error 2
+M_to_scicoslab failed for script: "Compute always"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit_extras/fixpt_megmaFuncBlkhidden1.sci] Error 2
+M_to_scicoslab failed for script: "switch CounterBuiltInType
+case 1
+outDT = float('double');
+case 2
+outDT = float('single');
+case 3
+outDT = sint(8);
+case 4
+outDT = uint(8);
+case 5
+outDT = sint(16);
+case 6
+outDT = uint(16);
+case 7
+outDT = sint(32);
+case 8
+outDT = uint(32);
+end"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit_extras/fixpt_megmalib.sci] Error 2
+M_to_scicoslab failed for script: "Comparison 1"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit_extras/fxpdemo_filters.sci] Error 2
+M_to_scicoslab failed for script: "Analog Plant vs.
+Reference Input 1"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit_extras/fxpdemo_fpa.sci] Error 2
+M_to_scicoslab failed for script: "Lag Comparison"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit_extras/fxpdemo_lead_lag.sci] Error 2
+M_to_scicoslab failed for script: "Single edge"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit_extras/libsb2sl.sci] Error 2
+M_to_scicoslab failed for script: "100             "
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit_extras/logdemo.sci] Error 2
+M_to_scicoslab failed for script: "Variable
+Pulse Signal"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit_extras/msfcndemo_varpulse.sci] Error 2
+M_to_scicoslab failed for script: "(u[1]/m - g*sin(u[3])*cos(u[3]) + l*power(u[2],2)*sin(u[3]))/(Mcart/m + power(sin(u[3]),2))"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit_extras/penddemo.sci] Error 2
+M_to_scicoslab failed for script: "A+
+measurement"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit_extras/powerwindow02.sci] Error 2
+M_to_scicoslab failed for script: "A+
+measurement"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit_extras/powerwindow03.sci] Error 2
+M_to_scicoslab failed for script: "ideal Ia"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit_extras/powerwindowlibphys.sci] Error 2
+M_to_scicoslab failed for script: "1 2 3"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit_extras/prioritydemo.sci] Error 2
+simport: fatal error Inheritance: defaults for block type DiscreteTransferFcn not found
+M_to_scicoslab failed for script: "hypot(u[1],u[2])"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit_extras/simulink_extras.sci] Error 2
+simport: fatal error Inheritance: defaults for block type DiscreteTransferFcn not found
+M_to_scicoslab failed for script: "Angle of 
+Attack"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit_extras/sldemo_applyVarStruct.sci] Error 2
+M_to_scicoslab failed for script: "DC Current"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit_extras/sldemo_auto_carelec.sci] Error 2
+M_to_scicoslab failed for script: "u[2]-(u[2]-u[3])*exp(-(pi*0.004*0.05*23.8)/(u[1]*1007))"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit_extras/sldemo_auto_climatecontrol.sci] Error 2
+M_to_scicoslab failed for script: "u[2]-(u[2]-u[3])*exp(-(pi*0.004*0.05*23.8)/(u[1]*1007))"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit_extras/sldemo_auto_climate_elec.sci] Error 2
+Fatal error: exception Parsing.Parse_error
+make[1]: *** [explicit_extras/sldemo_concurrent_execution_controller_B.sci] Error 2
+Fatal error: exception Parsing.Parse_error
+make[1]: *** [explicit_extras/sldemo_concurrent_execution.sci] Error 2
+M_to_scicoslab failed for script: "-181.3 + 379.36*u[1] + 21.91*u[1]/u[2] - (0.85*u[1]*u[1])/(u[2]*u[2]) + 0.26*u[3] - 0.0028*u[3]*u[3] "
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit_extras/sldemo_engine.sci] Error 2
+M_to_scicoslab failed for script: "-181.3 + 379.36*u[1] + 21.91*u[1]/u[2] - (0.85*u[1]*u[1])/(u[2]*u[2]) + 0.26*u[3] - 0.0028*u[3]*u[3] "
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit_extras/sldemo_enginewc.sci] Error 2
+M_to_scicoslab failed for script: "100             "
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit_extras/sldemo_flipflop.sci] Error 2
+M_to_scicoslab failed for script: "3600            "
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit_extras/sldemo_foucault_vr.sci] Error 2
+M_to_scicoslab failed for script: "z (purple), za (blue) 
+& zb (yellow) (m)"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit_extras/sldemo_hydrod.sci] Error 2
+Fatal error: exception Parsing.Parse_error
+make[1]: *** [explicit_extras/sldemo_mdlref_counter_datamngt.sci] Error 2
+Fatal error: exception Parsing.Parse_error
+make[1]: *** [explicit_extras/sldemo_mdlref_fcncall_cntr.sci] Error 2
+M_to_scicoslab failed for script: "(1/2*(u[3]^2 + u[4]^2) + g*(L-sqrt( L^2-u[1]^2-u[2]^2)))/TotalEnergy"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit_extras/sldemo_solvers.sci] Error 2
+simport: fatal error Mdl_ast_to_deep_ast: in MDL file "explicit_extras/sldemo_tc_blocks.mdl", wrong workspace specification, looking for a code item as second element
+simport: fatal error Inheritance: configuration set section not found
+M_to_scicoslab failed for script: "++"
+Fatal error: exception Mtlb_syntaxerr.Error(_)
+make[1]: *** [explicit_P/features/masks/maskedSubsystem1.sci] Error 2
