@@ -2,8 +2,8 @@
 This file contains the next developments for Simulink import in three
 categories: new blocks to be added, enhancements and errors.
 
-I- Translation to Scicos add
-----------------------------
+I- Translation to Scicos additions
+----------------------------------
 
 UnaryMinus (PW)
 Bias,
@@ -139,108 +139,12 @@ Integral block when using state output must become a superblock.
 Add those enhancements in genr_integral.ml.
 ================
 
-================
-DONE
-================
-=================
-TO BE DETAILED. IN WHICH MDL FILE ???  -> explicit/sldemo_hydrod.mdl
-================
-Reference blocktype produces an empty superblock with no info in
-context. Example:
-    Block {
-      BlockType         Reference
-      Name              "Valve/Cylinder/Piston\n Force Assembly 1"
-      Ports             [4, 3]
-      Position          [168, 330, 227, 465]
-      Orientation       "up"
-      BackgroundColor   "[0.294118, 0.592157, 0.772549]"
-      NamePlacement     "alternate"
-      SourceBlock       "hydlib/Valve//Cylinder//Piston Force Assembly"
-      SourceType        "ValveCylinderPistonForceAssy"
-      ShowPortLabels    "FromPortIcon"
-      SystemSampleTime  "-1"
-      FunctionWithSeparateData off
-      RTWMemSecFuncInitTerm   "Inherit from model"
-      RTWMemSecFuncExecute    "Inherit from model"
-      RTWMemSecDataConstants  "Inherit from model"
-      RTWMemSecDataInternal   "Inherit from model"
-      RTWMemSecDataParameters "Inherit from model"
-      C1              "C1"
-      Ac              "Ac"
-      Cd              "Cd"
-      rho             "rho"
-      V30             "V30"
-      beta            "Beta"
-      p30             "9.81*M/2/Ac"
-      assemblyName    "forceLeft"
-    }
-
-================
-DONE
-================
-================
-IN WHICH MDL FILE ??? -> explicit/sldemo_tank.mdl
-================
-Same for S-Function. Example:
-        Block {
-          BlockType     "S-Function"
-          Name          "S-Function"
-          Ports         [1]
-          Position      [315, 50, 405, 80]
-          FunctionName  "sldemo_tanksfun"
-          Parameters    "inflow,outflow,lolim,hilim,area"
-          EnableBusSupport off
-        }
-================
-
-III- Errors
+IV- Errors
 --------------------
 
 ================
-DONE
-================
-Mask initialization must be included in the context (MaskInitialization).
-See in scilab version.
-In Tracking_ball mask initialization is not included in .sci.
-================
-
-================
-Mask initialization is not converted to scilab string. For example in
-explicit/dcmotor.sci we find:
-   ctx = ...
-         "Kt=Kt;\nKe=Kt;\nL=L;\nR=R;\nB=B;\nJ=J;";
-   tmp_diag = set_diagram_context (tmp_diag, ctx);
-The \n in the string breaks the evaluation of the string. The function
-set_diagram_context must use the matlab importer to handle this?
-
-We do use: M_to_scicoslab.translate script; unfortunately this function is
-still identity!
-================
-
-================
-Fatal error:  "identifier InitialOutput was not found in the block" in SysUpr.mdl
-================
-
-================
-DONE
-================
-$ ./show_schema.sh ../test_data/explicit/HalfCarSuspensionModel02.mdl
-Includes are found in ./../test_data/
-simport warning: OutDataTypeStr was not found in the block parameters, using default ("Inherit" mode)
-simport: fatal error, identifier Table was not found in the block list of arguments
-Fatal error: exception Failure("identifier Table was not found in the block list of arguments")
-================
-
-================
-DONE
-================
-================
-TO BE DETAILED. IN WHICH MDL FILE ??? -> explicit_extras/simulink.mdl
-================
-Lookup block type used to have a parameter named OutputValues. This has
-changed to Table, so old mdl files refer to OutputValues which no longer
-exists. A solution to support both would be to test the presence of these
-parameters in the genr_lookup and translate accordingly.
+Fatal error:  "identifier InitialOutput was not found in the block"
+in explicit/SysUpr.mdl
 ================
 
 ================
@@ -248,63 +152,7 @@ Other blocks such as Selector have also changed their parameters over time.
 TO BE DETAILED. WHICH PARAMETERS, IN WHICH MDL FILE ???
 ================
 
-================
-DONE
-================
-The "tag" scicos parameter in blocks Goto (from file Tracking_Ball.mdl), From
-(from file Tracking_Ball.mdl) and GotoTagVisibility (from file
-Tracking_Ball.mdl) comes from the Simulink parameter "GotoTag" in
-Genr_aliases.ml. But "tag" must be placed inside double-quotes. For example
-if the GotoTag is V then tag must be "V". Need a function encapsulate the
-parameter from Simulink into double-quotes.
-================
-
-================
-DONE
-================
-Block type InportShadow should be supported. Example in sldemo_hardstop.mdl.
-================
-
 IV- .Parser problems:
-
-================
-DONE
-==============================================
-- test_data/explicit/engine_cl_fixed_scaled.mdl. Parser breaks.
-==============================================
-
-================
-DONE
-==============================================
-- test_data/explicitextras/sldemo_househeat.mdl   (same for sldemo_hydrod.mdl sldemo_radar.mdl sldemo_tc_blocks.mdl...)
-The problem seems to be the sequence:
-
-  ExplicitPartitioning          off
-  WSDataSource          "MATLAB Code"
-  WSMATLABCode          "% load initial conditions and physical properties from file\n\nsldemo_househeat_data"
-==============================================
-
-================
-DONE
-==============================================
-- mdl/test_data/explicitextras/sldemo_fuelsys.mdl. Parser breaks.
-Problem is
-   Annotation {
-      SID                      "211"
-      Name                      "?"
-      Tag                      "DemoInfo"
-      Position                      [43, 299]
-
-Tag in Annotation is not supported.
-==============================================
-
-================
-DONE
-==============================================
-Version 8 issues:
-- test_data/explicit/lego_selfbalance.mdl is version 8.0. Parser breaks.
-- test_data/explicit/legonxtlib.mdl is version 8.0 (library). Parser breaks.
-==============================================
 
 ================
 PARTIALLY(?) DONE: it parses, but the new stuff is ignored.
@@ -319,12 +167,6 @@ PARTIALLY(?) DONE: it parses and compile, but the new stuff is ignored.
 ==============================================
 test_data/explicit/modell_flistank_mdl.mdl
 Issue with Matlab function: interesting to investigate
-==============================================
-
-================
-DONE
-==============================================
-test_data/explicit/UMN_UAV_lab_lib.mdl
 ==============================================
 
 => Gives configuration set section not found.
@@ -344,68 +186,10 @@ test_data/explicit/FxLMS_SC_IRTest.mdl
 unknown blocktype Unbuffer?
 ==============================================
 
-================
-PARTIALLY(?) DONE: MATStruct description still not implemented.
-==============================================
-test_data/explicit_extras/f14autopilot.mdl
-==============================================
-
-================
-DONE
-==============================================
-test_data/explicit_extras/fixpt3p1.mdl
-Unknonwn blocktype DataTypeDuplicate?
-==============================================
-
-================
-PARTIALLY(?) DONE: MATStruct description still not implemented.
-==============================================
-test_data/explicit_extras/simulink.mdl
-Unknonwn blocktype ArithShift and more...
-DONE BUT other parsing issues
-==============================================
-
 ==============================================
 test_data/explicit_extras/simulink3.mdl
 simport: fatal error Inheritance: defaults for block type DiscreteTransferFcn not found
 library issue?
-==============================================
-
-================
-DONE
-==============================================
-test_data/explicit_extras/sl_subsys_fcncall11.mdl
-Unknonwn blocktype FunctionCallSplit
-==============================================
-
-================
-DONE
-==============================================
-test_data/explicit_extras/sldemo_bounce.mdl
-Unknonwn blocktype SecondOrderIntegrator
-==============================================
-
-================
-DONE
-==============================================
-test_data/explicit_extras/sldemo_bus_arrays.mdl
-Unknonwn blocktype ForEach
-==============================================
-
-================
-PARTIALLY(?) DONE: MATStruct description still not implemented.
-==============================================
-test_data/explicit_extras/sldemo_mdlref_variants.mdl
-Model variants ; intéressant !
-==============================================
-
-================
-DONE
-================
-State binding in blocks is a regular parameter.
-==============================================
-test_data/explicit_extras/slprimes.mdl
-Unexpected Tag?
 ==============================================
 
 ==============================================
