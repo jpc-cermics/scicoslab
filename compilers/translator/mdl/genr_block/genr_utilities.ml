@@ -57,10 +57,14 @@ let fatal_error_with_info genr_info err =
 
 (** {6 Simulink value retrieving and convertion functions} *)
 
-let exists_argument genr_info ident = Hashtbl.mem genr_info.block_arguments ident;;
-let exists_parameter genr_info ident = Hashtbl.mem genr_info.block_bindings ident;;
+let exists_argument genr_info ident =
+  Hashtbl.mem genr_info.block_arguments ident
+;;
+let exists_parameter genr_info ident =
+  Hashtbl.mem genr_info.block_bindings ident
+;;
 
-let raw_get_value genr_info =
+let raw_get_argument_value genr_info =
 (*
  fun ident ->
   let v = Hashtbl.find genr_info.block_arguments ident in
@@ -75,7 +79,7 @@ let raw_get_value genr_info =
 let raw_get_parameter_value genr_info =
 (*
  fun ident ->
-  let v = Hashtbl.find genr_info.block_arguments ident in
+  let v = Hashtbl.find genr_info.block_bindings ident in
   v.Binding.bound_value
 *)
   let bindings = Hash_table.bindings genr_info.block_bindings in
@@ -100,8 +104,8 @@ let string_of_explicit_block_type ebt =
   Buffer.contents b
 ;;
 
-let get_value genr_info ident =
-  try raw_get_value genr_info ident with
+let get_argument_value genr_info ident =
+  try raw_get_argument_value genr_info ident with
   | Not_found ->
     fatal_error_with_info genr_info
       (Printf.sprintf
@@ -182,56 +186,56 @@ let scicos_int_vector ident dv =
   Array.map (scicos_int ident) v
 ;;
 
-let raw_get_value_string genr_info ident =
-  scicos_string ident (raw_get_value genr_info ident)
+let raw_get_argument_value_string genr_info ident =
+  scicos_string ident (raw_get_argument_value genr_info ident)
 ;;
 
 let raw_get_parameter_value_string genr_info ident =
   scicos_string ident (raw_get_parameter_value genr_info ident)
 ;;
 
-let raw_get_value_bool genr_info ident =
-  scicos_bool ident (raw_get_value genr_info ident)
+let raw_get_argument_value_bool genr_info ident =
+  scicos_bool ident (raw_get_argument_value genr_info ident)
 ;;
 
-let raw_get_value_int genr_info ident =
-  scicos_int ident (raw_get_value genr_info ident)
+let raw_get_argument_value_int genr_info ident =
+  scicos_int ident (raw_get_argument_value genr_info ident)
 ;;
 
-let raw_get_value_float genr_info ident =
-  scicos_float ident (raw_get_value genr_info ident)
+let raw_get_argument_value_float genr_info ident =
+  scicos_float ident (raw_get_argument_value genr_info ident)
 ;;
 
-let raw_get_value_int_vector genr_info ident =
-  scicos_int_vector ident (raw_get_value genr_info ident)
+let raw_get_argument_value_int_vector genr_info ident =
+  scicos_int_vector ident (raw_get_argument_value genr_info ident)
 ;;
 
-let get_value_string genr_info ident =
-  scicos_string ident (get_value genr_info ident)
+let get_argument_value_string genr_info ident =
+  scicos_string ident (get_argument_value genr_info ident)
 ;;
 
 let get_parameter_value_string genr_info ident =
   scicos_string ident (get_parameter_value genr_info ident)
 ;;
 
-let get_value_bool genr_info ident =
-  scicos_bool ident (get_value genr_info ident)
+let get_argument_value_bool genr_info ident =
+  scicos_bool ident (get_argument_value genr_info ident)
 ;;
 
-let get_value_int genr_info ident =
-  scicos_int ident (get_value genr_info ident)
+let get_argument_value_int genr_info ident =
+  scicos_int ident (get_argument_value genr_info ident)
 ;;
 
-let get_value_float genr_info ident =
-  scicos_float ident (get_value genr_info ident)
+let get_argument_value_float genr_info ident =
+  scicos_float ident (get_argument_value genr_info ident)
 ;;
 
-let get_value_int_vector genr_info ident =
-  scicos_int_vector ident (get_value genr_info ident)
+let get_argument_value_int_vector genr_info ident =
+  scicos_int_vector ident (get_argument_value genr_info ident)
 ;;
 
 let get_relop genr_info relop =
-  match get_value_string genr_info relop with
+  match get_argument_value_string genr_info relop with
   | "==" -> "0"
   | "~=" -> "1"
   | "<" -> "2"
@@ -373,7 +377,7 @@ let add_event_link_in_scsm0 = add_event_link Genr_utils.scsm0
 
 let get_zero_crossing genr_info =
   let zero_cross =
-    try raw_get_value_bool genr_info "ZeroCross" with
+    try raw_get_argument_value_bool genr_info "ZeroCross" with
     | Not_found ->
       warning_with_info genr_info
         "ZeroCross was not found in the block arguments,\
@@ -384,10 +388,10 @@ let get_zero_crossing genr_info =
 
 let get_out_data_type genr_info =
   let out_data_type_str =
-    try raw_get_value genr_info "OutDataTypeStr" with
+    try raw_get_argument_value genr_info "OutDataTypeStr" with
     | Not_found ->
 (* FIXME *)
-      try raw_get_value genr_info "OutDataTypeStr" with
+      try raw_get_argument_value genr_info "OutDataTypeStr" with
       | Not_found ->
         warning_with_info genr_info
           "OutDataTypeStr was not found in the block arguments,\
@@ -398,9 +402,9 @@ let get_out_data_type genr_info =
 
 let get_sample_time genr_info =
   let sample_time =
-    try raw_get_value_string genr_info "SampleTime" with
+    try raw_get_argument_value_string genr_info "SampleTime" with
     | Not_found ->
-      try raw_get_value_string genr_info "tsamp" with
+      try raw_get_argument_value_string genr_info "tsamp" with
       | Not_found ->
         warning_with_info genr_info
           "SampleTime nor tsamp was found in the block arguments,\
@@ -411,7 +415,7 @@ let get_sample_time genr_info =
 
 let get_saturation genr_info =
   let saturation =
-    try raw_get_value_bool genr_info "SaturateOnIntegerOverflow" with
+    try raw_get_argument_value_bool genr_info "SaturateOnIntegerOverflow" with
     | Not_found ->
       warning_with_info genr_info
         "SaturateOnIntegerOverflow was not found in the block arguments,\
@@ -589,6 +593,7 @@ type scicos_block_argument = Scicos_arg of string;;
 
 type scicos_block_value =
   | Simulink_arg of string
+  | Simulink_arg_aliases of string list
   | Simulink_arg_string of string
   | Simulink_arg_bool of string
   | Simulink_arg_int of string
@@ -615,15 +620,35 @@ let get_scicos_block_value genr_info =
 
   let rec get_block_value = function
     | Simulink_arg arg ->
-      Mdl_translation.scicoslab_string_of_deep_value (get_value genr_info arg)
+      Mdl_translation.scicoslab_string_of_deep_value
+        (get_argument_value genr_info arg)
+    | Simulink_arg_aliases args ->
+      let v =
+        let rec loop arg_flag = function
+        | [] ->
+          if arg_flag then loop false args else
+          let args = String.concat ", " args in
+          fatal_error_with_info genr_info
+            (Printf.sprintf
+               "none of %s arguments where found in block."
+               args)
+        | arg :: args ->
+          try
+            if arg_flag
+            then raw_get_argument_value genr_info arg
+            else raw_get_parameter_value genr_info arg
+          with
+          | Not_found -> loop arg_flag args in
+        loop true args in
+      Mdl_translation.scicoslab_string_of_deep_value v
     | Simulink_arg_string arg ->
-      scicos_out_string (get_value_string genr_info arg)
+      scicos_out_string (get_argument_value_string genr_info arg)
     | Simulink_arg_bool arg ->
-      scicos_out_bool (get_value_bool genr_info arg)
+      scicos_out_bool (get_argument_value_bool genr_info arg)
     | Simulink_arg_int arg ->
-      scicos_out_int (get_value_int genr_info arg)
+      scicos_out_int (get_argument_value_int genr_info arg)
     | Simulink_arg_float arg ->
-      scicos_out_float (get_value_float genr_info arg)
+      scicos_out_float (get_argument_value_float genr_info arg)
     | Simulink_arg_sample_time ->
       get_sample_time genr_info
     | Simulink_arg_out_data_type ->
@@ -961,6 +986,12 @@ let new_super_block () =
   let block_id = Mdl_translation.new_genr_block_ident () in
   scsm_id, block_id
 ;;
+
+
+let get_value_string = get_argument_value_string;;
+let get_value_bool = get_argument_value_bool;;
+let get_value_int = get_argument_value_int;;
+let get_value_int_vector = get_argument_value_int_vector;;
 
 (*
  Local Variables:

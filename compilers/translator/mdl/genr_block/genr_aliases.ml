@@ -460,7 +460,8 @@ add_scicos_translation
   (simulink_block_type Mdl_block_types.TransportDelay)
   [
     (Scicos_arg "T", Simulink_arg "DelayTime");
-    (Scicos_arg "init", Simulink_arg "InitialOutput");
+    (Scicos_arg "init",
+     Simulink_arg_aliases [ "InitialOutput"; "InitialInput"; ]);
     (Scicos_arg "N", Simulink_arg "BufferSize");
   ]
   []
