@@ -180,22 +180,20 @@ lexpr2 :  sep1 lsep       {  ($2) }
 lexpr3:
   | expr                   { [$1] }
   | expr1                  { [$1] }
-/*  | WCMD
+  | WCMD
     {
      let (a,b,c)= $1 in
-     (mk (Expr(mk (WordListCmd((mk a),b)))))::[ (mk (Sep(c)))]
+     (mk (Expr(mk (WordListCmd(mk a,mk b)))))::[ (mk (Sep(mk c)))]
     }
   | lexpr3 WCMD
     {
      let (a,b,c)= $2 in
-     ((mk (Expr(mk (WordListCmd(a,b)))))::[ (mk (Sep(c)))]) @ $1
+     ((mk (Expr(mk (WordListCmd(mk a,mk b)))))::[ (mk (Sep(mk c)))]) @ $1 
     }
-*/
   | lexpr3 sep1 expr       { $3 :: ($2 @ $1) }
   | lexpr3 sep1 expr1      { $3 :: ($2 @ $1) }
-/*  | lexpr3 sep1 WCMD       { let (a,b,_)= $3 in
-                                   (mk Expr(mk (WordListCmd(a,b)))) :: ($2 @ $1) }
-*/
+  | lexpr3 sep1 WCMD       { let (a,b,_)= $3 in
+                                   (mk (Expr(mk (WordListCmd(mk a,mk b))))) :: ($2 @ $1) }
   | lexpr3 expr1           { $2 :: (mk (Sep(mk Sep_None))) :: $1 }
 ;
 
@@ -212,14 +210,17 @@ sep1:
 
 lsep :
   | NEWLINE {  [] }
-/*  | NEWLINE_WCMD { let (a,b,_) = $1 in [[Exprsep(WordListCmd(a,b),Newline)]] } */
+  | NEWLINE_WCMD 
+      { 
+	let (a,b,_) = $1 in 
+        [mk [mk (Exprsep(mk (WordListCmd(mk a,mk b)),mk Newline))]] 
+      } 
   | lsep NEWLINE { $1 }
-/*  | lsep NEWLINE_WCMD
+  | lsep NEWLINE_WCMD
     {
      let (a,b,_) = $2 in
-     [Exprsep(WordListCmd(a,b),Newline)]:: $1
+     mk [mk (Exprsep(mk (WordListCmd(mk a,mk b)),mk Newline))]:: $1
    }
-*/
 ;
 
 /* a line expression : ie a list of expression separated by comma semicolum
