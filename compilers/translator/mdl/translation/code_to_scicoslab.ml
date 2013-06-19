@@ -164,6 +164,8 @@ let comment_fmt fmt = function
 let print_matlab_script ppf script =
 
   let scicoslab_script =
+    prerr_endline
+      (Printf.sprintf "M_to_scicoslab script: \"%s\"" script);
     try M_to_scicoslab.translate script with
     | x ->
       prerr_endline
@@ -275,8 +277,17 @@ let print_workspace ppf workspace =
 
 let print_scicoslab_block_parameters ppf scicos_block_parameters =
   let print_binding ppf (Si id, Sv v) =
-    Format.fprintf ppf "params.%s = %a"
-      id print_matlab_script v in
+    prerr_endline (Printf.sprintf 
+		     "-->M_to_scicoslab from print_scicoslab_block_parameters \"%s\"" id);
+    if id = "%exx" || id = "nom" then
+      Format.fprintf ppf "params.%s = %a"
+	id print_scicoslab_value (Sv v) 
+    else
+      Format.fprintf ppf "params.%s = %a"
+	id print_matlab_script v ;
+    prerr_endline (Printf.sprintf 
+		     "<--M_to_scicoslab from print_scicoslab_block_parameters \"%s\"" id)
+  in
 
   let rec pr_bindings ppf = function
     | [] -> ()
@@ -292,8 +303,18 @@ let print_scicoslab_block_parameters ppf scicos_block_parameters =
 let print_scicoslab_mask_parameters ppf mask_params =
   let print_binding ppf
       (Si id, _var_code, { param_prompt = prompt; param_value = Sv v; }) =
-    Format.fprintf ppf "params.%s.value = %a;@ "
-      id print_matlab_script v;
+    prerr_endline "M_to_scicoslab from print_scicoslab_mask_parameters";
+    prerr_endline (Printf.sprintf 
+		     "-->M_to_scicoslab from print_scicoslab_mask_parameters \"%s\"" id);
+
+    if id = "IntegratorMethod" || id = "IPadd" then
+      Format.fprintf ppf "params.%s = %a"
+	id print_scicoslab_value (Sv v) 
+    else
+      Format.fprintf ppf "params.%s.value = %a;@ "
+	id print_matlab_script v;
+    prerr_endline (Printf.sprintf 
+		     "<--M_to_scicoslab from print_scicoslab_mask_parameters \"%s\"" id);
     Format.fprintf ppf "params.%s.prompt = %s"
       id prompt in
 
@@ -561,8 +582,7 @@ let rec print_instruction ppf = function
       print_scicoslab_function_ident fun_id
       print_scicoslab_idents scicoslab_idents
   | Translate_matlab_script (id, msci) ->
-prerr_endline (Printf.sprintf "Translate_matlab_script %s" msci);
-
+      prerr_endline (Printf.sprintf "Translate_matlab_script %s" msci);
     Format.fprintf ppf
       "%a = %a"
       print_scicoslab_ident id
