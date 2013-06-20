@@ -593,7 +593,8 @@ let rec compile_blocks table system_location index system_funs blocks =
    Put it another way: a Reference block should not have
    an explicit_block_system field. This would simplify this code and some
    other parts of the translator and should be enforced by the mdl_deep_ast
-   type definition reflecting the distinct bodies for Reference and Regular blocks.
+   type definition reflecting the distinct bodies for Reference and Regular
+   blocks.
 *)
         | Explicit_block_reference {
             explicit_block_ref_name = block_name;
