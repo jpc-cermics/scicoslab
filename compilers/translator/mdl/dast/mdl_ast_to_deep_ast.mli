@@ -23,7 +23,8 @@ val deep_font : Mdl_basics.font -> Mdl_deep_ast.deep_font
 ;;
 
 val default_deep_ports_description :
-  Mdl_basics.natural -> Mdl_basics.natural -> Mdl_deep_ast.deep_ports_description
+  Mdl_basics.natural -> Mdl_basics.natural ->
+  Mdl_deep_ast.deep_ports_description
 ;;
 
 val mdl_file_to_deep_ast : Mdl_ast.mdl_file -> Mdl_deep_ast.deep_mdl_file

@@ -175,8 +175,6 @@ and deep_mask_defaults = deep_bindings
 and deep_mask_parameter_defaults = deep_bindings
 ;;
 
-
-
 type deep_model_defaults = {
   deep_model_block_defaults : deep_block_defaults;
   deep_model_block_parameter_defaults : deep_block_parameter_defaults list;
