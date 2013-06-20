@@ -182,7 +182,8 @@ function scsm = subsystem_0 ()
        params.per = "200";
        params.N = "15";
        params.heritance = "1";
-       params.nom = "Output\nComparison";
+       params.nom = "Output...
+Comparison";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -191,7 +192,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Output\nComparison");
+   blk = set_block_ident (blk, "Output...
+Comparison");
    blk = set_block_origin (blk, [975, 276]);
    blk = set_block_size (blk, [30, 68]);
    blk = set_block_theta (blk, 0);
@@ -464,7 +466,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Zero-Order\nHold");
+   blk = set_block_ident (blk, "Zero-Order...
+Hold");
    blk = set_block_origin (blk, [100, 276]);
    blk = set_block_size (blk, [35, 38]);
    blk = set_block_theta (blk, 0);
@@ -498,7 +501,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [512, 20]);
    params = struct();
-       params.txt = "''Copyright 2005-2009 The MathWorks, Inc.''";
+       params.txt = "Copyright 2005-2009 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -510,7 +513,7 @@ fxpdemo_preconvert = set_final_time (fxpdemo_preconvert, "200.0");
 tol = [ "auto"; "1e-3"; "auto"; "200.0"; "0"; "FixedStepDiscrete"; "auto" ];
 fxpdemo_preconvert = set_solver_parameters (fxpdemo_preconvert, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 200.0"];
+      ["_final_simulation_time = 200.0"];
 fxpdemo_preconvert = set_model_workspace (fxpdemo_preconvert, wks);
 
 fxpdemo_preconvert = evaluate_model (fxpdemo_preconvert, %scicos_context);

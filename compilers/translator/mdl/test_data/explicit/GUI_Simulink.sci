@@ -46,7 +46,7 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//FunctionName = ""mysfun"""];
+         [// FunctionName = "mysfun"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -98,7 +98,7 @@ GUI_Smulink = set_final_time (GUI_Smulink, "Inf");
 tol = [ "auto"; "1e-3"; "auto"; "Inf"; "0"; "VariableStepDiscrete"; "auto" ];
 GUI_Smulink = set_solver_parameters (GUI_Smulink, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = Inf"];
+      ["_final_simulation_time = Inf"];
 GUI_Smulink = set_model_workspace (GUI_Smulink, wks);
 
 GUI_Smulink = evaluate_model (GUI_Smulink, %scicos_context);

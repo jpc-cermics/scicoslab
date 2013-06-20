@@ -363,7 +363,7 @@ TRANSLATION_BYT_OBJS=\
  $(TRANSLATION_DIR)/genr_utils.cmo\
  $(TRANSLATION_DIR)/genr_block.cmo\
  $(TRANSLATION_DIR)/mdl_translation.cmo\
- $(TRANSLATION_DIR)/mdl_to_scicos.cmo\
+ $(TRANSLATION_DIR)/model_to_code.cmo\
  $(TRANSLATION_DIR)/mdl_to_code.cmo\
  $(TRANSLATION_DIR)/code_to_scicoslab.cmo\
  $(TRANSLATION_DIR)/code_to_nsp.cmo\
@@ -373,7 +373,7 @@ TRANSLATION_CAML_FILES=\
  $(TRANSLATION_DIR)/genr_utils.mli\
  $(TRANSLATION_DIR)/genr_block.mli\
  $(TRANSLATION_DIR)/mdl_translation.mli\
- $(TRANSLATION_DIR)/mdl_to_scicos.mli\
+ $(TRANSLATION_DIR)/model_to_code.mli\
  $(TRANSLATION_DIR)/mdl_to_code.mli\
  $(TRANSLATION_DIR)/code_to_scicoslab.mli\
  $(TRANSLATION_DIR)/code_to_nsp.mli\

@@ -252,34 +252,36 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "SignalViewerScope");
    ctx = ...
-         ["//Location = ""3872421637933""";
-         "//SaveName = ""ScopeData""";
-         "//RefreshTime = ""0.035000""";
-         "//YMin = ""-5~-5~-5""";
-         "//ShowDataMarkers = ""0""";
-         "//ZoomMode = ""on""";
-         "//SampleTime = ""0""";
-         "//IOType = ""viewer""";
-         "//LegendLocations = ""1150.3333      604.66667             79      51.666667\n1143.3333      405.33333             86             36\n1159.3333      190.33333             70             36""";
-         "//AxesTitles = ""list (""""axes1"""", %<SignalLabel>; """"axes2"""", %<SignalLabel>; """"axes3"""", %<SignalLabel>)""";
-         "//Floating = ""0""";
-         "//LimitDataPoints = ""1""";
-         "//ModelBased = ""0""";
-         "//TickLabels = ""OneTimeTick""";
-         "//NumInputPorts = ""3""";
-         "//Disabled = ""0""";
-         "//SaveToWorkspace = ""0""";
-         "//TimeRange = ""auto""";
-         "//ScrollMode = ""1""";
-         "//YMax = ""5~5~5""";
-         "//DataFormat = ""Array""";
-         "//MaxDataPoints = ""7500""";
-         "//Decimation = ""1""";
-         "//IOSignalStrings = ""list (""""set0ParseKeys"""", 6,7,10; """"set0Sigs"""", Sum:o1Step:o1Process:o1; """"set1ParseKeys"""", 13,5; """"set1Sigs"""", Integrator:o1Kp:o1; """"set2ParseKeys"""", 13,7; """"set2Sigs"""", Saturation:o1Sum2:o1)""";
-         "//Grid = ""on""";
-         "//ShowLegends = ""1""";
-         "//SampleInput = ""0""";
-         "//Open = ""0"""];
+         [// Location = "3872421637933";
+         // SaveName = "ScopeData";
+         // RefreshTime = "0.035000";
+         // YMin = "-5~-5~-5";
+         // ShowDataMarkers = "0";
+         // ZoomMode = "on";
+         // SampleTime = "0";
+         // IOType = "viewer";
+         // LegendLocations = "1150.3333      604.66667             79      51.666667...
+1143.3333      405.33333             86             36...
+1159.3333      190.33333             70             36";
+         // AxesTitles = "list (""axes1"", %<SignalLabel>; ""axes2"", %<SignalLabel>; ""axes3"", %<SignalLabel>)";
+         // Floating = "0";
+         // LimitDataPoints = "1";
+         // ModelBased = "0";
+         // TickLabels = "OneTimeTick";
+         // NumInputPorts = "3";
+         // Disabled = "0";
+         // SaveToWorkspace = "0";
+         // TimeRange = "auto";
+         // ScrollMode = "1";
+         // YMax = "5~5~5";
+         // DataFormat = "Array";
+         // MaxDataPoints = "7500";
+         // Decimation = "1";
+         // IOSignalStrings = "list (""set0ParseKeys"", 6,7,10; ""set0Sigs"", Sum:o1Step:o1Process:o1; ""set1ParseKeys"", 13,5; ""set1Sigs"", Integrator:o1Kp:o1; ""set2ParseKeys"", 13,7; ""set2Sigs"", Saturation:o1Sum2:o1)";
+         // Grid = "on";
+         // ShowLegends = "1";
+         // SampleInput = "0";
+         // Open = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -316,7 +318,11 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [52, 166]);
    params = struct();
-       params.txt = "''Unstable plant. The closed loop behavior is stable without anti-windup when \nthe reference signal has amplitude 0.1 but is unstable when the reference signal \nhas amplitude 1. Adding an anti-windup scheme made the behavor stable for\nreference steps of size 1 but it is still unstable for reference sizes of 5.\nConclusion: Be very cautious when you controlling an unstable plant.  ''";
+       params.txt = "Unstable plant. The closed loop behavior is stable without anti-windup when ...
+the reference signal has amplitude 0.1 but is unstable when the reference signal ...
+has amplitude 1. Adding an anti-windup scheme made the behavor stable for...
+reference steps of size 1 but it is still unstable for reference sizes of 5....
+Conclusion: Be very cautious when you controlling an unstable plant.  ";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -328,7 +334,7 @@ antiwindupexample_unstableplant = set_final_time (antiwindupexample_unstableplan
 tol = [ "auto"; "1e-3"; "auto"; "50.0"; "0"; "ode45"; "auto" ];
 antiwindupexample_unstableplant = set_solver_parameters (antiwindupexample_unstableplant, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 50.0"];
+      ["_final_simulation_time = 50.0"];
 antiwindupexample_unstableplant = set_model_workspace (antiwindupexample_unstableplant, wks);
 
 antiwindupexample_unstableplant = evaluate_model (antiwindupexample_unstableplant, %scicos_context);

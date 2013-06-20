@@ -669,7 +669,7 @@ minmax_SV = set_final_time (minmax_SV, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 minmax_SV = set_solver_parameters (minmax_SV, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 minmax_SV = set_model_workspace (minmax_SV, wks);
 
 minmax_SV = evaluate_model (minmax_SV, %scicos_context);

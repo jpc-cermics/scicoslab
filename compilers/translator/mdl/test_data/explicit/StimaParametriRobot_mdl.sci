@@ -69,11 +69,11 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "MATLABFcn");
    ctx = ...
-         ["//OutputSignalType = ""auto""";
-         "//OutputDimensions = ""2""";
-         "//MATLABFcn = ""DinamicaInversaRobot2gdl([u(1)  u(2)]'''',[u(3)  u(4)]'''',[u(5)  u(6)]'''')""";
-         "//SampleTime = ""-1""";
-         "//Output1D = ""1"""];
+         [// OutputSignalType = "auto";
+         // OutputDimensions = "2";
+         // MATLABFcn = "DinamicaInversaRobot2gdl([u(1)  u(2)]'',[u(3)  u(4)]'',[u(5)  u(6)]'')";
+         // SampleTime = "-1";
+         // Output1D = "1"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -193,7 +193,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "From\nWorkspace");
+   blk = set_block_ident (blk, "From...
+Workspace");
    blk = set_block_origin (blk, [165, 625]);
    blk = set_block_size (blk, [65, 24]);
    blk = set_block_theta (blk, 0);
@@ -212,7 +213,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "From\nWorkspace1");
+   blk = set_block_ident (blk, "From...
+Workspace1");
    blk = set_block_origin (blk, [165, 570]);
    blk = set_block_size (blk, [65, 24]);
    blk = set_block_theta (blk, 0);
@@ -231,7 +233,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "From\nWorkspace2");
+   blk = set_block_ident (blk, "From...
+Workspace2");
    blk = set_block_origin (blk, [165, 495]);
    blk = set_block_size (blk, [65, 24]);
    blk = set_block_theta (blk, 0);
@@ -250,7 +253,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "From\nWorkspace3");
+   blk = set_block_ident (blk, "From...
+Workspace3");
    blk = set_block_origin (blk, [165, 440]);
    blk = set_block_size (blk, [65, 24]);
    blk = set_block_theta (blk, 0);
@@ -269,7 +273,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "From\nWorkspace4");
+   blk = set_block_ident (blk, "From...
+Workspace4");
    blk = set_block_origin (blk, [165, 370]);
    blk = set_block_size (blk, [65, 24]);
    blk = set_block_theta (blk, 0);
@@ -288,7 +293,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "From\nWorkspace5");
+   blk = set_block_ident (blk, "From...
+Workspace5");
    blk = set_block_origin (blk, [165, 315]);
    blk = set_block_size (blk, [65, 24]);
    blk = set_block_theta (blk, 0);
@@ -467,7 +473,7 @@ StimaParametriRobot_mdl = set_final_time (StimaParametriRobot_mdl, "Tf");
 tol = [ "auto"; "1e-3"; "auto"; "Tf"; "0"; "ode3"; "auto" ];
 StimaParametriRobot_mdl = set_solver_parameters (StimaParametriRobot_mdl, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = Tf"];
+      ["_final_simulation_time = Tf"];
 StimaParametriRobot_mdl = set_model_workspace (StimaParametriRobot_mdl, wks);
 
 StimaParametriRobot_mdl = evaluate_model (StimaParametriRobot_mdl, %scicos_context);

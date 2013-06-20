@@ -73,7 +73,8 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Random\nNumber");
+   blk = set_block_ident (blk, "Random...
+Number");
    blk = set_block_origin (blk, [295, 378]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -177,9 +178,9 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_1 ();
    params = struct();
        params.m_a_s_k_1.value = "12";
-       params.m_a_s_k_1.prompt = User name;
+       params.m_a_s_k_1.prompt = "User name";
        params.m_a_s_k_2.value = "123";
-       params.m_a_s_k_2.prompt = Password
+       params.m_a_s_k_2.prompt = "Password"
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);
@@ -190,7 +191,7 @@ TP1 = set_final_time (TP1, "50");
 tol = [ "auto"; "1e-3"; "auto"; "50"; "0"; "ode45"; "auto" ];
 TP1 = set_solver_parameters (TP1, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 50"];
+      ["_final_simulation_time = 50"];
 TP1 = set_model_workspace (TP1, wks);
 
 TP1 = evaluate_model (TP1, %scicos_context);

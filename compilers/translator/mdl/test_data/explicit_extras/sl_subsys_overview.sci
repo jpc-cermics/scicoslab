@@ -9,7 +9,8 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
-   scsm = set_diagram_name (scsm, " Subsystem\ndefinitions");
+   scsm = set_diagram_name (scsm, " Subsystem...
+definitions");
 
 endfunction;
 
@@ -418,7 +419,17 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [81, 378]);
    params = struct();
-       params.txt = "''Simulink consists of two classes of subsystems:\n\n1) Virtual subsystems: provide graphical hierarchy in models. Virtual \n   subsystems do not impact model execution. During model execution, the\n   Simulink Engine flattens all virtual subsystems.\n\n2) Nonvirtual subsystems: provide execution and graphical hierarchy in models. \n   Nonvirtual subsystems are executed as a single unit (atomic execution) by\n   the Simulink Engine. All nonvirtual subsystems are drawn with a bold border.\n\nDouble-click on the ''''Subsystem definitions'''' button at the top right for more details.''";
+       params.txt = "Simulink consists of two classes of subsystems:...
+...
+1) Virtual subsystems: provide graphical hierarchy in models. Virtual ...
+   subsystems do not impact model execution. During model execution, the...
+   Simulink Engine flattens all virtual subsystems....
+...
+2) Nonvirtual subsystems: provide execution and graphical hierarchy in models. ...
+   Nonvirtual subsystems are executed as a single unit (atomic execution) by...
+   the Simulink Engine. All nonvirtual subsystems are drawn with a bold border....
+...
+Double-click on the ''Subsystem definitions'' button at the top right for more details.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -426,7 +437,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [501, 253]);
    params = struct();
-       params.txt = "''Nonvirtual subsystem example using an Atomic subsystem:''";
+       params.txt = "Nonvirtual subsystem example using an Atomic subsystem:";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -434,7 +445,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [101, 253]);
    params = struct();
-       params.txt = "''Virtual subsystem:''";
+       params.txt = "Virtual subsystem:";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -442,7 +453,10 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [63, 79]);
    params = struct();
-       params.txt = "''The virtual subsystem results in a flat execution list, whereas the nonvirtual subsystem \nadds execution hierarchy that results in an algebraic loop. To see this, you can select\nTools->Simulink debugger, then start the simulation from the debugger and examine \n the execution order.''";
+       params.txt = "The virtual subsystem results in a flat execution list, whereas the nonvirtual subsystem ...
+adds execution hierarchy that results in an algebraic loop. To see this, you can select...
+Tools->Simulink debugger, then start the simulation from the debugger and examine ...
+ the execution order.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -450,7 +464,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [338, 21]);
    params = struct();
-       params.txt = "''Copyright 1990-2011 The MathWorks, Inc.''";
+       params.txt = "Copyright 1990-2011 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -462,7 +476,7 @@ sl_subsys_overview = set_final_time (sl_subsys_overview, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 sl_subsys_overview = set_solver_parameters (sl_subsys_overview, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 sl_subsys_overview = set_model_workspace (sl_subsys_overview, wks);
 
 sl_subsys_overview = evaluate_model (sl_subsys_overview, %scicos_context);

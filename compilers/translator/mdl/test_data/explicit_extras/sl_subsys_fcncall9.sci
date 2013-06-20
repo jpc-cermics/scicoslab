@@ -9,7 +9,8 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
-   scsm = set_diagram_name (scsm, " Subsystem\ndefinitions");
+   scsm = set_diagram_name (scsm, " Subsystem...
+definitions");
 
 endfunction;
 
@@ -60,7 +61,7 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//FunctionName = ""sf_sfun"""];
+         [// FunctionName = "sf_sfun"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -126,13 +127,13 @@ function scsm = subsystem_3 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         ["//ZeroCross = ""1""";
-         "//SampleTime = ""-1""";
-         "//OutputDataType = ""auto""";
-         "//StatesWhenEnabling = ""reset""";
-         "//TriggerType = ""function-call""";
-         "//SampleTimeType = ""triggered""";
-         "//ShowOutputPort = ""0"""];
+         [// ZeroCross = "1";
+         // SampleTime = "-1";
+         // OutputDataType = "auto";
+         // StatesWhenEnabling = "reset";
+         // TriggerType = "function-call";
+         // SampleTimeType = "triggered";
+         // ShowOutputPort = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -168,27 +169,27 @@ function scsm = subsystem_3 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DiscreteIntegrator");
    ctx = ...
-         ["//RTWStateStorageClass = ""Auto""";
-         "//InitialConditionSource = ""internal""";
-         "//IntegratorMethod = ""Integration: Backward Euler""";
-         "//InitialCondition = ""10""";
-         "//OutMax = ""[]""";
-         "//SampleTime = ""-1""";
-         "//LowerSaturationLimit = ""-inf""";
-         "//gainval = ""1.0""";
-         "//OutDataTypeStr = ""Inherit: Inherit via internal rule""";
-         "//SaturateOnIntegerOverflow = ""0""";
-         "//StateMustResolveToSignalObject = ""0""";
-         "//LimitOutput = ""0""";
-         "//UpperSaturationLimit = ""inf""";
-         "//OutMin = ""[]""";
-         "//IgnoreLimit = ""0""";
-         "//InitialConditionMode = ""State and output""";
-         "//ShowStatePort = ""0""";
-         "//ShowSaturationPort = ""0""";
-         "//LockScale = ""0""";
-         "//ExternalReset = ""none""";
-         "//RndMeth = ""Floor"""];
+         [// RTWStateStorageClass = "Auto";
+         // InitialConditionSource = "internal";
+         // IntegratorMethod = "Integration: Backward Euler";
+         // InitialCondition = "10";
+         // OutMax = "[]";
+         // SampleTime = "-1";
+         // LowerSaturationLimit = "-inf";
+         // gainval = "1.0";
+         // OutDataTypeStr = "Inherit: Inherit via internal rule";
+         // SaturateOnIntegerOverflow = "0";
+         // StateMustResolveToSignalObject = "0";
+         // LimitOutput = "0";
+         // UpperSaturationLimit = "inf";
+         // OutMin = "[]";
+         // IgnoreLimit = "0";
+         // InitialConditionMode = "State and output";
+         // ShowStatePort = "0";
+         // ShowSaturationPort = "0";
+         // LockScale = "0";
+         // ExternalReset = "none";
+         // RndMeth = "Floor"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -214,7 +215,8 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete-Time\nIntegrator");
+   blk = set_block_ident (blk, "Discrete-Time...
+Integrator");
    blk = set_block_origin (blk, [130, 125]);
    blk = set_block_size (blk, [35, 32]);
    blk = set_block_theta (blk, 0);
@@ -240,7 +242,9 @@ function scsm = subsystem_3 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [158, 276]);
    params = struct();
-       params.txt = "''The TriggerPort block specifies that the\nstates of this subsystem be reset\nupon enable''";
+       params.txt = "The TriggerPort block specifies that the...
+states of this subsystem be reset...
+upon enable";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -248,7 +252,9 @@ function scsm = subsystem_3 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [152, 67]);
    params = struct();
-       params.txt = "''The initial condition of the state of the integrator\nis 10.0; the state will be reset to this value each\ntime the subsystem enables ''";
+       params.txt = "The initial condition of the state of the integrator...
+is 10.0; the state will be reset to this value each...
+time the subsystem enables ";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -256,7 +262,10 @@ function scsm = subsystem_3 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [320, 195]);
    params = struct();
-       params.txt = "''The initial condition of the OutPort block\nis 5.0; the block specifies that its value be\nreset to this inititial condition each time the\nsubsystem disables''";
+       params.txt = "The initial condition of the OutPort block...
+is 5.0; the block specifies that its value be...
+reset to this inititial condition each time the...
+subsystem disables";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -321,14 +330,14 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DiscretePulseGenerator");
    ctx = ...
-         ["//VectorParams1D = ""1""";
-         "//SampleTime = ""0.1""";
-         "//TimeSource = ""Use simulation time""";
-         "//PulseType = ""Sample based""";
-         "//PhaseDelay = ""10""";
-         "//PulseWidth = ""10""";
-         "//Amplitude = ""1""";
-         "//Period = ""20"""];
+         [// VectorParams1D = "1";
+         // SampleTime = "0.1";
+         // TimeSource = "Use simulation time";
+         // PulseType = "Sample based";
+         // PhaseDelay = "10";
+         // PulseWidth = "10";
+         // Amplitude = "1";
+         // Period = "20"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -345,7 +354,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Pulse\nGenerator");
+   blk = set_block_ident (blk, "Pulse...
+Generator");
    blk = set_block_origin (blk, [115, 135]);
    blk = set_block_size (blk, [45, 34]);
    blk = set_block_theta (blk, 0);
@@ -372,7 +382,16 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [50, 283]);
    params = struct();
-       params.txt = "''Function-call initiator issues enable and disable events\n\nThe Stateflow chart below specifies that the event ""activate"" is bound to the state\n""ON"".  This means when state ""ON"" transitions to being active (i.e. state entry), \nthe function-call subsystem ""Integrate"", initiated by that event is enabled. In \naddition, when the state transitions to inactive (i.e. state exit) the \nfunction-call subsystem initiated by that event is disabled.  If the function-call \nsubsystem is configured to reset states on enable or outputs on disable, such actions \nwill occur.  In this example the subsystem does in fact request that its states and\noutputs be reset upon enable and disable, respectively.''";
+       params.txt = "Function-call initiator issues enable and disable events...
+...
+The Stateflow chart below specifies that the event ""activate"" is bound to the state...
+""ON"".  This means when state ""ON"" transitions to being active (i.e. state entry), ...
+the function-call subsystem ""Integrate"", initiated by that event is enabled. In ...
+addition, when the state transitions to inactive (i.e. state exit) the ...
+function-call subsystem initiated by that event is disabled.  If the function-call ...
+subsystem is configured to reset states on enable or outputs on disable, such actions ...
+will occur.  In this example the subsystem does in fact request that its states and...
+outputs be reset upon enable and disable, respectively.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -380,7 +399,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [333, 40]);
    params = struct();
-       params.txt = "''Copyright 1990-2010 The MathWorks, Inc.''";
+       params.txt = "Copyright 1990-2010 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -392,7 +411,7 @@ sl_subsys_fcncall9 = set_final_time (sl_subsys_fcncall9, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sl_subsys_fcncall9 = set_solver_parameters (sl_subsys_fcncall9, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 sl_subsys_fcncall9 = set_model_workspace (sl_subsys_fcncall9, wks);
 
 sl_subsys_fcncall9 = evaluate_model (sl_subsys_fcncall9, %scicos_context);

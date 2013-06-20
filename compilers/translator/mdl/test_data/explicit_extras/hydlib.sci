@@ -9,7 +9,8 @@ function scsm = subsystem_2 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [79, 129, 348, 299]);
-   scsm = set_diagram_name (scsm, "position\ntranslation");
+   scsm = set_diagram_name (scsm, "position...
+translation");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -157,7 +158,8 @@ function scsm = subsystem_3 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [79, 129, 352, 305]);
-   scsm = set_diagram_name (scsm, "velocity\ntranslation");
+   scsm = set_diagram_name (scsm, "velocity...
+translation");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -556,7 +558,8 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "position\ntranslation");
+   blk = set_block_ident (blk, "position...
+translation");
    blk = set_block_origin (blk, [555, 113]);
    blk = set_block_size (blk, [80, 64]);
    blk = set_block_theta (blk, 0);
@@ -571,7 +574,8 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "velocity\ntranslation");
+   blk = set_block_ident (blk, "velocity...
+translation");
    blk = set_block_origin (blk, [360, 113]);
    blk = set_block_size (blk, [80, 64]);
    blk = set_block_theta (blk, 0);
@@ -736,8 +740,8 @@ function scsm = subsystem_4 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "InitialCondition");
    ctx = ...
-         ["//Value = ""p10""";
-         "//SampleTime = ""-1"""];
+         [// Value = "p10";
+         // SampleTime = "-1"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -852,7 +856,8 @@ function scsm = subsystem_5 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [43, 419, 464, 617]);
-   scsm = set_diagram_name (scsm, "Turbulent Orifice\nFlow");
+   scsm = set_diagram_name (scsm, "Turbulent Orifice...
+Flow");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -927,8 +932,8 @@ function scsm = subsystem_5 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "InitialCondition");
    ctx = ...
-         ["//Value = ""0""";
-         "//SampleTime = ""-1"""];
+         [// Value = "0";
+         // SampleTime = "-1"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -994,7 +999,7 @@ function scsm = subsystem_5 ()
    blk = instantiate_block ("EXPRESSION");
    params = struct();
        params.%nin = "1";
-       params.%exx = "sgn(u) * sqrt(abs(u))";
+       params.%exx = "sgn(u)*sqrt(abs(u))";
        params.%usenz = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1036,7 +1041,7 @@ function scsm = subsystem_5 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [199, 31]);
    params = struct();
-       params.txt = "''Turbulent Orifice Flow''";
+       params.txt = "Turbulent Orifice Flow";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1200,7 +1205,8 @@ function scsm = subsystem_6 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Control Valve\nFlow");
+   blk = set_block_ident (blk, "Control Valve...
+Flow");
    blk = set_block_origin (blk, [120, 228]);
    blk = set_block_size (blk, [55, 60]);
    blk = set_block_theta (blk, 0);
@@ -1283,7 +1289,8 @@ function scsm = subsystem_6 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "cylinder\nvolume");
+   blk = set_block_ident (blk, "cylinder...
+volume");
    blk = set_block_origin (blk, [310, 113]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -1332,7 +1339,8 @@ function scsm = subsystem_6 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "laminar flow\npressure drop");
+   blk = set_block_ident (blk, "laminar flow...
+pressure drop");
    blk = set_block_origin (blk, [380, 240]);
    blk = set_block_size (blk, [40, 36]);
    blk = set_block_theta (blk, 0);
@@ -1466,7 +1474,7 @@ function scsm = subsystem_6 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [385, 24]);
    params = struct();
-       params.txt = "''Valve/Cylinder/Piston Force Assembly''";
+       params.txt = "Valve/Cylinder/Piston Force Assembly";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1624,7 +1632,8 @@ function scsm = subsystem_7 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Control Valve\nFlow");
+   blk = set_block_ident (blk, "Control Valve...
+Flow");
    blk = set_block_origin (blk, [110, 252]);
    blk = set_block_size (blk, [55, 60]);
    blk = set_block_theta (blk, 0);
@@ -1722,7 +1731,8 @@ function scsm = subsystem_7 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "cylinder\nvolume");
+   blk = set_block_ident (blk, "cylinder...
+volume");
    blk = set_block_origin (blk, [310, 82]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -1756,7 +1766,8 @@ function scsm = subsystem_7 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "laminar flow\npressure drop");
+   blk = set_block_ident (blk, "laminar flow...
+pressure drop");
    blk = set_block_origin (blk, [445, 264]);
    blk = set_block_size (blk, [40, 36]);
    blk = set_block_theta (blk, 0);
@@ -1792,7 +1803,8 @@ function scsm = subsystem_7 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "piston\npressure");
+   blk = set_block_ident (blk, "piston...
+pressure");
    blk = set_block_origin (blk, [485, 152]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -1893,7 +1905,7 @@ function scsm = subsystem_7 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [383, 23]);
    params = struct();
-       params.txt = "''Valve/Cylinder/Piston/Spring Assembly''";
+       params.txt = "Valve/Cylinder/Piston/Spring Assembly";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1924,19 +1936,19 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_1 ();
    params = struct();
        params.L.value = "L";
-       params.L.prompt = Length:;
+       params.L.prompt = "Length:";
        params.M.value = "M";
-       params.M.prompt = Mass at center of rotation:;
+       params.M.prompt = "Mass at center of rotation:";
        params.I.value = "I";
-       params.I.prompt = Moment of inertia:;
+       params.I.prompt = "Moment of inertia:";
        params.zDotName.value = "velocity";
-       params.zDotName.prompt = State name for z':;
+       params.zDotName.prompt = "State name for z'':";
        params.zName.value = "position";
-       params.zName.prompt = State name for z:;
+       params.zName.prompt = "State name for z:";
        params.thetaDotName.value = "angular_velocity";
-       params.thetaDotName.prompt = State name for theta':;
+       params.thetaDotName.prompt = "State name for theta'':";
        params.thetaName.value = "angle";
-       params.thetaName.prompt = State name for theta:
+       params.thetaName.prompt = "State name for theta:"
    blk = set_block_mask (blk, params, "This block models a rigid rod subject to forces Fa and Fb at either end and Fext at its center.  The outputs z, za and zb represent linear displacement and theta is the angle of rotation.  ");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);
@@ -1954,17 +1966,18 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_4 ();
    params = struct();
-       params.t.value = "[0,.04,.04,.05,.05,.1]";
-       params.t.prompt = Time:;
-       params.Qpump.value = "Qmax * [1,1,0,0,1,1]";
-       params.Qpump.prompt = Pump flow:;
-       params.p10.value = "Qmax / C2 * 2";
-       params.p10.prompt = Initial pressure:;
+       params.t.value = "[0        .04     .04     .05    .05     .1]";
+       params.t.prompt = "Time:";
+       params.Qpump.value = "Qmax*[1 1 0 0 1 1]";
+       params.Qpump.prompt = "Pump flow:";
+       params.p10.value = "Qmax/C2*2";
+       params.p10.prompt = "Initial pressure:";
        params.C2.value = "C2";
-       params.C2.prompt = Leakage flow gain:
+       params.C2.prompt = "Leakage flow gain:"
    blk = set_block_mask (blk, params, "The pump model provides a supply pressure for a hydraulic system.  The gross flow, Qpump, is split between the supply flow demand (load), Qout, and leakage, Qleak.  The Time and Pump flow vectors entered below specify Qpump and the leakage flow gain determines Qleak = C2*p1, where p1 is the supply pressure.");
    ctx = ...
-         "T = t'';\nQ = Qpump'';";
+         "T = t'';...
+Q = Qpump'';";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag0] = add_block (scsm, blk);
@@ -1976,7 +1989,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Turbulent Orifice\nFlow");
+   blk = set_block_ident (blk, "Turbulent Orifice...
+Flow");
    blk = set_block_origin (blk, [35, 89]);
    blk = set_block_size (blk, [65, 62]);
    blk = set_block_theta (blk, 0);
@@ -1998,22 +2012,30 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_6 ();
    params = struct();
        params.C1.value = "C1";
-       params.C1.prompt = Flow gain from valve to actuator:;
+       params.C1.prompt = "Flow gain from valve to actuator:";
        params.Ac.value = "Ac";
-       params.Ac.prompt = Actuator cross-sectional area:;
+       params.Ac.prompt = "Actuator cross-sectional area:";
        params.Cd.value = "Cd";
-       params.Cd.prompt = Discharge coefficient:;
+       params.Cd.prompt = "Discharge coefficient:";
        params.rho.value = "rho";
-       params.rho.prompt = Fluid density:;
+       params.rho.prompt = "Fluid density:";
        params.V30.value = "V30";
-       params.V30.prompt = Cylinder volume at x = 0:;
+       params.V30.prompt = "Cylinder volume at x = 0:";
        params.beta.value = "beta";
-       params.beta.prompt = Bulk modulus:;
+       params.beta.prompt = "Bulk modulus:";
        params.p30.value = "p30";
-       params.p30.prompt = Initial pressure:;
+       params.p30.prompt = "Initial pressure:";
        params.assemblyName.value = "Force";
-       params.assemblyName.prompt = Assembly name:
-   blk = set_block_mask (blk, params, "A hydraulic cylinder is fed through a variable-area control valve, producing an axial piston force.  \n\ninputs                                              outputs\nA = valve flow area                         p = valve and piston pressure vector\np1 = supply pressure                       F = piston force\nx = load (piston) position                 qin = input flow rate\nxdot = load (piston) velocity\n\nsee ""Using Simulink and Stateflow in Automotive Applications"" for a mathematical derivation of the subsystem operation");
+       params.assemblyName.prompt = "Assembly name:"
+   blk = set_block_mask (blk, params, "A hydraulic cylinder is fed through a variable-area control valve, producing an axial piston force.  ...
+...
+inputs                                              outputs...
+A = valve flow area                         p = valve and piston pressure vector...
+p1 = supply pressure                       F = piston force...
+x = load (piston) position                 qin = input flow rate...
+xdot = load (piston) velocity...
+...
+see ""Using Simulink and Stateflow in Automotive Applications"" for a mathematical derivation of the subsystem operation");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_super_block ();
@@ -2031,28 +2053,35 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_7 ();
    params = struct();
        params.K.value = "K";
-       params.K.prompt = Spring rate:;
+       params.K.prompt = "Spring rate:";
        params.C1.value = "C1";
-       params.C1.prompt = Flow gain from valve to actuator:;
+       params.C1.prompt = "Flow gain from valve to actuator:";
        params.Ac.value = "Ac";
-       params.Ac.prompt = Actuator cross-sectional area:;
+       params.Ac.prompt = "Actuator cross-sectional area:";
        params.Cd.value = "Cd";
-       params.Cd.prompt = Discharge coefficient:;
+       params.Cd.prompt = "Discharge coefficient:";
        params.rho.value = "rho";
-       params.rho.prompt = Fluid density:;
+       params.rho.prompt = "Fluid density:";
        params.V30.value = "V30";
-       params.V30.prompt = Cylinder volume at x = 0:;
+       params.V30.prompt = "Cylinder volume at x = 0:";
        params.beta.value = "beta";
-       params.beta.prompt = Bulk modulus:;
+       params.beta.prompt = "Bulk modulus:";
        params.assemblyName.value = "Spring";
-       params.assemblyName.prompt = Assembly name:
-   blk = set_block_mask (blk, params, "A hydraulic cylinder is fed through a variable-area control valve, producing an axial piston force which compresses a linear spring.\n\ninputs                                              outputs\nA = valve flow area                         p = valve and piston pressure vector\np1 = supply pressure                       x = piston displacement\n                                                       qin = input flow rate\n\nsee ""Using Simulink and Stateflow in Automotive Applications"" for a mathematical derivation of the subsystem operation.");
+       params.assemblyName.prompt = "Assembly name:"
+   blk = set_block_mask (blk, params, "A hydraulic cylinder is fed through a variable-area control valve, producing an axial piston force which compresses a linear spring....
+...
+inputs                                              outputs...
+A = valve flow area                         p = valve and piston pressure vector...
+p1 = supply pressure                       x = piston displacement...
+                                                       qin = input flow rate...
+...
+see ""Using Simulink and Stateflow in Automotive Applications"" for a mathematical derivation of the subsystem operation.");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [216, 40]);
    params = struct();
-       params.txt = "''Hydraulic Components''";
+       params.txt = "Hydraulic Components";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -2060,7 +2089,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [216, 15]);
    params = struct();
-       params.txt = "''Copyright 2004-2011 The MathWorks, Inc.''";
+       params.txt = "Copyright 2004-2011 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -2072,7 +2101,7 @@ hydlib = set_final_time (hydlib, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 hydlib = set_solver_parameters (hydlib, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 hydlib = set_model_workspace (hydlib, wks);
 
 hydlib = evaluate_model (hydlib, %scicos_context);

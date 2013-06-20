@@ -301,7 +301,7 @@ NestedAtomic2 = set_final_time (NestedAtomic2, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 NestedAtomic2 = set_solver_parameters (NestedAtomic2, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 NestedAtomic2 = set_model_workspace (NestedAtomic2, wks);
 
 NestedAtomic2 = evaluate_model (NestedAtomic2, %scicos_context);

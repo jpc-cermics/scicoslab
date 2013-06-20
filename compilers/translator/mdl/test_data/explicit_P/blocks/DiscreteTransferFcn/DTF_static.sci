@@ -81,7 +81,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete\nTransfer Fcn");
+   blk = set_block_ident (blk, "Discrete...
+Transfer Fcn");
    blk = set_block_origin (blk, [205, 107]);
    blk = set_block_size (blk, [60, 36]);
    blk = set_block_theta (blk, 0);
@@ -120,7 +121,7 @@ DTF_constant = set_final_time (DTF_constant, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 DTF_constant = set_solver_parameters (DTF_constant, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 DTF_constant = set_model_workspace (DTF_constant, wks);
 
 DTF_constant = evaluate_model (DTF_constant, %scicos_context);

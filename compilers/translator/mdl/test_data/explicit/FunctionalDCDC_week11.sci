@@ -143,7 +143,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [245, 97]);
    params = struct();
-       params.txt = "''DC-DC Functional Controller''";
+       params.txt = "DC-DC Functional Controller";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -151,7 +151,10 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [245, 62]);
    params = struct();
-       params.txt = "''Basic PWM controller for DC-DC Boost converter.\nCompensator is pure integral to ensure zero\nsteady-state error.  No dynamics considered. Duty\ncycle is limited between 0 and 1''";
+       params.txt = "Basic PWM controller for DC-DC Boost converter....
+Compensator is pure integral to ensure zero...
+steady-state error.  No dynamics considered. Duty...
+cycle is limited between 0 and 1";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -166,7 +169,8 @@ function scsm = subsystem_2 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [193, 437, 821, 898]);
-   scsm = set_diagram_name (scsm, "DC/DC Model: \nFunctional ");
+   scsm = set_diagram_name (scsm, "DC/DC Model: ...
+Functional ");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -336,7 +340,7 @@ function scsm = subsystem_2 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [350, 388]);
    params = struct();
-       params.txt = "''DC-DC Functional Model''";
+       params.txt = "DC-DC Functional Model";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -344,7 +348,9 @@ function scsm = subsystem_2 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [350, 353]);
    params = struct();
-       params.txt = "''Functional Mmodel of lossless DC-DC Converter.\nBoost converter is assumed, and ideal conversion \nratio is used''";
+       params.txt = "Functional Mmodel of lossless DC-DC Converter....
+Boost converter is assumed, and ideal conversion ...
+ratio is used";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -424,7 +430,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "DC/DC Model: \nFunctional ");
+   blk = set_block_ident (blk, "DC/DC Model: ...
+Functional ");
    blk = set_block_origin (blk, [120, 371]);
    blk = set_block_size (blk, [90, 102]);
    blk = set_block_theta (blk, 0);
@@ -492,7 +499,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [175, 219]);
    params = struct();
-       params.txt = "''DC-DC Functional Model''";
+       params.txt = "DC-DC Functional Model";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -504,7 +511,7 @@ FunctionalDCDC_week11 = set_final_time (FunctionalDCDC_week11, "3");
 tol = [ "auto"; "1e-3"; "auto"; "3"; "0"; "ode45"; "auto" ];
 FunctionalDCDC_week11 = set_solver_parameters (FunctionalDCDC_week11, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 3"];
+      ["_final_simulation_time = 3"];
 FunctionalDCDC_week11 = set_model_workspace (FunctionalDCDC_week11, wks);
 
 FunctionalDCDC_week11 = evaluate_model (FunctionalDCDC_week11, %scicos_context);

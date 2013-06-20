@@ -1371,7 +1371,8 @@ function scsm = subsystem_10 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Vertical\nForce");
+   blk = set_block_ident (blk, "Vertical...
+Force");
    blk = set_block_origin (blk, [810, 298]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -1874,7 +1875,8 @@ function scsm = subsystem_11 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Vertical\nForce");
+   blk = set_block_ident (blk, "Vertical...
+Force");
    blk = set_block_origin (blk, [810, 329]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -2377,7 +2379,8 @@ function scsm = subsystem_12 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Vertical\nForce");
+   blk = set_block_ident (blk, "Vertical...
+Force");
    blk = set_block_origin (blk, [810, 329]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -2880,7 +2883,8 @@ function scsm = subsystem_13 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Vertical\nForce");
+   blk = set_block_ident (blk, "Vertical...
+Force");
    blk = set_block_origin (blk, [810, 329]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -3069,10 +3073,11 @@ function scsm = subsystem_9 ()
    tmp_diag = subsystem_10 ();
    params = struct();
        params.K.value = "Kf";
-       params.K.prompt = Stiffness = spring rate:;
+       params.K.prompt = "Stiffness = spring rate:";
        params.C.value = "Cf";
-       params.C.prompt = Damping rate:
-   blk = set_block_mask (blk, params, "Half-Car Suspension\nThe spring and damping rates for an individual wheel are entered below.  Their combined effect as applied to two wheels at the specified distance from the center of mass is computed.  The distance should be specified as positive if the subsystem is oriented such that increasing z corresponds to increasing theta, negative otherwise.");
+       params.C.prompt = "Damping rate:"
+   blk = set_block_mask (blk, params, "Half-Car Suspension...
+The spring and damping rates for an individual wheel are entered below.  Their combined effect as applied to two wheels at the specified distance from the center of mass is computed.  The distance should be specified as positive if the subsystem is oriented such that increasing z corresponds to increasing theta, negative otherwise.");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_super_block ();
@@ -3090,10 +3095,11 @@ function scsm = subsystem_9 ()
    tmp_diag = subsystem_11 ();
    params = struct();
        params.K.value = "Kf";
-       params.K.prompt = Stiffness = spring rate:;
+       params.K.prompt = "Stiffness = spring rate:";
        params.C.value = "Cf";
-       params.C.prompt = Damping rate:
-   blk = set_block_mask (blk, params, "Half-Car Suspension\nThe spring and damping rates for an individual wheel are entered below.  Their combined effect as applied to two wheels at the specified distance from the center of mass is computed.  The distance should be specified as positive if the subsystem is oriented such that increasing z corresponds to increasing theta, negative otherwise.");
+       params.C.prompt = "Damping rate:"
+   blk = set_block_mask (blk, params, "Half-Car Suspension...
+The spring and damping rates for an individual wheel are entered below.  Their combined effect as applied to two wheels at the specified distance from the center of mass is computed.  The distance should be specified as positive if the subsystem is oriented such that increasing z corresponds to increasing theta, negative otherwise.");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag10] = add_block (scsm, blk);
    blk = instantiate_block ("GOTO");
@@ -3148,10 +3154,11 @@ function scsm = subsystem_9 ()
    tmp_diag = subsystem_12 ();
    params = struct();
        params.K.value = "Kr";
-       params.K.prompt = Stiffness = spring rate:;
+       params.K.prompt = "Stiffness = spring rate:";
        params.C.value = "Cr";
-       params.C.prompt = Damping rate:
-   blk = set_block_mask (blk, params, "Half-Car Suspension\nThe spring and damping rates for an individual wheel are entered below.  Their combined effect as applied to two wheels at the specified distance from the center of mass is computed.  The distance should be specified as positive if the subsystem is oriented such that increasing z corresponds to increasing theta, negative otherwise.");
+       params.C.prompt = "Damping rate:"
+   blk = set_block_mask (blk, params, "Half-Car Suspension...
+The spring and damping rates for an individual wheel are entered below.  Their combined effect as applied to two wheels at the specified distance from the center of mass is computed.  The distance should be specified as positive if the subsystem is oriented such that increasing z corresponds to increasing theta, negative otherwise.");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag14] = add_block (scsm, blk);
    blk = instantiate_super_block ();
@@ -3169,10 +3176,11 @@ function scsm = subsystem_9 ()
    tmp_diag = subsystem_13 ();
    params = struct();
        params.K.value = "Kr";
-       params.K.prompt = Stiffness = spring rate:;
+       params.K.prompt = "Stiffness = spring rate:";
        params.C.value = "Cr";
-       params.C.prompt = Damping rate:
-   blk = set_block_mask (blk, params, "Half-Car Suspension\nThe spring and damping rates for an individual wheel are entered below.  Their combined effect as applied to two wheels at the specified distance from the center of mass is computed.  The distance should be specified as positive if the subsystem is oriented such that increasing z corresponds to increasing theta, negative otherwise.");
+       params.C.prompt = "Damping rate:"
+   blk = set_block_mask (blk, params, "Half-Car Suspension...
+The spring and damping rates for an individual wheel are entered below.  Their combined effect as applied to two wheels at the specified distance from the center of mass is computed.  The distance should be specified as positive if the subsystem is oriented such that increasing z corresponds to increasing theta, negative otherwise.");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag15] = add_block (scsm, blk);
    blk = instantiate_block ("SPLIT_f");
@@ -3374,13 +3382,13 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_9 ();
    params = struct();
        params.Kf.value = "Kf";
-       params.Kf.prompt = Front susp. stiffness;
+       params.Kf.prompt = "Front susp. stiffness";
        params.Cf.value = "150";
-       params.Cf.prompt = Front susp. damping;
+       params.Cf.prompt = "Front susp. damping";
        params.Kr.value = "Kr";
-       params.Kr.prompt = Rear susp. stiffness;
+       params.Kr.prompt = "Rear susp. stiffness";
        params.Cr.value = "Cr";
-       params.Cr.prompt = Rear susp. damping
+       params.Cr.prompt = "Rear susp. damping"
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag5] = add_block (scsm, blk);
@@ -3420,7 +3428,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "acceleration \ndue to gravity");
+   blk = set_block_ident (blk, "acceleration ...
+due to gravity");
    blk = set_block_origin (blk, [355, 591]);
    blk = set_block_size (blk, [35, 24]);
    blk = set_block_theta (blk, 0);
@@ -3452,7 +3461,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [307, 756]);
    params = struct();
-       params.txt = "''Road-Suspension Interaction in 3 DOFs''";
+       params.txt = "Road-Suspension Interaction in 3 DOFs";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -3460,7 +3469,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [361, 487]);
    params = struct();
-       params.txt = "''Copyright 2011 The MathWorks, Inc.''";
+       params.txt = "Copyright 2011 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -3472,7 +3481,7 @@ sldemo_suspn_3dof = set_final_time (sldemo_suspn_3dof, "100");
 tol = [ "1e-6"; "1e-3"; "auto"; "100"; "0"; "ode45"; "0.001" ];
 sldemo_suspn_3dof = set_solver_parameters (sldemo_suspn_3dof, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 100";
+      ["_final_simulation_time = 100";
       "sldemo_suspn_3dof_data"];
 sldemo_suspn_3dof = set_model_workspace (sldemo_suspn_3dof, wks);
 

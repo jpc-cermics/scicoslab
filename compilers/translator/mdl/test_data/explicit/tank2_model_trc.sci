@@ -52,7 +52,8 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Multiport\nSwitch");
+   blk = set_block_ident (blk, "Multiport...
+Switch");
    blk = set_block_origin (blk, [170, 144]);
    blk = set_block_size (blk, [30, 46]);
    blk = set_block_theta (blk, 0);
@@ -249,10 +250,10 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "PID(2) Controller");
    ctx = ...
-         ["//D = ""Td""";
-         "//P = ""kc""";
-         "//N = ""100""";
-         "//I = ""Ti"""];
+         [// D = "Td";
+         // P = "kc";
+         // N = "100";
+         // I = "Ti"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -278,7 +279,9 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 1);
-   blk = set_block_ident (blk, "PID Controller\n(with Approximate\nDerivative)1");
+   blk = set_block_ident (blk, "PID Controller...
+(with Approximate...
+Derivative)1");
    blk = set_block_origin (blk, [740, 387]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -549,7 +552,7 @@ tank2_model_trc = set_final_time (tank2_model_trc, "Stop_time");
 tol = [ "auto"; "1e-3"; "auto"; "Stop_time"; "0"; "ode45"; "auto" ];
 tank2_model_trc = set_solver_parameters (tank2_model_trc, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = Stop_time"];
+      ["_final_simulation_time = Stop_time"];
 tank2_model_trc = set_model_workspace (tank2_model_trc, wks);
 
 tank2_model_trc = evaluate_model (tank2_model_trc, %scicos_context);

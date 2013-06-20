@@ -353,7 +353,13 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [397, 373]);
    params = struct();
-       params.txt = "''Check the absolute value of the error:\nIf greater than 1 degree,  apply  \nForward or Reverse PWM\nbased on the sign of the error.\n\nIf less then 1 degree,\n stop the PWM  by senting  0. ''";
+       params.txt = "Check the absolute value of the error:...
+If greater than 1 degree,  apply  ...
+Forward or Reverse PWM...
+based on the sign of the error....
+...
+If less then 1 degree,...
+ stop the PWM  by senting  0. ";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -361,7 +367,11 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [288, 597]);
    params = struct();
-       params.txt = "''Check the sign of the error and apply:\n\nFORWARD PWM for positive error\nand \nReverse PWM for negative error''";
+       params.txt = "Check the sign of the error and apply:...
+...
+FORWARD PWM for positive error...
+and ...
+Reverse PWM for negative error";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -482,8 +492,8 @@ function scsm = subsystem_3 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "LTI Block");
    ctx = ...
-         ["//IC = ""[]""";
-         "//sys = ""clagd"""];
+         [// IC = "[]";
+         // sys = "clagd"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -632,7 +642,16 @@ function scsm = subsystem_3 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [356, 131]);
    params = struct();
-       params.txt = "''\n\n\n\n\n\n\n\n\n                                  Feedback Linearization                                                                ''";
+       params.txt = "...
+...
+...
+...
+...
+...
+...
+...
+...
+                                  Feedback Linearization                                                                ";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -753,8 +772,8 @@ function scsm = subsystem_4 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "LTI Block");
    ctx = ...
-         ["//IC = ""[]""";
-         "//sys = ""clead"""];
+         [// IC = "[]";
+         // sys = "clead"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -903,7 +922,16 @@ function scsm = subsystem_4 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [376, 110]);
    params = struct();
-       params.txt = "''\n\n\n\n\n\n\n\n\n                            Feedback Linearization                                                                         ''";
+       params.txt = "...
+...
+...
+...
+...
+...
+...
+...
+...
+                            Feedback Linearization                                                                         ";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1020,7 +1048,8 @@ function scsm = subsystem_7 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Compare\nTo Constant");
+   blk = set_block_ident (blk, "Compare...
+To Constant");
    blk = set_block_origin (blk, [180, 96]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -1039,7 +1068,8 @@ function scsm = subsystem_7 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Logical\nOperator");
+   blk = set_block_ident (blk, "Logical...
+Operator");
    blk = set_block_origin (blk, [275, 143]);
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);
@@ -1049,12 +1079,12 @@ function scsm = subsystem_7 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Memory");
    ctx = ...
-         ["//RTWStateStorageClass = ""Auto""";
-         "//X0 = ""0""";
-         "//LinearizeMemory = ""0""";
-         "//StateMustResolveToSignalObject = ""0""";
-         "//InheritSampleTime = ""1""";
-         "//LinearizeAsDelay = ""1"""];
+         [// RTWStateStorageClass = "Auto";
+         // X0 = "0";
+         // LinearizeMemory = "0";
+         // StateMustResolveToSignalObject = "0";
+         // InheritSampleTime = "1";
+         // LinearizeAsDelay = "1"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1155,7 +1185,8 @@ function scsm = subsystem_7 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Relational\nOperator");
+   blk = set_block_ident (blk, "Relational...
+Operator");
    blk = set_block_origin (blk, [180, 153]);
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);
@@ -1378,7 +1409,8 @@ function scsm = subsystem_5 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [477, 365, 1256, 626]);
-   scsm = set_diagram_name (scsm, "Pendulum I/O \n(Plant)");
+   scsm = set_diagram_name (scsm, "Pendulum I/O ...
+(Plant)");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -1476,11 +1508,11 @@ function scsm = subsystem_5 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "MATLABFcn");
    ctx = ...
-         ["//OutputSignalType = ""real""";
-         "//OutputDimensions = ""1""";
-         "//MATLABFcn = ""fread(s,1,''''uint16'''')""";
-         "//SampleTime = ""0.01""";
-         "//Output1D = ""0"""];
+         [// OutputSignalType = "real";
+         // OutputDimensions = "1";
+         // MATLABFcn = "fread(s,1,''uint16'')";
+         // SampleTime = "0.01";
+         // Output1D = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1516,11 +1548,11 @@ function scsm = subsystem_5 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "MATLABFcn");
    ctx = ...
-         ["//OutputSignalType = ""real""";
-         "//OutputDimensions = ""0""";
-         "//MATLABFcn = ""fwrite(s,[-128 u],''''int8'''')""";
-         "//SampleTime = ""0.01""";
-         "//Output1D = ""1"""];
+         [// OutputSignalType = "real";
+         // OutputDimensions = "0";
+         // MATLABFcn = "fwrite(s,[-128 u],''int8'')";
+         // SampleTime = "0.01";
+         // Output1D = "1"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1832,7 +1864,16 @@ function scsm = subsystem_8 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [376, 125]);
    params = struct();
-       params.txt = "''\n\n\n\n\n\n\n\n\n                            Feedback Linearization                                                                         ''";
+       params.txt = "...
+...
+...
+...
+...
+...
+...
+...
+...
+                            Feedback Linearization                                                                         ";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1946,10 +1987,10 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DocBlock");
    ctx = ...
-         ["//UserDataPersistent = ""1""";
-         "//DocumentType = ""Text""";
-         "//LibraryVersion = ""1.260""";
-         "//UserData = ""DataTag0"""];
+         [// UserDataPersistent = "1";
+         // DocumentType = "Text";
+         // LibraryVersion = "1.260";
+         // UserData = "DataTag0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1998,16 +2039,20 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "CMBlock");
    ctx = ...
-         ["//Frame = ""on""";
-         "//TagMaxNumber = ""20""";
-         "//DisplayStringWithTags = ""%<Description>\n--------------------------------------\n%<ModifiedBy>\n%<ModifiedDate>\n%<ModelVersion>""";
-         "//MaskDisplayString = ""AeroPendulum Controller \n-Phase lead\n-Phase lag\n-Proportional control\n\nAll controllers working!\n--------------------------------------\nEnikov\nTue Apr 17 22:17:15 2012\n1.285""";
-         "//HorizontalTextAlignment = ""Center""";
-         "//LeftAlignmentValue = ""0.5""";
-         "//BlockCM = ""None""";
-         "//SourceBlockDiagram = ""AeropendulumSoftRTBangBang""";
-         "//InitialBlockCM = ""None""";
-         "//LibraryVersion = ""1.260"""];
+         [// Frame = "on";
+         // TagMaxNumber = "20";
+         // DisplayStringWithTags = "%<Description>...
+--------------------------------------...
+%<ModifiedBy>...
+%<ModifiedDate>...
+%<ModelVersion>";
+         // MaskDisplayString = "AeroPendulum Controller \n-Phase lead\n-Phase lag\n-Proportional control\n\nAll controllers working!\n--------------------------------------\nEnikov\nTue Apr 17 22:17:15 2012\n1.285";
+         // HorizontalTextAlignment = "Center";
+         // LeftAlignmentValue = "0.5";
+         // BlockCM = "None";
+         // SourceBlockDiagram = "AeropendulumSoftRTBangBang";
+         // InitialBlockCM = "None";
+         // LibraryVersion = "1.260"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -2032,7 +2077,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Open Loop \n(-127 to +127)");
+   blk = set_block_ident (blk, "Open Loop ...
+(-127 to +127)");
    blk = set_block_origin (blk, [345, 845]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -2063,7 +2109,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Pendulum I/O \n(Plant)");
+   blk = set_block_ident (blk, "Pendulum I/O ...
+(Plant)");
    blk = set_block_origin (blk, [535, 759]);
    blk = set_block_size (blk, [110, 42]);
    blk = set_block_theta (blk, 0);
@@ -2090,8 +2137,8 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "M-S-Function");
    ctx = ...
-         ["//Parameters = ""simTimePerRealTime""";
-         "//FunctionName = ""msfun_realtime_pacer"""];
+         [// Parameters = "simTimePerRealTime";
+         // FunctionName = "msfun_realtime_pacer"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -2111,9 +2158,9 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Slider Gain");
    ctx = ...
-         ["//gain = ""30""";
-         "//low = ""0""";
-         "//high = ""60"""];
+         [// gain = "30";
+         // low = "0";
+         // high = "60"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -2139,7 +2186,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Slider\nDesired Angle");
+   blk = set_block_ident (blk, "Slider...
+Desired Angle");
    blk = set_block_origin (blk, [75, 784]);
    blk = set_block_size (blk, [55, 32]);
    blk = set_block_theta (blk, 0);
@@ -2149,9 +2197,9 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Slider Gain");
    ctx = ...
-         ["//gain = ""2.4424""";
-         "//low = ""0""";
-         "//high = ""5"""];
+         [// gain = "2.4424";
+         // low = "0";
+         // high = "5"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -2177,7 +2225,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Slider\nKp gain");
+   blk = set_block_ident (blk, "Slider...
+Kp gain");
    blk = set_block_origin (blk, [75, 704]);
    blk = set_block_size (blk, [55, 32]);
    blk = set_block_theta (blk, 0);
@@ -2253,33 +2302,33 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "SignalViewerScope");
    ctx = ...
-         ["//Location = ""11914081515647""";
-         "//SaveName = ""ScopeData1""";
-         "//RefreshTime = ""0.035000""";
-         "//YMin = ""-5""";
-         "//ShowDataMarkers = ""0""";
-         "//ZoomMode = ""on""";
-         "//SampleTime = ""0""";
-         "//IOType = ""viewer""";
-         "//AxesTitles = ""list (""""axes1"""", %<SignalLabel>)""";
-         "//Floating = ""0""";
-         "//LimitDataPoints = ""1""";
-         "//ModelBased = ""0""";
-         "//TickLabels = ""OneTimeTick""";
-         "//NumInputPorts = ""1""";
-         "//Disabled = ""0""";
-         "//SaveToWorkspace = ""0""";
-         "//TimeRange = ""auto""";
-         "//ScrollMode = ""1""";
-         "//YMax = ""5""";
-         "//DataFormat = ""Array""";
-         "//MaxDataPoints = ""7500""";
-         "//Decimation = ""1""";
-         "//IOSignalStrings = ""list (""""set0ParseKeys"""", 20; """"set0Sigs"""", Bang-bang/Switch1:o1)""";
-         "//Grid = ""on""";
-         "//ShowLegends = ""0""";
-         "//SampleInput = ""0""";
-         "//Open = ""0"""];
+         [// Location = "11914081515647";
+         // SaveName = "ScopeData1";
+         // RefreshTime = "0.035000";
+         // YMin = "-5";
+         // ShowDataMarkers = "0";
+         // ZoomMode = "on";
+         // SampleTime = "0";
+         // IOType = "viewer";
+         // AxesTitles = "list (""axes1"", %<SignalLabel>)";
+         // Floating = "0";
+         // LimitDataPoints = "1";
+         // ModelBased = "0";
+         // TickLabels = "OneTimeTick";
+         // NumInputPorts = "1";
+         // Disabled = "0";
+         // SaveToWorkspace = "0";
+         // TimeRange = "auto";
+         // ScrollMode = "1";
+         // YMax = "5";
+         // DataFormat = "Array";
+         // MaxDataPoints = "7500";
+         // Decimation = "1";
+         // IOSignalStrings = "list (""set0ParseKeys"", 20; ""set0Sigs"", Bang-bang/Switch1:o1)";
+         // Grid = "on";
+         // ShowLegends = "0";
+         // SampleInput = "0";
+         // Open = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -2299,35 +2348,35 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "SignalViewerScope");
    ctx = ...
-         ["//Location = ""12491421719435""";
-         "//SaveName = ""ScopeData""";
-         "//RefreshTime = ""0.010417""";
-         "//YMin = ""-50""";
-         "//ZoomMode = ""yonly""";
-         "//ShowDataMarkers = ""0""";
-         "//SampleTime = ""0""";
-         "//IOType = ""viewer""";
-         "//LegendLocations = ""0.59858     0.75199     0.35106     0.12287""";
-         "//AxesTitles = ""list (""""axes1"""", Angle)""";
-         "//Floating = ""0""";
-         "//LimitDataPoints = ""1""";
-         "//ExtModeUploadOption = ""log""";
-         "//ModelBased = ""0""";
-         "//TickLabels = ""on""";
-         "//NumInputPorts = ""1""";
-         "//SaveToWorkspace = ""1""";
-         "//Disabled = ""0""";
-         "//TimeRange = ""60""";
-         "//ScrollMode = ""1""";
-         "//YMax = ""140""";
-         "//DataFormat = ""Array""";
-         "//MaxDataPoints = ""10000""";
-         "//Decimation = ""1""";
-         "//IOSignalStrings = ""list (""""set0ParseKeys"""", 25,12; """"set0Sigs"""", Pendulum I//O  (Plant):o1PWM Input:o1)""";
-         "//Grid = ""on""";
-         "//ShowLegends = ""1""";
-         "//SampleInput = ""0""";
-         "//Open = ""0"""];
+         [// Location = "12491421719435";
+         // SaveName = "ScopeData";
+         // RefreshTime = "0.010417";
+         // YMin = "-50";
+         // ZoomMode = "yonly";
+         // ShowDataMarkers = "0";
+         // SampleTime = "0";
+         // IOType = "viewer";
+         // LegendLocations = "0.59858     0.75199     0.35106     0.12287";
+         // AxesTitles = "list (""axes1"", Angle)";
+         // Floating = "0";
+         // LimitDataPoints = "1";
+         // ExtModeUploadOption = "log";
+         // ModelBased = "0";
+         // TickLabels = "on";
+         // NumInputPorts = "1";
+         // SaveToWorkspace = "1";
+         // Disabled = "0";
+         // TimeRange = "60";
+         // ScrollMode = "1";
+         // YMax = "140";
+         // DataFormat = "Array";
+         // MaxDataPoints = "10000";
+         // Decimation = "1";
+         // IOSignalStrings = "list (""set0ParseKeys"", 25,12; ""set0Sigs"", Pendulum I//O  (Plant):o1PWM Input:o1)";
+         // Grid = "on";
+         // ShowLegends = "1";
+         // SampleInput = "0";
+         // Open = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -2370,7 +2419,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [261, 427]);
    params = struct();
-       params.txt = "''Angle Feedback''";
+       params.txt = "Angle Feedback";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -2382,9 +2431,19 @@ AeropendulumSoftRTBangBang = set_final_time (AeropendulumSoftRTBangBang, "60");
 tol = [ "auto"; "1e-3"; "auto"; "60"; "0"; "FixedStepDiscrete"; "auto" ];
 AeropendulumSoftRTBangBang = set_solver_parameters (AeropendulumSoftRTBangBang, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 60";
-      "u0=21;         \nSlope=80;     \nClag=1;\nClead=1;\nclagd=1; \nclead=1;";
-      "out = instrfind;\ndelete(out);\ns = serial(''COM5'');\nset(s,''BaudRate'',19200);\nset(s,''InputBufferSize'',2);\nfopen(s);"];
+      ["_final_simulation_time = 60";
+      "u0 = 21;...
+Slope = 80;...
+Clag = 1;...
+Clead = 1;...
+clagd = 1;...
+clead = 1;";
+      "out = instrfind;...
+delete(out);...
+s = serial(''COM5'');...
+set(s, ''BaudRate'', 19200);...
+set(s, ''InputBufferSize'', 2);...
+fopen(s);"];
 AeropendulumSoftRTBangBang = set_model_workspace (AeropendulumSoftRTBangBang, wks);
 
 AeropendulumSoftRTBangBang = evaluate_model (AeropendulumSoftRTBangBang, %scicos_context);

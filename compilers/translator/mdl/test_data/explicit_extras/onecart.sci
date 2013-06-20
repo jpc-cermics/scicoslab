@@ -13,7 +13,8 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [177, 51]);
    params = struct();
-       params.txt = "''Try experimenting with different initial conditions and\ndifferent settings for the forcing function.''";
+       params.txt = "Try experimenting with different initial conditions and...
+different settings for the forcing function.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -21,7 +22,8 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [176, 101]);
    params = struct();
-       params.txt = "''Associated with the demo is an animation function that\nwill automatically open a figure window and display to it.''";
+       params.txt = "Associated with the demo is an animation function that...
+will automatically open a figure window and display to it.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -29,7 +31,8 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [170, 146]);
    params = struct();
-       params.txt = "''This system models a simple spring-mass-damper\nsystem with a periodically varying forcing function.''";
+       params.txt = "This system models a simple spring-mass-damper...
+system with a periodically varying forcing function.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -93,7 +96,8 @@ function scsm = subsystem_0 ()
        params.per = "40.000000";
        params.N = "15";
        params.heritance = "1";
-       params.nom = "Actual\nPosition";
+       params.nom = "Actual...
+Position";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -102,7 +106,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Actual\nPosition");
+   blk = set_block_ident (blk, "Actual...
+Position");
    blk = set_block_origin (blk, [475, 248]);
    blk = set_block_size (blk, [20, 26]);
    blk = set_block_theta (blk, 0);
@@ -112,8 +117,8 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//Parameters = "".1""";
-         "//FunctionName = ""crtanim1"""];
+         [// Parameters = ".1";
+         // FunctionName = "crtanim1"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -314,7 +319,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [142, 99]);
    params = struct();
-       params.txt = "''Mass-Spring System\n(Double click on the ""?"" for more info)''";
+       params.txt = "Mass-Spring System...
+(Double click on the ""?"" for more info)";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -322,7 +328,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [161, 59]);
    params = struct();
-       params.txt = "''To start and stop the simulation, use the ""Start/Stop""\nselection in the ""Simulation"" pull-down menu''";
+       params.txt = "To start and stop the simulation, use the ""Start/Stop""...
+selection in the ""Simulation"" pull-down menu";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -330,7 +337,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [267, 20]);
    params = struct();
-       params.txt = "''Copyright 2004-2010 The MathWorks, Inc.''";
+       params.txt = "Copyright 2004-2010 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -342,8 +349,8 @@ onecart = set_final_time (onecart, "10000");
 tol = [ "1e-6"; "1e-3"; "auto"; "10000"; "0"; "ode23"; "0.1" ];
 onecart = set_solver_parameters (onecart, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10000";
-      "zeta=0.2;wn=1;"];
+      ["_final_simulation_time = 10000";
+      "zeta = 0.2;wn = 1;"];
 onecart = set_model_workspace (onecart, wks);
 
 onecart = evaluate_model (onecart, %scicos_context);

@@ -48,8 +48,8 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "BusSelector");
    ctx = ...
-         ["//OutputSignals = ""phi_rad,theta_rad,psi_rad,p_raw_rps,q_raw_rps,r_raw_rps,Ax_raw_mpss,Ay_raw_mpss,Az_raw_mpss,GPS_Lat_raw_rad,GPS_Lon_raw_rad,GPS_Alt_raw_m,GPS_Vx_raw_mps,GPS_Vy_raw_mps,GPS_Vz_raw_mps,GPS_TOW_raw_sec""";
-         "//OutputAsBus = ""0"""];
+         [// OutputSignals = "phi_rad,theta_rad,psi_rad,p_raw_rps,q_raw_rps,r_raw_rps,Ax_raw_mpss,Ay_raw_mpss,Az_raw_mpss,GPS_Lat_raw_rad,GPS_Lon_raw_rad,GPS_Alt_raw_m,GPS_Vx_raw_mps,GPS_Vy_raw_mps,GPS_Vz_raw_mps,GPS_TOW_raw_sec";
+         // OutputAsBus = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -589,7 +589,7 @@ nav_estimation = set_final_time (nav_estimation, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 nav_estimation = set_solver_parameters (nav_estimation, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 nav_estimation = set_model_workspace (nav_estimation, wks);
 
 nav_estimation = evaluate_model (nav_estimation, %scicos_context);

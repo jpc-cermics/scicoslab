@@ -182,7 +182,7 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_1 ();
    params = struct();
        params.const.value = "3";
-       params.const.prompt = Constant value
+       params.const.prompt = "Constant value"
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag0] = add_block (scsm, blk);
@@ -207,7 +207,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [139, 156]);
    params = struct();
-       params.txt = "''outputs 1 when input is less or equal to 3, 0 otherwise''";
+       params.txt = "outputs 1 when input is less or equal to 3, 0 otherwise";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -219,7 +219,7 @@ compareToConstant = set_final_time (compareToConstant, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 compareToConstant = set_solver_parameters (compareToConstant, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 compareToConstant = set_model_workspace (compareToConstant, wks);
 
 compareToConstant = evaluate_model (compareToConstant, %scicos_context);

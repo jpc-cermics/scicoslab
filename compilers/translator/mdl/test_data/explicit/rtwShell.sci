@@ -13,7 +13,17 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [19, 196]);
    params = struct();
-       params.txt = "''How to run this demo:\n\n1) Open the Analog Input and Analog Output blocks and select your \n    data acquisition board.\n    If there''''s no board installed, install it using the Install new board button.\n2) Build the model using Tools->Real-Time Workshop->Build Model.\n3) Connect to the real-time code using Simulation->Connect to target.\n4) Start the real-time execution using Simulation->Start real-time code.\n\nNote: To run this demo, you must have a data acquisition board plugged into\nyour computer.''";
+       params.txt = "How to run this demo:...
+...
+1) Open the Analog Input and Analog Output blocks and select your ...
+    data acquisition board....
+    If there''s no board installed, install it using the Install new board button....
+2) Build the model using Tools->Real-Time Workshop->Build Model....
+3) Connect to the real-time code using Simulation->Connect to target....
+4) Start the real-time execution using Simulation->Start real-time code....
+...
+Note: To run this demo, you must have a data acquisition board plugged into...
+your computer.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -122,7 +132,7 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//FunctionName = ""sf_sfun"""];
+         [// FunctionName = "sf_sfun"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -262,19 +272,19 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "RTWin Analog Input");
    ctx = ...
-         ["//RangeMode = ""1""";
-         "//AttributesFormatString = ""National Instruments\nPCI-6221 [auto]""";
-         "//SampleTime = ""0.01""";
-         "//VoltRange = ""1""";
-         "//DrvOptions = ""[0 0 0]""";
-         "//DrvName = ""National_Instruments/PCI-6221""";
-         "//DrvAddress = ""4294967295""";
-         "//MaxMissedTicks = ""10""";
-         "//ShowMissedTicks = ""0""";
-         "//DataType = ""1""";
-         "//YieldWhenWaiting = ""0""";
-         "//LibraryVersion = ""1.130""";
-         "//Channels = ""1"""];
+         [// RangeMode = "1";
+         // AttributesFormatString = "National Instruments\nPCI-6221 [auto]";
+         // SampleTime = "0.01";
+         // VoltRange = "1";
+         // DrvOptions = "[0 0 0]";
+         // DrvName = "National_Instruments/PCI-6221";
+         // DrvAddress = "4294967295";
+         // MaxMissedTicks = "10";
+         // ShowMissedTicks = "0";
+         // DataType = "1";
+         // YieldWhenWaiting = "0";
+         // LibraryVersion = "1.130";
+         // Channels = "1"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -301,20 +311,20 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "RTWin Analog Output");
    ctx = ...
-         ["//FinalValue = ""[]""";
-         "//RangeMode = ""1""";
-         "//AttributesFormatString = ""National Instruments\nPCI-6221 [auto]""";
-         "//SampleTime = ""-1""";
-         "//VoltRange = ""1""";
-         "//DrvOptions = ""[0 0 0]""";
-         "//DrvName = ""National_Instruments/PCI-6221""";
-         "//DrvAddress = ""4294967295""";
-         "//MaxMissedTicks = ""10""";
-         "//ShowMissedTicks = ""0""";
-         "//YieldWhenWaiting = ""0""";
-         "//LibraryVersion = ""1.130""";
-         "//Channels = ""1""";
-         "//InitialValue = ""[]"""];
+         [// FinalValue = "[]";
+         // RangeMode = "1";
+         // AttributesFormatString = "National Instruments\nPCI-6221 [auto]";
+         // SampleTime = "-1";
+         // VoltRange = "1";
+         // DrvOptions = "[0 0 0]";
+         // DrvName = "National_Instruments/PCI-6221";
+         // DrvAddress = "4294967295";
+         // MaxMissedTicks = "10";
+         // ShowMissedTicks = "0";
+         // YieldWhenWaiting = "0";
+         // LibraryVersion = "1.130";
+         // Channels = "1";
+         // InitialValue = "[]"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -452,7 +462,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Signal\nGenerator");
+   blk = set_block_ident (blk, "Signal...
+Generator");
    blk = set_block_origin (blk, [25, 223]);
    blk = set_block_size (blk, [45, 34]);
    blk = set_block_theta (blk, 0);
@@ -567,7 +578,7 @@ rtwShell = set_final_time (rtwShell, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode4"; "auto" ];
 rtwShell = set_solver_parameters (rtwShell, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10"];
+      ["_final_simulation_time = 10"];
 rtwShell = set_model_workspace (rtwShell, wks);
 
 rtwShell = evaluate_model (rtwShell, %scicos_context);

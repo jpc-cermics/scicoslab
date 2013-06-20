@@ -825,7 +825,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [550, 463]);
    params = struct();
-       params.txt = "''Simulation of a Falling Object in a Uniform, Constant Gravitational Field With Linear Viscosity''";
+       params.txt = "Simulation of a Falling Object in a Uniform, Constant Gravitational Field With Linear Viscosity";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -833,7 +833,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [73, 322]);
    params = struct();
-       params.txt = "''Y Cartesian\nCoordinate''";
+       params.txt = "Y Cartesian...
+Coordinate";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -841,7 +842,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [83, 112]);
    params = struct();
-       params.txt = "''X Cartesian\nCoordinate''";
+       params.txt = "X Cartesian...
+Coordinate";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -849,7 +851,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [542, 426]);
    params = struct();
-       params.txt = "''y(0) = 100 m, ydot(0) = 0 m/sec, x(0) = 0 m, xdot(0) = 0 m/sec, m = 2 kg ''";
+       params.txt = "y(0) = 100 m, ydot(0) = 0 m/sec, x(0) = 0 m, xdot(0) = 0 m/sec, m = 2 kg ";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -861,7 +863,7 @@ Model_7_3_1 = set_final_time (Model_7_3_1, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode3"; "auto" ];
 Model_7_3_1 = set_solver_parameters (Model_7_3_1, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10"];
+      ["_final_simulation_time = 10"];
 Model_7_3_1 = set_model_workspace (Model_7_3_1, wks);
 
 Model_7_3_1 = evaluate_model (Model_7_3_1, %scicos_context);

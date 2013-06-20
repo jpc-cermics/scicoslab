@@ -20,12 +20,12 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DeadZone");
    ctx = ...
-         ["//LowerValue = ""-0.5""";
-         "//ZeroCross = ""1""";
-         "//SampleTime = ""-1""";
-         "//UpperValue = ""0.5""";
-         "//SaturateOnIntegerOverflow = ""1""";
-         "//LinearizeAsGain = ""1"""];
+         [// LowerValue = "-0.5";
+         // ZeroCross = "1";
+         // SampleTime = "-1";
+         // UpperValue = "0.5";
+         // SaturateOnIntegerOverflow = "1";
+         // LinearizeAsGain = "1"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -144,7 +144,7 @@ sim_953 = set_final_time (sim_953, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode45"; "auto" ];
 sim_953 = set_solver_parameters (sim_953, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10"];
+      ["_final_simulation_time = 10"];
 sim_953 = set_model_workspace (sim_953, wks);
 
 sim_953 = evaluate_model (sim_953, %scicos_context);

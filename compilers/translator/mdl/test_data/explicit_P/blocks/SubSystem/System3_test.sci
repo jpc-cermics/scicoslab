@@ -100,7 +100,7 @@ System3_test = set_final_time (System3_test, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 System3_test = set_solver_parameters (System3_test, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 System3_test = set_model_workspace (System3_test, wks);
 
 System3_test = evaluate_model (System3_test, %scicos_context);

@@ -47,7 +47,6 @@ let genr block_id genr_info =
     ]
 
   | _ ->
-
     let in_port_name = "in"
     and out_port_name = "out"
     and samphold_name = "samphold"

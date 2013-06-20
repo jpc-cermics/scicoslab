@@ -33,8 +33,8 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//Parameters = ""V,M,mumax,Y,Ks,[Binit,Ninit]""";
-         "//FunctionName = ""biorxn_s"""];
+         [// Parameters = "V,M,mumax,Y,Ks,[Binit,Ninit]";
+         // FunctionName = "biorxn_s"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -117,8 +117,8 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//Parameters = ""ax, color,xstring,ystring,tstring,dt""";
-         "//FunctionName = ""sfunykl2"""];
+         [// Parameters = "ax, color,xstring,ystring,tstring,dt";
+         // FunctionName = "sfunykl2"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -137,7 +137,10 @@ function scsm = subsystem_2 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "S-function\nM-file which plots\nlines\n");
+   blk = set_block_ident (blk, "S-function...
+M-file which plots...
+lines...
+");
    blk = set_block_origin (blk, [130, 112]);
    blk = set_block_size (blk, [70, 32]);
    blk = set_block_theta (blk, 0);
@@ -617,8 +620,8 @@ function scsm = subsystem_4 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//Parameters = ""ax, color,xstring,ystring,tstring,dt""";
-         "//FunctionName = ""sfunykl2"""];
+         [// Parameters = "ax, color,xstring,ystring,tstring,dt";
+         // FunctionName = "sfunykl2"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -637,7 +640,10 @@ function scsm = subsystem_4 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "S-function\nM-file which plots\nlines\n");
+   blk = set_block_ident (blk, "S-function...
+M-file which plots...
+lines...
+");
    blk = set_block_origin (blk, [130, 112]);
    blk = set_block_size (blk, [70, 32]);
    blk = set_block_theta (blk, 0);
@@ -945,7 +951,7 @@ function scsm = subsystem_5 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [102, 419]);
    params = struct();
-       params.txt = "''F_step_in''";
+       params.txt = "F_step_in";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -953,7 +959,7 @@ function scsm = subsystem_5 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [172, 369]);
    params = struct();
-       params.txt = "''Full Variable Saturation here is Fmax = 3, Fmin = 0''";
+       params.txt = "Full Variable Saturation here is Fmax = 3, Fmin = 0";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -961,7 +967,7 @@ function scsm = subsystem_5 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [212, 189]);
    params = struct();
-       params.txt = "''Deviation Sat. here is F''''max = +2, F''''min = -1''";
+       params.txt = "Deviation Sat. here is F''max = +2, F''min = -1";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1000,8 +1006,8 @@ function scsm = subsystem_6 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//Parameters = ""ax, color,xstring,ystring,tstring,dt""";
-         "//FunctionName = ""sfunykl2"""];
+         [// Parameters = "ax, color,xstring,ystring,tstring,dt";
+         // FunctionName = "sfunykl2"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1020,7 +1026,10 @@ function scsm = subsystem_6 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "S-function\nM-file which plots\nlines\n");
+   blk = set_block_ident (blk, "S-function...
+M-file which plots...
+lines...
+");
    blk = set_block_origin (blk, [130, 112]);
    blk = set_block_size (blk, [70, 32]);
    blk = set_block_theta (blk, 0);
@@ -1328,7 +1337,7 @@ function scsm = subsystem_7 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [182, 285]);
    params = struct();
-       params.txt = "''Ni_step_in''";
+       params.txt = "Ni_step_in";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1336,7 +1345,7 @@ function scsm = subsystem_7 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [197, 245]);
    params = struct();
-       params.txt = "''Full Variable Saturation here is Nimax = 55.2, Nimin = 0''";
+       params.txt = "Full Variable Saturation here is Nimax = 55.2, Nimin = 0";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1344,7 +1353,7 @@ function scsm = subsystem_7 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [237, 65]);
    params = struct();
-       params.txt = "''Deviation Sat. here is Ni''''max = +50, Ni''''min = -5.2''";
+       params.txt = "Deviation Sat. here is Ni''max = +50, Ni''min = -5.2";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1383,8 +1392,8 @@ function scsm = subsystem_8 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//Parameters = ""ax, color,xstring,ystring,tstring,dt""";
-         "//FunctionName = ""sfunykl2"""];
+         [// Parameters = "ax, color,xstring,ystring,tstring,dt";
+         // FunctionName = "sfunykl2"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1403,7 +1412,10 @@ function scsm = subsystem_8 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "S-function\nM-file which plots\nlines\n");
+   blk = set_block_ident (blk, "S-function...
+M-file which plots...
+lines...
+");
    blk = set_block_origin (blk, [130, 112]);
    blk = set_block_size (blk, [70, 32]);
    blk = set_block_theta (blk, 0);
@@ -1443,8 +1455,8 @@ function scsm = subsystem_9 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//Parameters = ""ax, color,xstring,ystring,tstring,dt""";
-         "//FunctionName = ""sfunykl2"""];
+         [// Parameters = "ax, color,xstring,ystring,tstring,dt";
+         // FunctionName = "sfunykl2"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1463,7 +1475,10 @@ function scsm = subsystem_9 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "S-function\nM-file which plots\nlines\n");
+   blk = set_block_ident (blk, "S-function...
+M-file which plots...
+lines...
+");
    blk = set_block_origin (blk, [130, 112]);
    blk = set_block_size (blk, [70, 32]);
    blk = set_block_theta (blk, 0);
@@ -1775,7 +1790,7 @@ function scsm = subsystem_11 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [232, 57]);
    params = struct();
-       params.txt = "''Store_tBout''";
+       params.txt = "Store_tBout";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1960,7 +1975,7 @@ function scsm = subsystem_12 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [227, 71]);
    params = struct();
-       params.txt = "''Store_tNout''";
+       params.txt = "Store_tNout";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -2058,20 +2073,25 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_1 ();
    params = struct();
        params.V.value = "1.";
-       params.V.prompt = Reactor Volume, (liter);
+       params.V.prompt = "Reactor Volume, (liter)";
        params.M.value = "0.1";
-       params.M.prompt = M, (gm food/hr)/(gm bug);
+       params.M.prompt = "M, (gm food/hr)/(gm bug)";
        params.mumax.value = "2.";
-       params.mumax.prompt = mumax, (hr^-1);
+       params.mumax.prompt = "mumax, (hr^-1)";
        params.Y.value = "0.5";
-       params.Y.prompt = Y, (gm bug)/(gm food used to produce bugs);
+       params.Y.prompt = "Y, (gm bug)/(gm food used to produce bugs)";
        params.Ks.value = "1";
-       params.Ks.prompt = Ks, (gm food)/liter;
+       params.Ks.prompt = "Ks, (gm food)/liter";
        params.Binit.value = "2";
-       params.Binit.prompt = Initial B Concentration in the Reactor, (gm bug)/liter;
+       params.Binit.prompt = "Initial B Concentration in the Reactor, (gm bug)/liter";
        params.Ninit.value = "1.";
-       params.Ninit.prompt = Initial N Concentration in the Reactor, (gm nutrient)/liter
-   blk = set_block_mask (blk, params, "CHE 361 Bioreactor Fall 2003\nMATLAB v6.5 - Oct. 22, 2003\nDr. K.L. Levien, Chemical Engineering\n103 Gleeson Hall\nOregon State University\nCorvallis, Oregon 97331-2702");
+       params.Ninit.prompt = "Initial N Concentration in the Reactor, (gm nutrient)/liter"
+   blk = set_block_mask (blk, params, "CHE 361 Bioreactor Fall 2003...
+MATLAB v6.5 - Oct. 22, 2003...
+Dr. K.L. Levien, Chemical Engineering...
+103 Gleeson Hall...
+Oregon State University...
+Corvallis, Oregon 97331-2702");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_super_block ();
@@ -2089,18 +2109,19 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_2 ();
    params = struct();
        params.Tend.value = "15";
-       params.Tend.prompt = Time range, 0 to :;
+       params.Tend.prompt = "Time range, 0 to :";
        params.ylimits.value = "[1.8,2.2]";
-       params.ylimits.prompt = [Min y, Max y] as vector input :;
+       params.ylimits.prompt = "[Min y, Max y] as vector input :";
        params.color.value = "''b-/m--/c-./w:/m*/ro/b+''";
-       params.color.prompt = Line type (rgbw-:*). Seperate each plot by '/':;
+       params.color.prompt = "Line type (rgbw-:*). Seperate each plot by ''/'':";
        params.xstring.value = "''Time ,  [hours]''";
-       params.xstring.prompt = x label in single 'quotes' :;
+       params.xstring.prompt = "x label in single ''quotes'' :";
        params.ystring.value = "''B_{out} ,  [gm / liter]''";
-       params.ystring.prompt = y label in single 'quotes' :;
+       params.ystring.prompt = "y label in single ''quotes'' :";
        params.tstring.value = "''Product Bug Concentration, Solid = Nonlinear, Dash = Linear''";
-       params.tstring.prompt = Figure title in single 'quotes':
-   blk = set_block_mask (blk, params, "Process control graphs in Figure window.\nEnter plotting ranges and line type.");
+       params.tstring.prompt = "Figure title in single ''quotes'':"
+   blk = set_block_mask (blk, params, "Process control graphs in Figure window....
+Enter plotting ranges and line type.");
    ctx = ...
          "ax = [0,Tend,ylimits(1),ylimits(2)];dt = -1;";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
@@ -2168,18 +2189,19 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_4 ();
    params = struct();
        params.Tend.value = "15";
-       params.Tend.prompt = Time range, 0 to :;
+       params.Tend.prompt = "Time range, 0 to :";
        params.ylimits.value = "[-0.2,0.2]";
-       params.ylimits.prompt = [Min y, Max y] as vector input :;
+       params.ylimits.prompt = "[Min y, Max y] as vector input :";
        params.color.value = "''b-/m--/c-./w:/m*/ro/b+''";
-       params.color.prompt = Line type (rgbw-:*). Seperate each plot by '/':;
+       params.color.prompt = "Line type (rgbw-:*). Seperate each plot by ''/'':";
        params.xstring.value = "''Time ,  [hours]''";
-       params.xstring.prompt = x label in single 'quotes' :;
+       params.xstring.prompt = "x label in single ''quotes'' :";
        params.ystring.value = "''Error = Bsp - Bmeas , [gm/liter]''";
-       params.ystring.prompt = y label in single 'quotes' :;
+       params.ystring.prompt = "y label in single ''quotes'' :";
        params.tstring.value = "''Error in Bug Concentration''";
-       params.tstring.prompt = Figure title in single 'quotes':
-   blk = set_block_mask (blk, params, "Process control graphs in Figure window.\nEnter plotting ranges and line type.");
+       params.tstring.prompt = "Figure title in single ''quotes'':"
+   blk = set_block_mask (blk, params, "Process control graphs in Figure window....
+Enter plotting ranges and line type.");
    ctx = ...
          "ax = [0,Tend,ylimits(1),ylimits(2)];dt = -1;";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
@@ -2215,18 +2237,19 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_6 ();
    params = struct();
        params.Tend.value = "15";
-       params.Tend.prompt = Time range, 0 to :;
+       params.Tend.prompt = "Time range, 0 to :";
        params.ylimits.value = "[0,2]";
-       params.ylimits.prompt = [Min y, Max y] as vector input :;
+       params.ylimits.prompt = "[Min y, Max y] as vector input :";
        params.color.value = "''b-/m--/c-./w:/m*/ro/b+''";
-       params.color.prompt = Line type (rgbw-:*). Seperate each plot by '/':;
+       params.color.prompt = "Line type (rgbw-:*). Seperate each plot by ''/'':";
        params.xstring.value = "''Time ,  [hours]''";
-       params.xstring.prompt = x label in single 'quotes' :;
+       params.xstring.prompt = "x label in single ''quotes'' :";
        params.ystring.value = "''F_{in} , [liters / hour]''";
-       params.ystring.prompt = y label in single 'quotes' :;
+       params.ystring.prompt = "y label in single ''quotes'' :";
        params.tstring.value = "''Feed Volumetric Flow Rate, Solid = Nonlinear, Dash = Linear''";
-       params.tstring.prompt = Figure title in single 'quotes':
-   blk = set_block_mask (blk, params, "Process control graphs in Figure window.\nEnter plotting ranges and line type.");
+       params.tstring.prompt = "Figure title in single ''quotes'':"
+   blk = set_block_mask (blk, params, "Process control graphs in Figure window....
+Enter plotting ranges and line type.");
    ctx = ...
          "ax = [0,Tend,ylimits(1),ylimits(2)];dt = -1;";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
@@ -2295,18 +2318,19 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_8 ();
    params = struct();
        params.Tend.value = "15";
-       params.Tend.prompt = Time range, 0 to :;
+       params.Tend.prompt = "Time range, 0 to :";
        params.ylimits.value = "[4,6]";
-       params.ylimits.prompt = [Min y, Max y] as vector input :;
+       params.ylimits.prompt = "[Min y, Max y] as vector input :";
        params.color.value = "''k-/g--/c-./w:/m*/ro/b+''";
-       params.color.prompt = Line type (rgbw-:*). Seperate each plot by '/':;
+       params.color.prompt = "Line type (rgbw-:*). Seperate each plot by ''/'':";
        params.xstring.value = "''Time ,  [hours]''";
-       params.xstring.prompt = x label in single 'quotes' :;
+       params.xstring.prompt = "x label in single ''quotes'' :";
        params.ystring.value = "''N_{in} ,  [gm / liter]''";
-       params.ystring.prompt = y label in single 'quotes' :;
+       params.ystring.prompt = "y label in single ''quotes'' :";
        params.tstring.value = "''Feed Nutrient Concentration''";
-       params.tstring.prompt = Figure title in single 'quotes':
-   blk = set_block_mask (blk, params, "Process control graphs in Figure window.\nEnter plotting ranges and line type.");
+       params.tstring.prompt = "Figure title in single ''quotes'':"
+   blk = set_block_mask (blk, params, "Process control graphs in Figure window....
+Enter plotting ranges and line type.");
    ctx = ...
          "ax = [0,Tend,ylimits(1),ylimits(2)];dt = -1;";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
@@ -2327,18 +2351,19 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_9 ();
    params = struct();
        params.Tend.value = "15";
-       params.Tend.prompt = Time range, 0 to :;
+       params.Tend.prompt = "Time range, 0 to :";
        params.ylimits.value = "[-2,2]";
-       params.ylimits.prompt = [Min y, Max y] as vector input :;
+       params.ylimits.prompt = "[Min y, Max y] as vector input :";
        params.color.value = "''m-/g--/c-./w:/m*/ro/b+''";
-       params.color.prompt = Line type (rgbw-:*). Seperate each plot by '/':;
+       params.color.prompt = "Line type (rgbw-:*). Seperate each plot by ''/'':";
        params.xstring.value = "''Time ,  [hours]''";
-       params.xstring.prompt = x label in single 'quotes' :;
+       params.xstring.prompt = "x label in single ''quotes'' :";
        params.ystring.value = "''N_{out} ,  [gm / liter]''";
-       params.ystring.prompt = y label in single 'quotes' :;
+       params.ystring.prompt = "y label in single ''quotes'' :";
        params.tstring.value = "''Product Nutrient Concentration''";
-       params.tstring.prompt = Figure title in single 'quotes':
-   blk = set_block_mask (blk, params, "Process control graphs in Figure window.\nEnter plotting ranges and line type.");
+       params.tstring.prompt = "Figure title in single ''quotes'':"
+   blk = set_block_mask (blk, params, "Process control graphs in Figure window....
+Enter plotting ranges and line type.");
    ctx = ...
          "ax = [0,Tend,ylimits(1),ylimits(2)];dt = -1;";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
@@ -2358,15 +2383,17 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_10 ();
    params = struct();
-       params.Kc.value = "1 / (-0.8571)";
-       params.Kc.prompt = Controller gain:;
-       params. tauIi.value = "1 / 0.8987";
-       params. tauIi.prompt = Inv of Integral time constant (careful - this is I action ! ) :;
+       params.Kc.value = "1/(-0.8571)";
+       params.Kc.prompt = "Controller gain:";
+       params. tauIi.value = "1/0.8987";
+       params. tauIi.prompt = "Inv of Integral time constant (careful - this is I action ! ) :";
        params. tauD.value = "0";
-       params. tauD.prompt = Derivative time constant:;
+       params. tauD.prompt = "Derivative time constant:";
        params.alpha.value = "0.05";
-       params.alpha.prompt = Alpha value (small)::
-   blk = set_block_mask (blk, params, "Enter expressions for controller gain, \ninverse of integral time constant\nand derivative time constant and alpha.");
+       params.alpha.prompt = "Alpha value (small)::"
+   blk = set_block_mask (blk, params, "Enter expressions for controller gain, ...
+inverse of integral time constant...
+and derivative time constant and alpha.");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag21] = add_block (scsm, blk);
    blk = instantiate_block ("MUX");
@@ -2635,7 +2662,12 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [542, 638]);
    params = struct();
-       params.txt = "''BF_Feedback.mdl\nG(s) = B(s)/F(s)\n\n+ or - 5% Change in Bsp for Bss=2\nSetpoint Step at t=1\nKc = 1/Kp , 1/TauI = 1/Tau1''";
+       params.txt = "BF_Feedback.mdl...
+G(s) = B(s)/F(s)...
+...
++ or - 5% Change in Bsp for Bss=2...
+Setpoint Step at t=1...
+Kc = 1/Kp , 1/TauI = 1/Tau1";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -2643,7 +2675,10 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [192, 323]);
    params = struct();
-       params.txt = "''Change\nDisturbance\nNi_step1\n        Inside --->''";
+       params.txt = "Change...
+Disturbance...
+Ni_step1...
+        Inside --->";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -2651,7 +2686,9 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [292, 518]);
    params = struct();
-       params.txt = "''U = F =\nManipulated\n Variable''";
+       params.txt = "U = F =...
+Manipulated...
+ Variable";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -2659,7 +2696,9 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [832, 588]);
    params = struct();
-       params.txt = "''Y = B =\n Controlled\nVariable''";
+       params.txt = "Y = B =...
+ Controlled...
+Variable";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -2671,7 +2710,7 @@ BF_Feedback = set_final_time (BF_Feedback, "15");
 tol = [ "1e-5"; "1e-5"; "auto"; "15"; "0"; "ode45"; "0.1" ];
 BF_Feedback = set_solver_parameters (BF_Feedback, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 15"];
+      ["_final_simulation_time = 15"];
 BF_Feedback = set_model_workspace (BF_Feedback, wks);
 
 BF_Feedback = evaluate_model (BF_Feedback, %scicos_context);

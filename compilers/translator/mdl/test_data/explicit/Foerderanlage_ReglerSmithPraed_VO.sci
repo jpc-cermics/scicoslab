@@ -90,8 +90,8 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "LTI Block");
    ctx = ...
-         ["//IC = ""[]""";
-         "//sys = ""G"""];
+         [// IC = "[]";
+         // sys = "G"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -117,7 +117,8 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Teilsystem ohne\nTotzeit");
+   blk = set_block_ident (blk, "Teilsystem ohne...
+Totzeit");
    blk = set_block_origin (blk, [90, 133]);
    blk = set_block_size (blk, [95, 36]);
    blk = set_block_theta (blk, 0);
@@ -197,7 +198,7 @@ Foerderanlage_ReglerSmithPraed_VO = set_final_time (Foerderanlage_ReglerSmithPra
 tol = [ "auto"; "1e-3"; "auto"; "200"; "0"; "ode45"; "0.01" ];
 Foerderanlage_ReglerSmithPraed_VO = set_solver_parameters (Foerderanlage_ReglerSmithPraed_VO, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 200"];
+      ["_final_simulation_time = 200"];
 Foerderanlage_ReglerSmithPraed_VO = set_model_workspace (Foerderanlage_ReglerSmithPraed_VO, wks);
 
 Foerderanlage_ReglerSmithPraed_VO = evaluate_model (Foerderanlage_ReglerSmithPraed_VO, %scicos_context);

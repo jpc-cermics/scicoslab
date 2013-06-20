@@ -91,7 +91,7 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Floating Bar Plot");
    ctx = ...
-         ["//yLim = ""[-6 6  -5 5  -5 5  -5 5  -5 5  -5 5  -5 5  -5 5  -5 5  -5 5  -5 5]"""];
+         [// yLim = "[-6 6  -5 5  -5 5  -5 5  -5 5  -5 5  -5 5  -5 5  -5 5  -5 5  -5 5]"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [0.678431, 0.905882, 0.972549]);
@@ -141,8 +141,8 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Reshape");
    ctx = ...
-         ["//OutputDimensions = ""[4,3]""";
-         "//OutputDimensionality = ""Customize"""];
+         [// OutputDimensions = "[4,3]";
+         // OutputDimensionality = "Customize"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -303,7 +303,12 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [274, 90]);
    params = struct();
-       params.txt = "''Click on signal line to see the signal values displayed in a bar plot.\nUse shift-click to select and view multiple signals.\n\nThis block is an example of how to write a C-Mex S-function that can\naccess signals without directly connecting signal wires to its inputs.  This \nis useful for data viewing blocks such as floating scopes and gauges.''";
+       params.txt = "Click on signal line to see the signal values displayed in a bar plot....
+Use shift-click to select and view multiple signals....
+...
+This block is an example of how to write a C-Mex S-function that can...
+access signals without directly connecting signal wires to its inputs.  This ...
+is useful for data viewing blocks such as floating scopes and gauges.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -311,7 +316,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [266, 24]);
    params = struct();
-       params.txt = "''Copyright 1990-2011 The MathWorks, Inc.''";
+       params.txt = "Copyright 1990-2011 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -319,7 +324,9 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [283, 409]);
    params = struct();
-       params.txt = "''1) Run the model\n2) Click on a wire, \n    then another wire''";
+       params.txt = "1) Run the model...
+2) Click on a wire, ...
+    then another wire";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -331,7 +338,7 @@ sfcndemo_barplot = set_final_time (sfcndemo_barplot, "inf");
 tol = [ "auto"; "1e-3"; "auto"; "inf"; "0"; "VariableStepDiscrete"; "auto" ];
 sfcndemo_barplot = set_solver_parameters (sfcndemo_barplot, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = inf"];
+      ["_final_simulation_time = inf"];
 sfcndemo_barplot = set_model_workspace (sfcndemo_barplot, wks);
 
 sfcndemo_barplot = evaluate_model (sfcndemo_barplot, %scicos_context);

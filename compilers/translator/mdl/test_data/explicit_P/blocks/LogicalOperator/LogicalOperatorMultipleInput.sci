@@ -342,7 +342,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Logical\nOperator");
+   blk = set_block_ident (blk, "Logical...
+Operator");
    blk = set_block_origin (blk, [175, 468]);
    blk = set_block_size (blk, [30, 33]);
    blk = set_block_theta (blk, 0);
@@ -361,7 +362,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Logical\nOperator1");
+   blk = set_block_ident (blk, "Logical...
+Operator1");
    blk = set_block_origin (blk, [175, 331]);
    blk = set_block_size (blk, [30, 32]);
    blk = set_block_theta (blk, 0);
@@ -380,7 +382,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Logical\nOperator2");
+   blk = set_block_ident (blk, "Logical...
+Operator2");
    blk = set_block_origin (blk, [180, 133]);
    blk = set_block_size (blk, [30, 33]);
    blk = set_block_theta (blk, 0);
@@ -399,7 +402,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Logical\nOperator3");
+   blk = set_block_ident (blk, "Logical...
+Operator3");
    blk = set_block_origin (blk, [635, 406]);
    blk = set_block_size (blk, [30, 32]);
    blk = set_block_theta (blk, 0);
@@ -418,7 +422,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Logical\nOperator4");
+   blk = set_block_ident (blk, "Logical...
+Operator4");
    blk = set_block_origin (blk, [630, 88]);
    blk = set_block_size (blk, [30, 33]);
    blk = set_block_theta (blk, 0);
@@ -448,7 +453,7 @@ LogicalOperatorMultipleInput = set_final_time (LogicalOperatorMultipleInput, "10
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 LogicalOperatorMultipleInput = set_solver_parameters (LogicalOperatorMultipleInput, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 LogicalOperatorMultipleInput = set_model_workspace (LogicalOperatorMultipleInput, wks);
 
 LogicalOperatorMultipleInput = evaluate_model (LogicalOperatorMultipleInput, %scicos_context);

@@ -70,7 +70,7 @@ Mini1 = set_final_time (Mini1, "2");
 tol = [ "auto"; "1e-3"; "auto"; "2"; "0"; "FixedStepDiscrete"; "auto" ];
 Mini1 = set_solver_parameters (Mini1, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 2"];
+      ["_final_simulation_time = 2"];
 Mini1 = set_model_workspace (Mini1, wks);
 
 Mini1 = evaluate_model (Mini1, %scicos_context);

@@ -156,7 +156,8 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Sawtooth\n100 kHz");
+   blk = set_block_ident (blk, "Sawtooth...
+100 kHz");
    blk = set_block_origin (blk, [25, 71]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -340,7 +341,8 @@ function scsm = subsystem_2 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Integrator\ncapacitor");
+   blk = set_block_ident (blk, "Integrator...
+capacitor");
    blk = set_block_origin (blk, [425, 499]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -360,7 +362,8 @@ function scsm = subsystem_2 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Integrator\ninductor");
+   blk = set_block_ident (blk, "Integrator...
+inductor");
    blk = set_block_origin (blk, [410, 284]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -599,7 +602,7 @@ buck1 = set_final_time (buck1, "0.001");
 tol = [ "auto"; "1e-3"; "auto"; "0.001"; "0"; "ode45"; "1e-7" ];
 buck1 = set_solver_parameters (buck1, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 0.001"];
+      ["_final_simulation_time = 0.001"];
 buck1 = set_model_workspace (buck1, wks);
 
 buck1 = evaluate_model (buck1, %scicos_context);

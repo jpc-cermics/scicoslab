@@ -195,7 +195,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [196, 18]);
    params = struct();
-       params.txt = "''Copyright 2011 The MathWorks, Inc.''";
+       params.txt = "Copyright 2011 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -207,7 +207,7 @@ sldemo_concurrent_execution_plant = set_final_time (sldemo_concurrent_execution_
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode3"; "auto" ];
 sldemo_concurrent_execution_plant = set_solver_parameters (sldemo_concurrent_execution_plant, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 sldemo_concurrent_execution_plant = set_model_workspace (sldemo_concurrent_execution_plant, wks);
 
 sldemo_concurrent_execution_plant = evaluate_model (sldemo_concurrent_execution_plant, %scicos_context);

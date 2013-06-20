@@ -33,7 +33,7 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//FunctionName = ""sfun_user_fxp_U32BitRegion"""];
+         [// FunctionName = "sfun_user_fxp_U32BitRegion"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -116,7 +116,7 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//FunctionName = ""sfun_user_fxp_U32BitRegion"""];
+         [// FunctionName = "sfun_user_fxp_U32BitRegion"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -199,7 +199,7 @@ function scsm = subsystem_3 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//FunctionName = ""sfun_user_fxp_U32BitRegion"""];
+         [// FunctionName = "sfun_user_fxp_U32BitRegion"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -282,7 +282,7 @@ function scsm = subsystem_4 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//FunctionName = ""sfun_user_fxp_U32BitRegion"""];
+         [// FunctionName = "sfun_user_fxp_U32BitRegion"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -365,7 +365,7 @@ function scsm = subsystem_5 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//FunctionName = ""sfun_user_fxp_U32BitRegion"""];
+         [// FunctionName = "sfun_user_fxp_U32BitRegion"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -448,7 +448,7 @@ function scsm = subsystem_6 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//FunctionName = ""sfun_user_fxp_U32BitRegion"""];
+         [// FunctionName = "sfun_user_fxp_U32BitRegion"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -531,7 +531,7 @@ function scsm = subsystem_7 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//FunctionName = ""sfun_user_fxp_U32BitRegion"""];
+         [// FunctionName = "sfun_user_fxp_U32BitRegion"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -614,7 +614,7 @@ function scsm = subsystem_8 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//FunctionName = ""sfun_user_fxp_U32BitRegion"""];
+         [// FunctionName = "sfun_user_fxp_U32BitRegion"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1151,7 +1151,9 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Repeating\nSequence\nInterpolated1");
+   blk = set_block_ident (blk, "Repeating...
+Sequence...
+Interpolated1");
    blk = set_block_origin (blk, [40, 721]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -1201,7 +1203,9 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Repeating\nSequence\nInterpolated2");
+   blk = set_block_ident (blk, "Repeating...
+Sequence...
+Interpolated2");
    blk = set_block_origin (blk, [40, 631]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -1251,7 +1255,9 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Repeating\nSequence\nInterpolated3");
+   blk = set_block_ident (blk, "Repeating...
+Sequence...
+Interpolated3");
    blk = set_block_origin (blk, [40, 541]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -1301,7 +1307,9 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Repeating\nSequence\nInterpolated4");
+   blk = set_block_ident (blk, "Repeating...
+Sequence...
+Interpolated4");
    blk = set_block_origin (blk, [40, 451]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -1351,7 +1359,9 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Repeating\nSequence\nInterpolated5");
+   blk = set_block_ident (blk, "Repeating...
+Sequence...
+Interpolated5");
    blk = set_block_origin (blk, [40, 361]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -1401,7 +1411,9 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Repeating\nSequence\nInterpolated6");
+   blk = set_block_ident (blk, "Repeating...
+Sequence...
+Interpolated6");
    blk = set_block_origin (blk, [40, 271]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -1451,7 +1463,9 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Repeating\nSequence\nInterpolated7");
+   blk = set_block_ident (blk, "Repeating...
+Sequence...
+Interpolated7");
    blk = set_block_origin (blk, [40, 181]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -1501,7 +1515,9 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Repeating\nSequence\nInterpolated8");
+   blk = set_block_ident (blk, "Repeating...
+Sequence...
+Interpolated8");
    blk = set_block_origin (blk, [40, 91]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -1727,7 +1743,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [270, 797]);
    params = struct();
-       params.txt = "''Fixed-Point S-Function: SetU32BitRegion and GetU32BitRegion''";
+       params.txt = "Fixed-Point S-Function: SetU32BitRegion and GetU32BitRegion";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1735,7 +1751,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [304, 20]);
    params = struct();
-       params.txt = "''Copyright 2007 The MathWorks, Inc.''";
+       params.txt = "Copyright 2007 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1747,7 +1763,7 @@ fxpdemo_sfun_user_U32BitRegion = set_final_time (fxpdemo_sfun_user_U32BitRegion,
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
 fxpdemo_sfun_user_U32BitRegion = set_solver_parameters (fxpdemo_sfun_user_U32BitRegion, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 1"];
+      ["_final_simulation_time = 1"];
 fxpdemo_sfun_user_U32BitRegion = set_model_workspace (fxpdemo_sfun_user_U32BitRegion, wks);
 
 fxpdemo_sfun_user_U32BitRegion = evaluate_model (fxpdemo_sfun_user_U32BitRegion, %scicos_context);

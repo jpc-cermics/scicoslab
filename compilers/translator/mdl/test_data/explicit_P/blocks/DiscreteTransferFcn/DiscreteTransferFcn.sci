@@ -113,7 +113,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete\nTransfer Fcn");
+   blk = set_block_ident (blk, "Discrete...
+Transfer Fcn");
    blk = set_block_origin (blk, [205, 352]);
    blk = set_block_size (blk, [60, 36]);
    blk = set_block_theta (blk, 0);
@@ -173,7 +174,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete\nTransfer Fcn1");
+   blk = set_block_ident (blk, "Discrete...
+Transfer Fcn1");
    blk = set_block_origin (blk, [200, 220]);
    blk = set_block_size (blk, [90, 40]);
    blk = set_block_theta (blk, 0);
@@ -233,7 +235,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete\nTransfer Fcn2");
+   blk = set_block_ident (blk, "Discrete...
+Transfer Fcn2");
    blk = set_block_origin (blk, [200, 93]);
    blk = set_block_size (blk, [100, 44]);
    blk = set_block_theta (blk, 0);
@@ -326,7 +329,7 @@ DiscreteTransferFcn = set_final_time (DiscreteTransferFcn, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode3"; "auto" ];
 DiscreteTransferFcn = set_solver_parameters (DiscreteTransferFcn, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 DiscreteTransferFcn = set_model_workspace (DiscreteTransferFcn, wks);
 
 DiscreteTransferFcn = evaluate_model (DiscreteTransferFcn, %scicos_context);

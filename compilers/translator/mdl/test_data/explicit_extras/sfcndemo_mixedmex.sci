@@ -31,7 +31,7 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//FunctionName = ""mixedmex"""];
+         [// FunctionName = "mixedmex"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -57,7 +57,9 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Mixed continuous\nand discrete states\nsystem by S-function");
+   blk = set_block_ident (blk, "Mixed continuous...
+and discrete states...
+system by S-function");
    blk = set_block_origin (blk, [150, 123]);
    blk = set_block_size (blk, [90, 48]);
    blk = set_block_theta (blk, 0);
@@ -119,7 +121,7 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_1 ();
    params = struct();
        params.filename.value = "mixedmex.c";
-       params.filename.prompt = filename
+       params.filename.prompt = "filename"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
          "x = sfundemo_maskdisp;";
@@ -149,7 +151,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [206, 21]);
    params = struct();
-       params.txt = "''Copyright 1990-2011 The MathWorks, Inc.''";
+       params.txt = "Copyright 1990-2011 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -161,7 +163,7 @@ sfcndemo_mixedmex = set_final_time (sfcndemo_mixedmex, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode5"; "auto" ];
 sfcndemo_mixedmex = set_solver_parameters (sfcndemo_mixedmex, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 sfcndemo_mixedmex = set_model_workspace (sfcndemo_mixedmex, wks);
 
 sfcndemo_mixedmex = evaluate_model (sfcndemo_mixedmex, %scicos_context);

@@ -33,8 +33,8 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//Parameters = ""ax, color,xstring,ystring,tstring,dt""";
-         "//FunctionName = ""sfunykl2"""];
+         [// Parameters = "ax, color,xstring,ystring,tstring,dt";
+         // FunctionName = "sfunykl2"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -53,7 +53,10 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "S-function\nM-file which plots\nlines\n");
+   blk = set_block_ident (blk, "S-function...
+M-file which plots...
+lines...
+");
    blk = set_block_origin (blk, [130, 112]);
    blk = set_block_size (blk, [70, 32]);
    blk = set_block_theta (blk, 0);
@@ -116,18 +119,19 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_1 ();
    params = struct();
        params.Tend.value = "8";
-       params.Tend.prompt = Time range, 0 to :;
+       params.Tend.prompt = "Time range, 0 to :";
        params.ylimits.value = "[0,2.5]";
-       params.ylimits.prompt = [Min y, Max y] as vector input :;
+       params.ylimits.prompt = "[Min y, Max y] as vector input :";
        params.color.value = "''b-/m--/r-./k:/m*/ro/b+''";
-       params.color.prompt = Line type (rgbw-:*). Seperate each plot by '/':;
+       params.color.prompt = "Line type (rgbw-:*). Seperate each plot by ''/'':";
        params.xstring.value = "''Time ,  [min]''";
-       params.xstring.prompt = x label in single 'quotes' :;
+       params.xstring.prompt = "x label in single ''quotes'' :";
        params.ystring.value = "''Outputs, y_{ top to bottom in Mux} = solid, dash, dot-dash, dots''";
-       params.ystring.prompt = y label in single 'quotes' :;
+       params.ystring.prompt = "y label in single ''quotes'' :";
        params.tstring.value = "''Four 1st/2nd order G(s) Models''";
-       params.tstring.prompt = Figure title in single 'quotes':
-   blk = set_block_mask (blk, params, "Process control graphs in Figure window.\nEnter plotting ranges and line type.");
+       params.tstring.prompt = "Figure title in single ''quotes'':"
+   blk = set_block_mask (blk, params, "Process control graphs in Figure window....
+Enter plotting ranges and line type.");
    ctx = ...
          "ax = [0,Tend,ylimits(1),ylimits(2)];dt = -1;";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
@@ -234,7 +238,19 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [607, 421]);
    params = struct();
-       params.txt = "''ex6_5.mdl =\n \nA 1st/2nd order\nstep response template.\n\nYou need to\nedit the ""Step Input"" and\n""Transfer FcnX"" blocks.\n \nThen you may need\nto change\nthe plot limits\nfor y and t in ""PC_graph"".''";
+       params.txt = "ex6_5.mdl =...
+ ...
+A 1st/2nd order...
+step response template....
+...
+You need to...
+edit the ""Step Input"" and...
+""Transfer FcnX"" blocks....
+ ...
+Then you may need...
+to change...
+the plot limits...
+for y and t in ""PC_graph"".";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -242,7 +258,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [367, 486]);
    params = struct();
-       params.txt = "''Step Responses of Four G(s) transfer function process models''";
+       params.txt = "Step Responses of Four G(s) transfer function process models";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -254,7 +270,7 @@ ex6_5 = set_final_time (ex6_5, "8.");
 tol = [ "1e-5"; "1e-5"; "auto"; "8."; "0"; "ode45"; "0.1" ];
 ex6_5 = set_solver_parameters (ex6_5, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 8."];
+      ["_final_simulation_time = 8."];
 ex6_5 = set_model_workspace (ex6_5, wks);
 
 ex6_5 = evaluate_model (ex6_5, %scicos_context);

@@ -268,7 +268,10 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [104, 46]);
    params = struct();
-       params.txt = "''This block demonstrates the use of an anti-windup PID controller. \nKp, Ti and Td values must be defined in the MATLAB Workspace.\nThe derivative filter can be changed as wished.\nThe saturation values must be defined as well in its block.''";
+       params.txt = "This block demonstrates the use of an anti-windup PID controller. ...
+Kp, Ti and Td values must be defined in the MATLAB Workspace....
+The derivative filter can be changed as wished....
+The saturation values must be defined as well in its block.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -302,7 +305,10 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [29, 52]);
    params = struct();
-       params.txt = "''This block demonstrates the use of an anti-windup PID controller. \nKp, Ti and Td values must be defined in the MATLAB Workspace.\nThe derivative filter can be changed as wished.\nThe saturation values must be defined as well in its block.''";
+       params.txt = "This block demonstrates the use of an anti-windup PID controller. ...
+Kp, Ti and Td values must be defined in the MATLAB Workspace....
+The derivative filter can be changed as wished....
+The saturation values must be defined as well in its block.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -314,7 +320,7 @@ PIDantiwindup = set_final_time (PIDantiwindup, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 PIDantiwindup = set_solver_parameters (PIDantiwindup, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 PIDantiwindup = set_model_workspace (PIDantiwindup, wks);
 
 PIDantiwindup = evaluate_model (PIDantiwindup, %scicos_context);

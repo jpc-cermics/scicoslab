@@ -316,7 +316,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [223, 266]);
    params = struct();
-       params.txt = "''Zero Crossing Detection Demonstration''";
+       params.txt = "Zero Crossing Detection Demonstration";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -324,7 +324,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [228, 27]);
    params = struct();
-       params.txt = "''Copyright 1990-2007 The MathWorks, Inc.''";
+       params.txt = "Copyright 1990-2007 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -336,7 +336,7 @@ sldemo_zeroxing = set_final_time (sldemo_zeroxing, "10");
 tol = [ "1e-6"; "1e-3"; "auto"; "10"; "0"; "VariableStepDiscrete"; "auto" ];
 sldemo_zeroxing = set_solver_parameters (sldemo_zeroxing, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10"];
+      ["_final_simulation_time = 10"];
 sldemo_zeroxing = set_model_workspace (sldemo_zeroxing, wks);
 
 sldemo_zeroxing = evaluate_model (sldemo_zeroxing, %scicos_context);

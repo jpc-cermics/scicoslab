@@ -9,7 +9,8 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [186, 145, 785, 617]);
-   scsm = set_diagram_name (scsm, "Aircraft Dynamics\nModel");
+   scsm = set_diagram_name (scsm, "Aircraft Dynamics...
+Model");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -58,7 +59,9 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Elevator\nDeflection\nd (deg)");
+   blk = set_block_ident (blk, "Elevator...
+Deflection...
+d (deg)");
    blk = set_block_origin (blk, [35, 425]);
    blk = set_block_size (blk, [25, 24]);
    blk = set_block_theta (blk, 0);
@@ -76,7 +79,8 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Vertical Gust\nwGust (ft/sec)");
+   blk = set_block_ident (blk, "Vertical Gust...
+wGust (ft/sec)");
    blk = set_block_origin (blk, [155, 350]);
    blk = set_block_size (blk, [25, 24]);
    blk = set_block_theta (blk, 0);
@@ -94,7 +98,8 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Rotary Gust\nqGust (rad/sec)");
+   blk = set_block_ident (blk, "Rotary Gust...
+qGust (rad/sec)");
    blk = set_block_origin (blk, [160, 140]);
    blk = set_block_size (blk, [25, 24]);
    blk = set_block_theta (blk, 0);
@@ -316,7 +321,8 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Vertical Velocity\nw (ft/sec)");
+   blk = set_block_ident (blk, "Vertical Velocity...
+w (ft/sec)");
    blk = set_block_origin (blk, [510, 358]);
    blk = set_block_size (blk, [20, 18]);
    blk = set_block_theta (blk, 0);
@@ -332,7 +338,8 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Pitch Rate\nq (rad/sec)");
+   blk = set_block_ident (blk, "Pitch Rate...
+q (rad/sec)");
    blk = set_block_origin (blk, [515, 138]);
    blk = set_block_size (blk, [20, 18]);
    blk = set_block_theta (blk, 0);
@@ -401,7 +408,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [245, 69]);
    params = struct();
-       params.txt = "''Aircraft Dynamics''";
+       params.txt = "Aircraft Dynamics";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -416,7 +423,8 @@ function scsm = subsystem_2 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [59, 203, 506, 423]);
-   scsm = set_diagram_name (scsm, "Command\nGenerator");
+   scsm = set_diagram_name (scsm, "Command...
+Generator");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -515,7 +523,8 @@ function scsm = subsystem_2 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "alpha\ncommand");
+   blk = set_block_ident (blk, "alpha...
+command");
    blk = set_block_origin (blk, [375, 150]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -530,7 +539,7 @@ function scsm = subsystem_2 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [210, 37]);
    params = struct();
-       params.txt = "''Second Order Command Generator Model''";
+       params.txt = "Second Order Command Generator Model";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -569,7 +578,8 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Stick\nInput (in)");
+   blk = set_block_ident (blk, "Stick...
+Input (in)");
    blk = set_block_origin (blk, [35, 292]);
    blk = set_block_size (blk, [25, 26]);
    blk = set_block_theta (blk, 0);
@@ -623,7 +633,8 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Open Loop\nInput");
+   blk = set_block_ident (blk, "Open Loop...
+Input");
    blk = set_block_origin (blk, [35, 362]);
    blk = set_block_size (blk, [25, 26]);
    blk = set_block_theta (blk, 0);
@@ -640,7 +651,8 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Alpha-sensor\nLow-pass Filter");
+   blk = set_block_ident (blk, "Alpha-sensor...
+Low-pass Filter");
    blk = set_block_origin (blk, [95, 135]);
    blk = set_block_size (blk, [75, 50]);
    blk = set_block_theta (blk, 0);
@@ -705,7 +717,8 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Pitch Rate\nLead Filter");
+   blk = set_block_ident (blk, "Pitch Rate...
+Lead Filter");
    blk = set_block_origin (blk, [95, 45]);
    blk = set_block_size (blk, [70, 50]);
    blk = set_block_theta (blk, 0);
@@ -722,7 +735,9 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Proportional\nplus integral\ncompensator");
+   blk = set_block_ident (blk, "Proportional...
+plus integral...
+compensator");
    blk = set_block_origin (blk, [385, 285]);
    blk = set_block_size (blk, [55, 40]);
    blk = set_block_theta (blk, 0);
@@ -739,7 +754,8 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Stick\nPrefilter");
+   blk = set_block_ident (blk, "Stick...
+Prefilter");
    blk = set_block_origin (blk, [100, 280]);
    blk = set_block_size (blk, [70, 50]);
    blk = set_block_theta (blk, 0);
@@ -806,7 +822,8 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Elevator\nCommand (deg)");
+   blk = set_block_ident (blk, "Elevator...
+Command (deg)");
    blk = set_block_origin (blk, [540, 302]);
    blk = set_block_size (blk, [25, 26]);
    blk = set_block_theta (blk, 0);
@@ -822,7 +839,8 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Open Loop\nOutput");
+   blk = set_block_ident (blk, "Open Loop...
+Output");
    blk = set_block_origin (blk, [545, 167]);
    blk = set_block_size (blk, [25, 26]);
    blk = set_block_theta (blk, 0);
@@ -848,7 +866,7 @@ function scsm = subsystem_3 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [435, 107]);
    params = struct();
-       params.txt = "''Controller''";
+       params.txt = "Controller";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -863,7 +881,8 @@ function scsm = subsystem_4 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [109, 29, 575, 307]);
-   scsm = set_diagram_name (scsm, "Dryden Wind\nGust Models");
+   scsm = set_diagram_name (scsm, "Dryden Wind...
+Gust Models");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -882,7 +901,8 @@ function scsm = subsystem_4 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Noise\nInput");
+   blk = set_block_ident (blk, "Noise...
+Input");
    blk = set_block_origin (blk, [35, 215]);
    blk = set_block_size (blk, [25, 26]);
    blk = set_block_theta (blk, 0);
@@ -932,7 +952,8 @@ function scsm = subsystem_4 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "wGust\n(ft/sec)");
+   blk = set_block_ident (blk, "wGust...
+(ft/sec)");
    blk = set_block_origin (blk, [375, 215]);
    blk = set_block_size (blk, [25, 26]);
    blk = set_block_theta (blk, 0);
@@ -948,7 +969,8 @@ function scsm = subsystem_4 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "qGust\n(rad/sec)");
+   blk = set_block_ident (blk, "qGust...
+(rad/sec)");
    blk = set_block_origin (blk, [375, 80]);
    blk = set_block_size (blk, [25, 26]);
    blk = set_block_theta (blk, 0);
@@ -968,7 +990,8 @@ function scsm = subsystem_5 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [127, 142, 664, 489]);
-   scsm = set_diagram_name (scsm, "Nz pilot\ncalculation");
+   scsm = set_diagram_name (scsm, "Nz pilot...
+calculation");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -1114,7 +1137,8 @@ function scsm = subsystem_5 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Pilot\ng force (g)");
+   blk = set_block_ident (blk, "Pilot...
+g force (g)");
    blk = set_block_origin (blk, [470, 212]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -1130,7 +1154,7 @@ function scsm = subsystem_5 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [369, 74]);
    params = struct();
-       params.txt = "''Nz pilot calculation''";
+       params.txt = "Nz pilot calculation";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1138,7 +1162,7 @@ function scsm = subsystem_5 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [368, 49]);
    params = struct();
-       params.txt = "''Nz = (dq/dt*22.8 + q*Uo - dw/dt)/g''";
+       params.txt = "Nz = (dq/dt*22.8 + q*Uo - dw/dt)/g";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1197,7 +1221,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 1);
-   blk = set_block_ident (blk, "alpha\ncommand");
+   blk = set_block_ident (blk, "alpha...
+command");
    blk = set_block_origin (blk, [140, 452]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -1215,7 +1240,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 1);
-   blk = set_block_ident (blk, "Open Loop\nInput");
+   blk = set_block_ident (blk, "Open Loop...
+Input");
    blk = set_block_origin (blk, [150, 282]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -1233,7 +1259,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Noise\nInput");
+   blk = set_block_ident (blk, "Noise...
+Input");
    blk = set_block_origin (blk, [180, 212]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -1250,7 +1277,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Actuator\nModel");
+   blk = set_block_ident (blk, "Actuator...
+Model");
    blk = set_block_origin (blk, [285, 349]);
    blk = set_block_size (blk, [60, 46]);
    blk = set_block_theta (blk, 0);
@@ -1263,7 +1291,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Aircraft Dynamics\nModel");
+   blk = set_block_ident (blk, "Aircraft Dynamics...
+Model");
    blk = set_block_origin (blk, [530, 262]);
    blk = set_block_size (blk, [30, 50]);
    blk = set_block_theta (blk, 0);
@@ -1282,7 +1311,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 1);
-   blk = set_block_ident (blk, "Alpha-sensor\nerror model");
+   blk = set_block_ident (blk, "Alpha-sensor...
+error model");
    blk = set_block_origin (blk, [250, 71]);
    blk = set_block_size (blk, [100, 52]);
    blk = set_block_theta (blk, 0);
@@ -1308,7 +1338,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Command\nGenerator");
+   blk = set_block_ident (blk, "Command...
+Generator");
    blk = set_block_origin (blk, [35, 437]);
    blk = set_block_size (blk, [30, 50]);
    blk = set_block_theta (blk, 0);
@@ -1354,7 +1385,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Dryden Wind\nGust Models");
+   blk = set_block_ident (blk, "Dryden Wind...
+Gust Models");
    blk = set_block_origin (blk, [240, 199]);
    blk = set_block_size (blk, [30, 51]);
    blk = set_block_theta (blk, 0);
@@ -1433,7 +1465,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Nz pilot\ncalculation");
+   blk = set_block_ident (blk, "Nz pilot...
+calculation");
    blk = set_block_origin (blk, [640, 424]);
    blk = set_block_size (blk, [35, 56]);
    blk = set_block_theta (blk, 0);
@@ -1585,7 +1618,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Open Loop\nOutput");
+   blk = set_block_ident (blk, "Open Loop...
+Output");
    blk = set_block_origin (blk, [230, 307]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -1645,7 +1679,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [401, 20]);
    params = struct();
-       params.txt = "''Copyright 2000-2010 The MathWorks, Inc.''";
+       params.txt = "Copyright 2000-2010 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1657,7 +1691,7 @@ f14n = set_final_time (f14n, "2");
 tol = [ "1e-6"; "1e-4"; "auto"; "2"; "0"; "ode23"; ".01" ];
 f14n = set_solver_parameters (f14n, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 2";
+      ["_final_simulation_time = 2";
       "f14dat"];
 f14n = set_model_workspace (f14n, wks);
 

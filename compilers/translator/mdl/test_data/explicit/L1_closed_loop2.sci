@@ -23,7 +23,8 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Desired\nSpeed");
+   blk = set_block_ident (blk, "Desired...
+Speed");
    blk = set_block_origin (blk, [25, 138]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -41,7 +42,8 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Actual\nSpeed");
+   blk = set_block_ident (blk, "Actual...
+Speed");
    blk = set_block_origin (blk, [25, 78]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -93,7 +95,8 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Reference\nAdjustment");
+   blk = set_block_ident (blk, "Reference...
+Adjustment");
    blk = set_block_origin (blk, [95, 128]);
    blk = set_block_size (blk, [45, 34]);
    blk = set_block_theta (blk, 0);
@@ -109,7 +112,8 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Control Signal\n(degrees)");
+   blk = set_block_ident (blk, "Control Signal...
+(degrees)");
    blk = set_block_origin (blk, [335, 108]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -143,7 +147,8 @@ function scsm = subsystem_2 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Control Signal\n(degrees)");
+   blk = set_block_ident (blk, "Control Signal...
+(degrees)");
    blk = set_block_origin (blk, [45, 62]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -161,7 +166,8 @@ function scsm = subsystem_2 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Road Gradient\n(% grade)");
+   blk = set_block_ident (blk, "Road Gradient...
+(% grade)");
    blk = set_block_origin (blk, [45, 117]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -334,7 +340,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Road Gradient\n(% grade)");
+   blk = set_block_ident (blk, "Road Gradient...
+(% grade)");
    blk = set_block_origin (blk, [200, 129]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -376,7 +383,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [361, 45]);
    params = struct();
-       params.txt = "''Closed-Loop Control\n(attempt 2)''";
+       params.txt = "Closed-Loop Control...
+(attempt 2)";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -388,7 +396,7 @@ L1_closed_loop2 = set_final_time (L1_closed_loop2, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "0.01" ];
 L1_closed_loop2 = set_solver_parameters (L1_closed_loop2, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 L1_closed_loop2 = set_model_workspace (L1_closed_loop2, wks);
 
 L1_closed_loop2 = evaluate_model (L1_closed_loop2, %scicos_context);

@@ -9,7 +9,8 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [58, 345, 343, 474]);
-   scsm = set_diagram_name (scsm, "Band-Limited\nWhite Noise");
+   scsm = set_diagram_name (scsm, "Band-Limited...
+White Noise");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag([sqrt(Cov)] / [sqrt(Ts)])";
@@ -131,7 +132,8 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Zero-Order\nHold");
+   blk = set_block_ident (blk, "Zero-Order...
+Hold");
    blk = set_block_origin (blk, [85, 63]);
    blk = set_block_size (blk, [35, 32]);
    blk = set_block_theta (blk, 0);
@@ -199,7 +201,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Acceleration Scaling\n(Max of 0.03 g)");
+   blk = set_block_ident (blk, "Acceleration Scaling...
+(Max of 0.03 g)");
    blk = set_block_origin (blk, [95, 183]);
    blk = set_block_size (blk, [65, 42]);
    blk = set_block_theta (blk, 0);
@@ -212,18 +215,19 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Band-Limited\nWhite Noise");
+   blk = set_block_ident (blk, "Band-Limited...
+White Noise");
    blk = set_block_origin (blk, [30, 189]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_1 ();
    params = struct();
        params.Cov.value = "[0.1]";
-       params.Cov.prompt = Noise Power:;
+       params.Cov.prompt = "Noise Power:";
        params.Ts.value = "0.01";
-       params.Ts.prompt = Sample time:;
-       params.seed.value = "double(uint8(10 * rand))";
-       params.seed.prompt = Seed
+       params.Ts.prompt = "Sample time:";
+       params.seed.value = "double(uint8(10*rand))";
+       params.seed.prompt = "Seed"
    blk = set_block_mask (blk, params, "White noise for continuous (s-domain) systems.  Band-limited using zero-order-hold.   ");
    ctx = ...
          "r = rand(1, 12);r2 = [r(1),r;r,r(12)];t = [1: 13;1: 13];";
@@ -242,7 +246,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Mode\nMass");
+   blk = set_block_ident (blk, "Mode...
+Mass");
    blk = set_block_origin (blk, [180, 181]);
    blk = set_block_size (blk, [35, 46]);
    blk = set_block_theta (blk, 0);
@@ -319,7 +324,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Mode Matrix\nElement Phi  n1");
+   blk = set_block_ident (blk, "Mode Matrix...
+Element Phi  n1");
    blk = set_block_origin (blk, [510, 269]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -336,7 +342,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Mode Matrix\nElement Phi  n2");
+   blk = set_block_ident (blk, "Mode Matrix...
+Element Phi  n2");
    blk = set_block_origin (blk, [510, 189]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -353,7 +360,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Mode Matrix\nElement Phi  n3");
+   blk = set_block_ident (blk, "Mode Matrix...
+Element Phi  n3");
    blk = set_block_origin (blk, [510, 109]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -370,7 +378,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Mode Matrix\nElement Phi 1n");
+   blk = set_block_ident (blk, "Mode Matrix...
+Element Phi 1n");
    blk = set_block_origin (blk, [310, 269]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -387,7 +396,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Mode Matrix\nElement Phi 2n");
+   blk = set_block_ident (blk, "Mode Matrix...
+Element Phi 2n");
    blk = set_block_origin (blk, [310, 189]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -404,7 +414,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Mode Matrix\nElement Phi 3n");
+   blk = set_block_ident (blk, "Mode Matrix...
+Element Phi 3n");
    blk = set_block_origin (blk, [310, 109]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -493,7 +504,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Send Vibration\nSimulation to Workspace");
+   blk = set_block_ident (blk, "Send Vibration...
+Simulation to Workspace");
    blk = set_block_origin (blk, [665, 189]);
    blk = set_block_size (blk, [60, 30]);
    blk = set_block_theta (blk, 0);
@@ -537,7 +549,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [659, 24]);
    params = struct();
-       params.txt = "''Copyright 1990-2010 The MathWorks, Inc.''";
+       params.txt = "Copyright 1990-2010 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -545,7 +557,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [393, 343]);
    params = struct();
-       params.txt = "''Optical Sensor Vibration Model''";
+       params.txt = "Optical Sensor Vibration Model";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -557,8 +569,9 @@ aero_vibrati = set_final_time (aero_vibrati, "20.0");
 tol = [ "1e-6"; "1e-3"; "auto"; "20.0"; "0"; "ode5"; "auto" ];
 aero_vibrati = set_solver_parameters (aero_vibrati, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 20.0";
-      "omega = 2*pi*5;\nzeta  = 0.01;"];
+      ["_final_simulation_time = 20.0";
+      "omega = 2 * pi * 5;...
+zeta = 0.01;"];
 aero_vibrati = set_model_workspace (aero_vibrati, wks);
 
 aero_vibrati = evaluate_model (aero_vibrati, %scicos_context);

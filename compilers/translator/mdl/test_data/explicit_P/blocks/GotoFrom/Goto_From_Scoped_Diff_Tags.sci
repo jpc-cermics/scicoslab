@@ -93,7 +93,8 @@ function scsm = subsystem_2 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Goto Tag\nVisibility");
+   blk = set_block_ident (blk, "Goto Tag...
+Visibility");
    blk = set_block_origin (blk, [30, 117]);
    blk = set_block_size (blk, [31, 33]);
    blk = set_block_theta (blk, 0);
@@ -212,7 +213,8 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Goto Tag\nVisibility");
+   blk = set_block_ident (blk, "Goto Tag...
+Visibility");
    blk = set_block_origin (blk, [30, 101]);
    blk = set_block_size (blk, [31, 33]);
    blk = set_block_theta (blk, 0);
@@ -368,7 +370,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Goto Tag\nVisibility");
+   blk = set_block_ident (blk, "Goto Tag...
+Visibility");
    blk = set_block_origin (blk, [30, 124]);
    blk = set_block_size (blk, [31, 33]);
    blk = set_block_theta (blk, 0);
@@ -416,7 +419,7 @@ Goto_From_Scoped_Diff_Tags = set_final_time (Goto_From_Scoped_Diff_Tags, "10.0")
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 Goto_From_Scoped_Diff_Tags = set_solver_parameters (Goto_From_Scoped_Diff_Tags, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 Goto_From_Scoped_Diff_Tags = set_model_workspace (Goto_From_Scoped_Diff_Tags, wks);
 
 Goto_From_Scoped_Diff_Tags = evaluate_model (Goto_From_Scoped_Diff_Tags, %scicos_context);

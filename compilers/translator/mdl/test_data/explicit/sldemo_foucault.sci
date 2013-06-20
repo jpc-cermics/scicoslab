@@ -302,7 +302,9 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [297, 79]);
    params = struct();
-       params.txt = "''This model solves the differential equations for the Foucault Pendulum problem\nand plots the position of the pendulum bob in the XY plane. You can access or modify \nthe parameters (g, \Omega, \lambda, L and initial conditions) in MATLAB workspace.''";
+       params.txt = "This model solves the differential equations for the Foucault Pendulum problem...
+and plots the position of the pendulum bob in the XY plane. You can access or modify ...
+the parameters (g, \Omega, \lambda, L and initial conditions) in MATLAB workspace.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -310,7 +312,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [305, 525]);
    params = struct();
-       params.txt = "''Foucault Pendulum Model''";
+       params.txt = "Foucault Pendulum Model";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -318,7 +320,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [313, 33]);
    params = struct();
-       params.txt = "''Copyright 1990-2006 The MathWorks Inc.''";
+       params.txt = "Copyright 1990-2006 The MathWorks Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -330,7 +332,7 @@ sldemo_foucault = set_final_time (sldemo_foucault, "3600");
 tol = [ "auto"; "1e-5"; "auto"; "3600"; "0"; "ode23t"; "auto" ];
 sldemo_foucault = set_solver_parameters (sldemo_foucault, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 3600";
+      ["_final_simulation_time = 3600";
       "sldemo_foucault_data;"];
 sldemo_foucault = set_model_workspace (sldemo_foucault, wks);
 

@@ -9,7 +9,8 @@ function scsm = subsystem_2 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [257, 457, 812, 717]);
-   scsm = set_diagram_name (scsm, "Embedded\nMATLAB Function1");
+   scsm = set_diagram_name (scsm, "Embedded...
+MATLAB Function1");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -85,7 +86,7 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//FunctionName = ""sf_sfun"""];
+         [// FunctionName = "sf_sfun"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -237,7 +238,9 @@ function scsm = subsystem_3 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [257, 457, 812, 717]);
-   scsm = set_diagram_name (scsm, "sample commanded\nvoltages, and generate\nswitching sequence");
+   scsm = set_diagram_name (scsm, "sample commanded...
+voltages, and generate...
+switching sequence");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -331,8 +334,8 @@ function scsm = subsystem_3 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//Parameters = ""Tsw""";
-         "//FunctionName = ""sf_sfun"""];
+         [// Parameters = "Tsw";
+         // FunctionName = "sf_sfun"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -584,7 +587,8 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Embedded\nMATLAB Function1");
+   blk = set_block_ident (blk, "Embedded...
+MATLAB Function1");
    blk = set_block_origin (blk, [330, 210]);
    blk = set_block_size (blk, [110, 144]);
    blk = set_block_theta (blk, 0);
@@ -651,7 +655,9 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "sample commanded\nvoltages, and generate\nswitching sequence");
+   blk = set_block_ident (blk, "sample commanded...
+voltages, and generate...
+switching sequence");
    blk = set_block_origin (blk, [135, 230]);
    blk = set_block_size (blk, [75, 139]);
    blk = set_block_theta (blk, 0);
@@ -729,7 +735,9 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [166, 406]);
    params = struct();
-       params.txt = "''This function has a \ndiscrete sampling time\nequal to Tsw.''";
+       params.txt = "This function has a ...
+discrete sampling time...
+equal to Tsw.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -767,7 +775,7 @@ svm = set_final_time (svm, "Tend");
 tol = [ "auto"; "1e-3"; "auto"; "Tend"; "0"; "ode3"; "Tstep" ];
 svm = set_solver_parameters (svm, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = Tend"];
+      ["_final_simulation_time = Tend"];
 svm = set_model_workspace (svm, wks);
 
 svm = evaluate_model (svm, %scicos_context);

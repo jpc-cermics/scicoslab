@@ -137,7 +137,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [338, 46]);
    params = struct();
-       params.txt = "''Heater Subsystem''";
+       params.txt = "Heater Subsystem";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -171,7 +171,9 @@ function scsm = subsystem_2 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Heater\nQDot\nIn");
+   blk = set_block_ident (blk, "Heater...
+QDot...
+In");
    blk = set_block_origin (blk, [35, 178]);
    blk = set_block_size (blk, [30, 16]);
    blk = set_block_theta (blk, 0);
@@ -189,7 +191,8 @@ function scsm = subsystem_2 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Outdoor Temp\nTout");
+   blk = set_block_ident (blk, "Outdoor Temp...
+Tout");
    blk = set_block_origin (blk, [35, 53]);
    blk = set_block_size (blk, [30, 16]);
    blk = set_block_theta (blk, 0);
@@ -292,7 +295,8 @@ function scsm = subsystem_2 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Room Temp\nTroom");
+   blk = set_block_ident (blk, "Room Temp...
+Troom");
    blk = set_block_origin (blk, [320, 178]);
    blk = set_block_size (blk, [30, 16]);
    blk = set_block_theta (blk, 0);
@@ -309,7 +313,8 @@ function scsm = subsystem_2 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [297, 69]);
    params = struct();
-       params.txt = "''Thermodynamic Model\nfor the House''";
+       params.txt = "Thermodynamic Model...
+for the House";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -374,7 +379,8 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Blower\nswitch");
+   blk = set_block_ident (blk, "Blower...
+switch");
    blk = set_block_origin (blk, [185, 81]);
    blk = set_block_size (blk, [30, 18]);
    blk = set_block_theta (blk, 0);
@@ -384,7 +390,7 @@ function scsm = subsystem_3 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [129, 17]);
    params = struct();
-       params.txt = "''Thermostat Subsystem''";
+       params.txt = "Thermostat Subsystem";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -431,7 +437,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Avg Outdoor\nTemp");
+   blk = set_block_ident (blk, "Avg Outdoor...
+Temp");
    blk = set_block_origin (blk, [170, 149]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -464,7 +471,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Celsius to\nFahrenheit");
+   blk = set_block_ident (blk, "Celsius to...
+Fahrenheit");
    blk = set_block_origin (blk, [475, 199]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -481,7 +489,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Cost \nCalculator");
+   blk = set_block_ident (blk, "Cost ...
+Calculator");
    blk = set_block_origin (blk, [450, 261]);
    blk = set_block_size (blk, [50, 26]);
    blk = set_block_theta (blk, 0);
@@ -499,7 +508,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Daily Temp\nVariation");
+   blk = set_block_ident (blk, "Daily Temp...
+Variation");
    blk = set_block_origin (blk, [215, 114]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -517,7 +527,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Fahrenheit\nto Celsius");
+   blk = set_block_ident (blk, "Fahrenheit...
+to Celsius");
    blk = set_block_origin (blk, [325, 144]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -535,7 +546,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Fahrenheit\nto Celsius ");
+   blk = set_block_ident (blk, "Fahrenheit...
+to Celsius ");
    blk = set_block_origin (blk, [65, 214]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -705,7 +717,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [324, 360]);
    params = struct();
-       params.txt = "''Thermal Model of a House''";
+       params.txt = "Thermal Model of a House";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -713,7 +725,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [338, 37]);
    params = struct();
-       params.txt = "''Copyright 1990-2007 The MathWorks, Inc.''";
+       params.txt = "Copyright 1990-2007 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -721,7 +733,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [322, 340]);
    params = struct();
-       params.txt = "''Note: Time given in units of hours''";
+       params.txt = "Note: Time given in units of hours";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -733,8 +745,9 @@ sldemo_househeat = set_final_time (sldemo_househeat, "48");
 tol = [ "1e-6"; "1e-3"; "auto"; "48"; "0"; "ode45"; "auto" ];
 sldemo_househeat = set_solver_parameters (sldemo_househeat, tol);
 wks = ...
-      ["% load initial conditions and physical properties from M-file\n\nsldemo_househeat_data";
-      "pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 48"];
+      ["% load initial conditions and physical properties from M-file...
+sldemo_househeat_data";
+      "_final_simulation_time = 48"];
 sldemo_househeat = set_model_workspace (sldemo_househeat, wks);
 
 sldemo_househeat = evaluate_model (sldemo_househeat, %scicos_context);

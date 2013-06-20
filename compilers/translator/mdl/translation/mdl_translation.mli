@@ -62,9 +62,6 @@ val matlab_script_of_name : string -> string;;
 
 val scicoslab_deep_binding : Mdl_deep_ast.deep_binding -> string
 ;;
-val scicoslab_value_of_deep_value :
-  Mdl_deep_ast.deep_value -> Instructions.scicoslab_value
-;;
 
 val scicos_evaluation_context :
   ('a, Mdl_deep_ast.deep_value Binding.ident_binding) Hash_table.t ->

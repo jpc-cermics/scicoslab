@@ -257,7 +257,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [116, 352]);
    params = struct();
-       params.txt = "''Treshold = 2\nCriteria = u2 > Treshold''";
+       params.txt = "Treshold = 2...
+Criteria = u2 > Treshold";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -265,7 +266,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [68, 520]);
    params = struct();
-       params.txt = "''VECTORS''";
+       params.txt = "VECTORS";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -273,7 +274,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [121, 142]);
    params = struct();
-       params.txt = "''Treshold = [0 0 3]\nCriteria = u2 > Treshold''";
+       params.txt = "Treshold = [0 0 3]...
+Criteria = u2 > Treshold";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -285,7 +287,7 @@ switch_vector = set_final_time (switch_vector, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 switch_vector = set_solver_parameters (switch_vector, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 switch_vector = set_model_workspace (switch_vector, wks);
 
 switch_vector = evaluate_model (switch_vector, %scicos_context);

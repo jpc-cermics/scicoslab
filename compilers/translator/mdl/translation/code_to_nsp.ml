@@ -11,7 +11,7 @@
 (*                                                                     *)
 (***********************************************************************)
 
-(* $Id: code_to_scicoslab.ml 5283 2013-04-25 15:34:56Z weis $ *)
+(* $Id: code_to_scicoslab.ml 5550 2013-06-19 16:00:55Z chancelier $ *)
 
 (** The set of instructions to generate Scicos schemes. *)
 
@@ -19,8 +19,6 @@ open Mdl_ast;;
 open Mdl_deep_ast;;
 open Instructions;;
 open Concat_list;;
-
-open Format;;
 
 let scicoslab_string =
 
@@ -34,7 +32,7 @@ let scicoslab_string =
           match s.[i] with
           | '\"' -> Buffer.add_string accu "\"\""
           | '\'' -> Buffer.add_string accu "\'\'"
-          | '\n' -> Buffer.add_string accu "\\n"
+          | '\n' -> Buffer.add_string accu "...\n"
           | c -> Buffer.add_char accu c
          end;
          loop (i + 1)) in
@@ -47,106 +45,6 @@ let scicoslab_string =
    correct_string accu s;
    Buffer.add_char accu '\"';
    Buffer.contents accu)
-;;
-
-let print_scicoslab_value ppf (Sv v) =
-  Format.fprintf ppf "%s" (scicoslab_string v)
-;;
-
-let print_scicoslab_bool ppf b =
-  Format.fprintf ppf "%d" (if b then 1 else 0)
-;;
-
-let print_scicoslab_block_ident ppf = function
-  | Sbi s -> Format.fprintf ppf "%s" s
-;;
-
-let print_scicoslab_block_tag_ident ppf = function
-  | Sbti s -> Format.fprintf ppf "%s" s
-;;
-
-let print_scicoslab_diagram_ident ppf = function
-  | Sdi s -> Format.fprintf ppf "%s" s
-;;
-
-let print_scicoslab_model_ident ppf = function
-  | Smi s -> Format.fprintf ppf "%s" s
-;;
-
-let print_scicoslab_function_ident ppf = function
-  | Sfi s -> Format.fprintf ppf "%s" s
-;;
-
-let print_scicoslab_ident ppf = function
-  | Si s -> Format.fprintf ppf "%s" s
-;;
-
-let print_scicoslab_idents ppf scicoslab_idents =
-
-  let rec loop ppf = function
-  | [] -> ()
-  | [ id ] -> Format.fprintf ppf "%a" print_scicoslab_ident id
-  | id :: idents ->
-    Format.fprintf ppf "%a,@ %a"
-      print_scicoslab_ident id
-      loop idents in
-
-  Format.fprintf ppf "@[%a@]" loop scicoslab_idents
-;;
-
-let print_scicoslab_point ppf { sp_x = x; sp_y = y; } =
- Format.fprintf ppf "[%g, %g]" x y
-;;
-
-let print_scicoslab_size ppf { ss_w = w; ss_h = h; } =
- Format.fprintf ppf "[%g, %g]" w h
-;;
-
-let print_block_type ppf = function
-  | Sbt s -> Format.fprintf ppf "%a" print_scicoslab_value (Sv s)
-;;
-
-let print_scicoslab_color ppf = function
-  | Sc { red = r; green = g; blue = b; } ->
-    Format.fprintf ppf "[%g, %g, %g]" r g b
-;;
-
-let print_scicoslab_port_value ppf = function
-  | Port_trigger ->
-    Format.fprintf ppf "%a" print_scicoslab_value (Sv "trigger")
-  | Port_enable ->
-    Format.fprintf ppf "%a" print_scicoslab_value (Sv "enable")
-  | Port_state ->
-    Format.fprintf ppf "%a" print_scicoslab_value (Sv "state")
-  | Port_number natural ->
-    Format.fprintf ppf "%a" print_scicoslab_value (Sv (string_of_int natural))
-  | Port_ident ident ->
-    Format.fprintf ppf "%a" print_scicoslab_value (Sv ident)
-;;
-
-let print_scicoslab_connector ppf (block_tag, port_value) =
-  Format.fprintf ppf "[%a, %a]"
-    print_scicoslab_block_tag_ident block_tag
-    print_scicoslab_port_value port_value
-;;
-
-let print_scicoslab_connector_src ppf = function
-  | Cs (block_tag, c) ->
-    Format.fprintf ppf "%a"
-      print_scicoslab_connector (block_tag, c.connector_port)
-;;
-
-let print_scicoslab_connector_dst ppf = function
-  | Cd (block_tag, c) ->
-    Format.fprintf ppf "%a"
-      print_scicoslab_connector (block_tag, c.connector_port)
-;;
-
-let print_scicoslab_location ppf {
-    sl_xmin = xmin; sl_ymin = ymin;
-    sl_xmax = xmax; sl_ymax = ymax;
-  } =
-  Format.fprintf ppf "[%g, %g, %g, %g]" xmin ymin xmax ymax
 ;;
 
 type comment =
@@ -162,25 +60,38 @@ let comment_fmt fmt = function
 *)
 
 let print_matlab_script ppf script =
-  Format.fprintf ppf "%a"
-    print_scicoslab_value
-    (Sv (M_to_nsp.translate script))
+
+  let scicoslab_script =
+    Say.debug
+      (Printf.sprintf "M_to_scicoslab script <- \"%s\"" script);
+    try M_to_scicoslab.translate script with
+    | x ->
+      Say.debug
+        (Printf.sprintf "M_to_scicoslab failed for script: \"%s\"" script);
+      raise x in
+
+  Say.debug
+      (Printf.sprintf "M_to_scicoslab script -> \"%s\"" scicoslab_script);
+  Format.fprintf ppf "%s" (scicoslab_string scicoslab_script)
+;;
+
+let print_scicoslab_value ppf = function
+  | Sv v -> print_matlab_script ppf v
+  | Ss s -> Format.fprintf ppf "%s" (scicoslab_string s)
 ;;
 
 let print_context ppf =
 
-  let print_binding comment ppf (Si id, Sv v) =
+  let print_binding comment ppf (Si id, v) =
     match comment with
     | Not_commented ->
-      Format.fprintf ppf "%s = %a"
-        id
-        print_matlab_script v
+      Format.fprintf ppf "%s = %a" id print_scicoslab_value v
     | Commented ->
-      let line =
-        Format.fprintf
-          str_formatter "//%s = %a" id print_scicoslab_value (Sv v);
-        flush_str_formatter () in
-      Format.fprintf ppf "%a" print_scicoslab_value (Sv line) in
+      let v =
+        match v with
+        | Sv v -> Ss v
+        | Ss _ -> v in
+      Format.fprintf ppf "// %s = %a" id print_scicoslab_value v in
 
   let pr_bindings comment =
     let pr_binding = print_binding comment in
@@ -265,10 +176,105 @@ let print_workspace ppf workspace =
   Format.fprintf ppf "@[<v>[%a]@]" pr_workspace_items workspace
 ;;
 
+let print_scicoslab_bool ppf b =
+  Format.fprintf ppf "%d" (if b then 1 else 0)
+;;
+
+let print_scicoslab_block_ident ppf = function
+  | Sbi s -> Format.fprintf ppf "%s" s
+;;
+
+let print_scicoslab_block_tag_ident ppf = function
+  | Sbti s -> Format.fprintf ppf "%s" s
+;;
+
+let print_scicoslab_diagram_ident ppf = function
+  | Sdi s -> Format.fprintf ppf "%s" s
+;;
+
+let print_scicoslab_model_ident ppf = function
+  | Smi s -> Format.fprintf ppf "%s" s
+;;
+
+let print_scicoslab_function_ident ppf = function
+  | Sfi s -> Format.fprintf ppf "%s" s
+;;
+
+let print_scicoslab_ident ppf = function
+  | Si s -> Format.fprintf ppf "%s" s
+;;
+
+let print_scicoslab_idents ppf scicoslab_idents =
+
+  let rec loop ppf = function
+  | [] -> ()
+  | [ id ] -> Format.fprintf ppf "%a" print_scicoslab_ident id
+  | id :: idents ->
+    Format.fprintf ppf "%a,@ %a"
+      print_scicoslab_ident id
+      loop idents in
+
+  Format.fprintf ppf "@[%a@]" loop scicoslab_idents
+;;
+
+let print_scicoslab_point ppf { sp_x = x; sp_y = y; } =
+  Format.fprintf ppf "[%g, %g]" x y
+;;
+
+let print_scicoslab_size ppf { ss_w = w; ss_h = h; } =
+  Format.fprintf ppf "[%g, %g]" w h
+;;
+
+let print_block_type ppf = function
+  | Sbt s -> Format.fprintf ppf "%a" print_scicoslab_value (Ss s)
+;;
+
+let print_scicoslab_color ppf = function
+  | Sc { red = r; green = g; blue = b; } ->
+    Format.fprintf ppf "[%g, %g, %g]" r g b
+;;
+
+let print_scicoslab_port_value ppf = function
+  | Port_trigger ->
+    Format.fprintf ppf "%a" print_scicoslab_value (Ss "trigger")
+  | Port_enable ->
+    Format.fprintf ppf "%a" print_scicoslab_value (Ss "enable")
+  | Port_state ->
+    Format.fprintf ppf "%a" print_scicoslab_value (Ss "state")
+  | Port_number natural ->
+    Format.fprintf ppf "%a" print_scicoslab_value (Ss (string_of_int natural))
+  | Port_ident ident ->
+    Format.fprintf ppf "%a" print_scicoslab_value (Ss ident)
+;;
+
+let print_scicoslab_connector ppf (block_tag, port_value) =
+  Format.fprintf ppf "[%a, %a]"
+    print_scicoslab_block_tag_ident block_tag
+    print_scicoslab_port_value port_value
+;;
+
+let print_scicoslab_connector_src ppf = function
+  | Cs (block_tag, c) ->
+    Format.fprintf ppf "%a"
+      print_scicoslab_connector (block_tag, c.connector_port)
+;;
+
+let print_scicoslab_connector_dst ppf = function
+  | Cd (block_tag, c) ->
+    Format.fprintf ppf "%a"
+      print_scicoslab_connector (block_tag, c.connector_port)
+;;
+
+let print_scicoslab_location ppf {
+    sl_xmin = xmin; sl_ymin = ymin;
+    sl_xmax = xmax; sl_ymax = ymax;
+  } =
+  Format.fprintf ppf "[%g, %g, %g, %g]" xmin ymin xmax ymax
+;;
+
 let print_scicoslab_block_parameters ppf scicos_block_parameters =
-  let print_binding ppf (Si id, Sv v) =
-    Format.fprintf ppf "params.%s = %a"
-      id print_matlab_script v in
+  let print_binding ppf (Si id, v) =
+    Format.fprintf ppf "params.%s = %a" id print_scicoslab_value v in
 
   let rec pr_bindings ppf = function
     | [] -> ()
@@ -283,11 +289,10 @@ let print_scicoslab_block_parameters ppf scicos_block_parameters =
 
 let print_scicoslab_mask_parameters ppf mask_params =
   let print_binding ppf
-      (Si id, _var_code, { param_prompt = prompt; param_value = Sv v; }) =
-    Format.fprintf ppf "params.%s.value = %a;@ "
-      id print_scicoslab_value (Sv v);
-    Format.fprintf ppf "params.%s.prompt = %a"
-      id print_matlab_script prompt in
+      (Si id, _var_code, { param_prompt = prompt; param_value = v; }) =
+    if id = "IntegratorMethod" || id = "IPadd" then
+    Format.fprintf ppf "params.%s.value = %a;@ " id print_scicoslab_value v;
+    Format.fprintf ppf "params.%s.prompt = %a" id print_scicoslab_value (Ss prompt) in
 
   let rec pr_bindings ppf = function
     | [] -> ()
@@ -553,6 +558,7 @@ let rec print_instruction ppf = function
       print_scicoslab_function_ident fun_id
       print_scicoslab_idents scicoslab_idents
   | Translate_matlab_script (id, msci) ->
+      prerr_endline (Printf.sprintf "Translate_matlab_script %s" msci);
     Format.fprintf ppf
       "%a = %a"
       print_scicoslab_ident id

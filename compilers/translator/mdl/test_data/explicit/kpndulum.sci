@@ -149,7 +149,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Signal\nGenerator");
+   blk = set_block_ident (blk, "Signal...
+Generator");
    blk = set_block_origin (blk, [70, 279]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -182,7 +183,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 1);
-   blk = set_block_ident (blk, "Trigonometric\nFunction");
+   blk = set_block_ident (blk, "Trigonometric...
+Function");
    blk = set_block_origin (blk, [425, 129]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -202,7 +204,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [405, 352]);
    params = struct();
-       params.txt = "''Forced Response of Simple Pendulum''";
+       params.txt = "Forced Response of Simple Pendulum";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -210,7 +212,16 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [648, 182]);
    params = struct();
-       params.txt = "''m = 10kg\nk = 5\nl = 1m\ng = 9.8m/s^2\n\nGain 1 = -k/m\nGain  = -g/l\nGain 2 = m/l^2\nOutput of 1st integrator = Angle\nOutput of second integrator =  Angular Velocity''";
+       params.txt = "m = 10kg...
+k = 5...
+l = 1m...
+g = 9.8m/s^2...
+...
+Gain 1 = -k/m...
+Gain  = -g/l...
+Gain 2 = m/l^2...
+Output of 1st integrator = Angle...
+Output of second integrator =  Angular Velocity";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -222,7 +233,7 @@ kpndulum = set_final_time (kpndulum, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode45"; "auto" ];
 kpndulum = set_solver_parameters (kpndulum, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 100"];
+      ["_final_simulation_time = 100"];
 kpndulum = set_model_workspace (kpndulum, wks);
 
 kpndulum = evaluate_model (kpndulum, %scicos_context);

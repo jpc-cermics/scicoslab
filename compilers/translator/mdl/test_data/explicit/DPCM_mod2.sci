@@ -54,7 +54,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "From\nWorkspace");
+   blk = set_block_ident (blk, "From...
+Workspace");
    blk = set_block_origin (blk, [15, 304]);
    blk = set_block_size (blk, [65, 24]);
    blk = set_block_theta (blk, 0);
@@ -159,9 +160,9 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Uniform Encoder");
    ctx = ...
-         ["//bits = ""8""";
-         "//peak = ""2""";
-         "//otype = ""Unsigned integer"""];
+         [// bits = "8";
+         // peak = "2";
+         // otype = "Unsigned integer"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -187,7 +188,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Uniform\nEncoder");
+   blk = set_block_ident (blk, "Uniform...
+Encoder");
    blk = set_block_origin (blk, [220, 375]);
    blk = set_block_size (blk, [70, 42]);
    blk = set_block_theta (blk, 0);
@@ -234,8 +236,9 @@ DPCM_mod2 = set_final_time (DPCM_mod2, "4");
 tol = [ "auto"; "1e-3"; "auto"; "4"; "0"; "VariableStepDiscrete"; "0.00009" ];
 DPCM_mod2 = set_solver_parameters (DPCM_mod2, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 4";
-      "t = 0 : 0.000186: (length(Microfono)-1)*0.000186;\nt = t'';"];
+      ["_final_simulation_time = 4";
+      "t = 0: 0.000186: (length(Microfono) - 1) * 0.000186;...
+t = t'';"];
 DPCM_mod2 = set_model_workspace (DPCM_mod2, wks);
 
 DPCM_mod2 = evaluate_model (DPCM_mod2, %scicos_context);

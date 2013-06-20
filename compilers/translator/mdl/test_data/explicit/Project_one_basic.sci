@@ -168,7 +168,10 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "motor winding\ndynamc &\npower amp \ncurrent saturation");
+   blk = set_block_ident (blk, "motor winding...
+dynamc &...
+power amp ...
+current saturation");
    blk = set_block_origin (blk, [270, 139]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -432,7 +435,8 @@ function scsm = subsystem_3 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [336, 190, 806, 516]);
-   scsm = set_diagram_name (scsm, "Power Amplifier\n(with saturation)");
+   scsm = set_diagram_name (scsm, "Power Amplifier...
+(with saturation)");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -463,7 +467,8 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Power Amp\nvolage gain");
+   blk = set_block_ident (blk, "Power Amp...
+volage gain");
    blk = set_block_origin (blk, [125, 191]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -481,7 +486,8 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "voltage \nsaturation");
+   blk = set_block_ident (blk, "voltage ...
+saturation");
    blk = set_block_origin (blk, [260, 186]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -664,7 +670,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Power Amplifier\n(with saturation)");
+   blk = set_block_ident (blk, "Power Amplifier...
+(with saturation)");
    blk = set_block_origin (blk, [590, 376]);
    blk = set_block_size (blk, [65, 40]);
    blk = set_block_theta (blk, 0);
@@ -761,7 +768,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "deg, to rad\nconversion");
+   blk = set_block_ident (blk, "deg, to rad...
+conversion");
    blk = set_block_origin (blk, [370, 396]);
    blk = set_block_size (blk, [25, 30]);
    blk = set_block_theta (blk, 0);
@@ -795,7 +803,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "rad to deg\nconversio");
+   blk = set_block_ident (blk, "rad to deg...
+conversio");
    blk = set_block_origin (blk, [505, 173]);
    blk = set_block_size (blk, [60, 26]);
    blk = set_block_theta (blk, 0);
@@ -824,7 +833,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [1021, 417]);
    params = struct();
-       params.txt = "''speed\n(in rad/s)''";
+       params.txt = "speed...
+(in rad/s)";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -832,7 +842,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [1109, 420]);
    params = struct();
-       params.txt = "''position \n(in rad)''";
+       params.txt = "position ...
+(in rad)";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -840,7 +851,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [539, 208]);
    params = struct();
-       params.txt = "''position\n(in deg)''";
+       params.txt = "position...
+(in deg)";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -848,7 +860,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [350, 458]);
    params = struct();
-       params.txt = "''command\n(in degree)''";
+       params.txt = "command...
+(in degree)";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -856,7 +869,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [407, 440]);
    params = struct();
-       params.txt = "''command\n(in rad)''";
+       params.txt = "command...
+(in rad)";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -864,7 +878,9 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [846, 489]);
    params = struct();
-       params.txt = "''Load or \ndisturbance \ntorque''";
+       params.txt = "Load or ...
+disturbance ...
+torque";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -876,7 +892,7 @@ Project_one_basic = set_final_time (Project_one_basic, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode45"; "0.001" ];
 Project_one_basic = set_solver_parameters (Project_one_basic, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10"];
+      ["_final_simulation_time = 10"];
 Project_one_basic = set_model_workspace (Project_one_basic, wks);
 
 Project_one_basic = evaluate_model (Project_one_basic, %scicos_context);

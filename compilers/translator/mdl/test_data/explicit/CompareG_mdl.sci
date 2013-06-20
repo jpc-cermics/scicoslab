@@ -47,7 +47,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "From\nWorkspace");
+   blk = set_block_ident (blk, "From...
+Workspace");
    blk = set_block_origin (blk, [90, 615]);
    blk = set_block_size (blk, [65, 24]);
    blk = set_block_theta (blk, 0);
@@ -57,8 +58,8 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "LTI Block");
    ctx = ...
-         ["//IC = ""[]""";
-         "//sys = ""Gi"""];
+         [// IC = "[]";
+         // sys = "Gi"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -221,7 +222,7 @@ CompareG_mdl = set_final_time (CompareG_mdl, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode45"; "auto" ];
 CompareG_mdl = set_solver_parameters (CompareG_mdl, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 100"];
+      ["_final_simulation_time = 100"];
 CompareG_mdl = set_model_workspace (CompareG_mdl, wks);
 
 CompareG_mdl = evaluate_model (CompareG_mdl, %scicos_context);

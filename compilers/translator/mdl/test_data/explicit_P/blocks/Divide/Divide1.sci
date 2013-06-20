@@ -233,7 +233,7 @@ Divide1 = set_final_time (Divide1, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 Divide1 = set_solver_parameters (Divide1, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 Divide1 = set_model_workspace (Divide1, wks);
 
 Divide1 = evaluate_model (Divide1, %scicos_context);

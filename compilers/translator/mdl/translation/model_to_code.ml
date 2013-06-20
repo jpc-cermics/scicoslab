@@ -181,13 +181,11 @@ let compile_annotations
       assert (String.length annotation_name <> 0);
     let parameters =
       (Genr_utils.scicoslab_ident "txt",
-       Mdl_translation.scicoslab_value_of_deep_value
-         (Deep_string
-            (Mdl_translation.matlab_script_of_name annotation_name))), [
+       Ss (Mdl_translation.scicoslab_string_of_deep_value (Deep_string annotation_name))), [
        (scicoslab_ident "font",
-        scicoslab_value_of_deep_value (scicos_font_value explicit_font));
+        Ss (scicoslab_string_of_deep_value (scicos_font_value explicit_font)));
        (scicoslab_ident "siz",
-        scicoslab_value_of_deep_value (scicos_font_size explicit_font));
+        Ss (scicoslab_string_of_deep_value (scicos_font_size explicit_font)));
        ] in
 
     let add_block_instruct = add_dummy_block table scsm_id block_id in
@@ -384,16 +382,16 @@ let get_mask_items mask_value_string mask_vars =
   let ib = Scanf.Scanning.from_string mask_value_string in
 
   let rec loop accu = function
-  | [] -> List.rev accu
-  | (var, var_num, prompt) :: mask_vars ->
-    if Scanf.Scanning.end_of_input ib then
-      Say.fatal_error
-        "Mdl_to_scicos.get_mask_items: \
-         not enough values for mask parameters" else
-    Scanf.bscanf ib "|%[^|]"
-      (fun v ->
-       let mask_item = var, var_num, prompt, Sv v in
-       loop (mask_item :: accu) mask_vars) in
+    | [] -> List.rev accu
+    | (var, var_num, prompt) :: mask_vars ->
+      if Scanf.Scanning.end_of_input ib then
+        Say.fatal_error
+          "Mdl_to_scicos.get_mask_items: \
+           not enough values for mask parameters" else
+      Scanf.bscanf ib "|%[^|]"
+        (fun v ->
+         let mask_item = var, var_num, prompt, Ss v in
+         loop (mask_item :: accu) mask_vars) in
 
   try
     match mask_vars with
@@ -405,7 +403,7 @@ let get_mask_items mask_value_string mask_vars =
     | (var, var_num, prompt) :: mask_vars ->
       Scanf.bscanf ib "%[^|]"
         (fun v ->
-         let mask_item = var, var_num, prompt, Sv v in
+         let mask_item = var, var_num, prompt, Ss v in
          loop [ mask_item ] mask_vars)
   with
   | Scanf.Scan_failure s
@@ -818,8 +816,7 @@ and compile_model_body = function
        workspace_data_source = None;
        workspace_code =
          Printf.sprintf
-           "pi=%%pi; inf=%%inf; NaN=%%nan; \
-            _final_simulation_time = %s" final_simulation_time;
+           "_final_simulation_time = %s" final_simulation_time;
      } :: ws
 
    and add_initfcn ws =

@@ -90,7 +90,7 @@ minmax_simple = set_final_time (minmax_simple, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 minmax_simple = set_solver_parameters (minmax_simple, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 minmax_simple = set_model_workspace (minmax_simple, wks);
 
 minmax_simple = evaluate_model (minmax_simple, %scicos_context);

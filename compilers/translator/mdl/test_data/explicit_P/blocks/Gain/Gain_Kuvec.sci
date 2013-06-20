@@ -241,7 +241,9 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [80, 219]);
    params = struct();
-       params.txt = "''Note that the value is\n specified differently here: \nas a [3, 1] matrix''";
+       params.txt = "Note that the value is...
+ specified differently here: ...
+as a [3, 1] matrix";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -253,7 +255,7 @@ Gain_Kuvec = set_final_time (Gain_Kuvec, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode45"; "auto" ];
 Gain_Kuvec = set_solver_parameters (Gain_Kuvec, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 1"];
+      ["_final_simulation_time = 1"];
 Gain_Kuvec = set_model_workspace (Gain_Kuvec, wks);
 
 Gain_Kuvec = evaluate_model (Gain_Kuvec, %scicos_context);

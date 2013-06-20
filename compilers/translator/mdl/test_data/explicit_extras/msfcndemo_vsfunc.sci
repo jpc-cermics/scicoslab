@@ -52,7 +52,7 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "M-S-Function");
    ctx = ...
-         ["//FunctionName = ""msfcn_vs"""];
+         [// FunctionName = "msfcn_vs"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -78,7 +78,10 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Continuous-Time \nVariable Step by \nMATLAB file (level 2) \nS-Function");
+   blk = set_block_ident (blk, "Continuous-Time ...
+Variable Step by ...
+MATLAB file (level 2) ...
+S-Function");
    blk = set_block_origin (blk, [335, 163]);
    blk = set_block_size (blk, [80, 46]);
    blk = set_block_theta (blk, 0);
@@ -174,7 +177,7 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_1 ();
    params = struct();
        params.filename.value = "msfcn_vs.m";
-       params.filename.prompt = filename
+       params.filename.prompt = "filename"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
          "x = sfundemo_maskdisp;";
@@ -229,7 +232,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [258, 20]);
    params = struct();
-       params.txt = "''Copyright 2004-2010 The MathWorks, Inc.''";
+       params.txt = "Copyright 2004-2010 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -241,7 +244,7 @@ msfcndemo_vsfunc = set_final_time (msfcndemo_vsfunc, "50");
 tol = [ "auto"; "1e-3"; "auto"; "50"; "0"; "ode45"; "auto" ];
 msfcndemo_vsfunc = set_solver_parameters (msfcndemo_vsfunc, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 50"];
+      ["_final_simulation_time = 50"];
 msfcndemo_vsfunc = set_model_workspace (msfcndemo_vsfunc, wks);
 
 msfcndemo_vsfunc = evaluate_model (msfcndemo_vsfunc, %scicos_context);

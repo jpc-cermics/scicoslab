@@ -77,7 +77,10 @@ function scsm = subsystem_0 ()
    [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_block ("CLSS");
    params = struct();
-       params.A = "[0,1,0,0;0,-b_c / J,-(m_p * g * l_c / J),0,0,0,0,1,0(l_c * b_c) / ...\n                                                    (l_p * J)(g / l_p) + ...\n                                                    (m_p * g * l_c ^ 2) / ...\n                                                    (J * l_p),0]";
+       params.A = "[0,1,0,0;0,-b_c / J,-(m_p * g * l_c / J),0,0,0,0,1,0(l_c * b_c) / ......
+                                                    (l_p * J)(g / l_p) + ......
+                                                    (m_p * g * l_c ^ 2) / ......
+                                                    (J * l_p),0]";
        params.B = "[0;1 / J;0;-l_c / (l_p * J)]";
        params.C = "eye(4)";
        params.D = "[0;0;0;0]";
@@ -483,7 +486,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [155, 187]);
    params = struct();
-       params.txt = "''Full Sate Feedback of Furuta Pendulum''";
+       params.txt = "Full Sate Feedback of Furuta Pendulum";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -491,11 +494,11 @@ function scsm = subsystem_0 ()
 
 endfunction;
 furuta_pendulum = subsystem_0 ();
-furuta_pendulum = set_final_time (furuta_pendulum, "3/fre");
-tol = [ "auto"; "1e-3"; "auto"; "3/fre"; "0"; "ode45"; "0.01" ];
+furuta_pendulum = set_final_time (furuta_pendulum, "3 / fre");
+tol = [ "auto"; "1e-3"; "auto"; "3 / fre"; "0"; "ode45"; "0.01" ];
 furuta_pendulum = set_solver_parameters (furuta_pendulum, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 3/fre"];
+      ["_final_simulation_time = 3 / fre"];
 furuta_pendulum = set_model_workspace (furuta_pendulum, wks);
 
 furuta_pendulum = evaluate_model (furuta_pendulum, %scicos_context);

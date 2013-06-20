@@ -15,9 +15,9 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "EnablePort");
    ctx = ...
-         ["//ZeroCross = ""1""";
-         "//StatesWhenEnabling = ""held""";
-         "//ShowOutputPort = ""0"""];
+         [// ZeroCross = "1";
+         // StatesWhenEnabling = "held";
+         // ShowOutputPort = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -115,7 +115,9 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Held\nCont.\nOutput");
+   blk = set_block_ident (blk, "Held...
+Cont....
+Output");
    blk = set_block_origin (blk, [235, 155]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -131,7 +133,9 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Zeroed\nCont.\nOutput");
+   blk = set_block_ident (blk, "Zeroed...
+Cont....
+Output");
    blk = set_block_origin (blk, [235, 70]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -156,9 +160,9 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "EnablePort");
    ctx = ...
-         ["//ZeroCross = ""1""";
-         "//StatesWhenEnabling = ""reset""";
-         "//ShowOutputPort = ""0"""];
+         [// ZeroCross = "1";
+         // StatesWhenEnabling = "reset";
+         // ShowOutputPort = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -256,7 +260,9 @@ function scsm = subsystem_2 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Held\nCont.\nOutput");
+   blk = set_block_ident (blk, "Held...
+Cont....
+Output");
    blk = set_block_origin (blk, [230, 168]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -272,7 +278,9 @@ function scsm = subsystem_2 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Zeroed\nCont.\nOutput");
+   blk = set_block_ident (blk, "Zeroed...
+Cont....
+Output");
    blk = set_block_origin (blk, [230, 83]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -291,7 +299,8 @@ function scsm = subsystem_4 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [385, 609, 758, 827]);
-   scsm = set_diagram_name (scsm, "Discrete-Time\nIntegrator1");
+   scsm = set_diagram_name (scsm, "Discrete-Time...
+Integrator1");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -442,7 +451,8 @@ function scsm = subsystem_5 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [385, 609, 758, 827]);
-   scsm = set_diagram_name (scsm, "Discrete-Time\nIntegrator2");
+   scsm = set_diagram_name (scsm, "Discrete-Time...
+Integrator2");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -599,9 +609,9 @@ function scsm = subsystem_3 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "EnablePort");
    ctx = ...
-         ["//ZeroCross = ""1""";
-         "//StatesWhenEnabling = ""held""";
-         "//ShowOutputPort = ""0"""];
+         [// ZeroCross = "1";
+         // StatesWhenEnabling = "held";
+         // ShowOutputPort = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -656,16 +666,17 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete-Time\nIntegrator1");
+   blk = set_block_ident (blk, "Discrete-Time...
+Integrator1");
    blk = set_block_origin (blk, [115, 165]);
    blk = set_block_size (blk, [40, 42]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_4 ();
    params = struct();
        params.m_a_s_k_1.value = "0";
-       params.m_a_s_k_1.prompt = Initial Condition:;
+       params.m_a_s_k_1.prompt = "Initial Condition:";
        params.m_a_s_k_2.value = ".1";
-       params.m_a_s_k_2.prompt = Sample Time:
+       params.m_a_s_k_2.prompt = "Sample Time:"
    blk = set_block_mask (blk, params, "Discrete-Time Integrator:");
    ctx = ...
          "X0 = m_a_s_k_1;Ts = m_a_s_k_2;";
@@ -680,16 +691,17 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete-Time\nIntegrator2");
+   blk = set_block_ident (blk, "Discrete-Time...
+Integrator2");
    blk = set_block_origin (blk, [115, 75]);
    blk = set_block_size (blk, [40, 42]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_5 ();
    params = struct();
        params.m_a_s_k_1.value = "0";
-       params.m_a_s_k_1.prompt = Initial Condition:;
+       params.m_a_s_k_1.prompt = "Initial Condition:";
        params.m_a_s_k_2.value = ".1";
-       params.m_a_s_k_2.prompt = Sample Time:
+       params.m_a_s_k_2.prompt = "Sample Time:"
    blk = set_block_mask (blk, params, "Discrete-Time Integrator:");
    ctx = ...
          "X0 = m_a_s_k_1;Ts = m_a_s_k_2;";
@@ -707,7 +719,9 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Held\nDiscrete\nOutput");
+   blk = set_block_ident (blk, "Held...
+Discrete...
+Output");
    blk = set_block_origin (blk, [215, 176]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -723,7 +737,9 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Zeroed\nDiscrete\nOutput");
+   blk = set_block_ident (blk, "Zeroed...
+Discrete...
+Output");
    blk = set_block_origin (blk, [215, 86]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -742,7 +758,8 @@ function scsm = subsystem_7 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [385, 609, 758, 827]);
-   scsm = set_diagram_name (scsm, "Discrete-Time\nIntegrator1");
+   scsm = set_diagram_name (scsm, "Discrete-Time...
+Integrator1");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -893,7 +910,8 @@ function scsm = subsystem_8 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [385, 609, 758, 827]);
-   scsm = set_diagram_name (scsm, "Discrete-Time\nIntegrator2");
+   scsm = set_diagram_name (scsm, "Discrete-Time...
+Integrator2");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -1050,9 +1068,9 @@ function scsm = subsystem_6 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "EnablePort");
    ctx = ...
-         ["//ZeroCross = ""1""";
-         "//StatesWhenEnabling = ""reset""";
-         "//ShowOutputPort = ""0"""];
+         [// ZeroCross = "1";
+         // StatesWhenEnabling = "reset";
+         // ShowOutputPort = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1107,16 +1125,17 @@ function scsm = subsystem_6 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete-Time\nIntegrator1");
+   blk = set_block_ident (blk, "Discrete-Time...
+Integrator1");
    blk = set_block_origin (blk, [115, 155]);
    blk = set_block_size (blk, [40, 42]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_7 ();
    params = struct();
        params.m_a_s_k_1.value = "0";
-       params.m_a_s_k_1.prompt = Initial Condition:;
+       params.m_a_s_k_1.prompt = "Initial Condition:";
        params.m_a_s_k_2.value = ".1";
-       params.m_a_s_k_2.prompt = Sample Time:
+       params.m_a_s_k_2.prompt = "Sample Time:"
    blk = set_block_mask (blk, params, "Discrete-Time Integrator:");
    ctx = ...
          "X0 = m_a_s_k_1;Ts = m_a_s_k_2;";
@@ -1131,16 +1150,17 @@ function scsm = subsystem_6 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete-Time\nIntegrator2");
+   blk = set_block_ident (blk, "Discrete-Time...
+Integrator2");
    blk = set_block_origin (blk, [115, 65]);
    blk = set_block_size (blk, [40, 42]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_8 ();
    params = struct();
        params.m_a_s_k_1.value = "0";
-       params.m_a_s_k_1.prompt = Initial Condition:;
+       params.m_a_s_k_1.prompt = "Initial Condition:";
        params.m_a_s_k_2.value = ".1";
-       params.m_a_s_k_2.prompt = Sample Time:
+       params.m_a_s_k_2.prompt = "Sample Time:"
    blk = set_block_mask (blk, params, "Discrete-Time Integrator:");
    ctx = ...
          "X0 = m_a_s_k_1;Ts = m_a_s_k_2;";
@@ -1158,7 +1178,9 @@ function scsm = subsystem_6 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Held\nDiscrete\nOutput");
+   blk = set_block_ident (blk, "Held...
+Discrete...
+Output");
    blk = set_block_origin (blk, [215, 166]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -1174,7 +1196,9 @@ function scsm = subsystem_6 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Zeroed\nDiscrete\nOutput");
+   blk = set_block_ident (blk, "Zeroed...
+Discrete...
+Output");
    blk = set_block_origin (blk, [215, 76]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -1215,7 +1239,8 @@ function scsm = subsystem_0 ()
        params.per = "_final_simulation_time";
        params.N = "15";
        params.heritance = "1";
-       params.nom = "Continuous\nSignals";
+       params.nom = "Continuous...
+Signals";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -1224,7 +1249,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Continuous\nSignals");
+   blk = set_block_ident (blk, "Continuous...
+Signals");
    blk = set_block_origin (blk, [445, 153]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -1240,7 +1266,8 @@ function scsm = subsystem_0 ()
        params.per = "_final_simulation_time";
        params.N = "15";
        params.heritance = "1";
-       params.nom = "Discrete\nSignals";
+       params.nom = "Discrete ...
+Signals";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -1249,7 +1276,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete \nSignals");
+   blk = set_block_ident (blk, "Discrete ...
+Signals");
    blk = set_block_origin (blk, [445, 408]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -1473,7 +1501,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [243, 570]);
    params = struct();
-       params.txt = "''Enabled Subsystems in Simulink''";
+       params.txt = "Enabled Subsystems in Simulink";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1481,7 +1509,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [40, 428]);
    params = struct();
-       params.txt = "''Discrete\nSystems''";
+       params.txt = "Discrete...
+Systems";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1489,7 +1518,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [46, 175]);
    params = struct();
-       params.txt = "''Continuous\nSystems''";
+       params.txt = "Continuous...
+Systems";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1497,7 +1527,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [251, 20]);
    params = struct();
-       params.txt = "''Copyright 2004-2005 The MathWorks, Inc.''";
+       params.txt = "Copyright 2004-2005 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1509,7 +1539,7 @@ enabsubs = set_final_time (enabsubs, "10");
 tol = [ "1e-6"; "1e-3"; "auto"; "10"; "0"; "ode45"; "0.1" ];
 enabsubs = set_solver_parameters (enabsubs, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10"];
+      ["_final_simulation_time = 10"];
 enabsubs = set_model_workspace (enabsubs, wks);
 
 enabsubs = evaluate_model (enabsubs, %scicos_context);

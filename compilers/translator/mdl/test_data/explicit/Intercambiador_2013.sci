@@ -75,7 +75,8 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Transport\nDelay");
+   blk = set_block_ident (blk, "Transport...
+Delay");
    blk = set_block_origin (blk, [400, 117]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -125,7 +126,8 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Uniform Random\nNumber");
+   blk = set_block_ident (blk, "Uniform Random...
+Number");
    blk = set_block_origin (blk, [400, 31]);
    blk = set_block_size (blk, [30, 32]);
    blk = set_block_theta (blk, 0);
@@ -194,7 +196,7 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_1 ();
    params = struct();
        params.In.value = "off";
-       params.In.prompt = Entrada
+       params.In.prompt = "Entrada"
    blk = set_block_mask (blk, params, "Este es un sistema que representa un intercambiador de calor");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag0] = add_block (scsm, blk);
@@ -247,7 +249,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [99, 185]);
    params = struct();
-       params.txt = "''Flujo de entrada\nde agua fria''";
+       params.txt = "Flujo de entrada...
+de agua fria";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -255,7 +258,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [507, 177]);
    params = struct();
-       params.txt = "''Temperatura\nintercambiador''";
+       params.txt = "Temperatura...
+intercambiador";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -267,7 +271,7 @@ Intercambiador_2013 = set_final_time (Intercambiador_2013, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode45"; "auto" ];
 Intercambiador_2013 = set_solver_parameters (Intercambiador_2013, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 100"];
+      ["_final_simulation_time = 100"];
 Intercambiador_2013 = set_model_workspace (Intercambiador_2013, wks);
 
 Intercambiador_2013 = evaluate_model (Intercambiador_2013, %scicos_context);

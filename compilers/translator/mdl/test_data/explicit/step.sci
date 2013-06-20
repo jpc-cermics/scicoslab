@@ -136,7 +136,7 @@ step = set_final_time (step, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 step = set_solver_parameters (step, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 step = set_model_workspace (step, wks);
 
 step = evaluate_model (step, %scicos_context);

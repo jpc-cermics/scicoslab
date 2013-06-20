@@ -144,7 +144,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Insolation to \nISC current gain");
+   blk = set_block_ident (blk, "Insolation to ...
+ISC current gain");
    blk = set_block_origin (blk, [240, 112]);
    blk = set_block_size (blk, [90, 32]);
    blk = set_block_theta (blk, 0);
@@ -167,7 +168,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("EXPRESSION");
    params = struct();
        params.%nin = "1";
-       params.%exx = "1e-9 * (exp(u / 26e-3) - 1)";
+       params.%exx = "1e-9*(exp(u/26e-3)-1)";
        params.%usenz = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -368,7 +369,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [265, 371]);
    params = struct();
-       params.txt = "''ECEN2060\nPV cell characteristics''";
+       params.txt = "ECEN2060...
+PV cell characteristics";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -380,7 +382,7 @@ pv1 = set_final_time (pv1, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "VariableStepDiscrete"; "0.02" ];
 pv1 = set_solver_parameters (pv1, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 1"];
+      ["_final_simulation_time = 1"];
 pv1 = set_model_workspace (pv1, wks);
 
 pv1 = evaluate_model (pv1, %scicos_context);

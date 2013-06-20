@@ -57,9 +57,9 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "PID Controller");
    ctx = ...
-         ["//D = ""Kp*Td""";
-         "//P = ""Kp""";
-         "//I = ""1"""];
+         [// D = "Kp*Td";
+         // P = "Kp";
+         // I = "1"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -199,7 +199,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [232, 169]);
    params = struct();
-       params.txt = "''Use J = 1, Kp = 1, and Td = 2.''";
+       params.txt = "Use J = 1, Kp = 1, and Td = 2.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -211,7 +211,7 @@ PD_Control2ndOrderPlant = set_final_time (PD_Control2ndOrderPlant, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "ode45"; "auto" ];
 PD_Control2ndOrderPlant = set_solver_parameters (PD_Control2ndOrderPlant, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 20"];
+      ["_final_simulation_time = 20"];
 PD_Control2ndOrderPlant = set_model_workspace (PD_Control2ndOrderPlant, wks);
 
 PD_Control2ndOrderPlant = evaluate_model (PD_Control2ndOrderPlant, %scicos_context);

@@ -85,9 +85,9 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Concatenate");
    ctx = ...
-         ["//Mode = ""Vector""";
-         "//ConcatenateDimension = ""1""";
-         "//NumInputs = ""3"""];
+         [// Mode = "Vector";
+         // ConcatenateDimension = "1";
+         // NumInputs = "3"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -131,7 +131,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Vector\nConcatenate");
+   blk = set_block_ident (blk, "Vector...
+Concatenate");
    blk = set_block_origin (blk, [245, 159]);
    blk = set_block_size (blk, [5, 38]);
    blk = set_block_theta (blk, 0);
@@ -147,7 +148,7 @@ concatenate_scalars = set_final_time (concatenate_scalars, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 concatenate_scalars = set_solver_parameters (concatenate_scalars, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 concatenate_scalars = set_model_workspace (concatenate_scalars, wks);
 
 concatenate_scalars = evaluate_model (concatenate_scalars, %scicos_context);

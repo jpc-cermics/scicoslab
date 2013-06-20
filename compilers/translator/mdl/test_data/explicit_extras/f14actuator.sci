@@ -9,7 +9,8 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [148, 182, 646, 482]);
-   scsm = set_diagram_name (scsm, "Configurable\nActuator");
+   scsm = set_diagram_name (scsm, "Configurable...
+Actuator");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -454,7 +455,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Configurable\nActuator");
+   blk = set_block_ident (blk, "Configurable...
+Actuator");
    blk = set_block_origin (blk, [95, 260]);
    blk = set_block_size (blk, [115, 55]);
    blk = set_block_theta (blk, 0);
@@ -508,7 +510,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [153, 23]);
    params = struct();
-       params.txt = "''Copyright 1990-2010 The MathWorks, Inc.''";
+       params.txt = "Copyright 1990-2010 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -520,7 +522,7 @@ f14actuator = set_final_time (f14actuator, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 f14actuator = set_solver_parameters (f14actuator, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 f14actuator = set_model_workspace (f14actuator, wks);
 
 f14actuator = evaluate_model (f14actuator, %scicos_context);

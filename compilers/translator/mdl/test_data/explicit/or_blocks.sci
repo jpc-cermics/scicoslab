@@ -24,7 +24,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Logical\nOperator");
+   blk = set_block_ident (blk, "Logical...
+Operator");
    blk = set_block_origin (blk, [195, 150]);
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);
@@ -36,7 +37,7 @@ or_block = set_final_time (or_block, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 or_block = set_solver_parameters (or_block, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 or_block = set_model_workspace (or_block, wks);
 
 or_block = evaluate_model (or_block, %scicos_context);

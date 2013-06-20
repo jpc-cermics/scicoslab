@@ -215,7 +215,7 @@ Tutorial8 = set_final_time (Tutorial8, "30");
 tol = [ "auto"; "1e-3"; "auto"; "30"; "0"; "ode45"; "auto" ];
 Tutorial8 = set_solver_parameters (Tutorial8, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 30"];
+      ["_final_simulation_time = 30"];
 Tutorial8 = set_model_workspace (Tutorial8, wks);
 
 Tutorial8 = evaluate_model (Tutorial8, %scicos_context);

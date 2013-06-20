@@ -163,10 +163,11 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_1 ();
    params = struct();
        params.m.value = "4";
-       params.m.prompt = Slope;
+       params.m.prompt = "Slope";
        params.b.value = "1";
-       params.b.prompt = Intercept
-   blk = set_block_mask (blk, params, "This block simulates a linear function of its input, y(x).  The slope of\nthe straight line and the y-axis intercept must be supplied as parameters.");
+       params.b.prompt = "Intercept"
+   blk = set_block_mask (blk, params, "This block simulates a linear function of its input, y(x).  The slope of...
+the straight line and the y-axis intercept must be supplied as parameters.");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag1] = add_block (scsm, blk);
    scsm = add_explicit_link (scsm, [block_tag1, "1"], [block_tag0, "1"], []);
@@ -174,7 +175,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [299, 236]);
    params = struct();
-       params.txt = "''Simple Linear Model Demonstrating a Masked Subsystem''";
+       params.txt = "Simple Linear Model Demonstrating a Masked Subsystem";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -186,7 +187,7 @@ Model_8_4_3 = set_final_time (Model_8_4_3, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 Model_8_4_3 = set_solver_parameters (Model_8_4_3, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 Model_8_4_3 = set_model_workspace (Model_8_4_3, wks);
 
 Model_8_4_3 = evaluate_model (Model_8_4_3, %scicos_context);

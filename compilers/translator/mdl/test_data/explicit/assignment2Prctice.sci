@@ -120,7 +120,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete\nTransfer Fcn");
+   blk = set_block_ident (blk, "Discrete...
+Transfer Fcn");
    blk = set_block_origin (blk, [1380, 227]);
    blk = set_block_size (blk, [60, 36]);
    blk = set_block_theta (blk, 0);
@@ -180,7 +181,9 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete Compensator\nby Backward Integration\nSample time = 0.2 secs");
+   blk = set_block_ident (blk, "Discrete Compensator...
+by Backward Integration...
+Sample time = 0.2 secs");
    blk = set_block_origin (blk, [980, 331]);
    blk = set_block_size (blk, [110, 58]);
    blk = set_block_theta (blk, 0);
@@ -240,7 +243,9 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete Compensator\nby Backward Integration\nSample time = 1 sec");
+   blk = set_block_ident (blk, "Discrete Compensator...
+by Backward Integration...
+Sample time = 1 sec");
    blk = set_block_origin (blk, [975, 511]);
    blk = set_block_size (blk, [110, 58]);
    blk = set_block_theta (blk, 0);
@@ -300,7 +305,9 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete Compensator\nby Forward Integration\nSample time = 0.2 secs");
+   blk = set_block_ident (blk, "Discrete Compensator...
+by Forward Integration...
+Sample time = 0.2 secs");
    blk = set_block_origin (blk, [360, -164]);
    blk = set_block_size (blk, [110, 58]);
    blk = set_block_theta (blk, 0);
@@ -360,7 +367,9 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete Compensator\nby Forward Integration\nSample time = 1 sec");
+   blk = set_block_ident (blk, "Discrete Compensator...
+by Forward Integration...
+Sample time = 1 sec");
    blk = set_block_origin (blk, [345, -9]);
    blk = set_block_size (blk, [110, 58]);
    blk = set_block_theta (blk, 0);
@@ -420,7 +429,9 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete Compensator\nby Pole mapping\nSample time = 0.2 secs");
+   blk = set_block_ident (blk, "Discrete Compensator...
+by Pole mapping...
+Sample time = 0.2 secs");
    blk = set_block_origin (blk, [355, 165]);
    blk = set_block_size (blk, [130, 60]);
    blk = set_block_theta (blk, 0);
@@ -480,7 +491,9 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete Compensator\nby Pole mapping\nSample time = 1 sec.");
+   blk = set_block_ident (blk, "Discrete Compensator...
+by Pole mapping...
+Sample time = 1 sec.");
    blk = set_block_origin (blk, [350, 363]);
    blk = set_block_size (blk, [125, 64]);
    blk = set_block_theta (blk, 0);
@@ -540,7 +553,9 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete Compensator\nby Trapezoidal  Integration\nSample time = 0.2 secs");
+   blk = set_block_ident (blk, "Discrete Compensator...
+by Trapezoidal  Integration...
+Sample time = 0.2 secs");
    blk = set_block_origin (blk, [975, -74]);
    blk = set_block_size (blk, [110, 58]);
    blk = set_block_theta (blk, 0);
@@ -600,7 +615,9 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete Compensator\nby Trapezoidal  Integration\nSample time = 1 sec");
+   blk = set_block_ident (blk, "Discrete Compensator...
+by Trapezoidal  Integration...
+Sample time = 1 sec");
    blk = set_block_origin (blk, [975, 136]);
    blk = set_block_size (blk, [110, 58]);
    blk = set_block_theta (blk, 0);
@@ -1514,7 +1531,7 @@ assignment2Prctice = set_final_time (assignment2Prctice, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 assignment2Prctice = set_solver_parameters (assignment2Prctice, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 assignment2Prctice = set_model_workspace (assignment2Prctice, wks);
 
 assignment2Prctice = evaluate_model (assignment2Prctice, %scicos_context);

@@ -49,7 +49,7 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//FunctionName = ""sf_sfun"""];
+         [// FunctionName = "sf_sfun"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -156,7 +156,7 @@ Buffer_Mean_Output = set_final_time (Buffer_Mean_Output, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 Buffer_Mean_Output = set_solver_parameters (Buffer_Mean_Output, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 Buffer_Mean_Output = set_model_workspace (Buffer_Mean_Output, wks);
 
 Buffer_Mean_Output = evaluate_model (Buffer_Mean_Output, %scicos_context);

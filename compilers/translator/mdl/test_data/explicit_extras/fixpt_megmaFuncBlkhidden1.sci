@@ -9,7 +9,8 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [148, 182, 646, 482]);
-   scsm = set_diagram_name (scsm, "Configurable\nSubsystem");
+   scsm = set_diagram_name (scsm, "Configurable...
+Subsystem");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -39,7 +40,8 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Floating point\nSine");
+   blk = set_block_ident (blk, "Floating point...
+Sine");
    blk = set_block_origin (blk, [100, 220]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -72,7 +74,8 @@ function scsm = subsystem_2 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [148, 182, 646, 482]);
-   scsm = set_diagram_name (scsm, "Configurable\nSubsystem1");
+   scsm = set_diagram_name (scsm, "Configurable...
+Subsystem1");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -96,31 +99,31 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "MEGMA Fixed-Point Cosine");
    ctx = ...
-         ["//Spacing_nonvisible = ""''''pow2''''""";
-         "//Nptsmax_nonvisible = ""[]""";
-         "//RndMeth_nonvisible = ""''''floor''''""";
-         "//yData = ""[1 2 3]""";
-         "//xScale_nonvisible = ""2^-5""";
-         "//yDt = ""sfix(16)""";
-         "//ErrMax_nonvisible = ""0.01""";
-         "//xMin_nonvisible = ""0""";
-         "//xmin = ""0""";
-         "//xMax_nonvisible = ""2*pi""";
-         "//xmax = ""2*pi""";
-         "//xScale = ""2^-5""";
-         "//Nptsmax = ""[]""";
-         "//xData = ""[1 2 3]""";
-         "//Recompute = ""Compute Always""";
-         "//yDt_nonvisible = ""sfix(16)""";
-         "//xDt_nonvisible = ""sfix(16)""";
-         "//yData_nonvisible = ""[1;0.999511758485136;0.998047510700099;0.995608686458002;0.992197667229329;0.987817783816472;0.982473313101255;0.976169473868635;0.968912421710645;0.960709243015562;0.951567948048172;0.941497463127881;0.930507621912314;0.918609155794918;0.905813683425936;0.892133699366994;0.877582561890373;0.86217447993488;0.845924499231068;0.828848487609326;0.810963119505218;0.792285859677179;0.772834946152472;0.752629372418066;0.731688868873821;0.71003388356608;0.687685562220505;0.664665727593633;0.640996858163325;0.616702066178912;0.591805075092477;0.566330196393309;0.54030230586814;0.513746819310368;0.486689667701963;0.459157271892304;0.431176516798666;0.402774725153557;0.373979630824533;0.344819351732545;0.315322362395269;0.28551746612222;0.255433766888812;0.225100640916817;0.194547707988987;0.163804802525833;0.132901944452825;0.101869309886441;0.0707372016677029;0.0395360197719658;0.00829623162385838;-0.0229516576536404;-0.0541771350269363;-0.0853497093472792;-0.116438941124852;-0.147414472252418;-0.178246055649492;-0.208903584798109;-0.239357123141322;-0.269576933315742;-0.299533506189574;-0.329197589677777;-0.358540217306233;-0.387532736497014;-0.416146836547142;-0.444354576273508;-0.47212841129696;-0.499441220938929;-0.526266334704305;-0.552577558324725;-0.578349199336833;-0.603556092170533;-0.628173622722739;-0.652177752392634;-0.675545041554953;-0.698252672448376;-0.720278471456692;-0.741600930760952;-0.762199229341495;-0.782053253309314;-0.801143615546934;-0.819451674639598;-0.836959553078294;-0.853650154716842;-0.869507181465984;-0.884515149208199;-0.898659402917676;-0.911926130970699;-0.924302378632464;-0.935776060707157;-0.946335973338945;-0.955971804952348;-0.964674146321316;-0.972434499757186;-0.979245287406521;-0.985099858650763;-0.989992496600445;-0.993918423677641;-0.996873806281181;-0.998855758530109;-0.999862345081687;-0.999892583021229;-0.9989464428219;-0.99702484837355;-0.994129676080546;-0.990263753029502;-0.98543085422867;-0.979635698921714;-0.972883945979446;-0.965182188374036;-0.956537946741083;-0.946959662035847;-0.936456687290796;-0.925039278482532;-0.912718584516998;-0.899506636342767;-0.88541633520302;-0.870461440037704;-0.85465655404816;-0.838017110437342;-0.820559357339561;-0.802300341954454;-0.783257893900684;-0.76345060780562;-0.742897825147999;-0.721619615371299;-0.699636756286272;-0.676970713781757;-0.653643620863612;-0.629678256042204;-0.605098021089583;-0.579926918188046;-0.554189526492417;-0.527910978128915;-0.501116933654064;-0.47383355699759;-0.446087489913793;-0.417905825966321;-0.38931608407177;-0.360346181627922;-0.331024407252887;-0.301379393161745;-0.271440087207671;-0.24123572461485;-0.21079579943078;-0.180150035725827;-0.149328358568183;-0.118360864802541;-0.0872777936610349;-0.0561094972351469;-0.0248864108374021;0.00636097671819611;0.0376021528879766;0.0688066111935807;0.0999438810110212;0.130983557324729;0.161895330417537;0.192649015467599;0.223214582023364;0.253562183327795;0.283662185463226;0.313485196288377;0.343002094139282;0.372184056266098;0.401002586978036;0.429429545468913;0.457437173296176;0.484998121486549;0.512085477241841;0.538672790218836;0.564734098357607;0.590243953233023;0.615177444904708;0.639510226241173;0.663218536694376;0.686279225501496;0.70866977429126;0.730368319072748;0.751353671585211;0.771605339988047;0.791103548870739;0.809829258563201;0.827764183727699;0.844890811214172;0.861192417161521;0.876653083328182;0.891257712636015;0.904992043912346;0.917842665815758;0.929797029932041;0.940843463027505;0.950971178447692;0.960170286650366;0.968431804862477;0.975747665851692;0.982110725803907;0.987514771299061;0.991954525378437;0.995425652697519;0.997924763759387;0.999449418224499;0.999998127293645]""";
-         "//yScale_nonvisible = ""2^-5""";
-         "//xDt = ""sfix(16)""";
-         "//Spacing = ""''''pow2''''""";
-         "//ErrMax = ""0.01""";
-         "//yScale = ""2^-5""";
-         "//xData_nonvisible = ""[0;0.03125;0.0625;0.09375;0.125;0.15625;0.1875;0.21875;0.25;0.28125;0.3125;0.34375;0.375;0.40625;0.4375;0.46875;0.5;0.53125;0.5625;0.59375;0.625;0.65625;0.6875;0.71875;0.75;0.78125;0.8125;0.84375;0.875;0.90625;0.9375;0.96875;1;1.03125;1.0625;1.09375;1.125;1.15625;1.1875;1.21875;1.25;1.28125;1.3125;1.34375;1.375;1.40625;1.4375;1.46875;1.5;1.53125;1.5625;1.59375;1.625;1.65625;1.6875;1.71875;1.75;1.78125;1.8125;1.84375;1.875;1.90625;1.9375;1.96875;2;2.03125;2.0625;2.09375;2.125;2.15625;2.1875;2.21875;2.25;2.28125;2.3125;2.34375;2.375;2.40625;2.4375;2.46875;2.5;2.53125;2.5625;2.59375;2.625;2.65625;2.6875;2.71875;2.75;2.78125;2.8125;2.84375;2.875;2.90625;2.9375;2.96875;3;3.03125;3.0625;3.09375;3.125;3.15625;3.1875;3.21875;3.25;3.28125;3.3125;3.34375;3.375;3.40625;3.4375;3.46875;3.5;3.53125;3.5625;3.59375;3.625;3.65625;3.6875;3.71875;3.75;3.78125;3.8125;3.84375;3.875;3.90625;3.9375;3.96875;4;4.03125;4.0625;4.09375;4.125;4.15625;4.1875;4.21875;4.25;4.28125;4.3125;4.34375;4.375;4.40625;4.4375;4.46875;4.5;4.53125;4.5625;4.59375;4.625;4.65625;4.6875;4.71875;4.75;4.78125;4.8125;4.84375;4.875;4.90625;4.9375;4.96875;5;5.03125;5.0625;5.09375;5.125;5.15625;5.1875;5.21875;5.25;5.28125;5.3125;5.34375;5.375;5.40625;5.4375;5.46875;5.5;5.53125;5.5625;5.59375;5.625;5.65625;5.6875;5.71875;5.75;5.78125;5.8125;5.84375;5.875;5.90625;5.9375;5.96875;6;6.03125;6.0625;6.09375;6.125;6.15625;6.1875;6.21875;6.25;6.28125]""";
-         "//RndMeth = ""''''floor''''"""];
+         [// Spacing_nonvisible = "''pow2''";
+         // Nptsmax_nonvisible = "[]";
+         // RndMeth_nonvisible = "''floor''";
+         // yData = "[1 2 3]";
+         // xScale_nonvisible = "2^-5";
+         // yDt = "sfix(16)";
+         // ErrMax_nonvisible = "0.01";
+         // xMin_nonvisible = "0";
+         // xmin = "0";
+         // xMax_nonvisible = "2*pi";
+         // xmax = "2*pi";
+         // xScale = "2^-5";
+         // Nptsmax = "[]";
+         // xData = "[1 2 3]";
+         // Recompute = "Compute Always";
+         // yDt_nonvisible = "sfix(16)";
+         // xDt_nonvisible = "sfix(16)";
+         // yData_nonvisible = "[1;0.999511758485136;0.998047510700099;0.995608686458002;0.992197667229329;0.987817783816472;0.982473313101255;0.976169473868635;0.968912421710645;0.960709243015562;0.951567948048172;0.941497463127881;0.930507621912314;0.918609155794918;0.905813683425936;0.892133699366994;0.877582561890373;0.86217447993488;0.845924499231068;0.828848487609326;0.810963119505218;0.792285859677179;0.772834946152472;0.752629372418066;0.731688868873821;0.71003388356608;0.687685562220505;0.664665727593633;0.640996858163325;0.616702066178912;0.591805075092477;0.566330196393309;0.54030230586814;0.513746819310368;0.486689667701963;0.459157271892304;0.431176516798666;0.402774725153557;0.373979630824533;0.344819351732545;0.315322362395269;0.28551746612222;0.255433766888812;0.225100640916817;0.194547707988987;0.163804802525833;0.132901944452825;0.101869309886441;0.0707372016677029;0.0395360197719658;0.00829623162385838;-0.0229516576536404;-0.0541771350269363;-0.0853497093472792;-0.116438941124852;-0.147414472252418;-0.178246055649492;-0.208903584798109;-0.239357123141322;-0.269576933315742;-0.299533506189574;-0.329197589677777;-0.358540217306233;-0.387532736497014;-0.416146836547142;-0.444354576273508;-0.47212841129696;-0.499441220938929;-0.526266334704305;-0.552577558324725;-0.578349199336833;-0.603556092170533;-0.628173622722739;-0.652177752392634;-0.675545041554953;-0.698252672448376;-0.720278471456692;-0.741600930760952;-0.762199229341495;-0.782053253309314;-0.801143615546934;-0.819451674639598;-0.836959553078294;-0.853650154716842;-0.869507181465984;-0.884515149208199;-0.898659402917676;-0.911926130970699;-0.924302378632464;-0.935776060707157;-0.946335973338945;-0.955971804952348;-0.964674146321316;-0.972434499757186;-0.979245287406521;-0.985099858650763;-0.989992496600445;-0.993918423677641;-0.996873806281181;-0.998855758530109;-0.999862345081687;-0.999892583021229;-0.9989464428219;-0.99702484837355;-0.994129676080546;-0.990263753029502;-0.98543085422867;-0.979635698921714;-0.972883945979446;-0.965182188374036;-0.956537946741083;-0.946959662035847;-0.936456687290796;-0.925039278482532;-0.912718584516998;-0.899506636342767;-0.88541633520302;-0.870461440037704;-0.85465655404816;-0.838017110437342;-0.820559357339561;-0.802300341954454;-0.783257893900684;-0.76345060780562;-0.742897825147999;-0.721619615371299;-0.699636756286272;-0.676970713781757;-0.653643620863612;-0.629678256042204;-0.605098021089583;-0.579926918188046;-0.554189526492417;-0.527910978128915;-0.501116933654064;-0.47383355699759;-0.446087489913793;-0.417905825966321;-0.38931608407177;-0.360346181627922;-0.331024407252887;-0.301379393161745;-0.271440087207671;-0.24123572461485;-0.21079579943078;-0.180150035725827;-0.149328358568183;-0.118360864802541;-0.0872777936610349;-0.0561094972351469;-0.0248864108374021;0.00636097671819611;0.0376021528879766;0.0688066111935807;0.0999438810110212;0.130983557324729;0.161895330417537;0.192649015467599;0.223214582023364;0.253562183327795;0.283662185463226;0.313485196288377;0.343002094139282;0.372184056266098;0.401002586978036;0.429429545468913;0.457437173296176;0.484998121486549;0.512085477241841;0.538672790218836;0.564734098357607;0.590243953233023;0.615177444904708;0.639510226241173;0.663218536694376;0.686279225501496;0.70866977429126;0.730368319072748;0.751353671585211;0.771605339988047;0.791103548870739;0.809829258563201;0.827764183727699;0.844890811214172;0.861192417161521;0.876653083328182;0.891257712636015;0.904992043912346;0.917842665815758;0.929797029932041;0.940843463027505;0.950971178447692;0.960170286650366;0.968431804862477;0.975747665851692;0.982110725803907;0.987514771299061;0.991954525378437;0.995425652697519;0.997924763759387;0.999449418224499;0.999998127293645]";
+         // yScale_nonvisible = "2^-5";
+         // xDt = "sfix(16)";
+         // Spacing = "''pow2''";
+         // ErrMax = "0.01";
+         // yScale = "2^-5";
+         // xData_nonvisible = "[0;0.03125;0.0625;0.09375;0.125;0.15625;0.1875;0.21875;0.25;0.28125;0.3125;0.34375;0.375;0.40625;0.4375;0.46875;0.5;0.53125;0.5625;0.59375;0.625;0.65625;0.6875;0.71875;0.75;0.78125;0.8125;0.84375;0.875;0.90625;0.9375;0.96875;1;1.03125;1.0625;1.09375;1.125;1.15625;1.1875;1.21875;1.25;1.28125;1.3125;1.34375;1.375;1.40625;1.4375;1.46875;1.5;1.53125;1.5625;1.59375;1.625;1.65625;1.6875;1.71875;1.75;1.78125;1.8125;1.84375;1.875;1.90625;1.9375;1.96875;2;2.03125;2.0625;2.09375;2.125;2.15625;2.1875;2.21875;2.25;2.28125;2.3125;2.34375;2.375;2.40625;2.4375;2.46875;2.5;2.53125;2.5625;2.59375;2.625;2.65625;2.6875;2.71875;2.75;2.78125;2.8125;2.84375;2.875;2.90625;2.9375;2.96875;3;3.03125;3.0625;3.09375;3.125;3.15625;3.1875;3.21875;3.25;3.28125;3.3125;3.34375;3.375;3.40625;3.4375;3.46875;3.5;3.53125;3.5625;3.59375;3.625;3.65625;3.6875;3.71875;3.75;3.78125;3.8125;3.84375;3.875;3.90625;3.9375;3.96875;4;4.03125;4.0625;4.09375;4.125;4.15625;4.1875;4.21875;4.25;4.28125;4.3125;4.34375;4.375;4.40625;4.4375;4.46875;4.5;4.53125;4.5625;4.59375;4.625;4.65625;4.6875;4.71875;4.75;4.78125;4.8125;4.84375;4.875;4.90625;4.9375;4.96875;5;5.03125;5.0625;5.09375;5.125;5.15625;5.1875;5.21875;5.25;5.28125;5.3125;5.34375;5.375;5.40625;5.4375;5.46875;5.5;5.53125;5.5625;5.59375;5.625;5.65625;5.6875;5.71875;5.75;5.78125;5.8125;5.84375;5.875;5.90625;5.9375;5.96875;6;6.03125;6.0625;6.09375;6.125;6.15625;6.1875;6.21875;6.25;6.28125]";
+         // RndMeth = "''floor''"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -179,7 +182,8 @@ function scsm = subsystem_3 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [148, 182, 646, 482]);
-   scsm = set_diagram_name (scsm, "Configurable\nSubsystem2");
+   scsm = set_diagram_name (scsm, "Configurable...
+Subsystem2");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -209,7 +213,8 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Floating point\ntangent");
+   blk = set_block_ident (blk, "Floating point...
+tangent");
    blk = set_block_origin (blk, [100, 220]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -242,7 +247,8 @@ function scsm = subsystem_4 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [148, 182, 646, 482]);
-   scsm = set_diagram_name (scsm, "Configurable\nSubsystem3");
+   scsm = set_diagram_name (scsm, "Configurable...
+Subsystem3");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -266,31 +272,31 @@ function scsm = subsystem_4 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "MEGMA Fixed-Point Exponent");
    ctx = ...
-         ["//Spacing_nonvisible = ""''''pow2''''""";
-         "//Nptsmax_nonvisible = ""[]""";
-         "//RndMeth_nonvisible = ""''''floor''''""";
-         "//yData = ""[1 2 3]""";
-         "//xScale_nonvisible = ""2^-5""";
-         "//yDt = ""sfix(16)""";
-         "//ErrMax_nonvisible = ""0.01""";
-         "//xMin_nonvisible = ""0""";
-         "//xmin = ""0""";
-         "//xMax_nonvisible = ""2*pi""";
-         "//xmax = ""2*pi""";
-         "//xScale = ""2^-5""";
-         "//Nptsmax = ""[]""";
-         "//xData = ""[1 2 3]""";
-         "//Recompute = ""Compute Always""";
-         "//yDt_nonvisible = ""sfix(16)""";
-         "//xDt_nonvisible = ""sfix(16)""";
-         "//yData_nonvisible = ""[1;1.0317434074991;1.06449445891786;1.09828514030783;1.13314845306683;1.1691184461695;1.20623024942098;1.2445201077661;1.28402541668774;1.32478475872887;1.3668379411738;1.41022603492571;1.4549914146182;1.50117780000012;1.54883029863413;1.59799544995063;1.64872127070013;1.7010573018484;1.7550546569603;1.81076607211939;1.86824595743222;1.92755045016754;1.98873746958229;2.05186677348798;2.11700001661267;2.18420081081562;2.25353478721321;2.32506966027712;2.3988752939671;2.47502376996303;2.55358945806293;2.63464908881563;2.71828182845905;2.80456935623723;2.89359594417176;2.98544853936536;3.08021684891803;3.17799342753884;3.27887376793867;3.38295639409247;3.49034295746184;3.60113833627218;3.7154507379411;3.83339180475841;3.95507672292058;4.08062433502646;4.21015725614396;4.34380199356104;4.48168907033806;4.62395315278208;4.7707331819676;4.92217250943229;5.07841903718008;5.23962536212849;5.40594892514117;5.57755216479126;5.75460267600573;5.93727337374561;6.12574266188199;6.32019460743274;6.52081912033011;6.72781213889469;6.94137582119704;7.16171874249371;7.38905609893065;7.62360991771274;7.86560927394489;8.11529051435645;8.37289748812726;8.6386817850411;8.91290298119874;9.1958288925309;9.48773583635853;9.78890890125589;10.0996422254801;10.4202392842386;10.7510131860764;11.0922869786702;11.4443939643311;11.8076780255212;12.1824939607035;12.5692078308534;12.9681973169691;13.3798520889305;13.8045741860671;14.242778409807;14.6948927287889;15.1613586968345;15.6426318841882;16.1391823224464;16.6514949636101;17.1800701537093;17.7254241214616;18.2880894824436;18.8686157592649;19.4675699182552;20.0855369231877;20.7231203065787;21.3809427591233;22.0596467378412;22.7598950935267;23.4823717181174;24.227782212611;24.9968545761854;25.7903399171931;26.6090131867249;27.4536739354601;28.3251470945409;29.2242837812349;30.1519621301721;31.1090881509677;32.0965966130693;33.1154519586923;34.166649244734;35.2512151145885;36.3702088008095;37.524723159601;38.7158857381472;39.9448598758219;41.2128458403547;42.5210820000628;43.8708460332935;45.2634561762588;46.7002725104795;48.1826982910988;49.7121813173595;51.2902153465857;52.9183415530491;54.5981500331442;56.3312813583435;58.119428177448;59.9643368696996;61.8678092503679;63.8317043304791;65.8579401324037;67.9484955630781;70.1054123466879;72.3307970187014;74.6268229832009;76.9957326355201;79.4398395522613;81.9615307508321;84.563269020706;87.2475953286865;90.0171313005218;92.8745817812945;95.8227374770869;98.8644776805016;102.0027730827;105.240688674702;108.58138674079;112.02812994692;115.584284527188;119.253323571426;123.038830417177;126.944502149322;130.974153210819;135.13171912804;139.421260354375;143.846966235843;148.413159102577;153.124298490199;157.984985495187;162.999967268501;168.174141651845;173.512561961112;179.020441921657;184.703160760245;190.56626845863;196.615491173896;202.856736830865;209.296100892025;215.939872310614;222.794539672674;229.866797534079;237.163552958717;244.69193226422;252.459287981826;260.473206037167;268.741513159002;277.272284523134;286.073851638959;295.154810486372;304.524029910962;314.190660285694;324.164142447555;334.454216917865;345.070933415282;356.024660670779;367.326096554181;378.986278522156;391.016594397853;403.428793492735;416.234998081446;429.447715240934;443.079849065385;457.144713268909;471.656044188264;486.628014198347;502.075245553524;518.012824668342;534.45631685155]""";
-         "//yScale_nonvisible = ""2^-5""";
-         "//xDt = ""sfix(16)""";
-         "//Spacing = ""''''pow2''''""";
-         "//ErrMax = ""0.01""";
-         "//yScale = ""2^-5""";
-         "//xData_nonvisible = ""[0;0.03125;0.0625;0.09375;0.125;0.15625;0.1875;0.21875;0.25;0.28125;0.3125;0.34375;0.375;0.40625;0.4375;0.46875;0.5;0.53125;0.5625;0.59375;0.625;0.65625;0.6875;0.71875;0.75;0.78125;0.8125;0.84375;0.875;0.90625;0.9375;0.96875;1;1.03125;1.0625;1.09375;1.125;1.15625;1.1875;1.21875;1.25;1.28125;1.3125;1.34375;1.375;1.40625;1.4375;1.46875;1.5;1.53125;1.5625;1.59375;1.625;1.65625;1.6875;1.71875;1.75;1.78125;1.8125;1.84375;1.875;1.90625;1.9375;1.96875;2;2.03125;2.0625;2.09375;2.125;2.15625;2.1875;2.21875;2.25;2.28125;2.3125;2.34375;2.375;2.40625;2.4375;2.46875;2.5;2.53125;2.5625;2.59375;2.625;2.65625;2.6875;2.71875;2.75;2.78125;2.8125;2.84375;2.875;2.90625;2.9375;2.96875;3;3.03125;3.0625;3.09375;3.125;3.15625;3.1875;3.21875;3.25;3.28125;3.3125;3.34375;3.375;3.40625;3.4375;3.46875;3.5;3.53125;3.5625;3.59375;3.625;3.65625;3.6875;3.71875;3.75;3.78125;3.8125;3.84375;3.875;3.90625;3.9375;3.96875;4;4.03125;4.0625;4.09375;4.125;4.15625;4.1875;4.21875;4.25;4.28125;4.3125;4.34375;4.375;4.40625;4.4375;4.46875;4.5;4.53125;4.5625;4.59375;4.625;4.65625;4.6875;4.71875;4.75;4.78125;4.8125;4.84375;4.875;4.90625;4.9375;4.96875;5;5.03125;5.0625;5.09375;5.125;5.15625;5.1875;5.21875;5.25;5.28125;5.3125;5.34375;5.375;5.40625;5.4375;5.46875;5.5;5.53125;5.5625;5.59375;5.625;5.65625;5.6875;5.71875;5.75;5.78125;5.8125;5.84375;5.875;5.90625;5.9375;5.96875;6;6.03125;6.0625;6.09375;6.125;6.15625;6.1875;6.21875;6.25;6.28125]""";
-         "//RndMeth = ""''''floor''''"""];
+         [// Spacing_nonvisible = "''pow2''";
+         // Nptsmax_nonvisible = "[]";
+         // RndMeth_nonvisible = "''floor''";
+         // yData = "[1 2 3]";
+         // xScale_nonvisible = "2^-5";
+         // yDt = "sfix(16)";
+         // ErrMax_nonvisible = "0.01";
+         // xMin_nonvisible = "0";
+         // xmin = "0";
+         // xMax_nonvisible = "2*pi";
+         // xmax = "2*pi";
+         // xScale = "2^-5";
+         // Nptsmax = "[]";
+         // xData = "[1 2 3]";
+         // Recompute = "Compute Always";
+         // yDt_nonvisible = "sfix(16)";
+         // xDt_nonvisible = "sfix(16)";
+         // yData_nonvisible = "[1;1.0317434074991;1.06449445891786;1.09828514030783;1.13314845306683;1.1691184461695;1.20623024942098;1.2445201077661;1.28402541668774;1.32478475872887;1.3668379411738;1.41022603492571;1.4549914146182;1.50117780000012;1.54883029863413;1.59799544995063;1.64872127070013;1.7010573018484;1.7550546569603;1.81076607211939;1.86824595743222;1.92755045016754;1.98873746958229;2.05186677348798;2.11700001661267;2.18420081081562;2.25353478721321;2.32506966027712;2.3988752939671;2.47502376996303;2.55358945806293;2.63464908881563;2.71828182845905;2.80456935623723;2.89359594417176;2.98544853936536;3.08021684891803;3.17799342753884;3.27887376793867;3.38295639409247;3.49034295746184;3.60113833627218;3.7154507379411;3.83339180475841;3.95507672292058;4.08062433502646;4.21015725614396;4.34380199356104;4.48168907033806;4.62395315278208;4.7707331819676;4.92217250943229;5.07841903718008;5.23962536212849;5.40594892514117;5.57755216479126;5.75460267600573;5.93727337374561;6.12574266188199;6.32019460743274;6.52081912033011;6.72781213889469;6.94137582119704;7.16171874249371;7.38905609893065;7.62360991771274;7.86560927394489;8.11529051435645;8.37289748812726;8.6386817850411;8.91290298119874;9.1958288925309;9.48773583635853;9.78890890125589;10.0996422254801;10.4202392842386;10.7510131860764;11.0922869786702;11.4443939643311;11.8076780255212;12.1824939607035;12.5692078308534;12.9681973169691;13.3798520889305;13.8045741860671;14.242778409807;14.6948927287889;15.1613586968345;15.6426318841882;16.1391823224464;16.6514949636101;17.1800701537093;17.7254241214616;18.2880894824436;18.8686157592649;19.4675699182552;20.0855369231877;20.7231203065787;21.3809427591233;22.0596467378412;22.7598950935267;23.4823717181174;24.227782212611;24.9968545761854;25.7903399171931;26.6090131867249;27.4536739354601;28.3251470945409;29.2242837812349;30.1519621301721;31.1090881509677;32.0965966130693;33.1154519586923;34.166649244734;35.2512151145885;36.3702088008095;37.524723159601;38.7158857381472;39.9448598758219;41.2128458403547;42.5210820000628;43.8708460332935;45.2634561762588;46.7002725104795;48.1826982910988;49.7121813173595;51.2902153465857;52.9183415530491;54.5981500331442;56.3312813583435;58.119428177448;59.9643368696996;61.8678092503679;63.8317043304791;65.8579401324037;67.9484955630781;70.1054123466879;72.3307970187014;74.6268229832009;76.9957326355201;79.4398395522613;81.9615307508321;84.563269020706;87.2475953286865;90.0171313005218;92.8745817812945;95.8227374770869;98.8644776805016;102.0027730827;105.240688674702;108.58138674079;112.02812994692;115.584284527188;119.253323571426;123.038830417177;126.944502149322;130.974153210819;135.13171912804;139.421260354375;143.846966235843;148.413159102577;153.124298490199;157.984985495187;162.999967268501;168.174141651845;173.512561961112;179.020441921657;184.703160760245;190.56626845863;196.615491173896;202.856736830865;209.296100892025;215.939872310614;222.794539672674;229.866797534079;237.163552958717;244.69193226422;252.459287981826;260.473206037167;268.741513159002;277.272284523134;286.073851638959;295.154810486372;304.524029910962;314.190660285694;324.164142447555;334.454216917865;345.070933415282;356.024660670779;367.326096554181;378.986278522156;391.016594397853;403.428793492735;416.234998081446;429.447715240934;443.079849065385;457.144713268909;471.656044188264;486.628014198347;502.075245553524;518.012824668342;534.45631685155]";
+         // yScale_nonvisible = "2^-5";
+         // xDt = "sfix(16)";
+         // Spacing = "''pow2''";
+         // ErrMax = "0.01";
+         // yScale = "2^-5";
+         // xData_nonvisible = "[0;0.03125;0.0625;0.09375;0.125;0.15625;0.1875;0.21875;0.25;0.28125;0.3125;0.34375;0.375;0.40625;0.4375;0.46875;0.5;0.53125;0.5625;0.59375;0.625;0.65625;0.6875;0.71875;0.75;0.78125;0.8125;0.84375;0.875;0.90625;0.9375;0.96875;1;1.03125;1.0625;1.09375;1.125;1.15625;1.1875;1.21875;1.25;1.28125;1.3125;1.34375;1.375;1.40625;1.4375;1.46875;1.5;1.53125;1.5625;1.59375;1.625;1.65625;1.6875;1.71875;1.75;1.78125;1.8125;1.84375;1.875;1.90625;1.9375;1.96875;2;2.03125;2.0625;2.09375;2.125;2.15625;2.1875;2.21875;2.25;2.28125;2.3125;2.34375;2.375;2.40625;2.4375;2.46875;2.5;2.53125;2.5625;2.59375;2.625;2.65625;2.6875;2.71875;2.75;2.78125;2.8125;2.84375;2.875;2.90625;2.9375;2.96875;3;3.03125;3.0625;3.09375;3.125;3.15625;3.1875;3.21875;3.25;3.28125;3.3125;3.34375;3.375;3.40625;3.4375;3.46875;3.5;3.53125;3.5625;3.59375;3.625;3.65625;3.6875;3.71875;3.75;3.78125;3.8125;3.84375;3.875;3.90625;3.9375;3.96875;4;4.03125;4.0625;4.09375;4.125;4.15625;4.1875;4.21875;4.25;4.28125;4.3125;4.34375;4.375;4.40625;4.4375;4.46875;4.5;4.53125;4.5625;4.59375;4.625;4.65625;4.6875;4.71875;4.75;4.78125;4.8125;4.84375;4.875;4.90625;4.9375;4.96875;5;5.03125;5.0625;5.09375;5.125;5.15625;5.1875;5.21875;5.25;5.28125;5.3125;5.34375;5.375;5.40625;5.4375;5.46875;5.5;5.53125;5.5625;5.59375;5.625;5.65625;5.6875;5.71875;5.75;5.78125;5.8125;5.84375;5.875;5.90625;5.9375;5.96875;6;6.03125;6.0625;6.09375;6.125;6.15625;6.1875;6.21875;6.25;6.28125]";
+         // RndMeth = "''floor''"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -349,7 +355,8 @@ function scsm = subsystem_5 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [148, 182, 646, 482]);
-   scsm = set_diagram_name (scsm, "Configurable\nSubsystem4");
+   scsm = set_diagram_name (scsm, "Configurable...
+Subsystem4");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -373,15 +380,15 @@ function scsm = subsystem_5 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Math");
    ctx = ...
-         ["//OutputSignalType = ""auto""";
-         "//OutMax = ""[]""";
-         "//SampleTime = ""-1""";
-         "//OutDataTypeStr = ""Inherit: Same as first input""";
-         "//SaturateOnIntegerOverflow = ""1""";
-         "//OutMin = ""[]""";
-         "//Operator = ""sqrt""";
-         "//LockScale = ""0""";
-         "//RndMeth = ""Floor"""];
+         [// OutputSignalType = "auto";
+         // OutMax = "[]";
+         // SampleTime = "-1";
+         // OutDataTypeStr = "Inherit: Same as first input";
+         // SaturateOnIntegerOverflow = "1";
+         // OutMin = "[]";
+         // Operator = "sqrt";
+         // LockScale = "0";
+         // RndMeth = "Floor"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -407,7 +414,8 @@ function scsm = subsystem_5 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Floating point\nsqrt");
+   blk = set_block_ident (blk, "Floating point...
+sqrt");
    blk = set_block_origin (blk, [100, 220]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -520,56 +528,100 @@ function scsm = subsystem_6 ()
    tmp_diag = subsystem_7 ();
    params = struct();
        params.yData.value = "yData";
-       params.yData.prompt = ;
+       params.yData.prompt = "";
        params.xData.value = "xData";
-       params.xData.prompt = ;
+       params.xData.prompt = "";
        params.yData_nonvisible.value = "yData_nonvisible";
-       params.yData_nonvisible.prompt = ;
+       params.yData_nonvisible.prompt = "";
        params.xData_nonvisible.value = "xData_nonvisible";
-       params.xData_nonvisible.prompt = ;
+       params.xData_nonvisible.prompt = "";
        params.Spacing_nonvisible.value = "Spacing_nonvisible";
-       params.Spacing_nonvisible.prompt = ;
+       params.Spacing_nonvisible.prompt = "";
        params.Nptsmax_nonvisible.value = "Nptsmax_nonvisible";
-       params.Nptsmax_nonvisible.prompt = ;
+       params.Nptsmax_nonvisible.prompt = "";
        params.ErrMax_nonvisible.value = "ErrMax_nonvisible";
-       params.ErrMax_nonvisible.prompt = ;
+       params.ErrMax_nonvisible.prompt = "";
        params.RndMeth_nonvisible.value = "RndMeth_nonvisible";
-       params.RndMeth_nonvisible.prompt = ;
+       params.RndMeth_nonvisible.prompt = "";
        params.yScale_nonvisible.value = "yScale_nonvisible";
-       params.yScale_nonvisible.prompt = ;
+       params.yScale_nonvisible.prompt = "";
        params.yDt_nonvisible.value = "yDt_nonvisible";
-       params.yDt_nonvisible.prompt = ;
+       params.yDt_nonvisible.prompt = "";
        params.xScale_nonvisible.value = "xScale_nonvisible";
-       params.xScale_nonvisible.prompt = ;
+       params.xScale_nonvisible.prompt = "";
        params.xDt_nonvisible.value = "xDt_nonvisible";
-       params.xDt_nonvisible.prompt = ;
+       params.xDt_nonvisible.prompt = "";
        params.xMax_nonvisible.value = "xMax_nonvisible";
-       params.xMax_nonvisible.prompt = ;
+       params.xMax_nonvisible.prompt = "";
        params.xMin_nonvisible.value = "xMin_nonvisible";
-       params.xMin_nonvisible.prompt = ;
+       params.xMin_nonvisible.prompt = "";
        params.Spacing.value = "Spacing";
-       params.Spacing.prompt = Simulink:masks:AllowedSpacingpow2evenOrunrestricteddefault_MP ;
+       params.Spacing.prompt = "Simulink:masks:AllowedSpacingpow2evenOrunrestricteddefault_MP ";
        params.Nptsmax.value = "Nptsmax";
-       params.Nptsmax.prompt = Simulink:masks:MaximumNumberOfBreakpoints_MP;
+       params.Nptsmax.prompt = "Simulink:masks:MaximumNumberOfBreakpoints_MP";
        params.ErrMax.value = "ErrMax";
-       params.ErrMax.prompt = Simulink:masks:MaximumWorstCaseApproximationError_MP;
+       params.ErrMax.prompt = "Simulink:masks:MaximumWorstCaseApproximationError_MP";
        params.RndMeth.value = "RndMeth";
-       params.RndMeth.prompt = Simulink:masks:RoundingMethodfloordefaultceilnearOrzero_MP ;
+       params.RndMeth.prompt = "Simulink:masks:RoundingMethodfloordefaultceilnearOrzero_MP ";
        params.yScale.value = "yScale";
-       params.yScale.prompt =  Simulink:masks:OutputScaling_MP;
+       params.yScale.prompt = " Simulink:masks:OutputScaling_MP";
        params.xScale.value = "xScale";
-       params.xScale.prompt = Simulink:masks:InputScaling_MP;
+       params.xScale.prompt = "Simulink:masks:InputScaling_MP";
        params.yDt.value = "yDt";
-       params.yDt.prompt = Simulink:masks:OutputDatatype_MP;
+       params.yDt.prompt = "Simulink:masks:OutputDatatype_MP";
        params.xDt.value = "xDt";
-       params.xDt.prompt = Simulink:masks:InputDatatype_MP;
+       params.xDt.prompt = "Simulink:masks:InputDatatype_MP";
        params.xmax.value = "xmax";
-       params.xmax.prompt = Simulink:masks:MaximumInputValueOfInterest_MP;
+       params.xmax.prompt = "Simulink:masks:MaximumInputValueOfInterest_MP";
        params.xmin.value = "xmin";
-       params.xmin.prompt = Simulink:masks:MinimumInputValueOfInterest_MP
+       params.xmin.prompt = "Simulink:masks:MinimumInputValueOfInterest_MP"
    blk = set_block_mask (blk, params, "MEGMA CosineSetup");
    ctx = ...
-         "FuncStr = ''cos(x)'';\npar = get_param(gcb, ''parent'');\nRecompute = get_param(par, ''Recompute'');\nif strcmp(Recompute, ''Cache across different MATLAB sessions'')\n  Recompute = 3;\nendif\nif Recompute == 3\n  if !isequal(Spacing, Spacing_nonvisible) | ...\n      !isequal(Nptsmax, Nptsmax_nonvisible) | ...\n      !isequal(ErrMax, ErrMax_nonvisible) | !isequal(xmin, xMin_nonvisible) | ...\n      !isequal(xmax, xMax_nonvisible) | !isequal(xDt, xDt_nonvisible) | ...\n      !isequal(xScale, xScale_nonvisible) | !isequal(yDt, yDt_nonvisible) | ...\n      !isequal(yScale, yScale_nonvisible) | ...\n      !isequal(RndMeth, RndMeth_nonvisible) | ...\n      !isequal(xData, xData_nonvisible) | !isequal(yData, yData_nonvisible)\n    text_new_Spacing = get_param(par, ''Spacing'');\n    text_new_Nptsmax = get_param(par, ''Nptsmax'');\n    text_new_ErrMax = get_param(par, ''ErrMax'');\n    text_new_xmin = get_param(par, ''xmin'');\n    text_new_xmax = get_param(par, ''xmax'');\n    text_new_xDt = get_param(par, ''xDt'');\n    text_new_xScale = get_param(par, ''xScale'');\n    text_new_yDt = get_param(par, ''yDt'');\n    text_new_yScale = get_param(par, ''yScale'');\n    text_new_RndMeth = get_param(par, ''RndMeth'');\n    set_param(par, ''Spacing_nonvisible'', text_new_Spacing);\n    set_param(par, ''Nptsmax_nonvisible'', text_new_Nptsmax);\n    set_param(par, ''ErrMax_nonvisible'', text_new_ErrMax);\n    set_param(par, ''xMin_nonvisible'', text_new_xmin);\n    set_param(par, ''xMax_nonvisible'', text_new_xmax);\n    set_param(par, ''xDt_nonvisible'', text_new_xDt);\n    set_param(par, ''xScale_nonvisible'', text_new_xScale);\n    set_param(par, ''yDt_nonvisible'', text_new_yDt);\n    set_param(par, ''yScale_nonvisible'', text_new_yScale);\n    set_param(par, ''RndMeth_nonvisible'', text_new_RndMeth);\n    [xData,yData] = fixpt_look1_func_approx(FuncStr, xmin, xmax, xDt,  ...\n                                             xScale, yDt, yScale, RndMeth,  ...\n                                             ErrMax, Nptsmax, Spacing,  ...\n                                             Recompute);\n    set_param(par, ''xData'', mat2str(xData));\n    set_param(par, ''yData'', mat2str(yData));\n    set_param(par, ''xData_nonvisible'', mat2str(xData));\n    set_param(par, ''yData_nonvisible'', mat2str(yData));\n  endif\nendif";
+         "FuncStr = ''cos(x)'';...
+par = get_param(gcb, ''parent'');...
+Recompute = get_param(par, ''Recompute'');...
+if strcmp(Recompute, ''Cache across different MATLAB sessions'')...
+  Recompute = 3;...
+endif...
+if Recompute == 3...
+  if !isequal(Spacing, Spacing_nonvisible) | ......
+      !isequal(Nptsmax, Nptsmax_nonvisible) | ......
+      !isequal(ErrMax, ErrMax_nonvisible) | !isequal(xmin, xMin_nonvisible) | ......
+      !isequal(xmax, xMax_nonvisible) | !isequal(xDt, xDt_nonvisible) | ......
+      !isequal(xScale, xScale_nonvisible) | !isequal(yDt, yDt_nonvisible) | ......
+      !isequal(yScale, yScale_nonvisible) | ......
+      !isequal(RndMeth, RndMeth_nonvisible) | ......
+      !isequal(xData, xData_nonvisible) | !isequal(yData, yData_nonvisible)...
+    text_new_Spacing = get_param(par, ''Spacing'');...
+    text_new_Nptsmax = get_param(par, ''Nptsmax'');...
+    text_new_ErrMax = get_param(par, ''ErrMax'');...
+    text_new_xmin = get_param(par, ''xmin'');...
+    text_new_xmax = get_param(par, ''xmax'');...
+    text_new_xDt = get_param(par, ''xDt'');...
+    text_new_xScale = get_param(par, ''xScale'');...
+    text_new_yDt = get_param(par, ''yDt'');...
+    text_new_yScale = get_param(par, ''yScale'');...
+    text_new_RndMeth = get_param(par, ''RndMeth'');...
+    set_param(par, ''Spacing_nonvisible'', text_new_Spacing);...
+    set_param(par, ''Nptsmax_nonvisible'', text_new_Nptsmax);...
+    set_param(par, ''ErrMax_nonvisible'', text_new_ErrMax);...
+    set_param(par, ''xMin_nonvisible'', text_new_xmin);...
+    set_param(par, ''xMax_nonvisible'', text_new_xmax);...
+    set_param(par, ''xDt_nonvisible'', text_new_xDt);...
+    set_param(par, ''xScale_nonvisible'', text_new_xScale);...
+    set_param(par, ''yDt_nonvisible'', text_new_yDt);...
+    set_param(par, ''yScale_nonvisible'', text_new_yScale);...
+    set_param(par, ''RndMeth_nonvisible'', text_new_RndMeth);...
+    [xData,yData] = fixpt_look1_func_approx(FuncStr, xmin, xmax, xDt,  ......
+                                             xScale, yDt, yScale, RndMeth,  ......
+                                             ErrMax, Nptsmax, Spacing,  ......
+                                             Recompute);...
+    set_param(par, ''xData'', mat2str(xData));...
+    set_param(par, ''yData'', mat2str(yData));...
+    set_param(par, ''xData_nonvisible'', mat2str(xData));...
+    set_param(par, ''yData_nonvisible'', mat2str(yData));...
+  endif...
+endif";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag0] = add_block (scsm, blk);
@@ -588,7 +640,8 @@ function scsm = subsystem_6 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Look-Up\nTable");
+   blk = set_block_ident (blk, "Look-Up...
+Table");
    blk = set_block_origin (blk, [270, 97]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -702,56 +755,100 @@ function scsm = subsystem_8 ()
    tmp_diag = subsystem_9 ();
    params = struct();
        params.yData.value = "yData";
-       params.yData.prompt = ;
+       params.yData.prompt = "";
        params.xData.value = "xData";
-       params.xData.prompt = ;
+       params.xData.prompt = "";
        params.yData_nonvisible.value = "yData_nonvisible";
-       params.yData_nonvisible.prompt = ;
+       params.yData_nonvisible.prompt = "";
        params.xData_nonvisible.value = "xData_nonvisible";
-       params.xData_nonvisible.prompt = ;
+       params.xData_nonvisible.prompt = "";
        params.Spacing_nonvisible.value = "Spacing_nonvisible";
-       params.Spacing_nonvisible.prompt = ;
+       params.Spacing_nonvisible.prompt = "";
        params.Nptsmax_nonvisible.value = "Nptsmax_nonvisible";
-       params.Nptsmax_nonvisible.prompt = ;
+       params.Nptsmax_nonvisible.prompt = "";
        params.ErrMax_nonvisible.value = "ErrMax_nonvisible";
-       params.ErrMax_nonvisible.prompt = ;
+       params.ErrMax_nonvisible.prompt = "";
        params.RndMeth_nonvisible.value = "RndMeth_nonvisible";
-       params.RndMeth_nonvisible.prompt = ;
+       params.RndMeth_nonvisible.prompt = "";
        params.yScale_nonvisible.value = "yScale_nonvisible";
-       params.yScale_nonvisible.prompt = ;
+       params.yScale_nonvisible.prompt = "";
        params.yDt_nonvisible.value = "yDt_nonvisible";
-       params.yDt_nonvisible.prompt = ;
+       params.yDt_nonvisible.prompt = "";
        params.xScale_nonvisible.value = "xScale_nonvisible";
-       params.xScale_nonvisible.prompt = ;
+       params.xScale_nonvisible.prompt = "";
        params.xDt_nonvisible.value = "xDt_nonvisible";
-       params.xDt_nonvisible.prompt = ;
+       params.xDt_nonvisible.prompt = "";
        params.xMax_nonvisible.value = "xMax_nonvisible";
-       params.xMax_nonvisible.prompt = ;
+       params.xMax_nonvisible.prompt = "";
        params.xMin_nonvisible.value = "xMin_nonvisible";
-       params.xMin_nonvisible.prompt = ;
+       params.xMin_nonvisible.prompt = "";
        params.Spacing.value = "Spacing";
-       params.Spacing.prompt = Simulink:masks:AllowedSpacingpow2evenOrunrestricteddefault_MP ;
+       params.Spacing.prompt = "Simulink:masks:AllowedSpacingpow2evenOrunrestricteddefault_MP ";
        params.Nptsmax.value = "Nptsmax";
-       params.Nptsmax.prompt = Simulink:masks:MaximumNumberOfBreakpoints_MP;
+       params.Nptsmax.prompt = "Simulink:masks:MaximumNumberOfBreakpoints_MP";
        params.ErrMax.value = "ErrMax";
-       params.ErrMax.prompt = Simulink:masks:MaximumWorstCaseApproximationError_MP;
+       params.ErrMax.prompt = "Simulink:masks:MaximumWorstCaseApproximationError_MP";
        params.RndMeth.value = "RndMeth";
-       params.RndMeth.prompt = Simulink:masks:RoundingMethodfloordefaultceilnearOrzero_MP ;
+       params.RndMeth.prompt = "Simulink:masks:RoundingMethodfloordefaultceilnearOrzero_MP ";
        params.yScale.value = "yScale";
-       params.yScale.prompt =  Simulink:masks:OutputScaling_MP;
+       params.yScale.prompt = " Simulink:masks:OutputScaling_MP";
        params.xScale.value = "xScale";
-       params.xScale.prompt = Simulink:masks:InputScaling_MP;
+       params.xScale.prompt = "Simulink:masks:InputScaling_MP";
        params.yDt.value = "yDt";
-       params.yDt.prompt = Simulink:masks:OutputDatatype_MP;
+       params.yDt.prompt = "Simulink:masks:OutputDatatype_MP";
        params.xDt.value = "xDt";
-       params.xDt.prompt = Simulink:masks:InputDatatype_MP;
+       params.xDt.prompt = "Simulink:masks:InputDatatype_MP";
        params.xmax.value = "xmax";
-       params.xmax.prompt = Simulink:masks:MaximumInputValueOfInterest_MP;
+       params.xmax.prompt = "Simulink:masks:MaximumInputValueOfInterest_MP";
        params.xmin.value = "xmin";
-       params.xmin.prompt = Simulink:masks:MinimumInputValueOfInterest_MP
+       params.xmin.prompt = "Simulink:masks:MinimumInputValueOfInterest_MP"
    blk = set_block_mask (blk, params, "MEGMA ExponentSetup");
    ctx = ...
-         "FuncStr = ''exp(x)'';\npar = get_param(gcb, ''parent'');\nRecompute = get_param(par, ''Recompute'');\nif strcmp(Recompute, ''Cache across different MATLAB sessions'')\n  Recompute = 3;\nendif\nif Recompute == 3\n  if !isequal(Spacing, Spacing_nonvisible) | ...\n      !isequal(Nptsmax, Nptsmax_nonvisible) | ...\n      !isequal(ErrMax, ErrMax_nonvisible) | !isequal(xmin, xMin_nonvisible) | ...\n      !isequal(xmax, xMax_nonvisible) | !isequal(xDt, xDt_nonvisible) | ...\n      !isequal(xScale, xScale_nonvisible) | !isequal(yDt, yDt_nonvisible) | ...\n      !isequal(yScale, yScale_nonvisible) | ...\n      !isequal(RndMeth, RndMeth_nonvisible) | ...\n      !isequal(xData, xData_nonvisible) | !isequal(yData, yData_nonvisible)\n    text_new_Spacing = get_param(par, ''Spacing'');\n    text_new_Nptsmax = get_param(par, ''Nptsmax'');\n    text_new_ErrMax = get_param(par, ''ErrMax'');\n    text_new_xmin = get_param(par, ''xmin'');\n    text_new_xmax = get_param(par, ''xmax'');\n    text_new_xDt = get_param(par, ''xDt'');\n    text_new_xScale = get_param(par, ''xScale'');\n    text_new_yDt = get_param(par, ''yDt'');\n    text_new_yScale = get_param(par, ''yScale'');\n    text_new_RndMeth = get_param(par, ''RndMeth'');\n    set_param(par, ''Spacing_nonvisible'', text_new_Spacing);\n    set_param(par, ''Nptsmax_nonvisible'', text_new_Nptsmax);\n    set_param(par, ''ErrMax_nonvisible'', text_new_ErrMax);\n    set_param(par, ''xMin_nonvisible'', text_new_xmin);\n    set_param(par, ''xMax_nonvisible'', text_new_xmax);\n    set_param(par, ''xDt_nonvisible'', text_new_xDt);\n    set_param(par, ''xScale_nonvisible'', text_new_xScale);\n    set_param(par, ''yDt_nonvisible'', text_new_yDt);\n    set_param(par, ''yScale_nonvisible'', text_new_yScale);\n    set_param(par, ''RndMeth_nonvisible'', text_new_RndMeth);\n    [xData,yData] = fixpt_look1_func_approx(FuncStr, xmin, xmax, xDt,  ...\n                                             xScale, yDt, yScale, RndMeth,  ...\n                                             ErrMax, Nptsmax, Spacing,  ...\n                                             Recompute);\n    set_param(par, ''xData'', mat2str(xData));\n    set_param(par, ''yData'', mat2str(yData));\n    set_param(par, ''xData_nonvisible'', mat2str(xData));\n    set_param(par, ''yData_nonvisible'', mat2str(yData));\n  endif\nendif";
+         "FuncStr = ''exp(x)'';...
+par = get_param(gcb, ''parent'');...
+Recompute = get_param(par, ''Recompute'');...
+if strcmp(Recompute, ''Cache across different MATLAB sessions'')...
+  Recompute = 3;...
+endif...
+if Recompute == 3...
+  if !isequal(Spacing, Spacing_nonvisible) | ......
+      !isequal(Nptsmax, Nptsmax_nonvisible) | ......
+      !isequal(ErrMax, ErrMax_nonvisible) | !isequal(xmin, xMin_nonvisible) | ......
+      !isequal(xmax, xMax_nonvisible) | !isequal(xDt, xDt_nonvisible) | ......
+      !isequal(xScale, xScale_nonvisible) | !isequal(yDt, yDt_nonvisible) | ......
+      !isequal(yScale, yScale_nonvisible) | ......
+      !isequal(RndMeth, RndMeth_nonvisible) | ......
+      !isequal(xData, xData_nonvisible) | !isequal(yData, yData_nonvisible)...
+    text_new_Spacing = get_param(par, ''Spacing'');...
+    text_new_Nptsmax = get_param(par, ''Nptsmax'');...
+    text_new_ErrMax = get_param(par, ''ErrMax'');...
+    text_new_xmin = get_param(par, ''xmin'');...
+    text_new_xmax = get_param(par, ''xmax'');...
+    text_new_xDt = get_param(par, ''xDt'');...
+    text_new_xScale = get_param(par, ''xScale'');...
+    text_new_yDt = get_param(par, ''yDt'');...
+    text_new_yScale = get_param(par, ''yScale'');...
+    text_new_RndMeth = get_param(par, ''RndMeth'');...
+    set_param(par, ''Spacing_nonvisible'', text_new_Spacing);...
+    set_param(par, ''Nptsmax_nonvisible'', text_new_Nptsmax);...
+    set_param(par, ''ErrMax_nonvisible'', text_new_ErrMax);...
+    set_param(par, ''xMin_nonvisible'', text_new_xmin);...
+    set_param(par, ''xMax_nonvisible'', text_new_xmax);...
+    set_param(par, ''xDt_nonvisible'', text_new_xDt);...
+    set_param(par, ''xScale_nonvisible'', text_new_xScale);...
+    set_param(par, ''yDt_nonvisible'', text_new_yDt);...
+    set_param(par, ''yScale_nonvisible'', text_new_yScale);...
+    set_param(par, ''RndMeth_nonvisible'', text_new_RndMeth);...
+    [xData,yData] = fixpt_look1_func_approx(FuncStr, xmin, xmax, xDt,  ......
+                                             xScale, yDt, yScale, RndMeth,  ......
+                                             ErrMax, Nptsmax, Spacing,  ......
+                                             Recompute);...
+    set_param(par, ''xData'', mat2str(xData));...
+    set_param(par, ''yData'', mat2str(yData));...
+    set_param(par, ''xData_nonvisible'', mat2str(xData));...
+    set_param(par, ''yData_nonvisible'', mat2str(yData));...
+  endif...
+endif";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag0] = add_block (scsm, blk);
@@ -770,7 +867,8 @@ function scsm = subsystem_8 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Look-Up\nTable");
+   blk = set_block_ident (blk, "Look-Up...
+Table");
    blk = set_block_origin (blk, [270, 97]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -884,7 +982,8 @@ function scsm = subsystem_10 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Look-Up\nTable");
+   blk = set_block_ident (blk, "Look-Up...
+Table");
    blk = set_block_origin (blk, [270, 97]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -904,56 +1003,100 @@ function scsm = subsystem_10 ()
    tmp_diag = subsystem_11 ();
    params = struct();
        params.yData.value = "yData";
-       params.yData.prompt = ;
+       params.yData.prompt = "";
        params.xData.value = "xData";
-       params.xData.prompt = ;
+       params.xData.prompt = "";
        params.yData_nonvisible.value = "yData_nonvisible";
-       params.yData_nonvisible.prompt = ;
+       params.yData_nonvisible.prompt = "";
        params.xData_nonvisible.value = "xData_nonvisible";
-       params.xData_nonvisible.prompt = ;
+       params.xData_nonvisible.prompt = "";
        params.Spacing_nonvisible.value = "Spacing_nonvisible";
-       params.Spacing_nonvisible.prompt = ;
+       params.Spacing_nonvisible.prompt = "";
        params.Nptsmax_nonvisible.value = "Nptsmax_nonvisible";
-       params.Nptsmax_nonvisible.prompt = ;
+       params.Nptsmax_nonvisible.prompt = "";
        params.ErrMax_nonvisible.value = "ErrMax_nonvisible";
-       params.ErrMax_nonvisible.prompt = ;
+       params.ErrMax_nonvisible.prompt = "";
        params.RndMeth_nonvisible.value = "RndMeth_nonvisible";
-       params.RndMeth_nonvisible.prompt = ;
+       params.RndMeth_nonvisible.prompt = "";
        params.yScale_nonvisible.value = "yScale_nonvisible";
-       params.yScale_nonvisible.prompt = ;
+       params.yScale_nonvisible.prompt = "";
        params.yDt_nonvisible.value = "yDt_nonvisible";
-       params.yDt_nonvisible.prompt = ;
+       params.yDt_nonvisible.prompt = "";
        params.xScale_nonvisible.value = "xScale_nonvisible";
-       params.xScale_nonvisible.prompt = ;
+       params.xScale_nonvisible.prompt = "";
        params.xDt_nonvisible.value = "xDt_nonvisible";
-       params.xDt_nonvisible.prompt = ;
+       params.xDt_nonvisible.prompt = "";
        params.xMax_nonvisible.value = "xMax_nonvisible";
-       params.xMax_nonvisible.prompt = ;
+       params.xMax_nonvisible.prompt = "";
        params.xMin_nonvisible.value = "xMin_nonvisible";
-       params.xMin_nonvisible.prompt = ;
+       params.xMin_nonvisible.prompt = "";
        params.Spacing.value = "Spacing";
-       params.Spacing.prompt = Simulink:masks:AllowedSpacingpow2evenOrunrestricteddefault_MP ;
+       params.Spacing.prompt = "Simulink:masks:AllowedSpacingpow2evenOrunrestricteddefault_MP ";
        params.Nptsmax.value = "Nptsmax";
-       params.Nptsmax.prompt = Simulink:masks:MaximumNumberOfBreakpoints_MP;
+       params.Nptsmax.prompt = "Simulink:masks:MaximumNumberOfBreakpoints_MP";
        params.ErrMax.value = "ErrMax";
-       params.ErrMax.prompt = Simulink:masks:MaximumWorstCaseApproximationError_MP;
+       params.ErrMax.prompt = "Simulink:masks:MaximumWorstCaseApproximationError_MP";
        params.RndMeth.value = "RndMeth";
-       params.RndMeth.prompt = Simulink:masks:RoundingMethodfloordefaultceilnearOrzero_MP ;
+       params.RndMeth.prompt = "Simulink:masks:RoundingMethodfloordefaultceilnearOrzero_MP ";
        params.yScale.value = "yScale";
-       params.yScale.prompt =  Simulink:masks:OutputScaling_MP;
+       params.yScale.prompt = " Simulink:masks:OutputScaling_MP";
        params.xScale.value = "xScale";
-       params.xScale.prompt = Simulink:masks:InputScaling_MP;
+       params.xScale.prompt = "Simulink:masks:InputScaling_MP";
        params.yDt.value = "yDt";
-       params.yDt.prompt = Simulink:masks:OutputDatatype_MP;
+       params.yDt.prompt = "Simulink:masks:OutputDatatype_MP";
        params.xDt.value = "xDt";
-       params.xDt.prompt = Simulink:masks:InputDatatype_MP;
+       params.xDt.prompt = "Simulink:masks:InputDatatype_MP";
        params.xmax.value = "xmax";
-       params.xmax.prompt = Simulink:masks:MaximumInputValueOfInterest_MP;
+       params.xmax.prompt = "Simulink:masks:MaximumInputValueOfInterest_MP";
        params.xmin.value = "xmin";
-       params.xmin.prompt = Simulink:masks:MinimumInputValueOfInterest_MP
+       params.xmin.prompt = "Simulink:masks:MinimumInputValueOfInterest_MP"
    blk = set_block_mask (blk, params, "MEGMA SineSetup");
    ctx = ...
-         "FuncStr = ''sin(x)'';\npar = get_param(gcb, ''parent'');\nRecompute = get_param(par, ''Recompute'');\nif strcmp(Recompute, ''Cache across different MATLAB sessions'')\n  Recompute = 3;\nendif\nif Recompute == 3\n  if !isequal(Spacing, Spacing_nonvisible) | ...\n      !isequal(Nptsmax, Nptsmax_nonvisible) | ...\n      !isequal(ErrMax, ErrMax_nonvisible) | !isequal(xmin, xMin_nonvisible) | ...\n      !isequal(xmax, xMax_nonvisible) | !isequal(xDt, xDt_nonvisible) | ...\n      !isequal(xScale, xScale_nonvisible) | !isequal(yDt, yDt_nonvisible) | ...\n      !isequal(yScale, yScale_nonvisible) | ...\n      !isequal(RndMeth, RndMeth_nonvisible) | ...\n      !isequal(xData, xData_nonvisible) | !isequal(yData, yData_nonvisible)\n    text_new_Spacing = get_param(par, ''Spacing'');\n    text_new_Nptsmax = get_param(par, ''Nptsmax'');\n    text_new_ErrMax = get_param(par, ''ErrMax'');\n    text_new_xmin = get_param(par, ''xmin'');\n    text_new_xmax = get_param(par, ''xmax'');\n    text_new_xDt = get_param(par, ''xDt'');\n    text_new_xScale = get_param(par, ''xScale'');\n    text_new_yDt = get_param(par, ''yDt'');\n    text_new_yScale = get_param(par, ''yScale'');\n    text_new_RndMeth = get_param(par, ''RndMeth'');\n    set_param(par, ''Spacing_nonvisible'', text_new_Spacing);\n    set_param(par, ''Nptsmax_nonvisible'', text_new_Nptsmax);\n    set_param(par, ''ErrMax_nonvisible'', text_new_ErrMax);\n    set_param(par, ''xMin_nonvisible'', text_new_xmin);\n    set_param(par, ''xMax_nonvisible'', text_new_xmax);\n    set_param(par, ''xDt_nonvisible'', text_new_xDt);\n    set_param(par, ''xScale_nonvisible'', text_new_xScale);\n    set_param(par, ''yDt_nonvisible'', text_new_yDt);\n    set_param(par, ''yScale_nonvisible'', text_new_yScale);\n    set_param(par, ''RndMeth_nonvisible'', text_new_RndMeth);\n    [xData,yData] = fixpt_look1_func_approx(FuncStr, xmin, xmax, xDt,  ...\n                                             xScale, yDt, yScale, RndMeth,  ...\n                                             ErrMax, Nptsmax, Spacing,  ...\n                                             Recompute);\n    set_param(par, ''xData'', mat2str(xData));\n    set_param(par, ''yData'', mat2str(yData));\n    set_param(par, ''xData_nonvisible'', mat2str(xData));\n    set_param(par, ''yData_nonvisible'', mat2str(yData));\n  endif\nendif";
+         "FuncStr = ''sin(x)'';...
+par = get_param(gcb, ''parent'');...
+Recompute = get_param(par, ''Recompute'');...
+if strcmp(Recompute, ''Cache across different MATLAB sessions'')...
+  Recompute = 3;...
+endif...
+if Recompute == 3...
+  if !isequal(Spacing, Spacing_nonvisible) | ......
+      !isequal(Nptsmax, Nptsmax_nonvisible) | ......
+      !isequal(ErrMax, ErrMax_nonvisible) | !isequal(xmin, xMin_nonvisible) | ......
+      !isequal(xmax, xMax_nonvisible) | !isequal(xDt, xDt_nonvisible) | ......
+      !isequal(xScale, xScale_nonvisible) | !isequal(yDt, yDt_nonvisible) | ......
+      !isequal(yScale, yScale_nonvisible) | ......
+      !isequal(RndMeth, RndMeth_nonvisible) | ......
+      !isequal(xData, xData_nonvisible) | !isequal(yData, yData_nonvisible)...
+    text_new_Spacing = get_param(par, ''Spacing'');...
+    text_new_Nptsmax = get_param(par, ''Nptsmax'');...
+    text_new_ErrMax = get_param(par, ''ErrMax'');...
+    text_new_xmin = get_param(par, ''xmin'');...
+    text_new_xmax = get_param(par, ''xmax'');...
+    text_new_xDt = get_param(par, ''xDt'');...
+    text_new_xScale = get_param(par, ''xScale'');...
+    text_new_yDt = get_param(par, ''yDt'');...
+    text_new_yScale = get_param(par, ''yScale'');...
+    text_new_RndMeth = get_param(par, ''RndMeth'');...
+    set_param(par, ''Spacing_nonvisible'', text_new_Spacing);...
+    set_param(par, ''Nptsmax_nonvisible'', text_new_Nptsmax);...
+    set_param(par, ''ErrMax_nonvisible'', text_new_ErrMax);...
+    set_param(par, ''xMin_nonvisible'', text_new_xmin);...
+    set_param(par, ''xMax_nonvisible'', text_new_xmax);...
+    set_param(par, ''xDt_nonvisible'', text_new_xDt);...
+    set_param(par, ''xScale_nonvisible'', text_new_xScale);...
+    set_param(par, ''yDt_nonvisible'', text_new_yDt);...
+    set_param(par, ''yScale_nonvisible'', text_new_yScale);...
+    set_param(par, ''RndMeth_nonvisible'', text_new_RndMeth);...
+    [xData,yData] = fixpt_look1_func_approx(FuncStr, xmin, xmax, xDt,  ......
+                                             xScale, yDt, yScale, RndMeth,  ......
+                                             ErrMax, Nptsmax, Spacing,  ......
+                                             Recompute);...
+    set_param(par, ''xData'', mat2str(xData));...
+    set_param(par, ''yData'', mat2str(yData));...
+    set_param(par, ''xData_nonvisible'', mat2str(xData));...
+    set_param(par, ''yData_nonvisible'', mat2str(yData));...
+  endif...
+endif";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag1] = add_block (scsm, blk);
@@ -1066,7 +1209,8 @@ function scsm = subsystem_12 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Look-Up\nTable");
+   blk = set_block_ident (blk, "Look-Up...
+Table");
    blk = set_block_origin (blk, [270, 97]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -1086,56 +1230,100 @@ function scsm = subsystem_12 ()
    tmp_diag = subsystem_13 ();
    params = struct();
        params.yData.value = "yData";
-       params.yData.prompt = ;
+       params.yData.prompt = "";
        params.xData.value = "xData";
-       params.xData.prompt = ;
+       params.xData.prompt = "";
        params.yData_nonvisible.value = "yData_nonvisible";
-       params.yData_nonvisible.prompt = ;
+       params.yData_nonvisible.prompt = "";
        params.xData_nonvisible.value = "xData_nonvisible";
-       params.xData_nonvisible.prompt = ;
+       params.xData_nonvisible.prompt = "";
        params.Spacing_nonvisible.value = "Spacing_nonvisible";
-       params.Spacing_nonvisible.prompt = ;
+       params.Spacing_nonvisible.prompt = "";
        params.Nptsmax_nonvisible.value = "Nptsmax_nonvisible";
-       params.Nptsmax_nonvisible.prompt = ;
+       params.Nptsmax_nonvisible.prompt = "";
        params.ErrMax_nonvisible.value = "ErrMax_nonvisible";
-       params.ErrMax_nonvisible.prompt = ;
+       params.ErrMax_nonvisible.prompt = "";
        params.RndMeth_nonvisible.value = "RndMeth_nonvisible";
-       params.RndMeth_nonvisible.prompt = ;
+       params.RndMeth_nonvisible.prompt = "";
        params.yScale_nonvisible.value = "yScale_nonvisible";
-       params.yScale_nonvisible.prompt = ;
+       params.yScale_nonvisible.prompt = "";
        params.yDt_nonvisible.value = "yDt_nonvisible";
-       params.yDt_nonvisible.prompt = ;
+       params.yDt_nonvisible.prompt = "";
        params.xScale_nonvisible.value = "xScale_nonvisible";
-       params.xScale_nonvisible.prompt = ;
+       params.xScale_nonvisible.prompt = "";
        params.xDt_nonvisible.value = "xDt_nonvisible";
-       params.xDt_nonvisible.prompt = ;
+       params.xDt_nonvisible.prompt = "";
        params.xMax_nonvisible.value = "xMax_nonvisible";
-       params.xMax_nonvisible.prompt = ;
+       params.xMax_nonvisible.prompt = "";
        params.xMin_nonvisible.value = "xMin_nonvisible";
-       params.xMin_nonvisible.prompt = ;
+       params.xMin_nonvisible.prompt = "";
        params.Spacing.value = "Spacing";
-       params.Spacing.prompt = Simulink:masks:AllowedSpacingpow2evenOrunrestricteddefault_MP ;
+       params.Spacing.prompt = "Simulink:masks:AllowedSpacingpow2evenOrunrestricteddefault_MP ";
        params.Nptsmax.value = "Nptsmax";
-       params.Nptsmax.prompt = Simulink:masks:MaximumNumberOfBreakpoints_MP;
+       params.Nptsmax.prompt = "Simulink:masks:MaximumNumberOfBreakpoints_MP";
        params.ErrMax.value = "ErrMax";
-       params.ErrMax.prompt = Simulink:masks:MaximumWorstCaseApproximationError_MP;
+       params.ErrMax.prompt = "Simulink:masks:MaximumWorstCaseApproximationError_MP";
        params.RndMeth.value = "RndMeth";
-       params.RndMeth.prompt = Simulink:masks:RoundingMethodfloordefaultceilnearOrzero_MP ;
+       params.RndMeth.prompt = "Simulink:masks:RoundingMethodfloordefaultceilnearOrzero_MP ";
        params.yScale.value = "yScale";
-       params.yScale.prompt =  Simulink:masks:OutputScaling_MP;
+       params.yScale.prompt = " Simulink:masks:OutputScaling_MP";
        params.xScale.value = "xScale";
-       params.xScale.prompt = Simulink:masks:InputScaling_MP;
+       params.xScale.prompt = "Simulink:masks:InputScaling_MP";
        params.yDt.value = "yDt";
-       params.yDt.prompt = Simulink:masks:OutputDatatype_MP;
+       params.yDt.prompt = "Simulink:masks:OutputDatatype_MP";
        params.xDt.value = "xDt";
-       params.xDt.prompt = Simulink:masks:InputDatatype_MP;
+       params.xDt.prompt = "Simulink:masks:InputDatatype_MP";
        params.xmax.value = "xmax";
-       params.xmax.prompt = Simulink:masks:MaximumInputValueOfInterest_MP;
+       params.xmax.prompt = "Simulink:masks:MaximumInputValueOfInterest_MP";
        params.xmin.value = "xmin";
-       params.xmin.prompt = Simulink:masks:MinimumInputValueOfInterest_MP
+       params.xmin.prompt = "Simulink:masks:MinimumInputValueOfInterest_MP"
    blk = set_block_mask (blk, params, "MEGMA SqrtSetup");
    ctx = ...
-         "FuncStr = ''sqrt(x)'';\npar = get_param(gcb, ''parent'');\nRecompute = get_param(par, ''Recompute'');\nif strcmp(Recompute, ''Cache across different MATLAB sessions'')\n  Recompute = 3;\nendif\nif Recompute == 3\n  if !isequal(Spacing, Spacing_nonvisible) | ...\n      !isequal(Nptsmax, Nptsmax_nonvisible) | ...\n      !isequal(ErrMax, ErrMax_nonvisible) | !isequal(xmin, xMin_nonvisible) | ...\n      !isequal(xmax, xMax_nonvisible) | !isequal(xDt, xDt_nonvisible) | ...\n      !isequal(xScale, xScale_nonvisible) | !isequal(yDt, yDt_nonvisible) | ...\n      !isequal(yScale, yScale_nonvisible) | ...\n      !isequal(RndMeth, RndMeth_nonvisible) | ...\n      !isequal(xData, xData_nonvisible) | !isequal(yData, yData_nonvisible)\n    text_new_Spacing = get_param(par, ''Spacing'');\n    text_new_Nptsmax = get_param(par, ''Nptsmax'');\n    text_new_ErrMax = get_param(par, ''ErrMax'');\n    text_new_xmin = get_param(par, ''xmin'');\n    text_new_xmax = get_param(par, ''xmax'');\n    text_new_xDt = get_param(par, ''xDt'');\n    text_new_xScale = get_param(par, ''xScale'');\n    text_new_yDt = get_param(par, ''yDt'');\n    text_new_yScale = get_param(par, ''yScale'');\n    text_new_RndMeth = get_param(par, ''RndMeth'');\n    set_param(par, ''Spacing_nonvisible'', text_new_Spacing);\n    set_param(par, ''Nptsmax_nonvisible'', text_new_Nptsmax);\n    set_param(par, ''ErrMax_nonvisible'', text_new_ErrMax);\n    set_param(par, ''xMin_nonvisible'', text_new_xmin);\n    set_param(par, ''xMax_nonvisible'', text_new_xmax);\n    set_param(par, ''xDt_nonvisible'', text_new_xDt);\n    set_param(par, ''xScale_nonvisible'', text_new_xScale);\n    set_param(par, ''yDt_nonvisible'', text_new_yDt);\n    set_param(par, ''yScale_nonvisible'', text_new_yScale);\n    set_param(par, ''RndMeth_nonvisible'', text_new_RndMeth);\n    [xData,yData] = fixpt_look1_func_approx(FuncStr, xmin, xmax, xDt,  ...\n                                             xScale, yDt, yScale, RndMeth,  ...\n                                             ErrMax, Nptsmax, Spacing,  ...\n                                             Recompute);\n    set_param(par, ''xData'', mat2str(xData));\n    set_param(par, ''yData'', mat2str(yData));\n    set_param(par, ''xData_nonvisible'', mat2str(xData));\n    set_param(par, ''yData_nonvisible'', mat2str(yData));\n  endif\nendif";
+         "FuncStr = ''sqrt(x)'';...
+par = get_param(gcb, ''parent'');...
+Recompute = get_param(par, ''Recompute'');...
+if strcmp(Recompute, ''Cache across different MATLAB sessions'')...
+  Recompute = 3;...
+endif...
+if Recompute == 3...
+  if !isequal(Spacing, Spacing_nonvisible) | ......
+      !isequal(Nptsmax, Nptsmax_nonvisible) | ......
+      !isequal(ErrMax, ErrMax_nonvisible) | !isequal(xmin, xMin_nonvisible) | ......
+      !isequal(xmax, xMax_nonvisible) | !isequal(xDt, xDt_nonvisible) | ......
+      !isequal(xScale, xScale_nonvisible) | !isequal(yDt, yDt_nonvisible) | ......
+      !isequal(yScale, yScale_nonvisible) | ......
+      !isequal(RndMeth, RndMeth_nonvisible) | ......
+      !isequal(xData, xData_nonvisible) | !isequal(yData, yData_nonvisible)...
+    text_new_Spacing = get_param(par, ''Spacing'');...
+    text_new_Nptsmax = get_param(par, ''Nptsmax'');...
+    text_new_ErrMax = get_param(par, ''ErrMax'');...
+    text_new_xmin = get_param(par, ''xmin'');...
+    text_new_xmax = get_param(par, ''xmax'');...
+    text_new_xDt = get_param(par, ''xDt'');...
+    text_new_xScale = get_param(par, ''xScale'');...
+    text_new_yDt = get_param(par, ''yDt'');...
+    text_new_yScale = get_param(par, ''yScale'');...
+    text_new_RndMeth = get_param(par, ''RndMeth'');...
+    set_param(par, ''Spacing_nonvisible'', text_new_Spacing);...
+    set_param(par, ''Nptsmax_nonvisible'', text_new_Nptsmax);...
+    set_param(par, ''ErrMax_nonvisible'', text_new_ErrMax);...
+    set_param(par, ''xMin_nonvisible'', text_new_xmin);...
+    set_param(par, ''xMax_nonvisible'', text_new_xmax);...
+    set_param(par, ''xDt_nonvisible'', text_new_xDt);...
+    set_param(par, ''xScale_nonvisible'', text_new_xScale);...
+    set_param(par, ''yDt_nonvisible'', text_new_yDt);...
+    set_param(par, ''yScale_nonvisible'', text_new_yScale);...
+    set_param(par, ''RndMeth_nonvisible'', text_new_RndMeth);...
+    [xData,yData] = fixpt_look1_func_approx(FuncStr, xmin, xmax, xDt,  ......
+                                             xScale, yDt, yScale, RndMeth,  ......
+                                             ErrMax, Nptsmax, Spacing,  ......
+                                             Recompute);...
+    set_param(par, ''xData'', mat2str(xData));...
+    set_param(par, ''yData'', mat2str(yData));...
+    set_param(par, ''xData_nonvisible'', mat2str(xData));...
+    set_param(par, ''yData_nonvisible'', mat2str(yData));...
+  endif...
+endif";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag1] = add_block (scsm, blk);
@@ -1248,7 +1436,8 @@ function scsm = subsystem_14 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Look-Up\nTable");
+   blk = set_block_ident (blk, "Look-Up...
+Table");
    blk = set_block_origin (blk, [270, 97]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -1268,56 +1457,100 @@ function scsm = subsystem_14 ()
    tmp_diag = subsystem_15 ();
    params = struct();
        params.yData.value = "yData";
-       params.yData.prompt = ;
+       params.yData.prompt = "";
        params.xData.value = "xData";
-       params.xData.prompt = ;
+       params.xData.prompt = "";
        params.yData_nonvisible.value = "yData_nonvisible";
-       params.yData_nonvisible.prompt = ;
+       params.yData_nonvisible.prompt = "";
        params.xData_nonvisible.value = "xData_nonvisible";
-       params.xData_nonvisible.prompt = ;
+       params.xData_nonvisible.prompt = "";
        params.Spacing_nonvisible.value = "Spacing_nonvisible";
-       params.Spacing_nonvisible.prompt = ;
+       params.Spacing_nonvisible.prompt = "";
        params.Nptsmax_nonvisible.value = "Nptsmax_nonvisible";
-       params.Nptsmax_nonvisible.prompt = ;
+       params.Nptsmax_nonvisible.prompt = "";
        params.ErrMax_nonvisible.value = "ErrMax_nonvisible";
-       params.ErrMax_nonvisible.prompt = ;
+       params.ErrMax_nonvisible.prompt = "";
        params.RndMeth_nonvisible.value = "RndMeth_nonvisible";
-       params.RndMeth_nonvisible.prompt = ;
+       params.RndMeth_nonvisible.prompt = "";
        params.yScale_nonvisible.value = "yScale_nonvisible";
-       params.yScale_nonvisible.prompt = ;
+       params.yScale_nonvisible.prompt = "";
        params.yDt_nonvisible.value = "yDt_nonvisible";
-       params.yDt_nonvisible.prompt = ;
+       params.yDt_nonvisible.prompt = "";
        params.xScale_nonvisible.value = "xScale_nonvisible";
-       params.xScale_nonvisible.prompt = ;
+       params.xScale_nonvisible.prompt = "";
        params.xDt_nonvisible.value = "xDt_nonvisible";
-       params.xDt_nonvisible.prompt = ;
+       params.xDt_nonvisible.prompt = "";
        params.xMax_nonvisible.value = "xMax_nonvisible";
-       params.xMax_nonvisible.prompt = ;
+       params.xMax_nonvisible.prompt = "";
        params.xMin_nonvisible.value = "xMin_nonvisible";
-       params.xMin_nonvisible.prompt = ;
+       params.xMin_nonvisible.prompt = "";
        params.Spacing.value = "Spacing";
-       params.Spacing.prompt = Simulink:masks:AllowedSpacingpow2evenOrunrestricteddefault_MP ;
+       params.Spacing.prompt = "Simulink:masks:AllowedSpacingpow2evenOrunrestricteddefault_MP ";
        params.Nptsmax.value = "Nptsmax";
-       params.Nptsmax.prompt = Simulink:masks:MaximumNumberOfBreakpoints_MP;
+       params.Nptsmax.prompt = "Simulink:masks:MaximumNumberOfBreakpoints_MP";
        params.ErrMax.value = "ErrMax";
-       params.ErrMax.prompt = Simulink:masks:MaximumWorstCaseApproximationError_MP;
+       params.ErrMax.prompt = "Simulink:masks:MaximumWorstCaseApproximationError_MP";
        params.RndMeth.value = "RndMeth";
-       params.RndMeth.prompt = Simulink:masks:RoundingMethodfloordefaultceilnearOrzero_MP ;
+       params.RndMeth.prompt = "Simulink:masks:RoundingMethodfloordefaultceilnearOrzero_MP ";
        params.yScale.value = "yScale";
-       params.yScale.prompt =  Simulink:masks:OutputScaling_MP;
+       params.yScale.prompt = " Simulink:masks:OutputScaling_MP";
        params.xScale.value = "xScale";
-       params.xScale.prompt = Simulink:masks:InputScaling_MP;
+       params.xScale.prompt = "Simulink:masks:InputScaling_MP";
        params.yDt.value = "yDt";
-       params.yDt.prompt = Simulink:masks:OutputDatatype_MP;
+       params.yDt.prompt = "Simulink:masks:OutputDatatype_MP";
        params.xDt.value = "xDt";
-       params.xDt.prompt = Simulink:masks:InputDatatype_MP;
+       params.xDt.prompt = "Simulink:masks:InputDatatype_MP";
        params.xmax.value = "xmax";
-       params.xmax.prompt = Simulink:masks:MaximumInputValueOfInterest_MP;
+       params.xmax.prompt = "Simulink:masks:MaximumInputValueOfInterest_MP";
        params.xmin.value = "xmin";
-       params.xmin.prompt = Simulink:masks:MinimumInputValueOfInterest_MP
+       params.xmin.prompt = "Simulink:masks:MinimumInputValueOfInterest_MP"
    blk = set_block_mask (blk, params, "MEGMA TangentSetup");
    ctx = ...
-         "FuncStr = ''tan(x)'';\npar = get_param(gcb, ''parent'');\nRecompute = get_param(par, ''Recompute'');\nif strcmp(Recompute, ''Cache across different MATLAB sessions'')\n  Recompute = 3;\nendif\nif Recompute == 3\n  if !isequal(Spacing, Spacing_nonvisible) | ...\n      !isequal(Nptsmax, Nptsmax_nonvisible) | ...\n      !isequal(ErrMax, ErrMax_nonvisible) | !isequal(xmin, xMin_nonvisible) | ...\n      !isequal(xmax, xMax_nonvisible) | !isequal(xDt, xDt_nonvisible) | ...\n      !isequal(xScale, xScale_nonvisible) | !isequal(yDt, yDt_nonvisible) | ...\n      !isequal(yScale, yScale_nonvisible) | ...\n      !isequal(RndMeth, RndMeth_nonvisible) | ...\n      !isequal(xData, xData_nonvisible) | !isequal(yData, yData_nonvisible)\n    text_new_Spacing = get_param(par, ''Spacing'');\n    text_new_Nptsmax = get_param(par, ''Nptsmax'');\n    text_new_ErrMax = get_param(par, ''ErrMax'');\n    text_new_xmin = get_param(par, ''xmin'');\n    text_new_xmax = get_param(par, ''xmax'');\n    text_new_xDt = get_param(par, ''xDt'');\n    text_new_xScale = get_param(par, ''xScale'');\n    text_new_yDt = get_param(par, ''yDt'');\n    text_new_yScale = get_param(par, ''yScale'');\n    text_new_RndMeth = get_param(par, ''RndMeth'');\n    set_param(par, ''Spacing_nonvisible'', text_new_Spacing);\n    set_param(par, ''Nptsmax_nonvisible'', text_new_Nptsmax);\n    set_param(par, ''ErrMax_nonvisible'', text_new_ErrMax);\n    set_param(par, ''xMin_nonvisible'', text_new_xmin);\n    set_param(par, ''xMax_nonvisible'', text_new_xmax);\n    set_param(par, ''xDt_nonvisible'', text_new_xDt);\n    set_param(par, ''xScale_nonvisible'', text_new_xScale);\n    set_param(par, ''yDt_nonvisible'', text_new_yDt);\n    set_param(par, ''yScale_nonvisible'', text_new_yScale);\n    set_param(par, ''RndMeth_nonvisible'', text_new_RndMeth);\n    [xData,yData] = fixpt_look1_func_approx(FuncStr, xmin, xmax, xDt,  ...\n                                             xScale, yDt, yScale, RndMeth,  ...\n                                             ErrMax, Nptsmax, Spacing,  ...\n                                             Recompute);\n    set_param(par, ''xData'', mat2str(xData));\n    set_param(par, ''yData'', mat2str(yData));\n    set_param(par, ''xData_nonvisible'', mat2str(xData));\n    set_param(par, ''yData_nonvisible'', mat2str(yData));\n  endif\nendif";
+         "FuncStr = ''tan(x)'';...
+par = get_param(gcb, ''parent'');...
+Recompute = get_param(par, ''Recompute'');...
+if strcmp(Recompute, ''Cache across different MATLAB sessions'')...
+  Recompute = 3;...
+endif...
+if Recompute == 3...
+  if !isequal(Spacing, Spacing_nonvisible) | ......
+      !isequal(Nptsmax, Nptsmax_nonvisible) | ......
+      !isequal(ErrMax, ErrMax_nonvisible) | !isequal(xmin, xMin_nonvisible) | ......
+      !isequal(xmax, xMax_nonvisible) | !isequal(xDt, xDt_nonvisible) | ......
+      !isequal(xScale, xScale_nonvisible) | !isequal(yDt, yDt_nonvisible) | ......
+      !isequal(yScale, yScale_nonvisible) | ......
+      !isequal(RndMeth, RndMeth_nonvisible) | ......
+      !isequal(xData, xData_nonvisible) | !isequal(yData, yData_nonvisible)...
+    text_new_Spacing = get_param(par, ''Spacing'');...
+    text_new_Nptsmax = get_param(par, ''Nptsmax'');...
+    text_new_ErrMax = get_param(par, ''ErrMax'');...
+    text_new_xmin = get_param(par, ''xmin'');...
+    text_new_xmax = get_param(par, ''xmax'');...
+    text_new_xDt = get_param(par, ''xDt'');...
+    text_new_xScale = get_param(par, ''xScale'');...
+    text_new_yDt = get_param(par, ''yDt'');...
+    text_new_yScale = get_param(par, ''yScale'');...
+    text_new_RndMeth = get_param(par, ''RndMeth'');...
+    set_param(par, ''Spacing_nonvisible'', text_new_Spacing);...
+    set_param(par, ''Nptsmax_nonvisible'', text_new_Nptsmax);...
+    set_param(par, ''ErrMax_nonvisible'', text_new_ErrMax);...
+    set_param(par, ''xMin_nonvisible'', text_new_xmin);...
+    set_param(par, ''xMax_nonvisible'', text_new_xmax);...
+    set_param(par, ''xDt_nonvisible'', text_new_xDt);...
+    set_param(par, ''xScale_nonvisible'', text_new_xScale);...
+    set_param(par, ''yDt_nonvisible'', text_new_yDt);...
+    set_param(par, ''yScale_nonvisible'', text_new_yScale);...
+    set_param(par, ''RndMeth_nonvisible'', text_new_RndMeth);...
+    [xData,yData] = fixpt_look1_func_approx(FuncStr, xmin, xmax, xDt,  ......
+                                             xScale, yDt, yScale, RndMeth,  ......
+                                             ErrMax, Nptsmax, Spacing,  ......
+                                             Recompute);...
+    set_param(par, ''xData'', mat2str(xData));...
+    set_param(par, ''yData'', mat2str(yData));...
+    set_param(par, ''xData_nonvisible'', mat2str(xData));...
+    set_param(par, ''yData_nonvisible'', mat2str(yData));...
+  endif...
+endif";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag1] = add_block (scsm, blk);
@@ -1359,7 +1592,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Configurable\nSubsystem");
+   blk = set_block_ident (blk, "Configurable...
+Subsystem");
    blk = set_block_origin (blk, [20, 531]);
    blk = set_block_size (blk, [60, 60]);
    blk = set_block_theta (blk, 0);
@@ -1374,7 +1608,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Configurable\nSubsystem1");
+   blk = set_block_ident (blk, "Configurable...
+Subsystem1");
    blk = set_block_origin (blk, [130, 531]);
    blk = set_block_size (blk, [60, 60]);
    blk = set_block_theta (blk, 0);
@@ -1389,7 +1624,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Configurable\nSubsystem2");
+   blk = set_block_ident (blk, "Configurable...
+Subsystem2");
    blk = set_block_origin (blk, [240, 531]);
    blk = set_block_size (blk, [60, 60]);
    blk = set_block_theta (blk, 0);
@@ -1404,7 +1640,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Configurable\nSubsystem3");
+   blk = set_block_ident (blk, "Configurable...
+Subsystem3");
    blk = set_block_origin (blk, [20, 421]);
    blk = set_block_size (blk, [60, 60]);
    blk = set_block_theta (blk, 0);
@@ -1419,7 +1656,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Configurable\nSubsystem4");
+   blk = set_block_ident (blk, "Configurable...
+Subsystem4");
    blk = set_block_origin (blk, [130, 421]);
    blk = set_block_size (blk, [60, 60]);
    blk = set_block_theta (blk, 0);
@@ -1440,7 +1678,498 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_6 ();
    params = struct();
-       params.yData.value = "[1,2,3]";
-       params.yData.prompt = ;
-       params.xData.value = "[1,2,3]";
-       params.xData.prompt = ;
+       params.yData.value = "[1 2 3]";
+       params.yData.prompt = "";
+       params.xData.value = "[1 2 3]";
+       params.xData.prompt = "";
+       params.Recompute.value = "Compute always";
+       params.Recompute.prompt = "Simulink:masks:LookupTableBreakpoints_MP";
+       params.yData_nonvisible.value = "[]";
+       params.yData_nonvisible.prompt = "";
+       params.xData_nonvisible.value = "[]";
+       params.xData_nonvisible.prompt = "";
+       params.Spacing_nonvisible.value = "[]";
+       params.Spacing_nonvisible.prompt = "";
+       params.Nptsmax_nonvisible.value = "[]";
+       params.Nptsmax_nonvisible.prompt = "";
+       params.ErrMax_nonvisible.value = "[]";
+       params.ErrMax_nonvisible.prompt = "";
+       params.RndMeth_nonvisible.value = "[]";
+       params.RndMeth_nonvisible.prompt = "";
+       params.yScale_nonvisible.value = "[]";
+       params.yScale_nonvisible.prompt = "";
+       params.yDt_nonvisible.value = "[]";
+       params.yDt_nonvisible.prompt = "";
+       params.xScale_nonvisible.value = "[]";
+       params.xScale_nonvisible.prompt = "";
+       params.xDt_nonvisible.value = "[]";
+       params.xDt_nonvisible.prompt = "";
+       params.xMax_nonvisible.value = "[]";
+       params.xMax_nonvisible.prompt = "";
+       params.xMin_nonvisible.value = "[]";
+       params.xMin_nonvisible.prompt = "";
+       params.Spacing.value = "''pow2''";
+       params.Spacing.prompt = "Simulink:masks:AllowedSpacingpow2evenOrunrestricteddefault_MP";
+       params.Nptsmax.value = "[]";
+       params.Nptsmax.prompt = "Simulink:masks:MaximumNumberOfBreakpoints_MP";
+       params.ErrMax.value = "0.01";
+       params.ErrMax.prompt = "Simulink:masks:MaximumWorstCaseApproximationError_MP";
+       params.RndMeth.value = "''floor''";
+       params.RndMeth.prompt = "Simulink:masks:RoundingMethodfloordefaultceilnearOrzero_MP";
+       params.yScale.value = "2^-5";
+       params.yScale.prompt = "Simulink:masks:OutputScaling_MP";
+       params.xScale.value = "2^-5";
+       params.xScale.prompt = "Simulink:masks:InputScaling_MP";
+       params.yDt.value = "sfix(16)";
+       params.yDt.prompt = "Simulink:masks:OutputDatatype_MP";
+       params.xDt.value = "sfix(16)";
+       params.xDt.prompt = "Simulink:masks:InputDatatype_MP";
+       params.xmax.value = "2*pi";
+       params.xmax.prompt = "Simulink:masks:MaximumInputValueOfInterest_MP";
+       params.xmin.value = "0";
+       params.xmin.prompt = "Simulink:masks:MinimumInputValueOfInterest_MP"
+   blk = set_block_mask (blk, params, "Simulink:masks:MEGMAFixedPointCosine_MD");
+   ctx = ...
+         "FuncStr = ''cos(x)'';...
+if Recompute != 3...
+  [xData,yData] = fixpt_look1_func_approx(FuncStr, xmin, xmax, xDt, xScale,  ......
+                                           yDt, yScale, RndMeth, ErrMax,  ......
+                                           Nptsmax, Spacing, Recompute);...
+endif";
+   tmp_diag = set_diagram_context (tmp_diag, ctx);
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag4] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 1);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Exponent");
+   blk = set_block_origin (blk, [20, 201]);
+   blk = set_block_size (blk, [60, 60]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_8 ();
+   params = struct();
+       params.yData.value = "[1 2 3]";
+       params.yData.prompt = "";
+       params.xData.value = "[1 2 3]";
+       params.xData.prompt = "";
+       params.Recompute.value = "Compute always";
+       params.Recompute.prompt = "Simulink:masks:LookupTableBreakpoints_MP";
+       params.yData_nonvisible.value = "[]";
+       params.yData_nonvisible.prompt = "";
+       params.xData_nonvisible.value = "[]";
+       params.xData_nonvisible.prompt = "";
+       params.Spacing_nonvisible.value = "[]";
+       params.Spacing_nonvisible.prompt = "";
+       params.Nptsmax_nonvisible.value = "[]";
+       params.Nptsmax_nonvisible.prompt = "";
+       params.ErrMax_nonvisible.value = "[]";
+       params.ErrMax_nonvisible.prompt = "";
+       params.RndMeth_nonvisible.value = "[]";
+       params.RndMeth_nonvisible.prompt = "";
+       params.yScale_nonvisible.value = "[]";
+       params.yScale_nonvisible.prompt = "";
+       params.yDt_nonvisible.value = "[]";
+       params.yDt_nonvisible.prompt = "";
+       params.xScale_nonvisible.value = "[]";
+       params.xScale_nonvisible.prompt = "";
+       params.xDt_nonvisible.value = "[]";
+       params.xDt_nonvisible.prompt = "";
+       params.xMax_nonvisible.value = "[]";
+       params.xMax_nonvisible.prompt = "";
+       params.xMin_nonvisible.value = "[]";
+       params.xMin_nonvisible.prompt = "";
+       params.Spacing.value = "''pow2''";
+       params.Spacing.prompt = "Simulink:masks:AllowedSpacingpow2evenOrunrestricteddefault_MP";
+       params.Nptsmax.value = "[]";
+       params.Nptsmax.prompt = "Simulink:masks:MaximumNumberOfBreakpoints_MP";
+       params.ErrMax.value = "0.01";
+       params.ErrMax.prompt = "Simulink:masks:MaximumWorstCaseApproximationError_MP";
+       params.RndMeth.value = "''floor''";
+       params.RndMeth.prompt = "Simulink:masks:RoundingMethodfloordefaultceilnearOrzero_MP";
+       params.yScale.value = "2^-5";
+       params.yScale.prompt = "Simulink:masks:OutputScaling_MP";
+       params.xScale.value = "2^-5";
+       params.xScale.prompt = "Simulink:masks:InputScaling_MP";
+       params.yDt.value = "sfix(16)";
+       params.yDt.prompt = "Simulink:masks:OutputDatatype_MP";
+       params.xDt.value = "sfix(16)";
+       params.xDt.prompt = "Simulink:masks:InputDatatype_MP";
+       params.xmax.value = "2*pi";
+       params.xmax.prompt = "Simulink:masks:MaximumInputValueOfInterest_MP";
+       params.xmin.value = "0";
+       params.xmin.prompt = "Simulink:masks:MinimumInputValueOfInterest_MP"
+   blk = set_block_mask (blk, params, "Simulink:masks:MEGMAFixedPointExponent_MD");
+   ctx = ...
+         "FuncStr = ''exp(x)'';...
+if Recompute != 3...
+  [xData,yData] = fixpt_look1_func_approx(FuncStr, xmin, xmax, xDt, xScale,  ......
+                                           yDt, yScale, RndMeth, ErrMax,  ......
+                                           Nptsmax, Spacing, Recompute);...
+endif";
+   tmp_diag = set_diagram_context (tmp_diag, ctx);
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag5] = add_block (scsm, blk);
+   blk = instantiate_block ("TrigFun");
+   params = struct();
+       params.fun = "cos";
+   blk = set_block_parameters (blk, params);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 1);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Floating point...
+Cosine");
+   blk = set_block_origin (blk, [130, 91]);
+   blk = set_block_size (blk, [60, 60]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag6] = add_block (scsm, blk);
+   blk = instantiate_block ("EXPBLK_m");
+   params = struct();
+       params.a = "exp(0)";
+   blk = set_block_parameters (blk, params);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 1);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Floating point...
+Exponent");
+   blk = set_block_origin (blk, [460, 91]);
+   blk = set_block_size (blk, [60, 60]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag7] = add_block (scsm, blk);
+   blk = instantiate_block ("TrigFun");
+   params = struct();
+       params.fun = "sin";
+   blk = set_block_parameters (blk, params);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 1);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Floating point...
+Sine");
+   blk = set_block_origin (blk, [20, 91]);
+   blk = set_block_size (blk, [60, 60]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag8] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_icon_text (blk, "Math?");
+   scsm1 = instantiate_diagram ();
+   scsm1 = set_diagram_name (scsm1, "Math");
+   ctx = ...
+         [// OutputSignalType = "auto";
+         // OutMax = "[]";
+         // SampleTime = "-1";
+         // OutDataTypeStr = "Inherit: Same as first input";
+         // SaturateOnIntegerOverflow = "1";
+         // OutMin = "[]";
+         // Operator = "sqrt";
+         // LockScale = "0";
+         // RndMeth = "Floor"];
+   scsm1 = set_diagram_context (scsm1, ctx);
+   blk1 = instantiate_block ("IN_f");
+   params = struct();
+       params.prt = "1";
+       params.otsz = "-1";
+       params.ot = "-1";
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [10, 10]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag9] = add_block (scsm1, blk1);
+   blk1 = instantiate_block ("OUT_f");
+   params = struct();
+       params.prt = "1";
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [450, 10]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag10] = add_block (scsm1, blk1);
+   blk = fill_super_block (blk, scsm1);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 1);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Floating point...
+sqrt");
+   blk = set_block_origin (blk, [350, 91]);
+   blk = set_block_size (blk, [60, 60]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag9] = add_block (scsm, blk);
+   blk = instantiate_block ("TrigFun");
+   params = struct();
+       params.fun = "tan";
+   blk = set_block_parameters (blk, params);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 1);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Floating point...
+tangent");
+   blk = set_block_origin (blk, [240, 91]);
+   blk = set_block_size (blk, [60, 60]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag10] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 1);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Sine");
+   blk = set_block_origin (blk, [20, 311]);
+   blk = set_block_size (blk, [60, 60]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_10 ();
+   params = struct();
+       params.yData.value = "[1 2 3]";
+       params.yData.prompt = "";
+       params.xData.value = "[1 2 3]";
+       params.xData.prompt = "";
+       params.Recompute.value = "Compute always";
+       params.Recompute.prompt = "Simulink:masks:LookupTableBreakpoints_MP";
+       params.yData_nonvisible.value = "[]";
+       params.yData_nonvisible.prompt = "";
+       params.xData_nonvisible.value = "[]";
+       params.xData_nonvisible.prompt = "";
+       params.Spacing_nonvisible.value = "[]";
+       params.Spacing_nonvisible.prompt = "";
+       params.Nptsmax_nonvisible.value = "[]";
+       params.Nptsmax_nonvisible.prompt = "";
+       params.ErrMax_nonvisible.value = "[]";
+       params.ErrMax_nonvisible.prompt = "";
+       params.RndMeth_nonvisible.value = "[]";
+       params.RndMeth_nonvisible.prompt = "";
+       params.yScale_nonvisible.value = "[]";
+       params.yScale_nonvisible.prompt = "";
+       params.yDt_nonvisible.value = "[]";
+       params.yDt_nonvisible.prompt = "";
+       params.xScale_nonvisible.value = "[]";
+       params.xScale_nonvisible.prompt = "";
+       params.xDt_nonvisible.value = "[]";
+       params.xDt_nonvisible.prompt = "";
+       params.xMax_nonvisible.value = "[]";
+       params.xMax_nonvisible.prompt = "";
+       params.xMin_nonvisible.value = "[]";
+       params.xMin_nonvisible.prompt = "";
+       params.Spacing.value = "''pow2''";
+       params.Spacing.prompt = "Simulink:masks:AllowedSpacingpow2evenOrunrestricteddefault_MP";
+       params.Nptsmax.value = "[]";
+       params.Nptsmax.prompt = "Simulink:masks:MaximumNumberOfBreakpoints_MP";
+       params.ErrMax.value = "0.01";
+       params.ErrMax.prompt = "Simulink:masks:MaximumWorstCaseApproximationError_MP";
+       params.RndMeth.value = "''floor''";
+       params.RndMeth.prompt = "Simulink:masks:RoundingMethodfloordefaultceilnearOrzero_MP";
+       params.yScale.value = "2^-5";
+       params.yScale.prompt = "Simulink:masks:OutputScaling_MP";
+       params.xScale.value = "2^-5";
+       params.xScale.prompt = "Simulink:masks:InputScaling_MP";
+       params.yDt.value = "sfix(16)";
+       params.yDt.prompt = "Simulink:masks:OutputDatatype_MP";
+       params.xDt.value = "sfix(16)";
+       params.xDt.prompt = "Simulink:masks:InputDatatype_MP";
+       params.xmax.value = "2*pi";
+       params.xmax.prompt = "Simulink:masks:MaximumInputValueOfInterest_MP";
+       params.xmin.value = "0";
+       params.xmin.prompt = "Simulink:masks:MinimumInputValueOfInterest_MP"
+   blk = set_block_mask (blk, params, "Simulink:masks:MEGMAFixedPointSine_MD");
+   ctx = ...
+         "FuncStr = ''sin(x)'';...
+if Recompute != 3...
+  [xData,yData] = fixpt_look1_func_approx(FuncStr, xmin, xmax, xDt, xScale,  ......
+                                           yDt, yScale, RndMeth, ErrMax,  ......
+                                           Nptsmax, Spacing, Recompute);...
+endif";
+   tmp_diag = set_diagram_context (tmp_diag, ctx);
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag11] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 1);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Sqrt");
+   blk = set_block_origin (blk, [130, 201]);
+   blk = set_block_size (blk, [60, 60]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_12 ();
+   params = struct();
+       params.yData.value = "[1 2 3]";
+       params.yData.prompt = "";
+       params.xData.value = "[1 2 3]";
+       params.xData.prompt = "";
+       params.Recompute.value = "Compute always";
+       params.Recompute.prompt = "Simulink:masks:LookupTableBreakpoints_MP";
+       params.yData_nonvisible.value = "[]";
+       params.yData_nonvisible.prompt = "";
+       params.xData_nonvisible.value = "[]";
+       params.xData_nonvisible.prompt = "";
+       params.Spacing_nonvisible.value = "[]";
+       params.Spacing_nonvisible.prompt = "";
+       params.Nptsmax_nonvisible.value = "[]";
+       params.Nptsmax_nonvisible.prompt = "";
+       params.ErrMax_nonvisible.value = "[]";
+       params.ErrMax_nonvisible.prompt = "";
+       params.RndMeth_nonvisible.value = "[]";
+       params.RndMeth_nonvisible.prompt = "";
+       params.yScale_nonvisible.value = "[]";
+       params.yScale_nonvisible.prompt = "";
+       params.yDt_nonvisible.value = "[]";
+       params.yDt_nonvisible.prompt = "";
+       params.xScale_nonvisible.value = "[]";
+       params.xScale_nonvisible.prompt = "";
+       params.xDt_nonvisible.value = "[]";
+       params.xDt_nonvisible.prompt = "";
+       params.xMax_nonvisible.value = "[]";
+       params.xMax_nonvisible.prompt = "";
+       params.xMin_nonvisible.value = "[]";
+       params.xMin_nonvisible.prompt = "";
+       params.Spacing.value = "''pow2''";
+       params.Spacing.prompt = "Simulink:masks:AllowedSpacingpow2evenOrunrestricteddefault_MP";
+       params.Nptsmax.value = "[]";
+       params.Nptsmax.prompt = "Simulink:masks:MaximumNumberOfBreakpoints_MP";
+       params.ErrMax.value = "0.01";
+       params.ErrMax.prompt = "Simulink:masks:MaximumWorstCaseApproximationError_MP";
+       params.RndMeth.value = "''floor''";
+       params.RndMeth.prompt = "Simulink:masks:RoundingMethodfloordefaultceilnearOrzero_MP";
+       params.yScale.value = "2^-5";
+       params.yScale.prompt = "Simulink:masks:OutputScaling_MP";
+       params.xScale.value = "2^-5";
+       params.xScale.prompt = "Simulink:masks:InputScaling_MP";
+       params.yDt.value = "sfix(16)";
+       params.yDt.prompt = "Simulink:masks:OutputDatatype_MP";
+       params.xDt.value = "sfix(16)";
+       params.xDt.prompt = "Simulink:masks:InputDatatype_MP";
+       params.xmax.value = "2*pi";
+       params.xmax.prompt = "Simulink:masks:MaximumInputValueOfInterest_MP";
+       params.xmin.value = "0";
+       params.xmin.prompt = "Simulink:masks:MinimumInputValueOfInterest_MP"
+   blk = set_block_mask (blk, params, "Simulink:masks:MEGMAFixedPointSqrt_MD");
+   ctx = ...
+         "FuncStr = ''sqrt(x)'';...
+if Recompute != 3...
+  [xData,yData] = fixpt_look1_func_approx(FuncStr, xmin, xmax, xDt, xScale,  ......
+                                           yDt, yScale, RndMeth, ErrMax,  ......
+                                           Nptsmax, Spacing, Recompute);...
+endif";
+   tmp_diag = set_diagram_context (tmp_diag, ctx);
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag12] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 1);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Tangent");
+   blk = set_block_origin (blk, [240, 311]);
+   blk = set_block_size (blk, [60, 60]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_14 ();
+   params = struct();
+       params.yData.value = "[1 2 3]";
+       params.yData.prompt = "";
+       params.xData.value = "[1 2 3]";
+       params.xData.prompt = "";
+       params.Recompute.value = "Compute always";
+       params.Recompute.prompt = "Simulink:masks:LookupTableBreakpoints_MP";
+       params.yData_nonvisible.value = "[]";
+       params.yData_nonvisible.prompt = "";
+       params.xData_nonvisible.value = "[]";
+       params.xData_nonvisible.prompt = "";
+       params.Spacing_nonvisible.value = "[]";
+       params.Spacing_nonvisible.prompt = "";
+       params.Nptsmax_nonvisible.value = "[]";
+       params.Nptsmax_nonvisible.prompt = "";
+       params.ErrMax_nonvisible.value = "[]";
+       params.ErrMax_nonvisible.prompt = "";
+       params.RndMeth_nonvisible.value = "[]";
+       params.RndMeth_nonvisible.prompt = "";
+       params.yScale_nonvisible.value = "[]";
+       params.yScale_nonvisible.prompt = "";
+       params.yDt_nonvisible.value = "[]";
+       params.yDt_nonvisible.prompt = "";
+       params.xScale_nonvisible.value = "[]";
+       params.xScale_nonvisible.prompt = "";
+       params.xDt_nonvisible.value = "[]";
+       params.xDt_nonvisible.prompt = "";
+       params.xMax_nonvisible.value = "[]";
+       params.xMax_nonvisible.prompt = "";
+       params.xMin_nonvisible.value = "[]";
+       params.xMin_nonvisible.prompt = "";
+       params.Spacing.value = "''pow2''";
+       params.Spacing.prompt = "Simulink:masks:AllowedSpacingpow2evenOrunrestricteddefault_MP";
+       params.Nptsmax.value = "[]";
+       params.Nptsmax.prompt = "Simulink:masks:MaximumNumberOfBreakpoints_MP";
+       params.ErrMax.value = "0.01";
+       params.ErrMax.prompt = "Simulink:masks:MaximumWorstCaseApproximationError_MP";
+       params.RndMeth.value = "''floor''";
+       params.RndMeth.prompt = "Simulink:masks:RoundingMethodfloordefaultceilnearOrzero_MP";
+       params.yScale.value = "2^-5";
+       params.yScale.prompt = "Simulink:masks:OutputScaling_MP";
+       params.xScale.value = "2^-5";
+       params.xScale.prompt = "Simulink:masks:InputScaling_MP";
+       params.yDt.value = "sfix(16)";
+       params.yDt.prompt = "Simulink:masks:OutputDatatype_MP";
+       params.xDt.value = "sfix(16)";
+       params.xDt.prompt = "Simulink:masks:InputDatatype_MP";
+       params.xmax.value = "2*pi";
+       params.xmax.prompt = "Simulink:masks:MaximumInputValueOfInterest_MP";
+       params.xmin.value = "0";
+       params.xmin.prompt = "Simulink:masks:MinimumInputValueOfInterest_MP"
+   blk = set_block_mask (blk, params, "Simulink:masks:MEGMAFixedPointTangent_MD");
+   ctx = ...
+         "FuncStr = ''tan(x)'';...
+if Recompute != 3...
+  [xData,yData] = fixpt_look1_func_approx(FuncStr, xmin, xmax, xDt, xScale,  ......
+                                           yDt, yScale, RndMeth, ErrMax,  ......
+                                           Nptsmax, Spacing, Recompute);...
+endif";
+   tmp_diag = set_diagram_context (tmp_diag, ctx);
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag13] = add_block (scsm, blk);
+   blk = instantiate_block ("TEXT_f");
+   blk = set_block_origin (blk, [244, 613]);
+   params = struct();
+       params.txt = "Copyright 1994-2011 The MathWorks, Inc.";
+       params.font = "2";
+       params.siz = "4";
+   blk = set_block_parameters (blk, params);
+   [scsm, block_tag14] = add_block (scsm, blk);
+
+endfunction;
+fixpt_megmaFuncBlkhidden1 = subsystem_0 ();
+fixpt_megmaFuncBlkhidden1 = set_final_time (fixpt_megmaFuncBlkhidden1, "10.0");
+tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
+fixpt_megmaFuncBlkhidden1 = set_solver_parameters (fixpt_megmaFuncBlkhidden1, tol);
+wks = ...
+      ["_final_simulation_time = 10.0"];
+fixpt_megmaFuncBlkhidden1 = set_model_workspace (fixpt_megmaFuncBlkhidden1, wks);
+
+fixpt_megmaFuncBlkhidden1 = evaluate_model (fixpt_megmaFuncBlkhidden1, %scicos_context);
+
+scsm = fixpt_megmaFuncBlkhidden1;

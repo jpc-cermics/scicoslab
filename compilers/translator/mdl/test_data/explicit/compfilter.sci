@@ -246,7 +246,7 @@ compfilter = set_final_time (compfilter, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode5"; "auto" ];
 compfilter = set_solver_parameters (compfilter, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 compfilter = set_model_workspace (compfilter, wks);
 
 compfilter = evaluate_model (compfilter, %scicos_context);

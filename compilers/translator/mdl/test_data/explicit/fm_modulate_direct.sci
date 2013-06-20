@@ -218,7 +218,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [296, 328]);
    params = struct();
-       params.txt = "''FM modulator direct method''";
+       params.txt = "FM modulator direct method";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -226,7 +226,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [297, 307]);
    params = struct();
-       params.txt = "''By Nasser M. Abbasi''";
+       params.txt = "By Nasser M. Abbasi";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -238,7 +238,7 @@ fm_modulate_direct = set_final_time (fm_modulate_direct, "0.08");
 tol = [ "auto"; "1e-3"; "auto"; "0.08"; "0"; "ode45"; "auto" ];
 fm_modulate_direct = set_solver_parameters (fm_modulate_direct, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 0.08"];
+      ["_final_simulation_time = 0.08"];
 fm_modulate_direct = set_model_workspace (fm_modulate_direct, wks);
 
 fm_modulate_direct = evaluate_model (fm_modulate_direct, %scicos_context);

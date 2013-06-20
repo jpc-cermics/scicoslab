@@ -186,7 +186,7 @@ const_chain = set_final_time (const_chain, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "VariableStepDiscrete"; "auto" ];
 const_chain = set_solver_parameters (const_chain, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 const_chain = set_model_workspace (const_chain, wks);
 
 const_chain = evaluate_model (const_chain, %scicos_context);

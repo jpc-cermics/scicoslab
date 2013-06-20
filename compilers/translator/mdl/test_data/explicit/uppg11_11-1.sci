@@ -82,7 +82,7 @@ uppg11_11 = set_final_time (uppg11_11, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode1"; "auto" ];
 uppg11_11 = set_solver_parameters (uppg11_11, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 uppg11_11 = set_model_workspace (uppg11_11, wks);
 
 uppg11_11 = evaluate_model (uppg11_11, %scicos_context);

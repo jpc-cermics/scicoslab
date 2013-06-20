@@ -490,7 +490,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("EXPRESSION");
    params = struct();
        params.%nin = "1";
-       params.%exx = "u / 2";
+       params.%exx = "u/2";
        params.%usenz = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -586,7 +586,7 @@ ihsan = set_final_time (ihsan, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 ihsan = set_solver_parameters (ihsan, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 ihsan = set_model_workspace (ihsan, wks);
 
 ihsan = evaluate_model (ihsan, %scicos_context);

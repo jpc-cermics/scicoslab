@@ -350,7 +350,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Relational\nOperator");
+   blk = set_block_ident (blk, "Relational...
+Operator");
    blk = set_block_origin (blk, [385, 651]);
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);
@@ -425,7 +426,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Relational\nOperator1");
+   blk = set_block_ident (blk, "Relational...
+Operator1");
    blk = set_block_origin (blk, [385, 506]);
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);
@@ -500,7 +502,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Relational\nOperator2");
+   blk = set_block_ident (blk, "Relational...
+Operator2");
    blk = set_block_origin (blk, [385, 371]);
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);
@@ -575,7 +578,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Relational\nOperator3");
+   blk = set_block_ident (blk, "Relational...
+Operator3");
    blk = set_block_origin (blk, [385, 241]);
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);
@@ -650,7 +654,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Relational\nOperator4");
+   blk = set_block_ident (blk, "Relational...
+Operator4");
    blk = set_block_origin (blk, [385, 96]);
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);
@@ -677,7 +682,7 @@ Rel_op = set_final_time (Rel_op, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 Rel_op = set_solver_parameters (Rel_op, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 Rel_op = set_model_workspace (Rel_op, wks);
 
 Rel_op = evaluate_model (Rel_op, %scicos_context);

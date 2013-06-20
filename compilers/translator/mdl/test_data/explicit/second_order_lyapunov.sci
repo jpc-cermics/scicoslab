@@ -96,7 +96,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Check Dynamic \nUpper Bound");
+   blk = set_block_ident (blk, "Check Dynamic ...
+Upper Bound");
    blk = set_block_origin (blk, [600, 291]);
    blk = set_block_size (blk, [100, 49]);
    blk = set_block_theta (blk, 0);
@@ -421,7 +422,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Transport\nDelay");
+   blk = set_block_ident (blk, "Transport...
+Delay");
    blk = set_block_origin (blk, [440, 338]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -471,7 +473,7 @@ second_order_lyapunov = set_final_time (second_order_lyapunov, "5");
 tol = [ "auto"; "1e-3"; "auto"; "5"; "0"; "ode4"; "auto" ];
 second_order_lyapunov = set_solver_parameters (second_order_lyapunov, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 5"];
+      ["_final_simulation_time = 5"];
 second_order_lyapunov = set_model_workspace (second_order_lyapunov, wks);
 
 second_order_lyapunov = evaluate_model (second_order_lyapunov, %scicos_context);

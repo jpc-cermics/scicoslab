@@ -94,11 +94,11 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "MATLABFcn");
    ctx = ...
-         ["//OutputSignalType = ""auto""";
-         "//OutputDimensions = ""1""";
-         "//MATLABFcn = ""requantizer(u)""";
-         "//SampleTime = ""-1""";
-         "//Output1D = ""1"""];
+         [// OutputSignalType = "auto";
+         // OutputDimensions = "1";
+         // MATLABFcn = "requantizer(u)";
+         // SampleTime = "-1";
+         // Output1D = "1"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -406,7 +406,7 @@ analoguetodigital = set_final_time (analoguetodigital, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 analoguetodigital = set_solver_parameters (analoguetodigital, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 analoguetodigital = set_model_workspace (analoguetodigital, wks);
 
 analoguetodigital = evaluate_model (analoguetodigital, %scicos_context);

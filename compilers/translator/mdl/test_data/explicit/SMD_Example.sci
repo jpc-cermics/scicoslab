@@ -247,7 +247,7 @@ SMD_Example = set_final_time (SMD_Example, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode4"; "auto" ];
 SMD_Example = set_solver_parameters (SMD_Example, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 SMD_Example = set_model_workspace (SMD_Example, wks);
 
 SMD_Example = evaluate_model (SMD_Example, %scicos_context);

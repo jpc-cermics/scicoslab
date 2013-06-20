@@ -505,7 +505,12 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [52, 63]);
    params = struct();
-       params.txt = "''U=100;\nRa=3;\nLa=0.03;\npsim=1.1;\nJ=0.05;\nD=0.002;''";
+       params.txt = "U=100;...
+Ra=3;...
+La=0.03;...
+psim=1.1;...
+J=0.05;...
+D=0.002;";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -517,7 +522,7 @@ dcm_dc = set_final_time (dcm_dc, "1");
 tol = [ "1e-6"; "1e-6"; "auto"; "1"; "0"; "ode45"; "auto" ];
 dcm_dc = set_solver_parameters (dcm_dc, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 1"];
+      ["_final_simulation_time = 1"];
 dcm_dc = set_model_workspace (dcm_dc, wks);
 
 dcm_dc = evaluate_model (dcm_dc, %scicos_context);

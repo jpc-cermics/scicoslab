@@ -215,7 +215,7 @@ binous = set_final_time (binous, "5");
 tol = [ "auto"; "1e-3"; "auto"; "5"; "0"; "ode3"; "0.1" ];
 binous = set_solver_parameters (binous, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 5"];
+      ["_final_simulation_time = 5"];
 binous = set_model_workspace (binous, wks);
 
 binous = evaluate_model (binous, %scicos_context);

@@ -67,7 +67,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Invert\nMirror Control");
+   blk = set_block_ident (blk, "Invert...
+Mirror Control");
    blk = set_block_origin (blk, [130, 302]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -102,7 +103,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Reaction Cancellation Plant\nState-Space");
+   blk = set_block_ident (blk, "Reaction Cancellation Plant...
+State-Space");
    blk = set_block_origin (blk, [385, 327]);
    blk = set_block_size (blk, [105, 70]);
    blk = set_block_theta (blk, 0);
@@ -204,7 +206,7 @@ RxnCancelModel = set_final_time (RxnCancelModel, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode45"; "auto" ];
 RxnCancelModel = set_solver_parameters (RxnCancelModel, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 100"];
+      ["_final_simulation_time = 100"];
 RxnCancelModel = set_model_workspace (RxnCancelModel, wks);
 
 RxnCancelModel = evaluate_model (RxnCancelModel, %scicos_context);

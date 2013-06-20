@@ -9,7 +9,8 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [203, 331, 659, 531]);
-   scsm = set_diagram_name (scsm, "Plane Pitch\nModel");
+   scsm = set_diagram_name (scsm, "Plane Pitch...
+Model");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -216,7 +217,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [278, 163]);
    params = struct();
-       params.txt = "''X''";
+       params.txt = "X";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -224,7 +225,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [210, 163]);
    params = struct();
-       params.txt = "''d/dt(X)''";
+       params.txt = "d/dt(X)";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -265,7 +266,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Plane Pitch\nModel");
+   blk = set_block_ident (blk, "Plane Pitch...
+Model");
    blk = set_block_origin (blk, [195, 86]);
    blk = set_block_size (blk, [60, 60]);
    blk = set_block_theta (blk, 0);
@@ -345,7 +347,7 @@ pitchcl = set_final_time (pitchcl, "10.0");
 tol = [ "1e-6"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 pitchcl = set_solver_parameters (pitchcl, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 pitchcl = set_model_workspace (pitchcl, wks);
 
 pitchcl = evaluate_model (pitchcl, %scicos_context);

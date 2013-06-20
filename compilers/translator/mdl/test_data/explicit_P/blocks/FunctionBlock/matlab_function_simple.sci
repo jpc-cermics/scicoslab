@@ -9,7 +9,8 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [257, 457, 812, 717]);
-   scsm = set_diagram_name (scsm, "Embedded\nMATLAB Function");
+   scsm = set_diagram_name (scsm, "Embedded...
+MATLAB Function");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -49,7 +50,7 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//FunctionName = ""sf_sfun"""];
+         [// FunctionName = "sf_sfun"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -163,7 +164,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Embedded\nMATLAB Function");
+   blk = set_block_ident (blk, "Embedded...
+MATLAB Function");
    blk = set_block_origin (blk, [285, 195]);
    blk = set_block_size (blk, [70, 46]);
    blk = set_block_theta (blk, 0);
@@ -285,7 +287,7 @@ matlab_function_simple = set_final_time (matlab_function_simple, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 matlab_function_simple = set_solver_parameters (matlab_function_simple, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 matlab_function_simple = set_model_workspace (matlab_function_simple, wks);
 
 matlab_function_simple = evaluate_model (matlab_function_simple, %scicos_context);

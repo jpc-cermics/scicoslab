@@ -9,7 +9,8 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
-   scsm = set_diagram_name (scsm, " Subsystem\ndefinitions");
+   scsm = set_diagram_name (scsm, " Subsystem...
+definitions");
 
 endfunction;
 
@@ -78,7 +79,7 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//FunctionName = ""sf_sfun"""];
+         [// FunctionName = "sf_sfun"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -230,7 +231,7 @@ function scsm = subsystem_3 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//FunctionName = ""sf_sfun"""];
+         [// FunctionName = "sf_sfun"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -398,13 +399,13 @@ function scsm = subsystem_4 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         ["//ZeroCross = ""1""";
-         "//SampleTime = ""1""";
-         "//OutputDataType = ""auto""";
-         "//StatesWhenEnabling = ""inherit""";
-         "//TriggerType = ""function-call""";
-         "//SampleTimeType = ""triggered""";
-         "//ShowOutputPort = ""0"""];
+         [// ZeroCross = "1";
+         // SampleTime = "1";
+         // OutputDataType = "auto";
+         // StatesWhenEnabling = "inherit";
+         // TriggerType = "function-call";
+         // SampleTimeType = "triggered";
+         // ShowOutputPort = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -779,7 +780,21 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [30, 471]);
    params = struct();
-       params.txt = "''Multiple initiators of a function-call subsystem\n\nThe following function-call subsystem is called by two different function-call \ninitiators (Chart1 and Chart2). The data connection between Chart1/out1 and \nChart2/d1 guarantees that Chart1 executes before Chart2. \n\nCaution needs to be taken when creating function-call subsystems with \nmultiple callers. For example, if you remove the data connection between Chart1 and\nChart2, then you need to add priorities to Chart1 and Chart2 using the block  \nproperty dialogs to specify the relative execution order of these blocks. Failure\nto do so will mean that your model''''s execution, in general, will be\nambiguous. However, Simulink does not error out for this condition because\nit may be valid for specific cases. As an example, if all states are removed from \nf() and the line from Chart1/out1 to Chart2/d1 is deleted, then the order in which\nChart1 and Chart2 execute does not matter.''";
+       params.txt = "Multiple initiators of a function-call subsystem...
+...
+The following function-call subsystem is called by two different function-call ...
+initiators (Chart1 and Chart2). The data connection between Chart1/out1 and ...
+Chart2/d1 guarantees that Chart1 executes before Chart2. ...
+...
+Caution needs to be taken when creating function-call subsystems with ...
+multiple callers. For example, if you remove the data connection between Chart1 and...
+Chart2, then you need to add priorities to Chart1 and Chart2 using the block  ...
+property dialogs to specify the relative execution order of these blocks. Failure...
+to do so will mean that your model''s execution, in general, will be...
+ambiguous. However, Simulink does not error out for this condition because...
+it may be valid for specific cases. As an example, if all states are removed from ...
+f() and the line from Chart1/out1 to Chart2/d1 is deleted, then the order in which...
+Chart1 and Chart2 execute does not matter.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -787,7 +802,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [338, 33]);
    params = struct();
-       params.txt = "''Copyright 1990-2011 The MathWorks, Inc.''";
+       params.txt = "Copyright 1990-2011 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -799,7 +814,7 @@ sl_subsys_fcncall6 = set_final_time (sl_subsys_fcncall6, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sl_subsys_fcncall6 = set_solver_parameters (sl_subsys_fcncall6, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 sl_subsys_fcncall6 = set_model_workspace (sl_subsys_fcncall6, wks);
 
 sl_subsys_fcncall6 = evaluate_model (sl_subsys_fcncall6, %scicos_context);

@@ -101,9 +101,9 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Concatenate");
    ctx = ...
-         ["//Mode = ""Vector""";
-         "//ConcatenateDimension = ""1""";
-         "//NumInputs = ""4"""];
+         [// Mode = "Vector";
+         // ConcatenateDimension = "1";
+         // NumInputs = "4"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -156,7 +156,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Vector\nConcatenate2");
+   blk = set_block_ident (blk, "Vector...
+Concatenate2");
    blk = set_block_origin (blk, [260, 150]);
    blk = set_block_size (blk, [5, 38]);
    blk = set_block_theta (blk, 0);
@@ -173,7 +174,7 @@ concatenate_vectors = set_final_time (concatenate_vectors, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 concatenate_vectors = set_solver_parameters (concatenate_vectors, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 concatenate_vectors = set_model_workspace (concatenate_vectors, wks);
 
 concatenate_vectors = evaluate_model (concatenate_vectors, %scicos_context);

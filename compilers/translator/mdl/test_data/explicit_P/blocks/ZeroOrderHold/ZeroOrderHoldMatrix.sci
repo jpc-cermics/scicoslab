@@ -102,7 +102,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Zero-Order\nHold");
+   blk = set_block_ident (blk, "Zero-Order...
+Hold");
    blk = set_block_origin (blk, [215, 79]);
    blk = set_block_size (blk, [35, 30]);
    blk = set_block_theta (blk, 0);
@@ -116,7 +117,7 @@ ZeroOrderHoldMatrix = set_final_time (ZeroOrderHoldMatrix, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 ZeroOrderHoldMatrix = set_solver_parameters (ZeroOrderHoldMatrix, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 ZeroOrderHoldMatrix = set_model_workspace (ZeroOrderHoldMatrix, wks);
 
 ZeroOrderHoldMatrix = evaluate_model (ZeroOrderHoldMatrix, %scicos_context);

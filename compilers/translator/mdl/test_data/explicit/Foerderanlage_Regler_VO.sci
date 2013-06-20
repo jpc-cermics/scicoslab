@@ -484,7 +484,7 @@ Foerderanlage_Regler_VO = set_final_time (Foerderanlage_Regler_VO, "200");
 tol = [ "auto"; "1e-3"; "auto"; "200"; "0"; "ode45"; "0.01" ];
 Foerderanlage_Regler_VO = set_solver_parameters (Foerderanlage_Regler_VO, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 200"];
+      ["_final_simulation_time = 200"];
 Foerderanlage_Regler_VO = set_model_workspace (Foerderanlage_Regler_VO, wks);
 
 Foerderanlage_Regler_VO = evaluate_model (Foerderanlage_Regler_VO, %scicos_context);

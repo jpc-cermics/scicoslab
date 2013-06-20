@@ -20,7 +20,8 @@ function scsm = subsystem_2 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [567, 200, 972, 385]);
-   scsm = set_diagram_name (scsm, "Variable Pulse\nGenerator");
+   scsm = set_diagram_name (scsm, "Variable Pulse...
+Generator");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag(40)";
@@ -43,7 +44,7 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "M-S-Function");
    ctx = ...
-         ["//FunctionName = ""msfcn_varpulse"""];
+         [// FunctionName = "msfcn_varpulse"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -62,7 +63,8 @@ function scsm = subsystem_2 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Level-2 MATLAB file S-Function that\nimplements a variable pulse generator");
+   blk = set_block_ident (blk, "Level-2 MATLAB file S-Function that...
+implements a variable pulse generator");
    blk = set_block_origin (blk, [230, 114]);
    blk = set_block_size (blk, [150, 42]);
    blk = set_block_theta (blk, 0);
@@ -167,7 +169,8 @@ function scsm = subsystem_2 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Random\nNumber");
+   blk = set_block_ident (blk, "Random...
+Number");
    blk = set_block_origin (blk, [25, 120]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -235,7 +238,7 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_1 ();
    params = struct();
        params.filename.value = "msfcn_varpulse.m";
-       params.filename.prompt = filename
+       params.filename.prompt = "filename"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
          "x = sfundemo_maskdisp;";
@@ -253,3 +256,57 @@ function scsm = subsystem_0 ()
        params.per = "20";
        params.N = "15";
        params.heritance = "1";
+       params.nom = "Variable...
+Pulse Signal";
+   blk = set_block_parameters (blk, params);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Variable...
+Pulse Signal");
+   blk = set_block_origin (blk, [315, 172]);
+   blk = set_block_size (blk, [30, 32]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag0] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 1);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Variable Pulse...
+Generator");
+   blk = set_block_origin (blk, [85, 163]);
+   blk = set_block_size (blk, [80, 50]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_2 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag1] = add_block (scsm, blk);
+   scsm = add_explicit_link (scsm, [block_tag1, "1"], [block_tag0, "1"], []);
+   blk = instantiate_block ("TEXT_f");
+   blk = set_block_origin (blk, [237, 20]);
+   params = struct();
+       params.txt = "Copyright 2007-2010 The MathWorks, Inc.";
+       params.font = "2";
+       params.siz = "4";
+   blk = set_block_parameters (blk, params);
+   [scsm, block_tag2] = add_block (scsm, blk);
+
+endfunction;
+msfcndemo_varpulse = subsystem_0 ();
+msfcndemo_varpulse = set_final_time (msfcndemo_varpulse, "20");
+tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "VariableStepDiscrete"; "0.4" ];
+msfcndemo_varpulse = set_solver_parameters (msfcndemo_varpulse, tol);
+wks = ...
+      ["_final_simulation_time = 20"];
+msfcndemo_varpulse = set_model_workspace (msfcndemo_varpulse, wks);
+
+msfcndemo_varpulse = evaluate_model (msfcndemo_varpulse, %scicos_context);
+
+scsm = msfcndemo_varpulse;

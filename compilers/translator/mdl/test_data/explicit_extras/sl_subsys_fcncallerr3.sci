@@ -9,7 +9,8 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
-   scsm = set_diagram_name (scsm, " Subsystem\ndefinitions");
+   scsm = set_diagram_name (scsm, " Subsystem...
+definitions");
 
 endfunction;
 
@@ -78,7 +79,7 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//FunctionName = ""sf_sfun"""];
+         [// FunctionName = "sf_sfun"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -207,7 +208,7 @@ function scsm = subsystem_4 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//FunctionName = ""sf_sfun"""];
+         [// FunctionName = "sf_sfun"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -278,13 +279,13 @@ function scsm = subsystem_3 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         ["//ZeroCross = ""1""";
-         "//SampleTime = ""1""";
-         "//OutputDataType = ""auto""";
-         "//StatesWhenEnabling = ""inherit""";
-         "//TriggerType = ""function-call""";
-         "//SampleTimeType = ""triggered""";
-         "//ShowOutputPort = ""0"""];
+         [// ZeroCross = "1";
+         // SampleTime = "1";
+         // OutputDataType = "auto";
+         // StatesWhenEnabling = "inherit";
+         // TriggerType = "function-call";
+         // SampleTimeType = "triggered";
+         // ShowOutputPort = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -441,13 +442,13 @@ function scsm = subsystem_5 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         ["//ZeroCross = ""1""";
-         "//SampleTime = ""1""";
-         "//OutputDataType = ""auto""";
-         "//StatesWhenEnabling = ""inherit""";
-         "//TriggerType = ""function-call""";
-         "//SampleTimeType = ""triggered""";
-         "//ShowOutputPort = ""0"""];
+         [// ZeroCross = "1";
+         // SampleTime = "1";
+         // OutputDataType = "auto";
+         // StatesWhenEnabling = "inherit";
+         // TriggerType = "function-call";
+         // SampleTimeType = "triggered";
+         // ShowOutputPort = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -595,14 +596,14 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DiscretePulseGenerator");
    ctx = ...
-         ["//VectorParams1D = ""1""";
-         "//SampleTime = ""1""";
-         "//TimeSource = ""Use simulation time""";
-         "//PulseType = ""Sample based""";
-         "//PhaseDelay = ""0""";
-         "//PulseWidth = ""1""";
-         "//Amplitude = ""1""";
-         "//Period = ""2"""];
+         [// VectorParams1D = "1";
+         // SampleTime = "1";
+         // TimeSource = "Use simulation time";
+         // PulseType = "Sample based";
+         // PhaseDelay = "0";
+         // PulseWidth = "1";
+         // Amplitude = "1";
+         // Period = "2"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -619,7 +620,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete Pulse\nGenerator");
+   blk = set_block_ident (blk, "Discrete Pulse...
+Generator");
    blk = set_block_origin (blk, [125, 77]);
    blk = set_block_size (blk, [45, 32]);
    blk = set_block_theta (blk, 0);
@@ -715,7 +717,14 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [70, 359]);
    params = struct();
-       params.txt = "''Data dependency violation involving block between two function-call subsystems.\n\nThe following model is an example of a chart that incorrectly executes a function-call \nsubsystem that in turn executes another function-call subsystem. The Chart is making\nthe function-call [d1,d2]=f(),, i.e., invoking f() and then later using the values\nd1 and d2. As defined by the diagram, f() is attempting to make the call\ng(B(out2)). However, the block B is not contained within f() and thus cannot\nbe executed when expected, resulting in a data dependency violation.''";
+       params.txt = "Data dependency violation involving block between two function-call subsystems....
+...
+The following model is an example of a chart that incorrectly executes a function-call ...
+subsystem that in turn executes another function-call subsystem. The Chart is making...
+the function-call [d1,d2]=f(),, i.e., invoking f() and then later using the values...
+d1 and d2. As defined by the diagram, f() is attempting to make the call...
+g(B(out2)). However, the block B is not contained within f() and thus cannot...
+be executed when expected, resulting in a data dependency violation.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -723,7 +732,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [226, 58]);
    params = struct();
-       params.txt = "''To fix the error B should be moved inside f() enabling f()\nto make the call g(Out2) where Out2 is now the output of B. ''";
+       params.txt = "To fix the error B should be moved inside f() enabling f()...
+to make the call g(Out2) where Out2 is now the output of B. ";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -731,7 +741,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [383, 21]);
    params = struct();
-       params.txt = "''Copyright 1990-2011 The MathWorks, Inc.''";
+       params.txt = "Copyright 1990-2011 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -743,7 +753,7 @@ sl_subsys_fcncallerr3 = set_final_time (sl_subsys_fcncallerr3, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sl_subsys_fcncallerr3 = set_solver_parameters (sl_subsys_fcncallerr3, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 sl_subsys_fcncallerr3 = set_model_workspace (sl_subsys_fcncallerr3, wks);
 
 sl_subsys_fcncallerr3 = evaluate_model (sl_subsys_fcncallerr3, %scicos_context);

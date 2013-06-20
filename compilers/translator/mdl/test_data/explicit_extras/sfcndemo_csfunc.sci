@@ -31,7 +31,7 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//FunctionName = ""csfunc"""];
+         [// FunctionName = "csfunc"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -57,7 +57,9 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Continuous-time\nstate space\nS-Function");
+   blk = set_block_ident (blk, "Continuous-time...
+state space...
+S-Function");
    blk = set_block_origin (blk, [170, 141]);
    blk = set_block_size (blk, [85, 48]);
    blk = set_block_theta (blk, 0);
@@ -119,7 +121,7 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_1 ();
    params = struct();
        params.filename.value = "csfunc.c";
-       params.filename.prompt = filename
+       params.filename.prompt = "filename"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
          "x = sfundemo_maskdisp;";
@@ -149,7 +151,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [216, 39]);
    params = struct();
-       params.txt = "''Copyright 1990-2011 The MathWorks, Inc.''";
+       params.txt = "Copyright 1990-2011 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -161,7 +163,7 @@ sfcndemo_csfunc = set_final_time (sfcndemo_csfunc, "10");
 tol = [ "1e-6"; "1e-3"; "auto"; "10"; "0"; "ode3"; "0.01" ];
 sfcndemo_csfunc = set_solver_parameters (sfcndemo_csfunc, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10"];
+      ["_final_simulation_time = 10"];
 sfcndemo_csfunc = set_model_workspace (sfcndemo_csfunc, wks);
 
 sfcndemo_csfunc = evaluate_model (sfcndemo_csfunc, %scicos_context);

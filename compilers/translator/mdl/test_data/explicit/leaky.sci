@@ -9,7 +9,8 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [504, 136, 889, 294]);
-   scsm = set_diagram_name (scsm, "Leaky\nIntegrator");
+   scsm = set_diagram_name (scsm, "Leaky...
+Integrator");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -161,7 +162,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Leaky\nIntegrator");
+   blk = set_block_ident (blk, "Leaky...
+Integrator");
    blk = set_block_origin (blk, [295, 98]);
    blk = set_block_size (blk, [40, 60]);
    blk = set_block_theta (blk, 0);
@@ -274,7 +276,7 @@ leaky = set_final_time (leaky, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 leaky = set_solver_parameters (leaky, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 leaky = set_model_workspace (leaky, wks);
 
 leaky = evaluate_model (leaky, %scicos_context);

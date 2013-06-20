@@ -31,9 +31,9 @@ let scicos_block_type =
 
 let expression_body block_id expr =
   let scicos_parameters =
-    (Si "%nin", Sv "1"), [
-    (Si "%exx", Sv expr);
-    (Si "%usenz", Sv "0");
+    (Si "%nin", Ss "1"), [
+    (Si "%exx", Ss expr);
+    (Si "%usenz", Ss "0");
     ] in
   [
     Instantiate_block (block_id, scicos_block_type);

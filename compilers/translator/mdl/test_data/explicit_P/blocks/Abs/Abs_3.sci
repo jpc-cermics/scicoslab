@@ -185,7 +185,7 @@ Abs_3 = set_final_time (Abs_3, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 Abs_3 = set_solver_parameters (Abs_3, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 Abs_3 = set_model_workspace (Abs_3, wks);
 
 Abs_3 = evaluate_model (Abs_3, %scicos_context);

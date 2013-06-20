@@ -33,8 +33,8 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//Parameters = ""ax, color,xstring,ystring,tstring,dt""";
-         "//FunctionName = ""sfunykl2"""];
+         [// Parameters = "ax, color,xstring,ystring,tstring,dt";
+         // FunctionName = "sfunykl2"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -53,7 +53,10 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "S-function\nM-file which plots\nlines\n");
+   blk = set_block_ident (blk, "S-function...
+M-file which plots...
+lines...
+");
    blk = set_block_origin (blk, [130, 112]);
    blk = set_block_size (blk, [70, 32]);
    blk = set_block_theta (blk, 0);
@@ -93,8 +96,8 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//Parameters = ""ax, color,xstring,ystring,tstring,dt""";
-         "//FunctionName = ""sfunykl2"""];
+         [// Parameters = "ax, color,xstring,ystring,tstring,dt";
+         // FunctionName = "sfunykl2"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -113,7 +116,10 @@ function scsm = subsystem_2 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "S-function\nM-file which plots\nlines\n");
+   blk = set_block_ident (blk, "S-function...
+M-file which plots...
+lines...
+");
    blk = set_block_origin (blk, [130, 112]);
    blk = set_block_size (blk, [70, 32]);
    blk = set_block_theta (blk, 0);
@@ -312,7 +318,7 @@ function scsm = subsystem_4 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [132, 260]);
    params = struct();
-       params.txt = "''U_steps_in''";
+       params.txt = "U_steps_in";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -471,18 +477,19 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_1 ();
    params = struct();
        params.Tend.value = "5";
-       params.Tend.prompt = Time range, 0 to :;
+       params.Tend.prompt = "Time range, 0 to :";
        params.ylimits.value = "[0,2]";
-       params.ylimits.prompt = [Min y, Max y] as vector input :;
+       params.ylimits.prompt = "[Min y, Max y] as vector input :";
        params.color.value = "''b-/m--/c-./w:/m*/ro/b+''";
-       params.color.prompt = Line type (rgbw-:*). Seperate each plot by '/':;
+       params.color.prompt = "Line type (rgbw-:*). Seperate each plot by ''/'':";
        params.xstring.value = "''Time''";
-       params.xstring.prompt = x label in single 'quotes' :;
+       params.xstring.prompt = "x label in single ''quotes'' :";
        params.ystring.value = "''U'''', input deviation variable''";
-       params.ystring.prompt = y label in single 'quotes' :;
+       params.ystring.prompt = "y label in single ''quotes'' :";
        params.tstring.value = "''HW5 - Problem 1: CHE 361''";
-       params.tstring.prompt = Figure title in single 'quotes':
-   blk = set_block_mask (blk, params, "Process control graphs in Figure window.\nEnter plotting ranges and line type.");
+       params.tstring.prompt = "Figure title in single ''quotes'':"
+   blk = set_block_mask (blk, params, "Process control graphs in Figure window....
+Enter plotting ranges and line type.");
    ctx = ...
          "ax = [0,Tend,ylimits(1),ylimits(2)];dt = -1;";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
@@ -503,18 +510,19 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_2 ();
    params = struct();
        params.Tend.value = "5";
-       params.Tend.prompt = Time range, 0 to :;
+       params.Tend.prompt = "Time range, 0 to :";
        params.ylimits.value = "[0,1]";
-       params.ylimits.prompt = [Min y, Max y] as vector input :;
+       params.ylimits.prompt = "[Min y, Max y] as vector input :";
        params.color.value = "''r-/m--/c-./w:/m*/ro/b+''";
-       params.color.prompt = Line type (rgbw-:*). Seperate each plot by '/':;
+       params.color.prompt = "Line type (rgbw-:*). Seperate each plot by ''/'':";
        params.xstring.value = "''Time''";
-       params.xstring.prompt = x label in single 'quotes' :;
+       params.xstring.prompt = "x label in single ''quotes'' :";
        params.ystring.value = "''Y'''', output deviation variable''";
-       params.ystring.prompt = y label in single 'quotes' :;
+       params.ystring.prompt = "y label in single ''quotes'' :";
        params.tstring.value = "''HW5 - Problem 1: CHE 361''";
-       params.tstring.prompt = Figure title in single 'quotes':
-   blk = set_block_mask (blk, params, "Process control graphs in Figure window.\nEnter plotting ranges and line type.");
+       params.tstring.prompt = "Figure title in single ''quotes'':"
+   blk = set_block_mask (blk, params, "Process control graphs in Figure window....
+Enter plotting ranges and line type.");
    ctx = ...
          "ax = [0,Tend,ylimits(1),ylimits(2)];dt = -1;";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
@@ -591,7 +599,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [242, 50]);
    params = struct();
-       params.txt = "''HW5_1sim.mdl + step2g''";
+       params.txt = "HW5_1sim.mdl + step2g";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -603,7 +611,7 @@ HW5_1sim = set_final_time (HW5_1sim, "5");
 tol = [ "1e-5"; "1e-5"; "auto"; "5"; "0"; "ode45"; "0.1" ];
 HW5_1sim = set_solver_parameters (HW5_1sim, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 5"];
+      ["_final_simulation_time = 5"];
 HW5_1sim = set_model_workspace (HW5_1sim, wks);
 
 HW5_1sim = evaluate_model (HW5_1sim, %scicos_context);

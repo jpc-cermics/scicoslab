@@ -44,7 +44,7 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//FunctionName = ""sf_sfun"""];
+         [// FunctionName = "sf_sfun"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -123,7 +123,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [204, 73]);
    params = struct();
-       params.txt = "''Note: This chart illustrates a couple of flow-graph \ncycle errors and  how to fix them''";
+       params.txt = "Note: This chart illustrates a couple of flow-graph ...
+cycle errors and  how to fix them";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -135,7 +136,7 @@ sf_cycle_error_fix = set_final_time (sf_cycle_error_fix, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 sf_cycle_error_fix = set_solver_parameters (sf_cycle_error_fix, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 sf_cycle_error_fix = set_model_workspace (sf_cycle_error_fix, wks);
 
 sf_cycle_error_fix = evaluate_model (sf_cycle_error_fix, %scicos_context);

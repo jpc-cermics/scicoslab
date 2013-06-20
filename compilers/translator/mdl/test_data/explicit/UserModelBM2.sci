@@ -235,7 +235,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [139, 567]);
    params = struct();
-       params.txt = "''Please do NOT change the ''''Configuration Parameters'''' !''";
+       params.txt = "Please do NOT change the ''Configuration Parameters'' !";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -247,7 +247,7 @@ UserModelBM2 = set_final_time (UserModelBM2, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode5"; "auto" ];
 UserModelBM2 = set_solver_parameters (UserModelBM2, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 UserModelBM2 = set_model_workspace (UserModelBM2, wks);
 
 UserModelBM2 = evaluate_model (UserModelBM2, %scicos_context);

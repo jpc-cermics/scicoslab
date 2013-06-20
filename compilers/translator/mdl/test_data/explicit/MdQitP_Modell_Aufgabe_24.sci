@@ -208,7 +208,7 @@ MdQitP_Modell_Aufgabe_24 = set_final_time (MdQitP_Modell_Aufgabe_24, "35.0");
 tol = [ "auto"; "1e-3"; "auto"; "35.0"; "0"; "ode45"; "1e-2" ];
 MdQitP_Modell_Aufgabe_24 = set_solver_parameters (MdQitP_Modell_Aufgabe_24, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 35.0"];
+      ["_final_simulation_time = 35.0"];
 MdQitP_Modell_Aufgabe_24 = set_model_workspace (MdQitP_Modell_Aufgabe_24, wks);
 
 MdQitP_Modell_Aufgabe_24 = evaluate_model (MdQitP_Modell_Aufgabe_24, %scicos_context);

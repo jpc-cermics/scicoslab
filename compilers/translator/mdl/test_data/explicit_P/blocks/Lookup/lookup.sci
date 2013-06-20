@@ -73,7 +73,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [136, 245]);
    params = struct();
-       params.txt = "''Vector of input values: Xdata = [0 10 20 30]''";
+       params.txt = "Vector of input values: Xdata = [0 10 20 30]";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -81,7 +81,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [111, 228]);
    params = struct();
-       params.txt = "''Table data: Ydata =  [0 1 2 3]     ''";
+       params.txt = "Table data: Ydata =  [0 1 2 3]     ";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -89,7 +89,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [117, 189]);
    params = struct();
-       params.txt = "''Interpolation-Use End Values''";
+       params.txt = "Interpolation-Use End Values";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -97,7 +97,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [99, 263]);
    params = struct();
-       params.txt = "''Matlab variables:       ''";
+       params.txt = "Matlab variables:       ";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -109,7 +109,7 @@ lookup = set_final_time (lookup, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode3"; "auto" ];
 lookup = set_solver_parameters (lookup, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 lookup = set_model_workspace (lookup, wks);
 
 lookup = evaluate_model (lookup, %scicos_context);

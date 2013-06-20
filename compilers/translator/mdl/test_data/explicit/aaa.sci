@@ -335,7 +335,7 @@ aaa = set_final_time (aaa, "50");
 tol = [ "auto"; "1e-3"; "auto"; "50"; "0"; "ode45"; "auto" ];
 aaa = set_solver_parameters (aaa, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 50"];
+      ["_final_simulation_time = 50"];
 aaa = set_model_workspace (aaa, wks);
 
 aaa = evaluate_model (aaa, %scicos_context);

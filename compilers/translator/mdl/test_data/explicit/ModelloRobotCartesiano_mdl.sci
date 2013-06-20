@@ -69,11 +69,11 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "MATLABFcn");
    ctx = ...
-         ["//OutputSignalType = ""auto""";
-         "//OutputDimensions = ""2""";
-         "//MATLABFcn = ""DinamicaInversaRobotCartesiano2gdl([u(1)  u(2)]'''',[u(3)  u(4)]'''',[u(5)  u(6)]'''')""";
-         "//SampleTime = ""-1""";
-         "//Output1D = ""1"""];
+         [// OutputSignalType = "auto";
+         // OutputDimensions = "2";
+         // MATLABFcn = "DinamicaInversaRobotCartesiano2gdl([u(1)  u(2)]'',[u(3)  u(4)]'',[u(5)  u(6)]'')";
+         // SampleTime = "-1";
+         // Output1D = "1"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -173,7 +173,7 @@ ModelloRobotCartesiano_mdl = set_final_time (ModelloRobotCartesiano_mdl, "Tf");
 tol = [ "auto"; "1e-3"; "auto"; "Tf"; "0"; "ode3"; "auto" ];
 ModelloRobotCartesiano_mdl = set_solver_parameters (ModelloRobotCartesiano_mdl, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = Tf"];
+      ["_final_simulation_time = Tf"];
 ModelloRobotCartesiano_mdl = set_model_workspace (ModelloRobotCartesiano_mdl, wks);
 
 ModelloRobotCartesiano_mdl = evaluate_model (ModelloRobotCartesiano_mdl, %scicos_context);

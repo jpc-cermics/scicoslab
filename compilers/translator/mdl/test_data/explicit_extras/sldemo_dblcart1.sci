@@ -9,7 +9,8 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [56, 136, 301, 295]);
-   scsm = set_diagram_name (scsm, "Inputs & \nSensors");
+   scsm = set_diagram_name (scsm, "Inputs & ...
+Sensors");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -57,7 +58,8 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Inputs & \nSensors");
+   blk = set_block_ident (blk, "Inputs & ...
+Sensors");
    blk = set_block_origin (blk, [65, 84]);
    blk = set_block_size (blk, [30, 35]);
    blk = set_block_theta (blk, 0);
@@ -102,7 +104,8 @@ function scsm = subsystem_3 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [63, 168, 563, 428]);
-   scsm = set_diagram_name (scsm, "State\nestimator");
+   scsm = set_diagram_name (scsm, "State...
+estimator");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -136,7 +139,8 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "State\nestimator");
+   blk = set_block_ident (blk, "State...
+estimator");
    blk = set_block_origin (blk, [65, 194]);
    blk = set_block_size (blk, [75, 52]);
    blk = set_block_theta (blk, 0);
@@ -201,7 +205,8 @@ function scsm = subsystem_0 ()
        params.per = "40.000000";
        params.N = "15";
        params.heritance = "1";
-       params.nom = "Actual\nPosition";
+       params.nom = "Actual...
+Position";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -210,7 +215,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Actual\nPosition");
+   blk = set_block_ident (blk, "Actual...
+Position");
    blk = set_block_origin (blk, [615, 269]);
    blk = set_block_size (blk, [20, 26]);
    blk = set_block_theta (blk, 0);
@@ -220,8 +226,8 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//Parameters = ""0.1""";
-         "//FunctionName = ""crtanim2"""];
+         [// Parameters = "0.1";
+         // FunctionName = "crtanim2"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -240,7 +246,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Animation\nfunction");
+   blk = set_block_ident (blk, "Animation...
+function");
    blk = set_block_origin (blk, [615, 203]);
    blk = set_block_size (blk, [65, 28]);
    blk = set_block_theta (blk, 0);
@@ -256,7 +263,8 @@ function scsm = subsystem_0 ()
        params.per = "40.000000";
        params.N = "15";
        params.heritance = "1";
-       params.nom = "Estimated\nPosition";
+       params.nom = "Estimated...
+Position";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -265,7 +273,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Estimated\nPosition");
+   blk = set_block_ident (blk, "Estimated...
+Position");
    blk = set_block_origin (blk, [330, 74]);
    blk = set_block_size (blk, [20, 26]);
    blk = set_block_theta (blk, 0);
@@ -282,7 +291,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 1);
-   blk = set_block_ident (blk, "Feedback Gain\nUsing LQR Design");
+   blk = set_block_ident (blk, "Feedback Gain...
+Using LQR Design");
    blk = set_block_origin (blk, [125, 153]);
    blk = set_block_size (blk, [55, 58]);
    blk = set_block_theta (blk, 0);
@@ -295,7 +305,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 1);
-   blk = set_block_ident (blk, "Inputs & \nSensors");
+   blk = set_block_ident (blk, "Inputs & ...
+Sensors");
    blk = set_block_origin (blk, [330, 167]);
    blk = set_block_size (blk, [30, 35]);
    blk = set_block_theta (blk, 0);
@@ -313,7 +324,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Inputs & \nSensors1");
+   blk = set_block_ident (blk, "Inputs & ...
+Sensors1");
    blk = set_block_origin (blk, [245, 71]);
    blk = set_block_size (blk, [40, 32]);
    blk = set_block_theta (blk, 0);
@@ -363,7 +375,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Select\nPosition");
+   blk = set_block_ident (blk, "Select...
+Position");
    blk = set_block_origin (blk, [535, 258]);
    blk = set_block_size (blk, [30, 48]);
    blk = set_block_theta (blk, 0);
@@ -410,7 +423,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 1);
-   blk = set_block_ident (blk, "State\nestimator");
+   blk = set_block_ident (blk, "State...
+estimator");
    blk = set_block_origin (blk, [230, 156]);
    blk = set_block_size (blk, [75, 52]);
    blk = set_block_theta (blk, 0);
@@ -454,7 +468,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [357, 360]);
    params = struct();
-       params.txt = "''Double Mass-Spring System''";
+       params.txt = "Double Mass-Spring System";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -462,7 +476,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [368, 20]);
    params = struct();
-       params.txt = "''Copyright 1990-2011 The MathWorks, Inc.''";
+       params.txt = "Copyright 1990-2011 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -475,7 +489,7 @@ tol = [ "1e-6"; "1e-3"; "auto"; "250"; "0"; "ode23"; "0.1" ];
 sldemo_dblcart1 = set_solver_parameters (sldemo_dblcart1, tol);
 wks = ...
       ["DataTag0";
-      "pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 250"];
+      "_final_simulation_time = 250"];
 sldemo_dblcart1 = set_model_workspace (sldemo_dblcart1, wks);
 
 sldemo_dblcart1 = evaluate_model (sldemo_dblcart1, %scicos_context);

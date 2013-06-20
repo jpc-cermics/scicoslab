@@ -20,7 +20,8 @@ function scsm = subsystem_3 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [26, 73, 561, 265]);
-   scsm = set_diagram_name (scsm, "Calculate\nSNR");
+   scsm = set_diagram_name (scsm, "Calculate...
+SNR");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -34,7 +35,8 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Power Received\n(Aircraft)");
+   blk = set_block_ident (blk, "Power Received...
+(Aircraft)");
    blk = set_block_origin (blk, [40, 140]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -52,7 +54,8 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Power Received\n(Weather)");
+   blk = set_block_ident (blk, "Power Received...
+(Weather)");
    blk = set_block_origin (blk, [110, 105]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -70,7 +73,8 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Receiver Noise\nPower");
+   blk = set_block_ident (blk, "Receiver Noise...
+Power");
    blk = set_block_origin (blk, [180, 60]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -110,7 +114,7 @@ function scsm = subsystem_3 ()
    blk = instantiate_block ("EXPRESSION");
    params = struct();
        params.%nin = "1";
-       params.%exx = "10 * log10(u)";
+       params.%exx = "10*log10(u)";
        params.%usenz = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -186,7 +190,8 @@ function scsm = subsystem_4 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Wavelength\n(m)");
+   blk = set_block_ident (blk, "Wavelength...
+(m)");
    blk = set_block_origin (blk, [485, 161]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -204,7 +209,9 @@ function scsm = subsystem_4 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Elevation \nSpacing\n(NM)");
+   blk = set_block_ident (blk, "Elevation ...
+Spacing...
+(NM)");
    blk = set_block_origin (blk, [30, 226]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -222,7 +229,9 @@ function scsm = subsystem_4 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Lateral\nSpacing\n(NM)");
+   blk = set_block_ident (blk, "Lateral...
+Spacing...
+(NM)");
    blk = set_block_origin (blk, [30, 166]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -240,7 +249,8 @@ function scsm = subsystem_4 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Range\n(NM)");
+   blk = set_block_ident (blk, "Range...
+(NM)");
    blk = set_block_origin (blk, [30, 106]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -272,7 +282,8 @@ function scsm = subsystem_4 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Az. Beamwidth\n(rad)");
+   blk = set_block_ident (blk, "Az. Beamwidth...
+(rad)");
    blk = set_block_origin (blk, [540, 239]);
    blk = set_block_size (blk, [30, 33]);
    blk = set_block_theta (blk, 0);
@@ -303,7 +314,8 @@ function scsm = subsystem_4 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "El. Beamwidth\n(rad)");
+   blk = set_block_ident (blk, "El. Beamwidth...
+(rad)");
    blk = set_block_origin (blk, [535, 75]);
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);

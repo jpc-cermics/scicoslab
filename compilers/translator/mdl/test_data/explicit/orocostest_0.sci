@@ -61,9 +61,9 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DataPort");
    ctx = ...
-         ["//AttributesFormatString = ""Value=%<dpvalue>""";
-         "//dpvalue = ""0.0""";
-         "//dpdesc = ""Port''''s Description"""];
+         [// AttributesFormatString = "Value=%<dpvalue>";
+         // dpvalue = "0.0";
+         // dpdesc = "Port''s Description"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -99,9 +99,9 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DataPort");
    ctx = ...
-         ["//AttributesFormatString = ""Value=%<dpvalue>""";
-         "//dpvalue = ""0.0""";
-         "//dpdesc = ""Port''''s Description"""];
+         [// AttributesFormatString = "Value=%<dpvalue>";
+         // dpvalue = "0.0";
+         // dpdesc = "Port''s Description"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -156,7 +156,7 @@ orocostest = set_final_time (orocostest, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode3"; "auto" ];
 orocostest = set_solver_parameters (orocostest, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 orocostest = set_model_workspace (orocostest, wks);
 
 orocostest = evaluate_model (orocostest, %scicos_context);

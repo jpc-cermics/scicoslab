@@ -9,7 +9,8 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [257, 457, 812, 717]);
-   scsm = set_diagram_name (scsm, "Bang-Bang\nController");
+   scsm = set_diagram_name (scsm, "Bang-Bang...
+Controller");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -51,13 +52,13 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         ["//ZeroCross = ""0""";
-         "//SampleTime = ""1""";
-         "//OutputDataType = ""auto""";
-         "//StatesWhenEnabling = ""inherit""";
-         "//TriggerType = ""rising""";
-         "//SampleTimeType = ""triggered""";
-         "//ShowOutputPort = ""1"""];
+         [// ZeroCross = "0";
+         // SampleTime = "1";
+         // OutputDataType = "auto";
+         // StatesWhenEnabling = "inherit";
+         // TriggerType = "rising";
+         // SampleTimeType = "triggered";
+         // ShowOutputPort = "1"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -100,7 +101,7 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//FunctionName = ""sf_sfun"""];
+         [// FunctionName = "sf_sfun"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -322,7 +323,9 @@ function scsm = subsystem_4 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [175, 53]);
    params = struct();
-       params.txt = "''This subsystem models a typical \n8-bit analog-to-digital converter\nhaving an input range of 0-5 volts''";
+       params.txt = "This subsystem models a typical ...
+8-bit analog-to-digital converter...
+having an input range of 0-5 volts";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -337,7 +340,8 @@ function scsm = subsystem_3 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [322, 431, 986, 698]);
-   scsm = set_diagram_name (scsm, "digital\nthermometer");
+   scsm = set_diagram_name (scsm, "digital...
+thermometer");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -384,7 +388,8 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Linear fixed point\nconversion");
+   blk = set_block_ident (blk, "Linear fixed point...
+conversion");
    blk = set_block_origin (blk, [450, 162]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -394,7 +399,7 @@ function scsm = subsystem_3 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Polyval");
    ctx = ...
-         ["//Coefs = ""[ 0.05     0.75 ]"""];
+         [// Coefs = "[ 0.05     0.75 ]"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -436,7 +441,8 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "digital\ntemp");
+   blk = set_block_ident (blk, "digital...
+temp");
    blk = set_block_origin (blk, [580, 175]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -448,7 +454,13 @@ function scsm = subsystem_3 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [339, 67]);
    params = struct();
-       params.txt = "''This subsystem models a digital thermometer composed of a simple \ntemperature sensor and an ADC.  The transfer function of the sensor is:\nV = .05 * T + 0.75\nfor T in degrees C.  \n\nThe conversion block inverts the combined transfer function of the sensor \nand ADC so that the output is an sfix(8) code representing T in degrees C.''";
+       params.txt = "This subsystem models a digital thermometer composed of a simple ...
+temperature sensor and an ADC.  The transfer function of the sensor is:...
+V = .05 * T + 0.75...
+for T in degrees C.  ...
+...
+The conversion block inverts the combined transfer function of the sensor ...
+and ADC so that the output is an sfix(8) code representing T in degrees C.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -463,7 +475,8 @@ function scsm = subsystem_2 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [100, 331, 876, 587]);
-   scsm = set_diagram_name (scsm, "Boiler\nPlant model");
+   scsm = set_diagram_name (scsm, "Boiler...
+Plant model");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -500,7 +513,8 @@ function scsm = subsystem_2 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Data Type \nConversion1");
+   blk = set_block_ident (blk, "Data Type ...
+Conversion1");
    blk = set_block_origin (blk, [75, 165]);
    blk = set_block_size (blk, [55, 22]);
    blk = set_block_theta (blk, 0);
@@ -583,7 +597,8 @@ function scsm = subsystem_2 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "digital\nthermometer");
+   blk = set_block_ident (blk, "digital...
+thermometer");
    blk = set_block_origin (blk, [445, 159]);
    blk = set_block_size (blk, [95, 34]);
    blk = set_block_theta (blk, 0);
@@ -680,14 +695,14 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DiscretePulseGenerator");
    ctx = ...
-         ["//VectorParams1D = ""1""";
-         "//SampleTime = ""1""";
-         "//TimeSource = ""Use simulation time""";
-         "//PulseType = ""Sample based""";
-         "//PhaseDelay = ""0""";
-         "//PulseWidth = ""1""";
-         "//Amplitude = ""int8(1)""";
-         "//Period = ""2"""];
+         [// VectorParams1D = "1";
+         // SampleTime = "1";
+         // TimeSource = "Use simulation time";
+         // PulseType = "Sample based";
+         // PhaseDelay = "0";
+         // PulseWidth = "1";
+         // Amplitude = "int8(1)";
+         // Period = "2"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -717,7 +732,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Bang-Bang\nController");
+   blk = set_block_ident (blk, "Bang-Bang...
+Controller");
    blk = set_block_origin (blk, [110, 112]);
    blk = set_block_size (blk, [110, 149]);
    blk = set_block_theta (blk, 0);
@@ -732,7 +748,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Boiler\nPlant model");
+   blk = set_block_ident (blk, "Boiler...
+Plant model");
    blk = set_block_origin (blk, [280, 120]);
    blk = set_block_size (blk, [115, 58]);
    blk = set_block_theta (blk, 0);
@@ -789,7 +806,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Temperature\nSet Point");
+   blk = set_block_ident (blk, "Temperature...
+Set Point");
    blk = set_block_origin (blk, [15, 208]);
    blk = set_block_size (blk, [55, 32]);
    blk = set_block_theta (blk, 0);
@@ -805,7 +823,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [384, 310]);
    params = struct();
-       params.txt = "''Bang-Bang Control Using Temporal Logic\nfor Temperature Control of a Boiler''";
+       params.txt = "Bang-Bang Control Using Temporal Logic...
+for Temperature Control of a Boiler";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -813,7 +832,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [256, 33]);
    params = struct();
-       params.txt = "''Copyright 1990-2010 The MathWorks, Inc.''";
+       params.txt = "Copyright 1990-2010 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -825,7 +844,7 @@ sldemo_boiler = set_final_time (sldemo_boiler, "1400");
 tol = [ "auto"; "1e-3"; "auto"; "1400"; "0"; "ode45"; "auto" ];
 sldemo_boiler = set_solver_parameters (sldemo_boiler, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 1400"];
+      ["_final_simulation_time = 1400"];
 sldemo_boiler = set_model_workspace (sldemo_boiler, wks);
 
 sldemo_boiler = evaluate_model (sldemo_boiler, %scicos_context);

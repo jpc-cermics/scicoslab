@@ -170,7 +170,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [347, 160]);
    params = struct();
-       params.txt = "''Number of outputs =\n[1 3 4 2]''";
+       params.txt = "Number of outputs =...
+[1 3 4 2]";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -182,7 +183,7 @@ Mux_Demux = set_final_time (Mux_Demux, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 Mux_Demux = set_solver_parameters (Mux_Demux, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 Mux_Demux = set_model_workspace (Mux_Demux, wks);
 
 Mux_Demux = evaluate_model (Mux_Demux, %scicos_context);

@@ -75,7 +75,7 @@ EX4_7 = set_final_time (EX4_7, "t_stop");
 tol = [ "auto"; "1e-3"; "auto"; "t_stop"; "0"; "ode45"; "auto" ];
 EX4_7 = set_solver_parameters (EX4_7, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = t_stop"];
+      ["_final_simulation_time = t_stop"];
 EX4_7 = set_model_workspace (EX4_7, wks);
 
 EX4_7 = evaluate_model (EX4_7, %scicos_context);

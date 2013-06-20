@@ -139,10 +139,6 @@ and scicoslab_deep_binding bdg =
     (scicoslab_string_of_deep_value bdg.Binding.bound_value)
 ;;
 
-let scicoslab_value_of_deep_value dv =
-  Sv (scicoslab_string_of_deep_value dv)
-;;
-
 let matlab_script_of_name =
 
   let correct_string accu s =
@@ -174,7 +170,7 @@ let scicos_evaluation_context ebp_table =
   List.map
     (fun bdg ->
      (Genr_utils.scicoslab_ident bdg.Binding.bound_ident,
-      scicoslab_value_of_deep_value bdg.Binding.bound_value))
+      Sv (scicoslab_string_of_deep_value bdg.Binding.bound_value)))
     evaluation_context
 ;;
 

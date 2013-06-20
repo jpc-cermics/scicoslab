@@ -198,7 +198,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Signal\nGenerator");
+   blk = set_block_ident (blk, "Signal...
+Generator");
    blk = set_block_origin (blk, [45, 366]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -385,7 +386,7 @@ train_class = set_final_time (train_class, "2000");
 tol = [ "auto"; "1e-3"; "auto"; "2000"; "0"; "ode45"; "auto" ];
 train_class = set_solver_parameters (train_class, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 2000"];
+      ["_final_simulation_time = 2000"];
 train_class = set_model_workspace (train_class, wks);
 
 train_class = evaluate_model (train_class, %scicos_context);

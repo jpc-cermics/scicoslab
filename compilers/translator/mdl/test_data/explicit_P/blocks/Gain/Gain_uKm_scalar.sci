@@ -70,7 +70,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [234, 271]);
    params = struct();
-       params.txt = "''Multiplying a scalar with vector or matrix is \nnot allowed in the Gain block (although it is allowed in Matlab)! ''";
+       params.txt = "Multiplying a scalar with vector or matrix is ...
+not allowed in the Gain block (although it is allowed in Matlab)! ";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -82,7 +83,7 @@ Gain_uKm_scalar = set_final_time (Gain_uKm_scalar, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode45"; "auto" ];
 Gain_uKm_scalar = set_solver_parameters (Gain_uKm_scalar, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 1"];
+      ["_final_simulation_time = 1"];
 Gain_uKm_scalar = set_model_workspace (Gain_uKm_scalar, wks);
 
 Gain_uKm_scalar = evaluate_model (Gain_uKm_scalar, %scicos_context);

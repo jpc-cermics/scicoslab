@@ -423,7 +423,7 @@ Lab5_notes = set_final_time (Lab5_notes, "4.5");
 tol = [ "auto"; "1e-3"; "auto"; "4.5"; "0"; "VariableStepDiscrete"; "auto" ];
 Lab5_notes = set_solver_parameters (Lab5_notes, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 4.5"];
+      ["_final_simulation_time = 4.5"];
 Lab5_notes = set_model_workspace (Lab5_notes, wks);
 
 Lab5_notes = evaluate_model (Lab5_notes, %scicos_context);

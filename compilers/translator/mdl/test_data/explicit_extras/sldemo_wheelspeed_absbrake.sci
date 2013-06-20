@@ -9,7 +9,8 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [163, 412, 609, 606]);
-   scsm = set_diagram_name (scsm, "Bang-bang\ncontroller");
+   scsm = set_diagram_name (scsm, "Bang-bang...
+controller");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -158,7 +159,8 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Relational\nOperator");
+   blk = set_block_ident (blk, "Relational...
+Operator");
    blk = set_block_origin (blk, [140, 131]);
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);
@@ -233,7 +235,8 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Relational\nOperator1");
+   blk = set_block_ident (blk, "Relational...
+Operator1");
    blk = set_block_origin (blk, [140, 71]);
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);
@@ -365,7 +368,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Bang-bang\ncontroller");
+   blk = set_block_ident (blk, "Bang-bang...
+controller");
    blk = set_block_origin (blk, [95, 183]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -387,7 +391,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Brake\npressure");
+   blk = set_block_ident (blk, "Brake...
+pressure");
    blk = set_block_origin (blk, [235, 183]);
    blk = set_block_size (blk, [40, 30]);
    blk = set_block_theta (blk, 0);
@@ -404,7 +409,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Force &\ntorque");
+   blk = set_block_ident (blk, "Force &...
+torque");
    blk = set_block_origin (blk, [305, 180]);
    blk = set_block_size (blk, [40, 36]);
    blk = set_block_theta (blk, 0);
@@ -472,7 +478,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Wheel\nSpeed");
+   blk = set_block_ident (blk, "Wheel...
+Speed");
    blk = set_block_origin (blk, [500, 177]);
    blk = set_block_size (blk, [30, 42]);
    blk = set_block_theta (blk, 0);
@@ -505,7 +512,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [307, 326]);
    params = struct();
-       params.txt = "''Calculate the Wheel Speed for the\nAnti-Lock Braking System (ABS) Simulation ''";
+       params.txt = "Calculate the Wheel Speed for the...
+Anti-Lock Braking System (ABS) Simulation ";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -513,7 +521,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [301, 42]);
    params = struct();
-       params.txt = "''Copyright 1990-2010 The MathWorks, Inc.''";
+       params.txt = "Copyright 1990-2010 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -526,7 +534,7 @@ tol = [ "1e-6"; "1e-3"; "auto"; "25"; "0"; "ode45"; ".01" ];
 sldemo_wheelspeed_absbrake = set_solver_parameters (sldemo_wheelspeed_absbrake, tol);
 wks = ...
       ["DataTag0";
-      "pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 25"];
+      "_final_simulation_time = 25"];
 sldemo_wheelspeed_absbrake = set_model_workspace (sldemo_wheelspeed_absbrake, wks);
 
 sldemo_wheelspeed_absbrake = evaluate_model (sldemo_wheelspeed_absbrake, %scicos_context);

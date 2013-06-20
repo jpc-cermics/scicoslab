@@ -15,8 +15,8 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Reshape");
    ctx = ...
-         ["//OutputDimensions = ""[3,3]""";
-         "//OutputDimensionality = ""Customize"""];
+         [// OutputDimensions = "[3,3]";
+         // OutputDimensionality = "Customize"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -51,8 +51,8 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//Parameters = ""SampleTime,IPadd""";
-         "//FunctionName = ""Vicon_sf"""];
+         [// Parameters = "SampleTime,IPadd";
+         // FunctionName = "Vicon_sf"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -269,8 +269,8 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//Parameters = ""SampleTime,IPadd,Port1,Port2""";
-         "//FunctionName = ""ConLink_sf"""];
+         [// Parameters = "SampleTime,IPadd,Port1,Port2";
+         // FunctionName = "ConLink_sf"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -404,7 +404,7 @@ function scsm = subsystem_0 ()
        params.per = "_final_simulation_time";
        params.N = "15";
        params.heritance = "1";
-       params.nom = "Pos / Euler";
+       params.nom = "Pos/Euler";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -423,8 +423,8 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "");
    ctx = ...
-         ["//RTenable = ""1""";
-         "//SampleTime = ""0.01"""];
+         [// RTenable = "1";
+         // SampleTime = "0.01"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -460,3 +460,51 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_1 ();
    params = struct();
+       params.IPadd.value = "192.38.56.117";
+       params.IPadd.prompt = "IP address (ie: 127.0.0.1)";
+       params.SampleTime.value = "0.01";
+       params.SampleTime.prompt = "Sample time"
+   blk = set_block_mask (blk, params, "?");
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag10] = add_block (scsm, blk);
+   scsm = add_explicit_link (scsm, [block_tag2, "2"], [block_tag4, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag4, "2"], [block_tag0, "2"], []);
+   scsm = add_explicit_link (scsm, [block_tag4, "1"], [block_tag0, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag10, "5"], [block_tag7, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag10, "4"], [block_tag8, "2"], [5, 0; 0, 25]);
+   scsm = add_explicit_link (scsm, [block_tag10, "1"], [block_tag8, "1"], [5, 0; 0, -20]);
+   scsm = add_explicit_link (scsm, [block_tag9, "1"], [block_tag6, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag1, "1"], [block_tag5, "1"], [0, 0]);
+   scsm = add_explicit_link (scsm, [block_tag3, "2"], [block_tag, "2"], []);
+   scsm = add_explicit_link (scsm, [block_tag3, "1"], [block_tag, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag2, "1"], [block_tag3, "1"], []);
+   blk = instantiate_block ("TEXT_f");
+   blk = set_block_origin (blk, [49, 398]);
+   params = struct();
+       params.txt = "Scope...
+Colour order:...
+Yellow...
+Magenta...
+Cyan...
+Red...
+Green...
+Blue";
+       params.font = "2";
+       params.siz = "4";
+   blk = set_block_parameters (blk, params);
+   [scsm, block_tag11] = add_block (scsm, blk);
+
+endfunction;
+mtlab_demo2 = subsystem_0 ();
+mtlab_demo2 = set_final_time (mtlab_demo2, "inf");
+tol = [ "auto"; "1e-3"; "auto"; "inf"; "0"; "FixedStepDiscrete"; "auto" ];
+mtlab_demo2 = set_solver_parameters (mtlab_demo2, tol);
+wks = ...
+      ["_final_simulation_time = inf";
+      "t0 = clock;...
+T_draw = 0.1;"];
+mtlab_demo2 = set_model_workspace (mtlab_demo2, wks);
+
+mtlab_demo2 = evaluate_model (mtlab_demo2, %scicos_context);
+
+scsm = mtlab_demo2;

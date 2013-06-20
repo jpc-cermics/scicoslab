@@ -164,7 +164,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [58, 587]);
    params = struct();
-       params.txt = "''Here u is treated\nas a vector''";
+       params.txt = "Here u is treated...
+as a vector";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -172,7 +173,9 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [225, 49]);
    params = struct();
-       params.txt = "''Note: [1; 2; 3] * u is NOT allowed. \nThe input vector u isn''''t automatically converted to a row matrix.\nHowever, such automatic conversion occurs when the mode is u.*K''";
+       params.txt = "Note: [1; 2; 3] * u is NOT allowed. ...
+The input vector u isn''t automatically converted to a row matrix....
+However, such automatic conversion occurs when the mode is u.*K";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -184,7 +187,7 @@ Gain_Kum_vector = set_final_time (Gain_Kum_vector, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
 Gain_Kum_vector = set_solver_parameters (Gain_Kum_vector, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 1"];
+      ["_final_simulation_time = 1"];
 Gain_Kum_vector = set_model_workspace (Gain_Kum_vector, wks);
 
 Gain_Kum_vector = evaluate_model (Gain_Kum_vector, %scicos_context);

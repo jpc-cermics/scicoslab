@@ -115,7 +115,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [233, 212]);
    params = struct();
-       params.txt = "''State-Event Handling''";
+       params.txt = "State-Event Handling";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -123,7 +123,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [203, 44]);
    params = struct();
-       params.txt = "''Example courtesy of James H. Taylor, \nDept. of Elec Engr., UNB''";
+       params.txt = "Example courtesy of James H. Taylor, ...
+Dept. of Elec Engr., UNB";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -131,7 +132,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [233, 183]);
    params = struct();
-       params.txt = "''(For more information, double click on \nthe ""?"" or open the Model Explorer)''";
+       params.txt = "(For more information, double click on ...
+the ""?"" or open the Model Explorer)";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -139,7 +141,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [233, 13]);
    params = struct();
-       params.txt = "''Copyright 1990-2011 The MathWorks, Inc.''";
+       params.txt = "Copyright 1990-2011 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -151,7 +153,7 @@ sldemo_bangbang = set_final_time (sldemo_bangbang, "100");
 tol = [ "1e-6"; "1e-6"; "auto"; "100"; "0"; "ode23"; "0.1" ];
 sldemo_bangbang = set_solver_parameters (sldemo_bangbang, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 100"];
+      ["_final_simulation_time = 100"];
 sldemo_bangbang = set_model_workspace (sldemo_bangbang, wks);
 
 sldemo_bangbang = evaluate_model (sldemo_bangbang, %scicos_context);

@@ -174,7 +174,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Transport\nDelay");
+   blk = set_block_ident (blk, "Transport...
+Delay");
    blk = set_block_origin (blk, [340, 74]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -192,7 +193,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Transport\nDelay1");
+   blk = set_block_ident (blk, "Transport...
+Delay1");
    blk = set_block_origin (blk, [340, -31]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -215,7 +217,7 @@ tdexample = set_final_time (tdexample, "40");
 tol = [ "auto"; "1e-3"; "auto"; "40"; "0"; "ode45"; "auto" ];
 tdexample = set_solver_parameters (tdexample, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 40"];
+      ["_final_simulation_time = 40"];
 tdexample = set_model_workspace (tdexample, wks);
 
 tdexample = evaluate_model (tdexample, %scicos_context);

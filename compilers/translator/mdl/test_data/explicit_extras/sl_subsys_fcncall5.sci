@@ -9,7 +9,8 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
-   scsm = set_diagram_name (scsm, " Subsystem\ndefinitions");
+   scsm = set_diagram_name (scsm, " Subsystem...
+definitions");
 
 endfunction;
 
@@ -78,7 +79,7 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//FunctionName = ""sf_sfun"""];
+         [// FunctionName = "sf_sfun"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -246,13 +247,13 @@ function scsm = subsystem_3 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         ["//ZeroCross = ""1""";
-         "//SampleTime = ""1""";
-         "//OutputDataType = ""auto""";
-         "//StatesWhenEnabling = ""inherit""";
-         "//TriggerType = ""function-call""";
-         "//SampleTimeType = ""triggered""";
-         "//ShowOutputPort = ""0"""];
+         [// ZeroCross = "1";
+         // SampleTime = "1";
+         // OutputDataType = "auto";
+         // StatesWhenEnabling = "inherit";
+         // TriggerType = "function-call";
+         // SampleTimeType = "triggered";
+         // ShowOutputPort = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -421,13 +422,13 @@ function scsm = subsystem_4 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         ["//ZeroCross = ""1""";
-         "//SampleTime = ""1""";
-         "//OutputDataType = ""auto""";
-         "//StatesWhenEnabling = ""inherit""";
-         "//TriggerType = ""function-call""";
-         "//SampleTimeType = ""triggered""";
-         "//ShowOutputPort = ""0"""];
+         [// ZeroCross = "1";
+         // SampleTime = "1";
+         // OutputDataType = "auto";
+         // StatesWhenEnabling = "inherit";
+         // TriggerType = "function-call";
+         // SampleTimeType = "triggered";
+         // ShowOutputPort = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -728,7 +729,16 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [50, 432]);
    params = struct();
-       params.txt = "''Function-call subsystem with merge blocks examples.\n\nThe following model is an example of a chart that executes two function-calls.\nIt is a somewhat complicated example in that it is using the merge blocks to\nmap multiple signals onto a single memory location. Signals ''''f/d1_out'''' and \n''''g/d1_out'''' are merged into a single memory location and fed back to the chart\nas ''''d1''''. Signals ''''f/k_out'''' and ''''g/k_out'''' are merged into a signal memory \nlocation and fed back to ''''f/k_in''''. The ability to merge signals together\ninto a single memory location and feed them back to the chart enables the\nChart to make complex decisions about how to compute values.''";
+       params.txt = "Function-call subsystem with merge blocks examples....
+...
+The following model is an example of a chart that executes two function-calls....
+It is a somewhat complicated example in that it is using the merge blocks to...
+map multiple signals onto a single memory location. Signals ''f/d1_out'' and ...
+''g/d1_out'' are merged into a single memory location and fed back to the chart...
+as ''d1''. Signals ''f/k_out'' and ''g/k_out'' are merged into a signal memory ...
+location and fed back to ''f/k_in''. The ability to merge signals together...
+into a single memory location and feed them back to the chart enables the...
+Chart to make complex decisions about how to compute values.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -736,7 +746,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [358, 29]);
    params = struct();
-       params.txt = "''Copyright 1990-2011 The MathWorks, Inc.''";
+       params.txt = "Copyright 1990-2011 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -748,7 +758,7 @@ sl_subsys_fcncall5 = set_final_time (sl_subsys_fcncall5, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sl_subsys_fcncall5 = set_solver_parameters (sl_subsys_fcncall5, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 sl_subsys_fcncall5 = set_model_workspace (sl_subsys_fcncall5, wks);
 
 sl_subsys_fcncall5 = evaluate_model (sl_subsys_fcncall5, %scicos_context);

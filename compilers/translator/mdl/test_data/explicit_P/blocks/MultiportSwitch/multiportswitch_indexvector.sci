@@ -77,7 +77,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Multiport\nSwitch");
+   blk = set_block_ident (blk, "Multiport...
+Switch");
    blk = set_block_origin (blk, [270, 132]);
    blk = set_block_size (blk, [30, 47]);
    blk = set_block_theta (blk, 0);
@@ -92,7 +93,7 @@ multiportswitch_indexvector = set_final_time (multiportswitch_indexvector, "10.0
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 multiportswitch_indexvector = set_solver_parameters (multiportswitch_indexvector, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 multiportswitch_indexvector = set_model_workspace (multiportswitch_indexvector, wks);
 
 multiportswitch_indexvector = evaluate_model (multiportswitch_indexvector, %scicos_context);

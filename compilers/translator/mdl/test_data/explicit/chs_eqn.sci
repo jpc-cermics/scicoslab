@@ -56,7 +56,7 @@ function scsm = subsystem_0 ()
    blk0 = instantiate_block ("EXPRESSION");
    params = struct();
        params.%nin = "1";
-       params.%exx = "0.2 * (u / (1 + u ^ 10))";
+       params.%exx = "0.2*(u/(1+u^10))";
        params.%usenz = "0";
    blk0 = set_block_parameters (blk0, params);
    blk0 = set_block_nin (blk0, 1);
@@ -290,7 +290,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 1);
-   blk = set_block_ident (blk, "Transport\nDelay1");
+   blk = set_block_ident (blk, "Transport...
+Delay1");
    blk = set_block_origin (blk, [285, 227]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -314,7 +315,7 @@ chs_eqn = set_final_time (chs_eqn, "1000");
 tol = [ "auto"; "1e-3"; "auto"; "1000"; "0"; "ode3"; "auto" ];
 chs_eqn = set_solver_parameters (chs_eqn, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 1000"];
+      ["_final_simulation_time = 1000"];
 chs_eqn = set_model_workspace (chs_eqn, wks);
 
 chs_eqn = evaluate_model (chs_eqn, %scicos_context);

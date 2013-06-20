@@ -9,7 +9,8 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
-   scsm = set_diagram_name (scsm, " Subsystem\ndefinitions");
+   scsm = set_diagram_name (scsm, " Subsystem...
+definitions");
 
 endfunction;
 
@@ -55,7 +56,7 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//FunctionName = ""sf_sfun"""];
+         [// FunctionName = "sf_sfun"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -138,13 +139,13 @@ function scsm = subsystem_3 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         ["//ZeroCross = ""1""";
-         "//SampleTime = ""1""";
-         "//OutputDataType = ""auto""";
-         "//StatesWhenEnabling = ""held""";
-         "//TriggerType = ""function-call""";
-         "//SampleTimeType = ""periodic""";
-         "//ShowOutputPort = ""0"""];
+         [// ZeroCross = "1";
+         // SampleTime = "1";
+         // OutputDataType = "auto";
+         // StatesWhenEnabling = "held";
+         // TriggerType = "function-call";
+         // SampleTimeType = "periodic";
+         // ShowOutputPort = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -164,8 +165,8 @@ function scsm = subsystem_3 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DataStoreRead");
    ctx = ...
-         ["//DataStoreName = ""A""";
-         "//SampleTime = ""-1"""];
+         [// DataStoreName = "A";
+         // SampleTime = "-1"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -182,7 +183,8 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Data Store\nRead");
+   blk = set_block_ident (blk, "Data Store...
+Read");
    blk = set_block_origin (blk, [80, 47]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -207,7 +209,8 @@ function scsm = subsystem_3 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [163, 127]);
    params = struct();
-       params.txt = "''The TriggerPort block specifies that its \nsample time is periodic, of value 1.0''";
+       params.txt = "The TriggerPort block specifies that its ...
+sample time is periodic, of value 1.0";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -228,13 +231,13 @@ function scsm = subsystem_4 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         ["//ZeroCross = ""1""";
-         "//SampleTime = ""1""";
-         "//OutputDataType = ""auto""";
-         "//StatesWhenEnabling = ""held""";
-         "//TriggerType = ""function-call""";
-         "//SampleTimeType = ""periodic""";
-         "//ShowOutputPort = ""0"""];
+         [// ZeroCross = "1";
+         // SampleTime = "1";
+         // OutputDataType = "auto";
+         // StatesWhenEnabling = "held";
+         // TriggerType = "function-call";
+         // SampleTimeType = "periodic";
+         // ShowOutputPort = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -270,8 +273,8 @@ function scsm = subsystem_4 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DataStoreWrite");
    ctx = ...
-         ["//DataStoreName = ""A""";
-         "//SampleTime = ""-1"""];
+         [// DataStoreName = "A";
+         // SampleTime = "-1"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -290,7 +293,8 @@ function scsm = subsystem_4 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Data Store\nWrite");
+   blk = set_block_ident (blk, "Data Store...
+Write");
    blk = set_block_origin (blk, [185, 72]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -300,27 +304,27 @@ function scsm = subsystem_4 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DiscreteIntegrator");
    ctx = ...
-         ["//RTWStateStorageClass = ""Auto""";
-         "//InitialConditionSource = ""internal""";
-         "//IntegratorMethod = ""Integration: Backward Euler""";
-         "//InitialCondition = ""0""";
-         "//OutMax = ""[]""";
-         "//SampleTime = ""-1""";
-         "//LowerSaturationLimit = ""-inf""";
-         "//gainval = ""1.0""";
-         "//OutDataTypeStr = ""Inherit: Inherit via internal rule""";
-         "//SaturateOnIntegerOverflow = ""0""";
-         "//StateMustResolveToSignalObject = ""0""";
-         "//LimitOutput = ""0""";
-         "//UpperSaturationLimit = ""inf""";
-         "//OutMin = ""[]""";
-         "//IgnoreLimit = ""0""";
-         "//InitialConditionMode = ""State and output""";
-         "//ShowStatePort = ""0""";
-         "//ShowSaturationPort = ""0""";
-         "//LockScale = ""0""";
-         "//ExternalReset = ""none""";
-         "//RndMeth = ""Floor"""];
+         [// RTWStateStorageClass = "Auto";
+         // InitialConditionSource = "internal";
+         // IntegratorMethod = "Integration: Backward Euler";
+         // InitialCondition = "0";
+         // OutMax = "[]";
+         // SampleTime = "-1";
+         // LowerSaturationLimit = "-inf";
+         // gainval = "1.0";
+         // OutDataTypeStr = "Inherit: Inherit via internal rule";
+         // SaturateOnIntegerOverflow = "0";
+         // StateMustResolveToSignalObject = "0";
+         // LimitOutput = "0";
+         // UpperSaturationLimit = "inf";
+         // OutMin = "[]";
+         // IgnoreLimit = "0";
+         // InitialConditionMode = "State and output";
+         // ShowStatePort = "0";
+         // ShowSaturationPort = "0";
+         // LockScale = "0";
+         // ExternalReset = "none";
+         // RndMeth = "Floor"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -346,7 +350,8 @@ function scsm = subsystem_4 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete-Time\nIntegrator");
+   blk = set_block_ident (blk, "Discrete-Time...
+Integrator");
    blk = set_block_origin (blk, [115, 71]);
    blk = set_block_size (blk, [35, 32]);
    blk = set_block_theta (blk, 0);
@@ -356,7 +361,8 @@ function scsm = subsystem_4 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [168, 172]);
    params = struct();
-       params.txt = "''The TriggerPort block specifies that its \nsample time is periodic, of value 1.0''";
+       params.txt = "The TriggerPort block specifies that its ...
+sample time is periodic, of value 1.0";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -406,19 +412,19 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DataStoreMemory");
    ctx = ...
-         ["//RTWStateStorageClass = ""Auto""";
-         "//ReadBeforeWriteMsg = ""none""";
-         "//DataStoreName = ""A""";
-         "//OutMax = ""[]""";
-         "//VectorParams1D = ""1""";
-         "//OutDataTypeStr = ""Inherit: auto""";
-         "//ShowAdditionalParam = ""0""";
-         "//StateMustResolveToSignalObject = ""0""";
-         "//WriteAfterWriteMsg = ""none""";
-         "//SignalType = ""auto""";
-         "//OutMin = ""[]""";
-         "//WriteAfterReadMsg = ""none""";
-         "//InitialValue = ""0"""];
+         [// RTWStateStorageClass = "Auto";
+         // ReadBeforeWriteMsg = "none";
+         // DataStoreName = "A";
+         // OutMax = "[]";
+         // VectorParams1D = "1";
+         // OutDataTypeStr = "Inherit: auto";
+         // ShowAdditionalParam = "0";
+         // StateMustResolveToSignalObject = "0";
+         // WriteAfterWriteMsg = "none";
+         // SignalType = "auto";
+         // OutMin = "[]";
+         // WriteAfterReadMsg = "none";
+         // InitialValue = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -428,7 +434,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Data Store\nMemory");
+   blk = set_block_ident (blk, "Data Store...
+Memory");
    blk = set_block_origin (blk, [50, 114]);
    blk = set_block_size (blk, [32, 30]);
    blk = set_block_theta (blk, 0);
@@ -485,7 +492,28 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [50, 370]);
    params = struct();
-       params.txt = "''Function-call subsystems that specify periodic execution\n\nThe Stateflow chart below is used to schedule the execution order of function-call \nsubsystems in the model.  However, the function-call subsystems are executed \nexactly once every time step.  The function calls are not used to specify \nconditional execution, but rather simply to control the relative order of execution \nof the subsystems.  This can be useful when data is transferred between the \nsubsystems using data stores, in order to ensure the proper sequence for reading \nfrom and writing to the data stores.  Since the function-call subsystems are \nintended to be executed unconditionally, we specify that they have a periodic \nsample time (via the Sample time setting of the subsystems'''' TriggerPort blocks).  \nAs a consequence, during simulation, the engine will verify that the \nperiodic function-call subsystems are indeed executed exactly once per time step.  \nIn addition, when code is generated, elapsed time inside the function-call subsystems \nis represented by a literal value (the specified, constant sample time) instead of \nbeing maintained and computed from timers, as is standard for a function-call \nsubsystem.  Therefore the generated code is significantly more efficient.\n\nNote the sample time color of the function-call subsystems is red rather than cyan,\nindicating a periodic rather than triggered sample time. If the function-call\nconnections are interchanged, the result will be delayed one time step, due\nto the modified interaction between the subsystems'''' data store read and write blocks.''";
+       params.txt = "Function-call subsystems that specify periodic execution...
+...
+The Stateflow chart below is used to schedule the execution order of function-call ...
+subsystems in the model.  However, the function-call subsystems are executed ...
+exactly once every time step.  The function calls are not used to specify ...
+conditional execution, but rather simply to control the relative order of execution ...
+of the subsystems.  This can be useful when data is transferred between the ...
+subsystems using data stores, in order to ensure the proper sequence for reading ...
+from and writing to the data stores.  Since the function-call subsystems are ...
+intended to be executed unconditionally, we specify that they have a periodic ...
+sample time (via the Sample time setting of the subsystems'' TriggerPort blocks).  ...
+As a consequence, during simulation, the engine will verify that the ...
+periodic function-call subsystems are indeed executed exactly once per time step.  ...
+In addition, when code is generated, elapsed time inside the function-call subsystems ...
+is represented by a literal value (the specified, constant sample time) instead of ...
+being maintained and computed from timers, as is standard for a function-call ...
+subsystem.  Therefore the generated code is significantly more efficient....
+...
+Note the sample time color of the function-call subsystems is red rather than cyan,...
+indicating a periodic rather than triggered sample time. If the function-call...
+connections are interchanged, the result will be delayed one time step, due...
+to the modified interaction between the subsystems'' data store read and write blocks.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -493,7 +521,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [318, 27]);
    params = struct();
-       params.txt = "''Copyright 1990-2010 The MathWorks, Inc.''";
+       params.txt = "Copyright 1990-2010 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -505,7 +533,7 @@ sl_subsys_fcncall8 = set_final_time (sl_subsys_fcncall8, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sl_subsys_fcncall8 = set_solver_parameters (sl_subsys_fcncall8, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 sl_subsys_fcncall8 = set_model_workspace (sl_subsys_fcncall8, wks);
 
 sl_subsys_fcncall8 = evaluate_model (sl_subsys_fcncall8, %scicos_context);

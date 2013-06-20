@@ -44,7 +44,7 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "ModelReference");
    ctx = ...
-         ["//SimulationMode = ""Normal"""];
+         [// SimulationMode = "Normal"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -87,7 +87,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Heater\nBlower");
+   blk = set_block_ident (blk, "Heater...
+Blower");
    blk = set_block_origin (blk, [590, 73]);
    blk = set_block_size (blk, [70, 34]);
    blk = set_block_theta (blk, 0);
@@ -144,7 +145,7 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "ModelReference");
    ctx = ...
-         ["//SimulationMode = ""Accelerator"""];
+         [// SimulationMode = "Accelerator"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -200,7 +201,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [668, 18]);
    params = struct();
-       params.txt = "''Copyright 1990-2010 The MathWorks, Inc.''";
+       params.txt = "Copyright 1990-2010 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -208,12 +209,12 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_mdlref_heater = subsystem_0 ();
-sldemo_mdlref_heater = set_final_time (sldemo_mdlref_heater, "2*24*60*60");
-tol = [ "1e-6"; "1e-3"; "auto"; "2*24*60*60"; "0"; "ode3"; "auto" ];
+sldemo_mdlref_heater = set_final_time (sldemo_mdlref_heater, "2 * 24 * 60 * 60");
+tol = [ "1e-6"; "1e-3"; "auto"; "2 * 24 * 60 * 60"; "0"; "ode3"; "auto" ];
 sldemo_mdlref_heater = set_solver_parameters (sldemo_mdlref_heater, tol);
 wks = ...
       ["DataTag0";
-      "pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 2*24*60*60"];
+      "_final_simulation_time = 2 * 24 * 60 * 60"];
 sldemo_mdlref_heater = set_model_workspace (sldemo_mdlref_heater, wks);
 
 sldemo_mdlref_heater = evaluate_model (sldemo_mdlref_heater, %scicos_context);

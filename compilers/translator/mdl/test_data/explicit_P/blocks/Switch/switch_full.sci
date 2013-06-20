@@ -867,7 +867,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [121, 549]);
    params = struct();
-       params.txt = "''Treshold = 2\nCriteria = u2 > Treshold''";
+       params.txt = "Treshold = 2...
+Criteria = u2 > Treshold";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -875,7 +876,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [121, 339]);
    params = struct();
-       params.txt = "''Treshold = 2\nCriteria = u2 >= Treshold''";
+       params.txt = "Treshold = 2...
+Criteria = u2 >= Treshold";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -883,7 +885,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [121, 129]);
    params = struct();
-       params.txt = "''Treshold = 2\nCriteria = u2 ~= 0''";
+       params.txt = "Treshold = 2...
+Criteria = u2 ~= 0";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -891,7 +894,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [78, 707]);
    params = struct();
-       params.txt = "''SCALARS''";
+       params.txt = "SCALARS";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -899,7 +902,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [456, 534]);
    params = struct();
-       params.txt = "''Treshold = 2\nCriteria = u2 > Treshold''";
+       params.txt = "Treshold = 2...
+Criteria = u2 > Treshold";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -907,7 +911,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [408, 702]);
    params = struct();
-       params.txt = "''VECTORS''";
+       params.txt = "VECTORS";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -915,7 +919,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [461, 324]);
    params = struct();
-       params.txt = "''Treshold = [0 0 3]\nCriteria = u2 > Treshold''";
+       params.txt = "Treshold = [0 0 3]...
+Criteria = u2 > Treshold";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -923,7 +928,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [776, 539]);
    params = struct();
-       params.txt = "''Treshold = 2\nCriteria = u2 > Treshold''";
+       params.txt = "Treshold = 2...
+Criteria = u2 > Treshold";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -931,7 +937,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [727, 699]);
    params = struct();
-       params.txt = "''MATRIXES''";
+       params.txt = "MATRIXES";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -939,7 +945,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [781, 319]);
    params = struct();
-       params.txt = "''Treshold = [0 0 3; 3 0 0]\nCriteria = u2 > Treshold''";
+       params.txt = "Treshold = [0 0 3; 3 0 0]...
+Criteria = u2 > Treshold";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -951,7 +958,7 @@ switch_full = set_final_time (switch_full, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 switch_full = set_solver_parameters (switch_full, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 switch_full = set_model_workspace (switch_full, wks);
 
 switch_full = evaluate_model (switch_full, %scicos_context);

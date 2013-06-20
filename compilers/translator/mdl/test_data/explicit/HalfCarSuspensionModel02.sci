@@ -403,7 +403,7 @@ HalfCarSuspensionModel02 = set_final_time (HalfCarSuspensionModel02, "2");
 tol = [ "auto"; "1e-3"; "auto"; "2"; "0"; "ode4"; "auto" ];
 HalfCarSuspensionModel02 = set_solver_parameters (HalfCarSuspensionModel02, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 2"];
+      ["_final_simulation_time = 2"];
 HalfCarSuspensionModel02 = set_model_workspace (HalfCarSuspensionModel02, wks);
 
 HalfCarSuspensionModel02 = evaluate_model (HalfCarSuspensionModel02, %scicos_context);

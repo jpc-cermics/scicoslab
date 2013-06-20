@@ -70,15 +70,16 @@ let genr block_id desc =
 
   let clrs = (Si "clrs", Sv "[ 1, 3, 5, 7, 9, 11, 13, 15 ]") in
   let other_params = [
-    (Si "win", Sv "-1");
+    (Si "win", Ss "-1");
     (Si "wpos", Sv og);
     (Si "wdim", Sv sz);
     (Si "ymin", Sv y_min);
     (Si "ymax", Sv y_max);
     (Si "per", Sv per);
-    (Si "N", Sv "15");
-    (Si "heritance", Sv "1");
-    (Si "nom", Sv (Mdl_translation.matlab_script_of_name name));
+    (Si "N", Ss "15");
+    (Si "heritance", Ss "1");
+(*    (Si "nom", Ss (Mdl_translation.matlab_script_of_name name)); *)
+    (Si "nom", Ss name);
   ] in
 
   let scicos_block_type, scicos_parameters =

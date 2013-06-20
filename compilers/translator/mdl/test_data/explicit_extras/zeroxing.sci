@@ -13,7 +13,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [218, 170]);
    params = struct();
-       params.txt = "''Zero Crossing Demonstration''";
+       params.txt = "Zero Crossing Demonstration";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -21,7 +21,14 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [20, 152]);
    params = struct();
-       params.txt = "''This demonstration shows how zero crossings work in Simulink.  In this model, \nthree shifted sine waves are fed into an absolute value block and saturation block.\nAt exactly t = 5, the output of the switch block changes from the absolute value \nto the saturation block.  Zero crossings in Simulink will automatically detect exactly\nwhen the switch block changes its output, and the solver will step to the exact \ntime that the event happens.  This can be seen by examining the output in the scope. \n\n''";
+       params.txt = "This demonstration shows how zero crossings work in Simulink.  In this model, ...
+three shifted sine waves are fed into an absolute value block and saturation block....
+At exactly t = 5, the output of the switch block changes from the absolute value ...
+to the saturation block.  Zero crossings in Simulink will automatically detect exactly...
+when the switch block changes its output, and the solver will step to the exact ...
+time that the event happens.  This can be seen by examining the output in the scope. ...
+...
+";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -333,7 +340,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [218, 271]);
    params = struct();
-       params.txt = "''Zero Crossing Detection in Simulink 4''";
+       params.txt = "Zero Crossing Detection in Simulink 4";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -341,7 +348,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [227, 20]);
    params = struct();
-       params.txt = "''Copyright 2004-2008 The MathWorks, Inc.''";
+       params.txt = "Copyright 2004-2008 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -353,7 +360,7 @@ zeroxing = set_final_time (zeroxing, "10");
 tol = [ "1e-6"; "1e-3"; "auto"; "10"; "0"; "VariableStepDiscrete"; "auto" ];
 zeroxing = set_solver_parameters (zeroxing, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10"];
+      ["_final_simulation_time = 10"];
 zeroxing = set_model_workspace (zeroxing, wks);
 
 zeroxing = evaluate_model (zeroxing, %scicos_context);

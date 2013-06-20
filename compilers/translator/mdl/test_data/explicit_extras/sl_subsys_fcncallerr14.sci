@@ -9,7 +9,8 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
-   scsm = set_diagram_name (scsm, " Subsystem\ndefinitions");
+   scsm = set_diagram_name (scsm, " Subsystem...
+definitions");
 
 endfunction;
 
@@ -55,7 +56,7 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//FunctionName = ""sf_sfun"""];
+         [// FunctionName = "sf_sfun"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -139,13 +140,13 @@ function scsm = subsystem_3 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         ["//ZeroCross = ""1""";
-         "//SampleTime = ""1""";
-         "//OutputDataType = ""auto""";
-         "//StatesWhenEnabling = ""held""";
-         "//TriggerType = ""function-call""";
-         "//SampleTimeType = ""periodic""";
-         "//ShowOutputPort = ""0"""];
+         [// ZeroCross = "1";
+         // SampleTime = "1";
+         // OutputDataType = "auto";
+         // StatesWhenEnabling = "held";
+         // TriggerType = "function-call";
+         // SampleTimeType = "periodic";
+         // ShowOutputPort = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -229,13 +230,13 @@ function scsm = subsystem_4 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         ["//ZeroCross = ""1""";
-         "//SampleTime = ""1""";
-         "//OutputDataType = ""auto""";
-         "//StatesWhenEnabling = ""held""";
-         "//TriggerType = ""function-call""";
-         "//SampleTimeType = ""periodic""";
-         "//ShowOutputPort = ""0"""];
+         [// ZeroCross = "1";
+         // SampleTime = "1";
+         // OutputDataType = "auto";
+         // StatesWhenEnabling = "held";
+         // TriggerType = "function-call";
+         // SampleTimeType = "periodic";
+         // ShowOutputPort = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -484,7 +485,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [64, 53]);
    params = struct();
-       params.txt = "''To fix this model, you can move the Gain block into either f1 or f2.''";
+       params.txt = "To fix this model, you can move the Gain block into either f1 or f2.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -492,7 +493,17 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [64, 316]);
    params = struct();
-       params.txt = "''Data dependency violation invovling branched function-call signal and block\nconnecting function-call subsystems\n\nIn the model below, the placement of the Gain block represents a modeling error. \nSpecifically, a data dependency loop exists because of the following conflicting \nrequirements:\n-- Since the Gain block must run before subsystem f2 and the initiator Chart \ncalls f2, Simulink must run the Gain before the Chart.\n-- Since the input to the Gain block sig1 requires the output of subsystem f1, \nf1 must run before the Gain block. In turn, the initiator Chart must call f1 before \nthe Gain block runs.  ''";
+       params.txt = "Data dependency violation invovling branched function-call signal and block...
+connecting function-call subsystems...
+...
+In the model below, the placement of the Gain block represents a modeling error. ...
+Specifically, a data dependency loop exists because of the following conflicting ...
+requirements:...
+-- Since the Gain block must run before subsystem f2 and the initiator Chart ...
+calls f2, Simulink must run the Gain before the Chart....
+-- Since the input to the Gain block sig1 requires the output of subsystem f1, ...
+f1 must run before the Gain block. In turn, the initiator Chart must call f1 before ...
+the Gain block runs.  ";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -504,7 +515,7 @@ sl_subsys_fcncallerr14 = set_final_time (sl_subsys_fcncallerr14, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sl_subsys_fcncallerr14 = set_solver_parameters (sl_subsys_fcncallerr14, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 sl_subsys_fcncallerr14 = set_model_workspace (sl_subsys_fcncallerr14, wks);
 
 sl_subsys_fcncallerr14 = evaluate_model (sl_subsys_fcncallerr14, %scicos_context);

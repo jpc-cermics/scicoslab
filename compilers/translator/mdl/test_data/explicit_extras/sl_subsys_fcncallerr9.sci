@@ -9,7 +9,8 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
-   scsm = set_diagram_name (scsm, " Subsystem\ndefinitions");
+   scsm = set_diagram_name (scsm, " Subsystem...
+definitions");
 
 endfunction;
 
@@ -55,7 +56,7 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//FunctionName = ""sf_sfun"""];
+         [// FunctionName = "sf_sfun"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -174,7 +175,7 @@ function scsm = subsystem_3 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//FunctionName = ""sf_sfun"""];
+         [// FunctionName = "sf_sfun"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -282,13 +283,13 @@ function scsm = subsystem_4 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         ["//ZeroCross = ""1""";
-         "//SampleTime = ""1""";
-         "//OutputDataType = ""auto""";
-         "//StatesWhenEnabling = ""inherit""";
-         "//TriggerType = ""function-call""";
-         "//SampleTimeType = ""triggered""";
-         "//ShowOutputPort = ""0"""];
+         [// ZeroCross = "1";
+         // SampleTime = "1";
+         // OutputDataType = "auto";
+         // StatesWhenEnabling = "inherit";
+         // TriggerType = "function-call";
+         // SampleTimeType = "triggered";
+         // ShowOutputPort = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -372,13 +373,13 @@ function scsm = subsystem_5 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         ["//ZeroCross = ""1""";
-         "//SampleTime = ""1""";
-         "//OutputDataType = ""auto""";
-         "//StatesWhenEnabling = ""inherit""";
-         "//TriggerType = ""function-call""";
-         "//SampleTimeType = ""triggered""";
-         "//ShowOutputPort = ""0"""];
+         [// ZeroCross = "1";
+         // SampleTime = "1";
+         // OutputDataType = "auto";
+         // StatesWhenEnabling = "inherit";
+         // TriggerType = "function-call";
+         // SampleTimeType = "triggered";
+         // ShowOutputPort = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -520,7 +521,13 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [29, 443]);
    params = struct();
-       params.txt = "''Indirect data dependency violation\n\nTo execute f2() we require that its data source, chart1,\nexecute before its initiator, chart2, so that sig1 is\nvalid. Likewise, to execute f1() we require that its data\nsource, chart2, execute before its initiator, chart1 so that\nsig2 is valid. Hence the data dependency violation.''";
+       params.txt = "Indirect data dependency violation...
+...
+To execute f2() we require that its data source, chart1,...
+execute before its initiator, chart2, so that sig1 is...
+valid. Likewise, to execute f1() we require that its data...
+source, chart2, execute before its initiator, chart1 so that...
+sig2 is valid. Hence the data dependency violation.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -528,7 +535,10 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [98, 85]);
    params = struct();
-       params.txt = "''To fix the model, you can:\na) move chart2 and f2() inside of f1() if this is the intended order of operations,\nb) move chart1 and f1() inside of f2() if this is the indended order of operations,\nc) combine chart1 and chart2 into one chart''";
+       params.txt = "To fix the model, you can:...
+a) move chart2 and f2() inside of f1() if this is the intended order of operations,...
+b) move chart1 and f1() inside of f2() if this is the indended order of operations,...
+c) combine chart1 and chart2 into one chart";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -536,7 +546,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [315, 159]);
    params = struct();
-       params.txt = "''sig1''";
+       params.txt = "sig1";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -544,7 +554,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [343, 26]);
    params = struct();
-       params.txt = "''Copyright 1990-2011 The MathWorks, Inc.''";
+       params.txt = "Copyright 1990-2011 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -556,7 +566,7 @@ sl_subsys_fcncallerr9 = set_final_time (sl_subsys_fcncallerr9, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sl_subsys_fcncallerr9 = set_solver_parameters (sl_subsys_fcncallerr9, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 sl_subsys_fcncallerr9 = set_model_workspace (sl_subsys_fcncallerr9, wks);
 
 sl_subsys_fcncallerr9 = evaluate_model (sl_subsys_fcncallerr9, %scicos_context);

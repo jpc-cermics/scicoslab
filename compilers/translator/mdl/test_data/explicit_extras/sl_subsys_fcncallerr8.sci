@@ -9,7 +9,8 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
-   scsm = set_diagram_name (scsm, " Subsystem\ndefinitions");
+   scsm = set_diagram_name (scsm, " Subsystem...
+definitions");
 
 endfunction;
 
@@ -55,7 +56,7 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//FunctionName = ""sf_sfun"""];
+         [// FunctionName = "sf_sfun"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -150,7 +151,7 @@ function scsm = subsystem_3 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//FunctionName = ""sf_sfun"""];
+         [// FunctionName = "sf_sfun"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -234,13 +235,13 @@ function scsm = subsystem_4 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         ["//ZeroCross = ""1""";
-         "//SampleTime = ""1""";
-         "//OutputDataType = ""auto""";
-         "//StatesWhenEnabling = ""inherit""";
-         "//TriggerType = ""function-call""";
-         "//SampleTimeType = ""triggered""";
-         "//ShowOutputPort = ""0"""];
+         [// ZeroCross = "1";
+         // SampleTime = "1";
+         // OutputDataType = "auto";
+         // StatesWhenEnabling = "inherit";
+         // TriggerType = "function-call";
+         // SampleTimeType = "triggered";
+         // ShowOutputPort = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -324,13 +325,13 @@ function scsm = subsystem_5 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         ["//ZeroCross = ""1""";
-         "//SampleTime = ""1""";
-         "//OutputDataType = ""auto""";
-         "//StatesWhenEnabling = ""inherit""";
-         "//TriggerType = ""function-call""";
-         "//SampleTimeType = ""triggered""";
-         "//ShowOutputPort = ""0"""];
+         [// ZeroCross = "1";
+         // SampleTime = "1";
+         // OutputDataType = "auto";
+         // StatesWhenEnabling = "inherit";
+         // TriggerType = "function-call";
+         // SampleTimeType = "triggered";
+         // ShowOutputPort = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -425,7 +426,7 @@ function scsm = subsystem_7 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//FunctionName = ""sf_sfun"""];
+         [// FunctionName = "sf_sfun"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -520,7 +521,7 @@ function scsm = subsystem_8 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//FunctionName = ""sf_sfun"""];
+         [// FunctionName = "sf_sfun"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -615,7 +616,7 @@ function scsm = subsystem_9 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//FunctionName = ""sf_sfun"""];
+         [// FunctionName = "sf_sfun"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -716,13 +717,13 @@ function scsm = subsystem_10 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         ["//ZeroCross = ""1""";
-         "//SampleTime = ""1""";
-         "//OutputDataType = ""auto""";
-         "//StatesWhenEnabling = ""inherit""";
-         "//TriggerType = ""function-call""";
-         "//SampleTimeType = ""triggered""";
-         "//ShowOutputPort = ""0"""];
+         [// ZeroCross = "1";
+         // SampleTime = "1";
+         // OutputDataType = "auto";
+         // StatesWhenEnabling = "inherit";
+         // TriggerType = "function-call";
+         // SampleTimeType = "triggered";
+         // ShowOutputPort = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -806,13 +807,13 @@ function scsm = subsystem_11 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         ["//ZeroCross = ""1""";
-         "//SampleTime = ""1""";
-         "//OutputDataType = ""auto""";
-         "//StatesWhenEnabling = ""inherit""";
-         "//TriggerType = ""function-call""";
-         "//SampleTimeType = ""triggered""";
-         "//ShowOutputPort = ""0"""];
+         [// ZeroCross = "1";
+         // SampleTime = "1";
+         // OutputDataType = "auto";
+         // StatesWhenEnabling = "inherit";
+         // TriggerType = "function-call";
+         // SampleTimeType = "triggered";
+         // ShowOutputPort = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -896,13 +897,13 @@ function scsm = subsystem_12 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         ["//ZeroCross = ""1""";
-         "//SampleTime = ""1""";
-         "//OutputDataType = ""auto""";
-         "//StatesWhenEnabling = ""inherit""";
-         "//TriggerType = ""function-call""";
-         "//SampleTimeType = ""triggered""";
-         "//ShowOutputPort = ""0"""];
+         [// ZeroCross = "1";
+         // SampleTime = "1";
+         // OutputDataType = "auto";
+         // StatesWhenEnabling = "inherit";
+         // TriggerType = "function-call";
+         // SampleTimeType = "triggered";
+         // ShowOutputPort = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -986,13 +987,13 @@ function scsm = subsystem_13 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         ["//ZeroCross = ""1""";
-         "//SampleTime = ""1""";
-         "//OutputDataType = ""auto""";
-         "//StatesWhenEnabling = ""inherit""";
-         "//TriggerType = ""function-call""";
-         "//SampleTimeType = ""triggered""";
-         "//ShowOutputPort = ""0"""];
+         [// ZeroCross = "1";
+         // SampleTime = "1";
+         // OutputDataType = "auto";
+         // StatesWhenEnabling = "inherit";
+         // TriggerType = "function-call";
+         // SampleTimeType = "triggered";
+         // ShowOutputPort = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1168,7 +1169,7 @@ function scsm = subsystem_6 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [14, 630]);
    params = struct();
-       params.txt = "''If we remove the feedback line, by disconnecting the input to f1, as in:''";
+       params.txt = "If we remove the feedback line, by disconnecting the input to f1, as in:";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1176,7 +1177,20 @@ function scsm = subsystem_6 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [16, 342]);
    params = struct();
-       params.txt = "''then Simulink must execute chart1 before chart2 such that the data\nline, sig1, is valid before f2 executes. With the feedback from\nf2 to f1 present, there is a cycle involving f1 and f2.  This cycle\ncauses an inherit ambiguity. If Simulink were to execute chart1\nbefore chart2, then f1 will see a delayed value of sig2. If\nSimulink were to execute chart2 before chart1, then f2 will see a\ndelayed value of sig1.\n\nTherefore, for this type of model, Simulink is asking that you\nspecify the desired behavior by:\n\n  a) Placing an explicit memory or delay block on either sig1 or sig2 \n     such that the delay is clearly spelled out.\n  b) Updating the model to have a single initiator as in:''";
+       params.txt = "then Simulink must execute chart1 before chart2 such that the data...
+line, sig1, is valid before f2 executes. With the feedback from...
+f2 to f1 present, there is a cycle involving f1 and f2.  This cycle...
+causes an inherit ambiguity. If Simulink were to execute chart1...
+before chart2, then f1 will see a delayed value of sig2. If...
+Simulink were to execute chart2 before chart1, then f2 will see a...
+delayed value of sig1....
+...
+Therefore, for this type of model, Simulink is asking that you...
+specify the desired behavior by:...
+...
+  a) Placing an explicit memory or delay block on either sig1 or sig2 ...
+     such that the delay is clearly spelled out....
+  b) Updating the model to have a single initiator as in:";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1184,7 +1198,9 @@ function scsm = subsystem_6 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [0, 57]);
    params = struct();
-       params.txt = "''     In this case, if chart3 calls f4() before f3() then it is very\n     clear to the modeler that f4() will see the previous value of sig1 and\n     the model is well-defined.''";
+       params.txt = "     In this case, if chart3 calls f4() before f3() then it is very...
+     clear to the modeler that f4() will see the previous value of sig1 and...
+     the model is well-defined.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1295,7 +1311,9 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [144, 76]);
    params = struct();
-       params.txt = "''To fix this model, you can do one of two things:\n(1) Convert the two charts into one chart\n(2) Add a memory block on either side of f1 or f2''";
+       params.txt = "To fix this model, you can do one of two things:...
+(1) Convert the two charts into one chart...
+(2) Add a memory block on either side of f1 or f2";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1303,7 +1321,13 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [84, 339]);
    params = struct();
-       params.txt = "''Function-call subsystem cycle data dependency violation\n\nTo execute f2() we require that its data source, f1(),\nexecute before its initiator, chart2, so that sig1 is\nvalid. Likewise, to execute f1() we require that its data\nsource, f2(), execute before its initiator, chart1, so that\nsig2 is valid. Hence the data dependency violation.''";
+       params.txt = "Function-call subsystem cycle data dependency violation...
+...
+To execute f2() we require that its data source, f1(),...
+execute before its initiator, chart2, so that sig1 is...
+valid. Likewise, to execute f1() we require that its data...
+source, f2(), execute before its initiator, chart1, so that...
+sig2 is valid. Hence the data dependency violation.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1311,7 +1335,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [343, 22]);
    params = struct();
-       params.txt = "''Copyright 1990-2011 The MathWorks, Inc.''";
+       params.txt = "Copyright 1990-2011 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1323,7 +1347,7 @@ sl_subsys_fcncallerr8 = set_final_time (sl_subsys_fcncallerr8, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sl_subsys_fcncallerr8 = set_solver_parameters (sl_subsys_fcncallerr8, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 sl_subsys_fcncallerr8 = set_model_workspace (sl_subsys_fcncallerr8, wks);
 
 sl_subsys_fcncallerr8 = evaluate_model (sl_subsys_fcncallerr8, %scicos_context);

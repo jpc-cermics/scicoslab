@@ -103,7 +103,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "X Force\n");
+   blk = set_block_ident (blk, "X Force...
+");
    blk = set_block_origin (blk, [135, 500]);
    blk = set_block_size (blk, [65, 24]);
    blk = set_block_theta (blk, 0);
@@ -164,7 +165,7 @@ dynamics_prob2 = set_final_time (dynamics_prob2, "stop_time");
 tol = [ "auto"; "1e-3"; "auto"; "stop_time"; "0"; "ode3"; "auto" ];
 dynamics_prob2 = set_solver_parameters (dynamics_prob2, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = stop_time"];
+      ["_final_simulation_time = stop_time"];
 dynamics_prob2 = set_model_workspace (dynamics_prob2, wks);
 
 dynamics_prob2 = evaluate_model (dynamics_prob2, %scicos_context);

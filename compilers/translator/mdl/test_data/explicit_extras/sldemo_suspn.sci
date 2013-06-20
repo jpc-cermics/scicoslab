@@ -28,7 +28,10 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "THETA\nTHETAdot\nZ\nZdot");
+   blk = set_block_ident (blk, "THETA...
+THETAdot...
+Z...
+Zdot");
    blk = set_block_origin (blk, [35, 145]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -196,7 +199,8 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "pitch\nTorque");
+   blk = set_block_ident (blk, "pitch...
+Torque");
    blk = set_block_origin (blk, [605, 245]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -212,7 +216,8 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Vertical\nForce");
+   blk = set_block_ident (blk, "Vertical...
+Force");
    blk = set_block_origin (blk, [605, 185]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -235,7 +240,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [337, 26]);
    params = struct();
-       params.txt = "''Two DOF Spring/Damper Model''";
+       params.txt = "Two DOF Spring/Damper Model";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -280,7 +285,10 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "THETA\nTHETAdot\nZ\nZdot");
+   blk = set_block_ident (blk, "THETA...
+THETAdot...
+Z...
+Zdot");
    blk = set_block_origin (blk, [35, 145]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -448,7 +456,8 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "pitch\nTorque");
+   blk = set_block_ident (blk, "pitch...
+Torque");
    blk = set_block_origin (blk, [605, 245]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -464,7 +473,8 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Vertical\nForce");
+   blk = set_block_ident (blk, "Vertical...
+Force");
    blk = set_block_origin (blk, [605, 185]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -487,7 +497,7 @@ function scsm = subsystem_3 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [337, 26]);
    params = struct();
-       params.txt = "''Two DOF Spring/Damper Model''";
+       params.txt = "Two DOF Spring/Damper Model";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -572,12 +582,13 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_1 ();
    params = struct();
        params.K.value = "kf";
-       params.K.prompt = Stiffness = spring rate:;
+       params.K.prompt = "Stiffness = spring rate:";
        params.C.value = "cf";
-       params.C.prompt = Damping rate:;
+       params.C.prompt = "Damping rate:";
        params.L.value = "-Lf";
-       params.L.prompt = Moment arm:
-   blk = set_block_mask (blk, params, "Half-Car Suspension\nThe spring and damping rates for an individual wheel are entered below.  Their combined effect as applied to two wheels at the specified distance from the center of mass is computed.  The distance should be specified as positive if the subsystem is oriented such that increasing z corresponds to increasing theta, negative otherwise.");
+       params.L.prompt = "Moment arm:"
+   blk = set_block_mask (blk, params, "Half-Car Suspension...
+The spring and damping rates for an individual wheel are entered below.  Their combined effect as applied to two wheels at the specified distance from the center of mass is computed.  The distance should be specified as positive if the subsystem is oriented such that increasing z corresponds to increasing theta, negative otherwise.");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_super_block ();
@@ -667,7 +678,9 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Pitch moment \ninduced by \nvehicle acceleration");
+   blk = set_block_ident (blk, "Pitch moment ...
+induced by ...
+vehicle acceleration");
    blk = set_block_origin (blk, [105, 370]);
    blk = set_block_size (blk, [50, 44]);
    blk = set_block_theta (blk, 0);
@@ -687,12 +700,13 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_3 ();
    params = struct();
        params.K.value = "kr";
-       params.K.prompt = Stiffness = spring rate:;
+       params.K.prompt = "Stiffness = spring rate:";
        params.C.value = "cr";
-       params.C.prompt = Damping rate:;
+       params.C.prompt = "Damping rate:";
        params.L.value = "Lr";
-       params.L.prompt = Moment arm:
-   blk = set_block_mask (blk, params, "Half-Car Suspension\nThe spring and damping rates for an individual wheel are entered below.  Their combined effect as applied to two wheels at the specified distance from the center of mass is computed.  The distance should be specified as positive if the subsystem is oriented such that increasing z corresponds to increasing theta, negative otherwise.");
+       params.L.prompt = "Moment arm:"
+   blk = set_block_mask (blk, params, "Half-Car Suspension...
+The spring and damping rates for an individual wheel are entered below.  Their combined effect as applied to two wheels at the specified distance from the center of mass is computed.  The distance should be specified as positive if the subsystem is oriented such that increasing z corresponds to increasing theta, negative otherwise.");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag12] = add_block (scsm, blk);
    blk = instantiate_block ("STEP_FUNC");
@@ -872,7 +886,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "acceleration \ndue to gravity");
+   blk = set_block_ident (blk, "acceleration ...
+due to gravity");
    blk = set_block_origin (blk, [280, 95]);
    blk = set_block_size (blk, [35, 24]);
    blk = set_block_theta (blk, 0);
@@ -909,7 +924,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [397, 465]);
    params = struct();
-       params.txt = "''Vehicle Suspension Model''";
+       params.txt = "Vehicle Suspension Model";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -917,7 +932,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [401, 26]);
    params = struct();
-       params.txt = "''Copyright 1990-2009 The MathWorks, Inc.''";
+       params.txt = "Copyright 1990-2009 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -929,8 +944,8 @@ sldemo_suspn = set_final_time (sldemo_suspn, "10");
 tol = [ "1e-6"; "1e-3"; "auto"; "10"; "0"; "ode45"; "0.01" ];
 sldemo_suspn = set_solver_parameters (sldemo_suspn, tol);
 wks = ...
-      ["sldemo_suspdat; %load data from file";
-      "pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10"];
+      ["sldemo_suspdat;%load data from file";
+      "_final_simulation_time = 10"];
 sldemo_suspn = set_model_workspace (sldemo_suspn, wks);
 
 sldemo_suspn = evaluate_model (sldemo_suspn, %scicos_context);

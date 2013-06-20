@@ -158,7 +158,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [36, 604]);
    params = struct();
-       params.txt = "''ft''";
+       params.txt = "ft";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -166,7 +166,17 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [68, 350]);
    params = struct();
-       params.txt = "''PID- settings\n\nK_p=0.6/K_m\n\nK_d=(K_p \pi)/(4 \omega_m)\n\nK_i=(K_p \omega_m)/\pi\n\nK_m= Gain Setting\n\n\omega_m = 1.23''";
+       params.txt = "PID- settings...
+...
+K_p=0.6/K_m...
+...
+K_d=(K_p \pi)/(4 \omega_m)...
+...
+K_i=(K_p \omega_m)/\pi...
+...
+K_m= Gain Setting...
+...
+\omega_m = 1.23";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -174,7 +184,10 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [235, 386]);
    params = struct();
-       params.txt = "''\nTEST 1\n1 Hour Test on Last Monday \nOpen Book - Class Notes Only''";
+       params.txt = "...
+TEST 1...
+1 Hour Test on Last Monday ...
+Open Book - Class Notes Only";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -220,9 +233,9 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "PID Controller");
    ctx = ...
-         ["//D = ""2""";
-         "//P = ""20""";
-         "//I = ""5"""];
+         [// D = "2";
+         // P = "20";
+         // I = "5"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -340,7 +353,10 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [565, 50]);
    params = struct();
-       params.txt = "''\nTEST 1\n1 Hour Test on Last Monday \nOpen Book - Class Notes Only''";
+       params.txt = "...
+TEST 1...
+1 Hour Test on Last Monday ...
+Open Book - Class Notes Only";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -352,7 +368,7 @@ mesm533_211210 = set_final_time (mesm533_211210, "15");
 tol = [ "auto"; "1e-3"; "auto"; "15"; "0"; "ode45"; "auto" ];
 mesm533_211210 = set_solver_parameters (mesm533_211210, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 15"];
+      ["_final_simulation_time = 15"];
 mesm533_211210 = set_model_workspace (mesm533_211210, wks);
 
 mesm533_211210 = evaluate_model (mesm533_211210, %scicos_context);

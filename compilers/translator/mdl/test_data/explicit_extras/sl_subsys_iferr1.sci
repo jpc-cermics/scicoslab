@@ -9,7 +9,8 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
-   scsm = set_diagram_name (scsm, " Subsystem\ndefinitions");
+   scsm = set_diagram_name (scsm, " Subsystem...
+definitions");
 
 endfunction;
 
@@ -44,8 +45,8 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "ActionPort");
    ctx = ...
-         ["//ActionType = ""then""";
-         "//InitializeStates = ""held"""];
+         [// ActionType = "then";
+         // InitializeStates = "held"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -164,14 +165,14 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DiscretePulseGenerator");
    ctx = ...
-         ["//VectorParams1D = ""1""";
-         "//SampleTime = ""1""";
-         "//TimeSource = ""Use simulation time""";
-         "//PulseType = ""Sample based""";
-         "//PhaseDelay = ""0""";
-         "//PulseWidth = ""1""";
-         "//Amplitude = ""1""";
-         "//Period = ""2"""];
+         [// VectorParams1D = "1";
+         // SampleTime = "1";
+         // TimeSource = "Use simulation time";
+         // PulseType = "Sample based";
+         // PhaseDelay = "0";
+         // PulseWidth = "1";
+         // Amplitude = "1";
+         // Period = "2"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -188,7 +189,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete Pulse\nGenerator");
+   blk = set_block_ident (blk, "Discrete Pulse...
+Generator");
    blk = set_block_origin (blk, [175, 123]);
    blk = set_block_size (blk, [55, 32]);
    blk = set_block_theta (blk, 0);
@@ -198,11 +200,11 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "If");
    ctx = ...
-         ["//ZeroCross = ""1""";
-         "//SampleTime = ""-1""";
-         "//IfExpression = ""u1 > 0""";
-         "//ShowElse = ""0""";
-         "//NumInputs = ""1"""];
+         [// ZeroCross = "1";
+         // SampleTime = "-1";
+         // IfExpression = "u1 > 0";
+         // ShowElse = "0";
+         // NumInputs = "1"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -253,14 +255,14 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DiscretePulseGenerator");
    ctx = ...
-         ["//VectorParams1D = ""1""";
-         "//SampleTime = ""1""";
-         "//TimeSource = ""Use simulation time""";
-         "//PulseType = ""Sample based""";
-         "//PhaseDelay = ""0""";
-         "//PulseWidth = ""1""";
-         "//Amplitude = ""1""";
-         "//Period = ""2"""];
+         [// VectorParams1D = "1";
+         // SampleTime = "1";
+         // TimeSource = "Use simulation time";
+         // PulseType = "Sample based";
+         // PhaseDelay = "0";
+         // PulseWidth = "1";
+         // Amplitude = "1";
+         // Period = "2"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -277,7 +279,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Pulse\nGenerator");
+   blk = set_block_ident (blk, "Pulse...
+Generator");
    blk = set_block_origin (blk, [105, 208]);
    blk = set_block_size (blk, [50, 32]);
    blk = set_block_theta (blk, 0);
@@ -308,7 +311,14 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [40, 325]);
    params = struct();
-       params.txt = "''Invalid If block and action subsystem\n\nThe following model is an example of an if-action block erroneously executing the\naction subsystem ''''If body''''. Block B is driving the ''''If body'''' block and \nmust execute before the ''''If'''' block. However, the ''''If body'''' block needs to execute \nbefore ''''B''''. This poses a causality problem.  To execute ''''If body'''', we must \nfirst execute ''''If'''', before ''''B''''. However, ''''B'''' must execute prior to \n""If'''' and, hence, the error.''";
+       params.txt = "Invalid If block and action subsystem...
+...
+The following model is an example of an if-action block erroneously executing the...
+action subsystem ''If body''. Block B is driving the ''If body'' block and ...
+must execute before the ''If'' block. However, the ''If body'' block needs to execute ...
+before ''B''. This poses a causality problem.  To execute ''If body'', we must ...
+first execute ''If'', before ''B''. However, ''B'' must execute prior to ...
+""If'' and, hence, the error.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -316,7 +326,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [109, 55]);
    params = struct();
-       params.txt = "''To fix the error, a memory block should be placed in the feedback path, or\nthe loop should be moved into the If Body.''";
+       params.txt = "To fix the error, a memory block should be placed in the feedback path, or...
+the loop should be moved into the If Body.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -324,7 +335,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [363, 17]);
    params = struct();
-       params.txt = "''Copyright 1990-2011 The MathWorks, Inc.''";
+       params.txt = "Copyright 1990-2011 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -336,7 +347,7 @@ sl_subsys_iferr1 = set_final_time (sl_subsys_iferr1, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sl_subsys_iferr1 = set_solver_parameters (sl_subsys_iferr1, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 sl_subsys_iferr1 = set_model_workspace (sl_subsys_iferr1, wks);
 
 sl_subsys_iferr1 = evaluate_model (sl_subsys_iferr1, %scicos_context);

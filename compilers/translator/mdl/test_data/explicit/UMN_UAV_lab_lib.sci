@@ -9,7 +9,8 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [93, 195, 647, 679]);
-   scsm = set_diagram_name (scsm, "Ports and \nSubsystems");
+   scsm = set_diagram_name (scsm, "Ports and ...
+Subsystems");
 
 endfunction;
 
@@ -20,7 +21,8 @@ function scsm = subsystem_2 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [85, 52, 639, 536]);
-   scsm = set_diagram_name (scsm, "Signal\nRouting");
+   scsm = set_diagram_name (scsm, "Signal...
+Routing");
    blk = instantiate_block ("MUX");
    params = struct();
        params.in = "2";
@@ -32,7 +34,8 @@ function scsm = subsystem_2 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Bus\nCreator");
+   blk = set_block_ident (blk, "Bus...
+Creator");
    blk = set_block_origin (blk, [40, 430]);
    blk = set_block_size (blk, [5, 38]);
    blk = set_block_theta (blk, 0);
@@ -42,8 +45,8 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "BusSelector");
    ctx = ...
-         ["//OutputSignals = ""signal1,signal2""";
-         "//OutputAsBus = ""0"""];
+         [// OutputSignals = "signal1,signal2";
+         // OutputAsBus = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -76,7 +79,8 @@ function scsm = subsystem_2 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Bus\nSelector");
+   blk = set_block_ident (blk, "Bus...
+Selector");
    blk = set_block_origin (blk, [100, 430]);
    blk = set_block_size (blk, [5, 38]);
    blk = set_block_theta (blk, 0);
@@ -135,7 +139,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Ports and \nSubsystems");
+   blk = set_block_ident (blk, "Ports and ...
+Subsystems");
    blk = set_block_origin (blk, [140, 453]);
    blk = set_block_size (blk, [52, 45]);
    blk = set_block_theta (blk, 0);
@@ -150,7 +155,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Signal\nRouting");
+   blk = set_block_ident (blk, "Signal...
+Routing");
    blk = set_block_origin (blk, [30, 453]);
    blk = set_block_size (blk, [52, 45]);
    blk = set_block_theta (blk, 0);
@@ -164,7 +170,7 @@ UMN_UAV_lab_lib = set_final_time (UMN_UAV_lab_lib, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 UMN_UAV_lab_lib = set_solver_parameters (UMN_UAV_lab_lib, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 UMN_UAV_lab_lib = set_model_workspace (UMN_UAV_lab_lib, wks);
 
 UMN_UAV_lab_lib = evaluate_model (UMN_UAV_lab_lib, %scicos_context);

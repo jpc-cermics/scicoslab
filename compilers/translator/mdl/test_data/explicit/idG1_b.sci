@@ -267,7 +267,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Transport\nDelay");
+   blk = set_block_ident (blk, "Transport...
+Delay");
    blk = set_block_origin (blk, [415, 177]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -298,7 +299,7 @@ idG1_b = set_final_time (idG1_b, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode45"; "auto" ];
 idG1_b = set_solver_parameters (idG1_b, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 100"];
+      ["_final_simulation_time = 100"];
 idG1_b = set_model_workspace (idG1_b, wks);
 
 idG1_b = evaluate_model (idG1_b, %scicos_context);

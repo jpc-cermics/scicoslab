@@ -415,7 +415,7 @@ sumMultipleInputs = set_final_time (sumMultipleInputs, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 sumMultipleInputs = set_solver_parameters (sumMultipleInputs, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 sumMultipleInputs = set_model_workspace (sumMultipleInputs, wks);
 
 sumMultipleInputs = evaluate_model (sumMultipleInputs, %scicos_context);

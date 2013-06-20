@@ -218,7 +218,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [335, 351]);
    params = struct();
-       params.txt = "''   xdot''";
+       params.txt = "   xdot";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -226,7 +226,14 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [182, 69]);
    params = struct();
-       params.txt = "''This model demonstrates a state-space system that has matrix signals:\n\nxdot = Ax-BKx + Bu \ny = Cx\n\nThe state feedback matrix K was chosen such that the eigenvalues of\nA-BK equal -1+i, -1-i, -2, -3. This ensures that the system is stable.\n''";
+       params.txt = "This model demonstrates a state-space system that has matrix signals:...
+...
+xdot = Ax-BKx + Bu ...
+y = Cx...
+...
+The state feedback matrix K was chosen such that the eigenvalues of...
+A-BK equal -1+i, -1-i, -2, -3. This ensures that the system is stable....
+";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -234,7 +241,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [352, 20]);
    params = struct();
-       params.txt = "''Copyright 2000-2009 The MathWorks, Inc.''";
+       params.txt = "Copyright 2000-2009 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -246,7 +253,7 @@ feedbacksystem = set_final_time (feedbacksystem, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode5"; "auto" ];
 feedbacksystem = set_solver_parameters (feedbacksystem, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 feedbacksystem = set_model_workspace (feedbacksystem, wks);
 
 feedbacksystem = evaluate_model (feedbacksystem, %scicos_context);

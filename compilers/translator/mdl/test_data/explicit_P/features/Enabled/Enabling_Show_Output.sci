@@ -33,9 +33,9 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "EnablePort");
    ctx = ...
-         ["//ZeroCross = ""1""";
-         "//StatesWhenEnabling = ""held""";
-         "//ShowOutputPort = ""1"""];
+         [// ZeroCross = "1";
+         // StatesWhenEnabling = "held";
+         // ShowOutputPort = "1"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -181,7 +181,7 @@ Enabling_Show_Output = set_final_time (Enabling_Show_Output, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode4"; "auto" ];
 Enabling_Show_Output = set_solver_parameters (Enabling_Show_Output, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 Enabling_Show_Output = set_model_workspace (Enabling_Show_Output, wks);
 
 Enabling_Show_Output = evaluate_model (Enabling_Show_Output, %scicos_context);

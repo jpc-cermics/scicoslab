@@ -193,7 +193,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Pulse\nGenerator");
+   blk = set_block_ident (blk, "Pulse...
+Generator");
    blk = set_block_origin (blk, [110, 131]);
    blk = set_block_size (blk, [45, 34]);
    blk = set_block_theta (blk, 0);
@@ -410,7 +411,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [442, 108]);
    params = struct();
-       params.txt = "''I''";
+       params.txt = "I";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -422,7 +423,7 @@ DCPMmotorPWM = set_final_time (DCPMmotorPWM, "4");
 tol = [ "auto"; "1e-3"; "auto"; "4"; "0"; "ode45"; "auto" ];
 DCPMmotorPWM = set_solver_parameters (DCPMmotorPWM, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 4"];
+      ["_final_simulation_time = 4"];
 DCPMmotorPWM = set_model_workspace (DCPMmotorPWM, wks);
 
 DCPMmotorPWM = evaluate_model (DCPMmotorPWM, %scicos_context);

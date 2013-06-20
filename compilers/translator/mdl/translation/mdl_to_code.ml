@@ -21,7 +21,7 @@ let read_mdl_file fname =
   match east with
   | Explicit_model explicit_model
   | Explicit_library explicit_model ->
-    Mdl_to_scicos.compile_model explicit_model
+    Model_to_code.compile_model explicit_model
   | Explicit_interface _explicit_interface_table ->
     Concat_list.list []
 ;;

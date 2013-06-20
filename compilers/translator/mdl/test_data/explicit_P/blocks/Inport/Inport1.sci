@@ -87,7 +87,7 @@ Inport1 = set_final_time (Inport1, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
 Inport1 = set_solver_parameters (Inport1, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 1"];
+      ["_final_simulation_time = 1"];
 Inport1 = set_model_workspace (Inport1, wks);
 
 Inport1 = evaluate_model (Inport1, %scicos_context);

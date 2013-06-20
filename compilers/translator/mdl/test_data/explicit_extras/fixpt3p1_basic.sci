@@ -81,7 +81,7 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         ["//NumInputPorts = ""3"""];
+         [// NumInputPorts = "3"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -118,7 +118,9 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt\nData Type\nDuplicate");
+   blk = set_block_ident (blk, "FixPt...
+Data Type...
+Duplicate");
    blk = set_block_origin (blk, [540, 120]);
    blk = set_block_size (blk, [40, 68]);
    blk = set_block_theta (blk, 0);
@@ -128,24 +130,24 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Propagation");
    ctx = ...
-         ["//BiasMult = ""1""";
-         "//PropDataTypeMode = ""Inherit via propagation rule""";
-         "//IsSigned = ""IsSigned1""";
-         "//NumBitsMult = ""2""";
-         "//IfRefSingle = ""single""";
-         "//NumBitsAllowFinal = ""1:128""";
-         "//IfRefDouble = ""double""";
-         "//BiasBase = ""Bias1+Bias2""";
-         "//PropDataType = ""sfix(16)""";
-         "//ValuesUsedBestPrec = ""[5 -7]""";
-         "//SlopeBase = ""Slope1""";
-         "//NumBitsAdd = ""0""";
-         "//BiasAdd = ""0""";
-         "//NumBitsBase = ""NumBits1""";
-         "//PropScalingMode = ""Inherit via propagation rule""";
-         "//SlopeAdd = ""0""";
-         "//SlopeMult = ""1""";
-         "//PropScaling = ""2^-10"""];
+         [// BiasMult = "1";
+         // PropDataTypeMode = "Inherit via propagation rule";
+         // IsSigned = "IsSigned1";
+         // NumBitsMult = "2";
+         // IfRefSingle = "single";
+         // NumBitsAllowFinal = "1:128";
+         // IfRefDouble = "double";
+         // BiasBase = "Bias1+Bias2";
+         // PropDataType = "sfix(16)";
+         // ValuesUsedBestPrec = "[5 -7]";
+         // SlopeBase = "Slope1";
+         // NumBitsAdd = "0";
+         // BiasAdd = "0";
+         // NumBitsBase = "NumBits1";
+         // PropScalingMode = "Inherit via propagation rule";
+         // SlopeAdd = "0";
+         // SlopeMult = "1";
+         // PropScaling = "2^-10"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -182,7 +184,9 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt\nData Type\nPropagation");
+   blk = set_block_ident (blk, "FixPt...
+Data Type...
+Propagation");
    blk = set_block_origin (blk, [375, 369]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -199,7 +203,8 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt\nGain");
+   blk = set_block_ident (blk, "FixPt...
+Gain");
    blk = set_block_origin (blk, [445, 259]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -217,7 +222,8 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt\nSum");
+   blk = set_block_ident (blk, "FixPt...
+Sum");
    blk = set_block_origin (blk, [155, 250]);
    blk = set_block_size (blk, [45, 58]);
    blk = set_block_theta (blk, 0);
@@ -257,7 +263,8 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [364, 204]);
    params = struct();
-       params.txt = "''Power of 2 Style Shift Block \nshould replace Gain Block''";
+       params.txt = "Power of 2 Style Shift Block ...
+should replace Gain Block";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -316,7 +323,7 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         ["//NumInputPorts = ""3"""];
+         [// NumInputPorts = "3"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -353,7 +360,9 @@ function scsm = subsystem_2 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt\nData Type\nDuplicate");
+   blk = set_block_ident (blk, "FixPt...
+Data Type...
+Duplicate");
    blk = set_block_origin (blk, [160, 348]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -372,7 +381,9 @@ function scsm = subsystem_2 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt\nLogical\nOperator");
+   blk = set_block_ident (blk, "FixPt...
+Logical...
+Operator");
    blk = set_block_origin (blk, [265, 193]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -447,7 +458,9 @@ function scsm = subsystem_2 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt\nRelational\nOperator");
+   blk = set_block_ident (blk, "FixPt...
+Relational...
+Operator");
    blk = set_block_origin (blk, [160, 248]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -522,7 +535,9 @@ function scsm = subsystem_2 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt\nRelational\nOperator1");
+   blk = set_block_ident (blk, "FixPt...
+Relational...
+Operator1");
    blk = set_block_origin (blk, [160, 158]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -639,7 +654,8 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt\nConstant");
+   blk = set_block_ident (blk, "FixPt...
+Constant");
    blk = set_block_origin (blk, [60, 137]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -649,7 +665,7 @@ function scsm = subsystem_3 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         ["//NumInputPorts = ""2"""];
+         [// NumInputPorts = "2"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -850,7 +866,7 @@ function scsm = subsystem_4 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         ["//NumInputPorts = ""3"""];
+         [// NumInputPorts = "3"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1006,24 +1022,24 @@ function scsm = subsystem_5 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Propagation");
    ctx = ...
-         ["//BiasMult = ""1""";
-         "//PropDataTypeMode = ""Specify via dialog""";
-         "//IsSigned = ""IsSigned1 or IsSigned2""";
-         "//NumBitsMult = ""1""";
-         "//IfRefSingle = ""single""";
-         "//NumBitsAllowFinal = ""1:128""";
-         "//IfRefDouble = ""double""";
-         "//BiasBase = ""Bias1""";
-         "//PropDataType = ""uint(NumBits)""";
-         "//ValuesUsedBestPrec = ""[5 -7]""";
-         "//SlopeBase = ""min([Slope1 Slope2])""";
-         "//NumBitsAdd = ""0""";
-         "//BiasAdd = ""0""";
-         "//NumBitsBase = ""max([NumBits1 NumBits2])""";
-         "//PropScalingMode = ""Specify via dialog""";
-         "//SlopeAdd = ""0""";
-         "//SlopeMult = ""1""";
-         "//PropScaling = ""1"""];
+         [// BiasMult = "1";
+         // PropDataTypeMode = "Specify via dialog";
+         // IsSigned = "IsSigned1 or IsSigned2";
+         // NumBitsMult = "1";
+         // IfRefSingle = "single";
+         // NumBitsAllowFinal = "1:128";
+         // IfRefDouble = "double";
+         // BiasBase = "Bias1";
+         // PropDataType = "uint(NumBits)";
+         // ValuesUsedBestPrec = "[5 -7]";
+         // SlopeBase = "min([Slope1 Slope2])";
+         // NumBitsAdd = "0";
+         // BiasAdd = "0";
+         // NumBitsBase = "max([NumBits1 NumBits2])";
+         // PropScalingMode = "Specify via dialog";
+         // SlopeAdd = "0";
+         // SlopeMult = "1";
+         // PropScaling = "1"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1060,7 +1076,9 @@ function scsm = subsystem_5 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt\nData Type\nPropagation");
+   blk = set_block_ident (blk, "FixPt...
+Data Type...
+Propagation");
    blk = set_block_origin (blk, [130, 295]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -1129,7 +1147,7 @@ function scsm = subsystem_5 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Fixed-Point Real World Value Increment");
    ctx = ...
-         ["//ShowPortLabels = ""1"""];
+         [// ShowPortLabels = "1"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1155,7 +1173,8 @@ function scsm = subsystem_5 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Increment\nReal World");
+   blk = set_block_ident (blk, "Increment...
+Real World");
    blk = set_block_origin (blk, [30, 352]);
    blk = set_block_size (blk, [35, 36]);
    blk = set_block_theta (blk, 0);
@@ -1236,7 +1255,8 @@ function scsm = subsystem_6 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt\nConstant");
+   blk = set_block_ident (blk, "FixPt...
+Constant");
    blk = set_block_origin (blk, [60, 137]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -1246,7 +1266,7 @@ function scsm = subsystem_6 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         ["//NumInputPorts = ""2"""];
+         [// NumInputPorts = "2"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1425,7 +1445,8 @@ function scsm = subsystem_7 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt\nConstant");
+   blk = set_block_ident (blk, "FixPt...
+Constant");
    blk = set_block_origin (blk, [60, 137]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -1435,7 +1456,7 @@ function scsm = subsystem_7 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         ["//NumInputPorts = ""2"""];
+         [// NumInputPorts = "2"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1614,7 +1635,8 @@ function scsm = subsystem_8 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt\nConstant");
+   blk = set_block_ident (blk, "FixPt...
+Constant");
    blk = set_block_origin (blk, [60, 137]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -1624,7 +1646,7 @@ function scsm = subsystem_8 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         ["//NumInputPorts = ""2"""];
+         [// NumInputPorts = "2"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1803,7 +1825,8 @@ function scsm = subsystem_9 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt\nConstant");
+   blk = set_block_ident (blk, "FixPt...
+Constant");
    blk = set_block_origin (blk, [60, 137]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -1813,7 +1836,7 @@ function scsm = subsystem_9 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         ["//NumInputPorts = ""2"""];
+         [// NumInputPorts = "2"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -2003,7 +2026,7 @@ function scsm = subsystem_10 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         ["//NumInputPorts = ""4"""];
+         [// NumInputPorts = "4"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -2221,7 +2244,7 @@ function scsm = subsystem_10 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Fixed-Point Real World Value Increment");
    ctx = ...
-         ["//ShowPortLabels = ""1"""];
+         [// ShowPortLabels = "1"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -2339,7 +2362,7 @@ function scsm = subsystem_11 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         ["//NumInputPorts = ""3"""];
+         [// NumInputPorts = "3"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -2494,7 +2517,7 @@ function scsm = subsystem_12 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         ["//NumInputPorts = ""3"""];
+         [// NumInputPorts = "3"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -2645,7 +2668,8 @@ function scsm = subsystem_13 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt\nConstant");
+   blk = set_block_ident (blk, "FixPt...
+Constant");
    blk = set_block_origin (blk, [60, 137]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -2655,7 +2679,7 @@ function scsm = subsystem_13 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         ["//NumInputPorts = ""2"""];
+         [// NumInputPorts = "2"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -2902,7 +2926,7 @@ function scsm = subsystem_14 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         ["//NumInputPorts = ""5"""];
+         [// NumInputPorts = "5"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -3155,7 +3179,7 @@ function scsm = subsystem_15 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         ["//NumInputPorts = ""4"""];
+         [// NumInputPorts = "4"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -3357,7 +3381,7 @@ function scsm = subsystem_16 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         ["//NumInputPorts = ""3"""];
+         [// NumInputPorts = "3"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -3612,7 +3636,7 @@ function scsm = subsystem_17 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         ["//NumInputPorts = ""4"""];
+         [// NumInputPorts = "4"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -3852,7 +3876,9 @@ function scsm = subsystem_17 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [521, 614]);
    params = struct();
-       params.txt = "''External Initial Conditon is achieved here by wiring blocks,\nbut this is not efficient.  This functionally needs to\nbe compiled into a block.''";
+       params.txt = "External Initial Conditon is achieved here by wiring blocks,...
+but this is not efficient.  This functionally needs to...
+be compiled into a block.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -4000,7 +4026,7 @@ function scsm = subsystem_18 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         ["//NumInputPorts = ""5"""];
+         [// NumInputPorts = "5"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -4294,7 +4320,9 @@ function scsm = subsystem_18 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [521, 396]);
    params = struct();
-       params.txt = "''External Initial Conditon is achieved here by wiring blocks,\nbut this is not efficient.  This functionally needs to\nbe compiled into a block.''";
+       params.txt = "External Initial Conditon is achieved here by wiring blocks,...
+but this is not efficient.  This functionally needs to...
+be compiled into a block.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -4381,7 +4409,7 @@ function scsm = subsystem_19 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         ["//NumInputPorts = ""3"""];
+         [// NumInputPorts = "3"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -4588,7 +4616,9 @@ function scsm = subsystem_19 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [351, 346]);
    params = struct();
-       params.txt = "''External Initial Conditon is achieved here by wiring blocks,\nbut this is not efficient.  This functionally needs to\nbe compiled into a block.''";
+       params.txt = "External Initial Conditon is achieved here by wiring blocks,...
+but this is not efficient.  This functionally needs to...
+be compiled into a block.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -4708,7 +4738,7 @@ function scsm = subsystem_20 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         ["//NumInputPorts = ""4"""];
+         [// NumInputPorts = "4"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -4969,7 +4999,9 @@ function scsm = subsystem_20 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [351, 346]);
    params = struct();
-       params.txt = "''External Initial Conditon is achieved here by wiring blocks,\nbut this is not efficient.  This functionally needs to\nbe compiled into a block.''";
+       params.txt = "External Initial Conditon is achieved here by wiring blocks,...
+but this is not efficient.  This functionally needs to...
+be compiled into a block.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -5005,7 +5037,7 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Bit Clear");
    ctx = ...
-         ["//iBit = ""0"""];
+         [// iBit = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -5041,7 +5073,7 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Bit Set");
    ctx = ...
-         ["//iBit = ""0"""];
+         [// iBit = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -5087,9 +5119,9 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_2 ();
    params = struct();
        params.uplimit.value = "4";
-       params.uplimit.prompt = Upper limit:;
+       params.uplimit.prompt = "Upper limit:";
        params.lowlimit.value = "2";
-       params.lowlimit.prompt = Lower Limit:
+       params.lowlimit.prompt = "Lower Limit:"
    blk = set_block_mask (blk, params, "If the input is in the closed interval between the lower limit and the upper limit, then the output is TRUE, otherwise it is FALSE.");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag2] = add_block (scsm, blk);
@@ -5121,7 +5153,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Decrement\nReal World");
+   blk = set_block_ident (blk, "Decrement...
+Real World");
    blk = set_block_origin (blk, [510, -534]);
    blk = set_block_size (blk, [35, 36]);
    blk = set_block_theta (blk, 0);
@@ -5154,7 +5187,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Decrement\nStored Integer");
+   blk = set_block_ident (blk, "Decrement...
+Stored Integer");
    blk = set_block_origin (blk, [650, -534]);
    blk = set_block_size (blk, [35, 36]);
    blk = set_block_theta (blk, 0);
@@ -5187,7 +5221,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Decrement\nTo Zero");
+   blk = set_block_ident (blk, "Decrement...
+To Zero");
    blk = set_block_origin (blk, [160, -89]);
    blk = set_block_size (blk, [105, 36]);
    blk = set_block_theta (blk, 0);
@@ -5220,7 +5255,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Decrement Time\nTo Zero");
+   blk = set_block_ident (blk, "Decrement Time...
+To Zero");
    blk = set_block_origin (blk, [300, -89]);
    blk = set_block_size (blk, [105, 36]);
    blk = set_block_theta (blk, 0);
@@ -5230,7 +5266,7 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Detect Change");
    ctx = ...
-         ["//vinit = ""0"""];
+         [// vinit = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -5256,7 +5292,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Detect\nChange");
+   blk = set_block_ident (blk, "Detect...
+Change");
    blk = set_block_origin (blk, [230, -464]);
    blk = set_block_size (blk, [70, 36]);
    blk = set_block_theta (blk, 0);
@@ -5266,7 +5303,7 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Detect Decrease");
    ctx = ...
-         ["//vinit = ""0.0"""];
+         [// vinit = "0.0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -5292,7 +5329,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Detect\nDecrease");
+   blk = set_block_ident (blk, "Detect...
+Decrease");
    blk = set_block_origin (blk, [125, -464]);
    blk = set_block_size (blk, [70, 36]);
    blk = set_block_theta (blk, 0);
@@ -5302,7 +5340,7 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Detect Increase");
    ctx = ...
-         ["//vinit = ""0.0"""];
+         [// vinit = "0.0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -5328,7 +5366,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Detect\nIncrease");
+   blk = set_block_ident (blk, "Detect...
+Increase");
    blk = set_block_origin (blk, [20, -464]);
    blk = set_block_size (blk, [70, 36]);
    blk = set_block_theta (blk, 0);
@@ -5338,7 +5377,7 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Detect Fall Negative");
    ctx = ...
-         ["//vinit = ""0"""];
+         [// vinit = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -5364,7 +5403,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Detect Fall\nNegative");
+   blk = set_block_ident (blk, "Detect Fall...
+Negative");
    blk = set_block_origin (blk, [230, -543]);
    blk = set_block_size (blk, [70, 44]);
    blk = set_block_theta (blk, 0);
@@ -5374,7 +5414,7 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Detect Fall Nonpositive");
    ctx = ...
-         ["//vinit = ""0"""];
+         [// vinit = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -5400,7 +5440,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Detect Fall\nNonpositive");
+   blk = set_block_ident (blk, "Detect Fall...
+Nonpositive");
    blk = set_block_origin (blk, [335, -543]);
    blk = set_block_size (blk, [70, 44]);
    blk = set_block_theta (blk, 0);
@@ -5410,7 +5451,7 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Detect Rise Nonnegative");
    ctx = ...
-         ["//vinit = ""0"""];
+         [// vinit = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -5436,7 +5477,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Detect Rise\nNonnegative");
+   blk = set_block_ident (blk, "Detect Rise...
+Nonnegative");
    blk = set_block_origin (blk, [125, -543]);
    blk = set_block_size (blk, [70, 44]);
    blk = set_block_theta (blk, 0);
@@ -5446,7 +5488,7 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Detect Rise Positive");
    ctx = ...
-         ["//vinit = ""0"""];
+         [// vinit = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -5472,7 +5514,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Detect Rise\nPositive");
+   blk = set_block_ident (blk, "Detect Rise...
+Positive");
    blk = set_block_origin (blk, [20, -543]);
    blk = set_block_size (blk, [70, 44]);
    blk = set_block_theta (blk, 0);
@@ -5523,7 +5566,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Dynamic\nDead Zone");
+   blk = set_block_ident (blk, "Dynamic...
+Dead Zone");
    blk = set_block_origin (blk, [125, -684]);
    blk = set_block_size (blk, [70, 36]);
    blk = set_block_theta (blk, 0);
@@ -5533,15 +5577,15 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Saturation Dynamic");
    ctx = ...
-         ["//OutDataType = ""fixdt(1, 16)""";
-         "//OutMax = ""[]""";
-         "//OutputDataTypeScalingMode = ""Same as second input""";
-         "//DoSatur = ""0""";
-         "//OutDataTypeStr = ""Inherit: Same as second input""";
-         "//OutScaling = ""2^-10""";
-         "//OutMin = ""[]""";
-         "//LockScale = ""0""";
-         "//RndMeth = ""Floor"""];
+         [// OutDataType = "fixdt(1, 16)";
+         // OutMax = "[]";
+         // OutputDataTypeScalingMode = "Same as second input";
+         // DoSatur = "0";
+         // OutDataTypeStr = "Inherit: Same as second input";
+         // OutScaling = "2^-10";
+         // OutMin = "[]";
+         // LockScale = "0";
+         // RndMeth = "Floor"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -5585,7 +5629,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Dynamic\nSaturation");
+   blk = set_block_ident (blk, "Dynamic...
+Saturation");
    blk = set_block_origin (blk, [20, -684]);
    blk = set_block_size (blk, [70, 36]);
    blk = set_block_theta (blk, 0);
@@ -5605,10 +5650,14 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_3 ();
    params = struct();
        params.const.value = "3.0";
-       params.const.prompt = Constant value:
+       params.const.prompt = "Constant value:"
    blk = set_block_mask (blk, params, "Determine if a signal is equal to a constant.");
    ctx = ...
-         "if length(const) == 1\n  str = [''== '',num2str(const)];\nelse \n  str = ''== C'';\nendif";
+         "if length(const) == 1...
+  str = [''== '',num2str(const)];...
+else ...
+  str = ''== C'';...
+endif";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag16] = add_block (scsm, blk);
@@ -5699,7 +5748,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt\nRate Limiter");
+   blk = set_block_ident (blk, "FixPt...
+Rate Limiter");
    blk = set_block_origin (blk, [230, -684]);
    blk = set_block_size (blk, [35, 36]);
    blk = set_block_theta (blk, 0);
@@ -5709,9 +5759,9 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Sine and Cosine");
    ctx = ...
-         ["//Formula = ""sin(2*pi*u)""";
-         "//OutputWordLength = ""16""";
-         "//NumDataPoints = ""(2^5)+1"""];
+         [// Formula = "sin(2*pi*u)";
+         // OutputWordLength = "16";
+         // NumDataPoints = "(2^5)+1"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -5757,10 +5807,12 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_5 ();
    params = struct();
        params.NumBits.value = "16";
-       params.NumBits.prompt = Number of Bits;
+       params.NumBits.prompt = "Number of Bits";
        params.tsamp.value = "-1";
-       params.tsamp.prompt = Sample time:
-   blk = set_block_mask (blk, params, "This block is a counter that overflows back to zero after it has reached the maximum value possible for the specified number of bits. The count is always initialized to zero.  The output is normally an unsigned integer.\n\nWARNING: This block is intended to overflow.  When global doubles override is on, this block will not wrap back to zero as expected.");
+       params.tsamp.prompt = "Sample time:"
+   blk = set_block_mask (blk, params, "This block is a counter that overflows back to zero after it has reached the maximum value possible for the specified number of bits. The count is always initialized to zero.  The output is normally an unsigned integer....
+...
+WARNING: This block is intended to overflow.  When global doubles override is on, this block will not wrap back to zero as expected.");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag21] = add_block (scsm, blk);
    blk = instantiate_super_block ();
@@ -5778,10 +5830,14 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_6 ();
    params = struct();
        params.const.value = "3.0";
-       params.const.prompt = Constant value:
+       params.const.prompt = "Constant value:"
    blk = set_block_mask (blk, params, "Determine if a signal is greater than or equal to a constant.");
    ctx = ...
-         "if length(const) == 1\n  str = [''>= '',num2str(const)];\nelse \n  str = ''>= C'';\nendif";
+         "if length(const) == 1...
+  str = [''>= '',num2str(const)];...
+else ...
+  str = ''>= C'';...
+endif";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag22] = add_block (scsm, blk);
@@ -5800,10 +5856,14 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_7 ();
    params = struct();
        params.const.value = "3.0";
-       params.const.prompt = Constant value:
+       params.const.prompt = "Constant value:"
    blk = set_block_mask (blk, params, "Determine if a signal is strictly greater than a constant.");
    ctx = ...
-         "if length(const) == 1\n  str = [''> '',num2str(const)];\nelse \n  str = ''> C'';\nendif";
+         "if length(const) == 1...
+  str = [''> '',num2str(const)];...
+else ...
+  str = ''> C'';...
+endif";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag23] = add_block (scsm, blk);
@@ -5812,16 +5872,16 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "GoToSimulinkLibrary");
    ctx = ...
-         ["//SystemSampleTime = ""-1""";
-         "//ShowPortLabels = ""FromPortIcon""";
-         "//RTWMemSecDataConstants = ""Inherit from model""";
-         "//GeneratePreprocessorConditionals = ""0""";
-         "//RTWMemSecFuncInitTerm = ""Inherit from model""";
-         "//LibraryVersion = ""1.1761""";
-         "//RTWMemSecDataParameters = ""Inherit from model""";
-         "//RTWMemSecDataInternal = ""Inherit from model""";
-         "//FunctionWithSeparateData = ""0""";
-         "//RTWMemSecFuncExecute = ""Inherit from model"""];
+         [// SystemSampleTime = "-1";
+         // ShowPortLabels = "FromPortIcon";
+         // RTWMemSecDataConstants = "Inherit from model";
+         // GeneratePreprocessorConditionals = "0";
+         // RTWMemSecFuncInitTerm = "Inherit from model";
+         // LibraryVersion = "1.1761";
+         // RTWMemSecDataParameters = "Inherit from model";
+         // RTWMemSecDataInternal = "Inherit from model";
+         // FunctionWithSeparateData = "0";
+         // RTWMemSecFuncExecute = "Inherit from model"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [0, 1, 1]);
@@ -5863,7 +5923,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Increment\nReal World");
+   blk = set_block_ident (blk, "Increment...
+Real World");
    blk = set_block_origin (blk, [440, -534]);
    blk = set_block_size (blk, [35, 36]);
    blk = set_block_theta (blk, 0);
@@ -5896,7 +5957,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Increment\nStored Integer");
+   blk = set_block_ident (blk, "Increment...
+Stored Integer");
    blk = set_block_origin (blk, [580, -534]);
    blk = set_block_size (blk, [35, 36]);
    blk = set_block_theta (blk, 0);
@@ -5916,10 +5978,14 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_8 ();
    params = struct();
        params.const.value = "3.0";
-       params.const.prompt = Constant value:
+       params.const.prompt = "Constant value:"
    blk = set_block_mask (blk, params, "Determine if a signal is less than or equal to a constant.");
    ctx = ...
-         "if length(const) == 1\n  str = [''<= '',num2str(const)];\nelse \n  str = ''<= C'';\nendif";
+         "if length(const) == 1...
+  str = [''<= '',num2str(const)];...
+else ...
+  str = ''<= C'';...
+endif";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag27] = add_block (scsm, blk);
@@ -5938,10 +6004,14 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_9 ();
    params = struct();
        params.const.value = "3.0";
-       params.const.prompt = Constant value:
+       params.const.prompt = "Constant value:"
    blk = set_block_mask (blk, params, "Determine if a signal is strictly less than a constant.");
    ctx = ...
-         "if length(const) == 1\n  str = [''< '',num2str(const)];\nelse \n  str = ''< C'';\nendif";
+         "if length(const) == 1...
+  str = [''< '',num2str(const)];...
+else ...
+  str = ''< C'';...
+endif";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag28] = add_block (scsm, blk);
@@ -5960,12 +6030,23 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_10 ();
    params = struct();
        params.uplimit.value = "7";
-       params.uplimit.prompt = Upper limit:;
+       params.uplimit.prompt = "Upper limit:";
        params.tsamp.value = "-1";
-       params.tsamp.prompt = Sample time:
+       params.tsamp.prompt = "Sample time:"
    blk = set_block_mask (blk, params, "This block is a counter that wraps back to zero after it has output the specified upper limit.  The count is always initialized to zero.  The output is normally an unsigned integer of 8, 16, or 32 bits.  The smallest number of bits needed to represent the upper limit is used. ");
    ctx = ...
-         "upMax = max(uplimit);\nif upMax <= (2 ^ 8 - 1)\n  nbits = 8;\nelseif upMax <= (2 ^ 16 - 1)\n  nbits = 16;\nelseif upMax <= (2 ^ 32 - 1)\n  nbits = 32;\nelseif upMax <= (2 ^ 64 - 1)\n  nbits = 64;\nelse \n  nbits = 128;\nendif";
+         "upMax = max(uplimit);...
+if upMax <= (2 ^ 8 - 1)...
+  nbits = 8;...
+elseif upMax <= (2 ^ 16 - 1)...
+  nbits = 16;...
+elseif upMax <= (2 ^ 32 - 1)...
+  nbits = 32;...
+elseif upMax <= (2 ^ 64 - 1)...
+  nbits = 64;...
+else ...
+  nbits = 128;...
+endif";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag29] = add_block (scsm, blk);
@@ -6014,10 +6095,14 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_13 ();
    params = struct();
        params.const.value = "3.0";
-       params.const.prompt = Constant value:
+       params.const.prompt = "Constant value:"
    blk = set_block_mask (blk, params, "Determine if a signal is not equal to a constant.");
    ctx = ...
-         "if length(const) == 1\n  str = [''~= '',num2str(const)];\nelse \n  str = ''~= C'';\nendif";
+         "if length(const) == 1...
+  str = [''~= '',num2str(const)];...
+else ...
+  str = ''~= C'';...
+endif";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag32] = add_block (scsm, blk);
@@ -6326,16 +6411,16 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Repeating Sequence Stair");
    ctx = ...
-         ["//ConRadixGroup = ""Best Precision: Vector-wise""";
-         "//OutDataType = ""sfix(16)""";
-         "//OutMax = ""[]""";
-         "//OutputDataTypeScalingMode = ""Specify via dialog""";
-         "//OutDataTypeStr = ""sfix(16)""";
-         "//OutScaling = ""2^-10""";
-         "//OutValues = ""[3 1 4 2 1].''''""";
-         "//OutMin = ""[]""";
-         "//tsamp = ""-1""";
-         "//LockScale = ""0"""];
+         [// ConRadixGroup = "Best Precision: Vector-wise";
+         // OutDataType = "sfix(16)";
+         // OutMax = "[]";
+         // OutputDataTypeScalingMode = "Specify via dialog";
+         // OutDataTypeStr = "sfix(16)";
+         // OutScaling = "2^-10";
+         // OutValues = "[3 1 4 2 1].''";
+         // OutMin = "[]";
+         // tsamp = "-1";
+         // LockScale = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -6402,10 +6487,20 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_16 ();
    params = struct();
        params.vinit.value = "0.0";
-       params.vinit.prompt = Initial condition:;
+       params.vinit.prompt = "Initial condition:";
        params.tsamp.value = "-1";
-       params.tsamp.prompt = Sample time:
-   blk = set_block_mask (blk, params, "Enabled Unit Delay\nStart\n  x = IC   % Initial Condition\nOutput\n  y = IC   % Initial Condition\nUpdate\n  If E   % Enabled\n     x = u\n  else\n     % x stays the same\n  end");
+       params.tsamp.prompt = "Sample time:"
+   blk = set_block_mask (blk, params, "Enabled Unit Delay...
+Start...
+  x = IC   % Initial Condition...
+Output...
+  y = IC   % Initial Condition...
+Update...
+  If E   % Enabled...
+     x = u...
+  else...
+     % x stays the same...
+  end");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag41] = add_block (scsm, blk);
    blk = instantiate_super_block ();
@@ -6423,8 +6518,18 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_17 ();
    params = struct();
        params.tsamp.value = "-1";
-       params.tsamp.prompt = Sample time:
-   blk = set_block_mask (blk, params, "Enabled Unit Delay with External Initial Condition\nStart\n  x = IC   % Initial Condition\nOutput\n  y = IC   % Initial Condition\nUpdate\n  If E   % Enabled\n     x = u\n  else\n     % x stays the same\n  end");
+       params.tsamp.prompt = "Sample time:"
+   blk = set_block_mask (blk, params, "Enabled Unit Delay with External Initial Condition...
+Start...
+  x = IC   % Initial Condition...
+Output...
+  y = IC   % Initial Condition...
+Update...
+  If E   % Enabled...
+     x = u...
+  else...
+     % x stays the same...
+  end");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag42] = add_block (scsm, blk);
    blk = instantiate_super_block ();
@@ -6442,8 +6547,24 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_18 ();
    params = struct();
        params.tsamp.value = "-1";
-       params.tsamp.prompt = Sample time:
-   blk = set_block_mask (blk, params, "Resetable Enabled Unit Delay with External Initial Condition\nStart\n  x = IC   % Initial Condition\nOutput\n  If R   % Reset\n     y = IC   % Initial Condition\n  else\n     y = x\n  end\nUpdate\n  If R   % Reset\n     x = IC   % Initial Condition\n  elseif E   % Enabled\n     x = u\n  else\n     % x stays the same\n  end");
+       params.tsamp.prompt = "Sample time:"
+   blk = set_block_mask (blk, params, "Resetable Enabled Unit Delay with External Initial Condition...
+Start...
+  x = IC   % Initial Condition...
+Output...
+  If R   % Reset...
+     y = IC   % Initial Condition...
+  else...
+     y = x...
+  end...
+Update...
+  If R   % Reset...
+     x = IC   % Initial Condition...
+  elseif E   % Enabled...
+     x = u...
+  else...
+     % x stays the same...
+  end");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag43] = add_block (scsm, blk);
    blk = instantiate_super_block ();
@@ -6461,8 +6582,14 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_19 ();
    params = struct();
        params.tsamp.value = "-1";
-       params.tsamp.prompt = Sample time:
-   blk = set_block_mask (blk, params, "Unit Delay with External Initial Condition\nStart\n  x = IC   % Initial Condition\nOutput\n  y = x\nUpdate\n  x = u");
+       params.tsamp.prompt = "Sample time:"
+   blk = set_block_mask (blk, params, "Unit Delay with External Initial Condition...
+Start...
+  x = IC   % Initial Condition...
+Output...
+  y = x...
+Update...
+  x = u");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag44] = add_block (scsm, blk);
    blk = instantiate_super_block ();
@@ -6480,14 +6607,29 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_20 ();
    params = struct();
        params.tsamp.value = "-1";
-       params.tsamp.prompt = Sample time:
-   blk = set_block_mask (blk, params, "Resetable Unit Delay with External Initial Condition\nStart\n  x = IC   % Initial Condition\nOutput\n  If R   % Reset\n     y = IC   % Initial Condition\n  else\n     y = x\n  end\nUpdate\n  If R   % Reset\n     x = IC   % Initial Condition\n  else\n     x = u\n  end");
+       params.tsamp.prompt = "Sample time:"
+   blk = set_block_mask (blk, params, "Resetable Unit Delay with External Initial Condition...
+Start...
+  x = IC   % Initial Condition...
+Output...
+  If R   % Reset...
+     y = IC   % Initial Condition...
+  else...
+     y = x...
+  end...
+Update...
+  If R   % Reset...
+     x = IC   % Initial Condition...
+  else...
+     x = u...
+  end");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag45] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [237, -8]);
    params = struct();
-       params.txt = "''Fixed-Point Library Version 3.1\nBasic Helper Blocks''";
+       params.txt = "Fixed-Point Library Version 3.1...
+Basic Helper Blocks";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -6495,7 +6637,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [239, -34]);
    params = struct();
-       params.txt = "''Copyright 1994-2004 The MathWorks, Inc.''";
+       params.txt = "Copyright 1994-2004 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -6507,7 +6649,7 @@ fixpt3p1_basic = set_final_time (fixpt3p1_basic, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 fixpt3p1_basic = set_solver_parameters (fixpt3p1_basic, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 fixpt3p1_basic = set_model_workspace (fixpt3p1_basic, wks);
 
 fixpt3p1_basic = evaluate_model (fixpt3p1_basic, %scicos_context);

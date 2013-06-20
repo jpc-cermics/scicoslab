@@ -74,8 +74,8 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "M-S-Function");
    ctx = ...
-         ["//Parameters = ""0.005""";
-         "//FunctionName = ""adapt_lms"""];
+         [// Parameters = "0.005";
+         // FunctionName = "adapt_lms"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -167,7 +167,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Random\nNumber");
+   blk = set_block_ident (blk, "Random...
+Number");
    blk = set_block_origin (blk, [45, 326]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -217,7 +218,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Random\nNumber1");
+   blk = set_block_ident (blk, "Random...
+Number1");
    blk = set_block_origin (blk, [45, 406]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -290,7 +292,7 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_3 ();
    params = struct();
        params.filename.value = "adapt_lms.m";
-       params.filename.prompt = filename
+       params.filename.prompt = "filename"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
          "x = sfundemo_maskdisp;";
@@ -363,7 +365,14 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [372, 183]);
    params = struct();
-       params.txt = "''                                                  \n           \n\n\n\n\n                                                            \n''";
+       params.txt = "                                                  ...
+           ...
+...
+...
+...
+...
+                                                            ...
+";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -371,7 +380,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [403, 482]);
    params = struct();
-       params.txt = "''Level-2 MATLAB file S-function Demo:\nSystem Identification for an FIR Filter ''";
+       params.txt = "Level-2 MATLAB file S-function Demo:...
+System Identification for an FIR Filter ";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -379,7 +389,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [449, 20]);
    params = struct();
-       params.txt = "''Copyright 2004-2010 The MathWorks, Inc.''";
+       params.txt = "Copyright 2004-2010 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -391,8 +401,11 @@ sldemo_msfcn_lms = set_final_time (sldemo_msfcn_lms, "20000");
 tol = [ "auto"; "1e-3"; "auto"; "20000"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_msfcn_lms = set_solver_parameters (sldemo_msfcn_lms, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 20000";
-      "b = [ -0.0012   -0.0014    0.0020    0.0029   -0.0044   -0.0064    0.0090    0.0125 -0.0169   -0.0227    0.0305    0.0412   -0.0573   -0.0850    0.1472    0.4501 0.4501    0.1472   -0.0850   -0.0573    0.0412    0.0305   -0.0227   -0.0169 0.0125    0.0090   -0.0064   -0.0044    0.0029    0.0020   -0.0014   -0.0012];"];
+      ["_final_simulation_time = 20000";
+      "b = [-0.0012,-0.0014,0.0020,0.0029,-0.0044,-0.0064,0.0090,0.0125,-0.0169, ......
+      -0.0227,0.0305,0.0412,-0.0573,-0.0850,0.1472,0.4501,0.4501,0.1472, ......
+      -0.0850,-0.0573,0.0412,0.0305,-0.0227,-0.0169,0.0125,0.0090,-0.0064, ......
+      -0.0044,0.0029,0.0020,-0.0014,-0.0012];"];
 sldemo_msfcn_lms = set_model_workspace (sldemo_msfcn_lms, wks);
 
 sldemo_msfcn_lms = evaluate_model (sldemo_msfcn_lms, %scicos_context);

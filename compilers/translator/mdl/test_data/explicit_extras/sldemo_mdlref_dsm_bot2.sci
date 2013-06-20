@@ -124,8 +124,8 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DataStoreWrite");
    ctx = ...
-         ["//DataStoreName = ""ErrorCond""";
-         "//SampleTime = ""0.1"""];
+         [// DataStoreName = "ErrorCond";
+         // SampleTime = "0.1"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -172,7 +172,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [198, 57]);
    params = struct();
-       params.txt = "''Copyright 1990-2009 The MathWorks, Inc.''";
+       params.txt = "Copyright 1990-2009 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -184,10 +184,3 @@ sldemo_mdlref_dsm_bot2 = set_final_time (sldemo_mdlref_dsm_bot2, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_mdlref_dsm_bot2 = set_solver_parameters (sldemo_mdlref_dsm_bot2, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0";
-      "load sldemo_mdlref_dsm_data.mat"];
-sldemo_mdlref_dsm_bot2 = set_model_workspace (sldemo_mdlref_dsm_bot2, wks);
-
-sldemo_mdlref_dsm_bot2 = evaluate_model (sldemo_mdlref_dsm_bot2, %scicos_context);
-
-scsm = sldemo_mdlref_dsm_bot2;

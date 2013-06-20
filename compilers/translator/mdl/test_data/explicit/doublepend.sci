@@ -143,11 +143,11 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "MATLABFcn");
    ctx = ...
-         ["//OutputSignalType = ""real""";
-         "//OutputDimensions = ""2""";
-         "//MATLABFcn = ""ff""";
-         "//SampleTime = ""0.001""";
-         "//Output1D = ""1"""];
+         [// OutputSignalType = "real";
+         // OutputDimensions = "2";
+         // MATLABFcn = "ff";
+         // SampleTime = "0.001";
+         // Output1D = "1"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -367,7 +367,7 @@ doublepend = set_final_time (doublepend, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "ode45"; "0.001" ];
 doublepend = set_solver_parameters (doublepend, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 20"];
+      ["_final_simulation_time = 20"];
 doublepend = set_model_workspace (doublepend, wks);
 
 doublepend = evaluate_model (doublepend, %scicos_context);

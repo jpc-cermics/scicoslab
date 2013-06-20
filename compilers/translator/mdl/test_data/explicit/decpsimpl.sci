@@ -550,7 +550,7 @@ decpsimpl = set_final_time (decpsimpl, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode45"; "auto" ];
 decpsimpl = set_solver_parameters (decpsimpl, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 100"];
+      ["_final_simulation_time = 100"];
 decpsimpl = set_model_workspace (decpsimpl, wks);
 
 decpsimpl = evaluate_model (decpsimpl, %scicos_context);

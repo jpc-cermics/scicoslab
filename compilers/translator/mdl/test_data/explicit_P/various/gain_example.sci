@@ -70,7 +70,7 @@ gain_example = set_final_time (gain_example, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 gain_example = set_solver_parameters (gain_example, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 gain_example = set_model_workspace (gain_example, wks);
 
 gain_example = evaluate_model (gain_example, %scicos_context);

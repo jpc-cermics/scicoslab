@@ -146,8 +146,8 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//Parameters = ""K1""";
-         "//FunctionName = ""sfun_csparam"""];
+         [// Parameters = "K1";
+         // FunctionName = "sfun_csparam"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -183,8 +183,8 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//Parameters = ""K2""";
-         "//FunctionName = ""sfun_csparam"""];
+         [// Parameters = "K2";
+         // FunctionName = "sfun_csparam"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -229,7 +229,7 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_1 ();
    params = struct();
        params.filename.value = "sfun_csparam.cpp";
-       params.filename.prompt = filename
+       params.filename.prompt = "filename"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
          "x = sfundemo_maskdisp;";
@@ -250,7 +250,7 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_2 ();
    params = struct();
        params.filename.value = "sfun_csparam.tlc";
-       params.filename.prompt = filename
+       params.filename.prompt = "filename"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
          "x = sfundemo_maskdisp;";
@@ -303,7 +303,15 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [399, 278]);
    params = struct();
-       params.txt = "''Code generation - \nGenerate code for the model. Through an inspection of the\nmodel''''s Simulink Coder file and the generated code you will see that the \ngain value parameter is tunable.  In addition, you will see that\n- the data type of K1 is ""real32_T""\n- the data type of K2 is ""int8_T""\n\nInspect sfun_csparam.tlc for details on how to generate code\nfor this S-Function.''";
+       params.txt = "Code generation - ...
+Generate code for the model. Through an inspection of the...
+model''s Simulink Coder file and the generated code you will see that the ...
+gain value parameter is tunable.  In addition, you will see that...
+- the data type of K1 is ""real32_T""...
+- the data type of K2 is ""int8_T""...
+...
+Inspect sfun_csparam.tlc for details on how to generate code...
+for this S-Function.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -311,7 +319,16 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [29, 283]);
    params = struct();
-       params.txt = "''Simulation - \nRun the simulation. It should run infinitely.\nUpdate the value of K1 to 5 and K2 to int8(7)\nin the MATLAB workspace and do an ""Update Diagram"". \nThe use of a run-time parameter for the gain value of the\nS-function allows you to change the value during simulation.\n\nInspect sfun_csparam.cpp for details on:\n- How to use context-sensitive run-time parameters.\n- How to register the parameter''''s data type as an alias data type.''";
+       params.txt = "Simulation - ...
+Run the simulation. It should run infinitely....
+Update the value of K1 to 5 and K2 to int8(7)...
+in the MATLAB workspace and do an ""Update Diagram"". ...
+The use of a run-time parameter for the gain value of the...
+S-function allows you to change the value during simulation....
+...
+Inspect sfun_csparam.cpp for details on:...
+- How to use context-sensitive run-time parameters....
+- How to register the parameter''s data type as an alias data type.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -319,7 +336,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [359, 590]);
    params = struct();
-       params.txt = "''Context-sensitive Parameter Demo''";
+       params.txt = "Context-sensitive Parameter Demo";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -327,7 +344,19 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [34, 111]);
    params = struct();
-       params.txt = "''NOTE:\n- The S-Function that is used in this model acts like a Gain block.\n   It accepts a scalar parameter that is multiplied by the input signal.\n   It sets up its input, output and parameter to all use the same data type.\n- The constant block is configured to output a signal of data type ""MYTYPE""\n   (MYTYPE is a Simulink.AliasType object in the MATLAB workspace).\n- K1 is a ''''double'''' (context-sensitive) parameter.\n   As a result, its data type is determined by the blocks that use it.\n- K2 is an ''''int8'''' parameter.\n   It is not a context sensitive parameter so its data type is fixed.\n   Blocks may need to cast it to the correct data type before using it.\n- Alias data types are ignored unless you are generating code with ''''ert.tlc''''.\n   When using ''''ert.tlc'''', MYTYPE will be preserved in the generated code.''";
+       params.txt = "NOTE:...
+- The S-Function that is used in this model acts like a Gain block....
+   It accepts a scalar parameter that is multiplied by the input signal....
+   It sets up its input, output and parameter to all use the same data type....
+- The constant block is configured to output a signal of data type ""MYTYPE""...
+   (MYTYPE is a Simulink.AliasType object in the MATLAB workspace)....
+- K1 is a ''double'' (context-sensitive) parameter....
+   As a result, its data type is determined by the blocks that use it....
+- K2 is an ''int8'' parameter....
+   It is not a context sensitive parameter so its data type is fixed....
+   Blocks may need to cast it to the correct data type before using it....
+- Alias data types are ignored unless you are generating code with ''ert.tlc''....
+   When using ''ert.tlc'', MYTYPE will be preserved in the generated code.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -335,7 +364,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [541, 55]);
    params = struct();
-       params.txt = "''Copyright 1990-2011 The MathWorks, Inc.''";
+       params.txt = "Copyright 1990-2011 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -347,7 +376,7 @@ sfcndemo_csparam = set_final_time (sfcndemo_csparam, "Inf");
 tol = [ "auto"; "1e-3"; "auto"; "Inf"; "0"; "FixedStepDiscrete"; "auto" ];
 sfcndemo_csparam = set_solver_parameters (sfcndemo_csparam, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = Inf"];
+      ["_final_simulation_time = Inf"];
 sfcndemo_csparam = set_model_workspace (sfcndemo_csparam, wks);
 
 sfcndemo_csparam = evaluate_model (sfcndemo_csparam, %scicos_context);

@@ -75,7 +75,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [192, 128]);
    params = struct();
-       params.txt = "''Mechanical Accelerometer Response,  -2 y(t)\nFIGURE 2.37''";
+       params.txt = "Mechanical Accelerometer Response,  -2 y(t)...
+FIGURE 2.37";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -87,7 +88,7 @@ SIM_Fig2_37 = set_final_time (SIM_Fig2_37, "7");
 tol = [ "auto"; "1e-3"; "auto"; "7"; "0"; "ode45"; "auto" ];
 SIM_Fig2_37 = set_solver_parameters (SIM_Fig2_37, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 7"];
+      ["_final_simulation_time = 7"];
 SIM_Fig2_37 = set_model_workspace (SIM_Fig2_37, wks);
 
 SIM_Fig2_37 = evaluate_model (SIM_Fig2_37, %scicos_context);

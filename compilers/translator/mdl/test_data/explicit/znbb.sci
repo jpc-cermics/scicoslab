@@ -115,7 +115,7 @@ znbb = set_final_time (znbb, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "ode45"; "0.05" ];
 znbb = set_solver_parameters (znbb, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 20"];
+      ["_final_simulation_time = 20"];
 znbb = set_model_workspace (znbb, wks);
 
 znbb = evaluate_model (znbb, %scicos_context);

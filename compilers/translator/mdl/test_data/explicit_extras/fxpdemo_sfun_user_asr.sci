@@ -493,7 +493,9 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Repeating\nSequence\nInterpolated1");
+   blk = set_block_ident (blk, "Repeating...
+Sequence...
+Interpolated1");
    blk = set_block_origin (blk, [20, 779]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -543,7 +545,9 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Repeating\nSequence\nInterpolated2");
+   blk = set_block_ident (blk, "Repeating...
+Sequence...
+Interpolated2");
    blk = set_block_origin (blk, [20, 669]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -593,7 +597,9 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Repeating\nSequence\nInterpolated3");
+   blk = set_block_ident (blk, "Repeating...
+Sequence...
+Interpolated3");
    blk = set_block_origin (blk, [20, 559]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -643,7 +649,9 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Repeating\nSequence\nInterpolated4");
+   blk = set_block_ident (blk, "Repeating...
+Sequence...
+Interpolated4");
    blk = set_block_origin (blk, [20, 449]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -693,7 +701,9 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Repeating\nSequence\nInterpolated5");
+   blk = set_block_ident (blk, "Repeating...
+Sequence...
+Interpolated5");
    blk = set_block_origin (blk, [20, 339]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -743,7 +753,9 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Repeating\nSequence\nInterpolated6");
+   blk = set_block_ident (blk, "Repeating...
+Sequence...
+Interpolated6");
    blk = set_block_origin (blk, [20, 229]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -793,7 +805,9 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Repeating\nSequence\nInterpolated7");
+   blk = set_block_ident (blk, "Repeating...
+Sequence...
+Interpolated7");
    blk = set_block_origin (blk, [20, 119]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -829,8 +843,8 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//Parameters = ""numBitsShiftRight""";
-         "//FunctionName = ""sfun_user_fxp_asr"""];
+         [// Parameters = "numBitsShiftRight";
+         // FunctionName = "sfun_user_fxp_asr"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -856,7 +870,9 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "User Written\nFixed Point\nArithmetic Shift Right1");
+   blk = set_block_ident (blk, "User Written...
+Fixed Point...
+Arithmetic Shift Right1");
    blk = set_block_origin (blk, [130, 749]);
    blk = set_block_size (blk, [45, 40]);
    blk = set_block_theta (blk, 0);
@@ -866,8 +882,8 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//Parameters = ""numBitsShiftRight""";
-         "//FunctionName = ""sfun_user_fxp_asr"""];
+         [// Parameters = "numBitsShiftRight";
+         // FunctionName = "sfun_user_fxp_asr"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -893,7 +909,9 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "User Written\nFixed Point\nArithmetic Shift Right2");
+   blk = set_block_ident (blk, "User Written...
+Fixed Point...
+Arithmetic Shift Right2");
    blk = set_block_origin (blk, [130, 639]);
    blk = set_block_size (blk, [45, 40]);
    blk = set_block_theta (blk, 0);
@@ -903,8 +921,8 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//Parameters = ""numBitsShiftRight""";
-         "//FunctionName = ""sfun_user_fxp_asr"""];
+         [// Parameters = "numBitsShiftRight";
+         // FunctionName = "sfun_user_fxp_asr"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -930,7 +948,9 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "User Written\nFixed Point\nArithmetic Shift Right3");
+   blk = set_block_ident (blk, "User Written...
+Fixed Point...
+Arithmetic Shift Right3");
    blk = set_block_origin (blk, [130, 529]);
    blk = set_block_size (blk, [45, 40]);
    blk = set_block_theta (blk, 0);
@@ -940,8 +960,8 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//Parameters = ""numBitsShiftRight""";
-         "//FunctionName = ""sfun_user_fxp_asr"""];
+         [// Parameters = "numBitsShiftRight";
+         // FunctionName = "sfun_user_fxp_asr"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -967,7 +987,9 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "User Written\nFixed Point\nArithmetic Shift Right4");
+   blk = set_block_ident (blk, "User Written...
+Fixed Point...
+Arithmetic Shift Right4");
    blk = set_block_origin (blk, [130, 419]);
    blk = set_block_size (blk, [45, 40]);
    blk = set_block_theta (blk, 0);
@@ -977,8 +999,8 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//Parameters = ""numBitsShiftRight""";
-         "//FunctionName = ""sfun_user_fxp_asr"""];
+         [// Parameters = "numBitsShiftRight";
+         // FunctionName = "sfun_user_fxp_asr"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1004,7 +1026,9 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "User Written\nFixed Point\nArithmetic Shift Right5");
+   blk = set_block_ident (blk, "User Written...
+Fixed Point...
+Arithmetic Shift Right5");
    blk = set_block_origin (blk, [130, 309]);
    blk = set_block_size (blk, [45, 40]);
    blk = set_block_theta (blk, 0);
@@ -1014,8 +1038,8 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//Parameters = ""numBitsShiftRight""";
-         "//FunctionName = ""sfun_user_fxp_asr"""];
+         [// Parameters = "numBitsShiftRight";
+         // FunctionName = "sfun_user_fxp_asr"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1041,7 +1065,9 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "User Written\nFixed Point\nArithmetic Shift Right6");
+   blk = set_block_ident (blk, "User Written...
+Fixed Point...
+Arithmetic Shift Right6");
    blk = set_block_origin (blk, [130, 199]);
    blk = set_block_size (blk, [45, 40]);
    blk = set_block_theta (blk, 0);
@@ -1051,8 +1077,8 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//Parameters = ""numBitsShiftRight""";
-         "//FunctionName = ""sfun_user_fxp_asr"""];
+         [// Parameters = "numBitsShiftRight";
+         // FunctionName = "sfun_user_fxp_asr"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1078,7 +1104,9 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "User Written\nFixed Point\nArithmetic Shift Right7");
+   blk = set_block_ident (blk, "User Written...
+Fixed Point...
+Arithmetic Shift Right7");
    blk = set_block_origin (blk, [130, 89]);
    blk = set_block_size (blk, [45, 40]);
    blk = set_block_theta (blk, 0);
@@ -1261,7 +1289,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [353, 22]);
    params = struct();
-       params.txt = "''Copyright 1990-2005 The MathWorks Inc.''";
+       params.txt = "Copyright 1990-2005 The MathWorks Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1269,7 +1297,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [234, 832]);
    params = struct();
-       params.txt = "''Fixed-Point S-Functions: Arithmetic Shift''";
+       params.txt = "Fixed-Point S-Functions: Arithmetic Shift";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1281,7 +1309,7 @@ fxpdemo_sfun_user_asr = set_final_time (fxpdemo_sfun_user_asr, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
 fxpdemo_sfun_user_asr = set_solver_parameters (fxpdemo_sfun_user_asr, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 1"];
+      ["_final_simulation_time = 1"];
 fxpdemo_sfun_user_asr = set_model_workspace (fxpdemo_sfun_user_asr, wks);
 
 fxpdemo_sfun_user_asr = evaluate_model (fxpdemo_sfun_user_asr, %scicos_context);

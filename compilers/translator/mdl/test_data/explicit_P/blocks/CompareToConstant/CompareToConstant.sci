@@ -65,7 +65,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Compare\nTo Constant");
+   blk = set_block_ident (blk, "Compare...
+To Constant");
    blk = set_block_origin (blk, [190, 486]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -125,7 +126,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Compare\nTo Constant1");
+   blk = set_block_ident (blk, "Compare...
+To Constant1");
    blk = set_block_origin (blk, [190, 401]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -185,7 +187,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Compare\nTo Constant2");
+   blk = set_block_ident (blk, "Compare...
+To Constant2");
    blk = set_block_origin (blk, [190, 321]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -245,7 +248,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Compare\nTo Constant3");
+   blk = set_block_ident (blk, "Compare...
+To Constant3");
    blk = set_block_origin (blk, [190, 236]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -305,7 +309,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Compare\nTo Constant4");
+   blk = set_block_ident (blk, "Compare...
+To Constant4");
    blk = set_block_origin (blk, [190, 151]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -365,7 +370,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Compare\nTo Constant5");
+   blk = set_block_ident (blk, "Compare...
+To Constant5");
    blk = set_block_origin (blk, [190, 66]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -617,7 +623,7 @@ CompareToConstant = set_final_time (CompareToConstant, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 CompareToConstant = set_solver_parameters (CompareToConstant, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 CompareToConstant = set_model_workspace (CompareToConstant, wks);
 
 CompareToConstant = evaluate_model (CompareToConstant, %scicos_context);

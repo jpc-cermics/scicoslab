@@ -268,7 +268,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [866, 407]);
    params = struct();
-       params.txt = "''Here the input is treated \nas a row matrix''";
+       params.txt = "Here the input is treated ...
+as a row matrix";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -276,7 +277,9 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [876, 243]);
    params = struct();
-       params.txt = "''Here the input is treated \nas a column matrix!\n''";
+       params.txt = "Here the input is treated ...
+as a column matrix!...
+";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -284,7 +287,9 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [880, 55]);
    params = struct();
-       params.txt = "''Here again the input is treated \nas a row matrix!\n''";
+       params.txt = "Here again the input is treated ...
+as a row matrix!...
+";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -296,7 +301,7 @@ Gain_uKm_vector = set_final_time (Gain_uKm_vector, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode45"; "auto" ];
 Gain_uKm_vector = set_solver_parameters (Gain_uKm_vector, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 1"];
+      ["_final_simulation_time = 1"];
 Gain_uKm_vector = set_model_workspace (Gain_uKm_vector, wks);
 
 Gain_uKm_vector = evaluate_model (Gain_uKm_vector, %scicos_context);

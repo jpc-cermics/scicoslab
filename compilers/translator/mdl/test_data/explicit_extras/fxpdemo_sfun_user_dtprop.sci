@@ -178,7 +178,7 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//FunctionName = ""sfun_user_fxp_dtprop"""];
+         [// FunctionName = "sfun_user_fxp_dtprop"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -215,7 +215,10 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "DTProp\nThird Input has Data Type\nNeed for Ideal Sum of First\nTwo Inputs");
+   blk = set_block_ident (blk, "DTProp...
+Third Input has Data Type...
+Need for Ideal Sum of First...
+Two Inputs");
    blk = set_block_origin (blk, [190, 479]);
    blk = set_block_size (blk, [120, 44]);
    blk = set_block_theta (blk, 0);
@@ -225,7 +228,7 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["//FunctionName = ""sfun_user_fxp_dtprop"""];
+         [// FunctionName = "sfun_user_fxp_dtprop"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -262,7 +265,10 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "DTProp\nThird Input has Data Type\nNeed for Ideal Sum of First\nTwo Inputs1");
+   blk = set_block_ident (blk, "DTProp...
+Third Input has Data Type...
+Need for Ideal Sum of First...
+Two Inputs1");
    blk = set_block_origin (blk, [190, 174]);
    blk = set_block_size (blk, [120, 44]);
    blk = set_block_theta (blk, 0);
@@ -748,7 +754,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [438, 29]);
    params = struct();
-       params.txt = "''Copyright 1990-2005 The MathWorks Inc.''";
+       params.txt = "Copyright 1990-2005 The MathWorks Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -756,7 +762,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [284, 659]);
    params = struct();
-       params.txt = "''Fixed-Point S-Functions: Data Type Propagation''";
+       params.txt = "Fixed-Point S-Functions: Data Type Propagation";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -768,7 +774,7 @@ fxpdemo_sfun_user_dtprop = set_final_time (fxpdemo_sfun_user_dtprop, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
 fxpdemo_sfun_user_dtprop = set_solver_parameters (fxpdemo_sfun_user_dtprop, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 1"];
+      ["_final_simulation_time = 1"];
 fxpdemo_sfun_user_dtprop = set_model_workspace (fxpdemo_sfun_user_dtprop, wks);
 
 fxpdemo_sfun_user_dtprop = evaluate_model (fxpdemo_sfun_user_dtprop, %scicos_context);

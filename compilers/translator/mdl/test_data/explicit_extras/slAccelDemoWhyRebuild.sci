@@ -80,7 +80,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Random\nNumber");
+   blk = set_block_ident (blk, "Random...
+Number");
    blk = set_block_origin (blk, [35, 185]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -140,7 +141,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [283, 233]);
    params = struct();
-       params.txt = "''Determining Why the Simulink Accelerator  Re-builds''";
+       params.txt = "Determining Why the Simulink Accelerator  Re-builds";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -148,7 +149,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [290, 20]);
    params = struct();
-       params.txt = "''Copyright 2006-2010 The MathWorks, Inc.''";
+       params.txt = "Copyright 2006-2010 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -160,7 +161,7 @@ slAccelDemoWhyRebuild = set_final_time (slAccelDemoWhyRebuild, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode1"; "auto" ];
 slAccelDemoWhyRebuild = set_solver_parameters (slAccelDemoWhyRebuild, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 1"];
+      ["_final_simulation_time = 1"];
 slAccelDemoWhyRebuild = set_model_workspace (slAccelDemoWhyRebuild, wks);
 
 slAccelDemoWhyRebuild = evaluate_model (slAccelDemoWhyRebuild, %scicos_context);

@@ -131,7 +131,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [279, 163]);
    params = struct();
-       params.txt = "''v''";
+       params.txt = "v";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -139,7 +139,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [212, 164]);
    params = struct();
-       params.txt = "''vdot''";
+       params.txt = "vdot";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -331,7 +331,7 @@ ccpi = set_final_time (ccpi, "10");
 tol = [ "1e-6"; "1e-3"; "auto"; "10"; "0"; "ode45"; "auto" ];
 ccpi = set_solver_parameters (ccpi, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10"];
+      ["_final_simulation_time = 10"];
 ccpi = set_model_workspace (ccpi, wks);
 
 ccpi = evaluate_model (ccpi, %scicos_context);

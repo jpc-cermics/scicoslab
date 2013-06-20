@@ -13,7 +13,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [233, 189]);
    params = struct();
-       params.txt = "''Model Reference Variants - Enumerations and Reuse''";
+       params.txt = "Model Reference Variants - Enumerations and Reuse";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -21,7 +21,12 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [20, 171]);
    params = struct();
-       params.txt = "''The following demo illustrates some Simulink.Variant capabilities\n\n   1. Enumerations: MATLAB enumeration classes can be used to improve\n      readability in the conditions of the variant object.\n\n   2. Reuse: Simulink.Variant''''s can be reused in different Model blocks.''";
+       params.txt = "The following demo illustrates some Simulink.Variant capabilities...
+...
+   1. Enumerations: MATLAB enumeration classes can be used to improve...
+      readability in the conditions of the variant object....
+...
+   2. Reuse: Simulink.Variant''s can be reused in different Model blocks.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -42,7 +47,7 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "ModelReference");
    ctx = ...
-         ["//SimulationMode = ""Normal"""];
+         [// SimulationMode = "Normal"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -96,7 +101,7 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "ModelReference");
    ctx = ...
-         ["//SimulationMode = ""Normal"""];
+         [// SimulationMode = "Normal"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -132,7 +137,7 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "ModelReference");
    ctx = ...
-         ["//SimulationMode = ""Normal"""];
+         [// SimulationMode = "Normal"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -168,7 +173,7 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "ModelReference");
    ctx = ...
-         ["//SimulationMode = ""Normal"""];
+         [// SimulationMode = "Normal"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -410,7 +415,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [376, 38]);
    params = struct();
-       params.txt = "''Copyright 2009-2010 The MathWorks, Inc.''";
+       params.txt = "Copyright 2009-2010 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -418,7 +423,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [142, 443]);
    params = struct();
-       params.txt = "''Model Reference Variants - Enumerations and Reuse''";
+       params.txt = "Model Reference Variants - Enumerations and Reuse";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -430,8 +435,13 @@ sldemo_mdlref_variants_enum = set_final_time (sldemo_mdlref_variants_enum, "10.0
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_mdlref_variants_enum = set_solver_parameters (sldemo_mdlref_variants_enum, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0";
-      "VE_NONLINEAR_CONTROLLER=Simulink.Variant(''E_CTRL==sldemo_mrv_CONTROLLER_TYPE.NONLINEAR'')\nVE_SECOND_ORDER_CONTROLLER=Simulink.Variant(''E_CTRL==sldemo_mrv_CONTROLLER_TYPE.SECOND_ORDER'')\n\nE_CTRL=sldemo_mrv_CONTROLLER_TYPE.SECOND_ORDER\n\nVE_PROTOTYPE = Simulink.Variant(''E_CURRENT_BUILD==sldemo_mrv_BUILD_TYPE.PROTOTYPE'')\nVE_PRODUCTION = Simulink.Variant(''E_CURRENT_BUILD==sldemo_mrv_BUILD_TYPE.PRODUCTION'')\n\nE_CURRENT_BUILD=sldemo_mrv_BUILD_TYPE.PRODUCTION\n"];
+      ["_final_simulation_time = 10.0";
+      "VE_NONLINEAR_CONTROLLER = Simulink.Variant(''E_CTRL==sldemo_mrv_CONTROLLER_TYPE.NONLINEAR'')...
+VE_SECOND_ORDER_CONTROLLER = Simulink.Variant(''E_CTRL==sldemo_mrv_CONTROLLER_TYPE.SECOND_ORDER'')...
+E_CTRL = sldemo_mrv_CONTROLLER_TYPE.SECOND_ORDER...
+VE_PROTOTYPE = Simulink.Variant(''E_CURRENT_BUILD==sldemo_mrv_BUILD_TYPE.PROTOTYPE'')...
+VE_PRODUCTION = Simulink.Variant(''E_CURRENT_BUILD==sldemo_mrv_BUILD_TYPE.PRODUCTION'')...
+E_CURRENT_BUILD = sldemo_mrv_BUILD_TYPE.PRODUCTION"];
 sldemo_mdlref_variants_enum = set_model_workspace (sldemo_mdlref_variants_enum, wks);
 
 sldemo_mdlref_variants_enum = evaluate_model (sldemo_mdlref_variants_enum, %scicos_context);

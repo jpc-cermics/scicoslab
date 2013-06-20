@@ -81,7 +81,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete\nTransfer Fcn");
+   blk = set_block_ident (blk, "Discrete...
+Transfer Fcn");
    blk = set_block_origin (blk, [185, 105]);
    blk = set_block_size (blk, [100, 44]);
    blk = set_block_theta (blk, 0);
@@ -120,7 +121,7 @@ DTF_leading_zeroes = set_final_time (DTF_leading_zeroes, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 DTF_leading_zeroes = set_solver_parameters (DTF_leading_zeroes, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 DTF_leading_zeroes = set_model_workspace (DTF_leading_zeroes, wks);
 
 DTF_leading_zeroes = evaluate_model (DTF_leading_zeroes, %scicos_context);

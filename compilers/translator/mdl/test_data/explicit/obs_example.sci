@@ -1308,7 +1308,7 @@ obs_example = set_final_time (obs_example, "120.0");
 tol = [ "auto"; "1e-3"; "auto"; "120.0"; "0"; "ode45"; "auto" ];
 obs_example = set_solver_parameters (obs_example, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 120.0"];
+      ["_final_simulation_time = 120.0"];
 obs_example = set_model_workspace (obs_example, wks);
 
 obs_example = evaluate_model (obs_example, %scicos_context);

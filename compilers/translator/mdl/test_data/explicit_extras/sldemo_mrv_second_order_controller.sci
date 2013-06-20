@@ -137,7 +137,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete\nTransfer Fcn");
+   blk = set_block_ident (blk, "Discrete...
+Transfer Fcn");
    blk = set_block_origin (blk, [145, 133]);
    blk = set_block_size (blk, [85, 36]);
    blk = set_block_theta (blk, 0);
@@ -166,7 +167,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [268, 20]);
    params = struct();
-       params.txt = "''Copyright 2009-2010 The MathWorks, Inc.''";
+       params.txt = "Copyright 2009-2010 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -178,7 +179,7 @@ sldemo_mrv_second_order_controller = set_final_time (sldemo_mrv_second_order_con
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_mrv_second_order_controller = set_solver_parameters (sldemo_mrv_second_order_controller, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 sldemo_mrv_second_order_controller = set_model_workspace (sldemo_mrv_second_order_controller, wks);
 
 sldemo_mrv_second_order_controller = evaluate_model (sldemo_mrv_second_order_controller, %scicos_context);

@@ -21,26 +21,41 @@ open Mdl_deep_ast;;
 type diagram_name = string
 ;;
 
-type scicos_color = Sc of rgb_color
+type scicos_color =
+  | Sc of rgb_color
 ;;
 
-type scicoslab_block_ident = Sbi of string
-;;
-type scicoslab_block_tag_ident = Sbti of string
-;;
-type scicoslab_diagram_ident = Sdi of string
-;;
-type scicoslab_model_ident = Smi of string
-;;
-type scicoslab_ident = Si of string
-;;
-type scicoslab_function_ident = Sfi of string
+type scicoslab_block_ident =
+  | Sbi of string
 ;;
 
-type scicos_block_type = Sbt of string
+type scicoslab_block_tag_ident =
+  | Sbti of string
 ;;
 
-type scicoslab_value = Sv of string
+type scicoslab_diagram_ident =
+  | Sdi of string
+;;
+
+type scicoslab_model_ident =
+  | Smi of string
+;;
+
+type scicoslab_ident =
+  | Si of string
+;;
+
+type scicoslab_function_ident =
+  | Sfi of string
+;;
+
+type scicos_block_type =
+  | Sbt of string
+;;
+
+type scicoslab_value =
+  | Sv of string
+  | Ss of string
 ;;
 
 type scicos_block_parameters =

@@ -221,7 +221,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [371, 225]);
    params = struct();
-       params.txt = "''Note: The gain is specified\ndifferently here!''";
+       params.txt = "Note: The gain is specified...
+differently here!";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -229,7 +230,9 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [60, 145]);
    params = struct();
-       params.txt = "''Interpret vector\n parameters\nas 1-D is off here''";
+       params.txt = "Interpret vector...
+ parameters...
+as 1-D is off here";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -241,7 +244,7 @@ Gain_Ku_elemwise_vector = set_final_time (Gain_Ku_elemwise_vector, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode45"; "auto" ];
 Gain_Ku_elemwise_vector = set_solver_parameters (Gain_Ku_elemwise_vector, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 1"];
+      ["_final_simulation_time = 1"];
 Gain_Ku_elemwise_vector = set_model_workspace (Gain_Ku_elemwise_vector, wks);
 
 Gain_Ku_elemwise_vector = evaluate_model (Gain_Ku_elemwise_vector, %scicos_context);

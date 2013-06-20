@@ -113,7 +113,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Math\nFunction");
+   blk = set_block_ident (blk, "Math...
+Function");
    blk = set_block_origin (blk, [190, 231]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -271,7 +272,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Trigonometric\nFunction");
+   blk = set_block_ident (blk, "Trigonometric...
+Function");
    blk = set_block_origin (blk, [145, 391]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -287,7 +289,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Trigonometric\nFunction1");
+   blk = set_block_ident (blk, "Trigonometric...
+Function1");
    blk = set_block_origin (blk, [55, 126]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -372,7 +375,7 @@ feedlin = set_final_time (feedlin, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 feedlin = set_solver_parameters (feedlin, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 feedlin = set_model_workspace (feedlin, wks);
 
 feedlin = evaluate_model (feedlin, %scicos_context);

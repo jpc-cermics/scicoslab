@@ -79,7 +79,9 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Desired\nrelative\nslip");
+   blk = set_block_ident (blk, "Desired...
+relative...
+slip");
    blk = set_block_origin (blk, [15, 287]);
    blk = set_block_size (blk, [30, 26]);
    blk = set_block_theta (blk, 0);
@@ -116,7 +118,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("EXPRESSION");
    params = struct();
        params.%nin = "1";
-       params.%exx = "1.0 - u(1) / (u(2) + (u(2) == 0) * eps)";
+       params.%exx = "1.0 - u(1)/(u(2) + (u(2)==0)*eps)";
        params.%usenz = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -256,7 +258,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Vehicle\nspeed");
+   blk = set_block_ident (blk, "Vehicle...
+speed");
    blk = set_block_origin (blk, [385, 138]);
    blk = set_block_size (blk, [35, 49]);
    blk = set_block_theta (blk, 0);
@@ -273,7 +276,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Vehicle speed\n(angular)");
+   blk = set_block_ident (blk, "Vehicle speed...
+(angular)");
    blk = set_block_origin (blk, [545, 187]);
    blk = set_block_size (blk, [40, 36]);
    blk = set_block_theta (blk, 0);
@@ -300,8 +304,8 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "ModelReference");
    ctx = ...
-         ["//SimulationMode = ""Normal""";
-         "//ModelName = ""sldemo_wheelspeed_absbrake"""];
+         [// SimulationMode = "Normal";
+         // ModelName = "sldemo_wheelspeed_absbrake"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -356,7 +360,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "mu-slip\nfriction curve");
+   blk = set_block_ident (blk, "mu-slip...
+friction curve");
    blk = set_block_origin (blk, [130, 185]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -384,7 +389,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [357, 363]);
    params = struct();
-       params.txt = "''Modeling an Anti-Lock Braking System (ABS) ''";
+       params.txt = "Modeling an Anti-Lock Braking System (ABS) ";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -392,7 +397,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [341, 19]);
    params = struct();
-       params.txt = "''Copyright 1990-2007 The MathWorks, Inc.''";
+       params.txt = "Copyright 1990-2007 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -404,8 +409,9 @@ sldemo_absbrake = set_final_time (sldemo_absbrake, "25");
 tol = [ "1e-6"; "1e-3"; "auto"; "25"; "0"; "ode45"; ".01" ];
 sldemo_absbrake = set_solver_parameters (sldemo_absbrake, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 25";
-      "% Load initialization data\n\nsldemo_absdata;"];
+      ["_final_simulation_time = 25";
+      "% Load initialization data...
+sldemo_absdata;"];
 sldemo_absbrake = set_model_workspace (sldemo_absbrake, wks);
 
 sldemo_absbrake = evaluate_model (sldemo_absbrake, %scicos_context);

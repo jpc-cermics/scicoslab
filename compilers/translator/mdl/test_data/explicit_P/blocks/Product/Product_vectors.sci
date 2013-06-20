@@ -524,7 +524,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [862, 662]);
    params = struct();
-       params.txt = "''The default treatment\nfor vectors is as column-matrix''";
+       params.txt = "The default treatment...
+for vectors is as column-matrix";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -536,7 +537,7 @@ Product_vectors = set_final_time (Product_vectors, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode45"; "auto" ];
 Product_vectors = set_solver_parameters (Product_vectors, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 1"];
+      ["_final_simulation_time = 1"];
 Product_vectors = set_model_workspace (Product_vectors, wks);
 
 Product_vectors = evaluate_model (Product_vectors, %scicos_context);

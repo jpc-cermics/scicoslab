@@ -195,8 +195,8 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "BusSelector");
    ctx = ...
-         ["//OutputSignals = ""input,LIMITBUS""";
-         "//OutputAsBus = ""0"""];
+         [// OutputSignals = "input,LIMITBUS";
+         // OutputAsBus = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -238,8 +238,8 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "BusSelector");
    ctx = ...
-         ["//OutputSignals = ""upper_limit,lower_limit""";
-         "//OutputAsBus = ""0"""];
+         [// OutputSignals = "upper_limit,lower_limit";
+         // OutputAsBus = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -572,7 +572,15 @@ function scsm = subsystem_2 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [20, 171]);
    params = struct();
-       params.txt = "''This demonstration shows how signals may be grouped and ungrouped while\nretaining their names.  In this demonstration, 5 signals are created and labelled\nappropriately.  These signals are then mux''''d together to create a bus of signals.\nThis bus of signals is then fed into the Bus Selector block.  Inside of the Bus \nSelector block, the Pulse and Chirp signals are chosen to be output from the \noriginal signal bus.\n\nIt is possible to place a nest signal buses and then still retrieve the original signal\nwith its label.''";
+       params.txt = "This demonstration shows how signals may be grouped and ungrouped while...
+retaining their names.  In this demonstration, 5 signals are created and labelled...
+appropriately.  These signals are then mux''d together to create a bus of signals....
+This bus of signals is then fed into the Bus Selector block.  Inside of the Bus ...
+Selector block, the Pulse and Chirp signals are chosen to be output from the ...
+original signal bus....
+...
+It is possible to place a nest signal buses and then still retrieve the original signal...
+with its label.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -580,7 +588,7 @@ function scsm = subsystem_2 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [233, 189]);
    params = struct();
-       params.txt = "''Bus Block Demonstration''";
+       params.txt = "Bus Block Demonstration";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -673,14 +681,14 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DiscretePulseGenerator");
    ctx = ...
-         ["//VectorParams1D = ""1""";
-         "//SampleTime = ""0.1""";
-         "//TimeSource = ""Use simulation time""";
-         "//PulseType = ""Sample based""";
-         "//PhaseDelay = ""0""";
-         "//PulseWidth = ""1""";
-         "//Amplitude = ""int32(1)""";
-         "//Period = ""2"""];
+         [// VectorParams1D = "1";
+         // SampleTime = "0.1";
+         // TimeSource = "Use simulation time";
+         // PulseType = "Sample based";
+         // PhaseDelay = "0";
+         // PulseWidth = "1";
+         // Amplitude = "int32(1)";
+         // Period = "2"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -770,7 +778,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [77, 380]);
    params = struct();
-       params.txt = "''Conversion to Model Reference Demonstration ''";
+       params.txt = "Conversion to Model Reference Demonstration ";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -778,7 +786,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [281, 35]);
    params = struct();
-       params.txt = "''Copyright 1990-2008 The MathWorks, Inc.''";
+       params.txt = "Copyright 1990-2008 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -790,7 +798,7 @@ sldemo_mdlref_conversion = set_final_time (sldemo_mdlref_conversion, "30");
 tol = [ "auto"; "1e-3"; "auto"; "30"; "0"; "ode5"; "auto" ];
 sldemo_mdlref_conversion = set_solver_parameters (sldemo_mdlref_conversion, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 30"];
+      ["_final_simulation_time = 30"];
 sldemo_mdlref_conversion = set_model_workspace (sldemo_mdlref_conversion, wks);
 
 sldemo_mdlref_conversion = evaluate_model (sldemo_mdlref_conversion, %scicos_context);

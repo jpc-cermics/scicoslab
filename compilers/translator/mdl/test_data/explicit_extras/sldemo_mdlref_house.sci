@@ -191,7 +191,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [242, 238]);
    params = struct();
-       params.txt = "''Thermodynamic Model\nfor the House''";
+       params.txt = "Thermodynamic Model...
+for the House";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -199,7 +200,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [288, 23]);
    params = struct();
-       params.txt = "''Copyright 1990-2010 The MathWorks, Inc.''";
+       params.txt = "Copyright 1990-2010 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -207,12 +208,12 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_mdlref_house = subsystem_0 ();
-sldemo_mdlref_house = set_final_time (sldemo_mdlref_house, "2*24*60*60");
-tol = [ "1e-6"; "1e-3"; "auto"; "2*24*60*60"; "0"; "ode3"; "auto" ];
+sldemo_mdlref_house = set_final_time (sldemo_mdlref_house, "2 * 24 * 60 * 60");
+tol = [ "1e-6"; "1e-3"; "auto"; "2 * 24 * 60 * 60"; "0"; "ode3"; "auto" ];
 sldemo_mdlref_house = set_solver_parameters (sldemo_mdlref_house, tol);
 wks = ...
       ["DataTag0";
-      "pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 2*24*60*60";
+      "_final_simulation_time = 2 * 24 * 60 * 60";
       "thermdat"];
 sldemo_mdlref_house = set_model_workspace (sldemo_mdlref_house, wks);
 

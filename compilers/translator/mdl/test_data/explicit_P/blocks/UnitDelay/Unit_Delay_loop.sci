@@ -232,7 +232,7 @@ Unit_Delay_loop = set_final_time (Unit_Delay_loop, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode45"; "auto" ];
 Unit_Delay_loop = set_solver_parameters (Unit_Delay_loop, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 1"];
+      ["_final_simulation_time = 1"];
 Unit_Delay_loop = set_model_workspace (Unit_Delay_loop, wks);
 
 Unit_Delay_loop = evaluate_model (Unit_Delay_loop, %scicos_context);

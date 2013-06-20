@@ -37,7 +37,7 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "M-S-Function");
    ctx = ...
-         ["//FunctionName = ""sf_flash"""];
+         [// FunctionName = "sf_flash"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -290,7 +290,7 @@ flash = set_final_time (flash, "100");
 tol = [ "auto"; "1e-9"; "auto"; "100"; "0"; "ode15s"; "auto" ];
 flash = set_solver_parameters (flash, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 100"];
+      ["_final_simulation_time = 100"];
 flash = set_model_workspace (flash, wks);
 
 flash = evaluate_model (flash, %scicos_context);

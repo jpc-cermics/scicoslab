@@ -974,7 +974,8 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Product of\nElements");
+   blk = set_block_ident (blk, "Product of...
+Elements");
    blk = set_block_origin (blk, [405, 592]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -990,7 +991,8 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Product of\nElements1");
+   blk = set_block_ident (blk, "Product of...
+Elements1");
    blk = set_block_origin (blk, [405, 527]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -1006,7 +1008,8 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Product of\nElements2");
+   blk = set_block_ident (blk, "Product of...
+Elements2");
    blk = set_block_origin (blk, [405, 459]);
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);
@@ -1022,7 +1025,8 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Product of\nElements3");
+   blk = set_block_ident (blk, "Product of...
+Elements3");
    blk = set_block_origin (blk, [580, 327]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -1038,7 +1042,8 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Product of\nElements4");
+   blk = set_block_ident (blk, "Product of...
+Elements4");
    blk = set_block_origin (blk, [580, 262]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -1054,7 +1059,8 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Product of\nElements5");
+   blk = set_block_ident (blk, "Product of...
+Elements5");
    blk = set_block_origin (blk, [580, 194]);
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);
@@ -1070,7 +1076,8 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Product of\nElements6");
+   blk = set_block_ident (blk, "Product of...
+Elements6");
    blk = set_block_origin (blk, [415, 92]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -1086,7 +1093,8 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Product of\nElements7");
+   blk = set_block_ident (blk, "Product of...
+Elements7");
    blk = set_block_origin (blk, [415, 29]);
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);
@@ -1470,7 +1478,8 @@ function scsm = subsystem_4 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Product of\nElements");
+   blk = set_block_ident (blk, "Product of...
+Elements");
    blk = set_block_origin (blk, [365, 559]);
    blk = set_block_size (blk, [35, 58]);
    blk = set_block_theta (blk, 0);
@@ -1486,7 +1495,8 @@ function scsm = subsystem_4 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Product of\nElements1");
+   blk = set_block_ident (blk, "Product of...
+Elements1");
    blk = set_block_origin (blk, [365, 466]);
    blk = set_block_size (blk, [35, 49]);
    blk = set_block_theta (blk, 0);
@@ -1502,7 +1512,8 @@ function scsm = subsystem_4 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Product of\nElements2");
+   blk = set_block_ident (blk, "Product of...
+Elements2");
    blk = set_block_origin (blk, [365, 349]);
    blk = set_block_size (blk, [35, 58]);
    blk = set_block_theta (blk, 0);
@@ -1518,7 +1529,8 @@ function scsm = subsystem_4 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Product of\nElements3");
+   blk = set_block_ident (blk, "Product of...
+Elements3");
    blk = set_block_origin (blk, [365, 251]);
    blk = set_block_size (blk, [35, 49]);
    blk = set_block_theta (blk, 0);
@@ -1534,7 +1546,8 @@ function scsm = subsystem_4 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Product of\nElements4");
+   blk = set_block_ident (blk, "Product of...
+Elements4");
    blk = set_block_origin (blk, [365, 151]);
    blk = set_block_size (blk, [35, 49]);
    blk = set_block_theta (blk, 0);
@@ -1550,7 +1563,8 @@ function scsm = subsystem_4 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Product of\nElements5");
+   blk = set_block_ident (blk, "Product of...
+Elements5");
    blk = set_block_origin (blk, [675, 526]);
    blk = set_block_size (blk, [35, 49]);
    blk = set_block_theta (blk, 0);
@@ -1566,7 +1580,8 @@ function scsm = subsystem_4 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Product of\nElements6");
+   blk = set_block_ident (blk, "Product of...
+Elements6");
    blk = set_block_origin (blk, [675, 321]);
    blk = set_block_size (blk, [35, 49]);
    blk = set_block_theta (blk, 0);
@@ -1582,7 +1597,8 @@ function scsm = subsystem_4 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Product of\nElements7");
+   blk = set_block_ident (blk, "Product of...
+Elements7");
    blk = set_block_origin (blk, [675, 161]);
    blk = set_block_size (blk, [35, 49]);
    blk = set_block_theta (blk, 0);
@@ -2678,7 +2694,7 @@ function scsm = subsystem_5 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [668, 587]);
    params = struct();
-       params.txt = "''In case you want to bound Omegasqr''";
+       params.txt = "In case you want to bound Omegasqr";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -3616,7 +3632,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [699, 598]);
    params = struct();
-       params.txt = "''Note: \nThe model used here is according to Bouabdallah''''s thesis''";
+       params.txt = "Note: ...
+The model used here is according to Bouabdallah''s thesis";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -3628,7 +3645,7 @@ PDQuadrotor = set_final_time (PDQuadrotor, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 PDQuadrotor = set_solver_parameters (PDQuadrotor, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 PDQuadrotor = set_model_workspace (PDQuadrotor, wks);
 
 PDQuadrotor = evaluate_model (PDQuadrotor, %scicos_context);

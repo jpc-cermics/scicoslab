@@ -33,9 +33,9 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "EnablePort");
    ctx = ...
-         ["//ZeroCross = ""0""";
-         "//StatesWhenEnabling = ""reset""";
-         "//ShowOutputPort = ""0"""];
+         [// ZeroCross = "0";
+         // StatesWhenEnabling = "reset";
+         // ShowOutputPort = "0"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -173,7 +173,7 @@ TEST_ENABLE = set_final_time (TEST_ENABLE, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode4"; "auto" ];
 TEST_ENABLE = set_solver_parameters (TEST_ENABLE, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 TEST_ENABLE = set_model_workspace (TEST_ENABLE, wks);
 
 TEST_ENABLE = evaluate_model (TEST_ENABLE, %scicos_context);

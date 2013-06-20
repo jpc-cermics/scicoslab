@@ -40,10 +40,10 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Band-Limited White Noise.");
    ctx = ...
-         ["//VectorParams1D = ""1""";
-         "//Ts = ""0.01""";
-         "//Cov = ""[0.000001]*1""";
-         "//seed = ""[23341]"""];
+         [// VectorParams1D = "1";
+         // Ts = "0.01";
+         // Cov = "[0.000001]*1";
+         // seed = "[23341]"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -60,7 +60,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Band-Limited\nWhite Noise");
+   blk = set_block_ident (blk, "Band-Limited...
+White Noise");
    blk = set_block_origin (blk, [390, 39]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 270);
@@ -218,7 +219,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Pulse\nGenerator1");
+   blk = set_block_ident (blk, "Pulse...
+Generator1");
    blk = set_block_origin (blk, [50, 169]);
    blk = set_block_size (blk, [50, 30]);
    blk = set_block_theta (blk, 0);
@@ -361,7 +363,7 @@ closedloop1 = set_final_time (closedloop1, "60");
 tol = [ "auto"; "1e-3"; "auto"; "60"; "0"; "ode45"; "auto" ];
 closedloop1 = set_solver_parameters (closedloop1, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 60"];
+      ["_final_simulation_time = 60"];
 closedloop1 = set_model_workspace (closedloop1, wks);
 
 closedloop1 = evaluate_model (closedloop1, %scicos_context);

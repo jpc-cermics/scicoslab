@@ -23,7 +23,8 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Desired\nSpeed");
+   blk = set_block_ident (blk, "Desired...
+Speed");
    blk = set_block_origin (blk, [25, 54]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -56,7 +57,8 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Control Signal\n(degrees)");
+   blk = set_block_ident (blk, "Control Signal...
+(degrees)");
    blk = set_block_origin (blk, [200, 54]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -87,7 +89,8 @@ function scsm = subsystem_2 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Control Signal\n(degrees)");
+   blk = set_block_ident (blk, "Control Signal...
+(degrees)");
    blk = set_block_origin (blk, [45, 62]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -105,7 +108,8 @@ function scsm = subsystem_2 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Road Gradient\n(% grade)");
+   blk = set_block_ident (blk, "Road Gradient...
+(% grade)");
    blk = set_block_origin (blk, [45, 117]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -273,7 +277,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Road Gradient\n(% grade)");
+   blk = set_block_ident (blk, "Road Gradient...
+(% grade)");
    blk = set_block_origin (blk, [190, 92]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -313,7 +318,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [351, 33]);
    params = struct();
-       params.txt = "''Open-Loop Control''";
+       params.txt = "Open-Loop Control";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -325,7 +330,7 @@ L1_open_loop = set_final_time (L1_open_loop, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "0.01" ];
 L1_open_loop = set_solver_parameters (L1_open_loop, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 L1_open_loop = set_model_workspace (L1_open_loop, wks);
 
 L1_open_loop = evaluate_model (L1_open_loop, %scicos_context);

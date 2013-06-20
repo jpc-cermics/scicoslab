@@ -89,8 +89,8 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "M-S-Function");
    ctx = ...
-         ["//Parameters = ""3""";
-         "//FunctionName = ""mlsobelfilt"""];
+         [// Parameters = "3";
+         // FunctionName = "mlsobelfilt"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -126,8 +126,8 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "M-S-Function");
    ctx = ...
-         ["//Parameters = ""''''sldemoMovie''''""";
-         "//FunctionName = ""mlloadmovie"""];
+         [// Parameters = "''sldemoMovie''";
+         // FunctionName = "mlloadmovie"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -163,7 +163,7 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_2 ();
    params = struct();
        params.filename.value = "mlsobelfilt.m";
-       params.filename.prompt = filename
+       params.filename.prompt = "filename"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
          "x = sfundemo_maskdisp;";
@@ -184,7 +184,7 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_3 ();
    params = struct();
        params.filename.value = "mlplaymovie.m";
-       params.filename.prompt = filename
+       params.filename.prompt = "filename"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
          "x = sfundemo_maskdisp;";
@@ -219,7 +219,7 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_5 ();
    params = struct();
        params.filename.value = "mlloadmovie.m";
-       params.filename.prompt = filename
+       params.filename.prompt = "filename"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
          "x = sfundemo_maskdisp;";
@@ -231,8 +231,8 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "M-S-Function");
    ctx = ...
-         ["//Parameters = ""122,''''Detected Edges''''""";
-         "//FunctionName = ""mlplaymovie"""];
+         [// Parameters = "122,''Detected Edges''";
+         // FunctionName = "mlplaymovie"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -260,8 +260,8 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "M-S-Function");
    ctx = ...
-         ["//Parameters = ""121,''''Clean Source Image''''""";
-         "//FunctionName = ""mlplaymovie"""];
+         [// Parameters = "121,''Clean Source Image''";
+         // FunctionName = "mlplaymovie"];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -291,7 +291,8 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [408, 427]);
    params = struct();
-       params.txt = "''Level-2 MATLAB file S-function Demo:\nImage Edge Detection using Sobel Filter''";
+       params.txt = "Level-2 MATLAB file S-function Demo:...
+Image Edge Detection using Sobel Filter";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -299,7 +300,21 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [699, 329]);
    params = struct();
-       params.txt = "''                                           \n\n\n\n\n\n\n\n\n\n\n\n\n\n''";
+       params.txt = "                                           ...
+...
+...
+...
+...
+...
+...
+...
+...
+...
+...
+...
+...
+...
+";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -307,7 +322,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [704, 219]);
    params = struct();
-       params.txt = "''Play Movie''";
+       params.txt = "Play Movie";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -315,7 +330,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [465, 62]);
    params = struct();
-       params.txt = "''Copyright 2004-2010 The MathWorks, Inc.''";
+       params.txt = "Copyright 2004-2010 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -327,7 +342,7 @@ sldemo_msfcn_edge_detect = set_final_time (sldemo_msfcn_edge_detect, "inf");
 tol = [ "auto"; "1e-3"; "auto"; "inf"; "0"; "ode45"; "auto" ];
 sldemo_msfcn_edge_detect = set_solver_parameters (sldemo_msfcn_edge_detect, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = inf"];
+      ["_final_simulation_time = inf"];
 sldemo_msfcn_edge_detect = set_model_workspace (sldemo_msfcn_edge_detect, wks);
 
 sldemo_msfcn_edge_detect = evaluate_model (sldemo_msfcn_edge_detect, %scicos_context);

@@ -419,7 +419,7 @@ let get_saturation genr_info =
     | Not_found ->
       warning_with_info genr_info
         "SaturateOnIntegerOverflow was not found in the block arguments,\
-       \n    using default (no zero crossing)";
+       \n    using default (no saturation)";
       false in
   scicos_out_bool saturation
 ;;
@@ -773,8 +773,8 @@ let default_block_port_size = {
 let in_port_body block_id i =
   let scicos_parameters =
     (Si "prt", Sv i), [
-    (Si "otsz", Sv "-1");
-    (Si "ot", Sv "-1");
+    (Si "otsz", Ss "-1");
+    (Si "ot", Ss "-1");
   ] in
   [
     Instantiate_block (block_id, Genr_utils.scicos_input_port_type);

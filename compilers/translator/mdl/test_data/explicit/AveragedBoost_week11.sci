@@ -9,7 +9,9 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [334, 191, 1399, 897]);
-   scsm = set_diagram_name (scsm, "Averaged \nBoost Converter \nDynamic Model");
+   scsm = set_diagram_name (scsm, "Averaged ...
+Boost Converter ...
+Dynamic Model");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -328,7 +330,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [135, 678]);
    params = struct();
-       params.txt = "''ECEN 5017 Boost Averaged Dynamic Model''";
+       params.txt = "ECEN 5017 Boost Averaged Dynamic Model";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -352,16 +354,18 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Averaged \nBoost Converter \nDynamic Model");
+   blk = set_block_ident (blk, "Averaged ...
+Boost Converter ...
+Dynamic Model");
    blk = set_block_origin (blk, [100, 494]);
    blk = set_block_size (blk, [100, 84]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_1 ();
    params = struct();
        params.C.value = "C";
-       params.C.prompt = Capacitance C [F];
+       params.C.prompt = "Capacitance C [F]";
        params.L.value = "L";
-       params.L.prompt = Inductance L [H]
+       params.L.prompt = "Inductance L [H]"
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);
@@ -390,7 +394,7 @@ AveragedBoost_week11 = set_final_time (AveragedBoost_week11, "3");
 tol = [ "auto"; "1e-3"; "auto"; "3"; "0"; "ode23t"; ".01" ];
 AveragedBoost_week11 = set_solver_parameters (AveragedBoost_week11, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 3"];
+      ["_final_simulation_time = 3"];
 AveragedBoost_week11 = set_model_workspace (AveragedBoost_week11, wks);
 
 AveragedBoost_week11 = evaluate_model (AveragedBoost_week11, %scicos_context);

@@ -51,7 +51,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Dollar\nGain");
+   blk = set_block_ident (blk, "Dollar...
+Gain");
    blk = set_block_origin (blk, [250, 86]);
    blk = set_block_size (blk, [50, 26]);
    blk = set_block_theta (blk, 0);
@@ -111,7 +112,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [258, 37]);
    params = struct();
-       params.txt = "''Copyright 1990-2010 The MathWorks, Inc.''";
+       params.txt = "Copyright 1990-2010 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -119,12 +120,12 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_mdlref_heat2cost = subsystem_0 ();
-sldemo_mdlref_heat2cost = set_final_time (sldemo_mdlref_heat2cost, "2*24*60*60");
-tol = [ "1e-6"; "1e-3"; "auto"; "2*24*60*60"; "0"; "ode3"; "auto" ];
+sldemo_mdlref_heat2cost = set_final_time (sldemo_mdlref_heat2cost, "2 * 24 * 60 * 60");
+tol = [ "1e-6"; "1e-3"; "auto"; "2 * 24 * 60 * 60"; "0"; "ode3"; "auto" ];
 sldemo_mdlref_heat2cost = set_solver_parameters (sldemo_mdlref_heat2cost, tol);
 wks = ...
       ["DataTag0";
-      "pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 2*24*60*60"];
+      "_final_simulation_time = 2 * 24 * 60 * 60"];
 sldemo_mdlref_heat2cost = set_model_workspace (sldemo_mdlref_heat2cost, wks);
 
 sldemo_mdlref_heat2cost = evaluate_model (sldemo_mdlref_heat2cost, %scicos_context);

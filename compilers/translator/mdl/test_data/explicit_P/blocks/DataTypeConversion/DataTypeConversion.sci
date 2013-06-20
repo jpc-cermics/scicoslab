@@ -539,7 +539,7 @@ DataTypeConversion = set_final_time (DataTypeConversion, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 DataTypeConversion = set_solver_parameters (DataTypeConversion, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 DataTypeConversion = set_model_workspace (DataTypeConversion, wks);
 
 DataTypeConversion = evaluate_model (DataTypeConversion, %scicos_context);

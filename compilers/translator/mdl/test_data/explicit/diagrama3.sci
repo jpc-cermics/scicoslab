@@ -9,7 +9,9 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [315, 164, 1111, 646]);
-   scsm = set_diagram_name (scsm, "Controle\nSistema\nLinearizado");
+   scsm = set_diagram_name (scsm, "Controle...
+Sistema...
+Linearizado");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -216,7 +218,8 @@ function scsm = subsystem_3 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [418, 120, 1189, 717]);
-   scsm = set_diagram_name (scsm, "Sistema \nNao-Linear");
+   scsm = set_diagram_name (scsm, "Sistema ...
+Nao-Linear");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -286,7 +289,7 @@ function scsm = subsystem_3 ()
    blk = instantiate_block ("EXPRESSION");
    params = struct();
        params.%nin = "1";
-       params.%exx = "(m * l * b * cos(u(2)) * u(1) + m * g * l * (M + m) * sin(u(2)) - m ^ 2 * l ^ ...\n  2 * u(3) ^ 2 * cos(u(2)) * sin(u(2)) - m * l * cos(u(2)) * u(4) + ( ...\n M + m) * u(5)) / ((I + m * l ^ 2) * (M + m) - (m * l * cos(u(2))) ^ 2)";
+       params.%exx = "(m*l*b*cos(u(2))*u(1)+m*g*l*(M+m)*sin(u(2))-m^2*l^2*u(3)^2*cos(u(2))*sin(u(2))-m*l*cos(u(2))*u(4)+(M+m)*u(5))/((I+m*l^2)*(M+m)-(m*l*cos(u(2)))^2)";
        params.%usenz = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -304,7 +307,7 @@ function scsm = subsystem_3 ()
    blk = instantiate_block ("EXPRESSION");
    params = struct();
        params.%nin = "1";
-       params.%exx = "(-b * (I + m * l ^ 2) * u(1) - g * m ^ 2 * l ^ 2 * cos(u(2)) * sin(u(2)) + ...\n  (I + m * l ^ 2) * m * l * u(3) ^ 2 * sin(u(2)) + (I + m * l ^ 2) * u ...\n (4) - m * l * cos(u(2)) * u(5)) / ...\n ((I + m * l ^ 2) * (M + m) - (m * l * cos(u(2))) ^ 2)";
+       params.%exx = "(-b*(I+m*l^2)*u(1)-g*m^2*l^2*cos(u(2))*sin(u(2))+(I+m*l^2)*m*l*u(3)^2*sin(u(2))+(I+m*l^2)*u(4)-m*l*cos(u(2))*u(5))/((I+m*l^2)*(M+m)-(m*l*cos(u(2)))^2)";
        params.%usenz = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -813,7 +816,9 @@ function scsm = subsystem_2 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [10, 110, 806, 592]);
-   scsm = set_diagram_name (scsm, "Controle\nSistema\nNao-Linear");
+   scsm = set_diagram_name (scsm, "Controle...
+Sistema...
+Nao-Linear");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -919,7 +924,8 @@ function scsm = subsystem_2 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Sistema \nNao-Linear");
+   blk = set_block_ident (blk, "Sistema ...
+Nao-Linear");
    blk = set_block_origin (blk, [455, 296]);
    blk = set_block_size (blk, [40, 67]);
    blk = set_block_theta (blk, 0);
@@ -1088,7 +1094,9 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Controle\nSistema\nLinearizado");
+   blk = set_block_ident (blk, "Controle...
+Sistema...
+Linearizado");
    blk = set_block_origin (blk, [120, 294]);
    blk = set_block_size (blk, [100, 55]);
    blk = set_block_theta (blk, 0);
@@ -1103,7 +1111,9 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Controle\nSistema\nNao-Linear");
+   blk = set_block_ident (blk, "Controle...
+Sistema...
+Nao-Linear");
    blk = set_block_origin (blk, [120, 399]);
    blk = set_block_size (blk, [100, 55]);
    blk = set_block_theta (blk, 0);
@@ -1121,7 +1131,8 @@ function scsm = subsystem_0 ()
        params.per = "1000";
        params.N = "15";
        params.heritance = "1";
-       params.nom = "Estados\nLinearizado";
+       params.nom = "Estados...
+Linearizado";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -1130,7 +1141,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Estados\nLinearizado");
+   blk = set_block_ident (blk, "Estados...
+Linearizado");
    blk = set_block_origin (blk, [440, 318]);
    blk = set_block_size (blk, [30, 32]);
    blk = set_block_theta (blk, 0);
@@ -1146,7 +1158,8 @@ function scsm = subsystem_0 ()
        params.per = "1000";
        params.N = "15";
        params.heritance = "1";
-       params.nom = "Estados\nNao - Linear";
+       params.nom = "Estados...
+Nao-Linear";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -1155,7 +1168,8 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Estados\nNao-Linear");
+   blk = set_block_ident (blk, "Estados...
+Nao-Linear");
    blk = set_block_origin (blk, [440, 423]);
    blk = set_block_size (blk, [30, 32]);
    blk = set_block_theta (blk, 0);
@@ -1252,3 +1266,41 @@ function scsm = subsystem_0 ()
        params.per = "1000";
        params.N = "15";
        params.heritance = "1";
+       params.nom = "y1Lin x y1NLin...
+y2Lin x y2NLin";
+   blk = set_block_parameters (blk, params);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "y1Lin x y1NLin...
+y2Lin x y2NLin");
+   blk = set_block_origin (blk, [445, 138]);
+   blk = set_block_size (blk, [30, 32]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag8] = add_block (scsm, blk);
+   scsm = add_explicit_link (scsm, [block_tag0, "2"], [block_tag3, "1"], [65, 0; 0, -240]);
+   scsm = add_explicit_link (scsm, [block_tag3, "1"], [block_tag8, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag5, "1"], [block_tag3, "2"], [0, -5]);
+   scsm = add_explicit_link (scsm, [block_tag, "2"], [block_tag5, "2"], [45, 0]);
+   scsm = add_explicit_link (scsm, [block_tag7, "1"], [block_tag5, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag0, "1"], [block_tag2, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag6, "1"], [block_tag4, "2"], []);
+   scsm = add_explicit_link (scsm, [block_tag, "1"], [block_tag4, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag4, "1"], [block_tag1, "1"], []);
+
+endfunction;
+diagrama3 = subsystem_0 ();
+diagrama3 = set_final_time (diagrama3, "20");
+tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "ode23t"; "auto" ];
+diagrama3 = set_solver_parameters (diagrama3, tol);
+wks = ...
+      ["_final_simulation_time = 20"];
+diagrama3 = set_model_workspace (diagrama3, wks);
+
+diagrama3 = evaluate_model (diagrama3, %scicos_context);
+
+scsm = diagrama3;

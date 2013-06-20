@@ -439,7 +439,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [434, 169]);
    params = struct();
-       params.txt = "''Notice the transient and steady state part''";
+       params.txt = "Notice the transient and steady state part";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -451,7 +451,7 @@ solution_2 = set_final_time (solution_2, "30");
 tol = [ "auto"; "1e-3"; "auto"; "30"; "0"; "ode45"; "1e-3" ];
 solution_2 = set_solver_parameters (solution_2, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 30"];
+      ["_final_simulation_time = 30"];
 solution_2 = set_model_workspace (solution_2, wks);
 
 solution_2 = evaluate_model (solution_2, %scicos_context);

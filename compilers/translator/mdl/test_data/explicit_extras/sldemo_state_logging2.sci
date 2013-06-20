@@ -146,7 +146,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [134, 52]);
    params = struct();
-       params.txt = "''sldemo_state_logging2''";
+       params.txt = "sldemo_state_logging2";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -154,7 +154,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [168, 20]);
    params = struct();
-       params.txt = "''Copyright 2006-2010 The MathWorks, Inc.''";
+       params.txt = "Copyright 2006-2010 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -166,7 +166,7 @@ sldemo_state_logging2 = set_final_time (sldemo_state_logging2, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode1"; "auto" ];
 sldemo_state_logging2 = set_solver_parameters (sldemo_state_logging2, tol);
 wks = ...
-      ["pi=%pi; inf=%inf; NaN=%nan; _final_simulation_time = 10.0"];
+      ["_final_simulation_time = 10.0"];
 sldemo_state_logging2 = set_model_workspace (sldemo_state_logging2, wks);
 
 sldemo_state_logging2 = evaluate_model (sldemo_state_logging2, %scicos_context);
