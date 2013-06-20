@@ -78,7 +78,7 @@ let genr block_id desc =
     (Si "per", Sv per);
     (Si "N", Sv "15");
     (Si "heritance", Sv "1");
-    (Si "nom", Sv name);
+    (Si "nom", Sv (Mdl_translation.matlab_script_of_name name));
   ] in
 
   let scicos_block_type, scicos_parameters =

@@ -576,8 +576,9 @@ let scicos_block_type_for = function
   | Explicit_block_source_type "JKFlipFlop" -> Sbt "JKFLIPFLOP"
   | Explicit_block_source_type "Manual Switch" -> Sbt "TKSWITCH"
   | Explicit_block_source_type "Ramp" -> Sbt "RAMP"
-  | Explicit_block_source_type "Repeating table" -> Sbt "CURVE_c"
-  | Explicit_block_source_type "Repeating Sequence Interpolated" -> Sbt "CURVE_c"
+  | Explicit_block_source_type "Repeating table"
+  | Explicit_block_source_type "Repeating Sequence Interpolated" ->
+    Sbt "CURVE_c"
   | Explicit_block_source_type "Split" -> Sbt "SPLIT_f"
   | Explicit_block_source_type "SRFlipFlop" -> Sbt "SRFLIPFLOP"
   | Explicit_block_source_type "XY scope." -> Sbt "CSCOPXY"
@@ -669,7 +670,8 @@ let get_scicos_block_value genr_info =
   get_block_value
 ;;
 
-let add_set_block_parameters (args : scicos_block_parameters) code block_id genr_info =
+let add_set_block_parameters
+    (args : scicos_block_parameters) code block_id genr_info =
   match args with
   | [] -> code
   | arg :: args ->
