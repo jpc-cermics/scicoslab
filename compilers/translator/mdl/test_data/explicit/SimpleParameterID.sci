@@ -23,7 +23,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("CMSCOPE");
    params = struct();
        params.in = "[-1,-2]";
-       params.clrs = "[1,3,5,7,9,11,13,15]";
+       params.clrs = "[ 1, 3, 5, 7, 9, 11, 13, 15 ]";
        params.win = "-1";
        params.wpos = "[188;390]";
        params.wdim = "[324;239]";
@@ -140,7 +140,7 @@ Least Squares Model");
    blk = instantiate_block ("CMSCOPE");
    params = struct();
        params.in = "[-1,-2]";
-       params.clrs = "[1,3,5,7,9,11,13,15]";
+       params.clrs = "[ 1, 3, 5, 7, 9, 11, 13, 15 ]";
        params.win = "-1";
        params.wpos = "[188;390]";
        params.wdim = "[324;239]";

@@ -40,7 +40,7 @@ let genr block_id desc =
 
   let get_F () =
     if units = "Hertz"
-    then Printf.sprintf "2*pi*(%s)" frequency
+    then Printf.sprintf "2 * pi * (%s)" frequency
     else frequency in
 
   match time_source with
@@ -51,7 +51,7 @@ let genr block_id desc =
       let scicos_parameters =
         (Si "M", Sv amplitude), [
          Si "F", Sv (get_F ());
-         Si "P", Sv "0";
+         Si "P", Ss "0";
       ] in
       list [
         Instantiate_block (block_id, scicos_block_type);

@@ -35,7 +35,7 @@ let genr block_id genr_info =
 
   match sample_time with
   | "-1" ->
-    let scicos_parameters = (Si "a", Sv x0), [ Si "inh", Sv "1"; ] in
+    let scicos_parameters = (Si "a", Sv x0), [ Si "inh", Ss "1"; ] in
     list [
       Instantiate_block (block_id, scicos_block_type);
       Set_block_parameters (block_id, scicos_parameters);

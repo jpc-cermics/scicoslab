@@ -3384,7 +3384,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("CSCOPE");
    params = struct();
-       params.clrs = "[1,3,5,7,9,11,13,15]";
+       params.clrs = "[ 1, 3, 5, 7, 9, 11, 13, 15 ]";
        params.win = "-1";
        params.wpos = "[14;628]";
        params.wdim = "[1027;227]";
@@ -3560,7 +3560,7 @@ G-Force...
    blk = instantiate_block ("CMSCOPE");
    params = struct();
        params.in = "[-1,-2,-3,-4]";
-       params.clrs = "[1,3,5,7,9,11,13,15]";
+       params.clrs = "[ 1, 3, 5, 7, 9, 11, 13, 15 ]";
        params.win = "-1";
        params.wpos = "[588;158]";
        params.wdim = "[431;604]";

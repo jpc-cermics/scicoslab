@@ -169,7 +169,7 @@ MATLAB Function");
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("CSCOPE");
    params = struct();
-       params.clrs = "[1,3,5,7,9,11,13,15]";
+       params.clrs = "[ 1, 3, 5, 7, 9, 11, 13, 15 ]";
        params.win = "-1";
        params.wpos = "[563;453]";
        params.wdim = "[324;239]";

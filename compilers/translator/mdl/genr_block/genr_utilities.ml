@@ -894,7 +894,7 @@ let split_event_in_scsm0 = split_event Genr_utils.scsm0 Genr_utils.blk0
 let sample_clock scsm_id block_id block_name sample_time orig =
   let scicos_parameters =
     (Si "frequ", Sv sample_time), [
-    (Si "offset", Sv "0");
+    (Si "offset", Ss "0");
   ] in
   let nports = (0, 0) in
   Instantiate_block (block_id, Sbt "SampleCLK") ::
@@ -951,7 +951,7 @@ let convert scsm_id block_id block_name out_data_type saturation orig =
   let nports = (1, 1) in
   let sbt = scicos_block_type_for (Explicit_block_type DataTypeConversion) in
   let scicos_parameters =
-    (Si "it", Sv "-1"), [
+    (Si "it", Ss "-1"), [
     (Si "ot", Sv out_data_type);
     (Si "np", Sv saturation);
   ] in

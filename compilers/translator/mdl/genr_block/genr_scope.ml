@@ -68,7 +68,7 @@ let genr block_id desc =
     string_of_int_pair (location.(0), location.(1)) in
       (* loc(1:2)  // this is probably wrong- must be height-loc(2)+-sz(2) *)
 
-  let clrs = (Si "clrs", Sv "[ 1, 3, 5, 7, 9, 11, 13, 15 ]") in
+  let clrs = (Si "clrs", Ss "[ 1, 3, 5, 7, 9, 11, 13, 15 ]") in
   let other_params = [
     (Si "win", Ss "-1");
     (Si "wpos", Sv og);

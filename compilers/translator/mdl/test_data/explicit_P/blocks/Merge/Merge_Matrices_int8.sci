@@ -386,7 +386,7 @@ Subsystem2");
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("CSCOPE");
    params = struct();
-       params.clrs = "[1,3,5,7,9,11,13,15]";
+       params.clrs = "[ 1, 3, 5, 7, 9, 11, 13, 15 ]";
        params.win = "-1";
        params.wpos = "[820;444]";
        params.wdim = "[324;239]";

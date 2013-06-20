@@ -7577,7 +7577,7 @@ Converter1");
    blk = instantiate_block ("CMSCOPE");
    params = struct();
        params.in = "[-1,-2]";
-       params.clrs = "[1,3,5,7,9,11,13,15]";
+       params.clrs = "[ 1, 3, 5, 7, 9, 11, 13, 15 ]";
        params.win = "-1";
        params.wpos = "[59;124]";
        params.wdim = "[617;554]";
@@ -7971,7 +7971,7 @@ Transformer...
    [scsm, block_tag23] = add_block (scsm, blk);
    blk = instantiate_block ("CSCOPE");
    params = struct();
-       params.clrs = "[1,3,5,7,9,11,13,15]";
+       params.clrs = "[ 1, 3, 5, 7, 9, 11, 13, 15 ]";
        params.win = "-1";
        params.wpos = "[4;62]";
        params.wdim = "[533;382]";
@@ -8087,7 +8087,7 @@ Transformer...
    [scsm, block_tag27] = add_block (scsm, blk);
    blk = instantiate_block ("CSCOPE");
    params = struct();
-       params.clrs = "[1,3,5,7,9,11,13,15]";
+       params.clrs = "[ 1, 3, 5, 7, 9, 11, 13, 15 ]";
        params.win = "-1";
        params.wpos = "[537;62]";
        params.wdim = "[518;381]";
@@ -8112,7 +8112,7 @@ Transformer...
    [scsm, block_tag28] = add_block (scsm, blk);
    blk = instantiate_block ("CSCOPE");
    params = struct();
-       params.clrs = "[1,3,5,7,9,11,13,15]";
+       params.clrs = "[ 1, 3, 5, 7, 9, 11, 13, 15 ]";
        params.win = "-1";
        params.wpos = "[714;374]";
        params.wdim = "[518;381]";

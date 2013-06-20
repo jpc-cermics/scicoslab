@@ -62,7 +62,7 @@ let genr block_id genr_info =
       Si "xx", Sv input_values;
       Si "yy", Sv table;
       Si "extrapo", Sv sci_extrapo;
-      Si "graf", Sv "n";
+      Si "graf", Ss "n";
     ] in
     list [
       Instantiate_block (block_id, scicos_block_type);
@@ -89,11 +89,11 @@ let genr block_id genr_info =
       add_block_body_in_scsm0 lookup_name
         (genr_instructions_for mdl_block_type
            [
-           Scicos_arg "Method", Scicos_value sci_method;
-           Scicos_arg "xx", Scicos_value input_values;
-           Scicos_arg "yy", Scicos_value table;
-           Scicos_arg "extrapo", Scicos_value sci_extrapo;
-           Scicos_arg "graf", Scicos_value "n";
+             Scicos_arg "Method", Scicos_value sci_method;
+             Scicos_arg "xx", Scicos_value input_values;
+             Scicos_arg "yy", Scicos_value table;
+             Scicos_arg "extrapo", Scicos_value sci_extrapo;
+             Scicos_arg "graf", Scicos_value "n";
            ]
            [] blk0 genr_info)
         nports

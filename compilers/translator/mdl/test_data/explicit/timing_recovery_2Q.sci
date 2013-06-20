@@ -2595,7 +2595,7 @@ function scsm = subsystem_12 ()
    blk = instantiate_block ("CMSCOPE");
    params = struct();
        params.in = "[-1,-2]";
-       params.clrs = "[1,3,5,7,9,11,13,15]";
+       params.clrs = "[ 1, 3, 5, 7, 9, 11, 13, 15 ]";
        params.win = "-1";
        params.wpos = "[657;361]";
        params.wdim = "[354;204]";
@@ -2623,7 +2623,7 @@ and Data");
    blk = instantiate_block ("CMSCOPE");
    params = struct();
        params.in = "[-1,-2,-3]";
-       params.clrs = "[1,3,5,7,9,11,13,15]";
+       params.clrs = "[ 1, 3, 5, 7, 9, 11, 13, 15 ]";
        params.win = "-1";
        params.wpos = "[658;50]";
        params.wdim = "[351;256]";

@@ -112,7 +112,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_block ("CSCOPE");
    params = struct();
-       params.clrs = "[1,3,5,7,9,11,13,15]";
+       params.clrs = "[ 1, 3, 5, 7, 9, 11, 13, 15 ]";
        params.win = "-1";
        params.wpos = "[935;202]";
        params.wdim = "[342;352]";
@@ -292,7 +292,7 @@ Delay");
    [scsm, block_tag16] = add_block (scsm, blk);
    blk = instantiate_block ("CSCOPE");
    params = struct();
-       params.clrs = "[1,3,5,7,9,11,13,15]";
+       params.clrs = "[ 1, 3, 5, 7, 9, 11, 13, 15 ]";
        params.win = "-1";
        params.wpos = "[24;83]";
        params.wdim = "[489;433]";

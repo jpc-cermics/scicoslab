@@ -30,13 +30,13 @@ let scicos_block_type =
 
 let get_scicos_logical_operator op =
   match op with
-  | "AND" -> "0"
-  | "OR" -> "1"
-  | "NAND" -> "2"
-  | "NOR" -> "3"
-  | "XOR" -> "4"
-  | "NOT" -> "5"
-  | "NXOR" -> "6"
+  | "AND" -> 0
+  | "OR" -> 1
+  | "NAND" -> 2
+  | "NOR" -> 3
+  | "XOR" -> 4
+  | "NOT" -> 5
+  | "NXOR" -> 6
   | s ->
     Genr_utilities.fatal_error
       (Printf.sprintf "Logic block: unsupported logical operator %S" s)
@@ -67,9 +67,9 @@ let genr block_id desc =
     *)
     let scicos_parameters =
       (Si "nin", Sv nin), [
-       Si "rule", Sv operator;
+       Si "rule", Ss (string_of_int operator);
        Si "Datatype", Sv out_data_type;
-       Si "tp", Sv "0";
+       Si "tp", Ss "0";
     ] in
     list [
       Instantiate_block (block_id, scicos_block_type);
@@ -98,7 +98,7 @@ let genr block_id desc =
         (genr_instructions_for mdl_block_type
            [
              Scicos_arg "nin", Scicos_value nin;
-             Scicos_arg "rule", Scicos_value operator;
+             Scicos_arg "rule", Scicos_value (string_of_int operator);
              Scicos_arg "Datatype", Scicos_value out_data_type;
              Scicos_arg "tp", Scicos_value "0";
            ]

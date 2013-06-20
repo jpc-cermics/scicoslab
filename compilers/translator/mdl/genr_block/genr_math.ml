@@ -44,7 +44,7 @@ let genr block_id genr_info =
         Set_block_parameters (block_id, scicos_parameters);
       ]
     | "10^u"  ->
-      let scicos_parameters = (Si "a", Sv "10"), [] in
+      let scicos_parameters = (Si "a", Ss "10"), [] in
       list [
         Instantiate_block (block_id, scicos_block_type);
         Set_block_parameters (block_id, scicos_parameters);
@@ -56,7 +56,7 @@ let genr block_id genr_info =
         Set_block_parameters (block_id, scicos_parameters);
       ]
     | "log10"  ->
-      let scicos_parameters = (Si "a", Sv "10"), [] in
+      let scicos_parameters = (Si "a", Ss "10"), [] in
       list [
         Instantiate_block (block_id, Sbt "LOGBLK_m");
         Set_block_parameters (block_id, scicos_parameters);
@@ -66,7 +66,7 @@ let genr block_id genr_info =
         Instantiate_block (block_id, Sbt "INVBLK");
       ]
     | "square" ->
-      let scicos_parameters = (Si "a", Sv "2"), [] in
+      let scicos_parameters = (Si "a", Ss "2"), [] in
       list [
         Instantiate_block (block_id, Sbt "POWBLK_f");
         Set_block_parameters (block_id, scicos_parameters);

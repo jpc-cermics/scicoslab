@@ -52,30 +52,34 @@ let genr block_id genr_info =
 
   let get_rule () =
     match get_value "RndMeth" with
-    | "Floor" -> "3"
-    | "Round" -> "1"
-    | "Zero" -> "0"
-    | "Ceiling" -> "2"
-    | s -> 
-    Genr_utilities.warning ("Rounding rule "^s^" not supported; Round used instead.");
-    "1"
+    | "Floor" -> 3
+    | "Round" -> 1
+    | "Zero" -> 0
+    | "Ceiling" -> 2
+    | s ->
+      Genr_utilities.warning (Printf.sprintf
+         "Rounding rule %s not supported; Round used instead."
+          s);
+      1
   and get_base () =
     match get_value_bool genr_info "zeroidx" with
-    | true -> "0"
-    | false -> "1"
-  in
+    | true -> 0
+    | false -> 1 in
 
   let rule = get_rule ()
   and base = get_base ()  in
 
   let sample_time = Genr_utilities.get_sample_time genr_info in
-  let inputs = get_value "Inputs" in 
+  let inputs = get_value "Inputs" in
   let int_nin = int_of_string inputs + 1  in
 
   match sample_time with
   | "-1" ->
     let scicos_parameters =
-      (Si "nin", Sv inputs), [ Si "base", Sv base; Si "rule", Sv rule ] in
+      (Si "nin", Sv inputs), [
+       Si "base", Ss (string_of_int base);
+       Si "rule", Ss (string_of_int rule);
+    ] in
     list [
       Instantiate_block (block_id, scicos_block_type);
       Set_block_parameters (block_id, scicos_parameters);
@@ -113,8 +117,8 @@ let genr block_id genr_info =
         (genr_instructions_for mdl_block_type
            [
              Scicos_arg "nin", Scicos_value inputs;
-             Scicos_arg "base", Scicos_value base;
-             Scicos_arg "rule", Scicos_value rule;
+             Scicos_arg "base", Scicos_value (string_of_int base);
+             Scicos_arg "rule", Scicos_value (string_of_int rule);
            ]
            [] blk0 genr_info)
         nports

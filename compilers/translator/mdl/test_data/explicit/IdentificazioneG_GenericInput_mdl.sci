@@ -126,7 +126,7 @@ White Noise");
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("FROMWSB");
    params = struct();
-       params.varnam = "[timed,ui]";
+       params.varnam = "[timed ui]";
        params.Method = "1";
        params.ZC = "1";
        params.OutEnd = "3";

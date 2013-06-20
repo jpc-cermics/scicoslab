@@ -39,34 +39,28 @@ let genr block_id genr_info =
       Instantiate_block (block_id, Sbt "EXPBLK_m");
       Set_block_parameters (block_id, scicos_parameters);
     ]
-
   | "10^u"  ->
-    let scicos_parameters = (Si "a", Sv "10"), [] in
+    let scicos_parameters = (Si "a", Ss "10"), [] in
     list [
       Instantiate_block (block_id, Sbt "EXPBLK_m");
       Set_block_parameters (block_id, scicos_parameters);
     ]
-
   | "Log"  ->
     let scicos_parameters = (Si "a", Sv "exp(0)"), [] in
     list [
       Instantiate_block (block_id, Sbt "LOGBLK_m");
       Set_block_parameters (block_id, scicos_parameters);
     ]
-
   | "Log10"  ->
-    let scicos_parameters = (Si "a", Sv "10"), [] in
+    let scicos_parameters = (Si "a", Ss "10"), [] in
     list [
       Instantiate_block (block_id, Sbt "LOGBLK_m");
       Set_block_parameters (block_id, scicos_parameters);
     ]
-
-
   | "Reciprocal" ->
     list [
       Instantiate_block (block_id, Sbt "INVBLK");
     ]
-
   | _  ->
     let scicos_parameters = (Si "fun", Sv operator), [] in
     list [

@@ -337,7 +337,7 @@ Noise");
    [scsm, block_tag15] = add_block (scsm, blk);
    blk = instantiate_block ("CSCOPE");
    params = struct();
-       params.clrs = "[1,3,5,7,9,11,13,15]";
+       params.clrs = "[ 1, 3, 5, 7, 9, 11, 13, 15 ]";
        params.win = "-1";
        params.wpos = "[1;49]";
        params.wdim = "[1280;938]";

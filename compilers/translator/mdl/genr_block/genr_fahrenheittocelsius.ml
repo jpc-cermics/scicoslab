@@ -30,16 +30,16 @@ let scicos_block_type =
 let genr block_id genr_info =
 
   let nin = "1"
-  and exx = "(u1-32)*5/9"
+  and exx = "(u1 - 32) * 5 / 9"
   and zcr = "0"
   and sample_time = Genr_utilities.get_sample_time genr_info in
 
   match sample_time with
   | "-1" ->
     let scicos_parameters =
-      (Si "%nin", Sv nin), [
+      (Si "%nin", Ss nin), [
        Si "%exx", Sv exx;
-       Si "%usenz", Sv zcr;
+       Si "%usenz", Ss zcr;
     ] in
     list [
       Instantiate_block (block_id, scicos_block_type);

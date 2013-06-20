@@ -50,7 +50,6 @@ let genr_comparison const block_id desc =
       (0, 1) in
 
   let relational =
-
     let nports = (2, 1) in
     let relational_body =
       let scicos_parameters =

@@ -26,37 +26,38 @@ let mdl_block_type = Explicit_block_type FromWorkspace;;
 let scicos_block_type = scicos_block_type_for mdl_block_type;;
 
 let method_of_output_after = function
-  | "Setting to zero" -> "0"
-  | "Holding final value" -> "1"
-  | "Cyclic repetition" -> "2"
-  | "Extrapolation" -> "3"
+  | "Setting to zero" -> 0
+  | "Holding final value" -> 1
+  | "Cyclic repetition" -> 2
+  | "Extrapolation" -> 3
   | s ->
     Say.warning (
      Printf.sprintf
        "genr_from_workspace: output method %s is not supported,\
         holding final value"
        s);
-    "1"
+    1
 ;;
 
-let genr block_id desc =
+let genr block_id genr_info =
 
-  let variable_name = Genr_utilities.get_value_string desc "VariableName"
-  and sample_time = Genr_utilities.get_sample_time desc
+  let variable_name = Genr_utilities.get_value_string genr_info "VariableName"
+  and sample_time = Genr_utilities.get_sample_time genr_info
   and interpolate =
     Genr_utilities.scicos_out_bool
-      (Genr_utilities.get_value_bool desc "Interpolate")
-  and zcr = Genr_utilities.get_zero_crossing desc
+      (Genr_utilities.get_value_bool genr_info "Interpolate")
+  and zcr = Genr_utilities.get_zero_crossing genr_info
   and output_after_final_value =
-    Genr_utilities.get_value_string desc "OutputAfterFinalValue" in
+    Genr_utilities.get_value_string genr_info "OutputAfterFinalValue" in
 
   match sample_time with
   | "0" ->
     let scicos_parameters =
-      (Si "varnam", Sv variable_name), [
+      (Si "varnam", Ss variable_name), [
        Si "Method", Sv interpolate;
        Si "ZC", Sv zcr;
-       Si "OutEnd", Sv (method_of_output_after output_after_final_value);
+       Si "OutEnd",
+         Ss (string_of_int (method_of_output_after output_after_final_value));
     ] in
     list [
       Instantiate_block (block_id, scicos_block_type);
@@ -79,9 +80,10 @@ let genr block_id desc =
              Scicos_arg "Method", Scicos_value interpolate;
              Scicos_arg "ZC", Scicos_value zcr;
              Scicos_arg "OutEnd",
-               Scicos_value (method_of_output_after output_after_final_value);
+               Scicos_value (string_of_int (
+                 method_of_output_after output_after_final_value));
            ]
-           [] blk0 desc)
+           [] blk0 genr_info)
         nports
         (0, 0) in
     let sample_clock =

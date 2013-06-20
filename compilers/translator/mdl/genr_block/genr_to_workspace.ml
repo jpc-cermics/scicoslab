@@ -43,8 +43,8 @@ let genr block_id desc =
   | "-1" ->
     let scicos_parameters =
       (Si "nz", Sv max_data_points), [
-      Si "varnam", Sv variable_name;
-      Si "herit", Sv "1"; ] in
+      Si "varnam", Ss variable_name;
+      Si "herit", Ss "1"; ] in
     list [
       Instantiate_block (block_id, scicos_block_type);
       Set_block_parameters (block_id, scicos_parameters);

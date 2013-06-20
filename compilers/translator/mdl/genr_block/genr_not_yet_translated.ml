@@ -46,9 +46,9 @@ let genr block_id desc =
     | 0 -> accu
     | n ->
       let scicos_parameters =
-        (Si "prt", Sv (string_of_int n)), [
-        (Si "otsz", Sv "-1");
-        (Si "ot", Sv "-1");
+        (Si "prt", Ss (string_of_int n)), [
+        (Si "otsz", Ss "-1");
+        (Si "ot", Ss "-1");
       ] in
       let lst = [
         Instantiate_block (blk_ident, scicos_input_port_type);

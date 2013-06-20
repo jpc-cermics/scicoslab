@@ -67,7 +67,7 @@ S-Function");
    blk = instantiate_block ("CMSCOPE");
    params = struct();
        params.in = "[-1,-2]";
-       params.clrs = "[1,3,5,7,9,11,13,15]";
+       params.clrs = "[ 1, 3, 5, 7, 9, 11, 13, 15 ]";
        params.win = "-1";
        params.wpos = "[884;311]";
        params.wdim = "[347;416]";

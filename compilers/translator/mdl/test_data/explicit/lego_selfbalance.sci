@@ -6351,7 +6351,7 @@ function scsm = subsystem_19 ()
    [scsm, block_tag24] = add_block (scsm, blk);
    blk = instantiate_block ("CSCOPE");
    params = struct();
-       params.clrs = "[1,3,5,7,9,11,13,15]";
+       params.clrs = "[ 1, 3, 5, 7, 9, 11, 13, 15 ]";
        params.win = "-1";
        params.wpos = "[807;65]";
        params.wdim = "[341;237]";
@@ -6612,7 +6612,7 @@ Controller");
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("CSCOPE");
    params = struct();
-       params.clrs = "[1,3,5,7,9,11,13,15]";
+       params.clrs = "[ 1, 3, 5, 7, 9, 11, 13, 15 ]";
        params.win = "-1";
        params.wpos = "[219;336]";
        params.wdim = "[634;386]";

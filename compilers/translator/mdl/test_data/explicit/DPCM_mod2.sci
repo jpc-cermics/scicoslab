@@ -42,7 +42,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("FROMWSB");
    params = struct();
-       params.varnam = "[t,Microfono]";
+       params.varnam = "[t Microfono]";
        params.Method = "1";
        params.ZC = "1";
        params.OutEnd = "3";
@@ -80,7 +80,7 @@ Workspace");
    blk = instantiate_block ("CMSCOPE");
    params = struct();
        params.in = "[-1,-2,-3,-4]";
-       params.clrs = "[1,3,5,7,9,11,13,15]";
+       params.clrs = "[ 1, 3, 5, 7, 9, 11, 13, 15 ]";
        params.win = "-1";
        params.wpos = "[236;71]";
        params.wdim = "[446;712]";

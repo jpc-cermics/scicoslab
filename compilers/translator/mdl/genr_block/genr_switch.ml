@@ -26,18 +26,18 @@ let mdl_block_type =
 
 let scicos_block_type = scicos_block_type_for mdl_block_type;;
 
-let genr block_id desc =
+let genr block_id genr_info =
 
-  let sample_time = Genr_utilities.get_sample_time desc in
+  let sample_time = Genr_utilities.get_sample_time genr_info in
 
   if sample_time <> "-1" then begin
     Genr_utilities.warning "Not inherited Switch block is not supported";
-    Genr_not_yet_translated.genr block_id desc
+    Genr_not_yet_translated.genr block_id genr_info
   end else
 
-  let zcr = Genr_utilities.get_zero_crossing desc
-  and out_data_type = Genr_utilities.get_out_data_type desc
-  and criteria = get_value_string desc "Criteria" in
+  let zcr = Genr_utilities.get_zero_crossing genr_info
+  and out_data_type = Genr_utilities.get_out_data_type genr_info
+  and criteria = get_value_string genr_info "Criteria" in
 
   let default_criteria = "u2 >= Threshold" in
 
@@ -57,15 +57,15 @@ let genr block_id desc =
   let op = get_op criteria in
 
   let thresh =
-    if op = 2 then "0" else get_value_string desc "Threshold" in
+    if op = 2 then "0" else get_value_string genr_info "Threshold" in
 
   let scicos_parameters =
     (Si "ot", Sv out_data_type),
-    [
-      Si "rule", Sv (string_of_int op);
-      Si "thra", Sv thresh;
-      Si "nzz", Sv zcr;
-    ] in
+     [
+       Si "rule", Ss (string_of_int op);
+       Si "thra", Sv thresh;
+       Si "nzz", Sv zcr;
+     ] in
 
   list [
     Instantiate_block (block_id, scicos_block_type);

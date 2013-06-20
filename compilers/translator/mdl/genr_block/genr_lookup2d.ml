@@ -54,10 +54,10 @@ let genr block_id desc =
   | "-1" ->
     let scicos_parameters =
       (Si "xx", Sv row_index), [
-      Si "yy", Sv column_index;
-      Si "zz", Sv table;
-      Si "Method", Sv sci_method;
-      Si "graf", Sv "n";
+       Si "yy", Sv column_index;
+       Si "zz", Sv table;
+       Si "Method", Sv sci_method;
+       Si "graf", Sv "n";
     ] in
     list [
       Instantiate_block (block_id, scicos_block_type);
