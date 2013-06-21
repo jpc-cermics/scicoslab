@@ -13,20 +13,23 @@
 
 (* $Id$ *)
 
-(** From MDL file to compiled file. *)
+(** From MDL interface file to compiled interface file. *)
+
+val read_interface_compiled_file : Path.file_name ->
+  Mdl_explicit_ast.explicit_mdl_file
+;;
 
 val write_interface_compiled_file : Path.file_name ->
   Mdl_explicit_ast.explicit_mdl_file -> unit
 ;;
-val read_interface_compiled_file : Path.file_name ->
+
+(** From MDL file to (target language) compiled file. *)
+val read_implementation_compiled_file : Path.file_name ->
   Mdl_explicit_ast.explicit_mdl_file
 ;;
 
 val write_implementation_compiled_file : Path.file_name ->
   Mdl_explicit_ast.explicit_mdl_file -> unit
-;;
-val read_implementation_compiled_file : Path.file_name ->
-  Mdl_explicit_ast.explicit_mdl_file
 ;;
 
 val translate_implementation_compiled_file : Path.file_name -> unit
