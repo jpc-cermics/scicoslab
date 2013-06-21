@@ -6,7 +6,6 @@ explicit/AcousticNoiseCancellationDSKC6713.sci: explicit/AcousticNoiseCancellati
 explicit/AcousticNoiseCancellation.sci: explicit/AcousticNoiseCancellation.mdl
 explicit/ad035s.sci: explicit/ad035s.mdl
 explicit/aerial_recovery.sci: explicit/aerial_recovery.mdl
-explicit/aero0.sci: explicit/aero0.mdl
 explicit/aero_atc.sci: explicit/aero_atc.mdl
 explicit/aero_dap3dof.sci: explicit/aero_dap3dof.mdl
 explicit/aero_guidance.sci: explicit/aero_guidance.mdl

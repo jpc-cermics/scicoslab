@@ -503,3 +503,10 @@ sldemo_raccel_engine_idle_speed = set_final_time (sldemo_raccel_engine_idle_spee
 tol = [ "auto"; "1e-3"; "auto"; "150"; "0"; "ode45"; "auto" ];
 sldemo_raccel_engine_idle_speed = set_solver_parameters (sldemo_raccel_engine_idle_speed, tol);
 wks = ...
+      ["_final_simulation_time = 150";
+      "load(''sldemo_raccel_engine_idle_speed_data.mat'')"];
+sldemo_raccel_engine_idle_speed = set_model_workspace (sldemo_raccel_engine_idle_speed, wks);
+
+sldemo_raccel_engine_idle_speed = evaluate_model (sldemo_raccel_engine_idle_speed, %scicos_context);
+
+scsm = sldemo_raccel_engine_idle_speed;

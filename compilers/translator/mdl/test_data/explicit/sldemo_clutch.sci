@@ -2525,3 +2525,11 @@ sldemo_clutch = set_final_time (sldemo_clutch, "10");
 tol = [ "1e-7"; "1e-6"; "auto"; "10"; "0"; "ode23"; "auto" ];
 sldemo_clutch = set_solver_parameters (sldemo_clutch, tol);
 wks = ...
+      ["% Load initial conditions and other information...
+load(''sldemo_clutchparam'')";
+      "_final_simulation_time = 10"];
+sldemo_clutch = set_model_workspace (sldemo_clutch, wks);
+
+sldemo_clutch = evaluate_model (sldemo_clutch, %scicos_context);
+
+scsm = sldemo_clutch;

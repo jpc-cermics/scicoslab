@@ -1977,7 +1977,7 @@ function scsm = subsystem_0 ()
    blk = set_block_mask (blk, params, "The pump model provides a supply pressure for a hydraulic system.  The gross flow, Qpump, is split between the supply flow demand (load), Qout, and leakage, Qleak.  The Time and Pump flow vectors entered below specify Qpump and the leakage flow gain determines Qleak = C2*p1, where p1 is the supply pressure.");
    ctx = ...
          "T = t'';...
-Q = Qpump'';";
+Q = Qpump''";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag0] = add_block (scsm, blk);

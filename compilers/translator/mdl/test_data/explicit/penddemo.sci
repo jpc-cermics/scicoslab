@@ -558,7 +558,7 @@ function scsm = subsystem_0 ()
        params.m_a_s_k_1.prompt = "Sample time"
    blk = set_block_mask (blk, params, "Pendulum discrete state estimator");
    ctx = ...
-         "Ts = m_a_s_k_1;";
+         "Ts = m_a_s_k_1";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag8] = add_block (scsm, blk);
@@ -688,7 +688,7 @@ Integrator");
        params.m_a_s_k_4.prompt = "Acceleration of gravity (m/s^2):"
    blk = set_block_mask (blk, params, "Unmask and double-click to see dynamics");
    ctx = ...
-         "M = m_a_s_k_1;m = m_a_s_k_2;l = m_a_s_k_3;g = m_a_s_k_4;";
+         "M = m_a_s_k_1;m = m_a_s_k_2;l = m_a_s_k_3;g = m_a_s_k_4";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag15] = add_block (scsm, blk);

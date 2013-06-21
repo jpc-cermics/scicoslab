@@ -456,3 +456,10 @@ sldemo_lct_work = set_final_time (sldemo_lct_work, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode5"; "auto" ];
 sldemo_lct_work = set_solver_parameters (sldemo_lct_work, tol);
 wks = ...
+      ["_final_simulation_time = 1";
+      "load(''sldemo_lct_data.mat'')"];
+sldemo_lct_work = set_model_workspace (sldemo_lct_work, wks);
+
+sldemo_lct_work = evaluate_model (sldemo_lct_work, %scicos_context);
+
+scsm = sldemo_lct_work;

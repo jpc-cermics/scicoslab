@@ -450,7 +450,7 @@ based on input force");
        params.filename.prompt = "filename"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
-         "x = sfundemo_maskdisp;";
+         "x = sfundemo_maskdisp";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag12] = add_block (scsm, blk);
@@ -471,7 +471,7 @@ based on input force");
        params.filename.prompt = "filename"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
-         "x = sfundemo_maskdisp;";
+         "x = sfundemo_maskdisp";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag13] = add_block (scsm, blk);
@@ -492,7 +492,7 @@ based on input force");
        params.filename.prompt = "filename"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
-         "x = sfundemo_maskdisp;";
+         "x = sfundemo_maskdisp";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag14] = add_block (scsm, blk);
@@ -513,7 +513,7 @@ based on input force");
        params.filename.prompt = "filename"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
-         "x = sfundemo_maskdisp;";
+         "x = sfundemo_maskdisp";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag15] = add_block (scsm, blk);
@@ -534,7 +534,7 @@ based on input force");
        params.filename.prompt = "filename"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
-         "x = sfundemo_maskdisp;";
+         "x = sfundemo_maskdisp";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag16] = add_block (scsm, blk);
@@ -555,7 +555,7 @@ based on input force");
        params.filename.prompt = "filename"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
-         "x = sfundemo_maskdisp;";
+         "x = sfundemo_maskdisp";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag17] = add_block (scsm, blk);
@@ -576,7 +576,7 @@ based on input force");
        params.filename.prompt = "filename"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
-         "x = sfundemo_maskdisp;";
+         "x = sfundemo_maskdisp";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag18] = add_block (scsm, blk);
@@ -597,7 +597,7 @@ based on input force");
        params.filename.prompt = "filename"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
-         "x = sfundemo_maskdisp;";
+         "x = sfundemo_maskdisp";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag19] = add_block (scsm, blk);
@@ -686,7 +686,7 @@ tol = [ "auto"; "1e-3"; "auto"; "inf"; "0"; "FixedStepDiscrete"; "auto" ];
 sfcndemo_runtime = set_solver_parameters (sfcndemo_runtime, tol);
 wks = ...
       ["_final_simulation_time = inf";
-      "gainVal = 5;gainVal2 = int8(5);"];
+      "gainVal = 5;gainVal2 = int8(5)"];
 sfcndemo_runtime = set_model_workspace (sfcndemo_runtime, wks);
 
 sfcndemo_runtime = evaluate_model (sfcndemo_runtime, %scicos_context);

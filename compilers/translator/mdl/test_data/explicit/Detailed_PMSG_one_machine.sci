@@ -4071,7 +4071,7 @@ Ki1 = ParK(3);...
 Ki2 = ParK(4);...
 Phase_Init = Par_Init(1);...
 Finit = Par_Init(2);...
-power_initmask();";
+power_initmask()";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag8] = add_block (scsm, blk);
@@ -12733,7 +12733,7 @@ function scsm = subsystem_0 ()
    blk = set_block_mask (blk, params, "?");
    ctx = ...
          "R_RL = RL_grid(1);...
-L_RL = RL_grid(2);";
+L_RL = RL_grid(2)";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag5] = add_block (scsm, blk);
@@ -12862,8 +12862,8 @@ tol = [ "auto"; "1e-3"; "auto"; "30"; "0"; "FixedStepDiscrete"; "Ts" ];
 Detailed_PMSG_one_machine = set_solver_parameters (Detailed_PMSG_one_machine, tol);
 wks = ...
       ["_final_simulation_time = 30";
-      "Ts = 5e-6;";
-      "Ts = 5e-6;"];
+      "Ts = 5e-6";
+      "Ts = 5e-6"];
 Detailed_PMSG_one_machine = set_model_workspace (Detailed_PMSG_one_machine, wks);
 
 Detailed_PMSG_one_machine = evaluate_model (Detailed_PMSG_one_machine, %scicos_context);

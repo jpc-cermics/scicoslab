@@ -415,7 +415,7 @@ function scsm = subsystem_3 ()
        params.m_a_s_k_3.prompt = "Initial condition"
    blk = set_block_mask (blk, params, "Limited integrator");
    ctx = ...
-         "lb = m_a_s_k_1;ub = m_a_s_k_2;xi = m_a_s_k_3;";
+         "lb = m_a_s_k_1;ub = m_a_s_k_2;xi = m_a_s_k_3";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag1] = add_block (scsm, blk);
@@ -788,7 +788,7 @@ function scsm = subsystem_6 ()
        params.m_a_s_k_3.prompt = "Initial condition"
    blk = set_block_mask (blk, params, "Limited integrator");
    ctx = ...
-         "lb = m_a_s_k_1;ub = m_a_s_k_2;xi = m_a_s_k_3;";
+         "lb = m_a_s_k_1;ub = m_a_s_k_2;xi = m_a_s_k_3";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag5] = add_block (scsm, blk);
@@ -912,7 +912,7 @@ function scsm = subsystem_0 ()
    blk = set_block_mask (blk, params, "Graph scope using MATLAB graph window....
 Enter plotting ranges and line type.");
    ctx = ...
-         "color = m_a_s_k_4;ax = [0,m_a_s_k_1,m_a_s_k_2,m_a_s_k_3];dt = -1;";
+         "color = m_a_s_k_4;ax = [0,m_a_s_k_1,m_a_s_k_2,m_a_s_k_3];dt = -1";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag4] = add_block (scsm, blk);

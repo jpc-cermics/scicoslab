@@ -2720,3 +2720,544 @@ function scsm = subsystem_0 ()
        params.Diode.prompt = "By-pass diode?"
    blk = set_block_mask (blk, params, "PV module model based on module data-sheet parameters. This model has Ipv input, which is suitable for series connections. Limitations: no temperature dependance, static model");
    ctx = ...
+         "% calculation of PV module parameters...
+% limitation: constant temperature...
+Ns = round(Voc / 0.61);% default number of cells in series...
+Vt = 26e-3;% thermal voltage...
+G = Isc / 1000;% irradiation to short-circuit current gain...
+Vmpc = Vr / Ns;% cell voltage at rated Pmax...
+Vocc = Voc / Ns;% cell open-circuit voltage...
+Rmpp = Vmpc / Ir;% cell load resistance at Pmax...
+%...
+Rp = 100 * Vocc / Isc;% initial value for Rp...
+Vdm = Vocc;% initial value for Vdm...
+%...
+% iterative solution for model parameters: Io, Rs, Rp...
+for ...
+  i = 1: 10...
+  %...
+  Idm = Isc - Ir - Vdm / Rp;% pn-junction (diode) current at MPP...
+  Io = (Isc - Vocc / Rp) / (exp(Vocc / Vt) - 1);% pn-junction reverse saturation current...
+  Vdm = Vt * log(Idm / Io + 1);% pn-junction (diode) voltage at MPP...
+  Rs = (Vdm - Vmpc) / Ir;% cell series resistance...
+  Rd = (Rmpp - Rs) * Rp / (Rp - Rmpp + Rs);% diode incremental resistance at MPP...
+  Idm = Vt / Rd;% diode current at MPP based on incremental resistance...
+  Rp = Vdm / (Isc - Ir - Idm);% cell parallel resistance...
+  %...
+endfor";
+   tmp_diag = set_diagram_context (tmp_diag, ctx);
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag20] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 2);
+   blk = set_block_nout (blk, 2);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "PV2");
+   blk = set_block_origin (blk, [145, 466]);
+   blk = set_block_size (blk, [110, 51]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_2 ();
+   params = struct();
+       params.Isc.value = "5.45";
+       params.Isc.prompt = "Short-circuit current";
+       params.Voc.value = "22.2";
+       params.Voc.prompt = "Open-circuit voltage";
+       params.Ir.value = "4.95";
+       params.Ir.prompt = "Current at Pmax";
+       params.Vr.value = "17.2";
+       params.Vr.prompt = "Voltage at Pmax";
+       params.Diode.value = "on";
+       params.Diode.prompt = "By-pass diode?"
+   blk = set_block_mask (blk, params, "PV module model based on module data-sheet parameters. This model has Ipv input, which is suitable for series connections. Limitations: no temperature dependance, static model");
+   ctx = ...
+         "% calculation of PV module parameters...
+% limitation: constant temperature...
+Ns = round(Voc / 0.61);% default number of cells in series...
+Vt = 26e-3;% thermal voltage...
+G = Isc / 1000;% irradiation to short-circuit current gain...
+Vmpc = Vr / Ns;% cell voltage at rated Pmax...
+Vocc = Voc / Ns;% cell open-circuit voltage...
+Rmpp = Vmpc / Ir;% cell load resistance at Pmax...
+%...
+Rp = 100 * Vocc / Isc;% initial value for Rp...
+Vdm = Vocc;% initial value for Vdm...
+%...
+% iterative solution for model parameters: Io, Rs, Rp...
+for ...
+  i = 1: 10...
+  %...
+  Idm = Isc - Ir - Vdm / Rp;% pn-junction (diode) current at MPP...
+  Io = (Isc - Vocc / Rp) / (exp(Vocc / Vt) - 1);% pn-junction reverse saturation current...
+  Vdm = Vt * log(Idm / Io + 1);% pn-junction (diode) voltage at MPP...
+  Rs = (Vdm - Vmpc) / Ir;% cell series resistance...
+  Rd = (Rmpp - Rs) * Rp / (Rp - Rmpp + Rs);% diode incremental resistance at MPP...
+  Idm = Vt / Rd;% diode current at MPP based on incremental resistance...
+  Rp = Vdm / (Isc - Ir - Idm);% cell parallel resistance...
+  %...
+endfor";
+   tmp_diag = set_diagram_context (tmp_diag, ctx);
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag21] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 2);
+   blk = set_block_nout (blk, 2);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "PV3");
+   blk = set_block_origin (blk, [145, 376]);
+   blk = set_block_size (blk, [110, 51]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_3 ();
+   params = struct();
+       params.Isc.value = "5.45";
+       params.Isc.prompt = "Short-circuit current";
+       params.Voc.value = "22.2";
+       params.Voc.prompt = "Open-circuit voltage";
+       params.Ir.value = "4.95";
+       params.Ir.prompt = "Current at Pmax";
+       params.Vr.value = "17.2";
+       params.Vr.prompt = "Voltage at Pmax";
+       params.Diode.value = "on";
+       params.Diode.prompt = "By-pass diode?"
+   blk = set_block_mask (blk, params, "PV module model based on module data-sheet parameters. This model has Ipv input, which is suitable for series connections. Limitations: no temperature dependance, static model");
+   ctx = ...
+         "% calculation of PV module parameters...
+% limitation: constant temperature...
+Ns = round(Voc / 0.61);% default number of cells in series...
+Vt = 26e-3;% thermal voltage...
+G = Isc / 1000;% irradiation to short-circuit current gain...
+Vmpc = Vr / Ns;% cell voltage at rated Pmax...
+Vocc = Voc / Ns;% cell open-circuit voltage...
+Rmpp = Vmpc / Ir;% cell load resistance at Pmax...
+%...
+Rp = 100 * Vocc / Isc;% initial value for Rp...
+Vdm = Vocc;% initial value for Vdm...
+%...
+% iterative solution for model parameters: Io, Rs, Rp...
+for ...
+  i = 1: 10...
+  %...
+  Idm = Isc - Ir - Vdm / Rp;% pn-junction (diode) current at MPP...
+  Io = (Isc - Vocc / Rp) / (exp(Vocc / Vt) - 1);% pn-junction reverse saturation current...
+  Vdm = Vt * log(Idm / Io + 1);% pn-junction (diode) voltage at MPP...
+  Rs = (Vdm - Vmpc) / Ir;% cell series resistance...
+  Rd = (Rmpp - Rs) * Rp / (Rp - Rmpp + Rs);% diode incremental resistance at MPP...
+  Idm = Vt / Rd;% diode current at MPP based on incremental resistance...
+  Rp = Vdm / (Isc - Ir - Idm);% cell parallel resistance...
+  %...
+endfor";
+   tmp_diag = set_diagram_context (tmp_diag, ctx);
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag22] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 2);
+   blk = set_block_nout (blk, 2);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "PV4");
+   blk = set_block_origin (blk, [145, 286]);
+   blk = set_block_size (blk, [110, 51]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_4 ();
+   params = struct();
+       params.Isc.value = "5.45";
+       params.Isc.prompt = "Short-circuit current";
+       params.Voc.value = "22.2";
+       params.Voc.prompt = "Open-circuit voltage";
+       params.Ir.value = "4.95";
+       params.Ir.prompt = "Current at Pmax";
+       params.Vr.value = "17.2";
+       params.Vr.prompt = "Voltage at Pmax";
+       params.Diode.value = "on";
+       params.Diode.prompt = "By-pass diode?"
+   blk = set_block_mask (blk, params, "PV module model based on module data-sheet parameters. This model has Ipv input, which is suitable for series connections. Limitations: no temperature dependance, static model");
+   ctx = ...
+         "% calculation of PV module parameters...
+% limitation: constant temperature...
+Ns = round(Voc / 0.61);% default number of cells in series...
+Vt = 26e-3;% thermal voltage...
+G = Isc / 1000;% irradiation to short-circuit current gain...
+Vmpc = Vr / Ns;% cell voltage at rated Pmax...
+Vocc = Voc / Ns;% cell open-circuit voltage...
+Rmpp = Vmpc / Ir;% cell load resistance at Pmax...
+%...
+Rp = 100 * Vocc / Isc;% initial value for Rp...
+Vdm = Vocc;% initial value for Vdm...
+%...
+% iterative solution for model parameters: Io, Rs, Rp...
+for ...
+  i = 1: 10...
+  %...
+  Idm = Isc - Ir - Vdm / Rp;% pn-junction (diode) current at MPP...
+  Io = (Isc - Vocc / Rp) / (exp(Vocc / Vt) - 1);% pn-junction reverse saturation current...
+  Vdm = Vt * log(Idm / Io + 1);% pn-junction (diode) voltage at MPP...
+  Rs = (Vdm - Vmpc) / Ir;% cell series resistance...
+  Rd = (Rmpp - Rs) * Rp / (Rp - Rmpp + Rs);% diode incremental resistance at MPP...
+  Idm = Vt / Rd;% diode current at MPP based on incremental resistance...
+  Rp = Vdm / (Isc - Ir - Idm);% cell parallel resistance...
+  %...
+endfor";
+   tmp_diag = set_diagram_context (tmp_diag, ctx);
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag23] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 2);
+   blk = set_block_nout (blk, 2);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "PV5");
+   blk = set_block_origin (blk, [145, 196]);
+   blk = set_block_size (blk, [110, 51]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_5 ();
+   params = struct();
+       params.Isc.value = "5.45";
+       params.Isc.prompt = "Short-circuit current";
+       params.Voc.value = "22.2";
+       params.Voc.prompt = "Open-circuit voltage";
+       params.Ir.value = "4.95";
+       params.Ir.prompt = "Current at Pmax";
+       params.Vr.value = "17.2";
+       params.Vr.prompt = "Voltage at Pmax";
+       params.Diode.value = "on";
+       params.Diode.prompt = "By-pass diode?"
+   blk = set_block_mask (blk, params, "PV module model based on module data-sheet parameters. This model has Ipv input, which is suitable for series connections. Limitations: no temperature dependance, static model");
+   ctx = ...
+         "% calculation of PV module parameters...
+% limitation: constant temperature...
+Ns = round(Voc / 0.61);% default number of cells in series...
+Vt = 26e-3;% thermal voltage...
+G = Isc / 1000;% irradiation to short-circuit current gain...
+Vmpc = Vr / Ns;% cell voltage at rated Pmax...
+Vocc = Voc / Ns;% cell open-circuit voltage...
+Rmpp = Vmpc / Ir;% cell load resistance at Pmax...
+%...
+Rp = 100 * Vocc / Isc;% initial value for Rp...
+Vdm = Vocc;% initial value for Vdm...
+%...
+% iterative solution for model parameters: Io, Rs, Rp...
+for ...
+  i = 1: 10...
+  %...
+  Idm = Isc - Ir - Vdm / Rp;% pn-junction (diode) current at MPP...
+  Io = (Isc - Vocc / Rp) / (exp(Vocc / Vt) - 1);% pn-junction reverse saturation current...
+  Vdm = Vt * log(Idm / Io + 1);% pn-junction (diode) voltage at MPP...
+  Rs = (Vdm - Vmpc) / Ir;% cell series resistance...
+  Rd = (Rmpp - Rs) * Rp / (Rp - Rmpp + Rs);% diode incremental resistance at MPP...
+  Idm = Vt / Rd;% diode current at MPP based on incremental resistance...
+  Rp = Vdm / (Isc - Ir - Idm);% cell parallel resistance...
+  %...
+endfor";
+   tmp_diag = set_diagram_context (tmp_diag, ctx);
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag24] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 2);
+   blk = set_block_nout (blk, 2);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "PV6");
+   blk = set_block_origin (blk, [145, 106]);
+   blk = set_block_size (blk, [110, 51]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_6 ();
+   params = struct();
+       params.Isc.value = "5.45";
+       params.Isc.prompt = "Short-circuit current";
+       params.Voc.value = "22.2";
+       params.Voc.prompt = "Open-circuit voltage";
+       params.Ir.value = "4.95";
+       params.Ir.prompt = "Current at Pmax";
+       params.Vr.value = "17.2";
+       params.Vr.prompt = "Voltage at Pmax";
+       params.Diode.value = "on";
+       params.Diode.prompt = "By-pass diode?"
+   blk = set_block_mask (blk, params, "PV module model based on module data-sheet parameters. This model has Ipv input, which is suitable for series connections. Limitations: no temperature dependance, static model");
+   ctx = ...
+         "% calculation of PV module parameters...
+% limitation: constant temperature...
+Ns = round(Voc / 0.61);% default number of cells in series...
+Vt = 26e-3;% thermal voltage...
+G = Isc / 1000;% irradiation to short-circuit current gain...
+Vmpc = Vr / Ns;% cell voltage at rated Pmax...
+Vocc = Voc / Ns;% cell open-circuit voltage...
+Rmpp = Vmpc / Ir;% cell load resistance at Pmax...
+%...
+Rp = 100 * Vocc / Isc;% initial value for Rp...
+Vdm = Vocc;% initial value for Vdm...
+%...
+% iterative solution for model parameters: Io, Rs, Rp...
+for ...
+  i = 1: 10...
+  %...
+  Idm = Isc - Ir - Vdm / Rp;% pn-junction (diode) current at MPP...
+  Io = (Isc - Vocc / Rp) / (exp(Vocc / Vt) - 1);% pn-junction reverse saturation current...
+  Vdm = Vt * log(Idm / Io + 1);% pn-junction (diode) voltage at MPP...
+  Rs = (Vdm - Vmpc) / Ir;% cell series resistance...
+  Rd = (Rmpp - Rs) * Rp / (Rp - Rmpp + Rs);% diode incremental resistance at MPP...
+  Idm = Vt / Rd;% diode current at MPP based on incremental resistance...
+  Rp = Vdm / (Isc - Ir - Idm);% cell parallel resistance...
+  %...
+endfor";
+   tmp_diag = set_diagram_context (tmp_diag, ctx);
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag25] = add_block (scsm, blk);
+   blk = instantiate_block ("PRODUCT");
+   params = struct();
+       params.sgn = "[+1,+1]";
+   blk = set_block_parameters (blk, params);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 2);
+   blk = set_block_nout (blk, 1);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Product");
+   blk = set_block_origin (blk, [440, 251]);
+   blk = set_block_size (blk, [30, 31]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag26] = add_block (scsm, blk);
+   blk = instantiate_block ("TOWS_c");
+   params = struct();
+       params.nz = "inf";
+       params.varnam = "PV";
+       params.herit = "1";
+   blk = set_block_parameters (blk, params);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "To Workspace");
+   blk = set_block_origin (blk, [565, 439]);
+   blk = set_block_size (blk, [60, 30]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag27] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   scsm0 = instantiate_diagram ();
+   blk0 = instantiate_block ("IN_f");
+   params = struct();
+       params.prt = "1";
+       params.otsz = "-1";
+       params.ot = "-1";
+   blk0 = set_block_parameters (blk0, params);
+   blk0 = set_block_size (blk0, [15, 10]);
+   blk0 = set_block_nin (blk0, 0);
+   blk0 = set_block_nout (blk0, 1);
+   blk0 = set_block_flip (blk0, 0);
+   blk0 = set_block_origin (blk0, [0, 100]);
+   [scsm0, block_tag28] = add_block (scsm0, blk0);
+   blk0 = instantiate_block ("IN_f");
+   params = struct();
+       params.prt = "2";
+       params.otsz = "-1";
+       params.ot = "-1";
+   blk0 = set_block_parameters (blk0, params);
+   blk0 = set_block_size (blk0, [15, 10]);
+   blk0 = set_block_nin (blk0, 0);
+   blk0 = set_block_nout (blk0, 1);
+   blk0 = set_block_flip (blk0, 0);
+   blk0 = set_block_origin (blk0, [0, 0]);
+   [scsm0, block_tag29] = add_block (scsm0, blk0);
+   blk0 = instantiate_block ("CSCOPXY");
+   params = struct();
+       params.nbr_curves = "1";
+       params.clrs = "5";
+       params.siz = "1";
+       params.win = "-1";
+       params.wpos = "[]";
+       params.wdim = "[400,600]";
+       params.xmin = "0";
+       params.xmax = "150";
+       params.ymin = "0";
+       params.ymax = "6";
+       params.N = "2";
+   blk0 = set_block_parameters (blk0, params);
+   blk0 = set_block_nin (blk0, 2);
+   blk0 = set_block_nout (blk0, 0);
+   blk0 = set_block_flip (blk0, 0);
+   blk0 = set_block_origin (blk0, [100, 0]);
+   [scsm0, block_tag30] = add_block (scsm0, blk0);
+   blk0 = instantiate_block ("SampleCLK");
+   blk0 = set_block_nin (blk0, 0);
+   blk0 = set_block_nout (blk0, 0);
+   blk0 = set_block_flip (blk0, 0);
+   blk0 = set_block_origin (blk0, [100, 100]);
+   params = struct();
+       params.frequ = "0.01";
+       params.offset = "0";
+   blk0 = set_block_parameters (blk0, params);
+   [scsm0, block_tag31] = add_block (scsm0, blk0);
+   scsm0 = add_explicit_link (scsm0, [block_tag28, "1"], [block_tag30, "1"], []);
+   scsm0 = add_explicit_link (scsm0, [block_tag29, "1"], [block_tag30, "2"], []);
+   scsm0 = add_event_link (scsm0, [block_tag31, "1"], [block_tag30, "1"], []);
+   blk = fill_super_block (blk, scsm0);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 2);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "XY V-I");
+   blk = set_block_origin (blk, [575, 344]);
+   blk = set_block_size (blk, [30, 35]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag28] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   scsm0 = instantiate_diagram ();
+   blk0 = instantiate_block ("IN_f");
+   params = struct();
+       params.prt = "1";
+       params.otsz = "-1";
+       params.ot = "-1";
+   blk0 = set_block_parameters (blk0, params);
+   blk0 = set_block_size (blk0, [15, 10]);
+   blk0 = set_block_nin (blk0, 0);
+   blk0 = set_block_nout (blk0, 1);
+   blk0 = set_block_flip (blk0, 0);
+   blk0 = set_block_origin (blk0, [0, 100]);
+   [scsm0, block_tag29] = add_block (scsm0, blk0);
+   blk0 = instantiate_block ("IN_f");
+   params = struct();
+       params.prt = "2";
+       params.otsz = "-1";
+       params.ot = "-1";
+   blk0 = set_block_parameters (blk0, params);
+   blk0 = set_block_size (blk0, [15, 10]);
+   blk0 = set_block_nin (blk0, 0);
+   blk0 = set_block_nout (blk0, 1);
+   blk0 = set_block_flip (blk0, 0);
+   blk0 = set_block_origin (blk0, [0, 0]);
+   [scsm0, block_tag30] = add_block (scsm0, blk0);
+   blk0 = instantiate_block ("CSCOPXY");
+   params = struct();
+       params.nbr_curves = "1";
+       params.clrs = "5";
+       params.siz = "1";
+       params.win = "-1";
+       params.wpos = "[]";
+       params.wdim = "[400,600]";
+       params.xmin = "0";
+       params.xmax = "150";
+       params.ymin = "0";
+       params.ymax = "600";
+       params.N = "2";
+   blk0 = set_block_parameters (blk0, params);
+   blk0 = set_block_nin (blk0, 2);
+   blk0 = set_block_nout (blk0, 0);
+   blk0 = set_block_flip (blk0, 0);
+   blk0 = set_block_origin (blk0, [100, 0]);
+   [scsm0, block_tag31] = add_block (scsm0, blk0);
+   blk0 = instantiate_block ("SampleCLK");
+   blk0 = set_block_nin (blk0, 0);
+   blk0 = set_block_nout (blk0, 0);
+   blk0 = set_block_flip (blk0, 0);
+   blk0 = set_block_origin (blk0, [100, 100]);
+   params = struct();
+       params.frequ = "0.01";
+       params.offset = "0";
+   blk0 = set_block_parameters (blk0, params);
+   [scsm0, block_tag32] = add_block (scsm0, blk0);
+   scsm0 = add_explicit_link (scsm0, [block_tag29, "1"], [block_tag31, "1"], []);
+   scsm0 = add_explicit_link (scsm0, [block_tag30, "1"], [block_tag31, "2"], []);
+   scsm0 = add_event_link (scsm0, [block_tag32, "1"], [block_tag31, "1"], []);
+   blk = fill_super_block (blk, scsm0);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 2);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "XY power");
+   blk = set_block_origin (blk, [575, 254]);
+   blk = set_block_size (blk, [30, 35]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag29] = add_block (scsm, blk);
+   scsm = add_explicit_link (scsm, [block_tag26, "1"], [block_tag15, "1"], [10, 0]);
+   scsm = add_explicit_link (scsm, [block_tag15, "1"], [block_tag19, "2"], [0, 190]);
+   scsm = add_explicit_link (scsm, [block_tag15, "2"], [block_tag29, "2"], []);
+   scsm = add_explicit_link (scsm, [block_tag17, "1"], [block_tag14, "1"], [50, 0]);
+   scsm = add_explicit_link (scsm, [block_tag14, "1"], [block_tag20, "2"], []);
+   scsm = add_explicit_link (scsm, [block_tag14, "2"], [block_tag13, "1"], [0, -90]);
+   scsm = add_explicit_link (scsm, [block_tag13, "1"], [block_tag21, "2"], []);
+   scsm = add_explicit_link (scsm, [block_tag13, "2"], [block_tag12, "1"], [0, -90]);
+   scsm = add_explicit_link (scsm, [block_tag12, "1"], [block_tag22, "2"], []);
+   scsm = add_explicit_link (scsm, [block_tag12, "2"], [block_tag11, "1"], [0, -90]);
+   scsm = add_explicit_link (scsm, [block_tag11, "1"], [block_tag23, "2"], []);
+   scsm = add_explicit_link (scsm, [block_tag11, "2"], [block_tag10, "1"], [0, -90]);
+   scsm = add_explicit_link (scsm, [block_tag10, "1"], [block_tag25, "2"], [0, -90]);
+   scsm = add_explicit_link (scsm, [block_tag10, "2"], [block_tag24, "2"], []);
+   scsm = add_explicit_link (scsm, [block_tag16, "1"], [block_tag9, "1"], [45, 0]);
+   scsm = add_explicit_link (scsm, [block_tag9, "1"], [block_tag19, "1"], [0, 95]);
+   scsm = add_explicit_link (scsm, [block_tag9, "2"], [block_tag8, "1"], [30, 0]);
+   scsm = add_explicit_link (scsm, [block_tag8, "1"], [block_tag26, "1"], [0, -95]);
+   scsm = add_explicit_link (scsm, [block_tag8, "2"], [block_tag7, "1"], [100, 0]);
+   scsm = add_explicit_link (scsm, [block_tag7, "1"], [block_tag29, "1"], [0, -90]);
+   scsm = add_explicit_link (scsm, [block_tag7, "2"], [block_tag28, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag25, "1"], [block_tag16, "6"], []);
+   scsm = add_explicit_link (scsm, [block_tag24, "1"], [block_tag16, "5"], []);
+   scsm = add_explicit_link (scsm, [block_tag23, "1"], [block_tag16, "4"], []);
+   scsm = add_explicit_link (scsm, [block_tag22, "1"], [block_tag16, "3"], []);
+   scsm = add_explicit_link (scsm, [block_tag21, "1"], [block_tag16, "2"], []);
+   scsm = add_explicit_link (scsm, [block_tag20, "1"], [block_tag16, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag19, "1"], [block_tag27, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag18, "1"], [block_tag6, "1"], [25, 0]);
+   scsm = add_explicit_link (scsm, [block_tag6, "1"], [block_tag5, "1"], [310, 0; 0, 230]);
+   scsm = add_explicit_link (scsm, [block_tag5, "1"], [block_tag4, "1"], [0, 95; 110, 0]);
+   scsm = add_explicit_link (scsm, [block_tag4, "1"], [block_tag19, "3"], [0, 90]);
+   scsm = add_explicit_link (scsm, [block_tag4, "2"], [block_tag28, "2"], []);
+   scsm = add_explicit_link (scsm, [block_tag5, "2"], [block_tag26, "2"], []);
+   scsm = add_explicit_link (scsm, [block_tag6, "2"], [block_tag3, "1"], [0, 115]);
+   scsm = add_explicit_link (scsm, [block_tag3, "1"], [block_tag25, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag3, "2"], [block_tag2, "1"], [0, 90]);
+   scsm = add_explicit_link (scsm, [block_tag2, "1"], [block_tag24, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag2, "2"], [block_tag1, "1"], [0, 90]);
+   scsm = add_explicit_link (scsm, [block_tag1, "1"], [block_tag23, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag1, "2"], [block_tag0, "1"], [0, 90]);
+   scsm = add_explicit_link (scsm, [block_tag0, "1"], [block_tag22, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag0, "2"], [block_tag, "1"], [0, 90]);
+   scsm = add_explicit_link (scsm, [block_tag, "1"], [block_tag21, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag, "2"], [block_tag20, "1"], [0, 90]);
+   blk = instantiate_block ("TEXT_f");
+   blk = set_block_origin (blk, [479, 584]);
+   params = struct();
+       params.txt = "ECEN2060...
+6-module PV Array";
+       params.font = "2";
+       params.siz = "4";
+   blk = set_block_parameters (blk, params);
+   [scsm, block_tag30] = add_block (scsm, blk);
+
+endfunction;
+pv_array = subsystem_0 ();
+pv_array = set_final_time (pv_array, "1.0");
+tol = [ "auto"; "1e-3"; "auto"; "1.0"; "0"; "VariableStepDiscrete"; "0.005" ];
+pv_array = set_solver_parameters (pv_array, tol);
+wks = ...
+      ["_final_simulation_time = 1.0"];
+pv_array = set_model_workspace (pv_array, wks);
+
+pv_array = evaluate_model (pv_array, %scicos_context);
+
+scsm = pv_array;

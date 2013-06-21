@@ -295,7 +295,7 @@ Number1");
        params.filename.prompt = "filename"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
-         "x = sfundemo_maskdisp;";
+         "x = sfundemo_maskdisp";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag8] = add_block (scsm, blk);
@@ -405,7 +405,7 @@ wks = ...
       "b = [-0.0012,-0.0014,0.0020,0.0029,-0.0044,-0.0064,0.0090,0.0125,-0.0169, ......
       -0.0227,0.0305,0.0412,-0.0573,-0.0850,0.1472,0.4501,0.4501,0.1472, ......
       -0.0850,-0.0573,0.0412,0.0305,-0.0227,-0.0169,0.0125,0.0090,-0.0064, ......
-      -0.0044,0.0029,0.0020,-0.0014,-0.0012];"];
+      -0.0044,0.0029,0.0020,-0.0014,-0.0012]"];
 sldemo_msfcn_lms = set_model_workspace (sldemo_msfcn_lms, wks);
 
 sldemo_msfcn_lms = evaluate_model (sldemo_msfcn_lms, %scicos_context);

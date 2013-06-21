@@ -3291,8 +3291,8 @@ tol = [ "1e-3"; "auto"; "auto"; "2"; "0"; "FixedStepDiscrete"; "1e-6" ];
 tcr_estrela = set_solver_parameters (tcr_estrela, tol);
 wks = ...
       ["_final_simulation_time = 2";
-      "Ts = 1 / 60 / 256;";
-      "Ts = 1 / 60 / 256;"];
+      "Ts = 1 / 60 / 256";
+      "Ts = 1 / 60 / 256"];
 tcr_estrela = set_model_workspace (tcr_estrela, wks);
 
 tcr_estrela = evaluate_model (tcr_estrela, %scicos_context);

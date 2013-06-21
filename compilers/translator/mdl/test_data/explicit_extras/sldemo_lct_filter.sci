@@ -619,7 +619,7 @@ tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_lct_filter = set_solver_parameters (sldemo_lct_filter, tol);
 wks = ...
       ["_final_simulation_time = 10";
-      "FilterGain = single(0.7);"];
+      "FilterGain = single(0.7)"];
 sldemo_lct_filter = set_model_workspace (sldemo_lct_filter, wks);
 
 sldemo_lct_filter = evaluate_model (sldemo_lct_filter, %scicos_context);

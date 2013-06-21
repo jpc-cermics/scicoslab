@@ -764,7 +764,7 @@ trailing zeros");
        params.filename.prompt = "filename"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
-         "x = sfundemo_maskdisp;";
+         "x = sfundemo_maskdisp";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag7] = add_block (scsm, blk);
@@ -785,7 +785,7 @@ trailing zeros");
        params.filename.prompt = "filename"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
-         "x = sfundemo_maskdisp;";
+         "x = sfundemo_maskdisp";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag8] = add_block (scsm, blk);
@@ -806,7 +806,7 @@ trailing zeros");
        params.filename.prompt = "filename"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
-         "x = sfundemo_maskdisp;";
+         "x = sfundemo_maskdisp";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag9] = add_block (scsm, blk);
@@ -827,7 +827,7 @@ trailing zeros");
        params.filename.prompt = "filename"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
-         "x = sfundemo_maskdisp;";
+         "x = sfundemo_maskdisp";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag10] = add_block (scsm, blk);
@@ -848,7 +848,7 @@ trailing zeros");
        params.filename.prompt = "filename"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
-         "x = sfundemo_maskdisp;";
+         "x = sfundemo_maskdisp";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag11] = add_block (scsm, blk);
@@ -869,7 +869,7 @@ trailing zeros");
        params.filename.prompt = "filename"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
-         "x = sfundemo_maskdisp;";
+         "x = sfundemo_maskdisp";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag12] = add_block (scsm, blk);
@@ -890,7 +890,7 @@ trailing zeros");
        params.filename.prompt = "filename"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
-         "x = sfundemo_maskdisp;";
+         "x = sfundemo_maskdisp";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag13] = add_block (scsm, blk);
@@ -911,7 +911,7 @@ trailing zeros");
        params.filename.prompt = "filename"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
-         "x = sfundemo_maskdisp;";
+         "x = sfundemo_maskdisp";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag14] = add_block (scsm, blk);
@@ -1061,7 +1061,7 @@ sfcndemo_frame = set_solver_parameters (sfcndemo_frame, tol);
 wks = ...
       ["_final_simulation_time = 1";
       "a = ones(1, 256);a(96: 110) = zeros(1, 15);a(148: 162) = zeros(1, 15);a = [a'', ......
-                                                                    a''];"];
+                                                                    a'']"];
 sfcndemo_frame = set_model_workspace (sfcndemo_frame, wks);
 
 sfcndemo_frame = evaluate_model (sfcndemo_frame, %scicos_context);

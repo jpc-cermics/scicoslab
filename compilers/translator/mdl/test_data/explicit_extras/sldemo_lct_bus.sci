@@ -1182,3 +1182,10 @@ sldemo_lct_bus = set_final_time (sldemo_lct_bus, "30");
 tol = [ "auto"; "1e-3"; "auto"; "30"; "0"; "ode5"; "auto" ];
 sldemo_lct_bus = set_solver_parameters (sldemo_lct_bus, tol);
 wks = ...
+      ["_final_simulation_time = 30";
+      "load(''sldemo_lct_data.mat'')"];
+sldemo_lct_bus = set_model_workspace (sldemo_lct_bus, wks);
+
+sldemo_lct_bus = evaluate_model (sldemo_lct_bus, %scicos_context);
+
+scsm = sldemo_lct_bus;

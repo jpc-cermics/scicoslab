@@ -553,3 +553,11 @@ fxpdemo_state_space = set_final_time (fxpdemo_state_space, "2");
 tol = [ "1e-6"; "1e-3"; "auto"; "2"; "0"; "ode5"; "auto" ];
 fxpdemo_state_space = set_solver_parameters (fxpdemo_state_space, tol);
 wks = ...
+      ["_final_simulation_time = 2";
+      "preload_state_space";
+      ""];
+fxpdemo_state_space = set_model_workspace (fxpdemo_state_space, wks);
+
+fxpdemo_state_space = evaluate_model (fxpdemo_state_space, %scicos_context);
+
+scsm = fxpdemo_state_space;

@@ -502,7 +502,7 @@ mtlab_demo2 = set_solver_parameters (mtlab_demo2, tol);
 wks = ...
       ["_final_simulation_time = inf";
       "t0 = clock;...
-T_draw = 0.1;"];
+T_draw = 0.1"];
 mtlab_demo2 = set_model_workspace (mtlab_demo2, wks);
 
 mtlab_demo2 = evaluate_model (mtlab_demo2, %scicos_context);

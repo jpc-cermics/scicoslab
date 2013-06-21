@@ -238,7 +238,7 @@ DPCM_mod2 = set_solver_parameters (DPCM_mod2, tol);
 wks = ...
       ["_final_simulation_time = 4";
       "t = 0: 0.000186: (length(Microfono) - 1) * 0.000186;...
-t = t'';"];
+t = t''"];
 DPCM_mod2 = set_model_workspace (DPCM_mod2, wks);
 
 DPCM_mod2 = evaluate_model (DPCM_mod2, %scicos_context);

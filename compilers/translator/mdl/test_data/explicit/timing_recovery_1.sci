@@ -404,7 +404,7 @@ function scsm = subsystem_4 ()
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "[b3;b2;b1;b0]   % filter coefficients ";
+       params.gain = "[b3;b2;b1;b0]";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -8870,7 +8870,7 @@ Enable Carrier Recovery");
    [scsm, block_tag20] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
    params = struct();
-       params.C = "(D * Fsymbol) / 100;";
+       params.C = "(D * Fsymbol) / 100";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -9034,7 +9034,7 @@ Carrier_Freq = 21.4e6;...
 b3 = [1 / 6,-1 / 2,1 / 2,-1 / 6];...
 b2 = [1 / 2,-1,1 / 2,0];...
 b1 = [1 / 3,1 / 2,-1,1 / 6];...
-b0 = [0,1,0,0];"];
+b0 = [0,1,0,0]"];
 timing_recovery_1 = set_model_workspace (timing_recovery_1, wks);
 
 timing_recovery_1 = evaluate_model (timing_recovery_1, %scicos_context);

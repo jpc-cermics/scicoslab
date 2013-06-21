@@ -950,3 +950,11 @@ fxpdemo_integrate = set_final_time (fxpdemo_integrate, "4");
 tol = [ "1e-6"; "1e-3"; "auto"; "4"; "0"; "ode5"; "auto" ];
 fxpdemo_integrate = set_solver_parameters (fxpdemo_integrate, tol);
 wks = ...
+      ["_final_simulation_time = 4";
+      "preload_integrate";
+      ""];
+fxpdemo_integrate = set_model_workspace (fxpdemo_integrate, wks);
+
+fxpdemo_integrate = evaluate_model (fxpdemo_integrate, %scicos_context);
+
+scsm = fxpdemo_integrate;

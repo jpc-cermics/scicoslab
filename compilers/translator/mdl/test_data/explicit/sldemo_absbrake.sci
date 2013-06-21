@@ -411,7 +411,7 @@ sldemo_absbrake = set_solver_parameters (sldemo_absbrake, tol);
 wks = ...
       ["_final_simulation_time = 25";
       "% Load initialization data...
-sldemo_absdata;"];
+sldemo_absdata"];
 sldemo_absbrake = set_model_workspace (sldemo_absbrake, wks);
 
 sldemo_absbrake = evaluate_model (sldemo_absbrake, %scicos_context);

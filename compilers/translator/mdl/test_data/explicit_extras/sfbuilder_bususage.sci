@@ -1061,7 +1061,7 @@ Generator1");
        params.filename.prompt = "filename"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
-         "x = sfundemo_maskdisp;";
+         "x = sfundemo_maskdisp";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag11] = add_block (scsm, blk);
@@ -1082,7 +1082,7 @@ Generator1");
        params.filename.prompt = "filename"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
-         "x = sfundemo_maskdisp;";
+         "x = sfundemo_maskdisp";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag12] = add_block (scsm, blk);
@@ -1103,7 +1103,7 @@ Generator1");
        params.filename.prompt = "filename"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
-         "x = sfundemo_maskdisp;";
+         "x = sfundemo_maskdisp";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag13] = add_block (scsm, blk);
@@ -1124,7 +1124,7 @@ Generator1");
        params.filename.prompt = "filename"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
-         "x = sfundemo_maskdisp;";
+         "x = sfundemo_maskdisp";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag14] = add_block (scsm, blk);

@@ -1365,7 +1365,7 @@ tol = [ "1e-6"; "1e-3"; "auto"; "100"; "0"; "ode5"; "0.1" ];
 aero_radmod = set_solver_parameters (aero_radmod, tol);
 wks = ...
       ["_final_simulation_time = 100";
-      "aero_raddat;"];
+      "aero_raddat"];
 aero_radmod = set_model_workspace (aero_radmod, wks);
 
 aero_radmod = evaluate_model (aero_radmod, %scicos_context);

@@ -555,7 +555,7 @@ tol = [ "1e-6"; "1e-5"; "auto"; "10000"; "0"; "ode45"; "0.05" ];
 dblpend1 = set_solver_parameters (dblpend1, tol);
 wks = ...
       ["_final_simulation_time = 10000";
-      "l21 = 5;w21 = 5;n1 = 1 / 4;e1 = 1 / 2;"];
+      "l21 = 5;w21 = 5;n1 = 1 / 4;e1 = 1 / 2"];
 dblpend1 = set_model_workspace (dblpend1, wks);
 
 dblpend1 = evaluate_model (dblpend1, %scicos_context);

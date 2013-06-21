@@ -491,7 +491,7 @@ function scsm = subsystem_0 ()
    blk = set_block_mask (blk, params, "Process control graphs in Figure window....
 Enter plotting ranges and line type.");
    ctx = ...
-         "ax = [0,Tend,ylimits(1),ylimits(2)];dt = -1;";
+         "ax = [0,Tend,ylimits(1),ylimits(2)];dt = -1";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag1] = add_block (scsm, blk);
@@ -524,7 +524,7 @@ Enter plotting ranges and line type.");
    blk = set_block_mask (blk, params, "Process control graphs in Figure window....
 Enter plotting ranges and line type.");
    ctx = ...
-         "ax = [0,Tend,ylimits(1),ylimits(2)];dt = -1;";
+         "ax = [0,Tend,ylimits(1),ylimits(2)];dt = -1";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag2] = add_block (scsm, blk);

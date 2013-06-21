@@ -285,7 +285,7 @@ function scsm = subsystem_3 ()
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "[b3;b2;b1;b0]   % filter coefficients ";
+       params.gain = "[b3;b2;b1;b0]";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -6982,7 +6982,7 @@ Enable Plots");
    [scsm, block_tag19] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
    params = struct();
-       params.C = "(D * Fsymbol) / 100;";
+       params.C = "(D * Fsymbol) / 100";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);

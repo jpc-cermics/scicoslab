@@ -571,7 +571,7 @@ aero_vibrati = set_solver_parameters (aero_vibrati, tol);
 wks = ...
       ["_final_simulation_time = 20.0";
       "omega = 2 * pi * 5;...
-zeta = 0.01;"];
+zeta = 0.01"];
 aero_vibrati = set_model_workspace (aero_vibrati, wks);
 
 aero_vibrati = evaluate_model (aero_vibrati, %scicos_context);

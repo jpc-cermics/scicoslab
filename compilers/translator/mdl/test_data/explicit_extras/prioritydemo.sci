@@ -305,7 +305,7 @@ Generator");
        params.PriorityOrder.prompt = "Priority order:"
    blk = set_block_mask (blk, params, "This block lets you select the priority that is used on the three triggered subsystems above it.  The priority may only be set when the simulation is stopped.");
    ctx = ...
-         "spriorityfcn([], [], [], ''PriorityOrder'');";
+         "spriorityfcn([], [], [], ''PriorityOrder'')";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag3] = add_block (scsm, blk);

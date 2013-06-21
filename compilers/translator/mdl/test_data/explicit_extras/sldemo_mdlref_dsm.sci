@@ -280,3 +280,10 @@ sldemo_mdlref_dsm = set_final_time (sldemo_mdlref_dsm, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_mdlref_dsm = set_solver_parameters (sldemo_mdlref_dsm, tol);
 wks = ...
+      ["_final_simulation_time = 10.0";
+      "load(''sldemo_mdlref_dsm_data.mat'')"];
+sldemo_mdlref_dsm = set_model_workspace (sldemo_mdlref_dsm, wks);
+
+sldemo_mdlref_dsm = evaluate_model (sldemo_mdlref_dsm, %scicos_context);
+
+scsm = sldemo_mdlref_dsm;

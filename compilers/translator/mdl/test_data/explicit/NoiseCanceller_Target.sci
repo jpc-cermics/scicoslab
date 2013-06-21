@@ -923,7 +923,7 @@ tol = [ "auto"; "1e-3"; "auto"; "inf"; "0"; "FixedStepDiscrete"; "auto" ];
 LMSNoiseCanceller_Target = set_solver_parameters (LMSNoiseCanceller_Target, tol);
 wks = ...
       ["_final_simulation_time = inf";
-      "fxptdlg(''fxptdlg_simInit_cb'');"];
+      "fxptdlg(''fxptdlg_simInit_cb'')"];
 LMSNoiseCanceller_Target = set_model_workspace (LMSNoiseCanceller_Target, wks);
 
 LMSNoiseCanceller_Target = evaluate_model (LMSNoiseCanceller_Target, %scicos_context);

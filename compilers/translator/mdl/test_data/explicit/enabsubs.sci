@@ -679,7 +679,7 @@ Integrator1");
        params.m_a_s_k_2.prompt = "Sample Time:"
    blk = set_block_mask (blk, params, "Discrete-Time Integrator:");
    ctx = ...
-         "X0 = m_a_s_k_1;Ts = m_a_s_k_2;";
+         "X0 = m_a_s_k_1;Ts = m_a_s_k_2";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag2] = add_block (scsm, blk);
@@ -704,7 +704,7 @@ Integrator2");
        params.m_a_s_k_2.prompt = "Sample Time:"
    blk = set_block_mask (blk, params, "Discrete-Time Integrator:");
    ctx = ...
-         "X0 = m_a_s_k_1;Ts = m_a_s_k_2;";
+         "X0 = m_a_s_k_1;Ts = m_a_s_k_2";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag3] = add_block (scsm, blk);
@@ -1138,7 +1138,7 @@ Integrator1");
        params.m_a_s_k_2.prompt = "Sample Time:"
    blk = set_block_mask (blk, params, "Discrete-Time Integrator:");
    ctx = ...
-         "X0 = m_a_s_k_1;Ts = m_a_s_k_2;";
+         "X0 = m_a_s_k_1;Ts = m_a_s_k_2";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag2] = add_block (scsm, blk);
@@ -1163,7 +1163,7 @@ Integrator2");
        params.m_a_s_k_2.prompt = "Sample Time:"
    blk = set_block_mask (blk, params, "Discrete-Time Integrator:");
    ctx = ...
-         "X0 = m_a_s_k_1;Ts = m_a_s_k_2;";
+         "X0 = m_a_s_k_1;Ts = m_a_s_k_2";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag3] = add_block (scsm, blk);

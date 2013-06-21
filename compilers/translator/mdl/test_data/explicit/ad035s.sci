@@ -497,7 +497,7 @@ endif";
 Authors: Lubos Cirka and Miroslav Fikar...
               1998 - 2004");
    ctx = ...
-         "n = par(1);m = par(2);";
+         "n = par(1);m = par(2)";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag8] = add_block (scsm, blk);

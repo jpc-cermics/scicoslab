@@ -569,7 +569,7 @@ function scsm = subsystem_1 ()
        params.FilterRTWStateStorageTypeQualifier.prompt = "Real-Time Workshop storage type qualifier:"
    blk = set_block_mask (blk, params, "This block implements continuous- and discrete-time PID control algorithms and includes advanced features such as anti-windup, external reset, and signal tracking. You can tune the PID gains automatically using the ''Tune...'' button (requires Simulink Control Design).");
    ctx = ...
-         "pidpack.PIDConfig.configPID(gcbh);";
+         "pidpack.PIDConfig.configPID(gcbh)";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag2] = add_block (scsm, blk);
@@ -2191,7 +2191,7 @@ wks = ...
       "Kp = 0.0061;...
 Ki = 0.0131;...
 Kd = 4.4078e-004;...
-N = 10.3005;"];
+N = 10.3005"];
 engine_cl_fixed_scaled = set_model_workspace (engine_cl_fixed_scaled, wks);
 
 engine_cl_fixed_scaled = evaluate_model (engine_cl_fixed_scaled, %scicos_context);

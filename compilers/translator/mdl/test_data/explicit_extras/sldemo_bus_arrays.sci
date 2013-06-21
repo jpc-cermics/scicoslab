@@ -1419,3 +1419,10 @@ sldemo_bus_arrays = set_final_time (sldemo_bus_arrays, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_bus_arrays = set_solver_parameters (sldemo_bus_arrays, tol);
 wks = ...
+      ["_final_simulation_time = 10";
+      "load(''sldemo_bus_arrays_data.mat'')"];
+sldemo_bus_arrays = set_model_workspace (sldemo_bus_arrays, wks);
+
+sldemo_bus_arrays = evaluate_model (sldemo_bus_arrays, %scicos_context);
+
+scsm = sldemo_bus_arrays;

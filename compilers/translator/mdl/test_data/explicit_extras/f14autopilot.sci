@@ -315,3 +315,10 @@ f14autopilot = set_final_time (f14autopilot, "10.0");
 tol = [ "1e-6"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 f14autopilot = set_solver_parameters (f14autopilot, tol);
 wks = ...
+      ["_final_simulation_time = 10.0";
+      "load(''f14_digital_data.mat'')"];
+f14autopilot = set_model_workspace (f14autopilot, wks);
+
+f14autopilot = evaluate_model (f14autopilot, %scicos_context);
+
+scsm = f14autopilot;

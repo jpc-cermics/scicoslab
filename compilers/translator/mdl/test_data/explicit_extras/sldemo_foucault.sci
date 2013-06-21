@@ -333,7 +333,7 @@ tol = [ "auto"; "1e-5"; "auto"; "3600"; "0"; "ode23t"; "auto" ];
 sldemo_foucault = set_solver_parameters (sldemo_foucault, tol);
 wks = ...
       ["_final_simulation_time = 3600";
-      "sldemo_foucault_data;"];
+      "sldemo_foucault_data"];
 sldemo_foucault = set_model_workspace (sldemo_foucault, wks);
 
 sldemo_foucault = evaluate_model (sldemo_foucault, %scicos_context);

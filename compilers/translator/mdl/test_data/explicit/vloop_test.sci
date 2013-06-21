@@ -339,7 +339,7 @@ tol = [ "auto"; "1e-3"; "auto"; "1.0"; "0"; "ode15s"; "auto" ];
 vloop_test = set_solver_parameters (vloop_test, tol);
 wks = ...
       ["_final_simulation_time = 1.0";
-      "G = 107.815;"];
+      "G = 107.815"];
 vloop_test = set_model_workspace (vloop_test, wks);
 
 vloop_test = evaluate_model (vloop_test, %scicos_context);

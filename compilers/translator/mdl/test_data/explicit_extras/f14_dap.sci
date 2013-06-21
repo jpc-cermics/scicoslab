@@ -763,3 +763,10 @@ f14_dap = set_final_time (f14_dap, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 f14_dap = set_solver_parameters (f14_dap, tol);
 wks = ...
+      ["_final_simulation_time = 10.0";
+      "load(''f14_digital_data.mat'')"];
+f14_dap = set_model_workspace (f14_dap, wks);
+
+f14_dap = evaluate_model (f14_dap, %scicos_context);
+
+scsm = f14_dap;

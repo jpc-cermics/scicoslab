@@ -576,3 +576,10 @@ AcousticNoiseCancellationDSKC6713 = set_final_time (AcousticNoiseCancellationDSK
 tol = [ "auto"; "1e-3"; "auto"; "inf"; "0"; "FixedStepDiscrete"; "auto" ];
 AcousticNoiseCancellationDSKC6713 = set_solver_parameters (AcousticNoiseCancellationDSKC6713, tol);
 wks = ...
+      ["_final_simulation_time = inf";
+      "load(''dspwlets'')"];
+AcousticNoiseCancellationDSKC6713 = set_model_workspace (AcousticNoiseCancellationDSKC6713, wks);
+
+AcousticNoiseCancellationDSKC6713 = evaluate_model (AcousticNoiseCancellationDSKC6713, %scicos_context);
+
+scsm = AcousticNoiseCancellationDSKC6713;
