@@ -848,7 +848,7 @@ rule token = parse
   }
 | "." blank*  { DOT }
 | blank +     { SPACE }
-| eof  { EOF }
+| blank* eof  { EOF }
 | _
     { error
         (Illegal_character (Lexing.lexeme_char lexbuf 0),
