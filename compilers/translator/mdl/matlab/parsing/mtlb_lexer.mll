@@ -64,20 +64,20 @@ let report_lexical_error ppf = function
 let debug = false;;
 
 (* Push the character `c' back in the `lexbuf'.  Since ocamllex does not
-   implement this functionality, I made it myself.  I used the `dump_lex'
-   function above to track the internal state of the lexer and see how it
-   was used and implemented push_back accordingly.  But since I'm not sure
-   this reverse engineering process was 100% right, I left some assertions
-   and the code of dump_lex above.
-   This code will b0rk everything up if you push_back something different
-   then what has been lexed by the last semantic action of ocamllex.  You
-   were warned.
-   from revcpp Quentin Hocquet   <mefyl@lrde.epita.fr>
-   Benoit Sigoure    <tsuna@lrde.epita.fr>
+ * implement this functionality, I made it myself.  I used the `dump_lex'
+ * function above to track the internal state of the lexer and see how it
+ * was used and implemented push_back accordingly.  But since I'm not sure
+ * this reverse engineering process was 100% right, I left some assertions
+ * and the code of dump_lex above.
+ * This code will b0rk everything up if you push_back something different
+ * then what has been lexed by the last semantic action of ocamllex.  You
+ * were warned.
+ * from revcpp Quentin Hocquet   <mefyl@lrde.epita.fr>
+ * Benoit Sigoure    <tsuna@lrde.epita.fr>
  *)
 
 let push_back lexbuf c =
-  if debug then prerr_endline (Printf.sprintf "push back a character =[%s]\n" (String.make 1 c));
+  if debug then prerr_endline (Printf.sprintf "push back a character =[%s]" (String.make 1 c));
   let fail msg =
     print_string msg
   in
@@ -108,7 +108,8 @@ let push_back lexbuf c =
       pos_cnum = lexbuf.lex_curr_p.pos_cnum - 1 }
 ;;
 (* Push the string `s' back in the `lexbuf'.  The comments of push_back
-   above also apply here.  You were warned.  *)
+ *  above also apply here.  You were warned.  
+ *)
 
 let push_back_strings lexbuf = function
   [] -> ()
@@ -248,7 +249,7 @@ let pop_flag () = if !flag <> [ (false, false) ] then flag := List.tl !flag;;
 (* utility function for keywords and idents *)
 
 let  mk_keyword_or_ident lexbuf s bl =
-  if debug then prerr_endline  (Printf.sprintf "ident or key=[%s]\n" s);
+  if debug then prerr_endline  (Printf.sprintf "ident or key=[%s]" s);
   try
     let s1 = Hashtbl.find keyword_table s in
     let (x,_) = (List.hd !flag) in
@@ -259,16 +260,13 @@ let  mk_keyword_or_ident lexbuf s bl =
     transpose_activate (IDENT s)
 ;;
 
-
-let check_wcmd = function
- | [] -> true
- | "par":: _ -> false
- | "accol":: _ -> false
- | "op":: _ -> false
- | _ -> true
-;;
-
 let test_wcmd str f =
+  let check_wcmd = function
+    | [] -> true
+    | "par":: _ -> false
+    | "accol":: _ -> false
+    | "op":: _ -> false
+    | _ -> true in 
   let lexbuf = Lexing.from_string str in
   let strl = f [] lexbuf in
   check_wcmd (List.rev strl)
@@ -276,13 +274,13 @@ let test_wcmd str f =
 
 let print_lexemes = function
   | [] -> () 
-  | elt::elts -> prerr_endline (Printf.sprintf  "%s\n" elt); 
+  | elt::elts -> prerr_endline (Printf.sprintf  "%s" elt); 
       List.iter (function arg -> prerr_endline (Printf.sprintf  "%s" arg)) elts
 ;;
 
 let split_wcmd str f =
   let lexbuf = Lexing.from_string (" " ^ str) in
-  if debug then prerr_endline (Printf.sprintf "tosplit=[%s]\n" str);
+  if debug then prerr_endline (Printf.sprintf "tosplit=[%s]" str);
   List.rev (f [] lexbuf)
 ;;
 
@@ -340,8 +338,8 @@ let lhs_equal_equal = ("]" blanks  "==")
 
 (* comma, semicolumn followed by continuation  *)
 
-let comma = ","
-let semicolumn = ";"
+let comma = ','
+let semicolumn = ';'
 
 (* detect when space can be replaced by comma *)
 
@@ -361,6 +359,8 @@ let iscomma4 = mat_blank ( '.'  digit )
 (* used for word commands *)
 
 let compare = "<" | "<=" | ">" | ">=" | "==" | "~=" | "!="
+let operators = "*" | ".*" | "+" | ".+" | "-" |".-" |"--" | 
+  "/" |"./" |"\\" |".\\" |"^" |".^" 
 
 (* tokenizers *)
 
@@ -369,14 +369,14 @@ rule token = parse
 | blanks ":" blanks
     {
      incr_lines lexbuf (Lexing.lexeme lexbuf);
-     if debug then prerr_endline  "colon={}\n";
+     if debug then prerr_endline  "colon={}";
      if debug then prerr_endline (Printf.sprintf "[%s]" (Lexing.lexeme lexbuf));
      is_transpose := false; COLON;
    }
 |  blank* (equal_ext as s) blanks
     {
      incr_lines lexbuf (Lexing.lexeme lexbuf);
-     if debug then prerr_endline (Printf.sprintf  "equal_ext={%s}\n" s);
+     if debug then prerr_endline (Printf.sprintf  "equal_ext={%s}" s);
      is_transpose := false;
      EQUAL_EXT(s)
    }
@@ -387,7 +387,7 @@ rule token = parse
      incr_lines lexbuf s;
       (* a unary + after a blank *)
       is_transpose:= false;
-      if debug then prerr_endline (Printf.sprintf  "comma1=[%s]\n" s);
+      if debug then prerr_endline (Printf.sprintf  "comma1=[%s]" s);
       push_back lexbuf (String.get s ((String.length s) -1));
       let (mat,_) = (List.hd !flag) in
       if (mat) then
@@ -402,7 +402,7 @@ rule token = parse
      incr_lines lexbuf s;
       (* a unary - after a blank *)
       is_transpose:= false;
-      if debug then prerr_endline (Printf.sprintf  "comma2=[%s]\n" s);
+      if debug then prerr_endline (Printf.sprintf  "comma2=[%s]" s);
       push_back lexbuf (String.get s ((String.length s) -1));
       let (mat,_) = (List.hd !flag) in
       if (mat) then
@@ -416,7 +416,7 @@ rule token = parse
     {
      incr_lines lexbuf (Lexing.lexeme lexbuf); (* XXX: Pb si push_back *)
       (* a unary ! or ~  *)
-      if debug then prerr_endline (Printf.sprintf  "comma21=[%s]\n" s);
+      if debug then prerr_endline (Printf.sprintf  "comma21=[%s]" s);
       let (mat,_) = (List.hd !flag) in
       if (mat) then
         (
@@ -439,7 +439,7 @@ rule token = parse
      incr_lines lexbuf s;
       let c = (String.get s ((String.length s) -1)) in
       push_back lexbuf c;
-      if debug then prerr_endline (Printf.sprintf  "comma3=[%s]\n" s);
+      if debug then prerr_endline (Printf.sprintf  "comma3=[%s]" s);
       let (mat,_) = (List.hd !flag) in
       if c= '\'' then is_transpose:= false;
       if (mat) then
@@ -455,7 +455,7 @@ rule token = parse
      incr_lines lexbuf s;
      let c = (String.get s ((String.length s) -1)) in
      push_back lexbuf c;
-     if debug then prerr_endline (Printf.sprintf  "comma31=[%s]\n" s);
+     if debug then prerr_endline (Printf.sprintf  "comma31=[%s]" s);
      let (mat,_) = (List.hd !flag) in
      if c= '\'' then is_transpose:= false;
      if (mat) then
@@ -468,7 +468,7 @@ rule token = parse
 | iscomma4 as s
     {
      incr_lines lexbuf s;
-      if debug then prerr_endline (Printf.sprintf  "comma4=[%s]\n" s);
+      if debug then prerr_endline (Printf.sprintf  "comma4=[%s]" s);
       push_back lexbuf (String.get s ((String.length s) -1));
       push_back lexbuf (String.get s ((String.length s) -2));
       let (mat,_) = (List.hd !flag) in
@@ -481,55 +481,77 @@ rule token = parse
 | continuation as s
     {
      incr_lines lexbuf s;
-     if debug then prerr_endline (Printf.sprintf  "continuation=[%s]\n" s);
+     if debug then prerr_endline (Printf.sprintf  "continuation=[%s]" s);
      is_transpose:= false; token lexbuf
    }
 | continuation2 as s
     {
      incr_lines lexbuf s;
-     if debug then prerr_endline (Printf.sprintf  "continuation=[%s]\n" s);
+     if debug then prerr_endline (Printf.sprintf  "continuation=[%s]" s);
      is_transpose:= false; token lexbuf }
 
 | blanks ']'
     {
      incr_lines lexbuf (Lexing.lexeme lexbuf);
-     if debug then prerr_endline  "rbracket\n"; is_transpose:= true; pop_flag();
+     if debug then prerr_endline  "rbracket"; is_transpose:= true; pop_flag();
      if debug then 
        (
-	prerr_endline (Printf.sprintf  "pop_flag %d\n" (List.length !flag)); 
+	prerr_endline (Printf.sprintf  "pop_flag %d" (List.length !flag)); 
 	if !flag = [(false,false)] then 
-	  prerr_endline  "pop_flag is (false,false)\n"
+	  prerr_endline  "pop_flag is (false,false)"
 	else
-	  prerr_endline  "pop_flag is wrong\n");
+	  prerr_endline  "pop_flag is wrong");
      RBRACKET}
 | blanks '}'
     {
      incr_lines lexbuf (Lexing.lexeme lexbuf);
-     if debug then prerr_endline  "rbrace\n";   is_transpose:= true; pop_flag();
+     if debug then prerr_endline  "rbrace";   is_transpose:= true; pop_flag();
      RBRACE}
+
+| (ident as s) (blank+ as bl) ([^ '\n' ',' ';']+ as rest)
+    {
+     (* trying to detect a word command list at the start of a file *)
+     if debug then prerr_endline (Printf.sprintf  "wlc tested=[%s,%s,%s]" s bl rest);
+     if lexbuf.lex_start_pos <> 0 || !flag <> [(false,false)] || Hashtbl.mem keyword_table s 
+        || not (test_wcmd rest wcmdl)
+     then
+       (
+         (* a wcmd cannot be here *)
+         if debug then prerr_endline  "not a wcmd";
+         push_back_strings lexbuf [rest];
+         is_transpose:= false;
+	 incr_line_num lexbuf;
+	 mk_keyword_or_ident lexbuf s bl;
+        )
+     else
+       (
+	incr_lines lexbuf (Lexing.lexeme lexbuf);
+        if debug then prerr_endline (Printf.sprintf  "wlc found=[%s,%s]" s rest);
+        NEWLINE_WCMD(s, split_wcmd rest split_wcmdl , Newline);
+       )
+   }
 
 | (lowercase + as s)  (blanks as bl)
     {
-     (* trying to insert a word command list *)
      incr_lines lexbuf bl;
      mk_keyword_or_ident lexbuf s bl;
     }
 
 | ident as s
     {
-     if debug then prerr_endline (Printf.sprintf  "ident=[%s]\n" s);
+     if debug then prerr_endline (Printf.sprintf  "ident=[%s]" s);
      transpose_activate (IDENT(Lexing.lexeme lexbuf))
     }
 
-| newline (lowercase + as s) (blank+ as bl) ([^ '\n' ',' ';']+ as rest)
+| newline (ident as s) (blank+ as bl) ([^ '\n' ',' ';']+ as rest)
     {
      (* trying to insert a word command list *)
-     if debug then prerr_endline (Printf.sprintf  "wlc tested=[%s,%s,%s]\n" s bl rest);
+     if debug then prerr_endline (Printf.sprintf  "wlc tested=[%s,%s,%s]" s bl rest);
      if !flag <> [(false,false)] || Hashtbl.mem keyword_table s || not (test_wcmd rest wcmdl)
      then
        (
          (* a wcmd cannot be here *)
-         if debug then prerr_endline  "not a wcmd\n";
+         if debug then prerr_endline  "not a wcmd";
          push_back_strings lexbuf (rest::bl::[s]);
          is_transpose:= false;
          incr_line_num lexbuf;
@@ -541,119 +563,39 @@ rule token = parse
      else
        (
         incr_lines lexbuf (Lexing.lexeme lexbuf);
-        if debug then prerr_endline (Printf.sprintf  "wlc found=[%s,%s]\n" s rest);
+        if debug then prerr_endline (Printf.sprintf  "wlc found=[%s,%s]" s rest);
         NEWLINE_WCMD (s, split_wcmd rest split_wcmdl, Newline);
        )
    }
 
-| blanks semicolumn blanks (lowercase + as s) (blank+ as bl) ([^ '\n' ',' ';']+ as rest)
+| blanks (semicolumn | comma as sep) blanks (ident as s) (blank+ as bl) ([^ '\n' ',' ';']+ as rest)
     {
      incr_lines lexbuf (Lexing.lexeme lexbuf);
      (* trying to insert a word command list *)
-     if debug then prerr_endline (Printf.sprintf  "wlc tested=[%s,%s,%s]\n" s bl rest);
+     if debug then prerr_endline (Printf.sprintf  "wlc tested=[%s,%s,%s]" s bl rest);
      if !flag <> [(false,false)] || Hashtbl.mem keyword_table s || not (test_wcmd rest wcmdl)
      then
        (
          (* a wcmd cannot be here *)
-         if debug then prerr_endline  "not a wcmd\n";
+         if debug then prerr_endline  "not a wcmd";
          push_back_strings lexbuf (rest::bl::[s]);
          is_transpose:= false;
-         SEMICOLUMN
+	 if sep = ';' then 
+           SEMICOLUMN
+	 else
+           COMMA
         )
      else
        (
-        if debug then prerr_endline (Printf.sprintf  "wlc found=[%s,%s]\n" s rest);
-        WCMD (s, split_wcmd rest split_wcmdl, Semi);
-       )
-   }
-| blanks comma blanks (lowercase + as s) (blank+ as bl) ([^ '\n' ',' ';']+ as rest)
-    {
-     incr_lines lexbuf (Lexing.lexeme lexbuf);
-     (* trying to insert a word command list *)
-     if debug then prerr_endline (Printf.sprintf  "wlc tested=[%s,%s,%s]\n" s bl rest);
-     if !flag <> [(false,false)] || Hashtbl.mem keyword_table s || not (test_wcmd rest  wcmdl)
-     then
-       (
-         (* a wcmd cannot be here *)
-         if debug then prerr_endline  "not a wcmd\n";
-         push_back_strings lexbuf (rest::bl::[s]);
-         is_transpose:= false;
-         COMMA
-        )
-     else
-       (
-        if debug then prerr_endline (Printf.sprintf  "wlc found=[%s,%s]\n" s rest);
-        WCMD(s, split_wcmd rest split_wcmdl,Comma);
+        if debug then prerr_endline (Printf.sprintf  "wlc found=[%s,%s]" s rest);
+        WCMD (s, split_wcmd rest split_wcmdl,if sep = ';' then Semi else Comma);
        )
    }
 
-| newline (ident as s) (blank+ as bl) ([^ '\n' ',' ';']+ as rest)
-   {
-    (* trying to insert a word command list *)
-    if debug then prerr_endline (Printf.sprintf  "wlc tested=[%s,%s,%s]\n" s bl rest);
-    if (!flag <> [(false,false)] || (test_wcmd rest wcmdl = false)) then
-      (
-       (* a wcmd cannot be here *)
-       if debug then prerr_endline  "not a wcmd\n";
-       incr_line_num lexbuf;
-       push_back_strings lexbuf (rest::bl::[s]);
-       is_transpose:= false;
-       match (List.hd !flag) with
-       | (true,_)  -> NEWLINE_SEMICOLUMN
-       | (_,true)  -> token lexbuf
-       | (_,false) -> NEWLINE
-       )
-    else
-      (
-       if debug then prerr_endline (Printf.sprintf  "wlc found=[%s,%s]\n" s rest);
-       incr_lines lexbuf (Lexing.lexeme lexbuf);
-       NEWLINE_WCMD(s,split_wcmd rest split_wcmdl,Newline);
-      )
-  }
-
-| blanks semicolumn blanks  (ident as s) (blank+ as bl) ([^ '\n' ',' ';']+ as rest)
-   {
-     incr_lines lexbuf (Lexing.lexeme lexbuf);
-    (* trying to insert a word command list *)
-    if debug then prerr_endline (Printf.sprintf  "wlc tested=[%s,%s,%s]\n" s bl rest);
-    if (!flag <> [(false,false)] || (test_wcmd rest wcmdl = false)) then
-      (
-        (* a wcmd cannot be here *)
-        if debug then prerr_endline  "not a wcmd\n";
-        push_back_strings lexbuf (rest::bl::[s]);
-        is_transpose:= false;
-        SEMICOLUMN
-       )
-    else
-      (
-       if debug then prerr_endline (Printf.sprintf  "wlc found=[%s,%s]\n" s rest);
-       WCMD(s,split_wcmd rest split_wcmdl,Semi);
-      )
-  }
-
-|  blanks comma blanks  (ident as s) (blank+ as bl) ([^ '\n' ',' ';']+ as rest)
-   {
-     incr_lines lexbuf (Lexing.lexeme lexbuf);
-    (* trying to insert a word command list *)
-    if debug then prerr_endline (Printf.sprintf  "wlc tested=[%s,%s,%s]\n" s bl rest);
-    if (!flag <> [(false,false)] || (test_wcmd rest  wcmdl = false)) then
-      (
-        (* a wcmd cannot be here *)
-        if debug then prerr_endline  "not a wcmd\n";
-        push_back_strings lexbuf (rest::bl::[s]);
-        is_transpose:= false;
-        COMMA
-       )
-    else
-      (
-       if debug then prerr_endline (Printf.sprintf  "wlc found=[%s,%s]\n" s rest);
-       WCMD(s,split_wcmd rest split_wcmdl,Comma);
-      )
-  }
 | newline
     {
         incr_lines lexbuf (Lexing.lexeme lexbuf);
-        if debug then  prerr_endline "a newline=[]\n";
+        if debug then  prerr_endline "a newline=[]";
         is_transpose:= false;
         match (List.hd !flag) with
         | (true,_)  -> NEWLINE_SEMICOLUMN
@@ -680,7 +622,7 @@ rule token = parse
         string_istart - lexbuf.Lexing.lex_abs_pos;
       is_transpose:= true;
       let str = get_stored_string() in
-      if debug then prerr_endline (Printf.sprintf  "string=[%s]\n" str);
+      if debug then prerr_endline (Printf.sprintf  "string=[%s]" str);
       DQ_STRING (str);
     }
 
@@ -701,7 +643,7 @@ rule token = parse
          string_istart - lexbuf.Lexing.lex_abs_pos;
        *)
       let str = get_stored_string() in
-      if debug then prerr_endline (Printf.sprintf  "block_comment=[%s]\n" str);
+      if debug then prerr_endline (Printf.sprintf  "block_comment=[%s]" str);
       COMMENTS(str);
     }
 | line_comment_mtlb as s
@@ -710,14 +652,14 @@ rule token = parse
         (if (String.get s ((String.length s) -1)) = '\n' then
           ( push_back lexbuf '\n'; "%" )
         else s)   in
-      if debug then prerr_endline (Printf.sprintf  "comment_mtlb={%s}\n" s1);
+      if debug then prerr_endline (Printf.sprintf  "comment_mtlb={%s}" s1);
       is_transpose:= false;
       PCOMMENT(s1);
     }
 
 | line_comment_oct as s
     {
-      if debug then prerr_endline (Printf.sprintf  "comment_oct={%s}\n" s);
+      if debug then prerr_endline (Printf.sprintf  "comment_oct={%s}" s);
       is_transpose:= false;
       DCOMMENT(s);
     }
@@ -726,7 +668,7 @@ rule token = parse
     {
      incr_lines lexbuf (Lexing.lexeme lexbuf);
      (* close a lhs and == *)
-     if debug then prerr_endline (Printf.sprintf  "lhs={%s}\n" s);
+     if debug then prerr_endline (Printf.sprintf  "lhs={%s}" s);
      pop_flag ();
      is_transpose:= false;
      RBRACKET_EQUAL  (* rajouter un nouvel opérateur *)
@@ -735,7 +677,7 @@ rule token = parse
     {
      incr_lines lexbuf (Lexing.lexeme lexbuf);
      (* close a lhs and = *)
-     if debug then prerr_endline (Printf.sprintf  "lhs={%s}\n" s);
+     if debug then prerr_endline (Printf.sprintf  "lhs={%s}" s);
      pop_flag ();
      is_transpose:= false;
      RBRACKET_EQUAL
@@ -743,7 +685,7 @@ rule token = parse
 | blanks (lhs_ext as s) blanks
     {
      incr_lines lexbuf (Lexing.lexeme lexbuf);
-     if debug then prerr_endline (Printf.sprintf  "lhs_ext={%s}\n" s);
+     if debug then prerr_endline (Printf.sprintf  "lhs_ext={%s}" s);
      pop_flag ();
      is_transpose:= false;
      RBRACKET_EQUAL_EXT(s)
@@ -769,11 +711,11 @@ rule token = parse
 | blanks ".^" blanks {incr_lines lexbuf (Lexing.lexeme lexbuf);is_transpose:= false; DOT_POW }
 | blanks semicolumn blanks
     {
-     if debug then prerr_endline  "semi=[;]\n";
+     if debug then prerr_endline  "semi=[;]";
      incr_lines lexbuf (Lexing.lexeme lexbuf);is_transpose:= false; SEMICOLUMN }
 | blanks comma blanks
     {
-     if debug then prerr_endline  "comma=[,]\n";
+     if debug then prerr_endline  "comma=[,]";
      incr_lines lexbuf (Lexing.lexeme lexbuf);is_transpose:= false; COMMA }
 | blanks "<"  blanks as s
     {incr_lines lexbuf (Lexing.lexeme lexbuf);is_transpose:= false;  COMPARE(Lt,s) }
@@ -796,7 +738,7 @@ rule token = parse
 | ("[" blanks ) | ("[" newline)
    {
      incr_lines lexbuf (Lexing.lexeme lexbuf);
-     if debug then prerr_endline (Printf.sprintf  "lbracket flag length=%d\n" (List.length !flag)); 
+     if debug then prerr_endline (Printf.sprintf  "lbracket flag length=%d" (List.length !flag)); 
      is_transpose:= false; push_flag (true,false); LBRACKET
    }
 | blanks "]"
@@ -822,11 +764,11 @@ rule token = parse
 | "'"
     {
      if !is_transpose then (
-       if debug then prerr_endline  "quote\n";
+       if debug then prerr_endline  "quote";
        QUOTE )
      else
        (
-         if debug then prerr_endline  "string start\n";
+         if debug then prerr_endline  "string start";
          reset_string_buffer();
          let string_istart = Lexing.lexeme_start lexbuf in
          let string_start = Some (lexbuf.lex_start_p, lexbuf.lex_curr_p) in
@@ -836,19 +778,19 @@ rule token = parse
            string_istart - lexbuf.Lexing.lex_abs_pos;
          is_transpose:= true;
          let str = get_stored_string() in
-         if debug then prerr_endline (Printf.sprintf  "string={%s}\n" str);
+         if debug then prerr_endline (Printf.sprintf  "string={%s}" str);
          SQ_STRING (str);
         )
    }
 | ".\'" { TRANSPOSE }
 | "." (blank*) (ident as s)
   {
-    if debug then prerr_endline (Printf.sprintf "dot={%s}\n" s);
+    if debug then prerr_endline (Printf.sprintf "dot={%s}" s);
     DOTIDENT(s)
   }
 | "." blank*  { DOT }
 | blank +     { SPACE }
-| blank* eof  { EOF }
+| blank* eof { EOF }
 | _
     { error
         (Illegal_character (Lexing.lexeme_char lexbuf 0),
@@ -862,7 +804,7 @@ and comment level = parse
       {
         store_string_char('%');
         store_string_char('}');
-        if debug then prerr_endline (Printf.sprintf  "comments (%d) end\n" level);
+        if debug then prerr_endline (Printf.sprintf  "comments (%d) end" level);
           if level = 0 then ()
         else comment (level-1) lexbuf
       }
@@ -940,46 +882,53 @@ and string_sq = parse  (* strings: a completer pour nsp *)
  *)
 
 and wcmdl str_list = parse
-| blank* '{' as s
+  | blank* '{' as s
     {
-     if debug then prerr_endline (Printf.sprintf  "accol={%s}\n" s);
+     if debug then prerr_endline (Printf.sprintf  "accol={%s}" s);
      wcmdl ( "accol" :: str_list ) lexbuf
    }
-| blank* "(" as s
+  | blank* "(" as s
     {
-     if debug then prerr_endline (Printf.sprintf  "par={%s}\n" s);
+     if debug then prerr_endline (Printf.sprintf  "par={%s}" s);
      wcmdl ( "par" :: str_list ) lexbuf
    }
 
-| blank* ( compare as s ) blank*
+  | blank* ( compare as s ) blank*
     {
-      if debug then prerr_endline (Printf.sprintf  "compare={%s}\n" s);
+      if debug then prerr_endline (Printf.sprintf  "compare={%s}" s);
       wcmdl ( "op" :: str_list) lexbuf
     }
-| blank* ( equal_ext as s) blank*
+  | blank* ( equal_ext as s) blank*
     {
-     if debug then prerr_endline (Printf.sprintf  "equalext={%s}\n" s);
+     if debug then prerr_endline (Printf.sprintf  "equalext={%s}" s);
      wcmdl ( "op" :: str_list) lexbuf
     }
 
-| blank* ( "=" as s ) blank*
+  | blank* ( "=" as s ) blank*
     {
-     if debug then prerr_endline (Printf.sprintf  "equal={%c}\n" s);
+     if debug then prerr_endline (Printf.sprintf  "equal={%c}" s);
      wcmdl ( "op" :: str_list) lexbuf
     }
-| _ as s
+
+  | blank* ( operators as s ) blank+  
     {
-     if debug then prerr_endline (Printf.sprintf  "misc={%c}\n" s);
+     if debug then prerr_endline (Printf.sprintf  "equal={%s}" s);
+     wcmdl ( "op" :: str_list) lexbuf
+    } 
+
+  | _ as s
+    {
+     if debug then prerr_endline (Printf.sprintf  "misc={%c}" s);
      wcmdl ( "misc" :: str_list) lexbuf
     }
-| eof { str_list  }
+  | eof { str_list  }
 
 (* rules for split_wcmdl
  * this lexer is used by split_wcmd
  *)
 
 and split_wcmdl str_list = parse
-| blank+ '\"'
+  | blank+ '\"'
     {
       reset_string_buffer();
       let string_istart = Lexing.lexeme_start lexbuf in
@@ -992,7 +941,7 @@ and split_wcmdl str_list = parse
       split_wcmdl ( DQ(str) :: str_list) lexbuf;
     }
 
-| blank+ '\''
+  | blank+ '\''
     {
      reset_string_buffer();
      let string_istart = Lexing.lexeme_start lexbuf in
@@ -1002,10 +951,10 @@ and split_wcmdl str_list = parse
      lexbuf.Lexing.lex_start_pos <-
        string_istart - lexbuf.Lexing.lex_abs_pos;
      let str = get_stored_string() in
-     if debug then prerr_endline (Printf.sprintf  "string={%s}\n" str);
+     if debug then prerr_endline (Printf.sprintf  "string={%s}" str);
      split_wcmdl ( SQ(str) :: str_list) lexbuf;
    }
-| blank+ ([^ '\'' '\"'] as c)
+  | blank+ ([^ '\'' '\"'] as c)
     {
      reset_string_buffer();
      let string_istart = Lexing.lexeme_start lexbuf in
@@ -1016,16 +965,16 @@ and split_wcmdl str_list = parse
      lexbuf.Lexing.lex_start_pos <-
        string_istart - lexbuf.Lexing.lex_abs_pos;
      let str = get_stored_string() in
-     if debug then prerr_endline (Printf.sprintf  "string={%s}\n" str);
+     if debug then prerr_endline (Printf.sprintf  "string={%s}" str);
      split_wcmdl ( SQ(str) :: str_list) lexbuf;
     }
 
-| _ as c
+  | _ as c
     {
-     if debug then prerr_endline (Printf.sprintf  "lost={%c}\n" c);
+     if debug then prerr_endline (Printf.sprintf  "lost={%c}" c);
      split_wcmdl str_list lexbuf
     }
-| eof { str_list }
+  | eof { str_list }
 
 (* strings with double quote *) 
 
@@ -1072,10 +1021,10 @@ let main () =
   let lexbuf = Lexing.from_channel cin in
   let str_list = wcmdl [] lexbuf in
   if (check_wcmd (List.rev str_list)) then 
-    prerr_endline (Printf.sprintf  "wcmd ok\n"
+    prerr_endline (Printf.sprintf  "wcmd ok"
   else	 
-    prerr_endline (Printf.sprintf  "wcmd false\n";
-  prerr_endline (Printf.sprintf  "%s" "res=\n";
+    prerr_endline (Printf.sprintf  "wcmd false";
+  prerr_endline (Printf.sprintf  "%s" "res=";
   print_lexemes (List.rev str_list) 
   let _ = Printexc.print main ()
 
