@@ -84,12 +84,18 @@ val implementation_compiled_file_name :
 ;;
 
 val implementation_translated_file_name :
-  Mdl_configuration.interface_source_file_name ->
+  Mdl_configuration.implementation_source_file_name ->
   Mdl_configuration.implementation_translated_file_name
+;;
+
+val matlab_translated_file_name :
+  Mdl_configuration.matlab_source_file_name ->
+  Mdl_configuration.matlab_translated_file_name
 ;;
 
 val is_interface_source_file_name : Path.file_name -> bool;;
 val is_implementation_source_file_name : Path.file_name -> bool;;
+val is_matlab_source_file_name : Path.file_name -> bool;;
 val is_implementation_compiled_file_name : Path.file_name -> bool;;
 val is_interface_compiled_file_name : Path.file_name -> bool;;
 
@@ -133,6 +139,8 @@ val get_interface_source_file_suffix : unit -> Path.file_suffix
 val get_interface_compiled_file_suffix : unit -> Path.file_suffix
 ;;
 val get_implementation_source_file_suffix : unit -> Path.file_suffix
+;;
+val get_matlab_source_file_suffix : unit -> Path.file_suffix
 ;;
 val get_implementation_compiled_file_suffix : unit -> Path.file_suffix
 ;;

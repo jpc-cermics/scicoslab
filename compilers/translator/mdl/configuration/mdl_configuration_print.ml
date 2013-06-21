@@ -33,6 +33,14 @@ let print_implementation_translated_file_name ppf = function
   | p_f -> Path_print.print_file_name ppf p_f
 ;;
 
+let print_matlab_source_file_name ppf = function
+  | p_f -> Path_print.print_file_name ppf p_f
+;;
+
+let print_matlab_translated_file_name ppf = function
+  | p_f -> Path_print.print_file_name ppf p_f
+;;
+
 let print_target_language ppf = function
   | Mdl_configuration.ScicosLab -> Format.fprintf ppf "%s" "ScicosLab"
   | Mdl_configuration.Nsp -> Format.fprintf ppf "%s" "Nsp"
@@ -53,11 +61,12 @@ let print_configuration ppf = function
       Mdl_configuration.interface_compiled_file_suffix = p_f0;
       Mdl_configuration.implementation_source_file_suffix = p_f1;
       Mdl_configuration.implementation_compiled_file_suffix = p_f2;
-      Mdl_configuration.implementation_translated_file_suffix = p_f3;
+      Mdl_configuration.matlab_source_file_suffix = p_f3;
       Mdl_configuration.source_file = p_f4;
       Mdl_configuration.target_file = p_f5;
       Mdl_configuration.matlab_source_file = p_f6;
       Mdl_configuration.target_language = t;
+      Mdl_configuration.target_language_source_file_suffix = p_f7;
       Mdl_configuration.window_width = n;
       Mdl_configuration.window_height = n0;
       Mdl_configuration.diagram_left_margin = n1;
@@ -100,7 +109,7 @@ let print_configuration ppf = function
     Path_print.print_file_suffix ppf p_f1; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>implementation_compiled_file_suffix =@ ";
     Path_print.print_file_suffix ppf p_f2; Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>implementation_translated_file_suffix =@ ";
+    Format.fprintf ppf "%,@[<1>matlab_source_file_suffix =@ ";
     Path_print.print_file_suffix ppf p_f3; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>source_file =@ ";
     Path_print.print_file_name ppf p_f4; Format.fprintf ppf "%,;@]@ ";
@@ -110,6 +119,8 @@ let print_configuration ppf = function
     Path_print.print_file_name ppf p_f6; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>target_language =@ ";
     print_target_language ppf t; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>target_language_source_file_suffix =@ ";
+    Path_print.print_file_suffix ppf p_f7; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>window_width =@ "; print_natural ppf n;
     Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>window_height =@ "; print_natural ppf n0;

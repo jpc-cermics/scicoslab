@@ -38,11 +38,16 @@ let builtin_font = {
 }
 ;;
 
+let target_suffix = function
+  | ScicosLab -> ".sci"
+  | Nsp -> ".sci"
+;;
+
 let interface_source_file_suffix = ".mdi"
 and interface_compiled_file_suffix = ".mdio"
 and implementation_source_file_suffix = ".mdl"
+and matlab_source_file_suffix = ".m"
 and implementation_compiled_file_suffix = ".mdlo"
-and implementation_translated_file_suffix = ".sci"
 ;;
 
 let add_suffix fname suffix = fname ^ suffix;;
@@ -56,6 +61,8 @@ let pervasives_interface_compiled_file_name =
   add_suffix pervasives_name interface_compiled_file_suffix
 ;;
 *)
+
+(** Builtins *)
 let builtin_interface_source_files = [ pervasives_interface_source_file_name; ];;
 
 let builtin_path = ["."];;
@@ -86,9 +93,11 @@ let conf = {
 
   interface_source_file_suffix = interface_source_file_suffix;
   interface_compiled_file_suffix = interface_compiled_file_suffix;
+
   implementation_source_file_suffix = implementation_source_file_suffix;
   implementation_compiled_file_suffix = implementation_compiled_file_suffix;
-  implementation_translated_file_suffix = implementation_translated_file_suffix;
+
+  matlab_source_file_suffix = matlab_source_file_suffix;
 
   source_file = builtin_source_file;
   target_file = builtin_target_file;
@@ -96,6 +105,7 @@ let conf = {
   matlab_source_file = builtin_source_file;
 
   target_language = builtin_target_language;
+  target_language_source_file_suffix = target_suffix builtin_target_language;
 
   window_width = 1920;
   window_height = 1200;
@@ -123,17 +133,16 @@ let conf = {
 
 let get_target_language () = conf.target_language;;
 let set_target_language lang =
-  match lang with
-  | "ScicosLab" ->
-    let lang = ScicosLab in
-    conf.target_language <- lang
-  | "nsp" | "NSP" | "Nsp" ->
-    let lang = Nsp in
-    conf.target_language <- lang
-  | lang ->
-    fatal_error (
-      Printf.sprintf "target language %S is not (yet) supported" lang
-    )
+  let lang =
+    match lang with
+    | "ScicosLab" -> ScicosLab
+    | "nsp" | "NSP" | "Nsp" -> Nsp
+    | lang ->
+      fatal_error (
+        Printf.sprintf "target language %S is not (yet) supported" lang
+      ) in
+  conf.target_language <- lang;
+  conf.target_language_source_file_suffix <- target_suffix lang
 ;;
 
 let get_interface_source_files () = conf.interface_source_files;;
@@ -204,7 +213,7 @@ let get_block_geometry_magnification () = conf.block_geometry_magnification;;
 let set_block_port_width w = conf.block_port_width <- w;;
 let set_block_port_height h = conf.block_port_height <- h;;
 let set_block_geometry_magnification m =
-   conf.block_geometry_magnification <- m
+  conf.block_geometry_magnification <- m
 ;;
 
 let get_not_yet_translated_mark () = conf.not_yet_translated_mark;;
@@ -222,12 +231,15 @@ let get_interface_compiled_file_suffix () =
 let get_implementation_source_file_suffix () =
   conf.implementation_source_file_suffix
 ;;
+let get_matlab_source_file_suffix () =
+  conf.matlab_source_file_suffix
+;;
 let get_implementation_compiled_file_suffix () =
   conf.implementation_compiled_file_suffix
 ;;
 
-let get_implementation_translated_file_suffix () =
-  conf.implementation_translated_file_suffix
+let get_target_language_source_file_suffix () =
+  conf.target_language_source_file_suffix
 ;;
 
 (*
@@ -248,14 +260,22 @@ let add_implementation_compiled_suffix fname =
   add_suffix fname (get_implementation_compiled_file_suffix ())
 ;;
 *)
-let add_implementation_translated_file_suffix fname =
-  add_suffix fname (get_implementation_translated_file_suffix ())
+let add_target_language_source_file_suffix fname =
+  add_suffix fname (get_target_language_source_file_suffix ())
+;;
+let add_implementation_translated_file_suffix =
+  add_target_language_source_file_suffix
+;;
+let add_matlab_translated_file_suffix =
+  add_target_language_source_file_suffix
 ;;
 
 let is_interface_source_file_name fname =
   Filename.check_suffix fname (get_interface_source_file_suffix ())
 and is_implementation_source_file_name fname =
   Filename.check_suffix fname (get_implementation_source_file_suffix ())
+and is_matlab_source_file_name fname =
+  Filename.check_suffix fname (get_matlab_source_file_suffix ())
 and is_implementation_compiled_file_name fname =
   Filename.check_suffix fname (get_implementation_compiled_file_suffix ())
 and is_interface_compiled_file_name fname =
@@ -269,8 +289,7 @@ let interface_name fname =
 ;;
 
 let interface_source_file_name fname =
-  if is_interface_source_file_name fname then
-    Path.find fname else
+  if is_interface_source_file_name fname then Path.find fname else
   Path.find (add_suffix fname (get_interface_source_file_suffix ()))
 ;;
 
@@ -307,6 +326,13 @@ let implementation_translated_file_name fname =
     add_implementation_translated_file_suffix
       (Filename.chop_suffix fname implementation_compiled_file_suffix) else
   failwith (Printf.sprintf "%s is not a valid implementation file name" fname)
+;;
+
+let matlab_translated_file_name fname =
+  if is_matlab_source_file_name fname then
+    add_matlab_translated_file_suffix
+      (Filename.chop_suffix fname matlab_source_file_suffix) else
+  failwith (Printf.sprintf "%s is not a valid matlab source file name" fname)
 ;;
 
 let interface_compiled_file_name fname =

@@ -29,6 +29,9 @@ type implementation_compiled_file_name = Path.file_name;;
 
 type implementation_translated_file_name = Path.file_name;;
 
+type matlab_source_file_name = Path.file_name;;
+type matlab_translated_file_name = Path.file_name;;
+
 type target_language =
   | ScicosLab
   | Nsp
@@ -51,9 +54,11 @@ type configuration = {
 
           interface_source_file_suffix : Path.file_suffix;
           interface_compiled_file_suffix : Path.file_suffix;
+
           implementation_source_file_suffix : Path.file_suffix;
           implementation_compiled_file_suffix : Path.file_suffix;
-          implementation_translated_file_suffix : Path.file_suffix;
+
+          matlab_source_file_suffix : Path.file_suffix;
 
   mutable source_file : Path.file_name;
   mutable target_file : Path.file_name;
@@ -61,6 +66,7 @@ type configuration = {
   mutable matlab_source_file : Path.file_name;
 
   mutable target_language : target_language;
+  mutable target_language_source_file_suffix : Path.file_suffix;
 
   mutable window_width : natural;
   mutable window_height : natural;
