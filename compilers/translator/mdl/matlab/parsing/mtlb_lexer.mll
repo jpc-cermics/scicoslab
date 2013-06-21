@@ -304,7 +304,7 @@ let blanksp = ((blank+) (continuation|continuation2)? (blank*)|
 (* comments up to end of line, block comments are defined latter *)
 
 let line_comment_oct = blanks '#' [^ '\n']*
-let line_comment_mtlb =blanks ( "%\n" | '%' [^ '{' '\n'] [^ '\n']* )
+let line_comment_mtlb =blanks ( "%\n" | '%' eof | '%' [^ '{' '\n'] [^ '\n']* )
 let block_comment = "%{"
 
 let lowercase = [ 'a' - 'z' '_' ]
@@ -508,7 +508,7 @@ rule token = parse
      if debug then prerr_endline  "rbrace";   is_transpose:= true; pop_flag();
      RBRACE}
 
-| (ident as s) (blank+ as bl) ([^ '\n' ',' ';']+ as rest)
+| (ident as s) (blank+ as bl) ([^ '\n' ',' ';' '%']+ as rest)
     {
      (* trying to detect a word command list at the start of a file *)
      if debug then prerr_endline (Printf.sprintf  "wlc tested=[%s,%s,%s]" s bl rest);
@@ -543,7 +543,7 @@ rule token = parse
      transpose_activate (IDENT(Lexing.lexeme lexbuf))
     }
 
-| newline (ident as s) (blank+ as bl) ([^ '\n' ',' ';']+ as rest)
+| newline (ident as s) (blank+ as bl) ([^ '\n' ',' ';' '%']+ as rest)
     {
      (* trying to insert a word command list *)
      if debug then prerr_endline (Printf.sprintf  "wlc tested=[%s,%s,%s]" s bl rest);
@@ -568,7 +568,7 @@ rule token = parse
        )
    }
 
-| blanks (semicolumn | comma as sep) blanks (ident as s) (blank+ as bl) ([^ '\n' ',' ';']+ as rest)
+| blanks (semicolumn | comma as sep) blanks (ident as s) (blank+ as bl) ([^ '\n' ',' ';' '%']+ as rest)
     {
      incr_lines lexbuf (Lexing.lexeme lexbuf);
      (* trying to insert a word command list *)
@@ -790,7 +790,7 @@ rule token = parse
   }
 | "." blank*  { DOT }
 | blank +     { SPACE }
-| blank* eof { EOF }
+| blank* (semicolumn | comma )* blank* ( "%\n" | '%' eof | '%' [^ '{' '\n' ] [^ '\n' ]* )? eof { EOF }
 | _
     { error
         (Illegal_character (Lexing.lexeme_char lexbuf 0),
