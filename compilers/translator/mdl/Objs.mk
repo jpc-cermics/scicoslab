@@ -332,7 +332,8 @@ MATLAB_PARSE_CAML_GENERATED_FILES=\
  $(MATLAB_DIR)/parsing/mtlb_parser.mli\
  $(MATLAB_DIR)/parsing/mtlb_parser.ml\
 
-$(MATLAB_DIR)/parsing/mtlb_location_print.ml: $(MATLAB_DIR)/parsing/mtlb_location.mli
+$(MATLAB_DIR)/parsing/mtlb_location_print.ml:\
+  $(MATLAB_DIR)/parsing/mtlb_location.mli
 	$(CAML_GEN) $(MATLAB_DIR)/parsing/mtlb_location.mli
 
 $(MATLAB_DIR)/parsing/ast_node_print.ml: $(MATLAB_DIR)/parsing/ast_node.mli
@@ -346,12 +347,14 @@ MATLAB_TRANSLATING_BYT_OBJS=\
  $(MATLAB_DIR)/translating/m_transl_to_scicoslab.cmo\
  $(MATLAB_DIR)/translating/m_to_nsp.cmo\
  $(MATLAB_DIR)/translating/m_to_scicoslab.cmo\
+ $(MATLAB_DIR)/translating/m_to_target.cmo\
 
 MATLAB_TRANSLATING_CAML_FILES=\
  $(MATLAB_DIR)/translating/m_transl_to_nsp.mli\
  $(MATLAB_DIR)/translating/m_transl_to_scicoslab.mli\
  $(MATLAB_DIR)/translating/m_to_nsp.mli\
  $(MATLAB_DIR)/translating/m_to_scicoslab.mli\
+ $(MATLAB_DIR)/translating/m_to_target.mli\
  $(MATLAB_TRANSLATING_BYT_OBJS:.cmo=.ml)\
 
 MATLAB_TRANSLATING_CAML_GENERATED_FILES=\
@@ -367,6 +370,7 @@ TRANSLATION_BYT_OBJS=\
  $(TRANSLATION_DIR)/mdl_to_code.cmo\
  $(TRANSLATION_DIR)/code_to_scicoslab.cmo\
  $(TRANSLATION_DIR)/code_to_nsp.cmo\
+ $(TRANSLATION_DIR)/code_to_target.cmo\
 
 TRANSLATION_CAML_FILES=\
  $(TRANSLATION_DIR)/concat_list.mli\
@@ -377,6 +381,7 @@ TRANSLATION_CAML_FILES=\
  $(TRANSLATION_DIR)/mdl_to_code.mli\
  $(TRANSLATION_DIR)/code_to_scicoslab.mli\
  $(TRANSLATION_DIR)/code_to_nsp.mli\
+ $(TRANSLATION_DIR)/code_to_target.mli\
  $(TRANSLATION_BYT_OBJS:.cmo=.ml)\
 
 TRANSLATION_CAML_GENERATED_FILES=\

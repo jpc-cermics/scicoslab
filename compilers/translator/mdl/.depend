@@ -356,6 +356,7 @@
 ./matlab/translating/m_to_nsp.cmi : ./basics/path.cmi \
     ./matlab/parsing/myformat.cmi
 ./matlab/translating/m_to_scicoslab.cmi : ./basics/path.cmi
+./matlab/translating/m_to_target.cmi : ./basics/path.cmi
 ./matlab/translating/m_transl_to_nsp.cmo : ./matlab/parsing/myformat.cmi \
     ./matlab/parsing/mtlb_to_ast.cmi ./matlab/parsing/mtlb_ast_to_source.cmo \
     ./matlab/translating/m_transl_to_nsp.cmi
@@ -380,6 +381,16 @@
 ./matlab/translating/m_to_scicoslab.cmx : ./matlab/parsing/myformat.cmx \
     ./matlab/translating/m_transl_to_scicoslab.cmx \
     ./matlab/translating/m_to_scicoslab.cmi
+./matlab/translating/m_to_target.cmo : ./matlab/parsing/myformat.cmi \
+    ./configuration/mdl_configuration.cmi \
+    ./matlab/translating/m_transl_to_scicoslab.cmi \
+    ./matlab/translating/m_transl_to_nsp.cmi \
+    ./configuration/configuration.cmi ./matlab/translating/m_to_target.cmi
+./matlab/translating/m_to_target.cmx : ./matlab/parsing/myformat.cmx \
+    ./configuration/mdl_configuration.cmi \
+    ./matlab/translating/m_transl_to_scicoslab.cmx \
+    ./matlab/translating/m_transl_to_nsp.cmx \
+    ./configuration/configuration.cmx ./matlab/translating/m_to_target.cmi
 ./translation/concat_list.cmi :
 ./translation/genr_utils.cmi : ./translation/instructions.cmi
 ./translation/genr_block.cmi : \
@@ -395,6 +406,7 @@
     ./translation/instructions.cmi
 ./translation/code_to_scicoslab.cmi : ./translation/instructions.cmi
 ./translation/code_to_nsp.cmi : ./translation/instructions.cmi
+./translation/code_to_target.cmi : ./translation/instructions.cmi
 ./translation/concat_list.cmo : ./translation/concat_list.cmi
 ./translation/concat_list.cmx : ./translation/concat_list.cmi
 ./translation/genr_utils.cmo : ./translation/instructions.cmi \
@@ -463,6 +475,12 @@
     ./matlab/translating/m_to_scicoslab.cmx ./translation/instructions.cmi \
     ./configuration/configuration.cmx ./translation/concat_list.cmx \
     ./translation/code_to_nsp.cmi
+./translation/code_to_target.cmo : ./configuration/mdl_configuration.cmi \
+    ./configuration/configuration.cmi ./translation/code_to_scicoslab.cmi \
+    ./translation/code_to_nsp.cmi ./translation/code_to_target.cmi
+./translation/code_to_target.cmx : ./configuration/mdl_configuration.cmi \
+    ./configuration/configuration.cmx ./translation/code_to_scicoslab.cmx \
+    ./translation/code_to_nsp.cmx ./translation/code_to_target.cmi
 ./genr_block/genr_abs.cmi : ./translation/instructions.cmi \
     ./translation/genr_block.cmi
 ./genr_block/genr_utilities.cmo : ./basics/ulist1.cmi \
@@ -859,12 +877,12 @@
     ./inheritance/mdl_explicit_ast.cmi
 ./compiler/mdl_compile.cmo : ./configuration/say.cmi ./basics/path.cmi \
     ./inheritance/mdl_to_explicit_ast.cmi ./translation/mdl_to_code.cmi \
-    ./configuration/configuration.cmi ./translation/code_to_scicoslab.cmi \
-    ./compiler/mdl_compile.cmi
+    ./matlab/translating/m_to_target.cmi ./configuration/configuration.cmi \
+    ./translation/code_to_target.cmi ./compiler/mdl_compile.cmi
 ./compiler/mdl_compile.cmx : ./configuration/say.cmx ./basics/path.cmx \
     ./inheritance/mdl_to_explicit_ast.cmx ./translation/mdl_to_code.cmx \
-    ./configuration/configuration.cmx ./translation/code_to_scicoslab.cmx \
-    ./compiler/mdl_compile.cmi
+    ./matlab/translating/m_to_target.cmx ./configuration/configuration.cmx \
+    ./translation/code_to_target.cmx ./compiler/mdl_compile.cmi
 ./driver/driver.cmo : ./compiler/mdl_compile.cmi ./parsing/main_gen.cmi \
     ./configuration/configuration.cmi ./configuration/arguments.cmi
 ./driver/driver.cmx : ./compiler/mdl_compile.cmx ./parsing/main_gen.cmx \
