@@ -59,25 +59,31 @@ let comment_fmt fmt = function
 ;;
 *)
 
-let print_matlab_script ppf script =
-
+let translate_matlab_script script =
   let scicoslab_script =
     Say.debug
       (Printf.sprintf "M_to_scicoslab script <- \"%s\"" script);
     try M_to_scicoslab.translate script with
     | x ->
-      Say.debug
-        (Printf.sprintf "M_to_scicoslab failed for script: \"%s\"" script);
-      raise x in
-
+	Say.debug
+          (Printf.sprintf "M_to_scicoslab failed for script: \"%s\"" script);
+	raise x in
   Say.debug
       (Printf.sprintf "M_to_scicoslab script -> \"%s\"" scicoslab_script);
-  Format.fprintf ppf "%s" (scicoslab_string scicoslab_script)
+  scicoslab_script
 ;;
 
-let print_scicoslab_value ppf = function
-  | Sv v -> print_matlab_script ppf v
-  | Ss s -> Format.fprintf ppf "%s" (scicoslab_string s)
+let translate_scicoslab_value = function
+  | Sv v -> (translate_matlab_script v)
+  | Ss s -> s
+;;
+
+let print_scicoslab_value ppf v = 
+  Format.fprintf ppf "%s" (scicoslab_string (translate_scicoslab_value v))
+;;
+
+let print_matlab_script ppf script =
+  Format.fprintf ppf "%s" (scicoslab_string (translate_matlab_script script))
 ;;
 
 let print_context ppf =
@@ -91,7 +97,9 @@ let print_context ppf =
         match v with
         | Sv v -> Ss v
         | Ss _ -> v in
-      Format.fprintf ppf "// %s = %a" id print_scicoslab_value v in
+      Format.fprintf ppf "%s" 
+	(scicoslab_string 
+	   (Printf.sprintf "// %s = %s" id (scicoslab_string (translate_scicoslab_value v)))) in
 
   let pr_bindings comment =
     let pr_binding = print_binding comment in
