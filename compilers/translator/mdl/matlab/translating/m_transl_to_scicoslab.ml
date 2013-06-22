@@ -25,12 +25,14 @@ let translate_file ppf fname =
 
 (* Translating a Matlab string *)
 let translate_string s =
-  prerr_endline (Printf.sprintf "(jpc)M_to_scicoslab @%s@" s);
+  Say.debug (Printf.sprintf "-->translate_string @%s@" s);
   let m_ast = Mtlb_to_ast.read_mtlb_string s in
   let nsp_ast = m_2_nsp m_ast in
   let ppf = Myformat.str_formatter in
   Mtlb_ast_to_source.pp_nsp ppf nsp_ast;
-  Myformat.flush_str_formatter ()
+  let res = Myformat.flush_str_formatter () in 
+  Say.debug (Printf.sprintf "<--translate_string @%s@" s);
+  res
 ;;
 
 (*
