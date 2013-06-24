@@ -11,7 +11,7 @@
 (*                                                                     *)
 (***********************************************************************)
 
-(* $Id: code_to_scicoslab.ml 5550 2013-06-19 16:00:55Z chancelier $ *)
+(* $Id: code_to_scicoslab.ml 5567 2013-06-22 17:01:02Z chancelier $ *)
 
 (** The set of instructions to generate Scicos schemes. *)
 
@@ -20,7 +20,7 @@ open Mdl_deep_ast;;
 open Instructions;;
 open Concat_list;;
 
-let scicoslab_string =
+let scicoslab_string_nlt nl_translation =
 
   let correct_string accu s =
 
@@ -32,7 +32,7 @@ let scicoslab_string =
           match s.[i] with
           | '\"' -> Buffer.add_string accu "\"\""
           | '\'' -> Buffer.add_string accu "\'\'"
-          | '\n' -> Buffer.add_string accu "...\n"
+          | '\n' -> Buffer.add_string accu nl_translation 
           | c -> Buffer.add_char accu c
          end;
          loop (i + 1)) in
@@ -47,6 +47,11 @@ let scicoslab_string =
    Buffer.contents accu)
 ;;
 
+let scicoslab_string = scicoslab_string_nlt "...\n"
+;;
+let scicoslab_multi_string =scicoslab_string_nlt "\";\n\t\""
+;;
+
 type comment =
   | Commented
   | Not_commented
@@ -59,25 +64,35 @@ let comment_fmt fmt = function
 ;;
 *)
 
-let print_matlab_script ppf script =
-
+let translate_matlab_script script =
   let scicoslab_script =
     Say.debug
       (Printf.sprintf "M_to_scicoslab script <- \"%s\"" script);
     try M_to_scicoslab.translate script with
     | x ->
-      Say.debug
-        (Printf.sprintf "M_to_scicoslab failed for script: \"%s\"" script);
-      raise x in
-
+	Say.debug
+          (Printf.sprintf "M_to_scicoslab failed for script: \"%s\"" script);
+	raise x in
   Say.debug
       (Printf.sprintf "M_to_scicoslab script -> \"%s\"" scicoslab_script);
-  Format.fprintf ppf "%s" (scicoslab_string scicoslab_script)
+  scicoslab_script
 ;;
 
-let print_scicoslab_value ppf = function
-  | Sv v -> print_matlab_script ppf v
-  | Ss s -> Format.fprintf ppf "%s" (scicoslab_string s)
+let translate_scicoslab_value = function
+  | Sv v -> (translate_matlab_script v)
+  | Ss s -> s
+;;
+
+let print_scicoslab_value ppf v = 
+  Format.fprintf ppf "%s" (scicoslab_string (translate_scicoslab_value v))
+;;
+
+let print_matlab_script ppf script =
+  Format.fprintf ppf "%s" (scicoslab_string (translate_matlab_script script))
+;;
+
+let print_matlab_script_to_smat ppf script =
+  Format.fprintf ppf "%s" (scicoslab_multi_string (translate_matlab_script script))
 ;;
 
 let print_context ppf =
@@ -91,7 +106,9 @@ let print_context ppf =
         match v with
         | Sv v -> Ss v
         | Ss _ -> v in
-      Format.fprintf ppf "// %s = %a" id print_scicoslab_value v in
+      Format.fprintf ppf "%s" 
+	(scicoslab_string 
+	   (Printf.sprintf "// %s = %s" id (scicoslab_string (translate_scicoslab_value v)))) in
 
   let pr_bindings comment =
     let pr_binding = print_binding comment in
@@ -109,9 +126,9 @@ let print_context ppf =
     Format.fprintf ppf "@[<v>[%a]@]"
       (pr_bindings comment)
       (binding :: bindings) in
-
+  
   function
-  | Context_code script -> print_matlab_script ppf script
+  | Context_code script -> print_matlab_script_to_smat ppf script
   | Context_bindings bindings -> print_bindings Not_commented ppf bindings
   | Context_info bindings -> print_bindings Commented ppf bindings
 ;;
@@ -274,7 +291,7 @@ let print_scicoslab_location ppf {
 
 let print_scicoslab_block_parameters ppf scicos_block_parameters =
   let print_binding ppf (Si id, v) =
-    Format.fprintf ppf "params.%s = %a" id print_scicoslab_value v in
+    Format.fprintf ppf "params.concatd[{\"%s\", %a}]" id print_scicoslab_value v in
 
   let rec pr_bindings ppf = function
     | [] -> ()
@@ -290,9 +307,9 @@ let print_scicoslab_block_parameters ppf scicos_block_parameters =
 let print_scicoslab_mask_parameters ppf mask_params =
   let print_binding ppf
       (Si id, _var_code, { param_prompt = prompt; param_value = v; }) =
-    if id = "IntegratorMethod" || id = "IPadd" then
-    Format.fprintf ppf "params.%s.value = %a;@ " id print_scicoslab_value v;
-    Format.fprintf ppf "params.%s.prompt = %a" id print_scicoslab_value (Ss prompt) in
+(*    if id = "IntegratorMethod" || id = "IPadd" then*)
+    Format.fprintf ppf "params.concatd[{\"%s\", %a, %a}]@ " 
+      id print_scicoslab_value v print_scicoslab_value (Ss prompt) in 
 
   let rec pr_bindings ppf = function
     | [] -> ()
@@ -422,24 +439,24 @@ let rec print_instruction ppf = function
     Format.fprintf ppf "%a = set_block_icon (%a, %a)"
       print_scicoslab_block_ident block_id
       print_scicoslab_block_ident block_id
-      print_scicoslab_value (Sv scicoslab_code)
+      print_scicoslab_value (Ss scicoslab_code)
   | Set_block_icon_text (block_id, text) ->
     Format.fprintf ppf "%a = set_block_icon_text (%a, %a)"
       print_scicoslab_block_ident block_id
       print_scicoslab_block_ident block_id
-      print_scicoslab_value (Sv text)
+      print_scicoslab_value (Ss text)
   | Set_block_ident (block_id, block_name) ->
     Format.fprintf ppf "%a = set_block_ident (%a, %a)"
       print_scicoslab_block_ident block_id
       print_scicoslab_block_ident block_id
-      print_scicoslab_value (Sv block_name)
+      print_scicoslab_value (Ss block_name)
   | Set_block_mask (block_id, mask) ->
-    Format.fprintf ppf "params = struct();@     @[<v>%a@]@ "
+    Format.fprintf ppf "params = cell(0,3);@     @[<v>%a@]@ "
       print_scicoslab_mask_parameters mask.mask_params;
     Format.fprintf ppf "%a = set_block_mask (%a, params, %a)"
       print_scicoslab_block_ident block_id
       print_scicoslab_block_ident block_id
-      print_scicoslab_value (Sv mask.mask_title)
+      print_scicoslab_value (Ss mask.mask_title)
   | Set_block_nin (block_id, natural) ->
     Format.fprintf ppf "%a = set_block_nin (%a, %d)"
       print_scicoslab_block_ident block_id
@@ -456,7 +473,7 @@ let rec print_instruction ppf = function
       print_scicoslab_block_ident block_id
       print_scicoslab_point scicos_point
   | Set_block_parameters (block_id, scicos_block_parameters) ->
-    Format.fprintf ppf "params = struct();@     @[<v>%a@]@ "
+    Format.fprintf ppf "params = cell(0,2);@     @[<v>%a@]@ "
       print_scicoslab_block_parameters scicos_block_parameters;
     Format.fprintf ppf "%a = set_block_parameters (%a, params)"
       print_scicoslab_block_ident block_id
@@ -483,7 +500,7 @@ let rec print_instruction ppf = function
       print_scicoslab_color scicos_color
   | Set_diagram_context (scsm_id, context) ->
     let ctx = Si "ctx" in
-    Format.fprintf ppf "%a = ...@       %a;@ "
+    Format.fprintf ppf "%a = [...@       %a];@ "
       print_scicoslab_ident ctx
       print_context context;
     Format.fprintf ppf "%a = set_diagram_context (%a, %a)"
@@ -499,7 +516,7 @@ let rec print_instruction ppf = function
     Format.fprintf ppf "%a = set_diagram_name (%a, %a)"
       print_scicoslab_diagram_ident scsm_id
       print_scicoslab_diagram_ident scsm_id
-      print_scicoslab_value (Sv system_name)
+      print_scicoslab_value (Ss system_name)
   | Set_diagram_zoom (scsm_id, zoom_factor) ->
     Format.fprintf ppf "%a = set_diagram_zoom (%a, %g)"
       print_scicoslab_diagram_ident scsm_id
@@ -525,7 +542,7 @@ let rec print_instruction ppf = function
     Format.fprintf ppf "%a = set_model_name (%a, %a)"
       print_scicoslab_model_ident mod_id
       print_scicoslab_model_ident mod_id
-      print_scicoslab_value (Sv model_name)
+      print_scicoslab_value (Ss model_name)
   | Set_model_workspace (mod_id, workspace) ->
     let wks = Si "wks" in
     Format.fprintf ppf "%a = ...@       %a;@ "
