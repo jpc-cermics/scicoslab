@@ -81,6 +81,9 @@ $(EXE).bin: $(LINK_BIN_OBJS)
 test: prerequisites
 	(cd test_data && $(MAKE) all compile)
 
+test-nsp: prerequisites
+	(cd test_data && $(MAKE) all compile-nsp)
+
 clean-test:
 	@(cd test_data && $(MAKE) clean-all)
 
