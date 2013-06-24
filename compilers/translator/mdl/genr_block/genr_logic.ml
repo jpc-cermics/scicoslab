@@ -51,19 +51,12 @@ let genr block_id desc =
     get_scicos_logical_operator
       (Genr_utilities.get_value_string desc "Operator") in
 
-  let nin = Genr_utilities.get_value_string desc "Inputs" in
+  let nin = if operator=5 then "1" else (Genr_utilities.get_value_string desc "Inputs") in
 
   match sample_time with
   | "-1" ->
     (* This simply is a Scicos LOGICAL_OP block, with
        nin, rule, Datatype, tp.
-       From simulink block Logic
-        Operator : "enum"
-        Inputs : "string"
-        IconShape : "enum"
-        AllPortsSameDT : "boolean"
-        OutDataTypeStr : "string"
-        SampleTime : "string"
     *)
     let scicos_parameters =
       (Si "nin", Sv nin), [
