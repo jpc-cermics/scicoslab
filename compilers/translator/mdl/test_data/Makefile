@@ -21,6 +21,8 @@ include $(ROOT_DIR)/config/Config.mk
 SIMPORT=../simport
 SIMPORT_FLAGS=-no-warnings
 
+NSP=/usr/local/src/nsp2-ref/bin/nsp
+
 all bin byt: mdi_list mdl_list
 
 mdl_list: mdl_explicit_list mdl_implicit_list
@@ -97,6 +99,16 @@ compile:
 	  done; \
 	done
 
+compile-nsp:
+	make compile SIMPORT_FLAGS="$(SIMPORT_FLAGS) -target-language nsp"
+
+cosify:
+	@for dir in $(TEST_SUBDIRS); do \
+	  for file in `ls $$dir/*.sci`; do \
+	    $(MAKE) $$dir/$$(basename $${file} .sci).cosf; \
+	  done; \
+	done
+
 clean::
 	$(RM) mdl_list mdi_list
 	$(RM) mdl_implicit_list mdl_explicit_list
@@ -105,13 +117,21 @@ clean-all::
 	@for dir in $(TEST_SUBDIRS); do \
 	  $(RM) $$dir/*.sci; \
 	done
+	@for dir in $(TEST_SUBDIRS); do \
+	  $(RM) $$dir/*.cosf; \
+	done
 
 .SUFFIXES:
-.SUFFIXES: .mdl .sci
+.SUFFIXES: .mdl .sci .cosf
 
 .mdl.sci:
-	echo "--> Processing $<" && \
+	@echo "--> Processing $< with SIMPORT_FLAGS=$(SIMPORT_FLAGS)"  && \
 	  $(SIMPORT) $(SIMPORT_FLAGS) $< && \
+	echo "<-- $@ done"
+
+.sci.cosf:
+	@echo "--> Processing $< "  && \
+	  $(NSP) -f $< -e "scicos_save_in_file('$@',scsm);quit;" $< && \
 	echo "<-- $@ done"
 
 clean-all::
