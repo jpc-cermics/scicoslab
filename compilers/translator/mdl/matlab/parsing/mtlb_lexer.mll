@@ -303,9 +303,9 @@ let blanksp = ((blank+) (continuation|continuation2)? (blank*)|
 
 (* comments up to end of line, block comments are defined latter *)
 
-let line_comment_oct = blanks '#' [^ '\n']*
-let line_comment_mtlb =blanks ( "%\n" | '%' eof | '%' [^ '{' '\n'] [^ '\n']* )
-let block_comment = "%{"
+let comment_char = ( '#' | '%') 
+let line_comment = ( '\n' | eof | [^ '{' '\n' ] [^ '\n' ]* ) 
+let block_comment = comment_char '{' 
 
 let lowercase = [ 'a' - 'z' '_' ]
 let uppercase = [ 'A' - 'Z' ]
@@ -508,7 +508,7 @@ rule token = parse
      if debug then prerr_endline  "rbrace";   is_transpose:= true; pop_flag();
      RBRACE}
 
-| (ident as s) (blank+ as bl) ([^ '\n' ',' ';' '%']+ as rest)
+| (ident as s) (blank+ as bl) ([^ '\n' ',' ';' '%' '#']+ as rest)
     {
      (* trying to detect a word command list at the start of a file *)
      if debug then prerr_endline (Printf.sprintf  "wlc tested=[%s,%s,%s]" s bl rest);
@@ -543,7 +543,7 @@ rule token = parse
      transpose_activate (IDENT(Lexing.lexeme lexbuf))
     }
 
-| newline (ident as s) (blank+ as bl) ([^ '\n' ',' ';' '%']+ as rest)
+| newline (ident as s) (blank+ as bl) ([^ '\n' ',' ';' '%' '#']+ as rest)
     {
      (* trying to insert a word command list *)
      if debug then prerr_endline (Printf.sprintf  "wlc tested=[%s,%s,%s]" s bl rest);
@@ -568,7 +568,7 @@ rule token = parse
        )
    }
 
-| blanks (semicolumn | comma as sep) blanks (ident as s) (blank+ as bl) ([^ '\n' ',' ';' '%']+ as rest)
+| blanks (semicolumn | comma as sep) blanks (ident as s) (blank+ as bl) ([^ '\n' ',' ';' '%' '#']+ as rest)
     {
      incr_lines lexbuf (Lexing.lexeme lexbuf);
      (* trying to insert a word command list *)
@@ -646,23 +646,21 @@ rule token = parse
       if debug then prerr_endline (Printf.sprintf  "block_comment=[%s]" str);
       COMMENTS(str);
     }
-| line_comment_mtlb as s
-    {
-      let s1 =
-        (if (String.get s ((String.length s) -1)) = '\n' then
-          ( push_back lexbuf '\n'; "%" )
-        else s)   in
-      if debug then prerr_endline (Printf.sprintf  "comment_mtlb={%s}" s1);
-      is_transpose:= false;
-      PCOMMENT(s1);
-    }
 
-| line_comment_oct as s
+| blanks (comment_char as c) (line_comment as s)
     {
-      if debug then prerr_endline (Printf.sprintf  "comment_oct={%s}" s);
-      is_transpose:= false;
-      DCOMMENT(s);
-    }
+     let s1 = 
+       if s = "\n" then 
+	 ( push_back lexbuf '\n'; "" )
+       else
+	 s in 
+     if debug then prerr_endline (Printf.sprintf  "comment={%c,%s}" c s1);
+     is_transpose:= false;
+     if c = '#' then 
+       DCOMMENT(s1)
+     else
+       PCOMMENT(s1)
+   }
 
 | blanks (lhs_equal_equal as s) blanks
     {
@@ -790,7 +788,7 @@ rule token = parse
   }
 | "." blank*  { DOT }
 | blank +     { SPACE }
-| blank* (semicolumn | comma )* blank* ( "%\n" | '%' eof | '%' [^ '{' '\n' ] [^ '\n' ]* )? eof { EOF }
+| blank* (semicolumn | comma )* blank* (comment_char ( "\n" | eof | [^ '{' '\n' ] [^ '\n' ]* ))? eof { EOF }
 | _
     { error
         (Illegal_character (Lexing.lexeme_char lexbuf 0),
