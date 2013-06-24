@@ -15,6 +15,8 @@
 open Mtlb_ast;;
 open Myformat;;
 
+(* pretty printer *)
+
 (* multi line *)
 
 let rec print_exprs_list ppf = function
@@ -59,7 +61,7 @@ and print_sep ppf = function
 (* list of Expr or Sep *)
 
 and print_expr_or_sep_list ppf = function
-    [] -> ()
+  | [] -> ()
   | { Ast_node.ast_desc=Sep(x);_} :: _ ->
       fprintf ppf "[%a]" print_sep x.Ast_node.ast_desc
   | { Ast_node.ast_desc=Expr(x);_} :: _ ->
@@ -75,8 +77,8 @@ and print_expr ppf expr =
       fprintf ppf "%a(%a)" print_identifier identifier
         print_word_list word_list
   | Comments(string) -> fprintf ppf "%s" string
-  | Pcomments(string) -> fprintf ppf "%s" string
-  | Dcomments(string) -> fprintf ppf "%s" string
+  | Pcomments(string) -> fprintf ppf " //%s" string (* " %%%s" in matlab/octave *)
+  | Dcomments(string) -> fprintf ppf " //%s" string (* " #%s" in matlab/octave *)
 
 and print_word_list ppf word_list =
   match word_list.Ast_node.ast_desc with
@@ -171,8 +173,12 @@ and print_primary_expr ppf = function
        *)
       fprintf ppf "(%a)"  print_expression expression;
 
-and print_identifier ppf = function
-    x -> fprintf ppf "%s" x.Ast_node.ast_desc
+and print_identifier ppf x = 
+  match x.Ast_node.ast_desc with 
+  | "inf" -> fprintf ppf "%s" "%inf"
+  | "NaN" -> fprintf ppf "%s" "%nan"
+  | "pi" -> fprintf ppf "%s" "%pi"
+  | _  -> fprintf ppf "%s" x.Ast_node.ast_desc
 
 and print_arg_list ppf arg_list =
   match arg_list.Ast_node.ast_desc with
