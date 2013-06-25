@@ -1,0 +1,4721 @@
+# $Revision: 1.3.4.2 $
+Library {
+  Name			  "LMdap_Library_NCS"
+  Version		  7.0
+  MdlSubVersion		  0
+  SavedCharacterEncoding  "US-ASCII"
+  LibraryType		  "BlockLibrary"
+  SaveDefaultBlockParams  on
+  SampleTimeColors	  off
+  LibraryLinkDisplay	  "none"
+  WideLines		  off
+  ShowLineDimensions	  off
+  ShowPortDataTypes	  on
+  ShowLoopsOnError	  on
+  IgnoreBidirectionalLines off
+  ShowStorageClass	  off
+  ShowTestPointIcons	  on
+  ShowViewerIcons	  on
+  SortedOrder		  off
+  ExecutionContextIcon	  off
+  ShowLinearizationAnnotations on
+  ScopeRefreshTime	  0.035000
+  OverrideScopeRefreshTime on
+  DisableAllScopes	  off
+  BlockNameDataTip	  off
+  BlockParametersDataTip  off
+  BlockDescriptionStringDataTip	off
+  ToolBar		  off
+  StatusBar		  off
+  BrowserShowLibraryLinks off
+  BrowserLookUnderMasks	  off
+  Created		  "Thu Jun 03 13:35:22 1999"
+  Creator		  "The MathWorks Inc."
+  UpdateHistory		  "UpdateHistoryNever"
+  ModifiedByFormat	  "%<Auto>"
+  LastModifiedBy	  "Richard Gran"
+  ModifiedDateFormat	  "%<Auto>"
+  LastModifiedDate	  "Thu Oct 18 14:44:04 2007"
+  RTWModifiedTimeStamp	  0
+  ModelVersionFormat	  "1.%<AutoIncrement:56>"
+  ConfigurationManager	  "none"
+  SimulationMode	  "normal"
+  LinearizationMsg	  "none"
+  Profile		  off
+  ParamWorkspaceSource	  "MATLABWorkspace"
+  CovSaveName		  "covdata"
+  CovMetricSettings	  "d"
+  CovNameIncrementing	  off
+  CovHtmlReporting	  on
+  covSaveCumulativeToWorkspaceVar on
+  CovSaveSingleToWorkspaceVar on
+  CovCumulativeReport	  off
+  CovReportOnPause	  on
+  ExtModeBatchMode	  off
+  ExtModeEnableFloating	  on
+  ExtModeTrigType	  "manual"
+  ExtModeTrigMode	  "normal"
+  ExtModeTrigPort	  "1"
+  ExtModeTrigElement	  "any"
+  ExtModeTrigDuration	  1000
+  ExtModeTrigDurationFloating "auto"
+  ExtModeTrigHoldOff	  0
+  ExtModeTrigDelay	  0
+  ExtModeTrigDirection	  "rising"
+  ExtModeTrigLevel	  0
+  ExtModeArchiveMode	  "off"
+  ExtModeAutoIncOneShot	  off
+  ExtModeIncDirWhenArm	  off
+  ExtModeAddSuffixToVar	  off
+  ExtModeWriteAllDataToWs off
+  ExtModeArmWhenConnect	  on
+  ExtModeSkipDownloadWhenConnect off
+  ExtModeLogAll		  on
+  ExtModeAutoUpdateStatusClock off
+  ShowModelReferenceBlockVersion off
+  ShowModelReferenceBlockIO off
+  BlockDefaults {
+    Orientation		    "right"
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    NamePlacement	    "normal"
+    FontName		    "Helvetica"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+    ShowName		    on
+  }
+  BlockParameterDefaults {
+    Block {
+      BlockType		      Demux
+      Outputs		      "4"
+      DisplayOption	      "none"
+      BusSelectionMode	      off
+    }
+    Block {
+      BlockType		      DigitalClock
+      SampleTime	      "1"
+    }
+    Block {
+      BlockType		      EnablePort
+      StatesWhenEnabling      "held"
+      ShowOutputPort	      off
+      ZeroCross		      on
+    }
+    Block {
+      BlockType		      Gain
+      Gain		      "1"
+      Multiplication	      "Element-wise(K.*u)"
+      ParamMin		      "[]"
+      ParamMax		      "[]"
+      ParameterDataTypeMode   "Same as input"
+      ParameterDataType	      "fixdt(1,16,0)"
+      ParameterScalingMode    "Best Precision: Matrix-wise"
+      ParameterScaling	      "[]"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeMode	      "Same as input"
+      OutDataType	      "fixdt(1,16,0)"
+      OutScaling	      "[]"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Inport
+      Port		      "1"
+      UseBusObject	      off
+      BusObject		      "BusObject"
+      BusOutputAsStruct	      off
+      PortDimensions	      "-1"
+      SampleTime	      "-1"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      DataType		      "auto"
+      OutDataType	      "fixdt(1,16,0)"
+      OutScaling	      "[]"
+      SignalType	      "auto"
+      SamplingMode	      "auto"
+      LatchByDelayingOutsideSignal off
+      LatchByCopyingInsideSignal off
+      Interpolate	      on
+    }
+    Block {
+      BlockType		      InportShadow
+      UseBusObject	      off
+      BusObject		      "BusObject"
+      BusOutputAsStruct	      off
+      PortDimensions	      "-1"
+      SampleTime	      "-1"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      DataType		      "auto"
+      OutDataType	      "fixdt(1,16,0)"
+      OutScaling	      "[]"
+      SignalType	      "auto"
+      SamplingMode	      "auto"
+      Interpolate	      on
+    }
+    Block {
+      BlockType		      Logic
+      Operator		      "AND"
+      Inputs		      "2"
+      IconShape		      "rectangular"
+      AllPortsSameDT	      on
+      OutDataTypeMode	      "Logical (see Configuration Parameters: Optimization)"
+      LogicDataType	      "uint(8)"
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Mux
+      Inputs		      "4"
+      DisplayOption	      "none"
+      UseBusObject	      off
+      BusObject		      "BusObject"
+      NonVirtualBus	      off
+    }
+    Block {
+      BlockType		      Outport
+      Port		      "1"
+      UseBusObject	      off
+      BusObject		      "BusObject"
+      BusOutputAsStruct	      off
+      PortDimensions	      "-1"
+      SampleTime	      "-1"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      DataType		      "auto"
+      OutDataType	      "fixdt(1,16,0)"
+      OutScaling	      "[]"
+      SignalType	      "auto"
+      SamplingMode	      "auto"
+      OutputWhenDisabled      "held"
+      InitialOutput	      "[]"
+    }
+    Block {
+      BlockType		      Product
+      Inputs		      "2"
+      Multiplication	      "Element-wise(.*)"
+      CollapseMode	      "All dimensions"
+      CollapseDim	      "1"
+      InputSameDT	      on
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeMode	      "Same as first input"
+      OutDataType	      "fixdt(1,16,0)"
+      OutScaling	      "[]"
+      LockScale		      off
+      RndMeth		      "Zero"
+      SaturateOnIntegerOverflow	on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Reference
+    }
+    Block {
+      BlockType		      Selector
+      NumberOfDimensions      "1"
+      IndexMode		      "One-based"
+      InputPortWidth	      "-1"
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      "S-Function"
+      FunctionName	      "system"
+      SFunctionModules	      "''"
+      PortCounts	      "[]"
+    }
+    Block {
+      BlockType		      SubSystem
+      ShowPortLabels	      "FromPortIcon"
+      Permissions	      "ReadWrite"
+      PermitHierarchicalResolution "All"
+      TreatAsAtomicUnit	      off
+      SystemSampleTime	      "-1"
+      RTWFcnNameOpts	      "Auto"
+      RTWFileNameOpts	      "Auto"
+      RTWMemSecFuncInitTerm   "Inherit from model"
+      RTWMemSecFuncExecute    "Inherit from model"
+      RTWMemSecDataConstants  "Inherit from model"
+      RTWMemSecDataInternal   "Inherit from model"
+      RTWMemSecDataParameters "Inherit from model"
+      SimViewingDevice	      off
+      DataTypeOverride	      "UseLocalSettings"
+      MinMaxOverflowLogging   "UseLocalSettings"
+    }
+    Block {
+      BlockType		      Sum
+      IconShape		      "rectangular"
+      Inputs		      "++"
+      CollapseMode	      "All dimensions"
+      CollapseDim	      "1"
+      InputSameDT	      on
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeMode	      "Same as first input"
+      OutDataType	      "fixdt(1,16,0)"
+      OutScaling	      "[]"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Terminator
+    }
+    Block {
+      BlockType		      UnitDelay
+      X0		      "0"
+      SampleTime	      "1"
+      StateMustResolveToSignalObject off
+      RTWStateStorageClass    "Auto"
+    }
+    Block {
+      BlockType		      Constant
+      Value		      "1"
+      VectorParams1D	      on
+      SamplingMode	      "Sample based"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeMode	      "Inherit from 'Constant value'"
+      OutDataType	      "fixdt(1,16,0)"
+      ConRadixGroup	      "Use specified scaling"
+      OutScaling	      "[]"
+      SampleTime	      "inf"
+      FramePeriod	      "inf"
+    }
+    Block {
+      BlockType		      RelationalOperator
+      Operator		      ">="
+      InputSameDT	      on
+      LogicOutDataTypeMode    "Logical (see Configuration Parameters: Optimization)"
+      LogicDataType	      "uint(8)"
+      ZeroCross		      on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Trigonometry
+      Operator		      "sin"
+      OutputSignalType	      "auto"
+      SampleTime	      "-1"
+    }
+  }
+  AnnotationDefaults {
+    HorizontalAlignment	    "center"
+    VerticalAlignment	    "middle"
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    FontName		    "Helvetica"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+    UseDisplayTextAsClickCallback off
+  }
+  LineDefaults {
+    FontName		    "Helvetica"
+    FontSize		    9
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+  }
+  System {
+    Name		    "LMdap_Library_NCS"
+    Location		    [1371, 319, 1858, 807]
+    Open		    on
+    ModelBrowserVisibility  off
+    ModelBrowserWidth	    200
+    ScreenColor		    "white"
+    PaperOrientation	    "landscape"
+    PaperPositionMode	    "auto"
+    PaperType		    "usletter"
+    PaperUnits		    "inches"
+    TiledPaperMargins	    [0.500000, 0.500000, 0.500000, 0.500000]
+    TiledPageScale	    1
+    ShowPageBoundaries	    off
+    ZoomFactor		    "100"
+    ReportName		    "simulink-default.rpt"
+    Block {
+      BlockType		      SubSystem
+      Name		      "Control Laws "
+      Ports		      [3, 1]
+      Position		      [170, 89, 320, 151]
+      BackgroundColor	      "cyan"
+      NamePlacement	      "alternate"
+      MinAlgLoopOccurrences   off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      MaskType		      "Control Law"
+      MaskDescription	      "Implements Control Law for the LM. Works for yaw, u and v jet axes."
+      MaskPromptString	      "Single Jet Accel:|Single Jet Switch Curve Accel:|Dead Band:|Min. Jet On Time:"
+      MaskStyleString	      "edit,edit,edit,edit"
+      MaskTunableValueString  "on,on,on,on"
+      MaskCallbackString      "|||"
+      MaskEnableString	      "on,on,on,on"
+      MaskVisibilityString    "on,on,on,on"
+      MaskToolTipString	      "on,on,on,on"
+      MaskVarAliasString      ",,,"
+      MaskVariables	      "alph=@1;alphs=@2;DB=@3;tmin=@4;"
+      MaskIconFrame	      on
+      MaskIconOpaque	      on
+      MaskIconRotate	      "none"
+      MaskIconUnits	      "autoscale"
+      MaskValueString	      "|||"
+      MaskTabNameString	      ",,,"
+      Port {
+	PortNumber		1
+	Name			"Yaw Jets"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+      System {
+	Name			"Control Laws "
+	Location		[154, 255, 1126, 751]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "Rate"
+	  Position		  [165, 148, 195, 162]
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	  Port {
+	    PortNumber		    1
+	    Name		    "edot"
+	    PropagatedSignals	    "udot"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Position"
+	  Position		  [210, 124, 240, 136]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	  Port {
+	    PortNumber		    1
+	    Name		    "e"
+	    PropagatedSignals	    "u"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Jets"
+	  Position		  [60, 173, 90, 187]
+	  Port			  "3"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  SubSystem
+	  Name			  "Chart"
+	  Ports			  [8, 3]
+	  Position		  [555, 56, 675, 314]
+	  PermitHierarchicalResolution "ExplicitOnly"
+	  MinAlgLoopOccurrences	  off
+	  RTWSystemCode		  "Auto"
+	  FunctionWithSeparateData off
+	  MaskType		  "Stateflow"
+	  MaskDescription	  "Stateflow diagram"
+	  MaskDisplay		  "plot(sf('Private','sfblk','xIcon'),sf('Private','sfblk','yIcon'));text(0.5,0,sf('Private', 'sfblk', 'tIcon'),'HorizontalAl','Center','VerticalAl','Bottom');"
+	  MaskSelfModifiable	  on
+	  MaskIconFrame		  off
+	  MaskIconOpaque	  off
+	  MaskIconRotate	  "none"
+	  MaskIconUnits		  "autoscale"
+	  Port {
+	    PortNumber		    1
+	    Name		    "Jet Command"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    2
+	    Name		    "Enable"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    3
+	    Name		    "ton"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  System {
+	    Name		    "Chart"
+	    Location		    [257, 457, 812, 717]
+	    Open		    off
+	    ModelBrowserVisibility  off
+	    ModelBrowserWidth	    200
+	    ScreenColor		    "white"
+	    PaperOrientation	    "landscape"
+	    PaperPositionMode	    "auto"
+	    PaperType		    "usletter"
+	    PaperUnits		    "inches"
+	    TiledPaperMargins	    [0.500000, 0.500000, 0.500000, 0.500000]
+	    TiledPageScale	    1
+	    ShowPageBoundaries	    off
+	    ZoomFactor		    "100"
+	    Block {
+	      BlockType		      Inport
+	      Name		      "Nofjets"
+	      Position		      [20, 101, 40, 119]
+	      IconDisplay	      "Port number"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "e"
+	      Position		      [20, 136, 40, 154]
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "Firefct1"
+	      Position		      [20, 171, 40, 189]
+	      Port		      "3"
+	      IconDisplay	      "Port number"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "Coastfct1"
+	      Position		      [20, 206, 40, 224]
+	      Port		      "4"
+	      IconDisplay	      "Port number"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "Firefct2"
+	      Position		      [20, 246, 40, 264]
+	      Port		      "5"
+	      IconDisplay	      "Port number"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "Coastfct2"
+	      Position		      [20, 281, 40, 299]
+	      Port		      "6"
+	      IconDisplay	      "Port number"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "tjcalc1"
+	      Position		      [20, 316, 40, 334]
+	      Port		      "7"
+	      IconDisplay	      "Port number"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "tjcalc"
+	      Position		      [20, 351, 40, 369]
+	      Port		      "8"
+	      IconDisplay	      "Port number"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	    }
+	    Block {
+	      BlockType		      Demux
+	      Name		      " Demux "
+	      Ports		      [1, 1]
+	      Position		      [270, 285, 320, 325]
+	      Outputs		      "1"
+	    }
+	    Block {
+	      BlockType		      "S-Function"
+	      Name		      " SFunction "
+	      Tag		      "Stateflow S-Function LMdap_Library_NCS 5"
+	      Ports		      [8, 4]
+	      Position		      [180, 105, 230, 285]
+	      FunctionName	      "sf_sfun"
+	      Parameters	      "delt,tmin"
+	      PortCounts	      "[8 4]"
+	      Port {
+		PortNumber		2
+		Name			"jets"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	      Port {
+		PortNumber		3
+		Name			"enable"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	      Port {
+		PortNumber		4
+		Name			"ton"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	    }
+	    Block {
+	      BlockType		      Terminator
+	      Name		      " Terminator "
+	      Position		      [460, 296, 480, 314]
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "jets"
+	      Position		      [460, 101, 480, 119]
+	      IconDisplay	      "Port number"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "enable"
+	      Position		      [460, 136, 480, 154]
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "ton"
+	      Position		      [460, 171, 480, 189]
+	      Port		      "3"
+	      IconDisplay	      "Port number"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	    }
+	    Line {
+	      SrcBlock		      " SFunction "
+	      SrcPort		      1
+	      Points		      [0, 175]
+	      DstBlock		      " Demux "
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      " Demux "
+	      SrcPort		      1
+	      DstBlock		      " Terminator "
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Nofjets"
+	      SrcPort		      1
+	      Points		      [120, 0]
+	      DstBlock		      " SFunction "
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "e"
+	      SrcPort		      1
+	      DstBlock		      " SFunction "
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Firefct1"
+	      SrcPort		      1
+	      DstBlock		      " SFunction "
+	      DstPort		      3
+	    }
+	    Line {
+	      SrcBlock		      "Coastfct1"
+	      SrcPort		      1
+	      DstBlock		      " SFunction "
+	      DstPort		      4
+	    }
+	    Line {
+	      SrcBlock		      "Firefct2"
+	      SrcPort		      1
+	      DstBlock		      " SFunction "
+	      DstPort		      5
+	    }
+	    Line {
+	      SrcBlock		      "Coastfct2"
+	      SrcPort		      1
+	      DstBlock		      " SFunction "
+	      DstPort		      6
+	    }
+	    Line {
+	      SrcBlock		      "tjcalc1"
+	      SrcPort		      1
+	      DstBlock		      " SFunction "
+	      DstPort		      7
+	    }
+	    Line {
+	      SrcBlock		      "tjcalc"
+	      SrcPort		      1
+	      DstBlock		      " SFunction "
+	      DstPort		      8
+	    }
+	    Line {
+	      Name		      "jets"
+	      Labels		      [0, 0]
+	      SrcBlock		      " SFunction "
+	      SrcPort		      2
+	      DstBlock		      "jets"
+	      DstPort		      1
+	    }
+	    Line {
+	      Name		      "enable"
+	      Labels		      [0, 0]
+	      SrcBlock		      " SFunction "
+	      SrcPort		      3
+	      DstBlock		      "enable"
+	      DstPort		      1
+	    }
+	    Line {
+	      Name		      "ton"
+	      Labels		      [0, 0]
+	      SrcBlock		      " SFunction "
+	      SrcPort		      4
+	      DstBlock		      "ton"
+	      DstPort		      1
+	    }
+	  }
+	}
+	Block {
+	  BlockType		  Constant
+	  Name			  "Coast Parabola Accel"
+	  Position		  [310, 277, 355, 293]
+	  BackgroundColor	  "cyan"
+	  Value			  "alphs"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  SubSystem
+	  Name			  "Counter"
+	  Ports			  [3, 1]
+	  Position		  [775, 148, 920, 222]
+	  MinAlgLoopOccurrences	  off
+	  RTWSystemCode		  "Auto"
+	  FunctionWithSeparateData off
+	  System {
+	    Name		    "Counter"
+	    Location		    [292, 486, 1030, 840]
+	    Open		    off
+	    ModelBrowserVisibility  off
+	    ModelBrowserWidth	    200
+	    ScreenColor		    "white"
+	    PaperOrientation	    "landscape"
+	    PaperPositionMode	    "auto"
+	    PaperType		    "usletter"
+	    PaperUnits		    "inches"
+	    TiledPaperMargins	    [0.500000, 0.500000, 0.500000, 0.500000]
+	    TiledPageScale	    1
+	    ShowPageBoundaries	    off
+	    ZoomFactor		    "100"
+	    Block {
+	      BlockType		      Inport
+	      Name		      "On Command"
+	      Position		      [75, 24, 105, 36]
+	      IconDisplay	      "Port number"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "Enable Counter"
+	      Position		      [75, 54, 100, 66]
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "Jet On Time"
+	      Position		      [75, 84, 100, 96]
+	      Port		      "3"
+	      IconDisplay	      "Port number"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	    }
+	    Block {
+	      BlockType		      DigitalClock
+	      Name		      "Clock at counter\ntime tic (0.000625) clockt"
+	      Position		      [35, 241, 85, 259]
+	      BackgroundColor	      "yellow"
+	      NamePlacement	      "alternate"
+	      SampleTime	      "0.000625"
+	    }
+	    Block {
+	      BlockType		      DigitalClock
+	      Name		      "Clock at time\ndelt (Sample time)"
+	      Position		      [35, 261, 85, 279]
+	      BackgroundColor	      "yellow"
+	      SampleTime	      "delt"
+	    }
+	    Block {
+	      BlockType		      SubSystem
+	      Name		      "Jet On TIme Counter"
+	      Ports		      [3, 1, 1]
+	      Position		      [215, 219, 320, 281]
+	      BackgroundColor	      "yellow"
+	      TreatAsAtomicUnit	      on
+	      MinAlgLoopOccurrences   off
+	      RTWSystemCode	      "Auto"
+	      FunctionWithSeparateData off
+	      Port {
+		PortNumber		1
+		Name			"Counter\nOutput"
+		PropagatedSignals	"Stop Command"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	      System {
+		Name			"Jet On TIme Counter"
+		Location		[297, 74, 1237, 613]
+		Open			off
+		ModelBrowserVisibility	off
+		ModelBrowserWidth	200
+		ScreenColor		"white"
+		PaperOrientation	"landscape"
+		PaperPositionMode	"auto"
+		PaperType		"usletter"
+		PaperUnits		"inches"
+		TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+		TiledPageScale		1
+		ShowPageBoundaries	off
+		ZoomFactor		"100"
+		Block {
+		  BlockType		  Inport
+		  Name			  "ton"
+		  Position		  [50, 93, 80, 107]
+		  IconDisplay		  "Port number"
+		  OutDataType		  "sfix(16)"
+		  OutScaling		  "2^0"
+		  Port {
+		    PortNumber		    1
+		    Name		    "ton"
+		    PropagatedSignals	    "ton"
+		    RTWStorageClass	    "Auto"
+		    DataLoggingNameMode	    "SignalName"
+		  }
+		}
+		Block {
+		  BlockType		  Inport
+		  Name			  "Clock at tics"
+		  Position		  [50, 153, 80, 167]
+		  Port			  "2"
+		  IconDisplay		  "Port number"
+		  OutDataType		  "sfix(16)"
+		  OutScaling		  "2^0"
+		  Port {
+		    PortNumber		    1
+		    Name		    "Time in clockt\nmultiples"
+		    RTWStorageClass	    "Auto"
+		    DataLoggingNameMode	    "SignalName"
+		  }
+		}
+		Block {
+		  BlockType		  Inport
+		  Name			  "Clock at\nSample Time"
+		  Position		  [50, 218, 80, 232]
+		  Port			  "3"
+		  IconDisplay		  "Port number"
+		  OutDataType		  "sfix(16)"
+		  OutScaling		  "2^0"
+		  Port {
+		    PortNumber		    1
+		    Name		    "Time in delt\nmultiples"
+		    RTWStorageClass	    "Auto"
+		    DataLoggingNameMode	    "SignalName"
+		  }
+		}
+		Block {
+		  BlockType		  EnablePort
+		  Name			  "Enable"
+		  Ports			  []
+		  Position		  [480, 15, 500, 35]
+		  StatesWhenEnabling	  "reset"
+		}
+		Block {
+		  BlockType		  Constant
+		  Name			  "Constant"
+		  Position		  [400, 170, 430, 200]
+		  Orientation		  "left"
+		  NamePlacement		  "alternate"
+		  Value			  "0"
+		  OutDataType		  "sfix(16)"
+		  OutScaling		  "2^0"
+		}
+		Block {
+		  BlockType		  RelationalOperator
+		  Name			  "Relational\nOperator"
+		  Position		  [400, 92, 430, 123]
+		  Operator		  ">"
+		  Port {
+		    PortNumber		    1
+		    Name		    "Stop Command"
+		    RTWStorageClass	    "Auto"
+		    DataLoggingNameMode	    "SignalName"
+		  }
+		}
+		Block {
+		  BlockType		  Sum
+		  Name			  "Sum"
+		  Ports			  [2, 1]
+		  Position		  [260, 90, 280, 110]
+		  ShowName		  off
+		  IconShape		  "round"
+		  Inputs		  "|+-"
+		  CollapseMode		  "All dimensions"
+		  OutDataType		  "sfix(16)"
+		  OutScaling		  "2^0"
+		  Port {
+		    PortNumber		    1
+		    Name		    "Count down of ton"
+		    RTWStorageClass	    "Auto"
+		    DataLoggingNameMode	    "SignalName"
+		  }
+		}
+		Block {
+		  BlockType		  Sum
+		  Name			  "Sum1"
+		  Ports			  [2, 1]
+		  Position		  [190, 150, 210, 170]
+		  ShowName		  off
+		  IconShape		  "round"
+		  Inputs		  "|+-"
+		  CollapseMode		  "All dimensions"
+		  OutDataType		  "sfix(16)"
+		  OutScaling		  "2^0"
+		  Port {
+		    PortNumber		    1
+		    Name		    "Time after last\nsample in clock tics"
+		    RTWStorageClass	    "Auto"
+		    DataLoggingNameMode	    "SignalName"
+		  }
+		}
+		Block {
+		  BlockType		  Outport
+		  Name			  "Stop jets"
+		  Position		  [555, 103, 585, 117]
+		  IconDisplay		  "Port number"
+		  OutDataType		  "sfix(16)"
+		  OutScaling		  "2^0"
+		}
+		Line {
+		  Name			  "Stop Command"
+		  Labels		  [1, 0]
+		  SrcBlock		  "Relational\nOperator"
+		  SrcPort		  1
+		  DstBlock		  "Stop jets"
+		  DstPort		  1
+		}
+		Line {
+		  Name			  "Count down of ton"
+		  Labels		  [1, 0]
+		  SrcBlock		  "Sum"
+		  SrcPort		  1
+		  DstBlock		  "Relational\nOperator"
+		  DstPort		  1
+		}
+		Line {
+		  Name			  "Time after last\nsample in clock tics"
+		  SrcBlock		  "Sum1"
+		  SrcPort		  1
+		  Points		  [55, 0]
+		  DstBlock		  "Sum"
+		  DstPort		  2
+		}
+		Line {
+		  Name			  "Time in delt\nmultiples"
+		  Labels		  [0, 1]
+		  SrcBlock		  "Clock at\nSample Time"
+		  SrcPort		  1
+		  Points		  [115, 0]
+		  DstBlock		  "Sum1"
+		  DstPort		  2
+		}
+		Line {
+		  Name			  "Time in clockt\nmultiples"
+		  Labels		  [0, 1]
+		  SrcBlock		  "Clock at tics"
+		  SrcPort		  1
+		  DstBlock		  "Sum1"
+		  DstPort		  1
+		}
+		Line {
+		  Name			  "ton"
+		  Labels		  [0, 0]
+		  SrcBlock		  "ton"
+		  SrcPort		  1
+		  DstBlock		  "Sum"
+		  DstPort		  1
+		}
+		Line {
+		  SrcBlock		  "Constant"
+		  SrcPort		  1
+		  Points		  [-15, 0; 0, -70]
+		  DstBlock		  "Relational\nOperator"
+		  DstPort		  2
+		}
+	      }
+	    }
+	    Block {
+	      BlockType		      Logic
+	      Name		      "Logical\nOR1"
+	      Ports		      [2, 1]
+	      Position		      [440, 58, 460, 82]
+	      BackgroundColor	      "yellow"
+	      Operator		      "OR"
+	      IconShape		      "distinctive"
+	    }
+	    Block {
+	      BlockType		      Logic
+	      Name		      "Logical\nOperator"
+	      Ports		      [2, 1]
+	      Position		      [348, 51, 373, 79]
+	      BackgroundColor	      "yellow"
+	      Operator		      "NOR"
+	      IconShape		      "distinctive"
+	    }
+	    Block {
+	      BlockType		      Product
+	      Name		      "Product"
+	      Ports		      [2, 1]
+	      Position		      [525, 22, 555, 53]
+	      CollapseMode	      "All dimensions"
+	      InputSameDT	      off
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	      SaturateOnIntegerOverflow	off
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "Jet\nCommand"
+	      Position		      [585, 35, 615, 45]
+	      BackgroundColor	      "yellow"
+	      IconDisplay	      "Port number"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	      InitialOutput	      "0"
+	    }
+	    Line {
+	      Labels		      [0, 0]
+	      SrcBlock		      "Product"
+	      SrcPort		      1
+	      DstBlock		      "Jet\nCommand"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Logical\nOperator"
+	      SrcPort		      1
+	      DstBlock		      "Logical\nOR1"
+	      DstPort		      1
+	    }
+	    Line {
+	      Name		      "Counter\nOutput"
+	      Labels		      [0, 0]
+	      SrcBlock		      "Jet On TIme Counter"
+	      SrcPort		      1
+	      Points		      [10, 0]
+	      Branch {
+		Points			[92, 0]
+		DstBlock		"Logical\nOR1"
+		DstPort			2
+	      }
+	      Branch {
+		Labels			[-1, 0]
+		Points			[0, -180]
+		DstBlock		"Logical\nOperator"
+		DstPort			2
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "Clock at time\ndelt (Sample time)"
+	      SrcPort		      1
+	      DstBlock		      "Jet On TIme Counter"
+	      DstPort		      3
+	    }
+	    Line {
+	      SrcBlock		      "Clock at counter\ntime tic (0.000625) clockt"
+	      SrcPort		      1
+	      DstBlock		      "Jet On TIme Counter"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Logical\nOR1"
+	      SrcPort		      1
+	      Points		      [37, 0; 0, -25]
+	      DstBlock		      "Product"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Enable Counter"
+	      SrcPort		      1
+	      Points		      [160, 0]
+	      Branch {
+		DstBlock		"Jet On TIme Counter"
+		DstPort			enable
+	      }
+	      Branch {
+		Labels			[1, 0]
+		DstBlock		"Logical\nOperator"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "On Command"
+	      SrcPort		      1
+	      DstBlock		      "Product"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Jet On Time"
+	      SrcPort		      1
+	      Points		      [90, 0; 0, 140]
+	      DstBlock		      "Jet On TIme Counter"
+	      DstPort		      1
+	    }
+	    Annotation {
+	      Name		      "Logic implements:\n~(enable | stopjets) | stopjets"
+	      Position		      [564, 110]
+	    }
+	  }
+	}
+	Block {
+	  BlockType		  Constant
+	  Name			  "Dead Band"
+	  Position		  [180, 200, 210, 230]
+	  BackgroundColor	  "cyan"
+	  Value			  "DB"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  SubSystem
+	  Name			  "Embedded\nMATLAB Function"
+	  Ports			  [5, 6]
+	  Position		  [400, 126, 495, 304]
+	  PermitHierarchicalResolution "ExplicitOnly"
+	  MinAlgLoopOccurrences	  off
+	  RTWSystemCode		  "Auto"
+	  FunctionWithSeparateData off
+	  MaskType		  "Stateflow"
+	  MaskDescription	  "Embedded MATLAB block"
+	  MaskDisplay		  "disp('fcn');"
+	  MaskSelfModifiable	  on
+	  MaskIconFrame		  on
+	  MaskIconOpaque	  off
+	  MaskIconRotate	  "none"
+	  MaskIconUnits		  "autoscale"
+	  System {
+	    Name		    "Embedded\nMATLAB Function"
+	    Location		    [257, 457, 812, 717]
+	    Open		    off
+	    ModelBrowserVisibility  off
+	    ModelBrowserWidth	    200
+	    ScreenColor		    "white"
+	    PaperOrientation	    "landscape"
+	    PaperPositionMode	    "auto"
+	    PaperType		    "usletter"
+	    PaperUnits		    "inches"
+	    TiledPaperMargins	    [0.500000, 0.500000, 0.500000, 0.500000]
+	    TiledPageScale	    1
+	    ShowPageBoundaries	    off
+	    ZoomFactor		    "100"
+	    Block {
+	      BlockType		      Inport
+	      Name		      "e"
+	      Position		      [20, 101, 40, 119]
+	      IconDisplay	      "Port number"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "Njets"
+	      Position		      [20, 136, 40, 154]
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "DB"
+	      Position		      [20, 171, 40, 189]
+	      Port		      "3"
+	      IconDisplay	      "Port number"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "alph"
+	      Position		      [20, 206, 40, 224]
+	      Port		      "4"
+	      IconDisplay	      "Port number"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "alphs"
+	      Position		      [20, 246, 40, 264]
+	      Port		      "5"
+	      IconDisplay	      "Port number"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	    }
+	    Block {
+	      BlockType		      Demux
+	      Name		      " Demux "
+	      Ports		      [1, 1]
+	      Position		      [270, 315, 320, 355]
+	      Outputs		      "1"
+	    }
+	    Block {
+	      BlockType		      "S-Function"
+	      Name		      " SFunction "
+	      Tag		      "Stateflow S-Function LMdap_Library_NCS 6"
+	      Ports		      [5, 7]
+	      Position		      [180, 104, 230, 266]
+	      FunctionName	      "sf_sfun"
+	      PortCounts	      "[5 7]"
+	      Port {
+		PortNumber		2
+		Name			"Firefct1"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	      Port {
+		PortNumber		3
+		Name			"Coastfct1"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	      Port {
+		PortNumber		4
+		Name			"Firefct2"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	      Port {
+		PortNumber		5
+		Name			"Coastfct2"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	      Port {
+		PortNumber		6
+		Name			"tcalc1"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	      Port {
+		PortNumber		7
+		Name			"tcalc"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	    }
+	    Block {
+	      BlockType		      Terminator
+	      Name		      " Terminator "
+	      Position		      [460, 326, 480, 344]
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "Firefct1"
+	      Position		      [460, 101, 480, 119]
+	      IconDisplay	      "Port number"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "Coastfct1"
+	      Position		      [460, 136, 480, 154]
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "Firefct2"
+	      Position		      [460, 171, 480, 189]
+	      Port		      "3"
+	      IconDisplay	      "Port number"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "Coastfct2"
+	      Position		      [460, 206, 480, 224]
+	      Port		      "4"
+	      IconDisplay	      "Port number"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "tcalc1"
+	      Position		      [460, 246, 480, 264]
+	      Port		      "5"
+	      IconDisplay	      "Port number"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "tcalc"
+	      Position		      [460, 281, 480, 299]
+	      Port		      "6"
+	      IconDisplay	      "Port number"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	    }
+	    Line {
+	      SrcBlock		      " SFunction "
+	      SrcPort		      1
+	      Points		      [0, 225]
+	      DstBlock		      " Demux "
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      " Demux "
+	      SrcPort		      1
+	      DstBlock		      " Terminator "
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "e"
+	      SrcPort		      1
+	      Points		      [120, 0]
+	      DstBlock		      " SFunction "
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Njets"
+	      SrcPort		      1
+	      Points		      [120, 0]
+	      DstBlock		      " SFunction "
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "DB"
+	      SrcPort		      1
+	      DstBlock		      " SFunction "
+	      DstPort		      3
+	    }
+	    Line {
+	      SrcBlock		      "alph"
+	      SrcPort		      1
+	      DstBlock		      " SFunction "
+	      DstPort		      4
+	    }
+	    Line {
+	      SrcBlock		      "alphs"
+	      SrcPort		      1
+	      DstBlock		      " SFunction "
+	      DstPort		      5
+	    }
+	    Line {
+	      Name		      "Firefct1"
+	      Labels		      [0, 0]
+	      SrcBlock		      " SFunction "
+	      SrcPort		      2
+	      DstBlock		      "Firefct1"
+	      DstPort		      1
+	    }
+	    Line {
+	      Name		      "Coastfct1"
+	      Labels		      [0, 0]
+	      SrcBlock		      " SFunction "
+	      SrcPort		      3
+	      DstBlock		      "Coastfct1"
+	      DstPort		      1
+	    }
+	    Line {
+	      Name		      "Firefct2"
+	      Labels		      [0, 0]
+	      SrcBlock		      " SFunction "
+	      SrcPort		      4
+	      DstBlock		      "Firefct2"
+	      DstPort		      1
+	    }
+	    Line {
+	      Name		      "Coastfct2"
+	      Labels		      [0, 0]
+	      SrcBlock		      " SFunction "
+	      SrcPort		      5
+	      DstBlock		      "Coastfct2"
+	      DstPort		      1
+	    }
+	    Line {
+	      Name		      "tcalc1"
+	      Labels		      [0, 0]
+	      SrcBlock		      " SFunction "
+	      SrcPort		      6
+	      DstBlock		      "tcalc1"
+	      DstPort		      1
+	    }
+	    Line {
+	      Name		      "tcalc"
+	      Labels		      [0, 0]
+	      SrcBlock		      " SFunction "
+	      SrcPort		      7
+	      DstBlock		      "tcalc"
+	      DstPort		      1
+	    }
+	  }
+	}
+	Block {
+	  BlockType		  Mux
+	  Name			  "Mux3"
+	  Ports			  [2, 1]
+	  Position		  [265, 119, 270, 166]
+	  ShowName		  off
+	  Inputs		  "2"
+	  DisplayOption		  "bar"
+	  Port {
+	    PortNumber		    1
+	    PropagatedSignals	    "e, edot"
+	    ShowPropagatedSignals   "on"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Constant
+	  Name			  "Single Jet Accel"
+	  Position		  [235, 242, 280, 258]
+	  BackgroundColor	  "cyan"
+	  Value			  "alph"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "Jet\nCommand"
+	  Position		  [960, 180, 990, 190]
+	  BackgroundColor	  "yellow"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	  InitialOutput		  "0"
+	}
+	Line {
+	  Name			  "ton"
+	  Labels		  [0, 1]
+	  SrcBlock		  "Chart"
+	  SrcPort		  3
+	  Points		  [60, 0; 0, -60]
+	  DstBlock		  "Counter"
+	  DstPort		  3
+	}
+	Line {
+	  Name			  "Jet Command"
+	  Labels		  [1, 0]
+	  SrcBlock		  "Chart"
+	  SrcPort		  1
+	  Points		  [65, 0; 0, 60]
+	  DstBlock		  "Counter"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Embedded\nMATLAB Function"
+	  SrcPort		  6
+	  DstBlock		  "Chart"
+	  DstPort		  8
+	}
+	Line {
+	  Labels		  [0, 0]
+	  SrcBlock		  "Mux3"
+	  SrcPort		  1
+	  Points		  [95, 0]
+	  Branch {
+	    Points		    [0, -35]
+	    DstBlock		    "Chart"
+	    DstPort		    2
+	  }
+	  Branch {
+	    DstBlock		    "Embedded\nMATLAB Function"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  Name			  "e"
+	  Labels		  [1, 1]
+	  SrcBlock		  "Position"
+	  SrcPort		  1
+	  DstBlock		  "Mux3"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "edot"
+	  Labels		  [-1, 0]
+	  SrcBlock		  "Rate"
+	  SrcPort		  1
+	  DstBlock		  "Mux3"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "Embedded\nMATLAB Function"
+	  SrcPort		  1
+	  DstBlock		  "Chart"
+	  DstPort		  3
+	}
+	Line {
+	  SrcBlock		  "Embedded\nMATLAB Function"
+	  SrcPort		  2
+	  DstBlock		  "Chart"
+	  DstPort		  4
+	}
+	Line {
+	  SrcBlock		  "Embedded\nMATLAB Function"
+	  SrcPort		  3
+	  DstBlock		  "Chart"
+	  DstPort		  5
+	}
+	Line {
+	  SrcBlock		  "Embedded\nMATLAB Function"
+	  SrcPort		  4
+	  DstBlock		  "Chart"
+	  DstPort		  6
+	}
+	Line {
+	  SrcBlock		  "Embedded\nMATLAB Function"
+	  SrcPort		  5
+	  DstBlock		  "Chart"
+	  DstPort		  7
+	}
+	Line {
+	  SrcBlock		  "Single Jet Accel"
+	  SrcPort		  1
+	  DstBlock		  "Embedded\nMATLAB Function"
+	  DstPort		  4
+	}
+	Line {
+	  SrcBlock		  "Coast Parabola Accel"
+	  SrcPort		  1
+	  DstBlock		  "Embedded\nMATLAB Function"
+	  DstPort		  5
+	}
+	Line {
+	  SrcBlock		  "Jets"
+	  SrcPort		  1
+	  Points		  [50, 0]
+	  Branch {
+	    Points		    [0, -100]
+	    DstBlock		    "Chart"
+	    DstPort		    1
+	  }
+	  Branch {
+	    DstBlock		    "Embedded\nMATLAB Function"
+	    DstPort		    2
+	  }
+	}
+	Line {
+	  SrcBlock		  "Dead Band"
+	  SrcPort		  1
+	  DstBlock		  "Embedded\nMATLAB Function"
+	  DstPort		  3
+	}
+	Line {
+	  Name			  "Enable"
+	  Labels		  [0, 1]
+	  SrcBlock		  "Chart"
+	  SrcPort		  2
+	  DstBlock		  "Counter"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "Counter"
+	  SrcPort		  1
+	  DstBlock		  "Jet\nCommand"
+	  DstPort		  1
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Euler Angles\n(Yaw Roll Pitch)\nfrom Quaternions"
+      Ports		      [1, 1]
+      Position		      [320, 198, 385, 242]
+      Orientation	      "left"
+      BackgroundColor	      "lightBlue"
+      MinAlgLoopOccurrences   off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      MaskType		      "Quaternion2Euler"
+      MaskDescription	      "Given the quaternion vector [q1 q2 q3 q4]' = [Q | s ]', the Euler angles are computed using the formulas in the blocks  (look under the mask to see the equations).  The formulation uses the convention that the vector part of q (Q) is the first three elements, and the scalar part (s) is the fourth element."
+      MaskInitialization      "aeroicon('aeroblk');"
+      MaskDisplay	      "port_label('input',1,'q')\nport_label('output',1,' \\psi \\phi \\theta','texmode','on')\n"
+      MaskIconFrame	      on
+      MaskIconOpaque	      on
+      MaskIconRotate	      "none"
+      MaskIconUnits	      "autoscale"
+      System {
+	Name			"Euler Angles\n(Yaw Roll Pitch)\nfrom Quaternions"
+	Location		[286, 332, 1258, 954]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "Quaternion"
+	  Position		  [115, 123, 145, 137]
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  SubSystem
+	  Name			  "Get Phi"
+	  Ports			  [1, 1]
+	  Position		  [250, 62, 305, 98]
+	  NamePlacement		  "alternate"
+	  MinAlgLoopOccurrences	  off
+	  RTWSystemCode		  "Auto"
+	  FunctionWithSeparateData off
+	  Port {
+	    PortNumber		    1
+	    Name		    "Phi (Yaw angle)"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  System {
+	    Name		    "Get Phi"
+	    Location		    [405, 331, 1377, 936]
+	    Open		    off
+	    ModelBrowserVisibility  off
+	    ModelBrowserWidth	    200
+	    ScreenColor		    "white"
+	    PaperOrientation	    "landscape"
+	    PaperPositionMode	    "auto"
+	    PaperType		    "usletter"
+	    PaperUnits		    "inches"
+	    TiledPaperMargins	    [0.500000, 0.500000, 0.500000, 0.500000]
+	    TiledPageScale	    1
+	    ShowPageBoundaries	    off
+	    ZoomFactor		    "100"
+	    Block {
+	      BlockType		      Inport
+	      Name		      "q"
+	      Position		      [40, 188, 70, 202]
+	      IconDisplay	      "Port number"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	    }
+	    Block {
+	      BlockType		      Demux
+	      Name		      "Demux"
+	      Ports		      [1, 4]
+	      Position		      [145, 77, 150, 148]
+	      BackgroundColor	      "black"
+	      ShowName		      off
+	      DisplayOption	      "bar"
+	    }
+	    Block {
+	      BlockType		      Demux
+	      Name		      "Demux1"
+	      Ports		      [1, 4]
+	      Position		      [145, 173, 150, 327]
+	      BackgroundColor	      "black"
+	      ShowName		      off
+	      DisplayOption	      "bar"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "Gain"
+	      Position		      [395, 100, 425, 130]
+	      ShowName		      off
+	      Gain		      "2"
+	      ParameterDataTypeMode   "Inherit via internal rule"
+	      ParameterDataType	      "sfix(16)"
+	      ParameterScaling	      "2^0"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	      SaturateOnIntegerOverflow	off
+	      Port {
+		PortNumber		1
+		Name			"sin(phi)*cos(theta)"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	    }
+	    Block {
+	      BlockType		      Product
+	      Name		      "Product"
+	      Ports		      [2, 1]
+	      Position		      [190, 302, 220, 333]
+	      ShowName		      off
+	      CollapseMode	      "All dimensions"
+	      InputSameDT	      off
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	      SaturateOnIntegerOverflow	off
+	      Port {
+		PortNumber		1
+		Name			"q4^2"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	    }
+	    Block {
+	      BlockType		      Product
+	      Name		      "Product1"
+	      Ports		      [2, 1]
+	      Position		      [190, 97, 220, 128]
+	      ShowName		      off
+	      CollapseMode	      "All dimensions"
+	      InputSameDT	      off
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	      SaturateOnIntegerOverflow	off
+	      Port {
+		PortNumber		1
+		Name			"q2*q3"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	    }
+	    Block {
+	      BlockType		      Product
+	      Name		      "Product2"
+	      Ports		      [2, 1]
+	      Position		      [190, 126, 220, 159]
+	      ShowName		      off
+	      CollapseMode	      "All dimensions"
+	      InputSameDT	      off
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	      SaturateOnIntegerOverflow	off
+	      Port {
+		PortNumber		1
+		Name			"q1*q4"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	    }
+	    Block {
+	      BlockType		      Product
+	      Name		      "Product3"
+	      Ports		      [2, 1]
+	      Position		      [190, 262, 220, 293]
+	      ShowName		      off
+	      CollapseMode	      "All dimensions"
+	      InputSameDT	      off
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	      SaturateOnIntegerOverflow	off
+	      Port {
+		PortNumber		1
+		Name			"q3^2"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	    }
+	    Block {
+	      BlockType		      Product
+	      Name		      "Product4"
+	      Ports		      [2, 1]
+	      Position		      [190, 222, 220, 253]
+	      ShowName		      off
+	      CollapseMode	      "All dimensions"
+	      InputSameDT	      off
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	      SaturateOnIntegerOverflow	off
+	      Port {
+		PortNumber		1
+		Name			"q2^2"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	    }
+	    Block {
+	      BlockType		      Product
+	      Name		      "Product5"
+	      Ports		      [2, 1]
+	      Position		      [190, 182, 220, 213]
+	      ShowName		      off
+	      CollapseMode	      "All dimensions"
+	      InputSameDT	      off
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	      SaturateOnIntegerOverflow	off
+	      Port {
+		PortNumber		1
+		Name			"q1^2"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "Sum"
+	      Ports		      [2, 1]
+	      Position		      [285, 105, 305, 125]
+	      ShowName		      off
+	      IconShape		      "round"
+	      Inputs		      "|++"
+	      CollapseMode	      "All dimensions"
+	      InputSameDT	      off
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	      SaturateOnIntegerOverflow	off
+	      Port {
+		PortNumber		1
+		Name			"(q2 q3 + q1 q4)"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "Sum1"
+	      Ports		      [2, 1]
+	      Position		      [400, 190, 420, 210]
+	      ShowName		      off
+	      IconShape		      "round"
+	      Inputs		      "|-+"
+	      CollapseMode	      "All dimensions"
+	      InputSameDT	      off
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	      SaturateOnIntegerOverflow	off
+	      Port {
+		PortNumber		1
+		Name			"cos(phi)cos(theta)"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "Sum2"
+	      Ports		      [2, 1]
+	      Position		      [275, 190, 295, 210]
+	      ShowName		      off
+	      IconShape		      "round"
+	      Inputs		      "|++"
+	      CollapseMode	      "All dimensions"
+	      InputSameDT	      off
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	      SaturateOnIntegerOverflow	off
+	      Port {
+		PortNumber		1
+		Name			"q1^2 + q2^2"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "Sum3"
+	      Ports		      [2, 1]
+	      Position		      [275, 270, 295, 290]
+	      ShowName		      off
+	      IconShape		      "round"
+	      Inputs		      "|++"
+	      CollapseMode	      "All dimensions"
+	      InputSameDT	      off
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	      SaturateOnIntegerOverflow	off
+	      Port {
+		PortNumber		1
+		Name			"q4^2 + q3^2"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	    }
+	    Block {
+	      BlockType		      Trigonometry
+	      Name		      "Trigonometric\nFunction1"
+	      Ports		      [2, 1]
+	      Position		      [520, 73, 555, 242]
+	      ShowName		      off
+	      Operator		      "atan2"
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "Phi"
+	      Position		      [600, 153, 630, 167]
+	      IconDisplay	      "Port number"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	    }
+	    Line {
+	      SrcBlock		      "Demux"
+	      SrcPort		      1
+	      Points		      [15, 0; 0, 60]
+	      DstBlock		      "Product2"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Demux"
+	      SrcPort		      4
+	      DstBlock		      "Product2"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Demux"
+	      SrcPort		      3
+	      DstBlock		      "Product1"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Demux"
+	      SrcPort		      2
+	      DstBlock		      "Product1"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Trigonometric\nFunction1"
+	      SrcPort		      1
+	      DstBlock		      "Phi"
+	      DstPort		      1
+	    }
+	    Line {
+	      Name		      "cos(phi)cos(theta)"
+	      Labels		      [1, 0]
+	      SrcBlock		      "Sum1"
+	      SrcPort		      1
+	      DstBlock		      "Trigonometric\nFunction1"
+	      DstPort		      2
+	    }
+	    Line {
+	      Name		      "q4^2 + q3^2"
+	      Labels		      [0, 0]
+	      SrcBlock		      "Sum3"
+	      SrcPort		      1
+	      Points		      [110, 0]
+	      DstBlock		      "Sum1"
+	      DstPort		      2
+	    }
+	    Line {
+	      Name		      "q1^2 + q2^2"
+	      Labels		      [0, 0]
+	      SrcBlock		      "Sum2"
+	      SrcPort		      1
+	      DstBlock		      "Sum1"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Demux1"
+	      SrcPort		      4
+	      Points		      [10, 0]
+	      Branch {
+		DstBlock		"Product"
+		DstPort			1
+	      }
+	      Branch {
+		Points			[0, 15]
+		DstBlock		"Product"
+		DstPort			2
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "Demux1"
+	      SrcPort		      3
+	      Points		      [10, 0]
+	      Branch {
+		DstBlock		"Product3"
+		DstPort			1
+	      }
+	      Branch {
+		Points			[0, 15]
+		DstBlock		"Product3"
+		DstPort			2
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "Demux1"
+	      SrcPort		      2
+	      Points		      [10, 0]
+	      Branch {
+		DstBlock		"Product4"
+		DstPort			1
+	      }
+	      Branch {
+		Points			[0, 15]
+		DstBlock		"Product4"
+		DstPort			2
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "Demux1"
+	      SrcPort		      1
+	      Points		      [10, 0]
+	      Branch {
+		DstBlock		"Product5"
+		DstPort			1
+	      }
+	      Branch {
+		Points			[0, 15]
+		DstBlock		"Product5"
+		DstPort			2
+	      }
+	    }
+	    Line {
+	      Name		      "q1^2"
+	      Labels		      [0, 0]
+	      SrcBlock		      "Product5"
+	      SrcPort		      1
+	      DstBlock		      "Sum2"
+	      DstPort		      1
+	    }
+	    Line {
+	      Name		      "q2^2"
+	      Labels		      [0, 0]
+	      SrcBlock		      "Product4"
+	      SrcPort		      1
+	      Points		      [60, 0]
+	      DstBlock		      "Sum2"
+	      DstPort		      2
+	    }
+	    Line {
+	      Name		      "q3^2"
+	      Labels		      [0, 0]
+	      SrcBlock		      "Product3"
+	      SrcPort		      1
+	      DstBlock		      "Sum3"
+	      DstPort		      1
+	    }
+	    Line {
+	      Name		      "q4^2"
+	      Labels		      [0, 0]
+	      SrcBlock		      "Product"
+	      SrcPort		      1
+	      Points		      [60, 0]
+	      DstBlock		      "Sum3"
+	      DstPort		      2
+	    }
+	    Line {
+	      Name		      "q1*q4"
+	      Labels		      [1, 0]
+	      SrcBlock		      "Product2"
+	      SrcPort		      1
+	      Points		      [70, 0]
+	      DstBlock		      "Sum"
+	      DstPort		      2
+	    }
+	    Line {
+	      Name		      "q2*q3"
+	      Labels		      [-1, 1]
+	      SrcBlock		      "Product1"
+	      SrcPort		      1
+	      DstBlock		      "Sum"
+	      DstPort		      1
+	    }
+	    Line {
+	      Name		      "(q2 q3 + q1 q4)"
+	      Labels		      [-1, 1]
+	      SrcBlock		      "Sum"
+	      SrcPort		      1
+	      DstBlock		      "Gain"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "q"
+	      SrcPort		      1
+	      Points		      [30, 0]
+	      Branch {
+		Points			[0, 55]
+		DstBlock		"Demux1"
+		DstPort			1
+	      }
+	      Branch {
+		Points			[0, -80]
+		DstBlock		"Demux"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      Name		      "sin(phi)*cos(theta)"
+	      Labels		      [1, 1]
+	      SrcBlock		      "Gain"
+	      SrcPort		      1
+	      DstBlock		      "Trigonometric\nFunction1"
+	      DstPort		      1
+	    }
+	    Annotation {
+	      Name		      "Compute the Roll angle \\phi"
+	      Position		      [517, 284]
+	      TeXMode		      "on"
+	      FontName		      "Arial"
+	      FontSize		      14
+	      FontWeight	      "bold"
+	    }
+	    Annotation {
+	      Name		      "Uses the fact that:   2 (q_1 q_4 + q_2 q_3) = sin(\\phi)cos(\\theta)\n\nand,  q_4^2 + q_3^2 - q_1^2 - q_2^2   = cos(\\phi)cos(\\theta)\n\nThe angle \\phi is:\n \\phi = tan^{-1}( sin(\\phi)cos(\\theta) /cos(\\phi)cos(\\theta))"
+	      Position		      [510, 348]
+	      TeXMode		      "on"
+	    }
+	  }
+	}
+	Block {
+	  BlockType		  SubSystem
+	  Name			  "Get Psi"
+	  Ports			  [1, 1]
+	  Position		  [250, 163, 305, 197]
+	  NamePlacement		  "alternate"
+	  MinAlgLoopOccurrences	  off
+	  RTWSystemCode		  "Auto"
+	  FunctionWithSeparateData off
+	  Port {
+	    PortNumber		    1
+	    Name		    "Psi (Pitch angle)"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  System {
+	    Name		    "Get Psi"
+	    Location		    [286, 332, 1258, 937]
+	    Open		    off
+	    ModelBrowserVisibility  off
+	    ModelBrowserWidth	    200
+	    ScreenColor		    "white"
+	    PaperOrientation	    "landscape"
+	    PaperPositionMode	    "auto"
+	    PaperType		    "usletter"
+	    PaperUnits		    "inches"
+	    TiledPaperMargins	    [0.500000, 0.500000, 0.500000, 0.500000]
+	    TiledPageScale	    1
+	    ShowPageBoundaries	    off
+	    ZoomFactor		    "100"
+	    Block {
+	      BlockType		      Inport
+	      Name		      "q"
+	      Position		      [70, 123, 100, 137]
+	      IconDisplay	      "Port number"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	    }
+	    Block {
+	      BlockType		      Demux
+	      Name		      "Demux"
+	      Ports		      [1, 4]
+	      Position		      [150, 97, 155, 158]
+	      BackgroundColor	      "black"
+	      ShowName		      off
+	      DisplayOption	      "bar"
+	    }
+	    Block {
+	      BlockType		      Demux
+	      Name		      "Demux1"
+	      Ports		      [1, 4]
+	      Position		      [150, 183, 155, 307]
+	      BackgroundColor	      "black"
+	      ShowName		      off
+	      DisplayOption	      "bar"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "Gain"
+	      Position		      [360, 100, 390, 130]
+	      ShowName		      off
+	      Gain		      "2"
+	      ParameterDataTypeMode   "Inherit via internal rule"
+	      ParameterDataType	      "sfix(16)"
+	      ParameterScaling	      "2^0"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	      SaturateOnIntegerOverflow	off
+	      Port {
+		PortNumber		1
+		Name			"sin(psi)cos(theta)"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	    }
+	    Block {
+	      BlockType		      Product
+	      Name		      "Product"
+	      Ports		      [2, 1]
+	      Position		      [185, 282, 215, 313]
+	      ShowName		      off
+	      CollapseMode	      "All dimensions"
+	      InputSameDT	      off
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	      SaturateOnIntegerOverflow	off
+	      Port {
+		PortNumber		1
+		Name			"q4^2"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	    }
+	    Block {
+	      BlockType		      Product
+	      Name		      "Product1"
+	      Ports		      [2, 1]
+	      Position		      [210, 96, 240, 129]
+	      ShowName		      off
+	      CollapseMode	      "All dimensions"
+	      InputSameDT	      off
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	      SaturateOnIntegerOverflow	off
+	      Port {
+		PortNumber		1
+		Name			"q1 * q2"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	    }
+	    Block {
+	      BlockType		      Product
+	      Name		      "Product2"
+	      Ports		      [2, 1]
+	      Position		      [210, 126, 240, 159]
+	      ShowName		      off
+	      CollapseMode	      "All dimensions"
+	      InputSameDT	      off
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	      SaturateOnIntegerOverflow	off
+	      Port {
+		PortNumber		1
+		Name			"q3 * q4"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	    }
+	    Block {
+	      BlockType		      Product
+	      Name		      "Product3"
+	      Ports		      [2, 1]
+	      Position		      [185, 252, 215, 283]
+	      ShowName		      off
+	      CollapseMode	      "All dimensions"
+	      InputSameDT	      off
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	      SaturateOnIntegerOverflow	off
+	      Port {
+		PortNumber		1
+		Name			"q3^2"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	    }
+	    Block {
+	      BlockType		      Product
+	      Name		      "Product4"
+	      Ports		      [2, 1]
+	      Position		      [185, 222, 215, 253]
+	      ShowName		      off
+	      CollapseMode	      "All dimensions"
+	      InputSameDT	      off
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	      SaturateOnIntegerOverflow	off
+	      Port {
+		PortNumber		1
+		Name			"q2^2"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	    }
+	    Block {
+	      BlockType		      Product
+	      Name		      "Product5"
+	      Ports		      [2, 1]
+	      Position		      [185, 192, 215, 223]
+	      ShowName		      off
+	      CollapseMode	      "All dimensions"
+	      InputSameDT	      off
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	      SaturateOnIntegerOverflow	off
+	      Port {
+		PortNumber		1
+		Name			"q1^2"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "Sum"
+	      Ports		      [2, 1]
+	      Position		      [295, 105, 315, 125]
+	      ShowName		      off
+	      IconShape		      "round"
+	      Inputs		      "|++"
+	      CollapseMode	      "All dimensions"
+	      InputSameDT	      off
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	      SaturateOnIntegerOverflow	off
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "Sum2"
+	      Ports		      [2, 1]
+	      Position		      [295, 200, 315, 220]
+	      ShowName		      off
+	      IconShape		      "round"
+	      Inputs		      "|++"
+	      CollapseMode	      "All dimensions"
+	      InputSameDT	      off
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	      SaturateOnIntegerOverflow	off
+	      Port {
+		PortNumber		1
+		Name			"q1^2+q4^2"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "Sum3"
+	      Ports		      [2, 1]
+	      Position		      [380, 200, 400, 220]
+	      ShowName		      off
+	      IconShape		      "round"
+	      Inputs		      "|+-"
+	      CollapseMode	      "All dimensions"
+	      InputSameDT	      off
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	      SaturateOnIntegerOverflow	off
+	      Port {
+		PortNumber		1
+		Name			"cos(psi)cos(theta)"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "Sum4"
+	      Ports		      [2, 1]
+	      Position		      [265, 230, 285, 250]
+	      ShowName		      off
+	      IconShape		      "round"
+	      Inputs		      "|++"
+	      CollapseMode	      "All dimensions"
+	      InputSameDT	      off
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	      SaturateOnIntegerOverflow	off
+	      Port {
+		PortNumber		1
+		Name			"q2^2+q3^2"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	    }
+	    Block {
+	      BlockType		      Trigonometry
+	      Name		      "Trigonometric\nFunction3"
+	      Ports		      [2, 1]
+	      Position		      [495, 65, 525, 260]
+	      ShowName		      off
+	      Operator		      "atan2"
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "Psi"
+	      Position		      [550, 158, 580, 172]
+	      IconDisplay	      "Port number"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	    }
+	    Line {
+	      Name		      "q3^2"
+	      Labels		      [0, 0]
+	      SrcBlock		      "Product3"
+	      SrcPort		      1
+	      Points		      [55, 0]
+	      DstBlock		      "Sum4"
+	      DstPort		      2
+	    }
+	    Line {
+	      Name		      "q2^2"
+	      Labels		      [0, 0]
+	      SrcBlock		      "Product4"
+	      SrcPort		      1
+	      DstBlock		      "Sum4"
+	      DstPort		      1
+	    }
+	    Line {
+	      Name		      "q4^2"
+	      Labels		      [0, 0]
+	      SrcBlock		      "Product"
+	      SrcPort		      1
+	      Points		      [85, 0]
+	      DstBlock		      "Sum2"
+	      DstPort		      2
+	    }
+	    Line {
+	      Name		      "q1^2"
+	      Labels		      [0, 0]
+	      SrcBlock		      "Product5"
+	      SrcPort		      1
+	      DstBlock		      "Sum2"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Demux"
+	      SrcPort		      4
+	      DstBlock		      "Product2"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Demux"
+	      SrcPort		      3
+	      DstBlock		      "Product2"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Demux"
+	      SrcPort		      2
+	      DstBlock		      "Product1"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Demux"
+	      SrcPort		      1
+	      DstBlock		      "Product1"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Trigonometric\nFunction3"
+	      SrcPort		      1
+	      DstBlock		      "Psi"
+	      DstPort		      1
+	    }
+	    Line {
+	      Name		      "cos(psi)cos(theta)"
+	      Labels		      [-1, 0]
+	      SrcBlock		      "Sum3"
+	      SrcPort		      1
+	      DstBlock		      "Trigonometric\nFunction3"
+	      DstPort		      2
+	    }
+	    Line {
+	      Name		      "q1^2+q4^2"
+	      Labels		      [1, 0]
+	      SrcBlock		      "Sum2"
+	      SrcPort		      1
+	      DstBlock		      "Sum3"
+	      DstPort		      1
+	    }
+	    Line {
+	      Name		      "q2^2+q3^2"
+	      Labels		      [1, 1]
+	      SrcBlock		      "Sum4"
+	      SrcPort		      1
+	      Points		      [100, 0]
+	      DstBlock		      "Sum3"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Demux1"
+	      SrcPort		      4
+	      Points		      [10, 0]
+	      Branch {
+		DstBlock		"Product"
+		DstPort			2
+	      }
+	      Branch {
+		DstBlock		"Product"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "Demux1"
+	      SrcPort		      3
+	      Points		      [10, 0]
+	      Branch {
+		DstBlock		"Product3"
+		DstPort			2
+	      }
+	      Branch {
+		DstBlock		"Product3"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "Demux1"
+	      SrcPort		      2
+	      Points		      [10, 0]
+	      Branch {
+		DstBlock		"Product4"
+		DstPort			2
+	      }
+	      Branch {
+		DstBlock		"Product4"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "Demux1"
+	      SrcPort		      1
+	      Points		      [10, 0]
+	      Branch {
+		DstBlock		"Product5"
+		DstPort			2
+	      }
+	      Branch {
+		DstBlock		"Product5"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      Name		      "q1 * q2"
+	      Labels		      [1, 0]
+	      SrcBlock		      "Product1"
+	      SrcPort		      1
+	      DstBlock		      "Sum"
+	      DstPort		      1
+	    }
+	    Line {
+	      Name		      "q3 * q4"
+	      Labels		      [0, 0]
+	      SrcBlock		      "Product2"
+	      SrcPort		      1
+	      Points		      [60, 0]
+	      DstBlock		      "Sum"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Sum"
+	      SrcPort		      1
+	      DstBlock		      "Gain"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "q"
+	      SrcPort		      1
+	      Points		      [15, 0]
+	      Branch {
+		Points			[0, 115]
+		DstBlock		"Demux1"
+		DstPort			1
+	      }
+	      Branch {
+		DstBlock		"Demux"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      Name		      "sin(psi)cos(theta)"
+	      Labels		      [0, 1]
+	      SrcBlock		      "Gain"
+	      SrcPort		      1
+	      DstBlock		      "Trigonometric\nFunction3"
+	      DstPort		      1
+	    }
+	    Annotation {
+	      Name		      "Compute the Yaw angle \\psi :"
+	      Position		      [492, 294]
+	      TeXMode		      "on"
+	      FontName		      "Arial"
+	      FontSize		      14
+	      FontWeight	      "bold"
+	    }
+	    Annotation {
+	      Name		      "Uses the fact that:   q_1 q_2 + q_3 q_4 = sin(\\psi)cos(\\theta)\n\nand, q_1^2 + q_4^2 - q_2^2 - q_3^2 = cos(\\psi)cos(\\theta)\n\nThe angle \\psi is:\n \\psi = tan^{-1}( sin(\\psi)cos(\\theta) /cos(\\psi)cos(\\theta) )"
+	      Position		      [490, 358]
+	      TeXMode		      "on"
+	    }
+	  }
+	}
+	Block {
+	  BlockType		  SubSystem
+	  Name			  "Get Theta"
+	  Ports			  [1, 1]
+	  Position		  [250, 113, 305, 147]
+	  NamePlacement		  "alternate"
+	  MinAlgLoopOccurrences	  off
+	  RTWSystemCode		  "Auto"
+	  FunctionWithSeparateData off
+	  Port {
+	    PortNumber		    1
+	    Name		    "Theta (Roll angle)"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  System {
+	    Name		    "Get Theta"
+	    Location		    [286, 332, 1258, 937]
+	    Open		    off
+	    ModelBrowserVisibility  off
+	    ModelBrowserWidth	    200
+	    ScreenColor		    "white"
+	    PaperOrientation	    "landscape"
+	    PaperPositionMode	    "auto"
+	    PaperType		    "usletter"
+	    PaperUnits		    "inches"
+	    TiledPaperMargins	    [0.500000, 0.500000, 0.500000, 0.500000]
+	    TiledPageScale	    1
+	    ShowPageBoundaries	    off
+	    ZoomFactor		    "100"
+	    Block {
+	      BlockType		      Inport
+	      Name		      "q"
+	      Position		      [20, 73, 50, 87]
+	      IconDisplay	      "Port number"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	    }
+	    Block {
+	      BlockType		      Demux
+	      Name		      "Demux"
+	      Ports		      [1, 4]
+	      Position		      [80, 35, 85, 125]
+	      BackgroundColor	      "black"
+	      ShowName		      off
+	      DisplayOption	      "bar"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "Gain"
+	      Position		      [295, 45, 325, 75]
+	      ShowName		      off
+	      Gain		      "2"
+	      ParameterDataTypeMode   "Inherit via internal rule"
+	      ParameterDataType	      "sfix(16)"
+	      ParameterScaling	      "2^0"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	      SaturateOnIntegerOverflow	off
+	      Port {
+		PortNumber		1
+		Name			"sin(Theta)"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	    }
+	    Block {
+	      BlockType		      Product
+	      Name		      "Product1"
+	      Ports		      [2, 1]
+	      Position		      [165, 43, 195, 72]
+	      ShowName		      off
+	      CollapseMode	      "All dimensions"
+	      InputSameDT	      off
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	      SaturateOnIntegerOverflow	off
+	      Port {
+		PortNumber		1
+		Name			"q1*q3"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	    }
+	    Block {
+	      BlockType		      Product
+	      Name		      "Product2"
+	      Ports		      [2, 1]
+	      Position		      [165, 86, 195, 119]
+	      ShowName		      off
+	      CollapseMode	      "All dimensions"
+	      InputSameDT	      off
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	      SaturateOnIntegerOverflow	off
+	      Port {
+		PortNumber		1
+		Name			"q2*q4"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "Sum"
+	      Ports		      [2, 1]
+	      Position		      [245, 50, 265, 70]
+	      ShowName		      off
+	      IconShape		      "round"
+	      Inputs		      "|-+"
+	      CollapseMode	      "All dimensions"
+	      InputSameDT	      off
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	      SaturateOnIntegerOverflow	off
+	    }
+	    Block {
+	      BlockType		      Trigonometry
+	      Name		      "Trigonometric\nFunction2"
+	      Ports		      [1, 1]
+	      Position		      [385, 45, 420, 75]
+	      ShowName		      off
+	      Operator		      "asin"
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "Theta"
+	      Position		      [455, 53, 485, 67]
+	      IconDisplay	      "Port number"
+	      OutDataType	      "sfix(16)"
+	      OutScaling	      "2^0"
+	    }
+	    Line {
+	      SrcBlock		      "Trigonometric\nFunction2"
+	      SrcPort		      1
+	      DstBlock		      "Theta"
+	      DstPort		      1
+	    }
+	    Line {
+	      Name		      "sin(Theta)"
+	      Labels		      [0, 0]
+	      SrcBlock		      "Gain"
+	      SrcPort		      1
+	      DstBlock		      "Trigonometric\nFunction2"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "q"
+	      SrcPort		      1
+	      DstBlock		      "Demux"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Demux"
+	      SrcPort		      1
+	      DstBlock		      "Product1"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Sum"
+	      SrcPort		      1
+	      DstBlock		      "Gain"
+	      DstPort		      1
+	    }
+	    Line {
+	      Name		      "q1*q3"
+	      Labels		      [0, 0]
+	      SrcBlock		      "Product1"
+	      SrcPort		      1
+	      DstBlock		      "Sum"
+	      DstPort		      1
+	    }
+	    Line {
+	      Name		      "q2*q4"
+	      Labels		      [0, 0]
+	      SrcBlock		      "Product2"
+	      SrcPort		      1
+	      Points		      [55, 0]
+	      DstBlock		      "Sum"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Demux"
+	      SrcPort		      4
+	      DstBlock		      "Product2"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Demux"
+	      SrcPort		      2
+	      Points		      [40, 0; 0, 25]
+	      DstBlock		      "Product2"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Demux"
+	      SrcPort		      3
+	      Points		      [50, 0; 0, -25]
+	      DstBlock		      "Product1"
+	      DstPort		      2
+	    }
+	    Annotation {
+	      Name		      "Compute the Pitch angle \\theta :"
+	      Position		      [392, 124]
+	      TeXMode		      "on"
+	      FontName		      "Arial"
+	      FontSize		      14
+	      FontWeight	      "bold"
+	    }
+	    Annotation {
+	      Name		      "Uses the fact that:   2( q_2 q_4 - q_1 q_3  ) = sin(\\theta)\n\nSo the angle \\theta is:\n\n \\theta = sin^{-1}( 2( q_2 q_4 - q_1 q_3 ) ) "
+	      Position		      [390, 178]
+	      TeXMode		      "on"
+	    }
+	  }
+	}
+	Block {
+	  BlockType		  Mux
+	  Name			  "Mux2"
+	  Ports			  [3, 1]
+	  Position		  [435, 52, 440, 208]
+	  ShowName		  off
+	  Inputs		  "3"
+	  DisplayOption		  "bar"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "Yaw Roll Pitch\nEuler Angles"
+	  Position		  [525, 123, 555, 137]
+	  NamePlacement		  "alternate"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	  InitialOutput		  "0"
+	}
+	Line {
+	  Name			  "Psi (Pitch angle)"
+	  Labels		  [0, 0]
+	  SrcBlock		  "Get Psi"
+	  SrcPort		  1
+	  DstBlock		  "Mux2"
+	  DstPort		  3
+	}
+	Line {
+	  Name			  "Theta (Roll angle)"
+	  Labels		  [0, 0]
+	  SrcBlock		  "Get Theta"
+	  SrcPort		  1
+	  DstBlock		  "Mux2"
+	  DstPort		  2
+	}
+	Line {
+	  Name			  "Phi (Yaw angle)"
+	  Labels		  [0, 0]
+	  SrcBlock		  "Get Phi"
+	  SrcPort		  1
+	  DstBlock		  "Mux2"
+	  DstPort		  1
+	}
+	Line {
+	  Labels		  [0, 0]
+	  SrcBlock		  "Mux2"
+	  SrcPort		  1
+	  DstBlock		  "Yaw Roll Pitch\nEuler Angles"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Quaternion"
+	  SrcPort		  1
+	  Points		  [45, 0]
+	  Branch {
+	    DstBlock		    "Get Theta"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 50]
+	    DstBlock		    "Get Psi"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, -50]
+	    DstBlock		    "Get Phi"
+	    DstPort		    1
+	  }
+	}
+	Annotation {
+	  Name			  "Output Vector is:\n Yaw \\Psi\nRoll \\Phi\nPitch \\Theta"
+	  Position		  [541, 202]
+	  TeXMode		  "on"
+	  FontName		  "Arial"
+	  FontSize		  12
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Quaternion and Spacecraft \nRotational Dynamics"
+      Ports		      [4, 2]
+      Position		      [90, 190, 235, 295]
+      BackgroundColor	      "magenta"
+      DropShadow	      on
+      NamePlacement	      "alternate"
+      MinAlgLoopOccurrences   off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      System {
+	Name			"Quaternion and Spacecraft \nRotational Dynamics"
+	Location		[286, 332, 1258, 954]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"70"
+	Block {
+	  BlockType		  Inport
+	  Name			  "Inertia J "
+	  Position		  [627, 215, 653, 230]
+	  Orientation		  "down"
+	  BackgroundColor	  "cyan"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "omega"
+	  Position		  [65, 283, 95, 297]
+	  BackgroundColor	  "cyan"
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Input Jet\nTorque"
+	  Position		  [562, 335, 588, 350]
+	  Orientation		  "up"
+	  BackgroundColor	  "cyan"
+	  NamePlacement		  "alternate"
+	  Port			  "3"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "q"
+	  Position		  [270, 498, 300, 512]
+	  BackgroundColor	  "lightBlue"
+	  Port			  "4"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "3x3 cross product1"
+	  Ports			  [2, 1]
+	  Position		  [405, 151, 465, 249]
+	  BackgroundColor	  "cyan"
+	  ShowName		  off
+	  SourceBlock		  "aerospace/Axes\nTransformations/3x3 cross product"
+	  SourceType		  "Cross Product"
+	  ShowPortLabels	  "none"
+	  SystemSampleTime	  "-1"
+	  FunctionWithSeparateData "off"
+	  RTWMemSecFuncInitTerm	  "Inherit from model"
+	  RTWMemSecFuncExecute	  "Inherit from model"
+	  RTWMemSecDataConstants  "Inherit from model"
+	  RTWMemSecDataInternal	  "Inherit from model"
+	  RTWMemSecDataParameters "Inherit from model"
+	}
+	Block {
+	  BlockType		  Gain
+	  Name			  "Gain2"
+	  Position		  [710, 584, 750, 616]
+	  BackgroundColor	  "lightBlue"
+	  ShowName		  off
+	  Gain			  "-1"
+	  ParameterDataType	  "sfix(16)"
+	  ParameterScaling	  "2^0"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Gain
+	  Name			  "Gain3"
+	  Position		  [835, 543, 875, 577]
+	  BackgroundColor	  "lightBlue"
+	  ShowName		  off
+	  Gain			  "0.5"
+	  ParameterDataType	  "sfix(16)"
+	  ParameterScaling	  "2^0"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  InportShadow
+	  Name			  "Inertia J"
+	  Position		  [170, 203, 200, 217]
+	  BackgroundColor	  "cyan"
+	  Port			  "1"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	  LatchByDelayingOutsideSignal off
+	  LatchByCopyingInsideSignal off
+	}
+	Block {
+	  BlockType		  Mux
+	  Name			  "Mux1"
+	  Ports			  [2, 1]
+	  Position		  [800, 541, 805, 579]
+	  BackgroundColor	  "lightBlue"
+	  ShowName		  off
+	  Inputs		  "2"
+	  DisplayOption		  "bar"
+	}
+	Block {
+	  BlockType		  Product
+	  Name			  "Product1"
+	  Ports			  [2, 1]
+	  Position		  [245, 193, 285, 257]
+	  BackgroundColor	  "cyan"
+	  Multiplication	  "Matrix(*)"
+	  CollapseMode		  "All dimensions"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	  RndMeth		  "Floor"
+	  Port {
+	    PortNumber		    1
+	    Name		    "J omega\n( angular momentum H)"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Product
+	  Name			  "Product2"
+	  Ports			  [2, 1]
+	  Position		  [655, 253, 700, 302]
+	  BackgroundColor	  "cyan"
+	  Inputs		  "/*"
+	  Multiplication	  "Matrix(*)"
+	  CollapseMode		  "All dimensions"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	  RndMeth		  "Floor"
+	}
+	Block {
+	  BlockType		  Product
+	  Name			  "Product3"
+	  Ports			  [2, 1]
+	  Position		  [585, 416, 625, 489]
+	  BackgroundColor	  "lightBlue"
+	  NamePlacement		  "alternate"
+	  Inputs		  "**"
+	  CollapseMode		  "All dimensions"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	  RndMeth		  "Floor"
+	}
+	Block {
+	  BlockType		  Selector
+	  Name			  "Selector1"
+	  Ports			  [1, 1]
+	  Position		  [400, 487, 440, 523]
+	  BackgroundColor	  "lightBlue"
+	  ShowName		  off
+	  InputPortWidth	  "4"
+	  IndexOptions		  "Index vector (dialog)"
+	  Indices		  "[1:3]"
+	  OutputSizes		  "1"
+	  Port {
+	    PortNumber		    1
+	    Name		    "Extract  \"q\""
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Selector
+	  Name			  "Selector3"
+	  Ports			  [1, 1]
+	  Position		  [400, 453, 440, 487]
+	  BackgroundColor	  "lightBlue"
+	  ShowName		  off
+	  InputPortWidth	  "4"
+	  IndexOptions		  "Index vector (dialog)"
+	  Indices		  "4"
+	  OutputSizes		  "1"
+	  Port {
+	    PortNumber		    1
+	    Name		    "Extract  \"s\""
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Sum
+	  Name			  "Sum3"
+	  Ports			  [2, 1]
+	  Position		  [495, 280, 515, 300]
+	  BackgroundColor	  "cyan"
+	  ShowName		  off
+	  IconShape		  "round"
+	  Inputs		  "--|"
+	  CollapseMode		  "All dimensions"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Sum
+	  Name			  "Sum4"
+	  Ports			  [2, 1]
+	  Position		  [565, 280, 585, 300]
+	  BackgroundColor	  "cyan"
+	  ShowName		  off
+	  IconShape		  "round"
+	  Inputs		  "|++"
+	  CollapseMode		  "All dimensions"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Sum
+	  Name			  "Sum5"
+	  Ports			  [2, 1]
+	  Position		  [730, 510, 750, 530]
+	  BackgroundColor	  "lightBlue"
+	  ShowName		  off
+	  IconShape		  "round"
+	  Inputs		  "++|"
+	  CollapseMode		  "All dimensions"
+	  InputSameDT		  off
+	  OutDataTypeMode	  "Inherit via internal rule"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "q (dot) omega"
+	  Ports			  [2, 1]
+	  Position		  [650, 581, 680, 614]
+	  BackgroundColor	  "lightBlue"
+	  SourceBlock		  "simulink/Math\nOperations/Dot Product"
+	  SourceType		  "Dot Product"
+	  InputSameDT		  "on"
+	  OutputDataTypeScalingMode "Inherit via internal rule"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^-10"
+	  LockScale		  "off"
+	  RndMeth		  "Floor"
+	  DoSatur		  "off"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "q cross omega"
+	  Ports			  [2, 1]
+	  Position		  [640, 491, 685, 544]
+	  BackgroundColor	  "lightBlue"
+	  SourceBlock		  "aerospace/Axes\nTransformations/3x3 cross product"
+	  SourceType		  "Cross Product"
+	  ShowPortLabels	  "none"
+	  SystemSampleTime	  "-1"
+	  FunctionWithSeparateData "off"
+	  RTWMemSecFuncInitTerm	  "Inherit from model"
+	  RTWMemSecFuncExecute	  "Inherit from model"
+	  RTWMemSecDataConstants  "Inherit from model"
+	  RTWMemSecDataInternal	  "Inherit from model"
+	  RTWMemSecDataParameters "Inherit from model"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "Body Angular\nAccel"
+	  Position		  [805, 273, 835, 287]
+	  BackgroundColor	  "cyan"
+	  NamePlacement		  "alternate"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	  InitialOutput		  "Sys.Airframe.EOM.Rotation.wdot_bwrti_b.Val"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "dq/dt"
+	  Position		  [920, 553, 950, 567]
+	  BackgroundColor	  "lightBlue"
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	  InitialOutput		  "Sys.Airframe.EOM.Rotation.qdot_i2b.Val"
+	}
+	Line {
+	  SrcBlock		  "omega"
+	  SrcPort		  1
+	  Points		  [0, 0; 40, 0]
+	  Branch {
+	    Points		    [0, 0]
+	    Branch {
+	      DstBlock		      "Sum3"
+	      DstPort		      2
+	    }
+	    Branch {
+	      Points		      [0, -50]
+	      Branch {
+		DstBlock		"Product1"
+		DstPort			2
+	      }
+	      Branch {
+		Points			[0, -65]
+		DstBlock		"3x3 cross product1"
+		DstPort			1
+	      }
+	    }
+	  }
+	  Branch {
+	    Points		    [0, 145]
+	    Branch {
+	      DstBlock		      "Product3"
+	      DstPort		      1
+	    }
+	    Branch {
+	      Points		      [0, 170; 415, 0]
+	      Branch {
+		DstBlock		"q (dot) omega"
+		DstPort			2
+	      }
+	      Branch {
+		Points			[0, -75]
+		DstBlock		"q cross omega"
+		DstPort			2
+	      }
+	    }
+	  }
+	}
+	Line {
+	  Name			  "J omega\n( angular momentum H)"
+	  Labels		  [-1, 1]
+	  SrcBlock		  "Product1"
+	  SrcPort		  1
+	  DstBlock		  "3x3 cross product1"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "q"
+	  SrcPort		  1
+	  Points		  [0, 0; 45, 0]
+	  Branch {
+	    Points		    [0, -35]
+	    DstBlock		    "Selector3"
+	    DstPort		    1
+	  }
+	  Branch {
+	    DstBlock		    "Selector1"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  Name			  "Extract  \"s\""
+	  Labels		  [1, 0]
+	  SrcBlock		  "Selector3"
+	  SrcPort		  1
+	  DstBlock		  "Product3"
+	  DstPort		  2
+	}
+	Line {
+	  Name			  "Extract  \"q\""
+	  Labels		  [1, 0]
+	  SrcBlock		  "Selector1"
+	  SrcPort		  1
+	  Points		  [85, 0]
+	  Branch {
+	    DstBlock		    "q cross omega"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 85]
+	    DstBlock		    "q (dot) omega"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "Product3"
+	  SrcPort		  1
+	  Points		  [110, 0]
+	  DstBlock		  "Sum5"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "q cross omega"
+	  SrcPort		  1
+	  DstBlock		  "Sum5"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "q (dot) omega"
+	  SrcPort		  1
+	  DstBlock		  "Gain2"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Sum5"
+	  SrcPort		  1
+	  Points		  [30, 0]
+	  DstBlock		  "Mux1"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Gain2"
+	  SrcPort		  1
+	  Points		  [30, 0]
+	  DstBlock		  "Mux1"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "Mux1"
+	  SrcPort		  1
+	  DstBlock		  "Gain3"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Gain3"
+	  SrcPort		  1
+	  Points		  [0, 0]
+	  DstBlock		  "dq/dt"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Inertia J "
+	  SrcPort		  1
+	  DstBlock		  "Product2"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "3x3 cross product1"
+	  SrcPort		  1
+	  Points		  [35, 0]
+	  DstBlock		  "Sum3"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Inertia J"
+	  SrcPort		  1
+	  DstBlock		  "Product1"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Product2"
+	  SrcPort		  1
+	  DstBlock		  "Body Angular\nAccel"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Sum3"
+	  SrcPort		  1
+	  DstBlock		  "Sum4"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Input Jet\nTorque"
+	  SrcPort		  1
+	  DstBlock		  "Sum4"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "Sum4"
+	  SrcPort		  1
+	  DstBlock		  "Product2"
+	  DstPort		  2
+	}
+	Annotation {
+	  Name			  "{\\bf{\\itThis section of the block implements the equation:}}\n\n^{\\bf{d\\omega}}/_{\\itdt} = {\\bf{\\it J^{ - 1}}} [{\\it {\\bf - H X \\omega}} +{\\bf{\\itMomentum_{extl}}} ]"
+	  Position		  [531, 100]
+	  TeXMode		  "on"
+	  FontName		  "Arial"
+	  FontSize		  16
+	}
+	Annotation {
+	  Name			  "\n{\\bf{\\itThis section implements the quarternian equations.}}\n\n {{^{d{\\bf\\itq_1}}}}/_{\\itdt} = 1/2 [ {\\bf{\\itq_1} X {\\omega}} + s {\\bf {\\omega}} ]\nand\n\n^{ds}/_{dt}  =  -1/2 {\\bf{\\omega}^T} {\\it{\\bfq_1}}\n\n  To insure that the quaternian vector has a unit norm, {\\bf||q||} must be calculated at each\n   step and {\\bfq} must be divided by this norm to insure that the quaternion\nvector has unit norm at the time t.  \n\nThis is done where {{^{d{\\bf\\itq_1}}}}/_{\\itdt} is integrated."
+	  Position		  [548, 765]
+	  TeXMode		  "on"
+	  FontName		  "Arial"
+	  FontSize		  14
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Vectorizable\nDigital Derivative"
+      Ports		      [1, 1]
+      Position		      [190, 344, 325, 416]
+      BackgroundColor	      "yellow"
+      NamePlacement	      "alternate"
+      FontName		      "Arial"
+      FontWeight	      "bold"
+      MinAlgLoopOccurrences   off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      MaskPromptString	      "Sample Time"
+      MaskStyleString	      "edit"
+      MaskTunableValueString  "on"
+      MaskEnableString	      "on"
+      MaskVisibilityString    "on"
+      MaskToolTipString	      "on"
+      MaskVariables	      "delt=@1;"
+      MaskDisplay	      "text(0.2, 0.75,'Digital Derivative')\ntext(0.28, 0.9,'Vectorizable')"
+      MaskIconFrame	      on
+      MaskIconOpaque	      off
+      MaskIconRotate	      "none"
+      MaskIconUnits	      "normalized"
+      System {
+	Name			"Vectorizable\nDigital Derivative"
+	Location		[411, 626, 924, 817]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "Attitudes"
+	  Position		  [25, 38, 55, 52]
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Block {
+	  BlockType		  Gain
+	  Name			  "Gain"
+	  Position		  [290, 26, 345, 64]
+	  Gain			  "1/delt"
+	  ParameterDataTypeMode	  "Inherit via internal rule"
+	  ParameterDataType	  "sfix(16)"
+	  ParameterScaling	  "2^0"
+	  OutDataTypeMode	  "Inherit via internal rule"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	  SaturateOnIntegerOverflow off
+	}
+	Block {
+	  BlockType		  Sum
+	  Name			  "Sum1"
+	  Ports			  [2, 1]
+	  Position		  [230, 35, 250, 55]
+	  ShowName		  off
+	  IconShape		  "round"
+	  Inputs		  "|+-"
+	  CollapseMode		  "All dimensions"
+	  InputSameDT		  off
+	  OutDataTypeMode	  "Inherit via internal rule"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	  SaturateOnIntegerOverflow off
+	}
+	Block {
+	  BlockType		  UnitDelay
+	  Name			  "Unit Delay"
+	  Position		  [140, 88, 175, 122]
+	  SampleTime		  "delt"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "Rates"
+	  Position		  [390, 38, 420, 52]
+	  IconDisplay		  "Port number"
+	  OutDataType		  "sfix(16)"
+	  OutScaling		  "2^0"
+	}
+	Line {
+	  SrcBlock		  "Gain"
+	  SrcPort		  1
+	  DstBlock		  "Rates"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Sum1"
+	  SrcPort		  1
+	  DstBlock		  "Gain"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Attitudes"
+	  SrcPort		  1
+	  Points		  [30, 0]
+	  Branch {
+	    Points		    [0, 60]
+	    DstBlock		    "Unit Delay"
+	    DstPort		    1
+	  }
+	  Branch {
+	    DstBlock		    "Sum1"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "Unit Delay"
+	  SrcPort		  1
+	  Points		  [60, 0]
+	  DstBlock		  "Sum1"
+	  DstPort		  2
+	}
+      }
+    }
+    Annotation {
+      Name		      "The Blocks Created in Chapter 3 Have Been\n Assembled into this Library "
+      Position		      [239, 45]
+      DropShadow	      on
+      FontName		      "Arial"
+      FontSize		      14
+      FontWeight	      "bold"
+      FontAngle		      "italic"
+    }
+  }
+}
+# Finite State Machines
+#
+#    Stateflow Version 6.7 (R2007b) dated Aug  7 2007, 16:48:14
+#
+#
+
+
+Stateflow {
+  machine {
+    id			    1
+    name		    "LMdap_Library_NCS"
+    created		    "03-Jun-1999 13:37:08"
+    isLibrary		    1
+    firstTarget		    67
+    sfVersion		    67014000.000001
+    sfDemoChecksum	    [3655293784 3158054364 3061971918 166991005]
+  }
+  chart {
+    id			    2
+    name		    "Control Laws /Chart"
+    windowPosition	    [941.25 41.25 730.5 519.75]
+    viewLimits		    [0 1020.882 15.251 734.104]
+    zoomFactor		    1.486
+    screen		    [1 1 1280 1024 1.333333333333333]
+    treeNode		    [0 3 0 0]
+    firstTransition	    13
+    firstJunction	    11
+    viewObj		    2
+    machine		    1
+    toolbarMode		    LIBRARY_TOOLBAR
+    subviewS {
+      y1		      15.251
+      zoomFactor	      1.486
+    }
+    decomposition	    CLUSTER_CHART
+    firstData		    36
+    updateMethod	    DISCRETE
+    sampleTime		    "delt"
+    chartFileNumber	    5
+  }
+  state {
+    id			    3
+    labelString		    "Wait_for_stable_rate"
+    position		    [83.525 93.999 153.009 50.315]
+    fontSize		    14
+    arrowSize		    16.511
+    chart		    2
+    treeNode		    [2 0 0 4]
+    subviewer		    2
+    subviewS {
+      pos		      [0 0 0 0]
+      fontSize		      2
+    }
+    type		    OR_STATE
+    decomposition	    CLUSTER_STATE
+  }
+  state {
+    id			    4
+    labelString		    "Start"
+    position		    [511.941 154.84 126.031 94.794]
+    fontSize		    14
+    arrowSize		    11.145
+    chart		    2
+    treeNode		    [2 0 3 5]
+    subviewer		    2
+    subviewS {
+      pos		      [0 0 0 0]
+      fontSize		      2
+    }
+    type		    OR_STATE
+    decomposition	    CLUSTER_STATE
+  }
+  state {
+    id			    5
+    labelString		    "Fire_region_1\nen: jets=-Nofjets;\nton=tjcalc+tjcalc1;"
+    position		    [327.51 329.367 138.909 60.375]
+    fontSize		    14
+    arrowSize		    16.511
+    chart		    2
+    treeNode		    [2 0 4 6]
+    subviewer		    2
+    subviewS {
+      pos		      [0 0 0 0]
+      fontSize		      2
+    }
+    type		    OR_STATE
+    decomposition	    CLUSTER_STATE
+  }
+  state {
+    id			    6
+    labelString		    "Coast_region_2\nen: jets=0;\nton=0;\nenable=0;"
+    position		    [751.507 342.931 113.217 73.567]
+    fontSize		    14
+    arrowSize		    16.511
+    chart		    2
+    treeNode		    [2 0 5 7]
+    subviewer		    2
+    subviewS {
+      pos		      [0 0 0 0]
+      fontSize		      2
+    }
+    type		    OR_STATE
+    decomposition	    CLUSTER_STATE
+  }
+  state {
+    id			    7
+    labelString		    "Skip_a_Sample_2\nen:count--;"
+    position		    [482.593 484.99 176.921 38.349]
+    fontSize		    14
+    arrowSize		    8.16
+    chart		    2
+    treeNode		    [2 0 6 8]
+    subviewer		    2
+    subviewS {
+      pos		      [0 0 0 0]
+      fontSize		      2
+    }
+    type		    OR_STATE
+    decomposition	    CLUSTER_STATE
+  }
+  state {
+    id			    8
+    labelString		    "Skip_a_Sample_1\nen:count--;"
+    position		    [83.44 486.573 155.316 41.961]
+    fontSize		    14
+    arrowSize		    8.16
+    chart		    2
+    treeNode		    [2 0 7 9]
+    subviewer		    2
+    subviewS {
+      pos		      [0 0 0 0]
+      fontSize		      2
+    }
+    type		    OR_STATE
+    decomposition	    CLUSTER_STATE
+  }
+  state {
+    id			    9
+    labelString		    "Coast_region_1\nen: jets=0;\nton=0;\nenable=0;"
+    position		    [328.385 579.061 115.934 73.943]
+    fontSize		    14
+    arrowSize		    16.511
+    chart		    2
+    treeNode		    [2 0 8 10]
+    subviewer		    2
+    subviewS {
+      pos		      [0 0 0 0]
+      fontSize		      2
+    }
+    type		    OR_STATE
+    decomposition	    CLUSTER_STATE
+  }
+  state {
+    id			    10
+    labelString		    "Fire_region_2\nen: jets=Nofjets;\nton=tjcalc-tjcalc1;"
+    position		    [739.644 582.184 142.381 61.414]
+    fontSize		    14
+    arrowSize		    16.511
+    chart		    2
+    treeNode		    [2 0 9 0]
+    subviewer		    2
+    subviewS {
+      pos		      [0 0 0 0]
+      fontSize		      2
+    }
+    type		    OR_STATE
+    decomposition	    CLUSTER_STATE
+  }
+  junction {
+    id			    11
+    position		    [280.4678 456.3572 7.8454]
+    arrowSize		    8.966
+    chart		    2
+    linkNode		    [2 0 12]
+    subviewer		    2
+    type		    CONNECTIVE_JUNCTION
+  }
+  junction {
+    id			    12
+    position		    [684.1191 536.3828 7.8454]
+    arrowSize		    8.966
+    chart		    2
+    linkNode		    [2 11 0]
+    subviewer		    2
+    type		    CONNECTIVE_JUNCTION
+  }
+  transition {
+    id			    13
+    labelString		    "[count==0]"
+    labelPosition	    [280.104 57.788 65.724 18.91]
+    fontSize		    14
+    arrowSize		    11.145
+    src {
+      id		      3
+      intersection	      [2 1 0 0.5252 236.535 120.4236 0 0]
+    }
+    dst {
+      id		      4
+      intersection	      [1 0 -1 0.4318 566.3605 154.8403 0 0]
+    }
+    midPoint		    [351.8451 74.2995]
+    chart		    2
+    linkNode		    [2 0 14]
+    dataLimits		    [236.535 569.704 58.521 154.84]
+    subviewer		    2
+    executionOrder	    1
+  }
+  transition {
+    id			    14
+    labelString		    "/count=2;"
+    labelPosition	    [63.106 74.61 57.926 18.91]
+    fontSize		    14
+    arrowSize		    16.511
+    src {
+      intersection	      [0 0 0 0.4625 42.4078 70.0635 0 0]
+    }
+    dst {
+      id		      3
+      intersection	      [1 0 -1 0.3345 134.7124 93.9992 0 0]
+    }
+    midPoint		    [81.7968 68.1506]
+    chart		    2
+    linkNode		    [2 13 15]
+    dataLimits		    [42.408 139.666 64.845 93.999]
+    subviewer		    2
+    executionOrder	    1
+  }
+  transition {
+    id			    15
+    labelString		    "/count--;"
+    labelPosition	    [142.768 180.921 51.242 18.91]
+    fontSize		    14
+    arrowSize		    16.511
+    src {
+      id		      3
+      intersection	      [3 0 1 0.2634 196.2332 144.3137 0 0]
+    }
+    dst {
+      id		      3
+      intersection	      [3 0 1 0.6655 134.7124 144.3137 0 0]
+    }
+    midPoint		    [181.8533 175.42]
+    chart		    2
+    linkNode		    [2 14 16]
+    dataLimits		    [129.759 196.233 144.314 179.794]
+    subviewer		    2
+    executionOrder	    2
+  }
+  transition {
+    id			    16
+    labelString		    "[ (e[1]<0 & Firefct2<0) | (e[1]>0 & Coastfct2>0) ]"
+    labelPosition	    [711.33 153.107 284.06 18.91]
+    fontSize		    14
+    arrowSize		    16.511
+    src {
+      id		      4
+      intersection	      [2 1 0 0.1988 637.9718 173.6868 0 0]
+    }
+    dst {
+      id		      10
+      intersection	      [2 1 0 0.5667 882.025 616.9873 0 0]
+    }
+    midPoint		    [986.943 500.3482]
+    chart		    2
+    linkNode		    [2 15 17]
+    dataLimits		    [637.972 994.737 172.383 621.941]
+    subviewer		    2
+    executionOrder	    1
+  }
+  transition {
+    id			    17
+    labelString		    "[ (e[1]<0 & Coastfct1<=0 & Firefct2>0) ]"
+    labelPosition	    [261.835 161.396 235.046 18.91]
+    fontSize		    14
+    arrowSize		    16.511
+    src {
+      id		      4
+      intersection	      [4 -1 0 0.769 511.9412 176.7346 0 0]
+    }
+    dst {
+      id		      9
+      intersection	      [3 0 1 0.5768 377.4487 653.0038 0 0]
+    }
+    midPoint		    [81.4038 571.0611]
+    chart		    2
+    linkNode		    [2 16 18]
+    dataLimits		    [24.953 511.941 176.735 691.567]
+    subviewer		    2
+    executionOrder	    4
+  }
+  transition {
+    id			    18
+    labelString		    "[ (e[1]>0 & Coastfct2>=0 & Firefct1<0) ]"
+    labelPosition	    [648.968 291.156 235.046 18.91]
+    fontSize		    14
+    arrowSize		    16.511
+    src {
+      id		      4
+      intersection	      [2 1 0 0.5652 637.9718 208.4193 0 0]
+    }
+    dst {
+      id		      6
+      intersection	      [1 0 -1 0.5509 813.8753 342.9314 0 0]
+    }
+    midPoint		    [717.8013 220.2549]
+    chart		    2
+    linkNode		    [2 17 19]
+    dataLimits		    [637.972 818.829 208.419 342.931]
+    subviewer		    2
+    executionOrder	    2
+  }
+  transition {
+    id			    19
+    labelString		    "[ (e[1]>0 & Firefct1>0) | (e[1]<0 & Coastfct1<0) ]"
+    labelPosition	    [249.265 278.195 284.06 18.91]
+    fontSize		    14
+    arrowSize		    16.511
+    src {
+      id		      4
+      intersection	      [4 -1 0 0.3696 511.9412 214.6015 0 0]
+    }
+    dst {
+      id		      5
+      intersection	      [1 0 -1 0.3762 379.7673 329.3671 0 0]
+    }
+    midPoint		    [446.6596 233.8834]
+    chart		    2
+    linkNode		    [2 18 20]
+    dataLimits		    [374.814 511.941 214.602 329.367]
+    subviewer		    2
+    executionOrder	    3
+  }
+  transition {
+    id			    20
+    labelString		    "[e[1]>0 & Firefct1>0]"
+    labelPosition	    [589.328 342.147 122.536 18.91]
+    fontSize		    14
+    arrowSize		    16.511
+    src {
+      id		      6
+      intersection	      [4 -1 0 0.7362 751.5069 362.3349 0 0]
+    }
+    dst {
+      id		      5
+      intersection	      [2 1 0 0.5333 466.4194 361.5667 0 0]
+    }
+    midPoint		    [656.9491 362.1207]
+    chart		    2
+    linkNode		    [2 19 21]
+    dataLimits		    [466.419 751.507 356.613 366.52]
+    subviewer		    2
+    executionOrder	    1
+  }
+  transition {
+    id			    21
+    labelString		    "[count==0]"
+    labelPosition	    [582.373 377.752 65.724 18.91]
+    fontSize		    14
+    arrowSize		    16.511
+    src {
+      id		      7
+      intersection	      [1 0 -1 0.3975 552.9153 484.99 0 0]
+    }
+    dst {
+      id		      6
+      intersection	      [4 -1 0 0.389 751.5069 387.8808 0 0]
+    }
+    midPoint		    [602.8577 415.111]
+    chart		    2
+    linkNode		    [2 20 23]
+    dataLimits		    [552.915 751.507 382.928 484.99]
+    subviewer		    2
+    executionOrder	    1
+  }
+  transition {
+    id			    22
+    labelPosition	    [435.114 395.669 10.026 18.91]
+    fontSize		    14
+    arrowSize		    16.511
+    src {
+      id		      5
+      intersection	      [3 0 1 0.1354 447.6061 389.7417 0 0]
+    }
+    dst {
+      id		      5
+      intersection	      [3 0 1 0.4174 408.4364 389.7417 0 0]
+    }
+    midPoint		    [436.2452 413.9739]
+    chart		    2
+    linkNode		    [2 24 25]
+    dataLimits		    [403.483 447.606 389.742 416.107]
+    subviewer		    2
+    executionOrder	    3
+  }
+  transition {
+    id			    23
+    labelString		    "[ton<2*delt]{enable=1;}"
+    labelPosition	    [165.24 395.69 141.473 18.91]
+    fontSize		    14
+    arrowSize		    8.966
+    src {
+      id		      5
+      intersection	      [3 0 1 0.8171 352.9153 389.7417 0 0]
+    }
+    dst {
+      id		      11
+      intersection	      [0 -0.0627 -0.998 -1 279.9762 448.5272 0 0]
+    }
+    midPoint		    [332.0687 405.3812]
+    chart		    2
+    linkNode		    [2 21 24]
+    dataLimits		    [276.73 352.915 389.742 448.527]
+    subviewer		    2
+    executionOrder	    2
+  }
+  transition {
+    id			    24
+    labelString		    "[e[1]<0 & Coastfct1<=0]"
+    labelPosition	    [395.899 441.789 143.701 18.91]
+    fontSize		    14
+    arrowSize		    16.511
+    src {
+      id		      5
+      intersection	      [3 0 1 0.5403 391.3624 389.7417 0 0]
+    }
+    dst {
+      id		      9
+      intersection	      [1 0 -1 0.5432 391.3624 579.0608 0 0]
+    }
+    midPoint		    [391.3624 450.9887]
+    chart		    2
+    linkNode		    [2 23 22]
+    dataLimits		    [386.409 396.316 389.742 579.061]
+    subviewer		    2
+    executionOrder	    1
+  }
+  transition {
+    id			    25
+    labelString		    "{enable=0;}"
+    labelPosition	    [755.253 496.795 72.407 18.91]
+    fontSize		    14
+    arrowSize		    16.511
+    src {
+      id		      12
+      intersection	      [0 0.6479 -0.7617 -1 689.2024 530.4069 0 0]
+    }
+    dst {
+      id		      6
+      intersection	      [3 0 1 0.5348 804.1811 416.4986 0 0]
+    }
+    midPoint		    [733.6918 507.9745]
+    chart		    2
+    linkNode		    [2 22 26]
+    dataLimits		    [689.202 809.134 416.499 530.407]
+    subviewer		    2
+    executionOrder	    2
+  }
+  transition {
+    id			    26
+    labelString		    "[e[1]>0 & Coastfct2>0]"
+    labelPosition	    [847.181 463.119 135.903 18.91]
+    fontSize		    14
+    arrowSize		    16.511
+    src {
+      id		      10
+      intersection	      [1 0 -1 0.7211 842.3164 582.184 0 0]
+    }
+    dst {
+      id		      6
+      intersection	      [3 0 1 0.1938 842.7859 416.4986 0 0]
+    }
+    midPoint		    [842.4473 529.1573]
+    chart		    2
+    linkNode		    [2 25 27]
+    dataLimits		    [837.833 847.739 416.499 582.184]
+    subviewer		    2
+    executionOrder	    2
+  }
+  transition {
+    id			    27
+    labelString		    "{enable=0;}"
+    labelPosition	    [283.082 498.081 72.407 18.91]
+    fontSize		    14
+    arrowSize		    16.511
+    src {
+      id		      11
+      intersection	      [0 0.9648 0.263 -1 288.037 458.4206 0 0]
+    }
+    dst {
+      id		      9
+      intersection	      [1 0 -1 0.3424 368.0862 579.0608 0 0]
+    }
+    midPoint		    [329.1979 478.1175]
+    chart		    2
+    linkNode		    [2 26 28]
+    dataLimits		    [288.037 373.04 458.421 579.061]
+    subviewer		    2
+    executionOrder	    2
+  }
+  transition {
+    id			    28
+    labelString		    "/ton=ton-delt;"
+    labelPosition	    [624.384 443.256 81.319 18.91]
+    fontSize		    14
+    arrowSize		    8.16
+    src {
+      id		      7
+      intersection	      [1 0 -1 0.7957 623.3677 484.99 0 0]
+    }
+    dst {
+      id		      7
+      intersection	      [1 0 -1 0.5171 574.0841 484.99 0 0]
+    }
+    midPoint		    [619.3503 467.2046]
+    chart		    2
+    linkNode		    [2 27 29]
+    dataLimits		    [571.636 623.368 458.923 484.99]
+    subviewer		    2
+    executionOrder	    2
+  }
+  transition {
+    id			    29
+    labelString		    "[ton>tmin]{count=2;}"
+    labelPosition	    [148.457 440.09 123.65 18.91]
+    fontSize		    14
+    arrowSize		    8.16
+    src {
+      id		      11
+      intersection	      [0 -0.8849 0.4659 -1 273.5257 460.012 0 0]
+    }
+    dst {
+      id		      8
+      intersection	      [1 0 -1 0.4369 151.299 486.5732 0 0]
+    }
+    midPoint		    [223.0767 463.8934]
+    chart		    2
+    linkNode		    [2 28 30]
+    dataLimits		    [148.851 273.526 460.012 486.573]
+    subviewer		    2
+    executionOrder	    1
+  }
+  transition {
+    id			    30
+    labelString		    "[ton>tmin]{count=2;}"
+    labelPosition	    [565.989 560.17 123.65 18.91]
+    fontSize		    14
+    arrowSize		    8.16
+    src {
+      id		      12
+      intersection	      [0 -0.8215 0.5702 -1 677.6741 540.8562 0 0]
+    }
+    dst {
+      id		      7
+      intersection	      [3 0 1 0.609 551.7747 523.3394 0 0]
+    }
+    midPoint		    [626.5955 557.6248]
+    chart		    2
+    linkNode		    [2 29 31]
+    dataLimits		    [549.327 677.674 523.339 558.238]
+    subviewer		    2
+    executionOrder	    1
+  }
+  transition {
+    id			    31
+    labelString		    "/ton=ton-delt;"
+    labelPosition	    [113.395 550.915 81.319 18.91]
+    fontSize		    14
+    arrowSize		    8.16
+    src {
+      id		      8
+      intersection	      [3 0 1 0.3535 183.854 528.534 0 0]
+    }
+    dst {
+      id		      8
+      intersection	      [3 0 1 0.8071 113.4012 528.534 0 0]
+    }
+    midPoint		    [164.2127 546.7906]
+    chart		    2
+    linkNode		    [2 30 32]
+    dataLimits		    [110.953 183.854 528.534 550.976]
+    subviewer		    2
+    executionOrder	    2
+  }
+  transition {
+    id			    32
+    labelString		    "[count==0]"
+    labelPosition	    [245.797 560.855 65.724 18.91]
+    fontSize		    14
+    arrowSize		    16.511
+    src {
+      id		      8
+      intersection	      [3 0 1 0.2321 202.7097 528.534 0 0]
+    }
+    dst {
+      id		      9
+      intersection	      [4 -1 0 0.6544 328.3853 604.6169 0 0]
+    }
+    midPoint		    [223.8029 573.0825]
+    chart		    2
+    linkNode		    [2 31 33]
+    dataLimits		    [202.71 328.385 528.534 609.57]
+    subviewer		    2
+    executionOrder	    1
+  }
+  transition {
+    id			    33
+    labelString		    "[ton<2*delt]{enable=1;}"
+    labelPosition	    [712.526 533.075 141.473 18.91]
+    fontSize		    14
+    arrowSize		    8.966
+    src {
+      id		      10
+      intersection	      [1 0 -1 0.3957 795.9845 582.184 0 0]
+    }
+    dst {
+      id		      12
+      intersection	      [0 0.7304 0.683 -1 689.8493 541.7415 0 0]
+    }
+    midPoint		    [775.1934 562.335]
+    chart		    2
+    linkNode		    [2 32 34]
+    dataLimits		    [689.849 795.985 541.741 582.184]
+    subviewer		    2
+    executionOrder	    1
+  }
+  transition {
+    id			    34
+    labelString		    "[e[1]<0 & Firefct2<0]"
+    labelPosition	    [537.893 621.306 122.536 18.91]
+    fontSize		    14
+    arrowSize		    16.511
+    src {
+      id		      9
+      intersection	      [2 1 0 0.5464 444.3196 619.464 0 0]
+    }
+    dst {
+      id		      10
+      intersection	      [4 -1 0 0.3864 739.6444 619.8661 0 0]
+    }
+    midPoint		    [541.9048 619.5737]
+    chart		    2
+    linkNode		    [2 33 35]
+    dataLimits		    [444.32 739.644 614.913 624.819]
+    subviewer		    2
+    executionOrder	    1
+  }
+  transition {
+    id			    35
+    labelPosition	    [810.996 659.502 10.026 18.91]
+    fontSize		    14
+    arrowSize		    16.511
+    src {
+      id		      10
+      intersection	      [3 0 1 0.2789 842.3164 643.5976 0 0]
+    }
+    dst {
+      id		      10
+      intersection	      [3 0 1 0.6134 794.6936 643.5976 0 0]
+    }
+    midPoint		    [828.2555 670.0837]
+    chart		    2
+    linkNode		    [2 34 0]
+    dataLimits		    [789.74 842.316 643.598 672.627]
+    subviewer		    2
+    executionOrder	    3
+  }
+  data {
+    id			    36
+    name		    "Nofjets"
+    linkNode		    [2 0 37]
+    scope		    INPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+      }
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    37
+    name		    "jets"
+    linkNode		    [2 36 38]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+    debug		    [1]
+  }
+  data {
+    id			    38
+    name		    "e"
+    linkNode		    [2 37 39]
+    scope		    INPUT_DATA
+    machine		    1
+    props {
+      array {
+	size			"2"
+      }
+      type {
+	primitive		SF_DOUBLE_TYPE
+      }
+    }
+    dataType		    "double"
+    debug		    [1]
+  }
+  data {
+    id			    39
+    name		    "enable"
+    linkNode		    [2 38 40]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+    debug		    [1]
+  }
+  data {
+    id			    40
+    name		    "ton"
+    linkNode		    [2 39 41]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+      }
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "double"
+    debug		    [1]
+  }
+  data {
+    id			    41
+    name		    "Firefct1"
+    linkNode		    [2 40 42]
+    scope		    INPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+      }
+    }
+    dataType		    "double"
+    debug		    [1]
+  }
+  data {
+    id			    42
+    name		    "Coastfct1"
+    linkNode		    [2 41 43]
+    scope		    INPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+      }
+    }
+    dataType		    "double"
+    debug		    [1]
+  }
+  data {
+    id			    43
+    name		    "Firefct2"
+    linkNode		    [2 42 44]
+    scope		    INPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+      }
+    }
+    dataType		    "double"
+    debug		    [1]
+  }
+  data {
+    id			    44
+    name		    "Coastfct2"
+    linkNode		    [2 43 45]
+    scope		    INPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+      }
+    }
+    dataType		    "double"
+    debug		    [1]
+  }
+  data {
+    id			    45
+    name		    "tjcalc1"
+    linkNode		    [2 44 46]
+    scope		    INPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+      }
+    }
+    dataType		    "double"
+    debug		    [1]
+  }
+  data {
+    id			    46
+    name		    "tjcalc"
+    linkNode		    [2 45 47]
+    scope		    INPUT_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+      }
+    }
+    dataType		    "double"
+    debug		    [1]
+  }
+  data {
+    id			    47
+    name		    "tmin"
+    linkNode		    [2 46 48]
+    scope		    PARAMETER_DATA
+    initFromWorkspace	    1
+    paramIndexForInitFromWorkspace 1
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+      }
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    48
+    name		    "delt"
+    linkNode		    [2 47 49]
+    scope		    PARAMETER_DATA
+    initFromWorkspace	    1
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+      }
+    }
+    dataType		    "double"
+  }
+  data {
+    id			    49
+    name		    "count"
+    linkNode		    [2 48 0]
+    scope		    LOCAL_DATA
+    machine		    1
+    props {
+      type {
+	primitive		SF_DOUBLE_TYPE
+      }
+    }
+    dataType		    "double"
+    debug		    [1]
+  }
+  instance {
+    id			    50
+    name		    "Control Laws /Chart"
+    machine		    1
+    chart		    2
+  }
+  chart {
+    id			    51
+    name		    "Control Laws /Embedded\nMATLAB Function"
+    windowPosition	    [416.813 194.45 200.25 189.75]
+    viewLimits		    [0 156.75 0 153.75]
+    screen		    [1 1 1280 1024 1.333333333333333]
+    treeNode		    [0 52 0 0]
+    firstTransition	    54
+    firstJunction	    53
+    viewObj		    51
+    machine		    1
+    toolbarMode		    LIBRARY_TOOLBAR
+    decomposition	    CLUSTER_CHART
+    type		    EML_CHART
+    firstData		    55
+    chartFileNumber	    6
+    disableImplicitCasting  1
+    eml {
+      name		      "fcn"
+    }
+  }
+  state {
+    id			    52
+    labelString		    "eML_blk_kernel()"
+    position		    [18 64.5 118 66]
+    fontSize		    12
+    chart		    51
+    treeNode		    [51 0 0 0]
+    superState		    SUBCHART
+    subviewer		    51
+    type		    FUNC_STATE
+    decomposition	    CLUSTER_STATE
+    eml {
+      isEML		      1
+      script		      "function [Firefct1, Coastfct1, Firefct2, Coastfct2, tcalc1, tcalc] = ...\n    fcn(e,Njets,DB,alph,alphs)\n\n\n% Time at full accel for e_dot = 0 (cross the e axis) is tcalc1.\n%    (This time is positive in RHP and negative in the LHP, and\n%    this is accounted for in the calculation of the total on time\n%    in the Stateflow chart).\n% The intersection of the switch curve and the \"on\" trajectory\n%    determines the value of xdot at the switch curve.  This value\n%    divided by the acceleration is the time needed to go from\n%    the e axis crossing to the switch curve (tcalc).  The two times\n%    tcalc and tcalc1 are added together in the State Chart.  \n%    Note that the square plus or minus value are accounted for\n%    in the State Chart (when in the RHP we add  tcalc and tcalc1, \n%    and in the LHP we subtract tcalc1 (which is <0) from \n%    tcalc (>0 always).\n\n%    Constants used in the calculations:\nac        = 2*alphs/(alph+alphs);\n\n%    Changable constants used in the calculation:\naccel     = Njets*alph;\naccels    = Njets*alphs;\n\n%   Evaluate the location in the phase plane w.r.t the 4 parabolas:\nFirefct1  = e(1) -DB +e(2)^2/(2*accel);\nCoastfct1 = e(1) -DB -e(2)^2/(2*accels);\nFirefct2  = e(1) +DB -e(2)^2/(2*accel); \nCoastfct2 = e(1) +DB +e(2)^2/(2*accels);\n\n%   Compute the on time for a jet firing based on phase plane locations:\n\nx1     =   e(1)/accel;    % Scal position for jet on time calc.\nx2     =   e(2)/accel;    % Time at full accel for e_dot = 0.\nx3     =   DB/accel;      % Scale Dead Band for on time calc.\ntcalc1 =   x2;     % Time to reach the e axis from edot.\nu      =  (abs(x1) + x2^2/2 - x3)*ac;\ntcalc  =   sqrt(u*(u>=0));"
+      editorLayout	      "100 M4x1[1401 174 1148 645]"
+    }
+  }
+  junction {
+    id			    53
+    position		    [23.5747 49.5747 7]
+    chart		    51
+    linkNode		    [51 0 0]
+    subviewer		    51
+    type		    CONNECTIVE_JUNCTION
+  }
+  transition {
+    id			    54
+    labelString		    "{eML_blk_kernel();}"
+    labelPosition	    [32.125 19.875 102.544 14.964]
+    fontSize		    12
+    src {
+      intersection	      [0 0 1 0 23.5747 14.625 0 0]
+    }
+    dst {
+      id		      53
+      intersection	      [7 0 -1 -1 23.5747 42.5747 0 0]
+    }
+    midPoint		    [23.5747 24.9468]
+    chart		    51
+    linkNode		    [51 0 0]
+    dataLimits		    [23.575 23.575 14.625 34.575]
+    subviewer		    51
+    drawStyle		    SMART
+    executionOrder	    1
+  }
+  data {
+    id			    55
+    name		    "e"
+    linkNode		    [51 0 56]
+    scope		    INPUT_DATA
+    machine		    1
+    props {
+      array {
+	size			"-1"
+      }
+      type {
+	method			SF_INHERITED_TYPE
+      }
+      complexity	      SF_COMPLEX_INHERITED
+    }
+    dataType		    "inherited"
+    fixptType {
+      slope		      1
+      baseType		      SF_INT16_TYPE
+    }
+    complexity		    SF_COMPLEX_INHERITED
+  }
+  data {
+    id			    56
+    name		    "Njets"
+    linkNode		    [51 55 57]
+    scope		    INPUT_DATA
+    machine		    1
+    props {
+      array {
+	size			"-1"
+      }
+      type {
+	method			SF_INHERITED_TYPE
+	primitive		SF_DOUBLE_TYPE
+	isSigned		1
+	wordLength		"16"
+      }
+      complexity	      SF_COMPLEX_INHERITED
+      frame		      SF_FRAME_INHERITED
+    }
+    dataType		    "inherited"
+    complexity		    SF_COMPLEX_INHERITED
+  }
+  data {
+    id			    57
+    name		    "DB"
+    linkNode		    [51 56 58]
+    scope		    INPUT_DATA
+    machine		    1
+    props {
+      array {
+	size			"-1"
+      }
+      type {
+	method			SF_INHERITED_TYPE
+	primitive		SF_DOUBLE_TYPE
+	isSigned		1
+	wordLength		"16"
+      }
+      complexity	      SF_COMPLEX_INHERITED
+      frame		      SF_FRAME_INHERITED
+    }
+    dataType		    "inherited"
+    complexity		    SF_COMPLEX_INHERITED
+  }
+  data {
+    id			    58
+    name		    "alph"
+    linkNode		    [51 57 59]
+    scope		    INPUT_DATA
+    machine		    1
+    props {
+      array {
+	size			"-1"
+      }
+      type {
+	method			SF_INHERITED_TYPE
+	primitive		SF_DOUBLE_TYPE
+	isSigned		1
+	wordLength		"16"
+      }
+      complexity	      SF_COMPLEX_INHERITED
+      frame		      SF_FRAME_INHERITED
+    }
+    dataType		    "inherited"
+    complexity		    SF_COMPLEX_INHERITED
+  }
+  data {
+    id			    59
+    name		    "alphs"
+    linkNode		    [51 58 60]
+    scope		    INPUT_DATA
+    machine		    1
+    props {
+      array {
+	size			"-1"
+      }
+      type {
+	method			SF_INHERITED_TYPE
+	primitive		SF_DOUBLE_TYPE
+	isSigned		1
+	wordLength		"16"
+      }
+      complexity	      SF_COMPLEX_INHERITED
+      frame		      SF_FRAME_INHERITED
+    }
+    dataType		    "inherited"
+    complexity		    SF_COMPLEX_INHERITED
+  }
+  data {
+    id			    60
+    name		    "Firefct1"
+    linkNode		    [51 59 61]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      array {
+	size			"-1"
+      }
+      type {
+	method			SF_INHERITED_TYPE
+      }
+      complexity	      SF_COMPLEX_INHERITED
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "inherited"
+    fixptType {
+      slope		      1
+      baseType		      SF_INT16_TYPE
+    }
+    complexity		    SF_COMPLEX_INHERITED
+  }
+  data {
+    id			    61
+    name		    "Coastfct1"
+    linkNode		    [51 60 62]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      array {
+	size			"-1"
+      }
+      type {
+	method			SF_INHERITED_TYPE
+	primitive		SF_DOUBLE_TYPE
+	isSigned		1
+	wordLength		"16"
+      }
+      complexity	      SF_COMPLEX_INHERITED
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "inherited"
+    complexity		    SF_COMPLEX_INHERITED
+  }
+  data {
+    id			    62
+    name		    "Firefct2"
+    linkNode		    [51 61 63]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      array {
+	size			"-1"
+      }
+      type {
+	method			SF_INHERITED_TYPE
+	primitive		SF_DOUBLE_TYPE
+	isSigned		1
+	wordLength		"16"
+      }
+      complexity	      SF_COMPLEX_INHERITED
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "inherited"
+    complexity		    SF_COMPLEX_INHERITED
+  }
+  data {
+    id			    63
+    name		    "Coastfct2"
+    linkNode		    [51 62 64]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      array {
+	size			"-1"
+      }
+      type {
+	method			SF_INHERITED_TYPE
+	primitive		SF_DOUBLE_TYPE
+	isSigned		1
+	wordLength		"16"
+      }
+      complexity	      SF_COMPLEX_INHERITED
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "inherited"
+    complexity		    SF_COMPLEX_INHERITED
+  }
+  data {
+    id			    64
+    name		    "tcalc1"
+    linkNode		    [51 63 65]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      array {
+	size			"-1"
+      }
+      type {
+	method			SF_INHERITED_TYPE
+	primitive		SF_DOUBLE_TYPE
+	isSigned		1
+	wordLength		"16"
+      }
+      complexity	      SF_COMPLEX_INHERITED
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "inherited"
+    complexity		    SF_COMPLEX_INHERITED
+  }
+  data {
+    id			    65
+    name		    "tcalc"
+    linkNode		    [51 64 0]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      array {
+	size			"-1"
+      }
+      type {
+	method			SF_INHERITED_TYPE
+	primitive		SF_DOUBLE_TYPE
+	isSigned		1
+	wordLength		"16"
+      }
+      complexity	      SF_COMPLEX_INHERITED
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "inherited"
+    complexity		    SF_COMPLEX_INHERITED
+  }
+  instance {
+    id			    66
+    name		    "Control Laws /Embedded\nMATLAB Function"
+    machine		    1
+    chart		    51
+  }
+  target {
+    id			    67
+    name		    "sfun"
+    description		    "Default Simulink S-Function Target."
+    codeFlags		    " debug=1 telemetry=0 preservenames=0 preservenameswithparent=0 exportcharts=0 project=0 multiinstanced=0 statebitsets=0 databitsets=0 comments=1 echo=1 initializer=1 ioformat=1"
+    machine		    1
+    linkNode		    [1 0 0]
+  }
+}

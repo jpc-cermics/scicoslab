@@ -1,0 +1,2171 @@
+Model {
+  Name			  "precision_testsp2"
+  Version		  6.5
+  MdlSubVersion		  0
+  GraphicalInterface {
+    NumRootInports	    0
+    NumRootOutports	    0
+    ParameterArgumentNames  ""
+    ComputedModelVersion    "1.14"
+    NumModelReferences	    0
+    NumTestPointedSignals   0
+  }
+  SavedCharacterEncoding  "windows-1252"
+  PreLoadFcn		  "amplitudes = 1\nfreqs          = [  65.0   72.8   7"
+"4.7  82.0   89.3  91.0   99.5   103.2 125.0 180.2 202.1  223.3  230.3 310.3  "
+"405.2]\nphases      = [-0.0000    0.0011   -0.0014   -0.0013    0.0006    0.0"
+"002    0.0037   -0.0006    0.0044    0.0030   -0.0039   -0.0034   -0.0011   -"
+"0.0004    0.0000]'\nsamp_time = 1e-4"
+  SaveDefaultBlockParams  on
+  SampleTimeColors	  off
+  LibraryLinkDisplay	  "none"
+  WideLines		  on
+  ShowLineDimensions	  off
+  ShowPortDataTypes	  on
+  ShowLoopsOnError	  on
+  IgnoreBidirectionalLines off
+  ShowStorageClass	  off
+  ShowTestPointIcons	  on
+  ShowViewerIcons	  on
+  SortedOrder		  off
+  ExecutionContextIcon	  off
+  ShowLinearizationAnnotations on
+  ScopeRefreshTime	  0.035000
+  OverrideScopeRefreshTime on
+  DisableAllScopes	  off
+  DataTypeOverride	  "UseLocalSettings"
+  MinMaxOverflowLogging	  "MinMaxAndOverflow"
+  MinMaxOverflowArchiveMode "Overwrite"
+  BlockNameDataTip	  off
+  BlockParametersDataTip  off
+  BlockDescriptionStringDataTip	off
+  ToolBar		  on
+  StatusBar		  on
+  BrowserShowLibraryLinks on
+  BrowserLookUnderMasks	  on
+  PreSaveFcn		  "; "
+  CloseFcn		  "; "
+  InitFcn		  "; "
+  StartFcn		  "; "
+  StopFcn		  "; "
+  Created		  "Wed Sep 13 12:49:24 2006"
+  Creator		  "Richard Gran"
+  UpdateHistory		  "UpdateHistoryNever"
+  ModifiedByFormat	  "%<Auto>"
+  LastModifiedBy	  "Richard Gran"
+  ModifiedDateFormat	  "%<Auto>"
+  LastModifiedDate	  "Mon Sep 18 16:19:59 2006"
+  ModelVersionFormat	  "1.%<AutoIncrement:14>"
+  ConfigurationManager	  "None"
+  LinearizationMsg	  "none"
+  Profile		  off
+  ParamWorkspaceSource	  "MATLABWorkspace"
+  AccelSystemTargetFile	  "accel.tlc"
+  AccelTemplateMakefile	  "accel_default_tmf"
+  AccelMakeCommand	  "make_rtw"
+  TryForcingSFcnDF	  off
+  RecordCoverage	  off
+  CovPath		  "/"
+  CovSaveName		  "covdata"
+  CovMetricSettings	  "dw"
+  CovNameIncrementing	  off
+  CovHtmlReporting	  on
+  covSaveCumulativeToWorkspaceVar on
+  CovSaveSingleToWorkspaceVar on
+  CovCumulativeVarName	  "covCumulativeData"
+  CovCumulativeReport	  off
+  CovReportOnPause	  on
+  ExtModeBatchMode	  off
+  ExtModeEnableFloating	  on
+  ExtModeTrigType	  "manual"
+  ExtModeTrigMode	  "normal"
+  ExtModeTrigPort	  "1"
+  ExtModeTrigElement	  "any"
+  ExtModeTrigDuration	  1000
+  ExtModeTrigDurationFloating "auto"
+  ExtModeTrigHoldOff	  0
+  ExtModeTrigDelay	  0
+  ExtModeTrigDirection	  "rising"
+  ExtModeTrigLevel	  0
+  ExtModeArchiveMode	  "off"
+  ExtModeAutoIncOneShot	  off
+  ExtModeIncDirWhenArm	  off
+  ExtModeAddSuffixToVar	  off
+  ExtModeWriteAllDataToWs off
+  ExtModeArmWhenConnect	  on
+  ExtModeSkipDownloadWhenConnect off
+  ExtModeLogAll		  on
+  ExtModeAutoUpdateStatusClock on
+  BufferReuse		  on
+  ProdHWDeviceType	  "32-bit Generic"
+  ShowModelReferenceBlockVersion off
+  ShowModelReferenceBlockIO off
+  Array {
+    Type		    "Handle"
+    Dimension		    1
+    Simulink.ConfigSet {
+      $ObjectID		      1
+      Version		      "1.2.0"
+      Array {
+	Type			"Handle"
+	Dimension		7
+	Simulink.SolverCC {
+	  $ObjectID		  2
+	  Version		  "1.2.0"
+	  StartTime		  "0.0"
+	  StopTime		  "2"
+	  AbsTol		  "auto"
+	  FixedStep		  "auto"
+	  InitialStep		  "auto"
+	  MaxNumMinSteps	  "-1"
+	  MaxOrder		  5
+	  ConsecutiveZCsStepRelTol "10*128*eps"
+	  MaxConsecutiveZCs	  "1000"
+	  ExtrapolationOrder	  4
+	  NumberNewtonIterations  1
+	  MaxStep		  "auto"
+	  MinStep		  "auto"
+	  MaxConsecutiveMinStep	  "1"
+	  RelTol		  "1e-3"
+	  SolverMode		  "Auto"
+	  Solver		  "VariableStepDiscrete"
+	  SolverName		  "VariableStepDiscrete"
+	  ZeroCrossControl	  "UseLocalSettings"
+	  AlgebraicLoopSolver	  "TrustRegion"
+	  SolverResetMethod	  "Fast"
+	  PositivePriorityOrder	  off
+	  AutoInsertRateTranBlk	  off
+	  SampleTimeConstraint	  "Unconstrained"
+	  RateTranMode		  "Deterministic"
+	}
+	Simulink.DataIOCC {
+	  $ObjectID		  3
+	  Version		  "1.2.0"
+	  Decimation		  "1"
+	  ExternalInput		  "[t, u]"
+	  FinalStateName	  "xFinal"
+	  InitialState		  "xInitial"
+	  LimitDataPoints	  on
+	  MaxDataPoints		  "1000"
+	  LoadExternalInput	  off
+	  LoadInitialState	  off
+	  SaveFinalState	  off
+	  SaveFormat		  "Array"
+	  SaveOutput		  on
+	  SaveState		  off
+	  SignalLogging		  on
+	  InspectSignalLogs	  off
+	  SaveTime		  on
+	  StateSaveName		  "xout"
+	  TimeSaveName		  "tout"
+	  OutputSaveName	  "yout"
+	  SignalLoggingName	  "logsout"
+	  OutputOption		  "RefineOutputTimes"
+	  OutputTimes		  "[]"
+	  Refine		  "1"
+	}
+	Simulink.OptimizationCC {
+	  $ObjectID		  4
+	  Array {
+	    Type		    "Cell"
+	    Dimension		    5
+	    Cell		    "ZeroExternalMemoryAtStartup"
+	    Cell		    "ZeroInternalMemoryAtStartup"
+	    Cell		    "InitFltsAndDblsToZero"
+	    Cell		    "OptimizeModelRefInitCode"
+	    Cell		    "NoFixptDivByZeroProtection"
+	    PropName		    "DisabledProps"
+	  }
+	  Version		  "1.2.0"
+	  BlockReduction	  off
+	  BooleanDataType	  on
+	  ConditionallyExecuteInputs on
+	  InlineParams		  off
+	  InlineInvariantSignals  off
+	  OptimizeBlockIOStorage  on
+	  BufferReuse		  on
+	  EnforceIntegerDowncast  on
+	  ExpressionFolding	  on
+	  FoldNonRolledExpr	  on
+	  LocalBlockOutputs	  on
+	  ParameterPooling	  on
+	  RollThreshold		  5
+	  SystemCodeInlineAuto	  off
+	  StateBitsets		  off
+	  DataBitsets		  off
+	  UseTempVars		  off
+	  ZeroExternalMemoryAtStartup on
+	  ZeroInternalMemoryAtStartup on
+	  InitFltsAndDblsToZero	  on
+	  NoFixptDivByZeroProtection off
+	  EfficientFloat2IntCast  off
+	  OptimizeModelRefInitCode off
+	  LifeSpan		  "inf"
+	  BufferReusableBoundary  on
+	}
+	Simulink.DebuggingCC {
+	  $ObjectID		  5
+	  Version		  "1.2.0"
+	  RTPrefix		  "error"
+	  ConsistencyChecking	  "none"
+	  ArrayBoundsChecking	  "none"
+	  SignalInfNanChecking	  "none"
+	  ReadBeforeWriteMsg	  "UseLocalSettings"
+	  WriteAfterWriteMsg	  "UseLocalSettings"
+	  WriteAfterReadMsg	  "UseLocalSettings"
+	  AlgebraicLoopMsg	  "warning"
+	  ArtificialAlgebraicLoopMsg "warning"
+	  CheckSSInitialOutputMsg on
+	  CheckExecutionContextPreStartOutputMsg off
+	  CheckExecutionContextRuntimeOutputMsg	off
+	  SignalResolutionControl "TryResolveAllWithWarning"
+	  BlockPriorityViolationMsg "warning"
+	  MinStepSizeMsg	  "warning"
+	  TimeAdjustmentMsg	  "none"
+	  MaxConsecutiveZCsMsg	  "error"
+	  SolverPrmCheckMsg	  "warning"
+	  InheritedTsInSrcMsg	  "warning"
+	  DiscreteInheritContinuousMsg "warning"
+	  MultiTaskDSMMsg	  "error"
+	  MultiTaskCondExecSysMsg "error"
+	  MultiTaskRateTransMsg	  "error"
+	  SingleTaskRateTransMsg  "none"
+	  TasksWithSamePriorityMsg "warning"
+	  SigSpecEnsureSampleTimeMsg "warning"
+	  CheckMatrixSingularityMsg "none"
+	  IntegerOverflowMsg	  "warning"
+	  Int32ToFloatConvMsg	  "warning"
+	  ParameterDowncastMsg	  "error"
+	  ParameterOverflowMsg	  "error"
+	  ParameterUnderflowMsg	  "none"
+	  ParameterPrecisionLossMsg "warning"
+	  UnderSpecifiedDataTypeMsg "none"
+	  UnnecessaryDatatypeConvMsg "none"
+	  VectorMatrixConversionMsg "none"
+	  InvalidFcnCallConnMsg	  "error"
+	  FcnCallInpInsideContextMsg "Use local settings"
+	  SignalLabelMismatchMsg  "none"
+	  UnconnectedInputMsg	  "warning"
+	  UnconnectedOutputMsg	  "warning"
+	  UnconnectedLineMsg	  "warning"
+	  SFcnCompatibilityMsg	  "none"
+	  UniqueDataStoreMsg	  "none"
+	  BusObjectLabelMismatch  "warning"
+	  RootOutportRequireBusObject "warning"
+	  AssertControl		  "UseLocalSettings"
+	  EnableOverflowDetection off
+	  ModelReferenceIOMsg	  "none"
+	  ModelReferenceVersionMismatchMessage "none"
+	  ModelReferenceIOMismatchMessage "none"
+	  ModelReferenceCSMismatchMessage "none"
+	  ModelReferenceSimTargetVerbose off
+	  UnknownTsInhSupMsg	  "warning"
+	  ModelReferenceDataLoggingMessage "warning"
+	  ModelReferenceSymbolNameMessage "warning"
+	  ModelReferenceExtraNoncontSigs "error"
+	  StrictBusMsg		  "Warning"
+	}
+	Simulink.HardwareCC {
+	  $ObjectID		  6
+	  Version		  "1.2.0"
+	  ProdBitPerChar	  8
+	  ProdBitPerShort	  16
+	  ProdBitPerInt		  32
+	  ProdBitPerLong	  32
+	  ProdIntDivRoundTo	  "Undefined"
+	  ProdEndianess		  "Unspecified"
+	  ProdWordSize		  32
+	  ProdShiftRightIntArith  on
+	  ProdHWDeviceType	  "32-bit Generic"
+	  TargetBitPerChar	  8
+	  TargetBitPerShort	  16
+	  TargetBitPerInt	  32
+	  TargetBitPerLong	  32
+	  TargetShiftRightIntArith on
+	  TargetIntDivRoundTo	  "Undefined"
+	  TargetEndianess	  "Unspecified"
+	  TargetWordSize	  32
+	  TargetTypeEmulationWarnSuppressLevel 0
+	  TargetPreprocMaxBitsSint 32
+	  TargetPreprocMaxBitsUint 32
+	  TargetHWDeviceType	  "Specified"
+	  TargetUnknown		  off
+	  ProdEqTarget		  on
+	}
+	Simulink.ModelReferenceCC {
+	  $ObjectID		  7
+	  Version		  "1.2.0"
+	  UpdateModelReferenceTargets "IfOutOfDateOrStructuralChange"
+	  CheckModelReferenceTargetMessage "error"
+	  ModelReferenceNumInstancesAllowed "Multi"
+	  ModelReferencePassRootInputsByReference on
+	  ModelReferenceMinAlgLoopOccurrences off
+	}
+	Simulink.RTWCC {
+	  $BackupClass		  "Simulink.RTWCC"
+	  $ObjectID		  8
+	  Array {
+	    Type		    "Cell"
+	    Dimension		    1
+	    Cell		    "IncludeHyperlinkInReport"
+	    PropName		    "DisabledProps"
+	  }
+	  Version		  "1.2.0"
+	  SystemTargetFile	  "grt.tlc"
+	  GenCodeOnly		  off
+	  MakeCommand		  "make_rtw"
+	  GenerateMakefile	  on
+	  TemplateMakefile	  "grt_default_tmf"
+	  GenerateReport	  off
+	  SaveLog		  off
+	  RTWVerbose		  on
+	  RetainRTWFile		  off
+	  ProfileTLC		  off
+	  TLCDebug		  off
+	  TLCCoverage		  off
+	  TLCAssert		  off
+	  ProcessScriptMode	  "Default"
+	  ConfigurationMode	  "Optimized"
+	  ConfigAtBuild		  off
+	  IncludeHyperlinkInReport off
+	  LaunchReport		  off
+	  TargetLang		  "C"
+	  IncludeBusHierarchyInRTWFileBlockHierarchyMap	off
+	  IncludeERTFirstTime	  off
+	  Array {
+	    Type		    "Handle"
+	    Dimension		    2
+	    Simulink.CodeAppCC {
+	      $ObjectID		      9
+	      Array {
+		Type			"Cell"
+		Dimension		16
+		Cell			"IgnoreCustomStorageClasses"
+		Cell			"InsertBlockDesc"
+		Cell			"SFDataObjDesc"
+		Cell			"SimulinkDataObjDesc"
+		Cell			"DefineNamingRule"
+		Cell			"SignalNamingRule"
+		Cell			"ParamNamingRule"
+		Cell			"InlinedPrmAccess"
+		Cell			"CustomSymbolStr"
+		Cell			"CustomSymbolStrGlobalVar"
+		Cell			"CustomSymbolStrType"
+		Cell			"CustomSymbolStrField"
+		Cell			"CustomSymbolStrFcn"
+		Cell			"CustomSymbolStrBlkIO"
+		Cell			"CustomSymbolStrTmpVar"
+		Cell			"CustomSymbolStrMacro"
+		PropName		"DisabledProps"
+	      }
+	      Version		      "1.2.0"
+	      ForceParamTrailComments off
+	      GenerateComments	      on
+	      IgnoreCustomStorageClasses on
+	      IncHierarchyInIds	      off
+	      MaxIdLength	      31
+	      PreserveName	      off
+	      PreserveNameWithParent  off
+	      ShowEliminatedStatement off
+	      IncAutoGenComments      off
+	      SimulinkDataObjDesc     off
+	      SFDataObjDesc	      off
+	      IncDataTypeInIds	      off
+	      PrefixModelToSubsysFcnNames on
+	      MangleLength	      1
+	      CustomSymbolStrGlobalVar "$R$N$M"
+	      CustomSymbolStrType     "$N$R$M"
+	      CustomSymbolStrField    "$N$M"
+	      CustomSymbolStrFcn      "$R$N$M$F"
+	      CustomSymbolStrBlkIO    "rtb_$N$M"
+	      CustomSymbolStrTmpVar   "$N$M"
+	      CustomSymbolStrMacro    "$R$N$M"
+	      DefineNamingRule	      "None"
+	      ParamNamingRule	      "None"
+	      SignalNamingRule	      "None"
+	      InsertBlockDesc	      off
+	      SimulinkBlockComments   on
+	      EnableCustomComments    off
+	      InlinedPrmAccess	      "Literals"
+	      ReqsInCode	      off
+	    }
+	    Simulink.GRTTargetCC {
+	      $BackupClass	      "Simulink.TargetCC"
+	      $ObjectID		      10
+	      Array {
+		Type			"Cell"
+		Dimension		13
+		Cell			"IncludeMdlTerminateFcn"
+		Cell			"CombineOutputUpdateFcns"
+		Cell			"SuppressErrorStatus"
+		Cell			"ERTCustomFileBanners"
+		Cell			"GenerateSampleERTMain"
+		Cell			"GenerateTestInterfaces"
+		Cell			"MultiInstanceERTCode"
+		Cell			"PurelyIntegerCode"
+		Cell			"SupportNonFinite"
+		Cell			"SupportComplex"
+		Cell			"SupportAbsoluteTime"
+		Cell			"SupportContinuousTime"
+		Cell			"SupportNonInlinedSFcns"
+		PropName		"DisabledProps"
+	      }
+	      Version		      "1.2.0"
+	      TargetFcnLib	      "ansi_tfl_tmw.mat"
+	      TargetLibSuffix	      ""
+	      TargetPreCompLibLocation ""
+	      GenFloatMathFcnCalls    "ANSI_C"
+	      UtilityFuncGeneration   "Auto"
+	      GenerateFullHeader      on
+	      GenerateSampleERTMain   off
+	      GenerateTestInterfaces  off
+	      IsPILTarget	      off
+	      ModelReferenceCompliant on
+	      IncludeMdlTerminateFcn  on
+	      CombineOutputUpdateFcns off
+	      SuppressErrorStatus     off
+	      IncludeFileDelimiter    "Auto"
+	      ERTCustomFileBanners    off
+	      SupportAbsoluteTime     on
+	      LogVarNameModifier      "rt_"
+	      MatFileLogging	      on
+	      MultiInstanceERTCode    off
+	      SupportNonFinite	      on
+	      SupportComplex	      on
+	      PurelyIntegerCode	      off
+	      SupportContinuousTime   on
+	      SupportNonInlinedSFcns  on
+	      EnableShiftOperators    on
+	      ParenthesesLevel	      "Nominal"
+	      ExtMode		      off
+	      ExtModeStaticAlloc      off
+	      ExtModeTesting	      off
+	      ExtModeStaticAllocSize  1000000
+	      ExtModeTransport	      0
+	      ExtModeMexFile	      "ext_comm"
+	      RTWCAPISignals	      off
+	      RTWCAPIParams	      off
+	      RTWCAPIStates	      off
+	      GenerateASAP2	      off
+	    }
+	    PropName		    "Components"
+	  }
+	}
+	PropName		"Components"
+      }
+      Name		      "Configuration"
+      SimulationMode	      "normal"
+      CurrentDlgPage	      "Solver"
+    }
+    PropName		    "ConfigurationSets"
+  }
+  Simulink.ConfigSet {
+    $PropName		    "ActiveConfigurationSet"
+    $ObjectID		    1
+  }
+  BlockDefaults {
+    Orientation		    "right"
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    NamePlacement	    "normal"
+    FontName		    "Arial"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+    ShowName		    on
+  }
+  BlockParameterDefaults {
+    Block {
+      BlockType		      DataTypeConversion
+      OutDataTypeMode	      "Inherit via back propagation"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+      LockScale		      off
+      ConvertRealWorld	      "Real World Value (RWV)"
+      RndMeth		      "Zero"
+      SaturateOnIntegerOverflow	on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      From
+      IconDisplay	      "Tag"
+    }
+    Block {
+      BlockType		      Gain
+      Gain		      "1"
+      Multiplication	      "Element-wise(K.*u)"
+      ParameterDataTypeMode   "Same as input"
+      ParameterDataType	      "sfix(16)"
+      ParameterScalingMode    "Best Precision: Matrix-wise"
+      ParameterScaling	      "2^0"
+      OutDataTypeMode	      "Same as input"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Goto
+      IconDisplay	      "Tag"
+    }
+    Block {
+      BlockType		      Inport
+      Port		      "1"
+      UseBusObject	      off
+      BusObject		      "BusObject"
+      BusOutputAsStruct	      off
+      PortDimensions	      "-1"
+      SampleTime	      "-1"
+      DataType		      "auto"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+      SignalType	      "auto"
+      SamplingMode	      "auto"
+      LatchByDelayingOutsideSignal off
+      LatchByCopyingInsideSignal off
+      Interpolate	      on
+    }
+    Block {
+      BlockType		      Outport
+      Port		      "1"
+      UseBusObject	      off
+      BusObject		      "BusObject"
+      BusOutputAsStruct	      off
+      PortDimensions	      "-1"
+      SampleTime	      "-1"
+      DataType		      "auto"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+      SignalType	      "auto"
+      SamplingMode	      "auto"
+      OutputWhenDisabled      "held"
+      InitialOutput	      "[]"
+    }
+    Block {
+      BlockType		      Scope
+      ModelBased	      off
+      TickLabels	      "OneTimeTick"
+      ZoomMode		      "on"
+      Grid		      "on"
+      TimeRange		      "auto"
+      YMin		      "-5"
+      YMax		      "5"
+      SaveToWorkspace	      off
+      SaveName		      "ScopeData"
+      LimitDataPoints	      on
+      MaxDataPoints	      "5000"
+      Decimation	      "1"
+      SampleInput	      off
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      "S-Function"
+      FunctionName	      "system"
+      SFunctionModules	      "''"
+      PortCounts	      "[]"
+    }
+    Block {
+      BlockType		      Sin
+      SineType		      "Time based"
+      TimeSource	      "Use simulation time"
+      Amplitude		      "1"
+      Bias		      "0"
+      Frequency		      "1"
+      Phase		      "0"
+      Samples		      "10"
+      Offset		      "0"
+      SampleTime	      "-1"
+      VectorParams1D	      on
+    }
+    Block {
+      BlockType		      SubSystem
+      ShowPortLabels	      on
+      Permissions	      "ReadWrite"
+      PermitHierarchicalResolution "All"
+      TreatAsAtomicUnit	      off
+      SystemSampleTime	      "-1"
+      RTWFcnNameOpts	      "Auto"
+      RTWFileNameOpts	      "Auto"
+      RTWMemSecFuncInitTerm   "Inherit from model"
+      RTWMemSecFuncExecute    "Inherit from model"
+      RTWMemSecDataConstants  "Inherit from model"
+      RTWMemSecDataInternal   "Inherit from model"
+      RTWMemSecDataParameters "Inherit from model"
+      SimViewingDevice	      off
+      DataTypeOverride	      "UseLocalSettings"
+      MinMaxOverflowLogging   "UseLocalSettings"
+    }
+    Block {
+      BlockType		      Sum
+      IconShape		      "rectangular"
+      Inputs		      "++"
+      InputSameDT	      on
+      OutDataTypeMode	      "Same as first input"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      SampleTime	      "-1"
+    }
+  }
+  AnnotationDefaults {
+    HorizontalAlignment	    "center"
+    VerticalAlignment	    "middle"
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    FontName		    "Arial"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+  }
+  LineDefaults {
+    FontName		    "Arial"
+    FontSize		    9
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+  }
+  System {
+    Name		    "precision_testsp2"
+    Location		    [46, 82, 926, 436]
+    Open		    on
+    ModelBrowserVisibility  off
+    ModelBrowserWidth	    200
+    ScreenColor		    "white"
+    PaperOrientation	    "landscape"
+    PaperPositionMode	    "auto"
+    PaperType		    "usletter"
+    PaperUnits		    "inches"
+    TiledPaperMargins	    [0.500000, 0.500000, 0.500000, 0.500000]
+    TiledPageScale	    1
+    ShowPageBoundaries	    off
+    ZoomFactor		    "100"
+    ReportName		    "simulink-default.rpt"
+    Block {
+      BlockType		      Scope
+      Name		      "A/D Conversion\nError"
+      Ports		      [1]
+      Position		      [690, 219, 720, 251]
+      Floating		      off
+      Location		      [16, 530, 314, 743]
+      Open		      on
+      NumInputPorts	      "1"
+      List {
+	ListType		AxesTitles
+	axes1			"%<SignalLabel>"
+      }
+      TimeRange		      "1"
+      YMin		      "-0.0005"
+      YMax		      "0.0001000000000000001"
+      SaveName		      "ScopeData1"
+      DataFormat	      "StructureWithTime"
+      LimitDataPoints	      off
+      SampleTime	      "0"
+    }
+    Block {
+      BlockType		      DataTypeConversion
+      Name		      "Data Type \nConversion"
+      Position		      [330, 138, 395, 172]
+      OutDataTypeMode	      "Specify via dialog"
+      OutScaling	      "2^-11"
+      RndMeth		      "Floor"
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Digital\nBandpass Filter\nDesigner"
+      Ports		      [1, 1]
+      Position		      [450, 64, 550, 106]
+      NamePlacement	      "alternate"
+      UserDataPersistent      on
+      UserData		      "DataTag0"
+      DialogController	      "fdesignblkfcn"
+      DialogControllerArgs    "DataTag1"
+      CopyFcn		      "fdesignblkfcn(gcbh, {'CopyFcn'});"
+      InitFcn		      "fdesignblkfcn(gcbh, {'InitFcn'});"
+      MinAlgLoopOccurrences   off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      MaskHideContents	      off
+      MaskType		      "Bandpass Filter"
+      MaskDescription	      "Design a bandpass filter"
+      MaskHelp		      "helpview(mapfilelocation('dspblks'), 'dspbandpa"
+"ssfilter')"
+      MaskDisplay	      "disp('Bandpass');"
+      MaskSelfModifiable      on
+      MaskIconFrame	      on
+      MaskIconOpaque	      on
+      MaskIconRotate	      "none"
+      MaskIconUnits	      "autoscale"
+      Port {
+	PortNumber		1
+	Name			"Floating Pt.\nBanpass Filter"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+      System {
+	Name			"Digital\nBandpass Filter\nDesigner"
+	Location		[111, 395, 609, 695]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "In"
+	  Position		  [110, 103, 140, 117]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  SubSystem
+	  Name			  "Generated Filter Block"
+	  Tag			  "FilterWizardSubSystem"
+	  Ports			  [1, 1]
+	  Position		  [220, 90, 295, 130]
+	  ErrorFcn		  "dspFilterRealizedInBasicElemsAlgLoopErrFcnC"
+"allback"
+	  MinAlgLoopOccurrences	  off
+	  RTWSystemCode		  "Auto"
+	  FunctionWithSeparateData off
+	  MaskHideContents	  off
+	  System {
+	    Name		    "Generated Filter Block"
+	    Location		    [344, 188, 1326, 347]
+	    Open		    off
+	    ModelBrowserVisibility  off
+	    ModelBrowserWidth	    200
+	    ScreenColor		    "white"
+	    PaperOrientation	    "landscape"
+	    PaperPositionMode	    "auto"
+	    PaperType		    "usletter"
+	    PaperUnits		    "inches"
+	    TiledPaperMargins	    [0.500000, 0.500000, 0.500000, 0.500000]
+	    TiledPageScale	    1
+	    ShowPageBoundaries	    off
+	    ZoomFactor		    "16"
+	    Block {
+	      BlockType		      Inport
+	      Name		      "Input."
+	      Position		      [35, 192, 65, 208]
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      Reference
+	      Name		      "Delay11"
+	      Ports		      [1, 1]
+	      Position		      [810, 225, 840, 255]
+	      Orientation	      "down"
+	      ShowName		      off
+	      SourceBlock	      "dspsigops/Delay"
+	      SourceType	      "Delay"
+	      dly_unit		      "Samples"
+	      delay		      "1"
+	      ic_detail		      off
+	      dif_ic_for_ch	      off
+	      dif_ic_for_dly	      off
+	      ic		      "0"
+	      reset_popup	      "None"
+	    }
+	    Block {
+	      BlockType		      Reference
+	      Name		      "Delay12"
+	      Ports		      [1, 1]
+	      Position		      [2310, 225, 2340, 255]
+	      Orientation	      "down"
+	      ShowName		      off
+	      SourceBlock	      "dspsigops/Delay"
+	      SourceType	      "Delay"
+	      dly_unit		      "Samples"
+	      delay		      "1"
+	      ic_detail		      off
+	      dif_ic_for_ch	      off
+	      dif_ic_for_dly	      off
+	      ic		      "0"
+	      reset_popup	      "None"
+	    }
+	    Block {
+	      BlockType		      Reference
+	      Name		      "Delay13"
+	      Ports		      [1, 1]
+	      Position		      [3810, 225, 3840, 255]
+	      Orientation	      "down"
+	      ShowName		      off
+	      SourceBlock	      "dspsigops/Delay"
+	      SourceType	      "Delay"
+	      dly_unit		      "Samples"
+	      delay		      "1"
+	      ic_detail		      off
+	      dif_ic_for_ch	      off
+	      dif_ic_for_dly	      off
+	      ic		      "0"
+	      reset_popup	      "None"
+	    }
+	    Block {
+	      BlockType		      Reference
+	      Name		      "Delay14"
+	      Ports		      [1, 1]
+	      Position		      [5310, 225, 5340, 255]
+	      Orientation	      "down"
+	      ShowName		      off
+	      SourceBlock	      "dspsigops/Delay"
+	      SourceType	      "Delay"
+	      dly_unit		      "Samples"
+	      delay		      "1"
+	      ic_detail		      off
+	      dif_ic_for_ch	      off
+	      dif_ic_for_dly	      off
+	      ic		      "0"
+	      reset_popup	      "None"
+	    }
+	    Block {
+	      BlockType		      Reference
+	      Name		      "Delay21"
+	      Ports		      [1, 1]
+	      Position		      [810, 305, 840, 335]
+	      Orientation	      "down"
+	      ShowName		      off
+	      SourceBlock	      "dspsigops/Delay"
+	      SourceType	      "Delay"
+	      dly_unit		      "Samples"
+	      delay		      "1"
+	      ic_detail		      off
+	      dif_ic_for_ch	      off
+	      dif_ic_for_dly	      off
+	      ic		      "0"
+	      reset_popup	      "None"
+	    }
+	    Block {
+	      BlockType		      Reference
+	      Name		      "Delay22"
+	      Ports		      [1, 1]
+	      Position		      [2310, 305, 2340, 335]
+	      Orientation	      "down"
+	      ShowName		      off
+	      SourceBlock	      "dspsigops/Delay"
+	      SourceType	      "Delay"
+	      dly_unit		      "Samples"
+	      delay		      "1"
+	      ic_detail		      off
+	      dif_ic_for_ch	      off
+	      dif_ic_for_dly	      off
+	      ic		      "0"
+	      reset_popup	      "None"
+	    }
+	    Block {
+	      BlockType		      Reference
+	      Name		      "Delay23"
+	      Ports		      [1, 1]
+	      Position		      [3810, 305, 3840, 335]
+	      Orientation	      "down"
+	      ShowName		      off
+	      SourceBlock	      "dspsigops/Delay"
+	      SourceType	      "Delay"
+	      dly_unit		      "Samples"
+	      delay		      "1"
+	      ic_detail		      off
+	      dif_ic_for_ch	      off
+	      dif_ic_for_dly	      off
+	      ic		      "0"
+	      reset_popup	      "None"
+	    }
+	    Block {
+	      BlockType		      Reference
+	      Name		      "Delay24"
+	      Ports		      [1, 1]
+	      Position		      [5310, 305, 5340, 335]
+	      Orientation	      "down"
+	      ShowName		      off
+	      SourceBlock	      "dspsigops/Delay"
+	      SourceType	      "Delay"
+	      dly_unit		      "Samples"
+	      delay		      "1"
+	      ic_detail		      off
+	      dif_ic_for_ch	      off
+	      dif_ic_for_dly	      off
+	      ic		      "0"
+	      reset_popup	      "None"
+	    }
+	    Block {
+	      BlockType		      Reference
+	      Name		      "Input"
+	      Ports		      [1, 1]
+	      Position		      [85, 175, 135, 225]
+	      ShowName		      off
+	      SourceBlock	      "dspsigattribs/Check Signal\nAttributes"
+	      SourceType	      "Check Signal Attributes"
+	      ShowPortLabels	      on
+	      SystemSampleTime	      "-1"
+	      FunctionWithSeparateData off
+	      RTWMemSecFuncInitTerm   "Inherit from model"
+	      RTWMemSecFuncExecute    "Inherit from model"
+	      RTWMemSecDataConstants  "Inherit from model"
+	      RTWMemSecDataInternal   "Inherit from model"
+	      RTWMemSecDataParameters "Inherit from model"
+	      SigAttribCheckMethod    "Matches attributes exactly"
+	      Complexity	      "Ignore"
+	      Frame		      "Ignore"
+	      DimsCheckMethod	      "Ignore"
+	      Dimensions	      "1-D"
+	      DatatypeCheckMethod     "Is not..."
+	      DatatypeGeneral	      "Floating-point"
+	      DtypeFloatSpecific      "Any floating-point"
+	      DtypeFixedSpecific      "Any fixed-point"
+	      DtypeIntSpecific	      "Any integer"
+	      SampleMode	      "Ignore"
+	    }
+	    Block {
+	      BlockType		      From
+	      Name		      "SectIn2"
+	      Position		      [1620, 193, 1680, 207]
+	      ShowName		      off
+	      GotoTag		      "Sect1"
+	    }
+	    Block {
+	      BlockType		      From
+	      Name		      "SectIn3"
+	      Position		      [3120, 193, 3180, 207]
+	      ShowName		      off
+	      GotoTag		      "Sect2"
+	    }
+	    Block {
+	      BlockType		      From
+	      Name		      "SectIn4"
+	      Position		      [4620, 193, 4680, 207]
+	      ShowName		      off
+	      GotoTag		      "Sect3"
+	    }
+	    Block {
+	      BlockType		      Goto
+	      Name		      "SectOut1"
+	      Position		      [1470, 193, 1530, 207]
+	      ShowName		      off
+	      GotoTag		      "Sect1"
+	      TagVisibility	      "local"
+	    }
+	    Block {
+	      BlockType		      Goto
+	      Name		      "SectOut2"
+	      Position		      [2970, 193, 3030, 207]
+	      ShowName		      off
+	      GotoTag		      "Sect2"
+	      TagVisibility	      "local"
+	    }
+	    Block {
+	      BlockType		      Goto
+	      Name		      "SectOut3"
+	      Position		      [4470, 193, 4530, 207]
+	      ShowName		      off
+	      GotoTag		      "Sect3"
+	      TagVisibility	      "local"
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "SumA21"
+	      Ports		      [2, 1]
+	      Position		      [435, 185, 465, 215]
+	      ShowName		      off
+	      IconShape		      "round"
+	      Inputs		      "|+-"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      RndMeth		      "Nearest"
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "SumA22"
+	      Ports		      [2, 1]
+	      Position		      [1935, 185, 1965, 215]
+	      ShowName		      off
+	      IconShape		      "round"
+	      Inputs		      "|+-"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      RndMeth		      "Nearest"
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "SumA23"
+	      Ports		      [2, 1]
+	      Position		      [3435, 185, 3465, 215]
+	      ShowName		      off
+	      IconShape		      "round"
+	      Inputs		      "|+-"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      RndMeth		      "Nearest"
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "SumA24"
+	      Ports		      [2, 1]
+	      Position		      [4935, 185, 4965, 215]
+	      ShowName		      off
+	      IconShape		      "round"
+	      Inputs		      "|+-"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      RndMeth		      "Nearest"
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "SumA31"
+	      Ports		      [2, 1]
+	      Position		      [585, 185, 615, 215]
+	      ShowName		      off
+	      IconShape		      "round"
+	      Inputs		      "|+-"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      RndMeth		      "Nearest"
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "SumA32"
+	      Ports		      [2, 1]
+	      Position		      [2085, 185, 2115, 215]
+	      ShowName		      off
+	      IconShape		      "round"
+	      Inputs		      "|+-"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      RndMeth		      "Nearest"
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "SumA33"
+	      Ports		      [2, 1]
+	      Position		      [3585, 185, 3615, 215]
+	      ShowName		      off
+	      IconShape		      "round"
+	      Inputs		      "|+-"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      RndMeth		      "Nearest"
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "SumA34"
+	      Ports		      [2, 1]
+	      Position		      [5085, 185, 5115, 215]
+	      ShowName		      off
+	      IconShape		      "round"
+	      Inputs		      "|+-"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      RndMeth		      "Nearest"
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "SumB21"
+	      Ports		      [2, 1]
+	      Position		      [1035, 185, 1065, 215]
+	      ShowName		      off
+	      IconShape		      "round"
+	      Inputs		      "|++"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      RndMeth		      "Nearest"
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "SumB22"
+	      Ports		      [2, 1]
+	      Position		      [2535, 185, 2565, 215]
+	      ShowName		      off
+	      IconShape		      "round"
+	      Inputs		      "|++"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      RndMeth		      "Nearest"
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "SumB23"
+	      Ports		      [2, 1]
+	      Position		      [4035, 185, 4065, 215]
+	      ShowName		      off
+	      IconShape		      "round"
+	      Inputs		      "|++"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      RndMeth		      "Nearest"
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "SumB24"
+	      Ports		      [2, 1]
+	      Position		      [5535, 185, 5565, 215]
+	      ShowName		      off
+	      IconShape		      "round"
+	      Inputs		      "|++"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      RndMeth		      "Nearest"
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "SumB31"
+	      Ports		      [2, 1]
+	      Position		      [1185, 185, 1215, 215]
+	      ShowName		      off
+	      IconShape		      "round"
+	      Inputs		      "|++"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      RndMeth		      "Nearest"
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "SumB32"
+	      Ports		      [2, 1]
+	      Position		      [2685, 185, 2715, 215]
+	      ShowName		      off
+	      IconShape		      "round"
+	      Inputs		      "|++"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      RndMeth		      "Nearest"
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "SumB33"
+	      Ports		      [2, 1]
+	      Position		      [4185, 185, 4215, 215]
+	      ShowName		      off
+	      IconShape		      "round"
+	      Inputs		      "|++"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      RndMeth		      "Nearest"
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "SumB34"
+	      Ports		      [2, 1]
+	      Position		      [5685, 185, 5715, 215]
+	      ShowName		      off
+	      IconShape		      "round"
+	      Inputs		      "|++"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      RndMeth		      "Nearest"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "a(2)(1)"
+	      Position		      [705, 265, 735, 295]
+	      Orientation	      "left"
+	      Gain		      "-1.995283878493501"
+	      ParameterDataTypeMode   "Inherit via internal rule"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "a(2)(2)"
+	      Position		      [2205, 265, 2235, 295]
+	      Orientation	      "left"
+	      Gain		      "-1.9943911143369129"
+	      ParameterDataTypeMode   "Inherit via internal rule"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "a(2)(3)"
+	      Position		      [3705, 265, 3735, 295]
+	      Orientation	      "left"
+	      Gain		      "-1.9937098771782535"
+	      ParameterDataTypeMode   "Inherit via internal rule"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "a(2)(4)"
+	      Position		      [5205, 265, 5235, 295]
+	      Orientation	      "left"
+	      Gain		      "-1.9932664995782203"
+	      ParameterDataTypeMode   "Inherit via internal rule"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "a(3)(1)"
+	      Position		      [675, 345, 705, 375]
+	      Orientation	      "left"
+	      Gain		      "0.99923372588874926"
+	      ParameterDataTypeMode   "Inherit via internal rule"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "a(3)(2)"
+	      Position		      [2175, 345, 2205, 375]
+	      Orientation	      "left"
+	      Gain		      "0.99915827317686812"
+	      ParameterDataTypeMode   "Inherit via internal rule"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "a(3)(3)"
+	      Position		      [3675, 345, 3705, 375]
+	      Orientation	      "left"
+	      Gain		      "0.99787248993043487"
+	      ParameterDataTypeMode   "Inherit via internal rule"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "a(3)(4)"
+	      Position		      [5175, 345, 5205, 375]
+	      Orientation	      "left"
+	      Gain		      "0.99778384011731891"
+	      ParameterDataTypeMode   "Inherit via internal rule"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "b(2)(1)"
+	      Position		      [915, 265, 945, 295]
+	      Gain		      "-1.996624614456999"
+	      ParameterDataTypeMode   "Inherit via internal rule"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "b(2)(2)"
+	      Position		      [2415, 265, 2445, 295]
+	      Gain		      "-1.9944173557558014"
+	      ParameterDataTypeMode   "Inherit via internal rule"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "b(2)(3)"
+	      Position		      [3915, 265, 3945, 295]
+	      Gain		      "-1.9975741955863942"
+	      ParameterDataTypeMode   "Inherit via internal rule"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "b(2)(4)"
+	      Position		      [5415, 265, 5445, 295]
+	      Gain		      "-1.9922344302064348"
+	      ParameterDataTypeMode   "Inherit via internal rule"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "b(3)(1)"
+	      Position		      [945, 345, 975, 375]
+	      Gain		      "1.0000000000000004"
+	      ParameterDataTypeMode   "Inherit via internal rule"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "b(3)(2)"
+	      Position		      [2445, 345, 2475, 375]
+	      Gain		      "1.0000000000000004"
+	      ParameterDataTypeMode   "Inherit via internal rule"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "b(3)(3)"
+	      Position		      [3945, 345, 3975, 375]
+	      Gain		      "0.99999999999999989"
+	      ParameterDataTypeMode   "Inherit via internal rule"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "b(3)(4)"
+	      Position		      [5445, 345, 5475, 375]
+	      Gain		      "1.0000000000000002"
+	      ParameterDataTypeMode   "Inherit via internal rule"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "s(1)"
+	      Position		      [285, 185, 315, 215]
+	      Gain		      "4.8248308204707384e-005"
+	      ParameterDataTypeMode   "Inherit via internal rule"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "s(2)"
+	      Position		      [1785, 185, 1815, 215]
+	      Gain		      "0.70889992442985905"
+	      ParameterDataTypeMode   "Inherit via internal rule"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "s(3)"
+	      Position		      [3285, 185, 3315, 215]
+	      Gain		      "0.30677110342892083"
+	      ParameterDataTypeMode   "Inherit via internal rule"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "s(4)"
+	      Position		      [4785, 185, 4815, 215]
+	      Gain		      "0.29741744318188218"
+	      ParameterDataTypeMode   "Inherit via internal rule"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "s5(4)"
+	      Position		      [5835, 185, 5865, 215]
+	      Gain		      "319.63071696829269"
+	      ParameterDataTypeMode   "Inherit via internal rule"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "Output"
+	      Position		      [5985, 192, 6015, 208]
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Line {
+	      SrcBlock		      "Input."
+	      SrcPort		      1
+	      DstBlock		      "Input"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Input"
+	      SrcPort		      1
+	      DstBlock		      "s(1)"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "s(1)"
+	      SrcPort		      1
+	      DstBlock		      "SumA21"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "SumA21"
+	      SrcPort		      1
+	      DstBlock		      "SumA31"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "SumA31"
+	      SrcPort		      1
+	      Points		      [0, 0]
+	      Branch {
+		DstBlock		"SumB21"
+		DstPort			1
+	      }
+	      Branch {
+		Points			[205, 0]
+		DstBlock		"Delay11"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "SumB21"
+	      SrcPort		      1
+	      DstBlock		      "SumB31"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "SumB31"
+	      SrcPort		      1
+	      DstBlock		      "SectOut1"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "a(2)(1)"
+	      SrcPort		      1
+	      Points		      [-250, 0]
+	      DstBlock		      "SumA21"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Delay11"
+	      SrcPort		      1
+	      Points		      [0, 0]
+	      Branch {
+		Points			[0, 20]
+		DstBlock		"a(2)(1)"
+		DstPort			1
+	      }
+	      Branch {
+		Points			[0, 20]
+		DstBlock		"b(2)(1)"
+		DstPort			1
+	      }
+	      Branch {
+		DstBlock		"Delay21"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "b(2)(1)"
+	      SrcPort		      1
+	      Points		      [100, 0]
+	      DstBlock		      "SumB21"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "a(3)(1)"
+	      SrcPort		      1
+	      Points		      [-70, 0]
+	      DstBlock		      "SumA31"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Delay21"
+	      SrcPort		      1
+	      Points		      [0, 0]
+	      Branch {
+		Points			[0, 20]
+		DstBlock		"a(3)(1)"
+		DstPort			1
+	      }
+	      Branch {
+		Points			[0, 20]
+		DstBlock		"b(3)(1)"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "b(3)(1)"
+	      SrcPort		      1
+	      Points		      [220, 0]
+	      DstBlock		      "SumB31"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "SectIn2"
+	      SrcPort		      1
+	      DstBlock		      "s(2)"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "s(2)"
+	      SrcPort		      1
+	      DstBlock		      "SumA22"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "SumA22"
+	      SrcPort		      1
+	      DstBlock		      "SumA32"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "SumA32"
+	      SrcPort		      1
+	      Points		      [0, 0]
+	      Branch {
+		DstBlock		"SumB22"
+		DstPort			1
+	      }
+	      Branch {
+		Points			[205, 0]
+		DstBlock		"Delay12"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "SumB22"
+	      SrcPort		      1
+	      DstBlock		      "SumB32"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "SumB32"
+	      SrcPort		      1
+	      DstBlock		      "SectOut2"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "a(2)(2)"
+	      SrcPort		      1
+	      Points		      [-250, 0]
+	      DstBlock		      "SumA22"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Delay12"
+	      SrcPort		      1
+	      Points		      [0, 0]
+	      Branch {
+		Points			[0, 20]
+		DstBlock		"a(2)(2)"
+		DstPort			1
+	      }
+	      Branch {
+		Points			[0, 20]
+		DstBlock		"b(2)(2)"
+		DstPort			1
+	      }
+	      Branch {
+		DstBlock		"Delay22"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "b(2)(2)"
+	      SrcPort		      1
+	      Points		      [100, 0]
+	      DstBlock		      "SumB22"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "a(3)(2)"
+	      SrcPort		      1
+	      Points		      [-70, 0]
+	      DstBlock		      "SumA32"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Delay22"
+	      SrcPort		      1
+	      Points		      [0, 0]
+	      Branch {
+		Points			[0, 20]
+		DstBlock		"a(3)(2)"
+		DstPort			1
+	      }
+	      Branch {
+		Points			[0, 20]
+		DstBlock		"b(3)(2)"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "b(3)(2)"
+	      SrcPort		      1
+	      Points		      [220, 0]
+	      DstBlock		      "SumB32"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "SectIn3"
+	      SrcPort		      1
+	      DstBlock		      "s(3)"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "s(3)"
+	      SrcPort		      1
+	      DstBlock		      "SumA23"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "SumA23"
+	      SrcPort		      1
+	      DstBlock		      "SumA33"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "SumA33"
+	      SrcPort		      1
+	      Points		      [0, 0]
+	      Branch {
+		DstBlock		"SumB23"
+		DstPort			1
+	      }
+	      Branch {
+		Points			[205, 0]
+		DstBlock		"Delay13"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "SumB23"
+	      SrcPort		      1
+	      DstBlock		      "SumB33"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "SumB33"
+	      SrcPort		      1
+	      DstBlock		      "SectOut3"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "a(2)(3)"
+	      SrcPort		      1
+	      Points		      [-250, 0]
+	      DstBlock		      "SumA23"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Delay13"
+	      SrcPort		      1
+	      Points		      [0, 0]
+	      Branch {
+		Points			[0, 20]
+		DstBlock		"a(2)(3)"
+		DstPort			1
+	      }
+	      Branch {
+		Points			[0, 20]
+		DstBlock		"b(2)(3)"
+		DstPort			1
+	      }
+	      Branch {
+		DstBlock		"Delay23"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "b(2)(3)"
+	      SrcPort		      1
+	      Points		      [100, 0]
+	      DstBlock		      "SumB23"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "a(3)(3)"
+	      SrcPort		      1
+	      Points		      [-70, 0]
+	      DstBlock		      "SumA33"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Delay23"
+	      SrcPort		      1
+	      Points		      [0, 0]
+	      Branch {
+		Points			[0, 20]
+		DstBlock		"a(3)(3)"
+		DstPort			1
+	      }
+	      Branch {
+		Points			[0, 20]
+		DstBlock		"b(3)(3)"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "b(3)(3)"
+	      SrcPort		      1
+	      Points		      [220, 0]
+	      DstBlock		      "SumB33"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "SectIn4"
+	      SrcPort		      1
+	      DstBlock		      "s(4)"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "s(4)"
+	      SrcPort		      1
+	      DstBlock		      "SumA24"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "SumA24"
+	      SrcPort		      1
+	      DstBlock		      "SumA34"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "SumA34"
+	      SrcPort		      1
+	      Points		      [0, 0]
+	      Branch {
+		DstBlock		"SumB24"
+		DstPort			1
+	      }
+	      Branch {
+		Points			[205, 0]
+		DstBlock		"Delay14"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "SumB24"
+	      SrcPort		      1
+	      DstBlock		      "SumB34"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "SumB34"
+	      SrcPort		      1
+	      DstBlock		      "s5(4)"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "a(2)(4)"
+	      SrcPort		      1
+	      Points		      [-250, 0]
+	      DstBlock		      "SumA24"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Delay14"
+	      SrcPort		      1
+	      Points		      [0, 0]
+	      Branch {
+		Points			[0, 20]
+		DstBlock		"a(2)(4)"
+		DstPort			1
+	      }
+	      Branch {
+		Points			[0, 20]
+		DstBlock		"b(2)(4)"
+		DstPort			1
+	      }
+	      Branch {
+		DstBlock		"Delay24"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "b(2)(4)"
+	      SrcPort		      1
+	      Points		      [100, 0]
+	      DstBlock		      "SumB24"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "a(3)(4)"
+	      SrcPort		      1
+	      Points		      [-70, 0]
+	      DstBlock		      "SumA34"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Delay24"
+	      SrcPort		      1
+	      Points		      [0, 0]
+	      Branch {
+		Points			[0, 20]
+		DstBlock		"a(3)(4)"
+		DstPort			1
+	      }
+	      Branch {
+		Points			[0, 20]
+		DstBlock		"b(3)(4)"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "b(3)(4)"
+	      SrcPort		      1
+	      Points		      [220, 0]
+	      DstBlock		      "SumB34"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "s5(4)"
+	      SrcPort		      1
+	      DstBlock		      "Output"
+	      DstPort		      1
+	    }
+	  }
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "Out"
+	  Position		  [360, 103, 390, 117]
+	  IconDisplay		  "Port number"
+	  BusOutputAsStruct	  off
+	}
+	Line {
+	  SrcBlock		  "In"
+	  SrcPort		  1
+	  DstBlock		  "Generated Filter Block"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Generated Filter Block"
+	  SrcPort		  1
+	  DstBlock		  "Out"
+	  DstPort		  1
+	}
+      }
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "Fixed Point Digital \nBandpass Filter"
+      Tag		      "BlockMethodSubSystem"
+      Ports		      [1, 1]
+      Position		      [490, 135, 565, 175]
+      DialogController	      "dspdialog.DigitalFilter"
+      DialogControllerArgs    "DataTag2"
+      SourceBlock	      "dsparch4/Digital Filter"
+      SourceType	      "Digital Filter"
+      TypePopup		      "IIR (poles & zeros)"
+      IIRFiltStruct	      "Biquad direct form I (SOS)"
+      AllPoleFiltStruct	      "Direct form"
+      FIRFiltStruct	      "Direct form"
+      CoeffSource	      "Specify via dialog"
+      NumCoeffs		      "[1 2]"
+      DenCoeffs		      "[1 0.1]"
+      BiQuadCoeffs	      "[1 -1.99359080113184 1 1 -1.99388397177804 0.99"
+"8491555141727;1 -1.99706020500578 1 1 -1.99449575917643 0.998579726360712;1 -"
+"1.9944390240887 1 1 -1.99469015825635 0.999460179013067;1 -1.99661145504848 1"
+" 1 -1.99556017928355 0.999508795826374;1 0 -1 1 -1.99375782373336 0.998094757"
+"249453]"
+      LatticeCoeffs	      "[0.2 0.4]"
+      denIgnore		      on
+      FiltPerSampPopup	      "One filter per frame"
+      IC		      "0"
+      ICnum		      "0"
+      ICden		      "0"
+      additionalParams	      off
+      allowOverrides	      on
+      showCoeff		      off
+      firstCoeffMode	      "Binary point scaling"
+      firstCoeffWordLength    "32"
+      firstCoeffFracLength    "15"
+      secondCoeffMode	      "Same as numerator"
+      secondCoeffWordLength   "16"
+      secondCoeffFracLength   "15"
+      thirdCoeffMode	      "Same as input"
+      thirdCoeffWordLength    "16"
+      thirdCoeffFracLength    "15"
+      showOut		      off
+      outputMode	      "Same as accumulator"
+      outputWordLength	      "32"
+      outputFracLength	      "42"
+      showAcc		      off
+      accumMode		      "Binary point scaling"
+      accumWordLength	      "32"
+      accumFracLength	      "31"
+      showMpy		      off
+      prodOutputMode	      "Binary point scaling"
+      prodOutputWordLength    "32"
+      prodOutputFracLength    "31"
+      showMem		      off
+      memoryMode	      "Binary point scaling"
+      memoryWordLength	      "16"
+      memoryFracLength	      "13"
+      roundingMode	      "Floor"
+      overflowMode	      off
+      ScaleValues	      "[0.0718834628893148;0.0718834628893148;0.381923"
+"317801426;0.381923317801426;0.00495064658118451;1]"
+      scaleValueFracLength    "14"
+      tapSumMode	      "Same as input"
+      tapSumWordLength	      "32"
+      tapSumFracLength	      "30"
+      stageIOMode	      "Binary point scaling"
+      stageIOWordLength	      "16"
+      stageInFracLength	      "15"
+      stageOutFracLength      "15"
+      LockScale		      off
+      FilterSource	      "Specify via dialog"
+      dfiltObjectName	      "dfilt.dffir([1 2 1])"
+      multiplicandMode	      "Same as output"
+      multiplicandWordLength  "32"
+      multiplicandFracLength  "30"
+      Port {
+	PortNumber		1
+	Name			"Fixed Pt\nBandpass Filter"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+    }
+    Block {
+      BlockType		      Sin
+      Name		      "Generate 15 Sine Waves\nat Frequencies given by"
+" freqs. \n(set by a call back when the model loads)"
+      Ports		      [0, 1]
+      Position		      [135, 70, 165, 100]
+      NamePlacement	      "alternate"
+      FontSize		      12
+      SineType		      "Time based"
+      Frequency		      "2*pi*freqs"
+      Phase		      "phases"
+      SampleTime	      "samp_time"
+    }
+    Block {
+      BlockType		      Sum
+      Name		      "Sum"
+      Ports		      [1, 1]
+      Position		      [225, 75, 245, 95]
+      ShowName		      off
+      IconShape		      "round"
+      Inputs		      "+"
+      InputSameDT	      off
+      OutDataTypeMode	      "Inherit via internal rule"
+      SaturateOnIntegerOverflow	off
+      Port {
+	PortNumber		1
+	Name			"Analog\nInput"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+    }
+    Block {
+      BlockType		      Sum
+      Name		      "Sum1"
+      Ports		      [2, 1]
+      Position		      [440, 225, 460, 245]
+      ShowName		      off
+      IconShape		      "round"
+      Inputs		      "+-|"
+      InputSameDT	      off
+      OutDataTypeMode	      "Inherit via internal rule"
+      SaturateOnIntegerOverflow	off
+      Port {
+	PortNumber		1
+	Name			"A/D Conversion Error"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+    }
+    Block {
+      BlockType		      Scope
+      Name		      "View Signals"
+      Ports		      [2]
+      Position		      [715, 71, 755, 124]
+      Floating		      off
+      Location		      [325, 533, 1269, 872]
+      Open		      off
+      NumInputPorts	      "2"
+      List {
+	ListType		AxesTitles
+	axes1			"%<SignalLabel>"
+	axes2			"%<SignalLabel>"
+      }
+      TimeRange		      "2"
+      YMin		      "-2~-1"
+      YMax		      "2~1"
+      SaveToWorkspace	      on
+      DataFormat	      "StructureWithTime"
+      LimitDataPoints	      off
+      SampleTime	      "0"
+    }
+    Line {
+      SrcBlock		      "Generate 15 Sine Waves\nat Frequencies given by"
+" freqs. \n(set by a call back when the model loads)"
+      SrcPort		      1
+      DstBlock		      "Sum"
+      DstPort		      1
+    }
+    Line {
+      Name		      "Analog\nInput"
+      SrcBlock		      "Sum"
+      SrcPort		      1
+      Points		      [45, 0]
+      Branch {
+	Points			[0, 70]
+	Branch {
+	  DstBlock		  "Data Type \nConversion"
+	  DstPort		  1
+	}
+	Branch {
+	  Points		  [0, 80]
+	  DstBlock		  "Sum1"
+	  DstPort		  2
+	}
+      }
+      Branch {
+	DstBlock		"Digital\nBandpass Filter\nDesigner"
+	DstPort			1
+      }
+    }
+    Line {
+      SrcBlock		      "Data Type \nConversion"
+      SrcPort		      1
+      Points		      [50, 0]
+      Branch {
+	DstBlock		"Fixed Point Digital \nBandpass Filter"
+	DstPort			1
+      }
+      Branch {
+	DstBlock		"Sum1"
+	DstPort			1
+      }
+    }
+    Line {
+      Name		      "A/D Conversion Error"
+      Labels		      [1, 0]
+      SrcBlock		      "Sum1"
+      SrcPort		      1
+      DstBlock		      "A/D Conversion\nError"
+      DstPort		      1
+    }
+    Line {
+      Name		      "Fixed Pt\nBandpass Filter"
+      Labels		      [-1, 0]
+      SrcBlock		      "Fixed Point Digital \nBandpass Filter"
+      SrcPort		      1
+      Points		      [130, 0]
+      DstBlock		      "View Signals"
+      DstPort		      2
+    }
+    Line {
+      Name		      "Floating Pt.\nBanpass Filter"
+      Labels		      [-1, 1]
+      SrcBlock		      "Digital\nBandpass Filter\nDesigner"
+      SrcPort		      1
+      DstBlock		      "View Signals"
+      DstPort		      1
+    }
+  }
+}
+MatData {
+  NumRecords		  3
+  DataRecord {
+    Tag			    DataTag2
+    Data		    "  %)30     .    ,     8    (    !          %    "
+"\"     $    \"     0         0  ( 6UT   "
+  }
+  DataRecord {
+    Tag			    DataTag1
+    Data		    "  %)30     .    R     8    (     0         %    "
+"\"     $    \"     0         .    .     8    (    !          %    \"     $   "
+" '     0         0    !P   $]P96Y&8VX #@   %@    &    \"     0         !0    "
+"@    !    (0    $         $    \"$   !&:6QT97)$97-I9VY$:6%L;V<N0F%N9'!A<W-$97"
+"-I9VX         "
+  }
+  DataRecord {
+    Tag			    DataTag0
+    Data		    "  %)30     .    \\!X   8    (    $0         !    "
+"      $    &    :&%N9&QE   !    (0   $9I;'1E<D1E<VEG;D1I86QO9RY\"86YD<&%S<T1E"
+"<VEG;@         .    D!X   8    (     0         %    \"     0    !     0      "
+"   .    D $   8    (    \"0         %    \"    & !   !     0         \"    8 "
+"$   $    ,    H    ,    #8    \" $  ! !  !@ 0            !&:6QT97)$97-I9VY$:6"
+"%L;V< 0F%N9'!A<W-$97-I9VX 34%43$%\"(&%R<F%Y $1E;G-I='E&86-T;W( <W1R:6YG #$V $"
+"UI;E!H87-E &)O;VP 36EN3W)D97( 06YY $UA=&-H17AA8W1L>0!\";W1H                  "
+"           0    (       $                  0    ,    !                       "
+"                   $               $          0                         $    "
+"!     4         !@    <    (     0    $    )    !0         *    \"P    4     "
+"    #          .    >     8    (     0         %    \"     $    !     0      "
+"   .    2     8    (    #0         %    \"     4    !     0         &    %   "
+"     -T\"     0    $    !          X    0'   !@    @    \"          4    (   "
+"  0    $    !          4 !  6     0   .P\"  !C;&%S<P                      3W!"
+"E<F%T:6YG36]D90           %9A<FEA8FQE3F%M90            !);7!U;'-E4F5S<&]N<V4 "
+"        3W)D97)-;V1E                 $]R9&5R                      !&:6QT97)4>"
+"7!E                1F%C=&]R                     $9R97%U96YC>55N:71S          "
+"!);G!U=%-A;7!L95)A=&4         36%G;FET=61E56YI=',          $QA<W1!<'!L:65D4W1"
+"A=&4       !,87-T07!P;&EE9%-P96-S        3&%S=$%P<&QI961$97-I9VY/<'1S $9S=&]P"
+",0                    !&-F1\",0                      1C-D0C$                 "
+"     $9P87-S,0                    !&<&%S<S(                     1C-D0C(      "
+"                $8V9$(R                      !&<W1O<#(                     0E"
+"=P87-S                     $)7<W1O<                     !!<W1O<#$            "
+"         07!A<W,                      $%S=&]P,@                    !&<F5Q=65N"
+"8WE#;VYS=')A:6YT<P  36%G;FET=61E0V]N<W1R86EN=',  $1E<VEG;DUE=&AO9            "
+" !3=')U8W1U<F4                 4V-A;&4                      $1E<VEG;D]P=&EO;G"
+"-#86-H90    !&:7AE9%!O:6YT                      X   !8    !@    @    $       "
+"   4    (     0   \"$    !         !     A    1FEL=&5R1&5S:6=N1&EA;&]G+D)A;F1"
+"P87-S1&5S:6=N          X    X    !@    @    $          4    (     0    @    !"
+"         !     (    4VEM=6QI;FL.    ,     8    (    !          %    \"     $ "
+"   #     0         0  , 2&)P  X    P    !@    @    $          4    (     0   "
+" ,    !         !   P!)25( #@   #@    &    \"     0         !0    @    !    !"
+"P    $         $     <   !-:6YI;75M  X    P    !@    @    $          4    (  "
+"   0    (    !         !   @ R,   #@   $     &    \"     0         !0    @   "
+" !    \"P    $         $     L   !3:6YG;&4M<F%T90      #@   #     &    \"    "
+" 0         !0    @    !     0    $         $  ! #(    .    ,     8    (    ! "
+"         %    \"     $    \"     0         0  ( 2'H   X   !     !@    @    $ "
+"         4    (     0    L    !         !     +    ,2]S86UP7W1I;64       X   "
+" P    !@    @    $          4    (     0    (    !         !   @!D0@  #@   .@"
+"*   &    \"     (         !0    @    !     0    $         !0 $ !8    !    U@("
+"  $]P97)A=&EN9TUO9&4           !687)I86)L94YA;64             26UP=6QS95)E<W!O"
+";G-E         $]R9&5R36]D90                !/<F1E<@                      1FEL="
+"&5R5'EP90               $9A8W1O<@                    !);G!U=%-A;7!L95)A=&4   "
+"      1G)E<75E;F-Y56YI=',          $UA9VYI='5D955N:71S          !3=')U8W1U<F4"
+"                 1&5S:6=N365T:&]D             %-C86QE                      !&"
+";W)C94QE861I;F=.=6UE<F%T;W( 1G-T;W Q                     $8V9$(Q             "
+"         !&,V1\",0                      1G!A<W,Q                     $9P87-S,"
+"@                    !&,V1\",@                      1C9D0C(                  "
+"    $9S=&]P,@                    !\"5W!A<W,                     0E=S=&]P     "
+"                $%S=&]P,0                    !!<&%S<P                      07"
+"-T;W R                     $9R97%U96YC>4-O;G-T<F%I;G1S  !-86=N:71U9&5#;VYS=')"
+"A:6YT<P  1&5N<VET>49A8W1O<@           $UI;E!H87-E                  !-:6Y/<F1E"
+"<@                  36%T8VA%>&%C=&QY                #@   #@    &    \"     0 "
+"        !0    @    !    \"     $         $     @   !3:6UU;&EN:PX    P    !@  "
+"  @    $          4    (     0    ,    !         !   P!(8G  #@   #     &    "
+"\"     0         !0    @    !     P    $         $  # $E)4@ .    .     8    ("
+"    !          %    \"     $    '     0         0    !P   $UI;FEM=6T #@   #  "
+"   &    \"     0         !0    @    !     @    $         $  \" #(P   .    0  "
+"   8    (    !          %    \"     $    +     0         0    \"P   %-I;F=L92"
+"UR871E       .    ,     8    (    !          %    \"     $    !     0        "
+" 0  $ ,@    X   !     !@    @    $          4    (     0    L    !         ! "
+"    +    ,2]S86UP7W1I;64       X    P    !@    @    $          4    (     0  "
+"  (    !         !   @!(>@  #@   #     &    \"     0         !0    @    !    "
+" @    $         $  \" &1\"   .    2     8    (    !          %    \"     $   "
+" 2     0         0    $@   $1I<F5C=\"UF;W)M($E)(%-/4P        X    X    !@    "
+"@    $          4    (     0    @    !         !     (    16QL:7!T:6,.    ,  "
+"   8    (    !          %    \"     $    \"     0         0  ( ;VX   X    P  "
+"  !@    @    $          4    (     0    (    !         !   @!O;@  #@   #     "
+"&    \"     0         !0    @    !     @    $         $  \" #DP   .    ,     "
+"8    (    !          %    \"     $    \"     0         0  ( +C0   X    P    !"
+"@    @    $          4    (     0    (    !         !   @ N-   #@   #     &  "
+"  \"     0         !0    @    !     P    $         $  # #$P,  .    ,     8   "
+" (    !          %    \"     $    #     0         0  , ,3$P  X    P    !@    "
+"@    $          4    (     0    (    !         !   @ N-@  #@   #     &    \" "
+"    0         !0    @    !     @    $         $  \" \"XV   .    ,     8    ( "
+"   !          %    \"     $    #     0         0  , ,3(P  X    P    !@    @  "
+"  $          4    (     0    ,    !         !   P N,34 #@   #     &    \"    "
+" 0         !0    @    !     P    $         $  # \"XR-0 .    ,     8    (    !"
+"          %    \"     $    \"     0         0  ( -C    X    P    !@    @    $"
+"          4    (     0    $    !         !   0 Q    #@   #     &    \"     0 "
+"        !0    @    !     @    $         $  \" #8P   .    4     8    (    !   "
+"       %    \"     $    ;     0         0    &P   %!A<W-B86YD(&%N9\"!S=&]P8F%"
+"N9\"!E9&=E<P      #@   &     &    \"     0         !0    @    !    *0    $   "
+"      $    \"D   !087-S8F%N9\"!R:7!P;&4@86YD('-T;W!B86YD(&%T=&5N=6%T:6]N<P   "
+"      .    ,     8    (    !          %    \"     $    \"     0         0  ( "
+",38   X    P    !@    @    ) @        4    (     0    $    !          (  0   "
+"   #@   #     &    \"     0         !0    @    !     P    $         $  # $%N>"
+"0 .    ,     8    (    !          %    \"     $    $     0         0  0 0F]T:"
+" X   #8!   !@    @    \"          4    (     0    $    !          4 !  6     "
+"0   #0!  !&:6QT97)4>7!E                1F%C=&]R                     %-C86QE  "
+"                    !&;W)C94QE861I;F=.=6UE<F%T;W( 1G)E<75E;F-Y56YI=',        "
+"  $EN<'5T4V%M<&QE4F%T90        !&<W1O<#$                     1G!A<W,Q        "
+"             $9P87-S,@                    !&<W1O<#(                     07-T;"
+"W Q                     $%P87-S                      !!<W1O<#(               "
+"      36%G;FET=61E56YI=',                .    0     8    (    !          %   "
+" \"     $    +     0         0    \"P   %-I;F=L92UR871E       .    .     8   "
+" (    !@         %    \"     $    !     0         )    \"             ! #@   "
+"#     &    \"     D\"        !0    @    !     0    $          @ !  $    .    "
+",     8    (    \"0(        %    \"     $    !     0         \"  $  0    X   "
+" P    !@    @    $          4    (     0    (    !         !   @!(>@  #@   #@"
+"    &    \"     8         !0    @    !     0    $         \"0    @          ("
+"C#0 X    X    !@    @    &          4    (     0    $    !          D    (   "
+"       \" 5D .    .     8    (    !@         %    \"     $    !     0        "
+" )    \"            %E #@   #@    &    \"     8         !0    @    !     0   "
+" $         \"0    @          (!;0 X    X    !@    @    &          4    (     "
+"0    $    !          D    (            7D .    .     8    (    !@         %  "
+"  \"     $    !     0         )    \"            $Y #@   #@    &    \"     8 "
+"        !0    @    !     0    $         \"0    @           #P/PX    X    !@  "
+"  @    &          4    (     0    $    !          D    (            3D .    ,"
+"     8    (    !          %    \"     $    \"     0         0  ( 9$(   X    P"
+" 0  !@    @    !          4    (     0    0    !          X   !     !@    @  "
+"  $          4    (     0    \\    !         !     /    1FEL=&5R4W1R=6-T=7)E "
+" X    X    !@    @    $          4    (     0    8    !         !     &    9&"
+"8R<V]S   .    0     8    (    !          %    \"     $    ,     0         0  "
+"  #    $UA=&-H17AA8W1L>0     .    ,     8    (    !          %    \"     $   "
+" $     0         0  0 0F]T: X    P    !@    @    $          4    (     0    ("
+"    !         !   @ Y,   #@   #     &    \"     0         !0    @    !     @ "
+"   $         $  \" \"XT   .    ,     8    (    !          %    \"     $    \""
+"     0         0  ( +C0   X    P    !@    @    $          4    (     0    ,  "
+"  !         !   P Q,#  #@   #     &    \"     0         !0    @    !     P   "
+" $         $  # #$Q,  .    ,     8    (    !          %    \"     $    \"    "
+" 0         0  ( +C8   X    P    !@    @    $          4    (     0    (    ! "
+"        !   @ N-@  #@   #     &    \"     0         !0    @    !     P    $  "
+"       $  # #$R,  .    ,     8    (    !          %    \"     $    #     0   "
+"      0  , +C$U  X    P    !@    @    $          4    (     0    ,    !      "
+"   !   P N,C4 #@   #     &    \"     0         !0    @    !     @    $       "
+"  $  \" #8P   .    ,     8    (    !          %    \"     $    !     0       "
+"  0  $ ,0    X    P    !@    @    $          4    (     0    (    !         !"
+"   @ V,   #@   %     &    \"     0         !0    @    !    &P    $         $ "
+"   !L   !087-S8F%N9\"!A;F0@<W1O<&)A;F0@961G97,       X   !@    !@    @    $  "
+"        4    (     0   \"D    !         !     I    4&%S<V)A;F0@<FEP<&QE(&%N9"
+"\"!S=&]P8F%N9\"!A='1E;G5A=&EO;G,         #@   #@    &    \"     0         !0 "
+"   @    !    \"     $         $     @   !%;&QI<'1I8PX   !(    !@    @    $   "
+"       4    (     0   !(    !         !     2    1&ER96-T+69O<FT@24D@4T]3    "
+"    #@   #     &    \"     0         !0    @    !     @    $         $  \" &]"
+"N   .    @     8    (     @         %    \"     $    !     0         %  0 #0 "
+"   $    -    36%T8VA%>&%C=&QY      X    P    !@    @    $          4    (    "
+" 0    0    !         !  ! !\";W1H#@   #     &    \"     8         !0    @    "
+"           $         \"0         .    ,     8    (    \"0(        %    \"    "
+" $    !     0         \"  $       X   \"(    !@    @    )          4    (    "
+" 0   %@    !          (   !8      %)30     .    2     8    (     @         % "
+"   \"     $    !     0         %  0 !P    $    '    :&%N9&QE   .          "
+  }
+}

@@ -1,0 +1,38 @@
+CC     = "c:\program files\matlab\sys\lcc\bin\lcc.exe"
+LD     = "c:\program files\matlab\sys\lcc\bin\lcclnk.exe"
+LIBCMD = "c:\program files\matlab\sys\lcc\bin\lcclib.exe"
+CFLAGS = -c -Zp8 -DMATLAB_MEX_FILE -noregistrylookup
+LDFLAGS = -s -dll -L"c:\program files\matlab\sys\lcc\lib"
+LIBFLAGS = 
+
+OBJECTS = \
+	"LMdap3dof_sfun.obj"\
+	"LMdap3dof_sfun_registry.obj"\
+	"c5_LMdap3dof.obj"\
+	"c6_LMdap3dof.obj"\
+	"lccstub.obj"\
+	"F:\Books\Numerical Computing with Simulink\NCS Models and M-files\Chapter 9\LMdap_Library_NCS_sfun.lib"\
+	"c:\program files\matlab\sys\lcc\mex\lccdef.def"\
+	"c:\program files\matlab\stateflow\c\debugger\lib\win32\sfc_debuglcc.lib"\
+	"c:\program files\matlab\stateflow\c\mex\lib\win32\sfc_mexlcc.lib"\
+	"c:\program files\matlab\extern\lib\win32\lcc\libmex.lib"\
+	"c:\program files\matlab\extern\lib\win32\lcc\libmx.lib"\
+	"c:\program files\matlab\extern\lib\win32\lcc\libfixedpoint.lib"\
+	"c:\program files\matlab\extern\lib\win32\lcc\libut.lib"\
+	"c:\program files\matlab\toolbox\dspblks\lib\win32\dsp_dyn_rt_lcc.lib"\
+
+INCLUDE_PATH= -I"c:\program files\matlab\sys\lcc\include"  -I"c:\program files\matlab\extern\include"  -I"c:\program files\matlab\simulink\include"  -I"c:\program files\matlab\stateflow\c\mex\include"  -I"c:\program files\matlab\stateflow\c\debugger\include"  -I"c:\program files\matlab\toolbox\eml\lib\dsp"  -I"f:\books\numerical computing with simulink\ncs models and m-files\chapter 9\sfprj\build\lmdap3dof\sfun\src"  -I"f:\books\numerical computing with simulink\ncs models and m-files\chapter 9" 
+ 
+
+LMdap3dof_sfun.mexw32 : $(MAKEFILE) $(OBJECTS)
+	$(LD) $(LDFLAGS) -o LMdap3dof_sfun.mexw32 @LMdap3dof_sfun.lmko
+LMdap3dof_sfun.obj :	"LMdap3dof_sfun.c"
+	$(CC) $(CFLAGS) $(INCLUDE_PATH) "LMdap3dof_sfun.c"
+LMdap3dof_sfun_registry.obj :	"LMdap3dof_sfun_registry.c"
+	$(CC) $(CFLAGS) $(INCLUDE_PATH) "LMdap3dof_sfun_registry.c"
+c5_LMdap3dof.obj :	"c5_LMdap3dof.c"
+	$(CC) $(CFLAGS) $(INCLUDE_PATH) "c5_LMdap3dof.c"
+c6_LMdap3dof.obj :	"c6_LMdap3dof.c"
+	$(CC) $(CFLAGS) $(INCLUDE_PATH) "c6_LMdap3dof.c"
+lccstub.obj :	"c:\program files\matlab\sys\lcc\mex\lccstub.c"
+	$(CC) $(CFLAGS) $(INCLUDE_PATH) "c:\program files\matlab\sys\lcc\mex\lccstub.c"
