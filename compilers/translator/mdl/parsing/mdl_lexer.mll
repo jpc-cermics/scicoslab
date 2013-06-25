@@ -86,6 +86,7 @@ List.iter
     "DiscreteZeroPole", DiscreteZeroPole;
     "Display", Display;
     "DotProduct", DotProduct;
+    "DSPFlip", DSPFlip;
     "ElementaryMath", ElementaryMath;
     "EnablePort", EnablePort;
     "Fcn", Fcn;

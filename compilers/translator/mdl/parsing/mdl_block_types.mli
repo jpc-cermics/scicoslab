@@ -52,6 +52,7 @@ type block_type =
    | DiscreteZeroPole
    | Display
    | DotProduct
+   | DSPFlip
    | ElementaryMath
    | EnablePort
    | Fcn

@@ -57,6 +57,7 @@ let string_of_block_type = function
   | DiscreteZeroPole -> "DiscreteZeroPole"
   | Display -> "Display"
   | DotProduct -> "DotProduct"
+  | DSPFlip -> "DSPFlip"
   | ElementaryMath -> "ElementaryMath"
   | EnablePort -> "EnablePort"
   | Fcn -> "Fcn"
