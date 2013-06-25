@@ -506,6 +506,8 @@ let scicos_block_type_for = function
 
        DeadZone | DiscreteFir | DiscreteIntegrator |
 
+       DSPFlip |
+
        EnablePort |
 
        ForIterator | FrameConversion | FromFile |
