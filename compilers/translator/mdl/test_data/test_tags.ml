@@ -23,7 +23,7 @@ let get_current_tag_handler () =
     Format.get_all_formatter_output_functions () in
   let tf =
     Format.get_formatter_tag_functions () in
-  { 
+  {
     print_tags = Format.get_print_tags ();
     print_open_tag = tf.Format.print_open_tag;
     print_close_tag = tf.Format.print_close_tag;
