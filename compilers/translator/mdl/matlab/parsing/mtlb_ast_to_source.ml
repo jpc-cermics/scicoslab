@@ -105,9 +105,11 @@ and print_xstring ppf = function
       fprintf ppf "\'";
 
 and print_dq_char ppf = function
+  | '\n' -> fprintf ppf "%s" "\\n"
   |  x   -> fprintf ppf "%c" x
 
 and print_sq_char ppf = function
+  | '\n' -> fprintf ppf "%s" "\\n"
   |  x   -> fprintf ppf "%c" x
 
 and print_expression ppf expression =
@@ -128,7 +130,7 @@ and print_command ppf command =
   | Declaration ( declaration ) ->
       fprintf ppf "%a" print_declaration declaration
   | Switch ( expression,  case_list ) ->
-      fprintf ppf "@[<v>@[<v 2>switch %a@,%a@]@,endswitch@]"
+      fprintf ppf "@[<v>@[<v 2>switch %a@,%a@]@,end@]"
         print_expression expression print_case_list case_list
   | IfCommand ( if_command) -> print_if_command ppf if_command
   | LoopCommand ( loop_command ) -> print_loop_command ppf loop_command;
@@ -211,7 +213,9 @@ and print_oper_expr ppf oper_expr =
   | IndirectRefU ( oper_expr,identifier ) ->
       fprintf ppf ("%a.%a") print_oper_expr oper_expr print_identifier identifier;
   | PrefixOpUnary ( string,  oper_expr ) ->
-      fprintf ppf "%s%a" string print_oper_expr oper_expr
+      (match string with 
+      | "!" -> fprintf ppf "~%a" print_oper_expr oper_expr
+      | _   -> fprintf ppf "%s%a" string print_oper_expr oper_expr)
   | BinaryOp ( string,  oper_expr,  oper_expr1) ->
       fprintf ppf ("%a %s@, %a") print_oper_expr oper_expr string
         print_oper_expr oper_expr1;
@@ -372,9 +376,9 @@ and print_opt_list ppf = function
 and print_if_command  ppf if_command =
   match if_command.Ast_node.ast_desc with
   | IfCmd ( if_cmd_list ) ->
-      fprintf ppf "@[<v>%a@,endif@]"  print_if_cmd_list if_cmd_list;
+      fprintf ppf "@[<v>%a@,end@]"  print_if_cmd_list if_cmd_list;
   | IfCmdWithElse ( if_cmd_list,  else_clause ) ->
-      fprintf ppf "@[<v>%a%a@,endif@]"
+      fprintf ppf "@[<v>%a%a@,end@]"
         print_if_cmd_list if_cmd_list print_else_clause else_clause;
 
 and print_if_cmd_list ppf = function
@@ -414,10 +418,10 @@ and print_loop_command  ppf loop_command =
   | WhileCommand (comments, expr,  opt_list ) ->
       let comments_desc = comments.Ast_node.ast_desc in
       if comments_desc = [] then
-        fprintf ppf "@[<v>@[<v 2>while %a@,%a@]@,endwhile@]"
+        fprintf ppf "@[<v>@[<v 2>while %a@,%a@]@,end@]"
           print_opt_list expr print_opt_list opt_list
       else
-        fprintf ppf "@[<v>@[<v 2>while %a@,%a@,%a@]@,endwhile@]"
+        fprintf ppf "@[<v>@[<v 2>while %a@,%a@,%a@]@,end@]"
           print_opt_list comments print_opt_list expr print_opt_list opt_list
 
   | DoUntilCommand ( opt_list,  expression) ->
@@ -426,10 +430,10 @@ and print_loop_command  ppf loop_command =
   |  ForCommand (comments, assign_expr,  opt_list ) ->
       let comments_desc = comments.Ast_node.ast_desc in
       if comments_desc = [] then
-        fprintf ppf "@[<v>@[<v 2>for %a@,%a@]@,endfor@]"
+        fprintf ppf "@[<v>@[<v 2>for %a@,%a@]@,end@]"
           print_opt_list assign_expr print_opt_list opt_list
       else
-        fprintf ppf "@[<v>@[<v 2>for %a@,%a@,%a@]@,endfor@]"
+        fprintf ppf "@[<v>@[<v 2>for %a@,%a@,%a@]@,end@]"
           print_opt_list comments print_opt_list assign_expr print_opt_list opt_list
 
 (* exceptions *)
@@ -442,10 +446,10 @@ and print_except_command ppf except_command =
         "unwind_protect_cleanup" print_opt_list opt_list2
         "end_unwind_protect"
   | TryCatchCommand ( opt_list,  opt_list2 ) ->
-      fprintf ppf "@[<v>@[<v 2>try@,%a@]@,@[<v 2>catch@,%a@]@,end_try_catch@]"
+      fprintf ppf "@[<v>@[<v 2>try@,%a@]@,@[<v 2>catch@,%a@]@,end@]"
         print_opt_list opt_list print_opt_list opt_list2
   | TryCommand ( opt_list) ->
-      fprintf ppf "@[<v>@[<v 2>try@,%a@]@,end_try_catch@]"
+      fprintf ppf "@[<v>@[<v 2>try@,%a@]@,end@]"
         print_opt_list opt_list;
 
 (* function *)
