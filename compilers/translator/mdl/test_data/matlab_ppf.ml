@@ -8,20 +8,25 @@ type tag_handler = {
 ;;
 
 let set_tag_handler ppf h =
+  prerr_endline "Setting the tag handler to a ppf argument";
   pp_set_formatter_tag_functions ppf h.tag_funs;
   pp_set_formatter_out_functions ppf h.out_funs;
   pp_set_mark_tags ppf h.mark_tags;
 ;;
 
-let get_tag_handler ppf = {
+let get_tag_handler ppf =
+  prerr_endline "Getting the tag handler of a ppf argument";
+ {
   tag_funs = pp_get_formatter_tag_functions ppf ();
   out_funs = pp_get_formatter_out_functions ppf ();
   mark_tags = pp_get_mark_tags ppf ();
-}
+ }
 ;;
 
 let matlab_tag_handlers = ref [];;
-let push_tag_handler h = matlab_tag_handlers := h :: !matlab_tag_handlers
+let push_tag_handler h =
+  prerr_endline "Adding a tag handler to the stack";
+  matlab_tag_handlers := h :: !matlab_tag_handlers
 and top_tag_handler () =
   match !matlab_tag_handlers with
   | [] -> failwith "top_tag_handler"
@@ -29,7 +34,9 @@ and top_tag_handler () =
 and pop_tag_handler () =
   match !matlab_tag_handlers with
   | [] -> failwith "pop_tag_handler"
-  | h :: hs -> matlab_tag_handlers := hs
+  | h :: hs ->
+    prerr_endline "Removing a tag handler from the stack";
+    matlab_tag_handlers := hs
 ;;
 
 let make_matlab_ppf ppf =
@@ -87,10 +94,35 @@ let make_matlab_ppf ppf =
     mark_tags = true;
   } in
 
-  set_tag_handler ppf matlab_tag_handler;
+(*  set_tag_handler ppf matlab_tag_handler; *)
+  pp_set_formatter_tag_functions ppf matlab_tag_handler.tag_funs;
+  pp_set_mark_tags ppf matlab_tag_handler.mark_tags;
   ppf
 ;;
 
 let matlab_print ppf =
   Format.fprintf (make_matlab_ppf ppf)
 ;;
+
+(*
+
+let ppf = make_matlab_ppf (Format.formatter_of_out_channel stdout);;
+
+let p fmt = Format.fprintf ppf fmt;;
+
+p "@[<v>@{@[<v>poi@{<n>@ @}@ poi@]@}toto@ @]@.";;
+
+p "@{<n>\
+    toto;@{\
+           @[<v>function@ \
+           @{<n>\
+             poipoi.@ \
+             poipoi.\
+           @}@ \
+           toto\
+           @]\
+         @}\
+   @}\
+   @."
+;;
+*)
