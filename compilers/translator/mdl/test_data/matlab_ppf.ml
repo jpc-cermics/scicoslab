@@ -1,0 +1,96 @@
+open Format;;
+
+type tag_handler = {
+  tag_funs : formatter_tag_functions;
+  out_funs : formatter_out_functions;
+  mark_tags : bool;
+}
+;;
+
+let set_tag_handler ppf h =
+  pp_set_formatter_tag_functions ppf h.tag_funs;
+  pp_set_formatter_out_functions ppf h.out_funs;
+  pp_set_mark_tags ppf h.mark_tags;
+;;
+
+let get_tag_handler ppf = {
+  tag_funs = pp_get_formatter_tag_functions ppf ();
+  out_funs = pp_get_formatter_out_functions ppf ();
+  mark_tags = pp_get_mark_tags ppf ();
+}
+;;
+
+let matlab_tag_handlers = ref [];;
+let push_tag_handler h = matlab_tag_handlers := h :: !matlab_tag_handlers
+and top_tag_handler () =
+  match !matlab_tag_handlers with
+  | [] -> failwith "top_tag_handler"
+  | h :: _ -> h
+and pop_tag_handler () =
+  match !matlab_tag_handlers with
+  | [] -> failwith "pop_tag_handler"
+  | h :: hs -> matlab_tag_handlers := hs
+;;
+
+let make_matlab_ppf ppf =
+
+  let ppf_tag_handler = get_tag_handler ppf in
+
+  let matlab_out_newline () =
+    ppf_tag_handler.out_funs.out_string " ...\n" 0 5 in
+
+  let regular_out_newline () =
+    ppf_tag_handler.out_funs.out_string "\n" 0 1 in
+
+  let regular_tag_handler = {
+    ppf_tag_handler with
+    out_funs = {
+      ppf_tag_handler.out_funs with
+      out_newline = regular_out_newline;
+    };
+  } in
+
+  let rec matlab_mark_open_tag = function
+    | "m" | "" ->
+      push_tag_handler (get_tag_handler ppf);
+      set_tag_handler ppf matlab_tag_handler;
+      "(.matlab."
+    | "n" ->
+      push_tag_handler (get_tag_handler ppf);
+      set_tag_handler ppf regular_tag_handler;
+      "(.regular."
+    | tag -> ppf_tag_handler.tag_funs.mark_open_tag tag
+
+  and matlab_mark_close_tag = function
+    | "m" | "" ->
+      let ppf_tag_handler = top_tag_handler () in
+      set_tag_handler ppf ppf_tag_handler;
+      pop_tag_handler ();
+      ".matlab.)"
+    | "n" ->
+      let ppf_tag_handler = top_tag_handler () in
+      set_tag_handler ppf ppf_tag_handler;
+      pop_tag_handler ();
+      ".regular.)"
+    | tag -> ppf_tag_handler.tag_funs.mark_close_tag tag
+
+  and matlab_tag_handler = {
+    tag_funs = {
+      ppf_tag_handler.tag_funs with
+      mark_open_tag = matlab_mark_open_tag;
+      mark_close_tag = matlab_mark_close_tag;
+    };
+    out_funs = {
+      ppf_tag_handler.out_funs with
+      out_newline = matlab_out_newline;
+    };
+    mark_tags = true;
+  } in
+
+  set_tag_handler ppf matlab_tag_handler;
+  ppf
+;;
+
+let matlab_print ppf =
+  Format.fprintf (make_matlab_ppf ppf)
+;;
