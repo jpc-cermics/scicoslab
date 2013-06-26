@@ -47,7 +47,7 @@ let scicoslab_string_nlt nl_translation =
    Buffer.contents accu)
 ;;
 
-let scicoslab_string = scicoslab_string_nlt "...\n"
+let scicoslab_string = scicoslab_string_nlt "\\n"
 ;;
 let scicoslab_multi_string =scicoslab_string_nlt "\";\n\t\""
 ;;
@@ -179,8 +179,9 @@ let print_workspace ppf workspace =
         data_string in
 
     Format.fprintf ppf "%a"
-      print_scicoslab_value (Sv workspace_line) in
-
+      (* print_scicoslab_value (Sv workspace_line) in *)
+      print_matlab_script_to_smat workspace_line in 
+  
   let rec pr_workspace_items ppf = function
     | [] -> ()
     | [ workspace_item ] ->
@@ -386,7 +387,7 @@ let rec print_instruction ppf = function
       print_workspace workspace
 *)
   | Evaluate_model (mod_id, sci) ->
-    Format.fprintf ppf "@ %a = evaluate_model (%a, %%scicos_context);@ "
+    Format.fprintf ppf "@ %a = evaluate_model (%a); // %%scicos_context);@ "
       print_scicoslab_model_ident mod_id
       print_scicoslab_model_ident mod_id;
     Format.fprintf ppf "@ %a = %a"
@@ -615,7 +616,7 @@ let print_translated_file ppf code =
     // from MDL source file %s"
       (Configuration.get_source_file ()) in
 
-  let prelude = "pi = %pi; inf = %inf; NaN = %nan;" in
+  let prelude = "exec('NSP/toolboxes/scicos-4.4/loader.sce');" in
 
   Format.fprintf ppf "@[<v>%s@ %s@ %s@ %a@]"
     banner source_file
