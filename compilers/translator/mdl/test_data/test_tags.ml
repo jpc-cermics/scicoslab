@@ -98,23 +98,44 @@ let make_matlab_out_newline out_string =
   (fun () -> out_string " ...\n" 0 5)
 ;;
 
-let make_matlab_print_close_tag print_close_tag = function
+let make_regular_print_close_tag print_close_tag = function
   | "m" | "n" -> pop_tag_handler ()
   | t -> print_close_tag t
 ;;
 
-let make_matlab_print_open_tag print_open_tag (*matlab_th regular_th*) = function
+let make_matlab_print_close_tag = make_regular_print_close_tag;;
+
+let rec make_regular_tag_handler () =
+
+  let th = get_current_tag_handler () in
+  { th with
+    print_tags = true;
+    out_functions = {
+      th.out_functions with
+      Format.out_newline =
+        make_regular_out_newline th.out_functions.out_string;
+    };
+    tag_functions = {
+      th.tag_functions with
+      Format.print_open_tag =
+        make_regular_print_open_tag
+          th.tag_functions.Format.print_open_tag;
+      Format.print_close_tag =
+        make_regular_print_close_tag th.tag_functions.Format.print_close_tag;
+    };
+  }
+
+and make_regular_print_open_tag print_open_tag = function
   | "m" ->
     push_tag_handler (make_matlab_tag_handler ());
   | "n" ->
-    push_tag_handler (make_regular_regular_tag_handler ());
+    push_tag_handler (make_regular_tag_handler ());
   | t ->
     print_open_tag t
-;;
 
-let make_matlab_tag_handler () =
+and make_matlab_tag_handler () =
+
   let th = get_current_tag_handler () in
-
   { th with
     print_tags = true;
     out_functions = {
@@ -131,8 +152,17 @@ let make_matlab_tag_handler () =
         make_matlab_print_close_tag th.tag_functions.Format.print_close_tag;
     };
   }
+
+and make_matlab_print_open_tag print_open_tag = function
+  | "m" ->
+    push_tag_handler (make_matlab_tag_handler ());
+  | "n" ->
+    push_tag_handler (make_regular_tag_handler ());
+  | t ->
+    print_open_tag t
 ;;
 
+(*
 let set_matlab_tag_handler () =
   push_current_tag_handler ();
   let th = top_tag_handler () in
@@ -142,7 +172,9 @@ let set_matlab_tag_handler () =
 let set_matlab_out_newline () =
   let out_funs = Format.get_formatter_out_functions () in
   Format.set_formatter_out_functions
-    { out_funs with Format.out_newline = matlab_out_newline out_funs; }
+    { out_funs with
+      Format.out_newline =
+        make_matlab_out_newline out_funs.Format.out_newline; }
 ;;
-
+*)
 
