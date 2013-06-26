@@ -131,7 +131,7 @@ clean-all::
 
 .sci.cosf:
 	@echo "--> Processing $< "  && \
-	  $(NSP) -f $< -e "scicos_save_in_file('$@',scsm);quit;" $< && \
+	  $(NSP) -e "ok=exec('$<',errcatch=%t);if ok then scicos_save_in_file('$@',scsm);end;quit;" && \
 	echo "<-- $@ done"
 
 clean-all::
