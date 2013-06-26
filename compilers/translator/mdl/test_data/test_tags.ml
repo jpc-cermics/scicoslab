@@ -1,48 +1,51 @@
 type tag_handler_stack_elem = {
   print_tags : bool;
-  mark_tags : bool;
-  tag_functions : Format.formatter_tag_functions;
-  out_functions : Format.formatter_out_functions;
+  print_open_tag : Format.tag -> unit;
+  print_close_tag : Format.tag -> unit;
+  out_string : string -> int -> int -> unit;
+  out_newline : unit -> unit;
 }
 
 and tag_handler_stack = tag_handler_stack_elem * tag_handler_stack_elem list
 ;;
 
-let default_tag_handler out_string out_flush = {
+let make_default_tag_handler out_string = {
   print_tags = false;
-  mark_tags = false;
-  tag_functions = {
-     Format.mark_open_tag =
-      (fun t -> Printf.sprintf "<%s>" t);
-     Format.mark_close_tag =
-      (fun t -> Printf.sprintf "</%s>" t);
-     Format.print_open_tag = ignore;
-     Format.print_close_tag = ignore;
-  };
-  out_functions = {
-    out_string = out_string;
-    out_flush = out_flush;
-    out_newline =
-      (fun () -> out_string "\n" 0 1);
-    out_spaces =
-      (fun n -> out_string (String.make n ' ') 0 n);
-  };
+  print_open_tag = ignore;
+  print_close_tag = ignore;
+  out_string = out_string;
+  out_newline = (fun () -> out_string "\n" 0 1);
 }
 ;;
 
-let get_current_tag_handler () = {
-  print_tags = Format.get_print_tags ();
-  mark_tags = Format.get_mark_tags ();
-  tag_functions = Format.get_formatter_tag_functions ();
-  out_functions = Format.get_formatter_out_functions ();
-}
+let get_current_tag_handler () =
+  let (out_string, _, out_newline, _) =
+    Format.get_all_formatter_output_functions () in
+  let tf =
+    Format.get_formatter_tag_functions () in
+  { 
+    print_tags = Format.get_print_tags ();
+    print_open_tag = tf.Format.print_open_tag;
+    print_close_tag = tf.Format.print_close_tag;
+    out_string = out_string;
+    out_newline = out_newline;
+  }
 ;;
 
 let install_tag_handler th =
   Format.set_print_tags th.print_tags;
-  Format.set_mark_tags th.mark_tags;
-  Format.set_formatter_tag_functions th.tag_functions;
-  Format.set_formatter_out_functions th.out_functions;
+
+  let tf = Format.get_formatter_tag_functions () in
+
+  Format.set_formatter_tag_functions
+    { tf with
+      Format.print_open_tag = th.print_open_tag;
+      Format.print_close_tag = th.print_close_tag;
+    };
+  let (_out_string, out_flush, _out_newline, out_spaces) =
+    Format.get_all_formatter_output_functions () in
+  Format.set_all_formatter_output_functions
+    th.out_string out_flush th.out_newline out_spaces;
 ;;
 
 let cons_th th (th0, ths) = (th, th0 :: ths);;
@@ -59,26 +62,31 @@ let tl_ths (_, tl) =
   | th :: ths -> th, ths
 ;;
 
-let push_current_tag_handler, push_tag_handler,
-    pop_tag_handler, top_tag_handler =
+let tag_handlers_stack = ref (get_current_tag_handler (), []);;
 
-  let tag_handlers_stack = ref (default_tag_handler, []) in
+let top_tag_handler =
+  (fun () -> head_th !tag_handlers_stack)
+;;
 
+let push_current_tag_handler =
   (fun () ->
     let th = get_current_tag_handler () in
     tag_handlers_stack := cons_th th !tag_handlers_stack;
-  ),
+  )
+;;
+
+let push_tag_handler =
   (fun th ->
-    tag_handlers_stack := cons_th th !tag_handlers_stack;
+    push_current_tag_handler ();
     install_tag_handler th;
-  ),
+  )
+;;
+
+let pop_tag_handler =
   (fun () ->
     let th = top_tag_handler () in
     tag_handlers_stack := tail_th !tag_handlers_stack;
     install_tag_handler th;
-  ),
-  (fun () ->
-    head_th !tag_handlers_stack
   )
 ;;
 
@@ -99,7 +107,9 @@ let make_matlab_out_newline out_string =
 ;;
 
 let make_regular_print_close_tag print_close_tag = function
-  | "m" | "n" -> pop_tag_handler ()
+  | "m" | "n" as tag ->
+    prerr_endline (Printf.sprintf "Tag %s has been closed" tag);
+    pop_tag_handler ()
   | t -> print_close_tag t
 ;;
 
@@ -110,23 +120,14 @@ let rec make_regular_tag_handler () =
   let th = get_current_tag_handler () in
   { th with
     print_tags = true;
-    out_functions = {
-      th.out_functions with
-      Format.out_newline =
-        make_regular_out_newline th.out_functions.out_string;
-    };
-    tag_functions = {
-      th.tag_functions with
-      Format.print_open_tag =
-        make_regular_print_open_tag
-          th.tag_functions.Format.print_open_tag;
-      Format.print_close_tag =
-        make_regular_print_close_tag th.tag_functions.Format.print_close_tag;
-    };
+    print_open_tag = make_regular_print_open_tag th.print_open_tag;
+    print_close_tag = make_regular_print_close_tag th.print_close_tag;
+    out_newline = make_regular_out_newline th.out_string;
   }
 
 and make_regular_print_open_tag print_open_tag = function
-  | "m" ->
+  | "m" | "" as tag ->
+prerr_endline (Printf.sprintf "Tag %s has been open" tag);
     push_tag_handler (make_matlab_tag_handler ());
   | "n" ->
     push_tag_handler (make_regular_tag_handler ());
@@ -138,23 +139,14 @@ and make_matlab_tag_handler () =
   let th = get_current_tag_handler () in
   { th with
     print_tags = true;
-    out_functions = {
-      th.out_functions with
-      Format.out_newline =
-        make_matlab_out_newline th.out_functions.out_string;
-    };
-    tag_functions = {
-      th.tag_functions with
-      Format.print_open_tag =
-        make_matlab_print_open_tag
-          th.tag_functions.Format.print_open_tag;
-      Format.print_close_tag =
-        make_matlab_print_close_tag th.tag_functions.Format.print_close_tag;
-    };
+    print_open_tag = make_matlab_print_open_tag th.print_open_tag;
+    print_close_tag = make_matlab_print_close_tag th.print_close_tag;
+    out_newline = make_matlab_out_newline th.out_string;
   }
 
 and make_matlab_print_open_tag print_open_tag = function
-  | "m" ->
+  | "m" | "" as tag ->
+prerr_endline (Printf.sprintf "Tag %s has been open" tag);
     push_tag_handler (make_matlab_tag_handler ());
   | "n" ->
     push_tag_handler (make_regular_tag_handler ());
@@ -177,4 +169,23 @@ let set_matlab_out_newline () =
         make_matlab_out_newline out_funs.Format.out_newline; }
 ;;
 *)
+Format.set_tags true;;
+Format.set_mark_tags false;;
+Format.set_print_tags true;;
+
+push_tag_handler (make_matlab_tag_handler ());;
+
+Format.printf
+  "@[<v>\
+     @{<m>\
+       @[<v>\
+         Starting dotdotdot@ toto@ %s@ titi@ end@ \
+       @]\
+     @}%s@ \
+     Fin de la boîte verticale top level\
+   @]\
+   @."
+  "Inside matlab dot dot dot"
+  "Outside of matlab dot dot dot"
+;;
 
