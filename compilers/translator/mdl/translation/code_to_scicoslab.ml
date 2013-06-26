@@ -32,7 +32,7 @@ let scicoslab_string =
           match s.[i] with
           | '\"' -> Buffer.add_string accu "\"\""
           | '\'' -> Buffer.add_string accu "\'\'"
-          | '\n' -> Buffer.add_string accu "...\n"
+          | '\n' -> Buffer.add_string accu "\\n"
           | c -> Buffer.add_char accu c
          end;
          loop (i + 1)) in
