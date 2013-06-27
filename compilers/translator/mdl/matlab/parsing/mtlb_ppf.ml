@@ -15,6 +15,42 @@
 
 open Format;;
 
+(* BEGIN: From the 4.01 Format module *)
+type formatter_out_functions = {
+  out_string : string -> int -> int -> unit;
+  out_flush : unit -> unit;
+  out_newline : unit -> unit;
+  out_spaces : int -> unit;
+}
+;;
+
+let pp_set_formatter_out_functions ppf out_funs = 
+  match out_funs with
+  | {
+      out_string = pp_out_string;
+      out_flush = pp_out_flush;
+      out_newline = pp_out_newline;
+      out_spaces = pp_out_spaces;
+    } ->
+    Format.pp_set_all_formatter_output_functions ppf
+      ~out:pp_out_string ~flush:pp_out_flush
+     ~newline:pp_out_newline ~spaces:pp_out_spaces
+;;
+
+let pp_get_formatter_out_functions ppf () =
+  let (pp_out_string, pp_out_flush,
+       pp_out_newline, pp_out_spaces) =
+    Format.pp_get_all_formatter_output_functions ppf () in
+  {
+    out_string = pp_out_string;
+    out_flush = pp_out_flush;
+    out_newline = pp_out_newline;
+    out_spaces = pp_out_spaces;
+  }
+;;
+
+(* END: From the 4.01 Format module *)
+
 type tag_handler = {
   tag_funs : formatter_tag_functions;
   out_funs : formatter_out_functions;
