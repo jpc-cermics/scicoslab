@@ -14,6 +14,7 @@
 (* $Id: genr_abs.ml 5389 2013-05-12 14:58:04Z ramin $ *)
 
 open Genr_utils
+open Instructions
 open Genr_utilities
 open Genr_block
 ;;
@@ -29,25 +30,25 @@ let genr block_id genr_info =
 
   let get_value = Genr_utilities.get_value_string genr_info in
 
-  let meth = "1"
-  and xx = get_value "TimeValues"
-  and yy = get_value "OutValues"
-  and periodic_option = "y"
-  and graf = "n" in
+  let meth = Instructions.Ss "1"
+  and xx = Instructions.Sv (get_value "TimeValues")
+  and yy = Sv (get_value "OutValues")
+  and periodic_option = Ss "y"
+  and graf = Ss "n" in
 
   let out_port_name = "out"
   and curv_c_name = "curv_c"
   and sample_clock_name = "sample_clock" in
 
-  let sample_time = Genr_utilities.get_sample_time genr_info in
+  let sample_time = Genr_utilities.get_sample_time_value genr_info in
 
   let sample_time =
     match sample_time with
-    | "-1"-> "0"
-    | t -> t in
+    | Ss "-1" | Sv "-1" -> Ss "0"
+    | Ss _ | Sv _ as t -> t in
 
   let out_port =
-    Genr_utilities.out_port_in_scsm0 out_port_name "1" (1, 0) in
+    Genr_utilities.out_port_in_scsm0 out_port_name 1 (1, 0) in
   let curv_c =
     let nports = (0, 1) in
     Genr_utilities.

@@ -14,8 +14,8 @@
 (* $Id: genr_discrete_pulse_generator.ml 4552 2011-04-07 16:58:16Z weis $ *)
 
 open Mdl_block_types
-open Concat_list
 open Instructions
+open Concat_list
 open Genr_utilities
 open Genr_block
 ;;
@@ -28,9 +28,9 @@ let scicos_block_type = scicos_block_type_for mdl_block_type;;
 
 let saturation_body block_id out_min out_max zcr =
   let scicos_parameters =
-    (Si "maxp", Sv out_max), [
-    (Si "minp", Sv out_min);
-    (Si "zeroc", Sv zcr);
+    (Si "maxp", out_max), [
+    (Si "minp", out_min);
+    (Si "zeroc", zcr);
     ] in
   [
     Instantiate_block (block_id, scicos_block_type);
@@ -38,18 +38,19 @@ let saturation_body block_id out_min out_max zcr =
   ]
 ;;
 
-let genr block_id desc =
+let genr block_id genr_info =
 
-  let sample_time = Genr_utilities.get_sample_time desc
-  and zcr = Genr_utilities.get_zero_crossing desc
-  and out_min = Genr_utilities.get_value_string desc "LowerLimit"
-  and out_max = Genr_utilities.get_value_string desc "UpperLimit"
-  in
+  let sample_time = Genr_utilities.get_sample_time_value genr_info
+  and zcr = Genr_utilities.get_zero_crossing_value genr_info
+  and out_min =
+    Sv (Genr_utilities.get_value_string genr_info "LowerLimit")
+  and out_max =
+    Sv (Genr_utilities.get_value_string genr_info "UpperLimit") in
 
   match sample_time with
-  | "-1" ->
+  | Ss "-1" | Sv "-1" ->
     list (saturation_body block_id out_min out_max zcr)
-  | _ ->
+  | Ss _ | Sv _ ->
 
    let in_port_name = "in"
    and out_port_name = "out"
@@ -58,18 +59,19 @@ let genr block_id desc =
    and sample_clock_name = "sample_clock" in
 
    let in_port =
-     Genr_utilities.in_port_in_scsm0 in_port_name "1" (0, 0) in
+     Genr_utilities.in_port_in_scsm0 in_port_name 1 (0, 0) in
    let out_port =
-     Genr_utilities.out_port_in_scsm0 out_port_name "1" (3, 0) in
+     Genr_utilities.out_port_in_scsm0 out_port_name 1 (3, 0) in
    let out_data_type =
-     Genr_utilities.scicos_out_data_type
+     Genr_utilities.scicos_out_data_type_value
        (Mdl_deep_ast.Deep_string "double") in
    let samphold =
      Genr_utilities.samphold_in_scsm0 samphold_name out_data_type (1, 0) in
    let saturation =
      let nports = (1, 1) in
      let body = saturation_body Genr_utils.blk0 out_min out_max zcr in
-     Genr_utilities.add_block_body_in_scsm0 saturation_name body nports (2, 0) in
+     Genr_utilities.add_block_body_in_scsm0
+       saturation_name body nports (2, 0) in
    let sample_clock =
      Genr_utilities.sample_clock_in_scsm0
        sample_clock_name sample_time (1, 1) in

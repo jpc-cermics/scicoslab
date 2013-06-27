@@ -31,7 +31,7 @@ let scicos_block_type =
 let genr block_id genr_info =
 
   let get_value = Genr_utilities.get_value_string genr_info in
-  let sample_time = Genr_utilities.get_sample_time genr_info in
+  let sample_time = Genr_utilities.get_sample_time_value genr_info in
 
   let number_of_dimensions_name = "NumberOfDimensions"
   and index_mode_name = "IndexMode"
@@ -39,45 +39,48 @@ let genr block_id genr_info =
   and indices_name = "Indices"
   and elements_name = "Elements" in
 
-  let default_number_of_dimensions_value = "1"
-  and default_index_options_value = "Index vector (dialog)" in
+  let default_number_of_dimensions_value = Ss "1"
+  and default_index_options_value = Ss "Index vector (dialog)" in
 
   let number_of_dimensions =
     if Genr_utilities.exists_argument genr_info number_of_dimensions_name
     then
-      Genr_utilities.get_value_string genr_info number_of_dimensions_name
+      Sv (Genr_utilities.get_value_string genr_info number_of_dimensions_name)
     else
       default_number_of_dimensions_value
 
-  and index_mode = Genr_utilities.get_value_string genr_info index_mode_name
+  and index_mode =
+    Ss (Genr_utilities.get_value_string genr_info index_mode_name)
 
   and index_options =
     if Genr_utilities.exists_argument genr_info index_options_name
     then
-      Genr_utilities.get_value_string genr_info index_options_name
+      Sv (Genr_utilities.get_value_string genr_info index_options_name)
     else
       default_index_options_value
 
-  and indices =
+  and indices_string =
     if Genr_utilities.exists_argument genr_info indices_name
-    then get_value indices_name else get_parameter_value_string genr_info elements_name in
+    then get_value indices_name
+    else get_parameter_value_string genr_info elements_name in
 
-  let get_ind () =
+  let ind =
     match index_mode with
-    | "One-based" -> indices
-    | _ -> Printf.sprintf "(%s)+1" indices in
+    | Ss "One-based" | Sv "One-based" -> Ss indices_string
+    | Ss _ | Sv _ -> Sv (Printf.sprintf "(%s) + 1" indices_string) in
 
   match number_of_dimensions, index_options with
-  | "1", index_options when index_options = default_index_options_value ->
+  | ((Ss "1" | Sv "1"),
+     index_options) when index_options = default_index_options_value ->
     begin match sample_time with
-    | "-1" ->
-      let scicos_parameters = (Si "ind", Sv (get_ind ())), [] in
+    | Ss "-1" | Sv "-1" ->
+      let scicos_parameters = (Si "ind", ind), [] in
       list [
         Instantiate_block (block_id, scicos_block_type);
         Set_block_parameters (block_id, scicos_parameters);
       ]
 
-    | _ ->
+    | Ss _ | Sv _ ->
 
       let in_port_name = "in"
       and out_port_name = "out"
@@ -85,21 +88,22 @@ let genr block_id genr_info =
       and extractor_name = "extractor"
       and sample_clock_name = "sample_clock" in
 
-      let inherit_data_type = "-1" in
+      let inherit_data_type = Ss "-1" in
 
       let in_port =
-        Genr_utilities.in_port_in_scsm0 in_port_name "1" (0, 0) in
+        Genr_utilities.in_port_in_scsm0 in_port_name 1 (0, 0) in
       let out_port =
-        Genr_utilities.out_port_in_scsm0 out_port_name "1" (3, 0) in
+        Genr_utilities.out_port_in_scsm0 out_port_name 1 (3, 0) in
       let samphold =
-        Genr_utilities.samphold_in_scsm0 samphold_name inherit_data_type (1, 0) in
+        Genr_utilities.samphold_in_scsm0
+          samphold_name inherit_data_type (1, 0) in
       let extractor =
         let nports = (1, 1) in
         Genr_utilities.
         add_block_body_in_scsm0 extractor_name
           (genr_instructions_for mdl_block_type
              [
-               Scicos_arg "ind", Scicos_value (get_ind ());
+               Scicos_arg "ind", Scicos_value ind;
              ]
              [] blk0 genr_info)
           nports
@@ -127,10 +131,11 @@ let genr block_id genr_info =
 
     super_block_in_scsm0 block_id super_body
     end
-  | t1, t2 ->
+  | (Ss t1 | Sv t1), (Ss t2 | Sv t2) ->
     Say.warning
       (Printf.sprintf "Selector Simulink block translation: \
-         Case of number of dimensions %s and index options %s not yet implemented" t1 t2);
+         Case of number of dimensions %s and index options %s \
+         is not yet implemented" t1 t2);
     Genr_not_yet_translated.genr block_id genr_info
 ;;
 
