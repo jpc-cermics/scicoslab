@@ -55,7 +55,7 @@ LINK_BIN_OBJS=$(BIN_OBJS)
 
 EXE=simport
 
-.PHONY: exebyt exebin
+.PHONY: exebyt exebin info identity ignore
 
 byt: $(CAML_FILES) exebyt
 
@@ -119,5 +119,35 @@ info:
 	echo "CAML_GENERATED_FILES are" &&\
 	echo $(CAML_GENERATED_FILES) &&\
 	echo
+
+identity:
+	FILES=`find . -type f -a -exec grep -l '$$Id:' {} \; | grep -v .svn` &&\
+	for file in $$FILES; do\
+	  svn propset svn:keywords "Id" $$file;\
+	  IER=$$? &&\
+	  case $$IER in\
+	    0) ;;\
+	    *) echo "Cannot make $@ for file $$file" &&\
+	       exit $$IER;;\
+	  esac;\
+	done
+
+ignore:
+	DIRS=`find . -type d | grep -v .svn` &&\
+	for dir in $$DIRS; do\
+	  echo $$dir &&\
+	  if test -d $$dir/.svn; then\
+	    if test -r $$dir/.cvsignore; then\
+	      (cd $$dir &&\
+	       svn propset svn:ignore -F ./.cvsignore .);\
+	    fi;\
+	  fi;\
+	  IER=$$? &&\
+	  case $$IER in\
+	    0) ;;\
+	    *) echo "Cannot make $@ in directory $$dir" &&\
+	       exit $$IER;;\
+	  esac;\
+	done
 
 include $(ROOT_DIR)/config/Caml.mk

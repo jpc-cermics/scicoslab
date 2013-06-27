@@ -11,7 +11,7 @@
 (*                                                                     *)
 (***********************************************************************)
 
-(* $Id: deep_ast_pprint.mli 4906 2011-09-16 16:01:33Z weis $ *)
+(* $Id$ *)
 
 val pprint : Format.formatter -> Deep_ast.expression -> unit
 ;;

@@ -24,7 +24,7 @@ Model {
       StatesWhenEnabling      "held"
     }
     ParameterArgumentNames  ""
-    ComputedModelVersion    "$Id: flightcode.mdl 810 2012-04-25 16:46:43Z murch $"
+    ComputedModelVersion    "$Id$"
     NumModelReferences	    0
     NumTestPointedSignals   0
   }
@@ -86,7 +86,7 @@ Model {
   ModifiedDateFormat	  "%<Auto>"
   LastModifiedDate	  "Wed Jan 16 11:43:00 2013"
   RTWModifiedTimeStamp	  280237373
-  ModelVersionFormat	  "$Id: flightcode.mdl 810 2012-04-25 16:46:43Z murch $"
+  ModelVersionFormat	  "$Id$"
   ConfigurationManager	  "None"
   SampleTimeColors	  off
   SampleTimeAnnotations	  off

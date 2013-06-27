@@ -13,7 +13,7 @@
 (*                                                                     *)
 (***********************************************************************)
 
-(* $Id: scoping.mli,v 1.1 2011-08-08 19:09:58 weis Exp $ *)
+(* $Id$ *)
 
 val scope : Mbd_ast.expression -> Mbd_ast.expression;;
 

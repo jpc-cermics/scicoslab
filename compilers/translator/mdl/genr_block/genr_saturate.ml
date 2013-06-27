@@ -11,7 +11,7 @@
 (*                                                                     *)
 (***********************************************************************)
 
-(* $Id: genr_discrete_pulse_generator.ml 4552 2011-04-07 16:58:16Z weis $ *)
+(* $Id$ *)
 
 open Mdl_block_types
 open Instructions

@@ -13,7 +13,7 @@
 (*                                                                     *)
 (***********************************************************************)
 
-(* $Id: splice_ast.mli,v 1.1 2011-08-08 19:09:58 weis Exp $ *)
+(* $Id$ *)
 
 open Mbd_deep_ast;;
 (* For unop and binop and label *)

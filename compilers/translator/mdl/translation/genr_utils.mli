@@ -11,7 +11,7 @@
 (*                                                                     *)
 (***********************************************************************)
 
-(* $Id: genr_utils.ml 4476 2011-03-30 17:58:53Z weis $ *)
+(* $Id$ *)
 
 val scicos_input_port_type : Instructions.scicos_block_type
 val scicos_output_port_type : Instructions.scicos_block_type

@@ -11,7 +11,7 @@
 (*                                                                     *)
 (***********************************************************************)
 
-(* $Id: genr_band_limited_white_noise.ml 5389 2013-06-27 14:58:04Z ramin $ *)
+(* $Id$ *)
 
 open Instructions
 open Genr_utils

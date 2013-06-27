@@ -11,7 +11,7 @@
 (*                                                                     *)
 (***********************************************************************)
 
-(* $Id: code_to_scicoslab.mli 5339 2013-05-03 13:31:06Z weis $ *)
+(* $Id$ *)
 
 (** The procedures to translate MatLab code to Scicoslab code. *)
 

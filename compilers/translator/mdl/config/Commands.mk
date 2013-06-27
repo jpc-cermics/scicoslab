@@ -13,7 +13,7 @@
 #                                                                    #
 ######################################################################
 
-# $Id: Commands.mk 4962 2011-09-25 12:46:14Z weis $
+# $Id$
 
 # This Makefile is a generic configuration Makefile for Caml applications.
 # This Makefile is independent of the software to be built and

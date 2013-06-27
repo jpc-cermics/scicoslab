@@ -11,7 +11,7 @@
 (*                                                                     *)
 (***********************************************************************)
 
-(* $Id: m_to_nsp.mli 5339 2013-05-03 13:31:06Z weis $ *)
+(* $Id$ *)
 
 (** The procedures to translate Matlab code to Nsp code. *)
 

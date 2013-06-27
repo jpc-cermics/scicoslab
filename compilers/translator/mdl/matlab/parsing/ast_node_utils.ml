@@ -12,7 +12,7 @@
 (*                                                                     *)
 (***********************************************************************)
 
-(* $Id: ast_node_utils.ml 852 2013-04-12 00:40:07Z weis $ *)
+(* $Id$ *)
 
 (** {6 General exception mechanism for functions walking on ast nodes} *)
 

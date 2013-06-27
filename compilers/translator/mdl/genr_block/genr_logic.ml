@@ -11,7 +11,7 @@
 (*                                                                     *)
 (***********************************************************************)
 
-(* $Id: genr_data_type_conversion.ml 4906 2011-09-16 16:01:33Z weis $ *)
+(* $Id$ *)
 
 open Mdl_block_types
 open Mdl_basics_explicit_ast

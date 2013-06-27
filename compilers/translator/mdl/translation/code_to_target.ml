@@ -11,7 +11,7 @@
 (*                                                                     *)
 (***********************************************************************)
 
-(* $Id: code_to_scicoslab.mli 5339 2013-05-03 13:31:06Z weis $ *)
+(* $Id$ *)
 
 (** The procedure to print the translator instructions to a target language
   source file that generates the Scicos translation of an MDL file. *)

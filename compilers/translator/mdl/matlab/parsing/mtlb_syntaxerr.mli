@@ -9,7 +9,7 @@
 (*                                                                     *)
 (***********************************************************************)
 
-(* $Id: mod_syntaxerr.mli,v 1.1 2012-03-01 12:40:47 jpc Exp $ *)
+(* $Id$ *)
 
 (* Auxiliary type for reporting syntax errors *)
 

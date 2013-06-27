@@ -12,7 +12,7 @@
 (*                                                                     *)
 (***********************************************************************)
 
-(* $Id: location.ml 730 2013-03-20 00:30:56Z weis $ *)
+(* $Id$ *)
 
 type position = Lexing.position = {
   pos_fname : string;

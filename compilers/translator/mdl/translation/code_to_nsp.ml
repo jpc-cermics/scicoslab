@@ -11,7 +11,7 @@
 (*                                                                     *)
 (***********************************************************************)
 
-(* $Id: code_to_scicoslab.ml 5567 2013-06-22 17:01:02Z chancelier $ *)
+(* $Id$ *)
 
 (** The set of instructions to generate Scicos schemes. *)
 
