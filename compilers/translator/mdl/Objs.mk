@@ -299,7 +299,6 @@ MATLAB_LEX_BYT_OBJS=\
 
 MATLAB_LEX_CAML_FILES=\
  $(MATLAB_DIR)/parsing/mtlb_location.mli\
- $(MATLAB_DIR)/parsing/ast_node.mli\
  $(MATLAB_LEX_BYT_OBJS:.cmo=.ml)\
 
 MATLAB_LEX_CAML_GENERATED_FILES=\
@@ -308,6 +307,7 @@ MATLAB_LEX_CAML_GENERATED_FILES=\
 MATLAB_PARSE_BYT_OBJS=\
  $(MATLAB_DIR)/parsing/ast_node_utils.cmo\
  $(MATLAB_DIR)/parsing/myformat.cmo\
+ $(MATLAB_DIR)/parsing/mtlb_ppf.cmo\
  $(MATLAB_DIR)/parsing/mtlb_ast_funs.cmo\
  $(MATLAB_DIR)/parsing/mtlb_ast_to_source.cmo\
  $(MATLAB_DIR)/parsing/mtlb_syntaxerr.cmo\
@@ -319,7 +319,11 @@ MATLAB_PARSE_BYT_OBJS=\
  $(MATLAB_DIR)/parsing/mtlb_to_ast.cmo\
 
 MATLAB_PARSE_CAML_FILES=\
+ $(MATLAB_DIR)/parsing/ast_node.mli\
+ $(MATLAB_DIR)/parsing/ast_node_utils.mli\
  $(MATLAB_DIR)/parsing/mtlb_ast.mli\
+ $(MATLAB_DIR)/parsing/mtlb_ppf.mli\
+ $(MATLAB_DIR)/parsing/mtlb_errors.mli\
  $(MATLAB_DIR)/parsing/mtlb_syntaxerr.mli\
  $(MATLAB_DIR)/parsing/mtlb_parser.mli\
  $(MATLAB_DIR)/parsing/mtlb_to_ast.mli\

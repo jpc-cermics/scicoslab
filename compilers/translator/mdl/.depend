@@ -287,7 +287,6 @@
     ./split/mdl_split.cmx ./inheritance/mdl_explicit_ast.cmi \
     ./split/mdl_to_split_ast.cmi
 ./matlab/parsing/mtlb_location.cmi : ./basics/path.cmi
-./matlab/parsing/ast_node.cmi : ./matlab/parsing/mtlb_location.cmi
 ./matlab/parsing/mtlb_location.cmo : ./matlab/parsing/mtlb_location.cmi
 ./matlab/parsing/mtlb_location.cmx : ./matlab/parsing/mtlb_location.cmi
 ./matlab/parsing/mtlb_lexer.cmo : ./matlab/parsing/mtlb_parser.cmi \
@@ -296,7 +295,12 @@
 ./matlab/parsing/mtlb_lexer.cmx : ./matlab/parsing/mtlb_parser.cmx \
     ./matlab/parsing/mtlb_location.cmx ./matlab/parsing/mtlb_ast.cmi \
     ./basics/hash_table.cmx
+./matlab/parsing/ast_node.cmi : ./matlab/parsing/mtlb_location.cmi
+./matlab/parsing/ast_node_utils.cmi : ./matlab/parsing/mtlb_location.cmi \
+    ./matlab/parsing/ast_node.cmi
 ./matlab/parsing/mtlb_ast.cmi : ./matlab/parsing/ast_node.cmi
+./matlab/parsing/mtlb_ppf.cmi :
+./matlab/parsing/mtlb_errors.cmi :
 ./matlab/parsing/mtlb_syntaxerr.cmi : ./matlab/parsing/mtlb_location.cmi
 ./matlab/parsing/mtlb_parser.cmi : ./matlab/parsing/mtlb_ast.cmi
 ./matlab/parsing/mtlb_to_ast.cmi : ./basics/path.cmi \
@@ -307,6 +311,8 @@
     ./matlab/parsing/ast_node.cmi ./matlab/parsing/ast_node_utils.cmi
 ./matlab/parsing/myformat.cmo : ./matlab/parsing/myformat.cmi
 ./matlab/parsing/myformat.cmx : ./matlab/parsing/myformat.cmi
+./matlab/parsing/mtlb_ppf.cmo : ./matlab/parsing/mtlb_ppf.cmi
+./matlab/parsing/mtlb_ppf.cmx : ./matlab/parsing/mtlb_ppf.cmi
 ./matlab/parsing/mtlb_ast_funs.cmo : ./matlab/parsing/mtlb_ast.cmi \
     ./matlab/parsing/ast_node_utils.cmi ./matlab/parsing/ast_node.cmi
 ./matlab/parsing/mtlb_ast_funs.cmx : ./matlab/parsing/mtlb_ast.cmi \
@@ -363,11 +369,11 @@
 ./matlab/translating/m_transl_to_nsp.cmx : ./matlab/parsing/myformat.cmx \
     ./matlab/parsing/mtlb_to_ast.cmx ./matlab/parsing/mtlb_ast_to_source.cmx \
     ./matlab/translating/m_transl_to_nsp.cmi
-./matlab/translating/m_transl_to_scicoslab.cmo : \
+./matlab/translating/m_transl_to_scicoslab.cmo : ./configuration/say.cmi \
     ./matlab/parsing/myformat.cmi ./matlab/parsing/mtlb_to_ast.cmi \
     ./matlab/parsing/mtlb_ast_to_source.cmo \
     ./matlab/translating/m_transl_to_scicoslab.cmi
-./matlab/translating/m_transl_to_scicoslab.cmx : \
+./matlab/translating/m_transl_to_scicoslab.cmx : ./configuration/say.cmx \
     ./matlab/parsing/myformat.cmx ./matlab/parsing/mtlb_to_ast.cmx \
     ./matlab/parsing/mtlb_ast_to_source.cmx \
     ./matlab/translating/m_transl_to_scicoslab.cmi
@@ -398,7 +404,7 @@
     ./inheritance/mdl_basics_explicit_ast.cmi ./translation/instructions.cmi
 ./translation/mdl_translation.cmi : ./dast/mdl_deep_ast.cmi \
     ./inheritance/mdl_basics_explicit_ast.cmi ./translation/instructions.cmi \
-    ./basics/ident.cmi ./basics/hash_table.cmi ./basics/binding.cmi
+    ./basics/hash_table.cmi ./basics/binding.cmi
 ./translation/model_to_code.cmi : \
     ./inheritance/mdl_implementation_explicit_ast.cmi \
     ./translation/instructions.cmi
@@ -535,6 +541,12 @@
     ./inheritance/mdl_basics_explicit_ast.cmi ./translation/instructions.cmi \
     ./translation/genr_utils.cmx ./genr_block/genr_utilities.cmx \
     ./translation/genr_block.cmx ./translation/concat_list.cmx
+./genr_block/genr_band_limited_white_noise.cmo : \
+    ./inheritance/mdl_basics_explicit_ast.cmi ./translation/genr_utils.cmi \
+    ./genr_block/genr_utilities.cmo ./translation/genr_block.cmi
+./genr_block/genr_band_limited_white_noise.cmx : \
+    ./inheritance/mdl_basics_explicit_ast.cmi ./translation/genr_utils.cmx \
+    ./genr_block/genr_utilities.cmx ./translation/genr_block.cmx
 ./genr_block/genr_compare_to_constant.cmo : \
     ./inheritance/mdl_basics_explicit_ast.cmi ./translation/instructions.cmi \
     ./translation/genr_utils.cmi ./genr_block/genr_utilities.cmo \
