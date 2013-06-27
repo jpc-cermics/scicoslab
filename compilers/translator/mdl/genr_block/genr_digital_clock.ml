@@ -25,9 +25,9 @@ let scicos_block_type = scicos_block_type_for mdl_block_type;;
 
 let genr block_id desc =
 
-  let out_data_type = Genr_utilities.get_out_data_type desc
-  and sat = Genr_utilities.get_saturation desc
-  and sample_time = Genr_utilities.get_sample_time desc in
+  let out_data_type = Genr_utilities.get_out_data_type_value desc
+  and sat = Genr_utilities.get_saturation_value desc
+  and sample_time = Genr_utilities.get_sample_time_value desc in
 
   let out_port_name = "out"
   and time_f_name = "time_f"
@@ -36,7 +36,7 @@ let genr block_id desc =
   and convert_name = "convert" in
 
   let out_port =
-    Genr_utilities.out_port_in_scsm0 out_port_name "1" (2, 0) in
+    Genr_utilities.out_port_in_scsm0 out_port_name 1 (2, 0) in
 
   let time_f =
     Genr_utilities.time_f_in_scsm0 time_f_name (0, 0) in

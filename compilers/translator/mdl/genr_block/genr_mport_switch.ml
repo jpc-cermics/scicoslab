@@ -66,34 +66,34 @@ let genr block_id genr_info =
     | true -> 0
     | false -> 1 in
 
-  let rule = get_rule ()
-  and base = get_base ()  in
+  let rule = Ss (string_of_int (get_rule ()))
+  and base = Ss (string_of_int (get_base ()))  in
 
-  let sample_time = Genr_utilities.get_sample_time genr_info in
-  let inputs = get_value "Inputs" in
-  let int_nin = int_of_string inputs + 1  in
+  let sample_time = Genr_utilities.get_sample_time_value genr_info in
+  let nin_string = get_value "Inputs" in
+  let nin_int = int_of_string nin_string + 1 in
 
   match sample_time with
-  | "-1" ->
+  | Ss "-1" | Sv "-1" ->
     let scicos_parameters =
-      (Si "nin", Sv inputs), [
-       Si "base", Ss (string_of_int base);
-       Si "rule", Ss (string_of_int rule);
+      (Si "nin", Ss nin_string), [
+       Si "base", base;
+       Si "rule", rule;
     ] in
     list [
       Instantiate_block (block_id, scicos_block_type);
       Set_block_parameters (block_id, scicos_parameters);
     ]
 
-  | _ ->
+  | Ss _ | Sv _ ->
 
-    let out_data_type = Genr_utilities.get_out_data_type genr_info in
+    let out_data_type = Genr_utilities.get_out_data_type_value genr_info in
 
     let in_names, in_ports =
-      Genr_utilities.in_ports_in_scm0 int_nin in
+      Genr_utilities.in_ports_in_scm0 nin_int in
 
     let samphold_names, sampholds =
-      Genr_utilities.sampholds_in_scsm0 out_data_type int_nin in
+      Genr_utilities.sampholds_in_scsm0 out_data_type nin_int in
 
     let split_event_name = "split_event"
     and sample_clock_name = "sample_clock" in
@@ -102,23 +102,23 @@ let genr block_id genr_info =
     and mport_switch_name = "mport_switch" in
 
     let split_event =
-      Genr_utilities.split_event_in_scsm0 split_event_name (1, int_nin) in
+      Genr_utilities.split_event_in_scsm0 split_event_name (1, nin_int) in
     let sample_clock =
       Genr_utilities.sample_clock_in_scsm0
-        sample_clock_name sample_time (1, int_nin + 1) in
+        sample_clock_name sample_time (1, nin_int + 1) in
 
     let out_port =
-      Genr_utilities.out_port_in_scsm0 out_port_name "1" (3, 0) in
+      Genr_utilities.out_port_in_scsm0 out_port_name 1 (3, 0) in
 
     let mport_switch =
-      let nports = (int_nin, 1) in
+      let nports = (nin_int, 1) in
       Genr_utilities.
       add_block_body_in_scsm0 mport_switch_name
         (genr_instructions_for mdl_block_type
            [
-             Scicos_arg "nin", Scicos_value inputs;
-             Scicos_arg "base", Scicos_value (string_of_int base);
-             Scicos_arg "rule", Scicos_value (string_of_int rule);
+             Scicos_arg "nin", Scicos_value (Ss nin_string);
+             Scicos_arg "base", Scicos_value base;
+             Scicos_arg "rule", Scicos_value rule;
            ]
            [] blk0 genr_info)
         nports

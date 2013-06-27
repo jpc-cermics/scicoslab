@@ -15,6 +15,7 @@
 
 open Mdl_block_types
 open Mdl_basics_explicit_ast
+open Instructions
 open Genr_utilities
 open Genr_block
 ;;
@@ -24,27 +25,27 @@ let mdl_block_type =
 ;;
 let scicos_block_type = scicos_block_type_for mdl_block_type;;
 
-let genr block_id desc =
+let genr block_id genr_info =
 
    (* OutMin= para.OutMin  // not supported
    OutMax= para.OutMax // not supported *)
-  let out_data_type = get_out_data_type desc in
+  let out_data_type = get_out_data_type_value genr_info in
 
   (* LockScale= para.LockScale // not supported
    ConvertRealWorld= para.ConvertRealWorld // not supported
    RndMeth= para.RndMeth // not supported *)
-  let saturation = get_saturation desc in
-  let sample_time = get_sample_time desc in
+  let saturation = get_saturation_value genr_info in
+  let sample_time = get_sample_time_value genr_info in
 
   match sample_time with
-  | "-1" ->
+  | Instructions.Ss "-1" | Instructions.Sv "-1" ->
     genr_code_for (Explicit_block_type DataTypeConversion)
-      [ Scicos_arg "it", Scicos_value "-1";
+      [ Scicos_arg "it", Scicos_value (Ss "-1");
         Scicos_arg "ot", Scicos_value out_data_type;
         Scicos_arg "np", Scicos_value saturation; ]
-      [] block_id desc
+      [] block_id genr_info
 
-  | sample_time ->
+  | Ss _ | Sv _ ->
 
     let in_port_name = "in"
     and samphold_name = "samphold"
@@ -53,7 +54,7 @@ let genr block_id desc =
     and out_port_name = "out_port" in
 
     let in_port =
-      Genr_utilities.in_port_in_scsm0 in_port_name "1" (0, 0) in
+      Genr_utilities.in_port_in_scsm0 in_port_name 1 (0, 0) in
 
     let samphold =
       Genr_utilities.samphold_in_scsm0
@@ -68,7 +69,7 @@ let genr block_id desc =
         convert_name out_data_type saturation (2, 0) in
 
     let out_port =
-      Genr_utilities.out_port_in_scsm0 out_port_name "1" (3, 0) in
+      Genr_utilities.out_port_in_scsm0 out_port_name 1 (3, 0) in
 
     let links = [
       Genr_utilities.add_link_in_scsm0 in_port_name 1 samphold_name 1 [];

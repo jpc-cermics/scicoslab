@@ -37,7 +37,7 @@ let genr block_id desc =
   | "none", "internal" ->
     Genr_utilities.genr_code_for mdl_block_type
       [ Scicos_arg "x0", Simulink_arg "InitialCondition";
-        Scicos_arg "reinit", Scicos_value "0";
+        Scicos_arg "reinit", Scicos_value (Ss "0");
         Scicos_arg "satur", Simulink_arg_bool "LimitOutput";
         Scicos_arg "maxp", Simulink_arg "UpperSaturationLimit";
         Scicos_arg "lowp", Simulink_arg "LowerSaturationLimit"; ]
@@ -51,11 +51,11 @@ let genr block_id desc =
     and event_gen_name = "event_gen" in
 
     let in_port1 =
-      Genr_utilities.in_port_in_scsm0 in_port1_name "1" (0, 1) in
+      Genr_utilities.in_port_in_scsm0 in_port1_name 1 (0, 1) in
     let in_port2 =
-      Genr_utilities.in_port_in_scsm0 in_port2_name "2" (0, 0) in
+      Genr_utilities.in_port_in_scsm0 in_port2_name 2 (0, 0) in
     let out_port =
-      Genr_utilities.out_port_in_scsm0 out_port_name "1" (3, 0) in
+      Genr_utilities.out_port_in_scsm0 out_port_name 1 (3, 0) in
     let integrator =
       let nports = (2, 1) in
       Genr_utilities.
@@ -63,7 +63,7 @@ let genr block_id desc =
         (genr_instructions_for mdl_block_type
            [
             Scicos_arg "x0", Simulink_arg "InitialCondition";
-            Scicos_arg "reinit", Scicos_value "1";
+            Scicos_arg "reinit", Scicos_value (Ss "1");
             Scicos_arg "satur", Simulink_arg_bool "LimitOutput";
             Scicos_arg "maxp", Simulink_arg "UpperSaturationLimit";
             Scicos_arg "lowp", Simulink_arg "LowerSaturationLimit";
@@ -78,7 +78,7 @@ let genr block_id desc =
       add_block_body_in_scsm0 event_gen_name
         (genr_instructions_for_scicos_block_type (Sbt "EVTGEN_f")
            [
-            Scicos_arg "tt", Scicos_value "0";
+            Scicos_arg "tt", Scicos_value (Ss "0");
            ]
 
            [] blk0 desc)

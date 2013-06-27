@@ -17,7 +17,9 @@ let mdl_block_type =
   Mdl_basics_explicit_ast.Explicit_block_source_type "Compare To Zero"
 ;;
 
-let genr = Genr_compare_to_constant.genr_comparison "0";;
+let genr =
+  Genr_compare_to_constant.genr_comparison (Instructions.Ss "0")
+;;
 
 Genr_block.add_translator mdl_block_type genr
 ;;

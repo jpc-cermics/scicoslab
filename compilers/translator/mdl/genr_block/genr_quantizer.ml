@@ -30,24 +30,24 @@ let scicos_block_type =
 
 let genr block_id genr_info =
 
-  let sample_time = Genr_utilities.get_sample_time genr_info in
+  let sample_time = Genr_utilities.get_sample_time_value genr_info in
 
   let get_value = Genr_utilities.get_value_string genr_info in
-  let quantization_interval = get_value "QuantizationInterval"
-  and meth = "1" in
+  let quantization_interval = Sv (get_value "QuantizationInterval")
+  and meth = Ss "1" in
 
   match sample_time with
-  | "-1" ->
+  | Ss "-1" | Sv "-1" ->
     let scicos_parameters =
-      (Si "pas", Sv quantization_interval), [
-       Si "meth", Sv meth;
+      (Si "pas", quantization_interval), [
+       Si "meth", meth;
     ] in
     list [
       Instantiate_block (block_id, scicos_block_type);
       Set_block_parameters (block_id, scicos_parameters);
     ]
 
-  | _ ->
+  | Ss _ | Sv _ ->
 
     let in_port_name = "in"
     and out_port_name = "out"
@@ -55,12 +55,12 @@ let genr block_id genr_info =
     and quantizer_name = "quantizer"
     and sample_clock_name = "sample_clock" in
 
-    let inherit_data_type = "-1" in
+    let inherit_data_type = Ss "-1" in
 
     let in_port =
-      Genr_utilities.in_port_in_scsm0 in_port_name "1" (0, 0) in
+      Genr_utilities.in_port_in_scsm0 in_port_name 1 (0, 0) in
     let out_port =
-      Genr_utilities.out_port_in_scsm0 out_port_name "1" (3, 0) in
+      Genr_utilities.out_port_in_scsm0 out_port_name 1 (3, 0) in
     let samphold =
       Genr_utilities.samphold_in_scsm0 samphold_name inherit_data_type (1, 0) in
     let quantizer =

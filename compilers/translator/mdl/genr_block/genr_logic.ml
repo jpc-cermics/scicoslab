@@ -28,40 +28,45 @@ let scicos_block_type =
   Genr_utilities.scicos_block_type_for mdl_block_type
 ;;
 
-let get_scicos_logical_operator op =
-  match op with
-  | "AND" -> 0
-  | "OR" -> 1
-  | "NAND" -> 2
-  | "NOR" -> 3
-  | "XOR" -> 4
-  | "NOT" -> 5
-  | "NXOR" -> 6
-  | s ->
-    Genr_utilities.fatal_error
-      (Printf.sprintf "Logic block: unsupported logical operator %S" s)
+let get_scicos_logical_operator_value op =
+  let op =
+    match op with
+    | "AND" -> 0
+    | "OR" -> 1
+    | "NAND" -> 2
+    | "NOR" -> 3
+    | "XOR" -> 4
+    | "NOT" -> 5
+    | "NXOR" -> 6
+    | s ->
+      Genr_utilities.fatal_error
+        (Printf.sprintf "Logic block: unsupported logical operator %S" s) in
+  Instructions.Ss (string_of_int op)
 ;;
 
-let genr block_id desc =
+let genr block_id genre_info =
 
-  let out_data_type = Genr_utilities.get_out_data_type desc in
-  let sample_time = Genr_utilities.get_sample_time desc in
+  let out_data_type = Genr_utilities.get_out_data_type_value genre_info in
+  let sample_time = Genr_utilities.get_sample_time_value genre_info in
 
   let operator =
-    get_scicos_logical_operator
-      (Genr_utilities.get_value_string desc "Operator") in
+    get_scicos_logical_operator_value
+      (Genr_utilities.get_value_string genre_info "Operator") in
 
-  let nin = if operator=5 then "1" else (Genr_utilities.get_value_string desc "Inputs") in
+  let nin =
+    if operator = Ss "5"
+    then Ss "1"
+    else Sv (Genr_utilities.get_value_string genre_info "Inputs") in
 
   match sample_time with
-  | "-1" ->
+  | Ss "-1" | Sv "-1" ->
     (* This simply is a Scicos LOGICAL_OP block, with
        nin, rule, Datatype, tp.
     *)
     let scicos_parameters =
-      (Si "nin", Sv nin), [
-       Si "rule", Ss (string_of_int operator);
-       Si "Datatype", Sv out_data_type;
+      (Si "nin", nin), [
+       Si "rule", operator;
+       Si "Datatype", out_data_type;
        Si "tp", Ss "0";
     ] in
     list [
@@ -69,7 +74,7 @@ let genr block_id desc =
       Set_block_parameters (block_id, scicos_parameters);
     ]
 
-  | _ ->
+  | Ss _ | Sv _ ->
 
     let in_port_name = "in_port"
     and out_port_name = "out_port"
@@ -78,7 +83,7 @@ let genr block_id desc =
     and sample_clock_name = "sample_clock" in
 
     let in_port =
-      Genr_utilities.in_port_in_scsm0 in_port_name "1" (0, 0) in
+      Genr_utilities.in_port_in_scsm0 in_port_name 1 (0, 0) in
     let samphold =
       Genr_utilities.samphold_in_scsm0 samphold_name out_data_type (1, 0) in
     let sample_clock =
@@ -91,15 +96,15 @@ let genr block_id desc =
         (genr_instructions_for mdl_block_type
            [
              Scicos_arg "nin", Scicos_value nin;
-             Scicos_arg "rule", Scicos_value (string_of_int operator);
+             Scicos_arg "rule", Scicos_value operator;
              Scicos_arg "Datatype", Scicos_value out_data_type;
-             Scicos_arg "tp", Scicos_value "0";
+             Scicos_arg "tp", Scicos_value (Ss "0");
            ]
-           [] blk0 desc)
+           [] blk0 genre_info)
         nports
         (2, 0) in
     let out_port =
-      Genr_utilities.out_port_in_scsm0 out_port_name "1" (3, 0) in
+      Genr_utilities.out_port_in_scsm0 out_port_name 1 (3, 0) in
 
     let links = [
       Genr_utilities.add_link_in_scsm0 in_port_name 1 samphold_name 1 [];

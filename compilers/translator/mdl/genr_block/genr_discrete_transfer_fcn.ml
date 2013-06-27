@@ -32,23 +32,23 @@ let genr block_id genr_info =
 
   let get_value = Genr_utilities.get_value_string genr_info in
 
-  let sample_time = Genr_utilities.get_sample_time genr_info in
+  let sample_time = Genr_utilities.get_sample_time_value genr_info in
 
   let get_component n =
-    Printf.sprintf "poly(mtlb_fliplr(%s),\"z\",\"coeff\")" n in
+    Printf.sprintf "poly (mtlb_fliplr (%s), \"z\", \"coeff\")" n in
 
-   let num = get_component (get_value "Numerator")
-   and den = get_component (get_value "Denominator") in
+  let num = Sv (get_component (get_value "Numerator"))
+  and den = Sv (get_component (get_value "Denominator")) in
 
   match sample_time with
-  | "-1" ->
-    let scicos_parameters = (Si "num", Sv num), [ Si "den", Sv den ] in
+  | Ss "-1" | Sv "-1" ->
+    let scicos_parameters = (Si "num", num), [ Si "den", den ] in
     list [
       Instantiate_block (block_id, scicos_block_type);
       Set_block_parameters (block_id, scicos_parameters);
     ]
 
-  | _ ->
+  | Ss _ | Sv _ ->
 
     let in_port_name = "in"
     and out_port_name = "out"
@@ -56,9 +56,9 @@ let genr block_id genr_info =
     and sample_clock_name = "sample_clock" in
 
     let in_port =
-      Genr_utilities.in_port_in_scsm0 in_port_name "1" (0, 0) in
+      Genr_utilities.in_port_in_scsm0 in_port_name 1 (0, 0) in
     let out_port =
-      Genr_utilities.out_port_in_scsm0 out_port_name "1" (2, 0) in
+      Genr_utilities.out_port_in_scsm0 out_port_name 1 (2, 0) in
     let dlr =
       let nports = (1, 1) in
       Genr_utilities.

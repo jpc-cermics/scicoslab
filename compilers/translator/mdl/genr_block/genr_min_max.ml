@@ -41,8 +41,9 @@ let rev_map_i_start2 start f l1 l2 =
     | [], [] -> accu
     | x :: l1, y :: l2 -> loop (f i x y :: accu) (i + 1) l1 l2
     | _, _ ->
-     failwith "rev_map_i_start2: \
-              the two list arguments should have the same length" in
+     failwith
+       "rev_map_i_start2: \
+        the two list arguments should have the same length" in
   loop [] start l1 l2
 ;;
 
@@ -51,42 +52,49 @@ let genr block_id genr_info =
   let get_value = Genr_utilities.get_value_string genr_info in
 
   let mm_error = "" in
-  let get_mm () =
-    match get_value "Function" with
-    | "min" -> "1"
-    | "max" -> "2"
-    | s ->
-      Say.warning (
-        Printf.sprintf "MinMax block with Function %s not yet supported" s);
-      mm_error in
 
-  let mm = get_mm () in
+  let get_mm_value () =
+    let mm =
+      match get_value "Function" with
+      | "min" -> "1"
+      | "max" -> "2"
+      | s ->
+        Say.warning (
+          Printf.sprintf
+            "MinMax block with Function %s not yet supported" s);
+        mm_error in
+    Ss mm in
 
-  if mm = mm_error then Genr_not_yet_translated.genr block_id genr_info else
+  let mm = get_mm_value () in
 
-  let zcr = Genr_utilities.get_zero_crossing genr_info
-  and sample_time = Genr_utilities.get_sample_time genr_info
-  and nin = get_value "Inputs" in
+  if mm = Ss mm_error
+  then Genr_not_yet_translated.genr block_id genr_info else
+
+  let zcr = Genr_utilities.get_zero_crossing_value genr_info
+  and sample_time = Genr_utilities.get_sample_time_value genr_info in
+
+  let nin_string = get_value "Inputs" in
+  let nin_int = int_of_string nin_string in
+  let nin = Ss nin_string in
 
   match sample_time with
-  | "-1" ->
+  | Ss "-1" | Sv "-1" ->
     let scicos_parameters =
-      (Si "mm", Sv mm), [ Si "nin", Sv nin; Si "zcr", Sv zcr ] in
+      (Si "mm", mm), [ Si "nin", nin; Si "zcr", zcr ] in
     list [
       Instantiate_block (block_id, scicos_block_type);
       Set_block_parameters (block_id, scicos_parameters);
     ]
 
-  | _ ->
+  | Ss _ | Sv _ ->
 
-    let int_nin = int_of_string nin
-    and out_data_type = Genr_utilities.get_out_data_type genr_info in
+    let out_data_type = Genr_utilities.get_out_data_type_value genr_info in
 
     let in_names, in_ports =
-      Genr_utilities.in_ports_in_scm0 int_nin in
+      Genr_utilities.in_ports_in_scm0 nin_int in
 
     let samphold_names, sampholds =
-      Genr_utilities.sampholds_in_scsm0 out_data_type int_nin in
+      Genr_utilities.sampholds_in_scsm0 out_data_type nin_int in
 
     let split_event_name = "split_event"
     and sample_clock_name = "sample_clock" in
@@ -95,16 +103,16 @@ let genr block_id genr_info =
     and max_min_name = "max_min" in
 
     let split_event =
-      Genr_utilities.split_event_in_scsm0 split_event_name (1, int_nin) in
+      Genr_utilities.split_event_in_scsm0 split_event_name (1, nin_int) in
     let sample_clock =
       Genr_utilities.sample_clock_in_scsm0
-        sample_clock_name sample_time (1, int_nin + 1) in
+        sample_clock_name sample_time (1, nin_int + 1) in
 
     let out_port =
-      Genr_utilities.out_port_in_scsm0 out_port_name "1" (3, 0) in
+      Genr_utilities.out_port_in_scsm0 out_port_name 1 (3, 0) in
 
     let max_min =
-      let nports = (int_nin, 1) in
+      let nports = (nin_int, 1) in
       Genr_utilities.
       add_block_body_in_scsm0 max_min_name
         (genr_instructions_for mdl_block_type

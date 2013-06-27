@@ -56,9 +56,14 @@ val scicos_rgb : int -> int -> int -> Instructions.scicos_color
 ;;
 val scicos_color : Mdl_deep_ast.deep_color -> Instructions.scicos_color
 ;;
-val scicoslab_string_of_deep_value : Mdl_deep_ast.deep_value -> Ident.ident
+
+val scicoslab_string_of_deep_value : Mdl_deep_ast.deep_value -> string
 ;;
-val matlab_script_of_name : string -> string;;
+val scicoslab_value_of_deep_value :
+  Mdl_deep_ast.deep_value -> Instructions.scicoslab_value
+;;
+
+(*val matlab_script_of_name : string -> string;;*)
 
 val scicoslab_deep_binding : Mdl_deep_ast.deep_binding -> string
 ;;
@@ -89,6 +94,7 @@ val new_block_tag :
   translation_table -> Instructions.scicoslab_block_tag_ident
 *)
 val genr_table : translation_table
+;;
 val reset_genr_table : translation_table -> unit
 ;;
 val new_genr_diagram_ident : unit -> Instructions.scicoslab_diagram_ident

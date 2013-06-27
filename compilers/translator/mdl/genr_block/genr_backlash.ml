@@ -30,26 +30,26 @@ let scicos_block_type =
 
 let genr block_id genr_info =
 
-  let zcr = Genr_utilities.get_zero_crossing genr_info
-  and sample_time = Genr_utilities.get_sample_time genr_info in
+  let zcr = Genr_utilities.get_zero_crossing_value genr_info
+  and sample_time = Genr_utilities.get_sample_time_value genr_info in
 
   let get_value = Genr_utilities.get_value_string genr_info in
-  let backlash_width = get_value "BacklashWidth"
-  and initial_output = get_value "InitialOutput" in
+  let backlash_width = Sv (get_value "BacklashWidth")
+  and initial_output = Sv (get_value "InitialOutput") in
 
   match sample_time with
-  | "-1" ->
+  | Ss "-1" | Sv "-1" ->
     let scicos_parameters =
-      (Si "ini", Sv initial_output), [
-       Si "gap", Sv backlash_width;
-       Si "zcr", Sv zcr;
+      (Si "ini", initial_output), [
+       Si "gap", backlash_width;
+       Si "zcr", zcr;
     ] in
     list [
       Instantiate_block (block_id, scicos_block_type);
       Set_block_parameters (block_id, scicos_parameters);
     ]
 
-  | _ ->
+  | Ss _ | Sv _ ->
 
     let in_port_name = "in"
     and out_port_name = "out"
@@ -57,14 +57,15 @@ let genr block_id genr_info =
     and backlash_name = "backlash"
     and sample_clock_name = "sample_clock" in
 
-    let inherit_data_type = "-1" in
+    let inherit_data_type = Ss "-1" in
 
     let in_port =
-      Genr_utilities.in_port_in_scsm0 in_port_name "1" (0, 0) in
+      Genr_utilities.in_port_in_scsm0 in_port_name 1 (0, 0) in
     let out_port =
-      Genr_utilities.out_port_in_scsm0 out_port_name "1" (3, 0) in
+      Genr_utilities.out_port_in_scsm0 out_port_name 1 (3, 0) in
     let samphold =
-      Genr_utilities.samphold_in_scsm0 samphold_name inherit_data_type (1, 0) in
+      Genr_utilities.samphold_in_scsm0
+        samphold_name inherit_data_type (1, 0) in
     let backlash =
       let nports = (1, 1) in
       Genr_utilities.

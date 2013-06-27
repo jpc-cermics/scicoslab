@@ -27,48 +27,60 @@ let mdl_block_type =
 let scicos_block_type = scicos_block_type_for mdl_block_type;;
 
 let rec get_method_extrapo = function
-  | "Interpolation-Extrapolation" -> ("1", "1")
-  | "Interpolation-Use End Values" -> ("1", "0")
-  | "Use Input Above" -> ("8", "0")
-  | "Use Input Below" -> ("0", "0")
-  | "Use Input Nearest" -> ("9", "0")
+  | "Interpolation-Extrapolation" -> (1, 1)
+  | "Interpolation-Use End Values" -> (1, 0)
+  | "Use Input Above" -> (8, 0)
+  | "Use Input Below" -> (0, 0)
+  | "Use Input Nearest" -> (9, 0)
   | s ->
     Say.warning (
-      Printf.sprintf "genr_lookup: extrapolation methos %s is not\
+      Printf.sprintf "genr_lookup: extrapolation method %s is not\
          supported, using Interpolation-Extrapolation" s);
     get_method_extrapo "Interpolation-Extrapolation"
 ;;
 
-let genr block_id desc =
+let genr block_id genr_info =
 
-  let row_index = Genr_utilities.get_value_string desc "RowIndex"
-  and column_index = Genr_utilities.get_value_string desc "ColumnIndex"
-  and table = Genr_utilities.get_value_string desc "Table"
-  and lookup_meth = Genr_utilities.get_value_string desc "LookUpMeth"
-  and out_data_type = Genr_utilities.get_out_data_type desc
-  and sample_time = Genr_utilities.get_sample_time desc in
+  let table_name = "Table"
+  and output_values_name = "OutputValues" in
 
-  let sci_method = fst (get_method_extrapo lookup_meth) in
+  let row_index =
+    Instructions.Sv (Genr_utilities.get_value_string genr_info "RowIndex")
+  and column_index =
+    Sv (Genr_utilities.get_value_string genr_info "ColumnIndex")
+  and out_data_type =
+    Genr_utilities.get_out_data_type_value genr_info
+  and table =
+    if Genr_utilities.exists_argument genr_info table_name then
+      Sv (Genr_utilities.get_value_string genr_info table_name)
+    else
+      Sv (Genr_utilities.get_parameter_value_string
+            genr_info output_values_name)
+  and lookup_meth = Genr_utilities.get_value_string genr_info "LookUpMeth"
+  and sample_time = Genr_utilities.get_sample_time_value genr_info in
+
+  let sci_method =
+    Ss (string_of_int (fst (get_method_extrapo lookup_meth))) in
 
   match sample_time with
-  | "-1" ->
+  | Ss "-1" | Sv "-1" ->
     let scicos_parameters =
-      (Si "xx", Sv row_index), [
-       Si "yy", Sv column_index;
-       Si "zz", Sv table;
-       Si "Method", Sv sci_method;
+      (Si "xx", row_index), [
+       Si "yy", column_index;
+       Si "zz", table;
        Si "graf", Sv "n";
+       Si "Method", sci_method;
     ] in
     list [
       Instantiate_block (block_id, scicos_block_type);
       Set_block_parameters (block_id, scicos_parameters);
     ]
 
-  | _ ->
+  | Ss _ | Sv _ ->
 
-    let in_port1_name = "in1"
-    and in_port2_name = "in2"
-    and out_port_name = "out"
+    let in_port1_name = "in_port1"
+    and in_port2_name = "in_port2"
+    and out_port_name = "out_port"
     and samphold1_name = "samphold1"
     and samphold2_name = "samphold2"
     and split_event_name = "split_event"
@@ -76,11 +88,11 @@ let genr block_id desc =
     and sample_clock_name = "sample_clock" in
 
     let in_port1 =
-      Genr_utilities.in_port_in_scsm0 in_port1_name "1" (0, 0) in
+      Genr_utilities.in_port_in_scsm0 in_port1_name 1 (0, 0) in
     let in_port2 =
-      Genr_utilities.in_port_in_scsm0 in_port2_name "2" (0, 1) in
+      Genr_utilities.in_port_in_scsm0 in_port2_name 2 (0, 1) in
     let out_port =
-      Genr_utilities.out_port_in_scsm0 out_port_name "1" (3, 0) in
+      Genr_utilities.out_port_in_scsm0 out_port_name 1 (3, 0) in
     let split_event =
       Genr_utilities.split_event_in_scsm0 split_event_name (1, 2) in
     let samphold1 =
@@ -97,9 +109,9 @@ let genr block_id desc =
              Scicos_arg "yy", Scicos_value table;
              Scicos_arg "zz", Scicos_value column_index;
              Scicos_arg "Method", Scicos_value sci_method;
-             Scicos_arg "graf", Scicos_value "n";
+             Scicos_arg "graf", Scicos_value (Ss "n");
            ]
-           [] blk0 desc)
+           [] blk0 genr_info)
         nports
         (2, 0) in
     let sample_clock =

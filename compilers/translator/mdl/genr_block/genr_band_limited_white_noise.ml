@@ -13,6 +13,7 @@
 
 (* $Id: genr_band_limited_white_noise.ml 5389 2013-06-27 14:58:04Z ramin $ *)
 
+open Instructions
 open Genr_utils
 open Genr_utilities
 open Genr_block
@@ -28,21 +29,23 @@ let scicos_block_type =
 let genr block_id genr_info =
 
   let get_value = Genr_utilities.get_value_string genr_info in
-  let typ = "1"
-  and flag = "1"
-  and a = "0" in
-  let ts = get_value "Ts"
-  and cov = get_value "Cov" in
-  let b = Printf.sprintf "sqrt(%s) ./sqrt(%s)" cov ts
-  and seed_c = Printf.sprintf "[%s,0]" (get_value "seed") in
-
+  let typ = Instructions.Ss "1"
+  and flag = Ss "1"
+  and a = Ss "0" in
+  let ts_string = get_value "Ts"
+  and cov_string = get_value "Cov" in
+  let ts = Instructions.Sv ts_string
+  and b =
+    Sv (Printf.sprintf "sqrt (%s) ./ sqrt (%s)" cov_string ts_string)
+  and seed_c =
+    Sv (Printf.sprintf "[%s, 0]" (get_value "seed")) in
 
   let out_port_name = "out"
   and sample_clock_name = "sample_clock"
   and rand_name = "rand" in
 
   let out_port =
-    Genr_utilities.out_port_in_scsm0 out_port_name "1" (1, 0) in
+    Genr_utilities.out_port_in_scsm0 out_port_name 1 (1, 0) in
   let rand =
     let nports = (0, 1) in
     Genr_utilities.

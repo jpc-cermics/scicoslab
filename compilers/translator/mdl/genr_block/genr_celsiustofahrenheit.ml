@@ -29,37 +29,36 @@ let scicos_block_type =
 
 let genr block_id genr_info =
 
-  let nin = "1"
-  and exx = "u1*9/5+32"
-  and zcr = "0"
-  and sample_time = Genr_utilities.get_sample_time genr_info in
+  let nin = Ss "1"
+  and exx = Sv "u1 * 9 / 5 + 32"
+  and zcr = Ss "0"
+  and sample_time = Genr_utilities.get_sample_time_value genr_info in
 
   match sample_time with
-  | "-1" ->
+  | Ss "-1" | Sv "-1" ->
     let scicos_parameters =
-      (Si "%nin", Sv nin), [
-       Si "%exx", Sv exx;
-       Si "%usenz", Sv zcr;
+      (Si "%nin", nin), [
+       Si "%exx", exx;
+       Si "%usenz", zcr;
     ] in
     list [
       Instantiate_block (block_id, scicos_block_type);
       Set_block_parameters (block_id, scicos_parameters);
     ]
 
-  | _ ->
+  | Ss _ | Sv _ ->
 
     let in_port_name = "in"
     and out_port_name = "out"
     and samphold_name = "samphold"
     and celsiustofahrenheit_name = "celsiustofahrenheit"
     and sample_clock_name = "sample_clock"
-    and out_data_type = "-1"
-    in
+    and out_data_type = Ss "-1" in
 
     let in_port =
-      Genr_utilities.in_port_in_scsm0 in_port_name "1" (0, 0) in
+      Genr_utilities.in_port_in_scsm0 in_port_name 1 (0, 0) in
     let out_port =
-      Genr_utilities.out_port_in_scsm0 out_port_name "1" (3, 0) in
+      Genr_utilities.out_port_in_scsm0 out_port_name 1 (3, 0) in
     let samphold =
       Genr_utilities.samphold_in_scsm0 samphold_name out_data_type (1, 0) in
     let celsiustofahrenheit =

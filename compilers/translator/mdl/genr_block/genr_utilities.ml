@@ -34,7 +34,7 @@ let fatal_error err =
    \n    %s" err)
 ;;
 
-let wrong_type ident s ty =
+let wrong_type_for ident s ty =
   Say.fatal_error (Printf.sprintf
     "in block translation,\
    \n    identifier %s is bound to %S which is not of type %s"
@@ -126,7 +126,7 @@ let scicos_string ident = function
   | Deep_string s -> s
   |(Deep_matrix _ | Deep_vector _ | Deep_bindings _ | Deep_ident _
   | Deep_int _ | Deep_float _ | Deep_bool _) ->
-    wrong_type ident "?" "string"
+    wrong_type_for ident "?" "string"
 ;;
 
 let scicos_bool ident = function
@@ -137,7 +137,7 @@ let scicos_bool ident = function
     s = "on"
   |(Deep_string _ | Deep_matrix _ | Deep_vector _ | Deep_bindings _
   | Deep_ident _ | Deep_int _ | Deep_float _) ->
-    wrong_type ident "?" "bool"
+    wrong_type_for ident "?" "bool"
 ;;
 
 let scicos_int ident = function
@@ -150,11 +150,11 @@ let scicos_int ident = function
         (Printf.sprintf "Implicit coercion of string %S to an integer" s);
       i
     with
-    | Failure _ -> wrong_type ident s "int"
+    | Failure _ -> wrong_type_for ident s "int"
     end
   |(Deep_matrix _ | Deep_vector _ | Deep_bindings _
   | Deep_ident _ | Deep_float _ | Deep_bool _) ->
-    wrong_type ident "?" "int"
+    wrong_type_for ident "?" "int"
 ;;
 
 let scicos_float ident = function
@@ -167,18 +167,18 @@ let scicos_float ident = function
         (Printf.sprintf "Implicit coercion of string %S to a float" s);
       i
     with
-    | Failure _ -> wrong_type ident s "float"
+    | Failure _ -> wrong_type_for ident s "float"
     end
   |(Deep_matrix _ | Deep_vector _ | Deep_bindings _
   | Deep_ident _ | Deep_int _ | Deep_bool _) ->
-    wrong_type ident "?" "float"
+    wrong_type_for ident "?" "float"
 ;;
 
 let scicos_vector ident = function
   | Deep_vector v -> Array.of_list v
   |(Deep_matrix _ | Deep_bindings _ | Deep_ident _
   | Deep_int _ | Deep_string _ | Deep_float _ | Deep_bool _) ->
-    wrong_type ident "?" "vector"
+    wrong_type_for ident "?" "vector"
 ;;
 
 let scicos_int_vector ident dv =
@@ -234,47 +234,52 @@ let get_argument_value_int_vector genr_info ident =
   scicos_int_vector ident (get_argument_value genr_info ident)
 ;;
 
-let get_relop genr_info relop =
-  match get_argument_value_string genr_info relop with
-  | "==" -> "0"
-  | "~=" -> "1"
-  | "<" -> "2"
-  | "<=" -> "3"
-  | ">" -> "4"
-  | ">=" -> "5"
-  | s ->
-    fatal_error_with_info genr_info
-      (Printf.sprintf
-         "unknown comparison operator %S"
-         s)
+let get_relop_value genr_info relop =
+  let relop =
+    match get_argument_value_string genr_info relop with
+    | "==" -> 0
+    | "~=" -> 1
+    | "<" -> 2
+    | "<=" -> 3
+    | ">" -> 4
+    | ">=" -> 5
+    | s ->
+      fatal_error_with_info genr_info
+        (Printf.sprintf
+           "unknown comparison operator %S"
+           s) in
+  Ss (string_of_int relop)
 ;;
 
 (** {6 Simulink to Scicos type correspondance} *)
 
-
 let scicos_out_data_type = function
-  | Mdl_deep_ast.Deep_string ("double" | "float(\'double\')") -> "1"
+  | Mdl_deep_ast.Deep_string ("double" | "float(\'double\')") -> 1
   | Mdl_deep_ast.Deep_string ("single" | "float(\'single\')") ->
     warning (
       "out data type single is not supported, double is used instead.");
-    "1"
-  | Mdl_deep_ast.Deep_string ("int8" | "int(8)") -> "5"
-  | Mdl_deep_ast.Deep_string ("uint8" | "uint(8)") -> "8"
-  | Mdl_deep_ast.Deep_string ("int16" | "int(16)") -> "4"
-  | Mdl_deep_ast.Deep_string ("uint16" | "uint(16)") -> "7"
-  | Mdl_deep_ast.Deep_string ("int32" | "int(32)") -> "3"
-  | Mdl_deep_ast.Deep_string ("uint32" | "uint(32)") -> "6"
-  | Mdl_deep_ast.Deep_string "boolean" -> "9"
+    1
+  | Mdl_deep_ast.Deep_string ("int8" | "int(8)") -> 5
+  | Mdl_deep_ast.Deep_string ("uint8" | "uint(8)") -> 8
+  | Mdl_deep_ast.Deep_string ("int16" | "int(16)") -> 4
+  | Mdl_deep_ast.Deep_string ("uint16" | "uint(16)") -> 7
+  | Mdl_deep_ast.Deep_string ("int32" | "int(32)") -> 3
+  | Mdl_deep_ast.Deep_string ("uint32" | "uint(32)") -> 6
+  | Mdl_deep_ast.Deep_string "boolean" -> 9
   | Mdl_deep_ast.Deep_string s when
       String.length s >= 7 &&
-      String.sub s 0 7 = "Inherit" -> "-1"
+      String.sub s 0 7 = "Inherit" -> -1
   | Mdl_deep_ast.Deep_string s ->
     warning
       (Printf.sprintf
          "out data type %S is not supported, double is used instead." s);
-    "1"
+    1
   |(Deep_matrix _ | Deep_vector _ | Deep_bindings _ | Deep_ident _
   | Deep_int _ | Deep_float _ | Deep_bool _) -> assert false
+;;
+
+let scicos_out_data_type_value dv =
+  Instructions.Ss (string_of_int (scicos_out_data_type dv))
 ;;
 
 let concat_instruction_lists = Concat_list.clist_of_lists
@@ -318,13 +323,17 @@ let add_block_body_in_scsm0 =
 ;;
 
 let scicos_out_bool = function
-  | true -> "1"
-  | false -> "0"
+  | true -> 1
+  | false -> 0
 ;;
 
-let scicos_out_int = string_of_int;;
-let scicos_out_float = string_of_float;;
-let scicos_out_string s = Printf.sprintf "\"%s\"" s;;
+let scicos_out_bool_value bv =
+  Ss (string_of_int (scicos_out_bool bv))
+;;
+
+let scicos_out_int_value i = Ss (string_of_int i);;
+let scicos_out_float_value f = Ss (string_of_float f);;
+let scicos_out_string_value s = Ss (Printf.sprintf "\"%s\"" s);;
 
 let get_block_tag block_name =
   Mdl_translation.get_block_tag
@@ -375,7 +384,7 @@ let add_event_link_in_scsm0 = add_event_link Genr_utils.scsm0
 
 (** {6 Ubiquitous identificators value retrieving functions} *)
 
-let get_zero_crossing genr_info =
+let get_zero_crossing_value genr_info =
   let zero_cross =
     try raw_get_argument_value_bool genr_info "ZeroCross" with
     | Not_found ->
@@ -383,24 +392,29 @@ let get_zero_crossing genr_info =
         "ZeroCross was not found in the block arguments,\
        \n   using default (no zero crossing)";
       false in
-  scicos_out_bool zero_cross
+  scicos_out_bool_value zero_cross
 ;;
 
-let get_out_data_type genr_info =
-  let out_data_type_str =
+let get_out_data_type_value genr_info =
+  let out_data_type_dv =
     try raw_get_argument_value genr_info "OutDataTypeStr" with
     | Not_found ->
-(* FIXME *)
       try raw_get_argument_value genr_info "OutDataTypeStr" with
       | Not_found ->
         warning_with_info genr_info
           "OutDataTypeStr was not found in the block arguments,\
          \n    using default (\"Inherit\" mode)";
         Mdl_deep_ast.Deep_string "Inherit" in
-  scicos_out_data_type out_data_type_str
+  scicos_out_data_type_value out_data_type_dv
 ;;
 
-let get_sample_time genr_info =
+let string_to_float_value s =
+  try
+    let _ = float_of_string s in Ss s with
+  | Failure "float_of_string" -> Instructions.Sv s
+;;
+
+let get_sample_time_value genr_info =
   let sample_time =
     try raw_get_argument_value_string genr_info "SampleTime" with
     | Not_found ->
@@ -410,10 +424,10 @@ let get_sample_time genr_info =
           "SampleTime nor tsamp was found in the block arguments,\
          \n    using default (\"Inherit\" mode)";
         "-1" in
-  sample_time
+  string_to_float_value sample_time
 ;;
 
-let get_saturation genr_info =
+let get_saturation_value genr_info =
   let saturation =
     try raw_get_argument_value_bool genr_info "SaturateOnIntegerOverflow" with
     | Not_found ->
@@ -421,7 +435,7 @@ let get_saturation genr_info =
         "SaturateOnIntegerOverflow was not found in the block arguments,\
        \n    using default (no saturation)";
       false in
-  scicos_out_bool saturation
+  scicos_out_bool_value saturation
 ;;
 
 (** Translation of mdl blocks that are just aliases for scicos blocks *)
@@ -607,14 +621,19 @@ type scicos_block_value =
   | Simulink_arg_out_data_type
   | Simulink_arg_zero_crossing
   | Simulink_arg_fun1 of
-      (string -> string) * scicos_block_value
+      (Instructions.scicoslab_value -> scicoslab_value) *
+      scicos_block_value
   | Simulink_arg_fun2 of
-      (string -> string -> string) * scicos_block_value  * scicos_block_value
+      (scicoslab_value -> scicoslab_value -> scicoslab_value) *
+      scicos_block_value  * scicos_block_value
   | Simulink_arg_fun3 of
-      (string -> string -> string -> string) *
+      (scicoslab_value -> scicoslab_value -> scicoslab_value ->
+       scicoslab_value) *
       scicos_block_value * scicos_block_value * scicos_block_value
-  | Simulink_arg_fun of (string list -> string) * scicos_block_value list
-  | Scicos_value of string
+  | Simulink_arg_fun of
+      (scicoslab_value list -> scicoslab_value) *
+      scicos_block_value list
+  | Scicos_value of scicoslab_value
 ;;
 
 type scicos_block_parameter = scicos_block_argument * scicos_block_value
@@ -625,8 +644,8 @@ let get_scicos_block_value genr_info =
 
   let rec get_block_value = function
     | Simulink_arg arg ->
-      Mdl_translation.scicoslab_string_of_deep_value
-        (get_argument_value genr_info arg)
+      Sv (Mdl_translation.scicoslab_string_of_deep_value
+            (get_argument_value genr_info arg))
     | Simulink_arg_aliases args ->
       let v =
         let rec loop arg_flag = function
@@ -645,30 +664,35 @@ let get_scicos_block_value genr_info =
           with
           | Not_found -> loop arg_flag args in
         loop true args in
-      Mdl_translation.scicoslab_string_of_deep_value v
+      Ss (Mdl_translation.scicoslab_string_of_deep_value v)
     | Simulink_arg_string arg ->
-      scicos_out_string (get_argument_value_string genr_info arg)
+      scicos_out_string_value (get_argument_value_string genr_info arg)
     | Simulink_arg_bool arg ->
-      scicos_out_bool (get_argument_value_bool genr_info arg)
+      scicos_out_bool_value (get_argument_value_bool genr_info arg)
     | Simulink_arg_int arg ->
-      scicos_out_int (get_argument_value_int genr_info arg)
+      scicos_out_int_value (get_argument_value_int genr_info arg)
     | Simulink_arg_float arg ->
-      scicos_out_float (get_argument_value_float genr_info arg)
+      scicos_out_float_value (get_argument_value_float genr_info arg)
     | Simulink_arg_sample_time ->
-      get_sample_time genr_info
+      get_sample_time_value genr_info
     | Simulink_arg_out_data_type ->
-      get_out_data_type genr_info
+      get_out_data_type_value genr_info
     | Simulink_arg_zero_crossing ->
-      get_zero_crossing genr_info
+      get_zero_crossing_value genr_info
+
     | Simulink_arg_fun1 (get_fun, arg) ->
-      get_fun (get_block_value arg)
+      get_fun
+        (get_block_value arg)
     | Simulink_arg_fun2 (get_fun, arg1, arg2) ->
-      get_fun (get_block_value arg1) (get_block_value arg2)
+      get_fun
+        (get_block_value arg1) (get_block_value arg2)
     | Simulink_arg_fun3 (get_fun, arg1, arg2, arg3) ->
       get_fun
         (get_block_value arg1) (get_block_value arg2) (get_block_value arg3)
     | Simulink_arg_fun (get_fun, args) ->
-      get_fun (List.map get_block_value args)
+      get_fun
+        (List.map get_block_value args)
+
     | Scicos_value s -> s in
 
   get_block_value
@@ -683,7 +707,7 @@ let add_set_block_parameters
       Ulist1.map
         (fun (Scicos_arg sid, sbv) ->
           let v = get_scicos_block_value genr_info sbv in
-          (Si sid, Sv v))
+          (Si sid, v))
         (arg, args) in
 
     Set_block_parameters (block_id, scicos_parameters) :: code
@@ -738,7 +762,8 @@ let add_scicos_conditional_translation_gen applyer
 
 let add_scicos_conditional_translation1 =
   let applyer get_block_type_and_block_args genr_info arg =
-    get_block_type_and_block_args genr_info (get_scicos_block_value genr_info arg) in
+    get_block_type_and_block_args genr_info
+      (get_scicos_block_value genr_info arg) in
   add_scicos_conditional_translation_gen applyer
 ;;
 
@@ -751,7 +776,8 @@ let add_scicos_conditional_translation2 =
 ;;
 
 let add_scicos_conditional_translation3 =
-  let applyer get_scicos_block_type_and_block_args genr_info (arg1, arg2, arg3) =
+  let applyer
+    get_scicos_block_type_and_block_args genr_info (arg1, arg2, arg3) =
     get_scicos_block_type_and_block_args genr_info
       (get_scicos_block_value genr_info arg1)
       (get_scicos_block_value genr_info arg2)
@@ -768,15 +794,15 @@ let add_scicos_conditional_translation =
 
 let default_block_port_size = {
   ss_w =
-   float_of_int (Configuration.get_block_port_width ());
+    float_of_int (Configuration.get_block_port_width ());
   ss_h =
-   float_of_int (Configuration.get_block_port_height ());
+    float_of_int (Configuration.get_block_port_height ());
 }
 ;;
 
 let in_port_body block_id i =
   let scicos_parameters =
-    (Si "prt", Sv i), [
+    (Si "prt", Ss (string_of_int i)), [
     (Si "otsz", Ss "-1");
     (Si "ot", Ss "-1");
   ] in
@@ -800,10 +826,9 @@ let in_ports scsm_id blk_ident nin =
 
   let rec loop in_names accu i =
     if i > nin then in_names, accu else
-      let index = string_of_int i in
-      let block_name = "in" ^ index in
+      let block_name = Printf.sprintf "in%d" i in
       let orig = (0, nin - i) in
-      let lst = in_port scsm_id blk_ident block_name index orig in
+      let lst = in_port scsm_id blk_ident block_name i orig in
       loop (block_name :: in_names) (concat accu (list lst)) (i + 1) in
 
   let in_names, code = loop [] (list []) 1 in
@@ -813,7 +838,7 @@ let in_ports scsm_id blk_ident nin =
 let in_ports_in_scm0 = in_ports Genr_utils.scsm0 Genr_utils.blk0;;
 
 let out_port_body block_id i =
-  let scicos_parameters = (Si "prt", Sv i), [] in
+  let scicos_parameters = (Si "prt", Ss (string_of_int i)), [] in
   [
     Instantiate_block (block_id, Genr_utils.scicos_output_port_type);
     Set_block_parameters (block_id, scicos_parameters);
@@ -833,18 +858,19 @@ let out_port_in_scsm0 = out_port Genr_utils.scsm0 Genr_utils.blk0
 let out_ports width scsm_id blk_ident nout =
   let rec loop accu i =
     if i > nout then accu else
-      let index = string_of_int i in
-      let block_name = "out" ^ index in
+      let block_name = Printf.sprintf "out%d" i in
       let orig = (width, nout - i) in
-      let lst = out_port scsm_id blk_ident block_name index orig in
+      let lst = out_port scsm_id blk_ident block_name i orig in
       loop (cons_list lst accu) (i + 1) in
   loop (list []) 1
 ;;
 
-let out_ports_in_scm0 width = out_ports width Genr_utils.scsm0 Genr_utils.blk0;;
+let out_ports_in_scm0 width =
+   out_ports width Genr_utils.scsm0 Genr_utils.blk0
+;;
 
 let samphold scsm_id block_id block_name out_data_type orig =
-  let scicos_parameters = (Si "it", Sv out_data_type), [] in
+  let scicos_parameters = (Si "it", out_data_type), [] in
   Instantiate_block (block_id, Sbt "SAMPHOLD_m") ::
   let nports = (1, 1) in
   set_block_geometry block_id nports orig @ [
@@ -860,8 +886,7 @@ let sampholds scsm_id block_id out_data_type nhold =
 
   let rec loop samphold_names accu i =
     if i > nhold then samphold_names, accu else
-      let index = string_of_int i in
-      let block_name = "samphold" ^ index in
+      let block_name = Printf.sprintf "samphold%d" i in
       let orig = (1, nhold - i) in
       let lst = samphold scsm_id block_id block_name out_data_type orig in
       loop (block_name :: samphold_names) (concat accu (list lst)) (i + 1) in
@@ -897,7 +922,7 @@ let split_event_in_scsm0 = split_event Genr_utils.scsm0 Genr_utils.blk0
 
 let sample_clock scsm_id block_id block_name sample_time orig =
   let scicos_parameters =
-    (Si "frequ", Sv sample_time), [
+    (Si "frequ", sample_time), [
     (Si "offset", Ss "0");
   ] in
   let nports = (0, 0) in
@@ -936,9 +961,9 @@ let virtual_clk0_in_scsm0 = virtual_clk0 Genr_utils.scsm0 Genr_utils.blk0
 let relational_op scsm_id block_id block_name op zcr out_data_type orig =
   let nports = (2, 1) in
   let scicos_parameters =
-    (Si "rule", Sv op), [
-    (Si "zcr", Sv zcr);
-    (Si "Datatype", Sv out_data_type);
+    (Si "rule", op), [
+    (Si "zcr", zcr);
+    (Si "Datatype", out_data_type);
   ] in
   Instantiate_block (block_id, Sbt "RELATIONALOP") ::
   set_block_geometry block_id nports orig @ [
@@ -956,8 +981,8 @@ let convert scsm_id block_id block_name out_data_type saturation orig =
   let sbt = scicos_block_type_for (Explicit_block_type DataTypeConversion) in
   let scicos_parameters =
     (Si "it", Ss "-1"), [
-    (Si "ot", Sv out_data_type);
-    (Si "np", Sv saturation);
+    (Si "ot", out_data_type);
+    (Si "np", saturation);
   ] in
   Instantiate_block (block_id, sbt) ::
   set_block_geometry block_id nports orig @ [

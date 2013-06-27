@@ -25,51 +25,58 @@ open Genr_block
 let mdl_block_type = Explicit_block_type FromWorkspace;;
 let scicos_block_type = scicos_block_type_for mdl_block_type;;
 
-let method_of_output_after = function
-  | "Setting to zero" -> 0
-  | "Holding final value" -> 1
-  | "Cyclic repetition" -> 2
-  | "Extrapolation" -> 3
-  | s ->
-    Say.warning (
-     Printf.sprintf
-       "genr_from_workspace: output method %s is not supported,\
-        holding final value"
-       s);
-    1
+let method_of_output_after_value m =
+  match m with
+  | Ss m | Sv m ->
+    let m =
+      match m with
+      | "Setting to zero" -> 0
+      | "Holding final value" -> 1
+      | "Cyclic repetition" -> 2
+      | "Extrapolation" -> 3
+      | s ->
+        Say.warning (
+         Printf.sprintf
+           "genr_from_workspace: output method %s is not supported,\
+            holding final value"
+           s);
+        1 in
+    Ss (string_of_int m)
 ;;
 
 let genr block_id genr_info =
 
-  let variable_name = Genr_utilities.get_value_string genr_info "VariableName"
-  and sample_time = Genr_utilities.get_sample_time genr_info
+  let variable_name =
+    Instructions.Ss
+      (Genr_utilities.get_value_string genr_info "VariableName")
+  and sample_time = Genr_utilities.get_sample_time_value genr_info
   and interpolate =
-    Genr_utilities.scicos_out_bool
+    Genr_utilities.scicos_out_bool_value
       (Genr_utilities.get_value_bool genr_info "Interpolate")
-  and zcr = Genr_utilities.get_zero_crossing genr_info
+  and zcr = Genr_utilities.get_zero_crossing_value genr_info
   and output_after_final_value =
-    Genr_utilities.get_value_string genr_info "OutputAfterFinalValue" in
+    Instructions.Sv
+      (Genr_utilities.get_value_string genr_info "OutputAfterFinalValue") in
 
   match sample_time with
-  | "0" ->
+  | Ss "0" | Sv "0" ->
     let scicos_parameters =
-      (Si "varnam", Ss variable_name), [
-       Si "Method", Sv interpolate;
-       Si "ZC", Sv zcr;
-       Si "OutEnd",
-         Ss (string_of_int (method_of_output_after output_after_final_value));
+      (Si "varnam", variable_name), [
+       Si "Method", interpolate;
+       Si "ZC", zcr;
+       Si "OutEnd", method_of_output_after_value output_after_final_value;
     ] in
     list [
       Instantiate_block (block_id, scicos_block_type);
       Set_block_parameters (block_id, scicos_parameters);
     ]
-  | _ ->
+  | Ss _ | Sv _ ->
     let out_port_name = "out"
     and from_workspace_name = "from_workspace"
     and sample_clock_name = "sample_clock" in
 
     let out_port =
-      Genr_utilities.out_port_in_scsm0 out_port_name "1" (1, 0) in
+      Genr_utilities.out_port_in_scsm0 out_port_name 1 (1, 0) in
     let from_workspace =
       let nports = (0, 1) in
       Genr_utilities.
@@ -80,8 +87,8 @@ let genr block_id genr_info =
              Scicos_arg "Method", Scicos_value interpolate;
              Scicos_arg "ZC", Scicos_value zcr;
              Scicos_arg "OutEnd",
-               Scicos_value (string_of_int (
-                 method_of_output_after output_after_final_value));
+               Scicos_value (
+                 method_of_output_after_value output_after_final_value);
            ]
            [] blk0 genr_info)
         nports

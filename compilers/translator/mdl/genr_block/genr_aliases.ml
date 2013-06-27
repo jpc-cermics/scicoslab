@@ -28,14 +28,6 @@ let list_replicate n x =
   loop [] n
 ;;
 
-let add_scicos_translation =
-  Genr_utilities.add_scicos_translation
-;;
-
-let add_scicos_equivalent =
-  Genr_utilities.add_scicos_equivalent
-;;
-
 let simulink_block_source_type ty =
   Mdl_basics_explicit_ast.Explicit_block_source_type ty
 ;;
@@ -56,7 +48,8 @@ open Mdl_block_types;;
 
 (** Simulink blocks for checking assertions, blocks [Checks_*]. *)
 List.iter
-  (fun ty -> add_scicos_equivalent (simulink_block_source_type ty))
+  (fun ty ->
+   Genr_utilities.add_scicos_equivalent (simulink_block_source_type ty))
   [
     "Checks_DGap";
     "Checks_DMin";
@@ -76,7 +69,7 @@ add_scicos_equivalent (simulink_block_type Mdl_block_types.Clock)
 ;;
 
 (** Simulink block [Constant] *)
-add_scicos_translation
+Genr_utilities.add_scicos_translation
   (simulink_block_type Mdl_block_types.Constant)
   [
     (Scicos_arg "C", Simulink_arg "Value");
@@ -102,37 +95,46 @@ add_scicos_equivalent (simulink_block_source_type "DFlipFlop")
 ;;
 
 (** Simulink block [Display] *)
-let get_scicos_block_type_and_block_args _desc format floating decimation =
+let get_scicos_block_type_and_block_args
+  _genr_info format floating_value decimation_value =
 
-  let scicos_block_type = scicos_block_type_for (simulink_block_type Display) in
+  let scicos_block_type =
+    scicos_block_type_for (simulink_block_type Display) in
 
-  if floating <> "0" then
+  begin match floating_value with
+  | Ss "0" | Sv "0" -> ()
+  | Ss floating | Sv floating ->
     Say.warning (Printf.sprintf
-      "Display block translation: unsupported floating %S" floating);
-  if decimation <> "1" then
+      "Display block translation: unsupported floating %S" floating)
+  end;
+
+  begin match decimation_value with
+  | Ss "1" | Sv "1" -> ()
+  | Ss decimation | Sv decimation ->
     Say.warning (Printf.sprintf
-      "Display block translation: unsupported decimation %S" decimation);
+      "Display block translation: unsupported decimation %S" decimation)
+  end;
 
   let add_nt_nd args =
     match format with
-    | "long" ->
-      (Scicos_arg "nt", Scicos_value "12") ::
-      (Scicos_arg "nd", Scicos_value "5") :: args
-    | "short" ->
-      (Scicos_arg "nt", Scicos_value "6") ::
-      (Scicos_arg "nd", Scicos_value "3") :: args
-    | format ->
+    | Ss "long" | Sv "long" ->
+      (Scicos_arg "nt", Scicos_value (Ss "12")) ::
+      (Scicos_arg "nd", Scicos_value (Ss "5")) :: args
+    | Ss "short" | Sv "short" ->
+      (Scicos_arg "nt", Scicos_value (Ss "6")) ::
+      (Scicos_arg "nd", Scicos_value (Ss "3")) :: args
+    | Ss format | Sv format ->
      Say.warning (Printf.sprintf
        "Display block translation: unsupported format %S" format);
-     (Scicos_arg "nt", Scicos_value "12") ::
-     (Scicos_arg "nd", Scicos_value "5") :: args in
+     (Scicos_arg "nt", Scicos_value (Ss "12")) ::
+     (Scicos_arg "nd", Scicos_value (Ss "5")) :: args in
 
   let scicos_block_args =
-    (Scicos_arg "in", Scicos_value "[-1, -2]") ::
-    (Scicos_arg "font", Scicos_value "1") ::
-    (Scicos_arg "fontsize", Scicos_value "1") ::
-    (Scicos_arg "colr", Scicos_value "1") ::
-    add_nt_nd [ (Scicos_arg "herit", Scicos_value "1"); ] in
+    (Scicos_arg "in", Scicos_value (Sv "[-1, -2]")) ::
+    (Scicos_arg "font", Scicos_value (Ss "1")) ::
+    (Scicos_arg "fontsize", Scicos_value (Ss "1")) ::
+    (Scicos_arg "colr", Scicos_value (Ss "1")) ::
+    add_nt_nd [ (Scicos_arg "herit", Scicos_value (Ss "1")); ] in
 
   scicos_block_type, scicos_block_args in
 
@@ -155,20 +157,23 @@ add_scicos_translation
   (simulink_block_type From)
   [
     (Scicos_arg "tag", Simulink_arg_string "GotoTag");
-    (Scicos_arg "BS", Scicos_value "1");
+    (Scicos_arg "BS", Scicos_value (Ss "1"));
   ]
   []
 ;;
 
 (** Simulink block [Gain] *)
-let get_gain g mul =
+let get_gain =
   let diag_flag = "Element-wise" in
   let diag_flag_len = String.length diag_flag in
-(*Say.debug "*** mul is %S\n" mul;*)
-  if String.length mul >= diag_flag_len &&
-     String.sub mul 0 diag_flag_len = diag_flag
-  then Printf.sprintf "diag(%s)" g
-  else g in
+  fun gv mulv ->
+  match gv, mulv with
+  | (Ss g | Sv g), (Ss mul | Sv mul) ->
+  (*Say.debug "*** mul is %S\n" mul;*)
+    if String.length mul >= diag_flag_len &&
+       String.sub mul 0 diag_flag_len = diag_flag
+    then Ss (Printf.sprintf "diag(%s)" g)
+    else gv in
 
 add_scicos_translation
   (simulink_block_type Gain)
@@ -184,15 +189,18 @@ add_scicos_translation
 ;;
 
 (** Simulink block [Goto] *)
-let get_visibility = function
-  | "local" -> "1"
-  | "scoped" -> "2"
-  | "global" -> "3"
-  | s ->
-    Say.warning (Printf.sprintf
-      "Goto block translation: unexpected visibility %s\n\
-       Choosing local as visibility tag" s);
-    "1" in
+let get_visibility vv =
+  let vty =
+    match vv with
+    | Ss "local" | Sv "local" -> 1
+    | Ss "scoped" | Sv "scoped" -> 2
+    | Ss "global" | Sv "global" -> 3
+    | Ss s | Sv s ->
+      Say.warning (Printf.sprintf
+        "Goto block translation: unexpected visibility %s\n\
+         Choosing local as visibility tag" s);
+      1 in
+  Ss (string_of_int vty) in
 
 add_scicos_translation
   (simulink_block_type Goto)
@@ -201,7 +209,7 @@ add_scicos_translation
     (Scicos_arg "tagvis",
      Simulink_arg_fun1 (
        get_visibility, Simulink_arg "TagVisibility"));
-    (Scicos_arg "BS", Scicos_value "1");
+    (Scicos_arg "BS", Scicos_value (Ss "1"));
   ]
   []
 ;;
@@ -224,8 +232,8 @@ add_scicos_translation
   (simulink_block_type Inport)
   [
     (Scicos_arg "prt", Simulink_arg "Port");
-    (Scicos_arg "otsz", Scicos_value "-1");
-    (Scicos_arg "ot", Scicos_value "-1");
+    (Scicos_arg "otsz", Scicos_value (Ss "-1"));
+    (Scicos_arg "ot", Scicos_value (Ss "-1"));
   ]
   []
 ;;
@@ -240,8 +248,9 @@ add_scicos_translation
 ;;
 
 (** Simulink block [Manual_switch] *)
-let get_sw sw =
-  Printf.sprintf "%s + 1" sw in
+let get_sw = function
+  | Ss sw | Sv sw ->
+    Sv (Printf.sprintf "%s + 1" sw) in
 
 add_scicos_translation
   (simulink_block_source_type "Manual Switch")
@@ -308,19 +317,23 @@ let get_sign inputs =
   | _ -> get_sign_string [ inputs; ]
   ) in
 
-let get_scicos_block_type_and_block_args _desc inputs ty =
-  if ty <> "1" || ty <> "-1" then
-    Say.warning "Block Product only works for doubles, using doubles";
+let get_scicos_block_type_and_block_args _genr_info inputs_v ty_v =
+  begin match ty_v with
+  | Ss "1" | Sv "-1" -> ()
+  | Ss _ | Sv _ ->
+    Say.warning "Block Product only works for doubles, using doubles"
+  end;
 
-  if inputs = "/" then begin
+  match inputs_v with
+  | Ss "/" | Sv "/" ->
     Say.warning
       "Block Product with only one \"/\" argument, using scicos \
        block INVBLK";
     Sbt "INVBLK", [ ]
-  end else
+  | Ss inputs | Sv inputs ->
     scicos_block_type_for (simulink_block_type Product),
     [ (Scicos_arg "sgn",
-       Scicos_value (get_sign inputs));
+       Scicos_value (Ss (get_sign inputs)));
       (*
          (Scicos_arg "satur", Simulink_arg_bool "SaturateOnIntegerOverflow");
       *)
@@ -367,15 +380,15 @@ let is_empty s =
 ;;
 
 (** Simulink block [StateSpace] *)
-let get_scicos_block_type_and_block_args _desc a =
-  if is_empty a
-  then
+let get_scicos_block_type_and_block_args _genr_info a =
+  match a with
+  | Ss a | Sv a when is_empty a ->
     Sbt "GAINBLK",
     [
       (Scicos_arg "gain", Simulink_arg "D");
-      (Scicos_arg "over", Scicos_value "0");
+      (Scicos_arg "over", Scicos_value (Ss "0"));
     ]
-  else
+  | Ss _ | Sv _ ->
     Sbt "CLSS",
     [
       (Scicos_arg "A", Simulink_arg "A");
@@ -403,15 +416,17 @@ add_scicos_translation
 ;;
 
 (** Simulink block [Sum] *)
-let get_sign inputs =
-  let ib = Scanf.Scanning.from_string inputs in
-  let rec loop accu =
-    if Scanf.Scanning.end_of_input ib then List.rev accu else
-    Scanf.bscanf ib "%c" (function
-    | '+' -> loop ("+1" :: accu)
-    | '-' -> loop ("-1" :: accu)
-    | _ -> loop accu) in
-  get_sign_string (loop []) in
+let get_sign_value inputs =
+  match inputs with
+  | Ss inputs | Sv inputs ->
+    let ib = Scanf.Scanning.from_string inputs in
+    let rec loop accu =
+      if Scanf.Scanning.end_of_input ib then List.rev accu else
+      Scanf.bscanf ib "%c" (function
+      | '+' -> loop ("+1" :: accu)
+      | '-' -> loop ("-1" :: accu)
+      | _ -> loop accu) in
+    Ss (get_sign_string (loop [])) in
 
 add_scicos_translation
   (simulink_block_type Sum)
@@ -419,7 +434,7 @@ add_scicos_translation
     (Scicos_arg "Datatype", Simulink_arg_out_data_type);
     (Scicos_arg "sgn",
      Simulink_arg_fun1 (
-       get_sign,
+       get_sign_value,
        Simulink_arg "Inputs")
     );
     (Scicos_arg "satur", Simulink_arg_bool "SaturateOnIntegerOverflow");
@@ -431,14 +446,16 @@ add_scicos_translation
 add_scicos_translation
   (simulink_block_type Mdl_block_types.Terminator)
   [
-    (Scicos_arg "in", Scicos_value "1");
+    (Scicos_arg "in", Scicos_value (Ss "1"));
   ]
   []
 ;;
 
 (** Simulink block [TransferFcn] *)
 let get_component n =
-  Printf.sprintf "poly(mtlb_fliplr(%s),\"s\",\"coeff\")" n in
+  match n with
+  | Ss n | Sv n ->
+    Sv (Printf.sprintf "poly (mtlb_fliplr (%s), \"s\", \"coeff\")" n) in
 
 add_scicos_translation
   (simulink_block_type Mdl_block_types.TransferFcn)
@@ -472,10 +489,14 @@ add_scicos_translation
     poly (num, s, coeff).
 *)
 let get_num gain zeros =
-  Printf.sprintf "%s * poly(%s, \"s\", \"root\")" gain zeros in
+  match gain, zeros with
+  | (Ss gain | Sv gain), (Ss zeros | Sv zeros) ->
+    Sv (Printf.sprintf "%s * poly (%s, \"s\", \"root\")" gain zeros) in
 
 let get_den poles =
-  Printf.sprintf "poly(%s, \"s\", \"root\")" poles in
+  match poles with
+  | Ss poles | Sv poles ->
+    Sv (Printf.sprintf "poly(%s, \"s\", \"root\")" poles) in
 
 add_scicos_translation
   (simulink_block_type Mdl_block_types.ZeroPole)
@@ -526,10 +547,11 @@ add_scicos_translation
 ;;
 
 (** Simulink block [BusCreator] *)
-let get_scicos_block_type_and_block_args _desc nin =
+let get_scicos_block_type_and_block_args _genr_info nin =
   Say.warning (Printf.sprintf
     "BusCreator not supported yet: using Mux block instead.");
-  let scicos_block_type = scicos_block_type_for (simulink_block_type BusCreator) in
+  let scicos_block_type =
+    scicos_block_type_for (simulink_block_type BusCreator) in
   let scicos_block_args =
     [ Scicos_arg "in", Scicos_value nin ] in
 

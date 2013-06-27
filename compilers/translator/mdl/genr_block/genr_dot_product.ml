@@ -34,21 +34,20 @@ let genr block_id desc =
   (* let SaturateOnIntegerOverflow =
     // NOT SUPPORTED BECAUSE MATTRAN DOES NOT SUPPORT INTEGERS *)
 
-  let out_data_type = Genr_utilities.get_out_data_type desc
-  and sample_time = Genr_utilities.get_sample_time desc in
+  let out_data_type = Genr_utilities.get_out_data_type_value desc
+  and sample_time = Genr_utilities.get_sample_time_value desc in
 
   let get_dtype () =
      (* MATTRAN only supports real and complex *)
      match out_data_type with
-     | "1"
-     | "2"
-     | "-1" -> out_data_type
-     |  s  ->
+     | Ss ("1" | "2" | "-1") -> out_data_type
+     | Sv ("1" | "2" | "-1" as ty) -> Ss ty
+     | Ss s | Sv s ->
         Say.warning
           (Printf.sprintf
              "Dot Product Simulink block translation: \
               double is used in place of Data type %s" s);
-        "1" in
+        Ss "1" in
 
   let in_port1_name = "in1"
   and in_port2_name = "in2"
@@ -57,11 +56,11 @@ let genr block_id desc =
   and transpose_name = "tranpose"  in
 
   let in_port1 =
-    Genr_utilities.in_port_in_scsm0 in_port1_name "1" (0, 1) in
+    Genr_utilities.in_port_in_scsm0 in_port1_name 1 (0, 1) in
   let in_port2 =
-    Genr_utilities.in_port_in_scsm0 in_port2_name "2" (0, 0) in
+    Genr_utilities.in_port_in_scsm0 in_port2_name 2 (0, 0) in
   let out_port =
-    Genr_utilities.out_port_in_scsm0 out_port_name "1" (4, 0) in
+    Genr_utilities.out_port_in_scsm0 out_port_name 1 (4, 0) in
   let mat_mul =
     let nports = (2, 1) in
     Genr_utilities.
@@ -69,8 +68,8 @@ let genr block_id desc =
       (genr_instructions_for mdl_block_type
          [
            Scicos_arg "dtype", Scicos_value (get_dtype ());
-           Scicos_arg "rule", Scicos_value "1";
-           Scicos_arg "np", Scicos_value "2";
+           Scicos_arg "rule", Scicos_value (Ss "1");
+           Scicos_arg "np", Scicos_value (Ss "2");
          ]
          [] blk0 desc)
       nports
@@ -82,7 +81,7 @@ let genr block_id desc =
       (genr_instructions_for_scicos_block_type (Sbt "MATTRAN")
          [
            Scicos_arg "type", Scicos_value (get_dtype ());
-           Scicos_arg "rule", Scicos_value "1";
+           Scicos_arg "rule", Scicos_value (Ss "1");
          ]
          [] blk0 desc)
       nports
@@ -90,7 +89,7 @@ let genr block_id desc =
 
   let super_body =
     match sample_time with
-    | "-1" ->
+    | Ss "-1" | Sv "-1" ->
       let links = [
         Genr_utilities.add_link_in_scsm0 in_port1_name 1 transpose_name 1 [];
         add_link_in_scsm0 in_port2_name 1 mat_mul_name 2 [];
@@ -107,7 +106,7 @@ let genr block_id desc =
         links;
       ]
 
-    | ty ->
+    | Ss _ | Sv _ ->
 
       let samphold1_name = "samphold1"
       and samphold2_name = "samphold2"
@@ -121,7 +120,7 @@ let genr block_id desc =
         Genr_utilities.samphold_in_scsm0 samphold2_name out_data_type (1, 1) in
       let sample_clock =
         Genr_utilities.sample_clock_in_scsm0
-          sample_clock_name ty (1, 3) in
+          sample_clock_name sample_time (1, 3) in
 
       let links = [
         Genr_utilities.add_link_in_scsm0 in_port1_name 1 samphold1_name 1 [];

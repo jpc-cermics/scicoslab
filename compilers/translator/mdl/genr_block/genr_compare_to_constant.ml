@@ -26,26 +26,26 @@ let scicos_block_type =
   scicos_block_type_for mdl_block_type
 ;;
 
-let genr_comparison const block_id desc =
+let genr_comparison const block_id genr_info =
 
-  let op = Genr_utilities.get_relop desc "relop"
-  and zcr = Genr_utilities.get_zero_crossing desc
-  and out_data_type = Genr_utilities.get_out_data_type desc in
+  let op = Genr_utilities.get_relop_value genr_info "relop"
+  and zcr = Genr_utilities.get_zero_crossing_value genr_info
+  and out_data_type = Genr_utilities.get_out_data_type_value genr_info in
 
   let in_port_name = "in"
   and out_port_name = "out"
   and constant_name = "constant"
   and relational_name = "relational" in
 
-  let in_port = Genr_utilities.in_port_in_scsm0 in_port_name "1" (0, 0) in
-  let out_port = Genr_utilities.out_port_in_scsm0 out_port_name "1" (2, 0) in
+  let in_port = Genr_utilities.in_port_in_scsm0 in_port_name 1 (0, 0) in
+  let out_port = Genr_utilities.out_port_in_scsm0 out_port_name 1 (2, 0) in
   let constant =
     let nports = (0, 1) in
     let scicos_block_type = Sbt "CONST_f" in
     Genr_utilities.
     add_block_body_in_scsm0 constant_name
       (genr_instructions_for_scicos_block_type scicos_block_type
-         [Scicos_arg "C", Scicos_value const] [] Genr_utils.blk0 desc)
+         [Scicos_arg "C", Scicos_value const] [] Genr_utils.blk0 genr_info)
       nports
       (0, 1) in
 
@@ -53,9 +53,9 @@ let genr_comparison const block_id desc =
     let nports = (2, 1) in
     let relational_body =
       let scicos_parameters =
-        (Si "rule", Sv op), [
-        (Si "zcr", Sv zcr);
-        (Si "Datatype", Sv out_data_type);
+        (Si "rule", op), [
+        (Si "zcr", zcr);
+        (Si "Datatype", out_data_type);
       ] in
       [
         Instantiate_block (Genr_utils.blk0, scicos_block_type);
@@ -82,9 +82,9 @@ let genr_comparison const block_id desc =
   super_block_in_scsm0 block_id super_body
 ;;
 
-let genr block_id desc =
-  let const = get_value_string desc "const" in
-  genr_comparison const block_id desc
+let genr block_id genr_info =
+  let const = Ss (get_value_string genr_info "const") in
+  genr_comparison const block_id genr_info
 ;;
 
 add_translator mdl_block_type genr

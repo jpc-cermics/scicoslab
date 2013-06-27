@@ -139,6 +139,23 @@ and scicoslab_deep_binding bdg =
     (scicoslab_string_of_deep_value bdg.Binding.bound_value)
 ;;
 
+let scicoslab_value_of_deep_value = function
+  | Deep_bool b -> Ss (if b then "1" else "0")
+  | Deep_string s -> Ss (Printf.sprintf "\'%s\'" s)
+  | Deep_float fs -> Ss fs
+  | Deep_int is -> Ss is
+  | Deep_ident id -> Ss id
+  | Deep_bindings bds ->
+    Ss (
+      Printf.sprintf
+        "list (%s)"
+        (String.concat "; " (List.map scicoslab_deep_binding bds)))
+  | Deep_vector dv ->
+    Ss (String.concat "" (List.map scicoslab_string_of_deep_value dv))
+  | Deep_matrix _ -> assert false
+;;
+
+(*
 let matlab_script_of_name =
 
   let correct_string accu s =
@@ -164,6 +181,7 @@ let matlab_script_of_name =
    Buffer.add_char accu '\'';
    Buffer.contents accu)
 ;;
+*)
 
 let scicos_evaluation_context ebp_table =
   let evaluation_context = Hash_table.values ebp_table in

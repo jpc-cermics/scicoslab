@@ -30,12 +30,12 @@ let scicos_block_type =
 
 let genr block_id genr_info =
 
-  let sample_time = Genr_utilities.get_sample_time genr_info in
+  let sample_time = Genr_utilities.get_sample_time_value genr_info in
   let get_value = Genr_utilities.get_value_string genr_info in
   let operator = get_value "Operator" in
 
   match sample_time with
-  | "-1" ->
+  | Ss "-1" | Sv "-1" ->
     begin match operator with
     | "exp"  ->
       let scicos_parameters = (Si "a", Sv "exp(0)"), [] in
@@ -78,7 +78,7 @@ let genr block_id genr_info =
             Operator %s not yet implemented" t);
       Genr_not_yet_translated.genr block_id genr_info
     end
-  | _ when not (
+  | Ss _ | Sv _ when not (
     operator = "exp" || operator = "10^u" || operator = "log" ||
     operator="log10" || operator="reciprocal" || operator = "square"
     ) ->
@@ -87,21 +87,22 @@ let genr block_id genr_info =
           "Math Simulink block translation: \
            Operator %s not yet implemented" operator);
     Genr_not_yet_translated.genr block_id genr_info
-  | _ ->
+  | Ss _ | Sv _ ->
     let in_port_name = "in"
     and out_port_name = "out"
     and samphold_name = "samphold"
     and math_name = "math"
     and sample_clock_name = "sample_clock" in
 
-    let inherit_data_type = "-1" in
+    let inherit_data_type = Ss "-1" in
 
     let in_port =
-      Genr_utilities.in_port_in_scsm0 in_port_name "1" (0, 0) in
+      Genr_utilities.in_port_in_scsm0 in_port_name 1 (0, 0) in
     let out_port =
-      Genr_utilities.out_port_in_scsm0 out_port_name "1" (3, 0) in
+      Genr_utilities.out_port_in_scsm0 out_port_name 1 (3, 0) in
     let samphold =
-      Genr_utilities.samphold_in_scsm0 samphold_name inherit_data_type (1, 0) in
+      Genr_utilities.samphold_in_scsm0
+        samphold_name inherit_data_type (1, 0) in
     let math =
       match operator with
       | "exp"  ->
@@ -110,7 +111,7 @@ let genr block_id genr_info =
          add_block_body_in_scsm0 math_name
            (genr_instructions_for mdl_block_type
               [
-                 Scicos_arg "a", Scicos_value "exp(0)";
+                Scicos_arg "a", Scicos_value (Sv "exp(0)");
               ]
               [] blk0 genr_info)
            nports
@@ -121,7 +122,7 @@ let genr block_id genr_info =
          add_block_body_in_scsm0 math_name
            (genr_instructions_for mdl_block_type
               [
-                 Scicos_arg "a", Scicos_value "10";
+                Scicos_arg "a", Scicos_value (Ss "10");
               ]
               [] blk0 genr_info)
            nports
@@ -132,7 +133,7 @@ let genr block_id genr_info =
          add_block_body_in_scsm0 math_name
             (genr_instructions_for_scicos_block_type (Sbt "LOGBLK_m")
               [
-                 Scicos_arg "a", Scicos_value "exp(0)";
+                Scicos_arg "a", Scicos_value (Sv "exp(0)");
               ]
               [] blk0 genr_info)
            nports
@@ -143,7 +144,7 @@ let genr block_id genr_info =
          add_block_body_in_scsm0 math_name
             (genr_instructions_for_scicos_block_type (Sbt "LOGBLK_m")
               [
-                 Scicos_arg "a", Scicos_value "10";
+                Scicos_arg "a", Scicos_value (Ss "10");
               ]
               [] blk0 genr_info)
            nports
@@ -164,7 +165,7 @@ let genr block_id genr_info =
          add_block_body_in_scsm0 math_name
             (genr_instructions_for_scicos_block_type (Sbt "POWBLK_f")
               [
-                 Scicos_arg "a", Scicos_value "2";
+                 Scicos_arg "a", Scicos_value (Ss "2");
               ]
               [] blk0 genr_info)
            nports

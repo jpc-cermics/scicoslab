@@ -27,14 +27,14 @@ let mdl_block_type =
 let scicos_block_type = scicos_block_type_for mdl_block_type;;
 
 let rec get_method_extrapo = function
-  | "Interpolation-Extrapolation" -> ("1", "1")
-  | "Interpolation-Use End Values" -> ("1", "0")
-  | "Use Input Above" -> ("8", "0")
-  | "Use Input Below" -> ("0", "0")
-  | "Use Input Nearest" -> ("9", "0")
+  | "Interpolation-Extrapolation" -> (1, 1)
+  | "Interpolation-Use End Values" -> (1, 0)
+  | "Use Input Above" -> (8, 0)
+  | "Use Input Below" -> (0, 0)
+  | "Use Input Nearest" -> (9, 0)
   | s ->
     Say.warning (
-      Printf.sprintf "genr_lookup: extrapolation methos %s is not\
+      Printf.sprintf "genr_lookup: extrapolation method %s is not\
          supported, using Interpolation-Extrapolation" s);
     get_method_extrapo "Interpolation-Extrapolation"
 ;;
@@ -44,24 +44,30 @@ let genr block_id genr_info =
   let table_name = "Table"
   and output_values_name = "OutputValues" in
 
-  let input_values = Genr_utilities.get_value_string genr_info "InputValues"
-  and out_data_type = Genr_utilities.get_out_data_type genr_info
+  let input_values =
+    Instructions.Sv (Genr_utilities.get_value_string genr_info "InputValues")
+  and out_data_type =
+    Genr_utilities.get_out_data_type_value genr_info
   and table =
-    if Genr_utilities.exists_argument genr_info table_name
-    then Genr_utilities.get_value_string genr_info table_name
-    else Genr_utilities.get_parameter_value_string genr_info output_values_name
+    if Genr_utilities.exists_argument genr_info table_name then
+      Sv (Genr_utilities.get_value_string genr_info table_name)
+    else
+      Sv (Genr_utilities.get_parameter_value_string
+            genr_info output_values_name)
   and lookup_meth = Genr_utilities.get_value_string genr_info "LookUpMeth"
-  and sample_time = Genr_utilities.get_sample_time genr_info in
+  and sample_time = Genr_utilities.get_sample_time_value genr_info in
 
-  let sci_method, sci_extrapo = get_method_extrapo lookup_meth in
+  let sci_method, sci_extrapo =
+    let m, e = get_method_extrapo lookup_meth in
+    Ss (string_of_int m), Ss (string_of_int e) in
 
   match sample_time with
-  | "-1" ->
+  | Ss "-1" | Sv "-1" ->
     let scicos_parameters =
-      (Si "Method", Sv sci_method), [
-      Si "xx", Sv input_values;
-      Si "yy", Sv table;
-      Si "extrapo", Sv sci_extrapo;
+      (Si "Method", sci_method), [
+      Si "xx", input_values;
+      Si "yy", table;
+      Si "extrapo", sci_extrapo;
       Si "graf", Ss "n";
     ] in
     list [
@@ -69,7 +75,7 @@ let genr block_id genr_info =
       Set_block_parameters (block_id, scicos_parameters);
     ]
 
-  | _ ->
+  | Ss _ | Sv _ ->
 
     let in_port_name = "in_port"
     and out_port_name = "out_port"
@@ -78,9 +84,9 @@ let genr block_id genr_info =
     and sample_clock_name = "sample_clock" in
 
     let in_port =
-      Genr_utilities.in_port_in_scsm0 in_port_name "1" (0, 0) in
+      Genr_utilities.in_port_in_scsm0 in_port_name 1 (0, 0) in
     let out_port =
-      Genr_utilities.out_port_in_scsm0 out_port_name "1" (3, 0) in
+      Genr_utilities.out_port_in_scsm0 out_port_name 1 (3, 0) in
     let samphold =
       Genr_utilities.samphold_in_scsm0 samphold_name out_data_type (1, 0) in
     let lookup =
@@ -93,7 +99,7 @@ let genr block_id genr_info =
              Scicos_arg "xx", Scicos_value input_values;
              Scicos_arg "yy", Scicos_value table;
              Scicos_arg "extrapo", Scicos_value sci_extrapo;
-             Scicos_arg "graf", Scicos_value "n";
+             Scicos_arg "graf", Scicos_value (Ss "n");
            ]
            [] blk0 genr_info)
         nports

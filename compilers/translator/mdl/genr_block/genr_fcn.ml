@@ -43,13 +43,15 @@ let expression_body block_id expr =
 
 let genr block_id desc =
 
-  let expr = Mdl_to_fcn_expression.of_string (Genr_utilities.get_value_string desc "Expr")
-  and sample_time = Genr_utilities.get_sample_time desc in
+  let expr =
+     Mdl_to_fcn_expression.of_string
+       (Genr_utilities.get_value_string desc "Expr")
+  and sample_time = Genr_utilities.get_sample_time_value desc in
 
   match sample_time with
-  | "-1" ->
+  | Ss "-1" | Sv "-1" ->
     list (expression_body block_id expr)
-  | _ ->
+  | Ss _ | Sv _ ->
 
     let in_port_name = "in"
     and out_port_name = "out"
@@ -58,11 +60,11 @@ let genr block_id desc =
     and sample_clock_name = "sample_clock" in
 
     let in_port =
-      Genr_utilities.in_port_in_scsm0 in_port_name "1" (0, 0) in
+      Genr_utilities.in_port_in_scsm0 in_port_name 1 (0, 0) in
     let out_port =
-      Genr_utilities.out_port_in_scsm0 out_port_name "1" (3, 0) in
+      Genr_utilities.out_port_in_scsm0 out_port_name 1 (3, 0) in
     let out_data_type =
-      Genr_utilities.scicos_out_data_type
+      Genr_utilities.scicos_out_data_type_value
         (Mdl_deep_ast.Deep_string "double") in
     let samphold =
       Genr_utilities.samphold_in_scsm0 samphold_name out_data_type (1, 0) in

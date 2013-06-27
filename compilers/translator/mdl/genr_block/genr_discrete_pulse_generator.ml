@@ -27,9 +27,9 @@ let scicos_block_type =
   Genr_utilities.scicos_block_type_for mdl_block_type
 ;;
 
-let genr block_id desc =
+let genr block_id genr_info =
 
-  let get_value = Genr_utilities.get_value_string desc in
+  let get_value = Genr_utilities.get_value_string genr_info in
 
   let pulse_type = get_value "PulseType" in
   let time_source = get_value "TimeSource" in
@@ -37,12 +37,12 @@ let genr block_id desc =
   let period = get_value "Period" in
   let pulse_width = get_value "PulseWidth" in
   let phase_delay = get_value "PhaseDelay" in
-  let sample_time = get_sample_time desc in
+  let sample_time = get_sample_time_value genr_info in
 
   let non_time_based_generator () =
     Say.warning "DiscretePulseGenerator: \
       non time based pulse type is not supported";
-    Genr_not_yet_translated.genr block_id desc in
+    Genr_not_yet_translated.genr block_id genr_info in
 
   let time_source_generator block_id =
     let scicos_parameters =
@@ -65,7 +65,7 @@ let genr block_id desc =
     and virtual_clk0_name = "virtual_clk0"
     and sample_clock_name = "sample_clock" in
 
-    let out_port = Genr_utilities.out_port_in_scsm0 out_port_name "1" (1, 0) in
+    let out_port = Genr_utilities.out_port_in_scsm0 out_port_name 1 (1, 0) in
 
     let pulse_sd =
       let nports = (0, 1) in

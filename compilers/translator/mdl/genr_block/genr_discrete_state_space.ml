@@ -32,30 +32,30 @@ let genr block_id genr_info =
 
   let get_value = Genr_utilities.get_value_string genr_info in
 
-  let a = get_value "A"
-  and b = get_value "B"
-  and c = get_value "C"
-  and d = get_value "D"
-  and x0 = get_value "X0" in
+  let a = Instructions.Sv (get_value "A")
+  and b = Sv ( get_value "B")
+  and c = Sv (get_value "C")
+  and d = Sv (get_value "D")
+  and x0 = Sv (get_value "X0") in
 
 
-  let sample_time = Genr_utilities.get_sample_time genr_info in
+  let sample_time = Genr_utilities.get_sample_time_value genr_info in
 
   match sample_time with
-  | "-1" ->
+  | Ss "-1" | Sv "-1" ->
     let scicos_parameters =
-      (Si "A", Sv a), [
-       Si "B", Sv b;
-       Si "C", Sv c;
-       Si "D", Sv d;
-       Si "x0", Sv x0;
+      (Si "A", a), [
+       Si "B", b;
+       Si "C", c;
+       Si "D", d;
+       Si "x0", x0;
     ] in
     list [
       Instantiate_block (block_id, scicos_block_type);
       Set_block_parameters (block_id, scicos_parameters);
     ]
 
-  | _ ->
+  | Ss _ | Sv _ ->
 
     let in_port_name = "in"
     and out_port_name = "out"
@@ -63,9 +63,9 @@ let genr block_id genr_info =
     and sample_clock_name = "sample_clock" in
 
     let in_port =
-      Genr_utilities.in_port_in_scsm0 in_port_name "1" (0, 0) in
+      Genr_utilities.in_port_in_scsm0 in_port_name 1 (0, 0) in
     let out_port =
-      Genr_utilities.out_port_in_scsm0 out_port_name "1" (2, 0) in
+      Genr_utilities.out_port_in_scsm0 out_port_name 1 (2, 0) in
     let dlss =
       let nports = (1, 1) in
       Genr_utilities.

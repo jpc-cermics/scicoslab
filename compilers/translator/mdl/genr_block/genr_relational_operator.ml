@@ -14,6 +14,7 @@
 (* $Id$ *)
 
 open Mdl_block_types
+open Instructions
 open Genr_utilities
 open Genr_block
 ;;
@@ -24,13 +25,13 @@ open Genr_block
 
 let scicos_block_type = scicos_block_type_for mdl_block_type;;
 
-let genr block_id desc =
+let genr block_id genr_info =
 
-  let op = Genr_utilities.get_relop desc "Operator"
-(*  and input_same_data_type = get_value desc "InputSameDT" *)
-  and zcr = Genr_utilities.get_zero_crossing desc
-  and out_data_type = Genr_utilities.get_out_data_type desc
-  and sample_time = Genr_utilities.get_sample_time desc in
+  let op = Genr_utilities.get_relop_value genr_info "Operator"
+(*  and input_same_data_type = get_value genr_info "InputSameDT" *)
+  and zcr = Genr_utilities.get_zero_crossing_value genr_info
+  and out_data_type = Genr_utilities.get_out_data_type_value genr_info
+  and sample_time = Genr_utilities.get_sample_time_value genr_info in
 
   let in1_name = "in1"
   and in2_name = "in2"
@@ -38,24 +39,24 @@ let genr block_id desc =
   and relational_op_name = "relational_op"
   and convert_name = "convert" in
 
-  let in_port1 = Genr_utilities.in_port_in_scsm0 in1_name "1" (0, 1) in
-  let in_port2 = Genr_utilities.in_port_in_scsm0 in2_name "2" (0, 0) in
-  let out_port = Genr_utilities.out_port_in_scsm0 out_name "1" (4, 1) in
+  let in_port1 = Genr_utilities.in_port_in_scsm0 in1_name 1 (0, 1) in
+  let in_port2 = Genr_utilities.in_port_in_scsm0 in2_name 2 (0, 0) in
+  let out_port = Genr_utilities.out_port_in_scsm0 out_name 1 (4, 1) in
 
-  let inherit_data_type = "-1" in
+  let inherit_data_type = Instructions.Ss "-1" in
 
   let relational_op =
     Genr_utilities.relational_op_in_scsm0
       relational_op_name op zcr inherit_data_type (2, 1) in
 
   let convert =
-    let saturation = "0" in
+    let saturation = Ss "0" in
     Genr_utilities.convert_in_scsm0
       convert_name out_data_type saturation (3, 1) in
 
   let inside_super_body =
     match sample_time with
-    | "-1" ->
+    | Ss "-1" | Instructions.Sv "-1" ->
 
       let links = [
         Genr_utilities.
@@ -69,7 +70,7 @@ let genr block_id desc =
         links;
       ]
 
-    | _ ->
+    | Ss _ | Sv _ ->
 
       let sample_clock_name = "sample_clock"
       and samphold1_name = "samphold1"
@@ -78,8 +79,10 @@ let genr block_id desc =
 
       let sample_clock =
         sample_clock_in_scsm0 sample_clock_name sample_time (2, 3) in
-      let samphold1 = samphold_in_scsm0 samphold1_name inherit_data_type (1, 1) in
-      let samphold2 = samphold_in_scsm0 samphold2_name inherit_data_type (1, 0) in
+      let samphold1 =
+        samphold_in_scsm0 samphold1_name inherit_data_type (1, 1) in
+      let samphold2 =
+        samphold_in_scsm0 samphold2_name inherit_data_type (1, 0) in
       let clock_split = split_in_scsm0 clock_split_name (2, 2) in
 
       let links = [

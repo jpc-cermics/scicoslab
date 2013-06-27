@@ -14,6 +14,7 @@
 (* $Id: genr_abs.ml 5365 2013-05-07 13:54:20Z weis $ *)
 
 open Mdl_block_types
+open Instructions
 open Genr_utils
 open Genr_utilities
 open Genr_block
@@ -30,31 +31,33 @@ let genr block_id genr_info =
 
     let get_value = Genr_utilities.get_value_string genr_info in
 
-    let sample_time = Genr_utilities.get_sample_time genr_info
-    and maxi = get_value "Maximum"
-    and mini = get_value "Minimum"
-    and seed = get_value "Seed" in
+    let sample_time = Genr_utilities.get_sample_time_value genr_info
+    and maxi = Sv (get_value "Maximum")
+    and mini = Sv (get_value "Minimum")
+    and seed = Sv (Printf.sprintf "[%s, 0]" (get_value "Seed")) in
 
-    let get_b mini maxi = Printf.sprintf "(%s) - (%s)" maxi mini
-    and get_seed seed = Printf.sprintf "[%s,0]" seed in
+    let scicos_b =
+      match maxi, mini with
+      | (Ss mx | Sv mx), (Ss mi | Sv mi) ->
+        Sv (Printf.sprintf "(%s) - (%s)" mx mi) in
 
     let out_port_name = "out"
     and rand_name = "rand"
     and sample_clock_name = "sample_clock" in
 
     let out_port =
-      Genr_utilities.out_port_in_scsm0 out_port_name "1" (1, 0) in
+      Genr_utilities.out_port_in_scsm0 out_port_name 1 (1, 0) in
     let rand =
       let nports = (0, 1) in
       Genr_utilities.
       add_block_body_in_scsm0 rand_name
         (genr_instructions_for mdl_block_type
            [
-             Scicos_arg "typ", Scicos_value "1";
-             Scicos_arg "flag", Scicos_value "0";
+             Scicos_arg "typ", Scicos_value (Ss "1");
+             Scicos_arg "flag", Scicos_value (Ss "0");
              Scicos_arg "a", Scicos_value mini;
-             Scicos_arg "b", Scicos_value (get_b mini maxi);
-             Scicos_arg "seed_c", Scicos_value (get_seed seed);
+             Scicos_arg "b", Scicos_value scicos_b;
+             Scicos_arg "seed_c", Scicos_value seed;
            ]
            [] blk0 genr_info)
         nports
