@@ -55,7 +55,7 @@ LINK_BIN_OBJS=$(BIN_OBJS)
 
 EXE=simport
 
-.PHONY: exebyt exebin info identity ignore
+.PHONY: exebyt exebin info identity ignore bannerize
 
 byt: $(CAML_FILES) exebyt
 
@@ -149,5 +149,7 @@ ignore:
 	       exit $$IER;;\
 	  esac;\
 	done
+
+bannerize: $(FILE_TO_BANNERIZE)
 
 include $(ROOT_DIR)/config/Caml.mk
