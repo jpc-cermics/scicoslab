@@ -558,6 +558,8 @@ let scicos_block_type_for = function
   | Explicit_block_source_type "Algebraic Constraint" -> Sbt "CONSTRAINT_c"
   | Explicit_block_source_type "CelsiusToFahrenheit" -> Sbt "EXPRESSION"
 
+  | Explicit_block_source_type "Band-Limited White Noise." -> Sbt "RAND_m"
+
   | Explicit_block_source_type "Checks_DGap" -> Sbt "Checks_DGap"
   | Explicit_block_source_type "Checks_DMin" -> Sbt "Checks_DMin"
   | Explicit_block_source_type "Checks_DMax" -> Sbt "Checks_DMax"
