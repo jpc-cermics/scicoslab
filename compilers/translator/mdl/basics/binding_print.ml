@@ -1,4 +1,4 @@
-(* Beginning of ocamlprintc-3.3+dev4 generated code *)
+(* Beginning of ocamlprintc generated code *)
 
 open Ident_print;;
 
@@ -19,4 +19,4 @@ and print_ident_binding_table pp_a ppf = function
      i_a_i_h_t
 ;;
 
-(* End of ocamlprintc-3.3+dev4 generated code *)
+(* End of ocamlprintc generated code *)

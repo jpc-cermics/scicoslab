@@ -1,7 +1,7 @@
 type tag_handler_stack_elem = {
   print_tags : bool;
-  print_open_tag : Format.tag -> unit;
-  print_close_tag : Format.tag -> unit;
+  mark_open_tag : Format.tag -> string;
+  mark_close_tag : Format.tag -> string;
   out_string : string -> int -> int -> unit;
   out_newline : unit -> unit;
 }
@@ -11,8 +11,8 @@ and tag_handler_stack = tag_handler_stack_elem * tag_handler_stack_elem list
 
 let make_default_tag_handler out_string = {
   print_tags = false;
-  print_open_tag = ignore;
-  print_close_tag = ignore;
+  mark_open_tag = (fun s -> "");
+  mark_close_tag = (fun s -> "");
   out_string = out_string;
   out_newline = (fun () -> out_string "\n" 0 1);
 }
@@ -24,9 +24,9 @@ let get_current_tag_handler () =
   let tf =
     Format.get_formatter_tag_functions () in
   {
-    print_tags = Format.get_print_tags ();
-    print_open_tag = tf.Format.print_open_tag;
-    print_close_tag = tf.Format.print_close_tag;
+    print_tags = Format.get_mark_tags ();
+    mark_open_tag = tf.Format.mark_open_tag;
+    mark_close_tag = tf.Format.mark_close_tag;
     out_string = out_string;
     out_newline = out_newline;
   }
@@ -39,8 +39,8 @@ let install_tag_handler th =
 
   Format.set_formatter_tag_functions
     { tf with
-      Format.print_open_tag = th.print_open_tag;
-      Format.print_close_tag = th.print_close_tag;
+      Format.mark_open_tag = th.mark_open_tag;
+      Format.mark_close_tag = th.mark_close_tag;
     };
   let (_out_string, out_flush, _out_newline, out_spaces) =
     Format.get_all_formatter_output_functions () in
@@ -106,52 +106,57 @@ let make_matlab_out_newline out_string =
   (fun () -> out_string " ...\n" 0 5)
 ;;
 
-let make_regular_print_close_tag print_close_tag = function
+let make_regular_mark_close_tag mark_close_tag = function
   | "m" | "n" as tag ->
     prerr_endline (Printf.sprintf "Tag %s has been closed" tag);
-    pop_tag_handler ()
-  | t -> print_close_tag t
+    pop_tag_handler ();
+    ""
+  | t -> mark_close_tag t
 ;;
 
-let make_matlab_print_close_tag = make_regular_print_close_tag;;
+let make_matlab_mark_close_tag = make_regular_mark_close_tag;;
 
 let rec make_regular_tag_handler () =
 
   let th = get_current_tag_handler () in
   { th with
     print_tags = true;
-    print_open_tag = make_regular_print_open_tag th.print_open_tag;
-    print_close_tag = make_regular_print_close_tag th.print_close_tag;
+    mark_open_tag = make_regular_mark_open_tag th.mark_open_tag;
+    mark_close_tag = make_regular_mark_close_tag th.mark_close_tag;
     out_newline = make_regular_out_newline th.out_string;
   }
 
-and make_regular_print_open_tag print_open_tag = function
+and make_regular_mark_open_tag mark_open_tag = function
   | "m" | "" as tag ->
 prerr_endline (Printf.sprintf "Tag %s has been open" tag);
     push_tag_handler (make_matlab_tag_handler ());
+    ""
   | "n" ->
     push_tag_handler (make_regular_tag_handler ());
+    ""
   | t ->
-    print_open_tag t
+    mark_open_tag t
 
 and make_matlab_tag_handler () =
 
   let th = get_current_tag_handler () in
   { th with
     print_tags = true;
-    print_open_tag = make_matlab_print_open_tag th.print_open_tag;
-    print_close_tag = make_matlab_print_close_tag th.print_close_tag;
+    mark_open_tag = make_matlab_mark_open_tag th.mark_open_tag;
+    mark_close_tag = make_matlab_mark_close_tag th.mark_close_tag;
     out_newline = make_matlab_out_newline th.out_string;
   }
 
-and make_matlab_print_open_tag print_open_tag = function
+and make_matlab_mark_open_tag mark_open_tag = function
   | "m" | "" as tag ->
 prerr_endline (Printf.sprintf "Tag %s has been open" tag);
     push_tag_handler (make_matlab_tag_handler ());
+    ""
   | "n" ->
     push_tag_handler (make_regular_tag_handler ());
+    ""
   | t ->
-    print_open_tag t
+    mark_open_tag t
 ;;
 
 (*
@@ -171,7 +176,7 @@ let set_matlab_out_newline () =
 *)
 Format.set_tags true;;
 Format.set_mark_tags false;;
-Format.set_print_tags true;;
+Format.set_mark_tags true;;
 
 push_tag_handler (make_matlab_tag_handler ());;
 

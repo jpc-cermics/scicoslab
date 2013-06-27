@@ -1,4 +1,4 @@
-(* Beginning of ocamlprintc-3.3+dev4 generated code *)
+(* Beginning of ocamlprintc generated code *)
 
 open Mdl_basics_print;;
 
@@ -67,4 +67,4 @@ let print_explicit_block_type ppf = function
     print_block_source_type ppf b; Format.fprintf ppf "%,@]"
 ;;
 
-(* End of ocamlprintc-3.3+dev4 generated code *)
+(* End of ocamlprintc generated code *)

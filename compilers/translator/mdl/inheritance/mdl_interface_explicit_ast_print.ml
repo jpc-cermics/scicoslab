@@ -1,4 +1,4 @@
-(* Beginning of ocamlprintc-3.3+dev4 generated code *)
+(* Beginning of ocamlprintc generated code *)
 
 open Ident_print;;
 
@@ -75,4 +75,4 @@ let print_explicit_interfaces ppf = function
   | e_l -> Lib_print.print_List print_explicit_interface ppf e_l
 ;;
 
-(* End of ocamlprintc-3.3+dev4 generated code *)
+(* End of ocamlprintc generated code *)
