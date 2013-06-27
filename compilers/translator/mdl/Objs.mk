@@ -394,6 +394,7 @@ GENR_BLOCK_BYT_OBJS=\
  $(GENR_BLOCK_DIR)/genr_aliases.cmo\
  $(GENR_BLOCK_DIR)/genr_abs.cmo\
  $(GENR_BLOCK_DIR)/genr_backlash.cmo\
+ $(GENR_BLOCK_DIR)/genr_band_limited_white_noise.cmo\
  $(GENR_BLOCK_DIR)/genr_compare_to_constant.cmo\
  $(GENR_BLOCK_DIR)/genr_compare_to_zero.cmo\
  $(GENR_BLOCK_DIR)/genr_data_type_conversion.cmo\
