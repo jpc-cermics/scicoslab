@@ -50,7 +50,7 @@ and top_tag_handler () =
 and pop_tag_handler () =
   match !matlab_tag_handlers with
   | [] -> failwith "pop_tag_handler"
-  | h :: hs ->
+  | _ :: hs ->
 (*    prerr_endline "Removing a tag handler from the stack";*)
     matlab_tag_handlers := hs
 ;;

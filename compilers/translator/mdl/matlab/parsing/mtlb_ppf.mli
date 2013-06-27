@@ -13,10 +13,8 @@
 
 (* $Id: mtlb_ppf.mli 5579 2013-06-25 14:46:20Z weis $ *)
 
-open Format;;
-
 val matlab_print :
-  (Format.formatter -> 'a -> 'b) -> Format.formatter -> 'a -> unit
+  (Format.formatter -> 'a -> unit) -> Format.formatter -> 'a -> unit
 ;;
 (** Turn out a printer (or [Format.formatter] function) to a matlab end of
   line aware printer.
@@ -32,7 +30,7 @@ val matlab_print :
   For simplicity, the empty tag is equivalent to tag [m].
 *)
 
-val matlab_sprint : (Format.formatter -> 'a -> 'b) -> 'a -> string
+val matlab_sprint : (Format.formatter -> 'a -> unit) -> 'a -> string
 ;;
 (** Same as above for string printers: turn out a printer (or
   [Format.formatter] function) to a matlab end of line aware printer. *)
