@@ -28,35 +28,36 @@ let scicos_block_type = scicos_block_type_for mdl_block_type;;
 let genr block_id genr_info =
 
   let x0 =
-    if Genr_utilities.exists_argument genr_info "X0"
-    then Genr_utilities.get_value_string genr_info "X0"
-    else Genr_utilities.get_parameter_value_string genr_info "InitialCondition"
-  and sample_time = Genr_utilities.get_sample_time genr_info in
+    Instructions.Sv (
+    if Genr_utilities.exists_argument genr_info "X0" then
+      Genr_utilities.get_value_string genr_info "X0" else
+      Genr_utilities.get_parameter_value_string genr_info "InitialCondition")
+  and sample_time = Genr_utilities.get_sample_time_value genr_info in
 
   match sample_time with
-  | "-1" ->
-    let scicos_parameters = (Si "a", Sv x0), [ Si "inh", Ss "1"; ] in
+  | Ss "-1" | Sv "-1" ->
+    let scicos_parameters = (Si "a", x0), [ Si "inh", Ss "1"; ] in
     list [
       Instantiate_block (block_id, scicos_block_type);
       Set_block_parameters (block_id, scicos_parameters);
     ]
-  | _ ->
+  | Ss _ | Sv _ ->
     let in_port_name = "in"
     and out_port_name = "out"
     and dollar_name = "dollar"
     and sample_clock_name = "sample_clock" in
 
     let in_port =
-      Genr_utilities.in_port_in_scsm0 in_port_name "1" (0, 0) in
+      Genr_utilities.in_port_in_scsm0 in_port_name 1 (0, 0) in
     let out_port =
-      Genr_utilities.out_port_in_scsm0 out_port_name "1" (2, 0) in
+      Genr_utilities.out_port_in_scsm0 out_port_name 1 (2, 0) in
     let dollar =
       let nports = (1, 1) in
       Genr_utilities.
       add_block_body_in_scsm0 dollar_name
         (genr_instructions_for mdl_block_type
            [ Scicos_arg "a", Scicos_value x0;
-             Scicos_arg "inh", Scicos_value "0"; ]
+             Scicos_arg "inh", Scicos_value (Ss "0"); ]
            [] blk0 genr_info)
         nports
         (1, 0) in

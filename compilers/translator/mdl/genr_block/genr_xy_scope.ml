@@ -14,6 +14,7 @@
 (* $Id: genr_abs.ml 5389 2013-05-12 14:58:04Z ramin $ *)
 
 open Genr_utils
+open Instructions
 open Genr_utilities
 open Genr_block
 ;;
@@ -28,27 +29,28 @@ let scicos_block_type =
 let genr block_id genr_info =
 
   let get_value = Genr_utilities.get_value_string genr_info in
-  let nbr_curves = "1"
-  and clrs = "5"
-  and siz = "1"
-  and win = "-1"
-  and wpos = "[ ]"
-  and wdim = "[400, 600]"
-  and xmin = get_value "xmin"
-  and xmax = get_value "xmax"
-  and ymin = get_value "ymin"
-  and ymax = get_value "ymax"
-  and n = "2"
-  and st = get_value "st" in
 
-  let get_st () =
-    match st with
-    | "-1" ->
+  let nbr_curves = Instructions.Ss "1"
+  and clrs = Ss "5"
+  and siz = Ss "1"
+  and win = Ss "-1"
+  and wpos = Instructions.Sv "[ ]"
+  and wdim = Sv "[400, 600]"
+  and xmin = Sv (get_value "xmin")
+  and xmax = Sv (get_value "xmax")
+  and ymin = Sv (get_value "ymin")
+  and ymax = Sv (get_value "ymax")
+  and n = Ss "2"
+  and st_candidate = Sv (get_value "st") in
+
+  let st =
+    match st_candidate with
+    | Ss "-1" | Sv "-1" ->
       Say.warning
         "XY Graph Simulink block translation: \
          inherited sample time not supported; using 0.01";
-      "0.01"
-    | ty -> ty in
+      Ss "0.01"
+    | Ss _ | Sv _ -> st_candidate in
 
   let in_port1_name = "in1"
   and in_port2_name = "in2"
@@ -56,9 +58,9 @@ let genr block_id genr_info =
   and cscopxy_name = "cscopxy" in
 
   let in_port1 =
-    Genr_utilities.in_port_in_scsm0 in_port1_name "1" (0, 1) in
+    Genr_utilities.in_port_in_scsm0 in_port1_name 1 (0, 1) in
   let in_port2 =
-    Genr_utilities.in_port_in_scsm0 in_port2_name "2" (0, 0) in
+    Genr_utilities.in_port_in_scsm0 in_port2_name 2 (0, 0) in
   let cscopxy =
     let nports = (2, 0) in
     Genr_utilities.
@@ -82,7 +84,7 @@ let genr block_id genr_info =
       (1, 0) in
   let sample_clock =
     Genr_utilities.sample_clock_in_scsm0
-      sample_clock_name (get_st ()) (1, 1) in
+      sample_clock_name st (1, 1) in
 
   let links = [
     add_link_in_scsm0 in_port1_name 1 cscopxy_name 1 [];

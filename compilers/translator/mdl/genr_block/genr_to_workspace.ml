@@ -26,37 +26,41 @@ let mdl_block_type =
 ;;
 let scicos_block_type = scicos_block_type_for mdl_block_type;;
 
-let genr block_id desc =
+let genr block_id genr_info =
 
-  let variable_name = Genr_utilities.get_value_string desc "VariableName"
-  and max_data_points = Genr_utilities.get_value_string desc "MaxDataPoints"
-  and decimation = Genr_utilities.get_value_string desc "Decimation"
-  and sample_time = Genr_utilities.get_sample_time desc in
+  let variable_name =
+    Ss (Genr_utilities.get_value_string genr_info "VariableName")
+  and max_data_points =
+    Sv (Genr_utilities.get_value_string genr_info "MaxDataPoints")
+  and sample_time =
+    Genr_utilities.get_sample_time_value genr_info in
 
-  if decimation <> "1" then
+  let decimation_string =
+    Genr_utilities.get_value_string genr_info "Decimation" in
+  if decimation_string <> "1" then
     Say.warning
       (Printf.sprintf
          "genr_to_workspace: decimation factor %s not supported, set to 1"
-         decimation);
+         decimation_string);
 
   match sample_time with
-  | "-1" ->
+  | Ss "-1" | Sv "-1" ->
     let scicos_parameters =
-      (Si "nz", Sv max_data_points), [
-      Si "varnam", Ss variable_name;
+      (Si "nz", max_data_points), [
+      Si "varnam", variable_name;
       Si "herit", Ss "1"; ] in
     list [
       Instantiate_block (block_id, scicos_block_type);
       Set_block_parameters (block_id, scicos_parameters);
     ]
-  | _ ->
+  | Ss _ | Sv _ ->
 
     let in_port_name = "in"
     and to_workspace_name = "to_workspace"
     and sample_clock_name = "sample_clock" in
 
     let in_port =
-      Genr_utilities.in_port_in_scsm0 in_port_name "1" (0, 0) in
+      Genr_utilities.in_port_in_scsm0 in_port_name 1 (0, 0) in
     let to_workspace =
       let nports = (1, 0) in
       Genr_utilities.
@@ -65,9 +69,9 @@ let genr block_id desc =
            [
              Scicos_arg "nz", Scicos_value max_data_points;
              Scicos_arg "varnam", Scicos_value variable_name;
-             Scicos_arg "herit", Scicos_value "0";
+             Scicos_arg "herit", Scicos_value (Ss "0");
            ]
-           [] blk0 desc)
+           [] blk0 genr_info)
         nports
         (1, 0) in
     let sample_clock =

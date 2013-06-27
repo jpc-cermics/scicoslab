@@ -24,23 +24,23 @@ let mdl_block_type =
 ;;
 let scicos_block_type = scicos_block_type_for mdl_block_type;;
 
-let genr block_id desc =
+let genr block_id genr_info =
 
-  let sample_time = Genr_utilities.get_sample_time desc in
+  let sample_time = Genr_utilities.get_sample_time_value genr_info in
 
   let in_name = "in"
   and out_name = "out"
   and samphold_name = "samphold" in
 
-  let in_port = Genr_utilities.in_port_in_scsm0 in_name "1" (0, 0) in
-  let out_port = Genr_utilities.out_port_in_scsm0 out_name "1" (3, 0) in
+  let in_port = Genr_utilities.in_port_in_scsm0 in_name 1 (0, 0) in
+  let out_port = Genr_utilities.out_port_in_scsm0 out_name 1 (3, 0) in
 
   let samphold =
-    Genr_utilities.samphold_in_scsm0 samphold_name "-1" (2, 0) in
+    Genr_utilities.samphold_in_scsm0 samphold_name (Ss "-1") (2, 0) in
 
   let inside_super_body =
     match sample_time with
-    | "-1" ->
+    | Ss "-1" | Sv "-1" ->
 
       let extract_activation_name = "extract_activation"
       and split_name = "split" in
@@ -69,7 +69,7 @@ let genr block_id desc =
         links;
       ]
 
-    | _ ->
+    | Ss _ | Sv _ ->
 
       let sample_clock_name = "sample_clock" in
 

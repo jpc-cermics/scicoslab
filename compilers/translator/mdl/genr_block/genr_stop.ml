@@ -33,10 +33,10 @@ let genr block_id desc =
   and if_then_else_name = "if_then_else"
   and end_c_name = "end" in
 
-  let zcr = "0" in
+  let zcr = Ss "0" in
 
   let in_port =
-    Genr_utilities.in_port_in_scsm0 in_name "1" (0, 1) in
+    Genr_utilities.in_port_in_scsm0 in_name 1 (0, 1) in
   let absi =
     let scicos_block_type = Sbt "ABS_VALUEi" in
     let nports = (1, 1) in
@@ -56,7 +56,7 @@ let genr block_id desc =
     add_block_body_in_scsm0 if_then_else_name
       (genr_instructions_for_scicos_block_type scicos_block_type
          [
-           Scicos_arg "inh", Scicos_value "0";
+           Scicos_arg "inh", Scicos_value (Ss "0");
            Scicos_arg "nmod", Scicos_value zcr;
          ]
          [] blk0 desc)
@@ -68,7 +68,7 @@ let genr block_id desc =
     add_block_body_in_scsm0 end_c_name
       (genr_instructions_for mdl_block_type
          [
-           Scicos_arg "tf", Scicos_value "0";
+           Scicos_arg "tf", Scicos_value (Ss "0");
          ]
          [] blk0 desc)
       nports

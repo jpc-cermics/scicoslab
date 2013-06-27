@@ -28,7 +28,7 @@ let scicos_block_type = scicos_block_type_for mdl_block_type;;
 
 let signum_body block_id zcr =
   let scicos_parameters =
-    (Si "zcr", Sv zcr), [
+    (Si "zcr", zcr), [
     ] in
   [
     Instantiate_block (block_id, scicos_block_type);
@@ -36,15 +36,15 @@ let signum_body block_id zcr =
   ]
 ;;
 
-let genr block_id desc =
+let genr block_id genr_info =
 
-  let sample_time = Genr_utilities.get_sample_time desc
-  and zcr = Genr_utilities.get_zero_crossing desc in
+  let sample_time = Genr_utilities.get_sample_time_value genr_info
+  and zcr = Genr_utilities.get_zero_crossing_value genr_info in
 
   match sample_time with
-  | "-1" ->
+  | Ss "-1" | Sv "-1" ->
     list (signum_body block_id zcr)
-  | _ ->
+  | Ss _ | Sv _ ->
 
    let in_port_name = "in"
    and out_port_name = "out"
@@ -53,11 +53,11 @@ let genr block_id desc =
    and sample_clock_name = "sample_clock" in
 
    let in_port =
-     Genr_utilities.in_port_in_scsm0 in_port_name "1" (0, 0) in
+     Genr_utilities.in_port_in_scsm0 in_port_name 1 (0, 0) in
    let out_port =
-     Genr_utilities.out_port_in_scsm0 out_port_name "1" (3, 0) in
+     Genr_utilities.out_port_in_scsm0 out_port_name 1 (3, 0) in
    let out_data_type =
-     Genr_utilities.scicos_out_data_type
+     Genr_utilities.scicos_out_data_type_value
        (Mdl_deep_ast.Deep_string "double") in
    let samphold =
      Genr_utilities.samphold_in_scsm0 samphold_name out_data_type (1, 0) in
