@@ -1,7 +1,6 @@
 exception Unclosed of int * string * int * string
 exception Invalid_matrix of int * int
 exception Invalid_array of int * int
-exception End_of_file
 
 type error_description =
   {
