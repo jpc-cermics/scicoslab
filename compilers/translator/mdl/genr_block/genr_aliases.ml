@@ -563,6 +563,18 @@ add_scicos_conditional_translation1
   []
 ;;
 
+
+
+(** Simulink block [Transpose] *)
+add_scicos_translation
+  (simulink_block_source_type "Transpose")
+  [
+    (Scicos_arg "typ", Scicos_value (Ss "1"));
+    (Scicos_arg "rule", Scicos_value (Ss "1"));
+  ]
+  []
+;;
+
 (*
  Local Variables:
   compile-command: "cd ..; make"

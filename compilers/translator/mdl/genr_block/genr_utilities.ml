@@ -599,6 +599,7 @@ let scicos_block_type_for = function
     Sbt "CURVE_c"
   | Explicit_block_source_type "Split" -> Sbt "SPLIT_f"
   | Explicit_block_source_type "SRFlipFlop" -> Sbt "SRFLIPFLOP"
+  | Explicit_block_source_type "Transpose" -> Sbt "MATTRAN"
   | Explicit_block_source_type "XY scope." -> Sbt "CSCOPXY"
 
   | Explicit_block_source_type ty ->
