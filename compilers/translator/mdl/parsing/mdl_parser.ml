@@ -120,7 +120,7 @@ type token =
 
 open Parsing;;
 let _ = parse_error;;
-# 2 "./parsing/mdl_parser.mly"
+# 2 "parsing/mdl_parser.mly"
 (***********************************************************************)
 (*                                                                     *)
 (*                        SciCos compiler                              *)
@@ -441,7 +441,7 @@ let mdl_bool_of_string loc = function
   | s -> error loc (Unknown_boolean s)
 ;;
 
-# 445 "./parsing/mdl_parser.ml"
+# 445 "parsing/mdl_parser.ml"
 let yytransl_const = [|
     0 (* EOF *);
   265 (* OPEN_PAREN *);
@@ -1284,334 +1284,334 @@ let yyact = [|
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'mdi_file_interface) in
     Obj.repr(
-# 466 "./parsing/mdl_parser.mly"
+# 466 "parsing/mdl_parser.mly"
                        ( _1 )
-# 1290 "./parsing/mdl_parser.ml"
+# 1290 "parsing/mdl_parser.ml"
                : Mdl_ast.mdl_file))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'mdl_file_implementation) in
     Obj.repr(
-# 467 "./parsing/mdl_parser.mly"
+# 467 "parsing/mdl_parser.mly"
                             ( _1 )
-# 1297 "./parsing/mdl_parser.ml"
+# 1297 "parsing/mdl_parser.ml"
                : Mdl_ast.mdl_file))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'interface_section) in
     Obj.repr(
-# 473 "./parsing/mdl_parser.mly"
+# 473 "parsing/mdl_parser.mly"
                         ( Interface _1)
-# 1304 "./parsing/mdl_parser.ml"
+# 1304 "parsing/mdl_parser.ml"
                : 'mdi_file_interface))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'block_interfaces) in
     Obj.repr(
-# 478 "./parsing/mdl_parser.mly"
+# 478 "parsing/mdl_parser.mly"
     ( Block_interfaces (make_interface _3) )
-# 1311 "./parsing/mdl_parser.ml"
+# 1311 "parsing/mdl_parser.ml"
                : 'interface_section))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 482 "./parsing/mdl_parser.mly"
+# 482 "parsing/mdl_parser.mly"
     ( [] )
-# 1317 "./parsing/mdl_parser.ml"
+# 1317 "parsing/mdl_parser.ml"
                : 'block_interfaces))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'block_interface) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'block_interfaces) in
     Obj.repr(
-# 483 "./parsing/mdl_parser.mly"
+# 483 "parsing/mdl_parser.mly"
                                      ( _1 :: _2 )
-# 1325 "./parsing/mdl_parser.ml"
+# 1325 "parsing/mdl_parser.ml"
                : 'block_interfaces))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'mdl_sections) in
     Obj.repr(
-# 489 "./parsing/mdl_parser.mly"
+# 489 "parsing/mdl_parser.mly"
                    ( Implementation _1)
-# 1332 "./parsing/mdl_parser.ml"
+# 1332 "parsing/mdl_parser.ml"
                : 'mdl_file_implementation))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 493 "./parsing/mdl_parser.mly"
+# 493 "parsing/mdl_parser.mly"
     ( [] )
-# 1338 "./parsing/mdl_parser.ml"
+# 1338 "parsing/mdl_parser.ml"
                : 'mdl_sections))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'mdl_section) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'mdl_sections) in
     Obj.repr(
-# 494 "./parsing/mdl_parser.mly"
+# 494 "parsing/mdl_parser.mly"
                              ( _1 :: _2 )
-# 1346 "./parsing/mdl_parser.ml"
+# 1346 "parsing/mdl_parser.ml"
                : 'mdl_sections))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'model_section) in
     Obj.repr(
-# 498 "./parsing/mdl_parser.mly"
+# 498 "parsing/mdl_parser.mly"
                   ( _1 )
-# 1353 "./parsing/mdl_parser.ml"
+# 1353 "parsing/mdl_parser.ml"
                : 'mdl_section))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'library_section) in
     Obj.repr(
-# 499 "./parsing/mdl_parser.mly"
+# 499 "parsing/mdl_parser.mly"
                     ( _1 )
-# 1360 "./parsing/mdl_parser.ml"
+# 1360 "parsing/mdl_parser.ml"
                : 'mdl_section))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'matdata_section) in
     Obj.repr(
-# 500 "./parsing/mdl_parser.mly"
+# 500 "parsing/mdl_parser.mly"
                     ( _1 )
-# 1367 "./parsing/mdl_parser.ml"
+# 1367 "parsing/mdl_parser.ml"
                : 'mdl_section))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'stateflow_section) in
     Obj.repr(
-# 501 "./parsing/mdl_parser.mly"
+# 501 "parsing/mdl_parser.mly"
                       ( _1 )
-# 1374 "./parsing/mdl_parser.ml"
+# 1374 "parsing/mdl_parser.ml"
                : 'mdl_section))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'matdata_section_item) in
     Obj.repr(
-# 507 "./parsing/mdl_parser.mly"
+# 507 "parsing/mdl_parser.mly"
     ( Implementation_matdata _3 )
-# 1381 "./parsing/mdl_parser.ml"
+# 1381 "parsing/mdl_parser.ml"
                : 'matdata_section))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 1 : string) in
     let _3 = (Parsing.peek_val __caml_parser_env 0 : 'data_records) in
     Obj.repr(
-# 512 "./parsing/mdl_parser.mly"
+# 512 "parsing/mdl_parser.mly"
   ( let loc = Location.symbol_rloc () in
     make_matdata_section_item loc _2 _3 )
-# 1390 "./parsing/mdl_parser.ml"
+# 1390 "parsing/mdl_parser.ml"
                : 'matdata_section_item))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 517 "./parsing/mdl_parser.mly"
+# 517 "parsing/mdl_parser.mly"
     ( [] )
-# 1396 "./parsing/mdl_parser.ml"
+# 1396 "parsing/mdl_parser.ml"
                : 'data_records))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'data_record) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'data_records) in
     Obj.repr(
-# 518 "./parsing/mdl_parser.mly"
+# 518 "parsing/mdl_parser.mly"
                              ( _1 :: _2 )
-# 1404 "./parsing/mdl_parser.ml"
+# 1404 "parsing/mdl_parser.ml"
                : 'data_records))
 ; (fun __caml_parser_env ->
     let _4 = (Parsing.peek_val __caml_parser_env 3 : string) in
     let _6 = (Parsing.peek_val __caml_parser_env 1 : string) in
     Obj.repr(
-# 523 "./parsing/mdl_parser.mly"
+# 523 "parsing/mdl_parser.mly"
   ( { matdata_record_tag = _4; matdata_record_data = _6; } )
-# 1412 "./parsing/mdl_parser.ml"
+# 1412 "parsing/mdl_parser.ml"
                : 'data_record))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'stateflow_section_items) in
     Obj.repr(
-# 529 "./parsing/mdl_parser.mly"
+# 529 "parsing/mdl_parser.mly"
     ( Implementation_stateflow _3 )
-# 1419 "./parsing/mdl_parser.ml"
+# 1419 "parsing/mdl_parser.ml"
                : 'stateflow_section))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 533 "./parsing/mdl_parser.mly"
+# 533 "parsing/mdl_parser.mly"
     ( [] )
-# 1425 "./parsing/mdl_parser.ml"
+# 1425 "parsing/mdl_parser.ml"
                : 'stateflow_section_items))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'stateflow_section_item) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'stateflow_section_items) in
     Obj.repr(
-# 534 "./parsing/mdl_parser.mly"
+# 534 "parsing/mdl_parser.mly"
                                                    ( _1 :: _2 )
-# 1433 "./parsing/mdl_parser.ml"
+# 1433 "parsing/mdl_parser.ml"
                : 'stateflow_section_items))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'stateflow_items) in
     Obj.repr(
-# 538 "./parsing/mdl_parser.mly"
+# 538 "parsing/mdl_parser.mly"
                                                    ( Stateflow_machine _3 )
-# 1440 "./parsing/mdl_parser.ml"
+# 1440 "parsing/mdl_parser.ml"
                : 'stateflow_section_item))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'stateflow_items) in
     Obj.repr(
-# 539 "./parsing/mdl_parser.mly"
+# 539 "parsing/mdl_parser.mly"
                                                   ( Stateflow_target _3 )
-# 1447 "./parsing/mdl_parser.ml"
+# 1447 "parsing/mdl_parser.ml"
                : 'stateflow_section_item))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'stateflow_items) in
     Obj.repr(
-# 540 "./parsing/mdl_parser.mly"
+# 540 "parsing/mdl_parser.mly"
                                                  ( Stateflow_chart _3 )
-# 1454 "./parsing/mdl_parser.ml"
+# 1454 "parsing/mdl_parser.ml"
                : 'stateflow_section_item))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'stateflow_items) in
     Obj.repr(
-# 541 "./parsing/mdl_parser.mly"
+# 541 "parsing/mdl_parser.mly"
                                                  ( Stateflow_state _3 )
-# 1461 "./parsing/mdl_parser.ml"
+# 1461 "parsing/mdl_parser.ml"
                : 'stateflow_section_item))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'stateflow_items) in
     Obj.repr(
-# 542 "./parsing/mdl_parser.mly"
+# 542 "parsing/mdl_parser.mly"
                                                     ( Stateflow_junction _3 )
-# 1468 "./parsing/mdl_parser.ml"
+# 1468 "parsing/mdl_parser.ml"
                : 'stateflow_section_item))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'stateflow_items) in
     Obj.repr(
-# 543 "./parsing/mdl_parser.mly"
+# 543 "parsing/mdl_parser.mly"
                                                  ( Stateflow_event _3 )
-# 1475 "./parsing/mdl_parser.ml"
+# 1475 "parsing/mdl_parser.ml"
                : 'stateflow_section_item))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'stateflow_items) in
     Obj.repr(
-# 545 "./parsing/mdl_parser.mly"
+# 545 "parsing/mdl_parser.mly"
     ( Stateflow_transition _3 )
-# 1482 "./parsing/mdl_parser.ml"
+# 1482 "parsing/mdl_parser.ml"
                : 'stateflow_section_item))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'stateflow_items) in
     Obj.repr(
-# 546 "./parsing/mdl_parser.mly"
+# 546 "parsing/mdl_parser.mly"
                                                  ( Stateflow_data _3 )
-# 1489 "./parsing/mdl_parser.ml"
+# 1489 "parsing/mdl_parser.ml"
                : 'stateflow_section_item))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'stateflow_items) in
     Obj.repr(
-# 547 "./parsing/mdl_parser.mly"
+# 547 "parsing/mdl_parser.mly"
                                                     ( Stateflow_instance _3 )
-# 1496 "./parsing/mdl_parser.ml"
+# 1496 "parsing/mdl_parser.ml"
                : 'stateflow_section_item))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 551 "./parsing/mdl_parser.mly"
+# 551 "parsing/mdl_parser.mly"
     ( [] )
-# 1502 "./parsing/mdl_parser.ml"
+# 1502 "parsing/mdl_parser.ml"
                : 'stateflow_items))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'stateflow_item) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'stateflow_items) in
     Obj.repr(
-# 552 "./parsing/mdl_parser.mly"
+# 552 "parsing/mdl_parser.mly"
                                    ( _1 :: _2 )
-# 1510 "./parsing/mdl_parser.ml"
+# 1510 "parsing/mdl_parser.ml"
                : 'stateflow_items))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'binding) in
     Obj.repr(
-# 556 "./parsing/mdl_parser.mly"
+# 556 "parsing/mdl_parser.mly"
             ( Stateflow_binding _1 )
-# 1517 "./parsing/mdl_parser.ml"
+# 1517 "parsing/mdl_parser.ml"
                : 'stateflow_item))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 557 "./parsing/mdl_parser.mly"
+# 557 "parsing/mdl_parser.mly"
                   ( Stateflow_trigger _2 )
-# 1524 "./parsing/mdl_parser.ml"
+# 1524 "parsing/mdl_parser.ml"
                : 'stateflow_item))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'natural) in
     Obj.repr(
-# 558 "./parsing/mdl_parser.mly"
+# 558 "parsing/mdl_parser.mly"
                   ( Stateflow_chart_ref _2 )
-# 1531 "./parsing/mdl_parser.ml"
+# 1531 "parsing/mdl_parser.ml"
                : 'stateflow_item))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'natural_or_string) in
     Obj.repr(
-# 559 "./parsing/mdl_parser.mly"
+# 559 "parsing/mdl_parser.mly"
                               ( Stateflow_machine_ref _2 )
-# 1538 "./parsing/mdl_parser.ml"
+# 1538 "parsing/mdl_parser.ml"
                : 'stateflow_item))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 564 "./parsing/mdl_parser.mly"
+# 564 "parsing/mdl_parser.mly"
     ( None )
-# 1544 "./parsing/mdl_parser.ml"
+# 1544 "parsing/mdl_parser.ml"
                : 'wsdata_section))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'wsdata_section_item) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'wsdata_section_items) in
     Obj.repr(
-# 566 "./parsing/mdl_parser.mly"
+# 566 "parsing/mdl_parser.mly"
     ( Some (_1 :: _2) )
-# 1552 "./parsing/mdl_parser.ml"
+# 1552 "parsing/mdl_parser.ml"
                : 'wsdata_section))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 570 "./parsing/mdl_parser.mly"
+# 570 "parsing/mdl_parser.mly"
     ( [ ] )
-# 1558 "./parsing/mdl_parser.ml"
+# 1558 "parsing/mdl_parser.ml"
                : 'wsdata_section_items))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'wsdata_section_item) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'wsdata_section_items) in
     Obj.repr(
-# 572 "./parsing/mdl_parser.mly"
+# 572 "parsing/mdl_parser.mly"
     ( _1 :: _2 )
-# 1566 "./parsing/mdl_parser.ml"
+# 1566 "parsing/mdl_parser.ml"
                : 'wsdata_section_items))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 577 "./parsing/mdl_parser.mly"
+# 577 "parsing/mdl_parser.mly"
     ( Wsdatasource_item _2 )
-# 1573 "./parsing/mdl_parser.ml"
+# 1573 "parsing/mdl_parser.ml"
                : 'wsdata_section_item))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'simple_binding_value) in
     Obj.repr(
-# 579 "./parsing/mdl_parser.mly"
+# 579 "parsing/mdl_parser.mly"
     ( Wsmcode_item _2 )
-# 1580 "./parsing/mdl_parser.ml"
+# 1580 "parsing/mdl_parser.ml"
                : 'wsdata_section_item))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'simple_binding_value) in
     Obj.repr(
-# 581 "./parsing/mdl_parser.mly"
+# 581 "parsing/mdl_parser.mly"
     ( Wsmcode_item _2 )
-# 1587 "./parsing/mdl_parser.ml"
+# 1587 "parsing/mdl_parser.ml"
                : 'wsdata_section_item))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 583 "./parsing/mdl_parser.mly"
+# 583 "parsing/mdl_parser.mly"
     ( Wsmdlfiledata_item _2 )
-# 1594 "./parsing/mdl_parser.ml"
+# 1594 "parsing/mdl_parser.ml"
                : 'wsdata_section_item))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 585 "./parsing/mdl_parser.mly"
+# 585 "parsing/mdl_parser.mly"
     ( Wsmatfilename_item _2 )
-# 1601 "./parsing/mdl_parser.ml"
+# 1601 "parsing/mdl_parser.ml"
                : 'wsdata_section_item))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 587 "./parsing/mdl_parser.mly"
+# 587 "parsing/mdl_parser.mly"
     ( Wssourcefilename_item _2 )
-# 1608 "./parsing/mdl_parser.ml"
+# 1608 "parsing/mdl_parser.ml"
                : 'wsdata_section_item))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'library_sections) in
     Obj.repr(
-# 594 "./parsing/mdl_parser.mly"
+# 594 "parsing/mdl_parser.mly"
     ( Implementation_library _3 )
-# 1615 "./parsing/mdl_parser.ml"
+# 1615 "parsing/mdl_parser.ml"
                : 'library_section))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 7 : 'name_section) in
@@ -1623,17 +1623,17 @@ let yyact = [|
     let _7 = (Parsing.peek_val __caml_parser_env 1 : 'defaults_sections) in
     let _8 = (Parsing.peek_val __caml_parser_env 0 : 'system_section) in
     Obj.repr(
-# 606 "./parsing/mdl_parser.mly"
+# 606 "parsing/mdl_parser.mly"
   ( let loc = Location.symbol_rloc () in
     make_library loc _1 _2 _3 _4 _5 _6 _7 _8 )
-# 1630 "./parsing/mdl_parser.ml"
+# 1630 "parsing/mdl_parser.ml"
                : 'library_sections))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'model_sections) in
     Obj.repr(
-# 614 "./parsing/mdl_parser.mly"
+# 614 "parsing/mdl_parser.mly"
     ( Implementation_model _3 )
-# 1637 "./parsing/mdl_parser.ml"
+# 1637 "parsing/mdl_parser.ml"
                : 'model_section))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 7 : 'name_section) in
@@ -1645,632 +1645,632 @@ let yyact = [|
     let _7 = (Parsing.peek_val __caml_parser_env 1 : 'defaults_sections) in
     let _8 = (Parsing.peek_val __caml_parser_env 0 : 'system_section) in
     Obj.repr(
-# 626 "./parsing/mdl_parser.mly"
+# 626 "parsing/mdl_parser.mly"
   ( let loc = Location.symbol_rloc () in
     make_model loc _1 _2 _3 _4 _5 _6 _7 _8)
-# 1652 "./parsing/mdl_parser.ml"
+# 1652 "parsing/mdl_parser.ml"
                : 'model_sections))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 631 "./parsing/mdl_parser.mly"
+# 631 "parsing/mdl_parser.mly"
                 ( _2 )
-# 1659 "./parsing/mdl_parser.ml"
+# 1659 "parsing/mdl_parser.ml"
                : 'name_section))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 632 "./parsing/mdl_parser.mly"
+# 632 "parsing/mdl_parser.mly"
                 ( _2 )
-# 1666 "./parsing/mdl_parser.ml"
+# 1666 "parsing/mdl_parser.ml"
                : 'name_section))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 638 "./parsing/mdl_parser.mly"
+# 638 "parsing/mdl_parser.mly"
     ( [] )
-# 1672 "./parsing/mdl_parser.ml"
+# 1672 "parsing/mdl_parser.ml"
                : 'configuration_set_parameters))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'configuration_set_parameter_item) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'configuration_set_parameters) in
     Obj.repr(
-# 640 "./parsing/mdl_parser.mly"
+# 640 "parsing/mdl_parser.mly"
     ( _1 :: _2 )
-# 1680 "./parsing/mdl_parser.ml"
+# 1680 "parsing/mdl_parser.ml"
                : 'configuration_set_parameters))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'graphical_interface_items) in
     Obj.repr(
-# 645 "./parsing/mdl_parser.mly"
+# 645 "parsing/mdl_parser.mly"
     ( Configuration_graphical_interface _3 )
-# 1687 "./parsing/mdl_parser.ml"
+# 1687 "parsing/mdl_parser.ml"
                : 'configuration_set_parameter_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 5 : string) in
     let _3 = (Parsing.peek_val __caml_parser_env 3 : string) in
     let _5 = (Parsing.peek_val __caml_parser_env 1 : 'vendor_items) in
     Obj.repr(
-# 647 "./parsing/mdl_parser.mly"
+# 647 "parsing/mdl_parser.mly"
     ( Configuration_vendor_binding {
         vendor_name = make_vendor _1;
         config_name = _3;
         vendor_items = _5;
       }
     )
-# 1701 "./parsing/mdl_parser.ml"
+# 1701 "parsing/mdl_parser.ml"
                : 'configuration_set_parameter_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'configuration_binding) in
     Obj.repr(
-# 653 "./parsing/mdl_parser.mly"
+# 653 "parsing/mdl_parser.mly"
                           ( _1 )
-# 1708 "./parsing/mdl_parser.ml"
+# 1708 "parsing/mdl_parser.ml"
                : 'configuration_set_parameter_item))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 657 "./parsing/mdl_parser.mly"
+# 657 "parsing/mdl_parser.mly"
     ( [] )
-# 1714 "./parsing/mdl_parser.ml"
+# 1714 "parsing/mdl_parser.ml"
                : 'graphical_interface_items))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'graphical_interface_item) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'graphical_interface_items) in
     Obj.repr(
-# 659 "./parsing/mdl_parser.mly"
+# 659 "parsing/mdl_parser.mly"
     ( _1 :: _2 )
-# 1722 "./parsing/mdl_parser.ml"
+# 1722 "parsing/mdl_parser.ml"
                : 'graphical_interface_items))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'natural) in
     Obj.repr(
-# 663 "./parsing/mdl_parser.mly"
+# 663 "parsing/mdl_parser.mly"
                            ( Graphical_inport_number _2 )
-# 1729 "./parsing/mdl_parser.ml"
+# 1729 "parsing/mdl_parser.ml"
                : 'graphical_interface_item))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'natural) in
     Obj.repr(
-# 664 "./parsing/mdl_parser.mly"
+# 664 "parsing/mdl_parser.mly"
                             ( Graphical_outport_number _2 )
-# 1736 "./parsing/mdl_parser.ml"
+# 1736 "parsing/mdl_parser.ml"
                : 'graphical_interface_item))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'io_port_bindings) in
     Obj.repr(
-# 665 "./parsing/mdl_parser.mly"
+# 665 "parsing/mdl_parser.mly"
                                                    ( Graphical_inport _3 )
-# 1743 "./parsing/mdl_parser.ml"
+# 1743 "parsing/mdl_parser.ml"
                : 'graphical_interface_item))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'io_port_bindings) in
     Obj.repr(
-# 666 "./parsing/mdl_parser.mly"
+# 666 "parsing/mdl_parser.mly"
                                                     ( Graphical_outport _3 )
-# 1750 "./parsing/mdl_parser.ml"
+# 1750 "parsing/mdl_parser.ml"
                : 'graphical_interface_item))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'io_port_bindings) in
     Obj.repr(
-# 668 "./parsing/mdl_parser.mly"
+# 668 "parsing/mdl_parser.mly"
     ( Graphical_enableport _3 )
-# 1757 "./parsing/mdl_parser.ml"
+# 1757 "parsing/mdl_parser.ml"
                : 'graphical_interface_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'binding) in
     Obj.repr(
-# 669 "./parsing/mdl_parser.mly"
+# 669 "parsing/mdl_parser.mly"
             ( Graphical_binding _1 )
-# 1764 "./parsing/mdl_parser.ml"
+# 1764 "parsing/mdl_parser.ml"
                : 'graphical_interface_item))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 673 "./parsing/mdl_parser.mly"
+# 673 "parsing/mdl_parser.mly"
     ( [] )
-# 1770 "./parsing/mdl_parser.ml"
+# 1770 "parsing/mdl_parser.ml"
                : 'io_port_bindings))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'io_port_binding_item) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'io_port_bindings) in
     Obj.repr(
-# 675 "./parsing/mdl_parser.mly"
+# 675 "parsing/mdl_parser.mly"
     ( _1 :: _2 )
-# 1778 "./parsing/mdl_parser.ml"
+# 1778 "parsing/mdl_parser.ml"
                : 'io_port_bindings))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 679 "./parsing/mdl_parser.mly"
+# 679 "parsing/mdl_parser.mly"
                 ( Io_port_name _2 )
-# 1785 "./parsing/mdl_parser.ml"
+# 1785 "parsing/mdl_parser.ml"
                : 'io_port_binding_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'binding) in
     Obj.repr(
-# 680 "./parsing/mdl_parser.mly"
+# 680 "parsing/mdl_parser.mly"
             ( Io_port_binding _1 )
-# 1792 "./parsing/mdl_parser.ml"
+# 1792 "parsing/mdl_parser.ml"
                : 'io_port_binding_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'configuration_binding_name) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'simple_binding_value) in
     Obj.repr(
-# 685 "./parsing/mdl_parser.mly"
+# 685 "parsing/mdl_parser.mly"
     ( Configuration_binding (mk_binding _1 _2) )
-# 1800 "./parsing/mdl_parser.ml"
+# 1800 "parsing/mdl_parser.ml"
                : 'configuration_binding))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'object_binding) in
     Obj.repr(
-# 687 "./parsing/mdl_parser.mly"
+# 687 "parsing/mdl_parser.mly"
     ( Configuration_object_binding _1 )
-# 1807 "./parsing/mdl_parser.ml"
+# 1807 "parsing/mdl_parser.ml"
                : 'configuration_binding))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 691 "./parsing/mdl_parser.mly"
+# 691 "parsing/mdl_parser.mly"
         ( "Tag" )
-# 1813 "./parsing/mdl_parser.ml"
+# 1813 "parsing/mdl_parser.ml"
                : 'configuration_binding_name))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 692 "./parsing/mdl_parser.mly"
+# 692 "parsing/mdl_parser.mly"
           ( _1 )
-# 1820 "./parsing/mdl_parser.ml"
+# 1820 "parsing/mdl_parser.ml"
                : 'configuration_binding_name))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'object_items) in
     Obj.repr(
-# 697 "./parsing/mdl_parser.mly"
+# 697 "parsing/mdl_parser.mly"
     ( make_object_binding _3 )
-# 1827 "./parsing/mdl_parser.ml"
+# 1827 "parsing/mdl_parser.ml"
                : 'object_binding))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 701 "./parsing/mdl_parser.mly"
+# 701 "parsing/mdl_parser.mly"
     ( [] )
-# 1833 "./parsing/mdl_parser.ml"
+# 1833 "parsing/mdl_parser.ml"
                : 'object_items))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'object_item) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'object_items) in
     Obj.repr(
-# 703 "./parsing/mdl_parser.mly"
+# 703 "parsing/mdl_parser.mly"
     ( _1 :: _2 )
-# 1841 "./parsing/mdl_parser.ml"
+# 1841 "parsing/mdl_parser.ml"
                : 'object_items))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'vendor_dollar_binding) in
     Obj.repr(
-# 707 "./parsing/mdl_parser.mly"
+# 707 "parsing/mdl_parser.mly"
                           ( Object_vendor_binding _1 )
-# 1848 "./parsing/mdl_parser.ml"
+# 1848 "parsing/mdl_parser.ml"
                : 'object_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'binding) in
     Obj.repr(
-# 708 "./parsing/mdl_parser.mly"
+# 708 "parsing/mdl_parser.mly"
             ( Object_binding _1 )
-# 1855 "./parsing/mdl_parser.ml"
+# 1855 "parsing/mdl_parser.ml"
                : 'object_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'array_description) in
     Obj.repr(
-# 709 "./parsing/mdl_parser.mly"
+# 709 "parsing/mdl_parser.mly"
                       ( Object_array _1 )
-# 1862 "./parsing/mdl_parser.ml"
+# 1862 "parsing/mdl_parser.ml"
                : 'object_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'object_binding) in
     Obj.repr(
-# 710 "./parsing/mdl_parser.mly"
+# 710 "parsing/mdl_parser.mly"
                    ( Object_item _1 )
-# 1869 "./parsing/mdl_parser.ml"
+# 1869 "parsing/mdl_parser.ml"
                : 'object_item))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 711 "./parsing/mdl_parser.mly"
+# 711 "parsing/mdl_parser.mly"
                 ( Object_type _2 )
-# 1876 "./parsing/mdl_parser.ml"
+# 1876 "parsing/mdl_parser.ml"
                : 'object_item))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 715 "./parsing/mdl_parser.mly"
+# 715 "parsing/mdl_parser.mly"
     ( [] )
-# 1882 "./parsing/mdl_parser.ml"
+# 1882 "parsing/mdl_parser.ml"
                : 'vendor_items))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'vendor_item) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'vendor_items) in
     Obj.repr(
-# 716 "./parsing/mdl_parser.mly"
+# 716 "parsing/mdl_parser.mly"
                              ( _1 :: _2 )
-# 1890 "./parsing/mdl_parser.ml"
+# 1890 "parsing/mdl_parser.ml"
                : 'vendor_items))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'vendor_dollar_binding) in
     Obj.repr(
-# 720 "./parsing/mdl_parser.mly"
+# 720 "parsing/mdl_parser.mly"
                           ( _1 )
-# 1897 "./parsing/mdl_parser.ml"
+# 1897 "parsing/mdl_parser.ml"
                : 'vendor_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'array_item) in
     Obj.repr(
-# 721 "./parsing/mdl_parser.mly"
+# 721 "parsing/mdl_parser.mly"
                ( Vendor_binding _1 )
-# 1904 "./parsing/mdl_parser.ml"
+# 1904 "parsing/mdl_parser.ml"
                : 'vendor_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'dollar_object_id) in
     Obj.repr(
-# 725 "./parsing/mdl_parser.mly"
+# 725 "parsing/mdl_parser.mly"
                      ( Vendor_object_id _1 )
-# 1911 "./parsing/mdl_parser.ml"
+# 1911 "parsing/mdl_parser.ml"
                : 'vendor_dollar_binding))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'dollar_classname) in
     Obj.repr(
-# 726 "./parsing/mdl_parser.mly"
+# 726 "parsing/mdl_parser.mly"
                      ( Vendor_classname _1 )
-# 1918 "./parsing/mdl_parser.ml"
+# 1918 "parsing/mdl_parser.ml"
                : 'vendor_dollar_binding))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'dollar_backupclass) in
     Obj.repr(
-# 727 "./parsing/mdl_parser.mly"
+# 727 "parsing/mdl_parser.mly"
                        ( Vendor_backupclass _1 )
-# 1925 "./parsing/mdl_parser.ml"
+# 1925 "parsing/mdl_parser.ml"
                : 'vendor_dollar_binding))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'dollar_propname) in
     Obj.repr(
-# 728 "./parsing/mdl_parser.mly"
+# 728 "parsing/mdl_parser.mly"
                     ( Vendor_propname _1 )
-# 1932 "./parsing/mdl_parser.ml"
+# 1932 "parsing/mdl_parser.ml"
                : 'vendor_dollar_binding))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 732 "./parsing/mdl_parser.mly"
+# 732 "parsing/mdl_parser.mly"
                            ( _2 )
-# 1939 "./parsing/mdl_parser.ml"
+# 1939 "parsing/mdl_parser.ml"
                : 'dollar_propname))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 736 "./parsing/mdl_parser.mly"
+# 736 "parsing/mdl_parser.mly"
                             ( _2 )
-# 1946 "./parsing/mdl_parser.ml"
+# 1946 "parsing/mdl_parser.ml"
                : 'dollar_classname))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 740 "./parsing/mdl_parser.mly"
+# 740 "parsing/mdl_parser.mly"
                             ( _2 )
-# 1953 "./parsing/mdl_parser.ml"
+# 1953 "parsing/mdl_parser.ml"
                : 'dollar_backupclass))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 746 "./parsing/mdl_parser.mly"
+# 746 "parsing/mdl_parser.mly"
     ( [] )
-# 1959 "./parsing/mdl_parser.ml"
+# 1959 "parsing/mdl_parser.ml"
                : 'code_generation_bindings))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'configuration_binding) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'code_generation_bindings) in
     Obj.repr(
-# 747 "./parsing/mdl_parser.mly"
+# 747 "parsing/mdl_parser.mly"
                                                    ( _1 :: _2 )
-# 1967 "./parsing/mdl_parser.ml"
+# 1967 "parsing/mdl_parser.ml"
                : 'code_generation_bindings))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 753 "./parsing/mdl_parser.mly"
+# 753 "parsing/mdl_parser.mly"
     ( [] )
-# 1973 "./parsing/mdl_parser.ml"
+# 1973 "parsing/mdl_parser.ml"
                : 'defaults_sections))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'defaults_section) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'defaults_sections) in
     Obj.repr(
-# 754 "./parsing/mdl_parser.mly"
+# 754 "parsing/mdl_parser.mly"
                                        ( _1 :: _2 )
-# 1981 "./parsing/mdl_parser.ml"
+# 1981 "parsing/mdl_parser.ml"
                : 'defaults_sections))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'block_defaults_section) in
     Obj.repr(
-# 758 "./parsing/mdl_parser.mly"
+# 758 "parsing/mdl_parser.mly"
                            ( Block_defaults_section _1 )
-# 1988 "./parsing/mdl_parser.ml"
+# 1988 "parsing/mdl_parser.ml"
                : 'defaults_section))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'block_parameter_defaults_section) in
     Obj.repr(
-# 759 "./parsing/mdl_parser.mly"
+# 759 "parsing/mdl_parser.mly"
                                      ( Block_parameter_defaults_section _1 )
-# 1995 "./parsing/mdl_parser.ml"
+# 1995 "parsing/mdl_parser.ml"
                : 'defaults_section))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'annotation_defaults_section) in
     Obj.repr(
-# 760 "./parsing/mdl_parser.mly"
+# 760 "parsing/mdl_parser.mly"
                                 ( Annotation_defaults_section _1 )
-# 2002 "./parsing/mdl_parser.ml"
+# 2002 "parsing/mdl_parser.ml"
                : 'defaults_section))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'line_defaults_section) in
     Obj.repr(
-# 761 "./parsing/mdl_parser.mly"
+# 761 "parsing/mdl_parser.mly"
                           ( Line_defaults_section _1 )
-# 2009 "./parsing/mdl_parser.ml"
+# 2009 "parsing/mdl_parser.ml"
                : 'defaults_section))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'mask_defaults_section) in
     Obj.repr(
-# 762 "./parsing/mdl_parser.mly"
+# 762 "parsing/mdl_parser.mly"
                           ( Mask_defaults_section _1 )
-# 2016 "./parsing/mdl_parser.ml"
+# 2016 "parsing/mdl_parser.ml"
                : 'defaults_section))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'mask_parameter_defaults_section) in
     Obj.repr(
-# 763 "./parsing/mdl_parser.mly"
+# 763 "parsing/mdl_parser.mly"
                                     ( Mask_parameter_defaults_section _1 )
-# 2023 "./parsing/mdl_parser.ml"
+# 2023 "parsing/mdl_parser.ml"
                : 'defaults_section))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 767 "./parsing/mdl_parser.mly"
+# 767 "parsing/mdl_parser.mly"
     ( [] )
-# 2029 "./parsing/mdl_parser.ml"
+# 2029 "parsing/mdl_parser.ml"
                : 'bindings))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'binding) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'bindings) in
     Obj.repr(
-# 769 "./parsing/mdl_parser.mly"
+# 769 "parsing/mdl_parser.mly"
     ( _1 :: _2 )
-# 2037 "./parsing/mdl_parser.ml"
+# 2037 "parsing/mdl_parser.ml"
                : 'bindings))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'binding_name) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'binding_value) in
     Obj.repr(
-# 774 "./parsing/mdl_parser.mly"
+# 774 "parsing/mdl_parser.mly"
     ( mk_binding _1 _2 )
-# 2045 "./parsing/mdl_parser.ml"
+# 2045 "parsing/mdl_parser.ml"
                : 'binding))
 ; (fun __caml_parser_env ->
     let _4 = (Parsing.peek_val __caml_parser_env 2 : 'binding_name) in
     let _5 = (Parsing.peek_val __caml_parser_env 1 : 'bindings) in
     Obj.repr(
-# 779 "./parsing/mdl_parser.mly"
+# 779 "parsing/mdl_parser.mly"
     ( mk_binding _4 (Value_bindings _5) )
-# 2053 "./parsing/mdl_parser.ml"
+# 2053 "parsing/mdl_parser.ml"
                : 'binding))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 783 "./parsing/mdl_parser.mly"
+# 783 "parsing/mdl_parser.mly"
           ( _1 )
-# 2060 "./parsing/mdl_parser.ml"
+# 2060 "parsing/mdl_parser.ml"
                : 'binding_name))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : Mdl_block_types.block_type) in
     Obj.repr(
-# 784 "./parsing/mdl_parser.mly"
+# 784 "parsing/mdl_parser.mly"
                   ( Mdl_block_types_print.string_of_block_type _1 )
-# 2067 "./parsing/mdl_parser.ml"
+# 2067 "parsing/mdl_parser.ml"
                : 'binding_name))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 785 "./parsing/mdl_parser.mly"
+# 785 "parsing/mdl_parser.mly"
              ( "Location" )
-# 2073 "./parsing/mdl_parser.ml"
+# 2073 "parsing/mdl_parser.ml"
                : 'binding_name))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 786 "./parsing/mdl_parser.mly"
+# 786 "parsing/mdl_parser.mly"
           ( "Value" )
-# 2079 "./parsing/mdl_parser.ml"
+# 2079 "parsing/mdl_parser.ml"
                : 'binding_name))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 787 "./parsing/mdl_parser.mly"
+# 787 "parsing/mdl_parser.mly"
              ( "DataType" )
-# 2085 "./parsing/mdl_parser.ml"
+# 2085 "parsing/mdl_parser.ml"
                : 'binding_name))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'simple_binding_value) in
     Obj.repr(
-# 792 "./parsing/mdl_parser.mly"
+# 792 "parsing/mdl_parser.mly"
     ( Value_simple _1 )
-# 2092 "./parsing/mdl_parser.ml"
+# 2092 "parsing/mdl_parser.ml"
                : 'binding_value))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 794 "./parsing/mdl_parser.mly"
+# 794 "parsing/mdl_parser.mly"
     ( Value_ident _1 )
-# 2099 "./parsing/mdl_parser.ml"
+# 2099 "parsing/mdl_parser.ml"
                : 'binding_value))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 1 : 'simple_binding_value_array) in
     Obj.repr(
-# 796 "./parsing/mdl_parser.mly"
+# 796 "parsing/mdl_parser.mly"
     ( _2 )
-# 2106 "./parsing/mdl_parser.ml"
+# 2106 "parsing/mdl_parser.ml"
                : 'binding_value))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 1 : 'bindings) in
     Obj.repr(
-# 798 "./parsing/mdl_parser.mly"
+# 798 "parsing/mdl_parser.mly"
     ( Value_bindings _2 )
-# 2113 "./parsing/mdl_parser.ml"
+# 2113 "parsing/mdl_parser.ml"
                : 'binding_value))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : bool) in
     Obj.repr(
-# 803 "./parsing/mdl_parser.mly"
+# 803 "parsing/mdl_parser.mly"
     ( Bool _1 )
-# 2120 "./parsing/mdl_parser.ml"
+# 2120 "parsing/mdl_parser.ml"
                : 'simple_binding_value))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 805 "./parsing/mdl_parser.mly"
+# 805 "parsing/mdl_parser.mly"
     ( Float _1 )
-# 2127 "./parsing/mdl_parser.ml"
+# 2127 "parsing/mdl_parser.ml"
                : 'simple_binding_value))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 807 "./parsing/mdl_parser.mly"
+# 807 "parsing/mdl_parser.mly"
     ( Int _1 )
-# 2134 "./parsing/mdl_parser.ml"
+# 2134 "parsing/mdl_parser.ml"
                : 'simple_binding_value))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 809 "./parsing/mdl_parser.mly"
+# 809 "parsing/mdl_parser.mly"
     ( String _1 )
-# 2141 "./parsing/mdl_parser.ml"
+# 2141 "parsing/mdl_parser.ml"
                : 'simple_binding_value))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : string * string list) in
     Obj.repr(
-# 811 "./parsing/mdl_parser.mly"
+# 811 "parsing/mdl_parser.mly"
     ( Mdl_string _1 )
-# 2148 "./parsing/mdl_parser.ml"
+# 2148 "parsing/mdl_parser.ml"
                : 'simple_binding_value))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'simple_binding_value_vector) in
     Obj.repr(
-# 816 "./parsing/mdl_parser.mly"
+# 816 "parsing/mdl_parser.mly"
     ( _1 )
-# 2155 "./parsing/mdl_parser.ml"
+# 2155 "parsing/mdl_parser.ml"
                : 'simple_binding_value_array))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'simple_binding_value_vector) in
     let _3 = (Parsing.peek_val __caml_parser_env 0 : 'simple_binding_value_vector_semicolons) in
     Obj.repr(
-# 820 "./parsing/mdl_parser.mly"
+# 820 "parsing/mdl_parser.mly"
     ( Value_matrix (_1 :: _3) )
-# 2163 "./parsing/mdl_parser.ml"
+# 2163 "parsing/mdl_parser.ml"
                : 'simple_binding_value_array))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'simple_binding_value_commas) in
     Obj.repr(
-# 825 "./parsing/mdl_parser.mly"
+# 825 "parsing/mdl_parser.mly"
     ( Value_vector _1 )
-# 2170 "./parsing/mdl_parser.ml"
+# 2170 "parsing/mdl_parser.ml"
                : 'simple_binding_value_vector))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 829 "./parsing/mdl_parser.mly"
+# 829 "parsing/mdl_parser.mly"
     ( [] )
-# 2176 "./parsing/mdl_parser.ml"
+# 2176 "parsing/mdl_parser.ml"
                : 'simple_binding_value_commas))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'simple_binding_value) in
     let _3 = (Parsing.peek_val __caml_parser_env 0 : 'simple_binding_value_commas) in
     Obj.repr(
-# 832 "./parsing/mdl_parser.mly"
+# 832 "parsing/mdl_parser.mly"
     ( _1 :: _3 )
-# 2184 "./parsing/mdl_parser.ml"
+# 2184 "parsing/mdl_parser.ml"
                : 'simple_binding_value_commas))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'simple_binding_value) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'simple_binding_value_commas) in
     Obj.repr(
-# 835 "./parsing/mdl_parser.mly"
+# 835 "parsing/mdl_parser.mly"
     ( _1 :: _2 )
-# 2192 "./parsing/mdl_parser.ml"
+# 2192 "parsing/mdl_parser.ml"
                : 'simple_binding_value_commas))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'simple_binding_value_vector) in
     Obj.repr(
-# 840 "./parsing/mdl_parser.mly"
+# 840 "parsing/mdl_parser.mly"
     ( [ _1 ] )
-# 2199 "./parsing/mdl_parser.ml"
+# 2199 "parsing/mdl_parser.ml"
                : 'simple_binding_value_vector_semicolons))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'simple_binding_value_vector) in
     let _3 = (Parsing.peek_val __caml_parser_env 0 : 'simple_binding_value_vector_semicolons) in
     Obj.repr(
-# 843 "./parsing/mdl_parser.mly"
+# 843 "parsing/mdl_parser.mly"
     ( _1 :: _3 )
-# 2207 "./parsing/mdl_parser.ml"
+# 2207 "parsing/mdl_parser.ml"
                : 'simple_binding_value_vector_semicolons))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 847 "./parsing/mdl_parser.mly"
+# 847 "parsing/mdl_parser.mly"
     ( [ ] )
-# 2213 "./parsing/mdl_parser.ml"
+# 2213 "parsing/mdl_parser.ml"
                : 'natural_commas))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : string) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'natural_commas) in
     Obj.repr(
-# 849 "./parsing/mdl_parser.mly"
+# 849 "parsing/mdl_parser.mly"
     ( let loc = Location.symbol_rloc () in
       make_natural loc _1 :: _2 )
-# 2222 "./parsing/mdl_parser.ml"
+# 2222 "parsing/mdl_parser.ml"
                : 'natural_commas))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : string) in
     let _3 = (Parsing.peek_val __caml_parser_env 0 : 'natural_commas) in
     Obj.repr(
-# 852 "./parsing/mdl_parser.mly"
+# 852 "parsing/mdl_parser.mly"
     ( let loc = Location.symbol_rloc () in
       make_natural loc _1 :: _3 )
-# 2231 "./parsing/mdl_parser.ml"
+# 2231 "parsing/mdl_parser.ml"
                : 'natural_commas))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 1 : 'natural_commas) in
     Obj.repr(
-# 858 "./parsing/mdl_parser.mly"
+# 858 "parsing/mdl_parser.mly"
     ( _2 )
-# 2238 "./parsing/mdl_parser.ml"
+# 2238 "parsing/mdl_parser.ml"
                : 'natural_vector))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 862 "./parsing/mdl_parser.mly"
+# 862 "parsing/mdl_parser.mly"
     ( [ ] )
-# 2244 "./parsing/mdl_parser.ml"
+# 2244 "parsing/mdl_parser.ml"
                : 'int_commas))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : string) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'int_commas) in
     Obj.repr(
-# 864 "./parsing/mdl_parser.mly"
+# 864 "parsing/mdl_parser.mly"
     ( _1 :: _2 )
-# 2252 "./parsing/mdl_parser.ml"
+# 2252 "parsing/mdl_parser.ml"
                : 'int_commas))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : string) in
     let _3 = (Parsing.peek_val __caml_parser_env 0 : 'int_commas) in
     Obj.repr(
-# 866 "./parsing/mdl_parser.mly"
+# 866 "parsing/mdl_parser.mly"
     ( _1 :: _3 )
-# 2260 "./parsing/mdl_parser.ml"
+# 2260 "parsing/mdl_parser.ml"
                : 'int_commas))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 1 : 'int_commas) in
     Obj.repr(
-# 871 "./parsing/mdl_parser.mly"
+# 871 "parsing/mdl_parser.mly"
     ( _2 )
-# 2267 "./parsing/mdl_parser.ml"
+# 2267 "parsing/mdl_parser.ml"
                : 'int_vector))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 6 : string) in
     let _5 = (Parsing.peek_val __caml_parser_env 2 : 'dollar_propname) in
     let _6 = (Parsing.peek_val __caml_parser_env 1 : 'dollar_object_id) in
     Obj.repr(
-# 879 "./parsing/mdl_parser.mly"
+# 879 "parsing/mdl_parser.mly"
     ( Some
       {
         configuration_vendor = make_vendor _1;
@@ -2279,332 +2279,332 @@ let yyact = [|
         configuration_object_id = _6;
       }
     )
-# 2283 "./parsing/mdl_parser.ml"
+# 2283 "parsing/mdl_parser.ml"
                : 'model_configuration_set_section))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 887 "./parsing/mdl_parser.mly"
+# 887 "parsing/mdl_parser.mly"
     ( None )
-# 2289 "./parsing/mdl_parser.ml"
+# 2289 "parsing/mdl_parser.ml"
                : 'model_configuration_set_section))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 892 "./parsing/mdl_parser.mly"
+# 892 "parsing/mdl_parser.mly"
   ( let loc = Location.symbol_rloc () in
     make_object_id loc _2 )
-# 2297 "./parsing/mdl_parser.ml"
+# 2297 "parsing/mdl_parser.ml"
                : 'dollar_object_id))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'block_defaults) in
     Obj.repr(
-# 898 "./parsing/mdl_parser.mly"
+# 898 "parsing/mdl_parser.mly"
                                                       ( _3 )
-# 2304 "./parsing/mdl_parser.ml"
+# 2304 "parsing/mdl_parser.ml"
                : 'block_defaults_section))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 903 "./parsing/mdl_parser.mly"
+# 903 "parsing/mdl_parser.mly"
     ( [] )
-# 2310 "./parsing/mdl_parser.ml"
+# 2310 "parsing/mdl_parser.ml"
                : 'block_defaults))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'block_default) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'block_defaults) in
     Obj.repr(
-# 904 "./parsing/mdl_parser.mly"
+# 904 "parsing/mdl_parser.mly"
                                  ( _1 :: _2 )
-# 2318 "./parsing/mdl_parser.ml"
+# 2318 "parsing/mdl_parser.ml"
                : 'block_defaults))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'background) in
     Obj.repr(
-# 908 "./parsing/mdl_parser.mly"
+# 908 "parsing/mdl_parser.mly"
                ( Background _1 )
-# 2325 "./parsing/mdl_parser.ml"
+# 2325 "parsing/mdl_parser.ml"
                : 'font_and_color))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'drop_shadow) in
     Obj.repr(
-# 909 "./parsing/mdl_parser.mly"
+# 909 "parsing/mdl_parser.mly"
                 ( Drop_shadow _1 )
-# 2332 "./parsing/mdl_parser.ml"
+# 2332 "parsing/mdl_parser.ml"
                : 'font_and_color))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'font_item) in
     Obj.repr(
-# 910 "./parsing/mdl_parser.mly"
+# 910 "parsing/mdl_parser.mly"
               ( Font_item _1 )
-# 2339 "./parsing/mdl_parser.ml"
+# 2339 "parsing/mdl_parser.ml"
                : 'font_and_color))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'foreground) in
     Obj.repr(
-# 911 "./parsing/mdl_parser.mly"
+# 911 "parsing/mdl_parser.mly"
                ( Foreground _1 )
-# 2346 "./parsing/mdl_parser.ml"
+# 2346 "parsing/mdl_parser.ml"
                : 'font_and_color))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'mirror) in
     Obj.repr(
-# 915 "./parsing/mdl_parser.mly"
+# 915 "parsing/mdl_parser.mly"
            ( Block_mirror _1 )
-# 2353 "./parsing/mdl_parser.ml"
+# 2353 "parsing/mdl_parser.ml"
                : 'block_default))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'name_placement) in
     Obj.repr(
-# 916 "./parsing/mdl_parser.mly"
+# 916 "parsing/mdl_parser.mly"
                    ( Block_name_placement _1 )
-# 2360 "./parsing/mdl_parser.ml"
+# 2360 "parsing/mdl_parser.ml"
                : 'block_default))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'orientation) in
     Obj.repr(
-# 917 "./parsing/mdl_parser.mly"
+# 917 "parsing/mdl_parser.mly"
                 ( Block_orientation _1 )
-# 2367 "./parsing/mdl_parser.ml"
+# 2367 "parsing/mdl_parser.ml"
                : 'block_default))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'rotation) in
     Obj.repr(
-# 918 "./parsing/mdl_parser.mly"
+# 918 "parsing/mdl_parser.mly"
              ( Block_rotation _1 )
-# 2374 "./parsing/mdl_parser.ml"
+# 2374 "parsing/mdl_parser.ml"
                : 'block_default))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'show_name) in
     Obj.repr(
-# 919 "./parsing/mdl_parser.mly"
+# 919 "parsing/mdl_parser.mly"
               ( Block_show_name _1 )
-# 2381 "./parsing/mdl_parser.ml"
+# 2381 "parsing/mdl_parser.ml"
                : 'block_default))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'font_and_color) in
     Obj.repr(
-# 920 "./parsing/mdl_parser.mly"
+# 920 "parsing/mdl_parser.mly"
                    ( Block_font_and_color _1 )
-# 2388 "./parsing/mdl_parser.ml"
+# 2388 "parsing/mdl_parser.ml"
                : 'block_default))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'block_parameter_defaults_list) in
     Obj.repr(
-# 929 "./parsing/mdl_parser.mly"
+# 929 "parsing/mdl_parser.mly"
     ( _3 )
-# 2395 "./parsing/mdl_parser.ml"
+# 2395 "parsing/mdl_parser.ml"
                : 'block_parameter_defaults_section))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 933 "./parsing/mdl_parser.mly"
+# 933 "parsing/mdl_parser.mly"
     ( [] )
-# 2401 "./parsing/mdl_parser.ml"
+# 2401 "parsing/mdl_parser.ml"
                : 'block_parameter_defaults_list))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'block_parameter_defaults) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'block_parameter_defaults_list) in
     Obj.repr(
-# 934 "./parsing/mdl_parser.mly"
+# 934 "parsing/mdl_parser.mly"
                                                            ( _1 :: _2 )
-# 2409 "./parsing/mdl_parser.ml"
+# 2409 "parsing/mdl_parser.ml"
                : 'block_parameter_defaults_list))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 2 : 'block_type) in
     let _4 = (Parsing.peek_val __caml_parser_env 1 : 'parameter_defaults) in
     Obj.repr(
-# 939 "./parsing/mdl_parser.mly"
+# 939 "parsing/mdl_parser.mly"
   ( { block_type = _3; parameter_defaults = _4; } )
-# 2417 "./parsing/mdl_parser.ml"
+# 2417 "parsing/mdl_parser.ml"
                : 'block_parameter_defaults))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 943 "./parsing/mdl_parser.mly"
+# 943 "parsing/mdl_parser.mly"
     ( [] )
-# 2423 "./parsing/mdl_parser.ml"
+# 2423 "parsing/mdl_parser.ml"
                : 'parameter_defaults))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'parameter_default) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'parameter_defaults) in
     Obj.repr(
-# 944 "./parsing/mdl_parser.mly"
+# 944 "parsing/mdl_parser.mly"
                                          ( _1 :: _2 )
-# 2431 "./parsing/mdl_parser.ml"
+# 2431 "parsing/mdl_parser.ml"
                : 'parameter_defaults))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'simple_binding_value) in
     Obj.repr(
-# 949 "./parsing/mdl_parser.mly"
+# 949 "parsing/mdl_parser.mly"
     ( mk_binding "Port" (Value_simple _2) )
-# 2438 "./parsing/mdl_parser.ml"
+# 2438 "parsing/mdl_parser.ml"
                : 'parameter_default))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'binding) in
     Obj.repr(
-# 951 "./parsing/mdl_parser.mly"
+# 951 "parsing/mdl_parser.mly"
     ( _1 )
-# 2445 "./parsing/mdl_parser.ml"
+# 2445 "parsing/mdl_parser.ml"
                : 'parameter_default))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 957 "./parsing/mdl_parser.mly"
+# 957 "parsing/mdl_parser.mly"
     ( _2 )
-# 2452 "./parsing/mdl_parser.ml"
+# 2452 "parsing/mdl_parser.ml"
                : 'annotation_tag))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'annotation_defaults) in
     Obj.repr(
-# 963 "./parsing/mdl_parser.mly"
+# 963 "parsing/mdl_parser.mly"
                                                                 ( _3 )
-# 2459 "./parsing/mdl_parser.ml"
+# 2459 "parsing/mdl_parser.ml"
                : 'annotation_defaults_section))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 967 "./parsing/mdl_parser.mly"
+# 967 "parsing/mdl_parser.mly"
     ( [] )
-# 2465 "./parsing/mdl_parser.ml"
+# 2465 "parsing/mdl_parser.ml"
                : 'annotation_defaults))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'annotation_default) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'annotation_defaults) in
     Obj.repr(
-# 968 "./parsing/mdl_parser.mly"
+# 968 "parsing/mdl_parser.mly"
                                            ( _1 :: _2 )
-# 2473 "./parsing/mdl_parser.ml"
+# 2473 "parsing/mdl_parser.ml"
                : 'annotation_defaults))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'font_and_color) in
     Obj.repr(
-# 972 "./parsing/mdl_parser.mly"
+# 972 "parsing/mdl_parser.mly"
                    ( Font_and_color _1 )
-# 2480 "./parsing/mdl_parser.ml"
+# 2480 "parsing/mdl_parser.ml"
                : 'annotation_default))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'horizontal_alignment) in
     Obj.repr(
-# 973 "./parsing/mdl_parser.mly"
+# 973 "parsing/mdl_parser.mly"
                          ( Horizontal_alignment _1 )
-# 2487 "./parsing/mdl_parser.ml"
+# 2487 "parsing/mdl_parser.ml"
                : 'annotation_default))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'vertical_alignment) in
     Obj.repr(
-# 974 "./parsing/mdl_parser.mly"
+# 974 "parsing/mdl_parser.mly"
                        ( Vertical_alignment _1 )
-# 2494 "./parsing/mdl_parser.ml"
+# 2494 "parsing/mdl_parser.ml"
                : 'annotation_default))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'text_as_click_cb) in
     Obj.repr(
-# 975 "./parsing/mdl_parser.mly"
+# 975 "parsing/mdl_parser.mly"
                      ( Text_as_click_cb _1 )
-# 2501 "./parsing/mdl_parser.ml"
+# 2501 "parsing/mdl_parser.ml"
                : 'annotation_default))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'text_click_fcn) in
     Obj.repr(
-# 976 "./parsing/mdl_parser.mly"
+# 976 "parsing/mdl_parser.mly"
                    ( Click_fcn _1 )
-# 2508 "./parsing/mdl_parser.ml"
+# 2508 "parsing/mdl_parser.ml"
                : 'annotation_default))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'tex_mode_option) in
     Obj.repr(
-# 977 "./parsing/mdl_parser.mly"
+# 977 "parsing/mdl_parser.mly"
                     ( Tex_mode _1 )
-# 2515 "./parsing/mdl_parser.ml"
+# 2515 "parsing/mdl_parser.ml"
                : 'annotation_default))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'interpreter) in
     Obj.repr(
-# 978 "./parsing/mdl_parser.mly"
+# 978 "parsing/mdl_parser.mly"
                 ( Interpreter _1 )
-# 2522 "./parsing/mdl_parser.ml"
+# 2522 "parsing/mdl_parser.ml"
                : 'annotation_default))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'line_defaults) in
     Obj.repr(
-# 984 "./parsing/mdl_parser.mly"
+# 984 "parsing/mdl_parser.mly"
                                                     ( _3 )
-# 2529 "./parsing/mdl_parser.ml"
+# 2529 "parsing/mdl_parser.ml"
                : 'line_defaults_section))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 988 "./parsing/mdl_parser.mly"
+# 988 "parsing/mdl_parser.mly"
     ( [] )
-# 2535 "./parsing/mdl_parser.ml"
+# 2535 "parsing/mdl_parser.ml"
                : 'line_defaults))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'line_default) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'line_defaults) in
     Obj.repr(
-# 989 "./parsing/mdl_parser.mly"
+# 989 "parsing/mdl_parser.mly"
                                ( _1 :: _2 )
-# 2543 "./parsing/mdl_parser.ml"
+# 2543 "parsing/mdl_parser.ml"
                : 'line_defaults))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'font_item) in
     Obj.repr(
-# 993 "./parsing/mdl_parser.mly"
+# 993 "parsing/mdl_parser.mly"
               ( Line_font_item _1 )
-# 2550 "./parsing/mdl_parser.ml"
+# 2550 "parsing/mdl_parser.ml"
                : 'line_default))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'mask_defaults) in
     Obj.repr(
-# 999 "./parsing/mdl_parser.mly"
+# 999 "parsing/mdl_parser.mly"
                                                       ( _3 )
-# 2557 "./parsing/mdl_parser.ml"
+# 2557 "parsing/mdl_parser.ml"
                : 'mask_defaults_section))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 1003 "./parsing/mdl_parser.mly"
+# 1003 "parsing/mdl_parser.mly"
     ( [] )
-# 2563 "./parsing/mdl_parser.ml"
+# 2563 "parsing/mdl_parser.ml"
                : 'mask_defaults))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'mask_default) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'mask_defaults) in
     Obj.repr(
-# 1004 "./parsing/mdl_parser.mly"
+# 1004 "parsing/mdl_parser.mly"
                                ( _1 :: _2 )
-# 2571 "./parsing/mdl_parser.ml"
+# 2571 "parsing/mdl_parser.ml"
                : 'mask_defaults))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'binding) in
     Obj.repr(
-# 1008 "./parsing/mdl_parser.mly"
+# 1008 "parsing/mdl_parser.mly"
             ( _1 )
-# 2578 "./parsing/mdl_parser.ml"
+# 2578 "parsing/mdl_parser.ml"
                : 'mask_default))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'mask_parameter_defaults) in
     Obj.repr(
-# 1013 "./parsing/mdl_parser.mly"
+# 1013 "parsing/mdl_parser.mly"
     ( _3 )
-# 2585 "./parsing/mdl_parser.ml"
+# 2585 "parsing/mdl_parser.ml"
                : 'mask_parameter_defaults_section))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 1017 "./parsing/mdl_parser.mly"
+# 1017 "parsing/mdl_parser.mly"
     ( [] )
-# 2591 "./parsing/mdl_parser.ml"
+# 2591 "parsing/mdl_parser.ml"
                : 'mask_parameter_defaults))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'binding) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'mask_parameter_defaults) in
     Obj.repr(
-# 1018 "./parsing/mdl_parser.mly"
+# 1018 "parsing/mdl_parser.mly"
                                     ( _1 :: _2 )
-# 2599 "./parsing/mdl_parser.ml"
+# 2599 "parsing/mdl_parser.ml"
                : 'mask_parameter_defaults))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'int_vector) in
     Obj.repr(
-# 1023 "./parsing/mdl_parser.mly"
+# 1023 "parsing/mdl_parser.mly"
                         (
     let loc = Location.symbol_rloc () in
     make_mdl_location loc _2 )
-# 2608 "./parsing/mdl_parser.ml"
+# 2608 "parsing/mdl_parser.ml"
                : 'location))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 6 : 'name_section) in
@@ -2614,7 +2614,7 @@ let yyact = [|
     let _7 = (Parsing.peek_val __caml_parser_env 2 : 'lines) in
     let _8 = (Parsing.peek_val __caml_parser_env 1 : 'annotations) in
     Obj.repr(
-# 1034 "./parsing/mdl_parser.mly"
+# 1034 "parsing/mdl_parser.mly"
     (
       {
         system_name = _3;
@@ -2625,14 +2625,14 @@ let yyact = [|
         system_annotations = _8;
       }
     )
-# 2629 "./parsing/mdl_parser.ml"
+# 2629 "parsing/mdl_parser.ml"
                : 'system_section))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'block_interface_body) in
     Obj.repr(
-# 1048 "./parsing/mdl_parser.mly"
+# 1048 "parsing/mdl_parser.mly"
   ( _3 )
-# 2636 "./parsing/mdl_parser.ml"
+# 2636 "parsing/mdl_parser.ml"
                : 'block_interface))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 4 : 'block_type) in
@@ -2641,905 +2641,905 @@ let yyact = [|
     let _4 = (Parsing.peek_val __caml_parser_env 1 : 'block_ports_description) in
     let _5 = (Parsing.peek_val __caml_parser_env 0 : 'block_interface_parameters) in
     Obj.repr(
-# 1057 "./parsing/mdl_parser.mly"
+# 1057 "parsing/mdl_parser.mly"
     ( make_block_interface_body _1 _2 _3 _4 _5 )
-# 2647 "./parsing/mdl_parser.ml"
+# 2647 "parsing/mdl_parser.ml"
                : 'block_interface_body))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'block_interface_params) in
     Obj.repr(
-# 1062 "./parsing/mdl_parser.mly"
+# 1062 "parsing/mdl_parser.mly"
     ( _3 )
-# 2654 "./parsing/mdl_parser.ml"
+# 2654 "parsing/mdl_parser.ml"
                : 'block_interface_parameters))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 1066 "./parsing/mdl_parser.mly"
+# 1066 "parsing/mdl_parser.mly"
     ( [] )
-# 2660 "./parsing/mdl_parser.ml"
+# 2660 "parsing/mdl_parser.ml"
                : 'block_interface_params))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'block_interface_param) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'block_interface_params) in
     Obj.repr(
-# 1067 "./parsing/mdl_parser.mly"
+# 1067 "parsing/mdl_parser.mly"
                                                  ( _1 :: _2 )
-# 2668 "./parsing/mdl_parser.ml"
+# 2668 "parsing/mdl_parser.ml"
                : 'block_interface_params))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'interface_binding_name) in
     let _3 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 1072 "./parsing/mdl_parser.mly"
+# 1072 "parsing/mdl_parser.mly"
     ( make_block_interface_parameter _1 _3 )
-# 2676 "./parsing/mdl_parser.ml"
+# 2676 "parsing/mdl_parser.ml"
                : 'block_interface_param))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'interface_binding_name) in
     let _3 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 1074 "./parsing/mdl_parser.mly"
+# 1074 "parsing/mdl_parser.mly"
     ( make_block_interface_parameter _1 _3 )
-# 2684 "./parsing/mdl_parser.ml"
+# 2684 "parsing/mdl_parser.ml"
                : 'block_interface_param))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'binding_name) in
     Obj.repr(
-# 1078 "./parsing/mdl_parser.mly"
+# 1078 "parsing/mdl_parser.mly"
                  ( _1 )
-# 2691 "./parsing/mdl_parser.ml"
+# 2691 "parsing/mdl_parser.ml"
                : 'interface_binding_name))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 1079 "./parsing/mdl_parser.mly"
+# 1079 "parsing/mdl_parser.mly"
          ( "Port" )
-# 2697 "./parsing/mdl_parser.ml"
+# 2697 "parsing/mdl_parser.ml"
                : 'interface_binding_name))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 1083 "./parsing/mdl_parser.mly"
+# 1083 "parsing/mdl_parser.mly"
     ( [] )
-# 2703 "./parsing/mdl_parser.ml"
+# 2703 "parsing/mdl_parser.ml"
                : 'blocks))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'block) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'blocks) in
     Obj.repr(
-# 1084 "./parsing/mdl_parser.mly"
+# 1084 "parsing/mdl_parser.mly"
                  ( _1 :: _2 )
-# 2711 "./parsing/mdl_parser.ml"
+# 2711 "parsing/mdl_parser.ml"
                : 'blocks))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'block_items) in
     Obj.repr(
-# 1089 "./parsing/mdl_parser.mly"
+# 1089 "parsing/mdl_parser.mly"
   ( Block _3 )
-# 2718 "./parsing/mdl_parser.ml"
+# 2718 "parsing/mdl_parser.ml"
                : 'block))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 1093 "./parsing/mdl_parser.mly"
+# 1093 "parsing/mdl_parser.mly"
     ( [] )
-# 2724 "./parsing/mdl_parser.ml"
+# 2724 "parsing/mdl_parser.ml"
                : 'block_items))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'block_item) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'block_items) in
     Obj.repr(
-# 1094 "./parsing/mdl_parser.mly"
+# 1094 "parsing/mdl_parser.mly"
                            ( _1 :: _2 )
-# 2732 "./parsing/mdl_parser.ml"
+# 2732 "parsing/mdl_parser.ml"
                : 'block_items))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'block_type) in
     Obj.repr(
-# 1098 "./parsing/mdl_parser.mly"
+# 1098 "parsing/mdl_parser.mly"
                ( Block_type _1 )
-# 2739 "./parsing/mdl_parser.ml"
+# 2739 "parsing/mdl_parser.ml"
                : 'block_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'block_source_block) in
     Obj.repr(
-# 1099 "./parsing/mdl_parser.mly"
+# 1099 "parsing/mdl_parser.mly"
                        ( Block_source_block _1 )
-# 2746 "./parsing/mdl_parser.ml"
+# 2746 "parsing/mdl_parser.ml"
                : 'block_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'block_source_type) in
     Obj.repr(
-# 1100 "./parsing/mdl_parser.mly"
+# 1100 "parsing/mdl_parser.mly"
                       ( Block_source_type _1 )
-# 2753 "./parsing/mdl_parser.ml"
+# 2753 "parsing/mdl_parser.ml"
                : 'block_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'block_name) in
     Obj.repr(
-# 1101 "./parsing/mdl_parser.mly"
+# 1101 "parsing/mdl_parser.mly"
                ( Block_name _1 )
-# 2760 "./parsing/mdl_parser.ml"
+# 2760 "parsing/mdl_parser.ml"
                : 'block_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'block_port) in
     Obj.repr(
-# 1102 "./parsing/mdl_parser.mly"
+# 1102 "parsing/mdl_parser.mly"
                ( _1 )
-# 2767 "./parsing/mdl_parser.ml"
+# 2767 "parsing/mdl_parser.ml"
                : 'block_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'block_ports_description) in
     Obj.repr(
-# 1103 "./parsing/mdl_parser.mly"
+# 1103 "parsing/mdl_parser.mly"
                             ( Block_ports_description _1 )
-# 2774 "./parsing/mdl_parser.ml"
+# 2774 "parsing/mdl_parser.ml"
                : 'block_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'block_position) in
     Obj.repr(
-# 1104 "./parsing/mdl_parser.mly"
+# 1104 "parsing/mdl_parser.mly"
                    ( Block_position _1 )
-# 2781 "./parsing/mdl_parser.ml"
+# 2781 "parsing/mdl_parser.ml"
                : 'block_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'block_tag) in
     Obj.repr(
-# 1105 "./parsing/mdl_parser.mly"
+# 1105 "parsing/mdl_parser.mly"
               ( Block_tag _1 )
-# 2788 "./parsing/mdl_parser.ml"
+# 2788 "parsing/mdl_parser.ml"
                : 'block_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'block_sid) in
     Obj.repr(
-# 1106 "./parsing/mdl_parser.mly"
+# 1106 "parsing/mdl_parser.mly"
               ( Block_sid _1 )
-# 2795 "./parsing/mdl_parser.ml"
+# 2795 "parsing/mdl_parser.ml"
                : 'block_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'block_state) in
     Obj.repr(
-# 1107 "./parsing/mdl_parser.mly"
+# 1107 "parsing/mdl_parser.mly"
                 ( Block_state _1 )
-# 2802 "./parsing/mdl_parser.ml"
+# 2802 "parsing/mdl_parser.ml"
                : 'block_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'block_binding) in
     Obj.repr(
-# 1108 "./parsing/mdl_parser.mly"
+# 1108 "parsing/mdl_parser.mly"
                   ( Block_binding _1 )
-# 2809 "./parsing/mdl_parser.ml"
+# 2809 "parsing/mdl_parser.ml"
                : 'block_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'array_description) in
     Obj.repr(
-# 1111 "./parsing/mdl_parser.mly"
+# 1111 "parsing/mdl_parser.mly"
                       ( Block_array _1 )
-# 2816 "./parsing/mdl_parser.ml"
+# 2816 "parsing/mdl_parser.ml"
                : 'block_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'object_binding) in
     Obj.repr(
-# 1112 "./parsing/mdl_parser.mly"
+# 1112 "parsing/mdl_parser.mly"
                    ( Block_object _1 )
-# 2823 "./parsing/mdl_parser.ml"
+# 2823 "parsing/mdl_parser.ml"
                : 'block_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'system_section) in
     Obj.repr(
-# 1113 "./parsing/mdl_parser.mly"
+# 1113 "parsing/mdl_parser.mly"
                    ( Block_system _1 )
-# 2830 "./parsing/mdl_parser.ml"
+# 2830 "parsing/mdl_parser.ml"
                : 'block_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'dimension) in
     Obj.repr(
-# 1115 "./parsing/mdl_parser.mly"
+# 1115 "parsing/mdl_parser.mly"
     ( Block_binding (mk_binding "Dimension" (Value_simple _1)) )
-# 2837 "./parsing/mdl_parser.ml"
+# 2837 "parsing/mdl_parser.ml"
                : 'block_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'block_default) in
     Obj.repr(
-# 1116 "./parsing/mdl_parser.mly"
+# 1116 "parsing/mdl_parser.mly"
                   ( Block_default _1 )
-# 2844 "./parsing/mdl_parser.ml"
+# 2844 "parsing/mdl_parser.ml"
                : 'block_item))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 1120 "./parsing/mdl_parser.mly"
+# 1120 "parsing/mdl_parser.mly"
                       ( Mdl_block_types.Outport )
-# 2850 "./parsing/mdl_parser.ml"
+# 2850 "parsing/mdl_parser.ml"
                : 'block_type))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 1121 "./parsing/mdl_parser.mly"
+# 1121 "parsing/mdl_parser.mly"
                      ( Mdl_block_types.Inport )
-# 2856 "./parsing/mdl_parser.ml"
+# 2856 "parsing/mdl_parser.ml"
                : 'block_type))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : Mdl_block_types.block_type) in
     Obj.repr(
-# 1122 "./parsing/mdl_parser.mly"
+# 1122 "parsing/mdl_parser.mly"
                             ( _2 )
-# 2863 "./parsing/mdl_parser.ml"
+# 2863 "parsing/mdl_parser.ml"
                : 'block_type))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 1124 "./parsing/mdl_parser.mly"
+# 1124 "parsing/mdl_parser.mly"
     ( let loc = Location.symbol_rloc () in
       mk_block_type_from_string_spec loc _2 )
-# 2871 "./parsing/mdl_parser.ml"
+# 2871 "parsing/mdl_parser.ml"
                : 'block_type))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 1129 "./parsing/mdl_parser.mly"
+# 1129 "parsing/mdl_parser.mly"
                        ( _2 )
-# 2878 "./parsing/mdl_parser.ml"
+# 2878 "parsing/mdl_parser.ml"
                : 'block_source_block))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 1133 "./parsing/mdl_parser.mly"
+# 1133 "parsing/mdl_parser.mly"
                        ( _2 )
-# 2885 "./parsing/mdl_parser.ml"
+# 2885 "parsing/mdl_parser.ml"
                : 'block_source_type))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 1134 "./parsing/mdl_parser.mly"
+# 1134 "parsing/mdl_parser.mly"
                        ( _2 )
-# 2892 "./parsing/mdl_parser.ml"
+# 2892 "parsing/mdl_parser.ml"
                : 'block_source_type))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'name_section) in
     Obj.repr(
-# 1138 "./parsing/mdl_parser.mly"
+# 1138 "parsing/mdl_parser.mly"
                  ( _1 )
-# 2899 "./parsing/mdl_parser.ml"
+# 2899 "parsing/mdl_parser.ml"
                : 'block_name))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'port_body) in
     Obj.repr(
-# 1143 "./parsing/mdl_parser.mly"
+# 1143 "parsing/mdl_parser.mly"
     ( Block_port _3 )
-# 2906 "./parsing/mdl_parser.ml"
+# 2906 "parsing/mdl_parser.ml"
                : 'block_port))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'simple_binding_value) in
     Obj.repr(
-# 1145 "./parsing/mdl_parser.mly"
+# 1145 "parsing/mdl_parser.mly"
     ( Block_binding (mk_binding "Port" (Value_simple _2)) )
-# 2913 "./parsing/mdl_parser.ml"
+# 2913 "parsing/mdl_parser.ml"
                : 'block_port))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'natural_vector) in
     Obj.repr(
-# 1150 "./parsing/mdl_parser.mly"
+# 1150 "parsing/mdl_parser.mly"
     ( _2 )
-# 2920 "./parsing/mdl_parser.ml"
+# 2920 "parsing/mdl_parser.ml"
                : 'block_ports_description))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'natural_vector) in
     Obj.repr(
-# 1155 "./parsing/mdl_parser.mly"
+# 1155 "parsing/mdl_parser.mly"
     ( _2 )
-# 2927 "./parsing/mdl_parser.ml"
+# 2927 "parsing/mdl_parser.ml"
                : 'block_position))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'simple_binding_value) in
     Obj.repr(
-# 1160 "./parsing/mdl_parser.mly"
+# 1160 "parsing/mdl_parser.mly"
     ( _2 )
-# 2934 "./parsing/mdl_parser.ml"
+# 2934 "parsing/mdl_parser.ml"
                : 'block_tag))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'natural) in
     Obj.repr(
-# 1165 "./parsing/mdl_parser.mly"
+# 1165 "parsing/mdl_parser.mly"
     ( Sid_natural _2 )
-# 2941 "./parsing/mdl_parser.ml"
+# 2941 "parsing/mdl_parser.ml"
                : 'block_sid))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 1167 "./parsing/mdl_parser.mly"
+# 1167 "parsing/mdl_parser.mly"
     ( Sid_string _2 )
-# 2948 "./parsing/mdl_parser.ml"
+# 2948 "parsing/mdl_parser.ml"
                : 'block_sid))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'simple_binding_value) in
     Obj.repr(
-# 1172 "./parsing/mdl_parser.mly"
+# 1172 "parsing/mdl_parser.mly"
     ( _2 )
-# 2955 "./parsing/mdl_parser.ml"
+# 2955 "parsing/mdl_parser.ml"
                : 'block_state))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'binding) in
     Obj.repr(
-# 1176 "./parsing/mdl_parser.mly"
+# 1176 "parsing/mdl_parser.mly"
             ( _1 )
-# 2962 "./parsing/mdl_parser.ml"
+# 2962 "parsing/mdl_parser.ml"
                : 'block_binding))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 1181 "./parsing/mdl_parser.mly"
+# 1181 "parsing/mdl_parser.mly"
     ( _2 )
-# 2969 "./parsing/mdl_parser.ml"
+# 2969 "parsing/mdl_parser.ml"
                : 'background))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : bool) in
     Obj.repr(
-# 1186 "./parsing/mdl_parser.mly"
+# 1186 "parsing/mdl_parser.mly"
     ( _2 )
-# 2976 "./parsing/mdl_parser.ml"
+# 2976 "parsing/mdl_parser.ml"
                : 'drop_shadow))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 1191 "./parsing/mdl_parser.mly"
+# 1191 "parsing/mdl_parser.mly"
     ( _2 )
-# 2983 "./parsing/mdl_parser.ml"
+# 2983 "parsing/mdl_parser.ml"
                : 'foreground))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : bool) in
     Obj.repr(
-# 1196 "./parsing/mdl_parser.mly"
+# 1196 "parsing/mdl_parser.mly"
     ( _2 )
-# 2990 "./parsing/mdl_parser.ml"
+# 2990 "parsing/mdl_parser.ml"
                : 'mirror))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'natural) in
     Obj.repr(
-# 1201 "./parsing/mdl_parser.mly"
+# 1201 "parsing/mdl_parser.mly"
     ( _2 )
-# 2997 "./parsing/mdl_parser.ml"
+# 2997 "parsing/mdl_parser.ml"
                : 'rotation))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 1206 "./parsing/mdl_parser.mly"
+# 1206 "parsing/mdl_parser.mly"
     ( _2 )
-# 3004 "./parsing/mdl_parser.ml"
+# 3004 "parsing/mdl_parser.ml"
                : 'orientation))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 1211 "./parsing/mdl_parser.mly"
+# 1211 "parsing/mdl_parser.mly"
     ( _2 )
-# 3011 "./parsing/mdl_parser.ml"
+# 3011 "parsing/mdl_parser.ml"
                : 'name_placement))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : bool) in
     Obj.repr(
-# 1216 "./parsing/mdl_parser.mly"
+# 1216 "parsing/mdl_parser.mly"
     ( _2 )
-# 3018 "./parsing/mdl_parser.ml"
+# 3018 "parsing/mdl_parser.ml"
                : 'show_name))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 1221 "./parsing/mdl_parser.mly"
+# 1221 "parsing/mdl_parser.mly"
     ( let loc = Location.symbol_rloc () in
       mk_horizontal_alignment loc _2 )
-# 3026 "./parsing/mdl_parser.ml"
+# 3026 "parsing/mdl_parser.ml"
                : 'horizontal_alignment))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 1227 "./parsing/mdl_parser.mly"
+# 1227 "parsing/mdl_parser.mly"
     ( let loc = Location.symbol_rloc () in
       mk_vertical_alignment loc _2 )
-# 3034 "./parsing/mdl_parser.ml"
+# 3034 "parsing/mdl_parser.ml"
                : 'vertical_alignment))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : bool) in
     Obj.repr(
-# 1232 "./parsing/mdl_parser.mly"
+# 1232 "parsing/mdl_parser.mly"
                                        ( _2 )
-# 3041 "./parsing/mdl_parser.ml"
+# 3041 "parsing/mdl_parser.ml"
                : 'text_as_click_cb))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 1236 "./parsing/mdl_parser.mly"
+# 1236 "parsing/mdl_parser.mly"
                     ( _2 )
-# 3048 "./parsing/mdl_parser.ml"
+# 3048 "parsing/mdl_parser.ml"
                : 'text_click_fcn))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : bool) in
     Obj.repr(
-# 1240 "./parsing/mdl_parser.mly"
+# 1240 "parsing/mdl_parser.mly"
                  ( _2 )
-# 3055 "./parsing/mdl_parser.ml"
+# 3055 "parsing/mdl_parser.ml"
                : 'tex_mode_option))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 1241 "./parsing/mdl_parser.mly"
+# 1241 "parsing/mdl_parser.mly"
                    (
     let loc = Location.symbol_rloc () in
     mdl_bool_of_string loc _2 )
-# 3064 "./parsing/mdl_parser.ml"
+# 3064 "parsing/mdl_parser.ml"
                : 'tex_mode_option))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 1247 "./parsing/mdl_parser.mly"
+# 1247 "parsing/mdl_parser.mly"
                        ( _2 )
-# 3071 "./parsing/mdl_parser.ml"
+# 3071 "parsing/mdl_parser.ml"
                : 'interpreter))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 1251 "./parsing/mdl_parser.mly"
+# 1251 "parsing/mdl_parser.mly"
     ( None )
-# 3077 "./parsing/mdl_parser.ml"
+# 3077 "parsing/mdl_parser.ml"
                : 'port_name))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'name_section) in
     Obj.repr(
-# 1252 "./parsing/mdl_parser.mly"
+# 1252 "parsing/mdl_parser.mly"
                  ( Some _1 )
-# 3084 "./parsing/mdl_parser.ml"
+# 3084 "parsing/mdl_parser.ml"
                : 'port_name))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 2 : 'natural) in
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'port_name) in
     let _4 = (Parsing.peek_val __caml_parser_env 0 : 'port_bindings) in
     Obj.repr(
-# 1257 "./parsing/mdl_parser.mly"
+# 1257 "parsing/mdl_parser.mly"
     ( { port_number = _2; port_name = _3; port_bindings = _4; } )
-# 3093 "./parsing/mdl_parser.ml"
+# 3093 "parsing/mdl_parser.ml"
                : 'port_body))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 1261 "./parsing/mdl_parser.mly"
+# 1261 "parsing/mdl_parser.mly"
     ( [] )
-# 3099 "./parsing/mdl_parser.ml"
+# 3099 "parsing/mdl_parser.ml"
                : 'port_bindings))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'port_binding) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'port_bindings) in
     Obj.repr(
-# 1263 "./parsing/mdl_parser.mly"
+# 1263 "parsing/mdl_parser.mly"
     ( _1 :: _2 )
-# 3107 "./parsing/mdl_parser.ml"
+# 3107 "parsing/mdl_parser.ml"
                : 'port_bindings))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'binding_name) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'simple_binding_value) in
     Obj.repr(
-# 1268 "./parsing/mdl_parser.mly"
+# 1268 "parsing/mdl_parser.mly"
     ( Port_binding (mk_binding _1 (Value_simple _2)) )
-# 3115 "./parsing/mdl_parser.ml"
+# 3115 "parsing/mdl_parser.ml"
                : 'port_binding))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 5 : string) in
     let _3 = (Parsing.peek_val __caml_parser_env 3 : string) in
     let _5 = (Parsing.peek_val __caml_parser_env 1 : 'vendor_items) in
     Obj.repr(
-# 1270 "./parsing/mdl_parser.mly"
+# 1270 "parsing/mdl_parser.mly"
     ( Port_vendor_binding (make_vendor_binding _1 _3 _5) )
-# 3124 "./parsing/mdl_parser.ml"
+# 3124 "parsing/mdl_parser.ml"
                : 'port_binding))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 5 : string) in
     let _3 = (Parsing.peek_val __caml_parser_env 3 : string) in
     let _5 = (Parsing.peek_val __caml_parser_env 1 : 'vendor_items) in
     Obj.repr(
-# 1272 "./parsing/mdl_parser.mly"
+# 1272 "parsing/mdl_parser.mly"
     ( Port_vendor_binding (make_vendor_binding _1 _3 _5) )
-# 3133 "./parsing/mdl_parser.ml"
+# 3133 "parsing/mdl_parser.ml"
                : 'port_binding))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'array_description) in
     Obj.repr(
-# 1273 "./parsing/mdl_parser.mly"
+# 1273 "parsing/mdl_parser.mly"
                       ( Port_array _1 )
-# 3140 "./parsing/mdl_parser.ml"
+# 3140 "parsing/mdl_parser.ml"
                : 'port_binding))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 1278 "./parsing/mdl_parser.mly"
+# 1278 "parsing/mdl_parser.mly"
     ( make_natural Location.none _1 )
-# 3147 "./parsing/mdl_parser.ml"
+# 3147 "parsing/mdl_parser.ml"
                : 'natural))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 1282 "./parsing/mdl_parser.mly"
+# 1282 "parsing/mdl_parser.mly"
         ( let _i = make_natural Location.none _1 in Int _1 )
-# 3154 "./parsing/mdl_parser.ml"
+# 3154 "parsing/mdl_parser.ml"
                : 'natural_or_string))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 1283 "./parsing/mdl_parser.mly"
+# 1283 "parsing/mdl_parser.mly"
            ( let _i = make_natural Location.none _1 in String _1)
-# 3161 "./parsing/mdl_parser.ml"
+# 3161 "parsing/mdl_parser.ml"
                : 'natural_or_string))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 1300 "./parsing/mdl_parser.mly"
+# 1300 "parsing/mdl_parser.mly"
     ( [] )
-# 3167 "./parsing/mdl_parser.ml"
+# 3167 "parsing/mdl_parser.ml"
                : 'lines))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'line) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'lines) in
     Obj.repr(
-# 1301 "./parsing/mdl_parser.mly"
+# 1301 "parsing/mdl_parser.mly"
                ( _1 :: _2 )
-# 3175 "./parsing/mdl_parser.ml"
+# 3175 "parsing/mdl_parser.ml"
                : 'lines))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'line_items) in
     Obj.repr(
-# 1305 "./parsing/mdl_parser.mly"
+# 1305 "parsing/mdl_parser.mly"
                                            ( Line _3 )
-# 3182 "./parsing/mdl_parser.ml"
+# 3182 "parsing/mdl_parser.ml"
                : 'line))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'line_item) in
     Obj.repr(
-# 1309 "./parsing/mdl_parser.mly"
+# 1309 "parsing/mdl_parser.mly"
               ( [ _1 ] )
-# 3189 "./parsing/mdl_parser.ml"
+# 3189 "parsing/mdl_parser.ml"
                : 'line_items))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'line_item) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'line_items) in
     Obj.repr(
-# 1310 "./parsing/mdl_parser.mly"
+# 1310 "parsing/mdl_parser.mly"
                          ( _1 :: _2 )
-# 3197 "./parsing/mdl_parser.ml"
+# 3197 "parsing/mdl_parser.ml"
                : 'line_items))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'name_section) in
     Obj.repr(
-# 1314 "./parsing/mdl_parser.mly"
+# 1314 "parsing/mdl_parser.mly"
                  ( Line_name _1 )
-# 3204 "./parsing/mdl_parser.ml"
+# 3204 "parsing/mdl_parser.ml"
                : 'line_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'line_type) in
     Obj.repr(
-# 1315 "./parsing/mdl_parser.mly"
+# 1315 "parsing/mdl_parser.mly"
               ( Line_type _1 )
-# 3211 "./parsing/mdl_parser.ml"
+# 3211 "parsing/mdl_parser.ml"
                : 'line_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'labels) in
     Obj.repr(
-# 1316 "./parsing/mdl_parser.mly"
+# 1316 "parsing/mdl_parser.mly"
            ( Line_labels _1 )
-# 3218 "./parsing/mdl_parser.ml"
+# 3218 "parsing/mdl_parser.ml"
                : 'line_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'source) in
     Obj.repr(
-# 1317 "./parsing/mdl_parser.mly"
+# 1317 "parsing/mdl_parser.mly"
            ( Line_source _1 )
-# 3225 "./parsing/mdl_parser.ml"
+# 3225 "parsing/mdl_parser.ml"
                : 'line_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'target) in
     Obj.repr(
-# 1318 "./parsing/mdl_parser.mly"
+# 1318 "parsing/mdl_parser.mly"
            ( Line_target _1 )
-# 3232 "./parsing/mdl_parser.ml"
+# 3232 "parsing/mdl_parser.ml"
                : 'line_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'points) in
     Obj.repr(
-# 1319 "./parsing/mdl_parser.mly"
+# 1319 "parsing/mdl_parser.mly"
            ( Line_points _1 )
-# 3239 "./parsing/mdl_parser.ml"
+# 3239 "parsing/mdl_parser.ml"
                : 'line_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'line_default) in
     Obj.repr(
-# 1320 "./parsing/mdl_parser.mly"
+# 1320 "parsing/mdl_parser.mly"
                  ( Line_default _1 )
-# 3246 "./parsing/mdl_parser.ml"
+# 3246 "parsing/mdl_parser.ml"
                : 'line_item))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 1325 "./parsing/mdl_parser.mly"
+# 1325 "parsing/mdl_parser.mly"
     ( let loc = Location.symbol_rloc () in
       mk_line_type loc _2 )
-# 3254 "./parsing/mdl_parser.ml"
+# 3254 "parsing/mdl_parser.ml"
                : 'line_type))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 1330 "./parsing/mdl_parser.mly"
+# 1330 "parsing/mdl_parser.mly"
                      ( Font_angle _2 )
-# 3261 "./parsing/mdl_parser.ml"
+# 3261 "parsing/mdl_parser.ml"
                : 'font_item))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 1331 "./parsing/mdl_parser.mly"
+# 1331 "parsing/mdl_parser.mly"
                     ( Font_name _2 )
-# 3268 "./parsing/mdl_parser.ml"
+# 3268 "parsing/mdl_parser.ml"
                : 'font_item))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'natural) in
     Obj.repr(
-# 1332 "./parsing/mdl_parser.mly"
+# 1332 "parsing/mdl_parser.mly"
                      ( Font_size _2 )
-# 3275 "./parsing/mdl_parser.ml"
+# 3275 "parsing/mdl_parser.ml"
                : 'font_item))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 1333 "./parsing/mdl_parser.mly"
+# 1333 "parsing/mdl_parser.mly"
                       ( Font_weight _2 )
-# 3282 "./parsing/mdl_parser.ml"
+# 3282 "parsing/mdl_parser.ml"
                : 'font_item))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'integer_matrix) in
     Obj.repr(
-# 1337 "./parsing/mdl_parser.mly"
+# 1337 "parsing/mdl_parser.mly"
                           ( _2 )
-# 3289 "./parsing/mdl_parser.ml"
+# 3289 "parsing/mdl_parser.ml"
                : 'labels))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 1 : 'simple_binding_value_array) in
     Obj.repr(
-# 1342 "./parsing/mdl_parser.mly"
+# 1342 "parsing/mdl_parser.mly"
     ( let loc = Location.symbol_rloc () in
       make_integer_matrix loc _2 )
-# 3297 "./parsing/mdl_parser.ml"
+# 3297 "parsing/mdl_parser.ml"
                : 'integer_matrix))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 1345 "./parsing/mdl_parser.mly"
+# 1345 "parsing/mdl_parser.mly"
     ( let loc = Location.symbol_rloc () in
       make_integer_matrix_from_string loc _1 )
-# 3305 "./parsing/mdl_parser.ml"
+# 3305 "parsing/mdl_parser.ml"
                : 'integer_matrix))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 2 : string) in
     let _4 = (Parsing.peek_val __caml_parser_env 0 : 'port_value) in
     Obj.repr(
-# 1351 "./parsing/mdl_parser.mly"
+# 1351 "parsing/mdl_parser.mly"
     ( Source { connector_block = _2; connector_port = _4; } )
-# 3313 "./parsing/mdl_parser.ml"
+# 3313 "parsing/mdl_parser.ml"
                : 'source))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'natural) in
     Obj.repr(
-# 1355 "./parsing/mdl_parser.mly"
+# 1355 "parsing/mdl_parser.mly"
             ( Port_number _1 )
-# 3320 "./parsing/mdl_parser.ml"
+# 3320 "parsing/mdl_parser.ml"
                : 'port_value))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 1356 "./parsing/mdl_parser.mly"
+# 1356 "parsing/mdl_parser.mly"
             ( Port_trigger )
-# 3326 "./parsing/mdl_parser.ml"
+# 3326 "parsing/mdl_parser.ml"
                : 'port_value))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 1357 "./parsing/mdl_parser.mly"
+# 1357 "parsing/mdl_parser.mly"
            ( Port_enable )
-# 3332 "./parsing/mdl_parser.ml"
+# 3332 "parsing/mdl_parser.ml"
                : 'port_value))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 1358 "./parsing/mdl_parser.mly"
+# 1358 "parsing/mdl_parser.mly"
           ( Port_state )
-# 3338 "./parsing/mdl_parser.ml"
+# 3338 "parsing/mdl_parser.ml"
                : 'port_value))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 1359 "./parsing/mdl_parser.mly"
+# 1359 "parsing/mdl_parser.mly"
           ( Port_ident _1 )
-# 3345 "./parsing/mdl_parser.ml"
+# 3345 "parsing/mdl_parser.ml"
                : 'port_value))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 2 : string) in
     let _4 = (Parsing.peek_val __caml_parser_env 0 : 'port_value) in
     Obj.repr(
-# 1364 "./parsing/mdl_parser.mly"
+# 1364 "parsing/mdl_parser.mly"
     ( Destination { connector_block = _2; connector_port = _4; } )
-# 3353 "./parsing/mdl_parser.ml"
+# 3353 "parsing/mdl_parser.ml"
                : 'destination))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'destination) in
     Obj.repr(
-# 1368 "./parsing/mdl_parser.mly"
+# 1368 "parsing/mdl_parser.mly"
                 ( Target_destination _1; )
-# 3360 "./parsing/mdl_parser.ml"
+# 3360 "parsing/mdl_parser.ml"
                : 'target))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'branch) in
     Obj.repr(
-# 1369 "./parsing/mdl_parser.mly"
+# 1369 "parsing/mdl_parser.mly"
            ( Target_branch _1; )
-# 3367 "./parsing/mdl_parser.ml"
+# 3367 "parsing/mdl_parser.ml"
                : 'target))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'integer_matrix) in
     Obj.repr(
-# 1374 "./parsing/mdl_parser.mly"
+# 1374 "parsing/mdl_parser.mly"
     ( _2 )
-# 3374 "./parsing/mdl_parser.ml"
+# 3374 "parsing/mdl_parser.ml"
                : 'points))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'branch_items) in
     Obj.repr(
-# 1378 "./parsing/mdl_parser.mly"
+# 1378 "parsing/mdl_parser.mly"
                                                ( Branch _3 )
-# 3381 "./parsing/mdl_parser.ml"
+# 3381 "parsing/mdl_parser.ml"
                : 'branch))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 1382 "./parsing/mdl_parser.mly"
+# 1382 "parsing/mdl_parser.mly"
     ( [] )
-# 3387 "./parsing/mdl_parser.ml"
+# 3387 "parsing/mdl_parser.ml"
                : 'branch_items))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'branch_item) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'branch_items) in
     Obj.repr(
-# 1383 "./parsing/mdl_parser.mly"
+# 1383 "parsing/mdl_parser.mly"
                              ( _1 :: _2 )
-# 3395 "./parsing/mdl_parser.ml"
+# 3395 "parsing/mdl_parser.ml"
                : 'branch_items))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'labels) in
     Obj.repr(
-# 1387 "./parsing/mdl_parser.mly"
+# 1387 "parsing/mdl_parser.mly"
            ( Branch_labels _1 )
-# 3402 "./parsing/mdl_parser.ml"
+# 3402 "parsing/mdl_parser.ml"
                : 'branch_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'connect_type) in
     Obj.repr(
-# 1388 "./parsing/mdl_parser.mly"
+# 1388 "parsing/mdl_parser.mly"
                  ( Branch_type _1 )
-# 3409 "./parsing/mdl_parser.ml"
+# 3409 "parsing/mdl_parser.ml"
                : 'branch_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'source) in
     Obj.repr(
-# 1389 "./parsing/mdl_parser.mly"
+# 1389 "parsing/mdl_parser.mly"
            ( Branch_source _1 )
-# 3416 "./parsing/mdl_parser.ml"
+# 3416 "parsing/mdl_parser.ml"
                : 'branch_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'target) in
     Obj.repr(
-# 1390 "./parsing/mdl_parser.mly"
+# 1390 "parsing/mdl_parser.mly"
            ( Branch_target _1 )
-# 3423 "./parsing/mdl_parser.ml"
+# 3423 "parsing/mdl_parser.ml"
                : 'branch_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'points) in
     Obj.repr(
-# 1391 "./parsing/mdl_parser.mly"
+# 1391 "parsing/mdl_parser.mly"
            ( Branch_points _1 )
-# 3430 "./parsing/mdl_parser.ml"
+# 3430 "parsing/mdl_parser.ml"
                : 'branch_item))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 1396 "./parsing/mdl_parser.mly"
+# 1396 "parsing/mdl_parser.mly"
     ( let loc = Location.symbol_rloc () in
       mk_connect_type loc _2 )
-# 3438 "./parsing/mdl_parser.ml"
+# 3438 "parsing/mdl_parser.ml"
                : 'connect_type))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 1401 "./parsing/mdl_parser.mly"
+# 1401 "parsing/mdl_parser.mly"
     ( [] )
-# 3444 "./parsing/mdl_parser.ml"
+# 3444 "parsing/mdl_parser.ml"
                : 'annotations))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'annotation) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'annotations) in
     Obj.repr(
-# 1402 "./parsing/mdl_parser.mly"
+# 1402 "parsing/mdl_parser.mly"
                            ( _1 :: _2 )
-# 3452 "./parsing/mdl_parser.ml"
+# 3452 "parsing/mdl_parser.ml"
                : 'annotations))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'annotation_items) in
     Obj.repr(
-# 1407 "./parsing/mdl_parser.mly"
+# 1407 "parsing/mdl_parser.mly"
     ( Annotation _3 )
-# 3459 "./parsing/mdl_parser.ml"
+# 3459 "parsing/mdl_parser.ml"
                : 'annotation))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 1411 "./parsing/mdl_parser.mly"
+# 1411 "parsing/mdl_parser.mly"
     ( [] )
-# 3465 "./parsing/mdl_parser.ml"
+# 3465 "parsing/mdl_parser.ml"
                : 'annotation_items))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'annotation_item) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'annotation_items) in
     Obj.repr(
-# 1412 "./parsing/mdl_parser.mly"
+# 1412 "parsing/mdl_parser.mly"
                                      ( _1 :: _2 )
-# 3473 "./parsing/mdl_parser.ml"
+# 3473 "parsing/mdl_parser.ml"
                : 'annotation_items))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'name_section) in
     Obj.repr(
-# 1416 "./parsing/mdl_parser.mly"
+# 1416 "parsing/mdl_parser.mly"
                  ( _1 )
-# 3480 "./parsing/mdl_parser.ml"
+# 3480 "parsing/mdl_parser.ml"
                : 'annotation_name))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 1417 "./parsing/mdl_parser.mly"
+# 1417 "parsing/mdl_parser.mly"
                 ( _2 )
-# 3487 "./parsing/mdl_parser.ml"
+# 3487 "parsing/mdl_parser.ml"
                : 'annotation_name))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'annotation_name) in
     Obj.repr(
-# 1421 "./parsing/mdl_parser.mly"
+# 1421 "parsing/mdl_parser.mly"
                     ( Annotation_name _1 )
-# 3494 "./parsing/mdl_parser.ml"
+# 3494 "parsing/mdl_parser.ml"
                : 'annotation_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'block_position) in
     Obj.repr(
-# 1422 "./parsing/mdl_parser.mly"
+# 1422 "parsing/mdl_parser.mly"
                    ( Annotation_position _1 )
-# 3501 "./parsing/mdl_parser.ml"
+# 3501 "parsing/mdl_parser.ml"
                : 'annotation_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'block_sid) in
     Obj.repr(
-# 1423 "./parsing/mdl_parser.mly"
+# 1423 "parsing/mdl_parser.mly"
               ( Annotation_sid _1 )
-# 3508 "./parsing/mdl_parser.ml"
+# 3508 "parsing/mdl_parser.ml"
                : 'annotation_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'annotation_tag) in
     Obj.repr(
-# 1424 "./parsing/mdl_parser.mly"
+# 1424 "parsing/mdl_parser.mly"
                    ( Annotation_tag _1 )
-# 3515 "./parsing/mdl_parser.ml"
+# 3515 "parsing/mdl_parser.ml"
                : 'annotation_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'annotation_default) in
     Obj.repr(
-# 1425 "./parsing/mdl_parser.mly"
+# 1425 "parsing/mdl_parser.mly"
                        ( Annotation_default _1 )
-# 3522 "./parsing/mdl_parser.ml"
+# 3522 "parsing/mdl_parser.ml"
                : 'annotation_item))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 1430 "./parsing/mdl_parser.mly"
+# 1430 "parsing/mdl_parser.mly"
     ( [] )
-# 3528 "./parsing/mdl_parser.ml"
+# 3528 "parsing/mdl_parser.ml"
                : 'model_configurations))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'array_description) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'model_configurations) in
     Obj.repr(
-# 1431 "./parsing/mdl_parser.mly"
+# 1431 "parsing/mdl_parser.mly"
                                            ( _1 :: _2)
-# 3536 "./parsing/mdl_parser.ml"
+# 3536 "parsing/mdl_parser.ml"
                : 'model_configurations))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'array_contents) in
     Obj.repr(
-# 1435 "./parsing/mdl_parser.mly"
+# 1435 "parsing/mdl_parser.mly"
                                                 ( _3 )
-# 3543 "./parsing/mdl_parser.ml"
+# 3543 "parsing/mdl_parser.ml"
                : 'array_description))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 4 : string) in
@@ -3547,7 +3547,7 @@ let yyact = [|
     let _4 = (Parsing.peek_val __caml_parser_env 2 : 'array_items) in
     let _6 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 1457 "./parsing/mdl_parser.mly"
+# 1457 "parsing/mdl_parser.mly"
   (
     {
       array_type =
@@ -3560,145 +3560,145 @@ let yyact = [|
       array_propname = _6;
     }
   )
-# 3564 "./parsing/mdl_parser.ml"
+# 3564 "parsing/mdl_parser.ml"
                : 'array_contents))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'natural_or_string) in
     Obj.repr(
-# 1472 "./parsing/mdl_parser.mly"
+# 1472 "parsing/mdl_parser.mly"
                                 ( _2 )
-# 3571 "./parsing/mdl_parser.ml"
+# 3571 "parsing/mdl_parser.ml"
                : 'dimension))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 1476 "./parsing/mdl_parser.mly"
+# 1476 "parsing/mdl_parser.mly"
     ( [] )
-# 3577 "./parsing/mdl_parser.ml"
+# 3577 "parsing/mdl_parser.ml"
                : 'array_items))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'array_item) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'array_items) in
     Obj.repr(
-# 1477 "./parsing/mdl_parser.mly"
+# 1477 "parsing/mdl_parser.mly"
                            ( _1 :: _2 )
-# 3585 "./parsing/mdl_parser.ml"
+# 3585 "parsing/mdl_parser.ml"
                : 'array_items))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'binding) in
     Obj.repr(
-# 1482 "./parsing/mdl_parser.mly"
+# 1482 "parsing/mdl_parser.mly"
     ( Array_binding _1 )
-# 3592 "./parsing/mdl_parser.ml"
+# 3592 "parsing/mdl_parser.ml"
                : 'array_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'name_section) in
     Obj.repr(
-# 1484 "./parsing/mdl_parser.mly"
+# 1484 "parsing/mdl_parser.mly"
     ( Array_name _1 )
-# 3599 "./parsing/mdl_parser.ml"
+# 3599 "parsing/mdl_parser.ml"
                : 'array_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 5 : string) in
     let _3 = (Parsing.peek_val __caml_parser_env 3 : string) in
     let _5 = (Parsing.peek_val __caml_parser_env 1 : 'vendor_items) in
     Obj.repr(
-# 1486 "./parsing/mdl_parser.mly"
+# 1486 "parsing/mdl_parser.mly"
     ( Array_vendor_binding (make_vendor_binding _1 _3 _5) )
-# 3608 "./parsing/mdl_parser.ml"
+# 3608 "parsing/mdl_parser.ml"
                : 'array_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 5 : string) in
     let _5 = (Parsing.peek_val __caml_parser_env 1 : 'vendor_items) in
     Obj.repr(
-# 1489 "./parsing/mdl_parser.mly"
+# 1489 "parsing/mdl_parser.mly"
     ( Array_vendor_configset (make_vendor _1, _5) )
-# 3616 "./parsing/mdl_parser.ml"
+# 3616 "parsing/mdl_parser.ml"
                : 'array_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 5 : string) in
     let _3 = (Parsing.peek_val __caml_parser_env 3 : string) in
     let _5 = (Parsing.peek_val __caml_parser_env 1 : 'vendor_items) in
     Obj.repr(
-# 1491 "./parsing/mdl_parser.mly"
+# 1491 "parsing/mdl_parser.mly"
     ( Array_vendor_binding (make_vendor_binding _1 _3 _5) )
-# 3625 "./parsing/mdl_parser.ml"
+# 3625 "parsing/mdl_parser.ml"
                : 'array_item))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'custom_property_bindings) in
     Obj.repr(
-# 1493 "./parsing/mdl_parser.mly"
+# 1493 "parsing/mdl_parser.mly"
     ( Array_custom_property _3 )
-# 3632 "./parsing/mdl_parser.ml"
+# 3632 "parsing/mdl_parser.ml"
                : 'array_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'array_description) in
     Obj.repr(
-# 1495 "./parsing/mdl_parser.mly"
+# 1495 "parsing/mdl_parser.mly"
     ( Array_sub_array _1 )
-# 3639 "./parsing/mdl_parser.ml"
+# 3639 "parsing/mdl_parser.ml"
                : 'array_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'matstruct_description) in
     Obj.repr(
-# 1497 "./parsing/mdl_parser.mly"
+# 1497 "parsing/mdl_parser.mly"
     ( Array_matstruct _1 )
-# 3646 "./parsing/mdl_parser.ml"
+# 3646 "parsing/mdl_parser.ml"
                : 'array_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'object_binding) in
     Obj.repr(
-# 1499 "./parsing/mdl_parser.mly"
+# 1499 "parsing/mdl_parser.mly"
     ( Array_object _1 )
-# 3653 "./parsing/mdl_parser.ml"
+# 3653 "parsing/mdl_parser.ml"
                : 'array_item))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'matstruct_items) in
     Obj.repr(
-# 1504 "./parsing/mdl_parser.mly"
+# 1504 "parsing/mdl_parser.mly"
     ( _3 )
-# 3660 "./parsing/mdl_parser.ml"
+# 3660 "parsing/mdl_parser.ml"
                : 'matstruct_description))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 1508 "./parsing/mdl_parser.mly"
+# 1508 "parsing/mdl_parser.mly"
     ( [] )
-# 3666 "./parsing/mdl_parser.ml"
+# 3666 "parsing/mdl_parser.ml"
                : 'matstruct_items))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'matstruct_item) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'matstruct_items) in
     Obj.repr(
-# 1509 "./parsing/mdl_parser.mly"
+# 1509 "parsing/mdl_parser.mly"
                                    ( _1 :: _2 )
-# 3674 "./parsing/mdl_parser.ml"
+# 3674 "parsing/mdl_parser.ml"
                : 'matstruct_items))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 1513 "./parsing/mdl_parser.mly"
+# 1513 "parsing/mdl_parser.mly"
                 ( Matstruct_type _2 )
-# 3681 "./parsing/mdl_parser.ml"
+# 3681 "parsing/mdl_parser.ml"
                : 'matstruct_item))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 1514 "./parsing/mdl_parser.mly"
+# 1514 "parsing/mdl_parser.mly"
                 ( Matstruct_name _2 )
-# 3688 "./parsing/mdl_parser.ml"
+# 3688 "parsing/mdl_parser.ml"
                : 'matstruct_item))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'binding) in
     Obj.repr(
-# 1515 "./parsing/mdl_parser.mly"
+# 1515 "parsing/mdl_parser.mly"
             ( Matstruct_binding _1 )
-# 3695 "./parsing/mdl_parser.ml"
+# 3695 "parsing/mdl_parser.ml"
                : 'matstruct_item))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 2 : string) in
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'enumstrpairs) in
     let _4 = (Parsing.peek_val __caml_parser_env 0 : 'name_value_pair) in
     Obj.repr(
-# 1522 "./parsing/mdl_parser.mly"
+# 1522 "parsing/mdl_parser.mly"
   (
     let name, v = _4 in
     {
@@ -3708,50 +3708,50 @@ let yyact = [|
       custom_property_value = v;
     }
   )
-# 3712 "./parsing/mdl_parser.ml"
+# 3712 "parsing/mdl_parser.ml"
                : 'custom_property_bindings))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 2 : string) in
     let _4 = (Parsing.peek_val __caml_parser_env 0 : 'simple_binding_value) in
     Obj.repr(
-# 1536 "./parsing/mdl_parser.mly"
+# 1536 "parsing/mdl_parser.mly"
   ( _2, _4 )
-# 3720 "./parsing/mdl_parser.ml"
+# 3720 "parsing/mdl_parser.ml"
                : 'name_value_pair))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 2 : 'simple_binding_value) in
     let _4 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 1542 "./parsing/mdl_parser.mly"
+# 1542 "parsing/mdl_parser.mly"
   ( _2, _4 )
-# 3728 "./parsing/mdl_parser.ml"
+# 3728 "parsing/mdl_parser.ml"
                : 'value_string_pair))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 1546 "./parsing/mdl_parser.mly"
+# 1546 "parsing/mdl_parser.mly"
     ( [] )
-# 3734 "./parsing/mdl_parser.ml"
+# 3734 "parsing/mdl_parser.ml"
                : 'value_string_pair_list))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'value_string_pair) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'value_string_pair_list) in
     Obj.repr(
-# 1547 "./parsing/mdl_parser.mly"
+# 1547 "parsing/mdl_parser.mly"
                                              ( _1 :: _2 )
-# 3742 "./parsing/mdl_parser.ml"
+# 3742 "parsing/mdl_parser.ml"
                : 'value_string_pair_list))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 1551 "./parsing/mdl_parser.mly"
+# 1551 "parsing/mdl_parser.mly"
     ( [] )
-# 3748 "./parsing/mdl_parser.ml"
+# 3748 "parsing/mdl_parser.ml"
                : 'enumstrpairs))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'value_string_pair_list) in
     Obj.repr(
-# 1553 "./parsing/mdl_parser.mly"
+# 1553 "parsing/mdl_parser.mly"
     ( _3 )
-# 3755 "./parsing/mdl_parser.ml"
+# 3755 "parsing/mdl_parser.ml"
                : 'enumstrpairs))
 (* Entry mdl_file *)
 ; (fun __caml_parser_env -> raise (Parsing.YYexit (Parsing.peek_val __caml_parser_env 0)))
