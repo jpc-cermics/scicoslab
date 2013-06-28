@@ -17,20 +17,20 @@ open Format;;
 
 (* BEGIN: From the 4.01 Format module *)
 type formatter_out_functions = {
-  out_string : string -> int -> int -> unit;
-  out_flush : unit -> unit;
-  out_newline : unit -> unit;
-  out_spaces : int -> unit;
+  f_out_string : string -> int -> int -> unit;
+  f_out_flush : unit -> unit;
+  f_out_newline : unit -> unit;
+  f_out_spaces : int -> unit;
 }
 ;;
 
-let pp_set_formatter_out_functions ppf out_funs = 
+let pp_set_formatter_out_functions ppf out_funs =
   match out_funs with
   | {
-      out_string = pp_out_string;
-      out_flush = pp_out_flush;
-      out_newline = pp_out_newline;
-      out_spaces = pp_out_spaces;
+      f_out_string = pp_out_string;
+      f_out_flush = pp_out_flush;
+      f_out_newline = pp_out_newline;
+      f_out_spaces = pp_out_spaces;
     } ->
     Format.pp_set_all_formatter_output_functions ppf
       ~out:pp_out_string ~flush:pp_out_flush
@@ -42,13 +42,12 @@ let pp_get_formatter_out_functions ppf () =
        pp_out_newline, pp_out_spaces) =
     Format.pp_get_all_formatter_output_functions ppf () in
   {
-    out_string = pp_out_string;
-    out_flush = pp_out_flush;
-    out_newline = pp_out_newline;
-    out_spaces = pp_out_spaces;
+    f_out_string = pp_out_string;
+    f_out_flush = pp_out_flush;
+    f_out_newline = pp_out_newline;
+    f_out_spaces = pp_out_spaces;
   }
 ;;
-
 (* END: From the 4.01 Format module *)
 
 type tag_handler = {
@@ -96,10 +95,10 @@ let make_matlab_ppf ppf =
   let ppf_tag_handler = get_tag_handler ppf in
 
   let matlab_out_newline () =
-    ppf_tag_handler.out_funs.out_string " ...\n" 0 5 in
+    ppf_tag_handler.out_funs.f_out_string " ...\n" 0 5 in
 
   let regular_out_newline () =
-    ppf_tag_handler.out_funs.out_string "\n" 0 1 in
+    ppf_tag_handler.out_funs.f_out_string "\n" 0 1 in
 
   let rec matlab_mark_open_tag = function
     | "m" | "" ->
@@ -137,7 +136,7 @@ let make_matlab_ppf ppf =
     };
     out_funs = {
       ppf_tag_handler.out_funs with
-      out_newline = matlab_out_newline;
+      f_out_newline = matlab_out_newline;
     };
     mark_tags = true;
   }
@@ -150,7 +149,7 @@ let make_matlab_ppf ppf =
     };
     out_funs = {
       ppf_tag_handler.out_funs with
-      out_newline = regular_out_newline;
+      f_out_newline = regular_out_newline;
     };
     mark_tags = true;
   } in
@@ -180,7 +179,8 @@ let ppf = make_matlab_ppf (Format.formatter_of_out_channel stdout);;
 
 let p fmt = Format.fprintf ppf fmt;;
 
-p "@[<v>@{@[<v>poi@{<n>@ @}@ poi@]@}toto@ @]@.";;
+p "@[<v>@{@[<v>poi@{<n>@ @}@ poi@]@}toto@ @]@."
+;;
 
 p "@{<n>\
     toto;@{\
