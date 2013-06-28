@@ -22,7 +22,6 @@
 
 open SymbolicExpression
 
-
 exception Can't_perform_inversion
 
 let union xs ys =
@@ -1067,10 +1066,10 @@ let print_model oc model =
   Array.iteri
     (fun i equation ->
       Printf.fprintf oc "equation(%d): " i;
-      if equation.solved then output oc (create_variable i)
+      if equation.solved then SymbolicExpression.output oc (create_variable i)
       else Printf.fprintf oc "0";
       Printf.fprintf oc " = ";
-      output oc equation.expression;
+      SymbolicExpression.output oc equation.expression;
       Printf.fprintf oc "\n")
     model.equations
 
