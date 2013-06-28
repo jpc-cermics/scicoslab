@@ -2,7 +2,8 @@
 ##   svn propset svn:ignore -F .cvsignore -R .
 Config.mk
 mdl_lexer.ml
-mdl_parser.ml*
+mdl_parser.ml
+mdl_parser.mli
 *.cm*
 *.o
 mdl_*_file
