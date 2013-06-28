@@ -31,6 +31,12 @@ Note that the expression can not define a variable.
 
 SinCos block (2 outputs sin and cos)
 
+Concatenate block:
+  This block, at least for mode Multidimensional array and dim=2, may be translated using two blocks HorizCat and VertCat. But which one to use for alias? Example using this block
+/test_data/NCS/Chapter5/Oneonf.mdl
+
+
+
 II- Scicos Blocks to develop
 ----------------------------
 
