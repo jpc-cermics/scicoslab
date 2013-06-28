@@ -21,7 +21,8 @@ include $(ROOT_DIR)/config/Config.mk
 SIMPORT=../simport
 SIMPORT_FLAGS=-no-warnings
 
-NSP=/usr/local/src/nsp2-ref/bin/nsp
+#NSP=/usr/local/src/nsp2-ref/bin/nsp
+NSP=nsp
 
 all bin byt: mdi_list mdl_list
 
@@ -76,6 +77,15 @@ TEST_SUBDIRS=\
  explicit_P/features/SubSystems\
  explicit_P/features/Triggered\
  explicit_P/various\
+ NCS/Chapter1\
+ NCS/Chapter2\
+ NCS/Chapter3\
+ NCS/Chapter4\
+ NCS/Chapter5\
+ NCS/Chapter6\
+ NCS/Chapter7\
+ NCS/Chapter8\
+ NCS/Chapter9\
 
 mdl_explicit_list:
 	$(RM) $@ && $(TOUCH) $@; \
