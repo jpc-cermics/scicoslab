@@ -32,7 +32,7 @@ let scicoslab_string_nlt nl_translation =
           match s.[i] with
           | '\"' -> Buffer.add_string accu "\"\""
           | '\'' -> Buffer.add_string accu "\'\'"
-          | '\n' -> Buffer.add_string accu nl_translation 
+          | '\n' -> Buffer.add_string accu nl_translation
           | c -> Buffer.add_char accu c
          end;
          loop (i + 1)) in
@@ -70,9 +70,9 @@ let translate_matlab_script script =
       (Printf.sprintf "M_to_scicoslab script <- \"%s\"" script);
     try M_to_scicoslab.translate script with
     | x ->
-	Say.debug
+        Say.debug
           (Printf.sprintf "M_to_scicoslab failed for script: \"%s\"" script);
-	raise x in
+        raise x in
   Say.debug
       (Printf.sprintf "M_to_scicoslab script -> \"%s\"" scicoslab_script);
   scicoslab_script
@@ -83,7 +83,7 @@ let translate_scicoslab_value = function
   | Ss s -> s
 ;;
 
-let print_scicoslab_value ppf v = 
+let print_scicoslab_value ppf v =
   Format.fprintf ppf "%s" (scicoslab_string (translate_scicoslab_value v))
 ;;
 
@@ -106,9 +106,9 @@ let print_context ppf =
         match v with
         | Sv v -> Ss v
         | Ss _ -> v in
-      Format.fprintf ppf "%s" 
-	(scicoslab_string 
-	   (Printf.sprintf "// %s = %s" id (scicoslab_string (translate_scicoslab_value v)))) in
+      Format.fprintf ppf "%s"
+        (scicoslab_string
+           (Printf.sprintf "// %s = %s" id (scicoslab_string (translate_scicoslab_value v)))) in
 
   let pr_bindings comment =
     let pr_binding = print_binding comment in
@@ -126,7 +126,7 @@ let print_context ppf =
     Format.fprintf ppf "@[<v>[%a]@]"
       (pr_bindings comment)
       (binding :: bindings) in
-  
+
   function
   | Context_code script -> print_matlab_script_to_smat ppf script
   | Context_bindings bindings -> print_bindings Not_commented ppf bindings
@@ -180,8 +180,8 @@ let print_workspace ppf workspace =
 
     Format.fprintf ppf "%a"
       (* print_scicoslab_value (Sv workspace_line) in *)
-      print_matlab_script_to_smat workspace_line in 
-  
+      print_matlab_script_to_smat workspace_line in
+
   let rec pr_workspace_items ppf = function
     | [] -> ()
     | [ workspace_item ] ->
@@ -309,8 +309,8 @@ let print_scicoslab_mask_parameters ppf mask_params =
   let print_binding ppf
       (Si id, _var_code, { param_prompt = prompt; param_value = v; }) =
 (*    if id = "IntegratorMethod" || id = "IPadd" then*)
-    Format.fprintf ppf "params.concatd[{\"%s\", %a, %a}]@ " 
-      id print_scicoslab_value v print_scicoslab_value (Ss prompt) in 
+    Format.fprintf ppf "params.concatd[{\"%s\", %a, %a}]"
+      id print_scicoslab_value v print_scicoslab_value (Ss prompt) in
 
   let rec pr_bindings ppf = function
     | [] -> ()
