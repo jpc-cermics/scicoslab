@@ -4,6 +4,9 @@ Config.mk
 mdl_lexer.ml
 mdl_parser.ml
 mdl_parser.mli
+mtlb_lexer.ml
+mtlb_parser.ml
+mtlb_parser.mli
 *.cm*
 *.o
 mdl_*_file
