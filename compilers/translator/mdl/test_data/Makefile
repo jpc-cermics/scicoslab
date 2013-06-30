@@ -86,6 +86,8 @@ TEST_SUBDIRS=\
  NCS/Chapter7\
  NCS/Chapter8\
  NCS/Chapter9\
+
+MTLB_SUBDIRS=\
  mtlb\
 
 mdl_explicit_list:
@@ -108,10 +110,18 @@ compile:
 	  for file in `ls $$dir/*.mdl`; do \
 	    $(MAKE) $$dir/$$(basename $${file} .mdl).sci; \
 	  done; \
+	done && \
+	for dir in $(MTLB_SUBDIRS); do \
+	  for file in `ls $$dir/*.m`; do \
+	    $(MAKE) $$dir/$$(basename $${file} .mdl).sci && \
+	    $(MAKE) $$dir/$$(basename $${file} .mdl).nsp; \
+	  done; \
 	done
 
 compile-nsp:
-	make compile SIMPORT_FLAGS="$(SIMPORT_FLAGS) -target-language nsp"
+	$(MAKE) compile SIMPORT_FLAGS="$(SIMPORT_FLAGS) -target-language nsp"
+compile-sci:
+	$(MAKE) compile SIMPORT_FLAGS="$(SIMPORT_FLAGS) -target-language sci"
 
 cosify:
 	@for dir in $(TEST_SUBDIRS); do \
@@ -121,15 +131,15 @@ cosify:
 	done
 
 clean::
-	$(RM) mdl_list mdi_list
+	$(RM) mdl_list mdi_list && \
 	$(RM) mdl_implicit_list mdl_explicit_list
 
 clean-all::
 	@for dir in $(TEST_SUBDIRS); do \
-	  $(RM) $$dir/*.sci; \
-	done
-	@for dir in $(TEST_SUBDIRS); do \
-	  $(RM) $$dir/*.cosf; \
+	  $(RM) $$dir/*.sci $$dir/*.nsp $$dir/*.cosf; \
+	done && \
+	for dir in $(MTLB_SUBDIRS); do \
+	  $(RM) $$dir/*.sci $$dir/*.nsp; \
 	done
 
 .SUFFIXES:
@@ -147,7 +157,7 @@ clean-all::
 
 .m.sci:
 	@-echo "--> Processing $< with SIMPORT_FLAGS=$(SIMPORT_FLAGS)"  && \
-	  $(SIMPORT) $(SIMPORT_FLAGS) $< && \
+	  $(SIMPORT) $(SIMPORT_FLAGS) -target-language scicoslab $< && \
 	echo "<-- $@ done"
 
 .m.nsp:
@@ -164,6 +174,12 @@ depend:
 	for dir in $(TEST_SUBDIRS); do \
 	  for file in `ls $$dir/*.mdl`; do \
 	    echo $$dir/$$(basename $${file} .mdl).sci: $${file} >> .depend; \
+	  done; \
+	done && \
+	for dir in $(MTLB_SUBDIRS); do \
+	  for file in `ls $$dir/*.m`; do \
+	    echo $$dir/$$(basename $${file} .m).sci: $${file} >> .depend && \
+	    echo $$dir/$$(basename $${file} .m).nsp: $${file} >> .depend; \
 	  done; \
 	done
 
