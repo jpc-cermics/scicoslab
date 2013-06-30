@@ -86,6 +86,7 @@ TEST_SUBDIRS=\
  NCS/Chapter7\
  NCS/Chapter8\
  NCS/Chapter9\
+ mtlb\
 
 mdl_explicit_list:
 	$(RM) $@ && $(TOUCH) $@; \
@@ -132,16 +133,26 @@ clean-all::
 	done
 
 .SUFFIXES:
-.SUFFIXES: .mdl .sci .cosf
+.SUFFIXES: .mdl .m .sci .nsp .cosf
 
 .mdl.sci:
-	@echo "--> Processing $< with SIMPORT_FLAGS=$(SIMPORT_FLAGS)"  && \
+	@-echo "--> Processing $< with SIMPORT_FLAGS=$(SIMPORT_FLAGS)"  && \
 	  $(SIMPORT) $(SIMPORT_FLAGS) $< && \
 	echo "<-- $@ done"
 
 .sci.cosf:
 	@echo "--> Processing $< "  && \
 	  $(NSP) -e "ok=exec('$<',errcatch=%t);if ok then scicos_save_in_file('$@',scsm);end;quit;" && \
+	echo "<-- $@ done"
+
+.m.sci:
+	@-echo "--> Processing $< with SIMPORT_FLAGS=$(SIMPORT_FLAGS)"  && \
+	  $(SIMPORT) $(SIMPORT_FLAGS) $< && \
+	echo "<-- $@ done"
+
+.m.nsp:
+	@-echo "--> Processing $< with SIMPORT_FLAGS=$(SIMPORT_FLAGS)"  && \
+	  $(SIMPORT) $(SIMPORT_FLAGS) -target-language nsp $< && \
 	echo "<-- $@ done"
 
 clean-all::
@@ -155,6 +166,5 @@ depend:
 	    echo $$dir/$$(basename $${file} .mdl).sci: $${file} >> .depend; \
 	  done; \
 	done
-
 
 include .depend
