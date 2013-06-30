@@ -257,7 +257,7 @@ and array_item =
   | Array_sub_array of array_description
   | Array_custom_property of array_custom_property
   | Array_matstruct of matstruct_items
-  | Array_object of object_binding
+  | Array_object of object_description
 
 and vendor_binding = {
   vendor_name : vendor_name;
@@ -296,7 +296,7 @@ and block_interface_parameter_type = string
 and enum_string_pairs = enum_string_pair list
 and enum_string_pair = (simple_value * name)
 
-and object_binding = {
+and object_description = {
   object_id : object_id;
   object_classname : class_name option;
   object_propname : prop_name option;
@@ -305,7 +305,7 @@ and object_binding = {
 
 and object_items = object_item list
 and object_item =
-  | Object_item of object_binding
+  | Object_item of object_description
   | Object_vendor_binding of vendor_item
   | Object_binding of binding
   | Object_array of array_description
@@ -323,7 +323,7 @@ and block_item =
   | Block_source_block of block_source_block
   | Block_source_type of block_source_type
   | Block_array of array_description
-  | Block_object of object_binding
+  | Block_object of object_description
   | Block_system of system_section
   | Block_port of block_port
   | Block_ports_description of block_ports_description
@@ -382,7 +382,7 @@ and configuration_set_parameter =
   | Configuration_graphical_interface of graphical_interface_items
   | Configuration_binding of simple_binding
   | Configuration_vendor_binding of vendor_binding
-  | Configuration_object_binding of object_binding
+  | Configuration_object of object_description
 
 and graphical_interface_items = graphical_interface_item list
 and graphical_interface_item =

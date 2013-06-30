@@ -86,7 +86,7 @@ let make_vendor_binding vendor config_name vendor_items =
   }
 ;;
 
-let make_object_binding items =
+let make_object_description items =
 
   let rec classify accu = function
     | idopt, classopt, propopt, [] -> idopt, classopt, propopt, List.rev accu
@@ -683,8 +683,8 @@ io_port_binding_item:
 configuration_binding:
   | configuration_binding_name simple_binding_value
     { Configuration_binding (mk_binding $1 $2) }
-  | object_binding
-    { Configuration_object_binding $1 }
+  | object_description
+    { Configuration_object $1 }
 ;
 
 configuration_binding_name:
@@ -692,9 +692,9 @@ configuration_binding_name:
   | IDENT { $1 }
 ;
 
-object_binding:
+object_description:
   | OBJECT OPEN_BRACE object_items CLOSE_BRACE
-    { make_object_binding $3 }
+    { make_object_description $3 }
 ;
 
 object_items:
@@ -707,7 +707,7 @@ object_item:
   | vendor_dollar_binding { Object_vendor_binding $1 }
   | binding { Object_binding $1 }
   | array_description { Object_array $1 }
-  | object_binding { Object_item $1 }
+  | object_description { Object_item $1 }
   | TYPE STRING { Object_type $2 }
 ;
 
@@ -1109,7 +1109,7 @@ block_item:
   /* FIXME: Is this one a bug?
      Found in only one example as an array of size 0! */
   | array_description { Block_array $1 }
-  | object_binding { Block_object $1 }
+  | object_description { Block_object $1 }
   | system_section { Block_system $1 }
   | dimension
     { Block_binding (mk_binding "Dimension" (Value_simple $1)) }
@@ -1495,7 +1495,7 @@ array_item:
     { Array_sub_array $1 }
   | matstruct_description
     { Array_matstruct $1 }
-  | object_binding
+  | object_description
     { Array_object $1 }
 ;
 

@@ -1204,7 +1204,7 @@ let separate_configuration_parameters csp =
       ((id, deep_simple_model_value v) :: bindings) t
   | Configuration_vendor_binding bdg :: t ->
     loop gr_params (bdg :: vendor_bindings) obindings bindings t
-  | Configuration_object_binding bdg :: t ->
+  | Configuration_object bdg :: t ->
     loop gr_params vendor_bindings (bdg :: obindings) bindings t in
 
   loop [] [] [] [] csp

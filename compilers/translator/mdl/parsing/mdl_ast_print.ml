@@ -1,4 +1,4 @@
-(* Beginning of ocamlprintc-3.3+dev4 generated code *)
+(* Beginning of ocamlprintc generated code *)
 
 open Name_print;;
 
@@ -472,7 +472,7 @@ and print_array_item ppf = function
     print_matstruct_items ppf m; Format.fprintf ppf "%,@]"
   | Mdl_ast.Array_object o ->
     Format.fprintf ppf "@[<1>%s@ " "Array_object";
-    print_object_binding ppf o; Format.fprintf ppf "%,@]"
+    print_object_description ppf o; Format.fprintf ppf "%,@]"
 
 and print_vendor_binding ppf = function
   | {
@@ -559,7 +559,7 @@ and print_enum_string_pair ppf = function
     Format.fprintf ppf "%,,@ "; print_name ppf n;
     Format.fprintf ppf "%,@,)@]"
 
-and print_object_binding ppf = function
+and print_object_description ppf = function
   | {
       Mdl_ast.object_id = o;
       Mdl_ast.object_classname = c_o;
@@ -583,8 +583,8 @@ and print_object_items ppf = function
 
 and print_object_item ppf = function
   | Mdl_ast.Object_item o ->
-    Format.fprintf ppf "@[<1>%s@ " "Object_item"; print_object_binding ppf o;
-    Format.fprintf ppf "%,@]"
+    Format.fprintf ppf "@[<1>%s@ " "Object_item";
+    print_object_description ppf o; Format.fprintf ppf "%,@]"
   | Mdl_ast.Object_vendor_binding v ->
     Format.fprintf ppf "@[<1>%s@ " "Object_vendor_binding";
     print_vendor_item ppf v; Format.fprintf ppf "%,@]"
@@ -628,7 +628,7 @@ and print_block_item ppf = function
     print_array_description ppf a; Format.fprintf ppf "%,@]"
   | Mdl_ast.Block_object o ->
     Format.fprintf ppf "@[<1>%s@ " "Block_object";
-    print_object_binding ppf o; Format.fprintf ppf "%,@]"
+    print_object_description ppf o; Format.fprintf ppf "%,@]"
   | Mdl_ast.Block_system s ->
     Format.fprintf ppf "@[<1>%s@ " "Block_system";
     print_system_section ppf s; Format.fprintf ppf "%,@]"
@@ -774,9 +774,9 @@ and print_configuration_set_parameter ppf = function
   | Mdl_ast.Configuration_vendor_binding v ->
     Format.fprintf ppf "@[<1>%s@ " "Configuration_vendor_binding";
     print_vendor_binding ppf v; Format.fprintf ppf "%,@]"
-  | Mdl_ast.Configuration_object_binding o ->
-    Format.fprintf ppf "@[<1>%s@ " "Configuration_object_binding";
-    print_object_binding ppf o; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Configuration_object o ->
+    Format.fprintf ppf "@[<1>%s@ " "Configuration_object";
+    print_object_description ppf o; Format.fprintf ppf "%,@]"
 
 and print_graphical_interface_items ppf = function
   | g_l -> Lib_print.print_List print_graphical_interface_item ppf g_l
@@ -1004,4 +1004,4 @@ let print_mdl_file ppf = function
     print_interface_section ppf i; Format.fprintf ppf "%,@]"
 ;;
 
-(* End of ocamlprintc-3.3+dev4 generated code *)
+(* End of ocamlprintc generated code *)

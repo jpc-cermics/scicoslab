@@ -309,14 +309,14 @@ type deep_model_configuration_section = {
   deep_graphical_parameters : graphical_interface_item list;
   deep_configuration_bindings : (ident, deep_value) Hash_table.t;
   deep_vendor_bindings : vendor_bindings;
-  deep_object_bindings : object_bindings;
+  deep_object_bindings : object_descriptions;
   deep_model_configurations : deep_model_configurations;
   deep_model_configuration_set_section : model_configuration_set_section;
 }
 
 and vendor_bindings = vendor_binding list
 
-and object_bindings = object_binding list
+and object_descriptions = Mdl_ast.object_description list
 
 and deep_model_configurations = deep_model_configuration list
 

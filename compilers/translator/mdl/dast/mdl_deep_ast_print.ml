@@ -1,4 +1,4 @@
-(* Beginning of ocamlprintc-3.3+dev4 generated code *)
+(* Beginning of ocamlprintc generated code *)
 
 open Ident_print;;
 
@@ -565,7 +565,7 @@ let rec print_deep_model_configuration_section ppf = function
     Format.fprintf ppf "%,@[<1>deep_vendor_bindings =@ ";
     print_vendor_bindings ppf v; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>deep_object_bindings =@ ";
-    print_object_bindings ppf o; Format.fprintf ppf "%,;@]@ ";
+    print_object_descriptions ppf o; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>deep_model_configurations =@ ";
     print_deep_model_configurations ppf d; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>deep_model_configuration_set_section =@ ";
@@ -575,8 +575,9 @@ let rec print_deep_model_configuration_section ppf = function
 and print_vendor_bindings ppf = function
   | v_l -> Lib_print.print_List print_vendor_binding ppf v_l
 
-and print_object_bindings ppf = function
-  | o_l -> Lib_print.print_List print_object_binding ppf o_l
+and print_object_descriptions ppf = function
+  | m_o_l ->
+    Lib_print.print_List Mdl_ast_print.print_object_description ppf m_o_l
 
 and print_deep_model_configurations ppf = function
   | d_l -> Lib_print.print_List print_deep_model_configuration ppf d_l
@@ -770,4 +771,4 @@ let print_deep_mdl_file ppf = function
     print_deep_interface ppf d; Format.fprintf ppf "%,@]"
 ;;
 
-(* End of ocamlprintc-3.3+dev4 generated code *)
+(* End of ocamlprintc generated code *)
