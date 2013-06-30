@@ -13,11 +13,10 @@
 
 (* $Id$ *)
 
-val matlab_print :
-  (Format.formatter -> 'a -> unit) -> Format.formatter -> 'a -> unit
+val matlab_printer : 'a Format_printer.printer -> 'a Format_printer.printer
 ;;
-(** Turn out a printer (or [Format.formatter] function) to a matlab end of
-  line aware printer.
+(** Turn out a printer (a function with type [Format.formatter -> 'a ->
+  unit]) to a matlab end of line aware printer.
   The resulting printer uses semantic tags to handle end of lines: tag [m]
   delimits a formatting area where end of lines are written the matlab way as
   [" ...\n"]; tag [n] delimits a formatting area where end of lines are
@@ -30,10 +29,16 @@ val matlab_print :
   For simplicity, the empty tag is equivalent to tag [m].
 *)
 
-val matlab_sprint : (Format.formatter -> 'a -> unit) -> 'a -> string
+val matlab_sprinter : 'a Format_printer.printer -> 'a -> string
 ;;
-(** Same as above for string printers: turn out a printer (or
-  [Format.formatter] function) to a matlab end of line aware printer. *)
+(** Same as above for string printers: turn out a printer
+  to a matlab end of line aware printer to string. *)
+
+val single_line_sprinter : 'a Format_printer.printer -> 'a -> string
+;;
+(** Same as above for string printers: turn out a printer
+  to a printer to string that prints all its material on a
+  single line. *)
 
 (*
  Local Variables:

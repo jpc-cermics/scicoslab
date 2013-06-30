@@ -159,19 +159,33 @@ let make_matlab_ppf ppf =
   ppf
 ;;
 
-let matlab_print printer ppf ast =
+let matlab_printer printer ppf ast =
   let mark_tags = pp_get_mark_tags ppf () in
   printer (make_matlab_ppf ppf) ast;
   pp_set_mark_tags ppf mark_tags;
 ;;
 
-let matlab_sprint printer ast =
+let make_sprinter mk_ppf printer ast =
   let b = Buffer.create 1024 in
   let ppf = make_formatter (Buffer.add_substring b) ignore in
-  printer (make_matlab_ppf ppf) ast;
+  printer (mk_ppf ppf) ast;
   pp_print_flush ppf ();
   Buffer.contents b;
 ;;
+
+let matlab_sprinter printer ast = make_sprinter make_matlab_ppf printer ast;;
+
+let make_single_line_ppf ppf =
+  let out_functions = pp_get_formatter_out_functions ppf () in
+  pp_set_formatter_out_functions
+    ppf { out_functions with
+          f_out_newline = (fun () -> pp_print_char ppf ' ');
+        };
+  ppf
+;;
+
+let single_line_sprinter printer ast =
+   make_sprinter make_single_line_ppf printer ast;;
 
 (*
 
