@@ -110,8 +110,8 @@ let make_object_description items =
        Object_vendor_binding (Vendor_binding _) as item) :: _items ->
       classify (item :: accu) (idopt, classopt, propopt, items)
     | idopt, classopt, propopt,
-      (Object_item _ | Object_binding _
-       | Object_array _ | Object_type _ as item) :: items ->
+      (Object_item _ | Object_binding _ |
+      Object_array _ | Object_type _ | Object_name _ as item) :: items ->
       classify (item :: accu) (idopt, classopt, propopt, items) in
 
   match classify [] (None, None, None, items) with
@@ -708,6 +708,7 @@ object_item:
   | binding { Object_binding $1 }
   | array_description { Object_array $1 }
   | object_description { Object_item $1 }
+  | NAME STRING { Object_name $2 }
   | TYPE STRING { Object_type $2 }
 ;
 

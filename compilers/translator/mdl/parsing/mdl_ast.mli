@@ -28,6 +28,7 @@ type 'a ast_node = {
 type model_name = Name.name
 and prop_name = name
 and class_name = name
+and object_name = name
 and block_name = name
 and block_source_block = Name.path
 and block_source_type = name
@@ -310,6 +311,7 @@ and object_item =
   | Object_binding of binding
   | Object_array of array_description
   | Object_type of object_type
+  | Object_name of object_name
 ;;
 
 type blocks = block list

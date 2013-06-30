@@ -16,9 +16,9 @@
 (* From explicit syntax with Simulink-style lines to
    splitting blocks witnh Scicos-style lines. *)
 
-open Mdl_ast;;
-open Mdl_deep_ast;;
-open Mdl_basics_explicit_ast;;
+open Mdl_ast
+open Mdl_deep_ast
+open Mdl_basics_explicit_ast
 open Mdl_implementation_explicit_ast;;
 
 let split_error s =
@@ -276,13 +276,14 @@ let has_input_port block_num blk =
   | Explicit_block_regular
       {
          explicit_block_reg_name = block_name;
-         explicit_block_reg_type = Explicit_block_type Mdl_block_types.Inport;
+         explicit_block_reg_type = bt;
          explicit_block_reg_body = {
            explicit_block_bindings = explicit_block_bindings;
            _;
          };
          _
-      } -> get_inport_port_value block_name explicit_block_bindings = block_num
+      } when bt = Explicit_block_type Mdl_block_types.Inport ->
+    get_inport_port_value block_name explicit_block_bindings = block_num
   | Explicit_block_reference _explicit_block_reference -> false
   | Explicit_block_regular _explicit_block_regular -> false
 ;;
@@ -305,7 +306,7 @@ let change_to_split inport_block_name inport_shadow_block_name lines =
               explicit_line_source = make_connector inport_shadow_block_name 2;
             }
         else line
-      | line -> line)
+      | Explicit_line_connection _ -> line)
     lines in
   let line =
     Explicit_line_directed {
@@ -363,14 +364,14 @@ let split_inport_shadow lines blocks =
     | [] -> lines, accu_blks
     | Explicit_block_regular {
          explicit_block_reg_name = inport_shadow_block_name;
-         explicit_block_reg_type =
-           Explicit_block_type Mdl_block_types.InportShadow;
+         explicit_block_reg_type = bt;
          explicit_block_reg_body = {
            explicit_block_bindings = inport_shadow_block_bindings;
            _;
          };
          _
-       } :: blks ->
+       } :: blks
+       when bt = Explicit_block_type Mdl_block_types.InportShadow ->
       Say.debug (Printf.sprintf
         "Split: Block %s is an inport shadow block" inport_shadow_block_name);
       let lines, blk =
@@ -380,7 +381,7 @@ let split_inport_shadow lines blocks =
       loop (blk :: accu_blks) lines blks
    | (Explicit_block_reference _explicit_block_reference as blk) :: blks ->
      loop (blk :: accu_blks) lines blks
-   | blk :: blks ->
+   | (Explicit_block_regular _ as blk) :: blks ->
       loop (blk :: accu_blks) lines blks in
 
   loop [] lines blocks

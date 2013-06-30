@@ -24,6 +24,8 @@ and print_prop_name ppf = function | n -> print_name ppf n
 
 and print_class_name ppf = function | n -> print_name ppf n
 
+and print_object_name ppf = function | n -> print_name ppf n
+
 and print_block_name ppf = function | n -> print_name ppf n
 
 and print_block_source_block ppf = function
@@ -596,6 +598,9 @@ and print_object_item ppf = function
     print_array_description ppf a; Format.fprintf ppf "%,@]"
   | Mdl_ast.Object_type o ->
     Format.fprintf ppf "@[<1>%s@ " "Object_type"; print_object_type ppf o;
+    Format.fprintf ppf "%,@]"
+  | Mdl_ast.Object_name o ->
+    Format.fprintf ppf "@[<1>%s@ " "Object_name"; print_object_name ppf o;
     Format.fprintf ppf "%,@]"
 ;;
 
