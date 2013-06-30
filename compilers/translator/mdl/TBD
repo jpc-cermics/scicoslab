@@ -180,6 +180,18 @@ In genr_aliases, these parameters are constructed as follows:
     (Scicos_arg "tag", Simulink_arg_string "GotoTag");
 which apparently becomes an Sv. How to convert to Ss?
 
+--> Processing explicit/BD_INTERACTIVE_REPLAY.mdl with
+    SIMPORT_FLAGS=-no-warnings
+simport: fatal error Inheritance: defaults for block type Clock not found
+
+--> Processing explicit/customsaberdemo.mdl with SIMPORT_FLAGS=-no-warnings
+simport: fatal error Inheritance: defaults for block type Demux not found
+
+--> Processing explicit/lib_fuel_cell_new.mdl with SIMPORT_FLAGS=-no-warnings
+simport: fatal error Inheritance: configuration set section not found
+
+--> Processing explicit/project1.mdl with SIMPORT_FLAGS=-no-warnings
+simport: fatal error Mdl_split: explicit branch without destination
 
 V- Parser problems:
 
