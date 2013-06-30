@@ -56,6 +56,9 @@ let parse_args () =
      ": compile only the source file argument");
     ("-o", Arg.String Configuration.set_target_file,
      ": compile to the source file argument");
+    ("-tl", Arg.String Configuration.set_target_language,
+     "<lang>: translate compiled file to <lang> source file\
+    \n  (default <lang> is scicoslab)");
     ("-target-language", Arg.String Configuration.set_target_language,
      "<lang>: translate compiled file to <lang> source file\
     \n  (default <lang> is scicoslab)");
