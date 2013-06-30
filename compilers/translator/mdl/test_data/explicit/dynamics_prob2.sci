@@ -103,8 +103,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "X Force...
-");
+   blk = set_block_ident (blk, "X Force\n");
    blk = set_block_origin (blk, [135, 500]);
    blk = set_block_size (blk, [65, 24]);
    blk = set_block_theta (blk, 0);

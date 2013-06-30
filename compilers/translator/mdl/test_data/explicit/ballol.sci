@@ -9,8 +9,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [202, 340, 645, 496]);
-   scsm = set_diagram_name (scsm, "Ball and Beam...
-Model");
+   scsm = set_diagram_name (scsm, "Ball and Beam\nModel");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -57,9 +56,7 @@ Model");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Ball-Beam...
-Lagrangian...
-Model");
+   blk = set_block_ident (blk, "Ball-Beam\nLagrangian\nModel");
    blk = set_block_origin (blk, [210, 76]);
    blk = set_block_size (blk, [60, 30]);
    blk = set_block_theta (blk, 0);
@@ -79,7 +76,7 @@ Model");
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(d / L)";
+       params.gain = "diag(d/L)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -99,8 +96,8 @@ Model");
        params.x0 = "0";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -119,8 +116,8 @@ Model");
        params.x0 = "0";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -222,8 +219,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Ball and Beam...
-Model");
+   blk = set_block_ident (blk, "Ball and Beam\nModel");
    blk = set_block_origin (blk, [230, 62]);
    blk = set_block_size (blk, [40, 48]);
    blk = set_block_theta (blk, 0);

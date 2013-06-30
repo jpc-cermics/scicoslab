@@ -48,7 +48,7 @@ function scsm = subsystem_1 ()
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(1 / 10)";
+       params.gain = "diag(1/10)";
        params.over = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -68,8 +68,8 @@ function scsm = subsystem_1 ()
        params.x0 = ".5";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -104,7 +104,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[-1,+1]";
+       params.sgn = "[ -1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -151,10 +151,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [245, 62]);
    params = struct();
-       params.txt = "Basic PWM controller for DC-DC Boost converter....
-Compensator is pure integral to ensure zero...
-steady-state error.  No dynamics considered. Duty...
-cycle is limited between 0 and 1";
+       params.txt = "Basic PWM controller for DC-DC Boost converter.\nCompensator is pure integral to ensure zero\nsteady-state error.  No dynamics considered. Duty\ncycle is limited between 0 and 1";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -169,8 +166,7 @@ function scsm = subsystem_2 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [193, 437, 821, 898]);
-   scsm = set_diagram_name (scsm, "DC/DC Model: ...
-Functional ");
+   scsm = set_diagram_name (scsm, "DC/DC Model: \nFunctional ");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -233,7 +229,7 @@ Functional ");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -266,7 +262,7 @@ Functional ");
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -282,7 +278,7 @@ Functional ");
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[-1,+1]";
+       params.sgn = "[ -1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -348,9 +344,7 @@ Functional ");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [350, 353]);
    params = struct();
-       params.txt = "Functional Mmodel of lossless DC-DC Converter....
-Boost converter is assumed, and ideal conversion ...
-ratio is used";
+       params.txt = "Functional Mmodel of lossless DC-DC Converter.\nBoost converter is assumed, and ideal conversion \nratio is used";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -430,8 +424,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "DC/DC Model: ...
-Functional ");
+   blk = set_block_ident (blk, "DC/DC Model: \nFunctional ");
    blk = set_block_origin (blk, [120, 371]);
    blk = set_block_size (blk, [90, 102]);
    blk = set_block_theta (blk, 0);

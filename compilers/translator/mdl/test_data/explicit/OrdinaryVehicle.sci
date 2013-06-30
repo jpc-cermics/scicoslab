@@ -566,8 +566,7 @@ function scsm = subsystem_6 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [410, 77, 928, 390]);
-   scsm = set_diagram_name (scsm, "Detect overload...
-and overspeed");
+   scsm = set_diagram_name (scsm, "Detect overload\nand overspeed");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -677,7 +676,7 @@ and overspeed");
    blk = instantiate_block ("SATURATION");
    params = struct();
        params.maxp = "0";
-       params.minp = "-inf";
+       params.minp = "-%inf";
        params.zeroc = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -694,7 +693,7 @@ and overspeed");
    blk = instantiate_block ("SATURATION");
    params = struct();
        params.maxp = "0";
-       params.minp = "-inf";
+       params.minp = "-%inf";
        params.zeroc = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -900,7 +899,7 @@ and overspeed");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -917,7 +916,7 @@ and overspeed");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -958,8 +957,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [26, 400, 1255, 994]);
-   scsm = set_diagram_name (scsm, "Combustion Engine...
-(consumption map)");
+   scsm = set_diagram_name (scsm, "Combustion Engine\n(consumption map)");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -1157,8 +1155,7 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Detect overload...
-and overspeed");
+   blk = set_block_ident (blk, "Detect overload\nand overspeed");
    blk = set_block_origin (blk, [470, 507]);
    blk = set_block_size (blk, [65, 69]);
    blk = set_block_theta (blk, 0);
@@ -1170,8 +1167,8 @@ and overspeed");
        params.xx = "w_CE_row";
        params.yy = "T_CE_col";
        params.zz = "V_CE_map";
-       params.Method = "1";
        params.graf = "n";
+       params.Method = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -1180,9 +1177,7 @@ and overspeed");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Engine consumption map...
-V = f(w, T)...
-[kg/s]");
+   blk = set_block_ident (blk, "Engine consumption map\nV = f(w, T)\n[kg/s]");
    blk = set_block_origin (blk, [455, 352]);
    blk = set_block_size (blk, [90, 104]);
    blk = set_block_theta (blk, 0);
@@ -1216,15 +1211,14 @@ V = f(w, T)...
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Fuel lower...
-heating value");
+   blk = set_block_ident (blk, "Fuel lower\nheating value");
    blk = set_block_origin (blk, [575, 378]);
    blk = set_block_size (blk, [70, 52]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag22] = add_block (scsm, blk);
    blk = instantiate_block ("SATURATION");
    params = struct();
-       params.maxp = "inf";
+       params.maxp = "%inf";
        params.minp = "T_CE_cutoff";
        params.zeroc = "1";
    blk = set_block_parameters (blk, params);
@@ -1235,15 +1229,14 @@ heating value");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Lower limit...
-(fuel cutoff)");
+   blk = set_block_ident (blk, "Lower limit\n(fuel cutoff)");
    blk = set_block_origin (blk, [260, 364]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag23] = add_block (scsm, blk);
    blk = instantiate_block ("SATURATION");
    params = struct();
-       params.maxp = "inf";
+       params.maxp = "%inf";
        params.minp = "w_CE_idle";
        params.zeroc = "1";
    blk = set_block_parameters (blk, params);
@@ -1254,8 +1247,7 @@ heating value");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Lower limit...
-(speed at idle)");
+   blk = set_block_ident (blk, "Lower limit\n(speed at idle)");
    blk = set_block_origin (blk, [195, 484]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -1362,7 +1354,7 @@ heating value");
    [scsm, block_tag28] = add_block (scsm, blk);
    blk = instantiate_block ("TOWS_c");
    params = struct();
-       params.nz = "inf";
+       params.nz = "%inf";
        params.varnam = "w_CE";
        params.herit = "1";
    blk = set_block_parameters (blk, params);
@@ -1379,7 +1371,7 @@ heating value");
    [scsm, block_tag29] = add_block (scsm, blk);
    blk = instantiate_block ("TOWS_c");
    params = struct();
-       params.nz = "inf";
+       params.nz = "%inf";
        params.varnam = "T_CE";
        params.herit = "1";
    blk = set_block_parameters (blk, params);
@@ -1396,7 +1388,7 @@ heating value");
    [scsm, block_tag30] = add_block (scsm, blk);
    blk = instantiate_block ("TOWS_c");
    params = struct();
-       params.nz = "inf";
+       params.nz = "%inf";
        params.varnam = "P_CE";
        params.herit = "1";
    blk = set_block_parameters (blk, params);
@@ -1414,7 +1406,7 @@ heating value");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1432,7 +1424,7 @@ heating value");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1523,8 +1515,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Combustion Engine...
-(consumption map)");
+   blk = set_block_ident (blk, "Combustion Engine\n(consumption map)");
    blk = set_block_origin (blk, [570, 191]);
    blk = set_block_size (blk, [95, 84]);
    blk = set_block_theta (blk, 0);
@@ -1552,19 +1543,7 @@ function scsm = subsystem_0 ()
        params.P_CE_cutoff.prompt = "Power at fuel cutoff [W]";
        params.switchOff.value = "1";
        params.switchOff.prompt = "Enable switch off (1=possible to switch off engine, 0=not possible)"
-   blk = set_block_mask (blk, params, "This block simulates the behaviour of a combustion engine. The block is based on a consumption map....
-...
-Input:...
-=====...
-	w_gear		Speed of the fly wheel [rad/s]...
-	dw_gear	Acceleration of the fly wheel [rad/s^2]...
-	T_gear		Torque on the fly wheel [Nm]...
-...
-Output:...
-======...
-	P_CE		Power produced by the combustion engine [W]...
-...
-");
+   blk = set_block_mask (blk, params, "This block simulates the behaviour of a combustion engine. The block is based on a consumption map.\n\nInput:\n=====\n	w_gear		Speed of the fly wheel [rad/s]\n	dw_gear	Acceleration of the fly wheel [rad/s^2]\n	T_gear		Torque on the fly wheel [Nm]\n\nOutput:\n======\n	P_CE		Power produced by the combustion engine [W]\n\n");
    ctx = ...
          "init_CE_map";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
@@ -1597,17 +1576,17 @@ Output:...
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Driving Cycle");
    ctx = ...
-         [// SystemSampleTime = "-1";
-         // ShowPortLabels = "FromPortIcon";
-         // RTWMemSecDataConstants = "Inherit from model";
-         // stepsize = "1";
-         // autostop = "1";
-         // RTWMemSecFuncInitTerm = "Inherit from model";
-         // RTWMemSecDataParameters = "Inherit from model";
-         // RTWMemSecDataInternal = "Inherit from model";
-         // FunctionWithSeparateData = "0";
-         // RTWMemSecFuncExecute = "Inherit from model";
-         // cyclenr = "Europe: NEDC manual"];
+         ["// SystemSampleTime = ""-1""";
+         "// ShowPortLabels = ""FromPortIcon""";
+         "// RTWMemSecDataConstants = ""Inherit from model""";
+         "// stepsize = ""1""";
+         "// autostop = ""1""";
+         "// RTWMemSecFuncInitTerm = ""Inherit from model""";
+         "// RTWMemSecDataParameters = ""Inherit from model""";
+         "// RTWMemSecDataInternal = ""Inherit from model""";
+         "// FunctionWithSeparateData = ""0""";
+         "// RTWMemSecFuncExecute = ""Inherit from model""";
+         "// cyclenr = ""Europe: NEDC manual"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -1655,23 +1634,23 @@ Output:...
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Manual Gear Box");
    ctx = ...
-         [// SystemSampleTime = "-1";
-         // i_2 = "8.1595";
-         // ShowPortLabels = "FromPortIcon";
-         // RTWMemSecDataConstants = "Inherit from model";
-         // w_wheel_min = "1";
-         // e_GT = "0.98";
-         // i_diff = "1";
-         // i_1 = "13.0529";
-         // P_GT0 = "300";
-         // RTWMemSecFuncInitTerm = "Inherit from model";
-         // i_3 = "5.6651";
-         // i_4 = "4.2555";
-         // RTWMemSecDataParameters = "Inherit from model";
-         // i_5 = "3.2623";
-         // RTWMemSecDataInternal = "Inherit from model";
-         // FunctionWithSeparateData = "0";
-         // RTWMemSecFuncExecute = "Inherit from model"];
+         ["// SystemSampleTime = ""-1""";
+         "// i_2 = ""8.1595""";
+         "// ShowPortLabels = ""FromPortIcon""";
+         "// RTWMemSecDataConstants = ""Inherit from model""";
+         "// w_wheel_min = ""1""";
+         "// e_GT = ""0.98""";
+         "// i_diff = ""1""";
+         "// i_1 = ""13.0529""";
+         "// P_GT0 = ""300""";
+         "// RTWMemSecFuncInitTerm = ""Inherit from model""";
+         "// i_3 = ""5.6651""";
+         "// i_4 = ""4.2555""";
+         "// RTWMemSecDataParameters = ""Inherit from model""";
+         "// i_5 = ""3.2623""";
+         "// RTWMemSecDataInternal = ""Inherit from model""";
+         "// FunctionWithSeparateData = ""0""";
+         "// RTWMemSecFuncExecute = ""Inherit from model"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1748,16 +1727,16 @@ Output:...
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Tank");
    ctx = ...
-         [// SystemSampleTime = "-1";
-         // ShowPortLabels = "FromPortIcon";
-         // RTWMemSecDataConstants = "Inherit from model";
-         // RTWMemSecFuncInitTerm = "Inherit from model";
-         // flag_cold_start = "0";
-         // RTWMemSecDataParameters = "Inherit from model";
-         // fuel = "Gasoline";
-         // RTWMemSecDataInternal = "Inherit from model";
-         // FunctionWithSeparateData = "0";
-         // RTWMemSecFuncExecute = "Inherit from model"];
+         ["// SystemSampleTime = ""-1""";
+         "// ShowPortLabels = ""FromPortIcon""";
+         "// RTWMemSecDataConstants = ""Inherit from model""";
+         "// RTWMemSecFuncInitTerm = ""Inherit from model""";
+         "// flag_cold_start = ""0""";
+         "// RTWMemSecDataParameters = ""Inherit from model""";
+         "// fuel = ""Gasoline""";
+         "// RTWMemSecDataInternal = ""Inherit from model""";
+         "// FunctionWithSeparateData = ""0""";
+         "// RTWMemSecFuncExecute = ""Inherit from model"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1802,20 +1781,20 @@ Output:...
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Vehicle");
    ctx = ...
-         [// m_f = "1400";
-         // SystemSampleTime = "-1";
-         // d_wheel = "0.6";
-         // ShowPortLabels = "FromPortIcon";
-         // RTWMemSecDataConstants = "Inherit from model";
-         // cw = "0.3";
-         // mt2m_f = "8";
-         // RTWMemSecFuncInitTerm = "Inherit from model";
-         // mu = "0.01";
-         // A_f = "1.9";
-         // RTWMemSecDataParameters = "Inherit from model";
-         // RTWMemSecDataInternal = "Inherit from model";
-         // FunctionWithSeparateData = "0";
-         // RTWMemSecFuncExecute = "Inherit from model"];
+         ["// m_f = ""1400""";
+         "// SystemSampleTime = ""-1""";
+         "// d_wheel = ""0.6""";
+         "// ShowPortLabels = ""FromPortIcon""";
+         "// RTWMemSecDataConstants = ""Inherit from model""";
+         "// cw = ""0.3""";
+         "// mt2m_f = ""8""";
+         "// RTWMemSecFuncInitTerm = ""Inherit from model""";
+         "// mu = ""0.01""";
+         "// A_f = ""1.9""";
+         "// RTWMemSecDataParameters = ""Inherit from model""";
+         "// RTWMemSecDataInternal = ""Inherit from model""";
+         "// FunctionWithSeparateData = ""0""";
+         "// RTWMemSecFuncExecute = ""Inherit from model"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();

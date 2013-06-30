@@ -85,7 +85,7 @@ function scsm = subsystem_0 ()
    [scsm0, block_tag6] = add_block (scsm0, blk0);
    blk0 = instantiate_block ("TOWS_c");
    params = struct();
-       params.nz = "inf";
+       params.nz = "%inf";
        params.varnam = "esim";
        params.herit = "0";
    blk0 = set_block_parameters (blk0, params);
@@ -114,8 +114,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Archive Error...
-to Workspace");
+   blk = set_block_ident (blk, "Archive Error\nto Workspace");
    blk = set_block_origin (blk, [380, 283]);
    blk = set_block_size (blk, [60, 30]);
    blk = set_block_theta (blk, 0);
@@ -164,8 +163,7 @@ to Workspace");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Cubic Position...
-Trajectory");
+   blk = set_block_ident (blk, "Cubic Position\nTrajectory");
    blk = set_block_origin (blk, [55, 231]);
    blk = set_block_size (blk, [65, 24]);
    blk = set_block_theta (blk, 0);
@@ -225,8 +223,7 @@ Trajectory");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "D(z) PID...
-Controller");
+   blk = set_block_ident (blk, "D(z) PID\nController");
    blk = set_block_origin (blk, [295, 187]);
    blk = set_block_size (blk, [95, 42]);
    blk = set_block_theta (blk, 0);
@@ -326,7 +323,7 @@ Controller");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);

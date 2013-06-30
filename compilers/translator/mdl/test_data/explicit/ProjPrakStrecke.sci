@@ -110,7 +110,7 @@ function scsm = subsystem_3 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[-1,+1]";
+       params.sgn = "[ -1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -128,7 +128,7 @@ function scsm = subsystem_3 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -146,7 +146,7 @@ function scsm = subsystem_3 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[-1,+1]";
+       params.sgn = "[ -1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -164,7 +164,7 @@ function scsm = subsystem_3 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -182,7 +182,7 @@ function scsm = subsystem_3 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[-1,+1]";
+       params.sgn = "[ -1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -200,7 +200,7 @@ function scsm = subsystem_3 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -444,7 +444,7 @@ function scsm = subsystem_3 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1,+1]";
+       params.sgn = "[ +1, +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -599,7 +599,7 @@ function scsm = subsystem_2 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -617,7 +617,7 @@ function scsm = subsystem_2 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -635,7 +635,7 @@ function scsm = subsystem_2 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -821,7 +821,7 @@ function scsm = subsystem_2 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1,+1]";
+       params.sgn = "[ +1, +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -909,8 +909,7 @@ function scsm = subsystem_5 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [3, 689, 970, 1146]);
-   scsm = set_diagram_name (scsm, "ED 4400 ...
-DC Servo Motor1");
+   scsm = set_diagram_name (scsm, "ED 4400 \nDC Servo Motor1");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -984,8 +983,7 @@ DC Servo Motor1");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Armature ...
-Circuit");
+   blk = set_block_ident (blk, "Armature \nCircuit");
    blk = set_block_origin (blk, [110, 348]);
    blk = set_block_size (blk, [80, 38]);
    blk = set_block_theta (blk, 0);
@@ -1012,8 +1010,8 @@ Circuit");
        params.x0 = "Winit";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -1029,7 +1027,7 @@ Circuit");
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(1 / J)";
+       params.gain = "diag(1/J)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1049,8 +1047,8 @@ Circuit");
        params.x0 = "Pinit";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -1085,7 +1083,7 @@ Circuit");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1,-1]";
+       params.sgn = "[ +1, -1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1102,7 +1100,7 @@ Circuit");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1145,8 +1143,7 @@ Circuit");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Torque ...
-Constant, Kt");
+   blk = set_block_ident (blk, "Torque \nConstant, Kt");
    blk = set_block_origin (blk, [220, 352]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -1258,9 +1255,7 @@ Constant, Kt");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [775, 386]);
    params = struct();
-       params.txt = "Velocity of Shaft ...
-in rad/s...
-""w""";
+       params.txt = "Velocity of Shaft \nin rad/s\n""w""";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1268,9 +1263,7 @@ in rad/s...
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [775, 321]);
    params = struct();
-       params.txt = "Output of ...
-Tachogenerator...
-""V tach""";
+       params.txt = "Output of \nTachogenerator\n""V tach""";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1278,9 +1271,7 @@ Tachogenerator...
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [790, 251]);
    params = struct();
-       params.txt = "Position ...
-Output...
- ""Pos""";
+       params.txt = "Position \nOutput\n ""Pos""";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1340,8 +1331,7 @@ function scsm = subsystem_4 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "ED 4400 ...
-DC Servo Motor1");
+   blk = set_block_ident (blk, "ED 4400 \nDC Servo Motor1");
    blk = set_block_origin (blk, [360, 95]);
    blk = set_block_size (blk, [85, 105]);
    blk = set_block_theta (blk, 0);
@@ -1353,17 +1343,9 @@ DC Servo Motor1");
        params.Winit.prompt = "Initial Speed - Winit (rad/s)";
        params.Pinit.value = "0";
        params.Pinit.prompt = "Initial Position - Pinit (rad)"
-   blk = set_block_mask (blk, params, "This block simulates the DC Servo Motor of the ED-4400 Modular Servo System....
-...
-The Armature Voltage Ea is input to the block. The outputs are the Speed of the Motor ""w"" in rad/s, Tachometer Output ""V tac"" and Position of the Shaft ""Pos"" respectively.");
+   blk = set_block_mask (blk, params, "This block simulates the DC Servo Motor of the ED-4400 Modular Servo System.\n\nThe Armature Voltage Ea is input to the block. The outputs are the Speed of the Motor ""w"" in rad/s, Tachometer Output ""V tac"" and Position of the Shaft ""Pos"" respectively.");
    ctx = ...
-         "J = Jload + 0.000131;...
-Ra = 4;...
-La = 1;...
-B = 0.0000001;...
-C = 0.0002802;...
-Km = 0.0162;...
-Ktach = 0.00573";
+         "J = Jload + 0.000131;\nRa = 4;\nLa = 1;\nB = 0.0000001;\nC = 0.0002802;\nKm = 0.0162;\nKtach = 0.00573";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag1] = add_block (scsm, blk);
@@ -1404,7 +1386,7 @@ Ktach = 0.00573";
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1675,32 +1657,9 @@ function scsm = subsystem_0 ()
    params = struct();
        params.m.value = "m";
        params.m.prompt = "Lastmasse (kg)"
-   blk = set_block_mask (blk, params, "Referenzmodell des elastischen Roboterarmes...
-...
-Eingaenge:...
-u_servo: Servospannung in Volt...
-F_last: Kraft auf die Lastmasse in Newton...
-...
-Ausgaenge:...
-phi_mot: Winkel des Motors in rad...
-eta_last: Position der Lastmasse in Meter");
+   blk = set_block_mask (blk, params, "Referenzmodell des elastischen Roboterarmes\n\nEingaenge:\nu_servo: Servospannung in Volt\nF_last: Kraft auf die Lastmasse in Newton\n\nAusgaenge:\nphi_mot: Winkel des Motors in rad\neta_last: Position der Lastmasse in Meter");
    ctx = ...
-         "%Parameters...
-l = 0.6;%[m]   beam length...
-T = 0.005;%[sec]    Time constant of servo motor...
-M_mot_beg = 1;%[Nm]   Momentenbegrenzung des Motors...
-%Amplitudenfaktor...
-lamda1 = 0.8929;%Mode 1...
-lamda2 = 0.0893;%Mode 2...
-lamda3 = 0.0179;%Mode 3...
-%Federsteifigkeit...
-k1 = 0.8350;%[N/m]    Spring constant of the flexible arm...
-k2 = 32.0974;...
-k3 = 213.7600;...
-%Dmpfung...
-beta1 = 0.0142;%[Ns/m]   Damping coefficient...
-beta2 = 0.5443;...
-beta3 = 3.6250;";
+         " //Parameters\nl = 0.6; //[m]   beam length\nT = 0.005; //[sec]    Time constant of servo motor\nM_mot_beg = 1; //[Nm]   Momentenbegrenzung des Motors\n //Amplitudenfaktor\nlamda1 = 0.8929; //Mode 1\nlamda2 = 0.0893; //Mode 2\nlamda3 = 0.0179; //Mode 3\n //Federsteifigkeit\nk1 = 0.8350; //[N/m]    Spring constant of the flexible arm\nk2 = 32.0974;\nk3 = 213.7600;\n //Dmpfung\nbeta1 = 0.0142; //[Ns/m]   Damping coefficient\nbeta2 = 0.5443;\nbeta3 = 3.6250;";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);

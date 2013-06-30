@@ -53,7 +53,7 @@ function scsm = subsystem_1 ()
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(1 / 0.001)";
+       params.gain = "diag(1/0.001)";
        params.over = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -122,7 +122,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -139,7 +139,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[-1,+1]";
+       params.sgn = "[ -1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -168,10 +168,7 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "motor winding...
-dynamc &...
-power amp ...
-current saturation");
+   blk = set_block_ident (blk, "motor winding\ndynamc &\npower amp \ncurrent saturation");
    blk = set_block_origin (blk, [270, 139]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -295,8 +292,8 @@ function scsm = subsystem_2 ()
        params.x0 = "0";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -364,7 +361,7 @@ function scsm = subsystem_2 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1,+1]";
+       params.sgn = "[ +1, +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -381,7 +378,7 @@ function scsm = subsystem_2 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -435,8 +432,7 @@ function scsm = subsystem_3 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [336, 190, 806, 516]);
-   scsm = set_diagram_name (scsm, "Power Amplifier...
-(with saturation)");
+   scsm = set_diagram_name (scsm, "Power Amplifier\n(with saturation)");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -467,8 +463,7 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Power Amp...
-volage gain");
+   blk = set_block_ident (blk, "Power Amp\nvolage gain");
    blk = set_block_origin (blk, [125, 191]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -486,8 +481,7 @@ volage gain");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "voltage ...
-saturation");
+   blk = set_block_ident (blk, "voltage \nsaturation");
    blk = set_block_origin (blk, [260, 186]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -582,8 +576,8 @@ function scsm = subsystem_0 ()
        params.x0 = "0";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -602,8 +596,8 @@ function scsm = subsystem_0 ()
        params.x0 = "0";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -670,8 +664,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Power Amplifier...
-(with saturation)");
+   blk = set_block_ident (blk, "Power Amplifier\n(with saturation)");
    blk = set_block_origin (blk, [590, 376]);
    blk = set_block_size (blk, [65, 40]);
    blk = set_block_theta (blk, 0);
@@ -742,7 +735,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1,-1]";
+       params.sgn = "[ +1, +1, -1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -758,7 +751,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag14] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(3.14 / 180)";
+       params.gain = "diag(3.14/180)";
        params.over = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -768,8 +761,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "deg, to rad...
-conversion");
+   blk = set_block_ident (blk, "deg, to rad\nconversion");
    blk = set_block_origin (blk, [370, 396]);
    blk = set_block_size (blk, [25, 30]);
    blk = set_block_theta (blk, 0);
@@ -793,7 +785,7 @@ conversion");
    [scsm, block_tag16] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(180 / 3.14)";
+       params.gain = "diag(180/3.14)";
        params.over = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -803,8 +795,7 @@ conversion");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "rad to deg...
-conversio");
+   blk = set_block_ident (blk, "rad to deg\nconversio");
    blk = set_block_origin (blk, [505, 173]);
    blk = set_block_size (blk, [60, 26]);
    blk = set_block_theta (blk, 0);
@@ -833,8 +824,7 @@ conversio");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [1021, 417]);
    params = struct();
-       params.txt = "speed...
-(in rad/s)";
+       params.txt = "speed\n(in rad/s)";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -842,8 +832,7 @@ conversio");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [1109, 420]);
    params = struct();
-       params.txt = "position ...
-(in rad)";
+       params.txt = "position \n(in rad)";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -851,8 +840,7 @@ conversio");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [539, 208]);
    params = struct();
-       params.txt = "position...
-(in deg)";
+       params.txt = "position\n(in deg)";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -860,8 +848,7 @@ conversio");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [350, 458]);
    params = struct();
-       params.txt = "command...
-(in degree)";
+       params.txt = "command\n(in degree)";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -869,8 +856,7 @@ conversio");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [407, 440]);
    params = struct();
-       params.txt = "command...
-(in rad)";
+       params.txt = "command\n(in rad)";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -878,9 +864,7 @@ conversio");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [846, 489]);
    params = struct();
-       params.txt = "Load or ...
-disturbance ...
-torque";
+       params.txt = "Load or \ndisturbance \ntorque";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

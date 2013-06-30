@@ -21,16 +21,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [20, 163]);
    params = struct();
-       params.txt = "This demonstration shows what happens when the output of two enabled ...
-subsystems are merged together.  The output of the merge block is the last...
- output written to the input ports of the block....
-...
-While the simulation is running, the subsystem which is green is the one ...
-whose signal is displayed on the scope. The coloring of the blocks is ...
-controlled by an S-Function which exists in the enabled subsystems.  This...
-S-Function also artifically slows down the simulation by placing a short ...
-pause in the S-Function....
-";
+       params.txt = "This demonstration shows what happens when the output of two enabled \nsubsystems are merged together.  The output of the merge block is the last\n output written to the input ports of the block.\n\nWhile the simulation is running, the subsystem which is green is the one \nwhose signal is displayed on the scope. The coloring of the blocks is \ncontrolled by an S-Function which exists in the enabled subsystems.  This\nS-Function also artifically slows down the simulation by placing a short \npause in the S-Function.\n";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -51,19 +42,16 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "CMBlock");
    ctx = ...
-         [// Frame = "on";
-         // ShowPortLabels = "on";
-         // TagMaxNumber = "20";
-         // DisplayStringWithTags = "Model Description:...
--------------------...
-...
-%<Description>";
-         // MaskDisplayString = "Model Description:\n-------------------\n\nMerge Block Demonstration \n\nThis interactive demonstration introduces you to the following \nSimulink concepts. \n\n * Conditionally executed subsystems \n * Logical Operator block \n * Boolean signals in Simulink \n * Creating alternately enabling subsystems using the Merge block\n\n";
-         // HorizontalTextAlignment = "Left";
-         // LeftAlignmentValue = "0.02";
-         // BlockCM = "None";
-         // SourceBlockDiagram = "mergedemo";
-         // InitialBlockCM = "none"];
+         ["// Frame = ""on""";
+         "// ShowPortLabels = ""on""";
+         "// TagMaxNumber = ""20""";
+         "// DisplayStringWithTags = ""Model Description:\n-------------------\n\n%<Description>""";
+         "// MaskDisplayString = ""Model Description:\n-------------------\n\nMerge Block Demonstration \n\nThis interactive demonstration introduces you to the following \nSimulink concepts. \n\n * Conditionally executed subsystems \n * Logical Operator block \n * Boolean signals in Simulink \n * Creating alternately enabling subsystems using the Merge block\n\n""";
+         "// HorizontalTextAlignment = ""Left""";
+         "// LeftAlignmentValue = ""0.02""";
+         "// BlockCM = ""None""";
+         "// SourceBlockDiagram = ""mergedemo""";
+         "// InitialBlockCM = ""none"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -111,9 +99,9 @@ function scsm = subsystem_3 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "EnablePort");
    ctx = ...
-         [// ZeroCross = "1";
-         // StatesWhenEnabling = "reset";
-         // ShowOutputPort = "0"];
+         ["// ZeroCross = ""1""";
+         "// StatesWhenEnabling = ""reset""";
+         "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -133,7 +121,7 @@ function scsm = subsystem_3 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// FunctionName = "mergefcn"];
+         ["// FunctionName = ""mergefcn"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -199,9 +187,9 @@ function scsm = subsystem_4 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "EnablePort");
    ctx = ...
-         [// ZeroCross = "1";
-         // StatesWhenEnabling = "reset";
-         // ShowOutputPort = "0"];
+         ["// ZeroCross = ""1""";
+         "// StatesWhenEnabling = ""reset""";
+         "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -221,7 +209,7 @@ function scsm = subsystem_4 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// FunctionName = "mergefcn"];
+         ["// FunctionName = ""mergefcn"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -292,14 +280,14 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DiscretePulseGenerator");
    ctx = ...
-         [// VectorParams1D = "1";
-         // SampleTime = "5";
-         // TimeSource = "Use simulation time";
-         // PulseType = "Sample based";
-         // PhaseDelay = "0";
-         // PulseWidth = "1";
-         // Amplitude = "1";
-         // Period = "2"];
+         ["// VectorParams1D = ""1""";
+         "// SampleTime = ""5""";
+         "// TimeSource = ""Use simulation time""";
+         "// PulseType = ""Sample based""";
+         "// PhaseDelay = ""0""";
+         "// PulseWidth = ""1""";
+         "// Amplitude = ""1""";
+         "// Period = ""2"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -449,7 +437,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("GENSIN_f");
    params = struct();
        params.M = "1";
-       params.F = "pi";
+       params.F = "%pi";
        params.P = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);

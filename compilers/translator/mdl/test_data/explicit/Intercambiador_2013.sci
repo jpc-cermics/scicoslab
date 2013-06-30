@@ -31,7 +31,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -75,8 +75,7 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Transport...
-Delay");
+   blk = set_block_ident (blk, "Transport\nDelay");
    blk = set_block_origin (blk, [400, 117]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -126,8 +125,7 @@ Delay");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Uniform Random...
-Number");
+   blk = set_block_ident (blk, "Uniform Random\nNumber");
    blk = set_block_origin (blk, [400, 31]);
    blk = set_block_size (blk, [30, 32]);
    blk = set_block_theta (blk, 0);
@@ -249,8 +247,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [99, 185]);
    params = struct();
-       params.txt = "Flujo de entrada...
-de agua fria";
+       params.txt = "Flujo de entrada\nde agua fria";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -258,8 +255,7 @@ de agua fria";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [507, 177]);
    params = struct();
-       params.txt = "Temperatura...
-intercambiador";
+       params.txt = "Temperatura\nintercambiador";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

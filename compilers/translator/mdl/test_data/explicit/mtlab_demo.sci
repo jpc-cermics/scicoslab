@@ -15,8 +15,8 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Reshape");
    ctx = ...
-         [// OutputDimensions = "[3,3]";
-         // OutputDimensionality = "Customize"];
+         ["// OutputDimensions = ""[3,3]""";
+         "// OutputDimensionality = ""Customize"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -51,8 +51,8 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// Parameters = "SampleTime,IPadd";
-         // FunctionName = "Vicon_sf"];
+         ["// Parameters = ""SampleTime,IPadd""";
+         "// FunctionName = ""Vicon_sf"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -269,8 +269,8 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// Parameters = "SampleTime,IPadd,Port1,Port2";
-         // FunctionName = "ConLink_sf"];
+         ["// Parameters = ""SampleTime,IPadd,Port1,Port2""";
+         "// FunctionName = ""ConLink_sf"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -423,8 +423,8 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "");
    ctx = ...
-         [// RTenable = "1";
-         // SampleTime = "0.01"];
+         ["// RTenable = ""1""";
+         "// SampleTime = ""0.01"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -481,14 +481,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [49, 398]);
    params = struct();
-       params.txt = "Scope...
-Colour order:...
-Yellow...
-Magenta...
-Cyan...
-Red...
-Green...
-Blue";
+       params.txt = "Scope\nColour order:\nYellow\nMagenta\nCyan\nRed\nGreen\nBlue";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -496,13 +489,12 @@ Blue";
 
 endfunction;
 mtlab_demo2 = subsystem_0 ();
-mtlab_demo2 = set_final_time (mtlab_demo2, "inf");
-tol = [ "auto"; "1e-3"; "auto"; "inf"; "0"; "FixedStepDiscrete"; "auto" ];
+mtlab_demo2 = set_final_time (mtlab_demo2, "%inf");
+tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
 mtlab_demo2 = set_solver_parameters (mtlab_demo2, tol);
 wks = ...
-      ["_final_simulation_time = inf";
-      "t0 = clock;...
-T_draw = 0.1"];
+      ["_final_simulation_time = %inf";
+      "t0 = clock;\nT_draw = 0.1"];
 mtlab_demo2 = set_model_workspace (mtlab_demo2, wks);
 
 mtlab_demo2 = evaluate_model (mtlab_demo2, %scicos_context);

@@ -449,7 +449,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -466,7 +466,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[-1,+1]";
+       params.sgn = "[ -1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -587,10 +587,7 @@ function scsm = subsystem_6 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 1);
-   blk = set_block_ident (blk, "Neuron...
-Must...
-Be...
-Positive");
+   blk = set_block_ident (blk, "Neuron\nMust\nBe\nPositive");
    blk = set_block_origin (blk, [135, 188]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 270);
@@ -598,7 +595,7 @@ Positive");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -784,8 +781,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Feedback ...
-Gain");
+   blk = set_block_ident (blk, "Feedback \nGain");
    blk = set_block_origin (blk, [150, 334]);
    blk = set_block_size (blk, [55, 28]);
    blk = set_block_theta (blk, 0);
@@ -852,8 +848,7 @@ Gain");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 1);
-   blk = set_block_ident (blk, "Muscular ...
-Actuator Gain");
+   blk = set_block_ident (blk, "Muscular \nActuator Gain");
    blk = set_block_origin (blk, [250, 198]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -894,7 +889,7 @@ Actuator Gain");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);

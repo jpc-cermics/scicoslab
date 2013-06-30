@@ -23,15 +23,14 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Desired...
-Speed");
+   blk = set_block_ident (blk, "Desired\nSpeed");
    blk = set_block_origin (blk, [25, 54]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(1 / 10)";
+       params.gain = "diag(1/10)";
        params.over = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -57,8 +56,7 @@ Speed");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Control Signal...
-(degrees)");
+   blk = set_block_ident (blk, "Control Signal\n(degrees)");
    blk = set_block_origin (blk, [200, 54]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -89,8 +87,7 @@ function scsm = subsystem_2 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Control Signal...
-(degrees)");
+   blk = set_block_ident (blk, "Control Signal\n(degrees)");
    blk = set_block_origin (blk, [45, 62]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -108,8 +105,7 @@ function scsm = subsystem_2 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Road Gradient...
-(% grade)");
+   blk = set_block_ident (blk, "Road Gradient\n(% grade)");
    blk = set_block_origin (blk, [45, 117]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -117,7 +113,7 @@ function scsm = subsystem_2 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[-1,+1]";
+       params.sgn = "[ -1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -277,8 +273,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Road Gradient...
-(% grade)");
+   blk = set_block_ident (blk, "Road Gradient\n(% grade)");
    blk = set_block_origin (blk, [190, 92]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);

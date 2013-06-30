@@ -73,8 +73,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Repeating...
-SequenceL");
+   blk = set_block_ident (blk, "Repeating\nSequenceL");
    blk = set_block_origin (blk, [95, 69]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -114,8 +113,7 @@ SequenceL");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Repeating...
-SequenceX");
+   blk = set_block_ident (blk, "Repeating\nSequenceX");
    blk = set_block_origin (blk, [95, 189]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -155,8 +153,7 @@ SequenceX");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Repeating...
-SequenceY");
+   blk = set_block_ident (blk, "Repeating\nSequenceY");
    blk = set_block_origin (blk, [95, 129]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -166,11 +163,11 @@ SequenceY");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "sensoray626_da");
    ctx = ...
-         [// channel = "[1 2 3]";
-         // board = "1";
-         // reset = "[1]";
-         // sampleTime = "dt";
-         // initValue = "[0]"];
+         ["// channel = ""[1 2 3]""";
+         "// board = ""1""";
+         "// reset = ""[1]""";
+         "// sampleTime = ""dt""";
+         "// initValue = ""[0]"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -217,9 +214,9 @@ SequenceY");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "sensoray626_init");
    ctx = ...
-         [// revA = "0";
-         // board = "1";
-         // slot = "-1"];
+         ["// revA = ""0""";
+         "// board = ""1""";
+         "// slot = ""-1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);

@@ -9,8 +9,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [93, 195, 647, 679]);
-   scsm = set_diagram_name (scsm, "Ports and ...
-Subsystems");
+   scsm = set_diagram_name (scsm, "Ports and \nSubsystems");
 
 endfunction;
 
@@ -21,8 +20,7 @@ function scsm = subsystem_2 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [85, 52, 639, 536]);
-   scsm = set_diagram_name (scsm, "Signal...
-Routing");
+   scsm = set_diagram_name (scsm, "Signal\nRouting");
    blk = instantiate_block ("MUX");
    params = struct();
        params.in = "2";
@@ -34,8 +32,7 @@ Routing");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Bus...
-Creator");
+   blk = set_block_ident (blk, "Bus\nCreator");
    blk = set_block_origin (blk, [40, 430]);
    blk = set_block_size (blk, [5, 38]);
    blk = set_block_theta (blk, 0);
@@ -45,8 +42,8 @@ Creator");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "BusSelector");
    ctx = ...
-         [// OutputSignals = "signal1,signal2";
-         // OutputAsBus = "0"];
+         ["// OutputSignals = ""signal1,signal2""";
+         "// OutputAsBus = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -79,8 +76,7 @@ Creator");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Bus...
-Selector");
+   blk = set_block_ident (blk, "Bus\nSelector");
    blk = set_block_origin (blk, [100, 430]);
    blk = set_block_size (blk, [5, 38]);
    blk = set_block_theta (blk, 0);
@@ -139,8 +135,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Ports and ...
-Subsystems");
+   blk = set_block_ident (blk, "Ports and \nSubsystems");
    blk = set_block_origin (blk, [140, 453]);
    blk = set_block_size (blk, [52, 45]);
    blk = set_block_theta (blk, 0);
@@ -155,8 +150,7 @@ Subsystems");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Signal...
-Routing");
+   blk = set_block_ident (blk, "Signal\nRouting");
    blk = set_block_origin (blk, [30, 453]);
    blk = set_block_size (blk, [52, 45]);
    blk = set_block_theta (blk, 0);

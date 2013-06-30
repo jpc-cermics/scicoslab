@@ -13,11 +13,7 @@ function scsm = subsystem_2 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [269, 98]);
    params = struct();
-       params.txt = "The Fuzzy Control Block takes in the torque and speed requested by the clutch (sink) and calculates ...
-the torque split between the ICE and the Motor. The fuzzy logic algorithm sets a base (optimal) ...
-operating point of the ICE and modifies the actual operating point about the optimal, based on ...
-the actual torque request and the battery State of Charge (SOC). Finally, a torque request is sent to the ...
-ICE and the motor buffers the remaining torque (positive or negative).";
+       params.txt = "The Fuzzy Control Block takes in the torque and speed requested by the clutch (sink) and calculates \nthe torque split between the ICE and the Motor. The fuzzy logic algorithm sets a base (optimal) \noperating point of the ICE and modifies the actual operating point about the optimal, based on \nthe actual torque request and the battery State of Charge (SOC). Finally, a torque request is sent to the \nICE and the motor buffers the remaining torque (positive or negative).";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -36,11 +32,7 @@ function scsm = subsystem_4 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [243, 115]);
    params = struct();
-       params.txt = "This block calls the Fuzzy Controller through the Matlab-Function module. ...
-The Fuzzy Control algorithm is written in MATLAB script. This makes it easy ...
-for the user to edit the fuzzy algorithm and make changes....
-...
-For more information on Matlab-functions, please refer to the MATLAB help files.";
+       params.txt = "This block calls the Fuzzy Controller through the Matlab-Function module. \nThe Fuzzy Control algorithm is written in MATLAB script. This makes it easy \nfor the user to edit the fuzzy algorithm and make changes.\n\nFor more information on Matlab-functions, please refer to the MATLAB help files.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -111,11 +103,11 @@ function scsm = subsystem_3 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "MATLABFcn");
    ctx = ...
-         [// OutputSignalType = "auto";
-         // OutputDimensions = "1";
-         // MATLABFcn = "mfuzzy_emissions(u(1),u(2))";
-         // SampleTime = "-1";
-         // Output1D = "1"];
+         ["// OutputSignalType = ""auto""";
+         "// OutputDimensions = ""1""";
+         "// MATLABFcn = ""mfuzzy_emissions(u(1),u(2))""";
+         "// SampleTime = ""-1""";
+         "// Output1D = ""1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -141,9 +133,7 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "MATLAB Fcn...
-GPS...
-");
+   blk = set_block_ident (blk, "MATLAB Fcn\nGPS\n");
    blk = set_block_origin (blk, [295, 83]);
    blk = set_block_size (blk, [60, 30]);
    blk = set_block_theta (blk, 0);
@@ -175,8 +165,7 @@ GPS...
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "delta ...
-alpha");
+   blk = set_block_ident (blk, "delta \nalpha");
    blk = set_block_origin (blk, [405, 91]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -207,18 +196,7 @@ function scsm = subsystem_6 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [288, 366]);
    params = struct();
-       params.txt = "In this block, inputs to the Fuzzy Logic controller are computed. The Current torque demand on the ICE ...
-and the SoC are input as 2 scaled variables to the fuzzy controller. Both inputs are scaled from 1 to 11....
-...
-For SoC, a value of cs_lo_soc would correspond to 1 and a value of cs_hi_soc would correspond to 11, ...
-linearly interpolating between them....
-...
-For the ICE Torque, any torque demand less than the target ICE torque would scale from 1 to 6. Any torque ...
-demand greater than the target ICE torque would scale from 6 to 11 (the 2 being piecewise linear)....
-...
-...
-...
-";
+       params.txt = "In this block, inputs to the Fuzzy Logic controller are computed. The Current torque demand on the ICE \nand the SoC are input as 2 scaled variables to the fuzzy controller. Both inputs are scaled from 1 to 11.\n\nFor SoC, a value of cs_lo_soc would correspond to 1 and a value of cs_hi_soc would correspond to 11, \nlinearly interpolating between them.\n\nFor the ICE Torque, any torque demand less than the target ICE torque would scale from 1 to 6. Any torque \ndemand greater than the target ICE torque would scale from 6 to 11 (the 2 being piecewise linear).\n\n\n\n";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -242,18 +220,7 @@ demand greater than the target ICE torque would scale from 6 to 11 (the 2 being 
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [288, 177]);
    params = struct();
-       params.txt = "The target (optimal) torque for a particular speed requested from the ICE is calculated using a weighted average of ...
-the efficiency and emissions data for a particular speed in consideration. ...
-...
-The calculation of the target torque involves calculating the minimum of a cost function. The competing quantities ...
-of the cost function include the emissions and fuel economy for all torques at that speed, weighed by their ...
-respective weights. ...
-...
-The relative importance for the competing quantities (weights) are changed during the simulation, ...
-to reflect changes in driving conditions. For example, during a cold start, emissions are given higher priority. Also,...
-if the electric motor has been reaching it''s maximum assist capability in the wake of the torque request not being met,...
-then emissions are sacrificed for higher torque from the ICE....
-";
+       params.txt = "The target (optimal) torque for a particular speed requested from the ICE is calculated using a weighted average of \nthe efficiency and emissions data for a particular speed in consideration. \n\nThe calculation of the target torque involves calculating the minimum of a cost function. The competing quantities \nof the cost function include the emissions and fuel economy for all torques at that speed, weighed by their \nrespective weights. \n\nThe relative importance for the competing quantities (weights) are changed during the simulation, \nto reflect changes in driving conditions. For example, during a cold start, emissions are given higher priority. Also,\nif the electric motor has been reaching it''s maximum assist capability in the wake of the torque request not being met,\nthen emissions are sacrificed for higher torque from the ICE.\n";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -335,7 +302,7 @@ function scsm = subsystem_5 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -353,7 +320,7 @@ function scsm = subsystem_5 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -371,7 +338,7 @@ function scsm = subsystem_5 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -389,7 +356,7 @@ function scsm = subsystem_5 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -407,7 +374,7 @@ function scsm = subsystem_5 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1,-1]";
+       params.sgn = "[ +1, +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -528,11 +495,7 @@ function scsm = subsystem_5 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Current  ...
-Engine speed...
-from <fc>...
-(rad/s)...
-");
+   blk = set_block_ident (blk, "Current  \nEngine speed\nfrom <fc>\n(rad/s)\n");
    blk = set_block_origin (blk, [20, 136]);
    blk = set_block_size (blk, [85, 24]);
    blk = set_block_theta (blk, 0);
@@ -611,11 +574,11 @@ from <fc>...
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "MATLABFcn");
    ctx = ...
-         [// OutputSignalType = "auto";
-         // OutputDimensions = "1";
-         // MATLABFcn = "fuzzy_target_compute_emissions(u(1),u(2),u(3))";
-         // SampleTime = "-1";
-         // Output1D = "1"];
+         ["// OutputSignalType = ""auto""";
+         "// OutputDimensions = ""1""";
+         "// MATLABFcn = ""fuzzy_target_compute_emissions(u(1),u(2),u(3))""";
+         "// SampleTime = ""-1""";
+         "// Output1D = ""1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -641,8 +604,7 @@ from <fc>...
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "MATLAB Fcn...
-Target torque");
+   blk = set_block_ident (blk, "MATLAB Fcn\nTarget torque");
    blk = set_block_origin (blk, [470, 253]);
    blk = set_block_size (blk, [60, 30]);
    blk = set_block_theta (blk, 0);
@@ -652,12 +614,12 @@ Target torque");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Memory");
    ctx = ...
-         [// RTWStateStorageClass = "Auto";
-         // X0 = "0";
-         // LinearizeMemory = "0";
-         // StateMustResolveToSignalObject = "0";
-         // InheritSampleTime = "0";
-         // LinearizeAsDelay = "0"];
+         ["// RTWStateStorageClass = ""Auto""";
+         "// X0 = ""0""";
+         "// LinearizeMemory = ""0""";
+         "// StateMustResolveToSignalObject = ""0""";
+         "// InheritSampleTime = ""0""";
+         "// LinearizeAsDelay = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -706,7 +668,7 @@ Target torque");
    [scsm, block_tag27] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1,-1]";
+       params.sgn = "[ +1, +1, -1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -790,8 +752,7 @@ Target torque");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Relational...
-Operator");
+   blk = set_block_ident (blk, "Relational\nOperator");
    blk = set_block_origin (blk, [795, 260]);
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);
@@ -883,8 +844,7 @@ Operator");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Saturation...
-1-11 ");
+   blk = set_block_ident (blk, "Saturation\n1-11 ");
    blk = set_block_origin (blk, [1025, 258]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -910,7 +870,7 @@ Operator");
    [scsm, block_tag32] = add_block (scsm, blk);
    blk = instantiate_block ("TOWS_c");
    params = struct();
-       params.nz = "inf";
+       params.nz = "%inf";
        params.varnam = "flc_opt_trq";
        params.herit = "1";
    blk = set_block_parameters (blk, params);
@@ -928,7 +888,7 @@ Operator");
    [scsm, block_tag33] = add_block (scsm, blk);
    blk = instantiate_block ("TOWS_c");
    params = struct();
-       params.nz = "inf";
+       params.nz = "%inf";
        params.varnam = "flc_max_trq";
        params.herit = "1";
    blk = set_block_parameters (blk, params);
@@ -982,7 +942,7 @@ Operator");
    [scsm, block_tag36] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1,-1]";
+       params.sgn = "[ +1, +1, -1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -1007,8 +967,7 @@ Operator");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "thermostat...
-setting");
+   blk = set_block_ident (blk, "thermostat\nsetting");
    blk = set_block_origin (blk, [75, 255]);
    blk = set_block_size (blk, [50, 16]);
    blk = set_block_theta (blk, 0);
@@ -1101,8 +1060,7 @@ setting");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [248, 222]);
    params = struct();
-       params.txt = "Motor Max ...
-Torque reached";
+       params.txt = "Motor Max \nTorque reached";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1129,16 +1087,7 @@ function scsm = subsystem_8 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [269, 93]);
    params = struct();
-       params.txt = "OUTPUT SCALING...
-This bock scales the outputs of the controller to match the size of the components....
-The scaling affects the way control signal is fed into the actuators. The scaling is done based ...
-on the membership functions of the Fuzzy Control block. ...
-...
-Here:...
- DELTA ALPHA is scaled from 1 to 11, 1 representing zero torque, 6 representing target Torque ...
-and 11 representing Max ICE torque. (the 2 regions being piecewise linear)....
-...
-";
+       params.txt = "OUTPUT SCALING\nThis bock scales the outputs of the controller to match the size of the components.\nThe scaling affects the way control signal is fed into the actuators. The scaling is done based \non the membership functions of the Fuzzy Control block. \n\nHere:\n DELTA ALPHA is scaled from 1 to 11, 1 representing zero torque, 6 representing target Torque \nand 11 representing Max ICE torque. (the 2 regions being piecewise linear).\n\n";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1187,8 +1136,7 @@ function scsm = subsystem_7 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "delta alpha...
-");
+   blk = set_block_ident (blk, "delta alpha\n");
    blk = set_block_origin (blk, [40, 251]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -1196,7 +1144,7 @@ function scsm = subsystem_7 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1214,7 +1162,7 @@ function scsm = subsystem_7 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1232,7 +1180,7 @@ function scsm = subsystem_7 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1250,7 +1198,7 @@ function scsm = subsystem_7 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1371,8 +1319,7 @@ function scsm = subsystem_7 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "From Input ...
-scaling");
+   blk = set_block_ident (blk, "From Input \nscaling");
    blk = set_block_origin (blk, [30, 338]);
    blk = set_block_size (blk, [60, 30]);
    blk = set_block_theta (blk, 0);
@@ -1396,7 +1343,7 @@ scaling");
    [scsm, block_tag15] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -1412,7 +1359,7 @@ scaling");
    [scsm, block_tag16] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -1428,7 +1375,7 @@ scaling");
    [scsm, block_tag17] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -1444,7 +1391,7 @@ scaling");
    [scsm, block_tag18] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -1528,8 +1475,7 @@ scaling");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Relational...
-Operator");
+   blk = set_block_ident (blk, "Relational\nOperator");
    blk = set_block_origin (blk, [245, 235]);
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);
@@ -1620,8 +1566,7 @@ Operator");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "ICE Torque...
-command");
+   blk = set_block_ident (blk, "ICE Torque\ncommand");
    blk = set_block_origin (blk, [635, 241]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -1677,9 +1622,7 @@ function scsm = subsystem_10 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [243, 105]);
    params = struct();
-       params.txt = "This block scales the battery SOC so as to feed it into the Fuzzy controller....
-1 represents the lower limit of allowable battery SOC while 11 represents the higher...
-limit of allowable battery SOC.";
+       params.txt = "This block scales the battery SOC so as to feed it into the Fuzzy controller.\n1 represents the lower limit of allowable battery SOC while 11 represents the higher\nlimit of allowable battery SOC.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1736,8 +1679,7 @@ function scsm = subsystem_9 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "SOC...
-from <ess>");
+   blk = set_block_ident (blk, "SOC\nfrom <ess>");
    blk = set_block_origin (blk, [150, 212]);
    blk = set_block_size (blk, [60, 34]);
    blk = set_block_theta (blk, 0);
@@ -1755,8 +1697,7 @@ from <ess>");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Saturation...
-1-11");
+   blk = set_block_ident (blk, "Saturation\n1-11");
    blk = set_block_origin (blk, [570, 149]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -1774,8 +1715,7 @@ from <ess>");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "SoC scaling function...
-1-11");
+   blk = set_block_ident (blk, "SoC scaling function\n1-11");
    blk = set_block_origin (blk, [470, 149]);
    blk = set_block_size (blk, [60, 30]);
    blk = set_block_theta (blk, 0);
@@ -1861,9 +1801,7 @@ from <ess>");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [290, 83]);
    params = struct();
-       params.txt = "BASE SOC LIMITS...
-High= 0. 55...
-Low  = 0.45";
+       params.txt = "BASE SOC LIMITS\nHigh= 0. 55\nLow  = 0.45";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1878,10 +1816,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [330, 514, 1212, 912]);
-   scsm = set_diagram_name (scsm, "Fuzzy Logic...
-control strategy...
-with Emissions...
-<cs>");
+   scsm = set_diagram_name (scsm, "Fuzzy Logic\ncontrol strategy\nwith Emissions\n<cs>");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -1905,9 +1840,7 @@ with Emissions...
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "trq and spd req''d...
-into clutch...
-(N*m, rad/s)");
+   blk = set_block_ident (blk, "trq and spd req''d\ninto clutch\n(N*m, rad/s)");
    blk = set_block_origin (blk, [35, 218]);
    blk = set_block_size (blk, [30, 20]);
    blk = set_block_theta (blk, 0);
@@ -2020,7 +1953,7 @@ into clutch...
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("TOWS_c");
    params = struct();
-       params.nz = "inf";
+       params.nz = "%inf";
        params.varnam = "cs_trq_in_r";
        params.herit = "1";
    blk = set_block_parameters (blk, params);
@@ -2038,7 +1971,7 @@ into clutch...
    [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_block ("TOWS_c");
    params = struct();
-       params.nz = "inf";
+       params.nz = "%inf";
        params.varnam = "cs_spd_in_r";
        params.herit = "1";
    blk = set_block_parameters (blk, params);
@@ -2065,10 +1998,7 @@ into clutch...
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "trq and spd...
-req''d from...
-engine...
-(N*m, rad/s)");
+   blk = set_block_ident (blk, "trq and spd\nreq''d from\nengine\n(N*m, rad/s)");
    blk = set_block_origin (blk, [825, 261]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -2117,16 +2047,16 @@ function scsm = subsystem_11 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "");
    ctx = ...
-         [// SystemSampleTime = "-1";
-         // ShowPortLabels = "FromPortIcon";
-         // RTWMemSecDataConstants = "Inherit from model";
-         // GeneratePreprocessorConditionals = "0";
-         // RTWMemSecFuncInitTerm = "Inherit from model";
-         // LibraryVersion = "1.269";
-         // RTWMemSecDataParameters = "Inherit from model";
-         // RTWMemSecDataInternal = "Inherit from model";
-         // FunctionWithSeparateData = "0";
-         // RTWMemSecFuncExecute = "Inherit from model"];
+         ["// SystemSampleTime = ""-1""";
+         "// ShowPortLabels = ""FromPortIcon""";
+         "// RTWMemSecDataConstants = ""Inherit from model""";
+         "// GeneratePreprocessorConditionals = ""0""";
+         "// RTWMemSecFuncInitTerm = ""Inherit from model""";
+         "// LibraryVersion = ""1.269""";
+         "// RTWMemSecDataParameters = ""Inherit from model""";
+         "// RTWMemSecDataInternal = ""Inherit from model""";
+         "// FunctionWithSeparateData = ""0""";
+         "// RTWMemSecFuncExecute = ""Inherit from model"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -2157,7 +2087,7 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "SubSystem");
    ctx = ...
-         [// LibraryVersion = "1.42"];
+         ["// LibraryVersion = ""1.42"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -2215,9 +2145,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "2 axle -->...
-1 driveline...
-converter");
+   blk = set_block_ident (blk, "2 axle -->\n1 driveline\nconverter");
    blk = set_block_origin (blk, [255, 164]);
    blk = set_block_size (blk, [25, 60]);
    blk = set_block_theta (blk, 0);
@@ -2245,16 +2173,16 @@ converter");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "");
    ctx = ...
-         [// SystemSampleTime = "-1";
-         // ShowPortLabels = "none";
-         // RTWMemSecDataConstants = "Inherit from model";
-         // GeneratePreprocessorConditionals = "0";
-         // RTWMemSecFuncInitTerm = "Inherit from model";
-         // LibraryVersion = "1.140";
-         // RTWMemSecDataParameters = "Inherit from model";
-         // RTWMemSecDataInternal = "Inherit from model";
-         // FunctionWithSeparateData = "0";
-         // RTWMemSecFuncExecute = "Inherit from model"];
+         ["// SystemSampleTime = ""-1""";
+         "// ShowPortLabels = ""none""";
+         "// RTWMemSecDataConstants = ""Inherit from model""";
+         "// GeneratePreprocessorConditionals = ""0""";
+         "// RTWMemSecFuncInitTerm = ""Inherit from model""";
+         "// LibraryVersion = ""1.140""";
+         "// RTWMemSecDataParameters = ""Inherit from model""";
+         "// RTWMemSecDataInternal = ""Inherit from model""";
+         "// FunctionWithSeparateData = ""0""";
+         "// RTWMemSecFuncExecute = ""Inherit from model"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 0]);
@@ -2274,16 +2202,16 @@ converter");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "");
    ctx = ...
-         [// SystemSampleTime = "-1";
-         // ShowPortLabels = "FromPortIcon";
-         // RTWMemSecDataConstants = "Inherit from model";
-         // GeneratePreprocessorConditionals = "0";
-         // RTWMemSecFuncInitTerm = "Inherit from model";
-         // LibraryVersion = "1.480";
-         // RTWMemSecDataParameters = "Inherit from model";
-         // RTWMemSecDataInternal = "Inherit from model";
-         // FunctionWithSeparateData = "0";
-         // RTWMemSecFuncExecute = "Inherit from model"];
+         ["// SystemSampleTime = ""-1""";
+         "// ShowPortLabels = ""FromPortIcon""";
+         "// RTWMemSecDataConstants = ""Inherit from model""";
+         "// GeneratePreprocessorConditionals = ""0""";
+         "// RTWMemSecFuncInitTerm = ""Inherit from model""";
+         "// LibraryVersion = ""1.480""";
+         "// RTWMemSecDataParameters = ""Inherit from model""";
+         "// RTWMemSecDataInternal = ""Inherit from model""";
+         "// FunctionWithSeparateData = ""0""";
+         "// RTWMemSecFuncExecute = ""Inherit from model"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -2326,10 +2254,7 @@ converter");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Fuzzy Logic...
-control strategy...
-with Emissions...
-<cs>");
+   blk = set_block_ident (blk, "Fuzzy Logic\ncontrol strategy\nwith Emissions\n<cs>");
    blk = set_block_origin (blk, [475, 311]);
    blk = set_block_size (blk, [50, 36]);
    blk = set_block_theta (blk, 0);
@@ -2382,7 +2307,7 @@ with Emissions...
    [scsm0, block_tag7] = add_block (scsm0, blk0);
    blk0 = instantiate_block ("TOWS_c");
    params = struct();
-       params.nz = "inf";
+       params.nz = "%inf";
        params.varnam = "emis";
        params.herit = "0";
    blk0 = set_block_parameters (blk0, params);
@@ -2411,8 +2336,7 @@ with Emissions...
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "HC, CO,...
-NOx, PM (g/s)");
+   blk = set_block_ident (blk, "HC, CO,\nNOx, PM (g/s)");
    blk = set_block_origin (blk, [710, 286]);
    blk = set_block_size (blk, [50, 16]);
    blk = set_block_theta (blk, 0);
@@ -2455,16 +2379,16 @@ NOx, PM (g/s)");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "");
    ctx = ...
-         [// SystemSampleTime = "-1";
-         // ShowPortLabels = "none";
-         // RTWMemSecDataConstants = "Inherit from model";
-         // GeneratePreprocessorConditionals = "0";
-         // RTWMemSecFuncInitTerm = "Inherit from model";
-         // LibraryVersion = "1.6";
-         // RTWMemSecDataParameters = "Inherit from model";
-         // RTWMemSecDataInternal = "Inherit from model";
-         // FunctionWithSeparateData = "0";
-         // RTWMemSecFuncExecute = "Inherit from model"];
+         ["// SystemSampleTime = ""-1""";
+         "// ShowPortLabels = ""none""";
+         "// RTWMemSecDataConstants = ""Inherit from model""";
+         "// GeneratePreprocessorConditionals = ""0""";
+         "// RTWMemSecFuncInitTerm = ""Inherit from model""";
+         "// LibraryVersion = ""1.6""";
+         "// RTWMemSecDataParameters = ""Inherit from model""";
+         "// RTWMemSecDataInternal = ""Inherit from model""";
+         "// FunctionWithSeparateData = ""0""";
+         "// RTWMemSecFuncExecute = ""Inherit from model"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [0, 1, 0]);
@@ -2498,9 +2422,9 @@ NOx, PM (g/s)");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Clutch");
    ctx = ...
-         [// slip_spd = "vc_launch_spd";
-         // LibraryVersion = "1.102";
-         // maxtrq = "max(fc_max_trq)*fc_trq_scale"];
+         ["// slip_spd = ""vc_launch_spd""";
+         "// LibraryVersion = ""1.102""";
+         "// maxtrq = ""max(fc_max_trq)*fc_trq_scale"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -2591,16 +2515,16 @@ NOx, PM (g/s)");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "");
    ctx = ...
-         [// SystemSampleTime = "-1";
-         // ShowPortLabels = "none";
-         // RTWMemSecDataConstants = "Inherit from model";
-         // GeneratePreprocessorConditionals = "0";
-         // RTWMemSecFuncInitTerm = "Inherit from model";
-         // LibraryVersion = "1.21";
-         // RTWMemSecDataParameters = "Inherit from model";
-         // RTWMemSecDataInternal = "Inherit from model";
-         // FunctionWithSeparateData = "0";
-         // RTWMemSecFuncExecute = "Inherit from model"];
+         ["// SystemSampleTime = ""-1""";
+         "// ShowPortLabels = ""none""";
+         "// RTWMemSecDataConstants = ""Inherit from model""";
+         "// GeneratePreprocessorConditionals = ""0""";
+         "// RTWMemSecFuncInitTerm = ""Inherit from model""";
+         "// LibraryVersion = ""1.21""";
+         "// RTWMemSecDataParameters = ""Inherit from model""";
+         "// RTWMemSecDataInternal = ""Inherit from model""";
+         "// FunctionWithSeparateData = ""0""";
+         "// RTWMemSecFuncExecute = ""Inherit from model"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -2617,8 +2541,7 @@ NOx, PM (g/s)");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "drive cycle...
-<cyc>");
+   blk = set_block_ident (blk, "drive cycle\n<cyc>");
    blk = set_block_origin (blk, [30, 190]);
    blk = set_block_size (blk, [35, 68]);
    blk = set_block_theta (blk, 0);
@@ -2628,16 +2551,16 @@ NOx, PM (g/s)");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "");
    ctx = ...
-         [// SystemSampleTime = "-1";
-         // ShowPortLabels = "none";
-         // RTWMemSecDataConstants = "Inherit from model";
-         // GeneratePreprocessorConditionals = "0";
-         // RTWMemSecFuncInitTerm = "Inherit from model";
-         // LibraryVersion = "3.0132";
-         // RTWMemSecDataParameters = "Inherit from model";
-         // RTWMemSecDataInternal = "Inherit from model";
-         // FunctionWithSeparateData = "0";
-         // RTWMemSecFuncExecute = "Inherit from model"];
+         ["// SystemSampleTime = ""-1""";
+         "// ShowPortLabels = ""none""";
+         "// RTWMemSecDataConstants = ""Inherit from model""";
+         "// GeneratePreprocessorConditionals = ""0""";
+         "// RTWMemSecFuncInitTerm = ""Inherit from model""";
+         "// LibraryVersion = ""3.0132""";
+         "// RTWMemSecDataParameters = ""Inherit from model""";
+         "// RTWMemSecDataInternal = ""Inherit from model""";
+         "// FunctionWithSeparateData = ""0""";
+         "// RTWMemSecFuncExecute = ""Inherit from model"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -2663,8 +2586,7 @@ NOx, PM (g/s)");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "energy...
-storage <ess>");
+   blk = set_block_ident (blk, "energy\nstorage <ess>");
    blk = set_block_origin (blk, [750, 172]);
    blk = set_block_size (blk, [65, 44]);
    blk = set_block_theta (blk, 0);
@@ -2674,16 +2596,16 @@ storage <ess>");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "");
    ctx = ...
-         [// SystemSampleTime = "-1";
-         // ShowPortLabels = "none";
-         // RTWMemSecDataConstants = "Inherit from model";
-         // GeneratePreprocessorConditionals = "0";
-         // RTWMemSecFuncInitTerm = "Inherit from model";
-         // LibraryVersion = "1.56";
-         // RTWMemSecDataParameters = "Inherit from model";
-         // RTWMemSecDataInternal = "Inherit from model";
-         // FunctionWithSeparateData = "0";
-         // RTWMemSecFuncExecute = "Inherit from model"];
+         ["// SystemSampleTime = ""-1""";
+         "// ShowPortLabels = ""none""";
+         "// RTWMemSecDataConstants = ""Inherit from model""";
+         "// GeneratePreprocessorConditionals = ""0""";
+         "// RTWMemSecFuncInitTerm = ""Inherit from model""";
+         "// LibraryVersion = ""1.56""";
+         "// RTWMemSecDataParameters = ""Inherit from model""";
+         "// RTWMemSecDataInternal = ""Inherit from model""";
+         "// FunctionWithSeparateData = ""0""";
+         "// RTWMemSecFuncExecute = ""Inherit from model"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -2716,8 +2638,7 @@ storage <ess>");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "exhaust sys...
-<ex>");
+   blk = set_block_ident (blk, "exhaust sys\n<ex>");
    blk = set_block_origin (blk, [640, 262]);
    blk = set_block_size (blk, [50, 44]);
    blk = set_block_theta (blk, 0);
@@ -2727,16 +2648,16 @@ storage <ess>");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "");
    ctx = ...
-         [// SystemSampleTime = "-1";
-         // ShowPortLabels = "none";
-         // RTWMemSecDataConstants = "Inherit from model";
-         // GeneratePreprocessorConditionals = "0";
-         // RTWMemSecFuncInitTerm = "Inherit from model";
-         // LibraryVersion = "1.102";
-         // RTWMemSecDataParameters = "Inherit from model";
-         // RTWMemSecDataInternal = "Inherit from model";
-         // FunctionWithSeparateData = "0";
-         // RTWMemSecFuncExecute = "Inherit from model"];
+         ["// SystemSampleTime = ""-1""";
+         "// ShowPortLabels = ""none""";
+         "// RTWMemSecDataConstants = ""Inherit from model""";
+         "// GeneratePreprocessorConditionals = ""0""";
+         "// RTWMemSecFuncInitTerm = ""Inherit from model""";
+         "// LibraryVersion = ""1.102""";
+         "// RTWMemSecDataParameters = ""Inherit from model""";
+         "// RTWMemSecDataInternal = ""Inherit from model""";
+         "// FunctionWithSeparateData = ""0""";
+         "// RTWMemSecFuncExecute = ""Inherit from model"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -2788,16 +2709,16 @@ storage <ess>");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "");
    ctx = ...
-         [// SystemSampleTime = "-1";
-         // ShowPortLabels = "none";
-         // RTWMemSecDataConstants = "Inherit from model";
-         // GeneratePreprocessorConditionals = "0";
-         // RTWMemSecFuncInitTerm = "Inherit from model";
-         // LibraryVersion = "3.0447";
-         // RTWMemSecDataParameters = "Inherit from model";
-         // RTWMemSecDataInternal = "Inherit from model";
-         // FunctionWithSeparateData = "0";
-         // RTWMemSecFuncExecute = "Inherit from model"];
+         ["// SystemSampleTime = ""-1""";
+         "// ShowPortLabels = ""none""";
+         "// RTWMemSecDataConstants = ""Inherit from model""";
+         "// GeneratePreprocessorConditionals = ""0""";
+         "// RTWMemSecFuncInitTerm = ""Inherit from model""";
+         "// LibraryVersion = ""3.0447""";
+         "// RTWMemSecDataParameters = ""Inherit from model""";
+         "// RTWMemSecDataInternal = ""Inherit from model""";
+         "// FunctionWithSeparateData = ""0""";
+         "// RTWMemSecFuncExecute = ""Inherit from model"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -2837,9 +2758,7 @@ storage <ess>");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "fuel...
-converter...
- <fc>");
+   blk = set_block_ident (blk, "fuel\nconverter\n <fc>");
    blk = set_block_origin (blk, [545, 304]);
    blk = set_block_size (blk, [70, 50]);
    blk = set_block_theta (blk, 0);
@@ -2849,16 +2768,16 @@ converter...
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "");
    ctx = ...
-         [// SystemSampleTime = "-1";
-         // ShowPortLabels = "none";
-         // RTWMemSecDataConstants = "Inherit from model";
-         // GeneratePreprocessorConditionals = "0";
-         // RTWMemSecFuncInitTerm = "Inherit from model";
-         // LibraryVersion = "1.102";
-         // RTWMemSecDataParameters = "Inherit from model";
-         // RTWMemSecDataInternal = "Inherit from model";
-         // FunctionWithSeparateData = "0";
-         // RTWMemSecFuncExecute = "Inherit from model"];
+         ["// SystemSampleTime = ""-1""";
+         "// ShowPortLabels = ""none""";
+         "// RTWMemSecDataConstants = ""Inherit from model""";
+         "// GeneratePreprocessorConditionals = ""0""";
+         "// RTWMemSecFuncInitTerm = ""Inherit from model""";
+         "// LibraryVersion = ""1.102""";
+         "// RTWMemSecDataParameters = ""Inherit from model""";
+         "// RTWMemSecDataInternal = ""Inherit from model""";
+         "// FunctionWithSeparateData = ""0""";
+         "// RTWMemSecFuncExecute = ""Inherit from model"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -2910,16 +2829,16 @@ converter...
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "");
    ctx = ...
-         [// SystemSampleTime = "-1";
-         // ShowPortLabels = "FromPortIcon";
-         // RTWMemSecDataConstants = "Inherit from model";
-         // GeneratePreprocessorConditionals = "0";
-         // RTWMemSecFuncInitTerm = "Inherit from model";
-         // LibraryVersion = "1.6";
-         // RTWMemSecDataParameters = "Inherit from model";
-         // RTWMemSecDataInternal = "Inherit from model";
-         // FunctionWithSeparateData = "0";
-         // RTWMemSecFuncExecute = "Inherit from model"];
+         ["// SystemSampleTime = ""-1""";
+         "// ShowPortLabels = ""FromPortIcon""";
+         "// RTWMemSecDataConstants = ""Inherit from model""";
+         "// GeneratePreprocessorConditionals = ""0""";
+         "// RTWMemSecFuncInitTerm = ""Inherit from model""";
+         "// LibraryVersion = ""1.6""";
+         "// RTWMemSecDataParameters = ""Inherit from model""";
+         "// RTWMemSecDataInternal = ""Inherit from model""";
+         "// FunctionWithSeparateData = ""0""";
+         "// RTWMemSecFuncExecute = ""Inherit from model"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 0]);
@@ -2938,16 +2857,16 @@ converter...
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "");
    ctx = ...
-         [// SystemSampleTime = "-1";
-         // ShowPortLabels = "none";
-         // RTWMemSecDataConstants = "Inherit from model";
-         // GeneratePreprocessorConditionals = "0";
-         // RTWMemSecFuncInitTerm = "Inherit from model";
-         // LibraryVersion = "1.28";
-         // RTWMemSecDataParameters = "Inherit from model";
-         // RTWMemSecDataInternal = "Inherit from model";
-         // FunctionWithSeparateData = "0";
-         // RTWMemSecFuncExecute = "Inherit from model"];
+         ["// SystemSampleTime = ""-1""";
+         "// ShowPortLabels = ""none""";
+         "// RTWMemSecDataConstants = ""Inherit from model""";
+         "// GeneratePreprocessorConditionals = ""0""";
+         "// RTWMemSecFuncInitTerm = ""Inherit from model""";
+         "// LibraryVersion = ""1.28""";
+         "// RTWMemSecDataParameters = ""Inherit from model""";
+         "// RTWMemSecDataInternal = ""Inherit from model""";
+         "// FunctionWithSeparateData = ""0""";
+         "// RTWMemSecFuncExecute = ""Inherit from model"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -2989,8 +2908,7 @@ converter...
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "motor/...
-controller <mc> par");
+   blk = set_block_ident (blk, "motor/\ncontroller <mc> par");
    blk = set_block_origin (blk, [565, 169]);
    blk = set_block_size (blk, [50, 40]);
    blk = set_block_theta (blk, 0);
@@ -3000,16 +2918,16 @@ controller <mc> par");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "");
    ctx = ...
-         [// SystemSampleTime = "-1";
-         // ShowPortLabels = "none";
-         // RTWMemSecDataConstants = "Inherit from model";
-         // GeneratePreprocessorConditionals = "0";
-         // RTWMemSecFuncInitTerm = "Inherit from model";
-         // LibraryVersion = "1.10";
-         // RTWMemSecDataParameters = "Inherit from model";
-         // RTWMemSecDataInternal = "Inherit from model";
-         // FunctionWithSeparateData = "0";
-         // RTWMemSecFuncExecute = "Inherit from model"];
+         ["// SystemSampleTime = ""-1""";
+         "// ShowPortLabels = ""none""";
+         "// RTWMemSecDataConstants = ""Inherit from model""";
+         "// GeneratePreprocessorConditionals = ""0""";
+         "// RTWMemSecFuncInitTerm = ""Inherit from model""";
+         "// LibraryVersion = ""1.10""";
+         "// RTWMemSecDataParameters = ""Inherit from model""";
+         "// RTWMemSecDataInternal = ""Inherit from model""";
+         "// FunctionWithSeparateData = ""0""";
+         "// RTWMemSecFuncExecute = ""Inherit from model"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -3067,8 +2985,7 @@ controller <mc> par");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "power...
-bus <pb>");
+   blk = set_block_ident (blk, "power\nbus <pb>");
    blk = set_block_origin (blk, [670, 172]);
    blk = set_block_size (blk, [50, 44]);
    blk = set_block_theta (blk, 0);
@@ -3078,16 +2995,16 @@ bus <pb>");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "");
    ctx = ...
-         [// SystemSampleTime = "-1";
-         // ShowPortLabels = "none";
-         // RTWMemSecDataConstants = "Inherit from model";
-         // GeneratePreprocessorConditionals = "0";
-         // RTWMemSecFuncInitTerm = "Inherit from model";
-         // LibraryVersion = "1.102";
-         // RTWMemSecDataParameters = "Inherit from model";
-         // RTWMemSecDataInternal = "Inherit from model";
-         // FunctionWithSeparateData = "0";
-         // RTWMemSecFuncExecute = "Inherit from model"];
+         ["// SystemSampleTime = ""-1""";
+         "// ShowPortLabels = ""none""";
+         "// RTWMemSecDataConstants = ""Inherit from model""";
+         "// GeneratePreprocessorConditionals = ""0""";
+         "// RTWMemSecFuncInitTerm = ""Inherit from model""";
+         "// LibraryVersion = ""1.102""";
+         "// RTWMemSecDataParameters = ""Inherit from model""";
+         "// RTWMemSecDataInternal = ""Inherit from model""";
+         "// FunctionWithSeparateData = ""0""";
+         "// RTWMemSecFuncExecute = ""Inherit from model"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -3145,8 +3062,7 @@ bus <pb>");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "torque...
-coupler <tc>");
+   blk = set_block_ident (blk, "torque\ncoupler <tc>");
    blk = set_block_origin (blk, [490, 175]);
    blk = set_block_size (blk, [40, 48]);
    blk = set_block_theta (blk, 0);
@@ -3167,7 +3083,7 @@ coupler <tc>");
    [scsm0, block_tag25] = add_block (scsm0, blk0);
    blk0 = instantiate_block ("TOWS_c");
    params = struct();
-       params.nz = "inf";
+       params.nz = "%inf";
        params.varnam = "gal";
        params.herit = "0";
    blk0 = set_block_parameters (blk0, params);
@@ -3206,16 +3122,16 @@ coupler <tc>");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "");
    ctx = ...
-         [// SystemSampleTime = "-1";
-         // ShowPortLabels = "none";
-         // RTWMemSecDataConstants = "Inherit from model";
-         // GeneratePreprocessorConditionals = "0";
-         // RTWMemSecFuncInitTerm = "Inherit from model";
-         // LibraryVersion = "1.64";
-         // RTWMemSecDataParameters = "Inherit from model";
-         // RTWMemSecDataInternal = "Inherit from model";
-         // FunctionWithSeparateData = "0";
-         // RTWMemSecFuncExecute = "Inherit from model"];
+         ["// SystemSampleTime = ""-1""";
+         "// ShowPortLabels = ""none""";
+         "// RTWMemSecDataConstants = ""Inherit from model""";
+         "// GeneratePreprocessorConditionals = ""0""";
+         "// RTWMemSecFuncInitTerm = ""Inherit from model""";
+         "// LibraryVersion = ""1.64""";
+         "// RTWMemSecDataParameters = ""Inherit from model""";
+         "// RTWMemSecDataInternal = ""Inherit from model""";
+         "// FunctionWithSeparateData = ""0""";
+         "// RTWMemSecFuncExecute = ""Inherit from model"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -3260,16 +3176,16 @@ coupler <tc>");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "");
    ctx = ...
-         [// SystemSampleTime = "-1";
-         // ShowPortLabels = "none";
-         // RTWMemSecDataConstants = "Inherit from model";
-         // GeneratePreprocessorConditionals = "0";
-         // RTWMemSecFuncInitTerm = "Inherit from model";
-         // LibraryVersion = "1.42";
-         // RTWMemSecDataParameters = "Inherit from model";
-         // RTWMemSecDataInternal = "Inherit from model";
-         // FunctionWithSeparateData = "0";
-         // RTWMemSecFuncExecute = "Inherit from model"];
+         ["// SystemSampleTime = ""-1""";
+         "// ShowPortLabels = ""none""";
+         "// RTWMemSecDataConstants = ""Inherit from model""";
+         "// GeneratePreprocessorConditionals = ""0""";
+         "// RTWMemSecFuncInitTerm = ""Inherit from model""";
+         "// LibraryVersion = ""1.42""";
+         "// RTWMemSecDataParameters = ""Inherit from model""";
+         "// RTWMemSecDataInternal = ""Inherit from model""";
+         "// FunctionWithSeparateData = ""0""";
+         "// RTWMemSecFuncExecute = ""Inherit from model"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -3327,8 +3243,7 @@ coupler <tc>");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "wheel and axle ...
-front/rear <wh>");
+   blk = set_block_ident (blk, "wheel and axle \nfront/rear <wh>");
    blk = set_block_origin (blk, [175, 166]);
    blk = set_block_size (blk, [50, 56]);
    blk = set_block_theta (blk, 0);

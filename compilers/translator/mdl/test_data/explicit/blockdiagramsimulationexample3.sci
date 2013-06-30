@@ -28,7 +28,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1,-1]";
+       params.sgn = "[ +1, -1, -1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -73,15 +73,14 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "input...
-gain");
+   blk = set_block_ident (blk, "input\ngain");
    blk = set_block_origin (blk, [130, 565]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("TOWS_c");
    params = struct();
-       params.nz = "inf";
+       params.nz = "%inf";
        params.varnam = "y";
        params.herit = "1";
    blk = set_block_parameters (blk, params);
@@ -109,9 +108,7 @@ gain");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 1);
-   blk = set_block_ident (blk, "output...
-derivative...
-gain");
+   blk = set_block_ident (blk, "output\nderivative\ngain");
    blk = set_block_origin (blk, [315, 450]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -121,8 +118,8 @@ gain");
        params.x0 = "yd0";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -131,9 +128,7 @@ gain");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "output...
-derivative...
-integrator");
+   blk = set_block_ident (blk, "output\nderivative\nintegrator");
    blk = set_block_origin (blk, [320, 530]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -150,8 +145,7 @@ integrator");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 1);
-   blk = set_block_ident (blk, "output...
-gain");
+   blk = set_block_ident (blk, "output\ngain");
    blk = set_block_origin (blk, [425, 385]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -161,8 +155,8 @@ gain");
        params.x0 = "y0";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -171,15 +165,14 @@ gain");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "output...
-integrator");
+   blk = set_block_ident (blk, "output\nintegrator");
    blk = set_block_origin (blk, [425, 530]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_block ("TOWS_c");
    params = struct();
-       params.nz = "inf";
+       params.nz = "%inf";
        params.varnam = "ys";
        params.herit = "1";
    blk = set_block_parameters (blk, params);
@@ -190,8 +183,7 @@ integrator");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "state space...
-output");
+   blk = set_block_ident (blk, "state space\noutput");
    blk = set_block_origin (blk, [225, 630]);
    blk = set_block_size (blk, [60, 30]);
    blk = set_block_theta (blk, 0);
@@ -211,8 +203,7 @@ output");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "state-space...
-representation");
+   blk = set_block_ident (blk, "state-space\nrepresentation");
    blk = set_block_origin (blk, [135, 628]);
    blk = set_block_size (blk, [60, 34]);
    blk = set_block_theta (blk, 0);
@@ -239,27 +230,7 @@ tol = [ "auto"; "1e-3"; "auto"; "tfinal"; "0"; "ode5"; "auto" ];
 blockdiagramsimulationexample3 = set_solver_parameters (blockdiagramsimulationexample3, tol);
 wks = ...
       ["_final_simulation_time = tfinal";
-      "clear(''all'')...
-close(''all''),clc...
-t = linspace(0, 5, 201);% time [s]...
-dt = t(2) - t(1);% sample period [s]...
-tfinal = max(t);% final time [s]...
-b0 = 2;a0 = 16;a1 = 8;% system 1 model parameters...
-A = [0,1;-a0,-a1];B = [0;b0];C = [1,0];D = 0;...
-y0 = -1;% system 1 initial output...
-yd0 = 8;% system 1 initial output derivative...
-u = cos(5 * t);% system 1 input...
-%b0 = 6; a0 = 81; a1 = 4.5; % system 2 model parameters...
-%A = [0 1;-a0 -a1]; B = [0;b0]; C = [1 0]; D = 0;...
-%y0 = 0; % system 2 initial output...
-%yd0 = 5; % system 2 initial output derivative...
-%u = t; % system 2 input...
-%b0 = 1;a0 = 7; a1 = 8; % system 3 model parameters...
-%A = [0 1;-a0 -a1]; B = [0;b0]; C = [1 0]; D = 0;...
-%y0 = 1; % system 3 initial output...
-%yd0 = 0; % system 3 initial output derivative...
-%u = 17*exp(4*t); % system 3 input...
-u = [t;u]''"];
+      "clear(''all,'', ''close'', ''all,'', ''clc\n\nt'', ''='', ''linspace(0,5,201);'', ''%'', ''time'', ''[s]\ndt'', ''='', ''t(2)'', ''-'', ''t(1);'', ''%'', ''sample'', ''period'', ''[s]\ntfinal'', ''='', ''max(t);'', ''%'', ''final'', ''time'', ''[s]\n\nb0'', ''='', ''2;'', ''a0'', ''='', ''16;'', ''a1'', ''='', ''8;'', ''%'', ''system'', ''1'', ''model'', ''parameters\nA'', ''='', ''[0'', ''1;-a0'', ''-a1];'', ''B'', ''='', ''[0;b0];'', ''C'', ''='', ''[1'', ''0];'', ''D'', ''='', ''0;\ny0'', ''='', ''-1;'', ''%'', ''system'', ''1'', ''initial'', ''output\nyd0'', ''='', ''8;'', ''%'', ''system'', ''1'', ''initial'', ''output'', ''derivative\nu'', ''='', ''cos(5*t);'', ''%'', ''system'', ''1'', ''input\n\n%b0'', ''='', ''6;'', ''a0'', ''='', ''81;'', ''a1'', ''='', ''4.5;'', ''%'', ''system'', ''2'', ''model'', ''parameters\n%A'', ''='', ''[0'', ''1;-a0'', ''-a1];'', ''B'', ''='', ''[0;b0];'', ''C'', ''='', ''[1'', ''0];'', ''D'', ''='', ''0;\n%y0'', ''='', ''0;'', ''%'', ''system'', ''2'', ''initial'', ''output\n%yd0'', ''='', ''5;'', ''%'', ''system'', ''2'', ''initial'', ''output'', ''derivative\n%u'', ''='', ''t;'', ''%'', ''system'', ''2'', ''input\n\n%b0'', ''='', ''1;a0'', ''='', ''7;'', ''a1'', ''='', ''8;'', ''%'', ''system'', ''3'', ''model'', ''parameters\n%A'', ''='', ''[0'', ''1;-a0'', ''-a1];'', ''B'', ''='', ''[0;b0];'', ''C'', ''='', ''[1'', ''0];'', ''D'', ''='', ''0;\n%y0'', ''='', ''1;'', ''%'', ''system'', ''3'', ''initial'', ''output\n%yd0'', ''='', ''0;'', ''%'', ''system'', ''3'', ''initial'', ''output'', ''derivative\n%u'', ''='', ''17*exp(4*t);'', ''%'', ''system'', ''3'', ''input\n\nu'', ''='', ''[t;u]'';'', ''%'', ''input'')"];
 blockdiagramsimulationexample3 = set_model_workspace (blockdiagramsimulationexample3, wks);
 
 blockdiagramsimulationexample3 = evaluate_model (blockdiagramsimulationexample3, %scicos_context);

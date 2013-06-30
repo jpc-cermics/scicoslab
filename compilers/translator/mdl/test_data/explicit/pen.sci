@@ -61,8 +61,7 @@ function scsm = subsystem_0 ()
        params.per = "_final_simulation_time";
        params.N = "15";
        params.heritance = "1";
-       params.nom = "Angle of...
- Pendulum";
+       params.nom = "Angle of\n Pendulum";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -71,8 +70,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Angle of...
- Pendulum");
+   blk = set_block_ident (blk, "Angle of\n Pendulum");
    blk = set_block_origin (blk, [935, 306]);
    blk = set_block_size (blk, [30, 32]);
    blk = set_block_theta (blk, 0);
@@ -88,8 +86,7 @@ function scsm = subsystem_0 ()
        params.per = "_final_simulation_time";
        params.N = "15";
        params.heritance = "1";
-       params.nom = "Angle of...
- Pendulum1";
+       params.nom = "Angle of\n Pendulum1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -98,8 +95,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Angle of...
- Pendulum1");
+   blk = set_block_ident (blk, "Angle of\n Pendulum1");
    blk = set_block_origin (blk, [730, 171]);
    blk = set_block_size (blk, [30, 32]);
    blk = set_block_theta (blk, 0);
@@ -115,8 +111,7 @@ function scsm = subsystem_0 ()
        params.per = "_final_simulation_time";
        params.N = "15";
        params.heritance = "1";
-       params.nom = "Angle of...
-Pedulum";
+       params.nom = "Angle of\nPedulum";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -125,8 +120,7 @@ Pedulum";
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Angle of...
-Pedulum");
+   blk = set_block_ident (blk, "Angle of\nPedulum");
    blk = set_block_origin (blk, [1120, 496]);
    blk = set_block_size (blk, [30, 32]);
    blk = set_block_theta (blk, 0);
@@ -144,8 +138,7 @@ Pedulum");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Applied ...
-Voltage ");
+   blk = set_block_ident (blk, "Applied \nVoltage ");
    blk = set_block_origin (blk, [80, 307]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -163,8 +156,7 @@ Voltage ");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Applied ...
-Voltage 1");
+   blk = set_block_ident (blk, "Applied \nVoltage 1");
    blk = set_block_origin (blk, [30, 497]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -182,8 +174,7 @@ Voltage 1");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Applied ...
-Voltage 2");
+   blk = set_block_ident (blk, "Applied \nVoltage 2");
    blk = set_block_origin (blk, [275, 172]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -212,8 +203,7 @@ Voltage 2");
        params.per = "_final_simulation_time";
        params.N = "15";
        params.heritance = "1";
-       params.nom = "Force applied ...
-to cart";
+       params.nom = "Force applied \nto cart";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -222,8 +212,7 @@ to cart";
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Force applied ...
-to cart");
+   blk = set_block_ident (blk, "Force applied \nto cart");
    blk = set_block_origin (blk, [685, 556]);
    blk = set_block_size (blk, [30, 32]);
    blk = set_block_theta (blk, 0);
@@ -247,7 +236,7 @@ to cart");
    [scsm, block_tag11] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(I / Rw)";
+       params.gain = "diag(I/Rw)";
        params.over = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -257,8 +246,7 @@ to cart");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Inertia...
-Wheel Radius1");
+   blk = set_block_ident (blk, "Inertia\nWheel Radius1");
    blk = set_block_origin (blk, [570, 495]);
    blk = set_block_size (blk, [50, 34]);
    blk = set_block_theta (blk, 0);
@@ -291,9 +279,7 @@ Wheel Radius1");
    blk = instantiate_block ("CLR");
    params = struct();
        params.num = "poly(mtlb_fliplr([(m * l) / k,0]), ""s"", ""coeff"")";
-       params.den = "poly(mtlb_fliplr([1(b * (I + m * l * l) + (m + M) * c) / ......
-                   k(-(M + m) * (m * g * l) + b * c) / k,-b * m * g * l / k]),  ......
-      ""s"", ""coeff"")";
+       params.den = "poly(mtlb_fliplr([1(b * (I + m * l * l) + (m + M) * c) / ...\n                   k(-(M + m) * (m * g * l) + b * c) / k,-b * m * g * l / k]),  ...\n      ""s"", ""coeff"")";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -310,9 +296,7 @@ Wheel Radius1");
    blk = instantiate_block ("CLR");
    params = struct();
        params.num = "poly(mtlb_fliplr([(m * l) / k,0]), ""s"", ""coeff"")";
-       params.den = "poly(mtlb_fliplr([1(b * (I + m * l * l) + (m + M) * c) / ......
-                   k(-(M + m) * (m * g * l) + b * c) / k,-b * m * g * l / k]),  ......
-      ""s"", ""coeff"")";
+       params.den = "poly(mtlb_fliplr([1(b * (I + m * l * l) + (m + M) * c) / ...\n                   k(-(M + m) * (m * g * l) + b * c) / k,-b * m * g * l / k]),  ...\n      ""s"", ""coeff"")";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -321,8 +305,7 @@ Wheel Radius1");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Open Loop Transfer Fcn...
-");
+   blk = set_block_ident (blk, "Open Loop Transfer Fcn\n");
    blk = set_block_origin (blk, [515, 294]);
    blk = set_block_size (blk, [355, 56]);
    blk = set_block_theta (blk, 0);
@@ -339,8 +322,7 @@ Wheel Radius1");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Steady State...
-Response");
+   blk = set_block_ident (blk, "Steady State\nResponse");
    blk = set_block_origin (blk, [155, 299]);
    blk = set_block_size (blk, [280, 46]);
    blk = set_block_theta (blk, 0);
@@ -357,8 +339,7 @@ Response");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Steady State...
-Response1");
+   blk = set_block_ident (blk, "Steady State\nResponse1");
    blk = set_block_origin (blk, [130, 496]);
    blk = set_block_size (blk, [80, 32]);
    blk = set_block_theta (blk, 0);
@@ -366,31 +347,7 @@ Response1");
    blk = instantiate_block ("CLR");
    params = struct();
        params.num = "poly(mtlb_fliplr([K * G * I * m * l / (Rw * k)]), ""s"", ""coeff"")";
-       params.den = "poly(mtlb_fliplr([j * ......
-                   L(j * L / k * c * m + j * L / k * c * M + 3 / 500 * j * ......
-                      L / k * b + j * L / k * b * m * l ^ 2 + B * L + j * R) ......
-                  (j * L / k * b * c + 3 / 500 * j * R / k * b - j * L / k * ......
-                    m ^ 2 * g * l - j * L / k * m * g * l * M + B * L / k * ......
-                    c * m + B * L / k * c * M + 3 / 500 * B * L / k * b + B * ......
-                    L / k * b * m * l ^ 2 + j * R / k * c * m + j * R / k * ......
-                    c * M + B * R + j * R / k * b * m * l ^ 2 + K ^ 2) ......
-                  (3 / 500 * K ^ 2 / k * b + 3 / 500 * B * R / k * b + B * ......
-                    R / k * c * M - B * L / k * m ^ 2 * g * l - j * R / k * ......
-                    m * g * l * M + j * R / k * b * c + B * R / k * b * m * ......
-                    l ^ 2 - j * L * b * m * g * l / k + K ^ 2 / k * c * m - ......
-                    B * L / k * m * g * l * M + B * L / k * b * c + K ^ 2 / ......
-                    k * b * m * l ^ 2 - j * R / k * m ^ 2 * g * l + B * R / ......
-                    k * c * m + K ^ 2 / k * c * M)(-B * R / k * m ^ 2 * g * ......
-                                                    l + B * R / k * b * c - ......
-                                                    B * L * b * m * g * l / ......
-                                                    k + K ^ 2 / k * b * c - ......
-                                                    B * R / k * m * g * l * ......
-                                                    M - K ^ 2 / k * m ^ 2 * ......
-                                                    g * l - j * R * b * m * ......
-                                                    g * l / k - K ^ 2 / k * ......
-                                                    m * g * l * M), ......
-                   -B * R * b * m * g * l / k - K ^ 2 * b * m * g * l / k]),  ......
-      ""s"", ""coeff"")";
+       params.den = "poly(mtlb_fliplr([j * ...\n                   L(j * L / k * c * m + j * L / k * c * M + 3 / 500 * j * ...\n                      L / k * b + j * L / k * b * m * l ^ 2 + B * L + j * R) ...\n                  (j * L / k * b * c + 3 / 500 * j * R / k * b - j * L / k * ...\n                    m ^ 2 * g * l - j * L / k * m * g * l * M + B * L / k * ...\n                    c * m + B * L / k * c * M + 3 / 500 * B * L / k * b + B * ...\n                    L / k * b * m * l ^ 2 + j * R / k * c * m + j * R / k * ...\n                    c * M + B * R + j * R / k * b * m * l ^ 2 + K ^ 2) ...\n                  (3 / 500 * K ^ 2 / k * b + 3 / 500 * B * R / k * b + B * ...\n                    R / k * c * M - B * L / k * m ^ 2 * g * l - j * R / k * ...\n                    m * g * l * M + j * R / k * b * c + B * R / k * b * m * ...\n                    l ^ 2 - j * L * b * m * g * l / k + K ^ 2 / k * c * m - ...\n                    B * L / k * m * g * l * M + B * L / k * b * c + K ^ 2 / ...\n                    k * b * m * l ^ 2 - j * R / k * m ^ 2 * g * l + B * R / ...\n                    k * c * m + K ^ 2 / k * c * M)(-B * R / k * m ^ 2 * g * ...\n                                                    l + B * R / k * b * c - ...\n                                                    B * L * b * m * g * l / ...\n                                                    k + K ^ 2 / k * b * c - ...\n                                                    B * R / k * m * g * l * ...\n                                                    M - K ^ 2 / k * m ^ 2 * ...\n                                                    g * l - j * R * b * m * ...\n                                                    g * l / k - K ^ 2 / k * ...\n                                                    m * g * l * M), ...\n                   -B * R * b * m * g * l / k - K ^ 2 * b * m * g * l / k]),  ...\n      ""s"", ""coeff"")";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -399,8 +356,7 @@ Response1");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Steady State...
-Response2");
+   blk = set_block_ident (blk, "Steady State\nResponse2");
    blk = set_block_origin (blk, [365, 160]);
    blk = set_block_size (blk, [290, 54]);
    blk = set_block_theta (blk, 0);

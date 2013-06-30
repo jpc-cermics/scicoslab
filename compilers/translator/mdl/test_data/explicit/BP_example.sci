@@ -45,7 +45,7 @@ function scsm = subsystem_2 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -124,7 +124,7 @@ function scsm = subsystem_3 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -299,7 +299,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[-1,-1,-1]";
+       params.sgn = "[ -1, -1, -1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -384,18 +384,18 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Integrator");
    ctx = ...
-         [// InitialConditionSource = "internal";
-         // InitialCondition = "0";
-         // ZeroCross = "1";
-         // LowerSaturationLimit = "-inf";
-         // LimitOutput = "0";
-         // UpperSaturationLimit = "inf";
-         // IgnoreLimit = "0";
-         // AbsoluteTolerance = "auto";
-         // ContinuousStateAttributes = "''''";
-         // ShowStatePort = "0";
-         // ShowSaturationPort = "0";
-         // ExternalReset = "either"];
+         ["// InitialConditionSource = ""internal""";
+         "// InitialCondition = ""0""";
+         "// ZeroCross = ""1""";
+         "// LowerSaturationLimit = ""-inf""";
+         "// LimitOutput = ""0""";
+         "// UpperSaturationLimit = ""inf""";
+         "// IgnoreLimit = ""0""";
+         "// AbsoluteTolerance = ""auto""";
+         "// ContinuousStateAttributes = ""''''''''""";
+         "// ShowStatePort = ""0""";
+         "// ShowSaturationPort = ""0""";
+         "// ExternalReset = ""either"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -440,18 +440,18 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Integrator");
    ctx = ...
-         [// InitialConditionSource = "external";
-         // InitialCondition = "0";
-         // ZeroCross = "1";
-         // LowerSaturationLimit = "-inf";
-         // LimitOutput = "0";
-         // UpperSaturationLimit = "inf";
-         // IgnoreLimit = "0";
-         // AbsoluteTolerance = "auto";
-         // ContinuousStateAttributes = "''''";
-         // ShowStatePort = "0";
-         // ShowSaturationPort = "0";
-         // ExternalReset = "either"];
+         ["// InitialConditionSource = ""external""";
+         "// InitialCondition = ""0""";
+         "// ZeroCross = ""1""";
+         "// LowerSaturationLimit = ""-inf""";
+         "// LimitOutput = ""0""";
+         "// UpperSaturationLimit = ""inf""";
+         "// IgnoreLimit = ""0""";
+         "// AbsoluteTolerance = ""auto""";
+         "// ContinuousStateAttributes = ""''''''''""";
+         "// ShowStatePort = ""0""";
+         "// ShowSaturationPort = ""0""";
+         "// ExternalReset = ""either"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -511,8 +511,7 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Math...
-Function");
+   blk = set_block_ident (blk, "Math\nFunction");
    blk = set_block_origin (blk, [140, 167]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -569,7 +568,7 @@ Function");
    [scsm, block_tag20] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -584,7 +583,7 @@ Function");
    [scsm, block_tag21] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -599,7 +598,7 @@ Function");
    [scsm, block_tag22] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -614,7 +613,7 @@ Function");
    [scsm, block_tag23] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1,+1,-1,-1]";
+       params.sgn = "[ +1, +1, +1, -1, -1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -630,7 +629,7 @@ Function");
    [scsm, block_tag24] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -645,7 +644,7 @@ Function");
    [scsm, block_tag25] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1,-1]";
+       params.sgn = "[ +1, +1, -1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -661,7 +660,7 @@ Function");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -799,8 +798,7 @@ Function");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [542, 351]);
    params = struct();
-       params.txt = "Use TH_0 signal to...
-reset both integrators";
+       params.txt = "Use TH_0 signal to\nreset both integrators";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -967,7 +965,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(180 / pi)";
+       params.gain = "diag(180/pi)";
        params.over = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1038,7 +1036,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1081,11 +1079,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [24, 583]);
    params = struct();
-       params.txt = "Model Properties->File->Callbacks...
-PreLoadFcn:...
-    1. Load D, SigD, h, SigH...
-    2. Load m, I, C, KD, Th0, ThBias...
-    3. Load Experimental data";
+       params.txt = "Model Properties->File->Callbacks\nPreLoadFcn:\n    1. Load D, SigD, h, SigH\n    2. Load m, I, C, KD, Th0, ThBias\n    3. Load Experimental data";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1101,11 +1095,7 @@ PreLoadFcn:...
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [400, 574]);
    params = struct();
-       params.txt = "Note: Simulink Parameter Estimation has already been configured...
-for this model. Just click on the Start button on the Estimation tab...
-under the EstimateRun1 node in the Control and Estimation Tool...
-Manager. The initial conditions start near the optimal result so...
-the solution will converge within a few iterations.";
+       params.txt = "Note: Simulink Parameter Estimation has already been configured\nfor this model. Just click on the Start button on the Estimation tab\nunder the EstimateRun1 node in the Control and Estimation Tool\nManager. The initial conditions start near the optimal result so\nthe solution will converge within a few iterations.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1113,10 +1103,7 @@ the solution will converge within a few iterations.";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [395, 39]);
    params = struct();
-       params.txt = "Questions: Matt.Jardin@mathworks.com...
-Matt Jardin...
-Consulting Services Group...
-The MathWorks, Inc.";
+       params.txt = "Questions: Matt.Jardin@mathworks.com\nMatt Jardin\nConsulting Services Group\nThe MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1129,9 +1116,7 @@ tol = [ "1e-6"; "1e-6"; "auto"; "250"; "0"; "ode45"; ".01" ];
 BP_example = set_solver_parameters (BP_example, tol);
 wks = ...
       ["_final_simulation_time = 250";
-      "[D,SigD,h,Sigh] = eval([bdroot,''Params'']);% Pendulum Parameters...
-load([bdroot,''TestObjParams.mat'']);% Test object parameters [m,I,C,KD,Th0,ThBias]...
-load([bdroot,''Data.mat''])"];
+      "[D,SigD,h,Sigh] = eval([bdroot,''Params'']); // Pendulum Parameters\nload([bdroot,''TestObjParams.mat'']); // Test object parameters [m,I,C,KD,Th0,ThBias]\nload([bdroot,''Data.mat''])"];
 BP_example = set_model_workspace (BP_example, wks);
 
 BP_example = evaluate_model (BP_example, %scicos_context);

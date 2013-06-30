@@ -33,8 +33,8 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "xpcany2byte");
    ctx = ...
-         [// byteAlign = "1";
-         // datatypes = "{''double''}"];
+         ["// byteAlign = ""1""";
+         "// datatypes = ""{''''double''''}"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -70,12 +70,12 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "RateTransition");
    ctx = ...
-         [// X0 = "0";
-         // OutPortSampleTime = "-1";
-         // Integrity = "1";
-         // Deterministic = "1";
-         // OutPortSampleTimeOpt = "Specify";
-         // OutPortSampleTimeMultiple = "1"];
+         ["// X0 = ""0""";
+         "// OutPortSampleTime = ""-1""";
+         "// Integrity = ""1""";
+         "// Deterministic = ""1""";
+         "// OutPortSampleTimeOpt = ""Specify""";
+         "// OutPortSampleTimeMultiple = ""1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -111,10 +111,10 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "xpcudpbytesend");
    ctx = ...
-         [// ipPort = "5000";
-         // localPort = "-1";
-         // ipAddress = "132.206.111.72";
-         // sampletime = "0.02"];
+         ["// ipPort = ""5000""";
+         "// localPort = ""-1""";
+         "// ipAddress = ""132.206.111.72""";
+         "// sampletime = ""0.02"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -151,8 +151,7 @@ function scsm = subsystem_2 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [589, 674, 1295, 1051]);
-   scsm = set_diagram_name (scsm, "Trigger Data...
-Acquisition");
+   scsm = set_diagram_name (scsm, "Trigger Data\nAcquisition");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -297,12 +296,12 @@ Acquisition");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Memory");
    ctx = ...
-         [// RTWStateStorageClass = "Auto";
-         // X0 = "0";
-         // LinearizeMemory = "0";
-         // StateMustResolveToSignalObject = "0";
-         // InheritSampleTime = "1";
-         // LinearizeAsDelay = "0"];
+         ["// RTWStateStorageClass = ""Auto""";
+         "// X0 = ""0""";
+         "// LinearizeMemory = ""0""";
+         "// StateMustResolveToSignalObject = ""0""";
+         "// InheritSampleTime = ""1""";
+         "// LinearizeAsDelay = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -337,18 +336,18 @@ Acquisition");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "N-Sample Switch");
    ctx = ...
-         [// SystemSampleTime = "-1";
-         // ShowPortLabels = "FromPortIcon";
-         // RTWMemSecDataConstants = "Inherit from model";
-         // RTWMemSecFuncInitTerm = "Inherit from model";
-         // TriggerType = "Rising edge";
-         // N = "1000";
-         // Ts = "0.001";
-         // RTWMemSecDataParameters = "Inherit from model";
-         // RTWMemSecDataInternal = "Inherit from model";
-         // reset = "1";
-         // FunctionWithSeparateData = "0";
-         // RTWMemSecFuncExecute = "Inherit from model"];
+         ["// SystemSampleTime = ""-1""";
+         "// ShowPortLabels = ""FromPortIcon""";
+         "// RTWMemSecDataConstants = ""Inherit from model""";
+         "// RTWMemSecFuncInitTerm = ""Inherit from model""";
+         "// TriggerType = ""Rising edge""";
+         "// N = ""1000""";
+         "// Ts = ""0.001""";
+         "// RTWMemSecDataParameters = ""Inherit from model""";
+         "// RTWMemSecDataInternal = ""Inherit from model""";
+         "// reset = ""1""";
+         "// FunctionWithSeparateData = ""0""";
+         "// RTWMemSecFuncExecute = ""Inherit from model"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -392,8 +391,7 @@ Acquisition");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "N-Sample...
-Switch");
+   blk = set_block_ident (blk, "N-Sample\nSwitch");
    blk = set_block_origin (blk, [220, 155]);
    blk = set_block_size (blk, [45, 44]);
    blk = set_block_theta (blk, 0);
@@ -403,13 +401,13 @@ Switch");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "docbpcimdda0616");
    ctx = ...
-         [// channel = "[3 4]";
-         // port = "A";
-         // sampletime = "0.001";
-         // slot = "-1";
-         // chip = "1";
-         // reset = "[1]";
-         // initValue = "[0]"];
+         ["// channel = ""[3 4]""";
+         "// port = ""A""";
+         "// sampletime = ""0.001""";
+         "// slot = ""-1""";
+         "// chip = ""1""";
+         "// reset = ""[1]""";
+         "// initValue = ""[0]"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -444,7 +442,7 @@ Switch");
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 1]);
@@ -491,9 +489,7 @@ Switch");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [370, 272]);
    params = struct();
-       params.txt = "A 500Hz ""heartbeat"" needs to be sent to the CTRL Assert...
-input of the LOGIC MODULE so that the hydraulic forward...
-flow may be turned on.";
+       params.txt = "A 500Hz ""heartbeat"" needs to be sent to the CTRL Assert\ninput of the LOGIC MODULE so that the hydraulic forward\nflow may be turned on.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -516,7 +512,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("TOWS_c");
    params = struct();
-       params.nz = "inf";
+       params.nz = "%inf";
        params.varnam = "Sink";
        params.herit = "1";
    blk = set_block_parameters (blk, params);
@@ -553,8 +549,8 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Width");
    ctx = ...
-         [// DataType = "double";
-         // OutDataTypeMode = "Choose intrinsic data type"];
+         ["// DataType = ""double""";
+         "// OutDataTypeMode = ""Choose intrinsic data type"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -580,8 +576,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Buffer...
-Width");
+   blk = set_block_ident (blk, "Buffer\nWidth");
    blk = set_block_origin (blk, [140, 374]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -738,11 +733,11 @@ Width");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "adcbpcimdas160216");
    ctx = ...
-         [// channel = "6";
-         // mux = "Differential (8 channels)";
-         // range = "+-10V";
-         // sampletime = "0.001";
-         // slot = "-1"];
+         ["// channel = ""6""";
+         "// mux = ""Differential (8 channels)""";
+         "// range = ""+-10V""";
+         "// sampletime = ""0.001""";
+         "// slot = ""-1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -804,12 +799,12 @@ Width");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "dacbpcidda0616");
    ctx = ...
-         [// channel = "[1,2]";
-         // pci_dev = "-1";
-         // range = "[-10 -10]";
-         // sampletime = "0.001";
-         // reset = "[1]";
-         // initValue = "[0]"];
+         ["// channel = ""[1,2]""";
+         "// pci_dev = ""-1""";
+         "// range = ""[-10 -10]""";
+         "// sampletime = ""0.001""";
+         "// reset = ""[1]""";
+         "// initValue = ""[0]"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -847,11 +842,11 @@ Width");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "dicbpcimdda0616");
    ctx = ...
-         [// channel = "[4]";
-         // port = "B";
-         // sampletime = "0.001";
-         // slot = "-1";
-         // chip = "1"];
+         ["// channel = ""[4]""";
+         "// port = ""B""";
+         "// sampletime = ""0.001""";
+         "// slot = ""-1""";
+         "// chip = ""1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -875,7 +870,7 @@ Width");
    [scsm, block_tag14] = add_block (scsm, blk);
    blk = instantiate_block ("TOWS_c");
    params = struct();
-       params.nz = "inf";
+       params.nz = "%inf";
        params.varnam = "Sink1";
        params.herit = "1";
    blk = set_block_parameters (blk, params);
@@ -912,34 +907,34 @@ Width");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "xpcscopeblock");
    ctx = ...
-         [// SystemSampleTime = "-1";
-         // grid = "1";
-         // ShowPortLabels = "FromPortIcon";
-         // RTWMemSecDataConstants = "Inherit from model";
-         // viewmode = "Graphical sliding";
-         // filename = "data.dat";
-         // triggermode = "FreeRun";
-         // ylimits = "[-1,1]";
-         // mode = "Lazy";
-         // triggerlevel = "0.0";
-         // RTWMemSecFuncInitTerm = "Inherit from model";
-         // interleave = "10";
-         // triggerslope = "Either";
-         // triggerscope = "1";
-         // RTWMemSecDataParameters = "Inherit from model";
-         // writesize = "512";
-         // RTWMemSecDataInternal = "Inherit from model";
-         // triggersample = "0";
-         // triggersignal = "1";
-         // autostart = "1";
-         // autorestart = "0";
-         // FunctionWithSeparateData = "0";
-         // RTWMemSecFuncExecute = "Inherit from model";
-         // scopetype = "Target";
-         // noprepostsamples = "0";
-         // scopeno = "1";
-         // formatstr = "''%15.6f''";
-         // nosamples = "2000"];
+         ["// SystemSampleTime = ""-1""";
+         "// grid = ""1""";
+         "// ShowPortLabels = ""FromPortIcon""";
+         "// RTWMemSecDataConstants = ""Inherit from model""";
+         "// viewmode = ""Graphical sliding""";
+         "// filename = ""data.dat""";
+         "// triggermode = ""FreeRun""";
+         "// ylimits = ""[-1,1]""";
+         "// mode = ""Lazy""";
+         "// triggerlevel = ""0.0""";
+         "// RTWMemSecFuncInitTerm = ""Inherit from model""";
+         "// interleave = ""10""";
+         "// triggerslope = ""Either""";
+         "// triggerscope = ""1""";
+         "// RTWMemSecDataParameters = ""Inherit from model""";
+         "// writesize = ""512""";
+         "// RTWMemSecDataInternal = ""Inherit from model""";
+         "// triggersample = ""0""";
+         "// triggersignal = ""1""";
+         "// autostart = ""1""";
+         "// autorestart = ""0""";
+         "// FunctionWithSeparateData = ""0""";
+         "// RTWMemSecFuncExecute = ""Inherit from model""";
+         "// scopetype = ""Target""";
+         "// noprepostsamples = ""0""";
+         "// scopeno = ""1""";
+         "// formatstr = ""''''%15.6f''''""";
+         "// nosamples = ""2000"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -968,8 +963,8 @@ Width");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// Parameters = "16000";
-         // FunctionName = "Sfun_ArrayBuffer"];
+         ["// Parameters = ""16000""";
+         "// FunctionName = ""Sfun_ArrayBuffer"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1056,8 +1051,7 @@ Width");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Trigger Data...
-Acquisition");
+   blk = set_block_ident (blk, "Trigger Data\nAcquisition");
    blk = set_block_origin (blk, [190, 82]);
    blk = set_block_size (blk, [40, 84]);
    blk = set_block_theta (blk, 0);
@@ -1066,7 +1060,7 @@ Acquisition");
    [scsm, block_tag20] = add_block (scsm, blk);
    blk = instantiate_block ("TOWS_c");
    params = struct();
-       params.nz = "inf";
+       params.nz = "%inf";
        params.varnam = "Sink2";
        params.herit = "1";
    blk = set_block_parameters (blk, params);
@@ -1107,9 +1101,7 @@ Acquisition");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [184, 468]);
    params = struct();
-       params.txt = "NumActuators: {1,2}...
-Informs the experimental GUI of the number...
-of actuators used in this model,";
+       params.txt = "NumActuators: {1,2}\nInforms the experimental GUI of the number\nof actuators used in this model,";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1117,14 +1109,7 @@ of actuators used in this model,";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [266, 109]);
    params = struct();
-       params.txt = "1. The start of data acquisition is hardware triggered. 217W-SPASTIC raises the...
-Sample_Trigger line. RENSAW, which is running this model, then pulses a...
-digital I/O line which is connected to the EXT TRIG input of each data acquisition...
-card....
-...
-2. This subsystem also drives the CRTL Assert input of the LOGIC MODULE so that...
-the hydraulic forward flow may be activated. Should RENSHAW stop running, thereby...
-failing to output this signal, the LOGIC MODULE will stop forward flow.";
+       params.txt = "1. The start of data acquisition is hardware triggered. 217W-SPASTIC raises the\nSample_Trigger line. RENSAW, which is running this model, then pulses a\ndigital I/O line which is connected to the EXT TRIG input of each data acquisition\ncard.\n\n2. This subsystem also drives the CRTL Assert input of the LOGIC MODULE so that\nthe hydraulic forward flow may be activated. Should RENSHAW stop running, thereby\nfailing to output this signal, the LOGIC MODULE will stop forward flow.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1132,12 +1117,7 @@ failing to output this signal, the LOGIC MODULE will stop forward flow.";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [271, -1]);
    params = struct();
-       params.txt = "This subsystem sends data to TWITCH which is the computer that provides...
-visual feedback to subjects, To send several signals to TWITCH multiplex...
-them first. On TWITCH you will have to modify a base S-function,...
-UDP_plot.m, so that it processes this data and plots it in a desired way....
-THE BLOCKS RELATING TO SUBJECT FEEDBACK MAY BE DELETED...
-IF NOT BEING USED.";
+       params.txt = "This subsystem sends data to TWITCH which is the computer that provides\nvisual feedback to subjects, To send several signals to TWITCH multiplex\nthem first. On TWITCH you will have to modify a base S-function,\nUDP_plot.m, so that it processes this data and plots it in a desired way.\nTHE BLOCKS RELATING TO SUBJECT FEEDBACK MAY BE DELETED\nIF NOT BEING USED.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1145,17 +1125,7 @@ IF NOT BEING USED.";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [541, 344]);
    params = struct();
-       params.txt = "Sfun_ArrayBuffer sets up storage on RENSHAW. The size of the...
-storage space may be changed dynamically at runtime and does not...
-require re-building the model....
-...
-Originally, the array buffer was used to hold an actuato''s stimulation profile....
-Today, we typically have the model compute the subject perturbation. None...
-the less, the array buffer is useful if you needed to implement an arbitrary...
-function generator....
-...
-See S:\Biomed\REKLAB\REKLAB_Programs\Experiments\MATLAB_aux\...
-Sfun_ArrayBuffer.c for information on this block.";
+       params.txt = "Sfun_ArrayBuffer sets up storage on RENSHAW. The size of the\nstorage space may be changed dynamically at runtime and does not\nrequire re-building the model.\n\nOriginally, the array buffer was used to hold an actuato''s stimulation profile.\nToday, we typically have the model compute the subject perturbation. None\nthe less, the array buffer is useful if you needed to implement an arbitrary\nfunction generator.\n\nSee S:\Biomed\REKLAB\REKLAB_Programs\Experiments\MATLAB_aux\\nSfun_ArrayBuffer.c for information on this block.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1163,8 +1133,7 @@ Sfun_ArrayBuffer.c for information on this block.";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [117, 956]);
    params = struct();
-       params.txt = "Do not change the name of any block. The names are hard coded in the experimental GUI....
-Blocks that may be deleted are so identified.";
+       params.txt = "Do not change the name of any block. The names are hard coded in the experimental GUI.\nBlocks that may be deleted are so identified.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1172,8 +1141,7 @@ Blocks that may be deleted are so identified.";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [425, 781]);
    params = struct();
-       params.txt = "Build your controller here by adding blocks to process...
-analog inputs to create analog outputs.";
+       params.txt = "Build your controller here by adding blocks to process\nanalog inputs to create analog outputs.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1181,8 +1149,7 @@ analog inputs to create analog outputs.";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [683, 148]);
    params = struct();
-       params.txt = "3. FwdFlow_Use specifies whether the model makes use of the hydraulic lines....
-Set it to 0 if not used; otherwise set it to 1";
+       params.txt = "3. FwdFlow_Use specifies whether the model makes use of the hydraulic lines.\nSet it to 0 if not used; otherwise set it to 1";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1190,10 +1157,7 @@ Set it to 0 if not used; otherwise set it to 1";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [315, -116]);
    params = struct();
-       params.txt = "FwdFlow_Stat indicates whether...
-the flow is on or off...
-1 = flow off...
-0 = flow on or no power to logic module";
+       params.txt = "FwdFlow_Stat indicates whether\nthe flow is on or off\n1 = flow off\n0 = flow on or no power to logic module";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1201,11 +1165,11 @@ the flow is on or off...
 
 endfunction;
 basemodel = subsystem_0 ();
-basemodel = set_final_time (basemodel, "inf");
-tol = [ "auto"; "1e-3"; "auto"; "inf"; "0"; "ode5"; "auto" ];
+basemodel = set_final_time (basemodel, "%inf");
+tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode5"; "auto" ];
 basemodel = set_solver_parameters (basemodel, tol);
 wks = ...
-      ["_final_simulation_time = inf"];
+      ["_final_simulation_time = %inf"];
 basemodel = set_model_workspace (basemodel, wks);
 
 basemodel = evaluate_model (basemodel, %scicos_context);

@@ -52,8 +52,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "...
-");
+   blk = set_block_ident (blk, "\n");
    blk = set_block_origin (blk, [95, 177]);
    blk = set_block_size (blk, [30, 36]);
    blk = set_block_theta (blk, 0);
@@ -63,10 +62,10 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "ToFile");
    ctx = ...
-         [// MatrixName = "ans";
-         // SampleTime = "-1";
-         // Filename = "D";
-         // Decimation = "1"];
+         ["// MatrixName = ""ans""";
+         "// SampleTime = ""-1""";
+         "// Filename = ""D""";
+         "// Decimation = ""1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -125,10 +124,10 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "ToFile");
    ctx = ...
-         [// MatrixName = "ans";
-         // SampleTime = "-1";
-         // Filename = "E";
-         // Decimation = "1"];
+         ["// MatrixName = ""ans""";
+         "// SampleTime = ""-1""";
+         "// Filename = ""E""";
+         "// Decimation = ""1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -164,8 +163,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Expansion...
-valve(NE)");
+   blk = set_block_ident (blk, "Expansion\nvalve(NE)");
    blk = set_block_origin (blk, [425, 178]);
    blk = set_block_size (blk, [70, 34]);
    blk = set_block_theta (blk, 0);
@@ -227,10 +225,10 @@ valve(NE)");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "ToFile");
    ctx = ...
-         [// MatrixName = "ans";
-         // SampleTime = "-1";
-         // Filename = "Y";
-         // Decimation = "1"];
+         ["// MatrixName = ""ans""";
+         "// SampleTime = ""-1""";
+         "// Filename = ""Y""";
+         "// Decimation = ""1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -358,8 +356,7 @@ valve(NE)");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Servomotor...
-EHSL");
+   blk = set_block_ident (blk, "Servomotor\nEHSL");
    blk = set_block_origin (blk, [340, 177]);
    blk = set_block_size (blk, [60, 36]);
    blk = set_block_theta (blk, 0);
@@ -376,8 +373,7 @@ EHSL");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Steam boiler...
-");
+   blk = set_block_ident (blk, "Steam boiler\n");
    blk = set_block_origin (blk, [515, 170]);
    blk = set_block_size (blk, [105, 50]);
    blk = set_block_theta (blk, 0);
@@ -421,7 +417,7 @@ EHSL");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -438,7 +434,7 @@ EHSL");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -454,7 +450,7 @@ EHSL");
    [scsm, block_tag24] = add_block (scsm, blk);
    blk = instantiate_block ("TOWS_c");
    params = struct();
-       params.nz = "inf";
+       params.nz = "%inf";
        params.varnam = "time";
        params.herit = "1";
    blk = set_block_parameters (blk, params);
@@ -483,8 +479,7 @@ EHSL");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Transport...
-Delay");
+   blk = set_block_ident (blk, "Transport\nDelay");
    blk = set_block_origin (blk, [640, 180]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);

@@ -67,8 +67,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Invert...
-Mirror Control");
+   blk = set_block_ident (blk, "Invert\nMirror Control");
    blk = set_block_origin (blk, [130, 302]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -103,8 +102,7 @@ Mirror Control");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Reaction Cancellation Plant...
-State-Space");
+   blk = set_block_ident (blk, "Reaction Cancellation Plant\nState-Space");
    blk = set_block_origin (blk, [385, 327]);
    blk = set_block_size (blk, [105, 70]);
    blk = set_block_theta (blk, 0);
@@ -156,7 +154,7 @@ State-Space");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[-1,+1]";
+       params.sgn = "[ -1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);

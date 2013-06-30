@@ -54,8 +54,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "From...
-Workspace");
+   blk = set_block_ident (blk, "From\nWorkspace");
    blk = set_block_origin (blk, [15, 304]);
    blk = set_block_size (blk, [65, 24]);
    blk = set_block_theta (blk, 0);
@@ -106,7 +105,7 @@ Workspace");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -123,7 +122,7 @@ Workspace");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -139,7 +138,7 @@ Workspace");
    [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_block ("TOWS_c");
    params = struct();
-       params.nz = "inf";
+       params.nz = "%inf";
        params.varnam = "pcm_out";
        params.herit = "1";
    blk = set_block_parameters (blk, params);
@@ -160,9 +159,9 @@ Workspace");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Uniform Encoder");
    ctx = ...
-         [// bits = "8";
-         // peak = "2";
-         // otype = "Unsigned integer"];
+         ["// bits = ""8""";
+         "// peak = ""2""";
+         "// otype = ""Unsigned integer"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -188,8 +187,7 @@ Workspace");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Uniform...
-Encoder");
+   blk = set_block_ident (blk, "Uniform\nEncoder");
    blk = set_block_origin (blk, [220, 375]);
    blk = set_block_size (blk, [70, 42]);
    blk = set_block_theta (blk, 0);
@@ -237,8 +235,7 @@ tol = [ "auto"; "1e-3"; "auto"; "4"; "0"; "VariableStepDiscrete"; "0.00009" ];
 DPCM_mod2 = set_solver_parameters (DPCM_mod2, tol);
 wks = ...
       ["_final_simulation_time = 4";
-      "t = 0: 0.000186: (length(Microfono) - 1) * 0.000186;...
-t = t''"];
+      "t = 0: 0.000186: (length(Microfono) - 1) * 0.000186;\nt = t''"];
 DPCM_mod2 = set_model_workspace (DPCM_mod2, wks);
 
 DPCM_mod2 = evaluate_model (DPCM_mod2, %scicos_context);

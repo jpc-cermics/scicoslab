@@ -9,8 +9,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [154, 493, 427, 618]);
-   scsm = set_diagram_name (scsm, "Abs...
-Output Reset");
+   scsm = set_diagram_name (scsm, "Abs\nOutput Reset");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -34,9 +33,9 @@ Output Reset");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "EnablePort");
    ctx = ...
-         [// ZeroCross = "1";
-         // StatesWhenEnabling = "reset";
-         // ShowOutputPort = "0"];
+         ["// ZeroCross = ""1""";
+         "// StatesWhenEnabling = ""reset""";
+         "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -101,19 +100,16 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "CMBlock");
    ctx = ...
-         [// Frame = "on";
-         // ShowPortLabels = "on";
-         // TagMaxNumber = "20";
-         // DisplayStringWithTags = "Model Description:...
--------------------...
-...
-%<Description>";
-         // MaskDisplayString = "Model Description:\n-------------------\n\nEnabled Subsystem Demonstration\n\nThis demonstration shows what happens when a sign wave is fed into an \nenabled subsystem.  After running the simulation, the scope shows three\nplots.  \n\nThe first of these plots shows the original sine wave and the absolute \nvalue of the original sine wave offset by two.  The absolute value of the sine\nwave is only shown when the subsystem is enabled.  This occurs between\n0 and 2.5 seconds and 5 and 7.5 seconds.  When the subsystem is not\nenabled then the output of the subsystem is reset to 0.  The value of 0 is\ndetermined by the initial condition of the outport. You can see when \nthe subsysytem is enabled by looking at the second plot.  A value of 1 \nindicates that it is enabled.\n\nThe second plot shows the original value of the enable signal.  If the signal\nis towards the top of the plot then the subsystem related to the first plot\nis enabled.  If the signal is towards the bottom of the plot then the\nsubsystem related to the third plot is enabled.  The difference on when the\nsubsystems are enabled is caused by the logical NOT block.\n\nThe third plot shows the original sine wave and the saturation limited sine \nwave offset by two.  The saturated value of the sine wave is only shown when \nthe subsystem is enabled.  This occurs between 2.5 and 5 seconds and 7.5\nand 10 seconds.\n\n";
-         // HorizontalTextAlignment = "Left";
-         // LeftAlignmentValue = "0.02";
-         // BlockCM = "None";
-         // SourceBlockDiagram = "enablesub";
-         // InitialBlockCM = "none"];
+         ["// Frame = ""on""";
+         "// ShowPortLabels = ""on""";
+         "// TagMaxNumber = ""20""";
+         "// DisplayStringWithTags = ""Model Description:\n-------------------\n\n%<Description>""";
+         "// MaskDisplayString = ""Model Description:\n-------------------\n\nEnabled Subsystem Demonstration\n\nThis demonstration shows what happens when a sign wave is fed into an \nenabled subsystem.  After running the simulation, the scope shows three\nplots.  \n\nThe first of these plots shows the original sine wave and the absolute \nvalue of the original sine wave offset by two.  The absolute value of the sine\nwave is only shown when the subsystem is enabled.  This occurs between\n0 and 2.5 seconds and 5 and 7.5 seconds.  When the subsystem is not\nenabled then the output of the subsystem is reset to 0.  The value of 0 is\ndetermined by the initial condition of the outport. You can see when \nthe subsysytem is enabled by looking at the second plot.  A value of 1 \nindicates that it is enabled.\n\nThe second plot shows the original value of the enable signal.  If the signal\nis towards the top of the plot then the subsystem related to the first plot\nis enabled.  If the signal is towards the bottom of the plot then the\nsubsystem related to the third plot is enabled.  The difference on when the\nsubsystems are enabled is caused by the logical NOT block.\n\nThe third plot shows the original sine wave and the saturation limited sine \nwave offset by two.  The saturated value of the sine wave is only shown when \nthe subsystem is enabled.  This occurs between 2.5 and 5 seconds and 7.5\nand 10 seconds.\n\n""";
+         "// HorizontalTextAlignment = ""Left""";
+         "// LeftAlignmentValue = ""0.02""";
+         "// BlockCM = ""None""";
+         "// SourceBlockDiagram = ""enablesub""";
+         "// InitialBlockCM = ""none"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -137,8 +133,7 @@ function scsm = subsystem_3 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [148, 182, 415, 317]);
-   scsm = set_diagram_name (scsm, "Saturation between -0.75 and 0.75...
-Output held");
+   scsm = set_diagram_name (scsm, "Saturation between -0.75 and 0.75\nOutput held");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -162,9 +157,9 @@ Output held");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "EnablePort");
    ctx = ...
-         [// ZeroCross = "1";
-         // StatesWhenEnabling = "held";
-         // ShowOutputPort = "0"];
+         ["// ZeroCross = ""1""";
+         "// StatesWhenEnabling = ""held""";
+         "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -249,8 +244,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Abs...
-Output Reset");
+   blk = set_block_ident (blk, "Abs\nOutput Reset");
    blk = set_block_origin (blk, [265, 220]);
    blk = set_block_size (blk, [80, 38]);
    blk = set_block_theta (blk, 0);
@@ -445,8 +439,7 @@ Output Reset");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Saturation between -0.75 and 0.75...
-Output held");
+   blk = set_block_ident (blk, "Saturation between -0.75 and 0.75\nOutput held");
    blk = set_block_origin (blk, [265, 98]);
    blk = set_block_size (blk, [80, 42]);
    blk = set_block_theta (blk, 0);
@@ -498,7 +491,7 @@ Output held");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -515,7 +508,7 @@ Output held");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);

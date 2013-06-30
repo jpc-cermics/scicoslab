@@ -91,8 +91,7 @@ function scsm = subsystem_0 ()
        params.per = "_final_simulation_time";
        params.N = "15";
        params.heritance = "1";
-       params.nom = "Commande...
-(retour d''état)";
+       params.nom = "Commande\n(retour d''état)";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [0, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -101,8 +100,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 1);
-   blk = set_block_ident (blk, "Commande...
-(retour d''état)");
+   blk = set_block_ident (blk, "Commande\n(retour d''état)");
    blk = set_block_origin (blk, [135, 109]);
    blk = set_block_size (blk, [30, 32]);
    blk = set_block_theta (blk, 0);
@@ -144,9 +142,7 @@ function scsm = subsystem_0 ()
        params.per = "_final_simulation_time";
        params.N = "15";
        params.heritance = "1";
-       params.nom = "Comparaison...
-réel-estimé...
-(position et angle)";
+       params.nom = "Comparaison\nréel-estimé\n(position et angle)";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [0.501961, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -155,9 +151,7 @@ réel-estimé...
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Comparaison...
-réel-estimé...
-(position et angle)");
+   blk = set_block_ident (blk, "Comparaison\nréel-estimé\n(position et angle)");
    blk = set_block_origin (blk, [765, 191]);
    blk = set_block_size (blk, [35, 73]);
    blk = set_block_theta (blk, 0);
@@ -167,8 +161,8 @@ réel-estimé...
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Coulombic and Viscous Friction");
    ctx = ...
-         [// gain = "0";
-         // offset = "2.5"];
+         ["// gain = ""0""";
+         "// offset = ""2.5"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -194,8 +188,7 @@ réel-estimé...
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 1);
-   blk = set_block_ident (blk, "Coulomb &...
-Viscous Friction");
+   blk = set_block_ident (blk, "Coulomb &\nViscous Friction");
    blk = set_block_origin (blk, [560, 495]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -291,8 +284,7 @@ Viscous Friction");
        params.per = "_final_simulation_time";
        params.N = "15";
        params.heritance = "1";
-       params.nom = "Etat discret...
-estimé";
+       params.nom = "Etat discret\nestimé";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [0, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -301,8 +293,7 @@ estimé";
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Etat discret...
-estimé");
+   blk = set_block_ident (blk, "Etat discret\nestimé");
    blk = set_block_origin (blk, [745, 54]);
    blk = set_block_size (blk, [30, 82]);
    blk = set_block_theta (blk, 0);
@@ -319,8 +310,7 @@ estimé");
        params.per = "_final_simulation_time";
        params.N = "15";
        params.heritance = "1";
-       params.nom = "Etat discret...
-réel";
+       params.nom = "Etat discret\nréel";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [0, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -329,8 +319,7 @@ réel";
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Etat discret...
-réel");
+   blk = set_block_ident (blk, "Etat discret\nréel");
    blk = set_block_origin (blk, [690, 374]);
    blk = set_block_size (blk, [35, 67]);
    blk = set_block_theta (blk, 0);
@@ -444,14 +433,14 @@ réel");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DiscretePulseGenerator");
    ctx = ...
-         [// VectorParams1D = "1";
-         // SampleTime = "Te";
-         // TimeSource = "Use simulation time";
-         // PulseType = "Sample based";
-         // PhaseDelay = "0";
-         // PulseWidth = "500";
-         // Amplitude = "2";
-         // Period = "1000"];
+         ["// VectorParams1D = ""1""";
+         "// SampleTime = ""Te""";
+         "// TimeSource = ""Use simulation time""";
+         "// PulseType = ""Sample based""";
+         "// PhaseDelay = ""0""";
+         "// PulseWidth = ""500""";
+         "// Amplitude = ""2""";
+         "// Period = ""1000"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -468,9 +457,7 @@ réel");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Générateur...
- d''impulsions...
- discrètes");
+   blk = set_block_ident (blk, "Générateur\n d''impulsions\n discrètes");
    blk = set_block_origin (blk, [20, 345]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -519,8 +506,7 @@ réel");
        params.per = "_final_simulation_time";
        params.N = "15";
        params.heritance = "1";
-       params.nom = "Mesures...
-discrètes";
+       params.nom = "Mesures\ndiscrètes";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [0, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -529,8 +515,7 @@ discrètes";
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Mesures...
-discrètes");
+   blk = set_block_ident (blk, "Mesures\ndiscrètes");
    blk = set_block_origin (blk, [745, 307]);
    blk = set_block_size (blk, [30, 36]);
    blk = set_block_theta (blk, 0);
@@ -593,8 +578,7 @@ discrètes");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Modèle d''état discret...
-du pendule");
+   blk = set_block_ident (blk, "Modèle d''état discret\ndu pendule");
    blk = set_block_origin (blk, [330, 385]);
    blk = set_block_size (blk, [115, 40]);
    blk = set_block_theta (blk, 0);
@@ -719,7 +703,7 @@ du pendule");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -736,7 +720,7 @@ du pendule");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -753,7 +737,7 @@ du pendule");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1,+1]";
+       params.sgn = "[ +1, +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -770,7 +754,7 @@ du pendule");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);

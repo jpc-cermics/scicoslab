@@ -77,8 +77,8 @@ function scsm = subsystem_1 ()
        params.x0 = "0";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -97,8 +97,8 @@ function scsm = subsystem_1 ()
        params.x0 = "0";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -115,7 +115,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1,-1]";
+       params.sgn = "[ +1, -1, -1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -166,17 +166,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [68, 350]);
    params = struct();
-       params.txt = "PID- settings...
-...
-K_p=0.6/K_m...
-...
-K_d=(K_p \pi)/(4 \omega_m)...
-...
-K_i=(K_p \omega_m)/\pi...
-...
-K_m= Gain Setting...
-...
-\omega_m = 1.23";
+       params.txt = "PID- settings\n\nK_p=0.6/K_m\n\nK_d=(K_p \pi)/(4 \omega_m)\n\nK_i=(K_p \omega_m)/\pi\n\nK_m= Gain Setting\n\n\omega_m = 1.23";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -184,10 +174,7 @@ K_m= Gain Setting...
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [235, 386]);
    params = struct();
-       params.txt = "...
-TEST 1...
-1 Hour Test on Last Monday ...
-Open Book - Class Notes Only";
+       params.txt = "\nTEST 1\n1 Hour Test on Last Monday \nOpen Book - Class Notes Only";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -233,9 +220,9 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "PID Controller");
    ctx = ...
-         [// D = "2";
-         // P = "20";
-         // I = "5"];
+         ["// D = ""2""";
+         "// P = ""20""";
+         "// I = ""5"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -312,7 +299,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -353,10 +340,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [565, 50]);
    params = struct();
-       params.txt = "...
-TEST 1...
-1 Hour Test on Last Monday ...
-Open Book - Class Notes Only";
+       params.txt = "\nTEST 1\n1 Hour Test on Last Monday \nOpen Book - Class Notes Only";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

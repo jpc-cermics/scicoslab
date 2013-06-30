@@ -33,8 +33,8 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// Parameters = "RefBlock";
-         // FunctionName = "pendan"];
+         ["// Parameters = ""RefBlock""";
+         "// FunctionName = ""pendan"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -308,8 +308,8 @@ function scsm = subsystem_4 ()
        params.x0 = "0";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -327,8 +327,8 @@ function scsm = subsystem_4 ()
        params.x0 = "0";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -346,8 +346,8 @@ function scsm = subsystem_4 ()
        params.x0 = "0";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -365,8 +365,8 @@ function scsm = subsystem_4 ()
        params.x0 = "0";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -591,8 +591,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Integral...
-Gain");
+   blk = set_block_ident (blk, "Integral\nGain");
    blk = set_block_origin (blk, [205, 199]);
    blk = set_block_size (blk, [35, 34]);
    blk = set_block_theta (blk, 0);
@@ -612,8 +611,7 @@ Gain");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Limited...
-Integrator");
+   blk = set_block_ident (blk, "Limited\nIntegrator");
    blk = set_block_origin (blk, [260, 199]);
    blk = set_block_size (blk, [35, 34]);
    blk = set_block_theta (blk, 0);
@@ -763,7 +761,7 @@ Integrator");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1,+1,-1]";
+       params.sgn = "[ +1, +1, +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -780,7 +778,7 @@ Integrator");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[-1,+1]";
+       params.sgn = "[ -1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -797,7 +795,7 @@ Integrator");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -950,8 +948,7 @@ Integrator");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [361, 59]);
    params = struct();
-       params.txt = "To start and stop the simulation, use the ""Start/Stop""...
-selection in the ""Simulation"" pull-down menu";
+       params.txt = "To start and stop the simulation, use the ""Start/Stop""\nselection in the ""Simulation"" pull-down menu";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -967,11 +964,11 @@ selection in the ""Simulation"" pull-down menu";
 
 endfunction;
 penddemo = subsystem_0 ();
-penddemo = set_final_time (penddemo, "inf");
-tol = [ "1e-6"; "1e-3"; "auto"; "inf"; "0"; "ode45"; "0.02" ];
+penddemo = set_final_time (penddemo, "%inf");
+tol = [ "1e-6"; "1e-3"; "auto"; "%inf"; "0"; "ode45"; "0.02" ];
 penddemo = set_solver_parameters (penddemo, tol);
 wks = ...
-      ["_final_simulation_time = inf"];
+      ["_final_simulation_time = %inf"];
 penddemo = set_model_workspace (penddemo, wks);
 
 penddemo = evaluate_model (penddemo, %scicos_context);

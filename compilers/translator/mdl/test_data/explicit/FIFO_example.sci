@@ -9,8 +9,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [257, 457, 812, 717]);
-   scsm = set_diagram_name (scsm, "Embedded...
-MATLAB Function");
+   scsm = set_diagram_name (scsm, "Embedded\nMATLAB Function");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -50,7 +49,7 @@ MATLAB Function");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// FunctionName = "sf_sfun"];
+         ["// FunctionName = ""sf_sfun"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -172,8 +171,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Embedded...
-MATLAB Function");
+   blk = set_block_ident (blk, "Embedded\nMATLAB Function");
    blk = set_block_origin (blk, [240, 274]);
    blk = set_block_size (blk, [150, 107]);
    blk = set_block_theta (blk, 0);
@@ -185,16 +183,16 @@ MATLAB Function");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Repeating Sequence Stair");
    ctx = ...
-         [// ConRadixGroup = "Best Precision: Vector-wise";
-         // OutDataType = "fixdt(0,8)";
-         // OutMax = "[]";
-         // OutputDataTypeScalingMode = "double";
-         // OutDataTypeStr = "double";
-         // OutScaling = "2^-12";
-         // OutValues = "[1 2 3 4 5].''";
-         // OutMin = "[]";
-         // tsamp = "1";
-         // LockScale = "0"];
+         ["// ConRadixGroup = ""Best Precision: Vector-wise""";
+         "// OutDataType = ""fixdt(0,8)""";
+         "// OutMax = ""[]""";
+         "// OutputDataTypeScalingMode = ""double""";
+         "// OutDataTypeStr = ""double""";
+         "// OutScaling = ""2^-12""";
+         "// OutValues = ""[1 2 3 4 5].''''""";
+         "// OutMin = ""[]""";
+         "// tsamp = ""1""";
+         "// LockScale = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -211,9 +209,7 @@ MATLAB Function");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Repeating...
-Sequence...
-Stair");
+   blk = set_block_ident (blk, "Repeating\nSequence\nStair");
    blk = set_block_origin (blk, [90, 310]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);

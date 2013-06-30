@@ -9,8 +9,7 @@ function scsm = subsystem_2 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [599, 653, 814, 741]);
-   scsm = set_diagram_name (scsm, "Animation...
-Function");
+   scsm = set_diagram_name (scsm, "Animation\nFunction");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -34,8 +33,8 @@ Function");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// Parameters = "ts";
-         // FunctionName = "pndanim1"];
+         ["// Parameters = ""ts""";
+         "// FunctionName = ""pndanim1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -70,8 +69,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [699, 249, 884, 356]);
-   scsm = set_diagram_name (scsm, "Pendulum...
-Animation");
+   scsm = set_diagram_name (scsm, "Pendulum\nAnimation");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -98,8 +96,7 @@ Animation");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Animation...
-Function");
+   blk = set_block_ident (blk, "Animation\nFunction");
    blk = set_block_origin (blk, [125, 24]);
    blk = set_block_size (blk, [35, 36]);
    blk = set_block_theta (blk, 0);
@@ -136,8 +133,7 @@ Function");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Pivot point...
-for pendulum");
+   blk = set_block_ident (blk, "Pivot point\nfor pendulum");
    blk = set_block_origin (blk, [25, 46]);
    blk = set_block_size (blk, [30, 32]);
    blk = set_block_theta (blk, 0);
@@ -155,9 +151,7 @@ function scsm = subsystem_3 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [404, 87, 1014, 737]);
-   scsm = set_diagram_name (scsm, "linear...
-pendulum...
-model");
+   scsm = set_diagram_name (scsm, "linear\npendulum\nmodel");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -170,7 +164,7 @@ model");
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(1 / I)";
+       params.gain = "diag(1/I)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -202,7 +196,7 @@ model");
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(m * g * l / 2)";
+       params.gain = "diag(m*g*l/2)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -221,8 +215,8 @@ model");
        params.x0 = "0";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 1]);
@@ -277,8 +271,8 @@ model");
        params.x0 = "0";
        params.reinit = "1";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk0 = set_block_parameters (blk0, params);
    blk0 = set_block_nin (blk0, 2);
    blk0 = set_block_nout (blk0, 1);
@@ -314,7 +308,7 @@ model");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[-1,-1]";
+       params.sgn = "[ -1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -330,7 +324,7 @@ model");
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
    params = struct();
-       params.C = "10 * pi / 180";
+       params.C = "10 * %pi / 180";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -395,8 +389,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Pendulum...
-Animation");
+   blk = set_block_ident (blk, "Pendulum\nAnimation");
    blk = set_block_origin (blk, [440, 495]);
    blk = set_block_size (blk, [40, 60]);
    blk = set_block_theta (blk, 0);
@@ -436,9 +429,7 @@ Animation");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "linear...
-pendulum...
-model");
+   blk = set_block_ident (blk, "linear\npendulum\nmodel");
    blk = set_block_origin (blk, [200, 418]);
    blk = set_block_size (blk, [105, 54]);
    blk = set_block_theta (blk, 0);

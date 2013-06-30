@@ -33,8 +33,8 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// Parameters = "ax, color,xstring,ystring,tstring,dt";
-         // FunctionName = "sfunykl2"];
+         ["// Parameters = ""ax, color,xstring,ystring,tstring,dt""";
+         "// FunctionName = ""sfunykl2"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -53,10 +53,7 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "S-function...
-M-file which plots...
-lines...
-");
+   blk = set_block_ident (blk, "S-function\nM-file which plots\nlines\n");
    blk = set_block_origin (blk, [130, 112]);
    blk = set_block_size (blk, [70, 32]);
    blk = set_block_theta (blk, 0);
@@ -96,8 +93,8 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// Parameters = "ax, color,xstring,ystring,tstring,dt";
-         // FunctionName = "sfunykl2"];
+         ["// Parameters = ""ax, color,xstring,ystring,tstring,dt""";
+         "// FunctionName = ""sfunykl2"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -116,10 +113,7 @@ function scsm = subsystem_2 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "S-function...
-M-file which plots...
-lines...
-");
+   blk = set_block_ident (blk, "S-function\nM-file which plots\nlines\n");
    blk = set_block_origin (blk, [130, 112]);
    blk = set_block_size (blk, [70, 32]);
    blk = set_block_theta (blk, 0);
@@ -189,7 +183,7 @@ function scsm = subsystem_4 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -488,8 +482,7 @@ function scsm = subsystem_0 ()
        params.ystring.prompt = "y label in single ''quotes'' :";
        params.tstring.value = "''HW5 - Problem 1: CHE 361''";
        params.tstring.prompt = "Figure title in single ''quotes'':"
-   blk = set_block_mask (blk, params, "Process control graphs in Figure window....
-Enter plotting ranges and line type.");
+   blk = set_block_mask (blk, params, "Process control graphs in Figure window.\nEnter plotting ranges and line type.");
    ctx = ...
          "ax = [0,Tend,ylimits(1),ylimits(2)];dt = -1";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
@@ -521,8 +514,7 @@ Enter plotting ranges and line type.");
        params.ystring.prompt = "y label in single ''quotes'' :";
        params.tstring.value = "''HW5 - Problem 1: CHE 361''";
        params.tstring.prompt = "Figure title in single ''quotes'':"
-   blk = set_block_mask (blk, params, "Process control graphs in Figure window....
-Enter plotting ranges and line type.");
+   blk = set_block_mask (blk, params, "Process control graphs in Figure window.\nEnter plotting ranges and line type.");
    ctx = ...
          "ax = [0,Tend,ylimits(1),ylimits(2)];dt = -1";
    tmp_diag = set_diagram_context (tmp_diag, ctx);

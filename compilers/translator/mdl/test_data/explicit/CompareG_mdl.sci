@@ -47,8 +47,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "From...
-Workspace");
+   blk = set_block_ident (blk, "From\nWorkspace");
    blk = set_block_origin (blk, [90, 615]);
    blk = set_block_size (blk, [65, 24]);
    blk = set_block_theta (blk, 0);
@@ -58,8 +57,8 @@ Workspace");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "LTI Block");
    ctx = ...
-         [// IC = "[]";
-         // sys = "Gi"];
+         ["// IC = ""[]""";
+         "// sys = ""Gi"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -156,7 +155,7 @@ Workspace");
    [scsm0, block_tag6] = add_block (scsm0, blk0);
    blk0 = instantiate_block ("TOWS_c");
    params = struct();
-       params.nz = "inf";
+       params.nz = "%inf";
        params.varnam = "yi";
        params.herit = "0";
    blk0 = set_block_parameters (blk0, params);
@@ -192,7 +191,7 @@ Workspace");
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_block ("TOWS_c");
    params = struct();
-       params.nz = "inf";
+       params.nz = "%inf";
        params.varnam = "time";
        params.herit = "1";
    blk = set_block_parameters (blk, params);

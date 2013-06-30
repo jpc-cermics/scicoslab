@@ -106,7 +106,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -123,7 +123,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -140,7 +140,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -157,7 +157,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -269,8 +269,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Transport...
-Delay");
+   blk = set_block_ident (blk, "Transport\nDelay");
    blk = set_block_origin (blk, [425, 469]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -288,8 +287,7 @@ Delay");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Transport...
-Delay1");
+   blk = set_block_ident (blk, "Transport\nDelay1");
    blk = set_block_origin (blk, [430, 274]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -307,8 +305,7 @@ Delay1");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Transport...
-Delay2");
+   blk = set_block_ident (blk, "Transport\nDelay2");
    blk = set_block_origin (blk, [430, 199]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -449,10 +446,7 @@ Delay2");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [228, 87]);
    params = struct();
-       params.txt = "Essayez avec:...
-1. Retard procédé = 5    Kc Smith = 1...
-2. Retard procédé = 6    Kc Smith = 1...
-3. Retard procédé = 6    Kc Smith = 0.3";
+       params.txt = "Essayez avec:\n1. Retard procédé = 5    Kc Smith = 1\n2. Retard procédé = 6    Kc Smith = 1\n3. Retard procédé = 6    Kc Smith = 0.3";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

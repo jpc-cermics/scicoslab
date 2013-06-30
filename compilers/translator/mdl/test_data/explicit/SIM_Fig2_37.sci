@@ -75,8 +75,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [192, 128]);
    params = struct();
-       params.txt = "Mechanical Accelerometer Response,  -2 y(t)...
-FIGURE 2.37";
+       params.txt = "Mechanical Accelerometer Response,  -2 y(t)\nFIGURE 2.37";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

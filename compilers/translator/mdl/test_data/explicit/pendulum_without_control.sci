@@ -9,8 +9,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [1060, 227, 1860, 532]);
-   scsm = set_diagram_name (scsm, "Cart & Pole...
-Dynamics");
+   scsm = set_diagram_name (scsm, "Cart & Pole\nDynamics");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -167,8 +166,8 @@ Dynamics");
        params.x0 = "init_cond(1)";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -187,8 +186,8 @@ Dynamics");
        params.x0 = "init_cond(2)";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -207,8 +206,8 @@ Dynamics");
        params.x0 = "init_cond(3)";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -227,8 +226,8 @@ Dynamics");
        params.x0 = "init_cond(4)";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -381,8 +380,7 @@ function scsm = subsystem_2 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [-10, 380, 117, 533]);
-   scsm = set_diagram_name (scsm, "Double click...
-on this for demo.5");
+   scsm = set_diagram_name (scsm, "Double click\non this for demo.5");
 
 endfunction;
 
@@ -414,7 +412,7 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// FunctionName = "animcp"];
+         ["// FunctionName = ""animcp"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -446,8 +444,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Cart & Pole...
-Dynamics");
+   blk = set_block_ident (blk, "Cart & Pole\nDynamics");
    blk = set_block_origin (blk, [330, 71]);
    blk = set_block_size (blk, [100, 133]);
    blk = set_block_theta (blk, 0);
@@ -459,9 +456,7 @@ Dynamics");
        params.m_a_s_k_2.prompt = "Physical Specifications (pole length, pole mass, cart mass and g):"
    blk = set_block_mask (blk, params, "Inverted Pendulum (cart & pole)");
    ctx = ...
-         "init_cond = m_a_s_k_1;specs = m_a_s_k_2;l = specs(1) / 2;m = specs(2);mc = specs ......
-                                                                    (3);g = specs ......
-                                                                    (4)";
+         "init_cond = m_a_s_k_1;specs = m_a_s_k_2;l = specs(1) / 2;m = specs(2);mc = specs ...\n                                                                    (3);g = specs ...\n                                                                    (4)";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag3] = add_block (scsm, blk);
@@ -575,8 +570,7 @@ Dynamics");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Target Position...
-(Mouse-Driven)");
+   blk = set_block_ident (blk, "Target Position\n(Mouse-Driven)");
    blk = set_block_origin (blk, [225, 132]);
    blk = set_block_size (blk, [20, 26]);
    blk = set_block_theta (blk, 270);
@@ -593,10 +587,7 @@ Dynamics");
        params.per = "_final_simulation_time";
        params.N = "15";
        params.heritance = "1";
-       params.nom = "theta...
-dtheta/dt...
-x...
-dx/dt";
+       params.nom = "theta\ndtheta/dt\nx\ndx/dt";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -605,10 +596,7 @@ dx/dt";
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "theta...
-dtheta/dt...
-x...
-dx/dt");
+   blk = set_block_ident (blk, "theta\ndtheta/dt\nx\ndx/dt");
    blk = set_block_origin (blk, [685, 64]);
    blk = set_block_size (blk, [30, 147]);
    blk = set_block_theta (blk, 0);

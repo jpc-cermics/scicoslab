@@ -18,7 +18,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -87,8 +87,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Compare...
-To Zero");
+   blk = set_block_ident (blk, "Compare\nTo Zero");
    blk = set_block_origin (blk, [520, 411]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -113,11 +112,11 @@ To Zero");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "MATLABFcn");
    ctx = ...
-         [// OutputSignalType = "auto";
-         // OutputDimensions = "1";
-         // MATLABFcn = "greenfield3D";
-         // SampleTime = "-1";
-         // Output1D = "1"];
+         ["// OutputSignalType = ""auto""";
+         "// OutputDimensions = ""1""";
+         "// MATLABFcn = ""greenfield3D""";
+         "// SampleTime = ""-1""";
+         "// Output1D = ""1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -153,8 +152,8 @@ To Zero");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// Parameters = "priority2";
-         // FunctionName = "sf_softrt"];
+         ["// Parameters = ""priority2""";
+         "// FunctionName = ""sf_softrt"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -171,8 +170,7 @@ To Zero");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Makes simulation work...
- in soft real-time.");
+   blk = set_block_ident (blk, "Makes simulation work\n in soft real-time.");
    blk = set_block_origin (blk, [465, 616]);
    blk = set_block_size (blk, [60, 30]);
    blk = set_block_theta (blk, 0);
@@ -212,7 +210,7 @@ To Zero");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// FunctionName = "mccomm_greenfield"];
+         ["// FunctionName = ""mccomm_greenfield"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -394,11 +392,11 @@ To Zero");
 
 endfunction;
 greenfield3Dsim = subsystem_0 ();
-greenfield3Dsim = set_final_time (greenfield3Dsim, "inf");
-tol = [ "auto"; "1e-3"; "auto"; "inf"; "0"; "FixedStepDiscrete"; "auto" ];
+greenfield3Dsim = set_final_time (greenfield3Dsim, "%inf");
+tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
 greenfield3Dsim = set_solver_parameters (greenfield3Dsim, tol);
 wks = ...
-      ["_final_simulation_time = inf"];
+      ["_final_simulation_time = %inf"];
 greenfield3Dsim = set_model_workspace (greenfield3Dsim, wks);
 
 greenfield3Dsim = evaluate_model (greenfield3Dsim, %scicos_context);

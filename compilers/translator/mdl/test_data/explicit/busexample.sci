@@ -39,8 +39,7 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Bus...
-Creator1");
+   blk = set_block_ident (blk, "Bus\nCreator1");
    blk = set_block_origin (blk, [105, 83]);
    blk = set_block_size (blk, [5, 38]);
    blk = set_block_theta (blk, 0);
@@ -113,8 +112,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Bus...
-Creator2");
+   blk = set_block_ident (blk, "Bus\nCreator2");
    blk = set_block_origin (blk, [180, 357]);
    blk = set_block_size (blk, [5, 38]);
    blk = set_block_theta (blk, 0);
@@ -235,14 +233,14 @@ Creator2");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DiscretePulseGenerator");
    ctx = ...
-         [// VectorParams1D = "1";
-         // SampleTime = "1";
-         // TimeSource = "Use simulation time";
-         // PulseType = "Sample based";
-         // PhaseDelay = "0";
-         // PulseWidth = "1";
-         // Amplitude = "1";
-         // Period = "2"];
+         ["// VectorParams1D = ""1""";
+         "// SampleTime = ""1""";
+         "// TimeSource = ""Use simulation time""";
+         "// PulseType = ""Sample based""";
+         "// PhaseDelay = ""0""";
+         "// PulseWidth = ""1""";
+         "// Amplitude = ""1""";
+         "// Period = ""2"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -259,8 +257,7 @@ Creator2");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Pulse...
-Generator");
+   blk = set_block_ident (blk, "Pulse\nGenerator");
    blk = set_block_origin (blk, [30, 365]);
    blk = set_block_size (blk, [20, 22]);
    blk = set_block_theta (blk, 0);
@@ -393,10 +390,10 @@ Generator");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "ToFile");
    ctx = ...
-         [// MatrixName = "data";
-         // SampleTime = "-1";
-         // Filename = "MyFile.mat";
-         // Decimation = "1"];
+         ["// MatrixName = ""data""";
+         "// SampleTime = ""-1""";
+         "// Filename = ""MyFile.mat""";
+         "// Decimation = ""1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -425,9 +422,9 @@ Generator");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Concatenate");
    ctx = ...
-         [// Mode = "Vector";
-         // ConcatenateDimension = "1";
-         // NumInputs = "3"];
+         ["// Mode = ""Vector""";
+         "// ConcatenateDimension = ""1""";
+         "// NumInputs = ""3"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -471,8 +468,7 @@ Generator");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Vector...
-Concatenate");
+   blk = set_block_ident (blk, "Vector\nConcatenate");
    blk = set_block_origin (blk, [120, 292]);
    blk = set_block_size (blk, [5, 38]);
    blk = set_block_theta (blk, 0);

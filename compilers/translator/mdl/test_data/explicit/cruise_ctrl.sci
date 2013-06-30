@@ -58,8 +58,8 @@ function scsm = subsystem_0 ()
        params.x0 = "20";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -86,15 +86,14 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Drag and Frictional...
-Forces");
+   blk = set_block_ident (blk, "Drag and Frictional\nForces");
    blk = set_block_origin (blk, [650, 320]);
    blk = set_block_size (blk, [60, 30]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -111,7 +110,7 @@ Forces");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -196,7 +195,7 @@ Forces");
    [scsm, block_tag13] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -258,15 +257,14 @@ Forces");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Integral...
-Gain");
+   blk = set_block_ident (blk, "Integral\nGain");
    blk = set_block_origin (blk, [245, 290]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag17] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(4 * pi / 180)";
+       params.gain = "diag(4*pi/180)";
        params.over = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -294,15 +292,14 @@ Gain");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Newton''s...
-Second Law");
+   blk = set_block_ident (blk, "Newton''s\nSecond Law");
    blk = set_block_origin (blk, [890, 250]);
    blk = set_block_size (blk, [60, 30]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag19] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -318,7 +315,7 @@ Second Law");
    [scsm, block_tag20] = add_block (scsm, blk);
    blk = instantiate_block ("TOWS_c");
    params = struct();
-       params.nz = "inf";
+       params.nz = "%inf";
        params.varnam = "Throttle";
        params.herit = "1";
    blk = set_block_parameters (blk, params);
@@ -329,15 +326,14 @@ Second Law");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Output to Workspace...
-Variable ""Thottle""");
+   blk = set_block_ident (blk, "Output to Workspace\nVariable ""Thottle""");
    blk = set_block_origin (blk, [490, 260]);
    blk = set_block_size (blk, [60, 30]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag21] = add_block (scsm, blk);
    blk = instantiate_block ("TOWS_c");
    params = struct();
-       params.nz = "inf";
+       params.nz = "%inf";
        params.varnam = "Time";
        params.herit = "1";
    blk = set_block_parameters (blk, params);
@@ -348,15 +344,14 @@ Variable ""Thottle""");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Output to Workspace...
-Variable ""Time""");
+   blk = set_block_ident (blk, "Output to Workspace\nVariable ""Time""");
    blk = set_block_origin (blk, [215, 40]);
    blk = set_block_size (blk, [60, 30]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag22] = add_block (scsm, blk);
    blk = instantiate_block ("TOWS_c");
    params = struct();
-       params.nz = "inf";
+       params.nz = "%inf";
        params.varnam = "Vel";
        params.herit = "1";
    blk = set_block_parameters (blk, params);
@@ -367,8 +362,7 @@ Variable ""Time""");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Output to Workspace...
-Variable ""Vel""");
+   blk = set_block_ident (blk, "Output to Workspace\nVariable ""Vel""");
    blk = set_block_origin (blk, [1135, 250]);
    blk = set_block_size (blk, [60, 30]);
    blk = set_block_theta (blk, 0);
@@ -378,8 +372,8 @@ Variable ""Vel""");
        params.x0 = "0.9";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -388,8 +382,7 @@ Variable ""Vel""");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Past...
-History");
+   blk = set_block_ident (blk, "Past\nHistory");
    blk = set_block_origin (blk, [170, 290]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -406,8 +399,7 @@ History");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Proportional...
-Gain");
+   blk = set_block_ident (blk, "Proportional\nGain");
    blk = set_block_origin (blk, [245, 215]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -443,15 +435,14 @@ Gain");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Signal Must Be...
-Between 0 and 1");
+   blk = set_block_ident (blk, "Signal Must Be\nBetween 0 and 1");
    blk = set_block_origin (blk, [400, 240]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag27] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -468,7 +459,7 @@ Between 0 and 1");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -478,9 +469,7 @@ Between 0 and 1");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Total...
-Ext....
-Forces");
+   blk = set_block_ident (blk, "Total\nExt.\nForces");
    blk = set_block_origin (blk, [750, 262]);
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);
@@ -488,7 +477,7 @@ Forces");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -498,8 +487,7 @@ Forces");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Total Control...
-Signal");
+   blk = set_block_ident (blk, "Total Control\nSignal");
    blk = set_block_origin (blk, [330, 242]);
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);
@@ -507,7 +495,7 @@ Signal");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[-1,+1]";
+       params.sgn = "[ -1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -566,18 +554,7 @@ tol = [ "auto"; "1e-3"; "auto"; "30"; "0"; "ode45"; "0.1" ];
 cruise_ctrl = set_solver_parameters (cruise_ctrl, tol);
 wks = ...
       ["_final_simulation_time = 30";
-      "m = 1000;...
-alpha = [40,25,16,12,10];...
-Tm = 190;...
-wm = 420;...
-beta = 0.4;...
-Cr = 0.01;...
-rho = 1.3;...
-Cd = 0.32;...
-A = 2.4;...
-g = 9.8;...
-theta = 0;...
-gear = 3"];
+      "m = 1000;\nalpha = [40,25,16,12,10];\nTm = 190;\nwm = 420;\nbeta = 0.4;\nCr = 0.01;\nrho = 1.3;\nCd = 0.32;\nA = 2.4;\ng = 9.8;\ntheta = 0;\ngear = 3"];
 cruise_ctrl = set_model_workspace (cruise_ctrl, wks);
 
 cruise_ctrl = evaluate_model (cruise_ctrl, %scicos_context);

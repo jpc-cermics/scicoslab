@@ -24,8 +24,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Logical...
-Operator");
+   blk = set_block_ident (blk, "Logical\nOperator");
    blk = set_block_origin (blk, [195, 150]);
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);

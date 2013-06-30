@@ -76,8 +76,8 @@ function scsm = subsystem_0 ()
        params.x0 = "-0.5";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -96,8 +96,8 @@ function scsm = subsystem_0 ()
        params.x0 = "-0.5";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -139,7 +139,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("GENSIN_f");
    params = struct();
        params.M = "1";
-       params.F = "2 * pi * (100)";
+       params.F = "2 * %pi * (100)";
        params.P = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -149,8 +149,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Signal...
-Generator");
+   blk = set_block_ident (blk, "Signal\nGenerator");
    blk = set_block_origin (blk, [70, 279]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -158,7 +157,7 @@ Generator");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1,+1]";
+       params.sgn = "[ +1, +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -183,8 +182,7 @@ Generator");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 1);
-   blk = set_block_ident (blk, "Trigonometric...
-Function");
+   blk = set_block_ident (blk, "Trigonometric\nFunction");
    blk = set_block_origin (blk, [425, 129]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -212,16 +210,7 @@ Function");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [648, 182]);
    params = struct();
-       params.txt = "m = 10kg...
-k = 5...
-l = 1m...
-g = 9.8m/s^2...
-...
-Gain 1 = -k/m...
-Gain  = -g/l...
-Gain 2 = m/l^2...
-Output of 1st integrator = Angle...
-Output of second integrator =  Angular Velocity";
+       params.txt = "m = 10kg\nk = 5\nl = 1m\ng = 9.8m/s^2\n\nGain 1 = -k/m\nGain  = -g/l\nGain 2 = m/l^2\nOutput of 1st integrator = Angle\nOutput of second integrator =  Angular Velocity";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

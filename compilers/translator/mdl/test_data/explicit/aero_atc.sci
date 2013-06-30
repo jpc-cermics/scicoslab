@@ -20,8 +20,7 @@ function scsm = subsystem_3 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [26, 73, 561, 265]);
-   scsm = set_diagram_name (scsm, "Calculate...
-SNR");
+   scsm = set_diagram_name (scsm, "Calculate\nSNR");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -35,8 +34,7 @@ SNR");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Power Received...
-(Aircraft)");
+   blk = set_block_ident (blk, "Power Received\n(Aircraft)");
    blk = set_block_origin (blk, [40, 140]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -54,8 +52,7 @@ SNR");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Power Received...
-(Weather)");
+   blk = set_block_ident (blk, "Power Received\n(Weather)");
    blk = set_block_origin (blk, [110, 105]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -73,15 +70,14 @@ SNR");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Receiver Noise...
-Power");
+   blk = set_block_ident (blk, "Receiver Noise\nPower");
    blk = set_block_origin (blk, [180, 60]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -97,7 +93,7 @@ Power");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -190,8 +186,7 @@ function scsm = subsystem_4 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Wavelength...
-(m)");
+   blk = set_block_ident (blk, "Wavelength\n(m)");
    blk = set_block_origin (blk, [485, 161]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -209,9 +204,7 @@ function scsm = subsystem_4 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Elevation ...
-Spacing...
-(NM)");
+   blk = set_block_ident (blk, "Elevation \nSpacing\n(NM)");
    blk = set_block_origin (blk, [30, 226]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -229,9 +222,7 @@ Spacing...
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Lateral...
-Spacing...
-(NM)");
+   blk = set_block_ident (blk, "Lateral\nSpacing\n(NM)");
    blk = set_block_origin (blk, [30, 166]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -249,8 +240,7 @@ Spacing...
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Range...
-(NM)");
+   blk = set_block_ident (blk, "Range\n(NM)");
    blk = set_block_origin (blk, [30, 106]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -273,7 +263,7 @@ Spacing...
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -282,8 +272,7 @@ Spacing...
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Az. Beamwidth...
-(rad)");
+   blk = set_block_ident (blk, "Az. Beamwidth\n(rad)");
    blk = set_block_origin (blk, [540, 239]);
    blk = set_block_size (blk, [30, 33]);
    blk = set_block_theta (blk, 0);
@@ -305,7 +294,7 @@ Spacing...
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -314,8 +303,7 @@ Spacing...
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "El. Beamwidth...
-(rad)");
+   blk = set_block_ident (blk, "El. Beamwidth\n(rad)");
    blk = set_block_origin (blk, [535, 75]);
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);
@@ -335,10 +323,36 @@ Spacing...
    blk = set_block_size (blk, [10, 186]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag10] = add_block (scsm, blk);
-   blk = instantiate_block ("EXTRACTOR");
+   blk = instantiate_super_block ();
+   blk = set_block_icon_text (blk, "Selector?");
+   scsm1 = instantiate_diagram ();
+   scsm1 = set_diagram_name (scsm1, "Selector");
+   ctx = ...
+         ["// SampleTime = ""-1""";
+         "// IndexMode = ""One-based""";
+         "// OutputSizes = ""1""";
+         "// InputPortWidth = ""3""";
+         "// NumberOfDimensions = ""1""";
+         "// IndexOptions = ""Index vector (dialog)""";
+         "// Indices = ""[1 3 2 3]  """];
+   scsm1 = set_diagram_context (scsm1, ctx);
+   blk1 = instantiate_block ("IN_f");
    params = struct();
-       params.ind = "[1,3,2,3]";
-   blk = set_block_parameters (blk, params);
+       params.prt = "1";
+       params.otsz = "-1";
+       params.ot = "-1";
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [10, 10]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag11] = add_block (scsm1, blk1);
+   blk1 = instantiate_block ("OUT_f");
+   params = struct();
+       params.prt = "1";
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [450, 10]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag12] = add_block (scsm1, blk1);
+   blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -353,7 +367,7 @@ Spacing...
    [scsm, block_tag11] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -362,15 +376,14 @@ Spacing...
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "antenna area...
-(m^2)");
+   blk = set_block_ident (blk, "antenna area\n(m^2)");
    blk = set_block_origin (blk, [725, 149]);
    blk = set_block_size (blk, [30, 58]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag12] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -379,15 +392,14 @@ Spacing...
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "antenna height...
-(m)");
+   blk = set_block_ident (blk, "antenna height\n(m)");
    blk = set_block_origin (blk, [630, 105]);
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag13] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[-1,+1]";
+       params.sgn = "[ -1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -396,15 +408,14 @@ Spacing...
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "antenna width...
-(m)");
+   blk = set_block_ident (blk, "antenna width\n(m)");
    blk = set_block_origin (blk, [630, 205]);
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag14] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -445,8 +456,7 @@ Spacing...
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Antenna Area...
-(m^2)");
+   blk = set_block_ident (blk, "Antenna Area\n(m^2)");
    blk = set_block_origin (blk, [845, 171]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -462,8 +472,7 @@ Spacing...
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Az. Beamwidth...
-(rad) ");
+   blk = set_block_ident (blk, "Az. Beamwidth\n(rad) ");
    blk = set_block_origin (blk, [765, 276]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -479,8 +488,7 @@ Spacing...
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "El. Beamwidth...
-(rad) ");
+   blk = set_block_ident (blk, "El. Beamwidth\n(rad) ");
    blk = set_block_origin (blk, [770, 61]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -538,8 +546,7 @@ function scsm = subsystem_5 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "wavelength...
-(m)");
+   blk = set_block_ident (blk, "wavelength\n(m)");
    blk = set_block_origin (blk, [25, 73]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -575,15 +582,14 @@ function scsm = subsystem_5 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Antenna Area...
-(m)");
+   blk = set_block_ident (blk, "Antenna Area\n(m)");
    blk = set_block_origin (blk, [105, 218]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1,+1,-1]";
+       params.sgn = "[ +1, +1, +1, -1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -599,7 +605,7 @@ function scsm = subsystem_5 ()
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
    params = struct();
-       params.C = "4 * pi";
+       params.C = "4 * %pi";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -615,7 +621,7 @@ function scsm = subsystem_5 ()
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -731,8 +737,7 @@ function scsm = subsystem_6 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "RADAR Range...
-Resolution");
+   blk = set_block_ident (blk, "RADAR Range\nResolution");
    blk = set_block_origin (blk, [35, 229]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -748,8 +753,7 @@ Resolution");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Boltzmann''s Constant...
-(Watt-sec/Kelvin)");
+   blk = set_block_ident (blk, "Boltzmann''s Constant\n(Watt-sec/Kelvin)");
    blk = set_block_origin (blk, [430, 69]);
    blk = set_block_size (blk, [70, 34]);
    blk = set_block_theta (blk, 0);
@@ -789,7 +793,7 @@ Resolution");
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1,-1]";
+       params.sgn = "[ +1, +1, -1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -804,7 +808,7 @@ Resolution");
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1,+1,+1]";
+       params.sgn = "[ +1, +1, +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -828,8 +832,7 @@ Resolution");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Speed of Light...
-(m/sec)");
+   blk = set_block_ident (blk, "Speed of Light\n(m/sec)");
    blk = set_block_origin (blk, [145, 265]);
    blk = set_block_size (blk, [55, 32]);
    blk = set_block_theta (blk, 0);
@@ -863,9 +866,7 @@ Resolution");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Receiver Noise...
-Power...
-(Watt)");
+   blk = set_block_ident (blk, "Receiver Noise\nPower\n(Watt)");
    blk = set_block_origin (blk, [710, 174]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -985,7 +986,7 @@ function scsm = subsystem_7 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// FunctionName = "sf_sfun"];
+         ["// FunctionName = ""sf_sfun"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1218,15 +1219,15 @@ function scsm = subsystem_8 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Math");
    ctx = ...
-         [// OutputSignalType = "auto";
-         // OutMax = "[]";
-         // SampleTime = "-1";
-         // OutDataTypeStr = "Inherit: Same as first input";
-         // SaturateOnIntegerOverflow = "1";
-         // OutMin = "[]";
-         // Operator = "sqrt";
-         // LockScale = "0";
-         // RndMeth = "Floor"];
+         ["// OutputSignalType = ""auto""";
+         "// OutMax = ""[]""";
+         "// SampleTime = ""-1""";
+         "// OutDataTypeStr = ""Inherit: Same as first input""";
+         "// SaturateOnIntegerOverflow = ""1""";
+         "// OutMin = ""[]""";
+         "// Operator = ""sqrt""";
+         "// LockScale = ""0""";
+         "// RndMeth = ""Floor"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1261,15 +1262,15 @@ function scsm = subsystem_8 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Math");
    ctx = ...
-         [// OutputSignalType = "auto";
-         // OutMax = "[]";
-         // SampleTime = "-1";
-         // OutDataTypeStr = "Inherit: Same as first input";
-         // SaturateOnIntegerOverflow = "1";
-         // OutMin = "[]";
-         // Operator = "sqrt";
-         // LockScale = "0";
-         // RndMeth = "Floor"];
+         ["// OutputSignalType = ""auto""";
+         "// OutMax = ""[]""";
+         "// SampleTime = ""-1""";
+         "// OutDataTypeStr = ""Inherit: Same as first input""";
+         "// SaturateOnIntegerOverflow = ""1""";
+         "// OutMin = ""[]""";
+         "// Operator = ""sqrt""";
+         "// LockScale = ""0""";
+         "// RndMeth = ""Floor"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1316,7 +1317,7 @@ function scsm = subsystem_8 ()
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(1 / 1852)";
+       params.gain = "diag(1/1852)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1333,7 +1334,7 @@ function scsm = subsystem_8 ()
    [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -1422,8 +1423,7 @@ function scsm = subsystem_2 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Power Received...
-Aircraft");
+   blk = set_block_ident (blk, "Power Received\nAircraft");
    blk = set_block_origin (blk, [400, 72]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -1441,8 +1441,7 @@ Aircraft");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Power Received...
-Weather");
+   blk = set_block_ident (blk, "Power Received\nWeather");
    blk = set_block_origin (blk, [400, 17]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -1474,8 +1473,7 @@ Weather");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Antenna Losses...
-(dB)");
+   blk = set_block_ident (blk, "Antenna Losses\n(dB)");
    blk = set_block_origin (blk, [715, 444]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -1491,8 +1489,7 @@ Weather");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "BW/Pulsewidth...
-(Hz/pulsewidth)");
+   blk = set_block_ident (blk, "BW/Pulsewidth\n(Hz/pulsewidth)");
    blk = set_block_origin (blk, [35, 59]);
    blk = set_block_size (blk, [45, 30]);
    blk = set_block_theta (blk, 0);
@@ -1505,8 +1502,7 @@ Weather");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Calculate...
-SNR");
+   blk = set_block_ident (blk, "Calculate\nSNR");
    blk = set_block_origin (blk, [505, -56]);
    blk = set_block_size (blk, [200, 160]);
    blk = set_block_theta (blk, 0);
@@ -1584,8 +1580,7 @@ SNR");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "El. Spacing...
-(NM)");
+   blk = set_block_ident (blk, "El. Spacing\n(NM)");
    blk = set_block_origin (blk, [15, 289]);
    blk = set_block_size (blk, [50, 30]);
    blk = set_block_theta (blk, 0);
@@ -1666,8 +1661,7 @@ SNR");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Lat. Spacing...
-(NM)");
+   blk = set_block_ident (blk, "Lat. Spacing\n(NM)");
    blk = set_block_origin (blk, [15, 224]);
    blk = set_block_size (blk, [50, 30]);
    blk = set_block_theta (blk, 0);
@@ -1713,8 +1707,7 @@ SNR");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Noise Factor...
-(dB)");
+   blk = set_block_ident (blk, "Noise Factor\n(dB)");
    blk = set_block_origin (blk, [40, -10]);
    blk = set_block_size (blk, [40, 28]);
    blk = set_block_theta (blk, 0);
@@ -1746,8 +1739,7 @@ SNR");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "RADAR Range ...
-(NM)");
+   blk = set_block_ident (blk, "RADAR Range \n(NM)");
    blk = set_block_origin (blk, [15, 157]);
    blk = set_block_size (blk, [50, 34]);
    blk = set_block_theta (blk, 0);
@@ -1763,9 +1755,7 @@ SNR");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "RADAR Range ...
-Resolution...
-(m)");
+   blk = set_block_ident (blk, "RADAR Range \nResolution\n(m)");
    blk = set_block_origin (blk, [40, -151]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -1781,8 +1771,7 @@ Resolution...
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "SNR ...
-(dB)");
+   blk = set_block_ident (blk, "SNR \n(dB)");
    blk = set_block_origin (blk, [730, 69]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -1815,8 +1804,7 @@ Resolution...
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Working Temperature...
-(deg F)");
+   blk = set_block_ident (blk, "Working Temperature\n(deg F)");
    blk = set_block_origin (blk, [40, -82]);
    blk = set_block_size (blk, [40, 32]);
    blk = set_block_theta (blk, 0);
@@ -1832,8 +1820,7 @@ Resolution...
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "wavelength...
-(m) ");
+   blk = set_block_ident (blk, "wavelength\n(m) ");
    blk = set_block_origin (blk, [15, 502]);
    blk = set_block_size (blk, [65, 34]);
    blk = set_block_theta (blk, 0);
@@ -1849,9 +1836,7 @@ Resolution...
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Measured...
-Aircraft Range...
-(NM)");
+   blk = set_block_ident (blk, "Measured\nAircraft Range\n(NM)");
    blk = set_block_origin (blk, [1070, 109]);
    blk = set_block_size (blk, [30, 10]);
    blk = set_block_theta (blk, 0);
@@ -1981,16 +1966,16 @@ function scsm = subsystem_9 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Sin");
    ctx = ...
-         [// Bias = "35";
-         // VectorParams1D = "1";
-         // SampleTime = "0";
-         // TimeSource = "Use simulation time";
-         // Phase = "0";
-         // Offset = "0";
-         // Amplitude = "25";
-         // Samples = "10";
-         // SineType = "Time based";
-         // Frequency = "0.0025"];
+         ["// Bias = ""35""";
+         "// VectorParams1D = ""1""";
+         "// SampleTime = ""0""";
+         "// TimeSource = ""Use simulation time""";
+         "// Phase = ""0""";
+         "// Offset = ""0""";
+         "// Amplitude = ""25""";
+         "// Samples = ""10""";
+         "// SineType = ""Time based""";
+         "// Frequency = ""0.0025"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -2082,7 +2067,7 @@ function scsm = subsystem_9 ()
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -2124,8 +2109,7 @@ function scsm = subsystem_9 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Actual...
-Aircraft Range");
+   blk = set_block_ident (blk, "Actual\nAircraft Range");
    blk = set_block_origin (blk, [555, 70]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -2141,8 +2125,7 @@ Aircraft Range");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Power Returned...
-Aircraft");
+   blk = set_block_ident (blk, "Power Returned\nAircraft");
    blk = set_block_origin (blk, [555, 195]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -2300,7 +2283,7 @@ function scsm = subsystem_10 ()
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1]";
+       params.sgn = "[ +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -2309,8 +2292,7 @@ function scsm = subsystem_10 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Precipitation Volume...
-(m^3)");
+   blk = set_block_ident (blk, "Precipitation Volume\n(m^3)");
    blk = set_block_origin (blk, [315, 112]);
    blk = set_block_size (blk, [55, 78]);
    blk = set_block_theta (blk, 0);
@@ -2326,15 +2308,14 @@ function scsm = subsystem_10 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "RADAR Range ...
-(NM)");
+   blk = set_block_ident (blk, "RADAR Range \n(NM)");
    blk = set_block_origin (blk, [40, 114]);
    blk = set_block_size (blk, [50, 34]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag10] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -2348,10 +2329,36 @@ function scsm = subsystem_10 ()
    blk = set_block_size (blk, [35, 56]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag11] = add_block (scsm, blk);
-   blk = instantiate_block ("EXTRACTOR");
+   blk = instantiate_super_block ();
+   blk = set_block_icon_text (blk, "Selector?");
+   scsm1 = instantiate_diagram ();
+   scsm1 = set_diagram_name (scsm1, "Selector");
+   ctx = ...
+         ["// SampleTime = ""-1""";
+         "// IndexMode = ""One-based""";
+         "// OutputSizes = ""1""";
+         "// InputPortWidth = ""4""";
+         "// NumberOfDimensions = ""1""";
+         "// IndexOptions = ""Index vector (dialog)""";
+         "// Indices = ""2"""];
+   scsm1 = set_diagram_context (scsm1, ctx);
+   blk1 = instantiate_block ("IN_f");
    params = struct();
-       params.ind = "2";
-   blk = set_block_parameters (blk, params);
+       params.prt = "1";
+       params.otsz = "-1";
+       params.ot = "-1";
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [10, 10]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag12] = add_block (scsm1, blk1);
+   blk1 = instantiate_block ("OUT_f");
+   params = struct();
+       params.prt = "1";
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [450, 10]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag13] = add_block (scsm1, blk1);
+   blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -2365,7 +2372,7 @@ function scsm = subsystem_10 ()
    [scsm, block_tag12] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -2374,8 +2381,7 @@ function scsm = subsystem_10 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Total Cross-section...
-(m^2)");
+   blk = set_block_ident (blk, "Total Cross-section\n(m^2)");
    blk = set_block_origin (blk, [600, 121]);
    blk = set_block_size (blk, [35, 115]);
    blk = set_block_theta (blk, 0);
@@ -2438,8 +2444,8 @@ function scsm = subsystem_10 ()
        params.xx = "rainfall_bp";
        params.yy = "lambda_bp";
        params.zz = "sigma_table";
-       params.Method = "1";
        params.graf = "n";
+       params.Method = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -2448,8 +2454,7 @@ function scsm = subsystem_10 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "sigmai...
-(2D lookup)");
+   blk = set_block_ident (blk, "sigmai\n(2D lookup)");
    blk = set_block_origin (blk, [540, 183]);
    blk = set_block_size (blk, [35, 51]);
    blk = set_block_theta (blk, 0);
@@ -2465,8 +2470,7 @@ function scsm = subsystem_10 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Power Returned...
-Weather");
+   blk = set_block_ident (blk, "Power Returned\nWeather");
    blk = set_block_origin (blk, [920, 294]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -2664,14 +2668,7 @@ tol = [ "auto"; "1e-3"; "auto"; "10000"; "0"; "ode45"; "0.25" ];
 aero_atc = set_solver_parameters (aero_atc, tol);
 wks = ...
       ["_final_simulation_time = 10000";
-      "aero_atcgui;...
-pathname = [fileparts(which(''aero_atc'')),filesep];...
-evalin(''base'', [''radar=imread(['''''',pathname, ......
-                 '''''',''''images/atc_radar.bmp''''],''''bmp'''');'']);...
-evalin(''base'', [''plane=imread(['''''',pathname, ......
-                 '''''',''''images/atc_737.bmp''''],''''bmp'''');'']);...
-evalin(''base'', [''weather=imread(['''''',pathname, ......
-                 '''''',''''images/atc_weather.bmp''''],''''bmp'''');''])";
+      "aero_atcgui;\npathname = [fileparts(which(''aero_atc'')),filesep];\nevalin(''base'', [''radar=imread(['''''',pathname, ...\n                 '''''',''''images/atc_radar.bmp''''],''''bmp'''');'']);\nevalin(''base'', [''plane=imread(['''''',pathname, ...\n                 '''''',''''images/atc_737.bmp''''],''''bmp'''');'']);\nevalin(''base'', [''weather=imread(['''''',pathname, ...\n                 '''''',''''images/atc_weather.bmp''''],''''bmp'''');''])";
       "aero_init_atc"];
 aero_atc = set_model_workspace (aero_atc, wks);
 
