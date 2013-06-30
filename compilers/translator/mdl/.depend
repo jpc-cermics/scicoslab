@@ -299,7 +299,7 @@
 ./matlab/parsing/ast_node_utils.cmi : ./matlab/parsing/mtlb_location.cmi \
     ./matlab/parsing/ast_node.cmi
 ./matlab/parsing/mtlb_ast.cmi : ./matlab/parsing/ast_node.cmi
-./matlab/parsing/mtlb_ppf.cmi :
+./matlab/parsing/mtlb_ppf.cmi : ./derive/format_printer.cmi
 ./matlab/parsing/mtlb_errors.cmi :
 ./matlab/parsing/mtlb_syntaxerr.cmi : ./matlab/parsing/mtlb_location.cmi
 ./matlab/parsing/mtlb_parser.cmi : ./matlab/parsing/mtlb_ast.cmi
