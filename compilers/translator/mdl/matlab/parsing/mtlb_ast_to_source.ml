@@ -17,36 +17,35 @@ open Myformat;;
 
 (* pretty printer *)
 
-(* multi line *)
+(* print_exprs_list is enclosed in vertical box *)
 
 let rec print_exprs_list ppf = function
     [] -> ()
   | elt::elts ->
       let desc = elt.Ast_node.ast_desc in
-      fprintf ppf "@[<h>%a@]" print_exprsep_list desc;
+      fprintf ppf "@[<hov>%a@]" print_exprsep_list desc;
       List.iter
         (function arg ->
           let desc = arg.Ast_node.ast_desc in
-          fprintf ppf "@,@[<h>%a@]"
+          fprintf ppf "@,@[<hov>%a@]"
             print_exprsep_list desc) elts
 
+(* a list of expression on the same line *)
+
 and  print_exprsep_list ppf arg =
-  print_exprsep_list_1 ppf [] arg
+  print_exprsep_list_1 ppf None arg
 
-(* expression on the same line *)
-
-and print_exprsep_list_1 ppf last = function
+and print_exprsep_list_1 ppf previous_sep = function
   | [] -> ()
   | elt:: elts ->
-      let last1 = print_exprsep_1 ppf last elt in
-      print_exprsep_list_1 ppf [last1] elts
+      let last1 = print_exprsep_1 ppf previous_sep elt in
+      print_exprsep_list_1 ppf (Some last1) elts
 
-and print_exprsep_1 ppf last elt =
+and print_exprsep_1 ppf previous_sep elt =
   match elt.Ast_node.ast_desc  with
     Exprsep(x,sep) ->
       let sep_desc = sep.Ast_node.ast_desc in
-      if (last = [Semi]) then
-        (* here we can ask for a cut after; *)
+      if previous_sep <> None then
         fprintf ppf "@,%a%a" print_expr x print_sep sep_desc
       else
         fprintf ppf "%a%a" print_expr x print_sep sep_desc;
