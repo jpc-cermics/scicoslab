@@ -308,7 +308,8 @@ let blanksp = ((blank+) (continuation|continuation2)? (blank*)|
 (* comments up to end of line, block comments are defined latter *)
 
 let comment_char = ( '#' | '%')
-let line_comment = ( eol_char | eof | ( (not_eol_char | [^ '{' ] ) not_eol_char * ) )
+let char_start_comment = ([^ '{' '\n' '\r' ] | ('\r' [^ '\n' ]))
+let line_comment = ( eol_char | eof | ( char_start_comment (not_eol_char * )))
 let block_comment = comment_char '{'
 
 let lowercase = [ 'a' - 'z' '_' ]
@@ -366,6 +367,7 @@ let iscomma4 = mat_blank ( '.'  digit )
 let compare = "<" | "<=" | ">" | ">=" | "==" | "~=" | "!="
 let operators = "*" | ".*" | "+" | ".+" | "-" |".-" |"--" |
   "/" |"./" |"\\" |".\\" |"^" |".^"
+let wcmd_char = [^ '\n' ',' ';' '%' '#'] | ('\r' [^ '\n' ])
 
 (* tokenizers *)
 
@@ -513,7 +515,7 @@ rule token = parse
      if debug then prerr_endline  "rbrace";   is_transpose:= true; pop_flag();
      RBRACE}
 
-| (ident as s) (blank+ as bl) ((not_eol_char | [^ ',' ';' '%' '#'])+ as rest)
+| (ident as s) (blank+ as bl) (wcmd_char + as rest)
     {
      (* trying to detect a word command list at the start of a file *)
      if debug then prerr_endline (Printf.sprintf  "wlc tested=[%s,%s,%s]" s bl rest);
@@ -548,7 +550,7 @@ rule token = parse
      transpose_activate (IDENT(Lexing.lexeme lexbuf))
     }
 
-| newline (ident as s) (blank+ as bl) ((not_eol_char | [^ ',' ';' '%' '#' ])+ as rest)
+| newline (ident as s) (blank+ as bl) (wcmd_char + as rest)
     {
      (* trying to insert a word command list *)
      if debug then prerr_endline (Printf.sprintf  "wlc tested=[%s,%s,%s]" s bl rest);
@@ -573,8 +575,7 @@ rule token = parse
        )
    }
 
-| blanks (semicolumn | comma as sep) blanks (ident as s) (blank+ as bl)
-    ((not_eol_char | [^ ',' ';' '%' '#'])+ as rest)
+| blanks (semicolumn | comma as sep) blanks (ident as s) (blank+ as bl) (wcmd_char + as rest)
     {
      incr_lines lexbuf (Lexing.lexeme lexbuf);
      (* trying to insert a word command list *)
