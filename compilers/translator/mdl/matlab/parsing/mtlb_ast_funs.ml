@@ -83,14 +83,13 @@ let exprs_are_comments exprs =
 
 (* test if an Exprsep is an expression *) 
 
-let rec get_expr = function 
+let get_expr = function 
   | Expression(e) -> 
       let e1 = match e.Ast_node.ast_desc with 
       | SimpleExpr(_expr) -> [Expression(e)]
       | _ -> [] in e1
   | _ -> []
-	
-
+;;
 (* test if an Exprsep is an assign followed bycomments *) 
 	
 (* splits an exprseps in two expseps 
@@ -331,6 +330,6 @@ and fct_extract_r l fc =
 
 (*
  Local Variables:
-  compile-command: "cd ..; make"
+  compile-command: "cd ../..; make"
   End:
 *)
