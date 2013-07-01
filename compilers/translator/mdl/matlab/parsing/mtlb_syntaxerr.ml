@@ -13,7 +13,6 @@ type error =
 ;;
 
 exception Error of error;;
-exception Escape_error;;
 
 let report_error = function
   | Unclosed(opening_loc, opening, closing_loc, closing) ->
@@ -30,7 +29,7 @@ let report_error = function
     Format.eprintf
       "@[<v>\
        %a@ \
-       Syntax error@ \
+       ZZZZSyntax error@ \
        @]"
       Mtlb_location.print loc
 ;;

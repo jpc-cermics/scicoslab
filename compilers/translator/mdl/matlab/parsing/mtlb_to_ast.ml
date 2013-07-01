@@ -25,7 +25,7 @@ let parse lexbuf =
   | Mtlb_lexer.Error(Mtlb_lexer.Unterminated_string, _, _) as err -> raise err
   | Mtlb_lexer.Error(_, _, _) as err -> raise err
   | Mtlb_syntaxerr.Error _ as err -> raise err
-  | Parsing.Parse_error | Mtlb_syntaxerr.Escape_error ->
+  | Parsing.Parse_error ->
       let loc1 =
         { Mtlb_location.loc_beg = lexbuf.Lexing.lex_start_p;
           Mtlb_location.loc_end = lexbuf.Lexing.lex_curr_p} in

@@ -9,7 +9,6 @@
 (* Error report *)
 
 open Format;;
-open Location;;
 
 (* Report an error *)
 
@@ -17,8 +16,8 @@ let report_error exn =
   open_box 0;
   begin match exn with
     Mtlb_lexer.Error(err, start, stop) ->
-      Location.print std_formatter
-        {Location.loc_beg = start; Location.loc_end = stop};
+      Mtlb_location.print std_formatter
+        { Mtlb_location.loc_beg = start; Mtlb_location.loc_end = stop};
       Mtlb_lexer.report_error std_formatter err
   | Mtlb_syntaxerr.Error err ->
       Mtlb_syntaxerr.report_error err

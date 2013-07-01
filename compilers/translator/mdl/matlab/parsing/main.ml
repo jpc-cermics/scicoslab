@@ -51,7 +51,7 @@ let parse lexbuf =
   | Mtlb_syntaxerr.Error _ as err ->
       if "xx" = "" then maybe_skip_phrase lexbuf;
       raise err
-  | Parsing.Parse_error | Mtlb_syntaxerr.Escape_error ->
+  | Parsing.Parse_error -> 
       let loc1 =
         { Location.loc_beg = lexbuf.Lexing.lex_start_p;
           Location.loc_end = lexbuf.Lexing.lex_curr_p} in
