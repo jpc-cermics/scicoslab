@@ -1,37 +1,26 @@
 (***********************************************************************)
 (*                                                                     *)
-(*                           Modelica 1.3                              *)
+(*                           Matlab Parser                             *)
 (*                                                                     *)
-(* GPL Copyright 2007 : Thierry Salset  ENPC/CERMICS                   *)
+(*          J.Ph Chancelier, Enpc/Cermics                              *)
+(*                                                                     *)
+(*  Copyright 2012-2013,                                               *)
+(*  Ecole Nationale des ponts et chaussées                             *)
+(*  All rights reserved.                                               *)
+(*                                                                     *)
+(*  This file is distributed under the terms of the BSD License.       *)
+(*                                                                     *)
 (***********************************************************************)
 
-(* Auxiliary type for reporting syntax errors *)
-
 type error =
-  | Unclosed of Mtlb_location.t * string * Mtlb_location.t * string
   | Other of Mtlb_location.t
 ;;
 
 exception Error of error;;
 
-let report_error = function
-  | Unclosed(opening_loc, opening, closing_loc, closing) ->
-    Format.eprintf
-      "@[<v>\
-       %a@ \
-       Syntax error: '%s' expected@ \
-       %a@ \
-       This '%s' might be unmatched@ \
-       @]"
-      Mtlb_location.print closing_loc closing
-      Mtlb_location.print opening_loc opening
-  | Other loc ->
-    Format.eprintf
-      "@[<v>\
-       %a@ \
-       ZZZZSyntax error@ \
-       @]"
-      Mtlb_location.print loc
+let report_error ppf = function
+  | Other _loc ->
+      Format.fprintf ppf "Syntax error" 
 ;;
 
 (*

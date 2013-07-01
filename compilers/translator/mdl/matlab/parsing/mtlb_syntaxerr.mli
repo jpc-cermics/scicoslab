@@ -1,11 +1,14 @@
 (***********************************************************************)
 (*                                                                     *)
-(*                           Objective Caml                            *)
+(*                           Matlab Parser                             *)
 (*                                                                     *)
-(*            Xavier Leroy, projet Cristal, INRIA Rocquencourt         *)
+(*          J.Ph Chancelier, Enpc/Cermics                              *)
 (*                                                                     *)
-(*  Copyright 1997 Institut National de Recherche en Informatique et   *)
-(*  Automatique.  Distributed only by permission.                      *)
+(*  Copyright 2012-2013,                                               *)
+(*  Ecole Nationale des ponts et chaussées                             *)
+(*  All rights reserved.                                               *)
+(*                                                                     *)
+(*  This file is distributed under the terms of the BSD License.       *)
 (*                                                                     *)
 (***********************************************************************)
 
@@ -14,13 +17,12 @@
 (* Auxiliary type for reporting syntax errors *)
 
 type error =
-  | Unclosed of Mtlb_location.t * string * Mtlb_location.t * string
   | Other of Mtlb_location.t
 ;;
 
 exception Error of error;;
 
-val report_error: error -> unit;;
+val report_error: Format.formatter -> error -> unit;;
 
 (*
  Local Variables:
