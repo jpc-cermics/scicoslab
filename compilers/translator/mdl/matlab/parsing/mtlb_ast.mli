@@ -267,6 +267,3 @@ and 'info op_divs_desc =
   compile-command: "cd ../..; make"
   End:
 *)
-
-
-

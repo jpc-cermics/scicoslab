@@ -67,6 +67,6 @@ let print ppf { loc_beg = loc_beg; loc_end = loc_end; } =
 
 (*
  Local Variables:
-  compile-command: "cd ..; make"
+  compile-command: "cd ../..; make"
   End:
 *)

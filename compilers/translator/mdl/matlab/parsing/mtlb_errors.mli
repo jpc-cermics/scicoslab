@@ -13,4 +13,10 @@
 
 (* Error report *)
 
-val report_error: exn -> unit
+val report_error: exn -> unit;;
+
+(*
+ Local Variables:
+  compile-command: "cd ../..; make"
+  End:
+*)

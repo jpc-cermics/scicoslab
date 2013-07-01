@@ -17,7 +17,8 @@ let report_error exn =
   open_box 0;
   begin match exn with
     Mtlb_lexer.Error(err, start, stop) ->
-      Location.print std_formatter {Location.loc_beg = start; Location.loc_end = stop};
+      Location.print std_formatter
+        {Location.loc_beg = start; Location.loc_end = stop};
       Mtlb_lexer.report_error std_formatter err
   | Mtlb_syntaxerr.Error err ->
       Mtlb_syntaxerr.report_error err
@@ -25,10 +26,11 @@ let report_error exn =
       close_box(); raise x
   end;
   close_box(); print_newline()
-    
+;;
+
 (*
  Local Variables:
-  compile-command: "cd ..; make"
+  compile-command: "cd ../..; make"
   End:
 *)
 

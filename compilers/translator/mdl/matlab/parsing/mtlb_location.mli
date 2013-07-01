@@ -37,6 +37,6 @@ val print : Format.formatter -> t -> unit;;
 
 (*
  Local Variables:
-  compile-command: "cd ..; make"
+  compile-command: "cd ../..; make"
   End:
 *)
