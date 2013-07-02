@@ -1075,7 +1075,7 @@ let deep_workspace_section wss =
          the first element is not a file name or a data item")
 
   | Some [ Wsdatasource_item _; ] ->
-      Say.warning "annotation without text was encountered";
+      Say.warning "Truncated workspace specification without code was ignored";
       []
   | Some [
       (Wsmatfilename_item _ | Wssourcefilename_item _ | Wsmcode_item _);
