@@ -9,8 +9,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
-   scsm = set_diagram_name (scsm, " Subsystem...
-definitions");
+   scsm = set_diagram_name (scsm, " Subsystem\ndefinitions");
 
 endfunction;
 
@@ -45,13 +44,13 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         [// ZeroCross = "1";
-         // SampleTime = "1";
-         // OutputDataType = "auto";
-         // StatesWhenEnabling = "inherit";
-         // TriggerType = "rising";
-         // SampleTimeType = "triggered";
-         // ShowOutputPort = "0"];
+         ["// ZeroCross = ""1""";
+         "// SampleTime = ""1""";
+         "// OutputDataType = ""auto""";
+         "// StatesWhenEnabling = ""inherit""";
+         "// TriggerType = ""rising""";
+         "// SampleTimeType = ""triggered""";
+         "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -117,13 +116,13 @@ function scsm = subsystem_3 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         [// ZeroCross = "1";
-         // SampleTime = "1";
-         // OutputDataType = "auto";
-         // StatesWhenEnabling = "inherit";
-         // TriggerType = "rising";
-         // SampleTimeType = "triggered";
-         // ShowOutputPort = "0"];
+         ["// ZeroCross = ""1""";
+         "// SampleTime = ""1""";
+         "// OutputDataType = ""auto""";
+         "// StatesWhenEnabling = ""inherit""";
+         "// TriggerType = ""rising""";
+         "// SampleTimeType = ""triggered""";
+         "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -220,14 +219,14 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DiscretePulseGenerator");
    ctx = ...
-         [// VectorParams1D = "1";
-         // SampleTime = "1";
-         // TimeSource = "Use simulation time";
-         // PulseType = "Sample based";
-         // PhaseDelay = "0";
-         // PulseWidth = "1";
-         // Amplitude = "1";
-         // Period = "2"];
+         ["// VectorParams1D = ""1""";
+         "// SampleTime = ""1""";
+         "// TimeSource = ""Use simulation time""";
+         "// PulseType = ""Sample based""";
+         "// PhaseDelay = ""0""";
+         "// PulseWidth = ""1""";
+         "// Amplitude = ""1""";
+         "// Period = ""2"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -244,8 +243,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete Pulse...
-Generator");
+   blk = set_block_ident (blk, "Discrete Pulse\nGenerator");
    blk = set_block_origin (blk, [105, 197]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -294,16 +292,16 @@ Generator");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Sin");
    ctx = ...
-         [// Bias = "0";
-         // VectorParams1D = "1";
-         // SampleTime = ".25";
-         // TimeSource = "Use simulation time";
-         // Phase = "0";
-         // Offset = "0";
-         // Amplitude = "2";
-         // Samples = "20";
-         // SineType = "Sample based";
-         // Frequency = "1"];
+         ["// Bias = ""0""";
+         "// VectorParams1D = ""1""";
+         "// SampleTime = "".25""";
+         "// TimeSource = ""Use simulation time""";
+         "// Phase = ""0""";
+         "// Offset = ""0""";
+         "// Amplitude = ""2""";
+         "// Samples = ""20""";
+         "// SineType = ""Sample based""";
+         "// Frequency = ""1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -438,12 +436,7 @@ Generator");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [162, 325]);
    params = struct();
-       params.txt = "Latch vs. nonlatched input ports example....
-...
-The following example illustrates the use of latched ...
-and non-latched triggered subsystems. Notice that...
-the output of trigss2 is delayed by one time step...
-when compared with trigss1.";
+       params.txt = "Latch vs. nonlatched input ports example.\n\nThe following example illustrates the use of latched \nand non-latched triggered subsystems. Notice that\nthe output of trigss2 is delayed by one time step\nwhen compared with trigss1.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

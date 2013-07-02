@@ -57,8 +57,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Alpha...
-Sensed");
+   blk = set_block_ident (blk, "Alpha\nSensed");
    blk = set_block_origin (blk, [65, 207]);
    blk = set_block_size (blk, [30, 16]);
    blk = set_block_theta (blk, 0);
@@ -76,8 +75,7 @@ Sensed");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "q...
-Sensed");
+   blk = set_block_ident (blk, "q\nSensed");
    blk = set_block_origin (blk, [65, 102]);
    blk = set_block_size (blk, [30, 16]);
    blk = set_block_theta (blk, 0);
@@ -94,8 +92,7 @@ Sensed");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Alpha-sensor...
-Low-pass Filter");
+   blk = set_block_ident (blk, "Alpha-sensor\nLow-pass Filter");
    blk = set_block_origin (blk, [170, 191]);
    blk = set_block_size (blk, [75, 48]);
    blk = set_block_theta (blk, 0);
@@ -174,8 +171,7 @@ Low-pass Filter");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Pitch Rate...
-Lead Filter");
+   blk = set_block_ident (blk, "Pitch Rate\nLead Filter");
    blk = set_block_origin (blk, [170, 85]);
    blk = set_block_size (blk, [70, 50]);
    blk = set_block_theta (blk, 0);
@@ -192,9 +188,7 @@ Lead Filter");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Proportional...
-Plus Integral...
-Compensator");
+   blk = set_block_ident (blk, "Proportional\nPlus Integral\nCompensator");
    blk = set_block_origin (blk, [420, 190]);
    blk = set_block_size (blk, [70, 50]);
    blk = set_block_theta (blk, 0);
@@ -211,8 +205,7 @@ Compensator");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Stick...
-Prefilter");
+   blk = set_block_ident (blk, "Stick\nPrefilter");
    blk = set_block_origin (blk, [170, 295]);
    blk = set_block_size (blk, [70, 50]);
    blk = set_block_theta (blk, 0);
@@ -220,7 +213,7 @@ Prefilter");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[]";
+       params.sgn = "[  ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -237,7 +230,7 @@ Prefilter");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1,-1]";
+       params.sgn = "[ +1, -1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -262,8 +255,7 @@ Prefilter");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Elevator...
-Command (deg)");
+   blk = set_block_ident (blk, "Elevator\nCommand (deg)");
    blk = set_block_origin (blk, [595, 242]);
    blk = set_block_size (blk, [30, 16]);
    blk = set_block_theta (blk, 0);
@@ -285,8 +277,7 @@ Command (deg)");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [343, 440]);
    params = struct();
-       params.txt = "The Original Analog Autopilot for the F-14 High Angle of Attack Mode...
-";
+       params.txt = "The Original Analog Autopilot for the F-14 High Angle of Attack Mode\n";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -294,8 +285,7 @@ Command (deg)");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [342, 416]);
    params = struct();
-       params.txt = "This autopilot configuration uses a traditional design....
-The parameters Ts, Tal, W1, W2, Ka, Kq, Kf, and Ki need to be optimized.";
+       params.txt = "This autopilot configuration uses a traditional design.\nThe parameters Ts, Tal, W1, W2, Ka, Kq, Kf, and Ki need to be optimized.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

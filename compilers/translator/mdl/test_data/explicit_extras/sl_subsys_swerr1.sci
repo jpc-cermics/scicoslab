@@ -9,8 +9,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
-   scsm = set_diagram_name (scsm, " Subsystem...
-definitions");
+   scsm = set_diagram_name (scsm, " Subsystem\ndefinitions");
 
 endfunction;
 
@@ -45,8 +44,8 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "ActionPort");
    ctx = ...
-         [// ActionType = "case";
-         // InitializeStates = "held"];
+         ["// ActionType = ""case""";
+         "// InitializeStates = ""held"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -145,7 +144,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -165,14 +164,14 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DiscretePulseGenerator");
    ctx = ...
-         [// VectorParams1D = "1";
-         // SampleTime = "1";
-         // TimeSource = "Use simulation time";
-         // PulseType = "Sample based";
-         // PhaseDelay = "0";
-         // PulseWidth = "1";
-         // Amplitude = "1";
-         // Period = "2"];
+         ["// VectorParams1D = ""1""";
+         "// SampleTime = ""1""";
+         "// TimeSource = ""Use simulation time""";
+         "// PulseType = ""Sample based""";
+         "// PhaseDelay = ""0""";
+         "// PulseWidth = ""1""";
+         "// Amplitude = ""1""";
+         "// Period = ""2"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -189,8 +188,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete Pulse...
-Generator");
+   blk = set_block_ident (blk, "Discrete Pulse\nGenerator");
    blk = set_block_origin (blk, [210, 156]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -200,14 +198,14 @@ Generator");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DiscretePulseGenerator");
    ctx = ...
-         [// VectorParams1D = "1";
-         // SampleTime = "1";
-         // TimeSource = "Use simulation time";
-         // PulseType = "Sample based";
-         // PhaseDelay = "0";
-         // PulseWidth = "1";
-         // Amplitude = "1";
-         // Period = "2"];
+         ["// VectorParams1D = ""1""";
+         "// SampleTime = ""1""";
+         "// TimeSource = ""Use simulation time""";
+         "// PulseType = ""Sample based""";
+         "// PhaseDelay = ""0""";
+         "// PulseWidth = ""1""";
+         "// Amplitude = ""1""";
+         "// Period = ""2"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -224,8 +222,7 @@ Generator");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Pulse...
-Generator");
+   blk = set_block_ident (blk, "Pulse\nGenerator");
    blk = set_block_origin (blk, [155, 226]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -235,9 +232,9 @@ Generator");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "SwitchCase");
    ctx = ...
-         [// ZeroCross = "1";
-         // SampleTime = "-1";
-         // CaseConditions = "{1}"];
+         ["// ZeroCross = ""1""";
+         "// SampleTime = ""-1""";
+         "// CaseConditions = ""{1}"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -309,8 +306,7 @@ Generator");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [144, 72]);
    params = struct();
-       params.txt = "To fix the error, the feedback loop must be removed. This can be done by...
-using a memory block or placing the loop within the case body.";
+       params.txt = "To fix the error, the feedback loop must be removed. This can be done by\nusing a memory block or placing the loop within the case body.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -318,14 +314,7 @@ using a memory block or placing the loop within the case body.";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [20, 362]);
    params = struct();
-       params.txt = "Switch-case block and action subsystem illegal example...
-...
-This following model is an example of an illegal  combination of a switch-case block executing...
-the action subsystem ''case body''. Block B is driving the ''case body'' block and ...
-must execute before the ''Switch-case'' block. However, the ''case body'' block needs to execute ...
-before ''B''. This poses a causality problem.  To execute ''case body'', we must ...
-first execute ''Switch-case'', before ''B''. However, ''B'' must execute prior to ...
-""Switch-case'' and, hence, the error.";
+       params.txt = "Switch-case block and action subsystem illegal example\n\nThis following model is an example of an illegal  combination of a switch-case block executing\nthe action subsystem ''case body''. Block B is driving the ''case body'' block and \nmust execute before the ''Switch-case'' block. However, the ''case body'' block needs to execute \nbefore ''B''. This poses a causality problem.  To execute ''case body'', we must \nfirst execute ''Switch-case'', before ''B''. However, ''B'' must execute prior to \n""Switch-case'' and, hence, the error.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

@@ -122,8 +122,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Trigonometric...
-Function");
+   blk = set_block_ident (blk, "Trigonometric\nFunction");
    blk = set_block_origin (blk, [165, 655]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -139,8 +138,7 @@ Function");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Trigonometric...
-Function1");
+   blk = set_block_ident (blk, "Trigonometric\nFunction1");
    blk = set_block_origin (blk, [245, 600]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -156,8 +154,7 @@ Function1");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Trigonometric...
-Function10");
+   blk = set_block_ident (blk, "Trigonometric\nFunction10");
    blk = set_block_origin (blk, [160, 230]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -173,8 +170,7 @@ Function10");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Trigonometric...
-Function11");
+   blk = set_block_ident (blk, "Trigonometric\nFunction11");
    blk = set_block_origin (blk, [250, 180]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -190,8 +186,7 @@ Function11");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Trigonometric...
-Function12");
+   blk = set_block_ident (blk, "Trigonometric\nFunction12");
    blk = set_block_origin (blk, [165, 150]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -207,8 +202,7 @@ Function12");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Trigonometric...
-Function13");
+   blk = set_block_ident (blk, "Trigonometric\nFunction13");
    blk = set_block_origin (blk, [245, 102]);
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);
@@ -224,8 +218,7 @@ Function13");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Trigonometric...
-Function2");
+   blk = set_block_ident (blk, "Trigonometric\nFunction2");
    blk = set_block_origin (blk, [165, 575]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -241,8 +234,7 @@ Function2");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Trigonometric...
-Function3");
+   blk = set_block_ident (blk, "Trigonometric\nFunction3");
    blk = set_block_origin (blk, [240, 525]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -258,8 +250,7 @@ Function3");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Trigonometric...
-Function4");
+   blk = set_block_ident (blk, "Trigonometric\nFunction4");
    blk = set_block_origin (blk, [165, 495]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -275,8 +266,7 @@ Function4");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Trigonometric...
-Function5");
+   blk = set_block_ident (blk, "Trigonometric\nFunction5");
    blk = set_block_origin (blk, [240, 445]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -292,8 +282,7 @@ Function5");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Trigonometric...
-Function6");
+   blk = set_block_ident (blk, "Trigonometric\nFunction6");
    blk = set_block_origin (blk, [165, 407]);
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);
@@ -309,8 +298,7 @@ Function6");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Trigonometric...
-Function7");
+   blk = set_block_ident (blk, "Trigonometric\nFunction7");
    blk = set_block_origin (blk, [245, 355]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -326,8 +314,7 @@ Function7");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Trigonometric...
-Function8");
+   blk = set_block_ident (blk, "Trigonometric\nFunction8");
    blk = set_block_origin (blk, [165, 320]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -343,8 +330,7 @@ Function8");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Trigonometric...
-Function9");
+   blk = set_block_ident (blk, "Trigonometric\nFunction9");
    blk = set_block_origin (blk, [245, 275]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);

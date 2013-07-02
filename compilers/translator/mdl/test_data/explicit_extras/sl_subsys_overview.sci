@@ -9,8 +9,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
-   scsm = set_diagram_name (scsm, " Subsystem...
-definitions");
+   scsm = set_diagram_name (scsm, " Subsystem\ndefinitions");
 
 endfunction;
 
@@ -63,8 +62,8 @@ function scsm = subsystem_2 ()
        params.x0 = "0";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -81,7 +80,7 @@ function scsm = subsystem_2 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -168,8 +167,8 @@ function scsm = subsystem_3 ()
        params.x0 = "0";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -186,7 +185,7 @@ function scsm = subsystem_3 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -419,17 +418,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [81, 378]);
    params = struct();
-       params.txt = "Simulink consists of two classes of subsystems:...
-...
-1) Virtual subsystems: provide graphical hierarchy in models. Virtual ...
-   subsystems do not impact model execution. During model execution, the...
-   Simulink Engine flattens all virtual subsystems....
-...
-2) Nonvirtual subsystems: provide execution and graphical hierarchy in models. ...
-   Nonvirtual subsystems are executed as a single unit (atomic execution) by...
-   the Simulink Engine. All nonvirtual subsystems are drawn with a bold border....
-...
-Double-click on the ''Subsystem definitions'' button at the top right for more details.";
+       params.txt = "Simulink consists of two classes of subsystems:\n\n1) Virtual subsystems: provide graphical hierarchy in models. Virtual \n   subsystems do not impact model execution. During model execution, the\n   Simulink Engine flattens all virtual subsystems.\n\n2) Nonvirtual subsystems: provide execution and graphical hierarchy in models. \n   Nonvirtual subsystems are executed as a single unit (atomic execution) by\n   the Simulink Engine. All nonvirtual subsystems are drawn with a bold border.\n\nDouble-click on the ''Subsystem definitions'' button at the top right for more details.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -453,10 +442,7 @@ Double-click on the ''Subsystem definitions'' button at the top right for more d
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [63, 79]);
    params = struct();
-       params.txt = "The virtual subsystem results in a flat execution list, whereas the nonvirtual subsystem ...
-adds execution hierarchy that results in an algebraic loop. To see this, you can select...
-Tools->Simulink debugger, then start the simulation from the debugger and examine ...
- the execution order.";
+       params.txt = "The virtual subsystem results in a flat execution list, whereas the nonvirtual subsystem \nadds execution hierarchy that results in an algebraic loop. To see this, you can select\nTools->Simulink debugger, then start the simulation from the debugger and examine \n the execution order.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

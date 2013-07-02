@@ -38,7 +38,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(-1 / m)";
+       params.gain = "diag(-1/m)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -79,9 +79,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Desired...
-relative...
-slip");
+   blk = set_block_ident (blk, "Desired\nrelative\nslip");
    blk = set_block_origin (blk, [15, 287]);
    blk = set_block_size (blk, [30, 26]);
    blk = set_block_theta (blk, 0);
@@ -229,7 +227,7 @@ slip");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -258,15 +256,14 @@ slip");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Vehicle...
-speed");
+   blk = set_block_ident (blk, "Vehicle\nspeed");
    blk = set_block_origin (blk, [385, 138]);
    blk = set_block_size (blk, [35, 49]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag12] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(1 / Rr)";
+       params.gain = "diag(1/Rr)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -276,15 +273,14 @@ speed");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Vehicle speed...
-(angular)");
+   blk = set_block_ident (blk, "Vehicle speed\n(angular)");
    blk = set_block_origin (blk, [545, 187]);
    blk = set_block_size (blk, [40, 36]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag13] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(m * g / 4)";
+       params.gain = "diag(m*g/4)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -304,8 +300,8 @@ speed");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "ModelReference");
    ctx = ...
-         [// SimulationMode = "Normal";
-         // ModelName = "sldemo_wheelspeed_absbrake"];
+         ["// SimulationMode = ""Normal""";
+         "// ModelName = ""sldemo_wheelspeed_absbrake"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -360,8 +356,7 @@ speed");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "mu-slip...
-friction curve");
+   blk = set_block_ident (blk, "mu-slip\nfriction curve");
    blk = set_block_origin (blk, [130, 185]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -410,8 +405,7 @@ tol = [ "1e-6"; "1e-3"; "auto"; "25"; "0"; "ode45"; ".01" ];
 sldemo_absbrake = set_solver_parameters (sldemo_absbrake, tol);
 wks = ...
       ["_final_simulation_time = 25";
-      "% Load initialization data...
-sldemo_absdata"];
+      " // Load initialization data\nsldemo_absdata"];
 sldemo_absbrake = set_model_workspace (sldemo_absbrake, wks);
 
 sldemo_absbrake = evaluate_model (sldemo_absbrake, %scicos_context);

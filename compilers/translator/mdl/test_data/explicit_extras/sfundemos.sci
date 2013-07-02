@@ -65,8 +65,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [268, 388, 712, 504]);
-   scsm = set_diagram_name (scsm, "C++ ...
-S-functions");
+   scsm = set_diagram_name (scsm, "C++ \nS-functions");
    blk = instantiate_super_block ();
    blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -109,9 +108,7 @@ function scsm = subsystem_5 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [505, 425, 1011, 733]);
-   scsm = set_diagram_name (scsm, "Basic C-MEX...
-Template...
-");
+   scsm = set_diagram_name (scsm, "Basic C-MEX\nTemplate\n");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag(1)";
@@ -167,8 +164,7 @@ function scsm = subsystem_8 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [227, 491, 749, 783]);
-   scsm = set_diagram_name (scsm, "Continuous time...
-variable step");
+   scsm = set_diagram_name (scsm, "Continuous time\nvariable step");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag(1)";
@@ -196,8 +192,7 @@ function scsm = subsystem_9 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [316, 479, 826, 775]);
-   scsm = set_diagram_name (scsm, "Continuous-time...
-system");
+   scsm = set_diagram_name (scsm, "Continuous-time\nsystem");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag(1)";
@@ -225,8 +220,7 @@ function scsm = subsystem_10 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
-   scsm = set_diagram_name (scsm, "SIMO continuous...
-state-space");
+   scsm = set_diagram_name (scsm, "SIMO continuous\nstate-space");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag(1)";
@@ -254,8 +248,7 @@ function scsm = subsystem_11 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [227, 487, 737, 783]);
-   scsm = set_diagram_name (scsm, "State space...
-with parameters");
+   scsm = set_diagram_name (scsm, "State space\nwith parameters");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag(1)";
@@ -283,8 +276,7 @@ function scsm = subsystem_12 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
-   scsm = set_diagram_name (scsm, "Time varying...
-continuous TF");
+   scsm = set_diagram_name (scsm, "Time varying\ncontinuous TF");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag(1)";
@@ -470,9 +462,7 @@ function scsm = subsystem_6 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [158, 52]);
    params = struct();
-       params.txt = "Continuous time...
-ODE...
-Example";
+       params.txt = "Continuous time\nODE\nExample";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -487,8 +477,7 @@ function scsm = subsystem_15 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
-   scsm = set_diagram_name (scsm, "Complex signal...
-support");
+   scsm = set_diagram_name (scsm, "Complex signal\nsupport");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag(1)";
@@ -516,8 +505,7 @@ function scsm = subsystem_16 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
-   scsm = set_diagram_name (scsm, "Data typed...
-parameters");
+   scsm = set_diagram_name (scsm, "Data typed\nparameters");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag(1)";
@@ -638,8 +626,7 @@ function scsm = subsystem_18 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [505, 425, 1011, 733]);
-   scsm = set_diagram_name (scsm, "Detailed C-MEX...
-Template");
+   scsm = set_diagram_name (scsm, "Detailed C-MEX\nTemplate");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag(1)";
@@ -667,8 +654,7 @@ function scsm = subsystem_20 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [225, 504, 735, 800]);
-   scsm = set_diagram_name (scsm, "Discrete time...
-state space");
+   scsm = set_diagram_name (scsm, "Discrete time\nstate space");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag(1)";
@@ -696,8 +682,7 @@ function scsm = subsystem_21 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [227, 491, 749, 783]);
-   scsm = set_diagram_name (scsm, "Mixed continuous ...
-and discrete");
+   scsm = set_diagram_name (scsm, "Mixed continuous \nand discrete");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag(1)";
@@ -753,8 +738,7 @@ function scsm = subsystem_23 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
-   scsm = set_diagram_name (scsm, "Time varying...
-transfer function");
+   scsm = set_diagram_name (scsm, "Time varying\ntransfer function");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag(1)";
@@ -921,8 +905,7 @@ function scsm = subsystem_27 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
-   scsm = set_diagram_name (scsm, "Quantize...
-function");
+   scsm = set_diagram_name (scsm, "Quantize\nfunction");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag(1)";
@@ -950,8 +933,7 @@ function scsm = subsystem_28 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
-   scsm = set_diagram_name (scsm, "Quantize...
-function1");
+   scsm = set_diagram_name (scsm, "Quantize\nfunction1");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag(1)";
@@ -979,8 +961,7 @@ function scsm = subsystem_29 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
-   scsm = set_diagram_name (scsm, "Quantize...
-function2");
+   scsm = set_diagram_name (scsm, "Quantize\nfunction2");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag(1)";
@@ -1008,8 +989,7 @@ function scsm = subsystem_30 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
-   scsm = set_diagram_name (scsm, "S-function with ...
-HG GUI");
+   scsm = set_diagram_name (scsm, "S-function with \nHG GUI");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag(1)";
@@ -1156,8 +1136,7 @@ function scsm = subsystem_32 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [581, 547, 1091, 843]);
-   scsm = set_diagram_name (scsm, "C-file...
-times two");
+   scsm = set_diagram_name (scsm, "C-file\ntimes two");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag(1)";
@@ -1185,8 +1164,7 @@ function scsm = subsystem_33 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [227, 487, 737, 783]);
-   scsm = set_diagram_name (scsm, "Real & complex...
-dot product");
+   scsm = set_diagram_name (scsm, "Real & complex\ndot product");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag(1)";
@@ -1214,8 +1192,7 @@ function scsm = subsystem_34 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
-   scsm = set_diagram_name (scsm, "TLC I/O...
-handling");
+   scsm = set_diagram_name (scsm, "TLC I/O\nhandling");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag(1)";
@@ -1243,8 +1220,7 @@ function scsm = subsystem_35 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
-   scsm = set_diagram_name (scsm, "Time varying...
-matrix gain");
+   scsm = set_diagram_name (scsm, "Time varying\nmatrix gain");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag(1)";
@@ -1383,8 +1359,7 @@ function scsm = subsystem_38 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
-   scsm = set_diagram_name (scsm, "Multiple block...
-sample times");
+   scsm = set_diagram_name (scsm, "Multiple block\nsample times");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag(1)";
@@ -1746,8 +1721,7 @@ function scsm = subsystem_47 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [227, 487, 737, 783]);
-   scsm = set_diagram_name (scsm, "Dynamically sized...
-vectors");
+   scsm = set_diagram_name (scsm, "Dynamically sized\nvectors");
 
 endfunction;
 
@@ -1758,8 +1732,7 @@ function scsm = subsystem_48 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
-   scsm = set_diagram_name (scsm, "Floating signal...
-access");
+   scsm = set_diagram_name (scsm, "Floating signal\naccess");
 
 endfunction;
 
@@ -1792,8 +1765,7 @@ function scsm = subsystem_51 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
-   scsm = set_diagram_name (scsm, "Run-time...
-parameters");
+   scsm = set_diagram_name (scsm, "Run-time\nparameters");
 
 endfunction;
 
@@ -1804,8 +1776,7 @@ function scsm = subsystem_52 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
-   scsm = set_diagram_name (scsm, "Run-time...
-parameters1");
+   scsm = set_diagram_name (scsm, "Run-time\nparameters1");
 
 endfunction;
 
@@ -1844,8 +1815,7 @@ function scsm = subsystem_46 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [19, 82, 663, 268]);
-   scsm = set_diagram_name (scsm, "Signal and...
-parameters");
+   scsm = set_diagram_name (scsm, "Signal and\nparameters");
    blk = instantiate_super_block ();
    blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -2006,8 +1976,7 @@ function scsm = subsystem_56 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
-   scsm = set_diagram_name (scsm, "Zero crossing...
-with saturation");
+   scsm = set_diagram_name (scsm, "Zero crossing\nwith saturation");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag(1)";
@@ -2082,8 +2051,7 @@ function scsm = subsystem_4 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [43, 78, 441, 527]);
-   scsm = set_diagram_name (scsm, "C-file...
-S-functions");
+   scsm = set_diagram_name (scsm, "C-file\nS-functions");
    blk = instantiate_super_block ();
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -2264,8 +2232,7 @@ function scsm = subsystem_58 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [581, 547, 1091, 843]);
-   scsm = set_diagram_name (scsm, "Atmostphere...
-model");
+   scsm = set_diagram_name (scsm, "Atmostphere\nmodel");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag(1)";
@@ -2293,8 +2260,7 @@ function scsm = subsystem_59 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [342, 523, 864, 815]);
-   scsm = set_diagram_name (scsm, "Fortran...
-times two");
+   scsm = set_diagram_name (scsm, "Fortran\ntimes two");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag(1)";
@@ -2350,8 +2316,7 @@ function scsm = subsystem_61 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [581, 547, 1091, 843]);
-   scsm = set_diagram_name (scsm, "Fortran MEX...
-Template");
+   scsm = set_diagram_name (scsm, "Fortran MEX\nTemplate");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag(1)";
@@ -2379,8 +2344,7 @@ function scsm = subsystem_62 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [581, 547, 1091, 843]);
-   scsm = set_diagram_name (scsm, "Gateway ...
-Template");
+   scsm = set_diagram_name (scsm, "Gateway \nTemplate");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag(1)";
@@ -2408,8 +2372,7 @@ function scsm = subsystem_57 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [505, 388, 904, 614]);
-   scsm = set_diagram_name (scsm, "Fortran...
-S-functions");
+   scsm = set_diagram_name (scsm, "Fortran\nS-functions");
    blk = instantiate_super_block ();
    blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -2510,8 +2473,7 @@ function scsm = subsystem_65 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [505, 219, 1007, 539]);
-   scsm = set_diagram_name (scsm, "Continuous time...
-variable step");
+   scsm = set_diagram_name (scsm, "Continuous time\nvariable step");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag(1)";
@@ -2539,8 +2501,7 @@ function scsm = subsystem_66 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [424, 410, 934, 706]);
-   scsm = set_diagram_name (scsm, "Inherited...
-sample time");
+   scsm = set_diagram_name (scsm, "Inherited\nsample time");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag(1)";
@@ -2579,8 +2540,7 @@ function scsm = subsystem_67 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [191, 535, 685, 847]);
-   scsm = set_diagram_name (scsm, "Level-1 MATLAB file...
-template");
+   scsm = set_diagram_name (scsm, "Level-1 MATLAB file\ntemplate");
    blk = instantiate_super_block ();
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -2606,8 +2566,7 @@ function scsm = subsystem_69 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [517, 405, 1027, 701]);
-   scsm = set_diagram_name (scsm, "Limited...
-integrator");
+   scsm = set_diagram_name (scsm, "Limited\nintegrator");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag(1)";
@@ -2635,8 +2594,7 @@ function scsm = subsystem_70 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
-   scsm = set_diagram_name (scsm, "MATLAB file...
-times two");
+   scsm = set_diagram_name (scsm, "MATLAB file\ntimes two");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag(1)";
@@ -2692,8 +2650,7 @@ function scsm = subsystem_64 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [36, 340, 438, 640]);
-   scsm = set_diagram_name (scsm, "Level-1 MATLAB file ...
-S-functions");
+   scsm = set_diagram_name (scsm, "Level-1 MATLAB file \nS-functions");
    blk = instantiate_super_block ();
    blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -2738,8 +2695,7 @@ S-functions");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Level-1 MATLAB file...
-template");
+   blk = set_block_ident (blk, "Level-1 MATLAB file\ntemplate");
    blk = set_block_origin (blk, [170, 53]);
    blk = set_block_size (blk, [70, 72]);
    blk = set_block_theta (blk, 0);
@@ -2836,8 +2792,7 @@ function scsm = subsystem_75 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [505, 219, 1007, 539]);
-   scsm = set_diagram_name (scsm, "Continuous time...
-variable step");
+   scsm = set_diagram_name (scsm, "Continuous time\nvariable step");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag(1)";
@@ -2893,8 +2848,7 @@ function scsm = subsystem_77 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [424, 410, 934, 706]);
-   scsm = set_diagram_name (scsm, "Inherited...
-sample time");
+   scsm = set_diagram_name (scsm, "Inherited\nsample time");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag(1)";
@@ -2922,8 +2876,7 @@ function scsm = subsystem_78 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [424, 410, 934, 706]);
-   scsm = set_diagram_name (scsm, "Inherited...
-sample time1");
+   scsm = set_diagram_name (scsm, "Inherited\nsample time1");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag(1)";
@@ -2962,8 +2915,7 @@ function scsm = subsystem_79 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [191, 535, 685, 847]);
-   scsm = set_diagram_name (scsm, "Level-2 MATLAB file...
-template");
+   scsm = set_diagram_name (scsm, "Level-2 MATLAB file\ntemplate");
    blk = instantiate_super_block ();
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -2989,8 +2941,7 @@ function scsm = subsystem_81 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [517, 405, 1027, 701]);
-   scsm = set_diagram_name (scsm, "Limited...
-integrator");
+   scsm = set_diagram_name (scsm, "Limited\nintegrator");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag(1)";
@@ -3018,8 +2969,7 @@ function scsm = subsystem_82 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
-   scsm = set_diagram_name (scsm, "MATLAB file...
-times two");
+   scsm = set_diagram_name (scsm, "MATLAB file\ntimes two");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag(1)";
@@ -3221,8 +3171,7 @@ function scsm = subsystem_72 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [79, 295, 490, 753]);
-   scsm = set_diagram_name (scsm, "Level-2  MATLAB file ...
-S-functions");
+   scsm = set_diagram_name (scsm, "Level-2  MATLAB file \nS-functions");
    blk = instantiate_super_block ();
    blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -3341,8 +3290,7 @@ S-functions");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Level-2 MATLAB file...
-template");
+   blk = set_block_ident (blk, "Level-2 MATLAB file\ntemplate");
    blk = set_block_origin (blk, [170, 41]);
    blk = set_block_size (blk, [67, 74]);
    blk = set_block_theta (blk, 0);
@@ -3463,8 +3411,7 @@ function scsm = subsystem_63 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [111, 239, 469, 465]);
-   scsm = set_diagram_name (scsm, "MATLAB file ...
-S-functions");
+   scsm = set_diagram_name (scsm, "MATLAB file \nS-functions");
    blk = instantiate_super_block ();
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -3473,8 +3420,7 @@ S-functions");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Level-1 MATLAB file ...
-S-functions");
+   blk = set_block_ident (blk, "Level-1 MATLAB file \nS-functions");
    blk = set_block_origin (blk, [207, 116]);
    blk = set_block_size (blk, [83, 63]);
    blk = set_block_theta (blk, 0);
@@ -3489,8 +3435,7 @@ S-functions");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Level-2  MATLAB file ...
-S-functions");
+   blk = set_block_ident (blk, "Level-2  MATLAB file \nS-functions");
    blk = set_block_origin (blk, [50, 114]);
    blk = set_block_size (blk, [85, 64]);
    blk = set_block_theta (blk, 0);
@@ -3500,9 +3445,7 @@ S-functions");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [182, 51]);
    params = struct();
-       params.txt = "Note: Level 1 MATLAB file S-functions are provided to ensure...
-Simulink models with predecessor S-functions simulate properly....
-Use Level-2 MATLAB file S-functions to develop new S-functions. ";
+       params.txt = "Note: Level 1 MATLAB file S-functions are provided to ensure\nSimulink models with predecessor S-functions simulate properly.\nUse Level-2 MATLAB file S-functions to develop new S-functions. ";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -3537,8 +3480,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "C++ ...
-S-functions");
+   blk = set_block_ident (blk, "C++ \nS-functions");
    blk = set_block_origin (blk, [230, 76]);
    blk = set_block_size (blk, [60, 60]);
    blk = set_block_theta (blk, 0);
@@ -3553,8 +3495,7 @@ S-functions");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "C-file...
-S-functions");
+   blk = set_block_ident (blk, "C-file\nS-functions");
    blk = set_block_origin (blk, [130, 76]);
    blk = set_block_size (blk, [60, 60]);
    blk = set_block_theta (blk, 0);
@@ -3569,8 +3510,7 @@ S-functions");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Fortran...
-S-functions");
+   blk = set_block_ident (blk, "Fortran\nS-functions");
    blk = set_block_origin (blk, [330, 76]);
    blk = set_block_size (blk, [60, 60]);
    blk = set_block_theta (blk, 0);
@@ -3585,8 +3525,7 @@ S-functions");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "MATLAB file ...
-S-functions");
+   blk = set_block_ident (blk, "MATLAB file \nS-functions");
    blk = set_block_origin (blk, [35, 76]);
    blk = set_block_size (blk, [60, 60]);
    blk = set_block_theta (blk, 0);

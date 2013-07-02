@@ -31,8 +31,8 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "M-S-Function");
    ctx = ...
-         [// Parameters = "ic";
-         // FunctionName = "msfcn_unit_delay"];
+         ["// Parameters = ""ic""";
+         "// FunctionName = ""msfcn_unit_delay"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -58,8 +58,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "MATLAB file (level-2) ...
-S-Function");
+   blk = set_block_ident (blk, "MATLAB file (level-2) \nS-Function");
    blk = set_block_origin (blk, [200, 152]);
    blk = set_block_size (blk, [90, 30]);
    blk = set_block_theta (blk, 0);
@@ -136,8 +135,7 @@ S-Function");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [84, 101]);
    params = struct();
-       params.txt = "Note: Change the sample time...
-in Sine Wave block";
+       params.txt = "Note: Change the sample time\nin Sine Wave block";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

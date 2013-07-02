@@ -31,8 +31,7 @@ function scsm = subsystem_3 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [174, 634, 672, 934]);
-   scsm = set_diagram_name (scsm, "Triggered...
-Subsystem");
+   scsm = set_diagram_name (scsm, "Triggered\nSubsystem");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -56,13 +55,13 @@ Subsystem");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         [// ZeroCross = "1";
-         // SampleTime = "1";
-         // OutputDataType = "auto";
-         // StatesWhenEnabling = "inherit";
-         // TriggerType = "rising";
-         // SampleTimeType = "triggered";
-         // ShowOutputPort = "0"];
+         ["// ZeroCross = ""1""";
+         "// SampleTime = ""1""";
+         "// OutputDataType = ""auto""";
+         "// StatesWhenEnabling = ""inherit""";
+         "// TriggerType = ""rising""";
+         "// SampleTimeType = ""triggered""";
+         "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -82,8 +81,8 @@ Subsystem");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// Parameters = "2";
-         // FunctionName = "sfun_port_triggered"];
+         ["// Parameters = ""2""";
+         "// FunctionName = ""sfun_port_triggered"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -243,8 +242,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Pulse...
-Generator");
+   blk = set_block_ident (blk, "Pulse\nGenerator");
    blk = set_block_origin (blk, [115, 250]);
    blk = set_block_size (blk, [45, 34]);
    blk = set_block_theta (blk, 0);
@@ -254,8 +252,8 @@ Generator");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// Parameters = "10";
-         // FunctionName = "sfun_port_triggered"];
+         ["// Parameters = ""10""";
+         "// FunctionName = ""sfun_port_triggered"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -458,8 +456,7 @@ Generator");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Triggered...
-Subsystem");
+   blk = set_block_ident (blk, "Triggered\nSubsystem");
    blk = set_block_origin (blk, [160, 177]);
    blk = set_block_size (blk, [100, 50]);
    blk = set_block_theta (blk, 0);

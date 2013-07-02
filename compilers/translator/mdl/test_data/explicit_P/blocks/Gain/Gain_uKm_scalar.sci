@@ -70,8 +70,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [234, 271]);
    params = struct();
-       params.txt = "Multiplying a scalar with vector or matrix is ...
-not allowed in the Gain block (although it is allowed in Matlab)! ";
+       params.txt = "Multiplying a scalar with vector or matrix is \nnot allowed in the Gain block (although it is allowed in Matlab)! ";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

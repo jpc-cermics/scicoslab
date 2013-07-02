@@ -9,8 +9,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
-   scsm = set_diagram_name (scsm, " Subsystem...
-definitions");
+   scsm = set_diagram_name (scsm, " Subsystem\ndefinitions");
 
 endfunction;
 
@@ -68,13 +67,13 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "ForIterator");
    ctx = ...
-         [// IterationLimit = "5";
-         // ExternalIncrement = "0";
-         // IndexMode = "One-based";
-         // ShowIterationPort = "1";
-         // ResetStates = "reset";
-         // IterationVariableDataType = "int32";
-         // IterationSource = "external"];
+         ["// IterationLimit = ""5""";
+         "// ExternalIncrement = ""0""";
+         "// IndexMode = ""One-based""";
+         "// ShowIterationPort = ""1""";
+         "// ResetStates = ""reset""";
+         "// IterationVariableDataType = ""int32""";
+         "// IterationSource = ""external"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -108,7 +107,7 @@ function scsm = subsystem_2 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -335,8 +334,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [179, 333]);
    params = struct();
-       params.txt = "This is an example of a for-subsystem that is used...
-to compute the sum of the numbers between 1 and N.";
+       params.txt = "This is an example of a for-subsystem that is used\nto compute the sum of the numbers between 1 and N.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

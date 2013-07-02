@@ -170,8 +170,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [347, 160]);
    params = struct();
-       params.txt = "Number of outputs =...
-[1 3 4 2]";
+       params.txt = "Number of outputs =\n[1 3 4 2]";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

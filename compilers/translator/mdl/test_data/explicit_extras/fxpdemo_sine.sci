@@ -58,7 +58,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -111,8 +111,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Sine Wave...
-1 rad/sec");
+   blk = set_block_ident (blk, "Sine Wave\n1 rad/sec");
    blk = set_block_origin (blk, [15, 48]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -130,8 +129,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Sine Wave...
-2 rad/sec");
+   blk = set_block_ident (blk, "Sine Wave\n2 rad/sec");
    blk = set_block_origin (blk, [15, 133]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -139,7 +137,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -221,11 +219,11 @@ function scsm = subsystem_0 ()
 
 endfunction;
 fxpdemo_sine = subsystem_0 ();
-fxpdemo_sine = set_final_time (fxpdemo_sine, "inf");
-tol = [ "1e-6"; "1e-3"; "auto"; "inf"; "0"; "FixedStepDiscrete"; "0.01" ];
+fxpdemo_sine = set_final_time (fxpdemo_sine, "%inf");
+tol = [ "1e-6"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "0.01" ];
 fxpdemo_sine = set_solver_parameters (fxpdemo_sine, tol);
 wks = ...
-      ["_final_simulation_time = inf"];
+      ["_final_simulation_time = %inf"];
 fxpdemo_sine = set_model_workspace (fxpdemo_sine, wks);
 
 fxpdemo_sine = evaluate_model (fxpdemo_sine, %scicos_context);

@@ -13,14 +13,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [20, 171]);
    params = struct();
-       params.txt = "This demo illustrates model reference variants. A Model block is used to...
-reference one Simulink model from another Simulink model. A Model block can...
-have different variants. A variant describes one of N possible modes a Model...
-block can operate in. Each variant of the Model block references a specific...
-model with model specific arguments. Only one variant is active for...
-simulation. You can switch the active variant of a Model block by changing the...
-values of variables in the base workspace or manually overriding variant...
-selection using the Model block dialog.";
+       params.txt = "This demo illustrates model reference variants. A Model block is used to\nreference one Simulink model from another Simulink model. A Model block can\nhave different variants. A variant describes one of N possible modes a Model\nblock can operate in. Each variant of the Model block references a specific\nmodel with model specific arguments. Only one variant is active for\nsimulation. You can switch the active variant of a Model block by changing the\nvalues of variables in the base workspace or manually overriding variant\nselection using the Model block dialog.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -49,7 +42,7 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "ModelReference");
    ctx = ...
-         [// SimulationMode = "Normal"];
+         ["// SimulationMode = ""Normal"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -152,7 +145,7 @@ function scsm = subsystem_0 ()
    blk0 = instantiate_block ("GENSIN_f");
    params = struct();
        params.M = ".1";
-       params.F = "pi / 3";
+       params.F = "%pi / 3";
        params.P = "0";
    blk0 = set_block_parameters (blk0, params);
    blk0 = set_block_nin (blk0, 0);
@@ -260,7 +253,7 @@ function scsm = subsystem_0 ()
    blk0 = instantiate_block ("GENSIN_f");
    params = struct();
        params.M = ".3";
-       params.F = "pi / 6";
+       params.F = "%pi / 6";
        params.P = "0";
    blk0 = set_block_parameters (blk0, params);
    blk0 = set_block_nin (blk0, 0);
@@ -327,9 +320,7 @@ tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_mdlref_variants = set_solver_parameters (sldemo_mdlref_variants, tol);
 wks = ...
       ["_final_simulation_time = 10.0";
-      "V_NONLINEAR_CONTROLLER = Simulink.Variant(''CTRL==1'')...
-V_SECOND_ORDER_CONTROLLER = Simulink.Variant(''CTRL==2'')...
-CTRL = 1"];
+      "V_NONLINEAR_CONTROLLER = Simulink.Variant(''CTRL==1'')\nV_SECOND_ORDER_CONTROLLER = Simulink.Variant(''CTRL==2'')\nCTRL = 1"];
 sldemo_mdlref_variants = set_model_workspace (sldemo_mdlref_variants, wks);
 
 sldemo_mdlref_variants = evaluate_model (sldemo_mdlref_variants, %scicos_context);

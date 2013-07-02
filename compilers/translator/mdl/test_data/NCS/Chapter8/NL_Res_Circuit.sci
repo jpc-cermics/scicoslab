@@ -1251,3 +1251,34 @@ function scsm = subsystem_0 ()
        params.Interpol.prompt = "Interpolate"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
+         "powerlibroot = which(''powersysdomain'');\nPSBroot = powerlibroot(1: end - 16);\n //\nswitch SimulationMode\n  case 1\n    message = sprintf(''Continuous'');\n  case 2\n    SampleTimeeval = evalin(''base'', SampleTime, ''NaN'');\n    if isnan(SampleTimeeval)\n      message = sprintf(''Warning !!,\nUndefined sample time'');\n    else \n      message = sprintf(''Discrete,\nTs = %.4g s.'', SampleTimeeval);\n    end\n  case 3\n    message = sprintf(''Phasors'');\nend\nif strcmp(bdroot, ''powerlib'')\n  message = ''powergui'';\nend\npower_initmask()";
+   tmp_diag = set_diagram_context (tmp_diag, ctx);
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag12] = add_block (scsm, blk);
+   scsm = add_explicit_link (scsm, [block_tag4, "1"], [block_tag6, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag3, "1"], [block_tag8, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag11, "1"], [block_tag10, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag9, "1"], [block_tag, "1"], [20, 0]);
+   scsm = add_explicit_link (scsm, [block_tag, "1"], [block_tag4, "1"], [0, -75]);
+   scsm = add_explicit_link (scsm, [block_tag, "2"], [block_tag5, "1"], []);
+   blk = instantiate_block ("TEXT_f");
+   blk = set_block_origin (blk, [405, 453]);
+   params = struct();
+       params.txt = "A Model that Implements a Nonlinear or\nTime-Varying Resistor in SimPowerSystems";
+       params.font = "2";
+       params.siz = "4";
+   blk = set_block_parameters (blk, params);
+   [scsm, block_tag13] = add_block (scsm, blk);
+
+endfunction;
+NL_Res_Circuit = subsystem_0 ();
+NL_Res_Circuit = set_final_time (NL_Res_Circuit, "1");
+tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode23t"; "0.001" ];
+NL_Res_Circuit = set_solver_parameters (NL_Res_Circuit, tol);
+wks = ...
+      ["_final_simulation_time = 1"];
+NL_Res_Circuit = set_model_workspace (NL_Res_Circuit, wks);
+
+NL_Res_Circuit = evaluate_model (NL_Res_Circuit, %scicos_context);
+
+scsm = NL_Res_Circuit;

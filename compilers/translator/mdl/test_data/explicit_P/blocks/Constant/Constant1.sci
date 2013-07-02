@@ -286,9 +286,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [60, 705]);
    params = struct();
-       params.txt = "Interpret vector...
- parameters...
-as 1-D is off here";
+       params.txt = "Interpret vector\n parameters\nas 1-D is off here";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -296,9 +294,7 @@ as 1-D is off here";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [564, 704]);
    params = struct();
-       params.txt = "Interpret vector...
- parameters...
-as 1-D is off here";
+       params.txt = "Interpret vector\n parameters\nas 1-D is off here";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -306,9 +302,7 @@ as 1-D is off here";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [60, 545]);
    params = struct();
-       params.txt = "Interpret vector...
- parameters...
-as 1-D is on here";
+       params.txt = "Interpret vector\n parameters\nas 1-D is on here";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -316,9 +310,7 @@ as 1-D is on here";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [564, 544]);
    params = struct();
-       params.txt = "Interpret vector...
- parameters...
-as 1-D is on here";
+       params.txt = "Interpret vector\n parameters\nas 1-D is on here";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

@@ -9,9 +9,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [340, 85, 1144, 644]);
-   scsm = set_diagram_name (scsm, "1 Type S...
-Thermocouple...
-model");
+   scsm = set_diagram_name (scsm, "1 Type S\nThermocouple\nmodel");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -42,8 +40,7 @@ model");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Thermocouple probe ...
-time constant is 30 msec");
+   blk = set_block_ident (blk, "Thermocouple probe \ntime constant is 30 msec");
    blk = set_block_origin (blk, [205, 437]);
    blk = set_block_size (blk, [60, 44]);
    blk = set_block_theta (blk, 0);
@@ -53,11 +50,9 @@ time constant is 30 msec");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Polyval");
    ctx = ...
-         [// coefs = "[ +2.71443176145e-021, -1.25068871393e-017, +2.55744251786e-014, -3.31465196389e-011, +3.22028823036e-008, -2.32477968689e-005, +1.25934289740e-002, +5.40313308631e+000, +0.00000000000e+000 ]";
-         // AttributesFormatString = "%<Description>";
-         // Description = "           0 deg C ice reference         ...
-      microVolts = f(Temperature degC)   ...
-(Segment 1) input range: -50 to 1063 degC"];
+         ["// coefs = ""[ +2.71443176145e-021, -1.25068871393e-017, +2.55744251786e-014, -3.31465196389e-011, +3.22028823036e-008, -2.32477968689e-005, +1.25934289740e-002, +5.40313308631e+000, +0.00000000000e+000 ]""";
+         "// AttributesFormatString = ""%<Description>""";
+         "// Description = ""           0 deg C ice reference         \n      microVolts = f(Temperature degC)   \n(Segment 1) input range: -50 to 1063 degC"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -83,9 +78,7 @@ time constant is 30 msec");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Type S...
-thermocouple...
-polynomial model");
+   blk = set_block_ident (blk, "Type S\nthermocouple\npolynomial model");
    blk = set_block_origin (blk, [365, 436]);
    blk = set_block_size (blk, [80, 46]);
    blk = set_block_theta (blk, 0);
@@ -137,9 +130,7 @@ function scsm = subsystem_2 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [340, 85, 1144, 644]);
-   scsm = set_diagram_name (scsm, "2 ADC ...
-input and hardware...
-model");
+   scsm = set_diagram_name (scsm, "2 ADC \ninput and hardware\nmodel");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -161,8 +152,7 @@ model");
    blk = instantiate_block ("CLR");
    params = struct();
        params.num = "poly(mtlb_fliplr(8.371694703680943e+005), ""s"", ""coeff"")";
-       params.den = "poly(mtlb_fliplr([1,1.884955592153875e+002,1.776528792196083e+004, ......
-                   8.371694703680943e+005]), ""s"", ""coeff"")";
+       params.den = "poly(mtlb_fliplr([1,1.884955592153875e+002,1.776528792196083e+004, ...\n                   8.371694703680943e+005]), ""s"", ""coeff"")";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -230,8 +220,7 @@ model");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Clocked...
-Sample and Hold");
+   blk = set_block_ident (blk, "Clocked\nSample and Hold");
    blk = set_block_origin (blk, [260, 115]);
    blk = set_block_size (blk, [35, 38]);
    blk = set_block_theta (blk, 0);
@@ -241,11 +230,11 @@ Sample and Hold");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "IdealADC");
    ctx = ...
-         [// NumberOfConverterBits = "12";
-         // Vmin = "0";
-         // OutputDataType = "uint16";
-         // OutputNegativeValues = "off";
-         // Vmax = "5"];
+         ["// NumberOfConverterBits = ""12""";
+         "// Vmin = ""0""";
+         "// OutputDataType = ""uint16""";
+         "// OutputNegativeValues = ""off""";
+         "// Vmax = ""5"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -281,8 +270,8 @@ Sample and Hold");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Bias");
    ctx = ...
-         [// Bias = "0.000236";
-         // SaturateOnIntegerOverflow = "0"];
+         ["// Bias = ""0.000236""";
+         "// SaturateOnIntegerOverflow = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -308,15 +297,14 @@ Sample and Hold");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "analog...
-bias");
+   blk = set_block_ident (blk, "analog\nbias");
    blk = set_block_origin (blk, [210, 472]);
    blk = set_block_size (blk, [85, 34]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(5 / (0.018661 + 0.000236))";
+       params.gain = "diag(5/(0.018661+0.000236))";
        params.over = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -326,9 +314,7 @@ bias");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "analog scaling gain for ...
-0-5 Volts full scale range...
-(ignore amplifier dynamics)");
+   blk = set_block_ident (blk, "analog scaling gain for \n0-5 Volts full scale range\n(ignore amplifier dynamics)");
    blk = set_block_origin (blk, [370, 457]);
    blk = set_block_size (blk, [170, 64]);
    blk = set_block_theta (blk, 0);
@@ -358,9 +344,7 @@ bias");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [564, 177]);
    params = struct();
-       params.txt = "12 bits in full scale range corresponds to...
-an LSB size on the order of ~0.5 degC and ...
-an in-range error of ~0.25 degC.";
+       params.txt = "12 bits in full scale range corresponds to\nan LSB size on the order of ~0.5 degC and \nan in-range error of ~0.25 degC.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -375,9 +359,7 @@ function scsm = subsystem_3 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [381, 154, 1185, 713]);
-   scsm = set_diagram_name (scsm, "3 Software specification...
-for converting...
-ADC values to temperature");
+   scsm = set_diagram_name (scsm, "3 Software specification\nfor converting\nADC values to temperature");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -414,8 +396,7 @@ ADC values to temperature");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Data Type...
-Conversion");
+   blk = set_block_ident (blk, "Data Type\nConversion");
    blk = set_block_origin (blk, [150, 261]);
    blk = set_block_size (blk, [55, 26]);
    blk = set_block_theta (blk, 0);
@@ -425,12 +406,12 @@ Conversion");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "LookupNDDirect");
    ctx = ...
-         [// maskTabDims = "1";
-         // clipFlag = "Warning";
-         // mxTable = "TypeS_tdegc_vs_bits";
-         // tabIsInput = "off";
-         // explicitNumDims = "1";
-         // outDims = "Element"];
+         ["// maskTabDims = ""1""";
+         "// clipFlag = ""Warning""";
+         "// mxTable = ""TypeS_tdegc_vs_bits""";
+         "// tabIsInput = ""off""";
+         "// explicitNumDims = ""1""";
+         "// outDims = ""Element"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -456,9 +437,7 @@ Conversion");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Type S...
-direct...
-conversion");
+   blk = set_block_ident (blk, "Type S\ndirect\nconversion");
    blk = set_block_origin (blk, [265, 371]);
    blk = set_block_size (blk, [55, 56]);
    blk = set_block_theta (blk, 0);
@@ -468,21 +447,21 @@ conversion");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "LookupNDInterp");
    ctx = ...
-         [// bp3 = "[1:3]";
-         // AttributesFormatString = "(%<tableData>)";
-         // numDimsPopupSelect = "   1   ";
-         // extrapMethod = "None - Clip";
-         // bp2 = "[10,22,31]";
-         // bp1 = "TypeS_bits_bp";
-         // searchMode = "Linear Search";
-         // vectorInputFlag = "off";
-         // bpcell = "{ [1:3], [1:3] }";
-         // interpMethod = "Linear";
-         // cacheBpFlag = "on";
-         // rangeErrorMode = "Warning";
-         // tableData = "TypeS_tdegc_interp";
-         // bp4 = "[1:3]";
-         // explicitNumDims = "2"];
+         ["// bp3 = ""[1:3]""";
+         "// AttributesFormatString = ""(%<tableData>)""";
+         "// numDimsPopupSelect = ""   1   """;
+         "// extrapMethod = ""None - Clip""";
+         "// bp2 = ""[10,22,31]""";
+         "// bp1 = ""TypeS_bits_bp""";
+         "// searchMode = ""Linear Search""";
+         "// vectorInputFlag = ""off""";
+         "// bpcell = ""{ [1:3], [1:3] }""";
+         "// interpMethod = ""Linear""";
+         "// cacheBpFlag = ""on""";
+         "// rangeErrorMode = ""Warning""";
+         "// tableData = ""TypeS_tdegc_interp""";
+         "// bp4 = ""[1:3]""";
+         "// explicitNumDims = ""2"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -508,9 +487,7 @@ conversion");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Type S...
-interpolated...
-conversion");
+   blk = set_block_ident (blk, "Type S\ninterpolated\nconversion");
    blk = set_block_origin (blk, [265, 248]);
    blk = set_block_size (blk, [55, 52]);
    blk = set_block_theta (blk, 0);
@@ -554,9 +531,7 @@ conversion");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [46, 500]);
    params = struct();
-       params.txt = "Input: 0 to 4095 integer ""counts"" , where...
-            0        counts corresponds to 0 input volts and -0.236 thermocouple millivolts...
-            4096 counts corresponds to 5 input volts and 18.661 thermocouple millivolts";
+       params.txt = "Input: 0 to 4095 integer ""counts"" , where\n            0        counts corresponds to 0 input volts and -0.236 thermocouple millivolts\n            4096 counts corresponds to 5 input volts and 18.661 thermocouple millivolts";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -564,10 +539,7 @@ conversion");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [336, 155]);
    params = struct();
-       params.txt = "Tables derived from ITS-90 thermocouple reference data...
-from NIST Standard Database 60 related to NIST Monograph 175 (ITS-90)....
-...
-";
+       params.txt = "Tables derived from ITS-90 thermocouple reference data\nfrom NIST Standard Database 60 related to NIST Monograph 175 (ITS-90).\n\n";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -575,8 +547,7 @@ from NIST Standard Database 60 related to NIST Monograph 175 (ITS-90)....
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [338, 356]);
    params = struct();
-       params.txt = "Direct look-up table is fast and has no numerical precision issues, ...
-but requires 4096 data points in table";
+       params.txt = "Direct look-up table is fast and has no numerical precision issues, \nbut requires 4096 data points in table";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -584,8 +555,7 @@ but requires 4096 data points in table";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [344, 233]);
    params = struct();
-       params.txt = "Interpolated table look-up uses far fewer data points, ...
-but loses some accuracy and requires more computation.";
+       params.txt = "Interpolated table look-up uses far fewer data points, \nbut loses some accuracy and requires more computation.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -682,9 +652,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "1 Type S...
-Thermocouple...
-model");
+   blk = set_block_ident (blk, "1 Type S\nThermocouple\nmodel");
    blk = set_block_origin (blk, [225, 334]);
    blk = set_block_size (blk, [80, 70]);
    blk = set_block_theta (blk, 0);
@@ -699,9 +667,7 @@ model");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "2 ADC ...
-input and hardware...
-model");
+   blk = set_block_ident (blk, "2 ADC \ninput and hardware\nmodel");
    blk = set_block_origin (blk, [370, 333]);
    blk = set_block_size (blk, [95, 72]);
    blk = set_block_theta (blk, 0);
@@ -716,9 +682,7 @@ model");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "3 Software specification...
-for converting...
-ADC values to temperature");
+   blk = set_block_ident (blk, "3 Software specification\nfor converting\nADC values to temperature");
    blk = set_block_origin (blk, [520, 334]);
    blk = set_block_size (blk, [85, 75]);
    blk = set_block_theta (blk, 0);
@@ -784,7 +748,7 @@ ADC values to temperature");
        params.Amin = "-abs(100)";
        params.Amax = "abs(100)";
        params.rule = "(100 >= 0) + 2 * (100 < 0)";
-       params.F = "2 * pi * (1)";
+       params.F = "2 * %pi * (1)";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -793,9 +757,7 @@ ADC values to temperature");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Square wave...
-source for generating...
-temperature values");
+   blk = set_block_ident (blk, "Square wave\nsource for generating\ntemperature values");
    blk = set_block_origin (blk, [40, 354]);
    blk = set_block_size (blk, [45, 30]);
    blk = set_block_theta (blk, 0);
@@ -805,8 +767,8 @@ temperature values");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Bias");
    ctx = ...
-         [// Bias = "100";
-         // SaturateOnIntegerOverflow = "0"];
+         ["// Bias = ""100""";
+         "// SaturateOnIntegerOverflow = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -910,9 +872,7 @@ temperature values");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [411, 523]);
    params = struct();
-       params.txt = "Temperature measurement system...
-A chain of components from ...
-physical phenomenon to software values ";
+       params.txt = "Temperature measurement system\nA chain of components from \nphysical phenomenon to software values ";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -920,12 +880,7 @@ physical phenomenon to software values ";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [126, 197]);
    params = struct();
-       params.txt = "1) The thermocouple model has  ...
-a polynomial for a Type S thermo-...
-couple using data from NIST ...
-Standard Database 60 as well ...
-as a simple model of the probe...
-and bead time constant.";
+       params.txt = "1) The thermocouple model has  \na polynomial for a Type S thermo-\ncouple using data from NIST \nStandard Database 60 as well \nas a simple model of the probe\nand bead time constant.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -933,15 +888,7 @@ and bead time constant.";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [331, 177]);
    params = struct();
-       params.txt = "2) The analog to digital converter ...
-(ADC) subsystemincludes analog ...
-scaling and filtering, plus a ...
-sampled data quantizer.  ...
-Conversion time is not modeled ...
-as it is typically ~2 orders of ...
-magnitude smaller in time scale ...
-compared to the rest of the ...
-simulation.";
+       params.txt = "2) The analog to digital converter \n(ADC) subsystemincludes analog \nscaling and filtering, plus a \nsampled data quantizer.  \nConversion time is not modeled \nas it is typically ~2 orders of \nmagnitude smaller in time scale \ncompared to the rest of the \nsimulation.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -949,11 +896,7 @@ simulation.";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [541, 202]);
    params = struct();
-       params.txt = "3) Two conversion techniques ...
-are used  in the software...
-specification to show some ...
-of the options available for ...
-modeling nonlinear behavior.";
+       params.txt = "3) Two conversion techniques \nare used  in the software\nspecification to show some \nof the options available for \nmodeling nonlinear behavior.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -961,8 +904,7 @@ modeling nonlinear behavior.";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [266, 438]);
    params = struct();
-       params.txt = "Continuous...
-time";
+       params.txt = "Continuous\ntime";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -970,8 +912,7 @@ time";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [561, 438]);
    params = struct();
-       params.txt = "Discrete...
-time";
+       params.txt = "Discrete\ntime";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -979,8 +920,7 @@ time";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [416, 438]);
    params = struct();
-       params.txt = "Continuous &...
-Discrete (mixed)";
+       params.txt = "Continuous &\nDiscrete (mixed)";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -988,8 +928,7 @@ Discrete (mixed)";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [111, 433]);
    params = struct();
-       params.txt = "Look inside...
-each subsystem:";
+       params.txt = "Look inside\neach subsystem:";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

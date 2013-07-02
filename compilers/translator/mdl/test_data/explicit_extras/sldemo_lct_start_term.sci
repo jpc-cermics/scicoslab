@@ -20,8 +20,7 @@ function scsm = subsystem_3 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [251, 455, 699, 623]);
-   scsm = set_diagram_name (scsm, "Triggered...
-Subsystem");
+   scsm = set_diagram_name (scsm, "Triggered\nSubsystem");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -32,9 +31,9 @@ Subsystem");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "EnablePort");
    ctx = ...
-         [// ZeroCross = "1";
-         // StatesWhenEnabling = "held";
-         // ShowOutputPort = "0"];
+         ["// ZeroCross = ""1""";
+         "// StatesWhenEnabling = ""held""";
+         "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -128,7 +127,7 @@ Subsystem");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -164,7 +163,7 @@ Subsystem");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// FunctionName = "sldemo_sfun_fault"];
+         ["// FunctionName = ""sldemo_sfun_fault"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -247,8 +246,7 @@ function scsm = subsystem_2 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Triggered...
-Subsystem");
+   blk = set_block_ident (blk, "Triggered\nSubsystem");
    blk = set_block_origin (blk, [30, 41]);
    blk = set_block_size (blk, [100, 42]);
    blk = set_block_theta (blk, 0);
@@ -327,7 +325,7 @@ function scsm = subsystem_4 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -628,10 +626,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [14, 212]);
    params = struct();
-       params.txt = "mdlInitializeConditions \rightarrow call initFaultCounter() \rightarrow reset the fault counter...
-mdlStart  \rightarrow call openLogFile()   \rightarrow open the file ''sldemo\_lct\_fault.log'' for logging faults...
-mdlOutput \rightarrow call incAndLogFaultCounter()  \rightarrow increment the fault counter and append one line in the log file...
-mldTerminate  \rightarrow call closeLogFile()  \rightarrow close the logging file";
+       params.txt = "mdlInitializeConditions \rightarrow call initFaultCounter() \rightarrow reset the fault counter\nmdlStart  \rightarrow call openLogFile()   \rightarrow open the file ''sldemo\_lct\_fault.log'' for logging faults\nmdlOutput \rightarrow call incAndLogFaultCounter()  \rightarrow increment the fault counter and append one line in the log file\nmldTerminate  \rightarrow call closeLogFile()  \rightarrow close the logging file";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -647,8 +642,7 @@ mldTerminate  \rightarrow call closeLogFile()  \rightarrow close the logging fil
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [236, 434]);
    params = struct();
-       params.txt = "This demonstration illustrates how the Legacy Code Tool is used to ...
-call legacy functions that have start and terminate actions";
+       params.txt = "This demonstration illustrates how the Legacy Code Tool is used to \ncall legacy functions that have start and terminate actions";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -664,8 +658,7 @@ call legacy functions that have start and terminate actions";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [17, 123]);
    params = struct();
-       params.txt = "To view the sources for this demonstration...
-click the links below.";
+       params.txt = "To view the sources for this demonstration\nclick the links below.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

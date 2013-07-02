@@ -9,8 +9,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [56, 119, 289, 253]);
-   scsm = set_diagram_name (scsm, "Dot Product...
-S-function");
+   scsm = set_diagram_name (scsm, "Dot Product\nS-function");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -52,7 +51,7 @@ S-function");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// FunctionName = "sdotproduct"];
+         ["// FunctionName = ""sdotproduct"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -151,8 +150,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Dot Product...
-S-function");
+   blk = set_block_ident (blk, "Dot Product\nS-function");
    blk = set_block_origin (blk, [180, 144]);
    blk = set_block_size (blk, [45, 44]);
    blk = set_block_theta (blk, 0);
@@ -223,7 +221,7 @@ S-function");
    params = struct();
        params.M = "21: 40";
        params.F = "1";
-       params.P = "pi / 2";
+       params.P = "%pi / 2";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);

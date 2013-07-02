@@ -44,8 +44,8 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// Parameters = "SParameter1, SParameter2";
-         // FunctionName = "sldemo_sfun_work"];
+         ["// Parameters = ""SParameter1, SParameter2""";
+         "// FunctionName = ""sldemo_sfun_work"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -97,10 +97,7 @@ function scsm = subsystem_2 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [338, 65]);
    params = struct();
-       params.txt = "\uparrow...
-This legacy function apply a one integration step delay. The output is the previous input value....
-The parameters P1 and P2 set the initial values of the sub structure fields ""upper\_saturation\_limit"" and...
-""lower\_saturation\_limit""";
+       params.txt = "\uparrow\nThis legacy function apply a one integration step delay. The output is the previous input value.\nThe parameters P1 and P2 set the initial values of the sub structure fields ""upper\_saturation\_limit"" and\n""lower\_saturation\_limit""";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -121,8 +118,8 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "BusSelector");
    ctx = ...
-         [// OutputSignals = "limits";
-         // OutputAsBus = "0"];
+         ["// OutputSignals = ""limits""";
+         "// OutputAsBus = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -235,14 +232,14 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DiscretePulseGenerator");
    ctx = ...
-         [// VectorParams1D = "1";
-         // SampleTime = "0.1";
-         // TimeSource = "Use simulation time";
-         // PulseType = "Sample based";
-         // PhaseDelay = "0";
-         // PulseWidth = "1";
-         // Amplitude = "int32(1)";
-         // Period = "2"];
+         ["// VectorParams1D = ""1""";
+         "// SampleTime = ""0.1""";
+         "// TimeSource = ""Use simulation time""";
+         "// PulseType = ""Sample based""";
+         "// PhaseDelay = ""0""";
+         "// PulseWidth = ""1""";
+         "// Amplitude = ""int32(1)""";
+         "// Period = ""2"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -259,8 +256,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Pulse...
-Generator");
+   blk = set_block_ident (blk, "Pulse\nGenerator");
    blk = set_block_origin (blk, [45, 289]);
    blk = set_block_size (blk, [45, 34]);
    blk = set_block_theta (blk, 0);
@@ -311,8 +307,8 @@ Generator");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "SignalConversion");
    ctx = ...
-         [// ConversionOutput = "Virtual bus";
-         // OverrideOpt = "0"];
+         ["// ConversionOutput = ""Virtual bus""";
+         "// OverrideOpt = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -402,8 +398,7 @@ Generator");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [406, 416]);
    params = struct();
-       params.txt = "This demonstration illustrates how the Legacy Code Tool is used to ...
-call legacy functions that have instance specific persistent memory";
+       params.txt = "This demonstration illustrates how the Legacy Code Tool is used to \ncall legacy functions that have instance specific persistent memory";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -427,8 +422,7 @@ call legacy functions that have instance specific persistent memory";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [17, 95]);
    params = struct();
-       params.txt = "To view the sources for this demonstration...
-click the links below.";
+       params.txt = "To view the sources for this demonstration\nclick the links below.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

@@ -9,8 +9,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [712, 313, 1132, 451]);
-   scsm = set_diagram_name (scsm, "Find edges of ...
-bit transitions in time");
+   scsm = set_diagram_name (scsm, "Find edges of \nbit transitions in time");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -39,11 +38,11 @@ bit transitions in time");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "HitCross");
    ctx = ...
-         [// HitCrossingOffset = "0";
-         // ZeroCross = "1";
-         // SampleTime = "-1";
-         // ShowOutputPort = "1";
-         // HitCrossingDirection = "either"];
+         ["// HitCrossingOffset = ""0""";
+         "// ZeroCross = ""1""";
+         "// SampleTime = ""-1""";
+         "// ShowOutputPort = ""1""";
+         "// HitCrossingDirection = ""either"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -69,8 +68,7 @@ bit transitions in time");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Hit ...
-Crossing");
+   blk = set_block_ident (blk, "Hit \nCrossing");
    blk = set_block_origin (blk, [450, 48]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -78,7 +76,7 @@ Crossing");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -97,8 +95,8 @@ Crossing");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Bias");
    ctx = ...
-         [// Bias = "0.5";
-         // SaturateOnIntegerOverflow = "0"];
+         ["// Bias = ""0.5""";
+         "// SaturateOnIntegerOverflow = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -134,8 +132,8 @@ Crossing");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Rounding");
    ctx = ...
-         [// SampleTime = "-1";
-         // Operator = "floor"];
+         ["// SampleTime = ""-1""";
+         "// Operator = ""floor"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -210,8 +208,7 @@ function scsm = subsystem_3 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [722, 289, 1062, 387]);
-   scsm = set_diagram_name (scsm, "Rescale volts to...
-match ADC signal");
+   scsm = set_diagram_name (scsm, "Rescale volts to\nmatch ADC signal");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -235,8 +232,8 @@ match ADC signal");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Bias");
    ctx = ...
-         [// Bias = "0";
-         // SaturateOnIntegerOverflow = "0"];
+         ["// Bias = ""0""";
+         "// SaturateOnIntegerOverflow = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -269,7 +266,7 @@ match ADC signal");
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(4096 / 5)";
+       params.gain = "diag(4096/5)";
        params.over = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -332,8 +329,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Find edges of ...
-bit transitions in time");
+   blk = set_block_ident (blk, "Find edges of \nbit transitions in time");
    blk = set_block_origin (blk, [420, 192]);
    blk = set_block_size (blk, [45, 30]);
    blk = set_block_theta (blk, 0);
@@ -345,11 +341,11 @@ bit transitions in time");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "IdealADC");
    ctx = ...
-         [// NumberOfConverterBits = "12";
-         // Vmin = "0";
-         // OutputDataType = "int16";
-         // OutputNegativeValues = "0";
-         // Vmax = "5"];
+         ["// NumberOfConverterBits = ""12""";
+         "// Vmin = ""0""";
+         "// OutputDataType = ""int16""";
+         "// OutputNegativeValues = ""0""";
+         "// Vmax = ""5"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -402,8 +398,7 @@ bit transitions in time");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Rescale volts to...
-match ADC signal");
+   blk = set_block_ident (blk, "Rescale volts to\nmatch ADC signal");
    blk = set_block_origin (blk, [235, 244]);
    blk = set_block_size (blk, [80, 36]);
    blk = set_block_theta (blk, 0);
@@ -445,9 +440,7 @@ match ADC signal");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Sweep Across...
-Voltage Range...
-(Reference signal)");
+   blk = set_block_ident (blk, "Sweep Across\nVoltage Range\n(Reference signal)");
    blk = set_block_origin (blk, [75, 382]);
    blk = set_block_size (blk, [45, 30]);
    blk = set_block_theta (blk, 0);
@@ -511,9 +504,7 @@ Voltage Range...
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [354, 473]);
    params = struct();
-       params.txt = "Analog to Digital Converter (ADC)...
-quantization algorithm...
-(zero conversion time)";
+       params.txt = "Analog to Digital Converter (ADC)\nquantization algorithm\n(zero conversion time)";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -521,10 +512,7 @@ quantization algorithm...
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [369, 113]);
    params = struct();
-       params.txt = "The blocks driving outports 1 and 3 convert the ...
-continuous reference signal into equivalent ""bit units"" ...
-to capture bit transitions in time so the plot ...
-shows the transitions clearly.";
+       params.txt = "The blocks driving outports 1 and 3 convert the \ncontinuous reference signal into equivalent ""bit units"" \nto capture bit transitions in time so the plot \nshows the transitions clearly.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -532,9 +520,7 @@ shows the transitions clearly.";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [479, 333]);
    params = struct();
-       params.txt = "Run the simulation....
-Visualize quantization effects ...
-with the plot created after the run.";
+       params.txt = "Run the simulation.\nVisualize quantization effects \nwith the plot created after the run.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

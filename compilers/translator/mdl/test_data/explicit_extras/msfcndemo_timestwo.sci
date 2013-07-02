@@ -47,7 +47,7 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "M-S-Function");
    ctx = ...
-         [// FunctionName = "msfcn_times_two"];
+         ["// FunctionName = ""msfcn_times_two"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -73,8 +73,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "MATLAB file (level-2) ...
-S-Function");
+   blk = set_block_ident (blk, "MATLAB file (level-2) \nS-Function");
    blk = set_block_origin (blk, [195, 213]);
    blk = set_block_size (blk, [90, 46]);
    blk = set_block_theta (blk, 0);
@@ -144,8 +143,7 @@ S-Function");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Pulse...
-Generator");
+   blk = set_block_ident (blk, "Pulse\nGenerator");
    blk = set_block_origin (blk, [50, 191]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);

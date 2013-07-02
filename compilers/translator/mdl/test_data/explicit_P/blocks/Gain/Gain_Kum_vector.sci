@@ -164,8 +164,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [58, 587]);
    params = struct();
-       params.txt = "Here u is treated...
-as a vector";
+       params.txt = "Here u is treated\nas a vector";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -173,9 +172,7 @@ as a vector";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [225, 49]);
    params = struct();
-       params.txt = "Note: [1; 2; 3] * u is NOT allowed. ...
-The input vector u isn''t automatically converted to a row matrix....
-However, such automatic conversion occurs when the mode is u.*K";
+       params.txt = "Note: [1; 2; 3] * u is NOT allowed. \nThe input vector u isn''t automatically converted to a row matrix.\nHowever, such automatic conversion occurs when the mode is u.*K";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

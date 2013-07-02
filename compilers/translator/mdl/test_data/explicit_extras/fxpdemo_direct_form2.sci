@@ -171,7 +171,7 @@ function scsm = subsystem_0 ()
        params.Amin = "-abs(1)";
        params.Amax = "abs(1)";
        params.rule = "(1 >= 0) + 2 * (1 < 0)";
-       params.F = "2 * pi * (0.005)";
+       params.F = "2 * %pi * (0.005)";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -226,8 +226,7 @@ function scsm = subsystem_0 ()
        params.per = "200";
        params.N = "15";
        params.heritance = "1";
-       params.nom = "Output...
-Comparison";
+       params.nom = "Output\nComparison";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -236,8 +235,7 @@ Comparison";
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Output...
-Comparison");
+   blk = set_block_ident (blk, "Output\nComparison");
    blk = set_block_origin (blk, [720, 279]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -245,7 +243,7 @@ Comparison");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "1";
-       params.sgn = "[+1,+1,+1,+1]";
+       params.sgn = "[ +1, +1, +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -263,7 +261,7 @@ Comparison");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "1";
-       params.sgn = "[+1,+1,+1,+1]";
+       params.sgn = "[ +1, +1, +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);

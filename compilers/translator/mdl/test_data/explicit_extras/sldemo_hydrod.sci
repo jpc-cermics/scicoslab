@@ -71,14 +71,14 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Rod");
    ctx = ...
-         [// zName = "displacement";
-         // M = "M";
-         // thetaDotName = "angular_velocity";
-         // L = "L";
-         // thetaName = "angular_displacement";
-         // LibraryVersion = "1.30";
-         // zDotName = "velocity";
-         // I = "I"];
+         ["// zName = ""displacement""";
+         "// M = ""M""";
+         "// thetaDotName = ""angular_velocity""";
+         "// L = ""L""";
+         "// thetaName = ""angular_displacement""";
+         "// LibraryVersion = ""1.30""";
+         "// zDotName = ""velocity""";
+         "// I = ""I"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -157,8 +157,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Mechanical...
-Load");
+   blk = set_block_ident (blk, "Mechanical\nLoad");
    blk = set_block_origin (blk, [252.5, 290.5]);
    blk = set_block_size (blk, [80, 285]);
    blk = set_block_theta (blk, 270);
@@ -212,15 +211,15 @@ Load");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "ValveCylinderPistonForceAssy");
    ctx = ...
-         [// C1 = "C1";
-         // Ac = "Ac";
-         // assemblyName = "forceLeft";
-         // rho = "rho";
-         // Cd = "Cd";
-         // p30 = "9.81*M/2/Ac";
-         // beta = "Beta";
-         // LibraryVersion = "1.30";
-         // V30 = "V30"];
+         ["// C1 = ""C1""";
+         "// Ac = ""Ac""";
+         "// assemblyName = ""forceLeft""";
+         "// rho = ""rho""";
+         "// Cd = ""Cd""";
+         "// p30 = ""9.81*M/2/Ac""";
+         "// beta = ""Beta""";
+         "// LibraryVersion = ""1.30""";
+         "// V30 = ""V30"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -287,8 +286,7 @@ Load");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Valve/Cylinder/Piston...
- Force Assembly 1");
+   blk = set_block_ident (blk, "Valve/Cylinder/Piston\n Force Assembly 1");
    blk = set_block_origin (blk, [130, 246]);
    blk = set_block_size (blk, [135, 59]);
    blk = set_block_theta (blk, 270);
@@ -298,15 +296,15 @@ Load");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "ValveCylinderPistonForceAssy");
    ctx = ...
-         [// C1 = "C1";
-         // Ac = "Ac";
-         // assemblyName = "forceRight";
-         // rho = "rho";
-         // Cd = "Cd";
-         // p30 = "9.81*M/2/Ac";
-         // beta = "Beta";
-         // LibraryVersion = "1.30";
-         // V30 = "V30"];
+         ["// C1 = ""C1""";
+         "// Ac = ""Ac""";
+         "// assemblyName = ""forceRight""";
+         "// rho = ""rho""";
+         "// Cd = ""Cd""";
+         "// p30 = ""9.81*M/2/Ac""";
+         "// beta = ""Beta""";
+         "// LibraryVersion = ""1.30""";
+         "// V30 = ""V30"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -373,8 +371,7 @@ Load");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Valve/Cylinder/Piston...
- Force Assembly 2");
+   blk = set_block_ident (blk, "Valve/Cylinder/Piston\n Force Assembly 2");
    blk = set_block_origin (blk, [320, 246]);
    blk = set_block_size (blk, [135, 59]);
    blk = set_block_theta (blk, 270);
@@ -382,7 +379,7 @@ Load");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -481,11 +478,11 @@ Load");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Pump");
    ctx = ...
-         [// t = "[0        .04]";
-         // p10 = "9.81*M/2/Ac";
-         // LibraryVersion = "1.30";
-         // Qpump = "Qmax*[1 1]";
-         // C2 = "C2/10"];
+         ["// t = ""[0        .04]""";
+         "// p10 = ""9.81*M/2/Ac""";
+         "// LibraryVersion = ""1.30""";
+         "// Qpump = ""Qmax*[1 1]""";
+         "// C2 = ""C2/10"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -527,8 +524,7 @@ Load");
        params.per = "0.1";
        params.N = "15";
        params.heritance = "1";
-       params.nom = "theta...
- (rad)";
+       params.nom = "theta\n (rad)";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -537,8 +533,7 @@ Load");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "theta...
- (rad)");
+   blk = set_block_ident (blk, "theta\n (rad)");
    blk = set_block_origin (blk, [300, 503]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 270);
@@ -554,8 +549,7 @@ Load");
        params.per = "0.1";
        params.N = "15";
        params.heritance = "1";
-       params.nom = "z (purple), za (blue) ...
-& zb (yellow) (m)";
+       params.nom = "z (purple), za (blue) \n& zb (yellow) (m)";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -564,8 +558,7 @@ Load");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "z (purple), za (blue) ...
-& zb (yellow) (m)");
+   blk = set_block_ident (blk, "z (purple), za (blue) \n& zb (yellow) (m)");
    blk = set_block_origin (blk, [510, 548]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -617,12 +610,7 @@ sldemo_hydrod = set_final_time (sldemo_hydrod, "0.1");
 tol = [ "1e-6"; "1e-3"; "auto"; "0.1"; "0"; "ode45"; "auto" ];
 sldemo_hydrod = set_solver_parameters (sldemo_hydrod, tol);
 wks = ...
-      ["% Load the initial conditions and initialization data...
-% Using the same MAT file as ...
-% sldemo_hydcyl.mdl ...
-% sldemo_hydcyl4.mdl...
-% sldemo_hydrod.mdl...
-load(''sldemo_hydcyl_data'')";
+      [" // Load the initial conditions and initialization data\n // Using the same MAT file as \n // sldemo_hydcyl.mdl \n // sldemo_hydcyl4.mdl\n // sldemo_hydrod.mdl\nload(''sldemo_hydcyl_data'')";
       "_final_simulation_time = 0.1"];
 sldemo_hydrod = set_model_workspace (sldemo_hydrod, wks);
 

@@ -80,8 +80,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Random...
-Number");
+   blk = set_block_ident (blk, "Random\nNumber");
    blk = set_block_origin (blk, [35, 185]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);

@@ -50,8 +50,7 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Derivative...
-Gain");
+   blk = set_block_ident (blk, "Derivative\nGain");
    blk = set_block_origin (blk, [130, 90]);
    blk = set_block_size (blk, [35, 24]);
    blk = set_block_theta (blk, 0);
@@ -64,8 +63,7 @@ Gain");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Ideal...
-Derivative");
+   blk = set_block_ident (blk, "Ideal\nDerivative");
    blk = set_block_origin (blk, [205, 90]);
    blk = set_block_size (blk, [40, 24]);
    blk = set_block_theta (blk, 0);
@@ -82,8 +80,7 @@ Derivative");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Integral...
-Gain");
+   blk = set_block_ident (blk, "Integral\nGain");
    blk = set_block_origin (blk, [125, 170]);
    blk = set_block_size (blk, [40, 24]);
    blk = set_block_theta (blk, 0);
@@ -93,8 +90,8 @@ Gain");
        params.x0 = "0";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -120,8 +117,7 @@ Gain");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Proportional...
-Gain");
+   blk = set_block_ident (blk, "Proportional\nGain");
    blk = set_block_origin (blk, [130, 233]);
    blk = set_block_size (blk, [40, 28]);
    blk = set_block_theta (blk, 0);
@@ -129,7 +125,7 @@ Gain");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1,+1]";
+       params.sgn = "[ +1, +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -180,9 +176,7 @@ function scsm = subsystem_2 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [70, 117, 594, 486]);
-   scsm = set_diagram_name (scsm, "PID Controller...
-(with Approximate...
-Derivative)");
+   scsm = set_diagram_name (scsm, "PID Controller\n(with Approximate\nDerivative)");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -223,8 +217,7 @@ Derivative)");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Derivative...
-Divisor");
+   blk = set_block_ident (blk, "Derivative\nDivisor");
    blk = set_block_origin (blk, [255, 166]);
    blk = set_block_size (blk, [45, 26]);
    blk = set_block_theta (blk, 0);
@@ -241,8 +234,7 @@ Divisor");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Derivative...
-Gain");
+   blk = set_block_ident (blk, "Derivative\nGain");
    blk = set_block_origin (blk, [125, 166]);
    blk = set_block_size (blk, [45, 26]);
    blk = set_block_theta (blk, 0);
@@ -252,8 +244,8 @@ Gain");
        params.x0 = "0";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -279,8 +271,7 @@ Gain");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Integral...
-Gain");
+   blk = set_block_ident (blk, "Integral\nGain");
    blk = set_block_origin (blk, [130, 230]);
    blk = set_block_size (blk, [45, 28]);
    blk = set_block_theta (blk, 0);
@@ -290,8 +281,8 @@ Gain");
        params.x0 = "0";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -317,8 +308,7 @@ Gain");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Proportional...
-Gain");
+   blk = set_block_ident (blk, "Proportional\nGain");
    blk = set_block_origin (blk, [130, 296]);
    blk = set_block_size (blk, [40, 26]);
    blk = set_block_theta (blk, 0);
@@ -326,7 +316,7 @@ Gain");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1,+1]";
+       params.sgn = "[ +1, +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -343,7 +333,7 @@ Gain");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -403,21 +393,21 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Delay");
    ctx = ...
-         [// InitialConditionSource = "Dialog";
-         // RemoveProtectionDelayLength = "0";
-         // InputProcessing = "Inherited";
-         // PreventDirectFeedthrough = "0";
-         // InitialCondition = "0.0";
-         // DelayLengthSource = "Dialog";
-         // SampleTime = "-1";
-         // DelayLength = "2";
-         // StateMustResolveToSignalObject = "0";
-         // DiagnosticForOutOfRangeDelayLength = "None";
-         // UseCircularBuffer = "0";
-         // InputPortMap = "u0";
-         // DelayLengthUpperLimit = "100";
-         // ExternalReset = "None";
-         // CodeGenStateStorageClass = "Auto"];
+         ["// InitialConditionSource = ""Dialog""";
+         "// RemoveProtectionDelayLength = ""0""";
+         "// InputProcessing = ""Inherited""";
+         "// PreventDirectFeedthrough = ""0""";
+         "// InitialCondition = ""0.0""";
+         "// DelayLengthSource = ""Dialog""";
+         "// SampleTime = ""-1""";
+         "// DelayLength = ""2""";
+         "// StateMustResolveToSignalObject = ""0""";
+         "// DiagnosticForOutOfRangeDelayLength = ""None""";
+         "// UseCircularBuffer = ""0""";
+         "// InputPortMap = ""u0""";
+         "// DelayLengthUpperLimit = ""100""";
+         "// ExternalReset = ""None""";
+         "// CodeGenStateStorageClass = ""Auto"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -517,8 +507,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Dot...
-Product");
+   blk = set_block_ident (blk, "Dot\nProduct");
    blk = set_block_origin (blk, [75, 41]);
    blk = set_block_size (blk, [40, 42]);
    blk = set_block_theta (blk, 0);
@@ -528,8 +517,8 @@ Product");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// Parameters = "numDims,table,interpMethod,extrapMethod,rangeErrorMode,NumSelectionDims";
-         // FunctionName = "sfun_kflookupnd"];
+         ["// Parameters = ""numDims,table,interpMethod,extrapMethod,rangeErrorMode,NumSelectionDims""";
+         "// FunctionName = ""sfun_kflookupnd"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -564,8 +553,7 @@ Product");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Interpolation (n-D)...
-using PreLookup");
+   blk = set_block_ident (blk, "Interpolation (n-D)\nusing PreLookup");
    blk = set_block_origin (blk, [255, 32]);
    blk = set_block_size (blk, [55, 55]);
    blk = set_block_theta (blk, 0);
@@ -575,8 +563,8 @@ using PreLookup");
        params.xx = "[1: 3]";
        params.yy = "[1: 3]";
        params.zz = "[4,5,6;16,19,20;10,18,23]";
-       params.Method = "1";
        params.graf = "n";
+       params.Method = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -585,8 +573,7 @@ using PreLookup");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Lookup...
-Table (2-D)");
+   blk = set_block_ident (blk, "Lookup\nTable (2-D)");
    blk = set_block_origin (blk, [180, -95]);
    blk = set_block_size (blk, [65, 64]);
    blk = set_block_theta (blk, 0);
@@ -631,8 +618,7 @@ Table (2-D)");
        params.I.prompt = "Integral:";
        params.D.value = "0";
        params.D.prompt = "Derivative:"
-   blk = set_block_mask (blk, params, "Enter expressions for proportional, integral, and derivative terms....
-P+I/s+Ds");
+   blk = set_block_mask (blk, params, "Enter expressions for proportional, integral, and derivative terms.\nP+I/s+Ds");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_super_block ();
@@ -643,9 +629,7 @@ P+I/s+Ds");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "PID Controller...
-(with Approximate...
-Derivative)");
+   blk = set_block_ident (blk, "PID Controller\n(with Approximate\nDerivative)");
    blk = set_block_origin (blk, [320, -93]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -659,8 +643,7 @@ Derivative)");
        params.D.prompt = "Derivative:";
        params.N.value = "100";
        params.N.prompt = "Derivative divisor(N):"
-   blk = set_block_mask (blk, params, "Enter Proportional(P), Integral(I), and Derivative(D) and divisor (N) terms....
-P+I/s+Ds/(1/Ns+1)");
+   blk = set_block_mask (blk, params, "Enter Proportional(P), Integral(I), and Derivative(D) and divisor (N) terms.\nP+I/s+Ds/(1/Ns+1)");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_super_block ();
@@ -668,8 +651,8 @@ P+I/s+Ds/(1/Ns+1)");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// Parameters = "bpData, searchMode, cacheBpFlag, extrapMode, rangeErrorMode, outputFlag, IndexDataType";
-         // FunctionName = "sfun_idxsearch"];
+         ["// Parameters = ""bpData, searchMode, cacheBpFlag, extrapMode, rangeErrorMode, outputFlag, IndexDataType""";
+         "// FunctionName = ""sfun_idxsearch"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -695,8 +678,7 @@ P+I/s+Ds/(1/Ns+1)");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "PreLookup...
-Index Search");
+   blk = set_block_ident (blk, "PreLookup\nIndex Search");
    blk = set_block_origin (blk, [160, 36]);
    blk = set_block_size (blk, [50, 52]);
    blk = set_block_theta (blk, 0);
@@ -706,8 +688,8 @@ Index Search");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// Parameters = "(getdatatypespecs(OutDataType,OutScaling,DblOver,0)),[DoSatur RndMeth-1],DblOver,dolog,mgainval,(getdatatypespecs(GainDataType,GainScaling,DblOver,MatRadixGroup)),samptime,vinit,OutputDataTypeScalingMode,GainDataTypeScalingMode";
-         // FunctionName = "sfix_fir"];
+         ["// Parameters = ""(getdatatypespecs(OutDataType,OutScaling,DblOver,0)),[DoSatur RndMeth-1],DblOver,dolog,mgainval,(getdatatypespecs(GainDataType,GainScaling,DblOver,MatRadixGroup)),samptime,vinit,OutputDataTypeScalingMode,GainDataTypeScalingMode""";
+         "// FunctionName = ""sfix_fir"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -733,8 +715,7 @@ Index Search");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Weighted...
-Moving Average");
+   blk = set_block_ident (blk, "Weighted\nMoving Average");
    blk = set_block_origin (blk, [345, 37]);
    blk = set_block_size (blk, [120, 40]);
    blk = set_block_theta (blk, 0);
@@ -743,11 +724,7 @@ Moving Average");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [266, 139]);
    params = struct();
-       params.txt = "Some blocks have been linked to this library rather than the ...
-main Simulink library in order to preserve compatibility with ...
-previous versions of Simulink and Fixed-Point. Please run ...
-slupdate on your model to make the links point to the main ...
-Simulink library.";
+       params.txt = "Some blocks have been linked to this library rather than the \nmain Simulink library in order to preserve compatibility with \nprevious versions of Simulink and Fixed-Point. Please run \nslupdate on your model to make the links point to the main \nSimulink library.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

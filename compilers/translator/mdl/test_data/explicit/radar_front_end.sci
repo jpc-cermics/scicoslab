@@ -68,9 +68,9 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Integer Delay");
    ctx = ...
-         [// NumDelays = "1";
-         // samptime = "-1";
-         // vinit = "-inf"];
+         ["// NumDelays = ""1""";
+         "// samptime = ""-1""";
+         "// vinit = ""-inf"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -105,9 +105,9 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Integer Delay");
    ctx = ...
-         [// NumDelays = "1";
-         // samptime = "-1";
-         // vinit = "inf"];
+         ["// NumDelays = ""1""";
+         "// samptime = ""-1""";
+         "// vinit = ""inf"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -522,8 +522,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "From...
-Workspace");
+   blk = set_block_ident (blk, "From\nWorkspace");
    blk = set_block_origin (blk, [25, 506]);
    blk = set_block_size (blk, [130, 26]);
    blk = set_block_theta (blk, 0);
@@ -550,16 +549,16 @@ Workspace");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Probe");
    ctx = ...
-         [// ProbeFrameDataType = "double";
-         // ProbeSignalDimensions = "0";
-         // ProbeComplexityDataType = "double";
-         // ProbeComplexSignal = "0";
-         // ProbeSampleTime = "1";
-         // ProbeDimensionsDataType = "double";
-         // ProbeSampleTimeDataType = "double";
-         // ProbeWidth = "0";
-         // ProbeWidthDataType = "double";
-         // ProbeFramedSignal = "0"];
+         ["// ProbeFrameDataType = ""double""";
+         "// ProbeSignalDimensions = ""0""";
+         "// ProbeComplexityDataType = ""double""";
+         "// ProbeComplexSignal = ""0""";
+         "// ProbeSampleTime = ""1""";
+         "// ProbeDimensionsDataType = ""double""";
+         "// ProbeSampleTimeDataType = ""double""";
+         "// ProbeWidth = ""0""";
+         "// ProbeWidthDataType = ""double""";
+         "// ProbeFramedSignal = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -634,10 +633,7 @@ Workspace");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [28, 415]);
    params = struct();
-       params.txt = "Model Properties -> Callbacks -> InitFcn...
-...
-load CPE690_example_input;...
-load CPE690_project_input;";
+       params.txt = "Model Properties -> Callbacks -> InitFcn\n\nload CPE690_example_input;\nload CPE690_project_input;";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -645,8 +641,7 @@ load CPE690_project_input;";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [393, 249]);
    params = struct();
-       params.txt = """The output is a 2x1 vector that specifies ...
-the period and offset of the sample time""";
+       params.txt = """The output is a 2x1 vector that specifies \nthe period and offset of the sample time""";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

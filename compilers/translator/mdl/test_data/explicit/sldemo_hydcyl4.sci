@@ -9,8 +9,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [200, 443, 477, 579]);
-   scsm = set_diagram_name (scsm, "Control Valve...
-Command");
+   scsm = set_diagram_name (scsm, "Control Valve\nCommand");
    blk = instantiate_block ("TIME_f");
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -133,8 +132,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Control Valve...
-Command");
+   blk = set_block_ident (blk, "Control Valve\nCommand");
    blk = set_block_origin (blk, [75, 300]);
    blk = set_block_size (blk, [40, 28]);
    blk = set_block_theta (blk, 0);
@@ -144,7 +142,7 @@ Command");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1,+1,+1]";
+       params.sgn = "[ +1, +1, +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -154,8 +152,7 @@ Command");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 1);
-   blk = set_block_ident (blk, "Load...
-Flow");
+   blk = set_block_ident (blk, "Load\nFlow");
    blk = set_block_origin (blk, [397.5, 43.5]);
    blk = set_block_size (blk, [20, 71]);
    blk = set_block_theta (blk, 270);
@@ -185,11 +182,7 @@ Flow");
        params.per = "0.1";
        params.N = "15";
        params.heritance = "1";
-       params.nom = "Positions (m)...
-x1 (yellow)...
-x2 (purple)...
-x3 (blue)...
-x4 (red)";
+       params.nom = "Positions (m)\nx1 (yellow)\nx2 (purple)\nx3 (blue)\nx4 (red)";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -198,11 +191,7 @@ x4 (red)";
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Positions (m)...
-x1 (yellow)...
-x2 (purple)...
-x3 (blue)...
-x4 (red)");
+   blk = set_block_ident (blk, "Positions (m)\nx1 (yellow)\nx2 (purple)\nx3 (blue)\nx4 (red)");
    blk = set_block_origin (blk, [540, 269]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -212,18 +201,18 @@ x4 (red)");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Pump");
    ctx = ...
-         [// SystemSampleTime = "-1";
-         // ShowPortLabels = "FromPortIcon";
-         // RTWMemSecDataConstants = "Inherit from model";
-         // t = "[0 0.05 0.051 0.1]";
-         // RTWMemSecFuncInitTerm = "Inherit from model";
-         // p10 = "Qmax/C2/2";
-         // Qpump = "Qmax*[1 1 0.5 0.5]";
-         // RTWMemSecDataParameters = "Inherit from model";
-         // RTWMemSecDataInternal = "Inherit from model";
-         // C2 = "C2";
-         // FunctionWithSeparateData = "0";
-         // RTWMemSecFuncExecute = "Inherit from model"];
+         ["// SystemSampleTime = ""-1""";
+         "// ShowPortLabels = ""FromPortIcon""";
+         "// RTWMemSecDataConstants = ""Inherit from model""";
+         "// t = ""[0 0.05 0.051 0.1]""";
+         "// RTWMemSecFuncInitTerm = ""Inherit from model""";
+         "// p10 = ""Qmax/C2/2""";
+         "// Qpump = ""Qmax*[1 1 0.5 0.5]""";
+         "// RTWMemSecDataParameters = ""Inherit from model""";
+         "// RTWMemSecDataInternal = ""Inherit from model""";
+         "// C2 = ""C2""";
+         "// FunctionWithSeparateData = ""0""";
+         "// RTWMemSecFuncExecute = ""Inherit from model"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -265,9 +254,7 @@ x4 (red)");
        params.per = "0.1";
        params.N = "15";
        params.heritance = "1";
-       params.nom = "Supply...
-Pressure...
-p1 (Pa)";
+       params.nom = "Supply\nPressure\np1 (Pa)";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -276,9 +263,7 @@ p1 (Pa)";
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 1);
-   blk = set_block_ident (blk, "Supply...
-Pressure...
-p1 (Pa)");
+   blk = set_block_ident (blk, "Supply\nPressure\np1 (Pa)");
    blk = set_block_origin (blk, [145, 79]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 270);
@@ -348,22 +333,22 @@ p1 (Pa)");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Valve/Cylinder/Piston/Spring Assembly");
    ctx = ...
-         [// SystemSampleTime = "-1";
-         // C1 = "C1";
-         // ShowPortLabels = "FromPortIcon";
-         // Ac = "Ac";
-         // RTWMemSecDataConstants = "Inherit from model";
-         // assemblyName = "Spring1";
-         // rho = "rho";
-         // Cd = "Cd";
-         // RTWMemSecFuncInitTerm = "Inherit from model";
-         // K = "K";
-         // beta = "Beta";
-         // V30 = "V30";
-         // RTWMemSecDataParameters = "Inherit from model";
-         // RTWMemSecDataInternal = "Inherit from model";
-         // FunctionWithSeparateData = "0";
-         // RTWMemSecFuncExecute = "Inherit from model"];
+         ["// SystemSampleTime = ""-1""";
+         "// C1 = ""C1""";
+         "// ShowPortLabels = ""FromPortIcon""";
+         "// Ac = ""Ac""";
+         "// RTWMemSecDataConstants = ""Inherit from model""";
+         "// assemblyName = ""Spring1""";
+         "// rho = ""rho""";
+         "// Cd = ""Cd""";
+         "// RTWMemSecFuncInitTerm = ""Inherit from model""";
+         "// K = ""K""";
+         "// beta = ""Beta""";
+         "// V30 = ""V30""";
+         "// RTWMemSecDataParameters = ""Inherit from model""";
+         "// RTWMemSecDataInternal = ""Inherit from model""";
+         "// FunctionWithSeparateData = ""0""";
+         "// RTWMemSecFuncExecute = ""Inherit from model"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -422,22 +407,22 @@ p1 (Pa)");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Valve/Cylinder/Piston/Spring Assembly");
    ctx = ...
-         [// SystemSampleTime = "-1";
-         // C1 = "C1";
-         // ShowPortLabels = "FromPortIcon";
-         // Ac = "Ac/4";
-         // RTWMemSecDataConstants = "Inherit from model";
-         // assemblyName = "Spring2";
-         // rho = "rho";
-         // Cd = "Cd";
-         // RTWMemSecFuncInitTerm = "Inherit from model";
-         // K = "K/4";
-         // beta = "Beta";
-         // V30 = "V30";
-         // RTWMemSecDataParameters = "Inherit from model";
-         // RTWMemSecDataInternal = "Inherit from model";
-         // FunctionWithSeparateData = "0";
-         // RTWMemSecFuncExecute = "Inherit from model"];
+         ["// SystemSampleTime = ""-1""";
+         "// C1 = ""C1""";
+         "// ShowPortLabels = ""FromPortIcon""";
+         "// Ac = ""Ac/4""";
+         "// RTWMemSecDataConstants = ""Inherit from model""";
+         "// assemblyName = ""Spring2""";
+         "// rho = ""rho""";
+         "// Cd = ""Cd""";
+         "// RTWMemSecFuncInitTerm = ""Inherit from model""";
+         "// K = ""K/4""";
+         "// beta = ""Beta""";
+         "// V30 = ""V30""";
+         "// RTWMemSecDataParameters = ""Inherit from model""";
+         "// RTWMemSecDataInternal = ""Inherit from model""";
+         "// FunctionWithSeparateData = ""0""";
+         "// RTWMemSecFuncExecute = ""Inherit from model"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -496,22 +481,22 @@ p1 (Pa)");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Valve/Cylinder/Piston/Spring Assembly");
    ctx = ...
-         [// SystemSampleTime = "-1";
-         // C1 = "C1";
-         // ShowPortLabels = "FromPortIcon";
-         // Ac = "Ac*4";
-         // RTWMemSecDataConstants = "Inherit from model";
-         // assemblyName = "Spring3";
-         // rho = "rho";
-         // Cd = "Cd";
-         // RTWMemSecFuncInitTerm = "Inherit from model";
-         // K = "K*4";
-         // beta = "Beta";
-         // V30 = "V30";
-         // RTWMemSecDataParameters = "Inherit from model";
-         // RTWMemSecDataInternal = "Inherit from model";
-         // FunctionWithSeparateData = "0";
-         // RTWMemSecFuncExecute = "Inherit from model"];
+         ["// SystemSampleTime = ""-1""";
+         "// C1 = ""C1""";
+         "// ShowPortLabels = ""FromPortIcon""";
+         "// Ac = ""Ac*4""";
+         "// RTWMemSecDataConstants = ""Inherit from model""";
+         "// assemblyName = ""Spring3""";
+         "// rho = ""rho""";
+         "// Cd = ""Cd""";
+         "// RTWMemSecFuncInitTerm = ""Inherit from model""";
+         "// K = ""K*4""";
+         "// beta = ""Beta""";
+         "// V30 = ""V30""";
+         "// RTWMemSecDataParameters = ""Inherit from model""";
+         "// RTWMemSecDataInternal = ""Inherit from model""";
+         "// FunctionWithSeparateData = ""0""";
+         "// RTWMemSecFuncExecute = ""Inherit from model"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -570,22 +555,22 @@ p1 (Pa)");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Valve/Cylinder/Piston/Spring Assembly");
    ctx = ...
-         [// SystemSampleTime = "-1";
-         // C1 = "C1";
-         // ShowPortLabels = "FromPortIcon";
-         // Ac = "Ac";
-         // RTWMemSecDataConstants = "Inherit from model";
-         // assemblyName = "Spring4";
-         // rho = "rho";
-         // Cd = "Cd";
-         // RTWMemSecFuncInitTerm = "Inherit from model";
-         // K = "K";
-         // beta = "Beta/1000";
-         // V30 = "V30";
-         // RTWMemSecDataParameters = "Inherit from model";
-         // RTWMemSecDataInternal = "Inherit from model";
-         // FunctionWithSeparateData = "0";
-         // RTWMemSecFuncExecute = "Inherit from model"];
+         ["// SystemSampleTime = ""-1""";
+         "// C1 = ""C1""";
+         "// ShowPortLabels = ""FromPortIcon""";
+         "// Ac = ""Ac""";
+         "// RTWMemSecDataConstants = ""Inherit from model""";
+         "// assemblyName = ""Spring4""";
+         "// rho = ""rho""";
+         "// Cd = ""Cd""";
+         "// RTWMemSecFuncInitTerm = ""Inherit from model""";
+         "// K = ""K""";
+         "// beta = ""Beta/1000""";
+         "// V30 = ""V30""";
+         "// RTWMemSecDataParameters = ""Inherit from model""";
+         "// RTWMemSecDataInternal = ""Inherit from model""";
+         "// FunctionWithSeparateData = ""0""";
+         "// RTWMemSecFuncExecute = ""Inherit from model"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -691,12 +676,7 @@ sldemo_hydcyl4 = set_final_time (sldemo_hydcyl4, "0.1");
 tol = [ "auto"; "1e-6"; "auto"; "0.1"; "0"; "ode45"; "auto" ];
 sldemo_hydcyl4 = set_solver_parameters (sldemo_hydcyl4, tol);
 wks = ...
-      ["% Load the initial conditions and initialization data...
-% Using the same MAT file as ...
-% sldemo_hydcyl.mdl ...
-% sldemo_hydcyl4.mdl...
-% sldemo_hydrod.mdl...
-load(''sldemo_hydcyl_data'')";
+      [" // Load the initial conditions and initialization data\n // Using the same MAT file as \n // sldemo_hydcyl.mdl \n // sldemo_hydcyl4.mdl\n // sldemo_hydrod.mdl\nload(''sldemo_hydcyl_data'')";
       "_final_simulation_time = 0.1"];
 sldemo_hydcyl4 = set_model_workspace (sldemo_hydcyl4, wks);
 

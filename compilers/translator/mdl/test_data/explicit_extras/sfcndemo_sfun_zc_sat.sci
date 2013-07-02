@@ -131,8 +131,8 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// Parameters = "ub, lb";
-         // FunctionName = "sfun_zc_sat"];
+         ["// Parameters = ""ub, lb""";
+         "// FunctionName = ""sfun_zc_sat"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -158,9 +158,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Zero Crossing...
-with Saturation...
-S-Function");
+   blk = set_block_ident (blk, "Zero Crossing\nwith Saturation\nS-Function");
    blk = set_block_origin (blk, [125, 140]);
    blk = set_block_size (blk, [80, 40]);
    blk = set_block_theta (blk, 0);

@@ -138,7 +138,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -174,16 +174,16 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "");
    ctx = ...
-         [// SystemSampleTime = "-1";
-         // ShowPortLabels = "FromPortIcon";
-         // RTWMemSecDataConstants = "Inherit from model";
-         // GeneratePreprocessorConditionals = "0";
-         // RTWMemSecFuncInitTerm = "Inherit from model";
-         // LibraryVersion = "1.130";
-         // RTWMemSecDataParameters = "Inherit from model";
-         // RTWMemSecDataInternal = "Inherit from model";
-         // FunctionWithSeparateData = "0";
-         // RTWMemSecFuncExecute = "Inherit from model"];
+         ["// SystemSampleTime = ""-1""";
+         "// ShowPortLabels = ""FromPortIcon""";
+         "// RTWMemSecDataConstants = ""Inherit from model""";
+         "// GeneratePreprocessorConditionals = ""0""";
+         "// RTWMemSecFuncInitTerm = ""Inherit from model""";
+         "// LibraryVersion = ""1.130""";
+         "// RTWMemSecDataParameters = ""Inherit from model""";
+         "// RTWMemSecDataInternal = ""Inherit from model""";
+         "// FunctionWithSeparateData = ""0""";
+         "// RTWMemSecFuncExecute = ""Inherit from model"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 0]);
@@ -232,15 +232,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [53, 246]);
    params = struct();
-       params.txt = "\bfInstructions\rm...
-1. C long is defined on the hardware configuration pane. Double-click the yellow button...
-    below to launch it....
-2. Generate code by double-clicking the blue button below.  ...
-    An HTML report is displayed automatically....
-3. Inspect the generated source files using the hyperlinks embedded in the report....
-...
-\bfNote\rm...
-Any word length up to 128 can be used. Type emulation code is generated as required..";
+       params.txt = "\bfInstructions\rm\n1. C long is defined on the hardware configuration pane. Double-click the yellow button\n    below to launch it.\n2. Generate code by double-clicking the blue button below.  \n    An HTML report is displayed automatically.\n3. Inspect the generated source files using the hyperlinks embedded in the report.\n\n\bfNote\rm\nAny word length up to 128 can be used. Type emulation code is generated as required..";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

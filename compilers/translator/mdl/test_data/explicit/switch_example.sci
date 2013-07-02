@@ -52,7 +52,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_block ("TOWS_c");
    params = struct();
-       params.nz = "inf";
+       params.nz = "%inf";
        params.varnam = "u";
        params.herit = "1";
    blk = set_block_parameters (blk, params);
@@ -175,7 +175,7 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// FunctionName = "switching_ctrl_ex"];
+         ["// FunctionName = ""switching_ctrl_ex"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -201,8 +201,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Optimal...
-Switching controller");
+   blk = set_block_ident (blk, "Optimal\nSwitching controller");
    blk = set_block_origin (blk, [400, 347]);
    blk = set_block_size (blk, [110, 34]);
    blk = set_block_theta (blk, 0);
@@ -228,7 +227,7 @@ Switching controller");
    [scsm, block_tag15] = add_block (scsm, blk);
    blk = instantiate_block ("TOWS_c");
    params = struct();
-       params.nz = "inf";
+       params.nz = "%inf";
        params.varnam = "switch_signal";
        params.herit = "1";
    blk = set_block_parameters (blk, params);
@@ -274,7 +273,7 @@ Switching controller");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// FunctionName = "switching_example"];
+         ["// FunctionName = ""switching_example"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -380,7 +379,7 @@ Switching controller");
    [scsm, block_tag22] = add_block (scsm, blk);
    blk = instantiate_block ("TOWS_c");
    params = struct();
-       params.nz = "inf";
+       params.nz = "%inf";
        params.varnam = "xout";
        params.herit = "1";
    blk = set_block_parameters (blk, params);
@@ -398,7 +397,7 @@ Switching controller");
    [scsm, block_tag23] = add_block (scsm, blk);
    blk = instantiate_block ("TOWS_c");
    params = struct();
-       params.nz = "inf";
+       params.nz = "%inf";
        params.varnam = "yout";
        params.herit = "1";
    blk = set_block_parameters (blk, params);
@@ -446,11 +445,7 @@ Switching controller");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [164, 507]);
    params = struct();
-       params.txt = "Double click on manual switch1...
-to switch plant/controller...
-during simulation...
-...
-LEAVE REST UNCHANGED";
+       params.txt = "Double click on manual switch1\nto switch plant/controller\nduring simulation\n\nLEAVE REST UNCHANGED";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

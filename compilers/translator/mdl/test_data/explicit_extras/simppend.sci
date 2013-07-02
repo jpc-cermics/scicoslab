@@ -9,8 +9,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [599, 653, 814, 741]);
-   scsm = set_diagram_name (scsm, "Animation...
-Function");
+   scsm = set_diagram_name (scsm, "Animation\nFunction");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -34,8 +33,8 @@ Function");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// Parameters = "ts";
-         // FunctionName = "pndanim1"];
+         ["// Parameters = ""ts""";
+         "// FunctionName = ""pndanim1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -74,8 +73,7 @@ function scsm = subsystem_2 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [176, 101]);
    params = struct();
-       params.txt = "Associated with the demo is an animation function that...
-will automatically open a figure window and display to it.";
+       params.txt = "Associated with the demo is an animation function that\nwill automatically open a figure window and display to it.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -83,8 +81,7 @@ will automatically open a figure window and display to it.";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [170, 146]);
    params = struct();
-       params.txt = "This system models a simple pendulum system with...
-an applied external moment that varies periodically.";
+       params.txt = "This system models a simple pendulum system with\nan applied external moment that varies periodically.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -92,8 +89,7 @@ an applied external moment that varies periodically.";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [172, 56]);
    params = struct();
-       params.txt = "Try experimenting with different initial conditions and...
-different setting for the applied moment M.";
+       params.txt = "Try experimenting with different initial conditions and\ndifferent setting for the applied moment M.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -144,8 +140,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Animation...
-Function");
+   blk = set_block_ident (blk, "Animation\nFunction");
    blk = set_block_origin (blk, [415, 272]);
    blk = set_block_size (blk, [35, 36]);
    blk = set_block_theta (blk, 0);
@@ -170,8 +165,7 @@ Function");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Applied...
-Moment M");
+   blk = set_block_ident (blk, "Applied\nMoment M");
    blk = set_block_origin (blk, [20, 323]);
    blk = set_block_size (blk, [45, 34]);
    blk = set_block_theta (blk, 0);
@@ -201,8 +195,7 @@ Moment M");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Pivot point...
-for pendulum");
+   blk = set_block_ident (blk, "Pivot point\nfor pendulum");
    blk = set_block_origin (blk, [190, 329]);
    blk = set_block_size (blk, [30, 32]);
    blk = set_block_theta (blk, 0);
@@ -210,7 +203,7 @@ for pendulum");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1,-1]";
+       params.sgn = "[ +1, -1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -264,8 +257,8 @@ for pendulum");
        params.x0 = "45";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -284,8 +277,8 @@ for pendulum");
        params.x0 = "0";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -294,8 +287,7 @@ for pendulum");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "theta...
-dot");
+   blk = set_block_ident (blk, "theta\ndot");
    blk = set_block_origin (blk, [215, 263]);
    blk = set_block_size (blk, [25, 34]);
    blk = set_block_theta (blk, 0);
@@ -332,8 +324,7 @@ dot");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [157, 98]);
    params = struct();
-       params.txt = "Simple Pendulum System...
-(Double click on the ""?"" for more info)";
+       params.txt = "Simple Pendulum System\n(Double click on the ""?"" for more info)";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -341,8 +332,7 @@ dot");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [156, 58]);
    params = struct();
-       params.txt = "To start and stop the simulation, use the ""Start/Stop""...
-selection in the ""Simulation"" pull-down menu";
+       params.txt = "To start and stop the simulation, use the ""Start/Stop""\nselection in the ""Simulation"" pull-down menu";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

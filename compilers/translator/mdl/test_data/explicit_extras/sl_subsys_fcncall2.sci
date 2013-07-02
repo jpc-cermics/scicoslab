@@ -9,8 +9,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
-   scsm = set_diagram_name (scsm, " Subsystem...
-definitions");
+   scsm = set_diagram_name (scsm, " Subsystem\ndefinitions");
 
 endfunction;
 
@@ -79,7 +78,7 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// FunctionName = "sf_sfun"];
+         ["// FunctionName = ""sf_sfun"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -208,7 +207,7 @@ function scsm = subsystem_4 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// FunctionName = "sf_sfun"];
+         ["// FunctionName = ""sf_sfun"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -279,13 +278,13 @@ function scsm = subsystem_3 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         [// ZeroCross = "1";
-         // SampleTime = "1";
-         // OutputDataType = "auto";
-         // StatesWhenEnabling = "inherit";
-         // TriggerType = "function-call";
-         // SampleTimeType = "triggered";
-         // ShowOutputPort = "0"];
+         ["// ZeroCross = ""1""";
+         "// SampleTime = ""1""";
+         "// OutputDataType = ""auto""";
+         "// StatesWhenEnabling = ""inherit""";
+         "// TriggerType = ""function-call""";
+         "// SampleTimeType = ""triggered""";
+         "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -319,7 +318,7 @@ function scsm = subsystem_3 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -442,13 +441,13 @@ function scsm = subsystem_5 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         [// ZeroCross = "1";
-         // SampleTime = "1";
-         // OutputDataType = "auto";
-         // StatesWhenEnabling = "inherit";
-         // TriggerType = "function-call";
-         // SampleTimeType = "triggered";
-         // ShowOutputPort = "0"];
+         ["// ZeroCross = ""1""";
+         "// SampleTime = ""1""";
+         "// OutputDataType = ""auto""";
+         "// StatesWhenEnabling = ""inherit""";
+         "// TriggerType = ""function-call""";
+         "// SampleTimeType = ""triggered""";
+         "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -466,7 +465,7 @@ function scsm = subsystem_5 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -662,21 +661,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [75, 399]);
    params = struct();
-       params.txt = "Nested function-call with data sharing...
-...
-The Chart is executing the function, [d1,d2]=f() and f in turn executes g....
-After invoking f, it then later uses the values d1 and d2 computed by f and g. ...
-The functions, f and g, are sharing data via the signal, s (f/Out2 feeds g/In1)....
-Simulink treats the signal, s, as if it were a data store....
-...
-In general the inputs to a function-call subsystem must be executed before the ...
-function-call initiator (Chart in this case), except when the signal is coming ...
-from a block executed by a common function-call initiator. For our example,...
-f() is a function-call initiator of g(). However Chart is a function-call...
-initiator of f(), thus Chart is a common function-call initiator of both...
-f() and g(). Therefore, the signal, s, below can be thought of as a data store in ...
-that it is like a global working variable that is read and written to by...
-f() and g() in any given order (as defined by the Chart).";
+       params.txt = "Nested function-call with data sharing\n\nThe Chart is executing the function, [d1,d2]=f() and f in turn executes g.\nAfter invoking f, it then later uses the values d1 and d2 computed by f and g. \nThe functions, f and g, are sharing data via the signal, s (f/Out2 feeds g/In1).\nSimulink treats the signal, s, as if it were a data store.\n\nIn general the inputs to a function-call subsystem must be executed before the \nfunction-call initiator (Chart in this case), except when the signal is coming \nfrom a block executed by a common function-call initiator. For our example,\nf() is a function-call initiator of g(). However Chart is a function-call\ninitiator of f(), thus Chart is a common function-call initiator of both\nf() and g(). Therefore, the signal, s, below can be thought of as a data store in \nthat it is like a global working variable that is read and written to by\nf() and g() in any given order (as defined by the Chart).";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

@@ -9,20 +9,19 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [90, 447, 518, 595]);
-   scsm = set_diagram_name (scsm, "Fixed Point...
-TestSignal");
+   scsm = set_diagram_name (scsm, "Fixed Point\nTestSignal");
    blk = instantiate_super_block ();
    blk = set_block_icon_text (blk, "Fixed-Point Gateway In?");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Fixed-Point Gateway In");
    ctx = ...
-         [// InRealWorld = "Real World Value";
-         // OutDataType = "sfix(16)";
-         // OutputDataTypeScalingMode = "Specify via dialog";
-         // DoSatur = "on";
-         // OutScaling = "2^(-15)";
-         // LockScale = "on";
-         // RndMeth = "Floor"];
+         ["// InRealWorld = ""Real World Value""";
+         "// OutDataType = ""sfix(16)""";
+         "// OutputDataTypeScalingMode = ""Specify via dialog""";
+         "// DoSatur = ""on""";
+         "// OutScaling = ""2^(-15)""";
+         "// LockScale = ""on""";
+         "// RndMeth = ""Floor"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -56,7 +55,7 @@ TestSignal");
    blk = instantiate_block ("GENSIN_f");
    params = struct();
        params.M = "0.5";
-       params.F = "2 * pi * (2)";
+       params.F = "2 * %pi * (2)";
        params.P = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -66,8 +65,7 @@ TestSignal");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Signal...
-Generator1");
+   blk = set_block_ident (blk, "Signal\nGenerator1");
    blk = set_block_origin (blk, [25, 88]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -75,7 +73,7 @@ Generator1");
    blk = instantiate_block ("GENSIN_f");
    params = struct();
        params.M = "0.5";
-       params.F = "2 * pi * (80)";
+       params.F = "2 * %pi * (80)";
        params.P = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -85,8 +83,7 @@ Generator1");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Signal...
-Generator2");
+   blk = set_block_ident (blk, "Signal\nGenerator2");
    blk = set_block_origin (blk, [25, 28]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -94,7 +91,7 @@ Generator2");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -162,8 +159,7 @@ Generator2");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Zero-Order...
-Hold");
+   blk = set_block_ident (blk, "Zero-Order\nHold");
    blk = set_block_origin (blk, [165, 88]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -210,9 +206,7 @@ function scsm = subsystem_3 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [36, 383, 860, 812]);
-   scsm = set_diagram_name (scsm, "Switch the...
-Coefficient Sets...
-at 0.5 seconds");
+   scsm = set_diagram_name (scsm, "Switch the\nCoefficient Sets\nat 0.5 seconds");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -321,8 +315,7 @@ at 0.5 seconds");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Constant");
+   blk = set_block_ident (blk, "FixPt\nConstant");
    blk = set_block_origin (blk, [25, 224]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -332,24 +325,24 @@ Constant");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Propagation");
    ctx = ...
-         [// BiasMult = "1";
-         // PropDataTypeMode = "Inherit via propagation rule";
-         // IsSigned = "IsSigned1 or IsSigned2";
-         // NumBitsMult = "1";
-         // IfRefSingle = "single";
-         // NumBitsAllowFinal = "1:128";
-         // IfRefDouble = "double";
-         // BiasBase = "Bias1";
-         // PropDataType = "sfix(16)";
-         // ValuesUsedBestPrec = "[5 -7]";
-         // SlopeBase = "min([Slope1 Slope2])";
-         // NumBitsAdd = "0";
-         // BiasAdd = "0";
-         // NumBitsBase = "max([NumBits1 NumBits2])";
-         // PropScalingMode = "Inherit via propagation rule";
-         // SlopeAdd = "0";
-         // SlopeMult = "1";
-         // PropScaling = "2^-10"];
+         ["// BiasMult = ""1""";
+         "// PropDataTypeMode = ""Inherit via propagation rule""";
+         "// IsSigned = ""IsSigned1 or IsSigned2""";
+         "// NumBitsMult = ""1""";
+         "// IfRefSingle = ""single""";
+         "// NumBitsAllowFinal = ""1:128""";
+         "// IfRefDouble = ""double""";
+         "// BiasBase = ""Bias1""";
+         "// PropDataType = ""sfix(16)""";
+         "// ValuesUsedBestPrec = ""[5 -7]""";
+         "// SlopeBase = ""min([Slope1 Slope2])""";
+         "// NumBitsAdd = ""0""";
+         "// BiasAdd = ""0""";
+         "// NumBitsBase = ""max([NumBits1 NumBits2])""";
+         "// PropScalingMode = ""Inherit via propagation rule""";
+         "// SlopeAdd = ""0""";
+         "// SlopeMult = ""1""";
+         "// PropScaling = ""2^-10"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -386,9 +379,7 @@ Constant");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Data Type...
-Propagation");
+   blk = set_block_ident (blk, "FixPt\nData Type\nPropagation");
    blk = set_block_origin (blk, [235, 124]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -396,7 +387,7 @@ Propagation");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -406,8 +397,7 @@ Propagation");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Sum");
+   blk = set_block_ident (blk, "FixPt\nSum");
    blk = set_block_origin (blk, [150, 214]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -426,8 +416,7 @@ Sum");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Switch");
+   blk = set_block_ident (blk, "FixPt\nSwitch");
    blk = set_block_origin (blk, [405, 369]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -446,8 +435,7 @@ Switch");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Switch1");
+   blk = set_block_ident (blk, "FixPt\nSwitch1");
    blk = set_block_origin (blk, [405, 299]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -464,8 +452,7 @@ Switch1");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Unit Delay");
+   blk = set_block_ident (blk, "FixPt\nUnit Delay");
    blk = set_block_origin (blk, [270, 214]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -630,9 +617,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Den Coefs...
-High Pass...
-Excluding Lead");
+   blk = set_block_ident (blk, "Den Coefs\nHigh Pass\nExcluding Lead");
    blk = set_block_origin (blk, [40, 96]);
    blk = set_block_size (blk, [40, 20]);
    blk = set_block_theta (blk, 0);
@@ -648,9 +633,7 @@ Excluding Lead");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Den Coefs...
-Low Pass...
-Excluding Lead");
+   blk = set_block_ident (blk, "Den Coefs\nLow Pass\nExcluding Lead");
    blk = set_block_origin (blk, [40, 231]);
    blk = set_block_size (blk, [40, 20]);
    blk = set_block_theta (blk, 0);
@@ -660,13 +643,13 @@ Excluding Lead");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Transfer Fcn Direct Form I");
    ctx = ...
-         [// DenCoefVec = "[-0.78209519802334 0.67997852691630 -0.18267569775303 0.03011887504317]";
-         // ICPrevInput = "0.0";
-         // NumCoefVec = "[0.04658290663644  0.18633162654577 0.27949743981866  0.18633162654577 0.04658290663644]";
-         // DoSatur = "0";
-         // LibraryVersion = "1.1762";
-         // ICPrevOutput = "0.0";
-         // RndMeth = "Floor"];
+         ["// DenCoefVec = ""[-0.78209519802334 0.67997852691630 -0.18267569775303 0.03011887504317]""";
+         "// ICPrevInput = ""0.0""";
+         "// NumCoefVec = ""[0.04658290663644  0.18633162654577 0.27949743981866  0.18633162654577 0.04658290663644]""";
+         "// DoSatur = ""0""";
+         "// LibraryVersion = ""1.1762""";
+         "// ICPrevOutput = ""0.0""";
+         "// RndMeth = ""Floor"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -702,11 +685,11 @@ Excluding Lead");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Transfer Fcn Direct Form II");
    ctx = ...
-         [// DenCoefVec = "[-0.78209519802334 0.67997852691630 -0.18267569775303 0.03011887504317]";
-         // NumCoefVec = "[0.04658290663644  0.18633162654577 0.27949743981866  0.18633162654577 0.04658290663644]";
-         // DoSatur = "0";
-         // RndMeth = "Floor";
-         // vinit = "0.0"];
+         ["// DenCoefVec = ""[-0.78209519802334 0.67997852691630 -0.18267569775303 0.03011887504317]""";
+         "// NumCoefVec = ""[0.04658290663644  0.18633162654577 0.27949743981866  0.18633162654577 0.04658290663644]""";
+         "// DoSatur = ""0""";
+         "// RndMeth = ""Floor""";
+         "// vinit = ""0.0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -742,9 +725,9 @@ Excluding Lead");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Transfer Fcn Direct Form II Time Varying");
    ctx = ...
-         [// DoSatur = "0";
-         // RndMeth = "Floor";
-         // vinit = "0.0"];
+         ["// DoSatur = ""0""";
+         "// RndMeth = ""Floor""";
+         "// vinit = ""0.0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -798,11 +781,11 @@ Excluding Lead");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Transfer Fcn Direct Form I Time Varying");
    ctx = ...
-         [// ICPrevInput = "0.0";
-         // DoSatur = "0";
-         // LibraryVersion = "1.1762";
-         // ICPrevOutput = "0.0";
-         // RndMeth = "Floor"];
+         ["// ICPrevInput = ""0.0""";
+         "// DoSatur = ""0""";
+         "// LibraryVersion = ""1.1762""";
+         "// ICPrevOutput = ""0.0""";
+         "// RndMeth = ""Floor"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -895,8 +878,7 @@ Excluding Lead");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Fixed Point...
-TestSignal");
+   blk = set_block_ident (blk, "Fixed Point\nTestSignal");
    blk = set_block_origin (blk, [20, 599]);
    blk = set_block_size (blk, [70, 64]);
    blk = set_block_theta (blk, 0);
@@ -905,10 +887,8 @@ TestSignal");
    [scsm, block_tag16] = add_block (scsm, blk);
    blk = instantiate_block ("DLR");
    params = struct();
-       params.num = "poly(mtlb_fliplr([0.04658290663644,0.18633162654577,0.27949743981866, ......
-                   0.18633162654577,0.04658290663644]), ""z"", ""coeff"")";
-       params.den = "poly(mtlb_fliplr([1.00000000000000,-0.78209519802334,0.67997852691630, ......
-                   -0.18267569775303,0.03011887504317]), ""z"", ""coeff"")";
+       params.num = "poly(mtlb_fliplr([0.04658290663644,0.18633162654577,0.27949743981866, ...\n                   0.18633162654577,0.04658290663644]), ""z"", ""coeff"")";
+       params.den = "poly(mtlb_fliplr([1.00000000000000,-0.78209519802334,0.67997852691630, ...\n                   -0.18267569775303,0.03011887504317]), ""z"", ""coeff"")";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 1]);
@@ -986,8 +966,7 @@ TestSignal");
    [scsm, block_tag21] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
    params = struct();
-       params.C = "[0.16717926860849,-0.66871707443396,1.00307561165094,-0.66871707443396, ......
-  0.16717926860849]";
+       params.C = "[0.16717926860849,-0.66871707443396,1.00307561165094,-0.66871707443396, ...\n  0.16717926860849]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -996,16 +975,14 @@ TestSignal");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Num Coefs...
-High Pass");
+   blk = set_block_ident (blk, "Num Coefs\nHigh Pass");
    blk = set_block_origin (blk, [40, 121]);
    blk = set_block_size (blk, [40, 20]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag22] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
    params = struct();
-       params.C = "[0.04658290663644,0.18633162654577,0.27949743981866,0.18633162654577, ......
-  0.04658290663644]";
+       params.C = "[0.04658290663644,0.18633162654577,0.27949743981866,0.18633162654577, ...\n  0.04658290663644]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -1014,8 +991,7 @@ High Pass");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Num Coefs...
-Low Pass");
+   blk = set_block_ident (blk, "Num Coefs\nLow Pass");
    blk = set_block_origin (blk, [40, 256]);
    blk = set_block_size (blk, [40, 20]);
    blk = set_block_theta (blk, 0);
@@ -1028,9 +1004,7 @@ Low Pass");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Switch the...
-Coefficient Sets...
-at 0.5 seconds");
+   blk = set_block_ident (blk, "Switch the\nCoefficient Sets\nat 0.5 seconds");
    blk = set_block_origin (blk, [340, 162]);
    blk = set_block_size (blk, [90, 53]);
    blk = set_block_theta (blk, 0);
@@ -1072,9 +1046,7 @@ at 0.5 seconds");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [436, 636]);
    params = struct();
-       params.txt = "Time Invariant...
-Implementations of a Butterworth filter...
-[ num, den ] = butter( 4, 0.4 )";
+       params.txt = "Time Invariant\nImplementations of a Butterworth filter\n[ num, den ] = butter( 4, 0.4 )";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1090,8 +1062,7 @@ Implementations of a Butterworth filter...
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [586, 126]);
    params = struct();
-       params.txt = "Time Varying...
-Implementations of a Butterworth filter";
+       params.txt = "Time Varying\nImplementations of a Butterworth filter";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1115,8 +1086,7 @@ Implementations of a Butterworth filter";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [178, 186]);
    params = struct();
-       params.txt = "Note: Leading Coefficient of ...
-Denominators MUST BE +1.0";
+       params.txt = "Note: Leading Coefficient of \nDenominators MUST BE +1.0";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

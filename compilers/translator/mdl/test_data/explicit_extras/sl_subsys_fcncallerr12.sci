@@ -9,8 +9,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
-   scsm = set_diagram_name (scsm, " Subsystem...
-definitions");
+   scsm = set_diagram_name (scsm, " Subsystem\ndefinitions");
 
 endfunction;
 
@@ -21,8 +20,7 @@ function scsm = subsystem_2 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [436, 419, 934, 719]);
-   scsm = set_diagram_name (scsm, "Function-Call...
-Subsystem1");
+   scsm = set_diagram_name (scsm, "Function-Call\nSubsystem1");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -64,13 +62,13 @@ Subsystem1");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         [// ZeroCross = "1";
-         // SampleTime = "1";
-         // OutputDataType = "auto";
-         // StatesWhenEnabling = "held";
-         // TriggerType = "function-call";
-         // SampleTimeType = "triggered";
-         // ShowOutputPort = "0"];
+         ["// ZeroCross = ""1""";
+         "// SampleTime = ""1""";
+         "// OutputDataType = ""auto""";
+         "// StatesWhenEnabling = ""held""";
+         "// TriggerType = ""function-call""";
+         "// SampleTimeType = ""triggered""";
+         "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -165,8 +163,7 @@ function scsm = subsystem_3 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [436, 419, 934, 719]);
-   scsm = set_diagram_name (scsm, "Function-Call...
-Subsystem2");
+   scsm = set_diagram_name (scsm, "Function-Call\nSubsystem2");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -208,13 +205,13 @@ Subsystem2");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         [// ZeroCross = "1";
-         // SampleTime = "1";
-         // OutputDataType = "auto";
-         // StatesWhenEnabling = "held";
-         // TriggerType = "function-call";
-         // SampleTimeType = "triggered";
-         // ShowOutputPort = "0"];
+         ["// ZeroCross = ""1""";
+         "// SampleTime = ""1""";
+         "// OutputDataType = ""auto""";
+         "// StatesWhenEnabling = ""held""";
+         "// TriggerType = ""function-call""";
+         "// SampleTimeType = ""triggered""";
+         "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -309,8 +306,7 @@ function scsm = subsystem_4 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [191, 451, 689, 755]);
-   scsm = set_diagram_name (scsm, "Function-Call...
-Subsystem5");
+   scsm = set_diagram_name (scsm, "Function-Call\nSubsystem5");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -352,13 +348,13 @@ Subsystem5");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         [// ZeroCross = "1";
-         // SampleTime = "1";
-         // OutputDataType = "auto";
-         // StatesWhenEnabling = "held";
-         // TriggerType = "function-call";
-         // SampleTimeType = "triggered";
-         // ShowOutputPort = "0"];
+         ["// ZeroCross = ""1""";
+         "// SampleTime = ""1""";
+         "// OutputDataType = ""auto""";
+         "// StatesWhenEnabling = ""held""";
+         "// TriggerType = ""function-call""";
+         "// SampleTimeType = ""triggered""";
+         "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -378,8 +374,8 @@ Subsystem5");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Function-Call Generator");
    ctx = ...
-         [// numberOfIterations = "1";
-         // sample_time = "-1"];
+         ["// numberOfIterations = ""1""";
+         "// sample_time = ""-1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -396,8 +392,7 @@ Subsystem5");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Function-Call...
-Generator");
+   blk = set_block_ident (blk, "Function-Call\nGenerator");
    blk = set_block_origin (blk, [130, 234]);
    blk = set_block_size (blk, [45, 20]);
    blk = set_block_theta (blk, 0);
@@ -499,8 +494,7 @@ function scsm = subsystem_5 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [432, 399, 930, 699]);
-   scsm = set_diagram_name (scsm, "Function-Call...
-Subsystem6");
+   scsm = set_diagram_name (scsm, "Function-Call\nSubsystem6");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -524,13 +518,13 @@ Subsystem6");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         [// ZeroCross = "1";
-         // SampleTime = "1";
-         // OutputDataType = "auto";
-         // StatesWhenEnabling = "held";
-         // TriggerType = "function-call";
-         // SampleTimeType = "triggered";
-         // ShowOutputPort = "0"];
+         ["// ZeroCross = ""1""";
+         "// SampleTime = ""1""";
+         "// OutputDataType = ""auto""";
+         "// StatesWhenEnabling = ""held""";
+         "// TriggerType = ""function-call""";
+         "// SampleTimeType = ""triggered""";
+         "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -610,9 +604,9 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Function-Call Generator");
    ctx = ...
-         [// numberOfIterations = "1";
-         // LibraryVersion = "1.257";
-         // sample_time = "1"];
+         ["// numberOfIterations = ""1""";
+         "// LibraryVersion = ""1.257""";
+         "// sample_time = ""1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -629,8 +623,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Function-Call...
-Generator1");
+   blk = set_block_ident (blk, "Function-Call\nGenerator1");
    blk = set_block_origin (blk, [45, 451]);
    blk = set_block_size (blk, [45, 20]);
    blk = set_block_theta (blk, 0);
@@ -640,9 +633,9 @@ Generator1");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Function-Call Generator");
    ctx = ...
-         [// numberOfIterations = "1";
-         // LibraryVersion = "1.257";
-         // sample_time = "1"];
+         ["// numberOfIterations = ""1""";
+         "// LibraryVersion = ""1.257""";
+         "// sample_time = ""1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -659,8 +652,7 @@ Generator1");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Function-Call...
-Generator3");
+   blk = set_block_ident (blk, "Function-Call\nGenerator3");
    blk = set_block_origin (blk, [485, 261]);
    blk = set_block_size (blk, [45, 20]);
    blk = set_block_theta (blk, 0);
@@ -670,9 +662,9 @@ Generator3");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Function-Call Generator");
    ctx = ...
-         [// numberOfIterations = "1";
-         // LibraryVersion = "1.257";
-         // sample_time = "1"];
+         ["// numberOfIterations = ""1""";
+         "// LibraryVersion = ""1.257""";
+         "// sample_time = ""1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -689,8 +681,7 @@ Generator3");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Function-Call...
-Generator4");
+   blk = set_block_ident (blk, "Function-Call\nGenerator4");
    blk = set_block_origin (blk, [50, 251]);
    blk = set_block_size (blk, [45, 20]);
    blk = set_block_theta (blk, 0);
@@ -703,8 +694,7 @@ Generator4");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Function-Call...
-Subsystem1");
+   blk = set_block_ident (blk, "Function-Call\nSubsystem1");
    blk = set_block_origin (blk, [130, 370]);
    blk = set_block_size (blk, [100, 42]);
    blk = set_block_theta (blk, 0);
@@ -719,8 +709,7 @@ Subsystem1");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Function-Call...
-Subsystem2");
+   blk = set_block_ident (blk, "Function-Call\nSubsystem2");
    blk = set_block_origin (blk, [135, 170]);
    blk = set_block_size (blk, [100, 42]);
    blk = set_block_theta (blk, 0);
@@ -735,8 +724,7 @@ Subsystem2");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Function-Call...
-Subsystem5");
+   blk = set_block_ident (blk, "Function-Call\nSubsystem5");
    blk = set_block_origin (blk, [570, 180]);
    blk = set_block_size (blk, [100, 42]);
    blk = set_block_theta (blk, 0);
@@ -751,8 +739,7 @@ Subsystem5");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Function-Call...
-Subsystem6");
+   blk = set_block_ident (blk, "Function-Call\nSubsystem6");
    blk = set_block_origin (blk, [720, 115]);
    blk = set_block_size (blk, [100, 42]);
    blk = set_block_theta (blk, 0);
@@ -1059,19 +1046,7 @@ Subsystem6");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [20, 602]);
    params = struct();
-       params.txt = "Function-call subsystems whose inputs are directly or indirectly computed during...
-execution of the function-call ...
-...
-In each of the function-call subsystems below, one of the inputs is either directly...
-or indirectly computed during the computation of the function-call subsystems outputs. As ...
-a result, one can alter the output values produced by the function-call by subtly affecting the...
-execution order of blocks within the function call subsystem''s outputs method....
-...
-For example, in the first example below, the output signals of the function-call subsystem...
-change if one changes the port number of the first Outport block to 2 and the port number...
-of the second Outport block to 1. A similar change in results can be observed in example 2. In ...
-example 3, you may run into similar issues by altering when the second function-call subsystem...
-is executed within the context of the first function-call subsystem.";
+       params.txt = "Function-call subsystems whose inputs are directly or indirectly computed during\nexecution of the function-call \n\nIn each of the function-call subsystems below, one of the inputs is either directly\nor indirectly computed during the computation of the function-call subsystems outputs. As \na result, one can alter the output values produced by the function-call by subtly affecting the\nexecution order of blocks within the function call subsystem''s outputs method.\n\nFor example, in the first example below, the output signals of the function-call subsystem\nchange if one changes the port number of the first Outport block to 2 and the port number\nof the second Outport block to 1. A similar change in results can be observed in example 2. In \nexample 3, you may run into similar issues by altering when the second function-call subsystem\nis executed within the context of the first function-call subsystem.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1103,14 +1078,7 @@ is executed within the context of the first function-call subsystem.";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [470, 387]);
    params = struct();
-       params.txt = "To avoid modeling issues arising from this behavior...
-of function-call diagnostics, we provide a two-level...
-diagnostic capability. On the parameters dialog of each ...
-function-call subsystem, you can activate a warning...
-that detects the issue outlined above. The master...
-control for this diagnostic resides in the ''Connectivity''...
-tab of ''Diagnostics'' pane in the ''Configuration Parameters'' ...
-dialog.";
+       params.txt = "To avoid modeling issues arising from this behavior\nof function-call diagnostics, we provide a two-level\ndiagnostic capability. On the parameters dialog of each \nfunction-call subsystem, you can activate a warning\nthat detects the issue outlined above. The master\ncontrol for this diagnostic resides in the ''Connectivity''\ntab of ''Diagnostics'' pane in the ''Configuration Parameters'' \ndialog.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

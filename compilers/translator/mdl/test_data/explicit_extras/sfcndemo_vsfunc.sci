@@ -74,7 +74,7 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// FunctionName = "vsfunc"];
+         ["// FunctionName = ""vsfunc"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -100,9 +100,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Continuous-Time...
-Variable Step...
-by S-function");
+   blk = set_block_ident (blk, "Continuous-Time\nVariable Step\nby S-function");
    blk = set_block_origin (blk, [315, 202]);
    blk = set_block_size (blk, [90, 44]);
    blk = set_block_theta (blk, 0);
@@ -151,7 +149,7 @@ by S-function");
    blk = instantiate_block ("GENSIN_f");
    params = struct();
        params.M = "1";
-       params.F = "2 * pi";
+       params.F = "2 * %pi";
        params.P = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -169,7 +167,7 @@ by S-function");
    blk = instantiate_block ("GENSIN_f");
    params = struct();
        params.M = "2";
-       params.F = "2 * pi";
+       params.F = "2 * %pi";
        params.P = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);

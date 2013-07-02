@@ -944,7 +944,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -954,8 +954,7 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Combine...
-Terms");
+   blk = set_block_ident (blk, "Combine\nTerms");
    blk = set_block_origin (blk, [595, 348]);
    blk = set_block_size (blk, [35, 124]);
    blk = set_block_theta (blk, 0);
@@ -993,7 +992,7 @@ Terms");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1,+1,+1]";
+       params.sgn = "[ +1, +1, +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1011,7 +1010,7 @@ Terms");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1,+1,+1,+1]";
+       params.sgn = "[ +1, +1, +1, +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1147,8 +1146,7 @@ function scsm = subsystem_0 ()
        params.per = "5";
        params.N = "15";
        params.heritance = "1";
-       params.nom = "Analog Plant vs....
-Reference Input 1";
+       params.nom = "Analog Plant vs.\nReference Input 1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -1157,8 +1155,7 @@ Reference Input 1";
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Analog Plant vs....
-Reference Input 1");
+   blk = set_block_ident (blk, "Analog Plant vs.\nReference Input 1");
    blk = set_block_origin (blk, [685, 232]);
    blk = set_block_size (blk, [30, 32]);
    blk = set_block_theta (blk, 0);
@@ -1248,7 +1245,7 @@ Reference Input 1");
        params.Amin = "-abs(2)";
        params.Amax = "abs(2)";
        params.rule = "(2 >= 0) + 2 * (2 < 0)";
-       params.F = "2 * pi * (0.25)";
+       params.F = "2 * %pi * (0.25)";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -1257,8 +1254,7 @@ Reference Input 1");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Reference...
-Input 1");
+   blk = set_block_ident (blk, "Reference\nInput 1");
    blk = set_block_origin (blk, [20, 473]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -1266,7 +1262,7 @@ Input 1");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1382,24 +1378,7 @@ Input 1");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [23, 354]);
    params = struct();
-       params.txt = "\bfDescription\rm...
-Click the ''?'' block below for a description of this Fixed-Point Advisor (FPA) demo....
-...
-\bfInstructions\rm...
-1. Right-click ""Controller System"" and launch the FPA for the subsystem by selecting...
-    \itFixed-Point Tool ...\rm from the subsystem context menu and clicking the \itPrepare for ...
-    conversion using the Fixed-Point Advisor\rm button on Fixed-Point Tool...
-2. Begin using the FPA by right-clicking the ""Fixed-Point Advisor"" folder and selecting...
-    \itRun to Failure\rm from the folder context menu....
-3. Monitor the result of intermediate steps by comparing the controller reference signal...
-    to the analog plant output signal using the floating scope to the right....
-4. Return to Fixed-Point Tool to perform data typing and scaling....
-...
-\bfHint\rm...
-1. When prompted, set output minimum and maximum values for inport Ctr\_in to -5 and 5,...
-    respectively....
-2. Data Type Conversion blocks have been placed around ""Controller System"" to...
-    decouple data type requirements between the plant and the controller.";
+       params.txt = "\bfDescription\rm\nClick the ''?'' block below for a description of this Fixed-Point Advisor (FPA) demo.\n\n\bfInstructions\rm\n1. Right-click ""Controller System"" and launch the FPA for the subsystem by selecting\n    \itFixed-Point Tool ...\rm from the subsystem context menu and clicking the \itPrepare for \n    conversion using the Fixed-Point Advisor\rm button on Fixed-Point Tool\n2. Begin using the FPA by right-clicking the ""Fixed-Point Advisor"" folder and selecting\n    \itRun to Failure\rm from the folder context menu.\n3. Monitor the result of intermediate steps by comparing the controller reference signal\n    to the analog plant output signal using the floating scope to the right.\n4. Return to Fixed-Point Tool to perform data typing and scaling.\n\n\bfHint\rm\n1. When prompted, set output minimum and maximum values for inport Ctr\_in to -5 and 5,\n    respectively.\n2. Data Type Conversion blocks have been placed around ""Controller System"" to\n    decouple data type requirements between the plant and the controller.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

@@ -82,15 +82,14 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Spark Advance...
-(degrees BTDC)");
+   blk = set_block_ident (blk, "Spark Advance\n(degrees BTDC)");
    blk = set_block_origin (blk, [50, 99]);
    blk = set_block_size (blk, [35, 22]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(1 / 14.6)";
+       params.gain = "diag(1/14.6)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -108,7 +107,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -228,13 +227,13 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         [// ZeroCross = "1";
-         // SampleTime = "1";
-         // OutputDataType = "auto";
-         // StatesWhenEnabling = "inherit";
-         // TriggerType = "either";
-         // SampleTimeType = "triggered";
-         // ShowOutputPort = "1"];
+         ["// ZeroCross = ""1""";
+         "// SampleTime = ""1""";
+         "// OutputDataType = ""auto""";
+         "// StatesWhenEnabling = ""inherit""";
+         "// TriggerType = ""either""";
+         "// SampleTimeType = ""triggered""";
+         "// ShowOutputPort = ""1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -261,8 +260,8 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "InitialCondition");
    ctx = ...
-         [// Value = "0.152";
-         // SampleTime = "-1"];
+         ["// Value = ""0.152""";
+         "// SampleTime = ""-1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -396,7 +395,7 @@ function scsm = subsystem_3 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -447,8 +446,7 @@ function scsm = subsystem_4 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [394, 285, 764, 433]);
-   scsm = set_diagram_name (scsm, "Engine...
-Dynamics");
+   scsm = set_diagram_name (scsm, "Engine\nDynamics");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -487,7 +485,7 @@ Dynamics");
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(1 / 0.14)";
+       params.gain = "diag(1/0.14)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -497,8 +495,7 @@ Dynamics");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Inverse Inertia,...
-1/J");
+   blk = set_block_ident (blk, "Inverse Inertia,\n1/J");
    blk = set_block_origin (blk, [165, 69]);
    blk = set_block_size (blk, [50, 28]);
    blk = set_block_theta (blk, 0);
@@ -506,7 +503,7 @@ Dynamics");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -525,8 +522,8 @@ Dynamics");
        params.x0 = "209.48";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -535,8 +532,7 @@ Dynamics");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "w = T/J...
-w0 = 209 rad/s");
+   blk = set_block_ident (blk, "w = T/J\nw0 = 209 rad/s");
    blk = set_block_origin (blk, [250, 65]);
    blk = set_block_size (blk, [20, 36]);
    blk = set_block_theta (blk, 0);
@@ -607,8 +603,7 @@ function scsm = subsystem_7 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "mdot Input ...
-(g/s)");
+   blk = set_block_ident (blk, "mdot Input \n(g/s)");
    blk = set_block_origin (blk, [30, 169]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -684,7 +679,7 @@ function scsm = subsystem_7 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -703,8 +698,8 @@ function scsm = subsystem_7 ()
        params.x0 = ".543";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -729,9 +724,7 @@ function scsm = subsystem_7 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "mdot to ...
-Cylinder...
- (g/s)");
+   blk = set_block_ident (blk, "mdot to \nCylinder\n (g/s)");
    blk = set_block_origin (blk, [500, 139]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -747,8 +740,7 @@ Cylinder...
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Manifold Pressure,...
-Pm (bar)");
+   blk = set_block_ident (blk, "Manifold Pressure,\nPm (bar)");
    blk = set_block_origin (blk, [405, 234]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -821,8 +813,7 @@ function scsm = subsystem_8 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Throttle Angle,...
-theta (deg)");
+   blk = set_block_ident (blk, "Throttle Angle,\ntheta (deg)");
    blk = set_block_origin (blk, [65, 360]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -840,8 +831,7 @@ theta (deg)");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Manifold Pressure,...
-Pm (bar)");
+   blk = set_block_ident (blk, "Manifold Pressure,\nPm (bar)");
    blk = set_block_origin (blk, [65, 315]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -859,8 +849,7 @@ Pm (bar)");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Atmospheric Pressure,...
-Pa (bar) ");
+   blk = set_block_ident (blk, "Atmospheric Pressure,\nPa (bar) ");
    blk = set_block_origin (blk, [65, 245]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -884,7 +873,7 @@ Pa (bar) ");
    [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1,+1]";
+       params.sgn = "[ +1, +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -899,7 +888,7 @@ Pa (bar) ");
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -914,7 +903,7 @@ Pa (bar) ");
    [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[-1,+1]";
+       params.sgn = "[ -1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -946,7 +935,7 @@ Pa (bar) ");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1041,9 +1030,7 @@ Pa (bar) ");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Throttle ...
-Flow, mdot...
- (g/s)");
+   blk = set_block_ident (blk, "Throttle \nFlow, mdot\n (g/s)");
    blk = set_block_origin (blk, [535, 255]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -1173,9 +1160,7 @@ function scsm = subsystem_6 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Atmospheric...
-Pressure, Pa...
-(bar)");
+   blk = set_block_ident (blk, "Atmospheric\nPressure, Pa\n(bar)");
    blk = set_block_origin (blk, [105, 223]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -1185,18 +1170,18 @@ Pressure, Pa...
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Integrator");
    ctx = ...
-         [// InitialConditionSource = "internal";
-         // InitialCondition = "0";
-         // ZeroCross = "1";
-         // LowerSaturationLimit = "-inf";
-         // LimitOutput = "0";
-         // UpperSaturationLimit = "inf";
-         // IgnoreLimit = "0";
-         // AbsoluteTolerance = "auto";
-         // ContinuousStateAttributes = "''''";
-         // ShowStatePort = "1";
-         // ShowSaturationPort = "0";
-         // ExternalReset = "either"];
+         ["// InitialConditionSource = ""internal""";
+         "// InitialCondition = ""0""";
+         "// ZeroCross = ""1""";
+         "// LowerSaturationLimit = ""-inf""";
+         "// LimitOutput = ""0""";
+         "// UpperSaturationLimit = ""inf""";
+         "// IgnoreLimit = ""0""";
+         "// AbsoluteTolerance = ""auto""";
+         "// ContinuousStateAttributes = ""''''''''""";
+         "// ShowStatePort = ""1""";
+         "// ShowSaturationPort = ""0""";
+         "// ExternalReset = ""either"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1351,7 +1336,7 @@ function scsm = subsystem_10 ()
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
    params = struct();
-       params.C = "pi";
+       params.C = "%pi";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -1369,18 +1354,18 @@ function scsm = subsystem_10 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Integrator");
    ctx = ...
-         [// InitialConditionSource = "internal";
-         // InitialCondition = "0";
-         // ZeroCross = "1";
-         // LowerSaturationLimit = "-inf";
-         // LimitOutput = "0";
-         // UpperSaturationLimit = "inf";
-         // IgnoreLimit = "0";
-         // AbsoluteTolerance = "auto";
-         // ContinuousStateAttributes = "''''";
-         // ShowStatePort = "1";
-         // ShowSaturationPort = "0";
-         // ExternalReset = "rising"];
+         ["// InitialConditionSource = ""internal""";
+         "// InitialCondition = ""0""";
+         "// ZeroCross = ""1""";
+         "// LowerSaturationLimit = ""-inf""";
+         "// LimitOutput = ""0""";
+         "// UpperSaturationLimit = ""inf""";
+         "// IgnoreLimit = ""0""";
+         "// AbsoluteTolerance = ""auto""";
+         "// ContinuousStateAttributes = ""''''''''""";
+         "// ShowStatePort = ""1""";
+         "// ShowSaturationPort = ""0""";
+         "// ExternalReset = ""rising"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1415,9 +1400,7 @@ function scsm = subsystem_10 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Get Crank...
-Angle...
-IC 0");
+   blk = set_block_ident (blk, "Get Crank\nAngle\nIC 0");
    blk = set_block_origin (blk, [215, 68]);
    blk = set_block_size (blk, [35, 58]);
    blk = set_block_theta (blk, 0);
@@ -1538,9 +1521,7 @@ IC 0");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [38, 157]);
    params = struct();
-       params.txt = "Look for next top dead center.and...
-bottom dead center....
-Produce two pulses per revolution.";
+       params.txt = "Look for next top dead center.and\nbottom dead center.\nProduce two pulses per revolution.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1555,8 +1536,7 @@ function scsm = subsystem_11 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [733, 310, 939, 538]);
-   scsm = set_diagram_name (scsm, "positive edge to...
-dual edge conversion");
+   scsm = set_diagram_name (scsm, "positive edge to\ndual edge conversion");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -1567,13 +1547,13 @@ dual edge conversion");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         [// ZeroCross = "1";
-         // SampleTime = "1";
-         // OutputDataType = "auto";
-         // StatesWhenEnabling = "inherit";
-         // TriggerType = "rising";
-         // SampleTimeType = "triggered";
-         // ShowOutputPort = "0"];
+         ["// ZeroCross = ""1""";
+         "// SampleTime = ""1""";
+         "// OutputDataType = ""auto""";
+         "// StatesWhenEnabling = ""inherit""";
+         "// TriggerType = ""rising""";
+         "// SampleTimeType = ""triggered""";
+         "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1694,8 +1674,7 @@ function scsm = subsystem_9 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 1);
-   blk = set_block_ident (blk, "positive edge to...
-dual edge conversion");
+   blk = set_block_ident (blk, "positive edge to\ndual edge conversion");
    blk = set_block_origin (blk, [120, 104]);
    blk = set_block_size (blk, [55, 44]);
    blk = set_block_theta (blk, 0);
@@ -1724,8 +1703,7 @@ dual edge conversion");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [224, 43]);
    params = struct();
-       params.txt = "Rotational Velocity to Synchronized ...
-Discrete Event Conversion";
+       params.txt = "Rotational Velocity to Synchronized \nDiscrete Event Conversion";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1819,8 +1797,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Engine...
-Dynamics");
+   blk = set_block_ident (blk, "Engine\nDynamics");
    blk = set_block_origin (blk, [445, 152]);
    blk = set_block_size (blk, [40, 76]);
    blk = set_block_theta (blk, 0);
@@ -1838,9 +1815,7 @@ Dynamics");
        params.per = "10";
        params.N = "15";
        params.heritance = "1";
-       params.nom = "Engine...
-Speed...
-(rpm)";
+       params.nom = "Engine\nSpeed\n(rpm)";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -1849,9 +1824,7 @@ Speed...
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Engine...
-Speed...
-(rpm)");
+   blk = set_block_ident (blk, "Engine\nSpeed\n(rpm)");
    blk = set_block_origin (blk, [650, 171]);
    blk = set_block_size (blk, [30, 38]);
    blk = set_block_theta (blk, 0);
@@ -1913,15 +1886,14 @@ Speed...
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 1);
-   blk = set_block_ident (blk, "Throttle Angle Profiles...
-(degrees)");
+   blk = set_block_ident (blk, "Throttle Angle Profiles\n(degrees)");
    blk = set_block_origin (blk, [115, 285]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag12] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(30 / pi)";
+       params.gain = "diag(30/pi)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1931,8 +1903,7 @@ Speed...
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "rad/s...
-to rpm");
+   blk = set_block_ident (blk, "rad/s\nto rpm");
    blk = set_block_origin (blk, [535, 172]);
    blk = set_block_size (blk, [50, 36]);
    blk = set_block_theta (blk, 0);
@@ -1948,8 +1919,7 @@ to rpm");
        params.per = "10";
        params.N = "15";
        params.heritance = "1";
-       params.nom = "throttle deg (purple)...
-load torque Nm (yellow)";
+       params.nom = "throttle deg (purple)\nload torque Nm (yellow)";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -1958,8 +1928,7 @@ load torque Nm (yellow)";
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "throttle deg (purple)...
-load torque Nm (yellow)");
+   blk = set_block_ident (blk, "throttle deg (purple)\nload torque Nm (yellow)");
    blk = set_block_origin (blk, [650, 50]);
    blk = set_block_size (blk, [30, 40]);
    blk = set_block_theta (blk, 0);
@@ -1990,8 +1959,7 @@ load torque Nm (yellow)");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "crank speed...
-(rad/sec)");
+   blk = set_block_ident (blk, "crank speed\n(rad/sec)");
    blk = set_block_origin (blk, [530, 285]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);

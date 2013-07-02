@@ -148,8 +148,8 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// Parameters = "vol,den";
-         // FunctionName = "sfun_runtime4"];
+         ["// Parameters = ""vol,den""";
+         "// FunctionName = ""sfun_runtime4"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -175,8 +175,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Calculate acceleration...
-based on input force");
+   blk = set_block_ident (blk, "Calculate acceleration\nbased on input force");
    blk = set_block_origin (blk, [235, 167]);
    blk = set_block_size (blk, [75, 42]);
    blk = set_block_theta (blk, 0);
@@ -220,8 +219,8 @@ based on input force");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// Parameters = "''++'',gainVal,''SumTimesGain''";
-         // FunctionName = "sfun_runtime1"];
+         ["// Parameters = ""''''++'''',gainVal,''''SumTimesGain''''""";
+         "// FunctionName = ""sfun_runtime1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -266,8 +265,8 @@ based on input force");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// Parameters = "''++'',gainVal,''SumTimesGain''";
-         // FunctionName = "sfun_runtime2"];
+         ["// Parameters = ""''''++'''',gainVal,''''SumTimesGain''''""";
+         "// FunctionName = ""sfun_runtime2"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -312,8 +311,8 @@ based on input force");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// Parameters = "''++'',gainVal2,''SumTimesGain''";
-         // FunctionName = "sfun_runtime3"];
+         ["// Parameters = ""''''++'''',gainVal2,''''SumTimesGain''''""";
+         "// FunctionName = ""sfun_runtime3"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -627,17 +626,7 @@ based on input force");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [79, 315]);
    params = struct();
-       params.txt = "Simulation - ...
-Run the simulation. It should run infinitely....
-For the first three S-functions, update the value of gainVal and ...
-gainVal2 to ""2.5"" and ""int8(2.5)"" respectively in the MATLAB ...
-workspace and do an ""Update Diagram"". The use of a run-time ...
-parameter for the gain value of the S-function allows you to ...
-change the value of gain during simulation....
-...
-Inspect sfun_runtime1.c, sfun_runtime2.c, and sfun_runtime3.c...
-to see the different ways in which you can register and update ...
-run-time parameters.";
+       params.txt = "Simulation - \nRun the simulation. It should run infinitely.\nFor the first three S-functions, update the value of gainVal and \ngainVal2 to ""2.5"" and ""int8(2.5)"" respectively in the MATLAB \nworkspace and do an ""Update Diagram"". The use of a run-time \nparameter for the gain value of the S-function allows you to \nchange the value of gain during simulation.\n\nInspect sfun_runtime1.c, sfun_runtime2.c, and sfun_runtime3.c\nto see the different ways in which you can register and update \nrun-time parameters.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -645,14 +634,7 @@ run-time parameters.";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [484, 330]);
    params = struct();
-       params.txt = "Code generation - ...
-Generate code for the model. Through an inspection of the...
-model''s Simulink Coder file and the generated code you will see that the ...
-gain value parameter is tunable....
-...
-Inspect the mdlRTW functions of the two S-functions. You will...
-notice that there are no statements which explicitly write out the...
-run-time parameters. It happens automatically.";
+       params.txt = "Code generation - \nGenerate code for the model. Through an inspection of the\nmodel''s Simulink Coder file and the generated code you will see that the \ngain value parameter is tunable.\n\nInspect the mdlRTW functions of the two S-functions. You will\nnotice that there are no statements which explicitly write out the\nrun-time parameters. It happens automatically.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -668,12 +650,7 @@ run-time parameters. It happens automatically.";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [76, 91]);
    params = struct();
-       params.txt = "The fourth S-function above demonstrates how to create a ...
-run-time parameter as a function of multiple block dialog parameters. ...
-It takes force as an input and calculates acceleration using a single ...
-run-time parameter for the mass. The mass run-time parameter is ...
-calculated from the volume and density S-function parameters, ...
-which can be changed in the mask for sfun_runtime4.";
+       params.txt = "The fourth S-function above demonstrates how to create a \nrun-time parameter as a function of multiple block dialog parameters. \nIt takes force as an input and calculates acceleration using a single \nrun-time parameter for the mass. The mass run-time parameter is \ncalculated from the volume and density S-function parameters, \nwhich can be changed in the mask for sfun_runtime4.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -681,11 +658,11 @@ which can be changed in the mask for sfun_runtime4.";
 
 endfunction;
 sfcndemo_runtime = subsystem_0 ();
-sfcndemo_runtime = set_final_time (sfcndemo_runtime, "inf");
-tol = [ "auto"; "1e-3"; "auto"; "inf"; "0"; "FixedStepDiscrete"; "auto" ];
+sfcndemo_runtime = set_final_time (sfcndemo_runtime, "%inf");
+tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
 sfcndemo_runtime = set_solver_parameters (sfcndemo_runtime, tol);
 wks = ...
-      ["_final_simulation_time = inf";
+      ["_final_simulation_time = %inf";
       "gainVal = 5;gainVal2 = int8(5)"];
 sfcndemo_runtime = set_model_workspace (sfcndemo_runtime, wks);
 

@@ -28,10 +28,7 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "THETA...
-THETAdot...
-Z...
-Zdot");
+   blk = set_block_ident (blk, "THETA\nTHETAdot\nZ\nZdot");
    blk = set_block_origin (blk, [35, 145]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -54,7 +51,7 @@ Zdot");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[-1,-1]";
+       params.sgn = "[ -1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -123,7 +120,7 @@ Zdot");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -140,7 +137,7 @@ Zdot");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -156,7 +153,7 @@ Zdot");
    [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(2 * C)";
+       params.gain = "diag(2*C)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -173,7 +170,7 @@ Zdot");
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(2 * K)";
+       params.gain = "diag(2*K)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -199,8 +196,7 @@ Zdot");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "pitch...
-Torque");
+   blk = set_block_ident (blk, "pitch\nTorque");
    blk = set_block_origin (blk, [605, 245]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -216,8 +212,7 @@ Torque");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Vertical...
-Force");
+   blk = set_block_ident (blk, "Vertical\nForce");
    blk = set_block_origin (blk, [605, 185]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -285,10 +280,7 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "THETA...
-THETAdot...
-Z...
-Zdot");
+   blk = set_block_ident (blk, "THETA\nTHETAdot\nZ\nZdot");
    blk = set_block_origin (blk, [35, 145]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -311,7 +303,7 @@ Zdot");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[-1,-1]";
+       params.sgn = "[ -1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -380,7 +372,7 @@ Zdot");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -397,7 +389,7 @@ Zdot");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -413,7 +405,7 @@ Zdot");
    [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(2 * C)";
+       params.gain = "diag(2*C)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -430,7 +422,7 @@ Zdot");
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(2 * K)";
+       params.gain = "diag(2*K)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -456,8 +448,7 @@ Zdot");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "pitch...
-Torque");
+   blk = set_block_ident (blk, "pitch\nTorque");
    blk = set_block_origin (blk, [605, 245]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -473,8 +464,7 @@ Torque");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Vertical...
-Force");
+   blk = set_block_ident (blk, "Vertical\nForce");
    blk = set_block_origin (blk, [605, 185]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -535,7 +525,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(1 / Iyy)";
+       params.gain = "diag(1/Iyy)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -552,7 +542,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(1 / Mb)";
+       params.gain = "diag(1/Mb)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -587,8 +577,7 @@ function scsm = subsystem_0 ()
        params.C.prompt = "Damping rate:";
        params.L.value = "-Lf";
        params.L.prompt = "Moment arm:"
-   blk = set_block_mask (blk, params, "Half-Car Suspension...
-The spring and damping rates for an individual wheel are entered below.  Their combined effect as applied to two wheels at the specified distance from the center of mass is computed.  The distance should be specified as positive if the subsystem is oriented such that increasing z corresponds to increasing theta, negative otherwise.");
+   blk = set_block_mask (blk, params, "Half-Car Suspension\nThe spring and damping rates for an individual wheel are entered below.  Their combined effect as applied to two wheels at the specified distance from the center of mass is computed.  The distance should be specified as positive if the subsystem is oriented such that increasing z corresponds to increasing theta, negative otherwise.");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_super_block ();
@@ -678,9 +667,7 @@ The spring and damping rates for an individual wheel are entered below.  Their c
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Pitch moment ...
-induced by ...
-vehicle acceleration");
+   blk = set_block_ident (blk, "Pitch moment \ninduced by \nvehicle acceleration");
    blk = set_block_origin (blk, [105, 370]);
    blk = set_block_size (blk, [50, 44]);
    blk = set_block_theta (blk, 0);
@@ -705,8 +692,7 @@ vehicle acceleration");
        params.C.prompt = "Damping rate:";
        params.L.value = "Lr";
        params.L.prompt = "Moment arm:"
-   blk = set_block_mask (blk, params, "Half-Car Suspension...
-The spring and damping rates for an individual wheel are entered below.  Their combined effect as applied to two wheels at the specified distance from the center of mass is computed.  The distance should be specified as positive if the subsystem is oriented such that increasing z corresponds to increasing theta, negative otherwise.");
+   blk = set_block_mask (blk, params, "Half-Car Suspension\nThe spring and damping rates for an individual wheel are entered below.  Their combined effect as applied to two wheels at the specified distance from the center of mass is computed.  The distance should be specified as positive if the subsystem is oriented such that increasing z corresponds to increasing theta, negative otherwise.");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag12] = add_block (scsm, blk);
    blk = instantiate_block ("STEP_FUNC");
@@ -730,7 +716,7 @@ The spring and damping rates for an individual wheel are entered below.  Their c
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -747,7 +733,7 @@ The spring and damping rates for an individual wheel are entered below.  Their c
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -764,7 +750,7 @@ The spring and damping rates for an individual wheel are entered below.  Their c
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -781,7 +767,7 @@ The spring and damping rates for an individual wheel are entered below.  Their c
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1,+1]";
+       params.sgn = "[ +1, +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -800,8 +786,8 @@ The spring and damping rates for an individual wheel are entered below.  Their c
        params.x0 = "-8.7e-20";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -820,8 +806,8 @@ The spring and damping rates for an individual wheel are entered below.  Their c
        params.x0 = "8.04e-28";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -840,8 +826,8 @@ The spring and damping rates for an individual wheel are entered below.  Their c
        params.x0 = "-0.12";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -860,8 +846,8 @@ The spring and damping rates for an individual wheel are entered below.  Their c
        params.x0 = "0";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -886,8 +872,7 @@ The spring and damping rates for an individual wheel are entered below.  Their c
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "acceleration ...
-due to gravity");
+   blk = set_block_ident (blk, "acceleration \ndue to gravity");
    blk = set_block_origin (blk, [280, 95]);
    blk = set_block_size (blk, [35, 24]);
    blk = set_block_theta (blk, 0);

@@ -31,16 +31,16 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DataStoreMemory");
    ctx = ...
-         [// RTWStateStorageClass = "Auto";
-         // ReadBeforeWriteMsg = "none";
-         // DataStoreName = "A";
-         // VectorParams1D = "1";
-         // ShowAdditionalParam = "0";
-         // StateMustResolveToSignalObject = "0";
-         // WriteAfterWriteMsg = "none";
-         // SignalType = "auto";
-         // WriteAfterReadMsg = "none";
-         // InitialValue = "0"];
+         ["// RTWStateStorageClass = ""Auto""";
+         "// ReadBeforeWriteMsg = ""none""";
+         "// DataStoreName = ""A""";
+         "// VectorParams1D = ""1""";
+         "// ShowAdditionalParam = ""0""";
+         "// StateMustResolveToSignalObject = ""0""";
+         "// WriteAfterWriteMsg = ""none""";
+         "// SignalType = ""auto""";
+         "// WriteAfterReadMsg = ""none""";
+         "// InitialValue = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -50,8 +50,7 @@ function scsm = subsystem_2 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Data Store...
-Memory");
+   blk = set_block_ident (blk, "Data Store\nMemory");
    blk = set_block_origin (blk, [225, 88]);
    blk = set_block_size (blk, [32, 30]);
    blk = set_block_theta (blk, 0);
@@ -61,8 +60,8 @@ Memory");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DataStoreRead");
    ctx = ...
-         [// DataStoreName = "A";
-         // SampleTime = "0"];
+         ["// DataStoreName = ""A""";
+         "// SampleTime = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -79,8 +78,7 @@ Memory");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Data Store...
-Read");
+   blk = set_block_ident (blk, "Data Store\nRead");
    blk = set_block_origin (blk, [290, 33]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -90,8 +88,8 @@ Read");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DataStoreWrite");
    ctx = ...
-         [// DataStoreName = "A";
-         // SampleTime = "-1"];
+         ["// DataStoreName = ""A""";
+         "// SampleTime = ""-1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -110,8 +108,7 @@ Read");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Data Store...
-Write");
+   blk = set_block_ident (blk, "Data Store\nWrite");
    blk = set_block_origin (blk, [160, 33]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -158,8 +155,8 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DataStoreRead");
    ctx = ...
-         [// DataStoreName = "A";
-         // SampleTime = "0"];
+         ["// DataStoreName = ""A""";
+         "// SampleTime = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -176,8 +173,7 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Data Store...
-Read");
+   blk = set_block_ident (blk, "Data Store\nRead");
    blk = set_block_origin (blk, [100, 192]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -187,8 +183,8 @@ Read");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DataStoreRead");
    ctx = ...
-         [// DataStoreName = "A";
-         // SampleTime = "0"];
+         ["// DataStoreName = ""A""";
+         "// SampleTime = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -205,8 +201,7 @@ Read");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Data Store...
-Read1");
+   blk = set_block_ident (blk, "Data Store\nRead1");
    blk = set_block_origin (blk, [100, 37]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -309,8 +304,8 @@ function scsm = subsystem_3 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DataStoreRead");
    ctx = ...
-         [// DataStoreName = "A";
-         // SampleTime = "0"];
+         ["// DataStoreName = ""A""";
+         "// SampleTime = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -327,8 +322,7 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Data Store...
-Read");
+   blk = set_block_ident (blk, "Data Store\nRead");
    blk = set_block_origin (blk, [100, 40]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -338,8 +332,8 @@ Read");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DataStoreWrite");
    ctx = ...
-         [// DataStoreName = "A";
-         // SampleTime = "-1"];
+         ["// DataStoreName = ""A""";
+         "// SampleTime = ""-1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -358,8 +352,7 @@ Read");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Data Store...
-Write");
+   blk = set_block_ident (blk, "Data Store\nWrite");
    blk = set_block_origin (blk, [300, 105]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -430,16 +423,16 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DataStoreMemory");
    ctx = ...
-         [// RTWStateStorageClass = "Auto";
-         // ReadBeforeWriteMsg = "none";
-         // DataStoreName = "A";
-         // VectorParams1D = "1";
-         // ShowAdditionalParam = "0";
-         // StateMustResolveToSignalObject = "0";
-         // WriteAfterWriteMsg = "none";
-         // SignalType = "auto";
-         // WriteAfterReadMsg = "none";
-         // InitialValue = "0"];
+         ["// RTWStateStorageClass = ""Auto""";
+         "// ReadBeforeWriteMsg = ""none""";
+         "// DataStoreName = ""A""";
+         "// VectorParams1D = ""1""";
+         "// ShowAdditionalParam = ""0""";
+         "// StateMustResolveToSignalObject = ""0""";
+         "// WriteAfterWriteMsg = ""none""";
+         "// SignalType = ""auto""";
+         "// WriteAfterReadMsg = ""none""";
+         "// InitialValue = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -449,8 +442,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Data Store...
-Memory");
+   blk = set_block_ident (blk, "Data Store\nMemory");
    blk = set_block_origin (blk, [165, 695]);
    blk = set_block_size (blk, [32, 30]);
    blk = set_block_theta (blk, 0);
@@ -460,8 +452,8 @@ Memory");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DataStoreRead");
    ctx = ...
-         [// DataStoreName = "A";
-         // SampleTime = "0"];
+         ["// DataStoreName = ""A""";
+         "// SampleTime = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -478,8 +470,7 @@ Memory");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Data Store...
-Read");
+   blk = set_block_ident (blk, "Data Store\nRead");
    blk = set_block_origin (blk, [95, 575]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -489,8 +480,8 @@ Read");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DataStoreRead");
    ctx = ...
-         [// DataStoreName = "A";
-         // SampleTime = "0"];
+         ["// DataStoreName = ""A""";
+         "// SampleTime = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -507,8 +498,7 @@ Read");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Data Store...
-Read1");
+   blk = set_block_ident (blk, "Data Store\nRead1");
    blk = set_block_origin (blk, [85, 135]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -518,8 +508,8 @@ Read1");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DataStoreWrite");
    ctx = ...
-         [// DataStoreName = "A";
-         // SampleTime = "-1"];
+         ["// DataStoreName = ""A""";
+         "// SampleTime = ""-1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -538,8 +528,7 @@ Read1");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Data Store...
-Write1");
+   blk = set_block_ident (blk, "Data Store\nWrite1");
    blk = set_block_origin (blk, [220, 645]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -549,8 +538,8 @@ Write1");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DataStoreWrite");
    ctx = ...
-         [// DataStoreName = "A";
-         // SampleTime = "-1"];
+         ["// DataStoreName = ""A""";
+         "// SampleTime = ""-1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -569,8 +558,7 @@ Write1");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Data Store...
-Write2");
+   blk = set_block_ident (blk, "Data Store\nWrite2");
    blk = set_block_origin (blk, [230, 500]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);

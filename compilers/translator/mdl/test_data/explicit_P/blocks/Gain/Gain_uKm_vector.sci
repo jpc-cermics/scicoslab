@@ -268,8 +268,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [866, 407]);
    params = struct();
-       params.txt = "Here the input is treated ...
-as a row matrix";
+       params.txt = "Here the input is treated \nas a row matrix";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -277,9 +276,7 @@ as a row matrix";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [876, 243]);
    params = struct();
-       params.txt = "Here the input is treated ...
-as a column matrix!...
-";
+       params.txt = "Here the input is treated \nas a column matrix!\n";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -287,9 +284,7 @@ as a column matrix!...
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [880, 55]);
    params = struct();
-       params.txt = "Here again the input is treated ...
-as a row matrix!...
-";
+       params.txt = "Here again the input is treated \nas a row matrix!\n";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

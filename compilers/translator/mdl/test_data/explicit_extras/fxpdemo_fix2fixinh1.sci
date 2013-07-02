@@ -77,9 +77,9 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Conversion Inherited");
    ctx = ...
-         [// ConvertRealWorld = "Real World Value";
-         // DoSatur = "1";
-         // RndMeth = "Nearest"];
+         ["// ConvertRealWorld = ""Real World Value""";
+         "// DoSatur = ""1""";
+         "// RndMeth = ""Nearest"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -114,8 +114,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt To FixPt...
-Inherited");
+   blk = set_block_ident (blk, "FixPt To FixPt\nInherited");
    blk = set_block_origin (blk, [230, 235]);
    blk = set_block_size (blk, [45, 40]);
    blk = set_block_theta (blk, 0);
@@ -234,12 +233,12 @@ Inherited");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "SignalGenerator");
    ctx = ...
-         [// VectorParams1D = "1";
-         // TimeSource = "Use simulation time";
-         // WaveForm = "sawtooth";
-         // Amplitude = "5";
-         // Units = "Hertz";
-         // Frequency = "1"];
+         ["// VectorParams1D = ""1""";
+         "// TimeSource = ""Use simulation time""";
+         "// WaveForm = ""sawtooth""";
+         "// Amplitude = ""5""";
+         "// Units = ""Hertz""";
+         "// Frequency = ""1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -256,8 +255,7 @@ Inherited");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Signal...
-Generator");
+   blk = set_block_ident (blk, "Signal\nGenerator");
    blk = set_block_origin (blk, [15, 230]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -265,7 +263,7 @@ Generator");
    blk = instantiate_block ("GENSIN_f");
    params = struct();
        params.M = "1";
-       params.F = "2 * pi * (10)";
+       params.F = "2 * %pi * (10)";
        params.P = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -275,8 +273,7 @@ Generator");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Signal...
-Generator1");
+   blk = set_block_ident (blk, "Signal\nGenerator1");
    blk = set_block_origin (blk, [15, 300]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -299,8 +296,7 @@ Generator1");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [275, 71]);
    params = struct();
-       params.txt = "NOTE: Bit width of 120 works for Simulation.  It is unlikely to work with...
-Simulink Coder because few compilers currently support more than 64 bits.";
+       params.txt = "NOTE: Bit width of 120 works for Simulation.  It is unlikely to work with\nSimulink Coder because few compilers currently support more than 64 bits.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

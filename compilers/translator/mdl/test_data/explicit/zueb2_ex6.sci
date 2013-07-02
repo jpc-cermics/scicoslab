@@ -193,7 +193,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [0.745098, 0.745098, 0.745098]);
@@ -210,7 +210,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
@@ -227,7 +227,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
@@ -244,7 +244,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[-1,+1]";
+       params.sgn = "[ -1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 0.647059, 0]);
@@ -287,8 +287,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "disturbace...
-switch");
+   blk = set_block_ident (blk, "disturbace\nswitch");
    blk = set_block_origin (blk, [710, 617]);
    blk = set_block_size (blk, [35, 116]);
    blk = set_block_theta (blk, 0);
@@ -323,9 +322,7 @@ switch");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 1);
-   blk = set_block_ident (blk, "disturbance...
-compensation...
-switch");
+   blk = set_block_ident (blk, "disturbance\ncompensation\nswitch");
    blk = set_block_origin (blk, [505, 547]);
    blk = set_block_size (blk, [30, 36]);
    blk = set_block_theta (blk, 0);
@@ -368,9 +365,7 @@ switch");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "jump in...
-reference...
-signal");
+   blk = set_block_ident (blk, "jump in\nreference\nsignal");
    blk = set_block_origin (blk, [40, 355]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -386,9 +381,7 @@ signal");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 1);
-   blk = set_block_ident (blk, "no...
-disturbance...
-compensation");
+   blk = set_block_ident (blk, "no\ndisturbance\ncompensation");
    blk = set_block_origin (blk, [600, 540]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -421,8 +414,7 @@ compensation");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "reference...
-switch");
+   blk = set_block_ident (blk, "reference\nswitch");
    blk = set_block_origin (blk, [110, 248]);
    blk = set_block_size (blk, [35, 164]);
    blk = set_block_theta (blk, 0);
@@ -439,8 +431,7 @@ switch");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "reference...
-switch1");
+   blk = set_block_ident (blk, "reference\nswitch1");
    blk = set_block_origin (blk, [190, 288]);
    blk = set_block_size (blk, [35, 164]);
    blk = set_block_theta (blk, 0);
@@ -458,9 +449,7 @@ switch1");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "sinusoidal...
-reference...
-signal");
+   blk = set_block_ident (blk, "sinusoidal\nreference\nsignal");
    blk = set_block_origin (blk, [40, 275]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -477,9 +466,7 @@ signal");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 1);
-   blk = set_block_ident (blk, "stationary...
-disturbance...
-compensation");
+   blk = set_block_ident (blk, "stationary\ndisturbance\ncompensation");
    blk = set_block_origin (blk, [685, 560]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);

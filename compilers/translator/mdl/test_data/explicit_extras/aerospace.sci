@@ -144,8 +144,7 @@ function scsm = subsystem_4 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [190, 302, 592, 533]);
-   scsm = set_diagram_name (scsm, "Transform ...
-to Earth Axes");
+   scsm = set_diagram_name (scsm, "Transform \nto Earth Axes");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -483,8 +482,7 @@ function scsm = subsystem_2 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [5, 74, 740, 456]);
-   scsm = set_diagram_name (scsm, " Equations of Motion...
-(Body Axes)");
+   scsm = set_diagram_name (scsm, " Equations of Motion\n(Body Axes)");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -576,7 +574,7 @@ function scsm = subsystem_2 ()
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(1 / Iyy)";
+       params.gain = "diag(1/Iyy)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -593,7 +591,7 @@ function scsm = subsystem_2 ()
    [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(1 / mass)";
+       params.gain = "diag(1/mass)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -659,8 +657,8 @@ function scsm = subsystem_2 ()
        params.x0 = "pos_ini";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -676,7 +674,7 @@ function scsm = subsystem_2 ()
    [scsm, block_tag14] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -692,7 +690,7 @@ function scsm = subsystem_2 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1,+1]";
+       params.sgn = "[ +1, +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -711,8 +709,8 @@ function scsm = subsystem_2 ()
        params.x0 = "theta_ini";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -734,8 +732,7 @@ function scsm = subsystem_2 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Transform ...
-to Earth Axes");
+   blk = set_block_ident (blk, "Transform \nto Earth Axes");
    blk = set_block_origin (blk, [525, 204]);
    blk = set_block_size (blk, [70, 56]);
    blk = set_block_theta (blk, 0);
@@ -747,8 +744,8 @@ to Earth Axes");
        params.x0 = "[U0,w0]";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -767,8 +764,8 @@ to Earth Axes");
        params.x0 = "q_ini";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -918,8 +915,7 @@ function scsm = subsystem_5 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [46, 202, 516, 372]);
-   scsm = set_diagram_name (scsm, "Incidence ...
-& Airspeed");
+   scsm = set_diagram_name (scsm, "Incidence \n& Airspeed");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -1026,10 +1022,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [92, 139, 377, 425]);
-   scsm = set_diagram_name (scsm, "3DoF...
-Equations...
-of...
-Motion ");
+   scsm = set_diagram_name (scsm, "3DoF\nEquations\nof\nMotion ");
    blk = instantiate_super_block ();
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -1038,8 +1031,7 @@ Motion ");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, " Equations of Motion...
-(Body Axes)");
+   blk = set_block_ident (blk, " Equations of Motion\n(Body Axes)");
    blk = set_block_origin (blk, [65, 52]);
    blk = set_block_size (blk, [60, 213]);
    blk = set_block_theta (blk, 0);
@@ -1063,8 +1055,7 @@ Motion ");
        params.g.prompt = "Acceleration due to gravity [m/s/s]:"
    blk = set_block_mask (blk, params, "Integrates the 3 degrees of freedom equations of motion to determine body position, velocity, attitude and related values.");
    ctx = ...
-         "U0 = v_ini * cos(alpha_ini);...
-w0 = v_ini * sin(alpha_ini)";
+         "U0 = v_ini * cos(alpha_ini);\nw0 = v_ini * sin(alpha_ini)";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);
@@ -1076,8 +1067,7 @@ w0 = v_ini * sin(alpha_ini)";
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Incidence ...
-& Airspeed");
+   blk = set_block_ident (blk, "Incidence \n& Airspeed");
    blk = set_block_origin (blk, [185, 126]);
    blk = set_block_size (blk, [60, 40]);
    blk = set_block_theta (blk, 0);
@@ -1094,8 +1084,7 @@ function scsm = subsystem_7 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [148, 182, 646, 482]);
-   scsm = set_diagram_name (scsm, "Equations of Motion...
-(Configurable Subsystem)");
+   scsm = set_diagram_name (scsm, "Equations of Motion\n(Configurable Subsystem)");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -1109,10 +1098,7 @@ function scsm = subsystem_7 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Forces...
-X...
-Y...
-Z");
+   blk = set_block_ident (blk, "Forces\nX\nY\nZ");
    blk = set_block_origin (blk, [20, 240]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -1130,10 +1116,7 @@ Z");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Moments...
-L...
-M...
-N");
+   blk = set_block_ident (blk, "Moments\nL\nM\nN");
    blk = set_block_origin (blk, [20, 200]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -1143,12 +1126,12 @@ N");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "6DoF Equations of Motion");
    ctx = ...
-         [// Inertia = "eye(3)";
-         // Mass = "1.0";
-         // Vm_0 = "[0 0 0]";
-         // pm_0 = "[0 0 0]";
-         // xme_0 = "[0 0 0]";
-         // eul_0 = "[0 0 0]"];
+         ["// Inertia = ""eye(3)""";
+         "// Mass = ""1.0""";
+         "// Vm_0 = ""[0 0 0]""";
+         "// pm_0 = ""[0 0 0]""";
+         "// xme_0 = ""[0 0 0]""";
+         "// eul_0 = ""[0 0 0]"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1361,9 +1344,7 @@ function scsm = subsystem_9 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [252, 191, 867, 430]);
-   scsm = set_diagram_name (scsm, "phidot...
-thetadot...
-psidot");
+   scsm = set_diagram_name (scsm, "phidot\nthetadot\npsidot");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 3);
@@ -1382,9 +1363,7 @@ psidot");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "p...
-q...
-r");
+   blk = set_block_ident (blk, "p\nq\nr");
    blk = set_block_origin (blk, [15, 159]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -1402,9 +1381,7 @@ r");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "phi...
-theta...
-psi");
+   blk = set_block_ident (blk, "phi\ntheta\npsi");
    blk = set_block_origin (blk, [15, 89]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -1504,9 +1481,7 @@ psi");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "phidot...
-thetadot...
-psi");
+   blk = set_block_ident (blk, "phidot\nthetadot\npsi");
    blk = set_block_origin (blk, [570, 124]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -1531,8 +1506,7 @@ function scsm = subsystem_10 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [114, 210, 364, 359]);
-   scsm = set_diagram_name (scsm, "transform to...
-Inertial axes ");
+   scsm = set_diagram_name (scsm, "transform to\nInertial axes ");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -1546,9 +1520,7 @@ Inertial axes ");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "x...
-y...
-z");
+   blk = set_block_ident (blk, "x\ny\nz");
    blk = set_block_origin (blk, [30, 64]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -1566,15 +1538,14 @@ z");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "transform...
-coefficients");
+   blk = set_block_ident (blk, "transform\ncoefficients");
    blk = set_block_origin (blk, [30, 114]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -1681,10 +1652,7 @@ function scsm = subsystem_8 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Forces...
-X...
-Y...
-Z");
+   blk = set_block_ident (blk, "Forces\nX\nY\nZ");
    blk = set_block_origin (blk, [30, 333]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -1702,10 +1670,7 @@ Z");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Moments...
-L...
-M...
-N");
+   blk = set_block_ident (blk, "Moments\nL\nM\nN");
    blk = set_block_origin (blk, [25, 143]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -1738,15 +1703,14 @@ N");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Direction Cosine Matrix...
-from Euler Angles");
+   blk = set_block_ident (blk, "Direction Cosine Matrix\nfrom Euler Angles");
    blk = set_block_origin (blk, [540, 179]);
    blk = set_block_size (blk, [50, 38]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag11] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(1 / Mass)";
+       params.gain = "diag(1/Mass)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1798,15 +1762,15 @@ from Euler Angles");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Math");
    ctx = ...
-         [// OutputSignalType = "auto";
-         // OutMax = "[]";
-         // SampleTime = "-1";
-         // OutDataTypeStr = "Inherit: Same as first input";
-         // SaturateOnIntegerOverflow = "1";
-         // OutMin = "[]";
-         // Operator = "transpose";
-         // LockScale = "0";
-         // RndMeth = "Floor"];
+         ["// OutputSignalType = ""auto""";
+         "// OutMax = ""[]""";
+         "// SampleTime = ""-1""";
+         "// OutDataTypeStr = ""Inherit: Same as first input""";
+         "// SaturateOnIntegerOverflow = ""1""";
+         "// OutMin = ""[]""";
+         "// Operator = ""transpose""";
+         "// LockScale = ""0""";
+         "// RndMeth = ""Floor"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1884,8 +1848,8 @@ from Euler Angles");
        params.x0 = "pm_0";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -1894,9 +1858,7 @@ from Euler Angles");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "p...
-q...
-r");
+   blk = set_block_ident (blk, "p\nq\nr");
    blk = set_block_origin (blk, [280, 143]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -1906,8 +1868,8 @@ r");
        params.x0 = "eul_0";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -1916,9 +1878,7 @@ r");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "phi...
-theta...
-psi");
+   blk = set_block_ident (blk, "phi\ntheta\npsi");
    blk = set_block_origin (blk, [435, 128]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -1931,9 +1891,7 @@ psi");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "phidot...
-thetadot...
-psidot");
+   blk = set_block_ident (blk, "phidot\nthetadot\npsidot");
    blk = set_block_origin (blk, [360, 116]);
    blk = set_block_size (blk, [50, 49]);
    blk = set_block_theta (blk, 0);
@@ -1943,7 +1901,7 @@ psidot");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1960,7 +1918,7 @@ psidot");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1982,8 +1940,7 @@ psidot");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "transform to...
-Inertial axes ");
+   blk = set_block_ident (blk, "transform to\nInertial axes ");
    blk = set_block_origin (blk, [680, 256]);
    blk = set_block_size (blk, [50, 29]);
    blk = set_block_theta (blk, 0);
@@ -1995,8 +1952,8 @@ Inertial axes ");
        params.x0 = "Vm_0";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -2005,9 +1962,7 @@ Inertial axes ");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "ub...
-vb...
-wb");
+   blk = set_block_ident (blk, "ub\nvb\nwb");
    blk = set_block_origin (blk, [350, 333]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -2059,8 +2014,8 @@ wb");
        params.x0 = "xme_0";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -2069,9 +2024,7 @@ wb");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "xe...
-ye...
-ze");
+   blk = set_block_ident (blk, "xe\nye\nze");
    blk = set_block_origin (blk, [770, 258]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -2462,8 +2415,7 @@ function scsm = subsystem_13 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [516, 332, 852, 544]);
-   scsm = set_diagram_name (scsm, "transform to...
-Inertial axes ");
+   scsm = set_diagram_name (scsm, "transform to\nInertial axes ");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -2477,9 +2429,7 @@ Inertial axes ");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "x...
-y...
-z");
+   blk = set_block_ident (blk, "x\ny\nz");
    blk = set_block_origin (blk, [30, 87]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -2497,15 +2447,14 @@ z");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "transform...
-coefficients");
+   blk = set_block_ident (blk, "transform\ncoefficients");
    blk = set_block_origin (blk, [30, 167]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -2612,10 +2561,7 @@ function scsm = subsystem_11 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Forces...
-X...
-Y...
-Z");
+   blk = set_block_ident (blk, "Forces\nX\nY\nZ");
    blk = set_block_origin (blk, [30, 353]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -2633,10 +2579,7 @@ Z");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Moments...
-L...
-M...
-N");
+   blk = set_block_ident (blk, "Moments\nL\nM\nN");
    blk = set_block_origin (blk, [30, 163]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -2669,8 +2612,7 @@ N");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Direction Cosine Matrix...
-from quaternions");
+   blk = set_block_ident (blk, "Direction Cosine Matrix\nfrom quaternions");
    blk = set_block_origin (blk, [560, 135]);
    blk = set_block_size (blk, [50, 46]);
    blk = set_block_theta (blk, 0);
@@ -2703,15 +2645,14 @@ from quaternions");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Euler angles...
-from quaternions");
+   blk = set_block_ident (blk, "Euler angles\nfrom quaternions");
    blk = set_block_origin (blk, [565, 49]);
    blk = set_block_size (blk, [45, 48]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag12] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(1 / Mass)";
+       params.gain = "diag(1/Mass)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -2763,15 +2704,15 @@ from quaternions");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Math");
    ctx = ...
-         [// OutputSignalType = "auto";
-         // OutMax = "[]";
-         // SampleTime = "-1";
-         // OutDataTypeStr = "Inherit: Same as first input";
-         // SaturateOnIntegerOverflow = "1";
-         // OutMin = "[]";
-         // Operator = "transpose";
-         // LockScale = "0";
-         // RndMeth = "Floor"];
+         ["// OutputSignalType = ""auto""";
+         "// OutMax = ""[]""";
+         "// SampleTime = ""-1""";
+         "// OutDataTypeStr = ""Inherit: Same as first input""";
+         "// SaturateOnIntegerOverflow = ""1""";
+         "// OutMin = ""[]""";
+         "// Operator = ""transpose""";
+         "// LockScale = ""0""";
+         "// RndMeth = ""Floor"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -2849,8 +2790,8 @@ from quaternions");
        params.x0 = "[e0_0,e1_0,e2_0,e3_0]";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -2859,10 +2800,7 @@ from quaternions");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "e0...
-e1...
-e2...
-e3");
+   blk = set_block_ident (blk, "e0\ne1\ne2\ne3");
    blk = set_block_origin (blk, [445, 148]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -2887,8 +2825,8 @@ e3");
        params.x0 = "pm_0";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -2897,9 +2835,7 @@ e3");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "p...
-q...
-r");
+   blk = set_block_ident (blk, "p\nq\nr");
    blk = set_block_origin (blk, [285, 163]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -2907,7 +2843,7 @@ r");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -2924,7 +2860,7 @@ r");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -2946,8 +2882,7 @@ r");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "transform to...
-Inertial axes ");
+   blk = set_block_ident (blk, "transform to\nInertial axes ");
    blk = set_block_origin (blk, [695, 276]);
    blk = set_block_size (blk, [50, 29]);
    blk = set_block_theta (blk, 0);
@@ -2959,8 +2894,8 @@ Inertial axes ");
        params.x0 = "Vm_0";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -2969,9 +2904,7 @@ Inertial axes ");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "ub...
-vb...
-wb");
+   blk = set_block_ident (blk, "ub\nvb\nwb");
    blk = set_block_origin (blk, [425, 353]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -3023,8 +2956,8 @@ wb");
        params.x0 = "xme_0";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -3033,9 +2966,7 @@ wb");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "xe...
-ye...
-ze");
+   blk = set_block_ident (blk, "xe\nye\nze");
    blk = set_block_origin (blk, [780, 278]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -3210,8 +3141,7 @@ function scsm = subsystem_6 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Equations of Motion...
-(Configurable Subsystem)");
+   blk = set_block_ident (blk, "Equations of Motion\n(Configurable Subsystem)");
    blk = set_block_origin (blk, [25, 131]);
    blk = set_block_size (blk, [135, 170]);
    blk = set_block_theta (blk, 0);
@@ -3275,20 +3205,7 @@ function scsm = subsystem_6 ()
        params.Inertia.prompt = "Inertia matrix:"
    blk = set_block_mask (blk, params, "Integrates the 6 degrees of freedom equations of motion using a quaternion representation for the orientation of the body in space.");
    ctx = ...
-         "%%% factor used for quaternion calculation...
-k_quat = 100;...
-%%% initial orientation of platform...
-ph = eul_0(1);...
-th = eul_0(2);...
-ps = eul_0(3);...
-e0_0 = cos(0.5 * ps) * cos(0.5 * th) * cos(0.5 * ph) + sin(0.5 * ps) * ......
-        sin(0.5 * th) * sin(0.5 * ph);...
-e1_0 = cos(0.5 * ps) * cos(0.5 * th) * sin(0.5 * ph) - sin(0.5 * ps) * ......
-        sin(0.5 * th) * cos(0.5 * ph);...
-e2_0 = cos(0.5 * ps) * sin(0.5 * th) * cos(0.5 * ph) + sin(0.5 * ps) * ......
-        cos(0.5 * th) * sin(0.5 * ph);...
-e3_0 = -cos(0.5 * ps) * sin(0.5 * th) * sin(0.5 * ph) + sin(0.5 * ps) * ......
-        cos(0.5 * th) * cos(0.5 * ph);";
+         " //%% factor used for quaternion calculation\nk_quat = 100;\n //%% initial orientation of platform\nph = eul_0(1);\nth = eul_0(2);\nps = eul_0(3);\ne0_0 = cos(0.5 * ps) * cos(0.5 * th) * cos(0.5 * ph) + sin(0.5 * ps) * ...\n        sin(0.5 * th) * sin(0.5 * ph);\ne1_0 = cos(0.5 * ps) * cos(0.5 * th) * sin(0.5 * ph) - sin(0.5 * ps) * ...\n        sin(0.5 * th) * cos(0.5 * ph);\ne2_0 = cos(0.5 * ps) * sin(0.5 * th) * cos(0.5 * ph) + sin(0.5 * ps) * ...\n        cos(0.5 * th) * sin(0.5 * ph);\ne3_0 = -cos(0.5 * ps) * sin(0.5 * th) * sin(0.5 * ph) + sin(0.5 * ps) * ...\n        cos(0.5 * th) * cos(0.5 * ph);";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag1] = add_block (scsm, blk);
@@ -3333,7 +3250,7 @@ function scsm = subsystem_15 ()
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(2.0 * z_fin * wn_fin)";
+       params.gain = "diag(2.0 * z_fin* wn_fin)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -3361,8 +3278,7 @@ function scsm = subsystem_15 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Demand...
-limits");
+   blk = set_block_ident (blk, "Demand\nlimits");
    blk = set_block_origin (blk, [80, 223]);
    blk = set_block_size (blk, [30, 24]);
    blk = set_block_theta (blk, 0);
@@ -3382,8 +3298,7 @@ limits");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Limited...
-Deflection");
+   blk = set_block_ident (blk, "Limited\nDeflection");
    blk = set_block_origin (blk, [520, 215]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -3393,8 +3308,8 @@ Deflection");
        params.x0 = "0";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -3411,7 +3326,7 @@ Deflection");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -3428,7 +3343,7 @@ Deflection");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -3462,7 +3377,7 @@ Deflection");
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(wn_fin * wn_fin)";
+       params.gain = "diag(wn_fin* wn_fin)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -3547,7 +3462,7 @@ function scsm = subsystem_16 ()
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(2.0 * z_fin * wn_fin)";
+       params.gain = "diag(2.0 * z_fin* wn_fin)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -3577,8 +3492,7 @@ function scsm = subsystem_16 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Servo...
-Deflection");
+   blk = set_block_ident (blk, "Servo\nDeflection");
    blk = set_block_origin (blk, [515, 215]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -3588,8 +3502,8 @@ Deflection");
        params.x0 = "0";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -3606,7 +3520,7 @@ Deflection");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -3623,7 +3537,7 @@ Deflection");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -3639,7 +3553,7 @@ Deflection");
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(wn_fin * wn_fin)";
+       params.gain = "diag(wn_fin* wn_fin)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -3718,9 +3632,7 @@ function scsm = subsystem_14 ()
        params.fin_maxrate.prompt = "Maximum rate:";
        params.fin_act_0.value = "0";
        params.fin_act_0.prompt = "Initial position:"
-   blk = set_block_mask (blk, params, "Implement a second-order actuator model with saturation and rate limits, where Ac_dem is the demanded actuator position and Ac_ac is the actual actuator position....
-...
-Input, output, minimum deflection, maximum deflection, and initial position are in the same position units defined by the input signal.  Maximum rate has the units of position/seconds.");
+   blk = set_block_mask (blk, params, "Implement a second-order actuator model with saturation and rate limits, where Ac_dem is the demanded actuator position and Ac_ac is the actual actuator position.\n\nInput, output, minimum deflection, maximum deflection, and initial position are in the same position units defined by the input signal.  Maximum rate has the units of position/seconds.");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_super_block ();
@@ -3743,9 +3655,7 @@ Input, output, minimum deflection, maximum deflection, and initial position are 
        params.z_fin.prompt = "Damping ratio:";
        params.fin_act_0.value = "0";
        params.fin_act_0.prompt = "Initial position:"
-   blk = set_block_mask (blk, params, "Implement a second-order actuator model where Ac_dem is the demanded actuator position and Ac_ac is the actual actuator position....
-...
-Input, output, and initial position are in the same position units defined by the input signal.");
+   blk = set_block_mask (blk, params, "Implement a second-order actuator model where Ac_dem is the demanded actuator position and Ac_ac is the actual actuator position.\n\nInput, output, and initial position are in the same position units defined by the input signal.");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag0] = add_block (scsm, blk);
 
@@ -3818,8 +3728,8 @@ function scsm = subsystem_18 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// Parameters = "Config";
-         // FunctionName = "sanim3dof"];
+         ["// Parameters = ""Config""";
+         "// FunctionName = ""sanim3dof"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -3838,8 +3748,7 @@ function scsm = subsystem_18 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Animation...
-S-Function");
+   blk = set_block_ident (blk, "Animation\nS-Function");
    blk = set_block_origin (blk, [205, 78]);
    blk = set_block_size (blk, [55, 20]);
    blk = set_block_theta (blk, 0);
@@ -3915,8 +3824,8 @@ function scsm = subsystem_19 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// Parameters = "Config";
-         // FunctionName = "sanim"];
+         ["// Parameters = ""Config""";
+         "// FunctionName = ""sanim"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -3935,8 +3844,7 @@ function scsm = subsystem_19 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Animation...
-S-Function");
+   blk = set_block_ident (blk, "Animation\nS-Function");
    blk = set_block_origin (blk, [145, 83]);
    blk = set_block_size (blk, [50, 20]);
    blk = set_block_theta (blk, 0);
@@ -3998,17 +3906,9 @@ function scsm = subsystem_17 ()
        params.u7.prompt = "View angle:";
        params.u8.value = "on";
        params.u8.prompt = "Enable animation"
-   blk = set_block_mask (blk, params, "Create a 3-D animated view of a three-degrees-of-freedom craft and its target, where X and Z target position (TargetPos), X and Z craft position (Xe,Ze), and craft attitude are inputs.  ...
-...
-Display parameters are in the same units of length as the input parameters. ");
+   blk = set_block_mask (blk, params, "Create a 3-D animated view of a three-degrees-of-freedom craft and its target, where X and Z target position (TargetPos), X and Z craft position (Xe,Ze), and craft attitude are inputs.  \n\nDisplay parameters are in the same units of length as the input parameters. ");
    ctx = ...
-         "Config.axes = u1;...
-Config.update = u2;...
-Config.craft = u3;...
-Config.camera_view = u5;...
-Config.camera_pos = u6;...
-Config.view = u7;...
-Config.Animenable = u8";
+         "Config.axes = u1;\nConfig.update = u2;\nConfig.craft = u3;\nConfig.camera_view = u5;\nConfig.camera_pos = u6;\nConfig.view = u7;\nConfig.Animenable = u8";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);
@@ -4042,18 +3942,9 @@ Config.Animenable = u8";
        params.u7.prompt = "View angle:";
        params.u8.value = "on";
        params.u8.prompt = "Enable animation"
-   blk = set_block_mask (blk, params, "Create a 3-D animated view of a six-degrees-of-freedom craft, where X, Y, and Z craft position (Position) and craft Euler angles (Euler) are inputs.  ...
-...
-Display parameters are in the same units of length as the input parameters. ");
+   blk = set_block_mask (blk, params, "Create a 3-D animated view of a six-degrees-of-freedom craft, where X, Y, and Z craft position (Position) and craft Euler angles (Euler) are inputs.  \n\nDisplay parameters are in the same units of length as the input parameters. ");
    ctx = ...
-         "Config.axes = u1;...
-Config.update = u2;...
-Config.craft = u3;...
-Config.target = u4;...
-Config.camera_view = u5;...
-Config.camera_pos = u6;...
-Config.view = u7;...
-Config.Animenable = u8";
+         "Config.axes = u1;\nConfig.update = u2;\nConfig.craft = u3;\nConfig.target = u4;\nConfig.camera_view = u5;\nConfig.camera_pos = u6;\nConfig.view = u7;\nConfig.Animenable = u8";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag0] = add_block (scsm, blk);
@@ -4067,8 +3958,7 @@ function scsm = subsystem_21 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [306, 88, 1139, 516]);
-   scsm = set_diagram_name (scsm, "Atmosphere...
-model");
+   scsm = set_diagram_name (scsm, "Atmosphere\nmodel");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -4112,8 +4002,7 @@ model");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Height...
-(m)");
+   blk = set_block_ident (blk, "Height\n(m)");
    blk = set_block_origin (blk, [40, 315]);
    blk = set_block_size (blk, [30, 16]);
    blk = set_block_theta (blk, 0);
@@ -4138,7 +4027,7 @@ model");
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(1 / T0)";
+       params.gain = "diag(1/T0)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -4164,8 +4053,7 @@ model");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Altitude of...
-Troposphere");
+   blk = set_block_ident (blk, "Altitude of\nTroposphere");
    blk = set_block_origin (blk, [115, 119]);
    blk = set_block_size (blk, [50, 18]);
    blk = set_block_theta (blk, 0);
@@ -4182,8 +4070,7 @@ Troposphere");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Lapse...
-Rate");
+   blk = set_block_ident (blk, "Lapse\nRate");
    blk = set_block_origin (blk, [175, 305]);
    blk = set_block_size (blk, [35, 36]);
    blk = set_block_theta (blk, 0);
@@ -4201,9 +4088,7 @@ Rate");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Limit ...
-altitude  to...
-Stratosphere");
+   blk = set_block_ident (blk, "Limit \naltitude  to\nStratosphere");
    blk = set_block_origin (blk, [260, 78]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -4221,9 +4106,7 @@ Stratosphere");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Limit ...
-altitude  to...
-troposhere");
+   blk = set_block_ident (blk, "Limit \naltitude  to\ntroposhere");
    blk = set_block_origin (blk, [115, 308]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -4247,7 +4130,7 @@ troposhere");
    [scsm, block_tag12] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -4262,7 +4145,7 @@ troposhere");
    [scsm, block_tag13] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[-1,+1]";
+       params.sgn = "[ -1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -4277,7 +4160,7 @@ troposhere");
    [scsm, block_tag14] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -4292,7 +4175,7 @@ troposhere");
    [scsm, block_tag15] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -4316,8 +4199,7 @@ troposhere");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Sea Level ...
-Temperature");
+   blk = set_block_ident (blk, "Sea Level \nTemperature");
    blk = set_block_origin (blk, [155, 379]);
    blk = set_block_size (blk, [50, 18]);
    blk = set_block_theta (blk, 0);
@@ -4333,8 +4215,7 @@ Temperature");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Stratosphere...
-Model");
+   blk = set_block_ident (blk, "Stratosphere\nModel");
    blk = set_block_origin (blk, [485, 93]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -4342,7 +4223,7 @@ Model");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -4359,7 +4240,7 @@ Model");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -4378,15 +4259,15 @@ Model");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Math");
    ctx = ...
-         [// OutputSignalType = "auto";
-         // OutMax = "[]";
-         // SampleTime = "-1";
-         // OutDataTypeStr = "Inherit: Same as first input";
-         // SaturateOnIntegerOverflow = "1";
-         // OutMin = "[]";
-         // Operator = "sqrt";
-         // LockScale = "0";
-         // RndMeth = "Floor"];
+         ["// OutputSignalType = ""auto""";
+         "// OutMax = ""[]""";
+         "// SampleTime = ""-1""";
+         "// OutDataTypeStr = ""Inherit: Same as first input""";
+         "// SaturateOnIntegerOverflow = ""1""";
+         "// OutMin = ""[]""";
+         "// Operator = ""sqrt""";
+         "// LockScale = ""0""";
+         "// RndMeth = ""Floor"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -4419,7 +4300,7 @@ Model");
    [scsm, block_tag21] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(g / R)";
+       params.gain = "diag(g/R)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -4436,7 +4317,7 @@ Model");
    [scsm, block_tag22] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(gamma * R)";
+       params.gain = "diag(gamma*R)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -4479,8 +4360,7 @@ Model");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Temperature...
-(K)");
+   blk = set_block_ident (blk, "Temperature\n(K)");
    blk = set_block_origin (blk, [720, 371]);
    blk = set_block_size (blk, [25, 14]);
    blk = set_block_theta (blk, 0);
@@ -4496,8 +4376,7 @@ Model");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Speed of Sound...
-(m/s) ");
+   blk = set_block_ident (blk, "Speed of Sound\n(m/s) ");
    blk = set_block_origin (blk, [720, 321]);
    blk = set_block_size (blk, [25, 14]);
    blk = set_block_theta (blk, 0);
@@ -4513,8 +4392,7 @@ Model");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Air Pressure...
-(N/m^2) ");
+   blk = set_block_ident (blk, "Air Pressure\n(N/m^2) ");
    blk = set_block_origin (blk, [720, 225]);
    blk = set_block_size (blk, [25, 16]);
    blk = set_block_theta (blk, 0);
@@ -4530,8 +4408,7 @@ Model");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Air Density...
-(Kg/m^3)");
+   blk = set_block_ident (blk, "Air Density\n(Kg/m^3)");
    blk = set_block_origin (blk, [720, 156]);
    blk = set_block_size (blk, [25, 14]);
    blk = set_block_theta (blk, 0);
@@ -4588,8 +4465,7 @@ function scsm = subsystem_20 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Atmosphere...
-model");
+   blk = set_block_ident (blk, "Atmosphere\nmodel");
    blk = set_block_origin (blk, [20, 33]);
    blk = set_block_size (blk, [215, 80]);
    blk = set_block_theta (blk, 0);
@@ -4630,9 +4506,7 @@ function scsm = subsystem_23 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "a(1)...
-a(2)...
-a(3)");
+   blk = set_block_ident (blk, "a(1)\na(2)\na(3)");
    blk = set_block_origin (blk, [40, 311]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -4650,16 +4524,14 @@ a(3)");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "b(1)...
-b(2)...
-b(3)");
+   blk = set_block_ident (blk, "b(1)\nb(2)\nb(3)");
    blk = set_block_origin (blk, [45, 151]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -4674,7 +4546,7 @@ b(3)");
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -4687,10 +4559,36 @@ b(3)");
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag4] = add_block (scsm, blk);
-   blk = instantiate_block ("EXTRACTOR");
+   blk = instantiate_super_block ();
+   blk = set_block_icon_text (blk, "Selector?");
+   scsm1 = instantiate_diagram ();
+   scsm1 = set_diagram_name (scsm1, "Selector");
+   ctx = ...
+         ["// SampleTime = ""-1""";
+         "// IndexMode = ""One-based""";
+         "// OutputSizes = ""1""";
+         "// InputPortWidth = ""3""";
+         "// NumberOfDimensions = ""1""";
+         "// IndexOptions = ""Index vector (dialog)""";
+         "// Indices = ""[2 3 1]"""];
+   scsm1 = set_diagram_context (scsm1, ctx);
+   blk1 = instantiate_block ("IN_f");
    params = struct();
-       params.ind = "[2,3,1]";
-   blk = set_block_parameters (blk, params);
+       params.prt = "1";
+       params.otsz = "-1";
+       params.ot = "-1";
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [10, 10]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag5] = add_block (scsm1, blk1);
+   blk1 = instantiate_block ("OUT_f");
+   params = struct();
+       params.prt = "1";
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [450, 10]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag6] = add_block (scsm1, blk1);
+   blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -4702,10 +4600,36 @@ b(3)");
    blk = set_block_size (blk, [20, 72]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag5] = add_block (scsm, blk);
-   blk = instantiate_block ("EXTRACTOR");
+   blk = instantiate_super_block ();
+   blk = set_block_icon_text (blk, "Selector?");
+   scsm1 = instantiate_diagram ();
+   scsm1 = set_diagram_name (scsm1, "Selector");
+   ctx = ...
+         ["// SampleTime = ""-1""";
+         "// IndexMode = ""One-based""";
+         "// OutputSizes = ""1""";
+         "// InputPortWidth = ""3""";
+         "// NumberOfDimensions = ""1""";
+         "// IndexOptions = ""Index vector (dialog)""";
+         "// Indices = ""[3 1 2]"""];
+   scsm1 = set_diagram_context (scsm1, ctx);
+   blk1 = instantiate_block ("IN_f");
    params = struct();
-       params.ind = "[3,1,2]";
-   blk = set_block_parameters (blk, params);
+       params.prt = "1";
+       params.otsz = "-1";
+       params.ot = "-1";
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [10, 10]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag6] = add_block (scsm1, blk1);
+   blk1 = instantiate_block ("OUT_f");
+   params = struct();
+       params.prt = "1";
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [450, 10]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag7] = add_block (scsm1, blk1);
+   blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -4717,10 +4641,36 @@ b(3)");
    blk = set_block_size (blk, [20, 76]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag6] = add_block (scsm, blk);
-   blk = instantiate_block ("EXTRACTOR");
+   blk = instantiate_super_block ();
+   blk = set_block_icon_text (blk, "Selector?");
+   scsm1 = instantiate_diagram ();
+   scsm1 = set_diagram_name (scsm1, "Selector");
+   ctx = ...
+         ["// SampleTime = ""-1""";
+         "// IndexMode = ""One-based""";
+         "// OutputSizes = ""1""";
+         "// InputPortWidth = ""3""";
+         "// NumberOfDimensions = ""1""";
+         "// IndexOptions = ""Index vector (dialog)""";
+         "// Indices = ""[2 3 1]"""];
+   scsm1 = set_diagram_context (scsm1, ctx);
+   blk1 = instantiate_block ("IN_f");
    params = struct();
-       params.ind = "[2,3,1]";
-   blk = set_block_parameters (blk, params);
+       params.prt = "1";
+       params.otsz = "-1";
+       params.ot = "-1";
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [10, 10]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag7] = add_block (scsm1, blk1);
+   blk1 = instantiate_block ("OUT_f");
+   params = struct();
+       params.prt = "1";
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [450, 10]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag8] = add_block (scsm1, blk1);
+   blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -4732,10 +4682,36 @@ b(3)");
    blk = set_block_size (blk, [20, 82]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag7] = add_block (scsm, blk);
-   blk = instantiate_block ("EXTRACTOR");
+   blk = instantiate_super_block ();
+   blk = set_block_icon_text (blk, "Selector?");
+   scsm1 = instantiate_diagram ();
+   scsm1 = set_diagram_name (scsm1, "Selector");
+   ctx = ...
+         ["// SampleTime = ""-1""";
+         "// IndexMode = ""One-based""";
+         "// OutputSizes = ""1""";
+         "// InputPortWidth = ""3""";
+         "// NumberOfDimensions = ""1""";
+         "// IndexOptions = ""Index vector (dialog)""";
+         "// Indices = ""[3 1 2]"""];
+   scsm1 = set_diagram_context (scsm1, ctx);
+   blk1 = instantiate_block ("IN_f");
    params = struct();
-       params.ind = "[3,1,2]";
-   blk = set_block_parameters (blk, params);
+       params.prt = "1";
+       params.otsz = "-1";
+       params.ot = "-1";
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [10, 10]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag8] = add_block (scsm1, blk1);
+   blk1 = instantiate_block ("OUT_f");
+   params = struct();
+       params.prt = "1";
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [450, 10]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag9] = add_block (scsm1, blk1);
+   blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -4750,7 +4726,7 @@ b(3)");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -4775,9 +4751,7 @@ b(3)");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "c(1)...
-c(2)...
-c(3)");
+   blk = set_block_ident (blk, "c(1)\nc(2)\nc(3)");
    blk = set_block_origin (blk, [300, 201]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -4805,8 +4779,7 @@ function scsm = subsystem_24 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [67, 99, 762, 550]);
-   scsm = set_diagram_name (scsm, "Direction Cosine Matrix...
-from Euler Angles");
+   scsm = set_diagram_name (scsm, "Direction Cosine Matrix\nfrom Euler Angles");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -4860,9 +4833,7 @@ from Euler Angles");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "phi...
-theta...
-psi");
+   blk = set_block_ident (blk, "phi\ntheta\npsi");
    blk = set_block_origin (blk, [20, 411]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -5049,8 +5020,8 @@ psi");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Reshape");
    ctx = ...
-         [// OutputDimensions = "[3,3]";
-         // OutputDimensionality = "Customize"];
+         ["// OutputDimensions = ""[3,3]""";
+         "// OutputDimensionality = ""Customize"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -5076,8 +5047,7 @@ psi");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Reshape...
-9x1->3x3");
+   blk = set_block_ident (blk, "Reshape\n9x1->3x3");
    blk = set_block_origin (blk, [470, 243]);
    blk = set_block_size (blk, [55, 36]);
    blk = set_block_theta (blk, 0);
@@ -5136,8 +5106,7 @@ function scsm = subsystem_25 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [186, 119, 567, 519]);
-   scsm = set_diagram_name (scsm, "Direction Cosine Matrix...
-from quaternions");
+   scsm = set_diagram_name (scsm, "Direction Cosine Matrix\nfrom quaternions");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -5191,10 +5160,7 @@ from quaternions");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "e0...
-e1...
-e2...
-e3");
+   blk = set_block_ident (blk, "e0\ne1\ne2\ne3");
    blk = set_block_origin (blk, [25, 360]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -5381,8 +5347,8 @@ e3");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Reshape");
    ctx = ...
-         [// OutputDimensions = "[3,3]";
-         // OutputDimensionality = "Customize"];
+         ["// OutputDimensions = ""[3,3]""";
+         "// OutputDimensionality = ""Customize"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -5408,8 +5374,7 @@ e3");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Reshape...
-9x1->3x3");
+   blk = set_block_ident (blk, "Reshape\n9x1->3x3");
    blk = set_block_origin (blk, [255, 193]);
    blk = set_block_size (blk, [45, 34]);
    blk = set_block_theta (blk, 0);
@@ -5468,8 +5433,7 @@ function scsm = subsystem_26 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [263, 117, 963, 460]);
-   scsm = set_diagram_name (scsm, "Euler angles...
-from quaternions");
+   scsm = set_diagram_name (scsm, "Euler angles\nfrom quaternions");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -5630,7 +5594,7 @@ from quaternions");
    [scsm, block_tag10] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -5645,7 +5609,7 @@ from quaternions");
    [scsm, block_tag11] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -5856,8 +5820,7 @@ function scsm = subsystem_22 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [70, 117, 436, 350]);
-   scsm = set_diagram_name (scsm, "Axes...
-Transformations");
+   scsm = set_diagram_name (scsm, "Axes\nTransformations");
    blk = instantiate_super_block ();
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -5881,8 +5844,7 @@ Transformations");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Direction Cosine Matrix...
-from Euler Angles");
+   blk = set_block_ident (blk, "Direction Cosine Matrix\nfrom Euler Angles");
    blk = set_block_origin (blk, [225, 65]);
    blk = set_block_size (blk, [55, 46]);
    blk = set_block_theta (blk, 0);
@@ -5897,8 +5859,7 @@ from Euler Angles");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Direction Cosine Matrix...
-from quaternions");
+   blk = set_block_ident (blk, "Direction Cosine Matrix\nfrom quaternions");
    blk = set_block_origin (blk, [230, 165]);
    blk = set_block_size (blk, [50, 46]);
    blk = set_block_theta (blk, 0);
@@ -5913,8 +5874,7 @@ from quaternions");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Euler angles...
-from quaternions");
+   blk = set_block_ident (blk, "Euler angles\nfrom quaternions");
    blk = set_block_origin (blk, [75, 163]);
    blk = set_block_size (blk, [45, 50]);
    blk = set_block_theta (blk, 0);
@@ -5940,10 +5900,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "3DoF...
-Equations...
-of...
-Motion ");
+   blk = set_block_ident (blk, "3DoF\nEquations\nof\nMotion ");
    blk = set_block_origin (blk, [106, 117]);
    blk = set_block_size (blk, [50, 51]);
    blk = set_block_theta (blk, 0);
@@ -6018,8 +5975,7 @@ Motion ");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Axes...
-Transformations");
+   blk = set_block_ident (blk, "Axes\nTransformations");
    blk = set_block_origin (blk, [265, 116]);
    blk = set_block_size (blk, [51, 51]);
    blk = set_block_theta (blk, 0);
@@ -6029,8 +5985,7 @@ Transformations");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [253, 42]);
    params = struct();
-       params.txt = "Simulink Aerospace Block Library 1.0...
-Copyright 1990-2008 The MathWorks, Inc.";
+       params.txt = "Simulink Aerospace Block Library 1.0\nCopyright 1990-2008 The MathWorks, Inc.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

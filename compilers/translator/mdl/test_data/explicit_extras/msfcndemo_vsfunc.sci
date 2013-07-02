@@ -52,7 +52,7 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "M-S-Function");
    ctx = ...
-         [// FunctionName = "msfcn_vs"];
+         ["// FunctionName = ""msfcn_vs"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -78,10 +78,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Continuous-Time ...
-Variable Step by ...
-MATLAB file (level 2) ...
-S-Function");
+   blk = set_block_ident (blk, "Continuous-Time \nVariable Step by \nMATLAB file (level 2) \nS-Function");
    blk = set_block_origin (blk, [335, 163]);
    blk = set_block_size (blk, [80, 46]);
    blk = set_block_theta (blk, 0);
@@ -130,7 +127,7 @@ S-Function");
    blk = instantiate_block ("GENSIN_f");
    params = struct();
        params.M = "1";
-       params.F = "2 * pi";
+       params.F = "2 * %pi";
        params.P = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -148,7 +145,7 @@ S-Function");
    blk = instantiate_block ("GENSIN_f");
    params = struct();
        params.M = "2";
-       params.F = "2 * pi";
+       params.F = "2 * %pi";
        params.P = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);

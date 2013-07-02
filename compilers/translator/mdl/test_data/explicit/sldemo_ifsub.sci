@@ -9,8 +9,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [154, 493, 427, 618]);
-   scsm = set_diagram_name (scsm, "Abs...
-Output Reset");
+   scsm = set_diagram_name (scsm, "Abs\nOutput Reset");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -34,8 +33,8 @@ Output Reset");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "ActionPort");
    ctx = ...
-         [// ActionType = "then";
-         // InitializeStates = "reset"];
+         ["// ActionType = ""then""";
+         "// InitializeStates = ""reset"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -121,8 +120,7 @@ function scsm = subsystem_3 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [108, 659, 375, 794]);
-   scsm = set_diagram_name (scsm, "Saturation between -0.75 and 0.75...
-Output held");
+   scsm = set_diagram_name (scsm, "Saturation between -0.75 and 0.75\nOutput held");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -146,8 +144,8 @@ Output held");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "ActionPort");
    ctx = ...
-         [// ActionType = "else";
-         // InitializeStates = "held"];
+         ["// ActionType = ""else""";
+         "// InitializeStates = ""held"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -248,8 +246,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Abs...
-Output Reset");
+   blk = set_block_ident (blk, "Abs\nOutput Reset");
    blk = set_block_origin (blk, [285, 196]);
    blk = set_block_size (blk, [80, 38]);
    blk = set_block_theta (blk, 0);
@@ -291,11 +288,11 @@ Output Reset");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "If");
    ctx = ...
-         [// ZeroCross = "1";
-         // SampleTime = "-1";
-         // IfExpression = "u1 > 0";
-         // ShowElse = "1";
-         // NumInputs = "1"];
+         ["// ZeroCross = ""1""";
+         "// SampleTime = ""-1""";
+         "// IfExpression = ""u1 > 0""";
+         "// ShowElse = ""1""";
+         "// NumInputs = ""1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -439,8 +436,7 @@ Output Reset");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Saturation between -0.75 and 0.75...
-Output held");
+   blk = set_block_ident (blk, "Saturation between -0.75 and 0.75\nOutput held");
    blk = set_block_origin (blk, [285, 69]);
    blk = set_block_size (blk, [80, 42]);
    blk = set_block_theta (blk, 0);
@@ -493,7 +489,7 @@ Output held");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -510,7 +506,7 @@ Output held");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);

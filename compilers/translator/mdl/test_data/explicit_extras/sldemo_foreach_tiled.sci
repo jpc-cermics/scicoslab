@@ -21,15 +21,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [20, 171]);
    params = struct();
-       params.txt = "This demonstration shows how signals may be grouped and ungrouped while...
-retaining their names.  In this demonstration, 5 signals are created and labeled...
-appropriately.  These signals are then mux''d together to create a bus of signals....
-This bus of signals is then fed into the Bus Selector block.  Inside of the Bus ...
-Selector block, the Pulse and Chirp signals are chosen to be output from the ...
-original signal bus....
-...
-It is possible to place a nest signal buses and then still retrieve the original signal...
-with its label.";
+       params.txt = "This demonstration shows how signals may be grouped and ungrouped while\nretaining their names.  In this demonstration, 5 signals are created and labeled\nappropriately.  These signals are then mux''d together to create a bus of signals.\nThis bus of signals is then fed into the Bus Selector block.  Inside of the Bus \nSelector block, the Pulse and Chirp signals are chosen to be output from the \noriginal signal bus.\n\nIt is possible to place a nest signal buses and then still retrieve the original signal\nwith its label.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -50,24 +42,24 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "CMBlock");
    ctx = ...
-         [// SystemSampleTime = "-1";
-         // Frame = "on";
-         // ShowPortLabels = "FromPortIcon";
-         // TagMaxNumber = "20";
-         // RTWMemSecDataConstants = "Inherit from model";
-         // DisplayStringWithTags = "Model Info";
-         // MaskDisplayString = "Model Info";
-         // HorizontalTextAlignment = "Left";
-         // LeftAlignmentValue = "0.02";
-         // RTWMemSecFuncInitTerm = "Inherit from model";
-         // BlockCM = "none";
-         // SourceBlockDiagram = "sldemo_foreach_tiled";
-         // InitialBlockCM = "None";
-         // LibraryVersion = "1.216";
-         // RTWMemSecDataParameters = "Inherit from model";
-         // RTWMemSecDataInternal = "Inherit from model";
-         // FunctionWithSeparateData = "off";
-         // RTWMemSecFuncExecute = "Inherit from model"];
+         ["// SystemSampleTime = ""-1""";
+         "// Frame = ""on""";
+         "// ShowPortLabels = ""FromPortIcon""";
+         "// TagMaxNumber = ""20""";
+         "// RTWMemSecDataConstants = ""Inherit from model""";
+         "// DisplayStringWithTags = ""Model Info""";
+         "// MaskDisplayString = ""Model Info""";
+         "// HorizontalTextAlignment = ""Left""";
+         "// LeftAlignmentValue = ""0.02""";
+         "// RTWMemSecFuncInitTerm = ""Inherit from model""";
+         "// BlockCM = ""none""";
+         "// SourceBlockDiagram = ""sldemo_foreach_tiled""";
+         "// InitialBlockCM = ""None""";
+         "// LibraryVersion = ""1.216""";
+         "// RTWMemSecDataParameters = ""Inherit from model""";
+         "// RTWMemSecDataInternal = ""Inherit from model""";
+         "// FunctionWithSeparateData = ""off""";
+         "// RTWMemSecFuncExecute = ""Inherit from model"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -91,8 +83,7 @@ function scsm = subsystem_4 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [243, 669, 815, 931]);
-   scsm = set_diagram_name (scsm, "Tile processing:...
-slice across second dimension");
+   scsm = set_diagram_name (scsm, "Tile processing:\nslice across second dimension");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -124,7 +115,7 @@ slice across second dimension");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1]";
+       params.sgn = "[ +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -141,7 +132,7 @@ slice across second dimension");
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -160,15 +151,15 @@ slice across second dimension");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "ForEach");
    ctx = ...
-         [// ShowResetFlag = "0";
-         // IndexMode = "One-based";
-         // IterationIndexDataType = "int32";
-         // StateHandling = "Separate states for each iteration";
-         // StateReset = "held";
-         // ShowActiveIterationCount = "0";
-         // NeedActiveIterationSignal = "0";
-         // ShowActiveIterationFlag = "0";
-         // ShowIterationIndex = "0"];
+         ["// ShowResetFlag = ""0""";
+         "// IndexMode = ""One-based""";
+         "// IterationIndexDataType = ""int32""";
+         "// StateHandling = ""Separate states for each iteration""";
+         "// StateReset = ""held""";
+         "// ShowActiveIterationCount = ""0""";
+         "// NeedActiveIterationSignal = ""0""";
+         "// ShowActiveIterationFlag = ""0""";
+         "// ShowIterationIndex = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -186,7 +177,7 @@ slice across second dimension");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -222,8 +213,8 @@ slice across second dimension");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Width");
    ctx = ...
-         [// DataType = "double";
-         // OutDataTypeMode = "Choose intrinsic data type"];
+         ["// DataType = ""double""";
+         "// OutDataTypeMode = ""Choose intrinsic data type"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -290,8 +281,7 @@ function scsm = subsystem_3 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [166, 439, 673, 675]);
-   scsm = set_diagram_name (scsm, "Tile processing:...
-slice across first dimension");
+   scsm = set_diagram_name (scsm, "Tile processing:\nslice across first dimension");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -315,15 +305,15 @@ slice across first dimension");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "ForEach");
    ctx = ...
-         [// ShowResetFlag = "0";
-         // IndexMode = "One-based";
-         // IterationIndexDataType = "int32";
-         // StateHandling = "Separate states for each iteration";
-         // StateReset = "held";
-         // ShowActiveIterationCount = "0";
-         // NeedActiveIterationSignal = "0";
-         // ShowActiveIterationFlag = "0";
-         // ShowIterationIndex = "0"];
+         ["// ShowResetFlag = ""0""";
+         "// IndexMode = ""One-based""";
+         "// IterationIndexDataType = ""int32""";
+         "// StateHandling = ""Separate states for each iteration""";
+         "// StateReset = ""held""";
+         "// ShowActiveIterationCount = ""0""";
+         "// NeedActiveIterationSignal = ""0""";
+         "// ShowActiveIterationFlag = ""0""";
+         "// ShowIterationIndex = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -346,8 +336,7 @@ slice across first dimension");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Tile processing:...
-slice across second dimension");
+   blk = set_block_ident (blk, "Tile processing:\nslice across second dimension");
    blk = set_block_origin (blk, [175, 77]);
    blk = set_block_size (blk, [140, 68]);
    blk = set_block_theta (blk, 0);
@@ -416,8 +405,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Cumulative average value ...
-of each tile");
+   blk = set_block_ident (blk, "Cumulative average value \nof each tile");
    blk = set_block_origin (blk, [405, 137]);
    blk = set_block_size (blk, [165, 44]);
    blk = set_block_theta (blk, 0);
@@ -458,8 +446,7 @@ of each tile");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Tile processing:...
-slice across first dimension");
+   blk = set_block_ident (blk, "Tile processing:\nslice across first dimension");
    blk = set_block_origin (blk, [175, 123]);
    blk = set_block_size (blk, [140, 72]);
    blk = set_block_theta (blk, 0);
@@ -479,8 +466,7 @@ slice across first dimension");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [177, 253]);
    params = struct();
-       params.txt = "For Each Subsystem:...
-Tiled Processing of 2-D Signals";
+       params.txt = "For Each Subsystem:\nTiled Processing of 2-D Signals";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

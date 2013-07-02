@@ -15,14 +15,14 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Assignment");
    ctx = ...
-         [// SampleTime = "-1";
-         // IndexMode = "One-based";
-         // OutputSizes = "1";
-         // DiagnosticForDimensions = "None";
-         // NumberOfDimensions = "1";
-         // OutputInitialize = "Initialize using input port <Y0>";
-         // IndexOptions = "Index vector (dialog)";
-         // Indices = "1"];
+         ["// SampleTime = ""-1""";
+         "// IndexMode = ""One-based""";
+         "// OutputSizes = ""1""";
+         "// DiagnosticForDimensions = ""None""";
+         "// NumberOfDimensions = ""1""";
+         "// OutputInitialize = ""Initialize using input port <Y0>""";
+         "// IndexOptions = ""Index vector (dialog)""";
+         "// Indices = ""1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -83,16 +83,16 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Sin");
    ctx = ...
-         [// Bias = "2";
-         // VectorParams1D = "1";
-         // SampleTime = "1";
-         // TimeSource = "Use simulation time";
-         // Phase = "0";
-         // Offset = "0";
-         // Amplitude = "1";
-         // Samples = "10";
-         // SineType = "Sample based";
-         // Frequency = "1"];
+         ["// Bias = ""2""";
+         "// VectorParams1D = ""1""";
+         "// SampleTime = ""1""";
+         "// TimeSource = ""Use simulation time""";
+         "// Phase = ""0""";
+         "// Offset = ""0""";
+         "// Amplitude = ""1""";
+         "// Samples = ""10""";
+         "// SineType = ""Sample based""";
+         "// Frequency = ""1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -154,8 +154,7 @@ function scsm = subsystem_4 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [156, 688, 848, 1095]);
-   scsm = set_diagram_name (scsm, "Get...
-Ptot");
+   scsm = set_diagram_name (scsm, "Get\nPtot");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -217,12 +216,12 @@ Ptot");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Find");
    ctx = ...
-         [// NumberOfInputDimensions = "2";
-         // SampleTime = "-1";
-         // IndexMode = "One-based";
-         // IndexOutputFormat = "Linear indices";
-         // OutDataTypeStr = "int8";
-         // ShowOutputForNonzeroInputValues = "0"];
+         ["// NumberOfInputDimensions = ""2""";
+         "// SampleTime = ""-1""";
+         "// IndexMode = ""One-based""";
+         "// IndexOutputFormat = ""Linear indices""";
+         "// OutDataTypeStr = ""int8""";
+         "// ShowOutputForNonzeroInputValues = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -248,8 +247,7 @@ Ptot");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Find Nonzero...
- Elements");
+   blk = set_block_ident (blk, "Find Nonzero\n Elements");
    blk = set_block_origin (blk, [280, 260]);
    blk = set_block_size (blk, [60, 44]);
    blk = set_block_theta (blk, 0);
@@ -259,13 +257,13 @@ Ptot");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Selector");
    ctx = ...
-         [// SampleTime = "-1";
-         // IndexMode = "One-based";
-         // OutputSizes = "1";
-         // InputPortWidth = "-1";
-         // NumberOfDimensions = "1";
-         // IndexOptions = "Index vector (port)";
-         // Indices = "[1 3]"];
+         ["// SampleTime = ""-1""";
+         "// IndexMode = ""One-based""";
+         "// OutputSizes = ""1""";
+         "// InputPortWidth = ""-1""";
+         "// NumberOfDimensions = ""1""";
+         "// IndexOptions = ""Index vector (port)""";
+         "// Indices = ""[1 3]"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -300,9 +298,7 @@ Ptot");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Obtain ...
-thresholded...
-power");
+   blk = set_block_ident (blk, "Obtain \nthresholded\npower");
    blk = set_block_origin (blk, [395, 293]);
    blk = set_block_size (blk, [40, 38]);
    blk = set_block_theta (blk, 0);
@@ -325,7 +321,7 @@ power");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -343,7 +339,7 @@ power");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1]";
+       params.sgn = "[ +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -353,9 +349,7 @@ power");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Sum...
-individual ...
-power");
+   blk = set_block_ident (blk, "Sum\nindividual \npower");
    blk = set_block_origin (blk, [470, 297]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -449,8 +443,7 @@ power");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Threshold...
-power");
+   blk = set_block_ident (blk, "Threshold\npower");
    blk = set_block_origin (blk, [210, 262]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -477,8 +470,8 @@ power");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Width");
    ctx = ...
-         [// DataType = "double";
-         // OutDataTypeMode = "Choose intrinsic data type"];
+         ["// DataType = ""double""";
+         "// OutDataTypeMode = ""Choose intrinsic data type"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -514,8 +507,8 @@ power");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Width");
    ctx = ...
-         [// DataType = "double";
-         // OutDataTypeMode = "Choose intrinsic data type"];
+         ["// DataType = ""double""";
+         "// OutDataTypeMode = ""Choose intrinsic data type"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -601,8 +594,7 @@ power");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [180, 379]);
    params = struct();
-       params.txt = "Calculate the current power....
-Ptot(k) = sum( vectValsAboveWaterline(k) )";
+       params.txt = "Calculate the current power.\nPtot(k) = sum( vectValsAboveWaterline(k) )";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -736,8 +728,7 @@ function scsm = subsystem_5 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [151, 439, 735, 798]);
-   scsm = set_diagram_name (scsm, "Update...
-waterline");
+   scsm = set_diagram_name (scsm, "Update\nwaterline");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -831,7 +822,7 @@ waterline");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -848,7 +839,7 @@ waterline");
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -880,7 +871,7 @@ waterline");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[-1,+1]";
+       params.sgn = "[ -1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -923,10 +914,7 @@ waterline");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [31, 306]);
    params = struct();
-       params.txt = "Calculate an updated waterline value using  the largest increments such that the...
-power budget is not exceeded. ...
-...
-waterline(k) = waterline(k-1) + (Pcon-Ptot(k-1)) / NelemsBelowWaterline(k-1)";
+       params.txt = "Calculate an updated waterline value using  the largest increments such that the\npower budget is not exceeded. \n\nwaterline(k) = waterline(k-1) + (Pcon-Ptot(k-1)) / NelemsBelowWaterline(k-1)";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -941,8 +929,7 @@ function scsm = subsystem_3 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [165, 201, 770, 659]);
-   scsm = set_diagram_name (scsm, "While Iterator...
-Subsystem");
+   scsm = set_diagram_name (scsm, "While Iterator\nSubsystem");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -1081,8 +1068,7 @@ Subsystem");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Get...
-Ptot");
+   blk = set_block_ident (blk, "Get\nPtot");
    blk = set_block_origin (blk, [470, 268]);
    blk = set_block_size (blk, [95, 60]);
    blk = set_block_theta (blk, 0);
@@ -1110,7 +1096,7 @@ Ptot");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[-1,+1]";
+       params.sgn = "[ -1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1165,8 +1151,7 @@ Ptot");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Update...
-waterline");
+   blk = set_block_ident (blk, "Update\nwaterline");
    blk = set_block_origin (blk, [245, 273]);
    blk = set_block_size (blk, [125, 80]);
    blk = set_block_theta (blk, 0);
@@ -1178,11 +1163,11 @@ waterline");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "WhileIterator");
    ctx = ...
-         [// OutputDataType = "int32";
-         // ShowIterationPort = "0";
-         // MaxIters = "5";
-         // ResetStates = "held";
-         // WhileBlockType = "while"];
+         ["// OutputDataType = ""int32""";
+         "// ShowIterationPort = ""0""";
+         "// MaxIters = ""5""";
+         "// ResetStates = ""held""";
+         "// WhileBlockType = ""while"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1465,9 +1450,9 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Concatenate");
    ctx = ...
-         [// Mode = "Vector";
-         // ConcatenateDimension = "1";
-         // NumInputs = "2"];
+         ["// Mode = ""Vector""";
+         "// ConcatenateDimension = ""1""";
+         "// NumInputs = ""2"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1502,8 +1487,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Vector...
-Concatenate");
+   blk = set_block_ident (blk, "Vector\nConcatenate");
    blk = set_block_origin (blk, [555, 101]);
    blk = set_block_size (blk, [5, 38]);
    blk = set_block_theta (blk, 0);
@@ -1535,11 +1519,7 @@ Concatenate");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [139, 336]);
    params = struct();
-       params.txt = "Optimal Power Allocation for Parallel Channels (Waterfilling) ...
-...
-The NL signal contains the channel noise levels. ...
-The Pcon signal is the total available power buget....
-Tol is the tolerance to use in the search for the waterline level.";
+       params.txt = "Optimal Power Allocation for Parallel Channels (Waterfilling) \n\nThe NL signal contains the channel noise levels. \nThe Pcon signal is the total available power buget.\nTol is the tolerance to use in the search for the waterline level.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

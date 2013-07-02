@@ -9,8 +9,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
-   scsm = set_diagram_name (scsm, " Subsystem...
-definitions");
+   scsm = set_diagram_name (scsm, " Subsystem\ndefinitions");
 
 endfunction;
 
@@ -56,7 +55,7 @@ function scsm = subsystem_3 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// FunctionName = "sf_sfun"];
+         ["// FunctionName = ""sf_sfun"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -144,13 +143,13 @@ function scsm = subsystem_4 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         [// ZeroCross = "1";
-         // SampleTime = "1";
-         // OutputDataType = "auto";
-         // StatesWhenEnabling = "held";
-         // TriggerType = "function-call";
-         // SampleTimeType = "triggered";
-         // ShowOutputPort = "0"];
+         ["// ZeroCross = ""1""";
+         "// SampleTime = ""1""";
+         "// OutputDataType = ""auto""";
+         "// StatesWhenEnabling = ""held""";
+         "// TriggerType = ""function-call""";
+         "// SampleTimeType = ""triggered""";
+         "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -184,7 +183,7 @@ function scsm = subsystem_4 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -247,10 +246,7 @@ function scsm = subsystem_4 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [387, 87]);
    params = struct();
-       params.txt = "The OutPort block...
-specifies that the value...
-of the output be held...
-upon disable";
+       params.txt = "The OutPort block\nspecifies that the value\nof the output be held\nupon disable";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -258,10 +254,7 @@ upon disable";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [317, 205]);
    params = struct();
-       params.txt = "The TriggerPort block ...
-specifies that the value...
-of the states be held...
-upon enable";
+       params.txt = "The TriggerPort block \nspecifies that the value\nof the states be held\nupon enable";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -287,13 +280,13 @@ function scsm = subsystem_5 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         [// ZeroCross = "1";
-         // SampleTime = "1";
-         // OutputDataType = "auto";
-         // StatesWhenEnabling = "reset";
-         // TriggerType = "function-call";
-         // SampleTimeType = "triggered";
-         // ShowOutputPort = "0"];
+         ["// ZeroCross = ""1""";
+         "// SampleTime = ""1""";
+         "// OutputDataType = ""auto""";
+         "// StatesWhenEnabling = ""reset""";
+         "// TriggerType = ""function-call""";
+         "// SampleTimeType = ""triggered""";
+         "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -327,7 +320,7 @@ function scsm = subsystem_5 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -382,10 +375,7 @@ function scsm = subsystem_5 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [317, 205]);
    params = struct();
-       params.txt = "The TriggerPort block ...
-specifies that the value...
-of the states be reset...
-upon enable";
+       params.txt = "The TriggerPort block \nspecifies that the value\nof the states be reset\nupon enable";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -393,11 +383,7 @@ upon enable";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [387, 87]);
    params = struct();
-       params.txt = "The OutPort block...
-specifies that the value...
-of the output be reset...
-to its initial value (1.0)...
-upon disable";
+       params.txt = "The OutPort block\nspecifies that the value\nof the output be reset\nto its initial value (1.0)\nupon disable";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -426,9 +412,9 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "EnablePort");
    ctx = ...
-         [// ZeroCross = "1";
-         // StatesWhenEnabling = "held";
-         // ShowOutputPort = "0"];
+         ["// ZeroCross = ""1""";
+         "// StatesWhenEnabling = ""held""";
+         "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -554,14 +540,14 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DiscretePulseGenerator");
    ctx = ...
-         [// VectorParams1D = "1";
-         // SampleTime = "0.1";
-         // TimeSource = "Use simulation time";
-         // PulseType = "Sample based";
-         // PhaseDelay = "0";
-         // PulseWidth = "10";
-         // Amplitude = "1";
-         // Period = "20"];
+         ["// VectorParams1D = ""1""";
+         "// SampleTime = ""0.1""";
+         "// TimeSource = ""Use simulation time""";
+         "// PulseType = ""Sample based""";
+         "// PhaseDelay = ""0""";
+         "// PulseWidth = ""10""";
+         "// Amplitude = ""1""";
+         "// Period = ""20"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -578,8 +564,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete Pulse...
-Generator");
+   blk = set_block_ident (blk, "Discrete Pulse\nGenerator");
    blk = set_block_origin (blk, [145, 180]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -635,15 +620,7 @@ Generator");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [65, 301]);
    params = struct();
-       params.txt = "Enabled subsystem containing function-call subsystems that specify ...
-state and output reset behavior...
-...
-The enabled subsystem below contains two function-call subsystems.  ...
-The left function-call subsystem is configured to hold the value ...
-of its states upon enable, and to hold the value of its output upon ...
-disable.  The right function-call subsystem is configured to reset ...
-the value of its states upon enable, and to reset the value of its...
-output upon disable.";
+       params.txt = "Enabled subsystem containing function-call subsystems that specify \nstate and output reset behavior\n\nThe enabled subsystem below contains two function-call subsystems.  \nThe left function-call subsystem is configured to hold the value \nof its states upon enable, and to hold the value of its output upon \ndisable.  The right function-call subsystem is configured to reset \nthe value of its states upon enable, and to reset the value of its\noutput upon disable.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

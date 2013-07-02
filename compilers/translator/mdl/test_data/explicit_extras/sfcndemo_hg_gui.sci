@@ -31,8 +31,8 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// Parameters = "param";
-         // FunctionName = "sfun_errhdl"];
+         ["// Parameters = ""param""";
+         "// FunctionName = ""sfun_errhdl"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -151,11 +151,11 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sfcndemo_hg_gui = subsystem_0 ();
-sfcndemo_hg_gui = set_final_time (sfcndemo_hg_gui, "inf");
-tol = [ "auto"; "1e-3"; "auto"; "inf"; "0"; "FixedStepDiscrete"; "auto" ];
+sfcndemo_hg_gui = set_final_time (sfcndemo_hg_gui, "%inf");
+tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
 sfcndemo_hg_gui = set_solver_parameters (sfcndemo_hg_gui, tol);
 wks = ...
-      ["_final_simulation_time = inf"];
+      ["_final_simulation_time = %inf"];
 sfcndemo_hg_gui = set_model_workspace (sfcndemo_hg_gui, wks);
 
 sfcndemo_hg_gui = evaluate_model (sfcndemo_hg_gui, %scicos_context);

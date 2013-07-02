@@ -42,7 +42,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(1 / G)";
+       params.gain = "diag(1/G)";
        params.over = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -61,7 +61,7 @@ function scsm = subsystem_0 ()
        params.Amin = "-abs(50)";
        params.Amax = "abs(50)";
        params.rule = "(50 >= 0) + 2 * (50 < 0)";
-       params.F = "2 * pi * (2)";
+       params.F = "2 * %pi * (2)";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -70,8 +70,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Signal...
-Generator");
+   blk = set_block_ident (blk, "Signal\nGenerator");
    blk = set_block_origin (blk, [110, 370]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -197,15 +196,15 @@ Generator");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "");
    ctx = ...
-         [// B = "817e-6";
-         // Km = "0.228";
-         // Ki = "5";
-         // tau_max = "0.9";
-         // Kv = "1";
-         // T = "0.001";
-         // J = "372e-6";
-         // LibraryVersion = "1.18";
-         // ZOrder = "-9"];
+         ["// B = ""817e-6""";
+         "// Km = ""0.228""";
+         "// Ki = ""5""";
+         "// tau_max = ""0.9""";
+         "// Kv = ""1""";
+         "// T = ""0.001""";
+         "// J = ""372e-6""";
+         "// LibraryVersion = ""1.18""";
+         "// ZOrder = ""-9"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -323,10 +322,7 @@ Generator");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [326, 236]);
    params = struct();
-       params.txt = "vloop parameters for...
-Puma560 shoulder joint...
-with link inertia...
-RVC p.205";
+       params.txt = "vloop parameters for\nPuma560 shoulder joint\nwith link inertia\nRVC p.205";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

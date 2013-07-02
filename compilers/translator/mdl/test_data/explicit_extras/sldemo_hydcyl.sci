@@ -20,8 +20,7 @@ function scsm = subsystem_2 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [202, 445, 479, 564]);
-   scsm = set_diagram_name (scsm, "control valve...
-orifice area");
+   scsm = set_diagram_name (scsm, "control valve\norifice area");
    blk = instantiate_block ("TIME_f");
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -160,11 +159,11 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Pump");
    ctx = ...
-         [// t = "[0        .04     .04     .05    .05     .1]";
-         // p10 = "Qmax/C2*2";
-         // LibraryVersion = "1.30";
-         // Qpump = "Qmax*[1 1 0 0 1 1]";
-         // C2 = "C2"];
+         ["// t = ""[0        .04     .04     .05    .05     .1]""";
+         "// p10 = ""Qmax/C2*2""";
+         "// LibraryVersion = ""1.30""";
+         "// Qpump = ""Qmax*[1 1 0 0 1 1]""";
+         "// C2 = ""C2"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -200,15 +199,15 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Valve/Cylinder/Piston/Spring Assembly");
    ctx = ...
-         [// C1 = "C1";
-         // Ac = "Ac";
-         // assemblyName = "Spring";
-         // rho = "rho";
-         // Cd = "Cd";
-         // K = "K";
-         // beta = "Beta";
-         // LibraryVersion = "1.30";
-         // V30 = "V30"];
+         ["// C1 = ""C1""";
+         "// Ac = ""Ac""";
+         "// assemblyName = ""Spring""";
+         "// rho = ""rho""";
+         "// Cd = ""Cd""";
+         "// K = ""K""";
+         "// beta = ""Beta""";
+         "// LibraryVersion = ""1.30""";
+         "// V30 = ""V30"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -270,8 +269,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "control valve...
-orifice area");
+   blk = set_block_ident (blk, "control valve\norifice area");
    blk = set_block_origin (blk, [90, 95]);
    blk = set_block_size (blk, [40, 28]);
    blk = set_block_theta (blk, 0);
@@ -311,12 +309,7 @@ sldemo_hydcyl = set_final_time (sldemo_hydcyl, "0.1");
 tol = [ "1e-6"; "1e-4"; "auto"; "0.1"; "0"; "ode45"; "auto" ];
 sldemo_hydcyl = set_solver_parameters (sldemo_hydcyl, tol);
 wks = ...
-      ["% Load the initial conditions and initialization data...
-% Using the same MAT file as ...
-% sldemo_hydcyl.mdl ...
-% sldemo_hydcyl4.mdl...
-% sldemo_hydrod.mdl...
-load(''sldemo_hydcyl_data'')";
+      [" // Load the initial conditions and initialization data\n // Using the same MAT file as \n // sldemo_hydcyl.mdl \n // sldemo_hydcyl4.mdl\n // sldemo_hydrod.mdl\nload(''sldemo_hydcyl_data'')";
       "_final_simulation_time = 0.1"];
 sldemo_hydcyl = set_model_workspace (sldemo_hydcyl, wks);
 

@@ -9,8 +9,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
-   scsm = set_diagram_name (scsm, " Subsystem...
-definitions");
+   scsm = set_diagram_name (scsm, " Subsystem\ndefinitions");
 
 endfunction;
 
@@ -27,9 +26,9 @@ function scsm = subsystem_3 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "EnablePort");
    ctx = ...
-         [// ZeroCross = "1";
-         // StatesWhenEnabling = "reset";
-         // ShowOutputPort = "0"];
+         ["// ZeroCross = ""1""";
+         "// StatesWhenEnabling = ""reset""";
+         "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -49,14 +48,14 @@ function scsm = subsystem_3 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DiscretePulseGenerator");
    ctx = ...
-         [// VectorParams1D = "1";
-         // SampleTime = "1";
-         // TimeSource = "Use simulation time";
-         // PulseType = "Sample based";
-         // PhaseDelay = "0";
-         // PulseWidth = "5";
-         // Amplitude = "-1";
-         // Period = "10"];
+         ["// VectorParams1D = ""1""";
+         "// SampleTime = ""1""";
+         "// TimeSource = ""Use simulation time""";
+         "// PulseType = ""Sample based""";
+         "// PhaseDelay = ""0""";
+         "// PulseWidth = ""5""";
+         "// Amplitude = ""-1""";
+         "// Period = ""10"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -73,8 +72,7 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Pulse...
-Generator");
+   blk = set_block_ident (blk, "Pulse\nGenerator");
    blk = set_block_origin (blk, [75, 38]);
    blk = set_block_size (blk, [45, 34]);
    blk = set_block_theta (blk, 0);
@@ -106,8 +104,7 @@ function scsm = subsystem_2 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [124, 384, 404, 506]);
-   scsm = set_diagram_name (scsm, "10ms Recurring...
-H/W Timer");
+   scsm = set_diagram_name (scsm, "10ms Recurring\nH/W Timer");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -146,12 +143,12 @@ H/W Timer");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Memory");
    ctx = ...
-         [// RTWStateStorageClass = "Auto";
-         // X0 = "0";
-         // LinearizeMemory = "0";
-         // StateMustResolveToSignalObject = "0";
-         // InheritSampleTime = "1";
-         // LinearizeAsDelay = "0"];
+         ["// RTWStateStorageClass = ""Auto""";
+         "// X0 = ""0""";
+         "// LinearizeMemory = ""0""";
+         "// StateMustResolveToSignalObject = ""0""";
+         "// InheritSampleTime = ""1""";
+         "// LinearizeAsDelay = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -211,21 +208,19 @@ function scsm = subsystem_4 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [257, 457, 812, 717]);
-   scsm = set_diagram_name (scsm, "Light Switch...
-with debouncing...
-hysteresis");
+   scsm = set_diagram_name (scsm, "Light Switch\nwith debouncing\nhysteresis");
    blk = instantiate_super_block ();
    blk = set_block_icon_text (blk, "TriggerPort?");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         [// ZeroCross = "1";
-         // SampleTime = "1";
-         // OutputDataType = "auto";
-         // StatesWhenEnabling = "inherit";
-         // TriggerType = "rising";
-         // SampleTimeType = "triggered";
-         // ShowOutputPort = "1"];
+         ["// ZeroCross = ""1""";
+         "// SampleTime = ""1""";
+         "// OutputDataType = ""auto""";
+         "// StatesWhenEnabling = ""inherit""";
+         "// TriggerType = ""rising""";
+         "// SampleTimeType = ""triggered""";
+         "// ShowOutputPort = ""1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -268,7 +263,7 @@ hysteresis");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// FunctionName = "sf_sfun"];
+         ["// FunctionName = ""sf_sfun"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -387,8 +382,8 @@ function scsm = subsystem_5 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "ActionPort");
    ctx = ...
-         [// ActionType = "default";
-         // InitializeStates = "held"];
+         ["// ActionType = ""default""";
+         "// InitializeStates = ""held"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -513,7 +508,7 @@ function scsm = subsystem_5 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -645,8 +640,7 @@ function scsm = subsystem_5 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [49, 183]);
    params = struct();
-       params.txt = "Other logic your model may need. Here we just count the number...
-of times we''ve been called.";
+       params.txt = "Other logic your model may need. Here we just count the number\nof times we''ve been called.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -672,8 +666,8 @@ function scsm = subsystem_6 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "ActionPort");
    ctx = ...
-         [// ActionType = "case";
-         // InitializeStates = "held"];
+         ["// ActionType = ""case""";
+         "// InitializeStates = ""held"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -783,7 +777,7 @@ function scsm = subsystem_6 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -930,8 +924,7 @@ function scsm = subsystem_6 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [49, 177]);
    params = struct();
-       params.txt = "Other logic your model may need. Here we just count the number...
-of times we''ve been called.";
+       params.txt = "Other logic your model may need. Here we just count the number\nof times we''ve been called.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -969,8 +962,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 1);
-   blk = set_block_ident (blk, "10ms Recurring...
-H/W Timer");
+   blk = set_block_ident (blk, "10ms Recurring\nH/W Timer");
    blk = set_block_origin (blk, [220, 287]);
    blk = set_block_size (blk, [85, 34]);
    blk = set_block_theta (blk, 0);
@@ -985,9 +977,7 @@ H/W Timer");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Light Switch...
-with debouncing...
-hysteresis");
+   blk = set_block_ident (blk, "Light Switch\nwith debouncing\nhysteresis");
    blk = set_block_origin (blk, [100, 193]);
    blk = set_block_size (blk, [110, 67]);
    blk = set_block_theta (blk, 0);
@@ -1031,14 +1021,14 @@ hysteresis");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DiscretePulseGenerator");
    ctx = ...
-         [// VectorParams1D = "1";
-         // SampleTime = "1";
-         // TimeSource = "Use simulation time";
-         // PulseType = "Sample based";
-         // PhaseDelay = "1";
-         // PulseWidth = "[1]";
-         // Amplitude = "1";
-         // Period = "[64]"];
+         ["// VectorParams1D = ""1""";
+         "// SampleTime = ""1""";
+         "// TimeSource = ""Use simulation time""";
+         "// PulseType = ""Sample based""";
+         "// PhaseDelay = ""1""";
+         "// PulseWidth = ""[1]""";
+         "// Amplitude = ""1""";
+         "// Period = ""[64]"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -1055,8 +1045,7 @@ hysteresis");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Pulse...
-Generator");
+   blk = set_block_ident (blk, "Pulse\nGenerator");
    blk = set_block_origin (blk, [35, 289]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -1066,9 +1055,9 @@ Generator");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "SwitchCase");
    ctx = ...
-         [// ZeroCross = "1";
-         // SampleTime = "-1";
-         // CaseConditions = "{1}"];
+         ["// ZeroCross = ""1""";
+         "// SampleTime = ""-1""";
+         "// CaseConditions = ""{1}"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1199,12 +1188,7 @@ Generator");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [115, 400]);
    params = struct();
-       params.txt = "Switch-case block and action subsystem...
-...
-The ''switch-case'' block allows for conditional execution base on the numeric value...
-of the input signal. The suggested method of performing more complex supervisory...
-logic is to create a Stateflow diagram to drive the ''switch-case'' block as in the...
-following example.";
+       params.txt = "Switch-case block and action subsystem\n\nThe ''switch-case'' block allows for conditional execution base on the numeric value\nof the input signal. The suggested method of performing more complex supervisory\nlogic is to create a Stateflow diagram to drive the ''switch-case'' block as in the\nfollowing example.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

@@ -36,7 +36,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -56,21 +56,21 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DiscreteFir");
    ctx = ...
-         [// CoefDataTypeStr = "fixdt(1,16)";
-         // CoefMax = "[]";
-         // OutMax = "[]";
-         // SampleTime = "0.01";
-         // OutDataTypeStr = "fixdt(1,32,12)";
-         // AccumDataTypeStr = "fixdt(1,32,12)";
-         // SaturateOnIntegerOverflow = "1";
-         // StateDataTypeStr = "Inherit: Same as accumulator";
-         // CoefMin = "[]";
-         // ProductDataTypeStr = "fixdt(1,32,12)";
-         // TapSumDataTypeStr = "Inherit: Same as input";
-         // OutMin = "[]";
-         // LockScale = "0";
-         // RndMeth = "Floor";
-         // CoefSource = "Dialog parameters"];
+         ["// CoefDataTypeStr = ""fixdt(1,16)""";
+         "// CoefMax = ""[]""";
+         "// OutMax = ""[]""";
+         "// SampleTime = ""0.01""";
+         "// OutDataTypeStr = ""fixdt(1,32,12)""";
+         "// AccumDataTypeStr = ""fixdt(1,32,12)""";
+         "// SaturateOnIntegerOverflow = ""1""";
+         "// StateDataTypeStr = ""Inherit: Same as accumulator""";
+         "// CoefMin = ""[]""";
+         "// ProductDataTypeStr = ""fixdt(1,32,12)""";
+         "// TapSumDataTypeStr = ""Inherit: Same as input""";
+         "// OutMin = ""[]""";
+         "// LockScale = ""0""";
+         "// RndMeth = ""Floor""";
+         "// CoefSource = ""Dialog parameters"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -124,21 +124,21 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DiscreteFir");
    ctx = ...
-         [// CoefDataTypeStr = "fixdt(1,16)";
-         // CoefMax = "[]";
-         // OutMax = "[]";
-         // SampleTime = "0.01";
-         // OutDataTypeStr = "fixdt(1,32,12)";
-         // AccumDataTypeStr = "fixdt(1,32,12)";
-         // SaturateOnIntegerOverflow = "1";
-         // StateDataTypeStr = "Inherit: Same as accumulator";
-         // CoefMin = "[]";
-         // ProductDataTypeStr = "fixdt(1,32,12)";
-         // TapSumDataTypeStr = "Inherit: Same as input";
-         // OutMin = "[]";
-         // LockScale = "0";
-         // RndMeth = "Floor";
-         // CoefSource = "Dialog parameters"];
+         ["// CoefDataTypeStr = ""fixdt(1,16)""";
+         "// CoefMax = ""[]""";
+         "// OutMax = ""[]""";
+         "// SampleTime = ""0.01""";
+         "// OutDataTypeStr = ""fixdt(1,32,12)""";
+         "// AccumDataTypeStr = ""fixdt(1,32,12)""";
+         "// SaturateOnIntegerOverflow = ""1""";
+         "// StateDataTypeStr = ""Inherit: Same as accumulator""";
+         "// CoefMin = ""[]""";
+         "// ProductDataTypeStr = ""fixdt(1,32,12)""";
+         "// TapSumDataTypeStr = ""Inherit: Same as input""";
+         "// OutMin = ""[]""";
+         "// LockScale = ""0""";
+         "// RndMeth = ""Floor""";
+         "// CoefSource = ""Dialog parameters"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -275,9 +275,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [138, 276]);
    params = struct();
-       params.txt = "Convert from ...
-A2D Type...
-to BaseType";
+       params.txt = "Convert from \nA2D Type\nto BaseType";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -285,10 +283,7 @@ to BaseType";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [261, 268]);
    params = struct();
-       params.txt = "Multiply and Accumulate...
-Most Recent Inputs and...
-Numerator Coefficients...
-in Accumulator";
+       params.txt = "Multiply and Accumulate\nMost Recent Inputs and\nNumerator Coefficients\nin Accumulator";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -296,10 +291,7 @@ in Accumulator";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [261, 116]);
    params = struct();
-       params.txt = "Multiply and Accumulate...
-Most Recent Outputs and...
-Denominator Coefficients...
-in Accumulator";
+       params.txt = "Multiply and Accumulate\nMost Recent Outputs and\nDenominator Coefficients\nin Accumulator";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -307,10 +299,7 @@ in Accumulator";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [127, 119]);
    params = struct();
-       params.txt = "Store Most...
-Recent Output...
-in Memory for...
-One Sample Time";
+       params.txt = "Store Most\nRecent Output\nin Memory for\nOne Sample Time";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -318,10 +307,7 @@ One Sample Time";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [382, 63]);
    params = struct();
-       params.txt = "Combine Numerator ...
-and Denominator ...
-Contributions to TF...
-in Accumulator";
+       params.txt = "Combine Numerator \nand Denominator \nContributions to TF\nin Accumulator";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -329,9 +315,7 @@ in Accumulator";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [491, 199]);
    params = struct();
-       params.txt = "Reduce Output from...
-Accumulator Size to...
-Base Memory Size";
+       params.txt = "Reduce Output from\nAccumulator Size to\nBase Memory Size";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -450,7 +434,7 @@ function scsm = subsystem_0 ()
        params.Amin = "-abs(2)";
        params.Amax = "abs(2)";
        params.rule = "(2 >= 0) + 2 * (2 < 0)";
-       params.F = "2 * pi * (0.25)";
+       params.F = "2 * %pi * (0.25)";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -492,7 +476,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -577,8 +561,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [300, 136]);
    params = struct();
-       params.txt = "Analog to Digital...
-Interface";
+       params.txt = "Analog to Digital\nInterface";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -586,10 +569,7 @@ Interface";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [444, 82]);
    params = struct();
-       params.txt = "Digital Controller...
-Software on...
-Fixed Point ...
-Processor";
+       params.txt = "Digital Controller\nSoftware on\nFixed Point \nProcessor";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -597,8 +577,7 @@ Processor";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [578, 135]);
    params = struct();
-       params.txt = "Digital to Analog...
-Interface";
+       params.txt = "Digital to Analog\nInterface";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

@@ -9,11 +9,10 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [167, 287, 658, 427]);
-   scsm = set_diagram_name (scsm, "Arthimetic...
-Operators");
+   scsm = set_diagram_name (scsm, "Arthimetic\nOperators");
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -49,8 +48,8 @@ Operators");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "UnaryMinus");
    ctx = ...
-         [// SampleTime = "-1";
-         // SaturateOnIntegerOverflow = "0"];
+         ["// SampleTime = ""-1""";
+         "// SaturateOnIntegerOverflow = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -83,7 +82,7 @@ Operators");
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1,+1]";
+       params.sgn = "[ +1, +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -100,7 +99,7 @@ Operators");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "1";
-       params.sgn = "[+1,+1,+1]";
+       params.sgn = "[ +1, +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -118,8 +117,7 @@ Operators");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [237, 123]);
    params = struct();
-       params.txt = "Example implementation of MSR MEGMA Automotive Library...
-that supports both floating-point and fixed-point.";
+       params.txt = "Example implementation of MSR MEGMA Automotive Library\nthat supports both floating-point and fixed-point.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -202,9 +200,9 @@ function scsm = subsystem_3 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Interval Test Dynamic");
    ctx = ...
-         [// IntervalClosedLeft = "on";
-         // LogicOutDataTypeMode = "boolean";
-         // IntervalClosedRight = "on"];
+         ["// IntervalClosedLeft = ""on""";
+         "// LogicOutDataTypeMode = ""boolean""";
+         "// IntervalClosedRight = ""on"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -248,8 +246,7 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Interval Test...
-Dynamic");
+   blk = set_block_ident (blk, "Interval Test\nDynamic");
    blk = set_block_origin (blk, [130, 56]);
    blk = set_block_size (blk, [95, 178]);
    blk = set_block_theta (blk, 0);
@@ -343,9 +340,9 @@ function scsm = subsystem_4 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Interval Test Dynamic");
    ctx = ...
-         [// IntervalClosedLeft = "off";
-         // LogicOutDataTypeMode = "boolean";
-         // IntervalClosedRight = "on"];
+         ["// IntervalClosedLeft = ""off""";
+         "// LogicOutDataTypeMode = ""boolean""";
+         "// IntervalClosedRight = ""on"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -389,8 +386,7 @@ function scsm = subsystem_4 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Interval Test...
-Dynamic");
+   blk = set_block_ident (blk, "Interval Test\nDynamic");
    blk = set_block_origin (blk, [150, 32]);
    blk = set_block_size (blk, [95, 178]);
    blk = set_block_theta (blk, 0);
@@ -484,9 +480,9 @@ function scsm = subsystem_5 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Interval Test Dynamic");
    ctx = ...
-         [// IntervalClosedLeft = "off";
-         // LogicOutDataTypeMode = "boolean";
-         // IntervalClosedRight = "off"];
+         ["// IntervalClosedLeft = ""off""";
+         "// LogicOutDataTypeMode = ""boolean""";
+         "// IntervalClosedRight = ""off"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -530,8 +526,7 @@ function scsm = subsystem_5 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Interval Test...
-Dynamic");
+   blk = set_block_ident (blk, "Interval Test\nDynamic");
    blk = set_block_origin (blk, [150, 34]);
    blk = set_block_size (blk, [95, 178]);
    blk = set_block_theta (blk, 0);
@@ -625,9 +620,9 @@ function scsm = subsystem_6 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Interval Test Dynamic");
    ctx = ...
-         [// IntervalClosedLeft = "on";
-         // LogicOutDataTypeMode = "boolean";
-         // IntervalClosedRight = "off"];
+         ["// IntervalClosedLeft = ""on""";
+         "// LogicOutDataTypeMode = ""boolean""";
+         "// IntervalClosedRight = ""off"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -671,8 +666,7 @@ function scsm = subsystem_6 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Interval Test...
-Dynamic");
+   blk = set_block_ident (blk, "Interval Test\nDynamic");
    blk = set_block_origin (blk, [150, 43]);
    blk = set_block_size (blk, [95, 178]);
    blk = set_block_theta (blk, 0);
@@ -706,8 +700,7 @@ function scsm = subsystem_2 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [174, 377, 538, 817]);
-   scsm = set_diagram_name (scsm, "Comparison...
-Operators");
+   scsm = set_diagram_name (scsm, "Comparison\nOperators");
    blk = instantiate_super_block ();
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -943,8 +936,7 @@ Operators");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Greater Than...
-and Equal");
+   blk = set_block_ident (blk, "Greater Than\nand Equal");
    blk = set_block_origin (blk, [140, 305]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -1109,8 +1101,7 @@ and Equal");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Less Than...
-and Equal");
+   blk = set_block_ident (blk, "Less Than\nand Equal");
    blk = set_block_origin (blk, [65, 230]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -1223,8 +1214,7 @@ and Equal");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [177, 413]);
    params = struct();
-       params.txt = "Example implementation of MSR MEGMA Automotive Library...
-that supports both floating-point and fixed-point.";
+       params.txt = "Example implementation of MSR MEGMA Automotive Library\nthat supports both floating-point and fixed-point.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1325,8 +1315,8 @@ function scsm = subsystem_9 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Unit Delay With Preview Enabled Resettable External RV");
    ctx = ...
-         [// tsamp = "-1";
-         // vinit = "0.0"];
+         ["// tsamp = ""-1""";
+         "// vinit = ""0.0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1386,11 +1376,7 @@ function scsm = subsystem_9 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Unit Delay...
-With Preview...
-Enabled...
-Resettable...
-External RV");
+   blk = set_block_ident (blk, "Unit Delay\nWith Preview\nEnabled\nResettable\nExternal RV");
    blk = set_block_origin (blk, [140, 98]);
    blk = set_block_size (blk, [135, 179]);
    blk = set_block_theta (blk, 0);
@@ -1443,8 +1429,7 @@ function scsm = subsystem_8 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [486, 88, 1252, 362]);
-   scsm = set_diagram_name (scsm, "CountDown...
-ResetEnabled");
+   scsm = set_diagram_name (scsm, "CountDown\nResetEnabled");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -1527,8 +1512,7 @@ ResetEnabled");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Decrement...
-To Zero");
+   blk = set_block_ident (blk, "Decrement\nTo Zero");
    blk = set_block_origin (blk, [65, 134]);
    blk = set_block_size (blk, [80, 40]);
    blk = set_block_theta (blk, 0);
@@ -1718,8 +1702,8 @@ function scsm = subsystem_11 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Unit Delay With Preview Enabled Resettable External RV");
    ctx = ...
-         [// tsamp = "-1";
-         // vinit = "0.0"];
+         ["// tsamp = ""-1""";
+         "// vinit = ""0.0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1779,11 +1763,7 @@ function scsm = subsystem_11 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Unit Delay...
-With Preview...
-Enabled...
-Resettable...
-External RV");
+   blk = set_block_ident (blk, "Unit Delay\nWith Preview\nEnabled\nResettable\nExternal RV");
    blk = set_block_origin (blk, [140, 98]);
    blk = set_block_size (blk, [135, 179]);
    blk = set_block_theta (blk, 0);
@@ -1836,8 +1816,7 @@ function scsm = subsystem_10 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [263, 453, 966, 670]);
-   scsm = set_diagram_name (scsm, "CountDown...
-ResetTriggerEnabled");
+   scsm = set_diagram_name (scsm, "CountDown\nResetTriggerEnabled");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -1920,8 +1899,7 @@ ResetTriggerEnabled");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Decrement...
-To Zero");
+   blk = set_block_ident (blk, "Decrement\nTo Zero");
    blk = set_block_origin (blk, [85, 82]);
    blk = set_block_size (blk, [80, 30]);
    blk = set_block_theta (blk, 0);
@@ -1931,7 +1909,7 @@ To Zero");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Detect Increase");
    ctx = ...
-         [// vinit = "0.0"];
+         ["// vinit = ""0.0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -2147,8 +2125,8 @@ function scsm = subsystem_13 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Unit Delay With Preview Enabled Resettable External RV");
    ctx = ...
-         [// tsamp = "-1";
-         // vinit = "0.0"];
+         ["// tsamp = ""-1""";
+         "// vinit = ""0.0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -2208,11 +2186,7 @@ function scsm = subsystem_13 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Unit Delay...
-With Preview...
-Enabled...
-Resettable...
-External RV");
+   blk = set_block_ident (blk, "Unit Delay\nWith Preview\nEnabled\nResettable\nExternal RV");
    blk = set_block_origin (blk, [140, 98]);
    blk = set_block_size (blk, [135, 179]);
    blk = set_block_theta (blk, 0);
@@ -2265,8 +2239,7 @@ function scsm = subsystem_12 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [302, 465, 931, 780]);
-   scsm = set_diagram_name (scsm, "Counter...
-ResetEnabled");
+   scsm = set_diagram_name (scsm, "Counter\nResetEnabled");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -2365,8 +2338,7 @@ ResetEnabled");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Increment...
-Real World");
+   blk = set_block_ident (blk, "Increment\nReal World");
    blk = set_block_origin (blk, [100, 180]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -2391,24 +2363,24 @@ Real World");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Propagation");
    ctx = ...
-         [// BiasMult = "1";
-         // PropDataTypeMode = "Specify via dialog";
-         // IsSigned = "IsSigned1 or IsSigned2";
-         // NumBitsMult = "1";
-         // IfRefSingle = "single";
-         // NumBitsAllowFinal = "1:128";
-         // IfRefDouble = "double";
-         // BiasBase = "Bias1";
-         // PropDataType = "outDT";
-         // ValuesUsedBestPrec = "[5 -7]";
-         // SlopeBase = "min([Slope1 Slope2])";
-         // NumBitsAdd = "0";
-         // BiasAdd = "0";
-         // NumBitsBase = "max([NumBits1 NumBits2])";
-         // PropScalingMode = "Specify via dialog";
-         // SlopeAdd = "0";
-         // SlopeMult = "1";
-         // PropScaling = "1"];
+         ["// BiasMult = ""1""";
+         "// PropDataTypeMode = ""Specify via dialog""";
+         "// IsSigned = ""IsSigned1 or IsSigned2""";
+         "// NumBitsMult = ""1""";
+         "// IfRefSingle = ""single""";
+         "// NumBitsAllowFinal = ""1:128""";
+         "// IfRefDouble = ""double""";
+         "// BiasBase = ""Bias1""";
+         "// PropDataType = ""outDT""";
+         "// ValuesUsedBestPrec = ""[5 -7]""";
+         "// SlopeBase = ""min([Slope1 Slope2])""";
+         "// NumBitsAdd = ""0""";
+         "// BiasAdd = ""0""";
+         "// NumBitsBase = ""max([NumBits1 NumBits2])""";
+         "// PropScalingMode = ""Specify via dialog""";
+         "// SlopeAdd = ""0""";
+         "// SlopeMult = ""1""";
+         "// PropScaling = ""1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -2445,8 +2417,7 @@ Real World");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 1);
-   blk = set_block_ident (blk, "Set Ground...
-Data Type");
+   blk = set_block_ident (blk, "Set Ground\nData Type");
    blk = set_block_origin (blk, [60, 80]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -2565,8 +2536,8 @@ function scsm = subsystem_15 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Unit Delay With Preview Enabled Resettable External RV");
    ctx = ...
-         [// tsamp = "-1";
-         // vinit = "0.0"];
+         ["// tsamp = ""-1""";
+         "// vinit = ""0.0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -2626,11 +2597,7 @@ function scsm = subsystem_15 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Unit Delay...
-With Preview...
-Enabled...
-Resettable...
-External RV");
+   blk = set_block_ident (blk, "Unit Delay\nWith Preview\nEnabled\nResettable\nExternal RV");
    blk = set_block_origin (blk, [140, 98]);
    blk = set_block_size (blk, [135, 179]);
    blk = set_block_theta (blk, 0);
@@ -2683,8 +2650,7 @@ function scsm = subsystem_14 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [308, 552, 994, 881]);
-   scsm = set_diagram_name (scsm, "Counter...
-ResetTriggerEnabled");
+   scsm = set_diagram_name (scsm, "Counter\nResetTriggerEnabled");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -2736,7 +2702,7 @@ ResetTriggerEnabled");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Detect Increase");
    ctx = ...
-         [// vinit = "0.0"];
+         ["// vinit = ""0.0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -2818,8 +2784,7 @@ ResetTriggerEnabled");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Increment...
-Real World");
+   blk = set_block_ident (blk, "Increment\nReal World");
    blk = set_block_origin (blk, [185, 184]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -2844,24 +2809,24 @@ Real World");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Propagation");
    ctx = ...
-         [// BiasMult = "1";
-         // PropDataTypeMode = "Specify via dialog";
-         // IsSigned = "IsSigned1 or IsSigned2";
-         // NumBitsMult = "1";
-         // IfRefSingle = "single";
-         // NumBitsAllowFinal = "1:128";
-         // IfRefDouble = "double";
-         // BiasBase = "Bias1";
-         // PropDataType = "outDT";
-         // ValuesUsedBestPrec = "[5 -7]";
-         // SlopeBase = "min([Slope1 Slope2])";
-         // NumBitsAdd = "0";
-         // BiasAdd = "0";
-         // NumBitsBase = "max([NumBits1 NumBits2])";
-         // PropScalingMode = "Specify via dialog";
-         // SlopeAdd = "0";
-         // SlopeMult = "1";
-         // PropScaling = "1"];
+         ["// BiasMult = ""1""";
+         "// PropDataTypeMode = ""Specify via dialog""";
+         "// IsSigned = ""IsSigned1 or IsSigned2""";
+         "// NumBitsMult = ""1""";
+         "// IfRefSingle = ""single""";
+         "// NumBitsAllowFinal = ""1:128""";
+         "// IfRefDouble = ""double""";
+         "// BiasBase = ""Bias1""";
+         "// PropDataType = ""outDT""";
+         "// ValuesUsedBestPrec = ""[5 -7]""";
+         "// SlopeBase = ""min([Slope1 Slope2])""";
+         "// NumBitsAdd = ""0""";
+         "// BiasAdd = ""0""";
+         "// NumBitsBase = ""max([NumBits1 NumBits2])""";
+         "// PropScalingMode = ""Specify via dialog""";
+         "// SlopeAdd = ""0""";
+         "// SlopeMult = ""1""";
+         "// PropScaling = ""1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -2898,8 +2863,7 @@ Real World");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 1);
-   blk = set_block_ident (blk, "Set Ground...
-Data Type");
+   blk = set_block_ident (blk, "Set Ground\nData Type");
    blk = set_block_origin (blk, [145, 84]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -3019,8 +2983,8 @@ function scsm = subsystem_17 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Unit Delay With Preview Enabled Resettable External RV");
    ctx = ...
-         [// tsamp = "-1";
-         // vinit = "0.0"];
+         ["// tsamp = ""-1""";
+         "// vinit = ""0.0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -3080,11 +3044,7 @@ function scsm = subsystem_17 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Unit Delay...
-With Preview...
-Enabled...
-Resettable...
-External RV");
+   blk = set_block_ident (blk, "Unit Delay\nWith Preview\nEnabled\nResettable\nExternal RV");
    blk = set_block_origin (blk, [140, 98]);
    blk = set_block_size (blk, [135, 179]);
    blk = set_block_theta (blk, 0);
@@ -3137,8 +3097,7 @@ function scsm = subsystem_16 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [333, 469, 1027, 813]);
-   scsm = set_diagram_name (scsm, "StopWatch...
-ResetEnabled");
+   scsm = set_diagram_name (scsm, "StopWatch\nResetEnabled");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -3190,12 +3149,12 @@ ResetEnabled");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Sample Time Math");
    ctx = ...
-         [// TsampMathImp = "Online Calculations";
-         // OutputDataTypeScalingMode = "Inherit via internal rule";
-         // TsampMathOp = "*";
-         // DoSatur = "off";
-         // weightValue = "1.0";
-         // RndMeth = "Floor"];
+         ["// TsampMathImp = ""Online Calculations""";
+         "// OutputDataTypeScalingMode = ""Inherit via internal rule""";
+         "// TsampMathOp = ""*""";
+         "// DoSatur = ""off""";
+         "// weightValue = ""1.0""";
+         "// RndMeth = ""Floor"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -3221,9 +3180,7 @@ ResetEnabled");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Sample Time...
-Math");
+   blk = set_block_ident (blk, "FixPt\nSample Time\nMath");
    blk = set_block_origin (blk, [370, 278]);
    blk = set_block_size (blk, [60, 42]);
    blk = set_block_theta (blk, 0);
@@ -3280,8 +3237,7 @@ Math");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Increment...
-Real World");
+   blk = set_block_ident (blk, "Increment\nReal World");
    blk = set_block_origin (blk, [135, 209]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -3306,24 +3262,24 @@ Real World");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Propagation");
    ctx = ...
-         [// BiasMult = "1";
-         // PropDataTypeMode = "Specify via dialog";
-         // IsSigned = "IsSigned1 or IsSigned2";
-         // NumBitsMult = "1";
-         // IfRefSingle = "single";
-         // NumBitsAllowFinal = "1:128";
-         // IfRefDouble = "double";
-         // BiasBase = "Bias1";
-         // PropDataType = "outDT";
-         // ValuesUsedBestPrec = "[5 -7]";
-         // SlopeBase = "min([Slope1 Slope2])";
-         // NumBitsAdd = "0";
-         // BiasAdd = "0";
-         // NumBitsBase = "max([NumBits1 NumBits2])";
-         // PropScalingMode = "Specify via dialog";
-         // SlopeAdd = "0";
-         // SlopeMult = "1";
-         // PropScaling = "1"];
+         ["// BiasMult = ""1""";
+         "// PropDataTypeMode = ""Specify via dialog""";
+         "// IsSigned = ""IsSigned1 or IsSigned2""";
+         "// NumBitsMult = ""1""";
+         "// IfRefSingle = ""single""";
+         "// NumBitsAllowFinal = ""1:128""";
+         "// IfRefDouble = ""double""";
+         "// BiasBase = ""Bias1""";
+         "// PropDataType = ""outDT""";
+         "// ValuesUsedBestPrec = ""[5 -7]""";
+         "// SlopeBase = ""min([Slope1 Slope2])""";
+         "// NumBitsAdd = ""0""";
+         "// BiasAdd = ""0""";
+         "// NumBitsBase = ""max([NumBits1 NumBits2])""";
+         "// PropScalingMode = ""Specify via dialog""";
+         "// SlopeAdd = ""0""";
+         "// SlopeMult = ""1""";
+         "// PropScaling = ""1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -3360,8 +3316,7 @@ Real World");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 1);
-   blk = set_block_ident (blk, "Set Ground...
-Data Type");
+   blk = set_block_ident (blk, "Set Ground\nData Type");
    blk = set_block_origin (blk, [95, 109]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -3481,8 +3436,8 @@ function scsm = subsystem_19 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Unit Delay With Preview Enabled Resettable External RV");
    ctx = ...
-         [// tsamp = "-1";
-         // vinit = "0.0"];
+         ["// tsamp = ""-1""";
+         "// vinit = ""0.0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -3542,11 +3497,7 @@ function scsm = subsystem_19 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Unit Delay...
-With Preview...
-Enabled...
-Resettable...
-External RV");
+   blk = set_block_ident (blk, "Unit Delay\nWith Preview\nEnabled\nResettable\nExternal RV");
    blk = set_block_origin (blk, [140, 98]);
    blk = set_block_size (blk, [135, 179]);
    blk = set_block_theta (blk, 0);
@@ -3599,8 +3550,7 @@ function scsm = subsystem_18 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [233, 214, 1088, 528]);
-   scsm = set_diagram_name (scsm, "StopWatch...
-ResetTriggerEnabled");
+   scsm = set_diagram_name (scsm, "StopWatch\nResetTriggerEnabled");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -3652,7 +3602,7 @@ ResetTriggerEnabled");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Detect Increase");
    ctx = ...
-         [// vinit = "0.0"];
+         ["// vinit = ""0.0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -3687,12 +3637,12 @@ ResetTriggerEnabled");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Sample Time Math");
    ctx = ...
-         [// TsampMathImp = "Online Calculations";
-         // OutputDataTypeScalingMode = "Inherit via internal rule";
-         // TsampMathOp = "*";
-         // DoSatur = "off";
-         // weightValue = "1.0";
-         // RndMeth = "Floor"];
+         ["// TsampMathImp = ""Online Calculations""";
+         "// OutputDataTypeScalingMode = ""Inherit via internal rule""";
+         "// TsampMathOp = ""*""";
+         "// DoSatur = ""off""";
+         "// weightValue = ""1.0""";
+         "// RndMeth = ""Floor"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -3718,9 +3668,7 @@ ResetTriggerEnabled");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Sample Time...
-Math");
+   blk = set_block_ident (blk, "FixPt\nSample Time\nMath");
    blk = set_block_origin (blk, [450, 248]);
    blk = set_block_size (blk, [60, 42]);
    blk = set_block_theta (blk, 0);
@@ -3777,8 +3725,7 @@ Math");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Increment...
-Real World");
+   blk = set_block_ident (blk, "Increment\nReal World");
    blk = set_block_origin (blk, [220, 179]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -3803,24 +3750,24 @@ Real World");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Propagation");
    ctx = ...
-         [// BiasMult = "1";
-         // PropDataTypeMode = "Specify via dialog";
-         // IsSigned = "IsSigned1 or IsSigned2";
-         // NumBitsMult = "1";
-         // IfRefSingle = "single";
-         // NumBitsAllowFinal = "1:128";
-         // IfRefDouble = "double";
-         // BiasBase = "Bias1";
-         // PropDataType = "outDT";
-         // ValuesUsedBestPrec = "[5 -7]";
-         // SlopeBase = "min([Slope1 Slope2])";
-         // NumBitsAdd = "0";
-         // BiasAdd = "0";
-         // NumBitsBase = "max([NumBits1 NumBits2])";
-         // PropScalingMode = "Specify via dialog";
-         // SlopeAdd = "0";
-         // SlopeMult = "1";
-         // PropScaling = "1"];
+         ["// BiasMult = ""1""";
+         "// PropDataTypeMode = ""Specify via dialog""";
+         "// IsSigned = ""IsSigned1 or IsSigned2""";
+         "// NumBitsMult = ""1""";
+         "// IfRefSingle = ""single""";
+         "// NumBitsAllowFinal = ""1:128""";
+         "// IfRefDouble = ""double""";
+         "// BiasBase = ""Bias1""";
+         "// PropDataType = ""outDT""";
+         "// ValuesUsedBestPrec = ""[5 -7]""";
+         "// SlopeBase = ""min([Slope1 Slope2])""";
+         "// NumBitsAdd = ""0""";
+         "// BiasAdd = ""0""";
+         "// NumBitsBase = ""max([NumBits1 NumBits2])""";
+         "// PropScalingMode = ""Specify via dialog""";
+         "// SlopeAdd = ""0""";
+         "// SlopeMult = ""1""";
+         "// PropScaling = ""1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -3857,8 +3804,7 @@ Real World");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 1);
-   blk = set_block_ident (blk, "Set Ground...
-Data Type");
+   blk = set_block_ident (blk, "Set Ground\nData Type");
    blk = set_block_origin (blk, [175, 79]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -3979,8 +3925,8 @@ function scsm = subsystem_21 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Unit Delay With Preview Enabled Resettable External RV");
    ctx = ...
-         [// tsamp = "-1";
-         // vinit = "0.0"];
+         ["// tsamp = ""-1""";
+         "// vinit = ""0.0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -4040,11 +3986,7 @@ function scsm = subsystem_21 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Unit Delay...
-With Preview...
-Enabled...
-Resettable...
-External RV");
+   blk = set_block_ident (blk, "Unit Delay\nWith Preview\nEnabled\nResettable\nExternal RV");
    blk = set_block_origin (blk, [140, 98]);
    blk = set_block_size (blk, [135, 179]);
    blk = set_block_theta (blk, 0);
@@ -4097,8 +4039,7 @@ function scsm = subsystem_20 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [287, 217, 1041, 448]);
-   scsm = set_diagram_name (scsm, "Timer...
-ResetEnabled");
+   scsm = set_diagram_name (scsm, "Timer\nResetEnabled");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -4186,8 +4127,7 @@ ResetEnabled");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Decrement Time...
-To Zero");
+   blk = set_block_ident (blk, "Decrement Time\nTo Zero");
    blk = set_block_origin (blk, [200, 87]);
    blk = set_block_size (blk, [80, 28]);
    blk = set_block_theta (blk, 0);
@@ -4459,8 +4399,8 @@ function scsm = subsystem_23 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Unit Delay With Preview Enabled Resettable External RV");
    ctx = ...
-         [// tsamp = "-1";
-         // vinit = "0.0"];
+         ["// tsamp = ""-1""";
+         "// vinit = ""0.0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -4520,11 +4460,7 @@ function scsm = subsystem_23 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Unit Delay...
-With Preview...
-Enabled...
-Resettable...
-External RV");
+   blk = set_block_ident (blk, "Unit Delay\nWith Preview\nEnabled\nResettable\nExternal RV");
    blk = set_block_origin (blk, [140, 98]);
    blk = set_block_size (blk, [135, 179]);
    blk = set_block_theta (blk, 0);
@@ -4577,8 +4513,7 @@ function scsm = subsystem_22 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [225, 194, 1192, 418]);
-   scsm = set_diagram_name (scsm, "Timer...
-ResetTriggerEnabled");
+   scsm = set_diagram_name (scsm, "Timer\nResetTriggerEnabled");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -4666,8 +4601,7 @@ ResetTriggerEnabled");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Decrement Time...
-To Zero");
+   blk = set_block_ident (blk, "Decrement Time\nTo Zero");
    blk = set_block_origin (blk, [345, 85]);
    blk = set_block_size (blk, [80, 28]);
    blk = set_block_theta (blk, 0);
@@ -4677,7 +4611,7 @@ To Zero");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Detect Increase");
    ctx = ...
-         [// vinit = "0.0"];
+         ["// vinit = ""0.0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -4975,8 +4909,8 @@ function scsm = subsystem_25 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Unit Delay With Preview Enabled Resettable External RV");
    ctx = ...
-         [// tsamp = "-1";
-         // vinit = "0.0"];
+         ["// tsamp = ""-1""";
+         "// vinit = ""0.0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -5036,11 +4970,7 @@ function scsm = subsystem_25 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Unit Delay...
-With Preview...
-Enabled...
-Resettable...
-External RV");
+   blk = set_block_ident (blk, "Unit Delay\nWith Preview\nEnabled\nResettable\nExternal RV");
    blk = set_block_origin (blk, [140, 98]);
    blk = set_block_size (blk, [135, 179]);
    blk = set_block_theta (blk, 0);
@@ -5093,9 +5023,7 @@ function scsm = subsystem_24 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [221, 174, 1017, 497]);
-   scsm = set_diagram_name (scsm, "Timer...
-RetriggerReset...
-TriggerEnabled");
+   scsm = set_diagram_name (scsm, "Timer\nRetriggerReset\nTriggerEnabled");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -5178,8 +5106,7 @@ TriggerEnabled");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Decrement Time...
-To Zero");
+   blk = set_block_ident (blk, "Decrement Time\nTo Zero");
    blk = set_block_origin (blk, [110, 189]);
    blk = set_block_size (blk, [80, 28]);
    blk = set_block_theta (blk, 0);
@@ -5189,7 +5116,7 @@ To Zero");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Detect Increase");
    ctx = ...
-         [// vinit = "0.0"];
+         ["// vinit = ""0.0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -5405,8 +5332,8 @@ function scsm = subsystem_27 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Unit Delay With Preview Enabled Resettable External RV");
    ctx = ...
-         [// tsamp = "-1";
-         // vinit = "0.0"];
+         ["// tsamp = ""-1""";
+         "// vinit = ""0.0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -5466,11 +5393,7 @@ function scsm = subsystem_27 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Unit Delay...
-With Preview...
-Enabled...
-Resettable...
-External RV");
+   blk = set_block_ident (blk, "Unit Delay\nWith Preview\nEnabled\nResettable\nExternal RV");
    blk = set_block_origin (blk, [140, 98]);
    blk = set_block_size (blk, [135, 179]);
    blk = set_block_theta (blk, 0);
@@ -5523,8 +5446,7 @@ function scsm = subsystem_26 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [221, 174, 968, 409]);
-   scsm = set_diagram_name (scsm, "Timer...
-RetriggerResetEnabled");
+   scsm = set_diagram_name (scsm, "Timer\nRetriggerResetEnabled");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -5607,8 +5529,7 @@ RetriggerResetEnabled");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Decrement Time...
-To Zero");
+   blk = set_block_ident (blk, "Decrement Time\nTo Zero");
    blk = set_block_origin (blk, [65, 101]);
    blk = set_block_size (blk, [80, 28]);
    blk = set_block_theta (blk, 0);
@@ -5720,8 +5641,7 @@ function scsm = subsystem_7 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [391, 292, 957, 597]);
-   scsm = set_diagram_name (scsm, "Counters...
-and Timers");
+   scsm = set_diagram_name (scsm, "Counters\nand Timers");
    blk = instantiate_super_block ();
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -5730,8 +5650,7 @@ and Timers");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "CountDown...
-ResetEnabled");
+   blk = set_block_ident (blk, "CountDown\nResetEnabled");
    blk = set_block_origin (blk, [25, 160]);
    blk = set_block_size (blk, [60, 60]);
    blk = set_block_theta (blk, 0);
@@ -5746,8 +5665,7 @@ ResetEnabled");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "CountDown...
-ResetTriggerEnabled");
+   blk = set_block_ident (blk, "CountDown\nResetTriggerEnabled");
    blk = set_block_origin (blk, [135, 160]);
    blk = set_block_size (blk, [60, 60]);
    blk = set_block_theta (blk, 0);
@@ -5762,8 +5680,7 @@ ResetTriggerEnabled");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Counter...
-ResetEnabled");
+   blk = set_block_ident (blk, "Counter\nResetEnabled");
    blk = set_block_origin (blk, [245, 160]);
    blk = set_block_size (blk, [60, 60]);
    blk = set_block_theta (blk, 0);
@@ -5773,24 +5690,7 @@ ResetEnabled");
        params.CounterBuiltInType.prompt = "Output data type:"
    blk = set_block_mask (blk, params, "Counts up and outputs the number of block evaluations since the last reset");
    ctx = ...
-         "switch CounterBuiltInType...
-  case 1...
-    outDT = float(''double'');...
-  case 2...
-    outDT = float(''single'');...
-  case 3...
-    outDT = sint(8);...
-  case 4...
-    outDT = uint(8);...
-  case 5...
-    outDT = sint(16);...
-  case 6...
-    outDT = uint(16);...
-  case 7...
-    outDT = sint(32);...
-  case 8...
-    outDT = uint(32);...
-endswitch";
+         "switch CounterBuiltInType\n  case 1\n    outDT = float(''double'');\n  case 2\n    outDT = float(''single'');\n  case 3\n    outDT = sint(8);\n  case 4\n    outDT = uint(8);\n  case 5\n    outDT = sint(16);\n  case 6\n    outDT = uint(16);\n  case 7\n    outDT = sint(32);\n  case 8\n    outDT = uint(32);\nend";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag1] = add_block (scsm, blk);
@@ -5802,8 +5702,7 @@ endswitch";
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Counter...
-ResetTriggerEnabled");
+   blk = set_block_ident (blk, "Counter\nResetTriggerEnabled");
    blk = set_block_origin (blk, [355, 160]);
    blk = set_block_size (blk, [60, 60]);
    blk = set_block_theta (blk, 0);
@@ -5813,24 +5712,7 @@ ResetTriggerEnabled");
        params.CounterBuiltInType.prompt = "Output data type:"
    blk = set_block_mask (blk, params, "Counts up and outputs the number of block evaluations since the last reset");
    ctx = ...
-         "switch CounterBuiltInType...
-  case 1...
-    outDT = float(''double'');...
-  case 2...
-    outDT = float(''single'');...
-  case 3...
-    outDT = sint(8);...
-  case 4...
-    outDT = uint(8);...
-  case 5...
-    outDT = sint(16);...
-  case 6...
-    outDT = uint(16);...
-  case 7...
-    outDT = sint(32);...
-  case 8...
-    outDT = uint(32);...
-endswitch";
+         "switch CounterBuiltInType\n  case 1\n    outDT = float(''double'');\n  case 2\n    outDT = float(''single'');\n  case 3\n    outDT = sint(8);\n  case 4\n    outDT = uint(8);\n  case 5\n    outDT = sint(16);\n  case 6\n    outDT = uint(16);\n  case 7\n    outDT = sint(32);\n  case 8\n    outDT = uint(32);\nend";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag2] = add_block (scsm, blk);
@@ -5842,8 +5724,7 @@ endswitch";
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "StopWatch...
-ResetEnabled");
+   blk = set_block_ident (blk, "StopWatch\nResetEnabled");
    blk = set_block_origin (blk, [465, 160]);
    blk = set_block_size (blk, [60, 60]);
    blk = set_block_theta (blk, 0);
@@ -5853,44 +5734,7 @@ ResetEnabled");
        params.StopWatchBuiltInType.prompt = "Stop watch data type based on:"
    blk = set_block_mask (blk, params, "The block outputs the time since the system init or the last reset");
    ctx = ...
-         "switch StopWatchBuiltInType...
-  case 1...
-    outDT = float(''double'');...
-  case 2...
-    outDT = float(''single'');...
-  case 3...
-    outDT = sint(8);...
-  case 4...
-    outDT = uint(8);...
-  case 5...
-    outDT = sint(16);...
-  case 6...
-    outDT = uint(16);...
-  case 7...
-    outDT = sint(32);...
-  case 8...
-    outDT = uint(32);...
-endswitch...
-rad1 = 0.4;...
-rad2 = 0.3;...
-ntic = 12;...
-npts = ntic * 2 + 1;...
-ang = linspace(0, 2 * pi, npts);...
-x = rad1 * cos(ang);...
-y = rad1 * sin(ang);...
-xx = zeros(2, ntic);...
-yy = xx;...
-for ...
-  i = 1: ntic...
-  xx([1,2], i) = [rad1;rad2] * cos(2 * pi / ntic * i);...
-  yy([1,2], i) = [rad1;rad2] * sin(2 * pi / ntic * i);...
-endfor...
-dd = 0.1;...
-f45 = cos(pi / 4);...
-d45 = dd * f45;...
-r45 = rad2 * f45;...
-xa = 0.6 + [d45,0,-d45,0,0,-r45 + [0,0,0,dd]];...
-ya = 0.5 + [(-rad2) + [d45,0,d45,0],0,r45 + [0,-dd,0,0]]";
+         "switch StopWatchBuiltInType\n  case 1\n    outDT = float(''double'');\n  case 2\n    outDT = float(''single'');\n  case 3\n    outDT = sint(8);\n  case 4\n    outDT = uint(8);\n  case 5\n    outDT = sint(16);\n  case 6\n    outDT = uint(16);\n  case 7\n    outDT = sint(32);\n  case 8\n    outDT = uint(32);\nend\nrad1 = 0.4;\nrad2 = 0.3;\nntic = 12;\nnpts = ntic * 2 + 1;\nang = linspace(0, 2 * %pi, npts);\nx = rad1 * cos(ang);\ny = rad1 * sin(ang);\nxx = zeros(2, ntic);\nyy = xx;\nfor \n  i = 1: ntic\n  xx([1,2], i) = [rad1;rad2] * cos(2 * %pi / ntic * i);\n  yy([1,2], i) = [rad1;rad2] * sin(2 * %pi / ntic * i);\nend\ndd = 0.1;\nf45 = cos(%pi / 4);\nd45 = dd * f45;\nr45 = rad2 * f45;\nxa = 0.6 + [d45,0,-d45,0,0,-r45 + [0,0,0,dd]];\nya = 0.5 + [(-rad2) + [d45,0,d45,0],0,r45 + [0,-dd,0,0]]";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag3] = add_block (scsm, blk);
@@ -5902,8 +5746,7 @@ ya = 0.5 + [(-rad2) + [d45,0,d45,0],0,r45 + [0,-dd,0,0]]";
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "StopWatch...
-ResetTriggerEnabled");
+   blk = set_block_ident (blk, "StopWatch\nResetTriggerEnabled");
    blk = set_block_origin (blk, [25, 50]);
    blk = set_block_size (blk, [60, 60]);
    blk = set_block_theta (blk, 0);
@@ -5913,44 +5756,7 @@ ResetTriggerEnabled");
        params.StopWatchBuiltInType.prompt = "Stop watch data type based on:"
    blk = set_block_mask (blk, params, "The block outputs the time since the system init or the last reset");
    ctx = ...
-         "switch StopWatchBuiltInType...
-  case 1...
-    outDT = float(''double'');...
-  case 2...
-    outDT = float(''single'');...
-  case 3...
-    outDT = sint(8);...
-  case 4...
-    outDT = uint(8);...
-  case 5...
-    outDT = sint(16);...
-  case 6...
-    outDT = uint(16);...
-  case 7...
-    outDT = sint(32);...
-  case 8...
-    outDT = uint(32);...
-endswitch...
-rad1 = 0.4;...
-rad2 = 0.3;...
-ntic = 12;...
-npts = ntic * 2 + 1;...
-ang = linspace(0, 2 * pi, npts);...
-x = rad1 * cos(ang);...
-y = rad1 * sin(ang);...
-xx = zeros(2, ntic);...
-yy = xx;...
-for ...
-  i = 1: ntic...
-  xx([1,2], i) = [rad1;rad2] * cos(2 * pi / ntic * i);...
-  yy([1,2], i) = [rad1;rad2] * sin(2 * pi / ntic * i);...
-endfor...
-dd = 0.1;...
-f45 = cos(pi / 4);...
-d45 = dd * f45;...
-r45 = rad2 * f45;...
-xa = 0.6 + [d45,0,-d45,0,0,-r45 + [0,0,0,dd]];...
-ya = 0.5 + [(-rad2) + [d45,0,d45,0],0,r45 + [0,-dd,0,0]]";
+         "switch StopWatchBuiltInType\n  case 1\n    outDT = float(''double'');\n  case 2\n    outDT = float(''single'');\n  case 3\n    outDT = sint(8);\n  case 4\n    outDT = uint(8);\n  case 5\n    outDT = sint(16);\n  case 6\n    outDT = uint(16);\n  case 7\n    outDT = sint(32);\n  case 8\n    outDT = uint(32);\nend\nrad1 = 0.4;\nrad2 = 0.3;\nntic = 12;\nnpts = ntic * 2 + 1;\nang = linspace(0, 2 * %pi, npts);\nx = rad1 * cos(ang);\ny = rad1 * sin(ang);\nxx = zeros(2, ntic);\nyy = xx;\nfor \n  i = 1: ntic\n  xx([1,2], i) = [rad1;rad2] * cos(2 * %pi / ntic * i);\n  yy([1,2], i) = [rad1;rad2] * sin(2 * %pi / ntic * i);\nend\ndd = 0.1;\nf45 = cos(%pi / 4);\nd45 = dd * f45;\nr45 = rad2 * f45;\nxa = 0.6 + [d45,0,-d45,0,0,-r45 + [0,0,0,dd]];\nya = 0.5 + [(-rad2) + [d45,0,d45,0],0,r45 + [0,-dd,0,0]]";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag4] = add_block (scsm, blk);
@@ -5962,8 +5768,7 @@ ya = 0.5 + [(-rad2) + [d45,0,d45,0],0,r45 + [0,-dd,0,0]]";
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Timer...
-ResetEnabled");
+   blk = set_block_ident (blk, "Timer\nResetEnabled");
    blk = set_block_origin (blk, [135, 50]);
    blk = set_block_size (blk, [60, 60]);
    blk = set_block_theta (blk, 0);
@@ -5978,8 +5783,7 @@ ResetEnabled");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Timer...
-ResetTriggerEnabled");
+   blk = set_block_ident (blk, "Timer\nResetTriggerEnabled");
    blk = set_block_origin (blk, [245, 50]);
    blk = set_block_size (blk, [60, 60]);
    blk = set_block_theta (blk, 0);
@@ -5994,9 +5798,7 @@ ResetTriggerEnabled");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Timer...
-RetriggerReset...
-TriggerEnabled");
+   blk = set_block_ident (blk, "Timer\nRetriggerReset\nTriggerEnabled");
    blk = set_block_origin (blk, [465, 50]);
    blk = set_block_size (blk, [60, 60]);
    blk = set_block_theta (blk, 0);
@@ -6011,8 +5813,7 @@ TriggerEnabled");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Timer...
-RetriggerResetEnabled");
+   blk = set_block_ident (blk, "Timer\nRetriggerResetEnabled");
    blk = set_block_origin (blk, [355, 50]);
    blk = set_block_size (blk, [60, 60]);
    blk = set_block_theta (blk, 0);
@@ -6022,8 +5823,7 @@ RetriggerResetEnabled");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [247, 273]);
    params = struct();
-       params.txt = "Example implementation of MSR MEGMA Automotive Library...
-that supports both floating-point and fixed-point.";
+       params.txt = "Example implementation of MSR MEGMA Automotive Library\nthat supports both floating-point and fixed-point.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -6136,8 +5936,7 @@ function scsm = subsystem_29 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Decrement...
-To Zero");
+   blk = set_block_ident (blk, "Decrement\nTo Zero");
    blk = set_block_origin (blk, [240, 313]);
    blk = set_block_size (blk, [80, 30]);
    blk = set_block_theta (blk, 0);
@@ -6155,8 +5954,7 @@ To Zero");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Conversion");
+   blk = set_block_ident (blk, "FixPt\nConversion");
    blk = set_block_origin (blk, [120, 198]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -6166,7 +5964,7 @@ Conversion");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         [// NumInputPorts = "3"];
+         ["// NumInputPorts = ""3"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -6203,9 +6001,7 @@ Conversion");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Data Type...
-Duplicate1");
+   blk = set_block_ident (blk, "FixPt\nData Type\nDuplicate1");
    blk = set_block_origin (blk, [490, 136]);
    blk = set_block_size (blk, [35, 74]);
    blk = set_block_theta (blk, 0);
@@ -6474,8 +6270,7 @@ function scsm = subsystem_30 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Decrement Time...
-To Zero");
+   blk = set_block_ident (blk, "Decrement Time\nTo Zero");
    blk = set_block_origin (blk, [140, 370]);
    blk = set_block_size (blk, [80, 28]);
    blk = set_block_theta (blk, 0);
@@ -6485,7 +6280,7 @@ To Zero");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         [// NumInputPorts = "3"];
+         ["// NumInputPorts = ""3"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -6522,9 +6317,7 @@ To Zero");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Data Type...
-Duplicate");
+   blk = set_block_ident (blk, "FixPt\nData Type\nDuplicate");
    blk = set_block_origin (blk, [380, 187]);
    blk = set_block_size (blk, [35, 74]);
    blk = set_block_theta (blk, 0);
@@ -6792,8 +6585,7 @@ function scsm = subsystem_31 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Decrement...
-To Zero");
+   blk = set_block_ident (blk, "Decrement\nTo Zero");
    blk = set_block_origin (blk, [295, 238]);
    blk = set_block_size (blk, [80, 30]);
    blk = set_block_theta (blk, 0);
@@ -6811,8 +6603,7 @@ To Zero");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Conversion");
+   blk = set_block_ident (blk, "FixPt\nConversion");
    blk = set_block_origin (blk, [155, 333]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -6822,7 +6613,7 @@ Conversion");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         [// NumInputPorts = "3"];
+         ["// NumInputPorts = ""3"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -6859,9 +6650,7 @@ Conversion");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Data Type...
-Duplicate1");
+   blk = set_block_ident (blk, "FixPt\nData Type\nDuplicate1");
    blk = set_block_origin (blk, [530, 131]);
    blk = set_block_size (blk, [35, 74]);
    blk = set_block_theta (blk, 0);
@@ -7130,8 +6919,7 @@ function scsm = subsystem_32 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Decrement Time...
-To Zero");
+   blk = set_block_ident (blk, "Decrement Time\nTo Zero");
    blk = set_block_origin (blk, [155, 213]);
    blk = set_block_size (blk, [80, 28]);
    blk = set_block_theta (blk, 0);
@@ -7141,7 +6929,7 @@ To Zero");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         [// NumInputPorts = "3"];
+         ["// NumInputPorts = ""3"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -7178,9 +6966,7 @@ To Zero");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Data Type...
-Duplicate1");
+   blk = set_block_ident (blk, "FixPt\nData Type\nDuplicate1");
    blk = set_block_origin (blk, [390, 105]);
    blk = set_block_size (blk, [35, 74]);
    blk = set_block_theta (blk, 0);
@@ -7358,14 +7144,13 @@ function scsm = subsystem_28 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [281, 395, 857, 554]);
-   scsm = set_diagram_name (scsm, "Delay...
-Blocks");
+   scsm = set_diagram_name (scsm, "Delay\nBlocks");
    blk = instantiate_super_block ();
    blk = set_block_icon_text (blk, "Unit Delay Enabled Resettable External Initial Condition?");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Unit Delay Enabled Resettable External Initial Condition");
    ctx = ...
-         [// tsamp = "-1"];
+         ["// tsamp = ""-1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -7441,14 +7226,7 @@ Blocks");
        params.CounterType.prompt = "State data type:"
    blk = set_block_mask (blk, params, "A falling edge of the input signal is delayed by n block evaluations");
    ctx = ...
-         "switch CounterType...
-  case 1...
-    outDT = uint(8);...
-  case 2...
-    outDT = uint(16);...
-  case 3...
-    outDT = uint(32);...
-endswitch";
+         "switch CounterType\n  case 1\n    outDT = uint(8);\n  case 2\n    outDT = uint(16);\n  case 3\n    outDT = uint(32);\nend";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag0] = add_block (scsm, blk);
@@ -7485,14 +7263,7 @@ endswitch";
        params.CounterType.prompt = "State data type:"
    blk = set_block_mask (blk, params, "A rising edge of the input signal is delayed by n block evaluations");
    ctx = ...
-         "switch CounterType...
-  case 1...
-    outDT = uint(8);...
-  case 2...
-    outDT = uint(16);...
-  case 3...
-    outDT = uint(32);...
-endswitch";
+         "switch CounterType\n  case 1\n    outDT = uint(8);\n  case 2\n    outDT = uint(16);\n  case 3\n    outDT = uint(32);\nend";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag2] = add_block (scsm, blk);
@@ -7514,8 +7285,7 @@ endswitch";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [242, 137]);
    params = struct();
-       params.txt = "Example implementation of MSR MEGMA Automotive Library...
-that supports both floating-point and fixed-point.";
+       params.txt = "Example implementation of MSR MEGMA Automotive Library\nthat supports both floating-point and fixed-point.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -7616,8 +7386,8 @@ function scsm = subsystem_35 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Unit Delay With Preview Enabled Resettable External RV");
    ctx = ...
-         [// tsamp = "-1";
-         // vinit = "0.0"];
+         ["// tsamp = ""-1""";
+         "// vinit = ""0.0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -7677,11 +7447,7 @@ function scsm = subsystem_35 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Unit Delay...
-With Preview...
-Enabled...
-Resettable...
-External RV");
+   blk = set_block_ident (blk, "Unit Delay\nWith Preview\nEnabled\nResettable\nExternal RV");
    blk = set_block_origin (blk, [140, 98]);
    blk = set_block_size (blk, [135, 179]);
    blk = set_block_theta (blk, 0);
@@ -7878,7 +7644,7 @@ function scsm = subsystem_34 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         [// NumInputPorts = "6"];
+         ["// NumInputPorts = ""6"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -7983,7 +7749,7 @@ function scsm = subsystem_34 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -8060,8 +7826,7 @@ function scsm = subsystem_36 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [66, 234, 757, 476]);
-   scsm = set_diagram_name (scsm, "IntegratorKReset...
-EnabledLimited");
+   scsm = set_diagram_name (scsm, "IntegratorKReset\nEnabledLimited");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -8193,7 +7958,7 @@ EnabledLimited");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "MEGMA Accumulator Reset Enabled Limited");
    ctx = ...
-         [// ShowPortLabels = "on"];
+         ["// ShowPortLabels = ""on"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -8271,7 +8036,7 @@ EnabledLimited");
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -8280,8 +8045,7 @@ EnabledLimited");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Product");
+   blk = set_block_ident (blk, "FixPt\nProduct");
    blk = set_block_origin (blk, [195, 132]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -8291,12 +8055,12 @@ Product");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Sample Time Math");
    ctx = ...
-         [// TsampMathImp = "Online Calculations";
-         // OutputDataTypeScalingMode = "Inherit via internal rule";
-         // TsampMathOp = "*";
-         // DoSatur = "off";
-         // weightValue = "1.0";
-         // RndMeth = "Floor"];
+         ["// TsampMathImp = ""Online Calculations""";
+         "// OutputDataTypeScalingMode = ""Inherit via internal rule""";
+         "// TsampMathOp = ""*""";
+         "// DoSatur = ""off""";
+         "// weightValue = ""1.0""";
+         "// RndMeth = ""Floor"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -8322,9 +8086,7 @@ Product");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Sample Time...
-Math");
+   blk = set_block_ident (blk, "FixPt\nSample Time\nMath");
    blk = set_block_origin (blk, [90, 97]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -8364,8 +8126,7 @@ function scsm = subsystem_37 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [470, 451, 1163, 692]);
-   scsm = set_diagram_name (scsm, "IntegratorTReset...
-EnabledLimited");
+   scsm = set_diagram_name (scsm, "IntegratorTReset\nEnabledLimited");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -8497,7 +8258,7 @@ EnabledLimited");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "MEGMA Accumulator Reset Enabled Limited");
    ctx = ...
-         [// ShowPortLabels = "on"];
+         ["// ShowPortLabels = ""on"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -8575,7 +8336,7 @@ EnabledLimited");
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -8584,8 +8345,7 @@ EnabledLimited");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Product");
+   blk = set_block_ident (blk, "FixPt\nProduct");
    blk = set_block_origin (blk, [190, 131]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -8595,12 +8355,12 @@ Product");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Sample Time Math");
    ctx = ...
-         [// TsampMathImp = "Online Calculations";
-         // OutputDataTypeScalingMode = "Inherit via internal rule";
-         // TsampMathOp = "*";
-         // DoSatur = "off";
-         // weightValue = "1.0";
-         // RndMeth = "Floor"];
+         ["// TsampMathImp = ""Online Calculations""";
+         "// OutputDataTypeScalingMode = ""Inherit via internal rule""";
+         "// TsampMathOp = ""*""";
+         "// DoSatur = ""off""";
+         "// weightValue = ""1.0""";
+         "// RndMeth = ""Floor"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -8626,9 +8386,7 @@ Product");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Sample Time...
-Math");
+   blk = set_block_ident (blk, "FixPt\nSample Time\nMath");
    blk = set_block_origin (blk, [85, 141]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -8692,8 +8450,7 @@ function scsm = subsystem_33 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "IntegratorKReset...
-EnabledLimited");
+   blk = set_block_ident (blk, "IntegratorKReset\nEnabledLimited");
    blk = set_block_origin (blk, [170, 51]);
    blk = set_block_size (blk, [100, 100]);
    blk = set_block_theta (blk, 0);
@@ -8708,8 +8465,7 @@ EnabledLimited");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "IntegratorTReset...
-EnabledLimited");
+   blk = set_block_ident (blk, "IntegratorTReset\nEnabledLimited");
    blk = set_block_origin (blk, [320, 51]);
    blk = set_block_size (blk, [100, 100]);
    blk = set_block_theta (blk, 0);
@@ -8719,8 +8475,7 @@ EnabledLimited");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [237, 204]);
    params = struct();
-       params.txt = "Example implementation of MSR MEGMA Automotive Library...
-that supports both floating-point and fixed-point.";
+       params.txt = "Example implementation of MSR MEGMA Automotive Library\nthat supports both floating-point and fixed-point.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -8743,8 +8498,7 @@ function scsm = subsystem_38 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [193, 335, 556, 484]);
-   scsm = set_diagram_name (scsm, "Logical...
-Operators");
+   scsm = set_diagram_name (scsm, "Logical\nOperators");
    blk = instantiate_block ("LOGICAL_OP");
    params = struct();
        params.nin = "2";
@@ -8759,8 +8513,7 @@ Operators");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Logical...
-AND");
+   blk = set_block_ident (blk, "Logical\nAND");
    blk = set_block_origin (blk, [25, 34]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -8779,8 +8532,7 @@ AND");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Logical...
-NOT");
+   blk = set_block_ident (blk, "Logical\nNOT");
    blk = set_block_origin (blk, [185, 34]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -8799,8 +8551,7 @@ NOT");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Logical...
-OR");
+   blk = set_block_ident (blk, "Logical\nOR");
    blk = set_block_origin (blk, [105, 34]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -8819,8 +8570,7 @@ OR");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Logical...
-XOR");
+   blk = set_block_ident (blk, "Logical\nXOR");
    blk = set_block_origin (blk, [265, 34]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -8828,8 +8578,7 @@ XOR");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [177, 122]);
    params = struct();
-       params.txt = "Example implementation of MSR MEGMA Automotive Library...
-that supports both floating-point and fixed-point.";
+       params.txt = "Example implementation of MSR MEGMA Automotive Library\nthat supports both floating-point and fixed-point.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -8930,8 +8679,8 @@ function scsm = subsystem_41 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Unit Delay With Preview Enabled Resettable External RV");
    ctx = ...
-         [// tsamp = "-1";
-         // vinit = "0.0"];
+         ["// tsamp = ""-1""";
+         "// vinit = ""0.0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -8991,11 +8740,7 @@ function scsm = subsystem_41 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Unit Delay...
-With Preview...
-Enabled...
-Resettable...
-External RV");
+   blk = set_block_ident (blk, "Unit Delay\nWith Preview\nEnabled\nResettable\nExternal RV");
    blk = set_block_origin (blk, [140, 98]);
    blk = set_block_size (blk, [135, 179]);
    blk = set_block_theta (blk, 0);
@@ -9048,8 +8793,7 @@ function scsm = subsystem_40 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [132, 137, 1012, 465]);
-   scsm = set_diagram_name (scsm, "DigitalLowPass...
-ResetEnabled");
+   scsm = set_diagram_name (scsm, "DigitalLowPass\nResetEnabled");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -9178,7 +8922,7 @@ ResetEnabled");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -9195,7 +8939,7 @@ ResetEnabled");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -9214,7 +8958,7 @@ ResetEnabled");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         [// NumInputPorts = "6"];
+         ["// NumInputPorts = ""6"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -9284,7 +9028,7 @@ ResetEnabled");
    [scsm, block_tag13] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -9293,8 +9037,7 @@ ResetEnabled");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Product");
+   blk = set_block_ident (blk, "FixPt\nProduct");
    blk = set_block_origin (blk, [260, 208]);
    blk = set_block_size (blk, [40, 60]);
    blk = set_block_theta (blk, 0);
@@ -9442,8 +9185,8 @@ function scsm = subsystem_43 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Unit Delay With Preview Enabled Resettable External RV");
    ctx = ...
-         [// tsamp = "-1";
-         // vinit = "0.0"];
+         ["// tsamp = ""-1""";
+         "// vinit = ""0.0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -9503,11 +9246,7 @@ function scsm = subsystem_43 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Unit Delay...
-With Preview...
-Enabled...
-Resettable...
-External RV");
+   blk = set_block_ident (blk, "Unit Delay\nWith Preview\nEnabled\nResettable\nExternal RV");
    blk = set_block_origin (blk, [140, 98]);
    blk = set_block_size (blk, [135, 179]);
    blk = set_block_theta (blk, 0);
@@ -9560,8 +9299,7 @@ function scsm = subsystem_42 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [36, 477, 1043, 1138]);
-   scsm = set_diagram_name (scsm, "HighPass...
-TResetEnabled");
+   scsm = set_diagram_name (scsm, "HighPass\nTResetEnabled");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -9741,7 +9479,7 @@ TResetEnabled");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -9758,7 +9496,7 @@ TResetEnabled");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -9775,7 +9513,7 @@ TResetEnabled");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -9794,7 +9532,7 @@ TResetEnabled");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         [// NumInputPorts = "4"];
+         ["// NumInputPorts = ""4"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -9849,7 +9587,7 @@ TResetEnabled");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         [// NumInputPorts = "4"];
+         ["// NumInputPorts = ""4"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -9901,7 +9639,7 @@ TResetEnabled");
    [scsm, block_tag20] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -9910,15 +9648,14 @@ TResetEnabled");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Product");
+   blk = set_block_ident (blk, "FixPt\nProduct");
    blk = set_block_origin (blk, [330, 541]);
    blk = set_block_size (blk, [40, 60]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag21] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -9927,8 +9664,7 @@ Product");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Product1");
+   blk = set_block_ident (blk, "FixPt\nProduct1");
    blk = set_block_origin (blk, [275, 196]);
    blk = set_block_size (blk, [40, 60]);
    blk = set_block_theta (blk, 0);
@@ -9938,12 +9674,12 @@ Product1");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Sample Time Math");
    ctx = ...
-         [// TsampMathImp = "Online Calculations";
-         // OutputDataTypeScalingMode = "Inherit via internal rule";
-         // TsampMathOp = "*";
-         // DoSatur = "off";
-         // weightValue = "1.0";
-         // RndMeth = "Floor"];
+         ["// TsampMathImp = ""Online Calculations""";
+         "// OutputDataTypeScalingMode = ""Inherit via internal rule""";
+         "// TsampMathOp = ""*""";
+         "// DoSatur = ""off""";
+         "// weightValue = ""1.0""";
+         "// RndMeth = ""Floor"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -9969,9 +9705,7 @@ Product1");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Sample Time...
-Math");
+   blk = set_block_ident (blk, "FixPt\nSample Time\nMath");
    blk = set_block_origin (blk, [105, 541]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -10012,8 +9746,8 @@ Math");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Unit Delay With Preview Resettable External RV");
    ctx = ...
-         [// tsamp = "-1";
-         // vinit = "0.0"];
+         ["// tsamp = ""-1""";
+         "// vinit = ""0.0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -10064,10 +9798,7 @@ Math");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Unit Delay...
-With Preview...
-Resettable...
-External RV");
+   blk = set_block_ident (blk, "Unit Delay\nWith Preview\nResettable\nExternal RV");
    blk = set_block_origin (blk, [635, 222]);
    blk = set_block_size (blk, [70, 128]);
    blk = set_block_theta (blk, 0);
@@ -10214,8 +9945,8 @@ function scsm = subsystem_45 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Unit Delay With Preview Enabled Resettable External RV");
    ctx = ...
-         [// tsamp = "-1";
-         // vinit = "0.0"];
+         ["// tsamp = ""-1""";
+         "// vinit = ""0.0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -10275,11 +10006,7 @@ function scsm = subsystem_45 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Unit Delay...
-With Preview...
-Enabled...
-Resettable...
-External RV");
+   blk = set_block_ident (blk, "Unit Delay\nWith Preview\nEnabled\nResettable\nExternal RV");
    blk = set_block_origin (blk, [140, 98]);
    blk = set_block_size (blk, [135, 179]);
    blk = set_block_theta (blk, 0);
@@ -10332,8 +10059,7 @@ function scsm = subsystem_44 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [92, 131, 972, 459]);
-   scsm = set_diagram_name (scsm, "LowPass...
-KResetEnabled");
+   scsm = set_diagram_name (scsm, "LowPass\nKResetEnabled");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -10462,7 +10188,7 @@ KResetEnabled");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -10479,7 +10205,7 @@ KResetEnabled");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -10498,7 +10224,7 @@ KResetEnabled");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         [// NumInputPorts = "6"];
+         ["// NumInputPorts = ""6"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -10568,7 +10294,7 @@ KResetEnabled");
    [scsm, block_tag13] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -10577,8 +10303,7 @@ KResetEnabled");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Product");
+   blk = set_block_ident (blk, "FixPt\nProduct");
    blk = set_block_origin (blk, [330, 208]);
    blk = set_block_size (blk, [40, 60]);
    blk = set_block_theta (blk, 0);
@@ -10588,12 +10313,12 @@ Product");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Sample Time Math");
    ctx = ...
-         [// TsampMathImp = "Online Calculations";
-         // OutputDataTypeScalingMode = "Inherit via internal rule";
-         // TsampMathOp = "*";
-         // DoSatur = "off";
-         // weightValue = "1.0";
-         // RndMeth = "Floor"];
+         ["// TsampMathImp = ""Online Calculations""";
+         "// OutputDataTypeScalingMode = ""Inherit via internal rule""";
+         "// TsampMathOp = ""*""";
+         "// DoSatur = ""off""";
+         "// weightValue = ""1.0""";
+         "// RndMeth = ""Floor"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -10619,9 +10344,7 @@ Product");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Sample Time...
-Math");
+   blk = set_block_ident (blk, "FixPt\nSample Time\nMath");
    blk = set_block_origin (blk, [210, 203]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -10770,8 +10493,8 @@ function scsm = subsystem_47 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Unit Delay With Preview Enabled Resettable External RV");
    ctx = ...
-         [// tsamp = "-1";
-         // vinit = "0.0"];
+         ["// tsamp = ""-1""";
+         "// vinit = ""0.0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -10831,11 +10554,7 @@ function scsm = subsystem_47 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Unit Delay...
-With Preview...
-Enabled...
-Resettable...
-External RV");
+   blk = set_block_ident (blk, "Unit Delay\nWith Preview\nEnabled\nResettable\nExternal RV");
    blk = set_block_origin (blk, [140, 98]);
    blk = set_block_size (blk, [135, 179]);
    blk = set_block_theta (blk, 0);
@@ -10888,8 +10607,7 @@ function scsm = subsystem_46 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [94, 129, 974, 457]);
-   scsm = set_diagram_name (scsm, "LowPass...
-TResetEnabled");
+   scsm = set_diagram_name (scsm, "LowPass\nTResetEnabled");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -11018,7 +10736,7 @@ TResetEnabled");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -11035,7 +10753,7 @@ TResetEnabled");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -11054,7 +10772,7 @@ TResetEnabled");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         [// NumInputPorts = "6"];
+         ["// NumInputPorts = ""6"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -11124,7 +10842,7 @@ TResetEnabled");
    [scsm, block_tag13] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -11133,8 +10851,7 @@ TResetEnabled");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Product");
+   blk = set_block_ident (blk, "FixPt\nProduct");
    blk = set_block_origin (blk, [330, 208]);
    blk = set_block_size (blk, [40, 60]);
    blk = set_block_theta (blk, 0);
@@ -11144,12 +10861,12 @@ Product");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Sample Time Math");
    ctx = ...
-         [// TsampMathImp = "Online Calculations";
-         // OutputDataTypeScalingMode = "Inherit via internal rule";
-         // TsampMathOp = "*";
-         // DoSatur = "off";
-         // weightValue = "1.0";
-         // RndMeth = "Floor"];
+         ["// TsampMathImp = ""Online Calculations""";
+         "// OutputDataTypeScalingMode = ""Inherit via internal rule""";
+         "// TsampMathOp = ""*""";
+         "// DoSatur = ""off""";
+         "// weightValue = ""1.0""";
+         "// RndMeth = ""Floor"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -11175,9 +10892,7 @@ Product");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Sample Time...
-Math");
+   blk = set_block_ident (blk, "FixPt\nSample Time\nMath");
    blk = set_block_origin (blk, [195, 233]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -11248,8 +10963,7 @@ function scsm = subsystem_39 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [69, 528, 636, 727]);
-   scsm = set_diagram_name (scsm, "Low and...
-Highpass");
+   scsm = set_diagram_name (scsm, "Low and\nHighpass");
    blk = instantiate_super_block ();
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -11258,8 +10972,7 @@ Highpass");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "DigitalLowPass...
-ResetEnabled");
+   blk = set_block_ident (blk, "DigitalLowPass\nResetEnabled");
    blk = set_block_origin (blk, [20, 39]);
    blk = set_block_size (blk, [90, 90]);
    blk = set_block_theta (blk, 0);
@@ -11274,8 +10987,7 @@ ResetEnabled");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "HighPass...
-TResetEnabled");
+   blk = set_block_ident (blk, "HighPass\nTResetEnabled");
    blk = set_block_origin (blk, [160, 39]);
    blk = set_block_size (blk, [90, 90]);
    blk = set_block_theta (blk, 0);
@@ -11290,8 +11002,7 @@ TResetEnabled");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "LowPass...
-KResetEnabled");
+   blk = set_block_ident (blk, "LowPass\nKResetEnabled");
    blk = set_block_origin (blk, [300, 39]);
    blk = set_block_size (blk, [90, 90]);
    blk = set_block_theta (blk, 0);
@@ -11306,8 +11017,7 @@ KResetEnabled");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "LowPass...
-TResetEnabled");
+   blk = set_block_ident (blk, "LowPass\nTResetEnabled");
    blk = set_block_origin (blk, [440, 39]);
    blk = set_block_size (blk, [90, 90]);
    blk = set_block_theta (blk, 0);
@@ -11317,8 +11027,7 @@ TResetEnabled");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [282, 177]);
    params = struct();
-       params.txt = "Example implementation of MSR MEGMA Automotive Library...
-that supports both floating-point and fixed-point.";
+       params.txt = "Example implementation of MSR MEGMA Automotive Library\nthat supports both floating-point and fixed-point.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -11341,8 +11050,7 @@ function scsm = subsystem_49 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [148, 182, 646, 482]);
-   scsm = set_diagram_name (scsm, "Configurable...
-Subsystem");
+   scsm = set_diagram_name (scsm, "Configurable\nSubsystem");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -11366,32 +11074,32 @@ Subsystem");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "MEGMA Fixed-Point Sine");
    ctx = ...
-         [// Spacing_nonvisible = "[]";
-         // Nptsmax_nonvisible = "[]";
-         // RndMeth_nonvisible = "[]";
-         // yData = "[1 2 3]";
-         // xScale_nonvisible = "[]";
-         // yDt = "sfix(16)";
-         // ErrMax_nonvisible = "[]";
-         // xMin_nonvisible = "[]";
-         // xmin = "0";
-         // xMax_nonvisible = "[]";
-         // xmax = "2*pi";
-         // xScale = "2^-5";
-         // Nptsmax = "[]";
-         // xData = "[1 2 3]";
-         // Recompute = "Compute Always";
-         // yDt_nonvisible = "[]";
-         // xDt_nonvisible = "[]";
-         // LibraryVersion = "1.44";
-         // yData_nonvisible = "[]";
-         // yScale_nonvisible = "[]";
-         // xDt = "sfix(16)";
-         // Spacing = "''pow2''";
-         // ErrMax = "0.01";
-         // yScale = "2^-5";
-         // xData_nonvisible = "[]";
-         // RndMeth = "''floor''"];
+         ["// Spacing_nonvisible = ""[]""";
+         "// Nptsmax_nonvisible = ""[]""";
+         "// RndMeth_nonvisible = ""[]""";
+         "// yData = ""[1 2 3]""";
+         "// xScale_nonvisible = ""[]""";
+         "// yDt = ""sfix(16)""";
+         "// ErrMax_nonvisible = ""[]""";
+         "// xMin_nonvisible = ""[]""";
+         "// xmin = ""0""";
+         "// xMax_nonvisible = ""[]""";
+         "// xmax = ""2*pi""";
+         "// xScale = ""2^-5""";
+         "// Nptsmax = ""[]""";
+         "// xData = ""[1 2 3]""";
+         "// Recompute = ""Compute Always""";
+         "// yDt_nonvisible = ""[]""";
+         "// xDt_nonvisible = ""[]""";
+         "// LibraryVersion = ""1.44""";
+         "// yData_nonvisible = ""[]""";
+         "// yScale_nonvisible = ""[]""";
+         "// xDt = ""sfix(16)""";
+         "// Spacing = ""''''pow2''''""";
+         "// ErrMax = ""0.01""";
+         "// yScale = ""2^-5""";
+         "// xData_nonvisible = ""[]""";
+         "// RndMeth = ""''''floor''''"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -11450,8 +11158,7 @@ function scsm = subsystem_50 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [148, 182, 646, 482]);
-   scsm = set_diagram_name (scsm, "Configurable...
-Subsystem1");
+   scsm = set_diagram_name (scsm, "Configurable\nSubsystem1");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -11475,32 +11182,32 @@ Subsystem1");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "MEGMA Fixed-Point Cosine");
    ctx = ...
-         [// Spacing_nonvisible = "''pow2''";
-         // Nptsmax_nonvisible = "[]";
-         // RndMeth_nonvisible = "''floor''";
-         // yData = "[1 2 3]";
-         // xScale_nonvisible = "2^-5";
-         // yDt = "sfix(16)";
-         // ErrMax_nonvisible = "0.01";
-         // xMin_nonvisible = "0";
-         // xmin = "0";
-         // xMax_nonvisible = "2*pi";
-         // xmax = "2*pi";
-         // xScale = "2^-5";
-         // Nptsmax = "[]";
-         // xData = "[1 2 3]";
-         // Recompute = "Compute Always";
-         // yDt_nonvisible = "sfix(16)";
-         // xDt_nonvisible = "sfix(16)";
-         // LibraryVersion = "1.44";
-         // yData_nonvisible = "[1;0.999511758485136;0.998047510700099;0.995608686458002;0.992197667229329;0.987817783816472;0.982473313101255;0.976169473868635;0.968912421710645;0.960709243015562;0.951567948048172;0.941497463127881;0.930507621912314;0.918609155794918;0.905813683425936;0.892133699366994;0.877582561890373;0.86217447993488;0.845924499231068;0.828848487609326;0.810963119505218;0.792285859677179;0.772834946152472;0.752629372418066;0.731688868873821;0.71003388356608;0.687685562220505;0.664665727593633;0.640996858163325;0.616702066178912;0.591805075092477;0.566330196393309;0.54030230586814;0.513746819310368;0.486689667701963;0.459157271892304;0.431176516798666;0.402774725153557;0.373979630824533;0.344819351732545;0.315322362395269;0.28551746612222;0.255433766888812;0.225100640916817;0.194547707988987;0.163804802525833;0.132901944452825;0.101869309886441;0.0707372016677029;0.0395360197719658;0.00829623162385838;-0.0229516576536404;-0.0541771350269363;-0.0853497093472792;-0.116438941124852;-0.147414472252418;-0.178246055649492;-0.208903584798109;-0.239357123141322;-0.269576933315742;-0.299533506189574;-0.329197589677777;-0.358540217306233;-0.387532736497014;-0.416146836547142;-0.444354576273508;-0.47212841129696;-0.499441220938929;-0.526266334704305;-0.552577558324725;-0.578349199336833;-0.603556092170533;-0.628173622722739;-0.652177752392634;-0.675545041554953;-0.698252672448376;-0.720278471456692;-0.741600930760952;-0.762199229341495;-0.782053253309314;-0.801143615546934;-0.819451674639598;-0.836959553078294;-0.853650154716842;-0.869507181465984;-0.884515149208199;-0.898659402917676;-0.911926130970699;-0.924302378632464;-0.935776060707157;-0.946335973338945;-0.955971804952348;-0.964674146321316;-0.972434499757186;-0.979245287406521;-0.985099858650763;-0.989992496600445;-0.993918423677641;-0.996873806281181;-0.998855758530109;-0.999862345081687;-0.999892583021229;-0.9989464428219;-0.99702484837355;-0.994129676080546;-0.990263753029502;-0.98543085422867;-0.979635698921714;-0.972883945979446;-0.965182188374036;-0.956537946741083;-0.946959662035847;-0.936456687290796;-0.925039278482532;-0.912718584516998;-0.899506636342767;-0.88541633520302;-0.870461440037704;-0.85465655404816;-0.838017110437342;-0.820559357339561;-0.802300341954454;-0.783257893900684;-0.76345060780562;-0.742897825147999;-0.721619615371299;-0.699636756286272;-0.676970713781757;-0.653643620863612;-0.629678256042204;-0.605098021089583;-0.579926918188046;-0.554189526492417;-0.527910978128915;-0.501116933654064;-0.47383355699759;-0.446087489913793;-0.417905825966321;-0.38931608407177;-0.360346181627922;-0.331024407252887;-0.301379393161745;-0.271440087207671;-0.24123572461485;-0.21079579943078;-0.180150035725827;-0.149328358568183;-0.118360864802541;-0.0872777936610349;-0.0561094972351469;-0.0248864108374021;0.00636097671819611;0.0376021528879766;0.0688066111935807;0.0999438810110212;0.130983557324729;0.161895330417537;0.192649015467599;0.223214582023364;0.253562183327795;0.283662185463226;0.313485196288377;0.343002094139282;0.372184056266098;0.401002586978036;0.429429545468913;0.457437173296176;0.484998121486549;0.512085477241841;0.538672790218836;0.564734098357607;0.590243953233023;0.615177444904708;0.639510226241173;0.663218536694376;0.686279225501496;0.70866977429126;0.730368319072748;0.751353671585211;0.771605339988047;0.791103548870739;0.809829258563201;0.827764183727699;0.844890811214172;0.861192417161521;0.876653083328182;0.891257712636015;0.904992043912346;0.917842665815758;0.929797029932041;0.940843463027505;0.950971178447692;0.960170286650366;0.968431804862477;0.975747665851692;0.982110725803907;0.987514771299061;0.991954525378437;0.995425652697519;0.997924763759387;0.999449418224499;0.999998127293645]";
-         // yScale_nonvisible = "2^-5";
-         // xDt = "sfix(16)";
-         // Spacing = "''pow2''";
-         // ErrMax = "0.01";
-         // yScale = "2^-5";
-         // xData_nonvisible = "[0;0.03125;0.0625;0.09375;0.125;0.15625;0.1875;0.21875;0.25;0.28125;0.3125;0.34375;0.375;0.40625;0.4375;0.46875;0.5;0.53125;0.5625;0.59375;0.625;0.65625;0.6875;0.71875;0.75;0.78125;0.8125;0.84375;0.875;0.90625;0.9375;0.96875;1;1.03125;1.0625;1.09375;1.125;1.15625;1.1875;1.21875;1.25;1.28125;1.3125;1.34375;1.375;1.40625;1.4375;1.46875;1.5;1.53125;1.5625;1.59375;1.625;1.65625;1.6875;1.71875;1.75;1.78125;1.8125;1.84375;1.875;1.90625;1.9375;1.96875;2;2.03125;2.0625;2.09375;2.125;2.15625;2.1875;2.21875;2.25;2.28125;2.3125;2.34375;2.375;2.40625;2.4375;2.46875;2.5;2.53125;2.5625;2.59375;2.625;2.65625;2.6875;2.71875;2.75;2.78125;2.8125;2.84375;2.875;2.90625;2.9375;2.96875;3;3.03125;3.0625;3.09375;3.125;3.15625;3.1875;3.21875;3.25;3.28125;3.3125;3.34375;3.375;3.40625;3.4375;3.46875;3.5;3.53125;3.5625;3.59375;3.625;3.65625;3.6875;3.71875;3.75;3.78125;3.8125;3.84375;3.875;3.90625;3.9375;3.96875;4;4.03125;4.0625;4.09375;4.125;4.15625;4.1875;4.21875;4.25;4.28125;4.3125;4.34375;4.375;4.40625;4.4375;4.46875;4.5;4.53125;4.5625;4.59375;4.625;4.65625;4.6875;4.71875;4.75;4.78125;4.8125;4.84375;4.875;4.90625;4.9375;4.96875;5;5.03125;5.0625;5.09375;5.125;5.15625;5.1875;5.21875;5.25;5.28125;5.3125;5.34375;5.375;5.40625;5.4375;5.46875;5.5;5.53125;5.5625;5.59375;5.625;5.65625;5.6875;5.71875;5.75;5.78125;5.8125;5.84375;5.875;5.90625;5.9375;5.96875;6;6.03125;6.0625;6.09375;6.125;6.15625;6.1875;6.21875;6.25;6.28125]";
-         // RndMeth = "''floor''"];
+         ["// Spacing_nonvisible = ""''''pow2''''""";
+         "// Nptsmax_nonvisible = ""[]""";
+         "// RndMeth_nonvisible = ""''''floor''''""";
+         "// yData = ""[1 2 3]""";
+         "// xScale_nonvisible = ""2^-5""";
+         "// yDt = ""sfix(16)""";
+         "// ErrMax_nonvisible = ""0.01""";
+         "// xMin_nonvisible = ""0""";
+         "// xmin = ""0""";
+         "// xMax_nonvisible = ""2*pi""";
+         "// xmax = ""2*pi""";
+         "// xScale = ""2^-5""";
+         "// Nptsmax = ""[]""";
+         "// xData = ""[1 2 3]""";
+         "// Recompute = ""Compute Always""";
+         "// yDt_nonvisible = ""sfix(16)""";
+         "// xDt_nonvisible = ""sfix(16)""";
+         "// LibraryVersion = ""1.44""";
+         "// yData_nonvisible = ""[1;0.999511758485136;0.998047510700099;0.995608686458002;0.992197667229329;0.987817783816472;0.982473313101255;0.976169473868635;0.968912421710645;0.960709243015562;0.951567948048172;0.941497463127881;0.930507621912314;0.918609155794918;0.905813683425936;0.892133699366994;0.877582561890373;0.86217447993488;0.845924499231068;0.828848487609326;0.810963119505218;0.792285859677179;0.772834946152472;0.752629372418066;0.731688868873821;0.71003388356608;0.687685562220505;0.664665727593633;0.640996858163325;0.616702066178912;0.591805075092477;0.566330196393309;0.54030230586814;0.513746819310368;0.486689667701963;0.459157271892304;0.431176516798666;0.402774725153557;0.373979630824533;0.344819351732545;0.315322362395269;0.28551746612222;0.255433766888812;0.225100640916817;0.194547707988987;0.163804802525833;0.132901944452825;0.101869309886441;0.0707372016677029;0.0395360197719658;0.00829623162385838;-0.0229516576536404;-0.0541771350269363;-0.0853497093472792;-0.116438941124852;-0.147414472252418;-0.178246055649492;-0.208903584798109;-0.239357123141322;-0.269576933315742;-0.299533506189574;-0.329197589677777;-0.358540217306233;-0.387532736497014;-0.416146836547142;-0.444354576273508;-0.47212841129696;-0.499441220938929;-0.526266334704305;-0.552577558324725;-0.578349199336833;-0.603556092170533;-0.628173622722739;-0.652177752392634;-0.675545041554953;-0.698252672448376;-0.720278471456692;-0.741600930760952;-0.762199229341495;-0.782053253309314;-0.801143615546934;-0.819451674639598;-0.836959553078294;-0.853650154716842;-0.869507181465984;-0.884515149208199;-0.898659402917676;-0.911926130970699;-0.924302378632464;-0.935776060707157;-0.946335973338945;-0.955971804952348;-0.964674146321316;-0.972434499757186;-0.979245287406521;-0.985099858650763;-0.989992496600445;-0.993918423677641;-0.996873806281181;-0.998855758530109;-0.999862345081687;-0.999892583021229;-0.9989464428219;-0.99702484837355;-0.994129676080546;-0.990263753029502;-0.98543085422867;-0.979635698921714;-0.972883945979446;-0.965182188374036;-0.956537946741083;-0.946959662035847;-0.936456687290796;-0.925039278482532;-0.912718584516998;-0.899506636342767;-0.88541633520302;-0.870461440037704;-0.85465655404816;-0.838017110437342;-0.820559357339561;-0.802300341954454;-0.783257893900684;-0.76345060780562;-0.742897825147999;-0.721619615371299;-0.699636756286272;-0.676970713781757;-0.653643620863612;-0.629678256042204;-0.605098021089583;-0.579926918188046;-0.554189526492417;-0.527910978128915;-0.501116933654064;-0.47383355699759;-0.446087489913793;-0.417905825966321;-0.38931608407177;-0.360346181627922;-0.331024407252887;-0.301379393161745;-0.271440087207671;-0.24123572461485;-0.21079579943078;-0.180150035725827;-0.149328358568183;-0.118360864802541;-0.0872777936610349;-0.0561094972351469;-0.0248864108374021;0.00636097671819611;0.0376021528879766;0.0688066111935807;0.0999438810110212;0.130983557324729;0.161895330417537;0.192649015467599;0.223214582023364;0.253562183327795;0.283662185463226;0.313485196288377;0.343002094139282;0.372184056266098;0.401002586978036;0.429429545468913;0.457437173296176;0.484998121486549;0.512085477241841;0.538672790218836;0.564734098357607;0.590243953233023;0.615177444904708;0.639510226241173;0.663218536694376;0.686279225501496;0.70866977429126;0.730368319072748;0.751353671585211;0.771605339988047;0.791103548870739;0.809829258563201;0.827764183727699;0.844890811214172;0.861192417161521;0.876653083328182;0.891257712636015;0.904992043912346;0.917842665815758;0.929797029932041;0.940843463027505;0.950971178447692;0.960170286650366;0.968431804862477;0.975747665851692;0.982110725803907;0.987514771299061;0.991954525378437;0.995425652697519;0.997924763759387;0.999449418224499;0.999998127293645]""";
+         "// yScale_nonvisible = ""2^-5""";
+         "// xDt = ""sfix(16)""";
+         "// Spacing = ""''''pow2''''""";
+         "// ErrMax = ""0.01""";
+         "// yScale = ""2^-5""";
+         "// xData_nonvisible = ""[0;0.03125;0.0625;0.09375;0.125;0.15625;0.1875;0.21875;0.25;0.28125;0.3125;0.34375;0.375;0.40625;0.4375;0.46875;0.5;0.53125;0.5625;0.59375;0.625;0.65625;0.6875;0.71875;0.75;0.78125;0.8125;0.84375;0.875;0.90625;0.9375;0.96875;1;1.03125;1.0625;1.09375;1.125;1.15625;1.1875;1.21875;1.25;1.28125;1.3125;1.34375;1.375;1.40625;1.4375;1.46875;1.5;1.53125;1.5625;1.59375;1.625;1.65625;1.6875;1.71875;1.75;1.78125;1.8125;1.84375;1.875;1.90625;1.9375;1.96875;2;2.03125;2.0625;2.09375;2.125;2.15625;2.1875;2.21875;2.25;2.28125;2.3125;2.34375;2.375;2.40625;2.4375;2.46875;2.5;2.53125;2.5625;2.59375;2.625;2.65625;2.6875;2.71875;2.75;2.78125;2.8125;2.84375;2.875;2.90625;2.9375;2.96875;3;3.03125;3.0625;3.09375;3.125;3.15625;3.1875;3.21875;3.25;3.28125;3.3125;3.34375;3.375;3.40625;3.4375;3.46875;3.5;3.53125;3.5625;3.59375;3.625;3.65625;3.6875;3.71875;3.75;3.78125;3.8125;3.84375;3.875;3.90625;3.9375;3.96875;4;4.03125;4.0625;4.09375;4.125;4.15625;4.1875;4.21875;4.25;4.28125;4.3125;4.34375;4.375;4.40625;4.4375;4.46875;4.5;4.53125;4.5625;4.59375;4.625;4.65625;4.6875;4.71875;4.75;4.78125;4.8125;4.84375;4.875;4.90625;4.9375;4.96875;5;5.03125;5.0625;5.09375;5.125;5.15625;5.1875;5.21875;5.25;5.28125;5.3125;5.34375;5.375;5.40625;5.4375;5.46875;5.5;5.53125;5.5625;5.59375;5.625;5.65625;5.6875;5.71875;5.75;5.78125;5.8125;5.84375;5.875;5.90625;5.9375;5.96875;6;6.03125;6.0625;6.09375;6.125;6.15625;6.1875;6.21875;6.25;6.28125]""";
+         "// RndMeth = ""''''floor''''"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -11559,8 +11266,7 @@ function scsm = subsystem_51 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [148, 182, 646, 482]);
-   scsm = set_diagram_name (scsm, "Configurable...
-Subsystem2");
+   scsm = set_diagram_name (scsm, "Configurable\nSubsystem2");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -11584,32 +11290,32 @@ Subsystem2");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "MEGMA Fixed-Point Tangent");
    ctx = ...
-         [// Spacing_nonvisible = "[]";
-         // Nptsmax_nonvisible = "[]";
-         // RndMeth_nonvisible = "[]";
-         // yData = "[1 2 3]";
-         // xScale_nonvisible = "[]";
-         // yDt = "sfix(16)";
-         // ErrMax_nonvisible = "[]";
-         // xMin_nonvisible = "[]";
-         // xmin = "0";
-         // xMax_nonvisible = "[]";
-         // xmax = "2*pi";
-         // xScale = "2^-5";
-         // Nptsmax = "[]";
-         // xData = "[1 2 3]";
-         // Recompute = "Compute Always";
-         // yDt_nonvisible = "[]";
-         // xDt_nonvisible = "[]";
-         // LibraryVersion = "1.44";
-         // yData_nonvisible = "[]";
-         // yScale_nonvisible = "[]";
-         // xDt = "sfix(16)";
-         // Spacing = "''pow2''";
-         // ErrMax = "0.01";
-         // yScale = "2^-5";
-         // xData_nonvisible = "[]";
-         // RndMeth = "''floor''"];
+         ["// Spacing_nonvisible = ""[]""";
+         "// Nptsmax_nonvisible = ""[]""";
+         "// RndMeth_nonvisible = ""[]""";
+         "// yData = ""[1 2 3]""";
+         "// xScale_nonvisible = ""[]""";
+         "// yDt = ""sfix(16)""";
+         "// ErrMax_nonvisible = ""[]""";
+         "// xMin_nonvisible = ""[]""";
+         "// xmin = ""0""";
+         "// xMax_nonvisible = ""[]""";
+         "// xmax = ""2*pi""";
+         "// xScale = ""2^-5""";
+         "// Nptsmax = ""[]""";
+         "// xData = ""[1 2 3]""";
+         "// Recompute = ""Compute Always""";
+         "// yDt_nonvisible = ""[]""";
+         "// xDt_nonvisible = ""[]""";
+         "// LibraryVersion = ""1.44""";
+         "// yData_nonvisible = ""[]""";
+         "// yScale_nonvisible = ""[]""";
+         "// xDt = ""sfix(16)""";
+         "// Spacing = ""''''pow2''''""";
+         "// ErrMax = ""0.01""";
+         "// yScale = ""2^-5""";
+         "// xData_nonvisible = ""[]""";
+         "// RndMeth = ""''''floor''''"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -11668,8 +11374,7 @@ function scsm = subsystem_52 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [148, 182, 646, 482]);
-   scsm = set_diagram_name (scsm, "Configurable...
-Subsystem3");
+   scsm = set_diagram_name (scsm, "Configurable\nSubsystem3");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -11693,32 +11398,32 @@ Subsystem3");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "MEGMA Fixed-Point Exponent");
    ctx = ...
-         [// Spacing_nonvisible = "''pow2''";
-         // Nptsmax_nonvisible = "[]";
-         // RndMeth_nonvisible = "''floor''";
-         // yData = "[1 2 3]";
-         // xScale_nonvisible = "2^-5";
-         // yDt = "sfix(16)";
-         // ErrMax_nonvisible = "0.01";
-         // xMin_nonvisible = "0";
-         // xmin = "0";
-         // xMax_nonvisible = "2*pi";
-         // xmax = "2*pi";
-         // xScale = "2^-5";
-         // Nptsmax = "[]";
-         // xData = "[1 2 3]";
-         // Recompute = "Compute Always";
-         // yDt_nonvisible = "sfix(16)";
-         // xDt_nonvisible = "sfix(16)";
-         // LibraryVersion = "1.44";
-         // yData_nonvisible = "[1;1.0317434074991;1.06449445891786;1.09828514030783;1.13314845306683;1.1691184461695;1.20623024942098;1.2445201077661;1.28402541668774;1.32478475872887;1.3668379411738;1.41022603492571;1.4549914146182;1.50117780000012;1.54883029863413;1.59799544995063;1.64872127070013;1.7010573018484;1.7550546569603;1.81076607211939;1.86824595743222;1.92755045016754;1.98873746958229;2.05186677348798;2.11700001661267;2.18420081081562;2.25353478721321;2.32506966027712;2.3988752939671;2.47502376996303;2.55358945806293;2.63464908881563;2.71828182845905;2.80456935623723;2.89359594417176;2.98544853936536;3.08021684891803;3.17799342753884;3.27887376793867;3.38295639409247;3.49034295746184;3.60113833627218;3.7154507379411;3.83339180475841;3.95507672292058;4.08062433502646;4.21015725614396;4.34380199356104;4.48168907033806;4.62395315278208;4.7707331819676;4.92217250943229;5.07841903718008;5.23962536212849;5.40594892514117;5.57755216479126;5.75460267600573;5.93727337374561;6.12574266188199;6.32019460743274;6.52081912033011;6.72781213889469;6.94137582119704;7.16171874249371;7.38905609893065;7.62360991771274;7.86560927394489;8.11529051435645;8.37289748812726;8.6386817850411;8.91290298119874;9.1958288925309;9.48773583635853;9.78890890125589;10.0996422254801;10.4202392842386;10.7510131860764;11.0922869786702;11.4443939643311;11.8076780255212;12.1824939607035;12.5692078308534;12.9681973169691;13.3798520889305;13.8045741860671;14.242778409807;14.6948927287889;15.1613586968345;15.6426318841882;16.1391823224464;16.6514949636101;17.1800701537093;17.7254241214616;18.2880894824436;18.8686157592649;19.4675699182552;20.0855369231877;20.7231203065787;21.3809427591233;22.0596467378412;22.7598950935267;23.4823717181174;24.227782212611;24.9968545761854;25.7903399171931;26.6090131867249;27.4536739354601;28.3251470945409;29.2242837812349;30.1519621301721;31.1090881509677;32.0965966130693;33.1154519586923;34.166649244734;35.2512151145885;36.3702088008095;37.524723159601;38.7158857381472;39.9448598758219;41.2128458403547;42.5210820000628;43.8708460332935;45.2634561762588;46.7002725104795;48.1826982910988;49.7121813173595;51.2902153465857;52.9183415530491;54.5981500331442;56.3312813583435;58.119428177448;59.9643368696996;61.8678092503679;63.8317043304791;65.8579401324037;67.9484955630781;70.1054123466879;72.3307970187014;74.6268229832009;76.9957326355201;79.4398395522613;81.9615307508321;84.563269020706;87.2475953286865;90.0171313005218;92.8745817812945;95.8227374770869;98.8644776805016;102.0027730827;105.240688674702;108.58138674079;112.02812994692;115.584284527188;119.253323571426;123.038830417177;126.944502149322;130.974153210819;135.13171912804;139.421260354375;143.846966235843;148.413159102577;153.124298490199;157.984985495187;162.999967268501;168.174141651845;173.512561961112;179.020441921657;184.703160760245;190.56626845863;196.615491173896;202.856736830865;209.296100892025;215.939872310614;222.794539672674;229.866797534079;237.163552958717;244.69193226422;252.459287981826;260.473206037167;268.741513159002;277.272284523134;286.073851638959;295.154810486372;304.524029910962;314.190660285694;324.164142447555;334.454216917865;345.070933415282;356.024660670779;367.326096554181;378.986278522156;391.016594397853;403.428793492735;416.234998081446;429.447715240934;443.079849065385;457.144713268909;471.656044188264;486.628014198347;502.075245553524;518.012824668342;534.45631685155]";
-         // yScale_nonvisible = "2^-5";
-         // xDt = "sfix(16)";
-         // Spacing = "''pow2''";
-         // ErrMax = "0.01";
-         // yScale = "2^-5";
-         // xData_nonvisible = "[0;0.03125;0.0625;0.09375;0.125;0.15625;0.1875;0.21875;0.25;0.28125;0.3125;0.34375;0.375;0.40625;0.4375;0.46875;0.5;0.53125;0.5625;0.59375;0.625;0.65625;0.6875;0.71875;0.75;0.78125;0.8125;0.84375;0.875;0.90625;0.9375;0.96875;1;1.03125;1.0625;1.09375;1.125;1.15625;1.1875;1.21875;1.25;1.28125;1.3125;1.34375;1.375;1.40625;1.4375;1.46875;1.5;1.53125;1.5625;1.59375;1.625;1.65625;1.6875;1.71875;1.75;1.78125;1.8125;1.84375;1.875;1.90625;1.9375;1.96875;2;2.03125;2.0625;2.09375;2.125;2.15625;2.1875;2.21875;2.25;2.28125;2.3125;2.34375;2.375;2.40625;2.4375;2.46875;2.5;2.53125;2.5625;2.59375;2.625;2.65625;2.6875;2.71875;2.75;2.78125;2.8125;2.84375;2.875;2.90625;2.9375;2.96875;3;3.03125;3.0625;3.09375;3.125;3.15625;3.1875;3.21875;3.25;3.28125;3.3125;3.34375;3.375;3.40625;3.4375;3.46875;3.5;3.53125;3.5625;3.59375;3.625;3.65625;3.6875;3.71875;3.75;3.78125;3.8125;3.84375;3.875;3.90625;3.9375;3.96875;4;4.03125;4.0625;4.09375;4.125;4.15625;4.1875;4.21875;4.25;4.28125;4.3125;4.34375;4.375;4.40625;4.4375;4.46875;4.5;4.53125;4.5625;4.59375;4.625;4.65625;4.6875;4.71875;4.75;4.78125;4.8125;4.84375;4.875;4.90625;4.9375;4.96875;5;5.03125;5.0625;5.09375;5.125;5.15625;5.1875;5.21875;5.25;5.28125;5.3125;5.34375;5.375;5.40625;5.4375;5.46875;5.5;5.53125;5.5625;5.59375;5.625;5.65625;5.6875;5.71875;5.75;5.78125;5.8125;5.84375;5.875;5.90625;5.9375;5.96875;6;6.03125;6.0625;6.09375;6.125;6.15625;6.1875;6.21875;6.25;6.28125]";
-         // RndMeth = "''floor''"];
+         ["// Spacing_nonvisible = ""''''pow2''''""";
+         "// Nptsmax_nonvisible = ""[]""";
+         "// RndMeth_nonvisible = ""''''floor''''""";
+         "// yData = ""[1 2 3]""";
+         "// xScale_nonvisible = ""2^-5""";
+         "// yDt = ""sfix(16)""";
+         "// ErrMax_nonvisible = ""0.01""";
+         "// xMin_nonvisible = ""0""";
+         "// xmin = ""0""";
+         "// xMax_nonvisible = ""2*pi""";
+         "// xmax = ""2*pi""";
+         "// xScale = ""2^-5""";
+         "// Nptsmax = ""[]""";
+         "// xData = ""[1 2 3]""";
+         "// Recompute = ""Compute Always""";
+         "// yDt_nonvisible = ""sfix(16)""";
+         "// xDt_nonvisible = ""sfix(16)""";
+         "// LibraryVersion = ""1.44""";
+         "// yData_nonvisible = ""[1;1.0317434074991;1.06449445891786;1.09828514030783;1.13314845306683;1.1691184461695;1.20623024942098;1.2445201077661;1.28402541668774;1.32478475872887;1.3668379411738;1.41022603492571;1.4549914146182;1.50117780000012;1.54883029863413;1.59799544995063;1.64872127070013;1.7010573018484;1.7550546569603;1.81076607211939;1.86824595743222;1.92755045016754;1.98873746958229;2.05186677348798;2.11700001661267;2.18420081081562;2.25353478721321;2.32506966027712;2.3988752939671;2.47502376996303;2.55358945806293;2.63464908881563;2.71828182845905;2.80456935623723;2.89359594417176;2.98544853936536;3.08021684891803;3.17799342753884;3.27887376793867;3.38295639409247;3.49034295746184;3.60113833627218;3.7154507379411;3.83339180475841;3.95507672292058;4.08062433502646;4.21015725614396;4.34380199356104;4.48168907033806;4.62395315278208;4.7707331819676;4.92217250943229;5.07841903718008;5.23962536212849;5.40594892514117;5.57755216479126;5.75460267600573;5.93727337374561;6.12574266188199;6.32019460743274;6.52081912033011;6.72781213889469;6.94137582119704;7.16171874249371;7.38905609893065;7.62360991771274;7.86560927394489;8.11529051435645;8.37289748812726;8.6386817850411;8.91290298119874;9.1958288925309;9.48773583635853;9.78890890125589;10.0996422254801;10.4202392842386;10.7510131860764;11.0922869786702;11.4443939643311;11.8076780255212;12.1824939607035;12.5692078308534;12.9681973169691;13.3798520889305;13.8045741860671;14.242778409807;14.6948927287889;15.1613586968345;15.6426318841882;16.1391823224464;16.6514949636101;17.1800701537093;17.7254241214616;18.2880894824436;18.8686157592649;19.4675699182552;20.0855369231877;20.7231203065787;21.3809427591233;22.0596467378412;22.7598950935267;23.4823717181174;24.227782212611;24.9968545761854;25.7903399171931;26.6090131867249;27.4536739354601;28.3251470945409;29.2242837812349;30.1519621301721;31.1090881509677;32.0965966130693;33.1154519586923;34.166649244734;35.2512151145885;36.3702088008095;37.524723159601;38.7158857381472;39.9448598758219;41.2128458403547;42.5210820000628;43.8708460332935;45.2634561762588;46.7002725104795;48.1826982910988;49.7121813173595;51.2902153465857;52.9183415530491;54.5981500331442;56.3312813583435;58.119428177448;59.9643368696996;61.8678092503679;63.8317043304791;65.8579401324037;67.9484955630781;70.1054123466879;72.3307970187014;74.6268229832009;76.9957326355201;79.4398395522613;81.9615307508321;84.563269020706;87.2475953286865;90.0171313005218;92.8745817812945;95.8227374770869;98.8644776805016;102.0027730827;105.240688674702;108.58138674079;112.02812994692;115.584284527188;119.253323571426;123.038830417177;126.944502149322;130.974153210819;135.13171912804;139.421260354375;143.846966235843;148.413159102577;153.124298490199;157.984985495187;162.999967268501;168.174141651845;173.512561961112;179.020441921657;184.703160760245;190.56626845863;196.615491173896;202.856736830865;209.296100892025;215.939872310614;222.794539672674;229.866797534079;237.163552958717;244.69193226422;252.459287981826;260.473206037167;268.741513159002;277.272284523134;286.073851638959;295.154810486372;304.524029910962;314.190660285694;324.164142447555;334.454216917865;345.070933415282;356.024660670779;367.326096554181;378.986278522156;391.016594397853;403.428793492735;416.234998081446;429.447715240934;443.079849065385;457.144713268909;471.656044188264;486.628014198347;502.075245553524;518.012824668342;534.45631685155]""";
+         "// yScale_nonvisible = ""2^-5""";
+         "// xDt = ""sfix(16)""";
+         "// Spacing = ""''''pow2''''""";
+         "// ErrMax = ""0.01""";
+         "// yScale = ""2^-5""";
+         "// xData_nonvisible = ""[0;0.03125;0.0625;0.09375;0.125;0.15625;0.1875;0.21875;0.25;0.28125;0.3125;0.34375;0.375;0.40625;0.4375;0.46875;0.5;0.53125;0.5625;0.59375;0.625;0.65625;0.6875;0.71875;0.75;0.78125;0.8125;0.84375;0.875;0.90625;0.9375;0.96875;1;1.03125;1.0625;1.09375;1.125;1.15625;1.1875;1.21875;1.25;1.28125;1.3125;1.34375;1.375;1.40625;1.4375;1.46875;1.5;1.53125;1.5625;1.59375;1.625;1.65625;1.6875;1.71875;1.75;1.78125;1.8125;1.84375;1.875;1.90625;1.9375;1.96875;2;2.03125;2.0625;2.09375;2.125;2.15625;2.1875;2.21875;2.25;2.28125;2.3125;2.34375;2.375;2.40625;2.4375;2.46875;2.5;2.53125;2.5625;2.59375;2.625;2.65625;2.6875;2.71875;2.75;2.78125;2.8125;2.84375;2.875;2.90625;2.9375;2.96875;3;3.03125;3.0625;3.09375;3.125;3.15625;3.1875;3.21875;3.25;3.28125;3.3125;3.34375;3.375;3.40625;3.4375;3.46875;3.5;3.53125;3.5625;3.59375;3.625;3.65625;3.6875;3.71875;3.75;3.78125;3.8125;3.84375;3.875;3.90625;3.9375;3.96875;4;4.03125;4.0625;4.09375;4.125;4.15625;4.1875;4.21875;4.25;4.28125;4.3125;4.34375;4.375;4.40625;4.4375;4.46875;4.5;4.53125;4.5625;4.59375;4.625;4.65625;4.6875;4.71875;4.75;4.78125;4.8125;4.84375;4.875;4.90625;4.9375;4.96875;5;5.03125;5.0625;5.09375;5.125;5.15625;5.1875;5.21875;5.25;5.28125;5.3125;5.34375;5.375;5.40625;5.4375;5.46875;5.5;5.53125;5.5625;5.59375;5.625;5.65625;5.6875;5.71875;5.75;5.78125;5.8125;5.84375;5.875;5.90625;5.9375;5.96875;6;6.03125;6.0625;6.09375;6.125;6.15625;6.1875;6.21875;6.25;6.28125]""";
+         "// RndMeth = ""''''floor''''"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -11777,8 +11482,7 @@ function scsm = subsystem_53 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [148, 182, 646, 482]);
-   scsm = set_diagram_name (scsm, "Configurable...
-Subsystem4");
+   scsm = set_diagram_name (scsm, "Configurable\nSubsystem4");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -11802,32 +11506,32 @@ Subsystem4");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "MEGMA Fixed-Point Sqrt");
    ctx = ...
-         [// Spacing_nonvisible = "[]";
-         // Nptsmax_nonvisible = "[]";
-         // RndMeth_nonvisible = "[]";
-         // yData = "[1 2 3]";
-         // xScale_nonvisible = "[]";
-         // yDt = "sfix(16)";
-         // ErrMax_nonvisible = "[]";
-         // xMin_nonvisible = "[]";
-         // xmin = "0";
-         // xMax_nonvisible = "[]";
-         // xmax = "2*pi";
-         // xScale = "2^-5";
-         // Nptsmax = "[]";
-         // xData = "[1 2 3]";
-         // Recompute = "Compute Always";
-         // yDt_nonvisible = "[]";
-         // xDt_nonvisible = "[]";
-         // LibraryVersion = "1.44";
-         // yData_nonvisible = "[]";
-         // yScale_nonvisible = "[]";
-         // xDt = "sfix(16)";
-         // Spacing = "''pow2''";
-         // ErrMax = "0.01";
-         // yScale = "2^-5";
-         // xData_nonvisible = "[]";
-         // RndMeth = "''floor''"];
+         ["// Spacing_nonvisible = ""[]""";
+         "// Nptsmax_nonvisible = ""[]""";
+         "// RndMeth_nonvisible = ""[]""";
+         "// yData = ""[1 2 3]""";
+         "// xScale_nonvisible = ""[]""";
+         "// yDt = ""sfix(16)""";
+         "// ErrMax_nonvisible = ""[]""";
+         "// xMin_nonvisible = ""[]""";
+         "// xmin = ""0""";
+         "// xMax_nonvisible = ""[]""";
+         "// xmax = ""2*pi""";
+         "// xScale = ""2^-5""";
+         "// Nptsmax = ""[]""";
+         "// xData = ""[1 2 3]""";
+         "// Recompute = ""Compute Always""";
+         "// yDt_nonvisible = ""[]""";
+         "// xDt_nonvisible = ""[]""";
+         "// LibraryVersion = ""1.44""";
+         "// yData_nonvisible = ""[]""";
+         "// yScale_nonvisible = ""[]""";
+         "// xDt = ""sfix(16)""";
+         "// Spacing = ""''''pow2''''""";
+         "// ErrMax = ""0.01""";
+         "// yScale = ""2^-5""";
+         "// xData_nonvisible = ""[]""";
+         "// RndMeth = ""''''floor''''"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -11886,8 +11590,7 @@ function scsm = subsystem_48 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [255, 413, 721, 723]);
-   scsm = set_diagram_name (scsm, "Mathematical...
-Functions");
+   scsm = set_diagram_name (scsm, "Mathematical\nFunctions");
    blk = instantiate_super_block ();
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -11961,8 +11664,7 @@ Functions");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [197, 288]);
    params = struct();
-       params.txt = "Example implementation of MSR MEGMA Automotive Library...
-that supports both floating-point and fixed-point.";
+       params.txt = "Example implementation of MSR MEGMA Automotive Library\nthat supports both floating-point and fixed-point.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -12069,7 +11771,7 @@ function scsm = subsystem_55 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         [// NumInputPorts = "4"];
+         ["// NumInputPorts = ""4"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -12115,8 +11817,7 @@ function scsm = subsystem_55 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Data Type...
-Duplicate");
+   blk = set_block_ident (blk, "Data Type\nDuplicate");
    blk = set_block_origin (blk, [665, 66]);
    blk = set_block_size (blk, [60, 101]);
    blk = set_block_theta (blk, 0);
@@ -12140,7 +11841,7 @@ Duplicate");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -12283,7 +11984,7 @@ function scsm = subsystem_56 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DeltaOneStep");
    ctx = ...
-         [// ShowPortLabels = "on"];
+         ["// ShowPortLabels = ""on"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -12337,12 +12038,12 @@ function scsm = subsystem_56 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Sample Time Math");
    ctx = ...
-         [// TsampMathImp = "Online Calculations";
-         // OutputDataTypeScalingMode = "Inherit via internal rule";
-         // TsampMathOp = "/";
-         // DoSatur = "off";
-         // weightValue = "1";
-         // RndMeth = "Floor"];
+         ["// TsampMathImp = ""Online Calculations""";
+         "// OutputDataTypeScalingMode = ""Inherit via internal rule""";
+         "// TsampMathOp = ""/""";
+         "// DoSatur = ""off""";
+         "// weightValue = ""1""";
+         "// RndMeth = ""Floor"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -12368,8 +12069,7 @@ function scsm = subsystem_56 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Sample Time...
-Divide");
+   blk = set_block_ident (blk, "Sample Time\nDivide");
    blk = set_block_origin (blk, [350, 169]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -12485,7 +12185,7 @@ function scsm = subsystem_57 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         [// NumInputPorts = "3"];
+         ["// NumInputPorts = ""3"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -12522,8 +12222,7 @@ function scsm = subsystem_57 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Data Type...
-Duplicate");
+   blk = set_block_ident (blk, "Data Type\nDuplicate");
    blk = set_block_origin (blk, [685, 67]);
    blk = set_block_size (blk, [40, 78]);
    blk = set_block_theta (blk, 0);
@@ -12614,9 +12313,7 @@ Duplicate");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Relational...
-Operator");
+   blk = set_block_ident (blk, "FixPt\nRelational\nOperator");
    blk = set_block_origin (blk, [595, 222]);
    blk = set_block_size (blk, [50, 258]);
    blk = set_block_theta (blk, 0);
@@ -12768,7 +12465,7 @@ function scsm = subsystem_58 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         [// NumInputPorts = "3"];
+         ["// NumInputPorts = ""3"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -12805,8 +12502,7 @@ function scsm = subsystem_58 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Data Type...
-Duplicate");
+   blk = set_block_ident (blk, "Data Type\nDuplicate");
    blk = set_block_origin (blk, [550, 113]);
    blk = set_block_size (blk, [60, 102]);
    blk = set_block_theta (blk, 0);
@@ -12841,8 +12537,7 @@ Duplicate");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Logical...
-Operator");
+   blk = set_block_ident (blk, "Logical\nOperator");
    blk = set_block_origin (blk, [300, 459]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -12861,8 +12556,7 @@ Operator");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Logical...
-Operator1");
+   blk = set_block_ident (blk, "Logical\nOperator1");
    blk = set_block_origin (blk, [530, 293]);
    blk = set_block_size (blk, [60, 247]);
    blk = set_block_theta (blk, 0);
@@ -13015,7 +12709,7 @@ function scsm = subsystem_59 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         [// NumInputPorts = "3"];
+         ["// NumInputPorts = ""3"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -13052,8 +12746,7 @@ function scsm = subsystem_59 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Data Type...
-Duplicate");
+   blk = set_block_ident (blk, "Data Type\nDuplicate");
    blk = set_block_origin (blk, [515, 67]);
    blk = set_block_size (blk, [60, 130]);
    blk = set_block_theta (blk, 0);
@@ -13088,8 +12781,7 @@ Duplicate");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Logical...
-Operator");
+   blk = set_block_ident (blk, "Logical\nOperator");
    blk = set_block_origin (blk, [465, 317]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -13108,8 +12800,7 @@ Operator");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Logical...
-Operator1");
+   blk = set_block_ident (blk, "Logical\nOperator1");
    blk = set_block_origin (blk, [545, 268]);
    blk = set_block_size (blk, [65, 278]);
    blk = set_block_theta (blk, 0);
@@ -13270,7 +12961,7 @@ function scsm = subsystem_60 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         [// NumInputPorts = "5"];
+         ["// NumInputPorts = ""5"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -13475,8 +13166,7 @@ function scsm = subsystem_61 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [681, 58, 1497, 551]);
-   scsm = set_diagram_name (scsm, "SampleAndHold...
-ResetEnabled");
+   scsm = set_diagram_name (scsm, "SampleAndHold\nResetEnabled");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -13579,7 +13269,7 @@ ResetEnabled");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         [// NumInputPorts = "4"];
+         ["// NumInputPorts = ""4"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -13625,8 +13315,7 @@ ResetEnabled");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Data Type...
-Duplicate");
+   blk = set_block_ident (blk, "Data Type\nDuplicate");
    blk = set_block_origin (blk, [585, 77]);
    blk = set_block_size (blk, [50, 137]);
    blk = set_block_theta (blk, 0);
@@ -13745,8 +13434,7 @@ function scsm = subsystem_54 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [155, 292, 641, 592]);
-   scsm = set_diagram_name (scsm, "Memory...
-Blocks");
+   scsm = set_diagram_name (scsm, "Memory\nBlocks");
    blk = instantiate_super_block ();
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -13845,8 +13533,7 @@ Blocks");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "SampleAndHold...
-ResetEnabled");
+   blk = set_block_ident (blk, "SampleAndHold\nResetEnabled");
    blk = set_block_origin (blk, [365, 162]);
    blk = set_block_size (blk, [60, 61]);
    blk = set_block_theta (blk, 0);
@@ -13858,8 +13545,8 @@ ResetEnabled");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Unit Delay Enabled Resettable");
    ctx = ...
-         [// tsamp = "-1";
-         // vinit = "0.0"];
+         ["// tsamp = ""-1""";
+         "// vinit = ""0.0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -13903,9 +13590,7 @@ ResetEnabled");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Unit Delay...
-Enabled...
-Resettable");
+   blk = set_block_ident (blk, "Unit Delay\nEnabled\nResettable");
    blk = set_block_origin (blk, [365, 55]);
    blk = set_block_size (blk, [55, 60]);
    blk = set_block_theta (blk, 0);
@@ -13913,8 +13598,7 @@ Resettable");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [227, 273]);
    params = struct();
-       params.txt = "Example implementation of MSR MEGMA Automotive Library...
-that supports both floating-point and fixed-point.";
+       params.txt = "Example implementation of MSR MEGMA Automotive Library\nthat supports both floating-point and fixed-point.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -14038,8 +13722,7 @@ function scsm = subsystem_63 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Dead Zone...
-Dynamic");
+   blk = set_block_ident (blk, "Dead Zone\nDynamic");
    blk = set_block_origin (blk, [220, 69]);
    blk = set_block_size (blk, [80, 268]);
    blk = set_block_theta (blk, 0);
@@ -14245,7 +13928,7 @@ function scsm = subsystem_64 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         [// NumInputPorts = "8"];
+         ["// NumInputPorts = ""8"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -14327,8 +14010,7 @@ function scsm = subsystem_64 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Data Type...
-Duplicate1");
+   blk = set_block_ident (blk, "Data Type\nDuplicate1");
    blk = set_block_origin (blk, [1080, 107]);
    blk = set_block_size (blk, [80, 236]);
    blk = set_block_theta (blk, 0);
@@ -14395,7 +14077,7 @@ Duplicate1");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -14412,7 +14094,7 @@ Duplicate1");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -14429,7 +14111,7 @@ Duplicate1");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -14513,8 +14195,7 @@ Duplicate1");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Relational...
-Operator");
+   blk = set_block_ident (blk, "Relational\nOperator");
    blk = set_block_origin (blk, [450, 713]);
    blk = set_block_size (blk, [45, 169]);
    blk = set_block_theta (blk, 0);
@@ -14589,8 +14270,7 @@ Operator");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Relational...
-Operator1");
+   blk = set_block_ident (blk, "Relational\nOperator1");
    blk = set_block_origin (blk, [430, 549]);
    blk = set_block_size (blk, [50, 82]);
    blk = set_block_theta (blk, 0);
@@ -14897,7 +14577,7 @@ function scsm = subsystem_65 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         [// NumInputPorts = "7"];
+         ["// NumInputPorts = ""7"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -14979,7 +14659,7 @@ function scsm = subsystem_65 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         [// NumInputPorts = "3"];
+         ["// NumInputPorts = ""3"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -15393,8 +15073,7 @@ function scsm = subsystem_66 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Saturation...
-Dynamic");
+   blk = set_block_ident (blk, "Saturation\nDynamic");
    blk = set_block_origin (blk, [165, 47]);
    blk = set_block_size (blk, [85, 126]);
    blk = set_block_theta (blk, 0);
@@ -15522,7 +15201,7 @@ function scsm = subsystem_67 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         [// NumInputPorts = "3"];
+         ["// NumInputPorts = ""3"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -15559,8 +15238,7 @@ function scsm = subsystem_67 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Data Type...
-Duplicate");
+   blk = set_block_ident (blk, "Data Type\nDuplicate");
    blk = set_block_origin (blk, [310, 44]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -15588,8 +15266,8 @@ Duplicate");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Unit Delay With Preview Enabled Resettable External RV");
    ctx = ...
-         [// tsamp = "-1";
-         // vinit = "0.0"];
+         ["// tsamp = ""-1""";
+         "// vinit = ""0.0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -15649,11 +15327,7 @@ Duplicate");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Unit Delay...
-With Preview...
-Enabled...
-Resettable...
-External RV");
+   blk = set_block_ident (blk, "Unit Delay\nWith Preview\nEnabled\nResettable\nExternal RV");
    blk = set_block_origin (blk, [440, 172]);
    blk = set_block_size (blk, [90, 149]);
    blk = set_block_theta (blk, 0);
@@ -15805,7 +15479,7 @@ function scsm = subsystem_69 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         [// NumInputPorts = "5"];
+         ["// NumInputPorts = ""5"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -15931,10 +15605,36 @@ function scsm = subsystem_69 ()
    blk = set_block_size (blk, [5, 38]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag13] = add_block (scsm, blk);
-   blk = instantiate_block ("EXTRACTOR");
+   blk = instantiate_super_block ();
+   blk = set_block_icon_text (blk, "Selector?");
+   scsm1 = instantiate_diagram ();
+   scsm1 = set_diagram_name (scsm1, "Selector");
+   ctx = ...
+         ["// SampleTime = ""-1""";
+         "// IndexMode = ""One-based""";
+         "// OutputSizes = ""1""";
+         "// InputPortWidth = ""nSample""";
+         "// NumberOfDimensions = ""1""";
+         "// IndexOptions = ""Index vector (dialog)""";
+         "// Indices = ""1:(nSample-1)"""];
+   scsm1 = set_diagram_context (scsm1, ctx);
+   blk1 = instantiate_block ("IN_f");
    params = struct();
-       params.ind = "1: (nSample - 1)";
-   blk = set_block_parameters (blk, params);
+       params.prt = "1";
+       params.otsz = "-1";
+       params.ot = "-1";
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [10, 10]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag14] = add_block (scsm1, blk1);
+   blk1 = instantiate_block ("OUT_f");
+   params = struct();
+       params.prt = "1";
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [450, 10]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag15] = add_block (scsm1, blk1);
+   blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -16103,7 +15803,7 @@ function scsm = subsystem_68 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         [// NumInputPorts = "3"];
+         ["// NumInputPorts = ""3"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -16140,9 +15840,7 @@ function scsm = subsystem_68 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Data Type...
-Duplicate");
+   blk = set_block_ident (blk, "FixPt\nData Type\nDuplicate");
    blk = set_block_origin (blk, [655, 213]);
    blk = set_block_size (blk, [40, 68]);
    blk = set_block_theta (blk, 0);
@@ -16152,24 +15850,24 @@ Duplicate");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Propagation");
    ctx = ...
-         [// BiasMult = "1";
-         // PropDataTypeMode = "Inherit via propagation rule";
-         // IsSigned = "IsSigned1";
-         // NumBitsMult = "2";
-         // IfRefSingle = "single";
-         // NumBitsAllowFinal = "1:128";
-         // IfRefDouble = "double";
-         // BiasBase = "Bias1+Bias2";
-         // PropDataType = "sfix(16)";
-         // ValuesUsedBestPrec = "[5 -7]";
-         // SlopeBase = "Slope1";
-         // NumBitsAdd = "0";
-         // BiasAdd = "0";
-         // NumBitsBase = "NumBits1";
-         // PropScalingMode = "Inherit via propagation rule";
-         // SlopeAdd = "0";
-         // SlopeMult = "1";
-         // PropScaling = "2^-10"];
+         ["// BiasMult = ""1""";
+         "// PropDataTypeMode = ""Inherit via propagation rule""";
+         "// IsSigned = ""IsSigned1""";
+         "// NumBitsMult = ""2""";
+         "// IfRefSingle = ""single""";
+         "// NumBitsAllowFinal = ""1:128""";
+         "// IfRefDouble = ""double""";
+         "// BiasBase = ""Bias1+Bias2""";
+         "// PropDataType = ""sfix(16)""";
+         "// ValuesUsedBestPrec = ""[5 -7]""";
+         "// SlopeBase = ""Slope1""";
+         "// NumBitsAdd = ""0""";
+         "// BiasAdd = ""0""";
+         "// NumBitsBase = ""NumBits1""";
+         "// PropScalingMode = ""Inherit via propagation rule""";
+         "// SlopeAdd = ""0""";
+         "// SlopeMult = ""1""";
+         "// PropScaling = ""2^-10"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -16206,16 +15904,14 @@ Duplicate");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Data Type...
-Propagation");
+   blk = set_block_ident (blk, "FixPt\nData Type\nPropagation");
    blk = set_block_origin (blk, [485, 552]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag10] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(1 / nSample)";
+       params.gain = "diag(1/nSample)";
        params.over = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -16225,8 +15921,7 @@ Propagation");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Gain");
+   blk = set_block_ident (blk, "FixPt\nGain");
    blk = set_block_origin (blk, [520, 413]);
    blk = set_block_size (blk, [80, 48]);
    blk = set_block_theta (blk, 0);
@@ -16234,7 +15929,7 @@ Gain");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1]";
+       params.sgn = "[ +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -16244,8 +15939,7 @@ Gain");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Sum");
+   blk = set_block_ident (blk, "FixPt\nSum");
    blk = set_block_origin (blk, [370, 408]);
    blk = set_block_size (blk, [45, 58]);
    blk = set_block_theta (blk, 0);
@@ -16403,7 +16097,7 @@ function scsm = subsystem_70 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Data Type Duplicate");
    ctx = ...
-         [// NumInputPorts = "3"];
+         ["// NumInputPorts = ""3"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -16440,8 +16134,7 @@ function scsm = subsystem_70 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Data Type...
-Duplicate");
+   blk = set_block_ident (blk, "Data Type\nDuplicate");
    blk = set_block_origin (blk, [350, 63]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -16469,8 +16162,8 @@ Duplicate");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Unit Delay With Preview Enabled Resettable External RV");
    ctx = ...
-         [// tsamp = "-1";
-         // vinit = "0.0"];
+         ["// tsamp = ""-1""";
+         "// vinit = ""0.0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -16530,11 +16223,7 @@ Duplicate");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Unit Delay...
-With Preview...
-Enabled...
-Resettable...
-External RV");
+   blk = set_block_ident (blk, "Unit Delay\nWith Preview\nEnabled\nResettable\nExternal RV");
    blk = set_block_origin (blk, [480, 191]);
    blk = set_block_size (blk, [90, 149]);
    blk = set_block_theta (blk, 0);
@@ -16578,8 +16267,7 @@ function scsm = subsystem_62 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [172, 296, 713, 733]);
-   scsm = set_diagram_name (scsm, "Nonlinear...
-Blocks");
+   scsm = set_diagram_name (scsm, "Nonlinear\nBlocks");
    blk = instantiate_block ("ABS_VALUEi");
    params = struct();
        params.zcr = "0";
@@ -16760,8 +16448,7 @@ Blocks");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [252, 415]);
    params = struct();
-       params.txt = "Example implementation of MSR MEGMA Automotive Library...
-that supports both floating-point and fixed-point.";
+       params.txt = "Example implementation of MSR MEGMA Automotive Library\nthat supports both floating-point and fixed-point.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -16784,8 +16471,7 @@ function scsm = subsystem_71 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [157, 233, 654, 394]);
-   scsm = set_diagram_name (scsm, "Parameter and...
-Constant");
+   scsm = set_diagram_name (scsm, "Parameter and\nConstant");
    blk = instantiate_block ("CONST_m");
    params = struct();
        params.C = "0.0";
@@ -16817,8 +16503,7 @@ Constant");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Parameter1D...
-Index");
+   blk = set_block_ident (blk, "Parameter1D\nIndex");
    blk = set_block_origin (blk, [25, 46]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -16838,8 +16523,7 @@ Index");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Parameter1D...
-Interpolation");
+   blk = set_block_ident (blk, "Parameter1D\nInterpolation");
    blk = set_block_origin (blk, [120, 46]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -16849,8 +16533,8 @@ Interpolation");
        params.xx = "[1: 3]";
        params.yy = "[1: 3]";
        params.zz = "[4,5,6;16,19,20;10,18,23]";
-       params.Method = "0";
        params.graf = "n";
+       params.Method = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -16859,8 +16543,7 @@ Interpolation");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Parameter2D...
-Index");
+   blk = set_block_ident (blk, "Parameter2D\nIndex");
    blk = set_block_origin (blk, [220, 40]);
    blk = set_block_size (blk, [45, 42]);
    blk = set_block_theta (blk, 0);
@@ -16870,8 +16553,8 @@ Index");
        params.xx = "[1: 3]";
        params.yy = "[1: 3]";
        params.zz = "[4,5,6;16,19,20;10,18,23]";
-       params.Method = "1";
        params.graf = "n";
+       params.Method = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -16880,8 +16563,7 @@ Index");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Parameter2D...
-Interpolation");
+   blk = set_block_ident (blk, "Parameter2D\nInterpolation");
    blk = set_block_origin (blk, [320, 40]);
    blk = set_block_size (blk, [45, 42]);
    blk = set_block_theta (blk, 0);
@@ -16889,8 +16571,7 @@ Interpolation");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [242, 139]);
    params = struct();
-       params.txt = "Example implementation of MSR MEGMA Automotive Library...
-that supports both floating-point and fixed-point.";
+       params.txt = "Example implementation of MSR MEGMA Automotive Library\nthat supports both floating-point and fixed-point.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -16913,8 +16594,7 @@ function scsm = subsystem_72 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [157, 241, 550, 410]);
-   scsm = set_diagram_name (scsm, "Signal path...
-Switches");
+   scsm = set_diagram_name (scsm, "Signal path\nSwitches");
    blk = instantiate_block ("M_SWITCH");
    params = struct();
        params.nin = "3";
@@ -16928,8 +16608,7 @@ Switches");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "MultiPort...
-Switch");
+   blk = set_block_ident (blk, "MultiPort\nSwitch");
    blk = set_block_origin (blk, [220, 39]);
    blk = set_block_size (blk, [50, 50]);
    blk = set_block_theta (blk, 0);
@@ -16956,8 +16635,7 @@ Switch");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [187, 142]);
    params = struct();
-       params.txt = "Example implementation of MSR MEGMA Automotive Library...
-that supports both floating-point and fixed-point.";
+       params.txt = "Example implementation of MSR MEGMA Automotive Library\nthat supports both floating-point and fixed-point.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -17152,8 +16830,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [177, 415]);
    params = struct();
-       params.txt = "Example implementation of MSR MEGMA Automotive Library...
-that supports both floating-point and fixed-point.";
+       params.txt = "Example implementation of MSR MEGMA Automotive Library\nthat supports both floating-point and fixed-point.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

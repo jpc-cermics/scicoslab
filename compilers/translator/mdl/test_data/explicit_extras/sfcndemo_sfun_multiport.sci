@@ -9,8 +9,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [510, 169, 902, 595]);
-   scsm = set_diagram_name (scsm, "Multiple Port Signals...
-by S-function");
+   scsm = set_diagram_name (scsm, "Multiple Port Signals\nby S-function");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -99,8 +98,8 @@ by S-function");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// Parameters = "signs,gain,output";
-         // FunctionName = "sfun_multiport"];
+         ["// Parameters = ""signs,gain,output""";
+         "// FunctionName = ""sfun_multiport"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -154,8 +153,8 @@ by S-function");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// Parameters = "signs,gain,output";
-         // FunctionName = "sfun_multiport"];
+         ["// Parameters = ""signs,gain,output""";
+         "// FunctionName = ""sfun_multiport"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -225,8 +224,8 @@ by S-function");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// Parameters = "signs,gain,output";
-         // FunctionName = "sfun_multiport"];
+         ["// Parameters = ""signs,gain,output""";
+         "// FunctionName = ""sfun_multiport"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -358,8 +357,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Multiple Port Signals...
-by S-function");
+   blk = set_block_ident (blk, "Multiple Port Signals\nby S-function");
    blk = set_block_origin (blk, [195, 139]);
    blk = set_block_size (blk, [120, 102]);
    blk = set_block_theta (blk, 0);
@@ -509,8 +507,7 @@ by S-function");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Sine Wave...
-Vector");
+   blk = set_block_ident (blk, "Sine Wave\nVector");
    blk = set_block_origin (blk, [35, 115]);
    blk = set_block_size (blk, [50, 50]);
    blk = set_block_theta (blk, 0);

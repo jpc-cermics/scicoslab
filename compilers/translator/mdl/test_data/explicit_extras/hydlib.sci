@@ -9,8 +9,7 @@ function scsm = subsystem_2 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [79, 129, 348, 299]);
-   scsm = set_diagram_name (scsm, "position...
-translation");
+   scsm = set_diagram_name (scsm, "position\ntranslation");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -59,7 +58,7 @@ translation");
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(L / 2)";
+       params.gain = "diag(L/2)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -76,7 +75,7 @@ translation");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -93,7 +92,7 @@ translation");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -158,8 +157,7 @@ function scsm = subsystem_3 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [79, 129, 352, 305]);
-   scsm = set_diagram_name (scsm, "velocity...
-translation");
+   scsm = set_diagram_name (scsm, "velocity\ntranslation");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -208,7 +206,7 @@ translation");
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(L / 2)";
+       params.gain = "diag(L/2)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -225,7 +223,7 @@ translation");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -242,7 +240,7 @@ translation");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -394,7 +392,7 @@ function scsm = subsystem_1 ()
    [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(1 / M)";
+       params.gain = "diag(1/M)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -410,7 +408,7 @@ function scsm = subsystem_1 ()
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(1 / I)";
+       params.gain = "diag(1/I)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -426,7 +424,7 @@ function scsm = subsystem_1 ()
    [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(L / 2)";
+       params.gain = "diag(L/2)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -519,7 +517,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -536,7 +534,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1,+1]";
+       params.sgn = "[ +1, +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -558,8 +556,7 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "position...
-translation");
+   blk = set_block_ident (blk, "position\ntranslation");
    blk = set_block_origin (blk, [555, 113]);
    blk = set_block_size (blk, [80, 64]);
    blk = set_block_theta (blk, 0);
@@ -574,8 +571,7 @@ translation");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "velocity...
-translation");
+   blk = set_block_ident (blk, "velocity\ntranslation");
    blk = set_block_origin (blk, [360, 113]);
    blk = set_block_size (blk, [80, 64]);
    blk = set_block_theta (blk, 0);
@@ -740,8 +736,8 @@ function scsm = subsystem_4 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "InitialCondition");
    ctx = ...
-         [// Value = "p10";
-         // SampleTime = "-1"];
+         ["// Value = ""p10""";
+         "// SampleTime = ""-1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -794,7 +790,7 @@ function scsm = subsystem_4 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -810,7 +806,7 @@ function scsm = subsystem_4 ()
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(1 / C2)";
+       params.gain = "diag(1/C2)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -856,8 +852,7 @@ function scsm = subsystem_5 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [43, 419, 464, 617]);
-   scsm = set_diagram_name (scsm, "Turbulent Orifice...
-Flow");
+   scsm = set_diagram_name (scsm, "Turbulent Orifice\nFlow");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -932,8 +927,8 @@ Flow");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "InitialCondition");
    ctx = ...
-         [// Value = "0";
-         // SampleTime = "-1"];
+         ["// Value = ""0""";
+         "// SampleTime = ""-1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -966,7 +961,7 @@ Flow");
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1,+1]";
+       params.sgn = "[ +1, +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -982,7 +977,7 @@ Flow");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1205,8 +1200,7 @@ function scsm = subsystem_6 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Control Valve...
-Flow");
+   blk = set_block_ident (blk, "Control Valve\nFlow");
    blk = set_block_origin (blk, [120, 228]);
    blk = set_block_size (blk, [55, 60]);
    blk = set_block_theta (blk, 0);
@@ -1229,7 +1223,7 @@ Flow");
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -1245,7 +1239,7 @@ Flow");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1262,7 +1256,7 @@ Flow");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1279,7 +1273,7 @@ Flow");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1289,8 +1283,7 @@ Flow");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "cylinder...
-volume");
+   blk = set_block_ident (blk, "cylinder\nvolume");
    blk = set_block_origin (blk, [310, 113]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -1329,7 +1322,7 @@ volume");
    [scsm, block_tag14] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(1 / C1)";
+       params.gain = "diag(1/C1)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1339,8 +1332,7 @@ volume");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "laminar flow...
-pressure drop");
+   blk = set_block_ident (blk, "laminar flow\npressure drop");
    blk = set_block_origin (blk, [380, 240]);
    blk = set_block_size (blk, [40, 36]);
    blk = set_block_theta (blk, 0);
@@ -1383,7 +1375,7 @@ pressure drop");
        params.x0 = "p30";
        params.reinit = "0";
        params.satur = "1";
-       params.maxp = "inf";
+       params.maxp = "%inf";
        params.lowp = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1632,8 +1624,7 @@ function scsm = subsystem_7 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Control Valve...
-Flow");
+   blk = set_block_ident (blk, "Control Valve\nFlow");
    blk = set_block_origin (blk, [110, 252]);
    blk = set_block_size (blk, [55, 60]);
    blk = set_block_theta (blk, 0);
@@ -1688,7 +1679,7 @@ Flow");
    [scsm, block_tag12] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -1704,7 +1695,7 @@ Flow");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1721,7 +1712,7 @@ Flow");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1731,15 +1722,14 @@ Flow");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "cylinder...
-volume");
+   blk = set_block_ident (blk, "cylinder\nvolume");
    blk = set_block_origin (blk, [310, 82]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag15] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(Ac / K)";
+       params.gain = "diag(Ac/K)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1756,7 +1746,7 @@ volume");
    [scsm, block_tag16] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(1 / C1)";
+       params.gain = "diag(1/C1)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1766,8 +1756,7 @@ volume");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "laminar flow...
-pressure drop");
+   blk = set_block_ident (blk, "laminar flow\npressure drop");
    blk = set_block_origin (blk, [445, 264]);
    blk = set_block_size (blk, [40, 36]);
    blk = set_block_theta (blk, 0);
@@ -1793,7 +1782,7 @@ pressure drop");
        params.x0 = "0";
        params.reinit = "0";
        params.satur = "1";
-       params.maxp = "inf";
+       params.maxp = "%inf";
        params.lowp = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1803,8 +1792,7 @@ pressure drop");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "piston...
-pressure");
+   blk = set_block_ident (blk, "piston\npressure");
    blk = set_block_origin (blk, [485, 152]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -1812,7 +1800,7 @@ pressure");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1976,8 +1964,7 @@ function scsm = subsystem_0 ()
        params.C2.prompt = "Leakage flow gain:"
    blk = set_block_mask (blk, params, "The pump model provides a supply pressure for a hydraulic system.  The gross flow, Qpump, is split between the supply flow demand (load), Qout, and leakage, Qleak.  The Time and Pump flow vectors entered below specify Qpump and the leakage flow gain determines Qleak = C2*p1, where p1 is the supply pressure.");
    ctx = ...
-         "T = t'';...
-Q = Qpump''";
+         "T = t'';\nQ = Qpump''";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag0] = add_block (scsm, blk);
@@ -1989,8 +1976,7 @@ Q = Qpump''";
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Turbulent Orifice...
-Flow");
+   blk = set_block_ident (blk, "Turbulent Orifice\nFlow");
    blk = set_block_origin (blk, [35, 89]);
    blk = set_block_size (blk, [65, 62]);
    blk = set_block_theta (blk, 0);
@@ -2027,15 +2013,7 @@ Flow");
        params.p30.prompt = "Initial pressure:";
        params.assemblyName.value = "Force";
        params.assemblyName.prompt = "Assembly name:"
-   blk = set_block_mask (blk, params, "A hydraulic cylinder is fed through a variable-area control valve, producing an axial piston force.  ...
-...
-inputs                                              outputs...
-A = valve flow area                         p = valve and piston pressure vector...
-p1 = supply pressure                       F = piston force...
-x = load (piston) position                 qin = input flow rate...
-xdot = load (piston) velocity...
-...
-see ""Using Simulink and Stateflow in Automotive Applications"" for a mathematical derivation of the subsystem operation");
+   blk = set_block_mask (blk, params, "A hydraulic cylinder is fed through a variable-area control valve, producing an axial piston force.  \n\ninputs                                              outputs\nA = valve flow area                         p = valve and piston pressure vector\np1 = supply pressure                       F = piston force\nx = load (piston) position                 qin = input flow rate\nxdot = load (piston) velocity\n\nsee ""Using Simulink and Stateflow in Automotive Applications"" for a mathematical derivation of the subsystem operation");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_super_block ();
@@ -2068,14 +2046,7 @@ see ""Using Simulink and Stateflow in Automotive Applications"" for a mathematic
        params.beta.prompt = "Bulk modulus:";
        params.assemblyName.value = "Spring";
        params.assemblyName.prompt = "Assembly name:"
-   blk = set_block_mask (blk, params, "A hydraulic cylinder is fed through a variable-area control valve, producing an axial piston force which compresses a linear spring....
-...
-inputs                                              outputs...
-A = valve flow area                         p = valve and piston pressure vector...
-p1 = supply pressure                       x = piston displacement...
-                                                       qin = input flow rate...
-...
-see ""Using Simulink and Stateflow in Automotive Applications"" for a mathematical derivation of the subsystem operation.");
+   blk = set_block_mask (blk, params, "A hydraulic cylinder is fed through a variable-area control valve, producing an axial piston force which compresses a linear spring.\n\ninputs                                              outputs\nA = valve flow area                         p = valve and piston pressure vector\np1 = supply pressure                       x = piston displacement\n                                                       qin = input flow rate\n\nsee ""Using Simulink and Stateflow in Automotive Applications"" for a mathematical derivation of the subsystem operation.");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");

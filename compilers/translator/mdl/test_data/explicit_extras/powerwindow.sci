@@ -98,13 +98,13 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         [// ZeroCross = "1";
-         // SampleTime = "1";
-         // OutputDataType = "auto";
-         // StatesWhenEnabling = "inherit";
-         // TriggerType = "rising";
-         // SampleTimeType = "triggered";
-         // ShowOutputPort = "1"];
+         ["// ZeroCross = ""1""";
+         "// SampleTime = ""1""";
+         "// OutputDataType = ""auto""";
+         "// StatesWhenEnabling = ""inherit""";
+         "// TriggerType = ""rising""";
+         "// SampleTimeType = ""triggered""";
+         "// ShowOutputPort = ""1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -147,7 +147,7 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// FunctionName = "sf_sfun"];
+         ["// FunctionName = ""sf_sfun"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -595,8 +595,8 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "CombinatorialLogic");
    ctx = ...
-         [// SampleTime = "-1";
-         // TruthTable = "[1 0 0;0 0 1;0 1 0;1 0 0]"];
+         ["// SampleTime = ""-1""";
+         "// TruthTable = ""[1 0 0;0 0 1;0 1 0;1 0 0]"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -622,8 +622,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "driver...
-neutral, up, down map");
+   blk = set_block_ident (blk, "driver\nneutral, up, down map");
    blk = set_block_origin (blk, [180, 227]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -717,8 +716,8 @@ neutral, up, down map");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "CombinatorialLogic");
    ctx = ...
-         [// SampleTime = "-1";
-         // TruthTable = "[1 0 0;0 0 1;0 1 0;1 0 0]"];
+         ["// SampleTime = ""-1""";
+         "// TruthTable = ""[1 0 0;0 0 1;0 1 0;1 0 0]"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -744,8 +743,7 @@ neutral, up, down map");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "passenger...
-neutral, up, down map");
+   blk = set_block_ident (blk, "passenger\nneutral, up, down map");
    blk = set_block_origin (blk, [180, 292]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -795,8 +793,7 @@ neutral, up, down map");
        params.per = "_final_simulation_time";
        params.N = "15";
        params.heritance = "1";
-       params.nom = "window...
-command";
+       params.nom = "window\ncommand";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0.745098, 0.745098, 0.745098]);
@@ -805,8 +802,7 @@ command";
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "window...
-command");
+   blk = set_block_ident (blk, "window\ncommand");
    blk = set_block_origin (blk, [455, 191]);
    blk = set_block_size (blk, [30, 32]);
    blk = set_block_theta (blk, 0);
@@ -848,11 +844,11 @@ command");
 
 endfunction;
 powerwindow = subsystem_0 ();
-powerwindow = set_final_time (powerwindow, "inf");
-tol = [ "auto"; "1e-3"; "auto"; "inf"; "0"; "FixedStepDiscrete"; "auto" ];
+powerwindow = set_final_time (powerwindow, "%inf");
+tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
 powerwindow = set_solver_parameters (powerwindow, tol);
 wks = ...
-      ["_final_simulation_time = inf"];
+      ["_final_simulation_time = %inf"];
 powerwindow = set_model_workspace (powerwindow, wks);
 
 powerwindow = evaluate_model (powerwindow, %scicos_context);

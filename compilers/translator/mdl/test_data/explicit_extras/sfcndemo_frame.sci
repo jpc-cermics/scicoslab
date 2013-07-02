@@ -15,9 +15,9 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// Parameters = "wf,amp,freq,Ts,fs,namp,nfreq";
-         // SFunctionModules = "sfun_frmad_wrapper";
-         // FunctionName = "sfun_frmad"];
+         ["// Parameters = ""wf,amp,freq,Ts,fs,namp,nfreq""";
+         "// SFunctionModules = ""sfun_frmad_wrapper""";
+         "// FunctionName = ""sfun_frmad"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -90,9 +90,9 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// Parameters = "1,ds";
-         // SFunctionModules = "sfun_frmdft_wrapper";
-         // FunctionName = "sfun_frmdft"];
+         ["// Parameters = ""1,ds""";
+         "// SFunctionModules = ""sfun_frmdft_wrapper""";
+         "// FunctionName = ""sfun_frmdft"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -175,9 +175,9 @@ function scsm = subsystem_3 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// Parameters = "2,256";
-         // SFunctionModules = "sfun_frmdft_wrapper";
-         // FunctionName = "sfun_frmdft"];
+         ["// Parameters = ""2,256""";
+         "// SFunctionModules = ""sfun_frmdft_wrapper""";
+         "// FunctionName = ""sfun_frmdft"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -348,8 +348,8 @@ function scsm = subsystem_12 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// SFunctionModules = "sfun_frmunbuff_wrapper";
-         // FunctionName = "sfun_frmunbuff"];
+         ["// SFunctionModules = ""sfun_frmunbuff_wrapper""";
+         "// FunctionName = ""sfun_frmunbuff"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -432,8 +432,8 @@ function scsm = subsystem_13 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// SFunctionModules = "sfun_frmunbuff_wrapper";
-         // FunctionName = "sfun_frmunbuff"];
+         ["// SFunctionModules = ""sfun_frmunbuff_wrapper""";
+         "// FunctionName = ""sfun_frmunbuff"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -492,9 +492,7 @@ function scsm = subsystem_14 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [598, 415, 788, 541]);
-   scsm = set_diagram_name (scsm, "Zero out...
-Noise Coefficients...
-in Frequency Domain");
+   scsm = set_diagram_name (scsm, "Zero out\nNoise Coefficients\nin Frequency Domain");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -508,8 +506,7 @@ in Frequency Domain");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "noisy...
-coef");
+   blk = set_block_ident (blk, "noisy\ncoef");
    blk = set_block_origin (blk, [35, 29]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -531,7 +528,7 @@ coef");
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -555,8 +552,7 @@ coef");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "clean...
-coef");
+   blk = set_block_ident (blk, "clean\ncoef");
    blk = set_block_origin (blk, [135, 34]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -613,8 +609,7 @@ function scsm = subsystem_0 ()
        params.namp.prompt = "Noise amplitude for simulation";
        params.nfreq.value = "80";
        params.nfreq.prompt = "Noise frequency for simulation"
-   blk = set_block_mask (blk, params, "During simulation, produces a constant or sinusoidal frame-based signal with additive sinusoidal noise. Multi-channel sinusoidal signals can be produced by giving a vector of frequncies or amplitudes. The same noise is added to all channels....
-");
+   blk = set_block_mask (blk, params, "During simulation, produces a constant or sinusoidal frame-based signal with additive sinusoidal noise. Multi-channel sinusoidal signals can be produced by giving a vector of frequncies or amplitudes. The same noise is added to all channels.\n");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_super_block ();
@@ -622,7 +617,7 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// FunctionName = "sfun_frmda"];
+         ["// FunctionName = ""sfun_frmda"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -683,13 +678,13 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Selector");
    ctx = ...
-         [// SampleTime = "-1";
-         // IndexMode = "One-based";
-         // OutputSizes = "1";
-         // InputPortWidth = "-1";
-         // NumberOfDimensions = "2";
-         // IndexOptions = "Index vector (dialog),Select all";
-         // Indices = "1:64,-1"];
+         ["// SampleTime = ""-1""";
+         "// IndexMode = ""One-based""";
+         "// OutputSizes = ""1""";
+         "// InputPortWidth = ""-1""";
+         "// NumberOfDimensions = ""2""";
+         "// IndexOptions = ""Index vector (dialog),Select all""";
+         "// Indices = ""1:64,-1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -715,8 +710,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Remove...
-trailing zeros");
+   blk = set_block_ident (blk, "Remove\ntrailing zeros");
    blk = set_block_origin (blk, [510, 524]);
    blk = set_block_size (blk, [50, 50]);
    blk = set_block_theta (blk, 0);
@@ -920,14 +914,14 @@ trailing zeros");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "SignalToWorkspace");
    ctx = ...
-         [// Save2DMode = "2-D array (concatenate along first dimension)";
-         // FixptAsFi = "0";
-         // SaveFormat = "Array";
-         // MaxDataPoints = "inf";
-         // Decimation = "1";
-         // VariableName = "simout";
-         // ZOrder = "-2";
-         // NumInputs = "1"];
+         ["// Save2DMode = ""2-D array (concatenate along first dimension)""";
+         "// FixptAsFi = ""0""";
+         "// SaveFormat = ""Array""";
+         "// MaxDataPoints = ""inf""";
+         "// Decimation = ""1""";
+         "// VariableName = ""simout""";
+         "// ZOrder = ""-2""";
+         "// NumInputs = ""1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -987,9 +981,7 @@ trailing zeros");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Zero out...
-Noise Coefficients...
-in Frequency Domain");
+   blk = set_block_ident (blk, "Zero out\nNoise Coefficients\nin Frequency Domain");
    blk = set_block_origin (blk, [240, 523]);
    blk = set_block_size (blk, [125, 52]);
    blk = set_block_theta (blk, 0);
@@ -1011,8 +1003,7 @@ in Frequency Domain");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [406, 693]);
    params = struct();
-       params.txt = "Removing sinusoidal noise from a multi-channel frame-based signal...
-(Requires Signal Processing Blockset)";
+       params.txt = "Removing sinusoidal noise from a multi-channel frame-based signal\n(Requires Signal Processing Blockset)";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1020,13 +1011,7 @@ in Frequency Domain");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [55, 417]);
    params = struct();
-       params.txt = "Simulation - ...
-During simulation, the A/D block produces ...
-a two-channel signal (each channel is a sinusoid)....
-Both channels are contaminated with additive...
-sinusoidal noise. The blocks between the A/D and D/A ...
-then remove the noise. The noisy and clean signals are...
-displayed on the scope.";
+       params.txt = "Simulation - \nDuring simulation, the A/D block produces \na two-channel signal (each channel is a sinusoid).\nBoth channels are contaminated with additive\nsinusoidal noise. The blocks between the A/D and D/A \nthen remove the noise. The noisy and clean signals are\ndisplayed on the scope.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1034,12 +1019,7 @@ displayed on the scope.";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [430, 422]);
    params = struct();
-       params.txt = "Code generation - ...
-When code is generated for this model, the resulting C file...
-will contain place-holders for the A/D, D/A, DFT, and IDFT blocks....
-This code is simply meant to illustrate how users can implement ...
-actual A/D and D/A blocks through a combination of S-functions and...
-TLC files.";
+       params.txt = "Code generation - \nWhen code is generated for this model, the resulting C file\nwill contain place-holders for the A/D, D/A, DFT, and IDFT blocks.\nThis code is simply meant to illustrate how users can implement \nactual A/D and D/A blocks through a combination of S-functions and\nTLC files.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1060,8 +1040,7 @@ tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
 sfcndemo_frame = set_solver_parameters (sfcndemo_frame, tol);
 wks = ...
       ["_final_simulation_time = 1";
-      "a = ones(1, 256);a(96: 110) = zeros(1, 15);a(148: 162) = zeros(1, 15);a = [a'', ......
-                                                                    a'']"];
+      "a = ones(1, 256);a(96: 110) = zeros(1, 15);a(148: 162) = zeros(1, 15);\na = [a'',a'']"];
 sfcndemo_frame = set_model_workspace (sfcndemo_frame, wks);
 
 sfcndemo_frame = evaluate_model (sfcndemo_frame, %scicos_context);

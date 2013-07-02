@@ -113,8 +113,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete...
-Transfer Fcn");
+   blk = set_block_ident (blk, "Discrete\nTransfer Fcn");
    blk = set_block_origin (blk, [205, 352]);
    blk = set_block_size (blk, [60, 36]);
    blk = set_block_theta (blk, 0);
@@ -174,8 +173,7 @@ Transfer Fcn");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete...
-Transfer Fcn1");
+   blk = set_block_ident (blk, "Discrete\nTransfer Fcn1");
    blk = set_block_origin (blk, [200, 220]);
    blk = set_block_size (blk, [90, 40]);
    blk = set_block_theta (blk, 0);
@@ -235,8 +233,7 @@ Transfer Fcn1");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete...
-Transfer Fcn2");
+   blk = set_block_ident (blk, "Discrete\nTransfer Fcn2");
    blk = set_block_origin (blk, [200, 93]);
    blk = set_block_size (blk, [100, 44]);
    blk = set_block_theta (blk, 0);

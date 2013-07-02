@@ -9,8 +9,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
-   scsm = set_diagram_name (scsm, " Subsystem...
-definitions");
+   scsm = set_diagram_name (scsm, " Subsystem\ndefinitions");
 
 endfunction;
 
@@ -61,7 +60,7 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// FunctionName = "sf_sfun"];
+         ["// FunctionName = ""sf_sfun"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -161,7 +160,7 @@ function scsm = subsystem_3 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// FunctionName = "sf_sfun"];
+         ["// FunctionName = ""sf_sfun"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -245,13 +244,13 @@ function scsm = subsystem_4 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         [// ZeroCross = "1";
-         // SampleTime = "1";
-         // OutputDataType = "auto";
-         // StatesWhenEnabling = "held";
-         // TriggerType = "function-call";
-         // SampleTimeType = "periodic";
-         // ShowOutputPort = "0"];
+         ["// ZeroCross = ""1""";
+         "// SampleTime = ""1""";
+         "// OutputDataType = ""auto""";
+         "// StatesWhenEnabling = ""held""";
+         "// TriggerType = ""function-call""";
+         "// SampleTimeType = ""periodic""";
+         "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -340,13 +339,13 @@ function scsm = subsystem_5 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         [// ZeroCross = "1";
-         // SampleTime = "1";
-         // OutputDataType = "auto";
-         // StatesWhenEnabling = "held";
-         // TriggerType = "function-call";
-         // SampleTimeType = "periodic";
-         // ShowOutputPort = "0"];
+         ["// ZeroCross = ""1""";
+         "// SampleTime = ""1""";
+         "// OutputDataType = ""auto""";
+         "// StatesWhenEnabling = ""held""";
+         "// TriggerType = ""function-call""";
+         "// SampleTimeType = ""periodic""";
+         "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -364,7 +363,7 @@ function scsm = subsystem_5 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -450,13 +449,13 @@ function scsm = subsystem_6 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         [// ZeroCross = "1";
-         // SampleTime = "1";
-         // OutputDataType = "auto";
-         // StatesWhenEnabling = "held";
-         // TriggerType = "function-call";
-         // SampleTimeType = "periodic";
-         // ShowOutputPort = "0"];
+         ["// ZeroCross = ""1""";
+         "// SampleTime = ""1""";
+         "// OutputDataType = ""auto""";
+         "// StatesWhenEnabling = ""held""";
+         "// TriggerType = ""function-call""";
+         "// SampleTimeType = ""periodic""";
+         "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -540,13 +539,13 @@ function scsm = subsystem_7 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         [// ZeroCross = "1";
-         // SampleTime = "1";
-         // OutputDataType = "auto";
-         // StatesWhenEnabling = "held";
-         // TriggerType = "function-call";
-         // SampleTimeType = "periodic";
-         // ShowOutputPort = "0"];
+         ["// ZeroCross = ""1""";
+         "// SampleTime = ""1""";
+         "// OutputDataType = ""auto""";
+         "// StatesWhenEnabling = ""held""";
+         "// TriggerType = ""function-call""";
+         "// SampleTimeType = ""periodic""";
+         "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -730,14 +729,14 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DiscretePulseGenerator");
    ctx = ...
-         [// VectorParams1D = "1";
-         // SampleTime = "1";
-         // TimeSource = "Use simulation time";
-         // PulseType = "Sample based";
-         // PhaseDelay = "0";
-         // PulseWidth = "5";
-         // Amplitude = "1";
-         // Period = "10"];
+         ["// VectorParams1D = ""1""";
+         "// SampleTime = ""1""";
+         "// TimeSource = ""Use simulation time""";
+         "// PulseType = ""Sample based""";
+         "// PhaseDelay = ""0""";
+         "// PulseWidth = ""5""";
+         "// Amplitude = ""1""";
+         "// Period = ""10"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -754,8 +753,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Pulse...
-Generator");
+   blk = set_block_ident (blk, "Pulse\nGenerator");
    blk = set_block_origin (blk, [70, 613]);
    blk = set_block_size (blk, [30, 32]);
    blk = set_block_theta (blk, 0);
@@ -765,14 +763,14 @@ Generator");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DiscretePulseGenerator");
    ctx = ...
-         [// VectorParams1D = "1";
-         // SampleTime = "1";
-         // TimeSource = "Use simulation time";
-         // PulseType = "Sample based";
-         // PhaseDelay = "0";
-         // PulseWidth = "5";
-         // Amplitude = "1";
-         // Period = "10"];
+         ["// VectorParams1D = ""1""";
+         "// SampleTime = ""1""";
+         "// TimeSource = ""Use simulation time""";
+         "// PulseType = ""Sample based""";
+         "// PhaseDelay = ""0""";
+         "// PulseWidth = ""5""";
+         "// Amplitude = ""1""";
+         "// Period = ""10"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -789,8 +787,7 @@ Generator");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Pulse...
-Generator1");
+   blk = set_block_ident (blk, "Pulse\nGenerator1");
    blk = set_block_origin (blk, [70, 218]);
    blk = set_block_size (blk, [30, 32]);
    blk = set_block_theta (blk, 0);
@@ -1012,13 +1009,7 @@ Generator1");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [30, 735]);
    params = struct();
-       params.txt = "Branching of function-call signals...
-...
-The Stateflow chart below initiates a periodic function-call signal with a period of 1...
-during the time interval when its input signal ''u'' is 1. For every function-call...
-invocation, the subsystem ''f'' executes before the subsystem ''g''. This execution...
-order is a result of the data dependency caused by signal  ''a'', which originates ...
-at ''f'' and terminates at ''g''.   ";
+       params.txt = "Branching of function-call signals\n\nThe Stateflow chart below initiates a periodic function-call signal with a period of 1\nduring the time interval when its input signal ''u'' is 1. For every function-call\ninvocation, the subsystem ''f'' executes before the subsystem ''g''. This execution\norder is a result of the data dependency caused by signal  ''a'', which originates \nat ''f'' and terminates at ''g''.   ";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1026,17 +1017,7 @@ at ''f'' and terminates at ''g''.   ";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [25, 360]);
    params = struct();
-       params.txt = "The Stateflow chart below initiates a periodic function-call signal with a period of 1 during the ...
-time interval when its input signal ''u'' is 1. There appears to be a cycle in terms of the data ...
-dependencies between ''f1'' and ''g1''. However, for each function-call invocation, the subsystem ...
-''f1'' executes before the subsystem ''g1''. This execution order is a result of f turning on the ...
-''Latch input for feedback signals of function-call subsystem outputs'' parameter on the Inport ...
-block of subsystem ''f''. Turning on this option ensures that the data dependency caused by ...
-signal ''b'' is ignored. Consequently, subsystem ''f1'' uses the ''g1'' output computed at the ...
-previous time step.  ...
-...
-Note that setting the ''Latch input for feedback signals of function-call subsystem outputs'' ...
-to ''Off'' in the Inport block of subsystem ''f1'' results in a data-dependency violation error.";
+       params.txt = "The Stateflow chart below initiates a periodic function-call signal with a period of 1 during the \ntime interval when its input signal ''u'' is 1. There appears to be a cycle in terms of the data \ndependencies between ''f1'' and ''g1''. However, for each function-call invocation, the subsystem \n''f1'' executes before the subsystem ''g1''. This execution order is a result of f turning on the \n''Latch input for feedback signals of function-call subsystem outputs'' parameter on the Inport \nblock of subsystem ''f''. Turning on this option ensures that the data dependency caused by \nsignal ''b'' is ignored. Consequently, subsystem ''f1'' uses the ''g1'' output computed at the \nprevious time step.  \n\nNote that setting the ''Latch input for feedback signals of function-call subsystem outputs'' \nto ''Off'' in the Inport block of subsystem ''f1'' results in a data-dependency violation error.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

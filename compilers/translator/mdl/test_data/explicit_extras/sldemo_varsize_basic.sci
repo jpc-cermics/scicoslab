@@ -13,15 +13,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [20, 171]);
    params = struct();
-       params.txt = "This demonstration shows how signals may be grouped and ungrouped while...
-retaining their names.  In this demonstration, 5 signals are created and labelled...
-appropriately.  These signals are then mux''d together to create a bus of signals....
-This bus of signals is then fed into the Bus Selector block.  Inside of the Bus ...
-Selector block, the Pulse and Chirp signals are chosen to be output from the ...
-original signal bus....
-...
-It is possible to place a nest signal buses and then still retrieve the original signal...
-with its label.";
+       params.txt = "This demonstration shows how signals may be grouped and ungrouped while\nretaining their names.  In this demonstration, 5 signals are created and labelled\nappropriately.  These signals are then mux''d together to create a bus of signals.\nThis bus of signals is then fed into the Bus Selector block.  Inside of the Bus \nSelector block, the Pulse and Chirp signals are chosen to be output from the \noriginal signal bus.\n\nIt is possible to place a nest signal buses and then still retrieve the original signal\nwith its label.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -90,8 +82,8 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "BusSelector");
    ctx = ...
-         [// OutputSignals = "a,b";
-         // OutputAsBus = "0"];
+         ["// OutputSignals = ""a,b""";
+         "// OutputAsBus = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -183,8 +175,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Compare...
-To Zero");
+   blk = set_block_ident (blk, "Compare\nTo Zero");
    blk = set_block_origin (blk, [640, 339]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -194,8 +185,8 @@ To Zero");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "ComplexToRealImag");
    ctx = ...
-         [// SampleTime = "-1";
-         // Output = "Real and imag"];
+         ["// SampleTime = ""-1""";
+         "// Output = ""Real and imag"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -228,8 +219,7 @@ To Zero");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Complex to...
-Real-Imag");
+   blk = set_block_ident (blk, "Complex to\nReal-Imag");
    blk = set_block_origin (blk, [340, 157]);
    blk = set_block_size (blk, [55, 44]);
    blk = set_block_theta (blk, 0);
@@ -393,8 +383,7 @@ Real-Imag");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Math...
-Function");
+   blk = set_block_ident (blk, "Math\nFunction");
    blk = set_block_origin (blk, [460, 194]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -410,8 +399,7 @@ Function");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Math...
-Function1");
+   blk = set_block_ident (blk, "Math\nFunction1");
    blk = set_block_origin (blk, [460, 129]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -435,16 +423,16 @@ Function1");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Probe");
    ctx = ...
-         [// ProbeFrameDataType = "double";
-         // ProbeSignalDimensions = "1";
-         // ProbeComplexityDataType = "double";
-         // ProbeComplexSignal = "0";
-         // ProbeSampleTime = "0";
-         // ProbeDimensionsDataType = "double";
-         // ProbeSampleTimeDataType = "double";
-         // ProbeWidth = "0";
-         // ProbeWidthDataType = "double";
-         // ProbeFramedSignal = "0"];
+         ["// ProbeFrameDataType = ""double""";
+         "// ProbeSignalDimensions = ""1""";
+         "// ProbeComplexityDataType = ""double""";
+         "// ProbeComplexSignal = ""0""";
+         "// ProbeSampleTime = ""0""";
+         "// ProbeDimensionsDataType = ""double""";
+         "// ProbeSampleTimeDataType = ""double""";
+         "// ProbeWidth = ""0""";
+         "// ProbeWidthDataType = ""double""";
+         "// ProbeFramedSignal = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -480,14 +468,14 @@ Function1");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DiscretePulseGenerator");
    ctx = ...
-         [// VectorParams1D = "1";
-         // SampleTime = "1";
-         // TimeSource = "Use simulation time";
-         // PulseType = "Sample based";
-         // PhaseDelay = "0";
-         // PulseWidth = "2";
-         // Amplitude = "1";
-         // Period = "4"];
+         ["// VectorParams1D = ""1""";
+         "// SampleTime = ""1""";
+         "// TimeSource = ""Use simulation time""";
+         "// PulseType = ""Sample based""";
+         "// PhaseDelay = ""0""";
+         "// PulseWidth = ""2""";
+         "// Amplitude = ""1""";
+         "// Period = ""4"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -504,8 +492,7 @@ Function1");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Pulse...
-Generator");
+   blk = set_block_ident (blk, "Pulse\nGenerator");
    blk = set_block_origin (blk, [35, 418]);
    blk = set_block_size (blk, [45, 32]);
    blk = set_block_theta (blk, 0);
@@ -515,14 +502,14 @@ Generator");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DiscretePulseGenerator");
    ctx = ...
-         [// VectorParams1D = "1";
-         // SampleTime = "1";
-         // TimeSource = "Use simulation time";
-         // PulseType = "Sample based";
-         // PhaseDelay = "0";
-         // PulseWidth = "2";
-         // Amplitude = "1";
-         // Period = "4"];
+         ["// VectorParams1D = ""1""";
+         "// SampleTime = ""1""";
+         "// TimeSource = ""Use simulation time""";
+         "// PulseType = ""Sample based""";
+         "// PhaseDelay = ""0""";
+         "// PulseWidth = ""2""";
+         "// Amplitude = ""1""";
+         "// Period = ""4"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -539,8 +526,7 @@ Generator");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Pulse...
-Generator1");
+   blk = set_block_ident (blk, "Pulse\nGenerator1");
    blk = set_block_origin (blk, [35, 143]);
    blk = set_block_size (blk, [45, 32]);
    blk = set_block_theta (blk, 0);
@@ -550,9 +536,9 @@ Generator1");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "RealImagToComplex");
    ctx = ...
-         [// SampleTime = "-1";
-         // Input = "Real and imag";
-         // ConstantPart = "0"];
+         ["// SampleTime = ""-1""";
+         "// Input = ""Real and imag""";
+         "// ConstantPart = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -587,8 +573,7 @@ Generator1");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Real-Imag to...
-Complex");
+   blk = set_block_ident (blk, "Real-Imag to\nComplex");
    blk = set_block_origin (blk, [570, 167]);
    blk = set_block_size (blk, [30, 29]);
    blk = set_block_theta (blk, 0);
@@ -674,13 +659,13 @@ Complex");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Selector");
    ctx = ...
-         [// SampleTime = "-1";
-         // IndexMode = "One-based";
-         // OutputSizes = "1,1";
-         // InputPortWidth = "3";
-         // NumberOfDimensions = "2";
-         // IndexOptions = "Starting and ending indices (port),Starting and ending indices (port)";
-         // Indices = "[1 3],1"];
+         ["// SampleTime = ""-1""";
+         "// IndexMode = ""One-based""";
+         "// OutputSizes = ""1,1""";
+         "// InputPortWidth = ""3""";
+         "// NumberOfDimensions = ""2""";
+         "// IndexOptions = ""Starting and ending indices (port),Starting and ending indices (port)""";
+         "// Indices = ""[1 3],1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -732,7 +717,7 @@ Complex");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -786,7 +771,7 @@ Complex");
    [scsm, block_tag30] = add_block (scsm, blk);
    blk = instantiate_block ("TOWS_c");
    params = struct();
-       params.nz = "inf";
+       params.nz = "%inf";
        params.varnam = "simout";
        params.herit = "1";
    blk = set_block_parameters (blk, params);
@@ -804,7 +789,7 @@ Complex");
    [scsm, block_tag31] = add_block (scsm, blk);
    blk = instantiate_block ("TOWS_c");
    params = struct();
-       params.nz = "inf";
+       params.nz = "%inf";
        params.varnam = "simout1";
        params.herit = "1";
    blk = set_block_parameters (blk, params);
@@ -825,9 +810,9 @@ Complex");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Concatenate");
    ctx = ...
-         [// Mode = "Multidimensional array";
-         // ConcatenateDimension = "1";
-         // NumInputs = "2"];
+         ["// Mode = ""Multidimensional array""";
+         "// ConcatenateDimension = ""1""";
+         "// NumInputs = ""2"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -862,8 +847,7 @@ Complex");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Vector...
-Concatenate");
+   blk = set_block_ident (blk, "Vector\nConcatenate");
    blk = set_block_origin (blk, [440, 415]);
    blk = set_block_size (blk, [5, 38]);
    blk = set_block_theta (blk, 0);
@@ -873,8 +857,8 @@ Concatenate");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Width");
    ctx = ...
-         [// DataType = "double";
-         // OutDataTypeMode = "Choose intrinsic data type"];
+         ["// DataType = ""double""";
+         "// OutDataTypeMode = ""Choose intrinsic data type"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();

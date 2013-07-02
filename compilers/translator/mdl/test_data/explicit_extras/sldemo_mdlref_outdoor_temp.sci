@@ -32,8 +32,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Avg Outdoor...
-Temp");
+   blk = set_block_ident (blk, "Avg Outdoor\nTemp");
    blk = set_block_origin (blk, [55, 126]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -41,7 +40,7 @@ Temp");
    blk = instantiate_block ("GENSIN_f");
    params = struct();
        params.M = "15";
-       params.F = "2 * pi / (24 * 3600)";
+       params.F = "2 * %pi / (24 * 3600)";
        params.P = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -51,8 +50,7 @@ Temp");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Daily Temp...
-Variation");
+   blk = set_block_ident (blk, "Daily Temp\nVariation");
    blk = set_block_origin (blk, [55, 66]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -62,7 +60,7 @@ Variation");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "ModelReference");
    ctx = ...
-         [// SimulationMode = "Accelerator"];
+         ["// SimulationMode = ""Accelerator"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -110,7 +108,7 @@ Variation");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);

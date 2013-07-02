@@ -83,7 +83,7 @@ function scsm = subsystem_2 ()
    [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(1 / Rp)";
+       params.gain = "diag(1/Rp)";
        params.over = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -160,8 +160,7 @@ function scsm = subsystem_2 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Insolation to ...
-current gain");
+   blk = set_block_ident (blk, "Insolation to \ncurrent gain");
    blk = set_block_origin (blk, [115, 165]);
    blk = set_block_size (blk, [45, 32]);
    blk = set_block_theta (blk, 0);
@@ -221,7 +220,7 @@ current gain");
    [scsm, block_tag15] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -254,7 +253,7 @@ current gain");
    [scsm, block_tag17] = add_block (scsm, blk);
    blk = instantiate_block ("SATURATION");
    params = struct();
-       params.maxp = "inf";
+       params.maxp = "%inf";
        params.minp = "0";
        params.zeroc = "1";
    blk = set_block_parameters (blk, params);
@@ -273,7 +272,7 @@ current gain");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[-1,+1]";
+       params.sgn = "[ -1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -290,7 +289,7 @@ current gain");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -307,7 +306,7 @@ current gain");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[-1,+1]";
+       params.sgn = "[ -1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -324,7 +323,7 @@ current gain");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -507,7 +506,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[-1,+1]";
+       params.sgn = "[ -1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -658,13 +657,13 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Repeating Sequence Stair");
    ctx = ...
-         [// ConRadixGroup = "Best Precision: Vector-wise";
-         // OutDataType = "float(''double'')";
-         // OutputDataTypeScalingMode = "Specify via dialog";
-         // OutScaling = "2^-12";
-         // OutValues = "[200 400 600 800 1000].''";
-         // tsamp = "1";
-         // LockScale = "0"];
+         ["// ConRadixGroup = ""Best Precision: Vector-wise""";
+         "// OutDataType = ""float(''''double'''')""";
+         "// OutputDataTypeScalingMode = ""Specify via dialog""";
+         "// OutScaling = ""2^-12""";
+         "// OutValues = ""[200 400 600 800 1000].''''""";
+         "// tsamp = ""1""";
+         "// LockScale = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -783,31 +782,7 @@ function scsm = subsystem_0 ()
        params.Diode.prompt = "By-pass diode?"
    blk = set_block_mask (blk, params, "PV module model based on module data-sheet parameters. This model has Vpv input, which is suitable for parallel connections of modules. Limitations: no temperature dependance, static model");
    ctx = ...
-         "% calculation of PV module parameters...
-% limitation: constant temperature...
-Ns = round(Voc / 0.61);% default number of cells in series...
-Vt = 26e-3;% thermal voltage...
-G = Isc / 1000;% irradiation to short-circuit current gain...
-Vmpc = Vr / Ns;% cell voltage at rated Pmax...
-Vocc = Voc / Ns;% cell open-circuit voltage...
-Rmpp = Vmpc / Ir;% cell load resistance at Pmax...
-%...
-Rp = 100 * Vocc / Isc;% initial value for Rp...
-Vdm = Vocc;% initial value for Vdm...
-%...
-% iterative solution for model parameters: Io, Rs, Rp...
-for ...
-  i = 1: 10...
-  %...
-  Idm = Isc - Ir - Vdm / Rp;% pn-junction (diode) current at MPP...
-  Io = (Isc - Vocc / Rp) / (exp(Vocc / Vt) - 1);% pn-junction reverse saturation current...
-  Vdm = Vt * log(Idm / Io + 1);% pn-junction (diode) voltage at MPP...
-  Rs = (Vdm - Vmpc) / Ir;% cell series resistance...
-  Rd = (Rmpp - Rs) * Rp / (Rp - Rmpp + Rs);% diode incremental resistance at MPP...
-  Idm = Vt / Rd;% diode current at MPP based on incremental resistance...
-  Rp = Vdm / (Isc - Ir - Idm);% cell parallel resistance...
-  %...
-endfor";
+         " // calculation of PV module parameters\n // limitation: constant temperature\nNs = round(Voc / 0.61); // default number of cells in series\nVt = 26e-3; // thermal voltage\nG = Isc / 1000; // irradiation to short-circuit current gain\nVmpc = Vr / Ns; // cell voltage at rated Pmax\nVocc = Voc / Ns; // cell open-circuit voltage\nRmpp = Vmpc / Ir; // cell load resistance at Pmax\n //\nRp = 100 * Vocc / Isc; // initial value for Rp\nVdm = Vocc; // initial value for Vdm\n //\n // iterative solution for model parameters: Io, Rs, Rp\nfor \n  i = 1: 10\n   //\n  Idm = Isc - Ir - Vdm / Rp; // pn-junction (diode) current at MPP\n  Io = (Isc - Vocc / Rp) / (exp(Vocc / Vt) - 1);\n   // pn-junction reverse saturation current\n  Vdm = Vt * log(Idm / Io + 1); // pn-junction (diode) voltage at MPP\n  Rs = (Vdm - Vmpc) / Ir; // cell series resistance\n  Rd = (Rmpp - Rs) * Rp / (Rp - Rmpp + Rs);\n   // diode incremental resistance at MPP\n  Idm = Vt / Rd; // diode current at MPP based on incremental resistance\n  Rp = Vdm / (Isc - Ir - Idm); // cell parallel resistance\n   //\nend";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag4] = add_block (scsm, blk);
@@ -862,8 +837,7 @@ endfor";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [236, 151]);
    params = struct();
-       params.txt = "ECEN2060...
-PV Module Characteristics";
+       params.txt = "ECEN2060\nPV Module Characteristics";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

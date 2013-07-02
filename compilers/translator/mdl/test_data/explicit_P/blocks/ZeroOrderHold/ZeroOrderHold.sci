@@ -140,8 +140,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Zero-Order...
-Hold");
+   blk = set_block_ident (blk, "Zero-Order\nHold");
    blk = set_block_origin (blk, [200, 219]);
    blk = set_block_size (blk, [35, 30]);
    blk = set_block_theta (blk, 0);
@@ -200,8 +199,7 @@ Hold");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Zero-Order...
-Hold1");
+   blk = set_block_ident (blk, "Zero-Order\nHold1");
    blk = set_block_origin (blk, [200, 124]);
    blk = set_block_size (blk, [35, 30]);
    blk = set_block_theta (blk, 0);

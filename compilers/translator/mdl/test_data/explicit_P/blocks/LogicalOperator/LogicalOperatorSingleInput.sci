@@ -366,8 +366,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Logical...
-Operator");
+   blk = set_block_ident (blk, "Logical\nOperator");
    blk = set_block_origin (blk, [175, 673]);
    blk = set_block_size (blk, [30, 32]);
    blk = set_block_theta (blk, 0);
@@ -386,8 +385,7 @@ Operator");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Logical...
-Operator1");
+   blk = set_block_ident (blk, "Logical\nOperator1");
    blk = set_block_origin (blk, [175, 608]);
    blk = set_block_size (blk, [30, 32]);
    blk = set_block_theta (blk, 0);
@@ -406,8 +404,7 @@ Operator1");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Logical...
-Operator2");
+   blk = set_block_ident (blk, "Logical\nOperator2");
    blk = set_block_origin (blk, [175, 538]);
    blk = set_block_size (blk, [30, 32]);
    blk = set_block_theta (blk, 0);
@@ -426,8 +423,7 @@ Operator2");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Logical...
-Operator3");
+   blk = set_block_ident (blk, "Logical\nOperator3");
    blk = set_block_origin (blk, [175, 468]);
    blk = set_block_size (blk, [30, 32]);
    blk = set_block_theta (blk, 0);
@@ -446,8 +442,7 @@ Operator3");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Logical...
-Operator4");
+   blk = set_block_ident (blk, "Logical\nOperator4");
    blk = set_block_origin (blk, [180, 383]);
    blk = set_block_size (blk, [30, 32]);
    blk = set_block_theta (blk, 0);
@@ -466,8 +461,7 @@ Operator4");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Logical...
-Operator5");
+   blk = set_block_ident (blk, "Logical\nOperator5");
    blk = set_block_origin (blk, [180, 303]);
    blk = set_block_size (blk, [30, 32]);
    blk = set_block_theta (blk, 0);
@@ -486,8 +480,7 @@ Operator5");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Logical...
-Operator6");
+   blk = set_block_ident (blk, "Logical\nOperator6");
    blk = set_block_origin (blk, [180, 228]);
    blk = set_block_size (blk, [30, 32]);
    blk = set_block_theta (blk, 0);
@@ -506,8 +499,7 @@ Operator6");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Logical...
-Operator7");
+   blk = set_block_ident (blk, "Logical\nOperator7");
    blk = set_block_origin (blk, [180, 148]);
    blk = set_block_size (blk, [30, 32]);
    blk = set_block_theta (blk, 0);
@@ -526,8 +518,7 @@ Operator7");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Logical...
-Operator8");
+   blk = set_block_ident (blk, "Logical\nOperator8");
    blk = set_block_origin (blk, [180, 63]);
    blk = set_block_size (blk, [30, 32]);
    blk = set_block_theta (blk, 0);

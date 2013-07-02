@@ -156,8 +156,8 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Rounding");
    ctx = ...
-         [// SampleTime = "-1";
-         // Operator = "floor"];
+         ["// SampleTime = ""-1""";
+         "// Operator = ""floor"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -183,8 +183,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Rounding...
-Function");
+   blk = set_block_ident (blk, "Rounding\nFunction");
    blk = set_block_origin (blk, [240, 385]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -194,8 +193,8 @@ Function");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Rounding");
    ctx = ...
-         [// SampleTime = "-1";
-         // Operator = "ceil"];
+         ["// SampleTime = ""-1""";
+         "// Operator = ""ceil"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -221,8 +220,7 @@ Function");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Rounding...
-Function1");
+   blk = set_block_ident (blk, "Rounding\nFunction1");
    blk = set_block_origin (blk, [240, 270]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -232,8 +230,8 @@ Function1");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Rounding");
    ctx = ...
-         [// SampleTime = "-1";
-         // Operator = "round"];
+         ["// SampleTime = ""-1""";
+         "// Operator = ""round"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -259,8 +257,7 @@ Function1");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Rounding...
-Function2");
+   blk = set_block_ident (blk, "Rounding\nFunction2");
    blk = set_block_origin (blk, [240, 190]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -270,8 +267,8 @@ Function2");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Rounding");
    ctx = ...
-         [// SampleTime = "-1";
-         // Operator = "fix"];
+         ["// SampleTime = ""-1""";
+         "// Operator = ""fix"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -297,8 +294,7 @@ Function2");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Rounding...
-Function3");
+   blk = set_block_ident (blk, "Rounding\nFunction3");
    blk = set_block_origin (blk, [240, 55]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);

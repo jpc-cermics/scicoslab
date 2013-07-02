@@ -219,9 +219,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [14, 53]);
    params = struct();
-       params.txt = "Constant value should appear in the generated code as value 3...
-Notes should not be parsed nor appear in the generated code...
-Unused constant should be parsed but in the end should not appear in the generated code";
+       params.txt = "Constant value should appear in the generated code as value 3\nNotes should not be parsed nor appear in the generated code\nUnused constant should be parsed but in the end should not appear in the generated code";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

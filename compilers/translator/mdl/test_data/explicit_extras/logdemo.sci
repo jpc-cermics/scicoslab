@@ -159,7 +159,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -191,8 +191,7 @@ function scsm = subsystem_2 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [515, 58, 1006, 321]);
-   scsm = set_diagram_name (scsm, "Modulo-4...
-Counter");
+   scsm = set_diagram_name (scsm, "Modulo-4\nCounter");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -258,8 +257,7 @@ Counter");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "J-K...
-Flip-Flop1");
+   blk = set_block_ident (blk, "J-K\nFlip-Flop1");
    blk = set_block_origin (blk, [155, 80]);
    blk = set_block_size (blk, [45, 76]);
    blk = set_block_theta (blk, 0);
@@ -275,8 +273,7 @@ Flip-Flop1");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "J-K...
-Flip-Flop2");
+   blk = set_block_ident (blk, "J-K\nFlip-Flop2");
    blk = set_block_origin (blk, [325, 75]);
    blk = set_block_size (blk, [45, 76]);
    blk = set_block_theta (blk, 0);
@@ -322,8 +319,7 @@ Flip-Flop2");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "High-Order...
-Bit");
+   blk = set_block_ident (blk, "High-Order\nBit");
    blk = set_block_origin (blk, [420, 123]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -339,8 +335,7 @@ Bit");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Low-Order...
-Bit");
+   blk = set_block_ident (blk, "Low-Order\nBit");
    blk = set_block_origin (blk, [250, 98]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -362,8 +357,7 @@ Bit");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [244, 231]);
    params = struct();
-       params.txt = "This system outputs the binary sequence...
-00 01 10 11";
+       params.txt = "This system outputs the binary sequence\n00 01 10 11";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -536,8 +530,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Modulo-4...
-Counter");
+   blk = set_block_ident (blk, "Modulo-4\nCounter");
    blk = set_block_origin (blk, [170, 142]);
    blk = set_block_size (blk, [75, 56]);
    blk = set_block_theta (blk, 0);
@@ -581,10 +574,7 @@ Counter");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [351, 267]);
    params = struct();
-       params.txt = "This system takes the output of the Modulo-4 counter and...
-generates a 1/2 clock cycle width pulse on every fourth clock pulse....
-Effectively, it produces a pulse whenever both outputs of the ...
-Modulo-4 counter are equal to 1.";
+       params.txt = "This system takes the output of the Modulo-4 counter and\ngenerates a 1/2 clock cycle width pulse on every fourth clock pulse.\nEffectively, it produces a pulse whenever both outputs of the \nModulo-4 counter are equal to 1.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

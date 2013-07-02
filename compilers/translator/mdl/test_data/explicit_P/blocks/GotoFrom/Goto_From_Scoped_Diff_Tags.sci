@@ -93,8 +93,7 @@ function scsm = subsystem_2 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Goto Tag...
-Visibility");
+   blk = set_block_ident (blk, "Goto Tag\nVisibility");
    blk = set_block_origin (blk, [30, 117]);
    blk = set_block_size (blk, [31, 33]);
    blk = set_block_theta (blk, 0);
@@ -213,8 +212,7 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Goto Tag...
-Visibility");
+   blk = set_block_ident (blk, "Goto Tag\nVisibility");
    blk = set_block_origin (blk, [30, 101]);
    blk = set_block_size (blk, [31, 33]);
    blk = set_block_theta (blk, 0);
@@ -370,8 +368,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Goto Tag...
-Visibility");
+   blk = set_block_ident (blk, "Goto Tag\nVisibility");
    blk = set_block_origin (blk, [30, 124]);
    blk = set_block_size (blk, [31, 33]);
    blk = set_block_theta (blk, 0);

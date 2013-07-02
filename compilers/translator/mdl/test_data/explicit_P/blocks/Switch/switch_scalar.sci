@@ -379,8 +379,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [121, 549]);
    params = struct();
-       params.txt = "Treshold = 2...
-Criteria = u2 > Treshold";
+       params.txt = "Treshold = 2\nCriteria = u2 > Treshold";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -388,8 +387,7 @@ Criteria = u2 > Treshold";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [121, 339]);
    params = struct();
-       params.txt = "Treshold = 2...
-Criteria = u2 >= Treshold";
+       params.txt = "Treshold = 2\nCriteria = u2 >= Treshold";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -397,8 +395,7 @@ Criteria = u2 >= Treshold";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [121, 129]);
    params = struct();
-       params.txt = "Treshold = 2...
-Criteria = u2 ~= 0";
+       params.txt = "Treshold = 2\nCriteria = u2 ~= 0";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

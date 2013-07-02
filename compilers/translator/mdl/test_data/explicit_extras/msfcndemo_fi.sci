@@ -90,7 +90,7 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "M-S-Function");
    ctx = ...
-         [// FunctionName = "msfcn_complex_multip_fi"];
+         ["// FunctionName = ""msfcn_complex_multip_fi"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -125,8 +125,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Elementwise Multiplication...
-of Complex Fixed-Point Data");
+   blk = set_block_ident (blk, "Elementwise Multiplication\nof Complex Fixed-Point Data");
    blk = set_block_origin (blk, [295, 202]);
    blk = set_block_size (blk, [135, 73]);
    blk = set_block_theta (blk, 0);
@@ -136,9 +135,9 @@ of Complex Fixed-Point Data");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "RealImagToComplex");
    ctx = ...
-         [// SampleTime = "-1";
-         // Input = "Real and imag";
-         // ConstantPart = "0"];
+         ["// SampleTime = ""-1""";
+         "// Input = ""Real and imag""";
+         "// ConstantPart = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -173,8 +172,7 @@ of Complex Fixed-Point Data");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Real-Imag to...
-Complex");
+   blk = set_block_ident (blk, "Real-Imag to\nComplex");
    blk = set_block_origin (blk, [180, 213]);
    blk = set_block_size (blk, [30, 91]);
    blk = set_block_theta (blk, 0);
@@ -184,9 +182,9 @@ Complex");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "RealImagToComplex");
    ctx = ...
-         [// SampleTime = "-1";
-         // Input = "Real and imag";
-         // ConstantPart = "0"];
+         ["// SampleTime = ""-1""";
+         "// Input = ""Real and imag""";
+         "// ConstantPart = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -221,8 +219,7 @@ Complex");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Real-Imag to...
-Complex1");
+   blk = set_block_ident (blk, "Real-Imag to\nComplex1");
    blk = set_block_origin (blk, [180, 78]);
    blk = set_block_size (blk, [30, 91]);
    blk = set_block_theta (blk, 0);
@@ -274,8 +271,7 @@ Complex1");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [370, 353]);
    params = struct();
-       params.txt = "Level-2 MATLAB file S-function Demo:...
-Fixed-Point M S-function";
+       params.txt = "Level-2 MATLAB file S-function Demo:\nFixed-Point M S-function";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

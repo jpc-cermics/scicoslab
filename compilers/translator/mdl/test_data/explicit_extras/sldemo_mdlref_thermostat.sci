@@ -84,8 +84,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Blower...
-switch");
+   blk = set_block_ident (blk, "Blower\nswitch");
    blk = set_block_origin (blk, [260, 101]);
    blk = set_block_size (blk, [30, 16]);
    blk = set_block_theta (blk, 0);

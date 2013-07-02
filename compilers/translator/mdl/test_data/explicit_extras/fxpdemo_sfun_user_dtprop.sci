@@ -104,7 +104,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -122,7 +122,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -140,7 +140,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -158,7 +158,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -178,7 +178,7 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// FunctionName = "sfun_user_fxp_dtprop"];
+         ["// FunctionName = ""sfun_user_fxp_dtprop"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -215,10 +215,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "DTProp...
-Third Input has Data Type...
-Need for Ideal Sum of First...
-Two Inputs");
+   blk = set_block_ident (blk, "DTProp\nThird Input has Data Type\nNeed for Ideal Sum of First\nTwo Inputs");
    blk = set_block_origin (blk, [190, 479]);
    blk = set_block_size (blk, [120, 44]);
    blk = set_block_theta (blk, 0);
@@ -228,7 +225,7 @@ Two Inputs");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// FunctionName = "sfun_user_fxp_dtprop"];
+         ["// FunctionName = ""sfun_user_fxp_dtprop"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -265,10 +262,7 @@ Two Inputs");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "DTProp...
-Third Input has Data Type...
-Need for Ideal Sum of First...
-Two Inputs1");
+   blk = set_block_ident (blk, "DTProp\nThird Input has Data Type\nNeed for Ideal Sum of First\nTwo Inputs1");
    blk = set_block_origin (blk, [190, 174]);
    blk = set_block_size (blk, [120, 44]);
    blk = set_block_theta (blk, 0);

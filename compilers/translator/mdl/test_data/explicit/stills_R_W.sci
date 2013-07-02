@@ -31,9 +31,7 @@ function scsm = subsystem_3 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [433, 403, 931, 703]);
-   scsm = set_diagram_name (scsm, "Generate Code ...
-& ...
-Create Project");
+   scsm = set_diagram_name (scsm, "Generate Code \n& \nCreate Project");
 
 endfunction;
 
@@ -109,16 +107,16 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Target Preferences");
    ctx = ...
-         [// SystemSampleTime = "-1";
-         // ShowPortLabels = "FromPortIcon";
-         // RTWMemSecDataConstants = "Inherit from model";
-         // UserDataPersistent = "1";
-         // RTWMemSecFuncInitTerm = "Inherit from model";
-         // RTWMemSecDataParameters = "Inherit from model";
-         // RTWMemSecDataInternal = "Inherit from model";
-         // FunctionWithSeparateData = "0";
-         // RTWMemSecFuncExecute = "Inherit from model";
-         // UserData = "DataTag0"];
+         ["// SystemSampleTime = ""-1""";
+         "// ShowPortLabels = ""FromPortIcon""";
+         "// RTWMemSecDataConstants = ""Inherit from model""";
+         "// UserDataPersistent = ""1""";
+         "// RTWMemSecFuncInitTerm = ""Inherit from model""";
+         "// RTWMemSecDataParameters = ""Inherit from model""";
+         "// RTWMemSecDataInternal = ""Inherit from model""";
+         "// FunctionWithSeparateData = ""0""";
+         "// RTWMemSecFuncExecute = ""Inherit from model""";
+         "// UserData = ""DataTag0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -153,15 +151,15 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "From RTDX");
    ctx = ...
-         [// channelNameStr = "inputimage";
-         // icMaskVar = "0";
-         // dims = "[65 309]";
-         // isHighSpeedRTDXUsed = "1";
-         // isChannelEnabled = "1";
-         // isBlocking = "1";
-         // isFrame = "0";
-         // Ts = "-1";
-         // dType = "uint8"];
+         ["// channelNameStr = ""inputimage""";
+         "// icMaskVar = ""0""";
+         "// dims = ""[65 309]""";
+         "// isHighSpeedRTDXUsed = ""1""";
+         "// isChannelEnabled = ""1""";
+         "// isBlocking = ""1""";
+         "// isFrame = ""0""";
+         "// Ts = ""-1""";
+         "// dType = ""uint8"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -190,9 +188,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Generate Code ...
-& ...
-Create Project");
+   blk = set_block_ident (blk, "Generate Code \n& \nCreate Project");
    blk = set_block_origin (blk, [85, 227]);
    blk = set_block_size (blk, [100, 42]);
    blk = set_block_theta (blk, 0);
@@ -219,10 +215,10 @@ Create Project");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Image Data Type Conversion");
    ctx = ...
-         [// isSigned = "1";
-         // outDT = "uint8";
-         // wordLen = "16";
-         // numFracBits = "0"];
+         ["// isSigned = ""1""";
+         "// outDT = ""uint8""";
+         "// wordLen = ""16""";
+         "// numFracBits = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -248,8 +244,7 @@ Create Project");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Image Data Type...
-Conversion");
+   blk = set_block_ident (blk, "Image Data Type\nConversion");
    blk = set_block_origin (blk, [235, 343]);
    blk = set_block_size (blk, [95, 30]);
    blk = set_block_theta (blk, 0);
@@ -304,9 +299,9 @@ Conversion");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "To RTDX");
    ctx = ...
-         [// channelNameStr = "outputimage";
-         // isChannelEnabled = "1";
-         // isBlocking = "1"];
+         ["// channelNameStr = ""outputimage""";
+         "// isChannelEnabled = ""1""";
+         "// isBlocking = ""1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -334,11 +329,11 @@ Conversion");
 
 endfunction;
 stills_R_W = subsystem_0 ();
-stills_R_W = set_final_time (stills_R_W, "inf");
-tol = [ "auto"; "1e-3"; "auto"; "inf"; "0"; "FixedStepDiscrete"; "auto" ];
+stills_R_W = set_final_time (stills_R_W, "%inf");
+tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
 stills_R_W = set_solver_parameters (stills_R_W, tol);
 wks = ...
-      ["_final_simulation_time = inf"];
+      ["_final_simulation_time = %inf"];
 stills_R_W = set_model_workspace (stills_R_W, wks);
 
 stills_R_W = evaluate_model (stills_R_W, %scicos_context);

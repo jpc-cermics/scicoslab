@@ -9,8 +9,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [319, 430, 652, 599]);
-   scsm = set_diagram_name (scsm, "Enabled...
-Subsystem");
+   scsm = set_diagram_name (scsm, "Enabled\nSubsystem");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -21,9 +20,9 @@ Subsystem");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "EnablePort");
    ctx = ...
-         [// ZeroCross = "1";
-         // StatesWhenEnabling = "reset";
-         // ShowOutputPort = "0"];
+         ["// ZeroCross = ""1""";
+         "// StatesWhenEnabling = ""reset""";
+         "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -56,7 +55,7 @@ Subsystem");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -224,8 +223,7 @@ function scsm = subsystem_3 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [529, 491, 864, 660]);
-   scsm = set_diagram_name (scsm, "Triggered...
-Subsystem");
+   scsm = set_diagram_name (scsm, "Triggered\nSubsystem");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -236,13 +234,13 @@ Subsystem");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         [// ZeroCross = "1";
-         // SampleTime = "1";
-         // OutputDataType = "auto";
-         // StatesWhenEnabling = "inherit";
-         // TriggerType = "rising";
-         // SampleTimeType = "triggered";
-         // ShowOutputPort = "0"];
+         ["// ZeroCross = ""1""";
+         "// SampleTime = ""1""";
+         "// OutputDataType = ""auto""";
+         "// StatesWhenEnabling = ""inherit""";
+         "// TriggerType = ""rising""";
+         "// SampleTimeType = ""triggered""";
+         "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -275,7 +273,7 @@ Subsystem");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -355,8 +353,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Enabled...
-Subsystem");
+   blk = set_block_ident (blk, "Enabled\nSubsystem");
    blk = set_block_origin (blk, [240, 242]);
    blk = set_block_size (blk, [50, 68]);
    blk = set_block_theta (blk, 0);
@@ -386,8 +383,7 @@ Subsystem");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Triggered...
-Subsystem");
+   blk = set_block_ident (blk, "Triggered\nSubsystem");
    blk = set_block_origin (blk, [455, 241]);
    blk = set_block_size (blk, [50, 70]);
    blk = set_block_theta (blk, 0);
@@ -468,10 +464,7 @@ Subsystem");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [114, 451]);
    params = struct();
-       params.txt = "This model contains two subsystems which serve as counters. For the Enabled Subsystem, the counter...
-increments when the subsystem is enabled and retains its value while the subsystem is disabled....
-The counter returns to zero when the subsystem is re-enabled.  The Triggered Subsystem increments ...
-for each rising edge of the input signal.";
+       params.txt = "This model contains two subsystems which serve as counters. For the Enabled Subsystem, the counter\nincrements when the subsystem is enabled and retains its value while the subsystem is disabled.\nThe counter returns to zero when the subsystem is re-enabled.  The Triggered Subsystem increments \nfor each rising edge of the input signal.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

@@ -88,8 +88,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Mean = 0.5...
-StdDev = 1.5");
+   blk = set_block_ident (blk, "Mean = 0.5\nStdDev = 1.5");
    blk = set_block_origin (blk, [60, 226]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -99,8 +98,8 @@ StdDev = 1.5");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// SFunctionModules = "sfbuilder_meanstd_wrapper ";
-         // FunctionName = "sfbuilder_meanstd"];
+         ["// SFunctionModules = ""sfbuilder_meanstd_wrapper """;
+         "// FunctionName = ""sfbuilder_meanstd"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();

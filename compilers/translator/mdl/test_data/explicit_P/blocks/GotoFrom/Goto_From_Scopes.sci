@@ -123,10 +123,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [11, 49]);
    params = struct();
-       params.txt = "In case of overlapping names, ...
-It does not matter whch item you select ...
-from the tag combo -- the binding rule in ...
-the end check the name only";
+       params.txt = "In case of overlapping names, \nIt does not matter whch item you select \nfrom the tag combo -- the binding rule in \nthe end check the name only";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -185,8 +182,7 @@ function scsm = subsystem_2 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Goto Tag...
-Visibility");
+   blk = set_block_ident (blk, "Goto Tag\nVisibility");
    blk = set_block_origin (blk, [160, 102]);
    blk = set_block_size (blk, [31, 33]);
    blk = set_block_theta (blk, 0);
@@ -449,8 +445,7 @@ function scsm = subsystem_4 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Goto Tag...
-Visibility");
+   blk = set_block_ident (blk, "Goto Tag\nVisibility");
    blk = set_block_origin (blk, [170, 138]);
    blk = set_block_size (blk, [31, 33]);
    blk = set_block_theta (blk, 0);
@@ -1037,8 +1032,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Goto Tag...
-Visibility");
+   blk = set_block_ident (blk, "Goto Tag\nVisibility");
    blk = set_block_origin (blk, [200, 650]);
    blk = set_block_size (blk, [31, 33]);
    blk = set_block_theta (blk, 0);
@@ -1054,8 +1048,7 @@ Visibility");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Goto Tag...
-Visibility1");
+   blk = set_block_ident (blk, "Goto Tag\nVisibility1");
    blk = set_block_origin (blk, [200, 55]);
    blk = set_block_size (blk, [31, 33]);
    blk = set_block_theta (blk, 0);
@@ -1230,8 +1223,7 @@ Visibility1");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [174, 458]);
    params = struct();
-       params.txt = "Local is not visible in lower level subsystems, ...
-scoped hides global when there is GoTo tag visiblity above it";
+       params.txt = "Local is not visible in lower level subsystems, \nscoped hides global when there is GoTo tag visiblity above it";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -1239,8 +1231,7 @@ scoped hides global when there is GoTo tag visiblity above it";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [480, 459]);
    params = struct();
-       params.txt = "There is no way to bind to global A below GoToTag visibility A. ...
-Global B is visible as there is nothing hiding it";
+       params.txt = "There is no way to bind to global A below GoToTag visibility A. \nGlobal B is visible as there is nothing hiding it";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

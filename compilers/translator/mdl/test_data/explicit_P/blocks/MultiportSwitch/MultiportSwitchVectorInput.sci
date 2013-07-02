@@ -109,8 +109,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Multiport...
-Switch");
+   blk = set_block_ident (blk, "Multiport\nSwitch");
    blk = set_block_origin (blk, [235, 137]);
    blk = set_block_size (blk, [45, 109]);
    blk = set_block_theta (blk, 0);

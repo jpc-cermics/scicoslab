@@ -21,15 +21,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [20, 171]);
    params = struct();
-       params.txt = "This demonstration shows how signals may be grouped and ungrouped while...
-retaining their names.  In this demonstration, 5 signals are created and labelled...
-appropriately.  These signals are then mux''d together to create a bus of signals....
-This bus of signals is then fed into the Bus Selector block.  Inside of the Bus ...
-Selector block, the Pulse and Chirp signals are chosen to be output from the ...
-original signal bus....
-...
-It is possible to place a nest signal buses and then still retrieve the original signal...
-with its label.";
+       params.txt = "This demonstration shows how signals may be grouped and ungrouped while\nretaining their names.  In this demonstration, 5 signals are created and labelled\nappropriately.  These signals are then mux''d together to create a bus of signals.\nThis bus of signals is then fed into the Bus Selector block.  Inside of the Bus \nSelector block, the Pulse and Chirp signals are chosen to be output from the \noriginal signal bus.\n\nIt is possible to place a nest signal buses and then still retrieve the original signal\nwith its label.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -69,8 +61,7 @@ function scsm = subsystem_3 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Celsius...
-in");
+   blk = set_block_ident (blk, "Celsius\nin");
    blk = set_block_origin (blk, [15, 48]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -92,7 +83,7 @@ in");
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(9 / 5)";
+       params.gain = "diag(9/5)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -109,7 +100,7 @@ in");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -134,8 +125,7 @@ in");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Fahrenheit...
-out");
+   blk = set_block_ident (blk, "Fahrenheit\nout");
    blk = set_block_origin (blk, [180, 38]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -205,8 +195,7 @@ function scsm = subsystem_0 ()
        params.per = "200000";
        params.N = "15";
        params.heritance = "1";
-       params.nom = "Thermo...
-Plots";
+       params.nom = "Thermo\nPlots";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -215,8 +204,7 @@ Plots";
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Thermo...
-Plots");
+   blk = set_block_ident (blk, "Thermo\nPlots");
    blk = set_block_origin (blk, [620, 250]);
    blk = set_block_size (blk, [30, 38]);
    blk = set_block_theta (blk, 0);
@@ -240,8 +228,8 @@ Plots");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "ModelReference");
    ctx = ...
-         [// SimulationMode = "Accelerator";
-         // ModelName = "sldemo_mdlref_heat2cost"];
+         ["// SimulationMode = ""Accelerator""";
+         "// ModelName = ""sldemo_mdlref_heat2cost"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -276,8 +264,8 @@ Plots");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "ModelReference");
    ctx = ...
-         [// SimulationMode = "Accelerator";
-         // ModelName = "sldemo_mdlref_house"];
+         ["// SimulationMode = ""Accelerator""";
+         "// ModelName = ""sldemo_mdlref_house"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -321,8 +309,8 @@ Plots");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "ModelReference");
    ctx = ...
-         [// SimulationMode = "Accelerator";
-         // ModelName = "sldemo_mdlref_outdoor_temp"];
+         ["// SimulationMode = ""Accelerator""";
+         "// ModelName = ""sldemo_mdlref_outdoor_temp"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -348,8 +336,8 @@ Plots");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "ModelReference");
    ctx = ...
-         [// SimulationMode = "Normal";
-         // ModelName = "sldemo_mdlref_heater"];
+         ["// SimulationMode = ""Normal""";
+         "// ModelName = ""sldemo_mdlref_heater"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();

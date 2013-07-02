@@ -9,9 +9,7 @@ function scsm = subsystem_2 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [374, 406, 663, 523]);
-   scsm = set_diagram_name (scsm, "Discrete...
-Transfer Fcn...
-(with initial outputs)");
+   scsm = set_diagram_name (scsm, "Discrete\nTransfer Fcn\n(with initial outputs)");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -88,8 +86,7 @@ Transfer Fcn...
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete...
-State Space");
+   blk = set_block_ident (blk, "Discrete\nState Space");
    blk = set_block_origin (blk, [80, 51]);
    blk = set_block_size (blk, [110, 42]);
    blk = set_block_theta (blk, 0);
@@ -122,9 +119,7 @@ function scsm = subsystem_3 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [729, 65, 1010, 180]);
-   scsm = set_diagram_name (scsm, "Discrete...
-Transfer Fcn...
-(with initial states)");
+   scsm = set_diagram_name (scsm, "Discrete\nTransfer Fcn\n(with initial states)");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -201,8 +196,7 @@ Transfer Fcn...
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete...
-State Space");
+   blk = set_block_ident (blk, "Discrete\nState Space");
    blk = set_block_origin (blk, [80, 52]);
    blk = set_block_size (blk, [105, 36]);
    blk = set_block_theta (blk, 0);
@@ -235,9 +229,7 @@ function scsm = subsystem_4 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [644, 85, 916, 192]);
-   scsm = set_diagram_name (scsm, "Discrete...
-Zero-Pole...
-(with initial outputs)");
+   scsm = set_diagram_name (scsm, "Discrete\nZero-Pole\n(with initial outputs)");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -314,8 +306,7 @@ Zero-Pole...
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete...
-State Space");
+   blk = set_block_ident (blk, "Discrete\nState Space");
    blk = set_block_origin (blk, [80, 43]);
    blk = set_block_size (blk, [115, 38]);
    blk = set_block_theta (blk, 0);
@@ -348,9 +339,7 @@ function scsm = subsystem_5 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [784, 55, 1072, 167]);
-   scsm = set_diagram_name (scsm, "Discrete...
-Zero-Pole...
-(with initial states)");
+   scsm = set_diagram_name (scsm, "Discrete\nZero-Pole\n(with initial states)");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -427,8 +416,7 @@ Zero-Pole...
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete...
-State Space");
+   blk = set_block_ident (blk, "Discrete\nState Space");
    blk = set_block_origin (blk, [80, 49]);
    blk = set_block_size (blk, [115, 36]);
    blk = set_block_theta (blk, 0);
@@ -475,8 +463,7 @@ function scsm = subsystem_6 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Sampled...
-Volts");
+   blk = set_block_ident (blk, "Sampled\nVolts");
    blk = set_block_origin (blk, [45, 404]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -486,8 +473,8 @@ Volts");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Bias");
    ctx = ...
-         [// Bias = "-Vmin";
-         // SaturateOnIntegerOverflow = "0"];
+         ["// Bias = ""-Vmin""";
+         "// SaturateOnIntegerOverflow = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -548,8 +535,7 @@ Volts");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Saturate volts ...
-to output range");
+   blk = set_block_ident (blk, "Saturate volts \nto output range");
    blk = set_block_origin (blk, [150, 396]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -559,8 +545,8 @@ to output range");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Bias");
    ctx = ...
-         [// Bias = "0.5";
-         // SaturateOnIntegerOverflow = "0"];
+         ["// Bias = ""0.5""";
+         "// SaturateOnIntegerOverflow = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -596,8 +582,8 @@ to output range");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Bias");
    ctx = ...
-         [// Bias = "ZeroBias";
-         // SaturateOnIntegerOverflow = "0"];
+         ["// Bias = ""ZeroBias""";
+         "// SaturateOnIntegerOverflow = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -651,8 +637,8 @@ to output range");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Rounding");
    ctx = ...
-         [// SampleTime = "-1";
-         // Operator = "floor"];
+         ["// SampleTime = ""-1""";
+         "// Operator = ""floor"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -694,8 +680,7 @@ to output range");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Digital...
-Counts");
+   blk = set_block_ident (blk, "Digital\nCounts");
    blk = set_block_origin (blk, [590, 249]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -718,8 +703,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [112, 252, 351, 580]);
-   scsm = set_diagram_name (scsm, "Additional...
-Discrete");
+   scsm = set_diagram_name (scsm, "Additional\nDiscrete");
    blk = instantiate_super_block ();
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -728,9 +712,7 @@ Discrete");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete...
-Transfer Fcn...
-(with initial outputs)");
+   blk = set_block_ident (blk, "Discrete\nTransfer Fcn\n(with initial outputs)");
    blk = set_block_origin (blk, [130, 280]);
    blk = set_block_size (blk, [60, 36]);
    blk = set_block_theta (blk, 0);
@@ -748,11 +730,7 @@ Transfer Fcn...
        params.TS.prompt = "SimulinkBlocks:simulink_extras:SampleTime_MP"
    blk = set_block_mask (blk, params, "SimulinkBlocks:simulink_extras:DiscreteTransferFunctionWithInitialOutputs_MD");
    ctx = ...
-         "[A,B,C,Dd] = tf2ss(N, D);if (isempty(Y0));...
-                           [m,n] = size(C);Y0 = zeros(1, m);...
-                         endif;if (isempty(U0));...
-                                 [m,p] = size(B);U0 = zeros(1, p);...
-                               endif;X0 = getxo(A, B, C, Dd, U0, Y0, 1)";
+         "[A,B,C,Dd] = tf2ss(N, D);\nif (isempty(Y0));\n  [m,n] = size(C);Y0 = zeros(1, m);\nend;if (isempty(U0));\n      [m,p] = size(B);U0 = zeros(1, p);\n    end;X0 = getxo(A, B, C, Dd, U0, Y0, 1)";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);
@@ -764,9 +742,7 @@ Transfer Fcn...
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete...
-Transfer Fcn...
-(with initial states)");
+   blk = set_block_ident (blk, "Discrete\nTransfer Fcn\n(with initial states)");
    blk = set_block_origin (blk, [25, 280]);
    blk = set_block_size (blk, [60, 36]);
    blk = set_block_theta (blk, 0);
@@ -782,9 +758,7 @@ Transfer Fcn...
        params.TS.prompt = "SimulinkBlocks:simulink_extras:SampleTime_MP"
    blk = set_block_mask (blk, params, "SimulinkBlocks:simulink_extras:DiscreteTransferFunctionWithInitialStates_MD");
    ctx = ...
-         "[A,B,C,Dd] = tf2ss(N, D);if (isempty(X0));...
-                           [m,n] = size(A);X0 = zeros(1, m);...
-                         endif";
+         "[A,B,C,Dd] = tf2ss(N, D);\nif (isempty(X0));\n  [m,n] = size(A);X0 = zeros(1, m);\nend";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag0] = add_block (scsm, blk);
@@ -796,9 +770,7 @@ Transfer Fcn...
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete...
-Zero-Pole...
-(with initial outputs)");
+   blk = set_block_ident (blk, "Discrete\nZero-Pole\n(with initial outputs)");
    blk = set_block_origin (blk, [130, 195]);
    blk = set_block_size (blk, [60, 36]);
    blk = set_block_theta (blk, 0);
@@ -818,11 +790,7 @@ Zero-Pole...
        params.TS.prompt = "SimulinkBlocks:simulink_extras:SampleTime_MP"
    blk = set_block_mask (blk, params, "SimulinkBlocks:simulink_extras:DiscreteZeroPoleWithInitialOutputs_MD");
    ctx = ...
-         "[A,B,C,D] = zp2ss(Z, P, K);if (isempty(Y0));...
-                             [m,n] = size(C);Y0 = zeros(1, m);...
-                           endif;if (isempty(U0));...
-                                   [m,p] = size(B);U0 = zeros(1, p);...
-                                 endif;X0 = getxo(A, B, C, D, U0, Y0, 1)";
+         "[A,B,C,D] = zp2ss(Z, P, K);\nif (isempty(Y0));\n  [m,n] = size(C);Y0 = zeros(1, m);\nend;if (isempty(U0));\n      [m,p] = size(B);U0 = zeros(1, p);\n    end;X0 = getxo(A, B, C, D, U0, Y0, 1)";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag1] = add_block (scsm, blk);
@@ -834,9 +802,7 @@ Zero-Pole...
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Discrete...
-Zero-Pole...
-(with initial states)");
+   blk = set_block_ident (blk, "Discrete\nZero-Pole\n(with initial states)");
    blk = set_block_origin (blk, [25, 195]);
    blk = set_block_size (blk, [60, 36]);
    blk = set_block_theta (blk, 0);
@@ -854,9 +820,7 @@ Zero-Pole...
        params.TS.prompt = "SimulinkBlocks:simulink_extras:SampleTime_MP"
    blk = set_block_mask (blk, params, "SimulinkBlocks:simulink_extras:DiscreteZeroPoleWithInitialStates_MD");
    ctx = ...
-         "[A,B,C,D] = zp2ss(Z, P, K);if (isempty(X0));...
-                             [m,n] = size(A);X0 = zeros(1, m);...
-                           endif";
+         "[A,B,C,D] = zp2ss(Z, P, K);\nif (isempty(X0));\n  [m,n] = size(A);X0 = zeros(1, m);\nend";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag2] = add_block (scsm, blk);
@@ -886,21 +850,7 @@ Zero-Pole...
        params.OutputNegativeValues.prompt = "SimulinkBlocks:simulink_extras:OutputNegativeValues_MP"
    blk = set_block_mask (blk, params, "SimulinkBlocks:simulink_extras:IdealADC_MD");
    ctx = ...
-         "blk = gcb;...
-set_param([blk,''/cast''], ''DataType'', OutputDataType);...
-LSB = (Vmax - Vmin) / pow2(NumberOfConverterBits);...
-invLSB = pow2(NumberOfConverterBits) / (Vmax - Vmin);...
-if OutputNegativeValues != 0 && OutputDataType(1) != ''u''...
-  ZeroBias = -pow2(NumberOfConverterBits - 1);...
-else ...
-  ZeroBias = 0;...
-endif...
-% --- icon drawing data...
-b = 0.10;...
-m = 0.20;...
-steps_x = b + m * [0,0.5,0.5,1.5,1.5,2.5,2.5,3.5,4];...
-steps_y = b + m * [0,0,1,1,2,2,3,3,3];...
-line_xy = b + m * [0,4]";
+         "blk = gcb;\nset_param([blk,''/cast''], ''DataType'', OutputDataType);\nLSB = (Vmax - Vmin) / pow2(NumberOfConverterBits);\ninvLSB = pow2(NumberOfConverterBits) / (Vmax - Vmin);\nif OutputNegativeValues != 0 && OutputDataType(1) != ''u''\n  ZeroBias = -pow2(NumberOfConverterBits - 1);\nelse \n  ZeroBias = 0;\nend\n // --- icon drawing data\nb = 0.10;\nm = 0.20;\nsteps_x = b + m * [0,0.5,0.5,1.5,1.5,2.5,2.5,3.5,4];\nsteps_y = b + m * [0,0,1,1,2,2,3,3,3];\nline_xy = b + m * [0,4]";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag3] = add_block (scsm, blk);
@@ -914,8 +864,7 @@ function scsm = subsystem_8 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [674, 104, 894, 192]);
-   scsm = set_diagram_name (scsm, "State-Space...
-(with initial outputs)");
+   scsm = set_diagram_name (scsm, "State-Space\n(with initial outputs)");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -982,8 +931,7 @@ function scsm = subsystem_9 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [664, 99, 884, 187]);
-   scsm = set_diagram_name (scsm, "Transfer Fcn...
-(with initial outputs)");
+   scsm = set_diagram_name (scsm, "Transfer Fcn\n(with initial outputs)");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -1050,8 +998,7 @@ function scsm = subsystem_10 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [614, 74, 834, 162]);
-   scsm = set_diagram_name (scsm, "Transfer Fcn...
-(with initial states)");
+   scsm = set_diagram_name (scsm, "Transfer Fcn\n(with initial states)");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -1118,8 +1065,7 @@ function scsm = subsystem_11 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [679, 84, 899, 172]);
-   scsm = set_diagram_name (scsm, "Zero-Pole...
-(with initial outputs)");
+   scsm = set_diagram_name (scsm, "Zero-Pole\n(with initial outputs)");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -1186,8 +1132,7 @@ function scsm = subsystem_12 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [684, 114, 904, 202]);
-   scsm = set_diagram_name (scsm, "Zero-Pole...
-(with initial states)");
+   scsm = set_diagram_name (scsm, "Zero-Pole\n(with initial states)");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -1254,8 +1199,7 @@ function scsm = subsystem_7 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [178, 252, 425, 517]);
-   scsm = set_diagram_name (scsm, "Additional...
-Linear");
+   scsm = set_diagram_name (scsm, "Additional\nLinear");
    blk = instantiate_super_block ();
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -1264,8 +1208,7 @@ Linear");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "State-Space...
-(with initial outputs)");
+   blk = set_block_ident (blk, "State-Space\n(with initial outputs)");
    blk = set_block_origin (blk, [20, 67]);
    blk = set_block_size (blk, [60, 36]);
    blk = set_block_theta (blk, 0);
@@ -1285,11 +1228,7 @@ Linear");
        params.Y0.prompt = "SimulinkBlocks:simulink_extras:InitialOutputs_MP"
    blk = set_block_mask (blk, params, "SimulinkBlocks:simulink_extras:StateSpaceWithInitialOutputs_MD");
    ctx = ...
-         "if (isempty(Y0));...
-  [m,n] = size(C);Y0 = zeros(1, m);...
-endif;if (isempty(U0));...
-        [m,p] = size(B);U0 = zeros(1, p);...
-      endif;X0 = getxo(A, B, C, D, U0, Y0, 0)";
+         "if (isempty(Y0));\n  [m,n] = size(C);Y0 = zeros(1, m);\nend;if (isempty(U0));\n      [m,p] = size(B);U0 = zeros(1, p);\n    end;X0 = getxo(A, B, C, D, U0, Y0, 0)";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);
@@ -1301,8 +1240,7 @@ endif;if (isempty(U0));...
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Transfer Fcn...
-(with initial outputs)");
+   blk = set_block_ident (blk, "Transfer Fcn\n(with initial outputs)");
    blk = set_block_origin (blk, [130, 217]);
    blk = set_block_size (blk, [60, 36]);
    blk = set_block_theta (blk, 0);
@@ -1318,16 +1256,7 @@ endif;if (isempty(U0));...
        params.U0.prompt = "SimulinkBlocks:simulink_extras:InitialInput_MP"
    blk = set_block_mask (blk, params, "SimulinkBlocks:simulink_extras:TransferFunctionWithInitialOutputs_MD");
    ctx = ...
-         "[A,B,C,Dd] = tf2ss(N, D);...
-if (isempty(Y0));...
-  [m,n] = size(C);...
-  Y0 = zeros(1, m);...
-endif;...
-if (isempty(U0));...
-  [m,p] = size(B);...
-  U0 = zeros(1, p);...
-endif;...
-X0 = getxo(A, B, C, Dd, U0, Y0, 0);";
+         "[A,B,C,Dd] = tf2ss(N, D);\nif (isempty(Y0));\n  [m,n] = size(C);\n  Y0 = zeros(1, m);\nend;\nif (isempty(U0));\n  [m,p] = size(B);\n  U0 = zeros(1, p);\nend;\nX0 = getxo(A, B, C, Dd, U0, Y0, 0);";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag0] = add_block (scsm, blk);
@@ -1339,8 +1268,7 @@ X0 = getxo(A, B, C, Dd, U0, Y0, 0);";
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Transfer Fcn...
-(with initial states)");
+   blk = set_block_ident (blk, "Transfer Fcn\n(with initial states)");
    blk = set_block_origin (blk, [20, 217]);
    blk = set_block_size (blk, [60, 36]);
    blk = set_block_theta (blk, 0);
@@ -1354,9 +1282,7 @@ X0 = getxo(A, B, C, Dd, U0, Y0, 0);";
        params.X0.prompt = "SimulinkBlocks:simulink_extras:InitialConditions_MP"
    blk = set_block_mask (blk, params, "SimulinkBlocks:simulink_extras:TransferFunctionWithInitialStates_MD");
    ctx = ...
-         "[A,B,C,Dd] = tf2ss(N, D);if (isempty(X0));...
-                           [m,n] = size(A);X0 = zeros(1, m);...
-                         endif";
+         "[A,B,C,Dd] = tf2ss(N, D);\nif (isempty(X0));\n  [m,n] = size(A);X0 = zeros(1, m);\nend";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag1] = add_block (scsm, blk);
@@ -1368,8 +1294,7 @@ X0 = getxo(A, B, C, Dd, U0, Y0, 0);";
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Zero-Pole...
-(with initial outputs)");
+   blk = set_block_ident (blk, "Zero-Pole\n(with initial outputs)");
    blk = set_block_origin (blk, [130, 142]);
    blk = set_block_size (blk, [60, 36]);
    blk = set_block_theta (blk, 0);
@@ -1387,11 +1312,7 @@ X0 = getxo(A, B, C, Dd, U0, Y0, 0);";
        params.U0.prompt = "SimulinkBlocks:simulink_extras:InitialInput_MP"
    blk = set_block_mask (blk, params, "SimulinkBlocks:simulink_extras:ZeroPoleWithInitialOutputs_MD");
    ctx = ...
-         "[A,B,C,D] = zp2ss(Z, P, K);if (isempty(Y0));...
-                             [m,n] = size(C);Y0 = zeros(1, m);...
-                           endif;if (isempty(U0));...
-                                   [m,p] = size(B);U0 = zeros(1, p);...
-                                 endif;X0 = getxo(A, B, C, D, U0, Y0, 0)";
+         "[A,B,C,D] = zp2ss(Z, P, K);\nif (isempty(Y0));\n  [m,n] = size(C);Y0 = zeros(1, m);\nend;if (isempty(U0));\n      [m,p] = size(B);U0 = zeros(1, p);\n    end;X0 = getxo(A, B, C, D, U0, Y0, 0)";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag2] = add_block (scsm, blk);
@@ -1403,8 +1324,7 @@ X0 = getxo(A, B, C, Dd, U0, Y0, 0);";
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Zero-Pole...
-(with initial states)");
+   blk = set_block_ident (blk, "Zero-Pole\n(with initial states)");
    blk = set_block_origin (blk, [20, 142]);
    blk = set_block_size (blk, [60, 36]);
    blk = set_block_theta (blk, 0);
@@ -1420,9 +1340,7 @@ X0 = getxo(A, B, C, Dd, U0, Y0, 0);";
        params.X0.prompt = "SimulinkBlocks:simulink_extras:InitialConditions_MP"
    blk = set_block_mask (blk, params, "SimulinkBlocks:simulink_extras:ZeroPoleWithInitialStates_MD");
    ctx = ...
-         "[A,B,C,D] = zp2ss(Z, P, K);if (isempty(X0));...
-                             [m,n] = size(A);X0 = zeros(1, m);...
-                           endif";
+         "[A,B,C,D] = zp2ss(Z, P, K);\nif (isempty(X0));\n  [m,n] = size(A);X0 = zeros(1, m);\nend";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag3] = add_block (scsm, blk);
@@ -1436,8 +1354,7 @@ function scsm = subsystem_14 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [92, 139, 430, 257]);
-   scsm = set_diagram_name (scsm, "Auto...
-Correlator");
+   scsm = set_diagram_name (scsm, "Auto\nCorrelator");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -1461,8 +1378,8 @@ Correlator");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "M-S-Function");
    ctx = ...
-         [// Parameters = "npts,HowOften,offset,ts,0,''unbiased''";
-         // FunctionName = "msfuncorr"];
+         ["// Parameters = ""npts,HowOften,offset,ts,0,''''unbiased''''""";
+         "// FunctionName = ""msfuncorr"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1504,9 +1421,7 @@ function scsm = subsystem_15 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [268, 315, 569, 439]);
-   scsm = set_diagram_name (scsm, "Averaging...
-Power Spectral...
-Density");
+   scsm = set_diagram_name (scsm, "Averaging\nPower Spectral\nDensity");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -1530,8 +1445,8 @@ Density");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "M-S-Function");
    ctx = ...
-         [// Parameters = "fftpts,npts,HowOften,offset,ts,1";
-         // FunctionName = "msfunpsd"];
+         ["// Parameters = ""fftpts,npts,HowOften,offset,ts,1""";
+         "// FunctionName = ""msfunpsd"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1573,9 +1488,7 @@ function scsm = subsystem_16 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [180, 227, 525, 410]);
-   scsm = set_diagram_name (scsm, "Averaging...
-Spectrum...
-Analyzer");
+   scsm = set_diagram_name (scsm, "Averaging\nSpectrum\nAnalyzer");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -1633,8 +1546,8 @@ Analyzer");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "M-S-Function");
    ctx = ...
-         [// Parameters = "fftpts,npts,HowOften,offset,ts,1";
-         // FunctionName = "msfuntf"];
+         ["// Parameters = ""fftpts,npts,HowOften,offset,ts,1""";
+         "// FunctionName = ""msfuntf"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1678,8 +1591,7 @@ function scsm = subsystem_17 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [48, 95, 445, 294]);
-   scsm = set_diagram_name (scsm, "Cross...
-Correlator");
+   scsm = set_diagram_name (scsm, "Cross\nCorrelator");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -1737,8 +1649,8 @@ Correlator");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "M-S-Function");
    ctx = ...
-         [// Parameters = "npts,HowOften,offset,ts,1,''unbiased''";
-         // FunctionName = "msfuncorr"];
+         ["// Parameters = ""npts,HowOften,offset,ts,1,''''unbiased''''""";
+         "// FunctionName = ""msfuncorr"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1782,8 +1694,7 @@ function scsm = subsystem_18 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [136, 183, 454, 323]);
-   scsm = set_diagram_name (scsm, "Power Spectral...
-Density");
+   scsm = set_diagram_name (scsm, "Power Spectral\nDensity");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -1807,8 +1718,8 @@ Density");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "M-S-Function");
    ctx = ...
-         [// Parameters = "fftpts,npts,HowOften,offset,ts,0";
-         // FunctionName = "msfunpsd"];
+         ["// Parameters = ""fftpts,npts,HowOften,offset,ts,0""";
+         "// FunctionName = ""msfunpsd"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1850,8 +1761,7 @@ function scsm = subsystem_19 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [224, 271, 595, 456]);
-   scsm = set_diagram_name (scsm, "Spectrum...
-Analyzer");
+   scsm = set_diagram_name (scsm, "Spectrum\nAnalyzer");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -1909,8 +1819,8 @@ Analyzer");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "M-S-Function");
    ctx = ...
-         [// Parameters = "fftpts,npts,HowOften,offset,ts,0";
-         // FunctionName = "msfuntf"];
+         ["// Parameters = ""fftpts,npts,HowOften,offset,ts,0""";
+         "// FunctionName = ""msfuntf"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1954,8 +1864,7 @@ function scsm = subsystem_13 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [47, 252, 225, 556]);
-   scsm = set_diagram_name (scsm, "Additional...
-Sinks");
+   scsm = set_diagram_name (scsm, "Additional\nSinks");
    blk = instantiate_super_block ();
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -1964,8 +1873,7 @@ Sinks");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Auto...
-Correlator");
+   blk = set_block_ident (blk, "Auto\nCorrelator");
    blk = set_block_origin (blk, [115, 104]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -1979,14 +1887,7 @@ Correlator");
        params.sampleT.prompt = "SimulinkBlocks:simulink_extras:SampleTime_MP"
    blk = set_block_mask (blk, params, "SimulinkBlocks:simulink_extras:AutoCorrelator_MD");
    ctx = ...
-         "ts = sampleT(1);if length(sampleT) > 1,...
-                  offset = sampleT(2);...
-                else ...
-                  offset = 0;...
-                endif...
-if HowOften > npts...
-  error(''The number of points in the buffer must be more than the plot frequency'')...
-endif";
+         "ts = sampleT(1);\nif length(sampleT) > 1,\n  offset = sampleT(2);\nelse \n  offset = 0;\nend\nif HowOften > npts\n  error(''The number of points in the buffer must be more than the plot frequency'')\nend";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);
@@ -1998,9 +1899,7 @@ endif";
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Averaging...
-Power Spectral...
-Density");
+   blk = set_block_ident (blk, "Averaging\nPower Spectral\nDensity");
    blk = set_block_origin (blk, [115, 259]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -2016,14 +1915,7 @@ Density");
        params.sampleT.prompt = "SimulinkBlocks:simulink_extras:SampleTime_MP"
    blk = set_block_mask (blk, params, "SimulinkBlocks:simulink_extras:AveragingPowerSpectralDensity_MD");
    ctx = ...
-         "ts = sampleT(1);if length(sampleT) > 1,...
-                  offset = sampleT(2);...
-                else ...
-                  offset = 0;...
-                endif...
-if HowOften > npts...
-  error(''The number of points in the buffer must be more than the plot frequency'')...
-endif";
+         "ts = sampleT(1);\nif length(sampleT) > 1,\n  offset = sampleT(2);\nelse \n  offset = 0;\nend\nif HowOften > npts\n  error(''The number of points in the buffer must be more than the plot frequency'')\nend";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag0] = add_block (scsm, blk);
@@ -2035,9 +1927,7 @@ endif";
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Averaging...
-Spectrum...
-Analyzer");
+   blk = set_block_ident (blk, "Averaging\nSpectrum\nAnalyzer");
    blk = set_block_origin (blk, [115, 181]);
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);
@@ -2053,11 +1943,7 @@ Analyzer");
        params.sampleT.prompt = "SimulinkBlocks:simulink_extras:SampleTime_MP"
    blk = set_block_mask (blk, params, "SimulinkBlocks:simulink_extras:AveragingSpectrumAnalyzer_MD");
    ctx = ...
-         "ts = sampleT(1);if length(sampleT) > 1,...
-                  offset = sampleT(2);...
-                else ...
-                  offset = 0;...
-                endif";
+         "ts = sampleT(1);\nif length(sampleT) > 1,\n  offset = sampleT(2);\nelse \n  offset = 0;\nend";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag1] = add_block (scsm, blk);
@@ -2069,8 +1955,7 @@ Analyzer");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Cross...
-Correlator");
+   blk = set_block_ident (blk, "Cross\nCorrelator");
    blk = set_block_origin (blk, [30, 106]);
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);
@@ -2084,11 +1969,7 @@ Correlator");
        params.sampleT.prompt = "SimulinkBlocks:simulink_extras:SampleTime_MP"
    blk = set_block_mask (blk, params, "SimulinkBlocks:simulink_extras:CrossCorrelator_MD");
    ctx = ...
-         "ts = sampleT(1);if length(sampleT) > 1,...
-                  offset = sampleT(2);...
-                else ...
-                  offset = 0;...
-                endif";
+         "ts = sampleT(1);\nif length(sampleT) > 1,\n  offset = sampleT(2);\nelse \n  offset = 0;\nend";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag2] = add_block (scsm, blk);
@@ -2097,8 +1978,8 @@ Correlator");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// Parameters = "yLim";
-         // FunctionName = "barplot"];
+         ["// Parameters = ""yLim""";
+         "// FunctionName = ""barplot"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -2121,8 +2002,7 @@ Correlator");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Power Spectral...
-Density");
+   blk = set_block_ident (blk, "Power Spectral\nDensity");
    blk = set_block_origin (blk, [30, 259]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -2138,11 +2018,7 @@ Density");
        params.sampleT.prompt = "SimulinkBlocks:simulink_extras:SampleTime_MP"
    blk = set_block_mask (blk, params, "SimulinkBlocks:simulink_extras:PowerSpectralDensity_MD");
    ctx = ...
-         "ts = sampleT(1);if length(sampleT) > 1,...
-                  offset = sampleT(2);...
-                else ...
-                  offset = 0;...
-                endif";
+         "ts = sampleT(1);\nif length(sampleT) > 1,\n  offset = sampleT(2);\nelse \n  offset = 0;\nend";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag4] = add_block (scsm, blk);
@@ -2154,8 +2030,7 @@ Density");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Spectrum...
-Analyzer");
+   blk = set_block_ident (blk, "Spectrum\nAnalyzer");
    blk = set_block_origin (blk, [30, 181]);
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);
@@ -2171,11 +2046,7 @@ Analyzer");
        params.sampleT.prompt = "SimulinkBlocks:simulink_extras:SampleTime_MP"
    blk = set_block_mask (blk, params, "SimulinkBlocks:simulink_extras:SpectrumAnalyzer_MD");
    ctx = ...
-         "ts = sampleT(1);if length(sampleT) > 1,...
-                  offset = sampleT(2);...
-                else ...
-                  offset = 0;...
-                endif";
+         "ts = sampleT(1);\nif length(sampleT) > 1,\n  offset = sampleT(2);\nelse \n  offset = 0;\nend";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag5] = add_block (scsm, blk);
@@ -2214,7 +2085,7 @@ function scsm = subsystem_21 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -2349,9 +2220,9 @@ function scsm = subsystem_23 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "EnablePort");
    ctx = ...
-         [// ZeroCross = "1";
-         // StatesWhenEnabling = "held";
-         // ShowOutputPort = "0"];
+         ["// ZeroCross = ""1""";
+         "// StatesWhenEnabling = ""held""";
+         "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -2371,13 +2242,13 @@ function scsm = subsystem_23 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         [// ZeroCross = "1";
-         // SampleTime = "1";
-         // OutputDataType = "auto";
-         // StatesWhenEnabling = "reset";
-         // TriggerType = "rising";
-         // SampleTimeType = "triggered";
-         // ShowOutputPort = "0"];
+         ["// ZeroCross = ""1""";
+         "// SampleTime = ""1""";
+         "// OutputDataType = ""auto""";
+         "// StatesWhenEnabling = ""reset""";
+         "// TriggerType = ""rising""";
+         "// SampleTimeType = ""triggered""";
+         "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -2603,9 +2474,9 @@ function scsm = subsystem_25 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "EnablePort");
    ctx = ...
-         [// ZeroCross = "1";
-         // StatesWhenEnabling = "held";
-         // ShowOutputPort = "0"];
+         ["// ZeroCross = ""1""";
+         "// StatesWhenEnabling = ""held""";
+         "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -2783,8 +2654,7 @@ function scsm = subsystem_27 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [545, 494, 847, 702]);
-   scsm = set_diagram_name (scsm, "J-K...
-Flip-Flop");
+   scsm = set_diagram_name (scsm, "J-K\nFlip-Flop");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -2831,13 +2701,13 @@ Flip-Flop");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         [// ZeroCross = "1";
-         // SampleTime = "1";
-         // OutputDataType = "auto";
-         // StatesWhenEnabling = "reset";
-         // TriggerType = "falling";
-         // SampleTimeType = "triggered";
-         // ShowOutputPort = "0"];
+         ["// ZeroCross = ""1""";
+         "// SampleTime = ""1""";
+         "// OutputDataType = ""auto""";
+         "// StatesWhenEnabling = ""reset""";
+         "// TriggerType = ""falling""";
+         "// SampleTimeType = ""triggered""";
+         "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -2873,8 +2743,8 @@ Flip-Flop");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "CombinatorialLogic");
    ctx = ...
-         [// SampleTime = "-1";
-         // TruthTable = "[0 1; 0 1; 1 0; 1 0; 1 0; 0 1; 1 0; 0 1]"];
+         ["// SampleTime = ""-1""";
+         "// TruthTable = ""[0 1; 0 1; 1 0; 1 0; 1 0; 0 1; 1 0; 0 1]"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -2910,12 +2780,12 @@ Flip-Flop");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Memory");
    ctx = ...
-         [// RTWStateStorageClass = "Auto";
-         // X0 = "initial_condition";
-         // LinearizeMemory = "0";
-         // StateMustResolveToSignalObject = "0";
-         // InheritSampleTime = "1";
-         // LinearizeAsDelay = "0"];
+         ["// RTWStateStorageClass = ""Auto""";
+         "// X0 = ""initial_condition""";
+         "// LinearizeMemory = ""0""";
+         "// StateMustResolveToSignalObject = ""0""";
+         "// InheritSampleTime = ""1""";
+         "// LinearizeAsDelay = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -3013,8 +2883,7 @@ function scsm = subsystem_26 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [263, 469, 463, 651]);
-   scsm = set_diagram_name (scsm, "J-K...
-Flip-Flop");
+   scsm = set_diagram_name (scsm, "J-K\nFlip-Flop");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -3077,8 +2946,7 @@ Flip-Flop");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "J-K...
-Flip-Flop");
+   blk = set_block_ident (blk, "J-K\nFlip-Flop");
    blk = set_block_origin (blk, [80, 58]);
    blk = set_block_size (blk, [40, 73]);
    blk = set_block_theta (blk, 0);
@@ -3132,8 +3000,7 @@ function scsm = subsystem_28 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [551, 78, 853, 280]);
-   scsm = set_diagram_name (scsm, "S-R...
-Flip-Flop");
+   scsm = set_diagram_name (scsm, "S-R\nFlip-Flop");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -3196,8 +3063,8 @@ Flip-Flop");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "CombinatorialLogic");
    ctx = ...
-         [// SampleTime = "-1";
-         // TruthTable = "[0 1;1 0;0 1;0 1;1 0;1 0;0 0;0 0]"];
+         ["// SampleTime = ""-1""";
+         "// TruthTable = ""[0 1;1 0;0 1;0 1;1 0;1 0;0 0;0 0]"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -3233,12 +3100,12 @@ Flip-Flop");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Memory");
    ctx = ...
-         [// RTWStateStorageClass = "Auto";
-         // X0 = "initial_condition";
-         // LinearizeMemory = "0";
-         // StateMustResolveToSignalObject = "0";
-         // InheritSampleTime = "1";
-         // LinearizeAsDelay = "0"];
+         ["// RTWStateStorageClass = ""Auto""";
+         "// X0 = ""initial_condition""";
+         "// LinearizeMemory = ""0""";
+         "// StateMustResolveToSignalObject = ""0""";
+         "// InheritSampleTime = ""1""";
+         "// LinearizeAsDelay = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -3397,8 +3264,7 @@ function scsm = subsystem_20 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "J-K...
-Flip-Flop");
+   blk = set_block_ident (blk, "J-K\nFlip-Flop");
    blk = set_block_origin (blk, [305, 70]);
    blk = set_block_size (blk, [45, 76]);
    blk = set_block_theta (blk, 0);
@@ -3417,8 +3283,7 @@ Flip-Flop");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "S-R...
-Flip-Flop");
+   blk = set_block_ident (blk, "S-R\nFlip-Flop");
    blk = set_block_origin (blk, [155, 73]);
    blk = set_block_size (blk, [45, 75]);
    blk = set_block_theta (blk, 0);
@@ -3447,9 +3312,7 @@ function scsm = subsystem_30 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [427, 432, 916, 697]);
-   scsm = set_diagram_name (scsm, "Switched...
-derivative for...
-linearization");
+   scsm = set_diagram_name (scsm, "Switched\nderivative for\nlinearization");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -3489,7 +3352,7 @@ linearization");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -3531,15 +3394,14 @@ linearization");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Transfer function...
-approximation");
+   blk = set_block_ident (blk, "Transfer function\napproximation");
    blk = set_block_origin (blk, [240, 154]);
    blk = set_block_size (blk, [50, 42]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(real(!switchVal))";
+       params.gain = "diag(real(~switchVal))";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -3596,9 +3458,7 @@ function scsm = subsystem_29 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Switched...
-derivative for...
-linearization");
+   blk = set_block_ident (blk, "Switched\nderivative for\nlinearization");
    blk = set_block_origin (blk, [80, 193]);
    blk = set_block_size (blk, [75, 56]);
    blk = set_block_theta (blk, 0);
@@ -3627,9 +3487,7 @@ linearization");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Switched...
-transport delay...
-for linearization");
+   blk = set_block_ident (blk, "Switched\ntransport delay\nfor linearization");
    blk = set_block_origin (blk, [85, 88]);
    blk = set_block_size (blk, [70, 46]);
    blk = set_block_theta (blk, 0);
@@ -3652,8 +3510,7 @@ function scsm = subsystem_32 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [139, 212, 498, 418]);
-   scsm = set_diagram_name (scsm, "Cartesian to...
-Polar");
+   scsm = set_diagram_name (scsm, "Cartesian to\nPolar");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -3796,8 +3653,7 @@ function scsm = subsystem_33 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [227, 300, 850, 684]);
-   scsm = set_diagram_name (scsm, "Cartesian to...
-Spherical");
+   scsm = set_diagram_name (scsm, "Cartesian to\nSpherical");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -4035,8 +3891,7 @@ function scsm = subsystem_34 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [340, 553, 580, 636]);
-   scsm = set_diagram_name (scsm, "Celsius to...
-Fahrenheit");
+   scsm = set_diagram_name (scsm, "Celsius to\nFahrenheit");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -4050,8 +3905,7 @@ Fahrenheit");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Celsius...
-in");
+   blk = set_block_ident (blk, "Celsius\nin");
    blk = set_block_origin (blk, [15, 48]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -4073,7 +3927,7 @@ in");
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(9 / 5)";
+       params.gain = "diag(9/5)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -4090,7 +3944,7 @@ in");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -4115,8 +3969,7 @@ in");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Fahrenheit...
-out");
+   blk = set_block_ident (blk, "Fahrenheit\nout");
    blk = set_block_origin (blk, [180, 38]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -4135,8 +3988,7 @@ function scsm = subsystem_35 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [263, 524, 470, 605]);
-   scsm = set_diagram_name (scsm, "Degrees to...
-Radians");
+   scsm = set_diagram_name (scsm, "Degrees to\nRadians");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -4150,15 +4002,14 @@ Radians");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Degrees...
-in");
+   blk = set_block_ident (blk, "Degrees\nin");
    blk = set_block_origin (blk, [20, 36]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(pi / 180)";
+       params.gain = "diag(pi/180)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -4183,8 +4034,7 @@ in");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Radians...
-out");
+   blk = set_block_ident (blk, "Radians\nout");
    blk = set_block_origin (blk, [145, 36]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -4201,8 +4051,7 @@ function scsm = subsystem_36 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [267, 546, 509, 627]);
-   scsm = set_diagram_name (scsm, "Fahrenheit...
-to Celsius");
+   scsm = set_diagram_name (scsm, "Fahrenheit\nto Celsius");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -4216,8 +4065,7 @@ to Celsius");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Fahrenheit...
-in");
+   blk = set_block_ident (blk, "Fahrenheit\nin");
    blk = set_block_origin (blk, [20, 46]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -4239,7 +4087,7 @@ in");
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(5 / 9)";
+       params.gain = "diag(5/9)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -4256,7 +4104,7 @@ in");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -4281,8 +4129,7 @@ in");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Celsius...
-out");
+   blk = set_block_ident (blk, "Celsius\nout");
    blk = set_block_origin (blk, [205, 36]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -4301,8 +4148,7 @@ function scsm = subsystem_37 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [7, 80, 366, 286]);
-   scsm = set_diagram_name (scsm, "Polar to...
-Cartesian");
+   scsm = set_diagram_name (scsm, "Polar to\nCartesian");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -4444,8 +4290,7 @@ function scsm = subsystem_38 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [337, 532, 542, 629]);
-   scsm = set_diagram_name (scsm, "Radians...
-to Degrees");
+   scsm = set_diagram_name (scsm, "Radians\nto Degrees");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -4459,15 +4304,14 @@ to Degrees");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Radians...
-in");
+   blk = set_block_ident (blk, "Radians\nin");
    blk = set_block_origin (blk, [15, 52]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(180 / pi)";
+       params.gain = "diag(180/pi)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -4492,8 +4336,7 @@ in");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Degrees...
-out");
+   blk = set_block_ident (blk, "Degrees\nout");
    blk = set_block_origin (blk, [135, 52]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
@@ -4510,8 +4353,7 @@ function scsm = subsystem_39 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [95, 168, 718, 520]);
-   scsm = set_diagram_name (scsm, "Spherical to...
-Cartesian");
+   scsm = set_diagram_name (scsm, "Spherical to\nCartesian");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -4758,8 +4600,7 @@ function scsm = subsystem_31 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Cartesian to...
-Polar");
+   blk = set_block_ident (blk, "Cartesian to\nPolar");
    blk = set_block_origin (blk, [95, 251]);
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);
@@ -4774,8 +4615,7 @@ Polar");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Cartesian to...
-Spherical");
+   blk = set_block_ident (blk, "Cartesian to\nSpherical");
    blk = set_block_origin (blk, [95, 179]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -4790,8 +4630,7 @@ Spherical");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Celsius to...
-Fahrenheit");
+   blk = set_block_ident (blk, "Celsius to\nFahrenheit");
    blk = set_block_origin (blk, [95, 109]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -4806,8 +4645,7 @@ Fahrenheit");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Degrees to...
-Radians");
+   blk = set_block_ident (blk, "Degrees to\nRadians");
    blk = set_block_origin (blk, [20, 44]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -4822,8 +4660,7 @@ Radians");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Fahrenheit...
-to Celsius");
+   blk = set_block_ident (blk, "Fahrenheit\nto Celsius");
    blk = set_block_origin (blk, [20, 109]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -4838,8 +4675,7 @@ to Celsius");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Polar to...
-Cartesian");
+   blk = set_block_ident (blk, "Polar to\nCartesian");
    blk = set_block_origin (blk, [20, 251]);
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);
@@ -4854,8 +4690,7 @@ Cartesian");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Radians...
-to Degrees");
+   blk = set_block_ident (blk, "Radians\nto Degrees");
    blk = set_block_origin (blk, [95, 44]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -4870,8 +4705,7 @@ to Degrees");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Spherical to...
-Cartesian");
+   blk = set_block_ident (blk, "Spherical to\nCartesian");
    blk = set_block_origin (blk, [20, 179]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -4897,8 +4731,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Additional...
-Discrete");
+   blk = set_block_ident (blk, "Additional\nDiscrete");
    blk = set_block_origin (blk, [87, 50]);
    blk = set_block_size (blk, [50, 50]);
    blk = set_block_theta (blk, 0);
@@ -4913,8 +4746,7 @@ Discrete");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Additional...
-Linear");
+   blk = set_block_ident (blk, "Additional\nLinear");
    blk = set_block_origin (blk, [153, 50]);
    blk = set_block_size (blk, [50, 50]);
    blk = set_block_theta (blk, 0);
@@ -4929,8 +4761,7 @@ Linear");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Additional...
-Sinks");
+   blk = set_block_ident (blk, "Additional\nSinks");
    blk = set_block_origin (blk, [22, 50]);
    blk = set_block_size (blk, [50, 50]);
    blk = set_block_theta (blk, 0);

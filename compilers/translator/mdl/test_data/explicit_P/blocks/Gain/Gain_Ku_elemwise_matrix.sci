@@ -159,7 +159,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag([1,2,3])";
+       params.gain = "diag([1 2 3])";
        params.over = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -193,7 +193,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag([1;2;3])";
+       params.gain = "diag([1; 2; 3])";
        params.over = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -221,9 +221,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [60, 686]);
    params = struct();
-       params.txt = "Interpret vector...
- parameters...
-as 1-D is off here";
+       params.txt = "Interpret vector\n parameters\nas 1-D is off here";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -231,9 +229,7 @@ as 1-D is off here";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [69, 375]);
    params = struct();
-       params.txt = "Interpret vector...
- parameters...
-as 1-D is off here";
+       params.txt = "Interpret vector\n parameters\nas 1-D is off here";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

@@ -9,8 +9,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [163, 412, 609, 606]);
-   scsm = set_diagram_name (scsm, "Bang-bang...
-controller");
+   scsm = set_diagram_name (scsm, "Bang-bang\ncontroller");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -159,8 +158,7 @@ controller");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Relational...
-Operator");
+   blk = set_block_ident (blk, "Relational\nOperator");
    blk = set_block_origin (blk, [140, 131]);
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);
@@ -235,8 +233,7 @@ Operator");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Relational...
-Operator1");
+   blk = set_block_ident (blk, "Relational\nOperator1");
    blk = set_block_origin (blk, [140, 71]);
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);
@@ -244,7 +241,7 @@ Operator1");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -346,7 +343,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(1 / I)";
+       params.gain = "diag(1/I)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -368,8 +365,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Bang-bang...
-controller");
+   blk = set_block_ident (blk, "Bang-bang\ncontroller");
    blk = set_block_origin (blk, [95, 183]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -391,8 +387,7 @@ controller");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Brake...
-pressure");
+   blk = set_block_ident (blk, "Brake\npressure");
    blk = set_block_origin (blk, [235, 183]);
    blk = set_block_size (blk, [40, 30]);
    blk = set_block_theta (blk, 0);
@@ -409,8 +404,7 @@ pressure");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Force &...
-torque");
+   blk = set_block_ident (blk, "Force &\ntorque");
    blk = set_block_origin (blk, [305, 180]);
    blk = set_block_size (blk, [40, 36]);
    blk = set_block_theta (blk, 0);
@@ -449,7 +443,7 @@ torque");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[-1,+1]";
+       params.sgn = "[ -1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -478,8 +472,7 @@ torque");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Wheel...
-Speed");
+   blk = set_block_ident (blk, "Wheel\nSpeed");
    blk = set_block_origin (blk, [500, 177]);
    blk = set_block_size (blk, [30, 42]);
    blk = set_block_theta (blk, 0);
@@ -512,8 +505,7 @@ Speed");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [307, 326]);
    params = struct();
-       params.txt = "Calculate the Wheel Speed for the...
-Anti-Lock Braking System (ABS) Simulation ";
+       params.txt = "Calculate the Wheel Speed for the\nAnti-Lock Braking System (ABS) Simulation ";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

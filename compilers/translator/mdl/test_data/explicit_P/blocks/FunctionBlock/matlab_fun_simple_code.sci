@@ -9,8 +9,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [257, 457, 812, 717]);
-   scsm = set_diagram_name (scsm, "Embedded...
-MATLAB Function");
+   scsm = set_diagram_name (scsm, "Embedded\nMATLAB Function");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -50,7 +49,7 @@ MATLAB Function");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// FunctionName = "sf_sfun"];
+         ["// FunctionName = ""sf_sfun"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -159,8 +158,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Embedded...
-MATLAB Function");
+   blk = set_block_ident (blk, "Embedded\nMATLAB Function");
    blk = set_block_origin (blk, [175, 90]);
    blk = set_block_size (blk, [70, 46]);
    blk = set_block_theta (blk, 0);

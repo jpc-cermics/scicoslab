@@ -15,19 +15,16 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "CMBlock");
    ctx = ...
-         [// Frame = "on";
-         // ShowPortLabels = "on";
-         // TagMaxNumber = "20";
-         // DisplayStringWithTags = "Model Description:...
--------------------...
-...
-%<Description>";
-         // MaskDisplayString = "Model Description:\n-------------------\n";
-         // HorizontalTextAlignment = "Left";
-         // LeftAlignmentValue = "0.02";
-         // BlockCM = "none";
-         // SourceBlockDiagram = "sfcndemo_atmos";
-         // InitialBlockCM = "none"];
+         ["// Frame = ""on""";
+         "// ShowPortLabels = ""on""";
+         "// TagMaxNumber = ""20""";
+         "// DisplayStringWithTags = ""Model Description:\n-------------------\n\n%<Description>""";
+         "// MaskDisplayString = ""Model Description:\n-------------------\n""";
+         "// HorizontalTextAlignment = ""Left""";
+         "// LeftAlignmentValue = ""0.02""";
+         "// BlockCM = ""none""";
+         "// SourceBlockDiagram = ""sfcndemo_atmos""";
+         "// InitialBlockCM = ""none"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -84,8 +81,8 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// Parameters = "288.15,101325.0,0.0103";
-         // FunctionName = "sfun_atmos"];
+         ["// Parameters = ""288.15,101325.0,0.0103""";
+         "// FunctionName = ""sfun_atmos"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -125,9 +122,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "C-MEX Gateway...
-S-Function...
-to Fortran");
+   blk = set_block_ident (blk, "C-MEX Gateway\nS-Function\nto Fortran");
    blk = set_block_origin (blk, [225, 156]);
    blk = set_block_size (blk, [75, 76]);
    blk = set_block_theta (blk, 0);
@@ -251,7 +246,7 @@ to Fortran");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -276,8 +271,7 @@ to Fortran");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [255, 315]);
    params = struct();
-       params.txt = "Atmosphere Model in Fortran...
-C-MEX Calling Fortran Example";
+       params.txt = "Atmosphere Model in Fortran\nC-MEX Calling Fortran Example";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

@@ -241,9 +241,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [80, 219]);
    params = struct();
-       params.txt = "Note that the value is...
- specified differently here: ...
-as a [3, 1] matrix";
+       params.txt = "Note that the value is\n specified differently here: \nas a [3, 1] matrix";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

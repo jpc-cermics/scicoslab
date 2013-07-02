@@ -9,8 +9,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [293, 156, 680, 312]);
-   scsm = set_diagram_name (scsm, "Friction...
-Model");
+   scsm = set_diagram_name (scsm, "Friction\nModel");
    blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
    blk = set_block_nout (blk, 2);
@@ -36,7 +35,7 @@ Model");
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(mus / muk)";
+       params.gain = "diag(mus/muk)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -46,15 +45,14 @@ Model");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Ratio of static...
-to kinetic");
+   blk = set_block_ident (blk, "Ratio of static\nto kinetic");
    blk = set_block_origin (blk, [185, 46]);
    blk = set_block_size (blk, [80, 40]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(2 / 3 * R * muk)";
+       params.gain = "diag(2/3*R*muk)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -64,8 +62,7 @@ to kinetic");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Torque...
-Conversion");
+   blk = set_block_ident (blk, "Torque\nConversion");
    blk = set_block_origin (blk, [75, 96]);
    blk = set_block_size (blk, [80, 40]);
    blk = set_block_theta (blk, 0);
@@ -117,8 +114,7 @@ function scsm = subsystem_3 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [295, 158, 572, 283]);
-   scsm = set_diagram_name (scsm, "Break Apart...
-Detection");
+   scsm = set_diagram_name (scsm, "Break Apart\nDetection");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -315,15 +311,14 @@ function scsm = subsystem_5 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Engine...
-Damping");
+   blk = set_block_ident (blk, "Engine\nDamping");
    blk = set_block_origin (blk, [145, 88]);
    blk = set_block_size (blk, [50, 30]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(Iv / (Iv + Ie))";
+       params.gain = "diag(Iv/(Iv+Ie))";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -333,8 +328,7 @@ Damping");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Inertia...
-Ratio");
+   blk = set_block_ident (blk, "Inertia\nRatio");
    blk = set_block_origin (blk, [280, 86]);
    blk = set_block_size (blk, [95, 34]);
    blk = set_block_theta (blk, 0);
@@ -342,7 +336,7 @@ Ratio");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1,-1]";
+       params.sgn = "[ +1, -1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -359,7 +353,7 @@ Ratio");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -385,8 +379,7 @@ Ratio");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Vehicle...
-Damping");
+   blk = set_block_ident (blk, "Vehicle\nDamping");
    blk = set_block_origin (blk, [140, 33]);
    blk = set_block_size (blk, [50, 30]);
    blk = set_block_theta (blk, 0);
@@ -419,8 +412,7 @@ Damping");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Friction...
-Torque");
+   blk = set_block_ident (blk, "Friction\nTorque");
    blk = set_block_origin (blk, [460, 97]);
    blk = set_block_size (blk, [30, 12]);
    blk = set_block_theta (blk, 0);
@@ -446,8 +438,7 @@ function scsm = subsystem_6 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [287, 131, 582, 285]);
-   scsm = set_diagram_name (scsm, "Required Friction...
-for Lockup");
+   scsm = set_diagram_name (scsm, "Required Friction\nfor Lockup");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -461,8 +452,7 @@ for Lockup");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Friction...
-Torque");
+   blk = set_block_ident (blk, "Friction\nTorque");
    blk = set_block_origin (blk, [25, 101]);
    blk = set_block_size (blk, [30, 16]);
    blk = set_block_theta (blk, 0);
@@ -480,9 +470,7 @@ Torque");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Max...
-Friction...
-Torque");
+   blk = set_block_ident (blk, "Max\nFriction\nTorque");
    blk = set_block_origin (blk, [100, 67]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
@@ -606,8 +594,7 @@ function scsm = subsystem_4 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [295, 158, 848, 367]);
-   scsm = set_diagram_name (scsm, "Lockup...
-Detection");
+   scsm = set_diagram_name (scsm, "Lockup\nDetection");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -685,8 +672,7 @@ Detection");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Required Friction...
-for Lockup");
+   blk = set_block_ident (blk, "Required Friction\nfor Lockup");
    blk = set_block_origin (blk, [245, 34]);
    blk = set_block_size (blk, [130, 75]);
    blk = set_block_theta (blk, 0);
@@ -696,7 +682,7 @@ for Lockup");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -715,11 +701,11 @@ for Lockup");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "HitCross");
    ctx = ...
-         [// HitCrossingOffset = "0";
-         // ZeroCross = "1";
-         // SampleTime = "-1";
-         // ShowOutputPort = "1";
-         // HitCrossingDirection = "either"];
+         ["// HitCrossingOffset = ""0""";
+         "// ZeroCross = ""1""";
+         "// SampleTime = ""-1""";
+         "// ShowOutputPort = ""1""";
+         "// HitCrossingDirection = ""either"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -864,8 +850,8 @@ function scsm = subsystem_7 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "CombinatorialLogic");
    ctx = ...
-         [// SampleTime = "-1";
-         // TruthTable = "[0;1;0;0;1;1;1;0]"];
+         ["// SampleTime = ""-1""";
+         "// TruthTable = ""[0;1;0;0;1;1;1;0]"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -900,12 +886,12 @@ function scsm = subsystem_7 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Memory");
    ctx = ...
-         [// RTWStateStorageClass = "Auto";
-         // X0 = "0";
-         // LinearizeMemory = "0";
-         // StateMustResolveToSignalObject = "0";
-         // InheritSampleTime = "0";
-         // LinearizeAsDelay = "0"];
+         ["// RTWStateStorageClass = ""Auto""";
+         "// X0 = ""0""";
+         "// LinearizeMemory = ""0""";
+         "// StateMustResolveToSignalObject = ""0""";
+         "// InheritSampleTime = ""0""";
+         "// LinearizeAsDelay = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -1024,15 +1010,14 @@ function scsm = subsystem_8 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Engine...
-Damping");
+   blk = set_block_ident (blk, "Engine\nDamping");
    blk = set_block_origin (blk, [130, 102]);
    blk = set_block_size (blk, [50, 30]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(Iv / (Iv + Ie))";
+       params.gain = "diag(Iv/(Iv+Ie))";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1042,8 +1027,7 @@ Damping");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Inertia...
-Ratio");
+   blk = set_block_ident (blk, "Inertia\nRatio");
    blk = set_block_origin (blk, [290, 100]);
    blk = set_block_size (blk, [95, 34]);
    blk = set_block_theta (blk, 0);
@@ -1051,7 +1035,7 @@ Ratio");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1,-1]";
+       params.sgn = "[ +1, -1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1068,7 +1052,7 @@ Ratio");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1094,8 +1078,7 @@ Ratio");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Vehicle...
-Damping");
+   blk = set_block_ident (blk, "Vehicle\nDamping");
    blk = set_block_origin (blk, [130, 52]);
    blk = set_block_size (blk, [50, 30]);
    blk = set_block_theta (blk, 0);
@@ -1224,8 +1207,7 @@ function scsm = subsystem_2 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Break Apart...
-Detection");
+   blk = set_block_ident (blk, "Break Apart\nDetection");
    blk = set_block_origin (blk, [210, 72]);
    blk = set_block_size (blk, [90, 64]);
    blk = set_block_theta (blk, 0);
@@ -1240,8 +1222,7 @@ Detection");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Lockup...
-Detection");
+   blk = set_block_ident (blk, "Lockup\nDetection");
    blk = set_block_origin (blk, [210, 172]);
    blk = set_block_size (blk, [90, 64]);
    blk = set_block_theta (blk, 0);
@@ -1410,9 +1391,9 @@ function scsm = subsystem_9 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "EnablePort");
    ctx = ...
-         [// ZeroCross = "1";
-         // StatesWhenEnabling = "reset";
-         // ShowOutputPort = "0"];
+         ["// ZeroCross = ""1""";
+         "// StatesWhenEnabling = ""reset""";
+         "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1439,8 +1420,7 @@ function scsm = subsystem_9 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 1);
-   blk = set_block_ident (blk, "Engine...
-Damping");
+   blk = set_block_ident (blk, "Engine\nDamping");
    blk = set_block_origin (blk, [155, 110]);
    blk = set_block_size (blk, [45, 30]);
    blk = set_block_theta (blk, 0);
@@ -1486,8 +1466,8 @@ Damping");
        params.x0 = "0";
        params.reinit = "1";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk0 = set_block_parameters (blk0, params);
    blk0 = set_block_nin (blk0, 2);
    blk0 = set_block_nout (blk0, 1);
@@ -1515,8 +1495,7 @@ Damping");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Engine/Vehicle...
-Integrator");
+   blk = set_block_ident (blk, "Engine/Vehicle\nIntegrator");
    blk = set_block_origin (blk, [330, 157]);
    blk = set_block_size (blk, [30, 51]);
    blk = set_block_theta (blk, 0);
@@ -1540,7 +1519,7 @@ Integrator");
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(1 / (Iv + Ie))";
+       params.gain = "diag(1/(Iv+Ie))";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1558,7 +1537,7 @@ Integrator");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1,-1]";
+       params.sgn = "[ +1, -1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1584,8 +1563,7 @@ Integrator");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 1);
-   blk = set_block_ident (blk, "Vehicle...
-Damping");
+   blk = set_block_ident (blk, "Vehicle\nDamping");
    blk = set_block_origin (blk, [155, 39]);
    blk = set_block_size (blk, [45, 32]);
    blk = set_block_theta (blk, 0);
@@ -1723,9 +1701,9 @@ function scsm = subsystem_11 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "EnablePort");
    ctx = ...
-         [// ZeroCross = "1";
-         // StatesWhenEnabling = "reset";
-         // ShowOutputPort = "0"];
+         ["// ZeroCross = ""1""";
+         "// StatesWhenEnabling = ""reset""";
+         "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1743,7 +1721,7 @@ function scsm = subsystem_11 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1,-1]";
+       params.sgn = "[ +1, -1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1770,15 +1748,14 @@ function scsm = subsystem_11 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 1);
-   blk = set_block_ident (blk, "Engine...
-Damping");
+   blk = set_block_ident (blk, "Engine\nDamping");
    blk = set_block_origin (blk, [180, 263]);
    blk = set_block_size (blk, [70, 30]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(1 / Ie)";
+       params.gain = "diag(1/Ie)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1788,8 +1765,7 @@ Damping");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Engine...
-Inertia");
+   blk = set_block_ident (blk, "Engine\nInertia");
    blk = set_block_origin (blk, [185, 338]);
    blk = set_block_size (blk, [65, 30]);
    blk = set_block_theta (blk, 0);
@@ -1835,8 +1811,8 @@ Inertia");
        params.x0 = "0";
        params.reinit = "1";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk0 = set_block_parameters (blk0, params);
    blk0 = set_block_nin (blk0, 2);
    blk0 = set_block_nout (blk0, 1);
@@ -1864,8 +1840,7 @@ Inertia");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Engine...
-Integrator");
+   blk = set_block_ident (blk, "Engine\nIntegrator");
    blk = set_block_origin (blk, [345, 313]);
    blk = set_block_size (blk, [35, 55]);
    blk = set_block_theta (blk, 0);
@@ -1906,7 +1881,7 @@ Integrator");
    [scsm, block_tag12] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -1915,10 +1890,7 @@ Integrator");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Max...
-Dynamic...
-Friction...
-Torque");
+   blk = set_block_ident (blk, "Max\nDynamic\nFriction\nTorque");
    blk = set_block_origin (blk, [75, 196]);
    blk = set_block_size (blk, [30, 24]);
    blk = set_block_theta (blk, 0);
@@ -1926,7 +1898,7 @@ Torque");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1953,15 +1925,14 @@ Torque");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 1);
-   blk = set_block_ident (blk, "Vehicle...
-Damping");
+   blk = set_block_ident (blk, "Vehicle\nDamping");
    blk = set_block_origin (blk, [190, 103]);
    blk = set_block_size (blk, [60, 30]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag15] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
    params = struct();
-       params.gain = "diag(1 / Iv)";
+       params.gain = "diag(1/Iv)";
        params.over = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1971,8 +1942,7 @@ Damping");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Vehicle...
-Inertia");
+   blk = set_block_ident (blk, "Vehicle\nInertia");
    blk = set_block_origin (blk, [180, 191]);
    blk = set_block_size (blk, [60, 34]);
    blk = set_block_theta (blk, 0);
@@ -2018,8 +1988,8 @@ Inertia");
        params.x0 = "0";
        params.reinit = "1";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk0 = set_block_parameters (blk0, params);
    blk0 = set_block_nin (blk0, 2);
    blk0 = set_block_nout (blk0, 1);
@@ -2047,8 +2017,7 @@ Inertia");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Vehicle...
-Integrator");
+   blk = set_block_ident (blk, "Vehicle\nIntegrator");
    blk = set_block_origin (blk, [345, 168]);
    blk = set_block_size (blk, [35, 55]);
    blk = set_block_theta (blk, 0);
@@ -2056,7 +2025,7 @@ Integrator");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -2230,8 +2199,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Clutch...
-Pedal");
+   blk = set_block_ident (blk, "Clutch\nPedal");
    blk = set_block_origin (blk, [15, 95]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -2250,8 +2218,7 @@ Pedal");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Engine...
-Torque");
+   blk = set_block_ident (blk, "Engine\nTorque");
    blk = set_block_origin (blk, [150, 261]);
    blk = set_block_size (blk, [35, 48]);
    blk = set_block_theta (blk, 0);
@@ -2264,8 +2231,7 @@ Torque");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Friction...
-Model");
+   blk = set_block_ident (blk, "Friction\nModel");
    blk = set_block_origin (blk, [70, 69]);
    blk = set_block_size (blk, [50, 87]);
    blk = set_block_theta (blk, 0);
@@ -2456,8 +2422,7 @@ Model");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FrictionTorque...
-Required for Lockup");
+   blk = set_block_ident (blk, "FrictionTorque\nRequired for Lockup");
    blk = set_block_origin (blk, [450, 67]);
    blk = set_block_size (blk, [30, 16]);
    blk = set_block_theta (blk, 0);
@@ -2473,8 +2438,7 @@ Required for Lockup");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Max Static...
-Friction Torque");
+   blk = set_block_ident (blk, "Max Static\nFriction Torque");
    blk = set_block_origin (blk, [170, 62]);
    blk = set_block_size (blk, [30, 16]);
    blk = set_block_theta (blk, 0);
@@ -2504,8 +2468,7 @@ Friction Torque");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [295, 599]);
    params = struct();
-       params.txt = "Building a Clutch Lock-Up Model...
-A Demonstration of Enabled Subsystems";
+       params.txt = "Building a Clutch Lock-Up Model\nA Demonstration of Enabled Subsystems";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -2525,8 +2488,7 @@ sldemo_clutch = set_final_time (sldemo_clutch, "10");
 tol = [ "1e-7"; "1e-6"; "auto"; "10"; "0"; "ode23"; "auto" ];
 sldemo_clutch = set_solver_parameters (sldemo_clutch, tol);
 wks = ...
-      ["% Load initial conditions and other information...
-load(''sldemo_clutchparam'')";
+      [" // Load initial conditions and other information\nload(''sldemo_clutchparam'')";
       "_final_simulation_time = 10"];
 sldemo_clutch = set_model_workspace (sldemo_clutch, wks);
 

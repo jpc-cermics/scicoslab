@@ -91,8 +91,8 @@ function scsm = subsystem_0 ()
        params.x0 = "0";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -152,7 +152,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,-1]";
+       params.sgn = "[ +1, -1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -169,7 +169,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -226,14 +226,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [182, 69]);
    params = struct();
-       params.txt = "This model demonstrates a state-space system that has matrix signals:...
-...
-xdot = Ax-BKx + Bu ...
-y = Cx...
-...
-The state feedback matrix K was chosen such that the eigenvalues of...
-A-BK equal -1+i, -1-i, -2, -3. This ensures that the system is stable....
-";
+       params.txt = "This model demonstrates a state-space system that has matrix signals:\n\nxdot = Ax-BKx + Bu \ny = Cx\n\nThe state feedback matrix K was chosen such that the eigenvalues of\nA-BK equal -1+i, -1-i, -2, -3. This ensures that the system is stable.\n";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

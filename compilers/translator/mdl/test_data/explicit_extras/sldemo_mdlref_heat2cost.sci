@@ -51,8 +51,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Dollar...
-Gain");
+   blk = set_block_ident (blk, "Dollar\nGain");
    blk = set_block_origin (blk, [250, 86]);
    blk = set_block_size (blk, [50, 26]);
    blk = set_block_theta (blk, 0);
@@ -62,8 +61,8 @@ Gain");
        params.x0 = "0";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);

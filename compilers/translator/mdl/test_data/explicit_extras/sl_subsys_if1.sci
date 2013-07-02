@@ -9,8 +9,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
-   scsm = set_diagram_name (scsm, " Subsystem...
-definitions");
+   scsm = set_diagram_name (scsm, " Subsystem\ndefinitions");
 
 endfunction;
 
@@ -27,13 +26,13 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         [// ZeroCross = "1";
-         // SampleTime = "1";
-         // OutputDataType = "auto";
-         // StatesWhenEnabling = "inherit";
-         // TriggerType = "either";
-         // SampleTimeType = "triggered";
-         // ShowOutputPort = "1"];
+         ["// ZeroCross = ""1""";
+         "// SampleTime = ""1""";
+         "// OutputDataType = ""auto""";
+         "// StatesWhenEnabling = ""inherit""";
+         "// TriggerType = ""either""";
+         "// SampleTimeType = ""triggered""";
+         "// ShowOutputPort = ""1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -76,7 +75,7 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// FunctionName = "sf_sfun"];
+         ["// FunctionName = ""sf_sfun"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -171,8 +170,8 @@ function scsm = subsystem_3 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "ActionPort");
    ctx = ...
-         [// ActionType = "else";
-         // InitializeStates = "held"];
+         ["// ActionType = ""else""";
+         "// InitializeStates = ""held"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -298,7 +297,7 @@ function scsm = subsystem_3 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -431,8 +430,7 @@ function scsm = subsystem_3 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [49, 183]);
    params = struct();
-       params.txt = "Other logic your model may need. Here we just count the number...
-of times we''ve beed called.";
+       params.txt = "Other logic your model may need. Here we just count the number\nof times we''ve beed called.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -458,8 +456,8 @@ function scsm = subsystem_4 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "ActionPort");
    ctx = ...
-         [// ActionType = "then";
-         // InitializeStates = "held"];
+         ["// ActionType = ""then""";
+         "// InitializeStates = ""held"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -569,7 +567,7 @@ function scsm = subsystem_4 ()
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -718,8 +716,7 @@ function scsm = subsystem_4 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [49, 152]);
    params = struct();
-       params.txt = "Other logic your model may need. Here we just count the number...
-of times we''ve beed called.";
+       params.txt = "Other logic your model may need. Here we just count the number\nof times we''ve beed called.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -784,11 +781,11 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "If");
    ctx = ...
-         [// ZeroCross = "1";
-         // SampleTime = "-1";
-         // IfExpression = "u1 ~= 0";
-         // ShowElse = "1";
-         // NumInputs = "1"];
+         ["// ZeroCross = ""1""";
+         "// SampleTime = ""-1""";
+         "// IfExpression = ""u1 ~= 0""";
+         "// ShowElse = ""1""";
+         "// NumInputs = ""1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -863,14 +860,14 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DiscretePulseGenerator");
    ctx = ...
-         [// VectorParams1D = "1";
-         // SampleTime = "1";
-         // TimeSource = "Use simulation time";
-         // PulseType = "Sample based";
-         // PhaseDelay = "0";
-         // PulseWidth = "1";
-         // Amplitude = "1";
-         // Period = "2"];
+         ["// VectorParams1D = ""1""";
+         "// SampleTime = ""1""";
+         "// TimeSource = ""Use simulation time""";
+         "// PulseType = ""Sample based""";
+         "// PhaseDelay = ""0""";
+         "// PulseWidth = ""1""";
+         "// Amplitude = ""1""";
+         "// Period = ""2"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct();
@@ -887,8 +884,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Pulse...
-Generator");
+   blk = set_block_ident (blk, "Pulse\nGenerator");
    blk = set_block_origin (blk, [50, 326]);
    blk = set_block_size (blk, [40, 30]);
    blk = set_block_theta (blk, 0);
@@ -953,13 +949,7 @@ Generator");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [210, 427]);
    params = struct();
-       params.txt = "If block and action subsystem...
-...
-The ''if'' block allows for simple conditional expressions on the input signal....
-The suggested method of performing more complex supervisory logic is to...
-create a state chart to drive the ''if'' block as in the following example....
-State charts have the advantage of clearly illustrating complex decision...
-logic.";
+       params.txt = "If block and action subsystem\n\nThe ''if'' block allows for simple conditional expressions on the input signal.\nThe suggested method of performing more complex supervisory logic is to\ncreate a state chart to drive the ''if'' block as in the following example.\nState charts have the advantage of clearly illustrating complex decision\nlogic.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

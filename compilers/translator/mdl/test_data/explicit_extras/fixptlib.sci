@@ -15,7 +15,7 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "");
    ctx = ...
-         [// LibraryVersion = "1.1605"];
+         ["// LibraryVersion = ""1.1605"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [0, 1, 1]);
@@ -40,8 +40,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Abs");
+   blk = set_block_ident (blk, "FixPt\nAbs");
    blk = set_block_origin (blk, [335, -552]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -51,11 +50,11 @@ Abs");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Bitwise Operator");
    ctx = ...
-         [// UseBitMask = "1";
-         // NumInputPorts = "2";
-         // logicop = "AND";
-         // BitMask = "2^5+2^2+2^0";
-         // BitMaskRealWorld = "Stored Integer"];
+         ["// UseBitMask = ""1""";
+         "// NumInputPorts = ""2""";
+         "// logicop = ""AND""";
+         "// BitMask = ""2^5+2^2+2^0""";
+         "// BitMaskRealWorld = ""Stored Integer"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -81,9 +80,7 @@ Abs");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Bitwise...
-Operator");
+   blk = set_block_ident (blk, "FixPt\nBitwise\nOperator");
    blk = set_block_origin (blk, [335, -462]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -99,8 +96,7 @@ Operator");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Constant");
+   blk = set_block_ident (blk, "FixPt\nConstant");
    blk = set_block_origin (blk, [15, -192]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -118,8 +114,7 @@ Constant");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Conversion");
+   blk = set_block_ident (blk, "FixPt\nConversion");
    blk = set_block_origin (blk, [175, -102]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -129,9 +124,9 @@ Conversion");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Conversion Inherited");
    ctx = ...
-         [// ConvertRealWorld = "Real World Value";
-         // DoSatur = "0";
-         // RndMeth = "Floor"];
+         ["// ConvertRealWorld = ""Real World Value""";
+         "// DoSatur = ""0""";
+         "// RndMeth = ""Floor"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -166,9 +161,7 @@ Conversion");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Conversion...
-Inherited");
+   blk = set_block_ident (blk, "FixPt\nConversion\nInherited");
    blk = set_block_origin (blk, [255, -102]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -178,12 +171,12 @@ Inherited");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "DeadZone");
    ctx = ...
-         [// LowerValue = "-1";
-         // ZeroCross = "0";
-         // SampleTime = "-1";
-         // UpperValue = "1";
-         // SaturateOnIntegerOverflow = "0";
-         // LinearizeAsGain = "0"];
+         ["// LowerValue = ""-1""";
+         "// ZeroCross = ""0""";
+         "// SampleTime = ""-1""";
+         "// UpperValue = ""1""";
+         "// SaturateOnIntegerOverflow = ""0""";
+         "// LinearizeAsGain = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -209,8 +202,7 @@ Inherited");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Dead Zone");
+   blk = set_block_ident (blk, "FixPt\nDead Zone");
    blk = set_block_origin (blk, [95, -552]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -284,9 +276,7 @@ Dead Zone");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Dot...
-Product");
+   blk = set_block_ident (blk, "FixPt\nDot\nProduct");
    blk = set_block_origin (blk, [335, -283]);
    blk = set_block_size (blk, [40, 42]);
    blk = set_block_theta (blk, 0);
@@ -296,14 +286,14 @@ Product");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Lookup Table Dynamic");
    ctx = ...
-         [// OutDataType = "sfix(16)";
-         // OutputDataTypeScalingMode = "Specify via dialog";
-         // DoSatur = "0";
-         // OutDataTypeStr = "fixdt(1,16,10)";
-         // OutScaling = "2^-10";
-         // LookUpMeth = "Interpolation-Use End Values";
-         // LockScale = "0";
-         // RndMeth = "Floor"];
+         ["// OutDataType = ""sfix(16)""";
+         "// OutputDataTypeScalingMode = ""Specify via dialog""";
+         "// DoSatur = ""0""";
+         "// OutDataTypeStr = ""fixdt(1,16,10)""";
+         "// OutScaling = ""2^-10""";
+         "// LookUpMeth = ""Interpolation-Use End Values""";
+         "// LockScale = ""0""";
+         "// RndMeth = ""Floor"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -347,10 +337,7 @@ Product");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Dynamic...
-Look-Up...
-Table");
+   blk = set_block_ident (blk, "FixPt\nDynamic\nLook-Up\nTable");
    blk = set_block_origin (blk, [175, -372]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -360,22 +347,22 @@ Table");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Weighted Moving Average");
    ctx = ...
-         [// OutDataType = "sfix(16)";
-         // GainDataType = "sfix( 16 )";
-         // GainScaling = "2^-10";
-         // OutputDataTypeScalingMode = "Specify via dialog";
-         // GainDataTypeScalingMode = "Specify via dialog";
-         // mgainval = "[0.1:0.1:1 0.9:-0.1:0.1]";
-         // DoSatur = "0";
-         // OutDataTypeStr = "fixdt(1,16,10)";
-         // OutScaling = "2^-10";
-         // GainDataTypeStr = "sfix( 16 )";
-         // MatRadixGroup = "Best Precision: Matrix-wise";
-         // LibraryVersion = "1.12";
-         // samptime = "-1";
-         // LockScale = "0";
-         // RndMeth = "Floor";
-         // vinit = "0.0"];
+         ["// OutDataType = ""sfix(16)""";
+         "// GainDataType = ""sfix( 16 )""";
+         "// GainScaling = ""2^-10""";
+         "// OutputDataTypeScalingMode = ""Specify via dialog""";
+         "// GainDataTypeScalingMode = ""Specify via dialog""";
+         "// mgainval = ""[0.1:0.1:1 0.9:-0.1:0.1]""";
+         "// DoSatur = ""0""";
+         "// OutDataTypeStr = ""fixdt(1,16,10)""";
+         "// OutScaling = ""2^-10""";
+         "// GainDataTypeStr = ""sfix( 16 )""";
+         "// MatRadixGroup = ""Best Precision: Matrix-wise""";
+         "// LibraryVersion = ""1.12""";
+         "// samptime = ""-1""";
+         "// LockScale = ""0""";
+         "// RndMeth = ""Floor""";
+         "// vinit = ""0.0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -401,8 +388,7 @@ Table");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-FIR");
+   blk = set_block_ident (blk, "FixPt\nFIR");
    blk = set_block_origin (blk, [255, -282]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -412,7 +398,7 @@ FIR");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Fixed-Point GUI");
    ctx = ...
-         [// LibraryVersion = "1.1762"];
+         ["// LibraryVersion = ""1.1762"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 0.647059, 0]);
@@ -438,8 +424,7 @@ FIR");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Gain");
+   blk = set_block_ident (blk, "FixPt\nGain");
    blk = set_block_origin (blk, [95, -282]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -457,8 +442,7 @@ Gain");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Gateway In");
+   blk = set_block_ident (blk, "FixPt\nGateway In");
    blk = set_block_origin (blk, [15, -102]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -468,9 +452,9 @@ Gateway In");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Conversion Inherited");
    ctx = ...
-         [// ConvertRealWorld = "Real World Value";
-         // DoSatur = "0";
-         // RndMeth = "Floor"];
+         ["// ConvertRealWorld = ""Real World Value""";
+         "// DoSatur = ""0""";
+         "// RndMeth = ""Floor"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -505,9 +489,7 @@ Gateway In");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Gateway In...
-Inherited");
+   blk = set_block_ident (blk, "FixPt\nGateway In\nInherited");
    blk = set_block_origin (blk, [95, -102]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -525,8 +507,7 @@ Inherited");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Gateway Out");
+   blk = set_block_ident (blk, "FixPt\nGateway Out");
    blk = set_block_origin (blk, [415, -102]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -536,21 +517,21 @@ Gateway Out");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Delay");
    ctx = ...
-         [// InitialConditionSource = "Dialog";
-         // RemoveProtectionDelayLength = "0";
-         // InputProcessing = "Inherited";
-         // PreventDirectFeedthrough = "0";
-         // InitialCondition = "0.0";
-         // DelayLengthSource = "Dialog";
-         // SampleTime = "-1";
-         // DelayLength = "4";
-         // StateMustResolveToSignalObject = "0";
-         // DiagnosticForOutOfRangeDelayLength = "None";
-         // UseCircularBuffer = "0";
-         // InputPortMap = "u0";
-         // DelayLengthUpperLimit = "100";
-         // ExternalReset = "None";
-         // CodeGenStateStorageClass = "Auto"];
+         ["// InitialConditionSource = ""Dialog""";
+         "// RemoveProtectionDelayLength = ""0""";
+         "// InputProcessing = ""Inherited""";
+         "// PreventDirectFeedthrough = ""0""";
+         "// InitialCondition = ""0.0""";
+         "// DelayLengthSource = ""Dialog""";
+         "// SampleTime = ""-1""";
+         "// DelayLength = ""4""";
+         "// StateMustResolveToSignalObject = ""0""";
+         "// DiagnosticForOutOfRangeDelayLength = ""None""";
+         "// UseCircularBuffer = ""0""";
+         "// InputPortMap = ""u0""";
+         "// DelayLengthUpperLimit = ""100""";
+         "// ExternalReset = ""None""";
+         "// CodeGenStateStorageClass = ""Auto"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -576,8 +557,7 @@ Gateway Out");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Integer Delay");
+   blk = set_block_ident (blk, "FixPt\nInteger Delay");
    blk = set_block_origin (blk, [335, -192]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -596,9 +576,7 @@ Integer Delay");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Logical...
-Operator");
+   blk = set_block_ident (blk, "FixPt\nLogical\nOperator");
    blk = set_block_origin (blk, [255, -462]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -618,9 +596,7 @@ Operator");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Look-Up...
-Table");
+   blk = set_block_ident (blk, "FixPt\nLook-Up\nTable");
    blk = set_block_origin (blk, [15, -372]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -630,8 +606,8 @@ Table");
        params.xx = "[1: 3]";
        params.yy = "[1: 3]";
        params.zz = "[4,5,6;16,19,20;10,18,23]";
-       params.Method = "1";
        params.graf = "n";
+       params.Method = "1";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -640,9 +616,7 @@ Table");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Look-Up...
-Table (2-D)");
+   blk = set_block_ident (blk, "FixPt\nLook-Up\nTable (2-D)");
    blk = set_block_origin (blk, [95, -372]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -659,9 +633,7 @@ Table (2-D)");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Matrix...
-Gain");
+   blk = set_block_ident (blk, "FixPt\nMatrix\nGain");
    blk = set_block_origin (blk, [175, -282]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -679,8 +651,7 @@ Gain");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-MinMax");
+   blk = set_block_ident (blk, "FixPt\nMinMax");
    blk = set_block_origin (blk, [415, -552]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -698,16 +669,14 @@ MinMax");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-MultiPort...
-Switch");
+   blk = set_block_ident (blk, "FixPt\nMultiPort\nSwitch");
    blk = set_block_origin (blk, [95, -462]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag20] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
    params = struct();
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -716,8 +685,7 @@ Switch");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Product");
+   blk = set_block_ident (blk, "FixPt\nProduct");
    blk = set_block_origin (blk, [15, -282]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -792,9 +760,7 @@ Product");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Relational...
-Operator");
+   blk = set_block_ident (blk, "FixPt\nRelational\nOperator");
    blk = set_block_origin (blk, [175, -462]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -814,8 +780,7 @@ Operator");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Relay");
+   blk = set_block_ident (blk, "FixPt\nRelay");
    blk = set_block_origin (blk, [255, -552]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -833,8 +798,7 @@ Relay");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Saturation");
+   blk = set_block_ident (blk, "FixPt\nSaturation");
    blk = set_block_origin (blk, [15, -552]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -850,8 +814,7 @@ Saturation");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Sign");
+   blk = set_block_ident (blk, "FixPt\nSign");
    blk = set_block_origin (blk, [175, -552]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -859,7 +822,7 @@ Sign");
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "1";
-       params.sgn = "[+1,+1]";
+       params.sgn = "[ +1, +1 ]";
        params.satur = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -869,8 +832,7 @@ Sign");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Sum");
+   blk = set_block_ident (blk, "FixPt\nSum");
    blk = set_block_origin (blk, [95, -192]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -889,8 +851,7 @@ Sum");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Switch");
+   blk = set_block_ident (blk, "FixPt\nSwitch");
    blk = set_block_origin (blk, [15, -462]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -900,11 +861,11 @@ Switch");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Tapped Delay Line");
    ctx = ...
-         [// DelayOrder = "Oldest";
-         // includeCurrent = "0";
-         // NumDelays = "4";
-         // samptime = "-1";
-         // vinit = "0.0"];
+         ["// DelayOrder = ""Oldest""";
+         "// includeCurrent = ""0""";
+         "// NumDelays = ""4""";
+         "// samptime = ""-1""";
+         "// vinit = ""0.0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -930,8 +891,7 @@ Switch");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Tapped Delay");
+   blk = set_block_ident (blk, "FixPt\nTapped Delay");
    blk = set_block_origin (blk, [255, -192]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -941,8 +901,8 @@ Tapped Delay");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "UnaryMinus");
    ctx = ...
-         [// SampleTime = "-1";
-         // SaturateOnIntegerOverflow = "0"];
+         ["// SampleTime = ""-1""";
+         "// SaturateOnIntegerOverflow = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -968,8 +928,7 @@ Tapped Delay");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Unary Minus");
+   blk = set_block_ident (blk, "FixPt\nUnary Minus");
    blk = set_block_origin (blk, [415, -282]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -986,8 +945,7 @@ Unary Minus");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Unit Delay");
+   blk = set_block_ident (blk, "FixPt\nUnit Delay");
    blk = set_block_origin (blk, [175, -192]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -1046,9 +1004,7 @@ Unit Delay");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "FixPt...
-Zero-Order...
-Hold");
+   blk = set_block_ident (blk, "FixPt\nZero-Order\nHold");
    blk = set_block_origin (blk, [415, -192]);
    blk = set_block_size (blk, [40, 40]);
    blk = set_block_theta (blk, 0);
@@ -1058,16 +1014,16 @@ Hold");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "GoToSimulinkLibrary");
    ctx = ...
-         [// SystemSampleTime = "-1";
-         // ShowPortLabels = "FromPortIcon";
-         // RTWMemSecDataConstants = "Inherit from model";
-         // GeneratePreprocessorConditionals = "0";
-         // RTWMemSecFuncInitTerm = "Inherit from model";
-         // LibraryVersion = "1.1762";
-         // RTWMemSecDataParameters = "Inherit from model";
-         // RTWMemSecDataInternal = "Inherit from model";
-         // FunctionWithSeparateData = "0";
-         // RTWMemSecFuncExecute = "Inherit from model"];
+         ["// SystemSampleTime = ""-1""";
+         "// ShowPortLabels = ""FromPortIcon""";
+         "// RTWMemSecDataConstants = ""Inherit from model""";
+         "// GeneratePreprocessorConditionals = ""0""";
+         "// RTWMemSecFuncInitTerm = ""Inherit from model""";
+         "// LibraryVersion = ""1.1762""";
+         "// RTWMemSecDataParameters = ""Inherit from model""";
+         "// RTWMemSecDataInternal = ""Inherit from model""";
+         "// FunctionWithSeparateData = ""0""";
+         "// RTWMemSecFuncExecute = ""Inherit from model"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [0, 1, 1]);

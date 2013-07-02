@@ -15,11 +15,11 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Bitwise Operator");
    ctx = ...
-         [// UseBitMask = "0";
-         // NumInputPorts = "1";
-         // logicop = "NOR";
-         // BitMask = "bin2dec(''11011001'')";
-         // BitMaskRealWorld = "Stored Integer"];
+         ["// UseBitMask = ""0""";
+         "// NumInputPorts = ""1""";
+         "// logicop = ""NOR""";
+         "// BitMask = ""bin2dec(''''11011001'''')""";
+         "// BitMaskRealWorld = ""Stored Integer"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -45,8 +45,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Bitwise...
-Operator1");
+   blk = set_block_ident (blk, "Bitwise\nOperator1");
    blk = set_block_origin (blk, [245, 298]);
    blk = set_block_size (blk, [40, 38]);
    blk = set_block_theta (blk, 0);
@@ -56,11 +55,11 @@ Operator1");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Bitwise Operator");
    ctx = ...
-         [// UseBitMask = "0";
-         // NumInputPorts = "1";
-         // logicop = "NAND";
-         // BitMask = "254";
-         // BitMaskRealWorld = "Stored Integer"];
+         ["// UseBitMask = ""0""";
+         "// NumInputPorts = ""1""";
+         "// logicop = ""NAND""";
+         "// BitMask = ""254""";
+         "// BitMaskRealWorld = ""Stored Integer"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -86,8 +85,7 @@ Operator1");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Bitwise...
-Operator2");
+   blk = set_block_ident (blk, "Bitwise\nOperator2");
    blk = set_block_origin (blk, [245, 213]);
    blk = set_block_size (blk, [40, 38]);
    blk = set_block_theta (blk, 0);
@@ -97,11 +95,11 @@ Operator2");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Bitwise Operator");
    ctx = ...
-         [// UseBitMask = "0";
-         // NumInputPorts = "1";
-         // logicop = "NOT";
-         // BitMask = "bin2dec(''11011001'')";
-         // BitMaskRealWorld = "Stored Integer"];
+         ["// UseBitMask = ""0""";
+         "// NumInputPorts = ""1""";
+         "// logicop = ""NOT""";
+         "// BitMask = ""bin2dec(''''11011001'''')""";
+         "// BitMaskRealWorld = ""Stored Integer"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -127,8 +125,7 @@ Operator2");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Bitwise...
-Operator3");
+   blk = set_block_ident (blk, "Bitwise\nOperator3");
    blk = set_block_origin (blk, [245, 378]);
    blk = set_block_size (blk, [40, 38]);
    blk = set_block_theta (blk, 0);
@@ -138,11 +135,11 @@ Operator3");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Bitwise Operator");
    ctx = ...
-         [// UseBitMask = "0";
-         // NumInputPorts = "1";
-         // logicop = "NOT";
-         // BitMask = "bin2dec(''11011001'')";
-         // BitMaskRealWorld = "Stored Integer"];
+         ["// UseBitMask = ""0""";
+         "// NumInputPorts = ""1""";
+         "// logicop = ""NOT""";
+         "// BitMask = ""bin2dec(''''11011001'''')""";
+         "// BitMaskRealWorld = ""Stored Integer"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -168,8 +165,7 @@ Operator3");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Bitwise...
-Operator4");
+   blk = set_block_ident (blk, "Bitwise\nOperator4");
    blk = set_block_origin (blk, [245, 123]);
    blk = set_block_size (blk, [40, 38]);
    blk = set_block_theta (blk, 0);

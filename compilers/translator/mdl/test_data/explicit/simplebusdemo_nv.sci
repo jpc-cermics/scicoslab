@@ -33,8 +33,8 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "BusSelector");
    ctx = ...
-         [// OutputSignals = "bus2.Pulse,bus1.Chirp";
-         // OutputAsBus = "0"];
+         ["// OutputSignals = ""bus2.Pulse,bus1.Chirp""";
+         "// OutputAsBus = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -67,8 +67,7 @@ function scsm = subsystem_1 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Bus...
-Selector");
+   blk = set_block_ident (blk, "Bus\nSelector");
    blk = set_block_origin (blk, [110, 183]);
    blk = set_block_size (blk, [5, 87]);
    blk = set_block_theta (blk, 0);
@@ -264,8 +263,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Bus...
-Creator");
+   blk = set_block_ident (blk, "Bus\nCreator");
    blk = set_block_origin (blk, [225, 319]);
    blk = set_block_size (blk, [5, 38]);
    blk = set_block_theta (blk, 0);
@@ -281,8 +279,7 @@ Creator");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Bus...
-Creator1");
+   blk = set_block_ident (blk, "Bus\nCreator1");
    blk = set_block_origin (blk, [150, 399]);
    blk = set_block_size (blk, [5, 38]);
    blk = set_block_theta (blk, 0);
@@ -298,8 +295,7 @@ Creator1");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Bus...
-Creator2");
+   blk = set_block_ident (blk, "Bus\nCreator2");
    blk = set_block_origin (blk, [150, 214]);
    blk = set_block_size (blk, [5, 38]);
    blk = set_block_theta (blk, 0);

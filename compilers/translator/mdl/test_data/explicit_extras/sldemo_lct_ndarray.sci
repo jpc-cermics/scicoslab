@@ -62,7 +62,7 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// FunctionName = "sldemo_sfun_ndarray_add"];
+         ["// FunctionName = ""sldemo_sfun_ndarray_add"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -124,10 +124,7 @@ function scsm = subsystem_2 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [131, 77]);
    params = struct();
-       params.txt = "This legacy function computes the addition of the 2 input signals:...
-   - Input1 and Input2 are dynamically sized 3D arrays...
-   - Output1 is a dynamically sized 3D array of same size as Input1...
-   - the last 3 function''s arguments allow to pass the Input1''s dimensions to the legacy function";
+       params.txt = "This legacy function computes the addition of the 2 input signals:\n   - Input1 and Input2 are dynamically sized 3D arrays\n   - Output1 is a dynamically sized 3D array of same size as Input1\n   - the last 3 function''s arguments allow to pass the Input1''s dimensions to the legacy function";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -232,8 +229,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [341, 353]);
    params = struct();
-       params.txt = "This demonstration illustrates how the Legacy Code Tool is used to ...
-call legacy functions that accept Multi-Dimensional signals";
+       params.txt = "This demonstration illustrates how the Legacy Code Tool is used to \ncall legacy functions that accept Multi-Dimensional signals";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -249,8 +245,7 @@ call legacy functions that accept Multi-Dimensional signals";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [57, 132]);
    params = struct();
-       params.txt = "To view the sources for this demonstration...
-click the links below.";
+       params.txt = "To view the sources for this demonstration\nclick the links below.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);

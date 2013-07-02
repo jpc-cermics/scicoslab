@@ -350,8 +350,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Relational...
-Operator");
+   blk = set_block_ident (blk, "Relational\nOperator");
    blk = set_block_origin (blk, [385, 651]);
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);
@@ -426,8 +425,7 @@ Operator");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Relational...
-Operator1");
+   blk = set_block_ident (blk, "Relational\nOperator1");
    blk = set_block_origin (blk, [385, 506]);
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);
@@ -502,8 +500,7 @@ Operator1");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Relational...
-Operator2");
+   blk = set_block_ident (blk, "Relational\nOperator2");
    blk = set_block_origin (blk, [385, 371]);
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);
@@ -578,8 +575,7 @@ Operator2");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Relational...
-Operator3");
+   blk = set_block_ident (blk, "Relational\nOperator3");
    blk = set_block_origin (blk, [385, 241]);
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);
@@ -654,8 +650,7 @@ Operator3");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Relational...
-Operator4");
+   blk = set_block_ident (blk, "Relational\nOperator4");
    blk = set_block_origin (blk, [385, 96]);
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);

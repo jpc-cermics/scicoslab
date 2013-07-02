@@ -20,8 +20,7 @@ function scsm = subsystem_2 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [567, 200, 972, 385]);
-   scsm = set_diagram_name (scsm, "Variable Pulse...
-Generator");
+   scsm = set_diagram_name (scsm, "Variable Pulse\nGenerator");
    blk = instantiate_block ("GAINBLK");
    params = struct();
        params.gain = "diag(40)";
@@ -44,7 +43,7 @@ Generator");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "M-S-Function");
    ctx = ...
-         [// FunctionName = "msfcn_varpulse"];
+         ["// FunctionName = ""msfcn_varpulse"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -63,8 +62,7 @@ Generator");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Level-2 MATLAB file S-Function that...
-implements a variable pulse generator");
+   blk = set_block_ident (blk, "Level-2 MATLAB file S-Function that\nimplements a variable pulse generator");
    blk = set_block_origin (blk, [230, 114]);
    blk = set_block_size (blk, [150, 42]);
    blk = set_block_theta (blk, 0);
@@ -169,8 +167,7 @@ implements a variable pulse generator");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Random...
-Number");
+   blk = set_block_ident (blk, "Random\nNumber");
    blk = set_block_origin (blk, [25, 120]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
@@ -256,8 +253,7 @@ function scsm = subsystem_0 ()
        params.per = "20";
        params.N = "15";
        params.heritance = "1";
-       params.nom = "Variable...
-Pulse Signal";
+       params.nom = "Variable\nPulse Signal";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -266,8 +262,7 @@ Pulse Signal";
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Variable...
-Pulse Signal");
+   blk = set_block_ident (blk, "Variable\nPulse Signal");
    blk = set_block_origin (blk, [315, 172]);
    blk = set_block_size (blk, [30, 32]);
    blk = set_block_theta (blk, 0);
@@ -280,8 +275,7 @@ Pulse Signal");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Variable Pulse...
-Generator");
+   blk = set_block_ident (blk, "Variable Pulse\nGenerator");
    blk = set_block_origin (blk, [85, 163]);
    blk = set_block_size (blk, [80, 50]);
    blk = set_block_theta (blk, 0);

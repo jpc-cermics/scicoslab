@@ -9,8 +9,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [317, 87, 557, 196]);
-   scsm = set_diagram_name (scsm, "Animation...
-Function");
+   scsm = set_diagram_name (scsm, "Animation\nFunction");
    blk = instantiate_block ("IN_f");
    params = struct();
        params.prt = "1";
@@ -34,8 +33,8 @@ Function");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         [// Parameters = "0.05";
-         // FunctionName = "pndanim3"];
+         ["// Parameters = ""0.05""";
+         "// FunctionName = ""pndanim3"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -54,8 +53,7 @@ Function");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 1);
-   blk = set_block_ident (blk, "Animation...
-Function");
+   blk = set_block_ident (blk, "Animation\nFunction");
    blk = set_block_origin (blk, [75, 46]);
    blk = set_block_size (blk, [65, 36]);
    blk = set_block_theta (blk, 0);
@@ -75,9 +73,7 @@ function scsm = subsystem_2 ()
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [177, 51]);
    params = struct();
-       params.txt = "Try experimenting with different initial conditions for...
-alpha and gamma to see some remarkable behavior....
-This system exhibits very strong nonlinear coupling.";
+       params.txt = "Try experimenting with different initial conditions for\nalpha and gamma to see some remarkable behavior.\nThis system exhibits very strong nonlinear coupling.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -85,9 +81,7 @@ This system exhibits very strong nonlinear coupling.";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [170, 146]);
    params = struct();
-       params.txt = "This system models a double pendulum system where...
-the rest state has the pendulums balanced to hang...
-at right angles to one another";
+       params.txt = "This system models a double pendulum system where\nthe rest state has the pendulums balanced to hang\nat right angles to one another";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -95,8 +89,7 @@ at right angles to one another";
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [181, 96]);
    params = struct();
-       params.txt = "Associated with the demo is an animation function that...
-will automatically open a figure window and display to it.";
+       params.txt = "Associated with the demo is an animation function that\nwill automatically open a figure window and display to it.";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -201,8 +194,7 @@ function scsm = subsystem_0 ()
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 1);
-   blk = set_block_ident (blk, "Animation...
-Function");
+   blk = set_block_ident (blk, "Animation\nFunction");
    blk = set_block_origin (blk, [280, 363]);
    blk = set_block_size (blk, [70, 42]);
    blk = set_block_theta (blk, 0);
@@ -270,8 +262,7 @@ Function");
        params.per = "40.000000";
        params.N = "15";
        params.heritance = "1";
-       params.nom = "State...
-Scope";
+       params.nom = "State\nScope";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -280,19 +271,18 @@ Scope";
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 1);
-   blk = set_block_ident (blk, "State...
-Scope");
+   blk = set_block_ident (blk, "State\nScope");
    blk = set_block_origin (blk, [225, 164]);
    blk = set_block_size (blk, [25, 30]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag14] = add_block (scsm, blk);
    blk = instantiate_block ("INTEGRAL_m");
    params = struct();
-       params.x0 = "0 * (pi / 180)";
+       params.x0 = "0 * (%pi / 180)";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -329,8 +319,8 @@ Scope");
        params.x0 = "0";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -346,11 +336,11 @@ Scope");
    [scsm, block_tag17] = add_block (scsm, blk);
    blk = instantiate_block ("INTEGRAL_m");
    params = struct();
-       params.x0 = "80 * (pi / 180)";
+       params.x0 = "80 * (%pi / 180)";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -387,8 +377,8 @@ Scope");
        params.x0 = "0";
        params.reinit = "0";
        params.satur = "0";
-       params.maxp = "inf";
-       params.lowp = "-inf";
+       params.maxp = "%inf";
+       params.lowp = "-%inf";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -413,9 +403,7 @@ Scope");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "modified...
-state...
-vector");
+   blk = set_block_ident (blk, "modified\nstate\nvector");
    blk = set_block_origin (blk, [190, 246]);
    blk = set_block_size (blk, [30, 66]);
    blk = set_block_theta (blk, 0);
@@ -492,8 +480,7 @@ vector");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 1);
-   blk = set_block_ident (blk, "state...
-vector");
+   blk = set_block_ident (blk, "state\nvector");
    blk = set_block_origin (blk, [340, 103]);
    blk = set_block_size (blk, [30, 57]);
    blk = set_block_theta (blk, 0);
@@ -509,9 +496,7 @@ vector");
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "state...
-vector...
-[a aD g gD]");
+   blk = set_block_ident (blk, "state\nvector\n[a aD g gD]");
    blk = set_block_origin (blk, [25, 296]);
    blk = set_block_size (blk, [40, 46]);
    blk = set_block_theta (blk, 0);
@@ -527,8 +512,7 @@ vector...
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 1);
-   blk = set_block_ident (blk, "state...
-vector1");
+   blk = set_block_ident (blk, "state\nvector1");
    blk = set_block_origin (blk, [440, 362]);
    blk = set_block_size (blk, [30, 49]);
    blk = set_block_theta (blk, 0);
@@ -573,8 +557,7 @@ vector1");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [137, 97]);
    params = struct();
-       params.txt = "Double Pendulum System II...
-(Double click on the ""?"" for more info)";
+       params.txt = "Double Pendulum System II\n(Double click on the ""?"" for more info)";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
@@ -582,8 +565,7 @@ vector1");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [166, 62]);
    params = struct();
-       params.txt = "To start and stop the simulation, use the ""Start/Stop""...
-selection in the ""Simulation"" pull-down menu";
+       params.txt = "To start and stop the simulation, use the ""Start/Stop""\nselection in the ""Simulation"" pull-down menu";
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
