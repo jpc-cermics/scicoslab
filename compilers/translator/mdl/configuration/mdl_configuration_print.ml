@@ -44,6 +44,9 @@ let print_matlab_translated_file_name ppf = function
 let print_target_language ppf = function
   | Mdl_configuration.ScicosLab -> Format.fprintf ppf "%s" "ScicosLab"
   | Mdl_configuration.Nsp -> Format.fprintf ppf "%s" "Nsp"
+  | Mdl_configuration.Octave -> Format.fprintf ppf "%s" "Octave"
+  | Mdl_configuration.Matlab -> Format.fprintf ppf "%s" "Matlab"
+  | Mdl_configuration.Hypermath -> Format.fprintf ppf "%s" "Hypermath"
 ;;
 
 let print_configuration ppf = function

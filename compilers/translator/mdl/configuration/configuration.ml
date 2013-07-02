@@ -40,7 +40,10 @@ let builtin_font = {
 
 let target_suffix = function
   | ScicosLab -> ".sci"
-  | Nsp -> ".sci"
+  | Nsp -> ".nsp"
+  | Octave -> ".m"
+  | Matlab -> ".m"
+  | Hypermath -> ".hml"
 ;;
 
 let interface_source_file_suffix = ".mdi"
@@ -63,7 +66,9 @@ let pervasives_interface_compiled_file_name =
 *)
 
 (** Builtins *)
-let builtin_interface_source_files = [ pervasives_interface_source_file_name; ];;
+let builtin_interface_source_files = [
+  pervasives_interface_source_file_name;
+];;
 
 let builtin_path = ["."];;
 
@@ -137,6 +142,8 @@ let set_target_language lang =
     match lang with
     | "ScicosLab" -> ScicosLab
     | "nsp" | "NSP" | "Nsp" -> Nsp
+    | "m" | "M" | "Matlab" -> Matlab
+    | "octave" | "Octave" -> Octave
     | lang ->
       fatal_error (
         Printf.sprintf "target language %S is not (yet) supported" lang

@@ -35,6 +35,9 @@ type matlab_translated_file_name = Path.file_name;;
 type target_language =
   | ScicosLab
   | Nsp
+  | Octave
+  | Matlab
+  | Hypermath
 ;;
 
 type configuration = {
