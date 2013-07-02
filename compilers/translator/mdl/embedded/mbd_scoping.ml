@@ -78,34 +78,18 @@ let scope_parameter = function
 
 let rec scope exp =
   match exp with
-  | E_colon | E_dollar -> exp
   | E_number _ | E_string _ -> exp
-  | E_matrix ll -> E_matrix (List.map (List.map scope) ll)
   | E_variable _ -> exp
   | E_parameter p -> E_parameter (scope_parameter p)
-  | E_if (cond, e_then, e_else) ->
-    E_if (scope cond, scope e_then, scope e_else)
-  | E_switch  {
-      switch_subject = s;
-      switch_cases = cls;
-      switch_default = d;
-    } ->
-    E_switch  {
-      switch_subject = scope s;
-      switch_cases = scope_clauses cls;
-      switch_default = scope d;
-    }
   | E_apply (E_parameter "u", [ arg; ]) ->
     begin
       try
         match arg with
         | E_number i -> E_parameter i
         | E_string _
-        | E_colon | E_dollar
-        | E_paren _ | E_bracket _ | E_matrix _
+        | E_paren _ | E_bracket _
         | E_record_access (_, _)
         | E_apply (_, _) | E_unary (_, _) | E_binary (_, _, _)
-        | E_if (_, _, _) | E_switch _
         | E_parameter _ | E_variable _ ->
           failwith "not a constant"
       with
@@ -114,9 +98,6 @@ let rec scope exp =
             "invalid u variable specification: \
              in u (exp), exp is not a positive integer")
     end
-  | E_apply (e_f, [ E_colon; ]) ->
-    let e_f = scope e_f in
-    E_unary (":", e_f)
   | E_apply (e_f, e_args) ->
     let e_args = scope_args e_args in
     let e_arity = List.length e_args in
@@ -156,10 +137,6 @@ and scope_application f_name e_args =
 
 and scope_args args = List.map scope args
 
-and scope_clauses cls =
-  let scope_clause (pats, e) = scope_args pats, scope e in
-  List.map scope_clause cls
-
 and scope_function exp =
   match exp with
   | E_paren f -> scope_function f
@@ -169,16 +146,11 @@ and scope_function exp =
     failwith (Printf.sprintf "Number %s is not a function" s)
   | E_string s ->
     failwith (Printf.sprintf "String %S is not a function" s)
-  | E_matrix _ ->
-    failwith (Printf.sprintf "A matrix is not a function.")
   | E_apply (_, _)
   | E_binary (_, _, _)
   | E_bracket _
-  | E_if (_, _, _) | E_switch _
   | E_record_access (_, _)
   | E_unary (_, _) -> raise Not_found
-  | E_colon | E_dollar ->
-    failwith (Printf.sprintf "illegal function")
 ;;
 
 (*

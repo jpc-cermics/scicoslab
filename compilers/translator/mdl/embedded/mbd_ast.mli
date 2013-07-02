@@ -23,8 +23,8 @@ type expression =
    | E_string of string
    | E_variable of string
    | E_parameter of string
-   | E_binary of operator * expression * expression
    | E_unary of operator * expression
+   | E_binary of operator * expression * expression
    | E_apply of expression * expression list
    | E_record_access of expression * label
    | E_bracket of expression

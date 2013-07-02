@@ -17,10 +17,11 @@
 
 type unop =
    | Uabs
-   | Uand
    | Uacos | Uacosh
+   | Uand
    | Uasin | Uasinh
    | Uatan | Uatanh
+   | Ubang
    | Uceil
    | Ucos | Ucosh
    | Uexp
@@ -31,7 +32,6 @@ type unop =
    | Uor
    | Umin | Umax
    | Uminus
-   | Unot
    | Uround
    | Usign
    | Usin | Usinh
@@ -40,25 +40,24 @@ type unop =
 ;;
 
 type binop =
-   | Badd | Bsub | Bmul | Bdiv | Bexp | Bldiv
+   | Badd | Bsub | Bmul | Bdiv | Bexp | Bhypot | Brem
    | Beq | Blt | Bgt | Ble | Bge | Bne
-   | Blor | Bland | Blne
+   | Bor | Band
    | Bmin | Bmax
+   | Bpow | Bpower
    | Batan2
 ;;
-
-type label = string;;
 
 type expression =
    | D_number of string
    | D_string of string
    | D_variable of string
    | D_parameter of int
-   | D_accu of expression
    | D_unary of unop * expression
    | D_binary of binop * expression * expression
    | D_apply of expression * expression list
-   | D_record_access of expression * label
+   | D_record_access of expression * Mbd_ast.label
+   | D_bracket of expression
    | D_paren of expression
 ;;
 

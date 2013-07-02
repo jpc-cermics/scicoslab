@@ -42,7 +42,7 @@ let report_error ppf = function
       Format.fprintf ppf "Unterminated string"
 ;;
 
-let token_of_lowercase_ident s =
+let token_of_ident s =
   assert (String.length s > 0);
   IDENT s
 ;;
@@ -120,7 +120,7 @@ let blank = [ ' ' '\t' '\012' ]
 
 (** {6 Floating point numbers} *)
 
-let decimal_digit = [ '0'-'9' ]
+let decimal_digit = [ '0' - '9' ]
 let unsigned_decimal_literal = decimal_digit ( decimal_digit | '_' )*
 
 let sign = [ '+' '-' ]
@@ -150,9 +150,7 @@ let inside_ident =
   | decimal_digit
   | '_'
 
-let lowercase_ident =
-    lowercase_alphabetic inside_ident*
-  | uppercase_alphabetic inside_ident*
+let ident = ( lowercase_alphabetic | uppercase_alphabetic) inside_ident*
 
 (** {3 The main lexer. *)
 
@@ -182,8 +180,8 @@ rule token = parse
     { PARAM (Lexing.lexeme lexbuf) }
 
   (* Identifiers *)
-  | lowercase_ident
-    { token_of_lowercase_ident (Lexing.lexeme lexbuf) }
+  | ident
+    { token_of_ident (Lexing.lexeme lexbuf) }
 
   (* Symbols (or symbolic idents) *)
   | '^' { HAT_OP "^" }

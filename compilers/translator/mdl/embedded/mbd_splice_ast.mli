@@ -24,33 +24,15 @@ and expression =
    | S_dollar
    | S_number of string
    | S_string of string
-   | S_matrix of expressions list
    | S_variable of string
    | S_parameter of int
-   | S_if of expression * expression * expression
-   | S_switch of switch_desc
    | S_unary of unop * expression
    | S_binary of binop * expression * expression
-   | S_ternary of ternop * expression * expression * expression
-   | S_quaternary of
-       quaternop * expression * expression * expression * expression
    | S_apply of expression * expressions
-   | S_record_access of expression * label
+   | S_record_access of expression * Mbd_ast.label
    | S_paren of expression
    | S_bracket of expression
    | S_splice of expression
-
-and switch_desc = {
-  sswitch_subject : expression;
-  sswitch_cases : clauses;
-  sswitch_default : expression;
-}
-
-and clauses = clause list
-and clause = patterns * expression
-
-and patterns = pattern list
-and pattern = expression
 ;;
 
 (*
