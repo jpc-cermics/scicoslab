@@ -814,9 +814,10 @@ and compile_model_body = function
    let add_final_simulation_time_def ws =
      Deep_code_workspace {
        workspace_data_source = None;
-       workspace_code =
-         Printf.sprintf
-           "_final_simulation_time = %s" final_simulation_time;
+       workspace_code_source =
+         Code_source_string (
+           Printf.sprintf
+             "_final_simulation_time = %s" final_simulation_time);
      } :: ws
 
    and add_initfcn ws =
@@ -824,8 +825,9 @@ and compile_model_body = function
      if not (Hashtbl.mem bindings ifi) then ws else
      Deep_code_workspace {
        workspace_data_source = None;
-       workspace_code =
-         scicoslab_string_of_deep_value (Hashtbl.find bindings ifi);
+       workspace_code_source =
+         Code_source_string (
+           scicoslab_string_of_deep_value (Hashtbl.find bindings ifi));
      } :: ws
 
    and add_preloadfcn ws =
@@ -833,8 +835,9 @@ and compile_model_body = function
      if not (Hashtbl.mem bindings ifi) then ws else
      Deep_code_workspace {
        workspace_data_source = None;
-       workspace_code =
-         scicoslab_string_of_deep_value (Hashtbl.find bindings ifi);
+       workspace_code_source =
+         Code_source_string (
+           scicoslab_string_of_deep_value (Hashtbl.find bindings ifi));
      } :: ws in
 
    let workspace_instruction =

@@ -985,24 +985,39 @@ let deep_simulink_code wsv =
 let deep_workspace_section wss =
   match wss with
   | None -> []
-  | Some [ Wsdatasource_item wsd; Wsmcode_item wsv; ] ->
+  | Some [
+      Wsdatasource_item wsd;
+      Wsmcode_item wsv;
+    ] ->
     let dwsc = deep_simulink_code wsv in
     let dcw =  {
         workspace_data_source = Some wsd;
-        workspace_code = dwsc;
+        workspace_code_source = Code_source_string dwsc;
+      } in
+    [ Deep_code_workspace dcw ]
+
+  | Some [
+      Wsdatasource_item wsd;
+      Wssourcefilename_item wssfn;
+    ] ->
+    let dcw =  {
+        workspace_data_source = Some wsd;
+        workspace_code_source = Code_source_file wssfn;
       } in
     [ Deep_code_workspace dcw ]
 
   | Some [
       Wsdatasource_item _;
-      (Wsdatasource_item _ | Wsmatfilename_item _ |
-       Wssourcefilename_item _ | Wsmdlfiledata_item _);
+      (Wsdatasource_item _ | Wsmatfilename_item _ | Wsmdlfiledata_item _);
     ] ->
     deep_ast_error (
        Printf.sprintf
          "wrong workspace specification, \
          looking for a code item as second element")
-  | Some [ Wsmatfilename_item wsfn; wfd; ] ->
+  | Some [
+      Wsmatfilename_item wsfn;
+      wfd;
+    ] ->
     let dwfd =
       match wfd with
       | Wsdatasource_item _ ->
@@ -1035,14 +1050,16 @@ let deep_workspace_section wss =
     } in
     [ Deep_file_data_workspace dwsf ]
 
-  | Some [ Wsmcode_item wsv; Wsmdlfiledata_item s; ] ->
+  | Some [
+      Wsmcode_item wsv;
+      Wsmdlfiledata_item s; ] ->
     let dwsf = {
       workspace_file_data = s;
       workspace_mat_file_name = None;
     } in
     let dcw = {
      workspace_data_source = None;
-     workspace_code = deep_simulink_code wsv;
+     workspace_code_source = Code_source_file (deep_simulink_code wsv);
    } in
     [ Deep_file_data_workspace dwsf;
       Deep_code_workspace dcw; ]
@@ -1060,14 +1077,17 @@ let deep_workspace_section wss =
   | Some [ Wsdatasource_item _; ] ->
       Say.warning "annotation without text was encountered";
       []
-  | Some [ (Wsmatfilename_item _ | Wssourcefilename_item _ |
-            Wsmcode_item _); ] ->
+  | Some [
+      (Wsmatfilename_item _ | Wssourcefilename_item _ | Wsmcode_item _);
+    ] ->
     deep_ast_error (
       Printf.sprintf
         "wrong workspace specification, \
          a single item specification should be a file data item")
 
-  | Some [ Wsmdlfiledata_item wsf; ] ->
+  | Some [
+      Wsmdlfiledata_item wsf;
+    ] ->
 
     let dwsf = {
       workspace_file_data = wsf;

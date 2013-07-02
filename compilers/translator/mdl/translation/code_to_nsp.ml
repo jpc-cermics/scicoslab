@@ -159,14 +159,22 @@ let print_workspace ppf workspace =
       match wi with
       | Deep_code_workspace {
           workspace_data_source = None;
-          workspace_code = code;
+          workspace_code_source = code;
         } ->
-        code
+        begin match code with
+        | Code_source_string code -> code
+        | Code_source_file fname ->
+          Printf.sprintf "load %S;" fname
+        end
       | Deep_code_workspace {
           workspace_data_source = Some _fname;
-          workspace_code = code;
+          workspace_code_source = code;
         } ->
-        code
+        begin match code with
+        | Code_source_string code -> code
+        | Code_source_file fname ->
+          Printf.sprintf "load %S;" fname
+        end
       | Deep_file_data_workspace {
           workspace_file_data = data_string;
           workspace_mat_file_name = None;

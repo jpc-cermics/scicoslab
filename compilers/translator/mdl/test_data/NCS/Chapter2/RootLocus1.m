@@ -18,7 +18,7 @@ A = [0 1;-K/M -D/M];
 % Initialize the array ev for storing the eigenvalues.
 ev =[];
 
-for Gain = 0:0.1:3              % The Gain for the root locus
+for Gain = 0:0.1:3
 ev = [ev eig(A-[0 0;Gain 0])];  % Get ev for closed loop system
 end                             % Do you understand this calculation?
 

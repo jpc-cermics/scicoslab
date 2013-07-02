@@ -349,8 +349,12 @@ and deep_model_workspace_item =
 
 and deep_model_code_workspace_item = {
   workspace_data_source : string option;
-  workspace_code : string;
+  workspace_code_source : deep_code_source;
 }
+
+and deep_code_source =
+  | Code_source_string of string
+  | Code_source_file of string
 
 and deep_model_file_data_workspace_item = {
   workspace_file_data : string;

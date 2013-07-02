@@ -1,4 +1,4 @@
-(* Beginning of ocamlprintc generated code *)
+(* Beginning of ocamlprintc-3.3+dev4 generated code *)
 
 open Mdl_interface_explicit_ast_print;;
 
@@ -16,4 +16,4 @@ let print_explicit_mdl_file ppf = function
     print_explicit_interface ppf e; Format.fprintf ppf "%,@]"
 ;;
 
-(* End of ocamlprintc generated code *)
+(* End of ocamlprintc-3.3+dev4 generated code *)
