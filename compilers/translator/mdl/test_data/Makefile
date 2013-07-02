@@ -24,11 +24,6 @@ SIMPORT_FLAGS=-no-warnings
 #NSP=/usr/local/src/nsp2-ref/bin/nsp
 NSP=nsp
 
-all bin byt: mdi_list mdl_list
-
-mdl_list: mdl_explicit_list mdl_implicit_list
-	$(CPC) mdl_explicit_list mdl_list
-
 TEST_SUBDIRS=\
  explicit\
  explicit_extras\
@@ -90,6 +85,15 @@ TEST_SUBDIRS=\
 MTLB_SUBDIRS=\
  mtlb\
 
+
+all bin byt: mdi_list mdl_list
+
+.PHONY: mdl_list mdl_explicit_list mdl_implicit_list mdi_list
+.PHONY: compile compile-matlab compile-nsp compile-sci
+
+mdl_list: mdl_explicit_list mdl_implicit_list
+	$(CPC) mdl_explicit_list mdl_list
+
 mdl_explicit_list:
 	$(RM) $@ && $(TOUCH) $@; \
 	for dir in $(TEST_SUBDIRS); do \
@@ -105,16 +109,10 @@ mdl_implicit_list:
 mdi_list:
 	ls *.mdi > $@
 
-compile:
+compile: compile-matlab
 	@for dir in $(TEST_SUBDIRS); do \
 	  for file in `ls $$dir/*.mdl`; do \
 	    $(MAKE) $$dir/$$(basename $${file} .mdl).sci; \
-	  done; \
-	done && \
-	for dir in $(MTLB_SUBDIRS); do \
-	  for file in `ls $$dir/*.m`; do \
-	    $(MAKE) $$dir/$$(basename $${file} .mdl).sci && \
-	    $(MAKE) $$dir/$$(basename $${file} .mdl).nsp; \
 	  done; \
 	done
 
@@ -132,8 +130,8 @@ compile-matlab:
 
 compile-nsp:
 	$(MAKE) compile SIMPORT_FLAGS="$(SIMPORT_FLAGS) -target-language nsp"
-compile-sci:
-	$(MAKE) compile SIMPORT_FLAGS="$(SIMPORT_FLAGS) -target-language sci"
+compile-scicoslab:
+	$(MAKE) compile SIMPORT_FLAGS="$(SIMPORT_FLAGS) -target-language scicoslab"
 
 cosify:
 	@for dir in $(TEST_SUBDIRS); do \
