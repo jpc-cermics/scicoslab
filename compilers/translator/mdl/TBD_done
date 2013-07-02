@@ -70,6 +70,37 @@ IV- Errors
 ================
 DONE
 ================
+In explicit/sldemo_hardstop.mdl, "stuck" is passed to the matalb parser:
+
+ (jpc)M_to_scicoslab @"Stuck"@
+
+because it is a parameter of the blocks From and Goto:
+
+   Block {
+      BlockType		      From
+      Name		      "From"
+      Position		      [150, 412, 195, 428]
+      CloseFcn		      "tagdialog Close"
+      GotoTag		      "Stuck"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto"
+      Position		      [110, 242, 155, 258]
+      Orientation	      "left"
+      GotoTag		      "Stuck"
+      TagVisibility	      "local"
+    }
+
+But this parameter is a string so it should be an Ss, and not an Sv.
+In genr_aliases, these parameters are constructed as follows:
+    (Scicos_arg "tag", Simulink_arg_string "GotoTag");
+which apparently becomes an Sv. How to convert to Ss?
+================
+
+================
+DONE
+================
 Fatal error:  "identifier InitialOutput was not found in the block"
 in explicit/SysUpr.mdl
 ================
@@ -239,3 +270,16 @@ test_data/explicit_extras/slprimes.mdl
 Unexpected Tag?
 ==============================================
 
+================
+DONE
+================
+Workspace specification using DataSource and SourceFileName specifications.
+==============================================
+test_data/explicit_extras/sldemo_tc_blocks.mdl
+wrong workspace specification, looking for a code item as second element
+
+Problem here:
+  ExplicitPartitioning          off
+  WSDataSource          "MAT-File"
+  WSSourceFileName          "sldemo_tc_blocks_data.mat"
+==============================================

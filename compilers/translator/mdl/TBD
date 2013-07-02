@@ -32,7 +32,9 @@ Note that the expression can not define a variable.
 SinCos block (2 outputs sin and cos)
 
 Concatenate block:
-  This block, at least for mode Multidimensional array and dim=2, may be translated using two blocks HorizCat and VertCat. But which one to use for alias? Example using this block
+  This block, at least for mode Multidimensional array and dim=2, may be
+  translated using two blocks HorizCat and VertCat. But which one to use for
+  alias? Example using this block
 /test_data/NCS/Chapter5/Oneonf.mdl
 
 
@@ -153,32 +155,15 @@ Other blocks such as Selector have also changed their parameters over time.
 TO BE DETAILED. WHICH PARAMETERS, IN WHICH MDL FILE ???
 ================
 
-In explicit/sldemo_hardstop.mdl, "stuck" is passed to the matalb parser:
+================
+PARTIALLY(?) DONE: Blocktype Unbuffer still not implemented.
 
- (jpc)M_to_scicoslab @"Stuck"@
-
-because it is a parameter of the blocks From and Goto:
-
-   Block {
-      BlockType		      From
-      Name		      "From"
-      Position		      [150, 412, 195, 428]
-      CloseFcn		      "tagdialog Close"
-      GotoTag		      "Stuck"
-    }
-    Block {
-      BlockType		      Goto
-      Name		      "Goto"
-      Position		      [110, 242, 155, 258]
-      Orientation	      "left"
-      GotoTag		      "Stuck"
-      TagVisibility	      "local"
-    }
-
-But this parameter is a string so it should be an Ss, and not an Sv.
-In genr_aliases, these parameters are constructed as follows:
-    (Scicos_arg "tag", Simulink_arg_string "GotoTag");
-which apparently becomes an Sv. How to convert to Ss?
+Block Unbuffer cannot be translated in Scicos --> ??
+Alan could explore that block ?
+==============================================
+test_data/explicit/FxLMS_SC_IRTest.mdl
+unknown blocktype Unbuffer?
+==============================================
 
 --> Processing explicit/BD_INTERACTIVE_REPLAY.mdl with
     SIMPORT_FLAGS=-no-warnings
@@ -187,11 +172,24 @@ simport: fatal error Inheritance: defaults for block type Clock not found
 --> Processing explicit/customsaberdemo.mdl with SIMPORT_FLAGS=-no-warnings
 simport: fatal error Inheritance: defaults for block type Demux not found
 
+--> Processing explicit/project1.mdl with SIMPORT_FLAGS=-no-warnings
+simport: fatal error Mdl_split: explicit branch without destination
+
+==============================================
+test_data/explicit_extras/simulink3.mdl
+simport: fatal error Inheritance: defaults for block type DiscreteTransferFcn
+not found
+library issue?
+==============================================
+
+=> Gives configuration set section not found.
+==============================================
+Remaining Version 7 issues:
 --> Processing explicit/lib_fuel_cell_new.mdl with SIMPORT_FLAGS=-no-warnings
 simport: fatal error Inheritance: configuration set section not found
 
---> Processing explicit/project1.mdl with SIMPORT_FLAGS=-no-warnings
-simport: fatal error Mdl_split: explicit branch without destination
+Library issue?
+==============================================
 
 V- Parser problems:
 
@@ -208,37 +206,6 @@ PARTIALLY(?) DONE: it parses and compile, but the new stuff is ignored.
 ==============================================
 test_data/explicit/modell_flistank_mdl.mdl
 Issue with Matlab function: interesting to investigate
-==============================================
-
-=> Gives configuration set section not found.
-==============================================
-Remaining Version 7 issues:
-test_data/explicit/lib_fuel_cell_new.mdl
-Library issue?
-==============================================
-
-================
-PARTIALLY(?) DONE: Blocktype Unbuffer still not implemented.
-
-Block Unbuffer cannot be translated in Scicos --> ??
-Alan could explore that block ?
-==============================================
-test_data/explicit/FxLMS_SC_IRTest.mdl
-unknown blocktype Unbuffer?
-==============================================
-
-==============================================
-test_data/explicit_extras/simulink3.mdl
-simport: fatal error Inheritance: defaults for block type DiscreteTransferFcn not found
-library issue?
-==============================================
-
-==============================================
-test_data/explicit_extras/sldemo_tc_blocks.mdl
-Problem here:
-  ExplicitPartitioning          off
-  WSDataSource          "MAT-File"
-  WSSourceFileName          "sldemo_tc_blocks_data.mat"
 ==============================================
 
 VI- Misc. notes:
