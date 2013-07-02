@@ -118,6 +118,18 @@ compile:
 	  done; \
 	done
 
+compile-matlab:
+	for dir in $(MTLB_SUBDIRS); do \
+	  for file in `ls $$dir/*.m`; do \
+	    $(MAKE) \
+	      SIMPORT_FLAGS="$(SIMPORT_FLAGS) -target-language scicoslab" \
+	      $$dir/$$(basename $${file} .m).sci && \
+	    $(MAKE) \
+	      SIMPORT_FLAGS="$(SIMPORT_FLAGS) -target-language nsp" \
+	      $$dir/$$(basename $${file} .m).nsp; \
+	  done; \
+	done
+
 compile-nsp:
 	$(MAKE) compile SIMPORT_FLAGS="$(SIMPORT_FLAGS) -target-language nsp"
 compile-sci:
