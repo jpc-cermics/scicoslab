@@ -140,10 +140,11 @@ let get_target_language () = conf.target_language;;
 let set_target_language lang =
   let lang =
     match lang with
-    | "ScicosLab" -> ScicosLab
+    | "ScicosLab" | "scicoslab" | "Scicoslab" -> ScicosLab
     | "nsp" | "NSP" | "Nsp" -> Nsp
     | "m" | "M" | "Matlab" -> Matlab
     | "octave" | "Octave" -> Octave
+    | "hypermath" | "Hypermath" -> Hypermath
     | lang ->
       fatal_error (
         Printf.sprintf "target language %S is not (yet) supported" lang
