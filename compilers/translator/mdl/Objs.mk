@@ -348,15 +348,27 @@ $(MATLAB_DIR)/parsing/mtlb_ast_print.ml: $(MATLAB_DIR)/parsing/mtlb_ast.mli
 MATLAB_TRANSLATING_BYT_OBJS=\
  $(MATLAB_DIR)/translating/m_transl_to_nsp.cmo\
  $(MATLAB_DIR)/translating/m_transl_to_scicoslab.cmo\
+ $(MATLAB_DIR)/translating/m_transl_to_octave.cmo\
+ $(MATLAB_DIR)/translating/m_transl_to_matlab.cmo\
+ $(MATLAB_DIR)/translating/m_transl_to_hypermath.cmo\
  $(MATLAB_DIR)/translating/m_to_nsp.cmo\
  $(MATLAB_DIR)/translating/m_to_scicoslab.cmo\
+ $(MATLAB_DIR)/translating/m_to_octave.cmo\
+ $(MATLAB_DIR)/translating/m_to_matlab.cmo\
+ $(MATLAB_DIR)/translating/m_to_hypermath.cmo\
  $(MATLAB_DIR)/translating/m_to_target.cmo\
 
 MATLAB_TRANSLATING_CAML_FILES=\
  $(MATLAB_DIR)/translating/m_transl_to_nsp.mli\
  $(MATLAB_DIR)/translating/m_transl_to_scicoslab.mli\
+ $(MATLAB_DIR)/translating/m_transl_to_octave.mli\
+ $(MATLAB_DIR)/translating/m_transl_to_matlab.mli\
+ $(MATLAB_DIR)/translating/m_transl_to_hypermath.mli\
  $(MATLAB_DIR)/translating/m_to_nsp.mli\
  $(MATLAB_DIR)/translating/m_to_scicoslab.mli\
+ $(MATLAB_DIR)/translating/m_to_octave.mli\
+ $(MATLAB_DIR)/translating/m_to_matlab.mli\
+ $(MATLAB_DIR)/translating/m_to_hypermath.mli\
  $(MATLAB_DIR)/translating/m_to_target.mli\
  $(MATLAB_TRANSLATING_BYT_OBJS:.cmo=.ml)\
 
@@ -373,6 +385,7 @@ TRANSLATION_BYT_OBJS=\
  $(TRANSLATION_DIR)/mdl_to_code.cmo\
  $(TRANSLATION_DIR)/code_to_scicoslab.cmo\
  $(TRANSLATION_DIR)/code_to_nsp.cmo\
+ $(TRANSLATION_DIR)/code_to_hypermath.cmo\
  $(TRANSLATION_DIR)/code_to_target.cmo\
 
 TRANSLATION_CAML_FILES=\
@@ -384,6 +397,7 @@ TRANSLATION_CAML_FILES=\
  $(TRANSLATION_DIR)/mdl_to_code.mli\
  $(TRANSLATION_DIR)/code_to_scicoslab.mli\
  $(TRANSLATION_DIR)/code_to_nsp.mli\
+ $(TRANSLATION_DIR)/code_to_hypermath.mli\
  $(TRANSLATION_DIR)/code_to_target.mli\
  $(TRANSLATION_BYT_OBJS:.cmo=.ml)\
 
