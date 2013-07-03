@@ -20,80 +20,10 @@ open Mbd_splice_ast;;
 let rec mbd_exp
     ((accu_args : string list),
      (accu_ops : string list) as accu) = function
-  | S_colon -> assert false
-  | S_dollar -> assert false
   | S_number n -> n :: accu_args, accu_ops
   | S_string _ -> assert false
-  | S_matrix lines ->
-     ( match lines with
-       | [] -> accu_args, accu_ops
-       | line1 :: lines2 ->
-         let hconc accu elt =
-           let accu_args, accu_ops = mbd_exp accu elt in
-           accu_args,
-           Mbd_transl.string_of_binop Mbd_deep_ast.Bhconc ::
-           accu_ops in
-         let code_line accu line =
-           ( match line with
-             | [] -> accu_args, accu_ops
-             | e1 :: line2 ->
-               let accu_args, accu_ops = mbd_exp accu e1 in
-               let accu_args, accu_ops =
-                 List.fold_left hconc (accu_args, accu_ops) line2 in
-               accu_args,
-               Mbd_transl.string_of_binop Mbd_deep_ast.Bvconc ::
-               accu_ops
-           ) in
-         let code_line2 accu line =
-           ( match line with
-             | [] -> accu_args, accu_ops
-             | e1 :: line2 ->
-               let accu_args, accu_ops = mbd_exp accu e1 in
-               List.fold_left hconc (accu_args, accu_ops) line2
-           ) in
-         let accu_args, accu_ops = code_line2 accu line1 in
-         List.fold_left code_line (accu_args, accu_ops) lines2
-     )
-
   | S_variable v -> v :: accu_args, accu_ops
   | S_parameter v ->  accu_args, (string_of_int v) :: accu_ops
-  | S_if (cond, e_then, e_else) ->
-    let accu_args, accu_ops =
-      mbd_exp (mbd_exp (mbd_exp accu cond) e_then) e_else in
-    accu_args,
-    Mbd_transl.string_of_ternop Mbd_deep_ast.Tdotif ::
-    accu_ops
-  | S_switch  {
-      sswitch_subject = e;
-      sswitch_cases = cls;
-      sswitch_default = d;
-    } ->
-
-    let rec multi_push accu_ops = function
-    | 0 -> accu_ops
-    | n -> multi_push ("push" :: accu_ops) (n - 1) in
-
-    let ncls = List.length cls in
-
-    let accu_args, accu_ops = mbd_exp accu e in
-    let accu = accu_args, multi_push accu_ops (ncls - 1) in
-
-    let accu = mbd_exp accu d in
-
-    List.fold_left
-      (fun accu (pats, eci) ->
-         match pats with
-         | [ pat ] ->
-           let accu_args, accu_ops =
-             mbd_exp (mbd_exp accu pat) eci in
-           accu_args,
-           Mbd_transl.string_of_quaternop
-             Mbd_deep_ast.Qdotswitchcase ::
-           accu_ops
-         | _ -> assert false)
-      accu
-      (List.rev cls)
-
   | S_apply (e_f, e_args) ->
     mbd_exp (mbd_exp_args accu e_args) e_f
   | S_unary (op, x) ->
@@ -103,14 +33,6 @@ let rec mbd_exp
     let accu_args, accu_ops =
       mbd_exp (mbd_exp accu x) y in
     accu_args, Mbd_transl.string_of_binop op :: accu_ops
-  | S_ternary (op, x, y, z) ->
-    let accu_args, accu_ops =
-      mbd_exp (mbd_exp (mbd_exp accu x) y) z in
-    accu_args, Mbd_transl.string_of_ternop op :: accu_ops
-  | S_quaternary (op, x, y, z, t) ->
-    let accu_args, accu_ops =
-      mbd_exp (mbd_exp (mbd_exp (mbd_exp accu x) y) z) t in
-    accu_args, Mbd_transl.string_of_quaternop op :: accu_ops
   | S_record_access (e1, label) ->
     let accu_args, accu_ops = mbd_exp accu e1 in
     let accu_args, accu_ops = "tmp" :: accu_args, "bind" :: accu_ops in

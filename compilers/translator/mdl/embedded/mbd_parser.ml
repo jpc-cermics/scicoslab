@@ -27,7 +27,7 @@ type token =
 
 open Parsing;;
 let _ = parse_error;;
-# 2 "embedded/mbd_parser.mly"
+# 2 "./embedded/mbd_parser.mly"
 (***********************************************************************)
 (*                                                                     *)
 (*                        SciCos compiler                              *)
@@ -49,7 +49,7 @@ let mk_infix_application e1 op e2 = E_binary (op, e1, e2);;
 
 let mk_unary_application op e1 = E_unary (op, e1);;
 
-# 53 "embedded/mbd_parser.ml"
+# 53 "./embedded/mbd_parser.ml"
 let yytransl_const = [|
     0 (* EOF *);
   257 (* END *);
@@ -275,219 +275,219 @@ let yyact = [|
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 109 "embedded/mbd_parser.mly"
+# 109 "./embedded/mbd_parser.mly"
     ( E_number _1 )
-# 281 "embedded/mbd_parser.ml"
+# 281 "./embedded/mbd_parser.ml"
                : Mbd_ast.expression))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 111 "embedded/mbd_parser.mly"
+# 111 "./embedded/mbd_parser.mly"
     ( E_string _1 )
-# 288 "embedded/mbd_parser.ml"
+# 288 "./embedded/mbd_parser.ml"
                : Mbd_ast.expression))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 113 "embedded/mbd_parser.mly"
+# 113 "./embedded/mbd_parser.mly"
     ( E_variable _1 )
-# 295 "embedded/mbd_parser.ml"
+# 295 "./embedded/mbd_parser.ml"
                : Mbd_ast.expression))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 115 "embedded/mbd_parser.mly"
+# 115 "./embedded/mbd_parser.mly"
     ( E_parameter _1 )
-# 302 "embedded/mbd_parser.ml"
+# 302 "./embedded/mbd_parser.ml"
                : Mbd_ast.expression))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 3 : Mbd_ast.expression) in
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'expr_comma_list) in
     Obj.repr(
-# 117 "embedded/mbd_parser.mly"
+# 117 "./embedded/mbd_parser.mly"
     ( E_apply (_1, _3) )
-# 310 "embedded/mbd_parser.ml"
+# 310 "./embedded/mbd_parser.ml"
                : Mbd_ast.expression))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : Mbd_ast.expression) in
     let _2 = (Parsing.peek_val __caml_parser_env 1 : string) in
     let _3 = (Parsing.peek_val __caml_parser_env 0 : Mbd_ast.expression) in
     Obj.repr(
-# 122 "embedded/mbd_parser.mly"
+# 122 "./embedded/mbd_parser.mly"
     ( mk_infix_application _1 _2 _3 )
-# 319 "embedded/mbd_parser.ml"
+# 319 "./embedded/mbd_parser.ml"
                : Mbd_ast.expression))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : Mbd_ast.expression) in
     let _2 = (Parsing.peek_val __caml_parser_env 1 : string) in
     let _3 = (Parsing.peek_val __caml_parser_env 0 : Mbd_ast.expression) in
     Obj.repr(
-# 124 "embedded/mbd_parser.mly"
+# 124 "./embedded/mbd_parser.mly"
     ( mk_infix_application _1 _2 _3 )
-# 328 "embedded/mbd_parser.ml"
+# 328 "./embedded/mbd_parser.ml"
                : Mbd_ast.expression))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : Mbd_ast.expression) in
     let _2 = (Parsing.peek_val __caml_parser_env 1 : string) in
     let _3 = (Parsing.peek_val __caml_parser_env 0 : Mbd_ast.expression) in
     Obj.repr(
-# 127 "embedded/mbd_parser.mly"
+# 127 "./embedded/mbd_parser.mly"
     ( mk_infix_application _1 _2 _3 )
-# 337 "embedded/mbd_parser.ml"
+# 337 "./embedded/mbd_parser.ml"
                : Mbd_ast.expression))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : Mbd_ast.expression) in
     let _2 = (Parsing.peek_val __caml_parser_env 1 : string) in
     let _3 = (Parsing.peek_val __caml_parser_env 0 : Mbd_ast.expression) in
     Obj.repr(
-# 129 "embedded/mbd_parser.mly"
+# 129 "./embedded/mbd_parser.mly"
     ( mk_infix_application _1 _2 _3 )
-# 346 "embedded/mbd_parser.ml"
+# 346 "./embedded/mbd_parser.ml"
                : Mbd_ast.expression))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : Mbd_ast.expression) in
     let _2 = (Parsing.peek_val __caml_parser_env 1 : string) in
     let _3 = (Parsing.peek_val __caml_parser_env 0 : Mbd_ast.expression) in
     Obj.repr(
-# 131 "embedded/mbd_parser.mly"
+# 131 "./embedded/mbd_parser.mly"
     ( mk_infix_application _1 _2 _3 )
-# 355 "embedded/mbd_parser.ml"
+# 355 "./embedded/mbd_parser.ml"
                : Mbd_ast.expression))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : Mbd_ast.expression) in
     let _2 = (Parsing.peek_val __caml_parser_env 1 : string) in
     let _3 = (Parsing.peek_val __caml_parser_env 0 : Mbd_ast.expression) in
     Obj.repr(
-# 133 "embedded/mbd_parser.mly"
+# 133 "./embedded/mbd_parser.mly"
     ( mk_infix_application _1 _2 _3 )
-# 364 "embedded/mbd_parser.ml"
+# 364 "./embedded/mbd_parser.ml"
                : Mbd_ast.expression))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : Mbd_ast.expression) in
     let _2 = (Parsing.peek_val __caml_parser_env 1 : string) in
     let _3 = (Parsing.peek_val __caml_parser_env 0 : Mbd_ast.expression) in
     Obj.repr(
-# 136 "embedded/mbd_parser.mly"
+# 136 "./embedded/mbd_parser.mly"
     ( mk_infix_application _1 _2 _3 )
-# 373 "embedded/mbd_parser.ml"
+# 373 "./embedded/mbd_parser.ml"
                : Mbd_ast.expression))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : Mbd_ast.expression) in
     let _2 = (Parsing.peek_val __caml_parser_env 1 : string) in
     let _3 = (Parsing.peek_val __caml_parser_env 0 : Mbd_ast.expression) in
     Obj.repr(
-# 138 "embedded/mbd_parser.mly"
+# 138 "./embedded/mbd_parser.mly"
     ( mk_infix_application _1 _2 _3 )
-# 382 "embedded/mbd_parser.ml"
+# 382 "./embedded/mbd_parser.ml"
                : Mbd_ast.expression))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : Mbd_ast.expression) in
     let _2 = (Parsing.peek_val __caml_parser_env 1 : string) in
     let _3 = (Parsing.peek_val __caml_parser_env 0 : Mbd_ast.expression) in
     Obj.repr(
-# 141 "embedded/mbd_parser.mly"
+# 141 "./embedded/mbd_parser.mly"
     ( mk_infix_application _1 _2 _3 )
-# 391 "embedded/mbd_parser.ml"
+# 391 "./embedded/mbd_parser.ml"
                : Mbd_ast.expression))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : Mbd_ast.expression) in
     let _2 = (Parsing.peek_val __caml_parser_env 1 : string) in
     let _3 = (Parsing.peek_val __caml_parser_env 0 : Mbd_ast.expression) in
     Obj.repr(
-# 143 "embedded/mbd_parser.mly"
+# 143 "./embedded/mbd_parser.mly"
     ( mk_infix_application _1 _2 _3 )
-# 400 "embedded/mbd_parser.ml"
+# 400 "./embedded/mbd_parser.ml"
                : Mbd_ast.expression))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : Mbd_ast.expression) in
     let _2 = (Parsing.peek_val __caml_parser_env 1 : string) in
     let _3 = (Parsing.peek_val __caml_parser_env 0 : Mbd_ast.expression) in
     Obj.repr(
-# 146 "embedded/mbd_parser.mly"
+# 146 "./embedded/mbd_parser.mly"
     ( mk_infix_application _1 _2 _3 )
-# 409 "embedded/mbd_parser.ml"
+# 409 "./embedded/mbd_parser.ml"
                : Mbd_ast.expression))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : Mbd_ast.expression) in
     let _2 = (Parsing.peek_val __caml_parser_env 1 : string) in
     let _3 = (Parsing.peek_val __caml_parser_env 0 : 'label) in
     Obj.repr(
-# 149 "embedded/mbd_parser.mly"
+# 149 "./embedded/mbd_parser.mly"
     ( E_record_access (_1, _3) )
-# 418 "embedded/mbd_parser.ml"
+# 418 "./embedded/mbd_parser.ml"
                : Mbd_ast.expression))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : string) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : Mbd_ast.expression) in
     Obj.repr(
-# 153 "embedded/mbd_parser.mly"
+# 153 "./embedded/mbd_parser.mly"
     ( mk_unary_application _1 _2 )
-# 426 "embedded/mbd_parser.ml"
+# 426 "./embedded/mbd_parser.ml"
                : Mbd_ast.expression))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : string) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : Mbd_ast.expression) in
     Obj.repr(
-# 155 "embedded/mbd_parser.mly"
+# 155 "./embedded/mbd_parser.mly"
     ( mk_unary_application _1 _2 )
-# 434 "embedded/mbd_parser.ml"
+# 434 "./embedded/mbd_parser.ml"
                : Mbd_ast.expression))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : string) in
     let _2 = (Parsing.peek_val __caml_parser_env 0 : Mbd_ast.expression) in
     Obj.repr(
-# 157 "embedded/mbd_parser.mly"
+# 157 "./embedded/mbd_parser.mly"
     ( mk_unary_application _1 _2 )
-# 442 "embedded/mbd_parser.ml"
+# 442 "./embedded/mbd_parser.ml"
                : Mbd_ast.expression))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 1 : Mbd_ast.expression) in
     Obj.repr(
-# 160 "embedded/mbd_parser.mly"
+# 160 "./embedded/mbd_parser.mly"
     ( E_paren _2 )
-# 449 "embedded/mbd_parser.ml"
+# 449 "./embedded/mbd_parser.ml"
                : Mbd_ast.expression))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 1 : Mbd_ast.expression) in
     Obj.repr(
-# 163 "embedded/mbd_parser.mly"
+# 163 "./embedded/mbd_parser.mly"
     ( E_bracket _2 )
-# 456 "embedded/mbd_parser.ml"
+# 456 "./embedded/mbd_parser.ml"
                : Mbd_ast.expression))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
-# 167 "embedded/mbd_parser.mly"
+# 167 "./embedded/mbd_parser.mly"
           ( _1 )
-# 463 "embedded/mbd_parser.ml"
+# 463 "./embedded/mbd_parser.ml"
                : 'label))
 ; (fun __caml_parser_env ->
     Obj.repr(
-# 171 "embedded/mbd_parser.mly"
+# 171 "./embedded/mbd_parser.mly"
     ( [ ] )
-# 469 "embedded/mbd_parser.ml"
+# 469 "./embedded/mbd_parser.ml"
                : 'expr_comma_list))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'expr_comma_list1) in
     Obj.repr(
-# 172 "embedded/mbd_parser.mly"
+# 172 "./embedded/mbd_parser.mly"
                      ( _1 )
-# 476 "embedded/mbd_parser.ml"
+# 476 "./embedded/mbd_parser.ml"
                : 'expr_comma_list))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : Mbd_ast.expression) in
     Obj.repr(
-# 176 "embedded/mbd_parser.mly"
+# 176 "./embedded/mbd_parser.mly"
          ( [ _1 ] )
-# 483 "embedded/mbd_parser.ml"
+# 483 "./embedded/mbd_parser.ml"
                : 'expr_comma_list1))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : Mbd_ast.expression) in
     let _3 = (Parsing.peek_val __caml_parser_env 0 : 'expr_comma_list1) in
     Obj.repr(
-# 177 "embedded/mbd_parser.mly"
+# 177 "./embedded/mbd_parser.mly"
                                 ( _1 :: _3 )
-# 491 "embedded/mbd_parser.ml"
+# 491 "./embedded/mbd_parser.ml"
                : 'expr_comma_list1))
 (* Entry expr *)
 ; (fun __caml_parser_env -> raise (Parsing.YYexit (Parsing.peek_val __caml_parser_env 0)))

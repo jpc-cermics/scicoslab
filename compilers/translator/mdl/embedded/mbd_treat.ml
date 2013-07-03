@@ -17,8 +17,6 @@
 
 open Format;;
 
-type operator = string;;
-
 type config = {
   print_ast : bool;
   print_scope_ast : bool;

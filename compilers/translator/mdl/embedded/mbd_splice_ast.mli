@@ -20,8 +20,6 @@ open Mbd_deep_ast;;
 
 type expressions = expression list
 and expression =
-   | S_colon
-   | S_dollar
    | S_number of string
    | S_string of string
    | S_variable of string
