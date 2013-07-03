@@ -206,15 +206,15 @@
 ./matlab/translating/m_to_hypermath.cmx : ./matlab/parsing/myformat.cmx \
     ./matlab/translating/m_transl_to_scicoslab.cmx \
     ./matlab/translating/m_to_hypermath.cmi
-./matlab/translating/m_to_target.cmo : ./matlab/parsing/myformat.cmi \
-    ./configuration/mdl_configuration.cmi \
+./matlab/translating/m_to_target.cmo : ./configuration/say.cmi \
+    ./matlab/parsing/myformat.cmi ./configuration/mdl_configuration.cmi \
     ./matlab/translating/m_transl_to_scicoslab.cmi \
     ./matlab/translating/m_transl_to_nsp.cmi \
     ./matlab/translating/m_transl_to_matlab.cmi \
     ./matlab/translating/m_transl_to_hypermath.cmi \
     ./configuration/configuration.cmi ./matlab/translating/m_to_target.cmi
-./matlab/translating/m_to_target.cmx : ./matlab/parsing/myformat.cmx \
-    ./configuration/mdl_configuration.cmi \
+./matlab/translating/m_to_target.cmx : ./configuration/say.cmx \
+    ./matlab/parsing/myformat.cmx ./configuration/mdl_configuration.cmi \
     ./matlab/translating/m_transl_to_scicoslab.cmx \
     ./matlab/translating/m_transl_to_nsp.cmx \
     ./matlab/translating/m_transl_to_matlab.cmx \
@@ -451,6 +451,41 @@
 ./split/mdl_to_split_ast.cmx : ./inheritance/mdl_to_explicit_ast.cmx \
     ./split/mdl_split.cmx ./inheritance/mdl_explicit_ast.cmi \
     ./split/mdl_to_split_ast.cmi
+./embedded/mbd_ast.cmi :
+./embedded/mbd_ast_pprint.cmi : ./embedded/mbd_ast.cmi
+./embedded/mbd_parser.cmi : ./embedded/mbd_ast.cmi
+./embedded/mbd_scoping.cmi : ./embedded/mbd_ast.cmi
+./embedded/mbd_deep_ast.cmi : ./embedded/mbd_ast.cmi
+./embedded/mbd_transl.cmi : ./embedded/mbd_deep_ast.cmi \
+    ./embedded/mbd_ast.cmi
+./embedded/mbd_deep_ast_pprint.cmi : ./embedded/mbd_deep_ast.cmi
+./embedded/mbd_to_target.cmi : ./basics/path.cmi
+./embedded/mbd_ast_pprint.cmo : ./embedded/mbd_ast.cmi \
+    ./embedded/mbd_ast_pprint.cmi
+./embedded/mbd_ast_pprint.cmx : ./embedded/mbd_ast.cmi \
+    ./embedded/mbd_ast_pprint.cmi
+./embedded/mbd_parser.cmo : ./embedded/mbd_ast.cmi ./embedded/mbd_parser.cmi
+./embedded/mbd_parser.cmx : ./embedded/mbd_ast.cmi ./embedded/mbd_parser.cmi
+./embedded/mbd_lexer.cmo : ./embedded/mbd_parser.cmi
+./embedded/mbd_lexer.cmx : ./embedded/mbd_parser.cmx
+./embedded/mbd_scoping.cmo : ./embedded/mbd_ast.cmi \
+    ./embedded/mbd_scoping.cmi
+./embedded/mbd_scoping.cmx : ./embedded/mbd_ast.cmi \
+    ./embedded/mbd_scoping.cmi
+./embedded/mbd_transl.cmo : ./embedded/mbd_deep_ast.cmi \
+    ./embedded/mbd_ast.cmi ./embedded/mbd_transl.cmi
+./embedded/mbd_transl.cmx : ./embedded/mbd_deep_ast.cmi \
+    ./embedded/mbd_ast.cmi ./embedded/mbd_transl.cmi
+./embedded/mbd_deep_ast_pprint.cmo : ./embedded/mbd_transl.cmi \
+    ./embedded/mbd_deep_ast.cmi ./embedded/mbd_deep_ast_pprint.cmi
+./embedded/mbd_deep_ast_pprint.cmx : ./embedded/mbd_transl.cmx \
+    ./embedded/mbd_deep_ast.cmi ./embedded/mbd_deep_ast_pprint.cmi
+./embedded/mbd_to_target.cmo : ./configuration/say.cmi \
+    ./configuration/mdl_configuration.cmi ./configuration/configuration.cmi \
+    ./embedded/mbd_to_target.cmi
+./embedded/mbd_to_target.cmx : ./configuration/say.cmx \
+    ./configuration/mdl_configuration.cmi ./configuration/configuration.cmx \
+    ./embedded/mbd_to_target.cmi
 ./translation/concat_list.cmi :
 ./translation/genr_utils.cmi : ./translation/instructions.cmi
 ./translation/genr_block.cmi : \
@@ -968,12 +1003,14 @@
     ./inheritance/mdl_explicit_ast.cmi
 ./compiler/mdl_compile.cmo : ./configuration/say.cmi ./basics/path.cmi \
     ./inheritance/mdl_to_explicit_ast.cmi ./translation/mdl_to_code.cmi \
-    ./matlab/translating/m_to_target.cmi ./configuration/configuration.cmi \
-    ./translation/code_to_target.cmi ./compiler/mdl_compile.cmi
+    ./embedded/mbd_to_target.cmi ./matlab/translating/m_to_target.cmi \
+    ./configuration/configuration.cmi ./translation/code_to_target.cmi \
+    ./compiler/mdl_compile.cmi
 ./compiler/mdl_compile.cmx : ./configuration/say.cmx ./basics/path.cmx \
     ./inheritance/mdl_to_explicit_ast.cmx ./translation/mdl_to_code.cmx \
-    ./matlab/translating/m_to_target.cmx ./configuration/configuration.cmx \
-    ./translation/code_to_target.cmx ./compiler/mdl_compile.cmi
+    ./embedded/mbd_to_target.cmx ./matlab/translating/m_to_target.cmx \
+    ./configuration/configuration.cmx ./translation/code_to_target.cmx \
+    ./compiler/mdl_compile.cmi
 ./driver/driver.cmo : ./compiler/mdl_compile.cmi ./parsing/main_gen.cmi \
     ./configuration/configuration.cmi ./configuration/arguments.cmi
 ./driver/driver.cmx : ./compiler/mdl_compile.cmx ./parsing/main_gen.cmx \

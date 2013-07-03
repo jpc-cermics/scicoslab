@@ -28,6 +28,8 @@ let print _ppf =
     M_transl_to_matlab.translate_file Myformat.std_formatter
   | Mdl_configuration.Hypermath ->
     M_transl_to_hypermath.translate_file Myformat.std_formatter
+  | Mdl_configuration.Scicos | Mdl_configuration.Simulink ->
+    Say.fatal_error "Cannot translate a matlab file to scicos or simulink expressions"
 ;;
 (** Reads a MatLab file, translates it to the target language, and prints
     the translation onto the formatter argument. *)
@@ -38,6 +40,8 @@ let translate s =
   | Nsp -> M_transl_to_nsp.translate_string s
   | Octave | Matlab -> M_transl_to_matlab.translate_string s
   | Hypermath -> M_transl_to_hypermath.translate_string s
+  | Mdl_configuration.Scicos | Mdl_configuration.Simulink ->
+    Say.fatal_error "Cannot translate a matlab string to scicos or simulink expressions"
 ;;
 (** Reads a string that contains a MatLab expression and
     returns its translation to the target_language as a string. *)
