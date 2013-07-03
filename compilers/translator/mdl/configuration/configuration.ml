@@ -44,12 +44,15 @@ let target_suffix = function
   | Octave -> ".m"
   | Matlab -> ".m"
   | Hypermath -> ".hml"
+  | Scicos -> ".cose"
+  | Simulink -> ".sime"
 ;;
 
 let interface_source_file_suffix = ".mdi"
 and interface_compiled_file_suffix = ".mdio"
 and implementation_source_file_suffix = ".mdl"
 and matlab_source_file_suffix = ".m"
+and simulink_expression_source_file_suffix = ".sime"
 and implementation_compiled_file_suffix = ".mdlo"
 ;;
 
@@ -103,6 +106,7 @@ let conf = {
   implementation_compiled_file_suffix = implementation_compiled_file_suffix;
 
   matlab_source_file_suffix = matlab_source_file_suffix;
+  simulink_expression_source_file_suffix = simulink_expression_source_file_suffix;
 
   source_file = builtin_source_file;
   target_file = builtin_target_file;
@@ -140,11 +144,13 @@ let get_target_language () = conf.target_language;;
 let set_target_language lang =
   let lang =
     match lang with
-    | "ScicosLab" | "scicoslab" | "Scicoslab" -> ScicosLab
-    | "nsp" | "NSP" | "Nsp" -> Nsp
-    | "m" | "M" | "Matlab" -> Matlab
+    | "scicoslab" | "ScicosLab" | "Scicoslab" -> ScicosLab
+    | "nsp" | "Nsp" | "NSP" -> Nsp
+    | "matlab" | "Matlab" -> Matlab
     | "octave" | "Octave" -> Octave
     | "hypermath" | "Hypermath" -> Hypermath
+    | "scicos-expression" | "scicos" | "Scicos" -> Scicos
+    | "simulink-expression" | "simulink" | "Simulink" -> Simulink
     | lang ->
       fatal_error (
         Printf.sprintf "target language %S is not (yet) supported" lang
@@ -242,6 +248,9 @@ let get_implementation_source_file_suffix () =
 let get_matlab_source_file_suffix () =
   conf.matlab_source_file_suffix
 ;;
+let get_simulink_expression_source_file_suffix () =
+  conf.simulink_expression_source_file_suffix
+;;
 let get_implementation_compiled_file_suffix () =
   conf.implementation_compiled_file_suffix
 ;;
@@ -277,6 +286,9 @@ let add_implementation_translated_file_suffix =
 let add_matlab_translated_file_suffix =
   add_target_language_source_file_suffix
 ;;
+let add_simulink_expression_translated_file_suffix =
+  add_target_language_source_file_suffix
+;;
 
 let is_interface_source_file_name fname =
   Filename.check_suffix fname (get_interface_source_file_suffix ())
@@ -284,6 +296,8 @@ and is_implementation_source_file_name fname =
   Filename.check_suffix fname (get_implementation_source_file_suffix ())
 and is_matlab_source_file_name fname =
   Filename.check_suffix fname (get_matlab_source_file_suffix ())
+and is_simulink_expression_source_file_name fname =
+  Filename.check_suffix fname (get_simulink_expression_source_file_suffix ())
 and is_implementation_compiled_file_name fname =
   Filename.check_suffix fname (get_implementation_compiled_file_suffix ())
 and is_interface_compiled_file_name fname =
@@ -341,6 +355,13 @@ let matlab_translated_file_name fname =
     add_matlab_translated_file_suffix
       (Filename.chop_suffix fname matlab_source_file_suffix) else
   failwith (Printf.sprintf "%s is not a valid matlab source file name" fname)
+;;
+
+let simulink_expression_translated_file_name fname =
+  if is_simulink_expression_source_file_name fname then
+    add_simulink_expression_translated_file_suffix
+      (Filename.chop_suffix fname simulink_expression_source_file_suffix) else
+  failwith (Printf.sprintf "%s is not a valid simulink_expression source file name" fname)
 ;;
 
 let interface_compiled_file_name fname =

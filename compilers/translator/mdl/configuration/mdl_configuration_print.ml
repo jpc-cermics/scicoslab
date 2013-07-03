@@ -1,4 +1,4 @@
-(* Beginning of ocamlprintc-3.3+dev4 generated code *)
+(* Beginning of ocamlprintc generated code *)
 
 open Mdl_basics_print;;
 
@@ -41,12 +41,22 @@ let print_matlab_translated_file_name ppf = function
   | p_f -> Path_print.print_file_name ppf p_f
 ;;
 
+let print_simulink_expression_source_file_name ppf = function
+  | p_f -> Path_print.print_file_name ppf p_f
+;;
+
+let print_simulink_expression_translated_file_name ppf = function
+  | p_f -> Path_print.print_file_name ppf p_f
+;;
+
 let print_target_language ppf = function
   | Mdl_configuration.ScicosLab -> Format.fprintf ppf "%s" "ScicosLab"
   | Mdl_configuration.Nsp -> Format.fprintf ppf "%s" "Nsp"
   | Mdl_configuration.Octave -> Format.fprintf ppf "%s" "Octave"
   | Mdl_configuration.Matlab -> Format.fprintf ppf "%s" "Matlab"
   | Mdl_configuration.Hypermath -> Format.fprintf ppf "%s" "Hypermath"
+  | Mdl_configuration.Scicos -> Format.fprintf ppf "%s" "Scicos"
+  | Mdl_configuration.Simulink -> Format.fprintf ppf "%s" "Simulink"
 ;;
 
 let print_configuration ppf = function
@@ -65,11 +75,12 @@ let print_configuration ppf = function
       Mdl_configuration.implementation_source_file_suffix = p_f1;
       Mdl_configuration.implementation_compiled_file_suffix = p_f2;
       Mdl_configuration.matlab_source_file_suffix = p_f3;
-      Mdl_configuration.source_file = p_f4;
-      Mdl_configuration.target_file = p_f5;
-      Mdl_configuration.matlab_source_file = p_f6;
+      Mdl_configuration.simulink_expression_source_file_suffix = p_f4;
+      Mdl_configuration.source_file = p_f5;
+      Mdl_configuration.target_file = p_f6;
+      Mdl_configuration.matlab_source_file = p_f7;
       Mdl_configuration.target_language = t;
-      Mdl_configuration.target_language_source_file_suffix = p_f7;
+      Mdl_configuration.target_language_source_file_suffix = p_f8;
       Mdl_configuration.window_width = n;
       Mdl_configuration.window_height = n0;
       Mdl_configuration.diagram_left_margin = n1;
@@ -114,16 +125,18 @@ let print_configuration ppf = function
     Path_print.print_file_suffix ppf p_f2; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>matlab_source_file_suffix =@ ";
     Path_print.print_file_suffix ppf p_f3; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>simulink_expression_source_file_suffix =@ ";
+    Path_print.print_file_suffix ppf p_f4; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>source_file =@ ";
-    Path_print.print_file_name ppf p_f4; Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>target_file =@ ";
     Path_print.print_file_name ppf p_f5; Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>matlab_source_file =@ ";
+    Format.fprintf ppf "%,@[<1>target_file =@ ";
     Path_print.print_file_name ppf p_f6; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>matlab_source_file =@ ";
+    Path_print.print_file_name ppf p_f7; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>target_language =@ ";
     print_target_language ppf t; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>target_language_source_file_suffix =@ ";
-    Path_print.print_file_suffix ppf p_f7; Format.fprintf ppf "%,;@]@ ";
+    Path_print.print_file_suffix ppf p_f8; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>window_width =@ "; print_natural ppf n;
     Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>window_height =@ "; print_natural ppf n0;
@@ -157,4 +170,4 @@ let print_configuration ppf = function
     Format.fprintf ppf "%,@,}@]"
 ;;
 
-(* End of ocamlprintc-3.3+dev4 generated code *)
+(* End of ocamlprintc generated code *)

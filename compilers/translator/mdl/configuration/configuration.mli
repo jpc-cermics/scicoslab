@@ -93,9 +93,15 @@ val matlab_translated_file_name :
   Mdl_configuration.matlab_translated_file_name
 ;;
 
+val simulink_expression_translated_file_name :
+  Mdl_configuration.simulink_expression_source_file_name ->
+  Mdl_configuration.simulink_expression_translated_file_name
+;;
+
 val is_interface_source_file_name : Path.file_name -> bool;;
 val is_implementation_source_file_name : Path.file_name -> bool;;
 val is_matlab_source_file_name : Path.file_name -> bool;;
+val is_simulink_expression_source_file_name : Path.file_name -> bool;;
 val is_implementation_compiled_file_name : Path.file_name -> bool;;
 val is_interface_compiled_file_name : Path.file_name -> bool;;
 
