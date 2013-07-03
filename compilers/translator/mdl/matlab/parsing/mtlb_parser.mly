@@ -35,7 +35,7 @@ let mk_expr_list  x =
   if false && (check_expr_list x)= false then
     (
      Format.printf "%s" "BUG \n";
-     Myformat.printf "%a" Mtlb_ast_to_source.print_expr_or_sep_list x;
+     Format.printf "%a" Mtlb_ast_to_source.print_expr_or_sep_list x;
     );
   List.rev (mk_expr_list1 x)
 ;;

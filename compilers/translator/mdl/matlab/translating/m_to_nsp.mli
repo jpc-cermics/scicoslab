@@ -15,7 +15,7 @@
 
 (** The procedures to translate Matlab code to Nsp code. *)
 
-val print : Myformat.formatter -> Path.file_name -> unit
+val print : Format.formatter -> Path.file_name -> unit
 (** Reads a Matlab file, translates it to Msp, and prints
     the translation onto the formatter argument. *)
 ;;

@@ -27,9 +27,9 @@ let translate_file ppf fname =
 let translate_string s =
   let m_ast = Mtlb_to_ast.read_mtlb_string s in
   let nsp_ast = m_2_nsp m_ast in
-  let ppf = Myformat.str_formatter in
+  let ppf = Format.str_formatter in
   Mtlb_ast_to_source.pp_nsp ppf nsp_ast;
-  Myformat.flush_str_formatter ()
+  Format.flush_str_formatter ()
 ;;
 
 (*

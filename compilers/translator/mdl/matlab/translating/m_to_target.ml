@@ -20,14 +20,14 @@ open Mdl_configuration;;
 let print _ppf =
   match Configuration.get_target_language () with
   | Mdl_configuration.ScicosLab ->
-    M_transl_to_scicoslab.translate_file Myformat.std_formatter
+    M_transl_to_scicoslab.translate_file Format.std_formatter
   | Mdl_configuration.Nsp ->
-    M_transl_to_nsp.translate_file Myformat.std_formatter
+    M_transl_to_nsp.translate_file Format.std_formatter
   | Mdl_configuration.Octave
   | Mdl_configuration.Matlab ->
-    M_transl_to_matlab.translate_file Myformat.std_formatter
+    M_transl_to_matlab.translate_file Format.std_formatter
   | Mdl_configuration.Hypermath ->
-    M_transl_to_hypermath.translate_file Myformat.std_formatter
+    M_transl_to_hypermath.translate_file Format.std_formatter
   | Mdl_configuration.Scicos | Mdl_configuration.Simulink ->
     Say.fatal_error "Cannot translate a matlab file to scicos or simulink expressions"
 ;;

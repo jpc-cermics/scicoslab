@@ -16,7 +16,7 @@
 (** The procedures to translate MatLab code to Scicoslab code. *)
 
 let print _ppf =
-  M_transl_to_scicoslab.translate_file Myformat.std_formatter;;
+  M_transl_to_scicoslab.translate_file Format.std_formatter;;
 (** Reads a MatLab file, translates it to ScicosLab, and prints
     the translation onto the formatter argument. *)
 

@@ -13,7 +13,8 @@
 (***********************************************************************)
 
 open Mtlb_ast;;
-open Myformat;;
+(* open Myformat;; *)
+open Format;;
 
 (* pretty printer *)
 
@@ -114,11 +115,7 @@ and print_sq_char ppf = function
 and print_expression ppf expression =
   match expression.Ast_node.ast_desc with
   | SimpleExpr(simple_expr) ->
-      (* we can use m or h *)
-      if ( pp_get_m ppf () = true ) then
-        fprintf ppf "@[<m>%a@]" print_simple_expr simple_expr
-      else
-        fprintf ppf "@[<h>ZZ%a@]" print_simple_expr simple_expr
+      fprintf ppf "@[<h>%a@]" print_simple_expr simple_expr
   | AssignExpr ( assign_expr) ->  print_assign_expr ppf assign_expr;
   | AnonFcnHandle ( param_list, statement ) ->
       fprintf ppf "@@%a %a"
@@ -203,7 +200,7 @@ and print_oper_expr ppf oper_expr =
         oper_expr string
   | IndexExpr ( oper_expr,  arg_list,  string1, string2 ) ->
       (* using a matlab box *)
-      fprintf ppf "%a@[<m 2>%s%a%s@]"
+      fprintf ppf "%a@[@{<m>%s%a%s@}@]"
         print_oper_expr oper_expr
         string1 print_arg_list arg_list string2
   | IndirectRef ( oper_expr,  expression ) ->
@@ -287,7 +284,7 @@ and print_param_list ppf param_list =
   match param_list.Ast_node.ast_desc with
   | EmptyParamList -> fprintf ppf "()"
   | ParamList ( decl2_list ) ->
-      fprintf ppf "@[<m 2>(%a)@]" print_cut_decl2_list decl2_list
+      fprintf ppf "@[@{<m>(%a)@}@]" print_cut_decl2_list decl2_list
 
 and print_cut_decl2_list ppf = function
   | [] -> ()
@@ -533,7 +530,7 @@ and check_matrix_isrow_exprsep_list = function
 (* print a row vector *)
 
 and print_rowmat ppf exprs =
-fprintf ppf "@[<m 2>[%a]@]" print_rowmat1 (List.hd exprs).Ast_node.ast_desc;
+fprintf ppf "@[@{<m>[%a]@}@]" print_rowmat1 (List.hd exprs).Ast_node.ast_desc;
 
 and print_rowmat1 ppf  = function
   | [] -> ()
