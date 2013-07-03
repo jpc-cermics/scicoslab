@@ -20,7 +20,7 @@ open Mdl_deep_ast;;
 open Instructions;;
 open Concat_list;;
 
-let scicoslab_string =
+let scicoslab_string_nlt nl_translation =
 
   let correct_string accu s =
 
@@ -32,7 +32,7 @@ let scicoslab_string =
           match s.[i] with
           | '\"' -> Buffer.add_string accu "\"\""
           | '\'' -> Buffer.add_string accu "\'\'"
-          | '\n' -> Buffer.add_string accu "\\n"
+          | '\n' -> Buffer.add_string accu nl_translation
           | c -> Buffer.add_char accu c
          end;
          loop (i + 1)) in
@@ -45,6 +45,11 @@ let scicoslab_string =
    correct_string accu s;
    Buffer.add_char accu '\"';
    Buffer.contents accu)
+;;
+
+let scicoslab_string = scicoslab_string_nlt "\\n"
+;;
+let scicoslab_multi_string =scicoslab_string_nlt "\";\n\t\""
 ;;
 
 type comment =
@@ -86,6 +91,10 @@ let print_matlab_script ppf script =
   Format.fprintf ppf "%s" (scicoslab_string (translate_matlab_script script))
 ;;
 
+let print_matlab_script_to_smat ppf script =
+  Format.fprintf ppf "%s" (scicoslab_multi_string (translate_matlab_script script))
+;;
+
 let print_context ppf =
 
   let print_binding comment ppf (Si id, v) =
@@ -120,7 +129,7 @@ let print_context ppf =
       (binding :: bindings) in
 
   function
-  | Context_code script -> print_matlab_script ppf script
+  | Context_code script -> print_matlab_script_to_smat ppf script
   | Context_bindings bindings -> print_bindings Not_commented ppf bindings
   | Context_info bindings -> print_bindings Commented ppf bindings
 ;;
@@ -179,7 +188,8 @@ let print_workspace ppf workspace =
         data_string in
 
     Format.fprintf ppf "%a"
-      print_scicoslab_value (Sv workspace_line) in
+      (* print_scicoslab_value (Sv workspace_line) in *)
+      print_matlab_script_to_smat workspace_line in
 
   let rec pr_workspace_items ppf = function
     | [] -> ()
@@ -615,7 +625,7 @@ let print_translated_file ppf code =
     // from MDL source file %s"
       (Configuration.get_source_file ()) in
 
-  let prelude = "pi = %pi; inf = %inf; NaN = %nan;" in
+  let prelude = "// pi = %pi; inf = %inf; NaN = %nan;" in
 
   Format.fprintf ppf "@[<v>%s@ %s@ %s@ %a@]"
     banner source_file

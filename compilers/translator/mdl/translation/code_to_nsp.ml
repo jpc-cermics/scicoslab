@@ -108,7 +108,8 @@ let print_context ppf =
         | Ss _ -> v in
       Format.fprintf ppf "%s"
         (scicoslab_string
-           (Printf.sprintf "// %s = %s" id (scicoslab_string (translate_scicoslab_value v)))) in
+           (Printf.sprintf "// %s = %s" 
+	      id (scicoslab_string (translate_scicoslab_value v)))) in
 
   let pr_bindings comment =
     let pr_binding = print_binding comment in
