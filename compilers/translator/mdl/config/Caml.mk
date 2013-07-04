@@ -64,7 +64,7 @@ depend:: $(CAML_FILES)
 .SUFFIXES: .cmx .cmxa .cmo .cmi .cma .ml .mli .mll .mly .mlin .mliin
 
 .ml.cmo:
-	@echo "Compiling $<" && \
+	@echo "Byte compiling $<" && \
 	$(CAML_BYT) -c $<
 
 .mli.cmi:
