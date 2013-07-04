@@ -1,4 +1,3 @@
-
 % calculation of PV module parameters
 % limitation: constant temperature
 Ns = round(Voc/0.61); % default number of cells in series
