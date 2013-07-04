@@ -185,9 +185,10 @@ let make_single_line_ppf ppf =
 ;;
 
 let single_line_sprinter printer ast =
-   make_sprinter make_single_line_ppf printer ast;;
+  make_sprinter make_single_line_ppf printer ast
+;;
 
-(*
+(* Examples:
 
 let ppf = make_matlab_ppf (Format.formatter_of_out_channel stdout);;
 

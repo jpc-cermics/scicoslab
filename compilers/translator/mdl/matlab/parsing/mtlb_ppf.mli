@@ -15,8 +15,9 @@
 
 val matlab_printer : 'a Format_printer.printer -> 'a Format_printer.printer
 ;;
-(** Turn out a printer (a function with type [Format.formatter -> 'a ->
-  unit]) to a matlab end of line aware printer.
+(** A printer transformer: turn a printer (a function with type
+  [Format.formatter -> 'a -> unit]) into a matlab end of line aware printer.
+
   The resulting printer uses semantic tags to handle end of lines: tag [m]
   delimits a formatting area where end of lines are written the matlab way as
   [" ...\n"]; tag [n] delimits a formatting area where end of lines are
@@ -26,19 +27,20 @@ val matlab_printer : 'a Format_printer.printer -> 'a Format_printer.printer
   marker ["@{<m>"] (resp. marker ["@{<n>"]) and close tags using the closing
   marker ["@}"].
   Areas delimited with tags [m] and [n] could be nested.
-  For simplicity, the empty tag is equivalent to tag [m].
+  For simplicity, the empty tag is equivalent to tag [m], hence an area
+  simply delimited between ["@{"] and ["@}"] will treat end of lines the
+  matlab way.
 *)
 
 val matlab_sprinter : 'a Format_printer.printer -> 'a -> string
 ;;
-(** Same as above for string printers: turn out a printer
-  to a matlab end of line aware printer to string. *)
+(** A printer transformer: turn a printer into a printer to string that is
+  matlab end of line aware. *)
 
 val single_line_sprinter : 'a Format_printer.printer -> 'a -> string
 ;;
-(** Same as above for string printers: turn out a printer
-  to a printer to string that prints all its material on a
-  single line. *)
+(** A printer transformer: turn a printer into a printer to
+  string that prints all its material on a single line. *)
 
 (*
  Local Variables:
