@@ -208,8 +208,15 @@ test_data/explicit/modell_flistank_mdl.mdl
 Issue with Matlab function: interesting to investigate
 ==============================================
 
+================
+DONE: adding new block type AsynchronousTaskSpecification
+================
 explicit_extras/sldemo_concurrent_execution.mdl
-explicit_extras/sldemo_concurrent_execution_controller_B.mdl 
+explicit_extras/sldemo_concurrent_execution_controller_B.mdl
+
+================
+DONE: adding New port kind trigger.
+================
 explicit_extras/sldemo_mdlref_counter_datamngt.mdl
 explicit_extras/sldemo_mdlref_fcncall_cntr.mdl
 
