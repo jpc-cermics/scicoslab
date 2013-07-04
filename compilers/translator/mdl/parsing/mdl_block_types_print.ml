@@ -24,6 +24,7 @@ let string_of_block_type = function
   | ActionPort -> "ActionPort"
   | Actuator -> "Actuator"
   | Assertion -> "Assertion"
+  | AsynchronousTaskSpecification -> "AsynchronousTaskSpecification"
   | ArithShift -> "ArithShift"
   | Assignment -> "Assignment"
   | Backlash -> "Backlash"

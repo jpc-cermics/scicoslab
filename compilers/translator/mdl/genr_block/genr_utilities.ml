@@ -508,7 +508,8 @@ let scicos_block_type_for = function
   | Explicit_block_type ZeroOrderHold -> Sbt "SAMPHOLD_m"
   | Explicit_block_type ZeroPole -> Sbt "CLR"
   | Explicit_block_type (
-       ActionPort | Actuator | Assertion | Assignment |
+       ActionPort | Actuator |
+       Assertion | Assignment | AsynchronousTaskSpecification |
 
        Bias |
        BusAssignment | BusSelector | BusToVector |

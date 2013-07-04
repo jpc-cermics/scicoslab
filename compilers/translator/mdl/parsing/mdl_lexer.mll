@@ -55,6 +55,7 @@ List.iter
     "ArithShift", ArithShift;
     "Assertion", Assertion;
     "Assignment", Assignment;
+    "AsynchronousTaskSpecification", AsynchronousTaskSpecification;
     "Backlash", Backlash;
     "Bias", Bias;
     "BusAssignment", BusAssignment;

@@ -21,6 +21,7 @@ type block_type =
    | ArithShift
    | Assertion
    | Assignment
+   | AsynchronousTaskSpecification
    | Backlash
    | Bias
    | BusAssignment
