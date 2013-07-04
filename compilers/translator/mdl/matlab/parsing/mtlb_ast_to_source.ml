@@ -176,6 +176,7 @@ and print_identifier ppf x =
   | "inf" -> fprintf ppf "%s" "%inf"
   | "NaN" -> fprintf ppf "%s" "%nan"
   | "pi" -> fprintf ppf "%s" "%pi"
+  | "end" -> fprintf ppf "%s" "$"
   | _  -> fprintf ppf "%s" x.Ast_node.ast_desc
 
 and print_arg_list ppf arg_list =
