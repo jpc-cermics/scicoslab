@@ -310,7 +310,6 @@ MATLAB_LEX_CAML_GENERATED_FILES=\
 
 MATLAB_PARSE_BYT_OBJS=\
  $(MATLAB_DIR)/parsing/ast_node_utils.cmo\
- $(MATLAB_DIR)/parsing/myformat.cmo\
  $(MATLAB_DIR)/parsing/mtlb_syntaxerr.cmo\
  $(MATLAB_DIR)/parsing/mtlb_ppf.cmo\
  $(MATLAB_DIR)/parsing/mtlb_ast_funs.cmo\
