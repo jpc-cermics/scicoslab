@@ -390,9 +390,11 @@ and graphical_interface_items = graphical_interface_item list
 and graphical_interface_item =
   | Graphical_enableport of io_port_binding_items
   | Graphical_inport of io_port_binding_items
+  | Graphical_outport of io_port_binding_items
+  | Graphical_trigport of io_port_binding_items
   | Graphical_inport_number of natural
   | Graphical_outport_number of natural
-  | Graphical_outport of io_port_binding_items
+  | Graphical_trigport_number of natural
   | Graphical_binding of binding
 
 and io_port_binding_items = io_port_binding_item list

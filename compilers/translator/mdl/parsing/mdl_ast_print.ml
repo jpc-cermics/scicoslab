@@ -793,15 +793,21 @@ and print_graphical_interface_item ppf = function
   | Mdl_ast.Graphical_inport i ->
     Format.fprintf ppf "@[<1>%s@ " "Graphical_inport";
     print_io_port_binding_items ppf i; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Graphical_outport i ->
+    Format.fprintf ppf "@[<1>%s@ " "Graphical_outport";
+    print_io_port_binding_items ppf i; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Graphical_trigport i ->
+    Format.fprintf ppf "@[<1>%s@ " "Graphical_trigport";
+    print_io_port_binding_items ppf i; Format.fprintf ppf "%,@]"
   | Mdl_ast.Graphical_inport_number n ->
     Format.fprintf ppf "@[<1>%s@ " "Graphical_inport_number";
     print_natural ppf n; Format.fprintf ppf "%,@]"
   | Mdl_ast.Graphical_outport_number n ->
     Format.fprintf ppf "@[<1>%s@ " "Graphical_outport_number";
     print_natural ppf n; Format.fprintf ppf "%,@]"
-  | Mdl_ast.Graphical_outport i ->
-    Format.fprintf ppf "@[<1>%s@ " "Graphical_outport";
-    print_io_port_binding_items ppf i; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Graphical_trigport_number n ->
+    Format.fprintf ppf "@[<1>%s@ " "Graphical_trigport_number";
+    print_natural ppf n; Format.fprintf ppf "%,@]"
   | Mdl_ast.Graphical_binding b ->
     Format.fprintf ppf "@[<1>%s@ " "Graphical_binding"; print_binding ppf b;
     Format.fprintf ppf "%,@]"

@@ -111,6 +111,7 @@ let print_lexem ppf = function
   | NUMRECORDS -> print_keyword ppf "NumRecords"
   | NUMROOTINPORTS -> print_keyword ppf "NumRootInports"
   | NUMROOTOUTPORTS -> print_keyword ppf "NumRootOutports"
+  | NUMROOTTRIGPORTS -> print_keyword ppf "NumRootTrigports"
   | ORIENTATION -> print_keyword ppf "Orientation"
   | OBJECT -> print_keyword ppf "Object"
   | OUTPORT -> print_keyword ppf "Outport"
@@ -137,6 +138,7 @@ let print_lexem ppf = function
   | TARGET -> print_keyword ppf "target"
   | TRANSITION -> print_keyword ppf "transition"
   | TRIGGER -> print_keyword ppf "trigger"
+  | TRIGPORT -> print_keyword ppf "Trigport"
   | TYPE -> print_keyword ppf "Type"
   | USEDISPLAYTEXTASCLICKCALLBACK ->
     print_keyword ppf "UseDisplayTextAsClickCallBack"

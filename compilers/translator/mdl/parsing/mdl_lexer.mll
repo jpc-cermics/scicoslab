@@ -259,6 +259,7 @@ List.iter
   "NumRecords", NUMRECORDS;
   "NumRootInports", NUMROOTINPORTS;
   "NumRootOutports", NUMROOTOUTPORTS;
+  "NumRootTrigports", NUMROOTTRIGPORTS;
   "Object", OBJECT;
   "Orientation", ORIENTATION;
   "Outport", OUTPORT;
@@ -288,6 +289,7 @@ List.iter
   "TeXMode", TEXMODE;
   "transition", TRANSITION;
   "trigger", TRIGGER;
+  "Trigport", TRIGPORT;
   "Type", TYPE;
   "UseDisplayTextAsClickCallback", USEDISPLAYTEXTASCLICKCALLBACK;
   "Value", VALUE;

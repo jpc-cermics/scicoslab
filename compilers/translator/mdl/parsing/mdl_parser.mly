@@ -409,6 +409,7 @@ let mdl_bool_of_string loc = function
 %token NUMRECORDS
 %token NUMROOTINPORTS
 %token NUMROOTOUTPORTS
+%token NUMROOTTRIGPORTS
 %token OBJECT
 %token ORIENTATION
 %token OUTPORT
@@ -436,6 +437,7 @@ let mdl_bool_of_string loc = function
 %token TEXT
 %token TRANSITION
 %token TRIGGER
+%token TRIGPORT
 %token TYPE
 %token USEDISPLAYTEXTASCLICKCALLBACK
 %token VALUE
@@ -662,8 +664,10 @@ graphical_interface_items:
 graphical_interface_item:
   | NUMROOTINPORTS natural { Graphical_inport_number $2 }
   | NUMROOTOUTPORTS natural { Graphical_outport_number $2 }
+  | NUMROOTTRIGPORTS natural { Graphical_trigport_number $2 }
   | INPORT OPEN_BRACE io_port_bindings CLOSE_BRACE { Graphical_inport $3 }
   | OUTPORT OPEN_BRACE io_port_bindings CLOSE_BRACE { Graphical_outport $3 }
+  | TRIGPORT OPEN_BRACE io_port_bindings CLOSE_BRACE { Graphical_trigport $3 }
   | ENABLEPORT OPEN_BRACE io_port_bindings CLOSE_BRACE
     { Graphical_enableport $3 }
   | binding { Graphical_binding $1 }
