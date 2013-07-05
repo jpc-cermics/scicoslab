@@ -409,10 +409,3 @@ fxpdemo_approx = set_final_time (fxpdemo_approx, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
 fxpdemo_approx = set_solver_parameters (fxpdemo_approx, tol);
 wks = ...
-      ["_final_simulation_time = 1";
-      "if ~exist(''xuneven'') || ~exist(''yuneven'') || ~exist(''xeven'') || ~exist(''yeven''                                                                     ) || ~exist(''                                                                     xpow2'') || ~exist(''                                                                     ypow2'')funcStr          = ''sin(2*pi*x)'';xmin = 0;xmax = 0.25;  xdt  = ufix(16);xscale = 2 ^ (-16);  ydt  = sfix(16);yscale = 2 ^ (-14);  errMax  = 2 ^ (-8);  nPtsMax  = 21;  rndMeth  = ''Floor'';  [ xuneven,yuneven] = fixpt_look1_func_approx(funcStr, xmin, xmax, xdt, xscale                                                  , ydt, yscale, rndMeth, errMax, []);[xeven,yeven] = fixpt_look1_func_approx(   funcStr, xmin, xmax, xdt, xscale, ydt, yscale, rndMeth, errMax, [], ''even'');[         xpow2,ypow2] = fixpt_look1_func_approx(funcStr, xmin, xmax, xdt, xscale, ydt                                            , yscale, rndMeth, errMax, [], ''pow2'');end "];
-fxpdemo_approx = set_model_workspace (fxpdemo_approx, wks);
-
-fxpdemo_approx = evaluate_model (fxpdemo_approx, %scicos_context);
-
-scsm = fxpdemo_approx;

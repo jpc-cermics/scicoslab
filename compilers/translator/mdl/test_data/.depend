@@ -927,6 +927,8 @@ NCS/Chapter8/Train_Simulation.sci: NCS/Chapter8/Train_Simulation.mdl
 NCS/Chapter9/LM_Control_System.sci: NCS/Chapter9/LM_Control_System.mdl
 NCS/Chapter9/LMdap3dof.sci: NCS/Chapter9/LMdap3dof.mdl
 NCS/Chapter9/LMdap_Library_NCS.sci: NCS/Chapter9/LMdap_Library_NCS.mdl
+mtlb/ad035s.sci: mtlb/ad035s.m
+mtlb/ad035s.nsp: mtlb/ad035s.m
 mtlb/calculation_of_PV_module_parameters.sci: mtlb/calculation_of_PV_module_parameters.m
 mtlb/calculation_of_PV_module_parameters.nsp: mtlb/calculation_of_PV_module_parameters.m
 mtlb/setup_needed_data.sci: mtlb/setup_needed_data.m

@@ -674,7 +674,7 @@ tol = [ "auto"; "1e-5"; "auto"; "50"; "0"; "ode45"; "auto" ];
 sldemo_pid2dof = set_solver_parameters (sldemo_pid2dof, tol);
 wks = ...
       ["_final_simulation_time = 50";
-      "pathname = [fileparts(which(''sldemo_pid2dof.mdl'')),filesep];evalin(''base'', [''s                                                                                                                                                                                                          ldemo_motorIcon=imread(['''''',pathname,'''''',''''images'''','''''',filesep,'''''', ''''maskIco                                                                   nDCMotor.png''''],''''png'''');'']                                                                   )"];
+      "pathname = [fileparts(which(''sldemo_pid2dof.mdl'')),filesep];evalin(''base'', [''s                                                                                                                                                                                                                                                                                                                                                ldemo_motorIcon=imread(['''''',pathname,'''''',''''images'''','''''',filesep,'''''', ''''maskIconDCMotor.png''''],''''png'''');''])"];
 sldemo_pid2dof = set_model_workspace (sldemo_pid2dof, wks);
 
 sldemo_pid2dof = evaluate_model (sldemo_pid2dof, %scicos_context);

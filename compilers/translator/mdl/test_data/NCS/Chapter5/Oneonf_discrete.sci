@@ -299,3 +299,10 @@ Oneonf_discrete = set_final_time (Oneonf_discrete, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "VariableStepDiscrete"; "auto" ];
 Oneonf_discrete = set_solver_parameters (Oneonf_discrete, tol);
 wks = ...
+      ["_final_simulation_time = 100";
+      " //  Set up needed data if it doesn''t exist:if ~exist(''omegalow'')omegalow = 1;                                                numoctaves = 10;                                              e nd                                              //  Set A,B, C and d values:n  = 0: numoctaves - 1;n  = 2. ^ n;p  = omegalow * n;z  = sqrt(2) * p;A  = diag(-p);f or i = 1: numoctaves - 1A = A + diag(p(i: $ - 1) - z(i: $ - 1), -i);endB            = (z - p)'';C = ones(size(B))'';d  = 1;  // Convert to digital systemsamptime  = 0.05;dsys  = c2d(sys, samptime, ''tustin'');  // Set sample time for white noise and Spectrall  //   estimate to be 4 times greater than the  //   highest frequency in the 1/f  generation.sample_time  = 0.5 * %pi / p($); "];
+Oneonf_discrete = set_model_workspace (Oneonf_discrete, wks);
+
+Oneonf_discrete = evaluate_model (Oneonf_discrete, %scicos_context);
+
+scsm = Oneonf_discrete;

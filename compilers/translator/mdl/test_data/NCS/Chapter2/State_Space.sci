@@ -242,7 +242,7 @@ tol = [ "auto"; "1e-10"; "auto"; "1000"; "0"; "ode45"; "auto" ];
 State_Space = set_solver_parameters (State_Space, tol);
 wks = ...
       ["_final_simulation_time = 1000";
-      " //State Space A, B, C and D  Matrix Values:A = [0,1;-39.4366,-0.01];B = [0,0.1148         ]'';C = [1,0];D = 0; // Discrete Version with c2d_ncsSamp_Time = 0.01[phi,gamma] = c2d_ncs(A                                                                     , B, Samp_Time)"];
+      " //State Space A, B, C and D  Matrix Values:A = [0,1;-39.4366,-0.01];B = [0,0.1148           ]'';C = [1,0];D = 0; // Discrete Version with c2d_ncsSamp_Time = 0.01[phi,gamma] = c2d_ncs(A                                                                     , B, Samp_Time)"];
 State_Space = set_model_workspace (State_Space, wks);
 
 State_Space = evaluate_model (State_Space, %scicos_context);

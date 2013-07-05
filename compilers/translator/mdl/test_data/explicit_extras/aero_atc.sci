@@ -2744,7 +2744,7 @@ tol = [ "auto"; "1e-3"; "auto"; "10000"; "0"; "ode45"; "0.25" ];
 aero_atc = set_solver_parameters (aero_atc, tol);
 wks = ...
       ["_final_simulation_time = 10000";
-      "aero_atcgui;pathname = [fileparts(which(''aero_atc'')),filesep];evalin(''base'', [                                                                       ''radar=imread(['''''',pathname,'''''',''''images/atc_radar.bmp''''],''''bmp'''');'']);evalin(    ''base'', [''plane=imread(['''''',pathname,'''''',''''images/atc_737.bmp''''],''''bmp'''');'']);evalin   (''base'', [''weather=imread(['''''',pathname,'''''',''''images/atc_weather.bmp''''],''''bmp''          '');''])";
+      "aero_atcgui;pathname = [fileparts(which(''aero_atc'')),filesep];evalin(''base'', [                                                                       ''radar=imread(['''''',pathname,'''''',''''images/atc_radar.bmp''''],''''bmp'''');'']);evalin(    ''base'', [''plane=imread(['''''',pathname,'''''',''''images/atc_737.bmp''''],''''bmp'''');'']);evalin   (''base'', [''weather=imread(['''''',pathname,'''''',''''images/atc_weather.bmp''''],''''bmp''           '');''])";
       "aero_init_atc"];
 aero_atc = set_model_workspace (aero_atc, wks);
 
