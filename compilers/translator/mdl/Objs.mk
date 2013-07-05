@@ -259,14 +259,6 @@ EMBEDDED_BYT_OBJS=\
  $(EMBEDDED_DIR)/mbd_deep_ast_pprint.cmo\
  $(EMBEDDED_DIR)/mbd_to_target.cmo\
 
-# $(EMBEDDED_DIR)/mbd_splice_ast_pprint.cmo\
-# $(EMBEDDED_DIR)/mbd_splicing.cmo\
-# $(EMBEDDED_DIR)/mbd.cmo\
-# $(EMBEDDED_DIR)/mbd_print_polish.cmo\
-# $(EMBEDDED_DIR)/mbd_treat.cmo\
-
-# $(EMBEDDED_DIR)/mbd_main.cmo\
-
 EMBEDDED_CAML_FILES=\
  $(EMBEDDED_DIR)/mbd_ast.mli\
  $(EMBEDDED_DIR)/mbd_ast_pprint.mli\
@@ -278,22 +270,10 @@ EMBEDDED_CAML_FILES=\
  $(EMBEDDED_DIR)/mbd_to_target.mli\
  $(EMBEDDED_BYT_OBJS:.cmo=.ml)\
 
-# $(EMBEDDED_DIR)/mbd_splice_ast.mli\
-# $(EMBEDDED_DIR)/mbd_splice_ast_pprint.mli\
-# $(EMBEDDED_DIR)/mbd_splicing.mli\
-# $(EMBEDDED_DIR)/mbd_treat.mli\
-# $(EMBEDDED_DIR)/mbd.mli\
-
 EMBEDDED_CAML_GENERATED_FILES=\
  $(EMBEDDED_DIR)/mbd_parser.mli\
  $(EMBEDDED_DIR)/mbd_parser.ml\
  $(EMBEDDED_DIR)/mbd_lexer.ml\
-
-#EMBEDDED_BYT_OBJS=\
-
-#EMBEDDED_CAML_FILES=\
-
-#EMBEDDED_CAML_GENERATED_FILES=\
 
 # Directory matlab
 
@@ -326,6 +306,7 @@ MATLAB_PARSE_CAML_FILES=\
  $(MATLAB_DIR)/parsing/ast_node_utils.mli\
  $(MATLAB_DIR)/parsing/mtlb_ast.mli\
  $(MATLAB_DIR)/parsing/mtlb_ppf.mli\
+ $(MATLAB_DIR)/parsing/mtlb_ast_to_source.mli\
  $(MATLAB_DIR)/parsing/mtlb_syntaxerr.mli\
  $(MATLAB_DIR)/parsing/mtlb_parser.mli\
  $(MATLAB_DIR)/parsing/mtlb_to_ast.mli\

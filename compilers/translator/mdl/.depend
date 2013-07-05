@@ -73,6 +73,7 @@
     ./matlab/parsing/ast_node.cmi
 ./matlab/parsing/mtlb_ast.cmi : ./matlab/parsing/ast_node.cmi
 ./matlab/parsing/mtlb_ppf.cmi : ./derive/format_printer.cmi
+./matlab/parsing/mtlb_ast_to_source.cmi : ./matlab/parsing/mtlb_ast.cmi
 ./matlab/parsing/mtlb_syntaxerr.cmi : ./matlab/parsing/mtlb_location.cmi
 ./matlab/parsing/mtlb_parser.cmi : ./matlab/parsing/mtlb_ast.cmi
 ./matlab/parsing/mtlb_to_ast.cmi : ./basics/path.cmi \
@@ -92,9 +93,11 @@
 ./matlab/parsing/mtlb_ast_funs.cmx : ./matlab/parsing/mtlb_ast.cmi \
     ./matlab/parsing/ast_node_utils.cmx ./matlab/parsing/ast_node.cmi
 ./matlab/parsing/mtlb_ast_to_source.cmo : ./matlab/parsing/mtlb_ast.cmi \
-    ./matlab/parsing/ast_node.cmi
+    ./configuration/mdl_configuration.cmi ./configuration/configuration.cmi \
+    ./matlab/parsing/ast_node.cmi ./matlab/parsing/mtlb_ast_to_source.cmi
 ./matlab/parsing/mtlb_ast_to_source.cmx : ./matlab/parsing/mtlb_ast.cmi \
-    ./matlab/parsing/ast_node.cmi
+    ./configuration/mdl_configuration.cmi ./configuration/configuration.cmx \
+    ./matlab/parsing/ast_node.cmi ./matlab/parsing/mtlb_ast_to_source.cmi
 ./matlab/parsing/lexing_print.cmo : ./derive/lib_print.cmi
 ./matlab/parsing/lexing_print.cmx : ./derive/lib_print.cmx
 ./matlab/parsing/mtlb_location_print.cmo : \
@@ -109,12 +112,12 @@
     ./derive/lib_print.cmi ./matlab/parsing/ast_node_print.cmo
 ./matlab/parsing/mtlb_ast_print.cmx : ./matlab/parsing/mtlb_ast.cmi \
     ./derive/lib_print.cmx ./matlab/parsing/ast_node_print.cmx
-./matlab/parsing/mtlb_parser.cmo : ./matlab/parsing/mtlb_ast_to_source.cmo \
-    ./matlab/parsing/mtlb_ast_funs.cmo ./matlab/parsing/mtlb_ast.cmi \
-    ./matlab/parsing/ast_node.cmi ./matlab/parsing/mtlb_parser.cmi
-./matlab/parsing/mtlb_parser.cmx : ./matlab/parsing/mtlb_ast_to_source.cmx \
-    ./matlab/parsing/mtlb_ast_funs.cmx ./matlab/parsing/mtlb_ast.cmi \
-    ./matlab/parsing/ast_node.cmi ./matlab/parsing/mtlb_parser.cmi
+./matlab/parsing/mtlb_parser.cmo : ./matlab/parsing/mtlb_ast_funs.cmo \
+    ./matlab/parsing/mtlb_ast.cmi ./matlab/parsing/ast_node.cmi \
+    ./matlab/parsing/mtlb_parser.cmi
+./matlab/parsing/mtlb_parser.cmx : ./matlab/parsing/mtlb_ast_funs.cmx \
+    ./matlab/parsing/mtlb_ast.cmi ./matlab/parsing/ast_node.cmi \
+    ./matlab/parsing/mtlb_parser.cmi
 ./matlab/parsing/mtlb_to_ast.cmo : ./basics/path.cmi \
     ./matlab/parsing/mtlb_syntaxerr.cmi ./matlab/parsing/mtlb_parser.cmi \
     ./matlab/parsing/mtlb_location.cmi ./matlab/parsing/mtlb_lexer.cmo \
@@ -136,7 +139,7 @@
 ./matlab/translating/m_to_target.cmi : ./basics/path.cmi
 ./matlab/translating/m_transl_to_nsp.cmo : ./configuration/say.cmi \
     ./matlab/parsing/mtlb_to_ast.cmi ./matlab/parsing/mtlb_ppf.cmi \
-    ./matlab/parsing/mtlb_ast_to_source.cmo \
+    ./matlab/parsing/mtlb_ast_to_source.cmi \
     ./matlab/translating/m_transl_to_nsp.cmi
 ./matlab/translating/m_transl_to_nsp.cmx : ./configuration/say.cmx \
     ./matlab/parsing/mtlb_to_ast.cmx ./matlab/parsing/mtlb_ppf.cmx \
@@ -144,29 +147,35 @@
     ./matlab/translating/m_transl_to_nsp.cmi
 ./matlab/translating/m_transl_to_scicoslab.cmo : ./configuration/say.cmi \
     ./matlab/parsing/mtlb_to_ast.cmi ./matlab/parsing/mtlb_ppf.cmi \
-    ./matlab/parsing/mtlb_ast_to_source.cmo \
+    ./matlab/parsing/mtlb_ast_to_source.cmi \
     ./matlab/translating/m_transl_to_scicoslab.cmi
 ./matlab/translating/m_transl_to_scicoslab.cmx : ./configuration/say.cmx \
     ./matlab/parsing/mtlb_to_ast.cmx ./matlab/parsing/mtlb_ppf.cmx \
     ./matlab/parsing/mtlb_ast_to_source.cmx \
     ./matlab/translating/m_transl_to_scicoslab.cmi
-./matlab/translating/m_transl_to_octave.cmo : \
-    ./matlab/parsing/mtlb_to_ast.cmi ./matlab/parsing/mtlb_ast_to_source.cmo \
+./matlab/translating/m_transl_to_octave.cmo : ./configuration/say.cmi \
+    ./matlab/parsing/mtlb_to_ast.cmi ./matlab/parsing/mtlb_ppf.cmi \
+    ./matlab/parsing/mtlb_ast_to_source.cmi \
     ./matlab/translating/m_transl_to_octave.cmi
-./matlab/translating/m_transl_to_octave.cmx : \
-    ./matlab/parsing/mtlb_to_ast.cmx ./matlab/parsing/mtlb_ast_to_source.cmx \
+./matlab/translating/m_transl_to_octave.cmx : ./configuration/say.cmx \
+    ./matlab/parsing/mtlb_to_ast.cmx ./matlab/parsing/mtlb_ppf.cmx \
+    ./matlab/parsing/mtlb_ast_to_source.cmx \
     ./matlab/translating/m_transl_to_octave.cmi
-./matlab/translating/m_transl_to_matlab.cmo : \
-    ./matlab/parsing/mtlb_to_ast.cmi ./matlab/parsing/mtlb_ast_to_source.cmo \
+./matlab/translating/m_transl_to_matlab.cmo : ./configuration/say.cmi \
+    ./matlab/parsing/mtlb_to_ast.cmi ./matlab/parsing/mtlb_ppf.cmi \
+    ./matlab/parsing/mtlb_ast_to_source.cmi \
     ./matlab/translating/m_transl_to_matlab.cmi
-./matlab/translating/m_transl_to_matlab.cmx : \
-    ./matlab/parsing/mtlb_to_ast.cmx ./matlab/parsing/mtlb_ast_to_source.cmx \
+./matlab/translating/m_transl_to_matlab.cmx : ./configuration/say.cmx \
+    ./matlab/parsing/mtlb_to_ast.cmx ./matlab/parsing/mtlb_ppf.cmx \
+    ./matlab/parsing/mtlb_ast_to_source.cmx \
     ./matlab/translating/m_transl_to_matlab.cmi
 ./matlab/translating/m_transl_to_hypermath.cmo : ./configuration/say.cmi \
-    ./matlab/parsing/mtlb_to_ast.cmi ./matlab/parsing/mtlb_ast_to_source.cmo \
+    ./matlab/parsing/mtlb_to_ast.cmi ./matlab/parsing/mtlb_ppf.cmi \
+    ./matlab/parsing/mtlb_ast_to_source.cmi \
     ./matlab/translating/m_transl_to_hypermath.cmi
 ./matlab/translating/m_transl_to_hypermath.cmx : ./configuration/say.cmx \
-    ./matlab/parsing/mtlb_to_ast.cmx ./matlab/parsing/mtlb_ast_to_source.cmx \
+    ./matlab/parsing/mtlb_to_ast.cmx ./matlab/parsing/mtlb_ppf.cmx \
+    ./matlab/parsing/mtlb_ast_to_source.cmx \
     ./matlab/translating/m_transl_to_hypermath.cmi
 ./matlab/translating/m_to_nsp.cmo : ./matlab/translating/m_transl_to_nsp.cmi \
     ./matlab/translating/m_to_nsp.cmi
@@ -191,10 +200,10 @@
     ./matlab/translating/m_transl_to_scicoslab.cmx \
     ./matlab/translating/m_to_matlab.cmi
 ./matlab/translating/m_to_hypermath.cmo : \
-    ./matlab/translating/m_transl_to_scicoslab.cmi \
+    ./matlab/translating/m_transl_to_hypermath.cmi \
     ./matlab/translating/m_to_hypermath.cmi
 ./matlab/translating/m_to_hypermath.cmx : \
-    ./matlab/translating/m_transl_to_scicoslab.cmx \
+    ./matlab/translating/m_transl_to_hypermath.cmx \
     ./matlab/translating/m_to_hypermath.cmi
 ./matlab/translating/m_to_target.cmo : ./configuration/say.cmi \
     ./configuration/mdl_configuration.cmi \
@@ -470,12 +479,8 @@
     ./embedded/mbd_deep_ast.cmi ./embedded/mbd_deep_ast_pprint.cmi
 ./embedded/mbd_deep_ast_pprint.cmx : ./embedded/mbd_transl.cmx \
     ./embedded/mbd_deep_ast.cmi ./embedded/mbd_deep_ast_pprint.cmi
-./embedded/mbd_to_target.cmo : ./configuration/say.cmi \
-    ./configuration/mdl_configuration.cmi ./configuration/configuration.cmi \
-    ./embedded/mbd_to_target.cmi
-./embedded/mbd_to_target.cmx : ./configuration/say.cmx \
-    ./configuration/mdl_configuration.cmi ./configuration/configuration.cmx \
-    ./embedded/mbd_to_target.cmi
+./embedded/mbd_to_target.cmo : ./embedded/mbd_to_target.cmi
+./embedded/mbd_to_target.cmx : ./embedded/mbd_to_target.cmi
 ./translation/concat_list.cmi :
 ./translation/genr_utils.cmi : ./translation/instructions.cmi
 ./translation/genr_block.cmi : \
@@ -553,22 +558,22 @@
     ./translation/code_to_scicoslab.cmi
 ./translation/code_to_nsp.cmo : ./configuration/say.cmi \
     ./dast/mdl_deep_ast.cmi ./parsing/mdl_ast.cmi \
-    ./matlab/translating/m_to_scicoslab.cmi ./translation/instructions.cmi \
+    ./matlab/translating/m_to_nsp.cmi ./translation/instructions.cmi \
     ./configuration/configuration.cmi ./translation/concat_list.cmi \
     ./translation/code_to_nsp.cmi
 ./translation/code_to_nsp.cmx : ./configuration/say.cmx \
     ./dast/mdl_deep_ast.cmi ./parsing/mdl_ast.cmi \
-    ./matlab/translating/m_to_scicoslab.cmx ./translation/instructions.cmi \
+    ./matlab/translating/m_to_nsp.cmx ./translation/instructions.cmi \
     ./configuration/configuration.cmx ./translation/concat_list.cmx \
     ./translation/code_to_nsp.cmi
 ./translation/code_to_hypermath.cmo : ./configuration/say.cmi \
     ./dast/mdl_deep_ast.cmi ./parsing/mdl_ast.cmi \
-    ./matlab/translating/m_to_scicoslab.cmi ./translation/instructions.cmi \
+    ./matlab/translating/m_to_hypermath.cmi ./translation/instructions.cmi \
     ./configuration/configuration.cmi ./translation/concat_list.cmi \
     ./translation/code_to_hypermath.cmi
 ./translation/code_to_hypermath.cmx : ./configuration/say.cmx \
     ./dast/mdl_deep_ast.cmi ./parsing/mdl_ast.cmi \
-    ./matlab/translating/m_to_scicoslab.cmx ./translation/instructions.cmi \
+    ./matlab/translating/m_to_hypermath.cmx ./translation/instructions.cmi \
     ./configuration/configuration.cmx ./translation/concat_list.cmx \
     ./translation/code_to_hypermath.cmi
 ./translation/code_to_target.cmo : ./configuration/say.cmi \
