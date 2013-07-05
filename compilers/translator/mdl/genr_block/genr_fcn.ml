@@ -41,12 +41,12 @@ let expression_body block_id expr =
   ]
 ;;
 
-let genr block_id desc =
+let genr block_id genr_info =
 
   let expr =
-     Mdl_to_fcn_expression.of_string
-       (Genr_utilities.get_value_string desc "Expr")
-  and sample_time = Genr_utilities.get_sample_time_value desc in
+     Mbd_to_target.translate
+       (Genr_utilities.get_value_string genr_info "Expr")
+  and sample_time = Genr_utilities.get_sample_time_value genr_info in
 
   match sample_time with
   | Ss "-1" | Sv "-1" ->
