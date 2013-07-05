@@ -175,7 +175,7 @@ type instruction =
   | Set_model_workspace of scicoslab_model_ident * workspace
   | Set_solver_parameters of
       scicoslab_model_ident * scicos_simulation_parameters
-  | Translate_matlab_script of scicoslab_ident * matlab_script
+(*  | Translate_matlab_script of scicoslab_ident * matlab_script*)
   | Comment of string
 
 and code = instruction Concat_list.clist

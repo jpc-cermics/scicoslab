@@ -49,7 +49,7 @@ let scicoslab_string_nlt nl_translation =
 
 let scicoslab_string = scicoslab_string_nlt "\\n"
 ;;
-let scicoslab_multi_string =scicoslab_string_nlt "\";\n\t\""
+let scicoslab_multi_string = scicoslab_string_nlt "\";\n\t\""
 ;;
 
 type comment =
@@ -65,17 +65,17 @@ let comment_fmt fmt = function
 *)
 
 let translate_matlab_script script =
-  let scicoslab_script =
+  let nsp_script =
     Say.debug
-      (Printf.sprintf "M_to_scicoslab script <- \"%s\"" script);
-    try M_to_scicoslab.translate script with
+      (Printf.sprintf "M_to_nsp script <- \"%s\"" script);
+    try M_to_nsp.translate_script script with
     | x ->
         Say.debug
-          (Printf.sprintf "M_to_scicoslab failed for script: \"%s\"" script);
+          (Printf.sprintf "M_to_nsp failed for script: \"%s\"" script);
         raise x in
   Say.debug
-      (Printf.sprintf "M_to_scicoslab script -> \"%s\"" scicoslab_script);
-  scicoslab_script
+      (Printf.sprintf "M_to_nsp script -> \"%s\"" nsp_script);
+  nsp_script
 ;;
 
 let translate_scicoslab_value = function
@@ -88,10 +88,6 @@ let print_scicoslab_value ppf v =
 ;;
 
 let print_matlab_script ppf script =
-  Format.fprintf ppf "%s" (scicoslab_string (translate_matlab_script script))
-;;
-
-let print_matlab_script_to_smat ppf script =
   Format.fprintf ppf "%s" (scicoslab_multi_string (translate_matlab_script script))
 ;;
 
@@ -108,8 +104,8 @@ let print_context ppf =
         | Ss _ -> v in
       Format.fprintf ppf "%s"
         (scicoslab_string
-           (Printf.sprintf "// %s = %s" 
-	      id (scicoslab_string (translate_scicoslab_value v)))) in
+           (Printf.sprintf "// %s = %s"
+              id (scicoslab_string (translate_scicoslab_value v)))) in
 
   let pr_bindings comment =
     let pr_binding = print_binding comment in
@@ -129,7 +125,7 @@ let print_context ppf =
       (binding :: bindings) in
 
   function
-  | Context_code script -> print_matlab_script_to_smat ppf script
+  | Context_code script -> print_matlab_script ppf script
   | Context_bindings bindings -> print_bindings Not_commented ppf bindings
   | Context_info bindings -> print_bindings Commented ppf bindings
 ;;
@@ -187,9 +183,7 @@ let print_workspace ppf workspace =
         } ->
         data_string in
 
-    Format.fprintf ppf "%a"
-      (* print_scicoslab_value (Sv workspace_line) in *)
-      print_matlab_script_to_smat workspace_line in
+    Format.fprintf ppf "%a" print_scicoslab_value (Sv workspace_line) in
 
   let rec pr_workspace_items ppf = function
     | [] -> ()
@@ -584,12 +578,14 @@ let rec print_instruction ppf = function
       print_scicoslab_ident id
       print_scicoslab_function_ident fun_id
       print_scicoslab_idents scicoslab_idents
+(*
   | Translate_matlab_script (id, msci) ->
       prerr_endline (Printf.sprintf "Translate_matlab_script %s" msci);
     Format.fprintf ppf
       "%a = %a"
       print_scicoslab_ident id
       print_matlab_script msci
+*)
   | Comment s ->
     Format.fprintf ppf "//%s" s
 
