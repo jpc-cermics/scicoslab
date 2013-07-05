@@ -175,6 +175,7 @@ let make_sprinter mk_ppf printer ast =
 
 let matlab_sprinter printer ast = make_sprinter make_matlab_ppf printer ast;;
 
+(*
 let make_single_line_ppf ppf =
   let out_functions = pp_get_formatter_out_functions ppf () in
   pp_set_formatter_out_functions
@@ -186,6 +187,10 @@ let make_single_line_ppf ppf =
 
 let single_line_sprinter printer ast =
   make_sprinter make_single_line_ppf printer ast
+;;
+*)
+let single_line_sprinter printer ast =
+  matlab_sprinter printer ast
 ;;
 
 (* Examples:
