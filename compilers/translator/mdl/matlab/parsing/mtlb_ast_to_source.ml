@@ -13,16 +13,35 @@
 (***********************************************************************)
 
 open Mtlb_ast;;
-(* open Myformat;; *)
 open Format;;
 
 (* pretty printer *)
 
 (* print_exprs_list is enclosed in vertical box *)
 
+let nsp_dict_fun = function
+  | "inf" -> "%inf"
+  | "NaN" -> "%nan"
+  | "pi" -> "%pi"
+  | "end" -> "$"
+  | s -> s
+;;
+
+let translate_to_target id =
+  match Configuration.get_target_language () with
+  | Mdl_configuration.ScicosLab
+  | Mdl_configuration.Nsp -> nsp_dict_fun id
+  | Mdl_configuration.Octave
+  | Mdl_configuration.Matlab
+  | Mdl_configuration.Hypermath -> id
+  | Mdl_configuration.Scicos
+  | Mdl_configuration.Simulink ->
+    assert false
+;;
+
 let rec print_exprs_list ppf = function
-    [] -> ()
-  | elt::elts ->
+  | [] -> ()
+  | elt :: elts ->
       let desc = elt.Ast_node.ast_desc in
       fprintf ppf "@[<hov>%a@]" print_exprsep_list desc;
       List.iter
@@ -60,12 +79,14 @@ and print_sep ppf = function
 
 (* list of Expr or Sep *)
 
+(*
 and print_expr_or_sep_list ppf = function
   | [] -> ()
   | { Ast_node.ast_desc=Sep(x);_} :: _ ->
       fprintf ppf "[%a]" print_sep x.Ast_node.ast_desc
   | { Ast_node.ast_desc=Expr(x);_} :: _ ->
       fprintf ppf "[%a]" print_expr x
+*)
 
 (* expressions *)
 
@@ -171,13 +192,7 @@ and print_primary_expr ppf = function
        *)
       fprintf ppf "(%a)"  print_expression expression;
 
-and print_identifier ppf x = 
-  match x.Ast_node.ast_desc with 
-  | "inf" -> fprintf ppf "%s" "%inf"
-  | "NaN" -> fprintf ppf "%s" "%nan"
-  | "pi" -> fprintf ppf "%s" "%pi"
-  | "end" -> fprintf ppf "%s" "$"
-  | _  -> fprintf ppf "%s" x.Ast_node.ast_desc
+and print_identifier ppf x = fprintf ppf "%s" (translate_to_target x.Ast_node.ast_desc)
 
 and print_arg_list ppf arg_list =
   match arg_list.Ast_node.ast_desc with
@@ -210,7 +225,7 @@ and print_oper_expr ppf oper_expr =
   | IndirectRefU ( oper_expr,identifier ) ->
       fprintf ppf ("%a.%a") print_oper_expr oper_expr print_identifier identifier;
   | PrefixOpUnary ( string,  oper_expr ) ->
-      (match string with 
+      (match string with
       | "!" -> fprintf ppf "~%a" print_oper_expr oper_expr
       | _   -> fprintf ppf "%s%a" string print_oper_expr oper_expr)
   | BinaryOp ( string,  oper_expr,  oper_expr1) ->
@@ -267,11 +282,13 @@ and print_colon_list ppf = function
       print_oper_expr ppf arg;
       List.iter (function arg -> fprintf ppf ": %a" print_oper_expr arg) args
 
+(*
 and print_oper_expr_list ppf = function
   | [] -> ()
   | arg :: args ->
     print_oper_expr ppf arg;
     List.iter (function arg -> fprintf ppf "\n%a" print_oper_expr arg) args
+*)
 
 and print_constant ppf constant =
   match constant.Ast_node.ast_desc with
@@ -475,7 +492,7 @@ and print_mfunction ppf mfunction =
 
 and print_return_list ppf return_list =
   match return_list.Ast_node.ast_desc with
-  | EmptyReturn  -> fprintf ppf "%s" ""
+  | EmptyReturn -> fprintf ppf "%s" ""
   | Return ( identifier_list ) ->
       if (List.length identifier_list ) = 1 then
         fprintf ppf "%a" print_identifier_list identifier_list
@@ -493,7 +510,7 @@ and print_identifier_list ppf = function
 and check_exprs_list = function
     [] -> false
   | [elt] -> check_exprsep_list elt.Ast_node.ast_desc
-  | _ ::elts -> check_exprs_list elts
+  | _ :: elts -> check_exprs_list elts
 
 and check_exprsep_list = function
   | [] -> false
@@ -509,29 +526,23 @@ and check_expr expr =
 (* checks that exprs is a row vector *)
 
 and check_matrix_isrow exprs =
-  if (List.length exprs <> 1) then
-    false
-  else
-    check_matrix_isrow_exprsep_list  (List.hd exprs).Ast_node.ast_desc
+  List.length exprs <> 1 &&
+  check_matrix_isrow_exprsep_list (List.hd exprs).Ast_node.ast_desc
 
 and check_matrix_isrow_exprsep_list = function
   | [] -> true
   | [x] ->
       ( match x.Ast_node.ast_desc with
       | Exprsep(_,_) -> true )
-
-  | x::elts ->
-      if check_matrix_isrow_exprsep_list elts = false then false
-      else
-        (match x.Ast_node.ast_desc with
-        | Exprsep(_,sep) ->
-            if sep.Ast_node.ast_desc = Comma then true else false
-        )
+  | x :: elts ->
+    check_matrix_isrow_exprsep_list elts &&
+    match x.Ast_node.ast_desc with
+    | Exprsep(_,sep) -> sep.Ast_node.ast_desc = Comma
 
 (* print a row vector *)
 
 and print_rowmat ppf exprs =
-fprintf ppf "@[@{<m>[%a]@}@]" print_rowmat1 (List.hd exprs).Ast_node.ast_desc;
+  fprintf ppf "@[@{<m>[%a]@}@]" print_rowmat1 (List.hd exprs).Ast_node.ast_desc;
 
 and print_rowmat1 ppf  = function
   | [] -> ()
@@ -551,8 +562,10 @@ let rec pp_nsp ppf ast =
   print_ast_desc ppf ast.Ast_node.ast_desc
 
 and print_ast_desc ppf = function
-    Ast(exprs) -> fprintf ppf "@[<v>%a@]%!" print_exprs_list exprs;
+    Ast(exprs) -> fprintf ppf "@[<v>%a@]" print_exprs_list exprs;
 ;;
+
+let pp_mtlb_ast = pp_nsp;;
 
 (*
  Local Variables:
