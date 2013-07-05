@@ -427,7 +427,6 @@ GENR_BLOCK_BYT_OBJS=\
  $(GENR_BLOCK_DIR)/genr_elementary_math.cmo\
  $(GENR_BLOCK_DIR)/genr_celsiustofahrenheit.cmo\
  $(GENR_BLOCK_DIR)/genr_fahrenheittocelsius.cmo\
- $(GENR_BLOCK_DIR)/mdl_to_fcn_expression.cmo\
  $(GENR_BLOCK_DIR)/genr_fcn.cmo\
  $(GENR_BLOCK_DIR)/genr_from_workspace.cmo\
  $(GENR_BLOCK_DIR)/genr_integrator.cmo\
