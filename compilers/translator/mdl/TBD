@@ -37,8 +37,6 @@ Concatenate block:
   alias? Example using this block
 /test_data/NCS/Chapter5/Oneonf.mdl
 
-
-
 II- Scicos Blocks to develop
 ----------------------------
 
@@ -174,6 +172,7 @@ simport: fatal error Inheritance: defaults for block type Demux not found
 
 --> Processing explicit/project1.mdl with SIMPORT_FLAGS=-no-warnings
 simport: fatal error Mdl_split: explicit branch without destination
+=> Should warn and remove this branch.
 
 ==============================================
 test_data/explicit_extras/simulink3.mdl
