@@ -19,7 +19,6 @@ d      = 1;
 
 % Convert to digital system
 samptime = 0.05;
-amptime,'tustin')
 dsys = c2d(sys,samptime,'tustin');
 
 
