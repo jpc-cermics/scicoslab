@@ -19,7 +19,8 @@ let print = M_transl_to_nsp.translate_file;;
 (** Reads a Matlab file, translates it to Nsp, then prints
     the translation onto the formatter argument. *)
 
-let translate = M_transl_to_nsp.translate_string;;
+let translate_expression = M_transl_to_nsp.translate_expression;;
+let translate_script = M_transl_to_nsp.translate_script;;
 (** Reads a string that contains a Matlab expression,
     then returns its translation to Nsp as a string. *)
 

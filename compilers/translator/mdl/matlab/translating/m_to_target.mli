@@ -20,9 +20,14 @@ val print : Format.formatter -> Path.file_name -> unit
     the translation onto the formatter argument. *)
 ;;
 
-val translate : string -> string
+val translate_expression : string -> string
 (** Reads a string that contains a MatLab expression and
-    returns its translation to the target language as a string. *)
+    returns its translation to ScicosLab as a string. *)
+;;
+
+val translate_script : string -> string
+(** Reads a string that contains a MatLab expression and
+    returns its translation to ScicosLab as a string. *)
 ;;
 
 (*

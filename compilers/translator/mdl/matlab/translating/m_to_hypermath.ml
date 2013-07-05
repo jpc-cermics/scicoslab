@@ -11,18 +11,18 @@
 (*                                                                     *)
 (***********************************************************************)
 
-(* $Id: m_to_scicoslab.ml 5604 2013-06-27 22:52:06Z weis $ *)
+(* $Id: m_to_hypermath.ml 5604 2013-06-27 22:52:06Z weis $ *)
 
 (** The procedures to translate MatLab code to Scicoslab code. *)
 
-let print _ppf =
-  M_transl_to_scicoslab.translate_file Format.std_formatter;;
-(** Reads a MatLab file, translates it to ScicosLab, and prints
+let print = M_transl_to_hypermath.translate_file;;
+(** Reads a MatLab file, translates it to Hypermath, and prints
     the translation onto the formatter argument. *)
 
-let translate = M_transl_to_scicoslab.translate_string;;
+let translate_expression = M_transl_to_hypermath.translate_expression;;
+let translate_script = M_transl_to_hypermath.translate_script;;
 (** Reads a string that contains a MatLab expression and
-    returns its translation to ScicosLab as a string. *)
+    returns its translation to Hypermath as a string. *)
 
 (*
  Local Variables:

@@ -17,34 +17,47 @@
 
 open Mdl_configuration;;
 
-let print _ppf =
+let print ppf =
   match Configuration.get_target_language () with
   | Mdl_configuration.ScicosLab ->
-    M_transl_to_scicoslab.translate_file Format.std_formatter
+    M_transl_to_scicoslab.translate_file ppf
   | Mdl_configuration.Nsp ->
-    M_transl_to_nsp.translate_file Format.std_formatter
+    M_transl_to_nsp.translate_file ppf
   | Mdl_configuration.Octave
   | Mdl_configuration.Matlab ->
-    M_transl_to_matlab.translate_file Format.std_formatter
+    M_transl_to_matlab.translate_file ppf
   | Mdl_configuration.Hypermath ->
-    M_transl_to_hypermath.translate_file Format.std_formatter
+    M_transl_to_hypermath.translate_file ppf
   | Mdl_configuration.Scicos | Mdl_configuration.Simulink ->
     Say.fatal_error "Cannot translate a matlab file to scicos or simulink expressions"
 ;;
 (** Reads a MatLab file, translates it to the target language, and prints
     the translation onto the formatter argument. *)
 
-let translate s =
+let translate_expression s =
   match Configuration.get_target_language () with
-  | ScicosLab -> M_transl_to_scicoslab.translate_string s
-  | Nsp -> M_transl_to_nsp.translate_string s
-  | Octave | Matlab -> M_transl_to_matlab.translate_string s
-  | Hypermath -> M_transl_to_hypermath.translate_string s
+  | ScicosLab -> M_transl_to_scicoslab.translate_expression s
+  | Nsp -> M_transl_to_nsp.translate_expression s
+  | Octave | Matlab -> M_transl_to_matlab.translate_expression s
+  | Hypermath -> M_transl_to_hypermath.translate_expression s
   | Mdl_configuration.Scicos | Mdl_configuration.Simulink ->
-    Say.fatal_error "Cannot translate a matlab string to scicos or simulink expressions"
+    Say.fatal_error "Cannot translate a matlab expression to scicos or simulink expressions"
 ;;
 (** Reads a string that contains a MatLab expression and
-    returns its translation to the target_language as a string. *)
+    returns its translation to the target_language as a single line string. *)
+
+let translate_script s =
+  match Configuration.get_target_language () with
+  | ScicosLab -> M_transl_to_scicoslab.translate_script s
+  | Nsp -> M_transl_to_nsp.translate_script s
+  | Octave | Matlab -> M_transl_to_matlab.translate_script s
+  | Hypermath -> M_transl_to_hypermath.translate_script s
+  | Mdl_configuration.Scicos | Mdl_configuration.Simulink ->
+    Say.fatal_error "Cannot translate a matlab string to scicos or simulink scripts"
+;;
+(** Reads a string that contains a MatLab expression and
+    returns its translation to the target_language as a (multi-line) string. *)
+
 
 (*
  Local Variables:

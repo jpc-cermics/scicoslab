@@ -15,12 +15,12 @@
 
 (** The procedures to translate MatLab code to Scicoslab code. *)
 
-let print _ppf =
-  M_transl_to_scicoslab.translate_file Format.std_formatter;;
+let print = M_transl_to_scicoslab.translate_file;;
 (** Reads a MatLab file, translates it to ScicosLab, and prints
     the translation onto the formatter argument. *)
 
-let translate = M_transl_to_scicoslab.translate_string;;
+let translate_expression = M_transl_to_scicoslab.translate_expression;;
+let translate_script = M_transl_to_scicoslab.translate_script;;
 (** Reads a string that contains a MatLab expression and
     returns its translation to ScicosLab as a string. *)
 

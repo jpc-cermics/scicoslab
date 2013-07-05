@@ -18,7 +18,10 @@
 val translate_file : Format.formatter -> Path.file_name -> unit;;
 
 (* Translating a Matlab string *)
-val translate_string : string -> string;;
+
+val translate_expression : string -> string;;
+
+val translate_script : string -> string;;
 
 (*
  Local Variables:
