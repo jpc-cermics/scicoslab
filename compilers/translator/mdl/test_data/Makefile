@@ -85,7 +85,6 @@ TEST_SUBDIRS=\
 MTLB_SUBDIRS=\
  mtlb\
 
-
 all bin byt: mdi_list mdl_list
 
 .PHONY: mdl_list mdl_explicit_list mdl_implicit_list mdi_list
@@ -112,7 +111,8 @@ mdi_list:
 compile: compile-matlab
 	@for dir in $(TEST_SUBDIRS); do \
 	  for file in `ls $$dir/*.mdl`; do \
-	    $(MAKE) $$dir/$$(basename $${file} .mdl).sci; \
+	    $(MAKE) $$dir/$$(basename $${file} .mdl).sci \
+	            $$dir/$$(basename $${file} .mdl).nsp; \
 	  done; \
 	done
 
@@ -127,11 +127,6 @@ compile-matlab:
 	      $$dir/$$(basename $${file} .m).nsp; \
 	  done; \
 	done
-
-compile-nsp:
-	$(MAKE) compile SIMPORT_FLAGS="$(SIMPORT_FLAGS) -target-language nsp"
-compile-scicoslab:
-	$(MAKE) compile SIMPORT_FLAGS="$(SIMPORT_FLAGS) -target-language scicoslab"
 
 cosify:
 	@for dir in $(TEST_SUBDIRS); do \
@@ -157,7 +152,12 @@ clean-all::
 
 .mdl.sci:
 	@-echo "--> Processing $< with SIMPORT_FLAGS=$(SIMPORT_FLAGS)"  && \
-	  $(SIMPORT) $(SIMPORT_FLAGS) $< && \
+	  $(SIMPORT) $(SIMPORT_FLAGS) -tl scicoslab $< && \
+	echo "<-- $@ done"
+
+.mdl.nsp:
+	@-echo "--> Processing $< with SIMPORT_FLAGS=$(SIMPORT_FLAGS)"  && \
+	  $(SIMPORT) $(SIMPORT_FLAGS) -tl nsp $< && \
 	echo "<-- $@ done"
 
 .sci.cosf:
