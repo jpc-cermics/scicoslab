@@ -41,7 +41,7 @@ let builtin_font = {
 let target_suffix = function
   | ScicosLab -> ".sci"
   | Nsp -> ".nsp"
-  | Octave -> ".m"
+  | Octave -> ".oct"
   | Matlab -> ".m"
   | Hypermath -> ".hml"
   | Scicos -> ".cose"
