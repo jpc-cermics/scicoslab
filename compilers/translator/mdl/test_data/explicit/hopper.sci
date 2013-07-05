@@ -8700,7 +8700,7 @@ hopper = set_final_time (hopper, "5");
 tol = [ "auto"; "1e-3"; "auto"; "5"; "0"; "ode45"; "auto" ];
 hopper = set_solver_parameters (hopper, tol);
 wks = ...
-      ["robot = planar_hopper(5);hopper_dyn(robot); // hack: see hopper_dyn source code for details                           hopper_ctact_pv(robot); // hack: see hopper_ctact_pv source code for detailsnv     = robot.NB;npt = robot.npt;q_init  = zeros(nv, 1);qdot_init  = zeros(nv, 1);q_init (2) = .6; // initial height of robotqdot_init (1) = 1; //initial velocity of the robot in the x directionsample_t     = .001;";
+      ["robot = planar_hopper(5);\nhopper_dyn(robot); // hack: see hopper_dyn source code for details\nhopper_ctact_pv(robot); // hack: see hopper_ctact_pv source code for details\nnv = robot.NB;\nnpt = robot.npt;\nq_init = zeros(nv, 1);\nqdot_init = zeros(nv, 1);\nq_init(2) = .6; // initial height of robot\nqdot_init(1) = 1; //initial velocity of the robot in the x direction\nsample_t = .001;";
       "_final_simulation_time = 5";
       "Kd = 0"];
 hopper = set_model_workspace (hopper, wks);

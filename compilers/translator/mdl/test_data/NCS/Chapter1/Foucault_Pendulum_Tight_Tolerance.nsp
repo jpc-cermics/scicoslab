@@ -288,7 +288,7 @@ tol = [ "auto"; "1e-7"; "auto"; "10 * Tstop"; "0"; "ode45"; "2400" ];
 Foucault_Pendulum_Tight_Tolerance = set_solver_parameters (Foucault_Pendulum_Tight_Tolerance, tol);
 wks = ...
       ["_final_simulation_time = 10 * Tstop";
-      "OmegaE = 7.2722e-05OmegaP = 2 * %pi / 60Lat = %pi / 4Tstop = 2 * %pi / (OmegaE    * sin(Lat))"];
+      "OmegaE = 7.2722e-05\nOmegaP = 2 * %pi / 60\nLat = %pi / 4\nTstop = 2 * %pi / (OmegaE * sin(Lat))"];
 Foucault_Pendulum_Tight_Tolerance = set_model_workspace (Foucault_Pendulum_Tight_Tolerance, wks);
 
 Foucault_Pendulum_Tight_Tolerance = evaluate_model (Foucault_Pendulum_Tight_Tolerance); // %scicos_context);

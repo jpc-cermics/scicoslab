@@ -2541,7 +2541,7 @@ sldemo_clutch_if = set_final_time (sldemo_clutch_if, "10");
 tol = [ "1e-7"; "1e-6"; "auto"; "10"; "0"; "ode23"; "auto" ];
 sldemo_clutch_if = set_solver_parameters (sldemo_clutch_if, tol);
 wks = ...
-      [" // load initial condition and system parameters from mat fileload(''sldemo_clutchparam '')";
+      [" // load initial condition and system parameters from mat file\nload(''sldemo_clutchparam'')";
       "_final_simulation_time = 10"];
 sldemo_clutch_if = set_model_workspace (sldemo_clutch_if, wks);
 

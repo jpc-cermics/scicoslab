@@ -172,7 +172,7 @@ function scsm = subsystem_1 ()
    params = cell(0,2);
        params.concatd[{"Method", "1"}];
        params.concatd[{"xx", "[220,230,240,250,260,270,280,285,290,295,300,305,310,315,320]"}];
-       params.concatd[{"yy", "[219.97,230.02,240.02,250.05,260.09,270.11,280.13,285.14,290.16,295.17,300.19,    305.22,310.24,315.27,320.29]"}];
+       params.concatd[{"yy", "[219.97,230.02,240.02,250.05,260.09,270.11,280.13,285.14,290.16,295.17,\n 300.19,305.22,310.24,315.27,320.29]"}];
        params.concatd[{"extrapo", "1"}];
        params.concatd[{"graf", "n"}];
    blk = set_block_parameters (blk, params);
@@ -208,7 +208,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("LOOKUP_c");
    params = cell(0,2);
        params.concatd[{"Method", "1"}];
-       params.concatd[{"xx", "[219.97,230.02,240.02,250.05,260.09,270.11,280.13,285.14,290.16,295.17,300.19,    305.22,310.24,315.27,320.29]"}];
+       params.concatd[{"xx", "[219.97,230.02,240.02,250.05,260.09,270.11,280.13,285.14,290.16,295.17,\n 300.19,305.22,310.24,315.27,320.29]"}];
        params.concatd[{"yy", "[220,230,240,250,260,270,280,285,290,295,300,305,310,315,320]"}];
        params.concatd[{"extrapo", "1"}];
        params.concatd[{"graf", "n"}];
@@ -1611,7 +1611,9 @@ function scsm = subsystem_0 ()
        params.concatd[{"x", "18", "Enter the external temperature"}]
    blk = set_block_mask (blk, params, "?");
    ctx = [...
-         "set_param(''sldemo_auto_climatecontrol/External Temperature in Celsius/External Temp'', ''          Value'', num2str(x))sldemo_external_temp_limit "];
+         "set_param(''sldemo_auto_climatecontrol/External Temperature in Celsius/External Temp'',  ...";
+	"         ''Value'', num2str(x))";
+	"sldemo_external_temp_limit"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag11] = add_block (scsm, blk);
@@ -2099,7 +2101,8 @@ function scsm = subsystem_0 ()
        params.concatd[{"USet", "9", "Enter the Temperature you require"}]
    blk = set_block_mask (blk, params, "?");
    ctx = [...
-         "set_param(''sldemo_auto_climatecontrol/User Setpoint in Celsius/User Setpoint'', ''          Value'', num2str(USet))"];
+         "set_param(''sldemo_auto_climatecontrol/User Setpoint in Celsius/User Setpoint'',  ...";
+	"         ''Value'', num2str(USet))"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag37] = add_block (scsm, blk);

@@ -2422,7 +2422,8 @@ function scsm = subsystem_0 ()
        params.USet.prompt = "Enter the Temperature you require"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
-         "set_param(''sldemo_auto_climatecontrol/User Setpoint in Celsius/User Setpoint'', ''          Value'', num2str(USet))";
+         "set_param(''sldemo_auto_climatecontrol/User Setpoint in Celsius/User Setpoint'',  ...";
+	"         ''Value'', num2str(USet))";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag38] = add_block (scsm, blk);

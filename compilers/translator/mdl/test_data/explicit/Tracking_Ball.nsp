@@ -2106,7 +2106,14 @@ function scsm = subsystem_9 ()
        params.concatd[{"errmode", "Warning", "Non-positive definite input:"}]
    blk = set_block_mask (blk, params, "Solve SX=B using LDL'' factorization.  Only for use with a symmetric (Hermitian) positive definite input matrix S.  S must be square.  B must have the same number of rows as S.");
    ctx = [...
-         "Bcols = 1;x = [0.135,0.475,.475,0.135,0.135,%nan,.135,.475,%nan,0.55,0.64,0.64                                                 ,0.55,0.55,%nan,0.685,0.73,%nan,0.685,0.73,%nan,0.775,0.865,0.865,0.775,0.775];y    = [0.2,0.2,0.7,0.7,0.2,%nan,.7,.2,%nan,0.2,0.2,0.7,0.7,0.2,%nan,0.4,0.4,%nan,               0.45,0.45,%nan,0.2,0.2,0.7,0.7,0.2]; //set_param ([gcb,''/LDL Factorization''], ''errmode'', get_param(gcb, ''errmode'')); "];
+         "Bcols = 1;";
+	"x = [0.135,0.475,.475,0.135,0.135,%nan,.135,.475,%nan,0.55,0.64,0.64,";
+	"     0.55,0.55,%nan,0.685,0.73,%nan,0.685,0.73,%nan,0.775,0.865,0.865,";
+	"     0.775,0.775];";
+	"y = [0.2,0.2,0.7,0.7,0.2,%nan,.7,.2,%nan,0.2,0.2,0.7,0.7,0.2,%nan,0.4,";
+	"     0.4,%nan,0.45,0.45,%nan,0.2,0.2,0.7,0.7,0.2];";
+	" //";
+	"set_param([gcb,''/LDL Factorization''], ''errmode'', get_param(gcb, ''errmode''));"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag32] = add_block (scsm, blk);

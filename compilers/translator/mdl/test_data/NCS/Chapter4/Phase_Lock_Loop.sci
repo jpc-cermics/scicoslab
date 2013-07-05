@@ -768,7 +768,7 @@ tol = [ "auto"; "1e-3"; "auto"; "2"; "0"; "ode45"; "0.0005" ];
 Phase_Lock_Loop = set_solver_parameters (Phase_Lock_Loop, tol);
 wks = ...
       ["_final_simulation_time = 2";
-      " //  Phase Lock Loop Data:f0 = 100; //  The base frequency of the VCOPhase = 0     ; //  The Base Phase of the VCOKpll = 4; //  The Gain of the LoopAmp  = 1; //  The amplitude of the VCO output  // Input Sinusoid Datafin  = 101.52 "];
+      " //  Phase Lock Loop Data:\nf0 = 100; //  The base frequency of the VCO\nPhase = 0; //  The Base Phase of the VCO\nKpll = 4; //  The Gain of the Loop\nAmp = 1; //  The amplitude of the VCO output\n // Input Sinusoid Data\nfin = 101.52"];
 Phase_Lock_Loop = set_model_workspace (Phase_Lock_Loop, wks);
 
 Phase_Lock_Loop = evaluate_model (Phase_Lock_Loop, %scicos_context);

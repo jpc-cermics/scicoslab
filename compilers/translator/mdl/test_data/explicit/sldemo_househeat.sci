@@ -733,7 +733,7 @@ sldemo_househeat = set_final_time (sldemo_househeat, "48");
 tol = [ "1e-6"; "1e-3"; "auto"; "48"; "0"; "ode45"; "auto" ];
 sldemo_househeat = set_solver_parameters (sldemo_househeat, tol);
 wks = ...
-      [" // load initial conditions and physical properties from M-filesldemo_househeat_data ";
+      [" // load initial conditions and physical properties from M-file\nsldemo_househeat_data";
       "_final_simulation_time = 48"];
 sldemo_househeat = set_model_workspace (sldemo_househeat, wks);
 

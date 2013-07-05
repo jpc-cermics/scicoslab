@@ -4067,7 +4067,13 @@ function scsm = subsystem_5 ()
        params.concatd[{"Ts", "Ts", "Sample time:"}]
    blk = set_block_mask (blk, params, "This Phase Locked Loop (PLL) system can be used  to synchronize on a set of variable frequency, three-phase sinusoidal signals.\n\nInput 1: Vector containing the normalized \n             three-phase signals [Va Vb Vc]\nOutput 1:  Measured frequency (Hz) = w/(2pi)\nOutput 2:  Ramp w.t   varying between  0 and 2*pi,\nsynchronized on zero crossings of the fundamental (positive-sequence) of phase A. \nOutput 3: Vector [sin(wt) cos(wt)]");
    ctx = [...
-         "Kp1 = ParK(1);Kp2 = ParK(2);Ki1 = ParK(3);Ki2 = ParK(4);Phase_Init = Par_Init(    1);Finit = Par_Init(2);power_initmask () "];
+         "Kp1 = ParK(1);";
+	"Kp2 = ParK(2);";
+	"Ki1 = ParK(3);";
+	"Ki2 = ParK(4);";
+	"Phase_Init = Par_Init(1);";
+	"Finit = Par_Init(2);";
+	"power_initmask()"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag8] = add_block (scsm, blk);
@@ -12778,7 +12784,8 @@ function scsm = subsystem_0 ()
        params.concatd[{"Fb_time_const", "0.005", "Feed back time constant(s)"}]
    blk = set_block_mask (blk, params, "?");
    ctx = [...
-         "R_RL = RL_grid(1);L_RL = RL_grid(2) "];
+         "R_RL = RL_grid(1);";
+	"L_RL = RL_grid(2)"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag5] = add_block (scsm, blk);

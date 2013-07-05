@@ -1047,7 +1047,8 @@ function scsm = subsystem_1 ()
        params.concatd[{"g", "9.81", "Acceleration due to gravity [m/s/s]:"}]
    blk = set_block_mask (blk, params, "Integrates the 3 degrees of freedom equations of motion to determine body position, velocity, attitude and related values.");
    ctx = [...
-         "U0 = v_ini * cos(alpha_ini);w0 = v_ini * sin(alpha_ini) "];
+         "U0 = v_ini * cos(alpha_ini);";
+	"w0 = v_ini * sin(alpha_ini)"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);
@@ -3185,7 +3186,24 @@ function scsm = subsystem_6 ()
        params.concatd[{"Inertia", "eye(3)", "Inertia matrix:"}]
    blk = set_block_mask (blk, params, "Integrates the 6 degrees of freedom equations of motion using a quaternion representation for the orientation of the body in space.");
    ctx = [...
-         " //%% factor used for quaternion calculationk_quat = 100; //%% initial orientation of platform  ph = eul_0(1);th  = eul_0(2);ps  = eul_0(3);e0_0  = cos(0.5 * ps) * cos(0.5 * th) * cos(0.5 * ph) + sin(0.5 * ps) * sin(0.5                                                                       * th) * sin(0.5 * ph);e1_0 = cos(0.5 * ps) * cos(0.5 * th) * sin(0.5 * ph) -  sin(0.5 * ps) * sin(0.5 * th) * cos(0.5 * ph);e2_0 = cos(0.5 * ps) * sin(0.5 *                                                                       th) * cos(0.5 * ph) + sin(0.5 * ps) * cos(0.5 * th) * sin(0.5 * ph);e3_0 = -cos    (0.5 * ps) * sin(0.5 * th) * sin(0.5 * ph) + sin(0.5 * ps) * cos(0.5 * th) * cos (0.5 * ph);"];
+         " //%% factor used for quaternion calculation";
+	"k_quat = 100;";
+	" //%% initial orientation of platform";
+	"ph = eul_0(1);";
+	"th = eul_0(2);";
+	"ps = eul_0(3);";
+	"e0_0 = cos(0.5 * ps) * cos(0.5 * th) * cos(0.5 * ph) + sin(0.5 * ps) * sin( ...";
+	"                                                                    0.5 * th) * sin( ...";
+	"                                                                    0.5 * ph);";
+	"e1_0 = cos(0.5 * ps) * cos(0.5 * th) * sin(0.5 * ph) - sin(0.5 * ps) * sin( ...";
+	"                                                                    0.5 * th) * cos( ...";
+	"                                                                    0.5 * ph);";
+	"e2_0 = cos(0.5 * ps) * sin(0.5 * th) * cos(0.5 * ph) + sin(0.5 * ps) * cos( ...";
+	"                                                                    0.5 * th) * sin( ...";
+	"                                                                    0.5 * ph);";
+	"e3_0 = -cos(0.5 * ps) * sin(0.5 * th) * sin(0.5 * ph) + sin(0.5 * ps) * cos( ...";
+	"                                                                    0.5 * th) * cos( ...";
+	"                                                                    0.5 * ph);"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag1] = add_block (scsm, blk);
@@ -3872,7 +3890,13 @@ function scsm = subsystem_17 ()
        params.concatd[{"u8", "on", "Enable animation"}]
    blk = set_block_mask (blk, params, "Create a 3-D animated view of a three-degrees-of-freedom craft and its target, where X and Z target position (TargetPos), X and Z craft position (Xe,Ze), and craft attitude are inputs.  \n\nDisplay parameters are in the same units of length as the input parameters. ");
    ctx = [...
-         "Config.axes = u1;Config.update = u2;Config.craft = u3;Config.camera_view = u5;   Config.camera_pos = u6;Config .view = u7;Config .Animenable = u8 "];
+         "Config.axes = u1;";
+	"Config.update = u2;";
+	"Config.craft = u3;";
+	"Config.camera_view = u5;";
+	"Config.camera_pos = u6;";
+	"Config.view = u7;";
+	"Config.Animenable = u8"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);
@@ -3900,7 +3924,14 @@ function scsm = subsystem_17 ()
        params.concatd[{"u8", "on", "Enable animation"}]
    blk = set_block_mask (blk, params, "Create a 3-D animated view of a six-degrees-of-freedom craft, where X, Y, and Z craft position (Position) and craft Euler angles (Euler) are inputs.  \n\nDisplay parameters are in the same units of length as the input parameters. ");
    ctx = [...
-         "Config.axes = u1;Config.update = u2;Config.craft = u3;Config.target = u4;Config      .camera_view = u5;Config.camera_pos = u6;Config .view = u7;Config .Animenable = u8 "];
+         "Config.axes = u1;";
+	"Config.update = u2;";
+	"Config.craft = u3;";
+	"Config.target = u4;";
+	"Config.camera_view = u5;";
+	"Config.camera_pos = u6;";
+	"Config.view = u7;";
+	"Config.Animenable = u8"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag0] = add_block (scsm, blk);

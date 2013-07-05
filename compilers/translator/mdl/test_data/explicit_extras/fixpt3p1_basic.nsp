@@ -5605,7 +5605,11 @@ function scsm = subsystem_0 ()
        params.concatd[{"const", "3.0", "Constant value:"}]
    blk = set_block_mask (blk, params, "Determine if a signal is equal to a constant.");
    ctx = [...
-         "if length(const) == 1str = [''== '',num2str(const)];else str = ''== C'';end                                                          "];
+         "if length(const) == 1";
+	"  str = [''== '',num2str(const)];";
+	"else ";
+	"  str = ''== C'';";
+	"end"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag16] = add_block (scsm, blk);
@@ -5775,7 +5779,11 @@ function scsm = subsystem_0 ()
        params.concatd[{"const", "3.0", "Constant value:"}]
    blk = set_block_mask (blk, params, "Determine if a signal is greater than or equal to a constant.");
    ctx = [...
-         "if length(const) == 1str = [''>= '',num2str(const)];else str = ''>= C'';end                                                          "];
+         "if length(const) == 1";
+	"  str = [''>= '',num2str(const)];";
+	"else ";
+	"  str = ''>= C'';";
+	"end"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag22] = add_block (scsm, blk);
@@ -5796,7 +5804,11 @@ function scsm = subsystem_0 ()
        params.concatd[{"const", "3.0", "Constant value:"}]
    blk = set_block_mask (blk, params, "Determine if a signal is strictly greater than a constant.");
    ctx = [...
-         "if length(const) == 1str = [''> '',num2str(const)];else str = ''> C'';end                                                         "];
+         "if length(const) == 1";
+	"  str = [''> '',num2str(const)];";
+	"else ";
+	"  str = ''> C'';";
+	"end"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag23] = add_block (scsm, blk);
@@ -5911,7 +5923,11 @@ function scsm = subsystem_0 ()
        params.concatd[{"const", "3.0", "Constant value:"}]
    blk = set_block_mask (blk, params, "Determine if a signal is less than or equal to a constant.");
    ctx = [...
-         "if length(const) == 1str = [''<= '',num2str(const)];else str = ''<= C'';end                                                          "];
+         "if length(const) == 1";
+	"  str = [''<= '',num2str(const)];";
+	"else ";
+	"  str = ''<= C'';";
+	"end"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag27] = add_block (scsm, blk);
@@ -5932,7 +5948,11 @@ function scsm = subsystem_0 ()
        params.concatd[{"const", "3.0", "Constant value:"}]
    blk = set_block_mask (blk, params, "Determine if a signal is strictly less than a constant.");
    ctx = [...
-         "if length(const) == 1str = [''< '',num2str(const)];else str = ''< C'';end                                                         "];
+         "if length(const) == 1";
+	"  str = [''< '',num2str(const)];";
+	"else ";
+	"  str = ''< C'';";
+	"end"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag28] = add_block (scsm, blk);
@@ -5954,7 +5974,18 @@ function scsm = subsystem_0 ()
        params.concatd[{"tsamp", "-1", "Sample time:"}]
    blk = set_block_mask (blk, params, "This block is a counter that wraps back to zero after it has output the specified upper limit.  The count is always initialized to zero.  The output is normally an unsigned integer of 8, 16, or 32 bits.  The smallest number of bits needed to represent the upper limit is used. ");
    ctx = [...
-         "upMax = max(uplimit);if upMax <= (2 ^ 8 - 1)nbits = 8;elseif upMax <= (2 ^ 16                                                - 1)nbits = 16;                                                        e lseif upMax <= (2 ^                       32 - 1)nbits = 32;                                                          e lseif upMax <= (2                       ^ 64 - 1)nbits = 64;                                                            e lse nbits = 128;                                                                                     end                      "];
+         "upMax = max(uplimit);";
+	"if upMax <= (2 ^ 8 - 1)";
+	"  nbits = 8;";
+	"elseif upMax <= (2 ^ 16 - 1)";
+	"  nbits = 16;";
+	"elseif upMax <= (2 ^ 32 - 1)";
+	"  nbits = 32;";
+	"elseif upMax <= (2 ^ 64 - 1)";
+	"  nbits = 64;";
+	"else ";
+	"  nbits = 128;";
+	"end"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag29] = add_block (scsm, blk);
@@ -6005,7 +6036,11 @@ function scsm = subsystem_0 ()
        params.concatd[{"const", "3.0", "Constant value:"}]
    blk = set_block_mask (blk, params, "Determine if a signal is not equal to a constant.");
    ctx = [...
-         "if length(const) == 1str = [''~= '',num2str(const)];else str = ''~= C'';end                                                          "];
+         "if length(const) == 1";
+	"  str = [''~= '',num2str(const)];";
+	"else ";
+	"  str = ''~= C'';";
+	"end"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag32] = add_block (scsm, blk);

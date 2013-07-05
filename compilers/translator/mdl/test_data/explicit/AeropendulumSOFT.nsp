@@ -2383,8 +2383,8 @@ tol = [ "auto"; "1e-3"; "auto"; "60"; "0"; "FixedStepDiscrete"; "auto" ];
 AeropendulumSoftRTBangBang = set_solver_parameters (AeropendulumSoftRTBangBang, tol);
 wks = ...
       ["_final_simulation_time = 60";
-      "u0 = 21;Slope = 80;Clag = 1;Clead = 1;clagd = 1;clead = 1     ";
-      "out = instrfind;delete(out);s = serial(''COM5'');set(s, ''BaudRate'', 19200);set(s        , ''InputBufferSize'', 2);fopen(s) "];
+      "u0 = 21;\nSlope = 80;\nClag = 1;\nClead = 1;\nclagd = 1;\nclead = 1";
+      "out = instrfind;\ndelete(out);\ns = serial(''COM5'');\nset(s, ''BaudRate'', 19200);\nset(s, ''InputBufferSize'', 2);\nfopen(s)"];
 AeropendulumSoftRTBangBang = set_model_workspace (AeropendulumSoftRTBangBang, wks);
 
 AeropendulumSoftRTBangBang = evaluate_model (AeropendulumSoftRTBangBang); // %scicos_context);

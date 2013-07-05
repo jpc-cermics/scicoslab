@@ -149,7 +149,7 @@ tol = [ "auto"; "1e-3"; "auto"; "1000"; "0"; "VariableStepDiscrete"; "auto" ];
 test2 = set_solver_parameters (test2, tol);
 wks = ...
       ["_final_simulation_time = 1000";
-      "deltat2 = 0.05;omega = 10;zeta = sqrt(2) / 2;A = [0,1;-omega ^ 2,-2 * zeta * omega                                                      ];BSBT = [0,0;0,omega ^ 4];P2  = [0.2418,5.9108;5.9108,250.6803];[ Phi2,Dummy] = c2d(A, BSBT, deltat2);Gamma2  = chol(P2)'' "];
+      "deltat2 = 0.05;\nomega = 10;\nzeta = sqrt(2) / 2;\nA = [0,1;-omega ^ 2,-2 * zeta * omega];\nBSBT = [0,0;0,omega ^ 4];\nP2 = [0.2418,5.9108;5.9108,250.6803];\n[Phi2,Dummy] = c2d(A, BSBT, deltat2);\nGamma2 = chol(P2)''"];
 test2 = set_model_workspace (test2, wks);
 
 test2 = evaluate_model (test2, %scicos_context);

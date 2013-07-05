@@ -822,7 +822,26 @@ function scsm = subsystem_0 ()
        params.concatd[{"Interpol", "off", "Interpolate"}]
    blk = set_block_mask (blk, params, "?");
    ctx = [...
-         "powerlibroot = which(''powersysdomain'');PSBroot = powerlibroot(1: $ - 16); //sw       itch SimulationModecase 1message = sprintf(''Continuous'');                     c ase 2SampleTimeeval = evalin(''base'', SampleTime, ''NaN'')                                                                            ;if isnan(SampleTimeeval)message = sprintf(''Warning !!,                                                   \nUndefined sample time'');else message = sprintf(''Discr                                                                                                                                                  ete,\nTs = %.4g s.'', SampleTimeeval);end                         case 3message = sprintf(''Phasors'');                          e ndif strcmp(bdroot, ''powerlib'')message = ''powergui                                    '';end                               power_initmask()   "];
+         "powerlibroot = which(''powersysdomain'');";
+	"PSBroot = powerlibroot(1: $ - 16);";
+	" //";
+	"switch SimulationMode";
+	"  case 1";
+	"    message = sprintf(''Continuous'');";
+	"  case 2";
+	"    SampleTimeeval = evalin(''base'', SampleTime, ''NaN'');";
+	"    if isnan(SampleTimeeval)";
+	"      message = sprintf(''Warning !!,\nUndefined sample time'');";
+	"    else ";
+	"      message = sprintf(''Discrete,\nTs = %.4g s.'', SampleTimeeval);";
+	"    end";
+	"  case 3";
+	"    message = sprintf(''Phasors'');";
+	"end";
+	"if strcmp(bdroot, ''powerlib'')";
+	"  message = ''powergui'';";
+	"end";
+	"power_initmask()"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag8] = add_block (scsm, blk);

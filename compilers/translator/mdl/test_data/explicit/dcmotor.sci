@@ -266,7 +266,12 @@ function scsm = subsystem_0 ()
        params.J.prompt = "Inertia"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
-         "Kt = Kt;Ke = Kt;L = L;R = R;B = B;J = J     ";
+         "Kt = Kt;";
+	"Ke = Kt;";
+	"L = L;";
+	"R = R;";
+	"B = B;";
+	"J = J";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);

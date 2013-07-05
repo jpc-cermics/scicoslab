@@ -2379,7 +2379,7 @@ tol = [ "1e-6"; "1e-3"; "auto"; "10"; "0"; "ode3"; "auto" ];
 PILEngineCLwArduino_Rel = set_solver_parameters (PILEngineCLwArduino_Rel, tol);
 wks = ...
       ["_final_simulation_time = 10";
-      "Kp = 0.0614;Ki = 0.0723;load(''PILBusDefinitionSingle_Rel.mat'') "];
+      "Kp = 0.0614;Ki = 0.0723;\nload(''PILBusDefinitionSingle_Rel.mat'')"];
 PILEngineCLwArduino_Rel = set_model_workspace (PILEngineCLwArduino_Rel, wks);
 
 PILEngineCLwArduino_Rel = evaluate_model (PILEngineCLwArduino_Rel, %scicos_context);

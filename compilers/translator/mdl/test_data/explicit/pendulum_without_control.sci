@@ -456,7 +456,8 @@ function scsm = subsystem_0 ()
        params.m_a_s_k_2.prompt = "Physical Specifications (pole length, pole mass, cart mass and g):"
    blk = set_block_mask (blk, params, "Inverted Pendulum (cart & pole)");
    ctx = ...
-         "init_cond = m_a_s_k_1;specs = m_a_s_k_2;l = specs(1) / 2;m = specs(2);mc = specs   (3);g = specs(4)";
+         "init_cond = m_a_s_k_1;specs = m_a_s_k_2;l = specs(1) / 2;m = specs(2);";
+	"mc = specs(3);g = specs(4)";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag3] = add_block (scsm, blk);

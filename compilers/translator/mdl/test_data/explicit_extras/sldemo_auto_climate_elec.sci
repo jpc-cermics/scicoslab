@@ -1853,7 +1853,8 @@ function scsm = subsystem_1 ()
        params.x.prompt = "Enter the external temperature"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
-         "set_param(''sldemo_auto_climate_elec/ClimateControlSystem/External Temperature in Celsius/External Temp'', ''          Value'', num2str(x))";
+         "set_param(''sldemo_auto_climate_elec/ClimateControlSystem/External Temperature in Celsius/External Temp'',  ...";
+	"         ''Value'', num2str(x))";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag12] = add_block (scsm, blk);
@@ -2325,7 +2326,8 @@ function scsm = subsystem_1 ()
        params.USet.prompt = "Enter the Temperature you require"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
-         "set_param(''sldemo_auto_climate_elec/ClimateControlSystem/User Setpoint in Celsius/User Setpoint'', ''          Value'', num2str(USet))";
+         "set_param(''sldemo_auto_climate_elec/ClimateControlSystem/User Setpoint in Celsius/User Setpoint'',  ...";
+	"         ''Value'', num2str(USet))";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag37] = add_block (scsm, blk);

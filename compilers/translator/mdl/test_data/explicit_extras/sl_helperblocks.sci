@@ -1468,7 +1468,15 @@ function scsm = subsystem_0 ()
        params.OutputWordLength.prompt = "SimulinkBlocks:sl_helperblocks:OutputWordLength_MP"
    blk = set_block_mask (blk, params, "SimulinkBlocks:sl_helperblocks:Cosine_MD");
    ctx = ...
-         "XData = linspace(0, 0.25, NumDataPoints); // // using sin for the data is not a mistake.   // parameter pooling will cause the data for similar sines and cosines to  // be shared.  This can save significant amounts of ROM.  //YData  = sin(2 * %pi * XData);OutputFracLength  = OutputWordLength - 2;slsincoslut (gcb, XData, OutputWordLength); ";
+         "XData = linspace(0, 0.25, NumDataPoints);";
+	" //";
+	" // using sin for the data is not a mistake.";
+	" // parameter pooling will cause the data for similar sines and cosines to";
+	" // be shared.  This can save significant amounts of ROM.";
+	" //";
+	"YData = sin(2 * %pi * XData);";
+	"OutputFracLength = OutputWordLength - 2;";
+	"slsincoslut(gcb, XData, OutputWordLength);";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);
@@ -1492,7 +1500,10 @@ function scsm = subsystem_0 ()
        params.OutputWordLength.prompt = "SimulinkBlocks:sl_helperblocks:OutputWordLength_MP"
    blk = set_block_mask (blk, params, "SimulinkBlocks:sl_helperblocks:Sine_MD");
    ctx = ...
-         "XData = linspace(0, 0.25, NumDataPoints);YData = sin(2 * %pi * XData);OutputFracLength     = OutputWordLength - 2;slsincoslut(gcb, XData, OutputWordLength); ";
+         "XData = linspace(0, 0.25, NumDataPoints);";
+	"YData = sin(2 * %pi * XData);";
+	"OutputFracLength = OutputWordLength - 2;";
+	"slsincoslut(gcb, XData, OutputWordLength);";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag0] = add_block (scsm, blk);

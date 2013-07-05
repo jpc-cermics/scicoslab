@@ -2352,7 +2352,7 @@ tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode45"; "2" ];
 Spacecraft_Attitude_Control = set_solver_parameters (Spacecraft_Attitude_Control, tol);
 wks = ...
       ["_final_simulation_time = 100";
-      "RR = 1;Jw = 50;Kb = 13.64;Km = 10;LR = 0.01;Bw = 0.001J = [1000,0,0;0,700,0;0,                                                                                                                                                                                     0,500];q_desired = [1,2,3,4]''; "];
+      "RR = 1;Jw = 50;Kb = 13.64;Km = 10;LR = 0.01;Bw = 0.001\nJ = [1000,0,0;0,700,0;0,0,500];\nq_desired = [1,2,3,4]'';"];
 Spacecraft_Attitude_Control = set_model_workspace (Spacecraft_Attitude_Control, wks);
 
 Spacecraft_Attitude_Control = evaluate_model (Spacecraft_Attitude_Control, %scicos_context);

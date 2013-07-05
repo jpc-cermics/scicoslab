@@ -1189,7 +1189,7 @@ tol = [ "auto"; "1e-3"; "auto"; "10000 * T"; "0"; "ode45"; "auto" ];
 ETHERNET_ERROR_CHECK = set_solver_parameters (ETHERNET_ERROR_CHECK, tol);
 wks = ...
       ["_final_simulation_time = 10000 * T";
-      "R = 10e6; // Bit rateT = 1 / R; // Bit durationfL = 2e6; // Lower frequency of cable characteristic                                                  fH = 80e6; // Upper frequency of cable characteristic "];
+      "R = 10e6; // Bit rate\nT = 1 / R; // Bit duration\nfL = 2e6; // Lower frequency of cable characteristic\nfH = 80e6; // Upper frequency of cable characteristic"];
 ETHERNET_ERROR_CHECK = set_model_workspace (ETHERNET_ERROR_CHECK, wks);
 
 ETHERNET_ERROR_CHECK = evaluate_model (ETHERNET_ERROR_CHECK); // %scicos_context);

@@ -5690,7 +5690,24 @@ function scsm = subsystem_7 ()
        params.CounterBuiltInType.prompt = "Output data type:"
    blk = set_block_mask (blk, params, "Counts up and outputs the number of block evaluations since the last reset");
    ctx = ...
-         "switch CounterBuiltInTypecase 1outDT = float(''double'');case 2outDT = float(''si                                                                                                                                                                 ngle'');case 3outDT = sint(8);             c  ase 4outDT = uint(8);      c  ase 5outDT = sint(16);      c  ase 6outDT = uint(16);      c  ase 7outDT = sint(32);      c  ase 8outDT = uint(32);      e  nd ";
+         "switch CounterBuiltInType";
+	"  case 1";
+	"    outDT = float(''double'');";
+	"  case 2";
+	"    outDT = float(''single'');";
+	"  case 3";
+	"    outDT = sint(8);";
+	"  case 4";
+	"    outDT = uint(8);";
+	"  case 5";
+	"    outDT = sint(16);";
+	"  case 6";
+	"    outDT = uint(16);";
+	"  case 7";
+	"    outDT = sint(32);";
+	"  case 8";
+	"    outDT = uint(32);";
+	"end";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag1] = add_block (scsm, blk);
@@ -5712,7 +5729,24 @@ function scsm = subsystem_7 ()
        params.CounterBuiltInType.prompt = "Output data type:"
    blk = set_block_mask (blk, params, "Counts up and outputs the number of block evaluations since the last reset");
    ctx = ...
-         "switch CounterBuiltInTypecase 1outDT = float(''double'');case 2outDT = float(''si                                                                                                                                                                 ngle'');case 3outDT = sint(8);             c  ase 4outDT = uint(8);      c  ase 5outDT = sint(16);      c  ase 6outDT = uint(16);      c  ase 7outDT = sint(32);      c  ase 8outDT = uint(32);      e  nd ";
+         "switch CounterBuiltInType";
+	"  case 1";
+	"    outDT = float(''double'');";
+	"  case 2";
+	"    outDT = float(''single'');";
+	"  case 3";
+	"    outDT = sint(8);";
+	"  case 4";
+	"    outDT = uint(8);";
+	"  case 5";
+	"    outDT = sint(16);";
+	"  case 6";
+	"    outDT = uint(16);";
+	"  case 7";
+	"    outDT = sint(32);";
+	"  case 8";
+	"    outDT = uint(32);";
+	"end";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag2] = add_block (scsm, blk);
@@ -5734,7 +5768,44 @@ function scsm = subsystem_7 ()
        params.StopWatchBuiltInType.prompt = "Stop watch data type based on:"
    blk = set_block_mask (blk, params, "The block outputs the time since the system init or the last reset");
    ctx = ...
-         "switch StopWatchBuiltInTypecase 1outDT = float(''double'');case 2outDT = float(''                                                                                                                                                                     single'');case 3outDT = sint(8);               c  ase 4outDT = uint(8);      c  ase 5outDT = sint(16);      c  ase 6outDT = uint(16);      c  ase 7outDT = sint(32);      c  ase 8outDT = uint(32);      e  nd rad1 = 0.4;rad2  = 0.3;ntic  = 12;npts  = ntic * 2 + 1;ang  = linspace(0, 2 * %pi, npts);x  = rad1 * cos(ang);y  = rad1 * sin(ang);xx  = zeros(2, ntic);yy  = xx;f or i = 1: nticxx([1,2], i) = [rad1;rad2] * cos(2 * %pi / ntic * i);yy([1,2],                                     i) = [rad1;rad2] * sin(2 * %pi / ntic * i);enddd = 0.1;f45 = cos(%pi / 4);d45 = dd * f45;r45 = rad2 * f45;xa = 0.6 + [d45,0                                                                                                                                          ,-d45,0,0,                                                                     -r45 + [0,                                                                     0,0,dd]];ya = 0.5 + [(-rad2) + [d45,0                                                                                                                                          ,d45,0],0,                                                                     r45 + [0,-                                                                                                                                                                                                               dd,0,0]]";
+         "switch StopWatchBuiltInType";
+	"  case 1";
+	"    outDT = float(''double'');";
+	"  case 2";
+	"    outDT = float(''single'');";
+	"  case 3";
+	"    outDT = sint(8);";
+	"  case 4";
+	"    outDT = uint(8);";
+	"  case 5";
+	"    outDT = sint(16);";
+	"  case 6";
+	"    outDT = uint(16);";
+	"  case 7";
+	"    outDT = sint(32);";
+	"  case 8";
+	"    outDT = uint(32);";
+	"end";
+	"rad1 = 0.4;";
+	"rad2 = 0.3;";
+	"ntic = 12;";
+	"npts = ntic * 2 + 1;";
+	"ang = linspace(0, 2 * %pi, npts);";
+	"x = rad1 * cos(ang);";
+	"y = rad1 * sin(ang);";
+	"xx = zeros(2, ntic);";
+	"yy = xx;";
+	"for ";
+	"  i = 1: ntic";
+	"  xx([1,2], i) = [rad1;rad2] * cos(2 * %pi / ntic * i);";
+	"  yy([1,2], i) = [rad1;rad2] * sin(2 * %pi / ntic * i);";
+	"end";
+	"dd = 0.1;";
+	"f45 = cos(%pi / 4);";
+	"d45 = dd * f45;";
+	"r45 = rad2 * f45;";
+	"xa = 0.6 + [d45,0,-d45,0,0,-r45 + [0,0,0,dd]];";
+	"ya = 0.5 + [(-rad2) + [d45,0,d45,0],0,r45 + [0,-dd,0,0]]";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag3] = add_block (scsm, blk);
@@ -5756,7 +5827,44 @@ function scsm = subsystem_7 ()
        params.StopWatchBuiltInType.prompt = "Stop watch data type based on:"
    blk = set_block_mask (blk, params, "The block outputs the time since the system init or the last reset");
    ctx = ...
-         "switch StopWatchBuiltInTypecase 1outDT = float(''double'');case 2outDT = float(''                                                                                                                                                                     single'');case 3outDT = sint(8);               c  ase 4outDT = uint(8);      c  ase 5outDT = sint(16);      c  ase 6outDT = uint(16);      c  ase 7outDT = sint(32);      c  ase 8outDT = uint(32);      e  nd rad1 = 0.4;rad2  = 0.3;ntic  = 12;npts  = ntic * 2 + 1;ang  = linspace(0, 2 * %pi, npts);x  = rad1 * cos(ang);y  = rad1 * sin(ang);xx  = zeros(2, ntic);yy  = xx;f or i = 1: nticxx([1,2], i) = [rad1;rad2] * cos(2 * %pi / ntic * i);yy([1,2],                                     i) = [rad1;rad2] * sin(2 * %pi / ntic * i);enddd = 0.1;f45 = cos(%pi / 4);d45 = dd * f45;r45 = rad2 * f45;xa = 0.6 + [d45,0                                                                                                                                          ,-d45,0,0,                                                                     -r45 + [0,                                                                     0,0,dd]];ya = 0.5 + [(-rad2) + [d45,0                                                                                                                                          ,d45,0],0,                                                                     r45 + [0,-                                                                                                                                                                                                               dd,0,0]]";
+         "switch StopWatchBuiltInType";
+	"  case 1";
+	"    outDT = float(''double'');";
+	"  case 2";
+	"    outDT = float(''single'');";
+	"  case 3";
+	"    outDT = sint(8);";
+	"  case 4";
+	"    outDT = uint(8);";
+	"  case 5";
+	"    outDT = sint(16);";
+	"  case 6";
+	"    outDT = uint(16);";
+	"  case 7";
+	"    outDT = sint(32);";
+	"  case 8";
+	"    outDT = uint(32);";
+	"end";
+	"rad1 = 0.4;";
+	"rad2 = 0.3;";
+	"ntic = 12;";
+	"npts = ntic * 2 + 1;";
+	"ang = linspace(0, 2 * %pi, npts);";
+	"x = rad1 * cos(ang);";
+	"y = rad1 * sin(ang);";
+	"xx = zeros(2, ntic);";
+	"yy = xx;";
+	"for ";
+	"  i = 1: ntic";
+	"  xx([1,2], i) = [rad1;rad2] * cos(2 * %pi / ntic * i);";
+	"  yy([1,2], i) = [rad1;rad2] * sin(2 * %pi / ntic * i);";
+	"end";
+	"dd = 0.1;";
+	"f45 = cos(%pi / 4);";
+	"d45 = dd * f45;";
+	"r45 = rad2 * f45;";
+	"xa = 0.6 + [d45,0,-d45,0,0,-r45 + [0,0,0,dd]];";
+	"ya = 0.5 + [(-rad2) + [d45,0,d45,0],0,r45 + [0,-dd,0,0]]";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag4] = add_block (scsm, blk);
@@ -7226,7 +7334,14 @@ function scsm = subsystem_28 ()
        params.CounterType.prompt = "State data type:"
    blk = set_block_mask (blk, params, "A falling edge of the input signal is delayed by n block evaluations");
    ctx = ...
-         "switch CounterTypecase 1outDT = uint(8);case 2outDT = uint(16);case 3outDT = uint                                                                                                                                                                                                                                                                                                                                                 (32);end ";
+         "switch CounterType";
+	"  case 1";
+	"    outDT = uint(8);";
+	"  case 2";
+	"    outDT = uint(16);";
+	"  case 3";
+	"    outDT = uint(32);";
+	"end";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag0] = add_block (scsm, blk);
@@ -7263,7 +7378,14 @@ function scsm = subsystem_28 ()
        params.CounterType.prompt = "State data type:"
    blk = set_block_mask (blk, params, "A rising edge of the input signal is delayed by n block evaluations");
    ctx = ...
-         "switch CounterTypecase 1outDT = uint(8);case 2outDT = uint(16);case 3outDT = uint                                                                                                                                                                                                                                                                                                                                                 (32);end ";
+         "switch CounterType";
+	"  case 1";
+	"    outDT = uint(8);";
+	"  case 2";
+	"    outDT = uint(16);";
+	"  case 3";
+	"    outDT = uint(32);";
+	"end";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag2] = add_block (scsm, blk);

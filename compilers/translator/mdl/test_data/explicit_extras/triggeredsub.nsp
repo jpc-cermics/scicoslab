@@ -470,7 +470,16 @@ function scsm = subsystem_0 ()
        params.concatd[{"sch", "off", "Scope crosshair"}]
    blk = set_block_mask (blk, params, "Turn on/off the crosshair pointer on the scope named Outputs.");
    ctx = [...
-         "if strcmp(get_param(gcs, ''Open''), ''off'')open_system(gcs);endf = get_param([gcs                                                                                                                                                                                                                                                                                                                                                              ,''/Outputs''], ''Figure'');if strcmp(sch, ''on''),ptr = ''fullcrosshair'';else ptr                                                                                                                                                                      = ''arrow'';end                           set(f, ''pointer'', ptr) "];
+         "if strcmp(get_param(gcs, ''Open''), ''off'')";
+	"  open_system(gcs);";
+	"end";
+	"f = get_param([gcs,''/Outputs''], ''Figure'');";
+	"if strcmp(sch, ''on''),";
+	"  ptr = ''fullcrosshair'';";
+	"else ";
+	"  ptr = ''arrow'';";
+	"end";
+	"set(f, ''pointer'', ptr)"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag13] = add_block (scsm, blk);

@@ -431,7 +431,7 @@ tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_mdlref_variants_enum = set_solver_parameters (sldemo_mdlref_variants_enum, tol);
 wks = ...
       ["_final_simulation_time = 10.0";
-      "VE_NONLINEAR_CONTROLLER = Simulink.Variant(''E_CTRL==sldemo_mrv_CONTROLLER_TYPE.NONLINEAR'')VE_SECOND_ORDER_CONTROLLER    = Simulink.Variant(''E_CTRL==sldemo_mrv_CONTROLLER_TYPE.SECOND_ORDER'')E_CTRL =    sldemo_mrv_CONTROLLER_TYPE.SECOND_ORDERVE_PROTOTYPE = Simulink.Variant(''E_CUR                                                                      RENT_BUILD==sldemo_mrv_BUILD_TYPE.PROTOTYPE'')VE_PRODUCTION = Simulink.Variant( ''E_CURRENT_BUILD==sldemo_mrv_BUILD_TYPE.PRODUCTION'')E_CURRENT_BUILD = sldemo_mrv_BUILD_TYPE .PRODUCTION"];
+      "VE_NONLINEAR_CONTROLLER = Simulink.Variant(''E_CTRL==sldemo_mrv_CONTROLLER_TYPE.NONLINEAR'')\nVE_SECOND_ORDER_CONTROLLER = Simulink.Variant(''E_CTRL==sldemo_mrv_CONTROLLER_TYPE.SECOND_ORDER'')\nE_CTRL = sldemo_mrv_CONTROLLER_TYPE.SECOND_ORDER\nVE_PROTOTYPE = Simulink.Variant(''E_CURRENT_BUILD==sldemo_mrv_BUILD_TYPE.PROTOTYPE'')\nVE_PRODUCTION = Simulink.Variant(''E_CURRENT_BUILD==sldemo_mrv_BUILD_TYPE.PRODUCTION'')\nE_CURRENT_BUILD = sldemo_mrv_BUILD_TYPE.PRODUCTION"];
 sldemo_mdlref_variants_enum = set_model_workspace (sldemo_mdlref_variants_enum, wks);
 
 sldemo_mdlref_variants_enum = evaluate_model (sldemo_mdlref_variants_enum); // %scicos_context);

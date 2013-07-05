@@ -343,7 +343,16 @@ function scsm = subsystem_0 ()
        params.VectorParams1D.prompt = "Interpret vector parameters as 1-D"
    blk = set_block_mask (blk, params, "The Band-Limited White Noise block generates normally distributed random numbers that are suitable for use in continuous or hybrid systems.");
    ctx = ...
-         "if any(Cov < 0),error(''The ''''Noise power'''' must be positive. ''),end;r = [-0.4326                                                                          ]'';r2 = [r(1),r;r,r(12)];t  = [1: 13;1: 13];i f any(Ts == -1),error(''Sample time (-1) is set to be back-inherited from the     block(s) it drives. You should explicitly specify the sample time of the source block. ''),e nd;set_param([gcb,''/White Noise''], ''VectorParams1D'', VectorParams1D) ";
+         "if any(Cov < 0),";
+	"  error(''The ''''Noise power'''' must be positive. ''),";
+	"end;";
+	"r = [-0.4326]'';";
+	"r2 = [r(1),r;r,r(12)];";
+	"t = [1: 13;1: 13];";
+	"if any(Ts == -1),";
+	"  error(''Sample time (-1) is set to be back-inherited from the block(s) it drives. You should explicitly specify the sample time of the source block. ''),";
+	"end;";
+	"set_param([gcb,''/White Noise''], ''VectorParams1D'', VectorParams1D)";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);
@@ -405,7 +414,7 @@ tol = [ "auto"; "1e-3"; "auto"; "1000"; "0"; "ode45"; "0.01" ];
 test0 = set_solver_parameters (test0, tol);
 wks = ...
       ["_final_simulation_time = 1000";
-      "deltat1 = 0.01;omega = 10;zeta = sqrt(2) / 2  "];
+      "deltat1 = 0.01;\nomega = 10;\nzeta = sqrt(2) / 2"];
 test0 = set_model_workspace (test0, wks);
 
 test0 = evaluate_model (test0, %scicos_context);

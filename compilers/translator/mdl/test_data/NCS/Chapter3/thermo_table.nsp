@@ -366,7 +366,7 @@ function scsm = subsystem_0 ()
    params = cell(0,2);
        params.concatd[{"Method", "1"}];
        params.concatd[{"xx", "[0: .25: 48] * 3600"}];
-       params.concatd[{"yy", "50 - 0.75 * time / 3600 - 5 * sin(2 * %pi * time / (24 * 3600) + %pi / 4) + randn(size                                                                     (time))"}];
+       params.concatd[{"yy", "50 - 0.75 * time / 3600 - 5 * sin(2 * %pi * time / (24 * 3600) + %pi / 4) + randn( ...\n                                                                    size( ...\n                                                                    time))"}];
        params.concatd[{"extrapo", "1"}];
        params.concatd[{"graf", "n"}];
    blk = set_block_parameters (blk, params);
@@ -561,7 +561,7 @@ tol = [ "1e-6"; "1e-3"; "auto"; "2 * 24 * 60 * 60"; "0"; "ode45"; "auto" ];
 thermo_table = set_solver_parameters (thermo_table, tol);
 wks = ...
       ["_final_simulation_time = 2 * 24 * 60 * 60";
-      "thermdattime = [0: .25: 48] * 3600 "];
+      "thermdat\ntime = [0: .25: 48] * 3600"];
 thermo_table = set_model_workspace (thermo_table, wks);
 
 thermo_table = evaluate_model (thermo_table); // %scicos_context);
