@@ -15,9 +15,7 @@
 open Mtlb_ast;;
 open Format;;
 
-(* pretty printer *)
-
-(* print_exprs_list is enclosed in vertical box *)
+(* pretty printer of an ast to a target language *)
 
 let nsp_dict_fun = function
   | "inf" -> "%inf"
@@ -38,6 +36,83 @@ let translate_to_target id =
   | Mdl_configuration.Simulink ->
     assert false
 ;;
+
+let close_block_dict_fun = function
+  | "endfor" -> "end"
+  | "endwhile" -> "end"
+  | "endswitch" -> "end"
+  | "end_try_catch" -> "end"
+  | s -> s
+
+let translate_close_block_to_target id =
+  match Configuration.get_target_language () with
+  | Mdl_configuration.ScicosLab
+  | Mdl_configuration.Nsp -> close_block_dict_fun id
+  | Mdl_configuration.Octave -> id 
+  | Mdl_configuration.Matlab -> close_block_dict_fun id
+  | Mdl_configuration.Hypermath -> id
+  | Mdl_configuration.Scicos 
+  | Mdl_configuration.Simulink ->
+    assert false
+;;
+
+let close_fun_dict_fun = function
+  | "endfunction" -> "end"
+  | s -> s
+
+let translate_close_fun_to_target id =
+  match Configuration.get_target_language () with
+  | Mdl_configuration.ScicosLab
+  | Mdl_configuration.Nsp 
+  | Mdl_configuration.Octave -> id 
+  | Mdl_configuration.Matlab -> close_fun_dict_fun id
+  | Mdl_configuration.Hypermath -> close_fun_dict_fun id
+  | Mdl_configuration.Scicos 
+  | Mdl_configuration.Simulink ->
+    assert false
+;;
+
+let comment_char_nsp_dict_fun = function
+  | '#' -> " //"
+  | '%' -> " //"
+  | _s ->  assert false 
+
+let comment_char_matlab_dict_fun = function
+  | '#'  
+  | '%' -> " %" 
+  | _s -> assert false  
+
+let comment_char_octave_dict_fun = function
+  | '#' -> " #"
+  | '%' -> " %" 
+  | _s -> assert false  
+
+let translate_comment_char_to_target id =
+  match Configuration.get_target_language () with
+  | Mdl_configuration.ScicosLab
+  | Mdl_configuration.Nsp  -> comment_char_nsp_dict_fun id 
+  | Mdl_configuration.Octave -> comment_char_octave_dict_fun id 
+  | Mdl_configuration.Matlab -> comment_char_matlab_dict_fun id 
+  | Mdl_configuration.Hypermath -> 
+      comment_char_nsp_dict_fun id 
+  | Mdl_configuration.Scicos 
+  | Mdl_configuration.Simulink ->
+      assert false
+;;
+
+let translate_not_op_to_target =
+  match Configuration.get_target_language () with
+  | Mdl_configuration.ScicosLab
+  | Mdl_configuration.Nsp  -> "~"
+  | Mdl_configuration.Octave -> "!"
+  | Mdl_configuration.Matlab -> "!"
+  | Mdl_configuration.Hypermath -> "!"
+  | Mdl_configuration.Scicos 
+  | Mdl_configuration.Simulink ->
+      assert false
+
+
+(* print_exprs_list is enclosed in vertical box *)
 
 let rec print_exprs_list ppf = function
   | [] -> ()
@@ -98,8 +173,13 @@ and print_expr ppf expr =
       fprintf ppf "%a(%a)" print_identifier identifier
         print_word_list word_list
   | Comments(string) -> fprintf ppf "%s" string
-  | Pcomments(string) -> fprintf ppf " //%s" string (* " %%%s" in matlab/octave *)
-  | Dcomments(string) -> fprintf ppf " //%s" string (* " #%s" in matlab/octave *)
+  | Pcomments(string) -> fprintf ppf "%s%s" 
+	(translate_comment_char_to_target '%')
+	string
+  | Dcomments(string) -> fprintf ppf "%s%s" 
+	(translate_comment_char_to_target '#')
+	string
+
 
 and print_word_list ppf word_list =
   match word_list.Ast_node.ast_desc with
@@ -147,8 +227,9 @@ and print_command ppf command =
   | Declaration ( declaration ) ->
       fprintf ppf "%a" print_declaration declaration
   | Switch ( expression,  case_list ) ->
-      fprintf ppf "@[<v>@[<v 2>switch %a@,%a@]@,end@]"
-        print_expression expression print_case_list case_list
+      fprintf ppf "@[<v>@[<v 2>switch %a@,%a@]@,%s@]"
+        print_expression expression print_case_list case_list 
+	(translate_close_block_to_target "endfor")
   | IfCommand ( if_command) -> print_if_command ppf if_command
   | LoopCommand ( loop_command ) -> print_loop_command ppf loop_command;
   | JumpCommand ( jump_command ) -> print_jump_command ppf jump_command;
@@ -226,7 +307,7 @@ and print_oper_expr ppf oper_expr =
       fprintf ppf ("%a.%a") print_oper_expr oper_expr print_identifier identifier;
   | PrefixOpUnary ( string,  oper_expr ) ->
       (match string with
-      | "!" -> fprintf ppf "~%a" print_oper_expr oper_expr
+      | "!" -> fprintf ppf "%s%a" translate_not_op_to_target print_oper_expr oper_expr
       | _   -> fprintf ppf "%s%a" string print_oper_expr oper_expr)
   | BinaryOp ( string,  oper_expr,  oper_expr1) ->
       fprintf ppf ("%a %s@, %a") print_oper_expr oper_expr string
@@ -390,10 +471,12 @@ and print_opt_list ppf = function
 and print_if_command  ppf if_command =
   match if_command.Ast_node.ast_desc with
   | IfCmd ( if_cmd_list ) ->
-      fprintf ppf "@[<v>%a@,end@]"  print_if_cmd_list if_cmd_list;
+      fprintf ppf "@[<v>%a@,%s@]"  print_if_cmd_list if_cmd_list 
+	  (translate_close_block_to_target "endif")
   | IfCmdWithElse ( if_cmd_list,  else_clause ) ->
-      fprintf ppf "@[<v>%a%a@,end@]"
-        print_if_cmd_list if_cmd_list print_else_clause else_clause;
+      fprintf ppf "@[<v>%a%a@,%s@]"
+        print_if_cmd_list if_cmd_list print_else_clause else_clause
+	    (translate_close_block_to_target "endif")
 
 and print_if_cmd_list ppf = function
   | [] -> ()
@@ -432,11 +515,13 @@ and print_loop_command  ppf loop_command =
   | WhileCommand (comments, expr,  opt_list ) ->
       let comments_desc = comments.Ast_node.ast_desc in
       if comments_desc = [] then
-        fprintf ppf "@[<v>@[<v 2>while %a@,%a@]@,end@]"
+        fprintf ppf "@[<v>@[<v 2>while %a@,%a@]@,%s@]"
           print_opt_list expr print_opt_list opt_list
+	  (translate_close_block_to_target "endwhile")
       else
-        fprintf ppf "@[<v>@[<v 2>while %a@,%a@,%a@]@,end@]"
+        fprintf ppf "@[<v>@[<v 2>while %a@,%a@,%a@]@,%s@]"
           print_opt_list comments print_opt_list expr print_opt_list opt_list
+	  (translate_close_block_to_target "endwhile")
 
   | DoUntilCommand ( opt_list,  expression) ->
       fprintf ppf "@[<v>@[<v 2>do @,%a@]@,until %a@]"
@@ -444,11 +529,13 @@ and print_loop_command  ppf loop_command =
   |  ForCommand (comments, assign_expr,  opt_list ) ->
       let comments_desc = comments.Ast_node.ast_desc in
       if comments_desc = [] then
-        fprintf ppf "@[<v>@[<v 2>for %a@,%a@]@,end@]"
+        fprintf ppf "@[<v>@[<v 2>for %a@,%a@]@,%s@]"
           print_opt_list assign_expr print_opt_list opt_list
+	  (translate_close_block_to_target "endfor")
       else
-        fprintf ppf "@[<v>@[<v 2>for %a@,%a@,%a@]@,end@]"
+        fprintf ppf "@[<v>@[<v 2>for %a@,%a@,%a@]@,%s@]"
           print_opt_list comments print_opt_list assign_expr print_opt_list opt_list
+	  (translate_close_block_to_target "endfor")
 
 (* exceptions *)
 
@@ -460,33 +547,39 @@ and print_except_command ppf except_command =
         "unwind_protect_cleanup" print_opt_list opt_list2
         "end_unwind_protect"
   | TryCatchCommand ( opt_list,  opt_list2 ) ->
-      fprintf ppf "@[<v>@[<v 2>try@,%a@]@,@[<v 2>catch@,%a@]@,end@]"
+      fprintf ppf "@[<v>@[<v 2>try@,%a@]@,@[<v 2>catch@,%a@]@,%s@]"
         print_opt_list opt_list print_opt_list opt_list2
+	(translate_close_block_to_target "end_try_catch")
   | TryCommand ( opt_list) ->
-      fprintf ppf "@[<v>@[<v 2>try@,%a@]@,end@]"
-        print_opt_list opt_list;
+      fprintf ppf "@[<v>@[<v 2>try@,%a@]@,%s@]"
+        print_opt_list opt_list
+	(translate_close_block_to_target "end_try_catch")
 
 (* function *)
 
 and print_mfunction ppf mfunction =
   match mfunction.Ast_node.ast_desc with
   | FunctionNoRet ( identifier, {Ast_node.ast_desc= Body ( param_list,  opt_list,_);_} ) ->
-      fprintf ppf "@[<v 2>function %a%a@,%a@]@\nendfunction"
+      fprintf ppf "@[<v 2>function %a%a@,%a@,%s@]"
         print_identifier identifier
         print_param_list param_list  print_opt_list opt_list
+	(translate_close_fun_to_target "endfunction")
   | FunctionNoRet ( identifier, {Ast_node.ast_desc= SimpleBody ( opt_list,_);_} ) ->
-      fprintf ppf "@[<v 2>function %a@,%a@]@\nendfunction"
+      fprintf ppf "@[<v 2>function %a@,%a@,%s@]"
         print_identifier identifier print_opt_list opt_list
+	(translate_close_fun_to_target "endfunction")
   | Function ( return_list, identifier,
                {Ast_node.ast_desc = Body ( param_list,  opt_list,_); _} ) ->
-      fprintf ppf "@[<v 2>function %a=%a%a@,%a@]@\nendfunction"
+      fprintf ppf "@[<v 2>function %a=%a%a@,%a@,%s@]"
         print_return_list return_list
         print_identifier identifier
         print_param_list param_list print_opt_list  opt_list
+	(translate_close_fun_to_target "endfunction")
   | Function ( return_list,  identifier, {Ast_node.ast_desc=  SimpleBody ( opt_list,_);_} ) ->
-      fprintf ppf "@[<v 2>function %a=%a@,%a@]@\nendfunction"
+      fprintf ppf "@[<v 2>function %a=%a@,%a@,%s@]"
         print_return_list return_list
         print_identifier identifier print_opt_list opt_list
+	(translate_close_fun_to_target "endfunction")
 
 (* list of returned values by the function *)
 
@@ -526,8 +619,16 @@ and check_expr expr =
 (* checks that exprs is a row vector *)
 
 and check_matrix_isrow exprs =
-  List.length exprs <> 1 &&
+  List.length exprs == 1 &&
   check_matrix_isrow_exprsep_list (List.hd exprs).Ast_node.ast_desc
+
+(*
+and check_matrix_isrow exprs =
+  if (List.length exprs <> 1) then 
+    false
+  else
+    check_matrix_isrow_exprsep_list  (List.hd exprs).Ast_node.ast_desc 
+*) 
 
 and check_matrix_isrow_exprsep_list = function
   | [] -> true
