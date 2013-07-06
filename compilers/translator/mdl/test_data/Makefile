@@ -130,8 +130,8 @@ compile-matlab:
 
 cosify:
 	@for dir in $(TEST_SUBDIRS); do \
-	  for file in `ls $$dir/*.sci`; do \
-	    $(MAKE) $$dir/$$(basename $${file} .sci).cosf; \
+	  for file in `ls $$dir/*.nsp`; do \
+	    $(MAKE) $$dir/$$(basename $${file} .nsp).cosf; \
 	  done; \
 	done
 
@@ -160,7 +160,7 @@ clean-all::
 	  $(SIMPORT) $(SIMPORT_FLAGS) -tl nsp $< && \
 	echo "<-- $@ done"
 
-.sci.cosf:
+.nsp.cosf:
 	@echo "--> Processing $< "  && \
 	  $(NSP) -e "ok=exec('$<',errcatch=%t);if ok then scicos_save_in_file('$@',scsm);end;quit;" && \
 	echo "<-- $@ done"
