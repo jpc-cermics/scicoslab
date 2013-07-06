@@ -25,13 +25,13 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Analog Filter Design");
    ctx = [...
-         ["// filttype = ""Bandpass""";
+         ["// Rs = ""40""";
          "// Rp = ""2""";
          "// Wlo = ""2*pi*100""";
-         "// N = ""6""";
          "// method = ""Butterworth""";
-         "// Rs = ""40""";
-         "// Whi = ""2*pi*150"""]];
+         "// Whi = ""2*pi*150""";
+         "// filttype = ""Bandpass""";
+         "// N = ""6"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = cell(0,2);
@@ -324,7 +324,7 @@ tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "0.0001" ];
 digital_sig_generator = set_solver_parameters (digital_sig_generator, tol);
 wks = ...
       ["_final_simulation_time = 10.0";
-      "amplitudes = 100000\nfreqs = [65.0,72.8,74.7,82.0,89.3,91.0,99.5,103.2,125.0,180.2,202.1,223.3,\n         230.3,310.3,405.2];\nphases = [-0.0000,0.0011,-0.0014,-0.0013,0.0006,0.0002,0.0037,-0.0006,\n          0.0044,0.0030,-0.0039,-0.0034,-0.0011,-0.0004,0.0000]''\nsamp_time = 1e-5"];
+      "amplitudes = 100000\nfreqs = [65.0,72.8,74.7,82.0,89.3,91.0,99.5,103.2,125.0,180.2,202.1,223.3, ...\n        230.3,310.3,405.2];\nphases = [-0.0000,0.0011,-0.0014,-0.0013,0.0006,0.0002,0.0037,-0.0006, ...\n         0.0044,0.0030,-0.0039,-0.0034,-0.0011,-0.0004,0.0000]''\nsamp_time = 1e-5"];
 digital_sig_generator = set_model_workspace (digital_sig_generator, wks);
 
 digital_sig_generator = evaluate_model (digital_sig_generator); // %scicos_context);

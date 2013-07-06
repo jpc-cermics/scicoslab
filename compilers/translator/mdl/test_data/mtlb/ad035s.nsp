@@ -54,4 +54,4 @@ else
   c1 = zeros(in * (cit + 1), (men - cit - 1) * in);
   Cu = [c0,c1] / den(1);
   Du = zeros(in * (cit + 1), in);
-end
+endif

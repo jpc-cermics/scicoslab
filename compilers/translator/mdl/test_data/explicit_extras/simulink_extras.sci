@@ -473,8 +473,8 @@ function scsm = subsystem_6 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Bias");
    ctx = ...
-         ["// Bias = ""-Vmin""";
-         "// SaturateOnIntegerOverflow = ""0"""];
+         ["// SaturateOnIntegerOverflow = ""0""";
+         "// Bias = ""-Vmin"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -545,8 +545,8 @@ function scsm = subsystem_6 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Bias");
    ctx = ...
-         ["// Bias = ""0.5""";
-         "// SaturateOnIntegerOverflow = ""0"""];
+         ["// SaturateOnIntegerOverflow = ""0""";
+         "// Bias = ""0.5"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -582,8 +582,8 @@ function scsm = subsystem_6 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Bias");
    ctx = ...
-         ["// Bias = ""ZeroBias""";
-         "// SaturateOnIntegerOverflow = ""0"""];
+         ["// SaturateOnIntegerOverflow = ""0""";
+         "// Bias = ""ZeroBias"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -733,9 +733,9 @@ function scsm = subsystem_1 ()
          "[A,B,C,Dd] = tf2ss(N, D);";
 	"if (isempty(Y0));";
 	"  [m,n] = size(C);Y0 = zeros(1, m);";
-	"end;if (isempty(U0));";
-	"      [m,p] = size(B);U0 = zeros(1, p);";
-	"    end;X0 = getxo(A, B, C, Dd, U0, Y0, 1)";
+	"endif;if (isempty(U0));";
+	"        [m,p] = size(B);U0 = zeros(1, p);";
+	"      endif;X0 = getxo(A, B, C, Dd, U0, Y0, 1)";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);
@@ -766,7 +766,7 @@ function scsm = subsystem_1 ()
          "[A,B,C,Dd] = tf2ss(N, D);";
 	"if (isempty(X0));";
 	"  [m,n] = size(A);X0 = zeros(1, m);";
-	"end";
+	"endif";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag0] = add_block (scsm, blk);
@@ -801,9 +801,9 @@ function scsm = subsystem_1 ()
          "[A,B,C,D] = zp2ss(Z, P, K);";
 	"if (isempty(Y0));";
 	"  [m,n] = size(C);Y0 = zeros(1, m);";
-	"end;if (isempty(U0));";
-	"      [m,p] = size(B);U0 = zeros(1, p);";
-	"    end;X0 = getxo(A, B, C, D, U0, Y0, 1)";
+	"endif;if (isempty(U0));";
+	"        [m,p] = size(B);U0 = zeros(1, p);";
+	"      endif;X0 = getxo(A, B, C, D, U0, Y0, 1)";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag1] = add_block (scsm, blk);
@@ -836,7 +836,7 @@ function scsm = subsystem_1 ()
          "[A,B,C,D] = zp2ss(Z, P, K);";
 	"if (isempty(X0));";
 	"  [m,n] = size(A);X0 = zeros(1, m);";
-	"end";
+	"endif";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag2] = add_block (scsm, blk);
@@ -874,7 +874,7 @@ function scsm = subsystem_1 ()
 	"  ZeroBias = -pow2(NumberOfConverterBits - 1);";
 	"else ";
 	"  ZeroBias = 0;";
-	"end";
+	"endif";
 	" // --- icon drawing data";
 	"b = 0.10;";
 	"m = 0.20;";
@@ -1260,9 +1260,9 @@ function scsm = subsystem_7 ()
    ctx = ...
          "if (isempty(Y0));";
 	"  [m,n] = size(C);Y0 = zeros(1, m);";
-	"end;if (isempty(U0));";
-	"      [m,p] = size(B);U0 = zeros(1, p);";
-	"    end;X0 = getxo(A, B, C, D, U0, Y0, 0)";
+	"endif;if (isempty(U0));";
+	"        [m,p] = size(B);U0 = zeros(1, p);";
+	"      endif;X0 = getxo(A, B, C, D, U0, Y0, 0)";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);
@@ -1294,11 +1294,11 @@ function scsm = subsystem_7 ()
 	"if (isempty(Y0));";
 	"  [m,n] = size(C);";
 	"  Y0 = zeros(1, m);";
-	"end;";
+	"endif;";
 	"if (isempty(U0));";
 	"  [m,p] = size(B);";
 	"  U0 = zeros(1, p);";
-	"end;";
+	"endif;";
 	"X0 = getxo(A, B, C, Dd, U0, Y0, 0);";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
@@ -1328,7 +1328,7 @@ function scsm = subsystem_7 ()
          "[A,B,C,Dd] = tf2ss(N, D);";
 	"if (isempty(X0));";
 	"  [m,n] = size(A);X0 = zeros(1, m);";
-	"end";
+	"endif";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag1] = add_block (scsm, blk);
@@ -1361,9 +1361,9 @@ function scsm = subsystem_7 ()
          "[A,B,C,D] = zp2ss(Z, P, K);";
 	"if (isempty(Y0));";
 	"  [m,n] = size(C);Y0 = zeros(1, m);";
-	"end;if (isempty(U0));";
-	"      [m,p] = size(B);U0 = zeros(1, p);";
-	"    end;X0 = getxo(A, B, C, D, U0, Y0, 0)";
+	"endif;if (isempty(U0));";
+	"        [m,p] = size(B);U0 = zeros(1, p);";
+	"      endif;X0 = getxo(A, B, C, D, U0, Y0, 0)";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag2] = add_block (scsm, blk);
@@ -1394,7 +1394,7 @@ function scsm = subsystem_7 ()
          "[A,B,C,D] = zp2ss(Z, P, K);";
 	"if (isempty(X0));";
 	"  [m,n] = size(A);X0 = zeros(1, m);";
-	"end";
+	"endif";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag3] = add_block (scsm, blk);
@@ -1946,10 +1946,10 @@ function scsm = subsystem_13 ()
 	"  offset = sampleT(2);";
 	"else ";
 	"  offset = 0;";
-	"end";
+	"endif";
 	"if HowOften > npts";
 	"  error(''The number of points in the buffer must be more than the plot frequency'')";
-	"end";
+	"endif";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);
@@ -1982,10 +1982,10 @@ function scsm = subsystem_13 ()
 	"  offset = sampleT(2);";
 	"else ";
 	"  offset = 0;";
-	"end";
+	"endif";
 	"if HowOften > npts";
 	"  error(''The number of points in the buffer must be more than the plot frequency'')";
-	"end";
+	"endif";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag0] = add_block (scsm, blk);
@@ -2018,7 +2018,7 @@ function scsm = subsystem_13 ()
 	"  offset = sampleT(2);";
 	"else ";
 	"  offset = 0;";
-	"end";
+	"endif";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag1] = add_block (scsm, blk);
@@ -2049,7 +2049,7 @@ function scsm = subsystem_13 ()
 	"  offset = sampleT(2);";
 	"else ";
 	"  offset = 0;";
-	"end";
+	"endif";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag2] = add_block (scsm, blk);
@@ -2103,7 +2103,7 @@ function scsm = subsystem_13 ()
 	"  offset = sampleT(2);";
 	"else ";
 	"  offset = 0;";
-	"end";
+	"endif";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag4] = add_block (scsm, blk);
@@ -2136,7 +2136,7 @@ function scsm = subsystem_13 ()
 	"  offset = sampleT(2);";
 	"else ";
 	"  offset = 0;";
-	"end";
+	"endif";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag5] = add_block (scsm, blk);
@@ -2310,9 +2310,9 @@ function scsm = subsystem_23 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "EnablePort");
    ctx = ...
-         ["// ZeroCross = ""1""";
-         "// StatesWhenEnabling = ""held""";
-         "// ShowOutputPort = ""0"""];
+         ["// ShowOutputPort = ""0""";
+         "// ZeroCross = ""1""";
+         "// StatesWhenEnabling = ""held"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -2332,13 +2332,13 @@ function scsm = subsystem_23 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         ["// ZeroCross = ""1""";
-         "// SampleTime = ""1""";
+         ["// SampleTime = ""1""";
+         "// SampleTimeType = ""triggered""";
+         "// ShowOutputPort = ""0""";
+         "// ZeroCross = ""1""";
          "// OutputDataType = ""auto""";
          "// StatesWhenEnabling = ""reset""";
-         "// TriggerType = ""rising""";
-         "// SampleTimeType = ""triggered""";
-         "// ShowOutputPort = ""0"""];
+         "// TriggerType = ""rising"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -2564,9 +2564,9 @@ function scsm = subsystem_25 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "EnablePort");
    ctx = ...
-         ["// ZeroCross = ""1""";
-         "// StatesWhenEnabling = ""held""";
-         "// ShowOutputPort = ""0"""];
+         ["// ShowOutputPort = ""0""";
+         "// ZeroCross = ""1""";
+         "// StatesWhenEnabling = ""held"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -2791,13 +2791,13 @@ function scsm = subsystem_27 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         ["// ZeroCross = ""1""";
-         "// SampleTime = ""1""";
-         "// OutputDataType = ""auto""";
-         "// StatesWhenEnabling = ""reset""";
-         "// TriggerType = ""falling""";
+         ["// SampleTime = ""1""";
          "// SampleTimeType = ""triggered""";
-         "// ShowOutputPort = ""0"""];
+         "// ShowOutputPort = ""0""";
+         "// ZeroCross = ""1""";
+         "// OutputDataType = ""auto""";
+         "// TriggerType = ""falling""";
+         "// StatesWhenEnabling = ""reset"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -2871,11 +2871,11 @@ function scsm = subsystem_27 ()
    scsm1 = set_diagram_name (scsm1, "Memory");
    ctx = ...
          ["// RTWStateStorageClass = ""Auto""";
-         "// X0 = ""initial_condition""";
          "// LinearizeMemory = ""0""";
+         "// X0 = ""initial_condition""";
          "// StateMustResolveToSignalObject = ""0""";
-         "// InheritSampleTime = ""1""";
-         "// LinearizeAsDelay = ""0"""];
+         "// LinearizeAsDelay = ""0""";
+         "// InheritSampleTime = ""1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();
@@ -3191,11 +3191,11 @@ function scsm = subsystem_28 ()
    scsm1 = set_diagram_name (scsm1, "Memory");
    ctx = ...
          ["// RTWStateStorageClass = ""Auto""";
-         "// X0 = ""initial_condition""";
          "// LinearizeMemory = ""0""";
+         "// X0 = ""initial_condition""";
          "// StateMustResolveToSignalObject = ""0""";
-         "// InheritSampleTime = ""1""";
-         "// LinearizeAsDelay = ""0"""];
+         "// LinearizeAsDelay = ""0""";
+         "// InheritSampleTime = ""1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct();

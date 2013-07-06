@@ -87,9 +87,9 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "EnablePort");
    ctx = [...
-         ["// ZeroCross = ""0""";
-         "// StatesWhenEnabling = ""reset""";
-         "// ShowOutputPort = ""0"""]];
+         ["// ShowOutputPort = ""0""";
+         "// ZeroCross = ""0""";
+         "// StatesWhenEnabling = ""reset"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -172,7 +172,7 @@ function scsm = subsystem_1 ()
    params = cell(0,2);
        params.concatd[{"Method", "1"}];
        params.concatd[{"xx", "[220,230,240,250,260,270,280,285,290,295,300,305,310,315,320]"}];
-       params.concatd[{"yy", "[219.97,230.02,240.02,250.05,260.09,270.11,280.13,285.14,290.16,295.17,\n 300.19,305.22,310.24,315.27,320.29]"}];
+       params.concatd[{"yy", "[219.97,230.02,240.02,250.05,260.09,270.11,280.13,285.14,290.16,295.17, ...\n300.19,305.22,310.24,315.27,320.29]"}];
        params.concatd[{"extrapo", "1"}];
        params.concatd[{"graf", "n"}];
    blk = set_block_parameters (blk, params);
@@ -208,7 +208,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("LOOKUP_c");
    params = cell(0,2);
        params.concatd[{"Method", "1"}];
-       params.concatd[{"xx", "[219.97,230.02,240.02,250.05,260.09,270.11,280.13,285.14,290.16,295.17,\n 300.19,305.22,310.24,315.27,320.29]"}];
+       params.concatd[{"xx", "[219.97,230.02,240.02,250.05,260.09,270.11,280.13,285.14,290.16,295.17, ...\n300.19,305.22,310.24,315.27,320.29]"}];
        params.concatd[{"yy", "[220,230,240,250,260,270,280,285,290,295,300,305,310,315,320]"}];
        params.concatd[{"extrapo", "1"}];
        params.concatd[{"graf", "n"}];
@@ -488,9 +488,9 @@ function scsm = subsystem_4 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "EnablePort");
    ctx = [...
-         ["// ZeroCross = ""0""";
-         "// StatesWhenEnabling = ""reset""";
-         "// ShowOutputPort = ""0"""]];
+         ["// ShowOutputPort = ""0""";
+         "// ZeroCross = ""0""";
+         "// StatesWhenEnabling = ""reset"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1156,13 +1156,13 @@ function scsm = subsystem_9 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = [...
-         ["// ZeroCross = ""0""";
-         "// SampleTime = ""1""";
-         "// OutputDataType = ""auto""";
-         "// StatesWhenEnabling = ""inherit""";
-         "// TriggerType = ""either""";
+         ["// SampleTime = ""1""";
          "// SampleTimeType = ""triggered""";
-         "// ShowOutputPort = ""1"""]];
+         "// ShowOutputPort = ""1""";
+         "// ZeroCross = ""0""";
+         "// OutputDataType = ""auto""";
+         "// TriggerType = ""either""";
+         "// StatesWhenEnabling = ""inherit"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = cell(0,2);

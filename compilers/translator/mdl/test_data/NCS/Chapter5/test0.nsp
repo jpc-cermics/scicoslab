@@ -341,13 +341,24 @@ function scsm = subsystem_0 ()
    ctx = [...
          "if any(Cov < 0),";
 	"  error(''The ''''Noise power'''' must be positive. ''),";
-	"end;";
-	"r = [-0.4326]'';";
+	"endif;";
+	"r = [-0.4326";
+	"     -1.6656";
+	"     0.1253";
+	"     0.2877";
+	"     -1.1465";
+	"     1.1909";
+	"     1.1892";
+	"     -0.0376";
+	"     0.3273";
+	"     0.1746";
+	"     -0.1867";
+	"     0.7258]'';";
 	"r2 = [r(1),r;r,r(12)];";
 	"t = [1: 13;1: 13];";
 	"if any(Ts == -1),";
 	"  error(''Sample time (-1) is set to be back-inherited from the block(s) it drives. You should explicitly specify the sample time of the source block. ''),";
-	"end;";
+	"endif;";
 	"set_param([gcb,''/White Noise''], ''VectorParams1D'', VectorParams1D)"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
