@@ -423,7 +423,7 @@ function scsm = subsystem_0 ()
 	"  c1 = zeros(in * (cit + 1), (men - cit - 1) * in);";
 	"  Cu = [c0,c1] / den(1);";
 	"  Du = zeros(in * (cit + 1), in);";
-	"end";
+	"endif";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag5] = add_block (scsm, blk);
