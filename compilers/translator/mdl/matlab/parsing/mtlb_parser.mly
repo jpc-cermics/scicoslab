@@ -688,7 +688,7 @@ loop_command:
     { mk (DoUntilCommand(mk (List.rev $2), $4));  }
   | FOR exprs1 END
     {
-     let (co,assign,rest) = exprs_list_split true [] [] []
+     let (co,assign,rest) = exprseps_list_assign_split true [] [] []
          (List.rev $2) in
      (mk (ForCommand(mk co,mk assign,mk rest)));  (* XXXX *)
     }
