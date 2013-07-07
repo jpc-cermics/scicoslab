@@ -1,0 +1,44 @@
+165,169c159,161
+< 
+< 
+<   if (strcmp (method, "linear") || strcmp (method, "nearest") ...
+<       || strcmp (method, "pchip"))
+< 
+---
+>   if (strcmp(method, "linear") || strcmp(method, "nearest") || strcmp( ...
+>                                                                     method,  ...
+>                                                                     "pchip"))
+183,184c174
+<     if ((rows (XI) == 1 && columns (YI) == 1)
+< 	|| (columns (XI) == 1 && rows (YI) == 1))
+---
+>     if ((rows(XI) == 1 && columns(YI) == 1) || (columns(XI) == 1 && rows(YI) == 1))
+299,300c270
+< 	  ZI (XI < X(1,1) | XI > X(end) | YI < Y(1,1) | YI > Y(end)) = ...
+< 		  extrapval;
+---
+>           ZI(XI < X(1, 1) | XI > X(end) | YI < Y(1, 1) | YI > Y(end)) = extrapval;
+302,303c272
+< 	  ZI (XI < X(1) | XI > X(end) | YI < Y(end) | YI > Y(1)) = ...
+< 		  extrapval;
+---
+>           ZI(XI < X(1) | XI > X(end) | YI < Y(end) | YI > Y(1)) = extrapval;
+307,308c276
+< 	  ZI (XI < X(end) | XI > X(1) | YI < Y(1) | YI > Y(end)) = ...
+< 		  extrapval;
+---
+>           ZI(XI < X(end) | XI > X(1) | YI < Y(1) | YI > Y(end)) = extrapval;
+310,311c278
+< 	  ZI (XI < X(1,end) | XI > X(1) | YI < Y(end) | YI > Y(1)) = ...
+< 		  extrapval;
+---
+>           ZI(XI < X(1, end) | XI > X(1) | YI < Y(end) | YI > Y(1)) = extrapval;
+333,334c297
+<     if ((rows (XI) == 1 && columns (YI) == 1)
+< 	|| (columns (XI) == 1 && rows (YI) == 1))
+---
+>     if ((rows(XI) == 1 && columns(YI) == 1) || (columns(XI) == 1 && rows(YI) == 1))
+345c306
+<       ZI = __splinen__ ({Y(:,1).', X(1,:)}, Z, {YI(:,1), XI(1,:)}, extrapval, 
+---
+>       ZI = __splinen__({Y(:, 1).',X(1, :)}, Z, {YI(:, 1),XI(1, :)}, extrapval,  ...

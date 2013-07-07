@@ -1,0 +1,76 @@
+20,23c20,21
+< 
+< 
+< function [y,k, DAy] = loopPcg(L,Lden,At,dense,d, DAt,K, b,p,ssqrNew,...
+<     cgpars, restol)
+---
+> function [y, k, DAy]=loopPcg(L,Lden,At,dense,d,DAt,K,b,p,ssqrNew,cgpars, ...
+>                             restol)
+88c85
+<     end
+---
+>     endif
+102c99
+<         if ~isempty(y)
+---
+>       if !isempty(y)
+107c104
+<             end
+---
+>         endif
+112c109
+<         end
+---
+>       endif
+116,117c113,115
+<         tmp = Amul(At,dense,DDAp)+ DAt.q'*DApq(:,1) +...
+<             DAt.denq*DApq(dense.q,1);
+---
+>       tmp = Amul(At, dense, DDAp) + DAt.q' * DApq(:, 1) + DAt.denq * DApq( ...
+>                                                                     dense.q,  ...
+>                                                                     1);
+127c125
+<         end
+---
+>       endif
+132c130
+<         end
+---
+>       endif
+139c137
+<         end
+---
+>       endif
+143,144c141,142
+<     end
+< end
+---
+>     endif
+>   endwhile
+150c148
+< end
+---
+>   endif
+154c152
+< end
+---
+>   endif
+163c161
+<         end
+---
+>       endif
+167,170c165,169
+<             DAy = DAy + [sqrt(d.l).*Ap(1:K.l); asmDxq(d,Ap,K); psdscale(d,Ap,K)];
+<         end
+<     end
+< end
+---
+>         DAy = DAy + [sqrt(d.l)  .* Ap(1: K.l);asmDxq(d, Ap, K);
+>                      psdscale(d, Ap, K)];
+>       endif
+>     endif
+>   endif
+173c172
+< end
+---
+>   endif

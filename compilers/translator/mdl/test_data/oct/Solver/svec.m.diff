@@ -1,0 +1,54 @@
+11,13c11
+< 
+<   function x = svec(blk,M,isspx); 
+<      
+---
+> function x=svec(blk,M,isspx)
+20c18
+<          end
+---
+>       endif
+24,25c22,23
+<          end
+<       end
+---
+>       endif
+>     endif
+36c34
+<             end
+---
+>         endif
+39c37
+<                if (numblk > 1) & ~issparse(M{p,k});
+---
+>           if (numblk > 1) & !issparse(M{p, k});
+43,44c41,42
+<                end
+<             end
+---
+>           endif
+>         endfor
+50c48
+<             end
+---
+>         endif
+53,57c51,57
+<             end
+<          end
+<       end
+<    else 
+<       if (nargin == 2); isspx = 0; end
+---
+>         endfor
+>       endif
+>     endfor
+>   else 
+>     if (nargin == 2);
+>       isspx = 0;
+>     endif
+62,63c62,63
+<       end
+<    end 
+---
+>     endif
+>   endif

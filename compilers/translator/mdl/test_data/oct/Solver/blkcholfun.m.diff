@@ -1,0 +1,40 @@
+13,17c13,17
+<  
+<   function [Xchol,indef] = blkchol(blk,X,permX); 
+< 
+<   if nargin == 2; permX = []; end;
+<   if ~iscell(X); 
+---
+> function [Xchol, indef]=blkchol(blk,X,permX)
+>   if nargin == 2;
+>     permX = [];
+>   endif;
+>   if !iscell(X);
+20c20
+<         if isempty(permX) | ~issparse(X); 
+---
+>       if isempty(permX) | !issparse(X);
+25c25
+<         end
+---
+>       endif
+32c32
+<         end
+---
+>       endif
+39c39
+<         end 
+---
+>       endif
+44c44
+<      end
+---
+>     endif
+49c49
+<      end;
+---
+>     endfor;
+51c51
+<   end 
+---
+>   endif

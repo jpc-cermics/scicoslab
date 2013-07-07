@@ -1,0 +1,21 @@
+9,11c9
+< 
+<     function [dX,dy,dZ] = HKMdirfun(blk,Avec,par,Rd,EinvRc,X,xx); 
+< 
+---
+> function [dX, dy, dZ]=HKMdirfun(blk,Avec,par,Rd,EinvRc,X,xx)
+26,28c24,27
+<           tmp = dd{p}.*dZ{p} ...
+<                 + qops(pblk,qops(pblk,dZ{p},ee{p},1),X{p},3) ...
+<                 + qops(pblk,qops(pblk,dZ{p},X{p},1),ee{p},3); 
+---
+>       tmp = dd{p}  .* dZ{p} + qops(pblk, qops(pblk, dZ{p}, ee{p}, 1),  ...
+>                                   X{p}, 3) + qops(pblk, qops(pblk, dZ{p},  ...
+>                                                             X{p}, 1),  ...
+>                                                  ee{p}, 3);
+40,41c39,40
+<        end
+<     end      
+---
+>     endif
+>   endfor

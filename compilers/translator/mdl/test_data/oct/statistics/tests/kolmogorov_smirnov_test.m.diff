@@ -1,0 +1,4 @@
+74c68
+<       error ("kolmogorov_smirnov_test: no %scdf or %s_cdf function found",
+---
+>       error("kolmogorov_smirnov_test: no %scdf or %s_cdf function found",  ...

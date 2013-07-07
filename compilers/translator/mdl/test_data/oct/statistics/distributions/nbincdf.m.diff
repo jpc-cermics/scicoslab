@@ -1,0 +1,13 @@
+59,61c52,53
+< 
+<   k = (isnan (x) | isnan (n) | (n < 1) | (n == Inf) 
+<        | (p < 0) | (p > 1) | isnan (p));
+---
+>   k = (isnan(x) | isnan(n) | (n < 1) | (n == Inf) | (p < 0) | (p > 1) | isnan( ...
+>                                                                     p));
+66,68c57
+< 
+<   k = ((x >= 0) & (x < Inf) & (x == fix (x))
+<        & (n > 0) & (n < Inf) & (p > 0) & (p <= 1));
+---
+>   k = ((x >= 0) & (x < Inf) & (x == fix(x)) & (n > 0) & (n < Inf) & (p > 0) & (p <= 1));

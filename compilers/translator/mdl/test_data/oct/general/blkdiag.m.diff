@@ -1,0 +1,4 @@
+48c41
+<   csz = cumsum ([0 0; tmp], 1);
+---
+>   csz = cumsum([0,0;tmp], 1);

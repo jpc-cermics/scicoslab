@@ -1,0 +1,7 @@
+51,53c48,49
+< 
+<   q = feval (quadf, @(y) inner (y, f, xa, xb, tol, quadf,
+< 				varargin{:}), ya, yb, tol);
+---
+>   q = feval(quadf, @(y) inner(y, f, xa, xb, tol, quadf, varargin{:}),  ...
+>            ya, yb, tol);

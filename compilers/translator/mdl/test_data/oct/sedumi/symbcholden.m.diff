@@ -1,0 +1,5 @@
+47c45,46
+<     symbfwblk(L,dense.A(:,i2:end)),symbfwblk(L,dense.A(:,i1:i2-1))];
+---
+>         symbfwblk(L, dense.A(:, i2: end)), ...
+>         symbfwblk(L, dense.A(:, i1: i2 - 1))];

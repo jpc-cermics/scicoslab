@@ -1,0 +1,57 @@
+29,32c29,33
+< 
+<   function [x,solve_ok,SMWmat] = schursysolve(H,L,U,V,E,b,matfct_options,SMWmat)
+< 
+<   if (nargin <= 7); SMWmat = []; end;
+---
+> function [x, solve_ok, SMWmat]=schursysolve(H,L,U,V,E,b,matfct_options, ...
+>                                            SMWmat)
+>   if (nargin <= 7);
+>     SMWmat = [];
+>   endif;
+37c38
+<   end
+---
+>   endif
+49c50
+<         end   
+---
+>       endfor
+51c52
+<      end    
+---
+>     endif
+67c67
+<      end
+---
+>     endif
+75c75
+<         end
+---
+>       endif
+80c80,82
+<         if (rrnrm(k) < rtol); solve_ok = 1; break; end; 
+---
+>       if (rrnrm(k) < rtol);
+>         solve_ok = 1;break;
+>       endif;
+83c85
+<         end
+---
+>       endif
+90,91c92,93
+<      end
+<   end
+---
+>     endfor
+>   endif
+105c104,106
+<      if issparse(b); b = full(b); end;
+---
+>     if issparse(b);
+>       b = full(b);
+>     endif;
+110c111
+<   end
+---
+>   endif

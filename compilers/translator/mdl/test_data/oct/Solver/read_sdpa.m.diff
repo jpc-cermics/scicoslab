@@ -1,0 +1,145 @@
+16,18c16
+< 
+<    function [blk,Avec,C,b] = read_sdpa(fname); 
+< 
+---
+> function [blk, Avec, C, b]=read_sdpa(fname)
+36c34
+<    end
+---
+>   endif
+47c45
+<    end
+---
+>   endfor
+53,54c51,52
+<       end
+<    end
+---
+>     endif
+>   endfor
+60c58
+<    end
+---
+>   endfor
+62c60
+<    clear linefeeds;
+---
+>   clear('linefeeds')
+67,68c65,70
+<    if compressed==1; unix(['compress ',fname]); end;
+<    if compressed==2; unix(['gzip ',fname]); end; 
+---
+>   if compressed == 1;
+>     unix(['compress ',fname]);
+>   endif;
+>   if compressed == 2;
+>     unix(['gzip ',fname]);
+>   endif;
+73c75,77
+<    if size(datavec,1) < size(datavec,2); datavec = datavec'; end; 
+---
+>   if size(datavec, 1) < size(datavec, 2);
+>     datavec = datavec';
+>   endif;
+77c81,83
+<    if size(blksize,1) > size(blksize,2); blksize = blksize'; end
+---
+>   if size(blksize, 1) > size(blksize, 2);
+>     blksize = blksize';
+>   endif
+105,107c111,113
+<       end  
+<    end
+<    if ~isempty(spblkidxtmp) 
+---
+>     endif
+>   endfor
+>   if !isempty(spblkidxtmp)
+114,115c120,123
+<             spblkidxall{q} = spblkidxtmp([(q-1)*maxnumblk+1: length(spblkidxtmp)]); 
+<          end
+---
+>         spblkidxall{q} = spblkidxtmp([(q - 1) * maxnumblk + 1: length( ...
+>                                                                     spblkidxtmp) ...
+>                                      ]);
+>       endif
+122c130
+<       end
+---
+>     endfor
+125c133
+<    end
+---
+>   endif
+132,134c140,142
+<    clear datavec;    
+<    Y = sortrows(Y,[1 2]); 
+<    matidx = [0; find(diff(Y(:,1)) ~= 0); size(Y,1)];
+---
+>   clear('datavec')
+>   Y = sortrows(Y, [1,2]);
+>   matidx = [0;find(diff(Y(:, 1)) != 0);size(Y, 1)];
+148c156
+<             if ~isempty(idxtmp); 
+---
+>         if !isempty(idxtmp);
+151c159
+<             end
+---
+>         endif
+156c164
+<          end
+---
+>       endif
+164,167c172,175
+<             end
+<          end
+<       end
+<    end 
+---
+>         endif
+>       endif
+>     endfor
+>   endfor
+179c187
+<          cumspblksize = [0 cumsum(tmpblksize)]; 
+---
+>         cumspblksize = [0,cumsum(tmpblksize)];
+191c199
+<          end 
+---
+>         endfor
+193c201,202
+<          ii = Ytmp(idx,3)+offset; jj = Ytmp(idx,4)+offset; vv = Ytmp(idx,5); 
+---
+>         ii = Ytmp(idx, 3) + offset;jj = Ytmp(idx, 4) + offset;
+>         vv = Ytmp(idx, 5);
+195c204
+<          if ~isempty(idxtmp); 
+---
+>         if !isempty(idxtmp);
+198,199c207,208
+<          end
+<          tmp = -spconvert([ii jj vv; n n 0]); 
+---
+>         endif
+>         tmp = -spconvert([ii,jj,vv;n,n,0]);
+205,208c214,217
+<          end
+<       end
+<    end
+< end
+---
+>         endif
+>       endfor
+>     endfor
+>   endif
+221c230
+<       end
+---
+>     endfor
+228c237
+<    end
+---
+>   endif

@@ -1,0 +1,66 @@
+10,13c10
+< 
+<     function [rhs,EinvRc,hRd] = NTrhsfun(blk,Avec,par,X,Z,rp,Rd,sigmu,hRd,dX,dZ); 
+<     
+< 
+---
+> function [rhs, EinvRc, hRd]=NTrhsfun(blk,Avec,par,X,Z,rp,Rd,sigmu,hRd,dX,dZ)
+23c19
+<     end       
+---
+>   endif
+38c34
+<            end
+---
+>       endif
+53c49,50
+<               tmp  = dd{p}.*Rd{p} + qops(pblk,qops(pblk,Rd{p},ee{p},1),ee{p},3);
+---
+>         tmp = dd{p}  .* Rd{p} + qops(pblk, qops(pblk, Rd{p}, ee{p}, 1),  ...
+>                                     ee{p}, 3);
+56,57c53,55
+<            end
+<            EinvRc{p} = qops(pblk,-sigmu./(gamz{p}.*gamz{p}),Z{p},4)-X{p}-Rq;
+---
+>       endif
+>       EinvRc{p} = qops(pblk, -sigmu  ./ (gamz{p}  .* gamz{p}), Z{p}, 4) - X{ ...
+>                                                                     p} - Rq;
+70,71c68,71
+<      	         Rq = 2*tmp./(d*e'+e*d'); clear tmp; 
+<                  if (nnz(Rq) <= spdensity*n2); Rq = sparse(Rq); end
+---
+>           Rq = 2 * tmp  ./ (d * e' + e * d');clear('tmp');
+>           if (nnz(Rq) <= spdensity * n2);
+>             Rq = sparse(Rq);
+>           endif
+74c74
+<                  s = [0 cumsum(pblk{2})]; 
+---
+>           s = [0,cumsum(pblk{2})];
+79,80c79,80
+<                  end
+<               end
+---
+>           endfor
+>         endif
+85c85,86
+<                  tmp2(par.permA(p,:),1) = mexinprod(blk,Avec,svec(pblk,tmp),m,p);
+---
+>           tmp2(par.permA(p, :), 1) = mexinprod(blk, Avec, svec(pblk, tmp),  ...
+>                                               m, p);
+87,88c88,89
+<               end
+<            end 
+---
+>         endif
+>       endif
+97,98c98,99
+<         end 
+<     end
+---
+>     endif
+>   endfor
+103c104
+<     end
+---
+>   endif

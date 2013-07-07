@@ -1,0 +1,47 @@
+12,14c12
+< 
+<    function [Avec,C,X0,Z0,permA,permZ] = sortA(blk,Avec,C,X0,Z0);
+< 
+---
+> function [Avec, C, X0, Z0, permA, permZ]=sortA(blk,Avec,C,X0,Z0)
+18c16,17
+<    nnzA = zeros(numblk,m); permA = zeros(numblk,m); permZ = cell(size(blk,1),1);
+---
+>   nnzA = zeros(numblk, m);permA = zeros(numblk, m);
+>   permZ = cell(size(blk, 1), 1);
+26c25,27
+<             tmp = abs(C{p})+abs(Z0{p})+smat(blk(p,:),abs(Avec{p})*ones(m,1),1);
+---
+>         tmp = abs(C{p}) + abs(Z0{p}) + smat(blk(p, :), abs(Avec{p}) * ones( ...
+>                                                                     m, 1),  ...
+>                                            1);
+29c30
+<                 permZ{p} = spconvert([ [1:n]' per' ones(n,1) ]);    
+---
+>           permZ{p} = spconvert([[1: n]',per',ones(n, 1)]);
+34c35
+<                 end
+---
+>           endfor
+38,39c39,40
+<             end 
+<          end
+---
+>         endif
+>       endif
+43c44
+<          end 
+---
+>       endfor
+49c50
+<          if ~issparse(Avec{p});
+---
+>       if !issparse(Avec{p});
+51,53c52,54
+<          end
+<       end
+<    end
+---
+>       endif
+>     endif
+>   endfor

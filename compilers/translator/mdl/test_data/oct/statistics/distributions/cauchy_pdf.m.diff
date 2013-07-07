@@ -1,0 +1,11 @@
+57,58c49
+<     pdf = ((1 ./ (1 + ((x - location) / scale) .^ 2))
+<               / pi / scale);
+---
+>     pdf = ((1  ./ (1 + ((x - location) / scale) .^ 2)) / pi / scale);
+60,61c51,52
+<     pdf(k) = ((1 ./ (1 + ((x(k) - location(k)) ./ scale(k)) .^ 2))
+<               / pi ./ scale(k));
+---
+>     pdf(k) = ((1  ./ (1 + ((x(k) - location(k))  ./ scale(k)) .^ 2)) / pi  ./ scale( ...
+>                                                                     k));

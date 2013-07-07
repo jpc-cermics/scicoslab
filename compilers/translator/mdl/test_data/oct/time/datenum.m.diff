@@ -1,0 +1,28 @@
+77,79c72,80
+<     if (nargin < 6), s = 0; endif ## XXXXXX no sep after cond
+<     if (nargin < 5), m = 0; endif
+<     if (nargin < 4), h = 0; endif
+---
+>     if (nargin < 6),
+>       s = 0;
+>     endif ## XXXXXX no sep after cond
+>     if (nargin < 5),
+>       m = 0;
+>     endif
+>     if (nargin < 4),
+>       h = 0;
+>     endif
+86,88c87,95
+< if (nc >= 6), s = Y(:,6); endif
+< if (nc >= 5), m = Y(:,5); endif
+< if (nc >= 4), h = Y(:,4); endif
+---
+>       if (nc >= 6),
+>         s = Y(:, 6);
+>       endif
+>       if (nc >= 5),
+>         m = Y(:, 5);
+>       endif
+>       if (nc >= 4),
+>         h = Y(:, 4);
+>       endif

@@ -1,0 +1,77 @@
+59c57
+< end
+---
+>   endif
+71c69
+< end
+---
+>   endif
+80c78
+< end
+---
+>   endif
+93c91
+<     end
+---
+>     endif
+102,103c100,101
+<     end
+< end
+---
+>     endif
+>   endif
+107c105
+< if dRg ~= 0
+---
+>   if dRg != 0
+111c109
+< end
+---
+>   endif
+115c113
+<     end
+---
+>     endif
+119,120c117,118
+<     end
+< end
+---
+>     endif
+>   endif
+128c126,127
+<     else                  % Now, INCLUDE gap for |t|>|tg|:
+---
+>     else 
+>        % Now, INCLUDE gap for |t|>|tg|:
+131c130
+<     end
+---
+>     endif
+136c135
+<     end
+---
+>     endif
+150c149
+<             end
+---
+>         endif
+153c152
+<         end
+---
+>       endif
+163c162
+<             end
+---
+>         endif
+166,168c165,167
+<         end
+<     end
+< end % |t|>|tg|
+---
+>       endif
+>     endif
+>   endif % |t|>|tg|
+175c174
+< end
+---
+>   endif

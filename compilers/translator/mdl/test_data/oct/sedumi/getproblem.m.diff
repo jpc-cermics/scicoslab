@@ -1,0 +1,90 @@
+64,65c61,62
+<     if ~isempty(SDPAPATH)
+<         MATNAME = [SDPAPATH '/' pname '.dat-s'];
+---
+>   if !isempty(SDPAPATH)
+>     MATNAME = [SDPAPATH,'/',pname,'.dat-s'];
+68,69c65,66
+<         elseif exist([MATNAME '.gz'],'file')
+<             unix(['gunzip -c ' MATNAME '.gz > /tmp/default.mat']);
+---
+>     elseif exist([MATNAME,'.gz'], 'file')
+>       unix(['gunzip -c ',MATNAME,'.gz > /tmp/default.mat']);
+71,74c68,71
+<         end
+<     end
+<     clear SDPAPATH
+< end
+---
+>     endif
+>   endif
+>   clear('SDPAPATH')
+> endif
+80,81c77,78
+<     if ~isempty(PACKPATH)
+<         MATNAME = [PACKPATH '/problems/' pname '.mat'];
+---
+>   if !isempty(PACKPATH)
+>     MATNAME = [PACKPATH,'/problems/',pname,'.mat'];
+83,89c80,86
+<             unix(['/bin/cp ' MATNAME ' /tmp/default.mat']); status = 1;
+<         elseif exist([MATNAME '.gz'],'file')
+<             unix(['gunzip -c ' MATNAME '.gz > /tmp/default.mat']); status = 1;
+<         end
+<     end
+<     clear PACKPATH
+< end
+---
+>       unix(['/bin/cp ',MATNAME,' /tmp/default.mat']);status = 1;
+>     elseif exist([MATNAME,'.gz'], 'file')
+>       unix(['gunzip -c ',MATNAME,'.gz > /tmp/default.mat']);status = 1;
+>     endif
+>   endif
+>   clear('PACKPATH')
+> endif
+97,99c94,96
+<         end
+<     end
+< end
+---
+>     endif
+>   endif
+> endif
+106c103
+<     load /tmp/default
+---
+>   load('/tmp/default')
+112,113c109,110
+<     end
+<     if ~isempty(blk.q)
+---
+>   endif
+>   if !isempty(blk.q)
+116,118c113,115
+<         end
+<     end
+<     if ~isempty(blk.s)
+---
+>     endif
+>   endif
+>   if !isempty(blk.s)
+121,122c118,119
+<         end
+<     end
+---
+>     endif
+>   endif
+126c123
+<     end
+---
+>   endif
+134c131
+<     clear K;
+---
+>   clear('K')
+136,137c133,134
+< end
+< clear status
+---
+> endif
+> clear('status')

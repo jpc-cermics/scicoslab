@@ -1,0 +1,23 @@
+15,17c15,16
+< 
+<    function [Avec,C,b,X0,y0,Z0,normA,normC,normb] = scaling(blk,Avec,C,b,X0,y0,Z0); 
+< 
+---
+> function [Avec, C, b, X0, y0, Z0, normA, normC, normb]=scaling(blk,Avec,C,b, ...
+>                                                               X0,y0,Z0)
+24c22
+<    end
+---
+>   endfor
+29c27
+<    end
+---
+>   endfor
+36c33
+<    end 
+---
+>   endfor
+44c41
+<    end
+---
+>   endfor

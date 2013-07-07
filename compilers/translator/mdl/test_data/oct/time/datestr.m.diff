@@ -1,0 +1,7 @@
+201,202c186,188
+<         if (any (date(:,i) > maxdatevec(i)) || 
+< 	    (i != 6 && any (floor (date(:, i)) != date (:, i))))
+---
+>         if (any(date(:, i) > maxdatevec(i)) || (i != 6 && any(floor(date(:,  ...
+>                                                                     i)) != date(:,  ...
+>                                                                     i))))

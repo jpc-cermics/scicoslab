@@ -1,0 +1,11 @@
+53,54c48
+< 
+<   if (isvector (x) && isvector (y) && all ([numel(y), numel(x)] == size (z)))
+---
+>   if (isvector(x) && isvector(y) && all([numel(y),numel(x)] = size(z)))
+126,127c104,105
+<     zi(valid) = -(N(:,1).*xi(:)(valid) + N(:,2).*yi(:)(valid) + D) ./ N(:,3);
+< 
+---
+>     zi(valid) = -(N(:, 1)  .* xi(:)(valid) + N(:, 2)  .* yi(:)(valid) + D)  ./ N(:,  ...
+>                                                                     3);

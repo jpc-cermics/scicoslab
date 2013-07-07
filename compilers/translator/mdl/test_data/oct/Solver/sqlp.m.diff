@@ -1,0 +1,508 @@
+62,64c62,64
+< 
+<   function [obj,X,y,Z,info,runhist,Xiter,yiter,Ziter] = ...
+<                            sqlp(blk,Avec,C,b,OPTIONS,X0,y0,Z0);
+---
+> function [obj, X, y, Z, info, runhist, Xiter, yiter, Ziter]=sqlp(blk,Avec,C, ...
+>                                                                 b,OPTIONS,X0, ...
+>                                                                 y0,Z0)
+73,74c73
+< 
+<    warning off; 
+---
+>   warning('off')
+77,81c76,81
+<    ispc_hp_ibm = strncmp(computer,'PC',2) | strncmp(computer,'HP',2) | ...
+<                  strncmp(computer,'IBM',3);
+< 
+<    if (nargin <= 4) | isempty(OPTIONS); sqlparameters; end; 
+< 
+---
+>   ispc_hp_ibm = strncmp(computer, 'PC', 2) | strncmp(computer, 'HP', 2) | strncmp( ...
+>                                                                     computer, 'IBM',  ...
+>                                                                     3);
+>   if (nargin <= 4) | isempty(OPTIONS);
+>     sqlparameters;
+>   endif;
+98c98
+<    if isempty(gam) | isempty(predcorr) | ~all([expon gaptol steptol]);
+---
+>   if isempty(gam) | isempty(predcorr) | !all([expon,gaptol,steptol]);
+103,104c103,106
+<    end;
+<    if all(vers-[1 2]); error('*** vers must be 1 or 2 ***'); end; 
+---
+>   endif;
+>   if all(vers - [1,2]);
+>     error('*** vers must be 1 or 2 ***');
+>   endif;
+110,111c112,117
+<    if ~iscell(Avec); Avec = {Avec}; end;
+<    if ~iscell(C);  C = {C}; end;
+---
+>   if !iscell(Avec);
+>     Avec = {Avec};
+>   endif;
+>   if !iscell(C);
+>     C = {C};
+>   endif;
+113c119
+<    if all(size(Avec) == [size(blk,1) m]); 
+---
+>   if all(size(Avec) == [size(blk, 1),m]);
+118,119c124,125
+<          end
+<       end
+---
+>       endif
+>     endfor
+123,124c129,130
+<       end
+<    end; 
+---
+>     endif
+>   endif;
+127c133
+<    end
+---
+>   endif
+130,131c136,141
+<    if ~iscell(X);  X = {X}; end;
+<    if ~iscell(Z);  Z = {Z}; end;
+---
+>   if !iscell(X);
+>     X = {X};
+>   endif;
+>   if !iscell(Z);
+>     Z = {Z};
+>   endif;
+147c157
+<    if ~feasible
+---
+>   if !feasible
+150c160
+<    end 
+---
+>   endif
+162c172
+<    end  
+---
+>   endif
+187c195
+<    obj = (normb*normC)*[blktrace(blk,C,X)  b'*y];
+---
+>   obj = (normb * normC) * [blktrace(blk, C, X),b' * y];
+198c206
+<    end
+---
+>   endif
+223c231,235
+<    if (vers == 1); fprintf('   HKM '); elseif (vers == 2); fprintf('    NT '); end
+---
+>   if (vers == 1);
+>     fprintf('   HKM ');
+>   elseif (vers == 2);
+>     fprintf('    NT ');
+>   endif
+233c245
+<    end
+---
+>   endif
+248c260
+<    end 
+---
+>   endif
+265,266c276,279
+<           if (iter == 1); sigma = 0.5; end; 
+<        end
+---
+>       if (iter == 1);
+>         sigma = 0.5;
+>       endif;
+>     endif
+270,271c283,285
+<           [dX,dy,dZ,schur,L,UU,VV,E,SMWmat,hRd] = ...
+<            HKMpred(blk,Avec,par,rp,Rd,sigmu,X,Z,invZchol);
+---
+>       [dX,dy,dZ,schur,L,UU,VV,E,SMWmat,hRd] = HKMpred(blk, Avec, par,  ...
+>                                                      rp, Rd, sigmu, X,  ...
+>                                                      Z, invZchol);
+273,275c287,290
+<           [dX,dy,dZ,schur,L,UU,VV,E,SMWmat,hRd] = ...
+<           NTpred(blk,Avec,par,rp,Rd,sigmu,X,Z,Zchol,invZchol);
+<        end
+---
+>       [dX,dy,dZ,schur,L,UU,VV,E,SMWmat,hRd] = NTpred(blk, Avec, par,  ...
+>                                                     rp, Rd, sigmu, X,  ...
+>                                                     Z, Zchol, invZchol);
+>     endif
+283,284c297,298
+<        end
+<        clear Zchol; 
+---
+>     endif
+>     clear('Zchol')
+296c310
+<       end 
+---
+>     endif
+298c312,313
+<       [Xstep,Xchol,invXchol] = steplength(blk,X,dX,Xchol,invXchol,randnstate); 
+---
+>     [Xstep,Xchol,invXchol] = steplength(blk, X, dX, Xchol, invXchol,  ...
+>                                        randnstate);
+302c317
+<       end
+---
+>     endif
+308c323
+<       end
+---
+>     endif
+310,311c325,329
+<       trXZpred = trXZ + pstep*blktrace(blk,dX,Z) + dstep*blktrace(blk,X,dZ) ...
+<                  + pstep*dstep*blktrace(blk,dX,dZ); 
+---
+>     trXZpred = trXZ + pstep * blktrace(blk, dX, Z) + dstep * blktrace( ...
+>                                                                     blk,  ...
+>                                                                     X,  ...
+>                                                                     dZ) + pstep * dstep * blktrace( ...
+>                                                                     blk, dX, dZ);
+329c347
+<       end
+---
+>     endif
+337,340c355,357
+<       end 
+<       if ~predcorr; 
+<          if (mu < 1e-8 & infeas_meas < 1e-8) ...
+<             & ((mupred/mu > 5*pred_convg_rate) | (pred_slow));
+---
+>     endif
+>     if !predcorr;
+>       if (mu < 1e-8 & infeas_meas < 1e-8) & ((mupred / mu > 5 * pred_convg_rate) | (pred_slow));
+342,343c359,360
+<             fprintf(' mupred/mu = %3.2f, pred_convg_rate = %3.2f\n',...
+<                       mupred/mu,pred_convg_rate);
+---
+>         fprintf(' mupred/mu = %3.2f, pred_convg_rate = %3.2f\n', mupred / mu,  ...
+>                pred_convg_rate);
+349,350c366,367
+<          end
+<       end
+---
+>       endif
+>     endif
+362c379
+<             end
+---
+>         endif
+365c382
+<          end 
+---
+>       endif
+370,371c387,388
+<             [dX,dy,dZ] = HKMcorr(blk,Avec,par,rp,Rd,sigmu,hRd,...
+<              dX,dZ,schur,L,UU,VV,E,SMWmat,X,Z);
+---
+>         [dX,dy,dZ] = HKMcorr(blk, Avec, par, rp, Rd, sigmu, hRd, dX,  ...
+>                             dZ, schur, L, UU, VV, E, SMWmat, X, Z);
+373,375c390,392
+<             [dX,dy,dZ] = NTcorr(blk,Avec,par,rp,Rd,sigmu,hRd,...
+<              dX,dZ,schur,L,UU,VV,E,SMWmat,X,Z); 
+<          end
+---
+>         [dX,dy,dZ] = NTcorr(blk, Avec, par, rp, Rd, sigmu, hRd, dX, dZ,  ...
+>                            schur, L, UU, VV, E, SMWmat, X, Z);
+>       endif
+380c397
+<          end
+---
+>       endif
+393c410
+<          end            
+---
+>       endif
+401c418
+<          end
+---
+>       endif
+409,411c426,430
+<          end     
+<          trXZcorr = trXZ + pstep*blktrace(blk,dX,Z) + dstep*blktrace(blk,X,dZ)...
+<                     + pstep*dstep*blktrace(blk,dX,dZ); 
+---
+>       endif
+>       trXZcorr = trXZ + pstep * blktrace(blk, dX, Z) + dstep * blktrace( ...
+>                                                                     blk,  ...
+>                                                                     X, dZ) + pstep * dstep * blktrace( ...
+>                                                                     blk, dX, dZ);
+427c446
+<          end;
+---
+>       endif;
+435c454
+<          end 
+---
+>       endif
+437,438c456
+<             if (mucorr/mu < min(1,5*corr_convg_rate) | mucorr/mu < 0.7) ...
+<                & (~corr_slow) 
+---
+>         if (mucorr / mu < min(1, 5 * corr_convg_rate) | mucorr / mu < 0.7) & (!corr_slow)
+442,443c460,461
+<                fprintf(' mucorr/mu = %3.2f, corr_convg_rate = %3.2f\n',...
+<                          mucorr/mu,corr_convg_rate); 
+---
+>           fprintf(' mucorr/mu = %3.2f, corr_convg_rate = %3.2f\n', mucorr / mu,  ...
+>                  corr_convg_rate);
+448c466
+<             end 
+---
+>         endif
+451,452c469,470
+<          end
+<       end 
+---
+>       endif
+>     endif
+459c477
+<       indef = [1 1]; 
+---
+>     indef = [1,1];
+462,468c480,492
+<             [Xchol,indef(1)] = blkcholfun(blk,ops(X,'+',dX,pstep)); time(8) = cputime;  
+<             if predcorr; pcholtime = pcholtime + time(8)-time(7); 
+<             else;        pcholtime = pcholtime + time(8)-time(4); 
+<             end 
+<             if indef(1) == 0; break; 
+<             else;             pstep = 0.8*pstep; end
+<          end
+---
+>         [Xchol,indef(1)] = blkcholfun(blk, ops(X, '+', dX, pstep));
+>         time(8) = cputime;
+>         if predcorr;
+>           pcholtime = pcholtime + time(8) - time(7);
+>         else 
+>           pcholtime = pcholtime + time(8) - time(4);
+>         endif
+>         if indef(1) == 0;
+>           break;
+>         else 
+>           pstep = 0.8 * pstep;
+>         endif
+>       endfor
+470c494,495
+<             [Zchol,indef(2)] = blkcholfun(blk,ops(Z,'+',dZ,dstep)); time(9) = cputime; 
+---
+>         [Zchol,indef(2)] = blkcholfun(blk, ops(Z, '+', dZ, dstep));
+>         time(9) = cputime;
+472,474c497,502
+<             if indef(2) == 0; break; 
+<             else;             dstep = 0.8*dstep; end
+<          end
+---
+>         if indef(2) == 0;
+>           break;
+>         else 
+>           dstep = 0.8 * dstep;
+>         endif
+>       endfor
+479c507
+<          end; 
+---
+>       endif;
+481c509,510
+<          if (norm(b-AXtmp)/normb2 > max([rel_gap,100*norm(rp)/normb2,1e-8]))  
+---
+>       if (norm(b - AXtmp) / normb2 > max([rel_gap,100 * norm(rp) / normb2, ...
+>                                          1e-8]))
+485c514
+<          end 
+---
+>       endif
+489c518
+<       end 
+---
+>     endif
+503,504c532,533
+<       clear ZpATy;
+<       obj = (normb*normC)*[blktrace(blk,C,X)  b'*y]; 
+---
+>     clear('ZpATy')
+>     obj = (normb * normC) * [blktrace(blk, C, X),b' * y];
+511c540
+<       end
+---
+>     endif
+527c556
+<       end
+---
+>     endif
+536c565
+<       end
+---
+>     endif
+540c569
+<       end
+---
+>     endif
+545c574
+<       end
+---
+>     endif
+547,548c576
+<       pri_infeas_bad = pri_infeas_bad + ...
+<          (pri_infeas > max(1e-10,min_pri_infeas) & (min_pri_infeas < 1e-2));
+---
+>     pri_infeas_bad = pri_infeas_bad + (pri_infeas > max(1e-10, min_pri_infeas) & (min_pri_infeas < 1e-2));
+556c584
+<          end
+---
+>       endif
+563,564c591,592
+<             step_short = all(stephist([iter:iter+1]) < 0.1) | ...
+<                         (stephist(iter+1) < 0.05); 
+---
+>         step_short = all(stephist([iter: iter + 1]) < 0.1) | (stephist( ...
+>                                                                     iter + 1) < 0.05);
+569c597
+<          end
+---
+>       endif
+574c602
+<          end
+---
+>       endif
+579,581c607,609
+<          end  
+<       end
+<    end
+---
+>       endif
+>     endif
+>   endfor
+588c616
+<    end
+---
+>   endif
+605c633
+<          end
+---
+>       endif
+613,614c641,642
+<          end
+<       end
+---
+>       endif
+>     endif
+617,621c645,652
+<             X = ops(normb,'*',X); y = normC*y./normA; Z = ops(normC,'*',Z);
+<          end
+<          if (nargout >= 8); Xiter = X; yiter = y; Ziter = Z; end; 
+<       end
+<    end
+---
+>         X = ops(normb, '*', X);y = normC * y  ./ normA;
+>         Z = ops(normC, '*', Z);
+>       endif
+>       if (nargout >= 8);
+>         Xiter = X;yiter = y;Ziter = Z;
+>       endif;
+>     endif
+>   endif
+629c660
+<          end 
+---
+>       endif
+631,632c662,665
+<          if (nargout >= 8); Xiter = X; yiter = y; Ziter = Z; end;
+<       end
+---
+>       if (nargout >= 8);
+>         Xiter = X;yiter = y;Ziter = Z;
+>       endif;
+>     endif
+636c669
+<    end  
+---
+>   endif
+644c677
+<          end 
+---
+>       endif
+646,647c679,682
+<          if (nargout >= 8);  Xiter = X; yiter = y; Ziter = Z; end; 
+<       end
+---
+>       if (nargout >= 8);
+>         Xiter = X;yiter = y;Ziter = Z;
+>       endif;
+>     endif
+652c687
+<    end
+---
+>   endif
+657,658c692,693
+<    end
+<    if ~isempty(indeprows)
+---
+>   endif
+>   if !isempty(indeprows)
+666,667c701,702
+<       end
+<    end
+---
+>     endif
+>   endif
+677c712
+<       info = [termcode iter gap pri_infeas dual_infeas totaltime];
+---
+>     info = [termcode,iter,gap,pri_infeas,dual_infeas,totaltime];
+680c715,716
+<       fprintf(' actual relative gap    = %3.2e\n',-diff(obj)/(1+mean(abs(obj))));
+---
+>     fprintf(' actual relative gap    = %3.2e\n', -diff(obj) / (1 + mean( ...
+>                                                                     abs(obj))));
+684,687c720,727
+<          fprintf(' primal infeasibilities (scaled problem)   = %3.2e\n',pri_infeas);
+<          fprintf(' dual        "        "       "            = %3.2e\n',dual_infeas);
+<          fprintf(' primal infeasibilities (unscaled problem) = %3.2e\n',pri_infeas_org);
+<          fprintf(' dual        "        "       "            = %3.2e\n',dual_infeas_org);
+---
+>       fprintf(' primal infeasibilities (scaled problem)   = %3.2e\n',  ...
+>              pri_infeas);
+>       fprintf(' dual        "        "       "            = %3.2e\n',  ...
+>              dual_infeas);
+>       fprintf(' primal infeasibilities (unscaled problem) = %3.2e\n',  ...
+>              pri_infeas_org);
+>       fprintf(' dual        "        "       "            = %3.2e\n',  ...
+>              dual_infeas_org);
+691c731
+<       end
+---
+>     endif
+693c733
+<       info = [termcode iter gap norm_resid dual_infeas totaltime];
+---
+>     info = [termcode,iter,gap,norm_resid,dual_infeas,totaltime];
+698c738
+<       info = [termcode iter gap pri_infeas norm_resid totaltime];
+---
+>     info = [termcode,iter,gap,pri_infeas,norm_resid,totaltime];
+702c742
+<    end
+---
+>   endif
+712,713c752,753
+<    ttime = [preproctime pcholtime dcholtime predtime pstep_predtime dstep_predtime,  ...
+<             corrtime pstep_corrtime dstep_corrtime misctime];
+---
+>   ttime = [preproctime,pcholtime,dcholtime,predtime,pstep_predtime, ...
+>           dstep_predtime,corrtime,pstep_corrtime,dstep_corrtime,misctime];
+715,716c755,756
+<    fprintf('   %2.1f    %2.1f\t%2.1f\t%2.1f\t%2.1f\t%2.1f ',...
+<              tt(1),tt(2),tt(3),tt(4),tt(5),tt(6));
+---
+>   fprintf('   %2.1f    %2.1f\t%2.1f\t%2.1f\t%2.1f\t%2.1f ', tt(1), tt(2),  ...
+>          tt(3), tt(4), tt(5), tt(6));

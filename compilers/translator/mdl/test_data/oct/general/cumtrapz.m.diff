@@ -1,0 +1,6 @@
+95,96c86,87
+<     z = 0.5 * cumsum ((x(idx1{:}) - x(idx2{:})) .* 
+< 		      (y(idx1{:}) + y(idx2{:})), dim);
+---
+>     z = 0.5 * cumsum((x(idx1{:}) - x(idx2{:}))  .* (y(idx1{:}) + y(idx2{:})),  ...
+>                     dim);

@@ -1,0 +1,6 @@
+138,140c131
+<     warning ("unable to find mkoctfile in expected location: `%s'",
+< 	     shell_script);
+< 
+---
+>     warning("unable to find mkoctfile in expected location: `%s'", shell_script);

@@ -1,0 +1,8 @@
+84,86c80,82
+< 
+<   if (nargs < 3 || (nargs == 4 && ! isvector (varargin{1})
+< 		    && nargs == (ndims (varargin{1}) + 1)))
+---
+>   if (nargs < 3 || (nargs == 4 && !isvector(varargin{1}) && nargs == (ndims( ...
+>                                                                     varargin{ ...
+>                                                                     1}) + 1)))

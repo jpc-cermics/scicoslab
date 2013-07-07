@@ -1,0 +1,5 @@
+81,82c72
+<     s = cstrcat ("Z-test of mean(x) == %g against mean(x) %s %g,\n",
+<                 "with known var(x) == %g:\n",
+---
+>     s = cstrcat("Z-test of mean(x) == %g against mean(x) %s %g,\n", "with known var(x) == %g:\n",  ...

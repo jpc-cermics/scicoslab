@@ -1,0 +1,22 @@
+9,12c9,10
+< 
+<   function [dX,dy,dZ] = NTcorr(blk,Avec,par,rp,Rd,sigmu,hRd,...
+<             dX,dZ,schur,L,UU,VV,E,SMWmat,X,Z); 
+< 
+---
+> function [dX, dy, dZ]=NTcorr(blk,Avec,par,rp,Rd,sigmu,hRd,dX,dZ,schur,L,UU, ...
+>                             VV,E,SMWmat,X,Z)
+19c17,18
+<        [xx,solve_ok] = schursysolve(schur,schur,UU,VV,E,rhs,matfct_options,SMWmat);
+---
+>     [xx,solve_ok] = schursysolve(schur, schur, UU, VV, E, rhs, matfct_options,  ...
+>                                 SMWmat);
+21c20,21
+<        [xx,solve_ok] = schursysolve(schur,L,UU,VV,E,rhs,matfct_options,SMWmat);
+---
+>     [xx,solve_ok] = schursysolve(schur, L, UU, VV, E, rhs, matfct_options,  ...
+>                                 SMWmat);
+28c28
+<     end   
+---
+>   endif

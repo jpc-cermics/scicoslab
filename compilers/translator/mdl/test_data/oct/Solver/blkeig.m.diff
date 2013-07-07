@@ -1,0 +1,55 @@
+13,15c13
+< 
+<     function [d,V] = blkeig(blk,X);
+< 
+---
+> function [d, V]=blkeig(blk,X)
+17,18c15
+< 
+<     if ~iscell(X); 
+---
+>   if !iscell(X);
+29c26
+<              end
+---
+>         endif
+33,34c30,31
+<              end;
+<              s = [0 cumsum(blktmp)]; 
+---
+>         endif;
+>         s = [0,cumsum(blktmp)];
+43c40
+<                 end; 
+---
+>           endif;
+45,46c42,43
+<              end;
+<           end;
+---
+>         endfor;
+>       endif;
+53,54c50,51
+<              end; 
+<           end; 
+---
+>         endif;
+>       endif;
+60,61c57,58
+<           end;
+<        end;
+---
+>       endif;
+>     endif;
+67c64
+<           end;
+---
+>       endfor;
+72,74c69,71
+<           end;
+<        end;
+<     end;
+---
+>       endfor;
+>     endif;
+>   endif;

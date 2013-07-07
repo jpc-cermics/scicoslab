@@ -1,0 +1,5 @@
+45,46c38
+< 
+<       cmd = sprintf ("cd %s; zip -r %s/%s %s", rootdir, pwd (), zipfile,
+---
+>       cmd = sprintf("cd %s; zip -r %s/%s %s", rootdir, pwd(), zipfile,  ...

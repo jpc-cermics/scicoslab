@@ -1,0 +1,195 @@
+23c21
+<          if ~isempty(decolidx); 
+---
+>       if !isempty(decolidx);
+30c28
+<             UU = [UU tmp]; 
+---
+>         UU = [UU,tmp];
+34,36c32,34
+<          end
+<       end
+<    end
+---
+>       endif
+>     endif
+>   endfor
+39c37
+<    end;
+---
+>   endif;
+46c44,46
+<       if issparse(AAt); AAt = full(AAt); end; 
+---
+>     if issparse(AAt);
+>       AAt = full(AAt);
+>     endif;
+49c49,51
+<       if ~issparse(AAt), AAt = sparse(AAt); end;
+---
+>     if !issparse(AAt),
+>       AAt = sparse(AAt);
+>     endif;
+51c53
+<    end
+---
+>   endif
+57c59
+<       if ~isempty(UU) & any(L.skip); 
+---
+>     if !isempty(UU) & any(L.skip);
+59c61
+<       end;      
+---
+>     endif;
+72c74
+<             end
+---
+>         endif
+76,77c78,79
+<          end
+<       end
+---
+>       endif
+>     endif
+79c81,83
+<       if ~isempty(UU); AAt = AAt + UU*UU'; end; 
+---
+>     if !isempty(UU);
+>       AAt = AAt + UU * UU';
+>     endif;
+90,92c94,96
+<          end
+<       end
+<    end
+---
+>       endif
+>     endif
+>   endif
+110,112c114
+< 
+<    function [Avec,b,y0,indeprows,feasible] = rmdeprows(blk,Avec,b,y0);
+< 
+---
+> function [Avec, b, y0, indeprows, feasible]=rmdeprows(blk,Avec,b,y0)
+123c125
+<    end
+---
+>   endfor
+126c128
+<       if any(b(zerorows) ~= 0)
+---
+>     if any(b(zerorows) != 0)
+131c133
+<       end;
+---
+>     endif;
+135c137
+<       end
+---
+>     endfor
+141c143
+<    end;
+---
+>   endif;
+149,150c151,152
+<         vecA = [vecA Avec{p}']; 
+<     end
+---
+>     vecA = [vecA,Avec{p}'];
+>   endfor
+158c160
+<       end
+---
+>     endfor
+168c170
+<    end;
+---
+>   endif;
+180,181c182
+< 
+<    function [indeprows,feasible] = rowreduce(A,b,tol);
+---
+> function [indeprows, feasible]=rowreduce(A,b,tol)
+186,187c187,189
+<    if (nargin < 3), tol = max(m,n)*eps*norm(A,'inf'); end
+< 
+---
+>   if (nargin < 3),
+>     tol = max(m, n) * eps * norm(A, 'inf');
+>   endif
+206c208
+<          jb = [jb j];
+---
+>       jb = [jb,j];
+209,211c211,213
+<          PsLs([i k],:) = PsLs([k i],:);
+<          P([i k]) = P([k i]);
+<          A([i k],j:mn) = A([k i],j:mn);
+---
+>       PsLs([i,k], :) = PsLs([k,i], :);
+>       P([i,k]) = P([k,i]);
+>       A([i,k], j: mn) = A([k,i], j: mn);
+219,224c221,226
+<          if ~isempty(idxtmp) 
+<             PsLs(idxtmp,nzidxP) = PsLs(idxtmp,nzidxP) ...
+<                 - (A(idxtmp,j)/A(i,j))*PsLs(i,nzidxP);
+<             A(idxtmp,nzidxA) = A(idxtmp,nzidxA) ...
+<                 - (A(idxtmp,j)/A(i,j))*A(i,nzidxA); 
+<          end
+---
+>       if !isempty(idxtmp)
+>         PsLs(idxtmp, nzidxP) = PsLs(idxtmp, nzidxP) - (A(idxtmp, j) / A(i, j)) * PsLs( ...
+>                                                                     i, nzidxP);
+>         A(idxtmp, nzidxA) = A(idxtmp, nzidxA) - (A(idxtmp, j) / A(i, j)) * A( ...
+>                                                                     i, nzidxA);
+>       endif
+227,228c229,230
+<       end;
+<    end;
+---
+>     endif;
+>   endwhile;
+241c243
+<   	   jb = [jb j];
+---
+>       jb = [jb,j];
+244,248c246,250
+<            if k~= i
+<               A([i k],j) = A([k i],j);
+< 	      PsLs([i k],:) = PsLs([k i],:);
+<               P([i k]) = P([k i]);
+<            end;
+---
+>       if k != i
+>         A([i,k], j) = A([k,i], j);
+>         PsLs([i,k], :) = PsLs([k,i], :);
+>         P([i,k]) = P([k,i]);
+>       endif;
+251,254c253,256
+<            if ~isempty(idxtmp)
+<               PsLs(idxtmp,nzidxP) = PsLs(idxtmp,nzidxP) ...
+<                    - (A(idxtmp,j)/A(i,j))*PsLs(i,nzidxP);     
+<            end
+---
+>       if !isempty(idxtmp)
+>         PsLs(idxtmp, nzidxP) = PsLs(idxtmp, nzidxP) - (A(idxtmp, j) / A(i, j)) * PsLs( ...
+>                                                                     i, nzidxP);
+>       endif
+257,258c259,260
+< 	end;
+<     end;
+---
+>     endif;
+>   endwhile;
+266c268,269
+<          fprintf('\n rmdeprows: %d dependant constraint(s) removed.\n',m-i+1);
+---
+>       fprintf('\n rmdeprows: %d dependant constraint(s) removed.\n',  ...
+>              m - i + 1);
+268,269c271,272
+<       end;
+<    end;
+---
+>     endif;
+>   endif;

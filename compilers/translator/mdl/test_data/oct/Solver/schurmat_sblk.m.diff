@@ -1,0 +1,86 @@
+13,15c13
+< 
+<    function schur = schurmat_sblk(blk,At,par,schur,p,X,Y); 
+< 
+---
+> function schur=schurmat_sblk(blk,At,par,schur,p,X,Y)
+17,18c15,19
+<  
+<    if (nargin == 7); symm = 0; else; symm = 1; Y = X; end; 
+---
+>   if (nargin == 7);
+>     symm = 0;
+>   else 
+>     symm = 1;Y = X;
+>   endif;
+26c27,29
+<       if issparse(schur); schur = full(schur); end;  
+---
+>     if issparse(schur);
+>       schur = full(schur);
+>     endif;
+29,33c32,41
+<          if issparse(X{p}) & ~issparse(Y{p}); X{p} = full(X{p}); end
+<          if ~issparse(X{p}) & issparse(Y{p}); Y{p} = full(Y{p}); end
+<          mexschur(pblk,At{p},par.nzlistA{p,1},...
+<                   par.nzlistA{p,2},par.permA(p,:),Y{p},X{p},J,symm,schur);
+<       end
+---
+>       if issparse(X{p}) & !issparse(Y{p});
+>         X{p} = full(X{p});
+>       endif
+>       if !issparse(X{p}) & issparse(Y{p});
+>         Y{p} = full(Y{p});
+>       endif
+>       mexschur(pblk, At{p}, par.nzlistA{p, 1}, par.nzlistA{p, 2}, par.permA( ...
+>                                                                     p, :),  ...
+>               Y{p}, X{p}, J, symm, schur);
+>     endif
+39,40c47,49
+<          len = par.nzlistAsum{p,1}(J+1); list = par.nzlistAsum{p,2}(1:len,:); 
+<       end
+---
+>       len = par.nzlistAsum{p, 1}(J + 1);
+>       list = par.nzlistAsum{p, 2}(1: len, :);
+>     endif
+45c54,55
+<             idx1 = par.nzlistAsum{p,1}(k)+1; idx2 = par.nzlistAsum{p,1}(k+1);
+---
+>         idx1 = par.nzlistAsum{p, 1}(k) + 1;
+>         idx2 = par.nzlistAsum{p, 1}(k + 1);
+47c57
+<             list = sortrows(list,[2 1]); 
+---
+>         list = sortrows(list, [2,1]);
+51,52c61,62
+<          end
+<          if ~symm
+---
+>       endif
+>       if !symm
+56c66
+<          end
+---
+>       endif
+62c72
+<       end
+---
+>     endfor
+64,65c74,79
+<       if issparse(X{p}) & ~issparse(Y{p}); Y{p} = sparse(Y{p}); end
+<       if ~issparse(X{p}) & issparse(Y{p}); X{p} = sparse(X{p}); end
+---
+>     if issparse(X{p}) & !issparse(Y{p});
+>       Y{p} = sparse(Y{p});
+>     endif
+>     if !issparse(X{p}) & issparse(Y{p});
+>       X{p} = sparse(X{p});
+>     endif
+67c81
+<       Perm = spconvert([(1:m)' par.permA(p,:)' ones(m,1)]); 
+---
+>     Perm = spconvert([(1: m)',par.permA(p, :)',ones(m, 1)]);
+71c85
+<    end
+---
+>   endif

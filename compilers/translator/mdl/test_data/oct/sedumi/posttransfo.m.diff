@@ -1,0 +1,44 @@
+46c44
+< if ~isempty(K.q)
+---
+>   if !isempty(K.q)
+48c46
+< end
+---
+>   endif
+61,63c59,60
+<     end
+< end
+< 
+---
+>     endswitch
+>   endif
+74c71
+<     xkl(~(block1+block2))=xp(K.f+1:K.f+K.l);
+---
+>     xkl(!(block1 + block2)) = xp(K.f + 1: K.f + K.l);
+80,81c77
+< end
+< 
+---
+>   endif
+94,95c90
+< end
+< 
+---
+>   endif
+105,106c100
+< end
+< 
+---
+>   endif
+115,116c109,110
+< yp = y(1:ylen) ...
+<     + sqrt(-1) * sparse(K.ycomplex,1,y(ylen+1:length(y)),ylen,1);
+---
+>   yp = y(1: ylen) + sqrt(-1) * sparse(K.ycomplex, 1, y(ylen + 1: length(y)),  ...
+>                                      ylen, 1);
+122c116
+< end
+---
+>   endif

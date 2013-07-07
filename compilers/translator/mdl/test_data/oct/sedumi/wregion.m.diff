@@ -1,0 +1,135 @@
+8,10c8,11
+< 
+< function [xscl,y,zscl,y0, w,relt, dxmdz,err, wr] = ...
+<     wregion(L,Lden,Lsd,d,v,vfrm,A,DAt,dense, R,K,y,y0,b, pars, wr)
+---
+> function [xscl, y, zscl, y0, w, relt, dxmdz, err, wr]=wregion(L,Lden,Lsd,d,v, ...
+>                                                              vfrm,A,DAt, ...
+>                                                              dense,R,K,y,y0, ...
+>                                                              b,pars,wr)
+50,51c50,51
+<     [dx, dy, dz, dy0, errc] = sddir(L,Lden,Lsd,pv,...
+<         d,v,vfrm,A,DAt,dense, R,K,y,y0,b, pars);
+---
+>     [dx,dy,dz,dy0,errc] = sddir(L, Lden, Lsd, pv, d, v, vfrm, A, DAt,  ...
+>                                dense, R, K, y, y0, b, pars);
+65,67c65,68
+<     if (~xispos) | (~zispos) | (errc.maxb > critval) ...
+<             | ( (~isempty(uxc.tdet)) & (min(uxc.tdet) <= 0.0)) ...
+<             | ( (~isempty(uzc.tdet)) & (min(uzc.tdet) <= 0.0))
+---
+>     if (!xispos) | (!zispos) | (errc.maxb > critval) | ((!isempty(uxc.tdet)) & (min( ...
+>                                                                     uxc.tdet) <= 0.0)) | ((!isempty( ...
+>                                                                     uzc.tdet)) & (min( ...
+>                                                                     uzc.tdet) <= 0.0))
+71c72
+<     end
+---
+>     endif
+77c78,79
+<     uxc.tdet = 2*vfrm.lab(ix(1):ix(2)-1) .* vfrm.lab(ix(2):2*ix(2)-ix(1)-1);
+---
+>     uxc.tdet = 2 * vfrm.lab(ix(1): ix(2) - 1)  .* vfrm.lab(ix(2): 2 * ix(2) - ix( ...
+>                                                                     1) - 1);
+85c87
+< end
+---
+>   endif
+89,91c91,93
+< if STOP ~= -1
+<     [dx,dy,dz,dy0, err] = sddir(L,Lden,Lsd,pv,...
+<         d,v,vfrm,A,DAt,dense, R,K,y,y0,b, pars);
+---
+>   if STOP != -1
+>     [dx,dy,dz,dy0,err] = sddir(L, Lden, Lsd, pv, d, v, vfrm, A, DAt,  ...
+>                               dense, R, K, y, y0, b, pars);
+93,94c95,96
+<     if (pars.alg ~= 0)
+<         gd1 = [dxmdz(1:K.l)./vTAR(1:K.l);qinvjmul(vTAR,vfrm.q,dxmdz, K);...
+---
+>     if (pars.alg != 0)
+>       gd1 = [dxmdz(1: K.l)  ./ vTAR(1: K.l);qinvjmul(vTAR, vfrm.q, dxmdz, K);
+105,106c107,108
+<                 pv = tTAR^2*[gd1(1:K.l).*dxmdz(1:K.l); qjmul(gd1,dxmdz,K);...
+<                     psdjmul(gd1,dxmdz,K)];
+---
+>           pv = tTAR ^ 2 * [gd1(1: K.l)  .* dxmdz(1: K.l);
+>                            qjmul(gd1, dxmdz, K);psdjmul(gd1, dxmdz, K)];
+110,111c112,113
+<                 pv = (tTAR / 4) * [gd1(1:K.l).*dxmdz(1:K.l); qjmul(gd1,dxmdz,K);...
+<                     psdjmul(gd1,dxmdz,K)];
+---
+>           pv = (tTAR / 4) * [gd1(1: K.l)  .* dxmdz(1: K.l);
+>                              qjmul(gd1, dxmdz, K);psdjmul(gd1, dxmdz, K)];
+113c115
+<         end
+---
+>       endswitch
+115,117c117,119
+<         [dx,dy,dz,dy0, err] = sddir(L,Lden,Lsd,pv,...
+<             d,v,vfrm,A,DAt,dense, R,K,y,y0,b, pars);
+<     end
+---
+>       [dx,dy,dz,dy0,err] = sddir(L, Lden, Lsd, pv, d, v, vfrm, A, DAt,  ...
+>                                 dense, R, K, y, y0, b, pars);
+>     endif
+124c126
+<     if dy0 < 0 & (PHI*dy0^2*R.maxRb)~=0
+---
+>     if dy0 < 0 & (PHI * dy0 ^ 2 * R.maxRb) != 0
+128c130
+<     end
+---
+>     endif
+139c141
+<         end
+---
+>       endif
+142c144
+<         end
+---
+>       endif
+156,157c158,160
+<             [tdif,rcdx]=stepdif(d,R,y0,xscl,y,zscl,dy0,dx,dy,dz,b,-t,tp-td);
+<             if tdif ~= 0
+---
+>         [tdif,rcdx] = stepdif(d, R, y0, xscl, y, zscl, dy0, dx, dy, dz,  ...
+>                              b, -t, tp - td);
+>         if tdif != 0
+166c169
+<                 end
+---
+>           endif
+168c171
+<             end
+---
+>         endif
+171,172c174,175
+<         end
+<         if tdif ~= 0
+---
+>       endif
+>       if tdif != 0
+183c186,187
+<             else   % td > tp
+---
+>         else 
+>            % td > tp
+190c194
+<             end
+---
+>         endif
+196c200
+<         end
+---
+>       endif
+200,201c204,205
+<     end % critval > 0
+< end % STOP ~= -1
+---
+>     endif % critval > 0
+>   endif % STOP ~= -1
+211c215
+< end
+---
+>   endif

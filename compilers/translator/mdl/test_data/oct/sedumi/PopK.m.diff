@@ -1,0 +1,17 @@
+41c40
+< end
+---
+>   endif
+45c44,45
+< y = [d.l .* x(1:i1-1); -d.det .* x(i1:i2-1); qblkmul(d.det,x,K.qblkstart)];
+---
+>   y = [d.l  .* x(1: i1 - 1);-d.det  .* x(i1: i2 - 1);
+>        qblkmul(d.det, x, K.qblkstart)];
+51c51
+< end
+---
+>   endif
+55c55
+< end
+---
+>   endif

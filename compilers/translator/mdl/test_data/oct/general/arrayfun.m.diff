@@ -1,0 +1,11 @@
+150,154c145,148
+<     if (numel (thissize) == numel (sizetomatch)
+<         && all (thissize == sizetomatch))
+<       if (ischar (varargin{idx})
+<           && (strcmpi (varargin{idx}, "UniformOutput")
+<               || strcmpi (varargin{idx}, "ErrorHandler")))
+---
+>     if (numel(thissize) == numel(sizetomatch) && all(thissize == sizetomatch))
+>       if (ischar(varargin{idx}) && (strcmpi(varargin{idx}, "UniformOutput") || strcmpi( ...
+>                                                                     varargin{ ...
+>                                                                     idx}, "ErrorHandler")))

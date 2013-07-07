@@ -1,0 +1,20 @@
+12,15c12,16
+< 
+< function   Fx = Arrow(pblk,f,x,options); 
+<   if nargin == 3; options = 0; end;
+<    s = 1 + [0 cumsum(pblk{2})]; 
+---
+> function Fx=Arrow(pblk,f,x,options)
+>   if nargin == 3;
+>     options = 0;
+>   endif;
+>   s = 1 + [0,cumsum(pblk{2})];
+25c26,27
+<       Fx = mexqops(pblk,1./f(idx1),x,3) - mexqops(pblk,alpha./f(idx1),f,3); 
+---
+>     Fx = mexqops(pblk, 1  ./ f(idx1), x, 3) - mexqops(pblk, alpha  ./ f(idx1),  ...
+>                                                      f, 3);
+27c29
+<    end
+---
+>   endif

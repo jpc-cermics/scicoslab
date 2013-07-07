@@ -1,0 +1,8 @@
+115c105
+<     error ("compare_versions: given version strings are not valid: %s %s",
+---
+>     error("compare_versions: given version strings are not valid: %s %s",  ...
+121c110
+<   maxnumlen = max ([length(v1n) length(v2n)]);
+---
+>   maxnumlen = max([length(v1n),length(v2n)]);

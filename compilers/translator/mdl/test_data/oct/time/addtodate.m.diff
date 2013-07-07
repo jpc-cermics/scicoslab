@@ -1,0 +1,12 @@
+50,51c44
+< 
+<   if (any (strcmpi ({"year" "month"}, f)))
+---
+>   if (any(strcmpi({"year","month"}, f)))
+68,69c61,63
+<   elseif (any (strcmpi ({"day" "hour" "minute" "second"}, f)))
+<     mult = struct ("day", 1, "hour", 1/24, "minute", 1/1440, "second", 1/86400);
+---
+>   elseif (any(strcmpi({"day","hour","minute","second"}, f)))
+>     mult = struct("day", 1, "hour", 1 / 24, "minute", 1 / 1440, "second",  ...
+>                  1 / 86400);

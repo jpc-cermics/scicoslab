@@ -1,0 +1,326 @@
+42c39
+< if ~isfield(K,'f')                       % K.f
+---
+>   if !isfield(K, 'f') % K.f
+46c43
+< elseif (K.f~= floor(K.f)) | (K.f < 0)
+---
+>   elseif (K.f != floor(K.f)) | (K.f < 0)
+48,49c45,46
+< end
+< if ~isfield(K,'l')                        % K.l
+---
+>   endif
+>   if !isfield(K, 'l') % K.l
+53c50
+< elseif (K.l~= floor(K.l)) | (K.l < 0)
+---
+>   elseif (K.l != floor(K.l)) | (K.l < 0)
+55,56c52,53
+< end
+< if ~isfield(K,'q')                       % K.q
+---
+>   endif
+>   if !isfield(K, 'q') % K.q
+60,61c57,58
+< elseif ~isempty(K.q)
+<     if (min(K.q) < 2) | any(K.q~= floor(K.q))
+---
+>   elseif !isempty(K.q)
+>     if (min(K.q) < 2) | any(K.q != floor(K.q))
+63c60
+<     end
+---
+>     endif
+66,68c63,65
+<     end
+< end
+< if ~isfield(K,'r')                       % K.r
+---
+>     endif
+>   endif
+>   if !isfield(K, 'r') % K.r
+72,73c69,70
+< elseif ~isempty(K.r)
+<     if (min(K.r) < 3) | any(K.r~= floor(K.r))
+---
+>   elseif !isempty(K.r)
+>     if (min(K.r) < 3) | any(K.r != floor(K.r))
+75c72
+<     end
+---
+>     endif
+78,80c75,77
+<     end
+< end
+< if ~isfield(K,'s')                       % K.s
+---
+>     endif
+>   endif
+>   if !isfield(K, 's') % K.s
+84,85c81,82
+< elseif ~isempty(K.s)
+<     if min(K.s < 1) | any(K.s~= floor(K.s))
+---
+>   elseif !isempty(K.s)
+>     if min(K.s < 1) | any(K.s != floor(K.s))
+87c84
+<     end
+---
+>     endif
+90,91c87,88
+<     end
+< end
+---
+>     endif
+>   endif
+95c92
+< if ~isfield(K,'ycomplex')                        % K.ycomplex
+---
+>   if !isfield(K, 'ycomplex') % K.ycomplex
+97,99c94,96
+< elseif ~isempty(K.ycomplex)
+<     if  (min(K.ycomplex) < 1) | (min(size(K.ycomplex)) > 1) | ...
+<             any(K.ycomplex~= floor(K.ycomplex))
+---
+>   elseif !isempty(K.ycomplex)
+>     if (min(K.ycomplex) < 1) | (min(size(K.ycomplex)) > 1) | any(K.ycomplex != floor( ...
+>                                                                     K.ycomplex))
+101c98
+<     end
+---
+>     endif
+104c101
+<     end
+---
+>     endif
+107,109c104,106
+<     end
+< end
+< if ~isfield(K,'xcomplex')                        % K.xcomplex
+---
+>     endif
+>   endif
+>   if !isfield(K, 'xcomplex') % K.xcomplex
+111,113c108,110
+< elseif ~isempty(K.xcomplex)
+<     if  (min(K.xcomplex) < 1) | (min(size(K.xcomplex))) > 1 | ...
+<             any(K.xcomplex~= floor(K.xcomplex))
+---
+>   elseif !isempty(K.xcomplex)
+>     if (min(K.xcomplex) < 1) | (min(size(K.xcomplex))) > 1 | any(K.xcomplex != floor( ...
+>                                                                     K.xcomplex))
+115c112
+<     end
+---
+>     endif
+118c115
+<     end
+---
+>     endif
+121,123c118,120
+<     end
+< end
+< if ~isfield(K,'scomplex')                        % K.scomplex
+---
+>     endif
+>   endif
+>   if !isfield(K, 'scomplex') % K.scomplex
+125,127c122,124
+< elseif ~isempty(K.scomplex)
+<     if  min(K.scomplex) < 1 |  min(size(K.scomplex)) > 1 | ...
+<             any(K.scomplex~= floor(K.scomplex))
+---
+>   elseif !isempty(K.scomplex)
+>     if min(K.scomplex) < 1 | min(size(K.scomplex)) > 1 | any(K.scomplex != floor( ...
+>                                                                     K.scomplex))
+129c126
+<     end
+---
+>     endif
+132c129
+<     end
+---
+>     endif
+135,136c132,133
+<     end
+< end
+---
+>     endif
+>   endif
+143c140
+< end
+---
+>   endif
+148c145
+< elseif length(b) ~= m
+---
+>   elseif length(b) != m
+150,151c147,148
+< end
+< if m ~= size(b,1)                    % make b an m x 1 vector
+---
+>   endif
+>   if m != size(b, 1) % make b an m x 1 vector
+153c150
+< end
+---
+>   endif
+156c153
+< elseif length(c) ~= N
+---
+>   elseif length(c) != N
+158,159c155,156
+< end
+< if N ~= size(c,1)                     % make c an N x 1 vector
+---
+>   endif
+>   if N != size(c, 1) % make c an N x 1 vector
+161c158
+< end
+---
+>   endif
+164,165c161,162
+< end
+< if size(At,2) ~= m
+---
+>   endif
+>   if size(At, 2) != m
+170,172c167,169
+<     end
+< end
+< if size(At,1) ~= N;
+---
+>     endif
+>   endif
+>   if size(At, 1) != N;
+174c171
+< end
+---
+>   endif
+180c177
+< end
+---
+>   endif
+183c180
+< end
+---
+>   endif
+194c191
+< end
+---
+>   endif
+199,201c196,198
+< if ~isempty(K.ycomplex)
+<     b = [real(b);...
+<         imag(b(K.ycomplex))];      % RE b'*y = [RE b; IM b]'*[RE y; IM y].
+---
+>   if !isempty(K.ycomplex)
+>     b = [real(b);imag(b(K.ycomplex))];
+>      % RE b'*y = [RE b; IM b]'*[RE y; IM y].
+205c202
+< end
+---
+>   endif
+229c226
+< if ~isempty(K.r)
+---
+>   if !isempty(K.r)
+237c234
+< end
+---
+>   endif
+248c245
+< if ~isfield(pars,'sdp')
+---
+>   if !isfield(pars, 'sdp')
+250c247
+< end
+---
+>   endif
+253c250
+< end
+---
+>   endif
+259c256,257
+<     [At,b,c,K,prep.sdp]=preprocessSDP(At(Kf+1:end,:),b,c(Kf+1:end),K);
+---
+>     [At,b,c,K,prep.sdp] = preprocessSDP(At(Kf + 1: end, :), b, c(Kf + 1: end),  ...
+>                                        K);
+266c263
+< end
+---
+>   endif
+271c268
+< if ~isfield(pars,'free')
+---
+>   if !isfield(pars, 'free')
+273c270
+< end
+---
+>   endif
+291,292c288,289
+<             end
+<         end
+---
+>         endif
+>       endfor
+303,304c300,304
+<         At=[At(K.f+block1ind,:);At(1:K.f,:);At([false(1,K.f),~(block1+block2)],:);At(K.f+K.l+1:end,:)];
+<         c=[c(K.f+block1ind);c(1:K.f);c([false(1,K.f),~(block1+block2)]);c(K.f+K.l+1:end)];
+---
+>       At = [At(K.f + block1ind, :);At(1: K.f, :);
+>             At([false(1, K.f),!(block1 + block2)], :);
+>             At(K.f + K.l + 1: end, :)];
+>       c = [c(K.f + block1ind);c(1: K.f);
+>            c([false(1, K.f),!(block1 + block2)]);c(K.f + K.l + 1: end)];
+309,311c309,310
+<     end
+< end
+< 
+---
+>     endif
+>   endif
+326c325,326
+<             At=[At(K.f+1:K.f+K.l,:);zeros(1,m);At(1:K.f,:);At(K.f+K.l+1:end,:)];
+---
+>         At = [At(K.f + 1: K.f + K.l, :);zeros(1, m);At(1: K.f, :);
+>               At(K.f + K.l + 1: end, :)];
+329,330c329,330
+<     end
+< end
+---
+>     endswitch
+>   endif
+334c334
+< if ~isempty(K.q)
+---
+>   if !isempty(K.q)
+337c337
+< end
+---
+>   endif
+359c359
+< K.mainblks = K.blkstart(cumsum([1 1 length(K.q)]));
+---
+>   K.mainblks = K.blkstart(cumsum([1,1,length(K.q)]));
+367c366
+< [i j s]=find(At);
+---
+>   [i,j,s] = find(At);
+370c369
+<     [i j s]=find(c);
+---
+>     [i,j,s] = find(c);
+374c373
+< end
+---
+>   endif
+376c375
+<     [i j s]=find(b);
+---
+>     [i,j,s] = find(b);
+380c379
+< end
+---
+>   endif

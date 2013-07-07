@@ -1,0 +1,51 @@
+53c51,52
+<         fullt = 2 * y0 /(-dy0 + sqrt(dy0^2 - 4*y0*d2y0));  % < y0/abs(dy0).
+---
+>       fullt = 2 * y0 / (-dy0 + sqrt(dy0 ^ 2 - 4 * y0 * d2y0));
+>        % < y0/abs(dy0).
+56c55
+<     end
+---
+>     endif
+59c58
+<     end
+---
+>     endif
+62c61
+< end
+---
+>   endif
+66c65
+< end
+---
+>   endif
+80c79
+<     end
+---
+>     endif
+93,94c92,97
+<         halfxz = (xM(ix(1):ix(2)-1).*zM(ix(1):ix(2)-1)...
+<             + ddot(xM(ix(2):ix(3)-1),zM,K.qblkstart)) / 2;
+---
+>       halfxz = (xM(ix(1): ix(2) - 1)  .* zM(ix(1): ix(2) - 1) + ddot( ...
+>                                                                     xM( ...
+>                                                                     ix(2): ix( ...
+>                                                                     3) - 1),  ...
+>                                                                     zM,  ...
+>                                                                     K.qblkstart)) / 2;
+100,101c103,104
+<         end
+<     end
+---
+>       endif
+>     endif
+116,117c119,120
+<     end
+< end
+---
+>     endif
+>   endwhile
+128c131
+< end
+---
+>   endif

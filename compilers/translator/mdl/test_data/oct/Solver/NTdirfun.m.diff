@@ -1,0 +1,17 @@
+9,11c9
+< 
+<     function [dX,dy,dZ] = NTdirfun(blk,Avec,par,Rd,EinvRc,xx); 
+<     
+---
+> function [dX, dy, dZ]=NTdirfun(blk,Avec,par,Rd,EinvRc,xx)
+27c25,26
+<           tmp = dd{p}.*dZ{p} + qops(pblk,qops(pblk,dZ{p},ee{p},1),ee{p},3); 
+---
+>       tmp = dd{p}  .* dZ{p} + qops(pblk, qops(pblk, dZ{p}, ee{p}, 1),  ...
+>                                   ee{p}, 3);
+38,39c37,38
+<        end
+<     end      
+---
+>     endif
+>   endfor

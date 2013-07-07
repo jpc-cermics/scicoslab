@@ -1,0 +1,39 @@
+19,21c18,21
+< 
+<   if (nargin<5); sym = 0; end;
+<   checkcell = [iscell(A) iscell(B) iscell(C)]; 
+---
+>   if (nargin < 5);
+>     sym = 0;
+>   endif;
+>   checkcell = [iscell(A),iscell(B),iscell(C)];
+26c26
+<   end
+---
+>   endif
+31c31
+<      end
+---
+>     endif
+34c34,36
+<         if (len == 0); nzlistQ = inf; len2 = 1; end; 
+---
+>       if (len == 0);
+>         nzlistQ = inf;len2 = 1;
+>       endif;
+41,42c43,46
+<            if sym; Q = 0.5*(Q+Q'); end; 
+<         end     
+---
+>         if sym;
+>           Q = 0.5 * (Q + Q');
+>         endif;
+>       endif
+45c49
+<      end
+---
+>     endif
+48c52
+<   end
+---
+>   endif

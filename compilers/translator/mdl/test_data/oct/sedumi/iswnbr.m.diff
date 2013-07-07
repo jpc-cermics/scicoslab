@@ -1,0 +1,39 @@
+76,78c72,75
+<         sumdifv = sumdifv + (sqrt(oldhSQR)-sqrt(wj)) + ...
+<             cardT * (sqrt(hSQR)-sqrt(oldhSQR));
+<     else                    % Inconclusive: j in Q
+---
+>       sumdifv = sumdifv + (sqrt(oldhSQR) - sqrt(wj)) + cardT * (sqrt(hSQR) - sqrt( ...
+>                                                                     oldhSQR));
+>     else 
+>        % Inconclusive: j in Q
+80,81c77,78
+<     end % if
+< end % for
+---
+>     endif % if
+>   endfor % for
+86c83
+< if ~isempty(wQ)
+---
+>   if !isempty(wQ)
+89c86
+<     while ~STOP
+---
+>     while !STOP
+99,100c96,97
+<             sumdifv = sumdifv + (sqrt(oldhSQR)-sqrt(wj)) + ...
+<                 cardT * (sqrt(hSQR)-sqrt(oldhSQR));
+---
+>         sumdifv = sumdifv + (sqrt(oldhSQR) - sqrt(wj)) + cardT * (sqrt(hSQR) - sqrt( ...
+>                                                                     oldhSQR));
+104,107c101,104
+<             end
+<         end
+<     end
+< end % treatment Q
+---
+>         endif
+>       endif
+>     endwhile
+>   endif % treatment Q

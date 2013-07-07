@@ -1,0 +1,10 @@
+51,52c45
+<     if (!(isscalar (dim) && dim == fix (dim))
+<         || !(1 <= dim && dim <= nd))
+---
+>     if (!(isscalar(dim) && dim == fix(dim)) || !(1 <= dim && dim <= nd))
+62,63c53
+< 
+<   stats = cat (dim, min (x, [], dim), emp_inv, max (x, [], dim), mean (x, dim),
+---
+>   stats = cat(dim, min(x, [], dim), emp_inv, max(x, [], dim), mean(x, dim),  ...

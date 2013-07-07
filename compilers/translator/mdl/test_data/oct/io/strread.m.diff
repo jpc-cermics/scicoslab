@@ -1,0 +1,131 @@
+221,223c213,217
+<             if (ischar (varargin{n+1}) ||
+<                (numel (varargin{n+1}) == 1 && iscellstr (varargin{n+1})))
+<               [comment_start, comment_end] = deal (char (varargin{n+1}), "eol_char");
+---
+>             if (ischar(varargin{n + 1}) || (numel(varargin{n + 1}) == 1 && iscellstr( ...
+>                                                                     varargin{ ...
+>                                                                     n + 1})))
+>               [comment_start,comment_end] = deal(char(varargin{n + 1}),  ...
+>                                                 "eol_char");
+229c223
+<               error ("strread: unknown or unrecognized comment style '%s'",
+---
+>               error("strread: unknown or unrecognized comment style '%s'",  ...
+341c331
+<       delimiter_str = unique ([white_spaces delimiter_str]);
+---
+>       delimiter_str = unique([white_spaces,delimiter_str]);
+352c342
+<     delimiter_str = unique ([delimiter_str eol_char]);
+---
+>     delimiter_str = unique([delimiter_str,eol_char]);
+385,386c374,375
+<       str = strrep (str, [eol_char " "], eol_char);
+<       str = strrep (str, [" " eol_char], eol_char);
+---
+>       str = strrep(str, [eol_char," "], eol_char);
+>       str = strrep(str, [" ",eol_char], eol_char);
+467,468c447
+<           iwrdp += floor ...
+<            (str2double (fmt_words{ii}(regexp(fmt_words{ii}, '\d') : end-1)));
+---
+>           iwrdp += floor(str2double(fmt_words{ii}(regexp(fmt_words{ii}, '\d'): end - 1)));
+471,472c450
+<             warning...
+<             ("strread: field width '%s' (fmt spec # %d) extends beyond actual word limit", ...
+---
+>             warning("strread: field width '%s' (fmt spec # %d) extends beyond actual word limit",  ...
+530c501,503
+<               error ("strread: Literal '%s' not found in column %d", fmt_words{ii}, icol);
+---
+>               error("strread: Literal '%s' not found in column %d", fmt_words{ ...
+>                                                                     ii},  ...
+>                    icol);
+545,546c517,518
+<               jptr = find (cellfun("length", words(icol+1, jptr), ...
+<                             "UniformOutput", false) > e(1));
+---
+>               jptr = find(cellfun("length", words(icol + 1, jptr), "UniformOutput",  ...
+>                                  false) > e(1));
+548,550c520,523
+<               words(icol+1, jptr) = cellfun ...
+<                 (@(x) substr(x, e(1)+1, length(x)-e(1)), words(icol, jptr), ...
+<                 "UniformOutput", false);
+---
+>               words(icol + 1, jptr) = cellfun(@(x) substr(x, e(1) + 1,  ...
+>                                                          length(x) - e(1)),  ...
+>                                              words(icol, jptr), "UniformOutput",  ...
+>                                              false);
+556c528,529
+<                 warning ("Ambiguous '%s' specifier next to literal in column %d", icol);
+---
+>                 warning("Ambiguous '%s' specifier next to literal in column %d",  ...
+>                        icol);
+561,562c534,536
+<                 words(icol+1, jptr) = cellfun (@(x) x(wdth+1:end),
+<                      words(icol,jptr), "UniformOutput", false);
+---
+>                 words(icol + 1, jptr) = cellfun(@(x) x(wdth + 1: end),  ...
+>                                                words(icol, jptr), "UniformOutput",  ...
+>                                                false);
+567,569c541,547
+<                 wrds(1:2:2*numel (words(icol, jptr))) = ...
+<                      strrep (words(icol, jptr), fmt_words{ii}, ...
+<                      [char(255) char(254)]);
+---
+>                 wrds(1: 2: 2 * numel(words(icol, jptr))) = strrep(words( ...
+>                                                                     icol,  ...
+>                                                                     jptr),  ...
+>                                                                  fmt_words{ ...
+>                                                                     ii},  ...
+>                                                                  [char(255), ...
+>                                                                  char(254)]);
+572,575c550,554
+<                 words(icol, jptr) = ...
+<                   wrds(find (cellfun ("isempty", strfind (wrds, char(254)))));
+<                 wrds(find (cellfun ("isempty", strfind (wrds, char(254))))) ...
+<                    = char(255);
+---
+>                 words(icol, jptr) = wrds(find(cellfun("isempty", strfind( ...
+>                                                                     wrds,  ...
+>                                                                     char(254)))));
+>                 wrds(find(cellfun("isempty", strfind(wrds, char(254))))) = char( ...
+>                                                                     255);
+577c556,558
+<                    char(254), fmt_words{ii}), char(255));
+---
+>                                                        char(254), fmt_words{ ...
+>                                                                     ii}),  ...
+>                                                 char(255));
+587c567,568
+<             if (idf(ii+1) && (! isempty (strfind (words{icol, 1}, fmt_words{ii+1}))))
+---
+>             if (idf(ii + 1) && (!isempty(strfind(words{icol, 1}, fmt_words{ ...
+>                                                                     ii + 1}))))
+617,618c594,595
+<         lastline = ...
+<           min (num_words_per_line * format_repeat_count + m - 1, numel (words));
+---
+>         lastline = min(num_words_per_line * format_repeat_count + m - 1,  ...
+>                       numel(words));
+684,685c661,662
+<           if (numel (unique (data(n))) > 1
+<               || ! strcmpi (unique (data), fmt_words{m}))
+---
+>           if (numel(unique(data(n))) > 1 || !strcmpi(unique(data), fmt_words{ ...
+>                                                                     m}))
+714,715c688,691
+<     if (index (sep, eol_char)); enchr = char(255); endif
+<     text = strrep (text, eol_char, [enchr eol_char enchr]);
+---
+>     if (index(sep, eol_char));
+>       enchr = char(255);
+>     endif
+>     text = strrep(text, eol_char, [enchr,eol_char,enchr]);
+722c697,699
+<   if (index (sep, eol_char)); out = strrep (out, char(255), ''); endif
+---
+>   if (index(sep, eol_char));
+>     out = strrep(out, char(255), '');
+>   endif

@@ -1,0 +1,47 @@
+18c15
+<     else; 
+---
+>   else 
+21c18
+<     end       
+---
+>   endif
+36c33
+<           end
+---
+>       endif
+49,51c46,50
+<              tmp = dd{p}.*Rd{p} ...
+<                    + qops(pblk,qops(pblk,Rd{p},ee{p},1),X{p},3) ...
+<                    + qops(pblk,qops(pblk,Rd{p},X{p},1),ee{p},3); 
+---
+>         tmp = dd{p}  .* Rd{p} + qops(pblk, qops(pblk, Rd{p}, ee{p}, 1),  ...
+>                                     X{p}, 3) + qops(pblk, qops(pblk,  ...
+>                                                               Rd{p},  ...
+>                                                               X{p}, 1),  ...
+>                                                    ee{p}, 3);
+54c53
+<           end
+---
+>       endif
+67c66,67
+<                 tmp2(par.permA(p,:),1) = mexinprod(blk,Avec,svec(pblk,tmp),m,p);
+---
+>           tmp2(par.permA(p, :), 1) = mexinprod(blk, Avec, svec(pblk, tmp),  ...
+>                                               m, p);
+69,70c69,70
+<              end
+<           end 
+---
+>         endif
+>       endif
+78,79c78,79
+<        end
+<     end
+---
+>     endif
+>   endfor
+84c84
+<     end
+---
+>   endif

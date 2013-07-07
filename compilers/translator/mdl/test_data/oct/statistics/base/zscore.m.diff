@@ -1,0 +1,10 @@
+50,51c44
+<     if (!(isscalar (dim) && dim == fix (dim))
+<         || !(1 <= dim && dim <= nd))
+---
+>     if (!(isscalar(dim) && dim == fix(dim)) || !(1 <= dim && dim <= nd))
+60c52,53
+<     x = center (x, dim); # center also promotes integer to double for next line
+---
+>     x = center(x, dim);
+>      # center also promotes integer to double for next line

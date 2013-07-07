@@ -1,0 +1,280 @@
+
+ada_pcg.m,0
+
+adendotd.m,72
+function Ad = Adendotd(dense, d, sparAd, Ablk, blkstart)Adendotd9,253
+
+Amul.m,48
+function y = Amul(At,dense,x,transp)Amul8,236
+
+asmDxq.m,53
+function [y,t] = asmDxq(d, x, K, ddotx)asmDxq9,283
+
+blk2vec.m,41
+function x = blk2vec(X,nL)blk2vec7,131
+
+blkchol.m,76
+function [L.L, L.d, L.skip, L.add] = blkchol(L,X,pars,absd)blkchol27,1098
+
+bwblkslv.m,43
+function y = bwblkslv(L,b)bwblkslv15,540
+
+bwdpr1.m,42
+function y = bwdpr1(Lden, b)bwdpr19,282
+
+cellK.m,41
+function xcell = cellK(x,K)cellK11,396
+
+checkpars.m,55
+function pars = checkpars(pars,lponly)checkpars9,229
+
+Contents.m,0
+
+ddot.m,56
+function ddotX = ddot(d,X,blkstart, Xblkjc)ddot12,475
+
+deninfac.m,93
+function [Lden, Ld] = deninfac(symLden, L,dense,DAt, d, absd, qblkstart,pars)deninfac9,271
+
+dpr1fact.m,71
+function [Lden,Ld] = dpr1fact(x, d, Lsym, smult, maxu)dpr1fact18,645
+
+eigK.m,44
+function [lab,q,f] = eigK(x,K)eigK23,1087
+
+extractA.m,79
+function Apart = extractA(At,Ajc,blk0,blk1,blkstart,blkstart2)extractA18,610
+
+eyeK.m,32
+function x = eyeK(K)eyeK8,250
+
+feascpx.m,68
+function [At,b,c,K] = feascpx(m,nLP,qL,rL,nL,denfac)feascpx14,404
+
+feasreal.m,70
+function [At,b,c,K] = feasreal(m,nLP,qL,rL,nL,denfac)feasreal14,406
+
+findblks.m,71
+function Ablk = findblks(At,Ablkjc,blk0,blk1,blkstart)findblks14,422
+
+finsymbden.m,65
+function Lden = finsymbden(LAD,perm,dz,firstq)finsymbden13,521
+
+frameit.m,52
+function x = frameit(lab,frmq,frms,K)frameit9,171
+
+frompack.m,54
+function [At,c] = frompack(A,b,C,blk)frompack14,401
+
+fromsdpa.m,49
+function [At,b,c,K]=fromsdpa(fname)fromsdpa1,0
+
+fwblkslv.m,43
+function y = fwblkslv(L,b)fwblkslv15,549
+
+fwdpr1.m,43
+function y = fwdpr1(Lden, b)fwdpr110,285
+
+getada1.m,69
+function ADA = getada1(ADA, A,Ajc2,perm, d, blkstart)getada118,776
+
+getada2.m,56
+function ADA = getada2(ADA, DAt,Aord, K)getada212,348
+
+getada3.m,72
+function [ADA,absd] = getada3(ADA, A,Ajc1,Aord, udsqr,K)getada313,482
+
+getDAt.m,69
+function [DAtq, DAts] = getDAt(At,Ablk,colsel, d,ud,K)getDAt14,470
+
+getDAtm.m,65
+function DAt = getDAtm(A,Ablkjc,dense,DAtdenq,d,K)getDAtm9,270
+
+getdense.m,71
+function [dense,Adotdden] = getdense(At,Ablkjc,K,pars)getdense11,341
+
+getproblem.m,0
+
+getsymbada.m,75
+function SYMBADA = getsymbada(At,Ablkjc,DAt,psdblkstart)getsymbada11,316
+
+givensrot.m,50
+function y = givensrot(gjc,g,x,K)givensrot9,168
+
+incorder.m,63
+function [perm, dz] = incorder(At,Ajc1,ifirst)incorder17,581
+
+install_sedumi.m,0
+
+invcholfac.m,52
+function y = invcholfac(u,K, perm)invcholfac9,261
+
+iswnbr.m,60
+function [delta,h,alpha] = iswnbr(w,thetaSQR)iswnbr11,357
+
+loopPcg.m,87
+function [y,k, DAy] = loopPcg(L,Lden,At,dense,d, DAt,K, b,p,ssqrNew,...loopPcg22,783
+
+makereal.m,46
+function y = makereal(x,K,cpx)makereal9,257
+
+mat.m,32
+function X = mat(x,n)mat8,274
+
+maxstep.m,49
+function tp = maxstep(dx,x,auxx,K)maxstep8,218
+
+my_fprintf.m,50
+function my_fprintf(fid, varargin)my_fprintf1,0
+
+optstep.m,79
+function [x,y] = optstep(A,b,c, y0,y,d,v,dxmdz, K,L,symLden,...optstep10,307
+
+ordmmdmex.m,51
+function perm = ordmmdmex(adjncy)ordmmdmex10,278
+
+partitA.m,53
+function Ablkjc = partitA(At,blkstart)partitA9,257
+
+PopK.m,58
+function [y, ddotx, Dx, xTy] = PopK(d,x,K,lpq)PopK8,213
+
+postprocessSDP.m,76
+function [x,y,K]=postprocessSDP(newx,newy,prepinfo,newK)postprocessSDP1,0
+
+posttransfo.m,66
+function [xp,yp,K] = posttransfo(x,y,prep,K,pars)posttransfo1,0
+
+prelp.m,58
+function [A,b,c,lenx,lbounds] = prelp(pname)prelp24,798
+
+preprocessSDP.m,83
+function [newAt,newb,newc,newK,prepinfo]=preprocessSDP(At,b,c,K)preprocessSDP1,0
+
+pretransfo.m,80
+function [At,b,c,K,prep,origcoeff] = pretransfo(At,b,c,K,pars)pretransfo8,236
+
+psdeig.m,45
+function [lab,q] = psdeig(x,K)psdeig11,395
+
+psdfactor.m,53
+function [ux,ispos] = psdfactor(x,K)psdfactor8,197
+
+psdinvjmul.m,58
+function z = psdinvjmul(xlab,xfrm, y, K)psdinvjmul8,224
+
+psdjmul.m,41
+function y = psdmul(x,y, K)psdmul8,198
+
+psdscale.m,56
+function y = psdscale(ud,x,K [,transp])psdscale11,393
+
+qblkmul.m,50
+function y = qblkmul(mu,d,blkstart)qblkmul9,297
+
+qframeit.m,51
+function x = qframeit(lab,frmq,K)qframeit37,1495
+
+qinvjmul.m,52
+function y = qinvjmul(labx,frmx,b,K)qinvjmul8,212
+
+qjmul.m,38
+function z = qjmul(x,y,K)qjmul8,203
+
+qreshape.m,49
+function y = qreshape(x,flag, K)qreshape12,408
+
+quadadd.m,54
+function [zhi,zlo] = quadadd(xhi,xlo,y)quadadd9,257
+
+rotlorentz.m,46
+function c = rotlorentz(c,K)rotlorentz8,169
+
+sddir.m,68
+function [dx,dy,dz,dy0, err] = sddir(L,Lden,Lsd,pv,...sddir11,420
+
+sdfactor.m,83
+function Lsd = sdfactor(L,Lden, dense,DAt, d,v,y, At,c,K,R,y0,pars)sdfactor8,212
+
+sdinit.m,72
+function [d, v,vfrm,y,y0, R] = sdinit(At,b,c,dense,K,pars)sdinit8,231
+
+sdpa2vec.m,50
+function x = sdpa2vec(E,K,invperm)sdpa2vec9,362
+
+sdpasplit.m,58
+function [xir,xjc] = sdpasplit(xcol,maxnnz)sdpasplit1,0
+
+sedumi.m,54
+function [x,y,info] = sedumi(A,b,c,K,pars)sedumi1,0
+
+sortnnz.m,53
+function perm = sortnnz(At,Ajc1,Ajc2)sortnnz12,400
+
+sparbwslv.m,45
+function y = sparbwslv(L,b)sparbwslv16,597
+
+sparfwslv.m,52
+function y = sparfwslv(L,b, ysymb)sparfwslv19,686
+
+spars.m,37
+function sparsity=spars(x)spars1,0
+
+sqrtinv.m,45
+function y = sqrtinv(q,vlab,K)sqrtinv9,265
+
+statsK.m,36
+function K = statsK(K)statsK9,235
+
+stepdif.m,82
+function [t,rcdx] = stepdif(d,R,y0,x,y,z,dy0,dx,dy,dz,b,mint,tpmtd)stepdif8,235
+
+symbcholden.m,59
+function Lden = symbcholden(L,dense,DAt)symbcholden8,245
+
+symbchol.m,49
+function L = symbchol(X,cachsz)symbchol26,1032
+
+symfctmex.m,89
+function [L,perm,xsuper,split,tmpsiz] = symfctmex(adjncy, perm, cachsz)symfctmex14,530
+
+tdet.m,38
+function tdetx = tdet(x,K)tdet8,198
+
+triumtriu.m,46
+function y = triumtriu(r,u,K)triumtriu9,232
+
+trydif.m,65
+function [t,wr,w] = trydif(t,wrIN,wIN, x,z, pars,K)trydif9,258
+
+updtransfo.m,63
+function  [d,vfrm] = updtransfo(x,z,w, dIN,K)updtransfo9,252
+
+urotorder.m,70
+function [u,perm,gjc,g] = urotorder(u,K, maxu,permIN)urotorder8,223
+
+veccomplex.m,49
+function z = veccomplex(x,cpx,K)veccomplex4,83
+
+vec.m,30
+function x = vec(X)vec6,177
+
+vecsym.m,38
+function y = vecsym(x,K)vecsym8,220
+
+vectril.m,40
+function y = vectril(x,K)vectril9,213
+
+whichcpx.m,42
+function cpx = whichcpx(K)whichcpx9,218
+
+widelen.m,82
+function [t,wr,w] = widelen(xc,zc,y0, dx,dz,dy0,d2y0, maxt,pars,K)widelen12,423
+
+wrapPcg.m,90
+function [y,dx,k, r] = wrapPcg(L,Lden,At,dense,d, DAt,K, rb,rv,cgpars, y0)wrapPcg13,434
+
+wregion.m,0
+
+writesdp.m,49
+function writesdp(fname,A,b,c,K)writesdp26,681

@@ -1,0 +1,37 @@
+45,46c44,47
+< 
+< blockstart=K.l+K.f +sum(K.q)+[0;reshape(cumsum((K.s).^2),length(K.s),1)]+1;
+---
+>   blockstart = K.l + K.f + sum(K.q) + [0;
+>                                        reshape(cumsum((K.s) .^ 2), length( ...
+>                                                                     K.s),  ...
+>                                               1)] + 1;
+58c57,59
+<     blocksparsepattern=reshape(sparsepattern(blockstart(i):blockstart(i+1)-1),K.s(i),K.s(i));
+---
+>     blocksparsepattern = reshape(sparsepattern(blockstart(i): blockstart( ...
+>                                                                     i + 1) - 1),  ...
+>                                 K.s(i), K.s(i));
+81,85c80,82
+<         end
+<     end
+< end
+< 
+< 
+---
+>       endif
+>     endif
+>   endfor
+99c96,97
+<             newAt=[[At(1:op(2)+1:op(2)^2,:),sparse(op(2),size(newAt,2)-size(At,2))];newAt];
+---
+>         newAt = [[At(1: op(2) + 1: op(2) ^ 2, :), ...
+>                  sparse(op(2), size(newAt, 2) - size(At, 2))];newAt];
+104,107c102,103
+<     end
+< end
+< 
+< 
+---
+>     endswitch
+>   endfor

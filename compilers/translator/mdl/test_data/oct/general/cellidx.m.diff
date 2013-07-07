@@ -1,0 +1,6 @@
+83,84c74,75
+< 	  warning ("Duplicate signal name %s (%d,%d)\n",
+< 		   listvar{jdx}, jdx, idxvec(idx));
+---
+>           warning("Duplicate signal name %s (%d,%d)\n", listvar{jdx},  ...
+>                  jdx, idxvec(idx));

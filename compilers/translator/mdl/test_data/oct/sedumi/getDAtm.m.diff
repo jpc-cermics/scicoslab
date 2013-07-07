@@ -1,0 +1,12 @@
+45c43
+< end
+---
+>   endif
+47c45
+< if ~isempty(dense.q)
+---
+>   if !isempty(dense.q)
+49c47
+< end
+---
+>   endif

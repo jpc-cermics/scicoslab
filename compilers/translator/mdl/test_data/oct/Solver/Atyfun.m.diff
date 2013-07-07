@@ -1,0 +1,17 @@
+11,12c11
+< 
+<   function Q = Atyfun(blk,Avec,permA,isspAy,y);
+---
+> function Q=Atyfun(blk,Avec,permA,isspAy,y)
+18c17
+<      end
+---
+>     endif
+28,30c27,29
+<         end 
+<      end
+<   end 
+---
+>       endif
+>     endfor
+>   endif

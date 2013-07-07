@@ -1,0 +1,28 @@
+11,13c11
+< 
+<   function  [idense,isparse] = checkdense(A);
+< 
+---
+> function [idense, isparse]=checkdense(A)
+18,20c16,24
+< if (m >  500), nzratio = 0.20; end;
+< if (m > 1000), nzratio = 0.10; end;
+< if (m > 5000), nzratio = 0.05; end;
+---
+>   if (m > 500),
+>     nzratio = 0.20;
+>   endif;
+>   if (m > 1000),
+>     nzratio = 0.10;
+>   endif;
+>   if (m > 5000),
+>     nzratio = 0.05;
+>   endif;
+26,28c30,32
+<         end
+<         clear checking;
+<      end
+---
+>     endif
+>     clear('checking')
+>   endif

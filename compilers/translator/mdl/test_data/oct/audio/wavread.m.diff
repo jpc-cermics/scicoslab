@@ -1,0 +1,17 @@
+138c116
+<           error ("wavread: %d bits sample resolution is not supported with PCM",
+---
+>           error("wavread: %d bits sample resolution is not supported with PCM",  ...
+148c126
+<           error ("wavread: %d bits sample resolution is not supported with IEEE float",
+---
+>           error("wavread: %d bits sample resolution is not supported with IEEE float",  ...
+163c140,141
+<         if (fseek (fid, (param(1)-1) * channels * (bits_per_sample/8), "cof") < 0)
+---
+>         if (fseek(fid, (param(1) - 1) * channels * (bits_per_sample / 8),  ...
+>                  "cof") < 0)
+194c166
+<     error ("wavread: data in %s doesn't match the number of channels",
+---
+>     error("wavread: data in %s doesn't match the number of channels",  ...

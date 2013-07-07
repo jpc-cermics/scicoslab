@@ -1,0 +1,32 @@
+22,25c22,23
+<  
+<   function K = skron(blk,A,B); 
+< 
+<   if iscell(A) & ~ iscell(B)
+---
+> function K=skron(blk,A,B)
+>   if iscell(A) & !iscell(B)
+27c25
+<   end
+---
+>   endif
+35c33
+<         end     
+---
+>       endif
+38,39c36,37
+<         end
+<      end
+---
+>       endif
+>     endfor
+45c43
+<      end     
+---
+>     endif
+48,49c46,47
+<      end
+<   end
+---
+>     endif
+>   endif

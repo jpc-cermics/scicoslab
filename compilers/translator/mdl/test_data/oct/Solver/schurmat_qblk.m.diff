@@ -1,0 +1,62 @@
+12,16c12,17
+< 
+<    function [schur,UU,VV] = schurmat_qblk(blk,Avec,schur,UU,VV,p,dd,ee,xx);
+<    
+<    if (nargin == 9); options = 0; else; options = 1; end; 
+<       
+---
+> function [schur, UU, VV]=schurmat_qblk(blk,Avec,schur,UU,VV,p,dd,ee,xx)
+>   if (nargin == 9);
+>     options = 0;
+>   else 
+>     options = 1;
+>   endif;
+22c22
+<    end; 
+---
+>   endif;
+25,26c25,26
+<    if ~isempty(decolidx); 
+<       s = 1 + [0 cumsum(pblk{2})];
+---
+>   if !isempty(decolidx);
+>     s = 1 + [0,cumsum(pblk{2})];
+33,34c33,34
+<          UU = [UU Ax(:,decolidx) Ae(:,decolidx)  Ad]; 
+<          VV = [VV Ae(:,decolidx) Ax(:,decolidx) -Ad]; 
+---
+>       UU = [UU,Ax(:, decolidx),Ae(:, decolidx),Ad];
+>       VV = [VV,Ae(:, decolidx),Ax(:, decolidx),-Ad];
+38,39c38,39
+<          UU = [UU Ae(:,decolidx)  Ad]; 
+<          VV = [VV Ae(:,decolidx) -Ad]; 
+---
+>       UU = [UU,Ae(:, decolidx),Ad];
+>       VV = [VV,Ae(:, decolidx),-Ad];
+42c42
+<       end
+---
+>     endif
+48,49c48,49
+<       end
+<    end
+---
+>     endif
+>   endif
+51c51
+<    if ~isempty(decolidx); 
+---
+>   if !isempty(decolidx);
+53,55c53,56
+<       tmp = (spdiags(sqrt(abs(ddsch(decolidx))),0,len,len)*Avec{p}(decolidx,:))'; 
+<       UU = [UU tmp]; 
+<       VV = [VV tmp*spdiags(sign(ddsch(decolidx)),0,len,len)]; 
+---
+>     tmp = (spdiags(sqrt(abs(ddsch(decolidx))), 0, len, len) * Avec{p}( ...
+>                                                                     decolidx, :))';
+>     UU = [UU,tmp];
+>     VV = [VV,tmp * spdiags(sign(ddsch(decolidx)), 0, len, len)];
+57c58
+<    end  
+---
+>   endif

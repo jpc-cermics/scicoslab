@@ -1,0 +1,5 @@
+91,92c86
+< 	  dgt1 = ceil (log10 (max (max (abs (real (x(:)))),
+< 				   max (abs (imag (x(:))))))) + 2;
+---
+>           dgt1 = ceil(log10(max(max(abs(real(x(:)))), max(abs(imag(x(:))))))) + 2;

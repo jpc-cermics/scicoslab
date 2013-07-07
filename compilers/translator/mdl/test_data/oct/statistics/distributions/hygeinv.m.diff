@@ -1,0 +1,21 @@
+52,53c46,48
+< 
+<   if (isa (x, "single") || isa (t, "single") || isa (m, "single") || isa (n, "single"))
+---
+>   if (isa(x, "single") || isa(t, "single") || isa(m, "single") || isa( ...
+>                                                                     n,  ...
+>                                                                     "single"))
+58,61c53,55
+< 
+<   ok = ((t >= 0) & (m >= 0) & (n > 0) & (m <= t) & (n <= t) &
+<         (t == fix (t)) & (m == fix (m)) & (n == fix (n)));
+< 
+---
+>   ok = ((t >= 0) & (m >= 0) & (n > 0) & (m <= t) & (n <= t) & (t == fix(t)) & (m == fix( ...
+>                                                                     m)) & (n == fix( ...
+>                                                                     n)));
+65c59,60
+<       inv(x == 0) = 0;  # Hack to return correct value for start of distribution
+---
+>       inv(x == 0) = 0;
+>        # Hack to return correct value for start of distribution

@@ -1,0 +1,16 @@
+9,12c9,12
+< 
+<   function trXZ = blktrace(blk,X,Z); 
+< 
+<   if (nargin == 3); options = 1; end;   
+---
+> function trXZ=blktrace(blk,X,Z)
+>   if (nargin == 3);
+>     options = 1;
+>   endif;
+20,21c20,21
+<       end
+<   end
+---
+>     endif
+>   endfor

@@ -1,0 +1,50 @@
+48,49c46,47
+< end
+< if ~isstruct(K)
+---
+>   endif
+>   if !isstruct(K)
+51c49
+< end
+---
+>   endif
+56c54
+< end
+---
+>   endif
+60c58
+< end
+---
+>   endif
+68,69c66,67
+<     end
+< end
+---
+>     endfor
+>   endif
+74,75c72,73
+<     end
+< end
+---
+>     endfor
+>   endif
+80c78
+<     if ~isfield(K,'rsdpN')
+---
+>     if !isfield(K, 'rsdpN')
+84c82
+<         end
+---
+>       endfor
+92c90
+<         end
+---
+>       endfor
+99,101c97,99
+<         end
+<     end
+< end
+---
+>       endfor
+>     endif
+>   endif

@@ -1,0 +1,72 @@
+9,11c9,10
+< 
+< function [x,y] = optstep(A,b,c, y0,y,d,v,dxmdz, K,L,symLden,...
+<     dense,Ablkjc,Aord,ADA,DAt, feasratio, R,pars)
+---
+> function [x, y]=optstep(A,b,c,y0,y,d,v,dxmdz,K,L,symLden,dense,Ablkjc,Aord, ...
+>                        ADA,DAt,feasratio,R,pars)
+53c51
+<     end
+---
+>     endif
+66c64,66
+<     [ADA,absd] = getada3(ADA, A,Ablkjc(:,3),Aord,invcholfac(d.u,K, d.perm),K);
+---
+>     [ADA,absd] = getada3(ADA, A, Ablkjc(:, 3), Aord, invcholfac(d.u,  ...
+>                                                                K, d.perm),  ...
+>                         K);
+71c71
+<     clear ADA;
+---
+>     clear('ADA')
+75c75,76
+<     [Lden,L.d] = deninfac(symLden, L,dense,DAt,d,absd,K.qblkstart,pars.chol);
+---
+>     [Lden,L.d] = deninfac(symLden, L, dense, DAt, d, absd, K.qblkstart,  ...
+>                          pars.chol);
+79,80c80,81
+<     [psi,dx,err.kcg,err.b] = wrapPcg(L,Lden,A,dense,d, DAt,K,...
+<         (-x0) * b,v, pars.cg,pars.eps / pars.cg.restol);
+---
+>     [psi,dx,err.kcg,err.b] = wrapPcg(L, Lden, A, dense, d, DAt, K, (-x0) * b,  ...
+>                                     v, pars.cg, pars.eps / pars.cg.restol);
+85,86c86,87
+<     if (min(x) < 0.0) | ...
+<             (norm(err.b,inf) > 5 * max(max(y0,1e-10 * x0) * R.maxb, y0 * R.maxRb))
+---
+>     if (min(x) < 0.0) | (norm(err.b, inf) > 5 * max(max(y0, 1e-10 * x0) * R.maxb,  ...
+>                                                    y0 * R.maxRb))
+99,100c100,101
+<         dy = wrapPcg(L,Lden,A,dense,d, DAt,K,...
+<             zeros(length(b),1),rhs, pars.cg,pars.eps / pars.cg.restol);
+---
+>       dy = wrapPcg(L, Lden, A, dense, d, DAt, K, zeros(length(b), 1),  ...
+>                   rhs, pars.cg, pars.eps / pars.cg.restol);
+114,115c115,120
+<         if (~isempty(lpNB) & (min(z(lpNB)) < 0.0)) | ...
+<                 normzB > 5 * max(1E-10 * (x0+(x0==0)) * norm(c), min(y0,1e-8) * norm(R.c))
+---
+>       if (!isempty(lpNB) & (min(z(lpNB)) < 0.0)) | normzB > 5 * max(1E-10 * (x0 + (x0 == 0)) * norm( ...
+>                                                                     c),  ...
+>                                                                    min( ...
+>                                                                     y0,  ...
+>                                                                     1e-8) * norm( ...
+>                                                                     R.c))
+118c123
+<         end
+---
+>       endif
+123c128
+<             end
+---
+>         endif
+127,128c132,133
+<         end
+<     end
+---
+>       endif
+>     endif
+134c139
+< end
+---
+>   endif

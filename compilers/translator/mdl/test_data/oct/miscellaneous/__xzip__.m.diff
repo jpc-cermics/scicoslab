@@ -1,0 +1,42 @@
+32,35c30
+< 
+< function entries = __xzip__ (commandname, extension, 
+<                              commandtemplate, files, outdir)
+< 
+---
+> function entries=__xzip__(commandname,extension,commandtemplate,files,outdir)
+61,62c51,53
+<       files (cellfun (@(x) length(x) > length(extension) 
+<          && strcmp (x((end - length(extension) + 1):end), extension), 
+---
+>       files(cellfun(@(x) length(x) > length(extension) && strcmp(x((end - length( ...
+>                                                                     extension) + 1): end),  ...
+>                                                                 extension),  ...
+77,78c62,64
+<           compressed_files = cellfun(
+<                @(x) fullfile (outdir, sprintf ("%s.%s", x, extension)), 
+---
+>           compressed_files = cellfun(@(x) fullfile(outdir, sprintf("%s.%s",  ...
+>                                                                   x,  ...
+>                                                                   extension)),  ...
+81,82c67,68
+<           movefile (cellfun(@(x) sprintf ("%s.%s", x, extension), f, 
+<                             "UniformOutput", false), cwd);
+---
+>           movefile(cellfun(@(x) sprintf("%s.%s", x, extension), f, "UniformOutput",  ...
+>                           false), cwd);
+84,85c70
+< 
+<           compressed_files  = cellfun(@(x) sprintf ("%s.%s", x, extension), 
+---
+>           compressed_files = cellfun(@(x) sprintf("%s.%s", x, extension),  ...
+93,94c77
+<         error ("%s command failed with exit status = %d",
+<                commandname, status);
+---
+>         error("%s command failed with exit status = %d", commandname, status);
+116,117c97
+<   f = cellfun (@(x, y) sprintf ("%s%s", x, y), f, ext,
+<                "UniformOutput", false); 
+---
+>   f = cellfun(@(x,y) sprintf("%s%s", x, y), f, ext, "UniformOutput", false);

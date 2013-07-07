@@ -1,0 +1,30 @@
+85,86c76,78
+<     if (ischar(arg) && (strcmp (arg, "x") || strcmp (arg, "y") || 
+< 			strcmp (arg, "z")))
+---
+>     if (ischar(arg) && (strcmp(arg, "x") || strcmp(arg, "y") || strcmp( ...
+>                                                                     arg,  ...
+>                                                                     "z")))
+209,210c193,195
+<       sticks = strvcat (datestr (ticks(1:end-1) - ticks(1) + startdate, form),
+< 			datestr (ticks(end) - ticks(1) + startdate, form));
+---
+>       sticks = strvcat(datestr(ticks(1: end - 1) - ticks(1) + startdate,  ...
+>                               form), datestr(ticks(end) - ticks(1) + startdate,  ...
+>                                             form));
+212,213c197,198
+<       sticks = strvcat (datestr (ticks(1:end-1), form), 
+< 			datestr (ticks(end), form));
+---
+>       sticks = strvcat(datestr(ticks(1: end - 1), form), datestr(ticks(end),  ...
+>                                                                 form));
+229c212
+<       set (gca(), strcat (ax, "ticklabel"), sticks, strcat (ax, "lim"), 
+---
+>       set(gca(), strcat(ax, "ticklabel"), sticks, strcat(ax, "lim"),  ...
+236,237c219,220
+<       set (gca(), strcat (ax, "tick"), ticks, strcat (ax, "ticklabel"), sticks,
+< 	   strcat (ax, "lim"), [min(ticks), max(ticks)]);
+---
+>       set(gca(), strcat(ax, "tick"), ticks, strcat(ax, "ticklabel"),  ...
+>          sticks, strcat(ax, "lim"), [min(ticks),max(ticks)]);

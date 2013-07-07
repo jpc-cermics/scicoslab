@@ -1,0 +1,4 @@
+41c37
+<   elseif (! any (strcmpi (outtype, {"string" "struct"})))
+---
+>   elseif (!any(strcmpi(outtype, {"string","struct"})))

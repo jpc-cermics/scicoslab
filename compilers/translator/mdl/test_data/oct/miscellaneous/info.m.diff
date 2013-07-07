@@ -1,0 +1,22 @@
+25,43c23
+< 
+<   printf ("\n\
+<   Additional information about GNU Octave is available at\n\
+<   http://www.octave.org\n\
+< \n\
+<   Descriptions of mailing lists devoted to Octave are available at\n\
+<   http://www.octave.org/archive.html\n\
+< \n\
+<   You may also find some information in the Octave Wiki at\n\
+<   http://wiki.octave.org\n\
+< \n\
+<   Additional functionality can be enabled by using packages from\n\
+<   the Octave Forge project, which may be found at\n\
+<   http://octave.sourceforge.net\n\
+< \n\
+<   Report bugs to <bug@octave.org> (but first, please read\n\
+<   http://www.octave.org/bugs.html to learn how to write a helpful report)\n\
+< \n");
+< 
+---
+>   printf("\nAdditional information about GNU Octave is available at\nhttp://www.octave.org\n\nDescriptions of mailing lists devoted to Octave are available at\nhttp://www.octave.org/archive.html\n\nYou may also find some information in the Octave Wiki at\nhttp://wiki.octave.org\n\nAdditional functionality can be enabled by using packages from\nthe Octave Forge project, which may be found at\nhttp://octave.sourceforge.net\n\nReport bugs to <bug@octave.org> (but first, please read\nhttp://www.octave.org/bugs.html to learn how to write a helpful report)\n\n");

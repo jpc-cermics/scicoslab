@@ -1,0 +1,12 @@
+11,13c11
+< 
+<   function AX = AXfun(blk,Avec,permA,X);
+< 
+---
+> function AX=AXfun(blk,Avec,permA,X)
+25,26c23,24
+<      end
+<   end
+---
+>     endif
+>   endfor

@@ -1,0 +1,9 @@
+45c42
+< if spars(Ablks)==1 | spars(Alpq)==1 | (~isempty(DAt.q) & spars(DAt.q)==1)
+---
+>   if spars(Ablks) == 1 | spars(Alpq) == 1 | (!isempty(DAt.q) & spars(DAt.q) == 1)
+49,50c46
+< end
+< 
+---
+>   endif

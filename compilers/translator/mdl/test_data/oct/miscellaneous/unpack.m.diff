@@ -1,0 +1,67 @@
+59c52
+<       if (any (strcmpi ({".gz" ".Z" ".bz2" ".bz"}, ext)))
+---
+>       if (any(strcmpi({".gz",".Z",".bz2",".bz"}, ext)))
+97c85
+<       files = {files{:} tmpfiles{:}};
+---
+>       files = {files{:},tmpfiles{:}};
+122,123c107
+<     commandlist.gz = {"gzip -d -v -r \"%s\"", ...
+< 		      "gzip -d -r \"%s\"", ...
+---
+>     commandlist.gz = {"gzip -d -v -r \"%s\"","gzip -d -r \"%s\"",
+126,127c110
+<     commandlist.bz2 = {"bzip2 -d -v \"%s\"", ...
+< 		       "bzip2 -d \"%s\"", ...
+---
+>     commandlist.bz2 = {"bzip2 -d -v \"%s\"","bzip2 -d \"%s\"",
+130,135c113,116
+<     commandlist.tar = {"tar xvf \"%s\"", ...
+< 		       "tar xf \"%s\"", ...
+< 		       @__parse_tar__, false};
+<     commandlist.targz = {"gzip -d -c \"%s\" | tar xvf -", ...
+< 			 "gzip -d -c \"%s\" | tar xf -", ...
+< 			 @__parse_tar__, false};
+---
+>     commandlist.tar = {"tar xvf \"%s\"","tar xf \"%s\"",@__parse_tar__,false};
+>     commandlist.targz = {"gzip -d -c \"%s\" | tar xvf -",
+>                          "gzip -d -c \"%s\" | tar xf -",@__parse_tar__,
+>                          false};
+137,139c118,120
+<     commandlist.tarbz2 = {"bzip2 -d -c \"%s\" | tar xvf -", ...
+< 			  "bzip2 -d -c \"%s\" | tar xf -", ...
+< 			  @__parse_tar__, false};
+---
+>     commandlist.tarbz2 = {"bzip2 -d -c \"%s\" | tar xvf -",
+>                           "bzip2 -d -c \"%s\" | tar xf -",@__parse_tar__,
+>                           false};
+143,145c124
+<     commandlist.zip = {"unzip \"%s\"", ...
+< 		       "unzip -q \"%s\"", ...
+< 		       @__parse_zip__, false};
+---
+>     commandlist.zip = {"unzip \"%s\"","unzip -q \"%s\"",@__parse_zip__,false};
+187,188c160,161
+<     error ("unpack: unarchiving program exited with status: %d\n%s",
+< 	   status, output);
+---
+>     error("unpack: unarchiving program exited with status: %d\n%s", status,  ...
+>          output);
+203,204c174
+< 	error ("unpack: unable to move files to \"%s\": %s",
+< 	       directory, msg);
+---
+>         error("unpack: unable to move files to \"%s\": %s", directory, msg);
+243,244c205,206
+<       warning ("unpack:parsing",
+< 	       "Unable to parse line (gzip missing colon):\n%s", output{i});
+---
+>       warning("unpack:parsing", "Unable to parse line (gzip missing colon):\n%s",  ...
+>              output{i});
+250,251c212,213
+< 	warning ("unpack:parsing",
+< 		 "Unable to parse line (gzip missing with):\n%s", output{i});
+---
+>         warning("unpack:parsing", "Unable to parse line (gzip missing with):\n%s",  ...
+>                output{i});

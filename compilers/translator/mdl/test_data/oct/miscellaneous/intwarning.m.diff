@@ -1,0 +1,14 @@
+106,109c103,105
+< 	if (strcmp ("Octave:int-convert-nan") || 
+< 	    strcmp ("Octave:int-convert-non-int-val") || 
+< 	    strcmp ("Octave:int-convert-overflow") ||
+< 	    strcmp ("Octave:int-cmath-overflow"))
+---
+>         if (strcmp("Octave:int-convert-nan") || strcmp("Octave:int-convert-non-int-val") || strcmp( ...
+>                                                                     "Octave:int-convert-overflow") || strcmp( ...
+>                                                                     "Octave:int-cmath-overflow"))
+126,127c121
+<   fprintf ("The state of warning \"%s\" is \"%s\"\n", 
+< 	   s, warning ("query", s).state);
+---
+>   fprintf("The state of warning \"%s\" is \"%s\"\n", s, warning("query", s).state);

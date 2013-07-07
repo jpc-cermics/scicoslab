@@ -1,0 +1,12 @@
+50,51c43
+<     if (!(isscalar (dim) && dim == fix (dim))
+<         || !(1 <= dim && dim <= nd))
+---
+>     if (!(isscalar(dim) && dim == fix(dim)) || !(1 <= dim && dim <= nd))
+77,78c68,70
+<         y (xi (runs (i) + [0:(len(i)-1)]) + floor (runs (i) ./ sz(1))
+<            * sz(1)) = eq_el(runs(i)) + (len(i) - 1) / 2;
+---
+>         y(xi(runs(i) + [0: (len(i) - 1)]) + floor(runs(i)  ./ sz(1)) * sz(1)) = eq_el( ...
+>                                                                     runs(i)) + (len( ...
+>                                                                     i) - 1) / 2;

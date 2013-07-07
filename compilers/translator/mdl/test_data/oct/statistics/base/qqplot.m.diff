@@ -1,0 +1,13 @@
+68,69c62,64
+<     if (   exist (invname = sprintf ("%sinv", dist))
+<         || exist (invname = sprintf ("%s_inv", dist)))
+---
+>     if (exist(invname = sprintf("%sinv", dist)) || exist(invname = sprintf( ...
+>                                                                     "%s_inv",  ...
+>                                                                     dist)))
+89,90c83,84
+<     q_label = sprintf ("%s with parameter(s) %g%s",
+<                         func2str (f),        varargin{1}, tmp);
+---
+>     q_label = sprintf("%s with parameter(s) %g%s", func2str(f), varargin{1},  ...
+>                      tmp);

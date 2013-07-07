@@ -1,0 +1,5 @@
+64,65c63
+< 
+< function varargout = structfun (fun, s, varargin);
+---
+> function varargout=structfun(fun,s,varargin)

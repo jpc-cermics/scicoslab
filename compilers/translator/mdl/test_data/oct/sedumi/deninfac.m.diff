@@ -1,0 +1,29 @@
+48c46
+<     if ~isfield(pars,'maxuden')
+---
+>     if !isfield(pars, 'maxuden')
+50,51c48,49
+<     end
+< end
+---
+>     endif
+>   endif
+60,61c58,60
+<     Ad = [dense.A(:,1:i1-1), DAt.denq, dense.A(:,i2:end), dense.A(:,i1:i2-1)];
+<     smult = [d.l(dense.cols(1:dense.l)); ones(length(dense.q),1); ...
+---
+>     Ad = [dense.A(:, 1: i1 - 1),DAt.denq,dense.A(:, i2: end), ...
+>          dense.A(:, i1: i2 - 1)];
+>     smult = [d.l(dense.cols(1: dense.l));ones(length(dense.q), 1);
+68c67
+<     clear Ad;
+---
+>     clear('Ad')
+84c83
+< end
+---
+>   endif
+94c93
+< end
+---
+>   endif

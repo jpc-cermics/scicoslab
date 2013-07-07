@@ -1,0 +1,85 @@
+14,15c14
+< 
+<    function [X0,y0,Z0] = infeaspt(blk,Avec,C,b,options,scalefac);
+---
+> function [X0, y0, Z0]=infeaspt(blk,Avec,C,b,options,scalefac)
+17,23c16,34
+<    if (nargin < 5); options = 1; end;
+<    if (options == 1); scalefac = []; end;
+<    if (options == 2) & (nargin < 6); scalefac = 1000; end;
+<    if (scalefac <= 0); error('scalefac must a positive number'); end;
+< %%
+<    if ~iscell(Avec); Avec = {Avec}; end;
+<    if ~iscell(C);  C = {C}; end;
+---
+>   if (nargin < 5);
+>     options = 1;
+>   endif;
+>   if (options == 1);
+>     scalefac = [];
+>   endif;
+>   if (options == 2) & (nargin < 6);
+>     scalefac = 1000;
+>   endif;
+>   if (scalefac <= 0);
+>     error('scalefac must a positive number');
+>   endif;
+>    %%
+>   if !iscell(Avec);
+>     Avec = {Avec};
+>   endif;
+>   if !iscell(C);
+>     C = {C};
+>   endif;
+25c36
+<    if all(size(Avec) == [size(blk,1) m]); 
+---
+>   if all(size(Avec) == [size(blk, 1),m]);
+30,31c41,42
+<          end
+<       end
+---
+>       endif
+>     endfor
+35,36c46,47
+<       end
+<    end; 
+---
+>     endif
+>   endif;
+51,52c62,63
+<             s = [0 cumsum(blktmp)];
+<             t = [0 cumsum(blktmp.*(blktmp+1)/2)];
+---
+>         s = [0,cumsum(blktmp)];
+>         t = [0,cumsum(blktmp  .* (blktmp + 1) / 2)];
+60,62c71,75
+<                X0{p}(pos,pos) = max(sqrt(ni),max(b2./normAni)*ni/sqrt(2)) *speye(ni);
+<                Z0{p}(pos,pos) = max(sqrt(ni),max([normAni, normCni])/sqrt(ni)) *speye(ni);
+<             end
+---
+>           X0{p}(pos, pos) = max(sqrt(ni), max(b2  ./ normAni) * ni / sqrt(2)) * speye( ...
+>                                                                     ni);
+>           Z0{p}(pos, pos) = max(sqrt(ni), max([normAni,normCni]) / sqrt(ni)) * speye( ...
+>                                                                     ni);
+>         endfor
+64c77
+<             s = 1+[0 cumsum(blktmp)];
+---
+>         s = 1 + [0,cumsum(blktmp)];
+85c98
+<          end;
+---
+>       endif;
+91c104
+<             s = 1+[0 cumsum(blktmp)];
+---
+>         s = 1 + [0,cumsum(blktmp)];
+105,107c118,120
+<          end;
+<       end;
+<    end;
+---
+>       endif;
+>     endif;
+>   endfor;
