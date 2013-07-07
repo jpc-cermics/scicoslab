@@ -197,8 +197,7 @@ let print_workspace ppf workspace =
         } ->
         data_string in
 
-    Format.fprintf ppf "%a"
-      print_scicoslab_value (Sv workspace_line) in
+    Format.fprintf ppf "%a" print_matlab_script workspace_line in
 
   let rec pr_workspace_items ppf = function
     | [] -> ()

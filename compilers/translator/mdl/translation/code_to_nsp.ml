@@ -159,7 +159,7 @@ let print_workspace ppf workspace =
           workspace_code_source = code;
         } ->
         begin match code with
-        | Code_source_string code -> code
+        | Code_source_string code -> code 
         | Code_source_file fname ->
           Printf.sprintf "load %S;" fname
         end
@@ -168,7 +168,7 @@ let print_workspace ppf workspace =
           workspace_code_source = code;
         } ->
         begin match code with
-        | Code_source_string code -> code
+        | Code_source_string code -> code 
         | Code_source_file fname ->
           Printf.sprintf "load %S;" fname
         end
@@ -183,7 +183,7 @@ let print_workspace ppf workspace =
         } ->
         data_string in
 
-    Format.fprintf ppf "%a" print_scicoslab_value (Sv workspace_line) in
+    Format.fprintf ppf "%a" print_matlab_script workspace_line in
 
   let rec pr_workspace_items ppf = function
     | [] -> ()
