@@ -229,7 +229,7 @@ and print_command ppf command =
   | Switch ( expression,  case_list ) ->
       fprintf ppf "@[<v>@[<v 2>switch %a@,%a@]@,%s@]"
         print_expression expression print_case_list case_list 
-	(translate_close_block_to_target "endfor")
+	(translate_close_block_to_target "endswitch")
   | IfCommand ( if_command) -> print_if_command ppf if_command
   | LoopCommand ( loop_command ) -> print_loop_command ppf loop_command;
   | JumpCommand ( jump_command ) -> print_jump_command ppf jump_command;
