@@ -1,6 +1,0 @@
-69,71c65
-< 
-<   if (   ! (isnumeric (x) || islogical (x))
-<       || ! (isnumeric (y) || islogical (y)))
----
->   if (!(isnumeric(x) || islogical(x)) || !(isnumeric(y) || islogical(y)))

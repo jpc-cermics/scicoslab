@@ -1,7 +1,0 @@
-69,71c65,66
-< 
-<   if (! (isvector (x) && isvector (y) && length (x) == length (y))
-<       && ! size_equal (x, y))
----
->   if (!(isvector(x) && isvector(y) && length(x) == length(y)) && !size_equal( ...
->                                                                     x, y))

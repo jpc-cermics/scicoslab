@@ -1,7 +1,0 @@
-45,46c39,41
-<   if (isvector (xi) && isvector (yi) && isvector (zi)
-<       && (numel (xi) != numel (yi) || numel (xi) != numel (zi)))
----
->   if (isvector(xi) && isvector(yi) && isvector(zi) && (numel(xi) != numel(yi) || numel( ...
->                                                                     xi) != numel( ...
->                                                                     zi)))

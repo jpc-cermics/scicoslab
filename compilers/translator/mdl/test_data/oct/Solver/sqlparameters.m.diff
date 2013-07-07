@@ -1,4 +1,0 @@
-32c31
-<    OPTIONS.expon          = [1 1]; 
----
-> OPTIONS.expon = [1,1];

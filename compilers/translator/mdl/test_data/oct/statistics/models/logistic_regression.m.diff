@@ -1,7 +1,0 @@
-86,88c82,83
-< 
-< function [theta, beta, dev, dl, d2l, p] = logistic_regression (y, x, print, theta, beta)
-< 
----
-> function [theta, beta, dev, dl, d2l, p]=logistic_regression(y,x,print,theta, ...
->                                                            beta)

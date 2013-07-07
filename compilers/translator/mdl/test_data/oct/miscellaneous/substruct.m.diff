@@ -1,9 +1,0 @@
-50c46,47
-< 	  error ("substruct: for type == %s, subs must be a character string", t);
----
->           error("substruct: for type == %s, subs must be a character string",  ...
->                t);
-53c50
-< 	error ("substruct: for type == %s, subs must be a cell array or \":\"",
----
->         error("substruct: for type == %s, subs must be a cell array or \":\"",  ...

@@ -1,6 +1,0 @@
-63,65c61
-< 
-< function [varargout] = deal (varargin)
-< 
----
-> function varargout=deal(varargin)

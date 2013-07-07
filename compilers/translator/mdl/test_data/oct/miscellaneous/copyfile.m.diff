@@ -1,5 +1,0 @@
-90,91c78
-< 	while (!isempty (f1) && (length(p1) + length(f1{1}) + l2 < 
-< 				 max_cmd_line))
----
->         while (!isempty(f1) && (length(p1) + length(f1{1}) + l2 < max_cmd_line))

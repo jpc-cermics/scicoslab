@@ -1,6 +1,0 @@
-52,53c49,50
-< 
-<   Q = dblquad(@(y, z) inner (y, z, f, xa, xb, tol, quadf, varargin{:}),ya, yb, za, zb, tol);
----
->   Q = dblquad(@(y,z) inner(y, z, f, xa, xb, tol, quadf, varargin{:}),  ...
->              ya, yb, za, zb, tol);

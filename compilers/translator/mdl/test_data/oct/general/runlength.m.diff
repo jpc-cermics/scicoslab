@@ -1,4 +1,0 @@
-35c33
-<   count = diff ([0 idx]);
----
->   count = diff([0,idx]);

@@ -1,5 +1,0 @@
-71,72c63
-<     if (!(isscalar (dim) && dim == fix (dim))
-<         || !(1 <= dim && dim <= nd))
----
->     if (!(isscalar(dim) && dim == fix(dim)) || !(1 <= dim && dim <= nd))

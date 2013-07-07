@@ -1,5 +1,0 @@
-49,50c42
-<     if (! (isscalar (dim) && dim == round (dim)) && dim > 0 && 
-< 	dim < (nd + 1))
----
->     if (!(isscalar(dim) && dim == round(dim)) && dim > 0 && dim < (nd + 1))

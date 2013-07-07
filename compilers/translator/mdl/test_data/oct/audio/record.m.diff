@@ -1,8 +1,0 @@
-45,48c38,39
-< 
-<     cmd = sprintf ("dd if=/dev/dsp of=\"%s\" bs=%d count=%d",
-<                    file, sampling_rate, sec);
-< 
----
->     cmd = sprintf("dd if=/dev/dsp of=\"%s\" bs=%d count=%d", file, sampling_rate,  ...
->                  sec);

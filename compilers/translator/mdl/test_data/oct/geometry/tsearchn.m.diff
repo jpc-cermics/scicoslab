@@ -1,5 +1,0 @@
-81c75,76
-<   Beta = (P - ones (M,1) * T(end,:)) / (T(1:end-1,:) - ones(N,1) * T(end,:));
----
->   Beta = (P - ones(M, 1) * T(end, :)) / (T(1: end - 1, :) - ones(N, 1) * T( ...
->                                                                     end, :));

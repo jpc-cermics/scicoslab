@@ -1,6 +1,0 @@
-41,42c38,39
-<  end
-<  x = [(lab(1:lorN) + lab(lorN+1:end))/sqrt(2);...
----
->   endif
->   x = [(lab(1: lorN) + lab(lorN + 1: end)) / sqrt(2);

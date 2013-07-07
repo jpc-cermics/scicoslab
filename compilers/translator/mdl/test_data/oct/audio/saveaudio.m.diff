@@ -1,6 +1,0 @@
-77,78c68,69
-<   elseif (strcmp (ext, "mu") || strcmp (ext, "au")
-<           || strcmp (ext, "snd") || strcmp (ext, "ul"))
----
->   elseif (strcmp(ext, "mu") || strcmp(ext, "au") || strcmp(ext, "snd") || strcmp( ...
->                                                                     ext, "ul"))

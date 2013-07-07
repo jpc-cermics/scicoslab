@@ -1,9 +1,0 @@
-34,38c29,30
-< 
-<   persistent fnum_classes = {"double", "single", ...
-< 			     "uint8", "uint16", "uint32", "uint64", ...
-< 			     "int8", "int16", "int32", "int64"};
-< 
----
->   persistent fnum_classes={"double","single","uint8","uint16","uint32",
->                            "uint64","int8","int16","int32","int64"};

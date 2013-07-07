@@ -1,8 +1,0 @@
-48,51c41,42
-< 
-<       cmd = sprintf ("tar cvf %s -C %s %s", tarfile, root,
-< 		     sprintf (" %s", files{:}));
-< 
----
->       cmd = sprintf("tar cvf %s -C %s %s", tarfile, root, sprintf(" %s",  ...
->                                                                  files{:}));

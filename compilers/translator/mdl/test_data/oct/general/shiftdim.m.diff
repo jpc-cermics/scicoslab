@@ -1,4 +1,0 @@
-81c73
-<     y = permute (x, [n+1:ndims(x) 1:n]);
----
->     y = permute(x, [n + 1: ndims(x),1: n]);
