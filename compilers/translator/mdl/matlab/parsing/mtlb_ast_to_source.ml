@@ -100,7 +100,11 @@ let translate_comment_char_to_target id =
       assert false
 ;;
 
-let translate_not_op_to_target =
+(* need a fake argument here since the definition must 
+ * be selected at run time 
+ *)
+
+let translate_not_op_to_target _id =
   match Configuration.get_target_language () with
   | Mdl_configuration.ScicosLab
   | Mdl_configuration.Nsp  -> "~"
@@ -307,7 +311,8 @@ and print_oper_expr ppf oper_expr =
       fprintf ppf ("%a.%a") print_oper_expr oper_expr print_identifier identifier;
   | PrefixOpUnary ( string,  oper_expr ) ->
       (match string with
-      | "!" -> fprintf ppf "%s%a" translate_not_op_to_target print_oper_expr oper_expr
+      | "!" -> fprintf ppf "%s%a" (translate_not_op_to_target "!")
+	    print_oper_expr oper_expr
       | _   -> fprintf ppf "%s%a" string print_oper_expr oper_expr)
   | BinaryOp ( string,  oper_expr,  oper_expr1) ->
       fprintf ppf ("%a %s@, %a") print_oper_expr oper_expr string
