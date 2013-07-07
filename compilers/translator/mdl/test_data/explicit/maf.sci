@@ -818,7 +818,9 @@ tol = [ "auto"; "1e-3"; "auto"; "15000"; "0"; "FixedStepDiscrete"; "auto" ];
 maf = set_solver_parameters (maf, tol);
 wks = ...
       ["_final_simulation_time = 15000";
-      " //% DSPBuilder Start\nalt_dspbuilder_update_model(bdroot)\n //% DSPBuilder End"];
+      " //% DSPBuilder Start";
+	"alt_dspbuilder_update_model(bdroot)";
+	" //% DSPBuilder End"];
 maf = set_model_workspace (maf, wks);
 
 maf = evaluate_model (maf, %scicos_context);

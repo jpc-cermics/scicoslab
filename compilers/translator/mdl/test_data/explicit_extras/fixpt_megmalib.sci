@@ -5795,8 +5795,7 @@ function scsm = subsystem_7 ()
 	"y = rad1 * sin(ang);";
 	"xx = zeros(2, ntic);";
 	"yy = xx;";
-	"for ";
-	"  i = 1: ntic";
+	"for i = 1: ntic";
 	"  xx([1,2], i) = [rad1;rad2] * cos(2 * %pi / ntic * i);";
 	"  yy([1,2], i) = [rad1;rad2] * sin(2 * %pi / ntic * i);";
 	"end";
@@ -5854,8 +5853,7 @@ function scsm = subsystem_7 ()
 	"y = rad1 * sin(ang);";
 	"xx = zeros(2, ntic);";
 	"yy = xx;";
-	"for ";
-	"  i = 1: ntic";
+	"for i = 1: ntic";
 	"  xx([1,2], i) = [rad1;rad2] * cos(2 * %pi / ntic * i);";
 	"  yy([1,2], i) = [rad1;rad2] * sin(2 * %pi / ntic * i);";
 	"end";

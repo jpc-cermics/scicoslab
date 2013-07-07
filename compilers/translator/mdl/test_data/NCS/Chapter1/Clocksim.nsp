@@ -742,7 +742,10 @@ tol = [ "1e-6"; "1e-3"; "auto"; "1000"; "0"; "ode5"; "auto" ];
 Clocksim = set_solver_parameters (Clocksim, tol);
 wks = ...
       ["_final_simulation_time = 1000";
-      " // Data\nplength = 0.2485 // length in meters\ndampcoef = 0.01 // damping coefficient \ng = 9.8"];
+      " // Data";
+	"plength = 0.2485 // length in meters";
+	"dampcoef = 0.01 // damping coefficient ";
+	"g = 9.8"];
 Clocksim = set_model_workspace (Clocksim, wks);
 
 Clocksim = evaluate_model (Clocksim); // %scicos_context);

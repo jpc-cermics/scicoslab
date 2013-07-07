@@ -340,7 +340,10 @@ tol = [ "auto"; "1e-3"; "auto"; "30"; "0"; "ode45"; "0.1" ];
 SpringMass_Control2 = set_solver_parameters (SpringMass_Control2, tol);
 wks = ...
       ["_final_simulation_time = 30";
-      "K = 20;\nD = 2;\nM = 10;\nGain = 0"];
+      "K = 20;";
+	"D = 2;";
+	"M = 10;";
+	"Gain = 0"];
 SpringMass_Control2 = set_model_workspace (SpringMass_Control2, wks);
 
 SpringMass_Control2 = evaluate_model (SpringMass_Control2, %scicos_context);

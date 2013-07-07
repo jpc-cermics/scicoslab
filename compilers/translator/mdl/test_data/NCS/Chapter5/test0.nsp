@@ -421,7 +421,9 @@ tol = [ "auto"; "1e-3"; "auto"; "1000"; "0"; "ode45"; "0.01" ];
 test0 = set_solver_parameters (test0, tol);
 wks = ...
       ["_final_simulation_time = 1000";
-      "deltat1 = 0.01;\nomega = 10;\nzeta = sqrt(2) / 2"];
+      "deltat1 = 0.01;";
+	"omega = 10;";
+	"zeta = sqrt(2) / 2"];
 test0 = set_model_workspace (test0, wks);
 
 test0 = evaluate_model (test0); // %scicos_context);

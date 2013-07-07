@@ -203,7 +203,17 @@ tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "ode45"; "0.1" ];
 PD_Control = set_solver_parameters (PD_Control, tol);
 wks = ...
       ["_final_simulation_time = 20";
-      " // Model Parameters:\nm = 10;\nKspring = 1000;\ndamp = 20;\nSamp_Time = 0.01;\n // State Space A Matrix Values:\na = Kspring / m;\nb = damp / m;\n // Gains:\nP = 1;\nD = 0.2"];
+      " // Model Parameters:";
+	"m = 10;";
+	"Kspring = 1000;";
+	"damp = 20;";
+	"Samp_Time = 0.01;";
+	" // State Space A Matrix Values:";
+	"a = Kspring / m;";
+	"b = damp / m;";
+	" // Gains:";
+	"P = 1;";
+	"D = 0.2"];
 PD_Control = set_model_workspace (PD_Control, wks);
 
 PD_Control = evaluate_model (PD_Control, %scicos_context);

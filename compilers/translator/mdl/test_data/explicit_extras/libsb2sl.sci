@@ -13221,8 +13221,7 @@ function scsm = subsystem_73 ()
 	" // Set up for sfun_lookupnd input";
 	"bpSizes = zeros(1, NINP + 1);";
 	"bpSizes(1) = length(in1BrkPoints);";
-	"for ";
-	"  i = 1: NINP, // NINP is 1 for 2D, 2 for 3D, etc.";
+	"for i = 1: NINP, // NINP is 1 for 2D, 2 for 3D, etc.";
 	"  bpDataNext = eval([''in'',num2str(i + 1),''BrkPoints(:)'']);";
 	"  bpSizes(i + 1) = length(bpDataNext);";
 	"end";

@@ -1008,7 +1008,21 @@ tol = [ "auto"; "1e-5"; "auto"; "3600"; "0"; "ode23t"; "72" ];
 sldemo_foucault_vr = set_solver_parameters (sldemo_foucault_vr, tol);
 wks = ...
       ["_final_simulation_time = 3600";
-      " //SLDEMO_FOUCAULT_DATA\n //\n // Contains initialization data for the foucault pendulum model\n //\n // See also: SLDEMO_FOUCAULT, SLDEMO_FOUCAULT, SLDEMO_FOUCAULT_ANIMATE\ng = 9.83; // acceleration of gravity (m/sec^2)\nL = 67; // pendulum length (m)\ninitial_x = 8; // initial x coordinate (m)\ninitial_y = 0; // initial y coordinate (m)\ninitial_xdot = 0; // initial x velocity (m/sec)\ninitial_ydot = 0; // initial y velocity (m/sec)\nOmega = 2 * %pi / 86400;\n // Earth''s angular velocity of rotation about its axis (rad/sec)\n // In contrast to original demo slemo_foucault, \n // lambda is here defined directly in the model"];
+      " //SLDEMO_FOUCAULT_DATA";
+	" //";
+	" // Contains initialization data for the foucault pendulum model";
+	" //";
+	" // See also: SLDEMO_FOUCAULT, SLDEMO_FOUCAULT, SLDEMO_FOUCAULT_ANIMATE";
+	"g = 9.83; // acceleration of gravity (m/sec^2)";
+	"L = 67; // pendulum length (m)";
+	"initial_x = 8; // initial x coordinate (m)";
+	"initial_y = 0; // initial y coordinate (m)";
+	"initial_xdot = 0; // initial x velocity (m/sec)";
+	"initial_ydot = 0; // initial y velocity (m/sec)";
+	"Omega = 2 * %pi / 86400;";
+	" // Earth''s angular velocity of rotation about its axis (rad/sec)";
+	" // In contrast to original demo slemo_foucault, ";
+	" // lambda is here defined directly in the model"];
 sldemo_foucault_vr = set_model_workspace (sldemo_foucault_vr, wks);
 
 sldemo_foucault_vr = evaluate_model (sldemo_foucault_vr, %scicos_context);

@@ -452,7 +452,17 @@ tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_lct_fixpt_params = set_solver_parameters (sldemo_lct_fixpt_params, tol);
 wks = ...
       ["_final_simulation_time = 10.0";
-      "load(''sldemo_lct_data.mat'')\nKinline = 2;\nKcs = 2;\nKmyFixpt = Simulink.Parameter;\nKmyFixpt.Value = 2;\nKmyFixpt.DataType = ''myFixpt'';\nKmyFixpt.CoderInfo.StorageClass = ''ExportedGlobal'';\nKuint8 = Simulink.Parameter;\nKuint8.Value = 2;\nKuint8.DataType = ''uint8'';\nKuint8.CoderInfo.StorageClass = ''ExportedGlobal''"];
+      "load(''sldemo_lct_data.mat'')";
+	"Kinline = 2;";
+	"Kcs = 2;";
+	"KmyFixpt = Simulink.Parameter;";
+	"KmyFixpt.Value = 2;";
+	"KmyFixpt.DataType = ''myFixpt'';";
+	"KmyFixpt.CoderInfo.StorageClass = ''ExportedGlobal'';";
+	"Kuint8 = Simulink.Parameter;";
+	"Kuint8.Value = 2;";
+	"Kuint8.DataType = ''uint8'';";
+	"Kuint8.CoderInfo.StorageClass = ''ExportedGlobal''"];
 sldemo_lct_fixpt_params = set_model_workspace (sldemo_lct_fixpt_params, wks);
 
 sldemo_lct_fixpt_params = evaluate_model (sldemo_lct_fixpt_params, %scicos_context);

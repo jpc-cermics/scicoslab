@@ -9,8 +9,7 @@ n = 2. ^ n;
 p = omegalow * n;
 z = sqrt(2) * p;
 A = diag(-p);
-for 
-  i = 1: numoctaves - 1
+for i = 1: numoctaves - 1
   A = A + diag(p(i: $ - 1) - z(i: $ - 1), -i);
 end
 B = (z - p)';

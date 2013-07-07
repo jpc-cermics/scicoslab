@@ -228,8 +228,15 @@ tol = [ "auto"; "1e-3"; "auto"; "22"; "0"; "ode2"; "auto" ];
 sldemo_tableplot = set_solver_parameters (sldemo_tableplot, tol);
 wks = ...
       ["_final_simulation_time = 22";
-      "load(''sldemo_tableplot_data'')\ntabfig = figure;\nhda = daexplr;\nset(hda, ''position'', [6,458,1077,544]);\nset(tabfig, ''Position'', [550,415,674,510]);";
-      "mh = get_param(''sldemo_tableplot'', ''object'');\nluth = get_param(''sldemo_tableplot/2-D Lookup Table'', ''object'');\nhda.view(mh);\nhda.view(luth)"];
+      "load(''sldemo_tableplot_data'')";
+	"tabfig = figure;";
+	"hda = daexplr;";
+	"set(hda, ''position'', [6,458,1077,544]);";
+	"set(tabfig, ''Position'', [550,415,674,510]);";
+      "mh = get_param(''sldemo_tableplot'', ''object'');";
+	"luth = get_param(''sldemo_tableplot/2-D Lookup Table'', ''object'');";
+	"hda.view(mh);";
+	"hda.view(luth)"];
 sldemo_tableplot = set_model_workspace (sldemo_tableplot, wks);
 
 sldemo_tableplot = evaluate_model (sldemo_tableplot); // %scicos_context);

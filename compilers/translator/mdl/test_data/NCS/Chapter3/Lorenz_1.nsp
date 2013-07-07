@@ -666,7 +666,9 @@ tol = [ "auto"; "1e-6"; "auto"; "100"; "0"; "ode45"; "1" ];
 Lorenz1 = set_solver_parameters (Lorenz1, tol);
 wks = ...
       ["_final_simulation_time = 100";
-      "Sigma = 10;\nRho = 28;\nBeta = 8 / 3"];
+      "Sigma = 10;";
+	"Rho = 28;";
+	"Beta = 8 / 3"];
 Lorenz1 = set_model_workspace (Lorenz1, wks);
 
 Lorenz1 = evaluate_model (Lorenz1); // %scicos_context);

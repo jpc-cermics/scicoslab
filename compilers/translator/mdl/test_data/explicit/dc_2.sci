@@ -3224,7 +3224,11 @@ tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode45"; "1 / (2 * Fc)" ];
 dc_2 = set_solver_parameters (dc_2, tol);
 wks = ...
       ["_final_simulation_time = %inf";
-      "Fc = 890e6;\nFsym = 20e6;\nFrame = 128;\nD = 8;\nRRC_Delay = 8;"];
+      "Fc = 890e6;";
+	"Fsym = 20e6;";
+	"Frame = 128;";
+	"D = 8;";
+	"RRC_Delay = 8;"];
 dc_2 = set_model_workspace (dc_2, wks);
 
 dc_2 = evaluate_model (dc_2, %scicos_context);

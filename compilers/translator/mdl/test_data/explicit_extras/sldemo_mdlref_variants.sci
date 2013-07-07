@@ -320,7 +320,9 @@ tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_mdlref_variants = set_solver_parameters (sldemo_mdlref_variants, tol);
 wks = ...
       ["_final_simulation_time = 10.0";
-      "V_NONLINEAR_CONTROLLER = Simulink.Variant(''CTRL==1'')\nV_SECOND_ORDER_CONTROLLER = Simulink.Variant(''CTRL==2'')\nCTRL = 1"];
+      "V_NONLINEAR_CONTROLLER = Simulink.Variant(''CTRL==1'')";
+	"V_SECOND_ORDER_CONTROLLER = Simulink.Variant(''CTRL==2'')";
+	"CTRL = 1"];
 sldemo_mdlref_variants = set_model_workspace (sldemo_mdlref_variants, wks);
 
 sldemo_mdlref_variants = evaluate_model (sldemo_mdlref_variants, %scicos_context);

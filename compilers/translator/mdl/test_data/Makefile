@@ -108,7 +108,12 @@ mdl_implicit_list:
 mdi_list:
 	ls *.mdi > $@
 
-compile: compile-matlab
+compile: compile-matlab compile-mdl compile-oct 
+
+compile-oct:
+	cd oct; $(MAKE)
+
+compile-mdl:
 	@for dir in $(TEST_SUBDIRS); do \
 	  for file in `ls $$dir/*.mdl`; do \
 	    $(MAKE) $$dir/$$(basename $${file} .mdl).sci \
@@ -138,6 +143,7 @@ cosify:
 clean::
 	$(RM) mdl_list mdi_list && \
 	$(RM) mdl_implicit_list mdl_explicit_list
+	cd oct; $(MAKE) clean 
 
 clean-all::
 	@for dir in $(TEST_SUBDIRS); do \
@@ -146,6 +152,7 @@ clean-all::
 	for dir in $(MTLB_SUBDIRS); do \
 	  $(RM) $$dir/*.sci $$dir/*.nsp; \
 	done
+	@cd oct; $(MAKE) clean-all
 
 .SUFFIXES:
 .SUFFIXES: .mdl .m .sci .nsp .cosf

@@ -610,7 +610,12 @@ sldemo_hydrod = set_final_time (sldemo_hydrod, "0.1");
 tol = [ "1e-6"; "1e-3"; "auto"; "0.1"; "0"; "ode45"; "auto" ];
 sldemo_hydrod = set_solver_parameters (sldemo_hydrod, tol);
 wks = ...
-      [" // Load the initial conditions and initialization data\n // Using the same MAT file as \n // sldemo_hydcyl.mdl \n // sldemo_hydcyl4.mdl\n // sldemo_hydrod.mdl\nload(''sldemo_hydcyl_data'')";
+      [" // Load the initial conditions and initialization data";
+	" // Using the same MAT file as ";
+	" // sldemo_hydcyl.mdl ";
+	" // sldemo_hydcyl4.mdl";
+	" // sldemo_hydrod.mdl";
+	"load(''sldemo_hydcyl_data'')";
       "_final_simulation_time = 0.1"];
 sldemo_hydrod = set_model_workspace (sldemo_hydrod, wks);
 

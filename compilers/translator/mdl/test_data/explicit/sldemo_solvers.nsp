@@ -352,7 +352,17 @@ sldemo_solvers = set_final_time (sldemo_solvers, "86400");
 tol = [ "auto"; "1e-6"; "auto"; "86400"; "0"; "ode23s"; "auto" ];
 sldemo_solvers = set_solver_parameters (sldemo_solvers, tol);
 wks = ...
-      ["g = 9.83; // acceleration of gravity (m/sec^2)\nL = 67; // pendulum length (m)\ninitial_x = L / 100; // initial x coordinate (m)\ninitial_y = 0; // initial y coordinate (m)\ninitial_xdot = 0; // initial x velocity (m/sec)\ninitial_ydot = 0; // initial y velocity (m/sec)\nOmega = 2 * %pi / 86400;\n // Earth''s angular velocity of rotation about its axis (rad/sec)\nlambda = 49 / 180 * %pi; // latitude in (rad)\nTotalEnergy = 1 / 2 * (initial_xdot ^ 2 + initial_ydot ^ 2) + g * (L - sqrt( ...\n                                                                    L ^ 2 - initial_x ^ 2 - initial_y ^ 2))";
+      ["g = 9.83; // acceleration of gravity (m/sec^2)";
+	"L = 67; // pendulum length (m)";
+	"initial_x = L / 100; // initial x coordinate (m)";
+	"initial_y = 0; // initial y coordinate (m)";
+	"initial_xdot = 0; // initial x velocity (m/sec)";
+	"initial_ydot = 0; // initial y velocity (m/sec)";
+	"Omega = 2 * %pi / 86400;";
+	" // Earth''s angular velocity of rotation about its axis (rad/sec)";
+	"lambda = 49 / 180 * %pi; // latitude in (rad)";
+	"TotalEnergy = 1 / 2 * (initial_xdot ^ 2 + initial_ydot ^ 2) + g * (L - sqrt( ...";
+	"                                                                    L ^ 2 - initial_x ^ 2 - initial_y ^ 2))";
       "_final_simulation_time = 86400"];
 sldemo_solvers = set_model_workspace (sldemo_solvers, wks);
 

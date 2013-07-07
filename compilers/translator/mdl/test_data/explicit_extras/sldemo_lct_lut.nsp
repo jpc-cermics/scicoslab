@@ -633,7 +633,8 @@ tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_lct_lut = set_solver_parameters (sldemo_lct_lut, tol);
 wks = ...
       ["_final_simulation_time = 20";
-      "LUT3D = single(reshape([1: 4 * 5 * 6], [4,5,6]));\nLUT4D = single(reshape([1: 4 * 5 * 6 * 2], [4,5,6,2]))"];
+      "LUT3D = single(reshape([1: 4 * 5 * 6], [4,5,6]));";
+	"LUT4D = single(reshape([1: 4 * 5 * 6 * 2], [4,5,6,2]))"];
 sldemo_lct_lut = set_model_workspace (sldemo_lct_lut, wks);
 
 sldemo_lct_lut = evaluate_model (sldemo_lct_lut); // %scicos_context);

@@ -166,7 +166,14 @@ tol = [ "auto"; "1e-3"; "auto"; "1000"; "0"; "VariableStepDiscrete"; "auto" ];
 Discrete_Digital_Noise1 = set_solver_parameters (Discrete_Digital_Noise1, tol);
 wks = ...
       ["_final_simulation_time = 1000";
-      "deltat1 = 0.01;\nomega = 10;\nzeta = sqrt(2) / 2;\nA = [0,1;-omega ^ 2,-2 * zeta * omega];\nBSBT = [0,0;0,omega ^ 4];\nP1 = [0.0030,0.4333;0.4333,86.8229];\n[Phi1,Dummy] = c2d_ncs(A, BSBT, deltat1);\nGamma1 = chol(P1)'';"];
+      "deltat1 = 0.01;";
+	"omega = 10;";
+	"zeta = sqrt(2) / 2;";
+	"A = [0,1;-omega ^ 2,-2 * zeta * omega];";
+	"BSBT = [0,0;0,omega ^ 4];";
+	"P1 = [0.0030,0.4333;0.4333,86.8229];";
+	"[Phi1,Dummy] = c2d_ncs(A, BSBT, deltat1);";
+	"Gamma1 = chol(P1)'';"];
 Discrete_Digital_Noise1 = set_model_workspace (Discrete_Digital_Noise1, wks);
 
 Discrete_Digital_Noise1 = evaluate_model (Discrete_Digital_Noise1); // %scicos_context);

@@ -666,7 +666,8 @@ MovingObject = set_final_time (MovingObject, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
 MovingObject = set_solver_parameters (MovingObject, tol);
 wks = ...
-      ["AreaChangeFraction = 0.1;\nCentroidChangeFraction = 0.15;";
+      ["AreaChangeFraction = 0.1;";
+	"CentroidChangeFraction = 0.15;";
       "_final_simulation_time = %inf"];
 MovingObject = set_model_workspace (MovingObject, wks);
 

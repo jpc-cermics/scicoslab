@@ -912,7 +912,9 @@ IIRorder3 = set_solver_parameters (IIRorder3, tol);
 wks = ...
       ["_final_simulation_time = 255";
       "setup_iir3";
-      " //% DSPBuilder Start\nalt_dspbuilder_update_model(bdroot)\n //% DSPBuilder End"];
+      " //% DSPBuilder Start";
+	"alt_dspbuilder_update_model(bdroot)";
+	" //% DSPBuilder End"];
 IIRorder3 = set_model_workspace (IIRorder3, wks);
 
 IIRorder3 = evaluate_model (IIRorder3, %scicos_context);

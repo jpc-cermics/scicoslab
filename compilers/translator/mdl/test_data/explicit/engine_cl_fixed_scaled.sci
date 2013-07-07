@@ -2171,7 +2171,10 @@ engine_cl_fixed_scaled = set_solver_parameters (engine_cl_fixed_scaled, tol);
 wks = ...
       ["DataTag0";
       "_final_simulation_time = 15";
-      "Kp = 0.0061;\nKi = 0.0131;\nKd = 4.4078e-004;\nN = 10.3005"];
+      "Kp = 0.0061;";
+	"Ki = 0.0131;";
+	"Kd = 4.4078e-004;";
+	"N = 10.3005"];
 engine_cl_fixed_scaled = set_model_workspace (engine_cl_fixed_scaled, wks);
 
 engine_cl_fixed_scaled = evaluate_model (engine_cl_fixed_scaled, %scicos_context);

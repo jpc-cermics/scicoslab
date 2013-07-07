@@ -388,7 +388,10 @@ tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 fxpdemo_lookup_shared_param = set_solver_parameters (fxpdemo_lookup_shared_param, tol);
 wks = ...
       ["_final_simulation_time = 10.0";
-      "tabledata = Simulink.Parameter;\ntabledata.CoderInfo.StorageClass = ''ExportedGlobal'';\ntabledata.DataType = ''fixdt(0,8,6)'';\ntabledata.Value = sin(linspace(0, %pi, 10));"];
+      "tabledata = Simulink.Parameter;";
+	"tabledata.CoderInfo.StorageClass = ''ExportedGlobal'';";
+	"tabledata.DataType = ''fixdt(0,8,6)'';";
+	"tabledata.Value = sin(linspace(0, %pi, 10));"];
 fxpdemo_lookup_shared_param = set_model_workspace (fxpdemo_lookup_shared_param, wks);
 
 fxpdemo_lookup_shared_param = evaluate_model (fxpdemo_lookup_shared_param); // %scicos_context);

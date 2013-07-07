@@ -350,7 +350,9 @@ tol = [ "auto"; "1e-3"; "auto"; "1000"; "0"; "ode5"; "0.01" ];
 Continuous_Digital_Noise = set_solver_parameters (Continuous_Digital_Noise, tol);
 wks = ...
       ["_final_simulation_time = 1000";
-      "deltat1 = 0.01\nomega = 10;\nzeta = sqrt(2) / 2"];
+      "deltat1 = 0.01";
+	"omega = 10;";
+	"zeta = sqrt(2) / 2"];
 Continuous_Digital_Noise = set_model_workspace (Continuous_Digital_Noise, wks);
 
 Continuous_Digital_Noise = evaluate_model (Continuous_Digital_Noise, %scicos_context);

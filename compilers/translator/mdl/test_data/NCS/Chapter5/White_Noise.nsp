@@ -608,7 +608,9 @@ tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode3"; "auto" ];
 White_Noise = set_solver_parameters (White_Noise, tol);
 wks = ...
       ["_final_simulation_time = 10";
-      "samptime = 0.005;\nomega = 10;\nzeta = sqrt(2) / 2;"];
+      "samptime = 0.005;";
+	"omega = 10;";
+	"zeta = sqrt(2) / 2;"];
 White_Noise = set_model_workspace (White_Noise, wks);
 
 White_Noise = evaluate_model (White_Noise); // %scicos_context);

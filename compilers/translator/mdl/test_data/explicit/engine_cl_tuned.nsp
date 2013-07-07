@@ -1648,7 +1648,10 @@ engine_cl_tuned = set_solver_parameters (engine_cl_tuned, tol);
 wks = ...
       ["DataTag0";
       "_final_simulation_time = 15";
-      "Kp = 0.0055;\nKi = 0.0131;\nKd = 3.3894e-004;\nN = 9.9135"];
+      "Kp = 0.0055;";
+	"Ki = 0.0131;";
+	"Kd = 3.3894e-004;";
+	"N = 9.9135"];
 engine_cl_tuned = set_model_workspace (engine_cl_tuned, wks);
 
 engine_cl_tuned = evaluate_model (engine_cl_tuned); // %scicos_context);
