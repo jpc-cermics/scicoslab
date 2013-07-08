@@ -198,10 +198,25 @@ let get_software_name () = conf.software_name;;
 let get_software_version () = conf.software_version;;
 let get_interface_version () = conf.interface_version;;
 
-let set_source_file fname = conf.source_file <- fname;;
+let set_source_file fname =
+  conf.source_file <- fname;
+  let tgt_file = conf.target_file in
+  if fname = tgt_file && tgt_file <> "-" then
+    fatal_error
+      (Printf.sprintf "target file \"%s\" would overwrite source file \"%s\""
+         tgt_file fname)
+;;
+
 let get_source_file () = conf.source_file;;
 
-let set_target_file fname = conf.target_file <- fname;;
+let set_target_file fname =
+  conf.target_file <- fname;
+  let src_file = conf.source_file in
+  if fname = src_file && src_file <> "-" then
+    fatal_error
+      (Printf.sprintf "target file \"%s\" would overwrite source file \"%s\""
+         fname src_file)
+;;
 let get_target_file () = conf.target_file;;
 
 let set_matlab_source_file fname = conf.matlab_source_file <- fname;;
