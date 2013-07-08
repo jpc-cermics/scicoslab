@@ -39,6 +39,7 @@ let translate_to_target id =
 
 let close_block_dict_fun = function
   | "endfor" -> "end"
+  | "endif" -> "end"
   | "endwhile" -> "end"
   | "endswitch" -> "end"
   | "end_try_catch" -> "end"
