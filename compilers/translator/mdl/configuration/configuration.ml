@@ -52,6 +52,7 @@ let interface_source_file_suffix = ".mdi"
 and interface_compiled_file_suffix = ".mdio"
 and implementation_source_file_suffix = ".mdl"
 and matlab_source_file_suffix = ".m"
+and octave_source_file_suffix = ".oct"
 and simulink_expression_source_file_suffix = ".sime"
 and implementation_compiled_file_suffix = ".mdlo"
 ;;
@@ -106,12 +107,14 @@ let conf = {
   implementation_compiled_file_suffix = implementation_compiled_file_suffix;
 
   matlab_source_file_suffix = matlab_source_file_suffix;
+  octave_source_file_suffix = octave_source_file_suffix;
   simulink_expression_source_file_suffix = simulink_expression_source_file_suffix;
 
   source_file = builtin_source_file;
   target_file = builtin_target_file;
 
   matlab_source_file = builtin_source_file;
+  octave_source_file = builtin_source_file;
 
   target_language = builtin_target_language;
   target_language_source_file_suffix = target_suffix builtin_target_language;
@@ -222,6 +225,9 @@ let get_target_file () = conf.target_file;;
 let set_matlab_source_file fname = conf.matlab_source_file <- fname;;
 let get_matlab_source_file () = conf.matlab_source_file;;
 
+let set_octave_source_file fname = conf.octave_source_file <- fname;;
+let get_octave_source_file () = conf.octave_source_file;;
+
 let set_model_target_ident s = conf.model_target_ident <- s;;
 
 let get_mean_block_bindings () = conf.mean_block_bindings;;
@@ -263,6 +269,9 @@ let get_implementation_source_file_suffix () =
 let get_matlab_source_file_suffix () =
   conf.matlab_source_file_suffix
 ;;
+let get_octave_source_file_suffix () =
+  conf.octave_source_file_suffix
+;;
 let get_simulink_expression_source_file_suffix () =
   conf.simulink_expression_source_file_suffix
 ;;
@@ -301,6 +310,9 @@ let add_implementation_translated_file_suffix =
 let add_matlab_translated_file_suffix =
   add_target_language_source_file_suffix
 ;;
+let add_octave_translated_file_suffix =
+  add_target_language_source_file_suffix
+;;
 let add_simulink_expression_translated_file_suffix =
   add_target_language_source_file_suffix
 ;;
@@ -311,6 +323,8 @@ and is_implementation_source_file_name fname =
   Filename.check_suffix fname (get_implementation_source_file_suffix ())
 and is_matlab_source_file_name fname =
   Filename.check_suffix fname (get_matlab_source_file_suffix ())
+and is_octave_source_file_name fname =
+  Filename.check_suffix fname (get_octave_source_file_suffix ())
 and is_simulink_expression_source_file_name fname =
   Filename.check_suffix fname (get_simulink_expression_source_file_suffix ())
 and is_implementation_compiled_file_name fname =
@@ -370,6 +384,12 @@ let matlab_translated_file_name fname =
     add_matlab_translated_file_suffix
       (Filename.chop_suffix fname matlab_source_file_suffix) else
   failwith (Printf.sprintf "%s is not a valid matlab source file name" fname)
+;;
+let octave_translated_file_name fname =
+  if is_octave_source_file_name fname then
+    add_octave_translated_file_suffix
+      (Filename.chop_suffix fname octave_source_file_suffix) else
+  failwith (Printf.sprintf "%s is not a valid octave source file name" fname)
 ;;
 
 let simulink_expression_translated_file_name fname =
