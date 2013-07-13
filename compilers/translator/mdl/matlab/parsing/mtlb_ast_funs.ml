@@ -263,70 +263,127 @@ let exprsep_set_mfunction mfun exprsep =
       | _ -> None)
 ;;
 
-(* take a list of exprsep and returns a list of exprsep and an optional exprsep 
- * the new list of the sublist without exprsep of function kind and the optional 
- * exprsep is a function
- *) 
 
-let rec fct_extract_exprsep_list exprsep_list =
-  match exprsep_list with 
+(* UTILITY 3 *) 
+
+(* counts the EOF ended functions and the end ended functions *)
+
+let rec fct_count_exprs_list = function 
+ | [] -> (0,0)
+ | exprs :: exprs_l -> 
+  let (a,b) = fct_count_exprs exprs in
+  let (c,d) = fct_count_exprs_list exprs_l in
+  (a+c,b+d)
+
+and fct_count_exprs exprs = 
+  fct_count_exprs_desc exprs.Ast_node.ast_desc
+
+and  fct_count_exprs_desc = function
+  | [] -> (0,0)
+  | exprsep :: exprs ->
+      let (a,b)= fct_count_exprsep_desc exprsep.Ast_node.ast_desc in
+      let (c,d)= fct_count_exprs_desc exprs in
+      (a+c,b+d);
+
+and fct_count_exprsep_desc = function 
+ | Exprsep(expr,_) ->  fct_count_expr_desc expr.Ast_node.ast_desc 
+
+and fct_count_expr_desc = function 
+  | Command(c)  -> fct_count_command_desc c.Ast_node.ast_desc
+  | _ -> (0,0) 
+
+and fct_count_command_desc = function 
+   | MFunction(mfun) -> fct_count_mfunction_desc mfun.Ast_node.ast_desc
+   | _ -> (0,0)
+
+and fct_count_mfunction_desc = function 
+  | FunctionNoRet ( _ , body ) -> fct_count_body_desc body.Ast_node.ast_desc
+  | Function ( _ , _ , body ) ->  fct_count_body_desc body.Ast_node.ast_desc
+
+and fct_count_body_desc = function
+  | Body ( _ , opt_list , end_fun ) -> 
+      fct_count_opt_list_desc opt_list.Ast_node.ast_desc end_fun.Ast_node.ast_desc
+  | SimpleBody ( opt_list , end_fun ) ->
+     fct_count_opt_list_desc opt_list.Ast_node.ast_desc end_fun.Ast_node.ast_desc
+
+and fct_count_opt_list_desc opt_list end_fun =
+  let (a,b) = fct_count_exprs_list opt_list in
+  let (c,d) = fct_count_end_fun_desc end_fun in
+  (a+c,b+d)
+  
+and fct_count_end_fun_desc =function
+  | End_fun -> (0,1)
+  | Eof_fun -> (1,0)
+
+;;
+
+(* extract last function *)
+
+(* liste d'exprsep -> (list d'exprsep, option exprsep)  *) 
+
+let rec fct_extract_exprs_desc = function 
   | [] -> ([],None)
   | elt :: elts -> 
       if exprsep_is_mfunction elt then 
-	let (a,_) =  fct_extract_exprsep_list  elts in
+	let (a,_) =  fct_extract_exprs_desc  elts in
 	( a, Some elt)
       else
-	let (a,b) =  fct_extract_exprsep_list  elts in 
+	let (a,b) =  fct_extract_exprs_desc elts in 
 	(elt :: a, b) 
 ;;
 
-(* recoit une liste de exprs et renvoit deux listes de exprs *)
+(* une exprs_list -> (exprs_list, exprs_list with one exprsep) *) 
 
-let rec exprs_extract exprs_list =
-  match exprs_list with 
-  | [] ->  ([],None )
-  | elt::elts ->
-      let (a,b)= fct_extract_exprsep_list elt.Ast_node.ast_desc in
+let rec fct_extract_exprs_list  = function
+  | [] ->  ([],[])
+  | exprs :: exprs_l -> 
+      let (a,b)= fct_extract_exprs_desc exprs.Ast_node.ast_desc in
       match b with 
-      | Some x -> 
-	  ([{elt with Ast_node.ast_desc=a;}], Some x )
+      | Some elt -> 
+	  ([{exprs with Ast_node.ast_desc=a;}],[ {exprs with Ast_node.ast_desc=[elt]} ] )
       | None -> 
-          let (c,d) = (exprs_extract elts) in
-          ({elt with Ast_node.ast_desc=a;} :: c,d)
+          let (c,d) = fct_extract_exprs_list exprs_l  in
+          ({exprs with Ast_node.ast_desc=a;} :: c,d)
 ;;
+
+(* extract from function: fun -> (fun, exprsep_list ) *)
+
+let fct_extract_from_fun1 node = 
+  let opt_list = function_get_body_opt_list node in
+  let (a, b) = fct_extract_exprs_list opt_list.Ast_node.ast_desc  in 
+  (function_set_body_opt_list node a,b)
+;;
+
+(* exprsep -> ( [] ou [exprsep] , list exprsep )  *)
 
 let fct_extract_from_fun exprsep = 
   let mfun_opt = exprsep_get_mfunction exprsep in 
   match mfun_opt with 
-  | None -> None 
+  | None -> ([],[])
   | Some mfun -> 
-      let opt_list = function_get_body_opt_list mfun in 
-      let exprs_list = opt_list.Ast_node.ast_desc in 
-      let (new_exprs, exprsep_opt ) = exprs_extract exprs_list in
-      let new_mfun = function_set_body_opt_list mfun new_exprs in 
-      let new_exprsep = exprsep_set_mfunction new_mfun.Ast_node.ast_desc exprsep in 
-      Some ( new_exprsep, exprsep_opt) 
+      let (a,b) = fct_extract_from_fun1 mfun in
+      match exprsep_set_mfunction a.Ast_node.ast_desc exprsep with 
+      | None -> ( [], b)
+      | Some x -> ([x], b)
 ;;
 
-(* recursively extract nested function *)
+let rec fct_extract_r = function 
+  | [] -> ([],[])
+  | [exprsep] -> fct_extract_from_fun exprsep
+  | _ -> 
+      failwith "impossible" 
+;;
 
-(*
+let rec fct_extract exprs =
+  let (a,b) = fct_extract_exprs_list exprs in
+  match b with 
+  | [] -> a 
+  | [exprsep] -> 
+      let (c,d) = (fct_extract_r exprsep.Ast_node.ast_desc ) in
+      a @ [ { exprsep with  Ast_node.ast_desc=c ; }] @ (fct_extract d)
+  | _ -> failwith "impossible" 
+;;
 
-let rec fct_extract exprs_list =
-  let (a,b) = exprs_extract exprs_list in
-  a @ (fct_extract_r [] b)
-
-and fct_extract_r l fc =
-  match fc with 
-  | None -> l 
-  | Some exprsep -> 
-      match fct_extract_from_fun exprsep with 
-      | None -> l 
-      | Some ( new_exprsep, None)  ->
-	  [new_exprsep]
-      | Some ( new_exprsep, Some (_ ))   ->
-	  [new_exprsep]
-*)
 
 (*
  Local Variables:

@@ -132,26 +132,24 @@ let mk_expr_list  x =
 
 %%
 
-implementation_file : exprs1 EOF
+implementation_file : 
+  | exprs1 EOF
     {
      let exprs = List.rev $1 in
-(* XXX
-   let (a,b) = (fct_count_exprs_list exprs) in
-   if ( a > 1 && b = 0) then
-   Ast(fct_extract exprs)
-   else *)
-   mk (Ast(exprs))
+     let (a,b) = (fct_count_exprs_list exprs) in
+     if ( a > 1 && b = 0) then
+       mk (Ast(fct_extract exprs))
+     else 
+       mk (Ast(exprs))
     }
   | SPACE exprs1 EOF
     {
      let exprs = List.rev $2 in
-     (* XXXX
      let (a,b) = (fct_count_exprs_list exprs) in
      if ( a > 1 && b = 0) then
-       Ast(fct_extract exprs)
+       mk (Ast(fct_extract exprs))
      else
-        *)
-     mk (Ast(exprs))
+       mk (Ast(exprs))
    }
 
 /* block expressions
