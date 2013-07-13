@@ -3859,10 +3859,10 @@ function scsm = subsystem_5 ()
 	"                                                                 A, H,  ...";
 	"                                                                 X, P,  ...";
 	"                                                                 R, Q);";
-	"endif";
+	"end";
 	"if ~isempty(errmsg)";
 	"  error(errmsg);";
-	"endif";
+	"end";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag2] = add_block (scsm, blk);

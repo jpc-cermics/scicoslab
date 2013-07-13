@@ -745,7 +745,7 @@ wks = ...
 	"if ~exist(''omegalow'')";
 	"  omegalow = 1;";
 	"  numoctaves = 10;";
-	"endif";
+	"end";
 	" //  Set A,B, C and d values:";
 	"n = 0: numoctaves - 1;";
 	"n = 2. ^ n;";

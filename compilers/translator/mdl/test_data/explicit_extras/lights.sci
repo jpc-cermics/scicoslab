@@ -135,7 +135,7 @@ function scsm = subsystem_0 ()
 	"  c1 = [1,0,0];c2 = [0,0,0];";
 	"else ";
 	"  c1 = [0,0,0];c2 = [0,1,0];";
-	"endif";
+	"end";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);

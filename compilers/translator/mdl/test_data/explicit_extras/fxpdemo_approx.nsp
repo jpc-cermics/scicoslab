@@ -430,7 +430,7 @@ wks = ...
 	"  [xpow2,ypow2] = fixpt_look1_func_approx(funcStr, xmin, xmax, xdt, xscale,  ...";
 	"                                         ydt, yscale, rndMeth, errMax,  ...";
 	"                                         [], ''pow2'');";
-	"endif"];
+	"end"];
 fxpdemo_approx = set_model_workspace (fxpdemo_approx, wks);
 
 fxpdemo_approx = evaluate_model (fxpdemo_approx); // %scicos_context);

@@ -972,7 +972,7 @@ function scsm = subsystem_2 ()
    ctx = ...
          "if (exist(''P0'') == 0),";
 	"  P0 = [];";
-	"endif";
+	"end";
 	"[src,const] = sblibdrv(''AlgebraicExp'', ''constant'', SRC, P0);";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
@@ -1058,7 +1058,7 @@ function scsm = subsystem_2 ()
    ctx = ...
          "if (exist(''P0'') == 0),";
 	"  P0 = [];";
-	"endif";
+	"end";
 	"[src,const,map,ni,sign] = sblibdrv(''AlgebraicExp'', ''offset'', SRC, P0);";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
@@ -1085,7 +1085,7 @@ function scsm = subsystem_2 ()
    ctx = ...
          "if (exist(''P0'') == 0),";
 	"  P0 = [];";
-	"endif";
+	"end";
 	"[src,const,map,ni,sign] = sblibdrv(''AlgebraicExp'', ''powercu'', SRC, P0);";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
@@ -1112,7 +1112,7 @@ function scsm = subsystem_2 ()
    ctx = ...
          "if (exist(''P0'') == 0),";
 	"  P0 = [];";
-	"endif";
+	"end";
 	"[src,sign,map,ni,oper] = sblibdrv(''AlgebraicExp'', ''product'', SRC, P0);";
 	"set_param([gcb,''/Product''], ''Inputs'', oper);";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
@@ -1140,7 +1140,7 @@ function scsm = subsystem_2 ()
    ctx = ...
          "if (exist(''P0'') == 0),";
 	"  P0 = [];";
-	"endif";
+	"end";
 	"[src,const,map,ni] = sblibdrv(''AlgebraicExp'', ''reciprocal'', SRC, P0);";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
@@ -1167,7 +1167,7 @@ function scsm = subsystem_2 ()
    ctx = ...
          "if (exist(''P0'') == 0),";
 	"  P0 = [];";
-	"endif";
+	"end";
 	"[src,gain,map,ni] = sblibdrv(''AlgebraicExp'', ''scale'', SRC, P0);";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
@@ -1194,7 +1194,7 @@ function scsm = subsystem_2 ()
    ctx = ...
          "if (exist(''P0'') == 0),";
 	"  P0 = [];";
-	"endif";
+	"end";
 	"[src,map,ni,sign] = sblibdrv(''AlgebraicExp'', ''summation'', SRC, P0);";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
@@ -1857,7 +1857,7 @@ function scsm = subsystem_11 ()
 	"  in2BrkPoints = BrkPoints($, 2: $);";
 	"  outBrkPoints = BrkPoints(1: $ - 1, 2: $);";
 	"  [x,y] = sblibico(''bilinearInterp'');";
-	"endif";
+	"end";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag0] = add_block (scsm, blk);
@@ -8746,7 +8746,7 @@ function scsm = subsystem_14 ()
          "[A,B,C,D] = sblibdrv(''CmplxZP'', G, Xz, Wz, Xp, Wp, 0);";
 	"if (isempty(Y0)),";
 	"  Y0 = zeros(1, size(C, 1));";
-	"endif;";
+	"end;";
 	"X0 = C \ Y0;";
 	"[x,y] = sblibico(''gainDampsFreq'', ''cont'')";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
@@ -8779,7 +8779,7 @@ function scsm = subsystem_14 ()
          "[A,B,C,D] = zp2ss(Z, P, K);";
 	"if (isempty(Y0)),";
 	"  X0 = zeros(1, size(C, 1));";
-	"endif;";
+	"end;";
 	"X0 = C \ Y0;";
 	"[x,y] = sblibico(''gainZerosPoles'', ''cont'')";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
@@ -8854,11 +8854,11 @@ function scsm = subsystem_14 ()
    ctx = ...
          "if (isempty(NU)),";
 	"  NU = 1;";
-	"endif";
+	"end";
 	"[Ac,Bc,Cc,Dc] = sblibdrv(''NumDen'', NUM, DEN, NU);";
 	"if (isempty(Y0));";
 	"  Y0 = zeros(1, size(Cc, 1));";
-	"endif";
+	"end";
 	"X0 = Cc \ Y0(:);";
 	"[x,y] = sblibico(''numDenCoeffs'', ''cont'')";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
@@ -8892,7 +8892,7 @@ function scsm = subsystem_14 ()
    ctx = ...
          "if (exist(''X0'') == 0),";
 	"  X0 = [];";
-	"endif";
+	"end";
 	"[xi,xd] = sblibdrv(''pidControl'', I, D, TAU, X0);";
 	"[x,y] = sblibico(''pidControl'')";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
@@ -8959,10 +8959,10 @@ function scsm = subsystem_14 ()
    ctx = ...
          "if (~exist(''X0'', ''var'')),";
 	"  X0 = [];";
-	"endif";
+	"end";
 	"if isempty(X0),";
 	"  X0 = zeros(NX, 1);";
-	"endif";
+	"end";
 	"NX1 = NX + 1;";
 	"A = SYS(1: NX, 1: NX);";
 	"B = SYS(1: NX, NX1: $);";
@@ -9034,7 +9034,7 @@ function scsm = subsystem_14 ()
          "[A,B,C,D] = sblibdrv(''CmplxZP'', G, Xz, Wz, Xp, Wp, TS(1));";
 	"if (isempty(Y0)),";
 	"  Y0 = zeros(1, size(C, 1));";
-	"endif;";
+	"end;";
 	"X0 = C \ Y0;";
 	"[x,y] = sblibico(''gainDampsFreq'', ''disc'')";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
@@ -9069,7 +9069,7 @@ function scsm = subsystem_14 ()
          "[A,B,C,D] = zp2ss(Z, P, K);";
 	"if (isempty(Y0)),";
 	"  Y0 = zeros(1, size(C, 1));";
-	"endif;";
+	"end;";
 	"X0 = C \ Y0;";
 	"[x,y] = sblibico(''gainZerosPoles'', ''disc'')";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
@@ -9152,11 +9152,11 @@ function scsm = subsystem_14 ()
    ctx = ...
          "if (isempty(NU)),";
 	"  NU = 1;";
-	"endif";
+	"end";
 	"[Ad,Bd,Cd,Dd] = sblibdrv(''NumDen'', NUM, DEN, NU);";
 	"if (isempty(Y0));";
 	"  Y0 = zeros(1, size(Cd, 1));";
-	"endif";
+	"end";
 	"X0 = Cd \ Y0(:);";
 	"[x,y] = sblibico(''numDenCoeffs'', ''disc'')";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
@@ -9192,7 +9192,7 @@ function scsm = subsystem_14 ()
    ctx = ...
          "if (exist(''X0'') == 0),";
 	"  X0 = [];";
-	"endif";
+	"end";
 	"[xi,xd] = sblibdrv(''pidControl'', I, D, TAU, X0);";
 	"[x,y] = sblibico(''pidControl'')";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
@@ -9235,7 +9235,7 @@ function scsm = subsystem_14 ()
    ctx = ...
          "if (length(TS) == 1),";
 	"  TS(2) = 0;";
-	"endif";
+	"end";
 	"[x,y] = sblibico(''springMassDamper'')";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
@@ -9266,10 +9266,10 @@ function scsm = subsystem_14 ()
    ctx = ...
          "if (~exist(''X0'', ''var'')),";
 	"  X0 = [];";
-	"endif";
+	"end";
 	"if isempty(X0),";
 	"  X0 = zeros(NX, 1);";
-	"endif";
+	"end";
 	"NX1 = NX + 1;";
 	"A = SYS(1: NX, 1: NX);";
 	"B = SYS(1: NX, NX1: $);";
@@ -9303,7 +9303,7 @@ function scsm = subsystem_14 ()
    ctx = ...
          "if (isempty(Y0)),";
 	"  Y0 = 0;";
-	"endif;";
+	"end;";
 	"[k,m,no,X0] = sblibdrv(''dDelay'', TAU, Y0, TS);";
 	"[x,y] = sblibico(''timeDelay'')";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
@@ -10680,7 +10680,7 @@ function scsm = subsystem_54 ()
    ctx = ...
          "if (exist(''P0'') == 0),";
 	"  P0 = [];";
-	"endif";
+	"end";
 	"[src,stat,code,data,info] = sblibdrv(''LogicalExp'', SRC, P0);";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
@@ -10741,10 +10741,10 @@ function scsm = subsystem_54 ()
    ctx = ...
          "if (~exist(''X0'', ''var'')),";
 	"  X0 = [];";
-	"endif";
+	"end";
 	"if (isempty(X0)),";
 	"  X0 = zeros(NX, 1);";
-	"endif";
+	"end";
 	"[x,y] = sblibico(''shiftReg'')";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
@@ -11968,16 +11968,16 @@ function scsm = subsystem_64 ()
    ctx = ...
          "if (~exist(''constantName'', ''var'')),";
 	"  constantName = '''';";
-	"endif";
+	"end";
 	"if (isempty(constantName)),";
 	"  constantName = ''H'';";
-	"endif";
+	"end";
 	"if (~ischar(constantName)),";
 	"  constantName = char(constantName);";
-	"endif";
+	"end";
 	"if (any(size(constantValue) > 1)),";
 	"  constantValue = constantValue.'';constantValue = constantValue(:);";
-	"endif";
+	"end";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);
@@ -12007,7 +12007,7 @@ function scsm = subsystem_64 ()
 	"G = G.'';";
 	"if (nGCols != nARows)";
 	"  error(''Inner matrix dimensions must agree.'');";
-	"endif";
+	"end";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag0] = add_block (scsm, blk);
@@ -12036,7 +12036,7 @@ function scsm = subsystem_64 ()
 	"nBRows = dimMatrixB(1);nBCols = dimMatrixB(2);";
 	"if (nACols != nBRows)";
 	"  error(''Matrix dimensions must agree.'');";
-	"endif";
+	"end";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag1] = add_block (scsm, blk);
@@ -12065,7 +12065,7 @@ function scsm = subsystem_64 ()
 	"nBRows = dimMatrixB(1);nBCols = dimMatrixB(2);";
 	"if (nARows != nBCols)";
 	"  error(''Matrix dimensions must agree.'');";
-	"endif";
+	"end";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag2] = add_block (scsm, blk);
@@ -12117,7 +12117,7 @@ function scsm = subsystem_64 ()
 	"nBRows = dimMatrixB(1);nBCols = dimMatrixB(2);";
 	"if (nACols != nBRows)";
 	"  error(''Inner matrix dimensions must agree.'');";
-	"endif";
+	"end";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag4] = add_block (scsm, blk);
@@ -12146,7 +12146,7 @@ function scsm = subsystem_64 ()
 	"else ";
 	"  mapMatrix = [1: nACols;nACols * ones(nARows - 1, nACols)];";
 	"  mapIndices = cumsum(mapMatrix);";
-	"endif";
+	"end";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag5] = add_block (scsm, blk);
@@ -12176,7 +12176,7 @@ function scsm = subsystem_64 ()
 	"G = G.'';";
 	"if (nACols != nGRows)";
 	"  error(''Inner matrix dimensions must agree.'');";
-	"endif";
+	"end";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag6] = add_block (scsm, blk);
@@ -16811,7 +16811,7 @@ function scsm = subsystem_87 ()
    ctx = ...
          "if (LMT == 1),";
 	"  SAT = RATE * (sscanf(get_param(bdroot(gcs), ''StopTime''), ''%g'') + 1);";
-	"endif;";
+	"end;";
 	"start = sscanf(get_param(bdroot(gcs), ''StartTime''), ''%g'') + T0";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
@@ -16902,7 +16902,7 @@ function scsm = subsystem_87 ()
 	"else ";
 	"  PF(ind) = 1;period = 1.0  ./ PF;";
 	"  period(ind) = sscanf(get_param(bdroot(gcs), ''StopTime''), ''%g'') + 1;";
-	"endif";
+	"end";
 	"in1BrkPoints = [zeros(size(PW));PW];";
 	"outBrkPoints = [A;-A];";
 	"start = sscanf(get_param(bdroot(gcs), ''StartTime''), ''%g'') + T0;";
@@ -17329,7 +17329,7 @@ function scsm = subsystem_98 ()
          "[x,y] = sblibico(''dataStore'');";
 	"if (~exist(''RIND'', ''var'')),";
 	"  RIND = [];";
-	"endif";
+	"end";
 	"[inpWidth,inputMap] = sblibdrv(''DataStore'', NREG, RIND);";
 	"set_param([gcb,''/dsRead''], ''DataStoreName'', MLOC);";
 	"set_param([gcb,''/dsWrite''], ''DataStoreName'', MLOC)";
@@ -17363,7 +17363,7 @@ function scsm = subsystem_98 ()
          "[x,y] = sblibico(''dataStore'');";
 	"if (~exist(''RIND'', ''var'')),";
 	"  RIND = [];";
-	"endif";
+	"end";
 	"[inpWidth,inputMap] = sblibdrv(''DataStore'', NREG, RIND);";
 	"set_param([gcb,''/dsRead''], ''DataStoreName'', MLOC);";
 	"set_param([gcb,''/dsWrite''], ''DataStoreName'', MLOC)";
@@ -18309,7 +18309,7 @@ function scsm = subsystem_106 ()
    ctx = ...
          "if isempty(X0),";
 	"  X0 = 0;";
-	"endif";
+	"end";
 	"if isempty(BSPARA),";
 	"  set_param([gcb,''/BlockScriptCode''], ''FunctionName'', BSNAME, ''Parameters'',  ...";
 	"           cat(2, ''SIZES,X0''));";
@@ -18318,7 +18318,7 @@ function scsm = subsystem_106 ()
 	"  eval(cat(2, ''['', BSPARA, '']=deal(ARGS{:});''));";
 	"  set_param([gcb,''/BlockScriptCode''], ''FunctionName'', BSNAME, ''Parameters'',  ...";
 	"           cat(2, ''SIZES,'', BSPARA, '',X0''));";
-	"endif";
+	"end";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);
@@ -18350,7 +18350,7 @@ function scsm = subsystem_106 ()
    ctx = ...
          "if isempty(X0),";
 	"  X0 = 0;";
-	"endif";
+	"end";
 	"if isempty(BSPARA),";
 	"  set_param([gcb,''/BlockScriptCode''], ''FunctionName'', BSNAME, ''Parameters'',  ...";
 	"           cat(2, ''SIZES,X0''));";
@@ -18359,7 +18359,7 @@ function scsm = subsystem_106 ()
 	"  eval(cat(2, ''['', BSPARA, '']=deal(ARGS{:});''));";
 	"  set_param([gcb,''/BlockScriptCode''], ''FunctionName'', BSNAME, ''Parameters'',  ...";
 	"           cat(2, ''SIZES,'', BSPARA, '',X0''));";
-	"endif";
+	"end";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag0] = add_block (scsm, blk);

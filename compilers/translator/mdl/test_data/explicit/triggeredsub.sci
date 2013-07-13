@@ -475,13 +475,13 @@ function scsm = subsystem_0 ()
    ctx = ...
          "if strcmp(get_param(gcs, ''Open''), ''off'')";
 	"  open_system(gcs);";
-	"endif";
+	"end";
 	"f = get_param([gcs,''/Outputs''], ''Figure'');";
 	"if strcmp(sch, ''on''),";
 	"  ptr = ''fullcrosshair'';";
 	"else ";
 	"  ptr = ''arrow'';";
-	"endif";
+	"end";
 	"set(f, ''pointer'', ptr)";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);

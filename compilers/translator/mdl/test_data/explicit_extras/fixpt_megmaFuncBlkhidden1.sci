@@ -574,7 +574,7 @@ function scsm = subsystem_6 ()
 	"Recompute = get_param(par, ''Recompute'');";
 	"if strcmp(Recompute, ''Cache across different MATLAB sessions'')";
 	"  Recompute = 3;";
-	"endif";
+	"end";
 	"if Recompute == 3";
 	"  if ~isequal(Spacing, Spacing_nonvisible) | ~isequal(Nptsmax, Nptsmax_nonvisible) | ~isequal( ...";
 	"                                                                    ErrMax, ErrMax_nonvisible) | ~isequal( ...";
@@ -615,8 +615,8 @@ function scsm = subsystem_6 ()
 	"    set_param(par, ''yData'', mat2str(yData));";
 	"    set_param(par, ''xData_nonvisible'', mat2str(xData));";
 	"    set_param(par, ''yData_nonvisible'', mat2str(yData));";
-	"  endif";
-	"endif";
+	"  end";
+	"end";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag0] = add_block (scsm, blk);
@@ -803,7 +803,7 @@ function scsm = subsystem_8 ()
 	"Recompute = get_param(par, ''Recompute'');";
 	"if strcmp(Recompute, ''Cache across different MATLAB sessions'')";
 	"  Recompute = 3;";
-	"endif";
+	"end";
 	"if Recompute == 3";
 	"  if ~isequal(Spacing, Spacing_nonvisible) | ~isequal(Nptsmax, Nptsmax_nonvisible) | ~isequal( ...";
 	"                                                                    ErrMax, ErrMax_nonvisible) | ~isequal( ...";
@@ -844,8 +844,8 @@ function scsm = subsystem_8 ()
 	"    set_param(par, ''yData'', mat2str(yData));";
 	"    set_param(par, ''xData_nonvisible'', mat2str(xData));";
 	"    set_param(par, ''yData_nonvisible'', mat2str(yData));";
-	"  endif";
-	"endif";
+	"  end";
+	"end";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag0] = add_block (scsm, blk);
@@ -1052,7 +1052,7 @@ function scsm = subsystem_10 ()
 	"Recompute = get_param(par, ''Recompute'');";
 	"if strcmp(Recompute, ''Cache across different MATLAB sessions'')";
 	"  Recompute = 3;";
-	"endif";
+	"end";
 	"if Recompute == 3";
 	"  if ~isequal(Spacing, Spacing_nonvisible) | ~isequal(Nptsmax, Nptsmax_nonvisible) | ~isequal( ...";
 	"                                                                    ErrMax, ErrMax_nonvisible) | ~isequal( ...";
@@ -1093,8 +1093,8 @@ function scsm = subsystem_10 ()
 	"    set_param(par, ''yData'', mat2str(yData));";
 	"    set_param(par, ''xData_nonvisible'', mat2str(xData));";
 	"    set_param(par, ''yData_nonvisible'', mat2str(yData));";
-	"  endif";
-	"endif";
+	"  end";
+	"end";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag1] = add_block (scsm, blk);
@@ -1281,7 +1281,7 @@ function scsm = subsystem_12 ()
 	"Recompute = get_param(par, ''Recompute'');";
 	"if strcmp(Recompute, ''Cache across different MATLAB sessions'')";
 	"  Recompute = 3;";
-	"endif";
+	"end";
 	"if Recompute == 3";
 	"  if ~isequal(Spacing, Spacing_nonvisible) | ~isequal(Nptsmax, Nptsmax_nonvisible) | ~isequal( ...";
 	"                                                                    ErrMax, ErrMax_nonvisible) | ~isequal( ...";
@@ -1322,8 +1322,8 @@ function scsm = subsystem_12 ()
 	"    set_param(par, ''yData'', mat2str(yData));";
 	"    set_param(par, ''xData_nonvisible'', mat2str(xData));";
 	"    set_param(par, ''yData_nonvisible'', mat2str(yData));";
-	"  endif";
-	"endif";
+	"  end";
+	"end";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag1] = add_block (scsm, blk);
@@ -1510,7 +1510,7 @@ function scsm = subsystem_14 ()
 	"Recompute = get_param(par, ''Recompute'');";
 	"if strcmp(Recompute, ''Cache across different MATLAB sessions'')";
 	"  Recompute = 3;";
-	"endif";
+	"end";
 	"if Recompute == 3";
 	"  if ~isequal(Spacing, Spacing_nonvisible) | ~isequal(Nptsmax, Nptsmax_nonvisible) | ~isequal( ...";
 	"                                                                    ErrMax, ErrMax_nonvisible) | ~isequal( ...";
@@ -1551,8 +1551,8 @@ function scsm = subsystem_14 ()
 	"    set_param(par, ''yData'', mat2str(yData));";
 	"    set_param(par, ''xData_nonvisible'', mat2str(xData));";
 	"    set_param(par, ''yData_nonvisible'', mat2str(yData));";
-	"  endif";
-	"endif";
+	"  end";
+	"end";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag1] = add_block (scsm, blk);
@@ -1732,7 +1732,7 @@ function scsm = subsystem_0 ()
 	"  [xData,yData] = fixpt_look1_func_approx(FuncStr, xmin, xmax, xDt, xScale,  ...";
 	"                                         yDt, yScale, RndMeth, ErrMax,  ...";
 	"                                         Nptsmax, Spacing, Recompute);";
-	"endif";
+	"end";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag4] = add_block (scsm, blk);
@@ -1807,7 +1807,7 @@ function scsm = subsystem_0 ()
 	"  [xData,yData] = fixpt_look1_func_approx(FuncStr, xmin, xmax, xDt, xScale,  ...";
 	"                                         yDt, yScale, RndMeth, ErrMax,  ...";
 	"                                         Nptsmax, Spacing, Recompute);";
-	"endif";
+	"end";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag5] = add_block (scsm, blk);
@@ -1990,7 +1990,7 @@ function scsm = subsystem_0 ()
 	"  [xData,yData] = fixpt_look1_func_approx(FuncStr, xmin, xmax, xDt, xScale,  ...";
 	"                                         yDt, yScale, RndMeth, ErrMax,  ...";
 	"                                         Nptsmax, Spacing, Recompute);";
-	"endif";
+	"end";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag11] = add_block (scsm, blk);
@@ -2065,7 +2065,7 @@ function scsm = subsystem_0 ()
 	"  [xData,yData] = fixpt_look1_func_approx(FuncStr, xmin, xmax, xDt, xScale,  ...";
 	"                                         yDt, yScale, RndMeth, ErrMax,  ...";
 	"                                         Nptsmax, Spacing, Recompute);";
-	"endif";
+	"end";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag12] = add_block (scsm, blk);
@@ -2140,7 +2140,7 @@ function scsm = subsystem_0 ()
 	"  [xData,yData] = fixpt_look1_func_approx(FuncStr, xmin, xmax, xDt, xScale,  ...";
 	"                                         yDt, yScale, RndMeth, ErrMax,  ...";
 	"                                         Nptsmax, Spacing, Recompute);";
-	"endif";
+	"end";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag13] = add_block (scsm, blk);

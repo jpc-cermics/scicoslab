@@ -5612,7 +5612,7 @@ function scsm = subsystem_0 ()
 	"  str = [''== '',num2str(const)];";
 	"else ";
 	"  str = ''== C'';";
-	"endif";
+	"end";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag16] = add_block (scsm, blk);
@@ -5789,7 +5789,7 @@ function scsm = subsystem_0 ()
 	"  str = [''>= '',num2str(const)];";
 	"else ";
 	"  str = ''>= C'';";
-	"endif";
+	"end";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag22] = add_block (scsm, blk);
@@ -5815,7 +5815,7 @@ function scsm = subsystem_0 ()
 	"  str = [''> '',num2str(const)];";
 	"else ";
 	"  str = ''> C'';";
-	"endif";
+	"end";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag23] = add_block (scsm, blk);
@@ -5935,7 +5935,7 @@ function scsm = subsystem_0 ()
 	"  str = [''<= '',num2str(const)];";
 	"else ";
 	"  str = ''<= C'';";
-	"endif";
+	"end";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag27] = add_block (scsm, blk);
@@ -5961,7 +5961,7 @@ function scsm = subsystem_0 ()
 	"  str = [''< '',num2str(const)];";
 	"else ";
 	"  str = ''< C'';";
-	"endif";
+	"end";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag28] = add_block (scsm, blk);
@@ -5996,7 +5996,7 @@ function scsm = subsystem_0 ()
 	"  nbits = 64;";
 	"else ";
 	"  nbits = 128;";
-	"endif";
+	"end";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag29] = add_block (scsm, blk);
@@ -6052,7 +6052,7 @@ function scsm = subsystem_0 ()
 	"  str = [''~= '',num2str(const)];";
 	"else ";
 	"  str = ''~= C'';";
-	"endif";
+	"end";
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag32] = add_block (scsm, blk);

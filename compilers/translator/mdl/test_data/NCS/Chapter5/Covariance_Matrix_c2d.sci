@@ -499,12 +499,12 @@ wks = ...
 	"  s = size(A);";
 	"  if length(s) != 2;";
 	"    error(''The A matrix must be nxn'');";
-	"  endif";
+	"  end";
 	"  if s(1) != s(2);";
 	"    error(''The A Matrix must be square'');";
-	"  endif";
+	"  end";
 	"  n = size(A, 1);";
-	"endif";
+	"end";
       "if ~exist(''A'')";
 	"  A = [0,1;-100,-14.1421];";
 	"  BSBT = [0,0;0,10000];";
@@ -512,12 +512,12 @@ wks = ...
 	"  s = size(A);";
 	"  if length(s) != 2;";
 	"    error(''The A matrix must be nxn'');";
-	"  endif";
+	"  end";
 	"  if s(1) != s(2);";
 	"    error(''The A Matrix must be square'');";
-	"  endif";
+	"  end";
 	"  n = size(A, 1);";
-	"endif"];
+	"end"];
 Covariance_Matrix_c2d = set_model_workspace (Covariance_Matrix_c2d, wks);
 
 Covariance_Matrix_c2d = evaluate_model (Covariance_Matrix_c2d, %scicos_context);

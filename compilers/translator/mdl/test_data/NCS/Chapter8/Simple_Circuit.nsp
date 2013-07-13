@@ -834,13 +834,13 @@ function scsm = subsystem_0 ()
 	"      message = sprintf(''Warning !!,\nUndefined sample time'');";
 	"    else ";
 	"      message = sprintf(''Discrete,\nTs = %.4g s.'', SampleTimeeval);";
-	"    endif";
+	"    end";
 	"  case 3";
 	"    message = sprintf(''Phasors'');";
 	"end";
 	"if strcmp(bdroot, ''powerlib'')";
 	"  message = ''powergui'';";
-	"endif";
+	"end";
 	"power_initmask()"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
