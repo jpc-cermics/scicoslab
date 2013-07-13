@@ -380,16 +380,39 @@ let implementation_translated_file_name fname =
 ;;
 
 let matlab_translated_file_name fname =
-  if is_matlab_source_file_name fname then
-    add_matlab_translated_file_suffix
-      (Filename.chop_suffix fname matlab_source_file_suffix) else
-  failwith (Printf.sprintf "%s is not a valid matlab source file name" fname)
+  let target = get_target_file () in 
+  if target = "-" then 
+     let target1 = 
+      if is_matlab_source_file_name fname then
+       add_matlab_translated_file_suffix
+       (Filename.chop_suffix fname matlab_source_file_suffix) else
+      failwith (Printf.sprintf "%s is not a valid matlab source file name" fname) in 
+      if fname = target1 then 
+	fatal_error
+	  (Printf.sprintf "target file \"%s\" would overwrite source file \"%s\""
+             target1 fname )
+      else
+	target1
+  else 
+    target 
 ;;
+
 let octave_translated_file_name fname =
-  if is_octave_source_file_name fname then
-    add_octave_translated_file_suffix
-      (Filename.chop_suffix fname octave_source_file_suffix) else
-  failwith (Printf.sprintf "%s is not a valid octave source file name" fname)
+  let target = get_target_file () in 
+  if target = "-" then 
+     let target1 = 
+       if is_octave_source_file_name fname then
+       add_octave_translated_file_suffix
+       (Filename.chop_suffix fname octave_source_file_suffix) else
+      failwith (Printf.sprintf "%s is not a valid octave source file name" fname) in 
+      if fname = target1 then 
+	fatal_error
+	  (Printf.sprintf "target file \"%s\" would overwrite source file \"%s\""
+             target1 fname )
+      else
+	target1
+  else 
+    target 
 ;;
 
 let simulink_expression_translated_file_name fname =
