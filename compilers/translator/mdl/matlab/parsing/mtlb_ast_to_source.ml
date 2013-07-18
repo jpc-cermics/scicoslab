@@ -25,9 +25,14 @@ let nsp_dict_fun = function
   | s -> s
 ;;
 
+let nsp_dict1_fun = function 
+  | "print" -> "disp"
+  | s -> nsp_dict_fun s 
+;;
+
 let translate_to_target id =
   match Configuration.get_target_language () with
-  | Mdl_configuration.ScicosLab
+  | Mdl_configuration.ScicosLab  ->  nsp_dict1_fun id 
   | Mdl_configuration.Nsp -> nsp_dict_fun id
   | Mdl_configuration.Octave
   | Mdl_configuration.Matlab
@@ -566,23 +571,23 @@ and print_except_command ppf except_command =
 and print_mfunction ppf mfunction =
   match mfunction.Ast_node.ast_desc with
   | FunctionNoRet ( identifier, {Ast_node.ast_desc= Body ( param_list,  opt_list,_);_} ) ->
-      fprintf ppf "@[<v 2>function %a%a@,%a@,%s@]"
+      fprintf ppf "@[<v>@[<v 2>function %a%a@,%a@]@,%s@]"
         print_identifier identifier
         print_param_list param_list  print_opt_list opt_list
 	(translate_close_fun_to_target "endfunction")
   | FunctionNoRet ( identifier, {Ast_node.ast_desc= SimpleBody ( opt_list,_);_} ) ->
-      fprintf ppf "@[<v 2>function %a@,%a@,%s@]"
+      fprintf ppf "@[<v>@[<v 2>function %a@,%a@]@,%s@]"
         print_identifier identifier print_opt_list opt_list
 	(translate_close_fun_to_target "endfunction")
   | Function ( return_list, identifier,
                {Ast_node.ast_desc = Body ( param_list,  opt_list,_); _} ) ->
-      fprintf ppf "@[<v 2>function %a=%a%a@,%a@,%s@]"
+      fprintf ppf "@[<v>@[<v 2>function %a=%a%a@,%a@]@,%s@]"
         print_return_list return_list
         print_identifier identifier
         print_param_list param_list print_opt_list  opt_list
 	(translate_close_fun_to_target "endfunction")
   | Function ( return_list,  identifier, {Ast_node.ast_desc=  SimpleBody ( opt_list,_);_} ) ->
-      fprintf ppf "@[<v 2>function %a=%a@,%a@,%s@]"
+      fprintf ppf "@[<v>@[<v 2>function %a=%a@,%a@]@,%s@]"
         print_return_list return_list
         print_identifier identifier print_opt_list opt_list
 	(translate_close_fun_to_target "endfunction")
