@@ -90,7 +90,7 @@ function b=bincoeff(n,k)
   b(ind) = round(b(ind));
   ind = (n != round(n));
   b(ind) = real(b(ind));
-  endfunction
+endfunction
  %!assert(bincoeff(4,2), 6)
  %!assert(bincoeff(2,4), 0)
  %!assert(bincoeff(0.4,2), -.12, 8*eps)

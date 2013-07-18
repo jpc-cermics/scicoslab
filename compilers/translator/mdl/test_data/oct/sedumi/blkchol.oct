@@ -56,4 +56,4 @@ function [L, d, sL, La]=blkchol(L,X,pars,absd)
    % 02110-1301, USA
    %
   error('Build the SeDuMi binaries by typing make at the command prompt.');
-  endfunction
+endfunction

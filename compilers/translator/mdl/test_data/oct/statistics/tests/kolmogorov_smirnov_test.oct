@@ -96,7 +96,7 @@ function [pval, ks]=kolmogorov_smirnov_test(x,dist,varargin)
   if (nargout == 0)
     printf("pval: %g\n", pval);
   endif
-  endfunction
+endfunction
  %!error <Invalid call to kolmogorov_smirnov_test>
  %!  kolmogorov_smirnov_test (1);
  %!error <kolmogorov_smirnov_test: X must be a vector>

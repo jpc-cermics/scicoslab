@@ -70,4 +70,4 @@ function X=bitget(A,n)
     error("n must be in the range [1,%d]", Amax);
   endif
   X = bitand(A, bitshift(_conv(1), uint8(n) - uint8(1))) != _conv(0);
-  endfunction
+endfunction

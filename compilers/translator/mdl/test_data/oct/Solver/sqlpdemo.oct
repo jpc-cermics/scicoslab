@@ -92,7 +92,7 @@ function sqlpdemo
       disp('**** press enter to continue ****');pause
     endfor
   endfor
-  endfunction
+endfunction
  %%
  %%======================================================================
  %% plotgap: plot the convergence curve of 
@@ -200,4 +200,4 @@ function h=plotgap(Gap,Feas)
     hold('off')
   endif;
    %%====================================================================
-  endfunction
+endfunction

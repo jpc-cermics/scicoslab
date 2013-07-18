@@ -742,4 +742,4 @@ function [x, y, info]=sedumi(A,b,c,K,pars)
     my_fprintf(pars.fid, '%2.2E  ', info.err)
     my_fprintf(pars.fid, '\n')
   endif
-  endfunction
+endfunction

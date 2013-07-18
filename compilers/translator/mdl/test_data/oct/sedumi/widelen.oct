@@ -130,4 +130,4 @@ function [t, wr, w]=widelen(xc,zc,y0,dx,dz,dy0,d2y0,maxt,pars,K)
     wr.delta = deltaM;
   endif
   wr.desc = 1; % always descent direction.
-  endfunction
+endfunction

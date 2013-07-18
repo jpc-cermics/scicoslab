@@ -61,7 +61,7 @@ function y=meansq(x,dim)
     endif
   endif
   y = sumsq(x, dim) / sz(dim);
-  endfunction
+endfunction
  %!assert(meansq (1:5), 11);
  %!assert(meansq (single(1:5)), single(11));
  %!assert(meansq (magic (4)), [94.5, 92.5, 92.5, 94.5]);

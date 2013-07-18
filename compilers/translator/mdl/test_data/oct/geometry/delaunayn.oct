@@ -77,6 +77,6 @@ function T=delaunayn(pts,varargin)
     endif
   endfor
   T(idx, :) = [];
-  endfunction
+endfunction
  %% FIXME: Need tests for delaunayn
  %% FIXME: Need input validation tests

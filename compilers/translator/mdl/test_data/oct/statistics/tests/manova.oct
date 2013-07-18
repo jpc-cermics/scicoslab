@@ -124,4 +124,4 @@ function manova(x,g)
   printf("Approximate p:  %10.9f (chisquare approximation)\n", W_pval_1);
   printf("                 %10.9f (F approximation)\n", W_pval_2);
   printf("\n");
-  endfunction
+endfunction

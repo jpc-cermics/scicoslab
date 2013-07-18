@@ -42,4 +42,4 @@ function perm=sortnnz(At,Ajc1,Ajc2)
   disp('In Matlab, launch "install_sedumi" in the folder you put the SeDuMi files.')
   disp('For more information see the file Install.txt.')
   error(' ')
-  endfunction
+endfunction

@@ -32,4 +32,4 @@
  ## @end deftypefn
 function n=namelengthmax()
   n = 63;
-  endfunction
+endfunction

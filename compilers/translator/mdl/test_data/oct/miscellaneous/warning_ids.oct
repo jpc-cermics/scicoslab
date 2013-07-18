@@ -246,4 +246,4 @@
  ## @end table
 function warning_ids()
   help("warning_ids");
-  endfunction
+endfunction

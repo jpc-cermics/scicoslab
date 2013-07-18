@@ -73,7 +73,7 @@ function [y, dy]=polyval(p,x,s,mu)
     dy = sqrt(1 + sumsq(A / s.R, 2)) * s.normr / sqrt(s.df);
     dy = reshape(dy, size(x));
   endif
-  endfunction
+endfunction
  %!test
  %! fail("polyval([1,0;0,1],0:10)");
  %!test

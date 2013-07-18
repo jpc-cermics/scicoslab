@@ -53,4 +53,4 @@ function Lden=symbcholden(L,dense,DAt)
    % Lorentz-block columns
    % ------------------------------------------------------------
   Lden = finsymbden(LAD, perm, dz, i1);
-  endfunction
+endfunction

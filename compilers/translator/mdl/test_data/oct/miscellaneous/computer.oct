@@ -64,7 +64,7 @@ function [c, maxsize, endian]=computer()
       endian = "?";
     endif
   endif
-  endfunction
+endfunction
  %!assert((ischar (computer ())
  %! && computer () == octave_config_info ("canonical_host_type")));
  %!warning a =computer(2);

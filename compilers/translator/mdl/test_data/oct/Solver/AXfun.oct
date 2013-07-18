@@ -23,4 +23,4 @@ function AX=AXfun(blk,Avec,permA,X)
     endif
   endfor
    %%*********************************************************
-  endfunction
+endfunction

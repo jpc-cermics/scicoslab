@@ -87,4 +87,4 @@ function [idxvec, errmsg]=cellidx(listvar,strlist)
       endif
     endif
   endfor
-  endfunction
+endfunction

@@ -71,7 +71,7 @@ function [in, on]=inpolygon(x,y,xv,yv)
     endif
     j = i;
   endfor
-  endfunction
+endfunction
  %!demo
  %!  xv=[ 0.05840, 0.48375, 0.69356, 1.47478, 1.32158, \
  %!       1.94545, 2.16477, 1.87639, 1.18218, 0.27615, \

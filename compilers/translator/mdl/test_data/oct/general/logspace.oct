@@ -77,7 +77,7 @@ function retval=logspace(x1,x2,n)
   else 
     error("logspace: arguments must be scalars");
   endif
-  endfunction
+endfunction
  %!test
  %! x1 = logspace (1, 2);
  %! x2 = logspace (1, 2, 10);

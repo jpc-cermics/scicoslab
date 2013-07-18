@@ -45,4 +45,4 @@ function [Lden, Ld]=dpr1fact(x,d,Lsym,smult,maxu)
    % 02110-1301, USA
    %
   error('At OS prompt, type "make" to create cholTool mex-files.')
-  endfunction
+endfunction

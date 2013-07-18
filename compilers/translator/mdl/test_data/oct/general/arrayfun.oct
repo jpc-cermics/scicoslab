@@ -162,7 +162,7 @@ function varargout=arrayfun(func,varargin)
   else 
     [varargout{:}] = cellfun(func, cfarg{:}, varargin{idx: len});
   endif
-  endfunction
+endfunction
  %% Test function to check the "Errorhandler" option
  %!function [z] = arrayfunerror (S, varargin)
  %!      z = S;

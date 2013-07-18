@@ -26,7 +26,7 @@ function y=cscd(x)
     print_usage();
   endif
   y = 1  ./ sind(x);
-  endfunction
+endfunction
  %!error(cscd())
  %!error(cscd(1,2))
  %!assert(cscd(10:10:90),csc(pi*[10:10:90]/180),-10*eps)

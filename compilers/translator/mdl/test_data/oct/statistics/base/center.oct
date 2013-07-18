@@ -52,7 +52,7 @@ function retval=center(x,dim)
   else 
     retval = bsxfun(@minus, x, mean(x, dim));
   endif
-  endfunction
+endfunction
  %!assert(center ([1,2,3]), [-1,0,1])
  %!assert(center (single([1,2,3])), single([-1,0,1]))
  %!assert(center (int8 ([1,2,3])), [-1,0,1])

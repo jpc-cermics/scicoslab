@@ -74,7 +74,7 @@ function ind=sub2ind(dims,varargin)
   else 
     print_usage();
   endif
-  endfunction
+endfunction
  # Test input validation
  %!error <sub2ind: expecting dims to be an integer vector> sub2ind([10 10.5], 1, 1);
  %!error <sub2ind: expecting integer-valued index arguments> sub2ind([10 10], 1.5, 1);

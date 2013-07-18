@@ -32,4 +32,4 @@ function retval=randperm(n)
   else 
     print_usage();
   endif
-  endfunction
+endfunction

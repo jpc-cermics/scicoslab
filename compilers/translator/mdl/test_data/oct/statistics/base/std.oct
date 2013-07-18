@@ -91,7 +91,7 @@ function retval=std(x,opt=0,dim)
   else 
     retval = sqrt(sumsq(center(x, dim), dim) / (n - 1 + opt));
   endif
-  endfunction
+endfunction
  %!test
  %! x = ones (10, 2);
  %! y = [1, 3];

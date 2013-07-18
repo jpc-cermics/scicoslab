@@ -18,4 +18,4 @@ function [schur, UU, VV]=schurmat_lblk(blk,Avec,schur,UU,VV,p,dd)
   endif
   schur = schur + Avec{p}' * spdiags(dd{p}, 0, n, n) * Avec{p};
    %%*******************************************************************
-  endfunction
+endfunction

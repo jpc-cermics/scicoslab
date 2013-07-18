@@ -70,7 +70,7 @@ function H=convhull(x,y,options)
     endif
   endfor
   H(n + 1) = H(1);
-  endfunction
+endfunction
  %!demo
  %! x = -3:0.05:3;
  %! y = abs (sin (x));

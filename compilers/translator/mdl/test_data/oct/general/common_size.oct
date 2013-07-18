@@ -72,4 +72,4 @@ function [errorcode, varargout]=common_size(varargin)
       endif
     endfor
   endif
-  endfunction
+endfunction

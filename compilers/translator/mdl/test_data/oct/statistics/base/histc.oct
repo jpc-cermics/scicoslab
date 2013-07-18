@@ -130,7 +130,7 @@ function [n, idx]=histc(x,edges,dim)
      ## Call accumarray to sum the indexed elements.
     n = accumarray(iidx(:), 1, nsz);
   endif
-  endfunction
+endfunction
  %!test
  %! x = linspace (0, 10, 1001);
  %! n = histc (x, 0:10);

@@ -97,7 +97,7 @@ function area=rectint(a,b)
   if swapinputs
     area = area';
   endif
-  endfunction
+endfunction
  ## Tests
  ## Exactly overlapping
  %!assert(rectint([0 0 1 1], [0 0 1 1]), 1)

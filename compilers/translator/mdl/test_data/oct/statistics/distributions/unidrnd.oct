@@ -77,7 +77,7 @@ function rnd=unidrnd(n,varargin)
     k = !(n > 0 & n == fix(n));
     rnd(k) = NaN;
   endif
-  endfunction
+endfunction
  %!assert(size (unidrnd (2)), [1, 1]);
  %!assert(size (unidrnd (ones(2,1))), [2, 1]);
  %!assert(size (unidrnd (ones(2,2))), [2, 2]);

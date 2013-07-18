@@ -81,7 +81,7 @@ function inv=gaminv(x,a,b)
     endfor
     inv(k) = y_new;
   endif
-  endfunction
+endfunction
  %!shared x
  %! x = [-1 0 0.63212055882855778 1 2];
  %!assert(gaminv (x, ones(1,5), ones(1,5)), [NaN 0 1 Inf NaN], eps);

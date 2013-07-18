@@ -57,4 +57,4 @@ function [pval, chisq, df]=chisquare_test_homogeneity(x,y,c)
   if (nargout == 0)
     printf("  pval: %g\n", pval);
   endif
-  endfunction
+endfunction

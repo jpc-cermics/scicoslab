@@ -46,7 +46,7 @@ function retval=blkdiag(varargin)
       retval((csz(p, 1) + 1): csz(p + 1, 1), (csz(p, 2) + 1): csz(p + 1, 2)) = vp;
     endif
   endfor
-  endfunction
+endfunction
  # regular tests
  %!assert(blkdiag(1,ones(2),1),[1,0,0,0;0,1,1,0;0,1,1,0;0,0,0,1])
  %!assert(blkdiag([1,2],[3,4],[5,6]),[1,2,0,0,0,0;0,0,3,4,0,0;0,0,0,0,5,6])

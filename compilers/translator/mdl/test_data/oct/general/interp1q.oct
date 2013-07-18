@@ -55,7 +55,7 @@ function yi=interp1q(x,y,xi)
   else 
     yi = reshape(yi, [szx,szy(2: end)]);
   endif
-  endfunction
+endfunction
  %!shared xp, yp, xi, yi
  %! xp=[0:2:10].';      yp = sin(2*pi*xp/5);
  %! xi = [-1; 0; 2.2; 4; 6.6; 10; 11];

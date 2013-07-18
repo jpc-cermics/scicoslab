@@ -73,7 +73,7 @@ function inv=tinv(x,n)
     k = (x > 0) & (x < 1) & (n >= 10000);
     inv(k) = stdnormal_inv(x(k));
   endif
-  endfunction
+endfunction
  %!shared x
  %! x = [-1 0 0.5 1 2];
  %!assert(tinv (x, ones(1,5)), [NaN -Inf 0 Inf NaN]);

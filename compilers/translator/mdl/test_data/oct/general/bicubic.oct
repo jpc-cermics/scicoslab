@@ -176,7 +176,7 @@ function F=bicubic(X,Y,Z,XI,YI,extrapval,spline_alpha)
   if (!(isempty(yfirst_ind) && isempty(ylast_ind)))
     F([yfirst_ind;ylast_ind], :) = extrapval;
   endif
-  endfunction
+endfunction
  %!demo
  %! A=[13,-1,12;5,4,3;1,6,2];
  %! x=[0,1,4]+10; y=[-10,-9,-8];

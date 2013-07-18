@@ -65,7 +65,7 @@ function inv=poissinv(x,lambda)
       break;
     endif
   endwhile
-  endfunction
+endfunction
  %!shared x
  %! x = [-1 0 0.5 1 2];
  %!assert(poissinv (x, ones(1,5)), [NaN 0 1 Inf NaN]);

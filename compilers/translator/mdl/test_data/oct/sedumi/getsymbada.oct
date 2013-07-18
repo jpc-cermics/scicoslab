@@ -44,4 +44,4 @@ function SYMBADA=getsymbada(At,Ablkjc,DAt,psdblkstart)
   else 
     SYMBADA = Alpq' * Alpq + Ablks' * Ablks + DAt.q' * DAt.q;
   endif
-  endfunction
+endfunction

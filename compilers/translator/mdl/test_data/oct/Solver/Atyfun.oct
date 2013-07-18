@@ -28,4 +28,4 @@ function Q=Atyfun(blk,Avec,permA,isspAy,y)
     endfor
   endif
    %%********************************************************* 
-  endfunction
+endfunction

@@ -213,4 +213,4 @@ function [xscl, y, zscl, y0, w, relt, dxmdz, err, wr]=wregion(L,Lden,Lsd,d,v, ..
     err.db0 = 0;
     err.g = 0;
   endif
-  endfunction
+endfunction

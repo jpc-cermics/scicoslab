@@ -309,7 +309,7 @@ function ZI=interp2(varargin)
       error("interpolation method not recognized");
     endif
   endif
-  endfunction
+endfunction
  %!demo
  %! A=[13,-1,12;5,4,3;1,6,2];
  %! x=[0,1,4]; y=[10,11,12];

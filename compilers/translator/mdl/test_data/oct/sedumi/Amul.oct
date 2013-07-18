@@ -53,4 +53,4 @@ function y=Amul(At,dense,x,transp)
       y(dense.cols) = dense.A' * x;
     endif
   endif
-  endfunction
+endfunction

@@ -41,7 +41,7 @@ function y=range(x,dim)
   else 
     y = max(x, [], dim) - min(x, [], dim);
   endif
-  endfunction
+endfunction
  %!assert(range (1:10), 9);
  %!assert(range (single(1:10)), single(9));
  %!assert(range (magic (3)), [5, 8, 5]);

@@ -58,7 +58,7 @@ function pdf=nbinpdf(x,n,p)
   else 
     pdf(k) = bincoeff(-n(k), x(k))  .* (p(k) .^ n(k))  .* ((p(k) - 1) .^ x(k));
   endif
-  endfunction
+endfunction
  %!shared x,y
  %! x = [-1 0 1 2 Inf];
  %! y = [0 1/2 1/4 1/8 NaN];

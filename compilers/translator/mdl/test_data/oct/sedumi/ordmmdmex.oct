@@ -28,4 +28,4 @@ function perm=ordmmdmex(adjncy)
    %   Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
    %
   error('At OS prompt, type "make" to create cholTool mex-files.')
-  endfunction
+endfunction

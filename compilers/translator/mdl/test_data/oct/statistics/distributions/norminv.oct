@@ -53,7 +53,7 @@ function inv=norminv(x,mu=0,sigma=1)
     k = !isinf(mu) & !isnan(mu) & (sigma > 0) & (sigma < Inf);
     inv(k) = mu(k) + sigma(k)  .* stdnormal_inv(x(k));
   endif
-  endfunction
+endfunction
  %!shared x
  %! x = [-1 0 0.5 1 2];
  %!assert(norminv (x, ones(1,5), ones(1,5)), [NaN -Inf 1 Inf NaN]);

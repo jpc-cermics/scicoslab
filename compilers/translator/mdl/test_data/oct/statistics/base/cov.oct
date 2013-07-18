@@ -101,7 +101,7 @@ function c=cov(x,y=[],opt=0)
     y = center(y, 1);
     c = conj(x' * y / (n - 1 + opt));
   endif
-  endfunction
+endfunction
  %!test
  %! x = rand (10);
  %! cx1 = cov (x);

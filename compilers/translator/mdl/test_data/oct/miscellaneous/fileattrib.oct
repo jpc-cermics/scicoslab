@@ -121,4 +121,4 @@ function [status, msg, msgid]=fileattrib(file)
   else 
     print_usage();
   endif
-  endfunction
+endfunction

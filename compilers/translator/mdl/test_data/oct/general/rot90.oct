@@ -79,7 +79,7 @@ function y=rot90(x,k)
   else 
     print_usage();
   endif
-  endfunction
+endfunction
  %!test
  %! x1 = [1, 2;
  %! 3, 4];

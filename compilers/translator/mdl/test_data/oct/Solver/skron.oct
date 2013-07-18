@@ -46,4 +46,4 @@ function K=skron(blk,A,B)
     endif
   endif
    %%***********************************************************************
-  endfunction
+endfunction

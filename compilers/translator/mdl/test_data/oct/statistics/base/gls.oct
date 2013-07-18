@@ -106,7 +106,7 @@ function [beta, v, r]=gls(y,x,o)
       v = (reshape(r, ry * cy, 1))' * (o ^ 2) * reshape(r, ry * cy, 1) / (rx * cy - r);
     endif
   endif
-  endfunction
+endfunction
  %!test
  %! x = [1:5]';
  %! y = 3*x + 2;

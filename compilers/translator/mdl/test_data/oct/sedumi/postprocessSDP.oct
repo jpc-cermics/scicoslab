@@ -57,4 +57,4 @@ function [x, y, K]=postprocessSDP(newx,newy,prepinfo,newK)
         K.rsdpN = K.rsdpN + 1;
     endswitch
   endfor
-  endfunction
+endfunction

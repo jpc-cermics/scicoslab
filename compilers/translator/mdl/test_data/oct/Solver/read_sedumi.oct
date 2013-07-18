@@ -187,4 +187,4 @@ function [blk, Avec, C, b]=read_sedumi(fname)
   endif
    %%
    %%*******************************************************************
-  endfunction
+endfunction

@@ -245,4 +245,4 @@ function [dX, dy, dZ, schur, L, UU, VV, E, SMWmat, hRd]=NTpred(blk,Avec,par, ...
   endif
   [dX,dy,dZ] = NTdirfun(blk, Avec, par, Rd, EinvRc, xx);
    %%**********************************************************************
-  endfunction
+endfunction

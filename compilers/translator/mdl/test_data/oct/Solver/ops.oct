@@ -301,4 +301,4 @@ function Z=ops(X,operand,Y,alpha)
     endif;
   endif;
    %%============================================================
-  endfunction
+endfunction

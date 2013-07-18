@@ -77,7 +77,7 @@ function rnd=exprnd(lambda,varargin)
     k = (lambda > 0) & (lambda < Inf);
     rnd(k) = rande(sum(k(:)), 1)  .* lambda(k)(:);
   endif
-  endfunction
+endfunction
  %!assert(size (exprnd (2)), [1, 1]);
  %!assert(size (exprnd (ones(2,1))), [2, 1]);
  %!assert(size (exprnd (ones(2,2))), [2, 2]);

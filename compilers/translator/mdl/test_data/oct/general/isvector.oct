@@ -29,7 +29,7 @@ function retval=isvector(x)
   else 
     print_usage();
   endif
-  endfunction
+endfunction
  %!assert(isvector (1));
  %!assert(isvector ([1; 2; 3]));
  %!assert(!(isvector ([])));

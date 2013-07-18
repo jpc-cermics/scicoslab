@@ -69,7 +69,7 @@ function A=compan(c)
     A = diag(ones(n - 2, 1), -1);
     A(1, :) = -c(2: n) / c(1);
   endif
-  endfunction
+endfunction
  %!assert(all (all (compan ([1, 2, 3]) == [-2, -3; 1, 0])));
  %!assert(all (all (compan ([1; 2; 3]) == [-2, -3; 1, 0])));
  %!assert(isempty (compan (4)));

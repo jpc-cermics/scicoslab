@@ -32,4 +32,4 @@ function [idense, isparse]=checkdense(A)
   endif
    %%
    %%********************************************************************
-  endfunction
+endfunction

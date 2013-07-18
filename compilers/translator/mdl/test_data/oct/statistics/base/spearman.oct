@@ -62,7 +62,7 @@ function rho=spearman(x,y=[])
   if (isa(x, 'single') || isa(y, 'single'))
     rho = single(rho);
   endif
-  endfunction
+endfunction
  %!test
  %! x = 1:10;
  %! y = exp (x);

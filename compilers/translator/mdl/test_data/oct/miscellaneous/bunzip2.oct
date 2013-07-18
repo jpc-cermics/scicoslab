@@ -35,4 +35,4 @@ function varargout=bunzip2(files,outputdir)
   else 
     unpack(files, outputdir, mfilename());
   endif
-  endfunction
+endfunction

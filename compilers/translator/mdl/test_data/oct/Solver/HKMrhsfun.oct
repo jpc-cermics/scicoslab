@@ -83,4 +83,4 @@ function [rhs, EinvRc, hRd]=HKMrhsfun(blk,Avec,par,X,Z,rp,Rd,sigmu,hRd,dX,dZ)
     rhs = [rhs;rhsfree];
   endif
    %%*******************************************************************
-  endfunction
+endfunction

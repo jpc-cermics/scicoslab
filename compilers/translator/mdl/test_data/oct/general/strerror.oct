@@ -51,4 +51,4 @@ function msg=strerror(name,err)
   else 
     error("strerror: unrecognized function name");
   endif
-  endfunction
+endfunction

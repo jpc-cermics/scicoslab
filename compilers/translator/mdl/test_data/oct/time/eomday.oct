@@ -30,7 +30,7 @@ function e=eomday(y,m)
   eom = [31,28,31,30,31,30,31,31,30,31,30,31];
   e = reshape(eom(m), size(m));
   e += (m == 2) & (mod(y, 4) == 0 & (mod(y, 100) != 0 | mod(y, 400) == 0));
-  endfunction
+endfunction
  # tests
  %!assert(eomday([-4:4],2),[29,28,28,28,29,28,28,28,29])
  %!assert(eomday([-901,901],2),[28,28])

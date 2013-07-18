@@ -62,4 +62,4 @@ function x=svec(blk,M,isspx)
     endif
   endif
    %%**********************************************************   
-  endfunction
+endfunction

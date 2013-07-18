@@ -86,7 +86,7 @@ function rnd=gamrnd(a,b,varargin)
     k = (a > 0) & (a < Inf) & (b > 0) & (b < Inf);
     rnd(k) = b(k)  .* randg(a(k));
   endif
-  endfunction
+endfunction
  %!assert(size (gamrnd (1,2)), [1, 1]);
  %!assert(size (gamrnd (ones(2,1), 2)), [2, 1]);
  %!assert(size (gamrnd (ones(2,2), 2)), [2, 2]);

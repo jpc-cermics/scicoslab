@@ -37,4 +37,4 @@ function varargout=gunzip(files,outputdir)
   else 
     unpack(files, outputdir, mfilename());
   endif
-  endfunction
+endfunction

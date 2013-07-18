@@ -56,7 +56,7 @@ function z=zscore(x,dim)
     s(s == 0) = 1;
     z = bsxfun(@rdivide, x, s);
   endif
-  endfunction
+endfunction
  %!assert(zscore ([1,2,3]), [-1,0,1])
  %!assert(zscore (single([1,2,3])), single([-1,0,1]))
  %!assert(zscore (int8([1,2,3])), [-1,0,1])

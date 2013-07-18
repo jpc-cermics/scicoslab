@@ -41,7 +41,7 @@ function inv=logistic_inv(x)
   inv(k) = Inf;
   k = (x > 0) & (x < 1);
   inv(k) = -log(1  ./ x(k) - 1);
-  endfunction
+endfunction
  %!shared x
  %! x = [-1 0 0.5 1 2];
  %!assert(logistic_inv (x), [NaN -Inf 0 Inf NaN]);

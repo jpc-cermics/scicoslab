@@ -133,7 +133,7 @@ function q=quantile(x,p=[],dim=1,method=5)
   q = reshape(q, [numel(p),sx(2: end)]);
    ## Permute the 1st index back to dim.
   q = ipermute(q, perm);
-  endfunction
+endfunction
  %!test
  %! p = 0.5;
  %! x = sort (rand (11));
@@ -361,4 +361,4 @@ function inv=__quantile__(x,p,method=5)
         inv(k, :) = (1 - pr)  .* x(pi) + pr  .* x(pi + 1);
     endswitch
   endif
-  endfunction
+endfunction

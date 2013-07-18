@@ -70,4 +70,4 @@ function [d, V]=blkeig(blk,X)
     endif;
   endif;
    %%===========================================================================
-  endfunction
+endfunction

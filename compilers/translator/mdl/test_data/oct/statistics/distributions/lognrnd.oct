@@ -83,7 +83,7 @@ function rnd=lognrnd(mu,sigma,varargin)
     k = (sigma < 0) | (sigma == Inf);
     rnd(k) = NaN;
   endif
-  endfunction
+endfunction
  %!assert(size (lognrnd (1,2)), [1, 1]);
  %!assert(size (lognrnd (ones(2,1), 2)), [2, 1]);
  %!assert(size (lognrnd (ones(2,2), 2)), [2, 2]);

@@ -86,7 +86,7 @@ function [q, fcnt]=quadv(f,a,b,tol,trace,varargin)
   elseif (hmin < (b - a) * myeps)
     warning("minimum step size reached -- possibly singular integral");
   endif
-  endfunction
+endfunction
 function [q, fcnt, hmin]=simpsonstp(f,a,b,c,fa,fb,fc,q0,fcnt,hmin,tol,trace, ...
                                    varargin)
   if (fcnt > 10000)
@@ -115,7 +115,7 @@ function [q, fcnt, hmin]=simpsonstp(f,a,b,c,fa,fb,fc,q0,fcnt,hmin,tol,trace, ...
       q = q1 + q2;
     endif
   endif
-  endfunction
+endfunction
  %!assert (quadv (@sin, 0, 2 * pi), 0, 1e-5)
  %!assert (quadv (@sin, 0, pi), 2, 1e-5)
  %% Handles weak singularities at the edge

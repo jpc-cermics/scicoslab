@@ -54,4 +54,4 @@ function [reg, prop]=parseparams(params)
   endwhile
   reg = params(1: i - 1);
   prop = params(i: end);
-  endfunction
+endfunction

@@ -70,7 +70,7 @@ function retval=kurtosis(x,dim)
   idx = find(s > 0);
   x = sum(x .^ 4, dim);
   retval(idx) = x(idx)  ./ (n * s(idx) .^ 4) - 3;
-  endfunction
+endfunction
  %!test
  %! x = [-1; 0; 0; 0; 1];
  %! y = [x, 2*x];

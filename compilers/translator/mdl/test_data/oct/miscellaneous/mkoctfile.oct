@@ -131,4 +131,4 @@ function mkoctfile(varargin)
     warning("unable to find mkoctfile in expected location: `%s'", shell_script);
     warning("mkoctfile exited with failure status");
   endif
-  endfunction
+endfunction

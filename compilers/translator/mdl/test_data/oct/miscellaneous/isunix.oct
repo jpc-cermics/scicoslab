@@ -26,4 +26,4 @@ function retval=isunix()
   else 
     print_usage();
   endif
-  endfunction
+endfunction

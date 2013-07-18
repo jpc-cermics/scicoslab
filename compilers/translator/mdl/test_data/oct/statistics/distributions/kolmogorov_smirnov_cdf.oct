@@ -75,7 +75,7 @@ function cdf=kolmogorov_smirnov_cdf(x,tol)
     A(odd, :) = -A(odd, :);
     cdf(ind) = 1 + 2 * sum(A);
   endif
-  endfunction
+endfunction
  %% Test input validation
  %!error kolmogorov_smirnov_cdf ()
  %!error kolmogorov_smirnov_cdf (1,2,3)

@@ -57,7 +57,7 @@ function inv=logninv(x,mu=0,sigma=1)
   else 
     inv(k) = exp(mu(k))  .* exp(sigma(k)  .* stdnormal_inv(x(k)));
   endif
-  endfunction
+endfunction
  %!shared x
  %! x = [-1 0 0.5 1 2];
  %!assert(logninv (x, ones(1,5), ones(1,5)), [NaN 0 e Inf NaN]);

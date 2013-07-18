@@ -26,7 +26,7 @@ function y=sech(x)
     print_usage();
   endif
   y = 1  ./ cosh(x);
-  endfunction
+endfunction
  %!test
  %! x = [0, pi*i];
  %! v = [1, -1];

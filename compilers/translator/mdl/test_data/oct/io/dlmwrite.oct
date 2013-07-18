@@ -183,7 +183,7 @@ function dlmwrite(file,M,varargin)
       fclose(fid);
     endif
   endif
-  endfunction
+endfunction
  %!test
  %! f = tmpnam ();
  %! dlmwrite (f,[1,2;3,4],'precision','%5.2f','newline','unix','roffset',1,'coffset',1);

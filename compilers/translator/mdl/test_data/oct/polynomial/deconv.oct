@@ -67,7 +67,7 @@ function [b, r]=deconv(y,a)
       r = r(end - (length(y) - 1): end);
     endif
   endif
-  endfunction
+endfunction
  %!test
  %! [b, r] = deconv ([3, 6, 9, 9], [1, 2, 3]);
  %! assert(all (all (b == [3, 0])) && all (all (r == [0, 0, 0, 9])));

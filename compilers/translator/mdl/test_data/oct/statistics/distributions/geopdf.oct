@@ -49,7 +49,7 @@ function pdf=geopdf(x,p)
   else 
     pdf(k) = p(k)  .* ((1 - p(k)) .^ x(k));
   endif
-  endfunction
+endfunction
  %!shared x,y
  %! x = [-1 0 1 Inf];
  %! y = [0, 1/2, 1/4, NaN];

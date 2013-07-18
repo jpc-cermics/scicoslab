@@ -56,4 +56,4 @@ function y=flipdim(x,dim)
   endfor
   idx{dim} = sz(dim): -1: 1;
   y = x(idx{:});
-  endfunction
+endfunction

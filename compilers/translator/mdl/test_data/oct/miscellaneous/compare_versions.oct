@@ -171,7 +171,7 @@ function out=compare_versions(v1,v2,operator)
   endif
    ## Reverse the output if not is given.
   out = xor(not_op, out);
-  endfunction
+endfunction
  ## tests
  ## test both equality symbols
  %!assert(compare_versions("1", "1", "="), true)

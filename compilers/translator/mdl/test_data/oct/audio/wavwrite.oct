@@ -112,7 +112,7 @@ function wavwrite(y,varargin)
    ## write to file
   c = fwrite(fid, yi, format, 0, BYTEORDER);
   fclose(fid);
-  endfunction
+endfunction
  %!shared fname
  %! fname = tmpnam ();
  %!test

@@ -63,7 +63,7 @@ function cdf=hygecdf(x,t,m,n)
       cdf(i) = discrete_cdf(x(i), v, hygepdf(v, t(i), m(i), n(i)));
     endfor
   endif
-  endfunction
+endfunction
  %!shared x,y
  %! x = [-1 0 1 2 3];
  %! y = [0 1/6 5/6 1 1];

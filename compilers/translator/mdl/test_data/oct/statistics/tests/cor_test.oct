@@ -119,4 +119,4 @@ function t=cor_test(x,y,alt,method)
   if (nargout == 0)
     printf("pval: %g\n", t.pval);
   endif
-  endfunction
+endfunction

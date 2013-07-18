@@ -81,4 +81,4 @@ function X=bitset(A,n,value)
   if (value)
     X = bitor(A, mask);
   endif
-  endfunction
+endfunction

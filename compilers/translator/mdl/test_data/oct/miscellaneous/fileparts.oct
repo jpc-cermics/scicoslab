@@ -53,7 +53,7 @@ function [directory, name, extension, version]=fileparts(filename)
   else 
     print_usage();
   endif
-  endfunction
+endfunction
  %!test
  %! [d, n, e] = fileparts ("file");
  %! assert (strcmp (d, "") && strcmp (n, "file") && strcmp (e, ""));

@@ -28,4 +28,4 @@ function [dX, dy, dZ]=HKMcorr(blk,Avec,par,rp,Rd,sigmu,hRd,dX,dZ,schur,L,UU, ...
   endif
   [dX,dy,dZ] = HKMdirfun(blk, Avec, par, Rd, EinvRc, X, xx);
    %%*****************************************************************
-  endfunction
+endfunction

@@ -27,7 +27,7 @@ function retval=isscalar(x)
   else 
     print_usage();
   endif
-  endfunction
+endfunction
  %!assert(isscalar (1));
  %!assert(!(isscalar ([1, 2])));
  %!assert(!(isscalar ([])));

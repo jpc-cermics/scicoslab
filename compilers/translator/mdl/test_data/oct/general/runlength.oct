@@ -31,5 +31,5 @@ function [count, value]=runlength(x)
   idx = [find(x(1: end - 1) != x(2: end)),length(x)];
   value = x(idx);
   count = diff([0,idx]);
-  endfunction
+endfunction
  %!assert (runlength([2 2 0 4 4 4 0 1 1 1 1]), [2 1 3 1 4]);

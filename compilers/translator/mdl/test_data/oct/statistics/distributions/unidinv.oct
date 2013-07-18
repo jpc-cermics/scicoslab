@@ -47,7 +47,7 @@ function inv=unidinv(x,n)
   else 
     inv(k) = floor(x(k)  .* n(k));
   endif
-  endfunction
+endfunction
  %!shared x
  %! x = [-1 0 0.5 1 2];
  %!assert(unidinv (x, 10*ones(1,5)), [NaN NaN 5 10 NaN], eps);

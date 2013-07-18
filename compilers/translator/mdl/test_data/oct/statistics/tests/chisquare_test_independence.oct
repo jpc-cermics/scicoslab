@@ -43,4 +43,4 @@ function [pval, chisq, df]=chisquare_test_independence(x)
   if (nargout == 0)
     printf("  pval: %g\n", pval);
   endif
-  endfunction
+endfunction

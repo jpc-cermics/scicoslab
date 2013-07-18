@@ -110,7 +110,7 @@ function [Avec, b, y, indeprows, feasible]=checkdeprows(blk,Avec,b,y, ...
    %% K.C. Toh, M.J. Todd, R.H. Tutuncu
    %% Last modified: 2 Feb 01
    %%*****************************************************************************
-  endfunction
+endfunction
 function [Avec, b, y0, indeprows, feasible]=rmdeprows(blk,Avec,b,y0)
   feasible = 1;
    %%
@@ -178,7 +178,7 @@ function [Avec, b, y0, indeprows, feasible]=rmdeprows(blk,Avec,b,y0)
    %% K.C. Toh, M.J. Todd, R.H. Tutuncu
    %% Last modified: July 1998
    %%*****************************************************************************
-  endfunction
+endfunction
 function [indeprows, feasible]=rowreduce(A,b,tol)
    %%
   [m,n] = size(A);
@@ -272,4 +272,4 @@ function [indeprows, feasible]=rowreduce(A,b,tol)
   endif;
   return;
    %%=============================================================================
-  endfunction
+endfunction

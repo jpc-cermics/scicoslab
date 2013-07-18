@@ -57,7 +57,7 @@ function cdf=normcdf(x,mu=0,sigma=1)
     k = !k;
     cdf(k) = stdnormal_cdf((x(k) - mu(k))  ./ sigma(k));
   endif
-  endfunction
+endfunction
  %!shared x,y
  %! x = [-Inf 1 2 Inf];
  %! y = [0, 0.5, 1/2*(1+erf(1/sqrt(2))), 1];

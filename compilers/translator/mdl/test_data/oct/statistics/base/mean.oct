@@ -108,7 +108,7 @@ function y=mean(x,opt1,opt2)
   else 
     error("mean: option `%s' not recognized", opt);
   endif
-  endfunction
+endfunction
  %!test
  %! x = -10:10;
  %! y = x';

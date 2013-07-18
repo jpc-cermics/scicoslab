@@ -156,7 +156,7 @@ function m=moment(x,p,opt1,opt2)
     x = abs(x);
   endif
   m = sum(x .^ p, dim) / n;
-  endfunction
+endfunction
  %!test
  %! x = rand (10);
  %! assert (moment (x,1), mean (x), 1e1*eps);

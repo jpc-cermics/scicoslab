@@ -55,4 +55,4 @@ function [x, P, n, k, d]=unmkpp(pp)
   n = pp.n;
   k = pp.k;
   d = pp.d;
-  endfunction
+endfunction

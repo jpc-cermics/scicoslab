@@ -52,7 +52,7 @@ function cdf=unidcdf(x,n)
   else 
     cdf(k) = floor(x(k))  ./ n(k);
   endif
-  endfunction
+endfunction
  %!shared x,y
  %! x = [0 1 2.5 10 11];
  %! y = [0, 0.1 0.2 1.0 1.0];

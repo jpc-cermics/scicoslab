@@ -27,6 +27,6 @@ function vs=version()
     warning("version: ignoring extra arguments");
   endif
   vs = OCTAVE_VERSION;
-  endfunction
+endfunction
  %!assert(ischar (version ()) && strcmp (version (), OCTAVE_VERSION));
  %!warning version (1);

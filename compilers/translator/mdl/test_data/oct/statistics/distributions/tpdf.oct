@@ -54,7 +54,7 @@ function pdf=tpdf(x,n)
                                                                     n(k))  .* beta( ...
                                                                     n(k) / 2, 1 / 2)));
   endif
-  endfunction
+endfunction
  %!test
  %! x = rand (10,1);
  %! y = 1./(pi * (1 + x.^2));

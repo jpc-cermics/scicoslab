@@ -32,7 +32,7 @@ function y=tand(x)
   y = tan(I0  .* pi);
   y(I0 == fix(I0) & finite(I0)) = 0;
   y(I90 == fix(I90) & finite(I90)) = Inf;
-  endfunction;
+endfunction;
  %!error(tand())
  %!error(tand(1,2))
  %!assert(tand(10:10:80),tan(pi*[10:10:80]/180),-10*eps)

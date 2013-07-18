@@ -19,4 +19,4 @@ function Ax=qprod(pblk,A,x)
   X = spconvert([(1: n)',jj,x]);
   Ax = A * X;
    %%***************************************************
-  endfunction
+endfunction

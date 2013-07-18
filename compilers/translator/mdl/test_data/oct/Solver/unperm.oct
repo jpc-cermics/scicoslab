@@ -28,4 +28,4 @@ function [X, Z, Xiter, Ziter]=unperm(blk,permZ,X,Z,Xiter,Ziter)
     endif
   endfor
    %%*****************************************************************************
-  endfunction
+endfunction

@@ -55,7 +55,7 @@ function inv=cauchy_inv(x,location=0,scale=1)
   else 
     inv(k) = location(k) - scale(k)  .* cot(pi * x(k));
   endif
-  endfunction
+endfunction
  %!shared x
  %! x = [-1 0 0.5 1 2];
  %!assert(cauchy_inv (x, ones(1,5), 2*ones(1,5)), [NaN -Inf 1 Inf NaN], eps);

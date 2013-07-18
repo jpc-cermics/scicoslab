@@ -100,7 +100,7 @@ function tau=kendall(x,y=[])
   if (nargin == 2)
     tau = tau(1: c, (c + 1): columns(x));
   endif
-  endfunction
+endfunction
  %!test
  %! x = [1:2:10];
  %! y = [100:10:149];

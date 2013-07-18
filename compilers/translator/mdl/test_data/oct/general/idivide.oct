@@ -90,7 +90,7 @@ function z=idivide(x,y,op)
       error("idivide: unrecognized rounding type");
     endif
   endif
-  endfunction
+endfunction
  %!shared a, af, b, bf
  %! a = int8(3);
  %! af = 3;

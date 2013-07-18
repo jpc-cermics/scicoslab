@@ -36,7 +36,7 @@ function retval=issquare(x)
   else 
     print_usage();
   endif
-  endfunction
+endfunction
  %!assert(issquare (1));
  %!assert(!(issquare ([1, 2])));
  %!assert(!(issquare ([])));

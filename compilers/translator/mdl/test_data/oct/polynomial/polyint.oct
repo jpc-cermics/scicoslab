@@ -48,4 +48,4 @@ function p=polyint(p,k)
     p = p.';
   endif
   p = [(p  ./ [lp: -1: 1]),k];
-  endfunction
+endfunction

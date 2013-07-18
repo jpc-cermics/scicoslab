@@ -58,4 +58,4 @@ function [schur, UU, VV]=schurmat_qblk(blk,Avec,schur,UU,VV,p,dd,ee,xx)
   endif
   schur = schur + Avec{p}' * spdiags(ddsch, 0, n, n) * Avec{p};
    %%*******************************************************************
-  endfunction
+endfunction

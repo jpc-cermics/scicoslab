@@ -129,4 +129,4 @@ function [n, d]=rat(x,tol)
       n = cat(1, n, s);
     endfor
   endif
-  endfunction
+endfunction

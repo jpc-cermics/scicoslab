@@ -32,7 +32,7 @@ function inv=empirical_inv(x,data)
     error("empirical_inv: DATA must be a vector");
   endif
   inv = discrete_inv(x, data, ones(size(data)));
-  endfunction
+endfunction
  %!shared x,v,y
  %! x = [-1 0 0.1 0.5 1 2];
  %! v = 0.1:0.2:1.9;

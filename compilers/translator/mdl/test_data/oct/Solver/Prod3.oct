@@ -52,4 +52,4 @@ function Q=Prod3(blk,A,B,C,sym,nzlistQ)
   endif
    %%
    %%************************************************************
-  endfunction
+endfunction

@@ -176,7 +176,7 @@ function ret=spline(x,y,xi)
   if (nargin == 3)
     ret = ppval(ret, xi);
   endif
-  endfunction
+endfunction
  %!demo
  %! x = 0:10; y = sin(x);
  %! xspline = 0:0.1:10; yspline = spline(x,y,xspline);

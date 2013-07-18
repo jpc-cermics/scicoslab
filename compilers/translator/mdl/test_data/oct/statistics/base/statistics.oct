@@ -52,7 +52,7 @@ function stats=statistics(x,dim)
   emp_inv = quantile(x, [0.25;0.5;0.75], dim, 7);
   stats = cat(dim, min(x, [], dim), emp_inv, max(x, [], dim), mean(x, dim),  ...
              std(x, [], dim), skewness(x, dim), kurtosis(x, dim));
-  endfunction
+endfunction
  %!test
  %! x = rand (7,5);
  %! s = statistics (x);

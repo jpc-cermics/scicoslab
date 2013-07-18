@@ -75,4 +75,4 @@ function [pval, Tsq]=hotelling_test_2(x,y)
   if (nargout == 0)
     printf("  pval: %g\n", pval);
   endif
-  endfunction
+endfunction

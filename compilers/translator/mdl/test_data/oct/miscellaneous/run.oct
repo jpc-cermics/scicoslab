@@ -51,4 +51,4 @@ function run(s)
       error("run: %s not found", s);
     endif
   endif
-  endfunction
+endfunction

@@ -67,4 +67,4 @@ function X=loadaudio(name,ext,bps)
     error("loadaudio: unsupported extension");
   endif
   fclose(num);
-  endfunction
+endfunction

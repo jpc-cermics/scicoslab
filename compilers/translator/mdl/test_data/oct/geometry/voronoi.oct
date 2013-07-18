@@ -149,7 +149,7 @@ function [vx, vy]=voronoi(varargin)
     vx = Vvx;
     vy = Vvy;
   endif
-  endfunction
+endfunction
  %!demo
  %! voronoi (rand(10,1), rand(10,1));
  %!testif HAVE_QHULL

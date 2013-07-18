@@ -57,7 +57,7 @@ function msg=nargoutchk(mina,maxa,narg,outtype)
      ## struct inputs
     error("nargoutchk: error does not yet support struct inputs");
   endif
-  endfunction
+endfunction
  ## Tests
  %!shared stmin, stmax
  %!  stmin = struct ("message", "not enough output arguments",

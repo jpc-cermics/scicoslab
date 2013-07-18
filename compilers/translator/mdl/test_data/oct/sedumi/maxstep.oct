@@ -65,4 +65,4 @@ function tp=maxstep(dx,x,auxx,K)
     mindx = min(mindx, mindxs);
   endif
   tp = 1 / max(-mindx, 1E-16);
-  endfunction
+endfunction

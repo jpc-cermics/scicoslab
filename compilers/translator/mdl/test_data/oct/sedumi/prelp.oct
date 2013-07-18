@@ -101,4 +101,4 @@ function [A, b, c, lenx, lbounds]=prelp(pname)
    %--------------------------------------------------
    %checkdense(A);
   times(2) = cputime - t0;
-  endfunction
+endfunction

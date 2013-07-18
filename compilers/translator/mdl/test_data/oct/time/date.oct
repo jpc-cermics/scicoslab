@@ -31,5 +31,5 @@
  ## Author: jwe
 function retval=date()
   retval = strftime("%d-%b-%Y", localtime(time()));
-  endfunction
+endfunction
  %!assert(strcmp (date (), strftime ("%d-%b-%Y", localtime (time ()))));

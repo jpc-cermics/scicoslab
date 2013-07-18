@@ -83,7 +83,7 @@ function x=repmat(a,m,n)
     a = reshape(a, aaidx(:));
     x = reshape(a(cidx{:}), idx  .* aidx);
   endif
-  endfunction
+endfunction
  # Test various methods of providing size parameters
  %!shared x
  %! x = [1 2;3 4];

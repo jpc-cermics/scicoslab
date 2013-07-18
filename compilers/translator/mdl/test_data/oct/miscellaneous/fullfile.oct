@@ -47,7 +47,7 @@ function filename=fullfile(varargin)
   else 
     print_usage();
   endif
-  endfunction
+endfunction
  %!shared fs, fsx, xfs, fsxfs, xfsy
  %! fs = filesep ();
  %! fsx = cstrcat (fs, "x");

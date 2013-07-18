@@ -230,7 +230,7 @@ function [r, p, k, e]=residue(b,a,varargin)
   endfor
    ## Solve for the residues.
   r = A \ B;
-  endfunction
+endfunction
 function [pnum, pden, e]=rresidue(r,p,k,toler,e)
    ## Reconstitute the numerator and denominator polynomials from the
    ## residues, poles, and direct term.
@@ -300,7 +300,7 @@ function [pnum, pden, e]=rresidue(r,p,k,toler,e)
   pden(abs(pden) < small) = 0;
   pnum = polyreduce(pnum);
   pden = polyreduce(pden);
-  endfunction
+endfunction
  %!test
  %! b = [1, 1, 1];
  %! a = [1, -5, 8, -4];

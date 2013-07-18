@@ -55,4 +55,4 @@ function [pval, chisq, df]=bartlett_test(varargin)
   if (nargout == 0)
     printf("  pval: %g\n", pval);
   endif
-  endfunction
+endfunction

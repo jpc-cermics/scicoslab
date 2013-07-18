@@ -57,7 +57,7 @@ function cdf=logncdf(x,mu=0,sigma=1)
   else 
     cdf(k) = stdnormal_cdf((log(x(k)) - mu(k))  ./ sigma(k));
   endif
-  endfunction
+endfunction
  %!shared x,y
  %! x = [-1 0 1 e Inf];
  %! y = [0, 0, 0.5, 1/2+1/2*erf(1/2), 1];

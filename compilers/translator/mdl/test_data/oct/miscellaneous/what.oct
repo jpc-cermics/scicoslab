@@ -79,7 +79,7 @@ function ret=what(d)
   else 
     ret = w;
   endif
-  endfunction
+endfunction
 function __display_filenames__(msg,p,f)
   if (length(f) > 0)
     printf("%s %s:\n\n", msg, p)
@@ -99,4 +99,4 @@ function __display_filenames__(msg,p,f)
       printf(fmt, args{:});
     endfor
   endif
-  endfunction
+endfunction

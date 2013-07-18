@@ -35,7 +35,7 @@ function entries=gzip(varargin)
   else 
     print_usage();
   endif
-  endfunction
+endfunction
  %!error <Invalid call to gzip.  Correct usage is> gzip("1", "2", "3");
  %!error <Invalid call to gzip.  Correct usage is> gzip();
  %!error <output directory does not exist> gzip("1", tmpnam);

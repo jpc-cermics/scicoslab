@@ -39,4 +39,4 @@ function [dX, dy, dZ]=HKMdirfun(blk,Avec,par,Rd,EinvRc,X,xx)
     endif
   endfor
    %%*******************************************************************
-  endfunction
+endfunction

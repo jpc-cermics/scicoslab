@@ -101,4 +101,4 @@ function [d, vfrm]=updtransfo(x,z,w,dIN,K)
    % ------------------------------------------------------------
   [vfrm.s,r] = qrK(vinv, K);
   d.u = triumtriu(r, d.u, K);
-  endfunction
+endfunction

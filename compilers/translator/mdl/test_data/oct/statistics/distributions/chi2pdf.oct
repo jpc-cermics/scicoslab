@@ -38,7 +38,7 @@ function pdf=chi2pdf(x,n)
     error("chi2pdf: X and N must not be complex");
   endif
   pdf = gampdf(x, n / 2, 2);
-  endfunction
+endfunction
  %!shared x,y
  %! x = [-1 0 0.5 1 Inf];
  %! y = [0, 1/2 * exp(-x(2:5)/2)];

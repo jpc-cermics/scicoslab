@@ -83,4 +83,4 @@ function [pval, t, df]=t_test_regression(y,x,rr,r,alt)
   if (nargout == 0)
     printf("pval: %g\n", pval);
   endif
-  endfunction
+endfunction

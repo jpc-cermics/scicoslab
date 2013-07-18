@@ -34,4 +34,4 @@ function M=smat(blk,xvec,isspM)
     endfor
   endif
    %%*********************************************************
-  endfunction
+endfunction

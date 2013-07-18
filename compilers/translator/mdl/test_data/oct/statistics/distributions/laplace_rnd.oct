@@ -50,7 +50,7 @@ function rnd=laplace_rnd(varargin)
   endif
   tmp = rand(sz);
   rnd = (tmp < 1 / 2)  .* log(2 * tmp) - (tmp > 1 / 2)  .* log(2 * (1 - tmp));
-  endfunction
+endfunction
  %!assert(size (laplace_rnd (3)), [3, 3]);
  %!assert(size (laplace_rnd ([4 1])), [4, 1]);
  %!assert(size (laplace_rnd (4,1)), [4, 1]);

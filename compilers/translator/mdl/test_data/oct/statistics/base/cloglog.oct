@@ -38,7 +38,7 @@ function y=cloglog(x)
     print_usage();
   endif
   y = -log(-log(x));
-  endfunction
+endfunction
  %!assert(cloglog(0), -Inf)
  %!assert(cloglog(1), Inf)
  %!assert(cloglog(1/e), 0)

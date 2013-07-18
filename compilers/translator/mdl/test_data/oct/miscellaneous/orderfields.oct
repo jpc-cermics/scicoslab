@@ -93,7 +93,7 @@ function [t, p]=orderfields(s1,s2)
      ## inherit dimensions
     t = reshape(t, size(s1));
   endif
-  endfunction
+endfunction
  %!shared a, b, c
  %! a = struct ("foo", {1, 2}, "bar", {3, 4});
  %! b = struct ("bar", 6, "foo", 5);

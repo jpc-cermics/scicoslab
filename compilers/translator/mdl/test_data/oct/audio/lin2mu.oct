@@ -62,4 +62,4 @@ function y=lin2mu(x,n)
    ## Find exponent and fraction of bineary representation.
   [f,e] = log2(x);
   y = 64 * sig - 16 * e - fix(32 * f) + 335;
-  endfunction
+endfunction

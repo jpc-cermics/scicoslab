@@ -49,7 +49,7 @@ function pdf=poisspdf(x,lambda)
   else 
     pdf(k) = exp(x(k)  .* log(lambda(k)) - lambda(k) - gammaln(x(k) + 1));
   endif
-  endfunction
+endfunction
  %!shared x,y
  %! x = [-1 0 1 2 Inf];
  %! y = [0, exp(-1)*[1 1 0.5], 0];

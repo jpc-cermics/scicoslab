@@ -60,7 +60,7 @@ function pdf=gampdf(x,a,b)
                                                                     k) - gammaln( ...
                                                                     a(k)));
   endif
-  endfunction
+endfunction
  %!shared x,y
  %! x = [-1 0 0.5 1 Inf];
  %! y = [0 exp(-x(2:end))];

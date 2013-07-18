@@ -42,7 +42,7 @@ function datetick(varargin)
       axes(oldh);
     end_unwind_protect
   endif
-  endfunction
+endfunction
  %!demo
  %! yr = 1900:10:2000;
  %! pop = [76.094, 92.407, 106.461, 123.077 131.954, 151.868, 179.979, ...
@@ -220,7 +220,7 @@ function __datetick__(varargin)
          sticks, strcat(ax, "lim"), [min(ticks),max(ticks)]);
     endif
   endif
-  endfunction
+endfunction
 function [a, b]=__magform__(x)
   if (x == 0)
     a = 0;
@@ -238,7 +238,7 @@ function [a, b]=__magform__(x)
       a = -a;
     endif
   endif
-  endfunction
+endfunction
  ## A translation from Tom Holoryd's python code at
  ## http://kurage.nimh.nih.gov/tomh/tics.py
 function sep=__calc_tick_sep__(lo,hi)
@@ -261,4 +261,4 @@ function sep=__calc_tick_sep__(lo,hi)
     x = 10;
   endif
   sep = x * 10 .^ b;
-  endfunction
+endfunction

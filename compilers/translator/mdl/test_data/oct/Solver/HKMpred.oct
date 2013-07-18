@@ -249,4 +249,4 @@ function [dX, dy, dZ, schur, L, UU, VV, E, SMWmat, hRd]=HKMpred(blk,Avec,par, ..
   endif
   [dX,dy,dZ] = HKMdirfun(blk, Avec, par, Rd, EinvRc, X, xx);
    %%*******************************************************************
-  endfunction
+endfunction

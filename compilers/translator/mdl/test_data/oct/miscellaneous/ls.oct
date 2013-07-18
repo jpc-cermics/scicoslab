@@ -63,5 +63,5 @@ function retval=ls(varargin)
   else 
     error("ls: expecting all arguments to be character strings");
   endif
-  endfunction
+endfunction
  %!error ls (1);

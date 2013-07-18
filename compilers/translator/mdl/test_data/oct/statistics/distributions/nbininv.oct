@@ -83,7 +83,7 @@ function inv=nbininv(x,n,p)
     endwhile
   endif
   inv(k) = m;
-  endfunction
+endfunction
  %!shared x
  %! x = [-1 0 3/4 1 2];
  %!assert(nbininv (x, ones(1,5), 0.5*ones(1,5)), [NaN 0 1 Inf NaN]);

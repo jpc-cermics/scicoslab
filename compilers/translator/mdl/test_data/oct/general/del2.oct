@@ -148,4 +148,4 @@ function D=del2(M,varargin)
     endif
   endfor
   D = D  ./ nd;
-  endfunction
+endfunction

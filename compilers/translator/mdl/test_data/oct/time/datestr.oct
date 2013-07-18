@@ -255,7 +255,7 @@ function retval=datestr(date,f,p)
       retval = [retval;str];
     endif
   endfor
-  endfunction
+endfunction
  # simple tests
  %!shared testtime
  %! testtime = [2005.0000, 12.0000, 18.0000, 2.0000, 33.0000, 17.3822];

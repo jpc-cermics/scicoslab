@@ -80,7 +80,7 @@ function rnd=chi2rnd(n,varargin)
     k = (n > 0) | (n < Inf);
     rnd(k) = 2 * randg(n(k) / 2);
   endif
-  endfunction
+endfunction
  %!assert(size (chi2rnd (2)), [1, 1]);
  %!assert(size (chi2rnd (ones(2,1))), [2, 1]);
  %!assert(size (chi2rnd (ones(2,2))), [2, 2]);

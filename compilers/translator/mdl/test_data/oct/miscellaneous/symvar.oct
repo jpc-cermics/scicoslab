@@ -25,4 +25,4 @@
  ## @end deftypefn
 function args=symvar(s)
   args = argnames(inline(s));
-  endfunction
+endfunction

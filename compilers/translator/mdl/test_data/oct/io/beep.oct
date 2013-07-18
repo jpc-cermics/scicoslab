@@ -26,5 +26,5 @@ function beep()
     print_usage();
   endif
   puts("\a");
-  endfunction
+endfunction
  %!error (beep (1))

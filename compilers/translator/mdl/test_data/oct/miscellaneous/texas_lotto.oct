@@ -45,4 +45,4 @@ function picks=texas_lotto()
     endif
   endwhile
   picks = sort(picks);
-  endfunction
+endfunction

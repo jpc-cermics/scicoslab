@@ -57,7 +57,7 @@ function pdf=normpdf(x,mu=0,sigma=1)
     k = !isinf(mu) & (sigma > 0) & (sigma < Inf);
     pdf(k) = stdnormal_pdf((x(k) - mu(k))  ./ sigma(k))  ./ sigma(k);
   endif
-  endfunction
+endfunction
  %!shared x,y
  %! x = [-Inf 1 2 Inf];
  %! y = 1/sqrt(2*pi)*exp (-(x-1).^2/2);

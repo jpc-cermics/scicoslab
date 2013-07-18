@@ -39,7 +39,7 @@ function retval=isa(x,cname)
       retval = __isa_parent__(x, cname);
     endif
   endif
-  endfunction
+endfunction
  %!assert (isa ("char", "float"), false)
  %!assert (isa (double (13), "float"), true)
  %!assert (isa (single (13), "float"), true)

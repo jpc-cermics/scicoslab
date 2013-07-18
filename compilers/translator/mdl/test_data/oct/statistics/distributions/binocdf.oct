@@ -54,7 +54,7 @@ function cdf=binocdf(x,n,p)
   else 
     cdf(k) = 1 - betainc(p(k), tmp + 1, n(k) - tmp);
   endif
-  endfunction
+endfunction
  %!shared x,y
  %! x = [-1 0 1 2 3];
  %! y = [0 1/4 3/4 1 1];

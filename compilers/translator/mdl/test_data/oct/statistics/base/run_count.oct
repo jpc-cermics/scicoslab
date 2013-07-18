@@ -76,7 +76,7 @@ function retval=run_count(x,n,dim)
   if (dim != 1)
     retval = ipermute(retval, perm);
   endif
-  endfunction
+endfunction
  %!assert(run_count (magic(3), 4), [1,0,1;1,0,1;0,1,0;0,0,0])
  %!assert(run_count (magic(3), 4, 2), [1,0,1;1,0,1;0,1,0;0,0,0]')
  %!assert(run_count (5:-1:1, 5), [5, 0, 0, 0, 0])

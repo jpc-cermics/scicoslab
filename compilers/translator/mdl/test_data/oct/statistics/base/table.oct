@@ -53,7 +53,7 @@ function [t, v, w]=table(x,y)
       endfor
     endfor
   endif
-  endfunction
+endfunction
  %% Test input validation
  %!error table ()
  %!error table (1, 2, 3)

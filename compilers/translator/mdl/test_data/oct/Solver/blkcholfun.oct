@@ -50,4 +50,4 @@ function [Xchol, indef]=blkchol(blk,X,permX)
     indef = max(indef);
   endif
    %%=================================================================      
-  endfunction
+endfunction

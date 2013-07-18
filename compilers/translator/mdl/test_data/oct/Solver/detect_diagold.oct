@@ -121,4 +121,4 @@ function [blk, Avec, C, b, iidxdiag]=detect_diag(blk,Avec,C,b)
   endif
    %%
    %%******************************************************************
-  endfunction
+endfunction

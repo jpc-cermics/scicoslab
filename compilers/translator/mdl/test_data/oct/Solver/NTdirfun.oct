@@ -37,4 +37,4 @@ function [dX, dy, dZ]=NTdirfun(blk,Avec,par,Rd,EinvRc,xx)
     endif
   endfor
    %%*******************************************************************
-  endfunction
+endfunction

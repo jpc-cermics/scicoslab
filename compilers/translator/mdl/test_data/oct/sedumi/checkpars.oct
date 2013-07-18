@@ -188,4 +188,4 @@ function pars=checkpars(pars,lponly)
     cgpars.refine = 1;
   endif
   pars.cg = cgpars;
-  endfunction
+endfunction

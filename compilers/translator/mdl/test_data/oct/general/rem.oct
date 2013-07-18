@@ -51,7 +51,7 @@ function r=rem(x,y)
   else 
     error("rem: complex arguments are not allowed");
   endif
-  endfunction
+endfunction
  %!assert(rem ([1, 2, 3; -1, -2, -3], 2), [1, 0, 1; -1, 0, -1]);
  %!assert(rem ([1, 2, 3; -1, -2, -3], 2 * ones (2, 3)),[1, 0, 1; -1, 0, -1]);
  %!error rem ();

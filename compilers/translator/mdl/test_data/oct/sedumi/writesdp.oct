@@ -246,4 +246,4 @@ function writesdp(fname,A,b,c,K)
       fprintf(fid, '%d\n%d\n%.18e\n', [II,JJ,V]');
     endif;
   endif;
-  endfunction
+endfunction

@@ -28,4 +28,4 @@ function retval=flops()
   endif
   warning("flops is a flop, always returning zero");
   retval = 0;
-  endfunction
+endfunction

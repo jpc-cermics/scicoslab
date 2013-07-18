@@ -70,4 +70,4 @@ function [pval, t, df]=t_test(x,m,alt)
   if (nargout == 0)
     printf("  pval: %g\n", pval);
   endif
-  endfunction
+endfunction

@@ -38,7 +38,7 @@ function cdf=chi2cdf(x,n)
     error("chi2cdf: X and N must not be complex");
   endif
   cdf = gamcdf(x, n / 2, 2);
-  endfunction
+endfunction
  %!shared x,y
  %! x = [-1 0 0.5 1 2];
  %! y = [0, 1 - exp(-x(2:end)/2)];

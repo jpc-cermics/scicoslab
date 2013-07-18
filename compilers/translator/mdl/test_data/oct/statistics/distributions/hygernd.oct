@@ -97,7 +97,7 @@ function rnd=hygernd(t,m,n,varargin)
       rnd(i) = v(lookup(cumsum(p(1: end - 1)) / sum(p), rn(i)) + 1);
     endfor
   endif
-  endfunction
+endfunction
  %!assert(size (hygernd (4,2,2)), [1, 1]);
  %!assert(size (hygernd (4*ones(2,1), 2,2)), [2, 1]);
  %!assert(size (hygernd (4*ones(2,2), 2,2)), [2, 2]);

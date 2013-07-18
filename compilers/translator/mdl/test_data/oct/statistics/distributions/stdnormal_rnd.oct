@@ -50,7 +50,7 @@ function rnd=stdnormal_rnd(varargin)
     sz = [varargin{:}];
   endif
   rnd = randn(sz);
-  endfunction
+endfunction
  %!assert(size (stdnormal_rnd (3)), [3, 3]);
  %!assert(size (stdnormal_rnd ([4 1])), [4, 1]);
  %!assert(size (stdnormal_rnd (4,1)), [4, 1]);

@@ -20,4 +20,4 @@ function trXZ=blktrace(blk,X,Z)
     endif
   endfor
    %%**********************************************************************
-  endfunction
+endfunction

@@ -53,4 +53,4 @@ function bug_report()
       unlink(prefs);
     endif
   end_unwind_protect
-  endfunction
+endfunction

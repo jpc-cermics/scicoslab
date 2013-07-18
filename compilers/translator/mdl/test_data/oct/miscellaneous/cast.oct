@@ -37,4 +37,4 @@ function retval=cast(val,typ)
   else 
     print_usage();
   endif
-  endfunction
+endfunction

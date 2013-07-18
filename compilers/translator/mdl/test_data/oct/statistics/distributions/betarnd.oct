@@ -88,7 +88,7 @@ function rnd=betarnd(a,b,varargin)
     r = randg(a(k));
     rnd(k) = r  ./ (r + randg(b(k)));
   endif
-  endfunction
+endfunction
  %!assert(size (betarnd (1,2)), [1, 1]);
  %!assert(size (betarnd (ones(2,1), 2)), [2, 1]);
  %!assert(size (betarnd (ones(2,2), 2)), [2, 2]);

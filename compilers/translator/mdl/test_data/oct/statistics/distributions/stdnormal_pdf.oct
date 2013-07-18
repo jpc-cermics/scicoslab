@@ -32,7 +32,7 @@ function pdf=stdnormal_pdf(x)
     error("stdnormal_pdf: X must not be complex");
   endif
   pdf = (2 * pi) ^ (-1 / 2) * exp(-x .^ 2 / 2);
-  endfunction
+endfunction
  %!shared x,y
  %! x = [-Inf 0 1 Inf];
  %! y = 1/sqrt(2*pi)*exp (-x.^2/2);

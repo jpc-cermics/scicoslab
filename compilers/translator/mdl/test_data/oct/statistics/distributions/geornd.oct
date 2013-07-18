@@ -83,7 +83,7 @@ function rnd=geornd(p,varargin)
     k = (p == 0);
     rnd(k) = Inf;
   endif
-  endfunction
+endfunction
  %!assert(size (geornd (0.5)), [1, 1]);
  %!assert(size (geornd (0.5*ones(2,1))), [2, 1]);
  %!assert(size (geornd (0.5*ones(2,2))), [2, 2]);

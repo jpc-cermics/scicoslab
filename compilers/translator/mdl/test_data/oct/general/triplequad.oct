@@ -48,13 +48,13 @@ function Q=triplequad(f,xa,xb,ya,yb,za,zb,tol,quadf,varargin)
   endif
   Q = dblquad(@(y,z) inner(y, z, f, xa, xb, tol, quadf, varargin{:}),  ...
              ya, yb, za, zb, tol);
-  endfunction
+endfunction
 function Q=__triplequad_inner__(y,z,f,xa,xb,tol,quadf,varargin)
   Q = zeros(size(y));
   for i = 1: length(y)
     Q(i) = feval(quadf, @(x) f(x, y(i), z, varargin{:}), xa, xb, tol);
   endfor
-  endfunction
+endfunction
  %% These tests are too expensive to run normally. Disable them
  % !#assert (triplequad (@(x,y,z) exp(-x.^2 - y.^2 - z.^2) , -1, 1, -1, 1, -1, 1, [],  @quadgk), pi ^ (3/2) * erf(1).^3, 1e-6)
  % !#assert (triplequad (@(x,y,z) exp(-x.^2 - y.^2 - z.^2) , -1, 1, -1, 1, -1, 1, [],  @quadl), pi ^ (3/2) * erf(1).^3, 1e-6)

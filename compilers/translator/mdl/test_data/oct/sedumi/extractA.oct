@@ -46,4 +46,4 @@ function Apart=extractA(At,Ajc,blk0,blk1,blkstart,blkstart2)
   disp('In Matlab, launch "install_sedumi" in the folder you put the SeDuMi files.')
   disp('For more information see the file Install.txt.')
   error(' ')
-  endfunction
+endfunction

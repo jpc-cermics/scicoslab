@@ -51,7 +51,7 @@ function retval=mahalanobis(x,y)
   w = (x' * x + y' * y) / (xr + yr - 2);
   winv = inv(w);
   retval = (xm - ym) * winv * (xm - ym)';
-  endfunction
+endfunction
  %% Test input validation
  %!error mahalanobis ();
  %!error mahalanobis (1, 2, 3);

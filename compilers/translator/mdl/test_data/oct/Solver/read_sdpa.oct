@@ -236,4 +236,4 @@ function [blk, Avec, C, b]=read_sdpa(fname)
     Avec{1, 1} = Atmp;C{1, 1} = Ctmp;
   endif
    %%******************************************************************
-  endfunction
+endfunction

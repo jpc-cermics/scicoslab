@@ -34,4 +34,4 @@ function sparsity=spars(x)
   else 
     sparsity = 0;
   endif
-  endfunction
+endfunction

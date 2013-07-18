@@ -45,4 +45,4 @@ function yi=__splinen__(x,y,xi,extrapval,f)
     idx |= xi{i} < min(x{i}(:)) | xi{i} > max(x{i}(:));
   endfor
   yi(idx) = extrapval;
-  endfunction
+endfunction

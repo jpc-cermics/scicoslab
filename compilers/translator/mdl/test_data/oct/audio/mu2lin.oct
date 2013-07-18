@@ -64,4 +64,4 @@ function y=mu2lin(x,n=0)
     endif
     y = fix(y * sc);
   endif
-  endfunction
+endfunction

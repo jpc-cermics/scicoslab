@@ -38,7 +38,7 @@ function inv=chi2inv(x,n)
     error("chi2inv: X and N must not be complex");
   endif
   inv = gaminv(x, n / 2, 2);
-  endfunction
+endfunction
  %!shared x
  %! x = [-1 0 0.3934693402873666 1 2];
  %!assert(chi2inv (x, 2*ones(1,5)), [NaN 0 1 Inf NaN], 5*eps);

@@ -71,7 +71,7 @@ function pdf=wblpdf(x,scale=1,shape=1)
                                                                     k)) .^ shape( ...
                                                                     k)));
   endif
-  endfunction
+endfunction
  %!shared x,y
  %! x = [-1 0 0.5 1 Inf];
  %! y = [0, exp(-x(2:4)), NaN];

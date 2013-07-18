@@ -44,4 +44,4 @@ function y=sparbwslv(L,b)
    % 02110-1301, USA
    %
   y = bwblkslv(L, b);
-  endfunction
+endfunction

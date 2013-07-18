@@ -89,7 +89,7 @@ function varargout=ver(pack)
     endif
     varargout{1} = ret;
   endif
-  endfunction
+endfunction
  %!test
  %! result = ver;
  %! assert (result(1).Name, "Octave")

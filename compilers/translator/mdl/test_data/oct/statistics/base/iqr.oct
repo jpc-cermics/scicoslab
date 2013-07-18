@@ -69,7 +69,7 @@ function y=iqr(x,dim)
     rng = [0: n - 1] * stride + offset;
     y(i) = diff(empirical_inv([1 / 4,3 / 4], x(rng)));
   endfor
-  endfunction
+endfunction
  %!assert (iqr (1:101), 50);
  %!assert (iqr (single(1:101)), single(50));
  %%!test

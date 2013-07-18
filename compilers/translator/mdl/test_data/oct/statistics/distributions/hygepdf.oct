@@ -68,7 +68,7 @@ function pdf=hygepdf(x,t,m,n)
                                                                     k)));
     endif
   endif
-  endfunction
+endfunction
  %!shared x,y
  %! x = [-1 0 1 2 3];
  %! y = [0 1/6 4/6 1/6 0];

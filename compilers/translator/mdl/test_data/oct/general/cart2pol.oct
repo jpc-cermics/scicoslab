@@ -48,7 +48,7 @@ function [theta, r, z]=cart2pol(x,y,z)
   else 
     error("cart2pol: arguments must be matrices of same size, or scalar");
   endif
-  endfunction
+endfunction
  %!test
  %! x = [0, 1, 2];
  %! y = 0;

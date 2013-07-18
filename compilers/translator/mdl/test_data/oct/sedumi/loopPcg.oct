@@ -170,4 +170,4 @@ function [y, k, DAy]=loopPcg(L,Lden,At,dense,d,DAt,K,b,p,ssqrNew,cgpars, ...
   if isstruct(y)
     y = y.hi;
   endif
-  endfunction
+endfunction

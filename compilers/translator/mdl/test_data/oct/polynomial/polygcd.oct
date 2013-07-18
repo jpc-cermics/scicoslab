@@ -76,4 +76,4 @@ function x=polygcd(b,a,tol)
   else 
     print_usage();
   endif
-  endfunction
+endfunction

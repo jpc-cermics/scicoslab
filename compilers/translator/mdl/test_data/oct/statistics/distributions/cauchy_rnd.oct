@@ -83,7 +83,7 @@ function rnd=cauchy_rnd(location,scale,varargin)
     k = !isinf(location) & (scale > 0) & (scale < Inf);
     rnd(k) = location(k)(:) - cot(pi * rand(sum(k(:)), 1))  .* scale(k)(:);
   endif
-  endfunction
+endfunction
  %!assert(size (cauchy_rnd (1,2)), [1, 1]);
  %!assert(size (cauchy_rnd (ones(2,1), 2)), [2, 1]);
  %!assert(size (cauchy_rnd (ones(2,2), 2)), [2, 2]);

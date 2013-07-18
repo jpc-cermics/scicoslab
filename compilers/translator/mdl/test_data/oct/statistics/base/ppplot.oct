@@ -67,7 +67,7 @@ function [p, y]=ppplot(x,dist,varargin)
     plot(p, y);
     axis([0,1,0,1]);
   endif
-  endfunction
+endfunction
  %% Test input validation
  %!error ppplot ();
  %!error ppplot (ones(2,2));

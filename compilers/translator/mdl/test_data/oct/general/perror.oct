@@ -31,4 +31,4 @@ function perror(name,err)
   else 
     printf(strerror(name, err));
   endif
-  endfunction
+endfunction

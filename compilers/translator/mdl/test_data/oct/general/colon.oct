@@ -33,4 +33,4 @@
  ## @end deftypefn
 function r=colon(varargin)
   error("colon: not defined for class \"%s\"", class(varargin{1}));
-  endfunction
+endfunction

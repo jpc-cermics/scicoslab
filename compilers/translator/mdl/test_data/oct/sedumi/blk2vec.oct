@@ -41,4 +41,4 @@ function x=blk2vec(X,nL)
     x = [x;vec(X(sumnk + 1: sumnk + nk, sumnk + 1: sumnk + nk))];
     sumnk = sumnk + nk;
   endfor
-  endfunction
+endfunction

@@ -58,7 +58,7 @@ function pdf=fpdf(x,m,n)
                                                                     m(k) / 2, n( ...
                                                                     k) / 2));
   endif
-  endfunction
+endfunction
  %% F (x, 1, m) == T distribution (sqrt (x), m) / sqrt (x)
  %!test
  %! x = rand (10,1);

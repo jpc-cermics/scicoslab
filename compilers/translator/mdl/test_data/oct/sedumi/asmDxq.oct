@@ -66,4 +66,4 @@ function [y, t]=asmDxq(d,x,K,ddotx)
       y = y + [t  .* d.q1;qblkmul(t, d.q2, K.qblkstart)];
     endif
   endif
-  endfunction
+endfunction

@@ -103,7 +103,7 @@ function r=roots(v)
   else 
     r = [];
   endif
-  endfunction
+endfunction
  %!test
  %! p = [poly([3 3 3 3]), 0 0 0 0];
  %! r = sort (roots (p));

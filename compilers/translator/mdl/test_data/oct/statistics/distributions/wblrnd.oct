@@ -83,7 +83,7 @@ function rnd=wblrnd(scale,shape,varargin)
     k = (scale <= 0) | (scale == Inf) | (shape <= 0) | (shape == Inf);
     rnd(k) = NaN;
   endif
-  endfunction
+endfunction
  %!assert(size (wblrnd (1,2)), [1, 1]);
  %!assert(size (wblrnd (ones(2,1), 2)), [2, 1]);
  %!assert(size (wblrnd (ones(2,2), 2)), [2, 2]);

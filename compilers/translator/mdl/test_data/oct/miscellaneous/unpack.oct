@@ -183,16 +183,16 @@ function filelist=unpack(file,directory,filetype)
       filelist = files;
     endif
   endif
-  endfunction
+endfunction
 function files=__parse_zip__(output)
    ## Parse the output from zip and unzip.
   for i = 1: length(output)
     files{i} = output{i}(14: length(output{i}));
   endfor
-  endfunction
+endfunction
 function output=__parse_tar__(output)
    ## This is a noop, but it makes things simpler for other cases.
-  endfunction
+endfunction
 function files=__parse_gzip__(output)
    ## Parse the output from gzip and gunzip returning the files
    ## commpressed (or decompressed).
@@ -216,7 +216,7 @@ function files=__parse_gzip__(output)
       endif
     endif
   endfor
-  endfunction
+endfunction
 function files=__parse_bzip2__(output)
    ## Parse the output from bzip2 and bunzip2 returning the files
    ## commpressed (or decompressed).
@@ -230,4 +230,4 @@ function files=__parse_bzip2__(output)
       files{i} = output{i}(3: endoffilename);
     endif
   endfor
-  endfunction
+endfunction

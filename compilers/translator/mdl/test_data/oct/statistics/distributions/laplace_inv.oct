@@ -39,7 +39,7 @@ function inv=laplace_inv(x)
   inv(k) = ((x(k) < 1 / 2)  .* log(2 * x(k)) - (x(k) > 1 / 2)  .* log( ...
                                                                     2 * (1 - x( ...
                                                                     k))));
-  endfunction
+endfunction
  %!shared x
  %! x = [-1 0 0.5 1 2];
  %!assert(laplace_inv (x), [NaN -Inf 0 Inf NaN]);

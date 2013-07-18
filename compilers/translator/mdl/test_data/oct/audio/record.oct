@@ -45,4 +45,4 @@ function X=record(sec,sampling_rate)
     unlink(file);
   end_unwind_protect
   X = Y - 127;
-  endfunction
+endfunction

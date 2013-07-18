@@ -49,4 +49,4 @@ function [W, G, sv, gamx, gamz, dd, ee, ff]=NTscaling(blk,X,Z,Zchol,invZchol)
     endif
   endfor
    %%**********************************************************************
-  endfunction
+endfunction

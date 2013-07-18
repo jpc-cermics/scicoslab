@@ -118,7 +118,7 @@ function [beta, sigma, r]=ols(y,x)
     endif
     sigma = r' * r / (nr - rnk);
   endif
-  endfunction
+endfunction
  %!test
  %! x = [1:5]';
  %! y = 3*x + 2;

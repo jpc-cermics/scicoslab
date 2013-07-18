@@ -34,4 +34,4 @@ function Fu=qops(pblk,w,f,options,u)
     Fu = mexqops(pblk, 1  ./ w, Fu, 3);
   endif
    %%********************************************************
-  endfunction
+endfunction

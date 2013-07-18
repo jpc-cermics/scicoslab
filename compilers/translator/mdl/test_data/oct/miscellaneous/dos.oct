@@ -36,4 +36,4 @@ function [status, text]=dos(cmd,echo_arg)
       printf("%s\n", text);
     endif
   endif
-  endfunction
+endfunction

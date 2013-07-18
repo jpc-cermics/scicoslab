@@ -49,4 +49,4 @@ function yi=ppval(pp,xi)
       yi = yi.';
     endif
   endif
-  endfunction
+endfunction

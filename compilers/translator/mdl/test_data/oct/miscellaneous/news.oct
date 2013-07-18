@@ -30,4 +30,4 @@ function news()
   else 
     error("news: unable to locate NEWS file");
   endif
-  endfunction
+endfunction

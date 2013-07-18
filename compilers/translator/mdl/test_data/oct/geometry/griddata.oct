@@ -115,7 +115,7 @@ function [rx, ry, rz]=griddata(x,y,z,xi,yi,method)
   elseif (nargout == 0)
     mesh(xi, yi, zi);
   endif
-  endfunction
+endfunction
  %!testif HAVE_QHULL
  %! [xx,yy]=meshgrid(linspace(-1,1,32));
  %! x = xx(:);

@@ -47,7 +47,7 @@ function [idx, p]=tsearchn(x,t,xi)
     p(ni(intri), :) = b(intri, :);
     ni(intri) = [];
   endfor
-  endfunction
+endfunction
 function Beta=cart2bary(T,P)
    ## Conversion of Cartesian to Barycentric coordinates.
    ## Given a reference simplex in N dimensions represented by a
@@ -75,7 +75,7 @@ function Beta=cart2bary(T,P)
   Beta = (P - ones(M, 1) * T(end, :)) / (T(1: end - 1, :) - ones(N, 1) * T( ...
                                                                     end, :));
   Beta(:, end + 1) = 1 - sum(Beta, 2);
-  endfunction
+endfunction
  %!shared x, tri
  %! x = [-1,-1;-1,1;1,-1];
  %! tri = [1, 2, 3];

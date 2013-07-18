@@ -45,7 +45,7 @@ function [theta, phi, r]=cart2sph(x,y,z)
   else 
     error("cart2sph: arguments must be matrices of same size, or scalar");
   endif
-  endfunction
+endfunction
  %!test
  %! x = [0, 1, 2];
  %! y = [0, 1, 2];

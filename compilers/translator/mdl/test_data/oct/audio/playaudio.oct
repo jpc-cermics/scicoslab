@@ -70,7 +70,7 @@ function playaudio(name,ext)
   else 
     print_usage();
   endif
-  endfunction
+endfunction
  %% Test input validation
  %!error playaudio ()
  %!error playaudio (1,2,3)

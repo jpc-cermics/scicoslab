@@ -91,14 +91,14 @@ function entries=__xzip__(commandname,extension,commandtemplate,files,outdir)
   else 
     print_usage();
   endif
-  endfunction
+endfunction
 function [d, f]=myfileparts(files)
   [d,f,ext] = cellfun(@(x) fileparts(x), files, "UniformOutput", false);
   f = cellfun(@(x,y) sprintf("%s%s", x, y), f, ext, "UniformOutput", false);
   idx = cellfun(@(x) isdir(x), files);
   d(idx) = "";
   f(idx) = files(idx);
-  endfunction
+endfunction
  %!error <extension has to be a string with finite length> 
  %!  __xzip__("gzip", "", "gzip -r %s", "bla");
  %!error <no files to move>

@@ -103,7 +103,7 @@ function rnd=binornd(n,p,varargin)
                   1);
     endif
   endif
-  endfunction
+endfunction
  %!assert (binornd (0, 0, 1), 0)
  %!assert (binornd ([0, 0], [0, 0], 1, 2), [0, 0])
  %!assert(size (binornd (2, 1/2)), [1, 1]);

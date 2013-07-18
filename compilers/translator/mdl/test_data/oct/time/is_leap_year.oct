@@ -38,7 +38,7 @@ function retval=is_leap_year(year)
     year = t(1);
   endif
   retval = ((rem(year, 4) == 0 & rem(year, 100) != 0) | rem(year, 400) == 0);
-  endfunction
+endfunction
  %!assert((is_leap_year (2000) == 1 && is_leap_year (1976) == 1
  %! && is_leap_year (1000) == 0 && is_leap_year (1800) == 0
  %! && is_leap_year (1600) == 1));

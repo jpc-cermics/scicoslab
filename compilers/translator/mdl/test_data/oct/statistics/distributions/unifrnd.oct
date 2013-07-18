@@ -83,7 +83,7 @@ function rnd=unifrnd(a,b,varargin)
     k = !(-Inf < a) | !(a < b) | !(b < Inf);
     rnd(k) = NaN;
   endif
-  endfunction
+endfunction
  %!assert(size (unifrnd (1,2)), [1, 1]);
  %!assert(size (unifrnd (ones(2,1), 2)), [2, 1]);
  %!assert(size (unifrnd (ones(2,2), 2)), [2, 2]);

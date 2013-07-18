@@ -99,7 +99,7 @@ function [multp, indx]=mpoles(p,tol,reorder)
   endwhile
   multp = multp(indx);
   indx = ordr(indx);
-  endfunction
+endfunction
  %!test
  %! [mp, n] = mpoles ([0 0], 0.01);
  %! assert (mp, [1; 2])

@@ -86,4 +86,4 @@ function dump_prefs(file)
       fprintf(file, "# %s = <no value or error in displaying it>\n", sym);
     end_try_catch
   endfor
-  endfunction
+endfunction

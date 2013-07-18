@@ -48,7 +48,7 @@ function [x, y, z]=pol2cart(theta,r,z)
   else 
     error("pol2cart: arguments must be matrices of same size, or scalar");
   endif
-  endfunction
+endfunction
  %!test
  %! t = [0, 0.5, 1] * pi;
  %! r = 1;

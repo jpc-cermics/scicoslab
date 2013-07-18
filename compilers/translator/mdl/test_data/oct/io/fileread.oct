@@ -36,7 +36,7 @@ function str=fileread(filename)
   unwind_protect_cleanup
     fclose(fid);
   end_unwind_protect
-  endfunction
+endfunction
  %!test
  %! cstr = {"Hello World", "The answer is 42", "Goodbye World"};
  %! fname = tmpnam ();

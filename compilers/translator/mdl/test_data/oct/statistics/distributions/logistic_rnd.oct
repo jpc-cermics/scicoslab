@@ -49,7 +49,7 @@ function rnd=logistic_rnd(varargin)
     sz = [varargin{:}];
   endif
   rnd = -log(1  ./ rand(sz) - 1);
-  endfunction
+endfunction
  %!assert(size (logistic_rnd (3)), [3, 3]);
  %!assert(size (logistic_rnd ([4 1])), [4, 1]);
  %!assert(size (logistic_rnd (4,1)), [4, 1]);

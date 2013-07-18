@@ -41,4 +41,4 @@ function y=fwblkslv(L,b)
    % Foundation, Inc.,  51 Franklin Street, Fifth Floor, Boston, MA
    % 02110-1301, USA
   error('At OS prompt, type "make" to create cholTool mex-files.')
-  endfunction
+endfunction

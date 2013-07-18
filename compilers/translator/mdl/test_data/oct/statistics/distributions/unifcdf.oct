@@ -55,7 +55,7 @@ function cdf=unifcdf(x,a=0,b=1)
   else 
     cdf(k) = (x(k) < b(k))  .* (x(k) - a(k))  ./ (b(k) - a(k));
   endif
-  endfunction
+endfunction
  %!shared x,y
  %! x = [-1 0 0.5 1 2] + 1;
  %! y = [0 0 0.5 1 1];

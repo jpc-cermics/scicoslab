@@ -91,7 +91,7 @@ function [x, solve_ok, SMWmat]=schursysolve(H,L,U,V,E,b,matfct_options, ...
       x = [x1;x2];
     endfor
   endif
-  endfunction
+endfunction
  %%
  %%*************************************************************************
  %% linslv: Solve a linear system H*x = b
@@ -111,4 +111,4 @@ function x=linslv(L,b,matfct_options)
   endif
    %%
    %%*************************************************************************
-  endfunction
+endfunction

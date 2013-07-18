@@ -30,7 +30,7 @@
  ## @end deftypefn
 function x=csvread(filename,varargin)
   x = dlmread(filename, ",", varargin{:});
-  endfunction
+endfunction
  %% Tests for csvread() are in csvwrite()
  %% Mark file as being tested
  %!assert (1)

@@ -77,4 +77,4 @@ function varargout=ind2sub(dims,ind)
   else 
     print_usage();
   endif
-  endfunction
+endfunction

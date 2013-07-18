@@ -49,7 +49,7 @@ function y=logical(x)
   else 
     print_usage();
   endif
-  endfunction
+endfunction
  %!assert (logical ([]), zeros ([0, 0], "logical"));
  %!assert (logical (zeros (2, 0)), zeros ([2, 0], "logical"));
  %!assert (logical (0), false);

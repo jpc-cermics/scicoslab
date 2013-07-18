@@ -83,7 +83,7 @@ function r=mod(x,y)
   else 
     error("mod: complex arguments are not allowed");
   endif
-  endfunction
+endfunction
  ## empty input test
  %!assert (isempty(mod([], [])));
  ## x mod y, y != 0 tests

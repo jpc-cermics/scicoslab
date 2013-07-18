@@ -99,4 +99,4 @@ function [pval, f, df_b, df_w]=anova(y,g)
     printf("p-value              %15.4f\n", pval);
     printf("\n");
   endif
-  endfunction
+endfunction

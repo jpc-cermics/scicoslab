@@ -152,4 +152,4 @@ function retval=license(varargin)
       error("type `help license' for usage info");
     endif
   endif
-  endfunction
+endfunction

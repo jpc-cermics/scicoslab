@@ -48,7 +48,7 @@ function s=getfield(s,varargin)
       s = s.(i);
     endif
   endfor
-  endfunction
+endfunction
  %!test
  %! x.a = "hello";
  %! assert(getfield(x,"a"),"hello");

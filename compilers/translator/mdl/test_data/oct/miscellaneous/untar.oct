@@ -36,4 +36,4 @@ function varargout=untar(files,outputdir)
   else 
     unpack(files, outputdir, mfilename());
   endif
-  endfunction
+endfunction

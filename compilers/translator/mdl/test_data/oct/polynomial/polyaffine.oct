@@ -51,7 +51,7 @@ function g=polyaffine(f,mu)
     g = g(ii) * (toeplitz(w)  .* pascal(lf, -1));
     g = g(ii);
   endif
-  endfunction
+endfunction
  %!test
  %! f = [1/5 4/5 -7/5 -2];
  %!

@@ -58,4 +58,4 @@ function entries=tar(tarfile,files,root)
   else 
     print_usage("tar");
   endif
-  endfunction
+endfunction

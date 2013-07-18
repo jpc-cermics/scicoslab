@@ -26,4 +26,4 @@ function t=isdir(x)
   else 
     print_usage("isdir");
   endif
-  endfunction
+endfunction

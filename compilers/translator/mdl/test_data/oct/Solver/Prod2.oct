@@ -77,4 +77,4 @@ function C=Prod2(blk,A,B,options)
     error(['Prod2: A,B must be matrices']);
   endif
    %%*******************************************************************
-  endfunction
+endfunction

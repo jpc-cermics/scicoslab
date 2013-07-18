@@ -28,7 +28,7 @@ function idx=dsearch(x,y,tri,xi,yi,s)
     print_usage();
   endif
   idx = __dsearchn__([x(:),y(:)], [xi(:),yi(:)]);
-  endfunction
+endfunction
  %!shared x, y, tri
  %! x = [-1;-1;1];
  %! y = [-1;1;-1];

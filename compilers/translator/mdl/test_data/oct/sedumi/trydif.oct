@@ -70,4 +70,4 @@ function [t, wr, w]=trydif(t,wrIN,wIN,x,z,pars,K)
     w = wIN;
     wr = wrIN;
   endif
-  endfunction
+endfunction

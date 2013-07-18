@@ -69,4 +69,4 @@ function [pval, z]=u_test(x,y,alt)
   if (nargout == 0)
     printf("  pval: %g\n", pval);
   endif
-  endfunction
+endfunction

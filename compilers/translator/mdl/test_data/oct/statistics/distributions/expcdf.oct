@@ -54,7 +54,7 @@ function cdf=expcdf(x,lambda)
   else 
     cdf(k) = 1 - exp(-x(k)  ./ lambda(k));
   endif
-  endfunction
+endfunction
  %!shared x,y
  %! x = [-1 0 0.5 1 Inf];
  %! y = [0, 1 - exp(-x(2:end)/2)];

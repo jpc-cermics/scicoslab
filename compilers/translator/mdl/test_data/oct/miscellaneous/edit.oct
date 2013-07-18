@@ -386,7 +386,7 @@ function ret=edit(file,state)
    ## Finally we are ready to edit it!
   system(sprintf(FUNCTION.EDITOR, cstrcat("\"", fileandpath, "\"")),  ...
         [], FUNCTION.MODE);
-  endfunction
+endfunction
 function ret=default_home()
   ret = getenv("HOME");
   if (isempty(ret))
@@ -397,7 +397,7 @@ function ret=default_home()
       ret = "";
     endif
   endif
-  endfunction
+endfunction
  ## Return the name associated with the current user ID.
  ##
  ## If LONG_FORM is 1, return the full name.  This will be the
@@ -419,7 +419,7 @@ function ret=default_user(long_form)
   else 
     ret = ent.name;
   endif
-  endfunction
+endfunction
  %!test
  %! s.editor = edit ("get", "editor");
  %! s.home = edit ("get", "home");

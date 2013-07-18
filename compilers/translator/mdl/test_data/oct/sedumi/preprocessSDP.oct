@@ -101,4 +101,4 @@ function [newAt, newb, newc, newK, prepinfo]=preprocessSDP(At,b,c,K)
         newK.rsdpN = newK.rsdpN - 1;
     endswitch
   endfor
-  endfunction
+endfunction

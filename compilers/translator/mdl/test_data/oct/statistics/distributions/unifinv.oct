@@ -51,7 +51,7 @@ function inv=unifinv(x,a=0,b=1)
   else 
     inv(k) = a(k) + x(k)  .* (b(k) - a(k));
   endif
-  endfunction
+endfunction
  %!shared x
  %! x = [-1 0 0.5 1 2];
  %!assert(unifinv (x, ones(1,5), 2*ones(1,5)), [NaN 1 1.5 2 NaN]);

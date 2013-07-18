@@ -75,4 +75,4 @@ function [y, ns]=shiftdim(x,n)
     y = x;
   endif
   ns = n;
-  endfunction
+endfunction

@@ -51,7 +51,7 @@ function pdf=cauchy_pdf(x,location=0,scale=1)
     pdf(k) = ((1  ./ (1 + ((x(k) - location(k))  ./ scale(k)) .^ 2)) / pi  ./ scale( ...
                                                                     k));
   endif
-  endfunction
+endfunction
  %!shared x,y
  %! x = [-1 0 0.5 1 2];
  %! y = 1/pi * ( 2 ./ ((x-1).^2 + 2^2) );

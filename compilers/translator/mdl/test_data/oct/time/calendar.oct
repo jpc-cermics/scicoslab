@@ -80,7 +80,7 @@ function varargout=calendar(varargin)
     puts("     S     M    Tu     W    Th     F     S\n");
     puts(str);
   endif
-  endfunction
+endfunction
  # tests
  %!assert((calendar(2000,2))'(2:31),[0:29]);
  %!assert((calendar(1957,10))'(2:33),[0:31]);

@@ -21,4 +21,4 @@
  ## @end deftypefn
 function retval=mexext()
   retval = "mex";
-  endfunction
+endfunction

@@ -66,7 +66,7 @@ function rnd=discrete_rnd(v,p,varargin)
   endif
   rnd = v(lookup(cumsum(p(1: end - 1)) / sum(p), rand(sz)) + 1);
   rnd = reshape(rnd, sz);
-  endfunction
+endfunction
  %!assert(size (discrete_rnd (1:2, 1:2, 3)), [3, 3]);
  %!assert(size (discrete_rnd (1:2, 1:2, [4 1])), [4, 1]);
  %!assert(size (discrete_rnd (1:2, 1:2, 4, 1)), [4, 1]);

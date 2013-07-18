@@ -29,7 +29,7 @@ function y=sind(x)
   I = x / 180;
   y = sin(I  .* pi);
   y(I == fix(I) & finite(I)) = 0;
-  endfunction
+endfunction
  %!error(sind())
  %!error(sind(1,2))
  %!assert(sind(10:10:90),sin(pi*[10:10:90]/180),-10*eps)

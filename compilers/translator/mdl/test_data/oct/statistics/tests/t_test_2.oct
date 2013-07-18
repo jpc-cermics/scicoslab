@@ -71,4 +71,4 @@ function [pval, t, df]=t_test_2(x,y,alt)
   if (nargout == 0)
     printf("  pval: %g\n", pval);
   endif
-  endfunction
+endfunction

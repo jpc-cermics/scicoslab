@@ -69,4 +69,4 @@ function retval=list_primes(n)
     endif
     p = p + 2;
   endwhile
-  endfunction
+endfunction

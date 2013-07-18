@@ -41,4 +41,4 @@ function ddotX=ddot(d,X,blkstart,Xblkjc)
   disp('In Matlab, launch "install_sedumi" in the folder you put the SeDuMi files.')
   disp('For more information see the file Install.txt.')
   error(' ')
-  endfunction
+endfunction

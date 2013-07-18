@@ -114,4 +114,4 @@ function [xp, yp, K]=posttransfo(x,y,prep,K,pars)
   if nnz(xp) / length(xp) < 2 / 3
     xp = sparse(xp);
   endif
-  endfunction
+endfunction

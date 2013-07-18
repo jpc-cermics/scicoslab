@@ -72,4 +72,4 @@ function [pval, z]=z_test_2(x,y,v_x,v_y,alt)
                "with known var(x) == %g and var(y) == %g:\n", "  pval = %g\n");
     printf(s, alt, v_x, v_y, pval);
   endif
-  endfunction
+endfunction

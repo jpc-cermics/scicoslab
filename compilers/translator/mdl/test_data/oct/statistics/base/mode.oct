@@ -81,7 +81,7 @@ function [m, f, c]=mode(x,dim)
     c{i} = xs(t2(:, i) == f(i), i);
     m(i) = c{i}(1);
   endfor
-  endfunction
+endfunction
  %!test
  %! [m, f, c] = mode (toeplitz (1:5));
  %! assert (m, [1,2,2,2,1]);

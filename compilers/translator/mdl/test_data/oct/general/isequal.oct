@@ -26,4 +26,4 @@ function retval=isequal(x,varargin)
   else 
     print_usage();
   endif
-  endfunction
+endfunction

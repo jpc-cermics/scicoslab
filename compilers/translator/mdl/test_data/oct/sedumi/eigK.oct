@@ -105,4 +105,4 @@ function [lab, q, f]=eigK(x,K)
     q(ifirstk - offq: lastk - offq) = imag(Qk);
     firstk = lastk + 1;nextlab = nextlab + nk;
   endfor
-  endfunction
+endfunction

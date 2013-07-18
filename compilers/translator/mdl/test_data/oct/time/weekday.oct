@@ -60,7 +60,7 @@ function [d, s]=weekday(d,form)
     endif
     s = strvcat(names(d));
   endif
-  endfunction
+endfunction
  # tests
  %!assert(weekday(728647),2)
  ## Test vector inputs for both directions

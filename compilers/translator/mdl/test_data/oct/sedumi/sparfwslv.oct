@@ -54,4 +54,4 @@ function y=sparfwslv(L,b,ysymb)
   else 
     y = fwblkslv(L, b);
   endif
-  endfunction
+endfunction

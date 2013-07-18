@@ -187,7 +187,7 @@ function [y, samples_per_sec, bits_per_sample]=wavread(filename,param)
    ## Deinterleave.
   nr = numel(yi) / channels;
   y = reshape(yi, channels, nr)';
-  endfunction
+endfunction
  ## Given a chunk_id, scan through chunks from the current file position
  ## though at most size bytes.  Return the size of the found chunk, with
  ## file position pointing to the start of the chunk data.  Return -1 for
@@ -207,7 +207,7 @@ function chunk_size=find_chunk(fid,chunk_id,size)
   if (!strcmp(id, chunk_id))
     chunk_size = -1;
   endif
-  endfunction
+endfunction
  ## Mark file as being tested.  Tests for wavread/wavwrite pair are in
  ## wavwrite.m
  %!assert(1)

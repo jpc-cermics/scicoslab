@@ -92,7 +92,7 @@ function [p, s, mu]=polyfit(x,y,n)
   endif
    ## Return a row vector.
   p = p.';
-  endfunction
+endfunction
  %!test
  %! x = [-2, -1, 0, 1, 2];
  %! assert(all (all (abs (polyfit (x, x.^2+x+1, 2) - [1, 1, 1]) < sqrt (eps))));

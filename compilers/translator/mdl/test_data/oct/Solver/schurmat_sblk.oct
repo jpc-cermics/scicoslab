@@ -84,4 +84,4 @@ function schur=schurmat_sblk(blk,At,par,schur,p,X,Y)
     schur = schur + Perm' * schurtmp * Perm;
   endif
    %%*******************************************************************
-  endfunction
+endfunction

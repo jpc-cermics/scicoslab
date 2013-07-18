@@ -48,6 +48,6 @@ function [C, F]=voronoin(pts,options)
   else 
     [C,F] = __voronoi__(caller, pts, options);
   endif
-  endfunction
+endfunction
  %% FIXME: Need functional tests
  %% FIXME: Need input validation tests

@@ -67,7 +67,7 @@ function q=prctile(x,p=[],dim)
    ## Convert from percent to decimal.
   p /= 100;
   q = quantile(x, p, dim);
-  endfunction
+endfunction
  %!test
  %! pct = 50;
  %! q = prctile (1:4, pct, 1);

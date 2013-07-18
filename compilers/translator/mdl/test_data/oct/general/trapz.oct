@@ -85,7 +85,7 @@ function z=trapz(x,y,dim)
     z = 0.5 * sum((x(idx1{:}) - x(idx2{:}))  .* (y(idx1{:}) + y(idx2{:})),  ...
                  dim);
   endif
-  endfunction
+endfunction
  %!assert (trapz(1:5), 12)
  %!assert (trapz(0:0.5:2,1:5), 6)
  %!assert (trapz([1:5;1:5],2),[12;12])

@@ -116,7 +116,7 @@ function Q=quadl(f,a,b,tol,trace,varargin)
     is = b - a;
   endif
   Q = adaptlobstp(f, a, b, fa, fb, is, trace, varargin{:});
-  endfunction
+endfunction
  ## ADAPTLOBSTP  Recursive function used by QUADL.
  ##
  ##   Q = ADAPTLOBSTP('F', A, B, FA, FB, IS, TRACE) tries to
@@ -164,7 +164,7 @@ function Q=adaptlobstp(f,a,b,fa,fb,is,trace,varargin)
                                                                     f, mr, mrr, fmr, fmrr, is, trace, varargin{:}) + adaptlobstp( ...
                                                                     f, mrr, b, fmrr, fb, is, trace, varargin{:}));
   endif
-  endfunction
+endfunction
 function r=need_warning(v)
   persistent w=[];
   if (nargin == 0)
@@ -172,4 +172,4 @@ function r=need_warning(v)
   else 
     w = v;
   endif
-  endfunction
+endfunction

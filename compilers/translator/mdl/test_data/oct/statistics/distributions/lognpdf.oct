@@ -55,7 +55,7 @@ function pdf=lognpdf(x,mu=0,sigma=1)
   else 
     pdf(k) = normpdf(log(x(k)), mu(k), sigma(k))  ./ x(k);
   endif
-  endfunction
+endfunction
  %!shared x,y
  %! x = [-1 0 e Inf];
  %! y = [0, 0, 1/(e*sqrt(2*pi)) * exp(-1/2), 0];

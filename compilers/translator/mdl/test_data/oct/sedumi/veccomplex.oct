@@ -71,4 +71,4 @@ function z=veccomplex(x,cpx,K)
     len = sum(K.s(sk: K.rsdpN) .^ 2);
     z(zfirstk: zfirstk + len - 1) = x(firstk: firstk + len - 1);
   endif
-  endfunction
+endfunction

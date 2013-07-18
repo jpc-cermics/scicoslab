@@ -37,7 +37,7 @@ function retval=ctime(t)
   else 
     print_usage();
   endif
-  endfunction
+endfunction
  %!test
  %! t = time ();
  %! assert(strcmp (asctime (localtime (t)), ctime (t)));

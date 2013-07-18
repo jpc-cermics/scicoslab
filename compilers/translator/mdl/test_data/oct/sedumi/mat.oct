@@ -42,4 +42,4 @@ function X=mat(x,n)
     endif
   endif
   X = reshape(x, n, n);
-  endfunction
+endfunction

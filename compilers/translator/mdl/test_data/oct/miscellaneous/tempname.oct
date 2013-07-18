@@ -21,4 +21,4 @@
  ## @end deftypefn
 function filename=tempname(varargin)
   filename = tmpnam(varargin{:});
-  endfunction
+endfunction

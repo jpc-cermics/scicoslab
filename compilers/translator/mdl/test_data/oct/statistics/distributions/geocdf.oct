@@ -51,7 +51,7 @@ function cdf=geocdf(x,p)
   else 
     cdf(k) = 1 - ((1 - p(k)) .^ (x(k) + 1));
   endif
-  endfunction
+endfunction
  %!shared x,y
  %! x = [-1 0 1 Inf];
  %! y = [0 0.5 0.75 1];

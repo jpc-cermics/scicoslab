@@ -52,7 +52,7 @@ function pp=mkpp(x,P,d)
   if (pp.n * prod(d) != rows(P))
     error("mkpp: num intervals in x doesn't match num polynomials in P");
   endif
-  endfunction
+endfunction
  %!demo # linear interpolation
  %! x=linspace(0,pi,5)'; 
  %! t=[sin(x),cos(x)];

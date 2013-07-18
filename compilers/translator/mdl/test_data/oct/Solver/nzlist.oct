@@ -117,4 +117,4 @@ function [isspA, nzlistA, nzlistAsum, isspAy, nzlistAy]=nzlist(blk,Avec)
     endif
   endfor
    %%***********************************************************************
-  endfunction
+endfunction

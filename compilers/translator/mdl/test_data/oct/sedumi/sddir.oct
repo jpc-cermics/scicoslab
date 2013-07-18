@@ -76,4 +76,4 @@ function [dx, dy, dz, dy0, err]=sddir(L,Lden,Lsd,pv,d,v,vfrm,At,DAt,dense,R, ...
   err.maxb = norm(err.b, inf);
   dx(1) = rdx0 * v(1);
   dz = pv - dx;
-  endfunction
+endfunction

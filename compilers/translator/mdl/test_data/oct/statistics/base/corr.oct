@@ -68,7 +68,7 @@ function retval=corr(x,y=[])
     s = sqrt(diag(c));
     retval = c  ./ (s * s');
   endif
-  endfunction
+endfunction
  %!test
  %! x = rand (10);
  %! cc1 = corr (x);

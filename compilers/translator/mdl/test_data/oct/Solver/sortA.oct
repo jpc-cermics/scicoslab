@@ -53,4 +53,4 @@ function [Avec, C, X0, Z0, permA, permZ]=sortA(blk,Avec,C,X0,Z0)
     endif
   endfor
    %%*********************************************************************
-  endfunction
+endfunction

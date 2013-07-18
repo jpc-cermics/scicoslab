@@ -59,7 +59,7 @@ function pdf=binopdf(x,n,p)
                                                                     k) - x(k))  .* log( ...
                                                                     1 - p(k)));
   endif
-  endfunction
+endfunction
  %!shared x,y,tol
  %! if (ismac ())
  %!   tol = eps ();

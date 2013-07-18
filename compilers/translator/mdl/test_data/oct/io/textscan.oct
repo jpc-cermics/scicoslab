@@ -211,7 +211,7 @@ function [C, position]=textscan(fid,format="%f",varargin)
   if (nargout == 2)
     position = ftell(fid);
   endif
-  endfunction
+endfunction
  ## Collect consecutive columns of same class into one cell column
 function C=colloutp(C)
    ## Start at rightmost column and work backwards to avoid ptr mixup
@@ -234,7 +234,7 @@ function C=colloutp(C)
       --ii;
     endif
   endwhile
-  endfunction
+endfunction
  %!test
  %! str = "1,  2,  3,  4\n 5,  ,  ,  8\n 9, 10, 11, 12";
  %! fmtstr = "%f %d %f %s";

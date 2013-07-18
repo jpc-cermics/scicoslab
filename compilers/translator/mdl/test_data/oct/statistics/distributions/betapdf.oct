@@ -77,7 +77,7 @@ function pdf=betapdf(x,a,b)
   pdf(k) = Inf;
   k = (x == 1) & (b < 1);
   pdf(k) = Inf;
-  endfunction
+endfunction
  %!shared x,y
  %! x = [-1 0 0.5 1 2];
  %! y = [0 2 1 0 0];

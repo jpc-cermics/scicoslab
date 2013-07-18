@@ -83,7 +83,7 @@ function rnd=frnd(m,n,varargin)
     k = (m > 0) & (m < Inf) & (n > 0) & (n < Inf);
     rnd(k) = n(k)  ./ m(k)  .* randg(m(k) / 2)  ./ randg(n(k) / 2);
   endif
-  endfunction
+endfunction
  %!assert(size (frnd (1,2)), [1, 1]);
  %!assert(size (frnd (ones(2,1), 2)), [2, 1]);
  %!assert(size (frnd (ones(2,2), 2)), [2, 2]);

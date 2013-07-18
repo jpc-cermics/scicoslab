@@ -67,7 +67,7 @@ function retval=skewness(x,dim)
   idx = find(s > 0);
   x = sum(x .^ 3, dim);
   retval(idx) = x(idx)  ./ (n * s(idx) .^ 3);
-  endfunction
+endfunction
  %!assert(skewness ([-1,0,1]), 0);
  %!assert(skewness ([-2,0,1]) < 0);
  %!assert(skewness ([-1,0,2]) > 0);

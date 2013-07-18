@@ -31,7 +31,7 @@ function pdf=laplace_pdf(x)
     error("laplace_pdf: X must not be complex");
   endif
   pdf = exp(-abs(x)) / 2;
-  endfunction
+endfunction
  %!shared x,y
  %! x = [-Inf -log(2) 0 log(2) Inf];
  %! y = [0, 1/4, 1/2, 1/4, 0]; 

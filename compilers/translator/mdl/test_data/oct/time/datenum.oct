@@ -120,7 +120,7 @@ function [days, secs]=datenum(Y,M,D,h,m,s)
   days = D + (h + (m + s / 60) / 60) / 24;
    ## Output seconds if asked so that etime can be more accurate
   secs = 86400 * D + h * 3600 + m * 60 + s;
-  endfunction
+endfunction
  %!shared part
  %! part = 0.514623842592593;
  %!assert(datenum(2001,5,19), 730990)

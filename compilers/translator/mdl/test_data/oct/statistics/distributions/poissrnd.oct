@@ -80,7 +80,7 @@ function rnd=poissrnd(lambda,varargin)
     k = (lambda > 0) & (lambda < Inf);
     rnd(k) = randp(lambda(k));
   endif
-  endfunction
+endfunction
  %!assert(size (poissrnd (2)), [1, 1]);
  %!assert(size (poissrnd (ones(2,1))), [2, 1]);
  %!assert(size (poissrnd (ones(2,2))), [2, 2]);

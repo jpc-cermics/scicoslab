@@ -173,4 +173,4 @@ function [t, rcdx]=stepdif(d,R,y0,x,y,z,dy0,dx,dy,dz,b,mint,tpmtd)
     t = -y0 / dy0; % For simplicity, we don't search beyond break point.
   endif
   rcdx = y0 * rcdx;
-  endfunction
+endfunction

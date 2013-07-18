@@ -28,4 +28,4 @@ function [dX, dy, dZ]=NTcorr(blk,Avec,par,rp,Rd,sigmu,hRd,dX,dZ,schur,L,UU, ...
   endif
   [dX,dy,dZ] = NTdirfun(blk, Avec, par, Rd, EinvRc, xx);
    %%************************************************************************
-  endfunction
+endfunction

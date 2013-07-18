@@ -83,7 +83,7 @@ function rnd=normrnd(mu,sigma,varargin)
     k = isnan(mu) | isinf(mu) | !(sigma > 0) | !(sigma < Inf);
     rnd(k) = NaN;
   endif
-  endfunction
+endfunction
  %!assert(size (normrnd (1,2)), [1, 1]);
  %!assert(size (normrnd (ones(2,1), 2)), [2, 1]);
  %!assert(size (normrnd (ones(2,2), 2)), [2, 2]);

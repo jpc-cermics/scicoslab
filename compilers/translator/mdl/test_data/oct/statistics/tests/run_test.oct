@@ -45,4 +45,4 @@ function [pval, chisq]=run_test(x)
   if (nargout == 0)
     printf("pval: %g\n", pval);
   endif
-  endfunction
+endfunction

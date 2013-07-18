@@ -70,4 +70,4 @@ function [At, c]=frompack(A,b,C,blk)
    %----------------------------------------
   At = [A.l';A.q';Asdp];
   c = [C.l;C.q;csdp];
-  endfunction
+endfunction

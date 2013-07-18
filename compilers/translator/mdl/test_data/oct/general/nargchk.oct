@@ -52,7 +52,7 @@ function msg=nargchk(mina,maxa,narg,outtype)
   elseif (isempty(msg.message))
     msg = struct([]);
   endif
-  endfunction
+endfunction
  ## Tests
  %!shared stmin, stmax
  %!  stmin = struct ("message", "not enough input arguments",

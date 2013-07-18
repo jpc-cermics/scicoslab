@@ -67,7 +67,7 @@ function yi=griddatan(x,y,xi,method,varargin)
   else 
     error("griddatan: unknown interpolation METHOD");
   endif
-  endfunction
+endfunction
  %!testif HAVE_QHULL
  %! [xx,yy] = meshgrid(linspace(-1,1,32));
  %! xi = [xx(:), yy(:)];

@@ -110,4 +110,4 @@ function y=rotdim(x,k,plane)
   else 
     error("rotdim: internal error!");
   endif
-  endfunction
+endfunction

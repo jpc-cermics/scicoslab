@@ -58,7 +58,7 @@ function retval=substruct(varargin)
   else 
     print_usage();
   endif
-  endfunction
+endfunction
  %!test
  %! x(1,1).type = "()";
  %! x(2,1).type = "{}";

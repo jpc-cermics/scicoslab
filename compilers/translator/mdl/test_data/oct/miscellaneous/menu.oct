@@ -60,4 +60,4 @@ function num=menu(t,varargin)
   unwind_protect_cleanup
     page_screen_output(save_page_screen_output);
   end_unwind_protect
-  endfunction
+endfunction

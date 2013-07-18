@@ -65,7 +65,7 @@ function c=convn(a,b,shape="full")
   endswitch
    ## Perform convolution.
   c = __convn__(a, b);
-  endfunction
+endfunction
  ## Helper function that performs the padding.
 function a=pad(a,left,right)
   cl = class(a);
@@ -75,7 +75,7 @@ function a=pad(a,left,right)
     r(dim) = right(dim);
     a = cat(dim, zeros(l, cl), a, zeros(r, cl));
   endfor
-  endfunction
+endfunction
  %!test
  %! ## Compare to conv2
  %! a = rand (100); 

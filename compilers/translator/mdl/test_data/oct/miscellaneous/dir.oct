@@ -127,4 +127,4 @@ function retval=dir(file)
   else 
     warning("dir: nonexistent file `%s'", file);
   endif
-  endfunction
+endfunction

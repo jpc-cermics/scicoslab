@@ -116,7 +116,7 @@ function y=intwarning(x)
       error("intwarning: unexpected input");
     endif
   endif
-  endfunction
+endfunction
 function __print_int_warn_state__(s)
   fprintf("The state of warning \"%s\" is \"%s\"\n", s, warning("query", s).state);
-  endfunction
+endfunction

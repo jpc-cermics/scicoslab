@@ -79,7 +79,7 @@ function y=circshift(x,n)
   else 
     print_usage();
   endif
-  endfunction
+endfunction
  %!shared x
  %! x = [1, 2, 3; 4, 5, 6; 7, 8, 9];
  %!assert (circshift (x, 1), [7, 8, 9; 1, 2, 3; 4, 5, 6])

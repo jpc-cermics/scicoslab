@@ -27,4 +27,4 @@ function retval=isequalwithequalnans(x,varargin)
   else 
     print_usage();
   endif
-  endfunction
+endfunction

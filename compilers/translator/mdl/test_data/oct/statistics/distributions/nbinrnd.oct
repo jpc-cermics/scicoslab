@@ -90,7 +90,7 @@ function rnd=nbinrnd(n,p,varargin)
     k = (n > 0) & (n < Inf) & (p > 0) & (p <= 1);
     rnd(k) = randp((1 - p(k))  ./ p(k)  .* randg(n(k)));
   endif
-  endfunction
+endfunction
  %!assert(size (nbinrnd (2, 1/2)), [1, 1]);
  %!assert(size (nbinrnd (2*ones(2,1), 1/2)), [2, 1]);
  %!assert(size (nbinrnd (2*ones(2,2), 1/2)), [2, 2]);

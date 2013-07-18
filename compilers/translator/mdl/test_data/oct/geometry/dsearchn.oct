@@ -41,7 +41,7 @@ function [idx, d]=dsearchn(x,tri,xi,outval)
       d(idx2) = outval;
     endif
   endif
-  endfunction
+endfunction
  %!shared x, tri
  %! x = [-1,-1;-1,1;1,-1];
  %! tri = [1,2,3];

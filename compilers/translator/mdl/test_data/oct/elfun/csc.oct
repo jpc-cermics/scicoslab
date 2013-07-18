@@ -26,7 +26,7 @@ function y=csc(x)
     print_usage();
   endif
   y = 1  ./ sin(x);
-  endfunction
+endfunction
  %!test
  %! rt2 = sqrt (2);
  %! rt3 = sqrt (3);

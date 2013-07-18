@@ -65,7 +65,7 @@ function d=addtodate(d,q,f)
   else 
     error("addtodate: Invalid time unit: %s", f);
   endif
-  endfunction
+endfunction
  ## tests
  %!shared d
  %!  d = datenum (2008, 1, 1);

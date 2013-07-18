@@ -30,4 +30,4 @@ function dirname=tempdir()
   if (!isdir(dirname))
     warning("tempdir: `%s' does not exist or is not a directory", dirname);
   endif
-  endfunction
+endfunction

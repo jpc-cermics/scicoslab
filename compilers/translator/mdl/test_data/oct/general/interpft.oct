@@ -80,7 +80,7 @@ function z=interpft(x,n,dim)
     z = inc * reshape(z(1: inc: end), sz);
   endif
   z = ipermute(z, perm);
-  endfunction
+endfunction
  %!demo
  %! t = 0 : 0.3 : pi; dt = t(2)-t(1);
  %! n = length (t); k = 100;

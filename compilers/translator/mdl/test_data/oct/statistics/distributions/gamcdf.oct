@@ -50,7 +50,7 @@ function cdf=gamcdf(x,a,b)
   else 
     cdf(k) = gammainc(x(k)  ./ b(k), a(k));
   endif
-  endfunction
+endfunction
  %!shared x,y
  %! x = [-1 0 0.5 1 2 Inf];
  %! y = [0, gammainc(x(2:end), 1)];

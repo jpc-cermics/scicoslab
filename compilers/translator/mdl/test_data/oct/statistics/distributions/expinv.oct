@@ -57,7 +57,7 @@ function inv=expinv(x,lambda)
   else 
     inv(k) = -lambda(k)  .* log(1 - x(k));
   endif
-  endfunction
+endfunction
  %!shared x
  %! x = [-1 0 0.3934693402873666 1 2];
  %!assert(expinv (x, 2*ones(1,5)), [NaN 0 1 Inf NaN], eps);

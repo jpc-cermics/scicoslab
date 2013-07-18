@@ -62,4 +62,4 @@ function z=qjmul(x,y,K)
                                                                x, K.qblkstart)] / sqrt( ...
                                                                     2);
   endif
-  endfunction
+endfunction

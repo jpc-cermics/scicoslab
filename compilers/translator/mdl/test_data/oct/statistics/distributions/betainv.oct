@@ -89,7 +89,7 @@ function inv=betainv(x,a,b)
     endfor
     inv(k) = y_new;
   endif
-  endfunction
+endfunction
  %!shared x
  %! x = [-1 0 0.75 1 2];
  %!assert(betainv (x, ones(1,5), 2*ones(1,5)), [NaN 0 0.5 1 NaN]);

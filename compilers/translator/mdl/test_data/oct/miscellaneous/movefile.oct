@@ -104,4 +104,4 @@ function [status, msg, msgid]=movefile(f1,f2,force)
   else 
     print_usage();
   endif
-  endfunction
+endfunction

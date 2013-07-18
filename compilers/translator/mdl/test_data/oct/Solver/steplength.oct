@@ -94,7 +94,7 @@ function [xstep, Xchol, invXchol]=steplength(blk,X,dX,Xchol,invXchol, ...
    %% res2: residual norm of the second largest eigen-pair.
    %%
    %%***************************************************************************
-  endfunction
+endfunction
 function [lam, delta, res]=lanczos(Xchol,invXchol,dX,maxit,tol,v)
   n = length(dX);
   V = zeros(n, maxit + 1);H = zeros(maxit + 1, maxit);
@@ -166,4 +166,4 @@ function [lam, delta, res]=lanczos(Xchol,invXchol,dX,maxit,tol,v)
   endfor;
    %%
    %%***************************************************************************
-  endfunction
+endfunction

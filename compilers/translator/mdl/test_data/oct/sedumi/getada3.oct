@@ -43,4 +43,4 @@ function [ADA, absd]=getada3(ADA,A,Ajc1,Aord,udsqr,K)
   disp('In Matlab, launch "install_sedumi" in the folder you put the SeDuMi files.')
   disp('For more information see the file Install.txt.')
   error(' ')
-  endfunction
+endfunction

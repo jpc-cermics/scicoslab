@@ -354,7 +354,7 @@ function [q, err]=quadgk(f,a,b,varargin)
       endif
     end_unwind_protect
   endif
-  endfunction
+endfunction
 function [q, err]=__quadgk_eval__(f,subs)
    ## A (15,7) point pair of Gauss-Konrod quadrature rules. The abscissa
    ## and weights are copied directly from dqk15w.f from quadpack
@@ -387,12 +387,12 @@ function [q, err]=__quadgk_eval__(f,subs)
    ## function.
   q = sum(y * weights15, 2)  .* halfwidth;
   err = abs(sum(y(:, 2: 2: end) * weights7, 2)  .* halfwidth - q);
-  endfunction
+endfunction
 function t=__quadgk_finite_waypoint__(x,a,b)
   c = (-4  .* x + 2. * (b + a))  ./ (b - a);
   k = ((sqrt(c .^ 2 - 4) + c)  ./ 2) .^ (1 / 3);
   t = real((sqrt(3)  .* 1i * (1 - k .^ 2) - (1 + k .^ 2))  ./ 2  ./ k);
-  endfunction
+endfunction
  %error (quadgk (@sin))
  %error (quadgk (@sin, -pi))
  %error (quadgk (@sin, -pi, pi, 'DummyArg'))

@@ -75,7 +75,7 @@ function x=bitcmp(a,n)
     mask = bitshift(bmax, n - amax);
     x = bitxor(bitand(a, mask), mask);
   endif
-  endfunction
+endfunction
  %!shared Amax,Bmax,A
  %! Amax=53;
  %! Bmax = bitmax;

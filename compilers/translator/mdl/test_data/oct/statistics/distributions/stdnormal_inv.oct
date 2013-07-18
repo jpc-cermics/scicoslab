@@ -32,7 +32,7 @@ function inv=stdnormal_inv(x)
     error("stdnormal_inv: X must not be complex");
   endif
   inv = sqrt(2) * erfinv(2 * x - 1);
-  endfunction
+endfunction
  %!shared x
  %! x = [-1 0 0.5 1 2];
  %!assert(stdnormal_inv (x), [NaN -Inf 0 Inf NaN]);

@@ -132,4 +132,4 @@ function [At, b, c, K]=feascpx(m,nLP,qL,rL,nL,denfac)
   y = rand(m, 1) - 0.5;
   c = sparse(At * y) + x;
   K.l = nLP;K.q = qL;K.r = rL;K.s = nL;
-  endfunction
+endfunction

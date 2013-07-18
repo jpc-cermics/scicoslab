@@ -758,4 +758,4 @@ function [obj, X, y, Z, info, runhist, Xiter, yiter, Ziter]=sqlp(blk,Avec,C, ...
   fprintf('------------------------------------------------');
   fprintf('-------------------\n');
    %%=============================================================================
-  endfunction
+endfunction

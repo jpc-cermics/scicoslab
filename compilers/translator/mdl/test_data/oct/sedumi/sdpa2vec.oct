@@ -54,4 +54,4 @@ function x=sdpa2vec(E,K,invperm)
       x = [x;E(4, xjc(knz))];
     endif
   endfor
-  endfunction
+endfunction

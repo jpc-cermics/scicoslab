@@ -31,7 +31,7 @@ function pdf=logistic_pdf(x)
   endif
   cdf = logistic_cdf(x);
   pdf = cdf  .* (1 - cdf);
-  endfunction
+endfunction
  %!shared x,y
  %! x = [-Inf -log(4) 0 log(4) Inf];
  %! y = [0, 0.16, 1/4, 0.16, 0]; 

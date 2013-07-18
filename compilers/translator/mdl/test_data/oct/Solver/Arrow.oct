@@ -27,5 +27,5 @@ function Fx=Arrow(pblk,f,x,options)
                                                      f, 3);
     Fx(idx1) = alpha;
   endif
-  endfunction
+endfunction
  %%********************************************************

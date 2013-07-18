@@ -27,4 +27,4 @@ function [xir, xjc]=sdpasplit(xcol,maxnnz)
   xjc(knz + 1) = n + 1;
   xjc = xjc(1: knz + 1);
   xir = xir(1: knz);
-  endfunction
+endfunction

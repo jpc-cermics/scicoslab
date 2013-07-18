@@ -79,4 +79,4 @@ function y=prepad(x,l,c,dim)
     sz(dim) = l - d;
     y = cat(dim, c * ones(sz), x);
   endif
-  endfunction
+endfunction

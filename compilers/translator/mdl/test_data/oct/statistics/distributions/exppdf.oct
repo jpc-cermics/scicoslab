@@ -49,7 +49,7 @@ function pdf=exppdf(x,lambda)
   else 
     pdf(k) = exp(-x(k)  ./ lambda(k))  ./ lambda(k);
   endif
-  endfunction
+endfunction
  %!shared x,y
  %! x = [-1 0 0.5 1 Inf];
  %! y = gampdf (x, 1, 2);

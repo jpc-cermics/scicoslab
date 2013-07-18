@@ -62,7 +62,7 @@ function [s, i]=sortrows(m,c)
     endfor
   endif
   s = m(i, :);
-  endfunction
+endfunction
  %!shared x, idx
  %! [x, idx] = sortrows ([1, 1; 1, 2; 3, 6; 2, 7], [1, -2]);
  %!assert (x, [1, 2; 1, 1; 2, 7; 3, 6]);

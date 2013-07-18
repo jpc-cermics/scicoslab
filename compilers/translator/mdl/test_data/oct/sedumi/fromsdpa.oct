@@ -121,4 +121,4 @@ function [At, b, c, K]=fromsdpa(fname)
   c = sparse(i, 1, v, N, 1);
   [i,j,v] = find(At);
   At = sparse(i, j, v, N, m);
-  endfunction
+endfunction

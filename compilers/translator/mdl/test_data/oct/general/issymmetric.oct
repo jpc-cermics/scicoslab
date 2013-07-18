@@ -48,7 +48,7 @@ function retval=issymmetric(x,tol)
   else 
     print_usage();
   endif
-  endfunction
+endfunction
  %!assert(issymmetric (1));
  %!assert(!(issymmetric ([1, 2])));
  %!assert(!(issymmetric ([])));

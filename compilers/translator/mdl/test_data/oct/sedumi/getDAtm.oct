@@ -45,4 +45,4 @@ function DAt=getDAtm(A,Ablkjc,dense,DAtdenq,d,K)
   if !isempty(dense.q)
     DAt.q(dense.q, :) = 0.0;
   endif
-  endfunction
+endfunction

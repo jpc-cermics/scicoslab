@@ -377,4 +377,4 @@ function [At, b, c, K, prep, origcoeff]=pretransfo(At,b,c,K,pars)
   else 
     b = full(b);
   endif
-  endfunction
+endfunction
