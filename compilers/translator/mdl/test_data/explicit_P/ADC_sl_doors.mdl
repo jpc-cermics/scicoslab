@@ -1,0 +1,4496 @@
+Model {
+  Name			  "ADC_sl_doors"
+  Version		  6.4
+  MdlSubVersion		  0
+  GraphicalInterface {
+    NumRootInports	    0
+    NumRootOutports	    0
+    ParameterArgumentNames  ""
+    ComputedModelVersion    "1.1"
+    NumModelReferences	    0
+    NumTestPointedSignals   0
+  }
+  SavedCharacterEncoding  "windows-1252"
+  SaveDefaultBlockParams  on
+  SampleTimeColors	  off
+  LibraryLinkDisplay	  "none"
+  WideLines		  off
+  ShowLineDimensions	  off
+  ShowPortDataTypes	  off
+  ShowLoopsOnError	  on
+  IgnoreBidirectionalLines off
+  ShowStorageClass	  off
+  ShowTestPointIcons	  on
+  ShowViewerIcons	  on
+  SortedOrder		  off
+  ExecutionContextIcon	  off
+  ShowLinearizationAnnotations on
+  ScopeRefreshTime	  0.035000
+  OverrideScopeRefreshTime on
+  DisableAllScopes	  off
+  DataTypeOverride	  "UseLocalSettings"
+  MinMaxOverflowLogging	  "UseLocalSettings"
+  MinMaxOverflowArchiveMode "Overwrite"
+  BlockNameDataTip	  off
+  BlockParametersDataTip  off
+  BlockDescriptionStringDataTip	off
+  ToolBar		  on
+  StatusBar		  on
+  BrowserShowLibraryLinks off
+  BrowserLookUnderMasks	  off
+  Created		  "Tue Nov 04 14:42:42 2008"
+  UpdateHistory		  "UpdateHistoryNever"
+  ModifiedByFormat	  "%<Auto>"
+  LastModifiedBy	  "lmaes"
+  ModifiedDateFormat	  "%<Auto>"
+  LastModifiedDate	  "Tue Nov 04 14:42:42 2008"
+  ModelVersionFormat	  "1.%<AutoIncrement:1>"
+  ConfigurationManager	  "None"
+  LinearizationMsg	  "none"
+  Profile		  off
+  ParamWorkspaceSource	  "MATLABWorkspace"
+  AccelSystemTargetFile	  "accel.tlc"
+  AccelTemplateMakefile	  "accel_default_tmf"
+  AccelMakeCommand	  "make_rtw"
+  TryForcingSFcnDF	  off
+  RecordCoverage	  off
+  CovPath		  "/"
+  CovSaveName		  "covdata"
+  CovMetricSettings	  "dw"
+  CovNameIncrementing	  off
+  CovHtmlReporting	  on
+  covSaveCumulativeToWorkspaceVar on
+  CovSaveSingleToWorkspaceVar on
+  CovCumulativeVarName	  "covCumulativeData"
+  CovCumulativeReport	  off
+  CovReportOnPause	  on
+  ExtModeBatchMode	  off
+  ExtModeEnableFloating	  on
+  ExtModeTrigType	  "manual"
+  ExtModeTrigMode	  "normal"
+  ExtModeTrigPort	  "1"
+  ExtModeTrigElement	  "any"
+  ExtModeTrigDuration	  1000
+  ExtModeTrigDurationFloating "auto"
+  ExtModeTrigHoldOff	  0
+  ExtModeTrigDelay	  0
+  ExtModeTrigDirection	  "rising"
+  ExtModeTrigLevel	  0
+  ExtModeArchiveMode	  "off"
+  ExtModeAutoIncOneShot	  off
+  ExtModeIncDirWhenArm	  off
+  ExtModeAddSuffixToVar	  off
+  ExtModeWriteAllDataToWs off
+  ExtModeArmWhenConnect	  on
+  ExtModeSkipDownloadWhenConnect off
+  ExtModeLogAll		  on
+  ExtModeAutoUpdateStatusClock on
+  BufferReuse		  on
+  ProdHWDeviceType	  "32-bit Generic"
+  ShowModelReferenceBlockVersion off
+  ShowModelReferenceBlockIO off
+  Array {
+    Type		    "Handle"
+    Dimension		    1
+    Simulink.ConfigSet {
+      $ObjectID		      1
+      Version		      "1.2.0"
+      Array {
+	Type			"Handle"
+	Dimension		7
+	Simulink.SolverCC {
+	  $ObjectID		  2
+	  Version		  "1.2.0"
+	  StartTime		  "0.0"
+	  StopTime		  "10.0"
+	  AbsTol		  "auto"
+	  FixedStep		  "auto"
+	  InitialStep		  "auto"
+	  MaxNumMinSteps	  "-1"
+	  MaxOrder		  5
+	  ConsecutiveZCsStepRelTol "10*128*eps"
+	  MaxConsecutiveZCs	  "1000"
+	  ExtrapolationOrder	  4
+	  NumberNewtonIterations  1
+	  MaxStep		  "auto"
+	  MinStep		  "auto"
+	  MaxConsecutiveMinStep	  "1"
+	  RelTol		  "1e-3"
+	  SolverMode		  "Auto"
+	  Solver		  "ode45"
+	  SolverName		  "ode45"
+	  ZeroCrossControl	  "UseLocalSettings"
+	  AlgebraicLoopSolver	  "TrustRegion"
+	  SolverResetMethod	  "Fast"
+	  PositivePriorityOrder	  off
+	  AutoInsertRateTranBlk	  off
+	  SampleTimeConstraint	  "Unconstrained"
+	  RateTranMode		  "Deterministic"
+	}
+	Simulink.DataIOCC {
+	  $ObjectID		  3
+	  Version		  "1.2.0"
+	  Decimation		  "1"
+	  ExternalInput		  "[t, u]"
+	  FinalStateName	  "xFinal"
+	  InitialState		  "xInitial"
+	  LimitDataPoints	  on
+	  MaxDataPoints		  "1000"
+	  LoadExternalInput	  off
+	  LoadInitialState	  off
+	  SaveFinalState	  off
+	  SaveFormat		  "Array"
+	  SaveOutput		  on
+	  SaveState		  off
+	  SignalLogging		  on
+	  InspectSignalLogs	  off
+	  SaveTime		  on
+	  StateSaveName		  "xout"
+	  TimeSaveName		  "tout"
+	  OutputSaveName	  "yout"
+	  SignalLoggingName	  "logsout"
+	  OutputOption		  "RefineOutputTimes"
+	  OutputTimes		  "[]"
+	  Refine		  "1"
+	}
+	Simulink.OptimizationCC {
+	  $ObjectID		  4
+	  Array {
+	    Type		    "Cell"
+	    Dimension		    5
+	    Cell		    "ZeroExternalMemoryAtStartup"
+	    Cell		    "ZeroInternalMemoryAtStartup"
+	    Cell		    "InitFltsAndDblsToZero"
+	    Cell		    "OptimizeModelRefInitCode"
+	    Cell		    "NoFixptDivByZeroProtection"
+	    PropName		    "DisabledProps"
+	  }
+	  Version		  "1.2.0"
+	  BlockReduction	  on
+	  BooleanDataType	  on
+	  ConditionallyExecuteInputs on
+	  InlineParams		  off
+	  InlineInvariantSignals  off
+	  OptimizeBlockIOStorage  on
+	  BufferReuse		  on
+	  EnforceIntegerDowncast  on
+	  ExpressionFolding	  on
+	  FoldNonRolledExpr	  on
+	  LocalBlockOutputs	  on
+	  ParameterPooling	  on
+	  RollThreshold		  5
+	  SystemCodeInlineAuto	  off
+	  StateBitsets		  off
+	  DataBitsets		  off
+	  UseTempVars		  off
+	  ZeroExternalMemoryAtStartup on
+	  ZeroInternalMemoryAtStartup on
+	  InitFltsAndDblsToZero	  on
+	  NoFixptDivByZeroProtection off
+	  EfficientFloat2IntCast  off
+	  OptimizeModelRefInitCode off
+	  LifeSpan		  "inf"
+	  BufferReusableBoundary  on
+	}
+	Simulink.DebuggingCC {
+	  $ObjectID		  5
+	  Version		  "1.2.0"
+	  RTPrefix		  "error"
+	  ConsistencyChecking	  "none"
+	  ArrayBoundsChecking	  "none"
+	  SignalInfNanChecking	  "none"
+	  ReadBeforeWriteMsg	  "UseLocalSettings"
+	  WriteAfterWriteMsg	  "UseLocalSettings"
+	  WriteAfterReadMsg	  "UseLocalSettings"
+	  AlgebraicLoopMsg	  "warning"
+	  ArtificialAlgebraicLoopMsg "warning"
+	  CheckSSInitialOutputMsg on
+	  CheckExecutionContextPreStartOutputMsg off
+	  CheckExecutionContextRuntimeOutputMsg	off
+	  SignalResolutionControl "TryResolveAllWithWarning"
+	  BlockPriorityViolationMsg "warning"
+	  MinStepSizeMsg	  "warning"
+	  MaxConsecutiveZCsMsg	  "error"
+	  SolverPrmCheckMsg	  "warning"
+	  InheritedTsInSrcMsg	  "warning"
+	  DiscreteInheritContinuousMsg "warning"
+	  MultiTaskDSMMsg	  "warning"
+	  MultiTaskCondExecSysMsg "none"
+	  MultiTaskRateTransMsg	  "error"
+	  SingleTaskRateTransMsg  "none"
+	  TasksWithSamePriorityMsg "warning"
+	  SigSpecEnsureSampleTimeMsg "warning"
+	  CheckMatrixSingularityMsg "none"
+	  IntegerOverflowMsg	  "warning"
+	  Int32ToFloatConvMsg	  "warning"
+	  ParameterDowncastMsg	  "error"
+	  ParameterOverflowMsg	  "error"
+	  ParameterUnderflowMsg	  "none"
+	  ParameterPrecisionLossMsg "warning"
+	  UnderSpecifiedDataTypeMsg "none"
+	  UnnecessaryDatatypeConvMsg "none"
+	  VectorMatrixConversionMsg "none"
+	  InvalidFcnCallConnMsg	  "error"
+	  FcnCallInpInsideContextMsg "Use local settings"
+	  SignalLabelMismatchMsg  "none"
+	  UnconnectedInputMsg	  "warning"
+	  UnconnectedOutputMsg	  "warning"
+	  UnconnectedLineMsg	  "warning"
+	  SFcnCompatibilityMsg	  "none"
+	  UniqueDataStoreMsg	  "none"
+	  BusObjectLabelMismatch  "warning"
+	  RootOutportRequireBusObject "warning"
+	  AssertControl		  "UseLocalSettings"
+	  EnableOverflowDetection off
+	  ModelReferenceIOMsg	  "none"
+	  ModelReferenceVersionMismatchMessage "none"
+	  ModelReferenceIOMismatchMessage "none"
+	  ModelReferenceCSMismatchMessage "none"
+	  ModelReferenceSimTargetVerbose off
+	  UnknownTsInhSupMsg	  "warning"
+	  ModelReferenceDataLoggingMessage "warning"
+	  ModelReferenceSymbolNameMessage "warning"
+	  ModelReferenceExtraNoncontSigs "error"
+	  StrictBusMsg		  "Warning"
+	}
+	Simulink.HardwareCC {
+	  $ObjectID		  6
+	  Version		  "1.2.0"
+	  ProdBitPerChar	  8
+	  ProdBitPerShort	  16
+	  ProdBitPerInt		  32
+	  ProdBitPerLong	  32
+	  ProdIntDivRoundTo	  "Undefined"
+	  ProdEndianess		  "Unspecified"
+	  ProdWordSize		  32
+	  ProdShiftRightIntArith  on
+	  ProdHWDeviceType	  "32-bit Generic"
+	  TargetBitPerChar	  8
+	  TargetBitPerShort	  16
+	  TargetBitPerInt	  32
+	  TargetBitPerLong	  32
+	  TargetShiftRightIntArith on
+	  TargetIntDivRoundTo	  "Undefined"
+	  TargetEndianess	  "Unspecified"
+	  TargetWordSize	  32
+	  TargetTypeEmulationWarnSuppressLevel 0
+	  TargetPreprocMaxBitsSint 32
+	  TargetPreprocMaxBitsUint 32
+	  TargetHWDeviceType	  "Specified"
+	  TargetUnknown		  off
+	  ProdEqTarget		  on
+	}
+	Simulink.ModelReferenceCC {
+	  $ObjectID		  7
+	  Version		  "1.2.0"
+	  UpdateModelReferenceTargets "IfOutOfDateOrStructuralChange"
+	  CheckModelReferenceTargetMessage "error"
+	  ModelReferenceNumInstancesAllowed "Multi"
+	  ModelReferencePassRootInputsByReference on
+	  ModelReferenceMinAlgLoopOccurrences off
+	}
+	Simulink.RTWCC {
+	  $BackupClass		  "Simulink.RTWCC"
+	  $ObjectID		  8
+	  Array {
+	    Type		    "Cell"
+	    Dimension		    1
+	    Cell		    "IncludeHyperlinkInReport"
+	    PropName		    "DisabledProps"
+	  }
+	  Version		  "1.2.0"
+	  SystemTargetFile	  "grt.tlc"
+	  GenCodeOnly		  off
+	  MakeCommand		  "make_rtw"
+	  GenerateMakefile	  on
+	  TemplateMakefile	  "grt_default_tmf"
+	  GenerateReport	  off
+	  SaveLog		  off
+	  RTWVerbose		  on
+	  RetainRTWFile		  off
+	  ProfileTLC		  off
+	  TLCDebug		  off
+	  TLCCoverage		  off
+	  TLCAssert		  off
+	  ProcessScriptMode	  "Default"
+	  ConfigurationMode	  "Optimized"
+	  ConfigAtBuild		  off
+	  IncludeHyperlinkInReport off
+	  LaunchReport		  off
+	  TargetLang		  "C"
+	  IncludeBusHierarchyInRTWFileBlockHierarchyMap	off
+	  Array {
+	    Type		    "Handle"
+	    Dimension		    2
+	    Simulink.CodeAppCC {
+	      $ObjectID		      9
+	      Array {
+		Type			"Cell"
+		Dimension		16
+		Cell			"IgnoreCustomStorageClasses"
+		Cell			"InsertBlockDesc"
+		Cell			"SFDataObjDesc"
+		Cell			"SimulinkDataObjDesc"
+		Cell			"DefineNamingRule"
+		Cell			"SignalNamingRule"
+		Cell			"ParamNamingRule"
+		Cell			"InlinedPrmAccess"
+		Cell			"CustomSymbolStr"
+		Cell			"CustomSymbolStrGlobalVar"
+		Cell			"CustomSymbolStrType"
+		Cell			"CustomSymbolStrField"
+		Cell			"CustomSymbolStrFcn"
+		Cell			"CustomSymbolStrBlkIO"
+		Cell			"CustomSymbolStrTmpVar"
+		Cell			"CustomSymbolStrMacro"
+		PropName		"DisabledProps"
+	      }
+	      Version		      "1.2.0"
+	      ForceParamTrailComments off
+	      GenerateComments	      on
+	      IgnoreCustomStorageClasses on
+	      IncHierarchyInIds	      off
+	      MaxIdLength	      31
+	      PreserveName	      off
+	      PreserveNameWithParent  off
+	      ShowEliminatedStatement off
+	      IncAutoGenComments      off
+	      SimulinkDataObjDesc     off
+	      SFDataObjDesc	      off
+	      IncDataTypeInIds	      off
+	      PrefixModelToSubsysFcnNames on
+	      MangleLength	      1
+	      CustomSymbolStrGlobalVar "$R$N$M"
+	      CustomSymbolStrType     "$N$R$M"
+	      CustomSymbolStrField    "$N$M"
+	      CustomSymbolStrFcn      "$R$N$M$F"
+	      CustomSymbolStrBlkIO    "rtb_$N$M"
+	      CustomSymbolStrTmpVar   "$N$M"
+	      CustomSymbolStrMacro    "$R$N$M"
+	      DefineNamingRule	      "None"
+	      ParamNamingRule	      "None"
+	      SignalNamingRule	      "None"
+	      InsertBlockDesc	      off
+	      SimulinkBlockComments   on
+	      EnableCustomComments    off
+	      InlinedPrmAccess	      "Literals"
+	      ReqsInCode	      off
+	    }
+	    Simulink.GRTTargetCC {
+	      $BackupClass	      "Simulink.TargetCC"
+	      $ObjectID		      10
+	      Array {
+		Type			"Cell"
+		Dimension		13
+		Cell			"IncludeMdlTerminateFcn"
+		Cell			"CombineOutputUpdateFcns"
+		Cell			"SuppressErrorStatus"
+		Cell			"ERTCustomFileBanners"
+		Cell			"GenerateSampleERTMain"
+		Cell			"GenerateTestInterfaces"
+		Cell			"MultiInstanceERTCode"
+		Cell			"PurelyIntegerCode"
+		Cell			"SupportNonFinite"
+		Cell			"SupportComplex"
+		Cell			"SupportAbsoluteTime"
+		Cell			"SupportContinuousTime"
+		Cell			"SupportNonInlinedSFcns"
+		PropName		"DisabledProps"
+	      }
+	      Version		      "1.2.0"
+	      TargetFcnLib	      "ansi_tfl_tmw.mat"
+	      TargetLibSuffix	      ""
+	      TargetPreCompLibLocation ""
+	      GenFloatMathFcnCalls    "ANSI_C"
+	      UtilityFuncGeneration   "Auto"
+	      GenerateFullHeader      on
+	      GenerateSampleERTMain   off
+	      GenerateTestInterfaces  off
+	      IsPILTarget	      off
+	      ModelReferenceCompliant on
+	      IncludeMdlTerminateFcn  on
+	      CombineOutputUpdateFcns off
+	      SuppressErrorStatus     off
+	      IncludeERTFirstTime     on
+	      ERTFirstTimeCompliant   off
+	      IncludeFileDelimiter    "Auto"
+	      ERTCustomFileBanners    off
+	      SupportAbsoluteTime     on
+	      LogVarNameModifier      "rt_"
+	      MatFileLogging	      on
+	      MultiInstanceERTCode    off
+	      SupportNonFinite	      on
+	      SupportComplex	      on
+	      PurelyIntegerCode	      off
+	      SupportContinuousTime   on
+	      SupportNonInlinedSFcns  on
+	      ExtMode		      off
+	      ExtModeStaticAlloc      off
+	      ExtModeTesting	      off
+	      ExtModeStaticAllocSize  1000000
+	      ExtModeTransport	      0
+	      ExtModeMexFile	      "ext_comm"
+	      RTWCAPISignals	      off
+	      RTWCAPIParams	      off
+	      RTWCAPIStates	      off
+	      GenerateASAP2	      off
+	    }
+	    PropName		    "Components"
+	  }
+	}
+	PropName		"Components"
+      }
+      Name		      "Configuration"
+      SimulationMode	      "normal"
+      CurrentDlgPage	      "Solver"
+    }
+    PropName		    "ConfigurationSets"
+  }
+  Simulink.ConfigSet {
+    $PropName		    "ActiveConfigurationSet"
+    $ObjectID		    1
+  }
+  BlockDefaults {
+    Orientation		    "right"
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    NamePlacement	    "normal"
+    FontName		    "Arial"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+    ShowName		    on
+  }
+  BlockParameterDefaults {
+    Block {
+      BlockType		      SubSystem
+      ShowPortLabels	      on
+      Permissions	      "ReadWrite"
+      PermitHierarchicalResolution "All"
+      TreatAsAtomicUnit	      off
+      SystemSampleTime	      "-1"
+      RTWFcnNameOpts	      "Auto"
+      RTWFileNameOpts	      "Auto"
+      RTWMemSecFuncInitTerm   "Inherit from model"
+      RTWMemSecFuncExecute    "Inherit from model"
+      RTWMemSecDataConstants  "Inherit from model"
+      RTWMemSecDataInternal   "Inherit from model"
+      RTWMemSecDataParameters "Inherit from model"
+      SimViewingDevice	      off
+      DataTypeOverride	      "UseLocalSettings"
+      MinMaxOverflowLogging   "UseLocalSettings"
+    }
+  }
+  AnnotationDefaults {
+    HorizontalAlignment	    "center"
+    VerticalAlignment	    "middle"
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    FontName		    "Arial"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+  }
+  LineDefaults {
+    FontName		    "Arial"
+    FontSize		    9
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+  }
+  System {
+    Name		    "ADC_sl_doors"
+    Location		    [480, 93, 1060, 386]
+    Open		    on
+    ModelBrowserVisibility  off
+    ModelBrowserWidth	    200
+    ScreenColor		    "white"
+    PaperOrientation	    "landscape"
+    PaperPositionMode	    "auto"
+    PaperType		    "A4"
+    PaperUnits		    "centimeters"
+    TiledPaperMargins	    [0.500000, 0.500000, 0.500000, 0.500000]
+    TiledPageScale	    1
+    ShowPageBoundaries	    off
+    ZoomFactor		    "100"
+    ReportName		    "simulink-default.rpt"
+    Block {
+      BlockType		      SubSystem
+      Name		      "ADC"
+      RequirementInfo	      "{} %GIDa_a3df161e_b14f_4092_b2b6_839d09e2a179"
+      Ports		      []
+      Position		      [15, 15, 35, 35]
+      MinAlgLoopOccurrences   off
+      RTWSystemCode	      "Auto"
+      FunctionWithSeparateData off
+      MaskHideContents	      off
+      System {
+	Name			"ADC"
+	Location		[480, 93, 1060, 386]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"A4"
+	PaperUnits		"centimeters"
+	TiledPaperMargins	[0.500000, 0.500000, 0.500000, 0.500000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  SubSystem
+	  Name			  "ADCMotionSymbols"
+	  Ports			  []
+	  Position		  [15, 15, 35, 35]
+	  MinAlgLoopOccurrences	  off
+	  RTWSystemCode		  "Auto"
+	  FunctionWithSeparateData off
+	  MaskHideContents	  off
+	  System {
+	    Name		    "ADCMotionSymbols"
+	    Location		    [480, 93, 1060, 386]
+	    Open		    off
+	    ModelBrowserVisibility  off
+	    ModelBrowserWidth	    200
+	    ScreenColor		    "white"
+	    PaperOrientation	    "landscape"
+	    PaperPositionMode	    "auto"
+	    PaperType		    "A4"
+	    PaperUnits		    "centimeters"
+	    TiledPaperMargins	    [0.500000, 0.500000, 0.500000, 0.500000]
+	    TiledPageScale	    1
+	    ShowPageBoundaries	    off
+	    ZoomFactor		    "100"
+	    Block {
+	      BlockType		      SubSystem
+	      Name		      "BarAltMotion"
+	      Ports		      []
+	      Position		      [15, 15, 35, 35]
+	      MinAlgLoopOccurrences   off
+	      RTWSystemCode	      "Auto"
+	      FunctionWithSeparateData off
+	      MaskHideContents	      off
+	      System {
+		Name			"BarAltMotion"
+		Location		[480, 93, 1060, 386]
+		Open			off
+		ModelBrowserVisibility	off
+		ModelBrowserWidth	200
+		ScreenColor		"white"
+		PaperOrientation	"landscape"
+		PaperPositionMode	"auto"
+		PaperType		"A4"
+		PaperUnits		"centimeters"
+		TiledPaperMargins	"[0.500000, 0.500000, 0.500000, 0.5000"
+"00]"
+		TiledPageScale		1
+		ShowPageBoundaries	off
+		ZoomFactor		"100"
+		Block {
+		  BlockType		  SubSystem
+		  Name			  "BaroAltitudeComputation"
+		  RequirementInfo	  "{'doors' '0000594a' '26' 'false' 'D"
+"OORS Surrogate Item' '' ; 'linktype_rmi_doors' '00005120' '#22205' 'true' 'AW"
+"149_SRS_22205 - () - When  [CP_REFERENCE_PRESSURE_MODE] is set to STD' '' ; '"
+"linktype_rmi_doors' '00005120' '#22207' 'true' 'AW149_SRS_22207 - () - When  "
+"[CP_REFERENCE_PRESSURE_MODE] is set to CORRECTED' '' ; 'linktype_rmi_doors' '"
+"00005120' '#22234' 'true' 'AW149_SRS_22234 - () - {AltitudeScale} shall be di"
+"splayed steady to point out [CST_BARO_ALTITUDE_UP_LIMIT] if: 	( "
+"		([CP_REFERENCE_PRESSURE_MODE] is set to STD)  	"
+"	AND 		([CP_ALTITUDE_VALUE] is above [CST_BARO_ALTITUDE_"
+"UP_LIMIT]) 	)  	OR 	( 		([CP_REFERENCE_PRE"
+"SSURE_MODE] is set to CORRECTED)  	     	AND 		(["
+"CP_CORRECTED_BAROMETRIC_ALTITUDE] is above [CST_BARO_ALTITUDE_UP_LIMIT]) "
+"	)' '' ; 'linktype_rmi_doors' '00005120' '#52812' 'true' 'AW149_SRS_52"
+"812 - () - {AltitudeScale} shall be displayed steady to point out [CST_BARO_A"
+"LTITUDE_DOWN_LIMIT] if: 	( 		([CP_REFERENCE_PRESSURE_MOD"
+"E] is set to STD)  		AND 		([CP_ALTITUDE_VALUE] i"
+"s above [CST_BARO_ALTITUDE_DOWN_LIMIT]) 	)  	OR 	( "
+"		([CP_REFERENCE_PRESSURE_MODE] is set to CORRECTED)  	"
+"	AND 		([CP_CORRECTED_BAROMETRIC_ALTITUDE] is above [CST"
+"_BARO_ALTITUDE_DOWN_LIMIT]) 	)' '' ; 'linktype_rmi_doors' '00005120' '"
+"#52813' 'true' 'AW149_SRS_52813 - () - {AltitudeReadout} shall display [CST_B"
+"ARO_ALTITUDE_UP_LIMIT] value if: 	( 		([CP_REFERENCE_PRE"
+"SSURE_MODE] is set to STD)  		AND 		([CP_ALTITUDE"
+"_VALUE] is above [CST_BARO_ALTITUDE_UP_LIMIT]) 	)  	OR 	"
+"( 		([CP_REFERENCE_PRESSURE_MODE] is set to CORRECTED)  "
+"	     	AND 		([CP_CORRECTED_BAROMETRIC_ALTITUDE] "
+"is above [CST_BARO_ALTITUDE_UP_LIMIT]) 	)' '' ; 'linktype_rmi_doors' '"
+"00005120' '#52814' 'true' 'AW149_SRS_52814 - () - {AltitudeReadout} shall dis"
+"play [CST_BARO_ALTITUDE_DOWN_LIMIT] value if: 	( 		([CP_"
+"REFERENCE_PRESSURE_MODE] is set to STD)  		AND 		"
+"([CP_ALTITUDE_VALUE] is above [CST_BARO_ALTITUDE_DOWN_LIMIT]) 	)  "
+"	OR 	( 		([CP_REFERENCE_PRESSURE_MODE] is set to "
+"CORRECTED)  		AND 		([CP_CORRECTED_BAROMETRIC_ALT"
+"ITUDE] is above [CST_BARO_ALTITUDE_DOWN_LIMIT]) 	)' '' ; 'linktype_rmi"
+"_doors' '00005120' '#53665' 'true' 'AW149_SRS_53665 - () - {AltitudeMetricRea"
+"dout} shall display ([CST_BARO_ALTITUDE_UP_LIMIT] * [CST_FEET_TO_METERS]) val"
+"ue if: 	( 		([CP_REFERENCE_PRESSURE_MODE] is set to STD)"
+"  		AND 		([CP_ALTITUDE_VALUE] is above [CST_BARO"
+"_ALTITUDE_UP_LIMIT]) 	)  	OR 	( 		([CP_REF"
+"ERENCE_PRESSURE_MODE] is set to CORRECTED)  	     	AND 	"
+"	([CP_CORRECTED_BAROMETRIC_ALTITUDE] is above [CST_BARO_ALTITUDE_UP_LI"
+"MIT]) 	)' '' ; 'linktype_rmi_doors' '00005120' '#53666' 'true' 'AW149_"
+"SRS_53666 - () - {AltitudeMetricReadout} shall display ([CST_BARO_ALTITUDE_DO"
+"WN_LIMIT] * [CST_FEET_TO_METERS]) value if: 	( 		([CP_RE"
+"FERENCE_PRESSURE_MODE] is set to STD)  		AND 		(["
+"CP_ALTITUDE_VALUE] is above [CST_BARO_ALTITUDE_DOWN_LIMIT]) 	)  "
+"	OR 	( 		([CP_REFERENCE_PRESSURE_MODE] is set to "
+"CORRECTED)  		AND 		([CP_CORRECTED_BAROMETRIC_ALT"
+"ITUDE] is above [CST_BARO_ALTITUDE_DOWN_LIMIT]) 	)' '' ; 'linktype_rmi"
+"_doors' '00005120' '#22235' 'true' 'AW149_SRS_22235 - () - {AltitudeReadout} "
+"resolution shall be 20ft.' '' } %GIDa_12556d01_d9a2_48c2_a58a_14fda1fdceb1"
+		  Ports			  []
+		  Position		  [15, 15, 35, 35]
+		  MinAlgLoopOccurrences	  off
+		  RTWSystemCode		  "Auto"
+		  FunctionWithSeparateData off
+		  MaskHideContents	  off
+		  System {
+		    Name		    "BaroAltitudeComputation"
+		    Location		    [480, 93, 1060, 386]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "System Requirements"
+		    Ports		    []
+		    Position		    [95, 664, 1110, 960]
+		    ShowName		    off
+		    CopyFcn		    "rmidispblock('create',gcbh)"
+		    DeleteFcn		    "rmidispblock('delete',gcbh)"
+		    LoadFcn		    "rmidispblock('load',gcbh)"
+		    ModelCloseFcn	    "rmidispblock('close',gcbh)"
+		    PreSaveFcn		    "rmidispblock('close',gcbh)"
+		    PostSaveFcn		    "rmidispblock('open',gcbh)"
+		    OpenFcn		    "rmidispblock('open',gcbh)"
+		    MoveFcn		    "rmidispblock('move',gcbh)"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskType		    "SRS Requirements"
+		    MaskDescription	    "Lists the requirements for the cu"
+"rrent model."
+		    MaskHelp		    "web(slvnvhelp)"
+		    MaskPromptString	    "ID|Block Title"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "on,on"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,on"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "id=&1;title=&2;"
+		    MaskInitialization	    "id = 'SystemReq';\n[w,h] = rmidis"
+"pblock('display',gcbh);"
+		    MaskDisplay		    "text(w/2,h-4,rmidispblock('title'"
+",gcbh),'horizontalAlignment','center','verticalAlignment','top')\ntext(w/2,h/"
+"2,'<No Requirements in System>','horizontalAlignment','center','verticalAlign"
+"ment','top')"
+		    MaskIconFrame	    on
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "pixels"
+		    MaskValueString	    "SystemReq|SRS Requirements"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "System Requirements"
+		    Location		    [478, 485, 881, 774]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Subsystem"
+		    Ports		    []
+		    Position		    [73, 95, 284, 115]
+		    ForegroundColor	    "blue"
+		    ShowName		    off
+		    OpenFcn		    "rmidispblock('openReq',gcbh);"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskPromptString	    "Label|Index"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "off,off"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,off"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "label=&1;index=@2;"
+		    MaskInitialization	    "label = rmidispblock('label',inde"
+"x);"
+		    MaskDisplay		    "text(0,0,label,'horizontalAlignme"
+"nt','left','verticalAlignment','bottom')\n"
+		    MaskIconFrame	    off
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "autoscale"
+		    MaskValueString	    "0|1"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "Subsystem"
+		    Location		    [640, 172, 806, 262]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    }
+		    }
+		    }
+		    }
+		  }
+		}
+		Block {
+		  BlockType		  SubSystem
+		  Name			  "BaroAltitudeMotion"
+		  Ports			  []
+		  Position		  [15, 15, 35, 35]
+		  MinAlgLoopOccurrences	  off
+		  RTWSystemCode		  "Auto"
+		  FunctionWithSeparateData off
+		  MaskHideContents	  off
+		  System {
+		    Name		    "BaroAltitudeMotion"
+		    Location		    [480, 93, 1060, 386]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "BarAltMReadout"
+		    RequirementInfo	    "{'doors' '0000594a' '28' 'false' "
+"'DOORS Surrogate Item' '' ; 'linktype_rmi_doors' '00005120' '#29385' 'true' '"
+"AW149_SRS_29385 - () - {AltitudeMetricReadout} shall display: the [CP_ALTITUD"
+"E_VALUE] value converted in meters ([CP_ALTITUDE_VALUE] * [CST_FEET_TO_METERS"
+"]) if [CP_REFERENCE_PRESSURE_MODE] is set to STD' ' ' ; 'linktype_rmi_doors' "
+"'00005120' '#30092' 'true' 'AW149_SRS_30092 - () - {AltitudeMetricReadout} re"
+"solution shall be 1 Meter.' '' } %GIDa_7f92296a_e520_4cf9_8889_4270a5867076"
+		    Ports		    []
+		    Position		    [15, 15, 35, 35]
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    System {
+		    Name		    "BarAltMReadout"
+		    Location		    [480, 93, 1060, 386]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "System Requirements"
+		    Ports		    []
+		    Position		    [125, 696, 1164, 822]
+		    ShowName		    off
+		    CopyFcn		    "rmidispblock('create',gcbh)"
+		    DeleteFcn		    "rmidispblock('delete',gcbh)"
+		    LoadFcn		    "rmidispblock('load',gcbh)"
+		    ModelCloseFcn	    "rmidispblock('close',gcbh)"
+		    PreSaveFcn		    "rmidispblock('close',gcbh)"
+		    PostSaveFcn		    "rmidispblock('open',gcbh)"
+		    OpenFcn		    "rmidispblock('open',gcbh)"
+		    MoveFcn		    "rmidispblock('move',gcbh)"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskType		    "SRS Requirements"
+		    MaskDescription	    "Lists the requirements for the cu"
+"rrent model."
+		    MaskHelp		    "web(slvnvhelp)"
+		    MaskPromptString	    "ID|Block Title"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "on,on"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,on"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "id=&1;title=&2;"
+		    MaskInitialization	    "id = 'SystemReq';\n[w,h] = rmidis"
+"pblock('display',gcbh);"
+		    MaskDisplay		    "text(w/2,h-4,rmidispblock('title'"
+",gcbh),'horizontalAlignment','center','verticalAlignment','top')\ntext(w/2,h/"
+"2,'<No Requirements in System>','horizontalAlignment','center','verticalAlign"
+"ment','top')"
+		    MaskIconFrame	    on
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "pixels"
+		    MaskValueString	    "SystemReq|SRS Requirements"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "System Requirements"
+		    Location		    [478, 485, 881, 774]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Subsystem"
+		    Ports		    []
+		    Position		    [73, 95, 284, 115]
+		    ForegroundColor	    "blue"
+		    ShowName		    off
+		    OpenFcn		    "rmidispblock('openReq',gcbh);"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskPromptString	    "Label|Index"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "off,off"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,off"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "label=&1;index=@2;"
+		    MaskInitialization	    "label = rmidispblock('label',inde"
+"x);"
+		    MaskDisplay		    "text(0,0,label,'horizontalAlignme"
+"nt','left','verticalAlignment','bottom')\n"
+		    MaskIconFrame	    off
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "autoscale"
+		    MaskValueString	    "0|1"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "Subsystem"
+		    Location		    [640, 172, 806, 262]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    }
+		    }
+		    }
+		    }
+		    }
+		    }
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "BaraltGraduation"
+		    RequirementInfo	    "{'doors' '0000594a' '29' 'false' "
+"'DOORS Surrogate Item' '' ; 'linktype_rmi_doors' '00005120' '#27045' 'true' '"
+"AW149_SRS_27045 - () - {AltitudeNegLabel} shall be displayed if: ([CP_ALTITUD"
+"E_STATUS] is set to NO or FT) AND ( 	( 		([CP_REFERENCE_"
+"PRESSURE_MODE] is set to STD) 		AND 		([CP_ALTITU"
+"DE_VALUE] < 0 ft) 	) 	OR 	( 		([CP_REFEREN"
+"CE_PRESSURE_MODE] is set to CORRECTED) 		AND 		(["
+"CP_CORRECTED_BAROMETRIC_ALTITUDE] < 0 ft) 	) )' '' } %GIDa_17b213cd_c2"
+"80_4fc5_8f1a_d1942549feca"
+		    Ports		    []
+		    Position		    [15, 15, 35, 35]
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    System {
+		    Name		    "BaraltGraduation"
+		    Location		    [480, 93, 1060, 386]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "System Requirements"
+		    Ports		    []
+		    Position		    [15, 1146, 1538, 1258]
+		    ShowName		    off
+		    CopyFcn		    "rmidispblock('create',gcbh)"
+		    DeleteFcn		    "rmidispblock('delete',gcbh)"
+		    LoadFcn		    "rmidispblock('load',gcbh)"
+		    ModelCloseFcn	    "rmidispblock('close',gcbh)"
+		    PreSaveFcn		    "rmidispblock('close',gcbh)"
+		    PostSaveFcn		    "rmidispblock('open',gcbh)"
+		    OpenFcn		    "rmidispblock('open',gcbh)"
+		    MoveFcn		    "rmidispblock('move',gcbh)"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskType		    "SRS Requirements"
+		    MaskDescription	    "Lists the requirements for the cu"
+"rrent model."
+		    MaskHelp		    "web(slvnvhelp)"
+		    MaskPromptString	    "ID|Block Title"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "on,on"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,on"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "id=&1;title=&2;"
+		    MaskInitialization	    "id = 'SystemReq';\n[w,h] = rmidis"
+"pblock('display',gcbh);"
+		    MaskDisplay		    "text(w/2,h-4,rmidispblock('title'"
+",gcbh),'horizontalAlignment','center','verticalAlignment','top')\ntext(w/2,h/"
+"2,'<No Requirements in System>','horizontalAlignment','center','verticalAlign"
+"ment','top')"
+		    MaskIconFrame	    on
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "pixels"
+		    MaskValueString	    "SystemReq|SRS Requirements"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "System Requirements"
+		    Location		    [478, 485, 881, 774]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Subsystem"
+		    Ports		    []
+		    Position		    [73, 95, 284, 115]
+		    ForegroundColor	    "blue"
+		    ShowName		    off
+		    OpenFcn		    "rmidispblock('openReq',gcbh);"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskPromptString	    "Label|Index"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "off,off"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,off"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "label=&1;index=@2;"
+		    MaskInitialization	    "label = rmidispblock('label',inde"
+"x);"
+		    MaskDisplay		    "text(0,0,label,'horizontalAlignme"
+"nt','left','verticalAlignment','bottom')\n"
+		    MaskIconFrame	    off
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "autoscale"
+		    MaskValueString	    "0|1"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "Subsystem"
+		    Location		    [640, 172, 806, 262]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    }
+		    }
+		    }
+		    }
+		    }
+		    }
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "PreviewAltitudeMotion"
+		    RequirementInfo	    "{'doors' '0000594a' '30' 'false' "
+"'DOORS Surrogate Item' '' ; 'linktype_rmi_doors' '00005120' '#52882' 'true' '"
+"AW149_SRS_52882 - () - {AltitudeTrendVector} shall display [CP_ALTITUDE_TREND"
+"_VECTOR_VALUE].' '' ; 'linktype_rmi_doors' '00005120' '#30143' 'true' 'AW149_"
+"SRS_30143 - () - The [CP_ALTITUDE_TREND_VECTOR_VALUE] shall be filtered by a "
+"low band 1rst order and aquisition cycle is 50 ms. ' '' ; 'linktype_rmi_doors"
+"' '00005120' '#22230' 'true' 'AW149_SRS_22230 - () - AltitudeTrendVector} sha"
+"ll be displayed when: 	[CP_ALTITUDE_STATUS] is NO or FT 	AND  "
+"	[CP_ALTITUDE_RATE_STATUS] is NO or FT 	AND 	|[CP_ALTITU"
+"DE_RATE_VALUE]| > 20 ft.s-1 	AND  	[CP_BODY_LONGIT_ACCEL_STATUS"
+"] is NO or FT 	AND  	[CP_BODY_NORMAL_ACCEL_STATUS]is NO or FT' "
+"'' ; 'linktype_rmi_doors' '00005120' '#30145' 'true' 'AW149_SRS_30145 - () - "
+"The Measured Acceleration MA(t) shall be filtered by a low band filter 1st or"
+"der with a time constant of 0.8 s' '' } %GIDa_3e576107_31d2_477a_abbe_d5f358b"
+"dce5e"
+		    Ports		    []
+		    Position		    [15, 15, 35, 35]
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    System {
+		    Name		    "PreviewAltitudeMotion"
+		    Location		    [480, 93, 1060, 386]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "ALT_Trend_COMP"
+		    Ports		    []
+		    Position		    [15, 15, 35, 35]
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    System {
+		    Name		    "ALT_Trend_COMP"
+		    Location		    [480, 93, 1060, 386]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "ALT_COMP"
+		    RequirementInfo	    "{'doors' '0000594a' '33' 'false' "
+"'DOORS Surrogate Item' '' ; 'linktype_rmi_doors' '00005120' '#30141' 'true' '"
+"->AW149_SRS_30141 - () - CP_ALTITUDE_TREND_VECTOR_VALUE shall be computed as "
+"follows:   CP_ALTITUDE_TREND_VECTOR_VALUE = 5 ´ (CA(t) ´ 0.666 + MA(t))  With"
+": CA(t) = Calculated Acceleration  MA(t) = Measured Acceleration ' '' } %GIDa"
+"_4e99ae5a_a8b1_4178_bdec_a6ae5b491fcc"
+		    Ports		    []
+		    Position		    [15, 15, 35, 35]
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    System {
+		    Name		    "ALT_COMP"
+		    Location		    [480, 93, 1060, 386]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "System Requirements"
+		    Ports		    []
+		    Position		    [550, 634, 761, 762]
+		    ShowName		    off
+		    CopyFcn		    "rmidispblock('create',gcbh)"
+		    DeleteFcn		    "rmidispblock('delete',gcbh)"
+		    LoadFcn		    "rmidispblock('load',gcbh)"
+		    ModelCloseFcn	    "rmidispblock('close',gcbh)"
+		    PreSaveFcn		    "rmidispblock('close',gcbh)"
+		    PostSaveFcn		    "rmidispblock('open',gcbh)"
+		    OpenFcn		    "rmidispblock('open',gcbh)"
+		    MoveFcn		    "rmidispblock('move',gcbh)"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskType		    "SRS Requirements"
+		    MaskDescription	    "Lists the requirements for the cu"
+"rrent model."
+		    MaskHelp		    "web(slvnvhelp)"
+		    MaskPromptString	    "ID|Block Title"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "on,on"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,on"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "id=&1;title=&2;"
+		    MaskInitialization	    "id = 'SystemReq';\n[w,h] = rmidis"
+"pblock('display',gcbh);"
+		    MaskDisplay		    "text(w/2,h-4,rmidispblock('title'"
+",gcbh),'horizontalAlignment','center','verticalAlignment','top')\ntext(w/2,h/"
+"2,'<No Requirements in System>','horizontalAlignment','center','verticalAlign"
+"ment','top')"
+		    MaskIconFrame	    on
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "pixels"
+		    MaskValueString	    "SystemReq|SRS Requirements"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "System Requirements"
+		    Location		    [478, 485, 881, 774]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Subsystem"
+		    Ports		    []
+		    Position		    [73, 95, 284, 115]
+		    ForegroundColor	    "blue"
+		    ShowName		    off
+		    OpenFcn		    "rmidispblock('openReq',gcbh);"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskPromptString	    "Label|Index"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "off,off"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,off"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "label=&1;index=@2;"
+		    MaskInitialization	    "label = rmidispblock('label',inde"
+"x);"
+		    MaskDisplay		    "text(0,0,label,'horizontalAlignme"
+"nt','left','verticalAlignment','bottom')\n"
+		    MaskIconFrame	    off
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "autoscale"
+		    MaskValueString	    "0|1"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "Subsystem"
+		    Location		    [640, 172, 806, 262]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    }
+		    }
+		    }
+		    }
+		    }
+		    }
+		    }
+		    }
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Measured_Accel"
+		    RequirementInfo	    "{'doors' '0000594a' '35' 'false' "
+"'DOORS Surrogate Item' '' ; 'linktype_rmi_doors' '00005120' '#30144' 'true' '"
+"->AW149_SRS_30144 - () - The Measured Acceleration MA(t) shall be calculated "
+"from the acceleration and the altitude with the following formula:  MA(t) = ("
+"Zacc + Xacc ´ tan(Xval)) ´ 6.355  With:  Zacc = [CP_BODY_NORMAL_ACCEL_VALUE] "
+"Xacc = [CP_BODY_LONGIT_ACCEL_VALUE]  Xval  = [CP_ALTITUDE_VALUE]' '' } %GIDa_"
+"5a3ca9df_ba70_4a73_9123_8330f2d77755"
+		    Ports		    []
+		    Position		    [15, 15, 35, 35]
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    System {
+		    Name		    "Measured_Accel"
+		    Location		    [480, 93, 1060, 386]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "System Requirements"
+		    Ports		    []
+		    Position		    [555, 639, 766, 767]
+		    ShowName		    off
+		    CopyFcn		    "rmidispblock('create',gcbh)"
+		    DeleteFcn		    "rmidispblock('delete',gcbh)"
+		    LoadFcn		    "rmidispblock('load',gcbh)"
+		    ModelCloseFcn	    "rmidispblock('close',gcbh)"
+		    PreSaveFcn		    "rmidispblock('close',gcbh)"
+		    PostSaveFcn		    "rmidispblock('open',gcbh)"
+		    OpenFcn		    "rmidispblock('open',gcbh)"
+		    MoveFcn		    "rmidispblock('move',gcbh)"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskType		    "SRS Requirements"
+		    MaskDescription	    "Lists the requirements for the cu"
+"rrent model."
+		    MaskHelp		    "web(slvnvhelp)"
+		    MaskPromptString	    "ID|Block Title"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "on,on"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,on"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "id=&1;title=&2;"
+		    MaskInitialization	    "id = 'SystemReq';\n[w,h] = rmidis"
+"pblock('display',gcbh);"
+		    MaskDisplay		    "text(w/2,h-4,rmidispblock('title'"
+",gcbh),'horizontalAlignment','center','verticalAlignment','top')\ntext(w/2,h/"
+"2,'<No Requirements in System>','horizontalAlignment','center','verticalAlign"
+"ment','top')"
+		    MaskIconFrame	    on
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "pixels"
+		    MaskValueString	    "SystemReq|SRS Requirements"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "System Requirements"
+		    Location		    [478, 485, 881, 774]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Subsystem"
+		    Ports		    []
+		    Position		    [73, 95, 284, 115]
+		    ForegroundColor	    "blue"
+		    ShowName		    off
+		    OpenFcn		    "rmidispblock('openReq',gcbh);"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskPromptString	    "Label|Index"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "off,off"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,off"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "label=&1;index=@2;"
+		    MaskInitialization	    "label = rmidispblock('label',inde"
+"x);"
+		    MaskDisplay		    "text(0,0,label,'horizontalAlignme"
+"nt','left','verticalAlignment','bottom')\n"
+		    MaskIconFrame	    off
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "autoscale"
+		    MaskValueString	    "0|1"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "Subsystem"
+		    Location		    [640, 172, 806, 262]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    }
+		    }
+		    }
+		    }
+		    }
+		    }
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "System Requirements"
+		    Ports		    []
+		    Position		    [235, 951, 1172, 1052]
+		    ShowName		    off
+		    CopyFcn		    "rmidispblock('create',gcbh)"
+		    DeleteFcn		    "rmidispblock('delete',gcbh)"
+		    LoadFcn		    "rmidispblock('load',gcbh)"
+		    ModelCloseFcn	    "rmidispblock('close',gcbh)"
+		    PreSaveFcn		    "rmidispblock('close',gcbh)"
+		    PostSaveFcn		    "rmidispblock('open',gcbh)"
+		    OpenFcn		    "rmidispblock('open',gcbh)"
+		    MoveFcn		    "rmidispblock('move',gcbh)"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskType		    "SRS Requirements"
+		    MaskDescription	    "Lists the requirements for the cu"
+"rrent model."
+		    MaskHelp		    "web(slvnvhelp)"
+		    MaskPromptString	    "ID|Block Title"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "on,on"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,on"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "id=&1;title=&2;"
+		    MaskInitialization	    "id = 'SystemReq';\n[w,h] = rmidis"
+"pblock('display',gcbh);"
+		    MaskDisplay		    "text(w/2,h-4,rmidispblock('title'"
+",gcbh),'horizontalAlignment','center','verticalAlignment','top')\ntext(w/2,h/"
+"2,'<No Requirements in System>','horizontalAlignment','center','verticalAlign"
+"ment','top')"
+		    MaskIconFrame	    on
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "pixels"
+		    MaskValueString	    "SystemReq|SRS Requirements"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "System Requirements"
+		    Location		    [478, 485, 881, 774]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Subsystem"
+		    Ports		    []
+		    Position		    [73, 95, 284, 115]
+		    ForegroundColor	    "blue"
+		    ShowName		    off
+		    OpenFcn		    "rmidispblock('openReq',gcbh);"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskPromptString	    "Label|Index"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "off,off"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,off"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "label=&1;index=@2;"
+		    MaskInitialization	    "label = rmidispblock('label',inde"
+"x);"
+		    MaskDisplay		    "text(0,0,label,'horizontalAlignme"
+"nt','left','verticalAlignment','bottom')\n"
+		    MaskIconFrame	    off
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "autoscale"
+		    MaskValueString	    "0|1"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "Subsystem"
+		    Location		    [640, 172, 806, 262]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    }
+		    }
+		    }
+		    }
+		    }
+		    }
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "SelAlt"
+		    RequirementInfo	    "{'doors' '0000594a' '37' 'false' "
+"'DOORS Surrogate Item' '' ; 'linktype_rmi_doors' '00005120' '#22223' 'true' '"
+"AW149_SRS_22223 - () - {ALTABug} shall be displayed if: 	([CP_ALTA_PRE"
+"SELECTION_REFERENCE_STATUS] is NO or FT) 	AND 	([CP_ALTITUDE_ST"
+"ATUS] is set to NO or FT) 	AND 	[CP_FCS_TOTAL_FAILURE] is set t"
+"o False' '' ; 'linktype_rmi_doors' '00005120' '#22224' 'true' 'AW149_SRS_2222"
+"4 - () - {ALTAReadout} shall be displayed if  	([CP_ALTA_PRESELECTION_"
+"REFERENCE_STATUS] is different from NCD) 	AND 	[CP_FCS_TOTAL_FA"
+"ILURE] is set to False' '' ; 'linktype_rmi_doors' '00005120' '#22227' 'true' "
+"'AW149_SRS_22227 - () - {SelectedAltitudeBug} shall be displayed if: 	"
+"([CP_ALT_DATUM_REFERENCE_STATUS] is NO or FT) 	AND 	([CP_ALTITU"
+"DE_STATUS] is set to NO or FT) 	AND 	[CP_FCS_TOTAL_FAILURE] is "
+"set to False' '' ; 'linktype_rmi_doors' '00005120' '#22228' 'true' 'AW149_SRS"
+"_22228 - () - {SelectedAltitudeReadout} shall be displayed if: 	([CP_A"
+"LT_DATUM_REFERENCE_STATUS] is different from NCD) 	AND 	[CP_FCS"
+"_TOTAL_FAILURE] is set to False' '' ; 'linktype_rmi_doors' '00005120' '#22208"
+"' 'true' 'AW149_SRS_22208 - () - {ALTABug} shall point the [CP_ALTA_PRESELECT"
+"ION_REFERENCE_VALUE] on {AltitudeScale}.' '' ; 'linktype_rmi_doors' '00005120"
+"' '#22209' 'true' 'AW149_SRS_22209 - () - When the [CP_ALTA_PRESELECTION_REFE"
+"RENCE_VALUE] is out of the visible portion of {AltitudeScale}' '' ; 'linktype"
+"_rmi_doors' '00005120' '#22225' 'true' 'AW149_SRS_22225 - () - {ALTAReadout} "
+"shall display: 	[CP_ALTA_PRESELECTION_REFERENCE_VALUE] if : 	"
+"	([CP_ALTA_PRESELECTION_REFERENCE_STATUS] is NO or FT) 	three a"
+"mber dashes otherwise.' '' ; 'linktype_rmi_doors' '00005120' '#22212' 'true' "
+"'AW149_SRS_22212 - () - {SelectedAltitudeBug} shall point [CP_ALT_DATUM_REFER"
+"ENCE_VALUE] on {AltitudeScale}.' '' ; 'linktype_rmi_doors' '00005120' '#22213"
+"' 'true' 'AW149_SRS_22213 - () - When [CP_ALT_DATUM_REFERENCE_VALUE] is out o"
+"f the the visible portion of {AltitudeScale}' '' ; 'linktype_rmi_doors' '0000"
+"5120' '#22229' 'true' 'AW149_SRS_22229 - () - {SelectedAltitudeReadout} shall"
+" display: 	[CP_ALT_DATUM_REFERENCE_VALUE] if: 		([CP_ALT"
+"_DATUM_REFERENCE_STATUS] is NO or FT) 	three amber dashes otherwise.' "
+"'' ; 'linktype_rmi_doors' '00005120' '#52873' 'true' 'AW149_SRS_52873 - () - "
+"if ([CP_ALTA_PRESELECTION_REFERENCE_VALUE] > [CST_SEL_ALTITUDE_UP_LIMIT]) {AL"
+"TAReadout} symbol and {ALTABug} symbol shall display [CST_SEL_ALTITUDE_UP_LIM"
+"IT] value.' '' ; 'linktype_rmi_doors' '00005120' '#52875' 'true' 'AW149_SRS_5"
+"2875 - () - if ([CP_ALTA_PRESELECTION_REFERENCE_VALUE] < [CST_SEL_ALTITUDE_DO"
+"WN_LIMIT])' '' ; 'linktype_rmi_doors' '00005120' '#22238' 'true' 'AW149_SRS_2"
+"2238 - () - if ([CP_ALT_DATUM_REFERENCE_VALUE] > [CST_SEL_ALTITUDE_UP_LIMIT])"
+"' '' ; 'linktype_rmi_doors' '00005120' '#52880' 'true' 'AW149_SRS_52880 - () "
+"- if ([CP_ALT_DATUM_REFERENCE_VALUE] < [CST_SEL_ALTITUDE_DOWN_LIMIT]){Selecte"
+"dAltitudeReadout} symbol and {SelectedAltitudeBug} symbol shall display [CST_"
+"SEL_ALTITUDE_DOWN_LIMIT] value.' '' } %GIDa_b9734253_26e0_4fea_9cc9_a77312028"
+"f5f"
+		    Ports		    []
+		    Position		    [15, 15, 35, 35]
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    System {
+		    Name		    "SelAlt"
+		    Location		    [480, 93, 1060, 386]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "System Requirements"
+		    Ports		    []
+		    Position		    [140, 1738, 997, 1837]
+		    ShowName		    off
+		    CopyFcn		    "rmidispblock('create',gcbh)"
+		    DeleteFcn		    "rmidispblock('delete',gcbh)"
+		    LoadFcn		    "rmidispblock('load',gcbh)"
+		    ModelCloseFcn	    "rmidispblock('close',gcbh)"
+		    PreSaveFcn		    "rmidispblock('close',gcbh)"
+		    PostSaveFcn		    "rmidispblock('open',gcbh)"
+		    OpenFcn		    "rmidispblock('open',gcbh)"
+		    MoveFcn		    "rmidispblock('move',gcbh)"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskType		    "SRS Requirements"
+		    MaskDescription	    "Lists the requirements for the cu"
+"rrent model."
+		    MaskHelp		    "web(slvnvhelp)"
+		    MaskPromptString	    "ID|Block Title"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "on,on"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,on"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "id=&1;title=&2;"
+		    MaskInitialization	    "id = 'SystemReq';\n[w,h] = rmidis"
+"pblock('display',gcbh);"
+		    MaskDisplay		    "text(w/2,h-4,rmidispblock('title'"
+",gcbh),'horizontalAlignment','center','verticalAlignment','top')\ntext(w/2,h/"
+"2,'<No Requirements in System>','horizontalAlignment','center','verticalAlign"
+"ment','top')"
+		    MaskIconFrame	    on
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "pixels"
+		    MaskValueString	    "SystemReq|SRS Requirements"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "System Requirements"
+		    Location		    [478, 485, 881, 774]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Subsystem"
+		    Ports		    []
+		    Position		    [73, 95, 284, 115]
+		    ForegroundColor	    "blue"
+		    ShowName		    off
+		    OpenFcn		    "rmidispblock('openReq',gcbh);"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskPromptString	    "Label|Index"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "off,off"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,off"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "label=&1;index=@2;"
+		    MaskInitialization	    "label = rmidispblock('label',inde"
+"x);"
+		    MaskDisplay		    "text(0,0,label,'horizontalAlignme"
+"nt','left','verticalAlignment','bottom')\n"
+		    MaskIconFrame	    off
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "autoscale"
+		    MaskValueString	    "0|1"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "Subsystem"
+		    Location		    [640, 172, 806, 262]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    }
+		    }
+		    }
+		    }
+		    }
+		    }
+		  }
+		}
+		Block {
+		  BlockType		  SubSystem
+		  Name			  "DHMotion"
+		  RequirementInfo	  "{'doors' '0000594a' '38' 'false' 'D"
+"OORS Surrogate Item' '' ; 'linktype_rmi_doors' '00005120' '#28074' 'true' 'AW"
+"149_SRS_28074 - () - {DHTape} shall be displayed according to [CP_DH_VALUE] s"
+"o that: the bottom of {DHTape} corresponds to the top of {RATape}' '' } %GIDa"
+"_69cb8b1f_fcee_48b6_a5a4_d93b218f0642"
+		  Ports			  []
+		  Position		  [15, 15, 35, 35]
+		  MinAlgLoopOccurrences	  off
+		  RTWSystemCode		  "Auto"
+		  FunctionWithSeparateData off
+		  MaskHideContents	  off
+		  System {
+		    Name		    "DHMotion"
+		    Location		    [480, 93, 1060, 386]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "System Requirements"
+		    Ports		    []
+		    Position		    [25, 372, 961, 487]
+		    ShowName		    off
+		    CopyFcn		    "rmidispblock('create',gcbh)"
+		    DeleteFcn		    "rmidispblock('delete',gcbh)"
+		    LoadFcn		    "rmidispblock('load',gcbh)"
+		    ModelCloseFcn	    "rmidispblock('close',gcbh)"
+		    PreSaveFcn		    "rmidispblock('close',gcbh)"
+		    PostSaveFcn		    "rmidispblock('open',gcbh)"
+		    OpenFcn		    "rmidispblock('open',gcbh)"
+		    MoveFcn		    "rmidispblock('move',gcbh)"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskType		    "SRS Requirements"
+		    MaskDescription	    "Lists the requirements for the cu"
+"rrent model."
+		    MaskHelp		    "web(slvnvhelp)"
+		    MaskPromptString	    "ID|Block Title"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "on,on"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,on"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "id=&1;title=&2;"
+		    MaskInitialization	    "id = 'SystemReq';\n[w,h] = rmidis"
+"pblock('display',gcbh);"
+		    MaskDisplay		    "text(w/2,h-4,rmidispblock('title'"
+",gcbh),'horizontalAlignment','center','verticalAlignment','top')\ntext(w/2,h/"
+"2,'<No Requirements in System>','horizontalAlignment','center','verticalAlign"
+"ment','top')"
+		    MaskIconFrame	    on
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "pixels"
+		    MaskValueString	    "SystemReq|SRS Requirements"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "System Requirements"
+		    Location		    [478, 485, 881, 774]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Subsystem"
+		    Ports		    []
+		    Position		    [73, 95, 284, 115]
+		    ForegroundColor	    "blue"
+		    ShowName		    off
+		    OpenFcn		    "rmidispblock('openReq',gcbh);"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskPromptString	    "Label|Index"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "off,off"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,off"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "label=&1;index=@2;"
+		    MaskInitialization	    "label = rmidispblock('label',inde"
+"x);"
+		    MaskDisplay		    "text(0,0,label,'horizontalAlignme"
+"nt','left','verticalAlignment','bottom')\n"
+		    MaskIconFrame	    off
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "autoscale"
+		    MaskValueString	    "0|1"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "Subsystem"
+		    Location		    [640, 172, 806, 262]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    }
+		    }
+		    }
+		    }
+		  }
+		}
+		Block {
+		  BlockType		  SubSystem
+		  Name			  "RadioAltitudeMotion"
+		  RequirementInfo	  "{'doors' '0000594a' '39' 'false' 'D"
+"OORS Surrogate Item' '' ; 'linktype_rmi_doors' '00005120' '#27056' 'true' 'AW"
+"149_SRS_27056 - () - {RATape} shall be displayed if: 	([CP_RA_ALTITUDE"
+"_STATUS] is NO or FT) 	AND 	([CP_ALTITUDE_STATUS] is set to NO "
+"or FT)' '' ; 'linktype_rmi_doors' '00005120' '#27054' 'true' 'AW149_SRS_27054"
+" - () - {RATape} shall move down according to [CP_RA_ALTITUDE_VALUE].' '' ; '"
+"linktype_rmi_doors' '00005120' '#27055' 'true' 'AW149_SRS_27055 - () - {RATap"
+"e} shall point out [CST_RA_TAPE_UP_LIMIT_VALUE] if ([CP_RA_ALTITUDE_VALUE] > "
+"[CST_RA_TAPE_UP_LIMIT_VALUE])' '' ; 'linktype_rmi_doors' '00005120' '#52965' "
+"'true' 'AW149_SRS_52965 - () - {RATape} shall point out [CST_RA_TAPE_DOWN_LIM"
+"IT_VALUE] if ([CP_RA_ALTITUDE_VALUE] < [CST_RA_TAPE_DOWN_LIMIT_VALUE])' '' ; "
+"'linktype_rmi_doors' '00005120' '#29761' 'true' 'AW149_SRS_29761 - () - {DHTa"
+"pe} shall be displayed when 	([CP_RA_ALTITUDE_STATUS] is NO' '' } %GID"
+"a_2fa29ddb_8fd9_46a1_b13a_e66c747b6d20"
+		  Ports			  []
+		  Position		  [15, 15, 35, 35]
+		  MinAlgLoopOccurrences	  off
+		  RTWSystemCode		  "Auto"
+		  FunctionWithSeparateData off
+		  MaskHideContents	  off
+		  System {
+		    Name		    "RadioAltitudeMotion"
+		    Location		    [480, 93, 1060, 386]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "System Requirements"
+		    Ports		    []
+		    Position		    [110, 732, 1052, 867]
+		    ShowName		    off
+		    CopyFcn		    "rmidispblock('create',gcbh)"
+		    DeleteFcn		    "rmidispblock('delete',gcbh)"
+		    LoadFcn		    "rmidispblock('load',gcbh)"
+		    ModelCloseFcn	    "rmidispblock('close',gcbh)"
+		    PreSaveFcn		    "rmidispblock('close',gcbh)"
+		    PostSaveFcn		    "rmidispblock('open',gcbh)"
+		    OpenFcn		    "rmidispblock('open',gcbh)"
+		    MoveFcn		    "rmidispblock('move',gcbh)"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskType		    "SRS Requirements"
+		    MaskDescription	    "Lists the requirements for the cu"
+"rrent model."
+		    MaskHelp		    "web(slvnvhelp)"
+		    MaskPromptString	    "ID|Block Title"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "on,on"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,on"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "id=&1;title=&2;"
+		    MaskInitialization	    "id = 'SystemReq';\n[w,h] = rmidis"
+"pblock('display',gcbh);"
+		    MaskDisplay		    "text(w/2,h-4,rmidispblock('title'"
+",gcbh),'horizontalAlignment','center','verticalAlignment','top')\ntext(w/2,h/"
+"2,'<No Requirements in System>','horizontalAlignment','center','verticalAlign"
+"ment','top')"
+		    MaskIconFrame	    on
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "pixels"
+		    MaskValueString	    "SystemReq|SRS Requirements"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "System Requirements"
+		    Location		    [478, 485, 881, 774]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Subsystem"
+		    Ports		    []
+		    Position		    [73, 95, 284, 115]
+		    ForegroundColor	    "blue"
+		    ShowName		    off
+		    OpenFcn		    "rmidispblock('openReq',gcbh);"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskPromptString	    "Label|Index"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "off,off"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,off"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "label=&1;index=@2;"
+		    MaskInitialization	    "label = rmidispblock('label',inde"
+"x);"
+		    MaskDisplay		    "text(0,0,label,'horizontalAlignme"
+"nt','left','verticalAlignment','bottom')\n"
+		    MaskIconFrame	    off
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "autoscale"
+		    MaskValueString	    "0|1"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "Subsystem"
+		    Location		    [640, 172, 806, 262]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    }
+		    }
+		    }
+		    }
+		  }
+		}
+	      }
+	    }
+	    Block {
+	      BlockType		      SubSystem
+	      Name		      "IASMotion"
+	      Ports		      []
+	      Position		      [15, 15, 35, 35]
+	      MinAlgLoopOccurrences   off
+	      RTWSystemCode	      "Auto"
+	      FunctionWithSeparateData off
+	      MaskHideContents	      off
+	      System {
+		Name			"IASMotion"
+		Location		[480, 93, 1060, 386]
+		Open			off
+		ModelBrowserVisibility	off
+		ModelBrowserWidth	200
+		ScreenColor		"white"
+		PaperOrientation	"landscape"
+		PaperPositionMode	"auto"
+		PaperType		"A4"
+		PaperUnits		"centimeters"
+		TiledPaperMargins	"[0.500000, 0.500000, 0.500000, 0.5000"
+"00]"
+		TiledPageScale		1
+		ShowPageBoundaries	off
+		ZoomFactor		"100"
+		Block {
+		  BlockType		  SubSystem
+		  Name			  "AirspeedLimitation"
+		  RequirementInfo	  "{'doors' '0000594a' '5' 'false' 'DO"
+"ORS Surrogate Item' '' ; 'linktype_rmi_doors' '00005120' '#47663' 'true' 'AW1"
+"49_SRS_47663 - () - When [CP_COMPUTED_AIR_SPEED_VALUE] value is above [CST_CP"
+"_COMPUTED_AIR_SPEED_SCALE_UP_LIMIT]' '' ; 'linktype_rmi_doors' '00005120' '#4"
+"7667' 'true' 'AW149_SRS_47667 - () - When [CP_COMPUTED_AIR_SPEED_VALUE] value"
+" is below [CST_CP_COMPUTED_AIR_SPEED_SCALE_DOWN_LIMIT]' '' ; 'linktype_rmi_do"
+"ors' '00005120' '#47654' 'true' 'AW149_SRS_47654 - () - The {AirspeedReadout}"
+" symbol hall be displayed with a resolution of 1 knot.' '' ; 'linktype_rmi_do"
+"ors' '00005120' '#63825' 'true' 'AW149_SRS_63825 - () - The {AirspeedReadout}"
+" shall display [CST_COMPUTED_AIR_SPEED_SCALE_UP_LIMIT] when [CP_COMPUTED_AIR_"
+"SPEED_VALUE] is above [CST_COMPUTED_AIR_SPEED_SCALE_UP_LIMIT].' '' ; 'linktyp"
+"e_rmi_doors' '00005120' '#63826' 'true' 'AW149_SRS_63826 - () - The {Airspeed"
+"Readout} shall display [CST_COMPUTED_AIR_SPEED_SCALE_DOWN_LIMIT] when [CP_COM"
+"PUTED_AIR_SPEED_VALUE] is below [CST_COMPUTED_AIR_SPEED_SCALE_DOWN_LIMIT].' '"
+"' } %GIDa_4f1983ed_9c72_4884_a9c2_b9cd7c90c9c3"
+		  Ports			  []
+		  Position		  [15, 15, 35, 35]
+		  MinAlgLoopOccurrences	  off
+		  RTWSystemCode		  "Auto"
+		  FunctionWithSeparateData off
+		  MaskHideContents	  off
+		  System {
+		    Name		    "AirspeedLimitation"
+		    Location		    [480, 93, 1060, 386]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "System Requirements"
+		    Ports		    []
+		    Position		    [60, 562, 962, 707]
+		    ShowName		    off
+		    CopyFcn		    "rmidispblock('create',gcbh)"
+		    DeleteFcn		    "rmidispblock('delete',gcbh)"
+		    LoadFcn		    "rmidispblock('load',gcbh)"
+		    ModelCloseFcn	    "rmidispblock('close',gcbh)"
+		    PreSaveFcn		    "rmidispblock('close',gcbh)"
+		    PostSaveFcn		    "rmidispblock('open',gcbh)"
+		    OpenFcn		    "rmidispblock('open',gcbh)"
+		    MoveFcn		    "rmidispblock('move',gcbh)"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskType		    "SRS Requirements"
+		    MaskDescription	    "Lists the requirements for the cu"
+"rrent model."
+		    MaskHelp		    "web(slvnvhelp)"
+		    MaskPromptString	    "ID|Block Title"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "on,on"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,on"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "id=&1;title=&2;"
+		    MaskInitialization	    "id = 'SystemReq';\n[w,h] = rmidis"
+"pblock('display',gcbh);"
+		    MaskDisplay		    "text(w/2,h-4,rmidispblock('title'"
+",gcbh),'horizontalAlignment','center','verticalAlignment','top')\ntext(w/2,h/"
+"2,'<No Requirements in System>','horizontalAlignment','center','verticalAlign"
+"ment','top')"
+		    MaskIconFrame	    on
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "pixels"
+		    MaskValueString	    "SystemReq|SRS Requirements"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "System Requirements"
+		    Location		    [478, 485, 881, 774]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Subsystem"
+		    Ports		    []
+		    Position		    [73, 95, 284, 115]
+		    ForegroundColor	    "blue"
+		    ShowName		    off
+		    OpenFcn		    "rmidispblock('openReq',gcbh);"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskPromptString	    "Label|Index"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "off,off"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,off"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "label=&1;index=@2;"
+		    MaskInitialization	    "label = rmidispblock('label',inde"
+"x);"
+		    MaskDisplay		    "text(0,0,label,'horizontalAlignme"
+"nt','left','verticalAlignment','bottom')\n"
+		    MaskIconFrame	    off
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "autoscale"
+		    MaskValueString	    "0|1"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "Subsystem"
+		    Location		    [640, 172, 806, 262]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    }
+		    }
+		    }
+		    }
+		  }
+		}
+		Block {
+		  BlockType		  SubSystem
+		  Name			  "IASReadoutCont"
+		  RequirementInfo	  "{'doors' '0000594a' '6' 'false' 'DO"
+"ORS Surrogate Item' '' ; 'linktype_rmi_doors' '00005120' '#47574' 'true' 'AW1"
+"49_SRS_47574 - () - {LowAirspeedIndication} symbol (amber band)' ' ' ; 'linkt"
+"ype_rmi_doors' '00005120' '#53620' 'true' 'AW149_SRS_53620 - () - The {Airspe"
+"edReadout} symbol shall be displayed as green digits over black background by"
+" default.' '' } %GIDa_1e266cd3_f5e0_4e8e_9919_e0ee6ab909b4"
+		  Ports			  []
+		  Position		  [15, 15, 35, 35]
+		  MinAlgLoopOccurrences	  off
+		  RTWSystemCode		  "Auto"
+		  FunctionWithSeparateData off
+		  MaskHideContents	  off
+		  System {
+		    Name		    "IASReadoutCont"
+		    Location		    [480, 93, 1060, 386]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "AmberBackgroundCondition"
+		    RequirementInfo	    "{'doors' '0000594a' '7' 'false' '"
+"DOORS Surrogate Item' '' ; 'linktype_rmi_doors' '00005120' '#47576' 'true' 'A"
+"W149_SRS_47576 - () - The {AirspeedReadout} symbol shall be displayed as blac"
+"k digits over amber background when: 		([CP_COMPUTED_AIR_SPEED_"
+"VALUE] value is below HYSTERESIS([CST_CP_COMPUTED_AIR_SPEED_MIN_VALUE]; [CST_"
+"CP_COMPUTED_AIR_SPEED_MAX_VALUE]) 		OR 		( "
+"		        ([CP_IAS_TREND_VECTOR_VALUE] is above HYSTERESIS([CP_"
+"VNE_VALUE]; [CP_VNE_VALUE]+1) 		AND  ([CP_IAS_TREND_VECTOR_STAT"
+"US] is set to NO) 		)' '' } %GIDa_90a96c28_753d_424c_b476_1721e"
+"2d6bbe5"
+		    Ports		    []
+		    Position		    [15, 15, 35, 35]
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    System {
+		    Name		    "AmberBackgroundCondition"
+		    Location		    [480, 93, 1060, 386]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "System Requirements"
+		    Ports		    []
+		    Position		    [75, 530, 977, 657]
+		    ShowName		    off
+		    CopyFcn		    "rmidispblock('create',gcbh)"
+		    DeleteFcn		    "rmidispblock('delete',gcbh)"
+		    LoadFcn		    "rmidispblock('load',gcbh)"
+		    ModelCloseFcn	    "rmidispblock('close',gcbh)"
+		    PreSaveFcn		    "rmidispblock('close',gcbh)"
+		    PostSaveFcn		    "rmidispblock('open',gcbh)"
+		    OpenFcn		    "rmidispblock('open',gcbh)"
+		    MoveFcn		    "rmidispblock('move',gcbh)"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskType		    "SRS Requirements"
+		    MaskDescription	    "Lists the requirements for the cu"
+"rrent model."
+		    MaskHelp		    "web(slvnvhelp)"
+		    MaskPromptString	    "ID|Block Title"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "on,on"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,on"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "id=&1;title=&2;"
+		    MaskInitialization	    "id = 'SystemReq';\n[w,h] = rmidis"
+"pblock('display',gcbh);"
+		    MaskDisplay		    "text(w/2,h-4,rmidispblock('title'"
+",gcbh),'horizontalAlignment','center','verticalAlignment','top')\ntext(w/2,h/"
+"2,'<No Requirements in System>','horizontalAlignment','center','verticalAlign"
+"ment','top')"
+		    MaskIconFrame	    on
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "pixels"
+		    MaskValueString	    "SystemReq|SRS Requirements"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "System Requirements"
+		    Location		    [478, 485, 881, 774]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Subsystem"
+		    Ports		    []
+		    Position		    [73, 95, 284, 115]
+		    ForegroundColor	    "blue"
+		    ShowName		    off
+		    OpenFcn		    "rmidispblock('openReq',gcbh);"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskPromptString	    "Label|Index"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "off,off"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,off"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "label=&1;index=@2;"
+		    MaskInitialization	    "label = rmidispblock('label',inde"
+"x);"
+		    MaskDisplay		    "text(0,0,label,'horizontalAlignme"
+"nt','left','verticalAlignment','bottom')\n"
+		    MaskIconFrame	    off
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "autoscale"
+		    MaskValueString	    "0|1"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "Subsystem"
+		    Location		    [640, 172, 806, 262]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    }
+		    }
+		    }
+		    }
+		    }
+		    }
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "RedBackgroundCondition"
+		    RequirementInfo	    "{'doors' '0000594a' '8' 'false' '"
+"DOORS Surrogate Item' '' ; 'linktype_rmi_doors' '00005120' '#47599' 'true' 'A"
+"W149_SRS_47599 - () - The {AirspeedReadout} symbol shall be displayed as whit"
+"e digits over red background when [CP_COMPUTED_AIR_SPEED_VALUE] value is abov"
+"e HYSTERESIS([CP_VNE_VALUE]; [CP_VNE_VALUE]+1).' '' } %GIDa_ab8421b8_2380_4a1"
+"7_a8b2_93210b68782f"
+		    Ports		    []
+		    Position		    [15, 15, 35, 35]
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    System {
+		    Name		    "RedBackgroundCondition"
+		    Location		    [480, 93, 1060, 386]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "System Requirements"
+		    Ports		    []
+		    Position		    [100, 478, 1076, 607]
+		    ShowName		    off
+		    CopyFcn		    "rmidispblock('create',gcbh)"
+		    DeleteFcn		    "rmidispblock('delete',gcbh)"
+		    LoadFcn		    "rmidispblock('load',gcbh)"
+		    ModelCloseFcn	    "rmidispblock('close',gcbh)"
+		    PreSaveFcn		    "rmidispblock('close',gcbh)"
+		    PostSaveFcn		    "rmidispblock('open',gcbh)"
+		    OpenFcn		    "rmidispblock('open',gcbh)"
+		    MoveFcn		    "rmidispblock('move',gcbh)"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskType		    "SRS Requirements"
+		    MaskDescription	    "Lists the requirements for the cu"
+"rrent model."
+		    MaskHelp		    "web(slvnvhelp)"
+		    MaskPromptString	    "ID|Block Title"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "on,on"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,on"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "id=&1;title=&2;"
+		    MaskInitialization	    "id = 'SystemReq';\n[w,h] = rmidis"
+"pblock('display',gcbh);"
+		    MaskDisplay		    "text(w/2,h-4,rmidispblock('title'"
+",gcbh),'horizontalAlignment','center','verticalAlignment','top')\ntext(w/2,h/"
+"2,'<No Requirements in System>','horizontalAlignment','center','verticalAlign"
+"ment','top')"
+		    MaskIconFrame	    on
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "pixels"
+		    MaskValueString	    "SystemReq|SRS Requirements"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "System Requirements"
+		    Location		    [478, 485, 881, 774]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Subsystem"
+		    Ports		    []
+		    Position		    [73, 95, 284, 115]
+		    ForegroundColor	    "blue"
+		    ShowName		    off
+		    OpenFcn		    "rmidispblock('openReq',gcbh);"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskPromptString	    "Label|Index"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "off,off"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,off"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "label=&1;index=@2;"
+		    MaskInitialization	    "label = rmidispblock('label',inde"
+"x);"
+		    MaskDisplay		    "text(0,0,label,'horizontalAlignme"
+"nt','left','verticalAlignment','bottom')\n"
+		    MaskIconFrame	    off
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "autoscale"
+		    MaskValueString	    "0|1"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "Subsystem"
+		    Location		    [640, 172, 806, 262]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    }
+		    }
+		    }
+		    }
+		    }
+		    }
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "System Requirements"
+		    Ports		    []
+		    Position		    [140, 979, 1415, 1092]
+		    ShowName		    off
+		    CopyFcn		    "rmidispblock('create',gcbh)"
+		    DeleteFcn		    "rmidispblock('delete',gcbh)"
+		    LoadFcn		    "rmidispblock('load',gcbh)"
+		    ModelCloseFcn	    "rmidispblock('close',gcbh)"
+		    PreSaveFcn		    "rmidispblock('close',gcbh)"
+		    PostSaveFcn		    "rmidispblock('open',gcbh)"
+		    OpenFcn		    "rmidispblock('open',gcbh)"
+		    MoveFcn		    "rmidispblock('move',gcbh)"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskType		    "SRS Requirements"
+		    MaskDescription	    "Lists the requirements for the cu"
+"rrent model."
+		    MaskHelp		    "web(slvnvhelp)"
+		    MaskPromptString	    "ID|Block Title"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "on,on"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,on"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "id=&1;title=&2;"
+		    MaskInitialization	    "id = 'SystemReq';\n[w,h] = rmidis"
+"pblock('display',gcbh);"
+		    MaskDisplay		    "text(w/2,h-4,rmidispblock('title'"
+",gcbh),'horizontalAlignment','center','verticalAlignment','top')\ntext(w/2,h/"
+"2,'<No Requirements in System>','horizontalAlignment','center','verticalAlign"
+"ment','top')"
+		    MaskIconFrame	    on
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "pixels"
+		    MaskValueString	    "SystemReq|SRS Requirements"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "System Requirements"
+		    Location		    [478, 485, 881, 774]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Subsystem"
+		    Ports		    []
+		    Position		    [73, 95, 284, 115]
+		    ForegroundColor	    "blue"
+		    ShowName		    off
+		    OpenFcn		    "rmidispblock('openReq',gcbh);"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskPromptString	    "Label|Index"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "off,off"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,off"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "label=&1;index=@2;"
+		    MaskInitialization	    "label = rmidispblock('label',inde"
+"x);"
+		    MaskDisplay		    "text(0,0,label,'horizontalAlignme"
+"nt','left','verticalAlignment','bottom')\n"
+		    MaskIconFrame	    off
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "autoscale"
+		    MaskValueString	    "0|1"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "Subsystem"
+		    Location		    [640, 172, 806, 262]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    }
+		    }
+		    }
+		    }
+		  }
+		}
+		Block {
+		  BlockType		  SubSystem
+		  Name			  "IASScale"
+		  RequirementInfo	  "{'doors' '0000594a' '9' 'false' 'DO"
+"ORS Surrogate Item' '' ; 'linktype_rmi_doors' '00005120' '#46155' 'true' 'AW1"
+"49_SRS_46155 - () - The {AirspeedScale} symbol shall be translated vertically"
+" in such a way that the fixed {AirspeedPointer} symbol points the [CP_COMPUTE"
+"D_AIR_SPEED_VALUE] value.' '' ; 'linktype_rmi_doors' '00005120' '#47573' 'tru"
+"e' 'AW149_SRS_47573 - () - The {AirspeedReadout} symbol within the {AirspeedP"
+"ointer} symbol shall display [CP_COMPUTED_AIR_SPEED_VALUE].' '' ; 'linktype_r"
+"mi_doors' '00005120' '#47575' 'true' 'AW149_SRS_47575 - () - The {AirspeedSca"
+"le} symbol and the {AirspeedReadout} symbol shall be forced to 0 kts' '' } %G"
+"IDa_1245d7ae_dd9d_4447_b304_fa214f70cf80"
+		  Ports			  []
+		  Position		  [15, 15, 35, 35]
+		  MinAlgLoopOccurrences	  off
+		  RTWSystemCode		  "Auto"
+		  FunctionWithSeparateData off
+		  MaskHideContents	  off
+		  System {
+		    Name		    "IASScale"
+		    Location		    [480, 93, 1060, 386]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "System Requirements"
+		    Ports		    []
+		    Position		    [180, 1015, 1164, 1152]
+		    ShowName		    off
+		    CopyFcn		    "rmidispblock('create',gcbh)"
+		    DeleteFcn		    "rmidispblock('delete',gcbh)"
+		    LoadFcn		    "rmidispblock('load',gcbh)"
+		    ModelCloseFcn	    "rmidispblock('close',gcbh)"
+		    PreSaveFcn		    "rmidispblock('close',gcbh)"
+		    PostSaveFcn		    "rmidispblock('open',gcbh)"
+		    OpenFcn		    "rmidispblock('open',gcbh)"
+		    MoveFcn		    "rmidispblock('move',gcbh)"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskType		    "SRS Requirements"
+		    MaskDescription	    "Lists the requirements for the cu"
+"rrent model."
+		    MaskHelp		    "web(slvnvhelp)"
+		    MaskPromptString	    "ID|Block Title"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "on,on"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,on"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "id=&1;title=&2;"
+		    MaskInitialization	    "id = 'SystemReq';\n[w,h] = rmidis"
+"pblock('display',gcbh);"
+		    MaskDisplay		    "text(w/2,h-4,rmidispblock('title'"
+",gcbh),'horizontalAlignment','center','verticalAlignment','top')\ntext(w/2,h/"
+"2,'<No Requirements in System>','horizontalAlignment','center','verticalAlign"
+"ment','top')"
+		    MaskIconFrame	    on
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "pixels"
+		    MaskValueString	    "SystemReq|SRS Requirements"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "System Requirements"
+		    Location		    [478, 485, 881, 774]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Subsystem"
+		    Ports		    []
+		    Position		    [73, 95, 284, 115]
+		    ForegroundColor	    "blue"
+		    ShowName		    off
+		    OpenFcn		    "rmidispblock('openReq',gcbh);"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskPromptString	    "Label|Index"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "off,off"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,off"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "label=&1;index=@2;"
+		    MaskInitialization	    "label = rmidispblock('label',inde"
+"x);"
+		    MaskDisplay		    "text(0,0,label,'horizontalAlignme"
+"nt','left','verticalAlignment','bottom')\n"
+		    MaskIconFrame	    off
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "autoscale"
+		    MaskValueString	    "0|1"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "Subsystem"
+		    Location		    [640, 172, 806, 262]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    }
+		    }
+		    }
+		    }
+		  }
+		}
+		Block {
+		  BlockType		  SubSystem
+		  Name			  "PreviewIASMotion"
+		  RequirementInfo	  "{'doors' '0000594a' '10' 'false' 'D"
+"OORS Surrogate Item' '' ; 'linktype_rmi_doors' '00005120' '#48409' 'true' 'AW"
+"149_SRS_48409 - () - The [CP_IAS_TREND_VECTOR_VALUE] value shall be filtered "
+"by a low band 1rst order and aquisition cycle is 50 ms. ' '' ; 'linktype_rmi_"
+"doors' '00005120' '#48408' 'true' 'AW149_SRS_48408 - () - If [CP_IAS_TREND_VE"
+"CTOR_VALUE] ³ [CST_IAS_TREND_VECTOR_UP_LIMIT] then [CP_IAS_TREND_VECTOR_VALUE"
+"] shall be set to [CST_IAS_TREND_VECTOR_UP_LIMIT].' '' ; 'linktype_rmi_doors'"
+" '00005120' '#53135' 'true' 'AW149_SRS_53135 - () - If [CP_IAS_TREND_VECTOR_V"
+"ALUE] £ [CST_IAS_TREND_VECTOR_DOWN_LIMIT] then [CP_IAS_TREND_VECTOR_VALUE] sh"
+"all be set to [CST_IAS_TREND_VECTOR_DOWN_LIMIT].' '' } %GIDa_ec96e6c2_601b_44"
+"b3_a3eb_e991850178fe"
+		  Ports			  []
+		  Position		  [15, 15, 35, 35]
+		  MinAlgLoopOccurrences	  off
+		  RTWSystemCode		  "Auto"
+		  FunctionWithSeparateData off
+		  MaskHideContents	  off
+		  System {
+		    Name		    "PreviewIASMotion"
+		    Location		    [480, 93, 1060, 386]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "System Requirements"
+		    Ports		    []
+		    Position		    [485, 882, 1767, 987]
+		    ShowName		    off
+		    CopyFcn		    "rmidispblock('create',gcbh)"
+		    DeleteFcn		    "rmidispblock('delete',gcbh)"
+		    LoadFcn		    "rmidispblock('load',gcbh)"
+		    ModelCloseFcn	    "rmidispblock('close',gcbh)"
+		    PreSaveFcn		    "rmidispblock('close',gcbh)"
+		    PostSaveFcn		    "rmidispblock('open',gcbh)"
+		    OpenFcn		    "rmidispblock('open',gcbh)"
+		    MoveFcn		    "rmidispblock('move',gcbh)"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskType		    "SRS Requirements"
+		    MaskDescription	    "Lists the requirements for the cu"
+"rrent model."
+		    MaskHelp		    "web(slvnvhelp)"
+		    MaskPromptString	    "ID|Block Title"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "on,on"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,on"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "id=&1;title=&2;"
+		    MaskInitialization	    "id = 'SystemReq';\n[w,h] = rmidis"
+"pblock('display',gcbh);"
+		    MaskDisplay		    "text(w/2,h-4,rmidispblock('title'"
+",gcbh),'horizontalAlignment','center','verticalAlignment','top')\ntext(w/2,h/"
+"2,'<No Requirements in System>','horizontalAlignment','center','verticalAlign"
+"ment','top')"
+		    MaskIconFrame	    on
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "pixels"
+		    MaskValueString	    "SystemReq|SRS Requirements"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "System Requirements"
+		    Location		    [478, 485, 881, 774]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Subsystem"
+		    Ports		    []
+		    Position		    [73, 95, 284, 115]
+		    ForegroundColor	    "blue"
+		    ShowName		    off
+		    OpenFcn		    "rmidispblock('openReq',gcbh);"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskPromptString	    "Label|Index"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "off,off"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,off"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "label=&1;index=@2;"
+		    MaskInitialization	    "label = rmidispblock('label',inde"
+"x);"
+		    MaskDisplay		    "text(0,0,label,'horizontalAlignme"
+"nt','left','verticalAlignment','bottom')\n"
+		    MaskIconFrame	    off
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "autoscale"
+		    MaskValueString	    "0|1"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "Subsystem"
+		    Location		    [640, 172, 806, 262]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    }
+		    }
+		    }
+		    }
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Vector_Visibility"
+		    RequirementInfo	    "{'doors' '0000594a' '16' 'false' "
+"'DOORS Surrogate Item' '' ; 'linktype_rmi_doors' '00005120' '#48391' 'true' '"
+"AW149_SRS_48391 - () - The {IASTrendVector} symbol shall be displayed when:  "
+"	        ([CP_COMPUTED_AIR_SPEED_VALUE] >= [CST_IAS_TREND_VECT_MAX_AIR"
+"SPEED]) 	AND  (|Calculated Acceleration CA(t)| >= [CST_IAS_TREND_VECT_"
+"CA_MAX_SPEED]) 	AND  ([CP_COMPUTED_AIR_SPEED_STATUS] is set to NO or F"
+"T) 	AND  ([CP_BODY_LONGIT_ACCEL_STATUS] is set to NO or FT) 	AN"
+"D  ([CP_BODY_NORMAL_ACCEL_STATUS] is set to NO or FT)' '' ; 'linktype_rmi_doo"
+"rs' '00005120' '#53636' 'true' 'AW149_SRS_53636 - () - [CP_IAS_TREND_VECTOR_S"
+"TATUS] shall be set to: NO if:  	        ([CP_COMPUTED_AIR_SPEED_VALUE"
+"] >= [CST_IAS_TREND_VECT_MAX_AIRSPEED]) 	AND  (|Calculated Acceleratio"
+"n CA(t)| >= [CST_IAS_TREND_VECT_CA_MAX_SPEED]) 	AND  ([CP_COMPUTED_AIR"
+"_SPEED_STATUS] is set to NO or FT) 	AND  ([CP_BODY_LONGIT_ACCEL_STATUS"
+"] is set to NO or FT) 	AND  ([CP_BODY_NORMAL_ACCEL_STATUS] is set to N"
+"O or FT) NPR otherwise.' '' } %GIDa_9acb0044_08c9_4fea_bacf_3c23bfcabe1a"
+		    Ports		    []
+		    Position		    [15, 15, 35, 35]
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    System {
+		    Name		    "Vector_Visibility"
+		    Location		    [480, 93, 1060, 386]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "System Requirements"
+		    Ports		    []
+		    Position		    [110, 761, 1024, 897]
+		    ShowName		    off
+		    CopyFcn		    "rmidispblock('create',gcbh)"
+		    DeleteFcn		    "rmidispblock('delete',gcbh)"
+		    LoadFcn		    "rmidispblock('load',gcbh)"
+		    ModelCloseFcn	    "rmidispblock('close',gcbh)"
+		    PreSaveFcn		    "rmidispblock('close',gcbh)"
+		    PostSaveFcn		    "rmidispblock('open',gcbh)"
+		    OpenFcn		    "rmidispblock('open',gcbh)"
+		    MoveFcn		    "rmidispblock('move',gcbh)"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskType		    "SRS Requirements"
+		    MaskDescription	    "Lists the requirements for the cu"
+"rrent model."
+		    MaskHelp		    "web(slvnvhelp)"
+		    MaskPromptString	    "ID|Block Title"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "on,on"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,on"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "id=&1;title=&2;"
+		    MaskInitialization	    "id = 'SystemReq';\n[w,h] = rmidis"
+"pblock('display',gcbh);"
+		    MaskDisplay		    "text(w/2,h-4,rmidispblock('title'"
+",gcbh),'horizontalAlignment','center','verticalAlignment','top')\ntext(w/2,h/"
+"2,'<No Requirements in System>','horizontalAlignment','center','verticalAlign"
+"ment','top')"
+		    MaskIconFrame	    on
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "pixels"
+		    MaskValueString	    "SystemReq|SRS Requirements"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "System Requirements"
+		    Location		    [478, 485, 881, 774]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Subsystem"
+		    Ports		    []
+		    Position		    [73, 95, 284, 115]
+		    ForegroundColor	    "blue"
+		    ShowName		    off
+		    OpenFcn		    "rmidispblock('openReq',gcbh);"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskPromptString	    "Label|Index"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "off,off"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,off"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "label=&1;index=@2;"
+		    MaskInitialization	    "label = rmidispblock('label',inde"
+"x);"
+		    MaskDisplay		    "text(0,0,label,'horizontalAlignme"
+"nt','left','verticalAlignment','bottom')\n"
+		    MaskIconFrame	    off
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "autoscale"
+		    MaskValueString	    "0|1"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "Subsystem"
+		    Location		    [640, 172, 806, 262]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    }
+		    }
+		    }
+		    }
+		    }
+		    }
+		  }
+		}
+		Block {
+		  BlockType		  SubSystem
+		  Name			  "SelAirspeedMotion"
+		  RequirementInfo	  "{'doors' '0000594a' '17' 'false' 'D"
+"OORS Surrogate Item' '' ; 'linktype_rmi_doors' '00005120' '#47744' 'true' 'AW"
+"149_SRS_47744 - () - The {SelectedAirspeedBug} symbol shall point on the {Air"
+"speedScale} symbol at the value of the [CP_FCS_AIRSPEED_DATUM_VALUE] value.' "
+"'' ; 'linktype_rmi_doors' '00005120' '#47797' 'true' 'AW149_SRS_47797 - () - "
+"{SelectedAirspeedReadout} shall display [CP_FCS_AIRSPEED_DATUM_VALUE].' '' ; "
+"'linktype_rmi_doors' '00005120' '#47800' 'true' 'AW149_SRS_47800 - () - {Sele"
+"ctedAirspeedUpArrow} symbol shall be displayed if [CP_FCS_AIRSPEED_DATUM_VALU"
+"E] value > [CP_COMPUTED_AIR_SPEED_VALUE] value + 5kts.' '' ; 'linktype_rmi_do"
+"ors' '00005120' '#52781' 'true' 'AW149_SRS_52781 - () - {SelectedAirspeedDown"
+"Arrow} symbol shall be displayed if [CP_FCS_AIRSPEED_DATUM_VALUE] value < [CP"
+"_COMPUTED_AIR_SPEED_VALUE] value - 5 kts.' '' ; 'linktype_rmi_doors' '0000512"
+"0' '#47806' 'true' 'AW149_SRS_47806 - () - When the [CP_FCS_AIRSPEED_DATUM_VA"
+"LUE] value is out of the range of the visible portion of the {AirspeedScale} "
+"symbol' '' ; 'linktype_rmi_doors' '00005120' '#47745' 'true' 'AW149_SRS_47745"
+" - () - When [CP_FCS_AIRSPEED_DATUM_VALUE] value is above [CST_CP_SELECTED_AI"
+"R_SPEED_UP_LIMIT]' '' ; 'linktype_rmi_doors' '00005120' '#47810' 'true' 'AW14"
+"9_SRS_47810 - () - When [CP_FCS_AIRSPEED_DATUM_VALUE] value is below [CST_CP_"
+"SELECTED_AIR_SPEED_DOWN_LIMIT]' '' ; 'linktype_rmi_doors' '00005120' '#47821'"
+" 'true' 'AW149_SRS_47821 - () - The {SelectedAirspeedReadout} symbol resoluti"
+"on shall be 1 Knot.' '' } %GIDa_a8ea0ea4_a78a_4f45_b0a5_ee61aac81b8d"
+		  Ports			  []
+		  Position		  [15, 15, 35, 35]
+		  MinAlgLoopOccurrences	  off
+		  RTWSystemCode		  "Auto"
+		  FunctionWithSeparateData off
+		  MaskHideContents	  off
+		  System {
+		    Name		    "SelAirspeedMotion"
+		    Location		    [480, 93, 1060, 386]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "System Requirements"
+		    Ports		    []
+		    Position		    [338, 698, 1305, 899]
+		    ShowName		    off
+		    CopyFcn		    "rmidispblock('create',gcbh)"
+		    DeleteFcn		    "rmidispblock('delete',gcbh)"
+		    LoadFcn		    "rmidispblock('load',gcbh)"
+		    ModelCloseFcn	    "rmidispblock('close',gcbh)"
+		    PreSaveFcn		    "rmidispblock('close',gcbh)"
+		    PostSaveFcn		    "rmidispblock('open',gcbh)"
+		    OpenFcn		    "rmidispblock('open',gcbh)"
+		    MoveFcn		    "rmidispblock('move',gcbh)"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskType		    "SRS Requirements"
+		    MaskDescription	    "Lists the requirements for the cu"
+"rrent model."
+		    MaskHelp		    "web(slvnvhelp)"
+		    MaskPromptString	    "ID|Block Title"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "on,on"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,on"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "id=&1;title=&2;"
+		    MaskInitialization	    "id = 'SystemReq';\n[w,h] = rmidis"
+"pblock('display',gcbh);"
+		    MaskDisplay		    "text(w/2,h-4,rmidispblock('title'"
+",gcbh),'horizontalAlignment','center','verticalAlignment','top')\ntext(w/2,h/"
+"2,'<No Requirements in System>','horizontalAlignment','center','verticalAlign"
+"ment','top')"
+		    MaskIconFrame	    on
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "pixels"
+		    MaskValueString	    "SystemReq|SRS Requirements"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "System Requirements"
+		    Location		    [478, 485, 881, 774]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Subsystem"
+		    Ports		    []
+		    Position		    [73, 95, 284, 115]
+		    ForegroundColor	    "blue"
+		    ShowName		    off
+		    OpenFcn		    "rmidispblock('openReq',gcbh);"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskPromptString	    "Label|Index"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "off,off"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,off"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "label=&1;index=@2;"
+		    MaskInitialization	    "label = rmidispblock('label',inde"
+"x);"
+		    MaskDisplay		    "text(0,0,label,'horizontalAlignme"
+"nt','left','verticalAlignment','bottom')\n"
+		    MaskIconFrame	    off
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "autoscale"
+		    MaskValueString	    "0|1"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "Subsystem"
+		    Location		    [640, 172, 806, 262]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    }
+		    }
+		    }
+		    }
+		  }
+		}
+		Block {
+		  BlockType		  SubSystem
+		  Name			  "Status"
+		  RequirementInfo	  "{'doors' '0000594a' '18' 'false' 'D"
+"OORS Surrogate Item' '' ; 'linktype_rmi_doors' '00005120' '#47743' 'true' 'AW"
+"149_SRS_47743 - () - The {SelectedAirspeedBug}' '' ; 'linktype_rmi_doors' '00"
+"005120' '#53745' 'true' 'AW149_SRS_53745 - () - The {SelectedAirspeedReadout}"
+" symbol shall be displayed when: 	([CP_FCS_AIRSPEED_DATUM_STATUS] is s"
+"et to NO or FT) 	AND 	[CP_FCS_TOTAL_FAILURE] is set to False' '"
+"' ; 'linktype_rmi_doors' '00005120' '#47790' 'true' 'AW149_SRS_47790 - () - T"
+"he {SelectedAirspeedReadout} symbol shall be replaced by amber dashes when: "
+"		(	([CP_FCS_AIRSPEED_DATUM_STATUS] is set to FW) "
+"		OR 	([CP_FCS_AIRSPEED_DATUM_STATUS] is set to NPR) "
+"	       	)' '' } %GIDa_e28ed2d2_14a7_474e_abfa_93db420db8de"
+		  Ports			  []
+		  Position		  [15, 15, 35, 35]
+		  MinAlgLoopOccurrences	  off
+		  RTWSystemCode		  "Auto"
+		  FunctionWithSeparateData off
+		  MaskHideContents	  off
+		  System {
+		    Name		    "Status"
+		    Location		    [480, 93, 1060, 386]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "System Requirements"
+		    Ports		    []
+		    Position		    [60, 752, 1016, 877]
+		    ShowName		    off
+		    CopyFcn		    "rmidispblock('create',gcbh)"
+		    DeleteFcn		    "rmidispblock('delete',gcbh)"
+		    LoadFcn		    "rmidispblock('load',gcbh)"
+		    ModelCloseFcn	    "rmidispblock('close',gcbh)"
+		    PreSaveFcn		    "rmidispblock('close',gcbh)"
+		    PostSaveFcn		    "rmidispblock('open',gcbh)"
+		    OpenFcn		    "rmidispblock('open',gcbh)"
+		    MoveFcn		    "rmidispblock('move',gcbh)"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskType		    "SRS Requirements"
+		    MaskDescription	    "Lists the requirements for the cu"
+"rrent model."
+		    MaskHelp		    "web(slvnvhelp)"
+		    MaskPromptString	    "ID|Block Title"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "on,on"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,on"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "id=&1;title=&2;"
+		    MaskInitialization	    "id = 'SystemReq';\n[w,h] = rmidis"
+"pblock('display',gcbh);"
+		    MaskDisplay		    "text(w/2,h-4,rmidispblock('title'"
+",gcbh),'horizontalAlignment','center','verticalAlignment','top')\ntext(w/2,h/"
+"2,'<No Requirements in System>','horizontalAlignment','center','verticalAlign"
+"ment','top')"
+		    MaskIconFrame	    on
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "pixels"
+		    MaskValueString	    "SystemReq|SRS Requirements"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "System Requirements"
+		    Location		    [478, 485, 881, 774]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Subsystem"
+		    Ports		    []
+		    Position		    [73, 95, 284, 115]
+		    ForegroundColor	    "blue"
+		    ShowName		    off
+		    OpenFcn		    "rmidispblock('openReq',gcbh);"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskPromptString	    "Label|Index"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "off,off"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,off"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "label=&1;index=@2;"
+		    MaskInitialization	    "label = rmidispblock('label',inde"
+"x);"
+		    MaskDisplay		    "text(0,0,label,'horizontalAlignme"
+"nt','left','verticalAlignment','bottom')\n"
+		    MaskIconFrame	    off
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "autoscale"
+		    MaskValueString	    "0|1"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "Subsystem"
+		    Location		    [640, 172, 806, 262]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    }
+		    }
+		    }
+		    }
+		  }
+		}
+		Block {
+		  BlockType		  SubSystem
+		  Name			  "VNEMotion"
+		  RequirementInfo	  "{'doors' '0000594a' '19' 'false' 'D"
+"OORS Surrogate Item' '' ; 'linktype_rmi_doors' '00005120' '#48026' 'true' 'AW"
+"149_SRS_48026 - () - {VNEWarningBar} symbol shall be displayed if : 	"
+"	([CP_COMPUTED_AIR_SPEED_VALUE] value ³ [CP_VNE_VALUE] value minus 5 k"
+"ts and [CP_IAS_TREND_VECTOR_VALUE] > 0) 	AND	([CP_COMPUTED_AIR_"
+"SPEED_STATUS] is set to NO) 	AND 	([CP_IAS_TREND_VECTOR_STATUS]"
+" is set to NO)' ' ' ; 'linktype_rmi_doors' '00005120' '#47936' 'true' 'AW149_"
+"SRS_47936 - () - The {VNELimit} symbol shall be displayed when: 	"
+"	(	([CP_COMPUTED_AIR_SPEED_STATUS] is set to NO) 	"
+"	OR 	([CP_COMPUTED_AIR_SPEED_STATUS] is set to FT) 	    "
+"   	)' '' ; 'linktype_rmi_doors' '00005120' '#48033' 'true' 'AW149_SRS"
+"_48033 - () - The {VNELimit} symbol shall point out [CP_VNE_VALUE] on corresp"
+"onding graduation of the airspeed scale.' '' } %GIDa_5d67648b_5df0_4404_a4fd_"
+"6cf354ba12b0"
+		  Ports			  []
+		  Position		  [15, 15, 35, 35]
+		  MinAlgLoopOccurrences	  off
+		  RTWSystemCode		  "Auto"
+		  FunctionWithSeparateData off
+		  MaskHideContents	  off
+		  System {
+		    Name		    "VNEMotion"
+		    Location		    [480, 93, 1060, 386]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "BarberPoleDisplayCondition"
+		    RequirementInfo	    "{'doors' '0000594a' '20' 'false' "
+"'DOORS Surrogate Item' '' ; 'linktype_rmi_doors' '00005120' '#48040' 'true' '"
+"AW149_SRS_48040 - () - If [CP_AMMS_ENG_MODE_MFD] is set to OEI' '' } %GIDa_45"
+"ce5939_fe62_4a09_af23_24097d32a8d3"
+		    Ports		    []
+		    Position		    [15, 15, 35, 35]
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    System {
+		    Name		    "BarberPoleDisplayCondition"
+		    Location		    [480, 93, 1060, 386]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "System Requirements"
+		    Ports		    []
+		    Position		    [55, 306, 1078, 422]
+		    ShowName		    off
+		    CopyFcn		    "rmidispblock('create',gcbh)"
+		    DeleteFcn		    "rmidispblock('delete',gcbh)"
+		    LoadFcn		    "rmidispblock('load',gcbh)"
+		    ModelCloseFcn	    "rmidispblock('close',gcbh)"
+		    PreSaveFcn		    "rmidispblock('close',gcbh)"
+		    PostSaveFcn		    "rmidispblock('open',gcbh)"
+		    OpenFcn		    "rmidispblock('open',gcbh)"
+		    MoveFcn		    "rmidispblock('move',gcbh)"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskType		    "SRS Requirements"
+		    MaskDescription	    "Lists the requirements for the cu"
+"rrent model."
+		    MaskHelp		    "web(slvnvhelp)"
+		    MaskPromptString	    "ID|Block Title"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "on,on"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,on"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "id=&1;title=&2;"
+		    MaskInitialization	    "id = 'SystemReq';\n[w,h] = rmidis"
+"pblock('display',gcbh);"
+		    MaskDisplay		    "text(w/2,h-4,rmidispblock('title'"
+",gcbh),'horizontalAlignment','center','verticalAlignment','top')\ntext(w/2,h/"
+"2,'<No Requirements in System>','horizontalAlignment','center','verticalAlign"
+"ment','top')"
+		    MaskIconFrame	    on
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "pixels"
+		    MaskValueString	    "SystemReq|SRS Requirements"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "System Requirements"
+		    Location		    [478, 485, 881, 774]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Subsystem"
+		    Ports		    []
+		    Position		    [73, 95, 284, 115]
+		    ForegroundColor	    "blue"
+		    ShowName		    off
+		    OpenFcn		    "rmidispblock('openReq',gcbh);"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskPromptString	    "Label|Index"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "off,off"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,off"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "label=&1;index=@2;"
+		    MaskInitialization	    "label = rmidispblock('label',inde"
+"x);"
+		    MaskDisplay		    "text(0,0,label,'horizontalAlignme"
+"nt','left','verticalAlignment','bottom')\n"
+		    MaskIconFrame	    off
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "autoscale"
+		    MaskValueString	    "0|1"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "Subsystem"
+		    Location		    [640, 172, 806, 262]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    }
+		    }
+		    }
+		    }
+		    }
+		    }
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "System Requirements"
+		    Ports		    []
+		    Position		    [20, 1220, 1054, 1337]
+		    ShowName		    off
+		    CopyFcn		    "rmidispblock('create',gcbh)"
+		    DeleteFcn		    "rmidispblock('delete',gcbh)"
+		    LoadFcn		    "rmidispblock('load',gcbh)"
+		    ModelCloseFcn	    "rmidispblock('close',gcbh)"
+		    PreSaveFcn		    "rmidispblock('close',gcbh)"
+		    PostSaveFcn		    "rmidispblock('open',gcbh)"
+		    OpenFcn		    "rmidispblock('open',gcbh)"
+		    MoveFcn		    "rmidispblock('move',gcbh)"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskType		    "SRS Requirements"
+		    MaskDescription	    "Lists the requirements for the cu"
+"rrent model."
+		    MaskHelp		    "web(slvnvhelp)"
+		    MaskPromptString	    "ID|Block Title"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "on,on"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,on"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "id=&1;title=&2;"
+		    MaskInitialization	    "id = 'SystemReq';\n[w,h] = rmidis"
+"pblock('display',gcbh);"
+		    MaskDisplay		    "text(w/2,h-4,rmidispblock('title'"
+",gcbh),'horizontalAlignment','center','verticalAlignment','top')\ntext(w/2,h/"
+"2,'<No Requirements in System>','horizontalAlignment','center','verticalAlign"
+"ment','top')"
+		    MaskIconFrame	    on
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "pixels"
+		    MaskValueString	    "SystemReq|SRS Requirements"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "System Requirements"
+		    Location		    [478, 485, 881, 774]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Subsystem"
+		    Ports		    []
+		    Position		    [73, 95, 284, 115]
+		    ForegroundColor	    "blue"
+		    ShowName		    off
+		    OpenFcn		    "rmidispblock('openReq',gcbh);"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskPromptString	    "Label|Index"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "off,off"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,off"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "label=&1;index=@2;"
+		    MaskInitialization	    "label = rmidispblock('label',inde"
+"x);"
+		    MaskDisplay		    "text(0,0,label,'horizontalAlignme"
+"nt','left','verticalAlignment','bottom')\n"
+		    MaskIconFrame	    off
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "autoscale"
+		    MaskValueString	    "0|1"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "Subsystem"
+		    Location		    [640, 172, 806, 262]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    }
+		    }
+		    }
+		    }
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "ThickerDisplayCondition"
+		    RequirementInfo	    "{'doors' '0000594a' '21' 'false' "
+"'DOORS Surrogate Item' '' ; 'linktype_rmi_doors' '00005120' '#48039' 'true' '"
+"AW149_SRS_48039 - () - The {VNEWarningBar} symbol shall be displayed thicker "
+"if [CP_VNE_EXCEEDED] is equal to TRUE.' '' } %GIDa_142b18d9_f2da_4421_ad8c_19"
+"5160ccf8e5"
+		    Ports		    []
+		    Position		    [15, 15, 35, 35]
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    System {
+		    Name		    "ThickerDisplayCondition"
+		    Location		    [480, 93, 1060, 386]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "System Requirements"
+		    Ports		    []
+		    Position		    [45, 238, 1179, 362]
+		    ShowName		    off
+		    CopyFcn		    "rmidispblock('create',gcbh)"
+		    DeleteFcn		    "rmidispblock('delete',gcbh)"
+		    LoadFcn		    "rmidispblock('load',gcbh)"
+		    ModelCloseFcn	    "rmidispblock('close',gcbh)"
+		    PreSaveFcn		    "rmidispblock('close',gcbh)"
+		    PostSaveFcn		    "rmidispblock('open',gcbh)"
+		    OpenFcn		    "rmidispblock('open',gcbh)"
+		    MoveFcn		    "rmidispblock('move',gcbh)"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskType		    "SRS Requirements"
+		    MaskDescription	    "Lists the requirements for the cu"
+"rrent model."
+		    MaskHelp		    "web(slvnvhelp)"
+		    MaskPromptString	    "ID|Block Title"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "on,on"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,on"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "id=&1;title=&2;"
+		    MaskInitialization	    "id = 'SystemReq';\n[w,h] = rmidis"
+"pblock('display',gcbh);"
+		    MaskDisplay		    "text(w/2,h-4,rmidispblock('title'"
+",gcbh),'horizontalAlignment','center','verticalAlignment','top')\ntext(w/2,h/"
+"2,'<No Requirements in System>','horizontalAlignment','center','verticalAlign"
+"ment','top')"
+		    MaskIconFrame	    on
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "pixels"
+		    MaskValueString	    "SystemReq|SRS Requirements"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "System Requirements"
+		    Location		    [478, 485, 881, 774]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Subsystem"
+		    Ports		    []
+		    Position		    [73, 95, 284, 115]
+		    ForegroundColor	    "blue"
+		    ShowName		    off
+		    OpenFcn		    "rmidispblock('openReq',gcbh);"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskPromptString	    "Label|Index"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "off,off"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,off"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "label=&1;index=@2;"
+		    MaskInitialization	    "label = rmidispblock('label',inde"
+"x);"
+		    MaskDisplay		    "text(0,0,label,'horizontalAlignme"
+"nt','left','verticalAlignment','bottom')\n"
+		    MaskIconFrame	    off
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "autoscale"
+		    MaskValueString	    "0|1"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "Subsystem"
+		    Location		    [640, 172, 806, 262]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    }
+		    }
+		    }
+		    }
+		    }
+		    }
+		  }
+		}
+	      }
+	    }
+	  }
+	}
+	Block {
+	  BlockType		  SubSystem
+	  Name			  "ADCStaticSymbols"
+	  Ports			  []
+	  Position		  [15, 15, 35, 35]
+	  MinAlgLoopOccurrences	  off
+	  RTWSystemCode		  "Auto"
+	  FunctionWithSeparateData off
+	  MaskHideContents	  off
+	  System {
+	    Name		    "ADCStaticSymbols"
+	    Location		    [480, 93, 1060, 386]
+	    Open		    off
+	    ModelBrowserVisibility  off
+	    ModelBrowserWidth	    200
+	    ScreenColor		    "white"
+	    PaperOrientation	    "landscape"
+	    PaperPositionMode	    "auto"
+	    PaperType		    "A4"
+	    PaperUnits		    "centimeters"
+	    TiledPaperMargins	    [0.500000, 0.500000, 0.500000, 0.500000]
+	    TiledPageScale	    1
+	    ShowPageBoundaries	    off
+	    ZoomFactor		    "100"
+	    Block {
+	      BlockType		      SubSystem
+	      Name		      "ADCSourceDisplay"
+	      RequirementInfo	      "{'doors' '0000594a' '23' 'false' 'DOORS"
+" Surrogate Item' '' ; 'linktype_rmi_doors' '00005120' '#48263' 'true' 'AW149_"
+"SRS_48263 - () - When [CP_DU_SIDE] is SIDE1' '' ; 'linktype_rmi_doors' '00005"
+"120' '#51109' 'true' 'AW149_SRS_51109 - () - When [CP_DU_SIDE] is SIDE2' '' }"
+" %GIDa_4d4664ba_da3b_4ba6_bcd5_6fbdb0d707fd"
+	      Ports		      []
+	      Position		      [15, 15, 35, 35]
+	      MinAlgLoopOccurrences   off
+	      RTWSystemCode	      "Auto"
+	      FunctionWithSeparateData off
+	      MaskHideContents	      off
+	      System {
+		Name			"ADCSourceDisplay"
+		Location		[480, 93, 1060, 386]
+		Open			off
+		ModelBrowserVisibility	off
+		ModelBrowserWidth	200
+		ScreenColor		"white"
+		PaperOrientation	"landscape"
+		PaperPositionMode	"auto"
+		PaperType		"A4"
+		PaperUnits		"centimeters"
+		TiledPaperMargins	"[0.500000, 0.500000, 0.500000, 0.5000"
+"00]"
+		TiledPageScale		1
+		ShowPageBoundaries	off
+		ZoomFactor		"100"
+		Block {
+		  BlockType		  SubSystem
+		  Name			  "System Requirements"
+		  Ports			  []
+		  Position		  [60, 937, 1288, 1062]
+		  ShowName		  off
+		  CopyFcn		  "rmidispblock('create',gcbh)"
+		  DeleteFcn		  "rmidispblock('delete',gcbh)"
+		  LoadFcn		  "rmidispblock('load',gcbh)"
+		  ModelCloseFcn		  "rmidispblock('close',gcbh)"
+		  PreSaveFcn		  "rmidispblock('close',gcbh)"
+		  PostSaveFcn		  "rmidispblock('open',gcbh)"
+		  OpenFcn		  "rmidispblock('open',gcbh)"
+		  MoveFcn		  "rmidispblock('move',gcbh)"
+		  FontSize		  12
+		  MinAlgLoopOccurrences	  off
+		  RTWSystemCode		  "Auto"
+		  FunctionWithSeparateData off
+		  MaskHideContents	  off
+		  MaskType		  "SRS Requirements"
+		  MaskDescription	  "Lists the requirements for the curr"
+"ent model."
+		  MaskHelp		  "web(slvnvhelp)"
+		  MaskPromptString	  "ID|Block Title"
+		  MaskStyleString	  "edit,edit"
+		  MaskTunableValueString  "on,on"
+		  MaskCallbackString	  "|"
+		  MaskEnableString	  "on,on"
+		  MaskVisibilityString	  "off,on"
+		  MaskToolTipString	  "on,on"
+		  MaskVarAliasString	  ","
+		  MaskVariables		  "id=&1;title=&2;"
+		  MaskInitialization	  "id = 'SystemReq';\n[w,h] = rmidispb"
+"lock('display',gcbh);"
+		  MaskDisplay		  "text(w/2,h-4,rmidispblock('title',g"
+"cbh),'horizontalAlignment','center','verticalAlignment','top')\ntext(w/2,h/2,"
+"'<No Requirements in System>','horizontalAlignment','center','verticalAlignme"
+"nt','top')"
+		  MaskIconFrame		  on
+		  MaskIconOpaque	  on
+		  MaskIconRotate	  "none"
+		  MaskIconUnits		  "pixels"
+		  MaskValueString	  "SystemReq|SRS Requirements"
+		  MaskTabNameString	  ","
+		  System {
+		    Name		    "System Requirements"
+		    Location		    [478, 485, 881, 774]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Subsystem"
+		    Ports		    []
+		    Position		    [73, 95, 284, 115]
+		    ForegroundColor	    "blue"
+		    ShowName		    off
+		    OpenFcn		    "rmidispblock('openReq',gcbh);"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskPromptString	    "Label|Index"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "off,off"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,off"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "label=&1;index=@2;"
+		    MaskInitialization	    "label = rmidispblock('label',inde"
+"x);"
+		    MaskDisplay		    "text(0,0,label,'horizontalAlignme"
+"nt','left','verticalAlignment','bottom')\n"
+		    MaskIconFrame	    off
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "autoscale"
+		    MaskValueString	    "0|1"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "Subsystem"
+		    Location		    [640, 172, 806, 262]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    }
+		    }
+		  }
+		}
+	      }
+	    }
+	    Block {
+	      BlockType		      SubSystem
+	      Name		      "BaroLabel"
+	      RequirementInfo	      "{'doors' '0000594a' '40' 'false' 'DOORS"
+" Surrogate Item' '' ; 'linktype_rmi_doors' '00005120' '#27049' 'true' 'AW149_"
+"SRS_27049 - () - {BAROLabel} shall be displayed when [CP_REFERENCE_PRESSURE_V"
+"ALUE] is changing and during 5 seconds after the last [CP_REFERENCE_PRESSURE_"
+"VALUE] value change.' '' ; 'linktype_rmi_doors' '00005120' '#27050' 'true' 'A"
+"W149_SRS_27050 - () - {BAROLabel} shall be flashing (500ms displayed' '' } %G"
+"IDa_981536b9_4fba_4673_adab_ef51e0ae0d97"
+	      Ports		      []
+	      Position		      [15, 15, 35, 35]
+	      MinAlgLoopOccurrences   off
+	      RTWSystemCode	      "Auto"
+	      FunctionWithSeparateData off
+	      MaskHideContents	      off
+	      System {
+		Name			"BaroLabel"
+		Location		[480, 93, 1060, 386]
+		Open			off
+		ModelBrowserVisibility	off
+		ModelBrowserWidth	200
+		ScreenColor		"white"
+		PaperOrientation	"landscape"
+		PaperPositionMode	"auto"
+		PaperType		"A4"
+		PaperUnits		"centimeters"
+		TiledPaperMargins	"[0.500000, 0.500000, 0.500000, 0.5000"
+"00]"
+		TiledPageScale		1
+		ShowPageBoundaries	off
+		ZoomFactor		"100"
+		Block {
+		  BlockType		  SubSystem
+		  Name			  "System Requirements"
+		  Ports			  []
+		  Position		  [105, 376, 1066, 482]
+		  ShowName		  off
+		  CopyFcn		  "rmidispblock('create',gcbh)"
+		  DeleteFcn		  "rmidispblock('delete',gcbh)"
+		  LoadFcn		  "rmidispblock('load',gcbh)"
+		  ModelCloseFcn		  "rmidispblock('close',gcbh)"
+		  PreSaveFcn		  "rmidispblock('close',gcbh)"
+		  PostSaveFcn		  "rmidispblock('open',gcbh)"
+		  OpenFcn		  "rmidispblock('open',gcbh)"
+		  MoveFcn		  "rmidispblock('move',gcbh)"
+		  FontSize		  12
+		  MinAlgLoopOccurrences	  off
+		  RTWSystemCode		  "Auto"
+		  FunctionWithSeparateData off
+		  MaskHideContents	  off
+		  MaskType		  "SRS Requirements"
+		  MaskDescription	  "Lists the requirements for the curr"
+"ent model."
+		  MaskHelp		  "web(slvnvhelp)"
+		  MaskPromptString	  "ID|Block Title"
+		  MaskStyleString	  "edit,edit"
+		  MaskTunableValueString  "on,on"
+		  MaskCallbackString	  "|"
+		  MaskEnableString	  "on,on"
+		  MaskVisibilityString	  "off,on"
+		  MaskToolTipString	  "on,on"
+		  MaskVarAliasString	  ","
+		  MaskVariables		  "id=&1;title=&2;"
+		  MaskInitialization	  "id = 'SystemReq';\n[w,h] = rmidispb"
+"lock('display',gcbh);"
+		  MaskDisplay		  "text(w/2,h-4,rmidispblock('title',g"
+"cbh),'horizontalAlignment','center','verticalAlignment','top')\ntext(w/2,h/2,"
+"'<No Requirements in System>','horizontalAlignment','center','verticalAlignme"
+"nt','top')"
+		  MaskIconFrame		  on
+		  MaskIconOpaque	  on
+		  MaskIconRotate	  "none"
+		  MaskIconUnits		  "pixels"
+		  MaskValueString	  "SystemReq|SRS Requirements"
+		  MaskTabNameString	  ","
+		  System {
+		    Name		    "System Requirements"
+		    Location		    [478, 485, 881, 774]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Subsystem"
+		    Ports		    []
+		    Position		    [73, 95, 284, 115]
+		    ForegroundColor	    "blue"
+		    ShowName		    off
+		    OpenFcn		    "rmidispblock('openReq',gcbh);"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskPromptString	    "Label|Index"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "off,off"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,off"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "label=&1;index=@2;"
+		    MaskInitialization	    "label = rmidispblock('label',inde"
+"x);"
+		    MaskDisplay		    "text(0,0,label,'horizontalAlignme"
+"nt','left','verticalAlignment','bottom')\n"
+		    MaskIconFrame	    off
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "autoscale"
+		    MaskValueString	    "0|1"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "Subsystem"
+		    Location		    [640, 172, 806, 262]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    }
+		    }
+		  }
+		}
+	      }
+	    }
+	    Block {
+	      BlockType		      SubSystem
+	      Name		      "RefPressureReadout"
+	      RequirementInfo	      "{'doors' '0000594a' '41' 'false' 'DOORS"
+" Surrogate Item' '' ; 'linktype_rmi_doors' '00005120' '#22203' 'true' 'AW149_"
+"SRS_22203 - () - {BaroRefReadout} shall display: [CP_REFERENCE_PRESSURE_VALUE"
+"] if ([CP_REFERENCE_PRESSURE_MODE] is set to CORRECTED) \"STD\" characters if"
+" ([CP_REFERENCE_PRESSURE_MODE] is set to STD)' '' } %GIDa_6ce04524_b4b0_4fd5_"
+"9cc4_724091644a2a"
+	      Ports		      []
+	      Position		      [15, 15, 35, 35]
+	      MinAlgLoopOccurrences   off
+	      RTWSystemCode	      "Auto"
+	      FunctionWithSeparateData off
+	      MaskHideContents	      off
+	      System {
+		Name			"RefPressureReadout"
+		Location		[480, 93, 1060, 386]
+		Open			off
+		ModelBrowserVisibility	off
+		ModelBrowserWidth	200
+		ScreenColor		"white"
+		PaperOrientation	"landscape"
+		PaperPositionMode	"auto"
+		PaperType		"A4"
+		PaperUnits		"centimeters"
+		TiledPaperMargins	"[0.500000, 0.500000, 0.500000, 0.5000"
+"00]"
+		TiledPageScale		1
+		ShowPageBoundaries	off
+		ZoomFactor		"100"
+		Block {
+		  BlockType		  SubSystem
+		  Name			  "System Requirements"
+		  Ports			  []
+		  Position		  [26, 374, 1334, 487]
+		  ShowName		  off
+		  CopyFcn		  "rmidispblock('create',gcbh)"
+		  DeleteFcn		  "rmidispblock('delete',gcbh)"
+		  LoadFcn		  "rmidispblock('load',gcbh)"
+		  ModelCloseFcn		  "rmidispblock('close',gcbh)"
+		  PreSaveFcn		  "rmidispblock('close',gcbh)"
+		  PostSaveFcn		  "rmidispblock('open',gcbh)"
+		  OpenFcn		  "rmidispblock('open',gcbh)"
+		  MoveFcn		  "rmidispblock('move',gcbh)"
+		  FontSize		  12
+		  MinAlgLoopOccurrences	  off
+		  RTWSystemCode		  "Auto"
+		  FunctionWithSeparateData off
+		  MaskHideContents	  off
+		  MaskType		  "SRS Requirements"
+		  MaskDescription	  "Lists the requirements for the curr"
+"ent model."
+		  MaskHelp		  "web(slvnvhelp)"
+		  MaskPromptString	  "ID|Block Title"
+		  MaskStyleString	  "edit,edit"
+		  MaskTunableValueString  "on,on"
+		  MaskCallbackString	  "|"
+		  MaskEnableString	  "on,on"
+		  MaskVisibilityString	  "off,on"
+		  MaskToolTipString	  "on,on"
+		  MaskVarAliasString	  ","
+		  MaskVariables		  "id=&1;title=&2;"
+		  MaskInitialization	  "id = 'SystemReq';\n[w,h] = rmidispb"
+"lock('display',gcbh);"
+		  MaskDisplay		  "text(w/2,h-4,rmidispblock('title',g"
+"cbh),'horizontalAlignment','center','verticalAlignment','top')\ntext(w/2,h/2,"
+"'<No Requirements in System>','horizontalAlignment','center','verticalAlignme"
+"nt','top')"
+		  MaskIconFrame		  on
+		  MaskIconOpaque	  on
+		  MaskIconRotate	  "none"
+		  MaskIconUnits		  "pixels"
+		  MaskValueString	  "SystemReq|SRS Requirements"
+		  MaskTabNameString	  ","
+		  System {
+		    Name		    "System Requirements"
+		    Location		    [478, 485, 881, 774]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Subsystem"
+		    Ports		    []
+		    Position		    [73, 95, 284, 115]
+		    ForegroundColor	    "blue"
+		    ShowName		    off
+		    OpenFcn		    "rmidispblock('openReq',gcbh);"
+		    FontSize		    12
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    FunctionWithSeparateData off
+		    MaskHideContents	    off
+		    MaskPromptString	    "Label|Index"
+		    MaskStyleString	    "edit,edit"
+		    MaskTunableValueString  "off,off"
+		    MaskCallbackString	    "|"
+		    MaskEnableString	    "on,on"
+		    MaskVisibilityString    "off,off"
+		    MaskToolTipString	    "on,on"
+		    MaskVarAliasString	    ","
+		    MaskVariables	    "label=&1;index=@2;"
+		    MaskInitialization	    "label = rmidispblock('label',inde"
+"x);"
+		    MaskDisplay		    "text(0,0,label,'horizontalAlignme"
+"nt','left','verticalAlignment','bottom')\n"
+		    MaskIconFrame	    off
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "autoscale"
+		    MaskValueString	    "0|1"
+		    MaskTabNameString	    ","
+		    System {
+		    Name		    "Subsystem"
+		    Location		    [640, 172, 806, 262]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		    }
+		    }
+		  }
+		}
+	      }
+	    }
+	  }
+	}
+	Block {
+	  BlockType		  SubSystem
+	  Name			  "ADCStatus"
+	  RequirementInfo	  "{'doors' '0000594a' '24' 'false' 'DOORS Sur"
+"rogate Item' '' ; 'linktype_rmi_doors' '00005120' '#47515' 'true' 'AW149_SRS_"
+"47515 - () - The {AirspeedScale}' ' ' ; 'linktype_rmi_doors' '00005120' '#534"
+"23' 'true' 'AW149_SRS_53423 - () - The white digits over red background displ"
+"ay shall have priority on black digits over amber background diplay.' '' ; 'l"
+"inktype_rmi_doors' '00005120' '#48127' 'true' 'AW149_SRS_48127 - () - The {IA"
+"SFailure} symbol shall be displayed when: 		([CP_COMPUTED_AIR_S"
+"PEED_STATUS] is set to FW) 		OR 	 	([CP_COMPUTED_"
+"AIR_SPEED_STATUS] is set to NPR)' '' ; 'linktype_rmi_doors' '00005120' '#2222"
+"2' 'true' 'AW149_SRS_22222 - () - {AltitudeScale}' '' ; 'linktype_rmi_doors' "
+"'00005120' '#53276' 'true' 'AW149_SRS_53276 - () - {BaroRefReadout} and {Baro"
+"RefUnitLabel} shall be displayed.' '' } %GIDa_b2bcafcb_e8cd_465c_8491_4d99349"
+"4fd61"
+	  Ports			  []
+	  Position		  [15, 15, 35, 35]
+	  MinAlgLoopOccurrences	  off
+	  RTWSystemCode		  "Auto"
+	  FunctionWithSeparateData off
+	  MaskHideContents	  off
+	  System {
+	    Name		    "ADCStatus"
+	    Location		    [480, 93, 1060, 386]
+	    Open		    off
+	    ModelBrowserVisibility  off
+	    ModelBrowserWidth	    200
+	    ScreenColor		    "white"
+	    PaperOrientation	    "landscape"
+	    PaperPositionMode	    "auto"
+	    PaperType		    "A4"
+	    PaperUnits		    "centimeters"
+	    TiledPaperMargins	    [0.500000, 0.500000, 0.500000, 0.500000]
+	    TiledPageScale	    1
+	    ShowPageBoundaries	    off
+	    ZoomFactor		    "100"
+	    Block {
+	      BlockType		      SubSystem
+	      Name		      "System Requirements"
+	      Ports		      []
+	      Position		      [220, 766, 1106, 986]
+	      ShowName		      off
+	      CopyFcn		      "rmidispblock('create',gcbh)"
+	      DeleteFcn		      "rmidispblock('delete',gcbh)"
+	      LoadFcn		      "rmidispblock('load',gcbh)"
+	      ModelCloseFcn	      "rmidispblock('close',gcbh)"
+	      PreSaveFcn	      "rmidispblock('close',gcbh)"
+	      PostSaveFcn	      "rmidispblock('open',gcbh)"
+	      OpenFcn		      "rmidispblock('open',gcbh)"
+	      MoveFcn		      "rmidispblock('move',gcbh)"
+	      FontSize		      12
+	      MinAlgLoopOccurrences   off
+	      RTWSystemCode	      "Auto"
+	      FunctionWithSeparateData off
+	      MaskHideContents	      off
+	      MaskType		      "SRS Requirements"
+	      MaskDescription	      "Lists the requirements for the current "
+"model."
+	      MaskHelp		      "web(slvnvhelp)"
+	      MaskPromptString	      "ID|Block Title"
+	      MaskStyleString	      "edit,edit"
+	      MaskTunableValueString  "on,on"
+	      MaskCallbackString      "|"
+	      MaskEnableString	      "on,on"
+	      MaskVisibilityString    "off,on"
+	      MaskToolTipString	      "on,on"
+	      MaskVarAliasString      ","
+	      MaskVariables	      "id=&1;title=&2;"
+	      MaskInitialization      "id = 'SystemReq';\n[w,h] = rmidispblock"
+"('display',gcbh);"
+	      MaskDisplay	      "text(w/2,h-4,rmidispblock('title',gcbh)"
+",'horizontalAlignment','center','verticalAlignment','top')\ntext(w/2,h/2,'<No"
+" Requirements in System>','horizontalAlignment','center','verticalAlignment',"
+"'top')"
+	      MaskIconFrame	      on
+	      MaskIconOpaque	      on
+	      MaskIconRotate	      "none"
+	      MaskIconUnits	      "pixels"
+	      MaskValueString	      "SystemReq|SRS Requirements"
+	      MaskTabNameString	      ","
+	      System {
+		Name			"System Requirements"
+		Location		[478, 485, 881, 774]
+		Open			off
+		ModelBrowserVisibility	off
+		ModelBrowserWidth	200
+		ScreenColor		"white"
+		PaperOrientation	"landscape"
+		PaperPositionMode	"auto"
+		PaperType		"A4"
+		PaperUnits		"centimeters"
+		TiledPaperMargins	"[0.500000, 0.500000, 0.500000, 0.5000"
+"00]"
+		TiledPageScale		1
+		ShowPageBoundaries	off
+		ZoomFactor		"100"
+		Block {
+		  BlockType		  SubSystem
+		  Name			  "Subsystem"
+		  Ports			  []
+		  Position		  [73, 95, 284, 115]
+		  ForegroundColor	  "blue"
+		  ShowName		  off
+		  OpenFcn		  "rmidispblock('openReq',gcbh);"
+		  FontSize		  12
+		  MinAlgLoopOccurrences	  off
+		  RTWSystemCode		  "Auto"
+		  FunctionWithSeparateData off
+		  MaskHideContents	  off
+		  MaskPromptString	  "Label|Index"
+		  MaskStyleString	  "edit,edit"
+		  MaskTunableValueString  "off,off"
+		  MaskCallbackString	  "|"
+		  MaskEnableString	  "on,on"
+		  MaskVisibilityString	  "off,off"
+		  MaskToolTipString	  "on,on"
+		  MaskVarAliasString	  ","
+		  MaskVariables		  "label=&1;index=@2;"
+		  MaskInitialization	  "label = rmidispblock('label',index)"
+";"
+		  MaskDisplay		  "text(0,0,label,'horizontalAlignment"
+"','left','verticalAlignment','bottom')\n"
+		  MaskIconFrame		  off
+		  MaskIconOpaque	  on
+		  MaskIconRotate	  "none"
+		  MaskIconUnits		  "autoscale"
+		  MaskValueString	  "0|1"
+		  MaskTabNameString	  ","
+		  System {
+		    Name		    "Subsystem"
+		    Location		    [640, 172, 806, 262]
+		    Open		    off
+		    ModelBrowserVisibility  off
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    TiledPaperMargins	    "[0.500000, 0.500000, 0.500000, 0."
+"500000]"
+		    TiledPageScale	    1
+		    ShowPageBoundaries	    off
+		    ZoomFactor		    "100"
+		  }
+		}
+	      }
+	    }
+	  }
+	}
+      }
+    }
+  }
+}
