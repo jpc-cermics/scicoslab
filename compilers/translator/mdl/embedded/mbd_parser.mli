@@ -4,6 +4,7 @@ type token =
   | IDENT of (string)
   | PARAM of (string)
   | DOT_OP of (string)
+  | NAT of (string)
   | FLOAT of (string)
   | STRING of (string)
   | BANG_OP of (string)
