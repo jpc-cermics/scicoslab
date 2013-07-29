@@ -28,7 +28,7 @@ let print ppf =
     M_transl_to_matlab.translate_file ppf
   | Mdl_configuration.Hypermath ->
     M_transl_to_hypermath.translate_file ppf
-  | Mdl_configuration.Scicos | Mdl_configuration.Simulink ->
+  | Mdl_configuration.Scicos_mbd | Mdl_configuration.Simulink_mbd ->
     Say.fatal_error "Cannot translate a matlab file to scicos or simulink expressions"
 ;;
 (** Reads a MatLab file, translates it to the target language, and prints
@@ -40,7 +40,7 @@ let translate_expression s =
   | Nsp -> M_transl_to_nsp.translate_expression s
   | Octave | Matlab -> M_transl_to_matlab.translate_expression s
   | Hypermath -> M_transl_to_hypermath.translate_expression s
-  | Mdl_configuration.Scicos | Mdl_configuration.Simulink ->
+  | Mdl_configuration.Scicos_mbd | Mdl_configuration.Simulink_mbd ->
     Say.fatal_error "Cannot translate a matlab expression to scicos or simulink expressions"
 ;;
 (** Reads a string that contains a MatLab expression and
@@ -52,12 +52,11 @@ let translate_script s =
   | Nsp -> M_transl_to_nsp.translate_script s
   | Octave | Matlab -> M_transl_to_matlab.translate_script s
   | Hypermath -> M_transl_to_hypermath.translate_script s
-  | Mdl_configuration.Scicos | Mdl_configuration.Simulink ->
+  | Mdl_configuration.Scicos_mbd | Mdl_configuration.Simulink_mbd ->
     Say.fatal_error "Cannot translate a matlab string to scicos or simulink scripts"
 ;;
 (** Reads a string that contains a MatLab expression and
     returns its translation to the target_language as a (multi-line) string. *)
-
 
 (*
  Local Variables:
