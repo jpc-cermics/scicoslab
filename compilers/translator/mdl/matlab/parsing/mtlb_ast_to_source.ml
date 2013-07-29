@@ -37,8 +37,8 @@ let translate_to_target id =
   | Mdl_configuration.Octave
   | Mdl_configuration.Matlab
   | Mdl_configuration.Hypermath -> id
-  | Mdl_configuration.Scicos
-  | Mdl_configuration.Simulink ->
+  | Mdl_configuration.Scicos_mbd
+  | Mdl_configuration.Simulink_mbd ->
     assert false
 ;;
 
@@ -57,8 +57,8 @@ let translate_close_block_to_target id =
   | Mdl_configuration.Octave -> id 
   | Mdl_configuration.Matlab -> close_block_dict_fun id
   | Mdl_configuration.Hypermath -> id
-  | Mdl_configuration.Scicos 
-  | Mdl_configuration.Simulink ->
+  | Mdl_configuration.Scicos_mbd
+  | Mdl_configuration.Simulink_mbd ->
     assert false
 ;;
 
@@ -73,8 +73,8 @@ let translate_close_fun_to_target id =
   | Mdl_configuration.Octave -> id 
   | Mdl_configuration.Matlab -> close_fun_dict_fun id
   | Mdl_configuration.Hypermath -> close_fun_dict_fun id
-  | Mdl_configuration.Scicos 
-  | Mdl_configuration.Simulink ->
+  | Mdl_configuration.Scicos_mbd
+  | Mdl_configuration.Simulink_mbd ->
     assert false
 ;;
 
@@ -101,8 +101,8 @@ let translate_comment_char_to_target id =
   | Mdl_configuration.Matlab -> comment_char_matlab_dict_fun id 
   | Mdl_configuration.Hypermath -> 
       comment_char_nsp_dict_fun id 
-  | Mdl_configuration.Scicos 
-  | Mdl_configuration.Simulink ->
+  | Mdl_configuration.Scicos_mbd
+  | Mdl_configuration.Simulink_mbd ->
       assert false
 ;;
 
@@ -117,10 +117,10 @@ let translate_not_op_to_target _id =
   | Mdl_configuration.Octave -> "!"
   | Mdl_configuration.Matlab -> "!"
   | Mdl_configuration.Hypermath -> "!"
-  | Mdl_configuration.Scicos 
-  | Mdl_configuration.Simulink ->
+  | Mdl_configuration.Scicos_mbd
+  | Mdl_configuration.Simulink_mbd ->
       assert false
-
+;;
 
 (* print_exprs_list is enclosed in vertical box *)
 
