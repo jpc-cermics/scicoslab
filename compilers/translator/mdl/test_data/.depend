@@ -60,6 +60,7 @@ explicit/Chapt1_Ex3_Matlab_Simulink.sci: explicit/Chapt1_Ex3_Matlab_Simulink.mdl
 explicit/chs_eqn.sci: explicit/chs_eqn.mdl
 explicit/Chua.sci: explicit/Chua.mdl
 explicit/Chua_Synch.sci: explicit/Chua_Synch.mdl
+explicit/Clarke_s_transform.sci: explicit/Clarke_s_transform.mdl
 explicit/closedloop_example.sci: explicit/closedloop_example.mdl
 explicit/commqpskvsmsk.sci: explicit/commqpskvsmsk.mdl
 explicit/CompareG_mdl.sci: explicit/CompareG_mdl.mdl
@@ -151,6 +152,7 @@ explicit/HH.sci: explicit/HH.mdl
 explicit/hopper.sci: explicit/hopper.mdl
 explicit/HW5_1sim.sci: explicit/HW5_1sim.mdl
 explicit/hw9model.sci: explicit/hw9model.mdl
+explicit/Hysteresis_current_controller.sci: explicit/Hysteresis_current_controller.mdl
 explicit/IdentificazioneG_GenericInput_mdl.sci: explicit/IdentificazioneG_GenericInput_mdl.mdl
 explicit/IdentificazioneG_pulse_mdl.sci: explicit/IdentificazioneG_pulse_mdl.mdl
 explicit/idG1_b.sci: explicit/idG1_b.mdl
@@ -183,6 +185,7 @@ explicit/macromodel_basic.sci: explicit/macromodel_basic.mdl
 explicit/maf.sci: explicit/maf.mdl
 explicit/magblock.sci: explicit/magblock.mdl
 explicit/Mag_susp_system.sci: explicit/Mag_susp_system.mdl
+explicit/Main_Simulation.sci: explicit/Main_Simulation.mdl
 explicit/MdQitP_Modell_Aufgabe_24.sci: explicit/MdQitP_Modell_Aufgabe_24.mdl
 explicit/meart_host_60.sci: explicit/meart_host_60.mdl
 explicit/mergedemo.sci: explicit/mergedemo.mdl
@@ -257,6 +260,7 @@ explicit/PV_panel.sci: explicit/PV_panel.mdl
 explicit/QAMx_Synchronization_DT.sci: explicit/QAMx_Synchronization_DT.mdl
 explicit/QAMx_Synchronization_Mixed_CT_DT.sci: explicit/QAMx_Synchronization_Mixed_CT_DT.mdl
 explicit/qqq_linear.sci: explicit/qqq_linear.mdl
+explicit/quadrotorsim.sci: explicit/quadrotorsim.mdl
 explicit/radar_front_end.sci: explicit/radar_front_end.mdl
 explicit/RC_filter_HW.sci: explicit/RC_filter_HW.mdl
 explicit/RCN829Encoder.sci: explicit/RCN829Encoder.mdl

@@ -262,7 +262,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", "(10-u)/(100*(exp((10-u)/10)-1))"}];
+       params.concatd[{"%exx", ""}];
        params.concatd[{"%usenz", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 0]);
@@ -280,7 +280,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", "0.125*exp(-u/80)"}];
+       params.concatd[{"%exx", ""}];
        params.concatd[{"%usenz", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 0]);
@@ -959,7 +959,7 @@ function scsm = subsystem_3 ()
    blk = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", "0.07*exp(-u/20)"}];
+       params.concatd[{"%exx", ""}];
        params.concatd[{"%usenz", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 0]);
@@ -977,7 +977,7 @@ function scsm = subsystem_3 ()
    blk = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", "(25-u)/(10*(exp((25-u)/10)-1))"}];
+       params.concatd[{"%exx", ""}];
        params.concatd[{"%usenz", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 0]);
@@ -995,7 +995,7 @@ function scsm = subsystem_3 ()
    blk = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", "1/(exp((30-u)/10)+1)"}];
+       params.concatd[{"%exx", ""}];
        params.concatd[{"%usenz", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 0]);
@@ -1013,7 +1013,7 @@ function scsm = subsystem_3 ()
    blk = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", "4*exp(-u/18)"}];
+       params.concatd[{"%exx", ""}];
        params.concatd[{"%usenz", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 0]);

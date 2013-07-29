@@ -31,7 +31,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", "2*pi*u(1)/250"}];
+       params.concatd[{"%exx", ""}];
        params.concatd[{"%usenz", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -51,11 +51,11 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "MATLABFcn");
    ctx = [...
-         ["// SampleTime = ""-1""";
-         "// Output1D = ""1""";
-         "// OutputSignalType = ""auto""";
+         ["// OutputSignalType = ""auto""";
          "// OutputDimensions = ""-1""";
-         "// MATLABFcn = ""sin"""]];
+         "// MATLABFcn = ""sin""";
+         "// SampleTime = ""-1""";
+         "// Output1D = ""1"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = cell(0,2);
@@ -137,7 +137,7 @@ function scsm = subsystem_2 ()
    blk = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", "2*pi*u(1)/250"}];
+       params.concatd[{"%exx", ""}];
        params.concatd[{"%usenz", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -157,11 +157,11 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "MATLABFcn");
    ctx = [...
-         ["// SampleTime = ""-1""";
-         "// Output1D = ""1""";
-         "// OutputSignalType = ""auto""";
+         ["// OutputSignalType = ""auto""";
          "// OutputDimensions = ""-1""";
-         "// MATLABFcn = ""cos"""]];
+         "// MATLABFcn = ""cos""";
+         "// SampleTime = ""-1""";
+         "// Output1D = ""1"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = cell(0,2);
@@ -308,7 +308,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", "(0.8*u(2)^3+u(1)^2*u(3))/(2+u(4)^2)"}];
+       params.concatd[{"%exx", ""}];
        params.concatd[{"%usenz", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -326,7 +326,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", "(u(4)-u(4)*u(2)+(u(3)-0.5)*(u(1)+0.8))/(1+u(2)^2)"}];
+       params.concatd[{"%exx", ""}];
        params.concatd[{"%usenz", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);

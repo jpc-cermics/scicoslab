@@ -1546,7 +1546,7 @@ function scsm = subsystem_2 ()
    blk = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", "sqrt(u(1)*u(1)+u(2)*u(2))"}];
+       params.concatd[{"%exx", ""}];
        params.concatd[{"%usenz", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -3821,7 +3821,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", "sqrt(u(1)*u(1)+u(2)*u(2))"}];
+       params.concatd[{"%exx", ""}];
        params.concatd[{"%usenz", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);

@@ -108,7 +108,7 @@ function scsm = subsystem_0 ()
    blk0 = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", "u*u*u"}];
+       params.concatd[{"%exx", ""}];
        params.concatd[{"%usenz", "0"}];
    blk0 = set_block_parameters (blk0, params);
    blk0 = set_block_nin (blk0, 1);
@@ -179,7 +179,7 @@ function scsm = subsystem_0 ()
    blk0 = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", "u*u"}];
+       params.concatd[{"%exx", ""}];
        params.concatd[{"%usenz", "0"}];
    blk0 = set_block_parameters (blk0, params);
    blk0 = set_block_nin (blk0, 1);
@@ -341,17 +341,17 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Integrator");
    ctx = [...
-         ["// ShowStatePort = ""0""";
+         ["// InitialConditionSource = ""internal""";
+         "// InitialCondition = ""-0.00096""";
+         "// ZeroCross = ""0""";
          "// LowerSaturationLimit = ""-5""";
          "// LimitOutput = ""0""";
-         "// InitialConditionSource = ""internal""";
-         "// ShowSaturationPort = ""0""";
          "// UpperSaturationLimit = ""+5""";
+         "// IgnoreLimit = ""0""";
          "// AbsoluteTolerance = ""1e-5""";
-         "// ZeroCross = ""0""";
-         "// InitialCondition = ""-0.00096""";
-         "// ExternalReset = ""either""";
-         "// IgnoreLimit = ""0"""]];
+         "// ShowStatePort = ""0""";
+         "// ShowSaturationPort = ""0""";
+         "// ExternalReset = ""either"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = cell(0,2);

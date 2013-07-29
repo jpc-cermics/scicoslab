@@ -286,7 +286,7 @@ function scsm = subsystem_3 ()
    blk = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", "(m*l*b*cos(u(2))*u(1)+m*g*l*(M+m)*sin(u(2))-m^2*l^2*u(3)^2*cos(u(2))*sin(u(2))-m*l*cos(u(2))*u(4)+(M+m)*u(5))/((I+m*l^2)*(M+m)-(m*l*cos(u(2)))^2)"}];
+       params.concatd[{"%exx", "m * l * b * cos (u2) * u1 + m * g * l * M + m * sin (u2) - m ^ 2 * l ^ 2 * u3 ^ 2 * cos (u2) * sin (u2) - m * l * cos (u2) * u4 + M + m * u5 / I + m * l ^ 2 * M + m - m * l * cos (u2) ^ 2"}];
        params.concatd[{"%usenz", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -304,7 +304,7 @@ function scsm = subsystem_3 ()
    blk = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", "(-b*(I+m*l^2)*u(1)-g*m^2*l^2*cos(u(2))*sin(u(2))+(I+m*l^2)*m*l*u(3)^2*sin(u(2))+(I+m*l^2)*u(4)-m*l*cos(u(2))*u(5))/((I+m*l^2)*(M+m)-(m*l*cos(u(2)))^2)"}];
+       params.concatd[{"%exx", "negate (b) * I + m * l ^ 2 * u1 - g * m ^ 2 * l ^ 2 * cos (u2) * sin (u2) + I + m * l ^ 2 * m * l * u3 ^ 2 * sin (u2) + I + m * l ^ 2 * u4 - m * l * cos (u2) * u5 / I + m * l ^ 2 * M + m - m * l * cos (u2) ^ 2"}];
        params.concatd[{"%usenz", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);

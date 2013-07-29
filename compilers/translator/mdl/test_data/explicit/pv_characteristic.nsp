@@ -117,7 +117,7 @@ function scsm = subsystem_2 ()
    blk = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", "-Vt*log((u/Io)+1)"}];
+       params.concatd[{"%exx", ""}];
        params.concatd[{"%usenz", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -203,7 +203,7 @@ function scsm = subsystem_2 ()
    blk = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", "Io*(exp(u/Vt)-1)"}];
+       params.concatd[{"%exx", ""}];
        params.concatd[{"%usenz", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -657,11 +657,11 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Repeating Sequence Stair");
    ctx = [...
-         ["// OutScaling = ""2^-12""";
+         ["// ConRadixGroup = ""Best Precision: Vector-wise""";
          "// OutDataType = ""float(''''double'''')""";
-         "// OutValues = ""[200 400 600 800 1000].''''""";
-         "// ConRadixGroup = ""Best Precision: Vector-wise""";
          "// OutputDataTypeScalingMode = ""Specify via dialog""";
+         "// OutScaling = ""2^-12""";
+         "// OutValues = ""[200 400 600 800 1000].''''""";
          "// tsamp = ""1""";
          "// LockScale = ""0"""]];
    scsm1 = set_diagram_context (scsm1, ctx);

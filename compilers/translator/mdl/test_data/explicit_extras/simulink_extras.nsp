@@ -473,8 +473,8 @@ function scsm = subsystem_6 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Bias");
    ctx = [...
-         ["// SaturateOnIntegerOverflow = ""0""";
-         "// Bias = ""-Vmin"""]];
+         ["// Bias = ""-Vmin""";
+         "// SaturateOnIntegerOverflow = ""0"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = cell(0,2);
@@ -545,8 +545,8 @@ function scsm = subsystem_6 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Bias");
    ctx = [...
-         ["// SaturateOnIntegerOverflow = ""0""";
-         "// Bias = ""0.5"""]];
+         ["// Bias = ""0.5""";
+         "// SaturateOnIntegerOverflow = ""0"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = cell(0,2);
@@ -582,8 +582,8 @@ function scsm = subsystem_6 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Bias");
    ctx = [...
-         ["// SaturateOnIntegerOverflow = ""0""";
-         "// Bias = ""ZeroBias"""]];
+         ["// Bias = ""ZeroBias""";
+         "// SaturateOnIntegerOverflow = ""0"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = cell(0,2);
@@ -2241,9 +2241,9 @@ function scsm = subsystem_23 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "EnablePort");
    ctx = [...
-         ["// ShowOutputPort = ""0""";
-         "// ZeroCross = ""1""";
-         "// StatesWhenEnabling = ""held"""]];
+         ["// ZeroCross = ""1""";
+         "// StatesWhenEnabling = ""held""";
+         "// ShowOutputPort = ""0"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -2263,13 +2263,13 @@ function scsm = subsystem_23 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = [...
-         ["// SampleTime = ""1""";
-         "// SampleTimeType = ""triggered""";
-         "// ShowOutputPort = ""0""";
-         "// ZeroCross = ""1""";
+         ["// ZeroCross = ""1""";
+         "// SampleTime = ""1""";
          "// OutputDataType = ""auto""";
          "// StatesWhenEnabling = ""reset""";
-         "// TriggerType = ""rising"""]];
+         "// TriggerType = ""rising""";
+         "// SampleTimeType = ""triggered""";
+         "// ShowOutputPort = ""0"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -2495,9 +2495,9 @@ function scsm = subsystem_25 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "EnablePort");
    ctx = [...
-         ["// ShowOutputPort = ""0""";
-         "// ZeroCross = ""1""";
-         "// StatesWhenEnabling = ""held"""]];
+         ["// ZeroCross = ""1""";
+         "// StatesWhenEnabling = ""held""";
+         "// ShowOutputPort = ""0"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -2722,13 +2722,13 @@ function scsm = subsystem_27 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = [...
-         ["// SampleTime = ""1""";
-         "// SampleTimeType = ""triggered""";
-         "// ShowOutputPort = ""0""";
-         "// ZeroCross = ""1""";
+         ["// ZeroCross = ""1""";
+         "// SampleTime = ""1""";
          "// OutputDataType = ""auto""";
+         "// StatesWhenEnabling = ""reset""";
          "// TriggerType = ""falling""";
-         "// StatesWhenEnabling = ""reset"""]];
+         "// SampleTimeType = ""triggered""";
+         "// ShowOutputPort = ""0"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -2802,11 +2802,11 @@ function scsm = subsystem_27 ()
    scsm1 = set_diagram_name (scsm1, "Memory");
    ctx = [...
          ["// RTWStateStorageClass = ""Auto""";
-         "// LinearizeMemory = ""0""";
          "// X0 = ""initial_condition""";
+         "// LinearizeMemory = ""0""";
          "// StateMustResolveToSignalObject = ""0""";
-         "// LinearizeAsDelay = ""0""";
-         "// InheritSampleTime = ""1"""]];
+         "// InheritSampleTime = ""1""";
+         "// LinearizeAsDelay = ""0"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = cell(0,2);
@@ -3122,11 +3122,11 @@ function scsm = subsystem_28 ()
    scsm1 = set_diagram_name (scsm1, "Memory");
    ctx = [...
          ["// RTWStateStorageClass = ""Auto""";
-         "// LinearizeMemory = ""0""";
          "// X0 = ""initial_condition""";
+         "// LinearizeMemory = ""0""";
          "// StateMustResolveToSignalObject = ""0""";
-         "// LinearizeAsDelay = ""0""";
-         "// InheritSampleTime = ""1"""]];
+         "// InheritSampleTime = ""1""";
+         "// LinearizeAsDelay = ""0"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = cell(0,2);
@@ -3587,7 +3587,7 @@ function scsm = subsystem_32 ()
    blk = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", "hypot(u[1],u[2])"}];
+       params.concatd[{"%exx", ""}];
        params.concatd[{"%usenz", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -3605,7 +3605,7 @@ function scsm = subsystem_32 ()
    blk = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", "atan2(u[2],u[1])"}];
+       params.concatd[{"%exx", ""}];
        params.concatd[{"%usenz", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -3767,7 +3767,7 @@ function scsm = subsystem_33 ()
    blk = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", "atan2(u[1],u[2])"}];
+       params.concatd[{"%exx", ""}];
        params.concatd[{"%usenz", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -3785,7 +3785,7 @@ function scsm = subsystem_33 ()
    blk = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", "hypot(u[1],u[2])"}];
+       params.concatd[{"%exx", ""}];
        params.concatd[{"%usenz", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -3803,7 +3803,7 @@ function scsm = subsystem_33 ()
    blk = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", "atan2(u[2],u[1])"}];
+       params.concatd[{"%exx", ""}];
        params.concatd[{"%usenz", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -3821,7 +3821,7 @@ function scsm = subsystem_33 ()
    blk = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", "hypot(u[1],u[2])"}];
+       params.concatd[{"%exx", ""}];
        params.concatd[{"%usenz", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -4224,7 +4224,7 @@ function scsm = subsystem_37 ()
    blk = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", "u[1]*cos(u[2])"}];
+       params.concatd[{"%exx", ""}];
        params.concatd[{"%usenz", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -4242,7 +4242,7 @@ function scsm = subsystem_37 ()
    blk = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", "u[1]*sin(u[2])"}];
+       params.concatd[{"%exx", ""}];
        params.concatd[{"%usenz", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -4467,7 +4467,7 @@ function scsm = subsystem_39 ()
    blk = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", "u[1]*sin(u[2])"}];
+       params.concatd[{"%exx", ""}];
        params.concatd[{"%usenz", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -4485,7 +4485,7 @@ function scsm = subsystem_39 ()
    blk = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", "u[1]*cos(u[2])"}];
+       params.concatd[{"%exx", ""}];
        params.concatd[{"%usenz", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -4503,7 +4503,7 @@ function scsm = subsystem_39 ()
    blk = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", "u[1]*sin(u[2])"}];
+       params.concatd[{"%exx", ""}];
        params.concatd[{"%usenz", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -4521,7 +4521,7 @@ function scsm = subsystem_39 ()
    blk = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", "u[1]*cos(u[2])"}];
+       params.concatd[{"%exx", ""}];
        params.concatd[{"%usenz", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);

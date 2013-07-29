@@ -116,7 +116,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", "1.0 - u(1)/(u(2) + (u(2)==0)*eps)"}];
+       params.concatd[{"%exx", ""}];
        params.concatd[{"%usenz", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -300,8 +300,8 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "ModelReference");
    ctx = [...
-         ["// ModelName = ""sldemo_wheelspeed_absbrake""";
-         "// SimulationMode = ""Normal"""]];
+         ["// SimulationMode = ""Normal""";
+         "// ModelName = ""sldemo_wheelspeed_absbrake"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = cell(0,2);
