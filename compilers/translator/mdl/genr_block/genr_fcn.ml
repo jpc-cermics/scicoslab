@@ -44,7 +44,7 @@ let expression_body block_id expr =
 let genr block_id genr_info =
 
   let expr =
-     Mbd_to_target.translate
+     Mbd_to_target.translate_string
        (Genr_utilities.get_value_string genr_info "Expr")
   and sample_time = Genr_utilities.get_sample_time_value genr_info in
 

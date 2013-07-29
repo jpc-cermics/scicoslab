@@ -30,7 +30,7 @@ let scicos_block_type =
 let genr block_id genr_info =
 
   let nin = Ss "1"
-  and exx = Sv "(u1 - 32) * 5 / 9"
+  and exx = Ss "(u1 - 32) * 5 / 9"
   and zcr = Ss "0"
   and sample_time = Genr_utilities.get_sample_time_value genr_info in
 
