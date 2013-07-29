@@ -121,7 +121,7 @@ let blank = [ ' ' '\t' '\012' ]
 (** {6 Floating point numbers} *)
 
 let decimal_digit = [ '0' - '9' ]
-let unsigned_decimal_literal = decimal_digit ( decimal_digit | '_' )*
+let unsigned_decimal_literal = decimal_digit+
 
 let sign = [ '+' '-' ]
 
@@ -162,6 +162,8 @@ rule token = parse
     { token lexbuf }
 
   (* Numbers *)
+  | unsigned_decimal_literal
+    { NAT (Lexing.lexeme lexbuf) }
   | float_literal
     { FLOAT (Lexing.lexeme lexbuf) }
 

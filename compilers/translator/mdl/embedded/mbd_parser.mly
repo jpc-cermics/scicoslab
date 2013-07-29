@@ -31,6 +31,7 @@ let mk_unary_application op e1 = E_unary (op, e1);;
 %token <string> DOT_OP
 
 /* Basic constants */
+%token <string> NAT
 %token <string> FLOAT
 %token <string> STRING
 
@@ -90,6 +91,7 @@ let mk_unary_application op e1 = E_unary (op, e1);;
 
 /* Predefined precedences to resolve conflicts. */
 /* TO CHECK */
+
 %nonassoc prec_unary_bang
 
 %nonassoc prec_unary_minus
@@ -107,12 +109,19 @@ let mk_unary_application op e1 = E_unary (op, e1);;
 expr:
   | FLOAT
     { E_number $1 }
+  | NAT
+    { E_number $1 }
   | STRING
     { E_string $1 }
   | IDENT
     { E_variable $1 }
-  | PARAM
+  | PARAM LPAREN NAT RPAREN
+    { E_parameter ($1 ^ $3)}
+  | PARAM LBRACKET NAT RBRACKET
+    { E_parameter ($1 ^ $3)}
+  | PARAM %prec below_RPAREN
     { E_parameter $1 }
+
   | expr LPAREN expr_comma_list RPAREN
     { E_apply ($1, $3) }
 
