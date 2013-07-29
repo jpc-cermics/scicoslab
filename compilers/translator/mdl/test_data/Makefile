@@ -21,10 +21,9 @@ include $(ROOT_DIR)/config/Config.mk
 SIMPORT=../simport
 SIMPORT_FLAGS=-no-warnings
 
-#NSP=/usr/local/src/nsp2-ref/bin/nsp
 NSP=nsp
 
-TEST_SUBDIRS=\
+MDL_SUBDIRS=\
  explicit\
  explicit_extras\
  explicit_P/various\
@@ -85,17 +84,22 @@ TEST_SUBDIRS=\
 MTLB_SUBDIRS=\
  mtlb\
 
-all bin byt: mdi_list mdl_list
+SIMULINK_MBD_DIR=simulink_mbd
+SIMULINK_MBD_SRCS=`$(ls $(SIMULINK_MBD_DIR)/*.sime)`
+SIMULINK_MBD_OBJS=$(SIMULINK_MBD_SRCS:.sime=.cose)
 
 .PHONY: mdl_list mdl_explicit_list mdl_implicit_list mdi_list
 .PHONY: compile compile-matlab compile-nsp compile-sci
+.PHONY: compile-simulink_mbd
+
+all bin byt: mdi_list mdl_list
 
 mdl_list: mdl_explicit_list mdl_implicit_list
 	$(CPC) mdl_explicit_list mdl_list
 
 mdl_explicit_list:
 	$(RM) $@ && $(TOUCH) $@; \
-	for dir in $(TEST_SUBDIRS); do \
+	for dir in $(MDL_SUBDIRS); do \
 	echo $$dir; \
 	  for file in `ls $$dir/*.mdl`; do \
 	    echo $$file >> $@; \
@@ -108,13 +112,13 @@ mdl_implicit_list:
 mdi_list:
 	ls *.mdi > $@
 
-compile: compile-matlab compile-mdl compile-oct 
+compile: compile-oct compile-mdl compile-matlab compile-simulink_mbd
 
 compile-oct:
-	cd oct; $(MAKE)
+	(cd oct && $(MAKE))
 
 compile-mdl:
-	@for dir in $(TEST_SUBDIRS); do \
+	@for dir in $(MDL_SUBDIRS); do \
 	  for file in `ls $$dir/*.mdl`; do \
 	    $(MAKE) $$dir/$$(basename $${file} .mdl).sci \
 	            $$dir/$$(basename $${file} .mdl).nsp; \
@@ -133,8 +137,10 @@ compile-matlab:
 	  done; \
 	done
 
+compile-simulink_mbd: $(SIMULINK_MBD_OBJS)
+
 cosify:
-	@for dir in $(TEST_SUBDIRS); do \
+	@for dir in $(MDL_SUBDIRS); do \
 	  for file in `ls $$dir/*.nsp`; do \
 	    $(MAKE) $$dir/$$(basename $${file} .nsp).cosf; \
 	  done; \
@@ -142,34 +148,44 @@ cosify:
 
 clean::
 	$(RM) mdl_list mdi_list && \
-	$(RM) mdl_implicit_list mdl_explicit_list
-	cd oct; $(MAKE) clean 
+	$(RM) mdl_implicit_list mdl_explicit_list && \
+	(cd oct; $(MAKE) clean)
 
 clean-all::
-	@for dir in $(TEST_SUBDIRS); do \
-	  $(RM) $$dir/*.sci $$dir/*.nsp $$dir/*.cosf; \
+	@for dir in $(MDL_SUBDIRS); do \
+	  $(RM) $$dir/*.sci $$dir/*.nsp $$dir/*.cosf $$dir/*.mdlo; \
 	done && \
 	for dir in $(MTLB_SUBDIRS); do \
 	  $(RM) $$dir/*.sci $$dir/*.nsp; \
-	done
-	@cd oct; $(MAKE) clean-all
+	done && \
+	$(RM) $(SIMULINK_MBD_OBJS) && \
+	(cd oct && $(MAKE) clean-all) && \
+	$(RM) .depend && $(TOUCH) .depend && \
+	$(MAKE) depend
+
+info:
+	@echo "SIMULINK_MBD_DIR = $(SIMULINK_MBD_DIR)"
+	@echo "SIMULINK_MBD_SRCS = $(SIMULINK_MBD_SRCS)"
+	@echo "SIMULINK_MBD_OBJS = $(SIMULINK_MBD_OBJS)"
 
 .SUFFIXES:
-.SUFFIXES: .mdl .m .sci .nsp .cosf
+.SUFFIXES: .mdl .mdlo .m .sci .nsp .cosf .oct
+.SUFFIXES: .sime .cose
 
 .mdl.sci:
-	@-echo "--> Processing $< with SIMPORT_FLAGS=$(SIMPORT_FLAGS)"  && \
+	@echo "--> Processing $< with SIMPORT_FLAGS=$(SIMPORT_FLAGS)"  && \
 	  $(SIMPORT) $(SIMPORT_FLAGS) -tl scicoslab $< && \
 	echo "<-- $@ done"
 
 .mdl.nsp:
-	@-echo "--> Processing $< with SIMPORT_FLAGS=$(SIMPORT_FLAGS)"  && \
+	@echo "--> Processing $< with SIMPORT_FLAGS=$(SIMPORT_FLAGS)"  && \
 	  $(SIMPORT) $(SIMPORT_FLAGS) -tl nsp $< && \
 	echo "<-- $@ done"
 
 .nsp.cosf:
 	@echo "--> Processing $< "  && \
-	  $(NSP) -e "ok=exec('$<',errcatch=%t);if ok then scicos_save_in_file('$@',scsm);end;quit;" && \
+	  $(NSP)\
+	    -e "ok=exec('$<',errcatch=%t);if ok then scicos_save_in_file('$@',scsm);end;quit;" && \
 	echo "<-- $@ done"
 
 .m.sci:
@@ -182,13 +198,19 @@ clean-all::
 	  $(SIMPORT) $(SIMPORT_FLAGS) -target-language nsp $< && \
 	echo "<-- $@ done"
 
-clean-all::
-	$(RM) .depend && $(TOUCH) .depend && \
-	$(MAKE) depend
+.m.oct:
+	@-echo "--> Processing $< with SIMPORT_FLAGS=$(SIMPORT_FLAGS)"  && \
+	  $(SIMPORT) $(SIMPORT_FLAGS) -target-language octave $< && \
+	echo "<-- $@ done"
+
+.sime.cose:
+	@echo "--> Processing $< with SIMPORT_FLAGS=$(SIMPORT_FLAGS)"  && \
+	  $(SIMPORT) $(SIMPORT_FLAGS) -target-language scicos-expression $< && \
+	echo "<-- $@ done"
 
 depend:
 	@$(RM) .depend && $(TOUCH) .depend && \
-	for dir in $(TEST_SUBDIRS); do \
+	for dir in $(MDL_SUBDIRS); do \
 	  for file in `ls $$dir/*.mdl`; do \
 	    echo $$dir/$$(basename $${file} .mdl).sci: $${file} >> .depend; \
 	  done; \
@@ -198,6 +220,9 @@ depend:
 	    echo $$dir/$$(basename $${file} .m).sci: $${file} >> .depend && \
 	    echo $$dir/$$(basename $${file} .m).nsp: $${file} >> .depend; \
 	  done; \
+	done && \
+	for file in `ls $(SIMULINK_MBD_DIR)/*.sime`; do \
+	  echo $(SIMULINK_MBD_DIR)/$$(basename $${file} .sime).cose: $${file} >> .depend; \
 	done
 
 include .depend

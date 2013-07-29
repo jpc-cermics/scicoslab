@@ -933,3 +933,6 @@ mtlb/calculation_of_PV_module_parameters.sci: mtlb/calculation_of_PV_module_para
 mtlb/calculation_of_PV_module_parameters.nsp: mtlb/calculation_of_PV_module_parameters.m
 mtlb/setup_needed_data.sci: mtlb/setup_needed_data.m
 mtlb/setup_needed_data.nsp: mtlb/setup_needed_data.m
+simulink_mbd/Accspringmdl.cose: simulink_mbd/Accspringmdl.sime
+simulink_mbd/aero_dap3dof.cose: simulink_mbd/aero_dap3dof.sime
+simulink_mbd/ThreeTankModelIITBombay.cose: simulink_mbd/ThreeTankModelIITBombay.sime

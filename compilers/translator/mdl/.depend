@@ -458,6 +458,7 @@
 ./embedded/mbd_transl.cmi : ./embedded/mbd_deep_ast.cmi \
     ./embedded/mbd_ast.cmi
 ./embedded/mbd_deep_ast_pprint.cmi : ./embedded/mbd_deep_ast.cmi
+./embedded/mbd_treat.cmi : ./embedded/mbd_ast.cmi
 ./embedded/mbd_to_target.cmi : ./basics/path.cmi
 ./embedded/mbd_ast_pprint.cmo : ./embedded/mbd_ast.cmi \
     ./embedded/mbd_ast_pprint.cmi
@@ -479,6 +480,14 @@
     ./embedded/mbd_deep_ast.cmi ./embedded/mbd_deep_ast_pprint.cmi
 ./embedded/mbd_deep_ast_pprint.cmx : ./embedded/mbd_transl.cmx \
     ./embedded/mbd_deep_ast.cmi ./embedded/mbd_deep_ast_pprint.cmi
+./embedded/mbd_treat.cmo : ./embedded/mbd_transl.cmi \
+    ./embedded/mbd_scoping.cmi ./embedded/mbd_parser.cmi \
+    ./embedded/mbd_lexer.cmo ./embedded/mbd_deep_ast_pprint.cmi \
+    ./embedded/mbd_ast_pprint.cmi ./embedded/mbd_treat.cmi
+./embedded/mbd_treat.cmx : ./embedded/mbd_transl.cmx \
+    ./embedded/mbd_scoping.cmx ./embedded/mbd_parser.cmx \
+    ./embedded/mbd_lexer.cmx ./embedded/mbd_deep_ast_pprint.cmx \
+    ./embedded/mbd_ast_pprint.cmx ./embedded/mbd_treat.cmi
 ./embedded/mbd_to_target.cmo : ./embedded/mbd_to_target.cmi
 ./embedded/mbd_to_target.cmx : ./embedded/mbd_to_target.cmi
 ./translation/concat_list.cmi :
