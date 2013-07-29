@@ -144,7 +144,7 @@ val transl : size_side -> Mbd_ast.expression -> Mbd_deep_ast.expression
 ;;
 *)
 
-val translate : Mbd_ast.expression -> Mbd_deep_ast.expression
+val translate : Mbd_ast.expression -> Mbd_deep_ast.expression;;
 
 (*
  Local Variables:

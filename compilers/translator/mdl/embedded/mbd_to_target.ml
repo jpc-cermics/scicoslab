@@ -15,20 +15,24 @@
 
 (** The procedures to translate Simulink embedded expressions to Scicos expressions. *)
 
-let translate_file _ppf _fname = ()
+let translate_file ppf fname =
+  let dast = Mbd_treat.treat_file fname in
+  Mbd_deep_ast_pprint.pprint ppf dast
 ;;
 
-let translate_string s = s
-;;
-
-let print ppf = translate_file ppf;;
-(** Reads a Simulink embedded expression file, translates it to the target language, and prints
-    the translation onto the formatter argument. *)
-
-let translate s = translate_string s
+let translate_string s =
+  let dast = Mbd_treat.treat_string s in
+  let b = Buffer.create 1024 in
+  let ppf = Format.formatter_of_buffer b in
+  Mbd_deep_ast_pprint.pprint ppf dast;
+  Buffer.contents b
 ;;
 (** Reads a string that contains a Simulink embedded expression and
     returns its translation to the target_language as a string. *)
+
+let print = translate_file;;
+(** Reads a Simulink embedded expression file, translates it to the target language, and prints
+    the translation onto the formatter argument. *)
 
 (*
  Local Variables:

@@ -17,9 +17,11 @@
 
 val set_debug : unit -> unit;;
 
-val print_globals :
-  Format.formatter -> Mbd_splice_ast.expression array -> unit
-;;
+val treat_file : Path.file_name -> Mbd_deep_ast.expression;;
+val treat_string : string -> Mbd_deep_ast.expression;;
 
-val treat_file : string -> (string list * Mbd_ast.operator list);;
-val treat_string : string -> (string list * Mbd_ast.operator list);;
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)
