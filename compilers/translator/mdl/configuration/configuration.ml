@@ -44,17 +44,17 @@ let target_suffix = function
   | Octave -> ".oct"
   | Matlab -> ".m"
   | Hypermath -> ".hml"
-  | Scicos -> ".cose"
-  | Simulink -> ".sime"
+  | Scicos_mbd -> ".cose"
+  | Simulink_mbd -> ".sime"
 ;;
 
 let interface_source_file_suffix = ".mdi"
 and interface_compiled_file_suffix = ".mdio"
 and implementation_source_file_suffix = ".mdl"
+and implementation_compiled_file_suffix = ".mdlo"
 and matlab_source_file_suffix = ".m"
 and octave_source_file_suffix = ".oct"
 and simulink_expression_source_file_suffix = ".sime"
-and implementation_compiled_file_suffix = ".mdlo"
 ;;
 
 let add_suffix fname suffix = fname ^ suffix;;
@@ -152,8 +152,8 @@ let set_target_language lang =
     | "matlab" | "Matlab" -> Matlab
     | "octave" | "Octave" -> Octave
     | "hypermath" | "Hypermath" -> Hypermath
-    | "scicos-expression" | "scicos" | "Scicos" -> Scicos
-    | "simulink-expression" | "simulink" | "Simulink" -> Simulink
+    | "scicos-expression" | "scicos_embedded" | "Scicos" -> Scicos_mbd
+    | "simulink-expression" | "simulink_embedded" | "Simulink" -> Simulink_mbd
     | lang ->
       fatal_error (
         Printf.sprintf "target language %S is not (yet) supported" lang

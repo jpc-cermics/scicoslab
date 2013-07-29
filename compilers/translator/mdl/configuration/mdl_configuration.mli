@@ -44,8 +44,8 @@ type target_language =
   | Octave
   | Matlab
   | Hypermath
-  | Scicos
-  | Simulink
+  | Scicos_mbd
+  | Simulink_mbd
 ;;
 
 type configuration = {

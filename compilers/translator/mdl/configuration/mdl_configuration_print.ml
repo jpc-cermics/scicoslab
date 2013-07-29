@@ -63,8 +63,8 @@ let print_target_language ppf = function
   | Mdl_configuration.Octave -> Format.fprintf ppf "%s" "Octave"
   | Mdl_configuration.Matlab -> Format.fprintf ppf "%s" "Matlab"
   | Mdl_configuration.Hypermath -> Format.fprintf ppf "%s" "Hypermath"
-  | Mdl_configuration.Scicos -> Format.fprintf ppf "%s" "Scicos"
-  | Mdl_configuration.Simulink -> Format.fprintf ppf "%s" "Simulink"
+  | Mdl_configuration.Scicos_mbd -> Format.fprintf ppf "%s" "Scicos_mbd"
+  | Mdl_configuration.Simulink_mbd -> Format.fprintf ppf "%s" "Simulink_mbd"
 ;;
 
 let print_configuration ppf = function
