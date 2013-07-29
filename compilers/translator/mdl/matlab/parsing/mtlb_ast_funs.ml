@@ -367,7 +367,7 @@ let fct_extract_from_fun exprsep =
       | Some x -> ([x], b)
 ;;
 
-let rec fct_extract_r = function 
+let fct_extract_r = function 
   | [] -> ([],[])
   | [exprsep] -> fct_extract_from_fun exprsep
   | _ -> 
