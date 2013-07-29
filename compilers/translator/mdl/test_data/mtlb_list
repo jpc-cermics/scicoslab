@@ -1,0 +1,4 @@
+MTLB_SRC_FILES=\
+ mtlb/ad035s.m\
+ mtlb/calculation_of_PV_module_parameters.m\
+ mtlb/setup_needed_data.m\
