@@ -257,6 +257,7 @@ EMBEDDED_BYT_OBJS=\
  $(EMBEDDED_DIR)/mbd_scoping.cmo\
  $(EMBEDDED_DIR)/mbd_transl.cmo\
  $(EMBEDDED_DIR)/mbd_deep_ast_pprint.cmo\
+ $(EMBEDDED_DIR)/mbd_treat.cmo\
  $(EMBEDDED_DIR)/mbd_to_target.cmo\
 
 EMBEDDED_CAML_FILES=\
@@ -267,6 +268,7 @@ EMBEDDED_CAML_FILES=\
  $(EMBEDDED_DIR)/mbd_deep_ast.mli\
  $(EMBEDDED_DIR)/mbd_transl.mli\
  $(EMBEDDED_DIR)/mbd_deep_ast_pprint.mli\
+ $(EMBEDDED_DIR)/mbd_treat.mli\
  $(EMBEDDED_DIR)/mbd_to_target.mli\
  $(EMBEDDED_BYT_OBJS:.cmo=.ml)\
 
