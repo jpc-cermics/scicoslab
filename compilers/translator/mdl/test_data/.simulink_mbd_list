@@ -1,0 +1,5 @@
+simport_SIMULINK_MBD_SRC_FILES=\
+ simulink_mbd/simport/ThreeTankModelIITBombay.sime\
+ simulink_mbd/simport/aero_dap3dof.sime\
+ simulink_mbd/simport/Accspringmdl.sime\
+
