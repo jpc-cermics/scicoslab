@@ -242,6 +242,19 @@ DONE: adding New port kind trigger.
 explicit_extras/sldemo_mdlref_counter_datamngt.mdl
 explicit_extras/sldemo_mdlref_fcncall_cntr.mdl
 
+================
+Parsing error for simulink embedded expressions: the parameter indice is not
+an immediate natural constant! Indice is really calculated (using parameters of
+an enclosing block ?)!
+
+test_data/mdl/explicit/simport/ad035s.mdl
+	Block {
+	  BlockType		  Fcn
+	  Name			  "Fcn"
+	  Position		  [145, 126, 195, 144]
+	  Expr			  "u(n*m+n*n+m)"
+	}
+================
 
 VI- Misc. notes:
 - foto.mdl contains a few simscape components -> Nice demo
