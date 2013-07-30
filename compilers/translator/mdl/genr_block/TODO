@@ -1,3 +1,6 @@
+2013-07-29:
+* Implement block DegreesToRadians on the model of block CelsiusToFarenheit.
+
 2013-05-04
 * Implement M_S_Function MATLABFcn S_Function
 
