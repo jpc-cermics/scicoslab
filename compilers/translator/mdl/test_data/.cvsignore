@@ -1,8 +1,2 @@
 ## After changing, run
 ##   svn propset svn:ignore -F .cvsignore -R .
-mdl_list
-mdi_list
-mdl_implicit_list
-mdl_explicit_list
-mdl_pervasives.mdi
-*.mdlo
