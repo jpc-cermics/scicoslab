@@ -561,10 +561,10 @@ let scicos_block_type_for = function
 
        VariableTransportDelay |
 
-       Width | WhileIterator
+       Width | WhileIterator |
 
-       |Unbuffer|SecondOrderIntegrator|FunctionCallSplit|
-        ForEach|DataTypeDuplicate|ArithShift|Find|FunctionCallFeedbackLatch
+       Unbuffer | SecondOrderIntegrator | FunctionCallSplit |
+       ForEach | DataTypeDuplicate | ArithShift | Find | FunctionCallFeedbackLatch
 
       as ty) ->
     fatal_error
