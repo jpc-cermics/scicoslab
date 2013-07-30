@@ -43,13 +43,13 @@ NCS_OBJS=$(NCS_MDL_SRC_FILES:.mdl=.sci) $(NCS_MDL_SRC_FILES:.mdl=.nsp)
 SIMULINK_MBD_STEPS=\
  simport\
 
-SIMULINK_MBD_OBJS=$(SIMULINK_MBD_SRC_FILES:.sime=.cose)
+SIMULINK_MBD_OBJS=$(simport_SIMULINK_MBD_SRC_FILES:.sime=.cose)
 
 # Matlab source files
 MTLB_STEPS=\
  simport\
 
-MTLB_OBJS=$(MTLB_SRC_FILES:.m=.sci) $(MTLB_SRC_FILES:.m=.nsp)
+MTLB_OBJS=$(simport_MTLB_SRC_FILES:.m=.sci) $(simport_MTLB_SRC_FILES:.m=.nsp)
 
 # Octave source files
 OCT_STEPS=\
@@ -79,14 +79,6 @@ Solver_OCT_OBJS=$(Solver_OCT_SRC_FILES:.m=.sci) $(Solver_OCT_SRC_FILES:.m=.nsp)
 statistics_OCT_OBJS=$(statistics_OCT_SRC_FILES:.m=.sci) $(statistics_OCT_SRC_FILES:.m=.nsp)
 time_OCT_OBJS=$(time_OCT_SRC_FILES:.m=.sci) $(time_OCT_SRC_FILES:.m=.nsp)
 
-OCT_OBJS=$(OCT_SRC_FILES:.m=.sci) $(OCT_SRC_FILES:.m=.nsp)
-
-ALL_OBJS=\
- $(MDL_OBJS)\
- $(SIMULINK_MBD_OBJS)\
- $(MTLB_OBJS)\
- $(OCT_OBJS)\
-
 INCLUDE_FILES=mdi_list mdl_explicit_list simulink_mbd_list mtlb_list oct_list depend
 
 .PHONY: all byt bin
@@ -102,43 +94,27 @@ byt bin: compile
 
 compile: compile-mdl-explicit compile-matlab compile-simulink_mbd compile-oct
 
-compile-oct: $(00jpc_OCT_OBJS)
+compile-mdl-explicit: $(simport_OBJS) \
+ $(extras_OBJS) \
+ $(P_OBJS) \
+ $(NCS_OBJS)
 
-compile-mdl-explicit: compile-simport compile-extras compile-P compile-NCS
-
-compile-simport: $(simport_OBJS)
-#	for i in $(simport_OBJS); do \
-	  $(MAKE) $${i}; \
-	done
-
-compile-extras: $(extras_OBJS)
-#	for i in $(extras_OBJS); do \
-	  $(MAKE) $${i}; \
-	done
-
-compile-P: $(P_OBJS)
-#	for i in $(P_OBJS); do \
-	  $(MAKE) $${i}; \
-	done
-
-compile-NCS: $(NCS_OBJS)
-#	for i in $(NCS_OBJS); do \
-	  $(MAKE) $${i}; \
-	done
-
-compile-matlab:
-	for dir in $(MTLB_DIRS); do \
-	  for file in `ls $$dir/*.m`; do \
-	    $(MAKE) \
-	      SIMPORT_FLAGS="$(SIMPORT_FLAGS) -target-language scicoslab" \
-	      $$dir/$$(basename $${file} .m).sci && \
-	    $(MAKE) \
-	      SIMPORT_FLAGS="$(SIMPORT_FLAGS) -target-language nsp" \
-	      $$dir/$$(basename $${file} .m).nsp; \
-	  done; \
-	done
+compile-matlab: $(MTLB_OBJS)
 
 compile-simulink_mbd: $(SIMULINK_MBD_OBJS)
+
+compile-oct: $(00jpc_OCT_OBJS) \
+ $(audio_OCT_OBJS) \
+ $(elfun_OCT_OBJS) \
+ $(general_OCT_OBJS) \
+ $(geometry_OCT_OBJS) \
+ $(io_OCT_OBJS) \
+ $(miscellaneous_OCT_OBJS) \
+ $(polynomial_OCT_OBJS) \
+ $(sedumi_OCT_OBJS) \
+ $(Solver_OCT_OBJS) \
+ $(statistics_OCT_OBJS) \
+ $(time_OCT_OBJS)
 
 cosify:
 	@for dir in $(MDL_DIRS); do \
@@ -149,11 +125,23 @@ cosify:
 
 clean::
 	$(RM) $(simort_OBJS) $(simport_MDL_SRC_FILES:.mdl=.mdlo)  $(simport_MDL_SRC_FILES:.mdl=.cosf)
-	$(RM) $(extras_OBJS)
-	$(RM) $(P_OBJS)
-	$(RM) $(NCS_OBJS)
-	$(RM) $(OCT_OBJS)
+	$(RM) $(extras_OBJS) $(extras_MDL_SRC_FILES:.mdl=.mdlo)  $(extras_MDL_SRC_FILES:.mdl=.cosf)
+	$(RM) $(P_OBJS) $(P_MDL_SRC_FILES:.mdl=.mdlo)  $(P_MDL_SRC_FILES:.mdl=.cosf)
+	$(RM) $(NCS_OBJS) $(NCS_MDL_SRC_FILES:.mdl=.mdlo)  $(NCS_MDL_SRC_FILES:.mdl=.cosf)
+	$(RM) $(SIMULINK_MBD_OBJS)
 	$(RM) $(MTLB_OBJS)
+	$(RM) $(00jpc_OCT_OBJS)
+	$(RM) $(audio_OCT_OBJS)
+	$(RM) $(elfun_OCT_OBJS)
+	$(RM) $(general_OCT_OBJS)
+	$(RM) $(geometry_OCT_OBJS)
+	$(RM) $(io_OCT_OBJS)
+	$(RM) $(miscellaneous_OCT_OBJS)
+	$(RM) $(polynomial_OCT_OBJS)
+	$(RM) $(sedumi_OCT_OBJS)
+	$(RM) $(Solver_OCT_OBJS)
+	$(RM) $(statistics_OCT_OBJS)
+	$(RM) $(time_OCT_OBJS)
 
 clean-all::
 	(cd oct && $(MAKE) clean-all) && \
@@ -202,9 +190,6 @@ info:
 .sime.cose:
 	  $(SIMPORT) $(SIMPORT_FLAGS) -target-language scicos-expression $<
 
-depend:
-	@$(RM) .depend && $(TOUCH) .depend
-
 source_lists: mdi_list mdl_explicit_list simulink_mbd_list mtlb_list oct_list
 
 mdi_list:
@@ -246,5 +231,8 @@ oct_list:
 	  find oct/$${step} -name '*.m' -exec echo " {}\\" >> .$@ \; ;\
 	  echo >> .$@; \
 	done
+
+depend:
+	@$(RM) .depend && $(TOUCH) .depend
 
 include .depend
