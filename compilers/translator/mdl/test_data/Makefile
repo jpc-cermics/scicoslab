@@ -82,7 +82,11 @@ MDL_DIRS=\
  mdl/explicit/NCS/Chapter8\
  mdl/explicit/NCS/Chapter9\
 
-MDL_OBJS=$(MDL_SRC_FILES:.mdl=.sci) $(MDL_SRC_FILES:.mdl=.nsp)
+MDL_SCI_OBJS=$(MDL_SRC_FILES:.mdl=.sci)
+MDL_NSP_OBJS=$(MDL_SRC_FILES:.mdl=.nsp)
+MDL_OBJS=\
+ $(MDL_SCI_OBJS)\
+ $(MDL_NSP_OBJS)\
 
 
 # Simulink embedded expressions
@@ -122,13 +126,17 @@ ALL_OBJS=\
  $(MTLB_OBJS)\
  $(OCT_OBJS)\
 
+.PHONY: all byt bin
 .PHONY: compile compile-matlab compile-nsp compile-sci
 .PHONY: compile-simulink_mbd
 #.PHONY: mdi_list mdl_explicit_list simulink_mbd_list mtlb_list oct_list
 
 SRC_LISTS=mdi_list mdl_explicit_list simulink_mbd_list mtlb_list oct_list
 
-all bin byt: $(ALL_OBJS)
+all byt bin: $(MDL_SCI_OBJS)
+	@echo DONE!
+
+# $(ALL_OBJS)
 
 mdi_list:
 	echo "MDL_INTERFACE_FILES=\\" > $@ && \
@@ -203,8 +211,11 @@ cosify:
 	done
 
 clean::
-	$(RM) $(ALL_OBJS) $(MDL_OBJS:.mdl=.mdlo) $(MDL_OBJS:.mdl=.cosf) && \
-	(cd oct; $(MAKE) clean)
+	$(RM) $(MDL_OBJS)
+	$(RM) $(MDL_SRC_FILES:.mdl=.mdlo)
+	$(RM) $(MDL_SRC_FILES:.mdl=.cosf)
+	$(RM) $(OCT_OBJS)
+	$(RM) $(MTLB_OBJS)
 
 clean-all::
 	@for dir in $(MDL_DIRS); do \
@@ -221,13 +232,14 @@ clean-all::
 	$(MAKE) depend
 
 info:
-	@echo "MDL_DIRS = $(MDL_DIRS)"
-	@echo "MDL_SRC_FILES = $(MDL_SRC_FILES)"
-	@echo "MDL_OBJS = $(MDL_OBJS)"
-	@echo "SIMULINK_MBD_DIRS = $(SIMULINK_MBD_DIRS)"
-	@echo "SIMULINK_MBD_SRC_FILES = $(SIMULINK_MBD_SRC_FILES)"
-	@echo "SIMULINK_MBD_OBJS = $(SIMULINK_MBD_OBJS)"
-	@echo "ALL_OBJS = $(ALL_OBJS)"
+#	@echo "MDL_DIRS = $(MDL_DIRS)"
+#	@echo "MDL_SRC_FILES = $(MDL_SRC_FILES)"
+	@echo "MDL_SCI_OBJS = $(MDL_SCI_OBJS)"
+#	@echo "MDL_OBJS = $(MDL_OBJS)"
+#	@echo "SIMULINK_MBD_DIRS = $(SIMULINK_MBD_DIRS)"
+#	@echo "SIMULINK_MBD_SRC_FILES = $(SIMULINK_MBD_SRC_FILES)"
+#	@echo "SIMULINK_MBD_OBJS = $(SIMULINK_MBD_OBJS)"
+#	@echo "ALL_OBJS = $(ALL_OBJS)"
 
 
 .SUFFIXES:
