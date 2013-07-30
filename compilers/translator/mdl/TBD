@@ -213,6 +213,15 @@ simport: fatal error Inheritance: configuration set section not found
 Library issue?
 ==============================================
 
+======
+../simport -no-warnings -tl scicoslab mdl/explicit/extras/penddemo.mdl
+Fatal error: exception Failure("function power has arity 1, but is used with
+arity 2")
+
+What the hell ?
+======
+
+
 V- Parser problems:
 
 ================
