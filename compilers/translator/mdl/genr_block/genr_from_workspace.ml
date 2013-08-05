@@ -58,19 +58,6 @@ let genr block_id genr_info =
     Instructions.Sv
       (Genr_utilities.get_value_string genr_info "OutputAfterFinalValue") in
 
-  match sample_time with
-  | Ss "0" | Sv "0" ->
-    let scicos_parameters =
-      (Si "varnam", variable_name), [
-       Si "Method", interpolate;
-       Si "ZC", zcr;
-       Si "OutEnd", method_of_output_after_value output_after_final_value;
-    ] in
-    list [
-      Instantiate_block (block_id, scicos_block_type);
-      Set_block_parameters (block_id, scicos_parameters);
-    ]
-  | Ss _ | Sv _ ->
     let out_port_name = "out"
     and from_workspace_name = "from_workspace"
     and sample_clock_name = "sample_clock" in

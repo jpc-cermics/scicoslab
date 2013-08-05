@@ -463,7 +463,7 @@ let scicos_block_type_for = function
   | Explicit_block_type DotProduct -> Sbt "MATMUL"
   | Explicit_block_type Fcn -> Sbt "EXPRESSION"
   | Explicit_block_type From -> Sbt "FROM"
-  | Explicit_block_type FromWorkspace -> Sbt "FROMWSB"
+  | Explicit_block_type FromWorkspace -> Sbt "FROMWS_c"
   | Explicit_block_type Gain -> Sbt "GAINBLK"
   | Explicit_block_type Goto -> Sbt "GOTO"
   | Explicit_block_type GotoTagVisibility -> Sbt "GotoTagVisibility"
