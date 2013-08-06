@@ -95,7 +95,7 @@ byt bin: compile
 compile: compile-mdl-explicit compile-matlab compile-simulink_mbd compile-oct
 
 compile-mdl-explicit: compile-simport compile-extras compile-P compile-NCS
-comple-simport: $(simport_OBJS)
+compile-simport: $(simport_OBJS)
 compile-extras: $(extras_OBJS)
 compile-P: $(P_OBJS)
 compile-NCS: $(NCS_OBJS)

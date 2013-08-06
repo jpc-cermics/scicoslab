@@ -22,7 +22,7 @@ function scsm = subsystem_0 ()
    blk0 = set_block_flip (blk0, 0);
    blk0 = set_block_origin (blk0, [100, 0]);
    [scsm0, block_tag] = add_block (scsm0, blk0);
-   blk0 = instantiate_block ("FROMWSB");
+   blk0 = instantiate_block ("FROMWS_c");
    params = cell(0,2);
        params.concatd[{"varnam", "sample_signal"}];
        params.concatd[{"Method", "0"}];
