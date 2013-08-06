@@ -20,14 +20,14 @@ val transl_error : string -> 'a
 ;;
 val unop_list : (string * Mbd_deep_ast.unop) list
 ;;
-val unop_table : (Mbd_ast.operator, Mbd_deep_ast.unop) Hashtbl.t
+val unop_table : (Mbd_ast.operator_name, Mbd_deep_ast.unop) Hashtbl.t
 ;;
-val unop_inv_table : (Mbd_deep_ast.unop, Mbd_ast.operator) Hashtbl.t
+val unop_inv_table : (Mbd_deep_ast.unop, Mbd_ast.operator_name) Hashtbl.t
 ;;
 *)
-val unop_of_string : Mbd_ast.operator -> Mbd_deep_ast.unop
+val unop_of_string : Mbd_ast.operator_name -> Mbd_deep_ast.unop
 ;;
-val string_of_unop : Mbd_deep_ast.unop -> Mbd_ast.operator
+val string_of_unop : Mbd_deep_ast.unop -> Mbd_ast.operator_name
 ;;
 (*
 val binop_list : (string * Mbd_deep_ast.binop) list
@@ -38,14 +38,14 @@ val sci_op_list : (string * Mbd_deep_ast.sci_op) list
 val is_prefix_binop : Mbd_deep_ast.binop -> bool
 ;;
 (*
-val binop_table : (Mbd_ast.operator, Mbd_deep_ast.binop) Hashtbl.t
+val binop_table : (Mbd_ast.operator_name, Mbd_deep_ast.binop) Hashtbl.t
 ;;
-val binop_inv_table : (Mbd_deep_ast.binop, Mbd_ast.operator) Hashtbl.t
+val binop_inv_table : (Mbd_deep_ast.binop, Mbd_ast.operator_name) Hashtbl.t
 ;;
 *)
-val binop_of_string : Mbd_ast.operator -> Mbd_deep_ast.binop
+val binop_of_string : Mbd_ast.operator_name -> Mbd_deep_ast.binop
 ;;
-val string_of_binop : Mbd_deep_ast.binop -> Mbd_ast.operator
+val string_of_binop : Mbd_deep_ast.binop -> Mbd_ast.operator_name
 ;;
 (*
 val ternop_list : (string * Mbd_deep_ast.ternop) list
@@ -82,9 +82,9 @@ val string_of_sci_op : Mbd_deep_ast.sci_op -> string
 ;;
 *)
 (*
-val transl_prefix_op : Mbd_ast.operator -> Mbd_deep_ast.unop
+val transl_prefix_op : Mbd_ast.operator_name -> Mbd_deep_ast.unop
 ;;
-val transl_infix_op : Mbd_ast.operator -> Mbd_deep_ast.binop
+val transl_infix_op : Mbd_ast.operator_name -> Mbd_deep_ast.binop
 ;;
 val mk_uminus : string -> string
 ;;

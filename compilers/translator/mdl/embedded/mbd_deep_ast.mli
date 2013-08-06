@@ -15,6 +15,9 @@
 
 (* $Id$ *)
 
+type parameter = int
+;;
+
 type unop =
    | Uabs
    | Uacos | Uacosh
@@ -51,13 +54,14 @@ type binop =
 type expression =
    | D_number of string
    | D_string of string
-   | D_variable of string
-   | D_parameter of int
+   | D_variable of Mbd_ast.variable_name
+   | D_uparameter_paren of expression
+   | D_uparameter_bracket of expression
+   | D_parameter of parameter
    | D_unary of unop * expression
    | D_binary of binop * expression * expression
    | D_apply of expression * expression list
-   | D_record_access of expression * Mbd_ast.label
-   | D_bracket of expression
+   | D_record_access of expression * Mbd_ast.label_name
    | D_paren of expression
 ;;
 

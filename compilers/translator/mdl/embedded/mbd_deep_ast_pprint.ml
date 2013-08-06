@@ -30,6 +30,8 @@ let rec pprint ppf = function
   | D_number n -> fprintf ppf "%s" n
   | D_string s -> fprintf ppf "%S" s
   | D_variable v -> fprintf ppf "%s" v
+  | D_uparameter_paren i -> fprintf ppf "u (%a)" pprint i
+  | D_uparameter_bracket i -> fprintf ppf "u [%a]" pprint i
   | D_parameter i -> fprintf ppf "u%d" i
   | D_apply (e_f, e_args) ->
     fprintf ppf "%a (%a)"
@@ -52,8 +54,6 @@ let rec pprint ppf = function
     fprintf ppf "%a.%s"
       pprint e1
       label
-  | D_bracket e ->
-    fprintf ppf "[%a]" pprint e
   | D_paren e ->
     fprintf ppf "(%a)" pprint e
 

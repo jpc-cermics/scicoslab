@@ -26,12 +26,12 @@ let mk_unary_application op e1 = E_unary (op, e1);;
 %token END
 
 %token <string> IDENT /* Lower case ident (e.g. x, cos, _1, or _xY) */
-%token <string> PARAM /* Bloc parameter (e.g. u, u1, or u20) */
+%token <string> PARAM /* Named block parameter (e.g. u1, or u20) */
+%token UPARAM /* Anonymous block parameter: u */
 
 %token <string> DOT_OP
 
 /* Basic constants */
-%token <string> NAT
 %token <string> FLOAT
 %token <string> STRING
 
@@ -109,17 +109,18 @@ let mk_unary_application op e1 = E_unary (op, e1);;
 expr:
   | FLOAT
     { E_number $1 }
-  | NAT
-    { E_number $1 }
   | STRING
     { E_string $1 }
   | IDENT
     { E_variable $1 }
-  | PARAM LPAREN NAT RPAREN
-    { E_parameter ($1 ^ $3)}
-  | PARAM LBRACKET NAT RBRACKET
-    { E_parameter ($1 ^ $3)}
-  | PARAM %prec below_RPAREN
+
+  | UPARAM LPAREN expr RPAREN
+    { E_uparameter_paren ($3) }
+  | UPARAM LBRACKET expr RBRACKET
+    { E_uparameter_bracket ($3) }
+  | UPARAM %prec below_RPAREN
+    { E_uparameter }
+  | PARAM
     { E_parameter $1 }
 
   | expr LPAREN expr_comma_list RPAREN
@@ -167,9 +168,6 @@ expr:
 
   | LPAREN expr RPAREN
     { E_paren $2 }
-
-  | LBRACKET expr RBRACKET
-    { E_bracket $2 }
 ;
 
 label:

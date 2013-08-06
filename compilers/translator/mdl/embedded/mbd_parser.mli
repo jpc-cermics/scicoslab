@@ -3,8 +3,8 @@ type token =
   | END
   | IDENT of (string)
   | PARAM of (string)
+  | UPARAM
   | DOT_OP of (string)
-  | NAT of (string)
   | FLOAT of (string)
   | STRING of (string)
   | BANG_OP of (string)

@@ -162,8 +162,6 @@ rule token = parse
     { token lexbuf }
 
   (* Numbers *)
-  | unsigned_decimal_literal
-    { NAT (Lexing.lexeme lexbuf) }
   | float_literal
     { FLOAT (Lexing.lexeme lexbuf) }
 
@@ -178,7 +176,9 @@ rule token = parse
     }
 
   (* Parameters *)
-  | 'u' ([ '1' - '9' ] [ '0' - '9' ]*) ?
+  | 'u'
+    { UPARAM }
+  | 'u' ([ '1' - '9' ] [ '0' - '9' ]*)
     { PARAM (Lexing.lexeme lexbuf) }
 
   (* Identifiers *)

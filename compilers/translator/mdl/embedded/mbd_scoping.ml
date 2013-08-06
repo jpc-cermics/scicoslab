@@ -60,7 +60,6 @@ let scope_intrinsic_function_name name =
   | "sqrt"
   | "svd"
   | "tan" | "tanh"
-  | "u" -> Some 1
   | "atan2" | "hypot" | "rem"
   | "ones" | "zeros" -> Some 2
   | "min" | "max"
@@ -80,24 +79,18 @@ let rec scope exp =
   match exp with
   | E_number _ | E_string _ -> exp
   | E_variable _ -> exp
+  | E_uparameter_paren e ->
+    E_uparameter_paren (scope e)
+  | E_uparameter_bracket e ->
+    E_uparameter_bracket (scope e)
+  | E_uparameter -> exp
+  | E_unary (op, e1) ->
+    scope_unary_operator op;
+    E_unary (op, scope e1)
+  | E_binary (op, e1, e2) ->
+    scope_binary_operator op;
+    E_binary (op, scope e1, scope e2)
   | E_parameter p -> E_parameter (scope_parameter p)
-  | E_apply (E_parameter "u", [ arg; ]) ->
-    begin
-      try
-        match arg with
-        | E_number i -> E_parameter i
-        | E_string _
-        | E_paren _ | E_bracket _
-        | E_record_access (_, _)
-        | E_apply (_, _) | E_unary (_, _) | E_binary (_, _, _)
-        | E_parameter _ | E_variable _ ->
-          failwith "not a constant"
-      with
-      | Failure _ ->
-          failwith (Printf.sprintf
-            "invalid u variable specification: \
-             in u (exp), exp is not a positive integer")
-    end
   | E_apply (e_f, e_args) ->
     let e_args = scope_args e_args in
     let e_arity = List.length e_args in
@@ -117,16 +110,9 @@ let rec scope exp =
       | Not_found ->
         E_apply (scope e_f, e_args)
     end
-  | E_unary (op, e1) ->
-    scope_unary_operator op;
-    E_unary (op, scope e1)
-  | E_binary (op, e1, e2) ->
-    scope_binary_operator op;
-    E_binary (op, scope e1, scope e2)
   | E_record_access (e1, label) ->
     E_record_access (scope e1, label)
   | E_paren e -> E_paren (scope e)
-  | E_bracket e -> E_bracket (scope e)
 
 and scope_application f_name e_args =
   match e_args with
@@ -139,18 +125,20 @@ and scope_args args = List.map scope args
 
 and scope_function exp =
   match exp with
-  | E_paren f -> scope_function f
-  | E_parameter p -> scope_intrinsic_function_name p
-  | E_variable v -> scope_intrinsic_function_name v
   | E_number s ->
     failwith (Printf.sprintf "Number %s is not a function" s)
   | E_string s ->
     failwith (Printf.sprintf "String %S is not a function" s)
-  | E_apply (_, _)
-  | E_binary (_, _, _)
-  | E_bracket _
-  | E_record_access (_, _)
-  | E_unary (_, _) -> raise Not_found
+  | E_variable v -> scope_intrinsic_function_name v
+  | E_uparameter_paren _
+  | E_uparameter_bracket _
+  | E_uparameter ->
+    failwith (Printf.sprintf "Anonymous parameter u is not a function, it cannot be applied")
+  | E_parameter p ->
+    failwith (Printf.sprintf "Parameter %s is not a function, it cannot be applied" p)
+  | E_unary (_, _) | E_binary (_, _, _) | E_apply (_, _)
+  | E_record_access (_, _) -> raise Not_found
+  | E_paren f -> scope_function f
 ;;
 
 (*

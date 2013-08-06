@@ -166,12 +166,13 @@ let make_paren exp =
     if s.[0] = '-' then D_paren exp else exp
   | D_string _ -> exp
   | D_variable _ -> exp
+  | D_uparameter_paren _ -> exp
+  | D_uparameter_bracket _ -> exp
   | D_parameter _ -> exp
   | D_unary (_, _)
   | D_binary (_, _, _)
   | D_apply (_, _) -> D_paren exp
   | D_record_access (_, _) -> exp
-  | D_bracket _ -> exp
   | D_paren _ -> exp
 ;;
 
@@ -184,77 +185,80 @@ let transl_variable = function
 
 let transl_parameter v = int_of_string v;;
 
-  let rec transl exp =
-    match exp with
-    | E_paren (E_paren e) -> transl (E_paren e)
-    | E_bracket (E_bracket exp) -> transl (E_bracket exp)
-    | E_number n -> D_number n
-    | E_string s -> D_string s
-    | E_variable v -> D_variable (transl_variable v)
-    | E_parameter v -> D_parameter (transl_parameter v)
-    | E_apply (E_parameter p, e_args)
-    | E_apply (E_paren (E_parameter p), e_args) ->
-      let p_idx = transl_parameter p in
-      let e_args = List.map transl_parens e_args in
-      begin match e_args with
-      | [ D_number v; ]
-      | [ D_bracket (D_number v); ] ->
-        D_parameter (transl_parameter v)
-      | _ ->
-        let nargs = List.length e_args in
-        transl_error
-          (Printf.sprintf
-             "illegal extraction of parameter %d with %d arguments"
-             p_idx nargs)
+let rec transl exp =
+  match exp with
+  | E_number n -> D_number n
+  | E_string s -> D_string s
+  | E_variable v -> D_variable (transl_variable v)
+  | E_uparameter_paren e ->
+    transl_uparameter_expr (fun e -> D_uparameter_paren e) (transl e)
+  | E_uparameter_bracket e ->
+    transl_uparameter_expr (fun e -> D_uparameter_bracket e) (transl e)
+  | E_uparameter -> D_parameter 1
+  | E_parameter v -> D_parameter (transl_parameter v)
+
+  | E_unary ("+", x) -> transl x
+  | E_unary ("-", E_number n) -> D_number (mk_uminus n)
+  | E_unary (op, x) ->
+    let x = transl x in
+    D_unary (transl_prefix_op op, x)
+
+  | E_binary (op, x, y) ->
+    let x = transl x and y = transl y in
+      begin match op with
+      | "pow" | "power" ->
+        D_binary (Bexp, make_paren x, make_paren y)
+      | op -> D_binary (transl_infix_op op, x, y)
       end
 
-    | E_apply (E_variable v, e_args)
-    | E_apply (E_paren (E_variable v), e_args) ->
-      let name_f = transl_variable v in
-      let e_f = D_variable name_f in
-      let e_args = List.map transl_parens e_args in
-      D_apply (e_f, e_args)
+  | E_apply (E_paren (E_record_access (e1, label)), e_args)
+  | E_apply (E_record_access (e1, label), e_args) ->
+    let _v =
+      match e1 with
+      | E_variable _ -> ()
+      | E_number _
+      | E_string _
+      | E_uparameter_paren _
+      | E_uparameter_bracket _
+      | E_uparameter
+      | E_parameter _
+      | E_unary (_, _)
+      | E_binary (_, _, _)
+      | E_apply (_, _)
+      | E_record_access (_, _)
+      | E_paren _ ->
+        transl_error
+          (Printf.sprintf
+             "illegal record access to field %s of a non \
+              variable expression"
+             label) in
+    let e_args = List.map transl e_args in
+    D_apply (D_record_access (transl e1, label), e_args)
 
-    | E_apply (E_paren (E_record_access (e1, label)), e_args)
-    | E_apply (E_record_access (e1, label), e_args) ->
-      let _v =
-        match e1 with
-        | E_variable _ -> ()
-        | _ ->
-          transl_error
-            (Printf.sprintf
-               "illegal record access to field %s of a non \
-                variable expression"
-               label) in
-      let e_args = List.map transl_parens e_args in
-      D_apply (D_record_access (transl e1, label), e_args)
+  | E_apply (e_f, e_args) ->
+    let e_f = transl e_f in
+    let e_args = List.map transl e_args in
+    D_apply (e_f, e_args)
 
-    | E_apply (e_f, e_args) ->
-      let e_f = transl_parens e_f in
-      let e_args = List.map transl_parens e_args in
-      D_apply (e_f, e_args)
+  | E_record_access (e1, label) ->
+    D_record_access (transl e1, label)
+  | E_paren exp -> D_paren (transl exp)
 
-    | E_unary ("+", x) -> transl x
-    | E_unary ("-", E_number n) -> D_number (mk_uminus n)
-    | E_unary (op, x) ->
-      let x = transl_parens x in
-      D_unary (transl_prefix_op op, x)
-
-    | E_binary (op, x, y) ->
-        let x = transl_parens x and y = transl_parens y in
-        begin match op with
-        | "pow" | "power" ->
-          D_binary (Bexp, make_paren x, make_paren y)
-        | op -> D_binary (transl_infix_op op, x, y)
-        end
-    | E_record_access (e1, label) ->
-      D_record_access (transl e1, label)
-    | E_bracket exp -> D_bracket (transl exp)
-    | E_paren exp -> D_paren (transl exp)
-
-  and transl_parens = function
-    | E_paren e -> transl_parens e
-    | e -> transl e
+and transl_uparameter_expr construct e =
+  match e with
+  | D_number n -> D_parameter (transl_parameter n)
+  | D_paren (D_number _ as e) -> transl_uparameter_expr construct e
+  | D_string _
+  | D_variable _
+  | D_uparameter_paren _
+  | D_uparameter_bracket _
+  | D_parameter _
+  | D_unary (_, _)
+  | D_binary (_, _, _)
+  | D_apply (_, _)
+  | D_record_access (_, _)
+  | D_paren _ ->
+    construct (e)
 ;;
 
 let translate = transl;;
