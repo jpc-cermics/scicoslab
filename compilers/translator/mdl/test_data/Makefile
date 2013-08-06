@@ -125,7 +125,7 @@ cosify:
 	done
 
 clean::
-	$(RM) $(simort_OBJS) $(simport_MDL_SRC_FILES:.mdl=.mdlo)  $(simport_MDL_SRC_FILES:.mdl=.cosf)
+	$(RM) $(simport_OBJS) $(simport_MDL_SRC_FILES:.mdl=.mdlo)  $(simport_MDL_SRC_FILES:.mdl=.cosf)
 	$(RM) $(extras_OBJS) $(extras_MDL_SRC_FILES:.mdl=.mdlo)  $(extras_MDL_SRC_FILES:.mdl=.cosf)
 	$(RM) $(P_OBJS) $(P_MDL_SRC_FILES:.mdl=.mdlo)  $(P_MDL_SRC_FILES:.mdl=.cosf)
 	$(RM) $(NCS_OBJS) $(NCS_MDL_SRC_FILES:.mdl=.mdlo)  $(NCS_MDL_SRC_FILES:.mdl=.cosf)
