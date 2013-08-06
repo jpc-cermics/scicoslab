@@ -42,28 +42,31 @@ let scope_intrinsic_function_name name =
   name,
   match name with
   | "abs"
-  | "and"
   | "acos" | "acosh"
   | "asin" | "asinh"
   | "atan"  | "atanh"
   | "ceil"
   | "cos" | "cosh"
-  | "exp"  | "expm" | "eye"
+  | "exp"
   | "fabs" | "floor"
+  | "ln" | "log" | "log10"
+
   | "int"  | "inv"
-  | "ln" | "log" | "logm" | "log10"
-  | "or"
-  | "pow" | "power"
-  | "reshape" | "round"
+  | "round"
+
   | "sgn"
   | "sin" | "sinh"
   | "sqrt"
-  | "svd"
   | "tan" | "tanh"
-  | "atan2" | "hypot" | "rem"
-  | "ones" | "zeros" -> Some 2
-  | "min" | "max"
-  | "size" | "sum" -> None
+    -> Some 1
+
+  | "and" | "or"
+
+  | "atan2" | "hypot"
+  | "pow" | "power"
+  | "rem"
+    -> Some 2
+  | "min" | "max" -> None
   | _ -> raise Not_found
 ;;
 

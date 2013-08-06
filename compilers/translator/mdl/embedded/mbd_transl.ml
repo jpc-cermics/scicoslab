@@ -31,9 +31,10 @@ let unop_list = [
   "ceil", Uceil;
   "cos", Ucos; "cosh", Ucosh;
   "exp", Uexp;
-  "floor", Ufloor;
-  "log", Ulog; "log10", Ulog10;
+  "fabs", Uabs; "floor", Ufloor;
+  "ln", Ulog; "log", Ulog; "log10", Ulog10;
 
+  "sgn", Usign;
   "sign", Usign;
   "sin", Usin; "sinh", Usinh;
   "sqrt", Usqrt;
@@ -60,7 +61,7 @@ let unop_table, unop_inv_table =
 let unop_of_string s =
   try Hashtbl.find unop_table s
   with
-  | Not_found -> assert false
+  | Not_found -> failwith (Printf.sprintf "Unop %s was not found in tables." s); assert false
 ;;
 
 let string_of_unop op =
@@ -80,9 +81,10 @@ let binop_list = [
 ;;
 
 let is_prefix_binop = function
-  | Badd | Bsub | Bmul | Bdiv | Bexp | Band | Bor
-  | Beq | Blt | Bgt | Ble | Bge | Bne
-  | Bmin | Bmax -> false
+  | Badd | Bsub | Bmul | Bdiv | Bexp
+  | Band | Bor
+  | Bmin | Bmax
+  | Beq | Blt | Bgt | Ble | Bge | Bne -> false
   | Batan2 | Bhypot | Bpow | Bpower | Brem -> true
 ;;
 
