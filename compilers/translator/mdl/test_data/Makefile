@@ -124,7 +124,7 @@ cosify:
 	  done; \
 	done
 
-clean::
+clean:
 	$(RM) $(simport_OBJS) $(simport_MDL_SRC_FILES:.mdl=.mdlo)  $(simport_MDL_SRC_FILES:.mdl=.cosf)
 	$(RM) $(extras_OBJS) $(extras_MDL_SRC_FILES:.mdl=.mdlo)  $(extras_MDL_SRC_FILES:.mdl=.cosf)
 	$(RM) $(P_OBJS) $(P_MDL_SRC_FILES:.mdl=.mdlo)  $(P_MDL_SRC_FILES:.mdl=.cosf)
@@ -144,7 +144,7 @@ clean::
 	$(RM) $(statistics_OCT_OBJS)
 	$(RM) $(time_OCT_OBJS)
 
-clean-all::
+clean-all: clean
 	(cd oct && $(MAKE) clean-all) && \
 	for i in $(INCLUDE_FILES); do \
 	  $(RM) .$${i} && $(TOUCH) .$${i} && \
