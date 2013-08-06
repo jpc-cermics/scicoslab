@@ -790,6 +790,7 @@ binding_name:
   | LOCATION { "Location" }
   | VALUE { "Value" }
   | DATATYPE { "DataType" }
+  | STR { "String" }
 ;
 
 binding_value:
