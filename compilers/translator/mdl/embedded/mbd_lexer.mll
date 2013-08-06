@@ -125,16 +125,17 @@ let unsigned_decimal_literal = decimal_digit+
 
 let sign = [ '+' '-' ]
 
-let decimal_literal = sign? unsigned_decimal_literal
+let decimal_literal = (sign ?) unsigned_decimal_literal
 
 let scientific_notation = [ 'e' 'E' 'd' 'D' ]
+let exponent = scientific_notation decimal_literal
 
-let unsigned_decimal_float_literal =
-  unsigned_decimal_literal
-  ('.' unsigned_decimal_literal* )?
-  (scientific_notation decimal_literal)?
+let unsigned_decimal_float_literal_body =
+    unsigned_decimal_literal
+    ('.' (unsigned_decimal_literal ?)) ?
+  | ('.' unsigned_decimal_literal)
 
-let float_literal = unsigned_decimal_float_literal
+let float_literal = unsigned_decimal_float_literal_body (exponent ?)
 
 (** {6 Strings} *)
 let escaped_character =
