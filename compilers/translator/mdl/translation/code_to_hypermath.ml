@@ -407,11 +407,6 @@ let rec print_instruction ppf = function
     Format.fprintf ppf
       "%a = instantiate_diagram ()"
       print_scicoslab_diagram_ident scsm_id
-  | Set_block_atomic (block_id, scicos_bool) ->
-    Format.fprintf ppf "%a = set_block_atomic_property (%a, %a)"
-      print_scicoslab_block_ident block_id
-      print_scicoslab_block_ident block_id
-      print_scicoslab_bool scicos_bool
   | Set_block_bg_color (block_id, scicos_color) ->
     Format.fprintf ppf "%a = set_block_bg_color (%a, %a)"
       print_scicoslab_block_ident block_id
@@ -565,6 +560,11 @@ let rec print_instruction ppf = function
       print_scicoslab_model_ident mod_id
       print_scicoslab_model_ident mod_id
       print_scicoslab_ident tol
+  | Set_super_block_atomic_property (block_id, scicos_bool) ->
+    Format.fprintf ppf "%a = set_super_block_atomic_property (%a, %a)"
+      print_scicoslab_block_ident block_id
+      print_scicoslab_block_ident block_id
+      print_scicoslab_bool scicos_bool
   | Define_function (scsm_id, fun_id, scicoslab_idents, code) ->
     Format.fprintf ppf
       "@ function %a = %a (%a)@ @    @[<v>%a@]@ @ endfunction"

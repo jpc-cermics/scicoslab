@@ -158,6 +158,10 @@ The information in mdl is in the subsystem binding TreatAsAtomicUnit. For exampl
           ....
 
 J'ai ajouté l'api set_superblock_atomic_property qui doit être appelée si cette propriété est "on".
+                      ^^^^^^^^^^
+                      super_block
+Il faut utiliser super_block parce que toutes les fonctions de l'API sont
+écrites super_block et pas superblock :)
 
 ================
 TO BE DETAILED. WHAT'S THE EXACT PROBLEM ???
