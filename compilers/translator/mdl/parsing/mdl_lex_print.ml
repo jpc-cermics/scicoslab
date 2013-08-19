@@ -137,6 +137,7 @@ let print_lexem ppf = function
   | TAG -> print_keyword ppf "Tag"
   | TARGET -> print_keyword ppf "target"
   | TRANSITION -> print_keyword ppf "transition"
+  | TREATASATOMICUNIT -> print_keyword ppf "TreatAsAtomicUnit"
   | TRIGGER -> print_keyword ppf "trigger"
   | TRIGPORT -> print_keyword ppf "Trigport"
   | TYPE -> print_keyword ppf "Type"

@@ -239,31 +239,31 @@ let make_model loc mn csp mcl mcss _cgl wsl dsl ss =
     system_section = ss;
   } in
   let rec loop accu = function
-  | Block_defaults_section l :: defaults ->
-    if accu.block_defaults_section = [] then
-      loop {accu with block_defaults_section = l} defaults else
-    duplicated_defaults_section loc "block_defaults_section"
-  | Block_parameter_defaults_section l :: defaults ->
-    if accu.block_parameter_defaults_section = [] then
-      loop {accu with block_parameter_defaults_section = l} defaults else
-    duplicated_defaults_section loc "block_parameter_defaults_section"
-  | Annotation_defaults_section l :: defaults ->
-    if accu.annotation_defaults_section = [] then
-      loop {accu with annotation_defaults_section = l} defaults else
-    duplicated_defaults_section loc "annotation_defaults_section"
-  | Line_defaults_section l :: defaults ->
-    if accu.line_defaults_section = [] then
-      loop {accu with line_defaults_section = l} defaults else
-    duplicated_defaults_section loc "line_defaults_section"
-  | Mask_defaults_section l :: defaults ->
-    if accu.mask_defaults_section = [] then
-      loop {accu with mask_defaults_section = l} defaults else
-    duplicated_defaults_section loc "mask_defaults_section"
-  | Mask_parameter_defaults_section l :: defaults ->
-    if accu.mask_parameter_defaults_section = [] then
-      loop {accu with mask_parameter_defaults_section = l} defaults else
-    duplicated_defaults_section loc "mask_parameter_defaults_section"
-  | [] -> accu in
+    | Block_defaults_section l :: defaults ->
+      if accu.block_defaults_section = [] then
+        loop {accu with block_defaults_section = l} defaults else
+      duplicated_defaults_section loc "block_defaults_section"
+    | Block_parameter_defaults_section l :: defaults ->
+      if accu.block_parameter_defaults_section = [] then
+        loop {accu with block_parameter_defaults_section = l} defaults else
+      duplicated_defaults_section loc "block_parameter_defaults_section"
+    | Annotation_defaults_section l :: defaults ->
+      if accu.annotation_defaults_section = [] then
+        loop {accu with annotation_defaults_section = l} defaults else
+      duplicated_defaults_section loc "annotation_defaults_section"
+    | Line_defaults_section l :: defaults ->
+      if accu.line_defaults_section = [] then
+        loop {accu with line_defaults_section = l} defaults else
+      duplicated_defaults_section loc "line_defaults_section"
+    | Mask_defaults_section l :: defaults ->
+      if accu.mask_defaults_section = [] then
+        loop {accu with mask_defaults_section = l} defaults else
+      duplicated_defaults_section loc "mask_defaults_section"
+    | Mask_parameter_defaults_section l :: defaults ->
+      if accu.mask_parameter_defaults_section = [] then
+        loop {accu with mask_parameter_defaults_section = l} defaults else
+      duplicated_defaults_section loc "mask_parameter_defaults_section"
+    | [] -> accu in
   loop init_model dsl
 ;;
 
@@ -436,6 +436,7 @@ let mdl_bool_of_string loc = function
 %token TEXMODE
 %token TEXT
 %token TRANSITION
+%token TREATASATOMICUNIT
 %token TRIGGER
 %token TRIGPORT
 %token TYPE
@@ -924,6 +925,7 @@ block_default:
   | rotation { Block_rotation $1 }
   | show_name { Block_show_name $1 }
   | font_and_color { Block_font_and_color $1 }
+  | treat_as_atomic_unit { Block_as_atomic_unit $1 }
 ;
 
 /** Section block parameter defaults section **/
@@ -1219,6 +1221,11 @@ name_placement:
 
 show_name:
   | SHOWNAME BOOL
+    { $2 }
+;
+
+treat_as_atomic_unit:
+  | TREATASATOMICUNIT BOOL
     { $2 }
 ;
 

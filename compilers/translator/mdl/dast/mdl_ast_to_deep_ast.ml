@@ -442,13 +442,15 @@ let deep_model_block_defaults bds =
     | Block_show_name bool ->
       loop fis (Deep_block_show_name bool :: accu) bds
     | Block_font_and_color fc ->
-      match fc with
+      begin match fc with
       | Font_item fitem ->
         loop (fitem :: fis) accu bds
       | Background _ | Drop_shadow _ | Foreground _ as fc ->
         loop fis
           (Deep_block_font_and_color (deep_font_and_color fc) :: accu)
-          bds in
+          bds end
+    | Block_as_atomic_unit bool ->
+      loop fis (Deep_block_as_atomic_unit bool :: accu) bds in
 
   loop [] [] bds
 ;;
@@ -463,11 +465,13 @@ let deep_block_default bl_default =
   | Block_rotation natural -> Deep_block_rotation natural
   | Block_show_name bool -> Deep_block_show_name bool
   | Block_font_and_color fc ->
-    match fc with
+    begin match fc with
     | Font_item _ ->
       deep_ast_error "deep_block_default: spurious font item"
     | Background _ | Drop_shadow _ | Foreground _ as fc ->
       Deep_block_font_and_color (deep_font_and_color fc)
+    end
+  | Block_as_atomic_unit bool -> Deep_block_as_atomic_unit bool
 ;;
 
 let deep_block_items blis =
@@ -543,7 +547,8 @@ let deep_block_items blis =
       | Block_name_placement _
       | Block_orientation _
       | Block_rotation _
-      | Block_show_name _ ->
+      | Block_show_name _
+      | Block_as_atomic_unit _ ->
         loop fis port_bodies
           (Deep_block_default (deep_block_default bl_default) :: accu)
           blis

@@ -244,6 +244,9 @@ and print_block_default ppf = function
   | Mdl_ast.Block_font_and_color f ->
     Format.fprintf ppf "@[<1>%s@ " "Block_font_and_color";
     print_font_and_color ppf f; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Block_as_atomic_unit b ->
+    Format.fprintf ppf "@[<1>%s@ " "Block_as_atomic_unit";
+    Lib_print.print_bool ppf b; Format.fprintf ppf "%,@]"
 ;;
 
 let rec print_block_parameter_defaults_list ppf = function

@@ -115,6 +115,7 @@ type intrinsic_properties = {
   id_position : explicit_position option;
   id_rotation : explicit_rotation option;
   id_show_name : bool option;
+  id_as_atomic_unit : bool option;
   id_sid : explicit_sid option;
   id_state : explicit_state option;
   id_tag : explicit_tag option;
@@ -222,6 +223,14 @@ let separate_deep_block_properties deep_block_items =
            } bds deep_block_items else
            explicit_error "Duplicated show name specification"
 
+         | Deep_block_as_atomic_unit b ->
+           if got.id_as_atomic_unit = None then
+           loop {
+             got with
+             id_as_atomic_unit = Some b;
+           } bds deep_block_items else
+           explicit_error "Duplicated atomic unit specification"
+
          | Deep_block_ports deep_port_bodies ->
            if got.id_ports = None then
            loop {
@@ -282,6 +291,7 @@ let separate_deep_block_properties deep_block_items =
     id_drop_shadow = None;
     id_name_placement = None;
     id_show_name = None;
+    id_as_atomic_unit = None;
     id_position = None;
     id_rotation = None;
     id_sid = None;
@@ -502,6 +512,11 @@ let inherit_intrinsic_properties deep_model_defaults
        if opt = None
        then defaults_intrinsic_properties.id_show_name
        else opt);
+    id_as_atomic_unit =
+      (let opt = ip.id_as_atomic_unit in
+       if opt = None
+       then defaults_intrinsic_properties.id_as_atomic_unit
+       else opt);
     id_sid =
       (let opt = ip.id_sid in
        if opt = None
@@ -572,6 +587,7 @@ let create_explicit_block_all_bindings
         id_drop_shadow = ds;
         id_name_placement = np;
         id_show_name = Some sn;
+        id_as_atomic_unit = Some aau;
         id_position = Some pos;
         id_rotation = Some rot;
         id_mirror = Some mir;
@@ -606,6 +622,7 @@ let create_explicit_block_all_bindings
         explicit_block_position = pos;
         explicit_block_rotation = rot;
         explicit_block_show_name = sn;
+        explicit_block_as_atomic_unit = aau;
       },
       {
         explicit_block_font = explicit_font_of_full_deep_font deep_font;
@@ -621,6 +638,7 @@ let create_explicit_block_all_bindings
         id_drop_shadow = _ds;
         id_name_placement = _np;
         id_show_name = sn;
+        id_as_atomic_unit = aau;
         id_position = pos;
         id_rotation = rot;
         id_mirror = mir;
@@ -635,6 +653,7 @@ let create_explicit_block_all_bindings
       let s = if bg = None then "bg " else "" in
       let s = if fg = None then s ^ "fg " else s in
       let s = if sn = None then s ^ "sn " else s in
+      let s = if aau = None then s ^ "aau " else s in
       let s = if pos = None then s ^ "pos " else s in
       let s = if rot = None then s ^ "rot " else s in
       let s = if mir = None then s ^ "mir " else s in

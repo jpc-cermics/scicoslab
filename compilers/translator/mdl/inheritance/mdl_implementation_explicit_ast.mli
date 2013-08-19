@@ -30,6 +30,7 @@ type explicit_block_graphical = {
   explicit_block_position : explicit_position;
   explicit_block_rotation : explicit_rotation;
   explicit_block_show_name : explicit_show_name;
+  explicit_block_as_atomic_unit : explicit_as_atomic_unit;
 }
 (** The interface block definition for graphic properties.
    The intrinsic properties are those properties that must be given for each

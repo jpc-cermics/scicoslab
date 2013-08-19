@@ -239,6 +239,9 @@ let rec print_deep_block_default ppf = function
   | Mdl_deep_ast.Deep_block_show_name b ->
     Format.fprintf ppf "@[<1>%s@ " "Deep_block_show_name";
     Lib_print.print_bool ppf b; Format.fprintf ppf "%,@]"
+  | Mdl_deep_ast.Deep_block_as_atomic_unit b ->
+    Format.fprintf ppf "@[<1>%s@ " "Deep_block_as_atomic_unit";
+    Lib_print.print_bool ppf b; Format.fprintf ppf "%,@]"
   | Mdl_deep_ast.Deep_block_ports d ->
     Format.fprintf ppf "@[<1>%s@ " "Deep_block_ports";
     print_deep_ports ppf d; Format.fprintf ppf "%,@]"

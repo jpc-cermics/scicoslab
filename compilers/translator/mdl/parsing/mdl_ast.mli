@@ -145,6 +145,7 @@ and block_default =
   | Block_rotation of natural
   | Block_show_name of bool
   | Block_font_and_color of font_and_color
+  | Block_as_atomic_unit of bool
 ;;
 
 type block_parameter_defaults_list = block_parameter_defaults list

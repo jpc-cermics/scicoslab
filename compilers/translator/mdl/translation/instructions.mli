@@ -160,6 +160,7 @@ type instruction =
   | Set_block_parameters of scicoslab_block_ident * scicos_block_parameters
   | Set_block_size of scicoslab_block_ident * scicos_size
   | Set_block_theta of scicoslab_block_ident * float
+  | Set_block_atomic of scicoslab_block_ident * bool
   | Set_diagram_3d of scicoslab_diagram_ident * bool
   | Set_diagram_bg_color of scicoslab_diagram_ident * scicos_color
   | Set_diagram_context of scicoslab_diagram_ident * context

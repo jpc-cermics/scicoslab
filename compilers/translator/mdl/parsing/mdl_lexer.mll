@@ -288,6 +288,7 @@ List.iter
   "Text", TEXT;
   "TeXMode", TEXMODE;
   "transition", TRANSITION;
+  "TreatAsAtomicUnit", TREATASATOMICUNIT;
   "trigger", TRIGGER;
   "Trigport", TRIGPORT;
   "Type", TYPE;
