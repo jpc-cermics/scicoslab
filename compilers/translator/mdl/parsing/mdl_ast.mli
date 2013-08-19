@@ -145,7 +145,7 @@ and block_default =
   | Block_rotation of natural
   | Block_show_name of bool
   | Block_font_and_color of font_and_color
-  | Block_as_atomic_unit of bool
+  | Block_treat_as_atomic_unit of bool
 ;;
 
 type block_parameter_defaults_list = block_parameter_defaults list
@@ -325,17 +325,17 @@ and block_item =
   | Block_name of block_name
   | Block_source_block of block_source_block
   | Block_source_type of block_source_type
-  | Block_array of array_description
-  | Block_object of object_description
-  | Block_system of system_section
   | Block_port of block_port
   | Block_ports_description of block_ports_description
   | Block_position of position
+  | Block_tag of simple_value
   | Block_sid of block_sid
   | Block_state of simple_value
-  | Block_tag of simple_value
-  | Block_default of block_default
   | Block_binding of binding
+  | Block_array of array_description
+  | Block_object of object_description
+  | Block_system of system_section
+  | Block_default of block_default
 
 and block_ports_description = naturals
 

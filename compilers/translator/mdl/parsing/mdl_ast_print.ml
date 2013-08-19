@@ -244,8 +244,8 @@ and print_block_default ppf = function
   | Mdl_ast.Block_font_and_color f ->
     Format.fprintf ppf "@[<1>%s@ " "Block_font_and_color";
     print_font_and_color ppf f; Format.fprintf ppf "%,@]"
-  | Mdl_ast.Block_as_atomic_unit b ->
-    Format.fprintf ppf "@[<1>%s@ " "Block_as_atomic_unit";
+  | Mdl_ast.Block_treat_as_atomic_unit b ->
+    Format.fprintf ppf "@[<1>%s@ " "Block_treat_as_atomic_unit";
     Lib_print.print_bool ppf b; Format.fprintf ppf "%,@]"
 ;;
 
@@ -631,15 +631,6 @@ and print_block_item ppf = function
   | Mdl_ast.Block_source_type b ->
     Format.fprintf ppf "@[<1>%s@ " "Block_source_type";
     print_block_source_type ppf b; Format.fprintf ppf "%,@]"
-  | Mdl_ast.Block_array a ->
-    Format.fprintf ppf "@[<1>%s@ " "Block_array";
-    print_array_description ppf a; Format.fprintf ppf "%,@]"
-  | Mdl_ast.Block_object o ->
-    Format.fprintf ppf "@[<1>%s@ " "Block_object";
-    print_object_description ppf o; Format.fprintf ppf "%,@]"
-  | Mdl_ast.Block_system s ->
-    Format.fprintf ppf "@[<1>%s@ " "Block_system";
-    print_system_section ppf s; Format.fprintf ppf "%,@]"
   | Mdl_ast.Block_port b ->
     Format.fprintf ppf "@[<1>%s@ " "Block_port"; print_block_port ppf b;
     Format.fprintf ppf "%,@]"
@@ -649,21 +640,30 @@ and print_block_item ppf = function
   | Mdl_ast.Block_position p ->
     Format.fprintf ppf "@[<1>%s@ " "Block_position"; print_position ppf p;
     Format.fprintf ppf "%,@]"
+  | Mdl_ast.Block_tag s ->
+    Format.fprintf ppf "@[<1>%s@ " "Block_tag"; print_simple_value ppf s;
+    Format.fprintf ppf "%,@]"
   | Mdl_ast.Block_sid b ->
     Format.fprintf ppf "@[<1>%s@ " "Block_sid"; print_block_sid ppf b;
     Format.fprintf ppf "%,@]"
   | Mdl_ast.Block_state s ->
     Format.fprintf ppf "@[<1>%s@ " "Block_state"; print_simple_value ppf s;
     Format.fprintf ppf "%,@]"
-  | Mdl_ast.Block_tag s ->
-    Format.fprintf ppf "@[<1>%s@ " "Block_tag"; print_simple_value ppf s;
-    Format.fprintf ppf "%,@]"
-  | Mdl_ast.Block_default b ->
-    Format.fprintf ppf "@[<1>%s@ " "Block_default";
-    print_block_default ppf b; Format.fprintf ppf "%,@]"
   | Mdl_ast.Block_binding b ->
     Format.fprintf ppf "@[<1>%s@ " "Block_binding"; print_binding ppf b;
     Format.fprintf ppf "%,@]"
+  | Mdl_ast.Block_array a ->
+    Format.fprintf ppf "@[<1>%s@ " "Block_array";
+    print_array_description ppf a; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Block_object o ->
+    Format.fprintf ppf "@[<1>%s@ " "Block_object";
+    print_object_description ppf o; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Block_system s ->
+    Format.fprintf ppf "@[<1>%s@ " "Block_system";
+    print_system_section ppf s; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Block_default b ->
+    Format.fprintf ppf "@[<1>%s@ " "Block_default";
+    print_block_default ppf b; Format.fprintf ppf "%,@]"
 
 and print_block_ports_description ppf = function | n -> print_naturals ppf n
 

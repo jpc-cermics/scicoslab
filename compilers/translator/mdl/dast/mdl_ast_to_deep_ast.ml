@@ -449,8 +449,8 @@ let deep_model_block_defaults bds =
         loop fis
           (Deep_block_font_and_color (deep_font_and_color fc) :: accu)
           bds end
-    | Block_as_atomic_unit bool ->
-      loop fis (Deep_block_as_atomic_unit bool :: accu) bds in
+    | Block_treat_as_atomic_unit bool ->
+      loop fis (Deep_block_treat_as_atomic_unit bool :: accu) bds in
 
   loop [] [] bds
 ;;
@@ -471,7 +471,7 @@ let deep_block_default bl_default =
     | Background _ | Drop_shadow _ | Foreground _ as fc ->
       Deep_block_font_and_color (deep_font_and_color fc)
     end
-  | Block_as_atomic_unit bool -> Deep_block_as_atomic_unit bool
+  | Block_treat_as_atomic_unit bool -> Deep_block_treat_as_atomic_unit bool
 ;;
 
 let deep_block_items blis =
@@ -548,7 +548,7 @@ let deep_block_items blis =
       | Block_orientation _
       | Block_rotation _
       | Block_show_name _
-      | Block_as_atomic_unit _ ->
+      | Block_treat_as_atomic_unit _ ->
         loop fis port_bodies
           (Deep_block_default (deep_block_default bl_default) :: accu)
           blis

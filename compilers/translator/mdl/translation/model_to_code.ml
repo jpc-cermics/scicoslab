@@ -249,16 +249,11 @@ let compile_graphics height ebg block_id genr_info =
 
   let block_mirror = ebg.explicit_block_mirror
   and block_name = ebg.explicit_block_name
-  and theta = ebg.explicit_block_rotation
-  and as_atomic = ebg.explicit_block_as_atomic_unit in
+  and theta = ebg.explicit_block_rotation in
 
   let add_show_name_instruction code =
     if ebg.explicit_block_show_name
     then Set_block_ident (block_id, block_name) :: code
-    else code
-  and add_as_atomic_unit_instruction code =
-    if ebg.explicit_block_as_atomic_unit
-    then Set_super_block_atomic_property (block_id, as_atomic) :: code
     else code in
 
   let origin, size =
@@ -286,13 +281,11 @@ let compile_graphics height ebg block_id genr_info =
     Set_block_evtnin (block_id, evtnin) ::
     Set_block_evtnout (block_id, evtnout) ::
     Set_block_flip (block_id, block_mirror) ::
-    add_show_name_instruction (
-    add_as_atomic_unit_instruction
-    [
+    add_show_name_instruction [
       Set_block_origin (block_id, origin);
       Set_block_size (block_id, size);
       Set_block_theta (block_id, float_of_int theta);
-    ])
+    ]
 ;;
 
 let make_sub_system_function_ident index =
@@ -567,7 +560,12 @@ let rec compile_blocks table system_location index system_funs blocks =
 
           let code_graphics =
             let ebg = explicit_block_bindings.explicit_block_graphical in
-            compile_graphics height ebg block_id genr_info in
+            let add_as_atomic_unit_instruction code =
+              let as_atomic_unit = ebg.explicit_block_as_atomic_unit in
+              if as_atomic_unit
+              then Set_super_block_atomic_property (block_id, as_atomic_unit) :: code
+              else code in
+            add_as_atomic_unit_instruction (compile_graphics height ebg block_id genr_info) in
 
           let index, sub_system_function_ident, funs =
             compile_sub_system index funs sub_system in

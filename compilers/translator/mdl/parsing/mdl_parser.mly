@@ -903,7 +903,6 @@ dollar_object_id:
 /** Section block defaults section **/
 block_defaults_section:
   BLOCKDEFAULTS OPEN_BRACE block_defaults CLOSE_BRACE { $3 }
-/* FontSize */
 ;
 
 block_defaults:
@@ -925,7 +924,8 @@ block_default:
   | rotation { Block_rotation $1 }
   | show_name { Block_show_name $1 }
   | font_and_color { Block_font_and_color $1 }
-  | treat_as_atomic_unit { Block_as_atomic_unit $1 }
+  | block_treat_as_atomic_unit
+    { Block_treat_as_atomic_unit $1 }
 ;
 
 /** Section block parameter defaults section **/
@@ -955,6 +955,8 @@ parameter_defaults:
 parameter_default:
   | PORT simple_binding_value
     { mk_binding "Port" (Value_simple $2) }
+  | TREATASATOMICUNIT BOOL
+    { mk_binding "TreatAsAtomicUnit" (Value_simple (Bool $2)) }
   | binding
     { $1 }
 ;
@@ -964,8 +966,6 @@ annotation_tag:
   | TAG STRING
     { $2 }
 ;
-
-
 
 annotation_defaults_section:
   ANNOTATIONDEFAULTS OPEN_BRACE annotation_defaults CLOSE_BRACE { $3 }
@@ -1104,9 +1104,9 @@ block_items:
 
 block_item:
   | block_type { Block_type $1 }
+  | block_name { Block_name $1 }
   | block_source_block { Block_source_block $1 }
   | block_source_type { Block_source_type $1 }
-  | block_name { Block_name $1 }
   | block_port { $1 }
   | block_ports_description { Block_ports_description $1 }
   | block_position { Block_position $1 }
@@ -1180,6 +1180,12 @@ block_state:
     { $2 }
 ;
 
+block_treat_as_atomic_unit:
+  | TREATASATOMICUNIT BOOL
+    { $2 }
+;
+
+
 block_binding:
   | binding { $1 }
 ;
@@ -1221,11 +1227,6 @@ name_placement:
 
 show_name:
   | SHOWNAME BOOL
-    { $2 }
-;
-
-treat_as_atomic_unit:
-  | TREATASATOMICUNIT BOOL
     { $2 }
 ;
 
@@ -1295,19 +1296,6 @@ natural_or_string:
   | INT { let _i = make_natural Location.none $1 in Int $1 }
   | STRING { let _i = make_natural Location.none $1 in String $1}
 ;
-
-/*
-simple_bindings:
-  | { [] }
-  | simple_binding simple_bindings
-    { $1 :: $2 }
-;
-
-simple_binding:
-  | binding_name simple_binding_value
-    { mk_binding $1 (Value_simple $2) }
-;
-*/
 
 lines:
   | { [] }
@@ -1446,20 +1434,6 @@ model_configurations:
 
 array_description:
   | ARRAY OPEN_BRACE array_contents CLOSE_BRACE { $3 }
-/*
-  | {
-      {
-        array_type =
-          begin
-            let loc = Location.symbol_rloc () in
-            mk_array_type loc "Handle"
-          end;
-        array_dimension = Int "1";
-        array_bindings = [];
-        array_propname = "ConfigurationSets";
-      }
-    }
-*/
 ;
 
 array_contents:
@@ -1498,7 +1472,6 @@ array_item:
   | VENDOR DOT IDENT OPEN_BRACE vendor_items CLOSE_BRACE
     { Array_vendor_binding (make_vendor_binding $1 $3 $5) }
   | VENDOR DOT CONFIGSET OPEN_BRACE vendor_items CLOSE_BRACE
-/*    { Array_vendor_binding (make_vendor_binding $1 "ConfigSet" $5) }*/
     { Array_vendor_configset (make_vendor $1, $5) }
   | IDENT DOT IDENT OPEN_BRACE vendor_items CLOSE_BRACE
     { Array_vendor_binding (make_vendor_binding $1 $3 $5) }
