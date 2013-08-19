@@ -283,3 +283,41 @@ Problem here:
   WSDataSource          "MAT-File"
   WSSourceFileName          "sldemo_tc_blocks_data.mat"
 ==============================================
+
+================
+DONE: adding new block type AsynchronousTaskSpecification
+================
+explicit_extras/sldemo_concurrent_execution.mdl
+explicit_extras/sldemo_concurrent_execution_controller_B.mdl
+
+================
+DONE: adding New port kind trigger.
+================
+explicit_extras/sldemo_mdlref_counter_datamngt.mdl
+explicit_extras/sldemo_mdlref_fcncall_cntr.mdl
+
+================
+DONE
+================
+Wrong arity for function power.
+==============================================
+../simport -no-warnings -tl scicoslab mdl/explicit/extras/penddemo.mdl
+Fatal error: exception Failure("function power has arity 1, but is used with
+arity 2")
+
+What the hell ?
+=> Was just a wrong classification of function power in unary operators.
+==============================================
+
+================
+DONE
+================
+explicit branch without destination.
+==============================================
+test_data/explicit_extras/sldemo_tc_blocks.mdl
+--> Processing test_datas/mdl/explicit/simport/project1.mdl with SIMPORT_FLAGS=-no-warnings
+simport: fatal error Mdl_split: explicit branch without destination.
+=> Now emit a warning and remove this erroneous branch.
+==============================================
+
+

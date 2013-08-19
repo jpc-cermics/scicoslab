@@ -760,13 +760,11 @@
 ./genr_block/genr_from_workspace.cmo : ./configuration/say.cmi \
     ./parsing/mdl_block_types.cmi ./inheritance/mdl_basics_explicit_ast.cmi \
     ./translation/instructions.cmi ./translation/genr_utils.cmi \
-    ./genr_block/genr_utilities.cmo ./translation/genr_block.cmi \
-    ./translation/concat_list.cmi
+    ./genr_block/genr_utilities.cmo ./translation/genr_block.cmi
 ./genr_block/genr_from_workspace.cmx : ./configuration/say.cmx \
     ./parsing/mdl_block_types.cmi ./inheritance/mdl_basics_explicit_ast.cmi \
     ./translation/instructions.cmi ./translation/genr_utils.cmx \
-    ./genr_block/genr_utilities.cmx ./translation/genr_block.cmx \
-    ./translation/concat_list.cmx
+    ./genr_block/genr_utilities.cmx ./translation/genr_block.cmx
 ./genr_block/genr_integrator.cmo : ./configuration/say.cmi \
     ./parsing/mdl_block_types.cmi ./inheritance/mdl_basics_explicit_ast.cmi \
     ./translation/instructions.cmi ./translation/genr_utils.cmi \

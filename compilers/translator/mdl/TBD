@@ -144,22 +144,20 @@ They must be developed.
 III- Enhancements
 --------------------
 
-
 Identification and treatment of ATOMIC SUBSYSTEMS:
 There exist two types of subsystems in Simulink: atomic and non atomic.
 A similar concept exists in Scicos. Today this information contained in mdl is not used to set properly the atomic property of super blocks in Scicos.
 The information in mdl is in the subsystem binding TreatAsAtomicUnit. For example:
 
-	Block {
-	  BlockType		  SubSystem
-	  Name			  "Derivator"
-	  Ports			  [1, 1]
-	  Position		  [370, 224, 465, 286]
-	  TreatAsAtomicUnit	  on
+        Block {
+          BlockType              SubSystem
+          Name                   "Derivator"
+          Ports                  [1, 1]
+          Position               [370, 224, 465, 286]
+          TreatAsAtomicUnit      on
           ....
 
 J'ai ajouté l'api set_superblock_atomic_property qui doit être appelée si cette propriété est "on".
-
 
 ================
 TO BE DETAILED. WHAT'S THE EXACT PROBLEM ???
@@ -179,48 +177,34 @@ TO BE DETAILED. WHICH PARAMETERS, IN WHICH MDL FILE ???
 ================
 PARTIALLY(?) DONE: Blocktype Unbuffer still not implemented.
 
-Block Unbuffer cannot be translated in Scicos --> ??
-Alan could explore that block ?
-==============================================
-test_data/explicit/FxLMS_SC_IRTest.mdl
+--> Processing test_data/mdl/explicit/simport/FxLMS_SC_IRTest.mdl
 unknown blocktype Unbuffer?
-==============================================
 
---> Processing explicit/BD_INTERACTIVE_REPLAY.mdl with
-    SIMPORT_FLAGS=-no-warnings
+Block Unbuffer cannot be translated into Scicos --> ??
+Alan could explore that block ?
+================
+
+================
+Inheritance failure due to defaults for (native) block not found.
+
+--> Processing explicit/mdl/explicit/simport/BD_INTERACTIVE_REPLAY.mdl with SIMPORT_FLAGS=-no-warnings
 simport: fatal error Inheritance: defaults for block type Clock not found
 
 --> Processing explicit/customsaberdemo.mdl with SIMPORT_FLAGS=-no-warnings
 simport: fatal error Inheritance: defaults for block type Demux not found
 
---> Processing explicit/project1.mdl with SIMPORT_FLAGS=-no-warnings
-simport: fatal error Mdl_split: explicit branch without destination
-=> Should warn and remove this branch.
-
-==============================================
-test_data/explicit_extras/simulink3.mdl
+--> Processing test_data/mdl/explicit/extras/simulink3.mdl
 simport: fatal error Inheritance: defaults for block type DiscreteTransferFcn
 not found
-library issue?
-==============================================
+================
 
-=> Gives configuration set section not found.
-==============================================
+================
+Configuration set section not found.
+
 Remaining Version 7 issues:
 --> Processing explicit/lib_fuel_cell_new.mdl with SIMPORT_FLAGS=-no-warnings
 simport: fatal error Inheritance: configuration set section not found
-
-Library issue?
-==============================================
-
-======
-../simport -no-warnings -tl scicoslab mdl/explicit/extras/penddemo.mdl
-Fatal error: exception Failure("function power has arity 1, but is used with
-arity 2")
-
-What the hell ?
-======
-
+================
 
 V- Parser problems:
 
@@ -240,29 +224,23 @@ Issue with Matlab function: interesting to investigate
 ==============================================
 
 ================
-DONE: adding new block type AsynchronousTaskSpecification
+DONE
 ================
-explicit_extras/sldemo_concurrent_execution.mdl
-explicit_extras/sldemo_concurrent_execution_controller_B.mdl
-
-================
-DONE: adding New port kind trigger.
-================
-explicit_extras/sldemo_mdlref_counter_datamngt.mdl
-explicit_extras/sldemo_mdlref_fcncall_cntr.mdl
-
+Index of parameters may be a complex expression instead of an immediate
+constant.
+==> Leave the complex expression to scicos!
 ================
 Parsing error for simulink embedded expressions: the parameter indice is not
 an immediate natural constant! Indice is really calculated (using parameters of
 an enclosing block ?)!
 
 test_data/mdl/explicit/simport/ad035s.mdl
-	Block {
-	  BlockType		  Fcn
-	  Name			  "Fcn"
-	  Position		  [145, 126, 195, 144]
-	  Expr			  "u(n*m+n*n+m)"
-	}
+        Block {
+          BlockType          Fcn
+          Name          "Fcn"
+          Position          [145, 126, 195, 144]
+          Expr          "u(n*m+n*n+m)"
+        }
 ================
 
 VI- Misc. notes:

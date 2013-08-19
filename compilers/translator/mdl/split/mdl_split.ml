@@ -25,6 +25,10 @@ let split_error s =
   Say.fatal_error (Printf.sprintf "Mdl_split: %s" s)
 ;;
 
+let split_warning s =
+  Say.warning (Printf.sprintf "Mdl_split: %s" s)
+;;
+
 let split_block_type = Explicit_block_source_type "Split";;
 
 let dummy_explicit_font = {
@@ -167,7 +171,7 @@ and flatten_branches_directed i accu blks split_name branches =
     | Deep_branch_connection (_connect_type, _deep_branch_body) :: _ ->
       split_error "Directed lines cannot lead to connection branches"
     | Deep_branch_directed deep_branch_body :: branches ->
-      match deep_branch_body with
+      begin match deep_branch_body with
       | {
           deep_branch_source = None;
           deep_branch_destination = Some dst_conn;
@@ -217,7 +221,8 @@ and flatten_branches_directed i accu blks split_name branches =
           deep_branch_labels = _labels_opt;
           deep_branch_points = _points_opt;
         } ->
-        split_error "explicit branch without destination"
+        split_warning "explicit branch without destination";
+        loop n i accu blks branches
       | {
           deep_branch_source = None;
           deep_branch_destination = None;
@@ -237,7 +242,8 @@ and flatten_branches_directed i accu blks split_name branches =
               explicit_line_branches = branches_n;
             } in
         let i, accu, blks = flatten_line_directed i accu blks line in
-        loop (n + 1) i accu blks branches in
+        loop (n + 1) i accu blks branches
+      end in
 
   loop 1 i accu blks branches
 ;;
