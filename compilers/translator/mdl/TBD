@@ -6,9 +6,11 @@ I- Translation to Scicos additions
 ----------------------------------
 
 UnaryMinus (PW)
-Bias,
-Sin (in the case of non-zero-bias)
-Math: support for mod (2 inputs)
+Bias: créer un supoer block qui crée un bias (y = u + constante).
+Etendre genr_sin.ml: Sin (in the case of non-zero-bias)
+
+Alan -> New block mod for scicos.
+Then extension of block Math to support for mod (2 inputs), 1 output.
 
 Extension of MATMUL and MATTRAN to accept integer data types.
 downsample, upsample and repeat.
@@ -17,9 +19,10 @@ downsample, upsample and repeat.
       SourceType              "PID 1dof"
 http://www.mathworks.com/help/simulink/slref/pidcontroller.html
 
-polyval
-integrator state output
-initialcondition
+Alan -> polyval
+Alaqn -> integrator state output
+
+initialcondition -> New super block.
 
 //MATLABFcn
 Develop the counterpart of the MATLABFcn block which calls
@@ -29,7 +32,8 @@ and used in MATLABFcn expression. The expression uses u, u(),
 and no u at all in case of a simple function call such as "sin".
 Note that the expression can not define a variable.
 
-SinCos block (2 outputs sin and cos)
+New super block for Simulink option SinCos for block Trigonometry (2 outputs
+sin and cos).
 
 Concatenate block:
   This block, at least for mode Multidimensional array and dim=2, may be
@@ -37,11 +41,8 @@ Concatenate block:
   alias? Example using this block
 /test_data/NCS/Chapter5/Oneonf.mdl
 
-
-Cross product block (source type):
+Alan -> Cross product block (source type):
 http://www.mathworks.com/help/sl3d/crossproduct.html
-
-
 
 II- Scicos Blocks to develop
 ----------------------------
@@ -128,6 +129,7 @@ Alan -> to develop in Scicos
 //LockScale = "0"
 //DoSatur = "0"
 
+Alan ->
 We have assumed that the following blocks exist in Scicos:
     "Checks_DGap";
     "Checks_DMin";
@@ -185,7 +187,7 @@ PARTIALLY(?) DONE: Blocktype Unbuffer still not implemented.
 unknown blocktype Unbuffer?
 
 Block Unbuffer cannot be translated into Scicos --> ??
-Alan could explore that block ?
+Alan -> could explore that block ?
 ================
 
 ================
@@ -193,6 +195,9 @@ Inheritance failure due to defaults for (native) block not found.
 
 --> Processing explicit/mdl/explicit/simport/BD_INTERACTIVE_REPLAY.mdl with SIMPORT_FLAGS=-no-warnings
 simport: fatal error Inheritance: defaults for block type Clock not found
+
+Should accept: supposing that all parameters are instanciated hence no need
+for defaults (should verify it ?).
 
 --> Processing explicit/customsaberdemo.mdl with SIMPORT_FLAGS=-no-warnings
 simport: fatal error Inheritance: defaults for block type Demux not found
@@ -204,6 +209,7 @@ not found
 
 ================
 Configuration set section not found.
+-> Acceptable for libraries
 
 Remaining Version 7 issues:
 --> Processing explicit/lib_fuel_cell_new.mdl with SIMPORT_FLAGS=-no-warnings
@@ -245,6 +251,12 @@ test_data/mdl/explicit/simport/ad035s.mdl
           Position          [145, 126, 195, 144]
           Expr          "u(n*m+n*n+m)"
         }
+================
+
+================
+State 525: read token TREATASATOMICUNIT
+State 525: shift to state 392
+State 392: read token STRING(off)
 ================
 
 VI- Misc. notes:
