@@ -924,8 +924,6 @@ block_default:
   | rotation { Block_rotation $1 }
   | show_name { Block_show_name $1 }
   | font_and_color { Block_font_and_color $1 }
-  | block_treat_as_atomic_unit
-    { Block_treat_as_atomic_unit $1 }
 ;
 
 /** Section block parameter defaults section **/
@@ -955,8 +953,8 @@ parameter_defaults:
 parameter_default:
   | PORT simple_binding_value
     { mk_binding "Port" (Value_simple $2) }
-  | TREATASATOMICUNIT BOOL
-    { mk_binding "TreatAsAtomicUnit" (Value_simple (Bool $2)) }
+  | block_treat_as_atomic_unit
+    { $1 }
   | binding
     { $1 }
 ;
@@ -1121,7 +1119,14 @@ block_item:
   | system_section { Block_system $1 }
   | dimension
     { Block_binding (mk_binding "Dimension" (Value_simple $1)) }
+  | block_treat_as_atomic_unit
+    { Block_binding $1 }
   | block_default { Block_default $1 }
+;
+
+block_treat_as_atomic_unit:
+  | TREATASATOMICUNIT simple_binding_value
+    { mk_binding "TreatAsAtomicUnit" (Value_simple $2) }
 ;
 
 block_type:
@@ -1179,12 +1184,6 @@ block_state:
   | STATE simple_binding_value
     { $2 }
 ;
-
-block_treat_as_atomic_unit:
-  | TREATASATOMICUNIT BOOL
-    { $2 }
-;
-
 
 block_binding:
   | binding { $1 }
