@@ -192,7 +192,7 @@ info:
 	  $(SIMPORT) $(SIMPORT_FLAGS) -target-language matlab $<
 
 .mtlb.hml:
-	  $(SIMPORT) $(SIMPORT_FLAGS) -target-language hypermat $<
+	  $(SIMPORT) $(SIMPORT_FLAGS) -target-language hypermath $<
 
 .sime.cose:
 	  $(SIMPORT) $(SIMPORT_FLAGS) -target-language scicos-expression $<
