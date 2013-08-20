@@ -34,29 +34,32 @@ let genr block_id genr_info =
   let get_value = Genr_utilities.get_value_string genr_info in
   let operator = get_value "Operator" in
 
+  let euler_number = Sv "exp(1)" in
+  let _10_ =  Ss "10" in
+
   match sample_time with
   | Ss "-1" | Sv "-1" ->
     begin match operator with
     | "exp"  ->
-      let scicos_parameters = (Si "a", Sv "exp(0)"), [] in
+      let scicos_parameters = (Si "a", euler_number), [] in
       list [
         Instantiate_block (block_id, scicos_block_type);
         Set_block_parameters (block_id, scicos_parameters);
       ]
     | "10^u"  ->
-      let scicos_parameters = (Si "a", Ss "10"), [] in
+      let scicos_parameters = (Si "a", _10_), [] in
       list [
         Instantiate_block (block_id, scicos_block_type);
         Set_block_parameters (block_id, scicos_parameters);
       ]
     | "log"  ->
-      let scicos_parameters = (Si "a", Sv "exp(0)"), [] in
+      let scicos_parameters = (Si "a", euler_number), [] in
       list [
         Instantiate_block (block_id, Sbt "LOGBLK_m");
         Set_block_parameters (block_id, scicos_parameters);
       ]
     | "log10"  ->
-      let scicos_parameters = (Si "a", Ss "10"), [] in
+      let scicos_parameters = (Si "a", _10_), [] in
       list [
         Instantiate_block (block_id, Sbt "LOGBLK_m");
         Set_block_parameters (block_id, scicos_parameters);
@@ -111,7 +114,7 @@ let genr block_id genr_info =
          add_block_body_in_scsm0 math_name
            (genr_instructions_for mdl_block_type
               [
-                Scicos_arg "a", Scicos_value (Sv "exp(0)");
+                Scicos_arg "a", Scicos_value (euler_number);
               ]
               [] blk0 genr_info)
            nports
@@ -122,7 +125,7 @@ let genr block_id genr_info =
          add_block_body_in_scsm0 math_name
            (genr_instructions_for mdl_block_type
               [
-                Scicos_arg "a", Scicos_value (Ss "10");
+                Scicos_arg "a", Scicos_value (_10_);
               ]
               [] blk0 genr_info)
            nports
@@ -133,7 +136,7 @@ let genr block_id genr_info =
          add_block_body_in_scsm0 math_name
             (genr_instructions_for_scicos_block_type (Sbt "LOGBLK_m")
               [
-                Scicos_arg "a", Scicos_value (Sv "exp(0)");
+                Scicos_arg "a", Scicos_value (euler_number);
               ]
               [] blk0 genr_info)
            nports
@@ -144,7 +147,7 @@ let genr block_id genr_info =
          add_block_body_in_scsm0 math_name
             (genr_instructions_for_scicos_block_type (Sbt "LOGBLK_m")
               [
-                Scicos_arg "a", Scicos_value (Ss "10");
+                Scicos_arg "a", Scicos_value (_10_);
               ]
               [] blk0 genr_info)
            nports
