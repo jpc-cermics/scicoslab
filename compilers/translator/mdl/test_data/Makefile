@@ -163,7 +163,7 @@ info:
 
 
 .SUFFIXES:
-.SUFFIXES: .mdl .mdlo .m .sci .nsp .cosf .oct
+.SUFFIXES: .mdl .mdlo .mtlb .m  .oct .sci .nsp .hml .cosf
 .SUFFIXES: .sime .cose
 
 .mdl.mdlo:
@@ -179,14 +179,20 @@ info:
 	  $(NSP)\
 	    -e "ok=exec('$<',errcatch=%t);if ok then scicos_save_in_file('$@',scsm);end;quit;"
 
-.m.sci:
+.mtlb.sci:
 	  $(SIMPORT) $(SIMPORT_FLAGS) -target-language scicoslab $<
 
-.m.nsp:
+.mtlb.nsp:
 	  $(SIMPORT) $(SIMPORT_FLAGS) -target-language nsp $<
 
-.m.oct:
+.mtlb.oct:
 	  $(SIMPORT) $(SIMPORT_FLAGS) -target-language octave $<
+
+.mtlb.m:
+	  $(SIMPORT) $(SIMPORT_FLAGS) -target-language matlab $<
+
+.mtlb.hml:
+	  $(SIMPORT) $(SIMPORT_FLAGS) -target-language hypermat $<
 
 .sime.cose:
 	  $(SIMPORT) $(SIMPORT_FLAGS) -target-language scicos-expression $<
@@ -217,19 +223,11 @@ simulink_mbd_list:
 	  echo >> .$@; \
 	done
 
-mtlb_list:
-	@$(RM) .$@ && $(TOUCH) .$@ && \
-	for step in $(MTLB_STEPS); do \
-	  echo "$${step}_MTLB_SRC_FILES=\\" >> .$@ && \
-	  find mtlb/$${step} -name '*.m' -exec echo " {}\\" >> .$@ \; ;\
-	  echo >> .$@; \
-	done
-
 oct_list:
 	@$(RM) .$@ && $(TOUCH) .$@ && \
 	for step in $(OCT_STEPS); do \
 	  echo "$${step}_OCT_SRC_FILES=\\" >> .$@ && \
-	  find oct/$${step} -name '*.m' -exec echo " {}\\" >> .$@ \; ;\
+	  find oct/$${step} -name '*.mtlb' -exec echo " {}\\" >> .$@ \; ;\
 	  echo >> .$@; \
 	done
 
