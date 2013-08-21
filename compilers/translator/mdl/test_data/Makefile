@@ -27,6 +27,7 @@ SIMPORT_FLAGS=-no-warnings
 
 NSP=nsp
 
+# MDL object files
 MDL_EXPLICIT_STEPS=\
  simport\
  extras\
@@ -44,7 +45,7 @@ SIMULINK_MBD_STEPS=\
 
 SIMULINK_MBD_OBJS=$(simport_SIMULINK_MBD_SRC_FILES:.sime=.cose)
 
-# Matlab source files
+# Matlab object files
 MTLB_STEPS=\
  simport\
  00jpc\
@@ -60,28 +61,26 @@ MTLB_STEPS=\
  statistics\
  time\
 
-simport_MTLB_OBJS=$(simport_MTLB_SRC_FILES:.m=.sci) $(simport_MTLB_SRC_FILES:.m=.nsp)
-00jpc_MTLB_OBJS=$(00jpc_MTLB_SRC_FILES:.m=.sci) $(00jpc_MTLB_SRC_FILES:.m=.nsp)
-audio_MTLB_OBJS=$(audio_MTLB_SRC_FILES:.m=.sci) $(audio_MTLB_SRC_FILES:.m=.nsp)
-elfun_MTLB_OBJS=$(elfun_MTLB_SRC_FILES:.m=.sci) $(elfun_MTLB_SRC_FILES:.m=.nsp)
-general_MTLB_OBJS=$(general_MTLB_SRC_FILES:.m=.sci) $(general_MTLB_SRC_FILES:.m=.nsp)
-geometry_MTLB_OBJS=$(geometry_MTLB_SRC_FILES:.m=.sci) $(geometry_MTLB_SRC_FILES:.m=.nsp)
-io_MTLB_OBJS=$(io_MTLB_SRC_FILES:.m=.sci) $(io_MTLB_SRC_FILES:.m=.nsp)
-miscellaneous_MTLB_OBJS=$(miscellaneous_MTLB_SRC_FILES:.m=.sci) $(miscellaneous_MTLB_SRC_FILES:.m=.nsp)
-polynomial_MTLB_OBJS=$(polynomial_MTLB_SRC_FILES:.m=.sci) $(polynomial_MTLB_SRC_FILES:.m=.nsp)
-sedumi_MTLB_OBJS=$(sedumi_MTLB_SRC_FILES:.m=.sci) $(sedumi_MTLB_SRC_FILES:.m=.nsp)
-Solver_MTLB_OBJS=$(Solver_MTLB_SRC_FILES:.m=.sci) $(Solver_MTLB_SRC_FILES:.m=.nsp)
-statistics_MTLB_OBJS=$(statistics_MTLB_SRC_FILES:.m=.sci) $(statistics_MTLB_SRC_FILES:.m=.nsp)
-time_MTLB_OBJS=$(time_MTLB_SRC_FILES:.m=.sci) $(time_MTLB_SRC_FILES:.m=.nsp)
-
-MTLB_OBJS=
+simport_MTLB_OBJS=$(simport_MTLB_SRC_FILES:.mtlb=.sci) $(simport_MTLB_SRC_FILES:.mtlb=.nsp)
+00jpc_MTLB_OBJS=$(00jpc_MTLB_SRC_FILES:.mtlb=.sci) $(00jpc_MTLB_SRC_FILES:.mtlb=.nsp)
+audio_MTLB_OBJS=$(audio_MTLB_SRC_FILES:.mtlb=.sci) $(audio_MTLB_SRC_FILES:.mtlb=.nsp)
+elfun_MTLB_OBJS=$(elfun_MTLB_SRC_FILES:.mtlb=.sci) $(elfun_MTLB_SRC_FILES:.mtlb=.nsp)
+general_MTLB_OBJS=$(general_MTLB_SRC_FILES:.mtlb=.sci) $(general_MTLB_SRC_FILES:.mtlb=.nsp)
+geometry_MTLB_OBJS=$(geometry_MTLB_SRC_FILES:.mtlb=.sci) $(geometry_MTLB_SRC_FILES:.mtlb=.nsp)
+io_MTLB_OBJS=$(io_MTLB_SRC_FILES:.mtlb=.sci) $(io_MTLB_SRC_FILES:.mtlb=.nsp)
+miscellaneous_MTLB_OBJS=$(miscellaneous_MTLB_SRC_FILES:.mtlb=.sci) $(miscellaneous_MTLB_SRC_FILES:.mtlb=.nsp)
+polynomial_MTLB_OBJS=$(polynomial_MTLB_SRC_FILES:.mtlb=.sci) $(polynomial_MTLB_SRC_FILES:.mtlb=.nsp)
+sedumi_MTLB_OBJS=$(sedumi_MTLB_SRC_FILES:.mtlb=.sci) $(sedumi_MTLB_SRC_FILES:.mtlb=.nsp)
+Solver_MTLB_OBJS=$(Solver_MTLB_SRC_FILES:.mtlb=.sci) $(Solver_MTLB_SRC_FILES:.mtlb=.nsp)
+statistics_MTLB_OBJS=$(statistics_MTLB_SRC_FILES:.mtlb=.sci) $(statistics_MTLB_SRC_FILES:.mtlb=.nsp)
+time_MTLB_OBJS=$(time_MTLB_SRC_FILES:.mtlb=.sci) $(time_MTLB_SRC_FILES:.mtlb=.nsp)
 
 INCLUDE_FILES=mdi_list mdl_explicit_list simulink_mbd_list mtlb_list depend
 
 .PHONY: all byt bin
 .PHONY: compile
 .PHONY: compile-mdl-explicit compile-simport compile-extras compile-P compile-NCS
-.PHONY: compile-matlab compile-simulink_mbd compile-mtlb
+.PHONY: compile-simulink_mbd compile-mtlb
 .PHONY: compile-simulink_mbd
 .PHONY: mdi_list mdl_explicit_list simulink_mbd_list mtlb_list
 
@@ -89,15 +88,13 @@ all: byt bin
 
 byt bin: compile
 
-compile: compile-mdl-explicit compile-matlab compile-simulink_mbd compile-mtlb
+compile: compile-mdl-explicit compile-simulink_mbd compile-mtlb
 
 compile-mdl-explicit: compile-simport compile-extras compile-P compile-NCS
 compile-simport: $(simport_OBJS)
 compile-extras: $(extras_OBJS)
 compile-P: $(P_OBJS)
 compile-NCS: $(NCS_OBJS)
-
-compile-matlab: $(MTLB_OBJS)
 
 compile-simulink_mbd: $(SIMULINK_MBD_OBJS)
 
@@ -127,7 +124,6 @@ clean:
 	$(RM) $(P_OBJS) $(P_MDL_SRC_FILES:.mdl=.mdlo)  $(P_MDL_SRC_FILES:.mdl=.cosf)
 	$(RM) $(NCS_OBJS) $(NCS_MDL_SRC_FILES:.mdl=.mdlo)  $(NCS_MDL_SRC_FILES:.mdl=.cosf)
 	$(RM) $(SIMULINK_MBD_OBJS)
-	$(RM) $(MTLB_OBJS)
 	$(RM) $(00jpc_MTLB_OBJS)
 	$(RM) $(audio_MTLB_OBJS)
 	$(RM) $(elfun_MTLB_OBJS)
