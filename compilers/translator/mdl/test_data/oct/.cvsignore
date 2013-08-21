@@ -1,5 +1,0 @@
-# propagate with 
-# svn propset svn:ignore -F .cvsignore -R .
-*.diff
-*.diff1
-
