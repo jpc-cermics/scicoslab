@@ -24,6 +24,7 @@ let print ppf =
   | Mdl_configuration.Nsp ->
     M_transl_to_nsp.translate_file ppf
   | Mdl_configuration.Octave
+  | Mdl_configuration.Mtlb
   | Mdl_configuration.Matlab ->
     M_transl_to_matlab.translate_file ppf
   | Mdl_configuration.Hypermath ->
@@ -38,7 +39,7 @@ let translate_expression s =
   match Configuration.get_target_language () with
   | ScicosLab -> M_transl_to_scicoslab.translate_expression s
   | Nsp -> M_transl_to_nsp.translate_expression s
-  | Octave | Matlab -> M_transl_to_matlab.translate_expression s
+  | Octave | Matlab | Mtlb -> M_transl_to_matlab.translate_expression s
   | Hypermath -> M_transl_to_hypermath.translate_expression s
   | Mdl_configuration.Scicos_mbd | Mdl_configuration.Simulink_mbd ->
     Say.fatal_error "Cannot translate a matlab expression to scicos or simulink expressions"
@@ -50,7 +51,7 @@ let translate_script s =
   match Configuration.get_target_language () with
   | ScicosLab -> M_transl_to_scicoslab.translate_script s
   | Nsp -> M_transl_to_nsp.translate_script s
-  | Octave | Matlab -> M_transl_to_matlab.translate_script s
+  | Octave | Matlab | Mdl_configuration.Mtlb -> M_transl_to_matlab.translate_script s
   | Hypermath -> M_transl_to_hypermath.translate_script s
   | Mdl_configuration.Scicos_mbd | Mdl_configuration.Simulink_mbd ->
     Say.fatal_error "Cannot translate a matlab string to scicos or simulink scripts"

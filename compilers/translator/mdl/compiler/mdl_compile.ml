@@ -80,8 +80,8 @@ let translate_matlab_source_file src_fname =
   write_matlab_translated_source_file cfname src_fname
 ;;
 
-let translate_octave_source_file src_fname =
-  let cfname = Configuration.octave_translated_file_name src_fname in
+let translate_mtlb_source_file src_fname =
+  let cfname = Configuration.mtlb_translated_file_name src_fname in
   write_matlab_translated_source_file cfname src_fname
 ;;
 
@@ -106,10 +106,11 @@ let compile fname =
   then compile_implementation fname else
   if Configuration.is_implementation_compiled_file_name fname
   then translate_implementation_compiled_file fname else
+
   if Configuration.is_matlab_source_file_name fname
   then translate_matlab_source_file fname else
-  if Configuration.is_octave_source_file_name fname
-  then translate_octave_source_file fname else
+  if Configuration.is_mtlb_source_file_name fname
+  then translate_mtlb_source_file fname else
   if Configuration.is_simulink_expression_source_file_name fname
   then translate_simulink_expression_source_file fname else
   Say.fatal_error

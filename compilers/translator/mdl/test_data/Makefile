@@ -61,19 +61,19 @@ MTLB_STEPS=\
  statistics\
  time\
 
-simport_MTLB_OBJS=$(simport_MTLB_SRC_FILES:.mtlb=.sci) $(simport_MTLB_SRC_FILES:.mtlb=.nsp)
-00jpc_MTLB_OBJS=$(00jpc_MTLB_SRC_FILES:.mtlb=.sci) $(00jpc_MTLB_SRC_FILES:.mtlb=.nsp)
-audio_MTLB_OBJS=$(audio_MTLB_SRC_FILES:.mtlb=.sci) $(audio_MTLB_SRC_FILES:.mtlb=.nsp)
-elfun_MTLB_OBJS=$(elfun_MTLB_SRC_FILES:.mtlb=.sci) $(elfun_MTLB_SRC_FILES:.mtlb=.nsp)
-general_MTLB_OBJS=$(general_MTLB_SRC_FILES:.mtlb=.sci) $(general_MTLB_SRC_FILES:.mtlb=.nsp)
-geometry_MTLB_OBJS=$(geometry_MTLB_SRC_FILES:.mtlb=.sci) $(geometry_MTLB_SRC_FILES:.mtlb=.nsp)
-io_MTLB_OBJS=$(io_MTLB_SRC_FILES:.mtlb=.sci) $(io_MTLB_SRC_FILES:.mtlb=.nsp)
-miscellaneous_MTLB_OBJS=$(miscellaneous_MTLB_SRC_FILES:.mtlb=.sci) $(miscellaneous_MTLB_SRC_FILES:.mtlb=.nsp)
-polynomial_MTLB_OBJS=$(polynomial_MTLB_SRC_FILES:.mtlb=.sci) $(polynomial_MTLB_SRC_FILES:.mtlb=.nsp)
-sedumi_MTLB_OBJS=$(sedumi_MTLB_SRC_FILES:.mtlb=.sci) $(sedumi_MTLB_SRC_FILES:.mtlb=.nsp)
-Solver_MTLB_OBJS=$(Solver_MTLB_SRC_FILES:.mtlb=.sci) $(Solver_MTLB_SRC_FILES:.mtlb=.nsp)
-statistics_MTLB_OBJS=$(statistics_MTLB_SRC_FILES:.mtlb=.sci) $(statistics_MTLB_SRC_FILES:.mtlb=.nsp)
-time_MTLB_OBJS=$(time_MTLB_SRC_FILES:.mtlb=.sci) $(time_MTLB_SRC_FILES:.mtlb=.nsp)
+simport_MTLB_OBJS=$(simport_MTLB_SRC_FILES:.mtlb=.sci) $(simport_MTLB_SRC_FILES:.mtlb=.nsp) $(simport_MTLB_SRC_FILES:.mtlb=.m)
+00jpc_MTLB_OBJS=$(00jpc_MTLB_SRC_FILES:.mtlb=.sci) $(00jpc_MTLB_SRC_FILES:.mtlb=.nsp) $(00jpc_MTLB_SRC_FILES:.mtlb=.m)
+audio_MTLB_OBJS=$(audio_MTLB_SRC_FILES:.mtlb=.sci) $(audio_MTLB_SRC_FILES:.mtlb=.nsp) $(audio_MTLB_SRC_FILES:.mtlb=.m)
+elfun_MTLB_OBJS=$(elfun_MTLB_SRC_FILES:.mtlb=.sci) $(elfun_MTLB_SRC_FILES:.mtlb=.nsp) $(elfun_MTLB_SRC_FILES:.mtlb=.m)
+general_MTLB_OBJS=$(general_MTLB_SRC_FILES:.mtlb=.sci) $(general_MTLB_SRC_FILES:.mtlb=.nsp) $(general_MTLB_SRC_FILES:.mtlb=.m)
+geometry_MTLB_OBJS=$(geometry_MTLB_SRC_FILES:.mtlb=.sci) $(geometry_MTLB_SRC_FILES:.mtlb=.nsp) $(geometry_MTLB_SRC_FILES:.mtlb=.m)
+io_MTLB_OBJS=$(io_MTLB_SRC_FILES:.mtlb=.sci) $(io_MTLB_SRC_FILES:.mtlb=.nsp) $(io_MTLB_SRC_FILES:.mtlb=.m)
+miscellaneous_MTLB_OBJS=$(miscellaneous_MTLB_SRC_FILES:.mtlb=.sci) $(miscellaneous_MTLB_SRC_FILES:.mtlb=.nsp) $(miscellaneous_MTLB_SRC_FILES:.mtlb=.m)
+polynomial_MTLB_OBJS=$(polynomial_MTLB_SRC_FILES:.mtlb=.sci) $(polynomial_MTLB_SRC_FILES:.mtlb=.nsp) $(polynomial_MTLB_SRC_FILES:.mtlb=.m)
+sedumi_MTLB_OBJS=$(sedumi_MTLB_SRC_FILES:.mtlb=.sci) $(sedumi_MTLB_SRC_FILES:.mtlb=.nsp) $(sedumi_MTLB_SRC_FILES:.mtlb=.m)
+Solver_MTLB_OBJS=$(Solver_MTLB_SRC_FILES:.mtlb=.sci) $(Solver_MTLB_SRC_FILES:.mtlb=.nsp) $(Solver_MTLB_SRC_FILES:.mtlb=.m)
+statistics_MTLB_OBJS=$(statistics_MTLB_SRC_FILES:.mtlb=.sci) $(statistics_MTLB_SRC_FILES:.mtlb=.nsp) $(statistics_MTLB_SRC_FILES:.mtlb=.m)
+time_MTLB_OBJS=$(time_MTLB_SRC_FILES:.mtlb=.sci) $(time_MTLB_SRC_FILES:.mtlb=.nsp) $(time_MTLB_SRC_FILES:.mtlb=.m)
 
 INCLUDE_FILES=mdi_list mdl_explicit_list simulink_mbd_list mtlb_list depend
 

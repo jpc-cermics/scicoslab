@@ -38,23 +38,31 @@ let builtin_font = {
 }
 ;;
 
-let target_suffix = function
-  | ScicosLab -> ".sci"
-  | Nsp -> ".nsp"
-  | Octave -> ".oct"
-  | Matlab -> ".m"
-  | Hypermath -> ".hml"
-  | Scicos_mbd -> ".cose"
-  | Simulink_mbd -> ".sime"
-;;
-
 let interface_source_file_suffix = ".mdi"
 and interface_compiled_file_suffix = ".mdio"
 and implementation_source_file_suffix = ".mdl"
 and implementation_compiled_file_suffix = ".mdlo"
+;;
+
+let nsp_source_file_suffix = ".nsp"
+and scicoslab_source_file_suffix = ".sci"
 and matlab_source_file_suffix = ".m"
+and mtlb_source_file_suffix = ".mtlb"
 and octave_source_file_suffix = ".oct"
+and hypermath_source_file_suffix = ".hml"
+and scicos_mbd_source_file_suffix = ".hml"
 and simulink_expression_source_file_suffix = ".sime"
+;;
+
+let target_suffix = function
+  | ScicosLab -> scicoslab_source_file_suffix
+  | Nsp -> nsp_source_file_suffix
+  | Octave -> octave_source_file_suffix
+  | Matlab -> matlab_source_file_suffix
+  | Mtlb -> mtlb_source_file_suffix
+  | Hypermath -> hypermath_source_file_suffix
+  | Scicos_mbd -> scicos_mbd_source_file_suffix
+  | Simulink_mbd -> simulink_expression_source_file_suffix
 ;;
 
 let add_suffix fname suffix = fname ^ suffix;;
@@ -63,6 +71,7 @@ let pervasives_name = "mdl_pervasives";;
 let pervasives_interface_source_file_name =
   add_suffix pervasives_name interface_source_file_suffix
 ;;
+
 (*
 let pervasives_interface_compiled_file_name =
   add_suffix pervasives_name interface_compiled_file_suffix
@@ -107,14 +116,14 @@ let conf = {
   implementation_compiled_file_suffix = implementation_compiled_file_suffix;
 
   matlab_source_file_suffix = matlab_source_file_suffix;
-  octave_source_file_suffix = octave_source_file_suffix;
+  mtlb_source_file_suffix = mtlb_source_file_suffix;
   simulink_expression_source_file_suffix = simulink_expression_source_file_suffix;
 
   source_file = builtin_source_file;
   target_file = builtin_target_file;
 
   matlab_source_file = builtin_source_file;
-  octave_source_file = builtin_source_file;
+  mtlb_source_file = builtin_source_file;
 
   target_language = builtin_target_language;
   target_language_source_file_suffix = target_suffix builtin_target_language;
@@ -225,8 +234,8 @@ let get_target_file () = conf.target_file;;
 let set_matlab_source_file fname = conf.matlab_source_file <- fname;;
 let get_matlab_source_file () = conf.matlab_source_file;;
 
-let set_octave_source_file fname = conf.octave_source_file <- fname;;
-let get_octave_source_file () = conf.octave_source_file;;
+let set_mtlb_source_file fname = conf.mtlb_source_file <- fname;;
+let get_mtlb_source_file () = conf.mtlb_source_file;;
 
 let set_model_target_ident s = conf.model_target_ident <- s;;
 
@@ -269,8 +278,8 @@ let get_implementation_source_file_suffix () =
 let get_matlab_source_file_suffix () =
   conf.matlab_source_file_suffix
 ;;
-let get_octave_source_file_suffix () =
-  conf.octave_source_file_suffix
+let get_mtlb_source_file_suffix () =
+  conf.mtlb_source_file_suffix
 ;;
 let get_simulink_expression_source_file_suffix () =
   conf.simulink_expression_source_file_suffix
@@ -310,7 +319,7 @@ let add_implementation_translated_file_suffix =
 let add_matlab_translated_file_suffix =
   add_target_language_source_file_suffix
 ;;
-let add_octave_translated_file_suffix =
+let add_mtlb_translated_file_suffix =
   add_target_language_source_file_suffix
 ;;
 let add_simulink_expression_translated_file_suffix =
@@ -323,8 +332,8 @@ and is_implementation_source_file_name fname =
   Filename.check_suffix fname (get_implementation_source_file_suffix ())
 and is_matlab_source_file_name fname =
   Filename.check_suffix fname (get_matlab_source_file_suffix ())
-and is_octave_source_file_name fname =
-  Filename.check_suffix fname (get_octave_source_file_suffix ())
+and is_mtlb_source_file_name fname =
+  Filename.check_suffix fname (get_mtlb_source_file_suffix ())
 and is_simulink_expression_source_file_name fname =
   Filename.check_suffix fname (get_simulink_expression_source_file_suffix ())
 and is_implementation_compiled_file_name fname =
@@ -382,37 +391,26 @@ let implementation_translated_file_name fname =
 let matlab_translated_file_name fname =
   let target = get_target_file () in 
   if target = "-" then 
-     let target1 = 
+    let target1 = 
       if is_matlab_source_file_name fname then
-       add_matlab_translated_file_suffix
-       (Filename.chop_suffix fname matlab_source_file_suffix) else
-      failwith (Printf.sprintf "%s is not a valid matlab source file name" fname) in 
-      if fname = target1 then 
-	fatal_error
-	  (Printf.sprintf "target file \"%s\" would overwrite source file \"%s\""
-             target1 fname )
-      else
-	target1
-  else 
-    target 
+        add_matlab_translated_file_suffix
+          (Filename.chop_suffix fname matlab_source_file_suffix) else
+        failwith (Printf.sprintf
+          "%s is not a valid matlab source file name" fname) in
+    if fname = target1 then 
+      fatal_error (Printf.sprintf
+        "target file \"%s\" would overwrite source file \"%s\""
+        target1 fname)
+    else target1
+  else target 
 ;;
 
-let octave_translated_file_name fname =
-  let target = get_target_file () in 
-  if target = "-" then 
-     let target1 = 
-       if is_octave_source_file_name fname then
-       add_octave_translated_file_suffix
-       (Filename.chop_suffix fname octave_source_file_suffix) else
-      failwith (Printf.sprintf "%s is not a valid octave source file name" fname) in 
-      if fname = target1 then 
-	fatal_error
-	  (Printf.sprintf "target file \"%s\" would overwrite source file \"%s\""
-             target1 fname )
-      else
-	target1
-  else 
-    target 
+let mtlb_translated_file_name fname =
+  if is_mtlb_source_file_name fname then
+    add_mtlb_translated_file_suffix
+      (Filename.chop_suffix fname mtlb_source_file_suffix) else
+    failwith (Printf.sprintf
+      "%s is not a valid mtlb source file name" fname)
 ;;
 
 let simulink_expression_translated_file_name fname =

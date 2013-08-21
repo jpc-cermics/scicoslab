@@ -26,6 +26,8 @@ let print_translated_file ppf code =
     Code_to_hypermath.print_translated_file ppf code
   | Mdl_configuration.Octave ->
     Say.fatal_error "No way to translate Simulink code to Octave."
+  | Mdl_configuration.Mtlb ->
+    Say.fatal_error "No point in translating Simulink to Mtlb."
   | Mdl_configuration.Matlab ->
     Say.fatal_error "No point in translating Simulink to Matlab."
   | Mdl_configuration.Scicos_mbd ->

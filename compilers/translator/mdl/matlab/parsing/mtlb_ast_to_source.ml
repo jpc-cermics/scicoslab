@@ -36,6 +36,7 @@ let translate_to_target id =
   | Mdl_configuration.Nsp -> nsp_dict_fun id
   | Mdl_configuration.Octave
   | Mdl_configuration.Matlab
+  | Mdl_configuration.Mtlb
   | Mdl_configuration.Hypermath -> id
   | Mdl_configuration.Scicos_mbd
   | Mdl_configuration.Simulink_mbd ->
@@ -55,6 +56,7 @@ let translate_close_block_to_target id =
   | Mdl_configuration.ScicosLab
   | Mdl_configuration.Nsp -> close_block_dict_fun id
   | Mdl_configuration.Octave -> id 
+  | Mdl_configuration.Mtlb
   | Mdl_configuration.Matlab -> close_block_dict_fun id
   | Mdl_configuration.Hypermath -> id
   | Mdl_configuration.Scicos_mbd
@@ -71,6 +73,7 @@ let translate_close_fun_to_target id =
   | Mdl_configuration.ScicosLab
   | Mdl_configuration.Nsp 
   | Mdl_configuration.Octave -> id 
+  | Mdl_configuration.Mtlb
   | Mdl_configuration.Matlab -> close_fun_dict_fun id
   | Mdl_configuration.Hypermath -> close_fun_dict_fun id
   | Mdl_configuration.Scicos_mbd
@@ -98,6 +101,7 @@ let translate_comment_char_to_target id =
   | Mdl_configuration.ScicosLab
   | Mdl_configuration.Nsp  -> comment_char_nsp_dict_fun id 
   | Mdl_configuration.Octave -> comment_char_octave_dict_fun id 
+  | Mdl_configuration.Mtlb
   | Mdl_configuration.Matlab -> comment_char_matlab_dict_fun id 
   | Mdl_configuration.Hypermath -> 
       comment_char_nsp_dict_fun id 
@@ -115,6 +119,7 @@ let translate_not_op_to_target _id =
   | Mdl_configuration.ScicosLab
   | Mdl_configuration.Nsp  -> "~"
   | Mdl_configuration.Octave -> "!"
+  | Mdl_configuration.Mtlb
   | Mdl_configuration.Matlab -> "!"
   | Mdl_configuration.Hypermath -> "!"
   | Mdl_configuration.Scicos_mbd

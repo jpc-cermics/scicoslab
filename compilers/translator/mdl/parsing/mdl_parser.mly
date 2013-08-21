@@ -862,12 +862,10 @@ simple_binding_value_vector_semicolons:
 
 natural_commas:
   | { [ ] }
-  | INT natural_commas
-    { let loc = Location.symbol_rloc () in
-      make_natural loc $1 :: $2 }
-  | INT COMMA natural_commas
-    { let loc = Location.symbol_rloc () in
-      make_natural loc $1 :: $3 }
+  | natural natural_commas
+    { $1 :: $2 }
+  | natural COMMA natural_commas
+    { $1 :: $3 }
 ;
 
 natural_vector:
@@ -1121,7 +1119,6 @@ block_item:
   | block_tag { Block_tag $1 }
   | block_sid { Block_sid $1 }
   | block_state { Block_state $1 }
-  | block_binding { Block_binding $1 }
   /* FIXME: Is this one a bug?
      Found in only one example as an array of size 0! */
   | array_description { Block_array $1 }
@@ -1129,8 +1126,11 @@ block_item:
   | system_section { Block_system $1 }
   | dimension
     { Block_binding (mk_binding "Dimension" (Value_simple $1)) }
-  | block_treat_as_atomic_unit
+/*  | block_treat_as_atomic_unit
     { Block_binding $1 }
+*/
+/*  | block_binding { Block_binding $1 } */
+  | parameter_default { Block_binding $1 }
   | block_default { Block_default $1 }
 ;
 
@@ -1164,8 +1164,8 @@ block_name:
 block_port:
   | PORT OPEN_BRACE port_body CLOSE_BRACE
     { Block_port $3 }
-  | PORT simple_binding_value
-    { Block_binding (mk_binding "Port" (Value_simple $2)) }
+/*  | PORT simple_binding_value
+     { Block_binding (mk_binding "Port" (Value_simple $2)) } */
 ;
 
 block_ports_description:
@@ -1195,9 +1195,9 @@ block_state:
     { $2 }
 ;
 
-block_binding:
+/*block_binding:
   | binding { $1 }
-;
+;*/
 
 background:
   | BACKGROUNDCOLOR STRING

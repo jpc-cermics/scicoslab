@@ -32,8 +32,8 @@ type implementation_translated_file_name = Path.file_name;;
 type matlab_source_file_name = Path.file_name;;
 type matlab_translated_file_name = Path.file_name;;
 
-type octave_source_file_name = Path.file_name;;
-type octave_translated_file_name = Path.file_name;;
+type mtlb_source_file_name = Path.file_name;;
+type mtlb_translated_file_name = Path.file_name;;
 
 type simulink_expression_source_file_name = Path.file_name;;
 type simulink_expression_translated_file_name = Path.file_name;;
@@ -43,6 +43,7 @@ type target_language =
   | Nsp
   | Octave
   | Matlab
+  | Mtlb
   | Hypermath
   | Scicos_mbd
   | Simulink_mbd
@@ -70,14 +71,14 @@ type configuration = {
           implementation_compiled_file_suffix : Path.file_suffix;
 
           matlab_source_file_suffix : Path.file_suffix;
-          octave_source_file_suffix : Path.file_suffix;
+          mtlb_source_file_suffix : Path.file_suffix;
           simulink_expression_source_file_suffix : Path.file_suffix;
 
   mutable source_file : Path.file_name;
   mutable target_file : Path.file_name;
 
   mutable matlab_source_file : Path.file_name;
-  mutable octave_source_file : Path.file_name;
+  mutable mtlb_source_file : Path.file_name;
 
   mutable target_language : target_language;
   mutable target_language_source_file_suffix : Path.file_suffix;
