@@ -297,7 +297,8 @@ function [At, b, c, K, prep, origcoeff]=pretransfo(At,b,c,K,pars)
        //variables, while block1 and block2 the logical vectors that are used
        //for indexing
       At = [At(K.f + block1ind, :);At(1: K.f, :);
-            At([false(1, K.f),~(block1 + block2)], :);At(K.f + K.l + 1: $, :)];
+            At([false(1, K.f),~(block1 + block2)], :);
+            At(K.f + K.l + 1: $, :)];
       c = [c(K.f + block1ind);c(1: K.f);
            c([false(1, K.f),~(block1 + block2)]);c(K.f + K.l + 1: $)];
       K.f = K.f + length(block1ind);
