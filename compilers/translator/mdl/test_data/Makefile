@@ -166,29 +166,26 @@ info:
 	$(SIMPORT) $(SIMPORT_FLAGS) -tl scicoslab $<
 
 .mdl.nsp:
-	  $(SIMPORT) $(SIMPORT_FLAGS) -tl nsp $<
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl nsp $<
 
 .nsp.cosf:
-	  $(NSP)\
-	    -e "ok=exec('$<',errcatch=%t);if ok then scicos_save_in_file('$@',scsm);end;quit;"
-
-.mtlb.sci:
-	  $(SIMPORT) $(SIMPORT_FLAGS) -target-language scicoslab $<
-
-.mtlb.nsp:
-	  $(SIMPORT) $(SIMPORT_FLAGS) -target-language nsp $<
-
+	$(NSP)\
+	  -e "ok=exec('$<',errcatch=%t);if ok then scicos_save_in_file('$@',scsm);end;quit;"
+.m.sci:
+	$(SIMPORT) $(SIMPORT_FLAGS) -target-language scicoslab $<
+.m.nsp:
+	$(SIMPORT) $(SIMPORT_FLAGS) -target-language nsp $<
 .mtlb.oct:
-	  $(SIMPORT) $(SIMPORT_FLAGS) -target-language octave $<
+	$(SIMPORT) $(SIMPORT_FLAGS) -target-language octave $<
 
 .mtlb.m:
-	  $(SIMPORT) $(SIMPORT_FLAGS) -target-language matlab $<
+	$(SIMPORT) $(SIMPORT_FLAGS) -target-language matlab $<
 
 .mtlb.hml:
-	  $(SIMPORT) $(SIMPORT_FLAGS) -target-language hypermath $<
+	$(SIMPORT) $(SIMPORT_FLAGS) -target-language hypermath $<
 
 .sime.cose:
-	  $(SIMPORT) $(SIMPORT_FLAGS) -target-language scicos-expression $<
+	$(SIMPORT) $(SIMPORT_FLAGS) -target-language scicos-expression $<
 
 source_lists: mdi_list mdl_explicit_list simulink_mbd_list mtlb_list
 
