@@ -30,6 +30,10 @@ let wrong_integer loc s reason =
   raise (Error (loc, Wrong_integer (s, reason)))
 ;;
 
+let not_a_boolean loc s reason =
+  raise (Error (loc, Not_a_boolean (s, reason)))
+;;
+
 let duplicated_defaults_section loc s =
   raise (Error (loc, Duplicated_defaults_section s))
 ;;
@@ -48,7 +52,7 @@ let make_int construct loc s =
     not_an_integer loc s reason
 ;;
 
-let make_natural loc s =
+let natural_of_mdl_string loc s =
   try
     let n = int_of_string s in
     if n >= 0 then n else
@@ -59,6 +63,18 @@ let make_natural loc s =
     let reason = "not a natural number" in
     wrong_integer loc s reason
 ;;
+
+let bool_of_mdl_string loc s =
+  match s with
+  | "on" -> true
+  | "off" -> false
+  | s ->
+    let reason = "should be \"on\" or \"off\"" in
+    not_a_boolean loc s reason
+;;
+
+let make_natural = natural_of_mdl_string;;
+
 
 let make_object_id loc s =
   try
@@ -311,12 +327,6 @@ let mk_block_type_from_string_spec loc = function
   | "M-S-Function" -> Mdl_block_types.M_S_Function
   | "S-Function" -> Mdl_block_types.S_Function
   | s -> error loc (Unknown_block_type s)
-;;
-
-let mdl_bool_of_string loc = function
-  | "on" -> true
-  | "off" -> false
-  | s -> error loc (Unknown_boolean s)
 ;;
 
 %}
@@ -1125,7 +1135,7 @@ block_item:
 ;
 
 block_treat_as_atomic_unit:
-  | TREATASATOMICUNIT simple_binding_value
+  | TREATASATOMICUNIT bool_or_string
     { mk_binding "TreatAsAtomicUnit" (Value_simple $2) }
 ;
 
@@ -1253,7 +1263,7 @@ tex_mode_option:
   | TEXMODE BOOL { $2 }
   | TEXMODE STRING {
     let loc = Location.symbol_rloc () in
-    mdl_bool_of_string loc $2 }
+    bool_of_mdl_string loc $2 }
 ;
 
 interpreter:
@@ -1288,12 +1298,28 @@ port_binding:
 
 natural:
   | INT
-    { make_natural Location.none $1 }
+    { let loc = Location.symbol_rloc () in
+      make_natural loc $1 }
 ;
 
 natural_or_string:
-  | INT { let _i = make_natural Location.none $1 in Int $1 }
-  | STRING { let _i = make_natural Location.none $1 in String $1}
+  | INT
+    { let loc = Location.symbol_rloc () in
+      let _i = make_natural loc $1 in
+      Int $1 }
+  | STRING
+    { let loc = Location.symbol_rloc () in
+      let _i = natural_of_mdl_string loc $1 in
+      String $1 }
+;
+
+bool_or_string:
+  | BOOL
+    { Bool $1 }
+  | STRING
+    { let loc = Location.symbol_rloc () in
+      let _i = bool_of_mdl_string loc $1 in
+      String $1 }
 ;
 
 lines:

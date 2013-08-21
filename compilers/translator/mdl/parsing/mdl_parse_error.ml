@@ -18,13 +18,13 @@ type reason = string;;
 type error =
   | Wrong_integer of string * reason
   | Not_an_integer of string * reason
+  | Not_a_boolean of string * reason
   | Duplicated_defaults_section of string
   | Unknown_connect_type of string
   | Unknown_line_type of string
   | Unknown_alignment of string
   | Unknown_array_type of string
   | Unknown_block_type of string
-  | Unknown_boolean of string
   | Invalid_string_specification of string * string
 ;;
 
@@ -36,6 +36,9 @@ let report_error ppf = function
 
   | Not_an_integer (v, reason) ->
     Format.fprintf ppf "the value '%s'is not an integer, %s" v reason
+
+  | Not_a_boolean (v, reason) ->
+    Format.fprintf ppf "the value '%s'is not a boolean, %s" v reason
 
   | Duplicated_defaults_section s ->
     Format.fprintf ppf "the defaults section '%s'is duplicated" s
@@ -54,9 +57,6 @@ let report_error ppf = function
 
   | Unknown_block_type s ->
     Format.fprintf ppf "unknown block type '%s'" s
-
-  | Unknown_boolean s ->
-    Format.fprintf ppf "unknown boolean '%s'" s
 
   | Invalid_string_specification (s, reason) ->
     Format.fprintf ppf "invalid string specification '%s' %s" s reason
