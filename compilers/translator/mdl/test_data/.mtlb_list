@@ -1,5 +1,26 @@
 simport_MTLB_SRC_FILES=\
- mtlb/simport/calculation_of_PV_module_parameters.m\
- mtlb/simport/setup_needed_data.m\
- mtlb/simport/ad035s.m\
+
+00jpc_MTLB_SRC_FILES=\
+
+audio_MTLB_SRC_FILES=\
+
+elfun_MTLB_SRC_FILES=\
+
+general_MTLB_SRC_FILES=\
+
+geometry_MTLB_SRC_FILES=\
+
+io_MTLB_SRC_FILES=\
+
+miscellaneous_MTLB_SRC_FILES=\
+
+polynomial_MTLB_SRC_FILES=\
+
+sedumi_MTLB_SRC_FILES=\
+
+Solver_MTLB_SRC_FILES=\
+
+statistics_MTLB_SRC_FILES=\
+
+time_MTLB_SRC_FILES=\
 

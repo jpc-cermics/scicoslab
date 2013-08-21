@@ -15525,7 +15525,7 @@ function scsm = subsystem_76 ()
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("EXPBLK_m");
    params = cell(0,2);
-       params.concatd[{"a", "exp(0)"}];
+       params.concatd[{"a", "exp(1)"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
