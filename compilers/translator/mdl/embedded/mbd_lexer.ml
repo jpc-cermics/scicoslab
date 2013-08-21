@@ -1,4 +1,4 @@
-# 16 "embedded/mbd_lexer.mll"
+# 16 "./embedded/mbd_lexer.mll"
  
 
 (* Prelude part: this is pure Caml. *)
@@ -98,7 +98,7 @@ let char_for_character = function
 ;;
 
 
-# 102 "embedded/mbd_lexer.ml"
+# 102 "./embedded/mbd_lexer.ml"
 let __ocaml_lex_tables = {
   Lexing.lex_base = 
    "\000\000\227\255\228\255\230\255\231\255\232\255\233\255\234\255\
@@ -312,23 +312,23 @@ let rec token lexbuf =
 and __ocaml_lex_token_rec lexbuf __ocaml_lex_state =
   match Lexing.engine __ocaml_lex_tables __ocaml_lex_state lexbuf with
       | 0 ->
-# 160 "embedded/mbd_lexer.mll"
+# 160 "./embedded/mbd_lexer.mll"
     ( incr_line_num lexbuf;
       token lexbuf )
-# 319 "embedded/mbd_lexer.ml"
+# 319 "./embedded/mbd_lexer.ml"
 
   | 1 ->
-# 163 "embedded/mbd_lexer.mll"
+# 163 "./embedded/mbd_lexer.mll"
     ( token lexbuf )
-# 324 "embedded/mbd_lexer.ml"
+# 324 "./embedded/mbd_lexer.ml"
 
   | 2 ->
-# 167 "embedded/mbd_lexer.mll"
+# 167 "./embedded/mbd_lexer.mll"
     ( FLOAT (Lexing.lexeme lexbuf) )
-# 329 "embedded/mbd_lexer.ml"
+# 329 "./embedded/mbd_lexer.ml"
 
   | 3 ->
-# 171 "embedded/mbd_lexer.mll"
+# 171 "./embedded/mbd_lexer.mll"
     (
       reset_string_buffer ();
       string_start_pos :=
@@ -336,137 +336,137 @@ and __ocaml_lex_token_rec lexbuf __ocaml_lex_state =
       string lexbuf;
       STRING (get_stored_string ())
     )
-# 340 "embedded/mbd_lexer.ml"
+# 340 "./embedded/mbd_lexer.ml"
 
   | 4 ->
-# 181 "embedded/mbd_lexer.mll"
+# 181 "./embedded/mbd_lexer.mll"
     ( UPARAM )
-# 345 "embedded/mbd_lexer.ml"
+# 345 "./embedded/mbd_lexer.ml"
 
   | 5 ->
-# 183 "embedded/mbd_lexer.mll"
+# 183 "./embedded/mbd_lexer.mll"
     ( PARAM (Lexing.lexeme lexbuf) )
-# 350 "embedded/mbd_lexer.ml"
+# 350 "./embedded/mbd_lexer.ml"
 
   | 6 ->
-# 187 "embedded/mbd_lexer.mll"
+# 187 "./embedded/mbd_lexer.mll"
     ( token_of_ident (Lexing.lexeme lexbuf) )
-# 355 "embedded/mbd_lexer.ml"
+# 355 "./embedded/mbd_lexer.ml"
 
   | 7 ->
-# 190 "embedded/mbd_lexer.mll"
+# 190 "./embedded/mbd_lexer.mll"
         ( HAT_OP "^" )
-# 360 "embedded/mbd_lexer.ml"
+# 360 "./embedded/mbd_lexer.ml"
 
   | 8 ->
-# 191 "embedded/mbd_lexer.mll"
+# 191 "./embedded/mbd_lexer.mll"
         ( PLUS_OP "+" )
-# 365 "embedded/mbd_lexer.ml"
+# 365 "./embedded/mbd_lexer.ml"
 
   | 9 ->
-# 192 "embedded/mbd_lexer.mll"
+# 192 "./embedded/mbd_lexer.mll"
         ( DASH_OP "-" )
-# 370 "embedded/mbd_lexer.ml"
+# 370 "./embedded/mbd_lexer.ml"
 
   | 10 ->
-# 193 "embedded/mbd_lexer.mll"
+# 193 "./embedded/mbd_lexer.mll"
         ( STAR_OP "*" )
-# 375 "embedded/mbd_lexer.ml"
+# 375 "./embedded/mbd_lexer.ml"
 
   | 11 ->
-# 194 "embedded/mbd_lexer.mll"
+# 194 "./embedded/mbd_lexer.mll"
         ( SLASH_OP "/" )
-# 380 "embedded/mbd_lexer.ml"
+# 380 "./embedded/mbd_lexer.ml"
 
   | 12 ->
-# 195 "embedded/mbd_lexer.mll"
+# 195 "./embedded/mbd_lexer.mll"
          ( AMPER_AMPER_OP "&&" )
-# 385 "embedded/mbd_lexer.ml"
+# 385 "./embedded/mbd_lexer.ml"
 
   | 13 ->
-# 196 "embedded/mbd_lexer.mll"
+# 196 "./embedded/mbd_lexer.mll"
          ( BAR_BAR_OP "||" )
-# 390 "embedded/mbd_lexer.ml"
+# 390 "./embedded/mbd_lexer.ml"
 
   | 14 ->
-# 197 "embedded/mbd_lexer.mll"
+# 197 "./embedded/mbd_lexer.mll"
         ( LT_OP "<" )
-# 395 "embedded/mbd_lexer.ml"
+# 395 "./embedded/mbd_lexer.ml"
 
   | 15 ->
-# 198 "embedded/mbd_lexer.mll"
+# 198 "./embedded/mbd_lexer.mll"
          ( LT_OP "<=" )
-# 400 "embedded/mbd_lexer.ml"
+# 400 "./embedded/mbd_lexer.ml"
 
   | 16 ->
-# 199 "embedded/mbd_lexer.mll"
+# 199 "./embedded/mbd_lexer.mll"
          ( EQ_OP "==" )
-# 405 "embedded/mbd_lexer.ml"
+# 405 "./embedded/mbd_lexer.ml"
 
   | 17 ->
-# 200 "embedded/mbd_lexer.mll"
+# 200 "./embedded/mbd_lexer.mll"
         ( GT_OP ">" )
-# 410 "embedded/mbd_lexer.ml"
+# 410 "./embedded/mbd_lexer.ml"
 
   | 18 ->
-# 201 "embedded/mbd_lexer.mll"
+# 201 "./embedded/mbd_lexer.mll"
          ( GT_OP ">=" )
-# 415 "embedded/mbd_lexer.ml"
+# 415 "./embedded/mbd_lexer.ml"
 
   | 19 ->
-# 202 "embedded/mbd_lexer.mll"
+# 202 "./embedded/mbd_lexer.mll"
         ( BANG_OP "!" )
-# 420 "embedded/mbd_lexer.ml"
+# 420 "./embedded/mbd_lexer.ml"
 
   | 20 ->
-# 203 "embedded/mbd_lexer.mll"
+# 203 "./embedded/mbd_lexer.mll"
          ( NE_OP "!=" )
-# 425 "embedded/mbd_lexer.ml"
+# 425 "./embedded/mbd_lexer.ml"
 
   | 21 ->
-# 206 "embedded/mbd_lexer.mll"
+# 206 "./embedded/mbd_lexer.mll"
         ( LPAREN )
-# 430 "embedded/mbd_lexer.ml"
+# 430 "./embedded/mbd_lexer.ml"
 
   | 22 ->
-# 207 "embedded/mbd_lexer.mll"
+# 207 "./embedded/mbd_lexer.mll"
         ( RPAREN )
-# 435 "embedded/mbd_lexer.ml"
+# 435 "./embedded/mbd_lexer.ml"
 
   | 23 ->
-# 208 "embedded/mbd_lexer.mll"
+# 208 "./embedded/mbd_lexer.mll"
         ( LBRACKET )
-# 440 "embedded/mbd_lexer.ml"
+# 440 "./embedded/mbd_lexer.ml"
 
   | 24 ->
-# 209 "embedded/mbd_lexer.mll"
+# 209 "./embedded/mbd_lexer.mll"
         ( RBRACKET )
-# 445 "embedded/mbd_lexer.ml"
+# 445 "./embedded/mbd_lexer.ml"
 
   | 25 ->
-# 210 "embedded/mbd_lexer.mll"
+# 210 "./embedded/mbd_lexer.mll"
         ( COMMA )
-# 450 "embedded/mbd_lexer.ml"
+# 450 "./embedded/mbd_lexer.ml"
 
   | 26 ->
-# 211 "embedded/mbd_lexer.mll"
+# 211 "./embedded/mbd_lexer.mll"
         ( DOT )
-# 455 "embedded/mbd_lexer.ml"
+# 455 "./embedded/mbd_lexer.ml"
 
   | 27 ->
-# 212 "embedded/mbd_lexer.mll"
+# 212 "./embedded/mbd_lexer.mll"
         ( EOF )
-# 460 "embedded/mbd_lexer.ml"
+# 460 "./embedded/mbd_lexer.ml"
 
   | 28 ->
-# 214 "embedded/mbd_lexer.mll"
+# 214 "./embedded/mbd_lexer.mll"
     ( raise
         (Error
            (Illegal_character
               (Lexing.lexeme_char lexbuf 0),
               lexbuf.lex_start_p,
               lexbuf.lex_curr_p)) )
-# 470 "embedded/mbd_lexer.ml"
+# 470 "./embedded/mbd_lexer.ml"
 
   | __ocaml_lex_state -> lexbuf.Lexing.refill_buff lexbuf; __ocaml_lex_token_rec lexbuf __ocaml_lex_state
 
@@ -475,38 +475,38 @@ and string lexbuf =
 and __ocaml_lex_string_rec lexbuf __ocaml_lex_state =
   match Lexing.engine __ocaml_lex_tables __ocaml_lex_state lexbuf with
       | 0 ->
-# 223 "embedded/mbd_lexer.mll"
+# 223 "./embedded/mbd_lexer.mll"
     ( () )
-# 481 "embedded/mbd_lexer.ml"
+# 481 "./embedded/mbd_lexer.ml"
 
   | 1 ->
-# 225 "embedded/mbd_lexer.mll"
+# 225 "./embedded/mbd_lexer.mll"
     ( store_string_char (char_for_character (Lexing.lexeme_char lexbuf 1));
       string lexbuf )
-# 487 "embedded/mbd_lexer.ml"
+# 487 "./embedded/mbd_lexer.ml"
 
   | 2 ->
-# 228 "embedded/mbd_lexer.mll"
+# 228 "./embedded/mbd_lexer.mll"
     ( raise
         (Error
            (Illegal_escape (Lexing.lexeme lexbuf),
            lexbuf.lex_start_p,
            lexbuf.lex_curr_p)) )
-# 496 "embedded/mbd_lexer.ml"
+# 496 "./embedded/mbd_lexer.ml"
 
   | 3 ->
-# 234 "embedded/mbd_lexer.mll"
+# 234 "./embedded/mbd_lexer.mll"
     ( match !string_start_pos with
       | Some (start_pos, end_pos) ->
         raise (Error (Unterminated_string, start_pos, end_pos))
       | _ -> assert false )
-# 504 "embedded/mbd_lexer.ml"
+# 504 "./embedded/mbd_lexer.ml"
 
   | 4 ->
-# 239 "embedded/mbd_lexer.mll"
+# 239 "./embedded/mbd_lexer.mll"
     ( store_string_char (Lexing.lexeme_char lexbuf 0);
       string lexbuf )
-# 510 "embedded/mbd_lexer.ml"
+# 510 "./embedded/mbd_lexer.ml"
 
   | __ocaml_lex_state -> lexbuf.Lexing.refill_buff lexbuf; __ocaml_lex_string_rec lexbuf __ocaml_lex_state
 
