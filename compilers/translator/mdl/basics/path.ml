@@ -26,6 +26,8 @@ and file_suffix = string
 type t = dir_name list;;
 (** A directory path is a list of directory names. *)
 
+let builtin_path = ["."];;
+
 let push, pop, init, get =
 
   let path = ref [] in
@@ -67,28 +69,31 @@ let kfind f fname =
   else f fname
 ;;
 
+let builtin_source_file = "-";;
+let builtin_target_file = "-";;
+
 let open_in fname =
-  if fname = "-" then Pervasives.stdin else
+  if fname = builtin_source_file then Pervasives.stdin else
   kfind Pervasives.open_in fname
 ;;
 let open_in_bin  fname =
-  if fname = "-" then Pervasives.stdin else
+  if fname = builtin_source_file then Pervasives.stdin else
   kfind Pervasives.open_in_bin fname
 ;;
+
 let open_out fname =
-  if fname = "-" then Pervasives.stdout else
+  if fname = builtin_target_file then Pervasives.stdout else
   kfind Pervasives.open_out fname
 ;;
-
 let open_out_bin fname =
-  if fname = "-" then Pervasives.stdout else
+  if fname = builtin_target_file then Pervasives.stdout else
   kfind Pervasives.open_out_bin fname
 ;;
 
 let find = kfind (fun s -> s);;
 
 let exists fname =
-  fname = "-" ||
+  fname = builtin_source_file ||
   try kfind
         (fun s -> Sys.file_exists s || raise (Sys_error s)) fname with
   | Sys_error _ -> false

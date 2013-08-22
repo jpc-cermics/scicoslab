@@ -35,6 +35,12 @@ and file_suffix = string;;
 type t = dir_name list;;
 (** A directory path is a list of directory names. *)
 
+val builtin_path : t;;
+
+val builtin_source_file : file_name;;
+val builtin_target_file : file_name;;
+(** The names of special files [stdin] and [stdout]. *)
+
 val get : unit -> t;;
 val push : dir_name -> unit;;
 val pop : unit -> unit;;
