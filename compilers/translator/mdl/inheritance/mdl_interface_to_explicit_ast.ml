@@ -204,8 +204,7 @@ let load_compiled_interface_file fname =
 ;;
 
 let load_compiled_interface iname =
-  let suff = Configuration.get_interface_compiled_file_suffix () in
-  let fname = iname ^ suff in
+  let fname = iname ^ Configuration.interface_compiled_file_suffix in
   load_compiled_interface_file fname
 ;;
 
@@ -222,8 +221,7 @@ let load_source_interface_file fname =
 ;;
 
 let load_source_interface iname =
-  let suff = Configuration.get_interface_source_file_suffix () in
-  let fname = iname ^ suff in
+  let fname = iname ^ Configuration.interface_source_file_suffix in
   load_source_interface_file fname
 ;;
 
