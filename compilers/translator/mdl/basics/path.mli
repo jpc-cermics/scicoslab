@@ -13,6 +13,14 @@
 
 (** {3 Defining a path machinery to find files in the file system} *)
 
+(** In this mpodule, the special file descriptors corresponding to channels
+  [!Pervasives.stdin] and [Pervasives.stdout] are encoded as the file name
+  "-".
+
+  Primitives to find files, open or close channels follow this
+  convention to properly handle channel [stdin] and [stdout].
+*)
+
 exception Empty;;
 (** This exception is raised when [pop] is called and the current
    directory path is empty. *)

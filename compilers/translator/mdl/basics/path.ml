@@ -44,13 +44,13 @@ let kfind_in_path f path s =
  | Sys_error _ as x ->
 
    let rec do_in = function
-   | [] -> raise x
-   | p :: pts ->
-     let fname = Filename.concat p s in
-     (* In case of debugging:
-     Printf.eprintf "find_path %s\n" fname; *)
-     try f fname with
-     | Sys_error _ -> do_in pts in
+     | [] -> raise x
+     | p :: pts ->
+       let fname = Filename.concat p s in
+       (* In case of debugging:
+       Printf.eprintf "find_path %s\n" fname; *)
+       try f fname with
+       | Sys_error _ -> do_in pts in
    do_in path
 (** val kfind_in_path : (explicit_file_name -> 'a) -> t -> file_name -> 'a;;
   [kfind_in_path f path s] applies [f] on any file named [s] in
@@ -67,14 +67,28 @@ let kfind f fname =
   else f fname
 ;;
 
-let open_in = kfind Pervasives.open_in;;
-let open_in_bin = kfind Pervasives.open_in_bin;;
-let open_out = kfind Pervasives.open_out;;
-let open_out_bin = kfind Pervasives.open_out_bin;;
+let open_in fname =
+  if fname = "-" then Pervasives.stdin else
+  kfind Pervasives.open_in fname
+;;
+let open_in_bin  fname =
+  if fname = "-" then Pervasives.stdin else
+  kfind Pervasives.open_in_bin fname
+;;
+let open_out fname =
+  if fname = "-" then Pervasives.stdout else
+  kfind Pervasives.open_out fname
+;;
+
+let open_out_bin fname =
+  if fname = "-" then Pervasives.stdout else
+  kfind Pervasives.open_out_bin fname
+;;
 
 let find = kfind (fun s -> s);;
 
 let exists fname =
+  fname = "-" ||
   try kfind
         (fun s -> Sys.file_exists s || raise (Sys_error s)) fname with
   | Sys_error _ -> false
