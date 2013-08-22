@@ -15,6 +15,7 @@
 
 (** From MDL interface file to compiled interface file. *)
 
+(** Writing reading compiled files. *)
 let write_interface_compiled_file, read_interface_compiled_file =
   (fun fname ast ->
    let oc = Path.open_out_bin fname in
@@ -45,6 +46,7 @@ let compile_interface fname =
   write_interface_compiled_file cfname tbl
 ;;
 
+(** From MDL implementation file to compiled implementation file. *)
 let compile_implementation fname =
   let code = Mdl_to_code.read_mdl_file fname in
   let cfname = Configuration.implementation_compiled_file_name fname in
@@ -66,7 +68,7 @@ let translate_implementation_compiled_file fname =
   write_translated_source_file tname code
 ;;
 
-let write_matlab_translated_source_file =
+let write_companion_translated_source_file =
   (fun fname src_fname ->
    let oc = Path.open_out fname in
    let ppf = Format.formatter_of_out_channel oc in
@@ -75,17 +77,17 @@ let write_matlab_translated_source_file =
    Path.close_out oc)
 ;;
 
-let translate_matlab_source_file src_fname =
-  let cfname = Configuration.matlab_translated_file_name src_fname in
-  write_matlab_translated_source_file cfname src_fname
+let translate_companion_source_file src_fname =
+  let cfname = Configuration.get_companion_target_file () in
+  write_companion_translated_source_file cfname src_fname
 ;;
 
 let translate_mtlb_source_file src_fname =
   let cfname = Configuration.mtlb_translated_file_name src_fname in
-  write_matlab_translated_source_file cfname src_fname
+  write_companion_translated_source_file cfname src_fname
 ;;
 
-let write_simulink_expression_translated_source_file =
+let write_sime_translated_source_file =
   (fun fname src_fname ->
    let oc = Path.open_out fname in
    let ppf = Format.formatter_of_out_channel oc in
@@ -94,9 +96,9 @@ let write_simulink_expression_translated_source_file =
    Path.close_out oc)
 ;;
 
-let translate_simulink_expression_source_file src_fname =
-  let cfname = Configuration.simulink_expression_translated_file_name src_fname in
-  write_simulink_expression_translated_source_file cfname src_fname
+let translate_sime_source_file src_fname =
+  let cfname = Configuration.sime_translated_file_name src_fname in
+  write_sime_translated_source_file cfname src_fname
 ;;
 
 let compile fname =
@@ -107,12 +109,14 @@ let compile fname =
   if Configuration.is_implementation_compiled_file_name fname
   then translate_implementation_compiled_file fname else
 
-  if Configuration.is_matlab_source_file_name fname
-  then translate_matlab_source_file fname else
   if Configuration.is_mtlb_source_file_name fname
   then translate_mtlb_source_file fname else
-  if Configuration.is_simulink_expression_source_file_name fname
-  then translate_simulink_expression_source_file fname else
+  if Configuration.is_sime_source_file_name fname
+  then translate_sime_source_file fname else
+
+  if Configuration.is_matlab_source_file_name fname
+  then translate_matlab_source_file fname else
+
   Say.fatal_error
     (Printf.sprintf "do not know what to do with %S" fname)
 ;;
