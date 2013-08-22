@@ -171,10 +171,13 @@ info:
 .nsp.cosf:
 	$(NSP)\
 	  -e "ok=exec('$<',errcatch=%t);if ok then scicos_save_in_file('$@',scsm);end;quit;"
-.m.sci:
+
+.mtlb.sci:
 	$(SIMPORT) $(SIMPORT_FLAGS) -target-language scicoslab $<
-.m.nsp:
+
+.mtlb.nsp:
 	$(SIMPORT) $(SIMPORT_FLAGS) -target-language nsp $<
+
 .mtlb.oct:
 	$(SIMPORT) $(SIMPORT_FLAGS) -target-language octave $<
 
