@@ -50,11 +50,11 @@ and matlab_source_file_suffix = ".m"
 and mtlb_source_file_suffix = ".mtlb"
 and octave_source_file_suffix = ".oct"
 and hypermath_source_file_suffix = ".hml"
-and scicos_mbd_source_file_suffix = ".hml"
-and simulink_expression_source_file_suffix = ".sime"
+and scicos_mbd_source_file_suffix = ".smb"
+and sime_source_file_suffix = ".sime"
 ;;
 
-let target_suffix = function
+let target_language_source_file_suffix = function
   | ScicosLab -> scicoslab_source_file_suffix
   | Nsp -> nsp_source_file_suffix
   | Octave -> octave_source_file_suffix
@@ -62,31 +62,21 @@ let target_suffix = function
   | Mtlb -> mtlb_source_file_suffix
   | Hypermath -> hypermath_source_file_suffix
   | Scicos_mbd -> scicos_mbd_source_file_suffix
-  | Simulink_mbd -> simulink_expression_source_file_suffix
+  | Simulink_mbd -> sime_source_file_suffix
 ;;
 
-let add_suffix fname suffix = fname ^ suffix;;
+let add_suffix suffix fname = fname ^ suffix;;
 
 let pervasives_name = "mdl_pervasives";;
 let pervasives_interface_source_file_name =
-  add_suffix pervasives_name interface_source_file_suffix
+  add_suffix interface_source_file_suffix pervasives_name
 ;;
-
-(*
-let pervasives_interface_compiled_file_name =
-  add_suffix pervasives_name interface_compiled_file_suffix
-;;
-*)
 
 (** Builtins *)
 let builtin_interface_source_files = [
   pervasives_interface_source_file_name;
-];;
-
-let builtin_path = ["."];;
-
-let builtin_source_file = "-";;
-let builtin_target_file = "-";;
+]
+;;
 
 let builtin_mean_block_bindings = 7
 and builtin_mean_block_types = 101
@@ -97,36 +87,29 @@ let builtin_target_language = ScicosLab;;
 
 let conf = {
   Mdl_configuration.
-  pervasives_name = pervasives_name;
-  interface_source_files = builtin_interface_source_files;
-  init_path = builtin_path;
+  software_name = mdl_translator_name;
+  software_version = mdl_translator_version;
+  interface_version = mdl_interface_version;
 
   verbose = false;
   debug = false;
   warnings = true;
 
-  software_name = mdl_translator_name;
-  software_version = mdl_translator_version;
-  interface_version = mdl_interface_version;
+  init_path = Path.builtin_path;
 
-  interface_source_file_suffix = interface_source_file_suffix;
-  interface_compiled_file_suffix = interface_compiled_file_suffix;
+  source_file = None;
+  companion_source_file = None;
+  target_file = None;
+  companion_target_file = None;
 
-  implementation_source_file_suffix = implementation_source_file_suffix;
-  implementation_compiled_file_suffix = implementation_compiled_file_suffix;
+  translator = T_mdl;
 
-  matlab_source_file_suffix = matlab_source_file_suffix;
-  mtlb_source_file_suffix = mtlb_source_file_suffix;
-  simulink_expression_source_file_suffix = simulink_expression_source_file_suffix;
-
-  source_file = builtin_source_file;
-  target_file = builtin_target_file;
-
-  matlab_source_file = builtin_source_file;
-  mtlb_source_file = builtin_source_file;
+  pervasives_name = pervasives_name;
+  interface_source_files = builtin_interface_source_files;
 
   target_language = builtin_target_language;
-  target_language_source_file_suffix = target_suffix builtin_target_language;
+  target_language_source_file_suffix =
+     target_language_source_file_suffix builtin_target_language;
 
   window_width = 1920;
   window_height = 1200;
@@ -152,6 +135,20 @@ let conf = {
 }
 ;;
 
+let get_translator () = conf.translator;;
+let set_translator trans =
+  let trans =
+    match trans with
+    | "mdl" | "simulink" | "Simulink" -> T_mdl
+    | "mtlb" | "matlab" | "Matlab" -> T_mtlb
+    | "sime" | "simulink-expression" | "simulink-embedded-expression" -> T_sime
+    | trans ->
+      fatal_error (
+        Printf.sprintf "translatpr %S is unknown" trans
+      ) in
+  conf.translator <- trans
+;;
+
 let get_target_language () = conf.target_language;;
 let set_target_language lang =
   let lang =
@@ -168,7 +165,8 @@ let set_target_language lang =
         Printf.sprintf "target language %S is not (yet) supported" lang
       ) in
   conf.target_language <- lang;
-  conf.target_language_source_file_suffix <- target_suffix lang
+  conf.target_language_source_file_suffix <-
+    target_language_source_file_suffix lang
 ;;
 
 let get_interface_source_files () = conf.interface_source_files;;
@@ -210,32 +208,101 @@ let get_software_name () = conf.software_name;;
 let get_software_version () = conf.software_version;;
 let get_interface_version () = conf.interface_version;;
 
-let set_source_file fname =
-  conf.source_file <- fname;
-  let tgt_file = conf.target_file in
-  if fname = tgt_file && tgt_file <> "-" then
-    fatal_error
-      (Printf.sprintf "target file \"%s\" would overwrite source file \"%s\""
-         tgt_file fname)
+let get_source_file () =
+  match conf.source_file with
+  | None -> Path.builtin_source_file
+  | Some fname -> fname
 ;;
 
-let get_source_file () = conf.source_file;;
+let get_target_file () =
+  match conf.target_file with
+  | None -> Path.builtin_target_file
+  | Some fname -> fname
+;;
+
+let get_companion_source_file () =
+  match conf.companion_source_file with
+  | None -> Path.builtin_source_file
+  | Some fname -> fname
+;;
+
+let get_companion_target_file () =
+  match conf.companion_target_file with
+  | None -> Path.builtin_target_file
+  | Some fname -> fname
+;;
+
+let set_source_file fname =
+  match conf.source_file with
+  | Some src_name ->
+    fatal_error
+      (Printf.sprintf
+         "source file is already set to \"%s\";\
+        \n  could not set it again to \"%s\""
+            src_name fname)
+  | None ->
+    let tgt_file = get_target_file () in
+    if fname = tgt_file && tgt_file <> Path.builtin_target_file then
+      fatal_error
+        (Printf.sprintf "target file \"%s\" \
+           would overwrite source file \"%s\""
+           tgt_file fname) else
+    conf.source_file <- Some fname
+;;
 
 let set_target_file fname =
-  conf.target_file <- fname;
-  let src_file = conf.source_file in
-  if fname = src_file && src_file <> "-" then
+  match conf.target_file with
+  | Some tgt_name ->
     fatal_error
-      (Printf.sprintf "target file \"%s\" would overwrite source file \"%s\""
-         fname src_file)
+      (Printf.sprintf
+         "target file is already set to \"%s\";\
+        \n  could not set it again to \"%s\""
+            tgt_name fname)
+  | None ->
+    let src_file = get_source_file () in
+    if fname = src_file && src_file <> Path.builtin_source_file then
+      fatal_error
+        (Printf.sprintf "target file \"%s\" \
+           would overwrite source file \"%s\""
+           src_file fname) else
+    conf.target_file <- Some fname;
 ;;
-let get_target_file () = conf.target_file;;
 
-let set_matlab_source_file fname = conf.matlab_source_file <- fname;;
-let get_matlab_source_file () = conf.matlab_source_file;;
+let set_companion_source_file fname =
+  match conf.companion_source_file with
+  | Some src_name ->
+    fatal_error
+      (Printf.sprintf
+         "companion source file is already set to \"%s\";\
+        \n  could not set it again to \"%s\""
+            src_name fname)
+  | None ->
+    let tgt_file = get_companion_target_file () in
+    if fname = tgt_file && tgt_file <> Path.builtin_target_file then
+      fatal_error
+        (Printf.sprintf "target file \"%s\" \
+           would overwrite companion source file \"%s\""
+           tgt_file fname) else
+    conf.companion_source_file <- Some fname
+;;
 
-let set_mtlb_source_file fname = conf.mtlb_source_file <- fname;;
-let get_mtlb_source_file () = conf.mtlb_source_file;;
+let set_companion_target_file fname =
+  match conf.companion_target_file with
+  | Some tgt_name ->
+    fatal_error
+      (Printf.sprintf
+         "companion target file is already set to \"%s\";\
+        \n  could not set it again to \"%s\""
+            tgt_name fname)
+  | None ->
+    let src_file = get_companion_source_file () in
+    if fname = src_file && src_file <> Path.builtin_source_file then
+      fatal_error
+        (Printf.sprintf "companion target file \"%s\" \
+           would overwrite companion source file \"%s\""
+           src_file fname) else
+    conf.companion_target_file <- Some fname;
+;;
 
 let set_model_target_ident s = conf.model_target_ident <- s;;
 
@@ -266,99 +333,50 @@ let get_model_target_ident () = conf.model_target_ident;;
 
 let get_pervasives_name () = conf.pervasives_name;;
 
-let get_interface_source_file_suffix () =
-  conf.interface_source_file_suffix
-;;
-let get_interface_compiled_file_suffix () =
-  conf.interface_compiled_file_suffix
-;;
-let get_implementation_source_file_suffix () =
-  conf.implementation_source_file_suffix
-;;
-let get_matlab_source_file_suffix () =
-  conf.matlab_source_file_suffix
-;;
-let get_mtlb_source_file_suffix () =
-  conf.mtlb_source_file_suffix
-;;
-let get_simulink_expression_source_file_suffix () =
-  conf.simulink_expression_source_file_suffix
-;;
-let get_implementation_compiled_file_suffix () =
-  conf.implementation_compiled_file_suffix
-;;
-
-let get_target_language_source_file_suffix () =
-  conf.target_language_source_file_suffix
-;;
-
-(*
-let add_interface_source_suffix fname =
-  add_suffix fname (get_interface_source_file_suffix ())
-;;
-let add_interface_compiled_suffix fname =
-  add_suffix fname (get_interface_compiled_file_suffix ())
-;;
-*)
-
 let add_implementation_source_suffix fname =
-  add_suffix fname (get_implementation_source_file_suffix ())
+  add_suffix implementation_source_file_suffix fname
 ;;
 
-(*
-let add_implementation_compiled_suffix fname =
-  add_suffix fname (get_implementation_compiled_file_suffix ())
-;;
-*)
-let add_target_language_source_file_suffix fname =
-  add_suffix fname (get_target_language_source_file_suffix ())
+let add_target_language_source_file_suffix =
+  add_suffix conf.target_language_source_file_suffix
 ;;
 let add_implementation_translated_file_suffix =
   add_target_language_source_file_suffix
 ;;
-let add_matlab_translated_file_suffix =
-  add_target_language_source_file_suffix
-;;
+
 let add_mtlb_translated_file_suffix =
   add_target_language_source_file_suffix
 ;;
-let add_simulink_expression_translated_file_suffix =
+let add_sime_translated_file_suffix =
   add_target_language_source_file_suffix
 ;;
 
 let is_interface_source_file_name fname =
-  Filename.check_suffix fname (get_interface_source_file_suffix ())
+  Filename.check_suffix fname interface_source_file_suffix
 and is_implementation_source_file_name fname =
-  Filename.check_suffix fname (get_implementation_source_file_suffix ())
+  Filename.check_suffix fname implementation_source_file_suffix
 and is_matlab_source_file_name fname =
-  Filename.check_suffix fname (get_matlab_source_file_suffix ())
+  Filename.check_suffix fname matlab_source_file_suffix
 and is_mtlb_source_file_name fname =
-  Filename.check_suffix fname (get_mtlb_source_file_suffix ())
-and is_simulink_expression_source_file_name fname =
-  Filename.check_suffix fname (get_simulink_expression_source_file_suffix ())
+  Filename.check_suffix fname mtlb_source_file_suffix
+and is_sime_source_file_name fname =
+  Filename.check_suffix fname sime_source_file_suffix
 and is_implementation_compiled_file_name fname =
-  Filename.check_suffix fname (get_implementation_compiled_file_suffix ())
+  Filename.check_suffix fname implementation_compiled_file_suffix
 and is_interface_compiled_file_name fname =
-  Filename.check_suffix fname (get_interface_compiled_file_suffix ())
+  Filename.check_suffix fname interface_compiled_file_suffix
 ;;
 
 let interface_name fname =
   if is_interface_source_file_name fname then
-    Filename.chop_suffix fname (get_interface_source_file_suffix ()) else
+    Filename.chop_suffix fname interface_source_file_suffix else
   failwith (Printf.sprintf "%s is not a valid interface file name" fname)
 ;;
 
 let interface_source_file_name fname =
   if is_interface_source_file_name fname then Path.find fname else
-  Path.find (add_suffix fname (get_interface_source_file_suffix ()))
+  Path.find (add_suffix fname interface_source_file_suffix)
 ;;
-
-(*
-let interface_compiled_file_name fname =
-  if is_interface_compiled_file_name fname then Path.find fname else
-  Path.find (add_interface_compiled_suffix fname)
-;;
-*)
 
 let implementation_name fname =
   if is_implementation_source_file_name fname then
@@ -371,13 +389,6 @@ let implementation_source_file_name fname =
   Path.find (add_implementation_source_suffix fname)
 ;;
 
-(*
-let implementation_compiled_file_name fname =
-  if is_implementation_compiled_file_name fname then Path.find fname else
-  Path.find (add_implementation_compiled_suffix fname)
-;;
-*)
-
 let implementation_translated_file_name fname =
   if is_implementation_source_file_name fname then
     add_implementation_translated_file_suffix
@@ -388,23 +399,6 @@ let implementation_translated_file_name fname =
   failwith (Printf.sprintf "%s is not a valid implementation file name" fname)
 ;;
 
-let matlab_translated_file_name fname =
-  let target = get_target_file () in 
-  if target = "-" then 
-    let target1 = 
-      if is_matlab_source_file_name fname then
-        add_matlab_translated_file_suffix
-          (Filename.chop_suffix fname matlab_source_file_suffix) else
-        failwith (Printf.sprintf
-          "%s is not a valid matlab source file name" fname) in
-    if fname = target1 then 
-      fatal_error (Printf.sprintf
-        "target file \"%s\" would overwrite source file \"%s\""
-        target1 fname)
-    else target1
-  else target 
-;;
-
 let mtlb_translated_file_name fname =
   if is_mtlb_source_file_name fname then
     add_mtlb_translated_file_suffix
@@ -413,23 +407,23 @@ let mtlb_translated_file_name fname =
       "%s is not a valid mtlb source file name" fname)
 ;;
 
-let simulink_expression_translated_file_name fname =
-  if is_simulink_expression_source_file_name fname then
-    add_simulink_expression_translated_file_suffix
-      (Filename.chop_suffix fname simulink_expression_source_file_suffix) else
+let sime_translated_file_name fname =
+  if is_sime_source_file_name fname then
+    add_sime_translated_file_suffix
+      (Filename.chop_suffix fname sime_source_file_suffix) else
   failwith (Printf.sprintf "%s is not a valid simulink_expression source file name" fname)
 ;;
 
 let interface_compiled_file_name fname =
   add_suffix
-    (Filename.chop_suffix fname conf.interface_source_file_suffix)
-    conf.interface_compiled_file_suffix
+    (Filename.chop_suffix fname interface_source_file_suffix)
+    interface_compiled_file_suffix
 ;;
 
 let implementation_compiled_file_name fname =
   add_suffix
-    (Filename.chop_suffix fname conf.implementation_source_file_suffix)
-    conf.implementation_compiled_file_suffix
+    (Filename.chop_suffix fname implementation_source_file_suffix)
+    implementation_compiled_file_suffix
 ;;
 
 let report_error ppf = function

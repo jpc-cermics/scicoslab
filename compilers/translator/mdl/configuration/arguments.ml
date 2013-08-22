@@ -53,17 +53,30 @@ let parse_args () =
     ("-debug", Arg.Unit set_general_debug,
      ": trigger general debugging and parsing debugging");
     ("-c", Arg.String Configuration.set_source_file,
-     ": compile only the source file argument");
+     ": set the source file argument");
     ("-o", Arg.String Configuration.set_target_file,
-     ": compile to the target file argument");
+     ": set the target file result");
     ("-tl", Arg.String Configuration.set_target_language,
      "<lang>: translate compiled file to <lang> source file\
     \n  (default <lang> is scicoslab)");
     ("-target-language", Arg.String Configuration.set_target_language,
      "<lang>: translate compiled file to <lang> source file\
     \n  (default <lang> is scicoslab)");
-    ("-matlab-file", Arg.String Configuration.set_matlab_source_file,
-     "<lang>: set the MatLab source file companion of a MDL file");
+    ("-tr", Arg.String Configuration.set_translator,
+     "<lang>: translator used to compile the file argument\
+    \n  (default <translator> is mdl)");
+    ("-translator", Arg.String Configuration.set_translator,
+     "<lang>: translator used to compile the file argument\
+    \n  (default <translator> is mdl).\
+    \n  Available translators are:\
+    \n  - mdl (to translate simulink models to scicos),\
+    \n  - mtlb (to translate MatLab programs to NSP, ScicosLab, etc),\
+    \n  - sime (to translate Simulink embedded C-like expressions \
+    \n    to NSP, ScicosLab, etc.)");
+    ("-ccf", Arg.String Configuration.set_companion_source_file,
+     ": set the MatLab companion source file");
+    ("-ocf", Arg.String Configuration.set_companion_target_file,
+     ": set the Matlab companion target file");
     ("-v", Arg.Unit Configuration.set_verbose,
      ": set the verbose mode");
     ("-no-warnings", Arg.Unit Configuration.set_no_warnings,

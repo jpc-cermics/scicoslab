@@ -35,6 +35,9 @@ val get_pervasives_compiled_file_name : unit -> Mdl_configuration.interface_comp
 val get_target_language : unit -> Mdl_configuration.target_language;;
 val set_target_language : string -> unit;;
 
+val get_translator : unit -> Mdl_configuration.translator;;
+val set_translator : string -> unit;;
+
 val get_interface_source_files :
   unit -> Mdl_configuration.interface_source_file_name list
 ;;
@@ -59,14 +62,14 @@ val set_parsing_debug : unit -> unit;;
 val set_source_file : Path.file_name -> unit;;
 val get_source_file : unit -> Path.file_name;;
 
-val set_matlab_source_file : Path.file_name -> unit;;
-val get_matlab_source_file : unit -> Path.file_name;;
-
-val set_mtlb_source_file : Path.file_name -> unit;;
-val get_mtlb_source_file : unit -> Path.file_name;;
+val set_companion_source_file : Path.file_name -> unit;;
+val get_companion_source_file : unit -> Path.file_name;;
 
 val set_target_file : Path.file_name -> unit;;
 val get_target_file : unit -> Path.file_name;;
+
+val set_companion_target_file : Path.file_name -> unit;;
+val get_companion_target_file : unit -> Path.file_name;;
 
 val interface_name : Path.file_name -> Path.file_name;;
 
@@ -91,26 +94,22 @@ val implementation_translated_file_name :
   Mdl_configuration.implementation_translated_file_name
 ;;
 
-val matlab_translated_file_name :
-  Mdl_configuration.matlab_source_file_name ->
-  Mdl_configuration.matlab_translated_file_name
-;;
-
 val mtlb_translated_file_name :
   Mdl_configuration.mtlb_source_file_name ->
   Mdl_configuration.mtlb_translated_file_name
 ;;
 
-val simulink_expression_translated_file_name :
-  Mdl_configuration.simulink_expression_source_file_name ->
-  Mdl_configuration.simulink_expression_translated_file_name
+val sime_translated_file_name :
+  Mdl_configuration.sime_source_file_name ->
+  Mdl_configuration.sime_translated_file_name
 ;;
 
 val is_interface_source_file_name : Path.file_name -> bool;;
 val is_implementation_source_file_name : Path.file_name -> bool;;
 val is_matlab_source_file_name : Path.file_name -> bool;;
 val is_mtlb_source_file_name : Path.file_name -> bool;;
-val is_simulink_expression_source_file_name : Path.file_name -> bool;;
+val is_sime_source_file_name : Path.file_name -> bool;;
+
 val is_implementation_compiled_file_name : Path.file_name -> bool;;
 val is_interface_compiled_file_name : Path.file_name -> bool;;
 
@@ -149,17 +148,20 @@ val get_mean_block_bindings : unit -> Mdl_basics.natural;;
 val get_max_block_types : unit -> natural;;
 val get_mean_block_parameters : unit -> natural;;
 
-val get_interface_source_file_suffix : unit -> Path.file_suffix
+val interface_source_file_suffix : Path.file_suffix
 ;;
-val get_interface_compiled_file_suffix : unit -> Path.file_suffix
+val implementation_source_file_suffix : Path.file_suffix
 ;;
-val get_implementation_source_file_suffix : unit -> Path.file_suffix
+val matlab_source_file_suffix : Path.file_suffix
 ;;
-val get_matlab_source_file_suffix : unit -> Path.file_suffix
+val mtlb_source_file_suffix : Path.file_suffix
 ;;
-val get_mtlb_source_file_suffix : unit -> Path.file_suffix
+val sime_source_file_suffix : Path.file_suffix
 ;;
-val get_implementation_compiled_file_suffix : unit -> Path.file_suffix
+
+val interface_compiled_file_suffix : Path.file_suffix
+;;
+val implementation_compiled_file_suffix : Path.file_suffix
 ;;
 
 (*
