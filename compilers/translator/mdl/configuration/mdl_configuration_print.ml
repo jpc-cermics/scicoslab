@@ -64,8 +64,8 @@ let print_target_language ppf = function
   | Mdl_configuration.Matlab -> Format.fprintf ppf "%s" "Matlab"
   | Mdl_configuration.Mtlb -> Format.fprintf ppf "%s" "Mtlb"
   | Mdl_configuration.Hypermath -> Format.fprintf ppf "%s" "Hypermath"
-  | Mdl_configuration.Scicos_mbd -> Format.fprintf ppf "%s" "Scicos_mbd"
-  | Mdl_configuration.Simulink_mbd -> Format.fprintf ppf "%s" "Simulink_mbd"
+  | Mdl_configuration.E_scicos -> Format.fprintf ppf "%s" "E_scicos"
+  | Mdl_configuration.E_simulink -> Format.fprintf ppf "%s" "E_simulink"
 ;;
 
 let print_translator ppf = function
@@ -83,15 +83,13 @@ let print_configuration ppf = function
       Mdl_configuration.debug = b0;
       Mdl_configuration.warnings = b1;
       Mdl_configuration.init_path = p_t;
-      Mdl_configuration.translator = t;
+      Mdl_configuration.translator = t_o;
       Mdl_configuration.source_file = p_f_o;
       Mdl_configuration.companion_source_file = p_f_o0;
       Mdl_configuration.target_file = p_f_o1;
       Mdl_configuration.companion_target_file = p_f_o2;
-      Mdl_configuration.pervasives_name = i0;
-      Mdl_configuration.interface_source_files = p_f_l;
-      Mdl_configuration.target_language = t0;
-      Mdl_configuration.target_language_source_file_suffix = p_f;
+      Mdl_configuration.interface_names = i_l;
+      Mdl_configuration.target_language = t_o0;
       Mdl_configuration.window_width = n;
       Mdl_configuration.window_height = n0;
       Mdl_configuration.diagram_left_margin = n1;
@@ -121,7 +119,8 @@ let print_configuration ppf = function
     Format.fprintf ppf "%,@[<1>warnings =@ "; Lib_print.print_bool ppf b1;
     Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@[<1>init_path =@ ";
     Path_print.print_t ppf p_t; Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>translator =@ "; print_translator ppf t;
+    Format.fprintf ppf "%,@[<1>translator =@ ";
+    Lib_print.print_Option print_translator ppf t_o;
     Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>source_file =@ ";
     Lib_print.print_Option Path_print.print_file_name ppf p_f_o;
@@ -135,15 +134,12 @@ let print_configuration ppf = function
     Format.fprintf ppf "%,@[<1>companion_target_file =@ ";
     Lib_print.print_Option Path_print.print_file_name ppf p_f_o2;
     Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>pervasives_name =@ ";
-    print_interface_name ppf i0; Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>interface_source_files =@ ";
-    Lib_print.print_List Path_print.print_file_name ppf p_f_l;
+    Format.fprintf ppf "%,@[<1>interface_names =@ ";
+    Lib_print.print_List print_interface_name ppf i_l;
     Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>target_language =@ ";
-    print_target_language ppf t0; Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>target_language_source_file_suffix =@ ";
-    Path_print.print_file_suffix ppf p_f; Format.fprintf ppf "%,;@]@ ";
+    Lib_print.print_Option print_target_language ppf t_o0;
+    Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>window_width =@ "; print_natural ppf n;
     Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>window_height =@ "; print_natural ppf n0;

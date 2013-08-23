@@ -45,8 +45,8 @@ type target_language =
   | Matlab
   | Mtlb
   | Hypermath
-  | Scicos_mbd
-  | Simulink_mbd
+  | E_scicos
+  | E_simulink
 ;;
 
 type translator =
@@ -67,7 +67,7 @@ type configuration = {
 
   mutable init_path : Path.t;
 
-  mutable translator : translator;
+  mutable translator : translator option;
 
   mutable source_file : Path.file_name option;
   mutable companion_source_file : Path.file_name option;
@@ -75,20 +75,10 @@ type configuration = {
   mutable target_file : Path.file_name option;
   mutable companion_target_file : Path.file_name option;
 
-(*
-          interface_source_file_suffix : Path.file_suffix;
-          interface_compiled_file_suffix : Path.file_suffix;
+  mutable interface_names : interface_name list;
 
-          implementation_source_file_suffix : Path.file_suffix;
-          implementation_compiled_file_suffix : Path.file_suffix;
-*)
-
-          pervasives_name : interface_name;
-
-  mutable interface_source_files : Path.file_name list;
-
-  mutable target_language : target_language;
-  mutable target_language_source_file_suffix : Path.file_suffix;
+  mutable target_language : target_language option;
+(*  mutable target_language_source_file_suffix : Path.file_suffix;*)
 
   mutable window_width : natural;
   mutable window_height : natural;

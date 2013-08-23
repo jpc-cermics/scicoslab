@@ -96,6 +96,7 @@ let main do_file ppf =
   try
     Path.init (Configuration.get_init_path ());
     parse_args ();
+    Configuration.init ();
     let fname = get_source_file () in
     do_file ppf fname
   with
