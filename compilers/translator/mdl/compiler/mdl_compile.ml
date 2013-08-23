@@ -103,19 +103,19 @@ let translate_sime_source_file src_fname =
 
 let compile fname =
   if Configuration.is_interface_source_file_name fname
-  then compile_interface fname else
+    then compile_interface fname else
   if Configuration.is_implementation_source_file_name fname
-  then compile_implementation fname else
+    then compile_implementation fname else
   if Configuration.is_implementation_compiled_file_name fname
-  then translate_implementation_compiled_file fname else
+    then translate_implementation_compiled_file fname else
 
   if Configuration.is_mtlb_source_file_name fname
-  then translate_mtlb_source_file fname else
+    then translate_mtlb_source_file fname else
   if Configuration.is_sime_source_file_name fname
-  then translate_sime_source_file fname else
+    then translate_sime_source_file fname else
 
   if Configuration.is_matlab_source_file_name fname
-  then translate_matlab_source_file fname else
+    then write_companion_translated_source_file fname else
 
   Say.fatal_error
     (Printf.sprintf "do not know what to do with %S" fname)
