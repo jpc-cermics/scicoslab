@@ -15,25 +15,10 @@
 
 # $Id$
 
-Directory matrix_expression.
+Directory ebedded.
 
-- Parsing/lexing a simple language of mathematical expressions.
+- Parsing/lexing the C-like mathematical expressions embedded in MDL files.
 
-- Perform a simple treatment on abstract syntax trees; namely translating
-  some function expressions into simple algebraic counterparts (see module
-  Transl). Then the translated expressions are spliced into compile-time
-  known expressions and expressions that need dynamic evaluation.
-
-To compile it:
-
-make
-
-To clean it:
-
-make clean
-
-To run it:
-
-./polish -s "1 + 2"
-./polish -s "x + 3"
-./polish -s "sqrt (1) + 2"
+- Perform a simple treatment on abstract syntax trees; namely, it verifies
+  that all functions and operators are known and translates them to their
+  Scicos counterparts.
