@@ -23,6 +23,19 @@ and explicit_file_name = string
 and file_suffix = string
 ;;
 
+let builtin_source_file = "-";;
+let builtin_target_file = "-";;
+
+let check_suffix fname suff =
+  fname = builtin_source_file ||
+  Filename.check_suffix fname suff
+;;
+
+let add_suffix fname suff =
+  if fname = builtin_source_file then fname else
+  fname ^ suff
+;;
+
 type t = dir_name list;;
 (** A directory path is a list of directory names. *)
 
@@ -68,9 +81,6 @@ let kfind f fname =
   then kfind_in_path f (get ()) fname
   else f fname
 ;;
-
-let builtin_source_file = "-";;
-let builtin_target_file = "-";;
 
 let open_in fname =
   if fname = builtin_source_file then Pervasives.stdin else
