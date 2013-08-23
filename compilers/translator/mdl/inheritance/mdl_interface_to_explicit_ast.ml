@@ -17,6 +17,7 @@
    We treat here our interface semantics for MDL files, in particular the
    predefined pervasives list of blocks, as defined in file "pervasives.mdi".
 *)
+
 open Mdl_deep_ast;;
 open Mdl_basics_to_explicit_ast;;
 open Mdl_basics_explicit_ast;;
@@ -131,7 +132,6 @@ let enter_mdl_interface_source_file eibt_tbl fname =
   enter_explicit_block_interface eibt_tbl dbis;
 ;;
 
-
 let check_interface_version intf =
   let v = intf.ei_version in
   if not (v = Configuration.get_interface_version ()) then
@@ -145,7 +145,7 @@ let check_interface_version intf =
 ;;
 
 let read_interface_source_file fname =
-  let iname = Configuration.interface_name fname in
+  let iname = Configuration.mdl_interface_name fname in
   let intf = create_explicit_interface iname fname in
   let eibt_tbl = intf.ei_table in
   enter_mdl_interface_source_file eibt_tbl fname;
@@ -170,14 +170,13 @@ let enter_explicit_interface intf_tbl intf =
 ;;
 *******)
 
-let _save_compiled_interface_oc, load_compiled_interface_ic =
+let save_compiled_interface_oc, load_compiled_interface_ic =
   (fun oc (intf : explicit_interface) ->
    Marshal.to_channel oc intf []),
   (fun ic ->
    (Marshal.from_channel ic : explicit_interface))
 ;;
 
-(********
 let save_compiled_interface_file fname intf =
   let oc =
     try open_out fname with
@@ -188,7 +187,11 @@ let save_compiled_interface_file fname intf =
   save_compiled_interface_oc oc intf;
   close_out oc;
 ;;
-*********)
+
+let save_compiled_interface iname intf =
+  let fname = iname ^ Configuration.mdl_interface_compiled_file_suffix in
+  save_compiled_interface_file fname intf
+;;
 
 let load_compiled_interface_file fname =
   let ic =
@@ -204,7 +207,7 @@ let load_compiled_interface_file fname =
 ;;
 
 let load_compiled_interface iname =
-  let fname = iname ^ Configuration.interface_compiled_file_suffix in
+  let fname = iname ^ Configuration.mdl_interface_compiled_file_suffix in
   load_compiled_interface_file fname
 ;;
 
@@ -221,29 +224,32 @@ let load_source_interface_file fname =
 ;;
 
 let load_source_interface iname =
-  let fname = iname ^ Configuration.interface_source_file_suffix in
+  let fname = iname ^ Configuration.mdl_interface_source_file_suffix in
   load_source_interface_file fname
 ;;
 
 let load_interface iname =
-  try load_compiled_interface iname
-  with
-  | Failure _ -> load_source_interface iname
+  try load_compiled_interface iname with
+  | Failure _ ->
+    let intf = load_source_interface iname in
+    save_compiled_interface iname intf;
+    intf
 ;;
 
 let get_interfaces () =
-  let interface_files = Configuration.get_interface_source_files () in
-  List.map load_source_interface_file interface_files
+  let interface_names = Configuration.get_interface_names () in
+  List.map load_interface interface_names
 ;;
 
-let get_pervasives_interface () =
-  let pervasives_iname = Configuration.get_pervasives_name () in
+(*let get_pervasives_interface () =
+  let pervasives_iname = Configuration.get_mdl_pervasives_interface_name () in
   load_interface pervasives_iname
 ;;
+*)
 
 let interface_to_explicit_ast (Deep_block_interfaces dis) =
   let fname = Configuration.get_source_file () in
-  let iname = Configuration.interface_name fname in
+  let iname = Configuration.mdl_interface_name fname in
   let explicit_interface =
     create_explicit_interface iname fname in
   let eibt_tbl = explicit_interface.ei_table in
