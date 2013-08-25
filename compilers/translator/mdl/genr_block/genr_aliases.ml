@@ -232,8 +232,8 @@ add_scicos_translation
   (simulink_block_type Inport)
   [
     (Scicos_arg "prt", Simulink_arg "Port");
-    (Scicos_arg "otsz", Scicos_value (Ss "-1"));
-    (Scicos_arg "ot", Scicos_value (Ss "-1"));
+    (Scicos_arg "otsz", Simulink_arg "PortDimensions");
+    (Scicos_arg "ot", Simulink_arg_out_data_type);
   ]
   []
 ;;
