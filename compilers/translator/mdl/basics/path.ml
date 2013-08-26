@@ -36,6 +36,14 @@ let add_suffix fname suff =
   fname ^ suff
 ;;
 
+let suffix fname =
+  try
+    let pos = String.rindex fname '.' in
+    String.sub fname pos (String.length fname - pos)
+  with
+  | Not_found -> ""
+;;
+
 type t = dir_name list;;
 (** A directory path is a list of directory names. *)
 

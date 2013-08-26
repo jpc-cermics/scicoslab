@@ -32,6 +32,7 @@ and file_suffix = string;;
 (** The name of a file, the name of a directory, and the explicit name of a
     file. *)
 
+val suffix : file_name -> file_suffix;;
 val check_suffix : file_name -> file_suffix -> bool;;
 val add_suffix : file_name -> file_suffix -> file_name;;
 
