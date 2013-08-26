@@ -21,7 +21,7 @@ include $(ROOT_DIR)/config/Config.mk
 MATLAB=matlab
 MATLAB_GENERATOR=exportall.m
 
-GENERATED_BUILTIN_FILES=mdl_pervasives.mdi
+GENERATED_BUILTIN_FILES=mdl_pervasives.mdli
 
 SUB_DIRS=
 
