@@ -20,7 +20,7 @@ include $(ROOT_DIR)/config/Config.mk
 include $(MAIN_DIR)/Objs.mk
 
 TEST_DATA_DIR=$(MAIN_DIR)/test_data
-MDI_LIST=$(TEST_DATA_DIR)/mdi_list
+MDLI_LIST=$(TEST_DATA_DIR)/mdli_list
 MDL_LIST=$(TEST_DATA_DIR)/mdl_list
 
 MDL_FILES=$(MDI_LIST) $(MDL_LIST)

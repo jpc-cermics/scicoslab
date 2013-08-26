@@ -1,4 +1,4 @@
-interface_file_name='mdl_pervasives.mdi';
+interface_file_name='mdl_pervasives.mdli';
 interface_keyword='BlockInterfaces';
 
 builtin_source_type='Simulink';

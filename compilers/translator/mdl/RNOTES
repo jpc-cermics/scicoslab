@@ -58,7 +58,7 @@ but it was a good test for the translation of masking--try forexample the kalman
  parameters that must be defined in Matlab before).
 
 Normally a lot of models should pass the translator. The ones that will not pass contain
-1- unknown block types (not defined in MDL/simulinkslib/pervasive.mdi).
+1- unknown block types (not defined in MDL/simulinkslib/mdl_pervasives.mdli).
    Unfortunately some of our test examples use fancy libraries such as powerlib not in pervasive
 
 2- implicit links: links of type "connection". I have not had the time to parse those yet.

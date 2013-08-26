@@ -476,13 +476,13 @@ let mk_block_type_from_string_spec loc = function
 %%
 
 mdl_file:
-  | mdi_file_interface { $1 }
+  | mdli_file_interface { $1 }
   | mdl_file_implementation { $1 }
 ;
 
 /** Section model interface **/
 
-mdi_file_interface:
+mdli_file_interface:
   interface_section EOF { Interface $1}
 ;
 

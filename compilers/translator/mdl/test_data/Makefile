@@ -17,7 +17,7 @@ ROOT_DIR=../../../..
 MAIN_DIR=..
 
 include $(ROOT_DIR)/config/Config.mk
-include .mdi_list
+include .mdli_list
 include .mdl_explicit_list
 include .simulink_mbd_list
 include .mtlb_list
@@ -75,14 +75,14 @@ Solver_MTLB_OBJS=$(Solver_MTLB_SRC_FILES:.mtlb=.sci) $(Solver_MTLB_SRC_FILES:.mt
 statistics_MTLB_OBJS=$(statistics_MTLB_SRC_FILES:.mtlb=.sci) $(statistics_MTLB_SRC_FILES:.mtlb=.nsp) $(statistics_MTLB_SRC_FILES:.mtlb=.m)
 time_MTLB_OBJS=$(time_MTLB_SRC_FILES:.mtlb=.sci) $(time_MTLB_SRC_FILES:.mtlb=.nsp) $(time_MTLB_SRC_FILES:.mtlb=.m)
 
-INCLUDE_FILES=mdi_list mdl_explicit_list simulink_mbd_list mtlb_list depend
+INCLUDE_FILES=mdli_list mdl_explicit_list simulink_mbd_list mtlb_list depend
 
 .PHONY: all byt bin
 .PHONY: compile
 .PHONY: compile-mdl-explicit compile-simport compile-extras compile-P compile-NCS
 .PHONY: compile-simulink_mbd compile-mtlb
 .PHONY: compile-simulink_mbd
-.PHONY: mdi_list mdl_explicit_list simulink_mbd_list mtlb_list
+.PHONY: mdli_list mdl_explicit_list simulink_mbd_list mtlb_list
 
 all: byt bin
 
@@ -156,7 +156,7 @@ info:
 
 
 .SUFFIXES:
-.SUFFIXES: .mdl .mdlo .mtlb .m  .oct .sci .nsp .hml .cosf
+.SUFFIXES: .mdl .mdlo .mtlb .m .oct .sci .nsp .hml .cosf
 .SUFFIXES: .sime .cose
 
 .mdl.mdlo:
@@ -190,12 +190,12 @@ info:
 .sime.cose:
 	$(SIMPORT) $(SIMPORT_FLAGS) -target-language scicos-expression $<
 
-source_lists: mdi_list mdl_explicit_list simulink_mbd_list mtlb_list
+source_lists: mdli_list mdl_explicit_list simulink_mbd_list mtlb_list
 
-mdi_list:
+mdli_list:
 	@$(RM) .$@ && $(TOUCH) .$@ && \
 	echo "MDL_INTERFACE_FILES=\\" > .$@ && \
-	for file in `ls *.mdi`; do \
+	for file in `ls *.mdli`; do \
 	  echo " $${file}\\" >> .$@; \
 	done; \
 	echo >> .$@
