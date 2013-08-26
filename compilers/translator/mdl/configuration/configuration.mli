@@ -35,8 +35,12 @@ val get_pervasives_compiled_file_name : unit -> Mdl_configuration.interface_comp
 val get_target_language : unit -> Mdl_configuration.target_language;;
 val set_target_language : string -> unit;;
 
-val translator_of_source_file_suffix : Path.file_suffix -> Mdl_configuration.translator;;
-val target_file_suffix_of_translator : Mdl_configuration.translator -> Path.file_suffix;;
+val translator_of_source_file_suffix :
+  Path.file_suffix -> Mdl_configuration.translator option
+;;
+val target_file_suffix_of_translator :
+ Mdl_configuration.translator -> Path.file_suffix
+;;
 
 val get_translator : unit -> Mdl_configuration.translator;;
 val set_translator : string -> unit;;
@@ -168,7 +172,7 @@ val mdl_interface_compiled_file_suffix : Path.file_suffix
 val mdl_implementation_compiled_file_suffix : Path.file_suffix
 ;;
 
-val init : unit -> unit;;
+val init_and_check : unit -> unit;;
 
 (*
  Local Variables:

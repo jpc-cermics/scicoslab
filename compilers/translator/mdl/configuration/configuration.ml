@@ -40,11 +40,12 @@ and scicos_mbd_source_file_suffix = ".smb"
 and sime_source_file_suffix = ".sime"
 ;;
 
-let mdl_interface_source_file_suffix = ".mdi"
-and mdl_interface_compiled_file_suffix = ".mdio"
+let mdl_interface_source_file_suffix = ".mdli"
+and mdl_interface_compiled_file_suffix = ".mdlio"
+
 and mdl_implementation_source_file_suffix = ".mdl"
-and mdl_companion_source_file_suffix = matlab_source_file_suffix
 and mdl_implementation_compiled_file_suffix = ".mdlo"
+and mdl_companion_source_file_suffix = matlab_source_file_suffix
 ;;
 
 let sime_translated_file_suffix = scicos_mbd_source_file_suffix;;
@@ -186,16 +187,6 @@ let string_of_translator = function
   | T_sime -> "sime"
 ;;
 
-let translator_of_source_file_suffix = function
-  | ".mdl" | ".mli" | ".mdlo" | ".mlio" -> T_mdl
-  | ".mtlb" | ".m" | ".oct" -> T_mtlb
-  | "sime" -> T_sime
-  | suffix ->
-    fatal_error (
-      Printf.sprintf "no translator defined for suffix %S" suffix
-    )
-;;
-
 let set_translator trans =
   match conf.translator with
   | Some tr ->
@@ -207,6 +198,55 @@ let set_translator trans =
   | None ->
     let tr = translator_of_string trans in
     conf.translator <- Some tr
+;;
+
+let translator_of_source_file_suffix = function
+  | ".mdl" | ".mdli" | ".mdlo" -> Some T_mdl
+  | ".mtlb" | ".m" -> Some T_mtlb
+  | ".sime" -> Some T_sime
+  | _ -> None
+;;
+
+let translator_of_target_file_suffix = function
+  | ".sci" | ".nsp" | ".hml" | ".mdlo" | ".mdlio" -> Some T_mdl
+  | ".m" | ".oct" -> Some T_mtlb
+  | ".cose" -> Some T_sime
+  | _ -> None
+;;
+
+let translator_of_companion_file_suffix = function
+  | ".m" -> Some T_mtlb
+  | _ -> None
+;;
+
+let lift_to_option f = function
+  | None -> None
+  | Some x -> f x
+;;
+
+let translator_of_source_file_name fname =
+  translator_of_source_file_suffix (Path.suffix fname)
+;;
+
+let translator_of_target_file_name fname =
+  translator_of_target_file_suffix (Path.suffix fname)
+;;
+
+let translator_of_companion_file_name fname =
+  translator_of_companion_file_suffix (Path.suffix fname)
+;;
+
+(*
+let translator_of_source_file =
+  lift_to_option translator_of_source_file_name
+;;
+
+let translator_of_target_file =
+  lift_to_option translator_of_target_file_name
+;;
+*)
+let translator_of_companion_file =
+  lift_to_option translator_of_companion_file_name
 ;;
 
 let get_target_language () =
@@ -600,7 +640,7 @@ let check_mdl_src_tgt_files sf tf =
       ) else () else
   fatal_error (Printf.sprintf
     "%s is not a valid simport source file; its suffix should be one of %s"
-    sf ".mdl, .mdi, .mdlo, or .m"
+    sf ".mdl, .mdli, .mdlo, or .m"
     )
 ;;
 
@@ -626,7 +666,49 @@ let fill_mtlb_src_tgt_files _sf _tf = ()
 let fill_sime_src_tgt_files _sf _tf = ()
 ;;
 
-let init () =
+let check_and_fill_translator () =
+  let set_translation_option opt =
+    match conf.translator with
+    | None -> conf.translator <- opt
+    | Some _ -> assert false in
+
+  match conf.translator with
+  | None ->
+    let tr =
+      (match conf.source_file, conf.target_file with
+       | None, None -> translator_of_companion_file conf.companion_source_file
+       | None, Some tgt_name ->
+         (match translator_of_target_file_name tgt_name with
+          | None -> translator_of_companion_file conf.companion_source_file
+          | Some _ as tr -> tr
+         )
+       | Some src_name, None ->
+         (match translator_of_source_file_name src_name with
+          | None -> translator_of_companion_file conf.companion_source_file
+          | Some _ as tr -> tr
+         )
+       | Some src_name, Some tgt_name ->
+         (match translator_of_source_file_name src_name with
+          | None ->
+            (match translator_of_target_file_name tgt_name with
+             | None -> translator_of_companion_file conf.companion_source_file
+             | Some _ as tr -> tr
+            )
+          | Some tr_src as tr ->
+            (match translator_of_target_file_name tgt_name with
+             | None -> translator_of_companion_file conf.companion_source_file
+             | Some tr_tgt ->
+               if tr_src = tr_tgt then tr else
+               translator_of_companion_file conf.companion_source_file)
+         )
+      ) in
+    set_translation_option tr
+  | Some _tr -> ()
+;;
+
+let init_and_check () =
+  check_and_fill_translator ();
+
   let tr = get_translator ()
   and sf = get_source_file ()
   and tf = get_target_file ()
