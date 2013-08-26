@@ -13,8 +13,6 @@
 
 (* $Id$ *)
 
-open Configuration;;
-
 let get_usage () =
   let soft = Configuration.get_software_name () in
   Printf.sprintf
@@ -96,8 +94,8 @@ let main do_file ppf =
   try
     Path.init (Configuration.get_init_path ());
     parse_args ();
-    Configuration.init ();
-    let fname = get_source_file () in
+    Configuration.init_and_check ();
+    let fname = Configuration.get_source_file () in
     do_file ppf fname
   with
   | Configuration.Error err ->
