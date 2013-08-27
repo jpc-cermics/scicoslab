@@ -15,7 +15,7 @@
 
 (* From deep syntax to completely explicit inherited tree:
    We treat here our interface semantics for MDL files, in particular the
-   predefined pervasives list of blocks, as defined in file "pervasives.mdi".
+   predefined pervasives list of blocks, as defined in file "pervasives.mdli".
 *)
 
 open Mdl_deep_ast;;
@@ -145,6 +145,7 @@ let check_interface_version intf =
 ;;
 
 let read_interface_source_file fname =
+  Say.debug (Printf.sprintf "read_interface_source_file %s" fname);
   let iname = Configuration.mdl_interface_name fname in
   let intf = create_explicit_interface iname fname in
   let eibt_tbl = intf.ei_table in
@@ -194,6 +195,7 @@ let save_compiled_interface iname intf =
 ;;
 
 let load_compiled_interface_file fname =
+  Say.debug (Printf.sprintf "load_compiled_interface_file %s" fname);
   let ic =
     try Path.open_in fname with
     | Sys_error s ->
@@ -206,12 +208,8 @@ let load_compiled_interface_file fname =
   intf
 ;;
 
-let load_compiled_interface iname =
-  let fname = Path.add_suffix iname Configuration.mdl_interface_compiled_file_suffix in
-  load_compiled_interface_file fname
-;;
-
 let load_source_interface_file fname =
+  Say.debug (Printf.sprintf "load_source_interface_file %s" fname);
   let f =
     try Path.find fname with
     | Sys_error s ->
@@ -223,20 +221,22 @@ let load_source_interface_file fname =
   intf
 ;;
 
-let load_source_interface iname =
-  let fname = Path.add_suffix iname Configuration.mdl_interface_source_file_suffix in
-  load_source_interface_file fname
-;;
-
 let load_interface iname =
-  try load_compiled_interface iname with
-  | Failure _ ->
-    let intf = load_source_interface iname in
+  Say.debug (Printf.sprintf "load_interface %s" iname);
+  let fname = Path.add_suffix iname Configuration.mdl_interface_compiled_file_suffix in
+  if Path.exists fname then load_compiled_interface_file fname else
+  let fname = Path.add_suffix iname Configuration.mdl_interface_source_file_suffix in
+  if Path.exists fname then
+    let intf = load_source_interface_file fname in
     save_compiled_interface iname intf;
     intf
+  else
+    explicit_error
+      (Printf.sprintf
+         "load_interface: interface %s was not found." iname)
 ;;
 
-let get_interfaces () =
+let load_interfaces () =
   let interface_names = Configuration.get_interface_names () in
   List.map load_interface interface_names
 ;;

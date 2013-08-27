@@ -89,14 +89,12 @@ let string_of_language = function
   | E_simulink -> "E-simulink"
 ;;
 
-let mdl_pervasives_name = "mdl_pervasives";;
-
-(*
-let mdl_pervasives_interface_source_file_name =
-  Path.add_suffix mdl_interface_source_file_suffix mdl_pervasives_name
+let mdl_pervasives_interface_name = "mdl_pervasives";;
+(*let mdl_pervasives_interface_source_file_name =
+  Path.add_suffix mdl_pervasives_name mdl_interface_source_file_suffix
 ;;
 let mdl_pervasives_interface_compiled_file_name =
-  Path.add_suffix mdl_interface_compiled_file_suffix mdl_pervasives_name
+  Path.add_suffix mdl_pervasives_name mdl_interface_compiled_file_suffix
 ;;
 *)
 
@@ -262,13 +260,13 @@ let set_target_language lang =
   conf.target_language <- Some (language_of_string lang)
 ;;
 
-let get_interface_names () = conf.interface_names;;
+let get_interface_names () = List.rev conf.interface_names;;
 let add_interface_name iname =
   conf.interface_names <- iname :: conf.interface_names
 ;;
 
 let add_mdl_pervasives_interface_name () =
-  add_interface_name mdl_pervasives_name
+  add_interface_name mdl_pervasives_interface_name
 ;;
 
 let get_init_path () = conf.init_path;;
@@ -710,6 +708,8 @@ let check_and_fill_translator () =
 ;;
 
 let init_and_check () =
+  add_mdl_pervasives_interface_name ();
+
   check_and_fill_translator ();
 
   let tr = get_translator ()

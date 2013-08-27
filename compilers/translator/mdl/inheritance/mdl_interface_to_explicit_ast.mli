@@ -13,7 +13,7 @@
 
 (* $Id$ *)
 
-val get_interfaces : unit ->
+val load_interfaces : unit ->
   Mdl_interface_explicit_ast.explicit_interfaces
 ;;
 
