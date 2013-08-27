@@ -20,18 +20,18 @@ exception Empty;;
 type file_name = string
 and dir_name = string
 and explicit_file_name = string
-and file_suffix = string
+and file_suffix = Suffix of string
 ;;
 
 let builtin_source_file = "-";;
 let builtin_target_file = "-";;
 
-let check_suffix fname suff =
+let check_suffix fname (Suffix suff) =
   fname = builtin_source_file ||
   Filename.check_suffix fname suff
 ;;
 
-let add_suffix fname suff =
+let add_suffix fname (Suffix suff) =
   if fname = builtin_source_file then fname else
   fname ^ suff
 ;;
@@ -39,10 +39,18 @@ let add_suffix fname suff =
 let suffix fname =
   try
     let pos = String.rindex fname '.' in
-    String.sub fname pos (String.length fname - pos)
+    Suffix (String.sub fname pos (String.length fname - pos))
   with
-  | Not_found -> ""
+  | Not_found -> Suffix ""
 ;;
+
+let chop_suffix fname (Suffix suff) =
+  if Filename.check_suffix fname suff
+  then Filename.chop_suffix fname suff
+  else fname
+;;
+
+let string_of_suffix (Suffix suff) = suff;;
 
 type t = dir_name list;;
 (** A directory path is a list of directory names. *)

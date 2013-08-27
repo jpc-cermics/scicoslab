@@ -28,13 +28,15 @@ exception Empty;;
 type file_name = string
 and dir_name = string
 and explicit_file_name = string
-and file_suffix = string;;
+and file_suffix = | Suffix of string;;
 (** The name of a file, the name of a directory, and the explicit name of a
     file. *)
 
 val suffix : file_name -> file_suffix;;
 val check_suffix : file_name -> file_suffix -> bool;;
 val add_suffix : file_name -> file_suffix -> file_name;;
+val chop_suffix : file_name -> file_suffix -> file_name;;
+val string_of_suffix : file_suffix -> string;;
 
 type t = dir_name list;;
 (** A directory path is a list of directory names. *)
