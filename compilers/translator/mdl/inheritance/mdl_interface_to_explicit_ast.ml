@@ -118,7 +118,7 @@ let create_explicit_interface iname fname =
 ;;
 
 let read_mdl_interface_source_file fname =
-  Configuration.set_source_file fname;
+(*  Configuration.set_source_file fname;*)
   let dast = Mdl_to_deep_ast.read_mdl_file fname in
   match dast with
   | Deep_interface (Deep_block_interfaces dbis) -> dbis
@@ -189,7 +189,7 @@ let save_compiled_interface_file fname intf =
 ;;
 
 let save_compiled_interface iname intf =
-  let fname = iname ^ Configuration.mdl_interface_compiled_file_suffix in
+  let fname = Path.add_suffix iname Configuration.mdl_interface_compiled_file_suffix in
   save_compiled_interface_file fname intf
 ;;
 
@@ -207,7 +207,7 @@ let load_compiled_interface_file fname =
 ;;
 
 let load_compiled_interface iname =
-  let fname = iname ^ Configuration.mdl_interface_compiled_file_suffix in
+  let fname = Path.add_suffix iname Configuration.mdl_interface_compiled_file_suffix in
   load_compiled_interface_file fname
 ;;
 
@@ -224,7 +224,7 @@ let load_source_interface_file fname =
 ;;
 
 let load_source_interface iname =
-  let fname = iname ^ Configuration.mdl_interface_source_file_suffix in
+  let fname = Path.add_suffix iname Configuration.mdl_interface_source_file_suffix in
   load_source_interface_file fname
 ;;
 
