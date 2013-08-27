@@ -30,21 +30,23 @@ let mdl_translator_name = "simport";;
 let mdl_translator_version = "0.1.0";;
 let mdl_interface_version = "1.0.0";;
 
-let nsp_source_file_suffix = ".nsp"
-and scicoslab_source_file_suffix = ".sci"
-and matlab_source_file_suffix = ".m"
-and mtlb_source_file_suffix = ".mtlb"
-and octave_source_file_suffix = ".oct"
-and hypermath_source_file_suffix = ".hml"
-and scicos_mbd_source_file_suffix = ".smb"
-and sime_source_file_suffix = ".sime"
+open Path;;
+
+let nsp_source_file_suffix = Path.Suffix ".nsp"
+and scicoslab_source_file_suffix = Suffix ".sci"
+and matlab_source_file_suffix = Suffix ".m"
+and mtlb_source_file_suffix = Suffix ".mtlb"
+and octave_source_file_suffix = Suffix ".oct"
+and hypermath_source_file_suffix = Suffix ".hml"
+and scicos_mbd_source_file_suffix = Suffix ".smb"
+and sime_source_file_suffix = Suffix ".sime"
 ;;
 
-let mdl_interface_source_file_suffix = ".mdli"
-and mdl_interface_compiled_file_suffix = ".mdlio"
+let mdl_interface_source_file_suffix = Suffix ".mdli"
+and mdl_interface_compiled_file_suffix = Suffix ".mdlio"
 
-and mdl_implementation_source_file_suffix = ".mdl"
-and mdl_implementation_compiled_file_suffix = ".mdlo"
+and mdl_implementation_source_file_suffix = Suffix ".mdl"
+and mdl_implementation_compiled_file_suffix = Suffix ".mdlo"
 and mdl_companion_source_file_suffix = matlab_source_file_suffix
 ;;
 
@@ -201,22 +203,23 @@ let set_translator trans =
 ;;
 
 let translator_of_source_file_suffix = function
-  | ".mdl" | ".mdli" | ".mdlo" -> Some T_mdl
-  | ".mtlb" | ".m" -> Some T_mtlb
-  | ".sime" -> Some T_sime
-  | _ -> None
+  | Suffix ".mdl" | Suffix ".mdli" | Suffix ".mdlo" -> Some T_mdl
+  | Suffix ".mtlb" | Suffix ".m" -> Some T_mtlb
+  | Suffix ".sime" -> Some T_sime
+  | Suffix _ -> None
 ;;
 
 let translator_of_target_file_suffix = function
-  | ".sci" | ".nsp" | ".hml" | ".mdlo" | ".mdlio" -> Some T_mdl
-  | ".m" | ".oct" -> Some T_mtlb
-  | ".cose" -> Some T_sime
-  | _ -> None
+  | Suffix ".sci" | Suffix ".nsp" | Suffix ".hml"
+  | Suffix ".mdlo" | Suffix ".mdlio" -> Some T_mdl
+  | Suffix ".m" | Suffix ".oct" -> Some T_mtlb
+  | Suffix ".cose" -> Some T_sime
+  | Suffix _ -> None
 ;;
 
 let translator_of_companion_file_suffix = function
-  | ".m" -> Some T_mtlb
-  | _ -> None
+  | Suffix ".m" -> Some T_mtlb
+  | Suffix _ -> None
 ;;
 
 let lift_to_option f = function
@@ -428,7 +431,7 @@ let get_model_target_ident () = conf.model_target_ident;;
 let add_source_file_suffix_of_target_language fname =
   let target_suffix =
     source_file_suffix_of_language (get_target_language ()) in
-  Path.add_suffix target_suffix fname
+  Path.add_suffix fname target_suffix
 ;;
 
 (*let add_mdl_implementation_source_suffix fname =
@@ -488,13 +491,13 @@ and is_mtlb_translated_file_name fname =
 
 let mdl_interface_name fname =
   if is_mdl_interface_source_file_name fname then
-    Filename.chop_suffix fname mdl_interface_source_file_suffix else
+    Path.chop_suffix fname mdl_interface_source_file_suffix else
   failwith (Printf.sprintf "%s is not a valid MDL interface file name" fname)
 ;;
 
 let mdl_implementation_name fname =
   if is_mdl_implementation_source_file_name fname then
-    Filename.chop_suffix fname mdl_implementation_source_file_suffix else
+    Path.chop_suffix fname mdl_implementation_source_file_suffix else
   failwith (Printf.sprintf "%s is not a valid MDL implementation file name" fname)
 ;;
 
@@ -515,9 +518,9 @@ let mdl_implementation_source_file_name fname =
 let mdl_implementation_translated_file_name fname =
   let translated_file_name =
     if is_mdl_implementation_source_file_name fname then
-      Filename.chop_suffix fname mdl_implementation_source_file_suffix else
+      Path.chop_suffix fname mdl_implementation_source_file_suffix else
     if is_mdl_implementation_compiled_file_name fname then
-      Filename.chop_suffix fname mdl_implementation_compiled_file_suffix else
+      Path.chop_suffix fname mdl_implementation_compiled_file_suffix else
     failwith (Printf.sprintf
       "%s is not a valid MDL implementation file name" fname) in
   add_source_file_suffix_of_target_language translated_file_name
@@ -526,35 +529,35 @@ let mdl_implementation_translated_file_name fname =
 let mtlb_translated_file_name fname =
   let translated_file_name =
     if is_mtlb_source_file_name fname then
-      Filename.chop_suffix fname mtlb_source_file_suffix else
+      Path.chop_suffix fname mtlb_source_file_suffix else
     failwith (Printf.sprintf
       "%s is not a valid mtlb source file name" fname) in
   add_source_file_suffix_of_target_language translated_file_name
 ;;
 
 let target_file_suffix_of_translator = function
-  | T_mdl -> "mdl"
-  | T_mtlb -> "mtlb"
+  | T_mdl -> Suffix "mdl"
+  | T_mtlb -> Suffix "mtlb"
   | T_sime -> sime_translated_file_suffix
 ;;
 
 let sime_translated_file_name fname =
   let translated_file_name =
     if is_sime_source_file_name fname then
-      Filename.chop_suffix fname sime_source_file_suffix else
+      Path.chop_suffix fname sime_source_file_suffix else
     failwith (Printf.sprintf
       "%s is not a valid simulink_expression source file name" fname) in
-  Path.add_suffix sime_translated_file_suffix translated_file_name
+  Path.add_suffix translated_file_name sime_translated_file_suffix
 ;;
 
 let mdl_interface_compiled_file_name fname =
   let translated_file_name = mdl_interface_name fname in
-  Path.add_suffix mdl_interface_compiled_file_suffix translated_file_name
+  Path.add_suffix translated_file_name mdl_interface_compiled_file_suffix
 ;;
 
 let mdl_implementation_compiled_file_name fname =
   let translated_file_name = mdl_implementation_name fname in
-  Path.add_suffix mdl_implementation_compiled_file_suffix translated_file_name
+  Path.add_suffix translated_file_name mdl_implementation_compiled_file_suffix
 ;;
 
 (* Consistency tests. *)
@@ -613,12 +616,12 @@ let check_sime_src_tgt_files sf tf =
   if not (is_sime_source_file_name sf) then
     fatal_error (Printf.sprintf
       "sime target file should have suffix %s"
-      sime_source_file_suffix
+      (string_of_suffix sime_source_file_suffix)
     ) else
   if not (is_sime_translated_file_name tf) then
     fatal_error (Printf.sprintf
       "sime source file should have suffix %s"
-      sime_source_file_suffix
+      (string_of_suffix sime_source_file_suffix)
     )
 ;;
 
@@ -627,7 +630,7 @@ let check_mdl_src_tgt_files sf tf =
     if not (is_mdl_interface_compiled_file_name tf) then
       fatal_error (Printf.sprintf
         "mdl compiled interface file should have suffix %s"
-        mdl_interface_compiled_file_suffix
+        (string_of_suffix mdl_interface_compiled_file_suffix)
       ) else () else
   if is_mdl_implementation_source_file_name sf ||
      is_mdl_implementation_compiled_file_name sf ||
@@ -636,7 +639,7 @@ let check_mdl_src_tgt_files sf tf =
       fatal_error (Printf.sprintf
         "%s is not a valid mdl compiled implementation file name;\
        \n it should have suffix %s"
-       tf  mdl_implementation_compiled_file_suffix
+       tf  (string_of_suffix mdl_implementation_compiled_file_suffix)
       ) else () else
   fatal_error (Printf.sprintf
     "%s is not a valid simport source file; its suffix should be one of %s"
