@@ -42,14 +42,14 @@ let write_implementation_compiled_file, read_implementation_compiled_file =
 
 let compile_interface fname =
   let tbl = Mdl_to_explicit_ast.read_mdl_file fname in
-  let cfname = Configuration.interface_compiled_file_name fname in
+  let cfname = Configuration.mdl_interface_compiled_file_name fname in
   write_interface_compiled_file cfname tbl
 ;;
 
 (** From MDL implementation file to compiled implementation file. *)
 let compile_implementation fname =
   let code = Mdl_to_code.read_mdl_file fname in
-  let cfname = Configuration.implementation_compiled_file_name fname in
+  let cfname = Configuration.mdl_implementation_compiled_file_name fname in
   write_implementation_compiled_file cfname code
 ;;
 
@@ -64,7 +64,7 @@ let write_translated_source_file =
 
 let translate_implementation_compiled_file fname =
   let code = read_implementation_compiled_file fname in
-  let tname = Configuration.implementation_translated_file_name fname in
+  let tname = Configuration.mdl_implementation_translated_file_name fname in
   write_translated_source_file tname code
 ;;
 
@@ -101,24 +101,24 @@ let translate_sime_source_file src_fname =
   write_sime_translated_source_file cfname src_fname
 ;;
 
-let compile fname =
-  if Configuration.is_interface_source_file_name fname
-    then compile_interface fname else
-  if Configuration.is_implementation_source_file_name fname
-    then compile_implementation fname else
-  if Configuration.is_implementation_compiled_file_name fname
-    then translate_implementation_compiled_file fname else
+let compile src_fname =
+  if Configuration.is_mdl_interface_source_file_name src_fname
+    then compile_interface src_fname else
+  if Configuration.is_mdl_implementation_source_file_name src_fname
+    then compile_implementation src_fname else
+  if Configuration.is_mdl_implementation_compiled_file_name src_fname
+    then translate_implementation_compiled_file src_fname else
 
-  if Configuration.is_mtlb_source_file_name fname
-    then translate_mtlb_source_file fname else
-  if Configuration.is_sime_source_file_name fname
-    then translate_sime_source_file fname else
+  if Configuration.is_mtlb_source_file_name src_fname
+    then translate_mtlb_source_file src_fname else
+  if Configuration.is_sime_source_file_name src_fname
+    then translate_sime_source_file src_fname else
 
-  if Configuration.is_matlab_source_file_name fname
-    then write_companion_translated_source_file fname else
+  if Configuration.is_matlab_source_file_name src_fname
+    then translate_companion_source_file src_fname else
 
   Say.fatal_error
-    (Printf.sprintf "do not know what to do with %S" fname)
+    (Printf.sprintf "do not know what to do with %S" src_fname)
 ;;
 
 (*

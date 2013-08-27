@@ -39,7 +39,7 @@ val translator_of_source_file_suffix :
   Path.file_suffix -> Mdl_configuration.translator option
 ;;
 val target_file_suffix_of_translator :
- Mdl_configuration.translator -> Path.file_suffix
+  Mdl_configuration.translator -> Path.file_suffix
 ;;
 
 val get_translator : unit -> Mdl_configuration.translator;;
