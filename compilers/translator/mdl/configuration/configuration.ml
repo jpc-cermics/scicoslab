@@ -74,7 +74,7 @@ let language_of_string = function
   | "e-simulink" | "embedded-simulink" | "E-Simulink" -> E_simulink
   | lang ->
     fatal_error (
-      Printf.sprintf "target language %S is unknown supported" lang
+      Printf.sprintf "target language %S is unknown" lang
     )
 ;;
 
