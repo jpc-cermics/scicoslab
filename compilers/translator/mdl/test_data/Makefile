@@ -224,10 +224,13 @@ info:
 #	@echo "ALL_OBJS = $(ALL_OBJS)"
 
 .SUFFIXES:
-.SUFFIXES: .mdl .mdlo .mtlb .m .oct .sci .nsp .hml .cosf
+.SUFFIXES: .mdl .mdlo .mdli .mdlio .mtlb .m .oct .sci .nsp .hml .cosf
 .SUFFIXES: .sime .cose
 
 .mdl.mdlo:
+	$(SIMPORT) $(SIMPORT_FLAGS) $<
+
+.mdli.mdlio:
 	$(SIMPORT) $(SIMPORT_FLAGS) $<
 
 .mdl.sci:
