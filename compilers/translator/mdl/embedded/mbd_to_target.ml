@@ -17,14 +17,14 @@
 
 let translate_file ppf fname =
   let dast = Mbd_treat.treat_file fname in
-  Mbd_deep_ast_pprint.pprint ppf dast
+  Format.fprintf ppf "%a@." Mbd_deep_ast_pprint.pprint dast
 ;;
 
 let translate_string s =
   let dast = Mbd_treat.treat_string s in
   let b = Buffer.create 1024 in
   let ppf = Format.formatter_of_buffer b in
-  Mbd_deep_ast_pprint.pprint ppf dast;
+  Format.fprintf ppf "%a@?" Mbd_deep_ast_pprint.pprint dast;
   Buffer.contents b
 ;;
 (** Reads a string that contains a Simulink embedded expression and
