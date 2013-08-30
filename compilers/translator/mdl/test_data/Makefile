@@ -6,7 +6,7 @@
 #                                                                     #
 #                               INRIA Rocquencourt                    #
 #                                                                     #
-#  Copyright 2010 INRIA                                               #
+#  Copyright 2010-2013 INRIA                                          #
 #  Distributed only by permission.                                    #
 #                                                                     #
 #*********************************************************************#
@@ -34,16 +34,28 @@ MDL_EXPLICIT_STEPS=\
  P\
  NCS\
 
-simport_OBJS=$(simport_MDL_SRC_FILES:.mdl=.sci) $(simport_MDL_SRC_FILES:.mdl=.nsp)
-extras_OBJS=$(extras_MDL_SRC_FILES:.mdl=.sci) $(extras_MDL_SRC_FILES:.mdl=.nsp)
-P_OBJS=$(P_MDL_SRC_FILES:.mdl=.sci) $(P_MDL_SRC_FILES:.mdl=.nsp)
-NCS_OBJS=$(NCS_MDL_SRC_FILES:.mdl=.sci) $(NCS_MDL_SRC_FILES:.mdl=.nsp)
+simport_OBJS=\
+ $(simport_MDL_SRC_FILES:.mdl=.sci)\
+ $(simport_MDL_SRC_FILES:.mdl=.nsp)
+
+extras_OBJS=\
+ $(extras_MDL_SRC_FILES:.mdl=.sci)\
+ $(extras_MDL_SRC_FILES:.mdl=.nsp)
+
+P_OBJS=\
+ $(P_MDL_SRC_FILES:.mdl=.sci)\
+ $(P_MDL_SRC_FILES:.mdl=.nsp)
+
+NCS_OBJS=\
+ $(NCS_MDL_SRC_FILES:.mdl=.sci)\
+ $(NCS_MDL_SRC_FILES:.mdl=.nsp)
 
 # Simulink embedded expressions
 SIMULINK_MBD_STEPS=\
  simport\
 
-SIMULINK_MBD_OBJS=$(simport_SIMULINK_MBD_SRC_FILES:.sime=.cose)
+SIMULINK_MBD_OBJS=\
+ $(simport_SIMULINK_MBD_SRC_FILES:.sime=.cose)
 
 # Matlab object files
 MTLB_STEPS=\
@@ -61,25 +73,77 @@ MTLB_STEPS=\
  statistics\
  time\
 
-simport_MTLB_OBJS=$(simport_MTLB_SRC_FILES:.mtlb=.sci) $(simport_MTLB_SRC_FILES:.mtlb=.nsp) $(simport_MTLB_SRC_FILES:.mtlb=.m)
-00jpc_MTLB_OBJS=$(00jpc_MTLB_SRC_FILES:.mtlb=.sci) $(00jpc_MTLB_SRC_FILES:.mtlb=.nsp) $(00jpc_MTLB_SRC_FILES:.mtlb=.m)
-audio_MTLB_OBJS=$(audio_MTLB_SRC_FILES:.mtlb=.sci) $(audio_MTLB_SRC_FILES:.mtlb=.nsp) $(audio_MTLB_SRC_FILES:.mtlb=.m)
-elfun_MTLB_OBJS=$(elfun_MTLB_SRC_FILES:.mtlb=.sci) $(elfun_MTLB_SRC_FILES:.mtlb=.nsp) $(elfun_MTLB_SRC_FILES:.mtlb=.m)
-general_MTLB_OBJS=$(general_MTLB_SRC_FILES:.mtlb=.sci) $(general_MTLB_SRC_FILES:.mtlb=.nsp) $(general_MTLB_SRC_FILES:.mtlb=.m)
-geometry_MTLB_OBJS=$(geometry_MTLB_SRC_FILES:.mtlb=.sci) $(geometry_MTLB_SRC_FILES:.mtlb=.nsp) $(geometry_MTLB_SRC_FILES:.mtlb=.m)
-io_MTLB_OBJS=$(io_MTLB_SRC_FILES:.mtlb=.sci) $(io_MTLB_SRC_FILES:.mtlb=.nsp) $(io_MTLB_SRC_FILES:.mtlb=.m)
-miscellaneous_MTLB_OBJS=$(miscellaneous_MTLB_SRC_FILES:.mtlb=.sci) $(miscellaneous_MTLB_SRC_FILES:.mtlb=.nsp) $(miscellaneous_MTLB_SRC_FILES:.mtlb=.m)
-polynomial_MTLB_OBJS=$(polynomial_MTLB_SRC_FILES:.mtlb=.sci) $(polynomial_MTLB_SRC_FILES:.mtlb=.nsp) $(polynomial_MTLB_SRC_FILES:.mtlb=.m)
-sedumi_MTLB_OBJS=$(sedumi_MTLB_SRC_FILES:.mtlb=.sci) $(sedumi_MTLB_SRC_FILES:.mtlb=.nsp) $(sedumi_MTLB_SRC_FILES:.mtlb=.m)
-Solver_MTLB_OBJS=$(Solver_MTLB_SRC_FILES:.mtlb=.sci) $(Solver_MTLB_SRC_FILES:.mtlb=.nsp) $(Solver_MTLB_SRC_FILES:.mtlb=.m)
-statistics_MTLB_OBJS=$(statistics_MTLB_SRC_FILES:.mtlb=.sci) $(statistics_MTLB_SRC_FILES:.mtlb=.nsp) $(statistics_MTLB_SRC_FILES:.mtlb=.m)
-time_MTLB_OBJS=$(time_MTLB_SRC_FILES:.mtlb=.sci) $(time_MTLB_SRC_FILES:.mtlb=.nsp) $(time_MTLB_SRC_FILES:.mtlb=.m)
+simport_MTLB_OBJS=\
+ $(simport_MTLB_SRC_FILES:.mtlb=.sci)\
+ $(simport_MTLB_SRC_FILES:.mtlb=.nsp)\
+ $(simport_MTLB_SRC_FILES:.mtlb=.m)
+
+00jpc_MTLB_OBJS=\
+ $(00jpc_MTLB_SRC_FILES:.mtlb=.sci)\
+ $(00jpc_MTLB_SRC_FILES:.mtlb=.nsp)\
+ $(00jpc_MTLB_SRC_FILES:.mtlb=.m)
+
+audio_MTLB_OBJS=\
+ $(audio_MTLB_SRC_FILES:.mtlb=.sci)\
+ $(audio_MTLB_SRC_FILES:.mtlb=.nsp)\
+ $(audio_MTLB_SRC_FILES:.mtlb=.m)
+
+elfun_MTLB_OBJS=\
+ $(elfun_MTLB_SRC_FILES:.mtlb=.sci)\
+ $(elfun_MTLB_SRC_FILES:.mtlb=.nsp)\
+ $(elfun_MTLB_SRC_FILES:.mtlb=.m)
+
+general_MTLB_OBJS=\
+ $(general_MTLB_SRC_FILES:.mtlb=.sci)\
+ $(general_MTLB_SRC_FILES:.mtlb=.nsp)\
+ $(general_MTLB_SRC_FILES:.mtlb=.m)
+
+geometry_MTLB_OBJS=\
+ $(geometry_MTLB_SRC_FILES:.mtlb=.sci)\
+  $(geometry_MTLB_SRC_FILES:.mtlb=.nsp)\
+ $(geometry_MTLB_SRC_FILES:.mtlb=.m)
+
+io_MTLB_OBJS=\
+ $(io_MTLB_SRC_FILES:.mtlb=.sci)\
+ $(io_MTLB_SRC_FILES:.mtlb=.nsp)\
+ $(io_MTLB_SRC_FILES:.mtlb=.m)
+
+miscellaneous_MTLB_OBJS=\
+ $(miscellaneous_MTLB_SRC_FILES:.mtlb=.sci)\
+ $(miscellaneous_MTLB_SRC_FILES:.mtlb=.nsp)\
+ $(miscellaneous_MTLB_SRC_FILES:.mtlb=.m)
+
+polynomial_MTLB_OBJS=\
+ $(polynomial_MTLB_SRC_FILES:.mtlb=.sci)\
+ $(polynomial_MTLB_SRC_FILES:.mtlb=.nsp)\
+ $(polynomial_MTLB_SRC_FILES:.mtlb=.m)
+
+sedumi_MTLB_OBJS=\
+ $(sedumi_MTLB_SRC_FILES:.mtlb=.sci)\
+ $(sedumi_MTLB_SRC_FILES:.mtlb=.nsp)\
+ $(sedumi_MTLB_SRC_FILES:.mtlb=.m)
+
+Solver_MTLB_OBJS=\
+ $(Solver_MTLB_SRC_FILES:.mtlb=.sci)\
+ $(Solver_MTLB_SRC_FILES:.mtlb=.nsp)\
+ $(Solver_MTLB_SRC_FILES:.mtlb=.m)
+
+statistics_MTLB_OBJS=\
+ $(statistics_MTLB_SRC_FILES:.mtlb=.sci)\
+ $(statistics_MTLB_SRC_FILES:.mtlb=.nsp)\
+ $(statistics_MTLB_SRC_FILES:.mtlb=.m)
+
+time_MTLB_OBJS=\
+ $(time_MTLB_SRC_FILES:.mtlb=.sci)\
+ $(time_MTLB_SRC_FILES:.mtlb=.nsp)\
+ $(time_MTLB_SRC_FILES:.mtlb=.m)
 
 INCLUDE_FILES=mdli_list mdl_explicit_list simulink_mbd_list mtlb_list depend
 
 .PHONY: all byt bin
 .PHONY: compile
-.PHONY: compile-mdl-explicit compile-simport compile-extras compile-P compile-NCS
+.PHONY: compile-mdl-explicit compile-simport
+.PHONY: compile-extras compile-P compile-NCS
 .PHONY: compile-simulink_mbd compile-mtlb
 .PHONY: compile-simulink_mbd
 .PHONY: mdli_list mdl_explicit_list simulink_mbd_list mtlb_list
@@ -98,7 +162,8 @@ compile-NCS: $(NCS_OBJS)
 
 compile-simulink_mbd: $(SIMULINK_MBD_OBJS)
 
-compile-mtlb: $(00jpc_MTLB_OBJS) \
+compile-mtlb:\
+ $(00jpc_MTLB_OBJS) \
  $(audio_MTLB_OBJS) \
  $(elfun_MTLB_OBJS) \
  $(general_MTLB_OBJS) \
@@ -119,10 +184,14 @@ cosify:
 	done
 
 clean:
-	$(RM) $(simport_OBJS) $(simport_MDL_SRC_FILES:.mdl=.mdlo)  $(simport_MDL_SRC_FILES:.mdl=.cosf)
-	$(RM) $(extras_OBJS) $(extras_MDL_SRC_FILES:.mdl=.mdlo)  $(extras_MDL_SRC_FILES:.mdl=.cosf)
-	$(RM) $(P_OBJS) $(P_MDL_SRC_FILES:.mdl=.mdlo)  $(P_MDL_SRC_FILES:.mdl=.cosf)
-	$(RM) $(NCS_OBJS) $(NCS_MDL_SRC_FILES:.mdl=.mdlo)  $(NCS_MDL_SRC_FILES:.mdl=.cosf)
+	$(RM) $(simport_OBJS) $(simport_MDL_SRC_FILES:.mdl=.mdlo)\
+	  $(simport_MDL_SRC_FILES:.mdl=.cosf)
+	$(RM) $(extras_OBJS) $(extras_MDL_SRC_FILES:.mdl=.mdlo)\
+	  $(extras_MDL_SRC_FILES:.mdl=.cosf)
+	$(RM) $(P_OBJS) $(P_MDL_SRC_FILES:.mdl=.mdlo)\
+	  $(P_MDL_SRC_FILES:.mdl=.cosf)
+	$(RM) $(NCS_OBJS) $(NCS_MDL_SRC_FILES:.mdl=.mdlo)\
+	   $(NCS_MDL_SRC_FILES:.mdl=.cosf)
 	$(RM) $(SIMULINK_MBD_OBJS)
 	$(RM) $(00jpc_MTLB_OBJS)
 	$(RM) $(audio_MTLB_OBJS)
@@ -154,7 +223,6 @@ info:
 #	@echo "SIMULINK_MBD_OBJS = $(SIMULINK_MBD_OBJS)"
 #	@echo "ALL_OBJS = $(ALL_OBJS)"
 
-
 .SUFFIXES:
 .SUFFIXES: .mdl .mdlo .mtlb .m .oct .sci .nsp .hml .cosf
 .SUFFIXES: .sime .cose
@@ -169,8 +237,8 @@ info:
 	$(SIMPORT) $(SIMPORT_FLAGS) -tl nsp $<
 
 .nsp.cosf:
-	$(NSP)\
-	  -e "ok=exec('$<',errcatch=%t);if ok then scicos_save_in_file('$@',scsm);end;quit;"
+	$(NSP) -e\
+	  "ok=exec('$<',errcatch=%t);if ok then scicos_save_in_file('$@',scsm);end;quit;"
 
 .mtlb.sci:
 	$(SIMPORT) $(SIMPORT_FLAGS) -target-language scicoslab $<
@@ -188,7 +256,7 @@ info:
 	$(SIMPORT) $(SIMPORT_FLAGS) -target-language hypermath $<
 
 .sime.cose:
-	$(SIMPORT) $(SIMPORT_FLAGS) -target-language scicos-expression $<
+	$(SIMPORT) $(SIMPORT_FLAGS) -target-language e-scicos $<
 
 source_lists: mdli_list mdl_explicit_list simulink_mbd_list mtlb_list
 
@@ -204,7 +272,8 @@ mdl_explicit_list:
 	@$(RM) .$@ && $(TOUCH) .$@ && \
 	for step in $(MDL_EXPLICIT_STEPS); do \
 	  echo "$${step}_MDL_SRC_FILES=\\" >> .$@ && \
-	  find mdl/explicit/$${step} -name '*.mdl' -exec echo " {}\\" >> .$@ \; ;\
+	  find mdl/explicit/$${step} -name '*.mdl'\
+	    -exec echo " {}\\" >> .$@ \; ;\
 	  echo >> .$@; \
 	done
 
@@ -212,7 +281,8 @@ simulink_mbd_list:
 	@$(RM) .$@&& $(TOUCH) .$@ && \
 	for step in $(SIMULINK_MBD_STEPS); do \
 	  echo "$${step}_SIMULINK_MBD_SRC_FILES=\\" >> .$@ && \
-	  find simulink_mbd/$${step} -name '*.sime' -exec echo " {}\\" >> .$@ \; ;\
+	  find simulink_mbd/$${step} -name '*.sime'\
+	    -exec echo " {}\\" >> .$@ \; ;\
 	  echo >> .$@; \
 	done
 
