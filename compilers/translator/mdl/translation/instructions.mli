@@ -174,6 +174,7 @@ type instruction =
   | Set_initial_time of scicoslab_model_ident * scicoslab_value
   | Set_model_name of scicoslab_model_ident * model_name
   | Set_model_workspace of scicoslab_model_ident * workspace
+(*  | Set_model_context of scicoslab_model_ident * context*)
   | Set_solver_parameters of
       scicoslab_model_ident * scicos_simulation_parameters
 (*  | Translate_matlab_script of scicoslab_ident * matlab_script*)
