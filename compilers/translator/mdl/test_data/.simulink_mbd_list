@@ -2,6 +2,7 @@ simport_SIMULINK_MBD_SRC_FILES=\
  simulink_mbd/simport/aero_atc05.sime\
  simulink_mbd/simport/aero_atc09.sime\
  simulink_mbd/simport/aero_atc03.sime\
+ simulink_mbd/simport/ad035s.sime\
  simulink_mbd/simport/aero_atc02.sime\
  simulink_mbd/simport/aero_atc06.sime\
  simulink_mbd/simport/aero_atc08.sime\
