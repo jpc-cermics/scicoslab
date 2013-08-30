@@ -193,21 +193,13 @@ clean:
 	$(RM) $(NCS_OBJS) $(NCS_MDL_SRC_FILES:.mdl=.mdlo)\
 	   $(NCS_MDL_SRC_FILES:.mdl=.cosf)
 	$(RM) $(SIMULINK_MBD_OBJS)
-	$(RM) $(00jpc_MTLB_OBJS)
-	$(RM) $(audio_MTLB_OBJS)
-	$(RM) $(elfun_MTLB_OBJS)
-	$(RM) $(general_MTLB_OBJS)
-	$(RM) $(geometry_MTLB_OBJS)
-	$(RM) $(io_MTLB_OBJS)
-	$(RM) $(miscellaneous_MTLB_OBJS)
-	$(RM) $(polynomial_MTLB_OBJS)
-	$(RM) $(sedumi_MTLB_OBJS)
-	$(RM) $(Solver_MTLB_OBJS)
-	$(RM) $(statistics_MTLB_OBJS)
-	$(RM) $(time_MTLB_OBJS)
+	$(RM) $(00jpc_MTLB_OBJS) $(audio_MTLB_OBJS) $(elfun_MTLB_OBJS)
+	$(RM) $(general_MTLB_OBJS) $(geometry_MTLB_OBJS) $(io_MTLB_OBJS)
+	$(RM) $(miscellaneous_MTLB_OBJS) $(polynomial_MTLB_OBJS)
+	$(RM) $(sedumi_MTLB_OBJS) $(Solver_MTLB_OBJS)
+	$(RM) $(statistics_MTLB_OBJS) $(time_MTLB_OBJS)
 
 clean-all: clean
-	(cd mtlb && $(MAKE) clean-all) && \
 	for i in $(INCLUDE_FILES); do \
 	  $(RM) .$${i} && $(TOUCH) .$${i} && \
 	  $(MAKE) $${i}; \
