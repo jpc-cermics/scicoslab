@@ -563,45 +563,55 @@ let mdl_implementation_compiled_file_name fname =
 
 (* Target languages. *)
 
-let check_sime_target_language = function
-  | E_scicos -> ()
-  | ScicosLab
+let default_sime_target_language = Some E_scicos;;
+let default_mdl_target_language = Some Nsp;;
+let default_mtlb_target_language = Some Nsp;;
+
+let check_sime_target_language tl =
+  match tl with
+  | None -> conf.target_language <- default_sime_target_language
+  | Some E_scicos -> ()
+  | (Some (ScicosLab
   | Nsp
   | Octave
   | Matlab
   | Mtlb
   | Hypermath
-  | E_simulink as lang ->
+  | E_simulink as lang)) ->
     fatal_error (Printf.sprintf
       "sime target language should be E_scicos, \
        it can not be %s"
       (string_of_language lang)
     )
 
-and check_mdl_target_language = function
-  | ScicosLab
+and check_mdl_target_language tl =
+  match tl with
+  | None -> conf.target_language <- default_mdl_target_language
+  | Some (ScicosLab
   | Nsp
-  | Hypermath -> ()
-  | Octave
+  | Hypermath) -> ()
+  | Some (Octave
   | Matlab
   | Mtlb
   | E_scicos
-  | E_simulink as lang ->
+  | E_simulink as lang) ->
     fatal_error (Printf.sprintf
       "mdl target language should be one of Nsp, HyperMath, or ScicosLab, \
        it can not be %s"
       (string_of_language lang)
     )
 
-and check_mtlb_target_language = function
-  | ScicosLab
+and check_mtlb_target_language tl =
+  match tl with
+  | None -> conf.target_language <- default_mtlb_target_language
+  | Some (ScicosLab
   | Nsp
   | Hypermath
   | Octave
-  | Matlab -> ()
-  | Mtlb
+  | Matlab) -> ()
+  | Some (Mtlb
   | E_scicos
-  | E_simulink as lang ->
+  | E_simulink as lang) ->
     fatal_error (Printf.sprintf
       "mtlb target language should be one of Nsp, HyperMath, ScicosLab,\
      \n Matlab, or Octave; it can not be %s"
@@ -668,16 +678,20 @@ let fill_mtlb_src_tgt_files _sf _tf = ()
 let fill_sime_src_tgt_files _sf _tf = ()
 ;;
 
-let check_and_fill_translator () =
-  let set_translation_option opt =
-    match conf.translator with
-    | None -> conf.translator <- opt
-    | Some _ -> assert false in
-
+let set_translation_option opt =
   match conf.translator with
+  | None -> conf.translator <- opt
+  | Some _ -> assert false
+;;
+
+let check_and_fill_translator tr =
+
+  match tr with
   | None ->
     let tr =
-      (match conf.source_file, conf.target_file with
+      let src_file_opt = conf.source_file in
+      let tgt_file_opt = conf.target_file in
+      (match src_file_opt, tgt_file_opt with
        | None, None -> translator_of_companion_file conf.companion_source_file
        | None, Some tgt_name ->
          (match translator_of_target_file_name tgt_name with
@@ -709,27 +723,28 @@ let check_and_fill_translator () =
 ;;
 
 let init_and_check () =
+
   add_mdl_pervasives_interface_name ();
 
-  check_and_fill_translator ();
+  check_and_fill_translator conf.translator;
 
   let tr = get_translator ()
-  and sf = get_source_file ()
-  and tf = get_target_file ()
-  and tl = get_target_language () in
+
+  and sf = conf.source_file
+  and tf = conf.target_file in
   match tr with
   | T_mdl ->
-    check_mdl_target_language tl;
+    check_mdl_target_language conf.target_language;
     fill_mdl_src_tgt_files sf tf;
-    check_mdl_src_tgt_files sf tf
+    check_mdl_src_tgt_files (get_source_file ()) (get_target_file ())
   | T_mtlb ->
-    check_mtlb_target_language tl;
+    check_mtlb_target_language conf.target_language;
     fill_mtlb_src_tgt_files sf tf;
-    check_mtlb_src_tgt_files sf tf
+    check_mtlb_src_tgt_files (get_source_file ()) (get_target_file ())
   | T_sime ->
-    check_sime_target_language tl;
+    check_sime_target_language conf.target_language;
     fill_sime_src_tgt_files sf tf;
-    check_sime_src_tgt_files sf tf
+    check_sime_src_tgt_files (get_source_file ()) (get_target_file ())
 ;;
 
 let report_error ppf = function
