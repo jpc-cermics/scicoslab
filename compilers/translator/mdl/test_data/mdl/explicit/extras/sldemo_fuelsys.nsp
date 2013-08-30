@@ -2945,7 +2945,7 @@ function scsm = subsystem_15 ()
    params = cell(0,2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
-       params.concatd[{"ot", "-1"}];
+       params.concatd[{"ot", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -2963,7 +2963,7 @@ function scsm = subsystem_15 ()
    params = cell(0,2);
        params.concatd[{"prt", "2"}];
        params.concatd[{"otsz", "-1"}];
-       params.concatd[{"ot", "-1"}];
+       params.concatd[{"ot", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -3135,7 +3135,7 @@ function scsm = subsystem_16 ()
    params = cell(0,2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
-       params.concatd[{"ot", "-1"}];
+       params.concatd[{"ot", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -3153,7 +3153,7 @@ function scsm = subsystem_16 ()
    params = cell(0,2);
        params.concatd[{"prt", "2"}];
        params.concatd[{"otsz", "-1"}];
-       params.concatd[{"ot", "-1"}];
+       params.concatd[{"ot", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -3343,7 +3343,7 @@ function scsm = subsystem_17 ()
    params = cell(0,2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
-       params.concatd[{"ot", "-1"}];
+       params.concatd[{"ot", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -3361,7 +3361,7 @@ function scsm = subsystem_17 ()
    params = cell(0,2);
        params.concatd[{"prt", "2"}];
        params.concatd[{"otsz", "-1"}];
-       params.concatd[{"ot", "-1"}];
+       params.concatd[{"ot", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -4976,7 +4976,7 @@ function scsm = subsystem_12 ()
    params = cell(0,2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
-       params.concatd[{"ot", "-1"}];
+       params.concatd[{"ot", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);

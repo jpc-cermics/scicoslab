@@ -1729,7 +1729,7 @@ function scsm = subsystem_2 ()
    blk = instantiate_block ("EXPRESSION");
    params = struct();
        params.%nin = "1";
-       params.%exx = "";
+       params.%exx = "u1 * (u1 >= 0)";
        params.%usenz = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [0, 1, 1]);
@@ -4139,7 +4139,7 @@ function scsm = subsystem_9 ()
    blk = instantiate_block ("EXPRESSION");
    params = struct();
        params.%nin = "1";
-       params.%exx = "";
+       params.%exx = "u1 * (u1 >= 0)";
        params.%usenz = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [0, 1, 1]);
