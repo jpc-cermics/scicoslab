@@ -15,8 +15,8 @@
 ./basics/name_print.cmx : ./derive/lib_print.cmx
 ./basics/path.cmo : ./basics/path.cmi
 ./basics/path.cmx : ./basics/path.cmi
-./basics/path_print.cmo : ./derive/lib_print.cmi
-./basics/path_print.cmx : ./derive/lib_print.cmx
+./basics/path_print.cmo : ./basics/path.cmi ./derive/lib_print.cmi
+./basics/path_print.cmx : ./basics/path.cmx ./derive/lib_print.cmx
 ./basics/hash_table.cmo : ./basics/hash_table.cmi
 ./basics/hash_table.cmx : ./basics/hash_table.cmi
 ./basics/hash_table_print.cmo : ./basics/hash_table.cmi \
@@ -381,13 +381,11 @@
 ./inheritance/mdl_to_explicit_ast.cmo : ./dast/mdl_to_deep_ast.cmi \
     ./inheritance/mdl_interface_to_explicit_ast.cmi \
     ./inheritance/mdl_implementation_to_explicit_ast.cmi \
-    ./dast/mdl_deep_ast.cmi ./configuration/configuration.cmi \
-    ./inheritance/mdl_to_explicit_ast.cmi
+    ./dast/mdl_deep_ast.cmi ./inheritance/mdl_to_explicit_ast.cmi
 ./inheritance/mdl_to_explicit_ast.cmx : ./dast/mdl_to_deep_ast.cmx \
     ./inheritance/mdl_interface_to_explicit_ast.cmx \
     ./inheritance/mdl_implementation_to_explicit_ast.cmx \
-    ./dast/mdl_deep_ast.cmi ./configuration/configuration.cmx \
-    ./inheritance/mdl_to_explicit_ast.cmi
+    ./dast/mdl_deep_ast.cmi ./inheritance/mdl_to_explicit_ast.cmi
 ./inheritance/mdl_basics_explicit_ast_print.cmo : \
     ./dast/mdl_deep_ast_print.cmo ./parsing/mdl_block_types_print.cmo \
     ./basics/mdl_basics_print.cmo ./inheritance/mdl_basics_explicit_ast.cmi \
