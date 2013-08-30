@@ -35,10 +35,11 @@ open Path;;
 let nsp_source_file_suffix = Path.Suffix ".nsp"
 and scicoslab_source_file_suffix = Suffix ".sci"
 and matlab_source_file_suffix = Suffix ".m"
-and mtlb_source_file_suffix = Suffix ".mtlb"
 and octave_source_file_suffix = Suffix ".oct"
 and hypermath_source_file_suffix = Suffix ".hml"
-and scicos_mbd_source_file_suffix = Suffix ".smb"
+and mtlb_source_file_suffix = Suffix ".mtlb"
+
+and scicos_mbd_source_file_suffix = Suffix ".cose"
 and sime_source_file_suffix = Suffix ".sime"
 ;;
 

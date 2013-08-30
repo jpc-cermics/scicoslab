@@ -56,10 +56,19 @@ let parse_args () =
      ": set the target file result");
     ("-tl", Arg.String Configuration.set_target_language,
      "<lang>: translate compiled file to <lang> source file\
-    \n  (default <lang> is scicoslab)");
+    \n  (default <lang> is scicoslab).");
     ("-target-language", Arg.String Configuration.set_target_language,
      "<lang>: translate compiled file to <lang> source file\
-    \n  (default <lang> is scicoslab)");
+    \n  (default <lang> is scicoslab).\
+    \n   Available languages are:\
+    \n   - nsp (to translate to the Nsp language),\
+    \n   - scicoslab (to translate to the ScicosLab language),\
+    \n   - hml (to translate to HyperMath),\
+    \n   - octave (to translate to Octave),\
+    \n   - e-scicos (to translate to Scicos embedded C-like expressions),\
+    \n   - e-simulink (to translate Simulink embedded C-like expressions \
+    \n   - matlab (to translate to Matlab),\
+    \n   - mtlb (the source language for the Matlab expressions translator).");
     ("-tr", Arg.String Configuration.set_translator,
      "<lang>: translator used to compile the file argument\
     \n  (default <translator> is mdl)");
