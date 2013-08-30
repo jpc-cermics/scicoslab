@@ -31,7 +31,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", ""}];
+       params.concatd[{"%exx", "2 * pi * u1 / 250"}];
        params.concatd[{"%usenz", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -137,7 +137,7 @@ function scsm = subsystem_2 ()
    blk = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", ""}];
+       params.concatd[{"%exx", "2 * pi * u1 / 250"}];
        params.concatd[{"%usenz", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -308,7 +308,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", ""}];
+       params.concatd[{"%exx", "(0.8 * u2 ^ 3 + u1 ^ 2 * u3) / (2 + u4 ^ 2)"}];
        params.concatd[{"%usenz", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -326,7 +326,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", ""}];
+       params.concatd[{"%exx", "(u4 - u4 * u2 + (u3 - 0.5) * (u1 + 0.8)) / (1 + u2 ^ 2)"}];
        params.concatd[{"%usenz", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);

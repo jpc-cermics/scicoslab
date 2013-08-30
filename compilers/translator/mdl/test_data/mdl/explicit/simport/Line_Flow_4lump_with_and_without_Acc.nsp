@@ -590,7 +590,7 @@ function scsm = subsystem_4 ()
    blk = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", ""}];
+       params.concatd[{"%exx", "(V0 / u1) ^ (1 / n) * P0 - 1e5"}];
        params.concatd[{"%usenz", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [0, 1, 1]);

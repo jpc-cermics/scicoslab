@@ -116,7 +116,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_block ("EXPRESSION");
    params = struct();
        params.%nin = "1";
-       params.%exx = "";
+       params.%exx = "1.0 - u1 / (u2 + (u2 == 0) * eps)";
        params.%usenz = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);

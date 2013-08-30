@@ -56,7 +56,7 @@ function scsm = subsystem_0 ()
    blk0 = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", ""}];
+       params.concatd[{"%exx", "0.2 * (u1 / (1 + u1 ^ 10))"}];
        params.concatd[{"%usenz", "0"}];
    blk0 = set_block_parameters (blk0, params);
    blk0 = set_block_nin (blk0, 1);
@@ -127,7 +127,7 @@ function scsm = subsystem_0 ()
    blk0 = instantiate_block ("EXPRESSION");
    params = cell(0,2);
        params.concatd[{"%nin", "1"}];
-       params.concatd[{"%exx", ""}];
+       params.concatd[{"%exx", "u1"}];
        params.concatd[{"%usenz", "0"}];
    blk0 = set_block_parameters (blk0, params);
    blk0 = set_block_nin (blk0, 1);

@@ -250,7 +250,7 @@ function scsm = subsystem_4 ()
    blk = instantiate_block ("EXPRESSION");
    params = struct();
        params.%nin = "1";
-       params.%exx = "";
+       params.%exx = "u2 * ((((u1 > lb) + (u2 >= 0)) > 0) * (((u1 < ub) + (u2 <= 0)) > 0))";
        params.%usenz = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -579,7 +579,7 @@ function scsm = subsystem_7 ()
    blk = instantiate_block ("EXPRESSION");
    params = struct();
        params.%nin = "1";
-       params.%exx = "";
+       params.%exx = "u2 * ((((u1 > lb) + (u2 >= 0)) > 0) * (((u1 < ub) + (u2 <= 0)) > 0))";
        params.%usenz = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -713,7 +713,7 @@ function scsm = subsystem_6 ()
    blk = instantiate_block ("EXPRESSION");
    params = struct();
        params.%nin = "1";
-       params.%exx = "";
+       params.%exx = "sqrt (2 * 9.8 * u1)";
        params.%usenz = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);

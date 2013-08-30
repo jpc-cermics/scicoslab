@@ -366,7 +366,7 @@ function scsm = subsystem_4 ()
    blk = instantiate_block ("EXPRESSION");
    params = struct();
        params.%nin = "1";
-       params.%exx = "";
+       params.%exx = "(u1 <= w_CE_idle) * (u2 <= T_CE_idle)";
        params.%usenz = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 0]);
@@ -502,7 +502,7 @@ function scsm = subsystem_5 ()
    blk = instantiate_block ("EXPRESSION");
    params = struct();
        params.%nin = "1";
-       params.%exx = "";
+       params.%exx = "(u1 == 0) * (switchOff == 1)";
        params.%usenz = "0";
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 0]);
