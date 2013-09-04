@@ -180,7 +180,7 @@ let save_compiled_interface_oc, load_compiled_interface_ic =
 
 let save_compiled_interface_file fname intf =
   let oc =
-    try open_out fname with
+    try open_out_bin fname with
     | Sys_error s ->
       explicit_error
         (Printf.sprintf
@@ -197,7 +197,7 @@ let save_compiled_interface iname intf =
 let load_compiled_interface_file fname =
   Say.debug (Printf.sprintf "load_compiled_interface_file %s" fname);
   let ic =
-    try Path.open_in fname with
+    try Path.open_in_bin fname with
     | Sys_error s ->
       explicit_error
         (Printf.sprintf
