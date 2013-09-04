@@ -6,7 +6,7 @@
 (*                                                                     *)
 (*                               INRIA Rocquencourt                    *)
 (*                                                                     *)
-(*  Copyright 2011 INRIA                                               *)
+(*  Copyright 2011-2013 INRIA                                          *)
 (*  Distributed only by permission.                                    *)
 (*                                                                     *)
 (***********************************************************************)
