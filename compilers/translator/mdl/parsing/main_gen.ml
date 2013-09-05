@@ -39,17 +39,17 @@ let do_phase phase treat_file ppf fname =
       Mdl_parse_error.report_error e
   | Configuration.Error err ->
     Configuration.report_error Format.err_formatter err
-  | Mtlb_lexer.Error(e, pos_begin, pos_end) ->
+  | Mtlb_lexer.Error (e, pos_begin, pos_end) ->
     let loc = Mtlb_location.mk_loc pos_begin pos_end in
     Format.fprintf Format.err_formatter
       "Lexical error: %a@.%a@."
       Mtlb_location.print loc
       Mtlb_lexer.report_error e
-  | Mtlb_syntaxerr.Error(Mtlb_syntaxerr.Other(loc)) ->
+  | Mtlb_syntaxerr.Error (Mtlb_syntaxerr.Other loc) ->
     Format.fprintf Format.err_formatter
       "Syntax error: %a@."
-	Mtlb_location.print loc
-	(* Mtlb_syntaxerr.report_error (Mtlb_syntaxerr.Other(loc)) *)
+      Mtlb_location.print loc
+      (* Mtlb_syntaxerr.report_error (Mtlb_syntaxerr.Other loc) *)
 ;;
 
 (*
