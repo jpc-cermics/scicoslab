@@ -88,7 +88,7 @@ test: prerequisites
 	(cd test_data && $(MAKE) all compile)
 
 test-no-warnings: prerequisites-no-warnings
-        (cd test_data && env SIMPORT_FLAGS=-no-warnings $(MAKE) all compile)
+	(cd test_data && env SIMPORT_FLAGS=-no-warnings $(MAKE) all compile)
 
 test-nw: test-no-warnings
 
