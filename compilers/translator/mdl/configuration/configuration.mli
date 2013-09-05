@@ -24,13 +24,8 @@ exception Error of error;;
 val report_error : Format.formatter -> error -> unit
 ;;
 
-(*val print_version : Format.formatter -> version -> unit;;*)
 val print_version : Mdl_configuration.version -> unit;;
 val print_interface_version : Mdl_configuration.interface_version -> unit;;
-
-(*val get_pervasives_name : unit -> Mdl_configuration.interface_name;;
-val get_pervasives_source_file_name : unit -> Mdl_configuration.interface_source_file_name;;
-val get_pervasives_compiled_file_name : unit -> Mdl_configuration.interface_compiled_file_name;;*)
 
 val get_target_language : unit -> Mdl_configuration.target_language;;
 val set_target_language : string -> unit;;
@@ -78,22 +73,11 @@ val get_companion_target_file : unit -> Path.file_name;;
 
 val mdl_interface_name : Path.file_name -> Path.file_name;;
 
-(*
-val mdl_interface_source_file_name :
-  Path.file_name -> Mdl_configuration.interface_source_file_name
-;;
-*)
 val mdl_interface_compiled_file_name :
   Path.file_name -> Mdl_configuration.interface_compiled_file_name
 ;;
 
 val mdl_implementation_name : Path.file_name -> Path.file_name;;
-
-(*
-val mdl_implementation_source_file_name :
-  Path.file_name -> Mdl_configuration.implementation_source_file_name
-;;
-*)
 
 val mdl_implementation_compiled_file_name :
   Path.file_name -> Mdl_configuration.implementation_compiled_file_name

@@ -137,9 +137,6 @@ let conf = {
   interface_names = [];
 
   target_language = None;
-(*  target_language_source_file_suffix =
-     target_language_source_file_suffix builtin_target_language;
-*)
   window_width = 1920;
   window_height = 1200;
 
@@ -497,22 +494,6 @@ let mdl_implementation_name fname =
     Path.chop_suffix fname mdl_implementation_source_file_suffix else
   failwith (Printf.sprintf "%s is not a valid MDL implementation file name" fname)
 ;;
-
-(*
-let mdl_interface_source_file_name fname =
-  let source_file_name =
-    if is_mdl_interface_source_file_name fname then fname else
-    Path.add_suffix fname mdl_interface_source_file_suffix in
-  Path.find source_file_name
-;;
-
-let mdl_implementation_source_file_name fname =
-  let source_file_name =
-    if is_mdl_implementation_source_file_name fname then fname else
-    Path.add_suffix fname mdl_implementation_source_file_suffix in
-  Path.find source_file_name
-;;
-*)
 
 let mdl_implementation_translated_file_name fname =
   let translated_file_name =
