@@ -109,6 +109,7 @@ simport_MDL_SRC_FILES=\
  mdl/explicit/simport/PILCtrllerCLwArd_Rel.mdl\
  mdl/explicit/simport/ControlSystemModel.mdl\
  mdl/explicit/simport/analogLoopback.mdl\
+ mdl/explicit/simport/boucwen_slk.mdl\
  mdl/explicit/simport/flexshaft_model2.mdl\
  mdl/explicit/simport/commqpskvsmsk.mdl\
  mdl/explicit/simport/lab.mdl\

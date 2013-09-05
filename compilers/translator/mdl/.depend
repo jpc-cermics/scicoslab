@@ -267,10 +267,10 @@
     ./parsing/mdl_parse_error.cmx ./parsing/mdl_block_types_print.cmx \
     ./parsing/mdl_block_types.cmi ./parsing/mdl_ast.cmi \
     ./parsing/location.cmx ./basics/binding.cmi ./parsing/mdl_parser.cmi
-./parsing/mdl_to_ast.cmo : ./basics/path.cmi ./parsing/mdl_parser.cmi \
-    ./parsing/mdl_lexer.cmo ./parsing/mdl_to_ast.cmi
-./parsing/mdl_to_ast.cmx : ./basics/path.cmx ./parsing/mdl_parser.cmx \
-    ./parsing/mdl_lexer.cmx ./parsing/mdl_to_ast.cmi
+./parsing/mdl_to_ast.cmo : ./parsing/mdl_parser.cmi ./parsing/mdl_lexer.cmo \
+    ./parsing/mdl_to_ast.cmi
+./parsing/mdl_to_ast.cmx : ./parsing/mdl_parser.cmx ./parsing/mdl_lexer.cmx \
+    ./parsing/mdl_to_ast.cmi
 ./parsing/main_gen.cmo : ./matlab/parsing/mtlb_syntaxerr.cmi \
     ./matlab/parsing/mtlb_location.cmi ./matlab/parsing/mtlb_lexer.cmo \
     ./parsing/mdl_parse_error.cmo ./parsing/mdl_lexer.cmo \
@@ -1001,17 +1001,19 @@
     ./translation/genr_block.cmx
 ./compiler/mdl_compile.cmi : ./basics/path.cmi \
     ./inheritance/mdl_explicit_ast.cmi
-./compiler/mdl_compile.cmo : ./configuration/say.cmi ./basics/path.cmi \
+./compiler/mdl_compile.cmo : ./configuration/say.cmi \
     ./inheritance/mdl_to_explicit_ast.cmi ./translation/mdl_to_code.cmi \
     ./embedded/mbd_to_target.cmi ./matlab/translating/m_to_target.cmi \
     ./configuration/configuration.cmi ./translation/code_to_target.cmi \
     ./compiler/mdl_compile.cmi
-./compiler/mdl_compile.cmx : ./configuration/say.cmx ./basics/path.cmx \
+./compiler/mdl_compile.cmx : ./configuration/say.cmx \
     ./inheritance/mdl_to_explicit_ast.cmx ./translation/mdl_to_code.cmx \
     ./embedded/mbd_to_target.cmx ./matlab/translating/m_to_target.cmx \
     ./configuration/configuration.cmx ./translation/code_to_target.cmx \
     ./compiler/mdl_compile.cmi
-./driver/driver.cmo : ./compiler/mdl_compile.cmi ./parsing/main_gen.cmi \
-    ./configuration/configuration.cmi ./configuration/arguments.cmi
-./driver/driver.cmx : ./compiler/mdl_compile.cmx ./parsing/main_gen.cmx \
-    ./configuration/configuration.cmx ./configuration/arguments.cmx
+./driver/driver.cmo : ./basics/path.cmi ./compiler/mdl_compile.cmi \
+    ./parsing/main_gen.cmi ./configuration/configuration.cmi \
+    ./configuration/arguments.cmi
+./driver/driver.cmx : ./basics/path.cmx ./compiler/mdl_compile.cmx \
+    ./parsing/main_gen.cmx ./configuration/configuration.cmx \
+    ./configuration/arguments.cmx
