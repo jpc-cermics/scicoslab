@@ -25,6 +25,11 @@ open Mdl_basics_to_explicit_ast;;
 open Mdl_interface_explicit_ast;;
 open Mdl_implementation_explicit_ast;;
 
+type model_body_kind =
+  | Model
+  | Library
+;;
+
 let configuration_font_default =
   Mdl_ast_to_deep_ast.deep_font (Configuration.get_default_font ())
 ;;
@@ -1007,10 +1012,10 @@ and explicit_system
     }
 ;;
 
-let explicit_model_configuration deep_model_configuration_section =
+let explicit_model_configuration body_kind deep_model_configuration_section =
   let find_active_conf sections = function
     | Some { Mdl_ast.configuration_object_id = id; _ } ->
-      (try
+      Some (try
          List.find
            (fun conf ->
               let conf_id = conf.deep_configuration_object_id in
@@ -1022,8 +1027,14 @@ let explicit_model_configuration deep_model_configuration_section =
           (Printf.sprintf "configuration set section number %d not found." id))
     | None ->
       match sections with
-      | c :: _ -> c
-      | [] -> explicit_error "configuration set section not found" in
+      | c :: _ -> Some c
+      | [] ->
+        begin match body_kind with
+        | Library ->
+          Say.warning "configuration set section not found";
+          None
+        | Model -> explicit_error "configuration set section not found"
+        end in
   let active_conf =
     find_active_conf
       deep_model_configuration_section.deep_model_configurations
@@ -1044,6 +1055,7 @@ let explicit_model_configuration deep_model_configuration_section =
 ;;
 
 let explicit_model_body
+    body_kind
     (explicit_interfaces :
      Mdl_interface_explicit_ast.explicit_interfaces)
     deep_model_body =
@@ -1064,7 +1076,7 @@ let explicit_model_body
     {
       explicit_model_name = model_name;
       explicit_model_configuration =
-        explicit_model_configuration deep_model_configuration;
+        explicit_model_configuration body_kind deep_model_configuration;
       explicit_model_system =
         explicit_system
           explicit_interfaces deep_model_defaults deep_system;
@@ -1072,7 +1084,8 @@ let explicit_model_body
     }
 ;;
 
-let make_explicit_model
+let make_explicit_model_body
+  body_kind
   (explicit_interfaces :
    Mdl_interface_explicit_ast.explicit_interfaces) dml =
   match dml with
@@ -1083,13 +1096,14 @@ let make_explicit_model
     } ->
     {
       explicit_model_body =
-        explicit_model_body explicit_interfaces deep_model_body;
+        explicit_model_body body_kind explicit_interfaces deep_model_body;
       explicit_matdata = matdata_records;
       explicit_stateflow = stateflow_section_items;
     }
 ;;
 
-let make_explicit_library = make_explicit_model;;
+let make_explicit_model = make_explicit_model_body Model;;
+let make_explicit_library = make_explicit_model_body Library;;
 
 let implementation_to_explicit_ast
       (explicit_interfaces :

@@ -168,7 +168,7 @@ and explicit_model_configuration = {
   explicit_graphical_parameters : graphical_interface_item list;
   explicit_configuration_bindings : (ident, deep_value) Hash_table.t;
   explicit_vendor_bindings : vendor_bindings;
-  explicit_active_configuration : deep_model_configuration;
+  explicit_active_configuration : deep_model_configuration option;
   explicit_configurations : deep_model_configurations;
   explicit_configuration_set_section : model_configuration_set_section;
 }

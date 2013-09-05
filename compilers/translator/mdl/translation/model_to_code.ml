@@ -781,7 +781,7 @@ and compile_model_body = function
         explicit_graphical_parameters = _;
         explicit_configuration_bindings = bindings;
         explicit_vendor_bindings = _;
-        explicit_active_configuration = ac;
+        explicit_active_configuration = Some ac;
         explicit_configurations = _;
         explicit_configuration_set_section = _;
       };
@@ -857,6 +857,60 @@ and compile_model_body = function
       Set_function_call (Si model_name, sub_system_function_ident, []);
       Set_final_time (model_ident, Sv final_simulation_time);
       Set_solver_parameters (model_ident, scicos_simulation_parameters);
+      workspace_instruction;
+      Evaluate_model
+        (model_ident, Si (Configuration.get_model_target_ident ()));
+   ] in
+
+   concat (list (List.rev system_funs)) postlude
+
+  | {
+      explicit_model_name = model_name;
+      explicit_model_configuration = {
+        explicit_graphical_parameters = _;
+        explicit_configuration_bindings = bindings;
+        explicit_vendor_bindings = _;
+        explicit_active_configuration = None;
+        explicit_configurations = _;
+        explicit_configuration_set_section = _;
+      };
+      explicit_model_workspace = explicit_model_workspace;
+      explicit_model_system = explicit_system;
+    } ->
+    let sub_system_function_ident, system_funs =
+      compile_explicit_system model_name explicit_system in
+
+   let model_ident = Smi model_name in
+
+   let add_initfcn ws =
+     let ifi = "InitFcn" in
+     if not (Hashtbl.mem bindings ifi) then ws else
+     Deep_code_workspace {
+       workspace_data_source = None;
+       workspace_code_source =
+         Code_source_string (
+           scicoslab_string_of_deep_value (Hashtbl.find bindings ifi));
+     } :: ws
+
+   and add_preloadfcn ws =
+     let ifi = "PreLoadFcn" in
+     if not (Hashtbl.mem bindings ifi) then ws else
+     Deep_code_workspace {
+       workspace_data_source = None;
+       workspace_code_source =
+         Code_source_string (
+           scicoslab_string_of_deep_value (Hashtbl.find bindings ifi));
+     } :: ws in
+
+   let workspace_instruction =
+     let workspace =
+       explicit_model_workspace @
+       List.fold_left (fun f g -> g f) []
+         [ add_initfcn; add_preloadfcn; ] in
+     Set_model_workspace (model_ident, workspace) in
+
+   let postlude = list [
+      Set_function_call (Si model_name, sub_system_function_ident, []);
       workspace_instruction;
       Evaluate_model
         (model_ident, Si (Configuration.get_model_target_ident ()));

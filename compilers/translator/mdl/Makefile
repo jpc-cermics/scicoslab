@@ -56,6 +56,7 @@ LINK_BIN_OBJS=$(BIN_OBJS)
 EXE=simport
 
 .PHONY: exebyt exebin info identity ignore bannerize
+.PHONY: test test-no-warnings test-nw
 
 byt: $(CAML_FILES) exebyt
 
@@ -64,6 +65,11 @@ bin: $(CAML_FILES) $(BIN_OBJS) $(EXE).bin exebin
 prerequisites:
 	for i in $(PREREQUISITE_DIRS); do\
 	  (\cd $$i && $(MAKE) all);\
+	done
+
+prerequisites-no-warnings:
+	for i in $(PREREQUISITE_DIRS); do\
+	  (\cd $$i && env SIMPORT_FLAGS=-no-warnings $(MAKE) all);\
 	done
 
 exebyt: $(EXE).byt
@@ -80,6 +86,11 @@ $(EXE).bin: $(LINK_BIN_OBJS)
 
 test: prerequisites
 	(cd test_data && $(MAKE) all compile)
+
+test-no-warnings: prerequisites-no-warnings
+        (cd test_data && env SIMPORT_FLAGS=-no-warnings $(MAKE) all compile)
+
+test-nw: test-no-warnings
 
 test-nsp: prerequisites
 	(cd test_data && $(MAKE) all compile-nsp)
