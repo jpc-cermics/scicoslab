@@ -78,18 +78,23 @@ val get_companion_target_file : unit -> Path.file_name;;
 
 val mdl_interface_name : Path.file_name -> Path.file_name;;
 
+(*
 val mdl_interface_source_file_name :
   Path.file_name -> Mdl_configuration.interface_source_file_name
 ;;
+*)
 val mdl_interface_compiled_file_name :
   Path.file_name -> Mdl_configuration.interface_compiled_file_name
 ;;
 
 val mdl_implementation_name : Path.file_name -> Path.file_name;;
 
+(*
 val mdl_implementation_source_file_name :
   Path.file_name -> Mdl_configuration.implementation_source_file_name
 ;;
+*)
+
 val mdl_implementation_compiled_file_name :
   Path.file_name -> Mdl_configuration.implementation_compiled_file_name
 ;;

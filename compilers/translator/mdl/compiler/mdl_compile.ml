@@ -18,28 +18,29 @@
 (** Writing reading compiled files. *)
 let write_interface_compiled_file, read_interface_compiled_file =
   (fun fname ast ->
-   let oc = Path.open_out_bin fname in
+   let oc = Pervasives.open_out_bin fname in
    Marshal.to_channel oc ast [];
-   Path.close_out oc),
+   Pervasives.close_out oc),
   (fun fname ->
-   let ic = Path.open_in_bin fname in
+   let ic = Pervasives.open_in_bin fname in
    let res = Marshal.from_channel ic in
-   Path.close_in ic;
+   Pervasives.close_in ic;
    res)
 ;;
 
 let write_implementation_compiled_file, read_implementation_compiled_file =
   (fun fname ast ->
-   let oc = Path.open_out_bin fname in
+   let oc = Pervasives.open_out_bin fname in
    Marshal.to_channel oc ast [];
-   Path.close_out oc),
+   Pervasives.close_out oc),
   (fun fname ->
-   let ic = Path.open_in_bin fname in
+   let ic = Pervasives.open_in_bin fname in
    let res = Marshal.from_channel ic in
-   Path.close_in ic;
+   Pervasives.close_in ic;
    res)
 ;;
 
+(** From MDL interface file to compiled interface file. *)
 let compile_interface fname =
   let tbl = Mdl_to_explicit_ast.read_mdl_file fname in
   let cfname = Configuration.mdl_interface_compiled_file_name fname in
@@ -55,11 +56,11 @@ let compile_implementation fname =
 
 let write_translated_source_file =
   (fun fname code ->
-   let oc = Path.open_out fname in
+   let oc = Pervasives.open_out fname in
    let ppf = Format.formatter_of_out_channel oc in
    Format.fprintf ppf "%a@."
      Code_to_target.print_translated_file code;
-   Path.close_out oc)
+   Pervasives.close_out oc)
 ;;
 
 let translate_implementation_compiled_file fname =
@@ -70,11 +71,11 @@ let translate_implementation_compiled_file fname =
 
 let write_companion_translated_source_file =
   (fun fname src_fname ->
-   let oc = Path.open_out fname in
+   let oc = Pervasives.open_out fname in
    let ppf = Format.formatter_of_out_channel oc in
    Format.fprintf ppf "%a@."
      M_to_target.print src_fname;
-   Path.close_out oc)
+   Pervasives.close_out oc)
 ;;
 
 let translate_companion_source_file src_fname =
@@ -89,11 +90,11 @@ let translate_mtlb_source_file src_fname =
 
 let write_sime_translated_source_file =
   (fun fname src_fname ->
-   let oc = Path.open_out fname in
+   let oc = Pervasives.open_out fname in
    let ppf = Format.formatter_of_out_channel oc in
    Format.fprintf ppf "%a@."
      Mbd_to_target.print src_fname;
-   Path.close_out oc)
+   Pervasives.close_out oc)
 ;;
 
 let translate_sime_source_file src_fname =
