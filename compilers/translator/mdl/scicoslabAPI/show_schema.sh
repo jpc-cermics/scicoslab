@@ -1,6 +1,6 @@
 #!/bin/sh
 
-SCILAB="scilab"
+NSP="nsp"
 SIMPORT="../simport"
 
 CYGWIN="/cygwin/"
@@ -19,25 +19,15 @@ PWD=`pwd`
 
 echo "Includes are found in $INC";
 
-$SIMPORT -I $INC $FILE &&
+$SIMPORT -tl nsp -I $INC $FILE &&
 rm -f $SCILAB_RUN_FILE &&
 (
 cat > $SCILAB_RUN_FILE <<EOF
-  load("SCI/macros/scicos/lib");
-  exec(loadpallibs, 1);
-  options=default_options();
-  %scicos_context=struct();
-  curd=pwd();
-  cd("$CYGWIN$SCICOSLAB_API_DIR");
-  genlib("trancos","$CYGWIN$SCICOSLAB_API_DIR",%t);
-  load("lib");
 
-  cd(curd);
-  [pat,nom,jj]=fileparts("$FILE")
-  scif=pat+nom+".sci";
-  exec(scif,-1);
+  scif=file("rootname","$FILE")+".nsp";
+  exec(scif);
   scicos(scsm);
-  quit;
+  exit;
 EOF
 ) &&
-$SCILAB -f $CYGWIN$SCILAB_RUN_FILE
+$NSP -f $CYGWIN$SCILAB_RUN_FILE
