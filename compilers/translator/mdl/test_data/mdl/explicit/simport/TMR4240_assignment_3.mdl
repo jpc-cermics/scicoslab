@@ -1,0 +1,6887 @@
+Model {
+  Name			  "TMR4240_assignment_3_fix"
+  Version		  6.1
+  MdlSubVersion		  0
+  GraphicalInterface {
+    NumRootInports	    0
+    NumRootOutports	    0
+    ParameterArgumentNames  ""
+    ComputedModelVersion    "1.31"
+    NumModelReferences	    0
+    NumTestPointedSignals   0
+  }
+  SavedCharacterEncoding  "ibm-5348_P100-1997"
+  SaveDefaultBlockParams  on
+  SampleTimeColors	  off
+  LibraryLinkDisplay	  "none"
+  WideLines		  off
+  ShowLineDimensions	  off
+  ShowPortDataTypes	  off
+  ShowLoopsOnError	  on
+  IgnoreBidirectionalLines off
+  ShowStorageClass	  off
+  ShowTestPointIcons	  on
+  ShowViewerIcons	  on
+  SortedOrder		  off
+  ExecutionContextIcon	  off
+  ShowLinearizationAnnotations on
+  RecordCoverage	  off
+  CovPath		  "/"
+  CovSaveName		  "covdata"
+  CovMetricSettings	  "dw"
+  CovNameIncrementing	  off
+  CovHtmlReporting	  on
+  covSaveCumulativeToWorkspaceVar on
+  CovSaveSingleToWorkspaceVar on
+  CovCumulativeVarName	  "covCumulativeData"
+  CovCumulativeReport	  off
+  CovReportOnPause	  on
+  ScopeRefreshTime	  0.035000
+  OverrideScopeRefreshTime on
+  DisableAllScopes	  off
+  DataTypeOverride	  "UseLocalSettings"
+  MinMaxOverflowLogging	  "UseLocalSettings"
+  MinMaxOverflowArchiveMode "Overwrite"
+  BlockNameDataTip	  off
+  BlockParametersDataTip  off
+  BlockDescriptionStringDataTip	off
+  ToolBar		  on
+  StatusBar		  on
+  BrowserShowLibraryLinks on
+  BrowserLookUnderMasks	  on
+  Created		  "Wed Nov 17 07:27:59 2004"
+  UpdateHistory		  "UpdateHistoryNever"
+  ModifiedByFormat	  "%<Auto>"
+  LastModifiedBy	  "Smogeli"
+  ModifiedDateFormat	  "%<Auto>"
+  LastModifiedDate	  "Thu Apr 07 17:39:30 2005"
+  ModelVersionFormat	  "1.%<AutoIncrement:31>"
+  ConfigurationManager	  "None"
+  LinearizationMsg	  "none"
+  Profile		  off
+  ParamWorkspaceSource	  "MATLABWorkspace"
+  AccelSystemTargetFile	  "accel.tlc"
+  AccelTemplateMakefile	  "accel_default_tmf"
+  AccelMakeCommand	  "make_rtw"
+  TryForcingSFcnDF	  off
+  ExtModeBatchMode	  off
+  ExtModeEnableFloating	  on
+  ExtModeTrigType	  "manual"
+  ExtModeTrigMode	  "normal"
+  ExtModeTrigPort	  "1"
+  ExtModeTrigElement	  "any"
+  ExtModeTrigDuration	  1000
+  ExtModeTrigDurationFloating "auto"
+  ExtModeTrigHoldOff	  0
+  ExtModeTrigDelay	  0
+  ExtModeTrigDirection	  "rising"
+  ExtModeTrigLevel	  0
+  ExtModeArchiveMode	  "off"
+  ExtModeAutoIncOneShot	  off
+  ExtModeIncDirWhenArm	  off
+  ExtModeAddSuffixToVar	  off
+  ExtModeWriteAllDataToWs off
+  ExtModeArmWhenConnect	  on
+  ExtModeSkipDownloadWhenConnect off
+  ExtModeLogAll		  on
+  ExtModeAutoUpdateStatusClock on
+  BufferReuse		  on
+  StrictBusMsg		  "None"
+  ProdHWDeviceType	  "32-bit Generic"
+  ShowModelReferenceBlockVersion off
+  ShowModelReferenceBlockIO off
+  Array {
+    Type		    "Handle"
+    Dimension		    1
+    Simulink.ConfigSet {
+      $ObjectID		      1
+      Version		      "1.0.4"
+      Array {
+	Type			"Handle"
+	Dimension		7
+	Simulink.SolverCC {
+	  $ObjectID		  2
+	  Version		  "1.0.4"
+	  StartTime		  "0.0"
+	  StopTime		  "20"
+	  AbsTol		  "auto"
+	  FixedStep		  "0.01"
+	  InitialStep		  "auto"
+	  MaxNumMinSteps	  "-1"
+	  MaxOrder		  5
+	  ExtrapolationOrder	  4
+	  NumberNewtonIterations  1
+	  MaxStep		  "auto"
+	  MinStep		  "auto"
+	  RelTol		  "1e-3"
+	  SolverMode		  "SingleTasking"
+	  Solver		  "ode5"
+	  SolverName		  "ode5"
+	  ZeroCrossControl	  "UseLocalSettings"
+	  PositivePriorityOrder	  off
+	  AutoInsertRateTranBlk	  off
+	  SampleTimeConstraint	  "Unconstrained"
+	  RateTranMode		  "Deterministic"
+	}
+	Simulink.DataIOCC {
+	  $ObjectID		  3
+	  Version		  "1.0.4"
+	  Decimation		  "1"
+	  ExternalInput		  "[t, u]"
+	  FinalStateName	  "xFinal"
+	  InitialState		  "xInitial"
+	  LimitDataPoints	  on
+	  MaxDataPoints		  "1000"
+	  LoadExternalInput	  off
+	  LoadInitialState	  off
+	  SaveFinalState	  off
+	  SaveFormat		  "Array"
+	  SaveOutput		  on
+	  SaveState		  off
+	  SignalLogging		  on
+	  SaveTime		  on
+	  StateSaveName		  "xout"
+	  TimeSaveName		  "tout"
+	  OutputSaveName	  "yout"
+	  SignalLoggingName	  "logsout"
+	  OutputOption		  "RefineOutputTimes"
+	  OutputTimes		  "[]"
+	  Refine		  "1"
+	}
+	Simulink.OptimizationCC {
+	  $ObjectID		  4
+	  Array {
+	    Type		    "Cell"
+	    Dimension		    5
+	    Cell		    "ZeroExternalMemoryAtStartup"
+	    Cell		    "ZeroInternalMemoryAtStartup"
+	    Cell		    "InitFltsAndDblsToZero"
+	    Cell		    "OptimizeModelRefInitCode"
+	    Cell		    "NoFixptDivByZeroProtection"
+	    PropName		    "DisabledProps"
+	  }
+	  Version		  "1.0.4"
+	  BlockReduction	  on
+	  BooleanDataType	  on
+	  ConditionallyExecuteInputs on
+	  ConditionalExecOptimization "on_for_testing"
+	  InlineParams		  off
+	  InlineInvariantSignals  on
+	  OptimizeBlockIOStorage  on
+	  BufferReuse		  on
+	  EnforceIntegerDowncast  on
+	  ExpressionFolding	  on
+	  FoldNonRolledExpr	  on
+	  LocalBlockOutputs	  on
+	  ParameterPooling	  on
+	  RollThreshold		  5
+	  SystemCodeInlineAuto	  off
+	  StateBitsets		  off
+	  DataBitsets		  off
+	  UseTempVars		  off
+	  ZeroExternalMemoryAtStartup on
+	  ZeroInternalMemoryAtStartup on
+	  InitFltsAndDblsToZero	  on
+	  NoFixptDivByZeroProtection off
+	  OptimizeModelRefInitCode off
+	  LifeSpan		  "inf"
+	}
+	Simulink.DebuggingCC {
+	  $ObjectID		  5
+	  Version		  "1.0.4"
+	  RTPrefix		  "error"
+	  ConsistencyChecking	  "none"
+	  ArrayBoundsChecking	  "none"
+	  AlgebraicLoopMsg	  "warning"
+	  ArtificialAlgebraicLoopMsg "warning"
+	  CheckSSInitialOutputMsg on
+	  CheckExecutionContextPreStartOutputMsg off
+	  CheckExecutionContextRuntimeOutputMsg	off
+	  SignalResolutionControl "TryResolveAllWithWarning"
+	  BlockPriorityViolationMsg "warning"
+	  MinStepSizeMsg	  "warning"
+	  SolverPrmCheckMsg	  "warning"
+	  InheritedTsInSrcMsg	  "warning"
+	  DiscreteInheritContinuousMsg "warning"
+	  MultiTaskDSMMsg	  "warning"
+	  MultiTaskRateTransMsg	  "error"
+	  SingleTaskRateTransMsg  "none"
+	  TasksWithSamePriorityMsg "warning"
+	  CheckMatrixSingularityMsg "none"
+	  IntegerOverflowMsg	  "warning"
+	  Int32ToFloatConvMsg	  "warning"
+	  ParameterDowncastMsg	  "error"
+	  ParameterOverflowMsg	  "error"
+	  ParameterPrecisionLossMsg "warning"
+	  UnderSpecifiedDataTypeMsg "none"
+	  UnnecessaryDatatypeConvMsg "none"
+	  VectorMatrixConversionMsg "none"
+	  InvalidFcnCallConnMsg	  "error"
+	  FcnCallInpInsideContextMsg "Use local settings"
+	  SignalLabelMismatchMsg  "none"
+	  UnconnectedInputMsg	  "warning"
+	  UnconnectedOutputMsg	  "warning"
+	  UnconnectedLineMsg	  "warning"
+	  SFcnCompatibilityMsg	  "none"
+	  UniqueDataStoreMsg	  "none"
+	  RootOutportRequireBusObject "warning"
+	  AssertControl		  "UseLocalSettings"
+	  EnableOverflowDetection off
+	  ModelReferenceIOMsg	  "none"
+	  ModelReferenceVersionMismatchMessage "none"
+	  ModelReferenceIOMismatchMessage "none"
+	  ModelReferenceCSMismatchMessage "none"
+	  ModelReferenceSimTargetVerbose off
+	  UnknownTsInhSupMsg	  "warning"
+	  ModelReferenceDataLoggingMessage "warning"
+	  ModelReferenceSymbolNameMessage "warning"
+	}
+	Simulink.HardwareCC {
+	  $ObjectID		  6
+	  Version		  "1.0.4"
+	  ProdBitPerChar	  8
+	  ProdBitPerShort	  16
+	  ProdBitPerInt		  32
+	  ProdBitPerLong	  32
+	  ProdIntDivRoundTo	  "Undefined"
+	  ProdEndianess		  "Unspecified"
+	  ProdWordSize		  32
+	  ProdShiftRightIntArith  on
+	  ProdHWDeviceType	  "32-bit Generic"
+	  TargetBitPerChar	  8
+	  TargetBitPerShort	  16
+	  TargetBitPerInt	  32
+	  TargetBitPerLong	  32
+	  TargetShiftRightIntArith on
+	  TargetIntDivRoundTo	  "Undefined"
+	  TargetEndianess	  "Unspecified"
+	  TargetWordSize	  32
+	  TargetTypeEmulationWarnSuppressLevel 0
+	  TargetPreprocMaxBitsSint 32
+	  TargetPreprocMaxBitsUint 32
+	  TargetHWDeviceType	  "Specified"
+	  TargetUnknown		  off
+	  ProdEqTarget		  on
+	}
+	Simulink.ModelReferenceCC {
+	  $ObjectID		  7
+	  Version		  "1.0.4"
+	  UpdateModelReferenceTargets "IfOutOfDateOrStructuralChange"
+	  CheckModelReferenceTargetMessage "error"
+	  ModelReferenceNumInstancesAllowed "Multi"
+	  ModelReferencePassRootInputsByReference on
+	  ModelReferenceMinAlgLoopOccurrences off
+	}
+	Simulink.RTWCC {
+	  $BackupClass		  "Simulink.RTWCC"
+	  $ObjectID		  8
+	  Array {
+	    Type		    "Cell"
+	    Dimension		    1
+	    Cell		    "IncludeHyperlinkInReport"
+	    PropName		    "DisabledProps"
+	  }
+	  Version		  "1.0.4"
+	  SystemTargetFile	  "grt.tlc"
+	  GenCodeOnly		  off
+	  MakeCommand		  "make_rtw"
+	  TemplateMakefile	  "grt_default_tmf"
+	  GenerateReport	  off
+	  SaveLog		  off
+	  RTWVerbose		  on
+	  RetainRTWFile		  off
+	  ProfileTLC		  off
+	  TLCDebug		  off
+	  TLCCoverage		  off
+	  TLCAssert		  off
+	  ProcessScriptMode	  "Default"
+	  ConfigurationMode	  "Optimized"
+	  ConfigAtBuild		  off
+	  IncludeHyperlinkInReport off
+	  LaunchReport		  off
+	  Array {
+	    Type		    "Handle"
+	    Dimension		    2
+	    Simulink.CodeAppCC {
+	      $ObjectID		      9
+	      Array {
+		Type			"Cell"
+		Dimension		9
+		Cell			"IgnoreCustomStorageClasses"
+		Cell			"InsertBlockDesc"
+		Cell			"SFDataObjDesc"
+		Cell			"SimulinkDataObjDesc"
+		Cell			"DefineNamingRule"
+		Cell			"SignalNamingRule"
+		Cell			"ParamNamingRule"
+		Cell			"InlinedPrmAccess"
+		Cell			"CustomSymbolStr"
+		PropName		"DisabledProps"
+	      }
+	      Version		      "1.0.4"
+	      ForceParamTrailComments off
+	      GenerateComments	      on
+	      IgnoreCustomStorageClasses on
+	      IncHierarchyInIds	      off
+	      MaxIdLength	      31
+	      PreserveName	      off
+	      PreserveNameWithParent  off
+	      ShowEliminatedStatement off
+	      IncAutoGenComments      off
+	      SimulinkDataObjDesc     off
+	      SFDataObjDesc	      off
+	      IncDataTypeInIds	      off
+	      PrefixModelToSubsysFcnNames on
+	      CustomSymbolStr	      "$R$N$M"
+	      MangleLength	      1
+	      DefineNamingRule	      "None"
+	      ParamNamingRule	      "None"
+	      SignalNamingRule	      "None"
+	      InsertBlockDesc	      off
+	      SimulinkBlockComments   on
+	      EnableCustomComments    off
+	      InlinedPrmAccess	      "Literals"
+	      ReqsInCode	      off
+	    }
+	    Simulink.GRTTargetCC {
+	      $BackupClass	      "Simulink.TargetCC"
+	      $ObjectID		      10
+	      Array {
+		Type			"Cell"
+		Dimension		12
+		Cell			"IncludeMdlTerminateFcn"
+		Cell			"CombineOutputUpdateFcns"
+		Cell			"SuppressErrorStatus"
+		Cell			"ERTCustomFileBanners"
+		Cell			"GenerateSampleERTMain"
+		Cell			"MultiInstanceERTCode"
+		Cell			"PurelyIntegerCode"
+		Cell			"SupportNonFinite"
+		Cell			"SupportComplex"
+		Cell			"SupportAbsoluteTime"
+		Cell			"SupportContinuousTime"
+		Cell			"SupportNonInlinedSFcns"
+		PropName		"DisabledProps"
+	      }
+	      Version		      "1.0.4"
+	      TargetFcnLib	      "ansi_tfl_tmw.mat"
+	      GenFloatMathFcnCalls    "ANSI_C"
+	      UtilityFuncGeneration   "Auto"
+	      GenerateFullHeader      on
+	      GenerateSampleERTMain   off
+	      IsPILTarget	      off
+	      ModelReferenceCompliant on
+	      IncludeMdlTerminateFcn  on
+	      CombineOutputUpdateFcns off
+	      SuppressErrorStatus     off
+	      IncludeFileDelimiter    "Auto"
+	      ERTCustomFileBanners    off
+	      SupportAbsoluteTime     on
+	      LogVarNameModifier      "rt_"
+	      MatFileLogging	      on
+	      MultiInstanceERTCode    off
+	      SupportNonFinite	      on
+	      SupportComplex	      on
+	      PurelyIntegerCode	      off
+	      SupportContinuousTime   on
+	      SupportNonInlinedSFcns  on
+	      ExtMode		      off
+	      ExtModeStaticAlloc      off
+	      ExtModeTesting	      off
+	      ExtModeStaticAllocSize  1000000
+	      ExtModeTransport	      0
+	      ExtModeMexFile	      "ext_comm"
+	      RTWCAPISignals	      off
+	      RTWCAPIParams	      off
+	      RTWCAPIStates	      off
+	      GenerateASAP2	      off
+	    }
+	    PropName		    "Components"
+	  }
+	}
+	PropName		"Components"
+      }
+      Name		      "Configuration"
+      SimulationMode	      "normal"
+      CurrentDlgPage	      "Solver"
+    }
+    PropName		    "ConfigurationSets"
+  }
+  Simulink.ConfigSet {
+    $PropName		    "ActiveConfigurationSet"
+    $ObjectID		    1
+  }
+  BlockDefaults {
+    Orientation		    "right"
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    NamePlacement	    "normal"
+    FontName		    "Helvetica"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+    ShowName		    on
+  }
+  BlockParameterDefaults {
+    Block {
+      BlockType		      Abs
+      SaturateOnIntegerOverflow	on
+      ZeroCross		      on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      ActionPort
+      InitializeStates	      "held"
+      ActionType	      "unset"
+    }
+    Block {
+      BlockType		      BusCreator
+      Inputs		      "4"
+      DisplayOption	      "none"
+      BusObject		      "BusObject"
+      NonVirtualBus	      off
+    }
+    Block {
+      BlockType		      BusSelector
+      MuxedOutput	      off
+    }
+    Block {
+      BlockType		      SwitchCase
+      CaseConditions	      "{1}"
+      CaseShowDefault	      on
+      ZeroCross		      on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Clock
+      DisplayTime	      off
+    }
+    Block {
+      BlockType		      Constant
+      Value		      "1"
+      VectorParams1D	      on
+      OutDataTypeMode	      "Inherit from 'Constant value'"
+      OutDataType	      "sfix(16)"
+      ConRadixGroup	      "Use specified scaling"
+      OutScaling	      "2^0"
+      SampleTime	      "inf"
+    }
+    Block {
+      BlockType		      Demux
+      Outputs		      "4"
+      DisplayOption	      "none"
+      BusSelectionMode	      off
+    }
+    Block {
+      BlockType		      EnablePort
+      StatesWhenEnabling      "held"
+      ShowOutputPort	      off
+      ZeroCross		      on
+    }
+    Block {
+      BlockType		      Fcn
+      Expr		      "sin(u[1])"
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Gain
+      Gain		      "1"
+      Multiplication	      "Element-wise(K.*u)"
+      ParameterDataTypeMode   "Same as input"
+      ParameterDataType	      "sfix(16)"
+      ParameterScalingMode    "Best Precision: Matrix-wise"
+      ParameterScaling	      "2^0"
+      OutDataTypeMode	      "Same as input"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      SignalConversion
+      OverrideOpt	      off
+    }
+    Block {
+      BlockType		      If
+      NumInputs		      "1"
+      IfExpression	      "u1 > 0"
+      ShowElse		      on
+      ZeroCross		      on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      InitialCondition
+      Value		      "1"
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Inport
+      BusObject		      "BusObject"
+      BusOutputAsStruct	      off
+      PortDimensions	      "-1"
+      SampleTime	      "-1"
+      DataType		      "auto"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+      SignalType	      "auto"
+      SamplingMode	      "auto"
+      Interpolate	      on
+    }
+    Block {
+      BlockType		      Integrator
+      ExternalReset	      "none"
+      InitialConditionSource  "internal"
+      InitialCondition	      "0"
+      LimitOutput	      off
+      UpperSaturationLimit    "inf"
+      LowerSaturationLimit    "-inf"
+      ShowSaturationPort      off
+      ShowStatePort	      off
+      AbsoluteTolerance	      "auto"
+      IgnoreLimit	      off
+      ZeroCross		      on
+    }
+    Block {
+      BlockType		      Logic
+      Operator		      "AND"
+      Inputs		      "2"
+      AllPortsSameDT	      on
+      OutDataTypeMode	      "Logical (see Configuration Parameters: Optimiza"
+"tion)"
+      LogicDataType	      "uint(8)"
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Lookup2D
+      RowIndex		      "[0 1]"
+      ColumnIndex	      "[0 1]"
+      OutputValues	      "[0 0;0 0]"
+      LookUpMeth	      "Interpolation-Extrapolation"
+      InputSameDT	      on
+      OutDataTypeMode	      "Same as first input"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      SampleTime	      "-1"
+      LUTDesignTableMode      "Redesign Table"
+      LUTDesignDataSource     "Block Dialog"
+      LUTDesignFunctionName   "sqrt(x)"
+      LUTDesignUseExistingBP  on
+      LUTDesignRelError	      "0.01"
+      LUTDesignAbsError	      "1e-6"
+    }
+    Block {
+      BlockType		      Math
+      Operator		      "exp"
+      OutputSignalType	      "auto"
+      SampleTime	      "-1"
+      OutDataTypeMode	      "Same as first input"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+    }
+    Block {
+      BlockType		      Memory
+      X0		      "0"
+      InheritSampleTime	      off
+      LinearizeMemory	      off
+      StateMustResolveToSignalObject off
+      RTWStateStorageClass    "Auto"
+    }
+    Block {
+      BlockType		      Merge
+      Inputs		      "2"
+      InitialOutput	      "[]"
+      AllowUnequalInputPortWidths off
+      InputPortOffsets	      "[]"
+    }
+    Block {
+      BlockType		      MinMax
+      Function		      "min"
+      Inputs		      "1"
+      InputSameDT	      on
+      OutDataTypeMode	      "Inherit via internal rule"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      ZeroCross		      on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Mux
+      Inputs		      "4"
+      DisplayOption	      "none"
+      BusObject		      "BusObject"
+      NonVirtualBus	      off
+    }
+    Block {
+      BlockType		      Outport
+      Port		      "1"
+      BusObject		      "BusObject"
+      BusOutputAsStruct	      off
+      PortDimensions	      "-1"
+      SampleTime	      "-1"
+      DataType		      "auto"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+      SignalType	      "auto"
+      SamplingMode	      "auto"
+      OutputWhenDisabled      "held"
+      InitialOutput	      "[]"
+    }
+    Block {
+      BlockType		      Product
+      Inputs		      "2"
+      Multiplication	      "Element-wise(.*)"
+      InputSameDT	      on
+      OutDataTypeMode	      "Same as first input"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+      LockScale		      off
+      RndMeth		      "Zero"
+      SaturateOnIntegerOverflow	on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Quantizer
+      QuantizationInterval    "0.5"
+      LinearizeAsGain	      on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      RandomNumber
+      Mean		      "0"
+      Variance		      "1"
+      Seed		      "0"
+      SampleTime	      "-1"
+      VectorParams1D	      on
+    }
+    Block {
+      BlockType		      RateLimiter
+      RisingSlewLimit	      "1"
+      FallingSlewLimit	      "-1"
+      SampleTimeMode	      "continuous"
+      InitialCondition	      "0"
+      LinearizeAsGain	      on
+    }
+    Block {
+      BlockType		      Saturate
+      UpperLimit	      "0.5"
+      LowerLimit	      "-0.5"
+      LinearizeAsGain	      on
+      ZeroCross		      on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Scope
+      Floating		      off
+      ModelBased	      off
+      TickLabels	      "OneTimeTick"
+      ZoomMode		      "on"
+      Grid		      "on"
+      TimeRange		      "auto"
+      YMin		      "-5"
+      YMax		      "5"
+      SaveToWorkspace	      off
+      SaveName		      "ScopeData"
+      LimitDataPoints	      on
+      MaxDataPoints	      "5000"
+      Decimation	      "1"
+      SampleInput	      off
+      SampleTime	      "0"
+    }
+    Block {
+      BlockType		      Selector
+      InputType		      "Vector"
+      IndexMode		      "One-based"
+      ElementSrc	      "Internal"
+      Elements		      "1"
+      RowSrc		      "Internal"
+      Rows		      "1"
+      ColumnSrc		      "Internal"
+      Columns		      "1"
+      InputPortWidth	      "-1"
+      IndexIsStartValue	      off
+      OutputPortSize	      "1"
+    }
+    Block {
+      BlockType		      "S-Function"
+      FunctionName	      "system"
+      SFunctionModules	      "''"
+      PortCounts	      "[]"
+    }
+    Block {
+      BlockType		      Signum
+      ZeroCross		      on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Sin
+      SineType		      "Time based"
+      TimeSource	      "Use simulation time"
+      Amplitude		      "1"
+      Bias		      "0"
+      Frequency		      "1"
+      Phase		      "0"
+      Samples		      "10"
+      Offset		      "0"
+      SampleTime	      "-1"
+      VectorParams1D	      on
+    }
+    Block {
+      BlockType		      StateSpace
+      A			      "1"
+      B			      "1"
+      C			      "1"
+      D			      "1"
+      X0		      "0"
+      AbsoluteTolerance	      "auto"
+      Realization	      "auto"
+    }
+    Block {
+      BlockType		      SubSystem
+      ShowPortLabels	      on
+      Permissions	      "ReadWrite"
+      PermitHierarchicalResolution "All"
+      SystemSampleTime	      "-1"
+      RTWFcnNameOpts	      "Auto"
+      RTWFileNameOpts	      "Auto"
+      SimViewingDevice	      off
+      DataTypeOverride	      "UseLocalSettings"
+      MinMaxOverflowLogging   "UseLocalSettings"
+    }
+    Block {
+      BlockType		      Sum
+      IconShape		      "rectangular"
+      Inputs		      "++"
+      InputSameDT	      on
+      OutDataTypeMode	      "Same as first input"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Switch
+      Criteria		      "u2 >= Threshold"
+      Threshold		      "0"
+      InputSameDT	      on
+      OutDataTypeMode	      "Inherit via internal rule"
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      ZeroCross		      on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Terminator
+    }
+    Block {
+      BlockType		      TransportDelay
+      DelayTime		      "1"
+      InitialInput	      "0"
+      BufferSize	      "1024"
+      PadeOrder		      "0"
+      TransDelayFeedthrough   off
+    }
+    Block {
+      BlockType		      Trigonometry
+      Operator		      "sin"
+      OutputSignalType	      "auto"
+      SampleTime	      "-1"
+    }
+  }
+  AnnotationDefaults {
+    HorizontalAlignment	    "center"
+    VerticalAlignment	    "middle"
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    FontName		    "Helvetica"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+  }
+  LineDefaults {
+    FontName		    "Helvetica"
+    FontSize		    9
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+  }
+  System {
+    Name		    "TMR4240_assignment_3_fix"
+    Location		    [321, 119, 1397, 1033]
+    Open		    on
+    ModelBrowserVisibility  on
+    ModelBrowserWidth	    200
+    ScreenColor		    "white"
+    PaperOrientation	    "landscape"
+    PaperPositionMode	    "auto"
+    PaperType		    "A4"
+    PaperUnits		    "centimeters"
+    ZoomFactor		    "100"
+    ReportName		    "simulink-default.rpt"
+    Block {
+      BlockType		      Constant
+      Name		      "Constant2"
+      Position		      [190, 330, 220, 360]
+      BackgroundColor	      "green"
+      Value		      "120"
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "Constant3"
+      Position		      [400, 395, 430, 425]
+      BackgroundColor	      "green"
+      Value		      "[0 0 0]"
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Controller"
+      Ports		      [2, 1]
+      Position		      [270, 240, 370, 380]
+      BackgroundColor	      "lightBlue"
+      TreatAsAtomicUnit	      off
+      MinAlgLoopOccurrences   off
+      RTWSystemCode	      "Auto"
+      MaskType		      "RPS controller, Simulation version"
+      MaskPromptString	      "K_T0|D|rho|PID_Kp|PID_Ti|PID_Td|PID integrator "
+"windup limit"
+      MaskStyleString	      "edit,edit,edit,edit,edit,edit,edit"
+      MaskTunableValueString  "on,on,on,on,on,on,on"
+      MaskCallbackString      "||||||"
+      MaskEnableString	      "on,on,on,on,on,on,on"
+      MaskVisibilityString    "on,on,on,on,on,on,on"
+      MaskToolTipString	      "on,on,on,on,on,on,on"
+      MaskVarAliasString      ",,,,,,"
+      MaskVariables	      "Ctr_Thruster_KT0=@1;Ctr_Thruster_D=@2;Ctr_Thrus"
+"ter_rho=@3;Ctr_Thruster_PID_Kp=@4;Ctr_Thruster_PID_Ti=@5;Ctr_Thruster_PID_Td="
+"@6;Ctr_Thruster_PID_int_limit=@7;"
+      MaskIconFrame	      on
+      MaskIconOpaque	      on
+      MaskIconRotate	      "none"
+      MaskIconUnits	      "autoscale"
+      MaskValueString	      "0.4594|4|1025|200000|0.3|0|0.8*4*2E5"
+      MaskTabNameString	      ",,,,,,"
+      System {
+	Name			"Controller"
+	Location		[1888, 82, 2958, 1008]
+	Open			off
+	ModelBrowserVisibility	on
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"A4"
+	PaperUnits		"centimeters"
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "n"
+	  Position		  [95, 82, 125, 98]
+	  BackgroundColor	  "green"
+	  Port			  "1"
+	  IconDisplay		  "Port number"
+	  LatchInput		  off
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "T_ref"
+	  Position		  [100, 133, 130, 147]
+	  BackgroundColor	  "green"
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	  LatchInput		  off
+	}
+	Block {
+	  BlockType		  Constant
+	  Name			  "Constant2"
+	  Position		  [270, 100, 300, 130]
+	  BackgroundColor	  "green"
+	  Value			  "100E3"
+	}
+	Block {
+	  BlockType		  Terminator
+	  Name			  "Terminator"
+	  Position		  [185, 80, 205, 100]
+	  BackgroundColor	  "red"
+	}
+	Block {
+	  BlockType		  Terminator
+	  Name			  "Terminator1"
+	  Position		  [185, 130, 205, 150]
+	  BackgroundColor	  "red"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "Q_c"
+	  Position		  [330, 107, 360, 123]
+	  BackgroundColor	  "red"
+	  IconDisplay		  "Port number"
+	  BusOutputAsStruct	  off
+	}
+	Line {
+	  SrcBlock		  "n"
+	  SrcPort		  1
+	  DstBlock		  "Terminator"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "T_ref"
+	  SrcPort		  1
+	  DstBlock		  "Terminator1"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Constant2"
+	  SrcPort		  1
+	  DstBlock		  "Q_c"
+	  DstPort		  1
+	}
+	Annotation {
+	  Name			  "Insert your filters/controllers etc. here"
+	  Position		  [228, 67]
+	}
+      }
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "Manual Switch"
+      Ports		      [2, 1]
+      Position		      [880, 262, 910, 298]
+      SourceBlock	      "simulink/Signal\nRouting/Manual Switch"
+      SourceType	      "Manual Switch"
+      ShowPortLabels	      on
+      sw		      "1"
+      action		      "0"
+    }
+    Block {
+      BlockType		      Memory
+      Name		      "Memory"
+      Position		      [500, 180, 530, 210]
+      Orientation	      "left"
+      BackgroundColor	      "yellow"
+    }
+    Block {
+      BlockType		      Mux
+      Name		      "Mux"
+      Ports		      [2, 1]
+      Position		      [860, 331, 865, 369]
+      ShowName		      off
+      Inputs		      "2"
+      DisplayOption	      "bar"
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Propeller for \nAssignment 3\nTMR 4240"
+      Ports		      [3, 5]
+      Position		      [475, 261, 585, 559]
+      BackgroundColor	      "yellow"
+      TreatAsAtomicUnit	      off
+      MinAlgLoopOccurrences   off
+      RTWSystemCode	      "Auto"
+      MaskDescription	      "Propeller for Assignment 3, TMR 4240:\n\nD = 4 "
+"m;\nKT_0 = 0.4594;\nKQ_0 = 0.0680;\nn_max = 150 rpm;\nP_max = 7E6 W;\nQ_max ="
+" 8E6 Nm;\nT_m = 0.1 s;"
+      MaskPromptString	      "Submergence (m)|Wave calculation|Cross-coupling"
+" loss|Ventilation loss"
+      MaskStyleString	      "edit,checkbox,checkbox,checkbox"
+      MaskTunableValueString  "on,on,on,on"
+      MaskCallbackString      "|||"
+      MaskEnableString	      "on,on,on,on"
+      MaskVisibilityString    "on,on,on,on"
+      MaskToolTipString	      "on,on,on,on"
+      MaskVarAliasString      ",,,"
+      MaskVariables	      "z=@1;wavecalc=@2;cc_loss=@3;vent_loss=@4;"
+      MaskIconFrame	      on
+      MaskIconOpaque	      on
+      MaskIconRotate	      "none"
+      MaskIconUnits	      "autoscale"
+      MaskValueString	      "4|on|on|on"
+      MaskTabNameString	      ",,,"
+      System {
+	Name			"Propeller for \nAssignment 3\nTMR 4240"
+	Location		[302, 82, 1378, 1008]
+	Open			off
+	ModelBrowserVisibility	on
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"A4"
+	PaperUnits		"centimeters"
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "Q_c"
+	  Position		  [60, 93, 90, 107]
+	  BackgroundColor	  "green"
+	  Port			  "1"
+	  IconDisplay		  "Port number"
+	  LatchInput		  off
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Current"
+	  Position		  [60, 193, 90, 207]
+	  BackgroundColor	  "green"
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	  LatchInput		  off
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Waves"
+	  Position		  [60, 243, 90, 257]
+	  BackgroundColor	  "green"
+	  Port			  "3"
+	  IconDisplay		  "Port number"
+	  LatchInput		  off
+	}
+	Block {
+	  BlockType		  Constant
+	  Name			  "Constant4"
+	  Position		  [25, 285, 55, 315]
+	  BackgroundColor	  "green"
+	  Value			  "[0 0 0 0 0 0]"
+	}
+	Block {
+	  BlockType		  Constant
+	  Name			  "Constant5"
+	  Position		  [45, 135, 75, 165]
+	  BackgroundColor	  "green"
+	  Value			  "0"
+	}
+	Block {
+	  BlockType		  Constant
+	  Name			  "Constant6"
+	  Position		  [45, 35, 75, 65]
+	  BackgroundColor	  "green"
+	  Value			  "0"
+	}
+	Block {
+	  BlockType		  Constant
+	  Name			  "Constant7"
+	  Position		  [40, 385, 70, 415]
+	  BackgroundColor	  "green"
+	  Value			  "[0 0 0]"
+	}
+	Block {
+	  BlockType		  Terminator
+	  Name			  "Terminator"
+	  Position		  [260, 380, 280, 400]
+	  BackgroundColor	  "red"
+	  ShowName		  off
+	}
+	Block {
+	  BlockType		  Terminator
+	  Name			  "Terminator1"
+	  Position		  [260, 350, 280, 370]
+	  BackgroundColor	  "red"
+	  ShowName		  off
+	}
+	Block {
+	  BlockType		  Terminator
+	  Name			  "Terminator2"
+	  Position		  [260, 320, 280, 340]
+	  BackgroundColor	  "red"
+	  ShowName		  off
+	}
+	Block {
+	  BlockType		  Terminator
+	  Name			  "Terminator3"
+	  Position		  [255, 230, 275, 250]
+	  BackgroundColor	  "red"
+	  ShowName		  off
+	}
+	Block {
+	  BlockType		  Terminator
+	  Name			  "Terminator4"
+	  Position		  [255, 140, 275, 160]
+	  BackgroundColor	  "red"
+	  ShowName		  off
+	}
+	Block {
+	  BlockType		  Terminator
+	  Name			  "Terminator5"
+	  Position		  [255, 110, 275, 130]
+	  BackgroundColor	  "red"
+	  ShowName		  off
+	}
+	Block {
+	  BlockType		  Terminator
+	  Name			  "Terminator6"
+	  Position		  [265, 50, 285, 70]
+	  BackgroundColor	  "red"
+	  ShowName		  off
+	}
+	Block {
+	  BlockType		  SubSystem
+	  Name			  "Thruster dynamics"
+	  Ports			  [8, 12]
+	  Position		  [115, 29, 240, 421]
+	  BackgroundColor	  "yellow"
+	  AncestorBlock		  "marine_gnc_extras/Propulsion/Thruster dynam"
+"ics"
+	  FontName		  "Arial"
+	  TreatAsAtomicUnit	  off
+	  MinAlgLoopOccurrences	  off
+	  RTWSystemCode		  "Auto"
+	  MaskType		  "Thruster dynamics"
+	  MaskDescription	  "Thruster dynamic model, including motor and"
+" shaft dynamics, azimuth dynamics for azimuthing thrusters, pitch dynamics fo"
+"r controllable pith propellers, calculation of effective thruster submergence"
+" and relative water velocity at the thruster position, different propeller mo"
+"dels and thrust loss effects.\n"
+	  MaskHelp		  "Thruster dynamic model, including simplifie"
+"d motor dynamics, azimuth dynamics for azimuthing thrusters,\npitch dynamics "
+"for controllable pith propellers, calculation of effective \nthruster\nsubmer"
+"gence and relative water velocity at the thruster position, different \nprope"
+"ller\nmodels and thrust loss effects. \n<br>\n<p>\nInputs: \n\n<p>\n<b>Dir_ct"
+"r:</b> [rad] Desired azimuth from the DP system, only for azimuthing thruster"
+"<br>\n<b>Q_ctr</b>: [Nm] Desired motor torque from the thruster control syste"
+"m<br>\n<b>PD_ctr</b>: [-] Desired pitch ratio from the DP system, only for CP"
+" propeller<br>\n<b>Current</b>: [m/s] Current velocity in NED [u, v, w]<br>\n"
+"<b>Waves</b>: Bus Wave parameters: Amplitude, phase, frequency, wave number a"
+"nd direction<br>\n<b>Eta</b>: [m rad] Generalized vessel position vector in N"
+"ED [x, y, z, phi, theta, psi]<br>\n<b>Nu</b>: [m/s rad/s] Generalized vessel "
+"velocity vector in Body [u, v, w, p, q, r]<br>\n<b>V_int</b>: [m/s] Water vel"
+"ocity in NED due to race of nearby thrusters [u v w]<br>\n<br>\nOutputs: \n\n"
+"<p>\n<b>Tau</b>: [N Nm] Generalized force vector in Body [Fx, Fy, Fz, Mx, My "
+",Mz]<br>\n<b>n_p</b>: [RPS] Propeller shaft speed <br>\n<b>Dir</b>: [rad] Pro"
+"peller azimuth in Body coordinates<br>\n<b>PD</b>: [-] Propeller pitch/diamet"
+"er ratio<br>\n<b>Q_m</b>: [Nm] Propeller motor torque<br>\n<b>Power</b>: [W] "
+"The power consumed by the propeller<br>\n<b>U_a</b>: [m/s] Induced velocity f"
+"rom the thruster<br>\n<b>T_p</b>: [N] Propeller thrust<br>\n<b>Q_p</b>: [Nm] "
+"Propeller torque<br>\n<b>beta_t</b>: [-] Thrust loss factor<br>\n<b>beta_q</b"
+">: [-] Torque loss factor<br>\n<b>Log</b>: [-] Propeller log vector for savin"
+"g, see below<br>\n<br>\nSubsystems: \n\n<p>\nMotor dynamics<br>\nShaft dynami"
+"cs<br>\nNominal thruster characteristics<br>\nRelative submergence and veloci"
+"ty<br>\nLoss calculation<br>\nThrust loss<br>\nThrust vector<br>\nInduced vel"
+"ocity<br>\n<br>\nAuthor: Oyvind Notland Smogeli<br>\n<br>\nDate: 17.11.2004<b"
+"r>\n<br>\nRevisions: -<br>\n<br>\n+++++++++++++++++++++++++++++++++++++++++++"
+"++++++++++++++++++++++++++++++++++++++++++++++\n<br>\nDescription:<br>\n<br>"
+"\nThe motor dynamics block accounts for the thruster motor, azimuth motor and"
+" \npitch dynamics.\nIt takes desired mtoor torque, propeller azimuth and prop"
+"eller pitch ratio as input, and gives \nthe actual motor torque, propeller az"
+"imuth and propeller pitch ratio as output. The propeller shaft speed is\ncalu"
+"lated in the shaft dynamics block. The relative submergence and velocity \nbl"
+"ock takes vessel\nposition and velocity, waves, current and&nbsp; as input, a"
+"nd outputs the effective \nsubmergence\nand relative thruster velocity with r"
+"espect to the water. For a tunnel thruster, \nsubmergence\nand velocity are c"
+"alculated for both tunnel openings. The propeller shaft speed, \npitch ratio,"
+"\nrelative thruster velocity and effective submergence drives the nominal thr"
+"uster \ncharacteristics\nblock, which outputs nominal propeller thrust and to"
+"rque according to the \nspecified thruster\nmodel. The effective submergence,"
+" relative velocity, nominal thrust and shaft \nspeed drives the\nloss calcula"
+"tion block, which outputs thrust loss factors beta. The nominal \npropeller t"
+"hrust\nand torque are corrected with beta in the thrust loss block, which out"
+"puts the \nactual propeller\nthrust and torque. The propeller torque is only "
+"used for calculating the \nconsumed power in the\nsimplified model, whereas t"
+"he thrust is converted to a generalized thrust vector \nin Body\ncoordinates "
+"in the thrust vector block. the induced velocity is output to be \nused for c"
+"alculating the velocity over a rudder or for thruster-thruster \ninteraction."
+"<br>\n<br>\nThe log vector specification is:<br>\n<br>\n1	T_p_nom<br>"
+"\n2	Q_p_nom<br>\n3	T_p_ax<br>\n4	Q_p_ax<br>\n5	be"
+"ta_vent<br>\n6	beta_cc<br>\n7	n_p<br>\n8	Q_m<br>\n9"
+"	Dir<br>\n10	PD<br>\n11	V_a1(1)<br>\n12	V_a1(2)<b"
+"r>\n13	V_a1(3)<br>\n14	V_a2(1)<br>\n15	V_a2(2)<br>\n16"
+"	V_a2(3)<br>\n17	h1<br>\n18	h2<br>\n"
+	  MaskPromptString	  "Page|Thruster parameter structure (Vessel.T"
+"hruster), or 0 for using mask data|Thruster enable|Thruster index|Relative ve"
+"locity calculation {0,1}|Wave calculation {0,1}|Thruster interaction effects "
+"{0,1}|Cross-coupling loss {0,1}|Ventilation loss {0,1}|Thruster model type|Az"
+"imuthing thruster|Tunnel thruster|Thruster diameter [m]|Position in Body CS ["
+"m] 1x3 (Starboard opening for tunnel thruster)|Direction [rad] for fixed thru"
+"ster. 0 is thrust ahead, pi/2 starboard|Azimuth rate limit [rad/s]|Thruster m"
+"otor model type|Motor time constant [s]|Motor time delay [s]|Max motor torque"
+" [Nm]|Max motor power [W]|Gear ratio motor:propeller [-]|Shaft inertia seen f"
+"rom motor [kgm^2]|Shaft friction coefficient Kw [-]|Propeller RPM saturation "
+"limits [max min]|Wake factor [-] (0 for DP, 0.1 for transit, nonzero only for"
+" main prop)|Thrust deduction [-] (0 for DP, 0.2 for transit, nonzero only for"
+" main prop)|Pitch ratio rate saturation limit [1/s]|Pitch ratio max and min ["
+"-] 1x2|4 quadrant Ct* a coefs 1x21|4 quadrant Ct* b coefs 1x21|4 quadrant Cq*"
+" a coefs 1x21|4 quadrant Cq* b coefs 1x21|1 quadrant Kt polynomial 1x3|1 quad"
+"rant Kq polynomial 1x3|Reverse thrust reduction factor (1 for no reduction)|C"
+"PP Kt polynomial 1x4|CPP Kq polynomial 1x4|PD exponent (typically 1.5 - 2)|Ca"
+"vitation number Kt polynomial 1x4|Cavitation number Kq polynomial 1x4|Cavitat"
+"ion number limit values 1x3 [sigma_L, Kt0, Kq0]|Tunnel beta polynomial 1x4|Tu"
+"nnel beta line 1x2|Tunnel beta limit values 1x2|Cross coupling drag coef [-] "
+"(0.31 for open, 1.125 for ducted prop.)|Torque loss factor exponent (Typicall"
+"y 0.65)|Ventilation loss matrix 5x4|Ventilation loss hR 1x5|Ventilation loss "
+"nrel 1x4|Constant of gravity [m/s^2]|Density of seawater [kg/m^3]|Atmospheric"
+" pressure [Pa]|Evaporation pressure of water [Pa]|Small number"
+	  MaskStyleString	  "popup(1|2|3|4|5),edit,checkbox,popup(1|2|3|"
+"4|5|6|7|8|9|10|11|12|13|14|15),edit,edit,edit,edit,edit,popup(4 quadrant mode"
+"l|1 quadrant model|Cav. num. model|CPP model),checkbox,checkbox,edit,edit,edi"
+"t,edit,popup(No dynamics|Time constant|Time constant and time delay),edit,edi"
+"t,edit,edit,edit,edit,edit,edit,edit,edit,edit,edit,edit,edit,edit,edit,edit,"
+"edit,edit,edit,edit,edit,edit,edit,edit,edit,edit,edit,edit,edit,edit,edit,ed"
+"it,edit,edit,edit,edit,edit"
+	  MaskTunableValueString  "on,on,on,on,on,on,on,on,on,on,on,on,on,on,o"
+"n,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,"
+"on,on,on,on,on,on,on,on,on,on,on,on,on,on,on"
+	  MaskCallbackString	  "MSS_mask_page(12);\n|||||||||||||||||||||||"
+"|||||||||||||||||||||||||||||||"
+	  MaskEnableString	  "on,on,on,on,on,on,on,on,on,on,on,on,on,on,o"
+"n,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,"
+"on,on,on,on,on,on,on,on,on,on,on,on,on,on,on"
+	  MaskVisibilityString	  "on,off,off,off,off,off,off,off,off,off,off,"
+"off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,off,o"
+"ff,off,off,off,off,off,on,on,on,on,on,on,on,on,on,on,on,on,off,off,off,off,of"
+"f,off,off"
+	  MaskToolTipString	  "on,on,on,on,on,on,on,on,on,on,on,on,on,on,o"
+"n,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,on,"
+"on,on,on,on,on,on,on,on,on,on,on,on,on,on,on"
+	  MaskVarAliasString	  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"
+",,,,,,,,,,,"
+	  MaskVariables		  "page=@1;Par_Thruster=@2;Par_Thruster_enable"
+"=@3;thruster_index=@4;Par_Thruster_Velocitycalc=@5;Par_Thruster_Wavecalc=@6;P"
+"ar_Thruster_Interaction=@7;Par_Thruster_Cc_loss=@8;Par_Thruster_Vent_loss=@9;"
+"Par_Thruster_type=@10;Par_Thruster_azimuth=@11;Par_Thruster_tunnel=@12;Par_Th"
+"ruster_D=@13;Par_Thruster_r_p=@14;Par_Thruster_dir=@15;Par_Thruster_rate_dir_"
+"max=@16;Par_Thruster_Motor_type=@17;Par_Thruster_T_m=@18;Par_Thruster_Tau_m=@"
+"19;Par_Thruster_Q_m_max=@20;Par_Thruster_P_max=@21;Par_Thruster_gear_ratio=@2"
+"2;Par_Thruster_J_m=@23;Par_Thruster_Kw=@24;Par_Thruster_RPM_p_lim=@25;Par_Thr"
+"uster_w=@26;Par_Thruster_t=@27;Par_Thruster_rate_PD_max=@28;Par_Thruster_PD_l"
+"im=@29;Par_Thruster_a_coeff_ct=@30;Par_Thruster_b_coeff_ct=@31;Par_Thruster_a"
+"_coeff_cq=@32;Par_Thruster_b_coeff_cq=@33;Par_Thruster_Ktp=@34;Par_Thruster_K"
+"qp=@35;Par_Thruster_reverse_reduction=@36;Par_Thruster_CPP_Ktp=@37;Par_Thrust"
+"er_CPP_Kqp=@38;Par_Thruster_PD_exp=@39;Par_Thruster_Kt_poly=@40;Par_Thruster_"
+"Kq_poly=@41;Par_Thruster_Tunnel_lim=@42;Par_Thruster_Beta_poly=@43;Par_Thrust"
+"er_Beta_line=@44;Par_Thruster_Beta_lim=@45;Par_Thruster_Kcc=@46;Par_Thruster_"
+"Q_loss=@47;Par_Thruster_Loss_M=@48;Par_Thruster_Loss_row_hR=@49;Par_Thruster_"
+"Loss_col_nrel=@50;Glob_g=@51;Glob_rhow=@52;Glob_p_0=@53;Glob_p_w=@54;Glob_eps"
+"ilon=@55;"
+	  MaskInitialization	  "% Set the parameters from input structure i"
+"nstead of mask if this is wanted\nif ~isa(Par_Thruster,'double')\n    \n    %"
+" Check that the input is a struct with at least one correct field, if not use"
+" mask data and exit\n    if isfield(Par_Thruster{thruster_index},'type')\n   "
+"     \n        % Cell array of dialog parameters\n        diag_params = field"
+"names(get_param(gcb,'DialogParameters'));\n        \n        % Get the fieldn"
+"ames from the input struct\n        input_params = fieldnames(Par_Thruster{th"
+"ruster_index});\n        \n        % Number of fields in the input struct\n  "
+"      nfields = length(input_params);\n        \n        % Loop over the fiel"
+"ds\n        for n = 1:nfields\n            \n            fname = ['Par_Thrust"
+"er_', input_params{n}];\n            \n            % Check that the field nam"
+"e exists as a parameter in the mask\n            if sum(strcmp(fname,diag_par"
+"ams)) == 0 \n                \n                % If not a correct field, retu"
+"rn warning message\n                % disp(sprintf('Warning: Data field \"%s"
+"\" in input struct to thruster #%d is not a mask parameter', input_params{n},"
+" thruster_index))\n                \n            else\n                \n    "
+"            % Get value of the field\n                value = getfield(Par_Th"
+"ruster{thruster_index},input_params{n});\n                \n                %"
+" Replace mask value with input struct value\n                eval([fname, ' ="
+" value;']);\n                \n            end % if sum\n            \n      "
+"  end % for n\n       \n    else\n        \n        % If not a correctly defi"
+"ned struct, return warning message\n        disp(sprintf('Warning: Input data"
+" struct to thruster #%d not correct',thruster_index))\n         \n    end \n "
+"   \nend"
+	  MaskIconFrame		  on
+	  MaskIconOpaque	  on
+	  MaskIconRotate	  "none"
+	  MaskIconUnits		  "autoscale"
+	  MaskValueString	  "4|0|on|1|1|wavecalc|0|cc_loss|vent_loss|1 q"
+"uadrant model|off|off|4|[0 0 z]|0|0|Time constant|0.1|0|8E5|7E6|1|5000|0|[-20"
+"0 200]|0|0|0.5|[-2 2]|[.25350E-1 .17820E0 .14674E-1 .28054E-1 -.16328E-1 -.53"
+"041E-1 .60605E-3 .36823E-1 -.25429E-2 -.17680E-1 .27331E-2 .21436E-1 -.24782E"
+"-2 .12317E-2 .50980E-2 .78076E-2 -.37816E-2 .35353E-2 .53014E-2 .21940E-2 -.2"
+"8306E-2]|[.00000E0 -.74777E0 -.13822E-1 .10077E0 -.11318E-1 .47186E-1 .10666E"
+"-1 -.90239E-2 -.78452E-2 .23941E-1 .80787E-2 -.14942E-3 -.31925E-2 .92620E-2 "
+".15527E-2 -.65683E-2 -.61655E-3 .51033E-2 -.60263E-3 -.82244E-2 -.63789E-3]|["
+".24645E-1 .26718E0 .16056E-1 .65822E-1 -.22497E-1 -.78062E-1 .24126E-2 .61475"
+"E-1 -.16065E-1 -.33291E-1 .12311E-1 .31123E-1 -.12559E-1 .13948E-1 .88397E-2 "
+".50358E-3 -.79990E-2 .13345E-1 .11928E-1 -.13556E-2 -.70825E-2]/10|[.00000E0 "
+"-.11081E1 .15909E-2 .16455E0 -.20601E-1 .85343E-1 .87856E-2 -.31327E-1 -.9665"
+"0E-2 .43190E-1 .12453E-1 .95986E-3 -.79986E-2 .15073E-1 .24595E-2 -.16918E-1 "
+".51603E-2 .11504E-1 -.47976E-2 -.14566E-1 .23280E-2]/10|[ -0.1060   -0.3246  "
+"  0.4594 ]|[ -0.0186   -0.0399    0.0680 ]|0.7|[-0.021145 0.450949 -0.028179 "
+"-0.419944]|[-0.037216 0.128226 -0.024750 -0.072973]|1.8|[6.66667 -8.91667 3.6"
+"9167 0]|[0.616667 -1.00167 0.490667 0]|[0.6 0.445 0.067]|[-0.664063 2.38542 -"
+"2.39792 1]|[0.35 -0.01]|[1.2 0.7]|0.31|0.65|[ 0 0 0 0 ; 0 0 0 0 ; 1 1 0.3 0.1"
+" ; 1 1 1 1 ; 1 1 1 1 ]|[ -2 -1 1.2 1.4 3 ]|[0 0.33 0.5 1]|9.81|1025|101325|12"
+"30|1E-4"
+	  MaskTabNameString	  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"
+",,,,,,,,,,,"
+	  System {
+	    Name		    "Thruster dynamics"
+	    Location		    [687, 120, 1250, 799]
+	    Open		    off
+	    ModelBrowserVisibility  on
+	    ModelBrowserWidth	    200
+	    ScreenColor		    "white"
+	    PaperOrientation	    "landscape"
+	    PaperPositionMode	    "auto"
+	    PaperType		    "A4"
+	    PaperUnits		    "centimeters"
+	    ZoomFactor		    "100"
+	    Block {
+	      BlockType		      Inport
+	      Name		      "Dir_ctr"
+	      Position		      [255, 158, 285, 172]
+	      BackgroundColor	      "green"
+	      Port		      "1"
+	      IconDisplay	      "Port number"
+	      LatchInput	      off
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "Q_ctr"
+	      Position		      [260, 238, 290, 252]
+	      BackgroundColor	      "green"
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	      LatchInput	      off
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "PD_ctr"
+	      Position		      [265, 318, 295, 332]
+	      BackgroundColor	      "green"
+	      Port		      "3"
+	      IconDisplay	      "Port number"
+	      LatchInput	      off
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "Current"
+	      Position		      [350, 398, 380, 412]
+	      BackgroundColor	      "green"
+	      Port		      "4"
+	      IconDisplay	      "Port number"
+	      LatchInput	      off
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "Waves"
+	      Position		      [350, 478, 380, 492]
+	      BackgroundColor	      "green"
+	      Port		      "5"
+	      IconDisplay	      "Port number"
+	      LatchInput	      off
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "Eta"
+	      Position		      [355, 558, 385, 572]
+	      BackgroundColor	      "green"
+	      Port		      "6"
+	      IconDisplay	      "Port number"
+	      LatchInput	      off
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "Nu"
+	      Position		      [345, 638, 375, 652]
+	      BackgroundColor	      "green"
+	      Port		      "7"
+	      IconDisplay	      "Port number"
+	      LatchInput	      off
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "V_int"
+	      Position		      [355, 718, 385, 732]
+	      BackgroundColor	      "green"
+	      Port		      "8"
+	      IconDisplay	      "Port number"
+	      LatchInput	      off
+	    }
+	    Block {
+	      BlockType		      Mux
+	      Name		      "Mux"
+	      Ports		      [12, 1]
+	      Position		      [730, 505, 735, 910]
+	      ShowName		      off
+	      Inputs		      "12"
+	      DisplayOption	      "bar"
+	    }
+	    Block {
+	      BlockType		      Constant
+	      Name		      "Par_Thruster_enable"
+	      Position		      [494, 45, 526, 80]
+	      Orientation	      "down"
+	      BackgroundColor	      "green"
+	      Value		      "Par_Thruster_enable"
+	    }
+	    Block {
+	      BlockType		      Selector
+	      Name		      "Selector2"
+	      Ports		      [1, 1]
+	      Position		      [335, 146, 375, 184]
+	      BackgroundColor	      "yellow"
+	      Elements		      "thruster_index"
+	    }
+	    Block {
+	      BlockType		      Selector
+	      Name		      "Selector3"
+	      Ports		      [1, 1]
+	      Position		      [350, 226, 390, 264]
+	      BackgroundColor	      "yellow"
+	      Elements		      "thruster_index"
+	    }
+	    Block {
+	      BlockType		      Selector
+	      Name		      "Selector4"
+	      Ports		      [1, 1]
+	      Position		      [340, 306, 380, 344]
+	      BackgroundColor	      "yellow"
+	      Elements		      "thruster_index"
+	    }
+	    Block {
+	      BlockType		      SubSystem
+	      Name		      "Thruster enabled"
+	      Ports		      [8, 19, 1]
+	      Position		      [440, 124, 580, 766]
+	      BackgroundColor	      "yellow"
+	      TreatAsAtomicUnit	      off
+	      MinAlgLoopOccurrences   off
+	      RTWSystemCode	      "Auto"
+	      System {
+		Name			"Thruster enabled"
+		Location		[316, 82, 1492, 1004]
+		Open			off
+		ModelBrowserVisibility	on
+		ModelBrowserWidth	200
+		ScreenColor		"white"
+		PaperOrientation	"landscape"
+		PaperPositionMode	"auto"
+		PaperType		"A4"
+		PaperUnits		"centimeters"
+		ZoomFactor		"100"
+		Block {
+		  BlockType		  Inport
+		  Name			  "Dir_ctr"
+		  Position		  [20, 163, 50, 177]
+		  BackgroundColor	  "green"
+		  Port			  "1"
+		  IconDisplay		  "Port number"
+		  LatchInput		  off
+		}
+		Block {
+		  BlockType		  Inport
+		  Name			  "Q_ctr"
+		  Position		  [25, 253, 55, 267]
+		  BackgroundColor	  "green"
+		  Port			  "2"
+		  IconDisplay		  "Port number"
+		  LatchInput		  off
+		}
+		Block {
+		  BlockType		  Inport
+		  Name			  "PD_ctr"
+		  Position		  [20, 208, 50, 222]
+		  BackgroundColor	  "green"
+		  Port			  "3"
+		  IconDisplay		  "Port number"
+		  LatchInput		  off
+		}
+		Block {
+		  BlockType		  Inport
+		  Name			  "Current"
+		  Position		  [280, 98, 310, 112]
+		  BackgroundColor	  "green"
+		  Port			  "4"
+		  IconDisplay		  "Port number"
+		  LatchInput		  off
+		}
+		Block {
+		  BlockType		  Inport
+		  Name			  "Waves"
+		  Position		  [230, 123, 260, 137]
+		  BackgroundColor	  "green"
+		  Port			  "5"
+		  IconDisplay		  "Port number"
+		  LatchInput		  off
+		}
+		Block {
+		  BlockType		  Inport
+		  Name			  "Eta"
+		  Position		  [295, 48, 325, 62]
+		  BackgroundColor	  "green"
+		  Port			  "6"
+		  IconDisplay		  "Port number"
+		  LatchInput		  off
+		}
+		Block {
+		  BlockType		  Inport
+		  Name			  "Nu"
+		  Position		  [240, 73, 270, 87]
+		  BackgroundColor	  "green"
+		  Port			  "7"
+		  IconDisplay		  "Port number"
+		  LatchInput		  off
+		}
+		Block {
+		  BlockType		  Inport
+		  Name			  "V_int"
+		  Position		  [265, 148, 295, 162]
+		  BackgroundColor	  "green"
+		  Port			  "8"
+		  IconDisplay		  "Port number"
+		  LatchInput		  off
+		}
+		Block {
+		  BlockType		  EnablePort
+		  Name			  "Enable"
+		  Ports			  []
+		  Position		  [30, 15, 50, 35]
+		  BackgroundColor	  "gray"
+		}
+		Block {
+		  BlockType		  Gain
+		  Name			  "1/(2pi)"
+		  Position		  [620, 550, 650, 580]
+		  BackgroundColor	  "yellow"
+		  Gain			  "1/(2*pi)"
+		}
+		Block {
+		  BlockType		  Reference
+		  Name			  "Induced velocity"
+		  Ports			  [2, 1]
+		  Position		  [965, 185, 1035, 265]
+		  BackgroundColor	  "yellow"
+		  SourceBlock		  "marine_gnc_extras/Propulsion/Thrust"
+"er utilities/Misc/Induced velocity"
+		  SourceType		  "Induced velocity"
+		  ShowPortLabels	  on
+		  Par_Thruster_D	  "Par_Thruster_D"
+		  Glob_rhow		  "Glob_rhow"
+		}
+		Block {
+		  BlockType		  SubSystem
+		  Name			  "Loss calculation"
+		  Ports			  [4, 2]
+		  Position		  [650, 60, 750, 205]
+		  BackgroundColor	  "yellow"
+		  TreatAsAtomicUnit	  off
+		  MinAlgLoopOccurrences	  off
+		  RTWSystemCode		  "Auto"
+		  System {
+		    Name		    "Loss calculation"
+		    Location		    [202, 82, 1278, 978]
+		    Open		    off
+		    ModelBrowserVisibility  on
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    Inport
+		    Name		    "h_vec"
+		    Position		    [15, 135, 45, 145]
+		    BackgroundColor	    "green"
+		    Port		    "1"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Inport
+		    Name		    "V_t_vec"
+		    Position		    [15, 455, 45, 465]
+		    BackgroundColor	    "green"
+		    Port		    "2"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Inport
+		    Name		    "omega_p"
+		    Position		    [15, 170, 45, 180]
+		    BackgroundColor	    "green"
+		    Port		    "3"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Inport
+		    Name		    "T_p_nom"
+		    Position		    [15, 410, 45, 420]
+		    BackgroundColor	    "green"
+		    NamePlacement	    "alternate"
+		    Port		    "4"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Cross coupling /\nTransverse loss"
+		    Ports		    [3, 1, 1]
+		    Position		    [260, 389, 420, 531]
+		    BackgroundColor	    "yellow"
+		    TreatAsAtomicUnit	    off
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    System {
+		    Name		    "Cross coupling /\nTransverse loss"
+		    Location		    [303, 82, 1278, 978]
+		    Open		    off
+		    ModelBrowserVisibility  on
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    Inport
+		    Name		    "T_p_nom"
+		    Position		    [60, 409, 90, 421]
+		    BackgroundColor	    "green"
+		    NamePlacement	    "alternate"
+		    Port		    "1"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Inport
+		    Name		    "V_t"
+		    Position		    [65, 443, 95, 457]
+		    BackgroundColor	    "green"
+		    Port		    "2"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Inport
+		    Name		    "V_t2"
+		    Position		    [190, 348, 220, 362]
+		    BackgroundColor	    "green"
+		    Port		    "3"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    EnablePort
+		    Name		    "Enable"
+		    Ports		    []
+		    Position		    [35, 25, 55, 45]
+		    BackgroundColor	    "gray"
+		    }
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Cross coupling for\nopen/ducted p"
+"rop"
+		    Ports		    [2, 1, 1]
+		    Position		    [490, 397, 615, 468]
+		    BackgroundColor	    "yellow"
+		    TreatAsAtomicUnit	    off
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    System {
+		    Name		    "Cross coupling for\nopen/ducted p"
+"rop"
+		    Location		    [303, 78, 1278, 974]
+		    Open		    off
+		    ModelBrowserVisibility  on
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    Inport
+		    Name		    "T_p_nom"
+		    Position		    [35, 159, 65, 171]
+		    BackgroundColor	    "green"
+		    NamePlacement	    "alternate"
+		    Port		    "1"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Inport
+		    Name		    "V_t"
+		    Position		    [20, 198, 50, 212]
+		    BackgroundColor	    "green"
+		    Port		    "2"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    EnablePort
+		    Name		    "Enable"
+		    Ports		    []
+		    Position		    [50, 20, 70, 40]
+		    BackgroundColor	    "gray"
+		    }
+		    Block {
+		    BlockType		    Reference
+		    Name		    "Cross-coupling loss"
+		    Ports		    [2, 1]
+		    Position		    [190, 145, 325, 225]
+		    BackgroundColor	    "yellow"
+		    SourceBlock		    "marine_gnc_extras/Propulsion/Thru"
+"ster utilities/Loss models/Cross-coupling loss"
+		    SourceType		    "Cross-coupling loss"
+		    ShowPortLabels	    on
+		    Par_Thruster_D	    "Par_Thruster_D"
+		    Par_Thruster_Kcc	    "Par_Thruster_Kcc"
+		    Glob_rhow		    "Glob_rhow"
+		    Glob_epsilon	    "Glob_epsilon"
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "Beta cc"
+		    Position		    [410, 178, 440, 192]
+		    BackgroundColor	    "red"
+		    NamePlacement	    "alternate"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    InitialOutput	    "1"
+		    }
+		    Line {
+		    SrcBlock		    "V_t"
+		    SrcPort		    1
+		    DstBlock		    "Cross-coupling loss"
+		    DstPort		    2
+		    }
+		    Line {
+		    SrcBlock		    "Cross-coupling loss"
+		    SrcPort		    1
+		    DstBlock		    "Beta cc"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "T_p_nom"
+		    SrcPort		    1
+		    DstBlock		    "Cross-coupling loss"
+		    DstPort		    1
+		    }
+		    }
+		    }
+		    Block {
+		    BlockType		    Logic
+		    Name		    "Logical\nOperator"
+		    Ports		    [1, 1]
+		    Position		    [535, 240, 565, 270]
+		    Orientation		    "down"
+		    BackgroundColor	    "gray"
+		    NamePlacement	    "alternate"
+		    Operator		    "NOT"
+		    AllPortsSameDT	    off
+		    }
+		    Block {
+		    BlockType		    Constant
+		    Name		    "Par_Thruster_tunnel"
+		    Position		    [280, 160, 310, 190]
+		    BackgroundColor	    "green"
+		    Value		    "Par_Thruster_tunnel"
+		    }
+		    Block {
+		    BlockType		    Switch
+		    Name		    "Switch"
+		    Position		    [695, 325, 725, 355]
+		    BackgroundColor	    "yellow"
+		    Threshold		    "0.5"
+		    InputSameDT		    off
+		    }
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Transverse losses\nfor tunnel thr"
+"uster"
+		    Ports		    [3, 1, 1]
+		    Position		    [335, 293, 460, 367]
+		    BackgroundColor	    "yellow"
+		    TreatAsAtomicUnit	    off
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    System {
+		    Name		    "Transverse losses\nfor tunnel thr"
+"uster"
+		    Location		    [303, 78, 1278, 974]
+		    Open		    off
+		    ModelBrowserVisibility  on
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    Inport
+		    Name		    "T_p_nom"
+		    Position		    [25, 108, 55, 122]
+		    BackgroundColor	    "green"
+		    Port		    "1"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Inport
+		    Name		    "V_t1"
+		    Position		    [80, 138, 110, 152]
+		    BackgroundColor	    "green"
+		    Port		    "2"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Inport
+		    Name		    "V_t2"
+		    Position		    [15, 168, 45, 182]
+		    BackgroundColor	    "green"
+		    Port		    "3"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    EnablePort
+		    Name		    "Enable"
+		    Ports		    []
+		    Position		    [35, 25, 55, 45]
+		    BackgroundColor	    "gray"
+		    }
+		    Block {
+		    BlockType		    Reference
+		    Name		    "Speed loss"
+		    Ports		    [3, 1]
+		    Position		    [180, 97, 305, 193]
+		    BackgroundColor	    "yellow"
+		    SourceBlock		    "marine_gnc_extras/Propulsion/Thru"
+"ster utilities/Loss models/Speed loss"
+		    SourceType		    "Speed loss"
+		    ShowPortLabels	    on
+		    Par_Thruster_D	    "Par_Thruster_D"
+		    Par_Thruster_Beta_lim   "Par_Thruster_Beta_lim"
+		    Par_Thruster_Beta_poly  "Par_Thruster_Beta_poly"
+		    Par_Thruster_Beta_line  "Par_Thruster_Beta_line"
+		    Glob_rhow		    "Glob_rhow"
+		    Glob_epsilon	    "Glob_epsilon"
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "Beta cc"
+		    Position		    [350, 138, 380, 152]
+		    BackgroundColor	    "red"
+		    NamePlacement	    "alternate"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    InitialOutput	    "1"
+		    }
+		    Line {
+		    SrcBlock		    "Speed loss"
+		    SrcPort		    1
+		    DstBlock		    "Beta cc"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "V_t2"
+		    SrcPort		    1
+		    DstBlock		    "Speed loss"
+		    DstPort		    3
+		    }
+		    Line {
+		    SrcBlock		    "V_t1"
+		    SrcPort		    1
+		    DstBlock		    "Speed loss"
+		    DstPort		    2
+		    }
+		    Line {
+		    SrcBlock		    "T_p_nom"
+		    SrcPort		    1
+		    DstBlock		    "Speed loss"
+		    DstPort		    1
+		    }
+		    }
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "Beta cc"
+		    Position		    [755, 333, 785, 347]
+		    BackgroundColor	    "red"
+		    NamePlacement	    "alternate"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    InitialOutput	    "1"
+		    }
+		    Line {
+		    Labels		    [2, 0]
+		    SrcBlock		    "T_p_nom"
+		    SrcPort		    1
+		    Points		    [0, 0; 45, 0]
+		    Branch {
+		    DstBlock		    "Cross coupling for\nopen/ducted p"
+"rop"
+		    DstPort		    1
+		    }
+		    Branch {
+		    Points		    [0, -110]
+		    DstBlock		    "Transverse losses\nfor tunnel thr"
+"uster"
+		    DstPort		    1
+		    }
+		    }
+		    Line {
+		    SrcBlock		    "V_t"
+		    SrcPort		    1
+		    Points		    [0, 0; 60, 0]
+		    Branch {
+		    DstBlock		    "Cross coupling for\nopen/ducted p"
+"rop"
+		    DstPort		    2
+		    }
+		    Branch {
+		    Points		    [0, -120]
+		    DstBlock		    "Transverse losses\nfor tunnel thr"
+"uster"
+		    DstPort		    2
+		    }
+		    }
+		    Line {
+		    SrcBlock		    "Cross coupling for\nopen/ducted p"
+"rop"
+		    SrcPort		    1
+		    Points		    [35, 0; 0, -85]
+		    DstBlock		    "Switch"
+		    DstPort		    3
+		    }
+		    Line {
+		    SrcBlock		    "Switch"
+		    SrcPort		    1
+		    DstBlock		    "Beta cc"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "V_t2"
+		    SrcPort		    1
+		    DstBlock		    "Transverse losses\nfor tunnel thr"
+"uster"
+		    DstPort		    3
+		    }
+		    Line {
+		    SrcBlock		    "Transverse losses\nfor tunnel thr"
+"uster"
+		    SrcPort		    1
+		    DstBlock		    "Switch"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Par_Thruster_tunnel"
+		    SrcPort		    1
+		    Points		    [0, 0; 80, 0]
+		    Branch {
+		    DstBlock		    "Transverse losses\nfor tunnel thr"
+"uster"
+		    DstPort		    enable
+		    }
+		    Branch {
+		    Points		    [155, 0]
+		    Branch {
+		    Points		    [105, 0; 0, 165]
+		    DstBlock		    "Switch"
+		    DstPort		    2
+		    }
+		    Branch {
+		    DstBlock		    "Logical\nOperator"
+		    DstPort		    1
+		    }
+		    }
+		    }
+		    Line {
+		    SrcBlock		    "Logical\nOperator"
+		    SrcPort		    1
+		    DstBlock		    "Cross coupling for\nopen/ducted p"
+"rop"
+		    DstPort		    enable
+		    }
+		    Annotation {
+		    Name		    "Cross-coupling drag thrust loss f"
+"or open or ducted propeller,\nand speed loss for tunnel thruster. See inside "
+"the blocks for\ndocumentation details."
+		    Position		    [277, 49]
+		    }
+		    }
+		    }
+		    Block {
+		    BlockType		    Constant
+		    Name		    "Enable"
+		    Position		    [215, 325, 245, 355]
+		    BackgroundColor	    "green"
+		    NamePlacement	    "alternate"
+		    Value		    "Par_Thruster_Cc_loss"
+		    }
+		    Block {
+		    BlockType		    Constant
+		    Name		    "Enable2"
+		    Position		    [150, 35, 180, 65]
+		    BackgroundColor	    "green"
+		    NamePlacement	    "alternate"
+		    Value		    "Par_Thruster_Vent_loss"
+		    }
+		    Block {
+		    BlockType		    Selector
+		    Name		    "Selector"
+		    Ports		    [1, 1]
+		    Position		    [90, 438, 130, 482]
+		    BackgroundColor	    "yellow"
+		    Elements		    "[1 2 3]"
+		    InputPortWidth	    "6"
+		    }
+		    Block {
+		    BlockType		    Selector
+		    Name		    "Selector1"
+		    Ports		    [1, 1]
+		    Position		    [145, 481, 185, 529]
+		    BackgroundColor	    "yellow"
+		    Elements		    "[4 5 6]"
+		    InputPortWidth	    "6"
+		    }
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Ventilation"
+		    Ports		    [3, 1, 1]
+		    Position		    [260, 124, 425, 226]
+		    BackgroundColor	    "yellow"
+		    TreatAsAtomicUnit	    off
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    System {
+		    Name		    "Ventilation"
+		    Location		    [303, 78, 1278, 974]
+		    Open		    off
+		    ModelBrowserVisibility  on
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    Inport
+		    Name		    "h_vec "
+		    Position		    [35, 77, 65, 93]
+		    BackgroundColor	    "green"
+		    NamePlacement	    "alternate"
+		    Port		    "1"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Inport
+		    Name		    "omega_p"
+		    Position		    [100, 112, 130, 128]
+		    BackgroundColor	    "green"
+		    NamePlacement	    "alternate"
+		    Port		    "2"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Inport
+		    Name		    "T_p_nom"
+		    Position		    [30, 148, 60, 162]
+		    BackgroundColor	    "green"
+		    NamePlacement	    "alternate"
+		    Port		    "3"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    EnablePort
+		    Name		    "Enable"
+		    Ports		    []
+		    Position		    [40, 15, 60, 35]
+		    BackgroundColor	    "gray"
+		    }
+		    Block {
+		    BlockType		    Reference
+		    Name		    "Ventilation loss"
+		    Ports		    [3, 1]
+		    Position		    [260, 69, 375, 171]
+		    BackgroundColor	    "yellow"
+		    SourceBlock		    "marine_gnc_extras/Propulsion/Thru"
+"ster utilities/Loss models/Ventilation loss"
+		    SourceType		    "Ventilation loss"
+		    ShowPortLabels	    on
+		    Par_Thruster_tunnel	    "Par_Thruster_tunnel"
+		    Par_Thruster_D	    "Par_Thruster_D"
+		    Par_Thruster_RPM_p_max  "Par_Thruster_RPM_p_lim(2)"
+		    Par_Thruster_Loss_M	    "Par_Thruster_Loss_M"
+		    Par_Thruster_Loss_row_hR "Par_Thruster_Loss_row_hR"
+		    Par_Thruster_Loss_col_nrel "Par_Thruster_Loss_col_nrel"
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "beta_vent"
+		    Position		    [445, 113, 470, 127]
+		    BackgroundColor	    "red"
+		    NamePlacement	    "alternate"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    InitialOutput	    "1"
+		    }
+		    Line {
+		    SrcBlock		    "T_p_nom"
+		    SrcPort		    1
+		    DstBlock		    "Ventilation loss"
+		    DstPort		    3
+		    }
+		    Line {
+		    SrcBlock		    "omega_p"
+		    SrcPort		    1
+		    DstBlock		    "Ventilation loss"
+		    DstPort		    2
+		    }
+		    Line {
+		    SrcBlock		    "Ventilation loss"
+		    SrcPort		    1
+		    DstBlock		    "beta_vent"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "h_vec "
+		    SrcPort		    1
+		    DstBlock		    "Ventilation loss"
+		    DstPort		    1
+		    }
+		    }
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "beta_vent"
+		    Position		    [475, 170, 505, 180]
+		    BackgroundColor	    "red"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "beta_cc"
+		    Position		    [485, 455, 515, 465]
+		    BackgroundColor	    "red"
+		    Port		    "2"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    }
+		    Line {
+		    SrcBlock		    "h_vec"
+		    SrcPort		    1
+		    DstBlock		    "Ventilation"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "omega_p"
+		    SrcPort		    1
+		    DstBlock		    "Ventilation"
+		    DstPort		    2
+		    }
+		    Line {
+		    SrcBlock		    "T_p_nom"
+		    SrcPort		    1
+		    Points		    [120, 0]
+		    Branch {
+		    Points		    [0, -205]
+		    DstBlock		    "Ventilation"
+		    DstPort		    3
+		    }
+		    Branch {
+		    DstBlock		    "Cross coupling /\nTransverse loss"
+		    DstPort		    1
+		    }
+		    }
+		    Line {
+		    SrcBlock		    "Enable"
+		    SrcPort		    1
+		    Points		    [90, 0]
+		    DstBlock		    "Cross coupling /\nTransverse loss"
+		    DstPort		    enable
+		    }
+		    Line {
+		    SrcBlock		    "Enable2"
+		    SrcPort		    1
+		    Points		    [155, 0]
+		    DstBlock		    "Ventilation"
+		    DstPort		    enable
+		    }
+		    Line {
+		    SrcBlock		    "Cross coupling /\nTransverse loss"
+		    SrcPort		    1
+		    DstBlock		    "beta_cc"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Ventilation"
+		    SrcPort		    1
+		    DstBlock		    "beta_vent"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Selector"
+		    SrcPort		    1
+		    DstBlock		    "Cross coupling /\nTransverse loss"
+		    DstPort		    2
+		    }
+		    Line {
+		    SrcBlock		    "Selector1"
+		    SrcPort		    1
+		    DstBlock		    "Cross coupling /\nTransverse loss"
+		    DstPort		    3
+		    }
+		    Line {
+		    SrcBlock		    "V_t_vec"
+		    SrcPort		    1
+		    Points		    [0, 0; 15, 0]
+		    Branch {
+		    DstBlock		    "Selector"
+		    DstPort		    1
+		    }
+		    Branch {
+		    Points		    [0, 45]
+		    DstBlock		    "Selector1"
+		    DstPort		    1
+		    }
+		    }
+		    Annotation {
+		    Name		    "Two types of thrust losses are im"
+"plemented:\n1) Ventilation and loss of disc area\n2) Cross-coupling drag and "
+"speed loss\nSee documentation in the blocks for details."
+		    Position		    [564, 43]
+		    }
+		  }
+		}
+		Block {
+		  BlockType		  SubSystem
+		  Name			  "Motor dynamics"
+		  Ports			  [4, 3]
+		  Position		  [80, 150, 190, 325]
+		  BackgroundColor	  "yellow"
+		  TreatAsAtomicUnit	  off
+		  MinAlgLoopOccurrences	  off
+		  RTWSystemCode		  "Auto"
+		  System {
+		    Name		    "Motor dynamics"
+		    Location		    [202, 82, 1378, 1004]
+		    Open		    off
+		    ModelBrowserVisibility  on
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    Inport
+		    Name		    "Dir_ctr"
+		    Position		    [105, 303, 135, 317]
+		    BackgroundColor	    "green"
+		    Port		    "1"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Inport
+		    Name		    "PD_ctr"
+		    Position		    [105, 428, 135, 442]
+		    BackgroundColor	    "green"
+		    Port		    "2"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Inport
+		    Name		    "Q_ctr\n"
+		    Position		    [105, 158, 135, 172]
+		    BackgroundColor	    "green"
+		    Port		    "3"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Inport
+		    Name		    "omega_p"
+		    Position		    [105, 198, 135, 212]
+		    BackgroundColor	    "green"
+		    Port		    "4"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Motor dynamics"
+		    Ports		    [2, 1]
+		    Position		    [200, 146, 340, 224]
+		    BackgroundColor	    "yellow"
+		    AncestorBlock	    "marine_gnc_extras/Propulsion/Thru"
+"ster utilities/Motor models/Motor dynamics"
+		    TreatAsAtomicUnit	    off
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    MaskType		    "Motor dynamics"
+		    MaskDescription	    "The desired motor torque is modif"
+"ied by a motor model chosen by the user: 1) No dynamics, 2) Time constant and"
+" 3) Time constant and time delay. For choice 1), the desired torque is passed"
+" right through as motor torque, and for choice 2) and 3) the desired torque i"
+"s passed through a time constant block and a time constant and time delay res"
+"pectively."
+		    MaskHelp		    "Abstract: Relates the desired thr"
+"uster motor torque to the actual torque.<br>\nIncludes failure modes<br>\n<br"
+">\nInputs: Q_ctr: [Nm] Desired thruster motor torque from control system<br>"
+"\n<br>\nOutputs: Q_m: [Nm] Thruster motor torque<br>\n<br>\nSubsystems: -<br>"
+"\n<br>\nAuthor: Oyvind Notland Smogeli<br>\n<br>\nDate: 16.11.2004<br>\n<br>"
+"\nRevisions: -<br>\n<br>\n+++++++++++++++++++++++++++++++++++++++++++++++++++"
+"++++++++++++++++++++++++++++++++++++++\n<br>\nDescription:<br>\n<br>\nThe des"
+"ired motor torque is modified by a \nmotor model<br>\nchosen by the user in t"
+"he mask: 1) No dynamics, 2) Time constant and 3) Time \nconstant and <br>\nti"
+"me delay. For choice 1), the desired torque is passed right through as motor "
+"\ntorque, and<br>\nfor choice 2) and 3) the desired torque is passed through "
+"a time constant block \nand a time<br>\nconstant and time delay respectively."
+" The block parameters are set in the mask.<br>"
+		    MaskPromptString	    "Motor type|Motor time constant (s"
+")|Motor time delay (s)|Max motor torque (Nm)|Max motor power (W)|Small consta"
+"nt"
+		    MaskStyleString	    "edit,edit,edit,edit,edit,edit"
+		    MaskTunableValueString  "on,on,on,on,on,on"
+		    MaskCallbackString	    "|||||"
+		    MaskEnableString	    "on,on,on,on,on,on"
+		    MaskVisibilityString    "on,on,on,on,on,on"
+		    MaskToolTipString	    "on,on,on,on,on,on"
+		    MaskVarAliasString	    ",,,,,"
+		    MaskVariables	    "Par_Thruster_Motor_type=@1;Par_Th"
+"ruster_T_m=@2;Par_Thruster_Tau_m=@3;Par_Thruster_Q_m_max=@4;Par_Thruster_P_ma"
+"x=@5;Glob_epsilon=@6;"
+		    MaskIconFrame	    on
+		    MaskIconOpaque	    on
+		    MaskIconRotate	    "none"
+		    MaskIconUnits	    "autoscale"
+		    MaskValueString	    "Par_Thruster_Motor_type|Par_Thrus"
+"ter_T_m|Par_Thruster_Tau_m|Par_Thruster_Q_m_max|Par_Thruster_P_max|Glob_epsil"
+"on"
+		    MaskTabNameString	    ",,,,,"
+		    System {
+		    Name		    "Motor dynamics"
+		    Location		    [380, 71, 1290, 487]
+		    Open		    off
+		    ModelBrowserVisibility  on
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    Inport
+		    Name		    "Q_ctr\n"
+		    Position		    [30, 133, 60, 147]
+		    BackgroundColor	    "green"
+		    Port		    "1"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Inport
+		    Name		    "omega_p"
+		    Position		    [630, 103, 660, 117]
+		    BackgroundColor	    "green"
+		    NamePlacement	    "alternate"
+		    Port		    "2"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Gain
+		    Name		    "1/(2*pi)"
+		    Position		    [750, 95, 780, 125]
+		    BackgroundColor	    "yellow"
+		    Gain		    "1/(2*pi)"
+		    }
+		    Block {
+		    BlockType		    Merge
+		    Name		    "Merge"
+		    Ports		    [3, 1]
+		    Position		    [575, 135, 615, 175]
+		    BackgroundColor	    "gray"
+		    Inputs		    "3"
+		    }
+		    Block {
+		    BlockType		    Constant
+		    Name		    "Motor model"
+		    Position		    [15, 60, 45, 90]
+		    BackgroundColor	    "green"
+		    Value		    "Par_Thruster_Motor_type"
+		    }
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "No motor dynamics"
+		    Ports		    [1, 1, 0, 0, 0, 0, 0, 1]
+		    Position		    [430, 104, 535, 176]
+		    BackgroundColor	    "yellow"
+		    TreatAsAtomicUnit	    off
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    System {
+		    Name		    "No motor dynamics"
+		    Location		    [243, 82, 1274, 970]
+		    Open		    off
+		    ModelBrowserVisibility  on
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    Inport
+		    Name		    "Q_ctr\n"
+		    Position		    [545, 183, 575, 197]
+		    BackgroundColor	    "green"
+		    Port		    "1"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    ActionPort
+		    Name		    "Action Port"
+		    Position		    [800, 15, 859, 43]
+		    BackgroundColor	    "gray"
+		    ActionType		    "case"
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "Q_m"
+		    Position		    [700, 183, 730, 197]
+		    BackgroundColor	    "red"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    InitialOutput	    "0"
+		    }
+		    Line {
+		    SrcBlock		    "Q_ctr\n"
+		    SrcPort		    1
+		    DstBlock		    "Q_m"
+		    DstPort		    1
+		    }
+		    }
+		    }
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Propeller motor,\nwith time delay"
+		    Ports		    [1, 1, 0, 0, 0, 0, 0, 1]
+		    Position		    [260, 319, 365, 391]
+		    BackgroundColor	    "yellow"
+		    TreatAsAtomicUnit	    off
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    System {
+		    Name		    "Propeller motor,\nwith time delay"
+		    Location		    [328, 82, 1270, 978]
+		    Open		    off
+		    ModelBrowserVisibility  on
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    Inport
+		    Name		    "Q_ctr\n"
+		    Position		    [80, 63, 110, 77]
+		    BackgroundColor	    "green"
+		    Port		    "1"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    ActionPort
+		    Name		    "Action Port"
+		    Position		    [800, 15, 859, 43]
+		    BackgroundColor	    "gray"
+		    ActionType		    "case"
+		    }
+		    Block {
+		    BlockType		    Reference
+		    Name		    "Reshape"
+		    Ports		    [1, 1]
+		    Position		    [450, 58, 480, 82]
+		    BackgroundColor	    "yellow"
+		    SourceBlock		    "simulink/Math\nOperations/Reshape"
+		    SourceType		    "Reshape"
+		    OutputDimensionality    "1-D array"
+		    OutputDimensions	    "[1,1]"
+		    }
+		    Block {
+		    BlockType		    TransportDelay
+		    Name		    "Time\nDelay"
+		    Position		    [350, 55, 380, 85]
+		    BackgroundColor	    "yellow"
+		    DelayTime		    "Par_Thruster_Tau_m + Glob_epsilon"
+		    }
+		    Block {
+		    BlockType		    Reference
+		    Name		    "Transfer Fcn\n(with initial outpu"
+"ts)"
+		    Ports		    [1, 1]
+		    Position		    [185, 52, 295, 88]
+		    BackgroundColor	    "yellow"
+		    SourceBlock		    "simulink_extras/Additional\nLinea"
+"r/Transfer Fcn\n(with initial outputs)"
+		    SourceType		    "Transfer Function with Initial Ou"
+"tputs"
+		    ShowPortLabels	    on
+		    N			    "[1]"
+		    D			    "[Par_Thruster_T_m 1]"
+		    Y0			    "0"
+		    U0			    "[]"
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "Q_m"
+		    Position		    [530, 63, 560, 77]
+		    BackgroundColor	    "red"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    InitialOutput	    "0"
+		    }
+		    Line {
+		    SrcBlock		    "Reshape"
+		    SrcPort		    1
+		    DstBlock		    "Q_m"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Q_ctr\n"
+		    SrcPort		    1
+		    DstBlock		    "Transfer Fcn\n(with initial outpu"
+"ts)"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Time\nDelay"
+		    SrcPort		    1
+		    DstBlock		    "Reshape"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Transfer Fcn\n(with initial outpu"
+"ts)"
+		    SrcPort		    1
+		    DstBlock		    "Time\nDelay"
+		    DstPort		    1
+		    }
+		    }
+		    }
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Propeller motor,\nwithout time de"
+"lay"
+		    Ports		    [1, 1, 0, 0, 0, 0, 0, 1]
+		    Position		    [350, 209, 455, 281]
+		    BackgroundColor	    "yellow"
+		    TreatAsAtomicUnit	    off
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    System {
+		    Name		    "Propeller motor,\nwithout time de"
+"lay"
+		    Location		    [361, 82, 1398, 1004]
+		    Open		    off
+		    ModelBrowserVisibility  on
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    Inport
+		    Name		    "Q_ctr\n"
+		    Position		    [45, 73, 75, 87]
+		    BackgroundColor	    "green"
+		    Port		    "1"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    ActionPort
+		    Name		    "Action Port"
+		    Position		    [860, 35, 919, 63]
+		    BackgroundColor	    "gray"
+		    ActionType		    "case"
+		    }
+		    Block {
+		    BlockType		    Reference
+		    Name		    "Reshape"
+		    Ports		    [1, 1]
+		    Position		    [365, 68, 395, 92]
+		    BackgroundColor	    "yellow"
+		    SourceBlock		    "simulink/Math\nOperations/Reshape"
+		    SourceType		    "Reshape"
+		    OutputDimensionality    "1-D array"
+		    OutputDimensions	    "[1,1]"
+		    }
+		    Block {
+		    BlockType		    Reference
+		    Name		    "Transfer Fcn\n(with initial outpu"
+"ts)"
+		    Ports		    [1, 1]
+		    Position		    [170, 62, 280, 98]
+		    BackgroundColor	    "yellow"
+		    SourceBlock		    "simulink_extras/Additional\nLinea"
+"r/Transfer Fcn\n(with initial outputs)"
+		    SourceType		    "Transfer Function with Initial Ou"
+"tputs"
+		    ShowPortLabels	    on
+		    N			    "[1]"
+		    D			    "[Par_Thruster_T_m 1]"
+		    Y0			    "0"
+		    U0			    "[]"
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "Q_m"
+		    Position		    [435, 73, 465, 87]
+		    BackgroundColor	    "red"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    InitialOutput	    "0"
+		    }
+		    Line {
+		    SrcBlock		    "Reshape"
+		    SrcPort		    1
+		    DstBlock		    "Q_m"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Transfer Fcn\n(with initial outpu"
+"ts)"
+		    SrcPort		    1
+		    DstBlock		    "Reshape"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Q_ctr\n"
+		    SrcPort		    1
+		    DstBlock		    "Transfer Fcn\n(with initial outpu"
+"ts)"
+		    DstPort		    1
+		    }
+		    }
+		    }
+		    Block {
+		    BlockType		    SwitchCase
+		    Name		    "Switch Case"
+		    Ports		    [1, 3]
+		    Position		    [150, 54, 250, 96]
+		    BackgroundColor	    "gray"
+		    CaseConditions	    "{1,2,3}"
+		    CaseShowDefault	    off
+		    }
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Torque limiting\nfunction"
+		    Ports		    [2, 1]
+		    Position		    [835, 89, 935, 176]
+		    BackgroundColor	    "yellow"
+		    TreatAsAtomicUnit	    off
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    System {
+		    Name		    "Torque limiting\nfunction"
+		    Location		    [628, 192, 1242, 973]
+		    Open		    off
+		    ModelBrowserVisibility  on
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    Inport
+		    Name		    "n_m"
+		    Position		    [35, 178, 65, 192]
+		    BackgroundColor	    "green"
+		    Port		    "1"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Inport
+		    Name		    "Q_m "
+		    Position		    [40, 243, 70, 257]
+		    BackgroundColor	    "green"
+		    Port		    "2"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Fcn
+		    Name		    "1/(abs(n)+epsilon)"
+		    Position		    [185, 170, 245, 200]
+		    BackgroundColor	    "yellow"
+		    Expr		    "1/(abs(u)+Glob_epsilon)"
+		    }
+		    Block {
+		    BlockType		    Abs
+		    Name		    "Abs"
+		    Position		    [415, 235, 445, 265]
+		    BackgroundColor	    "yellow"
+		    }
+		    Block {
+		    BlockType		    MinMax
+		    Name		    "MinMax"
+		    Ports		    [3, 1]
+		    Position		    [540, 168, 570, 202]
+		    BackgroundColor	    "yellow"
+		    Function		    "min"
+		    Inputs		    "3"
+		    }
+		    Block {
+		    BlockType		    Mux
+		    Name		    "Mux"
+		    Ports		    [4, 1]
+		    Position		    [760, 321, 765, 359]
+		    ShowName		    off
+		    FontSize		    10
+		    DisplayOption	    "bar"
+		    }
+		    Block {
+		    BlockType		    Gain
+		    Name		    "P_max/(2pi)"
+		    Position		    [290, 164, 355, 206]
+		    BackgroundColor	    "yellow"
+		    Gain		    "Par_Thruster_P_max/(2*pi)"
+		    Port {
+		    PortNumber		    1
+		    Name		    "Pmax/(2pi n)"
+		    RTWStorageClass	    "Auto"
+		    DataLoggingNameMode	    "SignalName"
+		    ShowSigGenPortName	    on
+		    }
+		    }
+		    Block {
+		    BlockType		    Product
+		    Name		    "Product"
+		    Ports		    [2, 1]
+		    Position		    [650, 176, 695, 209]
+		    BackgroundColor	    "yellow"
+		    InputSameDT		    off
+		    RndMeth		    "Floor"
+		    }
+		    Block {
+		    BlockType		    Constant
+		    Name		    "Q_max "
+		    Position		    [360, 94, 480, 126]
+		    BackgroundColor	    "green"
+		    Value		    "Par_Thruster_Q_m_max"
+		    }
+		    Block {
+		    BlockType		    Scope
+		    Name		    "Scope"
+		    Ports		    [1]
+		    Position		    [815, 324, 845, 356]
+		    FontSize		    10
+		    Location		    [2398, 291, 2722, 530]
+		    Open		    off
+		    NumInputPorts	    "1"
+		    ZoomMode		    "xonly"
+		    List {
+		    ListType		    AxesTitles
+		    axes1		    "%<SignalLabel>"
+		    }
+		    SaveName		    "ScopeData9"
+		    DataFormat		    "StructureWithTime"
+		    }
+		    Block {
+		    BlockType		    Signum
+		    Name		    "Sign"
+		    Position		    [415, 290, 445, 320]
+		    BackgroundColor	    "yellow"
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "Q_m"
+		    Position		    [725, 188, 755, 202]
+		    BackgroundColor	    "red"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    InitialOutput	    "0"
+		    }
+		    Line {
+		    SrcBlock		    "Product"
+		    SrcPort		    1
+		    DstBlock		    "Q_m"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Sign"
+		    SrcPort		    1
+		    Points		    [160, 0; 0, -105]
+		    DstBlock		    "Product"
+		    DstPort		    2
+		    }
+		    Line {
+		    SrcBlock		    "Abs"
+		    SrcPort		    1
+		    Points		    [30, 0]
+		    Branch {
+		    Points		    [20, 0; 0, -55]
+		    DstBlock		    "MinMax"
+		    DstPort		    3
+		    }
+		    Branch {
+		    Points		    [0, 75]
+		    DstBlock		    "Mux"
+		    DstPort		    1
+		    }
+		    }
+		    Line {
+		    SrcBlock		    "Q_m "
+		    SrcPort		    1
+		    Points		    [265, 0]
+		    Branch {
+		    Points		    [0, 55]
+		    DstBlock		    "Sign"
+		    DstPort		    1
+		    }
+		    Branch {
+		    DstBlock		    "Abs"
+		    DstPort		    1
+		    }
+		    }
+		    Line {
+		    SrcBlock		    "n_m"
+		    SrcPort		    1
+		    DstBlock		    "1/(abs(n)+epsilon)"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "1/(abs(n)+epsilon)"
+		    SrcPort		    1
+		    DstBlock		    "P_max/(2pi)"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Q_max "
+		    SrcPort		    1
+		    Points		    [35, 0; 0, 65]
+		    Branch {
+		    DstBlock		    "MinMax"
+		    DstPort		    1
+		    }
+		    Branch {
+		    Points		    [0, 160]
+		    DstBlock		    "Mux"
+		    DstPort		    2
+		    }
+		    }
+		    Line {
+		    Name		    "Pmax/(2pi n)"
+		    Labels		    [0, 0]
+		    SrcBlock		    "P_max/(2pi)"
+		    SrcPort		    1
+		    Points		    [150, 0]
+		    Branch {
+		    DstBlock		    "MinMax"
+		    DstPort		    2
+		    }
+		    Branch {
+		    Points		    [0, 160]
+		    DstBlock		    "Mux"
+		    DstPort		    3
+		    }
+		    }
+		    Line {
+		    SrcBlock		    "MinMax"
+		    SrcPort		    1
+		    Points		    [10, 0]
+		    Branch {
+		    DstBlock		    "Product"
+		    DstPort		    1
+		    }
+		    Branch {
+		    Points		    [0, 170]
+		    DstBlock		    "Mux"
+		    DstPort		    4
+		    }
+		    }
+		    Line {
+		    SrcBlock		    "Mux"
+		    SrcPort		    1
+		    DstBlock		    "Scope"
+		    DstPort		    1
+		    }
+		    }
+		    }
+		    Block {
+		    BlockType		    Gain
+		    Name		    "gear ratio"
+		    Position		    [685, 95, 715, 125]
+		    BackgroundColor	    "yellow"
+		    Gain		    "Par_Thruster_gear_ratio"
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "Q_m"
+		    Position		    [995, 128, 1025, 142]
+		    BackgroundColor	    "red"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    }
+		    Line {
+		    SrcBlock		    "1/(2*pi)"
+		    SrcPort		    1
+		    DstBlock		    "Torque limiting\nfunction"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "gear ratio"
+		    SrcPort		    1
+		    DstBlock		    "1/(2*pi)"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "omega_p"
+		    SrcPort		    1
+		    DstBlock		    "gear ratio"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Torque limiting\nfunction"
+		    SrcPort		    1
+		    DstBlock		    "Q_m"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Merge"
+		    SrcPort		    1
+		    DstBlock		    "Torque limiting\nfunction"
+		    DstPort		    2
+		    }
+		    Line {
+		    SrcBlock		    "Propeller motor,\nwith time delay"
+		    SrcPort		    1
+		    Points		    [190, 0]
+		    DstBlock		    "Merge"
+		    DstPort		    3
+		    }
+		    Line {
+		    SrcBlock		    "Switch Case"
+		    SrcPort		    3
+		    Points		    [55, 0]
+		    DstBlock		    "Propeller motor,\nwith time delay"
+		    DstPort		    ifaction
+		    }
+		    Line {
+		    SrcBlock		    "Switch Case"
+		    SrcPort		    2
+		    Points		    [145, 0]
+		    DstBlock		    "Propeller motor,\nwithout time de"
+"lay"
+		    DstPort		    ifaction
+		    }
+		    Line {
+		    SrcBlock		    "Q_ctr\n"
+		    SrcPort		    1
+		    Points		    [0, 0; 150, 0]
+		    Branch {
+		    DstBlock		    "No motor dynamics"
+		    DstPort		    1
+		    }
+		    Branch {
+		    Points		    [0, 105]
+		    Branch {
+		    DstBlock		    "Propeller motor,\nwithout time de"
+"lay"
+		    DstPort		    1
+		    }
+		    Branch {
+		    Points		    [0, 110]
+		    DstBlock		    "Propeller motor,\nwith time delay"
+		    DstPort		    1
+		    }
+		    }
+		    }
+		    Line {
+		    SrcBlock		    "No motor dynamics"
+		    SrcPort		    1
+		    DstBlock		    "Merge"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Propeller motor,\nwithout time de"
+"lay"
+		    SrcPort		    1
+		    Points		    [90, 0; 0, -90]
+		    DstBlock		    "Merge"
+		    DstPort		    2
+		    }
+		    Line {
+		    SrcBlock		    "Switch Case"
+		    SrcPort		    1
+		    Points		    [225, 0]
+		    DstBlock		    "No motor dynamics"
+		    DstPort		    ifaction
+		    }
+		    Line {
+		    SrcBlock		    "Motor model"
+		    SrcPort		    1
+		    DstBlock		    "Switch Case"
+		    DstPort		    1
+		    }
+		    }
+		    }
+		    Block {
+		    BlockType		    Reference
+		    Name		    "Simple azimuth dynamics"
+		    Ports		    [1, 1]
+		    Position		    [195, 270, 335, 350]
+		    BackgroundColor	    "yellow"
+		    SourceBlock		    "marine_gnc_extras/Propulsion/Thru"
+"ster utilities/Motor models/Simple azimuth dynamics"
+		    SourceType		    "Simple azimuth dynamics"
+		    ShowPortLabels	    on
+		    Par_Thruster_azimuth    "Par_Thruster_azimuth"
+		    Par_Thruster_dir	    "Par_Thruster_dir"
+		    Par_Thruster_rate_dir_max "Par_Thruster_rate_dir_max"
+		    }
+		    Block {
+		    BlockType		    Reference
+		    Name		    "Simple pitch dynamics"
+		    Ports		    [1, 1]
+		    Position		    [195, 395, 335, 475]
+		    BackgroundColor	    "yellow"
+		    SourceBlock		    "marine_gnc_extras/Propulsion/Thru"
+"ster utilities/Motor models/Simple pitch dynamics"
+		    SourceType		    "Simple pitch dynamics"
+		    ShowPortLabels	    on
+		    Par_Thruster_type	    "Par_Thruster_type"
+		    Par_Thruster_rate_PD_max "Par_Thruster_rate_PD_max"
+		    Par_Thruster_PD_lim	    "Par_Thruster_PD_lim"
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "Dir"
+		    Position		    [420, 303, 450, 317]
+		    BackgroundColor	    "red"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "PD"
+		    Position		    [425, 428, 455, 442]
+		    BackgroundColor	    "red"
+		    Port		    "2"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "Q_m"
+		    Position		    [415, 178, 445, 192]
+		    BackgroundColor	    "red"
+		    Port		    "3"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    }
+		    Line {
+		    SrcBlock		    "omega_p"
+		    SrcPort		    1
+		    DstBlock		    "Motor dynamics"
+		    DstPort		    2
+		    }
+		    Line {
+		    SrcBlock		    "PD_ctr"
+		    SrcPort		    1
+		    DstBlock		    "Simple pitch dynamics"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Simple pitch dynamics"
+		    SrcPort		    1
+		    DstBlock		    "PD"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Simple azimuth dynamics"
+		    SrcPort		    1
+		    DstBlock		    "Dir"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Dir_ctr"
+		    SrcPort		    1
+		    DstBlock		    "Simple azimuth dynamics"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Q_ctr\n"
+		    SrcPort		    1
+		    DstBlock		    "Motor dynamics"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Motor dynamics"
+		    SrcPort		    1
+		    DstBlock		    "Q_m"
+		    DstPort		    1
+		    }
+		    Annotation {
+		    Name		    "Thruster motor, azimuth and pitch"
+" dynamics.\nSee documentation within each block for details."
+		    Position		    [190, 50]
+		    }
+		  }
+		}
+		Block {
+		  BlockType		  SubSystem
+		  Name			  "Nominal thruster\ncharacteristics"
+		  Ports			  [4, 4]
+		  Position		  [630, 372, 730, 513]
+		  BackgroundColor	  "yellow"
+		  TreatAsAtomicUnit	  off
+		  MinAlgLoopOccurrences	  off
+		  RTWSystemCode		  "Auto"
+		  System {
+		    Name		    "Nominal thruster\ncharacteristics"
+		    Location		    [303, 82, 1278, 978]
+		    Open		    off
+		    ModelBrowserVisibility  on
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    Inport
+		    Name		    "V_a"
+		    Position		    [15, 188, 45, 202]
+		    BackgroundColor	    "green"
+		    Port		    "1"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Inport
+		    Name		    "h_vec"
+		    Position		    [20, 528, 50, 542]
+		    BackgroundColor	    "green"
+		    Port		    "2"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Inport
+		    Name		    "PD"
+		    Position		    [35, 753, 65, 767]
+		    BackgroundColor	    "green"
+		    Port		    "3"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Inport
+		    Name		    "omega_p"
+		    Position		    [20, 248, 50, 262]
+		    BackgroundColor	    "green"
+		    Port		    "4"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "CPP model"
+		    Ports		    [3, 4, 0, 0, 0, 0, 0, 1]
+		    Position		    [305, 659, 425, 781]
+		    BackgroundColor	    "yellow"
+		    TreatAsAtomicUnit	    off
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    System {
+		    Name		    "CPP model"
+		    Location		    [303, 78, 1278, 974]
+		    Open		    off
+		    ModelBrowserVisibility  on
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    Inport
+		    Name		    "V_a"
+		    Position		    [100, 138, 130, 152]
+		    BackgroundColor	    "green"
+		    Port		    "1"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    Port {
+		    PortNumber		    1
+		    Name		    "Va"
+		    RTWStorageClass	    "Auto"
+		    DataLoggingNameMode	    "SignalName"
+		    ShowSigGenPortName	    on
+		    }
+		    }
+		    Block {
+		    BlockType		    Inport
+		    Name		    "omega_p"
+		    Position		    [65, 178, 95, 192]
+		    BackgroundColor	    "green"
+		    Port		    "2"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Inport
+		    Name		    "PD"
+		    Position		    [100, 218, 130, 232]
+		    BackgroundColor	    "green"
+		    NamePlacement	    "alternate"
+		    Port		    "3"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    Port {
+		    PortNumber		    1
+		    Name		    "PD"
+		    RTWStorageClass	    "Auto"
+		    DataLoggingNameMode	    "SignalName"
+		    ShowSigGenPortName	    on
+		    }
+		    }
+		    Block {
+		    BlockType		    ActionPort
+		    Name		    "Action Port"
+		    Position		    [20, 20, 79, 48]
+		    BackgroundColor	    "gray"
+		    ActionType		    "case"
+		    }
+		    Block {
+		    BlockType		    Reference
+		    Name		    "CPP thruster\ncharacteristics"
+		    Ports		    [3, 2]
+		    Position		    [260, 126, 380, 244]
+		    BackgroundColor	    "yellow"
+		    SourceBlock		    "marine_gnc_extras/Propulsion/Thru"
+"ster utilities/Thruster characteristics/CPP thruster\ncharacteristics"
+		    SourceType		    "CPP thruster characteristics"
+		    ShowPortLabels	    on
+		    Par_Thruster_D	    "Par_Thruster_D"
+		    Par_Thruster_CPP_Ktp    "Par_Thruster_CPP_Ktp"
+		    Par_Thruster_CPP_Kqp    "Par_Thruster_CPP_Kqp"
+		    Par_Thruster_PD_exp	    "Par_Thruster_PD_exp"
+		    Par_Thruster_reverse_reduction "Par_Thruster_reverse_reduc"
+"tion"
+		    Glob_rhow		    "Glob_rhow"
+		    }
+		    Block {
+		    BlockType		    Reference
+		    Name		    "CPP thruster\ncharacteristics1"
+		    Ports		    [3, 2]
+		    Position		    [255, 346, 375, 464]
+		    BackgroundColor	    "yellow"
+		    SourceBlock		    "marine_gnc_extras/Propulsion/Thru"
+"ster utilities/Thruster characteristics/CPP thruster\ncharacteristics"
+		    SourceType		    "CPP thruster characteristics"
+		    ShowPortLabels	    on
+		    Par_Thruster_D	    "Par_Thruster_D"
+		    Par_Thruster_CPP_Ktp    "Par_Thruster_CPP_Ktp"
+		    Par_Thruster_CPP_Kqp    "Par_Thruster_CPP_Kqp"
+		    Par_Thruster_PD_exp	    "Par_Thruster_PD_exp"
+		    Par_Thruster_reverse_reduction "Par_Thruster_reverse_reduc"
+"tion"
+		    Glob_rhow		    "Glob_rhow"
+		    }
+		    Block {
+		    BlockType		    Constant
+		    Name		    "zero"
+		    Position		    [190, 349, 225, 381]
+		    BackgroundColor	    "green"
+		    Value		    "0"
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "T_p_ax"
+		    Position		    [475, 148, 505, 162]
+		    BackgroundColor	    "red"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    InitialOutput	    "0"
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "Q_p_ax"
+		    Position		    [485, 208, 515, 222]
+		    BackgroundColor	    "red"
+		    Port		    "2"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    InitialOutput	    "0"
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "T_p_nom"
+		    Position		    [485, 368, 515, 382]
+		    BackgroundColor	    "red"
+		    Port		    "3"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    InitialOutput	    "0"
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "Q_p_nom"
+		    Position		    [490, 428, 520, 442]
+		    BackgroundColor	    "red"
+		    Port		    "4"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    InitialOutput	    "0"
+		    }
+		    Line {
+		    SrcBlock		    "zero"
+		    SrcPort		    1
+		    DstBlock		    "CPP thruster\ncharacteristics1"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "CPP thruster\ncharacteristics1"
+		    SrcPort		    2
+		    DstBlock		    "Q_p_nom"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "CPP thruster\ncharacteristics1"
+		    SrcPort		    1
+		    DstBlock		    "T_p_nom"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "CPP thruster\ncharacteristics"
+		    SrcPort		    2
+		    DstBlock		    "Q_p_ax"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "CPP thruster\ncharacteristics"
+		    SrcPort		    1
+		    DstBlock		    "T_p_ax"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "omega_p"
+		    SrcPort		    1
+		    Points		    [60, 0]
+		    Branch {
+		    Points		    [0, 220]
+		    DstBlock		    "CPP thruster\ncharacteristics1"
+		    DstPort		    2
+		    }
+		    Branch {
+		    DstBlock		    "CPP thruster\ncharacteristics"
+		    DstPort		    2
+		    }
+		    }
+		    Line {
+		    Name		    "PD"
+		    SrcBlock		    "PD"
+		    SrcPort		    1
+		    Points		    [10, 0]
+		    Branch {
+		    Points		    [0, 220]
+		    DstBlock		    "CPP thruster\ncharacteristics1"
+		    DstPort		    3
+		    }
+		    Branch {
+		    DstBlock		    "CPP thruster\ncharacteristics"
+		    DstPort		    3
+		    }
+		    }
+		    Line {
+		    Name		    "Va"
+		    SrcBlock		    "V_a"
+		    SrcPort		    1
+		    DstBlock		    "CPP thruster\ncharacteristics"
+		    DstPort		    1
+		    }
+		    }
+		    }
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Cavitation number\nmodel"
+		    Ports		    [2, 4, 0, 0, 0, 0, 0, 1]
+		    Position		    [385, 506, 505, 624]
+		    BackgroundColor	    "yellow"
+		    TreatAsAtomicUnit	    off
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    System {
+		    Name		    "Cavitation number\nmodel"
+		    Location		    [303, 78, 1278, 974]
+		    Open		    off
+		    ModelBrowserVisibility  on
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    Inport
+		    Name		    "h_vec"
+		    Position		    [30, 213, 60, 227]
+		    BackgroundColor	    "green"
+		    Port		    "1"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Inport
+		    Name		    "omega_p"
+		    Position		    [30, 273, 60, 287]
+		    BackgroundColor	    "green"
+		    Port		    "2"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    ActionPort
+		    Name		    "Action Port"
+		    Position		    [30, 15, 89, 43]
+		    BackgroundColor	    "gray"
+		    ActionType		    "case"
+		    }
+		    Block {
+		    BlockType		    Constant
+		    Name		    "100"
+		    Position		    [125, 399, 160, 431]
+		    BackgroundColor	    "green"
+		    Value		    "[100 100]"
+		    }
+		    Block {
+		    BlockType		    Reference
+		    Name		    "Tunnel thruster\ncharacteristics"
+		    Ports		    [2, 2]
+		    Position		    [190, 192, 305, 308]
+		    BackgroundColor	    "yellow"
+		    SourceBlock		    "marine_gnc_extras/Propulsion/Thru"
+"ster utilities/Thruster characteristics/Tunnel thruster\ncharacteristics"
+		    SourceType		    "Tunnel thruster characteristics"
+		    ShowPortLabels	    on
+		    Par_Thruster_D	    "Par_Thruster_D"
+		    Par_Thruster_Kt_poly    "Par_Thruster_Kt_poly"
+		    Par_Thruster_Kq_poly    "Par_Thruster_Kq_poly"
+		    Par_Thruster_Tunnel_lim "Par_Thruster_Tunnel_lim"
+		    Glob_rhow		    "Glob_rhow"
+		    Glob_g		    "Glob_g"
+		    Glob_p_0		    "Glob_p_0"
+		    Glob_p_w		    "Glob_p_w"
+		    Glob_epsilon	    "Glob_epsilon"
+		    }
+		    Block {
+		    BlockType		    Reference
+		    Name		    "Tunnel thruster\ncharacteristics1"
+		    Ports		    [2, 2]
+		    Position		    [190, 387, 305, 503]
+		    BackgroundColor	    "yellow"
+		    SourceBlock		    "marine_gnc_extras/Propulsion/Thru"
+"ster utilities/Thruster characteristics/Tunnel thruster\ncharacteristics"
+		    SourceType		    "Tunnel thruster characteristics"
+		    ShowPortLabels	    on
+		    Par_Thruster_D	    "Par_Thruster_D"
+		    Par_Thruster_Kt_poly    "Par_Thruster_Kt_poly"
+		    Par_Thruster_Kq_poly    "Par_Thruster_Kq_poly"
+		    Par_Thruster_Tunnel_lim "Par_Thruster_Tunnel_lim"
+		    Glob_rhow		    "Glob_rhow"
+		    Glob_g		    "Glob_g"
+		    Glob_p_0		    "Glob_p_0"
+		    Glob_p_w		    "Glob_p_w"
+		    Glob_epsilon	    "Glob_epsilon"
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "T_p_ax"
+		    Position		    [430, 213, 460, 227]
+		    BackgroundColor	    "red"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    InitialOutput	    "0"
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "Q_p_ax"
+		    Position		    [440, 273, 470, 287]
+		    BackgroundColor	    "red"
+		    Port		    "2"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    InitialOutput	    "0"
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "T_p_nom"
+		    Position		    [445, 408, 475, 422]
+		    BackgroundColor	    "red"
+		    Port		    "3"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    InitialOutput	    "0"
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "Q_p_nom"
+		    Position		    [450, 468, 480, 482]
+		    BackgroundColor	    "red"
+		    Port		    "4"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    InitialOutput	    "0"
+		    }
+		    Line {
+		    SrcBlock		    "100"
+		    SrcPort		    1
+		    DstBlock		    "Tunnel thruster\ncharacteristics1"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Tunnel thruster\ncharacteristics1"
+		    SrcPort		    2
+		    DstBlock		    "Q_p_nom"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Tunnel thruster\ncharacteristics1"
+		    SrcPort		    1
+		    DstBlock		    "T_p_nom"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Tunnel thruster\ncharacteristics"
+		    SrcPort		    2
+		    DstBlock		    "Q_p_ax"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Tunnel thruster\ncharacteristics"
+		    SrcPort		    1
+		    DstBlock		    "T_p_ax"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "omega_p"
+		    SrcPort		    1
+		    Points		    [35, 0]
+		    Branch {
+		    Points		    [0, 195]
+		    DstBlock		    "Tunnel thruster\ncharacteristics1"
+		    DstPort		    2
+		    }
+		    Branch {
+		    DstBlock		    "Tunnel thruster\ncharacteristics"
+		    DstPort		    2
+		    }
+		    }
+		    Line {
+		    SrcBlock		    "h_vec"
+		    SrcPort		    1
+		    DstBlock		    "Tunnel thruster\ncharacteristics"
+		    DstPort		    1
+		    }
+		    }
+		    }
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Conventional\n1 quadrant model"
+		    Ports		    [2, 4, 0, 0, 0, 0, 0, 1]
+		    Position		    [460, 334, 575, 456]
+		    BackgroundColor	    "yellow"
+		    TreatAsAtomicUnit	    off
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    System {
+		    Name		    "Conventional\n1 quadrant model"
+		    Location		    [303, 78, 1278, 974]
+		    Open		    off
+		    ModelBrowserVisibility  on
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    Inport
+		    Name		    "V_a"
+		    Position		    [85, 138, 115, 152]
+		    BackgroundColor	    "green"
+		    Port		    "1"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    Port {
+		    PortNumber		    1
+		    Name		    "Va"
+		    RTWStorageClass	    "Auto"
+		    DataLoggingNameMode	    "SignalName"
+		    ShowSigGenPortName	    on
+		    }
+		    }
+		    Block {
+		    BlockType		    Inport
+		    Name		    "omega_p"
+		    Position		    [70, 198, 100, 212]
+		    BackgroundColor	    "green"
+		    Port		    "2"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    ActionPort
+		    Name		    "Action Port"
+		    Position		    [35, 20, 94, 48]
+		    BackgroundColor	    "gray"
+		    ActionType		    "case"
+		    }
+		    Block {
+		    BlockType		    Reference
+		    Name		    "1 quadrant thruster\ncharacterist"
+"ics"
+		    Ports		    [2, 2]
+		    Position		    [260, 115, 370, 235]
+		    BackgroundColor	    "yellow"
+		    SourceBlock		    "marine_gnc_extras/Propulsion/Thru"
+"ster utilities/Thruster characteristics/1 quadrant thruster\ncharacteristics"
+		    SourceType		    "1 quadrant thruster characteristi"
+"cs"
+		    ShowPortLabels	    on
+		    Par_Thruster_D	    "Par_Thruster_D"
+		    Par_Thruster_Ktp	    "Par_Thruster_Ktp"
+		    Par_Thruster_Kqp	    "Par_Thruster_Kqp"
+		    Par_Thruster_reverse_reduction "Par_Thruster_reverse_reduc"
+"tion"
+		    Glob_rhow		    "Glob_rhow"
+		    }
+		    Block {
+		    BlockType		    Reference
+		    Name		    "1 quadrant thruster\ncharacterist"
+"ics1"
+		    Ports		    [2, 2]
+		    Position		    [280, 310, 390, 430]
+		    BackgroundColor	    "yellow"
+		    SourceBlock		    "marine_gnc_extras/Propulsion/Thru"
+"ster utilities/Thruster characteristics/1 quadrant thruster\ncharacteristics"
+		    SourceType		    "1 quadrant thruster characteristi"
+"cs"
+		    ShowPortLabels	    on
+		    Par_Thruster_D	    "Par_Thruster_D"
+		    Par_Thruster_Ktp	    "Par_Thruster_Ktp"
+		    Par_Thruster_Kqp	    "Par_Thruster_Kqp"
+		    Par_Thruster_reverse_reduction "Par_Thruster_reverse_reduc"
+"tion"
+		    Glob_rhow		    "Glob_rhow"
+		    }
+		    Block {
+		    BlockType		    Constant
+		    Name		    "zero"
+		    Position		    [190, 324, 225, 356]
+		    BackgroundColor	    "green"
+		    Value		    "0"
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "T_p_ax"
+		    Position		    [485, 138, 515, 152]
+		    BackgroundColor	    "red"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    InitialOutput	    "0"
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "Q_p_ax"
+		    Position		    [495, 198, 525, 212]
+		    BackgroundColor	    "red"
+		    Port		    "2"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    InitialOutput	    "0"
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "T_p_nom"
+		    Position		    [500, 333, 530, 347]
+		    BackgroundColor	    "red"
+		    Port		    "3"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    InitialOutput	    "0"
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "Q_p_nom"
+		    Position		    [505, 393, 535, 407]
+		    BackgroundColor	    "red"
+		    Port		    "4"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    InitialOutput	    "0"
+		    }
+		    Line {
+		    SrcBlock		    "zero"
+		    SrcPort		    1
+		    DstBlock		    "1 quadrant thruster\ncharacterist"
+"ics1"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "1 quadrant thruster\ncharacterist"
+"ics1"
+		    SrcPort		    2
+		    DstBlock		    "Q_p_nom"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "1 quadrant thruster\ncharacterist"
+"ics1"
+		    SrcPort		    1
+		    DstBlock		    "T_p_nom"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "1 quadrant thruster\ncharacterist"
+"ics"
+		    SrcPort		    2
+		    DstBlock		    "Q_p_ax"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "1 quadrant thruster\ncharacterist"
+"ics"
+		    SrcPort		    1
+		    DstBlock		    "T_p_ax"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "omega_p"
+		    SrcPort		    1
+		    Points		    [50, 0]
+		    Branch {
+		    Labels		    [1, 0]
+		    Points		    [0, 195]
+		    DstBlock		    "1 quadrant thruster\ncharacterist"
+"ics1"
+		    DstPort		    2
+		    }
+		    Branch {
+		    DstBlock		    "1 quadrant thruster\ncharacterist"
+"ics"
+		    DstPort		    2
+		    }
+		    }
+		    Line {
+		    Name		    "Va"
+		    SrcBlock		    "V_a"
+		    SrcPort		    1
+		    DstBlock		    "1 quadrant thruster\ncharacterist"
+"ics"
+		    DstPort		    1
+		    }
+		    }
+		    }
+		    Block {
+		    BlockType		    Merge
+		    Name		    "Merge"
+		    Ports		    [4, 1]
+		    Position		    [850, 160, 890, 200]
+		    BackgroundColor	    "gray"
+		    Inputs		    "4"
+		    }
+		    Block {
+		    BlockType		    Merge
+		    Name		    "Merge1"
+		    Ports		    [4, 1]
+		    Position		    [845, 365, 885, 405]
+		    BackgroundColor	    "gray"
+		    Inputs		    "4"
+		    }
+		    Block {
+		    BlockType		    Merge
+		    Name		    "Merge2"
+		    Ports		    [4, 1]
+		    Position		    [835, 555, 875, 595]
+		    BackgroundColor	    "gray"
+		    Inputs		    "4"
+		    }
+		    Block {
+		    BlockType		    Merge
+		    Name		    "Merge3"
+		    Ports		    [4, 1]
+		    Position		    [845, 730, 885, 770]
+		    BackgroundColor	    "gray"
+		    Inputs		    "4"
+		    }
+		    Block {
+		    BlockType		    SwitchCase
+		    Name		    "Switch Case"
+		    Ports		    [1, 4]
+		    Position		    [115, 13, 220, 97]
+		    BackgroundColor	    "gray"
+		    CaseConditions	    "{1,2,3, 4}"
+		    CaseShowDefault	    off
+		    }
+		    Block {
+		    BlockType		    Constant
+		    Name		    "Thrust model"
+		    Position		    [25, 40, 55, 70]
+		    BackgroundColor	    "green"
+		    Value		    "Par_Thruster_type"
+		    }
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Van Lammeren\n4 quadrant model"
+		    Ports		    [2, 4, 0, 0, 0, 0, 0, 1]
+		    Position		    [530, 167, 640, 283]
+		    BackgroundColor	    "yellow"
+		    TreatAsAtomicUnit	    off
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    System {
+		    Name		    "Van Lammeren\n4 quadrant model"
+		    Location		    [303, 82, 1278, 978]
+		    Open		    off
+		    ModelBrowserVisibility  on
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    Inport
+		    Name		    "V_a"
+		    Position		    [50, 178, 80, 192]
+		    BackgroundColor	    "green"
+		    Port		    "1"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Inport
+		    Name		    "omega_p"
+		    Position		    [35, 238, 65, 252]
+		    BackgroundColor	    "green"
+		    Port		    "2"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    ActionPort
+		    Name		    "Action Port"
+		    Position		    [30, 20, 89, 48]
+		    BackgroundColor	    "gray"
+		    ActionType		    "case"
+		    }
+		    Block {
+		    BlockType		    Reference
+		    Name		    "4 quadrant thruster\ncharacterist"
+"ics"
+		    Ports		    [2, 2]
+		    Position		    [205, 155, 330, 275]
+		    BackgroundColor	    "yellow"
+		    SourceBlock		    "marine_gnc_extras/Propulsion/Thru"
+"ster utilities/Thruster characteristics/4 quadrant thruster\ncharacteristics"
+		    SourceType		    "4 quadrant thruster characteristi"
+"cs"
+		    ShowPortLabels	    on
+		    Par_Thruster_D	    "Par_Thruster_D"
+		    Par_Thruster_a_coeff_ct "Par_Thruster_a_coeff_ct"
+		    Par_Thruster_b_coeff_ct "Par_Thruster_b_coeff_ct"
+		    Par_Thruster_a_coeff_cq "Par_Thruster_a_coeff_cq"
+		    Par_Thruster_b_coeff_cq "Par_Thruster_b_coeff_cq"
+		    Glob_rhow		    "Glob_rhow"
+		    }
+		    Block {
+		    BlockType		    Reference
+		    Name		    "4 quadrant thruster\ncharacterist"
+"ics1"
+		    Ports		    [2, 2]
+		    Position		    [205, 350, 330, 470]
+		    BackgroundColor	    "yellow"
+		    SourceBlock		    "marine_gnc_extras/Propulsion/Thru"
+"ster utilities/Thruster characteristics/4 quadrant thruster\ncharacteristics"
+		    SourceType		    "4 quadrant thruster characteristi"
+"cs"
+		    ShowPortLabels	    on
+		    Par_Thruster_D	    "Par_Thruster_D"
+		    Par_Thruster_a_coeff_ct "Par_Thruster_a_coeff_ct"
+		    Par_Thruster_b_coeff_ct "Par_Thruster_b_coeff_ct"
+		    Par_Thruster_a_coeff_cq "Par_Thruster_a_coeff_cq"
+		    Par_Thruster_b_coeff_cq "Par_Thruster_b_coeff_cq"
+		    Glob_rhow		    "Glob_rhow"
+		    }
+		    Block {
+		    BlockType		    Constant
+		    Name		    "zero"
+		    Position		    [130, 364, 165, 396]
+		    BackgroundColor	    "green"
+		    Value		    "0"
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "T_p_ax"
+		    Position		    [425, 178, 455, 192]
+		    BackgroundColor	    "red"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    InitialOutput	    "0"
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "Q_p_ax"
+		    Position		    [435, 238, 465, 252]
+		    BackgroundColor	    "red"
+		    Port		    "2"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    InitialOutput	    "0"
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "T_p_nom"
+		    Position		    [440, 373, 470, 387]
+		    BackgroundColor	    "red"
+		    Port		    "3"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    InitialOutput	    "0"
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "Q_p_nom"
+		    Position		    [445, 433, 475, 447]
+		    BackgroundColor	    "red"
+		    Port		    "4"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    InitialOutput	    "0"
+		    }
+		    Line {
+		    SrcBlock		    "V_a"
+		    SrcPort		    1
+		    DstBlock		    "4 quadrant thruster\ncharacterist"
+"ics"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "zero"
+		    SrcPort		    1
+		    DstBlock		    "4 quadrant thruster\ncharacterist"
+"ics1"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "4 quadrant thruster\ncharacterist"
+"ics1"
+		    SrcPort		    2
+		    DstBlock		    "Q_p_nom"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "4 quadrant thruster\ncharacterist"
+"ics1"
+		    SrcPort		    1
+		    DstBlock		    "T_p_nom"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "4 quadrant thruster\ncharacterist"
+"ics"
+		    SrcPort		    2
+		    DstBlock		    "Q_p_ax"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "4 quadrant thruster\ncharacterist"
+"ics"
+		    SrcPort		    1
+		    DstBlock		    "T_p_ax"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "omega_p"
+		    SrcPort		    1
+		    Points		    [25, 0; 0, 5]
+		    Branch {
+		    Points		    [0, -5]
+		    DstBlock		    "4 quadrant thruster\ncharacterist"
+"ics"
+		    DstPort		    2
+		    }
+		    Branch {
+		    Points		    [0, 190]
+		    DstBlock		    "4 quadrant thruster\ncharacterist"
+"ics1"
+		    DstPort		    2
+		    }
+		    }
+		    }
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "T_p_ax"
+		    Position		    [915, 173, 945, 187]
+		    BackgroundColor	    "red"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "Q_p_ax"
+		    Position		    [915, 378, 945, 392]
+		    BackgroundColor	    "red"
+		    Port		    "2"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "T_p_nom"
+		    Position		    [900, 568, 930, 582]
+		    BackgroundColor	    "red"
+		    Port		    "3"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "Q_p_nom"
+		    Position		    [915, 743, 945, 757]
+		    BackgroundColor	    "red"
+		    Port		    "4"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    }
+		    Line {
+		    SrcBlock		    "CPP model"
+		    SrcPort		    4
+		    DstBlock		    "Merge3"
+		    DstPort		    4
+		    }
+		    Line {
+		    SrcBlock		    "Cavitation number\nmodel"
+		    SrcPort		    4
+		    Points		    [295, 0; 0, 145]
+		    DstBlock		    "Merge3"
+		    DstPort		    3
+		    }
+		    Line {
+		    SrcBlock		    "Conventional\n1 quadrant model"
+		    SrcPort		    4
+		    Points		    [230, 0; 0, 305]
+		    DstBlock		    "Merge3"
+		    DstPort		    2
+		    }
+		    Line {
+		    SrcBlock		    "Van Lammeren\n4 quadrant model"
+		    SrcPort		    4
+		    Points		    [170, 0; 0, 465]
+		    DstBlock		    "Merge3"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "CPP model"
+		    SrcPort		    3
+		    Points		    [315, 0; 0, -145]
+		    DstBlock		    "Merge2"
+		    DstPort		    4
+		    }
+		    Line {
+		    SrcBlock		    "Cavitation number\nmodel"
+		    SrcPort		    3
+		    DstBlock		    "Merge2"
+		    DstPort		    3
+		    }
+		    Line {
+		    SrcBlock		    "Conventional\n1 quadrant model"
+		    SrcPort		    3
+		    Points		    [165, 0; 0, 160]
+		    DstBlock		    "Merge2"
+		    DstPort		    2
+		    }
+		    Line {
+		    SrcBlock		    "Van Lammeren\n4 quadrant model"
+		    SrcPort		    3
+		    Points		    [105, 0; 0, 320]
+		    DstBlock		    "Merge2"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "CPP model"
+		    SrcPort		    2
+		    Points		    [275, 0; 0, -305]
+		    DstBlock		    "Merge1"
+		    DstPort		    4
+		    }
+		    Line {
+		    SrcBlock		    "Cavitation number\nmodel"
+		    SrcPort		    2
+		    Points		    [190, 0; 0, -160]
+		    DstBlock		    "Merge1"
+		    DstPort		    3
+		    }
+		    Line {
+		    SrcBlock		    "Conventional\n1 quadrant model"
+		    SrcPort		    2
+		    DstBlock		    "Merge1"
+		    DstPort		    2
+		    }
+		    Line {
+		    SrcBlock		    "Van Lammeren\n4 quadrant model"
+		    SrcPort		    2
+		    Points		    [55, 0; 0, 160]
+		    DstBlock		    "Merge1"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "CPP model"
+		    SrcPort		    1
+		    Points		    [240, 0; 0, -480]
+		    DstBlock		    "Merge"
+		    DstPort		    4
+		    }
+		    Line {
+		    SrcBlock		    "Cavitation number\nmodel"
+		    SrcPort		    1
+		    Points		    [155, 0; 0, -335]
+		    DstBlock		    "Merge"
+		    DstPort		    3
+		    }
+		    Line {
+		    SrcBlock		    "Conventional\n1 quadrant model"
+		    SrcPort		    1
+		    Points		    [80, 0; 0, -175]
+		    DstBlock		    "Merge"
+		    DstPort		    2
+		    }
+		    Line {
+		    SrcBlock		    "Van Lammeren\n4 quadrant model"
+		    SrcPort		    1
+		    Points		    [10, 0; 0, -15]
+		    DstBlock		    "Merge"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Merge2"
+		    SrcPort		    1
+		    DstBlock		    "T_p_nom"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Merge3"
+		    SrcPort		    1
+		    DstBlock		    "Q_p_nom"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "V_a"
+		    SrcPort		    1
+		    Points		    [155, 0]
+		    Branch {
+		    DstBlock		    "Van Lammeren\n4 quadrant model"
+		    DstPort		    1
+		    }
+		    Branch {
+		    Points		    [0, 170]
+		    Branch {
+		    DstBlock		    "Conventional\n1 quadrant model"
+		    DstPort		    1
+		    }
+		    Branch {
+		    Points		    [0, 315]
+		    DstBlock		    "CPP model"
+		    DstPort		    1
+		    }
+		    }
+		    }
+		    Line {
+		    SrcBlock		    "omega_p"
+		    SrcPort		    1
+		    Points		    [115, 0]
+		    Branch {
+		    DstBlock		    "Van Lammeren\n4 quadrant model"
+		    DstPort		    2
+		    }
+		    Branch {
+		    Points		    [0, 170]
+		    Branch {
+		    DstBlock		    "Conventional\n1 quadrant model"
+		    DstPort		    2
+		    }
+		    Branch {
+		    Points		    [0, 170]
+		    Branch {
+		    DstBlock		    "Cavitation number\nmodel"
+		    DstPort		    2
+		    }
+		    Branch {
+		    Points		    [0, 125]
+		    DstBlock		    "CPP model"
+		    DstPort		    2
+		    }
+		    }
+		    }
+		    }
+		    Line {
+		    SrcBlock		    "Thrust model"
+		    SrcPort		    1
+		    DstBlock		    "Switch Case"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Switch Case"
+		    SrcPort		    1
+		    Points		    [360, 0]
+		    DstBlock		    "Van Lammeren\n4 quadrant model"
+		    DstPort		    ifaction
+		    }
+		    Line {
+		    SrcBlock		    "Merge"
+		    SrcPort		    1
+		    DstBlock		    "T_p_ax"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Merge1"
+		    SrcPort		    1
+		    DstBlock		    "Q_p_ax"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Switch Case"
+		    SrcPort		    2
+		    Points		    [290, 0]
+		    DstBlock		    "Conventional\n1 quadrant model"
+		    DstPort		    ifaction
+		    }
+		    Line {
+		    SrcBlock		    "Switch Case"
+		    SrcPort		    3
+		    Points		    [220, 0]
+		    DstBlock		    "Cavitation number\nmodel"
+		    DstPort		    ifaction
+		    }
+		    Line {
+		    SrcBlock		    "h_vec"
+		    SrcPort		    1
+		    DstBlock		    "Cavitation number\nmodel"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Switch Case"
+		    SrcPort		    4
+		    Points		    [140, 0]
+		    DstBlock		    "CPP model"
+		    DstPort		    ifaction
+		    }
+		    Line {
+		    SrcBlock		    "PD"
+		    SrcPort		    1
+		    DstBlock		    "CPP model"
+		    DstPort		    3
+		    }
+		    Annotation {
+		    Name		    "Nominal thruster characteristics,"
+"\n4 different models, which are\nstatic mappings from shaft speed,\nadvance v"
+"elocity, pitch and\nsubmergence. See documentation\nwithin each block for det"
+"ails."
+		    Position		    [756, 66]
+		    }
+		  }
+		}
+		Block {
+		  BlockType		  SubSystem
+		  Name			  "Relative submergence\nand velocity"
+		  Ports			  [6, 2]
+		  Position		  [345, 38, 455, 197]
+		  BackgroundColor	  "yellow"
+		  TreatAsAtomicUnit	  off
+		  MinAlgLoopOccurrences	  off
+		  RTWSystemCode		  "Auto"
+		  System {
+		    Name		    "Relative submergence\nand velocit"
+"y"
+		    Location		    [303, 82, 1249, 978]
+		    Open		    off
+		    ModelBrowserVisibility  on
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    Inport
+		    Name		    "Eta"
+		    Position		    [55, 58, 85, 72]
+		    BackgroundColor	    "green"
+		    Port		    "1"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Inport
+		    Name		    "Nu"
+		    Position		    [230, 83, 260, 97]
+		    BackgroundColor	    "green"
+		    Port		    "2"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Inport
+		    Name		    "Current"
+		    Position		    [185, 108, 215, 122]
+		    BackgroundColor	    "green"
+		    Port		    "3"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Inport
+		    Name		    "Waves"
+		    Position		    [95, 133, 125, 147]
+		    BackgroundColor	    "green"
+		    Port		    "4"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Inport
+		    Name		    "V_int"
+		    Position		    [135, 158, 165, 172]
+		    BackgroundColor	    "green"
+		    Port		    "5"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Inport
+		    Name		    "Thruster_dir"
+		    Position		    [50, 183, 80, 197]
+		    BackgroundColor	    "green"
+		    Port		    "6"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Mux
+		    Name		    "Mux1"
+		    Ports		    [2, 1]
+		    Position		    [730, 76, 735, 129]
+		    BackgroundColor	    "red"
+		    ShowName		    off
+		    Inputs		    "2"
+		    DisplayOption	    "bar"
+		    }
+		    Block {
+		    BlockType		    Mux
+		    Name		    "Mux2"
+		    Ports		    [2, 1]
+		    Position		    [805, 151, 810, 204]
+		    BackgroundColor	    "red"
+		    ShowName		    off
+		    Inputs		    "2"
+		    DisplayOption	    "bar"
+		    }
+		    Block {
+		    BlockType		    Constant
+		    Name		    "Par_Thruster_tunnel"
+		    Position		    [445, 289, 480, 321]
+		    BackgroundColor	    "green"
+		    Value		    "Par_Thruster_tunnel"
+		    }
+		    Block {
+		    BlockType		    Reference
+		    Name		    "Relative submergence\nand water v"
+"elocity"
+		    Ports		    [6, 2]
+		    Position		    [485, 51, 585, 204]
+		    BackgroundColor	    "yellow"
+		    FontName		    "Arial"
+		    SourceBlock		    "marine_gnc_extras/Propulsion/Thru"
+"ster utilities/Misc/Relative submergence\nand water velocity"
+		    SourceType		    "Relatve submergence and water vel"
+"ocity"
+		    ShowPortLabels	    on
+		    Rel_vel_calc	    "Par_Thruster_Velocitycalc"
+		    Wavecalc		    "Par_Thruster_Wavecalc"
+		    Interaction		    "Par_Thruster_Interaction"
+		    wake		    "Par_Thruster_w"
+		    Calc_pos		    "Par_Thruster_r_p"
+		    }
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Thruster submergence\nand relativ"
+"e velocity,\nport side for tunnel"
+		    Ports		    [6, 2, 1]
+		    Position		    [495, 371, 605, 514]
+		    BackgroundColor	    "yellow"
+		    FontName		    "Arial"
+		    TreatAsAtomicUnit	    off
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    System {
+		    Name		    "Thruster submergence\nand relativ"
+"e velocity,\nport side for tunnel"
+		    Location		    [303, 78, 1278, 974]
+		    Open		    off
+		    ModelBrowserVisibility  on
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    Inport
+		    Name		    "Eta"
+		    Position		    [185, 218, 215, 232]
+		    BackgroundColor	    "green"
+		    Port		    "1"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Inport
+		    Name		    "Nu"
+		    Position		    [235, 243, 265, 257]
+		    BackgroundColor	    "green"
+		    Port		    "2"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Inport
+		    Name		    "Current"
+		    Position		    [180, 268, 210, 282]
+		    BackgroundColor	    "green"
+		    Port		    "3"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Inport
+		    Name		    "Waves"
+		    Position		    [230, 293, 260, 307]
+		    BackgroundColor	    "green"
+		    Port		    "4"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Inport
+		    Name		    "V race NED"
+		    Position		    [175, 318, 205, 332]
+		    BackgroundColor	    "green"
+		    Port		    "5"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Inport
+		    Name		    "Thruster_Dir "
+		    Position		    [230, 343, 260, 357]
+		    BackgroundColor	    "green"
+		    Port		    "6"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    EnablePort
+		    Name		    "Enable"
+		    Ports		    []
+		    Position		    [15, 15, 35, 35]
+		    BackgroundColor	    "gray"
+		    }
+		    Block {
+		    BlockType		    Reference
+		    Name		    "Relative submergence\nand water v"
+"elocity"
+		    Ports		    [6, 2]
+		    Position		    [400, 211, 500, 364]
+		    BackgroundColor	    "yellow"
+		    FontName		    "Arial"
+		    SourceBlock		    "marine_gnc_extras/Propulsion/Thru"
+"ster utilities/Misc/Relative submergence\nand water velocity"
+		    SourceType		    "Relatve submergence and water vel"
+"ocity"
+		    ShowPortLabels	    on
+		    Rel_vel_calc	    "Par_Thruster_Velocitycalc"
+		    Wavecalc		    "Par_Thruster_Wavecalc"
+		    Interaction		    "Par_Thruster_Interaction"
+		    wake		    "Par_Thruster_w"
+		    Calc_pos		    "Par_Thruster_r_p"
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "h"
+		    Position		    [555, 243, 585, 257]
+		    BackgroundColor	    "red"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    InitialOutput	    "0"
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "V_t"
+		    Position		    [570, 318, 600, 332]
+		    BackgroundColor	    "red"
+		    Port		    "2"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    InitialOutput	    "[0 0 0]"
+		    }
+		    Line {
+		    SrcBlock		    "Thruster_Dir "
+		    SrcPort		    1
+		    DstBlock		    "Relative submergence\nand water v"
+"elocity"
+		    DstPort		    6
+		    }
+		    Line {
+		    SrcBlock		    "V race NED"
+		    SrcPort		    1
+		    DstBlock		    "Relative submergence\nand water v"
+"elocity"
+		    DstPort		    5
+		    }
+		    Line {
+		    SrcBlock		    "Waves"
+		    SrcPort		    1
+		    DstBlock		    "Relative submergence\nand water v"
+"elocity"
+		    DstPort		    4
+		    }
+		    Line {
+		    SrcBlock		    "Current"
+		    SrcPort		    1
+		    DstBlock		    "Relative submergence\nand water v"
+"elocity"
+		    DstPort		    3
+		    }
+		    Line {
+		    SrcBlock		    "Nu"
+		    SrcPort		    1
+		    DstBlock		    "Relative submergence\nand water v"
+"elocity"
+		    DstPort		    2
+		    }
+		    Line {
+		    SrcBlock		    "Eta"
+		    SrcPort		    1
+		    DstBlock		    "Relative submergence\nand water v"
+"elocity"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Relative submergence\nand water v"
+"elocity"
+		    SrcPort		    2
+		    DstBlock		    "V_t"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Relative submergence\nand water v"
+"elocity"
+		    SrcPort		    1
+		    DstBlock		    "h"
+		    DstPort		    1
+		    }
+		    Annotation {
+		    Name		    "Calculates the relative submergen"
+"ce and velocity\nof the port side of the tunnel."
+		    Position		    [444, 172]
+		    }
+		    }
+		    }
+		    Block {
+		    BlockType		    SubSystem
+		    Name		    "Yaw to -pi pi"
+		    Ports		    [1, 1]
+		    Position		    [125, 43, 190, 87]
+		    BackgroundColor	    "yellow"
+		    TreatAsAtomicUnit	    off
+		    MinAlgLoopOccurrences   off
+		    RTWSystemCode	    "Auto"
+		    System {
+		    Name		    "Yaw to -pi pi"
+		    Location		    [243, 82, 1274, 978]
+		    Open		    off
+		    ModelBrowserVisibility  on
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    Inport
+		    Name		    "Eta in"
+		    Position		    [95, 138, 125, 152]
+		    BackgroundColor	    "green"
+		    Port		    "1"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Demux
+		    Name		    "Demux"
+		    Ports		    [1, 6]
+		    Position		    [205, 42, 210, 243]
+		    BackgroundColor	    "black"
+		    ShowName		    off
+		    Outputs		    "6"
+		    }
+		    Block {
+		    BlockType		    Mux
+		    Name		    "Mux"
+		    Ports		    [6, 1]
+		    Position		    [690, 40, 695, 245]
+		    ShowName		    off
+		    Inputs		    "6"
+		    DisplayOption	    "bar"
+		    }
+		    Block {
+		    BlockType		    Reference
+		    Name		    "[-inf inf] to [-pi pi]"
+		    Ports		    [1, 1]
+		    Position		    [395, 206, 495, 254]
+		    BackgroundColor	    "yellow"
+		    SourceBlock		    "marine_gnc/Utilities/Math Operati"
+"ons/[-inf inf] to [-pi pi]"
+		    SourceType		    "[-inf inf] to [-pi pi]"
+		    ShowPortLabels	    on
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "Eta out"
+		    Position		    [810, 138, 840, 152]
+		    BackgroundColor	    "red"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    }
+		    Line {
+		    SrcBlock		    "Eta in"
+		    SrcPort		    1
+		    DstBlock		    "Demux"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Mux"
+		    SrcPort		    1
+		    DstBlock		    "Eta out"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Demux"
+		    SrcPort		    1
+		    DstBlock		    "Mux"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Demux"
+		    SrcPort		    2
+		    DstBlock		    "Mux"
+		    DstPort		    2
+		    }
+		    Line {
+		    SrcBlock		    "Demux"
+		    SrcPort		    3
+		    DstBlock		    "Mux"
+		    DstPort		    3
+		    }
+		    Line {
+		    SrcBlock		    "Demux"
+		    SrcPort		    4
+		    DstBlock		    "Mux"
+		    DstPort		    4
+		    }
+		    Line {
+		    SrcBlock		    "Demux"
+		    SrcPort		    5
+		    DstBlock		    "Mux"
+		    DstPort		    5
+		    }
+		    Line {
+		    SrcBlock		    "Demux"
+		    SrcPort		    6
+		    DstBlock		    "[-inf inf] to [-pi pi]"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "[-inf inf] to [-pi pi]"
+		    SrcPort		    1
+		    DstBlock		    "Mux"
+		    DstPort		    6
+		    }
+		    }
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "h_vec"
+		    Position		    [765, 98, 795, 112]
+		    BackgroundColor	    "red"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "V_t_vec"
+		    Position		    [835, 173, 865, 187]
+		    BackgroundColor	    "red"
+		    Port		    "2"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    }
+		    Line {
+		    SrcBlock		    "V_int"
+		    SrcPort		    1
+		    Points		    [95, 0]
+		    Branch {
+		    DstBlock		    "Relative submergence\nand water v"
+"elocity"
+		    DstPort		    5
+		    }
+		    Branch {
+		    Points		    [0, 315]
+		    DstBlock		    "Thruster submergence\nand relativ"
+"e velocity,\nport side for tunnel"
+		    DstPort		    5
+		    }
+		    }
+		    Line {
+		    SrcBlock		    "Current"
+		    SrcPort		    1
+		    Points		    [75, 0]
+		    Branch {
+		    DstBlock		    "Relative submergence\nand water v"
+"elocity"
+		    DstPort		    3
+		    }
+		    Branch {
+		    Points		    [0, 315]
+		    DstBlock		    "Thruster submergence\nand relativ"
+"e velocity,\nport side for tunnel"
+		    DstPort		    3
+		    }
+		    }
+		    Line {
+		    SrcBlock		    "Nu"
+		    SrcPort		    1
+		    Points		    [45, 0]
+		    Branch {
+		    DstBlock		    "Relative submergence\nand water v"
+"elocity"
+		    DstPort		    2
+		    }
+		    Branch {
+		    Points		    [0, 315]
+		    DstBlock		    "Thruster submergence\nand relativ"
+"e velocity,\nport side for tunnel"
+		    DstPort		    2
+		    }
+		    }
+		    Line {
+		    SrcBlock		    "Eta"
+		    SrcPort		    1
+		    DstBlock		    "Yaw to -pi pi"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Par_Thruster_tunnel"
+		    SrcPort		    1
+		    Points		    [65, 0]
+		    DstBlock		    "Thruster submergence\nand relativ"
+"e velocity,\nport side for tunnel"
+		    DstPort		    enable
+		    }
+		    Line {
+		    SrcBlock		    "Waves"
+		    SrcPort		    1
+		    Points		    [40, 0; 110, 0]
+		    Branch {
+		    DstBlock		    "Relative submergence\nand water v"
+"elocity"
+		    DstPort		    4
+		    }
+		    Branch {
+		    Points		    [0, 315]
+		    DstBlock		    "Thruster submergence\nand relativ"
+"e velocity,\nport side for tunnel"
+		    DstPort		    4
+		    }
+		    }
+		    Line {
+		    SrcBlock		    "Thruster_dir"
+		    SrcPort		    1
+		    Points		    [165, 0]
+		    Branch {
+		    DstBlock		    "Relative submergence\nand water v"
+"elocity"
+		    DstPort		    6
+		    }
+		    Branch {
+		    Points		    [0, 315]
+		    DstBlock		    "Thruster submergence\nand relativ"
+"e velocity,\nport side for tunnel"
+		    DstPort		    6
+		    }
+		    }
+		    Line {
+		    SrcBlock		    "Relative submergence\nand water v"
+"elocity"
+		    SrcPort		    2
+		    DstBlock		    "Mux2"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Thruster submergence\nand relativ"
+"e velocity,\nport side for tunnel"
+		    SrcPort		    1
+		    Points		    [105, 0]
+		    DstBlock		    "Mux1"
+		    DstPort		    2
+		    }
+		    Line {
+		    SrcBlock		    "Thruster submergence\nand relativ"
+"e velocity,\nport side for tunnel"
+		    SrcPort		    2
+		    Points		    [120, 0; 0, -290]
+		    DstBlock		    "Mux2"
+		    DstPort		    2
+		    }
+		    Line {
+		    SrcBlock		    "Mux1"
+		    SrcPort		    1
+		    DstBlock		    "h_vec"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Relative submergence\nand water v"
+"elocity"
+		    SrcPort		    1
+		    DstBlock		    "Mux1"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Yaw to -pi pi"
+		    SrcPort		    1
+		    Points		    [130, 0]
+		    Branch {
+		    DstBlock		    "Relative submergence\nand water v"
+"elocity"
+		    DstPort		    1
+		    }
+		    Branch {
+		    Points		    [0, 315]
+		    DstBlock		    "Thruster submergence\nand relativ"
+"e velocity,\nport side for tunnel"
+		    DstPort		    1
+		    }
+		    }
+		    Line {
+		    SrcBlock		    "Mux2"
+		    SrcPort		    1
+		    DstBlock		    "V_t_vec"
+		    DstPort		    1
+		    }
+		  }
+		}
+		Block {
+		  BlockType		  Scope
+		  Name			  "Scope"
+		  Ports			  [1]
+		  Position		  [340, 359, 370, 391]
+		  FontSize		  10
+		  Location		  [188, 390, 512, 629]
+		  Open			  off
+		  NumInputPorts		  "1"
+		  List {
+		    ListType		    AxesTitles
+		    axes1		    "%<SignalLabel>"
+		  }
+		  SaveName		  "ScopeData8"
+		  DataFormat		  "StructureWithTime"
+		}
+		Block {
+		  BlockType		  Selector
+		  Name			  "Selector"
+		  Ports			  [1, 1]
+		  Position		  [490, 368, 525, 412]
+		  BackgroundColor	  "yellow"
+		  InputPortWidth	  "6"
+		}
+		Block {
+		  BlockType		  SubSystem
+		  Name			  "Shaft dynamics"
+		  Ports			  [2, 2]
+		  Position		  [355, 475, 485, 555]
+		  BackgroundColor	  "yellow"
+		  AncestorBlock		  "marine_gnc_extras/Propulsion/Thrust"
+"er utilities/Motor models/Shaft dynamics"
+		  TreatAsAtomicUnit	  off
+		  MinAlgLoopOccurrences	  off
+		  RTWSystemCode		  "Auto"
+		  MaskType		  "Shaft dynamics"
+		  MaskDescription	  "The propeller shaft speed if found "
+"from the shaft differential equation:\n\nd/dt(omega_p)*J_p = Qm - Qp - Kw*ome"
+"ga_p. \n"
+		  MaskHelp		  "Abstract: Relates the desired prope"
+"ller speed to the actual speed.<br>\n<br>\nInputs: Q_m: [Nm] Thruster motor t"
+"orque<br>\nQ_p: [Nm] Propeller load torque<br>\n<br>\nOutputs: omega_p: [rad/"
+"s] Propeller shaft speed<br>\nP_m: [W] Consumed motor power<br>\n<br>\nSubsys"
+"tems: -<br>\n<br>\nAuthor: Oyvind Notland Smogeli<br>\n<br>\nDate: 16.11.2004"
+"<br>\n<br>\nRevisions: -<br>\n<br>\n+++++++++++++++++++++++++++++++++++++++++"
+"++++++++++++++++++++++++++++++++++++++++++++++++\n<br>\nDescription:<br>\n<br"
+">\nThe propeller shaft speed if found from the \nshaft<br>\ndifferential equa"
+"tion:<br>\n<br>\nd/dt(omega_p)*J_p = Qm - Qp - Kw*omega_p<br>\n<br>\nwhere J_"
+"p is the shaft rotational inertia. The parameters for the model are set \nin "
+"the mask.<br>\n<br>\n"
+		  MaskPromptString	  "Gear ratio motor:propeller|Shaft in"
+"ertia seen from motor [kgm^2]|Propeller RPM limits [min max]|Shaft friction c"
+"oefficient Kw [-]"
+		  MaskStyleString	  "edit,edit,edit,edit"
+		  MaskTunableValueString  "on,on,on,on"
+		  MaskCallbackString	  "|||"
+		  MaskEnableString	  "on,on,on,on"
+		  MaskVisibilityString	  "on,on,on,on"
+		  MaskToolTipString	  "on,on,on,on"
+		  MaskVarAliasString	  ",,,"
+		  MaskVariables		  "Par_Thruster_gear_ratio=@1;Par_Thru"
+"ster_J_m=@2;Par_Thruster_RPM_p_lim=@3;Par_Thruster_Kw=@4;"
+		  MaskIconFrame		  on
+		  MaskIconOpaque	  on
+		  MaskIconRotate	  "none"
+		  MaskIconUnits		  "autoscale"
+		  MaskValueString	  "Par_Thruster_gear_ratio|Par_Thruste"
+"r_J_m|Par_Thruster_RPM_p_lim|Par_Thruster_Kw"
+		  MaskTabNameString	  ",,,"
+		  System {
+		    Name		    "Shaft dynamics"
+		    Location		    [214, 82, 1390, 1004]
+		    Open		    off
+		    ModelBrowserVisibility  on
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    Inport
+		    Name		    "Q_m"
+		    Position		    [135, 268, 165, 282]
+		    BackgroundColor	    "green"
+		    Port		    "1"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Inport
+		    Name		    "Q_p"
+		    Position		    [135, 147, 165, 163]
+		    BackgroundColor	    "green"
+		    Port		    "2"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Gain
+		    Name		    "1/gear"
+		    Position		    [200, 140, 230, 170]
+		    BackgroundColor	    "yellow"
+		    Gain		    "1/Par_Thruster_gear_ratio"
+		    }
+		    Block {
+		    BlockType		    Gain
+		    Name		    "1/gear ratio"
+		    Position		    [685, 140, 715, 170]
+		    BackgroundColor	    "yellow"
+		    Gain		    "1/Par_Thruster_gear_ratio"
+		    Port {
+		    PortNumber		    1
+		    Name		    "omega_p"
+		    RTWStorageClass	    "Auto"
+		    DataLoggingNameMode	    "SignalName"
+		    ShowSigGenPortName	    on
+		    }
+		    }
+		    Block {
+		    BlockType		    Gain
+		    Name		    "Friction Kw"
+		    Position		    [510, 230, 540, 260]
+		    Orientation		    "left"
+		    BackgroundColor	    "yellow"
+		    NamePlacement	    "alternate"
+		    Gain		    "Par_Thruster_Kw"
+		    }
+		    Block {
+		    BlockType		    Integrator
+		    Name		    "Integrator"
+		    Ports		    [1, 1]
+		    Position		    [550, 140, 580, 170]
+		    BackgroundColor	    "yellow"
+		    LimitOutput		    on
+		    UpperSaturationLimit    "Par_Thruster_RPM_p_lim(2)*Par_Thr"
+"uster_gear_ratio/60*2*pi"
+		    LowerSaturationLimit    "Par_Thruster_RPM_p_lim(1)*Par_Thr"
+"uster_gear_ratio/60*2*pi"
+		    IgnoreLimit		    off
+		    Port {
+		    PortNumber		    1
+		    Name		    "omega_m"
+		    RTWStorageClass	    "Auto"
+		    DataLoggingNameMode	    "SignalName"
+		    ShowSigGenPortName	    on
+		    }
+		    }
+		    Block {
+		    BlockType		    Product
+		    Name		    "Product"
+		    Ports		    [2, 1]
+		    Position		    [690, 251, 735, 284]
+		    BackgroundColor	    "yellow"
+		    InputSameDT		    off
+		    RndMeth		    "Floor"
+		    }
+		    Block {
+		    BlockType		    Gain
+		    Name		    "Rotational inertia\nseen from mot"
+"or"
+		    Position		    [460, 140, 490, 170]
+		    BackgroundColor	    "yellow"
+		    Gain		    "1/Par_Thruster_J_m"
+		    Port {
+		    PortNumber		    1
+		    Name		    "omega_d"
+		    RTWStorageClass	    "Auto"
+		    DataLoggingNameMode	    "SignalName"
+		    ShowSigGenPortName	    on
+		    }
+		    }
+		    Block {
+		    BlockType		    Sum
+		    Name		    "Sum"
+		    Ports		    [2, 1]
+		    Position		    [260, 145, 280, 165]
+		    BackgroundColor	    "yellow"
+		    ShowName		    off
+		    IconShape		    "round"
+		    Inputs		    "|-+"
+		    }
+		    Block {
+		    BlockType		    Sum
+		    Name		    "Sum1"
+		    Ports		    [2, 1]
+		    Position		    [410, 145, 430, 165]
+		    BackgroundColor	    "yellow"
+		    ShowName		    off
+		    IconShape		    "round"
+		    Inputs		    "|+-"
+		    InputSameDT		    off
+		    OutDataTypeMode	    "Inherit via internal rule"
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "Power"
+		    Position		    [895, 263, 925, 277]
+		    BackgroundColor	    "red"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "omega_p"
+		    Position		    [895, 148, 925, 162]
+		    BackgroundColor	    "red"
+		    Port		    "2"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    }
+		    Line {
+		    SrcBlock		    "Sum1"
+		    SrcPort		    1
+		    DstBlock		    "Rotational inertia\nseen from mot"
+"or"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Sum"
+		    SrcPort		    1
+		    DstBlock		    "Sum1"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Friction Kw"
+		    SrcPort		    1
+		    Points		    [-85, 0]
+		    DstBlock		    "Sum1"
+		    DstPort		    2
+		    }
+		    Line {
+		    SrcBlock		    "Product"
+		    SrcPort		    1
+		    DstBlock		    "Power"
+		    DstPort		    1
+		    }
+		    Line {
+		    Name		    "omega_d"
+		    Labels		    [0, 0]
+		    SrcBlock		    "Rotational inertia\nseen from mot"
+"or"
+		    SrcPort		    1
+		    DstBlock		    "Integrator"
+		    DstPort		    1
+		    }
+		    Line {
+		    Name		    "omega_m"
+		    Labels		    [0, 0]
+		    SrcBlock		    "Integrator"
+		    SrcPort		    1
+		    Points		    [0, 0; 50, 0]
+		    Branch {
+		    Points		    [20, 0]
+		    Branch {
+		    Points		    [0, 105]
+		    DstBlock		    "Product"
+		    DstPort		    1
+		    }
+		    Branch {
+		    DstBlock		    "1/gear ratio"
+		    DstPort		    1
+		    }
+		    }
+		    Branch {
+		    Points		    [0, 90]
+		    DstBlock		    "Friction Kw"
+		    DstPort		    1
+		    }
+		    }
+		    Line {
+		    Name		    "omega_p"
+		    Labels		    [1, 0]
+		    SrcBlock		    "1/gear ratio"
+		    SrcPort		    1
+		    DstBlock		    "omega_p"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "1/gear"
+		    SrcPort		    1
+		    DstBlock		    "Sum"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Q_p"
+		    SrcPort		    1
+		    DstBlock		    "1/gear"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Q_m"
+		    SrcPort		    1
+		    Points		    [10, 0; 90, 0]
+		    Branch {
+		    DstBlock		    "Product"
+		    DstPort		    2
+		    }
+		    Branch {
+		    DstBlock		    "Sum"
+		    DstPort		    2
+		    }
+		    }
+		  }
+		}
+		Block {
+		  BlockType		  SubSystem
+		  Name			  "Thrust loss "
+		  Ports			  [4, 4]
+		  Position		  [830, 298, 925, 447]
+		  BackgroundColor	  "yellow"
+		  AncestorBlock		  "Marine_GNC_Extras/Propulsion/Thrust"
+"er utilities/Misc/Thrust loss "
+		  TreatAsAtomicUnit	  off
+		  MinAlgLoopOccurrences	  off
+		  RTWSystemCode		  "Auto"
+		  MaskType		  "Thrust loss"
+		  MaskDescription	  "Modify the nominal thrust and torqu"
+"e values with thrust loss effects from the loss calculation."
+		  MaskHelp		  "Abstract: </p>\n<p>Modify the nomin"
+"al thrust and torque values with thrust loss effects from the loss calculatio"
+"n.</p>\n<p><br>\nInputs: </p>\n<p><b>beta_vent</b>: Ventilation thrust loss f"
+"actor<br>\n<b>beta_cc</b>: Cross-coupling thrust loss factor<br>\n<b>T_p_ax</"
+"b>: Nominal thrust, including axial loss effects [N]<br>\n<b>Q_p_ax</b>: Nomi"
+"nal torque, including axial loss effects [Nm]<br>\n<br>\nOutputs: </p>\n<p><b"
+">T_p</b>: Thrust with loss effects [N]<br>\n<b>Q_p</b>: Torque with loss effe"
+"cts [Nm]<br>\n<b>beta_t</b>: Total thrust loss factor [-]<br>\n<b>beta_q</b>:"
+" Total torque loss factor [-]<br><br>\nSubsystems: -</p>\n<p><br>\nAuthor: Oy"
+"vind Notland Smogeli<br>\n<br>\nDate: 16.11.2004<br>\n<br>\nRevisions: -<br>"
+"\n<br>\n+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
+"++++++++++++++++++++\n<br>\nDescription:</p>\n<p>The thrust losses are divide"
+"d in those that also affect the propeller torque, \nand those that do not:</p"
+">\n<p>- The ventiation thrust loss affects the loading of the propeller direc"
+"tly, \nand modifies also the torque.</p>\n<p>- The cross-coupling or speed lo"
+"ss is an inderect loss of thrust, and does \nnot affect the loading of the pr"
+"opeller.</p>\n"
+		  MaskPromptString	  "Thrust deduction [-]|Torque loss fa"
+"ctor exponent [-]"
+		  MaskStyleString	  "edit,edit"
+		  MaskTunableValueString  "on,on"
+		  MaskCallbackString	  "|"
+		  MaskEnableString	  "on,on"
+		  MaskVisibilityString	  "on,on"
+		  MaskToolTipString	  "on,on"
+		  MaskVarAliasString	  ","
+		  MaskVariables		  "Par_Thruster_t=@1;Par_Thruster_Q_lo"
+"ss=@2;"
+		  MaskIconFrame		  on
+		  MaskIconOpaque	  on
+		  MaskIconRotate	  "none"
+		  MaskIconUnits		  "autoscale"
+		  MaskValueString	  "Par_Thruster_t|Par_Thruster_Q_loss"
+		  MaskTabNameString	  ","
+		  System {
+		    Name		    "Thrust loss "
+		    Location		    [365, 82, 1394, 996]
+		    Open		    off
+		    ModelBrowserVisibility  on
+		    ModelBrowserWidth	    200
+		    ScreenColor		    "white"
+		    PaperOrientation	    "landscape"
+		    PaperPositionMode	    "auto"
+		    PaperType		    "A4"
+		    PaperUnits		    "centimeters"
+		    ZoomFactor		    "100"
+		    Block {
+		    BlockType		    Inport
+		    Name		    "beta_vent"
+		    Position		    [50, 158, 80, 172]
+		    BackgroundColor	    "green"
+		    Port		    "1"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Inport
+		    Name		    "beta_cc"
+		    Position		    [155, 178, 185, 192]
+		    BackgroundColor	    "green"
+		    Port		    "2"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Inport
+		    Name		    "T_p_ax"
+		    Position		    [495, 123, 525, 137]
+		    BackgroundColor	    "green"
+		    Port		    "3"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Inport
+		    Name		    "Q_p_ax"
+		    Position		    [485, 468, 515, 482]
+		    BackgroundColor	    "green"
+		    Port		    "4"
+		    IconDisplay		    "Port number"
+		    LatchInput		    off
+		    }
+		    Block {
+		    BlockType		    Mux
+		    Name		    "Mux1"
+		    Ports		    [2, 1]
+		    Position		    [255, 413, 260, 442]
+		    BackgroundColor	    "yellow"
+		    ShowName		    off
+		    Inputs		    "2"
+		    DisplayOption	    "bar"
+		    }
+		    Block {
+		    BlockType		    Product
+		    Name		    "Product"
+		    Ports		    [3, 1]
+		    Position		    [620, 148, 665, 182]
+		    BackgroundColor	    "yellow"
+		    Inputs		    "3"
+		    RndMeth		    "Floor"
+		    Port {
+		    PortNumber		    1
+		    Name		    "T_p"
+		    RTWStorageClass	    "Auto"
+		    DataLoggingNameMode	    "SignalName"
+		    ShowSigGenPortName	    on
+		    }
+		    }
+		    Block {
+		    BlockType		    Product
+		    Name		    "Product1"
+		    Ports		    [2, 1]
+		    Position		    [640, 420, 685, 455]
+		    BackgroundColor	    "yellow"
+		    RndMeth		    "Floor"
+		    Port {
+		    PortNumber		    1
+		    Name		    "Q_p"
+		    RTWStorageClass	    "Auto"
+		    DataLoggingNameMode	    "SignalName"
+		    ShowSigGenPortName	    on
+		    }
+		    }
+		    Block {
+		    BlockType		    Constant
+		    Name		    "Q_loss"
+		    Position		    [30, 420, 60, 450]
+		    BackgroundColor	    "green"
+		    Value		    "Par_Thruster_Q_loss"
+		    }
+		    Block {
+		    BlockType		    Reference
+		    Name		    "Reshape"
+		    Ports		    [1, 1]
+		    Position		    [410, 198, 440, 222]
+		    BackgroundColor	    "yellow"
+		    SourceBlock		    "simulink/Math\nOperations/Reshape"
+		    SourceType		    "Reshape"
+		    OutputDimensionality    "1-D array"
+		    OutputDimensions	    "[1,1]"
+		    }
+		    Block {
+		    BlockType		    Reference
+		    Name		    "Reshape1"
+		    Ports		    [1, 1]
+		    Position		    [590, 358, 620, 382]
+		    BackgroundColor	    "yellow"
+		    SourceBlock		    "simulink/Math\nOperations/Reshape"
+		    SourceType		    "Reshape"
+		    OutputDimensionality    "1-D array"
+		    OutputDimensions	    "[1,1]"
+		    }
+		    Block {
+		    BlockType		    Saturate
+		    Name		    "Saturation"
+		    Position		    [295, 160, 325, 190]
+		    BackgroundColor	    "yellow"
+		    UpperLimit		    "1"
+		    LowerLimit		    "0"
+		    }
+		    Block {
+		    BlockType		    Saturate
+		    Name		    "Saturation1"
+		    Position		    [405, 415, 435, 445]
+		    BackgroundColor	    "yellow"
+		    UpperLimit		    "1"
+		    LowerLimit		    "0"
+		    }
+		    Block {
+		    BlockType		    Constant
+		    Name		    "Thrust\ndeduction"
+		    Position		    [520, 55, 550, 85]
+		    BackgroundColor	    "green"
+		    Value		    "1-Par_Thruster_t"
+		    }
+		    Block {
+		    BlockType		    Fcn
+		    Name		    "Torque correction"
+		    Position		    [310, 415, 370, 445]
+		    BackgroundColor	    "yellow"
+		    Expr		    "u(1)^u(2)"
+		    }
+		    Block {
+		    BlockType		    Product
+		    Name		    "beta tot"
+		    Ports		    [2, 1]
+		    Position		    [220, 156, 260, 194]
+		    BackgroundColor	    "yellow"
+		    RndMeth		    "Floor"
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "T_p"
+		    Position		    [785, 158, 815, 172]
+		    BackgroundColor	    "red"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "Q_p"
+		    Position		    [775, 433, 805, 447]
+		    BackgroundColor	    "red"
+		    Port		    "2"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "beta_t"
+		    Position		    [475, 203, 505, 217]
+		    BackgroundColor	    "red"
+		    Port		    "3"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    }
+		    Block {
+		    BlockType		    Outport
+		    Name		    "beta_q"
+		    Position		    [655, 363, 685, 377]
+		    BackgroundColor	    "red"
+		    Port		    "4"
+		    IconDisplay		    "Port number"
+		    BusOutputAsStruct	    off
+		    }
+		    Line {
+		    SrcBlock		    "Q_loss"
+		    SrcPort		    1
+		    DstBlock		    "Mux1"
+		    DstPort		    2
+		    }
+		    Line {
+		    SrcBlock		    "Mux1"
+		    SrcPort		    1
+		    DstBlock		    "Torque correction"
+		    DstPort		    1
+		    }
+		    Line {
+		    Name		    "T_p"
+		    Labels		    [0, 0]
+		    SrcBlock		    "Product"
+		    SrcPort		    1
+		    DstBlock		    "T_p"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Thrust\ndeduction"
+		    SrcPort		    1
+		    Points		    [20, 0; 0, 85]
+		    DstBlock		    "Product"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "T_p_ax"
+		    SrcPort		    1
+		    Points		    [25, 0; 0, 35]
+		    DstBlock		    "Product"
+		    DstPort		    2
+		    }
+		    Line {
+		    SrcBlock		    "Torque correction"
+		    SrcPort		    1
+		    DstBlock		    "Saturation1"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "beta tot"
+		    SrcPort		    1
+		    DstBlock		    "Saturation"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Saturation"
+		    SrcPort		    1
+		    Points		    [30, 0]
+		    Branch {
+		    DstBlock		    "Product"
+		    DstPort		    3
+		    }
+		    Branch {
+		    Points		    [0, 35]
+		    DstBlock		    "Reshape"
+		    DstPort		    1
+		    }
+		    }
+		    Line {
+		    SrcBlock		    "beta_vent"
+		    SrcPort		    1
+		    Points		    [35, 0]
+		    Branch {
+		    DstBlock		    "beta tot"
+		    DstPort		    1
+		    }
+		    Branch {
+		    Points		    [0, 255]
+		    DstBlock		    "Mux1"
+		    DstPort		    1
+		    }
+		    }
+		    Line {
+		    SrcBlock		    "beta_cc"
+		    SrcPort		    1
+		    DstBlock		    "beta tot"
+		    DstPort		    2
+		    }
+		    Line {
+		    SrcBlock		    "Saturation1"
+		    SrcPort		    1
+		    Points		    [65, 0]
+		    Branch {
+		    DstBlock		    "Product1"
+		    DstPort		    1
+		    }
+		    Branch {
+		    Points		    [0, -60]
+		    DstBlock		    "Reshape1"
+		    DstPort		    1
+		    }
+		    }
+		    Line {
+		    SrcBlock		    "Reshape"
+		    SrcPort		    1
+		    DstBlock		    "beta_t"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Q_p_ax"
+		    SrcPort		    1
+		    Points		    [55, 0; 0, -30]
+		    DstBlock		    "Product1"
+		    DstPort		    2
+		    }
+		    Line {
+		    Name		    "Q_p"
+		    Labels		    [0, 0]
+		    SrcBlock		    "Product1"
+		    SrcPort		    1
+		    DstBlock		    "Q_p"
+		    DstPort		    1
+		    }
+		    Line {
+		    SrcBlock		    "Reshape1"
+		    SrcPort		    1
+		    DstBlock		    "beta_q"
+		    DstPort		    1
+		    }
+		  }
+		}
+		Block {
+		  BlockType		  Reference
+		  Name			  "Thrust vector"
+		  Ports			  [2, 1]
+		  Position		  [965, 69, 1035, 156]
+		  BackgroundColor	  "yellow"
+		  SourceBlock		  "marine_gnc_extras/Propulsion/Thrust"
+"er utilities/Misc/Thrust vector"
+		  SourceType		  "Thrust vector"
+		  ShowPortLabels	  on
+		  Par_Thruster_tunnel	  "Par_Thruster_tunnel"
+		  Par_Thruster_r_p	  "Par_Thruster_r_p"
+		}
+		Block {
+		  BlockType		  Gain
+		  Name			  "gain"
+		  Position		  [540, 375, 570, 405]
+		  BackgroundColor	  "yellow"
+		  Gain			  "-1"
+		}
+		Block {
+		  BlockType		  Outport
+		  Name			  "Tau"
+		  Position		  [1055, 108, 1085, 122]
+		  BackgroundColor	  "red"
+		  IconDisplay		  "Port number"
+		  BusOutputAsStruct	  off
+		}
+		Block {
+		  BlockType		  Outport
+		  Name			  "n_p"
+		  Position		  [705, 558, 735, 572]
+		  BackgroundColor	  "red"
+		  Port			  "2"
+		  IconDisplay		  "Port number"
+		  BusOutputAsStruct	  off
+		}
+		Block {
+		  BlockType		  Outport
+		  Name			  "Dir"
+		  Position		  [245, 193, 275, 207]
+		  BackgroundColor	  "red"
+		  Port			  "3"
+		  IconDisplay		  "Port number"
+		  BusOutputAsStruct	  off
+		}
+		Block {
+		  BlockType		  Outport
+		  Name			  "PD"
+		  Position		  [360, 233, 390, 247]
+		  BackgroundColor	  "red"
+		  Port			  "4"
+		  IconDisplay		  "Port number"
+		  BusOutputAsStruct	  off
+		}
+		Block {
+		  BlockType		  Outport
+		  Name			  "Q_m"
+		  Position		  [250, 293, 280, 307]
+		  BackgroundColor	  "red"
+		  Port			  "5"
+		  IconDisplay		  "Port number"
+		  BusOutputAsStruct	  off
+		}
+		Block {
+		  BlockType		  Outport
+		  Name			  "Power"
+		  Position		  [520, 488, 550, 502]
+		  BackgroundColor	  "red"
+		  Port			  "6"
+		  IconDisplay		  "Port number"
+		  BusOutputAsStruct	  off
+		}
+		Block {
+		  BlockType		  Outport
+		  Name			  "U_a"
+		  Position		  [1055, 218, 1085, 232]
+		  BackgroundColor	  "red"
+		  Port			  "7"
+		  IconDisplay		  "Port number"
+		  BusOutputAsStruct	  off
+		}
+		Block {
+		  BlockType		  Outport
+		  Name			  "T_p"
+		  Position		  [1035, 313, 1065, 327]
+		  BackgroundColor	  "red"
+		  Port			  "8"
+		  IconDisplay		  "Port number"
+		  BusOutputAsStruct	  off
+		}
+		Block {
+		  BlockType		  Outport
+		  Name			  "Q_p"
+		  Position		  [1040, 348, 1070, 362]
+		  BackgroundColor	  "red"
+		  Port			  "9"
+		  IconDisplay		  "Port number"
+		  BusOutputAsStruct	  off
+		}
+		Block {
+		  BlockType		  Outport
+		  Name			  "beta_t"
+		  Position		  [945, 383, 975, 397]
+		  BackgroundColor	  "red"
+		  Port			  "10"
+		  IconDisplay		  "Port number"
+		  BusOutputAsStruct	  off
+		}
+		Block {
+		  BlockType		  Outport
+		  Name			  "beta_q"
+		  Position		  [945, 418, 975, 432]
+		  BackgroundColor	  "red"
+		  Port			  "11"
+		  IconDisplay		  "Port number"
+		  BusOutputAsStruct	  off
+		}
+		Block {
+		  BlockType		  Outport
+		  Name			  "T_p_ax"
+		  Position		  [775, 393, 805, 407]
+		  BackgroundColor	  "red"
+		  Port			  "12"
+		  IconDisplay		  "Port number"
+		  BusOutputAsStruct	  off
+		}
+		Block {
+		  BlockType		  Outport
+		  Name			  "Q_p_ax"
+		  Position		  [780, 433, 810, 447]
+		  BackgroundColor	  "red"
+		  Port			  "13"
+		  IconDisplay		  "Port number"
+		  BusOutputAsStruct	  off
+		}
+		Block {
+		  BlockType		  Outport
+		  Name			  "T_p_nom"
+		  Position		  [780, 468, 810, 482]
+		  BackgroundColor	  "red"
+		  Port			  "14"
+		  IconDisplay		  "Port number"
+		  BusOutputAsStruct	  off
+		}
+		Block {
+		  BlockType		  Outport
+		  Name			  "Q_p_nom"
+		  Position		  [780, 508, 810, 522]
+		  BackgroundColor	  "red"
+		  Port			  "15"
+		  IconDisplay		  "Port number"
+		  BusOutputAsStruct	  off
+		}
+		Block {
+		  BlockType		  Outport
+		  Name			  "beta_vent"
+		  Position		  [830, 93, 860, 107]
+		  BackgroundColor	  "red"
+		  Port			  "16"
+		  IconDisplay		  "Port number"
+		  BusOutputAsStruct	  off
+		}
+		Block {
+		  BlockType		  Outport
+		  Name			  "beta_cc"
+		  Position		  [830, 163, 860, 177]
+		  BackgroundColor	  "red"
+		  Port			  "17"
+		  IconDisplay		  "Port number"
+		  BusOutputAsStruct	  off
+		}
+		Block {
+		  BlockType		  Outport
+		  Name			  "V_t_vec"
+		  Position		  [505, 153, 535, 167]
+		  BackgroundColor	  "red"
+		  Port			  "18"
+		  IconDisplay		  "Port number"
+		  BusOutputAsStruct	  off
+		}
+		Block {
+		  BlockType		  Outport
+		  Name			  "h_vec"
+		  Position		  [515, 48, 545, 62]
+		  BackgroundColor	  "red"
+		  Port			  "19"
+		  IconDisplay		  "Port number"
+		  BusOutputAsStruct	  off
+		}
+		Line {
+		  SrcBlock		  "1/(2pi)"
+		  SrcPort		  1
+		  DstBlock		  "n_p"
+		  DstPort		  1
+		}
+		Line {
+		  SrcBlock		  "Nominal thruster\ncharacteristics"
+		  SrcPort		  4
+		  Points		  [15, 0; 0, 20]
+		  DstBlock		  "Q_p_nom"
+		  DstPort		  1
+		}
+		Line {
+		  SrcBlock		  "Nominal thruster\ncharacteristics"
+		  SrcPort		  3
+		  Points		  [15, 0; 0, 15]
+		  DstBlock		  "T_p_nom"
+		  DstPort		  1
+		}
+		Line {
+		  SrcBlock		  "Loss calculation"
+		  SrcPort		  2
+		  Points		  [20, 0]
+		  Branch {
+		    DstBlock		    "beta_cc"
+		    DstPort		    1
+		  }
+		  Branch {
+		    Points		    [0, 185]
+		    DstBlock		    "Thrust loss "
+		    DstPort		    2
+		  }
+		}
+		Line {
+		  SrcBlock		  "Thrust loss "
+		  SrcPort		  4
+		  DstBlock		  "beta_q"
+		  DstPort		  1
+		}
+		Line {
+		  SrcBlock		  "Thrust loss "
+		  SrcPort		  3
+		  DstBlock		  "beta_t"
+		  DstPort		  1
+		}
+		Line {
+		  SrcBlock		  "Thrust loss "
+		  SrcPort		  2
+		  Points		  [75, 0]
+		  Branch {
+		    DstBlock		    "Q_p"
+		    DstPort		    1
+		  }
+		  Branch {
+		    Points		    [0, 0; 0, 245; -685, 0; 0, -65]
+		    DstBlock		    "Shaft dynamics"
+		    DstPort		    2
+		  }
+		}
+		Line {
+		  SrcBlock		  "Induced velocity"
+		  SrcPort		  1
+		  DstBlock		  "U_a"
+		  DstPort		  1
+		}
+		Line {
+		  SrcBlock		  "V_int"
+		  SrcPort		  1
+		  DstBlock		  "Relative submergence\nand velocity"
+		  DstPort		  5
+		}
+		Line {
+		  SrcBlock		  "Nominal thruster\ncharacteristics"
+		  SrcPort		  1
+		  Points		  [15, 0]
+		  Branch {
+		    Points		    [0, 10]
+		    DstBlock		    "T_p_ax"
+		    DstPort		    1
+		  }
+		  Branch {
+		    Labels		    [1, 0]
+		    DstBlock		    "Thrust loss "
+		    DstPort		    3
+		  }
+		  Branch {
+		    Points		    [0, -115; -130, 0; 0, -90]
+		    DstBlock		    "Loss calculation"
+		    DstPort		    4
+		  }
+		}
+		Line {
+		  SrcBlock		  "Nominal thruster\ncharacteristics"
+		  SrcPort		  2
+		  Points		  [15, 0]
+		  Branch {
+		    Points		    [0, 15]
+		    DstBlock		    "Q_p_ax"
+		    DstPort		    1
+		  }
+		  Branch {
+		    DstBlock		    "Thrust loss "
+		    DstPort		    4
+		  }
+		}
+		Line {
+		  SrcBlock		  "Thrust loss "
+		  SrcPort		  1
+		  Points		  [10, 0]
+		  Branch {
+		    DstBlock		    "T_p"
+		    DstPort		    1
+		  }
+		  Branch {
+		    Points		    [0, -115]
+		    Branch {
+		    Points		    [0, -70]
+		    DstBlock		    "Thrust vector"
+		    DstPort		    2
+		    }
+		    Branch {
+		    DstBlock		    "Induced velocity"
+		    DstPort		    1
+		    }
+		  }
+		}
+		Line {
+		  Labels		  [1, 0]
+		  SrcBlock		  "Thrust vector"
+		  SrcPort		  1
+		  DstBlock		  "Tau"
+		  DstPort		  1
+		}
+		Line {
+		  SrcBlock		  "Loss calculation"
+		  SrcPort		  1
+		  Points		  [30, 0]
+		  Branch {
+		    DstBlock		    "beta_vent"
+		    DstPort		    1
+		  }
+		  Branch {
+		    Points		    [0, 220]
+		    DstBlock		    "Thrust loss "
+		    DstPort		    1
+		  }
+		}
+		Line {
+		  SrcBlock		  "Current"
+		  SrcPort		  1
+		  DstBlock		  "Relative submergence\nand velocity"
+		  DstPort		  3
+		}
+		Line {
+		  SrcBlock		  "Waves"
+		  SrcPort		  1
+		  DstBlock		  "Relative submergence\nand velocity"
+		  DstPort		  4
+		}
+		Line {
+		  SrcBlock		  "Nu"
+		  SrcPort		  1
+		  DstBlock		  "Relative submergence\nand velocity"
+		  DstPort		  2
+		}
+		Line {
+		  SrcBlock		  "Eta"
+		  SrcPort		  1
+		  DstBlock		  "Relative submergence\nand velocity"
+		  DstPort		  1
+		}
+		Line {
+		  SrcBlock		  "gain"
+		  SrcPort		  1
+		  Points		  [0, 0; 35, 0]
+		  Branch {
+		    Points		    [0, -145]
+		    DstBlock		    "Induced velocity"
+		    DstPort		    2
+		  }
+		  Branch {
+		    DstBlock		    "Nominal thruster\ncharacteristics"
+		    DstPort		    1
+		  }
+		}
+		Line {
+		  SrcBlock		  "Relative submergence\nand velocity"
+		  SrcPort		  1
+		  Points		  [0, 0; 25, 0]
+		  Branch {
+		    Points		    [0, -25]
+		    DstBlock		    "h_vec"
+		    DstPort		    1
+		  }
+		  Branch {
+		    Points		    [110, 0]
+		    Branch {
+		    Points		    [0, 345]
+		    DstBlock		    "Nominal thruster\ncharacteristics"
+		    DstPort		    2
+		    }
+		    Branch {
+		    DstBlock		    "Loss calculation"
+		    DstPort		    1
+		    }
+		  }
+		}
+		Line {
+		  SrcBlock		  "Relative submergence\nand velocity"
+		  SrcPort		  2
+		  Points		  [0, 0; 10, 0]
+		  Branch {
+		    DstBlock		    "V_t_vec"
+		    DstPort		    1
+		  }
+		  Branch {
+		    Points		    [0, -45]
+		    DstBlock		    "Loss calculation"
+		    DstPort		    2
+		  }
+		  Branch {
+		    Points		    [0, 230]
+		    DstBlock		    "Selector"
+		    DstPort		    1
+		  }
+		}
+		Line {
+		  SrcBlock		  "Shaft dynamics"
+		  SrcPort		  2
+		  Points		  [90, 0; 0, -40]
+		  Branch {
+		    Points		    [0, 70]
+		    Branch {
+		    Points		    [0, 60; -545, 0; 0, -320]
+		    DstBlock		    "Motor dynamics"
+		    DstPort		    4
+		    }
+		    Branch {
+		    DstBlock		    "1/(2pi)"
+		    DstPort		    1
+		    }
+		  }
+		  Branch {
+		    Points		    [0, 0]
+		    Branch {
+		    Points		    [0, -345]
+		    DstBlock		    "Loss calculation"
+		    DstPort		    3
+		    }
+		    Branch {
+		    DstBlock		    "Nominal thruster\ncharacteristics"
+		    DstPort		    4
+		    }
+		  }
+		}
+		Line {
+		  SrcBlock		  "Selector"
+		  SrcPort		  1
+		  DstBlock		  "gain"
+		  DstPort		  1
+		}
+		Line {
+		  SrcBlock		  "Motor dynamics"
+		  SrcPort		  2
+		  Points		  [105, 0]
+		  Branch {
+		    Points		    [0, 220]
+		    DstBlock		    "Nominal thruster\ncharacteristics"
+		    DstPort		    3
+		  }
+		  Branch {
+		    DstBlock		    "PD"
+		    DstPort		    1
+		  }
+		}
+		Line {
+		  SrcBlock		  "Motor dynamics"
+		  SrcPort		  3
+		  Points		  [30, 0]
+		  Branch {
+		    DstBlock		    "Q_m"
+		    DstPort		    1
+		  }
+		  Branch {
+		    Points		    [0, 75]
+		    Branch {
+		    Points		    [0, 120]
+		    DstBlock		    "Shaft dynamics"
+		    DstPort		    1
+		    }
+		    Branch {
+		    DstBlock		    "Scope"
+		    DstPort		    1
+		    }
+		  }
+		}
+		Line {
+		  SrcBlock		  "Dir_ctr"
+		  SrcPort		  1
+		  DstBlock		  "Motor dynamics"
+		  DstPort		  1
+		}
+		Line {
+		  SrcBlock		  "Q_ctr"
+		  SrcPort		  1
+		  DstBlock		  "Motor dynamics"
+		  DstPort		  3
+		}
+		Line {
+		  SrcBlock		  "PD_ctr"
+		  SrcPort		  1
+		  DstBlock		  "Motor dynamics"
+		  DstPort		  2
+		}
+		Line {
+		  SrcBlock		  "Motor dynamics"
+		  SrcPort		  1
+		  Points		  [25, 0]
+		  Branch {
+		    Points		    [0, -150; 730, 0]
+		    DstBlock		    "Thrust vector"
+		    DstPort		    1
+		  }
+		  Branch {
+		    Points		    [0, 20]
+		    DstBlock		    "Dir"
+		    DstPort		    1
+		  }
+		  Branch {
+		    DstBlock		    "Relative submergence\nand velocit"
+"y"
+		    DstPort		    6
+		  }
+		}
+		Line {
+		  SrcBlock		  "Shaft dynamics"
+		  SrcPort		  1
+		  DstBlock		  "Power"
+		  DstPort		  1
+		}
+	      }
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "Tau"
+	      Position		      [700, 123, 730, 137]
+	      BackgroundColor	      "red"
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "n_p"
+	      Position		      [705, 158, 735, 172]
+	      BackgroundColor	      "red"
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "Dir"
+	      Position		      [705, 193, 735, 207]
+	      BackgroundColor	      "red"
+	      Port		      "3"
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "PD"
+	      Position		      [705, 228, 735, 242]
+	      BackgroundColor	      "red"
+	      Port		      "4"
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "Q_m"
+	      Position		      [710, 263, 740, 277]
+	      BackgroundColor	      "red"
+	      Port		      "5"
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "Power"
+	      Position		      [710, 298, 740, 312]
+	      BackgroundColor	      "red"
+	      Port		      "6"
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "U_a"
+	      Position		      [715, 333, 745, 347]
+	      BackgroundColor	      "red"
+	      Port		      "7"
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "T_p"
+	      Position		      [715, 368, 745, 382]
+	      BackgroundColor	      "red"
+	      Port		      "8"
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "Q_p"
+	      Position		      [715, 403, 745, 417]
+	      BackgroundColor	      "red"
+	      Port		      "9"
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "beta_t"
+	      Position		      [715, 438, 745, 452]
+	      BackgroundColor	      "red"
+	      Port		      "10"
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "beta_q"
+	      Position		      [715, 473, 745, 487]
+	      BackgroundColor	      "red"
+	      Port		      "11"
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "Log"
+	      Position		      [770, 703, 800, 717]
+	      BackgroundColor	      "red"
+	      Port		      "12"
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Line {
+	      SrcBlock		      "Thruster enabled"
+	      SrcPort		      19
+	      Points		      [40, 0; 0, 140]
+	      DstBlock		      "Mux"
+	      DstPort		      12
+	    }
+	    Line {
+	      SrcBlock		      "Thruster enabled"
+	      SrcPort		      18
+	      Points		      [50, 0; 0, 140]
+	      DstBlock		      "Mux"
+	      DstPort		      11
+	    }
+	    Line {
+	      SrcBlock		      "Mux"
+	      SrcPort		      1
+	      DstBlock		      "Log"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Thruster enabled"
+	      SrcPort		      17
+	      DstBlock		      "Mux"
+	      DstPort		      6
+	    }
+	    Line {
+	      SrcBlock		      "Thruster enabled"
+	      SrcPort		      16
+	      DstBlock		      "Mux"
+	      DstPort		      5
+	    }
+	    Line {
+	      SrcBlock		      "Thruster enabled"
+	      SrcPort		      15
+	      DstBlock		      "Mux"
+	      DstPort		      4
+	    }
+	    Line {
+	      SrcBlock		      "Thruster enabled"
+	      SrcPort		      14
+	      DstBlock		      "Mux"
+	      DstPort		      3
+	    }
+	    Line {
+	      SrcBlock		      "Thruster enabled"
+	      SrcPort		      13
+	      DstBlock		      "Mux"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Thruster enabled"
+	      SrcPort		      12
+	      DstBlock		      "Mux"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Thruster enabled"
+	      SrcPort		      11
+	      DstBlock		      "beta_q"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Thruster enabled"
+	      SrcPort		      10
+	      DstBlock		      "beta_t"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Thruster enabled"
+	      SrcPort		      9
+	      DstBlock		      "Q_p"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Thruster enabled"
+	      SrcPort		      8
+	      DstBlock		      "T_p"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Thruster enabled"
+	      SrcPort		      2
+	      Points		      [90, 0]
+	      Branch {
+		Points			[0, 560]
+		DstBlock		"Mux"
+		DstPort			7
+	      }
+	      Branch {
+		DstBlock		"n_p"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "Par_Thruster_enable"
+	      SrcPort		      1
+	      DstBlock		      "Thruster enabled"
+	      DstPort		      enable
+	    }
+	    Line {
+	      SrcBlock		      "Thruster enabled"
+	      SrcPort		      4
+	      Points		      [60, 0]
+	      Branch {
+		Points			[0, 595]
+		DstBlock		"Mux"
+		DstPort			10
+	      }
+	      Branch {
+		DstBlock		"PD"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "Thruster enabled"
+	      SrcPort		      5
+	      Points		      [80, 0]
+	      Branch {
+		Points			[0, 490]
+		DstBlock		"Mux"
+		DstPort			8
+	      }
+	      Branch {
+		DstBlock		"Q_m"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "Thruster enabled"
+	      SrcPort		      7
+	      DstBlock		      "U_a"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Thruster enabled"
+	      SrcPort		      6
+	      DstBlock		      "Power"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Thruster enabled"
+	      SrcPort		      3
+	      Points		      [70, 0]
+	      Branch {
+		Points			[0, 595]
+		DstBlock		"Mux"
+		DstPort			9
+	      }
+	      Branch {
+		DstBlock		"Dir"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "V_int"
+	      SrcPort		      1
+	      DstBlock		      "Thruster enabled"
+	      DstPort		      8
+	    }
+	    Line {
+	      SrcBlock		      "Thruster enabled"
+	      SrcPort		      1
+	      DstBlock		      "Tau"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Nu"
+	      SrcPort		      1
+	      DstBlock		      "Thruster enabled"
+	      DstPort		      7
+	    }
+	    Line {
+	      SrcBlock		      "Eta"
+	      SrcPort		      1
+	      DstBlock		      "Thruster enabled"
+	      DstPort		      6
+	    }
+	    Line {
+	      SrcBlock		      "Waves"
+	      SrcPort		      1
+	      DstBlock		      "Thruster enabled"
+	      DstPort		      5
+	    }
+	    Line {
+	      SrcBlock		      "Current"
+	      SrcPort		      1
+	      DstBlock		      "Thruster enabled"
+	      DstPort		      4
+	    }
+	    Line {
+	      SrcBlock		      "Dir_ctr"
+	      SrcPort		      1
+	      DstBlock		      "Selector2"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Q_ctr"
+	      SrcPort		      1
+	      DstBlock		      "Selector3"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "PD_ctr"
+	      SrcPort		      1
+	      DstBlock		      "Selector4"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Selector2"
+	      SrcPort		      1
+	      DstBlock		      "Thruster enabled"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Selector3"
+	      SrcPort		      1
+	      DstBlock		      "Thruster enabled"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Selector4"
+	      SrcPort		      1
+	      DstBlock		      "Thruster enabled"
+	      DstPort		      3
+	    }
+	  }
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "n"
+	  Position		  [290, 83, 320, 97]
+	  BackgroundColor	  "red"
+	  IconDisplay		  "Port number"
+	  BusOutputAsStruct	  off
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "Q_m"
+	  Position		  [300, 173, 330, 187]
+	  BackgroundColor	  "red"
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	  BusOutputAsStruct	  off
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "P_m"
+	  Position		  [300, 203, 330, 217]
+	  BackgroundColor	  "red"
+	  Port			  "3"
+	  IconDisplay		  "Port number"
+	  BusOutputAsStruct	  off
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "T_a"
+	  Position		  [300, 263, 330, 277]
+	  BackgroundColor	  "red"
+	  Port			  "4"
+	  IconDisplay		  "Port number"
+	  BusOutputAsStruct	  off
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "Q_a"
+	  Position		  [300, 293, 330, 307]
+	  BackgroundColor	  "red"
+	  Port			  "5"
+	  IconDisplay		  "Port number"
+	  BusOutputAsStruct	  off
+	}
+	Line {
+	  SrcBlock		  "Constant4"
+	  SrcPort		  1
+	  Points		  [0, 0; 15, 0]
+	  Branch {
+	    DstBlock		    "Thruster dynamics"
+	    DstPort		    6
+	  }
+	  Branch {
+	    Points		    [0, 50]
+	    DstBlock		    "Thruster dynamics"
+	    DstPort		    7
+	  }
+	}
+	Line {
+	  SrcBlock		  "Constant5"
+	  SrcPort		  1
+	  DstBlock		  "Thruster dynamics"
+	  DstPort		  3
+	}
+	Line {
+	  SrcBlock		  "Constant6"
+	  SrcPort		  1
+	  DstBlock		  "Thruster dynamics"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Constant7"
+	  SrcPort		  1
+	  DstBlock		  "Thruster dynamics"
+	  DstPort		  8
+	}
+	Line {
+	  SrcBlock		  "Thruster dynamics"
+	  SrcPort		  12
+	  DstBlock		  "Terminator"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Thruster dynamics"
+	  SrcPort		  11
+	  DstBlock		  "Terminator1"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Thruster dynamics"
+	  SrcPort		  10
+	  DstBlock		  "Terminator2"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Thruster dynamics"
+	  SrcPort		  7
+	  DstBlock		  "Terminator3"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Thruster dynamics"
+	  SrcPort		  4
+	  DstBlock		  "Terminator4"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Thruster dynamics"
+	  SrcPort		  3
+	  DstBlock		  "Terminator5"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Thruster dynamics"
+	  SrcPort		  1
+	  DstBlock		  "Terminator6"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Thruster dynamics"
+	  SrcPort		  2
+	  DstBlock		  "n"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Q_c"
+	  SrcPort		  1
+	  DstBlock		  "Thruster dynamics"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "Thruster dynamics"
+	  SrcPort		  5
+	  DstBlock		  "Q_m"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Current"
+	  SrcPort		  1
+	  DstBlock		  "Thruster dynamics"
+	  DstPort		  4
+	}
+	Line {
+	  SrcBlock		  "Thruster dynamics"
+	  SrcPort		  6
+	  DstBlock		  "P_m"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Waves"
+	  SrcPort		  1
+	  DstBlock		  "Thruster dynamics"
+	  DstPort		  5
+	}
+	Line {
+	  SrcBlock		  "Thruster dynamics"
+	  SrcPort		  8
+	  DstBlock		  "T_a"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Thruster dynamics"
+	  SrcPort		  9
+	  DstBlock		  "Q_a"
+	  DstPort		  1
+	}
+      }
+    }
+    Block {
+      BlockType		      Scope
+      Name		      "Scope1"
+      Ports		      [1]
+      Position		      [605, 334, 635, 366]
+      BackgroundColor	      "red"
+      Location		      [188, 390, 512, 629]
+      Open		      on
+      NumInputPorts	      "1"
+      List {
+	ListType		AxesTitles
+	axes1			"%<SignalLabel>"
+      }
+      DataFormat	      "StructureWithTime"
+    }
+    Block {
+      BlockType		      Scope
+      Name		      "Scope2"
+      Ports		      [1]
+      Position		      [905, 334, 935, 366]
+      BackgroundColor	      "red"
+      Location		      [188, 390, 512, 629]
+      Open		      off
+      NumInputPorts	      "1"
+      List {
+	ListType		AxesTitles
+	axes1			"%<SignalLabel>"
+      }
+      SaveName		      "ScopeData1"
+      DataFormat	      "StructureWithTime"
+    }
+    Block {
+      BlockType		      Scope
+      Name		      "Scope3"
+      Ports		      [1]
+      Position		      [615, 214, 645, 246]
+      BackgroundColor	      "red"
+      Location		      [188, 390, 512, 629]
+      Open		      off
+      NumInputPorts	      "1"
+      List {
+	ListType		AxesTitles
+	axes1			"%<SignalLabel>"
+      }
+      SaveName		      "ScopeData6"
+      DataFormat	      "StructureWithTime"
+    }
+    Block {
+      BlockType		      Scope
+      Name		      "Scope4"
+      Ports		      [1]
+      Position		      [610, 394, 640, 426]
+      BackgroundColor	      "red"
+      Location		      [188, 390, 512, 629]
+      Open		      off
+      NumInputPorts	      "1"
+      List {
+	ListType		AxesTitles
+	axes1			"%<SignalLabel>"
+      }
+      SaveName		      "ScopeData3"
+      DataFormat	      "StructureWithTime"
+    }
+    Block {
+      BlockType		      Scope
+      Name		      "Scope5"
+      Ports		      [1]
+      Position		      [610, 454, 640, 486]
+      BackgroundColor	      "red"
+      Location		      [188, 390, 512, 629]
+      Open		      on
+      NumInputPorts	      "1"
+      List {
+	ListType		AxesTitles
+	axes1			"%<SignalLabel>"
+      }
+      SaveName		      "ScopeData4"
+      DataFormat	      "StructureWithTime"
+    }
+    Block {
+      BlockType		      Scope
+      Name		      "Scope6"
+      Ports		      [1]
+      Position		      [610, 514, 640, 546]
+      BackgroundColor	      "red"
+      Location		      [188, 390, 512, 629]
+      Open		      off
+      NumInputPorts	      "1"
+      List {
+	ListType		AxesTitles
+	axes1			"%<SignalLabel>"
+      }
+      SaveName		      "ScopeData5"
+      DataFormat	      "StructureWithTime"
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "Sensor model"
+      Ports		      [1, 1]
+      Position		      [725, 262, 830, 318]
+      BackgroundColor	      "yellow"
+      SourceBlock	      "marine_gnc_extras/Sensors and\nSignals/Sensor m"
+"odel"
+      SourceType	      "Sensor model"
+      ShowPortLabels	      on
+      w_noise_flag	      "1"
+      w_noise_power	      "1E-6"
+      w_noise_samp_t	      "0.01"
+      w_noise_seed	      "234"
+      sine_noise_flag	      "0"
+      sine_noise_amp	      "0"
+      sine_noise_freq	      "1"
+      quantizer_flag	      "0"
+      quantizer_int	      "200/60/2^8"
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "Waves"
+      Ports		      [0, 1]
+      Position		      [340, 478, 425, 542]
+      BackgroundColor	      "yellow"
+      SourceBlock	      "marine_gnc/Environment/Waves/Waves"
+      SourceType	      "Waves"
+      ShowPortLabels	      on
+      spectrum_type	      "Jonswap"
+      disp_flag		      off
+      plot_spectrum	      off
+      plot_realization	      off
+      hs		      "2"
+      omega_peak	      "0"
+      psi_mean		      "0"
+      gamma		      "0"
+      spread		      "2"
+      depth		      "inf"
+      nfreq		      "20"
+      ndir		      "10"
+      energylim		      "0.005"
+      freq_cutoff	      "3"
+      dir_cutoff	      "0"
+      rand_seed		      "0"
+      rand_freq		      on
+      rand_dir		      on
+      Zeta_a		      "0"
+      Omega		      "0"
+      Phase		      "0"
+      Wavenum		      "0"
+      Psi		      "0"
+    }
+    Line {
+      SrcBlock		      "Waves"
+      SrcPort		      1
+      DstBlock		      "Propeller for \nAssignment 3\nTMR 4240"
+      DstPort		      3
+    }
+    Line {
+      SrcBlock		      "Propeller for \nAssignment 3\nTMR 4240"
+      SrcPort		      1
+      Points		      [110, 0]
+      Branch {
+	DstBlock		"Sensor model"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, -50; 165, 0]
+	DstBlock		"Manual Switch"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, 70]
+	DstBlock		"Mux"
+	DstPort			2
+      }
+    }
+    Line {
+      SrcBlock		      "Sensor model"
+      SrcPort		      1
+      Points		      [5, 0]
+      Branch {
+	DstBlock		"Manual Switch"
+	DstPort			2
+      }
+      Branch {
+	Points			[0, 50]
+	DstBlock		"Mux"
+	DstPort			1
+      }
+    }
+    Line {
+      SrcBlock		      "Constant2"
+      SrcPort		      1
+      DstBlock		      "Controller"
+      DstPort		      2
+    }
+    Line {
+      SrcBlock		      "Manual Switch"
+      SrcPort		      1
+      Points		      [40, 0; 0, -85]
+      DstBlock		      "Memory"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Memory"
+      SrcPort		      1
+      Points		      [-325, 0; 0, 80]
+      DstBlock		      "Controller"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Propeller for \nAssignment 3\nTMR 4240"
+      SrcPort		      2
+      DstBlock		      "Scope1"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Propeller for \nAssignment 3\nTMR 4240"
+      SrcPort		      3
+      DstBlock		      "Scope4"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Propeller for \nAssignment 3\nTMR 4240"
+      SrcPort		      4
+      DstBlock		      "Scope5"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Propeller for \nAssignment 3\nTMR 4240"
+      SrcPort		      5
+      DstBlock		      "Scope6"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Constant3"
+      SrcPort		      1
+      DstBlock		      "Propeller for \nAssignment 3\nTMR 4240"
+      DstPort		      2
+    }
+    Line {
+      SrcBlock		      "Mux"
+      SrcPort		      1
+      DstBlock		      "Scope2"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Controller"
+      SrcPort		      1
+      Points		      [75, 0]
+      Branch {
+	DstBlock		"Propeller for \nAssignment 3\nTMR 4240"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, -80]
+	DstBlock		"Scope3"
+	DstPort			1
+      }
+    }
+  }
+}
