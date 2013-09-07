@@ -258,6 +258,12 @@ State 525: read token TREATASATOMICUNIT
 State 525: shift to state 392
 State 392: read token STRING(off)
 ================
+Parse error with a version 8.1 mdl file:
+test_data/mdl/explicit/simport/model.mdl
+Fatal error: exception Parsing.Parse_error
+
+
+================
 
 VI- Misc. notes:
 - foto.mdl contains a few simscape components -> Nice demo
