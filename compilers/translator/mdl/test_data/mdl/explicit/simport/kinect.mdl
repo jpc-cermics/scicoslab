@@ -1,0 +1,722 @@
+Model {
+	  Name                    "kinect"
+	  Version                 7.0
+	  MdlSubVersion           0
+	  GraphicalInterface {
+	    NumRootInports          0
+	    NumRootOutports         0
+	    ParameterArgumentNames  ""
+	    ComputedModelVersion    "1.985"
+	    NumModelReferences      0
+	    NumTestPointedSignals   0
+	  }
+	  SavedCharacterEncoding  "windows-1252"
+	  SaveDefaultBlockParams  on
+	  SampleTimeColors        off
+	  LibraryLinkDisplay      "none"
+	  WideLines               off
+	  ShowLineDimensions      on
+	  ShowPortDataTypes       on
+	  ShowLoopsOnError        on
+	  IgnoreBidirectionalLines off
+	  ShowStorageClass        off
+	  ShowTestPointIcons      on
+	  ShowViewerIcons         on
+	  SortedOrder             off
+	  ExecutionContextIcon    off
+	  ShowLinearizationAnnotations on
+	  ScopeRefreshTime        0.035000
+	  OverrideScopeRefreshTime on
+	  DisableAllScopes        off
+	  DataTypeOverride        "UseLocalSettings"
+	  MinMaxOverflowLogging   "UseLocalSettings"
+	  MinMaxOverflowArchiveMode "Overwrite"
+	  BlockNameDataTip        off
+	  BlockParametersDataTip  off
+	  BlockDescriptionStringDataTip off
+	  ToolBar                 on
+	  StatusBar               on
+	  BrowserShowLibraryLinks off
+	  BrowserLookUnderMasks   off
+	  Created                 "Tue Jul 29 19:16:15 2008"
+	  Creator                 "Dennis"
+	  UpdateHistory           "UpdateHistoryNever"
+	  ModifiedByFormat        "%<Auto>"
+	  LastModifiedBy          "root"
+	  ModifiedDateFormat      "%<Auto>"
+	  LastModifiedDate        "Mon Apr 18 15:10:42 2011"
+	  RTWModifiedTimeStamp    0
+	  ModelVersionFormat      "1.%<AutoIncrement:985>"
+	  ConfigurationManager    "None"
+	  SimulationMode          "normal"
+	  LinearizationMsg        "none"
+	  Profile                 off
+	  ParamWorkspaceSource    "MATLABWorkspace"
+	  AccelSystemTargetFile   "accel.tlc"
+	  AccelTemplateMakefile   "accel_default_tmf"
+	  AccelMakeCommand        "make_rtw"
+	  TryForcingSFcnDF        off
+	  RecordCoverage          off
+	  CovPath                 "/"
+	  CovSaveName             "covdata"
+	  CovMetricSettings       "dw"
+	  CovNameIncrementing     off
+	  CovHtmlReporting        on
+	  covSaveCumulativeToWorkspaceVar on
+	  CovSaveSingleToWorkspaceVar on
+	  CovCumulativeVarName    "covCumulativeData"
+	  CovCumulativeReport     off
+	  CovReportOnPause        on
+	  ExtModeBatchMode        off
+	  ExtModeEnableFloating   on
+	  ExtModeTrigType         "manual"
+	  ExtModeTrigMode         "normal"
+	  ExtModeTrigPort         "1"
+	  ExtModeTrigElement      "any"
+	  ExtModeTrigDuration     1000
+	  ExtModeTrigDurationFloating "auto"
+	  ExtModeTrigHoldOff      0
+	  ExtModeTrigDelay        0
+	  ExtModeTrigDirection    "rising"
+	  ExtModeTrigLevel        0
+	  ExtModeArchiveMode      "off"
+	  ExtModeAutoIncOneShot   off
+	  ExtModeIncDirWhenArm    off
+	  ExtModeAddSuffixToVar   off
+	  ExtModeWriteAllDataToWs off
+	  ExtModeArmWhenConnect   on
+	  ExtModeSkipDownloadWhenConnect off
+	  ExtModeLogAll           on
+	  ExtModeAutoUpdateStatusClock off
+	  BufferReuse             on
+	  ShowModelReferenceBlockVersion off
+	  ShowModelReferenceBlockIO off
+	  Array {
+	    Type                    "Handle"
+	    Dimension               1
+	    Simulink.ConfigSet {
+	      $ObjectID               1
+	      Version                 "1.3.0"
+ 	      Array {
+ 	        Type                    "Handle"
+ 	        Dimension               7
+ 	        Simulink.SolverCC {
+ 	          $ObjectID               2
+ 	          Version                 "1.3.0"
+ 	          StartTime               "0"
+ 	          StopTime                "100"
+ 	          AbsTol                  "auto"
+ 	          FixedStep               "0.1"
+ 	          InitialStep             "auto"
+ 	          MaxNumMinSteps          "-1"
+ 	          MaxOrder                5
+ 	          ConsecutiveZCsStepRelTol "10*128*eps"
+ 	          MaxConsecutiveZCs       "1000"
+ 	          ExtrapolationOrder      4
+ 	          NumberNewtonIterations  1
+ 	          MaxStep                 "auto"
+ 	          MinStep                 "auto"
+ 	          MaxConsecutiveMinStep   "1"
+ 	          RelTol                  "1e-3"
+ 	          SolverMode              "Auto"
+ 	          Solver                  "FixedStepDiscrete"
+ 	          SolverName              "FixedStepDiscrete"
+ 	          ZeroCrossControl        "UseLocalSettings"
+ 	          AlgebraicLoopSolver     "TrustRegion"
+ 	          SolverResetMethod       "Fast"
+ 	          PositivePriorityOrder   off
+ 	          AutoInsertRateTranBlk   off
+ 	          SampleTimeConstraint    "Unconstrained"
+ 	          RateTranMode            "Deterministic"
+ 	        }
+ 	        Simulink.DataIOCC {
+ 	          $ObjectID               3
+ 	          Version                 "1.3.0"
+ 	          Decimation              "1"
+ 	          ExternalInput           "[t, u]"
+ 	          FinalStateName          "xFinal"
+ 	          InitialState            "xInitial"
+ 	          LimitDataPoints         on
+ 	          MaxDataPoints           "4000*3600"
+ 	          LoadExternalInput       off
+ 	          LoadInitialState        off
+ 	          SaveFinalState          off
+ 	          SaveFormat              "Array"
+ 	          SaveOutput              off
+ 	          SaveState               off
+ 	          SignalLogging           off
+ 	          InspectSignalLogs       off
+ 	          SaveTime                off
+ 	          StateSaveName           "xout"
+ 	          TimeSaveName            "tout"
+ 	          OutputSaveName          "yout"
+ 	          SignalLoggingName       "logsout"
+ 	          OutputOption            "RefineOutputTimes"
+ 	          OutputTimes             "[]"
+ 	          Refine                  "1"
+ 	        }
+ 	        Simulink.OptimizationCC {
+ 	          $ObjectID               4
+ 	          Array {
+ 	            Type                    "Cell"
+ 	            Dimension               5
+ 	            Cell                    "ZeroExternalMemoryAtStartup"
+ 	            Cell                    "ZeroInternalMemoryAtStartup"
+ 	            Cell                    "InitFltsAndDblsToZero"
+ 	            Cell                    "OptimizeModelRefInitCode"
+ 	            Cell                    "NoFixptDivByZeroProtection"
+ 	            PropName                "DisabledProps"
+ 	          }
+ 	          Version                 "1.3.0"
+ 	          BlockReduction          off
+ 	          BooleanDataType         off
+ 	          ConditionallyExecuteInputs on
+ 	          InlineParams            off
+ 	          InlineInvariantSignals  off
+ 	          OptimizeBlockIOStorage  on
+ 	          BufferReuse             on
+ 	          EnforceIntegerDowncast  on
+ 	          ExpressionFolding       on
+ 	          ExpressionDepthLimit    2147483647
+ 	          FoldNonRolledExpr       on
+ 	          LocalBlockOutputs       on
+ 	          RollThreshold           5
+ 	          SystemCodeInlineAuto    off
+ 	          StateBitsets            off
+ 	          DataBitsets             off
+ 	          UseTempVars             off
+ 	          ZeroExternalMemoryAtStartup on
+ 	          ZeroInternalMemoryAtStartup on
+ 	          InitFltsAndDblsToZero   on
+ 	          NoFixptDivByZeroProtection off
+ 	          EfficientFloat2IntCast  off
+ 	          OptimizeModelRefInitCode off
+ 	          LifeSpan                "inf"
+ 	          BufferReusableBoundary  on
+ 	          SimCompilerOptimization "Off"
+ 	          AccelVerboseBuild       off
+ 	        }
+ 	        Simulink.DebuggingCC {
+ 	          $ObjectID               5
+ 	          Version                 "1.3.0"
+ 	          RTPrefix                "error"
+ 	          ConsistencyChecking     "none"
+ 	          ArrayBoundsChecking     "none"
+ 	          SignalInfNanChecking    "none"
+ 	          SignalRangeChecking     "none"
+ 	          ReadBeforeWriteMsg      "UseLocalSettings"
+ 	          WriteAfterWriteMsg      "UseLocalSettings"
+ 	          WriteAfterReadMsg       "UseLocalSettings"
+ 	          AlgebraicLoopMsg        "warning"
+ 	          ArtificialAlgebraicLoopMsg "warning"
+ 	          SaveWithDisabledLinksMsg "none"
+ 	          SaveWithParameterizedLinksMsg "none"
+ 	          CheckSSInitialOutputMsg on
+ 	          CheckExecutionContextPreStartOutputMsg off
+ 	          CheckExecutionContextRuntimeOutputMsg off
+ 	          SignalResolutionControl "UseLocalSettings"
+ 	          BlockPriorityViolationMsg "warning"
+ 	          MinStepSizeMsg          "warning"
+ 	          TimeAdjustmentMsg       "none"
+ 	          MaxConsecutiveZCsMsg    "error"
+ 	          SolverPrmCheckMsg       "warning"
+ 	          InheritedTsInSrcMsg     "warning"
+ 	          DiscreteInheritContinuousMsg "warning"
+ 	          MultiTaskDSMMsg         "error"
+ 	          MultiTaskCondExecSysMsg "none"
+ 	          MultiTaskRateTransMsg   "error"
+ 	          SingleTaskRateTransMsg  "none"
+ 	          TasksWithSamePriorityMsg "warning"
+ 	          SigSpecEnsureSampleTimeMsg "warning"
+ 	          CheckMatrixSingularityMsg "none"
+ 	          IntegerOverflowMsg      "warning"
+ 	          Int32ToFloatConvMsg     "warning"
+ 	          ParameterDowncastMsg    "error"
+ 	          ParameterOverflowMsg    "error"
+ 	          ParameterUnderflowMsg   "none"
+ 	          ParameterPrecisionLossMsg "warning"
+ 	          ParameterTunabilityLossMsg "warning"
+ 	          UnderSpecifiedDataTypeMsg "none"
+ 	          UnnecessaryDatatypeConvMsg "none"
+ 	          VectorMatrixConversionMsg "none"
+ 	          InvalidFcnCallConnMsg   "error"
+ 	          FcnCallInpInsideContextMsg "Use local settings"
+ 	          SignalLabelMismatchMsg  "none"
+ 	          UnconnectedInputMsg     "warning"
+ 	          UnconnectedOutputMsg    "warning"
+ 	          UnconnectedLineMsg      "warning"
+ 	          SFcnCompatibilityMsg    "none"
+ 	          UniqueDataStoreMsg      "none"
+ 	          BusObjectLabelMismatch  "warning"
+ 	          RootOutportRequireBusObject "warning"
+ 	          AssertControl           "UseLocalSettings"
+ 	          EnableOverflowDetection off
+ 	          ModelReferenceIOMsg     "none"
+ 	          ModelReferenceVersionMismatchMessage "none"
+ 	          ModelReferenceIOMismatchMessage "none"
+ 	          ModelReferenceCSMismatchMessage "none"
+ 	          ModelReferenceSimTargetVerbose off
+ 	          UnknownTsInhSupMsg      "warning"
+ 	          ModelReferenceDataLoggingMessage "warning"
+ 	          ModelReferenceSymbolNameMessage "warning"
+ 	          ModelReferenceExtraNoncontSigs "error"
+ 	          StateNameClashWarn      "warning"
+ 	          StrictBusMsg            "None"
+ 	          LoggingUnavailableSignals "error"
+ 	        }
+ 	        Simulink.HardwareCC {
+ 	          $ObjectID               6
+ 	          Version                 "1.3.0"
+ 	          ProdBitPerChar          8
+ 	          ProdBitPerShort         16
+ 	          ProdBitPerInt           32
+ 	          ProdBitPerLong          32
+ 	          ProdIntDivRoundTo       "Undefined"
+ 	          ProdEndianess           "Unspecified"
+ 	          ProdWordSize            32
+ 	          ProdShiftRightIntArith  on
+ 	          ProdHWDeviceType        "32-bit Generic"
+ 	          TargetBitPerChar        8
+ 	          TargetBitPerShort       16
+ 	          TargetBitPerInt         32
+ 	          TargetBitPerLong        32
+ 	          TargetShiftRightIntArith on
+ 	          TargetIntDivRoundTo     "Undefined"
+ 	          TargetEndianess         "LittleEndian"
+ 	          TargetWordSize          32
+ 	          TargetTypeEmulationWarnSuppressLevel 0
+ 	          TargetPreprocMaxBitsSint 32
+ 	          TargetPreprocMaxBitsUint 32
+ 	          TargetHWDeviceType      "MATLAB Host"
+ 	          TargetUnknown           off
+ 	          ProdEqTarget            on
+ 	        }
+ 	        Simulink.ModelReferenceCC {
+ 	          $ObjectID               7
+ 	          Version                 "1.3.0"
+ 	          UpdateModelReferenceTargets "IfOutOfDateOrStructuralChange"
+ 	          CheckModelReferenceTargetMessage "error"
+ 	          ModelReferenceNumInstancesAllowed "Multi"
+ 	          ModelReferencePassRootInputsByReference on
+ 	          ModelReferenceMinAlgLoopOccurrences off
+ 	        }
+ 	        Simulink.RTWCC {
+ 	          $BackupClass            "Simulink.RTWCC"
+ 	          $ObjectID               8
+ 	          Array {
+ 	            Type                    "Cell"
+ 	            Dimension               2
+ 	            Cell                    "IncludeHyperlinkInReport"
+ 	            Cell                    "GenerateTraceInfo"
+ 	            PropName                "DisabledProps"
+ 	          }
+ 	          Version                 "1.3.0"
+ 	          SystemTargetFile        "grt.tlc"
+ 	          GenCodeOnly             off
+ 	          MakeCommand             "make_rtw ANSI_OPTS=\"\""
+ 	          GenerateMakefile        on
+ 	          TemplateMakefile        "grt_default_tmf"
+ 	          Description             "Generic Real-Time Target"
+ 	          GenerateReport          off
+ 	          SaveLog                 off
+ 	          RTWVerbose              on
+ 	          RetainRTWFile           off
+ 	          ProfileTLC              off
+ 	          TLCDebug                off
+ 	          TLCCoverage             on
+ 	          TLCAssert               off
+ 	          ProcessScriptMode       "Default"
+ 	          ConfigurationMode       "Optimized"
+ 	          ProcessScript           "grt_make_rtw_hook"
+ 	          ConfigAtBuild           off
+ 	          CustomInclude           " /home/robocup/svn/trunk/src/Turtle2/Libs/kinect/include /home/robocup/svn/trunk/src/Turtle2/Global_par /home/robocup/svn/trunk/src/Turtle2/WorldModel/include /home/robocup/svn/trunk/src/Turtle2/Libs/ipcomm2"
+ 	          CustomLibrary           "/usr/lib/libfreenect.so /usr/lib/libpthread.so"
+ 	          IncludeHyperlinkInReport off
+ 	          LaunchReport            off
+ 	          TargetLang              "C"
+ 	          IncludeBusHierarchyInRTWFileBlockHierarchyMap off
+ 	          IncludeERTFirstTime     on
+ 	          GenerateTraceInfo       off
+ 	          RTWCompilerOptimization "Off"
+ 	          Array {
+ 	            Type                    "Handle"
+ 	            Dimension               2
+ 	            Simulink.CodeAppCC {
+ 	              $ObjectID               9
+ 	              Array {
+ 	                Type                    "Cell"
+ 	                Dimension               16
+ 	                Cell                    "IgnoreCustomStorageClasses"
+ 	                Cell                    "InsertBlockDesc"
+ 	                Cell                    "SFDataObjDesc"
+ 	                Cell                    "SimulinkDataObjDesc"
+ 	                Cell                    "DefineNamingRule"
+ 	                Cell                    "SignalNamingRule"
+ 	                Cell                    "ParamNamingRule"
+ 	                Cell                    "InlinedPrmAccess"
+ 	                Cell                    "CustomSymbolStr"
+ 	                Cell                    "CustomSymbolStrGlobalVar"
+ 	                Cell                    "CustomSymbolStrType"
+ 	                Cell                    "CustomSymbolStrField"
+ 	                Cell                    "CustomSymbolStrFcn"
+ 	                Cell                    "CustomSymbolStrBlkIO"
+ 	                Cell                    "CustomSymbolStrTmpVar"
+ 	                Cell                    "CustomSymbolStrMacro"
+ 	                PropName                "DisabledProps"
+ 	              }
+ 	              Version                 "1.3.0"
+ 	              ForceParamTrailComments off
+ 	              GenerateComments        on
+ 	              IgnoreCustomStorageClasses on
+ 	              IncHierarchyInIds       off
+ 	              MaxIdLength             31
+ 	              PreserveName            off
+ 	              PreserveNameWithParent  off
+ 	              ShowEliminatedStatement on
+ 	              IncAutoGenComments      off
+ 	              SimulinkDataObjDesc     off
+ 	              SFDataObjDesc           off
+ 	              IncDataTypeInIds        off
+ 	              MangleLength            1
+ 	              CustomSymbolStrGlobalVar "$R$N$M"
+ 	              CustomSymbolStrType     "$N$R$M"
+ 	              CustomSymbolStrField    "$N$M"
+ 	              CustomSymbolStrFcn      "$R$N$M$F"
+ 	              CustomSymbolStrBlkIO    "rtb_$N$M"
+ 	              CustomSymbolStrTmpVar   "$N$M"
+ 	              CustomSymbolStrMacro    "$R$N$M"
+ 	              DefineNamingRule        "None"
+ 	              ParamNamingRule         "None"
+ 	              SignalNamingRule        "None"
+ 	              InsertBlockDesc         off
+ 	              SimulinkBlockComments   on
+ 	              EnableCustomComments    off
+ 	              InlinedPrmAccess        "Literals"
+ 	              ReqsInCode              off
+ 	            }
+ 	            Simulink.GRTTargetCC {
+ 	              $BackupClass            "Simulink.TargetCC"
+ 	              $ObjectID               10
+ 	              Array {
+ 	                Type                    "Cell"
+ 	                Dimension               15
+ 	                Cell                    "IncludeMdlTerminateFcn"
+ 	                Cell                    "CombineOutputUpdateFcns"
+ 	                Cell                    "SuppressErrorStatus"
+ 	                Cell                    "ERTCustomFileBanners"
+ 	                Cell                    "GenerateSampleERTMain"
+ 	                Cell                    "GenerateTestInterfaces"
+ 	                Cell                    "ModelStepFunctionPrototypeControlCompliant"
+ 	                Cell                    "MultiInstanceERTCode"
+ 	                Cell                    "PurelyIntegerCode"
+ 	                Cell                    "SupportNonFinite"
+ 	                Cell                    "SupportComplex"
+ 	                Cell                    "SupportAbsoluteTime"
+ 	                Cell                    "SupportContinuousTime"
+ 	                Cell                    "SupportNonInlinedSFcns"
+ 	                Cell                    "PortableWordSizes"
+ 	                PropName                "DisabledProps"
+ 	              }
+ 	              Version                 "1.3.0"
+ 	              TargetFcnLib            "ansi_tfl_table_tmw.mat"
+ 	              TargetLibSuffix         ""
+ 	              TargetPreCompLibLocation ""
+ 	              GenFloatMathFcnCalls    "ANSI_C"
+ 	              UtilityFuncGeneration   "Auto"
+ 	              GenerateFullHeader      on
+ 	              GenerateSampleERTMain   off
+ 	              GenerateTestInterfaces  off
+ 	              IsPILTarget             off
+ 	              ModelReferenceCompliant on
+ 	              CompOptLevelCompliant   on
+ 	              IncludeMdlTerminateFcn  on
+ 	              CombineOutputUpdateFcns off
+ 	              SuppressErrorStatus     off
+ 	              IncludeFileDelimiter    "Auto"
+ 	              ERTCustomFileBanners    off
+ 	              SupportAbsoluteTime     on
+ 	              LogVarNameModifier      "rt_"
+ 	              MatFileLogging          on
+ 	              MultiInstanceERTCode    off
+ 	              SupportNonFinite        on
+ 	              SupportComplex          on
+ 	              PurelyIntegerCode       off
+ 	              SupportContinuousTime   on
+ 	              SupportNonInlinedSFcns  on
+ 	              EnableShiftOperators    on
+ 	              ParenthesesLevel        "Nominal"
+ 	              PortableWordSizes       off
+ 	              ModelStepFunctionPrototypeControlCompliant off
+ 	              ExtMode                 off
+ 	              ExtModeStaticAlloc      off
+ 	              ExtModeTesting          off
+ 	              ExtModeStaticAllocSize  1000000
+ 	              ExtModeTransport        0
+ 	              ExtModeMexFile          "ext_comm"
+ 	              ExtModeIntrfLevel       "Level1"
+ 	              RTWCAPISignals          off
+ 	              RTWCAPIParams           off
+ 	              RTWCAPIStates           off
+ 	              GenerateASAP2           off
+ 	            }
+ 	            PropName                "Components"
+ 	          }
+ 	        }
+ 	        PropName                "Components"
+ 	      }
+ 	      Name                    "Configuration"
+ 	      CurrentDlgPage          "Solver"
+ 	    }
+ 	    PropName                "ConfigurationSets"
+ 	  }
+ 	  Simulink.ConfigSet {
+ 	    $PropName               "ActiveConfigurationSet"
+ 	    $ObjectID               1
+ 	  }
+ 	  BlockDefaults {
+ 	    Orientation             "right"
+ 	    ForegroundColor         "black"
+ 	    BackgroundColor         "white"
+ 	    DropShadow              off
+ 	    NamePlacement           "normal"
+ 	    FontName                "Arial"
+ 	    FontSize                10
+ 	    FontWeight              "normal"
+ 	    FontAngle               "normal"
+ 	    ShowName                on
+ 	  }
+ 	  BlockParameterDefaults {
+ 	    Block {
+ 	      BlockType               Bias
+ 	      Bias                    "0"
+ 	      SaturateOnIntegerOverflow on
+ 	    }
+ 	    Block {
+ 	      BlockType               EnablePort
+ 	      StatesWhenEnabling      "held"
+ 	      ShowOutputPort          off
+ 	      ZeroCross               on
+ 	    }
+ 	    Block {
+ 	      BlockType               "S-Function"
+ 	      FunctionName            "system"
+ 	      SFunctionModules        "''"
+ 	      PortCounts              "[]"
+ 	    }
+ 	    Block {
+ 	      BlockType               SubSystem
+ 	      ShowPortLabels          "FromPortIcon"
+ 	      Permissions             "ReadWrite"
+ 	      PermitHierarchicalResolution "All"
+ 	      TreatAsAtomicUnit       off
+ 	      SystemSampleTime        "-1"
+ 	      RTWFcnNameOpts          "Auto"
+ 	      RTWFileNameOpts         "Auto"
+ 	      RTWMemSecFuncInitTerm   "Inherit from model"
+ 	      RTWMemSecFuncExecute    "Inherit from model"
+ 	      RTWMemSecDataConstants  "Inherit from model"
+ 	      RTWMemSecDataInternal   "Inherit from model"
+ 	      RTWMemSecDataParameters "Inherit from model"
+ 	      SimViewingDevice        off
+ 	      DataTypeOverride        "UseLocalSettings"
+ 	      MinMaxOverflowLogging   "UseLocalSettings"
+ 	    }
+ 	    Block {
+ 	      BlockType               Terminator
+ 	    }
+ 	    Block {
+ 	      BlockType               Constant
+ 	      Value                   "1"
+ 	      VectorParams1D          on
+ 	      SamplingMode            "Sample based"
+ 	      OutMin                  "[]"
+ 	      OutMax                  "[]"
+ 	      OutDataTypeMode         "Inherit from 'Constant value'"
+ 	      OutDataType             "fixdt(1,16,0)"
+ 	      ConRadixGroup           "Use specified scaling"
+ 	      OutScaling              "[]"
+ 	      SampleTime              "inf"
+ 	      FramePeriod             "inf"
+ 	    }
+ 	  }
+ 	  AnnotationDefaults {
+ 	    HorizontalAlignment     "center"
+ 	    VerticalAlignment       "middle"
+ 	    ForegroundColor         "black"
+ 	    BackgroundColor         "white"
+ 	    DropShadow              off
+ 	    FontName                "Arial"
+ 	    FontSize                10
+ 	    FontWeight              "normal"
+ 	    FontAngle               "normal"
+ 	    UseDisplayTextAsClickCallback off
+ 	  }
+ 	  LineDefaults {
+ 	    FontName                "Arial"
+ 	    FontSize                9
+ 	    FontWeight              "normal"
+ 	    FontAngle               "normal"
+ 	  }
+ 	  System {
+ 	    Name                    "kinect"
+ 	    Location                [54, 77, 1675, 871]
+ 	    Open                    on
+ 	    ModelBrowserVisibility  off
+ 	    ModelBrowserWidth       200
+ 	    ScreenColor             "white"
+ 	    PaperOrientation        "landscape"
+ 	    PaperPositionMode       "auto"
+ 	    PaperType               "A4"
+ 	    PaperUnits              "centimeters"
+ 	    TiledPaperMargins       [1.270000, 1.270000, 1.270000, 1.270000]
+ 	    TiledPageScale          1
+ 	    ShowPageBoundaries      off
+ 	    ZoomFactor              "100"
+ 	    ReportName              "simulink-default.rpt"
+ 	    Block {
+ 	      BlockType               "S-Function"
+ 	      Name                    "S-Function"
+ 	      Ports                   [1, 4]
+ 	      Position                [760, 262, 820, 293]
+ 	      FunctionName            "sf_kinect"
+ 	    }
+ 	    Block {
+ 	      BlockType               SubSystem
+ 	      Name                    "Subsystem"
+ 	      Ports                   []
+ 	      Position                [1070, 400, 1199, 474]
+ 	      BackgroundColor         "red"
+ 	      ShowName                off
+ 	      MinAlgLoopOccurrences   off
+ 	      RTWSystemCode           "Auto"
+ 	      FunctionWithSeparateData off
+ 	      MaskType                "Enable Soft Real-Time"
+ 	      MaskDescription         "With this block included in your model, the model can be run at soft real-time (On) or just as fast as possible (Off)."
+ 	      MaskPromptString        "Enable Soft Real-time "
+ 	      MaskStyleString         "popup(Off|On)"
+ 	      MaskTunableValueString  "on"
+ 	      MaskEnableString        "on"
+ 	      MaskVisibilityString    "on"
+ 	      MaskToolTipString       "on"
+ 	      MaskVariables           "enable=@1;"
+ 	      MaskDisplay             "disp('Enable Soft Real-Time')"
+ 	      MaskIconFrame           on
+ 	      MaskIconOpaque          on
+ 	      MaskIconRotate          "none"
+ 	      MaskIconUnits           "autoscale"
+ 	      MaskValueString         "On"
+ 	      System {
+ 	        Name                    "Subsystem"
+ 	        Location                [802, 392, 1275, 770]
+ 	        Open                    off
+ 	        ModelBrowserVisibility  off
+ 	        ModelBrowserWidth       200
+ 	        ScreenColor             "white"
+ 	        PaperOrientation        "landscape"
+ 	        PaperPositionMode       "auto"
+ 	        PaperType               "usletter"
+ 	        PaperUnits              "inches"
+ 	        TiledPaperMargins       [0.500000, 0.500000, 0.500000, 0.500000]
+ 	        TiledPageScale          1
+ 	        ShowPageBoundaries      off
+ 	        ZoomFactor              "100"
+ 	        Block {
+ 	          BlockType               Bias
+ 	          Name                    "Bias"
+ 	          Position                [155, 30, 195, 60]
+ 	          Bias                    "-1"
+ 	          SaturateOnIntegerOverflow off
+ 	        }
+ 	        Block {
+ 	          BlockType               Constant
+ 	          Name                    "Constant"
+ 	          Position                [25, 28, 100, 62]
+ 	          Value                   "enable"
+ 	          OutDataType             "sfix(16)"
+ 	          OutScaling              "2^0"
+ 	        }
+ 	        Block {
+ 	          BlockType               SubSystem
+ 	          Name                    "Enabled\nSubsystem"
+ 	          Ports                   [0, 0, 1]
+ 	          Position                [220, 109, 320, 151]
+ 	          TreatAsAtomicUnit       on
+ 	          MinAlgLoopOccurrences   off
+ 	          RTWSystemCode           "Auto"
+ 	          FunctionWithSeparateData off
+ 	          System {
+ 	            Name                    "Enabled\nSubsystem"
+ 	            Location                [421, 301, 919, 601]
+ 	            Open                    off
+ 	            ModelBrowserVisibility  off
+ 	            ModelBrowserWidth       200
+ 	            ScreenColor             "white"
+ 	            PaperOrientation        "landscape"
+ 	            PaperPositionMode       "auto"
+ 	            PaperType               "usletter"
+ 	            PaperUnits              "inches"
+ 	            TiledPaperMargins       [0.500000, 0.500000, 0.500000, 0.500000]
+ 	            TiledPageScale          1
+ 	            ShowPageBoundaries      off
+ 	            ZoomFactor              "100"
+ 	            Block {
+ 	              BlockType               EnablePort
+ 	              Name                    "Enable"
+ 	              Ports                   []
+ 	              Position                [235, 20, 255, 40]
+ 	            }
+ 	            Block {
+ 	              BlockType               "S-Function"
+ 	              Name                    "Makes simulation work\n in soft real-time."
+ 	              Ports                   [0, 1]
+ 	              Position                [170, 135, 230, 165]
+ 	              BackgroundColor         "orange"
+ 	              Priority                "1000000"
+ 	              FunctionName            "sf_softrt_topviewer"
+ 	              Parameters              "priority_soft_rt"
+ 	              MaskPromptString        "Choose priority   "
+ 	              MaskStyleString         "popup(Normal|Realtime)"
+ 	              MaskTunableValueString  "on"
+ 	              MaskEnableString        "on"
+ 	              MaskVisibilityString    "on"
+ 	              MaskToolTipString       "on"
+ 	              MaskVariables           "priority_soft_rt=@1;"
+ 	              MaskInitialization      "\n"
+ 	              MaskDisplay             "disp('SoftRT')"
+ 	              MaskIconFrame           on
+ 	              MaskIconOpaque          on
+ 	              MaskIconRotate          "none"
+ 	              MaskIconUnits           "autoscale"
+ 	              MaskValueString         "Realtime"
+ 	            }
+ 	            Block {
+ 	              BlockType               Terminator
+ 	              Name                    "Terminator"
+ 	              Position                [275, 140, 295, 160]
+ 	            }
+ 	            Line {
+ 	              SrcBlock                "Makes simulation work\n in soft real-time."
+ 	              SrcPort                 1
+ 	              Points                  [0, 0]
+ 	              DstBlock                "Terminator"
+ 	              DstPort                 1
+ 	            }
+ 	          }
+ 	        }
+ 	        Line {
+ 	          SrcBlock                "Constant"
+ 	          SrcPort                 1
+ 	          DstBlock                "Bias"
+ 	          DstPort                 1
+ 	        }
+ 	        Line {
+ 	          SrcBlock                "Bias"
+ 	          SrcPort                 1
+ 	          Points                  [70, 0]
+ 	          DstBlock                "Enabled\nSubsystem"
+ 	          DstPort                 enable
+ 	        }
+ 	      }
+ 	    }
+ 	  }
+ 	}
