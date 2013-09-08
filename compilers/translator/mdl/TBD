@@ -262,6 +262,10 @@ Parse error with a version 8.1 mdl file:
 test_data/mdl/explicit/simport/model.mdl
 Fatal error: exception Parsing.Parse_error
 
+================
+Parse error with a version 6.6 mdl file:
+test_data/mdl/explicit/simport/chaos.mdl
+Fatal error: exception Mbd_lexer.Error(_, _, _)
 
 ================
 
