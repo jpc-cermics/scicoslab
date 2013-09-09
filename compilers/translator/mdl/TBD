@@ -272,3 +272,30 @@ Fatal error: exception Mbd_lexer.Error(_, _, _)
 VI- Misc. notes:
 - foto.mdl contains a few simscape components -> Nice demo
 - test_data/explicit_extras/sldemo_metro.mdl -> Algebraic loop detected
+
+VII More development
+
+0) Makefile for tests of mtlb files.
+-> Jpc said: not urgent.
+
+1) Library: section not found should not fail but just emit a warning.
+-> Done
+
+2) Block without any bindings (orphan blocks). No default is found in block
+parameters default. Emit a warning and continue if the block is really
+orphan. Otherwise, fail.
+-> Libraries and old version (4.0) of simulink files.
+
+3) Block atomic should be treated: only super-blocks may be qualifies as
+atomic. Hence, only sub-systems may have this binding set. So we should add
+the corresponding instruction to the code of the sub-system.
+
+4) Write the new pervasives file with minimal information and hand-made.
+
+5) Find out where the pervasives blocks interface file should be written to
+be found automatically by simport.
+
+6) Matlab parser should correctly count lines.
+
+7) Decide when the simport development ends!
+
