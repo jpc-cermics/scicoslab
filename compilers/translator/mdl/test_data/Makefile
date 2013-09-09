@@ -23,7 +23,7 @@ include .simulink_mbd_list
 include .mtlb_list
 
 SIMPORT=../simport
-SIMPORT_FLAGS+=
+SIMPORT_FLAGS=
 
 NSP=nsp
 

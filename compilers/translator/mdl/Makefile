@@ -69,7 +69,7 @@ prerequisites:
 
 prerequisites-no-warnings:
 	for i in $(PREREQUISITE_DIRS); do\
-	  (\cd $$i && env SIMPORT_FLAGS=-no-warnings $(MAKE) all);\
+	  (\cd $$i && $(MAKE) all SIMPORT_FLAGS=-no-warnings);\
 	done
 
 exebyt: $(EXE).byt
@@ -88,7 +88,7 @@ test: prerequisites
 	(cd test_data && $(MAKE) all compile)
 
 test-no-warnings: prerequisites-no-warnings
-	(cd test_data && env SIMPORT_FLAGS=-no-warnings $(MAKE) all compile)
+        (cd test_data && $(MAKE) all compile SIMPORT_FLAGS=-no-warnings)
 
 test-nw: test-no-warnings
 
