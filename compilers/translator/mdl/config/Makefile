@@ -18,7 +18,7 @@ ROOT_DIR=..
 
 include $(ROOT_DIR)/config/Config.mk
 
-LOCAL_FILES_TO_BANNERIZE= Caml.mk Config.mk.in Doc.mk Makefile Params.mk configure
+LOCAL_FILES_TO_BANNERIZE=Caml.mk Config.mk.in Doc.mk Makefile Params.mk configure
 
 .PHONY: default
 .PHONY: bannerize bannerize_local
