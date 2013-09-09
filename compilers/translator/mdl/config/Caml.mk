@@ -53,8 +53,6 @@ clean-all::
 	$(RM) $(CAML_GENERATED_FILES) &&\
 	$(MAKE) depend
 
-configure:: cleandir
-
 # Rebuilding dependencies
 depend:: $(CAML_FILES)
 	$(CAML_DEP) $(CAML_INCLUDES) $(CAML_FILES) > .depend
