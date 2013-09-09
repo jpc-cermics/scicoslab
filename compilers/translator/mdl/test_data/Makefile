@@ -22,10 +22,13 @@ include .mdl_explicit_list
 include .simulink_mbd_list
 include .mtlb_list
 
-SIMPORT=../simport
+SIMPORT=$(MAIN_DIR)/simport
 SIMPORT_FLAGS=
 
 NSP=nsp
+
+SCHEMA=mdl/explicit/simport/aaa.mdl
+
 
 # MDL object files
 MDL_EXPLICIT_STEPS=\
@@ -177,11 +180,16 @@ compile-mtlb:\
  $(time_MTLB_OBJS)
 
 cosify:
-	@for dir in $(MDL_DIRS); do \
-	  for file in `ls $$dir/*.nsp`; do \
-	    $(MAKE) $$dir/$$(basename $${file} .nsp).cosf; \
-	  done; \
+	@for dir in $(MDL_DIRS); do\
+	  for file in `ls $$dir/*.nsp`; do\
+	    $(MAKE) $$dir/$$(basename $${file} .nsp).cosf;\
+	  done;\
 	done
+
+show: $(SCHEMA:.mdl=.nsp)
+	$(NSP) -e\
+	  "ok=exec('$<',errcatch=%t);\
+	   if ok then scicos(scsm); quit; end"
 
 clean:
 	$(RM) $(simport_OBJS) $(simport_MDL_SRC_FILES:.mdl=.mdlo)\
@@ -216,8 +224,8 @@ info:
 #	@echo "ALL_OBJS = $(ALL_OBJS)"
 
 .SUFFIXES:
-.SUFFIXES: .mdl .mdlo .mdli .mdlio .mtlb .m .oct .sci .nsp .hml .cosf
-.SUFFIXES: .sime .cose
+.SUFFIXES: .mdl .mdlo .mdli .mdlio .mtlb .m .oct .sci .nsp .hml
+.SUFFIXES: .sime .cose .cosf .cos
 
 .mdl.mdlo:
 	$(SIMPORT) $(SIMPORT_FLAGS) $<
@@ -233,7 +241,13 @@ info:
 
 .nsp.cosf:
 	$(NSP) -e\
-	  "ok=exec('$<',errcatch=%t);if ok then scicos_save_in_file('$@',scsm);end;quit;"
+	  "ok=exec('$<',errcatch=%t);\
+	   if ok then scicos_save_in_file('$@',scsm);end;quit;"
+
+.nsp.cos:
+	$(NSP) -e\
+	  "ok=exec('$<',errcatch=%t);\
+	   if ok then scicos_save_in_file('$@',scsm);end;quit;"
 
 .mtlb.sci:
 	$(SIMPORT) $(SIMPORT_FLAGS) -target-language scicoslab $<
