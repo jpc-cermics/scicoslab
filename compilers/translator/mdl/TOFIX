@@ -1,3 +1,33 @@
+Banners:
+--------
+On doit pouvoir faire plus fin qu'une seule bannière par répertoire. On doit
+aller jusqu'à une bannière par fichier!
+
+Par exemple dans le répertoire matlab, les fichiers suivants sont de l'INRIA
+pas de l'ENPC:
+
+matlab/translating/m_to_nsp.ml
+matlab/translating/m_to_scicoslab.ml
+matlab/translating/m_to_hypermath.ml
+matlab/translating/m_to_hypermath.ml
+matlab/translating/m_to_target.ml
+matlab/translating/m_to_matlab.ml
+matlab/parsing/lexing_print.ml
+matlab/parsing/mtlb_location.ml
+matlab/parsing/mtlb_ppf.ml
+matlab/parsing/ast_node_utils.ml
+
+matlab/translating/m_to_scicoslab.mli
+matlab/translating/m_to_hypermath.mli
+matlab/translating/m_to_nsp.mli
+matlab/translating/m_to_octave.mli
+matlab/translating/m_to_matlab.mli
+matlab/translating/m_to_target.mli
+matlab/parsing/ast_node.mli
+matlab/parsing/mtlb_ppf.mli
+matlab/parsing/mtlb_location.mli
+matlab/parsing/ast_node_utils.mli
+
 Erreurs de traduction:
 -----------------------
 Done : Les blocs d'entrée et de sortie des super block sont mal instanciés.
