@@ -1,27 +1,29 @@
-#*********************************************************************#
+#######################################################################
 #                                                                     #
-#                        SciCos compiler                              #
+#                           Simport                                   #
 #                                                                     #
-#            Pierre Weis                                              #
+#          Pierre Weis, INRIA Rocquencourt                            #
 #                                                                     #
-#                               INRIA Rocquencourt                    #
+#  Copyright 2010-2013,                                               #
+#  Institut National de Recherche en Informatique et en Automatique.  #
+#  All rights reserved.                                               #
 #                                                                     #
-#  Copyright 2010 INRIA                                               #
-#  Distributed only by permission.                                    #
+#  This file is distributed under the terms of the BSD License.       #
 #                                                                     #
-#*********************************************************************#
+#######################################################################
 
 # $Id$
 
-#ROOT_DIR=../../..
 MAIN_DIR=.
 ROOT_DIR=.
 
-include $(ROOT_DIR)/config/Config.mk
+CONFIG_DIR=$(ROOT_DIR)/config
+
+include $(CONFIG_DIR)/Config.mk
 
 default: all
 
-include Objs.mk
+include $(ROOT_DIR)/Objs.mk
 
 PREREQUISITE_DIRS=\
  simulinklibs\
@@ -55,7 +57,8 @@ LINK_BIN_OBJS=$(BIN_OBJS)
 
 EXE=simport
 
-.PHONY: exebyt exebin info identity ignore bannerize
+.PHONY: exebyt exebin info identity ignore
+.PHONY: bannerize bannerize-local bannerize-matlab
 .PHONY: test test-no-warnings test-nw
 
 byt: $(CAML_FILES) exebyt
@@ -88,7 +91,7 @@ test: prerequisites
 	(cd test_data && $(MAKE) all compile)
 
 test-no-warnings: prerequisites-no-warnings
-        (cd test_data && $(MAKE) all compile SIMPORT_FLAGS=-no-warnings)
+	(cd test_data && $(MAKE) all compile SIMPORT_FLAGS=-no-warnings)
 
 test-nw: test-no-warnings
 
@@ -161,6 +164,36 @@ ignore:
 	  esac;\
 	done
 
-bannerize: $(FILE_TO_BANNERIZE)
+LOCAL_FILES_TO_BANNERIZE=Makefile configure $(MDL_FILES_TO_BANNERIZE)
+
+bannerize-local: $(LOCAL_FILES_TO_BANNERIZE)
+	(\cd $(CONFIG_DIR) && $(MAKE) bannerize) &&\
+	for file in $(LOCAL_FILES_TO_BANNERIZE); do\
+	  if test -w $$file; then\
+	    $(BH) -bf $(CONFIG_DIR)/banner -bft caml $$file;\
+	  else echo "Warning: $$file is not writable.";\
+	  fi;\
+	  IER=$$? &&\
+	  case $$IER in\
+	   0) ;;\
+	   *) exit $$IER;;\
+	  esac;\
+	done
+
+bannerize: bannerize-local bannerize-matlab
+
+bannerize-matlab: $(MATLAB_DIR)/banner $(MATLAB_FILES_TO_BANNERIZE)
+	for file in $(MATLAB_FILES_TO_BANNERIZE); do\
+	  if test -w $$file; then\
+	    $(BH) -bf $(MATLAB_DIR)/banner -bft caml $$file;\
+	  else echo "Warning: $$file is not writable.";\
+	  fi;\
+	  IER=$$? &&\
+	  case $$IER in\
+	   0) ;;\
+	   *) exit $$IER;;\
+	  esac;\
+	done
 
 include $(ROOT_DIR)/config/Caml.mk
+
