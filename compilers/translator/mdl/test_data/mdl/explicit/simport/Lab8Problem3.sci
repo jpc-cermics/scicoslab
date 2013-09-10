@@ -115,7 +115,6 @@ function scsm = subsystem_0 ()
          "// Iterations = ""3""";
          "// OutMin = ""[]""";
          "// Operator = ""sqrt""";
-         "// ZOrder = ""-29""";
          "// LockScale = ""0""";
          "// RndMeth = ""Floor"""];
    scsm1 = set_diagram_context (scsm1, ctx);

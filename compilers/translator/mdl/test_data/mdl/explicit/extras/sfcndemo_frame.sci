@@ -920,7 +920,6 @@ function scsm = subsystem_0 ()
          "// MaxDataPoints = ""inf""";
          "// Decimation = ""1""";
          "// VariableName = ""simout""";
-         "// ZOrder = ""-2""";
          "// NumInputs = ""1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");

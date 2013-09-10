@@ -6767,7 +6767,6 @@ function scsm = subsystem_0 ()
          ["// UserDataPersistent = ""1""";
          "// DocumentType = ""Text""";
          "// LibraryVersion = ""1.260""";
-         "// ZOrder = ""-2""";
          "// UserData = ""DataTag5"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
