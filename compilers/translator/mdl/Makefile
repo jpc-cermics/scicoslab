@@ -104,6 +104,9 @@ clean-test:
 clean-all::
 	@$(MAKE) clean-test
 
+distclean: clean-all
+	$(RM) $(CONFIG_DIR)/banner $(MATLAB_DIR)/banner
+
 clean::
 	$(RM) $(EXE) $(EXE).b*
 
