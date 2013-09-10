@@ -5,7 +5,7 @@
 (*          J.Ph Chancelier, Enpc/Cermics                              *)
 (*                                                                     *)
 (*  Copyright 2012-2013,                                               *)
-(*  Ecole Nationale des ponts et chaussées                             *)
+(*  Ecole Nationale des ponts et chaussÃ©es                             *)
 (*  All rights reserved.                                               *)
 (*                                                                     *)
 (*  This file is distributed under the terms of the BSD License.       *)

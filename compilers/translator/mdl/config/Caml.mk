@@ -1,16 +1,16 @@
-######################################################################
-#                                                                    #
-#                           ScicosLab                                #
-#                                                                    #
-#          Pierre Weis, INRIA Rocquencourt                           #
-#                                                                    #
-#  Copyright 2010-2011,                                              #
-#  Institut National de Recherche en Informatique et en Automatique. #
-#  All rights reserved.                                              #
-#                                                                    #
-#  This file is distributed under the terms of the Q Public License. #
-#                                                                    #
-######################################################################
+#######################################################################
+#                                                                     #
+#                           Simport                                   #
+#                                                                     #
+#          Pierre Weis, INRIA Rocquencourt                            #
+#                                                                     #
+#  Copyright 2010-2013,                                               #
+#  Institut National de Recherche en Informatique et en Automatique.  #
+#  All rights reserved.                                               #
+#                                                                     #
+#  This file is distributed under the terms of the BSD License.       #
+#                                                                     #
+#######################################################################
 
 # $Id$
 
@@ -88,11 +88,16 @@ depend:: $(CAML_FILES)
 .mlin.ml:
 	@echo "Expanding $<" && \
 	$(RM) $@ && \
-	$(HTMLCCONF) -i $< -o $@
+	$(HTMLC) -i $< -o $@
 
 .mliin.mli:
 	@echo "Expanding $<" && \
 	$(RM) $@ && \
-	$(HTMLCCONF) -i $< -o $@
+	$(HTMLC) -i $< -o $@
+
+banner: banner.in
+	@echo "Expanding banner.in" && \
+	$(RM) banner && \
+	$(HTMLC) -i banner.in -o banner
 
 include .depend

@@ -1,14 +1,17 @@
 #!/bin/sh
-#(***********************************************************************)
-#(*                                                                     *)
-#(*                           Caml                                      *)
-#(*                                                                     *)
-#(*            Pierre Weis, projet Cristal, INRIA Rocquencourt          *)
-#(*                                                                     *)
-#(*  Copyright 2005 Institut National de Recherche en Informatique et   *)
-#(*  en Automatique.  Distributed only by permission.                   *)
-#(*                                                                     *)
-#(***********************************************************************)
+#######################################################################
+#                                                                     #
+#                           Simport                                   #
+#                                                                     #
+#          Pierre Weis, INRIA Rocquencourt                            #
+#                                                                     #
+#  Copyright 2010-2013,                                               #
+#  Institut National de Recherche en Informatique et en Automatique.  #
+#  All rights reserved.                                               #
+#                                                                     #
+#  This file is distributed under the terms of the BSD License.       #
+#                                                                     #
+#######################################################################
 
 # $Id$
 
@@ -32,6 +35,5 @@ case $# in
     ;;
  *) usage; exit 2;;
 esac
-
 
 (cd config && ./configure ${PREFIX} ${SRCROOTDIR})
