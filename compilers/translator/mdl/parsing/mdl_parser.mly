@@ -459,6 +459,7 @@ let mk_block_type_from_string_spec loc = function
 %token WSMATLABCODE
 %token WSMCODE
 %token WSMDLFILEDATA
+%token ZORDER
 
 /* Precedences and associativities. */
 
@@ -1126,11 +1127,8 @@ block_item:
   | system_section { Block_system $1 }
   | dimension
     { Block_binding (mk_binding "Dimension" (Value_simple $1)) }
-/*  | block_treat_as_atomic_unit
-    { Block_binding $1 }
-*/
-/*  | block_binding { Block_binding $1 } */
   | parameter_default { Block_binding $1 }
+  | zorder { Block_zorder $1 }
   | block_default { Block_default $1 }
 ;
 
@@ -1268,6 +1266,10 @@ tex_mode_option:
 
 interpreter:
   | INTERPRETER STRING { $2 }
+;
+
+zorder:
+  | ZORDER INT { $2 }
 ;
 
 port_name:
@@ -1448,6 +1450,7 @@ annotation_item:
   | block_position { Annotation_position $1 }
   | block_sid { Annotation_sid $1 }
   | annotation_tag { Annotation_tag $1 }
+  | zorder { Annotation_zorder $1 }
   | annotation_default { Annotation_default $1 }
 
 /** Section model description list **/

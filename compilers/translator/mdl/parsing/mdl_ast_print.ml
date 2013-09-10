@@ -101,6 +101,9 @@ let print_integer_matrix ppf = function
 let print_object_id ppf = function | n -> print_natural ppf n
 ;;
 
+let print_zorder ppf = function | s -> Lib_print.print_quoted_string ppf s
+;;
+
 let rec print_simple_values ppf = function
   | s_l -> Lib_print.print_List print_simple_value ppf s_l
 
@@ -411,6 +414,9 @@ and print_annotation_item ppf = function
   | Mdl_ast.Annotation_position p ->
     Format.fprintf ppf "@[<1>%s@ " "Annotation_position";
     print_position ppf p; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Annotation_zorder z ->
+    Format.fprintf ppf "@[<1>%s@ " "Annotation_zorder"; print_zorder ppf z;
+    Format.fprintf ppf "%,@]"
   | Mdl_ast.Annotation_default a ->
     Format.fprintf ppf "@[<1>%s@ " "Annotation_default";
     print_annotation_default ppf a; Format.fprintf ppf "%,@]"
@@ -658,6 +664,9 @@ and print_block_item ppf = function
   | Mdl_ast.Block_system s ->
     Format.fprintf ppf "@[<1>%s@ " "Block_system";
     print_system_section ppf s; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Block_zorder z ->
+    Format.fprintf ppf "@[<1>%s@ " "Block_zorder"; print_zorder ppf z;
+    Format.fprintf ppf "%,@]"
   | Mdl_ast.Block_default b ->
     Format.fprintf ppf "@[<1>%s@ " "Block_default";
     print_block_default ppf b; Format.fprintf ppf "%,@]"

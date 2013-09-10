@@ -154,6 +154,8 @@ and print_deep_rotation ppf = function | n -> print_natural ppf n
 
 and print_deep_mirror ppf = function | b -> Lib_print.print_bool ppf b
 
+and print_deep_zorder ppf = function | i -> Lib_print.print_quoted_int ppf i
+
 and print_deep_annotation_position ppf = function
   | { Mdl_deep_ast.xpos = n; Mdl_deep_ast.ypos = n0; } ->
     Format.fprintf ppf "%,@[<1>{@,"; Format.fprintf ppf "%,@[<1>xpos =@ ";
@@ -377,6 +379,9 @@ let rec print_deep_block_item ppf = function
   | Mdl_deep_ast.Deep_block_default d ->
     Format.fprintf ppf "@[<1>%s@ " "Deep_block_default";
     print_deep_block_default ppf d; Format.fprintf ppf "%,@]"
+  | Mdl_deep_ast.Deep_block_zorder d ->
+    Format.fprintf ppf "@[<1>%s@ " "Deep_block_zorder";
+    print_deep_zorder ppf d; Format.fprintf ppf "%,@]"
   | Mdl_deep_ast.Deep_block_binding d ->
     Format.fprintf ppf "@[<1>%s@ " "Deep_block_binding";
     print_deep_binding ppf d; Format.fprintf ppf "%,@]"

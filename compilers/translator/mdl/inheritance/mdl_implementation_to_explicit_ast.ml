@@ -125,6 +125,7 @@ type intrinsic_properties = {
   id_sid : explicit_sid option;
   id_state : explicit_state option;
   id_tag : explicit_tag option;
+  id_zorder : explicit_zorder option;
 }
 
 and explicit_orientation = explicit_mirror * explicit_rotation
@@ -179,6 +180,14 @@ let separate_deep_block_properties deep_block_items =
           id_tag = Some deep_value;
         } bds deep_block_items else
         explicit_error "Duplicated tag specification"
+
+      | Deep_block_zorder z ->
+        if got.id_zorder = None then
+        loop {
+          got with
+          id_zorder = Some z;
+        } bds deep_block_items else
+        explicit_error "Duplicated zorder specification"
 
       | Deep_block_binding deep_binding ->
         (* FIXME: should verify uniqueness of binding! *)
@@ -308,6 +317,7 @@ let separate_deep_block_properties deep_block_items =
     id_font = None;
     id_state = None;
     id_tag = None;
+    id_zorder = None;
   } [] deep_block_items
 
 (** Separate the bindings of the block into items that are not block
@@ -538,6 +548,11 @@ let inherit_intrinsic_properties deep_model_defaults
        if opt = None
        then defaults_intrinsic_properties.id_tag
        else opt);
+   id_zorder =
+      (let opt = ip.id_zorder in
+       if opt = None
+       then defaults_intrinsic_properties.id_zorder
+       else opt);
   }
 ;;
 
@@ -603,6 +618,7 @@ let create_explicit_block_all_bindings
         id_font = Some deep_font;
         id_state = state;
         id_tag = tag;
+        id_zorder = _z;
         id_ports_description = ports_desc;
       } ->
       let explicit_ports_description =
@@ -658,6 +674,7 @@ let create_explicit_block_all_bindings
         id_font = font;
         id_state = _state;
         id_tag = _tag;
+        id_zorder = _z;
         id_ports_description = ports_desc;
       } ->
       let s = if bg = None then "bg " else "" in

@@ -301,6 +301,7 @@ List.iter
   "WSMATLABCode", WSMATLABCODE;
   "WSMCode", WSMCODE;
   "WSMdlFileData", WSMDLFILEDATA;
+  "ZOrder", ZORDER;
 ]
 ;;
 

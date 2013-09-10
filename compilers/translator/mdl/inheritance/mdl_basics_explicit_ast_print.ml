@@ -22,6 +22,8 @@ and print_explicit_state ppf = function | d -> print_deep_state ppf d
 
 and print_explicit_tag ppf = function | d -> print_deep_tag ppf d
 
+and print_explicit_zorder ppf = function | d -> print_deep_zorder ppf d
+
 and print_explicit_port ppf = function | d -> print_deep_port ppf d
 
 and print_explicit_ports ppf = function | d -> print_deep_ports ppf d

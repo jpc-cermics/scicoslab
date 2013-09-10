@@ -105,6 +105,7 @@ and deep_state = deep_value
 and deep_tag = deep_value
 and deep_rotation = natural
 and deep_mirror = bool
+and deep_zorder = int
 
 and deep_annotation_position = {
   xpos : natural;
@@ -220,6 +221,7 @@ type deep_block_item =
   | Deep_block_state of deep_state
   | Deep_block_tag of deep_tag
   | Deep_block_default of deep_block_default
+  | Deep_block_zorder of deep_zorder
   | Deep_block_binding of deep_binding
 
 and deep_block_items = deep_block_item list

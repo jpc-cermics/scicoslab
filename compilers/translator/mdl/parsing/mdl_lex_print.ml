@@ -156,6 +156,7 @@ let print_lexem ppf = function
   | LOCATION -> print_keyword ppf "Location"
   | TEXT -> print_keyword ppf "Text"
   | TEXMODE -> print_keyword ppf "TeXMode"
+  | ZORDER -> print_keyword ppf "ZOrder"
 ;;
 
 (*

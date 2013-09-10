@@ -76,6 +76,8 @@ type integer_matrix = int array array;;
 
 type object_id = natural;;
 
+type zorder = string;;
+
 (* Polymorphic [ident_binding] type constructor is defined in
   module basics/[Binding] *)
 type simple_values = simple_value list
@@ -232,6 +234,7 @@ and annotation_item =
   | Annotation_sid of block_sid
   | Annotation_tag of string
   | Annotation_position of position
+  | Annotation_zorder of zorder
   | Annotation_default of annotation_default
 
 and block_sid =
@@ -335,6 +338,7 @@ and block_item =
   | Block_array of array_description
   | Block_object of object_description
   | Block_system of system_section
+  | Block_zorder of zorder
   | Block_default of block_default
 
 and block_ports_description = naturals

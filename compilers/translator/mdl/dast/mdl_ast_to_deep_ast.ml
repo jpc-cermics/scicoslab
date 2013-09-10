@@ -374,6 +374,7 @@ let deep_block_type_name blis =
     | Block_state _
     | Block_tag _
     | Block_default _
+    | Block_zorder _
     | Block_binding _ as bli ->
       loop
         ty_opt na_opt sid_opt
@@ -473,6 +474,8 @@ let deep_block_default bl_default =
     end
 ;;
 
+let deep_zorder z = int_of_string z;;
+
 let deep_block_items blis =
 
   let rec loop (font_items as fis) port_bodies accu = function
@@ -531,6 +534,10 @@ let deep_block_items blis =
       loop fis port_bodies
         (Deep_block_tag (deep_tag_item bl_simple_model_value) :: accu)
         blis
+    | Block_zorder z ->
+      loop fis port_bodies
+        (Deep_block_zorder (deep_zorder z) :: accu)
+        blis
     | Block_default bl_default ->
       begin match bl_default with
       | Block_font_and_color fc ->
@@ -580,6 +587,7 @@ let deep_block_array_system blis =
     | Block_sid _
     | Block_state _
     | Block_tag _
+    | Block_zorder _
     | Block_default _
     | Block_binding _ as bli ->
       loop ar_opt sy_opt obj_opt (bli :: accu) blis
@@ -687,7 +695,7 @@ let deep_block deep_system (Block blis) =
 
 let deep_annotation_fields ais =
 
-  let rec loop name_opt sid_opt pos_opt fis facs accu = function
+  let rec loop name_opt sid_opt pos_opt z_opt fis facs accu = function
   | [] ->
     (name_opt, sid_opt, pos_opt,
      List.rev fis, List.rev facs, List.rev accu)
@@ -695,19 +703,24 @@ let deep_annotation_fields ais =
     match ai with
     | Annotation_name name ->
       if name_opt = None then
-        loop (Some name) sid_opt pos_opt fis facs accu ais
+        loop (Some name) sid_opt pos_opt z_opt fis facs accu ais
       else deep_ast_error "multiple annotation name definition"
     | Annotation_sid sid ->
       if sid_opt = None then
-        loop name_opt (Some sid) pos_opt fis facs accu ais
+        loop name_opt (Some sid) pos_opt z_opt fis facs accu ais
       else deep_ast_error "multiple annotation sid definition"
     | Annotation_tag _tag ->
-        loop name_opt sid_opt pos_opt fis facs accu ais
+        loop name_opt sid_opt pos_opt z_opt fis facs accu ais
     | Annotation_position pos ->
       if pos_opt = None then
         loop name_opt sid_opt
-          (Some (deep_annotation_position pos)) fis facs accu ais
+          (Some (deep_annotation_position pos)) z_opt fis facs accu ais
       else deep_ast_error "multiple annotation position definition"
+    | Annotation_zorder z ->
+      if z_opt = None then
+        loop name_opt sid_opt pos_opt
+          (Some (deep_zorder z)) fis facs accu ais
+      else deep_ast_error "multiple annotation zorder definition"
     | Annotation_default annotation_default ->
       match annotation_default with
       | Horizontal_alignment _
@@ -716,17 +729,19 @@ let deep_annotation_fields ais =
       | Tex_mode _
       | Vertical_alignment _
       | Click_fcn _ ->
-        loop name_opt sid_opt
-          pos_opt fis facs (annotation_default :: accu) ais
+        loop name_opt sid_opt pos_opt z_opt
+          fis facs (annotation_default :: accu) ais
       | Font_and_color fac ->
         begin match fac with
         | Font_item fit ->
-          loop name_opt sid_opt pos_opt (fit :: fis) facs accu ais
+          loop name_opt sid_opt pos_opt z_opt
+            (fit :: fis) facs accu ais
         | Background _ | Drop_shadow _ | Foreground _ ->
-          loop name_opt sid_opt pos_opt fis (fac :: facs) accu ais
+          loop name_opt sid_opt pos_opt z_opt
+            fis (fac :: facs) accu ais
         end in
 
-  loop None None None [] [] [] ais
+  loop None None None None [] [] [] ais
 ;;
 
 let deep_annotation_default annotation_default =
