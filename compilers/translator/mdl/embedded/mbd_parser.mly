@@ -63,6 +63,7 @@ let mk_unary_application op e1 = E_unary (op, e1);;
 
 /* Keywords */
 %token DOT
+%token SEMI
 
 /* Precedences and associativities. */
 
@@ -102,9 +103,14 @@ let mk_unary_application op e1 = E_unary (op, e1);;
 %nonassoc RBRACKET
 %nonassoc LBRACKET
 
-%start expr
-%type <Mbd_ast.expression> expr
+%start expression
+%type <Mbd_ast.expression> expression
 %%
+
+expression:
+  | expr { $1 }
+  | expr SEMI { $1 }
+;
 
 expr:
   | FLOAT

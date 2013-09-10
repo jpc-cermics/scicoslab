@@ -25,6 +25,7 @@ type token =
   | LBRACKET
   | RBRACKET
   | DOT
+  | SEMI
 
-val expr :
+val expression :
   (Lexing.lexbuf  -> token) -> Lexing.lexbuf -> Mbd_ast.expression

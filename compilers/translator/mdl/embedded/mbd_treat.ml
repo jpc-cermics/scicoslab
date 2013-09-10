@@ -47,7 +47,7 @@ let config = ref mbd_config;;
 let set_debug () = config := debug_config;;
 
 let parse lexbuf =
-  Mbd_parser.expr Mbd_lexer.token lexbuf
+  Mbd_parser.expression Mbd_lexer.token lexbuf
 ;;
 
 let parse_file fname =

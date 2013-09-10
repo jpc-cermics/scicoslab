@@ -208,6 +208,7 @@ rule token = parse
   | '[' { LBRACKET }
   | ']' { RBRACKET }
   | ',' { COMMA }
+  | ';' { SEMI }
   | '.' { DOT }
   | eof { EOF }
   | _
