@@ -1,16 +1,16 @@
-######################################################################
-#                                                                    #
-#                           ScicosLab                                #
-#                                                                    #
-#          Pierre Weis, INRIA Rocquencourt                           #
-#                                                                    #
-#  Copyright 2010-2011,                                              #
-#  Institut National de Recherche en Informatique et en Automatique. #
-#  All rights reserved.                                              #
-#                                                                    #
-#  This file is distributed under the terms of the Q Public License. #
-#                                                                    #
-######################################################################
+#######################################################################
+#                                                                     #
+#                           Simport                                   #
+#                                                                     #
+#          Pierre Weis, INRIA Rocquencourt                            #
+#                                                                     #
+#  Copyright 2010-2013,                                               #
+#  Institut National de Recherche en Informatique et en Automatique.  #
+#  All rights reserved.                                               #
+#                                                                     #
+#  This file is distributed under the terms of the BSD License.       #
+#                                                                     #
+#######################################################################
 
 # $Id$
 
@@ -30,7 +30,7 @@ default:
 	echo "** please refrain from using this file!           **";
 	echo "****************************************************";
 
-bannerize_local:
+bannerize_local: banner
 	for file in $(LOCAL_FILES_TO_BANNERIZE); do\
 	  $(BH) -bf banner -bft make $$file;\
 	  IER=$$? &&\
@@ -42,3 +42,5 @@ bannerize_local:
 
 bannerize: bannerize_local
 
+banner: banner.in
+	$(HTMLC) -f $< -o $@
