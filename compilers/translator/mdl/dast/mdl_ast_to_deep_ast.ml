@@ -949,6 +949,14 @@ let deep_block_parameter_defaults
   }
 ;;
 
+let default_deep_block_parameter_defaults bl_type =
+  deep_block_parameter_defaults
+    {
+      block_type = bl_type;
+      parameter_defaults = [];
+    }
+;;
+
 let deep_line_defaults lfits =
   let fits = List.map (function Line_font_item fit -> fit) lfits in
   deep_font_of_font_items fits

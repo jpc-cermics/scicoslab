@@ -359,9 +359,11 @@ let inherit_deep_bindings
       List.find (fun bpd -> bpd.deep_block_type = deep_block_type) bpds
     with
     | Not_found ->
-      explicit_error (
+      Say.warning (
         Printf.sprintf "defaults for block type %s not found"
-          (Mdl_block_types_print.string_of_block_type deep_block_type)) in
+          (Mdl_block_types_print.string_of_block_type deep_block_type));
+      Mdl_ast_to_deep_ast.default_deep_block_parameter_defaults
+        deep_block_type in
   let deep_bindings_table =
     binding_table_of_list deep_bindings in
   let deep_defaults_table =
@@ -1041,8 +1043,9 @@ let explicit_model_configuration body_kind deep_model_configuration_section =
               conf_id = id)
            sections with
        | Not_found ->
-        explicit_error
-          (Printf.sprintf "configuration set section number %d not found." id))
+         explicit_error (Printf.sprintf
+           "configuration set section number %d not found."
+           id))
     | None ->
       match sections with
       | c :: _ -> Some c

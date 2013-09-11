@@ -24,7 +24,7 @@ let read_mdl_file fname =
   | Explicit_model explicit_model ->
     Explicit_model (split_model explicit_model)
   | Explicit_library explicit_model ->
-    Explicit_model (split_model explicit_model)
+    Explicit_model (split_library explicit_model)
   | Explicit_interface _explicit_interface_table as intf -> intf
 ;;
 

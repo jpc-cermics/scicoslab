@@ -25,6 +25,11 @@ val split_model :
   Mdl_implementation_explicit_ast.explicit_model
 ;;
 
+val split_library :
+  Mdl_implementation_explicit_ast.explicit_model ->
+  Mdl_implementation_explicit_ast.explicit_model
+;;
+
 (*
  Local Variables:
   compile-command: "cd ..; make"
