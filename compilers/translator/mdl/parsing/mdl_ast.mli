@@ -95,9 +95,9 @@ type model_values = model_value list
 and model_value =
   | Value_simple of simple_value
   | Value_ident of ident
-  | Value_bindings of bindings
   | Value_vector of simple_values
   | Value_matrix of model_values
+  | Value_bindings of bindings
 
 and bindings = binding list
 and binding = model_value Binding.ident_binding
@@ -256,13 +256,13 @@ and dimension = simple_value
 and array_items = array_item list
 and array_item =
   | Array_name of array_name
-  | Array_binding of binding
-  | Array_vendor_binding of vendor_binding
-  | Array_vendor_configset of vendor_name * vendor_items
   | Array_sub_array of array_description
   | Array_custom_property of array_custom_property
   | Array_matstruct of matstruct_items
   | Array_object of object_description
+  | Array_vendor_binding of vendor_binding
+  | Array_vendor_configset of vendor_name * vendor_items
+  | Array_binding of binding
 
 and vendor_binding = {
   vendor_name : vendor_name;
@@ -310,12 +310,12 @@ and object_description = {
 
 and object_items = object_item list
 and object_item =
-  | Object_item of object_description
-  | Object_vendor_binding of vendor_item
-  | Object_binding of binding
-  | Object_array of array_description
   | Object_type of object_type
   | Object_name of object_name
+  | Object_vendor_binding of vendor_item
+  | Object_array of array_description
+  | Object_item of object_description
+  | Object_binding of binding
 ;;
 
 type blocks = block list
@@ -334,14 +334,12 @@ and block_item =
   | Block_tag of simple_value
   | Block_sid of block_sid
   | Block_state of simple_value
-  | Block_binding of binding
   | Block_array of array_description
   | Block_object of object_description
   | Block_system of system_section
   | Block_zorder of zorder
   | Block_default of block_default
-
-and block_ports_description = naturals
+  | Block_binding of binding
 
 and block_port = {
   port_number : natural;
@@ -353,9 +351,11 @@ and port_name = name option
 
 and port_bindings = port_binding list
 and port_binding =
-  | Port_binding of binding
-  | Port_vendor_binding of vendor_binding
   | Port_array of array_description
+  | Port_vendor_binding of vendor_binding
+  | Port_binding of binding
+
+and block_ports_description = naturals
 
 and system_section = {
   system_name : system_name;
@@ -365,7 +365,6 @@ and system_section = {
   system_lines : lines;
   system_annotations : annotations;
 }
-
 and location = naturals
 ;;
 
@@ -387,9 +386,9 @@ type model_section = {
 and configuration_set_parameters = configuration_set_parameter list
 and configuration_set_parameter =
   | Configuration_graphical_interface of graphical_interface_items
-  | Configuration_binding of simple_binding
-  | Configuration_vendor_binding of vendor_binding
   | Configuration_object of object_description
+  | Configuration_vendor_binding of vendor_binding
+  | Configuration_binding of simple_binding
 
 and graphical_interface_items = graphical_interface_item list
 and graphical_interface_item =
@@ -459,10 +458,10 @@ and stateflow_section_item =
 
 and stateflow_items = stateflow_item list
 and stateflow_item =
-  | Stateflow_binding of binding
   | Stateflow_trigger of ident
   | Stateflow_chart_ref of natural
   | Stateflow_machine_ref of simple_value
+  | Stateflow_binding of binding
 ;;
 
 type block_interface_parameters = block_interface_parameter list

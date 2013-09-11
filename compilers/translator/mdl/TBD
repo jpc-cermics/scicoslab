@@ -287,7 +287,7 @@ orphan. Otherwise, fail.
 -> Libraries and old version (4.0) of simulink files.
 -> Done
 
-3) Block atomic should be treated: only super-blocks may be qualifies as
+3) Block atomic should be treated: only super-blocks may be qualified as
 atomic. Hence, only sub-systems may have this binding set. So we should add
 the corresponding instruction to the code of the sub-system.
 
