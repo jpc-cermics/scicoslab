@@ -285,6 +285,7 @@ VII More development
 parameters default. Emit a warning and continue if the block is really
 orphan. Otherwise, fail.
 -> Libraries and old version (4.0) of simulink files.
+-> Done
 
 3) Block atomic should be treated: only super-blocks may be qualifies as
 atomic. Hence, only sub-systems may have this binding set. So we should add
@@ -298,4 +299,3 @@ be found automatically by simport.
 6) Matlab parser should correctly count lines.
 
 7) Decide when the simport development ends!
-
