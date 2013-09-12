@@ -152,7 +152,7 @@ type deep_block_default =
   | Deep_block_orientation of deep_orientation
   | Deep_block_rotation of deep_rotation
   | Deep_block_show_name of bool
-  | Deep_block_treat_as_atomic_unit of bool
+  | Deep_block_treat_as_atomic_unit of bool option
   | Deep_block_ports of deep_ports
   | Deep_block_ports_description of deep_ports_description
   | Deep_block_font_and_color of deep_font_and_color
