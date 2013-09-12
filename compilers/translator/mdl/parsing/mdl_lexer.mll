@@ -120,6 +120,7 @@ List.iter
     "M-S-Function", M_S_Function;
     "MATLABFcn", MATLABFcn;
     "MagnitudeAngleToComplex", MagnitudeAngleToComplex;
+    "ManualSwitch", ManualSwitch;
     "Math", Math;
     "Memory", Memory;
     "Merge", Merge;

@@ -82,6 +82,7 @@ type block_type =
    | LookupNDDirect
    | MATLABFcn
    | MagnitudeAngleToComplex
+   | ManualSwitch
    | Math
    | Memory
    | Merge

@@ -537,6 +537,7 @@ let scicos_block_type_for = function
        M_S_Function | MATLABFcn |
 
        MagnitudeAngleToComplex |
+       ManualSwitch |
        Memory | ModelReference |
 
        PMComponent | PMIOPort |

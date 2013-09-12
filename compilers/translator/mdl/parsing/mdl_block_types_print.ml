@@ -88,6 +88,7 @@ let string_of_block_type = function
   | LookupNDDirect -> "LookupNDDirect"
   | MATLABFcn -> "MATLABFcn"
   | MagnitudeAngleToComplex -> "MagnitudeAngleToComplex"
+  | ManualSwitch -> "ManualSwitch"
   | Math -> "Math"
   | Memory -> "Memory"
   | Merge -> "Merge"
