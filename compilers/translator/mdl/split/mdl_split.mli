@@ -20,14 +20,9 @@
 val split_block_type : Mdl_basics_explicit_ast.explicit_block_type
 ;;
 
-val split_model :
-  Mdl_implementation_explicit_ast.explicit_model ->
-  Mdl_implementation_explicit_ast.explicit_model
-;;
-
-val split_library :
-  Mdl_implementation_explicit_ast.explicit_model ->
-  Mdl_implementation_explicit_ast.explicit_model
+val split_explicit_ast :
+  Mdl_explicit_ast.explicit_mdl_file ->
+  Mdl_explicit_ast.explicit_mdl_file
 ;;
 
 (*

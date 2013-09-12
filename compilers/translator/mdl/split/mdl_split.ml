@@ -69,7 +69,7 @@ let get_split_gen split_block_name n =
     explicit_block_position = dummy_position;
     explicit_block_rotation = 0;
     explicit_block_show_name = false;
-    explicit_block_as_atomic_unit = false;
+    explicit_block_treat_as_atomic_unit = None;
   } in
 
   let split_block_optional_graphical = {
@@ -395,15 +395,17 @@ let split_inport_shadow lines blocks =
    | (Explicit_block_reference _explicit_block_reference as blk) :: blks ->
      loop (blk :: accu_blks) lines blks
    | (Explicit_block_regular _ as blk) :: blks ->
-      loop (blk :: accu_blks) lines blks in
+     loop (blk :: accu_blks) lines blks in
 
   loop [] lines blocks
 ;;
 
-let force_strip_orphan_block lines blks =
+let strip_all_orphan_block lines blks =
+
   let get_block_name = function
     | Explicit_block_reference r -> r.explicit_block_ref_name
     | Explicit_block_regular r -> r.explicit_block_reg_name in
+
   let exists_line blk =
     let all_names =
       let get_explicit_line_body = function
@@ -414,37 +416,36 @@ let force_strip_orphan_block lines blks =
             explicit_line_source = els;
             explicit_line_destination = None;
             _;
-          } -> [els.connector_block]
-          (* } -> [els.connector_block] *)
+          } -> [ els.connector_block; ]
         | {
             explicit_line_source = els;
             explicit_line_destination = Some eld;
             _;
-          }  -> [els.connector_block; eld.connector_block] in
+          }  -> [ els.connector_block; eld.connector_block; ] in
         List.flatten (
           List.map
             (fun x -> get_connected_blocks (get_explicit_line_body x))
             lines) in
-      List.mem (get_block_name blk) all_names in
+    List.mem (get_block_name blk) all_names in
+
   let rec loop accu = function
     | [] -> List.rev accu
     | blk :: blks ->
-        if exists_line blk then
-          loop (blk :: accu) blks
-        else begin
-          split_warning (Printf.sprintf
-                           "Stripping block %s."
-                           (get_block_name blk));
-          loop accu blks
-        end in
-    loop [] blks
+      if exists_line blk then loop (blk :: accu) blks else
+      begin
+        split_warning (Printf.sprintf
+          "Stripping block %s."
+          (get_block_name blk));
+        loop accu blks
+      end in
+  loop [] blks
 ;;
 
 (* If there is only one block, we don't have to strip it, *)
 (* it's normal to be orphan                               *)
-let strip_orphan_block lines = function
-  | [blk] -> [blk]
-  | blks -> force_strip_orphan_block lines blks
+let strip_orphan_blocks lines = function
+  | [ _blk ] as blocks -> blocks
+  | blks -> strip_all_orphan_block lines blks
 ;;
 
 let rec split_explicit_system body_kind = function
@@ -458,12 +459,12 @@ let rec split_explicit_system body_kind = function
     } as explicit_system ->
 
     let lines, blocks = split_lines explicit_lines explicit_blocks in
-    let stripper =
-      match body_kind with
-        | Model -> strip_orphan_block lines
-        | Library -> (fun x -> x) in
-    let blocks = stripper blocks in
     let lines, blocks = split_inport_shadow lines blocks in
+
+    let blocks =
+      match body_kind with
+      | Model -> strip_orphan_blocks lines blocks
+      | Library -> blocks in
 
     let blocks =
 
@@ -510,7 +511,8 @@ let rec split_explicit_system body_kind = function
     }
 ;;
 
-let split_model_body body_kind = function
+let split_explicit_model_body body_kind explicit_model_body =
+  match explicit_model_body with
   | {
       explicit_model_name = _model_name;
       explicit_model_configuration = _explicit_model_configuration;
@@ -523,7 +525,7 @@ let split_model_body body_kind = function
     }
 ;;
 
-let split_model_or_library body_kind = function
+let split_explicit_model body_kind = function
  | {
      explicit_model_body = explicit_model_body;
      explicit_matdata = _matdata_records;
@@ -531,12 +533,17 @@ let split_model_or_library body_kind = function
    } as model ->
    {
      model with
-     explicit_model_body = split_model_body body_kind explicit_model_body;
+     explicit_model_body = split_explicit_model_body body_kind explicit_model_body;
    }
 ;;
 
-let split_model = split_model_or_library Model;;
-let split_library = split_model_or_library Library;;
+let split_explicit_ast = function
+  | Mdl_explicit_ast.Explicit_model explicit_model ->
+    Mdl_explicit_ast.Explicit_model (split_explicit_model Model explicit_model)
+  | Mdl_explicit_ast.Explicit_library explicit_model ->
+    Mdl_explicit_ast.Explicit_model (split_explicit_model Library explicit_model)
+  | Mdl_explicit_ast.Explicit_interface _explicit_interface_table as intf -> intf
+;;
 
 (*
  Local Variables:
