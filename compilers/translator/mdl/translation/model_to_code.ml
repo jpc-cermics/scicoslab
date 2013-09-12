@@ -561,12 +561,14 @@ let rec compile_blocks table system_location index system_funs blocks =
 
           let code_graphics =
             let ebg = explicit_block_bindings.explicit_block_graphical in
-            let add_as_atomic_unit_instruction code =
-              let as_atomic_unit = ebg.explicit_block_as_atomic_unit in
-              if as_atomic_unit
-              then Set_super_block_atomic_property (block_id, as_atomic_unit) :: code
-              else code in
-            add_as_atomic_unit_instruction (compile_graphics height ebg block_id genr_info) in
+
+            let add_treat_as_atomic_unit_instruction code =
+              let treat_as_atomic_unit = ebg.explicit_block_treat_as_atomic_unit in
+              match treat_as_atomic_unit with
+              | None -> code
+              | Some taau -> Set_super_block_atomic_property (block_id, taau) :: code in
+
+            add_treat_as_atomic_unit_instruction (compile_graphics height ebg block_id genr_info) in
 
           let index, sub_system_function_ident, funs =
             compile_sub_system index funs sub_system in
