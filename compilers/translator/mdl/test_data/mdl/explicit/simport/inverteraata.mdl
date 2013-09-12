@@ -1,0 +1,7820 @@
+Model {
+  Name			  "inverteraata"
+  Version		  6.0
+  GraphicalInterface {
+    NumRootInports	    0
+    NumRootOutports	    0
+    ParameterArgumentNames  ""
+    ComputedModelVersion    "1.39"
+    NumModelReferences	    0
+    NumTestPointedSignals   0
+  }
+  SavedCharacterEncoding  "ibm-5348_P100-1997"
+  SaveDefaultBlockParams  on
+  SampleTimeColors	  off
+  LibraryLinkDisplay	  "none"
+  WideLines		  off
+  ShowLineDimensions	  off
+  ShowPortDataTypes	  off
+  ShowLoopsOnError	  on
+  IgnoreBidirectionalLines off
+  ShowStorageClass	  off
+  ShowTestPointIcons	  on
+  ShowViewerIcons	  on
+  SortedOrder		  off
+  ExecutionContextIcon	  off
+  ShowLinearizationAnnotations on
+  RecordCoverage	  off
+  CovPath		  "/"
+  CovSaveName		  "covdata"
+  CovMetricSettings	  "dw"
+  CovNameIncrementing	  off
+  CovHtmlReporting	  on
+  covSaveCumulativeToWorkspaceVar on
+  CovSaveSingleToWorkspaceVar on
+  CovCumulativeVarName	  "covCumulativeData"
+  CovCumulativeReport	  off
+  CovReportOnPause	  on
+  ScopeRefreshTime	  0.035000
+  OverrideScopeRefreshTime on
+  DisableAllScopes	  off
+  DataTypeOverride	  "UseLocalSettings"
+  MinMaxOverflowLogging	  "UseLocalSettings"
+  MinMaxOverflowArchiveMode "Overwrite"
+  BlockNameDataTip	  off
+  BlockParametersDataTip  off
+  BlockDescriptionStringDataTip	off
+  ToolBar		  on
+  StatusBar		  on
+  BrowserShowLibraryLinks off
+  BrowserLookUnderMasks	  off
+  Created		  "Sat Oct 02 16:13:19 2004"
+  Creator		  "sandip"
+  UpdateHistory		  "UpdateHistoryNever"
+  ModifiedByFormat	  "%<Auto>"
+  LastModifiedBy	  "landge"
+  ModifiedDateFormat	  "%<Auto>"
+  LastModifiedDate	  "Sun Sep 18 13:28:03 2005"
+  ModelVersionFormat	  "1.%<AutoIncrement:39>"
+  ConfigurationManager	  "None"
+  LinearizationMsg	  "none"
+  Profile		  off
+  ParamWorkspaceSource	  "MATLABWorkspace"
+  AccelSystemTargetFile	  "accel.tlc"
+  AccelTemplateMakefile	  "accel_default_tmf"
+  AccelMakeCommand	  "make_rtw"
+  TryForcingSFcnDF	  off
+  ExtModeBatchMode	  off
+  ExtModeEnableFloating	  on
+  ExtModeTrigType	  "manual"
+  ExtModeTrigMode	  "normal"
+  ExtModeTrigPort	  "1"
+  ExtModeTrigElement	  "any"
+  ExtModeTrigDuration	  1000
+  ExtModeTrigDurationFloating "auto"
+  ExtModeTrigHoldOff	  0
+  ExtModeTrigDelay	  0
+  ExtModeTrigDirection	  "rising"
+  ExtModeTrigLevel	  0
+  ExtModeArchiveMode	  "off"
+  ExtModeAutoIncOneShot	  off
+  ExtModeIncDirWhenArm	  off
+  ExtModeAddSuffixToVar	  off
+  ExtModeWriteAllDataToWs off
+  ExtModeArmWhenConnect	  on
+  ExtModeSkipDownloadWhenConnect off
+  ExtModeLogAll		  on
+  ExtModeAutoUpdateStatusClock on
+  BufferReuse		  on
+  ProdHWDeviceType	  "32-bit Generic"
+  ShowModelReferenceBlockVersion off
+  ShowModelReferenceBlockIO off
+  Array {
+    Type		    "Handle"
+    Dimension		    1
+    Simulink.ConfigSet {
+      $ObjectID		      1
+      Version		      "1.0.4"
+      Array {
+	Type			"Handle"
+	Dimension		7
+	Simulink.SolverCC {
+	  $ObjectID		  2
+	  Version		  "1.0.4"
+	  StartTime		  "0.0"
+	  StopTime		  "1.5"
+	  AbsTol		  "auto"
+	  FixedStep		  "20e-6"
+	  InitialStep		  "auto"
+	  MaxNumMinSteps	  "-1"
+	  MaxOrder		  5
+	  ExtrapolationOrder	  4
+	  NumberNewtonIterations  1
+	  MaxStep		  "auto"
+	  MinStep		  "auto"
+	  RelTol		  "1e-3"
+	  SolverMode		  "SingleTasking"
+	  Solver		  "ode1"
+	  ZeroCrossControl	  "UseLocalSettings"
+	  PositivePriorityOrder	  off
+	  AutoInsertRateTranBlk	  off
+	  SampleTimeConstraint	  "Unconstrained"
+	  RateTranMode		  "Deterministic"
+	}
+	Simulink.DataIOCC {
+	  $ObjectID		  3
+	  Version		  "1.0.4"
+	  Decimation		  "1"
+	  ExternalInput		  "[t, u]"
+	  FinalStateName	  "xFinal"
+	  InitialState		  "xInitial"
+	  LimitDataPoints	  on
+	  MaxDataPoints		  "1000"
+	  LoadExternalInput	  off
+	  LoadInitialState	  off
+	  SaveFinalState	  off
+	  SaveFormat		  "Array"
+	  SaveOutput		  on
+	  SaveState		  off
+	  SaveTime		  on
+	  StateSaveName		  "xout"
+	  TimeSaveName		  "tout"
+	  OutputSaveName	  "yout"
+	  SignalLoggingName	  "sigsOut"
+	  OutputOption		  "RefineOutputTimes"
+	  OutputTimes		  "[]"
+	  Refine		  "1"
+	}
+	Simulink.OptimizationCC {
+	  $ObjectID		  4
+	  Array {
+	    Type		    "Cell"
+	    Dimension		    5
+	    Cell		    "ZeroExternalMemoryAtStartup"
+	    Cell		    "ZeroInternalMemoryAtStartup"
+	    Cell		    "InitFltsAndDblsToZero"
+	    Cell		    "OptimizeModelRefInitCode"
+	    Cell		    "NoFixptDivByZeroProtection"
+	    PropName		    "DisabledProps"
+	  }
+	  Version		  "1.0.4"
+	  BlockReduction	  on
+	  BooleanDataType	  on
+	  ConditionallyExecuteInputs on
+	  ConditionalExecOptimization "on_for_testing"
+	  InlineParams		  off
+	  InlineInvariantSignals  on
+	  OptimizeBlockIOStorage  on
+	  BufferReuse		  on
+	  EnforceIntegerDowncast  on
+	  ExpressionFolding	  on
+	  FoldNonRolledExpr	  on
+	  LocalBlockOutputs	  on
+	  ParameterPooling	  on
+	  RollThreshold		  5
+	  SystemCodeInlineAuto	  off
+	  StateBitsets		  off
+	  DataBitsets		  off
+	  UseTempVars		  off
+	  ZeroExternalMemoryAtStartup on
+	  ZeroInternalMemoryAtStartup on
+	  InitFltsAndDblsToZero	  on
+	  NoFixptDivByZeroProtection off
+	  OptimizeModelRefInitCode off
+	  LifeSpan		  "inf"
+	}
+	Simulink.DebuggingCC {
+	  $ObjectID		  5
+	  Version		  "1.0.4"
+	  ConsistencyChecking	  "none"
+	  ArrayBoundsChecking	  "none"
+	  AlgebraicLoopMsg	  "warning"
+	  ArtificialAlgebraicLoopMsg "warning"
+	  CheckSSInitialOutputMsg on
+	  CheckExecutionContextPreStartOutputMsg off
+	  CheckExecutionContextRuntimeOutputMsg	off
+	  SignalResolutionControl "TryResolveAllWithWarning"
+	  BlockPriorityViolationMsg "warning"
+	  MinStepSizeMsg	  "warning"
+	  SolverPrmCheckMsg	  "none"
+	  InheritedTsInSrcMsg	  "warning"
+	  DiscreteInheritContinuousMsg "warning"
+	  MultiTaskRateTransMsg	  "error"
+	  SingleTaskRateTransMsg  "none"
+	  TasksWithSamePriorityMsg "warning"
+	  CheckMatrixSingularityMsg "none"
+	  IntegerOverflowMsg	  "warning"
+	  Int32ToFloatConvMsg	  "warning"
+	  ParameterDowncastMsg	  "error"
+	  ParameterOverflowMsg	  "error"
+	  ParameterPrecisionLossMsg "warning"
+	  UnderSpecifiedDataTypeMsg "none"
+	  UnnecessaryDatatypeConvMsg "none"
+	  VectorMatrixConversionMsg "none"
+	  InvalidFcnCallConnMsg	  "error"
+	  SignalLabelMismatchMsg  "none"
+	  UnconnectedInputMsg	  "warning"
+	  UnconnectedOutputMsg	  "warning"
+	  UnconnectedLineMsg	  "warning"
+	  SFcnCompatibilityMsg	  "none"
+	  UniqueDataStoreMsg	  "none"
+	  RootOutportRequireBusObject "warning"
+	  AssertControl		  "UseLocalSettings"
+	  EnableOverflowDetection off
+	  ModelReferenceIOMsg	  "none"
+	  ModelReferenceVersionMismatchMessage "none"
+	  ModelReferenceIOMismatchMessage "none"
+	  ModelReferenceCSMismatchMessage "none"
+	  ModelReferenceSimTargetVerbose off
+	  UnknownTsInhSupMsg	  "warning"
+	  ModelReferenceDataLoggingMessage "warning"
+	  ModelReferenceSymbolNameMessage "warning"
+	}
+	Simulink.HardwareCC {
+	  $ObjectID		  6
+	  Version		  "1.0.4"
+	  ProdBitPerChar	  8
+	  ProdBitPerShort	  16
+	  ProdBitPerInt		  32
+	  ProdBitPerLong	  32
+	  ProdIntDivRoundTo	  "Undefined"
+	  ProdEndianess		  "Unspecified"
+	  ProdWordSize		  32
+	  ProdShiftRightIntArith  on
+	  ProdHWDeviceType	  "32-bit Generic"
+	  TargetBitPerChar	  8
+	  TargetBitPerShort	  16
+	  TargetBitPerInt	  32
+	  TargetBitPerLong	  32
+	  TargetShiftRightIntArith on
+	  TargetIntDivRoundTo	  "Undefined"
+	  TargetEndianess	  "Unspecified"
+	  TargetWordSize	  32
+	  TargetTypeEmulationWarnSuppressLevel 0
+	  TargetPreprocMaxBitsSint 32
+	  TargetPreprocMaxBitsUint 32
+	  TargetHWDeviceType	  "Specified"
+	  TargetUnknown		  on
+	  ProdEqTarget		  on
+	}
+	Simulink.ModelReferenceCC {
+	  $ObjectID		  7
+	  Version		  "1.0.4"
+	  UpdateModelReferenceTargets "IfOutOfDateOrStructuralChange"
+	  CheckModelReferenceTargetMessage "error"
+	  ModelReferenceNumInstancesAllowed "Multi"
+	  ModelReferencePassRootInputsByReference on
+	  ModelReferenceMinAlgLoopOccurrences off
+	}
+	Simulink.RTWCC {
+	  $BackupClass		  "Simulink.RTWCC"
+	  $ObjectID		  8
+	  Array {
+	    Type		    "Cell"
+	    Dimension		    1
+	    Cell		    "IncludeHyperlinkInReport"
+	    PropName		    "DisabledProps"
+	  }
+	  Version		  "1.0.4"
+	  SystemTargetFile	  "grt.tlc"
+	  GenCodeOnly		  off
+	  MakeCommand		  "make_rtw"
+	  TemplateMakefile	  "grt_default_tmf"
+	  GenerateReport	  off
+	  SaveLog		  off
+	  RTWVerbose		  on
+	  RetainRTWFile		  off
+	  ProfileTLC		  off
+	  TLCDebug		  off
+	  TLCCoverage		  off
+	  TLCAssert		  off
+	  ProcessScriptMode	  "Default"
+	  ConfigurationMode	  "Optimized"
+	  ConfigAtBuild		  off
+	  IncludeHyperlinkInReport off
+	  LaunchReport		  off
+	  Array {
+	    Type		    "Handle"
+	    Dimension		    2
+	    Simulink.CodeAppCC {
+	      $ObjectID		      9
+	      Array {
+		Type			"Cell"
+		Dimension		9
+		Cell			"IgnoreCustomStorageClasses"
+		Cell			"InsertBlockDesc"
+		Cell			"SFDataObjDesc"
+		Cell			"SimulinkDataObjDesc"
+		Cell			"DefineNamingRule"
+		Cell			"SignalNamingRule"
+		Cell			"ParamNamingRule"
+		Cell			"InlinedPrmAccess"
+		Cell			"CustomSymbolStr"
+		PropName		"DisabledProps"
+	      }
+	      Version		      "1.0.4"
+	      ForceParamTrailComments off
+	      GenerateComments	      on
+	      IgnoreCustomStorageClasses on
+	      IncHierarchyInIds	      off
+	      MaxIdLength	      31
+	      PreserveName	      off
+	      PreserveNameWithParent  off
+	      ShowEliminatedStatement off
+	      IncAutoGenComments      off
+	      SimulinkDataObjDesc     off
+	      SFDataObjDesc	      off
+	      IncDataTypeInIds	      off
+	      PrefixModelToSubsysFcnNames on
+	      CustomSymbolStr	      "$R$N$M"
+	      MangleLength	      1
+	      DefineNamingRule	      "None"
+	      ParamNamingRule	      "None"
+	      SignalNamingRule	      "None"
+	      InsertBlockDesc	      off
+	      SimulinkBlockComments   on
+	      EnableCustomComments    off
+	      InlinedPrmAccess	      "Literals"
+	      ReqsInCode	      off
+	    }
+	    Simulink.GRTTargetCC {
+	      $BackupClass	      "Simulink.TargetCC"
+	      $ObjectID		      10
+	      Array {
+		Type			"Cell"
+		Dimension		12
+		Cell			"IncludeMdlTerminateFcn"
+		Cell			"CombineOutputUpdateFcns"
+		Cell			"SuppressErrorStatus"
+		Cell			"ERTCustomFileBanners"
+		Cell			"GenerateSampleERTMain"
+		Cell			"MultiInstanceERTCode"
+		Cell			"PurelyIntegerCode"
+		Cell			"SupportNonFinite"
+		Cell			"SupportComplex"
+		Cell			"SupportAbsoluteTime"
+		Cell			"SupportContinuousTime"
+		Cell			"SupportNonInlinedSFcns"
+		PropName		"DisabledProps"
+	      }
+	      Version		      "1.0.4"
+	      TargetFcnLib	      "ansi_tfl_tmw.mat"
+	      GenFloatMathFcnCalls    "ANSI_C"
+	      UtilityFuncGeneration   "Auto"
+	      GenerateFullHeader      on
+	      GenerateSampleERTMain   off
+	      IsPILTarget	      off
+	      ModelReferenceCompliant on
+	      IncludeMdlTerminateFcn  on
+	      CombineOutputUpdateFcns off
+	      SuppressErrorStatus     off
+	      IncludeFileDelimiter    "Auto"
+	      ERTCustomFileBanners    off
+	      SupportAbsoluteTime     on
+	      LogVarNameModifier      "rt_"
+	      MatFileLogging	      on
+	      MultiInstanceERTCode    off
+	      SupportNonFinite	      on
+	      SupportComplex	      on
+	      PurelyIntegerCode	      off
+	      SupportContinuousTime   on
+	      SupportNonInlinedSFcns  on
+	      ExtMode		      off
+	      ExtModeStaticAlloc      off
+	      ExtModeTesting	      off
+	      ExtModeStaticAllocSize  1000000
+	      ExtModeTransport	      0
+	      ExtModeMexFile	      "ext_comm"
+	      RTWCAPISignals	      off
+	      RTWCAPIParams	      off
+	      RTWCAPIStates	      off
+	      GenerateASAP2	      off
+	    }
+	    PropName		    "Components"
+	  }
+	}
+	PropName		"Components"
+      }
+      Name		      "Configuration"
+      SimulationMode	      "normal"
+      CurrentDlgPage	      "Solver"
+    }
+    PropName		    "ConfigurationSets"
+  }
+  Simulink.ConfigSet {
+    $PropName		    "ActiveConfigurationSet"
+    $ObjectID		    1
+  }
+  BlockDefaults {
+    Orientation		    "right"
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    NamePlacement	    "normal"
+    FontName		    "Helvetica"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+    ShowName		    on
+  }
+  BlockParameterDefaults {
+    Block {
+      BlockType		      Abs
+      SaturateOnIntegerOverflow	on
+      ZeroCross		      on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Clock
+      DisplayTime	      off
+    }
+    Block {
+      BlockType		      Constant
+      Value		      "1"
+      VectorParams1D	      on
+      OutDataTypeMode	      "Inherit from 'Constant value'"
+      OutDataType	      "sfix(16)"
+      ConRadixGroup	      "Use specified scaling"
+      OutScaling	      "2^0"
+      SampleTime	      "inf"
+    }
+    Block {
+      BlockType		      DataTypeConversion
+      OutDataTypeMode	      "Inherit via back propagation"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+      LockScale		      off
+      ConvertRealWorld	      "Real World Value (RWV)"
+      RndMeth		      "Zero"
+      SaturateOnIntegerOverflow	on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Demux
+      Outputs		      "4"
+      DisplayOption	      "none"
+      BusSelectionMode	      off
+    }
+    Block {
+      BlockType		      Derivative
+      LinearizePole	      "inf"
+    }
+    Block {
+      BlockType		      Display
+      Format		      "short"
+      Decimation	      "10"
+      Floating		      off
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      From
+      IconDisplay	      "Tag"
+    }
+    Block {
+      BlockType		      Fcn
+      Expr		      "sin(u[1])"
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Gain
+      Gain		      "1"
+      Multiplication	      "Element-wise(K.*u)"
+      ParameterDataTypeMode   "Same as input"
+      ParameterDataType	      "sfix(16)"
+      ParameterScalingMode    "Best Precision: Matrix-wise"
+      ParameterScaling	      "2^0"
+      OutDataTypeMode	      "Same as input"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Goto
+      IconDisplay	      "Tag"
+    }
+    Block {
+      BlockType		      SignalConversion
+      OverrideOpt	      off
+    }
+    Block {
+      BlockType		      Inport
+      BusObject		      "BusObject"
+      BusOutputAsStruct	      off
+      PortDimensions	      "-1"
+      SampleTime	      "-1"
+      DataType		      "auto"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+      SignalType	      "auto"
+      SamplingMode	      "auto"
+      Interpolate	      on
+    }
+    Block {
+      BlockType		      Integrator
+      ExternalReset	      "none"
+      InitialConditionSource  "internal"
+      InitialCondition	      "0"
+      LimitOutput	      off
+      UpperSaturationLimit    "inf"
+      LowerSaturationLimit    "-inf"
+      ShowSaturationPort      off
+      ShowStatePort	      off
+      AbsoluteTolerance	      "auto"
+      ZeroCross		      on
+    }
+    Block {
+      BlockType		      Lookup
+      InputValues	      "[-4:5]"
+      OutputValues	      " rand(1,10)-0.5"
+      LookUpMeth	      "Interpolation-Extrapolation"
+      OutDataTypeMode	      "Same as input"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      SampleTime	      "-1"
+      LUTDesignTableMode      "Redesign Table"
+      LUTDesignDataSource     "Block Dialog"
+      LUTDesignFunctionName   "sqrt(x)"
+      LUTDesignUseExistingBP  on
+      LUTDesignRelError	      "0.01"
+      LUTDesignAbsError	      "1e-6"
+    }
+    Block {
+      BlockType		      Math
+      Operator		      "exp"
+      OutputSignalType	      "auto"
+      SampleTime	      "-1"
+      OutDataTypeMode	      "Same as first input"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+    }
+    Block {
+      BlockType		      MinMax
+      Function		      "min"
+      Inputs		      "1"
+      InputSameDT	      on
+      OutDataTypeMode	      "Inherit via internal rule"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      ZeroCross		      on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Mux
+      Inputs		      "4"
+      DisplayOption	      "none"
+      BusObject		      "BusObject"
+      NonVirtualBus	      off
+    }
+    Block {
+      BlockType		      Outport
+      Port		      "1"
+      BusObject		      "BusObject"
+      BusOutputAsStruct	      off
+      PortDimensions	      "-1"
+      SampleTime	      "-1"
+      DataType		      "auto"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+      SignalType	      "auto"
+      SamplingMode	      "auto"
+      OutputWhenDisabled      "held"
+      InitialOutput	      "[]"
+    }
+    Block {
+      BlockType		      Product
+      Inputs		      "2"
+      Multiplication	      "Element-wise(.*)"
+      InputSameDT	      on
+      OutDataTypeMode	      "Same as first input"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+      LockScale		      off
+      RndMeth		      "Zero"
+      SaturateOnIntegerOverflow	on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Reference
+    }
+    Block {
+      BlockType		      RelationalOperator
+      Operator		      ">="
+      InputSameDT	      on
+      LogicOutDataTypeMode    "Logical (see Configuration Parameters: Optimiza"
+"tion)"
+      LogicDataType	      "uint(8)"
+      ZeroCross		      on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Saturate
+      UpperLimit	      "0.5"
+      LowerLimit	      "-0.5"
+      LinearizeAsGain	      on
+      ZeroCross		      on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Scope
+      Floating		      off
+      ModelBased	      off
+      TickLabels	      "OneTimeTick"
+      ZoomMode		      "on"
+      Grid		      "on"
+      TimeRange		      "auto"
+      YMin		      "-5"
+      YMax		      "5"
+      SaveToWorkspace	      off
+      SaveName		      "ScopeData"
+      LimitDataPoints	      on
+      MaxDataPoints	      "5000"
+      Decimation	      "1"
+      SampleInput	      off
+      SampleTime	      "0"
+    }
+    Block {
+      BlockType		      "S-Function"
+      FunctionName	      "system"
+      PortCounts	      "[]"
+      SFunctionModules	      "''"
+    }
+    Block {
+      BlockType		      Signum
+      ZeroCross		      on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Sin
+      SineType		      "Time based"
+      TimeSource	      "Use simulation time"
+      Amplitude		      "1"
+      Bias		      "0"
+      Frequency		      "1"
+      Phase		      "0"
+      Samples		      "10"
+      Offset		      "0"
+      SampleTime	      "-1"
+      VectorParams1D	      on
+    }
+    Block {
+      BlockType		      Step
+      Time		      "1"
+      Before		      "0"
+      After		      "1"
+      SampleTime	      "-1"
+      VectorParams1D	      on
+      ZeroCross		      on
+    }
+    Block {
+      BlockType		      SubSystem
+      ShowPortLabels	      on
+      Permissions	      "ReadWrite"
+      PermitHierarchicalResolution "All"
+      SystemSampleTime	      "-1"
+      RTWFcnNameOpts	      "Auto"
+      RTWFileNameOpts	      "Auto"
+      SimViewingDevice	      off
+      DataTypeOverride	      "UseLocalSettings"
+      MinMaxOverflowLogging   "UseLocalSettings"
+    }
+    Block {
+      BlockType		      Sum
+      IconShape		      "rectangular"
+      Inputs		      "++"
+      InputSameDT	      on
+      OutDataTypeMode	      "Same as first input"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Switch
+      Criteria		      "u2 >= Threshold"
+      Threshold		      "0"
+      InputSameDT	      on
+      OutDataTypeMode	      "Inherit via internal rule"
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      ZeroCross		      on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Terminator
+    }
+    Block {
+      BlockType		      ToWorkspace
+      VariableName	      "simulink_output"
+      MaxDataPoints	      "1000"
+      Decimation	      "1"
+      SampleTime	      "0"
+      FixptAsFi		      off
+    }
+    Block {
+      BlockType		      TransferFcn
+      Numerator		      "[1]"
+      Denominator	      "[1 2 1]"
+      AbsoluteTolerance	      "auto"
+      Realization	      "auto"
+    }
+    Block {
+      BlockType		      TransportDelay
+      DelayTime		      "1"
+      InitialInput	      "0"
+      BufferSize	      "1024"
+      PadeOrder		      "0"
+      TransDelayFeedthrough   off
+    }
+    Block {
+      BlockType		      Trigonometry
+      Operator		      "sin"
+      OutputSignalType	      "auto"
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      ZeroOrderHold
+      SampleTime	      "1"
+    }
+  }
+  AnnotationDefaults {
+    HorizontalAlignment	    "center"
+    VerticalAlignment	    "middle"
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    FontName		    "Helvetica"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+  }
+  LineDefaults {
+    FontName		    "Helvetica"
+    FontSize		    9
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+  }
+  System {
+    Name		    "inverteraata"
+    Location		    [-2, 50, 1014, 764]
+    Open		    on
+    ModelBrowserVisibility  off
+    ModelBrowserWidth	    200
+    ScreenColor		    "white"
+    PaperOrientation	    "landscape"
+    PaperPositionMode	    "auto"
+    PaperType		    "usletter"
+    PaperUnits		    "inches"
+    ZoomFactor		    "100"
+    ReportName		    "simulink-default.rpt"
+    Block {
+      BlockType		      Clock
+      Name		      "Clock"
+      Position		      [60, 20, 80, 40]
+      ForegroundColor	      "blue"
+      Decimation	      "10"
+    }
+    Block {
+      BlockType		      Clock
+      Name		      "Clock1"
+      Position		      [75, 610, 95, 630]
+      ForegroundColor	      "blue"
+      Decimation	      "10"
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Fourier1"
+      Ports		      [1, 2]
+      Position		      [590, 44, 635, 86]
+      ShowName		      off
+      AncestorBlock	      "powerlib_extras/Measurements/Fourier"
+      TreatAsAtomicUnit	      off
+      MinAlgLoopOccurrences   off
+      RTWSystemCode	      "Auto"
+      MaskType		      "Fourier analyser"
+      MaskDescription	      "The Fourier block performs a Fourier analysis o"
+"f the input signal over a running window of one cycle of the fundamental freq"
+"uency. First and second outputs return respectively the magnitude and phase ("
+"degrees) of the harmonic component specified."
+      MaskHelp		      "web(psbhelp)"
+      MaskPromptString	      "Fundamental frequency f1 (Hz):|Harmonic n (0=DC"
+"; 1=fundamental; 2=2nd harm;  ...) :"
+      MaskStyleString	      "edit,edit"
+      MaskTunableValueString  "on,on"
+      MaskCallbackString      "|"
+      MaskEnableString	      "on,on"
+      MaskVisibilityString    "on,on"
+      MaskToolTipString	      "on,on"
+      MaskVarAliasString      ","
+      MaskVariables	      "f1=@1;n=@2;"
+      MaskInitialization      "  k=2-(n==0);\n"
+      MaskIconFrame	      on
+      MaskIconOpaque	      off
+      MaskIconRotate	      "none"
+      MaskIconUnits	      "autoscale"
+      MaskValueString	      "30|1"
+      MaskTabNameString	      ","
+      System {
+	Name			"Fourier1"
+	Location		[54, 209, 1066, 566]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "signal"
+	  Position		  [85, 125, 105, 145]
+	  Port			  "1"
+	  IconDisplay		  "Port number"
+	  LatchInput		  off
+	}
+	Block {
+	  BlockType		  Display
+	  Name			  "Display"
+	  Ports			  [1]
+	  Position		  [220, 105, 310, 135]
+	  Decimation		  "1"
+	}
+	Block {
+	  BlockType		  Display
+	  Name			  "Display1"
+	  Ports			  [1]
+	  Position		  [840, 55, 930, 85]
+	  Decimation		  "1"
+	}
+	Block {
+	  BlockType		  Fcn
+	  Name			  "Fcn"
+	  Position		  [545, 65, 585, 85]
+	  Expr			  "u^2"
+	}
+	Block {
+	  BlockType		  Fcn
+	  Name			  "Fcn1"
+	  Position		  [545, 155, 585, 175]
+	  Expr			  "u^2"
+	}
+	Block {
+	  BlockType		  Fcn
+	  Name			  "Fcn2"
+	  Position		  [665, 114, 735, 136]
+	  Expr			  "sqrt(u)"
+	}
+	Block {
+	  BlockType		  Fcn
+	  Name			  "Fcn3"
+	  Position		  [620, 234, 795, 266]
+	  Expr			  "180/pi*atan2(u[2],u[1])"
+	}
+	Block {
+	  BlockType		  Gain
+	  Name			  "Gain1"
+	  Position		  [125, 117, 175, 153]
+	  Gain			  "k*f1"
+	}
+	Block {
+	  BlockType		  Integrator
+	  Name			  "Integ2"
+	  Ports			  [1, 1]
+	  Position		  [300, 184, 330, 226]
+	}
+	Block {
+	  BlockType		  Mux
+	  Name			  "Mux"
+	  Ports			  [2, 1]
+	  Position		  [545, 223, 575, 272]
+	  Inputs		  "2"
+	}
+	Block {
+	  BlockType		  Product
+	  Name			  "Product"
+	  Ports			  [2, 1]
+	  Position		  [235, 41, 260, 79]
+	  RndMeth		  "Floor"
+	}
+	Block {
+	  BlockType		  Product
+	  Name			  "Product1"
+	  Ports			  [2, 1]
+	  Position		  [230, 186, 255, 224]
+	  RndMeth		  "Floor"
+	}
+	Block {
+	  BlockType		  Scope
+	  Name			  "Scope"
+	  Ports			  [1]
+	  Position		  [235, 139, 265, 171]
+	  Location		  [188, 365, 512, 604]
+	  Open			  off
+	  NumInputPorts		  "1"
+	  List {
+	    ListType		    AxesTitles
+	    axes1		    "%<SignalLabel>"
+	  }
+	  SaveName		  "ScopeData9"
+	  DataFormat		  "StructureWithTime"
+	}
+	Block {
+	  BlockType		  Scope
+	  Name			  "Scope18"
+	  Ports			  [2]
+	  Position		  [805, 176, 835, 209]
+	  ShowName		  off
+	  Location		  [6, 53, 806, 606]
+	  Open			  off
+	  NumInputPorts		  "2"
+	  ZoomMode		  "xonly"
+	  List {
+	    ListType		    AxesTitles
+	    axes1		    "%<SignalLabel>"
+	    axes2		    "%<SignalLabel>"
+	  }
+	  YMin			  "-0.015~-0.7175"
+	  YMax			  "0.08~-0.675"
+	  SaveName		  "ScopeData11"
+	  DataFormat		  "StructureWithTime"
+	  LimitDataPoints	  off
+	}
+	Block {
+	  BlockType		  Sum
+	  Name			  "Sum"
+	  Ports			  [2, 1]
+	  Position		  [620, 99, 640, 146]
+	}
+	Block {
+	  BlockType		  Sum
+	  Name			  "Sum1"
+	  Ports			  [2, 1]
+	  Position		  [435, 49, 455, 96]
+	  Inputs		  "+-"
+	}
+	Block {
+	  BlockType		  Sum
+	  Name			  "Sum2"
+	  Ports			  [2, 1]
+	  Position		  [435, 194, 455, 241]
+	  Inputs		  "+-"
+	}
+	Block {
+	  BlockType		  TransportDelay
+	  Name			  "T"
+	  Position		  [370, 70, 410, 100]
+	  DelayTime		  "1/f1"
+	  BufferSize		  "2048"
+	}
+	Block {
+	  BlockType		  TransportDelay
+	  Name			  "T1"
+	  Position		  [375, 215, 415, 245]
+	  DelayTime		  "1/f1"
+	  BufferSize		  "2048"
+	}
+	Block {
+	  BlockType		  Sin
+	  Name			  "cos(nwt)"
+	  Ports			  [0, 1]
+	  Position		  [135, 200, 160, 230]
+	  SineType		  "Time based"
+	  Frequency		  "2*pi*n*f1"
+	  Phase			  "pi/2"
+	  SampleTime		  "0"
+	}
+	Block {
+	  BlockType		  Integrator
+	  Name			  "integ1"
+	  Ports			  [1, 1]
+	  Position		  [300, 39, 330, 81]
+	}
+	Block {
+	  BlockType		  Sin
+	  Name			  "sin(nwt)"
+	  Ports			  [0, 1]
+	  Position		  [135, 35, 160, 65]
+	  SineType		  "Time based"
+	  Frequency		  "2*pi*n*f1"
+	  SampleTime		  "0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "magnitude"
+	  Position		  [860, 115, 880, 135]
+	  IconDisplay		  "Port number"
+	  BusOutputAsStruct	  off
+	  InitialOutput		  "0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "angle"
+	  Position		  [860, 240, 880, 260]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	  BusOutputAsStruct	  off
+	  InitialOutput		  "0"
+	}
+	Line {
+	  SrcBlock		  "Fcn2"
+	  SrcPort		  1
+	  Points		  [15, 0]
+	  Branch {
+	    Points		    [35, 0]
+	    Branch {
+	      DstBlock		      "magnitude"
+	      DstPort		      1
+	    }
+	    Branch {
+	      DstBlock		      "Scope18"
+	      DstPort		      1
+	    }
+	  }
+	  Branch {
+	    Points		    [0, -55]
+	    DstBlock		    "Display1"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "Gain1"
+	  SrcPort		  1
+	  Points		  [10, 0]
+	  Branch {
+	    Points		    [0, 60]
+	    DstBlock		    "Product1"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [10, 0; 0, -5]
+	    Branch {
+	      Points		      [0, 25]
+	      DstBlock		      "Scope"
+	      DstPort		      1
+	    }
+	    Branch {
+	      Points		      [0, -10]
+	      Branch {
+		Points			[0, -50]
+		DstBlock		"Product"
+		DstPort			2
+	      }
+	      Branch {
+		DstBlock		"Display"
+		DstPort			1
+	      }
+	    }
+	  }
+	}
+	Line {
+	  SrcBlock		  "signal"
+	  SrcPort		  1
+	  DstBlock		  "Gain1"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Sum1"
+	  SrcPort		  1
+	  Points		  [55, 0]
+	  Branch {
+	    Points		    [0, 160]
+	    DstBlock		    "Mux"
+	    DstPort		    1
+	  }
+	  Branch {
+	    DstBlock		    "Fcn"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "Sum2"
+	  SrcPort		  1
+	  Points		  [35, 0; 0, 0]
+	  Branch {
+	    Points		    [35, 0]
+	    DstBlock		    "Mux"
+	    DstPort		    2
+	  }
+	  Branch {
+	    Points		    [0, -55]
+	    DstBlock		    "Fcn1"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "Integ2"
+	  SrcPort		  1
+	  Points		  [20, 0]
+	  Branch {
+	    Points		    [0, 25]
+	    DstBlock		    "T1"
+	    DstPort		    1
+	  }
+	  Branch {
+	    DstBlock		    "Sum2"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "integ1"
+	  SrcPort		  1
+	  Points		  [20, 0]
+	  Branch {
+	    DstBlock		    "T"
+	    DstPort		    1
+	  }
+	  Branch {
+	    DstBlock		    "Sum1"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "T1"
+	  SrcPort		  1
+	  DstBlock		  "Sum2"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "T"
+	  SrcPort		  1
+	  DstBlock		  "Sum1"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "Product1"
+	  SrcPort		  1
+	  DstBlock		  "Integ2"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Product"
+	  SrcPort		  1
+	  DstBlock		  "integ1"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "cos(nwt)"
+	  SrcPort		  1
+	  DstBlock		  "Product1"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "sin(nwt)"
+	  SrcPort		  1
+	  DstBlock		  "Product"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Fcn3"
+	  SrcPort		  1
+	  Points		  [20, 0]
+	  Branch {
+	    DstBlock		    "angle"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, -25; -30, 0]
+	    DstBlock		    "Scope18"
+	    DstPort		    2
+	  }
+	}
+	Line {
+	  SrcBlock		  "Mux"
+	  SrcPort		  1
+	  DstBlock		  "Fcn3"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Fcn1"
+	  SrcPort		  1
+	  DstBlock		  "Sum"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "Fcn"
+	  SrcPort		  1
+	  DstBlock		  "Sum"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Sum"
+	  SrcPort		  1
+	  DstBlock		  "Fcn2"
+	  DstPort		  1
+	}
+      }
+    }
+    Block {
+      BlockType		      From
+      Name		      "From"
+      Position		      [240, 175, 280, 185]
+      ShowName		      off
+      DialogController	      "Simulink.DDGSource"
+      CloseFcn		      "tagdialog Close"
+      GotoTag		      "phis"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From1"
+      Position		      [285, 277, 320, 293]
+      ForegroundColor	      "lightBlue"
+      ShowName		      off
+      DialogController	      "Simulink.DDGSource"
+      CloseFcn		      "tagdialog Close"
+      GotoTag		      "phids"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From10"
+      Position		      [40, 533, 75, 547]
+      ShowName		      off
+      DialogController	      "Simulink.DDGSource"
+      CloseFcn		      "tagdialog Close"
+      GotoTag		      "T"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From11"
+      Position		      [460, 540, 500, 550]
+      ShowName		      off
+      DialogController	      "Simulink.DDGSource"
+      CloseFcn		      "tagdialog Close"
+      GotoTag		      "phis"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From12"
+      Position		      [375, 540, 415, 550]
+      ShowName		      off
+      DialogController	      "Simulink.DDGSource"
+      CloseFcn		      "tagdialog Close"
+      GotoTag		      "ias"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From2"
+      Position		      [285, 382, 320, 398]
+      ForegroundColor	      "lightBlue"
+      ShowName		      off
+      DialogController	      "Simulink.DDGSource"
+      CloseFcn		      "tagdialog Close"
+      GotoTag		      "phidr"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From3"
+      Position		      [285, 313, 325, 327]
+      ForegroundColor	      "green"
+      ShowName		      off
+      DialogController	      "Simulink.DDGSource"
+      CloseFcn		      "tagdialog Close"
+      GotoTag		      "phiqs"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From4"
+      Position		      [290, 243, 325, 257]
+      ShowName		      off
+      DialogController	      "Simulink.DDGSource"
+      CloseFcn		      "tagdialog Close"
+      GotoTag		      "Te"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From5"
+      Position		      [15, 220, 55, 240]
+      ShowName		      off
+      DialogController	      "Simulink.DDGSource"
+      CloseFcn		      "tagdialog Close"
+      GotoTag		      "wre"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From6"
+      Position		      [40, 472, 75, 488]
+      ShowName		      off
+      DialogController	      "Simulink.DDGSource"
+      CloseFcn		      "tagdialog Close"
+      GotoTag		      "Nr"
+      Port {
+	PortNumber		1
+	Name			"N r"
+	PropagatedSignals	"Nr"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+	ShowSigGenPortName	on
+      }
+    }
+    Block {
+      BlockType		      From
+      Name		      "From7"
+      Position		      [285, 418, 325, 432]
+      ForegroundColor	      "green"
+      ShowName		      off
+      DialogController	      "Simulink.DDGSource"
+      CloseFcn		      "tagdialog Close"
+      GotoTag		      "phiqr"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From8"
+      Position		      [40, 503, 75, 517]
+      ShowName		      off
+      DialogController	      "Simulink.DDGSource"
+      CloseFcn		      "tagdialog Close"
+      GotoTag		      "Te"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From9"
+      Position		      [40, 446, 80, 464]
+      ShowName		      off
+      DialogController	      "Simulink.DDGSource"
+      CloseFcn		      "tagdialog Close"
+      GotoTag		      "T"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto"
+      Position		      [785, 488, 825, 502]
+      ShowName		      off
+      DialogController	      "Simulink.DDGSource"
+      GotoTag		      "phis"
+      TagVisibility	      "local"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto1"
+      Position		      [755, 373, 795, 387]
+      ForegroundColor	      "lightBlue"
+      ShowName		      off
+      DialogController	      "Simulink.DDGSource"
+      GotoTag		      "phids"
+      TagVisibility	      "local"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto2"
+      Position		      [750, 408, 790, 422]
+      ForegroundColor	      "green"
+      ShowName		      off
+      DialogController	      "Simulink.DDGSource"
+      GotoTag		      "phiqs"
+      TagVisibility	      "local"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto3"
+      Position		      [785, 268, 825, 282]
+      ShowName		      off
+      DialogController	      "Simulink.DDGSource"
+      GotoTag		      "Te"
+      TagVisibility	      "local"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto4"
+      Position		      [785, 233, 825, 247]
+      ShowName		      off
+      DialogController	      "Simulink.DDGSource"
+      GotoTag		      "Nr"
+      TagVisibility	      "local"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto5"
+      Position		      [745, 123, 785, 137]
+      ShowName		      off
+      DialogController	      "Simulink.DDGSource"
+      GotoTag		      "ias"
+      TagVisibility	      "local"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto6"
+      Position		      [730, 538, 770, 552]
+      ShowName		      off
+      DialogController	      "Simulink.DDGSource"
+      GotoTag		      "wre"
+      TagVisibility	      "local"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto7"
+      Position		      [80, 163, 120, 177]
+      ShowName		      off
+      DialogController	      "Simulink.DDGSource"
+      GotoTag		      "W"
+      TagVisibility	      "local"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto8"
+      Position		      [500, 506, 535, 524]
+      Orientation	      "left"
+      NamePlacement	      "alternate"
+      ShowName		      off
+      DialogController	      "Simulink.DDGSource"
+      GotoTag		      "T"
+      TagVisibility	      "local"
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Induction\nMachine"
+      Ports		      [4, 13]
+      Position		      [575, 99, 690, 571]
+      DropShadow	      on
+      TreatAsAtomicUnit	      off
+      MinAlgLoopOccurrences   off
+      RTWSystemCode	      "Auto"
+      System {
+	Name			"Induction\nMachine"
+	Location		[2, 74, 1014, 724]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "vsan"
+	  Position		  [15, 143, 45, 157]
+	  Port			  "1"
+	  IconDisplay		  "Port number"
+	  LatchInput		  off
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "vsbn"
+	  Position		  [15, 193, 45, 207]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	  LatchInput		  off
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "vscn"
+	  Position		  [15, 243, 45, 257]
+	  Port			  "3"
+	  IconDisplay		  "Port number"
+	  LatchInput		  off
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "T_load"
+	  Position		  [15, 528, 45, 542]
+	  ForegroundColor	  "red"
+	  Port			  "4"
+	  IconDisplay		  "Port number"
+	  LatchInput		  off
+	}
+	Block {
+	  BlockType		  Goto
+	  Name			  "1"
+	  Position		  [545, 279, 580, 291]
+	  ForegroundColor	  "green"
+	  DialogController	  "Simulink.DDGSource"
+	  GotoTag		  "phiqr"
+	  TagVisibility		  "local"
+	}
+	Block {
+	  BlockType		  Goto
+	  Name			  "2"
+	  Position		  [545, 259, 580, 271]
+	  ForegroundColor	  "lightBlue"
+	  DialogController	  "Simulink.DDGSource"
+	  GotoTag		  "phidr"
+	  TagVisibility		  "local"
+	}
+	Block {
+	  BlockType		  SubSystem
+	  Name			  "2-3 Phase Conv."
+	  Ports			  [2, 3]
+	  Position		  [755, 123, 815, 227]
+	  DropShadow		  on
+	  TreatAsAtomicUnit	  off
+	  MinAlgLoopOccurrences	  off
+	  RTWSystemCode		  "Auto"
+	  MaskIconFrame		  on
+	  MaskIconOpaque	  on
+	  MaskIconRotate	  "none"
+	  MaskIconUnits		  "autoscale"
+	  System {
+	    Name		    "2-3 Phase Conv."
+	    Location		    [361, 195, 832, 495]
+	    Open		    off
+	    ModelBrowserVisibility  off
+	    ModelBrowserWidth	    200
+	    ScreenColor		    "white"
+	    PaperOrientation	    "landscape"
+	    PaperPositionMode	    "auto"
+	    PaperType		    "usletter"
+	    PaperUnits		    "inches"
+	    ZoomFactor		    "100"
+	    Block {
+	      BlockType		      Inport
+	      Name		      "d"
+	      Position		      [90, 113, 120, 127]
+	      ForegroundColor	      "lightBlue"
+	      Port		      "1"
+	      IconDisplay	      "Port number"
+	      LatchInput	      off
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "q"
+	      Position		      [90, 183, 120, 197]
+	      ForegroundColor	      "green"
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	      LatchInput	      off
+	    }
+	    Block {
+	      BlockType		      Demux
+	      Name		      "Demux"
+	      Ports		      [1, 3]
+	      Position		      [310, 136, 315, 174]
+	      BackgroundColor	      "black"
+	      ShowName		      off
+	      Outputs		      "3"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "Matrix\nGain"
+	      Position		      [225, 140, 255, 170]
+	      Gain		      "[1 0; -1/2 sqrt(3)/2; -1/2 -sqrt(3)/2]"
+	      Multiplication	      "Matrix(K*u)"
+	    }
+	    Block {
+	      BlockType		      Mux
+	      Name		      "Mux"
+	      Ports		      [2, 1]
+	      Position		      [170, 136, 175, 174]
+	      ShowName		      off
+	      Inputs		      "2"
+	      DisplayOption	      "bar"
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "a"
+	      Position		      [370, 88, 400, 102]
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "b"
+	      Position		      [370, 148, 400, 162]
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "c"
+	      Position		      [370, 208, 400, 222]
+	      Port		      "3"
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Line {
+	      SrcBlock		      "d"
+	      SrcPort		      1
+	      Points		      [30, 0]
+	      DstBlock		      "Mux"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "q"
+	      SrcPort		      1
+	      Points		      [30, 0]
+	      DstBlock		      "Mux"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Demux"
+	      SrcPort		      1
+	      Points		      [35, 0]
+	      DstBlock		      "a"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Demux"
+	      SrcPort		      2
+	      DstBlock		      "b"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Demux"
+	      SrcPort		      3
+	      Points		      [35, 0]
+	      DstBlock		      "c"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Mux"
+	      SrcPort		      1
+	      DstBlock		      "Matrix\nGain"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Matrix\nGain"
+	      SrcPort		      1
+	      DstBlock		      "Demux"
+	      DstPort		      1
+	    }
+	    Annotation {
+	      Name		      "2 to 3 phase conversion"
+	      Position		      [171, 54]
+	      ForegroundColor	      "blue"
+	      FontName		      "Arial"
+	      FontSize		      11
+	    }
+	  }
+	}
+	Block {
+	  BlockType		  SubSystem
+	  Name			  "3-2 Phase \nConversion"
+	  Ports			  [3, 3]
+	  Position		  [115, 125, 185, 275]
+	  DropShadow		  on
+	  TreatAsAtomicUnit	  off
+	  MinAlgLoopOccurrences	  off
+	  RTWSystemCode		  "Auto"
+	  MaskIconFrame		  on
+	  MaskIconOpaque	  on
+	  MaskIconRotate	  "none"
+	  MaskIconUnits		  "autoscale"
+	  System {
+	    Name		    "3-2 Phase \nConversion"
+	    Location		    [139, 166, 637, 466]
+	    Open		    off
+	    ModelBrowserVisibility  off
+	    ModelBrowserWidth	    200
+	    ScreenColor		    "white"
+	    PaperOrientation	    "landscape"
+	    PaperPositionMode	    "auto"
+	    PaperType		    "usletter"
+	    PaperUnits		    "inches"
+	    ZoomFactor		    "100"
+	    Block {
+	      BlockType		      Inport
+	      Name		      "a"
+	      Position		      [60, 83, 90, 97]
+	      Port		      "1"
+	      IconDisplay	      "Port number"
+	      LatchInput	      off
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "b"
+	      Position		      [65, 138, 95, 152]
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	      LatchInput	      off
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "c"
+	      Position		      [65, 208, 95, 222]
+	      Port		      "3"
+	      IconDisplay	      "Port number"
+	      LatchInput	      off
+	    }
+	    Block {
+	      BlockType		      Demux
+	      Name		      "Demux"
+	      Ports		      [1, 3]
+	      Position		      [310, 131, 315, 169]
+	      BackgroundColor	      "black"
+	      ShowName		      off
+	      Outputs		      "3"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "Matrix\nGain"
+	      Position		      [230, 135, 260, 165]
+	      Gain		      "[2/3 -1/3 -1/3; 0 sqrt(3)/3 -sqrt(3)/3;"
+" 1/3 1/3 1/3]"
+	      Multiplication	      "Matrix(K*u)"
+	    }
+	    Block {
+	      BlockType		      Mux
+	      Name		      "Mux"
+	      Ports		      [3, 1]
+	      Position		      [170, 131, 175, 169]
+	      ShowName		      off
+	      Inputs		      "3"
+	      DisplayOption	      "bar"
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "d"
+	      Position		      [380, 88, 410, 102]
+	      ForegroundColor	      "lightBlue"
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "q"
+	      Position		      [390, 143, 420, 157]
+	      ForegroundColor	      "green"
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "0"
+	      Position		      [370, 208, 400, 222]
+	      Port		      "3"
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Line {
+	      SrcBlock		      "a"
+	      SrcPort		      1
+	      Points		      [60, 0]
+	      DstBlock		      "Mux"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "b"
+	      SrcPort		      1
+	      Points		      [55, 0]
+	      DstBlock		      "Mux"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "c"
+	      SrcPort		      1
+	      Points		      [55, 0]
+	      DstBlock		      "Mux"
+	      DstPort		      3
+	    }
+	    Line {
+	      SrcBlock		      "Demux"
+	      SrcPort		      1
+	      Points		      [45, 0]
+	      DstBlock		      "d"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Demux"
+	      SrcPort		      2
+	      DstBlock		      "q"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Demux"
+	      SrcPort		      3
+	      Points		      [35, 0]
+	      DstBlock		      "0"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Mux"
+	      SrcPort		      1
+	      DstBlock		      "Matrix\nGain"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Matrix\nGain"
+	      SrcPort		      1
+	      DstBlock		      "Demux"
+	      DstPort		      1
+	    }
+	    Annotation {
+	      Name		      "3 to 2 phase conversion"
+	      Position		      [91, 19]
+	      ForegroundColor	      "blue"
+	      FontName		      "Arial"
+	      FontSize		      11
+	    }
+	  }
+	}
+	Block {
+	  BlockType		  Gain
+	  Name			  "3PBY4"
+	  Position		  [290, 487, 335, 523]
+	  Orientation		  "left"
+	  Gain			  "3*P/2"
+	}
+	Block {
+	  BlockType		  Gain
+	  Name			  "3PBY5"
+	  Position		  [410, 580, 460, 620]
+	  NamePlacement		  "alternate"
+	  ShowName		  off
+	  Gain			  "60/(2*pi)"
+	  Port {
+	    PortNumber		    1
+	    Name		    "Nr"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	    ShowSigGenPortName	    on
+	  }
+	}
+	Block {
+	  BlockType		  Gain
+	  Name			  "B"
+	  Position		  [145, 577, 190, 613]
+	  Orientation		  "left"
+	  Gain			  "B"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "Cartesian to\nPolar"
+	  Ports			  [2, 2]
+	  Position		  [475, 37, 505, 68]
+	  ShowName		  off
+	  SourceBlock		  "simulink_extras/Transformations/Cartesian t"
+"o\nPolar"
+	  SourceType		  "Cart2Polar"
+	  ShowPortLabels	  "on"
+	}
+	Block {
+	  BlockType		  Display
+	  Name			  "Display1"
+	  Ports			  [1]
+	  Position		  [250, 45, 300, 75]
+	  Decimation		  "1"
+	}
+	Block {
+	  BlockType		  SubSystem
+	  Name			  "Flux-current"
+	  Ports			  [4, 4]
+	  Position		  [520, 125, 645, 325]
+	  TreatAsAtomicUnit	  off
+	  MinAlgLoopOccurrences	  off
+	  RTWSystemCode		  "Auto"
+	  System {
+	    Name		    "Flux-current"
+	    Location		    [2, 74, 547, 645]
+	    Open		    off
+	    ModelBrowserVisibility  off
+	    ModelBrowserWidth	    200
+	    ScreenColor		    "white"
+	    PaperOrientation	    "landscape"
+	    PaperPositionMode	    "auto"
+	    PaperType		    "usletter"
+	    PaperUnits		    "inches"
+	    ZoomFactor		    "100"
+	    Block {
+	      BlockType		      Inport
+	      Name		      "lambdasd"
+	      Position		      [25, 58, 55, 72]
+	      ForegroundColor	      "lightBlue"
+	      Port		      "1"
+	      IconDisplay	      "Port number"
+	      LatchInput	      off
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "lambdasq"
+	      Position		      [25, 353, 55, 367]
+	      ForegroundColor	      "green"
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	      LatchInput	      off
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "lambdard"
+	      Position		      [30, 178, 60, 192]
+	      ForegroundColor	      "lightBlue"
+	      Port		      "3"
+	      IconDisplay	      "Port number"
+	      LatchInput	      off
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "lambdarq"
+	      Position		      [30, 473, 60, 487]
+	      ForegroundColor	      "green"
+	      Port		      "4"
+	      IconDisplay	      "Port number"
+	      LatchInput	      off
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "LrBY sigmasqd"
+	      Position		      [150, 17, 195, 53]
+	      ForegroundColor	      "lightBlue"
+	      Gain		      "Lr/sigma"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "LrBYsigmasqq"
+	      Position		      [150, 312, 195, 348]
+	      ForegroundColor	      "green"
+	      Gain		      "Lr/sigma"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "LsBYsigmasqd"
+	      Position		      [150, 197, 195, 233]
+	      ForegroundColor	      "lightBlue"
+	      Gain		      "Ls/sigma"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "LsBYsigmasqq"
+	      Position		      [150, 492, 195, 528]
+	      ForegroundColor	      "green"
+	      Gain		      "Ls/sigma"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "MBYsigmasqd"
+	      Position		      [150, 77, 195, 113]
+	      ForegroundColor	      "lightBlue"
+	      Gain		      "M/sigma"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "MBYsigmasqd2"
+	      Position		      [150, 137, 195, 173]
+	      ForegroundColor	      "lightBlue"
+	      Gain		      "M/sigma"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "MBYsigmasqq"
+	      Position		      [150, 372, 195, 408]
+	      ForegroundColor	      "green"
+	      Gain		      "M/sigma"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "MBYsigmasqq2"
+	      Position		      [150, 432, 195, 468]
+	      ForegroundColor	      "green"
+	      Gain		      "M/sigma"
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "Sum"
+	      Ports		      [2, 1]
+	      Position		      [380, 25, 400, 45]
+	      ForegroundColor	      "lightBlue"
+	      ShowName		      off
+	      IconShape		      "round"
+	      Inputs		      "|+-"
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "Sum1"
+	      Ports		      [2, 1]
+	      Position		      [325, 205, 345, 225]
+	      ForegroundColor	      "lightBlue"
+	      ShowName		      off
+	      IconShape		      "round"
+	      Inputs		      "-+|"
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "Sum2"
+	      Ports		      [2, 1]
+	      Position		      [380, 320, 400, 340]
+	      ForegroundColor	      "green"
+	      ShowName		      off
+	      IconShape		      "round"
+	      Inputs		      "|+-"
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "Sum3"
+	      Ports		      [2, 1]
+	      Position		      [325, 505, 345, 525]
+	      ForegroundColor	      "green"
+	      ShowName		      off
+	      IconShape		      "round"
+	      Inputs		      "-+|"
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "isd"
+	      Position		      [460, 28, 490, 42]
+	      ForegroundColor	      "lightBlue"
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "isq"
+	      Position		      [460, 323, 490, 337]
+	      ForegroundColor	      "green"
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "ird"
+	      Position		      [460, 208, 490, 222]
+	      ForegroundColor	      "lightBlue"
+	      Port		      "3"
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "irq"
+	      Position		      [460, 503, 490, 517]
+	      ForegroundColor	      "green"
+	      Port		      "4"
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Line {
+	      SrcBlock		      "lambdasd"
+	      SrcPort		      1
+	      Points		      [75, 0]
+	      Branch {
+		DstBlock		"LrBY sigmasqd"
+		DstPort			1
+	      }
+	      Branch {
+		DstBlock		"MBYsigmasqd"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "Sum"
+	      SrcPort		      1
+	      DstBlock		      "isd"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "LrBY sigmasqd"
+	      SrcPort		      1
+	      DstBlock		      "Sum"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "lambdard"
+	      SrcPort		      1
+	      Points		      [70, 0]
+	      Branch {
+		DstBlock		"MBYsigmasqd2"
+		DstPort			1
+	      }
+	      Branch {
+		DstBlock		"LsBYsigmasqd"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "MBYsigmasqd2"
+	      SrcPort		      1
+	      Points		      [190, 0]
+	      DstBlock		      "Sum"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Sum1"
+	      SrcPort		      1
+	      DstBlock		      "ird"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "LsBYsigmasqd"
+	      SrcPort		      1
+	      DstBlock		      "Sum1"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "MBYsigmasqd"
+	      SrcPort		      1
+	      Points		      [135, 0]
+	      DstBlock		      "Sum1"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "lambdasq"
+	      SrcPort		      1
+	      Points		      [75, 0]
+	      Branch {
+		DstBlock		"LrBYsigmasqq"
+		DstPort			1
+	      }
+	      Branch {
+		DstBlock		"MBYsigmasqq"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "Sum2"
+	      SrcPort		      1
+	      DstBlock		      "isq"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "LrBYsigmasqq"
+	      SrcPort		      1
+	      DstBlock		      "Sum2"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "lambdarq"
+	      SrcPort		      1
+	      Points		      [70, 0]
+	      Branch {
+		DstBlock		"MBYsigmasqq2"
+		DstPort			1
+	      }
+	      Branch {
+		DstBlock		"LsBYsigmasqq"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "MBYsigmasqq2"
+	      SrcPort		      1
+	      Points		      [190, 0]
+	      DstBlock		      "Sum2"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Sum3"
+	      SrcPort		      1
+	      Points		      [0, -5]
+	      DstBlock		      "irq"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "LsBYsigmasqq"
+	      SrcPort		      1
+	      Points		      [110, 0]
+	      DstBlock		      "Sum3"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "MBYsigmasqq"
+	      SrcPort		      1
+	      Points		      [135, 0]
+	      DstBlock		      "Sum3"
+	      DstPort		      1
+	    }
+	    Annotation {
+	      Name		      "Flux current model"
+	      Position		      [79, 14]
+	      ForegroundColor	      "blue"
+	      FontName		      "Arial"
+	      FontSize		      11
+	    }
+	  }
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "Fourier"
+	  Ports			  [1, 2]
+	  Position		  [165, 54, 215, 101]
+	  SourceBlock		  "powerlib_extras/Measurements/Fourier"
+	  SourceType		  "Fourier analyser"
+	  ShowPortLabels	  "on"
+	  f1			  "25"
+	  n			  "1"
+	}
+	Block {
+	  BlockType		  Gain
+	  Name			  "Hinv"
+	  Position		  [130, 517, 175, 553]
+	  Gain			  "1/J"
+	}
+	Block {
+	  BlockType		  Integrator
+	  Name			  "Integratorrd"
+	  Ports			  [1, 1]
+	  Position		  [400, 235, 430, 265]
+	  ForegroundColor	  "lightBlue"
+	}
+	Block {
+	  BlockType		  Integrator
+	  Name			  "Integratorrq"
+	  Ports			  [1, 1]
+	  Position		  [400, 315, 430, 345]
+	  ForegroundColor	  "green"
+	}
+	Block {
+	  BlockType		  Integrator
+	  Name			  "Integratorsd"
+	  Ports			  [1, 1]
+	  Position		  [400, 135, 430, 165]
+	  ForegroundColor	  "lightBlue"
+	}
+	Block {
+	  BlockType		  Integrator
+	  Name			  "Integratorsq"
+	  Ports			  [1, 1]
+	  Position		  [400, 185, 430, 215]
+	  ForegroundColor	  "lightBlue"
+	}
+	Block {
+	  BlockType		  Integrator
+	  Name			  "Integratorw"
+	  Ports			  [1, 1]
+	  Position		  [195, 520, 225, 550]
+	}
+	Block {
+	  BlockType		  Mux
+	  Name			  "Mux"
+	  Ports			  [2, 1]
+	  Position		  [750, 576, 755, 614]
+	  ShowName		  off
+	  Inputs		  "2"
+	  DisplayOption		  "bar"
+	}
+	Block {
+	  BlockType		  Mux
+	  Name			  "Mux1"
+	  Ports			  [3, 1]
+	  Position		  [875, 41, 880, 79]
+	  ShowName		  off
+	  Inputs		  "3"
+	  DisplayOption		  "bar"
+	}
+	Block {
+	  BlockType		  Mux
+	  Name			  "Mux2"
+	  Ports			  [3, 1]
+	  Position		  [80, 66, 85, 104]
+	  ShowName		  off
+	  Inputs		  "3"
+	  DisplayOption		  "bar"
+	}
+	Block {
+	  BlockType		  Gain
+	  Name			  "PBY2"
+	  Position		  [237, 385, 283, 425]
+	  Orientation		  "up"
+	  NamePlacement		  "alternate"
+	  Gain			  "P/2"
+	  Port {
+	    PortNumber		    1
+	    Name		    "omegare"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	    ShowSigGenPortName	    on
+	  }
+	}
+	Block {
+	  BlockType		  Product
+	  Name			  "Productd"
+	  Ports			  [2, 1]
+	  Position		  [265, 232, 295, 263]
+	  ForegroundColor	  "lightBlue"
+	  RndMeth		  "Floor"
+	}
+	Block {
+	  BlockType		  Product
+	  Name			  "Productd1"
+	  Ports			  [2, 1]
+	  Position		  [415, 467, 445, 498]
+	  Orientation		  "left"
+	  RndMeth		  "Floor"
+	}
+	Block {
+	  BlockType		  Product
+	  Name			  "Productq"
+	  Ports			  [2, 1]
+	  Position		  [265, 312, 295, 343]
+	  ForegroundColor	  "green"
+	  RndMeth		  "Floor"
+	}
+	Block {
+	  BlockType		  Product
+	  Name			  "Productq1"
+	  Ports			  [2, 1]
+	  Position		  [415, 517, 445, 548]
+	  Orientation		  "left"
+	  RndMeth		  "Floor"
+	}
+	Block {
+	  BlockType		  Gain
+	  Name			  "Rrd"
+	  Position		  [575, 357, 620, 393]
+	  Orientation		  "left"
+	  ForegroundColor	  "lightBlue"
+	  Gain			  "rr"
+	}
+	Block {
+	  BlockType		  Gain
+	  Name			  "Rrq"
+	  Position		  [515, 392, 560, 428]
+	  Orientation		  "left"
+	  ForegroundColor	  "green"
+	  Gain			  "rr"
+	}
+	Block {
+	  BlockType		  Gain
+	  Name			  "Rsd"
+	  Position		  [615, 12, 660, 48]
+	  Orientation		  "left"
+	  ForegroundColor	  "lightBlue"
+	  Gain			  "rs"
+	}
+	Block {
+	  BlockType		  Gain
+	  Name			  "Rsq"
+	  Position		  [620, 67, 665, 103]
+	  Orientation		  "left"
+	  ForegroundColor	  "green"
+	  Gain			  "rs"
+	}
+	Block {
+	  BlockType		  Scope
+	  Name			  "Scope"
+	  Ports			  [1]
+	  Position		  [795, 574, 825, 606]
+	  Location		  [188, 365, 512, 604]
+	  Open			  off
+	  NumInputPorts		  "1"
+	  List {
+	    ListType		    AxesTitles
+	    axes1		    "%<SignalLabel>"
+	  }
+	  YMin			  "25"
+	  YMax			  "400"
+	  SaveName		  "ScopeData1"
+	  DataFormat		  "StructureWithTime"
+	}
+	Block {
+	  BlockType		  Scope
+	  Name			  "Scope18"
+	  Ports			  [2]
+	  Position		  [235, 96, 265, 129]
+	  ShowName		  off
+	  Location		  [6, 53, 806, 606]
+	  Open			  off
+	  NumInputPorts		  "2"
+	  ZoomMode		  "xonly"
+	  List {
+	    ListType		    AxesTitles
+	    axes1		    "%<SignalLabel>"
+	    axes2		    "%<SignalLabel>"
+	  }
+	  YMin			  "-175~-100"
+	  YMax			  "175~200"
+	  SaveName		  "ScopeData6"
+	  DataFormat		  "StructureWithTime"
+	  LimitDataPoints	  off
+	}
+	Block {
+	  BlockType		  Scope
+	  Name			  "Scope2"
+	  Ports			  [1]
+	  Position		  [930, 44, 960, 76]
+	  Location		  [5, 53, 1029, 743]
+	  Open			  off
+	  NumInputPorts		  "1"
+	  List {
+	    ListType		    AxesTitles
+	    axes1		    "%<SignalLabel>"
+	  }
+	  YMin			  "-11"
+	  YMax			  "11"
+	  SaveName		  "ScopeData3"
+	  DataFormat		  "StructureWithTime"
+	}
+	Block {
+	  BlockType		  Scope
+	  Name			  "Scope3"
+	  Ports			  [1]
+	  Position		  [115, 19, 145, 51]
+	  Location		  [1, 49, 1025, 739]
+	  Open			  off
+	  NumInputPorts		  "1"
+	  List {
+	    ListType		    AxesTitles
+	    axes1		    "%<SignalLabel>"
+	  }
+	  SaveName		  "ScopeData4"
+	  DataFormat		  "StructureWithTime"
+	}
+	Block {
+	  BlockType		  Scope
+	  Name			  "Scope4"
+	  Ports			  [1]
+	  Position		  [50, 569, 80, 601]
+	  Location		  [188, 365, 512, 604]
+	  Open			  off
+	  NumInputPorts		  "1"
+	  List {
+	    ListType		    AxesTitles
+	    axes1		    "%<SignalLabel>"
+	  }
+	  YMin			  "7.6"
+	  YMax			  "8.4"
+	  SaveName		  "ScopeData5"
+	  DataFormat		  "StructureWithTime"
+	}
+	Block {
+	  BlockType		  Sum
+	  Name			  "Sum1"
+	  Ports			  [2, 1]
+	  Position		  [325, 140, 345, 160]
+	  ForegroundColor	  "lightBlue"
+	  ShowName		  off
+	  IconShape		  "round"
+	  Inputs		  "-+|"
+	}
+	Block {
+	  BlockType		  Sum
+	  Name			  "Sum2"
+	  Ports			  [2, 1]
+	  Position		  [350, 190, 370, 210]
+	  ForegroundColor	  "green"
+	  ShowName		  off
+	  IconShape		  "round"
+	  Inputs		  "-+|"
+	}
+	Block {
+	  BlockType		  Sum
+	  Name			  "Sum3"
+	  Ports			  [2, 1]
+	  Position		  [350, 240, 370, 260]
+	  ForegroundColor	  "lightBlue"
+	  ShowName		  off
+	  IconShape		  "round"
+	  Inputs		  "|--"
+	}
+	Block {
+	  BlockType		  Sum
+	  Name			  "Sum4"
+	  Ports			  [2, 1]
+	  Position		  [320, 320, 340, 340]
+	  ForegroundColor	  "green"
+	  ShowName		  off
+	  IconShape		  "round"
+	  Inputs		  "|+-"
+	}
+	Block {
+	  BlockType		  Sum
+	  Name			  "Sum5"
+	  Ports			  [3, 1]
+	  Position		  [85, 525, 105, 545]
+	  ShowName		  off
+	  IconShape		  "round"
+	  Inputs		  "+--"
+	}
+	Block {
+	  BlockType		  Sum
+	  Name			  "Sum6"
+	  Ports			  [2, 1]
+	  Position		  [360, 500, 380, 520]
+	  Orientation		  "left"
+	  ShowName		  off
+	  IconShape		  "round"
+	  Inputs		  "|+-"
+	}
+	Block {
+	  BlockType		  Terminator
+	  Name			  "Terminator"
+	  Position		  [540, 62, 555, 78]
+	}
+	Block {
+	  BlockType		  Terminator
+	  Name			  "Terminator1"
+	  Position		  [210, 242, 225, 258]
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "isa"
+	  Position		  [895, 133, 925, 147]
+	  IconDisplay		  "Port number"
+	  BusOutputAsStruct	  off
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "isb"
+	  Position		  [895, 168, 925, 182]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	  BusOutputAsStruct	  off
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "isc"
+	  Position		  [895, 203, 925, 217]
+	  Port			  "3"
+	  IconDisplay		  "Port number"
+	  BusOutputAsStruct	  off
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "Nr"
+	  Position		  [570, 583, 600, 597]
+	  Port			  "4"
+	  IconDisplay		  "Port number"
+	  BusOutputAsStruct	  off
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "Te"
+	  Position		  [145, 478, 175, 492]
+	  Port			  "5"
+	  IconDisplay		  "Port number"
+	  BusOutputAsStruct	  off
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "ids"
+	  Position		  [670, 158, 700, 172]
+	  ForegroundColor	  "lightBlue"
+	  Port			  "6"
+	  IconDisplay		  "Port number"
+	  BusOutputAsStruct	  off
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "iqs"
+	  Position		  [675, 213, 705, 227]
+	  ForegroundColor	  "green"
+	  Port			  "7"
+	  IconDisplay		  "Port number"
+	  BusOutputAsStruct	  off
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "phids"
+	  Position		  [485, 113, 515, 127]
+	  ForegroundColor	  "lightBlue"
+	  Port			  "8"
+	  IconDisplay		  "Port number"
+	  BusOutputAsStruct	  off
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "phiqs"
+	  Position		  [485, 168, 515, 182]
+	  ForegroundColor	  "green"
+	  Port			  "9"
+	  IconDisplay		  "Port number"
+	  BusOutputAsStruct	  off
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "phidr"
+	  Position		  [485, 223, 515, 237]
+	  ForegroundColor	  "lightBlue"
+	  Port			  "10"
+	  IconDisplay		  "Port number"
+	  BusOutputAsStruct	  off
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "phiqr"
+	  Position		  [490, 318, 520, 332]
+	  ForegroundColor	  "green"
+	  Port			  "11"
+	  IconDisplay		  "Port number"
+	  BusOutputAsStruct	  off
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "phis"
+	  Position		  [565, 38, 595, 52]
+	  Port			  "12"
+	  IconDisplay		  "Port number"
+	  BusOutputAsStruct	  off
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "wre"
+	  Position		  [190, 360, 220, 370]
+	  Orientation		  "left"
+	  NamePlacement		  "alternate"
+	  Port			  "13"
+	  IconDisplay		  "Port number"
+	  BusOutputAsStruct	  off
+	}
+	Line {
+	  SrcBlock		  "vscn"
+	  SrcPort		  1
+	  Points		  [10, 0]
+	  Branch {
+	    DstBlock		    "3-2 Phase \nConversion"
+	    DstPort		    3
+	  }
+	  Branch {
+	    Points		    [0, -155]
+	    DstBlock		    "Mux2"
+	    DstPort		    3
+	  }
+	}
+	Line {
+	  SrcBlock		  "Sum1"
+	  SrcPort		  1
+	  DstBlock		  "Integratorsd"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "3-2 Phase \nConversion"
+	  SrcPort		  1
+	  Points		  [65, 0]
+	  Branch {
+	    Points		    [-35, 0]
+	    DstBlock		    "Scope18"
+	    DstPort		    2
+	  }
+	  Branch {
+	    DstBlock		    "Sum1"
+	    DstPort		    2
+	  }
+	}
+	Line {
+	  SrcBlock		  "Sum2"
+	  SrcPort		  1
+	  DstBlock		  "Integratorsq"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "3-2 Phase \nConversion"
+	  SrcPort		  2
+	  Points		  [15, 0]
+	  Branch {
+	    Points		    [0, -95]
+	    DstBlock		    "Scope18"
+	    DstPort		    1
+	  }
+	  Branch {
+	    DstBlock		    "Sum2"
+	    DstPort		    2
+	  }
+	}
+	Line {
+	  SrcBlock		  "Rsq"
+	  SrcPort		  1
+	  Points		  [-255, 0]
+	  DstBlock		  "Sum2"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Rsd"
+	  SrcPort		  1
+	  Points		  [-275, 0]
+	  DstBlock		  "Sum1"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Sum3"
+	  SrcPort		  1
+	  DstBlock		  "Integratorrd"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Flux-current"
+	  SrcPort		  4
+	  Points		  [30, 0; 0, 110]
+	  DstBlock		  "Rrq"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Flux-current"
+	  SrcPort		  3
+	  Points		  [15, 0; 0, 125]
+	  DstBlock		  "Rrd"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Sum4"
+	  SrcPort		  1
+	  DstBlock		  "Integratorrq"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Rrd"
+	  SrcPort		  1
+	  Points		  [-210, 0]
+	  DstBlock		  "Sum3"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "Rrq"
+	  SrcPort		  1
+	  Points		  [-180, 0]
+	  DstBlock		  "Sum4"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "Productd"
+	  SrcPort		  1
+	  DstBlock		  "Sum3"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Productq"
+	  SrcPort		  1
+	  DstBlock		  "Sum4"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Integratorrd"
+	  SrcPort		  1
+	  Points		  [15, 0]
+	  Branch {
+	    Points		    [0, 40; -200, 0]
+	    DstBlock		    "Productq"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [20, 0]
+	    Branch {
+	      DstBlock		      "phidr"
+	      DstPort		      1
+	    }
+	    Branch {
+	      Points		      [25, 0]
+	      Branch {
+		DstBlock		"Flux-current"
+		DstPort			3
+	      }
+	      Branch {
+		Points			[0, 15]
+		DstBlock		"2"
+		DstPort			1
+	      }
+	    }
+	  }
+	}
+	Line {
+	  SrcBlock		  "Integratorrq"
+	  SrcPort		  1
+	  Points		  [5, 0; 0, -30]
+	  Branch {
+	    Points		    [0, -20; -190, 0]
+	    DstBlock		    "Productd"
+	    DstPort		    2
+	  }
+	  Branch {
+	    Points		    [30, 0]
+	    Branch {
+	      Points		      [0, 25]
+	      DstBlock		      "phiqr"
+	      DstPort		      1
+	    }
+	    Branch {
+	      Points		      [20, 0]
+	      Branch {
+		DstBlock		"Flux-current"
+		DstPort			4
+	      }
+	      Branch {
+		Points			[0, -15]
+		DstBlock		"1"
+		DstPort			1
+	      }
+	    }
+	  }
+	}
+	Line {
+	  SrcBlock		  "2-3 Phase Conv."
+	  SrcPort		  2
+	  Points		  [15, 0]
+	  Branch {
+	    Labels		    [1, 0]
+	    DstBlock		    "isb"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Labels		    [1, 0]
+	    Points		    [0, -115]
+	    DstBlock		    "Mux1"
+	    DstPort		    2
+	  }
+	}
+	Line {
+	  SrcBlock		  "2-3 Phase Conv."
+	  SrcPort		  1
+	  Points		  [5, 0]
+	  Branch {
+	    DstBlock		    "isa"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, -90]
+	    DstBlock		    "Mux1"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "2-3 Phase Conv."
+	  SrcPort		  3
+	  Points		  [35, 0]
+	  Branch {
+	    DstBlock		    "isc"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Labels		    [1, 0]
+	    Points		    [0, -140]
+	    DstBlock		    "Mux1"
+	    DstPort		    3
+	  }
+	}
+	Line {
+	  SrcBlock		  "Integratorsd"
+	  SrcPort		  1
+	  Points		  [30, 0]
+	  Branch {
+	    DstBlock		    "Flux-current"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 325]
+	    DstBlock		    "Productd1"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, -15]
+	    Branch {
+	      Points		      [0, -15]
+	      DstBlock		      "phids"
+	      DstPort		      1
+	    }
+	    Branch {
+	      Points		      [-5, 0]
+	      DstBlock		      "Cartesian to\nPolar"
+	      DstPort		      2
+	    }
+	  }
+	}
+	Line {
+	  SrcBlock		  "Productd1"
+	  SrcPort		  1
+	  Points		  [-15, 0]
+	  DstBlock		  "Sum6"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Productq1"
+	  SrcPort		  1
+	  DstBlock		  "Sum6"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "Sum6"
+	  SrcPort		  1
+	  Points		  [-5, 0]
+	  DstBlock		  "3PBY4"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "T_load"
+	  SrcPort		  1
+	  Points		  [0, 0]
+	  Branch {
+	    DstBlock		    "Sum5"
+	    DstPort		    2
+	  }
+	  Branch {
+	    Points		    [5, 0; 0, 25; -20, 0]
+	    DstBlock		    "Scope4"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "B"
+	  SrcPort		  1
+	  Points		  [-45, 0]
+	  DstBlock		  "Sum5"
+	  DstPort		  3
+	}
+	Line {
+	  SrcBlock		  "Hinv"
+	  SrcPort		  1
+	  DstBlock		  "Integratorw"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Sum5"
+	  SrcPort		  1
+	  DstBlock		  "Hinv"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Integratorw"
+	  SrcPort		  1
+	  Points		  [0, 0; 30, 0]
+	  Branch {
+	    Points		    [0, 30]
+	    Branch {
+	      Points		      [0, 30]
+	      DstBlock		      "B"
+	      DstPort		      1
+	    }
+	    Branch {
+	      Points		      [115, 0]
+	      Branch {
+		Points			[340, 0; 0, 20]
+		DstBlock		"Mux"
+		DstPort			1
+	      }
+	      Branch {
+		Points			[0, 35]
+		DstBlock		"3PBY5"
+		DstPort			1
+	      }
+	    }
+	  }
+	  Branch {
+	    DstBlock		    "PBY2"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  Name			  "Nr"
+	  Labels		  [0, 0]
+	  SrcBlock		  "3PBY5"
+	  SrcPort		  1
+	  Points		  [75, 0]
+	  Branch {
+	    Points		    [0, -5; 15, 0]
+	    DstBlock		    "Nr"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 5]
+	    DstBlock		    "Mux"
+	    DstPort		    2
+	  }
+	}
+	Line {
+	  SrcBlock		  "3PBY4"
+	  SrcPort		  1
+	  Points		  [0, 0; -190, 0]
+	  Branch {
+	    DstBlock		    "Sum5"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, -20]
+	    DstBlock		    "Te"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "Flux-current"
+	  SrcPort		  1
+	  Points		  [0, 0]
+	  Branch {
+	    Points		    [80, 0]
+	    Branch {
+	      DstBlock		      "2-3 Phase Conv."
+	      DstPort		      1
+	    }
+	    Branch {
+	      Points		      [0, -120]
+	      DstBlock		      "Rsd"
+	      DstPort		      1
+	    }
+	    Branch {
+	      Points		      [0, 390]
+	      DstBlock		      "Productq1"
+	      DstPort		      2
+	    }
+	  }
+	  Branch {
+	    Points		    [0, 15]
+	    DstBlock		    "ids"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "Flux-current"
+	  SrcPort		  2
+	  Points		  [10, 0]
+	  Branch {
+	    Points		    [50, 0]
+	    Branch {
+	      DstBlock		      "2-3 Phase Conv."
+	      DstPort		      2
+	    }
+	    Branch {
+	      Points		      [0, 290]
+	      DstBlock		      "Productd1"
+	      DstPort		      2
+	    }
+	    Branch {
+	      Points		      [0, -115]
+	      DstBlock		      "Rsq"
+	      DstPort		      1
+	    }
+	  }
+	  Branch {
+	    DstBlock		    "iqs"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "Integratorsq"
+	  SrcPort		  1
+	  Points		  [10, 0]
+	  Branch {
+	    Points		    [30, 0]
+	    Branch {
+	      Points		      [5, 0]
+	      Branch {
+		DstBlock		"Flux-current"
+		DstPort			2
+	      }
+	      Branch {
+		Points			[0, 325]
+		DstBlock		"Productq1"
+		DstPort			1
+	      }
+	    }
+	    Branch {
+	      Points		      [-5, 0]
+	      DstBlock		      "phiqs"
+	      DstPort		      1
+	    }
+	  }
+	  Branch {
+	    Points		    [0, -155]
+	    DstBlock		    "Cartesian to\nPolar"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "Cartesian to\nPolar"
+	  SrcPort		  1
+	  DstBlock		  "phis"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "omegare"
+	  Labels		  [0, 0]
+	  SrcBlock		  "PBY2"
+	  SrcPort		  1
+	  Points		  [-20, 0; 0, -10]
+	  Branch {
+	    Points		    [0, -35]
+	    Branch {
+	      DstBlock		      "Productq"
+	      DstPort		      2
+	    }
+	    Branch {
+	      Points		      [0, -95]
+	      DstBlock		      "Productd"
+	      DstPort		      1
+	    }
+	  }
+	  Branch {
+	    Points		    [-5, 0]
+	    DstBlock		    "wre"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "Fourier"
+	  SrcPort		  1
+	  Points		  [0, -5]
+	  DstBlock		  "Display1"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "vsan"
+	  SrcPort		  1
+	  Points		  [5, 0]
+	  Branch {
+	    DstBlock		    "3-2 Phase \nConversion"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, -75]
+	    DstBlock		    "Mux2"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "vsbn"
+	  SrcPort		  1
+	  Points		  [15, 0]
+	  Branch {
+	    Points		    [30, 0]
+	    Branch {
+	      DstBlock		      "3-2 Phase \nConversion"
+	      DstPort		      2
+	    }
+	    Branch {
+	      Points		      [10, 0; 0, -120]
+	      DstBlock		      "Fourier"
+	      DstPort		      1
+	    }
+	  }
+	  Branch {
+	    DstBlock		    "Mux2"
+	    DstPort		    2
+	  }
+	}
+	Line {
+	  SrcBlock		  "Mux"
+	  SrcPort		  1
+	  Points		  [10, 0; 0, -5]
+	  DstBlock		  "Scope"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Mux1"
+	  SrcPort		  1
+	  DstBlock		  "Scope2"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Mux2"
+	  SrcPort		  1
+	  Points		  [0, -50]
+	  DstBlock		  "Scope3"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Cartesian to\nPolar"
+	  SrcPort		  2
+	  Points		  [5, 0; 0, 10]
+	  DstBlock		  "Terminator"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "3-2 Phase \nConversion"
+	  SrcPort		  3
+	  DstBlock		  "Terminator1"
+	  DstPort		  1
+	}
+	Annotation {
+	  Name			  "vsd"
+	  Position		  [217, 157]
+	  ForegroundColor	  "lightBlue"
+	}
+	Annotation {
+	  Name			  "vsq"
+	  Position		  [209, 204]
+	  ForegroundColor	  "green"
+	}
+	Annotation {
+	  Name			  "2rr/3P"
+	  Position		  [81, 467]
+	}
+	Annotation {
+	  Name			  "induction motor  dq model"
+	  Position		  [174, 8]
+	  ForegroundColor	  "blue"
+	  FontName		  "Arial"
+	  FontSize		  14
+	}
+	Annotation {
+	  Name			  "ref. load"
+	  Position		  [45, 508]
+	  ForegroundColor	  "red"
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Line voltage"
+      Ports		      [3, 3]
+      Position		      [475, 80, 515, 130]
+      Orientation	      "up"
+      TreatAsAtomicUnit	      off
+      MinAlgLoopOccurrences   off
+      RTWSystemCode	      "Auto"
+      System {
+	Name			"Line voltage"
+	Location		[2, 74, 575, 543]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "van"
+	  Position		  [70, 33, 100, 47]
+	  Port			  "1"
+	  IconDisplay		  "Port number"
+	  LatchInput		  off
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "vbn"
+	  Position		  [65, 73, 95, 87]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	  LatchInput		  off
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "vcn"
+	  Position		  [65, 148, 95, 162]
+	  Port			  "3"
+	  IconDisplay		  "Port number"
+	  LatchInput		  off
+	}
+	Block {
+	  BlockType		  Integrator
+	  Name			  "Integratorw"
+	  Ports			  [1, 1]
+	  Position		  [380, 350, 410, 380]
+	}
+	Block {
+	  BlockType		  Mux
+	  Name			  "Mux"
+	  Ports			  [3, 1]
+	  Position		  [200, 327, 205, 403]
+	  ShowName		  off
+	  Inputs		  "3"
+	  DisplayOption		  "bar"
+	}
+	Block {
+	  BlockType		  Sum
+	  Name			  "Sum"
+	  Ports			  [2, 1]
+	  Position		  [275, 355, 295, 375]
+	  ShowName		  off
+	  IconShape		  "round"
+	  Inputs		  "|+-"
+	  InputSameDT		  off
+	  OutDataTypeMode	  "Inherit via internal rule"
+	}
+	Block {
+	  BlockType		  Sum
+	  Name			  "Sum1"
+	  Ports			  [2, 1]
+	  Position		  [265, 26, 275, 84]
+	  NamePlacement		  "alternate"
+	  ShowName		  off
+	  Inputs		  "+-"
+	}
+	Block {
+	  BlockType		  Sum
+	  Name			  "Sum2"
+	  Ports			  [2, 1]
+	  Position		  [265, 111, 275, 169]
+	  NamePlacement		  "alternate"
+	  ShowName		  off
+	  Inputs		  "+-"
+	}
+	Block {
+	  BlockType		  Sum
+	  Name			  "Sum3"
+	  Ports			  [2, 1]
+	  Position		  [260, 201, 270, 259]
+	  NamePlacement		  "alternate"
+	  ShowName		  off
+	  Inputs		  "+-"
+	}
+	Block {
+	  BlockType		  Gain
+	  Name			  "gain"
+	  Position		  [330, 407, 375, 443]
+	  Orientation		  "left"
+	  Gain			  "100"
+	}
+	Block {
+	  BlockType		  Gain
+	  Name			  "gain1"
+	  Position		  [315, 347, 360, 383]
+	  Gain			  "10"
+	}
+	Block {
+	  BlockType		  Scope
+	  Name			  "scope1  "
+	  Ports			  [1]
+	  Position		  [500, 339, 535, 371]
+	  Location		  [253, 160, 967, 553]
+	  Open			  off
+	  NumInputPorts		  "1"
+	  TickLabels		  "on"
+	  ZoomMode		  "xonly"
+	  List {
+	    ListType		    AxesTitles
+	    axes1		    " "
+	  }
+	  SaveName		  "ScopeData36"
+	  DataFormat		  "Array"
+	  LimitDataPoints	  off
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "Vab"
+	  Position		  [385, 48, 415, 62]
+	  IconDisplay		  "Port number"
+	  BusOutputAsStruct	  off
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "Vbc"
+	  Position		  [385, 133, 415, 147]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	  BusOutputAsStruct	  off
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "Vca"
+	  Position		  [385, 223, 415, 237]
+	  Port			  "3"
+	  IconDisplay		  "Port number"
+	  BusOutputAsStruct	  off
+	}
+	Line {
+	  SrcBlock		  "van"
+	  SrcPort		  1
+	  Points		  [55, 0]
+	  Branch {
+	    Points		    [20, 0]
+	    Branch {
+	      DstBlock		      "Sum1"
+	      DstPort		      1
+	    }
+	    Branch {
+	      Points		      [10, 0; 0, 205]
+	      DstBlock		      "Sum3"
+	      DstPort		      2
+	    }
+	  }
+	  Branch {
+	    Points		    [0, 300]
+	    DstBlock		    "Mux"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "vbn"
+	  SrcPort		  1
+	  Points		  [0, -10; 35, 0]
+	  Branch {
+	    Points		    [60, 0]
+	    Branch {
+	      DstBlock		      "Sum1"
+	      DstPort		      2
+	    }
+	    Branch {
+	      Points		      [35, 0; 0, 55]
+	      DstBlock		      "Sum2"
+	      DstPort		      1
+	    }
+	  }
+	  Branch {
+	    Points		    [0, 295]
+	    DstBlock		    "Mux"
+	    DstPort		    2
+	  }
+	}
+	Line {
+	  SrcBlock		  "vcn"
+	  SrcPort		  1
+	  Points		  [10, 0]
+	  Branch {
+	    Points		    [120, 0]
+	    Branch {
+	      DstBlock		      "Sum2"
+	      DstPort		      2
+	    }
+	    Branch {
+	      Points		      [-5, 0; 0, 60]
+	      DstBlock		      "Sum3"
+	      DstPort		      1
+	    }
+	  }
+	  Branch {
+	    Points		    [0, 235]
+	    DstBlock		    "Mux"
+	    DstPort		    3
+	  }
+	}
+	Line {
+	  SrcBlock		  "Sum1"
+	  SrcPort		  1
+	  DstBlock		  "Vab"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Sum2"
+	  SrcPort		  1
+	  DstBlock		  "Vbc"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Sum3"
+	  SrcPort		  1
+	  DstBlock		  "Vca"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "gain"
+	  SrcPort		  1
+	  Points		  [-40, 0]
+	  DstBlock		  "Sum"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "gain1"
+	  SrcPort		  1
+	  DstBlock		  "Integratorw"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Integratorw"
+	  SrcPort		  1
+	  Points		  [20, 0]
+	  Branch {
+	    Points		    [0, -10]
+	    DstBlock		    "scope1  "
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [10, 0; 0, 60]
+	    DstBlock		    "gain"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "Mux"
+	  SrcPort		  1
+	  DstBlock		  "Sum"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Sum"
+	  SrcPort		  1
+	  DstBlock		  "gain1"
+	  DstPort		  1
+	}
+	Annotation {
+	  Name			  "phase voltage to line voltege"
+	  Position		  [97, 16]
+	  ForegroundColor	  "blue"
+	  FontName		  "Arial"
+	  FontSize		  11
+	}
+      }
+    }
+    Block {
+      BlockType		      Mux
+      Name		      "Mux"
+      Ports		      [2, 1]
+      Position		      [105, 263, 110, 292]
+      ShowName		      off
+      Inputs		      "2"
+      DisplayOption	      "bar"
+    }
+    Block {
+      BlockType		      Mux
+      Name		      "Mux1"
+      Ports		      [2, 1]
+      Position		      [130, 494, 140, 556]
+      ShowName		      off
+      Inputs		      "2"
+    }
+    Block {
+      BlockType		      Mux
+      Name		      "Mux2"
+      Ports		      [3, 1]
+      Position		      [780, 76, 785, 114]
+      ShowName		      off
+      Inputs		      "3"
+      DisplayOption	      "bar"
+    }
+    Block {
+      BlockType		      Mux
+      Name		      "Mux3"
+      Ports		      [5, 1]
+      Position		      [218, 600, 492, 645]
+      Orientation	      "down"
+      Inputs		      "5"
+    }
+    Block {
+      BlockType		      Display
+      Name		      "Nr"
+      Ports		      [1]
+      Position		      [810, 165, 905, 195]
+      Decimation	      "1"
+    }
+    Block {
+      BlockType		      ToWorkspace
+      Name		      "Nr1"
+      Position		      [230, 434, 275, 456]
+      ForegroundColor	      "blue"
+      ShowName		      off
+      VariableName	      "T"
+      MaxDataPoints	      "inf"
+      SampleTime	      "tss"
+      SaveFormat	      "Array"
+    }
+    Block {
+      BlockType		      ToWorkspace
+      Name		      "Nr2"
+      Position		      [230, 539, 275, 561]
+      ForegroundColor	      "blue"
+      ShowName		      off
+      VariableName	      "Te"
+      MaxDataPoints	      "inf"
+      SampleTime	      "tss"
+      SaveFormat	      "Array"
+    }
+    Block {
+      BlockType		      ToWorkspace
+      Name		      "Nr3"
+      Position		      [275, 494, 320, 516]
+      ForegroundColor	      "blue"
+      ShowName		      off
+      VariableName	      "Nr"
+      MaxDataPoints	      "inf"
+      SampleTime	      "tss"
+      SaveFormat	      "Array"
+    }
+    Block {
+      BlockType		      ToWorkspace
+      Name		      "Nr4"
+      Position		      [115, 19, 160, 41]
+      ForegroundColor	      "blue"
+      ShowName		      off
+      VariableName	      "t"
+      MaxDataPoints	      "inf"
+      SampleTime	      "tss"
+      SaveFormat	      "Array"
+    }
+    Block {
+      BlockType		      ToWorkspace
+      Name		      "Nr5"
+      Position		      [360, 44, 405, 66]
+      ForegroundColor	      "blue"
+      ShowName		      off
+      VariableName	      "f"
+      MaxDataPoints	      "inf"
+      SampleTime	      "tss"
+      SaveFormat	      "Array"
+    }
+    Block {
+      BlockType		      ToWorkspace
+      Name		      "Nr6"
+      Position		      [820, 84, 865, 106]
+      ForegroundColor	      "blue"
+      ShowName		      off
+      VariableName	      "i"
+      MaxDataPoints	      "inf"
+      SampleTime	      "tss"
+      SaveFormat	      "Array"
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "PID Controller"
+      Ports		      [1, 1]
+      Position		      [125, 202, 170, 228]
+      ShowName		      off
+      SourceBlock	      "simulink_extras/Additional\nLinear/PID Controll"
+"er"
+      SourceType	      "PID Controller"
+      ShowPortLabels	      on
+      P			      "32"
+      I			      "0.055"
+      D			      "0"
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "SVM_DTC Swithcing"
+      Ports		      [8, 3]
+      Position		      [355, 162, 425, 443]
+      DropShadow	      on
+      TreatAsAtomicUnit	      off
+      MinAlgLoopOccurrences   off
+      RTWSystemCode	      "Auto"
+      System {
+	Name			"SVM_DTC Swithcing"
+	Location		[-6, 50, 1010, 764]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "phis"
+	  Position		  [15, 293, 45, 307]
+	  Port			  "1"
+	  IconDisplay		  "Port number"
+	  LatchInput		  off
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Te*"
+	  Position		  [25, 177, 55, 193]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	  LatchInput		  off
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Te"
+	  Position		  [25, 113, 55, 127]
+	  Port			  "3"
+	  IconDisplay		  "Port number"
+	  LatchInput		  off
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "phids"
+	  Position		  [185, 468, 215, 482]
+	  ForegroundColor	  "lightBlue"
+	  Port			  "4"
+	  IconDisplay		  "Port number"
+	  LatchInput		  off
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "phiqs"
+	  Position		  [185, 518, 215, 532]
+	  ForegroundColor	  "green"
+	  Port			  "5"
+	  IconDisplay		  "Port number"
+	  LatchInput		  off
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "wre"
+	  Position		  [140, 68, 170, 82]
+	  Port			  "6"
+	  IconDisplay		  "Port number"
+	  LatchInput		  off
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "phidr"
+	  Position		  [15, 13, 45, 27]
+	  ForegroundColor	  "lightBlue"
+	  Port			  "7"
+	  IconDisplay		  "Port number"
+	  LatchInput		  off
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "phiqr"
+	  Position		  [15, 43, 45, 57]
+	  ForegroundColor	  "green"
+	  Port			  "8"
+	  IconDisplay		  "Port number"
+	  LatchInput		  off
+	}
+	Block {
+	  BlockType		  Product
+	  Name			  "*"
+	  Ports			  [2, 1]
+	  Position		  [305, 34, 315, 76]
+	  InputSameDT		  off
+	  RndMeth		  "Floor"
+	}
+	Block {
+	  BlockType		  SubSystem
+	  Name			  "2 to 3 phase"
+	  Ports			  [2, 3]
+	  Position		  [570, 213, 615, 307]
+	  DropShadow		  on
+	  TreatAsAtomicUnit	  off
+	  MinAlgLoopOccurrences	  off
+	  RTWSystemCode		  "Auto"
+	  System {
+	    Name		    "2 to 3 phase"
+	    Location		    [31, 106, 513, 301]
+	    Open		    off
+	    ModelBrowserVisibility  off
+	    ModelBrowserWidth	    200
+	    ScreenColor		    "white"
+	    PaperOrientation	    "landscape"
+	    PaperPositionMode	    "auto"
+	    PaperType		    "usletter"
+	    PaperUnits		    "inches"
+	    ZoomFactor		    "100"
+	    Block {
+	      BlockType		      Inport
+	      Name		      "d"
+	      Position		      [40, 48, 70, 62]
+	      ForegroundColor	      "lightBlue"
+	      Port		      "1"
+	      IconDisplay	      "Port number"
+	      LatchInput	      off
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "q"
+	      Position		      [40, 108, 70, 122]
+	      ForegroundColor	      "green"
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	      LatchInput	      off
+	    }
+	    Block {
+	      BlockType		      Demux
+	      Name		      "Demux"
+	      Ports		      [1, 3]
+	      Position		      [270, 42, 280, 138]
+	      BackgroundColor	      "black"
+	      ShowName		      off
+	      Outputs		      "3"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "Matrix\nGain"
+	      Position		      [170, 75, 200, 105]
+	      Gain		      "[1 0; -1/2 sqrt(3)/2; -1/2 -sqrt(3)/2]"
+	      Multiplication	      "Matrix(K*u)"
+	    }
+	    Block {
+	      BlockType		      Mux
+	      Name		      "Mux"
+	      Ports		      [2, 1]
+	      Position		      [95, 44, 100, 131]
+	      ShowName		      off
+	      Inputs		      "2"
+	      DisplayOption	      "bar"
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "a"
+	      Position		      [365, 33, 395, 47]
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "b"
+	      Position		      [365, 83, 395, 97]
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "c"
+	      Position		      [365, 133, 395, 147]
+	      Port		      "3"
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Line {
+	      SrcBlock		      "Mux"
+	      SrcPort		      1
+	      DstBlock		      "Matrix\nGain"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Matrix\nGain"
+	      SrcPort		      1
+	      DstBlock		      "Demux"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "d"
+	      SrcPort		      1
+	      Points		      [0, 10]
+	      DstBlock		      "Mux"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "q"
+	      SrcPort		      1
+	      Points		      [5, 0]
+	      DstBlock		      "Mux"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Demux"
+	      SrcPort		      2
+	      DstBlock		      "b"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Demux"
+	      SrcPort		      3
+	      Points		      [30, 0; 0, 20]
+	      DstBlock		      "c"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Demux"
+	      SrcPort		      1
+	      Points		      [30, 0; 0, -20]
+	      DstBlock		      "a"
+	      DstPort		      1
+	    }
+	    Annotation {
+	      Name		      "2 to 3 phase conversion"
+	      Position		      [126, 14]
+	      ForegroundColor	      "blue"
+	      FontName		      "Arial"
+	      FontSize		      11
+	    }
+	  }
+	}
+	Block {
+	  BlockType		  SubSystem
+	  Name			  "Angle\nEstimator"
+	  Ports			  [2, 1]
+	  Position		  [310, 450, 355, 550]
+	  DropShadow		  on
+	  ShowPortLabels	  off
+	  TreatAsAtomicUnit	  off
+	  MinAlgLoopOccurrences	  off
+	  RTWSystemCode		  "Auto"
+	  MaskType		  "tt"
+	  MaskIconFrame		  on
+	  MaskIconOpaque	  on
+	  MaskIconRotate	  "none"
+	  MaskIconUnits		  "autoscale"
+	  System {
+	    Name		    "Angle\nEstimator"
+	    Location		    [2, 74, 610, 336]
+	    Open		    off
+	    ModelBrowserVisibility  off
+	    ModelBrowserWidth	    200
+	    ScreenColor		    "white"
+	    PaperOrientation	    "landscape"
+	    PaperPositionMode	    "auto"
+	    PaperType		    "usletter"
+	    PaperUnits		    "inches"
+	    ZoomFactor		    "100"
+	    Block {
+	      BlockType		      Inport
+	      Name		      "Flux_ds"
+	      Position		      [15, 33, 45, 47]
+	      ForegroundColor	      "lightBlue"
+	      Port		      "1"
+	      IconDisplay	      "Port number"
+	      LatchInput	      off
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "Flux_qs"
+	      Position		      [15, 83, 45, 97]
+	      ForegroundColor	      "green"
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	      LatchInput	      off
+	    }
+	    Block {
+	      BlockType		      Abs
+	      Name		      "Abs"
+	      Position		      [270, 55, 300, 85]
+	    }
+	    Block {
+	      BlockType		      Constant
+	      Name		      "Constant1"
+	      Position		      [275, 174, 300, 196]
+	      ShowName		      off
+	      Value		      "2*pi"
+	    }
+	    Block {
+	      BlockType		      Display
+	      Name		      "Display"
+	      Ports		      [1]
+	      Position		      [495, 55, 585, 85]
+	      Decimation	      "1"
+	    }
+	    Block {
+	      BlockType		      Mux
+	      Name		      "Mux"
+	      Ports		      [2, 1]
+	      Position		      [65, 14, 70, 121]
+	      BackgroundColor	      "black"
+	      Inputs		      "2"
+	    }
+	    Block {
+	      BlockType		      Signum
+	      Name		      "Sign"
+	      Position		      [270, 109, 305, 141]
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "Sum1"
+	      Ports		      [2, 1]
+	      Position		      [350, 160, 380, 195]
+	      NamePlacement	      "alternate"
+	      ShowName		      off
+	      Inputs		      "-+"
+	    }
+	    Block {
+	      BlockType		      Switch
+	      Name		      "Switch"
+	      Position		      [400, 45, 425, 205]
+	      ShowName		      off
+	    }
+	    Block {
+	      BlockType		      Fcn
+	      Name		      "x->theta"
+	      Position		      [90, 60, 170, 80]
+	      Expr		      "atan2(u[2],u[1])"
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "Theta"
+	      Position		      [500, 118, 530, 132]
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Line {
+	      SrcBlock		      "Flux_ds"
+	      SrcPort		      1
+	      DstBlock		      "Mux"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Flux_qs"
+	      SrcPort		      1
+	      DstBlock		      "Mux"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Mux"
+	      SrcPort		      1
+	      DstBlock		      "x->theta"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "x->theta"
+	      SrcPort		      1
+	      Points		      [75, 0]
+	      Branch {
+		DstBlock		"Abs"
+		DstPort			1
+	      }
+	      Branch {
+		Points			[0, 55]
+		DstBlock		"Sign"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "Switch"
+	      SrcPort		      1
+	      Points		      [30, 0; 0, -5]
+	      Branch {
+		Points			[25, 0]
+		DstBlock		"Theta"
+		DstPort			1
+	      }
+	      Branch {
+		Points			[0, -50]
+		DstBlock		"Display"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "Sum1"
+	      SrcPort		      1
+	      DstBlock		      "Switch"
+	      DstPort		      3
+	    }
+	    Line {
+	      SrcBlock		      "Constant1"
+	      SrcPort		      1
+	      DstBlock		      "Sum1"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Sign"
+	      SrcPort		      1
+	      DstBlock		      "Switch"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Abs"
+	      SrcPort		      1
+	      Points		      [20, 0]
+	      Branch {
+		DstBlock		"Switch"
+		DstPort			1
+	      }
+	      Branch {
+		Points			[0, 100]
+		DstBlock		"Sum1"
+		DstPort			1
+	      }
+	    }
+	    Annotation {
+	      Name		      "flux angle redian"
+	      Position		      [184, 16]
+	      ForegroundColor	      "blue"
+	      FontName		      "Arial"
+	      FontSize		      11
+	    }
+	  }
+	}
+	Block {
+	  BlockType		  From
+	  Name			  "From1"
+	  Position		  [245, 32, 275, 48]
+	  DialogController	  "Simulink.DDGSource"
+	  CloseFcn		  "tagdialog Close"
+	  GotoTag		  "phis"
+	}
+	Block {
+	  BlockType		  Goto
+	  Name			  "Goto"
+	  Position		  [75, 312, 115, 328]
+	  DialogController	  "Simulink.DDGSource"
+	  GotoTag		  "phis"
+	  TagVisibility		  "local"
+	}
+	Block {
+	  BlockType		  Mux
+	  Name			  "Mux"
+	  Ports			  [3, 1]
+	  Position		  [680, 361, 690, 409]
+	  ShowName		  off
+	  Inputs		  "3"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "PI Conr2"
+	  Ports			  [1, 1]
+	  Position		  [205, 265, 235, 295]
+	  SourceBlock		  "simulink_extras/Additional\nLinear/PID Cont"
+"roller"
+	  SourceType		  "PID Controller"
+	  ShowPortLabels	  on
+	  P			  "4500"
+	  I			  "2"
+	  D			  "0"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "PI con.1"
+	  Ports			  [1, 1]
+	  Position		  [290, 144, 330, 176]
+	  SourceBlock		  "simulink_extras/Additional\nLinear/PID Cont"
+"roller"
+	  SourceType		  "PID Controller"
+	  ShowPortLabels	  on
+	  P			  "34"
+	  I			  "0.05"
+	  D			  "0"
+	}
+	Block {
+	  BlockType		  Saturate
+	  Name			  "Sat-1"
+	  Position		  [280, 268, 305, 292]
+	  UpperLimit		  "200"
+	  LowerLimit		  "-200"
+	}
+	Block {
+	  BlockType		  Saturate
+	  Name			  "Sat-2"
+	  Position		  [445, 138, 475, 172]
+	  UpperLimit		  "200"
+	  LowerLimit		  "-200"
+	}
+	Block {
+	  BlockType		  SubSystem
+	  Name			  "Subsystem"
+	  Ports			  [2, 1]
+	  Position		  [345, 23, 380, 67]
+	  TreatAsAtomicUnit	  off
+	  MinAlgLoopOccurrences	  off
+	  RTWSystemCode		  "Auto"
+	  System {
+	    Name		    "Subsystem"
+	    Location		    [521, 405, 895, 665]
+	    Open		    off
+	    ModelBrowserVisibility  off
+	    ModelBrowserWidth	    200
+	    ScreenColor		    "white"
+	    PaperOrientation	    "landscape"
+	    PaperPositionMode	    "auto"
+	    PaperType		    "usletter"
+	    PaperUnits		    "inches"
+	    ZoomFactor		    "100"
+	    Block {
+	      BlockType		      Inport
+	      Name		      "wre"
+	      Position		      [40, 68, 70, 82]
+	      Port		      "1"
+	      IconDisplay	      "Port number"
+	      LatchInput	      off
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "we*phis"
+	      Position		      [40, 33, 70, 47]
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	      LatchInput	      off
+	    }
+	    Block {
+	      BlockType		      RelationalOperator
+	      Name		      "Relational\nOperator"
+	      Position		      [145, 72, 175, 103]
+	      Operator		      ">"
+	      InputSameDT	      off
+	    }
+	    Block {
+	      BlockType		      Switch
+	      Name		      "Switch"
+	      Position		      [220, 56, 240, 144]
+	      Threshold		      "1"
+	      InputSameDT	      off
+	    }
+	    Block {
+	      BlockType		      Scope
+	      Name		      "scope 21"
+	      Ports		      [3]
+	      Position		      [120, 154, 150, 186]
+	      Location		      [184, 53, 806, 606]
+	      Open		      off
+	      NumInputPorts	      "3"
+	      ZoomMode		      "xonly"
+	      List {
+		ListType		AxesTitles
+		axes1			"inverter input pulse a,b,c."
+		axes2			"%<SignalLabel>"
+		axes3			"%<SignalLabel>"
+	      }
+	      YMin		      "0~0~0"
+	      YMax		      "1~1~1"
+	      SaveName		      "ScopeData40"
+	      DataFormat	      "StructureWithTime"
+	      LimitDataPoints	      off
+	    }
+	    Block {
+	      BlockType		      Constant
+	      Name		      "tss1"
+	      Position		      [155, 130, 180, 150]
+	      Value		      "25"
+	    }
+	    Block {
+	      BlockType		      Constant
+	      Name		      "tss2"
+	      Position		      [30, 100, 55, 120]
+	      Value		      "18"
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "Out1"
+	      Position		      [275, 93, 305, 107]
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Line {
+	      SrcBlock		      "wre"
+	      SrcPort		      1
+	      Points		      [25, 0; 0, 5; 25, 0]
+	      Branch {
+		DstBlock		"Relational\nOperator"
+		DstPort			1
+	      }
+	      Branch {
+		Points			[-25, 0; 0, 80]
+		DstBlock		"scope 21"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "tss2"
+	      SrcPort		      1
+	      Points		      [15, 0]
+	      Branch {
+		Points			[25, 0; 0, -15]
+		DstBlock		"Relational\nOperator"
+		DstPort			2
+	      }
+	      Branch {
+		Points			[0, 60]
+		DstBlock		"scope 21"
+		DstPort			2
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "Relational\nOperator"
+	      SrcPort		      1
+	      Points		      [25, 0]
+	      Branch {
+		DstBlock		"Switch"
+		DstPort			2
+	      }
+	      Branch {
+		Points			[0, 130; -100, 0]
+		DstBlock		"scope 21"
+		DstPort			3
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "tss1"
+	      SrcPort		      1
+	      Points		      [10, 0; 0, -10]
+	      DstBlock		      "Switch"
+	      DstPort		      3
+	    }
+	    Line {
+	      SrcBlock		      "Switch"
+	      SrcPort		      1
+	      DstBlock		      "Out1"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "we*phis"
+	      SrcPort		      1
+	      Points		      [65, 0; 0, 10; 65, 0]
+	      DstBlock		      "Switch"
+	      DstPort		      1
+	    }
+	  }
+	}
+	Block {
+	  BlockType		  Sum
+	  Name			  "Sum1"
+	  Ports			  [2, 1]
+	  Position		  [195, 121, 205, 194]
+	  ShowName		  off
+	  Inputs		  "-+"
+	}
+	Block {
+	  BlockType		  Sum
+	  Name			  "Sum2"
+	  Ports			  [2, 1]
+	  Position		  [410, 135, 420, 170]
+	  ShowName		  off
+	  InputSameDT		  off
+	  OutDataTypeMode	  "Inherit via internal rule"
+	}
+	Block {
+	  BlockType		  Sum
+	  Name			  "Sum3"
+	  Ports			  [2, 1]
+	  Position		  [150, 241, 160, 319]
+	  ShowName		  off
+	  Inputs		  "+-"
+	}
+	Block {
+	  BlockType		  Sum
+	  Name			  "Sum4"
+	  Ports			  [2, 1]
+	  Position		  [200, 39, 210, 86]
+	  ShowName		  off
+	  InputSameDT		  off
+	  OutDataTypeMode	  "Inherit via internal rule"
+	}
+	Block {
+	  BlockType		  From
+	  Name			  "Te1"
+	  Position		  [15, 74, 45, 86]
+	  DialogController	  "Simulink.DDGSource"
+	  CloseFcn		  "tagdialog Close"
+	  GotoTag		  "Te"
+	}
+	Block {
+	  BlockType		  Goto
+	  Name			  "Te2"
+	  Position		  [80, 131, 110, 149]
+	  DialogController	  "Simulink.DDGSource"
+	  GotoTag		  "Te"
+	  TagVisibility		  "local"
+	}
+	Block {
+	  BlockType		  SubSystem
+	  Name			  "WSL"
+	  Ports			  [3, 1]
+	  Position		  [80, 21, 125, 79]
+	  TreatAsAtomicUnit	  off
+	  MinAlgLoopOccurrences	  off
+	  RTWSystemCode		  "Auto"
+	  System {
+	    Name		    "WSL"
+	    Location		    [2, 74, 1014, 724]
+	    Open		    off
+	    ModelBrowserVisibility  off
+	    ModelBrowserWidth	    200
+	    ScreenColor		    "white"
+	    PaperOrientation	    "landscape"
+	    PaperPositionMode	    "auto"
+	    PaperType		    "usletter"
+	    PaperUnits		    "inches"
+	    ZoomFactor		    "100"
+	    Block {
+	      BlockType		      Inport
+	      Name		      "phidr"
+	      Position		      [30, 33, 60, 47]
+	      Port		      "1"
+	      IconDisplay	      "Port number"
+	      LatchInput	      off
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "phiqr"
+	      Position		      [30, 83, 60, 97]
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	      LatchInput	      off
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "Te"
+	      Position		      [30, 148, 60, 162]
+	      Port		      "3"
+	      IconDisplay	      "Port number"
+	      LatchInput	      off
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "2 rr/3 P"
+	      Position		      [120, 140, 150, 170]
+	      Gain		      "(2*rr)/(3*P)"
+	    }
+	    Block {
+	      BlockType		      Abs
+	      Name		      "Abs"
+	      Position		      [175, 26, 195, 54]
+	    }
+	    Block {
+	      BlockType		      Math
+	      Name		      "Math\nFunction"
+	      Ports		      [1, 1]
+	      Position		      [85, 30, 115, 50]
+	      Operator		      "square"
+	    }
+	    Block {
+	      BlockType		      Math
+	      Name		      "Math\nFunction1"
+	      Ports		      [1, 1]
+	      Position		      [85, 80, 115, 100]
+	      Operator		      "square"
+	    }
+	    Block {
+	      BlockType		      Math
+	      Name		      "Math\nFunction3"
+	      Ports		      [1, 1]
+	      Position		      [240, 28, 270, 62]
+	      Operator		      "reciprocal"
+	    }
+	    Block {
+	      BlockType		      Product
+	      Name		      "Product1"
+	      Ports		      [2, 1]
+	      Position		      [430, 91, 445, 129]
+	      OutDataTypeMode	      "double"
+	      RndMeth		      "Floor"
+	      SaturateOnIntegerOverflow	off
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "Sum"
+	      Ports		      [2, 1]
+	      Position		      [140, 30, 160, 50]
+	      ShowName		      off
+	      IconShape		      "round"
+	      Inputs		      "|++"
+	      InputSameDT	      off
+	      OutDataTypeMode	      "Inherit via internal rule"
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "wsl"
+	      Position		      [470, 103, 500, 117]
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Line {
+	      SrcBlock		      "Sum"
+	      SrcPort		      1
+	      DstBlock		      "Abs"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Math\nFunction1"
+	      SrcPort		      1
+	      Points		      [30, 0]
+	      DstBlock		      "Sum"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Math\nFunction"
+	      SrcPort		      1
+	      DstBlock		      "Sum"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "2 rr/3 P"
+	      SrcPort		      1
+	      Points		      [95, 0; 0, -35]
+	      DstBlock		      "Product1"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "phidr"
+	      SrcPort		      1
+	      DstBlock		      "Math\nFunction"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "phiqr"
+	      SrcPort		      1
+	      DstBlock		      "Math\nFunction1"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Product1"
+	      SrcPort		      1
+	      DstBlock		      "wsl"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Te"
+	      SrcPort		      1
+	      DstBlock		      "2 rr/3 P"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Abs"
+	      SrcPort		      1
+	      Points		      [10, 0; 0, 5]
+	      DstBlock		      "Math\nFunction3"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Math\nFunction3"
+	      SrcPort		      1
+	      Points		      [140, 0]
+	      DstBlock		      "Product1"
+	      DstPort		      1
+	    }
+	    Annotation {
+	      Name		      "2*te*rr/3*P*(phir)2"
+	      Position		      [324, 87]
+	    }
+	  }
+	}
+	Block {
+	  BlockType		  ZeroOrderHold
+	  Name			  "Zero-Order\nHold"
+	  Position		  [500, 144, 520, 166]
+	  NamePlacement		  "alternate"
+	  ShowName		  off
+	  SampleTime		  "tss"
+	  Port {
+	    PortNumber		    1
+	    Name		    "vqe"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	    ShowSigGenPortName	    on
+	  }
+	}
+	Block {
+	  BlockType		  ZeroOrderHold
+	  Name			  "Zero-Order\nHold2"
+	  Position		  [335, 270, 355, 290]
+	  NamePlacement		  "alternate"
+	  ShowName		  off
+	  SampleTime		  "tss"
+	}
+	Block {
+	  BlockType		  Gain
+	  Name			  "gain"
+	  Position		  [90, 245, 120, 275]
+	  NamePlacement		  "alternate"
+	}
+	Block {
+	  BlockType		  SubSystem
+	  Name			  "inverter"
+	  Ports			  [3, 3]
+	  Position		  [815, 198, 875, 372]
+	  DropShadow		  on
+	  TreatAsAtomicUnit	  off
+	  MinAlgLoopOccurrences	  off
+	  RTWSystemCode		  "Auto"
+	  System {
+	    Name		    "inverter"
+	    Location		    [438, 82, 1000, 716]
+	    Open		    off
+	    ModelBrowserVisibility  off
+	    ModelBrowserWidth	    200
+	    ScreenColor		    "white"
+	    PaperOrientation	    "landscape"
+	    PaperPositionMode	    "auto"
+	    PaperType		    "usletter"
+	    PaperUnits		    "inches"
+	    ZoomFactor		    "100"
+	    Block {
+	      BlockType		      Inport
+	      Name		      "In1"
+	      Position		      [15, 143, 45, 157]
+	      Port		      "1"
+	      IconDisplay	      "Port number"
+	      LatchInput	      off
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "In2"
+	      Position		      [20, 278, 50, 292]
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	      LatchInput	      off
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "In3"
+	      Position		      [20, 428, 50, 442]
+	      Port		      "3"
+	      IconDisplay	      "Port number"
+	      LatchInput	      off
+	    }
+	    Block {
+	      BlockType		      Constant
+	      Name		      "-0.5*Vdc"
+	      Position		      [85, 181, 115, 199]
+	      Value		      "(-0.5)*Vdc"
+	    }
+	    Block {
+	      BlockType		      Constant
+	      Name		      "0.5*Vdc"
+	      Position		      [85, 106, 115, 124]
+	      Value		      "0.5*Vdc"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "1/3"
+	      Position		      [250, 165, 280, 195]
+	      Gain		      "1/3"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "2/3"
+	      Position		      [250, 105, 280, 135]
+	      Gain		      "2/3"
+	    }
+	    Block {
+	      BlockType		      Constant
+	      Name		      "Constant2"
+	      Position		      [85, 241, 115, 259]
+	      Value		      "0.5*Vdc"
+	    }
+	    Block {
+	      BlockType		      Constant
+	      Name		      "Constant3"
+	      Position		      [85, 316, 115, 334]
+	      Value		      "(-0.5)*Vdc"
+	    }
+	    Block {
+	      BlockType		      Constant
+	      Name		      "Constant4"
+	      Position		      [85, 391, 115, 409]
+	      Value		      "0.5*Vdc"
+	    }
+	    Block {
+	      BlockType		      Constant
+	      Name		      "Constant5"
+	      Position		      [85, 466, 115, 484]
+	      Value		      "(-0.5)*Vdc"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "Gain2"
+	      Position		      [265, 390, 295, 420]
+	      Gain		      "2/3"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "Gain4"
+	      Position		      [255, 295, 285, 325]
+	      Gain		      "1/3"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "Gain5"
+	      Position		      [260, 450, 290, 480]
+	      Gain		      "1/3"
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "Sum"
+	      Ports		      [3, 1]
+	      Position		      [420, 104, 435, 156]
+	      ShowName		      off
+	      Inputs		      "+--"
+	      InputSameDT	      off
+	      OutDataTypeMode	      "Inherit via internal rule"
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "Sum1"
+	      Ports		      [3, 1]
+	      Position		      [420, 244, 435, 296]
+	      ShowName		      off
+	      Inputs		      "+--"
+	      InputSameDT	      off
+	      OutDataTypeMode	      "Inherit via internal rule"
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "Sum2"
+	      Ports		      [3, 1]
+	      Position		      [425, 404, 440, 456]
+	      ShowName		      off
+	      Inputs		      "+--"
+	      InputSameDT	      off
+	      OutDataTypeMode	      "Inherit via internal rule"
+	    }
+	    Block {
+	      BlockType		      Switch
+	      Name		      "Switch"
+	      Position		      [165, 121, 185, 179]
+	      Threshold		      "1"
+	      InputSameDT	      off
+	    }
+	    Block {
+	      BlockType		      Switch
+	      Name		      "Switch1"
+	      Position		      [165, 256, 185, 314]
+	      Threshold		      "1"
+	      InputSameDT	      off
+	    }
+	    Block {
+	      BlockType		      Switch
+	      Name		      "Switch2"
+	      Position		      [165, 406, 185, 464]
+	      Threshold		      "1"
+	      InputSameDT	      off
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "gain"
+	      Position		      [255, 240, 285, 270]
+	      Gain		      "2/3"
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "vsan"
+	      Position		      [515, 130, 545, 140]
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "vsbn"
+	      Position		      [515, 265, 545, 275]
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "vscn"
+	      Position		      [515, 420, 545, 430]
+	      Port		      "3"
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Line {
+	      SrcBlock		      "-0.5*Vdc"
+	      SrcPort		      1
+	      Points		      [15, 0; 0, -20]
+	      DstBlock		      "Switch"
+	      DstPort		      3
+	    }
+	    Line {
+	      SrcBlock		      "0.5*Vdc"
+	      SrcPort		      1
+	      Points		      [15, 0; 0, 15]
+	      DstBlock		      "Switch"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Constant3"
+	      SrcPort		      1
+	      Points		      [15, 0; 0, -20]
+	      DstBlock		      "Switch1"
+	      DstPort		      3
+	    }
+	    Line {
+	      SrcBlock		      "Constant2"
+	      SrcPort		      1
+	      Points		      [15, 0; 0, 15]
+	      DstBlock		      "Switch1"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Constant5"
+	      SrcPort		      1
+	      Points		      [15, 0; 0, -20]
+	      DstBlock		      "Switch2"
+	      DstPort		      3
+	    }
+	    Line {
+	      SrcBlock		      "Constant4"
+	      SrcPort		      1
+	      Points		      [15, 0; 0, 15]
+	      DstBlock		      "Switch2"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Switch2"
+	      SrcPort		      1
+	      Points		      [45, 0; 0, -5]
+	      Branch {
+		Points			[0, -25]
+		DstBlock		"Gain2"
+		DstPort			1
+	      }
+	      Branch {
+		Points			[0, 35]
+		DstBlock		"Gain5"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "Switch1"
+	      SrcPort		      1
+	      Points		      [30, 0; 0, -5]
+	      Branch {
+		Points			[0, -25]
+		DstBlock		"gain"
+		DstPort			1
+	      }
+	      Branch {
+		Points			[0, 30]
+		DstBlock		"Gain4"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "Switch"
+	      SrcPort		      1
+	      Points		      [35, 0; 0, -10]
+	      Branch {
+		Points			[0, -20]
+		DstBlock		"2/3"
+		DstPort			1
+	      }
+	      Branch {
+		Points			[0, 40]
+		DstBlock		"1/3"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "2/3"
+	      SrcPort		      1
+	      Points		      [35, 0; 0, -5]
+	      DstBlock		      "Sum"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Gain4"
+	      SrcPort		      1
+	      Points		      [30, 0]
+	      Branch {
+		Points			[10, 0; 0, -180]
+		DstBlock		"Sum"
+		DstPort			2
+	      }
+	      Branch {
+		Points			[0, 120]
+		DstBlock		"Sum2"
+		DstPort			2
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "Gain5"
+	      SrcPort		      1
+	      Points		      [55, 0; 0, -180]
+	      Branch {
+		Points			[0, -140]
+		DstBlock		"Sum"
+		DstPort			3
+	      }
+	      Branch {
+		DstBlock		"Sum1"
+		DstPort			3
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "gain"
+	      SrcPort		      1
+	      DstBlock		      "Sum1"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Gain2"
+	      SrcPort		      1
+	      Points		      [110, 0]
+	      DstBlock		      "Sum2"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "1/3"
+	      SrcPort		      1
+	      Points		      [105, 0; 0, 50]
+	      Branch {
+		Points			[0, 45; 15, 0]
+		DstBlock		"Sum1"
+		DstPort			2
+	      }
+	      Branch {
+		Points			[0, 215]
+		DstBlock		"Sum2"
+		DstPort			3
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "In1"
+	      SrcPort		      1
+	      DstBlock		      "Switch"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "In2"
+	      SrcPort		      1
+	      DstBlock		      "Switch1"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "In3"
+	      SrcPort		      1
+	      DstBlock		      "Switch2"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Sum1"
+	      SrcPort		      1
+	      DstBlock		      "vsbn"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Sum"
+	      SrcPort		      1
+	      Points		      [25, 0; 0, 5]
+	      DstBlock		      "vsan"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Sum2"
+	      SrcPort		      1
+	      Points		      [25, 0; 0, -5]
+	      DstBlock		      "vscn"
+	      DstPort		      1
+	    }
+	    Annotation {
+	      Name		      "inverter  mathamatical model"
+	      Position		      [237, 50]
+	      ForegroundColor	      "blue"
+	      FontName		      "Arial"
+	      FontSize		      12
+	    }
+	  }
+	}
+	Block {
+	  BlockType		  Step
+	  Name			  "phis*"
+	  Position		  [20, 250, 40, 270]
+	  ForegroundColor	  "red"
+	  Time			  "0"
+	  After			  "0.7"
+	  SampleTime		  "tss"
+	}
+	Block {
+	  BlockType		  SubSystem
+	  Name			  "pulse\ngen."
+	  Ports			  [3, 3]
+	  Position		  [665, 205, 715, 315]
+	  DropShadow		  on
+	  TreatAsAtomicUnit	  off
+	  MinAlgLoopOccurrences	  off
+	  RTWSystemCode		  "Auto"
+	  System {
+	    Name		    "pulse\ngen."
+	    Location		    [-4, 82, 1008, 744]
+	    Open		    off
+	    ModelBrowserVisibility  off
+	    ModelBrowserWidth	    200
+	    ScreenColor		    "white"
+	    PaperOrientation	    "landscape"
+	    PaperPositionMode	    "auto"
+	    PaperType		    "usletter"
+	    PaperUnits		    "inches"
+	    ZoomFactor		    "100"
+	    Block {
+	      BlockType		      Inport
+	      Name		      "vas"
+	      Position		      [15, 98, 45, 112]
+	      Port		      "1"
+	      IconDisplay	      "Port number"
+	      LatchInput	      off
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "vbs"
+	      Position		      [15, 178, 45, 192]
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	      LatchInput	      off
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "vcs"
+	      Position		      [15, 248, 45, 262]
+	      Port		      "3"
+	      IconDisplay	      "Port number"
+	      LatchInput	      off
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "0.5"
+	      Position		      [460, 56, 490, 84]
+	      Gain		      "1/2"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "1/2"
+	      Position		      [555, 144, 580, 166]
+	      Gain		      "1/2"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "1/4"
+	      Position		      [455, 107, 485, 143]
+	      Gain		      "1/4"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "20e4"
+	      Position		      [670, 121, 705, 159]
+	      Gain		      "20e4"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "Gain6"
+	      Position		      [550, 199, 575, 221]
+	      Gain		      "1/2"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "Gain7"
+	      Position		      [545, 239, 570, 261]
+	      Gain		      "1/2"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "Gain8"
+	      Position		      [685, 241, 735, 299]
+	      Gain		      "20e4"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "Gain9"
+	      Position		      [680, 189, 720, 221]
+	      Gain		      "20e4"
+	    }
+	    Block {
+	      BlockType		      Goto
+	      Name		      "Goto3"
+	      Position		      [300, 268, 345, 292]
+	      DialogController	      "Simulink.DDGSource"
+	      GotoTag		      "Tmax"
+	      TagVisibility	      "local"
+	    }
+	    Block {
+	      BlockType		      MinMax
+	      Name		      "Max"
+	      Ports		      [3, 1]
+	      Position		      [230, 184, 260, 236]
+	      Function		      "max"
+	      Inputs		      "3"
+	    }
+	    Block {
+	      BlockType		      MinMax
+	      Name		      "Min"
+	      Ports		      [3, 1]
+	      Position		      [230, 87, 260, 133]
+	      Function		      "min"
+	      Inputs		      "3"
+	    }
+	    Block {
+	      BlockType		      RelationalOperator
+	      Name		      "RO"
+	      Position		      [805, 122, 835, 153]
+	      InputSameDT	      off
+	    }
+	    Block {
+	      BlockType		      RelationalOperator
+	      Name		      "RO1"
+	      Position		      [805, 187, 835, 218]
+	      InputSameDT	      off
+	    }
+	    Block {
+	      BlockType		      RelationalOperator
+	      Name		      "RO2"
+	      Position		      [805, 252, 835, 283]
+	      InputSameDT	      off
+	    }
+	    Block {
+	      BlockType		      Reference
+	      Name		      "Repeating\nSequence"
+	      Ports		      [0, 1]
+	      Position		      [700, 20, 730, 50]
+	      SourceBlock	      "simulink/Sources/Repeating\nSequence"
+	      SourceType	      "Repeating table"
+	      ShowPortLabels	      on
+	      rep_seq_t		      "[0 0.5*tss tss]"
+	      rep_seq_y		      "[0 10 0]"
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "Sum4"
+	      Ports		      [2, 1]
+	      Position		      [305, 141, 325, 179]
+	      ShowName		      off
+	      Inputs		      "-+"
+	      InputSameDT	      off
+	      OutDataTypeMode	      "Inherit via internal rule"
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "Sum5"
+	      Ports		      [2, 1]
+	      Position		      [400, 131, 420, 169]
+	      ShowName		      off
+	      Inputs		      "+-"
+	      InputSameDT	      off
+	      OutDataTypeMode	      "Inherit via internal rule"
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "Sum6"
+	      Ports		      [2, 1]
+	      Position		      [510, 91, 530, 129]
+	      ShowName		      off
+	      InputSameDT	      off
+	      OutDataTypeMode	      "Inherit via internal rule"
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "Sum7"
+	      Ports		      [2, 1]
+	      Position		      [620, 121, 640, 159]
+	      ShowName		      off
+	      Inputs		      "+-"
+	      InputSameDT	      off
+	      OutDataTypeMode	      "Inherit via internal rule"
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "Sum8"
+	      Ports		      [2, 1]
+	      Position		      [620, 186, 640, 224]
+	      ShowName		      off
+	      Inputs		      "+-"
+	      InputSameDT	      off
+	      OutDataTypeMode	      "Inherit via internal rule"
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "Sum9"
+	      Ports		      [2, 1]
+	      Position		      [620, 251, 640, 289]
+	      ShowName		      off
+	      Inputs		      "+-"
+	      InputSameDT	      off
+	      OutDataTypeMode	      "Inherit via internal rule"
+	    }
+	    Block {
+	      BlockType		      Goto
+	      Name		      "Ta"
+	      Position		      [185, 34, 210, 56]
+	      DialogController	      "Simulink.DDGSource"
+	      GotoTag		      "Ta"
+	      TagVisibility	      "local"
+	    }
+	    Block {
+	      BlockType		      From
+	      Name		      "Ta1"
+	      Position		      [470, 168, 500, 192]
+	      DialogController	      "Simulink.DDGSource"
+	      CloseFcn		      "tagdialog Close"
+	      GotoTag		      "Ta"
+	    }
+	    Block {
+	      BlockType		      Goto
+	      Name		      "Tb"
+	      Position		      [120, 134, 145, 156]
+	      DialogController	      "Simulink.DDGSource"
+	      GotoTag		      "Tb"
+	      TagVisibility	      "local"
+	    }
+	    Block {
+	      BlockType		      From
+	      Name		      "Tb1"
+	      Position		      [435, 218, 465, 242]
+	      DialogController	      "Simulink.DDGSource"
+	      CloseFcn		      "tagdialog Close"
+	      GotoTag		      "Tb"
+	    }
+	    Block {
+	      BlockType		      Goto
+	      Name		      "Tc"
+	      Position		      [165, 299, 190, 321]
+	      DialogController	      "Simulink.DDGSource"
+	      GotoTag		      "Tc"
+	      TagVisibility	      "local"
+	    }
+	    Block {
+	      BlockType		      From
+	      Name		      "Tc1"
+	      Position		      [440, 278, 470, 302]
+	      DialogController	      "Simulink.DDGSource"
+	      CloseFcn		      "tagdialog Close"
+	      GotoTag		      "Tc"
+	    }
+	    Block {
+	      BlockType		      From
+	      Name		      "Tmax"
+	      Position		      [325, 34, 365, 56]
+	      DialogController	      "Simulink.DDGSource"
+	      CloseFcn		      "tagdialog Close"
+	      GotoTag		      "Tmax"
+	    }
+	    Block {
+	      BlockType		      Scope
+	      Name		      "scope24"
+	      Ports		      [3]
+	      Position		      [545, 304, 575, 336]
+	      Location		      [124, 53, 806, 606]
+	      Open		      off
+	      NumInputPorts	      "3"
+	      ZoomMode		      "xonly"
+	      List {
+		ListType		AxesTitles
+		axes1			"Ta"
+		axes2			"Tb"
+		axes3			"Tc"
+	      }
+	      YMin		      "0~-9e-006~0.95"
+	      YMax		      "9~-5.75e-006~1.05"
+	      SaveName		      "ScopeData16"
+	      DataFormat	      "StructureWithTime"
+	      LimitDataPoints	      off
+	    }
+	    Block {
+	      BlockType		      SubSystem
+	      Name		      "t1t2max"
+	      Ports		      [1, 1]
+	      Position		      [345, 135, 370, 185]
+	      TreatAsAtomicUnit	      off
+	      MinAlgLoopOccurrences   off
+	      RTWSystemCode	      "Auto"
+	      System {
+		Name			"t1t2max"
+		Location		[521, 405, 895, 665]
+		Open			off
+		ModelBrowserVisibility	off
+		ModelBrowserWidth	200
+		ScreenColor		"white"
+		PaperOrientation	"landscape"
+		PaperPositionMode	"auto"
+		PaperType		"usletter"
+		PaperUnits		"inches"
+		ZoomFactor		"100"
+		Block {
+		  BlockType		  Inport
+		  Name			  "In1"
+		  Position		  [40, 68, 70, 82]
+		  Port			  "1"
+		  IconDisplay		  "Port number"
+		  LatchInput		  off
+		}
+		Block {
+		  BlockType		  RelationalOperator
+		  Name			  "Relational\nOperator"
+		  Position		  [145, 72, 175, 103]
+		  Operator		  "<="
+		  InputSameDT		  off
+		}
+		Block {
+		  BlockType		  Switch
+		  Name			  "Switch"
+		  Position		  [220, 56, 240, 144]
+		  Threshold		  "1"
+		  InputSameDT		  off
+		}
+		Block {
+		  BlockType		  Scope
+		  Name			  "scope1"
+		  Ports			  [3]
+		  Position		  [130, 169, 160, 201]
+		  Location		  [124, 53, 412, 606]
+		  Open			  off
+		  NumInputPorts		  "3"
+		  ZoomMode		  "xonly"
+		  List {
+		    ListType		    AxesTitles
+		    axes1		    "Ta"
+		    axes2		    "Tb"
+		    axes3		    "Tc"
+		  }
+		  YMin			  "0~0~0.95"
+		  YMax			  "9~0.00015~1.05"
+		  SaveName		  "ScopeData42"
+		  DataFormat		  "StructureWithTime"
+		  LimitDataPoints	  off
+		}
+		Block {
+		  BlockType		  Scope
+		  Name			  "scope24"
+		  Ports			  [3]
+		  Position		  [300, 149, 330, 181]
+		  Location		  [124, 53, 806, 606]
+		  Open			  off
+		  NumInputPorts		  "3"
+		  ZoomMode		  "xonly"
+		  List {
+		    ListType		    AxesTitles
+		    axes1		    "Ta"
+		    axes2		    "Tb"
+		    axes3		    "Tc"
+		  }
+		  YMin			  "0~-9e-006~0.95"
+		  YMax			  "9~-5.75e-006~1.05"
+		  SaveName		  "ScopeData41"
+		  DataFormat		  "StructureWithTime"
+		  LimitDataPoints	  off
+		}
+		Block {
+		  BlockType		  Constant
+		  Name			  "tss1"
+		  Position		  [125, 130, 150, 150]
+		  Value			  "tss"
+		}
+		Block {
+		  BlockType		  Constant
+		  Name			  "tss2"
+		  Position		  [45, 110, 70, 130]
+		  Value			  "tss"
+		}
+		Block {
+		  BlockType		  Outport
+		  Name			  "Out1"
+		  Position		  [275, 93, 305, 107]
+		  IconDisplay		  "Port number"
+		  BusOutputAsStruct	  off
+		}
+		Line {
+		  SrcBlock		  "In1"
+		  SrcPort		  1
+		  Points		  [25, 0; 0, 5; 5, 0]
+		  Branch {
+		    Points		    [10, 0]
+		    Branch {
+		    DstBlock		    "Relational\nOperator"
+		    DstPort		    1
+		    }
+		    Branch {
+		    Points		    [0, -40; 80, 0; 0, 15]
+		    Branch {
+		    Points		    [0, 15]
+		    DstBlock		    "Switch"
+		    DstPort		    1
+		    }
+		    Branch {
+		    Points		    [0, 110]
+		    DstBlock		    "scope24"
+		    DstPort		    2
+		    }
+		    }
+		  }
+		  Branch {
+		    Points		    [0, 95]
+		    DstBlock		    "scope1"
+		    DstPort		    1
+		  }
+		}
+		Line {
+		  SrcBlock		  "tss2"
+		  SrcPort		  1
+		  Points		  [0, -15; 15, 0]
+		  Branch {
+		    Points		    [10, 0; 0, -10]
+		    DstBlock		    "Relational\nOperator"
+		    DstPort		    2
+		  }
+		  Branch {
+		    Points		    [0, 80]
+		    DstBlock		    "scope1"
+		    DstPort		    2
+		  }
+		}
+		Line {
+		  SrcBlock		  "Relational\nOperator"
+		  SrcPort		  1
+		  Points		  [25, 0]
+		  DstBlock		  "Switch"
+		  DstPort		  2
+		}
+		Line {
+		  SrcBlock		  "tss1"
+		  SrcPort		  1
+		  Points		  [20, 0]
+		  Branch {
+		    Points		    [20, 0; 0, -10]
+		    DstBlock		    "Switch"
+		    DstPort		    3
+		  }
+		  Branch {
+		    Points		    [0, 35]
+		    DstBlock		    "scope24"
+		    DstPort		    3
+		  }
+		}
+		Line {
+		  SrcBlock		  "Switch"
+		  SrcPort		  1
+		  Points		  [10, 0]
+		  Branch {
+		    DstBlock		    "Out1"
+		    DstPort		    1
+		  }
+		  Branch {
+		    Points		    [0, 5]
+		    Branch {
+		    Points		    [0, 50]
+		    DstBlock		    "scope24"
+		    DstPort		    1
+		    }
+		    Branch {
+		    Points		    [0, 125; -140, 0]
+		    DstBlock		    "scope1"
+		    DstPort		    3
+		    }
+		  }
+		}
+	      }
+	    }
+	    Block {
+	      BlockType		      Constant
+	      Name		      "tss"
+	      Position		      [340, 90, 365, 110]
+	      Value		      "tss"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "tss/Vdc"
+	      Position		      [75, 90, 105, 120]
+	      Gain		      "tss/Vdc"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "tss/vdc"
+	      Position		      [65, 170, 95, 200]
+	      Gain		      "tss/Vdc"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "tss\\vdc"
+	      Position		      [85, 240, 115, 270]
+	      Gain		      "tss/Vdc"
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "van"
+	      Position		      [925, 138, 955, 152]
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "vbn"
+	      Position		      [910, 203, 940, 217]
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "vcn"
+	      Position		      [915, 263, 945, 277]
+	      Port		      "3"
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Line {
+	      SrcBlock		      "tss/Vdc"
+	      SrcPort		      1
+	      Points		      [30, 0]
+	      Branch {
+		Points			[0, -60]
+		DstBlock		"Ta"
+		DstPort			1
+	      }
+	      Branch {
+		Points			[10, 0]
+		Branch {
+		  Points		  [10, 0; 0, -10]
+		  DstBlock		  "Min"
+		  DstPort		  1
+		}
+		Branch {
+		  Points		  [0, 90]
+		  DstBlock		  "Max"
+		  DstPort		  1
+		}
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "tss/vdc"
+	      SrcPort		      1
+	      Points		      [20, 0; 5, 0]
+	      Branch {
+		Points			[0, 25]
+		DstBlock		"Max"
+		DstPort			2
+	      }
+	      Branch {
+		Points			[10, 0]
+		Branch {
+		  Points		  [40, 0; 0, -75]
+		  DstBlock		  "Min"
+		  DstPort		  2
+		}
+		Branch {
+		  Points		  [0, -15; -30, 0]
+		  DstBlock		  "Tb"
+		  DstPort		  1
+		}
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "tss\\vdc"
+	      SrcPort		      1
+	      Points		      [-5, 0; 15, 0]
+	      Branch {
+		Points			[65, 0; 0, -25]
+		Branch {
+		  Points		  [0, -105]
+		  DstBlock		  "Min"
+		  DstPort		  3
+		}
+		Branch {
+		  Points		  [0, -5]
+		  DstBlock		  "Max"
+		  DstPort		  3
+		}
+	      }
+	      Branch {
+		Points			[0, 55]
+		DstBlock		"Tc"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "Min"
+	      SrcPort		      1
+	      Points		      [15, 0; 0, 40]
+	      DstBlock		      "Sum4"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Max"
+	      SrcPort		      1
+	      Points		      [-5, 0; 15, 0]
+	      Branch {
+		Points			[5, 0; 0, -40]
+		DstBlock		"Sum4"
+		DstPort			2
+	      }
+	      Branch {
+		Points			[0, 70]
+		DstBlock		"Goto3"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "tss"
+	      SrcPort		      1
+	      Points		      [15, 0]
+	      DstBlock		      "Sum5"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Sum4"
+	      SrcPort		      1
+	      DstBlock		      "t1t2max"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Tmax"
+	      SrcPort		      1
+	      Points		      [75, 0]
+	      DstBlock		      "0.5"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "0.5"
+	      SrcPort		      1
+	      DstBlock		      "Sum6"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Sum6"
+	      SrcPort		      1
+	      Points		      [60, 0; 0, 20]
+	      Branch {
+		DstBlock		"Sum7"
+		DstPort			1
+	      }
+	      Branch {
+		Points			[0, 55]
+		Branch {
+		  Points		  [0, 10]
+		  DstBlock		  "Sum8"
+		  DstPort		  1
+		}
+		Branch {
+		  Points		  [0, 75]
+		  DstBlock		  "Sum9"
+		  DstPort		  1
+		}
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "Ta1"
+	      SrcPort		      1
+	      Points		      [0, -25; 25, 0]
+	      Branch {
+		DstBlock		"1/2"
+		DstPort			1
+	      }
+	      Branch {
+		DstBlock		"scope24"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "Tb1"
+	      SrcPort		      1
+	      Points		      [0, -20; 50, 0]
+	      Branch {
+		DstBlock		"Gain6"
+		DstPort			1
+	      }
+	      Branch {
+		Points			[0, 110]
+		DstBlock		"scope24"
+		DstPort			2
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "Repeating\nSequence"
+	      SrcPort		      1
+	      Points		      [25, 0; 0, 95]
+	      Branch {
+		DstBlock		"RO"
+		DstPort			1
+	      }
+	      Branch {
+		Points			[0, 55]
+		Branch {
+		  Points		  [0, 10]
+		  DstBlock		  "RO1"
+		  DstPort		  1
+		}
+		Branch {
+		  Points		  [0, 75]
+		  DstBlock		  "RO2"
+		  DstPort		  1
+		}
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "RO"
+	      SrcPort		      1
+	      Points		      [35, 0; 0, 5]
+	      DstBlock		      "van"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "1/2"
+	      SrcPort		      1
+	      Points		      [20, 0]
+	      DstBlock		      "Sum7"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Gain6"
+	      SrcPort		      1
+	      Points		      [10, 0; 0, 5]
+	      DstBlock		      "Sum8"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Gain7"
+	      SrcPort		      1
+	      Points		      [0, 30]
+	      DstBlock		      "Sum9"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Tc1"
+	      SrcPort		      1
+	      Points		      [0, -40; 30, 0]
+	      Branch {
+		DstBlock		"Gain7"
+		DstPort			1
+	      }
+	      Branch {
+		Points			[0, 80]
+		DstBlock		"scope24"
+		DstPort			3
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "Sum9"
+	      SrcPort		      1
+	      DstBlock		      "Gain8"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Gain8"
+	      SrcPort		      1
+	      Points		      [10, 0; 0, 5]
+	      DstBlock		      "RO2"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Sum8"
+	      SrcPort		      1
+	      DstBlock		      "Gain9"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Gain9"
+	      SrcPort		      1
+	      Points		      [60, 0; 0, 5]
+	      DstBlock		      "RO1"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Sum7"
+	      SrcPort		      1
+	      DstBlock		      "20e4"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "20e4"
+	      SrcPort		      1
+	      Points		      [80, 0]
+	      DstBlock		      "RO"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "RO2"
+	      SrcPort		      1
+	      Points		      [5, 0; 0, 5; 20, 0; 0, -5]
+	      DstBlock		      "vcn"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "RO1"
+	      SrcPort		      1
+	      Points		      [25, 0; 0, 5]
+	      DstBlock		      "vbn"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "vas"
+	      SrcPort		      1
+	      DstBlock		      "tss/Vdc"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "vcs"
+	      SrcPort		      1
+	      DstBlock		      "tss\\vdc"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "vbs"
+	      SrcPort		      1
+	      DstBlock		      "tss/vdc"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "1/4"
+	      SrcPort		      1
+	      Points		      [0, -5]
+	      DstBlock		      "Sum6"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Sum5"
+	      SrcPort		      1
+	      Points		      [10, 0; 0, -25]
+	      DstBlock		      "1/4"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "t1t2max"
+	      SrcPort		      1
+	      DstBlock		      "Sum5"
+	      DstPort		      2
+	    }
+	    Annotation {
+	      Name		      "Toffset"
+	      Position		      [443, 165]
+	    }
+	    Annotation {
+	      Name		      "pulse gen"
+	      Position		      [166, 13]
+	      ForegroundColor	      "blue"
+	      FontName		      "Arial"
+	      FontSize		      12
+	    }
+	  }
+	}
+	Block {
+	  BlockType		  Scope
+	  Name			  "scope 21"
+	  Ports			  [3]
+	  Position		  [800, 79, 830, 111]
+	  Location		  [184, 53, 806, 606]
+	  Open			  off
+	  NumInputPorts		  "3"
+	  ZoomMode		  "xonly"
+	  List {
+	    ListType		    AxesTitles
+	    axes1		    "inverter input pulse a,b,c."
+	    axes2		    "%<SignalLabel>"
+	    axes3		    "%<SignalLabel>"
+	  }
+	  YMin			  "0~0~0"
+	  YMax			  "1~1~1"
+	  SaveName		  "ScopeData18"
+	  DataFormat		  "StructureWithTime"
+	  LimitDataPoints	  off
+	}
+	Block {
+	  BlockType		  Scope
+	  Name			  "scope 22"
+	  Ports			  [3]
+	  Position		  [940, 134, 970, 166]
+	  Location		  [162, 53, 806, 606]
+	  Open			  off
+	  NumInputPorts		  "3"
+	  ZoomMode		  "xonly"
+	  List {
+	    ListType		    AxesTitles
+	    axes1		    "inverter o/p Vsan"
+	    axes2		    "inverter o/p Vsbn"
+	    axes3		    "inverter o/p Vscn"
+	  }
+	  YMin			  "0~-70~-140"
+	  YMax			  "140~70~0"
+	  SaveName		  "ScopeData27"
+	  DataFormat		  "StructureWithTime"
+	  LimitDataPoints	  off
+	}
+	Block {
+	  BlockType		  Scope
+	  Name			  "scope1"
+	  Ports			  [1]
+	  Position		  [320, 87, 355, 123]
+	  Location		  [270, 53, 806, 606]
+	  Open			  off
+	  NumInputPorts		  "1"
+	  TickLabels		  "on"
+	  ZoomMode		  "xonly"
+	  List {
+	    ListType		    AxesTitles
+	    axes1		    "we"
+	  }
+	  TimeRange		  "0.7000000000000001"
+	  YMin			  "-20"
+	  YMax			  "300"
+	  SaveName		  "ScopeData2"
+	  DataFormat		  "Array"
+	  LimitDataPoints	  off
+	}
+	Block {
+	  BlockType		  Scope
+	  Name			  "scope14"
+	  Ports			  [1]
+	  Position		  [465, 27, 500, 63]
+	  Location		  [6, 53, 806, 606]
+	  Open			  off
+	  NumInputPorts		  "1"
+	  TickLabels		  "on"
+	  ZoomMode		  "xonly"
+	  List {
+	    ListType		    AxesTitles
+	    axes1		    "we*phis"
+	  }
+	  YMin			  "43.5"
+	  YMax			  "47.75"
+	  SaveName		  "ScopeData26"
+	  DataFormat		  "Array"
+	  LimitDataPoints	  off
+	}
+	Block {
+	  BlockType		  Scope
+	  Name			  "scope15"
+	  Ports			  [2]
+	  Position		  [140, 137, 170, 168]
+	  Location		  [118, 53, 806, 606]
+	  Open			  off
+	  NumInputPorts		  "2"
+	  TickLabels		  "on"
+	  ZoomMode		  "xonly"
+	  List {
+	    ListType		    AxesTitles
+	    axes1		    "Te"
+	    axes2		    "Te* ref."
+	  }
+	  YMin			  "12~15"
+	  YMax			  "14.75~15"
+	  SaveName		  "ScopeData24"
+	  DataFormat		  "Array"
+	  LimitDataPoints	  off
+	}
+	Block {
+	  BlockType		  Scope
+	  Name			  "scope16"
+	  Ports			  [2]
+	  Position		  [300, 332, 330, 363]
+	  Location		  [129, 53, 806, 606]
+	  Open			  off
+	  NumInputPorts		  "2"
+	  TickLabels		  "on"
+	  ZoomMode		  "xonly"
+	  List {
+	    ListType		    AxesTitles
+	    axes1		    "ref. Flux-flux"
+	    axes2		    "PI o/p flux error"
+	  }
+	  YMin			  "-10~-0.002"
+	  YMax			  "60~0.019"
+	  SaveName		  "ScopeData21"
+	  DataFormat		  "Array"
+	  LimitDataPoints	  off
+	}
+	Block {
+	  BlockType		  Scope
+	  Name			  "scope17"
+	  Ports			  [2]
+	  Position		  [465, 332, 495, 363]
+	  Location		  [396, 56, 1019, 635]
+	  Open			  off
+	  NumInputPorts		  "2"
+	  TickLabels		  "on"
+	  ZoomMode		  "xonly"
+	  List {
+	    ListType		    AxesTitles
+	    axes1		    "vqe"
+	    axes2		    "vde"
+	  }
+	  YMin			  "81~-25"
+	  YMax			  "101~45"
+	  SaveName		  "ScopeData19"
+	  DataFormat		  "Array"
+	  LimitDataPoints	  off
+	}
+	Block {
+	  BlockType		  Scope
+	  Name			  "scope18"
+	  Ports			  [2]
+	  Position		  [565, 337, 595, 368]
+	  Location		  [163, 53, 806, 606]
+	  Open			  off
+	  NumInputPorts		  "2"
+	  TickLabels		  "on"
+	  ZoomMode		  "xonly"
+	  List {
+	    ListType		    AxesTitles
+	    axes1		    "d"
+	    axes2		    "q"
+	  }
+	  YMin			  "-300~-300"
+	  YMax			  "300~300"
+	  SaveName		  "ScopeData12"
+	  DataFormat		  "Array"
+	  LimitDataPoints	  off
+	}
+	Block {
+	  BlockType		  Scope
+	  Name			  "scope19"
+	  Ports			  [1]
+	  Position		  [710, 370, 740, 400]
+	  Location		  [142, 53, 806, 606]
+	  Open			  off
+	  NumInputPorts		  "1"
+	  TickLabels		  "on"
+	  ZoomMode		  "xonly"
+	  List {
+	    ListType		    AxesTitles
+	    axes1		    "a, b, c"
+	  }
+	  YMin			  "-268"
+	  YMax			  "268"
+	  SaveName		  "ScopeData14"
+	  DataFormat		  "Array"
+	  LimitDataPoints	  off
+	}
+	Block {
+	  BlockType		  Scope
+	  Name			  "scope20"
+	  Ports			  [1]
+	  Position		  [420, 420, 450, 450]
+	  Location		  [209, 53, 806, 606]
+	  Open			  off
+	  NumInputPorts		  "1"
+	  TickLabels		  "on"
+	  ZoomMode		  "xonly"
+	  List {
+	    ListType		    AxesTitles
+	    axes1		    "theta"
+	  }
+	  YMin			  "0"
+	  YMax			  "7"
+	  DataFormat		  "Array"
+	  LimitDataPoints	  off
+	}
+	Block {
+	  BlockType		  SubSystem
+	  Name			  "syn. to stan. "
+	  Ports			  [3, 2]
+	  Position		  [455, 222, 500, 298]
+	  DropShadow		  on
+	  TreatAsAtomicUnit	  off
+	  MinAlgLoopOccurrences	  off
+	  RTWSystemCode		  "Auto"
+	  System {
+	    Name		    "syn. to stan. "
+	    Location		    [383, 181, 882, 507]
+	    Open		    off
+	    ModelBrowserVisibility  off
+	    ModelBrowserWidth	    200
+	    ScreenColor		    "white"
+	    PaperOrientation	    "landscape"
+	    PaperPositionMode	    "auto"
+	    PaperType		    "usletter"
+	    PaperUnits		    "inches"
+	    ZoomFactor		    "100"
+	    Block {
+	      BlockType		      Inport
+	      Name		      "vqe"
+	      Position		      [15, 83, 45, 97]
+	      ForegroundColor	      "green"
+	      Port		      "1"
+	      IconDisplay	      "Port number"
+	      LatchInput	      off
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "vde"
+	      Position		      [15, 28, 45, 42]
+	      ForegroundColor	      "lightBlue"
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	      LatchInput	      off
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "theta\n"
+	      Position		      [15, 243, 45, 257]
+	      Port		      "3"
+	      IconDisplay	      "Port number"
+	      LatchInput	      off
+	    }
+	    Block {
+	      BlockType		      Product
+	      Name		      "*0"
+	      Ports		      [2, 1]
+	      Position		      [270, 26, 300, 59]
+	      ForegroundColor	      "green"
+	      InputSameDT	      off
+	      RndMeth		      "Floor"
+	    }
+	    Block {
+	      BlockType		      Product
+	      Name		      "*1"
+	      Ports		      [2, 1]
+	      Position		      [270, 81, 300, 114]
+	      ForegroundColor	      "green"
+	      InputSameDT	      off
+	      RndMeth		      "Floor"
+	    }
+	    Block {
+	      BlockType		      Product
+	      Name		      "*2"
+	      Ports		      [2, 1]
+	      Position		      [265, 151, 295, 184]
+	      ForegroundColor	      "lightBlue"
+	      InputSameDT	      off
+	      RndMeth		      "Floor"
+	    }
+	    Block {
+	      BlockType		      Product
+	      Name		      "*3"
+	      Ports		      [2, 1]
+	      Position		      [270, 236, 300, 269]
+	      ForegroundColor	      "lightBlue"
+	      InputSameDT	      off
+	      RndMeth		      "Floor"
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "Sum1"
+	      Ports		      [2, 1]
+	      Position		      [375, 155, 395, 175]
+	      ForegroundColor	      "lightBlue"
+	      ShowName		      off
+	      IconShape		      "round"
+	      Inputs		      "|-+"
+	      InputSameDT	      off
+	      OutDataTypeMode	      "Inherit via internal rule"
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "Sum2"
+	      Ports		      [2, 1]
+	      Position		      [380, 35, 400, 55]
+	      ForegroundColor	      "green"
+	      ShowName		      off
+	      IconShape		      "round"
+	      Inputs		      "|++"
+	      InputSameDT	      off
+	      OutDataTypeMode	      "Inherit via internal rule"
+	    }
+	    Block {
+	      BlockType		      Trigonometry
+	      Name		      "s"
+	      Ports		      [1, 1]
+	      Position		      [115, 205, 145, 235]
+	    }
+	    Block {
+	      BlockType		      Trigonometry
+	      Name		      "s1"
+	      Ports		      [1, 1]
+	      Position		      [125, 270, 155, 300]
+	      ShowName		      off
+	      Operator		      "cos"
+	    }
+	    Block {
+	      BlockType		      Scope
+	      Name		      "scope23"
+	      Ports		      [3]
+	      Position		      [125, 134, 155, 166]
+	      Location		      [192, 53, 806, 606]
+	      Open		      off
+	      NumInputPorts	      "3"
+	      ZoomMode		      "xonly"
+	      List {
+		ListType		AxesTitles
+		axes1			"theta in redian"
+		axes2			"sin "
+		axes3			"cos"
+	      }
+	      YMin		      "0.95~0.95~0.95"
+	      YMax		      "1.05~1.05~1.05"
+	      SaveName		      "ScopeData25"
+	      DataFormat	      "StructureWithTime"
+	      LimitDataPoints	      off
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "vsd"
+	      Position		      [450, 158, 480, 172]
+	      ForegroundColor	      "lightBlue"
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "vsq"
+	      Position		      [445, 38, 475, 52]
+	      ForegroundColor	      "green"
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Line {
+	      SrcBlock		      "theta\n"
+	      SrcPort		      1
+	      Points		      [15, 0]
+	      Branch {
+		Points			[20, 0]
+		Branch {
+		  Points		  [0, -30]
+		  DstBlock		  "s"
+		  DstPort		  1
+		}
+		Branch {
+		  Points		  [0, 35]
+		  DstBlock		  "s1"
+		  DstPort		  1
+		}
+	      }
+	      Branch {
+		Points			[0, -110]
+		DstBlock		"scope23"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "s"
+	      SrcPort		      1
+	      Points		      [15, 0]
+	      Branch {
+		Points			[45, 0; 0, -40]
+		Branch {
+		  Points		  [0, -130]
+		  DstBlock		  "*0"
+		  DstPort		  2
+		}
+		Branch {
+		  Points		  [0, -5]
+		  DstBlock		  "*2"
+		  DstPort		  2
+		}
+	      }
+	      Branch {
+		Points			[0, -20; -55, 0]
+		DstBlock		"scope23"
+		DstPort			2
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "s1"
+	      SrcPort		      1
+	      Points		      [20, 0]
+	      Branch {
+		Points			[25, 0; 0, -25; 30, 0]
+		Branch {
+		  DstBlock		  "*3"
+		  DstPort		  2
+		}
+		Branch {
+		  Points		  [0, -155]
+		  DstBlock		  "*1"
+		  DstPort		  2
+		}
+	      }
+	      Branch {
+		Points			[0, -25; -85, 0; 0, -100]
+		DstBlock		"scope23"
+		DstPort			3
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "vde"
+	      SrcPort		      1
+	      Points		      [125, 0]
+	      Branch {
+		DstBlock		"*0"
+		DstPort			1
+	      }
+	      Branch {
+		Points			[0, 210]
+		DstBlock		"*3"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "vqe"
+	      SrcPort		      1
+	      Points		      [115, 0]
+	      Branch {
+		DstBlock		"*1"
+		DstPort			1
+	      }
+	      Branch {
+		Points			[0, 70]
+		DstBlock		"*2"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "*2"
+	      SrcPort		      1
+	      Points		      [15, 0; 0, -5]
+	      DstBlock		      "Sum1"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "*3"
+	      SrcPort		      1
+	      Points		      [80, 0]
+	      DstBlock		      "Sum1"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "*0"
+	      SrcPort		      1
+	      DstBlock		      "Sum2"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "*1"
+	      SrcPort		      1
+	      Points		      [85, 0]
+	      DstBlock		      "Sum2"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Sum2"
+	      SrcPort		      1
+	      DstBlock		      "vsq"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Sum1"
+	      SrcPort		      1
+	      DstBlock		      "vsd"
+	      DstPort		      1
+	    }
+	    Annotation {
+	      Name		      "synchronous to stationary ref. fram"
+	      Position		      [163, 16]
+	      ForegroundColor	      "lightBlue"
+	      FontName		      "Arial"
+	      FontSize		      11
+	    }
+	  }
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "vsan"
+	  Position		  [940, 218, 970, 232]
+	  IconDisplay		  "Port number"
+	  BusOutputAsStruct	  off
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "vsbn"
+	  Position		  [945, 278, 975, 292]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	  BusOutputAsStruct	  off
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "vscn"
+	  Position		  [945, 338, 975, 352]
+	  Port			  "3"
+	  IconDisplay		  "Port number"
+	  BusOutputAsStruct	  off
+	}
+	Line {
+	  SrcBlock		  "phis*"
+	  SrcPort		  1
+	  DstBlock		  "gain"
+	  DstPort		  1
+	}
+	Line {
+	  Labels		  [0, 0]
+	  SrcBlock		  "Angle\nEstimator"
+	  SrcPort		  1
+	  Points		  [25, 0; 0, -45]
+	  Branch {
+	    Points		    [10, 0; 0, -170]
+	    DstBlock		    "syn. to stan. "
+	    DstPort		    3
+	  }
+	  Branch {
+	    Points		    [0, -20]
+	    DstBlock		    "scope20"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "phiqs"
+	  SrcPort		  1
+	  DstBlock		  "Angle\nEstimator"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "phids"
+	  SrcPort		  1
+	  DstBlock		  "Angle\nEstimator"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Sum1"
+	  SrcPort		  1
+	  DstBlock		  "PI con.1"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Sum2"
+	  SrcPort		  1
+	  DstBlock		  "Sat-2"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "pulse\ngen."
+	  SrcPort		  1
+	  Points		  [5, 0; 5, 0]
+	  Branch {
+	    Points		    [0, -140]
+	    DstBlock		    "scope 21"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [-5, 0]
+	    DstBlock		    "inverter"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "pulse\ngen."
+	  SrcPort		  2
+	  Points		  [0, 5; 10, 0]
+	  Branch {
+	    Points		    [0, -5; 10, 0; 0, -165]
+	    DstBlock		    "scope 21"
+	    DstPort		    2
+	  }
+	  Branch {
+	    Points		    [70, 0]
+	    DstBlock		    "inverter"
+	    DstPort		    2
+	  }
+	}
+	Line {
+	  SrcBlock		  "pulse\ngen."
+	  SrcPort		  3
+	  Points		  [0, 5; 15, 0; 0, 10]
+	  Branch {
+	    Points		    [15, 0; 0, -205]
+	    DstBlock		    "scope 21"
+	    DstPort		    3
+	  }
+	  Branch {
+	    Points		    [0, 20; 65, 0]
+	    DstBlock		    "inverter"
+	    DstPort		    3
+	  }
+	}
+	Line {
+	  SrcBlock		  "gain"
+	  SrcPort		  1
+	  DstBlock		  "Sum3"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "phis"
+	  SrcPort		  1
+	  Points		  [0, 0; 70, 0]
+	  Branch {
+	    DstBlock		    "Sum3"
+	    DstPort		    2
+	  }
+	  Branch {
+	    Points		    [-60, 0]
+	    DstBlock		    "Goto"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "Sum3"
+	  SrcPort		  1
+	  Points		  [20, 0]
+	  Branch {
+	    DstBlock		    "PI Conr2"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 75]
+	    DstBlock		    "scope16"
+	    DstPort		    2
+	  }
+	}
+	Line {
+	  SrcBlock		  "Sat-1"
+	  SrcPort		  1
+	  DstBlock		  "Zero-Order\nHold2"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "PI Conr2"
+	  SrcPort		  1
+	  Points		  [15, 0]
+	  Branch {
+	    DstBlock		    "Sat-1"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 60]
+	    DstBlock		    "scope16"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "Mux"
+	  SrcPort		  1
+	  DstBlock		  "scope19"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "From1"
+	  SrcPort		  1
+	  Points		  [5, 0; 0, 5]
+	  DstBlock		  "*"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Sat-2"
+	  SrcPort		  1
+	  DstBlock		  "Zero-Order\nHold"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "inverter"
+	  SrcPort		  1
+	  Points		  [5, 0]
+	  Branch {
+	    DstBlock		    "vsan"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, -85]
+	    DstBlock		    "scope 22"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "Te"
+	  SrcPort		  1
+	  Points		  [0, 0; 25, 0]
+	  Branch {
+	    Points		    [45, 0]
+	    Branch {
+	      Points		      [50, 0]
+	      DstBlock		      "Sum1"
+	      DstPort		      1
+	    }
+	    Branch {
+	      Points		      [-5, 0]
+	      DstBlock		      "scope15"
+	      DstPort		      1
+	    }
+	  }
+	  Branch {
+	    Points		    [-20, 0]
+	    DstBlock		    "Te2"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "PI con.1"
+	  SrcPort		  1
+	  DstBlock		  "Sum2"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "WSL"
+	  SrcPort		  1
+	  DstBlock		  "Sum4"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Te1"
+	  SrcPort		  1
+	  Points		  [15, 0]
+	  DstBlock		  "WSL"
+	  DstPort		  3
+	}
+	Line {
+	  SrcBlock		  "phidr"
+	  SrcPort		  1
+	  Points		  [10, 0; 0, 10]
+	  DstBlock		  "WSL"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "phiqr"
+	  SrcPort		  1
+	  DstBlock		  "WSL"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "wre"
+	  SrcPort		  1
+	  Points		  [10, 0]
+	  Branch {
+	    DstBlock		    "Sum4"
+	    DstPort		    2
+	  }
+	  Branch {
+	    Points		    [0, -40]
+	    DstBlock		    "Subsystem"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "Sum4"
+	  SrcPort		  1
+	  Points		  [55, 0]
+	  Branch {
+	    DstBlock		    "*"
+	    DstPort		    2
+	  }
+	  Branch {
+	    Points		    [0, 40]
+	    DstBlock		    "scope1"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "inverter"
+	  SrcPort		  2
+	  Points		  [15, 0]
+	  Branch {
+	    DstBlock		    "vsbn"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, -135]
+	    DstBlock		    "scope 22"
+	    DstPort		    2
+	  }
+	}
+	Line {
+	  SrcBlock		  "inverter"
+	  SrcPort		  3
+	  Points		  [30, 0]
+	  Branch {
+	    DstBlock		    "vscn"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, -185]
+	    DstBlock		    "scope 22"
+	    DstPort		    3
+	  }
+	}
+	Line {
+	  Name			  "vqe"
+	  Labels		  [4, 0]
+	  SrcBlock		  "Zero-Order\nHold"
+	  SrcPort		  1
+	  Points		  [20, 0; 0, 40; -135, 0; 0, 40; 5, 0]
+	  Branch {
+	    Points		    [0, 105]
+	    DstBlock		    "scope17"
+	    DstPort		    1
+	  }
+	  Branch {
+	    DstBlock		    "syn. to stan. "
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "Zero-Order\nHold2"
+	  SrcPort		  1
+	  Points		  [20, 0; 0, -20; 50, 0]
+	  Branch {
+	    DstBlock		    "syn. to stan. "
+	    DstPort		    2
+	  }
+	  Branch {
+	    Points		    [0, 95]
+	    DstBlock		    "scope17"
+	    DstPort		    2
+	  }
+	}
+	Line {
+	  SrcBlock		  "syn. to stan. "
+	  SrcPort		  1
+	  Points		  [35, 0]
+	  Branch {
+	    DstBlock		    "2 to 3 phase"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 105]
+	    DstBlock		    "scope18"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "syn. to stan. "
+	  SrcPort		  2
+	  Points		  [15, 0]
+	  Branch {
+	    Points		    [5, 0; 0, 5]
+	    DstBlock		    "2 to 3 phase"
+	    DstPort		    2
+	  }
+	  Branch {
+	    Points		    [0, 80]
+	    DstBlock		    "scope18"
+	    DstPort		    2
+	  }
+	}
+	Line {
+	  SrcBlock		  "Te*"
+	  SrcPort		  1
+	  Points		  [65, 0]
+	  Branch {
+	    Points		    [55, 0]
+	    DstBlock		    "Sum1"
+	    DstPort		    2
+	  }
+	  Branch {
+	    DstBlock		    "scope15"
+	    DstPort		    2
+	  }
+	}
+	Line {
+	  SrcBlock		  "2 to 3 phase"
+	  SrcPort		  1
+	  Points		  [5, 0]
+	  Branch {
+	    Points		    [25, 0]
+	    DstBlock		    "pulse\ngen."
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 140]
+	    DstBlock		    "Mux"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "2 to 3 phase"
+	  SrcPort		  2
+	  Points		  [15, 0]
+	  Branch {
+	    DstBlock		    "pulse\ngen."
+	    DstPort		    2
+	  }
+	  Branch {
+	    Points		    [0, 125]
+	    DstBlock		    "Mux"
+	    DstPort		    2
+	  }
+	}
+	Line {
+	  SrcBlock		  "2 to 3 phase"
+	  SrcPort		  3
+	  Points		  [25, 0]
+	  Branch {
+	    Points		    [5, 0]
+	    DstBlock		    "pulse\ngen."
+	    DstPort		    3
+	  }
+	  Branch {
+	    Points		    [0, 110]
+	    DstBlock		    "Mux"
+	    DstPort		    3
+	  }
+	}
+	Line {
+	  SrcBlock		  "*"
+	  SrcPort		  1
+	  DstBlock		  "Subsystem"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "Subsystem"
+	  SrcPort		  1
+	  Points		  [35, 0]
+	  Branch {
+	    DstBlock		    "scope14"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [-25, 0]
+	    DstBlock		    "Sum2"
+	    DstPort		    1
+	  }
+	}
+	Annotation {
+	  Name			  "q"
+	  Position		  [396, 487]
+	  FontName		  "Symbol"
+	  FontSize		  14
+	}
+	Annotation {
+	  Name			  "stator flux speed"
+	  Position		  [260, 83]
+	}
+	Annotation {
+	  Name			  "we"
+	  Position		  [226, 52]
+	}
+	Annotation {
+	  Name			  "we*phis"
+	  Position		  [327, 22]
+	}
+	Annotation {
+	  Name			  "theta"
+	  Position		  [386, 506]
+	}
+	Annotation {
+	  Name			  "vde"
+	  Position		  [407, 250]
+	}
+	Annotation {
+	  Name			  "ref. flux"
+	  Position		  [36, 237]
+	  ForegroundColor	  "red"
+	}
+      }
+    }
+    Block {
+      BlockType		      Saturate
+      Name		      "Saturation3"
+      Position		      [195, 201, 225, 229]
+      ShowName		      off
+      UpperLimit	      "15"
+      LowerLimit	      "-15"
+      Port {
+	PortNumber		1
+	Name			"Te*"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+	ShowSigGenPortName	on
+      }
+    }
+    Block {
+      BlockType		      Scope
+      Name		      "Scope1"
+      Ports		      [1]
+      Position		      [610, 199, 640, 231]
+      Location		      [1, 18, 801, 571]
+      Open		      off
+      NumInputPorts	      "1"
+      List {
+	ListType		AxesTitles
+	axes1			"%<SignalLabel>"
+      }
+      SaveName		      "ScopeData9"
+      DataFormat	      "StructureWithTime"
+    }
+    Block {
+      BlockType		      Sum
+      Name		      "Sum8"
+      Ports		      [2, 1]
+      Position		      [90, 183, 100, 247]
+      NamePlacement	      "alternate"
+      ShowName		      off
+      Inputs		      "+-"
+    }
+    Block {
+      BlockType		      Step
+      Name		      "T_load"
+      Position		      [500, 460, 520, 480]
+      ForegroundColor	      "red"
+      Time		      "0"
+      After		      "0"
+      SampleTime	      "tss"
+    }
+    Block {
+      BlockType		      Display
+      Name		      "Te3"
+      Ports		      [1]
+      Position		      [765, 289, 835, 311]
+      Decimation	      "1"
+    }
+    Block {
+      BlockType		      ToWorkspace
+      Name		      "To Workspace"
+      Position		      [135, 637, 185, 653]
+      Orientation	      "left"
+      VariableName	      "y"
+      MaxDataPoints	      "40000"
+      SaveFormat	      "Array"
+    }
+    Block {
+      BlockType		      Display
+      Name		      "Vsan "
+      Ports		      [1]
+      Position		      [725, 17, 780, 43]
+      Decimation	      "1"
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "XY Graph"
+      Ports		      [2]
+      Position		      [820, 376, 850, 409]
+      SourceBlock	      "simulink/Sinks/XY Graph"
+      SourceType	      "XY scope."
+      ShowPortLabels	      on
+      xmin		      "-1.2"
+      xmax		      "1.2"
+      ymin		      "-1.2"
+      ymax		      "1.2"
+      st		      "-1"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "phidr"
+      Position		      [725, 442, 765, 458]
+      ForegroundColor	      "lightBlue"
+      DialogController	      "Simulink.DDGSource"
+      GotoTag		      "phidr"
+      TagVisibility	      "local"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "phiqr"
+      Position		      [725, 477, 765, 493]
+      ForegroundColor	      "green"
+      DialogController	      "Simulink.DDGSource"
+      GotoTag		      "phiqr"
+      TagVisibility	      "local"
+    }
+    Block {
+      BlockType		      Step
+      Name		      "ref. speed"
+      Position		      [15, 185, 35, 205]
+      ForegroundColor	      "red"
+      Time		      "0"
+      After		      "2*pi*25"
+      SampleTime	      "tss"
+    }
+    Block {
+      BlockType		      Display
+      Name		      "ref.speed"
+      Ports		      [1]
+      Position		      [95, 119, 155, 141]
+      Format		      "bank"
+      Decimation	      "1"
+    }
+    Block {
+      BlockType		      Display
+      Name		      "roter speed in red/sec (wre)"
+      Ports		      [1]
+      Position		      [85, 313, 145, 337]
+      Format		      "bank"
+      Decimation	      "1"
+    }
+    Block {
+      BlockType		      Scope
+      Name		      "scope 11"
+      Ports		      [1]
+      Position		      [800, 513, 830, 547]
+      Location		      [6, 53, 806, 606]
+      Open		      off
+      NumInputPorts	      "1"
+      TickLabels	      "on"
+      ZoomMode		      "xonly"
+      List {
+	ListType		AxesTitles
+	axes1			"flux"
+      }
+      YMin		      "135"
+      YMax		      "245"
+      SaveName		      "ScopeData11"
+      DataFormat	      "Array"
+      LimitDataPoints	      off
+    }
+    Block {
+      BlockType		      Scope
+      Name		      "scope1"
+      Ports		      [3]
+      Position		      [420, 39, 450, 81]
+      Orientation	      "left"
+      NamePlacement	      "alternate"
+      Location		      [104, 53, 806, 606]
+      Open		      off
+      NumInputPorts	      "3"
+      ZoomMode		      "xonly"
+      List {
+	ListType		AxesTitles
+	axes1			"line voltage vab"
+	axes2			"line voltage vbc"
+	axes3			"line voltage vca"
+      }
+      YMin		      "-200~-200~0"
+      YMax		      "100~100~200"
+      SaveName		      "ScopeData32"
+      DataFormat	      "StructureWithTime"
+      LimitDataPoints	      off
+    }
+    Block {
+      BlockType		      Scope
+      Name		      "scope1  "
+      Ports		      [1]
+      Position		      [365, 69, 400, 101]
+      Location		      [253, 53, 806, 606]
+      Open		      off
+      NumInputPorts	      "1"
+      TickLabels	      "on"
+      ZoomMode		      "xonly"
+      List {
+	ListType		AxesTitles
+	axes1			"Flux"
+      }
+      YMin		      "0"
+      YMax		      "1"
+      SaveName		      "ScopeData10"
+      DataFormat	      "Array"
+      LimitDataPoints	      off
+    }
+    Block {
+      BlockType		      Scope
+      Name		      "scope1  1"
+      Ports		      [1]
+      Position		      [825, 109, 860, 141]
+      Location		      [253, 53, 806, 606]
+      Open		      off
+      NumInputPorts	      "1"
+      TickLabels	      "on"
+      ZoomMode		      "xonly"
+      List {
+	ListType		AxesTitles
+	axes1			"Flux"
+      }
+      YMin		      "0"
+      YMax		      "1"
+      SaveName		      "ScopeData15"
+      DataFormat	      "Array"
+      LimitDataPoints	      off
+    }
+    Block {
+      BlockType		      Scope
+      Name		      "scope10"
+      Ports		      [2]
+      Position		      [840, 427, 870, 458]
+      Location		      [102, 53, 806, 606]
+      Open		      off
+      NumInputPorts	      "2"
+      TickLabels	      "on"
+      ZoomMode		      "xonly"
+      List {
+	ListType		AxesTitles
+	axes1			"Flux ds"
+	axes2			"Flux qs"
+      }
+      YMin		      "-0.55~0.22"
+      YMax		      "-0.515~0.295"
+      SaveName		      "ScopeData33"
+      DataFormat	      "Array"
+      LimitDataPoints	      off
+    }
+    Block {
+      BlockType		      Scope
+      Name		      "scope12"
+      Ports		      [3]
+      Position		      [375, 480, 405, 510]
+      Orientation	      "left"
+      NamePlacement	      "alternate"
+      Location		      [104, 53, 806, 606]
+      Open		      off
+      NumInputPorts	      "3"
+      ZoomMode		      "xonly"
+      List {
+	ListType		AxesTitles
+	axes1			"i/p I.M. Van"
+	axes2			"Vbn"
+	axes3			"Vcn"
+      }
+      YMin		      "-200~-200~0"
+      YMax		      "100~100~200"
+      SaveName		      "ScopeData34"
+      DataFormat	      "StructureWithTime"
+      LimitDataPoints	      off
+    }
+    Block {
+      BlockType		      Scope
+      Name		      "scope13"
+      Ports		      [3]
+      Position		      [220, 470, 250, 520]
+      Location		      [340, 88, 806, 704]
+      Open		      off
+      NumInputPorts	      "3"
+      ZoomMode		      "xonly"
+      List {
+	ListType		AxesTitles
+	axes1			"T_load"
+	axes2			"%<SignalLabel>"
+	axes3			"Te-T"
+      }
+      TimeRange		      "0.7000000000000001"
+      YMin		      "-1~-800~-15"
+      YMax		      "1~800~15"
+      SaveName		      "ScopeData31"
+      DataFormat	      "StructureWithTime"
+      LimitDataPoints	      off
+    }
+    Block {
+      BlockType		      Scope
+      Name		      "scope2"
+      Ports		      [1]
+      Position		      [135, 263, 165, 297]
+      Location		      [185, 54, 806, 607]
+      Open		      off
+      NumInputPorts	      "1"
+      TickLabels	      "on"
+      ZoomMode		      "xonly"
+      List {
+	ListType		AxesTitles
+	axes1			"ref speed & rotor seed"
+      }
+      YMin		      "203"
+      YMax		      "220"
+      SaveName		      "ScopeData23"
+      DataFormat	      "Array"
+      LimitDataPoints	      off
+    }
+    Block {
+      BlockType		      Scope
+      Name		      "scope3"
+      Ports		      [2]
+      Position		      [250, 233, 280, 262]
+      Location		      [152, 53, 806, 606]
+      Open		      off
+      NumInputPorts	      "2"
+      TickLabels	      "on"
+      ZoomMode		      "xonly"
+      List {
+	ListType		AxesTitles
+	axes1			"%<SignalLabel>"
+	axes2			"PI o/p (speed diff)"
+      }
+      YMin		      "15~0"
+      YMax		      "15~3000"
+      SaveName		      "ScopeData28"
+      DataFormat	      "Array"
+      LimitDataPoints	      off
+    }
+    Block {
+      BlockType		      Scope
+      Name		      "scope4"
+      Ports		      [2]
+      Position		      [685, 42, 715, 73]
+      Location		      [168, 53, 806, 606]
+      Open		      off
+      NumInputPorts	      "2"
+      TickLabels	      "on"
+      ZoomMode		      "xonly"
+      List {
+	ListType		AxesTitles
+	axes1			"Vsan mag."
+	axes2			"Vsan angle"
+      }
+      YMin		      "0~-300"
+      YMax		      "400~300"
+      SaveName		      "ScopeData8"
+      DataFormat	      "Array"
+      LimitDataPoints	      off
+    }
+    Block {
+      BlockType		      Scope
+      Name		      "scope5"
+      Ports		      [3]
+      Position		      [745, 145, 775, 175]
+      Location		      [104, 53, 806, 606]
+      Open		      off
+      NumInputPorts	      "3"
+      ZoomMode		      "xonly"
+      List {
+	ListType		AxesTitles
+	axes1			"isa"
+	axes2			"isb"
+	axes3			"isc"
+      }
+      YMin		      "-1.75~-4.25~3.3"
+      YMax		      "0.75~-2.5~4.3"
+      SaveName		      "ScopeData30"
+      DataFormat	      "StructureWithTime"
+      LimitDataPoints	      off
+    }
+    Block {
+      BlockType		      Scope
+      Name		      "scope6"
+      Ports		      [1]
+      Position		      [835, 211, 870, 239]
+      Location		      [65, 53, 806, 606]
+      Open		      off
+      NumInputPorts	      "1"
+      TickLabels	      "on"
+      ZoomMode		      "xonly"
+      List {
+	ListType		AxesTitles
+	axes1			"Nr"
+      }
+      YMin		      "423"
+      YMax		      "439"
+      SaveName		      "ScopeData22"
+      DataFormat	      "Array"
+      LimitDataPoints	      off
+    }
+    Block {
+      BlockType		      Scope
+      Name		      "scope8"
+      Ports		      [1]
+      Position		      [880, 243, 910, 277]
+      Location		      [6, 53, 806, 606]
+      Open		      off
+      NumInputPorts	      "1"
+      TickLabels	      "on"
+      ZoomMode		      "xonly"
+      List {
+	ListType		AxesTitles
+	axes1			"Te"
+      }
+      YMin		      "11.4"
+      YMax		      "12.8"
+      SaveName		      "ScopeData7"
+      DataFormat	      "Array"
+      LimitDataPoints	      off
+    }
+    Block {
+      BlockType		      Scope
+      Name		      "scope9"
+      Ports		      [2]
+      Position		      [755, 317, 785, 348]
+      Location		      [6, 53, 806, 606]
+      Open		      off
+      NumInputPorts	      "2"
+      TickLabels	      "on"
+      ZoomMode		      "xonly"
+      List {
+	ListType		AxesTitles
+	axes1			"ids"
+	axes2			"iqs"
+      }
+      YMin		      "0~-300"
+      YMax		      "400~300"
+      SaveName		      "ScopeData29"
+      DataFormat	      "Array"
+      LimitDataPoints	      off
+    }
+    Block {
+      BlockType		      Display
+      Name		      "t"
+      Ports		      [1]
+      Position		      [115, 54, 175, 76]
+      ForegroundColor	      "blue"
+      ShowName		      off
+      Format		      "bank"
+      Decimation	      "1"
+    }
+    Block {
+      BlockType		      From
+      Name		      "wre"
+      Position		      [285, 346, 315, 364]
+      DialogController	      "Simulink.DDGSource"
+      CloseFcn		      "tagdialog Close"
+      GotoTag		      "wre"
+    }
+    Block {
+      BlockType		      Display
+      Name		      "wre1"
+      Ports		      [1]
+      Position		      [360, 117, 420, 143]
+      ShowName		      off
+      Decimation	      "1"
+    }
+    Line {
+      SrcBlock		      "Sum8"
+      SrcPort		      1
+      DstBlock		      "PID Controller"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "From5"
+      SrcPort		      1
+      Points		      [0, 0; 5, 0]
+      Branch {
+	DstBlock		"Sum8"
+	DstPort			2
+      }
+      Branch {
+	Points			[0, 40]
+	Branch {
+	  Points		  [0, 55]
+	  DstBlock		  "roter speed in red/sec (wre)"
+	  DstPort		  1
+	}
+	Branch {
+	  Points		  [0, 15]
+	  DstBlock		  "Mux"
+	  DstPort		  2
+	}
+      }
+    }
+    Line {
+      SrcBlock		      "Induction\nMachine"
+      SrcPort		      13
+      DstBlock		      "Goto6"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "From"
+      SrcPort		      1
+      Points		      [25, 5; 10, 0]
+      Branch {
+	Points			[20, 0]
+	DstBlock		"SVM_DTC Swithcing"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, -35]
+	Branch {
+	  Points		  [0, -20]
+	  DstBlock		  "wre1"
+	  DstPort		  1
+	}
+	Branch {
+	  Points		  [0, -40]
+	  Branch {
+	    Points		    [0, -25]
+	    DstBlock		    "scope1  "
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, -55]
+	    DstBlock		    "Nr5"
+	    DstPort		    1
+	  }
+	}
+      }
+    }
+    Line {
+      SrcBlock		      "From9"
+      SrcPort		      1
+      Points		      [95, 0]
+      Branch {
+	Points			[25, 0]
+	DstBlock		"scope13"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, -10]
+	DstBlock		"Nr1"
+	DstPort			1
+      }
+    }
+    Line {
+      SrcBlock		      "Mux1"
+      SrcPort		      1
+      Points		      [10, 0; 0, -10; 30, 0]
+      Branch {
+	Points			[20, 0]
+	DstBlock		"scope13"
+	DstPort			3
+      }
+      Branch {
+	Points			[0, 35]
+	DstBlock		"Nr2"
+	DstPort			1
+      }
+    }
+    Line {
+      Name		      "N r"
+      SrcBlock		      "From6"
+      SrcPort		      1
+      Points		      [0, 10; 5, 0]
+      Branch {
+	Labels			[1, 0]
+	Points			[95, 0]
+	Branch {
+	  Points		  [25, 0]
+	  DstBlock		  "scope13"
+	  DstPort		  2
+	}
+	Branch {
+	  Labels		  [2, 0]
+	  Points		  [0, 15]
+	  DstBlock		  "Nr3"
+	  DstPort		  1
+	}
+      }
+      Branch {
+	Points			[-10, 0; 0, 85; 225, 0]
+	DstBlock		"Mux3"
+	DstPort			2
+      }
+    }
+    Line {
+      SrcBlock		      "ref. speed"
+      SrcPort		      1
+      Points		      [0, 0; 10, 0]
+      Branch {
+	Points			[25, 0]
+	Branch {
+	  DstBlock		  "Sum8"
+	  DstPort		  1
+	}
+	Branch {
+	  Points		  [0, 75]
+	  DstBlock		  "Mux"
+	  DstPort		  1
+	}
+      }
+      Branch {
+	Points			[0, -10]
+	Branch {
+	  Points		  [0, -55]
+	  DstBlock		  "ref.speed"
+	  DstPort		  1
+	}
+	Branch {
+	  Points		  [0, -15]
+	  DstBlock		  "Goto7"
+	  DstPort		  1
+	}
+      }
+    }
+    Line {
+      SrcBlock		      "Clock"
+      SrcPort		      1
+      Points		      [5, 0]
+      Branch {
+	DstBlock		"Nr4"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, 35]
+	DstBlock		"t"
+	DstPort			1
+      }
+    }
+    Line {
+      Name		      "Te*"
+      Labels		      [0, 1]
+      SrcBlock		      "Saturation3"
+      SrcPort		      1
+      Points		      [0, 0; 5, 0]
+      Branch {
+	DstBlock		"scope3"
+	DstPort			1
+      }
+      Branch {
+	DstBlock		"SVM_DTC Swithcing"
+	DstPort			2
+      }
+    }
+    Line {
+      SrcBlock		      "From8"
+      SrcPort		      1
+      Points		      [10, 0]
+      Branch {
+	DstBlock		"Mux1"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, 55; 265, 0]
+	DstBlock		"Mux3"
+	DstPort			3
+      }
+    }
+    Line {
+      SrcBlock		      "From10"
+      SrcPort		      1
+      DstBlock		      "Mux1"
+      DstPort		      2
+    }
+    Line {
+      SrcBlock		      "Induction\nMachine"
+      SrcPort		      12
+      Points		      [0, 10; 15, 0]
+      Branch {
+	Points			[60, 0]
+	DstBlock		"Goto"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, 10]
+	DstBlock		"scope 11"
+	DstPort			1
+      }
+    }
+    Line {
+      SrcBlock		      "Induction\nMachine"
+      SrcPort		      5
+      Points		      [40, 0; 0, 5]
+      Branch {
+	Points			[0, -10; 30, 0]
+	Branch {
+	  Points		  [0, 15]
+	  DstBlock		  "Goto3"
+	  DstPort		  1
+	}
+	Branch {
+	  DstBlock		  "scope8"
+	  DstPort		  1
+	}
+      }
+      Branch {
+	Points			[0, 30]
+	DstBlock		"Te3"
+	DstPort			1
+      }
+    }
+    Line {
+      SrcBlock		      "Induction\nMachine"
+      SrcPort		      6
+      Points		      [15, 0; 0, 25]
+      DstBlock		      "scope9"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Induction\nMachine"
+      SrcPort		      7
+      Points		      [0, 5]
+      DstBlock		      "scope9"
+      DstPort		      2
+    }
+    Line {
+      SrcBlock		      "Induction\nMachine"
+      SrcPort		      10
+      Points		      [0, 10]
+      DstBlock		      "phidr"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Induction\nMachine"
+      SrcPort		      11
+      Points		      [0, 10]
+      DstBlock		      "phiqr"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Mux"
+      SrcPort		      1
+      DstBlock		      "scope2"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Induction\nMachine"
+      SrcPort		      4
+      Points		      [0, 10; 70, 0]
+      Branch {
+	DstBlock		"Goto4"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, -15; 20, 0]
+	Branch {
+	  DstBlock		  "scope6"
+	  DstPort		  1
+	}
+	Branch {
+	  Points		  [0, -45]
+	  DstBlock		  "Nr"
+	  DstPort		  1
+	}
+      }
+    }
+    Line {
+      SrcBlock		      "Induction\nMachine"
+      SrcPort		      1
+      Points		      [10, 0]
+      Branch {
+	Points			[15, 0; 0, 25]
+	DstBlock		"scope5"
+	DstPort			1
+      }
+      Branch {
+	Points			[-5, 0]
+	Branch {
+	  Points		  [0, -5; 10, 0; 0, -35]
+	  DstBlock		  "Mux2"
+	  DstPort		  1
+	}
+	Branch {
+	  Points		  [0, 5]
+	  DstBlock		  "Goto5"
+	  DstPort		  1
+	}
+      }
+    }
+    Line {
+      SrcBlock		      "Induction\nMachine"
+      SrcPort		      2
+      Points		      [15, 0]
+      Branch {
+	DstBlock		"scope5"
+	DstPort			2
+      }
+      Branch {
+	Points			[0, -65]
+	DstBlock		"Mux2"
+	DstPort			2
+      }
+    }
+    Line {
+      SrcBlock		      "Induction\nMachine"
+      SrcPort		      3
+      Points		      [30, 0]
+      Branch {
+	Points			[5, 0]
+	DstBlock		"scope5"
+	DstPort			3
+      }
+      Branch {
+	Points			[-5, 0; 0, -90]
+	DstBlock		"Mux2"
+	DstPort			3
+      }
+    }
+    Line {
+      SrcBlock		      "Induction\nMachine"
+      SrcPort		      8
+      Points		      [0, 10; 30, 0]
+      Branch {
+	DstBlock		"Goto1"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, 10; 75, 0]
+	Branch {
+	  Points		  [5, 0]
+	  DstBlock		  "XY Graph"
+	  DstPort		  1
+	}
+	Branch {
+	  Points		  [0, 45]
+	  DstBlock		  "scope10"
+	  DstPort		  1
+	}
+      }
+    }
+    Line {
+      SrcBlock		      "Induction\nMachine"
+      SrcPort		      9
+      Points		      [0, 10; 35, 0]
+      Branch {
+	Points			[0, -15; 60, 0]
+	Branch {
+	  DstBlock		  "XY Graph"
+	  DstPort		  2
+	}
+	Branch {
+	  Points		  [0, 50]
+	  DstBlock		  "scope10"
+	  DstPort		  2
+	}
+      }
+      Branch {
+	DstBlock		"Goto2"
+	DstPort			1
+      }
+    }
+    Line {
+      SrcBlock		      "T_load"
+      SrcPort		      1
+      Points		      [25, 0; 0, 45]
+      Branch {
+	DstBlock		"Induction\nMachine"
+	DstPort			4
+      }
+      Branch {
+	DstBlock		"Goto8"
+	DstPort			1
+      }
+    }
+    Line {
+      SrcBlock		      "Fourier1"
+      SrcPort		      1
+      Points		      [0, -5; 25, 0]
+      Branch {
+	DstBlock		"scope4"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, -20]
+	DstBlock		"Vsan "
+	DstPort			1
+      }
+    }
+    Line {
+      SrcBlock		      "Fourier1"
+      SrcPort		      2
+      Points		      [20, 0; 0, -10]
+      DstBlock		      "scope4"
+      DstPort		      2
+    }
+    Line {
+      SrcBlock		      "SVM_DTC Swithcing"
+      SrcPort		      1
+      Points		      [-5, 0; 10, 0]
+      Branch {
+	Points			[-5, 0; 0, 275]
+	DstBlock		"scope12"
+	DstPort			1
+      }
+      Branch {
+	Points			[25, 0; 0, -55; 20, 0]
+	Branch {
+	  DstBlock		  "Line voltage"
+	  DstPort		  1
+	}
+	Branch {
+	  Points		  [75, 0]
+	  Branch {
+	    DstBlock		    "Induction\nMachine"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, -90]
+	    DstBlock		    "Fourier1"
+	    DstPort		    1
+	  }
+	}
+      }
+    }
+    Line {
+      SrcBlock		      "SVM_DTC Swithcing"
+      SrcPort		      2
+      Points		      [0, -5; 15, 0]
+      Branch {
+	Points			[0, 195]
+	DstBlock		"scope12"
+	DstPort			2
+      }
+      Branch {
+	Points			[45, 0; 0, -10]
+	Branch {
+	  Points		  [0, -15]
+	  DstBlock		  "Induction\nMachine"
+	  DstPort		  2
+	}
+	Branch {
+	  Points		  [5, 0]
+	  DstBlock		  "Line voltage"
+	  DstPort		  2
+	}
+      }
+    }
+    Line {
+      SrcBlock		      "SVM_DTC Swithcing"
+      SrcPort		      3
+      Points		      [0, -10; 30, 0]
+      Branch {
+	Points			[0, 115]
+	DstBlock		"scope12"
+	DstPort			3
+      }
+      Branch {
+	Points			[30, 0; 0, 5; 25, 0]
+	Branch {
+	  DstBlock		  "Induction\nMachine"
+	  DstPort		  3
+	}
+	Branch {
+	  Points		  [-5, 0]
+	  DstBlock		  "Line voltage"
+	  DstPort		  3
+	}
+      }
+    }
+    Line {
+      SrcBlock		      "Line voltage"
+      SrcPort		      3
+      Points		      [0, -30]
+      DstBlock		      "scope1"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Line voltage"
+      SrcPort		      2
+      Points		      [0, -15]
+      DstBlock		      "scope1"
+      DstPort		      2
+    }
+    Line {
+      SrcBlock		      "Line voltage"
+      SrcPort		      1
+      DstBlock		      "scope1"
+      DstPort		      3
+    }
+    Line {
+      SrcBlock		      "From4"
+      SrcPort		      1
+      DstBlock		      "SVM_DTC Swithcing"
+      DstPort		      3
+    }
+    Line {
+      SrcBlock		      "wre"
+      SrcPort		      1
+      DstBlock		      "SVM_DTC Swithcing"
+      DstPort		      6
+    }
+    Line {
+      SrcBlock		      "From1"
+      SrcPort		      1
+      DstBlock		      "SVM_DTC Swithcing"
+      DstPort		      4
+    }
+    Line {
+      SrcBlock		      "From3"
+      SrcPort		      1
+      DstBlock		      "SVM_DTC Swithcing"
+      DstPort		      5
+    }
+    Line {
+      SrcBlock		      "PID Controller"
+      SrcPort		      1
+      Points		      [0, 0; 5, 0]
+      Branch {
+	DstBlock		"Saturation3"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, 40]
+	DstBlock		"scope3"
+	DstPort			2
+      }
+    }
+    Line {
+      SrcBlock		      "From2"
+      SrcPort		      1
+      DstBlock		      "SVM_DTC Swithcing"
+      DstPort		      7
+    }
+    Line {
+      SrcBlock		      "From7"
+      SrcPort		      1
+      DstBlock		      "SVM_DTC Swithcing"
+      DstPort		      8
+    }
+    Line {
+      SrcBlock		      "Mux2"
+      SrcPort		      1
+      Points		      [10, 0]
+      Branch {
+	DstBlock		"Nr6"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, 30]
+	DstBlock		"scope1  1"
+	DstPort			1
+      }
+    }
+    Line {
+      SrcBlock		      "Clock1"
+      SrcPort		      1
+      Points		      [90, 0; 0, -35]
+      DstBlock		      "Mux3"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "From12"
+      SrcPort		      1
+      Points		      [0, 40]
+      DstBlock		      "Mux3"
+      DstPort		      4
+    }
+    Line {
+      SrcBlock		      "From11"
+      SrcPort		      1
+      Points		      [0, 40]
+      DstBlock		      "Mux3"
+      DstPort		      5
+    }
+    Line {
+      SrcBlock		      "Mux3"
+      SrcPort		      1
+      Points		      [-155, 0]
+      DstBlock		      "To Workspace"
+      DstPort		      1
+    }
+    Annotation {
+      Name		      "T"
+      Position		      [136, 444]
+    }
+    Annotation {
+      Name		      "Te,T"
+      Position		      [161, 506]
+    }
+    Annotation {
+      Name		      "stator flux"
+      Position		      [389, 150]
+    }
+    Annotation {
+      Name		      "simulation time in sec."
+      Position		      [142, 87]
+    }
+  }
+}

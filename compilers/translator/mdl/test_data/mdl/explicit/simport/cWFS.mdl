@@ -1,0 +1,1021 @@
+Model {
+  Name			  "cWFS"
+  Version		  6.0
+  GraphicalInterface {
+    NumRootInports	    2
+    Inport {
+      Name		      "External Angle In (rad)"
+    }
+    Inport {
+      Name		      "External Angle In (rad)1"
+    }
+    NumRootOutports	    8
+    Outport {
+      BusObject		      ""
+      BusOutputAsStruct	      "off"
+      Name		      "Residual Angle    (radians)"
+    }
+    Outport {
+      BusObject		      ""
+      BusOutputAsStruct	      "off"
+      Name		      "WFS_P"
+    }
+    Outport {
+      BusObject		      ""
+      BusOutputAsStruct	      "off"
+      Name		      "WFS_POUT"
+    }
+    Outport {
+      BusObject		      ""
+      BusOutputAsStruct	      "off"
+      Name		      "Angular Control"
+    }
+    Outport {
+      BusObject		      ""
+      BusOutputAsStruct	      "off"
+      Name		      "Residual Angle    (radians)1"
+    }
+    Outport {
+      BusObject		      ""
+      BusOutputAsStruct	      "off"
+      Name		      "WFS_P1"
+    }
+    Outport {
+      BusObject		      ""
+      BusOutputAsStruct	      "off"
+      Name		      "WFS_POUT1"
+    }
+    Outport {
+      BusObject		      ""
+      BusOutputAsStruct	      "off"
+      Name		      "Angular Control1"
+    }
+    ParameterArgumentNames  ""
+    ComputedModelVersion    "1.142"
+    NumModelReferences	    0
+    NumTestPointedSignals   0
+  }
+  SavedCharacterEncoding  "ISO-8859-1"
+  SaveDefaultBlockParams  on
+  SampleTimeColors	  off
+  LibraryLinkDisplay	  "none"
+  WideLines		  off
+  ShowLineDimensions	  off
+  ShowPortDataTypes	  off
+  ShowLoopsOnError	  on
+  IgnoreBidirectionalLines off
+  ShowStorageClass	  off
+  ShowTestPointIcons	  on
+  ShowViewerIcons	  on
+  SortedOrder		  off
+  ExecutionContextIcon	  off
+  ShowLinearizationAnnotations on
+  RecordCoverage	  off
+  CovPath		  "/"
+  CovSaveName		  "covdata"
+  CovMetricSettings	  "dw"
+  CovNameIncrementing	  off
+  CovHtmlReporting	  on
+  covSaveCumulativeToWorkspaceVar on
+  CovSaveSingleToWorkspaceVar on
+  CovCumulativeVarName	  "covCumulativeData"
+  CovCumulativeReport	  off
+  CovReportOnPause	  on
+  ScopeRefreshTime	  0.035000
+  OverrideScopeRefreshTime on
+  DisableAllScopes	  off
+  DataTypeOverride	  "UseLocalSettings"
+  MinMaxOverflowLogging	  "UseLocalSettings"
+  MinMaxOverflowArchiveMode "Overwrite"
+  BlockNameDataTip	  off
+  BlockParametersDataTip  on
+  BlockDescriptionStringDataTip	off
+  ToolBar		  off
+  StatusBar		  off
+  BrowserShowLibraryLinks off
+  BrowserLookUnderMasks	  off
+  CloseFcn		  ";slview('closediagram',bdroot);"
+  Created		  "Thu Dec 23 09:59:29 1999"
+  Creator		  "rana"
+  UpdateHistory		  "UpdateHistoryNever"
+  ModifiedByFormat	  "%<Auto>"
+  LastModifiedBy	  "rana"
+  ModifiedDateFormat	  "%<Auto>"
+  LastModifiedDate	  "Mon Jan  3 14:42:32 2005"
+  ModelVersionFormat	  "1.%<AutoIncrement:142>"
+  ConfigurationManager	  "none"
+  LinearizationMsg	  "none"
+  Profile		  off
+  ParamWorkspaceSource	  "MATLABWorkspace"
+  AccelSystemTargetFile	  "accel.tlc"
+  AccelTemplateMakefile	  "accel_default_tmf"
+  AccelMakeCommand	  "make_rtw"
+  TryForcingSFcnDF	  off
+  ExtModeBatchMode	  off
+  ExtModeEnableFloating	  on
+  ExtModeTrigType	  "manual"
+  ExtModeTrigMode	  "oneshot"
+  ExtModeTrigPort	  "1"
+  ExtModeTrigElement	  "any"
+  ExtModeTrigDuration	  1000
+  ExtModeTrigDurationFloating "auto"
+  ExtModeTrigHoldOff	  0
+  ExtModeTrigDelay	  0
+  ExtModeTrigDirection	  "rising"
+  ExtModeTrigLevel	  0
+  ExtModeArchiveMode	  "off"
+  ExtModeAutoIncOneShot	  off
+  ExtModeIncDirWhenArm	  off
+  ExtModeAddSuffixToVar	  off
+  ExtModeWriteAllDataToWs off
+  ExtModeArmWhenConnect	  off
+  ExtModeSkipDownloadWhenConnect off
+  ExtModeLogAll		  on
+  ExtModeAutoUpdateStatusClock off
+  BufferReuse		  on
+  ProdHWDeviceType	  "32-bit Generic"
+  ShowModelReferenceBlockVersion off
+  ShowModelReferenceBlockIO off
+  Array {
+    Type		    "Handle"
+    Dimension		    1
+    Simulink.ConfigSet {
+      $ObjectID		      1
+      Version		      "1.0.4"
+      Array {
+	Type			"Handle"
+	Dimension		7
+	Simulink.SolverCC {
+	  $ObjectID		  2
+	  Version		  "1.0.4"
+	  StartTime		  "0.0"
+	  StopTime		  "10.0"
+	  AbsTol		  "1e-6"
+	  FixedStep		  "auto"
+	  InitialStep		  "auto"
+	  MaxNumMinSteps	  "-1"
+	  MaxOrder		  5
+	  ExtrapolationOrder	  4
+	  NumberNewtonIterations  1
+	  MaxStep		  "auto"
+	  MinStep		  "auto"
+	  RelTol		  "1e-3"
+	  SolverMode		  "SingleTasking"
+	  Solver		  "ode45"
+	  ZeroCrossControl	  "UseLocalSettings"
+	  PositivePriorityOrder	  off
+	  AutoInsertRateTranBlk	  off
+	  SampleTimeConstraint	  "Unconstrained"
+	  RateTranMode		  "Deterministic"
+	}
+	Simulink.DataIOCC {
+	  $ObjectID		  3
+	  Version		  "1.0.4"
+	  Decimation		  "1"
+	  ExternalInput		  "[t, u]"
+	  FinalStateName	  "xFinal"
+	  InitialState		  "xInitial"
+	  LimitDataPoints	  off
+	  MaxDataPoints		  "1000"
+	  LoadExternalInput	  off
+	  LoadInitialState	  off
+	  SaveFinalState	  off
+	  SaveFormat		  "Array"
+	  SaveOutput		  on
+	  SaveState		  off
+	  SaveTime		  on
+	  StateSaveName		  "xout"
+	  TimeSaveName		  "tout"
+	  OutputSaveName	  "yout"
+	  SignalLoggingName	  "sigsOut"
+	  OutputOption		  "RefineOutputTimes"
+	  OutputTimes		  "[]"
+	  Refine		  "1"
+	}
+	Simulink.OptimizationCC {
+	  $ObjectID		  4
+	  Version		  "1.0.4"
+	  BlockReduction	  off
+	  BooleanDataType	  off
+	  ConditionallyExecuteInputs on
+	  ConditionalExecOptimization "on_for_testing"
+	  InlineParams		  off
+	  InlineInvariantSignals  on
+	  OptimizeBlockIOStorage  on
+	  BufferReuse		  on
+	  EnforceIntegerDowncast  on
+	  ExpressionFolding	  on
+	  FoldNonRolledExpr	  on
+	  LocalBlockOutputs	  on
+	  ParameterPooling	  on
+	  RollThreshold		  5
+	  SystemCodeInlineAuto	  off
+	  StateBitsets		  off
+	  DataBitsets		  off
+	  UseTempVars		  off
+	  ZeroExternalMemoryAtStartup on
+	  ZeroInternalMemoryAtStartup on
+	  InitFltsAndDblsToZero	  on
+	  NoFixptDivByZeroProtection off
+	  OptimizeModelRefInitCode off
+	  LifeSpan		  "inf"
+	}
+	Simulink.DebuggingCC {
+	  $ObjectID		  5
+	  Version		  "1.0.4"
+	  ConsistencyChecking	  "none"
+	  ArrayBoundsChecking	  "none"
+	  AlgebraicLoopMsg	  "warning"
+	  ArtificialAlgebraicLoopMsg "warning"
+	  CheckSSInitialOutputMsg on
+	  CheckExecutionContextPreStartOutputMsg off
+	  CheckExecutionContextRuntimeOutputMsg	off
+	  SignalResolutionControl "TryResolveAllWithWarning"
+	  BlockPriorityViolationMsg "warning"
+	  MinStepSizeMsg	  "warning"
+	  SolverPrmCheckMsg	  "none"
+	  InheritedTsInSrcMsg	  "warning"
+	  DiscreteInheritContinuousMsg "warning"
+	  MultiTaskRateTransMsg	  "error"
+	  SingleTaskRateTransMsg  "none"
+	  TasksWithSamePriorityMsg "warning"
+	  CheckMatrixSingularityMsg "none"
+	  IntegerOverflowMsg	  "warning"
+	  Int32ToFloatConvMsg	  "warning"
+	  ParameterDowncastMsg	  "error"
+	  ParameterOverflowMsg	  "error"
+	  ParameterPrecisionLossMsg "warning"
+	  UnderSpecifiedDataTypeMsg "none"
+	  UnnecessaryDatatypeConvMsg "none"
+	  VectorMatrixConversionMsg "none"
+	  InvalidFcnCallConnMsg	  "error"
+	  SignalLabelMismatchMsg  "none"
+	  UnconnectedInputMsg	  "warning"
+	  UnconnectedOutputMsg	  "warning"
+	  UnconnectedLineMsg	  "warning"
+	  SFcnCompatibilityMsg	  "none"
+	  UniqueDataStoreMsg	  "none"
+	  RootOutportRequireBusObject "warning"
+	  AssertControl		  "UseLocalSettings"
+	  EnableOverflowDetection off
+	  ModelReferenceIOMsg	  "none"
+	  ModelReferenceVersionMismatchMessage "none"
+	  ModelReferenceIOMismatchMessage "none"
+	  ModelReferenceCSMismatchMessage "none"
+	  ModelReferenceSimTargetVerbose off
+	  UnknownTsInhSupMsg	  "warning"
+	  ModelReferenceDataLoggingMessage "warning"
+	  ModelReferenceSymbolNameMessage "warning"
+	}
+	Simulink.HardwareCC {
+	  $ObjectID		  6
+	  Version		  "1.0.4"
+	  ProdBitPerChar	  8
+	  ProdBitPerShort	  16
+	  ProdBitPerInt		  32
+	  ProdBitPerLong	  32
+	  ProdIntDivRoundTo	  "Undefined"
+	  ProdEndianess		  "Unspecified"
+	  ProdWordSize		  32
+	  ProdShiftRightIntArith  on
+	  ProdHWDeviceType	  "32-bit Generic"
+	  TargetBitPerChar	  8
+	  TargetBitPerShort	  16
+	  TargetBitPerInt	  32
+	  TargetBitPerLong	  32
+	  TargetShiftRightIntArith on
+	  TargetIntDivRoundTo	  "Undefined"
+	  TargetEndianess	  "Unspecified"
+	  TargetWordSize	  32
+	  TargetTypeEmulationWarnSuppressLevel 0
+	  TargetPreprocMaxBitsSint 32
+	  TargetPreprocMaxBitsUint 32
+	  TargetHWDeviceType	  "Specified"
+	  TargetUnknown		  on
+	  ProdEqTarget		  on
+	}
+	Simulink.ModelReferenceCC {
+	  $ObjectID		  7
+	  Version		  "1.0.4"
+	  UpdateModelReferenceTargets "IfOutOfDateOrStructuralChange"
+	  CheckModelReferenceTargetMessage "error"
+	  ModelReferenceNumInstancesAllowed "Multi"
+	  ModelReferencePassRootInputsByReference on
+	  ModelReferenceMinAlgLoopOccurrences off
+	}
+	Simulink.RTWCC {
+	  $BackupClass		  "Simulink.RTWCC"
+	  $ObjectID		  8
+	  Version		  "1.0.4"
+	  SystemTargetFile	  "grt.tlc"
+	  GenCodeOnly		  off
+	  MakeCommand		  "make_rtw"
+	  TemplateMakefile	  "grt_unix.tmf"
+	  GenerateReport	  off
+	  SaveLog		  off
+	  RTWVerbose		  on
+	  RetainRTWFile		  off
+	  ProfileTLC		  off
+	  TLCDebug		  off
+	  TLCCoverage		  off
+	  TLCAssert		  off
+	  ProcessScriptMode	  "Default"
+	  ConfigurationMode	  "Optimized"
+	  ConfigAtBuild		  off
+	  IncludeHyperlinkInReport off
+	  LaunchReport		  off
+	  Array {
+	    Type		    "Handle"
+	    Dimension		    2
+	    Simulink.CodeAppCC {
+	      $ObjectID		      9
+	      Version		      "1.0.4"
+	      ForceParamTrailComments off
+	      GenerateComments	      on
+	      IgnoreCustomStorageClasses on
+	      IncHierarchyInIds	      off
+	      MaxIdLength	      31
+	      PreserveName	      off
+	      PreserveNameWithParent  off
+	      ShowEliminatedStatement off
+	      IncAutoGenComments      off
+	      SimulinkDataObjDesc     off
+	      SFDataObjDesc	      off
+	      IncDataTypeInIds	      off
+	      PrefixModelToSubsysFcnNames on
+	      CustomSymbolStr	      "$R$N$M"
+	      MangleLength	      1
+	      DefineNamingRule	      "None"
+	      ParamNamingRule	      "None"
+	      SignalNamingRule	      "None"
+	      InsertBlockDesc	      off
+	      SimulinkBlockComments   on
+	      EnableCustomComments    off
+	      InlinedPrmAccess	      "Literals"
+	      ReqsInCode	      off
+	    }
+	    Simulink.GRTTargetCC {
+	      $BackupClass	      "Simulink.TargetCC"
+	      $ObjectID		      10
+	      Version		      "1.0.4"
+	      TargetFcnLib	      "ansi_tfl_tmw.mat"
+	      GenFloatMathFcnCalls    "ANSI_C"
+	      UtilityFuncGeneration   "Auto"
+	      GenerateFullHeader      on
+	      GenerateSampleERTMain   off
+	      IsPILTarget	      off
+	      ModelReferenceCompliant off
+	      IncludeMdlTerminateFcn  on
+	      CombineOutputUpdateFcns off
+	      SuppressErrorStatus     off
+	      IncludeFileDelimiter    "Auto"
+	      ERTCustomFileBanners    off
+	      SupportAbsoluteTime     on
+	      LogVarNameModifier      "rt_"
+	      MatFileLogging	      off
+	      MultiInstanceERTCode    off
+	      SupportNonFinite	      on
+	      SupportComplex	      on
+	      PurelyIntegerCode	      off
+	      SupportContinuousTime   on
+	      SupportNonInlinedSFcns  on
+	      ExtMode		      off
+	      ExtModeStaticAlloc      off
+	      ExtModeTesting	      off
+	      ExtModeStaticAllocSize  1000000
+	      ExtModeTransport	      0
+	      ExtModeMexFile	      "ext_comm"
+	      RTWCAPISignals	      off
+	      RTWCAPIParams	      off
+	      RTWCAPIStates	      off
+	      GenerateASAP2	      off
+	    }
+	    PropName		    "Components"
+	  }
+	}
+	PropName		"Components"
+      }
+      Name		      "Configuration"
+      SimulationMode	      "normal"
+      CurrentDlgPage	      "Solver"
+    }
+    PropName		    "ConfigurationSets"
+  }
+  Simulink.ConfigSet {
+    $PropName		    "ActiveConfigurationSet"
+    $ObjectID		    1
+  }
+  BlockDefaults {
+    Orientation		    "right"
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    NamePlacement	    "normal"
+    FontName		    "Helvetica"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+    ShowName		    on
+  }
+  BlockParameterDefaults {
+    Block {
+      BlockType		      Demux
+      Outputs		      "4"
+      DisplayOption	      "none"
+      BusSelectionMode	      off
+    }
+    Block {
+      BlockType		      Gain
+      Gain		      "1"
+      Multiplication	      "Element-wise(K.*u)"
+      ParameterDataTypeMode   "Same as input"
+      ParameterDataType	      "sfix(16)"
+      ParameterScalingMode    "Best Precision: Matrix-wise"
+      ParameterScaling	      "2^0"
+      OutDataTypeMode	      "Same as input"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Inport
+      BusObject		      "BusObject"
+      BusOutputAsStruct	      off
+      PortDimensions	      "-1"
+      SampleTime	      "-1"
+      DataType		      "auto"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+      SignalType	      "auto"
+      SamplingMode	      "auto"
+      Interpolate	      on
+    }
+    Block {
+      BlockType		      Mux
+      Inputs		      "4"
+      DisplayOption	      "none"
+      BusObject		      "BusObject"
+      NonVirtualBus	      off
+    }
+    Block {
+      BlockType		      Outport
+      Port		      "1"
+      BusObject		      "BusObject"
+      BusOutputAsStruct	      off
+      PortDimensions	      "-1"
+      SampleTime	      "-1"
+      DataType		      "auto"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+      SignalType	      "auto"
+      SamplingMode	      "auto"
+      OutputWhenDisabled      "held"
+      InitialOutput	      "[]"
+    }
+    Block {
+      BlockType		      StateSpace
+      A			      "1"
+      B			      "1"
+      C			      "1"
+      D			      "1"
+      X0		      "0"
+      AbsoluteTolerance	      "auto"
+      Realization	      "auto"
+    }
+    Block {
+      BlockType		      SubSystem
+      ShowPortLabels	      on
+      Permissions	      "ReadWrite"
+      PermitHierarchicalResolution "All"
+      SystemSampleTime	      "-1"
+      RTWFcnNameOpts	      "Auto"
+      RTWFileNameOpts	      "Auto"
+      SimViewingDevice	      off
+      DataTypeOverride	      "UseLocalSettings"
+      MinMaxOverflowLogging   "UseLocalSettings"
+    }
+    Block {
+      BlockType		      Sum
+      IconShape		      "rectangular"
+      Inputs		      "++"
+      InputSameDT	      on
+      OutDataTypeMode	      "Same as first input"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      SampleTime	      "-1"
+    }
+  }
+  AnnotationDefaults {
+    HorizontalAlignment	    "center"
+    VerticalAlignment	    "middle"
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    FontName		    "Helvetica"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+  }
+  LineDefaults {
+    FontName		    "Helvetica"
+    FontSize		    9
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+  }
+  System {
+    Name		    "cWFS"
+    Location		    [536, 107, 1519, 564]
+    Open		    on
+    ModelBrowserVisibility  off
+    ModelBrowserWidth	    200
+    ScreenColor		    "yellow"
+    PaperOrientation	    "landscape"
+    PaperPositionMode	    "auto"
+    PaperType		    "usletter"
+    PaperUnits		    "inches"
+    ZoomFactor		    "112"
+    ReportName		    "simulink-default.rpt"
+    Block {
+      BlockType		      Inport
+      Name		      "External Angle In (rad)"
+      Position		      [730, 230, 750, 250]
+      Orientation	      "left"
+      Port		      "1"
+      IconDisplay	      "Port number"
+      LatchInput	      off
+    }
+    Block {
+      BlockType		      Inport
+      Name		      "External Angle In (rad)1"
+      Position		      [710, 345, 730, 365]
+      Orientation	      "left"
+      Port		      "2"
+      IconDisplay	      "Port number"
+      LatchInput	      off
+    }
+    Block {
+      BlockType		      Gain
+      Name		      "Align Gain"
+      Position		      [85, 51, 125, 89]
+      Gain		      "Alignment_Gain"
+    }
+    Block {
+      BlockType		      Gain
+      Name		      "Align Gain1"
+      Position		      [75, 141, 115, 179]
+      Gain		      "Alignment_Gain"
+    }
+    Block {
+      BlockType		      Demux
+      Name		      "Demux"
+      Ports		      [1, 2]
+      Position		      [310, 281, 315, 319]
+      Orientation	      "left"
+      BackgroundColor	      "black"
+      ShowName		      off
+      Outputs		      "2"
+    }
+    Block {
+      BlockType		      Gain
+      Name		      "Gain Knob"
+      Position		      [235, 56, 275, 94]
+      ShowName		      off
+      Gain		      "WFS1_PIT_GAIN"
+    }
+    Block {
+      BlockType		      Gain
+      Name		      "Gain Knob1"
+      Position		      [225, 146, 265, 184]
+      ShowName		      off
+      Gain		      "WFS2B_PIT_GAIN"
+    }
+    Block {
+      BlockType		      Gain
+      Name		      "Matrix\nGain"
+      Position		      [410, 285, 440, 315]
+      Orientation	      "left"
+      Gain		      "Sensing_Matrix"
+      Multiplication	      "Matrix(K*u) (u vector)"
+      RndMeth		      "Nearest"
+    }
+    Block {
+      BlockType		      Mux
+      Name		      "Mux"
+      Ports		      [2, 1]
+      Position		      [520, 291, 525, 329]
+      Orientation	      "left"
+      ShowName		      off
+      Inputs		      "2"
+      DisplayOption	      "bar"
+    }
+    Block {
+      BlockType		      Gain
+      Name		      "N*m/kg/A\nTorque\nconstant\nper mass"
+      Position		      [630, 45, 710, 105]
+      ShowName		      off
+      Gain		      "0.064/10.3"
+    }
+    Block {
+      BlockType		      Gain
+      Name		      "N*m/kg/A\nTorque\nconstant\nper mass1"
+      Position		      [620, 135, 700, 195]
+      ShowName		      off
+      Gain		      "0.064/10.3"
+    }
+    Block {
+      BlockType		      Gain
+      Name		      "PD Head\nGain"
+      Position		      [190, 227, 255, 273]
+      Orientation	      "left"
+      Gain		      "10e3"
+    }
+    Block {
+      BlockType		      Gain
+      Name		      "PD Head\nGain1"
+      Position		      [180, 317, 245, 363]
+      Orientation	      "left"
+      Gain		      "10e3"
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "Pendulum\nResponse"
+      Ports		      [1, 1]
+      Position		      [725, 59, 790, 91]
+      BackgroundColor	      "lightBlue"
+      NamePlacement	      "alternate"
+      FontSize		      14
+      SourceBlock	      "cstblocks/LTI System"
+      SourceType	      "LTI Block"
+      ShowPortLabels	      on
+      sys		      "pitch_pend"
+      IC		      "[]"
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "Pendulum\nResponse1"
+      Ports		      [1, 1]
+      Position		      [715, 149, 780, 181]
+      BackgroundColor	      "lightBlue"
+      NamePlacement	      "alternate"
+      FontSize		      14
+      SourceBlock	      "cstblocks/LTI System"
+      SourceType	      "LTI Block"
+      ShowPortLabels	      on
+      sys		      "pitch_pend"
+      IC		      "[]"
+    }
+    Block {
+      BlockType		      Sum
+      Name		      "Sum1"
+      Ports		      [2, 1]
+      Position		      [680, 204, 700, 251]
+      Orientation	      "left"
+      ShowName		      off
+    }
+    Block {
+      BlockType		      Sum
+      Name		      "Sum2"
+      Ports		      [2, 1]
+      Position		      [670, 294, 690, 341]
+      Orientation	      "left"
+      ShowName		      off
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "WFS1\nServo Filters"
+      Ports		      [1, 1]
+      Position		      [145, 54, 210, 86]
+      BackgroundColor	      "lightBlue"
+      NamePlacement	      "alternate"
+      FontSize		      14
+      SourceBlock	      "cstblocks/LTI System"
+      SourceType	      "LTI Block"
+      ShowPortLabels	      on
+      sys		      "wfs1_p"
+      IC		      "[]"
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "WFS1\nServo Filters1"
+      Ports		      [1, 1]
+      Position		      [135, 144, 200, 176]
+      BackgroundColor	      "lightBlue"
+      NamePlacement	      "alternate"
+      FontSize		      14
+      SourceBlock	      "cstblocks/LTI System"
+      SourceType	      "LTI Block"
+      ShowPortLabels	      on
+      sys		      "wfs1_p"
+      IC		      "[]"
+    }
+    Block {
+      BlockType		      Gain
+      Name		      "Whitening\nGain"
+      Position		      [100, 223, 140, 277]
+      Orientation	      "left"
+    }
+    Block {
+      BlockType		      Gain
+      Name		      "Whitening\nGain1"
+      Position		      [90, 313, 130, 367]
+      Orientation	      "left"
+    }
+    Block {
+      BlockType		      Outport
+      Name		      "Residual\nAngle   \n(radians)"
+      Position		      [635, 255, 655, 275]
+      Orientation	      "down"
+      NamePlacement	      "alternate"
+      IconDisplay	      "Port number"
+      BusOutputAsStruct	      off
+      InitialOutput	      "0"
+    }
+    Block {
+      BlockType		      Outport
+      Name		      "WFS_P"
+      Position		      [55, 105, 75, 125]
+      Orientation	      "down"
+      Port		      "2"
+      IconDisplay	      "Port number"
+      BusOutputAsStruct	      off
+      InitialOutput	      "0"
+    }
+    Block {
+      BlockType		      Outport
+      Name		      "WFS_POUT"
+      Position		      [275, 115, 295, 135]
+      Orientation	      "down"
+      Port		      "3"
+      IconDisplay	      "Port number"
+      BusOutputAsStruct	      off
+      InitialOutput	      "0"
+    }
+    Block {
+      BlockType		      Outport
+      Name		      "Angular Control"
+      Position		      [705, 185, 725, 205]
+      Orientation	      "up"
+      Port		      "4"
+      IconDisplay	      "Port number"
+      BusOutputAsStruct	      off
+      InitialOutput	      "0"
+    }
+    Block {
+      BlockType		      Outport
+      Name		      "Residual\nAngle   \n(radians)1"
+      Position		      [625, 345, 645, 365]
+      Orientation	      "down"
+      NamePlacement	      "alternate"
+      Port		      "5"
+      IconDisplay	      "Port number"
+      BusOutputAsStruct	      off
+      InitialOutput	      "0"
+    }
+    Block {
+      BlockType		      Outport
+      Name		      "WFS_P1"
+      Position		      [50, 200, 70, 220]
+      Orientation	      "down"
+      Port		      "6"
+      IconDisplay	      "Port number"
+      BusOutputAsStruct	      off
+      InitialOutput	      "0"
+    }
+    Block {
+      BlockType		      Outport
+      Name		      "WFS_POUT1"
+      Position		      [265, 200, 285, 220]
+      Orientation	      "down"
+      Port		      "7"
+      IconDisplay	      "Port number"
+      BusOutputAsStruct	      off
+      InitialOutput	      "0"
+    }
+    Block {
+      BlockType		      Outport
+      Name		      "Angular Control1"
+      Position		      [705, 265, 725, 285]
+      Orientation	      "up"
+      Port		      "8"
+      IconDisplay	      "Port number"
+      BusOutputAsStruct	      off
+      InitialOutput	      "0"
+    }
+    Line {
+      SrcBlock		      "Gain Knob"
+      SrcPort		      1
+      Points		      [0, 0; 5, 0]
+      Branch {
+	DstBlock		"N*m/kg/A\nTorque\nconstant\nper mass"
+	DstPort			1
+      }
+      Branch {
+	DstBlock		"WFS_POUT"
+	DstPort			1
+      }
+    }
+    Line {
+      SrcBlock		      "WFS1\nServo Filters"
+      SrcPort		      1
+      Points		      [5, 0]
+      DstBlock		      "Gain Knob"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Pendulum\nResponse"
+      SrcPort		      1
+      Points		      [14, 0; 0, 139; -84, 1]
+      Branch {
+	DstBlock		"Sum1"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, 5]
+	DstBlock		"Angular Control"
+	DstPort			1
+      }
+    }
+    Line {
+      SrcBlock		      "External Angle In (rad)"
+      SrcPort		      1
+      DstBlock		      "Sum1"
+      DstPort		      2
+    }
+    Line {
+      SrcBlock		      "Whitening\nGain"
+      SrcPort		      1
+      Points		      [-50, 0; 0, -180; 20, 0]
+      Branch {
+	DstBlock		"WFS_P"
+	DstPort			1
+      }
+      Branch {
+	DstBlock		"Align Gain"
+	DstPort			1
+      }
+    }
+    Line {
+      SrcBlock		      "Sum1"
+      SrcPort		      1
+      Points		      [0, 0; -30, 0]
+      Branch {
+	DstBlock		"Residual\nAngle   \n(radians)"
+	DstPort			1
+      }
+      Branch {
+	Points			[-105, 0]
+	DstBlock		"Mux"
+	DstPort			1
+      }
+    }
+    Line {
+      SrcBlock		      "N*m/kg/A\nTorque\nconstant\nper mass"
+      SrcPort		      1
+      DstBlock		      "Pendulum\nResponse"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "PD Head\nGain"
+      SrcPort		      1
+      DstBlock		      "Whitening\nGain"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Align Gain"
+      SrcPort		      1
+      DstBlock		      "WFS1\nServo Filters"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Gain Knob1"
+      SrcPort		      1
+      Points		      [0, 0; 5, 0]
+      Branch {
+	DstBlock		"N*m/kg/A\nTorque\nconstant\nper mass1"
+	DstPort			1
+      }
+      Branch {
+	DstBlock		"WFS_POUT1"
+	DstPort			1
+      }
+    }
+    Line {
+      SrcBlock		      "WFS1\nServo Filters1"
+      SrcPort		      1
+      Points		      [5, 0]
+      DstBlock		      "Gain Knob1"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Pendulum\nResponse1"
+      SrcPort		      1
+      Points		      [14, 0; 0, 139; -84, 1]
+      Branch {
+	DstBlock		"Sum2"
+	DstPort			1
+      }
+      Branch {
+	DstBlock		"Angular Control1"
+	DstPort			1
+      }
+    }
+    Line {
+      SrcBlock		      "External Angle In (rad)1"
+      SrcPort		      1
+      DstBlock		      "Sum2"
+      DstPort		      2
+    }
+    Line {
+      SrcBlock		      "Whitening\nGain1"
+      SrcPort		      1
+      Points		      [-50, 0; 0, -180; 20, 0]
+      Branch {
+	Points			[0, 25]
+	DstBlock		"WFS_P1"
+	DstPort			1
+      }
+      Branch {
+	DstBlock		"Align Gain1"
+	DstPort			1
+      }
+    }
+    Line {
+      SrcBlock		      "Sum2"
+      SrcPort		      1
+      Points		      [0, 0; -30, 0]
+      Branch {
+	DstBlock		"Residual\nAngle   \n(radians)1"
+	DstPort			1
+      }
+      Branch {
+	DstBlock		"Mux"
+	DstPort			2
+      }
+    }
+    Line {
+      SrcBlock		      "N*m/kg/A\nTorque\nconstant\nper mass1"
+      SrcPort		      1
+      DstBlock		      "Pendulum\nResponse1"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "PD Head\nGain1"
+      SrcPort		      1
+      DstBlock		      "Whitening\nGain1"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Align Gain1"
+      SrcPort		      1
+      DstBlock		      "WFS1\nServo Filters1"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Mux"
+      SrcPort		      1
+      Points		      [0, -10]
+      DstBlock		      "Matrix\nGain"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Demux"
+      SrcPort		      1
+      Points		      [-15, 0; 0, -40]
+      DstBlock		      "PD Head\nGain"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Demux"
+      SrcPort		      2
+      Points		      [-20, 0; 0, 30]
+      DstBlock		      "PD Head\nGain1"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Matrix\nGain"
+      SrcPort		      1
+      DstBlock		      "Demux"
+      DstPort		      1
+    }
+    Annotation {
+      Name		      "LLO 4K \nCommon Mode WFS MODEL"
+      Position		      [367, 24]
+      ForegroundColor	      "yellow"
+      BackgroundColor	      "black"
+      FontName		      "times"
+      FontSize		      18
+    }
+    Annotation {
+      Position		      [50, 207]
+    }
+    Annotation {
+      Position		      [40, 277]
+    }
+  }
+}

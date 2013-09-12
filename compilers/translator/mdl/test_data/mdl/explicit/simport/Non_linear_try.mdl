@@ -1,0 +1,5517 @@
+Model {
+  Name			  "Non_linear_try"
+  Version		  6.3
+  MdlSubVersion		  0
+  GraphicalInterface {
+    NumRootInports	    0
+    NumRootOutports	    0
+    ParameterArgumentNames  ""
+    ComputedModelVersion    "1.1255"
+    NumModelReferences	    0
+    NumTestPointedSignals   0
+  }
+  SavedCharacterEncoding  "windows-1255"
+  SaveDefaultBlockParams  on
+  SampleTimeColors	  off
+  LibraryLinkDisplay	  "none"
+  WideLines		  off
+  ShowLineDimensions	  off
+  ShowPortDataTypes	  off
+  ShowLoopsOnError	  on
+  IgnoreBidirectionalLines off
+  ShowStorageClass	  off
+  ShowTestPointIcons	  on
+  ShowViewerIcons	  on
+  SortedOrder		  off
+  ExecutionContextIcon	  off
+  ShowLinearizationAnnotations on
+  RecordCoverage	  off
+  CovPath		  "/"
+  CovSaveName		  "covdata"
+  CovMetricSettings	  "dw"
+  CovNameIncrementing	  off
+  CovHtmlReporting	  on
+  covSaveCumulativeToWorkspaceVar on
+  CovSaveSingleToWorkspaceVar on
+  CovCumulativeVarName	  "covCumulativeData"
+  CovCumulativeReport	  off
+  CovReportOnPause	  on
+  ScopeRefreshTime	  0.035000
+  OverrideScopeRefreshTime on
+  DisableAllScopes	  off
+  DataTypeOverride	  "UseLocalSettings"
+  MinMaxOverflowLogging	  "UseLocalSettings"
+  MinMaxOverflowArchiveMode "Overwrite"
+  BlockNameDataTip	  off
+  BlockParametersDataTip  off
+  BlockDescriptionStringDataTip	off
+  ToolBar		  on
+  StatusBar		  on
+  BrowserShowLibraryLinks off
+  BrowserLookUnderMasks	  on
+  Created		  "Tue Feb 12 15:20:44 2002"
+  UpdateHistory		  "UpdateHistoryNever"
+  ModifiedByFormat	  "%<Auto>"
+  LastModifiedBy	  "Avihay"
+  ModifiedDateFormat	  "%<Auto>"
+  LastModifiedDate	  "Sat May 19 12:36:27 2007"
+  ModelVersionFormat	  "1.%<AutoIncrement:1255>"
+  ConfigurationManager	  "none"
+  LinearizationMsg	  "none"
+  Profile		  off
+  ParamWorkspaceSource	  "MATLABWorkspace"
+  AccelSystemTargetFile	  "accel.tlc"
+  AccelTemplateMakefile	  "accel_default_tmf"
+  AccelMakeCommand	  "make_rtw"
+  TryForcingSFcnDF	  off
+  ExtModeBatchMode	  off
+  ExtModeEnableFloating	  on
+  ExtModeTrigType	  "manual"
+  ExtModeTrigMode	  "normal"
+  ExtModeTrigPort	  "1"
+  ExtModeTrigElement	  "any"
+  ExtModeTrigDuration	  1000
+  ExtModeTrigDurationFloating "auto"
+  ExtModeTrigHoldOff	  0
+  ExtModeTrigDelay	  0
+  ExtModeTrigDirection	  "rising"
+  ExtModeTrigLevel	  0
+  ExtModeArchiveMode	  "off"
+  ExtModeAutoIncOneShot	  off
+  ExtModeIncDirWhenArm	  off
+  ExtModeAddSuffixToVar	  off
+  ExtModeWriteAllDataToWs off
+  ExtModeArmWhenConnect	  on
+  ExtModeSkipDownloadWhenConnect off
+  ExtModeLogAll		  on
+  ExtModeAutoUpdateStatusClock on
+  BufferReuse		  on
+  StrictBusMsg		  "None"
+  ProdHWDeviceType	  "32-bit Generic"
+  ShowModelReferenceBlockVersion off
+  ShowModelReferenceBlockIO off
+  Array {
+    Type		    "Handle"
+    Dimension		    1
+    Simulink.ConfigSet {
+      $ObjectID		      1
+      Version		      "1.1.0"
+      Array {
+	Type			"Handle"
+	Dimension		7
+	Simulink.SolverCC {
+	  $ObjectID		  2
+	  Version		  "1.1.0"
+	  StartTime		  "0.0"
+	  StopTime		  "5"
+	  AbsTol		  "auto"
+	  FixedStep		  "0.01"
+	  InitialStep		  "auto"
+	  MaxNumMinSteps	  "-1"
+	  MaxOrder		  5
+	  ExtrapolationOrder	  4
+	  NumberNewtonIterations  1
+	  MaxStep		  "1e-6"
+	  MinStep		  "auto"
+	  RelTol		  "1e-3"
+	  SolverMode		  "Auto"
+	  Solver		  "ode3"
+	  SolverName		  "ode3"
+	  ZeroCrossControl	  "UseLocalSettings"
+	  AlgebraicLoopSolver	  "TrustRegion"
+	  SolverResetMethod	  "Fast"
+	  PositivePriorityOrder	  off
+	  AutoInsertRateTranBlk	  off
+	  SampleTimeConstraint	  "Unconstrained"
+	  RateTranMode		  "Deterministic"
+	}
+	Simulink.DataIOCC {
+	  $ObjectID		  3
+	  Version		  "1.1.0"
+	  Decimation		  "1"
+	  ExternalInput		  "[t, u]"
+	  FinalStateName	  "xFinal"
+	  InitialState		  "xInitial"
+	  LimitDataPoints	  on
+	  MaxDataPoints		  "1000"
+	  LoadExternalInput	  off
+	  LoadInitialState	  off
+	  SaveFinalState	  off
+	  SaveFormat		  "Array"
+	  SaveOutput		  on
+	  SaveState		  off
+	  SignalLogging		  on
+	  InspectSignalLogs	  off
+	  SaveTime		  on
+	  StateSaveName		  "xout"
+	  TimeSaveName		  "tout"
+	  OutputSaveName	  "yout"
+	  SignalLoggingName	  "sigsOut"
+	  OutputOption		  "RefineOutputTimes"
+	  OutputTimes		  "[]"
+	  Refine		  "1"
+	}
+	Simulink.OptimizationCC {
+	  $ObjectID		  4
+	  Array {
+	    Type		    "Cell"
+	    Dimension		    5
+	    Cell		    "ZeroExternalMemoryAtStartup"
+	    Cell		    "ZeroInternalMemoryAtStartup"
+	    Cell		    "InitFltsAndDblsToZero"
+	    Cell		    "OptimizeModelRefInitCode"
+	    Cell		    "NoFixptDivByZeroProtection"
+	    PropName		    "DisabledProps"
+	  }
+	  Version		  "1.1.0"
+	  BlockReduction	  off
+	  BooleanDataType	  off
+	  ConditionallyExecuteInputs on
+	  InlineParams		  off
+	  InlineInvariantSignals  off
+	  OptimizeBlockIOStorage  on
+	  BufferReuse		  on
+	  EnforceIntegerDowncast  on
+	  ExpressionFolding	  on
+	  FoldNonRolledExpr	  on
+	  LocalBlockOutputs	  on
+	  ParameterPooling	  on
+	  RollThreshold		  5
+	  SystemCodeInlineAuto	  off
+	  StateBitsets		  off
+	  DataBitsets		  off
+	  UseTempVars		  off
+	  ZeroExternalMemoryAtStartup on
+	  ZeroInternalMemoryAtStartup on
+	  InitFltsAndDblsToZero	  on
+	  NoFixptDivByZeroProtection off
+	  EfficientFloat2IntCast  off
+	  OptimizeModelRefInitCode off
+	  LifeSpan		  "inf"
+	  BufferReusableBoundary  on
+	}
+	Simulink.DebuggingCC {
+	  $ObjectID		  5
+	  Version		  "1.1.0"
+	  RTPrefix		  "error"
+	  ConsistencyChecking	  "none"
+	  ArrayBoundsChecking	  "none"
+	  SignalInfNanChecking	  "none"
+	  ReadBeforeWriteMsg	  "UseLocalSettings"
+	  WriteAfterWriteMsg	  "UseLocalSettings"
+	  WriteAfterReadMsg	  "UseLocalSettings"
+	  AlgebraicLoopMsg	  "warning"
+	  ArtificialAlgebraicLoopMsg "warning"
+	  CheckSSInitialOutputMsg on
+	  CheckExecutionContextPreStartOutputMsg off
+	  CheckExecutionContextRuntimeOutputMsg	off
+	  SignalResolutionControl "TryResolveAllWithWarning"
+	  BlockPriorityViolationMsg "warning"
+	  MinStepSizeMsg	  "warning"
+	  SolverPrmCheckMsg	  "none"
+	  InheritedTsInSrcMsg	  "warning"
+	  DiscreteInheritContinuousMsg "warning"
+	  MultiTaskDSMMsg	  "warning"
+	  MultiTaskRateTransMsg	  "error"
+	  SingleTaskRateTransMsg  "none"
+	  TasksWithSamePriorityMsg "warning"
+	  SigSpecEnsureSampleTimeMsg "warning"
+	  CheckMatrixSingularityMsg "none"
+	  IntegerOverflowMsg	  "warning"
+	  Int32ToFloatConvMsg	  "warning"
+	  ParameterDowncastMsg	  "error"
+	  ParameterOverflowMsg	  "error"
+	  ParameterUnderflowMsg	  "none"
+	  ParameterPrecisionLossMsg "warning"
+	  UnderSpecifiedDataTypeMsg "none"
+	  UnnecessaryDatatypeConvMsg "none"
+	  VectorMatrixConversionMsg "none"
+	  InvalidFcnCallConnMsg	  "error"
+	  FcnCallInpInsideContextMsg "Use local settings"
+	  SignalLabelMismatchMsg  "none"
+	  UnconnectedInputMsg	  "warning"
+	  UnconnectedOutputMsg	  "warning"
+	  UnconnectedLineMsg	  "warning"
+	  SFcnCompatibilityMsg	  "none"
+	  UniqueDataStoreMsg	  "none"
+	  BusObjectLabelMismatch  "warning"
+	  RootOutportRequireBusObject "warning"
+	  AssertControl		  "UseLocalSettings"
+	  EnableOverflowDetection off
+	  ModelReferenceIOMsg	  "none"
+	  ModelReferenceVersionMismatchMessage "none"
+	  ModelReferenceIOMismatchMessage "none"
+	  ModelReferenceCSMismatchMessage "none"
+	  ModelReferenceSimTargetVerbose off
+	  UnknownTsInhSupMsg	  "warning"
+	  ModelReferenceDataLoggingMessage "warning"
+	  ModelReferenceSymbolNameMessage "warning"
+	  ModelReferenceExtraNoncontSigs "error"
+	}
+	Simulink.HardwareCC {
+	  $ObjectID		  6
+	  Version		  "1.1.0"
+	  ProdBitPerChar	  8
+	  ProdBitPerShort	  16
+	  ProdBitPerInt		  32
+	  ProdBitPerLong	  32
+	  ProdIntDivRoundTo	  "Undefined"
+	  ProdEndianess		  "Unspecified"
+	  ProdWordSize		  32
+	  ProdShiftRightIntArith  on
+	  ProdHWDeviceType	  "32-bit Generic"
+	  TargetBitPerChar	  8
+	  TargetBitPerShort	  16
+	  TargetBitPerInt	  32
+	  TargetBitPerLong	  32
+	  TargetShiftRightIntArith on
+	  TargetIntDivRoundTo	  "Undefined"
+	  TargetEndianess	  "LittleEndian"
+	  TargetWordSize	  32
+	  TargetTypeEmulationWarnSuppressLevel 0
+	  TargetPreprocMaxBitsSint 32
+	  TargetPreprocMaxBitsUint 32
+	  TargetHWDeviceType	  "MATLAB Host"
+	  TargetUnknown		  off
+	  ProdEqTarget		  off
+	}
+	Simulink.ModelReferenceCC {
+	  $ObjectID		  7
+	  Version		  "1.1.0"
+	  UpdateModelReferenceTargets "IfOutOfDateOrStructuralChange"
+	  CheckModelReferenceTargetMessage "error"
+	  ModelReferenceNumInstancesAllowed "Multi"
+	  ModelReferencePassRootInputsByReference on
+	  ModelReferenceMinAlgLoopOccurrences off
+	}
+	Simulink.RTWCC {
+	  $BackupClass		  "Simulink.RTWCC"
+	  $ObjectID		  8
+	  Array {
+	    Type		    "Cell"
+	    Dimension		    1
+	    Cell		    "IncludeHyperlinkInReport"
+	    PropName		    "DisabledProps"
+	  }
+	  Version		  "1.1.0"
+	  SystemTargetFile	  "grt.tlc"
+	  GenCodeOnly		  off
+	  MakeCommand		  "make_rtw"
+	  TemplateMakefile	  "grt_default_tmf"
+	  GenerateReport	  off
+	  SaveLog		  off
+	  RTWVerbose		  on
+	  RetainRTWFile		  off
+	  ProfileTLC		  off
+	  TLCDebug		  off
+	  TLCCoverage		  off
+	  TLCAssert		  off
+	  ProcessScriptMode	  "Default"
+	  ConfigurationMode	  "Optimized"
+	  ConfigAtBuild		  off
+	  IncludeHyperlinkInReport off
+	  LaunchReport		  off
+	  TargetLang		  "C"
+	  Array {
+	    Type		    "Handle"
+	    Dimension		    2
+	    Simulink.CodeAppCC {
+	      $ObjectID		      9
+	      Array {
+		Type			"Cell"
+		Dimension		9
+		Cell			"IgnoreCustomStorageClasses"
+		Cell			"InsertBlockDesc"
+		Cell			"SFDataObjDesc"
+		Cell			"SimulinkDataObjDesc"
+		Cell			"DefineNamingRule"
+		Cell			"SignalNamingRule"
+		Cell			"ParamNamingRule"
+		Cell			"InlinedPrmAccess"
+		Cell			"CustomSymbolStr"
+		PropName		"DisabledProps"
+	      }
+	      Version		      "1.1.0"
+	      ForceParamTrailComments off
+	      GenerateComments	      on
+	      IgnoreCustomStorageClasses on
+	      IncHierarchyInIds	      off
+	      MaxIdLength	      31
+	      PreserveName	      off
+	      PreserveNameWithParent  off
+	      ShowEliminatedStatement off
+	      IncAutoGenComments      off
+	      SimulinkDataObjDesc     off
+	      SFDataObjDesc	      off
+	      IncDataTypeInIds	      off
+	      PrefixModelToSubsysFcnNames on
+	      CustomSymbolStr	      "$R$N$M"
+	      MangleLength	      1
+	      DefineNamingRule	      "None"
+	      ParamNamingRule	      "None"
+	      SignalNamingRule	      "None"
+	      InsertBlockDesc	      off
+	      SimulinkBlockComments   on
+	      EnableCustomComments    off
+	      InlinedPrmAccess	      "Literals"
+	      ReqsInCode	      off
+	    }
+	    Simulink.GRTTargetCC {
+	      $BackupClass	      "Simulink.TargetCC"
+	      $ObjectID		      10
+	      Array {
+		Type			"Cell"
+		Dimension		12
+		Cell			"IncludeMdlTerminateFcn"
+		Cell			"CombineOutputUpdateFcns"
+		Cell			"SuppressErrorStatus"
+		Cell			"ERTCustomFileBanners"
+		Cell			"GenerateSampleERTMain"
+		Cell			"MultiInstanceERTCode"
+		Cell			"PurelyIntegerCode"
+		Cell			"SupportNonFinite"
+		Cell			"SupportComplex"
+		Cell			"SupportAbsoluteTime"
+		Cell			"SupportContinuousTime"
+		Cell			"SupportNonInlinedSFcns"
+		PropName		"DisabledProps"
+	      }
+	      Version		      "1.1.0"
+	      TargetFcnLib	      "ansi_tfl_tmw.mat"
+	      TargetLibSuffix	      ""
+	      TargetPreCompLibLocation ""
+	      GenFloatMathFcnCalls    "ANSI_C"
+	      UtilityFuncGeneration   "Auto"
+	      GenerateFullHeader      on
+	      GenerateSampleERTMain   off
+	      IsPILTarget	      off
+	      ModelReferenceCompliant on
+	      IncludeMdlTerminateFcn  on
+	      CombineOutputUpdateFcns off
+	      SuppressErrorStatus     off
+	      IncludeFileDelimiter    "Auto"
+	      ERTCustomFileBanners    off
+	      SupportAbsoluteTime     on
+	      LogVarNameModifier      "rt_"
+	      MatFileLogging	      on
+	      MultiInstanceERTCode    off
+	      SupportNonFinite	      on
+	      SupportComplex	      on
+	      PurelyIntegerCode	      off
+	      SupportContinuousTime   on
+	      SupportNonInlinedSFcns  on
+	      ExtMode		      off
+	      ExtModeStaticAlloc      off
+	      ExtModeTesting	      off
+	      ExtModeStaticAllocSize  1000000
+	      ExtModeTransport	      0
+	      ExtModeMexFile	      "ext_comm"
+	      RTWCAPISignals	      off
+	      RTWCAPIParams	      off
+	      RTWCAPIStates	      off
+	      GenerateASAP2	      off
+	    }
+	    PropName		    "Components"
+	  }
+	}
+	PropName		"Components"
+      }
+      Name		      "Configuration"
+      SimulationMode	      "normal"
+      CurrentDlgPage	      "Solver"
+    }
+    PropName		    "ConfigurationSets"
+  }
+  Simulink.ConfigSet {
+    $PropName		    "ActiveConfigurationSet"
+    $ObjectID		    1
+  }
+  BlockDefaults {
+    Orientation		    "right"
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    NamePlacement	    "normal"
+    FontName		    "Helvetica"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+    ShowName		    on
+  }
+  BlockParameterDefaults {
+    Block {
+      BlockType		      Clock
+      DisplayTime	      off
+    }
+    Block {
+      BlockType		      Constant
+      Value		      "1"
+      VectorParams1D	      on
+      OutDataTypeMode	      "Inherit from 'Constant value'"
+      OutDataType	      "sfix(16)"
+      ConRadixGroup	      "Use specified scaling"
+      OutScaling	      "2^0"
+      SampleTime	      "inf"
+    }
+    Block {
+      BlockType		      Demux
+      Outputs		      "4"
+      DisplayOption	      "none"
+      BusSelectionMode	      off
+    }
+    Block {
+      BlockType		      DiscretePulseGenerator
+      PulseType		      "Sample based"
+      TimeSource	      "Use simulation time"
+      Amplitude		      "1"
+      Period		      "2"
+      PulseWidth	      "1"
+      PhaseDelay	      "0"
+      SampleTime	      "1"
+      VectorParams1D	      on
+    }
+    Block {
+      BlockType		      Fcn
+      Expr		      "sin(u[1])"
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Gain
+      Gain		      "1"
+      Multiplication	      "Element-wise(K.*u)"
+      ParameterDataTypeMode   "Same as input"
+      ParameterDataType	      "sfix(16)"
+      ParameterScalingMode    "Best Precision: Matrix-wise"
+      ParameterScaling	      "2^0"
+      OutDataTypeMode	      "Same as input"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      HitCross
+      HitCrossingOffset	      "0"
+      HitCrossingDirection    "either"
+      ShowOutputPort	      on
+      ZeroCross		      on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Inport
+      Port		      "1"
+      UseBusObject	      off
+      BusObject		      "BusObject"
+      BusOutputAsStruct	      off
+      PortDimensions	      "-1"
+      SampleTime	      "-1"
+      DataType		      "auto"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+      SignalType	      "auto"
+      SamplingMode	      "auto"
+      LatchByDelayingOutsideSignal off
+      LatchByCopyingInsideSignal off
+      Interpolate	      on
+    }
+    Block {
+      BlockType		      Integrator
+      ExternalReset	      "none"
+      InitialConditionSource  "internal"
+      InitialCondition	      "0"
+      LimitOutput	      off
+      UpperSaturationLimit    "inf"
+      LowerSaturationLimit    "-inf"
+      ShowSaturationPort      off
+      ShowStatePort	      off
+      AbsoluteTolerance	      "auto"
+      IgnoreLimit	      off
+      ZeroCross		      on
+    }
+    Block {
+      BlockType		      Memory
+      X0		      "0"
+      InheritSampleTime	      off
+      LinearizeMemory	      off
+      StateMustResolveToSignalObject off
+      RTWStateStorageClass    "Auto"
+    }
+    Block {
+      BlockType		      Mux
+      Inputs		      "4"
+      DisplayOption	      "none"
+      UseBusObject	      off
+      BusObject		      "BusObject"
+      NonVirtualBus	      off
+    }
+    Block {
+      BlockType		      Outport
+      Port		      "1"
+      UseBusObject	      off
+      BusObject		      "BusObject"
+      BusOutputAsStruct	      off
+      PortDimensions	      "-1"
+      SampleTime	      "-1"
+      DataType		      "auto"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+      SignalType	      "auto"
+      SamplingMode	      "auto"
+      OutputWhenDisabled      "held"
+      InitialOutput	      "[]"
+    }
+    Block {
+      BlockType		      Product
+      Inputs		      "2"
+      Multiplication	      "Element-wise(.*)"
+      InputSameDT	      on
+      OutDataTypeMode	      "Same as first input"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+      LockScale		      off
+      RndMeth		      "Zero"
+      SaturateOnIntegerOverflow	on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Scope
+      ModelBased	      off
+      TickLabels	      "OneTimeTick"
+      ZoomMode		      "on"
+      Grid		      "on"
+      TimeRange		      "auto"
+      YMin		      "-5"
+      YMax		      "5"
+      SaveToWorkspace	      off
+      SaveName		      "ScopeData"
+      LimitDataPoints	      on
+      MaxDataPoints	      "5000"
+      Decimation	      "1"
+      SampleInput	      off
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      "S-Function"
+      FunctionName	      "system"
+      SFunctionModules	      "''"
+      PortCounts	      "[]"
+    }
+    Block {
+      BlockType		      SubSystem
+      ShowPortLabels	      on
+      Permissions	      "ReadWrite"
+      PermitHierarchicalResolution "All"
+      SystemSampleTime	      "-1"
+      RTWFcnNameOpts	      "Auto"
+      RTWFileNameOpts	      "Auto"
+      SimViewingDevice	      off
+      DataTypeOverride	      "UseLocalSettings"
+      MinMaxOverflowLogging   "UseLocalSettings"
+    }
+    Block {
+      BlockType		      Sum
+      IconShape		      "rectangular"
+      Inputs		      "++"
+      InputSameDT	      on
+      OutDataTypeMode	      "Same as first input"
+      OutDataType	      "sfix(16)"
+      OutScaling	      "2^0"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Switch
+      Criteria		      "u2 >= Threshold"
+      Threshold		      "0"
+      InputSameDT	      on
+      OutDataTypeMode	      "Inherit via internal rule"
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      ZeroCross		      on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Terminator
+    }
+    Block {
+      BlockType		      TriggerPort
+      TriggerType	      "rising"
+      StatesWhenEnabling      "inherit"
+      ShowOutputPort	      off
+      OutputDataType	      "auto"
+      SampleTimeType	      "triggered"
+      SampleTime	      "1"
+      ZeroCross		      on
+    }
+  }
+  AnnotationDefaults {
+    HorizontalAlignment	    "center"
+    VerticalAlignment	    "middle"
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    FontName		    "Helvetica"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+  }
+  LineDefaults {
+    FontName		    "Helvetica"
+    FontSize		    9
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+  }
+  System {
+    Name		    "Non_linear_try"
+    Location		    [2, 82, 997, 705]
+    Open		    on
+    ModelBrowserVisibility  off
+    ModelBrowserWidth	    200
+    ScreenColor		    "white"
+    PaperOrientation	    "landscape"
+    PaperPositionMode	    "auto"
+    PaperType		    "usletter"
+    PaperUnits		    "inches"
+    ZoomFactor		    "100"
+    ReportName		    "simulink-default.rpt"
+    Block {
+      BlockType		      Scope
+      Name		      "(t,m)"
+      Ports		      [1]
+      Position		      [480, 414, 510, 446]
+      BackgroundColor	      "lightBlue"
+      Floating		      off
+      Location		      [5, 43, 1033, 762]
+      Open		      off
+      NumInputPorts	      "1"
+      ZoomMode		      "yonly"
+      List {
+	ListType		AxesTitles
+	axes1			"%<SignalLabel>"
+      }
+      TimeRange		      "5               "
+      YMin		      "0.0021"
+      YMax		      "0.002675"
+      SaveName		      "ScopeData3"
+      DataFormat	      "StructureWithTime"
+      SampleTime	      "0"
+    }
+    Block {
+      BlockType		      Scope
+      Name		      "(t,n1)"
+      Ports		      [1]
+      Position		      [1195, 289, 1225, 321]
+      BackgroundColor	      "lightBlue"
+      Floating		      off
+      Location		      [5, 43, 1033, 762]
+      Open		      off
+      NumInputPorts	      "1"
+      List {
+	ListType		AxesTitles
+	axes1			"%<SignalLabel>"
+      }
+      TimeRange		      "0.8"
+      YMin		      "-4300"
+      YMax		      "-3250"
+      DataFormat	      "StructureWithTime"
+      SampleTime	      "0"
+    }
+    Block {
+      BlockType		      Scope
+      Name		      "(t,n1)1"
+      Ports		      [1]
+      Position		      [855, 229, 885, 261]
+      BackgroundColor	      "lightBlue"
+      Floating		      off
+      Location		      [5, 43, 1033, 762]
+      Open		      off
+      NumInputPorts	      "1"
+      List {
+	ListType		AxesTitles
+	axes1			"%<SignalLabel>"
+      }
+      TimeRange		      "0.8"
+      YMin		      "-1"
+      YMax		      "1"
+      SaveName		      "ScopeData5"
+      DataFormat	      "StructureWithTime"
+      SampleTime	      "0"
+    }
+    Block {
+      BlockType		      Scope
+      Name		      "(t,n2)"
+      Ports		      [1]
+      Position		      [1195, 339, 1225, 371]
+      BackgroundColor	      "lightBlue"
+      Floating		      off
+      Location		      [5, 34, 1033, 753]
+      Open		      on
+      NumInputPorts	      "1"
+      List {
+	ListType		AxesTitles
+	axes1			"%<SignalLabel>"
+      }
+      YMin		      "200"
+      YMax		      "850"
+      SaveName		      "ScopeData2"
+      DataFormat	      "StructureWithTime"
+      SampleTime	      "0"
+    }
+    Block {
+      BlockType		      Scope
+      Name		      "(t,spark DC)"
+      Ports		      [1]
+      Position		      [630, 194, 660, 226]
+      BackgroundColor	      "lightBlue"
+      Floating		      off
+      Location		      [85, 295, 736, 718]
+      Open		      off
+      NumInputPorts	      "1"
+      ZoomMode		      "xonly"
+      List {
+	ListType		AxesTitles
+	axes1			"%<SignalLabel>"
+      }
+      YMin		      "-1"
+      YMax		      "1"
+      SaveName		      "ScopeData4"
+      DataFormat	      "StructureWithTime"
+      SampleTime	      "0"
+    }
+    Block {
+      BlockType		      Scope
+      Name		      "(t,theta)"
+      Ports		      [1]
+      Position		      [1200, 579, 1230, 611]
+      BackgroundColor	      "lightBlue"
+      Floating		      off
+      Location		      [5, 34, 1033, 753]
+      Open		      off
+      NumInputPorts	      "1"
+      ZoomMode		      "yonly"
+      List {
+	ListType		AxesTitles
+	axes1			"%<SignalLabel>"
+      }
+      YMin		      "0"
+      YMax		      "180"
+      SaveName		      "ScopeData1"
+      DataFormat	      "StructureWithTime"
+      SampleTime	      "0"
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "4-Cylinder Engine"
+      Ports		      [4, 1]
+      Position		      [515, 278, 680, 377]
+      BackgroundColor	      "green"
+      TreatAsAtomicUnit	      off
+      MinAlgLoopOccurrences   off
+      RTWSystemCode	      "Auto"
+      MaskHideContents	      off
+      System {
+	Name			"4-Cylinder Engine"
+	Location		[2, 82, 1014, 722]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "spark"
+	  Position		  [115, 153, 145, 167]
+	  NamePlacement		  "alternate"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "DC"
+	  Position		  [115, 198, 145, 212]
+	  NamePlacement		  "alternate"
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "q"
+	  Position		  [115, 368, 145, 382]
+	  NamePlacement		  "alternate"
+	  Port			  "3"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "theta"
+	  Position		  [115, 318, 145, 332]
+	  NamePlacement		  "alternate"
+	  Port			  "4"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  SubSystem
+	  Name			  "FSM"
+	  Ports			  [2, 1, 0, 1]
+	  Position		  [315, 300, 470, 400]
+	  TreatAsAtomicUnit	  on
+	  MinAlgLoopOccurrences	  off
+	  RTWSystemCode		  "Auto"
+	  Array {
+	    Type		    "Handle"
+	    Dimension		    0
+	    PropName		    "AvailSigsLoadSave"
+	  }
+	  MaskHideContents	  off
+	  MaskType		  "Stateflow"
+	  MaskDescription	  "Stateflow diagram"
+	  MaskDisplay		  "plot(sf('Private','sfblk','xIcon'),sf('Priv"
+"ate','sfblk','yIcon'));text(0.5,0,sf('Private', 'sfblk', 'tIcon'),'Horizontal"
+"Al','Center','VerticalAl','Bottom');"
+	  MaskSelfModifiable	  on
+	  MaskIconFrame		  off
+	  MaskIconOpaque	  off
+	  MaskIconRotate	  "none"
+	  MaskIconUnits		  "autoscale"
+	  System {
+	    Name		    "FSM"
+	    Location		    [257, 457, 812, 717]
+	    Open		    off
+	    ModelBrowserVisibility  off
+	    ModelBrowserWidth	    200
+	    ScreenColor		    "white"
+	    PaperOrientation	    "landscape"
+	    PaperPositionMode	    "auto"
+	    PaperType		    "usletter"
+	    PaperUnits		    "inches"
+	    ZoomFactor		    "100"
+	    Block {
+	      BlockType		      Inport
+	      Name		      "theta"
+	      Position		      [20, 101, 40, 119]
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "q"
+	      Position		      [20, 136, 40, 154]
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      TriggerPort
+	      Name		      " input events "
+	      Ports		      [0, 1]
+	      Position		      [20, 171, 40, 189]
+	      ShowOutputPort	      on
+	    }
+	    Block {
+	      BlockType		      Demux
+	      Name		      " Demux "
+	      Ports		      [1, 1]
+	      Position		      [270, 180, 320, 220]
+	      Outputs		      "1"
+	    }
+	    Block {
+	      BlockType		      "S-Function"
+	      Name		      " SFunction "
+	      Tag		      "Stateflow S-Function Non_linear_try 2"
+	      Ports		      [3, 2]
+	      Position		      [180, 100, 230, 180]
+	      FunctionName	      "sf_sfun"
+	      PortCounts	      "[3 2]"
+	      Port {
+		PortNumber		2
+		Name			"T"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	    }
+	    Block {
+	      BlockType		      Terminator
+	      Name		      " Terminator "
+	      Position		      [460, 191, 480, 209]
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "T"
+	      Position		      [460, 101, 480, 119]
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Line {
+	      SrcBlock		      " SFunction "
+	      SrcPort		      1
+	      Points		      [20, 0]
+	      DstBlock		      " Demux "
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      " Demux "
+	      SrcPort		      1
+	      DstBlock		      " Terminator "
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "theta"
+	      SrcPort		      1
+	      DstBlock		      " SFunction "
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "q"
+	      SrcPort		      1
+	      Points		      [120, 0]
+	      DstBlock		      " SFunction "
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      " input events "
+	      SrcPort		      1
+	      DstBlock		      " SFunction "
+	      DstPort		      3
+	    }
+	    Line {
+	      Name		      "T"
+	      Labels		      [0, 0]
+	      SrcBlock		      " SFunction "
+	      SrcPort		      2
+	      DstBlock		      "T"
+	      DstPort		      1
+	    }
+	  }
+	}
+	Block {
+	  BlockType		  Fcn
+	  Name			  "Fcn"
+	  Position		  [215, 310, 275, 340]
+	  Expr			  "rem(u,pi)"
+	}
+	Block {
+	  BlockType		  SubSystem
+	  Name			  "Filter"
+	  Ports			  [2, 3]
+	  Position		  [235, 127, 315, 223]
+	  NamePlacement		  "alternate"
+	  TreatAsAtomicUnit	  off
+	  MinAlgLoopOccurrences	  off
+	  RTWSystemCode		  "Auto"
+	  MaskHideContents	  off
+	  System {
+	    Name		    "Filter"
+	    Location		    [33, 82, 805, 529]
+	    Open		    off
+	    ModelBrowserVisibility  off
+	    ModelBrowserWidth	    200
+	    ScreenColor		    "white"
+	    PaperOrientation	    "landscape"
+	    PaperPositionMode	    "auto"
+	    PaperType		    "usletter"
+	    PaperUnits		    "inches"
+	    ZoomFactor		    "100"
+	    Block {
+	      BlockType		      Inport
+	      Name		      "spark_in"
+	      Position		      [130, 145, 160, 155]
+	      NamePlacement	      "alternate"
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "DC_in"
+	      Position		      [130, 170, 160, 180]
+	      NamePlacement	      "alternate"
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      SubSystem
+	      Name		      "Chart"
+	      Ports		      [0, 3, 0, 1]
+	      Position		      [295, 259, 435, 391]
+	      TreatAsAtomicUnit	      on
+	      MinAlgLoopOccurrences   off
+	      RTWSystemCode	      "Auto"
+	      Array {
+		Type			"Handle"
+		Dimension		0
+		PropName		"AvailSigsLoadSave"
+	      }
+	      MaskHideContents	      off
+	      MaskType		      "Stateflow"
+	      MaskDescription	      "Stateflow diagram"
+	      MaskDisplay	      "plot(sf('Private','sfblk','xIcon'),sf('"
+"Private','sfblk','yIcon'));text(0.5,0,sf('Private', 'sfblk', 'tIcon'),'Horizo"
+"ntalAl','Center','VerticalAl','Bottom');"
+	      MaskSelfModifiable      on
+	      MaskIconFrame	      off
+	      MaskIconOpaque	      off
+	      MaskIconRotate	      "none"
+	      MaskIconUnits	      "autoscale"
+	      System {
+		Name			"Chart"
+		Location		[257, 457, 812, 717]
+		Open			off
+		ModelBrowserVisibility	off
+		ModelBrowserWidth	200
+		ScreenColor		"white"
+		PaperOrientation	"landscape"
+		PaperPositionMode	"auto"
+		PaperType		"usletter"
+		PaperUnits		"inches"
+		ZoomFactor		"100"
+		Block {
+		  BlockType		  TriggerPort
+		  Name			  " input events "
+		  Ports			  [0, 1]
+		  Position		  [20, 101, 40, 119]
+		  TriggerType		  "either"
+		  ShowOutputPort	  on
+		}
+		Block {
+		  BlockType		  Demux
+		  Name			  " Demux "
+		  Ports			  [1, 1]
+		  Position		  [270, 210, 320, 250]
+		  Outputs		  "1"
+		}
+		Block {
+		  BlockType		  "S-Function"
+		  Name			  " SFunction "
+		  Tag			  "Stateflow S-Function Non_linear_try"
+" 5"
+		  Ports			  [1, 4]
+		  Position		  [180, 102, 230, 203]
+		  FunctionName		  "sf_sfun"
+		  PortCounts		  "[1 4]"
+		  Port {
+		    PortNumber		    2
+		    Name		    "spk"
+		    RTWStorageClass	    "Auto"
+		    DataLoggingNameMode	    "SignalName"
+		  }
+		  Port {
+		    PortNumber		    3
+		    Name		    "dc"
+		    RTWStorageClass	    "Auto"
+		    DataLoggingNameMode	    "SignalName"
+		  }
+		  Port {
+		    PortNumber		    4
+		    Name		    "spkdc"
+		    RTWStorageClass	    "Auto"
+		    DataLoggingNameMode	    "SignalName"
+		  }
+		}
+		Block {
+		  BlockType		  Terminator
+		  Name			  " Terminator "
+		  Position		  [460, 221, 480, 239]
+		}
+		Block {
+		  BlockType		  Outport
+		  Name			  "spk"
+		  Position		  [460, 101, 480, 119]
+		  IconDisplay		  "Port number"
+		  BusOutputAsStruct	  off
+		}
+		Block {
+		  BlockType		  Outport
+		  Name			  "dc"
+		  Position		  [460, 136, 480, 154]
+		  Port			  "2"
+		  IconDisplay		  "Port number"
+		  BusOutputAsStruct	  off
+		}
+		Block {
+		  BlockType		  Outport
+		  Name			  "spkdc"
+		  Position		  [460, 171, 480, 189]
+		  Port			  "3"
+		  IconDisplay		  "Port number"
+		  BusOutputAsStruct	  off
+		}
+		Line {
+		  SrcBlock		  " SFunction "
+		  SrcPort		  1
+		  Points		  [0, 115]
+		  DstBlock		  " Demux "
+		  DstPort		  1
+		}
+		Line {
+		  SrcBlock		  " Demux "
+		  SrcPort		  1
+		  DstBlock		  " Terminator "
+		  DstPort		  1
+		}
+		Line {
+		  SrcBlock		  " input events "
+		  SrcPort		  1
+		  DstBlock		  " SFunction "
+		  DstPort		  1
+		}
+		Line {
+		  Name			  "spk"
+		  Labels		  [0, 0]
+		  SrcBlock		  " SFunction "
+		  SrcPort		  2
+		  DstBlock		  "spk"
+		  DstPort		  1
+		}
+		Line {
+		  Name			  "dc"
+		  Labels		  [0, 0]
+		  SrcBlock		  " SFunction "
+		  SrcPort		  3
+		  DstBlock		  "dc"
+		  DstPort		  1
+		}
+		Line {
+		  Name			  "spkdc"
+		  Labels		  [0, 0]
+		  SrcBlock		  " SFunction "
+		  SrcPort		  4
+		  DstBlock		  "spkdc"
+		  DstPort		  1
+		}
+	      }
+	    }
+	    Block {
+	      BlockType		      HitCross
+	      Name		      "Hit \nCrossing"
+	      Ports		      [1, 1]
+	      Position		      [585, 230, 615, 260]
+	      HitCrossingOffset	      "0.5"
+	      HitCrossingDirection    "either"
+	      ZeroCross		      off
+	    }
+	    Block {
+	      BlockType		      HitCross
+	      Name		      "Hit \nCrossing1"
+	      Ports		      [1, 1]
+	      Position		      [585, 390, 615, 420]
+	      HitCrossingOffset	      "0.5"
+	      HitCrossingDirection    "either"
+	      ZeroCross		      off
+	    }
+	    Block {
+	      BlockType		      HitCross
+	      Name		      "Hit \nCrossing2"
+	      Ports		      [1, 1]
+	      Position		      [585, 310, 615, 340]
+	      HitCrossingOffset	      "0.5"
+	      HitCrossingDirection    "either"
+	      ZeroCross		      off
+	    }
+	    Block {
+	      BlockType		      Mux
+	      Name		      "Mux"
+	      Ports		      [4, 1]
+	      Position		      [240, 136, 245, 239]
+	      ShowName		      off
+	      DisplayOption	      "bar"
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "spark"
+	      Position		      [685, 238, 715, 252]
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "DC"
+	      Position		      [685, 318, 715, 332]
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "sparkDC"
+	      Position		      [685, 398, 715, 412]
+	      Port		      "3"
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Line {
+	      SrcBlock		      "Hit \nCrossing2"
+	      SrcPort		      1
+	      DstBlock		      "DC"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Hit \nCrossing"
+	      SrcPort		      1
+	      DstBlock		      "spark"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Hit \nCrossing1"
+	      SrcPort		      1
+	      DstBlock		      "sparkDC"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Chart"
+	      SrcPort		      1
+	      Points		      [65, 0; 0, -35]
+	      DstBlock		      "Hit \nCrossing"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Chart"
+	      SrcPort		      2
+	      DstBlock		      "Hit \nCrossing2"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Chart"
+	      SrcPort		      3
+	      Points		      [65, 0; 0, 35]
+	      DstBlock		      "Hit \nCrossing1"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "spark_in"
+	      SrcPort		      1
+	      Points		      [0, 0; 10, 0]
+	      Branch {
+		Points			[0, 50]
+		DstBlock		"Mux"
+		DstPort			3
+	      }
+	      Branch {
+		DstBlock		"Mux"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "DC_in"
+	      SrcPort		      1
+	      Points		      [0, 0; 30, 0]
+	      Branch {
+		Points			[0, 50]
+		DstBlock		"Mux"
+		DstPort			4
+	      }
+	      Branch {
+		DstBlock		"Mux"
+		DstPort			2
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "Mux"
+	      SrcPort		      1
+	      Points		      [115, 0]
+	      DstBlock		      "Chart"
+	      DstPort		      trigger
+	    }
+	  }
+	}
+	Block {
+	  BlockType		  Mux
+	  Name			  "Mux"
+	  Ports			  [3, 1]
+	  Position		  [380, 159, 385, 201]
+	  ShowName		  off
+	  Inputs		  "3"
+	  DisplayOption		  "bar"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "T"
+	  Position		  [580, 343, 610, 357]
+	  IconDisplay		  "Port number"
+	  BusOutputAsStruct	  off
+	}
+	Line {
+	  SrcBlock		  "Mux"
+	  SrcPort		  1
+	  DstBlock		  "FSM"
+	  DstPort		  trigger
+	}
+	Line {
+	  SrcBlock		  "Filter"
+	  SrcPort		  2
+	  Points		  [0, 5]
+	  DstBlock		  "Mux"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "Filter"
+	  SrcPort		  3
+	  Points		  [0, -10]
+	  DstBlock		  "Mux"
+	  DstPort		  3
+	}
+	Line {
+	  Labels		  [2, 0]
+	  SrcBlock		  "Filter"
+	  SrcPort		  1
+	  Points		  [0, 20]
+	  DstBlock		  "Mux"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "theta"
+	  SrcPort		  1
+	  DstBlock		  "Fcn"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "DC"
+	  SrcPort		  1
+	  Points		  [70, 0]
+	  DstBlock		  "Filter"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "spark"
+	  SrcPort		  1
+	  Points		  [70, 0]
+	  DstBlock		  "Filter"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Fcn"
+	  SrcPort		  1
+	  DstBlock		  "FSM"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "q"
+	  SrcPort		  1
+	  DstBlock		  "FSM"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "FSM"
+	  SrcPort		  1
+	  DstBlock		  "T"
+	  DstPort		  1
+	}
+      }
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "Constant"
+      Position		      [750, 375, 780, 405]
+      Value		      "0"
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "Constant1"
+      Position		      [220, 400, 250, 430]
+      Value		      "800"
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "Degrees to\nRadians"
+      Ports		      [1, 1]
+      Position		      [105, 215, 135, 245]
+      BackgroundColor	      "orange"
+      SourceBlock	      "simulink_extras/Transformations/Degrees to\nRad"
+"ians"
+      SourceType	      "DegreesToRadians"
+      ShowPortLabels	      on
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Ignition Actuator"
+      Ports		      [3, 1]
+      Position		      [220, 221, 320, 279]
+      BackgroundColor	      "cyan"
+      TreatAsAtomicUnit	      off
+      MinAlgLoopOccurrences   off
+      RTWSystemCode	      "Auto"
+      MaskHideContents	      off
+      System {
+	Name			"Ignition Actuator"
+	Location		[0, 82, 1012, 744]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "phi_gal"
+	  Position		  [175, 273, 205, 287]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "theta"
+	  Position		  [175, 183, 205, 197]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "Trigger"
+	  Position		  [175, 213, 205, 227]
+	  Port			  "3"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  SubSystem
+	  Name			  "Chart"
+	  Ports			  [4, 1]
+	  Position		  [460, 170, 630, 300]
+	  TreatAsAtomicUnit	  off
+	  MinAlgLoopOccurrences	  off
+	  RTWSystemCode		  "Auto"
+	  Array {
+	    Type		    "Handle"
+	    Dimension		    0
+	    PropName		    "AvailSigsLoadSave"
+	  }
+	  MaskHideContents	  off
+	  MaskType		  "Stateflow"
+	  MaskDescription	  "Stateflow diagram"
+	  MaskDisplay		  "plot(sf('Private','sfblk','xIcon'),sf('Priv"
+"ate','sfblk','yIcon'));text(0.5,0,sf('Private', 'sfblk', 'tIcon'),'Horizontal"
+"Al','Center','VerticalAl','Bottom');"
+	  MaskSelfModifiable	  on
+	  MaskIconFrame		  off
+	  MaskIconOpaque	  off
+	  MaskIconRotate	  "none"
+	  MaskIconUnits		  "autoscale"
+	  System {
+	    Name		    "Chart"
+	    Location		    [257, 457, 812, 717]
+	    Open		    off
+	    ModelBrowserVisibility  off
+	    ModelBrowserWidth	    200
+	    ScreenColor		    "white"
+	    PaperOrientation	    "landscape"
+	    PaperPositionMode	    "auto"
+	    PaperType		    "A4"
+	    PaperUnits		    "centimeters"
+	    ZoomFactor		    "100"
+	    Block {
+	      BlockType		      Inport
+	      Name		      "theta"
+	      Position		      [20, 101, 40, 119]
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "trigger"
+	      Position		      [20, 136, 40, 154]
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "timer"
+	      Position		      [20, 171, 40, 189]
+	      Port		      "3"
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "phi_gal"
+	      Position		      [20, 206, 40, 224]
+	      Port		      "4"
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      Demux
+	      Name		      " Demux "
+	      Ports		      [1, 1]
+	      Position		      [270, 205, 320, 245]
+	      Outputs		      "1"
+	    }
+	    Block {
+	      BlockType		      "S-Function"
+	      Name		      " SFunction "
+	      Tag		      "Stateflow S-Function Non_linear_try 6"
+	      Ports		      [4, 2]
+	      Position		      [180, 102, 230, 203]
+	      FunctionName	      "sf_sfun"
+	      Parameters	      "phi_min"
+	      PortCounts	      "[4 2]"
+	      Port {
+		PortNumber		2
+		Name			"spark"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	    }
+	    Block {
+	      BlockType		      Terminator
+	      Name		      " Terminator "
+	      Position		      [460, 216, 480, 234]
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "spark"
+	      Position		      [460, 101, 480, 119]
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Line {
+	      SrcBlock		      " Demux "
+	      SrcPort		      1
+	      DstBlock		      " Terminator "
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      " SFunction "
+	      SrcPort		      1
+	      Points		      [20, 0]
+	      DstBlock		      " Demux "
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "theta"
+	      SrcPort		      1
+	      DstBlock		      " SFunction "
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "trigger"
+	      SrcPort		      1
+	      DstBlock		      " SFunction "
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "timer"
+	      SrcPort		      1
+	      DstBlock		      " SFunction "
+	      DstPort		      3
+	    }
+	    Line {
+	      SrcBlock		      "phi_gal"
+	      SrcPort		      1
+	      DstBlock		      " SFunction "
+	      DstPort		      4
+	    }
+	    Line {
+	      Name		      "spark"
+	      Labels		      [0, 0]
+	      SrcBlock		      " SFunction "
+	      SrcPort		      2
+	      DstBlock		      "spark"
+	      DstPort		      1
+	    }
+	  }
+	}
+	Block {
+	  BlockType		  Clock
+	  Name			  "Clock"
+	  Position		  [175, 240, 195, 260]
+	  Decimation		  "10"
+	}
+	Block {
+	  BlockType		  HitCross
+	  Name			  "Hit \nCrossing"
+	  Ports			  [1, 1]
+	  Position		  [725, 220, 755, 250]
+	  HitCrossingOffset	  "0.5"
+	  HitCrossingDirection	  "either"
+	  ZeroCross		  off
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "spark"
+	  Position		  [830, 228, 860, 242]
+	  IconDisplay		  "Port number"
+	  BusOutputAsStruct	  off
+	}
+	Line {
+	  SrcBlock		  "theta"
+	  SrcPort		  1
+	  DstBlock		  "Chart"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Clock"
+	  SrcPort		  1
+	  DstBlock		  "Chart"
+	  DstPort		  3
+	}
+	Line {
+	  SrcBlock		  "phi_gal"
+	  SrcPort		  1
+	  DstBlock		  "Chart"
+	  DstPort		  4
+	}
+	Line {
+	  SrcBlock		  "Trigger"
+	  SrcPort		  1
+	  DstBlock		  "Chart"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "Chart"
+	  SrcPort		  1
+	  DstBlock		  "Hit \nCrossing"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Hit \nCrossing"
+	  SrcPort		  1
+	  DstBlock		  "spark"
+	  DstPort		  1
+	}
+      }
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "Initial Throttle\nAngle"
+      Position		      [195, 355, 225, 385]
+      BackgroundColor	      "yellow"
+      Value		      "alpha0"
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Intake Manifold"
+      Ports		      [2, 1]
+      Position		      [300, 355, 340, 415]
+      BackgroundColor	      "red"
+      TreatAsAtomicUnit	      off
+      MinAlgLoopOccurrences   off
+      RTWSystemCode	      "Auto"
+      MaskHideContents	      off
+      System {
+	Name			"Intake Manifold"
+	Location		[31, 108, 896, 578]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"A4"
+	PaperUnits		"centimeters"
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "alpha_gal"
+	  Position		  [135, 33, 165, 47]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "n"
+	  Position		  [590, 303, 620, 317]
+	  Orientation		  "left"
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Fcn
+	  Name			  "F_thr"
+	  Position		  [395, 75, 455, 105]
+	  Expr			  "s2*(u^2)+s1*u+s0"
+	}
+	Block {
+	  BlockType		  Gain
+	  Name			  "Gain"
+	  Position		  [260, 25, 290, 55]
+	  Gain			  "-1/tau_thr"
+	  ParameterDataTypeMode	  "Inherit via internal rule"
+	  OutDataTypeMode	  "Inherit via internal rule"
+	  SaturateOnIntegerOverflow off
+	  Port {
+	    PortNumber		    1
+	    Name		    "alpha_tag"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Gain
+	  Name			  "Gain1"
+	  Position		  [545, 75, 575, 105]
+	  Gain			  "RT_air_V_pln"
+	  ParameterDataTypeMode	  "Inherit via internal rule"
+	  OutDataTypeMode	  "Inherit via internal rule"
+	  SaturateOnIntegerOverflow off
+	  Port {
+	    PortNumber		    1
+	    Name		    "P_tag"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Integrator
+	  Name			  "Integrator"
+	  Ports			  [1, 1]
+	  Position		  [115, 75, 145, 105]
+	  IgnoreLimit		  off
+	  Port {
+	    PortNumber		    1
+	    Name		    "alpha"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Integrator
+	  Name			  "Integrator1"
+	  Ports			  [1, 1]
+	  Position		  [620, 75, 650, 105]
+	  IgnoreLimit		  off
+	  Port {
+	    PortNumber		    1
+	    Name		    "P"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Sum
+	  Name			  "Sum"
+	  Ports			  [2, 1]
+	  Position		  [220, 30, 240, 50]
+	  ShowName		  off
+	  IconShape		  "round"
+	  Inputs		  "|-+"
+	  InputSameDT		  off
+	  OutDataTypeMode	  "Inherit via internal rule"
+	  SaturateOnIntegerOverflow off
+	}
+	Block {
+	  BlockType		  Sum
+	  Name			  "Sum1"
+	  Ports			  [2, 1]
+	  Position		  [500, 80, 520, 100]
+	  ShowName		  off
+	  IconShape		  "round"
+	  Inputs		  "|+-"
+	  InputSameDT		  off
+	  OutDataTypeMode	  "Inherit via internal rule"
+	  SaturateOnIntegerOverflow off
+	}
+	Block {
+	  BlockType		  Sum
+	  Name			  "Sum2"
+	  Ports			  [4, 1]
+	  Position		  [475, 200, 505, 230]
+	  Orientation		  "up"
+	  NamePlacement		  "alternate"
+	  ShowName		  off
+	  IconShape		  "round"
+	  Inputs		  "|++++"
+	  InputSameDT		  off
+	  OutDataTypeMode	  "Inherit via internal rule"
+	  SaturateOnIntegerOverflow off
+	  Port {
+	    PortNumber		    1
+	    Name		    "F_cyl = q"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Constant
+	  Name			  "c0"
+	  Position		  [445, 250, 475, 280]
+	  Orientation		  "up"
+	  NamePlacement		  "alternate"
+	  Value			  "c0"
+	}
+	Block {
+	  BlockType		  Gain
+	  Name			  "c2*n"
+	  Position		  [525, 295, 555, 325]
+	  Orientation		  "left"
+	  Gain			  "c2"
+	  ParameterDataTypeMode	  "Inherit via internal rule"
+	  OutDataTypeMode	  "Inherit via internal rule"
+	  SaturateOnIntegerOverflow off
+	}
+	Block {
+	  BlockType		  Product
+	  Name			  "c3*p*n"
+	  Ports			  [2, 1]
+	  Position		  [525, 247, 555, 278]
+	  Orientation		  "left"
+	  InputSameDT		  off
+	  OutDataTypeMode	  "Inherit via internal rule"
+	  SaturateOnIntegerOverflow off
+	}
+	Block {
+	  BlockType		  Gain
+	  Name			  "c3*pn"
+	  Position		  [605, 237, 635, 273]
+	  Orientation		  "left"
+	  Gain			  "c3"
+	  ParameterDataTypeMode	  "Inherit via internal rule"
+	  OutDataTypeMode	  "Inherit via internal rule"
+	  SaturateOnIntegerOverflow off
+	}
+	Block {
+	  BlockType		  Gain
+	  Name			  "fp"
+	  Position		  [525, 200, 555, 230]
+	  Orientation		  "left"
+	  ShowName		  off
+	  Gain			  "c1"
+	  ParameterDataTypeMode	  "Inherit via internal rule"
+	  OutDataTypeMode	  "Inherit via internal rule"
+	  SaturateOnIntegerOverflow off
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "q"
+	  Position		  [400, 143, 430, 157]
+	  Orientation		  "left"
+	  IconDisplay		  "Port number"
+	  BusOutputAsStruct	  off
+	}
+	Line {
+	  Name			  "alpha_tag"
+	  FontSize		  18
+	  Labels		  [3, 0]
+	  SrcBlock		  "Gain"
+	  SrcPort		  1
+	  Points		  [20, 0; 0, 95; -285, 0; 0, -45]
+	  DstBlock		  "Integrator"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "alpha"
+	  FontSize		  18
+	  Labels		  [2, 1]
+	  SrcBlock		  "Integrator"
+	  SrcPort		  1
+	  Points		  [0, 0; 80, 0]
+	  Branch {
+	    DstBlock		    "Sum"
+	    DstPort		    2
+	  }
+	  Branch {
+	    DstBlock		    "F_thr"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "alpha_gal"
+	  SrcPort		  1
+	  DstBlock		  "Sum"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Sum"
+	  SrcPort		  1
+	  DstBlock		  "Gain"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "F_thr"
+	  SrcPort		  1
+	  DstBlock		  "Sum1"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "F_cyl = q"
+	  Labels		  [2, 1]
+	  SrcBlock		  "Sum2"
+	  SrcPort		  1
+	  Points		  [0, 0; 0, -45]
+	  Branch {
+	    Points		    [20, 0]
+	    DstBlock		    "Sum1"
+	    DstPort		    2
+	  }
+	  Branch {
+	    DstBlock		    "q"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "Sum1"
+	  SrcPort		  1
+	  DstBlock		  "Gain1"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "P_tag"
+	  Labels		  [0, 0]
+	  SrcBlock		  "Gain1"
+	  SrcPort		  1
+	  DstBlock		  "Integrator1"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "P"
+	  FontSize		  18
+	  SrcBlock		  "Integrator1"
+	  SrcPort		  1
+	  Points		  [15, 0; 0, 125]
+	  Branch {
+	    DstBlock		    "fp"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Labels		    [1, 0]
+	    Points		    [0, 40]
+	    DstBlock		    "c3*pn"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "n"
+	  SrcPort		  1
+	  Points		  [0, 0; -10, 0]
+	  Branch {
+	    DstBlock		    "c2*n"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, -40]
+	    DstBlock		    "c3*p*n"
+	    DstPort		    2
+	  }
+	}
+	Line {
+	  SrcBlock		  "c3*pn"
+	  SrcPort		  1
+	  DstBlock		  "c3*p*n"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "fp"
+	  SrcPort		  1
+	  DstBlock		  "Sum2"
+	  DstPort		  4
+	}
+	Line {
+	  SrcBlock		  "c3*p*n"
+	  SrcPort		  1
+	  Points		  [-9, 0]
+	  DstBlock		  "Sum2"
+	  DstPort		  3
+	}
+	Line {
+	  SrcBlock		  "c2*n"
+	  SrcPort		  1
+	  Points		  [-30, 0]
+	  DstBlock		  "Sum2"
+	  DstPort		  2
+	}
+	Line {
+	  SrcBlock		  "c0"
+	  SrcPort		  1
+	  Points		  [0, -9]
+	  DstBlock		  "Sum2"
+	  DstPort		  1
+	}
+      }
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "Load  Torque"
+      Position		      [710, 595, 740, 625]
+      BackgroundColor	      "yellow"
+      Value		      "T_l0"
+    }
+    Block {
+      BlockType		      Mux
+      Name		      "Mux"
+      Ports		      [2, 1]
+      Position		      [490, 176, 495, 214]
+      ShowName		      off
+      Inputs		      "2"
+      DisplayOption	      "bar"
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Power-train"
+      Ports		      [2, 4]
+      Position		      [880, 301, 980, 419]
+      BackgroundColor	      "magenta"
+      TreatAsAtomicUnit	      off
+      MinAlgLoopOccurrences   off
+      RTWSystemCode	      "Auto"
+      MaskHideContents	      off
+      System {
+	Name			"Power-train"
+	Location		[2, 82, 1014, 705]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"usletter"
+	PaperUnits		"inches"
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "T_eff"
+	  Position		  [20, 303, 50, 317]
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "clutch"
+	  Position		  [20, 363, 50, 377]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  SubSystem
+	  Name			  "Chart"
+	  Ports			  [3, 2]
+	  Position		  [255, 289, 360, 351]
+	  TreatAsAtomicUnit	  off
+	  MinAlgLoopOccurrences	  off
+	  RTWSystemCode		  "Auto"
+	  Array {
+	    Type		    "Handle"
+	    Dimension		    0
+	    PropName		    "AvailSigsLoadSave"
+	  }
+	  MaskHideContents	  off
+	  MaskType		  "Stateflow"
+	  MaskDescription	  "Stateflow diagram"
+	  MaskDisplay		  "plot(sf('Private','sfblk','xIcon'),sf('Priv"
+"ate','sfblk','yIcon'));text(0.5,0,sf('Private', 'sfblk', 'tIcon'),'Horizontal"
+"Al','Center','VerticalAl','Bottom');"
+	  MaskSelfModifiable	  on
+	  MaskIconFrame		  off
+	  MaskIconOpaque	  off
+	  MaskIconRotate	  "none"
+	  MaskIconUnits		  "autoscale"
+	  System {
+	    Name		    "Chart"
+	    Location		    [257, 457, 812, 717]
+	    Open		    off
+	    ModelBrowserVisibility  off
+	    ModelBrowserWidth	    200
+	    ScreenColor		    "white"
+	    PaperOrientation	    "landscape"
+	    PaperPositionMode	    "auto"
+	    PaperType		    "usletter"
+	    PaperUnits		    "inches"
+	    ZoomFactor		    "100"
+	    Block {
+	      BlockType		      Inport
+	      Name		      "clutch"
+	      Position		      [20, 101, 40, 119]
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "n1"
+	      Position		      [20, 136, 40, 154]
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "n2"
+	      Position		      [20, 171, 40, 189]
+	      Port		      "3"
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      Demux
+	      Name		      " Demux "
+	      Ports		      [1, 1]
+	      Position		      [270, 180, 320, 220]
+	      Outputs		      "1"
+	    }
+	    Block {
+	      BlockType		      "S-Function"
+	      Name		      " SFunction "
+	      Tag		      "Stateflow S-Function Non_linear_try 3"
+	      Ports		      [3, 3]
+	      Position		      [180, 100, 230, 180]
+	      FunctionName	      "sf_sfun"
+	      Parameters	      "n_out"
+	      PortCounts	      "[3 3]"
+	      Port {
+		PortNumber		2
+		Name			"n_out"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	      Port {
+		PortNumber		3
+		Name			"Clutch_open"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	    }
+	    Block {
+	      BlockType		      Terminator
+	      Name		      " Terminator "
+	      Position		      [460, 191, 480, 209]
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "n_out"
+	      Position		      [460, 101, 480, 119]
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "Clutch_open"
+	      Position		      [460, 136, 480, 154]
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Line {
+	      SrcBlock		      " SFunction "
+	      SrcPort		      1
+	      Points		      [20, 0]
+	      DstBlock		      " Demux "
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      " Demux "
+	      SrcPort		      1
+	      DstBlock		      " Terminator "
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "clutch"
+	      SrcPort		      1
+	      DstBlock		      " SFunction "
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "n1"
+	      SrcPort		      1
+	      Points		      [120, 0]
+	      DstBlock		      " SFunction "
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "n2"
+	      SrcPort		      1
+	      DstBlock		      " SFunction "
+	      DstPort		      3
+	    }
+	    Line {
+	      Name		      "n_out"
+	      Labels		      [0, 0]
+	      SrcBlock		      " SFunction "
+	      SrcPort		      2
+	      DstBlock		      "n_out"
+	      DstPort		      1
+	    }
+	    Line {
+	      Name		      "Clutch_open"
+	      Labels		      [0, 0]
+	      SrcBlock		      " SFunction "
+	      SrcPort		      3
+	      DstBlock		      "Clutch_open"
+	      DstPort		      1
+	    }
+	  }
+	}
+	Block {
+	  BlockType		  SubSystem
+	  Name			  "Clutch_closed"
+	  Ports			  [3, 1]
+	  Position		  [535, 407, 645, 483]
+	  TreatAsAtomicUnit	  off
+	  MinAlgLoopOccurrences	  off
+	  RTWSystemCode		  "Auto"
+	  MaskHideContents	  off
+	  System {
+	    Name		    "Clutch_closed"
+	    Location		    [163, 165, 801, 580]
+	    Open		    off
+	    ModelBrowserVisibility  off
+	    ModelBrowserWidth	    200
+	    ScreenColor		    "white"
+	    PaperOrientation	    "landscape"
+	    PaperPositionMode	    "auto"
+	    PaperType		    "usletter"
+	    PaperUnits		    "inches"
+	    ZoomFactor		    "100"
+	    Block {
+	      BlockType		      Inport
+	      Name		      "T_eff"
+	      Position		      [50, 48, 80, 62]
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "n_0"
+	      Position		      [50, 263, 80, 277]
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "reset"
+	      Position		      [45, 168, 75, 182]
+	      Port		      "3"
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      Integrator
+	      Name		      "Integrator"
+	      Ports		      [3, 1, 0, 0, 1]
+	      Position		      [430, 141, 470, 209]
+	      ExternalReset	      "falling"
+	      InitialConditionSource  "external"
+	      ShowStatePort	      on
+	      IgnoreLimit	      off
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "Sum"
+	      Ports		      [3, 1]
+	      Position		      [305, 107, 345, 163]
+	      ShowName		      off
+	      Inputs		      "+++"
+	      Port {
+		PortNumber		1
+		Name			"n_dot"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "ac"
+	      Position		      [345, 215, 375, 245]
+	      Orientation	      "left"
+	      Gain		      "ac"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "bc"
+	      Position		      [185, 40, 215, 70]
+	      Gain		      "bc"
+	    }
+	    Block {
+	      BlockType		      Constant
+	      Name		      "ec"
+	      Position		      [190, 120, 220, 150]
+	      Value		      "ec"
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "n"
+	      Position		      [590, 78, 620, 92]
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Line {
+	      SrcBlock		      "T_eff"
+	      SrcPort		      1
+	      Points		      [0, 0]
+	      DstBlock		      "bc"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "bc"
+	      SrcPort		      1
+	      Points		      [70, 0]
+	      DstBlock		      "Sum"
+	      DstPort		      1
+	    }
+	    Line {
+	      Name		      "n_dot"
+	      Labels		      [1, 0]
+	      SrcBlock		      "Sum"
+	      SrcPort		      1
+	      Points		      [65, 0]
+	      DstBlock		      "Integrator"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "ac"
+	      SrcPort		      1
+	      Points		      [-50, 0]
+	      DstBlock		      "Sum"
+	      DstPort		      3
+	    }
+	    Line {
+	      SrcBlock		      "n_0"
+	      SrcPort		      1
+	      Points		      [330, 0]
+	      DstBlock		      "Integrator"
+	      DstPort		      3
+	    }
+	    Line {
+	      SrcBlock		      "reset"
+	      SrcPort		      1
+	      DstBlock		      "Integrator"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Integrator"
+	      SrcPort		      state
+	      Points		      [0, -51]
+	      DstBlock		      "n"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Integrator"
+	      SrcPort		      1
+	      Points		      [50, 0; 0, 55]
+	      DstBlock		      "ac"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "ec"
+	      SrcPort		      1
+	      DstBlock		      "Sum"
+	      DstPort		      2
+	    }
+	    Annotation {
+	      Name		      "n"
+	      Position		      [495, 166]
+	      UseDisplayTextAsClickCallback off
+	    }
+	  }
+	}
+	Block {
+	  BlockType		  SubSystem
+	  Name			  "Clutch_open_1"
+	  Ports			  [3, 1]
+	  Position		  [535, 162, 645, 238]
+	  TreatAsAtomicUnit	  off
+	  MinAlgLoopOccurrences	  off
+	  RTWSystemCode		  "Auto"
+	  MaskHideContents	  off
+	  System {
+	    Name		    "Clutch_open_1"
+	    Location		    [285, 165, 886, 577]
+	    Open		    off
+	    ModelBrowserVisibility  off
+	    ModelBrowserWidth	    200
+	    ScreenColor		    "white"
+	    PaperOrientation	    "landscape"
+	    PaperPositionMode	    "auto"
+	    PaperType		    "usletter"
+	    PaperUnits		    "inches"
+	    ZoomFactor		    "100"
+	    Block {
+	      BlockType		      Inport
+	      Name		      "T_eff"
+	      Position		      [50, 38, 80, 52]
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "n1_0"
+	      Position		      [50, 263, 80, 277]
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "reset"
+	      Position		      [45, 163, 75, 177]
+	      Port		      "3"
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      Constant
+	      Name		      "Constant"
+	      Position		      [190, 110, 220, 140]
+	      Value		      "e0"
+	    }
+	    Block {
+	      BlockType		      Integrator
+	      Name		      "Integrator"
+	      Ports		      [3, 1, 0, 0, 1]
+	      Position		      [430, 135, 470, 205]
+	      ExternalReset	      "rising"
+	      InitialConditionSource  "external"
+	      ShowStatePort	      on
+	      IgnoreLimit	      off
+	      Port {
+		PortNumber		1
+		Name			"n"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "Sum"
+	      Ports		      [3, 1]
+	      Position		      [305, 97, 345, 153]
+	      ShowName		      off
+	      Inputs		      "+++"
+	      Port {
+		PortNumber		1
+		Name			"n_dot"
+		RTWStorageClass		"Auto"
+		DataLoggingNameMode	"SignalName"
+	      }
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "a0"
+	      Position		      [330, 215, 360, 245]
+	      Orientation	      "left"
+	      Gain		      "a0"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "b0"
+	      Position		      [185, 30, 215, 60]
+	      Gain		      "b0"
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "n1"
+	      Position		      [565, 83, 595, 97]
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Line {
+	      SrcBlock		      "T_eff"
+	      SrcPort		      1
+	      Points		      [0, 0]
+	      DstBlock		      "b0"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "b0"
+	      SrcPort		      1
+	      Points		      [70, 0]
+	      DstBlock		      "Sum"
+	      DstPort		      1
+	    }
+	    Line {
+	      Name		      "n_dot"
+	      Labels		      [1, 0]
+	      SrcBlock		      "Sum"
+	      SrcPort		      1
+	      Points		      [65, 0]
+	      DstBlock		      "Integrator"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "n1_0"
+	      SrcPort		      1
+	      Points		      [330, 0]
+	      DstBlock		      "Integrator"
+	      DstPort		      3
+	    }
+	    Line {
+	      SrcBlock		      "reset"
+	      SrcPort		      1
+	      DstBlock		      "Integrator"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Integrator"
+	      SrcPort		      state
+	      Points		      [0, -40]
+	      DstBlock		      "n1"
+	      DstPort		      1
+	    }
+	    Line {
+	      Name		      "n"
+	      Labels		      [1, 0]
+	      SrcBlock		      "Integrator"
+	      SrcPort		      1
+	      Points		      [65, 0; 0, 60]
+	      DstBlock		      "a0"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "a0"
+	      SrcPort		      1
+	      Points		      [-35, 0]
+	      DstBlock		      "Sum"
+	      DstPort		      3
+	    }
+	    Line {
+	      SrcBlock		      "Constant"
+	      SrcPort		      1
+	      DstBlock		      "Sum"
+	      DstPort		      2
+	    }
+	  }
+	}
+	Block {
+	  BlockType		  SubSystem
+	  Name			  "Clutch_open_2"
+	  Ports			  [2, 1]
+	  Position		  [535, 257, 645, 313]
+	  TreatAsAtomicUnit	  off
+	  MinAlgLoopOccurrences	  off
+	  RTWSystemCode		  "Auto"
+	  MaskHideContents	  off
+	  System {
+	    Name		    "Clutch_open_2"
+	    Location		    [226, 173, 873, 508]
+	    Open		    off
+	    ModelBrowserVisibility  off
+	    ModelBrowserWidth	    200
+	    ScreenColor		    "white"
+	    PaperOrientation	    "landscape"
+	    PaperPositionMode	    "auto"
+	    PaperType		    "usletter"
+	    PaperUnits		    "inches"
+	    ZoomFactor		    "100"
+	    Block {
+	      BlockType		      Inport
+	      Name		      "n2_0"
+	      Position		      [135, 263, 165, 277]
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "reset"
+	      Position		      [135, 168, 165, 182]
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      Integrator
+	      Name		      "Integrator"
+	      Ports		      [3, 1, 0, 0, 1]
+	      Position		      [430, 141, 470, 209]
+	      ExternalReset	      "rising"
+	      InitialConditionSource  "external"
+	      ShowStatePort	      on
+	      IgnoreLimit	      off
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "ap"
+	      Position		      [345, 215, 375, 245]
+	      Orientation	      "left"
+	      Gain		      "ap"
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "n2"
+	      Position		      [585, 88, 615, 102]
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Line {
+	      Labels		      [3, 0]
+	      SrcBlock		      "ap"
+	      SrcPort		      1
+	      Points		      [-50, 0; 0, -75]
+	      DstBlock		      "Integrator"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "n2_0"
+	      SrcPort		      1
+	      Points		      [245, 0]
+	      DstBlock		      "Integrator"
+	      DstPort		      3
+	    }
+	    Line {
+	      SrcBlock		      "reset"
+	      SrcPort		      1
+	      DstBlock		      "Integrator"
+	      DstPort		      2
+	    }
+	    Line {
+	      SrcBlock		      "Integrator"
+	      SrcPort		      1
+	      Points		      [110, 0; 0, 55]
+	      DstBlock		      "ap"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Integrator"
+	      SrcPort		      state
+	      Points		      [0, -41]
+	      DstBlock		      "n2"
+	      DstPort		      1
+	    }
+	    Annotation {
+	      Name		      "n2"
+	      Position		      [495, 161]
+	      UseDisplayTextAsClickCallback off
+	    }
+	  }
+	}
+	Block {
+	  BlockType		  Memory
+	  Name			  "Memory"
+	  Position		  [745, 320, 775, 350]
+	  X0			  "1"
+	  InheritSampleTime	  on
+	}
+	Block {
+	  BlockType		  SubSystem
+	  Name			  "SubSystem"
+	  Ports			  [1, 2]
+	  Position		  [1055, 124, 1125, 191]
+	  TreatAsAtomicUnit	  off
+	  MinAlgLoopOccurrences	  off
+	  RTWSystemCode		  "Auto"
+	  MaskHideContents	  off
+	  System {
+	    Name		    "SubSystem"
+	    Location		    [2, 82, 1014, 744]
+	    Open		    off
+	    ModelBrowserVisibility  off
+	    ModelBrowserWidth	    200
+	    ScreenColor		    "white"
+	    PaperOrientation	    "landscape"
+	    PaperPositionMode	    "auto"
+	    PaperType		    "usletter"
+	    PaperUnits		    "inches"
+	    ZoomFactor		    "100"
+	    Block {
+	      BlockType		      Inport
+	      Name		      "n1"
+	      Position		      [115, 248, 145, 262]
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "Gain"
+	      Position		      [180, 240, 210, 270]
+	      Gain		      "6"
+	      ParameterDataTypeMode   "Inherit via internal rule"
+	      OutDataTypeMode	      "Inherit via internal rule"
+	      SaturateOnIntegerOverflow	off
+	    }
+	    Block {
+	      BlockType		      HitCross
+	      Name		      "Hit \nCrossing"
+	      Ports		      [1, 1]
+	      Position		      [635, 370, 665, 400]
+	      HitCrossingOffset	      "0.5"
+	      HitCrossingDirection    "either"
+	      ZeroCross		      off
+	    }
+	    Block {
+	      BlockType		      Integrator
+	      Name		      "Integrator"
+	      Ports		      [1, 1]
+	      Position		      [245, 221, 290, 289]
+	      IgnoreLimit	      off
+	    }
+	    Block {
+	      BlockType		      SubSystem
+	      Name		      "Sync"
+	      Ports		      [1, 1]
+	      Position		      [440, 339, 575, 431]
+	      TreatAsAtomicUnit	      off
+	      MinAlgLoopOccurrences   off
+	      RTWSystemCode	      "Auto"
+	      Array {
+		Type			"Handle"
+		Dimension		0
+		PropName		"AvailSigsLoadSave"
+	      }
+	      MaskHideContents	      off
+	      MaskType		      "Stateflow"
+	      MaskDescription	      "Stateflow diagram"
+	      MaskDisplay	      "plot(sf('Private','sfblk','xIcon'),sf('"
+"Private','sfblk','yIcon'));text(0.5,0,sf('Private', 'sfblk', 'tIcon'),'Horizo"
+"ntalAl','Center','VerticalAl','Bottom');"
+	      MaskSelfModifiable      on
+	      MaskIconFrame	      off
+	      MaskIconOpaque	      off
+	      MaskIconRotate	      "none"
+	      MaskIconUnits	      "autoscale"
+	      System {
+		Name			"Sync"
+		Location		[257, 457, 812, 717]
+		Open			off
+		ModelBrowserVisibility	off
+		ModelBrowserWidth	200
+		ScreenColor		"white"
+		PaperOrientation	"landscape"
+		PaperPositionMode	"auto"
+		PaperType		"usletter"
+		PaperUnits		"inches"
+		ZoomFactor		"100"
+		Block {
+		  BlockType		  Inport
+		  Name			  "theta"
+		  Position		  [20, 101, 40, 119]
+		  IconDisplay		  "Port number"
+		}
+		Block {
+		  BlockType		  Demux
+		  Name			  " Demux "
+		  Ports			  [1, 1]
+		  Position		  [270, 160, 320, 200]
+		  Outputs		  "1"
+		}
+		Block {
+		  BlockType		  "S-Function"
+		  Name			  " SFunction "
+		  Tag			  "Stateflow S-Function Non_linear_try"
+" 4"
+		  Ports			  [1, 2]
+		  Position		  [180, 100, 230, 160]
+		  FunctionName		  "sf_sfun"
+		  PortCounts		  "[1 2]"
+		  Port {
+		    PortNumber		    2
+		    Name		    "DC"
+		    RTWStorageClass	    "Auto"
+		    DataLoggingNameMode	    "SignalName"
+		  }
+		}
+		Block {
+		  BlockType		  Terminator
+		  Name			  " Terminator "
+		  Position		  [460, 171, 480, 189]
+		}
+		Block {
+		  BlockType		  Outport
+		  Name			  "DC"
+		  Position		  [460, 101, 480, 119]
+		  IconDisplay		  "Port number"
+		  BusOutputAsStruct	  off
+		}
+		Line {
+		  SrcBlock		  " SFunction "
+		  SrcPort		  1
+		  Points		  [0, 65]
+		  DstBlock		  " Demux "
+		  DstPort		  1
+		}
+		Line {
+		  SrcBlock		  " Demux "
+		  SrcPort		  1
+		  DstBlock		  " Terminator "
+		  DstPort		  1
+		}
+		Line {
+		  SrcBlock		  "theta"
+		  SrcPort		  1
+		  DstBlock		  " SFunction "
+		  DstPort		  1
+		}
+		Line {
+		  Name			  "DC"
+		  Labels		  [0, 0]
+		  SrcBlock		  " SFunction "
+		  SrcPort		  2
+		  DstBlock		  "DC"
+		  DstPort		  1
+		}
+	      }
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "theta"
+	      Position		      [730, 248, 760, 262]
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "DC"
+	      Position		      [730, 378, 760, 392]
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	      BusOutputAsStruct	      off
+	    }
+	    Line {
+	      SrcBlock		      "Integrator"
+	      SrcPort		      1
+	      Points		      [15, 0; 35, 0]
+	      Branch {
+		DstBlock		"theta"
+		DstPort			1
+	      }
+	      Branch {
+		Points			[0, 130]
+		DstBlock		"Sync"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      SrcBlock		      "Sync"
+	      SrcPort		      1
+	      DstBlock		      "Hit \nCrossing"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Hit \nCrossing"
+	      SrcPort		      1
+	      DstBlock		      "DC"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "Gain"
+	      SrcPort		      1
+	      DstBlock		      "Integrator"
+	      DstPort		      1
+	    }
+	    Line {
+	      SrcBlock		      "n1"
+	      SrcPort		      1
+	      DstBlock		      "Gain"
+	      DstPort		      1
+	    }
+	  }
+	}
+	Block {
+	  BlockType		  Switch
+	  Name			  "Switch"
+	  Position		  [940, 231, 975, 269]
+	  Threshold		  "0.5"
+	}
+	Block {
+	  BlockType		  Switch
+	  Name			  "Switch1"
+	  Position		  [940, 391, 975, 429]
+	  Threshold		  "0.5"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "n1"
+	  Position		  [1155, 243, 1185, 257]
+	  IconDisplay		  "Port number"
+	  BusOutputAsStruct	  off
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "n2"
+	  Position		  [1155, 403, 1185, 417]
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	  BusOutputAsStruct	  off
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "theta"
+	  Position		  [1180, 133, 1210, 147]
+	  Port			  "3"
+	  IconDisplay		  "Port number"
+	  BusOutputAsStruct	  off
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "DC"
+	  Position		  [1180, 168, 1210, 182]
+	  Port			  "4"
+	  IconDisplay		  "Port number"
+	  BusOutputAsStruct	  off
+	}
+	Line {
+	  SrcBlock		  "T_eff"
+	  SrcPort		  1
+	  Points		  [0, 0; 95, 0]
+	  Branch {
+	    Points		    [0, -135]
+	    DstBlock		    "Clutch_open_1"
+	    DstPort		    1
+	  }
+	  Branch {
+	    Points		    [0, 110]
+	    DstBlock		    "Clutch_closed"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "Switch"
+	  SrcPort		  1
+	  Points		  [0, 0; 50, 0]
+	  Branch {
+	    Points		    [0, 120; -815, 0; 0, -50]
+	    DstBlock		    "Chart"
+	    DstPort		    2
+	  }
+	  Branch {
+	    Points		    [0, -90]
+	    DstBlock		    "SubSystem"
+	    DstPort		    1
+	  }
+	  Branch {
+	    DstBlock		    "n1"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "Switch1"
+	  SrcPort		  1
+	  Points		  [50, 0]
+	  Branch {
+	    Points		    [0, 100; -790, 0]
+	    DstBlock		    "Chart"
+	    DstPort		    3
+	  }
+	  Branch {
+	    DstBlock		    "n2"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "clutch"
+	  SrcPort		  1
+	  Points		  [145, 0; 0, -70]
+	  DstBlock		  "Chart"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Clutch_open_1"
+	  SrcPort		  1
+	  Points		  [65, 0; 0, 40]
+	  DstBlock		  "Switch"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Clutch_closed"
+	  SrcPort		  1
+	  Points		  [0, 0; 65, 0]
+	  Branch {
+	    Points		    [0, -185]
+	    DstBlock		    "Switch"
+	    DstPort		    3
+	  }
+	  Branch {
+	    Points		    [100, 0; 0, -25]
+	    DstBlock		    "Switch1"
+	    DstPort		    3
+	  }
+	}
+	Line {
+	  SrcBlock		  "Clutch_open_2"
+	  SrcPort		  1
+	  Points		  [165, 0; 0, 115]
+	  DstBlock		  "Switch1"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Chart"
+	  SrcPort		  2
+	  Points		  [95, 0]
+	  Branch {
+	    Points		    [0, -35]
+	    Branch {
+	      DstBlock		      "Clutch_open_2"
+	      DstPort		      2
+	    }
+	    Branch {
+	      Points		      [0, -75]
+	      DstBlock		      "Clutch_open_1"
+	      DstPort		      3
+	    }
+	  }
+	  Branch {
+	    Points		    [0, 135]
+	    DstBlock		    "Clutch_closed"
+	    DstPort		    3
+	  }
+	  Branch {
+	    DstBlock		    "Memory"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  SrcBlock		  "Chart"
+	  SrcPort		  1
+	  Points		  [70, 0]
+	  Branch {
+	    Points		    [0, -35]
+	    Branch {
+	      Points		      [0, -70]
+	      DstBlock		      "Clutch_open_1"
+	      DstPort		      2
+	    }
+	    Branch {
+	      DstBlock		      "Clutch_open_2"
+	      DstPort		      1
+	    }
+	  }
+	  Branch {
+	    Points		    [0, 140]
+	    DstBlock		    "Clutch_closed"
+	    DstPort		    2
+	  }
+	}
+	Line {
+	  SrcBlock		  "SubSystem"
+	  SrcPort		  1
+	  DstBlock		  "theta"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "SubSystem"
+	  SrcPort		  2
+	  DstBlock		  "DC"
+	  DstPort		  1
+	}
+	Line {
+	  SrcBlock		  "Memory"
+	  SrcPort		  1
+	  Points		  [80, 0]
+	  Branch {
+	    Points		    [0, -85]
+	    DstBlock		    "Switch"
+	    DstPort		    2
+	  }
+	  Branch {
+	    Points		    [0, 75]
+	    DstBlock		    "Switch1"
+	    DstPort		    2
+	  }
+	}
+      }
+    }
+    Block {
+      BlockType		      DiscretePulseGenerator
+      Name		      "Pulse\nGenerator"
+      Ports		      [0, 1]
+      Position		      [50, 273, 95, 307]
+      PulseType		      "Time based"
+      Period		      "1"
+      PulseWidth	      "5"
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "Radians\nto Degrees"
+      Ports		      [1, 1]
+      Position		      [1125, 580, 1155, 610]
+      BackgroundColor	      "orange"
+      SourceBlock	      "simulink_extras/Transformations/Radians\nto Deg"
+"rees"
+      SourceType	      "RadiansToDegrees"
+      ShowPortLabels	      on
+    }
+    Block {
+      BlockType		      Sum
+      Name		      "Sum"
+      Ports		      [2, 1]
+      Position		      [810, 320, 830, 340]
+      BackgroundColor	      "gray"
+      NamePlacement	      "alternate"
+      ShowName		      off
+      IconShape		      "round"
+      Inputs		      "|+-"
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "spark_advance"
+      Position		      [35, 215, 65, 245]
+      BackgroundColor	      "yellow"
+      Value		      "phi0"
+    }
+    Line {
+      SrcBlock		      "Initial Throttle\nAngle"
+      SrcPort		      1
+      DstBlock		      "Intake Manifold"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "4-Cylinder Engine"
+      SrcPort		      1
+      Points		      [60, 0]
+      Branch {
+	DstBlock		"Sum"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, -85]
+	DstBlock		"(t,n1)1"
+	DstPort			1
+      }
+    }
+    Line {
+      SrcBlock		      "Power-train"
+      SrcPort		      3
+      Points		      [60, 0; 0, 160; -60, 0]
+      Branch {
+	Points			[-840, 0; 0, -70]
+	Branch {
+	  Points		  [0, -215]
+	  DstBlock		  "Ignition Actuator"
+	  DstPort		  2
+	}
+	Branch {
+	  Points		  [275, 0; 0, -100]
+	  DstBlock		  "4-Cylinder Engine"
+	  DstPort		  4
+	}
+      }
+      Branch {
+	Points			[0, 60]
+	DstBlock		"Radians\nto Degrees"
+	DstPort			1
+      }
+    }
+    Line {
+      SrcBlock		      "Degrees to\nRadians"
+      SrcPort		      1
+      DstBlock		      "Ignition Actuator"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "spark_advance"
+      SrcPort		      1
+      DstBlock		      "Degrees to\nRadians"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Power-train"
+      SrcPort		      1
+      Points		      [115, 0; 0, -10]
+      DstBlock		      "(t,n1)"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Sum"
+      SrcPort		      1
+      DstBlock		      "Power-train"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Power-train"
+      SrcPort		      4
+      Points		      [40, 0; 0, 110; -855, 0; 0, -200; 290, 0]
+      Branch {
+	DstBlock		"4-Cylinder Engine"
+	DstPort			2
+      }
+      Branch {
+	Points			[0, -110]
+	DstBlock		"Mux"
+	DstPort			2
+      }
+    }
+    Line {
+      SrcBlock		      "Intake Manifold"
+      SrcPort		      1
+      Points		      [40, 0]
+      Branch {
+	Points			[0, -45]
+	DstBlock		"4-Cylinder Engine"
+	DstPort			3
+      }
+      Branch {
+	Points			[0, 45]
+	DstBlock		"(t,m)"
+	DstPort			1
+      }
+    }
+    Line {
+      SrcBlock		      "Load  Torque"
+      SrcPort		      1
+      Points		      [75, 0]
+      DstBlock		      "Sum"
+      DstPort		      2
+    }
+    Line {
+      SrcBlock		      "Radians\nto Degrees"
+      SrcPort		      1
+      DstBlock		      "(t,theta)"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Constant"
+      SrcPort		      1
+      DstBlock		      "Power-train"
+      DstPort		      2
+    }
+    Line {
+      SrcBlock		      "Power-train"
+      SrcPort		      2
+      Points		      [130, 0; 0, 10]
+      DstBlock		      "(t,n2)"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Ignition Actuator"
+      SrcPort		      1
+      Points		      [105, 0]
+      Branch {
+	Points			[0, 40]
+	DstBlock		"4-Cylinder Engine"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, -65]
+	DstBlock		"Mux"
+	DstPort			1
+      }
+    }
+    Line {
+      SrcBlock		      "Pulse\nGenerator"
+      SrcPort		      1
+      Points		      [105, 0]
+      DstBlock		      "Ignition Actuator"
+      DstPort		      3
+    }
+    Line {
+      SrcBlock		      "Mux"
+      SrcPort		      1
+      Points		      [115, 0]
+      DstBlock		      "(t,spark DC)"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Constant1"
+      SrcPort		      1
+      Points		      [15, 0; 0, -15]
+      DstBlock		      "Intake Manifold"
+      DstPort		      2
+    }
+    Annotation {
+      Position		      [484, 121]
+      UseDisplayTextAsClickCallback off
+    }
+  }
+}
+
+# Finite State Machines
+#
+#    Stateflow Version 6.2 (R14SP2) dated Aug  4 2005, 10:13:39
+#
+#
+
+Stateflow {
+
+	machine {
+		id                   		1
+		name                 		"Non_linear_try"
+		created              		"12-Feb-2002 15:21:05"
+		isLibrary            		0
+		firstTarget          		119
+		debug {
+			breakOn              		[1 0 0]
+		}
+		sfVersion            		62014000
+	}
+
+	chart {
+		id                                        		2
+		name                                      		"4-Cylinder Engine/FSM"
+		windowPosition                            		[12.75 60.75 762 399.75]
+		viewLimits                                		[223.152 821.902 0 303.125]
+		zoomFactor                                		0.833
+		screen                                    		[1 1 1024 768 1.333333333333333]
+		treeNode                                  		[0 3 0 0]
+		firstTransition                           		21
+		viewObj                                   		2
+		machine                                   		1
+		subviewS {
+			y1        		132.219
+			zoomFactor		0.833
+		}
+		decomposition                             		CLUSTER_CHART
+		firstEvent                                		30
+		firstData                                 		33
+		chartFileNumber                           		2
+		executeAtInitialization                   		1
+	}
+
+	state {
+		id                           		3
+		labelString                  		"S_minus\n"
+						"mi=mi+q;"
+		position                     		[79.3115 79.343 99.843 84.387]
+		fontSize                     		8
+		chart                        		2
+		treeNode                     		[2 0 0 4]
+		visible                      		0
+		subviewer                    		2
+		type                         		OR_STATE
+		decomposition                		CLUSTER_STATE
+		eml {
+			fimathString    		"fimath(...\n"
+								"'RoundMode', 'floor',...\n"
+								"'OverflowMode', 'wrap',...\n"
+								"'ProductMode', 'KeepLSB', 'ProductWordLength', 32,..."
+								"\n"
+								"'SumMode', 'KeepLSB', 'SumWordLength', 32,...\n"
+								"'CastBeforeSum', false)"
+			treatIntsAsFixpt		0
+		}
+	}
+
+	state {
+		id                           		4
+		labelString                  		"S\n"
+						"mi=mi+q;"
+		position                     		[471.118 79.39 98.826 84.057]
+		fontSize                     		8
+		chart                        		2
+		treeNode                     		[2 0 3 5]
+		subviewer                    		2
+		type                         		OR_STATE
+		decomposition                		CLUSTER_STATE
+		eml {
+			fimathString    		"fimath(...\n"
+								"'RoundMode', 'floor',...\n"
+								"'OverflowMode', 'wrap',...\n"
+								"'ProductMode', 'KeepLSB', 'ProductWordLength', 32,..."
+								"\n"
+								"'SumMode', 'KeepLSB', 'SumWordLength', 32,...\n"
+								"'CastBeforeSum', false)"
+			treatIntsAsFixpt		0
+		}
+	}
+
+	state {
+		id                           		5
+		labelString                  		"S_plus\n"
+						"mi=mi+q;"
+		position                     		[834.8667 80.7258 98.69 86.017]
+		fontSize                     		8
+		chart                        		2
+		treeNode                     		[2 0 4 6]
+		visible                      		0
+		subviewer                    		2
+		type                         		OR_STATE
+		decomposition                		CLUSTER_STATE
+		eml {
+			fimathString    		"fimath(...\n"
+								"'RoundMode', 'floor',...\n"
+								"'OverflowMode', 'wrap',...\n"
+								"'ProductMode', 'KeepLSB', 'ProductWordLength', 32,..."
+								"\n"
+								"'SumMode', 'KeepLSB', 'SumWordLength', 32,...\n"
+								"'CastBeforeSum', false)"
+			treatIntsAsFixpt		0
+		}
+	}
+
+	state {
+		id                           		6
+		labelString                  		"y2= eta(phi)"
+		position                     		[86.632 234.503 124.831 56.855]
+		fontSize                     		12
+		chart                        		2
+		treeNode                     		[2 0 5 7]
+		firstTransition              		17
+		firstJunction                		9
+		superState                   		SUBCHART
+		visible                      		0
+		subviewer                    		2
+		subviewS {
+			x1        		-15
+			y1        		-15
+			pos       		[0 0 298.544 68.933]
+			fontSize  		8
+		}
+		type                         		FUNC_STATE
+		decomposition                		CLUSTER_STATE
+		firstData                    		24
+		eml {
+			fimathString    		"fimath(...\n"
+								"'RoundMode', 'floor',...\n"
+								"'OverflowMode', 'wrap',...\n"
+								"'ProductMode', 'KeepLSB', 'ProductWordLength', 32,..."
+								"\n"
+								"'SumMode', 'KeepLSB', 'SumWordLength', 32,...\n"
+								"'CastBeforeSum', false)"
+			treatIntsAsFixpt		0
+		}
+	}
+
+	state {
+		id                           		7
+		labelString                  		"y= Gn(m)"
+		position                     		[85.877 303.8337 124.831 56.855]
+		fontSize                     		12
+		chart                        		2
+		treeNode                     		[2 0 6 8]
+		firstTransition              		19
+		firstJunction                		10
+		superState                   		SUBCHART
+		visible                      		0
+		subviewer                    		2
+		subviewS {
+			x1        		-5
+			y1        		-5
+			zoomFactor		0.333
+			pos       		[0 0 298.544 68.933]
+			fontSize  		8
+		}
+		type                         		FUNC_STATE
+		decomposition                		CLUSTER_STATE
+		firstData                    		26
+		eml {
+			fimathString    		"fimath(...\n"
+								"'RoundMode', 'floor',...\n"
+								"'OverflowMode', 'wrap',...\n"
+								"'ProductMode', 'KeepLSB', 'ProductWordLength', 32,..."
+								"\n"
+								"'SumMode', 'KeepLSB', 'SumWordLength', 32,...\n"
+								"'CastBeforeSum', false)"
+			treatIntsAsFixpt		0
+		}
+	}
+
+	state {
+		id                           		8
+		labelString                  		"y1= Ge(m)"
+		position                     		[86.5093 378.4887 124.831 56.855]
+		fontSize                     		12
+		chart                        		2
+		treeNode                     		[2 0 7 0]
+		firstTransition              		20
+		firstJunction                		11
+		superState                   		SUBCHART
+		visible                      		0
+		subviewer                    		2
+		subviewS {
+			x1        		-10
+			y1        		-10
+			zoomFactor		0.667
+			pos       		[0 0 298.544 68.933]
+			fontSize  		8
+		}
+		type                         		FUNC_STATE
+		decomposition                		CLUSTER_STATE
+		firstData                    		28
+		eml {
+			fimathString    		"fimath(...\n"
+								"'RoundMode', 'floor',...\n"
+								"'OverflowMode', 'wrap',...\n"
+								"'ProductMode', 'KeepLSB', 'ProductWordLength', 32,..."
+								"\n"
+								"'SumMode', 'KeepLSB', 'SumWordLength', 32,...\n"
+								"'CastBeforeSum', false)"
+			treatIntsAsFixpt		0
+		}
+	}
+
+	junction {
+		id         		9
+		position   		[40.6543 52.4378 7]
+		chart      		2
+		linkNode   		[6 0 0]
+		visible    		0
+		subviewer  		6
+		type       		CONNECTIVE_JUNCTION
+	}
+
+	junction {
+		id         		10
+		position   		[40.6543 52.4378 7]
+		chart      		2
+		linkNode   		[7 0 0]
+		visible    		0
+		subviewer  		7
+		type       		CONNECTIVE_JUNCTION
+	}
+
+	junction {
+		id         		11
+		position   		[40.6543 52.4378 7]
+		chart      		2
+		linkNode   		[8 0 0]
+		visible    		0
+		subviewer  		8
+		type       		CONNECTIVE_JUNCTION
+	}
+
+	transition {
+		id             		12
+		labelString    		"dc/{T = Gn(mc);me = mc;mc=mi; mi=0}"
+		labelPosition  		[231.634 80.623 144.305 11.228]
+		fontSize       		8
+		src {
+			id          		4
+			intersection		[4 -1 0 0.7651 471.118 99.135 0 0]
+		}
+		dst {
+			id          		3
+			intersection		[2 1 0 0.2375 179.1545 99.3849 0 0]
+		}
+		midPoint       		[316.6098 99.7853]
+		chart          		2
+		linkNode       		[2 16 15]
+		dataLimits     		[179.155 471.118 96.985 101.785]
+		subviewer      		2
+		executionOrder 		3
+	}
+
+	transition {
+		id             		13
+		labelString    		"spark/{T = Ge(me)*eta(-theta) ;phi=-theta;}"
+		labelPosition  		[232.296 131.078 153.676 11.228]
+		fontSize       		8
+		src {
+			id          		3
+			intersection		[2 1 0 0.8 179.1545 146.8526 0 0]
+		}
+		dst {
+			id          		4
+			intersection		[4 -1 0 0.2012 471.118 146.5347 0 0]
+		}
+		midPoint       		[324.684 146.6767]
+		chart          		2
+		linkNode       		[2 15 14]
+		dataLimits     		[179.155 471.118 144.135 148.935]
+		subviewer      		2
+		executionOrder 		1
+	}
+
+	transition {
+		id             		14
+		labelString    		"spark/{phi = pi-theta;}"
+		labelPosition  		[671.296 132.876 78.712 11.228]
+		fontSize       		8
+		src {
+			id          		4
+			intersection		[2 1 0 0.8254 569.944 148.7706 0 0]
+		}
+		dst {
+			id          		5
+			intersection		[4 -1 0 0.2006 834.8667 149.4877 0 0]
+		}
+		midPoint       		[702.6225 149.1139]
+		chart          		2
+		linkNode       		[2 13 23]
+		dataLimits     		[569.944 834.867 147.088 151.888]
+		subviewer      		2
+		executionOrder 		2
+	}
+
+	transition {
+		id             		15
+		labelString    		"dc/{T = Ge(mc)*eta(phi) ;mc=mi ;mi=0;}"
+		labelPosition  		[583.128 87.714 144.305 11.228]
+		fontSize       		8
+		src {
+			id          		5
+			intersection		[4 -1 0 0.7563 834.8667 101.6881 0 0]
+		}
+		dst {
+			id          		4
+			intersection		[2 1 0 0.248 569.944 100.2361 0 0]
+		}
+		midPoint       		[702.1884 100.9464]
+		chart          		2
+		linkNode       		[2 12 13]
+		dataLimits     		[569.944 834.867 97.836 102.636]
+		subviewer      		2
+		executionOrder 		1
+	}
+
+	transition {
+		id             		16
+		labelString    		"sparkdc/{T = Ge(mc)*eta(0) ;phi=0 ;mc=mi; mi=0;}"
+		labelPosition  		[403.292 48.549 183.036 11.228]
+		fontSize       		8
+		src {
+			id          		4
+			intersection		[1 0 -1 0.2154 492.4051 79.39 0 0]
+		}
+		dst {
+			id          		4
+			intersection		[1 0 -1 0.6685 537.1832 79.39 0 0]
+		}
+		midPoint       		[519.484 64.2674]
+		chart          		2
+		linkNode       		[2 22 12]
+		dataLimits     		[492.405 539.583 64.233 79.39]
+		subviewer      		2
+		executionOrder 		1
+	}
+
+	transition {
+		id             		17
+		labelString    		"{y2 =v0+v1*phi+v2*phi^2+v3*phi^3;}"
+		labelPosition  		[42.383 18.238 126.68 9.444]
+		fontSize       		8
+		src {
+			intersection		[0 0.9734 -0.229 0 33.6532 22.6828 0 0]
+		}
+		dst {
+			id          		9
+			intersection		[0 -0.229 -0.9734 -1 39.0513 45.624 0 0]
+		}
+		midPoint       		[37.7964 28.0119]
+		chart          		2
+		linkNode       		[6 0 0]
+		visible        		0
+		dataLimits     		[33.653 39.555 22.652 45.624]
+		subviewer      		6
+		executionOrder 		1
+	}
+
+	transition {
+		id             		18
+		labelPosition  		[503.568 188.657 8.121 14.971]
+		fontSize       		12
+		src {
+			intersection		[0 0 0 0 503.5495 201.0645 0 0]
+		}
+		dst {
+			id          		4
+			intersection		[3 0 1 0.6718 503.5527 163.447 0 0]
+		}
+		midPoint       		[503.5508 185.6987]
+		chart          		2
+		linkNode       		[2 23 0]
+		dataLimits     		[501.153 505.953 163.447 201.064]
+		subviewer      		2
+		executionOrder 		1
+	}
+
+	transition {
+		id             		19
+		labelString    		"{y = g0+g1*m+g2*m^2;}"
+		labelPosition  		[42.383 18.238 84.121 9.444]
+		fontSize       		8
+		src {
+			intersection		[0 0.9734 -0.229 0 33.6532 22.6828 0 0]
+		}
+		dst {
+			id          		10
+			intersection		[0 -0.229 -0.9734 -1 39.0513 45.624 0 0]
+		}
+		midPoint       		[37.7964 28.0119]
+		chart          		2
+		linkNode       		[7 0 0]
+		visible        		0
+		dataLimits     		[33.653 39.555 22.652 45.624]
+		subviewer      		7
+		executionOrder 		1
+	}
+
+	transition {
+		id             		20
+		labelString    		"{y1 = h0+h1*m+h2*m^2;}"
+		labelPosition  		[47.966 18.988 89.348 9.444]
+		fontSize       		8
+		src {
+			intersection		[0 0.9734 -0.229 0 33.6532 22.6828 0 0]
+		}
+		dst {
+			id          		11
+			intersection		[0 -0.229 -0.9734 -1 39.0513 45.624 0 0]
+		}
+		midPoint       		[37.7964 28.0119]
+		chart          		2
+		linkNode       		[8 0 0]
+		visible        		0
+		dataLimits     		[33.653 39.555 22.652 45.624]
+		subviewer      		8
+		executionOrder 		1
+	}
+
+	transition {
+		id             		21
+		labelPosition  		[69.792 37.5 8.121 14.971]
+		fontSize       		12
+		src {
+			id          		3
+			intersection		[1 0 -1 0.6308 142.2917 79.343 0 0]
+		}
+		dst {
+			id          		3
+			intersection		[4 -1 0 0.2368 79.3115 143.75 0 0]
+		}
+		midPoint       		[48.5417 56.875]
+		chart          		2
+		linkNode       		[2 0 22]
+		visible        		0
+		dataLimits     		[40.615 142.292 46.109 146.15]
+		stampAngle     		NaN
+		subviewer      		2
+		slide {
+			sticky        		SRC_STICK
+			midPointSticky		1
+		}
+		executionOrder 		2
+	}
+
+	transition {
+		id             		22
+		labelPosition  		[955.586 82.194 8.121 14.971]
+		fontSize       		12
+		src {
+			id          		5
+			intersection		[1 0 -1 0.5862 892.7234 80.7258 0 0]
+		}
+		dst {
+			id          		5
+			intersection		[2 1 0 0.5946 933.5567 131.875 0 0]
+		}
+		midPoint       		[940.8484 63.75]
+		chart          		2
+		linkNode       		[2 21 16]
+		visible        		0
+		dataLimits     		[892.723 957.239 61.191 134.275]
+		stampAngle     		NaN
+		subviewer      		2
+		slide {
+			sticky        		SRC_STICK
+			midPointSticky		1
+		}
+		executionOrder 		2
+	}
+
+	transition {
+		id             		23
+		labelPosition  		[544.706 193.036 8.121 14.971]
+		fontSize       		12
+		src {
+			id          		4
+			intersection		[3 0 1 0.4799 522.5174 163.447 0 0]
+		}
+		dst {
+			id          		4
+			intersection		[3 0 1 0.17 553.1436 163.447 0 0]
+		}
+		midPoint       		[545.1256 192.7429]
+		chart          		2
+		linkNode       		[2 14 18]
+		dataLimits     		[522.517 555.544 163.447 194.006]
+		stampAngle     		NaN
+		subviewer      		2
+		slide {
+			sticky        		SRC_STICK
+			midPointSticky		1
+		}
+		executionOrder 		4
+	}
+
+	data {
+		id                            		24
+		name                          		"phi"
+		linkNode                      		[6 0 25]
+		scope                         		FUNCTION_INPUT_DATA
+		machine                       		1
+		props {
+			type {
+				primitive 		SF_DOUBLE_TYPE
+			}
+		}
+		dataType                      		"double"
+		fixptType {
+			slope   		1
+			baseType		SF_INT16_TYPE
+		}
+	}
+
+	data {
+		id                            		25
+		name                          		"y2"
+		linkNode                      		[6 24 0]
+		scope                         		FUNCTION_OUTPUT_DATA
+		machine                       		1
+		props {
+			type {
+				primitive 		SF_DOUBLE_TYPE
+			}
+		}
+		dataType                      		"double"
+		fixptType {
+			slope   		1
+			baseType		SF_INT16_TYPE
+		}
+	}
+
+	data {
+		id                            		26
+		name                          		"m"
+		linkNode                      		[7 0 27]
+		scope                         		FUNCTION_INPUT_DATA
+		machine                       		1
+		props {
+			type {
+				primitive 		SF_DOUBLE_TYPE
+			}
+		}
+		dataType                      		"double"
+		fixptType {
+			slope   		1
+			baseType		SF_INT16_TYPE
+		}
+	}
+
+	data {
+		id                            		27
+		name                          		"y"
+		linkNode                      		[7 26 0]
+		scope                         		FUNCTION_OUTPUT_DATA
+		machine                       		1
+		props {
+			type {
+				primitive 		SF_DOUBLE_TYPE
+			}
+		}
+		dataType                      		"double"
+		fixptType {
+			slope   		1
+			baseType		SF_INT16_TYPE
+		}
+	}
+
+	data {
+		id                            		28
+		name                          		"m"
+		linkNode                      		[8 0 29]
+		scope                         		FUNCTION_INPUT_DATA
+		machine                       		1
+		props {
+			type {
+				primitive 		SF_DOUBLE_TYPE
+			}
+		}
+		dataType                      		"double"
+		fixptType {
+			slope   		1
+			baseType		SF_INT16_TYPE
+		}
+	}
+
+	data {
+		id                            		29
+		name                          		"y1"
+		linkNode                      		[8 28 0]
+		scope                         		FUNCTION_OUTPUT_DATA
+		machine                       		1
+		props {
+			type {
+				primitive 		SF_DOUBLE_TYPE
+			}
+		}
+		dataType                      		"double"
+		fixptType {
+			slope   		1
+			baseType		SF_INT16_TYPE
+		}
+	}
+
+	event {
+		id         		30
+		name       		"spark"
+		linkNode   		[2 0 31]
+		scope      		INPUT_EVENT
+		trigger    		RISING_EDGE_EVENT
+		machine    		1
+	}
+
+	event {
+		id         		31
+		name       		"dc"
+		linkNode   		[2 30 32]
+		scope      		INPUT_EVENT
+		trigger    		RISING_EDGE_EVENT
+		machine    		1
+	}
+
+	event {
+		id         		32
+		name       		"sparkdc"
+		linkNode   		[2 31 0]
+		scope      		INPUT_EVENT
+		trigger    		RISING_EDGE_EVENT
+		machine    		1
+	}
+
+	data {
+		id                            		33
+		name                          		"me"
+		linkNode                      		[2 0 34]
+		scope                         		LOCAL_DATA
+		paramIndexForInitFromWorkspace		1
+		machine                       		1
+		props {
+			initialValue		"0"
+			type {
+				primitive 		SF_DOUBLE_TYPE
+			}
+		}
+		dataType                      		"double"
+		fixptType {
+			slope   		1
+			baseType		SF_INT16_TYPE
+		}
+	}
+
+	data {
+		id                            		34
+		name                          		"theta"
+		linkNode                      		[2 33 35]
+		scope                         		INPUT_DATA
+		machine                       		1
+		props {
+			type {
+				primitive 		SF_DOUBLE_TYPE
+			}
+		}
+		dataType                      		"double"
+		fixptType {
+			slope   		1
+			baseType		SF_INT16_TYPE
+		}
+	}
+
+	data {
+		id                            		35
+		name                          		"v0"
+		linkNode                      		[2 34 36]
+		scope                         		CONSTANT_DATA
+		paramIndexForInitFromWorkspace		2
+		machine                       		1
+		props {
+			initialValue		"7.74e-1"
+			type {
+				primitive 		SF_DOUBLE_TYPE
+			}
+		}
+		dataType                      		"double"
+		fixptType {
+			slope   		1
+			baseType		SF_INT16_TYPE
+		}
+	}
+
+	data {
+		id                            		36
+		name                          		"v1"
+		linkNode                      		[2 35 37]
+		scope                         		CONSTANT_DATA
+		paramIndexForInitFromWorkspace		3
+		machine                       		1
+		props {
+			initialValue		"1.729e-2"
+			type {
+				primitive 		SF_DOUBLE_TYPE
+			}
+		}
+		dataType                      		"double"
+		fixptType {
+			slope   		1
+			baseType		SF_INT16_TYPE
+		}
+	}
+
+	data {
+		id                            		37
+		name                          		"v2"
+		linkNode                      		[2 36 38]
+		scope                         		CONSTANT_DATA
+		paramIndexForInitFromWorkspace		4
+		machine                       		1
+		props {
+			initialValue		"-3.65e-5"
+			type {
+				primitive 		SF_DOUBLE_TYPE
+			}
+		}
+		dataType                      		"double"
+		fixptType {
+			slope   		1
+			baseType		SF_INT16_TYPE
+		}
+	}
+
+	data {
+		id                            		38
+		name                          		"pi"
+		linkNode                      		[2 37 39]
+		scope                         		CONSTANT_DATA
+		machine                       		1
+		props {
+			initialValue		"3.1415926535897932384626433832795"
+			type {
+				primitive 		SF_DOUBLE_TYPE
+			}
+		}
+		dataType                      		"double"
+		fixptType {
+			slope   		1
+			baseType		SF_INT16_TYPE
+		}
+	}
+
+	data {
+		id                            		39
+		name                          		"mc"
+		linkNode                      		[2 38 40]
+		scope                         		LOCAL_DATA
+		machine                       		1
+		props {
+			initialValue		"0"
+			type {
+				primitive 		SF_DOUBLE_TYPE
+			}
+		}
+		dataType                      		"double"
+		fixptType {
+			slope   		1
+			baseType		SF_INT16_TYPE
+		}
+	}
+
+	data {
+		id                            		40
+		name                          		"q"
+		linkNode                      		[2 39 41]
+		scope                         		INPUT_DATA
+		machine                       		1
+		props {
+			type {
+				primitive 		SF_DOUBLE_TYPE
+			}
+		}
+		dataType                      		"double"
+		fixptType {
+			slope   		1
+			baseType		SF_INT16_TYPE
+		}
+	}
+
+	data {
+		id                            		41
+		name                          		"g0"
+		linkNode                      		[2 40 42]
+		scope                         		CONSTANT_DATA
+		paramIndexForInitFromWorkspace		2
+		machine                       		1
+		props {
+			initialValue		"-2.93"
+			type {
+				primitive 		SF_DOUBLE_TYPE
+			}
+		}
+		dataType                      		"double"
+		fixptType {
+			slope   		1
+			baseType		SF_INT16_TYPE
+		}
+	}
+
+	data {
+		id                            		42
+		name                          		"v3"
+		linkNode                      		[2 41 43]
+		scope                         		CONSTANT_DATA
+		paramIndexForInitFromWorkspace		3
+		machine                       		1
+		props {
+			initialValue		"-7.24e-6"
+			type {
+				primitive 		SF_DOUBLE_TYPE
+			}
+		}
+		dataType                      		"double"
+		fixptType {
+			slope   		1
+			baseType		SF_INT16_TYPE
+		}
+	}
+
+	data {
+		id                            		43
+		name                          		"g1"
+		linkNode                      		[2 42 44]
+		scope                         		CONSTANT_DATA
+		paramIndexForInitFromWorkspace		4
+		machine                       		1
+		props {
+			initialValue		"6.03e4"
+			type {
+				primitive 		SF_DOUBLE_TYPE
+			}
+		}
+		dataType                      		"double"
+		fixptType {
+			slope   		1
+			baseType		SF_INT16_TYPE
+		}
+	}
+
+	data {
+		id                            		44
+		name                          		"g2"
+		linkNode                      		[2 43 45]
+		scope                         		CONSTANT_DATA
+		machine                       		1
+		props {
+			initialValue		"1.36e9"
+			type {
+				primitive 		SF_DOUBLE_TYPE
+				isSigned  		1
+				wordLength		"16"
+			}
+		}
+		dataType                      		"double"
+	}
+
+	data {
+		id                            		45
+		name                          		"h0"
+		linkNode                      		[2 44 46]
+		scope                         		CONSTANT_DATA
+		machine                       		1
+		props {
+			initialValue		"-4.168"
+			type {
+				primitive 		SF_DOUBLE_TYPE
+				isSigned  		1
+				wordLength		"16"
+			}
+		}
+		dataType                      		"double"
+	}
+
+	data {
+		id                            		46
+		name                          		"h1"
+		linkNode                      		[2 45 47]
+		scope                         		CONSTANT_DATA
+		machine                       		1
+		props {
+			initialValue		"1.265e5"
+			type {
+				primitive 		SF_DOUBLE_TYPE
+				isSigned  		1
+				wordLength		"16"
+			}
+		}
+		dataType                      		"double"
+	}
+
+	data {
+		id                            		47
+		name                          		"h2"
+		linkNode                      		[2 46 48]
+		scope                         		CONSTANT_DATA
+		machine                       		1
+		props {
+			initialValue		"2.145e9"
+			type {
+				primitive 		SF_DOUBLE_TYPE
+				isSigned  		1
+				wordLength		"16"
+			}
+		}
+		dataType                      		"double"
+	}
+
+	data {
+		id                            		48
+		name                          		"T"
+		linkNode                      		[2 47 49]
+		scope                         		OUTPUT_DATA
+		machine                       		1
+		props {
+			type {
+				primitive 		SF_DOUBLE_TYPE
+				isSigned  		1
+				wordLength		"16"
+			}
+		}
+		dataType                      		"double"
+	}
+
+	data {
+		id                            		49
+		name                          		"mi"
+		linkNode                      		[2 48 50]
+		scope                         		LOCAL_DATA
+		machine                       		1
+		props {
+			initialValue		"0"
+			type {
+				primitive 		SF_DOUBLE_TYPE
+				isSigned  		1
+				wordLength		"16"
+			}
+		}
+		dataType                      		"double"
+	}
+
+	data {
+		id                            		50
+		name                          		"phi"
+		linkNode                      		[2 49 0]
+		scope                         		LOCAL_DATA
+		machine                       		1
+		props {
+			type {
+				primitive 		SF_DOUBLE_TYPE
+				isSigned  		1
+				wordLength		"16"
+			}
+		}
+		dataType                      		"double"
+	}
+
+	instance {
+		id     		51
+		name   		"4-Cylinder Engine/FSM"
+		machine		1
+		chart  		2
+	}
+
+	chart {
+		id                                        		52
+		name                                      		"Power-train/Chart"
+		windowPosition                            		[27.75 145.5 675.75 321]
+		viewLimits                                		[113.625 745.875 54.375 339.375]
+		screen                                    		[1 1 1024 768 1.333333333333333]
+		treeNode                                  		[0 53 0 0]
+		firstTransition                           		55
+		viewObj                                   		52
+		machine                                   		1
+		subviewS {
+		}
+		decomposition                             		CLUSTER_CHART
+		firstData                                 		58
+		chartFileNumber                           		3
+		executeAtInitialization                   		1
+	}
+
+	state {
+		id                           		53
+		labelString                  		"Clutch_closed"
+		position                     		[164.375 138 120.625 82.125]
+		fontSize                     		12
+		chart                        		52
+		treeNode                     		[52 0 0 54]
+		subviewer                    		52
+		type                         		OR_STATE
+		decomposition                		CLUSTER_STATE
+		eml {
+			fimathString    		"fimath(...\n"
+								"'RoundMode', 'floor',...\n"
+								"'OverflowMode', 'wrap',...\n"
+								"'ProductMode', 'KeepLSB', 'ProductWordLength', 32,..."
+								"\n"
+								"'SumMode', 'KeepLSB', 'SumWordLength', 32,...\n"
+								"'CastBeforeSum', false)"
+			treatIntsAsFixpt		0
+		}
+	}
+
+	state {
+		id                           		54
+		labelString                  		"Clutch_open"
+		position                     		[577.125 138.375 118 82.5]
+		fontSize                     		12
+		chart                        		52
+		treeNode                     		[52 0 53 0]
+		subviewer                    		52
+		type                         		OR_STATE
+		decomposition                		CLUSTER_STATE
+		outputData                   		61
+		eml {
+			fimathString    		"fimath(...\n"
+								"'RoundMode', 'floor',...\n"
+								"'OverflowMode', 'wrap',...\n"
+								"'ProductMode', 'KeepLSB', 'ProductWordLength', 32,..."
+								"\n"
+								"'SumMode', 'KeepLSB', 'SumWordLength', 32,...\n"
+								"'CastBeforeSum', false)"
+			treatIntsAsFixpt		0
+		}
+	}
+
+	transition {
+		id             		55
+		labelString    		"[clutch]/{n_out=n1;}"
+		labelPosition  		[361.875 138.948 98.202 14.971]
+		fontSize       		12
+		src {
+			id          		53
+			intersection		[2 1 0 0.2375 285 157.5047 0 0]
+		}
+		dst {
+			id          		54
+			intersection		[4 -1 0 0.75 577.125 159 0 0]
+		}
+		midPoint       		[425.9019 158.3271]
+		chart          		52
+		linkNode       		[52 0 56]
+		dataLimits     		[285 577.125 156.6 161.4]
+		subviewer      		52
+		executionOrder 		1
+	}
+
+	transition {
+		id             		56
+		labelString    		"[~clutch]/{n_out=(r1*n1+r2*n2);}"
+		labelPosition  		[336.25 179.812 161.922 14.971]
+		fontSize       		12
+		src {
+			id          		54
+			intersection		[4 -1 0 0.2688 577.125 198.7031 0 0]
+		}
+		dst {
+			id          		53
+			intersection		[2 1 0 0.725 285 197.5406 0 0]
+		}
+		midPoint       		[436.2232 198.1424]
+		chart          		52
+		linkNode       		[52 55 57]
+		dataLimits     		[285 577.125 195.141 199.941]
+		subviewer      		52
+		executionOrder 		1
+	}
+
+	transition {
+		id             		57
+		labelPosition  		[639.315 224.111 8.246 14.971]
+		fontSize       		12
+		src {
+			intersection		[0 0 0 0 638 255.75 0 0]
+		}
+		dst {
+			id          		54
+			intersection		[3 0 1 0.4778 638.75 220.875 0 0]
+		}
+		midPoint       		[638.4889 241.8161]
+		chart          		52
+		linkNode       		[52 56 0]
+		dataLimits     		[636.35 641.15 220.875 255.75]
+		subviewer      		52
+		executionOrder 		1
+	}
+
+	data {
+		id                            		58
+		name                          		"n_out"
+		linkNode                      		[52 0 59]
+		scope                         		OUTPUT_DATA
+		initFromWorkspace             		1
+		machine                       		1
+		props {
+			type {
+				primitive 		SF_DOUBLE_TYPE
+			}
+		}
+		dataType                      		"double"
+		fixptType {
+			slope   		1
+			baseType		SF_INT16_TYPE
+		}
+	}
+
+	data {
+		id                            		59
+		name                          		"clutch"
+		linkNode                      		[52 58 60]
+		scope                         		INPUT_DATA
+		machine                       		1
+		props {
+			type {
+				primitive 		SF_BOOLEAN_TYPE
+			}
+		}
+		dataType                      		"boolean"
+		fixptType {
+			slope   		1
+			baseType		SF_INT16_TYPE
+		}
+	}
+
+	data {
+		id                            		60
+		name                          		"n1"
+		linkNode                      		[52 59 61]
+		scope                         		INPUT_DATA
+		machine                       		1
+		props {
+			type {
+				primitive 		SF_DOUBLE_TYPE
+			}
+		}
+		dataType                      		"double"
+		fixptType {
+			slope   		1
+			baseType		SF_INT16_TYPE
+		}
+	}
+
+	data {
+		id                            		61
+		name                          		"Clutch_open"
+		linkNode                      		[52 60 62]
+		scope                         		OUTPUT_DATA
+		outputState                   		54
+		machine                       		1
+		props {
+			type {
+				primitive 		SF_STATE_TYPE
+			}
+		}
+		dataType                      		"State"
+		fixptType {
+			slope   		1
+			baseType		SF_INT16_TYPE
+		}
+	}
+
+	data {
+		id                            		62
+		name                          		"n2"
+		linkNode                      		[52 61 63]
+		scope                         		INPUT_DATA
+		machine                       		1
+		props {
+			type {
+				primitive 		SF_DOUBLE_TYPE
+			}
+		}
+		dataType                      		"double"
+		fixptType {
+			slope   		1
+			baseType		SF_INT16_TYPE
+		}
+	}
+
+	data {
+		id                            		63
+		name                          		"r1"
+		linkNode                      		[52 62 64]
+		scope                         		LOCAL_DATA
+		machine                       		1
+		props {
+			type {
+				primitive 		SF_DOUBLE_TYPE
+				isSigned  		1
+				wordLength		"16"
+			}
+		}
+		dataType                      		"double"
+	}
+
+	data {
+		id                            		64
+		name                          		"r2"
+		linkNode                      		[52 63 0]
+		scope                         		LOCAL_DATA
+		machine                       		1
+		props {
+			type {
+				primitive 		SF_DOUBLE_TYPE
+				isSigned  		1
+				wordLength		"16"
+			}
+		}
+		dataType                      		"double"
+	}
+
+	instance {
+		id     		65
+		name   		"Power-train/Chart"
+		machine		1
+		chart  		52
+	}
+
+	chart {
+		id                                        		66
+		name                                      		"Power-train/SubSystem/Sync"
+		windowPosition                            		[19.5 6.75 730.5 519.75]
+		viewLimits                                		[37.278 724.278 60.553 544.303]
+		screen                                    		[1 1 1024 768 1.333333333333333]
+		treeNode                                  		[0 67 0 0]
+		firstTransition                           		68
+		viewObj                                   		66
+		machine                                   		1
+		decomposition                             		CLUSTER_CHART
+		firstEvent                                		69
+		firstData                                 		70
+		chartFileNumber                           		4
+	}
+
+	state {
+		id                           		67
+		labelString                  		"S"
+		position                     		[282.75 275.25 190.625 130.875]
+		fontSize                     		12
+		chart                        		66
+		treeNode                     		[66 0 0 0]
+		subviewer                    		66
+		type                         		OR_STATE
+		decomposition                		CLUSTER_STATE
+		eml {
+			fimathString    		"fimath(...\n"
+								"'RoundMode', 'floor',...\n"
+								"'OverflowMode', 'wrap',...\n"
+								"'ProductMode', 'KeepLSB', 'ProductWordLength', 32,..."
+								"\n"
+								"'SumMode', 'KeepLSB', 'SumWordLength', 32,...\n"
+								"'CastBeforeSum', false)"
+			treatIntsAsFixpt		0
+		}
+	}
+
+	transition {
+		id             		68
+		labelString    		"[theta>=(theta_old + pi)]/{theta_old = theta;DC;}"
+		labelPosition  		[273.955 198.73 245.131 14.971]
+		fontSize       		12
+		src {
+			id          		67
+			intersection		[1 0 -1 0.219 324.4965 275.25 0 0]
+		}
+		dst {
+			id          		67
+			intersection		[1 0 -1 0.7602 427.668 275.25 0 0]
+		}
+		midPoint       		[388.851 219.6225]
+		chart          		66
+		linkNode       		[66 0 0]
+		dataLimits     		[324.497 430.068 218.421 275.25]
+		subviewer      		66
+		slide {
+			midPointSticky		1
+		}
+		executionOrder 		1
+	}
+
+	event {
+		id         		69
+		name       		"DC"
+		linkNode   		[66 0 0]
+		scope      		OUTPUT_EVENT
+		trigger    		EITHER_EDGE_EVENT
+		machine    		1
+	}
+
+	data {
+		id                            		70
+		name                          		"theta"
+		linkNode                      		[66 0 71]
+		scope                         		INPUT_DATA
+		machine                       		1
+		props {
+			type {
+				primitive 		SF_DOUBLE_TYPE
+			}
+		}
+		dataType                      		"double"
+		fixptType {
+			slope   		1
+			baseType		SF_INT16_TYPE
+		}
+		dlgFixptMode                  		1
+	}
+
+	data {
+		id                            		71
+		name                          		"pi"
+		linkNode                      		[66 70 72]
+		scope                         		CONSTANT_DATA
+		machine                       		1
+		props {
+			initialValue		"3.1416"
+			type {
+				primitive 		SF_DOUBLE_TYPE
+				isSigned  		1
+				wordLength		"16"
+			}
+		}
+		dataType                      		"double"
+		fixptType {
+			slope   		1
+			baseType		SF_INT16_TYPE
+		}
+	}
+
+	data {
+		id                            		72
+		name                          		"theta_old"
+		linkNode                      		[66 71 0]
+		scope                         		LOCAL_DATA
+		machine                       		1
+		props {
+			initialValue		"0"
+			type {
+				primitive 		SF_DOUBLE_TYPE
+				isSigned  		1
+				wordLength		"16"
+			}
+		}
+		dataType                      		"double"
+		fixptType {
+			slope   		1
+			baseType		SF_INT16_TYPE
+		}
+	}
+
+	instance {
+		id     		73
+		name   		"Power-train/SubSystem/Sync"
+		machine		1
+		chart  		66
+	}
+
+	chart {
+		id                                        		74
+		name                                      		"4-Cylinder Engine/Filter/Chart"
+		windowPosition                            		[167.25 114 562.5 393.75]
+		viewLimits                                		[17.756 666.506 0 447.188]
+		zoomFactor                                		1.25
+		screen                                    		[1 1 1024 768 1.333333333333333]
+		treeNode                                  		[0 76 0 0]
+		firstTransition                           		82
+		viewObj                                   		74
+		machine                                   		1
+		decomposition                             		CLUSTER_CHART
+		firstEvent                                		85
+		chartFileNumber                           		5
+		executeAtInitialization                   		1
+	}
+
+	state {
+		id                           		75
+		labelString                  		"S"
+		position                     		[319.625 191.625 117.875 93.375]
+		fontSize                     		12
+		chart                        		74
+		treeNode                     		[74 0 76 77]
+		subviewer                    		74
+		type                         		OR_STATE
+		decomposition                		CLUSTER_STATE
+		eml {
+			fimathString    		"fimath(...\n"
+								"'RoundMode', 'floor',...\n"
+								"'OverflowMode', 'wrap',...\n"
+								"'ProductMode', 'KeepLSB', 'ProductWordLength', 32,..."
+								"\n"
+								"'SumMode', 'KeepLSB', 'SumWordLength', 32,...\n"
+								"'CastBeforeSum', false)"
+			treatIntsAsFixpt		0
+		}
+	}
+
+	state {
+		id                           		76
+		labelString                  		"S_plus"
+		position                     		[664.875 187.875 122.375 91.875]
+		fontSize                     		12
+		chart                        		74
+		treeNode                     		[74 0 0 75]
+		subviewer                    		74
+		type                         		OR_STATE
+		decomposition                		CLUSTER_STATE
+		eml {
+			fimathString    		"fimath(...\n"
+								"'RoundMode', 'floor',...\n"
+								"'OverflowMode', 'wrap',...\n"
+								"'ProductMode', 'KeepLSB', 'ProductWordLength', 32,..."
+								"\n"
+								"'SumMode', 'KeepLSB', 'SumWordLength', 32,...\n"
+								"'CastBeforeSum', false)"
+			treatIntsAsFixpt		0
+		}
+	}
+
+	state {
+		id                           		77
+		labelString                  		"S_minus"
+		position                     		[32.4375 195.1875 122.375 91.875]
+		fontSize                     		12
+		chart                        		74
+		treeNode                     		[74 0 75 0]
+		subviewer                    		74
+		type                         		OR_STATE
+		decomposition                		CLUSTER_STATE
+		eml {
+			fimathString    		"fimath(...\n"
+								"'RoundMode', 'floor',...\n"
+								"'OverflowMode', 'wrap',...\n"
+								"'ProductMode', 'KeepLSB', 'ProductWordLength', 32,..."
+								"\n"
+								"'SumMode', 'KeepLSB', 'SumWordLength', 32,...\n"
+								"'CastBeforeSum', false)"
+			treatIntsAsFixpt		0
+		}
+	}
+
+	transition {
+		id             		78
+		labelString    		"spk_up"
+		labelPosition  		[517.362 107.296 41.23 16.842]
+		fontSize       		12
+		src {
+			id          		75
+			intersection		[1 0 -1 0.8123 415.375 191.625 0 -68.8125]
+		}
+		dst {
+			id          		76
+			intersection		[1 0 -1 0.0665 673.0129 187.875 0 58.5754]
+		}
+		midPoint       		[552.5899 121.0726]
+		chart          		74
+		linkNode       		[74 82 84]
+		dataLimits     		[415.375 675.413 121.112 191.625]
+		subviewer      		74
+		drawStyle      		SMART
+		slide {
+			mode          		MIRROR_SLIDE
+			sticky        		BOTH_STICK
+		}
+		executionOrder 		2
+	}
+
+	transition {
+		id             		79
+		labelString    		"dc_up/spkdc;"
+		labelPosition  		[512.154 356.025 74.964 16.842]
+		fontSize       		12
+		src {
+			id          		76
+			intersection		[3 0 1 0.8652 681.375 279.75 0 -57.9375]
+		}
+		dst {
+			id          		75
+			intersection		[3 0 1 0.175 416.875 285 0 67.3125]
+		}
+		midPoint       		[540.5054 352.8198]
+		chart          		74
+		linkNode       		[74 81 83]
+		dataLimits     		[414.475 681.375 279.75 352.754]
+		subviewer      		74
+		drawStyle      		SMART
+		slide {
+			mode          		MIRROR_SLIDE
+			sticky        		BOTH_STICK
+		}
+		executionOrder 		1
+	}
+
+	transition {
+		id             		80
+		labelString    		"dc_dn/dc;"
+		labelPosition  		[217.039 207.375 55.286 16.842]
+		fontSize       		12
+		src {
+			id          		77
+			intersection		[2 1 0 0.2918 154.8125 221.9999 0 -16.3125]
+		}
+		dst {
+			id          		75
+			intersection		[4 -1 0 0.6747 319.625 221.9999 0 16.3125]
+		}
+		midPoint       		[236.5409 221.9999]
+		chart          		74
+		linkNode       		[74 84 81]
+		dataLimits     		[154.813 319.625 219.6 224.4]
+		subviewer      		74
+		drawStyle      		SMART
+		executionOrder 		1
+	}
+
+	transition {
+		id             		81
+		labelString    		"spk_dn/spk;"
+		labelPosition  		[502.512 253.5 68.404 16.842]
+		fontSize       		12
+		src {
+			id          		76
+			intersection		[4 -1 0 0.1306 664.875 267.7536 0 -33.5625]
+		}
+		dst {
+			id          		75
+			intersection		[2 1 0 0.8153 437.5 267.7536 0 33.5625]
+		}
+		midPoint       		[550.5053 267.75]
+		chart          		74
+		linkNode       		[74 80 79]
+		dataLimits     		[437.5 664.875 265.354 270.154]
+		subviewer      		74
+		drawStyle      		SMART
+		executionOrder 		2
+	}
+
+	transition {
+		id             		82
+		labelPosition  		[383.213 139.014 8.433 16.842]
+		fontSize       		12
+		src {
+			intersection		[0 0 1 0 381.8815 100.3125 0 0]
+		}
+		dst {
+			id          		75
+			intersection		[1 0 -1 0.5282 381.8815 191.625 0 0]
+		}
+		midPoint       		[381.8815 143.6931]
+		chart          		74
+		linkNode       		[74 0 78]
+		dataLimits     		[379.482 384.281 100.313 191.625]
+		subviewer      		74
+		drawStyle      		SMART
+		executionOrder 		1
+	}
+
+	transition {
+		id             		83
+		labelString    		"spk_up/spkdc;"
+		labelPosition  		[202.223 345.055 81.523 16.842]
+		fontSize       		12
+		src {
+			id          		77
+			intersection		[3 0 1 0.072 146 287.0625 0 57.5625]
+		}
+		dst {
+			id          		75
+			intersection		[3 0 1 0.9141 329.75 285 0 -56.8125]
+		}
+		midPoint       		[217.25 336.75]
+		chart          		74
+		linkNode       		[74 79 0]
+		dataLimits     		[146 332.15 285 338.937]
+		subviewer      		74
+		drawStyle      		SMART
+		slide {
+			mode          		MIRROR_SLIDE
+			sticky        		BOTH_STICK
+			midPointSticky		1
+		}
+		executionOrder 		2
+	}
+
+	transition {
+		id             		84
+		labelString    		"dc_up"
+		labelPosition  		[211.274 116.002 34.671 16.842]
+		fontSize       		12
+		src {
+			id          		75
+			intersection		[1 0 -1 0.0732 328.25 191.625 0 55.3125]
+		}
+		dst {
+			id          		77
+			intersection		[1 0 -1 0.8299 134 195.1875 0 -63.9375]
+		}
+		midPoint       		[172.25 145.5]
+		chart          		74
+		linkNode       		[74 78 80]
+		dataLimits     		[131.6 328.25 131.909 195.188]
+		subviewer      		74
+		drawStyle      		SMART
+		slide {
+			mode          		MIRROR_SLIDE
+			sticky        		BOTH_STICK
+		}
+		executionOrder 		1
+	}
+
+	event {
+		id         		85
+		name       		"spk_up"
+		linkNode   		[74 0 86]
+		scope      		INPUT_EVENT
+		trigger    		RISING_EDGE_EVENT
+		machine    		1
+	}
+
+	event {
+		id         		86
+		name       		"dc_up"
+		linkNode   		[74 85 87]
+		scope      		INPUT_EVENT
+		trigger    		RISING_EDGE_EVENT
+		machine    		1
+	}
+
+	event {
+		id         		87
+		name       		"spk_dn"
+		linkNode   		[74 86 88]
+		scope      		INPUT_EVENT
+		trigger    		FALLING_EDGE_EVENT
+		machine    		1
+	}
+
+	event {
+		id         		88
+		name       		"dc_dn"
+		linkNode   		[74 87 89]
+		scope      		INPUT_EVENT
+		trigger    		FALLING_EDGE_EVENT
+		machine    		1
+	}
+
+	event {
+		id         		89
+		name       		"spk"
+		linkNode   		[74 88 90]
+		scope      		OUTPUT_EVENT
+		trigger    		EITHER_EDGE_EVENT
+		machine    		1
+	}
+
+	event {
+		id         		90
+		name       		"dc"
+		linkNode   		[74 89 91]
+		scope      		OUTPUT_EVENT
+		trigger    		EITHER_EDGE_EVENT
+		machine    		1
+	}
+
+	event {
+		id         		91
+		name       		"spkdc"
+		linkNode   		[74 90 0]
+		scope      		OUTPUT_EVENT
+		trigger    		EITHER_EDGE_EVENT
+		machine    		1
+	}
+
+	instance {
+		id     		92
+		name   		"4-Cylinder Engine/Filter/Chart"
+		machine		1
+		chart  		74
+	}
+
+	chart {
+		id                                        		93
+		name                                      		"Ignition Actuator/Chart"
+		windowPosition                            		[18.75 28.5 762 492]
+		viewLimits                                		[0 861.482 26.224 572.968]
+		zoomFactor                                		1.199
+		screen                                    		[1 1 1024 768 1.333333333333333]
+		treeNode                                  		[0 96 0 0]
+		firstTransition                           		107
+		viewObj                                   		93
+		machine                                   		1
+		subviewS {
+		}
+		decomposition                             		CLUSTER_CHART
+		firstEvent                                		108
+		firstData                                 		109
+		chartFileNumber                           		6
+	}
+
+	state {
+		id                           		94
+		labelString                  		"Wait"
+		position                     		[414.0523 389.3877 64.2857 42.8571]
+		fontSize                     		12
+		chart                        		93
+		treeNode                     		[93 0 95 97]
+		subviewer                    		93
+		type                         		OR_STATE
+		decomposition                		CLUSTER_STATE
+		eml {
+			fimathString    		"fimath(...\n"
+								"'RoundMode', 'floor',...\n"
+								"'OverflowMode', 'wrap',...\n"
+								"'ProductMode', 'KeepLSB', 'ProductWordLength', 32,..."
+								"\n"
+								"'SumMode', 'KeepLSB', 'SumWordLength', 32,...\n"
+								"'CastBeforeSum', false)"
+			treatIntsAsFixpt		0
+		}
+	}
+
+	state {
+		id                           		95
+		labelString                  		"Synch_2"
+		position                     		[790.0893 380.3571 64.2857 42.8571]
+		fontSize                     		12
+		chart                        		93
+		treeNode                     		[93 0 98 94]
+		subviewer                    		93
+		type                         		OR_STATE
+		decomposition                		CLUSTER_STATE
+		eml {
+			fimathString    		"fimath(...\n"
+								"'RoundMode', 'floor',...\n"
+								"'OverflowMode', 'wrap',...\n"
+								"'ProductMode', 'KeepLSB', 'ProductWordLength', 32,..."
+								"\n"
+								"'SumMode', 'KeepLSB', 'SumWordLength', 32,...\n"
+								"'CastBeforeSum', false)"
+			treatIntsAsFixpt		0
+		}
+	}
+
+	state {
+		id                           		96
+		labelString                  		"Charge_2"
+		position                     		[790.2455 149.1295 64.2857 42.8571]
+		fontSize                     		12
+		chart                        		93
+		treeNode                     		[93 0 0 98]
+		subviewer                    		93
+		type                         		OR_STATE
+		decomposition                		CLUSTER_STATE
+		eml {
+			fimathString    		"fimath(...\n"
+								"'RoundMode', 'floor',...\n"
+								"'OverflowMode', 'wrap',...\n"
+								"'ProductMode', 'KeepLSB', 'ProductWordLength', 32,..."
+								"\n"
+								"'SumMode', 'KeepLSB', 'SumWordLength', 32,...\n"
+								"'CastBeforeSum', false)"
+			treatIntsAsFixpt		0
+		}
+	}
+
+	state {
+		id                           		97
+		labelString                  		"Synch_1"
+		position                     		[33.7723 390.8705 64.2857 42.8571]
+		fontSize                     		12
+		chart                        		93
+		treeNode                     		[93 0 94 0]
+		subviewer                    		93
+		type                         		OR_STATE
+		decomposition                		CLUSTER_STATE
+		eml {
+			fimathString    		"fimath(...\n"
+								"'RoundMode', 'floor',...\n"
+								"'OverflowMode', 'wrap',...\n"
+								"'ProductMode', 'KeepLSB', 'ProductWordLength', 32,..."
+								"\n"
+								"'SumMode', 'KeepLSB', 'SumWordLength', 32,...\n"
+								"'CastBeforeSum', false)"
+			treatIntsAsFixpt		0
+		}
+	}
+
+	state {
+		id                           		98
+		labelString                  		"Charge_1"
+		position                     		[38.4375 167.8125 79.8437 50.1563]
+		fontSize                     		12
+		chart                        		93
+		treeNode                     		[93 0 96 95]
+		subviewer                    		93
+		type                         		OR_STATE
+		decomposition                		CLUSTER_STATE
+		eml {
+			fimathString    		"fimath(...\n"
+								"'RoundMode', 'floor',...\n"
+								"'OverflowMode', 'wrap',...\n"
+								"'ProductMode', 'KeepLSB', 'ProductWordLength', 32,..."
+								"\n"
+								"'SumMode', 'KeepLSB', 'SumWordLength', 32,...\n"
+								"'CastBeforeSum', false)"
+			treatIntsAsFixpt		0
+		}
+	}
+
+	transition {
+		id             		99
+		labelString    		"[(trigger==1)*(theta>-phi_min)]/{Beta=phi_gal ; Time=timer"
+						"}"
+		labelPosition  		[159.587 182.797 251.668 14.36]
+		fontSize       		10
+		src {
+			id          		94
+			intersection		[1 0 -1 0.425 441.3737 389.3877 0 27.3214]
+		}
+		dst {
+			id          		98
+			intersection		[2 1 0 0.5875 118.2812 197.2793 0 -20.8929]
+		}
+		midPoint       		[307.1475 226.9809]
+		chart          		93
+		linkNode       		[93 101 103]
+		dataLimits     		[118.281 441.374 194.879 389.388]
+		stampAngle     		NaN
+		subviewer      		93
+		slide {
+			mode          		MIRROR_SLIDE
+			sticky        		BOTH_STICK
+			midPointSticky		1
+		}
+		executionOrder 		1
+	}
+
+	transition {
+		id             		100
+		labelString    		"[(trigger==1)*(theta<=-phi_min)]/{Beta=phi_gal ; Time=time"
+						"r}"
+		labelPosition  		[430.148 219.215 313.686 16.155]
+		fontSize       		12
+		src {
+			id          		94
+			intersection		[1 0 -1 0.5333 448.338 389.3877 0 -30]
+		}
+		dst {
+			id          		96
+			intersection		[4 -1 0 0.4 790.2455 174.8437 0 17.1429]
+		}
+		midPoint       		[573.6233 226.9534]
+		chart          		93
+		linkNode       		[93 106 101]
+		dataLimits     		[448.338 790.245 172.444 389.388]
+		stampAngle     		NaN
+		subviewer      		93
+		drawStyle      		SMART
+		slide {
+			mode          		MIRROR_SLIDE
+			sticky        		BOTH_STICK
+		}
+		executionOrder 		2
+	}
+
+	transition {
+		id             		101
+		labelString    		"[(timer-Time-tau_phi)>=0]"
+		labelPosition  		[748.925 288.596 133.025 16.155]
+		fontSize       		12
+		src {
+			id          		96
+			intersection		[3 0 1 0.4466 825.8193 191.9866 0 -5.8929]
+		}
+		dst {
+			id          		95
+			intersection		[1 0 -1 0.5558 825.8193 380.3571 0 5.3571]
+		}
+		midPoint       		[825.8193 286.0062]
+		chart          		93
+		linkNode       		[93 100 99]
+		dataLimits     		[823.419 828.219 191.987 380.357]
+		stampAngle     		NaN
+		subviewer      		93
+		drawStyle      		SMART
+		executionOrder 		2
+	}
+
+	transition {
+		id             		102
+		labelString    		"[theta>=-Beta]/{spark}"
+		labelPosition  		[682.012 397.405 116.846 16.155]
+		fontSize       		12
+		src {
+			id          		95
+			intersection		[4 -1 0 0.2667 790.0893 411.7853 0 3.75]
+		}
+		dst {
+			id          		94
+			intersection		[2 1 0 0.5226 478.338 411.7853 0 -3.75]
+		}
+		midPoint       		[631.6972 411.7853]
+		chart          		93
+		linkNode       		[93 104 105]
+		dataLimits     		[478.338 790.089 409.385 414.185]
+		stampAngle     		NaN
+		subviewer      		93
+		drawStyle      		SMART
+		executionOrder 		1
+	}
+
+	transition {
+		id             		103
+		labelString    		"[(timer-Time-tau_phi)>=0]"
+		labelPosition  		[54.01 270.577 133.025 16.155]
+		fontSize       		12
+		src {
+			id          		98
+			intersection		[3 0 1 0.7221 60.6244 217.9688 0 5.2902]
+		}
+		dst {
+			id          		97
+			intersection		[1 0 -1 0.4177 60.6244 390.8705 0 -5.2902]
+		}
+		midPoint       		[60.6244 303.9177]
+		chart          		93
+		linkNode       		[93 99 104]
+		dataLimits     		[58.224 63.024 217.969 390.87]
+		stampAngle     		NaN
+		subviewer      		93
+		drawStyle      		SMART
+		executionOrder 		2
+	}
+
+	transition {
+		id             		104
+		labelString    		"[ (((Beta>=0) * ( (theta>=pi-Beta)+(theta<=-phi_min) ))+(("
+						"Beta<0)*((theta>=-Beta)*(theta<=-phi_min))))]/{spark}"
+		labelPosition  		[0 480.136 570.747 16.155]
+		fontSize       		12
+		src {
+			id          		97
+			intersection		[2 1 0 0.4794 98.058 411.4163 0 0]
+		}
+		dst {
+			id          		94
+			intersection		[4 -1 0 0.486 414.0523 411.4163 0 0.5357]
+		}
+		midPoint       		[258.6639 411.4163]
+		chart          		93
+		linkNode       		[93 103 102]
+		dataLimits     		[98.058 414.052 409.016 413.816]
+		stampAngle     		NaN
+		subviewer      		93
+		drawStyle      		SMART
+		executionOrder 		1
+	}
+
+	transition {
+		id             		105
+		labelPosition  		[447.327 435.174 8.089 16.155]
+		fontSize       		12
+		src {
+			intersection		[0 0 -1 0 444.9789 462.2448 0 0]
+		}
+		dst {
+			id          		94
+			intersection		[3 0 1 0.5189 444.9789 432.2448 0 0]
+		}
+		midPoint       		[444.9789 450.8534]
+		chart          		93
+		linkNode       		[93 102 0]
+		dataLimits     		[442.579 447.379 432.245 462.245]
+		subviewer      		93
+		drawStyle      		SMART
+		executionOrder 		1
+	}
+
+	transition {
+		id             		106
+		labelString    		"[(timer-Time-tau_phi)<0]"
+		labelPosition  		[53.895 131.082 104.263 14.36]
+		fontSize       		10
+		src {
+			id          		98
+			intersection		[1 0 -1 0.3933 69.8418 167.8125 0 0]
+		}
+		dst {
+			id          		98
+			intersection		[1 0 -1 0.1343 49.159 167.8125 0 0]
+		}
+		midPoint       		[56.353 144.2663]
+		chart          		93
+		linkNode       		[93 107 100]
+		dataLimits     		[46.759 69.842 143.685 167.813]
+		stampAngle     		NaN
+		subviewer      		93
+		slide {
+			sticky        		SRC_STICK
+			midPointSticky		1
+		}
+		executionOrder 		1
+	}
+
+	transition {
+		id             		107
+		labelString    		"[(timer-Time-tau_phi)<0]"
+		labelPosition  		[758.068 110.095 125.834 16.155]
+		fontSize       		12
+		src {
+			id          		96
+			intersection		[1 0 -1 0.2502 806.3275 149.1295 0 0]
+		}
+		dst {
+			id          		96
+			intersection		[1 0 -1 0.7258 836.902 149.1295 0 0]
+		}
+		midPoint       		[827.9095 128.979]
+		chart          		93
+		linkNode       		[93 0 106]
+		dataLimits     		[806.327 839.302 127.911 149.13]
+		stampAngle     		NaN
+		subviewer      		93
+		slide {
+			sticky        		SRC_STICK
+			midPointSticky		1
+		}
+		executionOrder 		1
+	}
+
+	event {
+		id         		108
+		name       		"spark"
+		linkNode   		[93 0 0]
+		scope      		OUTPUT_EVENT
+		trigger    		EITHER_EDGE_EVENT
+		machine    		1
+	}
+
+	data {
+		id                            		109
+		name                          		"Beta"
+		linkNode                      		[93 0 110]
+		scope                         		LOCAL_DATA
+		machine                       		1
+		props {
+			initialValue		"0"
+			type {
+				primitive 		SF_DOUBLE_TYPE
+				isSigned  		1
+				wordLength		"16"
+			}
+		}
+		dataType                      		"double"
+	}
+
+	data {
+		id                            		110
+		name                          		"theta"
+		linkNode                      		[93 109 111]
+		scope                         		INPUT_DATA
+		machine                       		1
+		props {
+			type {
+				primitive 		SF_DOUBLE_TYPE
+				isSigned  		1
+				wordLength		"16"
+			}
+		}
+		dataType                      		"double"
+	}
+
+	data {
+		id                            		111
+		name                          		"trigger"
+		linkNode                      		[93 110 112]
+		scope                         		INPUT_DATA
+		machine                       		1
+		props {
+			type {
+				primitive 		SF_DOUBLE_TYPE
+				isSigned  		1
+				wordLength		"16"
+			}
+		}
+		dataType                      		"double"
+	}
+
+	data {
+		id                            		112
+		name                          		"timer"
+		linkNode                      		[93 111 113]
+		scope                         		INPUT_DATA
+		machine                       		1
+		props {
+			array {
+				size      		"-1"
+			}
+			type {
+				primitive 		SF_DOUBLE_TYPE
+				isSigned  		1
+				wordLength		"16"
+			}
+		}
+		dataType                      		"double"
+	}
+
+	data {
+		id                            		113
+		name                          		"tau_phi"
+		linkNode                      		[93 112 114]
+		scope                         		CONSTANT_DATA
+		machine                       		1
+		props {
+			initialValue		"5e-3"
+			type {
+				primitive 		SF_DOUBLE_TYPE
+				isSigned  		1
+				wordLength		"16"
+			}
+		}
+		dataType                      		"double"
+	}
+
+	data {
+		id                            		114
+		name                          		"pi"
+		linkNode                      		[93 113 115]
+		scope                         		CONSTANT_DATA
+		machine                       		1
+		props {
+			initialValue		"pi"
+			type {
+				primitive 		SF_DOUBLE_TYPE
+				isSigned  		1
+				wordLength		"16"
+			}
+		}
+		dataType                      		"double"
+		fixptType {
+			slope   		1
+			baseType		SF_INT16_TYPE
+		}
+	}
+
+	data {
+		id                            		115
+		name                          		"phi_min"
+		linkNode                      		[93 114 116]
+		scope                         		LOCAL_DATA
+		initFromWorkspace             		1
+		machine                       		1
+		props {
+			type {
+				primitive 		SF_DOUBLE_TYPE
+				isSigned  		1
+				wordLength		"16"
+			}
+		}
+		dataType                      		"double"
+	}
+
+	data {
+		id                            		116
+		name                          		"phi_gal"
+		linkNode                      		[93 115 117]
+		scope                         		INPUT_DATA
+		machine                       		1
+		props {
+			type {
+				primitive 		SF_DOUBLE_TYPE
+				isSigned  		1
+				wordLength		"16"
+			}
+		}
+		dataType                      		"double"
+	}
+
+	data {
+		id                            		117
+		name                          		"Time"
+		linkNode                      		[93 116 0]
+		scope                         		LOCAL_DATA
+		machine                       		1
+		props {
+			type {
+				primitive 		SF_DOUBLE_TYPE
+				isSigned  		1
+				wordLength		"16"
+			}
+		}
+		dataType                      		"double"
+	}
+
+	instance {
+		id     		118
+		name   		"Ignition Actuator/Chart"
+		machine		1
+		chart  		93
+	}
+
+	target {
+		id                        		119
+		name                      		"sfun"
+		description               		"Default Simulink S-Function Target."
+		codeFlags                 		" debug=1 overflow=1 echo=1 telemetry=0 preservenames=0 prese"
+						"rvenameswithparent=0 exportcharts=0 project=0 multiinstanced"
+						"=0 statebitsets=0 databitsets=0 comments=1 initializer=1 iof"
+						"ormat=1"
+		machine                   		1
+		linkNode                  		[1 0 120]
+	}
+
+	target {
+		id                        		120
+		name                      		"rtw"
+		codeFlags                 		" comments=1 statebitsets=1 databitsets=1 emitlogicalops=1 el"
+						"seifdetection=1 constantfolding=1 redundantloadelimination=0"
+						" preservenames=0 preservenameswithparent=0 exportcharts=0"
+		machine                   		1
+		linkNode                  		[1 119 0]
+	}
+}
