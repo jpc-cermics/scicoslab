@@ -268,6 +268,18 @@ test_data/mdl/explicit/simport/chaos.mdl
 Fatal error: exception Mbd_lexer.Error(_, _, _)
 
 ================
+Problem with the following example:
+test_data/mdl/explicit/simport/vision_turtle.mdl
+.................
+simport warning: Mdl_split: Stripping block Set CPU affinity.
+simport warning: Mdl_split: Stripping block Enable.
+simport: fatal error in block translation,
+    block Mux1, with type Mux,
+    block must have argument Inputs
+
+But Inputs is an argument of all Mux1 blocks.
+================
+
 
 VI- Misc. notes:
 - foto.mdl contains a few simscape components -> Nice demo
