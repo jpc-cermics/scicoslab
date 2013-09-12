@@ -242,7 +242,7 @@ let separate_deep_block_properties deep_block_items =
            if got.id_treat_as_atomic_unit = None then
            loop {
              got with
-             id_treat_as_atomic_unit = Some b;
+             id_treat_as_atomic_unit = b;
            } bds deep_block_items else
            explicit_error "Duplicated 'treat as atomic unit' specification"
 
@@ -635,10 +635,6 @@ let create_explicit_block_all_bindings
         match ports with
         | None -> []
         | Some ports -> ports in
-      let aau =
-        match aau with
-        | None -> false
-        | Some aau -> aau in
 
       {
         explicit_block_name = block_name;
@@ -650,7 +646,7 @@ let create_explicit_block_all_bindings
         explicit_block_position = pos;
         explicit_block_rotation = rot;
         explicit_block_show_name = sn;
-        explicit_block_as_atomic_unit = aau;
+        explicit_block_treat_as_atomic_unit = aau;
       },
       {
         explicit_block_font = explicit_font_of_full_deep_font deep_font;

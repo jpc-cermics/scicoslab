@@ -38,8 +38,8 @@ and print_explicit_drop_shadow ppf = function
 
 and print_explicit_show_name ppf = function | b -> Lib_print.print_bool ppf b
 
-and print_explicit_as_atomic_unit ppf = function
-  | b -> Lib_print.print_bool ppf b
+and print_explicit_treat_as_atomic_unit ppf = function
+  | b_o -> Lib_print.print_Option Lib_print.print_bool ppf b_o
 
 and print_explicit_sid ppf = function | d -> print_deep_sid ppf d
 ;;

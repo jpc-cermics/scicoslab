@@ -34,7 +34,7 @@ and explicit_ports_description = deep_ports_description
 and explicit_placement = deep_placement
 and explicit_drop_shadow = bool
 and explicit_show_name = bool
-and explicit_as_atomic_unit = bool
+and explicit_treat_as_atomic_unit = bool option
 and explicit_sid = deep_sid
 ;;
 
