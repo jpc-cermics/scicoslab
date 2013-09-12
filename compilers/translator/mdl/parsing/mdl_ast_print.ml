@@ -139,14 +139,14 @@ and print_model_value ppf = function
   | Mdl_ast.Value_ident i ->
     Format.fprintf ppf "@[<1>%s@ " "Value_ident"; print_ident ppf i;
     Format.fprintf ppf "%,@]"
-  | Mdl_ast.Value_bindings b ->
-    Format.fprintf ppf "@[<1>%s@ " "Value_bindings"; print_bindings ppf b;
-    Format.fprintf ppf "%,@]"
   | Mdl_ast.Value_vector s ->
     Format.fprintf ppf "@[<1>%s@ " "Value_vector"; print_simple_values ppf s;
     Format.fprintf ppf "%,@]"
   | Mdl_ast.Value_matrix m ->
     Format.fprintf ppf "@[<1>%s@ " "Value_matrix"; print_model_values ppf m;
+    Format.fprintf ppf "%,@]"
+  | Mdl_ast.Value_bindings b ->
+    Format.fprintf ppf "@[<1>%s@ " "Value_bindings"; print_bindings ppf b;
     Format.fprintf ppf "%,@]"
 
 and print_bindings ppf = function
@@ -458,17 +458,6 @@ and print_array_item ppf = function
   | Mdl_ast.Array_name a ->
     Format.fprintf ppf "@[<1>%s@ " "Array_name"; print_array_name ppf a;
     Format.fprintf ppf "%,@]"
-  | Mdl_ast.Array_binding b ->
-    Format.fprintf ppf "@[<1>%s@ " "Array_binding"; print_binding ppf b;
-    Format.fprintf ppf "%,@]"
-  | Mdl_ast.Array_vendor_binding v ->
-    Format.fprintf ppf "@[<1>%s@ " "Array_vendor_binding";
-    print_vendor_binding ppf v; Format.fprintf ppf "%,@]"
-  | Mdl_ast.Array_vendor_configset (v, v0) ->
-    Format.fprintf ppf "@[<1>%s@ " "Array_vendor_configset";
-    Format.fprintf ppf "%,@[<1>(@,"; print_vendor_name ppf v;
-    Format.fprintf ppf "%,,@ "; print_vendor_items ppf v0;
-    Format.fprintf ppf "%,@,)@]"; Format.fprintf ppf "%,@]"
   | Mdl_ast.Array_sub_array a ->
     Format.fprintf ppf "@[<1>%s@ " "Array_sub_array";
     print_array_description ppf a; Format.fprintf ppf "%,@]"
@@ -481,6 +470,17 @@ and print_array_item ppf = function
   | Mdl_ast.Array_object o ->
     Format.fprintf ppf "@[<1>%s@ " "Array_object";
     print_object_description ppf o; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Array_vendor_binding v ->
+    Format.fprintf ppf "@[<1>%s@ " "Array_vendor_binding";
+    print_vendor_binding ppf v; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Array_vendor_configset (v, v0) ->
+    Format.fprintf ppf "@[<1>%s@ " "Array_vendor_configset";
+    Format.fprintf ppf "%,@[<1>(@,"; print_vendor_name ppf v;
+    Format.fprintf ppf "%,,@ "; print_vendor_items ppf v0;
+    Format.fprintf ppf "%,@,)@]"; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Array_binding b ->
+    Format.fprintf ppf "@[<1>%s@ " "Array_binding"; print_binding ppf b;
+    Format.fprintf ppf "%,@]"
 
 and print_vendor_binding ppf = function
   | {
@@ -590,23 +590,23 @@ and print_object_items ppf = function
   | o_l -> Lib_print.print_List print_object_item ppf o_l
 
 and print_object_item ppf = function
-  | Mdl_ast.Object_item o ->
-    Format.fprintf ppf "@[<1>%s@ " "Object_item";
-    print_object_description ppf o; Format.fprintf ppf "%,@]"
-  | Mdl_ast.Object_vendor_binding v ->
-    Format.fprintf ppf "@[<1>%s@ " "Object_vendor_binding";
-    print_vendor_item ppf v; Format.fprintf ppf "%,@]"
-  | Mdl_ast.Object_binding b ->
-    Format.fprintf ppf "@[<1>%s@ " "Object_binding"; print_binding ppf b;
-    Format.fprintf ppf "%,@]"
-  | Mdl_ast.Object_array a ->
-    Format.fprintf ppf "@[<1>%s@ " "Object_array";
-    print_array_description ppf a; Format.fprintf ppf "%,@]"
   | Mdl_ast.Object_type o ->
     Format.fprintf ppf "@[<1>%s@ " "Object_type"; print_object_type ppf o;
     Format.fprintf ppf "%,@]"
   | Mdl_ast.Object_name o ->
     Format.fprintf ppf "@[<1>%s@ " "Object_name"; print_object_name ppf o;
+    Format.fprintf ppf "%,@]"
+  | Mdl_ast.Object_vendor_binding v ->
+    Format.fprintf ppf "@[<1>%s@ " "Object_vendor_binding";
+    print_vendor_item ppf v; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Object_array a ->
+    Format.fprintf ppf "@[<1>%s@ " "Object_array";
+    print_array_description ppf a; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Object_item o ->
+    Format.fprintf ppf "@[<1>%s@ " "Object_item";
+    print_object_description ppf o; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Object_binding b ->
+    Format.fprintf ppf "@[<1>%s@ " "Object_binding"; print_binding ppf b;
     Format.fprintf ppf "%,@]"
 ;;
 
@@ -652,9 +652,6 @@ and print_block_item ppf = function
   | Mdl_ast.Block_state s ->
     Format.fprintf ppf "@[<1>%s@ " "Block_state"; print_simple_value ppf s;
     Format.fprintf ppf "%,@]"
-  | Mdl_ast.Block_binding b ->
-    Format.fprintf ppf "@[<1>%s@ " "Block_binding"; print_binding ppf b;
-    Format.fprintf ppf "%,@]"
   | Mdl_ast.Block_array a ->
     Format.fprintf ppf "@[<1>%s@ " "Block_array";
     print_array_description ppf a; Format.fprintf ppf "%,@]"
@@ -670,8 +667,9 @@ and print_block_item ppf = function
   | Mdl_ast.Block_default b ->
     Format.fprintf ppf "@[<1>%s@ " "Block_default";
     print_block_default ppf b; Format.fprintf ppf "%,@]"
-
-and print_block_ports_description ppf = function | n -> print_naturals ppf n
+  | Mdl_ast.Block_binding b ->
+    Format.fprintf ppf "@[<1>%s@ " "Block_binding"; print_binding ppf b;
+    Format.fprintf ppf "%,@]"
 
 and print_block_port ppf = function
   | {
@@ -694,15 +692,17 @@ and print_port_bindings ppf = function
   | p_l -> Lib_print.print_List print_port_binding ppf p_l
 
 and print_port_binding ppf = function
-  | Mdl_ast.Port_binding b ->
-    Format.fprintf ppf "@[<1>%s@ " "Port_binding"; print_binding ppf b;
-    Format.fprintf ppf "%,@]"
-  | Mdl_ast.Port_vendor_binding v ->
-    Format.fprintf ppf "@[<1>%s@ " "Port_vendor_binding";
-    print_vendor_binding ppf v; Format.fprintf ppf "%,@]"
   | Mdl_ast.Port_array a ->
     Format.fprintf ppf "@[<1>%s@ " "Port_array";
     print_array_description ppf a; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Port_vendor_binding v ->
+    Format.fprintf ppf "@[<1>%s@ " "Port_vendor_binding";
+    print_vendor_binding ppf v; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Port_binding b ->
+    Format.fprintf ppf "@[<1>%s@ " "Port_binding"; print_binding ppf b;
+    Format.fprintf ppf "%,@]"
+
+and print_block_ports_description ppf = function | n -> print_naturals ppf n
 
 and print_system_section ppf = function
   | {
@@ -782,15 +782,15 @@ and print_configuration_set_parameter ppf = function
   | Mdl_ast.Configuration_graphical_interface g ->
     Format.fprintf ppf "@[<1>%s@ " "Configuration_graphical_interface";
     print_graphical_interface_items ppf g; Format.fprintf ppf "%,@]"
-  | Mdl_ast.Configuration_binding s ->
-    Format.fprintf ppf "@[<1>%s@ " "Configuration_binding";
-    print_simple_binding ppf s; Format.fprintf ppf "%,@]"
-  | Mdl_ast.Configuration_vendor_binding v ->
-    Format.fprintf ppf "@[<1>%s@ " "Configuration_vendor_binding";
-    print_vendor_binding ppf v; Format.fprintf ppf "%,@]"
   | Mdl_ast.Configuration_object o ->
     Format.fprintf ppf "@[<1>%s@ " "Configuration_object";
     print_object_description ppf o; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Configuration_vendor_binding v ->
+    Format.fprintf ppf "@[<1>%s@ " "Configuration_vendor_binding";
+    print_vendor_binding ppf v; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Configuration_binding s ->
+    Format.fprintf ppf "@[<1>%s@ " "Configuration_binding";
+    print_simple_binding ppf s; Format.fprintf ppf "%,@]"
 
 and print_graphical_interface_items ppf = function
   | g_l -> Lib_print.print_List print_graphical_interface_item ppf g_l
@@ -944,9 +944,6 @@ and print_stateflow_items ppf = function
   | s_l -> Lib_print.print_List print_stateflow_item ppf s_l
 
 and print_stateflow_item ppf = function
-  | Mdl_ast.Stateflow_binding b ->
-    Format.fprintf ppf "@[<1>%s@ " "Stateflow_binding"; print_binding ppf b;
-    Format.fprintf ppf "%,@]"
   | Mdl_ast.Stateflow_trigger i ->
     Format.fprintf ppf "@[<1>%s@ " "Stateflow_trigger"; print_ident ppf i;
     Format.fprintf ppf "%,@]"
@@ -956,6 +953,9 @@ and print_stateflow_item ppf = function
   | Mdl_ast.Stateflow_machine_ref s ->
     Format.fprintf ppf "@[<1>%s@ " "Stateflow_machine_ref";
     print_simple_value ppf s; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Stateflow_binding b ->
+    Format.fprintf ppf "@[<1>%s@ " "Stateflow_binding"; print_binding ppf b;
+    Format.fprintf ppf "%,@]"
 ;;
 
 let rec print_block_interface_parameters ppf = function

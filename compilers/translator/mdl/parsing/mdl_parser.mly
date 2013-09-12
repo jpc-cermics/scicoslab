@@ -217,6 +217,14 @@ let mk_binding id v =
   { Binding.bound_ident = id; bound_value = v; }
 ;;
 
+let port_ident = "Port";;
+let treat_as_atomic_unit_ident = "TreatAsAtomicUnit";;
+let dimension_ident = "Dimension";;
+
+let mk_port_binding = mk_binding port_ident;;
+let mk_treat_as_atomic_unit_binding = mk_binding treat_as_atomic_unit_ident;;
+let mk_dimension_binding = mk_binding dimension_ident;;
+
 let make_block_interface_parameter pname ptype =
   mk_binding pname ptype
 ;;
@@ -961,11 +969,16 @@ parameter_defaults:
 
 parameter_default:
   | PORT simple_binding_value
-    { mk_binding "Port" (Value_simple $2) }
+    { mk_port_binding (Value_simple $2) }
   | block_treat_as_atomic_unit
     { $1 }
   | binding
     { $1 }
+;
+
+block_treat_as_atomic_unit:
+  | TREATASATOMICUNIT bool_or_string
+    { mk_treat_as_atomic_unit_binding (Value_simple $2) }
 ;
 
 /** Section annotation defaults section **/
@@ -1126,15 +1139,10 @@ block_item:
   | object_description { Block_object $1 }
   | system_section { Block_system $1 }
   | dimension
-    { Block_binding (mk_binding "Dimension" (Value_simple $1)) }
+    { Block_binding (mk_dimension_binding (Value_simple $1)) }
   | parameter_default { Block_binding $1 }
   | zorder { Block_zorder $1 }
   | block_default { Block_default $1 }
-;
-
-block_treat_as_atomic_unit:
-  | TREATASATOMICUNIT bool_or_string
-    { mk_binding "TreatAsAtomicUnit" (Value_simple $2) }
 ;
 
 block_type:
@@ -1163,7 +1171,7 @@ block_port:
   | PORT OPEN_BRACE port_body CLOSE_BRACE
     { Block_port $3 }
 /*  | PORT simple_binding_value
-     { Block_binding (mk_binding "Port" (Value_simple $2)) } */
+     { Block_binding (mk_port_binding (Value_simple $2)) } */
 ;
 
 block_ports_description:
