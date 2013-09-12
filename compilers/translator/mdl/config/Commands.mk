@@ -111,3 +111,6 @@ HTMLC=htmlc $(HTMLC_FLAGS) $(HTMLC_CONF)
 
 # To handle banners
 BH=bh
+
+# To handle simulink files
+SIMPORT=simport

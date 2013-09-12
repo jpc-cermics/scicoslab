@@ -51,6 +51,7 @@ CAML_GENERATED_FILES=$(MDL_CAML_GENERATED_FILES)
 
 BYT_OBJS=$(MDL_BYT_OBJS)
 BIN_OBJS=$(BYT_OBJS:.cmo=.cmx)
+MDL_OBJS=mdl_pervasives.mdlio
 
 LINK_BYT_OBJS=$(BYT_OBJS)
 LINK_BIN_OBJS=$(BIN_OBJS)
@@ -61,9 +62,9 @@ EXE=simport
 .PHONY: bannerize bannerize-local bannerize-matlab
 .PHONY: test test-no-warnings test-nw
 
-byt: $(CAML_FILES) exebyt
+byt: $(CAML_FILES) exebyt $(MDL_OBJS)
 
-bin: $(CAML_FILES) $(BIN_OBJS) $(EXE).bin exebin
+bin: $(CAML_FILES) $(BIN_OBJS) $(EXE).bin exebin $(MDL_OBJS)
 
 prerequisites:
 	for i in $(PREREQUISITE_DIRS); do\
@@ -109,6 +110,7 @@ distclean: clean-all
 
 clean::
 	$(RM) $(EXE) $(EXE).b*
+	$(RM) $(MDL_OBJS)
 
 info:
 	@echo &&\
@@ -199,4 +201,4 @@ bannerize-matlab: $(MATLAB_DIR)/banner $(MATLAB_FILES_TO_BANNERIZE)
 	done
 
 include $(ROOT_DIR)/config/Caml.mk
-
+include $(ROOT_DIR)/config/Simport.mk

@@ -224,20 +224,7 @@ info:
 #	@echo "ALL_OBJS = $(ALL_OBJS)"
 
 .SUFFIXES:
-.SUFFIXES: .mdl .mdlo .mdli .mdlio .mtlb .m .oct .sci .nsp .hml
-.SUFFIXES: .sime .cose .cosf .cos
-
-.mdl.mdlo:
-	$(SIMPORT) $(SIMPORT_FLAGS) $<
-
-.mdli.mdlio:
-	$(SIMPORT) $(SIMPORT_FLAGS) $<
-
-.mdl.sci:
-	$(SIMPORT) $(SIMPORT_FLAGS) -tl scicoslab $<
-
-.mdl.nsp:
-	$(SIMPORT) $(SIMPORT_FLAGS) -tl nsp $<
+.SUFFIXES: .cosf .cos
 
 .nsp.cosf:
 	$(NSP) -e\
@@ -249,23 +236,7 @@ info:
 	  "ok=exec('$<',errcatch=%t);\
 	   if ok then scicos_save_in_file('$@',scsm);end;quit;"
 
-.mtlb.sci:
-	$(SIMPORT) $(SIMPORT_FLAGS) -target-language scicoslab $<
-
-.mtlb.nsp:
-	$(SIMPORT) $(SIMPORT_FLAGS) -target-language nsp $<
-
-.mtlb.oct:
-	$(SIMPORT) $(SIMPORT_FLAGS) -target-language octave $<
-
-.mtlb.m:
-	$(SIMPORT) $(SIMPORT_FLAGS) -target-language matlab $<
-
-.mtlb.hml:
-	$(SIMPORT) $(SIMPORT_FLAGS) -target-language hypermath $<
-
-.sime.cose:
-	$(SIMPORT) $(SIMPORT_FLAGS) -target-language e-scicos $<
+include $(ROOT_DIR)/config/Simport.mk
 
 source_lists: mdli_list mdl_explicit_list simulink_mbd_list mtlb_list
 
