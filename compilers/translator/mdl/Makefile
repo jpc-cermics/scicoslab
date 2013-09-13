@@ -14,16 +14,17 @@
 
 # $Id$
 
-MAIN_DIR=.
 ROOT_DIR=.
 
-CONFIG_DIR=$(ROOT_DIR)/config
+MAIN_DIR=.
+
+CONFIG_DIR=$(MAIN_DIR)/config
 
 include $(CONFIG_DIR)/Config.mk
 
 default: all
 
-include $(ROOT_DIR)/Objs.mk
+include $(MAIN_DIR)/Objs.mk
 
 PREREQUISITE_DIRS=\
  simulinklibs\
@@ -205,5 +206,5 @@ bannerize-matlab: $(MATLAB_DIR)/banner $(MATLAB_FILES_TO_BANNERIZE)
 	  esac;\
 	done
 
-include $(ROOT_DIR)/config/Caml.mk
-include $(ROOT_DIR)/config/Simport.mk
+include $(MAIN_DIR)/config/Caml.mk
+include $(MAIN_DIR)/config/Simport.mk

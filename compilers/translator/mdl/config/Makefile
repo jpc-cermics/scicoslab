@@ -14,12 +14,12 @@
 
 # $Id$
 
-ROOT_DIR=..
+MAIN_DIR=..
 
-include $(ROOT_DIR)/config/Config.mk
+include $(MAIN_DIR)/config/Config.mk
 
 LOCAL_FILES_TO_BANNERIZE=\
- Commands.mk Caml.mk \
+ Commands.mk Caml.mk Simport.mk\
  Config.mk.in Doc.mk Params.mk\
  configure Makefile
 
