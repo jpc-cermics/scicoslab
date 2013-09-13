@@ -287,6 +287,9 @@ VI- Misc. notes:
 
 VII More development
 
+New block ManualSwitch
+New field ZOrder for annotations and blocks.
+
 0) Makefile for tests of mtlb files.
 -> Jpc said: not urgent.
 
