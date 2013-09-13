@@ -16,7 +16,7 @@
 ROOT_DIR=../../../..
 MAIN_DIR=..
 
-include $(ROOT_DIR)/config/Config.mk
+include $(MAIN_DIR)/config/Config.mk
 include .mdli_list
 include .mdl_explicit_list
 include .simulink_mbd_list
@@ -28,7 +28,6 @@ SIMPORT_FLAGS=
 NSP=nsp
 
 SCHEMA=mdl/explicit/simport/aaa.mdl
-
 
 # MDL object files
 MDL_EXPLICIT_STEPS=\
@@ -236,7 +235,7 @@ info:
 	  "ok=exec('$<',errcatch=%t);\
 	   if ok then scicos_save_in_file('$@',scsm);end;quit;"
 
-include $(ROOT_DIR)/config/Simport.mk
+include $(MAIN_DIR)/config/Simport.mk
 
 source_lists: mdli_list mdl_explicit_list simulink_mbd_list mtlb_list
 
