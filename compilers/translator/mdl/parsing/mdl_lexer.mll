@@ -431,8 +431,8 @@ let unsigned_decimal_float_literal =
 let float_literal = (sign)? unsigned_decimal_float_literal
 
 (** {3 Identifiers} *)
-let lowercase_alphabetic = [ 'a'-'z' ]
-let uppercase_alphabetic = [ 'A'-'Z' ]
+let lowercase_alphabetic = [ 'a' - 'z' ]
+let uppercase_alphabetic = [ 'A' - 'Z' ]
 
 let inside_ident =
     lowercase_alphabetic
@@ -504,7 +504,7 @@ rule token = parse
   | ";" { SEMICOLON }
   | "." { DOT }
 
-  | '#' [^ '\n''\r']* newline
+  | '#' [^ '\n' '\r']* newline
     { incr_line_num lexbuf;
       token lexbuf }
 
