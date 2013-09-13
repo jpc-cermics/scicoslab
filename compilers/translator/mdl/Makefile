@@ -17,6 +17,8 @@
 ROOT_DIR=.
 
 MAIN_DIR=.
+BIN_DIR=$(MAIN_DIR)/bin
+LIB_DIR=$(MAIN_DIR)/lib
 
 CONFIG_DIR=$(MAIN_DIR)/config
 
@@ -27,10 +29,13 @@ default: all
 include $(MAIN_DIR)/Objs.mk
 
 PREREQUISITE_DIRS=\
+ test_data\
+
+#PREREQUISITE_DIRS=\
  simulinklibs\
  test_data\
 
-STEPS=\
+#STEPS=\
  simulinklibs\
  test_data\
  derive\
@@ -52,32 +57,22 @@ CAML_GENERATED_FILES=$(MDL_CAML_GENERATED_FILES)
 
 BYT_OBJS=$(MDL_BYT_OBJS)
 BIN_OBJS=$(BYT_OBJS:.cmo=.cmx)
-MDL_OBJS=mdl_pervasives.mdlio
-GENERATED_BUILTIN_FILES=mdl_pervasives.mdli
-GENERATED_BUILTIN_FILES_SRC=simulinklibs/$(GENERATED_BUILTIN_FILES)
+
+SIMPORT_LIBRARY_FILES=$(LIB_DIR)/simport_pervasives.mdli
+SIMPORT_LIBRARY_OBJS=$(SIMPORT_LIBRARY_FILES:.mdli=.mdlio)
 
 LINK_BYT_OBJS=$(BYT_OBJS)
 LINK_BIN_OBJS=$(BIN_OBJS)
 
-EXE=simport
+EXE=$(BIN_DIR)/simport
 
 .PHONY: exebyt exebin info identity ignore
 .PHONY: bannerize bannerize-local bannerize-matlab
 .PHONY: test test-no-warnings test-nw
 
-byt: $(CAML_FILES) exebyt $(MDL_OBJS)
+byt: $(CAML_FILES) exebyt $(LIBRARY_BUILIN_OBJS)
 
-bin: $(CAML_FILES) $(BIN_OBJS) $(EXE).bin exebin $(MDL_OBJS)
-
-prerequisites:
-	for i in $(PREREQUISITE_DIRS); do\
-	  (\cd $$i && $(MAKE) all);\
-	done
-
-prerequisites-no-warnings:
-	for i in $(PREREQUISITE_DIRS); do\
-	  (\cd $$i && $(MAKE) all SIMPORT_FLAGS=-no-warnings);\
-	done
+bin: $(CAML_FILES) $(BIN_OBJS) $(EXE).bin exebin $(LIBRARY_BUILIN_OBJS)
 
 exebyt: $(EXE).byt
 	$(CPC) $(EXE).byt $(EXE)
@@ -91,18 +86,25 @@ $(EXE).byt: $(LINK_BYT_OBJS)
 $(EXE).bin: $(LINK_BIN_OBJS)
 	$(CAML_BIN) -o $(EXE).bin $(LINK_BIN_OBJS)
 
-$(GENERATED_BUILTIN_FILES):
-	$(CPC) $(GENERATED_BUILTIN_FILES_SRC) $@
+test_prerequisites:
+	for i in $(PREREQUISITE_DIRS); do\
+	  (\cd $$i && $(MAKE) all);\
+	done
 
-test: prerequisites
+test_prerequisites-no-warnings:
+	for i in $(PREREQUISITE_DIRS); do\
+	  (\cd $$i && $(MAKE) all SIMPORT_FLAGS=-no-warnings);\
+	done
+
+test: test_prerequisites
 	(cd test_data && $(MAKE) all compile)
 
-test-no-warnings: prerequisites-no-warnings
+test-no-warnings: test_prerequisites-no-warnings
 	(cd test_data && $(MAKE) all compile SIMPORT_FLAGS=-no-warnings)
 
 test-nw: test-no-warnings
 
-test-nsp: prerequisites
+test-nsp: test_prerequisites
 	(cd test_data && $(MAKE) all compile-nsp)
 
 clean-test:
@@ -116,7 +118,7 @@ distclean: clean-all
 
 clean::
 	$(RM) $(EXE) $(EXE).b*
-	$(RM) $(MDL_OBJS)
+	$(RM) $(SIMPORT_LIBRARY_OBJS)
 
 info:
 	@echo &&\
@@ -143,6 +145,9 @@ info:
 	echo &&\
 	echo "CAML_GENERATED_FILES are" &&\
 	echo $(CAML_GENERATED_FILES) &&\
+	echo &&\
+	echo "SIMPORT_LIBRARY_OBJS are" &&\
+	echo $(SIMPORT_LIBRARY_OBJS) &&\
 	echo
 
 identity:

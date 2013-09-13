@@ -280,15 +280,16 @@ simport: fatal error in block translation,
 But Inputs is an argument of all Mux1 blocks.
 ================
 
-
 VI- Misc. notes:
 - foto.mdl contains a few simscape components -> Nice demo
 - test_data/explicit_extras/sldemo_metro.mdl -> Algebraic loop detected
 
 VII More development
 
-New block ManualSwitch
+New block ManualSwitch.
+
 New field ZOrder for annotations and blocks.
+-> Done: forget the annotation, but put it in graphics annotations.
 
 0) Makefile for tests of mtlb files.
 -> Jpc said: not urgent.
@@ -308,8 +309,27 @@ the corresponding instruction to the code of the sub-system.
 
 4) Write the new pervasives file with minimal information and hand-made.
 
+4.5) Correct the compiler for mdli interface compilation.
+
+for 17:31 mdl$ simport -c TODO
+simport: fatal error TODO is not a valid simport source file; its suffix should be one of .mdl, .mdli, .mdlo, or .m
+
+for 17:32 mdl$ simport
+Fatal error: exception Sys_error("-: No such file or directory")
+
 5) Find out where the pervasives blocks interface file should be written to
 be found automatically by simport.
+Ideas:
+bound to installation strategy
+Executable in $(INSTALL_ROOT_DIR)/bin/simport
+Libraries (i.e. pervasives.mdli et pervasives.mdlio) dans $(INSTALL_ROOT_DIR)/lib/simport/
+
+Consequence:
+we have a bin and a lib sub directory in MAIN_DIR.
+we install simport in mdl/bin/simport
+and pervasives.mdlio in mdl/lib/simport/pervasives.mdlio
+
+To install we simply copy directories lib et bin dans $(INSTALL_ROOT_DIR)/.
 
 6) Matlab parser should correctly count lines.
 
