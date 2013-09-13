@@ -238,7 +238,6 @@ function scsm = subsystem_0 ()
          "// SumDOutMax = ""[]""";
          "// NOutMax = ""[]""";
          "// SaturationOutMin = ""[]""";
-         "// ZOrder = ""1""";
          "// IParamDataTypeStr = ""Inherit: Inherit via internal rule""";
          "// IOutDataTypeStr = ""Inherit: Inherit via internal rule""";
          "// DOutMin = ""[]""";
