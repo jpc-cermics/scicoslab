@@ -34,7 +34,7 @@ let list_init n f =
   loop [] n
 ;;
 
-let genr block_id desc =
+let genr block_id genr_info =
 
   let get_bound bound_string =
     let ib = Scanf.Scanning.from_string bound_string in
@@ -50,12 +50,12 @@ let genr block_id desc =
              bound_string s) in
     Printf.sprintf "[%s]" (String.concat "; " (loop [])) in
 
-  let num_in_ports = get_value_int desc "NumInputPorts"
-  and y_min = get_bound (get_value_string desc "YMin")
-  and y_max = get_bound (get_value_string desc "YMax")
-  and time_range = get_value_string desc "TimeRange"
-  and location = get_value_int_vector desc "Location"
-  and name = desc.block_explicit_name in
+  let num_in_ports = get_value_int genr_info "NumInputPorts"
+  and y_min = get_bound (get_value_string genr_info "YMin")
+  and y_max = get_bound (get_value_string genr_info "YMax")
+  and time_range = get_value_string genr_info "TimeRange"
+  and location = get_value_int_vector genr_info "Location"
+  and name = genr_info.block_explicit_name in
 
   let string_of_int_pair (x, y) =
     Printf.sprintf "[ %d; %d ]" x y in
