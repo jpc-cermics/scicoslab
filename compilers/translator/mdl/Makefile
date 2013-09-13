@@ -52,6 +52,8 @@ CAML_GENERATED_FILES=$(MDL_CAML_GENERATED_FILES)
 BYT_OBJS=$(MDL_BYT_OBJS)
 BIN_OBJS=$(BYT_OBJS:.cmo=.cmx)
 MDL_OBJS=mdl_pervasives.mdlio
+GENERATED_BUILTIN_FILES=mdl_pervasives.mdli
+GENERATED_BUILTIN_FILES_SRC=simulinklibs/$(GENERATED_BUILTIN_FILES)
 
 LINK_BYT_OBJS=$(BYT_OBJS)
 LINK_BIN_OBJS=$(BIN_OBJS)
@@ -87,6 +89,9 @@ $(EXE).byt: $(LINK_BYT_OBJS)
 
 $(EXE).bin: $(LINK_BIN_OBJS)
 	$(CAML_BIN) -o $(EXE).bin $(LINK_BIN_OBJS)
+
+$(GENERATED_BUILTIN_FILES):
+	$(CPC) $(GENERATED_BUILTIN_FILES_SRC) $@
 
 test: prerequisites
 	(cd test_data && $(MAKE) all compile)
