@@ -14,30 +14,35 @@
 
 (* $Id$ *)
 
-(** From MDL interface file to compiled interface file. *)
+(** From MDL interface/implementation file to compiled interface file. *)
 
-val read_interface_compiled_file : Path.file_name ->
+val read_mdl_interface_marshaled_file : Path.file_name ->
   Mdl_explicit_ast.explicit_mdl_file
 ;;
 
-val write_interface_compiled_file : Path.file_name ->
+val write_mdl_interface_marshaled_file : Path.file_name ->
   Mdl_explicit_ast.explicit_mdl_file -> unit
 ;;
+(** Reading/writing MDL compiled interface file. *)
 
-(** From MDL file to (target language) compiled file. *)
-val read_implementation_compiled_file : Path.file_name ->
+(*val read_mdl_implementation_marshaled_file : Path.file_name ->
   Mdl_explicit_ast.explicit_mdl_file
 ;;
 
-val write_implementation_compiled_file : Path.file_name ->
+val write_mdl_implementation_marshaled_file : Path.file_name ->
   Mdl_explicit_ast.explicit_mdl_file -> unit
 ;;
+(** Reading/writing MDL (pre)compiled implementation file. *)
+*)
 
-val translate_implementation_compiled_file : Path.file_name -> unit
+val translate_mdl_implementation_marshaled_file : Path.file_name -> unit
 ;;
+(** From MDL implementation (pre)compiled file to target language compiled
+  source file. *)
 
 val compile : Path.file_name -> unit
 ;;
+(** From MDL file to (target language) compiled file. *)
 
 (*
  Local Variables:
