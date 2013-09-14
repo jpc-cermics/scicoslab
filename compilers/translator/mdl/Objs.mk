@@ -89,6 +89,7 @@ BASICS_BYT_OBJS=\
  $(BASICS_DIR)/hash_table.cmo\
  $(BASICS_DIR)/hash_table_print.cmo\
  $(BASICS_DIR)/ulist1.cmo\
+ $(BASICS_DIR)/umarshal.cmo\
  $(BASICS_DIR)/binding_print.cmo\
  $(BASICS_DIR)/mdl_basics_print.cmo\
 
