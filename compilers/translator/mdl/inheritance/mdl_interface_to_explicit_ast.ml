@@ -119,7 +119,6 @@ let create_explicit_interface iname fname =
 ;;
 
 let read_mdl_interface_source_file fname =
-(*  Configuration.set_source_file fname;*)
   let dast = Mdl_to_deep_ast.read_mdl_file fname in
   match dast with
   | Deep_interface (Deep_block_interfaces dbis) -> dbis
@@ -154,56 +153,38 @@ let read_interface_source_file fname =
   intf
 ;;
 
-(*
-let hash_table_blit table eibt_bl =
-  Hashtbl.iter (fun k v -> Hashtbl.replace eibt_bl k v) table
-;;
-
-let hash_table_append table eibt_bl =
-  let res = Hashtbl.copy eibt_bl in
-  hash_table_blit table res;
-  res
-;;
-*)
-
-(******
-let enter_explicit_interface intf_tbl intf =
-  Hashtbl.add intf_tbl intf.ei_name intf
-;;
-*******)
-
-let save_compiled_interface_oc, load_compiled_interface_ic =
+let save_marshaled_interface_oc, load_marshaled_interface_ic =
   (fun oc (intf : explicit_interface) ->
    Marshal.to_channel oc intf []),
   (fun ic ->
    (Marshal.from_channel ic : explicit_interface))
 ;;
 
-let save_compiled_interface_file fname intf =
+let save_marshaled_interface_file fname intf =
   let oc =
     try open_out_bin fname with
     | Sys_error s ->
       explicit_error
         (Printf.sprintf
-           "save_compiled_interface: %s was not found (%s)" fname s) in
-  save_compiled_interface_oc oc intf;
+           "save_marshaled_interface: %s was not found (%s)" fname s) in
+  save_marshaled_interface_oc oc intf;
   close_out oc;
 ;;
 
-let save_compiled_interface iname intf =
-  let fname = Path.add_suffix iname Configuration.mdl_interface_compiled_file_suffix in
-  save_compiled_interface_file fname intf
+let save_marshaled_interface iname intf =
+  let fname = Path.add_suffix iname Configuration.mdl_interface_marshaled_file_suffix in
+  save_marshaled_interface_file fname intf
 ;;
 
-let load_compiled_interface_file fname =
-  Say.debug (Printf.sprintf "load_compiled_interface_file %s" fname);
+let load_marshaled_interface_file fname =
+  Say.debug (Printf.sprintf "load_marshaled_interface_file %s" fname);
   let ic =
     try Path.open_in_bin fname with
     | Sys_error s ->
       explicit_error
         (Printf.sprintf
-           "load_compiled_interface: %s was not found (%s)" fname s) in
-  let intf = load_compiled_interface_ic ic in
+           "load_marshaled_interface: %s was not found (%s)" fname s) in
+  let intf = load_marshaled_interface_ic ic in
   close_in ic;
   check_interface_version intf;
   intf
@@ -224,12 +205,12 @@ let load_source_interface_file fname =
 
 let load_interface iname =
   Say.debug (Printf.sprintf "load_interface %s" iname);
-  let fname = Path.add_suffix iname Configuration.mdl_interface_compiled_file_suffix in
-  if Path.exists fname then load_compiled_interface_file fname else
+  let fname = Path.add_suffix iname Configuration.mdl_interface_marshaled_file_suffix in
+  if Path.exists fname then load_marshaled_interface_file fname else
   let fname = Path.add_suffix iname Configuration.mdl_interface_source_file_suffix in
   if Path.exists fname then
     let intf = load_source_interface_file fname in
-    save_compiled_interface iname intf;
+    save_marshaled_interface iname intf;
     intf
   else
     explicit_error
