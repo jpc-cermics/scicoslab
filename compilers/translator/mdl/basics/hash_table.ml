@@ -32,6 +32,18 @@ let of_bindings bindings =
 ;;
 
 (*
+let hash_table_blit table eibt_bl =
+  Hashtbl.iter (fun k v -> Hashtbl.replace eibt_bl k v) table
+;;
+
+let hash_table_append table eibt_bl =
+  let res = Hashtbl.copy eibt_bl in
+  hash_table_blit table res;
+  res
+;;
+*)
+
+(*
  Local Variables:
   compile-command: "cd ..; make"
   End:
