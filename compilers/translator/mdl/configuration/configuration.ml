@@ -43,10 +43,10 @@ and sime_source_file_suffix = Path.Suffix ".sime"
 ;;
 
 let mdl_interface_source_file_suffix = Path.Suffix ".mdli"
-and mdl_interface_compiled_file_suffix = Path.Suffix ".mdlio"
+and mdl_interface_marshaled_file_suffix = Path.Suffix ".mdlio"
 
 and mdl_implementation_source_file_suffix = Path.Suffix ".mdl"
-and mdl_implementation_compiled_file_suffix = Path.Suffix ".mdlo"
+and mdl_implementation_marshaled_file_suffix = Path.Suffix ".mdlo"
 and mdl_companion_source_file_suffix = matlab_source_file_suffix
 ;;
 
@@ -93,8 +93,8 @@ let mdl_pervasives_interface_name = "mdl_pervasives";;
 (*let mdl_pervasives_interface_source_file_name =
   Path.add_suffix mdl_pervasives_name mdl_interface_source_file_suffix
 ;;
-let mdl_pervasives_interface_compiled_file_name =
-  Path.add_suffix mdl_pervasives_name mdl_interface_compiled_file_suffix
+let mdl_pervasives_interface_marshaled_file_name =
+  Path.add_suffix mdl_pervasives_name mdl_interface_marshaled_file_suffix
 ;;
 *)
 
@@ -462,10 +462,10 @@ and is_mtlb_source_file_name fname =
 and is_sime_source_file_name fname =
   Path.check_suffix fname sime_source_file_suffix
 
-and is_mdl_implementation_compiled_file_name fname =
-  Path.check_suffix fname mdl_implementation_compiled_file_suffix
-and is_mdl_interface_compiled_file_name fname =
-  Path.check_suffix fname mdl_interface_compiled_file_suffix
+and is_mdl_implementation_marshaled_file_name fname =
+  Path.check_suffix fname mdl_implementation_marshaled_file_suffix
+and is_mdl_interface_marshaled_file_name fname =
+  Path.check_suffix fname mdl_interface_marshaled_file_suffix
 ;;
 
 let is_mdl_implementation_translated_file_name fname =
@@ -500,8 +500,8 @@ let mdl_implementation_translated_file_name fname =
   let translated_file_name =
     if is_mdl_implementation_source_file_name fname then
       Path.chop_suffix fname mdl_implementation_source_file_suffix else
-    if is_mdl_implementation_compiled_file_name fname then
-      Path.chop_suffix fname mdl_implementation_compiled_file_suffix else
+    if is_mdl_implementation_marshaled_file_name fname then
+      Path.chop_suffix fname mdl_implementation_marshaled_file_suffix else
     failwith (Printf.sprintf
       "%s is not a valid MDL implementation file name" fname) in
   add_source_file_suffix_of_target_language translated_file_name
@@ -531,14 +531,14 @@ let sime_translated_file_name fname =
   Path.add_suffix translated_file_name sime_translated_file_suffix
 ;;
 
-let mdl_interface_compiled_file_name fname =
+let mdl_interface_marshaled_file_name fname =
   let translated_file_name = mdl_interface_name fname in
-  Path.add_suffix translated_file_name mdl_interface_compiled_file_suffix
+  Path.add_suffix translated_file_name mdl_interface_marshaled_file_suffix
 ;;
 
-let mdl_implementation_compiled_file_name fname =
+let mdl_implementation_marshaled_file_name fname =
   let translated_file_name = mdl_implementation_name fname in
-  Path.add_suffix translated_file_name mdl_implementation_compiled_file_suffix
+  Path.add_suffix translated_file_name mdl_implementation_marshaled_file_suffix
 ;;
 
 (* Consistency tests. *)
@@ -618,19 +618,19 @@ let check_sime_src_tgt_files sf tf =
 
 let check_mdl_src_tgt_files sf tf =
   if is_mdl_interface_source_file_name sf then
-    if not (is_mdl_interface_compiled_file_name tf) then
+    if not (is_mdl_interface_marshaled_file_name tf) then
       fatal_error (Printf.sprintf
         "mdl compiled interface file should have suffix %s"
-        (Path.string_of_suffix mdl_interface_compiled_file_suffix)
+        (Path.string_of_suffix mdl_interface_marshaled_file_suffix)
       ) else () else
   if is_mdl_implementation_source_file_name sf ||
-     is_mdl_implementation_compiled_file_name sf ||
+     is_mdl_implementation_marshaled_file_name sf ||
      is_mdl_companion_source_file_name sf then
     if not (is_mdl_implementation_translated_file_name tf) then
       fatal_error (Printf.sprintf
         "%s is not a valid mdl compiled implementation file name;\
        \n it should have suffix %s"
-       tf  (Path.string_of_suffix mdl_implementation_compiled_file_suffix)
+       tf  (Path.string_of_suffix mdl_implementation_marshaled_file_suffix)
       ) else () else
   fatal_error (Printf.sprintf
     "%s is not a valid simport source file; its suffix should be one of %s"

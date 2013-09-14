@@ -17,7 +17,7 @@ let print_interface_source_file_name ppf = function
   | p_f -> Path_print.print_file_name ppf p_f
 ;;
 
-let print_interface_compiled_file_name ppf = function
+let print_interface_marshaled_file_name ppf = function
   | p_f -> Path_print.print_file_name ppf p_f
 ;;
 
@@ -25,7 +25,7 @@ let print_implementation_source_file_name ppf = function
   | p_f -> Path_print.print_file_name ppf p_f
 ;;
 
-let print_implementation_compiled_file_name ppf = function
+let print_implementation_marshaled_file_name ppf = function
   | p_f -> Path_print.print_file_name ppf p_f
 ;;
 

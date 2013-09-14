@@ -23,10 +23,10 @@ type interface_version = string;;
 type interface_name = string;;
 
 type interface_source_file_name = Path.file_name;;
-type interface_compiled_file_name = Path.file_name;;
+type interface_marshaled_file_name = Path.file_name;;
 
 type implementation_source_file_name = Path.file_name;;
-type implementation_compiled_file_name = Path.file_name;;
+type implementation_marshaled_file_name = Path.file_name;;
 
 type implementation_translated_file_name = Path.file_name;;
 
