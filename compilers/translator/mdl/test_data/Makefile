@@ -14,16 +14,24 @@
 # $Id$ #
 
 ROOT_DIR=../../../..
-MAIN_DIR=..
 
-include $(MAIN_DIR)/config/Config.mk
+MAIN_DIR=..
+BIN_DIR=$(MAIN_DIR)/bin
+LIB_DIR=$(MAIN_DIR)/lib
+
+CONFIG_DIR=$(MAIN_DIR)/config
+
+include $(CONFIG_DIR)/Config.mk
+
 include .mdli_list
 include .mdl_explicit_list
 include .simulink_mbd_list
 include .mtlb_list
 
-SIMPORT=$(MAIN_DIR)/simport
-SIMPORT_FLAGS=
+include $(CONFIG_DIR)/Simport.mk
+# Inherited from Simport.mk
+#SIMPORT=$(BIN_DIR)/simport
+#SIMPORT_FLAGS=
 
 NSP=nsp
 
@@ -222,7 +230,6 @@ info:
 #	@echo "SIMULINK_MBD_OBJS = $(SIMULINK_MBD_OBJS)"
 #	@echo "ALL_OBJS = $(ALL_OBJS)"
 
-.SUFFIXES:
 .SUFFIXES: .cosf .cos
 
 .nsp.cosf:
@@ -234,8 +241,6 @@ info:
 	$(NSP) -e\
 	  "ok=exec('$<',errcatch=%t);\
 	   if ok then scicos_save_in_file('$@',scsm);end;quit;"
-
-include $(MAIN_DIR)/config/Simport.mk
 
 source_lists: mdli_list mdl_explicit_list simulink_mbd_list mtlb_list
 
@@ -274,6 +279,8 @@ mtlb_list:
 	done
 
 depend:
-	@$(RM) .depend && $(TOUCH) .depend
+	@$(RM) .depend && $(TOUCH) .depend &&\
+	$(MAKE) source_lists
 
 include .depend
+
