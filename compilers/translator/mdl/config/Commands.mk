@@ -113,4 +113,4 @@ HTMLC=htmlc $(HTMLC_FLAGS) $(HTMLC_CONF)
 BH=bh
 
 # To handle simulink files
-SIMPORT=$(MAIN_DIR)/simport
+SIMPORT=$(BIN_DIR)/simport

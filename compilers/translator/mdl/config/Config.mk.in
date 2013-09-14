@@ -18,5 +18,5 @@ SRC_ROOT_DIR=
 PREFIX_INSTALL_DIR=
 SRC_INSTALL_DIR=
 
-include $(ROOT_DIR)/config/Params.mk
-include $(ROOT_DIR)/config/Commands.mk
+include $(MAIN_DIR)/config/Params.mk
+include $(MAIN_DIR)/config/Commands.mk

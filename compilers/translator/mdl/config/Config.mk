@@ -5,20 +5,19 @@
 #
 # The editable source of this file is in Config.mk.in
 #
-#!/bin/sh
-######################################################################
-#                                                                    #
-#                           ScicosLab                                #
-#                                                                    #
-#          Pierre Weis, INRIA Rocquencourt                           #
-#                                                                    #
-#  Copyright 2010-2011,                                              #
-#  Institut National de Recherche en Informatique et en Automatique. #
-#  All rights reserved.                                              #
-#                                                                    #
-#  This file is distributed under the terms of the Q Public License. #
-#                                                                    #
-######################################################################
+#######################################################################
+#                                                                     #
+#                           Simport                                   #
+#                                                                     #
+#          Pierre Weis, INRIA Rocquencourt                            #
+#                                                                     #
+#  Copyright 2010-2013,                                               #
+#  Institut National de Recherche en Informatique et en Automatique.  #
+#  All rights reserved.                                               #
+#                                                                     #
+#  This file is distributed under the terms of the BSD License.       #
+#                                                                     #
+#######################################################################
 
 # $Id$
 
@@ -26,5 +25,5 @@ SRC_ROOT_DIR=
 PREFIX_INSTALL_DIR=
 SRC_INSTALL_DIR=/scilab
 
-include $(ROOT_DIR)/config/Params.mk
-include $(ROOT_DIR)/config/Commands.mk
+include $(MAIN_DIR)/config/Params.mk
+include $(MAIN_DIR)/config/Commands.mk
