@@ -152,6 +152,7 @@ type deep_block_default =
   | Deep_block_orientation of deep_orientation
   | Deep_block_rotation of deep_rotation
   | Deep_block_show_name of bool
+  | Deep_block_zorder of deep_zorder
   | Deep_block_treat_as_atomic_unit of bool option
   | Deep_block_ports of deep_ports
   | Deep_block_ports_description of deep_ports_description
@@ -221,7 +222,6 @@ type deep_block_item =
   | Deep_block_state of deep_state
   | Deep_block_tag of deep_tag
   | Deep_block_default of deep_block_default
-  | Deep_block_zorder of deep_zorder
   | Deep_block_binding of deep_binding
 
 and deep_block_items = deep_block_item list
@@ -388,7 +388,7 @@ and deep_block_interface_parameter_type =
 
 type 'ty deep_block_interface_body = {
   deep_block_interface_type : 'ty;
-  deep_block_interface_source_block : block_source_block;
+  deep_block_interface_source_block : block_source_block option;
   deep_block_interface_ports_description : deep_ports_description;
   deep_block_interface_parameters : deep_block_interface_bindings;
 }

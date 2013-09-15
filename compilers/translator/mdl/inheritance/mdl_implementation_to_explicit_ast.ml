@@ -181,14 +181,6 @@ let separate_deep_block_properties deep_block_items =
         } bds deep_block_items else
         explicit_error "Duplicated tag specification"
 
-      | Deep_block_zorder z ->
-        if got.id_zorder = None then
-        loop {
-          got with
-          id_zorder = Some z;
-        } bds deep_block_items else
-        explicit_error "Duplicated zorder specification"
-
       | Deep_block_binding deep_binding ->
         (* FIXME: should verify uniqueness of binding! *)
         loop got (deep_binding :: bds) deep_block_items
@@ -237,6 +229,14 @@ let separate_deep_block_properties deep_block_items =
              id_show_name = Some b;
            } bds deep_block_items else
            explicit_error "Duplicated show name specification"
+
+         | Deep_block_zorder z ->
+           if got.id_zorder = None then
+           loop {
+             got with
+             id_zorder = Some z;
+           } bds deep_block_items else
+           explicit_error "Duplicated zorder specification"
 
          | Deep_block_treat_as_atomic_unit b ->
            if got.id_treat_as_atomic_unit = None then

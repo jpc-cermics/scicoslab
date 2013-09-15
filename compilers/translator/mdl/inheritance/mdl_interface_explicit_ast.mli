@@ -33,7 +33,7 @@ type explicit_block_interface_parameters_table =
 ;;
 
 type explicit_block_interface = {
-  ebi_source_block : block_source_block;
+  ebi_source_block : block_source_block option;
   ebi_ports_description : explicit_ports_description;
   ebi_kind : explicit_block_interface_kind;
   ebi_parameters : explicit_block_interface_parameters_table;

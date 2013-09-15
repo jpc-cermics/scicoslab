@@ -241,6 +241,9 @@ let rec print_deep_block_default ppf = function
   | Mdl_deep_ast.Deep_block_show_name b ->
     Format.fprintf ppf "@[<1>%s@ " "Deep_block_show_name";
     Lib_print.print_bool ppf b; Format.fprintf ppf "%,@]"
+  | Mdl_deep_ast.Deep_block_zorder d ->
+    Format.fprintf ppf "@[<1>%s@ " "Deep_block_zorder";
+    print_deep_zorder ppf d; Format.fprintf ppf "%,@]"
   | Mdl_deep_ast.Deep_block_treat_as_atomic_unit b_o ->
     Format.fprintf ppf "@[<1>%s@ " "Deep_block_treat_as_atomic_unit";
     Lib_print.print_Option Lib_print.print_bool ppf b_o;
@@ -380,9 +383,6 @@ let rec print_deep_block_item ppf = function
   | Mdl_deep_ast.Deep_block_default d ->
     Format.fprintf ppf "@[<1>%s@ " "Deep_block_default";
     print_deep_block_default ppf d; Format.fprintf ppf "%,@]"
-  | Mdl_deep_ast.Deep_block_zorder d ->
-    Format.fprintf ppf "@[<1>%s@ " "Deep_block_zorder";
-    print_deep_zorder ppf d; Format.fprintf ppf "%,@]"
   | Mdl_deep_ast.Deep_block_binding d ->
     Format.fprintf ppf "@[<1>%s@ " "Deep_block_binding";
     print_deep_binding ppf d; Format.fprintf ppf "%,@]"
@@ -727,7 +727,7 @@ and print_deep_block_interface_parameter_type ppf = function
 let rec print_deep_block_interface_body pp_ty ppf = function
   | {
       Mdl_deep_ast.deep_block_interface_type = t;
-      Mdl_deep_ast.deep_block_interface_source_block = b;
+      Mdl_deep_ast.deep_block_interface_source_block = b_o;
       Mdl_deep_ast.deep_block_interface_ports_description = d;
       Mdl_deep_ast.deep_block_interface_parameters = d0;
     } ->
@@ -735,7 +735,8 @@ let rec print_deep_block_interface_body pp_ty ppf = function
     Format.fprintf ppf "%,@[<1>deep_block_interface_type =@ "; pp_ty ppf t;
     Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>deep_block_interface_source_block =@ ";
-    print_block_source_block ppf b; Format.fprintf ppf "%,;@]@ ";
+    Lib_print.print_Option print_block_source_block ppf b_o;
+    Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>deep_block_interface_ports_description =@ ";
     print_deep_ports_description ppf d; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>deep_block_interface_parameters =@ ";

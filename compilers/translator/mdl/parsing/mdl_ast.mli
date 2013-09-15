@@ -148,6 +148,7 @@ and block_default =
   | Block_rotation of natural
   | Block_show_name of bool
   | Block_font_and_color of font_and_color
+  | Block_zorder of zorder
 ;;
 
 type block_parameter_defaults_list = block_parameter_defaults list
@@ -337,7 +338,6 @@ and block_item =
   | Block_array of array_description
   | Block_object of object_description
   | Block_system of system_section
-  | Block_zorder of zorder
   | Block_default of block_default
   | Block_binding of binding
 
@@ -471,8 +471,8 @@ and block_interface_parameter =
 
 type block_interface = {
   block_interface_type : block_type;
-  block_interface_source_type : block_source_type;
-  block_interface_source_block : block_source_block;
+  block_interface_source_type : block_source_type option;
+  block_interface_source_block : block_source_block option;
   block_interface_ports_description : block_ports_description;
   block_interface_parameters : block_interface_parameters;
 }

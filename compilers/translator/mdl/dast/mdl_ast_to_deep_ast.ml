@@ -76,6 +76,8 @@ and deep_port_state = deep_bool_of_natural
 and deep_port_ifaction = deep_bool_of_natural
 ;;
 
+let deep_zorder z = int_of_string z;;
+
 let default_deep_ports_description nin nout = {
   port_nin = nin;
   port_nout = nout;
@@ -374,7 +376,6 @@ let deep_block_type_name blis =
     | Block_state _
     | Block_tag _
     | Block_default _
-    | Block_zorder _
     | Block_binding _ as bli ->
       loop
         ty_opt na_opt sid_opt
@@ -443,6 +444,8 @@ let deep_model_block_defaults bds =
       loop fis (Deep_block_rotation natural :: accu) bds
     | Block_show_name bool ->
       loop fis (Deep_block_show_name bool :: accu) bds
+    | Block_zorder zo ->
+      loop fis (Deep_block_zorder (deep_zorder zo) :: accu) bds
     | Block_font_and_color fc ->
       begin match fc with
       | Font_item fitem ->
@@ -465,6 +468,7 @@ let deep_block_default bl_default =
     Deep_block_orientation (deep_orientation string)
   | Block_rotation natural -> Deep_block_rotation natural
   | Block_show_name bool -> Deep_block_show_name bool
+  | Block_zorder zo -> Deep_block_zorder (deep_zorder zo)
   | Block_font_and_color fc ->
     begin match fc with
     | Font_item _ ->
@@ -473,8 +477,6 @@ let deep_block_default bl_default =
       Deep_block_font_and_color (deep_font_and_color fc)
     end
 ;;
-
-let deep_zorder z = int_of_string z;;
 
 let deep_block_items blis =
 
@@ -534,10 +536,6 @@ let deep_block_items blis =
       loop fis port_bodies
         (Deep_block_tag (deep_tag_item bl_simple_model_value) :: accu)
         blis
-    | Block_zorder z ->
-      loop fis port_bodies
-        (Deep_block_zorder (deep_zorder z) :: accu)
-        blis
     | Block_default bl_default ->
       begin match bl_default with
       | Block_font_and_color fc ->
@@ -553,7 +551,8 @@ let deep_block_items blis =
       | Block_name_placement _
       | Block_orientation _
       | Block_rotation _
-      | Block_show_name _ ->
+      | Block_show_name _
+      | Block_zorder _ ->
         loop fis port_bodies
           (Deep_block_default (deep_block_default bl_default) :: accu)
           blis
@@ -587,7 +586,6 @@ let deep_block_array_system blis =
     | Block_sid _
     | Block_state _
     | Block_tag _
-    | Block_zorder _
     | Block_default _
     | Block_binding _ as bli ->
       loop ar_opt sy_opt obj_opt (bli :: accu) blis
@@ -1365,10 +1363,15 @@ let deep_block_interface_parameter bl_ip = {
 }
 ;;
 
-let native_sub_system_src_type = "Virtual Subsystem"
-and native_s_function_src_type = "Function-Call Generator"
+let native_sub_system_src_type = Some "Virtual Subsystem"
+and native_s_function_src_type = Some "Function-Call Generator"
 (* To recognize the S-function and Sub-System simulink primitive block
    definition. *)
+;;
+
+let deep_block_interface_type ty = function
+  | None -> deep_ast_error (Printf.sprintf "no BlockSourceType for %s" ty)
+  | Some bl_src_type -> bl_src_type
 ;;
 
 let deep_block_interface {
@@ -1382,7 +1385,8 @@ let deep_block_interface {
   if bl_type = SubSystem &&
      bl_src_type <> native_sub_system_src_type then
     Deep_block_interface_subsystem {
-      deep_block_interface_type = bl_src_type;
+      deep_block_interface_type =
+        deep_block_interface_type "SubSystem" bl_src_type;
       deep_block_interface_source_block = bl_src_blk;
       deep_block_interface_ports_description =
         deep_ports_description bl_ports_desc;
@@ -1390,7 +1394,8 @@ let deep_block_interface {
     } else
   if bl_type = S_Function && bl_src_type <> native_s_function_src_type then
     Deep_block_interface_s_function {
-      deep_block_interface_type = bl_src_type;
+      deep_block_interface_type =
+        deep_block_interface_type "S-Function" bl_src_type;
       deep_block_interface_source_block = bl_src_blk;
       deep_block_interface_ports_description =
         deep_ports_description bl_ports_desc;

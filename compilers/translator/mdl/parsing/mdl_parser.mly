@@ -231,7 +231,7 @@ let make_block_interface_parameter pname ptype =
   mk_binding pname ptype
 ;;
 
-let make_block_interface_body btype bstype bsblock bports biparams = {
+let make_block_interface btype bstype bsblock bports biparams = {
   block_interface_type = btype;
   block_interface_source_type = bstype;
   block_interface_source_block = bsblock;
@@ -1083,11 +1083,20 @@ block_interface:
 
 block_interface_body:
   | block_type
-    block_source_type
-    block_source_block
+    block_source_type_opt
+    block_source_block_opt
     block_ports_description
     block_interface_parameters
-    { make_block_interface_body $1 $2 $3 $4 $5 }
+    { make_block_interface $1 $2 $3 $4 $5 }
+;
+
+block_source_type_opt:
+  | { None }
+  | block_source_type { Some $1 }
+;
+block_source_block_opt:
+  | { None }
+  | block_source_block { Some $1 }
 ;
 
 block_interface_parameters:
@@ -1147,7 +1156,6 @@ block_item:
     { Block_binding (mk_dimension_binding (Value_simple $1)) }
   | port_number
     { Block_binding (mk_port_number_binding (Value_simple $1)) }
-  | zorder { Block_zorder $1 }
   | parameter_default { Block_binding $1 }
   | block_default { Block_default $1 }
 ;

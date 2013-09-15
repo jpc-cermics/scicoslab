@@ -247,6 +247,9 @@ and print_block_default ppf = function
   | Mdl_ast.Block_font_and_color f ->
     Format.fprintf ppf "@[<1>%s@ " "Block_font_and_color";
     print_font_and_color ppf f; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Block_zorder z ->
+    Format.fprintf ppf "@[<1>%s@ " "Block_zorder"; print_zorder ppf z;
+    Format.fprintf ppf "%,@]"
 ;;
 
 let rec print_block_parameter_defaults_list ppf = function
@@ -661,9 +664,6 @@ and print_block_item ppf = function
   | Mdl_ast.Block_system s ->
     Format.fprintf ppf "@[<1>%s@ " "Block_system";
     print_system_section ppf s; Format.fprintf ppf "%,@]"
-  | Mdl_ast.Block_zorder z ->
-    Format.fprintf ppf "@[<1>%s@ " "Block_zorder"; print_zorder ppf z;
-    Format.fprintf ppf "%,@]"
   | Mdl_ast.Block_default b ->
     Format.fprintf ppf "@[<1>%s@ " "Block_default";
     print_block_default ppf b; Format.fprintf ppf "%,@]"
@@ -968,22 +968,24 @@ and print_block_interface_parameter ppf = function
 let print_block_interface ppf = function
   | {
       Mdl_ast.block_interface_type = b;
-      Mdl_ast.block_interface_source_type = b0;
-      Mdl_ast.block_interface_source_block = b1;
-      Mdl_ast.block_interface_ports_description = b2;
-      Mdl_ast.block_interface_parameters = b3;
+      Mdl_ast.block_interface_source_type = b_o;
+      Mdl_ast.block_interface_source_block = b_o0;
+      Mdl_ast.block_interface_ports_description = b0;
+      Mdl_ast.block_interface_parameters = b1;
     } ->
     Format.fprintf ppf "%,@[<1>{@,";
     Format.fprintf ppf "%,@[<1>block_interface_type =@ ";
     print_block_type ppf b; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>block_interface_source_type =@ ";
-    print_block_source_type ppf b0; Format.fprintf ppf "%,;@]@ ";
+    Lib_print.print_Option print_block_source_type ppf b_o;
+    Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>block_interface_source_block =@ ";
-    print_block_source_block ppf b1; Format.fprintf ppf "%,;@]@ ";
+    Lib_print.print_Option print_block_source_block ppf b_o0;
+    Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>block_interface_ports_description =@ ";
-    print_block_ports_description ppf b2; Format.fprintf ppf "%,;@]@ ";
+    print_block_ports_description ppf b0; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>block_interface_parameters =@ ";
-    print_block_interface_parameters ppf b3; Format.fprintf ppf "%,;@]@ ";
+    print_block_interface_parameters ppf b1; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@,}@]"
 ;;
 

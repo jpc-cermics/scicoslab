@@ -27,14 +27,15 @@ let print_explicit_block_interface_parameters_table ppf = function
 
 let print_explicit_block_interface ppf = function
   | {
-      Mdl_interface_explicit_ast.ebi_source_block = b;
+      Mdl_interface_explicit_ast.ebi_source_block = b_o;
       Mdl_interface_explicit_ast.ebi_ports_description = e;
       Mdl_interface_explicit_ast.ebi_kind = e0;
       Mdl_interface_explicit_ast.ebi_parameters = e1;
     } ->
     Format.fprintf ppf "%,@[<1>{@,";
     Format.fprintf ppf "%,@[<1>ebi_source_block =@ ";
-    print_block_source_block ppf b; Format.fprintf ppf "%,;@]@ ";
+    Lib_print.print_Option print_block_source_block ppf b_o;
+    Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>ebi_ports_description =@ ";
     print_explicit_ports_description ppf e; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>ebi_kind =@ ";
