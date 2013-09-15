@@ -277,6 +277,12 @@ simport: fatal error in block translation,
     block Mux1, with type Mux,
     block must have argument Inputs
 
+================
+AcousticNoiseCancellationDSK6713.mdl
+Parse_error after
+read token PORTNUMBER
+-> done
+
 But Inputs is an argument of all Mux1 blocks.
 ================
 
@@ -289,7 +295,8 @@ VII More development
 New block ManualSwitch.
 
 New field ZOrder for annotations and blocks.
--> Done: forget the annotation, but put it in graphics annotations.
+-> Done: forget the annotation,
+-> todo: put the annotation in graphics annotations.
 
 0) Makefile for tests of mtlb files.
 -> Jpc said: not urgent.
@@ -320,14 +327,14 @@ Fatal error: exception Sys_error("-: No such file or directory")
 5) Find out where the pervasives blocks interface file should be written to
 be found automatically by simport.
 Ideas:
-bound to installation strategy
-Executable in $(INSTALL_ROOT_DIR)/bin/simport
-Libraries (i.e. pervasives.mdli et pervasives.mdlio) dans $(INSTALL_ROOT_DIR)/lib/simport/
+- Bound to installation strategy
+- Executable in $(INSTALL_ROOT_DIR)/bin/simport
+- Libraries (i.e. pervasives.mdli et pervasives.mdlio) dans $(INSTALL_ROOT_DIR)/lib/simport/
 
-Consequence:
-we have a bin and a lib sub directory in MAIN_DIR.
-we install simport in mdl/bin/simport
-and pervasives.mdlio in mdl/lib/simport/pervasives.mdlio
+Consequences:
+- we have a bin and a lib sub directory in MAIN_DIR.
+- we install simport in mdl/bin/simport
+- pervasives.mdlio in mdl/lib/simport/pervasives.mdlio
 
 To install we simply copy directories lib et bin dans $(INSTALL_ROOT_DIR)/.
 
