@@ -325,7 +325,7 @@
     ./configuration/mdl_configuration.cmi \
     ./inheritance/mdl_basics_explicit_ast.cmi ./parsing/mdl_ast.cmi \
     ./basics/ident.cmi ./basics/hash_table.cmi
-./inheritance/mdl_interface_to_explicit_ast.cmi : \
+./inheritance/mdl_interface_to_explicit_ast.cmi : ./basics/path.cmi \
     ./inheritance/mdl_interface_explicit_ast.cmi \
     ./inheritance/mdl_explicit_ast.cmi ./dast/mdl_deep_ast.cmi
 ./inheritance/mdl_implementation_explicit_ast.cmi : ./dast/mdl_deep_ast.cmi \
@@ -347,16 +347,16 @@
     ./dast/mdl_deep_ast.cmi ./parsing/mdl_block_types_print.cmx \
     ./inheritance/mdl_basics_explicit_ast.cmi \
     ./inheritance/mdl_basics_to_explicit_ast.cmi
-./inheritance/mdl_interface_to_explicit_ast.cmo : ./configuration/say.cmi \
-    ./basics/path.cmi ./dast/mdl_to_deep_ast.cmi \
+./inheritance/mdl_interface_to_explicit_ast.cmo : ./basics/umarshal.cmi \
+    ./configuration/say.cmi ./basics/path.cmi ./dast/mdl_to_deep_ast.cmi \
     ./inheritance/mdl_interface_explicit_ast.cmi \
     ./inheritance/mdl_explicit_ast.cmi ./dast/mdl_deep_ast.cmi \
     ./inheritance/mdl_basics_to_explicit_ast.cmi \
     ./inheritance/mdl_basics_explicit_ast.cmi \
     ./configuration/configuration.cmi ./basics/binding.cmi \
     ./inheritance/mdl_interface_to_explicit_ast.cmi
-./inheritance/mdl_interface_to_explicit_ast.cmx : ./configuration/say.cmx \
-    ./basics/path.cmx ./dast/mdl_to_deep_ast.cmx \
+./inheritance/mdl_interface_to_explicit_ast.cmx : ./basics/umarshal.cmx \
+    ./configuration/say.cmx ./basics/path.cmx ./dast/mdl_to_deep_ast.cmx \
     ./inheritance/mdl_interface_explicit_ast.cmi \
     ./inheritance/mdl_explicit_ast.cmi ./dast/mdl_deep_ast.cmi \
     ./inheritance/mdl_basics_to_explicit_ast.cmx \
@@ -1002,15 +1002,16 @@
     ./inheritance/mdl_basics_explicit_ast.cmi ./translation/instructions.cmi \
     ./translation/genr_utils.cmx ./genr_block/genr_utilities.cmx \
     ./translation/genr_block.cmx
-./compiler/mdl_compile.cmi : ./basics/path.cmi \
-    ./inheritance/mdl_explicit_ast.cmi
+./compiler/mdl_compile.cmi : ./basics/path.cmi
 ./compiler/mdl_compile.cmo : ./basics/umarshal.cmi ./configuration/say.cmi \
-    ./inheritance/mdl_to_explicit_ast.cmi ./translation/mdl_to_code.cmi \
+    ./translation/mdl_to_code.cmi \
+    ./inheritance/mdl_interface_to_explicit_ast.cmi \
     ./embedded/mbd_to_target.cmi ./matlab/translating/m_to_target.cmi \
     ./configuration/configuration.cmi ./translation/code_to_target.cmi \
     ./compiler/mdl_compile.cmi
 ./compiler/mdl_compile.cmx : ./basics/umarshal.cmx ./configuration/say.cmx \
-    ./inheritance/mdl_to_explicit_ast.cmx ./translation/mdl_to_code.cmx \
+    ./translation/mdl_to_code.cmx \
+    ./inheritance/mdl_interface_to_explicit_ast.cmx \
     ./embedded/mbd_to_target.cmx ./matlab/translating/m_to_target.cmx \
     ./configuration/configuration.cmx ./translation/code_to_target.cmx \
     ./compiler/mdl_compile.cmi
