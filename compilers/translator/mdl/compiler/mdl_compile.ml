@@ -14,21 +14,15 @@
 
 (* $Id$ *)
 
-(** From MDL interface file to compiled interface file. *)
-
-let read_mdl_interface_marshaled_file, write_mdl_interface_marshaled_file =
-  Umarshal.read_write_file ()
-;;
-
 let read_mdl_implementation_marshaled_file, write_mdl_implementation_marshaled_file =
   Umarshal.read_write_file ()
 ;;
 
 (** From MDL interface file to compiled interface file. *)
 let compile_mdl_interface fname =
-  let tbl = Mdl_to_explicit_ast.read_mdl_file fname in
+  let intf = Mdl_interface_to_explicit_ast.load_mdl_interface_source_file fname in
   let cfname = Configuration.mdl_interface_marshaled_file_name fname in
-  write_mdl_interface_marshaled_file cfname tbl
+  Mdl_interface_to_explicit_ast.write_mdl_interface_marshaled_file cfname intf
 ;;
 
 (** From MDL implementation file to compiled implementation file. *)

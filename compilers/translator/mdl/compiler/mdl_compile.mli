@@ -16,25 +16,6 @@
 
 (** From MDL interface/implementation file to compiled interface file. *)
 
-val read_mdl_interface_marshaled_file : Path.file_name ->
-  Mdl_explicit_ast.explicit_mdl_file
-;;
-
-val write_mdl_interface_marshaled_file : Path.file_name ->
-  Mdl_explicit_ast.explicit_mdl_file -> unit
-;;
-(** Reading/writing MDL compiled interface file. *)
-
-(*val read_mdl_implementation_marshaled_file : Path.file_name ->
-  Mdl_explicit_ast.explicit_mdl_file
-;;
-
-val write_mdl_implementation_marshaled_file : Path.file_name ->
-  Mdl_explicit_ast.explicit_mdl_file -> unit
-;;
-(** Reading/writing MDL (pre)compiled implementation file. *)
-*)
-
 val translate_mdl_implementation_marshaled_file : Path.file_name -> unit
 ;;
 (** From MDL implementation (pre)compiled file to target language compiled

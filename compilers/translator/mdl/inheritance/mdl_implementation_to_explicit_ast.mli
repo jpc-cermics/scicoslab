@@ -20,6 +20,16 @@ val implementation_to_explicit_ast :
   Mdl_explicit_ast.explicit_mdl_file
 ;;
 
+(*val read_mdl_implementation_marshaled_file : Path.file_name ->
+  Mdl_explicit_ast.explicit_mdl_file
+;;
+
+val write_mdl_implementation_marshaled_file : Path.file_name ->
+  Mdl_explicit_ast.explicit_mdl_file -> unit
+;;
+(** Reading/writing MDL (pre)compiled implementation file. *)
+*)
+
 (*
  Local Variables:
   compile-command: "cd ..; make"
