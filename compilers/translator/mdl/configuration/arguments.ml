@@ -28,16 +28,31 @@ let print_version () =
   let soft = Configuration.get_software_name ()
   and version = Configuration.get_interface_version () in
   Printf.eprintf "%s, version %s\n"
-    soft version
+    soft version;
+  exit 0;
 ;;
 
 let print_interface_version () =
-  Printf.eprintf "%s\n" (Configuration.get_interface_version ())
+  Printf.eprintf "%s\n" (Configuration.get_interface_version ());
+  exit 0;
 ;;
 
 let set_general_debug () =
   Configuration.set_debug ();
   Configuration.set_parsing_debug ();
+;;
+
+let executable_file = Sys.argv.(0);;
+let which_dir = Filename.dirname executable_file;;
+let install_root_dir = Filename.concat which_dir Filename.parent_dir_name;;
+
+let print_which () =
+  Printf.eprintf "%s\n" which_dir;
+  exit 0;
+;;
+let print_where () =
+  Printf.eprintf "%s\n" (Filename.concat install_root_dir "lib");
+  exit 0;
 ;;
 
 let parse_args () =
@@ -84,7 +99,7 @@ let parse_args () =
     ("-ccf", Arg.String Configuration.set_companion_source_file,
      ": set the MatLab companion source file");
     ("-ocf", Arg.String Configuration.set_companion_target_file,
-     ": set the Matlab companion target file");
+     ": set the Matlab companion translated file");
     ("-v", Arg.Unit Configuration.set_verbose,
      ": set the verbose mode");
     ("-no-warnings", Arg.Unit Configuration.set_no_warnings,
@@ -95,6 +110,12 @@ let parse_args () =
      ":\
    \n   print the version of model interfaces compatible with\
    \n   this version of simport");
+    ("-where", Arg.Unit print_where,
+     ":\
+   \n   print absolute directory of simport library.");
+    ("-which", Arg.Unit print_which,
+     ":\
+   \n   print absolute directory of simport executable.");
   ]
   Configuration.set_source_file
   (get_usage ())
