@@ -734,7 +734,6 @@ Block {
 
 Block {
   BlockType Derivative
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   LinearizePole : string
@@ -743,7 +742,6 @@ Block {
 
 Block {
   BlockType Integrator
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   ExternalReset : enum
@@ -763,7 +761,6 @@ Block {
 
 Block {
   BlockType StateSpace
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   A : string
@@ -778,7 +775,6 @@ Block {
 
 Block {
   BlockType TransferFcn
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   Numerator : string
@@ -790,7 +786,6 @@ Block {
 
 Block {
   BlockType TransportDelay
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   DelayTime : string
@@ -804,7 +799,6 @@ Block {
 
 Block {
   BlockType VariableTransportDelay
-  SourceType Simulink
   Ports [2,1]
   BlockInterfaceParameters {
   VariableDelayType : enum
@@ -822,7 +816,6 @@ Block {
 
 Block {
   BlockType ZeroPole
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   Zeros : string
@@ -835,7 +828,6 @@ Block {
 
 Block {
   BlockType Backlash
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   BacklashWidth : string
@@ -857,7 +849,6 @@ Block {
 
 Block {
   BlockType DeadZone
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   LowerValue : string
@@ -879,7 +870,6 @@ Block {
 
 Block {
   BlockType HitCross
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   HitCrossingOffset : string
@@ -892,7 +882,6 @@ Block {
 
 Block {
   BlockType Quantizer
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   QuantizationInterval : string
@@ -903,7 +892,6 @@ Block {
 
 Block {
   BlockType RateLimiter
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   RisingSlewLimit : string
@@ -924,7 +912,6 @@ Block {
 
 Block {
   BlockType Relay
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   OnSwitchValue : string
@@ -941,7 +928,6 @@ Block {
 
 Block {
   BlockType Saturate
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   UpperLimit : string
@@ -1003,7 +989,6 @@ Block {
 
 Block {
   BlockType DiscreteTransferFcn
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   Numerator : string
@@ -1018,7 +1003,6 @@ Block {
 
 Block {
   BlockType DiscreteZeroPole
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   Zeros : string
@@ -1053,7 +1037,6 @@ Block {
 
 Block {
   BlockType DiscreteFir
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   CoefSource : enum
@@ -1081,7 +1064,6 @@ Block {
 
 Block {
   BlockType DiscreteFilter
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   Numerator : string
@@ -1096,7 +1078,6 @@ Block {
 
 Block {
   BlockType DiscreteStateSpace
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   A : string
@@ -1114,7 +1095,6 @@ Block {
 
 Block {
   BlockType DiscreteIntegrator
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   IntegratorMethod : enum
@@ -1165,7 +1145,6 @@ Block {
 
 Block {
   BlockType Memory
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   X0 : string
@@ -1231,7 +1210,6 @@ Block {
 }
 Block {
   BlockType UnitDelay
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   X0 : string
@@ -1245,7 +1223,6 @@ Block {
 
 Block {
   BlockType ZeroOrderHold
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   SampleTime : string
@@ -1285,7 +1262,6 @@ Block {
 
 Block {
   BlockType CombinatorialLogic
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   TruthTable : string
@@ -1342,6 +1318,7 @@ Block {
   vinit : string
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Detect Fall Negative"
@@ -1350,6 +1327,7 @@ Block {
   vinit : string
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Detect Fall Nonpositive"
@@ -1358,6 +1336,7 @@ Block {
   vinit : string
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Detect Rise Nonnegative"
@@ -1366,6 +1345,7 @@ Block {
   vinit : string
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Detect Rise Positive"
@@ -1374,6 +1354,7 @@ Block {
   vinit : string
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Extract Bits"
@@ -1385,6 +1366,7 @@ Block {
   outScalingMode : enum
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Interval Test"
@@ -1397,6 +1379,7 @@ Block {
   LogicOutDataTypeMode : enum
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Interval Test Dynamic"
@@ -1407,9 +1390,9 @@ Block {
   LogicOutDataTypeMode : enum
  }
 }
+
 Block {
   BlockType Logic
-  SourceType Simulink
   Ports [2,1]
   BlockInterfaceParameters {
   Operator : enum
@@ -1420,9 +1403,9 @@ Block {
   SampleTime : string
  }
 }
+
 Block {
   BlockType RelationalOperator
-  SourceType Simulink
   Ports [2,1]
   BlockInterfaceParameters {
   Operator : enum
@@ -1432,6 +1415,7 @@ Block {
   SampleTime : string
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Shift Arithmetic"
@@ -1441,6 +1425,7 @@ Block {
   nBinPtShiftRight : string
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Sine and Cosine"
@@ -1451,6 +1436,7 @@ Block {
   OutputWordLength : string
  }
 }
+
 Block {
   BlockType "S-Function"
   SourceType "LookupNDDirect"
@@ -1465,9 +1451,9 @@ Block {
   samptime : string
  }
 }
+
 Block {
   BlockType "Interpolation_n-D"
-  SourceType Simulink
   Ports [4,1]
   BlockInterfaceParameters {
   NumberOfTableDimensions : string
@@ -1486,6 +1472,7 @@ Block {
   SampleTime : string
  }
 }
+
 Block {
   BlockType "S-Function"
   SourceType "Lookup Table Dynamic"
@@ -1501,9 +1488,9 @@ Block {
   DoSatur : boolean
  }
 }
+
 Block {
   BlockType Lookup2D
-  SourceType Simulink
   Ports [2,1]
   BlockInterfaceParameters {
   RowIndex : string
@@ -1520,9 +1507,9 @@ Block {
   SampleTime : string
  }
 }
+
 Block {
   BlockType "Lookup_n-D"
-  SourceType Simulink
   Ports [2,1]
   BlockInterfaceParameters {
   NumberOfTableDimensions : string
@@ -1574,9 +1561,9 @@ Block {
   FractionDataTypeStr : string
  }
 }
+
 Block {
   BlockType Lookup
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   InputValues : string
@@ -1591,9 +1578,9 @@ Block {
   SampleTime : string
  }
 }
+
 Block {
   BlockType PreLookup
-  SourceType Simulink
   Ports [1,2]
   BlockInterfaceParameters {
   BreakpointsData : string
@@ -1610,6 +1597,7 @@ Block {
   RndMeth : enum
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Sine and Cosine"
@@ -1620,9 +1608,9 @@ Block {
   OutputWordLength : string
  }
 }
+
 Block {
   BlockType Abs
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   ZeroCross : boolean
@@ -1634,6 +1622,7 @@ Block {
   SaturateOnIntegerOverflow : boolean
  }
 }
+
 Block {
   BlockType Sum
   Ports [2,1]
@@ -1653,6 +1642,7 @@ Block {
   SampleTime : string
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Algebraic Constraint"
@@ -1661,9 +1651,9 @@ Block {
   z0 : string
  }
 }
+
 Block {
   BlockType Assignment
-  SourceType Simulink
   Ports [2,1]
   BlockInterfaceParameters {
   NumberOfDimensions : string
@@ -1679,36 +1669,36 @@ Block {
   OutputSizes : string
  }
 }
+
 Block {
   BlockType Bias
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   Bias : string
   SaturateOnIntegerOverflow : boolean
  }
 }
+
 Block {
   BlockType ComplexToMagnitudeAngle
-  SourceType Simulink
   Ports [1,2]
   BlockInterfaceParameters {
   Output : enum
   SampleTime : string
  }
 }
+
 Block {
   BlockType ComplexToRealImag
-  SourceType Simulink
   Ports [1,2]
   BlockInterfaceParameters {
   Output : enum
   SampleTime : string
  }
 }
+
 Block {
   BlockType Product
-  SourceType Simulink
   Ports [2,1]
   BlockInterfaceParameters {
   Inputs : string
@@ -1725,6 +1715,7 @@ Block {
   SampleTime : string
  }
 }
+
 Block {
   BlockType "S-Function"
   SourceType "Dot Product"
@@ -1740,9 +1731,9 @@ Block {
   DoSatur : boolean
  }
 }
+
 Block {
   BlockType DotProduct
-  SourceType Simulink
   Ports [2,1]
   BlockInterfaceParameters {
   SampleTime : string
@@ -1755,9 +1746,9 @@ Block {
   SaturateOnIntegerOverflow : boolean
  }
 }
+
 Block {
   BlockType Gain
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   Gain : string
@@ -1774,9 +1765,9 @@ Block {
   SampleTime : string
  }
 }
+
 Block {
   BlockType MagnitudeAngleToComplex
-  SourceType Simulink
   Ports [2,1]
   BlockInterfaceParameters {
   Input : enum
@@ -1784,9 +1775,9 @@ Block {
   SampleTime : string
  }
 }
+
 Block {
   BlockType Math
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   Operator : enum
@@ -1800,9 +1791,9 @@ Block {
   SaturateOnIntegerOverflow : boolean
  }
 }
+
 Block {
   BlockType Concatenate
-  SourceType Simulink
   Ports [2,1]
   BlockInterfaceParameters {
   NumInputs : string
@@ -1810,9 +1801,9 @@ Block {
   ConcatenateDimension : string
  }
 }
+
 Block {
   BlockType MinMax
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   Function : enum
@@ -1828,6 +1819,7 @@ Block {
   SampleTime : string
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "MinMax Running Resettable"
@@ -1837,25 +1829,25 @@ Block {
   vinit : string
  }
 }
+
 Block {
   BlockType PermuteDimensions
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   Order : string
  }
 }
+
 Block {
   BlockType Polyval
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   Coefs : string
  }
 }
+
 Block {
   BlockType Product
-  SourceType Simulink
   Ports [2,1]
   BlockInterfaceParameters {
   Inputs : string
@@ -1872,9 +1864,9 @@ Block {
   SampleTime : string
  }
 }
+
 Block {
   BlockType Product
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   Inputs : string
@@ -1891,9 +1883,9 @@ Block {
   SampleTime : string
  }
 }
+
 Block {
   BlockType RealImagToComplex
-  SourceType Simulink
   Ports [2,1]
   BlockInterfaceParameters {
   Input : enum
@@ -1901,36 +1893,36 @@ Block {
   SampleTime : string
  }
 }
+
 Block {
   BlockType Reshape
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   OutputDimensionality : enum
   OutputDimensions : string
  }
 }
+
 Block {
   BlockType Rounding
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   Operator : enum
   SampleTime : string
  }
 }
+
 Block {
   BlockType Signum
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   ZeroCross : boolean
   SampleTime : string
  }
 }
+
 Block {
   BlockType Sin
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   SineType : enum
@@ -1945,6 +1937,7 @@ Block {
   VectorParams1D : boolean
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Slider Gain"
@@ -1955,16 +1948,16 @@ Block {
   high : string
  }
 }
+
 Block {
   BlockType Squeeze
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
  }
 }
+
 Block {
   BlockType Trigonometry
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   Operator : enum
@@ -1972,6 +1965,7 @@ Block {
   SampleTime : string
  }
 }
+
 Block {
   BlockType "S-Function"
   SourceType "Unary Minus"
@@ -1980,9 +1974,9 @@ Block {
   DoSatur : boolean
  }
 }
+
 Block {
   BlockType Concatenate
-  SourceType Simulink
   Ports [2,1]
   BlockInterfaceParameters {
   NumInputs : string
@@ -1990,6 +1984,7 @@ Block {
   ConcatenateDimension : string
  }
 }
+
 Block {
   BlockType "S-Function"
   SourceType "Sample Time Math"
@@ -2003,9 +1998,9 @@ Block {
   DoSatur : boolean
  }
 }
+
 Block {
   BlockType Inport
-  SourceType Simulink
   Ports [0,1]
   BlockInterfaceParameters {
   Port : string
@@ -2025,9 +2020,9 @@ Block {
   Interpolate : boolean
  }
 }
+
 Block {
   BlockType EnablePort
-  SourceType Simulink
   Ports []
   BlockInterfaceParameters {
   StatesWhenEnabling : enum
@@ -2035,9 +2030,9 @@ Block {
   ZeroCross : boolean
  }
 }
+
 Block {
   BlockType TriggerPort
-  SourceType Simulink
   Ports []
   BlockInterfaceParameters {
   TriggerType : enum
@@ -2049,6 +2044,7 @@ Block {
   ZeroCross : boolean
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Atomic Subsystem"
@@ -2056,6 +2052,7 @@ Block {
   BlockInterfaceParameters {
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Code Reuse Subsystem"
@@ -2063,6 +2060,7 @@ Block {
   BlockInterfaceParameters {
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Enabled Subsystem"
@@ -2070,6 +2068,7 @@ Block {
   BlockInterfaceParameters {
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Enabled And Triggered Subsystem"
@@ -2077,6 +2076,7 @@ Block {
   BlockInterfaceParameters {
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "For Iterator Subsystem"
@@ -2084,6 +2084,7 @@ Block {
   BlockInterfaceParameters {
  }
 }
+
 Block {
   BlockType "S-Function"
   SourceType "Function-Call Generator"
@@ -2093,6 +2094,7 @@ Block {
   numberOfIterations : string
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Function-Call Subsystem"
@@ -2100,9 +2102,9 @@ Block {
   BlockInterfaceParameters {
  }
 }
+
 Block {
   BlockType If
-  SourceType Simulink
   Ports [1,2]
   BlockInterfaceParameters {
   NumInputs : string
@@ -2113,6 +2115,7 @@ Block {
   SampleTime : string
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "If Action Subsystem"
@@ -2120,9 +2123,9 @@ Block {
   BlockInterfaceParameters {
  }
 }
+
 Block {
   BlockType ModelReference
-  SourceType Simulink
   Ports []
   BlockInterfaceParameters {
   ModelName : string
@@ -2131,6 +2134,7 @@ Block {
   SimulationMode : enum
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Virtual Subsystem"
@@ -2138,6 +2142,7 @@ Block {
   BlockInterfaceParameters {
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Subsystem Examples"
@@ -2145,9 +2150,9 @@ Block {
   BlockInterfaceParameters {
  }
 }
+
 Block {
   BlockType SwitchCase
-  SourceType Simulink
   Ports [1,2]
   BlockInterfaceParameters {
   CaseConditions : string
@@ -2156,6 +2161,7 @@ Block {
   SampleTime : string
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Switch Case Action Subsystem"
@@ -2163,6 +2169,7 @@ Block {
   BlockInterfaceParameters {
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Triggered Subsystem"
@@ -2170,6 +2177,7 @@ Block {
   BlockInterfaceParameters {
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "While Iterator Subsystem"
@@ -2177,9 +2185,9 @@ Block {
   BlockInterfaceParameters {
  }
 }
+
 Block {
   BlockType Outport
-  SourceType Simulink
   Ports [1]
   BlockInterfaceParameters {
   Port : string
@@ -2198,27 +2206,27 @@ Block {
   InitialOutput : string
  }
 }
+
 Block {
   BlockType BusAssignment
-  SourceType Simulink
   Ports [2,1]
   BlockInterfaceParameters {
   AssignedSignals : string
   InputSignals : "matrix"
  }
 }
+
 Block {
   BlockType BusCreator
-  SourceType Simulink
   Ports [2,1]
   BlockInterfaceParameters {
   Inputs : string
   DisplayOption : enum
  }
 }
+
 Block {
   BlockType BusSelector
-  SourceType Simulink
   Ports [1,2]
   BlockInterfaceParameters {
   OutputSignals : string
@@ -2226,9 +2234,9 @@ Block {
   InputSignals : "matrix"
  }
 }
+
 Block {
   BlockType DataStoreMemory
-  SourceType Simulink
   Ports []
   BlockInterfaceParameters {
   DataStoreName : string
@@ -2247,27 +2255,27 @@ Block {
   SignalType : enum
  }
 }
+
 Block {
   BlockType DataStoreRead
-  SourceType Simulink
   Ports [0,1]
   BlockInterfaceParameters {
   DataStoreName : string
   SampleTime : string
  }
 }
+
 Block {
   BlockType DataStoreWrite
-  SourceType Simulink
   Ports [1]
   BlockInterfaceParameters {
   DataStoreName : string
   SampleTime : string
  }
 }
+
 Block {
   BlockType Demux
-  SourceType Simulink
   Ports [1,2]
   BlockInterfaceParameters {
   Outputs : string
@@ -2275,6 +2283,7 @@ Block {
   BusSelectionMode : boolean
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Environment Controller"
@@ -2282,18 +2291,18 @@ Block {
   BlockInterfaceParameters {
  }
 }
+
 Block {
   BlockType From
-  SourceType Simulink
   Ports [0,1]
   BlockInterfaceParameters {
   GotoTag : string
   IconDisplay : enum
  }
 }
+
 Block {
   BlockType Goto
-  SourceType Simulink
   Ports [1]
   BlockInterfaceParameters {
   GotoTag : string
@@ -2301,17 +2310,17 @@ Block {
   TagVisibility : enum
  }
 }
+
 Block {
   BlockType GotoTagVisibility
-  SourceType Simulink
   Ports []
   BlockInterfaceParameters {
   GotoTag : string
  }
 }
+
 Block {
   BlockType MultiPortSwitch
-  SourceType Simulink
   Ports [2,1]
   BlockInterfaceParameters {
   Inputs : string
@@ -2326,6 +2335,7 @@ Block {
   SampleTime : string
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Manual Switch"
@@ -2336,9 +2346,9 @@ Block {
   varsize : boolean
  }
 }
+
 Block {
   BlockType Merge
-  SourceType Simulink
   Ports [2,1]
   BlockInterfaceParameters {
   Inputs : string
@@ -2347,9 +2357,9 @@ Block {
   InputPortOffsets : string
  }
 }
+
 Block {
   BlockType MultiPortSwitch
-  SourceType Simulink
   Ports [4,1]
   BlockInterfaceParameters {
   Inputs : string
@@ -2364,18 +2374,18 @@ Block {
   SampleTime : string
  }
 }
+
 Block {
   BlockType Mux
-  SourceType Simulink
   Ports [2,1]
   BlockInterfaceParameters {
   Inputs : string
   DisplayOption : enum
  }
 }
+
 Block {
   BlockType Selector
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   NumberOfDimensions : string
@@ -2390,9 +2400,9 @@ Block {
   OutputSizes : string
  }
 }
+
 Block {
   BlockType Switch
-  SourceType Simulink
   Ports [3,1]
   BlockInterfaceParameters {
   Criteria : enum
@@ -2408,13 +2418,14 @@ Block {
   SampleTime : string
  }
 }
+
 Block {
   BlockType BusToVector
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Conversion Inherited"
@@ -2425,6 +2436,7 @@ Block {
   DoSatur : boolean
  }
 }
+
 Block {
   BlockType "S-Function"
   SourceType "Data Type Duplicate"
@@ -2433,6 +2445,7 @@ Block {
   NumInputPorts : string
  }
 }
+
 Block {
   BlockType "S-Function"
   SourceType "Data Type Propagation"
@@ -2458,6 +2471,7 @@ Block {
   BiasAdd : string
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Data Type Propagation Examples"
@@ -2465,6 +2479,7 @@ Block {
   BlockInterfaceParameters {
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Scaling Strip"
@@ -2472,9 +2487,9 @@ Block {
   BlockInterfaceParameters {
  }
 }
+
 Block {
   BlockType DataTypeConversion
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   OutMin : string
@@ -2487,18 +2502,18 @@ Block {
   SampleTime : string
  }
 }
+
 Block {
   BlockType InitialCondition
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   Value : string
   SampleTime : string
  }
 }
+
 Block {
   BlockType Probe
-  SourceType Simulink
   Ports [1,5]
   BlockInterfaceParameters {
   ProbeWidth : boolean
@@ -2513,9 +2528,9 @@ Block {
   ProbeFrameDataType : enum
  }
 }
+
 Block {
   BlockType RateTransition
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   Integrity : boolean
@@ -2526,18 +2541,18 @@ Block {
   OutPortSampleTime : string
  }
 }
+
 Block {
   BlockType SignalConversion
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   ConversionOutput : enum
   OverrideOpt : boolean
  }
 }
+
 Block {
   BlockType SignalSpecification
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   Dimensions : string
@@ -2549,6 +2564,7 @@ Block {
   SamplingMode : enum
  }
 }
+
 Block {
   BlockType "S-Function"
   SourceType "Sample Time Math"
@@ -2562,18 +2578,18 @@ Block {
   DoSatur : boolean
  }
 }
+
 Block {
   BlockType Width
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   OutDataTypeMode : enum
   DataType : enum
  }
 }
+
 Block {
   BlockType Display
-  SourceType Simulink
   Ports [1]
   BlockInterfaceParameters {
   Format : enum
@@ -2581,9 +2597,9 @@ Block {
   Floating : boolean
  }
 }
+
 Block {
   BlockType Scope
-  SourceType Simulink
   Ports []
   BlockInterfaceParameters {
   Location : "rectangle"
@@ -2606,9 +2622,9 @@ Block {
   SampleTime : string
  }
 }
+
 Block {
   BlockType Scope
-  SourceType Simulink
   Ports [1]
   BlockInterfaceParameters {
   Location : "rectangle"
@@ -2631,23 +2647,23 @@ Block {
   SampleTime : string
  }
 }
+
 Block {
   BlockType Stop
-  SourceType Simulink
   Ports [1]
   BlockInterfaceParameters {
  }
 }
+
 Block {
   BlockType Terminator
-  SourceType Simulink
   Ports [1]
   BlockInterfaceParameters {
  }
 }
+
 Block {
   BlockType ToFile
-  SourceType Simulink
   Ports [1]
   BlockInterfaceParameters {
   Filename : string
@@ -2656,9 +2672,9 @@ Block {
   SampleTime : string
  }
 }
+
 Block {
   BlockType ToWorkspace
-  SourceType Simulink
   Ports [1]
   BlockInterfaceParameters {
   VariableName : string
@@ -2669,6 +2685,7 @@ Block {
   FixptAsFi : boolean
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "XY scope."
@@ -2681,9 +2698,9 @@ Block {
   st : string
  }
 }
+
 Block {
   BlockType Outport
-  SourceType Simulink
   Ports [1]
   BlockInterfaceParameters {
   Port : string
@@ -2702,9 +2719,9 @@ Block {
   InitialOutput : string
  }
 }
+
 Block {
   BlockType Inport
-  SourceType Simulink
   Ports [0,1]
   BlockInterfaceParameters {
   Port : string
@@ -2724,6 +2741,7 @@ Block {
   Interpolate : boolean
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Band-Limited White Noise."
@@ -2735,6 +2753,7 @@ Block {
   VectorParams1D : boolean
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "chirp"
@@ -2746,6 +2765,7 @@ Block {
   VectorParams1D : boolean
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Counter Free-Running"
@@ -2755,6 +2775,7 @@ Block {
   tsamp : string
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Counter Limited"
@@ -2764,25 +2785,25 @@ Block {
   tsamp : string
  }
 }
+
 Block {
   BlockType FromFile
-  SourceType Simulink
   Ports [0,1]
   BlockInterfaceParameters {
   FileName : string
   SampleTime : string
  }
 }
+
 Block {
   BlockType Ground
-  SourceType Simulink
   Ports [0,1]
   BlockInterfaceParameters {
  }
 }
+
 Block {
   BlockType DiscretePulseGenerator
-  SourceType Simulink
   Ports [0,1]
   BlockInterfaceParameters {
   PulseType : enum
@@ -2795,6 +2816,7 @@ Block {
   VectorParams1D : boolean
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Ramp"
@@ -2806,9 +2828,9 @@ Block {
   VectorParams1D : boolean
  }
 }
+
 Block {
   BlockType RandomNumber
-  SourceType Simulink
   Ports [0,1]
   BlockInterfaceParameters {
   Mean : string
@@ -2818,6 +2840,7 @@ Block {
   VectorParams1D : boolean
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Repeating table"
@@ -2827,6 +2850,7 @@ Block {
   rep_seq_y : string
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Repeating Sequence Interpolated"
@@ -2845,6 +2869,7 @@ Block {
   LockScale : boolean
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Repeating Sequence Stair"
@@ -2862,9 +2887,9 @@ Block {
   LockScale : boolean
  }
 }
+
 Block {
   BlockType SignalGenerator
-  SourceType Simulink
   Ports [0,1]
   BlockInterfaceParameters {
   WaveForm : enum
@@ -2875,6 +2900,7 @@ Block {
   VectorParams1D : boolean
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Sigbuilder block"
@@ -2882,9 +2908,9 @@ Block {
   BlockInterfaceParameters {
  }
 }
+
 Block {
   BlockType Sin
-  SourceType Simulink
   Ports [0,1]
   BlockInterfaceParameters {
   SineType : enum
@@ -2899,9 +2925,9 @@ Block {
   VectorParams1D : boolean
  }
 }
+
 Block {
   BlockType Step
-  SourceType Simulink
   Ports [0,1]
   BlockInterfaceParameters {
   Time : string
@@ -2912,9 +2938,9 @@ Block {
   ZeroCross : boolean
  }
 }
+
 Block {
   BlockType UniformRandomNumber
-  SourceType Simulink
   Ports [0,1]
   BlockInterfaceParameters {
   Minimum : string
@@ -2924,6 +2950,7 @@ Block {
   VectorParams1D : boolean
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Stateflow"
@@ -2931,27 +2958,27 @@ Block {
   BlockInterfaceParameters {
  }
 }
+
 Block {
   BlockType Fcn
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   Expr : string
   SampleTime : string
  }
 }
+
 Block {
   BlockType "M-S-Function"
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   FunctionName : string
   Parameters : string
  }
 }
+
 Block {
   BlockType MATLABFcn
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   MATLABFcn : string
@@ -2961,9 +2988,9 @@ Block {
   SampleTime : string
  }
 }
+
 Block {
   BlockType "S-Function"
-  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   FunctionName : string
@@ -2971,6 +2998,7 @@ Block {
   SFunctionModules : string
  }
 }
+
 Block {
   BlockType "S-Function"
   SourceType "S-Function Builder"
@@ -2978,6 +3006,7 @@ Block {
   BlockInterfaceParameters {
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "S-Function Examples"
@@ -2985,9 +3014,9 @@ Block {
   BlockInterfaceParameters {
  }
 }
+
 Block {
   BlockType Assertion
-  SourceType Simulink
   Ports [1]
   BlockInterfaceParameters {
   Enabled : boolean
@@ -2996,6 +3025,7 @@ Block {
   SampleTime : string
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Checks_Gradient"
@@ -3009,6 +3039,7 @@ Block {
   icon : enum
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Checks_DGap"
@@ -3021,6 +3052,7 @@ Block {
   icon : enum
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Checks_DRange"
@@ -3033,6 +3065,7 @@ Block {
   icon : enum
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Checks_SGap"
@@ -3049,6 +3082,7 @@ Block {
   icon : enum
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Checks_SRange"
@@ -3065,6 +3099,7 @@ Block {
   icon : enum
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Checks_DMin"
@@ -3077,6 +3112,7 @@ Block {
   icon : enum
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Checks_DMax"
@@ -3089,6 +3125,7 @@ Block {
   icon : enum
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Checks_Resolution"
@@ -3101,6 +3138,7 @@ Block {
   export : boolean
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Checks_SMin"
@@ -3115,6 +3153,7 @@ Block {
   icon : enum
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Checks_SMax"
@@ -3129,6 +3168,7 @@ Block {
   icon : enum
  }
 }
+
 Block {
   BlockType "S-Function"
   SourceType "Constant Ramp"
@@ -3148,6 +3188,7 @@ Block {
   numFracBits : string
  }
 }
+
 Block {
   BlockType "S-Function"
   SourceType "Convolution"
@@ -3170,6 +3211,7 @@ Block {
   LockScale : boolean
  }
 }
+
 Block {
   BlockType "S-Function"
   SourceType "Delay"
@@ -3184,6 +3226,7 @@ Block {
   reset_popup : enum
  }
 }
+
 Block {
   BlockType "S-Function"
   SourceType "Downsample"
@@ -3196,6 +3239,7 @@ Block {
   fmode : enum
  }
 }
+
 Block {
   BlockType "S-Function"
   SourceType "Interpolation"
@@ -3210,6 +3254,7 @@ Block {
   InvalidMode : enum
  }
 }
+
 Block {
   BlockType "S-Function"
   SourceType "NCO"
@@ -3235,6 +3280,7 @@ Block {
   SamplesPerFrame : string
  }
 }
+
 Block {
   BlockType "S-Function"
   SourceType "Offset"
@@ -3247,6 +3293,7 @@ Block {
   actionOutRange : enum
  }
 }
+
 Block {
   BlockType "S-Function"
   SourceType "Pad"
@@ -3281,6 +3328,7 @@ Block {
   wrap_flag : enum
  }
 }
+
 Block {
   BlockType "S-Function"
   SourceType "Peak Finder"
@@ -3298,6 +3346,7 @@ Block {
   overflowMode : boolean
  }
 }
+
 Block {
   BlockType "S-Function"
   SourceType "Repeat"
@@ -3308,6 +3357,7 @@ Block {
   mode : enum
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Sample and Hold"
@@ -3318,6 +3368,7 @@ Block {
   latchinput : boolean
  }
 }
+
 Block {
   BlockType SubSystem
   SourceType "Triggered Signal From Workspace"
@@ -3330,6 +3381,7 @@ Block {
   OutputAfterFinalValue : enum
  }
 }
+
 Block {
   BlockType "S-Function"
   SourceType "Unwrap"
@@ -3339,6 +3391,7 @@ Block {
   tol : string
  }
 }
+
 Block {
   BlockType "S-Function"
   SourceType "Upsample"
@@ -3350,6 +3403,7 @@ Block {
   mode : enum
  }
 }
+
 Block {
   BlockType "S-Function"
   SourceType "Variable Fractional Delay"
@@ -3363,6 +3417,7 @@ Block {
   ic : string
  }
 }
+
 Block {
   BlockType "S-Function"
   SourceType "Variable Integer Delay"
@@ -3372,6 +3427,7 @@ Block {
   ic : string
  }
 }
+
 Block {
   BlockType "S-Function"
   SourceType "Window Function"
@@ -3412,6 +3468,7 @@ Block {
   sidelobeLevel : string
  }
 }
+
 Block {
   BlockType "S-Function"
   SourceType "Zero Crossing"
