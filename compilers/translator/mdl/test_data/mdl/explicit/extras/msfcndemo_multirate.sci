@@ -2,17 +2,6 @@
 // from MDL source file mdl/explicit/extras/msfcndemo_multirate.mdl
 // pi = %pi; inf = %inf; NaN = %nan;
 
-function scsm = subsystem_1 ()
-
-   scsm = instantiate_diagram ();
-   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
-   scsm = set_diagram_3d (scsm, 1);
-   scsm = set_diagram_zoom (scsm, 1);
-   scsm = set_diagram_location (scsm, [150, 184, 648, 484]);
-   scsm = set_diagram_name (scsm, "SubSystem1");
-
-endfunction;
-
 function scsm = subsystem_0 ()
 
    scsm = instantiate_diagram ();
@@ -241,27 +230,6 @@ function scsm = subsystem_0 ()
    blk = set_block_size (blk, [55, 34]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag7] = add_block (scsm, blk);
-   blk = instantiate_super_block ();
-   blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
-   blk = set_block_fg_color (blk, [0, 0, 0]);
-   blk = set_block_nin (blk, 0);
-   blk = set_block_nout (blk, 0);
-   blk = set_block_evtnin (blk, 0);
-   blk = set_block_evtnout (blk, 0);
-   blk = set_block_flip (blk, 0);
-   blk = set_block_origin (blk, [157, 224]);
-   blk = set_block_size (blk, [328, 22]);
-   blk = set_block_theta (blk, 0);
-   tmp_diag = subsystem_1 ();
-   params = struct();
-       params.filename.value = "msfcn_multirate.m";
-       params.filename.prompt = "filename"
-   blk = set_block_mask (blk, params, "?");
-   ctx = ...
-         "x = sfundemo_maskdisp";
-   tmp_diag = set_diagram_context (tmp_diag, ctx);
-   blk = fill_super_block (blk, tmp_diag);
-   [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
@@ -279,16 +247,16 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [435, 396]);
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);
-   [scsm, block_tag9] = add_block (scsm, blk);
+   [scsm, block_tag8] = add_block (scsm, blk);
    scsm = add_explicit_link (scsm, [block_tag3, "1"], [block_tag1, "1"], [45, 0]);
-   scsm = add_explicit_link (scsm, [block_tag1, "1"], [block_tag9, "1"], [0, -90]);
+   scsm = add_explicit_link (scsm, [block_tag1, "1"], [block_tag8, "1"], [0, -90]);
    scsm = add_explicit_link (scsm, [block_tag1, "2"], [block_tag7, "1"], []);
-   scsm = add_explicit_link (scsm, [block_tag9, "1"], [block_tag4, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag8, "1"], [block_tag4, "1"], []);
    scsm = add_explicit_link (scsm, [block_tag5, "1"], [block_tag0, "1"], [25, 0]);
    scsm = add_explicit_link (scsm, [block_tag0, "1"], [block_tag2, "1"], [0, -205]);
    scsm = add_explicit_link (scsm, [block_tag0, "2"], [block_tag3, "1"], []);
    scsm = add_explicit_link (scsm, [block_tag2, "1"], [block_tag, "1"], [90, 0]);
-   scsm = add_explicit_link (scsm, [block_tag, "1"], [block_tag9, "2"], [0, 100]);
+   scsm = add_explicit_link (scsm, [block_tag, "1"], [block_tag8, "2"], [0, 100]);
    scsm = add_explicit_link (scsm, [block_tag, "2"], [block_tag6, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [335, 596]);
@@ -297,7 +265,7 @@ function scsm = subsystem_0 ()
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
-   [scsm, block_tag10] = add_block (scsm, blk);
+   [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [333, 202]);
    params = struct();
@@ -305,7 +273,7 @@ function scsm = subsystem_0 ()
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
-   [scsm, block_tag11] = add_block (scsm, blk);
+   [scsm, block_tag10] = add_block (scsm, blk);
 
 endfunction;
 msfcndemo_multirate = subsystem_0 ();

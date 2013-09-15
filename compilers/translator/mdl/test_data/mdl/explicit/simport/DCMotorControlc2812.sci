@@ -2,61 +2,7 @@
 // from MDL source file mdl/explicit/simport/DCMotorControlc2812.mdl
 // pi = %pi; inf = %inf; NaN = %nan;
 
-function scsm = subsystem_1 ()
-
-   scsm = instantiate_diagram ();
-   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
-   scsm = set_diagram_3d (scsm, 1);
-   scsm = set_diagram_zoom (scsm, 1);
-   scsm = set_diagram_location (scsm, [463, 396, 961, 696]);
-   scsm = set_diagram_name (scsm, "\n");
-
-endfunction;
-
 function scsm = subsystem_2 ()
-
-   scsm = instantiate_diagram ();
-   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
-   scsm = set_diagram_3d (scsm, 1);
-   scsm = set_diagram_zoom (scsm, 1);
-   scsm = set_diagram_location (scsm, [205, 264, 756, 598]);
-   scsm = set_diagram_name (scsm, " Info1");
-   blk = instantiate_block ("TEXT_f");
-   blk = set_block_origin (blk, [36, 61]);
-   params = struct();
-       params.txt = "This example demonstrates the use of the c2812 ADC block to sample an analog voltage\nand the c2812 PWM block to generate a pulse waveform. The analog voltage controls the\nduty cycle of the PWM. Duty cycle change can be observed on the oscilloscope.  \n\nFor results of generated code to match the simulation, apply a pulse waveform toggling \nbetween 0.39 and 1.17 V every 2 s.";
-       params.font = "2";
-       params.siz = "4";
-   blk = set_block_parameters (blk, params);
-   [scsm, block_tag] = add_block (scsm, blk);
-   blk = instantiate_block ("TEXT_f");
-   blk = set_block_origin (blk, [35, 219]);
-   params = struct();
-       params.txt = "The code generation portion of this demo requires the following hardware:\n\nSpectrum Digital eZdsp F2812\nFunction generator\nOscilloscope and probes\n\nConnect the function generator output to the ADC input ADCINA0 on the eZdsp F2812.\nConnect the output of PWM1 on the eZdsp F2812 to the analog input of the oscilloscope.";
-       params.font = "2";
-       params.siz = "4";
-   blk = set_block_parameters (blk, params);
-   [scsm, block_tag0] = add_block (scsm, blk);
-   blk = instantiate_block ("TEXT_f");
-   blk = set_block_origin (blk, [56, 306]);
-   params = struct();
-       params.txt = "Setup:";
-       params.font = "2";
-       params.siz = "4";
-   blk = set_block_parameters (blk, params);
-   [scsm, block_tag1] = add_block (scsm, blk);
-   blk = instantiate_block ("TEXT_f");
-   blk = set_block_origin (blk, [34, 136]);
-   params = struct();
-       params.txt = "Demo Description:";
-       params.font = "2";
-       params.siz = "4";
-   blk = set_block_parameters (blk, params);
-   [scsm, block_tag2] = add_block (scsm, blk);
-
-endfunction;
-
-function scsm = subsystem_4 ()
 
    scsm = instantiate_diagram ();
    scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
@@ -197,7 +143,7 @@ function scsm = subsystem_4 ()
 
 endfunction;
 
-function scsm = subsystem_3 ()
+function scsm = subsystem_1 ()
 
    scsm = instantiate_diagram ();
    scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
@@ -317,7 +263,7 @@ function scsm = subsystem_3 ()
    blk = set_block_origin (blk, [365, 38]);
    blk = set_block_size (blk, [85, 54]);
    blk = set_block_theta (blk, 0);
-   tmp_diag = subsystem_4 ();
+   tmp_diag = subsystem_2 ();
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
@@ -343,7 +289,7 @@ function scsm = subsystem_3 ()
 
 endfunction;
 
-function scsm = subsystem_5 ()
+function scsm = subsystem_3 ()
 
    scsm = instantiate_diagram ();
    scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
@@ -425,7 +371,7 @@ function scsm = subsystem_5 ()
 
 endfunction;
 
-function scsm = subsystem_7 ()
+function scsm = subsystem_5 ()
 
    scsm = instantiate_diagram ();
    scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
@@ -585,7 +531,7 @@ function scsm = subsystem_7 ()
 
 endfunction;
 
-function scsm = subsystem_6 ()
+function scsm = subsystem_4 ()
 
    scsm = instantiate_diagram ();
    scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
@@ -783,7 +729,7 @@ function scsm = subsystem_6 ()
    blk = set_block_origin (blk, [505, 77]);
    blk = set_block_size (blk, [85, 54]);
    blk = set_block_theta (blk, 0);
-   tmp_diag = subsystem_7 ();
+   tmp_diag = subsystem_5 ();
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag6] = add_block (scsm, blk);
    scsm = add_explicit_link (scsm, [block_tag4, "1"], [block_tag2, "1"], []);
@@ -805,64 +751,6 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [85, 202, 804, 535]);
    scsm = set_diagram_name (scsm, "DCMotorControlc2812");
    blk = instantiate_super_block ();
-   blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
-   blk = set_block_fg_color (blk, [0, 0, 0]);
-   blk = set_block_nin (blk, 0);
-   blk = set_block_nout (blk, 0);
-   blk = set_block_evtnin (blk, 0);
-   blk = set_block_evtnout (blk, 0);
-   blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "\n");
-   blk = set_block_origin (blk, [247, 29]);
-   blk = set_block_size (blk, [87, 44]);
-   blk = set_block_theta (blk, 0);
-   tmp_diag = subsystem_1 ();
-   blk = fill_super_block (blk, tmp_diag);
-   [scsm, block_tag] = add_block (scsm, blk);
-   blk = instantiate_super_block ();
-   blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
-   blk = set_block_fg_color (blk, [0, 0, 0]);
-   blk = set_block_nin (blk, 0);
-   blk = set_block_nout (blk, 0);
-   blk = set_block_evtnin (blk, 0);
-   blk = set_block_evtnout (blk, 0);
-   blk = set_block_flip (blk, 0);
-   blk = set_block_origin (blk, [353, 27]);
-   blk = set_block_size (blk, [87, 46]);
-   blk = set_block_theta (blk, 0);
-   tmp_diag = subsystem_2 ();
-   blk = fill_super_block (blk, tmp_diag);
-   [scsm, block_tag0] = add_block (scsm, blk);
-   blk = instantiate_super_block ();
-   blk = set_block_icon_text (blk, "c2000 Target Preferences?");
-   scsm1 = instantiate_diagram ();
-   scsm1 = set_diagram_name (scsm1, "c2000 Target Preferences");
-   ctx = ...
-         ["// SystemSampleTime = ""-1""";
-         "// ShowPortLabels = ""1""";
-         "// RTWMemSecDataConstants = ""Inherit from model""";
-         "// UserDataPersistent = ""1""";
-         "// RTWMemSecFuncInitTerm = ""Inherit from model""";
-         "// RTWMemSecDataParameters = ""Inherit from model""";
-         "// RTWMemSecDataInternal = ""Inherit from model""";
-         "// FunctionWithSeparateData = ""0""";
-         "// RTWMemSecFuncExecute = ""Inherit from model""";
-         "// UserData = ""DataTag0"""];
-   scsm1 = set_diagram_context (scsm1, ctx);
-   blk = fill_super_block (blk, scsm1);
-   blk = set_block_bg_color (blk, [1, 1, 1]);
-   blk = set_block_fg_color (blk, [0, 0, 0]);
-   blk = set_block_nin (blk, 0);
-   blk = set_block_nout (blk, 0);
-   blk = set_block_evtnin (blk, 0);
-   blk = set_block_evtnout (blk, 0);
-   blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "F2812 eZdsp");
-   blk = set_block_origin (blk, [460, 23]);
-   blk = set_block_size (blk, [65, 55]);
-   blk = set_block_theta (blk, 0);
-   [scsm, block_tag1] = add_block (scsm, blk);
-   blk = instantiate_super_block ();
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 0);
@@ -874,9 +762,9 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [445, 175]);
    blk = set_block_size (blk, [100, 56]);
    blk = set_block_theta (blk, 0);
-   tmp_diag = subsystem_3 ();
+   tmp_diag = subsystem_1 ();
    blk = fill_super_block (blk, tmp_diag);
-   [scsm, block_tag2] = add_block (scsm, blk);
+   [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_super_block ();
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -889,9 +777,9 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [25, 191]);
    blk = set_block_size (blk, [75, 44]);
    blk = set_block_theta (blk, 0);
-   tmp_diag = subsystem_5 ();
+   tmp_diag = subsystem_3 ();
    blk = fill_super_block (blk, tmp_diag);
-   [scsm, block_tag3] = add_block (scsm, blk);
+   [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_super_block ();
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -904,11 +792,11 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [175, 170]);
    blk = set_block_size (blk, [100, 56]);
    blk = set_block_theta (blk, 0);
-   tmp_diag = subsystem_6 ();
+   tmp_diag = subsystem_4 ();
    blk = fill_super_block (blk, tmp_diag);
-   [scsm, block_tag4] = add_block (scsm, blk);
-   scsm = add_explicit_link (scsm, [block_tag2, "1"], [block_tag4, "2"], [100, 0; 0, -70; -535, 0; 0, 50]);
-   scsm = add_explicit_link (scsm, [block_tag3, "1"], [block_tag4, "1"], []);
+   [scsm, block_tag1] = add_block (scsm, blk);
+   scsm = add_explicit_link (scsm, [block_tag, "1"], [block_tag1, "2"], [100, 0; 0, -70; -535, 0; 0, 50]);
+   scsm = add_explicit_link (scsm, [block_tag0, "1"], [block_tag1, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [359, 200]);
    params = struct();
@@ -916,7 +804,7 @@ function scsm = subsystem_0 ()
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
-   [scsm, block_tag5] = add_block (scsm, blk);
+   [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [334, 304]);
    params = struct();
@@ -924,7 +812,7 @@ function scsm = subsystem_0 ()
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
-   [scsm, block_tag6] = add_block (scsm, blk);
+   [scsm, block_tag3] = add_block (scsm, blk);
 
 endfunction;
 DCMotorControlc2812 = subsystem_0 ();

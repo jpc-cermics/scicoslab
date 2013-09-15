@@ -2,28 +2,6 @@
 // from MDL source file mdl/explicit/extras/sfcndemo_cplx.mdl
 // pi = %pi; inf = %inf; NaN = %nan;
 
-function scsm = subsystem_1 ()
-
-   scsm = instantiate_diagram ();
-   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
-   scsm = set_diagram_3d (scsm, 1);
-   scsm = set_diagram_zoom (scsm, 1);
-   scsm = set_diagram_location (scsm, [150, 184, 648, 484]);
-   scsm = set_diagram_name (scsm, "SubSystem2");
-
-endfunction;
-
-function scsm = subsystem_2 ()
-
-   scsm = instantiate_diagram ();
-   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
-   scsm = set_diagram_3d (scsm, 1);
-   scsm = set_diagram_zoom (scsm, 1);
-   scsm = set_diagram_location (scsm, [150, 184, 648, 484]);
-   scsm = set_diagram_name (scsm, "SubSystem3");
-
-endfunction;
-
 function scsm = subsystem_0 ()
 
    scsm = instantiate_diagram ();
@@ -320,48 +298,6 @@ function scsm = subsystem_0 ()
    blk = set_block_size (blk, [60, 30]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag10] = add_block (scsm, blk);
-   blk = instantiate_super_block ();
-   blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
-   blk = set_block_fg_color (blk, [0, 0, 0]);
-   blk = set_block_nin (blk, 0);
-   blk = set_block_nout (blk, 0);
-   blk = set_block_evtnin (blk, 0);
-   blk = set_block_evtnout (blk, 0);
-   blk = set_block_flip (blk, 0);
-   blk = set_block_origin (blk, [97, 75]);
-   blk = set_block_size (blk, [316, 21]);
-   blk = set_block_theta (blk, 0);
-   tmp_diag = subsystem_1 ();
-   params = struct();
-       params.filename.value = "sfun_cplx.c";
-       params.filename.prompt = "filename"
-   blk = set_block_mask (blk, params, "?");
-   ctx = ...
-         "x = sfundemo_maskdisp";
-   tmp_diag = set_diagram_context (tmp_diag, ctx);
-   blk = fill_super_block (blk, tmp_diag);
-   [scsm, block_tag11] = add_block (scsm, blk);
-   blk = instantiate_super_block ();
-   blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
-   blk = set_block_fg_color (blk, [0, 0, 0]);
-   blk = set_block_nin (blk, 0);
-   blk = set_block_nout (blk, 0);
-   blk = set_block_evtnin (blk, 0);
-   blk = set_block_evtnout (blk, 0);
-   blk = set_block_flip (blk, 0);
-   blk = set_block_origin (blk, [87, 37]);
-   blk = set_block_size (blk, [338, 24]);
-   blk = set_block_theta (blk, 0);
-   tmp_diag = subsystem_2 ();
-   params = struct();
-       params.filename.value = "sfun_cplx.tlc";
-       params.filename.prompt = "filename"
-   blk = set_block_mask (blk, params, "?");
-   ctx = ...
-         "x = sfundemo_maskdisp";
-   tmp_diag = set_diagram_context (tmp_diag, ctx);
-   blk = fill_super_block (blk, tmp_diag);
-   [scsm, block_tag12] = add_block (scsm, blk);
    scsm = add_explicit_link (scsm, [block_tag0, "1"], [block_tag8, "1"], []);
    scsm = add_explicit_link (scsm, [block_tag4, "1"], [block_tag0, "1"], []);
    scsm = add_explicit_link (scsm, [block_tag, "1"], [block_tag7, "1"], []);
@@ -377,7 +313,7 @@ function scsm = subsystem_0 ()
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
-   [scsm, block_tag13] = add_block (scsm, blk);
+   [scsm, block_tag11] = add_block (scsm, blk);
 
 endfunction;
 sfcndemo_cplx = subsystem_0 ();

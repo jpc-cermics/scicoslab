@@ -2,17 +2,6 @@
 // from MDL source file mdl/explicit/simport/sldemo_bangbang.mdl
 // pi = %pi; inf = %inf; NaN = %nan;
 
-function scsm = subsystem_1 ()
-
-   scsm = instantiate_diagram ();
-   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
-   scsm = set_diagram_3d (scsm, 1);
-   scsm = set_diagram_zoom (scsm, 1);
-   scsm = set_diagram_location (scsm, [98, 267, 744, 691]);
-   scsm = set_diagram_name (scsm, "More Info");
-
-endfunction;
-
 function scsm = subsystem_0 ()
 
    scsm = instantiate_diagram ();
@@ -78,20 +67,6 @@ function scsm = subsystem_0 ()
    blk = set_block_size (blk, [35, 34]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
-   blk = instantiate_super_block ();
-   blk = set_block_bg_color (blk, [1, 1, 1]);
-   blk = set_block_fg_color (blk, [0, 0, 0]);
-   blk = set_block_nin (blk, 0);
-   blk = set_block_nout (blk, 0);
-   blk = set_block_evtnin (blk, 0);
-   blk = set_block_evtnout (blk, 0);
-   blk = set_block_flip (blk, 0);
-   blk = set_block_origin (blk, [15, 195]);
-   blk = set_block_size (blk, [23, 20]);
-   blk = set_block_theta (blk, 0);
-   tmp_diag = subsystem_1 ();
-   blk = fill_super_block (blk, tmp_diag);
-   [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("SIGNUM");
    params = struct();
        params.zcr = "1";
@@ -107,10 +82,10 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [195, 115]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
-   [scsm, block_tag3] = add_block (scsm, blk);
+   [scsm, block_tag2] = add_block (scsm, blk);
    scsm = add_explicit_link (scsm, [block_tag, "1"], [block_tag1, "1"], []);
-   scsm = add_explicit_link (scsm, [block_tag3, "1"], [block_tag, "1"], []);
-   scsm = add_explicit_link (scsm, [block_tag0, "1"], [block_tag3, "1"], [20, 0]);
+   scsm = add_explicit_link (scsm, [block_tag2, "1"], [block_tag, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag0, "1"], [block_tag2, "1"], [20, 0]);
    scsm = add_explicit_link (scsm, [block_tag1, "1"], [block_tag0, "1"], [25, 0; 0, -60; -290, 0; 0, 60]);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [233, 212]);
@@ -119,7 +94,7 @@ function scsm = subsystem_0 ()
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
-   [scsm, block_tag4] = add_block (scsm, blk);
+   [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [203, 44]);
    params = struct();
@@ -127,7 +102,7 @@ function scsm = subsystem_0 ()
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
-   [scsm, block_tag5] = add_block (scsm, blk);
+   [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [233, 183]);
    params = struct();
@@ -135,7 +110,7 @@ function scsm = subsystem_0 ()
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
-   [scsm, block_tag6] = add_block (scsm, blk);
+   [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [233, 13]);
    params = struct();
@@ -143,7 +118,7 @@ function scsm = subsystem_0 ()
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
-   [scsm, block_tag7] = add_block (scsm, blk);
+   [scsm, block_tag6] = add_block (scsm, blk);
 
 endfunction;
 sldemo_bangbang = subsystem_0 ();

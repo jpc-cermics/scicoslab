@@ -887,17 +887,6 @@ function scsm = subsystem_13 ()
    scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
    scsm = set_diagram_3d (scsm, 1);
    scsm = set_diagram_zoom (scsm, 1);
-   scsm = set_diagram_location (scsm, [98, 267, 744, 691]);
-   scsm = set_diagram_name (scsm, "More Info");
-
-endfunction;
-
-function scsm = subsystem_14 ()
-
-   scsm = instantiate_diagram ();
-   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
-   scsm = set_diagram_3d (scsm, 1);
-   scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [577, 486, 1075, 786]);
    scsm = set_diagram_name (scsm, "Subsystem");
    blk = instantiate_super_block ();
@@ -948,7 +937,7 @@ function scsm = subsystem_14 ()
 
 endfunction;
 
-function scsm = subsystem_15 ()
+function scsm = subsystem_14 ()
 
    scsm = instantiate_diagram ();
    scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
@@ -1004,7 +993,7 @@ function scsm = subsystem_15 ()
 
 endfunction;
 
-function scsm = subsystem_16 ()
+function scsm = subsystem_15 ()
 
    scsm = instantiate_diagram ();
    scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
@@ -1060,7 +1049,7 @@ function scsm = subsystem_16 ()
 
 endfunction;
 
-function scsm = subsystem_17 ()
+function scsm = subsystem_16 ()
 
    scsm = instantiate_diagram ();
    scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
@@ -1116,7 +1105,7 @@ function scsm = subsystem_17 ()
 
 endfunction;
 
-function scsm = subsystem_18 ()
+function scsm = subsystem_17 ()
 
    scsm = instantiate_diagram ();
    scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
@@ -1172,7 +1161,7 @@ function scsm = subsystem_18 ()
 
 endfunction;
 
-function scsm = subsystem_19 ()
+function scsm = subsystem_18 ()
 
    scsm = instantiate_diagram ();
    scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
@@ -1228,7 +1217,7 @@ function scsm = subsystem_19 ()
 
 endfunction;
 
-function scsm = subsystem_20 ()
+function scsm = subsystem_19 ()
 
    scsm = instantiate_diagram ();
    scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
@@ -1284,7 +1273,7 @@ function scsm = subsystem_20 ()
 
 endfunction;
 
-function scsm = subsystem_21 ()
+function scsm = subsystem_20 ()
 
    scsm = instantiate_diagram ();
    scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
@@ -2128,20 +2117,6 @@ function scsm = subsystem_0 ()
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 0);
-   blk = set_block_nout (blk, 0);
-   blk = set_block_evtnin (blk, 0);
-   blk = set_block_evtnout (blk, 0);
-   blk = set_block_flip (blk, 0);
-   blk = set_block_origin (blk, [15, 23]);
-   blk = set_block_size (blk, [24, 23]);
-   blk = set_block_theta (blk, 0);
-   tmp_diag = subsystem_13 ();
-   blk = fill_super_block (blk, tmp_diag);
-   [scsm, block_tag53] = add_block (scsm, blk);
-   blk = instantiate_super_block ();
-   blk = set_block_bg_color (blk, [1, 1, 1]);
-   blk = set_block_fg_color (blk, [0, 0, 0]);
-   blk = set_block_nin (blk, 0);
    blk = set_block_nout (blk, 1);
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
@@ -2150,7 +2125,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [25, 721]);
    blk = set_block_size (blk, [115, 40]);
    blk = set_block_theta (blk, 0);
-   tmp_diag = subsystem_14 ();
+   tmp_diag = subsystem_13 ();
    params = cell(0,3);
        params.concatd[{"storedInt", "33", "Stored Integer Value"}];
        params.concatd[{"isSigned", "on", "Signed integer (otherwise unsigned integer)"}];
@@ -2158,7 +2133,7 @@ function scsm = subsystem_0 ()
        params.concatd[{"numFracBits", "2", "Number of Bits to Right of Binary Point"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
-   [scsm, block_tag54] = add_block (scsm, blk);
+   [scsm, block_tag53] = add_block (scsm, blk);
    blk = instantiate_super_block ();
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -2171,7 +2146,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [25, 646]);
    blk = set_block_size (blk, [115, 40]);
    blk = set_block_theta (blk, 0);
-   tmp_diag = subsystem_15 ();
+   tmp_diag = subsystem_14 ();
    params = cell(0,3);
        params.concatd[{"storedInt", "33", "Stored Integer Value"}];
        params.concatd[{"isSigned", "on", "Signed integer (otherwise unsigned integer)"}];
@@ -2179,7 +2154,7 @@ function scsm = subsystem_0 ()
        params.concatd[{"numFracBits", "2", "Number of Bits to Right of Binary Point"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
-   [scsm, block_tag55] = add_block (scsm, blk);
+   [scsm, block_tag54] = add_block (scsm, blk);
    blk = instantiate_super_block ();
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -2192,7 +2167,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [30, 581]);
    blk = set_block_size (blk, [115, 40]);
    blk = set_block_theta (blk, 0);
-   tmp_diag = subsystem_16 ();
+   tmp_diag = subsystem_15 ();
    params = cell(0,3);
        params.concatd[{"storedInt", "33", "Stored Integer Value"}];
        params.concatd[{"isSigned", "on", "Signed integer (otherwise unsigned integer)"}];
@@ -2200,7 +2175,7 @@ function scsm = subsystem_0 ()
        params.concatd[{"numFracBits", "2", "Number of Bits to Right of Binary Point"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
-   [scsm, block_tag56] = add_block (scsm, blk);
+   [scsm, block_tag55] = add_block (scsm, blk);
    blk = instantiate_super_block ();
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -2213,7 +2188,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [30, 506]);
    blk = set_block_size (blk, [115, 40]);
    blk = set_block_theta (blk, 0);
-   tmp_diag = subsystem_17 ();
+   tmp_diag = subsystem_16 ();
    params = cell(0,3);
        params.concatd[{"storedInt", "33", "Stored Integer Value"}];
        params.concatd[{"isSigned", "off", "Signed integer (otherwise unsigned integer)"}];
@@ -2221,7 +2196,7 @@ function scsm = subsystem_0 ()
        params.concatd[{"numFracBits", "2", "Number of Bits to Right of Binary Point"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
-   [scsm, block_tag57] = add_block (scsm, blk);
+   [scsm, block_tag56] = add_block (scsm, blk);
    blk = instantiate_super_block ();
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -2234,7 +2209,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [30, 431]);
    blk = set_block_size (blk, [115, 40]);
    blk = set_block_theta (blk, 0);
-   tmp_diag = subsystem_18 ();
+   tmp_diag = subsystem_17 ();
    params = cell(0,3);
        params.concatd[{"storedInt", "33", "Stored Integer Value"}];
        params.concatd[{"isSigned", "off", "Signed integer (otherwise unsigned integer)"}];
@@ -2242,7 +2217,7 @@ function scsm = subsystem_0 ()
        params.concatd[{"numFracBits", "2", "Number of Bits to Right of Binary Point"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
-   [scsm, block_tag58] = add_block (scsm, blk);
+   [scsm, block_tag57] = add_block (scsm, blk);
    blk = instantiate_super_block ();
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -2255,7 +2230,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [30, 361]);
    blk = set_block_size (blk, [115, 40]);
    blk = set_block_theta (blk, 0);
-   tmp_diag = subsystem_19 ();
+   tmp_diag = subsystem_18 ();
    params = cell(0,3);
        params.concatd[{"storedInt", "33", "Stored Integer Value"}];
        params.concatd[{"isSigned", "off", "Signed integer (otherwise unsigned integer)"}];
@@ -2263,7 +2238,7 @@ function scsm = subsystem_0 ()
        params.concatd[{"numFracBits", "2", "Number of Bits to Right of Binary Point"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
-   [scsm, block_tag59] = add_block (scsm, blk);
+   [scsm, block_tag58] = add_block (scsm, blk);
    blk = instantiate_super_block ();
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -2276,7 +2251,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [30, 271]);
    blk = set_block_size (blk, [115, 40]);
    blk = set_block_theta (blk, 0);
-   tmp_diag = subsystem_20 ();
+   tmp_diag = subsystem_19 ();
    params = cell(0,3);
        params.concatd[{"storedInt", "33", "Stored Integer Value"}];
        params.concatd[{"isSigned", "off", "Signed integer (otherwise unsigned integer)"}];
@@ -2284,7 +2259,7 @@ function scsm = subsystem_0 ()
        params.concatd[{"numFracBits", "2", "Number of Bits to Right of Binary Point"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
-   [scsm, block_tag60] = add_block (scsm, blk);
+   [scsm, block_tag59] = add_block (scsm, blk);
    blk = instantiate_super_block ();
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -2297,7 +2272,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [35, 71]);
    blk = set_block_size (blk, [115, 40]);
    blk = set_block_theta (blk, 0);
-   tmp_diag = subsystem_21 ();
+   tmp_diag = subsystem_20 ();
    params = cell(0,3);
        params.concatd[{"storedInt", "-33", "Stored Integer Value"}];
        params.concatd[{"isSigned", "on", "Signed integer (otherwise unsigned integer)"}];
@@ -2305,7 +2280,7 @@ function scsm = subsystem_0 ()
        params.concatd[{"numFracBits", "2", "Number of Bits to Right of Binary Point"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
-   [scsm, block_tag61] = add_block (scsm, blk);
+   [scsm, block_tag60] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
    params = cell(0,2);
        params.concatd[{"prt", "1"}];
@@ -2320,7 +2295,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [265, 699]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
-   [scsm, block_tag62] = add_block (scsm, blk);
+   [scsm, block_tag61] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
    params = cell(0,2);
        params.concatd[{"prt", "2"}];
@@ -2335,7 +2310,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [265, 629]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
-   [scsm, block_tag63] = add_block (scsm, blk);
+   [scsm, block_tag62] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
    params = cell(0,2);
        params.concatd[{"prt", "3"}];
@@ -2350,7 +2325,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [265, 559]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
-   [scsm, block_tag64] = add_block (scsm, blk);
+   [scsm, block_tag63] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
    params = cell(0,2);
        params.concatd[{"prt", "4"}];
@@ -2365,7 +2340,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [265, 484]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
-   [scsm, block_tag65] = add_block (scsm, blk);
+   [scsm, block_tag64] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
    params = cell(0,2);
        params.concatd[{"prt", "5"}];
@@ -2380,7 +2355,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [265, 409]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
-   [scsm, block_tag66] = add_block (scsm, blk);
+   [scsm, block_tag65] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
    params = cell(0,2);
        params.concatd[{"prt", "6"}];
@@ -2395,7 +2370,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [265, 334]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
-   [scsm, block_tag67] = add_block (scsm, blk);
+   [scsm, block_tag66] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
    params = cell(0,2);
        params.concatd[{"prt", "7"}];
@@ -2410,7 +2385,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [265, 244]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
-   [scsm, block_tag68] = add_block (scsm, blk);
+   [scsm, block_tag67] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
    params = cell(0,2);
        params.concatd[{"prt", "8"}];
@@ -2425,7 +2400,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [725, 689]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
-   [scsm, block_tag69] = add_block (scsm, blk);
+   [scsm, block_tag68] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
    params = cell(0,2);
        params.concatd[{"prt", "9"}];
@@ -2440,7 +2415,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [725, 614]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
-   [scsm, block_tag70] = add_block (scsm, blk);
+   [scsm, block_tag69] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
    params = cell(0,2);
        params.concatd[{"prt", "10"}];
@@ -2455,7 +2430,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [730, 539]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
-   [scsm, block_tag71] = add_block (scsm, blk);
+   [scsm, block_tag70] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
    params = cell(0,2);
        params.concatd[{"prt", "11"}];
@@ -2470,7 +2445,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [730, 464]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
-   [scsm, block_tag72] = add_block (scsm, blk);
+   [scsm, block_tag71] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
    params = cell(0,2);
        params.concatd[{"prt", "12"}];
@@ -2485,7 +2460,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [730, 389]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
-   [scsm, block_tag73] = add_block (scsm, blk);
+   [scsm, block_tag72] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
    params = cell(0,2);
        params.concatd[{"prt", "13"}];
@@ -2500,7 +2475,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [730, 309]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
-   [scsm, block_tag74] = add_block (scsm, blk);
+   [scsm, block_tag73] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
    params = cell(0,2);
        params.concatd[{"prt", "14"}];
@@ -2515,7 +2490,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [730, 234]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
-   [scsm, block_tag75] = add_block (scsm, blk);
+   [scsm, block_tag74] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
    params = cell(0,2);
        params.concatd[{"prt", "15"}];
@@ -2530,7 +2505,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [315, 144]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
-   [scsm, block_tag76] = add_block (scsm, blk);
+   [scsm, block_tag75] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
    params = cell(0,2);
        params.concatd[{"prt", "16"}];
@@ -2545,7 +2520,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [730, 119]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
-   [scsm, block_tag77] = add_block (scsm, blk);
+   [scsm, block_tag76] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
    params = cell(0,2);
        params.concatd[{"prt", "17"}];
@@ -2560,29 +2535,29 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [315, 44]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
-   [scsm, block_tag78] = add_block (scsm, blk);
-   scsm = add_explicit_link (scsm, [block_tag51, "1"], [block_tag78, "1"], [0, 0]);
-   scsm = add_explicit_link (scsm, [block_tag61, "1"], [block_tag15, "1"], [0, 0; 45, 0]);
+   [scsm, block_tag77] = add_block (scsm, blk);
+   scsm = add_explicit_link (scsm, [block_tag51, "1"], [block_tag77, "1"], [0, 0]);
+   scsm = add_explicit_link (scsm, [block_tag60, "1"], [block_tag15, "1"], [0, 0; 45, 0]);
    scsm = add_explicit_link (scsm, [block_tag15, "1"], [block_tag51, "1"], [0, -40]);
    scsm = add_explicit_link (scsm, [block_tag15, "2"], [block_tag26, "1"], []);
-   scsm = add_explicit_link (scsm, [block_tag52, "1"], [block_tag77, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag52, "1"], [block_tag76, "1"], []);
    scsm = add_explicit_link (scsm, [block_tag18, "1"], [block_tag14, "1"], [0, 0; 20, 0]);
    scsm = add_explicit_link (scsm, [block_tag14, "1"], [block_tag52, "1"], [0, -40]);
    scsm = add_explicit_link (scsm, [block_tag14, "2"], [block_tag25, "1"], []);
-   scsm = add_explicit_link (scsm, [block_tag50, "1"], [block_tag76, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag50, "1"], [block_tag75, "1"], []);
    scsm = add_explicit_link (scsm, [block_tag17, "1"], [block_tag13, "1"], [0, 0; 30, 0]);
    scsm = add_explicit_link (scsm, [block_tag13, "1"], [block_tag50, "1"], [0, -30]);
    scsm = add_explicit_link (scsm, [block_tag13, "2"], [block_tag27, "1"], []);
-   scsm = add_explicit_link (scsm, [block_tag38, "1"], [block_tag75, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag38, "1"], [block_tag74, "1"], []);
    scsm = add_explicit_link (scsm, [block_tag16, "7"], [block_tag12, "1"], [0, 0; 15, 0]);
    scsm = add_explicit_link (scsm, [block_tag12, "1"], [block_tag38, "1"], [0, -45]);
    scsm = add_explicit_link (scsm, [block_tag12, "2"], [block_tag24, "1"], []);
-   scsm = add_explicit_link (scsm, [block_tag39, "1"], [block_tag74, "1"], []);
-   scsm = add_explicit_link (scsm, [block_tag40, "1"], [block_tag73, "1"], []);
-   scsm = add_explicit_link (scsm, [block_tag41, "1"], [block_tag72, "1"], []);
-   scsm = add_explicit_link (scsm, [block_tag42, "1"], [block_tag71, "1"], []);
-   scsm = add_explicit_link (scsm, [block_tag43, "1"], [block_tag70, "1"], [0, 0]);
-   scsm = add_explicit_link (scsm, [block_tag44, "1"], [block_tag69, "1"], [0, 0]);
+   scsm = add_explicit_link (scsm, [block_tag39, "1"], [block_tag73, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag40, "1"], [block_tag72, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag41, "1"], [block_tag71, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag42, "1"], [block_tag70, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag43, "1"], [block_tag69, "1"], [0, 0]);
+   scsm = add_explicit_link (scsm, [block_tag44, "1"], [block_tag68, "1"], [0, 0]);
    scsm = add_explicit_link (scsm, [block_tag16, "6"], [block_tag11, "1"], [0, 0; 15, 0]);
    scsm = add_explicit_link (scsm, [block_tag11, "1"], [block_tag39, "1"], [0, -45]);
    scsm = add_explicit_link (scsm, [block_tag11, "2"], [block_tag23, "1"], []);
@@ -2601,32 +2576,32 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag16, "1"], [block_tag6, "1"], [0, 0; 15, 0]);
    scsm = add_explicit_link (scsm, [block_tag6, "1"], [block_tag44, "1"], [0, -40]);
    scsm = add_explicit_link (scsm, [block_tag6, "2"], [block_tag33, "1"], []);
-   scsm = add_explicit_link (scsm, [block_tag49, "1"], [block_tag68, "1"], []);
-   scsm = add_explicit_link (scsm, [block_tag60, "1"], [block_tag5, "1"], [0, 0; 10, 0]);
+   scsm = add_explicit_link (scsm, [block_tag49, "1"], [block_tag67, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag59, "1"], [block_tag5, "1"], [0, 0; 10, 0]);
    scsm = add_explicit_link (scsm, [block_tag5, "1"], [block_tag49, "1"], [0, -40]);
    scsm = add_explicit_link (scsm, [block_tag5, "2"], [block_tag32, "1"], []);
-   scsm = add_explicit_link (scsm, [block_tag48, "1"], [block_tag67, "1"], []);
-   scsm = add_explicit_link (scsm, [block_tag47, "1"], [block_tag66, "1"], []);
-   scsm = add_explicit_link (scsm, [block_tag46, "1"], [block_tag65, "1"], []);
-   scsm = add_explicit_link (scsm, [block_tag45, "1"], [block_tag64, "1"], []);
-   scsm = add_explicit_link (scsm, [block_tag37, "1"], [block_tag63, "1"], []);
-   scsm = add_explicit_link (scsm, [block_tag36, "1"], [block_tag62, "1"], []);
-   scsm = add_explicit_link (scsm, [block_tag59, "1"], [block_tag4, "1"], [0, 0; 10, 0]);
+   scsm = add_explicit_link (scsm, [block_tag48, "1"], [block_tag66, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag47, "1"], [block_tag65, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag46, "1"], [block_tag64, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag45, "1"], [block_tag63, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag37, "1"], [block_tag62, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag36, "1"], [block_tag61, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag58, "1"], [block_tag4, "1"], [0, 0; 10, 0]);
    scsm = add_explicit_link (scsm, [block_tag4, "1"], [block_tag48, "1"], [0, -40]);
    scsm = add_explicit_link (scsm, [block_tag4, "2"], [block_tag31, "1"], []);
-   scsm = add_explicit_link (scsm, [block_tag58, "1"], [block_tag3, "1"], [0, 0; 10, 0]);
+   scsm = add_explicit_link (scsm, [block_tag57, "1"], [block_tag3, "1"], [0, 0; 10, 0]);
    scsm = add_explicit_link (scsm, [block_tag3, "1"], [block_tag47, "1"], [0, -35]);
    scsm = add_explicit_link (scsm, [block_tag3, "2"], [block_tag30, "1"], []);
-   scsm = add_explicit_link (scsm, [block_tag57, "1"], [block_tag2, "1"], [0, 0; 10, 0]);
+   scsm = add_explicit_link (scsm, [block_tag56, "1"], [block_tag2, "1"], [0, 0; 10, 0]);
    scsm = add_explicit_link (scsm, [block_tag2, "1"], [block_tag46, "1"], [0, -35]);
    scsm = add_explicit_link (scsm, [block_tag2, "2"], [block_tag29, "1"], []);
-   scsm = add_explicit_link (scsm, [block_tag56, "1"], [block_tag1, "1"], [0, 0; 10, 0]);
+   scsm = add_explicit_link (scsm, [block_tag55, "1"], [block_tag1, "1"], [0, 0; 10, 0]);
    scsm = add_explicit_link (scsm, [block_tag1, "1"], [block_tag45, "1"], [0, -35]);
    scsm = add_explicit_link (scsm, [block_tag1, "2"], [block_tag28, "1"], []);
-   scsm = add_explicit_link (scsm, [block_tag55, "1"], [block_tag0, "1"], [0, 0; 15, 0]);
+   scsm = add_explicit_link (scsm, [block_tag54, "1"], [block_tag0, "1"], [0, 0; 15, 0]);
    scsm = add_explicit_link (scsm, [block_tag0, "1"], [block_tag37, "1"], [0, -30]);
    scsm = add_explicit_link (scsm, [block_tag0, "2"], [block_tag20, "1"], []);
-   scsm = add_explicit_link (scsm, [block_tag54, "1"], [block_tag, "1"], [0, 0; 15, 0]);
+   scsm = add_explicit_link (scsm, [block_tag53, "1"], [block_tag, "1"], [0, 0; 15, 0]);
    scsm = add_explicit_link (scsm, [block_tag, "1"], [block_tag36, "1"], [0, -35]);
    scsm = add_explicit_link (scsm, [block_tag, "2"], [block_tag19, "1"], []);
    blk = instantiate_block ("TEXT_f");
@@ -2636,7 +2611,7 @@ function scsm = subsystem_0 ()
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
    blk = set_block_parameters (blk, params);
-   [scsm, block_tag79] = add_block (scsm, blk);
+   [scsm, block_tag78] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [199, 784]);
    params = cell(0,2);
@@ -2644,7 +2619,7 @@ function scsm = subsystem_0 ()
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
    blk = set_block_parameters (blk, params);
-   [scsm, block_tag80] = add_block (scsm, blk);
+   [scsm, block_tag79] = add_block (scsm, blk);
 
 endfunction;
 fxpdemo_sfun_user_const = subsystem_0 ();

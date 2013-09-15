@@ -2,17 +2,6 @@
 // from MDL source file mdl/explicit/extras/sfcndemo_sfun_varargm.mdl
 // pi = %pi; inf = %inf; NaN = %nan;
 
-function scsm = subsystem_1 ()
-
-   scsm = instantiate_diagram ();
-   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
-   scsm = set_diagram_3d (scsm, 1);
-   scsm = set_diagram_zoom (scsm, 1);
-   scsm = set_diagram_location (scsm, [150, 184, 648, 484]);
-   scsm = set_diagram_name (scsm, "SubSystem3");
-
-endfunction;
-
 function scsm = subsystem_0 ()
 
    scsm = instantiate_diagram ();
@@ -21,77 +10,6 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [130, 273, 554, 482]);
    scsm = set_diagram_name (scsm, "sfcndemo_sfun_varargm");
-   blk = instantiate_block ("AFFICH_m");
-   params = struct();
-       params.in = "[-1,-2]";
-       params.font = "1";
-       params.fontsize = "1";
-       params.colr = "1";
-       params.nt = "6";
-       params.nd = "3";
-       params.herit = "1";
-   blk = set_block_parameters (blk, params);
-   blk = set_block_bg_color (blk, [1, 1, 1]);
-   blk = set_block_fg_color (blk, [0, 0, 0]);
-   blk = set_block_nin (blk, 1);
-   blk = set_block_nout (blk, 0);
-   blk = set_block_evtnin (blk, 0);
-   blk = set_block_evtnout (blk, 0);
-   blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Display");
-   blk = set_block_origin (blk, [285, 84]);
-   blk = set_block_size (blk, [100, 100]);
-   blk = set_block_theta (blk, 0);
-   [scsm, block_tag] = add_block (scsm, blk);
-   blk = instantiate_super_block ();
-   blk = set_block_icon_text (blk, "Simulink?");
-   scsm1 = instantiate_diagram ();
-   scsm1 = set_diagram_name (scsm1, "Simulink");
-   ctx = ...
-         ["// Parameters = ""x1,x2,x3,x4""";
-         "// FunctionName = ""sfun_varargm"""];
-   scsm1 = set_diagram_context (scsm1, ctx);
-   blk1 = instantiate_block ("OUT_f");
-   params = struct();
-       params.prt = "1";
-   blk1 = set_block_parameters (blk1, params);
-   blk1 = set_block_origin (blk1, [450, 10]);
-   blk1 = set_block_size (blk1, [15, 10]);
-   [scsm1, block_tag0] = add_block (scsm1, blk1);
-   blk = fill_super_block (blk, scsm1);
-   blk = set_block_bg_color (blk, [1, 1, 1]);
-   blk = set_block_fg_color (blk, [0, 0, 0]);
-   blk = set_block_nin (blk, 0);
-   blk = set_block_nout (blk, 1);
-   blk = set_block_evtnin (blk, 0);
-   blk = set_block_evtnout (blk, 0);
-   blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Matlab varargin\nby MATLAB file S-Function");
-   blk = set_block_origin (blk, [40, 103]);
-   blk = set_block_size (blk, [130, 62]);
-   blk = set_block_theta (blk, 0);
-   [scsm, block_tag0] = add_block (scsm, blk);
-   blk = instantiate_super_block ();
-   blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
-   blk = set_block_fg_color (blk, [0, 0, 0]);
-   blk = set_block_nin (blk, 0);
-   blk = set_block_nout (blk, 0);
-   blk = set_block_evtnin (blk, 0);
-   blk = set_block_evtnout (blk, 0);
-   blk = set_block_flip (blk, 0);
-   blk = set_block_origin (blk, [42, 37]);
-   blk = set_block_size (blk, [332, 19]);
-   blk = set_block_theta (blk, 0);
-   tmp_diag = subsystem_1 ();
-   params = struct();
-       params.filename.value = "sfun_varargm.m";
-       params.filename.prompt = "filename"
-   blk = set_block_mask (blk, params, "?");
-   ctx = ...
-         "x = sfundemo_maskdisp";
-   tmp_diag = set_diagram_context (tmp_diag, ctx);
-   blk = fill_super_block (blk, tmp_diag);
-   [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [211, 18]);
    params = struct();
@@ -99,7 +17,7 @@ function scsm = subsystem_0 ()
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
-   [scsm, block_tag2] = add_block (scsm, blk);
+   [scsm, block_tag] = add_block (scsm, blk);
 
 endfunction;
 sfcndemo_sfun_varargm = subsystem_0 ();

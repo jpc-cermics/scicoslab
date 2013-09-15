@@ -814,36 +814,6 @@ function scsm = subsystem_1 ()
 
 endfunction;
 
-function scsm = subsystem_4 ()
-
-   scsm = instantiate_diagram ();
-   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
-   scsm = set_diagram_3d (scsm, 1);
-   scsm = set_diagram_zoom (scsm, 1);
-   scsm = set_diagram_location (scsm, [433, 403, 931, 703]);
-   scsm = set_diagram_name (scsm, "Subsystem");
-
-endfunction;
-
-function scsm = subsystem_5 ()
-
-   scsm = instantiate_diagram ();
-   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
-   scsm = set_diagram_3d (scsm, 1);
-   scsm = set_diagram_zoom (scsm, 1);
-   scsm = set_diagram_location (scsm, [433, 403, 723, 499]);
-   scsm = set_diagram_name (scsm, "Subsystem1");
-   blk = instantiate_block ("TEXT_f");
-   blk = set_block_origin (blk, [137, 51]);
-   params = struct();
-       params.txt = "This subsystem intentionally left blank.";
-       params.font = "2";
-       params.siz = "4";
-   blk = set_block_parameters (blk, params);
-   [scsm, block_tag] = add_block (scsm, blk);
-
-endfunction;
-
 function scsm = subsystem_0 ()
 
    scsm = instantiate_diagram ();
@@ -1005,34 +975,6 @@ function scsm = subsystem_0 ()
    blk = set_block_size (blk, [30, 32]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag7] = add_block (scsm, blk);
-   blk = instantiate_super_block ();
-   blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
-   blk = set_block_fg_color (blk, [0, 0, 0]);
-   blk = set_block_nin (blk, 0);
-   blk = set_block_nout (blk, 0);
-   blk = set_block_evtnin (blk, 0);
-   blk = set_block_evtnout (blk, 0);
-   blk = set_block_flip (blk, 0);
-   blk = set_block_origin (blk, [225, 557]);
-   blk = set_block_size (blk, [123, 47]);
-   blk = set_block_theta (blk, 0);
-   tmp_diag = subsystem_4 ();
-   blk = fill_super_block (blk, tmp_diag);
-   [scsm, block_tag8] = add_block (scsm, blk);
-   blk = instantiate_super_block ();
-   blk = set_block_bg_color (blk, [1, 1, 1]);
-   blk = set_block_fg_color (blk, [0, 0, 0]);
-   blk = set_block_nin (blk, 0);
-   blk = set_block_nout (blk, 0);
-   blk = set_block_evtnin (blk, 0);
-   blk = set_block_evtnout (blk, 0);
-   blk = set_block_flip (blk, 0);
-   blk = set_block_origin (blk, [15, 418]);
-   blk = set_block_size (blk, [931, 112]);
-   blk = set_block_theta (blk, 0);
-   tmp_diag = subsystem_5 ();
-   blk = fill_super_block (blk, tmp_diag);
-   [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_block ("SUMMATION");
    params = struct();
        params.Datatype = "-1";
@@ -1049,7 +991,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [635, 253]);
    blk = set_block_size (blk, [20, 20]);
    blk = set_block_theta (blk, 0);
-   [scsm, block_tag10] = add_block (scsm, blk);
+   [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
    params = struct();
        params.prt = "1";
@@ -1065,14 +1007,14 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [755, 256]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
-   [scsm, block_tag11] = add_block (scsm, blk);
+   [scsm, block_tag9] = add_block (scsm, blk);
    scsm = add_explicit_link (scsm, [block_tag5, "1"], [block_tag0, "3"], []);
-   scsm = add_explicit_link (scsm, [block_tag10, "1"], [block_tag, "1"], [5, 0]);
+   scsm = add_explicit_link (scsm, [block_tag8, "1"], [block_tag, "1"], [5, 0]);
    scsm = add_explicit_link (scsm, [block_tag, "1"], [block_tag6, "1"], [0, 60]);
-   scsm = add_explicit_link (scsm, [block_tag, "2"], [block_tag11, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag, "2"], [block_tag9, "1"], []);
    scsm = add_explicit_link (scsm, [block_tag6, "1"], [block_tag7, "1"], []);
-   scsm = add_explicit_link (scsm, [block_tag4, "1"], [block_tag10, "2"], [560, 0]);
-   scsm = add_explicit_link (scsm, [block_tag0, "1"], [block_tag10, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag4, "1"], [block_tag8, "2"], [560, 0]);
+   scsm = add_explicit_link (scsm, [block_tag0, "1"], [block_tag8, "1"], []);
    scsm = add_explicit_link (scsm, [block_tag3, "1"], [block_tag0, "4"], []);
    scsm = add_explicit_link (scsm, [block_tag2, "1"], [block_tag0, "2"], []);
    scsm = add_explicit_link (scsm, [block_tag1, "1"], [block_tag0, "1"], []);
@@ -1083,7 +1025,7 @@ function scsm = subsystem_0 ()
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
-   [scsm, block_tag12] = add_block (scsm, blk);
+   [scsm, block_tag10] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [397, 89]);
    params = struct();
@@ -1091,7 +1033,7 @@ function scsm = subsystem_0 ()
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
-   [scsm, block_tag13] = add_block (scsm, blk);
+   [scsm, block_tag11] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [400, 574]);
    params = struct();
@@ -1099,7 +1041,7 @@ function scsm = subsystem_0 ()
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
-   [scsm, block_tag14] = add_block (scsm, blk);
+   [scsm, block_tag12] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [395, 39]);
    params = struct();
@@ -1107,7 +1049,7 @@ function scsm = subsystem_0 ()
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
-   [scsm, block_tag15] = add_block (scsm, blk);
+   [scsm, block_tag13] = add_block (scsm, blk);
 
 endfunction;
 BP_example = subsystem_0 ();

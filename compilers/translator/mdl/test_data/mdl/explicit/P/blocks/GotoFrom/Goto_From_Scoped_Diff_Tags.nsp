@@ -82,22 +82,6 @@ function scsm = subsystem_2 ()
    blk = set_block_size (blk, [40, 28]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
-   blk = instantiate_block ("GotoTagVisibility");
-   params = cell(0,2);
-       params.concatd[{"tag", """C"""}];
-   blk = set_block_parameters (blk, params);
-   blk = set_block_bg_color (blk, [1, 1, 1]);
-   blk = set_block_fg_color (blk, [0, 0, 0]);
-   blk = set_block_nin (blk, 0);
-   blk = set_block_nout (blk, 0);
-   blk = set_block_evtnin (blk, 0);
-   blk = set_block_evtnout (blk, 0);
-   blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Goto Tag\nVisibility");
-   blk = set_block_origin (blk, [30, 117]);
-   blk = set_block_size (blk, [31, 33]);
-   blk = set_block_theta (blk, 0);
-   [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("GOTO");
    params = cell(0,2);
        params.concatd[{"tag", """C"""}];
@@ -115,7 +99,7 @@ function scsm = subsystem_2 ()
    blk = set_block_origin (blk, [215, 92]);
    blk = set_block_size (blk, [40, 30]);
    blk = set_block_theta (blk, 0);
-   [scsm, block_tag4] = add_block (scsm, blk);
+   [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
    params = cell(0,2);
        params.concatd[{"prt", "1"}];
@@ -131,10 +115,10 @@ function scsm = subsystem_2 ()
    blk = set_block_origin (blk, [230, 30]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
-   [scsm, block_tag5] = add_block (scsm, blk);
+   [scsm, block_tag4] = add_block (scsm, blk);
    scsm = add_explicit_link (scsm, [block_tag1, "1"], [block_tag0, "1"], []);
-   scsm = add_explicit_link (scsm, [block_tag, "1"], [block_tag4, "1"], []);
-   scsm = add_explicit_link (scsm, [block_tag2, "1"], [block_tag5, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag, "1"], [block_tag3, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag2, "1"], [block_tag4, "1"], []);
 
 endfunction;
 
@@ -201,22 +185,6 @@ function scsm = subsystem_1 ()
    blk = set_block_size (blk, [40, 28]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
-   blk = instantiate_block ("GotoTagVisibility");
-   params = cell(0,2);
-       params.concatd[{"tag", """A"""}];
-   blk = set_block_parameters (blk, params);
-   blk = set_block_bg_color (blk, [1, 1, 1]);
-   blk = set_block_fg_color (blk, [0, 0, 0]);
-   blk = set_block_nin (blk, 0);
-   blk = set_block_nout (blk, 0);
-   blk = set_block_evtnin (blk, 0);
-   blk = set_block_evtnout (blk, 0);
-   blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Goto Tag\nVisibility");
-   blk = set_block_origin (blk, [30, 101]);
-   blk = set_block_size (blk, [31, 33]);
-   blk = set_block_theta (blk, 0);
-   [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("GOTO");
    params = cell(0,2);
        params.concatd[{"tag", """A"""}];
@@ -234,7 +202,7 @@ function scsm = subsystem_1 ()
    blk = set_block_origin (blk, [180, 81]);
    blk = set_block_size (blk, [40, 30]);
    blk = set_block_theta (blk, 0);
-   [scsm, block_tag3] = add_block (scsm, blk);
+   [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_super_block ();
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -249,7 +217,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_2 ();
    blk = fill_super_block (blk, tmp_diag);
-   [scsm, block_tag4] = add_block (scsm, blk);
+   [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
    params = cell(0,2);
        params.concatd[{"prt", "1"}];
@@ -265,10 +233,10 @@ function scsm = subsystem_1 ()
    blk = set_block_origin (blk, [215, 24]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
-   [scsm, block_tag5] = add_block (scsm, blk);
-   scsm = add_explicit_link (scsm, [block_tag4, "1"], [block_tag0, "1"], []);
-   scsm = add_explicit_link (scsm, [block_tag1, "1"], [block_tag5, "1"], []);
-   scsm = add_explicit_link (scsm, [block_tag, "1"], [block_tag3, "1"], []);
+   [scsm, block_tag4] = add_block (scsm, blk);
+   scsm = add_explicit_link (scsm, [block_tag3, "1"], [block_tag0, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag1, "1"], [block_tag4, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag, "1"], [block_tag2, "1"], []);
 
 endfunction;
 
@@ -357,22 +325,6 @@ function scsm = subsystem_0 ()
    blk = set_block_size (blk, [40, 28]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
-   blk = instantiate_block ("GotoTagVisibility");
-   params = cell(0,2);
-       params.concatd[{"tag", """B"""}];
-   blk = set_block_parameters (blk, params);
-   blk = set_block_bg_color (blk, [1, 1, 1]);
-   blk = set_block_fg_color (blk, [0, 0, 0]);
-   blk = set_block_nin (blk, 0);
-   blk = set_block_nout (blk, 0);
-   blk = set_block_evtnin (blk, 0);
-   blk = set_block_evtnout (blk, 0);
-   blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Goto Tag\nVisibility");
-   blk = set_block_origin (blk, [30, 124]);
-   blk = set_block_size (blk, [31, 33]);
-   blk = set_block_theta (blk, 0);
-   [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("GOTO");
    params = cell(0,2);
        params.concatd[{"tag", """B"""}];
@@ -390,7 +342,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [185, 104]);
    blk = set_block_size (blk, [40, 30]);
    blk = set_block_theta (blk, 0);
-   [scsm, block_tag4] = add_block (scsm, blk);
+   [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_super_block ();
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -405,10 +357,10 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_1 ();
    blk = fill_super_block (blk, tmp_diag);
-   [scsm, block_tag5] = add_block (scsm, blk);
+   [scsm, block_tag4] = add_block (scsm, blk);
    scsm = add_explicit_link (scsm, [block_tag2, "1"], [block_tag1, "1"], []);
-   scsm = add_explicit_link (scsm, [block_tag, "1"], [block_tag4, "1"], []);
-   scsm = add_explicit_link (scsm, [block_tag5, "1"], [block_tag0, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag, "1"], [block_tag3, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag4, "1"], [block_tag0, "1"], []);
 
 endfunction;
 Goto_From_Scoped_Diff_Tags = subsystem_0 ();

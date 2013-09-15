@@ -2,28 +2,6 @@
 // from MDL source file mdl/explicit/extras/sfcndemo_port_constant.mdl
 // pi = %pi; inf = %inf; NaN = %nan;
 
-function scsm = subsystem_1 ()
-
-   scsm = instantiate_diagram ();
-   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
-   scsm = set_diagram_3d (scsm, 1);
-   scsm = set_diagram_zoom (scsm, 1);
-   scsm = set_diagram_location (scsm, [150, 184, 648, 484]);
-   scsm = set_diagram_name (scsm, "SubSystem1");
-
-endfunction;
-
-function scsm = subsystem_2 ()
-
-   scsm = instantiate_diagram ();
-   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
-   scsm = set_diagram_3d (scsm, 1);
-   scsm = set_diagram_zoom (scsm, 1);
-   scsm = set_diagram_location (scsm, [150, 184, 648, 484]);
-   scsm = set_diagram_name (scsm, "SubSystem2");
-
-endfunction;
-
 function scsm = subsystem_0 ()
 
    scsm = instantiate_diagram ();
@@ -200,48 +178,6 @@ function scsm = subsystem_0 ()
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag7] = add_block (scsm, blk);
-   blk = instantiate_super_block ();
-   blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
-   blk = set_block_fg_color (blk, [0, 0, 0]);
-   blk = set_block_nin (blk, 0);
-   blk = set_block_nout (blk, 0);
-   blk = set_block_evtnin (blk, 0);
-   blk = set_block_evtnout (blk, 0);
-   blk = set_block_flip (blk, 0);
-   blk = set_block_origin (blk, [58, 83]);
-   blk = set_block_size (blk, [366, 21]);
-   blk = set_block_theta (blk, 0);
-   tmp_diag = subsystem_1 ();
-   params = struct();
-       params.filename.value = "sfun_port_constant.c";
-       params.filename.prompt = "filename"
-   blk = set_block_mask (blk, params, "?");
-   ctx = ...
-         "x = sfundemo_maskdisp";
-   tmp_diag = set_diagram_context (tmp_diag, ctx);
-   blk = fill_super_block (blk, tmp_diag);
-   [scsm, block_tag8] = add_block (scsm, blk);
-   blk = instantiate_super_block ();
-   blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
-   blk = set_block_fg_color (blk, [0, 0, 0]);
-   blk = set_block_nin (blk, 0);
-   blk = set_block_nout (blk, 0);
-   blk = set_block_evtnin (blk, 0);
-   blk = set_block_evtnout (blk, 0);
-   blk = set_block_flip (blk, 0);
-   blk = set_block_origin (blk, [53, 50]);
-   blk = set_block_size (blk, [381, 19]);
-   blk = set_block_theta (blk, 0);
-   tmp_diag = subsystem_2 ();
-   params = struct();
-       params.filename.value = "sfun_port_constant.tlc";
-       params.filename.prompt = "filename"
-   blk = set_block_mask (blk, params, "?");
-   ctx = ...
-         "x = sfundemo_maskdisp";
-   tmp_diag = set_diagram_context (tmp_diag, ctx);
-   blk = fill_super_block (blk, tmp_diag);
-   [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
    params = struct();
        params.prt = "1";
@@ -257,7 +193,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [320, 389]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
-   [scsm, block_tag10] = add_block (scsm, blk);
+   [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
    params = struct();
        params.prt = "2";
@@ -273,7 +209,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [320, 319]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
-   [scsm, block_tag11] = add_block (scsm, blk);
+   [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
    params = struct();
        params.prt = "3";
@@ -289,7 +225,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [320, 244]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
-   [scsm, block_tag12] = add_block (scsm, blk);
+   [scsm, block_tag10] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
    params = struct();
        params.prt = "4";
@@ -305,20 +241,20 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [320, 179]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
-   [scsm, block_tag13] = add_block (scsm, blk);
+   [scsm, block_tag11] = add_block (scsm, blk);
    scsm = add_explicit_link (scsm, [block_tag5, "2"], [block_tag2, "1"], [10, 0; 25, 0]);
-   scsm = add_explicit_link (scsm, [block_tag2, "1"], [block_tag13, "1"], [0, -35]);
+   scsm = add_explicit_link (scsm, [block_tag2, "1"], [block_tag11, "1"], [0, -35]);
    scsm = add_explicit_link (scsm, [block_tag2, "2"], [block_tag6, "4"], [95, 0; 0, 40]);
    scsm = add_explicit_link (scsm, [block_tag5, "1"], [block_tag1, "1"], [35, 0]);
    scsm = add_explicit_link (scsm, [block_tag1, "1"], [block_tag6, "3"], [0, 30]);
-   scsm = add_explicit_link (scsm, [block_tag1, "2"], [block_tag12, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag1, "2"], [block_tag10, "1"], []);
    scsm = add_explicit_link (scsm, [block_tag3, "1"], [block_tag5, "1"], []);
    scsm = add_explicit_link (scsm, [block_tag4, "2"], [block_tag0, "1"], [35, 0]);
    scsm = add_explicit_link (scsm, [block_tag0, "1"], [block_tag6, "2"], [0, -25]);
-   scsm = add_explicit_link (scsm, [block_tag0, "2"], [block_tag11, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag0, "2"], [block_tag9, "1"], []);
    scsm = add_explicit_link (scsm, [block_tag4, "1"], [block_tag, "1"], [35, 0]);
    scsm = add_explicit_link (scsm, [block_tag, "1"], [block_tag6, "1"], [95, 0; 0, -35]);
-   scsm = add_explicit_link (scsm, [block_tag, "2"], [block_tag10, "1"], [0, 40]);
+   scsm = add_explicit_link (scsm, [block_tag, "2"], [block_tag8, "1"], [0, 40]);
    scsm = add_explicit_link (scsm, [block_tag7, "1"], [block_tag4, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [246, 30]);
@@ -327,7 +263,7 @@ function scsm = subsystem_0 ()
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
-   [scsm, block_tag14] = add_block (scsm, blk);
+   [scsm, block_tag12] = add_block (scsm, blk);
 
 endfunction;
 sfcndemo_port_constant = subsystem_0 ();

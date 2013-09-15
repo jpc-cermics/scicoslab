@@ -112,28 +112,6 @@ function scsm = subsystem_1 ()
 
 endfunction;
 
-function scsm = subsystem_2 ()
-
-   scsm = instantiate_diagram ();
-   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
-   scsm = set_diagram_3d (scsm, 1);
-   scsm = set_diagram_zoom (scsm, 1);
-   scsm = set_diagram_location (scsm, [150, 184, 648, 484]);
-   scsm = set_diagram_name (scsm, "SubSystem3");
-
-endfunction;
-
-function scsm = subsystem_3 ()
-
-   scsm = instantiate_diagram ();
-   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
-   scsm = set_diagram_3d (scsm, 1);
-   scsm = set_diagram_zoom (scsm, 1);
-   scsm = set_diagram_location (scsm, [150, 184, 648, 484]);
-   scsm = set_diagram_name (scsm, "SubSystem5");
-
-endfunction;
-
 function scsm = subsystem_0 ()
 
    scsm = instantiate_diagram ();
@@ -157,48 +135,6 @@ function scsm = subsystem_0 ()
    tmp_diag = subsystem_1 ();
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);
-   blk = instantiate_super_block ();
-   blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
-   blk = set_block_fg_color (blk, [0, 0, 0]);
-   blk = set_block_nin (blk, 0);
-   blk = set_block_nout (blk, 0);
-   blk = set_block_evtnin (blk, 0);
-   blk = set_block_evtnout (blk, 0);
-   blk = set_block_flip (blk, 0);
-   blk = set_block_origin (blk, [42, 69]);
-   blk = set_block_size (blk, [332, 19]);
-   blk = set_block_theta (blk, 0);
-   tmp_diag = subsystem_2 ();
-   params = struct();
-       params.filename.value = "sdotproduct.c";
-       params.filename.prompt = "filename"
-   blk = set_block_mask (blk, params, "?");
-   ctx = ...
-         "x = sfundemo_maskdisp";
-   tmp_diag = set_diagram_context (tmp_diag, ctx);
-   blk = fill_super_block (blk, tmp_diag);
-   [scsm, block_tag0] = add_block (scsm, blk);
-   blk = instantiate_super_block ();
-   blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
-   blk = set_block_fg_color (blk, [0, 0, 0]);
-   blk = set_block_nin (blk, 0);
-   blk = set_block_nout (blk, 0);
-   blk = set_block_evtnin (blk, 0);
-   blk = set_block_evtnout (blk, 0);
-   blk = set_block_flip (blk, 0);
-   blk = set_block_origin (blk, [32, 43]);
-   blk = set_block_size (blk, [348, 21]);
-   blk = set_block_theta (blk, 0);
-   tmp_diag = subsystem_3 ();
-   params = struct();
-       params.filename.value = "sdotproduct.tlc";
-       params.filename.prompt = "filename"
-   blk = set_block_mask (blk, params, "?");
-   ctx = ...
-         "x = sfundemo_maskdisp";
-   tmp_diag = set_diagram_context (tmp_diag, ctx);
-   blk = fill_super_block (blk, tmp_diag);
-   [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("GENSIN_f");
    params = struct();
        params.M = "[1: 20]";
@@ -216,7 +152,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [40, 186]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
-   [scsm, block_tag2] = add_block (scsm, blk);
+   [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("GENSIN_f");
    params = struct();
        params.M = "21: 40";
@@ -234,7 +170,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [40, 116]);
    blk = set_block_size (blk, [30, 30]);
    blk = set_block_theta (blk, 0);
-   [scsm, block_tag3] = add_block (scsm, blk);
+   [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
    params = struct();
        params.prt = "1";
@@ -250,10 +186,10 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [300, 159]);
    blk = set_block_size (blk, [30, 14]);
    blk = set_block_theta (blk, 0);
-   [scsm, block_tag4] = add_block (scsm, blk);
-   scsm = add_explicit_link (scsm, [block_tag, "1"], [block_tag4, "1"], [0, 0]);
-   scsm = add_explicit_link (scsm, [block_tag2, "1"], [block_tag, "1"], [60, 0; 0, -25]);
-   scsm = add_explicit_link (scsm, [block_tag3, "1"], [block_tag, "2"], [60, 0; 0, 25]);
+   [scsm, block_tag2] = add_block (scsm, blk);
+   scsm = add_explicit_link (scsm, [block_tag, "1"], [block_tag2, "1"], [0, 0]);
+   scsm = add_explicit_link (scsm, [block_tag0, "1"], [block_tag, "1"], [60, 0; 0, -25]);
+   scsm = add_explicit_link (scsm, [block_tag1, "1"], [block_tag, "2"], [60, 0; 0, 25]);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [196, 30]);
    params = struct();
@@ -261,7 +197,7 @@ function scsm = subsystem_0 ()
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
-   [scsm, block_tag5] = add_block (scsm, blk);
+   [scsm, block_tag3] = add_block (scsm, blk);
 
 endfunction;
 sfcndemo_sdotproduct = subsystem_0 ();
