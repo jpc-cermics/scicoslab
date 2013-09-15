@@ -218,10 +218,12 @@ let mk_binding id v =
 ;;
 
 let port_ident = "Port";;
+let port_number_ident = "PortNumber";;
 let treat_as_atomic_unit_ident = "TreatAsAtomicUnit";;
 let dimension_ident = "Dimension";;
 
 let mk_port_binding = mk_binding port_ident;;
+let mk_port_number_binding = mk_binding port_number_ident;;
 let mk_treat_as_atomic_unit_binding = mk_binding treat_as_atomic_unit_ident;;
 let mk_dimension_binding = mk_binding dimension_ident;;
 
@@ -941,6 +943,9 @@ block_default:
   | rotation { Block_rotation $1 }
   | show_name { Block_show_name $1 }
   | font_and_color { Block_font_and_color $1 }
+/*
+  | zorder { Block_zorder $1 }
+*/
 ;
 
 /** Section block parameter defaults section **/
@@ -1140,8 +1145,10 @@ block_item:
   | system_section { Block_system $1 }
   | dimension
     { Block_binding (mk_dimension_binding (Value_simple $1)) }
-  | parameter_default { Block_binding $1 }
+  | port_number
+    { Block_binding (mk_port_number_binding (Value_simple $1)) }
   | zorder { Block_zorder $1 }
+  | parameter_default { Block_binding $1 }
   | block_default { Block_default $1 }
 ;
 
@@ -1278,6 +1285,10 @@ interpreter:
 
 zorder:
   | ZORDER INT { $2 }
+;
+
+port_number:
+  | PORTNUMBER simple_binding_value { $2 }
 ;
 
 port_name:
