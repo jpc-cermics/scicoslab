@@ -2991,6 +2991,7 @@ Block {
 
 Block {
   BlockType "S-Function"
+  SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
   FunctionName : string
@@ -3476,7 +3477,6 @@ Block {
   BlockInterfaceParameters {
  }
 }
-}
 # End of the Simulink block description
 
 # A special block for the importer: not a Simulink block.
@@ -3487,3 +3487,5 @@ Block {
   }
 }
 
+}
+# End of Simport Pervasives specification.
