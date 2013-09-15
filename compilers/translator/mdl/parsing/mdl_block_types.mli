@@ -14,6 +14,7 @@
 (* $Id$ *)
 
 type block_type =
+   | Simport_Unknown
    | Interpolation_n_D | Lookup_n_D | M_S_Function | S_Function
    | Abs
    | ActionPort

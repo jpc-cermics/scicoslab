@@ -554,6 +554,8 @@ let scicos_block_type_for = function
        SignalToWorkspace |
        SignalViewerScope |
 
+       Simport_Unknown |
+
        Squeeze | Sqrt | SubSystem | SwitchCase |
 
        ToFile |
