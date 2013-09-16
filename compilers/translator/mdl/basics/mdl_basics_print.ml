@@ -1,4 +1,4 @@
-(* Beginning of ocamlprintc generated code *)
+(* Beginning of ocamlprintc-3.3+dev4 generated code *)
 
 let print_natural ppf = function | i -> Lib_print.print_quoted_int ppf i
 ;;
@@ -23,4 +23,4 @@ let rec print_font ppf = function
 and print_font_name ppf = function | s -> Lib_print.print_quoted_string ppf s
 ;;
 
-(* End of ocamlprintc generated code *)
+(* End of ocamlprintc-3.3+dev4 generated code *)
