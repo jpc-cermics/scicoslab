@@ -376,7 +376,7 @@ let inherit_deep_bindings
   deep_bindings_table
 ;;
 
-let explicit_block_type_unknown = Explicit_block_source_type "Unknown"
+let explicit_block_type_unknown = Explicit_block_source_type "SimportUnknown"
 ;;
 
 let find_explicit_block_interface
