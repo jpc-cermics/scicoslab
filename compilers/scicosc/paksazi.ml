@@ -1087,10 +1087,11 @@ let get_event_number blklst =
 
 let sci_print_ord ordclk blklst =
   let ordptr = ref "[1" and counter = ref 1 and ordclkstr = ref "[" in
-  Hashtbl.iter
-    (fun n b ->
-     if n > 0 then
-     for i = 1 to Array.length b.ev_outs - 1 do
+  let nblk = Hashtbl.length blklst in
+  for n=1 to nblk do (
+    if Hashtbl.mem blklst n then
+      let b = Hashtbl.find blklst n in
+      for i = 1 to Array.length b.ev_outs - 1 do
        (*printf "==%d,%d==" n i;*)
        try
          let y = Hashtbl.find ordclk { blk = n; prt = i; } in
@@ -1101,10 +1102,10 @@ let sci_print_ord ordclk blklst =
             ordclkstr := !ordclkstr ^ "\n" ^
             string_of_int p.blk ^ "," ^ string_of_int p.prt)
            y
-       with
-       | _ -> ordptr := !ordptr ^ ";" ^ string_of_int !counter
-     done)
-    blklst;
+        with
+        | _ -> ordptr := !ordptr ^ ";" ^ string_of_int !counter
+      done;)
+   done;
   "ordptr = " ^ !ordptr ^ "]\n ordclk=" ^ !ordclkstr ^ "]"
 ;;
 
