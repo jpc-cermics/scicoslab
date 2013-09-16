@@ -35,7 +35,7 @@ type genr_info = {
 type block_translator = scicoslab_block_ident -> genr_info -> code;;
 
 let translator_table =
-  (Hashtbl.create 253 :
+  (Hashtbl.create 273 :
    (explicit_block_type, block_translator) Hash_table.t)
 ;;
 
@@ -44,8 +44,8 @@ let add_translator explicit_block_type block_translator =
     translation_error
       (Printf.sprintf
          "Multiple definition of translator for block %s"
-        (Mdl_basics_to_explicit_ast.string_of_explicit_block_type
-           explicit_block_type)) else
+         (Mdl_basics_to_explicit_ast.string_of_explicit_block_type
+            explicit_block_type)) else
   Hashtbl.add translator_table explicit_block_type block_translator
 ;;
 

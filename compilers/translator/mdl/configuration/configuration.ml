@@ -89,7 +89,7 @@ let string_of_language = function
   | E_simulink -> "E-simulink"
 ;;
 
-let mdl_pervasives_interface_name = "mdl_pervasives";;
+let mdl_pervasives_interface_name = "simport_pervasives";;
 (*let mdl_pervasives_interface_source_file_name =
   Path.add_suffix mdl_pervasives_name mdl_interface_source_file_suffix
 ;;

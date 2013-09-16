@@ -3481,7 +3481,8 @@ Block {
 
 # A special block for the importer: not a Simulink block.
 Block {
-  BlockType Simport_Unknown
+  BlockType SubSystem
+  SourceType "Unknown"
   Ports [1,1]
   BlockInterfaceParameters {
   }

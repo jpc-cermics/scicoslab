@@ -29,9 +29,13 @@ include .simulink_mbd_list
 include .mtlb_list
 
 include $(CONFIG_DIR)/Simport.mk
+
+SIMPORT_COMMAND=$(BIN_DIR)/simport
+SIMPORT_INCLUDES=-I $(LIB_DIR)
 # Inherited from Simport.mk
-#SIMPORT=$(BIN_DIR)/simport
 #SIMPORT_FLAGS=
+#SIMPORT_CONFIG=$(SIMPORT_FLAGS) $(SIMPORT_INCLUDES)
+#SIMPORT=$(SIMPORT_COMMAND) $(SIMPORT_CONFIG)
 
 NSP=nsp
 
