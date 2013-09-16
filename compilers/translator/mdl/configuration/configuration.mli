@@ -139,6 +139,7 @@ val set_model_target_ident : string -> unit;;
 val get_model_target_ident : unit -> string;;
 
 (** Internal usage. *)
+val get_mean_blocks_by_system : unit -> Mdl_basics.natural;;
 val get_mean_block_bindings : unit -> Mdl_basics.natural;;
 val get_max_block_types : unit -> natural;;
 val get_mean_block_parameters : unit -> natural;;

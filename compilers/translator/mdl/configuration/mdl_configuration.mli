@@ -81,7 +81,7 @@ type configuration = {
   mutable target_language : target_language option;
 (*  mutable target_language_source_file_suffix : Path.file_suffix;*)
 
-  mutable window_width : natural;
+  mutable window_width : Mdl_basics.natural;
   mutable window_height : natural;
 
   mutable diagram_left_margin : natural;
@@ -90,7 +90,8 @@ type configuration = {
 
   mutable default_font : Mdl_basics.font;
 
-          mean_block_bindings : Mdl_basics.natural;
+          mean_blocks_by_system : natural;
+          mean_block_bindings : natural;
           max_block_types : natural;
           mean_block_parameters : natural;
 

@@ -102,7 +102,8 @@ let mdl_pervasives_interface_marshaled_file_name =
 let builtin_target_language = ScicosLab;;
 let builtin_translator = T_mdl;;
 
-let builtin_mean_block_bindings = 7
+let builtin_mean_blocks_by_system = 59
+and builtin_mean_block_bindings = 7
 and builtin_mean_block_types = 101
 and builtin_mean_block_parameters = 3
 ;;
@@ -147,6 +148,7 @@ let conf = {
 
   default_font = builtin_font;
 
+  mean_blocks_by_system = builtin_mean_blocks_by_system;
   mean_block_bindings = builtin_mean_block_bindings;
   max_block_types = builtin_mean_block_types;
   mean_block_parameters = builtin_mean_block_parameters;
@@ -398,6 +400,7 @@ let set_companion_target_file fname =
 
 let set_model_target_ident s = conf.model_target_ident <- s;;
 
+let get_mean_blocks_by_system () = conf.mean_blocks_by_system;;
 let get_mean_block_bindings () = conf.mean_block_bindings;;
 let get_max_block_types () = conf.max_block_types;;
 let get_mean_block_parameters () = conf.mean_block_parameters;;

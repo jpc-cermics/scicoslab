@@ -1,4 +1,4 @@
-(* Beginning of ocamlprintc generated code *)
+(* Beginning of ocamlprintc-3.3+dev4 generated code *)
 
 open Mdl_basics_print;;
 
@@ -90,19 +90,20 @@ let print_configuration ppf = function
       Mdl_configuration.companion_target_file = p_f_o2;
       Mdl_configuration.interface_names = i_l;
       Mdl_configuration.target_language = t_o0;
-      Mdl_configuration.window_width = n;
-      Mdl_configuration.window_height = n0;
-      Mdl_configuration.diagram_left_margin = n1;
-      Mdl_configuration.diagram_right_margin = n2;
-      Mdl_configuration.diagram_bottom_margin = n3;
+      Mdl_configuration.window_width = m_n;
+      Mdl_configuration.window_height = n;
+      Mdl_configuration.diagram_left_margin = n0;
+      Mdl_configuration.diagram_right_margin = n1;
+      Mdl_configuration.diagram_bottom_margin = n2;
       Mdl_configuration.default_font = m_f;
-      Mdl_configuration.mean_block_bindings = m_n;
-      Mdl_configuration.max_block_types = n4;
-      Mdl_configuration.mean_block_parameters = n5;
-      Mdl_configuration.block_vertical_spacing = n6;
-      Mdl_configuration.block_port_width = n7;
-      Mdl_configuration.block_port_height = n8;
-      Mdl_configuration.block_geometry_magnification = n9;
+      Mdl_configuration.mean_blocks_by_system = n3;
+      Mdl_configuration.mean_block_bindings = n4;
+      Mdl_configuration.max_block_types = n5;
+      Mdl_configuration.mean_block_parameters = n6;
+      Mdl_configuration.block_vertical_spacing = n7;
+      Mdl_configuration.block_port_width = n8;
+      Mdl_configuration.block_port_height = n9;
+      Mdl_configuration.block_geometry_magnification = n10;
       Mdl_configuration.not_yet_translated_mark = s0;
       Mdl_configuration.model_target_ident = s1;
     } ->
@@ -140,32 +141,34 @@ let print_configuration ppf = function
     Format.fprintf ppf "%,@[<1>target_language =@ ";
     Lib_print.print_Option print_target_language ppf t_o0;
     Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>window_width =@ "; print_natural ppf n;
-    Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>window_height =@ "; print_natural ppf n0;
+    Format.fprintf ppf "%,@[<1>window_width =@ ";
+    Mdl_basics_print.print_natural ppf m_n; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>window_height =@ "; print_natural ppf n;
     Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>diagram_left_margin =@ ";
-    print_natural ppf n1; Format.fprintf ppf "%,;@]@ ";
+    print_natural ppf n0; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>diagram_right_margin =@ ";
-    print_natural ppf n2; Format.fprintf ppf "%,;@]@ ";
+    print_natural ppf n1; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>diagram_bottom_margin =@ ";
-    print_natural ppf n3; Format.fprintf ppf "%,;@]@ ";
+    print_natural ppf n2; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>default_font =@ ";
     Mdl_basics_print.print_font ppf m_f; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>mean_blocks_by_system =@ ";
+    print_natural ppf n3; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>mean_block_bindings =@ ";
-    Mdl_basics_print.print_natural ppf m_n; Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>max_block_types =@ "; print_natural ppf n4;
+    print_natural ppf n4; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>max_block_types =@ "; print_natural ppf n5;
     Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>mean_block_parameters =@ ";
-    print_natural ppf n5; Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>block_vertical_spacing =@ ";
     print_natural ppf n6; Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>block_port_width =@ "; print_natural ppf n7;
+    Format.fprintf ppf "%,@[<1>block_vertical_spacing =@ ";
+    print_natural ppf n7; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>block_port_width =@ "; print_natural ppf n8;
     Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>block_port_height =@ "; print_natural ppf n8;
+    Format.fprintf ppf "%,@[<1>block_port_height =@ "; print_natural ppf n9;
     Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>block_geometry_magnification =@ ";
-    print_natural ppf n9; Format.fprintf ppf "%,;@]@ ";
+    print_natural ppf n10; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>not_yet_translated_mark =@ ";
     Lib_print.print_quoted_string ppf s0; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>model_target_ident =@ ";
@@ -173,4 +176,4 @@ let print_configuration ppf = function
     Format.fprintf ppf "%,@,}@]"
 ;;
 
-(* End of ocamlprintc generated code *)
+(* End of ocamlprintc-3.3+dev4 generated code *)
