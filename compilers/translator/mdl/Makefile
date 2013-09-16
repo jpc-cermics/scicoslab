@@ -60,6 +60,8 @@ BIN_OBJS=$(BYT_OBJS:.cmo=.cmx)
 
 SIMPORT_LIBRARY_FILES=$(LIB_DIR)/simport_pervasives.mdli
 SIMPORT_LIBRARY_OBJS=$(SIMPORT_LIBRARY_FILES:.mdli=.mdlio)
+SIMPORT_INCLUDES=
+SIMPORT_COMMAND=$(BIN_DIR)/simport
 
 LINK_BYT_OBJS=$(BYT_OBJS)
 LINK_BIN_OBJS=$(BIN_OBJS)
@@ -70,9 +72,9 @@ EXE=$(BIN_DIR)/simport
 .PHONY: bannerize bannerize-local bannerize-matlab
 .PHONY: test test-no-warnings test-nw
 
-byt: $(CAML_FILES) exebyt $(LIBRARY_BUILIN_OBJS)
+byt: $(CAML_FILES) exebyt $(SIMPORT_LIBRARY_OBJS)
 
-bin: $(CAML_FILES) $(BIN_OBJS) $(EXE).bin exebin $(LIBRARY_BUILIN_OBJS)
+bin: $(CAML_FILES) $(BIN_OBJS) $(EXE).bin exebin $(SIMPORT_LIBRARY_OBJS)
 
 exebyt: $(EXE).byt
 	$(CPC) $(EXE).byt $(EXE)
@@ -146,6 +148,8 @@ info:
 	echo "CAML_GENERATED_FILES are" &&\
 	echo $(CAML_GENERATED_FILES) &&\
 	echo &&\
+	echo "SIMPORT command is" &&\
+	echo $(SIMPORT) &&\
 	echo "SIMPORT_LIBRARY_OBJS are" &&\
 	echo $(SIMPORT_LIBRARY_OBJS) &&\
 	echo
