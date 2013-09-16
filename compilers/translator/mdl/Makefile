@@ -32,24 +32,24 @@ PREREQUISITE_DIRS=\
  test_data\
 
 #PREREQUISITE_DIRS=\
- simulinklibs\
- test_data\
+# simportlibs\
+# test_data\
 
 #STEPS=\
- simulinklibs\
- test_data\
- derive\
- basics\
- configuration\
- parsing\
- dast\
- inheritance\
- split\
- matlab\
- translation\
- genr_block\
- compiler\
- driver\
+# simportlibs\
+# test_data\
+# derive\
+# basics\
+# configuration\
+# parsing\
+# dast\
+# inheritance\
+# split\
+# matlab\
+# translation\
+# genr_block\
+# compiler\
+# driver\
 
 CAML_FILES=$(MDL_CAML_FILES)
 CAML_INCLUDES=$(MDL_CAML_INCLUDES)
@@ -180,7 +180,7 @@ ignore:
 	  esac;\
 	done
 
-LOCAL_FILES_TO_BANNERIZE=Makefile configure $(MDL_FILES_TO_BANNERIZE)
+LOCAL_FILES_TO_BANNERIZE=Makefile configure Objs.mk $(MDL_FILES_TO_BANNERIZE)
 
 bannerize-local: $(LOCAL_FILES_TO_BANNERIZE)
 	(\cd $(CONFIG_DIR) && $(MAKE) bannerize) &&\
