@@ -58,9 +58,31 @@ Block {
   Ports [0,1]
   BlockInterfaceParameters {
   Port : string
+  IconDisplay : enum
+  UseBusObject : boolean
+  BusObject : string
+  BusOutputAsStruct : boolean
+  PortDimensions : string
+  SampleTime : string
+  OutMin : string
+  OutMax : string
   OutDataTypeStr : string
+  SignalType : enum
+  SamplingMode : enum
+  LatchByDelayingOutsideSignal : boolean
+  LatchByCopyingInsideSignal : boolean
+  Interpolate : boolean
  }
 }
+
+#Block {
+#  BlockType Inport
+#  Ports [0,1]
+#  BlockInterfaceParameters {
+#  Port : string
+#  OutDataTypeStr : string
+# }
+#}
 
 Block {
   BlockType InportShadow
@@ -449,34 +471,6 @@ Block {
 
 Block {
   BlockType SubSystem
-  SourceType "Unit Delay Enabled Resettable"
-  Ports [3,1]
-  BlockInterfaceParameters {
-  vinit : string
-  tsamp : string
- }
-}
-
-Block {
-  BlockType SubSystem
-  SourceType "Unit Delay Enabled Resettable External Initial Condition"
-  Ports [4,1]
-  BlockInterfaceParameters {
-  tsamp : string
- }
-}
-
-Block {
-  BlockType SubSystem
-  SourceType "Unit Delay External Initial Condition"
-  Ports [2,1]
-  BlockInterfaceParameters {
-  tsamp : string
- }
-}
-
-Block {
-  BlockType SubSystem
   SourceType "Unit Delay Resettable"
   Ports [2,1]
   BlockInterfaceParameters {
@@ -496,26 +490,6 @@ Block {
 
 Block {
   BlockType SubSystem
-  SourceType "Unit Delay With Preview Enabled"
-  Ports [2,2]
-  BlockInterfaceParameters {
-  vinit : string
-  tsamp : string
- }
-}
-
-Block {
-  BlockType SubSystem
-  SourceType "Unit Delay With Preview Enabled Resettable"
-  Ports [3,2]
-  BlockInterfaceParameters {
-  vinit : string
-  tsamp : string
- }
-}
-
-Block {
-  BlockType SubSystem
   SourceType "Unit Delay With Preview Enabled Resettable External RV"
   Ports [4,2]
   BlockInterfaceParameters {
@@ -528,16 +502,6 @@ Block {
   BlockType SubSystem
   SourceType "Unit Delay With Preview Resettable"
   Ports [2,2]
-  BlockInterfaceParameters {
-  vinit : string
-  tsamp : string
- }
-}
-
-Block {
-  BlockType SubSystem
-  SourceType "Unit Delay With Preview Resettable External RV"
-  Ports [3,2]
   BlockInterfaceParameters {
   vinit : string
   tsamp : string
@@ -594,68 +558,6 @@ Block {
 
 Block {
   BlockType SubSystem
-  SourceType "Fixed-Point State-Space"
-  Ports [1,1]
-  BlockInterfaceParameters {
-  A : string
-  B : string
-  C : string
-  D : string
-  X0 : string
-  InternalDataType : string
-  StateEqScaling : string
-  OutputEqScaling : string
-  LockScale : boolean
-  RndMeth : enum
-  DoSatur : boolean
- }
-}
-
-Block {
-  BlockType SubSystem
-  SourceType "Transfer Fcn Direct Form II"
-  Ports [1,1]
-  BlockInterfaceParameters {
-  NumCoefVec : string
-  DenCoefVec : string
-  vinit : string
-  RndMeth : enum
-  DoSatur : boolean
- }
-}
-
-Block {
-  BlockType SubSystem
-  SourceType "Transfer Fcn Direct Form II Time Varying"
-  Ports [3,1]
-  BlockInterfaceParameters {
-  vinit : string
-  RndMeth : enum
-  DoSatur : boolean
- }
-}
-
-Block {
-  BlockType SubSystem
-  SourceType "Unit Delay Enabled"
-  Ports [2,1]
-  BlockInterfaceParameters {
-  vinit : string
-  tsamp : string
- }
-}
-
-Block {
-  BlockType SubSystem
-  SourceType "Unit Delay Enabled External Initial Condition"
-  Ports [3,1]
-  BlockInterfaceParameters {
-  tsamp : string
- }
-}
-
-Block {
-  BlockType SubSystem
   SourceType "Unit Delay Enabled Resettable"
   Ports [3,1]
   BlockInterfaceParameters {
@@ -696,26 +598,6 @@ Block {
   BlockType SubSystem
   SourceType "Unit Delay With Preview Enabled Resettable"
   Ports [3,2]
-  BlockInterfaceParameters {
-  vinit : string
-  tsamp : string
- }
-}
-
-Block {
-  BlockType SubSystem
-  SourceType "Unit Delay With Preview Enabled Resettable External RV"
-  Ports [4,2]
-  BlockInterfaceParameters {
-  vinit : string
-  tsamp : string
- }
-}
-
-Block {
-  BlockType SubSystem
-  SourceType "Unit Delay With Preview Resettable"
-  Ports [2,2]
   BlockInterfaceParameters {
   vinit : string
   tsamp : string
@@ -1599,17 +1481,6 @@ Block {
 }
 
 Block {
-  BlockType SubSystem
-  SourceType "Sine and Cosine"
-  Ports [1,1]
-  BlockInterfaceParameters {
-  Formula : enum
-  NumDataPoints : string
-  OutputWordLength : string
- }
-}
-
-Block {
   BlockType Abs
   Ports [1,1]
   BlockInterfaceParameters {
@@ -1847,44 +1718,6 @@ Block {
 }
 
 Block {
-  BlockType Product
-  Ports [2,1]
-  BlockInterfaceParameters {
-  Inputs : string
-  Multiplication : enum
-  CollapseMode : enum
-  CollapseDim : string
-  InputSameDT : boolean
-  OutMin : string
-  OutMax : string
-  OutDataTypeStr : string
-  LockScale : boolean
-  RndMeth : enum
-  SaturateOnIntegerOverflow : boolean
-  SampleTime : string
- }
-}
-
-Block {
-  BlockType Product
-  Ports [1,1]
-  BlockInterfaceParameters {
-  Inputs : string
-  Multiplication : enum
-  CollapseMode : enum
-  CollapseDim : string
-  InputSameDT : boolean
-  OutMin : string
-  OutMax : string
-  OutDataTypeStr : string
-  LockScale : boolean
-  RndMeth : enum
-  SaturateOnIntegerOverflow : boolean
-  SampleTime : string
- }
-}
-
-Block {
   BlockType RealImagToComplex
   Ports [2,1]
   BlockInterfaceParameters {
@@ -1976,16 +1809,6 @@ Block {
 }
 
 Block {
-  BlockType Concatenate
-  Ports [2,1]
-  BlockInterfaceParameters {
-  NumInputs : string
-  Mode : enum
-  ConcatenateDimension : string
- }
-}
-
-Block {
   BlockType "S-Function"
   SourceType "Sample Time Math"
   Ports [1,1]
@@ -1996,28 +1819,6 @@ Block {
   OutputDataTypeScalingMode : enum
   RndMeth : enum
   DoSatur : boolean
- }
-}
-
-Block {
-  BlockType Inport
-  Ports [0,1]
-  BlockInterfaceParameters {
-  Port : string
-  IconDisplay : enum
-  UseBusObject : boolean
-  BusObject : string
-  BusOutputAsStruct : boolean
-  PortDimensions : string
-  SampleTime : string
-  OutMin : string
-  OutMax : string
-  OutDataTypeStr : string
-  SignalType : enum
-  SamplingMode : enum
-  LatchByDelayingOutsideSignal : boolean
-  LatchByCopyingInsideSignal : boolean
-  Interpolate : boolean
  }
 }
 
@@ -2359,23 +2160,6 @@ Block {
 }
 
 Block {
-  BlockType MultiPortSwitch
-  Ports [4,1]
-  BlockInterfaceParameters {
-  Inputs : string
-  zeroidx : boolean
-  InputSameDT : boolean
-  OutMin : string
-  OutMax : string
-  OutDataTypeStr : string
-  LockScale : boolean
-  RndMeth : enum
-  SaturateOnIntegerOverflow : boolean
-  SampleTime : string
- }
-}
-
-Block {
   BlockType Mux
   Ports [2,1]
   BlockInterfaceParameters {
@@ -2566,20 +2350,6 @@ Block {
 }
 
 Block {
-  BlockType "S-Function"
-  SourceType "Sample Time Math"
-  Ports [1,1]
-  BlockInterfaceParameters {
-  TsampMathOp : enum
-  weightValue : string
-  TsampMathImp : enum
-  OutputDataTypeScalingMode : enum
-  RndMeth : enum
-  DoSatur : boolean
- }
-}
-
-Block {
   BlockType Width
   Ports [1,1]
   BlockInterfaceParameters {
@@ -2595,31 +2365,6 @@ Block {
   Format : enum
   Decimation : string
   Floating : boolean
- }
-}
-
-Block {
-  BlockType Scope
-  Ports []
-  BlockInterfaceParameters {
-  Location : "rectangle"
-  Open : boolean
-  NumInputPorts : string
-  TickLabels : enum
-  ZoomMode : enum
-  AxesTitles : "list"
-  Grid : enum
-  TimeRange : string
-  YMin : string
-  YMax : string
-  SaveToWorkspace : boolean
-  SaveName : string
-  DataFormat : enum
-  LimitDataPoints : boolean
-  MaxDataPoints : string
-  Decimation : string
-  SampleInput : boolean
-  SampleTime : string
  }
 }
 
@@ -2696,49 +2441,6 @@ Block {
   ymin : string
   ymax : string
   st : string
- }
-}
-
-Block {
-  BlockType Outport
-  Ports [1]
-  BlockInterfaceParameters {
-  Port : string
-  IconDisplay : enum
-  UseBusObject : boolean
-  BusObject : string
-  BusOutputAsStruct : boolean
-  PortDimensions : string
-  SampleTime : string
-  OutMin : string
-  OutMax : string
-  OutDataTypeStr : string
-  SignalType : enum
-  SamplingMode : enum
-  OutputWhenDisabled : enum
-  InitialOutput : string
- }
-}
-
-Block {
-  BlockType Inport
-  Ports [0,1]
-  BlockInterfaceParameters {
-  Port : string
-  IconDisplay : enum
-  UseBusObject : boolean
-  BusObject : string
-  BusOutputAsStruct : boolean
-  PortDimensions : string
-  SampleTime : string
-  OutMin : string
-  OutMax : string
-  OutDataTypeStr : string
-  SignalType : enum
-  SamplingMode : enum
-  LatchByDelayingOutsideSignal : boolean
-  LatchByCopyingInsideSignal : boolean
-  Interpolate : boolean
  }
 }
 
@@ -2906,23 +2608,6 @@ Block {
   SourceType "Sigbuilder block"
   Ports [0,1]
   BlockInterfaceParameters {
- }
-}
-
-Block {
-  BlockType Sin
-  Ports [0,1]
-  BlockInterfaceParameters {
-  SineType : enum
-  TimeSource : enum
-  Amplitude : string
-  Bias : string
-  Frequency : string
-  Phase : string
-  Samples : string
-  Offset : string
-  SampleTime : string
-  VectorParams1D : boolean
  }
 }
 
