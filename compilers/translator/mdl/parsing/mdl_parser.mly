@@ -943,9 +943,7 @@ block_default:
   | rotation { Block_rotation $1 }
   | show_name { Block_show_name $1 }
   | font_and_color { Block_font_and_color $1 }
-/*
   | zorder { Block_zorder $1 }
-*/
 ;
 
 /** Section block parameter defaults section **/
