@@ -14,7 +14,7 @@
 
 (* $Id$ *)
 
-(** {6 Handling and raising errors. *)
+(** {6 Handling and raising errors } *)
 
 type execution_error = {
   error : exn;
@@ -27,7 +27,7 @@ exception Execution_error of execution_error;;
 
 val execution_error : exn -> ('a, 'b) Ast_node.ast_node -> 'c;;
 
-(** {6 Finding AST locations. *)
+(** {6 Finding AST locations } *)
 
 val get_symbol_loc : unit -> Mtlb_location.t;;
 (** Get the location of the string that matches a grammar rule. *)
@@ -48,7 +48,7 @@ val get_op_loc : int -> Mtlb_location.t;;
  (Hence, [get_op_loc] is an alias for [get_rhs_loc].)
 *)
 
-(** {6 Building AST nodes. } *)
+(** {6 Building AST nodes } *)
 
 val make_ast_node :
   Mtlb_location.t -> 'desc -> 'info -> ('desc, 'info) Ast_node.ast_node
