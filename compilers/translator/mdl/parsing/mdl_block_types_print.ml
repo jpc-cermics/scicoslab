@@ -17,7 +17,6 @@
 open Mdl_block_types;;
 
 let string_of_block_type = function
-  | Simport_Unknown -> "Simport_Unknown"
   | Mdl_block_types.Interpolation_n_D -> "Interpolation_n-D"
   | Lookup_n_D -> "Lookup_n-D"
   | M_S_Function -> "M-S-Function"

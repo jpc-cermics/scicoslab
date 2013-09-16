@@ -161,7 +161,6 @@ List.iter
     "SignalSpecification", SignalSpecification;
     "SignalViewerScope", SignalViewerScope;
     "Signum", Signum;
-    "Simport_Unknown", Simport_Unknown;
     "Sin", Sin;
     "Sqrt", Sqrt;
     "Squeeze", Squeeze;
