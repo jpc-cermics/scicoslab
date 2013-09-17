@@ -37,21 +37,23 @@ PREREQUISITE_DIRS=\
 # simportlibs\
 # test_data\
 
-#STEPS=\
-# simportlibs\
-# test_data\
-# derive\
-# basics\
-# configuration\
-# parsing\
-# dast\
-# inheritance\
-# split\
-# matlab\
-# translation\
-# genr_block\
-# compiler\
-# driver\
+SRC_DIRS=\
+ derive\
+ basics\
+ configuration\
+ parsing\
+ dast\
+ inheritance\
+ split\
+ embedded\
+ matlab\
+ translation\
+ genr_block\
+ compiler\
+ driver\
+ lib\
+ scripts\
+ config\
 
 CAML_FILES=$(MDL_CAML_FILES)
 CAML_INCLUDES=$(MDL_CAML_INCLUDES)
@@ -166,7 +168,7 @@ showdoc: $(AUTO_DOC_OBJS)
 	$(BROWSER) $(AUTO_DOC_OBJS)
 
 identity:
-	FILES=`find . -type f -a -exec grep -l '$$Id:' {} \; | grep -v .svn` &&\
+	FILES=`find $(SRC_DIRS) -type f -a -exec grep -l '$$Id:' {} \; | grep -v .svn` &&\
 	for file in $$FILES; do\
 	  svn propset svn:keywords "Id" $$file;\
 	  IER=$$? &&\
