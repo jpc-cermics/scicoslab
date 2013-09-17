@@ -12,7 +12,7 @@
 (*                                                                     *)
 (***********************************************************************)
 
-(* $Id: code_to_scicoslab.ml 5651 2013-07-02 10:37:26Z weis $ *)
+(* $Id$ *)
 
 (** The set of instructions to generate Scicos schemes. *)
 

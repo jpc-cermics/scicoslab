@@ -12,7 +12,7 @@
 (*                                                                     *)
 (***********************************************************************)
 
-(* $Id: umarshal.ml 5890 2013-09-10 00:20:33Z weis $ *)
+(* $Id$ *)
 
 (** From MDL interface file to compiled interface file. *)
 

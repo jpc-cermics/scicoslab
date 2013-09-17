@@ -12,7 +12,7 @@
 (*                                                                     *)
 (***********************************************************************)
 
-(* $Id: code_to_scicoslab.mli 5339 2013-05-03 13:31:06Z weis $ *)
+(* $Id$ *)
 
 (** The procedure to print the Scicoslab instructions to generate
   the Scicos translation of an MDL file. *)

@@ -11,7 +11,7 @@
 #                                                                     #
 #*********************************************************************#
 
-# $Id: Makefile 5878 2013-09-09 18:24:14Z weis $ #
+# $Id$ #
 
 # This Makefile should be included at the end of the Makefile that handles a
 # set of Simulink files (to translate them to nsp or scicoslab).

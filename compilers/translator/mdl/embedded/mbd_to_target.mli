@@ -12,7 +12,7 @@
 (*                                                                     *)
 (***********************************************************************)
 
-(* $Id: mbd_to_target.mli 5604 2013-06-27 22:52:06Z weis $ *)
+(* $Id$ *)
 
 (** The procedures to translate Simulink embedded expressions to Scicos expressions. *)
 

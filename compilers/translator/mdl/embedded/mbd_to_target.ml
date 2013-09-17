@@ -12,7 +12,7 @@
 (*                                                                     *)
 (***********************************************************************)
 
-(* $Id: m_to_target.ml 5656 2013-07-02 11:30:09Z weis $ *)
+(* $Id$ *)
 
 (** The procedures to translate Simulink embedded expressions to Scicos expressions. *)
 
