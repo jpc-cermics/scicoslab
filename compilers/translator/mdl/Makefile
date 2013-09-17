@@ -19,6 +19,7 @@ ROOT_DIR=.
 MAIN_DIR=.
 BIN_DIR=$(MAIN_DIR)/bin
 LIB_DIR=$(MAIN_DIR)/lib
+AUTO_DOC_DIR=$(MAIN_DIR)/autodoc/html2
 
 CONFIG_DIR=$(MAIN_DIR)/config
 
@@ -27,6 +28,7 @@ include $(CONFIG_DIR)/Config.mk
 default: all
 
 include $(MAIN_DIR)/Objs.mk
+AUTO_DOC_OBJS=$(AUTO_DOC_DIR)/index.html
 
 PREREQUISITE_DIRS=\
  test_data\
@@ -71,6 +73,7 @@ EXE=$(BIN_DIR)/simport
 .PHONY: exebyt exebin info identity ignore
 .PHONY: bannerize bannerize-local bannerize-matlab
 .PHONY: test test-no-warnings test-nw
+.PHONY: autodoc show
 
 byt: $(CAML_FILES) exebyt $(SIMPORT_LIBRARY_OBJS)
 
@@ -153,6 +156,14 @@ info:
 	echo "SIMPORT_LIBRARY_OBJS are" &&\
 	echo $(SIMPORT_LIBRARY_OBJS) &&\
 	echo
+
+autodoc: $(AUTO_DOC_OBJS)
+
+$(AUTO_DOC_OBJS): $(CAML_FILES) $(SIMPORT_LIBRARY_OBJS)
+	HTMLDIR=$(AUTO_DOC_DIR) $(MAIN_DIR)/scripts/generate_htmldoc.sh
+
+showdoc: $(AUTO_DOC_OBJS)
+	$(BROWSER) $(AUTO_DOC_OBJS)
 
 identity:
 	FILES=`find . -type f -a -exec grep -l '$$Id:' {} \; | grep -v .svn` &&\
