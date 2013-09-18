@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 
 #######################################################################
 #                                                                     #
@@ -22,41 +22,13 @@ then
     HTMLDIR=autodoc/html
 fi
 
-function adddir {
-    new=-1
-    for d in ${dirlist[@]}
-    do
-    	if [ $d = $1 ]
-    	then
-	    return
-    	fi
-    done
-    dirlist[${#dirlist[@]}]=$1
-}
-
-echo "generating file list"
-files=$(find . -type f -name \*.cmi)
-
-dirlist=()
-for file in $files;
-do
-    dir=$(dirname $file)
-    adddir $dir
-done
-
-dirs=
-for d in ${dirlist[@]}
-do
-    if [ -z "$dirs" ]
-    then
-	dirs="-I $d"
-    else
-	dirs="$dirs -I $d"
-    fi
-done
+dirs="-I ./dast -I ./inheritance -I ./matlab/parsing -I ./matlab/translating"
+dirs="$dirs -I ./genr_block -I ./split -I ./parsing -I ./embedded -I ./derive"
+dirs="$dirs -I ./translation -I ./driver -I ./configuration -I ./basics"
+dirs="$dirs -I ./compiler"
 
 rm -f $DUMPFILE
-for file in $files;
+for file in $(find . -type f -name '*.cmi');
 do
     if [ -r $DUMPFILE ]
     then
