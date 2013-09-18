@@ -165,7 +165,7 @@ $(AUTO_DOC_OBJS): $(CAML_FILES) $(SIMPORT_LIBRARY_OBJS)
 	HTMLDIR=$(AUTO_DOC_DIR) $(MAIN_DIR)/scripts/generate_htmldoc.sh
 
 showdoc: $(AUTO_DOC_OBJS)
-	$(BROWSER) $(AUTO_DOC_OBJS)
+	$(BROWSER) $(AUTO_DOC_OBJS) &
 
 identity:
 	FILES=`find $(SRC_DIRS) -type f -a -exec grep -l '$$Id:' {} \; | grep -v .svn` &&\
