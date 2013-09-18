@@ -26,16 +26,17 @@ and explicit_file_name = string
 and file_suffix = Suffix of string
 ;;
 
-let builtin_source_file = "-";;
-let builtin_target_file = "-";;
+let std_io_file = "-";;
+let builtin_source_file = std_io_file;;
+let builtin_target_file = std_io_file;;
 
 let check_suffix fname (Suffix suff) =
-  fname = builtin_source_file ||
+  fname = std_io_file ||
   Filename.check_suffix fname suff
 ;;
 
 let add_suffix fname (Suffix suff) =
-  if fname = builtin_source_file then fname else
+  if fname = std_io_file then fname else
   fname ^ suff
 ;;
 
@@ -116,30 +117,30 @@ let kfind f fname =
 ;;
 
 let open_in fname =
-  if fname = builtin_source_file then Pervasives.stdin else
+  if fname = std_io_file then Pervasives.stdin else
   kfind Pervasives.open_in fname
 ;;
 let open_in_bin  fname =
-  if fname = builtin_source_file then Pervasives.stdin else
+  if fname = std_io_file then Pervasives.stdin else
   kfind Pervasives.open_in_bin fname
 ;;
 
 let open_out fname =
-  if fname = builtin_target_file then Pervasives.stdout else
+  if fname = std_io_file then Pervasives.stdout else
   kfind Pervasives.open_out fname
 ;;
-
 let open_out_bin fname =
-  if fname = builtin_target_file then Pervasives.stdout else
+  if fname = std_io_file then Pervasives.stdout else
   kfind Pervasives.open_out_bin fname
 ;;
 
-let find =
-  kfind (fun s -> if Sys.file_exists s then s else raise (Sys_error s))
+let find fname =
+  if fname = std_io_file then fname else
+  kfind (fun s -> if Sys.file_exists s then s else raise (Sys_error s)) fname
 ;;
 
 let exists fname =
-  fname = builtin_source_file ||
+  fname = std_io_file ||
   try kfind
         (fun s -> Sys.file_exists s || raise (Sys_error s)) fname with
   | Sys_error _ -> false
@@ -149,8 +150,8 @@ let close_in ic =
   if ic != stdin then Pervasives.close_in ic
 ;;
 
-let close_out ic =
-  if ic != stdout then Pervasives.close_out ic
+let close_out oc =
+  if oc != stdout then Pervasives.close_out oc
 ;;
 
 (*

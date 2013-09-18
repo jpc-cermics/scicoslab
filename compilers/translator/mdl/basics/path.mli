@@ -16,7 +16,7 @@
 
 (** {3 Defining a path machinery to find files in the file system} *)
 
-(** In this mpodule, the special file descriptors corresponding to channels
+(** In this module, the special file descriptors corresponding to channels
   [!Pervasives.stdin] and [Pervasives.stdout] are encoded as the file name
   "-".
 
