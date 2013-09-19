@@ -327,24 +327,40 @@ let find_mask_prompts mask_prompt_string =
          s)
 ;;
 
+let list_mapi f init =
+  let rec loop accu i = function
+    | [] -> List.rev accu
+    | x :: l -> loop (f i x :: accu) (i + 1) l in
+  loop [] init
+;;
+
+let make_mask_variable var_num prompt =
+  let var = Printf.sprintf "%s%d" "m_a_s_k_" var_num in
+  (var, var_num, prompt)
+;;
+
+let make_mask_variables prompts = list_mapi make_mask_variable 1 prompts;;
+
 let get_mask_variables mask_variables mask_prompts =
 
   let ib = Scanf.Scanning.from_string mask_variables in
 
-  let rec loop accu = function
+  let rec loop i accu = function
     | [] -> List.rev accu
     | mask_prompt :: mask_prompts ->
       if Scanf.Scanning.end_of_input ib then
-        Say.fatal_error
-          "Mdl_to_scicos.get_mask_variables: \
-           too many mask prompts for mask parameters"
+        let mask_variable = make_mask_variable i mask_prompt in
+        loop (succ i) (mask_variable :: accu) mask_prompts
       else
         Scanf.bscanf ib "%s@=%c%d;"
           (fun var var_code var_num ->
            match var_code with
            | '&' | '@' ->
-             let mask_variable = var, var_num, mask_prompt in
-             loop (mask_variable :: accu) mask_prompts
+             let mask_variable =
+               if var_num = i
+               then var, var_num, mask_prompt
+               else make_mask_variable i mask_prompt in
+             loop (succ i) (mask_variable :: accu) mask_prompts
            | c ->
              Say.fatal_error
                (Printf.sprintf
@@ -354,7 +370,7 @@ let get_mask_variables mask_variables mask_prompts =
                   c)) in
 
   try
-    loop [] mask_prompts
+    loop 1 [] mask_prompts
   with
   | Scanf.Scan_failure s
   | Failure s ->
@@ -363,20 +379,6 @@ let get_mask_variables mask_variables mask_prompts =
          "Mdl_to_scicos.get_mask_variables: while scanning %S, encountered %s"
          mask_variables
          s)
-;;
-
-let list_mapi f init =
-  let rec loop accu i = function
-    | [] -> List.rev accu
-    | x :: l -> loop (f i x :: accu) (i + 1) l in
-  loop [] init
-;;
-
-let make_mask_variables pref prompts =
-  list_mapi (fun var_num prompt ->
-    let var = Printf.sprintf "%s%d" pref var_num in
-    (var, var_num, prompt))
-    1 prompts
 ;;
 
 let get_mask_items mask_value_string mask_vars =
@@ -445,7 +447,7 @@ let get_mask_and_context is_field get_field =
   let mask_variables =
     if is_field "MaskVariables"
     then get_mask_variables (get_string_field "MaskVariables") mask_prompts
-    else make_mask_variables "m_a_s_k_" mask_prompts in
+    else make_mask_variables mask_prompts in
 
   let mask_items =
     let mask_value_string =
