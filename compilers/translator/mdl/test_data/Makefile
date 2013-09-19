@@ -114,7 +114,7 @@ general_MTLB_OBJS=\
 
 geometry_MTLB_OBJS=\
  $(geometry_MTLB_SRC_FILES:.mtlb=.sci)\
-  $(geometry_MTLB_SRC_FILES:.mtlb=.nsp)\
+ $(geometry_MTLB_SRC_FILES:.mtlb=.nsp)\
  $(geometry_MTLB_SRC_FILES:.mtlb=.m)
 
 io_MTLB_OBJS=\
@@ -162,7 +162,7 @@ INCLUDE_FILES=mdli_list mdl_explicit_list simulink_mbd_list mtlb_list depend
 .PHONY: compile-simulink_mbd
 .PHONY: mdli_list mdl_explicit_list simulink_mbd_list mtlb_list
 
-all: byt bin
+all: compile
 
 byt bin: compile
 
