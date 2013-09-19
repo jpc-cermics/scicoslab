@@ -348,9 +348,9 @@ Block {
   SourceType "Cross Correlator"
   Ports [2]
   BlockInterfaceParameters {
-  npts : string
-  HowOften : string
-  sampleT : string
+   npts : string
+   HowOften : string
+   sampleT : string
  }
 }
 
@@ -359,7 +359,7 @@ Block {
   SourceType "Floating Bar Plot"
   Ports []
   BlockInterfaceParameters {
-  yLim : string
+    yLim : string
  }
 }
 
@@ -368,10 +368,10 @@ Block {
   SourceType "Power Spectral Density"
   Ports [1]
   BlockInterfaceParameters {
-  npts : string
-  fftpts : string
-  HowOften : string
-  sampleT : string
+    npts : string
+    fftpts : string
+    HowOften : string
+    sampleT : string
  }
 }
 
@@ -380,10 +380,10 @@ Block {
   SourceType "Spectrum Analyzer"
   Ports [2]
   BlockInterfaceParameters {
-  npts : string
-  fftpts : string
-  HowOften : string
-  sampleT : string
+    npts : string
+    fftpts : string
+    HowOften : string
+    sampleT : string
  }
 }
 
@@ -392,17 +392,17 @@ Block {
   SourceType "Fixed-Point State-Space"
   Ports [1,1]
   BlockInterfaceParameters {
-  A : string
-  B : string
-  C : string
-  D : string
-  X0 : string
-  InternalDataType : string
-  StateEqScaling : string
-  OutputEqScaling : string
-  LockScale : boolean
-  RndMeth : enum
-  DoSatur : boolean
+    A : string
+    B : string
+    C : string
+    D : string
+    X0 : string
+    InternalDataType : string
+    StateEqScaling : string
+    OutputEqScaling : string
+    LockScale : boolean
+    RndMeth : enum
+    DoSatur : boolean
  }
 }
 
@@ -411,11 +411,11 @@ Block {
   SourceType "Transfer Fcn Direct Form II"
   Ports [1,1]
   BlockInterfaceParameters {
-  NumCoefVec : string
-  DenCoefVec : string
-  vinit : string
-  RndMeth : enum
-  DoSatur : boolean
+    NumCoefVec : string
+    DenCoefVec : string
+    vinit : string
+    RndMeth : enum
+    DoSatur : boolean
  }
 }
 
@@ -424,9 +424,9 @@ Block {
   SourceType "Transfer Fcn Direct Form II Time Varying"
   Ports [3,1]
   BlockInterfaceParameters {
-  vinit : string
-  RndMeth : enum
-  DoSatur : boolean
+    vinit : string
+    RndMeth : enum
+    DoSatur : boolean
  }
 }
 
@@ -435,8 +435,8 @@ Block {
   SourceType "Unit Delay Enabled"
   Ports [2,1]
   BlockInterfaceParameters {
-  vinit : string
-  tsamp : string
+    vinit : string
+    tsamp : string
  }
 }
 
@@ -445,7 +445,7 @@ Block {
   SourceType "Unit Delay Enabled External Initial Condition"
   Ports [3,1]
   BlockInterfaceParameters {
-  tsamp : string
+    tsamp : string
  }
 }
 
@@ -454,8 +454,8 @@ Block {
   SourceType "Unit Delay Resettable"
   Ports [2,1]
   BlockInterfaceParameters {
-  vinit : string
-  tsamp : string
+    vinit : string
+    tsamp : string
  }
 }
 
@@ -464,7 +464,7 @@ Block {
   SourceType "Unit Delay Resettable External Initial Condition"
   Ports [3,1]
   BlockInterfaceParameters {
-  tsamp : string
+    tsamp : string
  }
 }
 
@@ -473,8 +473,8 @@ Block {
   SourceType "Unit Delay With Preview Enabled Resettable External RV"
   Ports [4,2]
   BlockInterfaceParameters {
-  vinit : string
-  tsamp : string
+    vinit : string
+    tsamp : string
  }
 }
 
@@ -483,8 +483,8 @@ Block {
   SourceType "Unit Delay With Preview Resettable"
   Ports [2,2]
   BlockInterfaceParameters {
-  vinit : string
-  tsamp : string
+    vinit : string
+    tsamp : string
  }
 }
 
@@ -541,8 +541,8 @@ Block {
   SourceType "Unit Delay Enabled Resettable"
   Ports [3,1]
   BlockInterfaceParameters {
-  vinit : string
-  tsamp : string
+    vinit : string
+    tsamp : string
  }
 }
 
@@ -551,7 +551,7 @@ Block {
   SourceType "Unit Delay Enabled Resettable External Initial Condition"
   Ports [4,1]
   BlockInterfaceParameters {
-  tsamp : string
+    tsamp : string
  }
 }
 
@@ -560,7 +560,7 @@ Block {
   SourceType "Unit Delay External Initial Condition"
   Ports [2,1]
   BlockInterfaceParameters {
-  tsamp : string
+    tsamp : string
  }
 }
 
@@ -569,8 +569,8 @@ Block {
   SourceType "Unit Delay With Preview Enabled"
   Ports [2,2]
   BlockInterfaceParameters {
-  vinit : string
-  tsamp : string
+    vinit : string
+    tsamp : string
  }
 }
 
@@ -579,8 +579,8 @@ Block {
   SourceType "Unit Delay With Preview Enabled Resettable"
   Ports [3,2]
   BlockInterfaceParameters {
-  vinit : string
-  tsamp : string
+    vinit : string
+    tsamp : string
  }
 }
 
@@ -589,8 +589,8 @@ Block {
   SourceType "Unit Delay With Preview Resettable External RV"
   Ports [3,2]
   BlockInterfaceParameters {
-  vinit : string
-  tsamp : string
+    vinit : string
+    tsamp : string
  }
 }
 
@@ -598,7 +598,7 @@ Block {
   BlockType Derivative
   Ports [1,1]
   BlockInterfaceParameters {
-  LinearizePole : string
+    LinearizePole : string
  }
 }
 
@@ -606,18 +606,18 @@ Block {
   BlockType Integrator
   Ports [1,1]
   BlockInterfaceParameters {
-  ExternalReset : enum
-  InitialConditionSource : enum
-  InitialCondition : string
-  LimitOutput : boolean
-  UpperSaturationLimit : string
-  LowerSaturationLimit : string
-  ShowSaturationPort : boolean
-  ShowStatePort : boolean
-  AbsoluteTolerance : string
-  IgnoreLimit : boolean
-  ZeroCross : boolean
-  ContinuousStateAttributes : string
+    ExternalReset : enum
+    InitialConditionSource : enum
+    InitialCondition : string
+    LimitOutput : boolean
+    UpperSaturationLimit : string
+    LowerSaturationLimit : string
+    ShowSaturationPort : boolean
+    ShowStatePort : boolean
+    AbsoluteTolerance : string
+    IgnoreLimit : boolean
+    ZeroCross : boolean
+    ContinuousStateAttributes : string
  }
 }
 
@@ -625,13 +625,13 @@ Block {
   BlockType StateSpace
   Ports [1,1]
   BlockInterfaceParameters {
-  A : string
-  B : string
-  C : string
-  D : string
-  X0 : string
-  AbsoluteTolerance : string
-  ContinuousStateAttributes : string
+    A : string
+    B : string
+    C : string
+    D : string
+    X0 : string
+    AbsoluteTolerance : string
+    ContinuousStateAttributes : string
  }
 }
 
@@ -639,10 +639,10 @@ Block {
   BlockType TransferFcn
   Ports [1,1]
   BlockInterfaceParameters {
-  Numerator : string
-  Denominator : string
-  AbsoluteTolerance : string
-  ContinuousStateAttributes : string
+    Numerator : string
+    Denominator : string
+    AbsoluteTolerance : string
+    ContinuousStateAttributes : string
  }
 }
 
@@ -650,12 +650,12 @@ Block {
   BlockType TransportDelay
   Ports [1,1]
   BlockInterfaceParameters {
-  DelayTime : string
-  InitialOutput : string
-  BufferSize : string
-  FixedBuffer : boolean
-  TransDelayFeedthrough : boolean
-  PadeOrder : string
+    DelayTime : string
+    InitialOutput : string
+    BufferSize : string
+    FixedBuffer : boolean
+    TransDelayFeedthrough : boolean
+    PadeOrder : string
  }
 }
 
@@ -663,16 +663,16 @@ Block {
   BlockType VariableTransportDelay
   Ports [2,1]
   BlockInterfaceParameters {
-  VariableDelayType : enum
-  MaximumDelay : string
-  InitialOutput : string
-  MaximumPoints : string
-  FixedBuffer : boolean
-  ZeroDelay : boolean
-  TransDelayFeedthrough : boolean
-  PadeOrder : string
-  AbsoluteTolerance : string
-  ContinuousStateAttributes : string
+    VariableDelayType : enum
+    MaximumDelay : string
+    InitialOutput : string
+    MaximumPoints : string
+    FixedBuffer : boolean
+    ZeroDelay : boolean
+    TransDelayFeedthrough : boolean
+    PadeOrder : string
+    AbsoluteTolerance : string
+    ContinuousStateAttributes : string
  }
 }
 
@@ -680,11 +680,11 @@ Block {
   BlockType ZeroPole
   Ports [1,1]
   BlockInterfaceParameters {
-  Zeros : string
-  Poles : string
-  Gain : string
-  AbsoluteTolerance : string
-  ContinuousStateAttributes : string
+    Zeros : string
+    Poles : string
+    Gain : string
+    AbsoluteTolerance : string
+    ContinuousStateAttributes : string
  }
 }
 
@@ -692,10 +692,10 @@ Block {
   BlockType Backlash
   Ports [1,1]
   BlockInterfaceParameters {
-  BacklashWidth : string
-  InitialOutput : string
-  ZeroCross : boolean
-  SampleTime : string
+    BacklashWidth : string
+    InitialOutput : string
+    ZeroCross : boolean
+    SampleTime : string
  }
 }
 
@@ -704,8 +704,8 @@ Block {
   SourceType "Coulombic and Viscous Friction"
   Ports [1,1]
   BlockInterfaceParameters {
-  offset : string
-  gain : string
+    offset : string
+    gain : string
  }
 }
 
@@ -713,12 +713,12 @@ Block {
   BlockType DeadZone
   Ports [1,1]
   BlockInterfaceParameters {
-  LowerValue : string
-  UpperValue : string
-  SaturateOnIntegerOverflow : boolean
-  LinearizeAsGain : boolean
-  ZeroCross : boolean
-  SampleTime : string
+    LowerValue : string
+    UpperValue : string
+    SaturateOnIntegerOverflow : boolean
+    LinearizeAsGain : boolean
+    ZeroCross : boolean
+    SampleTime : string
  }
 }
 
@@ -734,11 +734,11 @@ Block {
   BlockType HitCross
   Ports [1,1]
   BlockInterfaceParameters {
-  HitCrossingOffset : string
-  HitCrossingDirection : enum
-  ShowOutputPort : boolean
-  ZeroCross : boolean
-  SampleTime : string
+    HitCrossingOffset : string
+    HitCrossingDirection : enum
+    ShowOutputPort : boolean
+    ZeroCross : boolean
+    SampleTime : string
  }
 }
 
@@ -746,9 +746,9 @@ Block {
   BlockType Quantizer
   Ports [1,1]
   BlockInterfaceParameters {
-  QuantizationInterval : string
-  LinearizeAsGain : boolean
-  SampleTime : string
+    QuantizationInterval : string
+    LinearizeAsGain : boolean
+    SampleTime : string
  }
 }
 
@@ -756,11 +756,11 @@ Block {
   BlockType RateLimiter
   Ports [1,1]
   BlockInterfaceParameters {
-  RisingSlewLimit : string
-  FallingSlewLimit : string
-  SampleTimeMode : enum
-  InitialCondition : string
-  LinearizeAsGain : boolean
+    RisingSlewLimit : string
+    FallingSlewLimit : string
+    SampleTimeMode : enum
+    InitialCondition : string
+    LinearizeAsGain : boolean
  }
 }
 
@@ -776,15 +776,15 @@ Block {
   BlockType Relay
   Ports [1,1]
   BlockInterfaceParameters {
-  OnSwitchValue : string
-  OffSwitchValue : string
-  OnOutputValue : string
-  OffOutputValue : string
-  OutMin : string
-  OutMax : string
-  OutDataTypeStr : string
-  ZeroCross : boolean
-  SampleTime : string
+    OnSwitchValue : string
+    OffSwitchValue : string
+    OnOutputValue : string
+    OffOutputValue : string
+    OutMin : string
+    OutMax : string
+    OutDataTypeStr : string
+    ZeroCross : boolean
+    SampleTime : string
  }
 }
 
@@ -792,16 +792,16 @@ Block {
   BlockType Saturate
   Ports [1,1]
   BlockInterfaceParameters {
-  UpperLimit : string
-  LowerLimit : string
-  LinearizeAsGain : boolean
-  ZeroCross : boolean
-  SampleTime : string
-  OutMin : string
-  OutMax : string
-  OutDataTypeStr : string
-  LockScale : boolean
-  RndMeth : enum
+    UpperLimit : string
+    LowerLimit : string
+    LinearizeAsGain : boolean
+    ZeroCross : boolean
+    SampleTime : string
+    OutMin : string
+    OutMax : string
+    OutDataTypeStr : string
+    LockScale : boolean
+    RndMeth : enum
  }
 }
 
@@ -810,15 +810,15 @@ Block {
   SourceType "Saturation Dynamic"
   Ports [3,1]
   BlockInterfaceParameters {
-  OutMin : string
-  OutMax : string
-  OutDataTypeStr : string
-  OutputDataTypeScalingMode : enum
-  OutDataType : string
-  OutScaling : string
-  LockScale : boolean
-  RndMeth : enum
-  DoSatur : boolean
+    OutMin : string
+    OutMax : string
+    OutDataTypeStr : string
+    OutputDataTypeScalingMode : enum
+    OutDataType : string
+    OutScaling : string
+    LockScale : boolean
+    RndMeth : enum
+    DoSatur : boolean
  }
 }
 
@@ -827,7 +827,7 @@ Block {
   SourceType "Wrap To Zero"
   Ports [1,1]
   BlockInterfaceParameters {
-  Threshold : string
+    Threshold : string
  }
 }
 
@@ -836,16 +836,16 @@ Block {
   SourceType "Difference"
   Ports [1,1]
   BlockInterfaceParameters {
-  ICPrevInput : string
-  OutMin : string
-  OutMax : string
-  OutDataTypeStr : string
-  OutputDataTypeScalingMode : enum
-  OutDataType : string
-  OutScaling : string
-  LockScale : boolean
-  RndMeth : enum
-  DoSatur : boolean
+    ICPrevInput : string
+    OutMin : string
+    OutMax : string
+    OutDataTypeStr : string
+    OutputDataTypeScalingMode : enum
+    OutDataType : string
+    OutScaling : string
+    LockScale : boolean
+    RndMeth : enum
+    DoSatur : boolean
  }
 }
 
@@ -853,13 +853,13 @@ Block {
   BlockType DiscreteTransferFcn
   Ports [1,1]
   BlockInterfaceParameters {
-  Numerator : string
-  Denominator : string
-  SampleTime : string
-  StateIdentifier : string
-  StateMustResolveToSignalObject : boolean
-  RTWStateStorageClass : enum
-  RTWStateStorageTypeQualifier : string
+    Numerator : string
+    Denominator : string
+    SampleTime : string
+    StateIdentifier : string
+    StateMustResolveToSignalObject : boolean
+    RTWStateStorageClass : enum
+    RTWStateStorageTypeQualifier : string
  }
 }
 
@@ -867,14 +867,14 @@ Block {
   BlockType DiscreteZeroPole
   Ports [1,1]
   BlockInterfaceParameters {
-  Zeros : string
-  Poles : string
-  Gain : string
-  SampleTime : string
-  StateIdentifier : string
-  StateMustResolveToSignalObject : boolean
-  RTWStateStorageClass : enum
-  RTWStateStorageTypeQualifier : string
+    Zeros : string
+    Poles : string
+    Gain : string
+    SampleTime : string
+    StateIdentifier : string
+    StateMustResolveToSignalObject : boolean
+    RTWStateStorageClass : enum
+    RTWStateStorageTypeQualifier : string
  }
 }
 
@@ -883,17 +883,17 @@ Block {
   SourceType "Discrete Derivative"
   Ports [1,1]
   BlockInterfaceParameters {
-  gainval : string
-  ICPrevScaledInput : string
-  OutMin : string
-  OutMax : string
-  OutDataTypeStr : string
-  OutputDataTypeScalingMode : enum
-  OutDataType : string
-  OutScaling : string
-  LockScale : boolean
-  RndMeth : enum
-  DoSatur : boolean
+    gainval : string
+    ICPrevScaledInput : string
+    OutMin : string
+    OutMax : string
+    OutDataTypeStr : string
+    OutputDataTypeScalingMode : enum
+    OutDataType : string
+    OutScaling : string
+    LockScale : boolean
+    RndMeth : enum
+    DoSatur : boolean
  }
 }
 
@@ -901,26 +901,26 @@ Block {
   BlockType DiscreteFir
   Ports [1,1]
   BlockInterfaceParameters {
-  CoefSource : enum
-  enableDSPFilters : boolean
-  FirFiltStruct : enum
-  SlFirFiltStruct : enum
-  NumCoeffs : string
-  IC : string
-  SampleTime : string
-  CoefMin : string
-  CoefMax : string
-  OutMin : string
-  OutMax : string
-  TapSumDataTypeStr : string
-  CoefDataTypeStr : string
-  ProductDataTypeStr : string
-  AccumDataTypeStr : string
-  StateDataTypeStr : string
-  OutDataTypeStr : string
-  LockScale : boolean
-  RndMeth : enum
-  SaturateOnIntegerOverflow : boolean
+    CoefSource : enum
+    enableDSPFilters : boolean
+    FirFiltStruct : enum
+    SlFirFiltStruct : enum
+    NumCoeffs : string
+    IC : string
+    SampleTime : string
+    CoefMin : string
+    CoefMax : string
+    OutMin : string
+    OutMax : string
+    TapSumDataTypeStr : string
+    CoefDataTypeStr : string
+    ProductDataTypeStr : string
+    AccumDataTypeStr : string
+    StateDataTypeStr : string
+    OutDataTypeStr : string
+    LockScale : boolean
+    RndMeth : enum
+    SaturateOnIntegerOverflow : boolean
  }
 }
 
@@ -928,13 +928,13 @@ Block {
   BlockType DiscreteFilter
   Ports [1,1]
   BlockInterfaceParameters {
-  Numerator : string
-  Denominator : string
-  SampleTime : string
-  StateIdentifier : string
-  StateMustResolveToSignalObject : boolean
-  RTWStateStorageClass : enum
-  RTWStateStorageTypeQualifier : string
+    Numerator : string
+    Denominator : string
+    SampleTime : string
+    StateIdentifier : string
+    StateMustResolveToSignalObject : boolean
+    RTWStateStorageClass : enum
+    RTWStateStorageTypeQualifier : string
  }
 }
 
@@ -942,16 +942,16 @@ Block {
   BlockType DiscreteStateSpace
   Ports [1,1]
   BlockInterfaceParameters {
-  A : string
-  B : string
-  C : string
-  D : string
-  X0 : string
-  SampleTime : string
-  StateIdentifier : string
-  StateMustResolveToSignalObject : boolean
-  RTWStateStorageClass : enum
-  RTWStateStorageTypeQualifier : string
+    A : string
+    B : string
+    C : string
+    D : string
+    X0 : string
+    SampleTime : string
+    StateIdentifier : string
+    StateMustResolveToSignalObject : boolean
+    RTWStateStorageClass : enum
+    RTWStateStorageTypeQualifier : string
  }
 }
 
@@ -959,29 +959,29 @@ Block {
   BlockType DiscreteIntegrator
   Ports [1,1]
   BlockInterfaceParameters {
-  IntegratorMethod : enum
-  gainval : string
-  ExternalReset : enum
-  InitialConditionSource : enum
-  InitialCondition : string
-  InitialConditionMode : enum
-  SampleTime : string
-  OutMin : string
-  OutMax : string
-  OutDataTypeStr : string
-  LockScale : boolean
-  RndMeth : enum
-  SaturateOnIntegerOverflow : boolean
-  LimitOutput : boolean
-  UpperSaturationLimit : string
-  LowerSaturationLimit : string
-  ShowSaturationPort : boolean
-  ShowStatePort : boolean
-  IgnoreLimit : boolean
-  StateIdentifier : string
-  StateMustResolveToSignalObject : boolean
-  RTWStateStorageClass : enum
-  RTWStateStorageTypeQualifier : string
+    IntegratorMethod : enum
+    gainval : string
+    ExternalReset : enum
+    InitialConditionSource : enum
+    InitialCondition : string
+    InitialConditionMode : enum
+    SampleTime : string
+    OutMin : string
+    OutMax : string
+    OutDataTypeStr : string
+    LockScale : boolean
+    RndMeth : enum
+    SaturateOnIntegerOverflow : boolean
+    LimitOutput : boolean
+    UpperSaturationLimit : string
+    LowerSaturationLimit : string
+    ShowSaturationPort : boolean
+    ShowStatePort : boolean
+    IgnoreLimit : boolean
+    StateIdentifier : string
+    StateMustResolveToSignalObject : boolean
+    RTWStateStorageClass : enum
+    RTWStateStorageTypeQualifier : string
  }
 }
 
@@ -990,7 +990,7 @@ Block {
   SourceType "First-Order Hold"
   Ports [1,1]
   BlockInterfaceParameters {
-  Ts : string
+    Ts : string
  }
 }
 
@@ -999,9 +999,9 @@ Block {
   SourceType "Integer Delay"
   Ports [1,1]
   BlockInterfaceParameters {
-  vinit : string
-  samptime : string
-  NumDelays : string
+    vinit : string
+    samptime : string
+    NumDelays : string
  }
 }
 
@@ -1009,14 +1009,14 @@ Block {
   BlockType Memory
   Ports [1,1]
   BlockInterfaceParameters {
-  X0 : string
-  InheritSampleTime : boolean
-  LinearizeMemory : boolean
-  LinearizeAsDelay : boolean
-  StateIdentifier : string
-  StateMustResolveToSignalObject : boolean
-  RTWStateStorageClass : enum
-  RTWStateStorageTypeQualifier : string
+    X0 : string
+    InheritSampleTime : boolean
+    LinearizeMemory : boolean
+    LinearizeAsDelay : boolean
+    StateIdentifier : string
+    StateMustResolveToSignalObject : boolean
+    RTWStateStorageClass : enum
+    RTWStateStorageTypeQualifier : string
  }
 }
 
@@ -1025,11 +1025,11 @@ Block {
   SourceType "Tapped Delay Line"
   Ports [1,1]
   BlockInterfaceParameters {
-  vinit : string
-  samptime : string
-  NumDelays : string
-  DelayOrder : enum
-  includeCurrent : boolean
+    vinit : string
+    samptime : string
+    NumDelays : string
+    DelayOrder : enum
+    includeCurrent : boolean
  }
 }
 
@@ -1038,10 +1038,10 @@ Block {
   SourceType "First Order Transfer Fcn"
   Ports [1,1]
   BlockInterfaceParameters {
-  PoleZ : string
-  ICPrevOutput : string
-  RndMeth : enum
-  DoSatur : boolean
+    PoleZ : string
+    ICPrevOutput : string
+    RndMeth : enum
+    DoSatur : boolean
  }
 }
 
@@ -1050,12 +1050,12 @@ Block {
   SourceType "Lead or Lag Compensator"
   Ports [1,1]
   BlockInterfaceParameters {
-  PoleZ : string
-  ZeroZ : string
-  ICPrevOutput : string
-  ICPrevInput : string
-  RndMeth : enum
-  DoSatur : boolean
+    PoleZ : string
+    ZeroZ : string
+    ICPrevOutput : string
+    ICPrevInput : string
+    RndMeth : enum
+    DoSatur : boolean
  }
 }
 
@@ -1064,22 +1064,22 @@ Block {
   SourceType "Transfer Fcn Real Zero"
   Ports [1,1]
   BlockInterfaceParameters {
-  ZeroZ : string
-  ICPrevInput : string
-  RndMeth : enum
-  DoSatur : boolean
+    ZeroZ : string
+    ICPrevInput : string
+    RndMeth : enum
+    DoSatur : boolean
  }
 }
 Block {
   BlockType UnitDelay
   Ports [1,1]
   BlockInterfaceParameters {
-  X0 : string
-  SampleTime : string
-  StateIdentifier : string
-  StateMustResolveToSignalObject : boolean
-  RTWStateStorageClass : enum
-  RTWStateStorageTypeQualifier : string
+    X0 : string
+    SampleTime : string
+    StateIdentifier : string
+    StateMustResolveToSignalObject : boolean
+    RTWStateStorageClass : enum
+    RTWStateStorageTypeQualifier : string
  }
 }
 
@@ -1087,7 +1087,7 @@ Block {
   BlockType ZeroOrderHold
   Ports [1,1]
   BlockInterfaceParameters {
-  SampleTime : string
+    SampleTime : string
  }
 }
 
@@ -1096,7 +1096,7 @@ Block {
   SourceType "Bit Clear"
   Ports [1,1]
   BlockInterfaceParameters {
-  iBit : string
+    iBit : string
  }
 }
 
@@ -1105,7 +1105,7 @@ Block {
   SourceType "Bit Set"
   Ports [1,1]
   BlockInterfaceParameters {
-  iBit : string
+    iBit : string
  }
 }
 
@@ -1114,11 +1114,11 @@ Block {
   SourceType "Bitwise Operator"
   Ports [1,1]
   BlockInterfaceParameters {
-  logicop : enum
-  UseBitMask : boolean
-  NumInputPorts : string
-  BitMask : string
-  BitMaskRealWorld : enum
+    logicop : enum
+    UseBitMask : boolean
+    NumInputPorts : string
+    BitMask : string
+    BitMaskRealWorld : enum
  }
 }
 
@@ -1126,8 +1126,8 @@ Block {
   BlockType CombinatorialLogic
   Ports [1,1]
   BlockInterfaceParameters {
-  TruthTable : string
-  SampleTime : string
+    TruthTable : string
+    SampleTime : string
  }
 }
 
@@ -1136,10 +1136,10 @@ Block {
   SourceType "Compare To Constant"
   Ports [1,1]
   BlockInterfaceParameters {
-  relop : enum
-  const : string
-  LogicOutDataTypeMode : enum
-  ZeroCross : boolean
+    relop : enum
+    const : string
+    LogicOutDataTypeMode : enum
+    ZeroCross : boolean
  }
 }
 
@@ -1148,9 +1148,9 @@ Block {
   SourceType "Compare To Zero"
   Ports [1,1]
   BlockInterfaceParameters {
-  relop : enum
-  LogicOutDataTypeMode : enum
-  ZeroCross : boolean
+    relop : enum
+    LogicOutDataTypeMode : enum
+    ZeroCross : boolean
  }
 }
 
@@ -1159,7 +1159,7 @@ Block {
   SourceType "Detect Change"
   Ports [1,1]
   BlockInterfaceParameters {
-  vinit : string
+    vinit : string
  }
 }
 
@@ -1168,7 +1168,7 @@ Block {
   SourceType "Detect Decrease"
   Ports [1,1]
   BlockInterfaceParameters {
-  vinit : string
+    vinit : string
  }
 }
 
@@ -1177,7 +1177,7 @@ Block {
   SourceType "Detect Increase"
   Ports [1,1]
   BlockInterfaceParameters {
-  vinit : string
+    vinit : string
  }
 }
 
@@ -1186,7 +1186,7 @@ Block {
   SourceType "Detect Fall Negative"
   Ports [1,1]
   BlockInterfaceParameters {
-  vinit : string
+    vinit : string
  }
 }
 
@@ -1195,7 +1195,7 @@ Block {
   SourceType "Detect Fall Nonpositive"
   Ports [1,1]
   BlockInterfaceParameters {
-  vinit : string
+    vinit : string
  }
 }
 
@@ -1204,7 +1204,7 @@ Block {
   SourceType "Detect Rise Nonnegative"
   Ports [1,1]
   BlockInterfaceParameters {
-  vinit : string
+    vinit : string
  }
 }
 
@@ -1213,7 +1213,7 @@ Block {
   SourceType "Detect Rise Positive"
   Ports [1,1]
   BlockInterfaceParameters {
-  vinit : string
+    vinit : string
  }
 }
 
@@ -1222,10 +1222,10 @@ Block {
   SourceType "Extract Bits"
   Ports [1,1]
   BlockInterfaceParameters {
-  bitsToExtract : enum
-  numBits : string
-  bitIdxRange : string
-  outScalingMode : enum
+    bitsToExtract : enum
+    numBits : string
+    bitIdxRange : string
+    outScalingMode : enum
  }
 }
 
@@ -1234,11 +1234,11 @@ Block {
   SourceType "Interval Test"
   Ports [1,1]
   BlockInterfaceParameters {
-  IntervalClosedRight : boolean
-  uplimit : string
-  IntervalClosedLeft : boolean
-  lowlimit : string
-  LogicOutDataTypeMode : enum
+    IntervalClosedRight : boolean
+    uplimit : string
+    IntervalClosedLeft : boolean
+    lowlimit : string
+    LogicOutDataTypeMode : enum
  }
 }
 
@@ -1247,9 +1247,9 @@ Block {
   SourceType "Interval Test Dynamic"
   Ports [3,1]
   BlockInterfaceParameters {
-  IntervalClosedRight : boolean
-  IntervalClosedLeft : boolean
-  LogicOutDataTypeMode : enum
+    IntervalClosedRight : boolean
+    IntervalClosedLeft : boolean
+    LogicOutDataTypeMode : enum
  }
 }
 
@@ -1257,12 +1257,12 @@ Block {
   BlockType Logic
   Ports [2,1]
   BlockInterfaceParameters {
-  Operator : enum
-  Inputs : string
-  IconShape : enum
-  AllPortsSameDT : boolean
-  OutDataTypeStr : string
-  SampleTime : string
+    Operator : enum
+    Inputs : string
+    IconShape : enum
+    AllPortsSameDT : boolean
+    OutDataTypeStr : string
+    SampleTime : string
  }
 }
 
@@ -1270,11 +1270,11 @@ Block {
   BlockType RelationalOperator
   Ports [2,1]
   BlockInterfaceParameters {
-  Operator : enum
-  InputSameDT : boolean
-  OutDataTypeStr : string
-  ZeroCross : boolean
-  SampleTime : string
+    Operator : enum
+    InputSameDT : boolean
+    OutDataTypeStr : string
+    ZeroCross : boolean
+    SampleTime : string
  }
 }
 
@@ -1283,8 +1283,8 @@ Block {
   SourceType "Shift Arithmetic"
   Ports [1,1]
   BlockInterfaceParameters {
-  nBitShiftRight : string
-  nBinPtShiftRight : string
+    nBitShiftRight : string
+    nBinPtShiftRight : string
  }
 }
 
@@ -1293,9 +1293,9 @@ Block {
   SourceType "Sine and Cosine"
   Ports [1,1]
   BlockInterfaceParameters {
-  Formula : enum
-  NumDataPoints : string
-  OutputWordLength : string
+    Formula : enum
+    NumDataPoints : string
+    OutputWordLength : string
  }
 }
 
@@ -1304,13 +1304,13 @@ Block {
   SourceType "LookupNDDirect"
   Ports [2,1]
   BlockInterfaceParameters {
-  maskTabDims : enum
-  explicitNumDims : string
-  outDims : enum
-  tabIsInput : boolean
-  mxTable : string
-  clipFlag : enum
-  samptime : string
+    maskTabDims : enum
+    explicitNumDims : string
+    outDims : enum
+    tabIsInput : boolean
+    mxTable : string
+    clipFlag : enum
+    samptime : string
  }
 }
 
@@ -1318,20 +1318,20 @@ Block {
   BlockType "Interpolation_n-D"
   Ports [4,1]
   BlockInterfaceParameters {
-  NumberOfTableDimensions : string
-  Table : string
-  InterpMethod : enum
-  ExtrapMethod : enum
-  RangeErrorMode : enum
-  CheckIndexInCode : boolean
-  ValidIndexMayReachLast : boolean
-  NumSelectionDims : string
-  OutMin : string
-  OutMax : string
-  OutDataTypeStr : string
-  LockScale : boolean
-  RndMeth : enum
-  SampleTime : string
+    NumberOfTableDimensions : string
+    Table : string
+    InterpMethod : enum
+    ExtrapMethod : enum
+    RangeErrorMode : enum
+    CheckIndexInCode : boolean
+    ValidIndexMayReachLast : boolean
+    NumSelectionDims : string
+    OutMin : string
+    OutMax : string
+    OutDataTypeStr : string
+    LockScale : boolean
+    RndMeth : enum
+    SampleTime : string
  }
 }
 
@@ -1340,14 +1340,14 @@ Block {
   SourceType "Lookup Table Dynamic"
   Ports [3,1]
   BlockInterfaceParameters {
-  LookUpMeth : enum
-  OutDataTypeStr : string
-  OutputDataTypeScalingMode : enum
-  OutDataType : string
-  OutScaling : string
-  LockScale : boolean
-  RndMeth : enum
-  DoSatur : boolean
+    LookUpMeth : enum
+    OutDataTypeStr : string
+    OutputDataTypeScalingMode : enum
+    OutDataType : string
+    OutScaling : string
+    LockScale : boolean
+    RndMeth : enum
+    DoSatur : boolean
  }
 }
 
@@ -1355,18 +1355,18 @@ Block {
   BlockType Lookup2D
   Ports [2,1]
   BlockInterfaceParameters {
-  RowIndex : string
-  ColumnIndex : string
-  Table : string
-  LookUpMeth : enum
-  InputSameDT : boolean
-  OutMin : string
-  OutMax : string
-  OutDataTypeStr : string
-  LockScale : boolean
-  RndMeth : enum
-  SaturateOnIntegerOverflow : boolean
-  SampleTime : string
+    RowIndex : string
+    ColumnIndex : string
+    Table : string
+    LookUpMeth : enum
+    InputSameDT : boolean
+    OutMin : string
+    OutMax : string
+    OutDataTypeStr : string
+    LockScale : boolean
+    RndMeth : enum
+    SaturateOnIntegerOverflow : boolean
+    SampleTime : string
  }
 }
 
@@ -1374,53 +1374,53 @@ Block {
   BlockType "Lookup_n-D"
   Ports [2,1]
   BlockInterfaceParameters {
-  NumberOfTableDimensions : string
-  BreakpointsForDimension1 : string
-  BreakpointsForDimension2 : string
-  BreakpointsForDimension3 : string
-  BreakpointsForDimension4 : string
-  BreakpointsForDimension5 : string
-  BreakpointsForDimension6 : string
-  BreakpointsForDimension7 : string
-  BreakpointsForDimension8 : string
-  BreakpointsForDimension9 : string
-  BreakpointsForDimension10 : string
-  BreakpointsForDimension11 : string
-  BreakpointsForDimension12 : string
-  BreakpointsForDimension13 : string
-  BreakpointsForDimension14 : string
-  BreakpointsForDimension15 : string
-  BreakpointsForDimension16 : string
-  BreakpointsForDimension17 : string
-  BreakpointsForDimension18 : string
-  BreakpointsForDimension19 : string
-  BreakpointsForDimension20 : string
-  BreakpointsForDimension21 : string
-  BreakpointsForDimension22 : string
-  BreakpointsForDimension23 : string
-  BreakpointsForDimension24 : string
-  BreakpointsForDimension25 : string
-  BreakpointsForDimension26 : string
-  BreakpointsForDimension27 : string
-  BreakpointsForDimension28 : string
-  BreakpointsForDimension29 : string
-  BreakpointsForDimension30 : string
-  IndexSearchMethod : enum
-  BeginIndexSearchUsingPreviousIndexResult : boolean
-  UseOneInputPortForAllInputData : boolean
-  Table : string
-  InterpMethod : enum
-  ExtrapMethod : enum
-  ProcessOutOfRangeInput : enum
-  UseLastTableValue : boolean
-  SampleTime : string
-  InputSameDT : boolean
-  OutMin : string
-  OutMax : string
-  OutDataTypeStr : string
-  LockScale : boolean
-  RndMeth : enum
-  FractionDataTypeStr : string
+    NumberOfTableDimensions : string
+    BreakpointsForDimension1 : string
+    BreakpointsForDimension2 : string
+    BreakpointsForDimension3 : string
+    BreakpointsForDimension4 : string
+    BreakpointsForDimension5 : string
+    BreakpointsForDimension6 : string
+    BreakpointsForDimension7 : string
+    BreakpointsForDimension8 : string
+    BreakpointsForDimension9 : string
+    BreakpointsForDimension10 : string
+    BreakpointsForDimension11 : string
+    BreakpointsForDimension12 : string
+    BreakpointsForDimension13 : string
+    BreakpointsForDimension14 : string
+    BreakpointsForDimension15 : string
+    BreakpointsForDimension16 : string
+    BreakpointsForDimension17 : string
+    BreakpointsForDimension18 : string
+    BreakpointsForDimension19 : string
+    BreakpointsForDimension20 : string
+    BreakpointsForDimension21 : string
+    BreakpointsForDimension22 : string
+    BreakpointsForDimension23 : string
+    BreakpointsForDimension24 : string
+    BreakpointsForDimension25 : string
+    BreakpointsForDimension26 : string
+    BreakpointsForDimension27 : string
+    BreakpointsForDimension28 : string
+    BreakpointsForDimension29 : string
+    BreakpointsForDimension30 : string
+    IndexSearchMethod : enum
+    BeginIndexSearchUsingPreviousIndexResult : boolean
+    UseOneInputPortForAllInputData : boolean
+    Table : string
+    InterpMethod : enum
+    ExtrapMethod : enum
+    ProcessOutOfRangeInput : enum
+    UseLastTableValue : boolean
+    SampleTime : string
+    InputSameDT : boolean
+    OutMin : string
+    OutMax : string
+    OutDataTypeStr : string
+    LockScale : boolean
+    RndMeth : enum
+    FractionDataTypeStr : string
  }
 }
 
@@ -1428,16 +1428,16 @@ Block {
   BlockType Lookup
   Ports [1,1]
   BlockInterfaceParameters {
-  InputValues : string
-  Table : string
-  LookUpMeth : enum
-  OutMin : string
-  OutMax : string
-  OutDataTypeStr : string
-  LockScale : boolean
-  RndMeth : enum
-  SaturateOnIntegerOverflow : boolean
-  SampleTime : string
+    InputValues : string
+    Table : string
+    LookUpMeth : enum
+    OutMin : string
+    OutMax : string
+    OutDataTypeStr : string
+    LockScale : boolean
+    RndMeth : enum
+    SaturateOnIntegerOverflow : boolean
+    SampleTime : string
  }
 }
 
@@ -1445,18 +1445,18 @@ Block {
   BlockType PreLookup
   Ports [1,2]
   BlockInterfaceParameters {
-  BreakpointsData : string
-  IndexSearchMethod : enum
-  BeginIndexSearchUsingPreviousIndexResult : boolean
-  OutputOnlyTheIndex : boolean
-  ProcessOutOfRangeInput : enum
-  UseLastBreakpoint : boolean
-  ActionForOutOfRangeInput : enum
-  SampleTime : string
-  OutDataTypeStr : string
-  Out2DataTypeStr : string
-  LockScale : boolean
-  RndMeth : enum
+    BreakpointsData : string
+    IndexSearchMethod : enum
+    BeginIndexSearchUsingPreviousIndexResult : boolean
+    OutputOnlyTheIndex : boolean
+    ProcessOutOfRangeInput : enum
+    UseLastBreakpoint : boolean
+    ActionForOutOfRangeInput : enum
+    SampleTime : string
+    OutDataTypeStr : string
+    Out2DataTypeStr : string
+    LockScale : boolean
+    RndMeth : enum
  }
 }
 
@@ -1464,13 +1464,13 @@ Block {
   BlockType Abs
   Ports [1,1]
   BlockInterfaceParameters {
-  ZeroCross : boolean
-  SampleTime : string
-  OutMax : string
-  OutDataTypeStr : string
-  LockScale : boolean
-  RndMeth : enum
-  SaturateOnIntegerOverflow : boolean
+    ZeroCross : boolean
+    SampleTime : string
+    OutMax : string
+    OutDataTypeStr : string
+    LockScale : boolean
+    RndMeth : enum
+    SaturateOnIntegerOverflow : boolean
  }
 }
 
@@ -1478,19 +1478,19 @@ Block {
   BlockType Sum
   Ports [2,1]
   BlockInterfaceParameters {
-  IconShape : enum
-  Inputs : string
-  CollapseMode : enum
-  CollapseDim : string
-  InputSameDT : boolean
-  AccumDataTypeStr : string
-  OutMin : string
-  OutMax : string
-  OutDataTypeStr : string
-  LockScale : boolean
-  RndMeth : enum
-  SaturateOnIntegerOverflow : boolean
-  SampleTime : string
+    IconShape : enum
+    Inputs : string
+    CollapseMode : enum
+    CollapseDim : string
+    InputSameDT : boolean
+    AccumDataTypeStr : string
+    OutMin : string
+    OutMax : string
+    OutDataTypeStr : string
+    LockScale : boolean
+    RndMeth : enum
+    SaturateOnIntegerOverflow : boolean
+    SampleTime : string
  }
 }
 
@@ -1499,7 +1499,7 @@ Block {
   SourceType "Algebraic Constraint"
   Ports [1,1]
   BlockInterfaceParameters {
-  z0 : string
+    z0 : string
  }
 }
 
@@ -1507,17 +1507,17 @@ Block {
   BlockType Assignment
   Ports [2,1]
   BlockInterfaceParameters {
-  NumberOfDimensions : string
-  IndexMode : enum
-  OutputInitialize : enum
-  IndexOptionArray : "matrix"
-  IndexParamArray : "matrix"
-  OutputSizeArray : "matrix"
-  DiagnosticForDimensions : enum
-  SampleTime : string
-  IndexOptions : string
-  Indices : string
-  OutputSizes : string
+    NumberOfDimensions : string
+    IndexMode : enum
+    OutputInitialize : enum
+    IndexOptionArray : "matrix"
+    IndexParamArray : "matrix"
+    OutputSizeArray : "matrix"
+    DiagnosticForDimensions : enum
+    SampleTime : string
+    IndexOptions : string
+    Indices : string
+    OutputSizes : string
  }
 }
 
@@ -1525,8 +1525,8 @@ Block {
   BlockType Bias
   Ports [1,1]
   BlockInterfaceParameters {
-  Bias : string
-  SaturateOnIntegerOverflow : boolean
+    Bias : string
+    SaturateOnIntegerOverflow : boolean
  }
 }
 
@@ -1534,8 +1534,8 @@ Block {
   BlockType ComplexToMagnitudeAngle
   Ports [1,2]
   BlockInterfaceParameters {
-  Output : enum
-  SampleTime : string
+    Output : enum
+    SampleTime : string
  }
 }
 
@@ -1543,8 +1543,8 @@ Block {
   BlockType ComplexToRealImag
   Ports [1,2]
   BlockInterfaceParameters {
-  Output : enum
-  SampleTime : string
+    Output : enum
+    SampleTime : string
  }
 }
 
@@ -1552,18 +1552,18 @@ Block {
   BlockType Product
   Ports [2,1]
   BlockInterfaceParameters {
-  Inputs : string
-  Multiplication : enum
-  CollapseMode : enum
-  CollapseDim : string
-  InputSameDT : boolean
-  OutMin : string
-  OutMax : string
-  OutDataTypeStr : string
-  LockScale : boolean
-  RndMeth : enum
-  SaturateOnIntegerOverflow : boolean
-  SampleTime : string
+    Inputs : string
+    Multiplication : enum
+    CollapseMode : enum
+    CollapseDim : string
+    InputSameDT : boolean
+    OutMin : string
+    OutMax : string
+    OutDataTypeStr : string
+    LockScale : boolean
+    RndMeth : enum
+    SaturateOnIntegerOverflow : boolean
+    SampleTime : string
  }
 }
 
@@ -1572,14 +1572,14 @@ Block {
   SourceType "Dot Product"
   Ports [2,1]
   BlockInterfaceParameters {
-  InputSameDT : boolean
-  OutDataTypeStr : string
-  OutputDataTypeScalingMode : enum
-  OutDataType : string
-  OutScaling : string
-  LockScale : boolean
-  RndMeth : enum
-  DoSatur : boolean
+    InputSameDT : boolean
+    OutDataTypeStr : string
+    OutputDataTypeScalingMode : enum
+    OutDataType : string
+    OutScaling : string
+    LockScale : boolean
+    RndMeth : enum
+    DoSatur : boolean
  }
 }
 
@@ -1587,14 +1587,14 @@ Block {
   BlockType DotProduct
   Ports [2,1]
   BlockInterfaceParameters {
-  SampleTime : string
-  InputSameDT : boolean
-  OutMin : string
-  OutMax : string
-  OutDataTypeStr : string
-  LockScale : boolean
-  RndMeth : enum
-  SaturateOnIntegerOverflow : boolean
+    SampleTime : string
+    InputSameDT : boolean
+    OutMin : string
+    OutMax : string
+    OutDataTypeStr : string
+    LockScale : boolean
+    RndMeth : enum
+    SaturateOnIntegerOverflow : boolean
  }
 }
 
@@ -1602,18 +1602,18 @@ Block {
   BlockType Gain
   Ports [1,1]
   BlockInterfaceParameters {
-  Gain : string
-  Multiplication : enum
-  ParamMin : string
-  ParamMax : string
-  ParamDataTypeStr : string
-  OutMin : string
-  OutMax : string
-  OutDataTypeStr : string
-  LockScale : boolean
-  RndMeth : enum
-  SaturateOnIntegerOverflow : boolean
-  SampleTime : string
+    Gain : string
+    Multiplication : enum
+    ParamMin : string
+    ParamMax : string
+    ParamDataTypeStr : string
+    OutMin : string
+    OutMax : string
+    OutDataTypeStr : string
+    LockScale : boolean
+    RndMeth : enum
+    SaturateOnIntegerOverflow : boolean
+    SampleTime : string
  }
 }
 
@@ -1621,9 +1621,9 @@ Block {
   BlockType MagnitudeAngleToComplex
   Ports [2,1]
   BlockInterfaceParameters {
-  Input : enum
-  ConstantPart : string
-  SampleTime : string
+    Input : enum
+    ConstantPart : string
+    SampleTime : string
  }
 }
 
@@ -1631,15 +1631,15 @@ Block {
   BlockType Math
   Ports [1,1]
   BlockInterfaceParameters {
-  Operator : enum
-  OutputSignalType : enum
-  SampleTime : string
-  OutMin : string
-  OutMax : string
-  OutDataTypeStr : string
-  LockScale : boolean
-  RndMeth : enum
-  SaturateOnIntegerOverflow : boolean
+    Operator : enum
+    OutputSignalType : enum
+    SampleTime : string
+    OutMin : string
+    OutMax : string
+    OutDataTypeStr : string
+    LockScale : boolean
+    RndMeth : enum
+    SaturateOnIntegerOverflow : boolean
  }
 }
 
@@ -1647,9 +1647,9 @@ Block {
   BlockType Concatenate
   Ports [2,1]
   BlockInterfaceParameters {
-  NumInputs : string
-  Mode : enum
-  ConcatenateDimension : string
+    NumInputs : string
+    Mode : enum
+    ConcatenateDimension : string
  }
 }
 
@@ -1657,17 +1657,17 @@ Block {
   BlockType MinMax
   Ports [1,1]
   BlockInterfaceParameters {
-  Function : enum
-  Inputs : string
-  InputSameDT : boolean
-  OutMin : string
-  OutMax : string
-  OutDataTypeStr : string
-  LockScale : boolean
-  RndMeth : enum
-  SaturateOnIntegerOverflow : boolean
-  ZeroCross : boolean
-  SampleTime : string
+    Function : enum
+    Inputs : string
+    InputSameDT : boolean
+    OutMin : string
+    OutMax : string
+    OutDataTypeStr : string
+    LockScale : boolean
+    RndMeth : enum
+    SaturateOnIntegerOverflow : boolean
+    ZeroCross : boolean
+    SampleTime : string
  }
 }
 
@@ -1677,7 +1677,7 @@ Block {
   Ports [2,1]
   BlockInterfaceParameters {
   Function : enum
-  vinit : string
+    vinit : string
  }
 }
 
@@ -1685,7 +1685,7 @@ Block {
   BlockType PermuteDimensions
   Ports [1,1]
   BlockInterfaceParameters {
-  Order : string
+    Order : string
  }
 }
 
@@ -1693,7 +1693,7 @@ Block {
   BlockType Polyval
   Ports [1,1]
   BlockInterfaceParameters {
-  Coefs : string
+    Coefs : string
  }
 }
 
@@ -1701,9 +1701,9 @@ Block {
   BlockType RealImagToComplex
   Ports [2,1]
   BlockInterfaceParameters {
-  Input : enum
-  ConstantPart : string
-  SampleTime : string
+    Input : enum
+    ConstantPart : string
+    SampleTime : string
  }
 }
 
@@ -1711,8 +1711,8 @@ Block {
   BlockType Reshape
   Ports [1,1]
   BlockInterfaceParameters {
-  OutputDimensionality : enum
-  OutputDimensions : string
+    OutputDimensionality : enum
+    OutputDimensions : string
  }
 }
 
@@ -1720,8 +1720,8 @@ Block {
   BlockType Rounding
   Ports [1,1]
   BlockInterfaceParameters {
-  Operator : enum
-  SampleTime : string
+    Operator : enum
+    SampleTime : string
  }
 }
 
@@ -1729,8 +1729,8 @@ Block {
   BlockType Signum
   Ports [1,1]
   BlockInterfaceParameters {
-  ZeroCross : boolean
-  SampleTime : string
+    ZeroCross : boolean
+    SampleTime : string
  }
 }
 
@@ -1738,16 +1738,16 @@ Block {
   BlockType Sin
   Ports [1,1]
   BlockInterfaceParameters {
-  SineType : enum
-  TimeSource : enum
-  Amplitude : string
-  Bias : string
-  Frequency : string
-  Phase : string
-  Samples : string
-  Offset : string
-  SampleTime : string
-  VectorParams1D : boolean
+    SineType : enum
+    TimeSource : enum
+    Amplitude : string
+    Bias : string
+    Frequency : string
+    Phase : string
+    Samples : string
+    Offset : string
+    SampleTime : string
+    VectorParams1D : boolean
  }
 }
 
@@ -1756,9 +1756,9 @@ Block {
   SourceType "Slider Gain"
   Ports [1,1]
   BlockInterfaceParameters {
-  low : string
-  gain : string
-  high : string
+    low : string
+    gain : string
+    high : string
  }
 }
 
@@ -1773,9 +1773,9 @@ Block {
   BlockType Trigonometry
   Ports [1,1]
   BlockInterfaceParameters {
-  Operator : enum
-  OutputSignalType : enum
-  SampleTime : string
+    Operator : enum
+    OutputSignalType : enum
+    SampleTime : string
  }
 }
 
@@ -1784,7 +1784,7 @@ Block {
   SourceType "Unary Minus"
   Ports [1,1]
   BlockInterfaceParameters {
-  DoSatur : boolean
+    DoSatur : boolean
  }
 }
 
@@ -1793,12 +1793,12 @@ Block {
   SourceType "Sample Time Math"
   Ports [1,1]
   BlockInterfaceParameters {
-  TsampMathOp : enum
-  weightValue : string
-  TsampMathImp : enum
-  OutputDataTypeScalingMode : enum
-  RndMeth : enum
-  DoSatur : boolean
+    tsampMathOp : enum
+    weightValue : string
+    tsampMathImp : enum
+    OutputDataTypeScalingMode : enum
+    RndMeth : enum
+    DoSatur : boolean
  }
 }
 
@@ -1806,9 +1806,9 @@ Block {
   BlockType EnablePort
   Ports []
   BlockInterfaceParameters {
-  StatesWhenEnabling : enum
-  ShowOutputPort : boolean
-  ZeroCross : boolean
+    StatesWhenEnabling : enum
+    ShowOutputPort : boolean
+    ZeroCross : boolean
  }
 }
 
@@ -1816,13 +1816,13 @@ Block {
   BlockType TriggerPort
   Ports []
   BlockInterfaceParameters {
-  TriggerType : enum
-  StatesWhenEnabling : enum
-  ShowOutputPort : boolean
-  OutputDataType : enum
-  SampleTimeType : enum
-  SampleTime : string
-  ZeroCross : boolean
+    TriggerType : enum
+    StatesWhenEnabling : enum
+    ShowOutputPort : boolean
+    OutputDataType : enum
+    SampleTimeType : enum
+    SampleTime : string
+    ZeroCross : boolean
  }
 }
 
@@ -1871,8 +1871,8 @@ Block {
   SourceType "Function-Call Generator"
   Ports [0,1]
   BlockInterfaceParameters {
-  sample_time : string
-  numberOfIterations : string
+    sample_time : string
+    numberOfIterations : string
  }
 }
 
@@ -1888,12 +1888,12 @@ Block {
   BlockType If
   Ports [1,2]
   BlockInterfaceParameters {
-  NumInputs : string
-  IfExpression : string
-  ElseIfExpressions : string
-  ShowElse : boolean
-  ZeroCross : boolean
-  SampleTime : string
+    NumInputs : string
+    IfExpression : string
+    ElseIfExpressions : string
+    ShowElse : boolean
+    ZeroCross : boolean
+    SampleTime : string
  }
 }
 
@@ -1909,10 +1909,10 @@ Block {
   BlockType ModelReference
   Ports []
   BlockInterfaceParameters {
-  ModelName : string
-  ParameterArgumentNames : string
-  ParameterArgumentValues : string
-  SimulationMode : enum
+    ModelName : string
+    ParameterArgumentNames : string
+    ParameterArgumentValues : string
+    SimulationMode : enum
  }
 }
 
@@ -1936,10 +1936,10 @@ Block {
   BlockType SwitchCase
   Ports [1,2]
   BlockInterfaceParameters {
-  CaseConditions : string
-  CaseShowDefault : boolean
-  ZeroCross : boolean
-  SampleTime : string
+    CaseConditions : string
+    CaseShowDefault : boolean
+    ZeroCross : boolean
+    SampleTime : string
  }
 }
 
@@ -1971,20 +1971,20 @@ Block {
   BlockType Outport
   Ports [1]
   BlockInterfaceParameters {
-  Port : string
-  IconDisplay : enum
-  UseBusObject : boolean
-  BusObject : string
-  BusOutputAsStruct : boolean
-  PortDimensions : string
-  SampleTime : string
-  OutMin : string
-  OutMax : string
-  OutDataTypeStr : string
-  SignalType : enum
-  SamplingMode : enum
-  OutputWhenDisabled : enum
-  InitialOutput : string
+    Port : string
+    IconDisplay : enum
+    UseBusObject : boolean
+    BusObject : string
+    BusOutputAsStruct : boolean
+    PortDimensions : string
+    SampleTime : string
+    OutMin : string
+    OutMax : string
+    OutDataTypeStr : string
+    SignalType : enum
+    SamplingMode : enum
+    OutputWhenDisabled : enum
+    InitialOutput : string
  }
 }
 
@@ -1992,8 +1992,8 @@ Block {
   BlockType BusAssignment
   Ports [2,1]
   BlockInterfaceParameters {
-  AssignedSignals : string
-  InputSignals : "matrix"
+    AssignedSignals : string
+    InputSignals : "matrix"
  }
 }
 
@@ -2001,8 +2001,8 @@ Block {
   BlockType BusCreator
   Ports [2,1]
   BlockInterfaceParameters {
-  Inputs : string
-  DisplayOption : enum
+    Inputs : string
+    DisplayOption : enum
  }
 }
 
@@ -2010,9 +2010,9 @@ Block {
   BlockType BusSelector
   Ports [1,2]
   BlockInterfaceParameters {
-  OutputSignals : string
-  OutputAsBus : boolean
-  InputSignals : "matrix"
+    OutputSignals : string
+    OutputAsBus : boolean
+    InputSignals : "matrix"
  }
 }
 
@@ -2020,20 +2020,20 @@ Block {
   BlockType DataStoreMemory
   Ports []
   BlockInterfaceParameters {
-  DataStoreName : string
-  ReadBeforeWriteMsg : enum
-  WriteAfterWriteMsg : enum
-  WriteAfterReadMsg : enum
-  InitialValue : string
-  StateMustResolveToSignalObject : boolean
-  RTWStateStorageClass : enum
-  RTWStateStorageTypeQualifier : string
-  VectorParams1D : boolean
-  ShowAdditionalParam : boolean
-  OutMin : string
-  OutMax : string
-  OutDataTypeStr : string
-  SignalType : enum
+    DataStoreName : string
+    ReadBeforeWriteMsg : enum
+    WriteAfterWriteMsg : enum
+    WriteAfterReadMsg : enum
+    InitialValue : string
+    StateMustResolveToSignalObject : boolean
+    RTWStateStorageClass : enum
+    RTWStateStorageTypeQualifier : string
+    VectorParams1D : boolean
+    ShowAdditionalParam : boolean
+    OutMin : string
+    OutMax : string
+    OutDataTypeStr : string
+    SignalType : enum
  }
 }
 
@@ -2041,8 +2041,8 @@ Block {
   BlockType DataStoreRead
   Ports [0,1]
   BlockInterfaceParameters {
-  DataStoreName : string
-  SampleTime : string
+    DataStoreName : string
+    SampleTime : string
  }
 }
 
@@ -2050,8 +2050,8 @@ Block {
   BlockType DataStoreWrite
   Ports [1]
   BlockInterfaceParameters {
-  DataStoreName : string
-  SampleTime : string
+    DataStoreName : string
+    SampleTime : string
  }
 }
 
@@ -2059,9 +2059,9 @@ Block {
   BlockType Demux
   Ports [1,2]
   BlockInterfaceParameters {
-  Outputs : string
-  DisplayOption : enum
-  BusSelectionMode : boolean
+    Outputs : string
+    DisplayOption : enum
+    BusSelectionMode : boolean
  }
 }
 
@@ -2077,8 +2077,8 @@ Block {
   BlockType From
   Ports [0,1]
   BlockInterfaceParameters {
-  GotoTag : string
-  IconDisplay : enum
+    GotoTag : string
+    IconDisplay : enum
  }
 }
 
@@ -2086,9 +2086,9 @@ Block {
   BlockType Goto
   Ports [1]
   BlockInterfaceParameters {
-  GotoTag : string
-  IconDisplay : enum
-  TagVisibility : enum
+    GotoTag : string
+    IconDisplay : enum
+    TagVisibility : enum
  }
 }
 
@@ -2096,7 +2096,7 @@ Block {
   BlockType GotoTagVisibility
   Ports []
   BlockInterfaceParameters {
-  GotoTag : string
+    GotoTag : string
  }
 }
 
@@ -2104,16 +2104,16 @@ Block {
   BlockType MultiPortSwitch
   Ports [2,1]
   BlockInterfaceParameters {
-  Inputs : string
-  zeroidx : boolean
-  InputSameDT : boolean
-  OutMin : string
-  OutMax : string
-  OutDataTypeStr : string
-  LockScale : boolean
-  RndMeth : enum
-  SaturateOnIntegerOverflow : boolean
-  SampleTime : string
+    Inputs : string
+    zeroidx : boolean
+    InputSameDT : boolean
+    OutMin : string
+    OutMax : string
+    OutDataTypeStr : string
+    LockScale : boolean
+    RndMeth : enum
+    SaturateOnIntegerOverflow : boolean
+    SampleTime : string
  }
 }
 
@@ -2122,9 +2122,9 @@ Block {
   SourceType "Manual Switch"
   Ports [2,1]
   BlockInterfaceParameters {
-  sw : string
-  action : string
-  varsize : boolean
+    sw : string
+    action : string
+    varsize : boolean
  }
 }
 
@@ -2132,10 +2132,10 @@ Block {
   BlockType Merge
   Ports [2,1]
   BlockInterfaceParameters {
-  Inputs : string
-  InitialOutput : string
-  AllowUnequalInputPortWidths : boolean
-  InputPortOffsets : string
+    Inputs : string
+    InitialOutput : string
+    AllowUnequalInputPortWidths : boolean
+    InputPortOffsets : string
  }
 }
 
@@ -2143,8 +2143,8 @@ Block {
   BlockType Mux
   Ports [2,1]
   BlockInterfaceParameters {
-  Inputs : string
-  DisplayOption : enum
+    Inputs : string
+    DisplayOption : enum
  }
 }
 
@@ -2152,16 +2152,16 @@ Block {
   BlockType Selector
   Ports [1,1]
   BlockInterfaceParameters {
-  NumberOfDimensions : string
-  IndexMode : enum
-  IndexOptionArray : "matrix"
-  IndexParamArray : "matrix"
-  OutputSizeArray : "matrix"
-  InputPortWidth : string
-  SampleTime : string
-  IndexOptions : string
-  Indices : string
-  OutputSizes : string
+    NumberOfDimensions : string
+    IndexMode : enum
+    IndexOptionArray : "matrix"
+    IndexParamArray : "matrix"
+    OutputSizeArray : "matrix"
+    InputPortWidth : string
+    SampleTime : string
+    IndexOptions : string
+    Indices : string
+    OutputSizes : string
  }
 }
 
@@ -2169,17 +2169,17 @@ Block {
   BlockType Switch
   Ports [3,1]
   BlockInterfaceParameters {
-  Criteria : enum
-  Threshold : string
-  InputSameDT : boolean
-  OutMin : string
-  OutMax : string
-  OutDataTypeStr : string
-  LockScale : boolean
-  RndMeth : enum
-  SaturateOnIntegerOverflow : boolean
-  ZeroCross : boolean
-  SampleTime : string
+    Criteria : enum
+    Threshold : string
+    InputSameDT : boolean
+    OutMin : string
+    OutMax : string
+    OutDataTypeStr : string
+    LockScale : boolean
+    RndMeth : enum
+    SaturateOnIntegerOverflow : boolean
+    ZeroCross : boolean
+    SampleTime : string
  }
 }
 
@@ -2195,9 +2195,9 @@ Block {
   SourceType "Conversion Inherited"
   Ports [2,1]
   BlockInterfaceParameters {
-  ConvertRealWorld : enum
-  RndMeth : enum
-  DoSatur : boolean
+    ConvertRealWorld : enum
+    RndMeth : enum
+    DoSatur : boolean
  }
 }
 
@@ -2206,7 +2206,7 @@ Block {
   SourceType "Data Type Duplicate"
   Ports [2]
   BlockInterfaceParameters {
-  NumInputPorts : string
+    NumInputPorts : string
  }
 }
 
@@ -2215,24 +2215,24 @@ Block {
   SourceType "Data Type Propagation"
   Ports [3]
   BlockInterfaceParameters {
-  PropDataTypeMode : enum
-  PropDataType : string
-  IfRefDouble : enum
-  IfRefSingle : enum
-  IsSigned : enum
-  NumBitsBase : enum
-  NumBitsMult : string
-  NumBitsAdd : string
-  NumBitsAllowFinal : string
-  PropScalingMode : enum
-  PropScaling : string
-  ValuesUsedBestPrec : string
-  SlopeBase : enum
-  SlopeMult : string
-  SlopeAdd : string
-  BiasBase : enum
-  BiasMult : string
-  BiasAdd : string
+    PropDataTypeMode : enum
+    PropDataType : string
+    IfRefDouble : enum
+    IfRefSingle : enum
+    IsSigned : enum
+    NumBitsBase : enum
+    NumBitsMult : string
+    NumBitsAdd : string
+    NumBitsAllowFinal : string
+    PropScalingMode : enum
+    PropScaling : string
+    ValuesUsedBestPrec : string
+    SlopeBase : enum
+    SlopeMult : string
+    SlopeAdd : string
+    BiasBase : enum
+    BiasMult : string
+    BiasAdd : string
  }
 }
 
@@ -2256,14 +2256,14 @@ Block {
   BlockType DataTypeConversion
   Ports [1,1]
   BlockInterfaceParameters {
-  OutMin : string
-  OutMax : string
-  OutDataTypeStr : string
-  LockScale : boolean
-  ConvertRealWorld : enum
-  RndMeth : enum
-  SaturateOnIntegerOverflow : boolean
-  SampleTime : string
+    OutMin : string
+    OutMax : string
+    OutDataTypeStr : string
+    LockScale : boolean
+    ConvertRealWorld : enum
+    RndMeth : enum
+    SaturateOnIntegerOverflow : boolean
+    SampleTime : string
  }
 }
 
@@ -2271,8 +2271,8 @@ Block {
   BlockType InitialCondition
   Ports [1,1]
   BlockInterfaceParameters {
-  Value : string
-  SampleTime : string
+    Value : string
+    SampleTime : string
  }
 }
 
@@ -2280,16 +2280,16 @@ Block {
   BlockType Probe
   Ports [1,5]
   BlockInterfaceParameters {
-  ProbeWidth : boolean
-  ProbeSampleTime : boolean
-  ProbeComplexSignal : boolean
-  ProbeSignalDimensions : boolean
-  ProbeFramedSignal : boolean
-  ProbeWidthDataType : enum
-  ProbeSampleTimeDataType : enum
-  ProbeComplexityDataType : enum
-  ProbeDimensionsDataType : enum
-  ProbeFrameDataType : enum
+    ProbeWidth : boolean
+    ProbeSampleTime : boolean
+    ProbeComplexSignal : boolean
+    ProbeSignalDimensions : boolean
+    ProbeFramedSignal : boolean
+    ProbeWidthDataType : enum
+    ProbeSampleTimeDataType : enum
+    ProbeComplexityDataType : enum
+    ProbeDimensionsDataType : enum
+    ProbeFrameDataType : enum
  }
 }
 
@@ -2297,12 +2297,12 @@ Block {
   BlockType RateTransition
   Ports [1,1]
   BlockInterfaceParameters {
-  Integrity : boolean
-  Deterministic : boolean
-  X0 : string
-  OutPortSampleTimeOpt : enum
-  OutPortSampleTimeMultiple : string
-  OutPortSampleTime : string
+    Integrity : boolean
+    Deterministic : boolean
+    X0 : string
+    OutPortSampleTimeOpt : enum
+    OutPortSampleTimeMultiple : string
+    OutPortSampleTime : string
  }
 }
 
@@ -2310,8 +2310,8 @@ Block {
   BlockType SignalConversion
   Ports [1,1]
   BlockInterfaceParameters {
-  ConversionOutput : enum
-  OverrideOpt : boolean
+    ConversionOutput : enum
+    OverrideOpt : boolean
  }
 }
 
@@ -2319,13 +2319,13 @@ Block {
   BlockType SignalSpecification
   Ports [1,1]
   BlockInterfaceParameters {
-  Dimensions : string
-  SampleTime : string
-  OutMin : string
-  OutMax : string
-  OutDataTypeStr : string
-  SignalType : enum
-  SamplingMode : enum
+    Dimensions : string
+    SampleTime : string
+    OutMin : string
+    OutMax : string
+    OutDataTypeStr : string
+    SignalType : enum
+    SamplingMode : enum
  }
 }
 
@@ -2333,8 +2333,8 @@ Block {
   BlockType Width
   Ports [1,1]
   BlockInterfaceParameters {
-  OutDataTypeMode : enum
-  DataType : enum
+    OutDataTypeMode : enum
+    DataType : enum
  }
 }
 
@@ -2342,9 +2342,9 @@ Block {
   BlockType Display
   Ports [1]
   BlockInterfaceParameters {
-  Format : enum
-  Decimation : string
-  Floating : boolean
+    Format : enum
+    Decimation : string
+    Floating : boolean
  }
 }
 
@@ -2352,24 +2352,24 @@ Block {
   BlockType Scope
   Ports [1]
   BlockInterfaceParameters {
-  Location : "rectangle"
-  Open : boolean
-  NumInputPorts : string
-  TickLabels : enum
-  ZoomMode : enum
-  AxesTitles : "list"
-  Grid : enum
-  TimeRange : string
-  YMin : string
-  YMax : string
-  SaveToWorkspace : boolean
-  SaveName : string
-  DataFormat : enum
-  LimitDataPoints : boolean
-  MaxDataPoints : string
-  Decimation : string
-  SampleInput : boolean
-  SampleTime : string
+    Location : "rectangle"
+    Open : boolean
+    NumInputPorts : string
+    TickLabels : enum
+    ZoomMode : enum
+    AxesTitles : "list"
+    Grid : enum
+    TimeRange : string
+    YMin : string
+    YMax : string
+    SaveToWorkspace : boolean
+    SaveName : string
+    DataFormat : enum
+    LimitDataPoints : boolean
+    MaxDataPoints : string
+    Decimation : string
+    SampleInput : boolean
+    SampleTime : string
  }
 }
 
@@ -2391,10 +2391,10 @@ Block {
   BlockType ToFile
   Ports [1]
   BlockInterfaceParameters {
-  Filename : string
-  MatrixName : string
-  Decimation : string
-  SampleTime : string
+    Filename : string
+    MatrixName : string
+    Decimation : string
+    SampleTime : string
  }
 }
 
@@ -2402,12 +2402,12 @@ Block {
   BlockType ToWorkspace
   Ports [1]
   BlockInterfaceParameters {
-  VariableName : string
-  MaxDataPoints : string
-  Decimation : string
-  SampleTime : string
-  SaveFormat : enum
-  FixptAsFi : boolean
+    VariableName : string
+    MaxDataPoints : string
+    Decimation : string
+    SampleTime : string
+    SaveFormat : enum
+    FixptAsFi : boolean
  }
 }
 
@@ -2416,11 +2416,11 @@ Block {
   SourceType "XY scope."
   Ports [2]
   BlockInterfaceParameters {
-  xmin : string
-  xmax : string
-  ymin : string
-  ymax : string
-  st : string
+    xmin : string
+    xmax : string
+    ymin : string
+    ymax : string
+    st : string
  }
 }
 
@@ -2429,10 +2429,10 @@ Block {
   SourceType "Band-Limited White Noise."
   Ports [0,1]
   BlockInterfaceParameters {
-  Cov : string
-  Ts : string
-  seed : string
-  VectorParams1D : boolean
+    Cov : string
+    Ts : string
+    seed : string
+    VectorParams1D : boolean
  }
 }
 
@@ -2441,10 +2441,10 @@ Block {
   SourceType "chirp"
   Ports [0,1]
   BlockInterfaceParameters {
-  f1 : string
-  T : string
-  f2 : string
-  VectorParams1D : boolean
+    f1 : string
+    T : string
+    f2 : string
+    VectorParams1D : boolean
  }
 }
 
@@ -2453,8 +2453,8 @@ Block {
   SourceType "Counter Free-Running"
   Ports [0,1]
   BlockInterfaceParameters {
-  NumBits : string
-  tsamp : string
+    NumBits : string
+    tsamp : string
  }
 }
 
@@ -2463,8 +2463,8 @@ Block {
   SourceType "Counter Limited"
   Ports [0,1]
   BlockInterfaceParameters {
-  uplimit : string
-  tsamp : string
+    uplimit : string
+    tsamp : string
  }
 }
 
@@ -2472,8 +2472,8 @@ Block {
   BlockType FromFile
   Ports [0,1]
   BlockInterfaceParameters {
-  FileName : string
-  SampleTime : string
+    FileName : string
+    SampleTime : string
  }
 }
 
@@ -2488,14 +2488,14 @@ Block {
   BlockType DiscretePulseGenerator
   Ports [0,1]
   BlockInterfaceParameters {
-  PulseType : enum
-  TimeSource : enum
-  Amplitude : string
-  Period : string
-  PulseWidth : string
-  PhaseDelay : string
-  SampleTime : string
-  VectorParams1D : boolean
+    PulseType : enum
+    TimeSource : enum
+    Amplitude : string
+    Period : string
+    PulseWidth : string
+    PhaseDelay : string
+    SampleTime : string
+    VectorParams1D : boolean
  }
 }
 
@@ -2504,10 +2504,10 @@ Block {
   SourceType "Ramp"
   Ports [0,1]
   BlockInterfaceParameters {
-  slope : string
-  start : string
-  X0 : string
-  VectorParams1D : boolean
+    slope : string
+    start : string
+    X0 : string
+    VectorParams1D : boolean
  }
 }
 
@@ -2515,11 +2515,11 @@ Block {
   BlockType RandomNumber
   Ports [0,1]
   BlockInterfaceParameters {
-  Mean : string
-  Variance : string
-  Seed : string
-  SampleTime : string
-  VectorParams1D : boolean
+    Mean : string
+    Variance : string
+    Seed : string
+    SampleTime : string
+    VectorParams1D : boolean
  }
 }
 
@@ -2528,8 +2528,8 @@ Block {
   SourceType "Repeating table"
   Ports [0,1]
   BlockInterfaceParameters {
-  rep_seq_t : string
-  rep_seq_y : string
+    rep_seq_t : string
+    rep_seq_y : string
  }
 }
 
@@ -2538,17 +2538,17 @@ Block {
   SourceType "Repeating Sequence Interpolated"
   Ports [0,1]
   BlockInterfaceParameters {
-  OutValues : string
-  TimeValues : string
-  LookUpMeth : enum
-  tsamp : string
-  OutMin : string
-  OutMax : string
-  OutDataTypeStr : string
-  OutputDataTypeScalingMode : enum
-  OutDataType : string
-  OutScaling : string
-  LockScale : boolean
+    OutValues : string
+    TimeValues : string
+    LookUpMeth : enum
+    tsamp : string
+    OutMin : string
+    OutMax : string
+    OutDataTypeStr : string
+    OutputDataTypeScalingMode : enum
+    OutDataType : string
+    OutScaling : string
+    LockScale : boolean
  }
 }
 
@@ -2557,16 +2557,16 @@ Block {
   SourceType "Repeating Sequence Stair"
   Ports [0,1]
   BlockInterfaceParameters {
-  OutValues : string
-  tsamp : string
-  OutMin : string
-  OutMax : string
-  OutDataTypeStr : string
-  OutputDataTypeScalingMode : enum
-  OutDataType : string
-  ConRadixGroup : enum
-  OutScaling : string
-  LockScale : boolean
+    OutValues : string
+    tsamp : string
+    OutMin : string
+    OutMax : string
+    OutDataTypeStr : string
+    OutputDataTypeScalingMode : enum
+    OutDataType : string
+    ConRadixGroup : enum
+    OutScaling : string
+    LockScale : boolean
  }
 }
 
@@ -2574,12 +2574,12 @@ Block {
   BlockType SignalGenerator
   Ports [0,1]
   BlockInterfaceParameters {
-  WaveForm : enum
-  TimeSource : enum
-  Amplitude : string
-  Frequency : string
-  Units : enum
-  VectorParams1D : boolean
+    WaveForm : enum
+    TimeSource : enum
+    Amplitude : string
+    Frequency : string
+    Units : enum
+    VectorParams1D : boolean
  }
 }
 
@@ -2595,12 +2595,12 @@ Block {
   BlockType Step
   Ports [0,1]
   BlockInterfaceParameters {
-  Time : string
-  Before : string
-  After : string
-  SampleTime : string
-  VectorParams1D : boolean
-  ZeroCross : boolean
+    Time : string
+    Before : string
+    After : string
+    SampleTime : string
+    VectorParams1D : boolean
+    ZeroCross : boolean
  }
 }
 
@@ -2608,11 +2608,11 @@ Block {
   BlockType UniformRandomNumber
   Ports [0,1]
   BlockInterfaceParameters {
-  Minimum : string
-  Maximum : string
-  Seed : string
-  SampleTime : string
-  VectorParams1D : boolean
+    Minimum : string
+    Maximum : string
+    Seed : string
+    SampleTime : string
+    VectorParams1D : boolean
  }
 }
 
@@ -2628,8 +2628,8 @@ Block {
   BlockType Fcn
   Ports [1,1]
   BlockInterfaceParameters {
-  Expr : string
-  SampleTime : string
+    Expr : string
+    SampleTime : string
  }
 }
 
@@ -2637,8 +2637,8 @@ Block {
   BlockType "M-S-Function"
   Ports [1,1]
   BlockInterfaceParameters {
-  FunctionName : string
-  Parameters : string
+    FunctionName : string
+    Parameters : string
  }
 }
 
@@ -2646,11 +2646,11 @@ Block {
   BlockType MATLABFcn
   Ports [1,1]
   BlockInterfaceParameters {
-  MATLABFcn : string
-  OutputDimensions : string
-  OutputSignalType : enum
-  Output1D : boolean
-  SampleTime : string
+    MATLABFcn : string
+    OutputDimensions : string
+    OutputSignalType : enum
+    Output1D : boolean
+    SampleTime : string
  }
 }
 
@@ -2659,9 +2659,9 @@ Block {
   SourceType Simulink
   Ports [1,1]
   BlockInterfaceParameters {
-  FunctionName : string
-  Parameters : string
-  SFunctionModules : string
+    FunctionName : string
+    Parameters : string
+    SFunctionModules : string
  }
 }
 
@@ -2685,10 +2685,10 @@ Block {
   BlockType Assertion
   Ports [1]
   BlockInterfaceParameters {
-  Enabled : boolean
-  AssertionFailFcn : string
-  StopWhenAssertionFail : boolean
-  SampleTime : string
+    Enabled : boolean
+    AssertionFailFcn : string
+    StopWhenAssertionFail : boolean
+    SampleTime : string
  }
 }
 
@@ -2697,12 +2697,12 @@ Block {
   SourceType "Checks_Gradient"
   Ports [1]
   BlockInterfaceParameters {
-  gradient : string
-  enabled : boolean
-  callback : string
-  stopWhenAssertionFail : boolean
-  export : boolean
-  icon : enum
+    gradient : string
+    enabled : boolean
+    callback : string
+    stopWhenAssertionFail : boolean
+    export : boolean
+    icon : enum
  }
 }
 
@@ -2711,11 +2711,11 @@ Block {
   SourceType "Checks_DGap"
   Ports [3]
   BlockInterfaceParameters {
-  enabled : boolean
-  callback : string
-  stopWhenAssertionFail : boolean
-  export : boolean
-  icon : enum
+    enabled : boolean
+    callback : string
+    stopWhenAssertionFail : boolean
+    export : boolean
+    icon : enum
  }
 }
 
@@ -2724,11 +2724,11 @@ Block {
   SourceType "Checks_DRange"
   Ports [3]
   BlockInterfaceParameters {
-  enabled : boolean
-  callback : string
-  stopWhenAssertionFail : boolean
-  export : boolean
-  icon : enum
+    enabled : boolean
+    callback : string
+    stopWhenAssertionFail : boolean
+    export : boolean
+    icon : enum
  }
 }
 
@@ -2737,15 +2737,15 @@ Block {
   SourceType "Checks_SGap"
   Ports [1]
   BlockInterfaceParameters {
-  max : string
-  max_included : boolean
-  min : string
-  min_included : boolean
-  enabled : boolean
-  callback : string
-  stopWhenAssertionFail : boolean
-  export : boolean
-  icon : enum
+    max : string
+    max_included : boolean
+    min : string
+    min_included : boolean
+    enabled : boolean
+    callback : string
+    stopWhenAssertionFail : boolean
+    export : boolean
+    icon : enum
  }
 }
 
@@ -2754,15 +2754,15 @@ Block {
   SourceType "Checks_SRange"
   Ports [1]
   BlockInterfaceParameters {
-  max : string
-  max_included : boolean
-  min : string
-  min_included : boolean
-  enabled : boolean
-  callback : string
-  stopWhenAssertionFail : boolean
-  export : boolean
-  icon : enum
+    max : string
+    max_included : boolean
+    min : string
+    min_included : boolean
+    enabled : boolean
+    callback : string
+    stopWhenAssertionFail : boolean
+    export : boolean
+    icon : enum
  }
 }
 
@@ -2771,11 +2771,11 @@ Block {
   SourceType "Checks_DMin"
   Ports [2]
   BlockInterfaceParameters {
-  Enabled : boolean
-  callback : string
-  stopWhenAssertionFail : boolean
-  export : boolean
-  icon : enum
+    Enabled : boolean
+    callback : string
+    stopWhenAssertionFail : boolean
+    export : boolean
+    icon : enum
  }
 }
 
@@ -2784,11 +2784,11 @@ Block {
   SourceType "Checks_DMax"
   Ports [2]
   BlockInterfaceParameters {
-  enabled : boolean
-  callback : string
-  stopWhenAssertionFail : boolean
-  export : boolean
-  icon : enum
+    enabled : boolean
+    callback : string
+    stopWhenAssertionFail : boolean
+    export : boolean
+    icon : enum
  }
 }
 
@@ -2797,11 +2797,11 @@ Block {
   SourceType "Checks_Resolution"
   Ports [1]
   BlockInterfaceParameters {
-  resolution : string
-  enabled : boolean
-  callback : string
-  stopWhenAssertionFail : boolean
-  export : boolean
+    resolution : string
+    enabled : boolean
+    callback : string
+    stopWhenAssertionFail : boolean
+    export : boolean
  }
 }
 
@@ -2810,13 +2810,13 @@ Block {
   SourceType "Checks_SMin"
   Ports [1]
   BlockInterfaceParameters {
-  min : string
-  min_included : boolean
-  enabled : boolean
-  callback : string
-  stopWhenAssertionFail : boolean
-  export : boolean
-  icon : enum
+    min : string
+    min_included : boolean
+    enabled : boolean
+    callback : string
+    stopWhenAssertionFail : boolean
+    export : boolean
+    icon : enum
  }
 }
 
@@ -2825,13 +2825,13 @@ Block {
   SourceType "Checks_SMax"
   Ports [1]
   BlockInterfaceParameters {
-  max : string
-  max_included : boolean
-  enabled : boolean
-  callback : string
-  stopWhenAssertionFail : boolean
-  export : boolean
-  icon : enum
+    max : string
+    max_included : boolean
+    enabled : boolean
+    callback : string
+    stopWhenAssertionFail : boolean
+    export : boolean
+    icon : enum
  }
 }
 
@@ -2840,18 +2840,18 @@ Block {
   SourceType "Constant Ramp"
   Ports [1,1]
   BlockInterfaceParameters {
-  L : enum
-  dim : string
-  Slope : string
-  Offset : string
-  additionalParams : boolean
-  allowOverrides : boolean
-  dataType : enum
-  isSigned : boolean
-  wordLen : string
-  udDataType : string
-  fracBitsMode : enum
-  numFracBits : string
+    L : enum
+    dim : string
+    Slope : string
+    Offset : string
+    additionalParams : boolean
+    allowOverrides : boolean
+    dataType : enum
+    isSigned : boolean
+    wordLen : string
+    udDataType : string
+    fracBitsMode : enum
+    numFracBits : string
  }
 }
 
@@ -2860,21 +2860,21 @@ Block {
   SourceType "Convolution"
   Ports [2,1]
   BlockInterfaceParameters {
-  domain : enum
-  additionalParams : boolean
-  allowOverrides : boolean
-  outputMode : enum
-  outputWordLength : string
-  outputFracLength : string
-  accumMode : enum
-  accumWordLength : string
-  accumFracLength : string
-  prodOutputMode : enum
-  prodOutputWordLength : string
-  prodOutputFracLength : string
-  roundingMode : enum
-  overflowMode : boolean
-  LockScale : boolean
+    domain : enum
+    additionalParams : boolean
+    allowOverrides : boolean
+    outputMode : enum
+    outputWordLength : string
+    outputFracLength : string
+    accumMode : enum
+    accumWordLength : string
+    accumFracLength : string
+    prodOutputMode : enum
+    prodOutputWordLength : string
+    prodOutputFracLength : string
+    roundingMode : enum
+    overflowMode : boolean
+    LockScale : boolean
  }
 }
 
@@ -2883,13 +2883,13 @@ Block {
   SourceType "Delay"
   Ports [1,1]
   BlockInterfaceParameters {
-  dly_unit : enum
-  delay : string
-  ic_detail : boolean
-  dif_ic_for_ch : boolean
-  dif_ic_for_dly : boolean
-  ic : string
-  reset_popup : enum
+    dly_unit : enum
+    delay : string
+    ic_detail : boolean
+    dif_ic_for_ch : boolean
+    dif_ic_for_dly : boolean
+    ic : string
+    reset_popup : enum
  }
 }
 
@@ -2898,11 +2898,11 @@ Block {
   SourceType "Downsample"
   Ports [1,1]
   BlockInterfaceParameters {
-  N : string
-  phase : string
-  ic : string
-  smode : enum
-  fmode : enum
+    N : string
+    phase : string
+    ic : string
+    smode : enum
+    fmode : enum
  }
 }
 
@@ -2911,13 +2911,13 @@ Block {
   SourceType "Interpolation"
   Ports [1,1]
   BlockInterfaceParameters {
-  InterpSource : enum
-  InterpPoints : string
-  InterpMode : enum
-  InterpL : string
-  InterpR : string
-  InterpAlpha : string
-  InvalidMode : enum
+    InterpSource : enum
+    InterpPoints : string
+    InterpMode : enum
+    InterpL : string
+    InterpR : string
+    InterpAlpha : string
+    InvalidMode : enum
  }
 }
 
@@ -2926,24 +2926,24 @@ Block {
   SourceType "NCO"
   Ports [1,1]
   BlockInterfaceParameters {
-  AccIncSrc : enum
-  AccInc : string
-  PhaseOffsetSrc : enum
-  PhaseOffset : string
-  AccumWL : string
-  HasDither : boolean
-  DitherWL : string
-  PNgeneratorLength : string
-  HasPhaseQuantizer : boolean
-  TableDepth : string
-  HasOutputPhaseError : boolean
-  Formula : enum
-  DataType : enum
-  OutputWL : string
-  OutputFL : string
-  CompMethod : enum
-  SampleTime : string
-  SamplesPerFrame : string
+    AccIncSrc : enum
+    AccInc : string
+    PhaseOffsetSrc : enum
+    PhaseOffset : string
+    AccumWL : string
+    HasDither : boolean
+    DitherWL : string
+    PNgeneratorLength : string
+    HasPhaseQuantizer : boolean
+    TableDepth : string
+    HasOutputPhaseError : boolean
+    Formula : enum
+    DataType : enum
+    OutputWL : string
+    OutputFL : string
+    CompMethod : enum
+    SampleTime : string
+    SamplesPerFrame : string
  }
 }
 
@@ -2952,11 +2952,11 @@ Block {
   SourceType "Offset"
   Ports [4,2]
   BlockInterfaceParameters {
-  mode : enum
-  numDatOffPair : string
-  outWidthSpec : enum
-  outWidth : string
-  actionOutRange : enum
+    mode : enum
+    numDatOffPair : string
+    outWidthSpec : enum
+    outWidth : string
+    actionOutRange : enum
  }
 }
 
@@ -2965,33 +2965,33 @@ Block {
   SourceType "Pad"
   Ports [1,1]
   BlockInterfaceParameters {
-  padAlong : enum
-  dimsToPad : string
-  valSrc : enum
-  padVal : string
-  spec : enum
-  padNumOutRowsSpecMethod : enum
-  numOutRows : string
-  padNumOutColsSpecMethod : enum
-  numOutCols : string
-  isVarDimsMode : boolean
-  padBeginning : string
-  padEnd : string
-  outSizeMode : enum
-  outSize : string
-  padSigAt : enum
-  trunc_flag : enum
-  outputMode : enum
-  outputWordLength : string
-  outputFracLength : string
-  accumMode : enum
-  accumWordLength : string
-  accumFracLength : string
-  roundingMode : enum
-  overflowMode : boolean
-  LockScale : boolean
-  truncOrWrapMode : enum
-  wrap_flag : enum
+    padAlong : enum
+    dimsToPad : string
+    valSrc : enum
+    padVal : string
+    spec : enum
+    padNumOutRowsSpecMethod : enum
+    numOutRows : string
+    padNumOutColsSpecMethod : enum
+    numOutCols : string
+    isVarDimsMode : boolean
+    padBeginning : string
+    padEnd : string
+    outSizeMode : enum
+    outSize : string
+    padSigAt : enum
+    trunc_flag : enum
+    outputMode : enum
+    outputWordLength : string
+    outputFracLength : string
+    accumMode : enum
+    accumWordLength : string
+    accumFracLength : string
+    roundingMode : enum
+    overflowMode : boolean
+    LockScale : boolean
+    truncOrWrapMode : enum
+    wrap_flag : enum
  }
 }
 
@@ -3000,16 +3000,16 @@ Block {
   SourceType "Peak Finder"
   Ports [1,1]
   BlockInterfaceParameters {
-  polarity : enum
-  outputIdx : boolean
-  outputVal : boolean
-  maxPeaks : string
-  NoiseDistinguish : boolean
-  thresh : string
-  additionalParams : boolean
-  allowOverrides : boolean
-  roundingMode : enum
-  overflowMode : boolean
+    polarity : enum
+    outputIdx : boolean
+    outputVal : boolean
+    maxPeaks : string
+    NoiseDistinguish : boolean
+    thresh : string
+    additionalParams : boolean
+    allowOverrides : boolean
+    roundingMode : enum
+    overflowMode : boolean
  }
 }
 
@@ -3018,9 +3018,9 @@ Block {
   SourceType "Repeat"
   Ports [1,1]
   BlockInterfaceParameters {
-  N : string
-  ic : string
-  mode : enum
+    N : string
+    ic : string
+    mode : enum
  }
 }
 
@@ -3029,9 +3029,9 @@ Block {
   SourceType "Sample and Hold"
   Ports [1,1,0,1]
   BlockInterfaceParameters {
-  trig : enum
-  initCond : string
-  latchinput : boolean
+    trig : enum
+    initCond : string
+    latchinput : boolean
  }
 }
 
@@ -3040,11 +3040,11 @@ Block {
   SourceType "Triggered Signal From Workspace"
   Ports [0,1,0,1]
   BlockInterfaceParameters {
-  Signal : string
-  TriggerType : enum
-  ic : string
-  SamplesPerFrame : string
-  OutputAfterFinalValue : enum
+    Signal : string
+    TriggerType : enum
+    ic : string
+    SamplesPerFrame : string
+    OutputAfterFinalValue : enum
  }
 }
 
@@ -3053,8 +3053,8 @@ Block {
   SourceType "Unwrap"
   Ports [1,1]
   BlockInterfaceParameters {
-  running : boolean
-  tol : string
+    running : boolean
+    tol : string
  }
 }
 
@@ -3063,10 +3063,10 @@ Block {
   SourceType "Upsample"
   Ports [1,1]
   BlockInterfaceParameters {
-  N : string
-  phase : string
-  ic : string
-  mode : enum
+    N : string
+    phase : string
+    ic : string
+    mode : enum
  }
 }
 
@@ -3075,12 +3075,12 @@ Block {
   SourceType "Variable Fractional Delay"
   Ports [2,1]
   BlockInterfaceParameters {
-  mode : enum
-  dmax : string
-  L : string
-  R : string
-  alpha : string
-  ic : string
+    mode : enum
+    dmax : string
+    L : string
+    R : string
+    alpha : string
+    ic : string
  }
 }
 
@@ -3089,8 +3089,8 @@ Block {
   SourceType "Variable Integer Delay"
   Ports [2,1]
   BlockInterfaceParameters {
-  dmax : string
-  ic : string
+    dmax : string
+    ic : string
  }
 }
 
@@ -3099,39 +3099,39 @@ Block {
   SourceType "Window Function"
   Ports [1,1]
   BlockInterfaceParameters {
-  winmode : enum
-  wintype : enum
-  sampmode : enum
-  samptime : string
-  N : string
-  Rs : string
-  beta : string
-  winsamp : enum
-  UserWindow : string
-  OptParams : boolean
-  UserParams : string
-  additionalParams : boolean
-  allowOverrides : boolean
-  dataType : enum
-  isSigned : boolean
-  wordLen : string
-  udDataType : string
-  fracBitsMode : enum
-  numFracBits : string
-  firstCoeffMode : enum
-  firstCoeffWordLength : string
-  firstCoeffFracLength : string
-  prodOutputMode : enum
-  prodOutputWordLength : string
-  prodOutputFracLength : string
-  outputMode : enum
-  outputWordLength : string
-  outputFracLength : string
-  roundingMode : enum
-  overflowMode : boolean
-  LockScale : boolean
-  numSidelobes : string
-  sidelobeLevel : string
+    winmode : enum
+    wintype : enum
+    sampmode : enum
+    samptime : string
+    N : string
+    Rs : string
+    beta : string
+    winsamp : enum
+    UserWindow : string
+    OptParams : boolean
+    UserParams : string
+    additionalParams : boolean
+    allowOverrides : boolean
+    dataType : enum
+    isSigned : boolean
+    wordLen : string
+    udDataType : string
+    fracBitsMode : enum
+    numFracBits : string
+    firstCoeffMode : enum
+    firstCoeffWordLength : string
+    firstCoeffFracLength : string
+    prodOutputMode : enum
+    prodOutputWordLength : string
+    prodOutputFracLength : string
+    outputMode : enum
+    outputWordLength : string
+    outputFracLength : string
+    roundingMode : enum
+    overflowMode : boolean
+    LockScale : boolean
+    numSidelobes : string
+    sidelobeLevel : string
  }
 }
 
