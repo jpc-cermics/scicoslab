@@ -30,13 +30,6 @@ default: all
 include $(MAIN_DIR)/Objs.mk
 AUTO_DOC_OBJS=$(AUTO_DOC_DIR)/index.html
 
-PREREQUISITE_DIRS=\
- test_data\
-
-#PREREQUISITE_DIRS=\
-# simportlibs\
-# test_data\
-
 SRC_DIRS=\
  derive\
  basics\
@@ -93,26 +86,16 @@ $(EXE).byt: $(LINK_BYT_OBJS)
 $(EXE).bin: $(LINK_BIN_OBJS)
 	$(CAML_BIN) -o $(EXE).bin $(LINK_BIN_OBJS)
 
-test_prerequisites:
-	for i in $(PREREQUISITE_DIRS); do\
-	  (\cd $$i && $(MAKE) all);\
-	done
+test:
+	(cd test_data && $(MAKE) all)
 
-test_prerequisites-no-warnings:
-	for i in $(PREREQUISITE_DIRS); do\
-	  (\cd $$i && $(MAKE) all SIMPORT_FLAGS=-no-warnings);\
-	done
-
-test: test_prerequisites
-	(cd test_data && $(MAKE) all compile)
-
-test-no-warnings: test_prerequisites-no-warnings
-	(cd test_data && $(MAKE) all compile SIMPORT_FLAGS=-no-warnings)
+test-no-warnings:
+	(cd test_data && $(MAKE) all SIMPORT_FLAGS=-no-warnings)
 
 test-nw: test-no-warnings
 
-test-nsp: test_prerequisites
-	(cd test_data && $(MAKE) all compile-nsp)
+test-nsp:
+	(cd test_data && $(MAKE) compile-nsp)
 
 clean-test:
 	@(cd test_data && $(MAKE) clean-all)
