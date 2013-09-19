@@ -210,10 +210,12 @@ not found
 ================
 Configuration set section not found.
 -> Acceptable for libraries
+==> Done
 
 Remaining Version 7 issues:
 --> Processing explicit/lib_fuel_cell_new.mdl with SIMPORT_FLAGS=-no-warnings
 simport: fatal error Inheritance: configuration set section not found
+==> Done
 ================
 
 V- Parser problems:
@@ -224,6 +226,7 @@ PARTIALLY(?) DONE: it parses, but the new stuff is ignored.
 New Version 8 issues:
 test_data/explicit/flightcode.mdl
 This mdl file looks strange but it is a version 8 and does not parse.
+==> Done
 ==============================================
 
 ================
@@ -239,6 +242,7 @@ DONE
 Index of parameters may be a complex expression instead of an immediate
 constant.
 ==> Leave the complex expression to scicos!
+==> Done
 ================
 Parsing error for simulink embedded expressions: the parameter indice is not
 an immediate natural constant! Indice is really calculated (using parameters of
@@ -261,12 +265,16 @@ State 392: read token STRING(off)
 Parse error with a version 8.1 mdl file:
 test_data/mdl/explicit/simport/model.mdl
 Fatal error: exception Parsing.Parse_error
+==> Done
 ================
 
 ================
 Parse error with a version 6.6 mdl file:
 test_data/mdl/explicit/simport/chaos.mdl
 Fatal error: exception Mbd_lexer.Error(_, _, _)
+
+==> Done
+
 ================
 
 ================
@@ -284,7 +292,8 @@ simport: fatal error in block translation,
 AcousticNoiseCancellationDSK6713.mdl
 Parse_error after
 read token PORTNUMBER
--> done
+
+==> Done
 
 But Inputs is an argument of all Mux1 blocks.
 ================
@@ -308,6 +317,9 @@ MaskInitialization      "t_z=@2(1);t_p=@2(2);"
 
 ../bin/simport -no-warnings -I ../lib -no-warnings -tl nsp mdl/explicit/simport/hw481pendulum.mdl
 simport: fatal error Mdl_to_scicos.get_mask_variables: too many mask prompts for mask parameters
+
+==> Done
+
 ================
 
 VI- Misc. notes:
@@ -321,23 +333,24 @@ New block ManualSwitch.
 New field ZOrder for annotations and blocks.
 -> Done: forget the annotation,
 -> todo: put the annotation in graphics annotations.
+==> Done
 
 0) Makefile for tests of mtlb files.
 -> Jpc said: not urgent.
 
 1) Library: section not found should not fail but just emit a warning.
--> Done
+==> Done
 
 2) Block without any bindings (orphan blocks). No default is found in block
 parameters default. Emit a warning and continue if the block is really
 orphan. Otherwise, fail.
 -> Libraries and old version (4.0) of simulink files.
--> Done
+==> Done
 
 3) Block atomic should be treated: only super-blocks may be qualified as
 atomic. Hence, only sub-systems may have this binding set. So we should add
 the corresponding instruction to the code of the sub-system.
--> Done
+==> Done
 
 4) Write the new pervasives file with minimal information and hand-made.
 -> Almost done
