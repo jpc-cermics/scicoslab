@@ -261,11 +261,13 @@ State 392: read token STRING(off)
 Parse error with a version 8.1 mdl file:
 test_data/mdl/explicit/simport/model.mdl
 Fatal error: exception Parsing.Parse_error
+================
 
 ================
 Parse error with a version 6.6 mdl file:
 test_data/mdl/explicit/simport/chaos.mdl
 Fatal error: exception Mbd_lexer.Error(_, _, _)
+================
 
 ================
 Problem with the following example:
@@ -276,6 +278,7 @@ simport warning: Mdl_split: Stripping block Enable.
 simport: fatal error in block translation,
     block Mux1, with type Mux,
     block must have argument Inputs
+================
 
 ================
 AcousticNoiseCancellationDSK6713.mdl
@@ -284,6 +287,26 @@ read token PORTNUMBER
 -> done
 
 But Inputs is an argument of all Mux1 blocks.
+================
+
+================
+Problem with SourceType encountered twice
+It's ok, the second SourceType is a block parameter
+The block should be accepted and translated by simport
+../bin/simport -no-warnings -I ../lib -no-warnings -tl scicoslab mdl/explicit/simport/circ_last_1_fault.mdl
+simport: fatal error Mdl_ast_to_deep_ast: in MDL file "mdl/explicit/simport/circ_last_1_fault.mdl", block source type defined twice as "Controlled Current Source" and "AC"
+================
+
+================
+Problem with the masks. Two parameters are found in MaskVariables, when we should find three.
+The block of hw481pendulum.mdl must be accepted and translated.
+
+MaskPromptString        "Pseudo-derivative filter time constant (tustin)|Reference prefilter [num,den] time constants|Sampling Time"
+MaskVariables           "tau=@1;DT=@3;"
+MaskInitialization      "t_z=@2(1);t_p=@2(2);"
+
+../bin/simport -no-warnings -I ../lib -no-warnings -tl nsp mdl/explicit/simport/hw481pendulum.mdl
+simport: fatal error Mdl_to_scicos.get_mask_variables: too many mask prompts for mask parameters
 ================
 
 VI- Misc. notes:
@@ -313,10 +336,13 @@ orphan. Otherwise, fail.
 3) Block atomic should be treated: only super-blocks may be qualified as
 atomic. Hence, only sub-systems may have this binding set. So we should add
 the corresponding instruction to the code of the sub-system.
+-> Done
 
 4) Write the new pervasives file with minimal information and hand-made.
+-> Almost done
 
 4.5) Correct the compiler for mdli interface compilation.
+-> Done
 
 for 17:31 mdl$ simport -c TODO
 simport: fatal error TODO is not a valid simport source file; its suffix should be one of .mdl, .mdli, .mdlo, or .m

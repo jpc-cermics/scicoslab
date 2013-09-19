@@ -164,16 +164,17 @@ let save_marshaled_interface fname intf =
   write_mdl_interface_marshaled_file cfname intf
 ;;
 
-let load_marshaled_interface_file fname =
-  Say.debug (Printf.sprintf "load_marshaled_interface_file %s" fname);
-  let fname =
-    try Path.find fname with
+let load_marshaled_interface_file fnameXXX =
+  Say.debug (Printf.sprintf "load_marshaled_interface_file %s" fnameXXX);
+  let explicit_fname =
+    try Path.find fnameXXX with
     | Sys_error s ->
-      explicit_error
-        (Printf.sprintf
-           "load_marshaled_interface_file: file %s was not found (%s)" fname s) in
-  Say.debug (Printf.sprintf "read_mdl_interface_marshaled_file %s" fname);
-  let intf = read_mdl_interface_marshaled_file fname in
+      explicit_error (Printf.sprintf
+        "load_marshaled_interface_file: file %s was not found (%s)"
+	fnameXXX
+	s) in
+  Say.debug (Printf.sprintf "read_mdl_interface_marshaled_file %s" fnameXXX);
+  let intf = read_mdl_interface_marshaled_file explicit_fname in
   check_interface_version intf;
   intf
 ;;
@@ -183,9 +184,10 @@ let load_mdl_interface_source_file fname =
   let fname =
     try Path.find fname with
     | Sys_error s ->
-      explicit_error
-        (Printf.sprintf
-           "load_mdl_interface_source_file: file %s was not found (%s)" fname s) in
+      explicit_error (Printf.sprintf
+        "load_mdl_interface_source_file: file %s was not found (%s)"
+	fname
+	s) in
   let intf = read_mdl_interface_source_file fname in
   check_interface_version intf;
   intf

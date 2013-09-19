@@ -41,7 +41,8 @@ let parse_ic fname ic =
 ;;
 
 let parse_file fname =
-  let ic = Path.open_in_bin fname in
+  let efname = Path.find fname in
+  let ic = Path.open_in_bin efname in
   let ast =
     try parse_ic fname ic
     with x -> close_in ic; raise x in
