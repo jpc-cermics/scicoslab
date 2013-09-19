@@ -92,6 +92,7 @@ simport_MDL_SRC_FILES=\
  mdl/explicit/simport/sldemo_flipflop.mdl\
  mdl/explicit/simport/Buffer_Mean_Output.mdl\
  mdl/explicit/simport/merge_blocks.mdl\
+ mdl/explicit/simport/SuspContSys.mdl\
  mdl/explicit/simport/sldemo_mdlref_basic.mdl\
  mdl/explicit/simport/GUI_Simulink.mdl\
  mdl/explicit/simport/QAMx_Synchronization_DT.mdl\
@@ -173,6 +174,7 @@ simport_MDL_SRC_FILES=\
  mdl/explicit/simport/flexshaft_model2.mdl\
  mdl/explicit/simport/USPAS2005.mdl\
  mdl/explicit/simport/helicopter1.mdl\
+ mdl/explicit/simport/alarm_system_model.mdl\
  mdl/explicit/simport/commqpskvsmsk.mdl\
  mdl/explicit/simport/lab.mdl\
  mdl/explicit/simport/BF_Feedback.mdl\
@@ -242,6 +244,7 @@ simport_MDL_SRC_FILES=\
  mdl/explicit/simport/greenfield3Dsim.mdl\
  mdl/explicit/simport/sldemo_hydcyl4.mdl\
  mdl/explicit/simport/magblock.mdl\
+ mdl/explicit/simport/LQG_sim.mdl\
  mdl/explicit/simport/kalmanfilter.mdl\
  mdl/explicit/simport/Accspringmdl.mdl\
  mdl/explicit/simport/Non_linear_try.mdl\
@@ -273,6 +276,7 @@ simport_MDL_SRC_FILES=\
  mdl/explicit/simport/WaterRunner_closed.mdl\
  mdl/explicit/simport/Project2.mdl\
  mdl/explicit/simport/Model_6_3_2.mdl\
+ mdl/explicit/simport/USB_Crane3D_CSAngleExc.mdl\
  mdl/explicit/simport/EngineOL.mdl\
  mdl/explicit/simport/MediaOndaNC.mdl\
  mdl/explicit/simport/f3e3.mdl\
@@ -282,6 +286,7 @@ simport_MDL_SRC_FILES=\
  mdl/explicit/simport/dstat_4leg.mdl\
  mdl/explicit/simport/simul_univ_discret.mdl\
  mdl/explicit/simport/pluck2.mdl\
+ mdl/explicit/simport/DVM_Hirtle.mdl\
  mdl/explicit/simport/ritardo_puro.mdl\
  mdl/explicit/simport/HybridControllerD3D3_nAct.mdl\
  mdl/explicit/simport/carroponte_control_loop.mdl\
@@ -297,6 +302,7 @@ simport_MDL_SRC_FILES=\
  mdl/explicit/simport/Pendule_et_frottements_71.mdl\
  mdl/explicit/simport/filtre_num.mdl\
  mdl/explicit/simport/engine_ol.mdl\
+ mdl/explicit/simport/Segway.mdl\
  mdl/explicit/simport/model_3rdorder_PID.mdl\
  mdl/explicit/simport/tnm_test.mdl\
  mdl/explicit/simport/hamming.mdl\
@@ -448,6 +454,7 @@ simport_MDL_SRC_FILES=\
  mdl/explicit/simport/BD_PRIUS_JPN.mdl\
  mdl/explicit/simport/tcs1_12_12_07_compare.mdl\
  mdl/explicit/simport/sldemo_counters.mdl\
+ mdl/explicit/simport/Brobekk_alpha_beta.mdl\
  mdl/explicit/simport/BD_SER.mdl\
  mdl/explicit/simport/identificazione2par_LeastSquares.mdl\
  mdl/explicit/simport/BD_FUELCELL.mdl\
@@ -460,8 +467,10 @@ simport_MDL_SRC_FILES=\
  mdl/explicit/simport/DCMotor_hardware_simulated.mdl\
  mdl/explicit/simport/busexample.mdl\
  mdl/explicit/simport/capasplan2.mdl\
+ mdl/explicit/simport/Kalman_PIcontrol_P2W_linear.mdl\
  mdl/explicit/simport/sldemo_engine.mdl\
  mdl/explicit/simport/Chapt1_Ex3_Matlab_Simulink.mdl\
+ mdl/explicit/simport/flug2d2.mdl\
  mdl/explicit/simport/Lab8Problem3.mdl\
  mdl/explicit/simport/trois_cuves_lin_tc_h1_h2_base.mdl\
  mdl/explicit/simport/sldemo_ifsub.mdl\
@@ -478,6 +487,7 @@ simport_MDL_SRC_FILES=\
  mdl/explicit/simport/CompDinamica_2ord.mdl\
  mdl/explicit/simport/pH_plant.mdl\
  mdl/explicit/simport/MatLab7.mdl\
+ mdl/explicit/simport/modelo.mdl\
  mdl/explicit/simport/Model_3_1_3.mdl\
  mdl/explicit/simport/simple_braking_mdl.mdl\
  mdl/explicit/simport/AeropendulumSOFT.mdl\
@@ -528,10 +538,10 @@ simport_MDL_SRC_FILES=\
  mdl/explicit/simport/doppelschwinger_rumpf.mdl\
  mdl/explicit/simport/sldemo_tableplot.mdl\
  mdl/explicit/simport/quanser_linear_ss_model.mdl\
- mdl/explicit/simport/BD_INTERACTIVE_REPLAY.mdl\
+ mdl/explicit/simport/CarModel.mdl\
  mdl/explicit/simport/ps21closed.mdl\
  mdl/explicit/simport/tcr_estrela.mdl\
- mdl/explicit/simport/customsaberdemo.mdl\
+ mdl/explicit/simport/systemwithkalmanfilterandmeasurementnoiseSplitNoise.mdl\
  mdl/explicit/simport/MatLab2.mdl\
  mdl/explicit/simport/L1_open_loop.mdl\
  mdl/explicit/simport/helisim.mdl\
