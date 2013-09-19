@@ -30,11 +30,11 @@ Block {
   BlockType FromWorkspace
   Ports [0,1]
   BlockInterfaceParameters {
-  VariableName : string
-  SampleTime : string
-  Interpolate : boolean
-  ZeroCross : boolean
-  OutputAfterFinalValue : enum
+    VariableName : string
+    SampleTime : string
+    Interpolate : boolean
+    ZeroCross : boolean
+    OutputAfterFinalValue : enum
   }
 }
 
@@ -49,7 +49,7 @@ Block {
   BlockType Constant
   Ports [0,1]
   BlockInterfaceParameters {
-  Value : string
+    Value : string
   }
 }
 
@@ -57,39 +57,19 @@ Block {
   BlockType Inport
   Ports [0,1]
   BlockInterfaceParameters {
-  Port : string
-  IconDisplay : enum
-  UseBusObject : boolean
-  BusObject : string
-  BusOutputAsStruct : boolean
-  PortDimensions : string
-  SampleTime : string
-  OutMin : string
-  OutMax : string
-  OutDataTypeStr : string
-  SignalType : enum
-  SamplingMode : enum
-  LatchByDelayingOutsideSignal : boolean
-  LatchByCopyingInsideSignal : boolean
-  Interpolate : boolean
+    Port : string
+    UseBusObject : boolean
+    BusObject : string
+    PortDimensions : string
+    OutDataTypeStr : string
  }
 }
-
-#Block {
-#  BlockType Inport
-#  Ports [0,1]
-#  BlockInterfaceParameters {
-#  Port : string
-#  OutDataTypeStr : string
-# }
-#}
 
 Block {
   BlockType InportShadow
   Ports [0,1]
   BlockInterfaceParameters {
-  Port : string
-  OutDataTypeStr : string
+    Port : string
  }
 }
 
@@ -98,8 +78,8 @@ Block {
   BlockType ActionPort
   Ports [1,1]
   BlockInterfaceParameters {
-  InitializeStates : string
-  ActionType : string
+    InitializeStates : string
+    ActionType : string
   }
 }
 
@@ -108,8 +88,8 @@ Block {
   SourceType "LTI Block"
   Ports [1,1]
   BlockInterfaceParameters {
-  sys : string
-  IC : string
+    sys : string
+    IC : string
  }
 }
 
@@ -118,9 +98,9 @@ Block {
   SourceType "Integer Delay (masked)"
   Ports [1,1]
   BlockInterfaceParameters {
-  Td : string
-  u0 : string
-  Ts : string
+    Td : string
+    u0 : string
+    Ts : string
  }
 }
 
@@ -129,9 +109,9 @@ Block {
   SourceType "Transport Delay (masked)"
   Ports [1,1]
   BlockInterfaceParameters {
-  Td : string
-  u0 : string
-  bufsize : string
+    Td : string
+    u0 : string
+    bufsize : string
  }
 }
 
@@ -140,11 +120,11 @@ Block {
   SourceType "Discrete Transfer Function with Initial Outputs"
   Ports [1,1]
   BlockInterfaceParameters {
-  N : string
-  D : string
-  U0 : string
-  Y0 : string
-  TS : string
+    N : string
+    D : string
+    U0 : string
+    Y0 : string
+    TS : string
  }
 }
 
@@ -153,10 +133,10 @@ Block {
   SourceType "Discrete Transfer Function with Initial States"
   Ports [1,1]
   BlockInterfaceParameters {
-  N : string
-  D : string
-  X0 : string
-  TS : string
+    N : string
+    D : string
+    X0 : string
+    TS : string
  }
 }
 
@@ -165,12 +145,12 @@ Block {
   SourceType "Discrete Zero-Pole with Initial Outputs"
   Ports [1,1]
   BlockInterfaceParameters {
-  Z : string
-  P : string
-  K : string
-  U0 : string
-  Y0 : string
-  TS : string
+    Z : string
+    P : string
+    K : string
+    U0 : string
+    Y0 : string
+    TS : string
  }
 }
 
@@ -179,11 +159,11 @@ Block {
   SourceType "Discrete Zero-Pole with Initial States"
   Ports [1,1]
   BlockInterfaceParameters {
-  Z : string
-  P : string
-  K : string
-  X0 : string
-  TS : string
+    Z : string
+    P : string
+    K : string
+    X0 : string
+    TS : string
  }
 }
 
@@ -192,11 +172,11 @@ Block {
   SourceType "IdealADC"
   Ports [1,1]
   BlockInterfaceParameters {
-  NumberOfConverterBits : string
-  Vmin : string
-  Vmax : string
-  OutputDataType : enum
-  OutputNegativeValues : boolean
+    NumberOfConverterBits : string
+    Vmin : string
+    Vmax : string
+    OutputDataType : enum
+    OutputNegativeValues : boolean
  }
 }
 
@@ -205,9 +185,9 @@ Block {
   SourceType "PID Controller"
   Ports [1,1]
   BlockInterfaceParameters {
-  P : string
-  I : string
-  D : string
+    P : string
+    I : string
+    D : string
  }
 }
 
@@ -216,10 +196,10 @@ Block {
   SourceType "PID(2) Controller"
   Ports  [1,1]
   BlockInterfaceParameters {
-  P : string
-  I : string
-  D : string
-  N : string
+    P : string
+    I : string
+    D : string
+    N : string
  }
 }
 
@@ -228,12 +208,12 @@ Block {
   SourceType "State-Space with Initial Outputs"
   Ports [1,1]
   BlockInterfaceParameters {
-  A : string
-  B : string
-  C : string
-  D : string
-  U0 : string
-  Y0 : string
+    A : string
+    B : string
+    C : string
+    D : string
+    U0 : string
+    Y0 : string
  }
 }
 
@@ -242,10 +222,10 @@ Block {
   SourceType "Transfer Function with Initial Outputs"
   Ports [1,1]
   BlockInterfaceParameters {
-  N : string
-  D : string
-  Y0 : string
-  U0 : string
+    N : string
+    D : string
+    Y0 : string
+    U0 : string
  }
 }
 
@@ -254,9 +234,9 @@ Block {
   SourceType "Transfer Function with Initial States"
   Ports [1,1]
   BlockInterfaceParameters {
-  N : string
-  D : string
-  X0 : string
+    N : string
+    D : string
+    X0 : string
  }
 }
 
@@ -265,11 +245,11 @@ Block {
   SourceType "Zero-Pole with Initial Outputs"
   Ports [1,1]
   BlockInterfaceParameters {
-  Z : string
-  P : string
-  K : string
-  Y0 : string
-  U0 : string
+    Z : string
+    P : string
+    K : string
+    Y0 : string
+    U0 : string
  }
 }
 
@@ -278,10 +258,10 @@ Block {
   SourceType "Zero-Pole with Initial States"
   Ports [1,1]
   BlockInterfaceParameters {
-  Z : string
-  P : string
-  K : string
-  X0 : string
+    Z : string
+    P : string
+    K : string
+    X0 : string
  }
 }
 
@@ -290,7 +270,7 @@ Block {
   SourceType "Digital clock"
   Ports [0,1]
   BlockInterfaceParameters {
-  MaskParam1 : string
+    MaskParam1 : string
  }
 }
 
@@ -315,7 +295,7 @@ Block {
   SourceType "JKFlipFlop"
   Ports [3,2]
   BlockInterfaceParameters {
-  initial_condition : string
+    initial_condition : string
  }
 }
 
@@ -324,7 +304,7 @@ Block {
   SourceType "SRFlipFlop"
   Ports [2,2]
   BlockInterfaceParameters {
-  initial_condition : string
+    initial_condition : string
  }
 }
 
@@ -333,9 +313,9 @@ Block {
   SourceType "Auto Correlator"
   Ports [1]
   BlockInterfaceParameters {
-  npts : string
-  HowOften : string
-  sampleT : string
+    npts : string
+    HowOften : string
+    sampleT : string
  }
 }
 
@@ -344,10 +324,10 @@ Block {
   SourceType "Averaging Power Spectral Density"
   Ports [1]
   BlockInterfaceParameters {
-  npts : string
-  fftpts : string
-  HowOften : string
-  sampleT : string
+    npts : string
+    fftpts : string
+    HowOften : string
+    sampleT : string
  }
 }
 
@@ -356,10 +336,10 @@ Block {
   SourceType "Averaging Spectrum Analyzer"
   Ports [2]
   BlockInterfaceParameters {
-  npts : string
-  fftpts : string
-  HowOften : string
-  sampleT : string
+    npts : string
+    fftpts : string
+    HowOften : string
+    sampleT : string
  }
 }
 
