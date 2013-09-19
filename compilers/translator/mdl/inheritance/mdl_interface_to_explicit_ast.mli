@@ -14,7 +14,7 @@
 
 (* $Id$ *)
 
-val read_mdl_interface_marshaled_file : Path.explicit_file_name ->
+val read_mdl_interface_marshaled_file : Path.file_name ->
   Mdl_interface_explicit_ast.explicit_interface
 ;;
 

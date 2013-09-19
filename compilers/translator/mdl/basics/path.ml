@@ -26,8 +26,6 @@ and explicit_file_name = string
 and file_suffix = Suffix of string
 ;;
 
-external of_explicit_file_name : explicit_file_name -> file_name = "%identity";;
-
 let std_io_file = "-";;
 let builtin_source_file = std_io_file;;
 let builtin_target_file = std_io_file;;
