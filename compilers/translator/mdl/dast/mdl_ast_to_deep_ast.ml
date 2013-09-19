@@ -1084,7 +1084,7 @@ let deep_workspace_section wss =
     let dcw = {
      workspace_data_source = None;
      workspace_code_source = Code_source_file (deep_simulink_code wsv);
-   } in
+    } in
     [ Deep_file_data_workspace dwsf;
       Deep_code_workspace dcw; ]
   | Some [
@@ -1102,7 +1102,17 @@ let deep_workspace_section wss =
       Say.warning "Truncated workspace specification without code was ignored";
       []
   | Some [
-      (Wsmatfilename_item _ | Wssourcefilename_item _ | Wsmcode_item _);
+      Wsmcode_item wsv;
+    ] ->
+    let dcw = {
+     workspace_data_source = None;
+     workspace_code_source = Code_source_file (deep_simulink_code wsv);
+    } in
+    [ Deep_code_workspace dcw; ]
+
+
+  | Some [
+      (Wsmatfilename_item _ | Wssourcefilename_item _);
     ] ->
     deep_ast_error (
       Printf.sprintf
