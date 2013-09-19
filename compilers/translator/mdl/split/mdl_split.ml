@@ -480,7 +480,7 @@ let keep_all_connected_blocks explicit_lines explicit_blocks =
 
 (* If there is only one block, we consider the block as connected, *)
 (* and we don't remove it					   *)
-let _keep_connected_blocks lines = function
+let keep_connected_blocks lines = function
   | [ _blk ] as blocks -> blocks
   | blks -> keep_all_connected_blocks lines blks
 ;;
@@ -500,10 +500,10 @@ let rec split_explicit_system body_kind = function
     let explicit_lines, explicit_blocks =
       split_inport_shadow explicit_lines explicit_blocks in
 
-    (* let explicit_blocks = *)
-    (*   match body_kind with *)
-    (*   | Model -> keep_connected_blocks explicit_lines explicit_blocks *)
-    (*   | Library -> explicit_blocks in *)
+    let explicit_blocks =
+      match body_kind with
+      | Model -> keep_connected_blocks explicit_lines explicit_blocks
+      | Library -> explicit_blocks in
 
     let explicit_blocks =
 
