@@ -14,7 +14,7 @@
 
 (* $Id$ *)
 
-val read_mdl_file : Path.file_name -> unit -> Mdl_parser.token;;
+val read_mdl_file : Path.explicit_file_name -> unit -> Mdl_parser.token;;
 
 (*
  Local Variables:

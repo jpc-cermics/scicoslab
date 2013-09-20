@@ -14,8 +14,8 @@
 
 (* $Id$ *)
 
-let read_mdl_file fname =
-  let ic = Pervasives.open_in fname in
+let read_mdl_file explicit_fname =
+  let ic = Path.open_in explicit_fname in
   let lexbuf = Lexing.from_channel ic in
   Mdl_parser.mdl_file Mdl_lexer.token lexbuf
 ;;

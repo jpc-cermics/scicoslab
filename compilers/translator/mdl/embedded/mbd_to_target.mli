@@ -16,7 +16,7 @@
 
 (** The procedures to translate Simulink embedded expressions to Scicos expressions. *)
 
-val print : Format.formatter -> Path.file_name -> unit
+val print : Format.formatter -> Path.explicit_file_name -> unit
 ;;
 (** Reads a Simulink embedded expression file, translates it to the target language, and prints
     the translation onto the formatter argument. *)

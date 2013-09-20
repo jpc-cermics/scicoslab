@@ -14,7 +14,7 @@
 
 (* $Id$ *)
 
-val read_mdl_file : Path.file_name -> Instructions.code;;
+val read_mdl_file : Path.explicit_file_name -> Instructions.code;;
 
 (*
  Local Variables:

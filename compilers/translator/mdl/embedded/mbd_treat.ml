@@ -50,8 +50,8 @@ let parse lexbuf =
   Mbd_parser.expression Mbd_lexer.token lexbuf
 ;;
 
-let parse_file fname =
-  let ic = Path.open_in fname in
+let parse_file explicit_fname =
+  let ic = Path.open_in explicit_fname in
   let lexbuf = Lexing.from_channel ic in
   let ast = parse lexbuf in
   close_in ic;

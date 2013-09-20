@@ -16,7 +16,7 @@
 
 val set_debug : unit -> unit;;
 
-val treat_file : Path.file_name -> Mbd_deep_ast.expression;;
+val treat_file : Path.explicit_file_name -> Mbd_deep_ast.expression;;
 val treat_string : string -> Mbd_deep_ast.expression;;
 
 (*

@@ -14,8 +14,8 @@
 
 (* $Id$ *)
 
-let read_mdl_file fname =
-  let mdl_file = Mdl_to_ast.read_mdl_file fname in
+let read_mdl_file explicit_fname =
+  let mdl_file = Mdl_to_ast.read_mdl_file explicit_fname in
   Mdl_ast_to_deep_ast.mdl_file_to_deep_ast mdl_file
 ;;
 

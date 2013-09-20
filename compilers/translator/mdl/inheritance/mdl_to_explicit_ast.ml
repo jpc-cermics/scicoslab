@@ -21,8 +21,8 @@
 *)
 open Mdl_deep_ast;;
 
-let read_mdl_file fname =
-  let dast = Mdl_to_deep_ast.read_mdl_file fname in
+let read_mdl_file explicit_fname =
+  let dast = Mdl_to_deep_ast.read_mdl_file explicit_fname in
   match dast with
   | Deep_interface dis ->
     Mdl_interface_to_explicit_ast.

@@ -21,7 +21,7 @@
 *)
 
 val read_mdl_file :
-  Path.file_name -> Mdl_explicit_ast.explicit_mdl_file
+  Path.explicit_file_name -> Mdl_explicit_ast.explicit_mdl_file
 ;;
 
 (*

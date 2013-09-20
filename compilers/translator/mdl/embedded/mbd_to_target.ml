@@ -16,8 +16,8 @@
 
 (** The procedures to translate Simulink embedded expressions to Scicos expressions. *)
 
-let translate_file ppf fname =
-  let dast = Mbd_treat.treat_file fname in
+let translate_file ppf explicit_fname =
+  let dast = Mbd_treat.treat_file explicit_fname in
   Format.fprintf ppf "%a@." Mbd_deep_ast_pprint.pprint dast
 ;;
 
