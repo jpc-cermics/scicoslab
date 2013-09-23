@@ -1,3 +1,4 @@
+
 #######################################################################
 #                                                                     #
 #                           Simport                                   #
@@ -26,7 +27,7 @@
 # Simpy write at the end of your Makefile:
 # include path_to_Caml.mk/Caml.mk
 
-.PHONY: default all bin byt clean clean-all clean-spurious
+.PHONY: default all bin byt clean clean-all clean-spurious clean-generated
 .PHONY: configure depend test
 
 # Main targets
@@ -50,8 +51,11 @@ clean-spurious:
 clean-all::
 	$(MAKE) clean &&\
 	$(MAKE) clean-spurious &&\
-	$(RM) $(CAML_GENERATED_FILES) &&\
+	$(MAKE) clean-generated &&\
 	$(MAKE) depend
+
+clean-generated:
+	$(RM) $(CAML_GENERATED_FILES)
 
 # Rebuilding dependencies
 depend:: $(CAML_FILES)
