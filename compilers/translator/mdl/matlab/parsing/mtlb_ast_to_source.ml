@@ -617,7 +617,7 @@ and print_identifier_list ppf = function
 (* checks if exprs are endend by comments *)
 
 and check_exprs_list = function
-    [] -> false
+  | [] -> false
   | [elt] -> check_exprsep_list elt.Ast_node.ast_desc
   | _ :: elts -> check_exprs_list elts
 
