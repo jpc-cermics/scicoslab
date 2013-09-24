@@ -1,4 +1,4 @@
-(* Beginning of ocamlprintc-3.3+dev4 generated code *)
+(* Beginning of ocamlprintc generated code *)
 
 open Name_print;;
 
@@ -866,18 +866,18 @@ and print_workspace_section_item ppf = function
   | Mdl_ast.Wsdatasource_item s ->
     Format.fprintf ppf "@[<1>%s@ " "Wsdatasource_item";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
-  | Mdl_ast.Wsmatfilename_item s ->
+  | Mdl_ast.Wsmatfilename_item p_f ->
     Format.fprintf ppf "@[<1>%s@ " "Wsmatfilename_item";
-    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
-  | Mdl_ast.Wssourcefilename_item s ->
+    Path_print.print_file_name ppf p_f; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Wssourcefilename_item p_f ->
     Format.fprintf ppf "@[<1>%s@ " "Wssourcefilename_item";
-    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+    Path_print.print_file_name ppf p_f; Format.fprintf ppf "%,@]"
   | Mdl_ast.Wsmcode_item s ->
     Format.fprintf ppf "@[<1>%s@ " "Wsmcode_item"; print_simple_value ppf s;
     Format.fprintf ppf "%,@]"
-  | Mdl_ast.Wsmdlfiledata_item s ->
+  | Mdl_ast.Wsmdlfiledata_item p_f ->
     Format.fprintf ppf "@[<1>%s@ " "Wsmdlfiledata_item";
-    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+    Path_print.print_file_name ppf p_f; Format.fprintf ppf "%,@]"
 ;;
 
 let rec print_matdata_section ppf = function
@@ -1026,4 +1026,4 @@ let print_mdl_file ppf = function
     print_interface_section ppf i; Format.fprintf ppf "%,@]"
 ;;
 
-(* End of ocamlprintc-3.3+dev4 generated code *)
+(* End of ocamlprintc generated code *)

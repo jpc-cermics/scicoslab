@@ -422,10 +422,10 @@ and workspace_section = workspace_section_items option
 and workspace_section_items = workspace_section_item list
 and workspace_section_item =
   | Wsdatasource_item of string
-  | Wsmatfilename_item of string
-  | Wssourcefilename_item of string
+  | Wsmatfilename_item of Path.file_name
+  | Wssourcefilename_item of Path.file_name
   | Wsmcode_item of simple_value
-  | Wsmdlfiledata_item of string
+  | Wsmdlfiledata_item of Path.file_name
 ;;
 
 type matdata_section = matdata_section_item
