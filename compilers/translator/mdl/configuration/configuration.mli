@@ -106,6 +106,8 @@ val is_matlab_source_file_name : Path.file_name -> bool;;
 val is_mtlb_source_file_name : Path.file_name -> bool;;
 val is_sime_source_file_name : Path.file_name -> bool;;
 
+val is_mtlb_translator_source_file_name : Path.file_name -> bool;;
+
 val is_mdl_implementation_marshaled_file_name : Path.file_name -> bool;;
 val is_mdl_interface_marshaled_file_name : Path.file_name -> bool;;
 

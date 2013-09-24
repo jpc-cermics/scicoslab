@@ -465,8 +465,14 @@ and is_mtlb_source_file_name fname =
   Path.check_suffix fname mtlb_source_file_suffix
 and is_sime_source_file_name fname =
   Path.check_suffix fname sime_source_file_suffix
+;;
 
-and is_mdl_implementation_marshaled_file_name fname =
+let is_mtlb_translator_source_file_name fname =
+  is_matlab_source_file_name fname ||
+  is_mtlb_source_file_name fname
+;;
+
+let is_mdl_implementation_marshaled_file_name fname =
   Path.check_suffix fname mdl_implementation_marshaled_file_suffix
 and is_mdl_interface_marshaled_file_name fname =
   Path.check_suffix fname mdl_interface_marshaled_file_suffix
@@ -513,10 +519,12 @@ let mdl_implementation_translated_file_name fname =
 
 let mtlb_translated_file_name fname =
   let translated_file_name =
-    if is_mtlb_source_file_name fname then
-      Path.chop_suffix fname mtlb_source_file_suffix else
+    if is_mtlb_translator_source_file_name fname then
+      let suffix = Path.suffix fname in
+      Path.chop_suffix fname suffix else
     failwith (Printf.sprintf
       "%s is not a valid mtlb source file name" fname) in
+  Printf.eprintf "translated_file_name = %S\n" translated_file_name;
   add_source_file_suffix_of_target_language translated_file_name
 ;;
 
@@ -643,16 +651,17 @@ let check_mdl_src_tgt_files sf tf =
 ;;
 
 let check_mtlb_src_tgt_files sf tf =
-  if is_mtlb_source_file_name sf then
+  if is_mtlb_source_file_name sf ||
+     is_matlab_source_file_name sf then
     if not (is_mtlb_translated_file_name tf) then
       fatal_error (Printf.sprintf
         "%s is not a valid mtlb translated file name;\
-       \n its suffix should be one of %s"
-        tf ".sci, .nsp, .hml, .oct, or .m."
+       \n its suffix should be one of %s."
+        tf ".sci, .nsp, .hml, .oct, or .m"
       ) else () else
   fatal_error (Printf.sprintf
-    "%s is not a valid mtlb source file; it should have suffix %s"
-    sf ".mtlb")
+    "%s is not a valid mtlb source file; its suffix should be one of %s."
+    sf ".mtlb, or .m")
 ;;
 
 let fill_mdl_src_tgt_files _sf _tf = ()
