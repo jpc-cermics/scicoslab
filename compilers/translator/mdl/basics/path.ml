@@ -26,7 +26,8 @@ and explicit_file_name = string
 and file_suffix = Suffix of string
 ;;
 
-external of_explicit_file_name : explicit_file_name -> file_name = "%identity";;
+external of_explicit_file_name :
+  explicit_file_name -> file_name = "%identity";;
 
 let std_io_file = "-";;
 let builtin_source_file = std_io_file;;
@@ -57,6 +58,12 @@ let chop_suffix fname (Suffix suff) =
 ;;
 
 let string_of_suffix (Suffix suff) = suff;;
+
+let change_suffix checker efname suff =
+  checker efname;
+  let fname = chop_suffix efname (suffix efname) in
+  add_suffix fname suff
+;;
 
 type t = dir_name list;;
 (** A directory path is a list of directory names. *)

@@ -1,4 +1,4 @@
-(* Beginning of ocamlprintc generated code *)
+(* Beginning of ocamlprintc-3.3+dev4 generated code *)
 
 open Ident_print;;
 
@@ -763,9 +763,16 @@ let print_deep_block_interface ppf = function
 ;;
 
 let rec print_deep_interface ppf = function
-  | Mdl_deep_ast.Deep_block_interfaces d ->
-    Format.fprintf ppf "@[<1>%s@ " "Deep_block_interfaces";
-    print_deep_block_interfaces ppf d; Format.fprintf ppf "%,@]"
+  | {
+      Mdl_deep_ast.deep_interface_name = i;
+      Mdl_deep_ast.deep_block_interfaces = d;
+    } ->
+    Format.fprintf ppf "%,@[<1>{@,";
+    Format.fprintf ppf "%,@[<1>deep_interface_name =@ ";
+    print_interface_name ppf i; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>deep_block_interfaces =@ ";
+    print_deep_block_interfaces ppf d; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@,}@]"
 
 and print_deep_block_interfaces ppf = function
   | d_l -> Lib_print.print_List print_deep_block_interface ppf d_l
@@ -789,4 +796,4 @@ let print_deep_mdl_file ppf = function
     print_deep_interface ppf d; Format.fprintf ppf "%,@]"
 ;;
 
-(* End of ocamlprintc generated code *)
+(* End of ocamlprintc-3.3+dev4 generated code *)

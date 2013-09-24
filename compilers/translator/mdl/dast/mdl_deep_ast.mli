@@ -405,8 +405,10 @@ type deep_block_interface =
        block_source_type deep_block_interface_body
 ;;
 
-type deep_interface =
-   | Deep_block_interfaces of deep_block_interfaces
+type deep_interface = {
+  deep_interface_name : interface_name;
+  deep_block_interfaces : deep_block_interfaces;
+}
 
 and deep_block_interfaces = deep_block_interface list
 ;;

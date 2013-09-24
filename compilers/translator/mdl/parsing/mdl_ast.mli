@@ -27,6 +27,7 @@ type 'a ast_node = {
 ;;
 
 type model_name = Name.name
+and interface_name = Mdl_configuration.interface_name
 and prop_name = name
 and class_name = name
 and object_name = name
@@ -478,10 +479,14 @@ type block_interface = {
 }
 ;;
 
-type interface_section = interface_section_item
-and interface_section_item =
-  | Block_interfaces of block_interface list
+type interface_section = {
+    interface_name : interface_name;
+    block_interfaces : block_interface list;
+}
 ;;
+(* and interface_section_item = *)
+(*   | Block_interfaces of block_interface list *)
+(* ;; *)
 
 type implementation_section = implementation_section_item list
 and implementation_section_item =

@@ -18,7 +18,7 @@
 
 (** Reading/Writing files with marshalled values. *)
 val of_to_file : unit ->
-  (Path.file_name -> 'a) * (Path.file_name -> 'a -> unit)
+  (Path.explicit_file_name -> 'a) * (Path.explicit_file_name -> 'a -> unit)
 ;;
 (** A consistent Marshal file reader/writer generator:
   [ of_to_file () ] returns a pair of functions that read/write values of any
@@ -26,7 +26,7 @@ val of_to_file : unit ->
   one of the functions of the resulting pair of functions. *)
 
 val read_write_file : unit ->
-  (Path.file_name -> 'a) * (Path.file_name -> 'a -> unit)
+  (Path.explicit_file_name -> 'a) * (Path.explicit_file_name -> 'a -> unit)
 ;;
 (** An alias for [of_to_file]. *)
 

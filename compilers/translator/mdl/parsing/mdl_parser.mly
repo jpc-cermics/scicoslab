@@ -295,7 +295,11 @@ let make_model loc mn csp mcl mcss _cgl wsl dsl ss =
 
 let make_library = make_model;;
 
-let make_interface bls = bls;;
+let make_interface iname bls = {
+    interface_name = iname;
+    block_interfaces = bls;
+}
+;;
 
 let mk_connect_type loc = function
   | "DEST_SRC" -> Dest_src
@@ -424,6 +428,7 @@ let mk_block_type_from_string_spec loc = function
 %token MATDATA
 %token MATSTRUCT
 %token MODEL
+%token INTERFACENAME
 %token NAME
 %token NAMEPLACEMENT
 %token NUMRECORDS
@@ -498,8 +503,9 @@ mdli_file_interface:
 ;
 
 interface_section:
-  | BLOCKINTERFACES OPEN_BRACE block_interfaces CLOSE_BRACE
-    { Block_interfaces (make_interface $3) }
+  | INTERFACENAME IDENT
+    BLOCKINTERFACES OPEN_BRACE block_interfaces CLOSE_BRACE
+    { make_interface $2 $5 }
 ;
 
 block_interfaces:

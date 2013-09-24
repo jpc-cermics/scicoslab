@@ -16,7 +16,7 @@
 
 (** The procedures to translate MatLab code to Scicoslab code. *)
 
-val print : Format.formatter -> Path.file_name -> unit
+val print : Format.formatter -> Path.explicit_file_name -> unit
 (** Reads a MatLab file, translates it to ScicosLab and prints
     the translation onto the formatter argument. *)
 ;;

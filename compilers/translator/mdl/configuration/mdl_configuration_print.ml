@@ -14,47 +14,47 @@ let print_interface_name ppf = function
 ;;
 
 let print_interface_source_file_name ppf = function
-  | p_f -> Path_print.print_file_name ppf p_f
+  | p_e -> Path_print.print_explicit_file_name ppf p_e
 ;;
 
 let print_interface_marshaled_file_name ppf = function
-  | p_f -> Path_print.print_file_name ppf p_f
+  | p_e -> Path_print.print_explicit_file_name ppf p_e
 ;;
 
 let print_implementation_source_file_name ppf = function
-  | p_f -> Path_print.print_file_name ppf p_f
+  | p_e -> Path_print.print_explicit_file_name ppf p_e
 ;;
 
 let print_implementation_marshaled_file_name ppf = function
-  | p_f -> Path_print.print_file_name ppf p_f
+  | p_e -> Path_print.print_explicit_file_name ppf p_e
 ;;
 
 let print_implementation_translated_file_name ppf = function
-  | p_f -> Path_print.print_file_name ppf p_f
+  | p_e -> Path_print.print_explicit_file_name ppf p_e
 ;;
 
 let print_matlab_source_file_name ppf = function
-  | p_f -> Path_print.print_file_name ppf p_f
+  | p_e -> Path_print.print_explicit_file_name ppf p_e
 ;;
 
 let print_matlab_translated_file_name ppf = function
-  | p_f -> Path_print.print_file_name ppf p_f
+  | p_e -> Path_print.print_explicit_file_name ppf p_e
 ;;
 
 let print_mtlb_source_file_name ppf = function
-  | p_f -> Path_print.print_file_name ppf p_f
+  | p_e -> Path_print.print_explicit_file_name ppf p_e
 ;;
 
 let print_mtlb_translated_file_name ppf = function
-  | p_f -> Path_print.print_file_name ppf p_f
+  | p_e -> Path_print.print_explicit_file_name ppf p_e
 ;;
 
 let print_sime_source_file_name ppf = function
-  | p_f -> Path_print.print_file_name ppf p_f
+  | p_e -> Path_print.print_explicit_file_name ppf p_e
 ;;
 
 let print_sime_translated_file_name ppf = function
-  | p_f -> Path_print.print_file_name ppf p_f
+  | p_e -> Path_print.print_explicit_file_name ppf p_e
 ;;
 
 let print_target_language ppf = function

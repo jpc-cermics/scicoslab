@@ -40,11 +40,10 @@ let parse_ic fname ic =
   parse lexbuf
 ;;
 
-let parse_file fname =
-  let efname = Path.find fname in
+let parse_file efname =
   let ic = Path.open_in_bin efname in
   let ast =
-    try parse_ic fname ic
+    try parse_ic (Path.of_explicit_file_name efname) ic
     with x -> close_in ic; raise x in
   close_in ic;
   ast

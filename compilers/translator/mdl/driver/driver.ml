@@ -15,7 +15,6 @@
 (* $Id$ *)
 
 let treat_file _ppf src_fname =
-  let src_fname = Path.find src_fname in
   Mdl_compile.compile src_fname
 ;;
 

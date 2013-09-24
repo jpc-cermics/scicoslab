@@ -238,6 +238,7 @@ List.iter
   "GraphicalInterface", GRAPHICALINTERFACE;
   "HorizontalAlignment", HORIZONTALALIGNMENT;
   "Inport", INPORT;
+  "InterfaceName", INTERFACENAME;
   "Interpreter", INTERPRETER;
   "instance", INSTANCE;
   "junction", JUNCTION;

@@ -91,6 +91,7 @@ let print_lexem ppf = function
   | GRAPHICALINTERFACE -> print_keyword ppf "GraphicalInterface"
   | HORIZONTALALIGNMENT -> print_keyword ppf "HorizontalAlignment"
   | INPORT -> print_keyword ppf "Inport"
+  | INTERFACENAME -> print_keyword ppf "InterfaceName"
   | INTERPRETER -> print_keyword ppf "Interpreter"
   | INSTANCE -> print_keyword ppf "Instance"
   | JUNCTION -> print_keyword ppf "junction"

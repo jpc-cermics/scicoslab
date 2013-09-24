@@ -51,23 +51,19 @@ let print_explicit_block_interface_table ppf = function
      print_explicit_block_interface ppf e_e_h_t
 ;;
 
-let print_interface_name ppf = function
-  | s -> Lib_print.print_quoted_string ppf s
-;;
-
 let print_explicit_interface ppf = function
   | {
-      Mdl_interface_explicit_ast.ei_name = i;
+      Mdl_interface_explicit_ast.ei_name = m_i;
       Mdl_interface_explicit_ast.ei_table = e;
-      Mdl_interface_explicit_ast.ei_version = i0;
+      Mdl_interface_explicit_ast.ei_version = i;
       Mdl_interface_explicit_ast.ei_source = f;
     } ->
     Format.fprintf ppf "%,@[<1>{@,"; Format.fprintf ppf "%,@[<1>ei_name =@ ";
-    print_interface_name ppf i; Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>ei_table =@ ";
+    Mdl_configuration_print.print_interface_name ppf m_i;
+    Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@[<1>ei_table =@ ";
     print_explicit_block_interface_table ppf e; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>ei_version =@ ";
-    print_interface_version ppf i0; Format.fprintf ppf "%,;@]@ ";
+    print_interface_version ppf i; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>ei_source =@ "; print_file_name ppf f;
     Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@,}@]"
 ;;

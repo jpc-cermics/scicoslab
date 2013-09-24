@@ -427,10 +427,10 @@ let get_not_yet_translated_mark () = conf.not_yet_translated_mark;;
 
 let get_model_target_ident () = conf.model_target_ident;;
 
-let add_source_file_suffix_of_target_language fname =
+let add_source_file_suffix_of_target_language checker efname =
   let target_suffix =
     source_file_suffix_of_language (get_target_language ()) in
-  Path.add_suffix fname target_suffix
+  Path.change_suffix checker efname target_suffix
 ;;
 
 (*let add_mdl_implementation_source_suffix fname =
@@ -494,38 +494,32 @@ and is_mtlb_translated_file_name fname =
   Path.check_suffix fname matlab_source_file_suffix
 ;;
 
-let mdl_interface_name fname =
-  if is_mdl_interface_source_file_name fname then
-    Path.chop_suffix fname mdl_interface_source_file_suffix else
-  failwith (Printf.sprintf "%s is not a valid MDL interface file name" fname)
+let mdl_implementation_name efname =
+  let checker fname =
+    if not (is_mdl_implementation_source_file_name fname) then
+      failwith (Printf.sprintf
+        "%s is not a valid MDL implementation file name"
+	fname) in
+  Path.change_suffix checker efname mdl_implementation_source_file_suffix
 ;;
 
-let mdl_implementation_name fname =
-  if is_mdl_implementation_source_file_name fname then
-    Path.chop_suffix fname mdl_implementation_source_file_suffix else
-  failwith (Printf.sprintf "%s is not a valid MDL implementation file name" fname)
-;;
-
-let mdl_implementation_translated_file_name fname =
-  let translated_file_name =
-    if is_mdl_implementation_source_file_name fname then
-      Path.chop_suffix fname mdl_implementation_source_file_suffix else
-    if is_mdl_implementation_marshaled_file_name fname then
-      Path.chop_suffix fname mdl_implementation_marshaled_file_suffix else
+let mdl_implementation_translated_file_name efname =
+  let checker fname =
+    if not (is_mdl_implementation_source_file_name fname) &&
+       not (is_mdl_implementation_marshaled_file_name fname) then
     failwith (Printf.sprintf
-      "%s is not a valid MDL implementation file name" fname) in
-  add_source_file_suffix_of_target_language translated_file_name
+      "%s is not a valid MDL implementation file name"
+      fname) in
+  add_source_file_suffix_of_target_language checker efname
 ;;
 
-let mtlb_translated_file_name fname =
-  let translated_file_name =
-    if is_mtlb_translator_source_file_name fname then
-      let suffix = Path.suffix fname in
-      Path.chop_suffix fname suffix else
+let mtlb_translated_file_name efname =
+  let checker fname =
+    if not (is_mtlb_translator_source_file_name fname) then
     failwith (Printf.sprintf
-      "%s is not a valid mtlb source file name" fname) in
-  Printf.eprintf "translated_file_name = %S\n" translated_file_name;
-  add_source_file_suffix_of_target_language translated_file_name
+      "%s is not a valid mtlb source file name"
+      fname) in
+  add_source_file_suffix_of_target_language checker efname
 ;;
 
 let target_file_suffix_of_translator = function
@@ -534,23 +528,24 @@ let target_file_suffix_of_translator = function
   | T_sime -> sime_translated_file_suffix
 ;;
 
-let sime_translated_file_name fname =
-  let translated_file_name =
-    if is_sime_source_file_name fname then
-      Path.chop_suffix fname sime_source_file_suffix else
-    failwith (Printf.sprintf
-      "%s is not a valid simulink_expression source file name" fname) in
-  Path.add_suffix translated_file_name sime_translated_file_suffix
+let sime_translated_file_name efname =
+  let checker fname =
+    if not (is_sime_source_file_name fname) then
+      failwith (Printf.sprintf
+	"%s is not a valid simulink_expression source file name"
+	fname) in
+  Path.change_suffix checker efname sime_translated_file_suffix
 ;;
 
-let mdl_interface_marshaled_file_name fname =
-  let translated_file_name = mdl_interface_name fname in
-  Path.add_suffix translated_file_name mdl_interface_marshaled_file_suffix
+let mdl_interface_marshaled_file_name efname =
+  Path.change_suffix (fun _ -> ()) efname mdl_interface_marshaled_file_suffix
 ;;
 
-let mdl_implementation_marshaled_file_name fname =
-  let translated_file_name = mdl_implementation_name fname in
-  Path.add_suffix translated_file_name mdl_implementation_marshaled_file_suffix
+let mdl_implementation_marshaled_file_name efname =
+  Path.change_suffix
+    (fun _ -> ())
+    efname
+    mdl_implementation_marshaled_file_suffix
 ;;
 
 (* Consistency tests. *)

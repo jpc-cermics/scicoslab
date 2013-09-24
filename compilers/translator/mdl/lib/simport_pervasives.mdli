@@ -16,6 +16,8 @@
 
 # The list of Simulink blocks supported by simport.
 
+InterfaceName simport_pervasives
+
 BlockInterfaces {
 
 Block {

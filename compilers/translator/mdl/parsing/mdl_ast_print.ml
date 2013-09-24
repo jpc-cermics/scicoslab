@@ -1,4 +1,4 @@
-(* Beginning of ocamlprintc generated code *)
+(* Beginning of ocamlprintc-3.3+dev4 generated code *)
 
 open Name_print;;
 
@@ -19,6 +19,9 @@ let print_ast_node pp_a ppf = function
 ;;
 
 let print_model_name ppf = function | n_n -> Name_print.print_name ppf n_n
+
+and print_interface_name ppf = function
+  | m_i -> Mdl_configuration_print.print_interface_name ppf m_i
 
 and print_prop_name ppf = function | n -> print_name ppf n
 
@@ -989,14 +992,14 @@ let print_block_interface ppf = function
     Format.fprintf ppf "%,@,}@]"
 ;;
 
-let rec print_interface_section ppf = function
-  | i -> print_interface_section_item ppf i
-
-and print_interface_section_item ppf = function
-  | Mdl_ast.Block_interfaces b_l ->
-    Format.fprintf ppf "@[<1>%s@ " "Block_interfaces";
+let print_interface_section ppf = function
+  | { Mdl_ast.interface_name = i; Mdl_ast.block_interfaces = b_l; } ->
+    Format.fprintf ppf "%,@[<1>{@,";
+    Format.fprintf ppf "%,@[<1>interface_name =@ ";
+    print_interface_name ppf i; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>block_interfaces =@ ";
     Lib_print.print_List print_block_interface ppf b_l;
-    Format.fprintf ppf "%,@]"
+    Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@,}@]"
 ;;
 
 let rec print_implementation_section ppf = function
@@ -1026,4 +1029,4 @@ let print_mdl_file ppf = function
     print_interface_section ppf i; Format.fprintf ppf "%,@]"
 ;;
 
-(* End of ocamlprintc generated code *)
+(* End of ocamlprintc-3.3+dev4 generated code *)

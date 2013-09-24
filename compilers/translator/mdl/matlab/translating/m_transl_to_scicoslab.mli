@@ -15,7 +15,7 @@
 (* Translating Matlab ast to Nsp ast *)
 
 (* Translating a Matlab file *)
-val translate_file : Format.formatter -> Path.file_name -> unit;;
+val translate_file : Format.formatter -> Path.explicit_file_name -> unit;;
 
 (* Translating a Matlab string *)
 val translate_expression : string -> string;;

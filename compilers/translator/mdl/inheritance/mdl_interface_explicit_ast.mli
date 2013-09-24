@@ -44,10 +44,8 @@ type explicit_block_interface_table =
   (explicit_block_type, explicit_block_interface) Hash_table.t
 ;;
 
-type interface_name = string;;
-
 type explicit_interface = {
-  ei_name : interface_name;
+  ei_name : Mdl_configuration.interface_name;
   ei_table : explicit_block_interface_table;
   ei_version : interface_version;
   ei_source : file_name;

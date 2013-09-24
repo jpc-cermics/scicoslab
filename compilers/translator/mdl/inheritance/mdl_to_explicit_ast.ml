@@ -26,7 +26,7 @@ let read_mdl_file explicit_fname =
   match dast with
   | Deep_interface dis ->
     Mdl_interface_to_explicit_ast.
-      interface_to_explicit_ast dis
+      interface_to_explicit_ast explicit_fname dis
   | Deep_implementation ds ->
     let interfaces =
       Mdl_interface_to_explicit_ast.load_mdl_interfaces () in

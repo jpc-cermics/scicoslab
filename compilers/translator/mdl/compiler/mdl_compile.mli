@@ -17,12 +17,12 @@
 (** From MDL interface/implementation file to compiled interface file. *)
 
 val translate_mdl_implementation_marshaled_file :
-  Path.file_name -> unit
+  Path.explicit_file_name -> unit
 ;;
 (** From MDL implementation (pre)compiled file to target language compiled
   source file. *)
 
-val compile : Path.explicit_file_name -> unit
+val compile : Path.file_name -> unit
 ;;
 (** From MDL file to (target language) compiled file. *)
 

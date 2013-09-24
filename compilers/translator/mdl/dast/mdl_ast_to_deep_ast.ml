@@ -1424,8 +1424,10 @@ let deep_block_interface {
 (** {6 Interface files} *)
 
 let deep_interface_section = function
-  | Block_interfaces bis ->
-    Deep_block_interfaces (List.map deep_block_interface bis)
+  | { interface_name = iname;
+      block_interfaces = bis; } ->
+    { deep_interface_name = iname;
+      deep_block_interfaces = List.map deep_block_interface bis; }
 ;;
 
 let deep_sections = function

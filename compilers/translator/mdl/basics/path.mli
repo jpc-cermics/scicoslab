@@ -44,6 +44,14 @@ val check_suffix : file_name -> file_suffix -> bool;;
 val add_suffix : file_name -> file_suffix -> file_name;;
 val chop_suffix : file_name -> file_suffix -> file_name;;
 val string_of_suffix : file_suffix -> string;;
+val change_suffix :
+  (file_name -> unit) ->
+  explicit_file_name ->
+  file_suffix ->
+  explicit_file_name;;
+(** The function to change the suffix of an [explicit_file_name].
+    The underlying [file_name] will be passed to the first argument, in order
+    to allow throwing exception if the [file_name] is not valid. *)
 
 type t = dir_name list;;
 (** A directory path is a list of directory names. *)

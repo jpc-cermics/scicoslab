@@ -73,16 +73,16 @@ val get_target_file : unit -> Path.file_name;;
 val set_companion_target_file : Path.file_name -> unit;;
 val get_companion_target_file : unit -> Path.file_name;;
 
-val mdl_interface_name : Path.file_name -> Path.file_name;;
-
 val mdl_interface_marshaled_file_name :
-  Path.file_name -> Mdl_configuration.interface_marshaled_file_name
+  Path.explicit_file_name -> Mdl_configuration.interface_marshaled_file_name
 ;;
 
-val mdl_implementation_name : Path.file_name -> Path.file_name;;
+val mdl_implementation_name :
+  Path.explicit_file_name -> Path.explicit_file_name;;
 
 val mdl_implementation_marshaled_file_name :
-  Path.file_name -> Mdl_configuration.implementation_marshaled_file_name
+  Path.explicit_file_name ->
+  Mdl_configuration.implementation_marshaled_file_name
 ;;
 val mdl_implementation_translated_file_name :
   Mdl_configuration.implementation_source_file_name ->
@@ -108,7 +108,8 @@ val is_sime_source_file_name : Path.file_name -> bool;;
 
 val is_mtlb_translator_source_file_name : Path.file_name -> bool;;
 
-val is_mdl_implementation_marshaled_file_name : Path.file_name -> bool;;
+val is_mdl_implementation_marshaled_file_name :
+  Path.file_name -> bool;;
 val is_mdl_interface_marshaled_file_name : Path.file_name -> bool;;
 
 val set_default_font : Mdl_basics.font -> unit;;

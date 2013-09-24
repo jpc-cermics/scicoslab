@@ -17,8 +17,8 @@
 let m_2_nsp m_ast = m_ast;;
 
 (* Translating a Matlab file *)
-let translate_file ppf fname =
-  let m_ast = Mtlb_to_ast.read_mtlb_file fname in
+let translate_file ppf efname =
+  let m_ast = Mtlb_to_ast.read_mtlb_file efname in
   let nsp_ast = m_2_nsp m_ast in
   Mtlb_ast_to_source.pp_mtlb_ast ppf nsp_ast;
 ;;

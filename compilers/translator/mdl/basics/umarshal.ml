@@ -19,12 +19,12 @@
 (** Reading/Writing files with marshalled values. *)
 let of_to_file () =
   (fun fname ->
-   let ic = Pervasives.open_in_bin fname in
+   let ic = Path.open_in_bin fname in
    let res = Marshal.from_channel ic in
    Pervasives.close_in ic;
    res),
   (fun fname ast ->
-   let oc = Pervasives.open_out_bin fname in
+   let oc = Path.open_out_bin fname in
    Marshal.to_channel oc ast [];
    Pervasives.close_out oc)
 ;;

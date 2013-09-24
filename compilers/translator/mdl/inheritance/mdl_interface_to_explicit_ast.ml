@@ -130,6 +130,17 @@ let check_interface_version intf =
       (Configuration.get_interface_version ()))
 ;;
 
+let check_interface iname intf =
+  if iname <> intf.ei_name then
+    explicit_error (Printf.sprintf
+      "enter_explicit_interface: interface in %s has name %s, \
+       wich should be %s"
+      intf.ei_source
+      intf.ei_name
+      iname) else
+    check_interface_version intf
+;;
+
 let read_mdl_interface_file explicit_fname =
   let dast = Mdl_to_deep_ast.read_mdl_file explicit_fname in
   match dast with
@@ -137,12 +148,17 @@ let read_mdl_interface_file explicit_fname =
   | Deep_implementation _ds ->
     Mdl_basics_to_explicit_ast.explicit_error
       (Printf.sprintf "%s is not a valid MDL interface file"
-	 (Path.of_explicit_file_name explicit_fname))
+         (Path.of_explicit_file_name explicit_fname))
 ;;
 
-let enter_mdl_interface explicit_fname (Deep_block_interfaces dis) =
-  let iname = Configuration.mdl_interface_name
-    (Path.of_explicit_file_name explicit_fname) in
+let enter_mdl_interface explicit_fname intf =
+  match intf with
+  | {
+      deep_interface_name = iname;
+      deep_block_interfaces = dis;
+    } ->
+  (* let iname = Configuration.mdl_interface_name fname in *)
+  (* let explicit_fname = Path.find fname in *)
   let intf = create_explicit_interface iname explicit_fname in
   let eibt_tbl = intf.ei_table in
   enter_explicit_block_interface eibt_tbl dis;
@@ -163,56 +179,42 @@ let read_mdl_interface_marshaled_file, write_mdl_interface_marshaled_file =
   Umarshal.read_write_file ()
 ;;
 
-let save_marshaled_interface fname intf =
-  let cfname = Configuration.mdl_interface_marshaled_file_name fname in
-  let explicit_cfame = Path.find cfname in
-  write_mdl_interface_marshaled_file
-    (Path.of_explicit_file_name explicit_cfame)
-    intf
+let save_marshaled_interface explicit_file_name intf =
+  let explicit_cfname =
+    Configuration.mdl_interface_marshaled_file_name explicit_file_name in
+  write_mdl_interface_marshaled_file explicit_cfname intf
 ;;
 
-let load_marshaled_interface_file fname =
-  Say.debug (Printf.sprintf "load_marshaled_interface_file %s" fname);
-  let explicit_fname =
-    try Path.find fname with
-    | Sys_error s ->
-      explicit_error (Printf.sprintf
-        "load_marshaled_interface_file: file %s was not found (%s)"
-	fname
-	s) in
-  Say.debug (Printf.sprintf "read_mdl_interface_marshaled_file %s" fname);
-  (* read/write marshalled file don't use explicit_file_name because we assume
-     it's too low level for such an abtsraction *)
-  let intf = read_mdl_interface_marshaled_file
-    (Path.of_explicit_file_name explicit_fname) in
+let load_marshaled_interface_file explicit_fname =
+  let intf = read_mdl_interface_marshaled_file explicit_fname in
   check_interface_version intf;
   intf
 ;;
 
-let load_mdl_interface_source_file fname =
-  Say.debug (Printf.sprintf "load_mdl_interface_source_file %s" fname);
-  let explicit_fname =
-    try Path.find fname with
-    | Sys_error s ->
-      explicit_error (Printf.sprintf
-        "load_mdl_interface_source_file: file %s was not found (%s)"
-	fname
-	s) in
-  let intf = read_mdl_interface_source_file explicit_fname in
-  check_interface_version intf;
-  intf
+let load_mdl_interface_source_file explicit_file_name =
+  Say.debug (Printf.sprintf
+    "load_mdl_interface_source_file %s"
+    (Path.of_explicit_file_name explicit_file_name));
+  read_mdl_interface_source_file explicit_file_name
 ;;
 
+  (* check_interface iname intf; *)
 let load_mdl_interface iname =
   Say.debug (Printf.sprintf "load_mdl_interface %s" iname);
   let cfname =
     Path.add_suffix iname Configuration.mdl_interface_marshaled_file_suffix in
-  if Path.exists cfname then load_marshaled_interface_file cfname else
+  if Path.exists cfname then
+    let explicit_cfname = Path.find cfname in
+    let intf = load_marshaled_interface_file explicit_cfname in
+    check_interface iname intf;
+    intf else
   let fname =
     Path.add_suffix iname Configuration.mdl_interface_source_file_suffix in
   if Path.exists fname then
-    let intf = load_mdl_interface_source_file fname in
-    save_marshaled_interface fname intf;
+    let explicit_file_name = Path.find fname in
+    let intf = load_mdl_interface_source_file explicit_file_name in
+    check_interface iname intf;
+    save_marshaled_interface explicit_file_name intf;
     intf
   else
     explicit_error
@@ -225,11 +227,9 @@ let load_mdl_interfaces () =
   List.map load_mdl_interface interface_names
 ;;
 
-let interface_to_explicit_ast (Deep_block_interfaces _dis as dint) =
-  let fname = Configuration.get_source_file () in
-  let explicit_fname = Path.find fname in
-  let intf = enter_mdl_interface explicit_fname dint in
-  Mdl_explicit_ast.Explicit_interface intf
+let interface_to_explicit_ast explicit_file_name dintf =
+  let eintf = enter_mdl_interface explicit_file_name dintf in
+  Mdl_explicit_ast.Explicit_interface eintf
 ;;
 (*
  Local Variables:
