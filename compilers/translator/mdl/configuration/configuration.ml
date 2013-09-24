@@ -513,6 +513,15 @@ let mdl_implementation_translated_file_name efname =
   add_source_file_suffix_of_target_language checker efname
 ;;
 
+let matlab_translated_file_name efname =
+  let checker fname =
+    if not (is_matlab_source_file_name fname) then
+    failwith (Printf.sprintf
+      "%s is not a valid matlab source file name"
+      fname) in
+  add_source_file_suffix_of_target_language checker efname
+;;
+
 let mtlb_translated_file_name efname =
   let checker fname =
     if not (is_mtlb_translator_source_file_name fname) then

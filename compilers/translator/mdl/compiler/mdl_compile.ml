@@ -59,10 +59,9 @@ let write_companion_translated_source_file =
    Pervasives.close_out oc)
 ;;
 
-let translate_companion_source_file src_efname =
-  let cfname = Configuration.get_companion_target_file () in
-  let ecfname = Path.find cfname in
-  write_companion_translated_source_file ecfname src_efname
+let translate_matlab_source_file src_efname =
+  let explicit_cfname = Configuration.matlab_translated_file_name src_efname in
+  write_companion_translated_source_file explicit_cfname src_efname
 ;;
 
 let translate_mtlb_source_file src_efname =
@@ -94,12 +93,12 @@ let compile src_fname =
     then translate_mdl_implementation_marshaled_file explicit_src_fname else
 
   if Configuration.is_mtlb_source_file_name src_fname
-    then translate_mtlb_source_file explicit_src_fname else
+  then translate_mtlb_source_file explicit_src_fname else
   if Configuration.is_sime_source_file_name src_fname
     then translate_sime_source_file explicit_src_fname else
 
   if Configuration.is_matlab_source_file_name src_fname
-    then translate_companion_source_file explicit_src_fname else
+  then translate_matlab_source_file explicit_src_fname else
 
   Say.fatal_error
     (Printf.sprintf "do not know what to do with %S" src_fname)

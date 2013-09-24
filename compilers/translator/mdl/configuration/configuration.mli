@@ -89,6 +89,11 @@ val mdl_implementation_translated_file_name :
   Mdl_configuration.implementation_translated_file_name
 ;;
 
+val matlab_translated_file_name :
+  Mdl_configuration.matlab_source_file_name ->
+  Mdl_configuration.matlab_translated_file_name
+;;
+
 val mtlb_translated_file_name :
   Mdl_configuration.mtlb_source_file_name ->
   Mdl_configuration.mtlb_translated_file_name
