@@ -252,7 +252,7 @@ mdli_list:
 	@$(RM) .$@ && $(TOUCH) .$@ && \
 	echo "MDL_INTERFACE_FILES=\\" > .$@ && \
 	for file in `ls *.mdli`; do \
-	  echo " $${file}\\" >> .$@; \
+	  echo " $${file}\\" | sort -d - >> .$@; \
 	done; \
 	echo >> .$@
 
@@ -261,7 +261,7 @@ mdl_explicit_list:
 	for step in $(MDL_EXPLICIT_STEPS); do \
 	  echo "$${step}_MDL_SRC_FILES=\\" >> .$@ && \
 	  find mdl/explicit/$${step} -name '*.mdl'\
-	    -exec echo " {}\\" >> .$@ \; ;\
+	    -exec echo " {}\\" \; | sort -d - >> .$@;\
 	  echo >> .$@; \
 	done
 
@@ -270,7 +270,7 @@ simulink_mbd_list:
 	for step in $(SIMULINK_MBD_STEPS); do \
 	  echo "$${step}_SIMULINK_MBD_SRC_FILES=\\" >> .$@ && \
 	  find simulink_mbd/$${step} -name '*.sime'\
-	    -exec echo " {}\\" >> .$@ \; ;\
+	    -exec echo " {}\\" \; | sort -d - >> .$@;\
 	  echo >> .$@; \
 	done
 
@@ -278,7 +278,7 @@ mtlb_list:
 	@$(RM) .$@ && $(TOUCH) .$@ && \
 	for step in $(MTLB_STEPS); do \
 	  echo "$${step}_MTLB_SRC_FILES=\\" >> .$@ && \
-	  find mtlb/$${step} -name '*.mtlb' -exec echo " {}\\" >> .$@ \; ;\
+	  find mtlb/$${step} -name '*.mtlb' -exec echo " {}\\" \; | sort -d - >> .$@;\
 	  echo >> .$@; \
 	done
 
