@@ -65,6 +65,7 @@ val get_source_file : unit -> Path.file_name;;
 
 val set_companion_source_file : Path.file_name -> unit;;
 val get_companion_source_file : unit -> Path.file_name;;
+val get_companion_source_file_option : unit -> Path.file_name option;;
 
 val set_target_file : Path.file_name -> unit;;
 val get_target_file : unit -> Path.file_name;;

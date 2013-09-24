@@ -314,6 +314,7 @@ let get_target_file () =
   | Some fname -> fname
 ;;
 
+let get_companion_source_file_option () = conf.companion_source_file;;
 let get_companion_source_file () =
   match conf.companion_source_file with
   | None -> Path.builtin_source_file
@@ -395,7 +396,7 @@ let set_companion_target_file fname =
         (Printf.sprintf "companion target file \"%s\" \
            would overwrite companion source file \"%s\""
            src_file fname) else
-    conf.companion_target_file <- Some fname;
+      conf.companion_target_file <- Some fname;
 ;;
 
 let set_model_target_ident s = conf.model_target_ident <- s;;
