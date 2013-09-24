@@ -1,4 +1,4 @@
-(* Beginning of ocamlprintc-3.3+dev4 generated code *)
+(* Beginning of ocamlprintc generated code *)
 
 open Ident_print;;
 
@@ -670,20 +670,20 @@ and print_deep_code_source ppf = function
   | Mdl_deep_ast.Code_source_string s ->
     Format.fprintf ppf "@[<1>%s@ " "Code_source_string";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
-  | Mdl_deep_ast.Code_source_file s ->
+  | Mdl_deep_ast.Code_source_file p_f ->
     Format.fprintf ppf "@[<1>%s@ " "Code_source_file";
-    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+    Path_print.print_file_name ppf p_f; Format.fprintf ppf "%,@]"
 
 and print_deep_model_file_data_workspace_item ppf = function
   | {
-      Mdl_deep_ast.workspace_file_data = s;
-      Mdl_deep_ast.workspace_mat_file_name = s_o;
+      Mdl_deep_ast.workspace_file_data = p_f;
+      Mdl_deep_ast.workspace_mat_file_name = p_f_o;
     } ->
     Format.fprintf ppf "%,@[<1>{@,";
     Format.fprintf ppf "%,@[<1>workspace_file_data =@ ";
-    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,;@]@ ";
+    Path_print.print_file_name ppf p_f; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>workspace_mat_file_name =@ ";
-    Lib_print.print_Option Lib_print.print_quoted_string ppf s_o;
+    Lib_print.print_Option Path_print.print_file_name ppf p_f_o;
     Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@,}@]"
 ;;
 
@@ -789,4 +789,4 @@ let print_deep_mdl_file ppf = function
     print_deep_interface ppf d; Format.fprintf ppf "%,@]"
 ;;
 
-(* End of ocamlprintc-3.3+dev4 generated code *)
+(* End of ocamlprintc generated code *)

@@ -358,11 +358,11 @@ and deep_model_code_workspace_item = {
 
 and deep_code_source =
   | Code_source_string of string
-  | Code_source_file of string
+  | Code_source_file of Path.file_name
 
 and deep_model_file_data_workspace_item = {
-  workspace_file_data : string;
-  workspace_mat_file_name : string option;
+  workspace_file_data : Path.file_name;
+  workspace_mat_file_name : Path.file_name option;
 }
 ;;
 
