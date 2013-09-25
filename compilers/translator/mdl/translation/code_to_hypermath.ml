@@ -14,14 +14,14 @@
 
 (* $Id$ *)
 
-(** The set of instructions to generate Scicos schemes. *)
+(** The set of instructions to generate Scicos schemes for HyperMath. *)
 
 open Mdl_ast;;
 open Mdl_deep_ast;;
 open Instructions;;
 open Concat_list;;
 
-let scicoslab_string =
+let scicoslab_string_nlt nl_translation =
 
   let correct_string accu s =
 
@@ -33,7 +33,7 @@ let scicoslab_string =
           match s.[i] with
           | '\"' -> Buffer.add_string accu "\"\""
           | '\'' -> Buffer.add_string accu "\'\'"
-          | '\n' -> Buffer.add_string accu "\\n"
+          | '\n' -> Buffer.add_string accu nl_translation
           | c -> Buffer.add_char accu c
          end;
          loop (i + 1)) in
@@ -46,6 +46,11 @@ let scicoslab_string =
    correct_string accu s;
    Buffer.add_char accu '\"';
    Buffer.contents accu)
+;;
+
+let scicoslab_string = scicoslab_string_nlt "\\n"
+;;
+let scicoslab_multi_string = scicoslab_string_nlt "\";\n\t\""
 ;;
 
 type comment =
@@ -74,8 +79,24 @@ let translate_matlab_script script =
   hypermath_script
 ;;
 
+let translate_matlab_expression expression =
+  let scicoslab_expression =
+    Say.debug
+      (Printf.sprintf "M_to_hypermath expression <- \"%s\"" expression);
+    try M_to_hypermath.translate_expression expression with
+    | x ->
+      Say.debug
+          (Printf.sprintf "M_to_hypermath failed for expression: \"%s\""
+             expression);
+      raise x in
+  Say.debug
+      (Printf.sprintf "M_to_hypermath expression -> \"%s\""
+         scicoslab_expression);
+  scicoslab_expression
+;;
+
 let translate_scicoslab_value = function
-  | Sv v -> (translate_matlab_script v)
+  | Sv v -> translate_matlab_expression v
   | Ss s -> s
 ;;
 
@@ -84,7 +105,8 @@ let print_scicoslab_value ppf v =
 ;;
 
 let print_matlab_script ppf script =
-  Format.fprintf ppf "%s" (scicoslab_string (translate_matlab_script script))
+  Format.fprintf ppf "%s"
+    (scicoslab_multi_string (translate_matlab_script script))
 ;;
 
 let print_context ppf =
@@ -179,7 +201,7 @@ let print_workspace ppf workspace =
         } ->
         data_string in
 
-    Format.fprintf ppf "%a" print_scicoslab_value (Sv workspace_line) in
+    Format.fprintf ppf "%a" print_matlab_script workspace_line in
 
   let rec pr_workspace_items ppf = function
     | [] -> ()
@@ -291,7 +313,8 @@ let print_scicoslab_location ppf {
 
 let print_scicoslab_block_parameters ppf scicos_block_parameters =
   let print_binding ppf (Si id, v) =
-    Format.fprintf ppf "params.%s = %a" id print_scicoslab_value v in
+    Format.fprintf ppf "params.%s = %a"
+      id print_scicoslab_value v in
 
   let rec pr_bindings ppf = function
     | [] -> ()
@@ -308,8 +331,10 @@ let print_scicoslab_mask_parameters ppf mask_params =
   let print_binding ppf
       (Si id, _var_code, { param_prompt = prompt; param_value = v; }) =
 (*    if id = "IntegratorMethod" || id = "IPadd" then*)
-    Format.fprintf ppf "params.%s.value = %a;@ " id print_scicoslab_value v;
-    Format.fprintf ppf "params.%s.prompt = %a" id print_scicoslab_value (Ss prompt) in
+    Format.fprintf ppf "params.%s.value = %a;@ "
+      id print_scicoslab_value v;
+    Format.fprintf ppf "params.%s.prompt = %a"
+      id print_scicoslab_value (Ss prompt) in
 
   let rec pr_bindings ppf = function
     | [] -> ()
@@ -622,7 +647,7 @@ let print_translated_file ppf code =
     // from MDL source file %s"
       (Configuration.get_source_file ()) in
 
-  let prelude = "pi = %pi; inf = %inf; NaN = %nan;" in
+  let prelude = "" in
 
   Format.fprintf ppf "@[<v>%s@ %s@ %s@ %a@]"
     banner source_file
