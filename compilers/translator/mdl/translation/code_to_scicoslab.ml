@@ -14,7 +14,7 @@
 
 (* $Id$ *)
 
-(** The set of instructions to generate Scicos schemes. *)
+(** The set of instructions to generate Scicos schemes for Scioslab. *)
 
 open Mdl_ast;;
 open Mdl_deep_ast;;
@@ -86,15 +86,17 @@ let translate_matlab_expression expression =
     try M_to_scicoslab.translate_expression expression with
     | x ->
       Say.debug
-          (Printf.sprintf "M_to_scicoslab failed for expression: \"%s\"" expression);
+          (Printf.sprintf "M_to_scicoslab failed for expression: \"%s\""
+             expression);
       raise x in
   Say.debug
-      (Printf.sprintf "M_to_scicoslab expression -> \"%s\"" scicoslab_expression);
+      (Printf.sprintf "M_to_scicoslab expression -> \"%s\""
+         scicoslab_expression);
   scicoslab_expression
 ;;
 
 let translate_scicoslab_value = function
-  | Sv v -> (translate_matlab_expression v)
+  | Sv v -> translate_matlab_expression v
   | Ss s -> s
 ;;
 
@@ -103,7 +105,8 @@ let print_scicoslab_value ppf v =
 ;;
 
 let print_matlab_script ppf script =
-  Format.fprintf ppf "%s" (scicoslab_multi_string (translate_matlab_script script))
+  Format.fprintf ppf "%s"
+    (scicoslab_multi_string (translate_matlab_script script))
 ;;
 
 let print_context ppf =
@@ -161,6 +164,20 @@ let print_matlab_context ppf context =
 
   let binding, bindings = context in
   Format.fprintf ppf "[%a]" pr_bindings (binding :: bindings)
+;;
+*)
+
+(* TO FIX: should move in mdl_to_code ?
+let load_source_file ppf fname =
+  let fname =
+    try Path.find fname with
+    | Sys_error s ->
+      Say.fatal_error
+        (Printf.sprintf
+           "unable to find companion file %S, system error %S"
+           fname
+           s) in
+  M_to_scicoslab.print ppf fname 
 ;;
 *)
 
@@ -310,7 +327,8 @@ let print_scicoslab_location ppf {
 
 let print_scicoslab_block_parameters ppf scicos_block_parameters =
   let print_binding ppf (Si id, v) =
-    Format.fprintf ppf "params.%s = %a" id print_scicoslab_value v in
+    Format.fprintf ppf "params.%s = %a"
+      id print_scicoslab_value v in
 
   let rec pr_bindings ppf = function
     | [] -> ()
@@ -327,8 +345,10 @@ let print_scicoslab_mask_parameters ppf mask_params =
   let print_binding ppf
       (Si id, _var_code, { param_prompt = prompt; param_value = v; }) =
 (*    if id = "IntegratorMethod" || id = "IPadd" then*)
-    Format.fprintf ppf "params.%s.value = %a;@ " id print_scicoslab_value v;
-    Format.fprintf ppf "params.%s.prompt = %a" id print_scicoslab_value (Ss prompt) in
+    Format.fprintf ppf "params.%s.value = %a;@ "
+      id print_scicoslab_value v;
+    Format.fprintf ppf "params.%s.prompt = %a"
+      id print_scicoslab_value (Ss prompt) in
 
   let rec pr_bindings ppf = function
     | [] -> ()
@@ -598,12 +618,14 @@ let rec print_instruction ppf = function
       print_scicoslab_ident id
       print_scicoslab_function_ident fun_id
       print_scicoslab_idents scicoslab_idents
-(*  | Translate_matlab_script (id, msci) ->
+(*
+  | Translate_matlab_script (id, msci) ->
       prerr_endline (Printf.sprintf "Translate_matlab_script %s" msci);
     Format.fprintf ppf
       "%a = %a"
       print_scicoslab_ident id
-      print_matlab_script msci*)
+      print_matlab_script msci
+*)
   | Comment s ->
     Format.fprintf ppf "//%s" s
 
@@ -639,7 +661,7 @@ let print_translated_file ppf code =
     // from MDL source file %s"
       (Configuration.get_source_file ()) in
 
-  let prelude = "// pi = %pi; inf = %inf; NaN = %nan;" in
+  let prelude = "" in
 
   Format.fprintf ppf "@[<v>%s@ %s@ %s@ %a@]"
     banner source_file
