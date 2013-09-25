@@ -25,22 +25,22 @@ let translate_file ppf efname =
 
 (* Translating a Matlab string *)
 let translate_expression s =
-  Say.debug (Printf.sprintf "--> translate_string @%s@" s);
+  Say.debug (Printf.sprintf "--> translate_expression @%s@" s);
   let m_ast = Mtlb_to_ast.read_mtlb_string s in
   let nsp_ast = m_2_nsp m_ast in
   let res =
     Mtlb_ppf.single_line_sprinter Mtlb_ast_to_source.pp_mtlb_ast nsp_ast in
-  Say.debug (Printf.sprintf "<-- translate_string @%s@" res);
+  Say.debug (Printf.sprintf "<-- translate_expression @%s@" res);
   res
 ;;
 
 let translate_script s =
-  Say.debug (Printf.sprintf "--> translate_string @%s@" s);
+  Say.debug (Printf.sprintf "--> translate_script @%s@" s);
   let m_ast = Mtlb_to_ast.read_mtlb_string s in
   let nsp_ast = m_2_nsp m_ast in
   let res =
     Mtlb_ppf.matlab_sprinter Mtlb_ast_to_source.pp_mtlb_ast nsp_ast in
-  Say.debug (Printf.sprintf "<-- translate_string @%s@" res);
+  Say.debug (Printf.sprintf "<-- translate_script @%s@" res);
   res
 ;;
 

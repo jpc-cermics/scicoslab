@@ -21,36 +21,27 @@ open Mdl_deep_ast;;
 open Instructions;;
 open Concat_list;;
 
-let scicoslab_string_nlt nl_translation =
+let scicoslab_string s =
 
-  let correct_string accu s =
+  let lim = String.length s - 1 in
+  let accu = Buffer.create (lim + 2) in
 
-    let lim = String.length s - 1 in
+  let rec loop i =
+    if i <= lim then
+      begin
+        (match s.[i] with
+         | '\"' -> Buffer.add_string accu "\"\""
+         | '\'' -> Buffer.add_string accu "\'\'"
+         | '\n' -> Buffer.add_string accu "\\n"
+         | c -> Buffer.add_char accu c
+        );
+        loop (i + 1);
+      end in
 
-    let rec loop i =
-      if i <= lim then
-        (begin
-          match s.[i] with
-          | '\"' -> Buffer.add_string accu "\"\""
-          | '\'' -> Buffer.add_string accu "\'\'"
-          | '\n' -> Buffer.add_string accu nl_translation
-          | c -> Buffer.add_char accu c
-         end;
-         loop (i + 1)) in
-
-      loop 0 in
-
-  (fun s ->
-   let accu = Buffer.create (String.length s + 2) in
-   Buffer.add_char accu '\"';
-   correct_string accu s;
-   Buffer.add_char accu '\"';
-   Buffer.contents accu)
-;;
-
-let scicoslab_string = scicoslab_string_nlt "\\n"
-;;
-let scicoslab_multi_string = scicoslab_string_nlt "\";\n\t\""
+  Buffer.add_char accu '\"';
+  loop 0;
+  Buffer.add_char accu '\"';
+  Buffer.contents accu
 ;;
 
 type comment =
@@ -68,29 +59,29 @@ let comment_fmt fmt = function
 let translate_matlab_script script =
   let scicoslab_script =
     Say.debug
-      (Printf.sprintf "M_to_scicoslab script <- \"%s\"" script);
+      (Printf.sprintf "translate_matlab_script script <- \"%s\"" script);
     try M_to_scicoslab.translate_script script with
     | x ->
       Say.debug
-          (Printf.sprintf "M_to_scicoslab failed for script: \"%s\"" script);
+          (Printf.sprintf "translate_script failed for script: \"%s\"" script);
       raise x in
   Say.debug
-      (Printf.sprintf "M_to_scicoslab script -> \"%s\"" scicoslab_script);
+      (Printf.sprintf "translate_script script -> \"%s\"" scicoslab_script);
   scicoslab_script
 ;;
 
 let translate_matlab_expression expression =
   let scicoslab_expression =
     Say.debug
-      (Printf.sprintf "M_to_scicoslab expression <- \"%s\"" expression);
+      (Printf.sprintf "translate_matlab_expression expression <- \"%s\"" expression);
     try M_to_scicoslab.translate_expression expression with
     | x ->
       Say.debug
-          (Printf.sprintf "M_to_scicoslab failed for expression: \"%s\""
+          (Printf.sprintf "translate_expression failed for expression: \"%s\""
              expression);
       raise x in
   Say.debug
-      (Printf.sprintf "M_to_scicoslab expression -> \"%s\""
+      (Printf.sprintf "translate_expression expression -> \"%s\""
          scicoslab_expression);
   scicoslab_expression
 ;;
@@ -104,9 +95,37 @@ let print_scicoslab_value ppf v =
   Format.fprintf ppf "%s" (scicoslab_string (translate_scicoslab_value v))
 ;;
 
+let print_target_script ppf script =
+
+(*prerr_endline ("print_target_script |" ^ script ^ "|");*)
+
+  let lim = String.length script - 1 in
+  let accu = Buffer.create (lim + 2) in
+
+  let print_buffer b =
+    let s = Buffer.contents b in
+(*prerr_endline ("printing buffer line " ^ s);*)
+    Buffer.clear b;
+    Format.fprintf ppf "\"%s\";@ " s in
+
+  let rec loop i =
+    if i <= lim then
+      begin
+        (match script.[i] with
+         | '\"' -> Buffer.add_string accu "\"\""
+         | '\'' -> Buffer.add_string accu "\'\'"
+         | '\n' -> print_buffer accu
+         | c -> Buffer.add_char accu c
+        );
+        loop (i + 1)
+      end else
+    if Buffer.length accu > 0 then print_buffer accu in
+
+  loop 0
+;;
+
 let print_matlab_script ppf script =
-  Format.fprintf ppf "%s"
-    (scicoslab_multi_string (translate_matlab_script script))
+  print_target_script ppf (translate_matlab_script script)
 ;;
 
 let print_context ppf =
@@ -138,7 +157,7 @@ let print_context ppf =
 
   let print_bindings comment ppf bindings =
     let binding, bindings = bindings in
-    Format.fprintf ppf "@[<v>[%a]@]"
+    Format.fprintf ppf "[@[<v>%a@]]"
       (pr_bindings comment)
       (binding :: bindings) in
 
@@ -147,39 +166,6 @@ let print_context ppf =
   | Context_bindings bindings -> print_bindings Not_commented ppf bindings
   | Context_info bindings -> print_bindings Commented ppf bindings
 ;;
-
-(******
-let print_matlab_context ppf context =
-  let print_binding ppf (Si id, Sv v) =
-    let context_line =
-      Format.sprintf "%s = %a" id print_scicoslab_value (Sv v) in
-    Format.fprintf ppf "%a" print_scicoslab_value context_line in
-
-  let rec pr_bindings ppf = function
-    | [] -> ()
-    | [ binding ] -> Format.fprintf ppf "%a" print_binding binding
-    | binding :: bindings ->
-      Format.fprintf ppf "%a;@ %a"
-        print_binding binding pr_bindings bindings in
-
-  let binding, bindings = context in
-  Format.fprintf ppf "[%a]" pr_bindings (binding :: bindings)
-;;
-*)
-
-(* TO FIX: should move in mdl_to_code ?
-let load_source_file ppf fname =
-  let fname =
-    try Path.find fname with
-    | Sys_error s ->
-      Say.fatal_error
-        (Printf.sprintf
-           "unable to find companion file %S, system error %S"
-           fname
-           s) in
-  M_to_scicoslab.print ppf fname 
-;;
-*)
 
 let print_workspace ppf workspace =
 
@@ -193,7 +179,7 @@ let print_workspace ppf workspace =
         begin match code with
         | Code_source_string code -> code
         | Code_source_file fname ->
-          Printf.sprintf "load %S;" fname
+          Printf.sprintf "load %S" fname
         end
       | Deep_code_workspace {
           workspace_data_source = Some _fname;
@@ -202,7 +188,7 @@ let print_workspace ppf workspace =
         begin match code with
         | Code_source_string code -> code
         | Code_source_file fname ->
-          Printf.sprintf "load %S;" fname
+          Printf.sprintf "load %S" fname
         end
       | Deep_file_data_workspace {
           workspace_file_data = data_string;
@@ -220,13 +206,15 @@ let print_workspace ppf workspace =
   let rec pr_workspace_items ppf = function
     | [] -> ()
     | [ workspace_item ] ->
+(*prerr_endline "Last workspace_item";*)
       Format.fprintf ppf "%a" print_workspace_item workspace_item
     | workspace_item :: workspace_items ->
+(*prerr_endline "workspace_item";*)
       Format.fprintf ppf "%a;@ %a"
         print_workspace_item workspace_item
         pr_workspace_items workspace_items in
 
-  Format.fprintf ppf "@[<v>[%a]@]" pr_workspace_items workspace
+  Format.fprintf ppf "[@[<v>%a@]]" pr_workspace_items workspace
 ;;
 
 let print_scicoslab_bool ppf b =
@@ -584,7 +572,10 @@ let rec print_instruction ppf = function
       print_scicoslab_value (Ss model_name)
   | Set_model_workspace (mod_id, workspace) ->
     let wks = Si "wks" in
-    Format.fprintf ppf "%a = ...@       %a;@ "
+    Format.fprintf ppf
+      "@[<v 3>\
+         %a = ...@ \
+            %a@];@ "
       print_scicoslab_ident wks
       print_workspace workspace;
     Format.fprintf ppf "%a = set_model_workspace (%a, %a)"

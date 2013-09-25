@@ -71,11 +71,11 @@ let translate_matlab_script script =
       (Printf.sprintf "M_to_nsp script <- \"%s\"" script);
     try M_to_nsp.translate_script script with
     | x ->
-        Say.debug
-          (Printf.sprintf "M_to_nsp failed for script: \"%s\"" script);
-        raise x in
+      Say.debug
+        (Printf.sprintf "M_to_nsp failed for script: \"%s\"" script);
+      raise x in
   Say.debug
-      (Printf.sprintf "M_to_nsp script -> \"%s\"" nsp_script);
+    (Printf.sprintf "M_to_nsp script -> \"%s\"" nsp_script);
   nsp_script
 ;;
 

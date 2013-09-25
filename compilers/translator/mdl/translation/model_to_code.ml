@@ -776,6 +776,39 @@ let compile_explicit_system _model_name explicit_system =
   sub_system_function_ident, system_funs
 ;;
 
+(** Returns a string out of an input channel. *)
+let string_of_ic ic =
+ let l = in_channel_length ic in
+ let buf = String.create 1024 in
+ let res = Buffer.create l in
+ try
+  while true do
+   let n = input ic buf 0 1024 in
+   if n = 0 then raise Exit else
+   Buffer.add_substring res buf 0 n
+  done;
+  Buffer.contents res
+ with Exit -> Buffer.contents res
+;;
+
+let with_in_file efname f =
+  let ic = Path.open_in efname in
+  try
+    let r = f ic in
+    Path.close_in ic;
+  r
+  with
+  | x -> Path.close_in ic; raise x
+;;
+
+let file_contents fname =
+  if not (Path.exists fname) then
+    Say.fatal_error (Printf.sprintf
+      "enable to find companion file %S" fname) else
+  let efname = Path.find fname in
+  with_in_file efname string_of_ic
+;;
+
 let rec compile_model = function
   | {
       explicit_model_body = explicit_model_body;
@@ -834,7 +867,7 @@ and compile_model_body = function
        Deep_code_workspace {
          workspace_data_source = None;
          workspace_code_source =
-           Code_source_file fname;
+           Code_source_string (file_contents fname);
        } :: ws
 
    and add_final_simulation_time_def ws =
