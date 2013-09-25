@@ -32,9 +32,11 @@ let print_translated_file ppf code =
   | Mdl_configuration.Matlab ->
     Say.fatal_error "No point in translating Simulink to Matlab."
   | Mdl_configuration.E_scicos ->
-    Say.fatal_error "No point in translating Simulink code to Scicos expression."
+    Say.fatal_error
+      "No point in translating Simulink code to Scicos expression."
   | Mdl_configuration.E_simulink ->
-    Say.fatal_error "No point in translating Simulink code to Simulink expression."
+    Say.fatal_error
+      "No point in translating Simulink code to Simulink expression."
 ;;
 
 (*
