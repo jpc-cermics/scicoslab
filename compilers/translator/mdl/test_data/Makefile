@@ -251,6 +251,9 @@ source_lists: mdli_list mdl_explicit_list simulink_mbd_list mtlb_list
 mdli_list:
 	@$(RM) .$@ && $(TOUCH) .$@ && \
 	echo "MDL_INTERFACE_FILES=\\" > .$@ && \
+	  find mdl/explicit/$${step} -name '*.mdli'\
+	    -exec echo " {}\\" \; | sort -d - >> .$@;\
+	  echo >> .$@; \
 	for file in `ls *.mdli`; do \
 	  echo " $${file}\\" | sort -d - >> .$@; \
 	done; \
