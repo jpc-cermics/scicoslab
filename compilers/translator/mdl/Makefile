@@ -19,7 +19,7 @@ ROOT_DIR=.
 MAIN_DIR=.
 BIN_DIR=$(MAIN_DIR)/bin
 LIB_DIR=$(MAIN_DIR)/lib
-AUTO_DOC_DIR=$(MAIN_DIR)/autodoc/html2
+AUTO_DOC_DIR=$(MAIN_DIR)/autodoc/html
 
 CONFIG_DIR=$(MAIN_DIR)/config
 
