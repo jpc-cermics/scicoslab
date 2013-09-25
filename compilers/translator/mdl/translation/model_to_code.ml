@@ -182,12 +182,14 @@ let compile_annotations
       assert (String.length annotation_name <> 0);
     let parameters =
       (Genr_utils.scicoslab_ident "txt",
-       Ss (Mdl_translation.scicoslab_string_of_deep_value (Deep_string annotation_name))), [
+       Ss (Mdl_translation.scicoslab_string_of_deep_value
+             (Deep_string annotation_name))),
+      [
        (scicoslab_ident "font",
         Ss (scicoslab_string_of_deep_value (scicos_font_value explicit_font)));
        (scicoslab_ident "siz",
         Ss (scicoslab_string_of_deep_value (scicos_font_size explicit_font)));
-       ] in
+      ] in
 
     let add_block_instruct = add_dummy_block table scsm_id block_id in
     let block_body =
@@ -565,12 +567,15 @@ let rec compile_blocks table system_location index system_funs blocks =
             let ebg = explicit_block_bindings.explicit_block_graphical in
 
             let add_treat_as_atomic_unit_instruction code =
-              let treat_as_atomic_unit = ebg.explicit_block_treat_as_atomic_unit in
+              let treat_as_atomic_unit =
+                ebg.explicit_block_treat_as_atomic_unit in
               match treat_as_atomic_unit with
               | None -> code
-              | Some taau -> Set_super_block_atomic_property (block_id, taau) :: code in
+              | Some taau ->
+                Set_super_block_atomic_property (block_id, taau) :: code in
 
-            add_treat_as_atomic_unit_instruction (compile_graphics height ebg block_id genr_info) in
+            add_treat_as_atomic_unit_instruction
+              (compile_graphics height ebg block_id genr_info) in
 
           let index, sub_system_function_ident, funs =
             compile_sub_system index funs sub_system in
@@ -693,7 +698,7 @@ and mask_super_block block_id super_scsm_id bindings code =
   if not (is_field "MaskValueString")
   then code
   else begin
-    Say.warning "a true masked block";
+    Say.debug "a true masked block";
 
   let mask, script = get_mask_and_context is_field find_field in
 
@@ -822,7 +827,17 @@ and compile_model_body = function
 
    let model_ident = Smi model_name in
 
-   let add_final_simulation_time_def ws =
+   let add_companion_file ws =
+     match Configuration.get_companion_source_file_option () with
+     | None -> ws
+     | Some fname ->
+       Deep_code_workspace {
+         workspace_data_source = None;
+         workspace_code_source =
+           Code_source_file fname;
+       } :: ws
+
+   and add_final_simulation_time_def ws =
      Deep_code_workspace {
        workspace_data_source = None;
        workspace_code_source =
@@ -854,8 +869,11 @@ and compile_model_body = function
    let workspace_instruction =
      let workspace =
        explicit_model_workspace @
-       List.fold_left (fun f g -> g f) []
-         [ add_initfcn; add_preloadfcn; add_final_simulation_time_def; ] in
+       List.fold_left (fun f g -> g f) [] [
+         add_companion_file;
+         add_initfcn; add_preloadfcn;
+         add_final_simulation_time_def;
+       ] in
      Set_model_workspace (model_ident, workspace) in
 
    let postlude = list [
