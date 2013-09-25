@@ -14,21 +14,21 @@
 
 (* $Id$ *)
 
-(** The procedures to translate MatLab code to Scicoslab code. *)
+(** The procedures to translate MatLab code to Hypermath code. *)
 
 val print : Format.formatter -> Path.explicit_file_name -> unit
-(** Reads a MatLab file, translates it to ScicosLab and prints
+(** Reads a MatLab file, translates it to Hypermath and prints
     the translation onto the formatter argument. *)
 ;;
 
 val translate_expression : string -> string
 (** Reads a string that contains a MatLab expression and
-    returns its translation to ScicosLab as a string. *)
+    returns its translation to Hypermath as a string. *)
 ;;
 
 val translate_script : string -> string
 (** Reads a string that contains a MatLab expression and
-    returns its translation to ScicosLab as a string. *)
+    returns its translation to Hypermath as a string. *)
 ;;
 
 (*
