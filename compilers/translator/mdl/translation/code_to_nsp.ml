@@ -14,7 +14,7 @@
 
 (* $Id$ *)
 
-(** The set of instructions to generate Scicos schemes. *)
+(** The set of instructions to generate Scicos schemes for Nsp. *)
 
 open Mdl_ast;;
 open Mdl_deep_ast;;
@@ -79,8 +79,24 @@ let translate_matlab_script script =
   nsp_script
 ;;
 
+let translate_matlab_expression expression =
+  let nsp_expression =
+    Say.debug
+      (Printf.sprintf "M_to_nsp expression <- \"%s\"" expression);
+    try M_to_nsp.translate_expression expression with
+    | x ->
+      Say.debug
+          (Printf.sprintf "M_to_nsp failed for expression: \"%s\""
+             expression);
+      raise x in
+  Say.debug
+      (Printf.sprintf "M_to_nsp expression -> \"%s\""
+         nsp_expression);
+  nsp_expression
+;;
+
 let translate_scicoslab_value = function
-  | Sv v -> (translate_matlab_script v)
+  | Sv v -> translate_matlab_expression v
   | Ss s -> s
 ;;
 
@@ -89,7 +105,8 @@ let print_scicoslab_value ppf v =
 ;;
 
 let print_matlab_script ppf script =
-  Format.fprintf ppf "%s" (scicoslab_multi_string (translate_matlab_script script))
+  Format.fprintf ppf "%s"
+    (scicoslab_multi_string (translate_matlab_script script))
 ;;
 
 let print_context ppf =
@@ -160,7 +177,7 @@ let print_workspace ppf workspace =
           workspace_code_source = code;
         } ->
         begin match code with
-        | Code_source_string code -> code 
+        | Code_source_string code -> code
         | Code_source_file fname ->
           Printf.sprintf "load %S;" fname
         end
@@ -169,7 +186,7 @@ let print_workspace ppf workspace =
           workspace_code_source = code;
         } ->
         begin match code with
-        | Code_source_string code -> code 
+        | Code_source_string code -> code
         | Code_source_file fname ->
           Printf.sprintf "load %S;" fname
         end
@@ -296,7 +313,8 @@ let print_scicoslab_location ppf {
 
 let print_scicoslab_block_parameters ppf scicos_block_parameters =
   let print_binding ppf (Si id, v) =
-    Format.fprintf ppf "params.concatd[{\"%s\", %a}]" id print_scicoslab_value v in
+    Format.fprintf ppf "params.concatd[{\"%s\", %a}]"
+      id print_scicoslab_value v in
 
   let rec pr_bindings ppf = function
     | [] -> ()
@@ -314,7 +332,8 @@ let print_scicoslab_mask_parameters ppf mask_params =
       (Si id, _var_code, { param_prompt = prompt; param_value = v; }) =
 (*    if id = "IntegratorMethod" || id = "IPadd" then*)
     Format.fprintf ppf "params.concatd[{\"%s\", %a, %a}]"
-      id print_scicoslab_value v print_scicoslab_value (Ss prompt) in
+      id print_scicoslab_value v
+      print_scicoslab_value (Ss prompt) in
 
   let rec pr_bindings ppf = function
     | [] -> ()
@@ -391,7 +410,7 @@ let rec print_instruction ppf = function
       print_workspace workspace
 *)
   | Evaluate_model (mod_id, sci) ->
-    Format.fprintf ppf "@ %a = evaluate_model (%a); // %%scicos_context);@ "
+    Format.fprintf ppf "@ %a = evaluate_model (%a);@ "
       print_scicoslab_model_ident mod_id
       print_scicoslab_model_ident mod_id;
     Format.fprintf ppf "@ %a = %a"
