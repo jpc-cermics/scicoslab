@@ -37,6 +37,14 @@ let deep_ast_error msg =
   )
 ;;
 
+let deep_ast_warning msg =
+  Say.warning (
+    Printf.sprintf "Mdl_ast_to_deep_ast: in MDL file %S, %s"
+      (Configuration.get_source_file ())
+      msg
+  )
+;;
+
 let deep_points a =
   let deep_point v =
     let len = Array.length v in
@@ -363,7 +371,7 @@ let deep_block_type_name blis =
         src_ty_opt (deep_path bl_src_block src_bl_opt)
         accu blis
     | Block_source_type bl_src_type ->
-   (* let src_block_type_opt =
+      let src_block_type_opt =
         deep_source_type bl_src_type src_bl_opt in
       let accu =
         match src_bl_opt with
@@ -373,11 +381,6 @@ let deep_block_type_name blis =
       loop
         ty_opt na_opt sid_opt
         src_block_type_opt src_bl_opt
-        accu blis
-   *)
-      loop
-        ty_opt na_opt sid_opt
-        (deep_source_type bl_src_type src_ty_opt) src_bl_opt
         accu blis
     | Block_array _
     | Block_object _
@@ -416,28 +419,20 @@ let deep_block_type_name blis =
         (Printf.sprintf "block sid defined twice as ``%s'' and ``%s''"
            (string_of_block_sid bl_si) (string_of_block_sid bl_sid))
 
-(*
-     and deep_source_type bl_src_type = function
-       | None -> Some bl_src_type
-       | Some bl_ty as opt ->
-         deep_ast_warning
-           (Printf.sprintf
-              "block source type defined twice as %S and %S"
-              bl_ty bl_src_type);
-         opt
+   and deep_source_type bl_src_type = function
+     | None -> Some bl_src_type
+     | Some bl_ty as opt ->
+       deep_ast_warning
+         (Printf.sprintf
+            "block source type defined twice as %S and %S"
+            bl_ty bl_src_type);
+       opt
 
-     and make_source_type_block_binding bl_src_type =
-       Block_binding {
-         bound_ident = "SourceType";
-         bound_value = Value_simple (String bl_src_type);
-       }
-   *)
-  and deep_source_type bl_src_type = function
-    | None -> Some bl_src_type
-    | Some bl_ty ->
-      deep_ast_error
-        (Printf.sprintf "block source type defined twice as %S and %S"
-           bl_ty bl_src_type)
+   and make_source_type_block_binding bl_src_type =
+     Block_binding {
+       Binding.bound_ident = "SourceType";
+       bound_value = Value_simple (String bl_src_type);
+     }
 
   and deep_path bl_src_block = function
     | None -> Some bl_src_block
