@@ -210,7 +210,7 @@ let print_workspace ppf workspace =
       Format.fprintf ppf "%a" print_workspace_item workspace_item
     | workspace_item :: workspace_items ->
 (*prerr_endline "workspace_item";*)
-      Format.fprintf ppf "%a;@ %a"
+      Format.fprintf ppf "%a%a"
         print_workspace_item workspace_item
         pr_workspace_items workspace_items in
 
