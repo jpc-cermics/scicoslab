@@ -78,13 +78,13 @@ let translate_matlab_expression expression =
       (Printf.sprintf "translate_matlab_expression expression <- \"%s\"" expression);
     try M_to_target.translate_expression expression with
     | x ->
-      Say.debug
-          (Printf.sprintf "translate_matlab_expression failed for expression: \"%s\""
-             expression);
+      Say.debug (Printf.sprintf
+        "translate_matlab_expression failed for expression: \"%s\""
+        expression);
       raise x in
-  Say.debug
-      (Printf.sprintf "translate_matlab_expression expression -> \"%s\""
-         target_expression);
+  Say.debug (Printf.sprintf
+    "translate_matlab_expression expression -> \"%s\""
+    target_expression);
   target_expression
 ;;
 
@@ -104,26 +104,25 @@ let print_target_script ppf script =
   let lim = String.length script - 1 in
   let accu = Buffer.create (lim + 2) in
 
-  let print_buffer b =
+  let print_buffer b first =
     let s = Buffer.contents b in
 (*prerr_endline ("printing buffer line " ^ s);*)
     Buffer.clear b;
-    Format.fprintf ppf "\"%s\";@ " s in
+    Format.fprintf ppf
+      (if first then "\"%s\"" else ";@ \"%s\"")
+      s in
 
-  let rec loop i =
+  let rec loop i first =
     if i <= lim then
-      begin
-        (match script.[i] with
-         | '\"' -> Buffer.add_string accu "\"\""
-         | '\'' -> Buffer.add_string accu "\'\'"
-         | '\n' -> print_buffer accu
-         | c -> Buffer.add_char accu c
-        );
-        loop (i + 1)
-      end else
-    if Buffer.length accu > 0 then print_buffer accu in
+      match script.[i] with
+      | '\"' -> Buffer.add_string accu "\"\""; loop (succ i) first
+      | '\'' -> Buffer.add_string accu "\'\'"; loop (succ i) first
+      | '\n' -> print_buffer accu first; loop (succ i) false
+      | c -> Buffer.add_char accu c; loop (succ i) first
+    else
+    if Buffer.length accu > 0 then print_buffer accu first in
 
-  loop 0
+  loop 0 true
 ;;
 
 let print_matlab_script ppf script =
@@ -210,7 +209,7 @@ let print_workspace ppf workspace =
     | [ workspace_item ] ->
       Format.fprintf ppf "%a" print_workspace_item workspace_item
     | workspace_item :: workspace_items ->
-      Format.fprintf ppf "%a%a"
+      Format.fprintf ppf "%a;@ %a"
         print_workspace_item workspace_item
         pr_workspace_items workspace_items in
 
@@ -477,7 +476,7 @@ let rec print_instruction ppf = function
       print_target_block_ident block_id
       print_target_value (Ss block_name)
   | Set_block_mask (block_id, mask) ->
-    Format.fprintf ppf "params = struct();@     @[<v>%a@]@ "
+    Format.fprintf ppf "params = struct ();@     @[<v>%a@]@ "
       print_target_mask_parameters mask.mask_params;
     Format.fprintf ppf "%a = set_block_mask (%a, params, %a)"
       print_target_block_ident block_id
@@ -499,7 +498,7 @@ let rec print_instruction ppf = function
       print_target_block_ident block_id
       print_target_point scicos_point
   | Set_block_parameters (block_id, scicos_block_parameters) ->
-    Format.fprintf ppf "params = struct();@     @[<v>%a@]@ "
+    Format.fprintf ppf "params = struct ();@     @[<v>%a@]@ "
       print_target_block_parameters scicos_block_parameters;
     Format.fprintf ppf "%a = set_block_parameters (%a, params)"
       print_target_block_ident block_id
