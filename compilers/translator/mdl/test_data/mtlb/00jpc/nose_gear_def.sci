@@ -1,0 +1,4 @@
+PI = 3.14;
+WHEEL_DIAMETER = 0.0005588; // Km (22 inches)
+VALIDITY_PERIOD = 3000; // ms (3 seconds)
+UPDATE_PERIOD = 500
