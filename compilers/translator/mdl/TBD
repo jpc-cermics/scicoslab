@@ -304,6 +304,9 @@ It's ok, the second SourceType is a block parameter
 The block should be accepted and translated by simport
 ../bin/simport -no-warnings -I ../lib -no-warnings -tl scicoslab mdl/explicit/simport/circ_last_1_fault.mdl
 simport: fatal error Mdl_ast_to_deep_ast: in MDL file "mdl/explicit/simport/circ_last_1_fault.mdl", block source type defined twice as "Controlled Current Source" and "AC"
+
+==> Done
+
 ================
 
 ================
@@ -355,14 +358,18 @@ the corresponding instruction to the code of the sub-system.
 4) Write the new pervasives file with minimal information and hand-made.
 -> Almost done
 
+==> Done
+
 4.5) Correct the compiler for mdli interface compilation.
--> Done
+==> Done
 
 for 17:31 mdl$ simport -c TODO
 simport: fatal error TODO is not a valid simport source file; its suffix should be one of .mdl, .mdli, .mdlo, or .m
 
 for 17:32 mdl$ simport
 Fatal error: exception Sys_error("-: No such file or directory")
+
+==> Done
 
 5) Find out where the pervasives blocks interface file should be written to
 be found automatically by simport.
@@ -371,10 +378,14 @@ Ideas:
 - Executable in $(INSTALL_ROOT_DIR)/bin/simport
 - Libraries (i.e. pervasives.mdli et pervasives.mdlio) dans $(INSTALL_ROOT_DIR)/lib/simport/
 
+==> Done
+
 Consequences:
 - we have a bin and a lib sub directory in MAIN_DIR.
 - we install simport in mdl/bin/simport
 - pervasives.mdlio in mdl/lib/simport/pervasives.mdlio
+
+==> Done
 
 To install we simply copy directories lib et bin dans $(INSTALL_ROOT_DIR)/.
 
