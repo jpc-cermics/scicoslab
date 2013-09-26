@@ -11,7 +11,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_location (scsm, [577, 486, 1075, 786]);
    scsm = set_diagram_name (scsm, "Subsystem4");
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -32,10 +32,10 @@ function scsm = subsystem_1 ()
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = [...
          ["// Parameters = ""storedInt, isSigned, numBits, numFracBits""";
-         "// FunctionName = ""sfun_user_fxp_const"""]];
+          "// FunctionName = ""sfun_user_fxp_const"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -67,7 +67,7 @@ function scsm = subsystem_3 ()
    scsm = set_diagram_location (scsm, [577, 486, 1075, 786]);
    scsm = set_diagram_name (scsm, "Subsystem7");
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -88,10 +88,10 @@ function scsm = subsystem_3 ()
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = [...
          ["// Parameters = ""storedInt, isSigned, numBits, numFracBits""";
-         "// FunctionName = ""sfun_user_fxp_const"""]];
+          "// FunctionName = ""sfun_user_fxp_const"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -135,7 +135,7 @@ function scsm = subsystem_2 ()
    blk = set_block_size (blk, [115, 40]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_3 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"storedInt", "33", "Stored Integer Value"}];
        params.concatd[{"isSigned", "on", "Signed integer (otherwise unsigned integer)"}];
        params.concatd[{"numBits", "7", "Total Number of Bits"}];
@@ -144,7 +144,7 @@ function scsm = subsystem_2 ()
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -172,7 +172,7 @@ function scsm = subsystem_4 ()
    scsm = set_diagram_location (scsm, [577, 486, 1075, 786]);
    scsm = set_diagram_name (scsm, "Subsystem2");
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -193,10 +193,10 @@ function scsm = subsystem_4 ()
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = [...
          ["// Parameters = ""storedInt, isSigned, numBits, numFracBits""";
-         "// FunctionName = ""sfun_user_fxp_const"""]];
+          "// FunctionName = ""sfun_user_fxp_const"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -228,7 +228,7 @@ function scsm = subsystem_5 ()
    scsm = set_diagram_location (scsm, [577, 486, 1075, 786]);
    scsm = set_diagram_name (scsm, "Subsystem5");
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -249,10 +249,10 @@ function scsm = subsystem_5 ()
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = [...
          ["// Parameters = ""storedInt, isSigned, numBits, numFracBits""";
-         "// FunctionName = ""sfun_user_fxp_const"""]];
+          "// FunctionName = ""sfun_user_fxp_const"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -284,7 +284,7 @@ function scsm = subsystem_6 ()
    scsm = set_diagram_location (scsm, [577, 486, 1075, 786]);
    scsm = set_diagram_name (scsm, "Subsystem");
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -305,10 +305,10 @@ function scsm = subsystem_6 ()
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = [...
          ["// Parameters = ""storedInt, isSigned, numBits, numFracBits""";
-         "// FunctionName = ""sfun_user_fxp_const"""]];
+          "// FunctionName = ""sfun_user_fxp_const"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -340,7 +340,7 @@ function scsm = subsystem_7 ()
    scsm = set_diagram_location (scsm, [577, 486, 1075, 786]);
    scsm = set_diagram_name (scsm, "Subsystem7");
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -361,10 +361,10 @@ function scsm = subsystem_7 ()
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = [...
          ["// Parameters = ""storedInt, isSigned, numBits, numFracBits""";
-         "// FunctionName = ""sfun_user_fxp_const"""]];
+          "// FunctionName = ""sfun_user_fxp_const"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -396,7 +396,7 @@ function scsm = subsystem_8 ()
    scsm = set_diagram_location (scsm, [577, 486, 1075, 786]);
    scsm = set_diagram_name (scsm, "Subsystem6");
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -417,10 +417,10 @@ function scsm = subsystem_8 ()
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = [...
          ["// Parameters = ""storedInt, isSigned, numBits, numFracBits""";
-         "// FunctionName = ""sfun_user_fxp_const"""]];
+          "// FunctionName = ""sfun_user_fxp_const"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -452,7 +452,7 @@ function scsm = subsystem_10 ()
    scsm = set_diagram_location (scsm, [577, 486, 1075, 786]);
    scsm = set_diagram_name (scsm, "Subsystem11");
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -473,10 +473,10 @@ function scsm = subsystem_10 ()
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = [...
          ["// Parameters = ""storedInt, isSigned, numBits, numFracBits""";
-         "// FunctionName = ""sfun_user_fxp_const"""]];
+          "// FunctionName = ""sfun_user_fxp_const"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -508,7 +508,7 @@ function scsm = subsystem_11 ()
    scsm = set_diagram_location (scsm, [577, 486, 1075, 786]);
    scsm = set_diagram_name (scsm, "Subsystem7");
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -529,10 +529,10 @@ function scsm = subsystem_11 ()
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = [...
          ["// Parameters = ""storedInt, isSigned, numBits, numFracBits""";
-         "// FunctionName = ""sfun_user_fxp_const"""]];
+          "// FunctionName = ""sfun_user_fxp_const"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -564,7 +564,7 @@ function scsm = subsystem_12 ()
    scsm = set_diagram_location (scsm, [577, 486, 1075, 786]);
    scsm = set_diagram_name (scsm, "Subsystem8");
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -585,10 +585,10 @@ function scsm = subsystem_12 ()
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = [...
          ["// Parameters = ""storedInt, isSigned, numBits, numFracBits""";
-         "// FunctionName = ""sfun_user_fxp_const"""]];
+          "// FunctionName = ""sfun_user_fxp_const"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -620,7 +620,7 @@ function scsm = subsystem_13 ()
    scsm = set_diagram_location (scsm, [573, 466, 1071, 766]);
    scsm = set_diagram_name (scsm, "Subsystem10");
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -641,10 +641,10 @@ function scsm = subsystem_13 ()
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = [...
          ["// Parameters = ""storedInt, isSigned, numBits, numFracBits""";
-         "// FunctionName = ""sfun_user_fxp_const"""]];
+          "// FunctionName = ""sfun_user_fxp_const"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -676,7 +676,7 @@ function scsm = subsystem_14 ()
    scsm = set_diagram_location (scsm, [577, 486, 1075, 786]);
    scsm = set_diagram_name (scsm, "Subsystem12");
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -697,10 +697,10 @@ function scsm = subsystem_14 ()
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = [...
          ["// Parameters = ""storedInt, isSigned, numBits, numFracBits""";
-         "// FunctionName = ""sfun_user_fxp_const"""]];
+          "// FunctionName = ""sfun_user_fxp_const"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -732,7 +732,7 @@ function scsm = subsystem_15 ()
    scsm = set_diagram_location (scsm, [577, 486, 1075, 786]);
    scsm = set_diagram_name (scsm, "Subsystem9");
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -753,10 +753,10 @@ function scsm = subsystem_15 ()
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = [...
          ["// Parameters = ""storedInt, isSigned, numBits, numFracBits""";
-         "// FunctionName = ""sfun_user_fxp_const"""]];
+          "// FunctionName = ""sfun_user_fxp_const"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -788,7 +788,7 @@ function scsm = subsystem_16 ()
    scsm = set_diagram_location (scsm, [577, 486, 1075, 786]);
    scsm = set_diagram_name (scsm, "Subsystem13");
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -809,10 +809,10 @@ function scsm = subsystem_16 ()
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = [...
          ["// Parameters = ""storedInt, isSigned, numBits, numFracBits""";
-         "// FunctionName = ""sfun_user_fxp_const"""]];
+          "// FunctionName = ""sfun_user_fxp_const"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -844,7 +844,7 @@ function scsm = subsystem_9 ()
    scsm = set_diagram_location (scsm, [528, 131, 753, 673]);
    scsm = set_diagram_name (scsm, "Data Type Override \nSet to Scaled Doubles\nfor this subsystem");
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "3"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -860,7 +860,7 @@ function scsm = subsystem_9 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "6"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -876,7 +876,7 @@ function scsm = subsystem_9 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -904,7 +904,7 @@ function scsm = subsystem_9 ()
    blk = set_block_size (blk, [115, 40]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_10 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"storedInt", "33", "Stored Integer Value"}];
        params.concatd[{"isSigned", "off", "Signed integer (otherwise unsigned integer)"}];
        params.concatd[{"numBits", "12", "Total Number of Bits"}];
@@ -925,7 +925,7 @@ function scsm = subsystem_9 ()
    blk = set_block_size (blk, [115, 40]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_11 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"storedInt", "33", "Stored Integer Value"}];
        params.concatd[{"isSigned", "on", "Signed integer (otherwise unsigned integer)"}];
        params.concatd[{"numBits", "7", "Total Number of Bits"}];
@@ -946,7 +946,7 @@ function scsm = subsystem_9 ()
    blk = set_block_size (blk, [115, 40]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_12 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"storedInt", "33", "Stored Integer Value"}];
        params.concatd[{"isSigned", "on", "Signed integer (otherwise unsigned integer)"}];
        params.concatd[{"numBits", "12", "Total Number of Bits"}];
@@ -955,7 +955,7 @@ function scsm = subsystem_9 ()
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "7"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -983,7 +983,7 @@ function scsm = subsystem_9 ()
    blk = set_block_size (blk, [115, 40]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_13 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"storedInt", "33", "Stored Integer Value"}];
        params.concatd[{"isSigned", "off", "Signed integer (otherwise unsigned integer)"}];
        params.concatd[{"numBits", "7", "Total Number of Bits"}];
@@ -1004,7 +1004,7 @@ function scsm = subsystem_9 ()
    blk = set_block_size (blk, [115, 40]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_14 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"storedInt", "33", "Stored Integer Value"}];
        params.concatd[{"isSigned", "off", "Signed integer (otherwise unsigned integer)"}];
        params.concatd[{"numBits", "17", "Total Number of Bits"}];
@@ -1013,7 +1013,7 @@ function scsm = subsystem_9 ()
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1041,7 +1041,7 @@ function scsm = subsystem_9 ()
    blk = set_block_size (blk, [115, 40]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_15 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"storedInt", "33", "Stored Integer Value"}];
        params.concatd[{"isSigned", "on", "Signed integer (otherwise unsigned integer)"}];
        params.concatd[{"numBits", "17", "Total Number of Bits"}];
@@ -1050,7 +1050,7 @@ function scsm = subsystem_9 ()
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "5"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1078,7 +1078,7 @@ function scsm = subsystem_9 ()
    blk = set_block_size (blk, [115, 40]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_16 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"storedInt", "33", "Stored Integer Value"}];
        params.concatd[{"isSigned", "off", "Signed integer (otherwise unsigned integer)"}];
        params.concatd[{"numBits", "77", "Total Number of Bits"}];
@@ -1087,7 +1087,7 @@ function scsm = subsystem_9 ()
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag11] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "4"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1121,7 +1121,7 @@ function scsm = subsystem_18 ()
    scsm = set_diagram_location (scsm, [577, 486, 1075, 786]);
    scsm = set_diagram_name (scsm, "Subsystem7");
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1142,10 +1142,10 @@ function scsm = subsystem_18 ()
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = [...
          ["// Parameters = ""storedInt, isSigned, numBits, numFracBits""";
-         "// FunctionName = ""sfun_user_fxp_const"""]];
+          "// FunctionName = ""sfun_user_fxp_const"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -1189,7 +1189,7 @@ function scsm = subsystem_17 ()
    blk = set_block_size (blk, [115, 40]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_18 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"storedInt", "33", "Stored Integer Value"}];
        params.concatd[{"isSigned", "on", "Signed integer (otherwise unsigned integer)"}];
        params.concatd[{"numBits", "7", "Total Number of Bits"}];
@@ -1198,7 +1198,7 @@ function scsm = subsystem_17 ()
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1226,7 +1226,7 @@ function scsm = subsystem_19 ()
    scsm = set_diagram_location (scsm, [577, 486, 1075, 786]);
    scsm = set_diagram_name (scsm, "Subsystem3");
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1247,10 +1247,10 @@ function scsm = subsystem_19 ()
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = [...
          ["// Parameters = ""storedInt, isSigned, numBits, numFracBits""";
-         "// FunctionName = ""sfun_user_fxp_const"""]];
+          "// FunctionName = ""sfun_user_fxp_const"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -1282,7 +1282,7 @@ function scsm = subsystem_20 ()
    scsm = set_diagram_location (scsm, [577, 486, 1075, 786]);
    scsm = set_diagram_name (scsm, "Subsystem1");
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1303,10 +1303,10 @@ function scsm = subsystem_20 ()
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = [...
          ["// Parameters = ""storedInt, isSigned, numBits, numFracBits""";
-         "// FunctionName = ""sfun_user_fxp_const"""]];
+          "// FunctionName = ""sfun_user_fxp_const"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -1343,7 +1343,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "14"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1358,7 +1358,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "3"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1373,7 +1373,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -1406,7 +1406,7 @@ function scsm = subsystem_0 ()
    blk = set_block_size (blk, [115, 40]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_1 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"storedInt", "33", "Stored Integer Value"}];
        params.concatd[{"isSigned", "off", "Signed integer (otherwise unsigned integer)"}];
        params.concatd[{"numBits", "12", "Total Number of Bits"}];
@@ -1415,7 +1415,7 @@ function scsm = subsystem_0 ()
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("CONVERT");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"it", "-1"}];
        params.concatd[{"ot", "1"}];
        params.concatd[{"np", "0"}];
@@ -1432,7 +1432,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("CONVERT");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"it", "-1"}];
        params.concatd[{"ot", "1"}];
        params.concatd[{"np", "0"}];
@@ -1449,7 +1449,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "6"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1464,7 +1464,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -1500,7 +1500,7 @@ function scsm = subsystem_0 ()
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1520,7 +1520,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag10] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "15"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1552,7 +1552,7 @@ function scsm = subsystem_0 ()
    blk = set_block_size (blk, [115, 40]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_4 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"storedInt", "33", "Stored Integer Value"}];
        params.concatd[{"isSigned", "on", "Signed integer (otherwise unsigned integer)"}];
        params.concatd[{"numBits", "17", "Total Number of Bits"}];
@@ -1561,7 +1561,7 @@ function scsm = subsystem_0 ()
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag13] = add_block (scsm, blk);
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -1582,7 +1582,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag14] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "17"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1609,7 +1609,7 @@ function scsm = subsystem_0 ()
    blk = set_block_size (blk, [115, 40]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_5 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"storedInt", "33", "Stored Integer Value"}];
        params.concatd[{"isSigned", "off", "Signed integer (otherwise unsigned integer)"}];
        params.concatd[{"numBits", "17", "Total Number of Bits"}];
@@ -1618,7 +1618,7 @@ function scsm = subsystem_0 ()
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag16] = add_block (scsm, blk);
    blk = instantiate_block ("CONVERT");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"it", "-1"}];
        params.concatd[{"ot", "1"}];
        params.concatd[{"np", "0"}];
@@ -1635,7 +1635,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag17] = add_block (scsm, blk);
    blk = instantiate_block ("CONVERT");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"it", "-1"}];
        params.concatd[{"ot", "1"}];
        params.concatd[{"np", "0"}];
@@ -1652,7 +1652,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag18] = add_block (scsm, blk);
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -1685,7 +1685,7 @@ function scsm = subsystem_0 ()
    blk = set_block_size (blk, [115, 40]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_6 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"storedInt", "33", "Stored Integer Value"}];
        params.concatd[{"isSigned", "on", "Signed integer (otherwise unsigned integer)"}];
        params.concatd[{"numBits", "7", "Total Number of Bits"}];
@@ -1706,7 +1706,7 @@ function scsm = subsystem_0 ()
    blk = set_block_size (blk, [115, 40]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_7 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"storedInt", "-33", "Stored Integer Value"}];
        params.concatd[{"isSigned", "on", "Signed integer (otherwise unsigned integer)"}];
        params.concatd[{"numBits", "77", "Total Number of Bits"}];
@@ -1715,7 +1715,7 @@ function scsm = subsystem_0 ()
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag21] = add_block (scsm, blk);
    blk = instantiate_block ("CONVERT");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"it", "-1"}];
        params.concatd[{"ot", "1"}];
        params.concatd[{"np", "0"}];
@@ -1732,7 +1732,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag22] = add_block (scsm, blk);
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -1753,7 +1753,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag23] = add_block (scsm, blk);
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -1774,7 +1774,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag24] = add_block (scsm, blk);
    blk = instantiate_block ("CONVERT");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"it", "-1"}];
        params.concatd[{"ot", "1"}];
        params.concatd[{"np", "0"}];
@@ -1808,7 +1808,7 @@ function scsm = subsystem_0 ()
    blk = set_block_size (blk, [115, 40]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_8 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"storedInt", "33", "Stored Integer Value"}];
        params.concatd[{"isSigned", "off", "Signed integer (otherwise unsigned integer)"}];
        params.concatd[{"numBits", "77", "Total Number of Bits"}];
@@ -1817,7 +1817,7 @@ function scsm = subsystem_0 ()
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag27] = add_block (scsm, blk);
    blk = instantiate_block ("CONVERT");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"it", "-1"}];
        params.concatd[{"ot", "1"}];
        params.concatd[{"np", "0"}];
@@ -1834,7 +1834,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag28] = add_block (scsm, blk);
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -1860,7 +1860,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag30] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "7"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1895,7 +1895,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag33] = add_block (scsm, blk);
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -1921,7 +1921,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag35] = add_block (scsm, blk);
    blk = instantiate_block ("CONVERT");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"it", "-1"}];
        params.concatd[{"ot", "1"}];
        params.concatd[{"np", "0"}];
@@ -1938,7 +1938,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag36] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "16"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1953,7 +1953,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag37] = add_block (scsm, blk);
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -1979,7 +1979,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag39] = add_block (scsm, blk);
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -2005,7 +2005,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag41] = add_block (scsm, blk);
    blk = instantiate_block ("CONVERT");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"it", "-1"}];
        params.concatd[{"ot", "1"}];
        params.concatd[{"np", "0"}];
@@ -2027,7 +2027,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag43] = add_block (scsm, blk);
    blk = instantiate_block ("CONVERT");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"it", "-1"}];
        params.concatd[{"ot", "1"}];
        params.concatd[{"np", "0"}];
@@ -2049,7 +2049,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag45] = add_block (scsm, blk);
    blk = instantiate_block ("CONVERT");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"it", "-1"}];
        params.concatd[{"ot", "1"}];
        params.concatd[{"np", "0"}];
@@ -2066,7 +2066,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag46] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "12"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -2081,7 +2081,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag47] = add_block (scsm, blk);
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -2102,7 +2102,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag48] = add_block (scsm, blk);
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -2123,7 +2123,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag49] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -2138,7 +2138,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag50] = add_block (scsm, blk);
    blk = instantiate_block ("CONVERT");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"it", "-1"}];
        params.concatd[{"ot", "1"}];
        params.concatd[{"np", "0"}];
@@ -2170,7 +2170,7 @@ function scsm = subsystem_0 ()
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag52] = add_block (scsm, blk);
    blk = instantiate_block ("CONVERT");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"it", "-1"}];
        params.concatd[{"ot", "1"}];
        params.concatd[{"np", "0"}];
@@ -2187,7 +2187,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag53] = add_block (scsm, blk);
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -2208,7 +2208,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag54] = add_block (scsm, blk);
    blk = instantiate_block ("CONVERT");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"it", "-1"}];
        params.concatd[{"ot", "1"}];
        params.concatd[{"np", "0"}];
@@ -2237,7 +2237,7 @@ function scsm = subsystem_0 ()
    blk = set_block_size (blk, [115, 40]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_19 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"storedInt", "33", "Stored Integer Value"}];
        params.concatd[{"isSigned", "off", "Signed integer (otherwise unsigned integer)"}];
        params.concatd[{"numBits", "7", "Total Number of Bits"}];
@@ -2246,7 +2246,7 @@ function scsm = subsystem_0 ()
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag56] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "10"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -2271,7 +2271,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag59] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "9"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -2286,7 +2286,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag60] = add_block (scsm, blk);
    blk = instantiate_block ("CONVERT");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"it", "-1"}];
        params.concatd[{"ot", "1"}];
        params.concatd[{"np", "0"}];
@@ -2303,7 +2303,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag61] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "11"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -2330,7 +2330,7 @@ function scsm = subsystem_0 ()
    blk = set_block_size (blk, [115, 40]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_20 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"storedInt", "33", "Stored Integer Value"}];
        params.concatd[{"isSigned", "on", "Signed integer (otherwise unsigned integer)"}];
        params.concatd[{"numBits", "12", "Total Number of Bits"}];
@@ -2339,7 +2339,7 @@ function scsm = subsystem_0 ()
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag63] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "8"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -2354,7 +2354,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag64] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "13"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -2369,7 +2369,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag65] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "5"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -2384,7 +2384,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag66] = add_block (scsm, blk);
    blk = instantiate_block ("CONVERT");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"it", "-1"}];
        params.concatd[{"ot", "1"}];
        params.concatd[{"np", "0"}];
@@ -2401,7 +2401,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag67] = add_block (scsm, blk);
    blk = instantiate_block ("CONVERT");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"it", "-1"}];
        params.concatd[{"ot", "1"}];
        params.concatd[{"np", "0"}];
@@ -2418,7 +2418,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag68] = add_block (scsm, blk);
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -2444,7 +2444,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag70] = add_block (scsm, blk);
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -2465,7 +2465,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag71] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "4"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -2490,7 +2490,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag74] = add_block (scsm, blk);
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -2511,7 +2511,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag75] = add_block (scsm, blk);
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -2606,7 +2606,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag77, "2"], [block_tag24, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [768, 24]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Copyright 1990-2005 The MathWorks Inc."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -2614,7 +2614,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag78] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [199, 784]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Fixed-Point S-Functions: Fixed-Point Source"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -2627,9 +2627,9 @@ fxpdemo_sfun_user_const = set_final_time (fxpdemo_sfun_user_const, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
 fxpdemo_sfun_user_const = set_solver_parameters (fxpdemo_sfun_user_const, tol);
 wks = ...
-      ["_final_simulation_time = 1"];
+   ["_final_simulation_time = 1"];
 fxpdemo_sfun_user_const = set_model_workspace (fxpdemo_sfun_user_const, wks);
 
-fxpdemo_sfun_user_const = evaluate_model (fxpdemo_sfun_user_const); // %scicos_context);
+fxpdemo_sfun_user_const = evaluate_model (fxpdemo_sfun_user_const);
 
 scsm = fxpdemo_sfun_user_const;

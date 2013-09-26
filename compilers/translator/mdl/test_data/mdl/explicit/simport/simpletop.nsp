@@ -16,10 +16,10 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "ModelReference");
    ctx = [...
          ["// SimulationMode = ""Accelerator""";
-         "// ModelName = ""bot_model004"""]];
+          "// ModelName = ""bot_model004"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -28,7 +28,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag1] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -37,7 +37,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag0] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "3"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -46,7 +46,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -66,7 +66,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "3"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -109,7 +109,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -130,10 +130,10 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "ModelReference");
    ctx = [...
          ["// SimulationMode = ""Accelerator""";
-         "// ModelName = ""bot_model003"""]];
+          "// ModelName = ""bot_model003"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -142,7 +142,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag9] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -151,7 +151,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag8] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "3"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -160,7 +160,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag7] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -190,7 +190,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -218,10 +218,10 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "ModelReference");
    ctx = [...
          ["// SimulationMode = ""Accelerator""";
-         "// ModelName = ""bot_model001"""]];
+          "// ModelName = ""bot_model001"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -230,7 +230,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag14] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -239,7 +239,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag13] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "3"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -248,7 +248,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag12] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -273,7 +273,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag13] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -296,11 +296,11 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "Concatenate");
    ctx = [...
          ["// Mode = ""Vector""";
-         "// ConcatenateDimension = ""1""";
-         "// NumInputs = ""4"""]];
+          "// ConcatenateDimension = ""1""";
+          "// NumInputs = ""4"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -309,7 +309,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag18] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -318,7 +318,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag17] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "3"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -327,7 +327,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag16] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "4"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -336,7 +336,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag15] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -361,10 +361,10 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "ModelReference");
    ctx = [...
          ["// SimulationMode = ""Accelerator""";
-         "// ModelName = ""bot_model002"""]];
+          "// ModelName = ""bot_model002"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -373,7 +373,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag18] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -382,7 +382,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag17] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "3"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -391,7 +391,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag16] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -438,7 +438,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag13, "2"], [block_tag7, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [158, -128]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Copyright 2009, The MathWorks, Inc."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -451,9 +451,9 @@ simpletop = set_final_time (simpletop, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 simpletop = set_solver_parameters (simpletop, tol);
 wks = ...
-      ["_final_simulation_time = 10.0"];
+   ["_final_simulation_time = 10.0"];
 simpletop = set_model_workspace (simpletop, wks);
 
-simpletop = evaluate_model (simpletop); // %scicos_context);
+simpletop = evaluate_model (simpletop);
 
 scsm = simpletop;

@@ -16,7 +16,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "14"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -32,7 +32,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "3"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -48,7 +48,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("TrigFun");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"fun", "atan2"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -64,7 +64,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("TrigFun");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"fun", "acos"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -80,7 +80,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "6"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -96,7 +96,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -112,7 +112,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("TrigFun");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"fun", "asinh"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -133,7 +133,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "15"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -154,7 +154,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_block ("TrigFun");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"fun", "cosh"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -170,7 +170,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag10] = add_block (scsm, blk);
    blk = instantiate_block ("TrigFun");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"fun", "asin"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -186,7 +186,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag11] = add_block (scsm, blk);
    blk = instantiate_block ("TrigFun");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"fun", "tanh"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -212,7 +212,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag14] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "7"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -233,7 +233,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag16] = add_block (scsm, blk);
    blk = instantiate_block ("TrigFun");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"fun", "acosh"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -259,7 +259,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag19] = add_block (scsm, blk);
    blk = instantiate_block ("TrigFun");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"fun", "atanh"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -280,7 +280,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag21] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "12"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -296,7 +296,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag22] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -312,7 +312,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag23] = add_block (scsm, blk);
    blk = instantiate_block ("TrigFun");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"fun", "sinh"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -328,7 +328,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag24] = add_block (scsm, blk);
    blk = instantiate_block ("TrigFun");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"fun", "cos"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -354,7 +354,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag27] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "10"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -370,7 +370,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag28] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "9"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -386,7 +386,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag29] = add_block (scsm, blk);
    blk = instantiate_block ("TrigFun");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"fun", "sincos"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -402,7 +402,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag30] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "11"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -418,7 +418,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag31] = add_block (scsm, blk);
    blk = instantiate_block ("TrigFun");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"fun", "tan"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -434,7 +434,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag32] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "8"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -450,7 +450,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag33] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "13"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -466,7 +466,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag34] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "5"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -482,7 +482,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag35] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "1"}];
@@ -505,7 +505,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag37] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "4"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -521,7 +521,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag38] = add_block (scsm, blk);
    blk = instantiate_block ("TrigFun");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"fun", "atan"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -542,7 +542,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag40] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "1"}];
@@ -560,7 +560,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag41] = add_block (scsm, blk);
    blk = instantiate_block ("TrigFun");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"fun", "sin"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -625,9 +625,9 @@ trigonometry_test = set_final_time (trigonometry_test, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 trigonometry_test = set_solver_parameters (trigonometry_test, tol);
 wks = ...
-      ["_final_simulation_time = 10.0"];
+   ["_final_simulation_time = 10.0"];
 trigonometry_test = set_model_workspace (trigonometry_test, wks);
 
-trigonometry_test = evaluate_model (trigonometry_test); // %scicos_context);
+trigonometry_test = evaluate_model (trigonometry_test);
 
 scsm = trigonometry_test;

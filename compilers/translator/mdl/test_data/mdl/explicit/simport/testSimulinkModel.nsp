@@ -11,16 +11,17 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [484, 93, 1020, 382]);
    scsm = set_diagram_name (scsm, "testSimulinkModel");
    blk = instantiate_super_block ();
-   blk = set_block_icon_text (blk, "?");
+   blk = set_block_icon_text (blk, "fmu_cs_1_0_lib/FMU CS 1.0?");
    scsm1 = instantiate_diagram ();
-   scsm1 = set_diagram_name (scsm1, "");
+   scsm1 = set_diagram_name (scsm1, "fmu_cs_1_0_lib/FMU CS 1.0");
    ctx = [...
          ["// UserDataPersistent = ""1""";
-         "// Description = ""Simulates an FMU for co simulation 1.0.""";
-         "// UserData = ""DataTag0"""]];
+          "// Description = ""Simulates an FMU for co simulation 1.0.""";
+          "// SourceType = """"";
+          "// UserData = ""DataTag0"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -29,7 +30,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag2] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -38,7 +39,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag1] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "3"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -47,7 +48,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag0] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "4"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -56,28 +57,28 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag6] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 60]);
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag5] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "3"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 110]);
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag4] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "4"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 160]);
@@ -103,9 +104,9 @@ testSimulinkModel = set_final_time (testSimulinkModel, "25");
 tol = [ "auto"; "1e-3"; "auto"; "25"; "0"; "ode45"; "auto" ];
 testSimulinkModel = set_solver_parameters (testSimulinkModel, tol);
 wks = ...
-      ["_final_simulation_time = 25"];
+   ["_final_simulation_time = 25"];
 testSimulinkModel = set_model_workspace (testSimulinkModel, wks);
 
-testSimulinkModel = evaluate_model (testSimulinkModel); // %scicos_context);
+testSimulinkModel = evaluate_model (testSimulinkModel);
 
 scsm = testSimulinkModel;

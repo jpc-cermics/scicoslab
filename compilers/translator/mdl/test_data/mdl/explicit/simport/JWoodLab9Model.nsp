@@ -11,7 +11,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [2, 78, 1022, 718]);
    scsm = set_diagram_name (scsm, "JWoodLab9Model");
    blk = instantiate_block ("SUMMATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"Datatype", "-1"}];
        params.concatd[{"sgn", "[ +1, +1, +1, +1, +1, +1, +1, +1, +1, +1 ]"}];
        params.concatd[{"satur", "0"}];
@@ -28,16 +28,18 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_block_icon_text (blk, "Slider Gain?");
+   blk = set_block_icon_text (blk, "simulink/Math\nOperations/Slider\nGain?");
    scsm1 = instantiate_diagram ();
-   scsm1 = set_diagram_name (scsm1, "Slider Gain");
+   scsm1 = set_diagram_name (scsm1, "simulink/Math\nOperations/Slider\nGain");
    ctx = [...
          ["// gain = ""12""";
-         "// low = ""-12""";
-         "// high = ""12"""]];
+          "// ShowPortLabels = ""1""";
+          "// low = ""-12""";
+          "// high = ""12""";
+          "// SourceType = ""Slider Gain"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -46,7 +48,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag0] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -66,16 +68,18 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 270);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_block_icon_text (blk, "Slider Gain?");
+   blk = set_block_icon_text (blk, "simulink/Math\nOperations/Slider\nGain?");
    scsm1 = instantiate_diagram ();
-   scsm1 = set_diagram_name (scsm1, "Slider Gain");
+   scsm1 = set_diagram_name (scsm1, "simulink/Math\nOperations/Slider\nGain");
    ctx = [...
          ["// gain = ""12""";
-         "// low = ""-12""";
-         "// high = ""12"""]];
+          "// ShowPortLabels = ""1""";
+          "// low = ""-12""";
+          "// high = ""12""";
+          "// SourceType = ""Slider Gain"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -84,7 +88,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag1] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -104,7 +108,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 270);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("GENSIN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"M", "1"}];
        params.concatd[{"F", "150"}];
        params.concatd[{"P", "0"}];
@@ -122,7 +126,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("CLR");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"num", "poly(mtlb_fliplr([0,0,308424.6161,0,0]), ""s"", ""coeff"")"}];
        params.concatd[{"den", "poly(mtlb_fliplr([1,785.397499466896,1542123.081754996,484471845.0169058, ...\n                 380502976049.4791]), ""s"", ""coeff"")"}];
    blk = set_block_parameters (blk, params);
@@ -144,7 +148,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("CLR");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"num", "poly(mtlb_fliplr([0,0,78956701.7923,0,0]), ""s"", ""coeff"")"}];
        params.concatd[{"den", "poly(mtlb_fliplr([1,12566.35999741005,394783509.067897,1984396678529.19, ...\n                 2.49366430484816e+016]), ""s"", ""coeff"")"}];
    blk = set_block_parameters (blk, params);
@@ -161,7 +165,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 270);
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("GENSIN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"M", "1"}];
        params.concatd[{"F", "286"}];
        params.concatd[{"P", "0"}];
@@ -184,7 +188,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_block ("MUX");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "2"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -199,16 +203,18 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_block_icon_text (blk, "Slider Gain?");
+   blk = set_block_icon_text (blk, "simulink/Math\nOperations/Slider\nGain?");
    scsm1 = instantiate_diagram ();
-   scsm1 = set_diagram_name (scsm1, "Slider Gain");
+   scsm1 = set_diagram_name (scsm1, "simulink/Math\nOperations/Slider\nGain");
    ctx = [...
          ["// gain = ""12""";
-         "// low = ""-12""";
-         "// high = ""12"""]];
+          "// ShowPortLabels = ""1""";
+          "// low = ""-12""";
+          "// high = ""12""";
+          "// SourceType = ""Slider Gain"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -217,7 +223,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag9] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -237,16 +243,18 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 270);
    [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_block_icon_text (blk, "Slider Gain?");
+   blk = set_block_icon_text (blk, "simulink/Math\nOperations/Slider\nGain?");
    scsm1 = instantiate_diagram ();
-   scsm1 = set_diagram_name (scsm1, "Slider Gain");
+   scsm1 = set_diagram_name (scsm1, "simulink/Math\nOperations/Slider\nGain");
    ctx = [...
          ["// gain = ""12""";
-         "// low = ""-12""";
-         "// high = ""12"""]];
+          "// ShowPortLabels = ""1""";
+          "// low = ""-12""";
+          "// high = ""12""";
+          "// SourceType = ""Slider Gain"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -255,7 +263,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag10] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -275,16 +283,18 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 270);
    [scsm, block_tag10] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_block_icon_text (blk, "Slider Gain?");
+   blk = set_block_icon_text (blk, "simulink/Math\nOperations/Slider\nGain?");
    scsm1 = instantiate_diagram ();
-   scsm1 = set_diagram_name (scsm1, "Slider Gain");
+   scsm1 = set_diagram_name (scsm1, "simulink/Math\nOperations/Slider\nGain");
    ctx = [...
          ["// gain = ""12""";
-         "// low = ""-12""";
-         "// high = ""12"""]];
+          "// ShowPortLabels = ""1""";
+          "// low = ""-12""";
+          "// high = ""12""";
+          "// SourceType = ""Slider Gain"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -293,7 +303,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag11] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -313,16 +323,18 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 270);
    [scsm, block_tag11] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_block_icon_text (blk, "Slider Gain?");
+   blk = set_block_icon_text (blk, "simulink/Math\nOperations/Slider\nGain?");
    scsm1 = instantiate_diagram ();
-   scsm1 = set_diagram_name (scsm1, "Slider Gain");
+   scsm1 = set_diagram_name (scsm1, "simulink/Math\nOperations/Slider\nGain");
    ctx = [...
          ["// gain = ""12""";
-         "// low = ""-12""";
-         "// high = ""12"""]];
+          "// ShowPortLabels = ""1""";
+          "// low = ""-12""";
+          "// high = ""12""";
+          "// SourceType = ""Slider Gain"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -331,7 +343,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag12] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -351,7 +363,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 270);
    [scsm, block_tag12] = add_block (scsm, blk);
    blk = instantiate_block ("CLR");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"num", "poly(mtlb_fliplr([0,0,1233698.4674,0,0]), ""s"", ""coeff"")"}];
        params.concatd[{"den", "poly(mtlb_fliplr([1,1570.795000913691,6168492.330574291,3875774765.369384, ...\n                 6088047617887.902]), ""s"", ""coeff"")"}];
    blk = set_block_parameters (blk, params);
@@ -373,16 +385,18 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag14] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_block_icon_text (blk, "Slider Gain?");
+   blk = set_block_icon_text (blk, "simulink/Math\nOperations/Slider\nGain?");
    scsm1 = instantiate_diagram ();
-   scsm1 = set_diagram_name (scsm1, "Slider Gain");
+   scsm1 = set_diagram_name (scsm1, "simulink/Math\nOperations/Slider\nGain");
    ctx = [...
          ["// gain = ""12""";
-         "// low = ""-12""";
-         "// high = ""12"""]];
+          "// ShowPortLabels = ""1""";
+          "// low = ""-12""";
+          "// high = ""12""";
+          "// SourceType = ""Slider Gain"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -391,7 +405,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag15] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -411,16 +425,18 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 270);
    [scsm, block_tag15] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_block_icon_text (blk, "Slider Gain?");
+   blk = set_block_icon_text (blk, "simulink/Math\nOperations/Slider\nGain?");
    scsm1 = instantiate_diagram ();
-   scsm1 = set_diagram_name (scsm1, "Slider Gain");
+   scsm1 = set_diagram_name (scsm1, "simulink/Math\nOperations/Slider\nGain");
    ctx = [...
          ["// gain = ""12""";
-         "// low = ""-12""";
-         "// high = ""12"""]];
+          "// ShowPortLabels = ""1""";
+          "// low = ""-12""";
+          "// high = ""12""";
+          "// SourceType = ""Slider Gain"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -429,7 +445,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag16] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -459,7 +475,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag18] = add_block (scsm, blk);
    blk = instantiate_block ("CLR");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"num", "poly(mtlb_fliplr([0,0,1263307229.6713,0,0]), ""s"", ""coeff"")"}];
        params.concatd[{"den", "poly(mtlb_fliplr([1,50265.44000943914,6316536146.223729,127001387479465.6, ...\n                 6.383780620770505e+018]), ""s"", ""coeff"")"}];
    blk = set_block_parameters (blk, params);
@@ -476,16 +492,18 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 270);
    [scsm, block_tag19] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_block_icon_text (blk, "Slider Gain?");
+   blk = set_block_icon_text (blk, "simulink/Math\nOperations/Slider\nGain?");
    scsm1 = instantiate_diagram ();
-   scsm1 = set_diagram_name (scsm1, "Slider Gain");
+   scsm1 = set_diagram_name (scsm1, "simulink/Math\nOperations/Slider\nGain");
    ctx = [...
          ["// gain = ""12""";
-         "// low = ""-12""";
-         "// high = ""12"""]];
+          "// ShowPortLabels = ""1""";
+          "// low = ""-12""";
+          "// high = ""12""";
+          "// SourceType = ""Slider Gain"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -494,7 +512,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag20] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -514,7 +532,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 270);
    [scsm, block_tag20] = add_block (scsm, blk);
    blk = instantiate_block ("CLR");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"num", "poly(mtlb_fliplr([0,0,77106.1541,0,0]), ""s"", ""coeff"")"}];
        params.concatd[{"den", "poly(mtlb_fliplr([1,392.698750016291,385530.770660893,60558980.6925399, ...\n                 23781436020.2211]), ""s"", ""coeff"")"}];
    blk = set_block_parameters (blk, params);
@@ -531,7 +549,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 270);
    [scsm, block_tag21] = add_block (scsm, blk);
    blk = instantiate_block ("CLR");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"num", "poly(mtlb_fliplr([0,0,4934793.8609,0,0]), ""s"", ""coeff"")"}];
        params.concatd[{"den", "poly(mtlb_fliplr([1,3141.589998998949,24673969.31785423,31006198102.01844, ...\n                 97408761930055.75]), ""s"", ""coeff"")"}];
    blk = set_block_parameters (blk, params);
@@ -558,16 +576,18 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag24] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_block_icon_text (blk, "Slider Gain?");
+   blk = set_block_icon_text (blk, "simulink/Math\nOperations/Slider\nGain?");
    scsm1 = instantiate_diagram ();
-   scsm1 = set_diagram_name (scsm1, "Slider Gain");
+   scsm1 = set_diagram_name (scsm1, "simulink/Math\nOperations/Slider\nGain");
    ctx = [...
          ["// gain = ""12""";
-         "// low = ""-12""";
-         "// high = ""12"""]];
+          "// ShowPortLabels = ""1""";
+          "// low = ""-12""";
+          "// high = ""12""";
+          "// SourceType = ""Slider Gain"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -576,7 +596,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag25] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -596,7 +616,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 270);
    [scsm, block_tag25] = add_block (scsm, blk);
    blk = instantiate_block ("CLR");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"num", "poly(mtlb_fliplr([0,0,5053228911.5764,0,0]), ""s"", ""coeff"")"}];
        params.concatd[{"den", "poly(mtlb_fliplr([1,100530.8799481676,25266144574.94284,1016011098978162, ...\n                 1.021404899035908e+020]), ""s"", ""coeff"")"}];
    blk = set_block_parameters (blk, params);
@@ -613,7 +633,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 270);
    [scsm, block_tag26] = add_block (scsm, blk);
    blk = instantiate_block ("CSCOPE");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"clrs", "[ 1, 3, 5, 7, 9, 11, 13, 15 ]"}];
        params.concatd[{"win", "-1"}];
        params.concatd[{"wpos", "[536;381]"}];
@@ -638,7 +658,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 270);
    [scsm, block_tag27] = add_block (scsm, blk);
    blk = instantiate_block ("CLR");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"num", "poly(mtlb_fliplr([0,0,19739175.4614,0,0]), ""s"", ""coeff"")"}];
        params.concatd[{"den", "poly(mtlb_fliplr([1,6283.180000826324,98695877.28030267,248049584899.8936, ...\n                 1558540190530094]), ""s"", ""coeff"")"}];
    blk = set_block_parameters (blk, params);
@@ -660,7 +680,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag29] = add_block (scsm, blk);
    blk = instantiate_block ("SUMMATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"Datatype", "-1"}];
        params.concatd[{"sgn", "[ +1, +1 ]"}];
        params.concatd[{"satur", "0"}];
@@ -678,7 +698,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag30] = add_block (scsm, blk);
    blk = instantiate_block ("CLR");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"num", "poly(mtlb_fliplr([0,0,19276.5315,0,0]), ""s"", ""coeff"")"}];
        params.concatd[{"den", "poly(mtlb_fliplr([1,196.34933901641,96382.699732179,7569872.5865672, ...\n                 1486340296.1696]), ""s"", ""coeff"")"}];
    blk = set_block_parameters (blk, params);
@@ -700,7 +720,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag32] = add_block (scsm, blk);
    blk = instantiate_block ("CLR");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"num", "poly(mtlb_fliplr([0,0,315826807.2401,0,0]), ""s"", ""coeff"")"}];
        params.concatd[{"den", "poly(mtlb_fliplr([1,25132.71999764846,1579134036.200501,15875173428233.47, ...\n                 3.989862886859018e+017]), ""s"", ""coeff"")"}];
    blk = set_block_parameters (blk, params);
@@ -767,9 +787,9 @@ JWoodLab9Model = set_final_time (JWoodLab9Model, ".5");
 tol = [ "auto"; "1e-3"; "auto"; ".5"; "0"; "ode45"; "auto" ];
 JWoodLab9Model = set_solver_parameters (JWoodLab9Model, tol);
 wks = ...
-      ["_final_simulation_time = .5"];
+   ["_final_simulation_time = .5"];
 JWoodLab9Model = set_model_workspace (JWoodLab9Model, wks);
 
-JWoodLab9Model = evaluate_model (JWoodLab9Model); // %scicos_context);
+JWoodLab9Model = evaluate_model (JWoodLab9Model);
 
 scsm = JWoodLab9Model;

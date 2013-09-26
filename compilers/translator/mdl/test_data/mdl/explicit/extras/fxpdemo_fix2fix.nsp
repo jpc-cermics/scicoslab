@@ -11,7 +11,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [121, 124, 677, 432]);
    scsm = set_diagram_name (scsm, "fxpdemo_fix2fix");
    blk = instantiate_block ("MUX");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "3"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -27,7 +27,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("CONVERT");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"it", "-1"}];
        params.concatd[{"ot", "1"}];
        params.concatd[{"np", "0"}];
@@ -45,7 +45,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("CONVERT");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"it", "-1"}];
        params.concatd[{"ot", "1"}];
        params.concatd[{"np", "1"}];
@@ -68,14 +68,14 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "SignalGenerator");
    ctx = [...
          ["// VectorParams1D = ""1""";
-         "// TimeSource = ""Use simulation time""";
-         "// WaveForm = ""sawtooth""";
-         "// Amplitude = ""5""";
-         "// Units = ""Hertz""";
-         "// Frequency = ""1"""]];
+          "// TimeSource = ""Use simulation time""";
+          "// WaveForm = ""sawtooth""";
+          "// Amplitude = ""5""";
+          "// Units = ""Hertz""";
+          "// Frequency = ""1"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -95,7 +95,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("CONVERT");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"it", "-1"}];
        params.concatd[{"ot", "1"}];
        params.concatd[{"np", "0"}];
@@ -123,7 +123,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("CONVERT");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"it", "-1"}];
        params.concatd[{"ot", "1"}];
        params.concatd[{"np", "1"}];
@@ -141,7 +141,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_block ("CSCOPE");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"clrs", "[ 1, 3, 5, 7, 9, 11, 13, 15 ]"}];
        params.concatd[{"win", "-1"}];
        params.concatd[{"wpos", "[115;474]"}];
@@ -177,7 +177,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag5, "2"], [block_tag1, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [443, 21]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Copyright 1990-2009 The MathWorks, Inc."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -185,7 +185,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [264, 286]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Fixed-Point to Fixed-Point Conversion"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -198,9 +198,9 @@ fxpdemo_fix2fix = set_final_time (fxpdemo_fix2fix, "0.9985");
 tol = [ "1e-6"; "1e-3"; "auto"; "0.9985"; "0"; "FixedStepDiscrete"; "auto" ];
 fxpdemo_fix2fix = set_solver_parameters (fxpdemo_fix2fix, tol);
 wks = ...
-      ["_final_simulation_time = 0.9985"];
+   ["_final_simulation_time = 0.9985"];
 fxpdemo_fix2fix = set_model_workspace (fxpdemo_fix2fix, wks);
 
-fxpdemo_fix2fix = evaluate_model (fxpdemo_fix2fix); // %scicos_context);
+fxpdemo_fix2fix = evaluate_model (fxpdemo_fix2fix);
 
 scsm = fxpdemo_fix2fix;

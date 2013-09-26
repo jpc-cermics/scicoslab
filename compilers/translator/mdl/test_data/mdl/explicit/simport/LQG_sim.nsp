@@ -16,7 +16,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "L"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -33,7 +33,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("MUX");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "4"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -48,7 +48,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("CSCOPE");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"clrs", "[ 1, 3, 5, 7, 9, 11, 13, 15 ]"}];
        params.concatd[{"win", "-1"}];
        params.concatd[{"wpos", "[1;115]"}];
@@ -73,7 +73,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("SATURATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"maxp", "0.12"}];
        params.concatd[{"minp", "-0.12"}];
        params.concatd[{"zeroc", "1"}];
@@ -91,7 +91,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "E"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -110,7 +110,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_super_block ();
    scsm0 = instantiate_diagram ();
    blk0 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk0 = set_block_parameters (blk0, params);
    blk0 = set_block_size (blk0, [15, 10]);
@@ -120,7 +120,7 @@ function scsm = subsystem_0 ()
    blk0 = set_block_origin (blk0, [100, 0]);
    [scsm0, block_tag5] = add_block (scsm0, blk0);
    blk0 = instantiate_block ("FROMWS_c");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"varnam", "wind_dis"}];
        params.concatd[{"Method", "1"}];
        params.concatd[{"ZC", "1"}];
@@ -136,7 +136,7 @@ function scsm = subsystem_0 ()
    blk0 = set_block_nout (blk0, 0);
    blk0 = set_block_flip (blk0, 0);
    blk0 = set_block_origin (blk0, [0, 100]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"frequ", "0"}];
        params.concatd[{"offset", "0"}];
    blk0 = set_block_parameters (blk0, params);
@@ -156,7 +156,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("CSCOPE");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"clrs", "[ 1, 3, 5, 7, 9, 11, 13, 15 ]"}];
        params.concatd[{"win", "-1"}];
        params.concatd[{"wpos", "[1;75]"}];
@@ -181,7 +181,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "A"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -198,7 +198,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_block ("INTEGRAL_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"x0", "x0"}];
        params.concatd[{"reinit", "0"}];
        params.concatd[{"satur", "0"}];
@@ -222,7 +222,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "A - B * K - L * C"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -239,7 +239,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag10] = add_block (scsm, blk);
    blk = instantiate_block ("SATURATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"maxp", "0.35"}];
        params.concatd[{"minp", "-0.35"}];
        params.concatd[{"zeroc", "1"}];
@@ -257,7 +257,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag11] = add_block (scsm, blk);
    blk = instantiate_block ("SUMMATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"Datatype", "-1"}];
        params.concatd[{"sgn", "[ +1, +1 ]"}];
        params.concatd[{"satur", "0"}];
@@ -274,7 +274,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag12] = add_block (scsm, blk);
    blk = instantiate_block ("DEMUX");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"out", "4"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -299,7 +299,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag15] = add_block (scsm, blk);
    blk = instantiate_block ("SUMMATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"Datatype", "-1"}];
        params.concatd[{"sgn", "[ +1, -1 ]"}];
        params.concatd[{"satur", "0"}];
@@ -316,7 +316,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag16] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "C"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -333,7 +333,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag17] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "zeros(4, 1)"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -349,7 +349,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag18] = add_block (scsm, blk);
    blk = instantiate_block ("SUMMATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"Datatype", "-1"}];
        params.concatd[{"sgn", "[ +1, +1, +1 ]"}];
        params.concatd[{"satur", "0"}];
@@ -366,7 +366,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag19] = add_block (scsm, blk);
    blk = instantiate_block ("SATURATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"maxp", "0.35"}];
        params.concatd[{"minp", "-0.35"}];
        params.concatd[{"zeroc", "1"}];
@@ -384,7 +384,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag20] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "K"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -401,7 +401,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag21] = add_block (scsm, blk);
    blk = instantiate_block ("SATURATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"maxp", "0.4"}];
        params.concatd[{"minp", "-0.4"}];
        params.concatd[{"zeroc", "1"}];
@@ -419,7 +419,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag22] = add_block (scsm, blk);
    blk = instantiate_block ("INTEGRAL_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"x0", "0"}];
        params.concatd[{"reinit", "0"}];
        params.concatd[{"satur", "0"}];
@@ -438,7 +438,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag23] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "B"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -492,10 +492,10 @@ LQG_sim = set_final_time (LQG_sim, "40");
 tol = [ "auto"; "1e-3"; "auto"; "40"; "0"; "ode45"; "auto" ];
 LQG_sim = set_solver_parameters (LQG_sim, tol);
 wks = ...
-      ["_final_simulation_time = 40";
-      "start_lqg"];
+   ["_final_simulation_time = 40";
+    "start_lqg"];
 LQG_sim = set_model_workspace (LQG_sim, wks);
 
-LQG_sim = evaluate_model (LQG_sim); // %scicos_context);
+LQG_sim = evaluate_model (LQG_sim);
 
 scsm = LQG_sim;

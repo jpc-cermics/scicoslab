@@ -16,10 +16,10 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = [...
          ["// Parameters = ""gatewayOut""";
-         "// FunctionName = ""sfix_convert_MultiWord_ChunkArray"""]];
+          "// FunctionName = ""sfix_convert_MultiWord_ChunkArray"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -28,7 +28,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -49,7 +49,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [238, 23]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Copyright 1990-2008 The MathWorks, Inc."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -62,9 +62,9 @@ fixpt_legacy_sfun_support = set_final_time (fixpt_legacy_sfun_support, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 fixpt_legacy_sfun_support = set_solver_parameters (fixpt_legacy_sfun_support, tol);
 wks = ...
-      ["_final_simulation_time = 10.0"];
+   ["_final_simulation_time = 10.0"];
 fixpt_legacy_sfun_support = set_model_workspace (fixpt_legacy_sfun_support, wks);
 
-fixpt_legacy_sfun_support = evaluate_model (fixpt_legacy_sfun_support); // %scicos_context);
+fixpt_legacy_sfun_support = evaluate_model (fixpt_legacy_sfun_support);
 
 scsm = fixpt_legacy_sfun_support;

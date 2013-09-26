@@ -11,7 +11,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_location (scsm, [827, 745, 1325, 1045]);
    scsm = set_diagram_name (scsm, "Enabled subsystem");
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -27,7 +27,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -52,7 +52,7 @@ function scsm = subsystem_1 ()
          ["// FunctionName = ""msfcn_varsize_holdStatesUntilReset"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -61,7 +61,7 @@ function scsm = subsystem_1 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag1] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -99,18 +99,18 @@ function scsm = subsystem_2 ()
    scsm1 = set_diagram_name (scsm1, "Probe");
    ctx = [...
          ["// ProbeFrameDataType = ""double""";
-         "// ProbeSignalDimensions = ""1""";
-         "// ProbeComplexityDataType = ""double""";
-         "// ProbeComplexSignal = ""0""";
-         "// ProbeSampleTime = ""0""";
-         "// ProbeDimensionsDataType = ""double""";
-         "// ProbeSampleTimeDataType = ""double""";
-         "// ProbeWidth = ""0""";
-         "// ProbeWidthDataType = ""double""";
-         "// ProbeFramedSignal = ""0"""]];
+          "// ProbeSignalDimensions = ""1""";
+          "// ProbeComplexityDataType = ""double""";
+          "// ProbeComplexSignal = ""0""";
+          "// ProbeSampleTime = ""0""";
+          "// ProbeDimensionsDataType = ""double""";
+          "// ProbeSampleTimeDataType = ""double""";
+          "// ProbeWidth = ""0""";
+          "// ProbeWidthDataType = ""double""";
+          "// ProbeFramedSignal = ""0"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -119,7 +119,7 @@ function scsm = subsystem_2 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -139,7 +139,7 @@ function scsm = subsystem_2 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("ABS_VALUEi");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"zcr", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -155,7 +155,7 @@ function scsm = subsystem_2 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("LOGICAL_OP");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"nin", "1"}];
        params.concatd[{"rule", "5"}];
        params.concatd[{"Datatype", "9"}];
@@ -174,23 +174,33 @@ function scsm = subsystem_2 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_block_icon_text (blk, "Difference?");
+   blk = set_block_icon_text (blk, "simulink/Discrete/Difference?");
    scsm1 = instantiate_diagram ();
-   scsm1 = set_diagram_name (scsm1, "Difference");
+   scsm1 = set_diagram_name (scsm1, "simulink/Discrete/Difference");
    ctx = [...
-         ["// ICPrevInput = ""0.0""";
-         "// OutDataType = ""fixdt(1, 16)""";
-         "// OutMax = ""[]""";
-         "// OutputDataTypeScalingMode = ""Inherit via internal rule""";
-         "// DoSatur = ""off""";
-         "// OutDataTypeStr = ""Inherit: Inherit via internal rule""";
-         "// OutScaling = ""2^-10""";
-         "// OutMin = ""[]""";
-         "// LockScale = ""off""";
-         "// RndMeth = ""Floor"""]];
+         ["// SystemSampleTime = ""-1""";
+          "// ICPrevInput = ""0.0""";
+          "// ShowPortLabels = ""FromPortIcon""";
+          "// OutDataType = ""fixdt(1, 16)""";
+          "// OutMax = ""[]""";
+          "// RTWMemSecDataConstants = ""Inherit from model""";
+          "// OutputDataTypeScalingMode = ""Inherit via internal rule""";
+          "// DoSatur = ""off""";
+          "// OutDataTypeStr = ""Inherit: Inherit via internal rule""";
+          "// OutScaling = ""2^-10""";
+          "// RTWMemSecFuncInitTerm = ""Inherit from model""";
+          "// OutMin = ""[]""";
+          "// LibraryVersion = ""1.760""";
+          "// RTWMemSecDataParameters = ""Inherit from model""";
+          "// RTWMemSecDataInternal = ""Inherit from model""";
+          "// SourceType = ""Difference""";
+          "// FunctionWithSeparateData = ""off""";
+          "// RTWMemSecFuncExecute = ""Inherit from model""";
+          "// LockScale = ""off""";
+          "// RndMeth = ""Floor"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -199,7 +209,7 @@ function scsm = subsystem_2 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag2] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -219,7 +229,7 @@ function scsm = subsystem_2 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -235,7 +245,7 @@ function scsm = subsystem_2 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -253,7 +263,7 @@ function scsm = subsystem_2 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("LOGICAL_OP");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"nin", "1"}];
        params.concatd[{"rule", "1"}];
        params.concatd[{"Datatype", "9"}];
@@ -289,7 +299,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [37, 120, 575, 587]);
    scsm = set_diagram_name (scsm, "msfcndemo_varsize");
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -310,15 +320,15 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "Selector");
    ctx = [...
          ["// SampleTime = ""-1""";
-         "// IndexMode = ""Zero-based""";
-         "// OutputSizes = ""1,1""";
-         "// InputPortWidth = ""3""";
-         "// NumberOfDimensions = ""2""";
-         "// IndexOptions = ""Index vector (dialog),Index vector (port)""";
-         "// Indices = ""1,1"""]];
+          "// IndexMode = ""Zero-based""";
+          "// OutputSizes = ""1,1""";
+          "// InputPortWidth = ""3""";
+          "// NumberOfDimensions = ""2""";
+          "// IndexOptions = ""Index vector (dialog),Index vector (port)""";
+          "// Indices = ""1,1"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -327,7 +337,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag1] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -336,7 +346,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag0] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -376,16 +386,16 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "DiscretePulseGenerator");
    ctx = [...
          ["// VectorParams1D = ""1""";
-         "// SampleTime = ""0.2""";
-         "// TimeSource = ""Use simulation time""";
-         "// PulseType = ""Sample based""";
-         "// PhaseDelay = ""0""";
-         "// PulseWidth = ""4""";
-         "// Amplitude = ""1""";
-         "// Period = ""8"""]];
+          "// SampleTime = ""0.2""";
+          "// TimeSource = ""Use simulation time""";
+          "// PulseType = ""Sample based""";
+          "// PhaseDelay = ""0""";
+          "// PulseWidth = ""4""";
+          "// Amplitude = ""1""";
+          "// Period = ""8"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -410,16 +420,16 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "DiscretePulseGenerator");
    ctx = [...
          ["// VectorParams1D = ""1""";
-         "// SampleTime = ""0.2""";
-         "// TimeSource = ""Use simulation time""";
-         "// PulseType = ""Sample based""";
-         "// PhaseDelay = ""0""";
-         "// PulseWidth = ""4""";
-         "// Amplitude = ""1""";
-         "// Period = ""8"""]];
+          "// SampleTime = ""0.2""";
+          "// TimeSource = ""Use simulation time""";
+          "// PulseType = ""Sample based""";
+          "// PhaseDelay = ""0""";
+          "// PulseWidth = ""4""";
+          "// Amplitude = ""1""";
+          "// Period = ""8"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -444,7 +454,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -460,7 +470,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "magic(4)"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -481,7 +491,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_block ("SWITCH2_s");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"ot", "-1"}];
        params.concatd[{"rule", "1"}];
        params.concatd[{"thra", "0"}];
@@ -500,7 +510,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "magic(3)"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -536,10 +546,10 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "M-S-Function");
    ctx = [...
          ["// Parameters = ""maxNumEls""";
-         "// FunctionName = ""msfcn_varsize_expand"""]];
+          "// FunctionName = ""msfcn_varsize_expand"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -548,7 +558,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag11] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -582,7 +592,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag6, "1"], [block_tag8, "1"], [30, 0; 0, -30]);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [245, 31]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Copyright 2009-2010 The MathWorks, Inc."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -595,9 +605,9 @@ msfcndemo_varsize = set_final_time (msfcndemo_varsize, "2.0");
 tol = [ "auto"; "1e-3"; "auto"; "2.0"; "0"; "FixedStepDiscrete"; "auto" ];
 msfcndemo_varsize = set_solver_parameters (msfcndemo_varsize, tol);
 wks = ...
-      ["_final_simulation_time = 2.0"];
+   ["_final_simulation_time = 2.0"];
 msfcndemo_varsize = set_model_workspace (msfcndemo_varsize, wks);
 
-msfcndemo_varsize = evaluate_model (msfcndemo_varsize); // %scicos_context);
+msfcndemo_varsize = evaluate_model (msfcndemo_varsize);
 
 scsm = msfcndemo_varsize;

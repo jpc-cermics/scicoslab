@@ -11,7 +11,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [323, 180, 859, 469]);
    scsm = set_diagram_name (scsm, "Example1");
    blk = instantiate_block ("SUMMATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"Datatype", "-1"}];
        params.concatd[{"sgn", "[ +1, -1 ]"}];
        params.concatd[{"satur", "0"}];
@@ -28,7 +28,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(0.5)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -50,7 +50,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("INTEGRAL_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"x0", "0"}];
        params.concatd[{"reinit", "0"}];
        params.concatd[{"satur", "0"}];
@@ -70,7 +70,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -86,7 +86,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("TOWS_c");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"nz", "%inf"}];
        params.concatd[{"varnam", "y"}];
        params.concatd[{"herit", "1"}];
@@ -116,9 +116,9 @@ Example1 = set_final_time (Example1, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 Example1 = set_solver_parameters (Example1, tol);
 wks = ...
-      ["_final_simulation_time = 10.0"];
+   ["_final_simulation_time = 10.0"];
 Example1 = set_model_workspace (Example1, wks);
 
-Example1 = evaluate_model (Example1); // %scicos_context);
+Example1 = evaluate_model (Example1);
 
 scsm = Example1;

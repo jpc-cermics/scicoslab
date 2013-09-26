@@ -11,7 +11,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [143, 121, 515, 659]);
    scsm = set_diagram_name (scsm, "switch_vector");
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -33,7 +33,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -49,7 +49,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -65,7 +65,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -87,7 +87,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "[4,5,6]"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -103,7 +103,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("SWITCH2_s");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"ot", "-1"}];
        params.concatd[{"rule", "1"}];
        params.concatd[{"thra", "[0,0,3]"}];
@@ -127,7 +127,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "[4,5,6]"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -143,7 +143,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "[1,2,3]"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -164,7 +164,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -186,7 +186,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -208,7 +208,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag10] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "[1,2,3]"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -224,7 +224,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag11] = add_block (scsm, blk);
    blk = instantiate_block ("SWITCH2_s");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"ot", "-1"}];
        params.concatd[{"rule", "1"}];
        params.concatd[{"thra", "2"}];
@@ -256,7 +256,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag12, "1"], [block_tag9, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [116, 352]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Treshold = 2\nCriteria = u2 > Treshold"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -264,7 +264,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag13] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [68, 520]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "VECTORS"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -272,7 +272,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag14] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [121, 142]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Treshold = [0 0 3]\nCriteria = u2 > Treshold"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -285,9 +285,9 @@ switch_vector = set_final_time (switch_vector, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 switch_vector = set_solver_parameters (switch_vector, tol);
 wks = ...
-      ["_final_simulation_time = 10.0"];
+   ["_final_simulation_time = 10.0"];
 switch_vector = set_model_workspace (switch_vector, wks);
 
-switch_vector = evaluate_model (switch_vector); // %scicos_context);
+switch_vector = evaluate_model (switch_vector);
 
 scsm = switch_vector;

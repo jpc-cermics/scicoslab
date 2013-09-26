@@ -11,7 +11,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_location (scsm, [421, 301, 919, 601]);
    scsm = set_diagram_name (scsm, "Enabled\nSubsystem");
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -27,7 +27,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -57,7 +57,7 @@ function scsm = subsystem_2 ()
    scsm = set_diagram_location (scsm, [421, 301, 919, 601]);
    scsm = set_diagram_name (scsm, "Enabled\nSubsystem2");
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -73,7 +73,7 @@ function scsm = subsystem_2 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -103,7 +103,7 @@ function scsm = subsystem_3 ()
    scsm = set_diagram_location (scsm, [421, 301, 919, 601]);
    scsm = set_diagram_name (scsm, "Enabled\nSubsystem1");
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -119,7 +119,7 @@ function scsm = subsystem_3 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -149,7 +149,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [204, 332, 829, 734]);
    scsm = set_diagram_name (scsm, "Merge_Matrices_int8");
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "3"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "5"}];
@@ -183,7 +183,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("NRMSOM_f");
    blk = set_block_nin (blk, 3);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"nin", "3"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -199,7 +199,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "[2,2,2;2,2,2]"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -230,7 +230,7 @@ function scsm = subsystem_0 ()
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "[1,1,1;1,1,1]"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -261,7 +261,7 @@ function scsm = subsystem_0 ()
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("CSCOPE");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"clrs", "[ 1, 3, 5, 7, 9, 11, 13, 15 ]"}];
        params.concatd[{"win", "-1"}];
        params.concatd[{"wpos", "[820;444]"}];
@@ -286,7 +286,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "5"}];
@@ -304,7 +304,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "[0,0,0;0,0,0]"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -320,7 +320,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "5"}];
@@ -354,9 +354,9 @@ Merge_Matrices_int8 = set_final_time (Merge_Matrices_int8, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 Merge_Matrices_int8 = set_solver_parameters (Merge_Matrices_int8, tol);
 wks = ...
-      ["_final_simulation_time = 10.0"];
+   ["_final_simulation_time = 10.0"];
 Merge_Matrices_int8 = set_model_workspace (Merge_Matrices_int8, wks);
 
-Merge_Matrices_int8 = evaluate_model (Merge_Matrices_int8); // %scicos_context);
+Merge_Matrices_int8 = evaluate_model (Merge_Matrices_int8);
 
 scsm = Merge_Matrices_int8;

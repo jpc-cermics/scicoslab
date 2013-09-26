@@ -11,7 +11,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [277, 169, 1229, 788]);
    scsm = set_diagram_name (scsm, "Reaction_Wheel");
    blk = instantiate_block ("SUMMATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"Datatype", "-1"}];
        params.concatd[{"sgn", "[ -1, +1, -1 ]"}];
        params.concatd[{"satur", "0"}];
@@ -28,7 +28,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1/LR)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -45,7 +45,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1/Jw)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -62,7 +62,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(RR)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -79,7 +79,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(-1)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -96,7 +96,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(Bw)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -118,7 +118,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -136,7 +136,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_block ("INTEGRAL_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"x0", "0"}];
        params.concatd[{"reinit", "0"}];
        params.concatd[{"satur", "0"}];
@@ -156,7 +156,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_block ("INTEGRAL_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"x0", "0"}];
        params.concatd[{"reinit", "0"}];
        params.concatd[{"satur", "0"}];
@@ -176,7 +176,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(Km)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -193,7 +193,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -219,7 +219,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag12] = add_block (scsm, blk);
    blk = instantiate_block ("SUMMATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"Datatype", "-1"}];
        params.concatd[{"sgn", "[ +1, -1 ]"}];
        params.concatd[{"satur", "0"}];
@@ -236,7 +236,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag13] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(Kb)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -272,7 +272,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag, "1"], [block_tag0, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [464, 527]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "A Simple Model of a Reaction Wheel"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -285,9 +285,9 @@ Reaction_Wheel = set_final_time (Reaction_Wheel, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 Reaction_Wheel = set_solver_parameters (Reaction_Wheel, tol);
 wks = ...
-      ["_final_simulation_time = 10.0"];
+   ["_final_simulation_time = 10.0"];
 Reaction_Wheel = set_model_workspace (Reaction_Wheel, wks);
 
-Reaction_Wheel = evaluate_model (Reaction_Wheel); // %scicos_context);
+Reaction_Wheel = evaluate_model (Reaction_Wheel);
 
 scsm = Reaction_Wheel;

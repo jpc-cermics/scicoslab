@@ -11,7 +11,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_location (scsm, [808, 163, 1646, 676]);
    scsm = set_diagram_name (scsm, "Procede");
    blk = instantiate_block ("SUMMATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"Datatype", "-1"}];
        params.concatd[{"sgn", "[ +1, +1 ]"}];
        params.concatd[{"satur", "0"}];
@@ -28,7 +28,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("CLR");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"num", "poly(mtlb_fliplr([0,0,2]), ""s"", ""coeff"")"}];
        params.concatd[{"den", "poly(mtlb_fliplr([1,0.25,0.3]), ""s"", ""coeff"")"}];
    blk = set_block_parameters (blk, params);
@@ -45,7 +45,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -61,7 +61,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("SATURATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"maxp", "0.4"}];
        params.concatd[{"minp", "-0.3"}];
        params.concatd[{"zeroc", "1"}];
@@ -81,7 +81,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_super_block ();
    scsm0 = instantiate_diagram ();
    blk0 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk0 = set_block_parameters (blk0, params);
    blk0 = set_block_size (blk0, [15, 10]);
@@ -91,7 +91,7 @@ function scsm = subsystem_1 ()
    blk0 = set_block_origin (blk0, [100, 0]);
    [scsm0, block_tag3] = add_block (scsm0, blk0);
    blk0 = instantiate_block ("RAND_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"typ", "1"}];
        params.concatd[{"flag", "1"}];
        params.concatd[{"a", "0"}];
@@ -108,7 +108,7 @@ function scsm = subsystem_1 ()
    blk0 = set_block_nout (blk0, 0);
    blk0 = set_block_flip (blk0, 0);
    blk0 = set_block_origin (blk0, [0, 100]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"frequ", "0.1"}];
        params.concatd[{"offset", "0"}];
    blk0 = set_block_parameters (blk0, params);
@@ -129,7 +129,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -175,7 +175,7 @@ function scsm = subsystem_0 ()
    blk = set_block_size (blk, [115, 76]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_1 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"m_a_s_k_1", "12", "User name"}];
        params.concatd[{"m_a_s_k_2", "123", "Password"}]
    blk = set_block_mask (blk, params, "?");
@@ -188,9 +188,9 @@ TP1 = set_final_time (TP1, "50");
 tol = [ "auto"; "1e-3"; "auto"; "50"; "0"; "ode45"; "auto" ];
 TP1 = set_solver_parameters (TP1, tol);
 wks = ...
-      ["_final_simulation_time = 50"];
+   ["_final_simulation_time = 50"];
 TP1 = set_model_workspace (TP1, wks);
 
-TP1 = evaluate_model (TP1); // %scicos_context);
+TP1 = evaluate_model (TP1);
 
 scsm = TP1;

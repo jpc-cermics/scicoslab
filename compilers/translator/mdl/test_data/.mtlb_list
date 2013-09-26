@@ -252,11 +252,9 @@ polynomial_MTLB_SRC_FILES=\
  mtlb/polynomial/unmkpp.mtlb\
 
 sedumi_MTLB_SRC_FILES=\
- mtlb/sedumi/Amul.mtlb\
- mtlb/sedumi/Contents.mtlb\
- mtlb/sedumi/PopK.mtlb\
  mtlb/sedumi/ada_pcg.mtlb\
  mtlb/sedumi/adendotd.mtlb\
+ mtlb/sedumi/Amul.mtlb\
  mtlb/sedumi/asmDxq.mtlb\
  mtlb/sedumi/blk2vec.mtlb\
  mtlb/sedumi/blkchol.mtlb\
@@ -264,6 +262,7 @@ sedumi_MTLB_SRC_FILES=\
  mtlb/sedumi/bwdpr1.mtlb\
  mtlb/sedumi/cellK.mtlb\
  mtlb/sedumi/checkpars.mtlb\
+ mtlb/sedumi/Contents.mtlb\
  mtlb/sedumi/ddot.mtlb\
  mtlb/sedumi/deninfac.mtlb\
  mtlb/sedumi/dpr1fact.mtlb\
@@ -279,11 +278,11 @@ sedumi_MTLB_SRC_FILES=\
  mtlb/sedumi/fromsdpa.mtlb\
  mtlb/sedumi/fwblkslv.mtlb\
  mtlb/sedumi/fwdpr1.mtlb\
- mtlb/sedumi/getDAtm.mtlb\
- mtlb/sedumi/getDAt.mtlb\
  mtlb/sedumi/getada1.mtlb\
  mtlb/sedumi/getada2.mtlb\
  mtlb/sedumi/getada3.mtlb\
+ mtlb/sedumi/getDAtm.mtlb\
+ mtlb/sedumi/getDAt.mtlb\
  mtlb/sedumi/getdense.mtlb\
  mtlb/sedumi/getproblem.mtlb\
  mtlb/sedumi/getsymbada.mtlb\
@@ -300,6 +299,7 @@ sedumi_MTLB_SRC_FILES=\
  mtlb/sedumi/optstep.mtlb\
  mtlb/sedumi/ordmmdmex.mtlb\
  mtlb/sedumi/partitA.mtlb\
+ mtlb/sedumi/PopK.mtlb\
  mtlb/sedumi/postprocessSDP.mtlb\
  mtlb/sedumi/posttransfo.mtlb\
  mtlb/sedumi/prelp.mtlb\
@@ -349,21 +349,9 @@ sedumi_MTLB_SRC_FILES=\
  mtlb/sedumi/writesdp.mtlb\
 
 Solver_MTLB_SRC_FILES=\
- mtlb/Solver/AXfun.mtlb\
  mtlb/Solver/Arrow.mtlb\
  mtlb/Solver/Atyfun.mtlb\
- mtlb/Solver/HKMcorr.mtlb\
- mtlb/Solver/HKMdirfun.mtlb\
- mtlb/Solver/HKMpred.mtlb\
- mtlb/Solver/HKMprednew.mtlb\
- mtlb/Solver/HKMrhsfun.mtlb\
- mtlb/Solver/NTcorr.mtlb\
- mtlb/Solver/NTdirfun.mtlb\
- mtlb/Solver/NTpred.mtlb\
- mtlb/Solver/NTrhsfun.mtlb\
- mtlb/Solver/NTscaling.mtlb\
- mtlb/Solver/Prod2.mtlb\
- mtlb/Solver/Prod3.mtlb\
+ mtlb/Solver/AXfun.mtlb\
  mtlb/Solver/blkcholfun.mtlb\
  mtlb/Solver/blkeig.mtlb\
  mtlb/Solver/blktrace.mtlb\
@@ -371,9 +359,21 @@ Solver_MTLB_SRC_FILES=\
  mtlb/Solver/checkdeprows.mtlb\
  mtlb/Solver/detect_diag.mtlb\
  mtlb/Solver/detect_diagold.mtlb\
+ mtlb/Solver/HKMcorr.mtlb\
+ mtlb/Solver/HKMdirfun.mtlb\
+ mtlb/Solver/HKMpred.mtlb\
+ mtlb/Solver/HKMprednew.mtlb\
+ mtlb/Solver/HKMrhsfun.mtlb\
  mtlb/Solver/infeaspt.mtlb\
+ mtlb/Solver/NTcorr.mtlb\
+ mtlb/Solver/NTdirfun.mtlb\
+ mtlb/Solver/NTpred.mtlb\
+ mtlb/Solver/NTrhsfun.mtlb\
+ mtlb/Solver/NTscaling.mtlb\
  mtlb/Solver/nzlist.mtlb\
  mtlb/Solver/ops.mtlb\
+ mtlb/Solver/Prod2.mtlb\
+ mtlb/Solver/Prod3.mtlb\
  mtlb/Solver/qops.mtlb\
  mtlb/Solver/qprod.mtlb\
  mtlb/Solver/read_sdpa.mtlb\

@@ -17,9 +17,9 @@ dynamics_prob2 = set_final_time (dynamics_prob2, "stop_time");
 tol = [ "auto"; "1e-3"; "auto"; "stop_time"; "0"; "ode3"; "auto" ];
 dynamics_prob2 = set_solver_parameters (dynamics_prob2, tol);
 wks = ...
-      ["_final_simulation_time = stop_time"];
+   ["_final_simulation_time = stop_time"];
 dynamics_prob2 = set_model_workspace (dynamics_prob2, wks);
 
-dynamics_prob2 = evaluate_model (dynamics_prob2); // %scicos_context);
+dynamics_prob2 = evaluate_model (dynamics_prob2);
 
 scsm = dynamics_prob2;

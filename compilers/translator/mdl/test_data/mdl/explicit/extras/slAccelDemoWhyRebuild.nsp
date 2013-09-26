@@ -11,7 +11,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [129, 209, 709, 469]);
    scsm = set_diagram_name (scsm, "slAccelDemoWhyRebuild");
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -27,7 +27,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("GENSIN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"M", "1"}];
        params.concatd[{"F", "1"}];
        params.concatd[{"P", "0"}];
@@ -45,7 +45,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -63,7 +63,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_super_block ();
    scsm0 = instantiate_diagram ();
    blk0 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk0 = set_block_parameters (blk0, params);
    blk0 = set_block_size (blk0, [15, 10]);
@@ -73,7 +73,7 @@ function scsm = subsystem_0 ()
    blk0 = set_block_origin (blk0, [100, 0]);
    [scsm0, block_tag2] = add_block (scsm0, blk0);
    blk0 = instantiate_block ("RAND_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"typ", "1"}];
        params.concatd[{"flag", "1"}];
        params.concatd[{"a", "0"}];
@@ -90,7 +90,7 @@ function scsm = subsystem_0 ()
    blk0 = set_block_nout (blk0, 0);
    blk0 = set_block_flip (blk0, 0);
    blk0 = set_block_origin (blk0, [0, 100]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"frequ", "0"}];
        params.concatd[{"offset", "0"}];
    blk0 = set_block_parameters (blk0, params);
@@ -114,7 +114,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag0, "1"], [block_tag, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [283, 233]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Determining Why the Simulink Accelerator  Re-builds"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -122,7 +122,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [290, 20]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Copyright 2006-2010 The MathWorks, Inc."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -135,9 +135,9 @@ slAccelDemoWhyRebuild = set_final_time (slAccelDemoWhyRebuild, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode1"; "auto" ];
 slAccelDemoWhyRebuild = set_solver_parameters (slAccelDemoWhyRebuild, tol);
 wks = ...
-      ["_final_simulation_time = 1"];
+   ["_final_simulation_time = 1"];
 slAccelDemoWhyRebuild = set_model_workspace (slAccelDemoWhyRebuild, wks);
 
-slAccelDemoWhyRebuild = evaluate_model (slAccelDemoWhyRebuild); // %scicos_context);
+slAccelDemoWhyRebuild = evaluate_model (slAccelDemoWhyRebuild);
 
 scsm = slAccelDemoWhyRebuild;

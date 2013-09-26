@@ -11,7 +11,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_location (scsm, [134, 328, 528, 549]);
    scsm = set_diagram_name (scsm, "f2");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(2)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -28,7 +28,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -44,7 +44,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -75,7 +75,7 @@ function scsm = subsystem_2 ()
    scsm = set_diagram_location (scsm, [841, 300, 1235, 521]);
    scsm = set_diagram_name (scsm, "f1");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(2)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -92,7 +92,7 @@ function scsm = subsystem_2 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -108,7 +108,7 @@ function scsm = subsystem_2 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -141,7 +141,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_super_block ();
    scsm0 = instantiate_diagram ();
    blk0 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk0 = set_block_parameters (blk0, params);
    blk0 = set_block_size (blk0, [15, 10]);
@@ -151,7 +151,7 @@ function scsm = subsystem_0 ()
    blk0 = set_block_origin (blk0, [100, 0]);
    [scsm0, block_tag] = add_block (scsm0, blk0);
    blk0 = instantiate_block ("GENSIN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"M", "1"}];
        params.concatd[{"F", "1"}];
        params.concatd[{"P", "0"}];
@@ -172,7 +172,7 @@ function scsm = subsystem_0 ()
    blk0 = set_block_nout (blk0, 0);
    blk0 = set_block_flip (blk0, 0);
    blk0 = set_block_origin (blk0, [100, 200]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"frequ", "1"}];
        params.concatd[{"offset", "0"}];
    blk0 = set_block_parameters (blk0, params);
@@ -193,7 +193,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -224,16 +224,17 @@ function scsm = subsystem_0 ()
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_block_icon_text (blk, "Function-Call Generator?");
+   blk = set_block_icon_text (blk, "simulink/Ports &\nSubsystems/Function-Call\nGenerator?");
    scsm1 = instantiate_diagram ();
-   scsm1 = set_diagram_name (scsm1, "Function-Call Generator");
+   scsm1 = set_diagram_name (scsm1, "simulink/Ports &\nSubsystems/Function-Call\nGenerator");
    ctx = [...
          ["// numberOfIterations = ""1""";
-         "// LibraryVersion = ""1.257""";
-         "// sample_time = ""1"""]];
+          "// LibraryVersion = ""1.257""";
+          "// sample_time = ""1""";
+          "// SourceType = ""Function-Call Generator"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -272,7 +273,7 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "FunctionCallSplit");
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -281,7 +282,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag4] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -307,7 +308,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag2, "1"], [block_tag4, "1"], [80, 0]);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [64, 95]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "To fix this model, you can do one of four things:\n(1) Disconnect the input to f1 from the output of f2.\n(2) Select the ""Latch input for feedback signals of function-call subsystem outputs"" \n    parameter for the Inport block In1 inside subsystem f1. This choice automatically \n    imposes a delay of one execution step on signal sig1. (Note that since f1 executes \n    before f2, sig1 is indeed a feedback signal from f2 to f1.) \n(3) Place an explicit Function-Call Feedback Latch block within the path of sig1.\n(4) Reorder the connection of f1 and f2 to the Function-Call Split block."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -315,7 +316,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [194, 378]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Data dependency violation involving branched function-call signals\n\nIn the model below, the Function-Call Split block specifies that \nsubsystem f1 runs before subsystem f2. However, f1 simultaneously\nrequires f2 to execute first because the output sig1 of f2 is the input\nto f1. Since Simulink cannot satisfy both requirements, this scenario \nresults in a data dependency violation error."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -323,7 +324,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [359, 21]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Copyright 2010 The MathWorks, Inc."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -336,9 +337,9 @@ sl_subsys_fcncallerr13 = set_final_time (sl_subsys_fcncallerr13, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sl_subsys_fcncallerr13 = set_solver_parameters (sl_subsys_fcncallerr13, tol);
 wks = ...
-      ["_final_simulation_time = 10.0"];
+   ["_final_simulation_time = 10.0"];
 sl_subsys_fcncallerr13 = set_model_workspace (sl_subsys_fcncallerr13, wks);
 
-sl_subsys_fcncallerr13 = evaluate_model (sl_subsys_fcncallerr13); // %scicos_context);
+sl_subsys_fcncallerr13 = evaluate_model (sl_subsys_fcncallerr13);
 
 scsm = sl_subsys_fcncallerr13;

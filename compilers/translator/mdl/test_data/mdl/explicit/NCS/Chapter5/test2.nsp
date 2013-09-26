@@ -11,7 +11,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [83, 124, 663, 417]);
    scsm = set_diagram_name (scsm, "test2");
    blk = instantiate_block ("MUX");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -29,7 +29,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_super_block ();
    scsm0 = instantiate_diagram ();
    blk0 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk0 = set_block_parameters (blk0, params);
    blk0 = set_block_size (blk0, [15, 10]);
@@ -39,7 +39,7 @@ function scsm = subsystem_0 ()
    blk0 = set_block_origin (blk0, [100, 0]);
    [scsm0, block_tag0] = add_block (scsm0, blk0);
    blk0 = instantiate_block ("RAND_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"typ", "1"}];
        params.concatd[{"flag", "1"}];
        params.concatd[{"a", "0"}];
@@ -56,7 +56,7 @@ function scsm = subsystem_0 ()
    blk0 = set_block_nout (blk0, 0);
    blk0 = set_block_flip (blk0, 0);
    blk0 = set_block_origin (blk0, [0, 100]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"frequ", "deltat2"}];
        params.concatd[{"offset", "0"}];
    blk0 = set_block_parameters (blk0, params);
@@ -79,7 +79,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_super_block ();
    scsm0 = instantiate_diagram ();
    blk0 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -91,7 +91,7 @@ function scsm = subsystem_0 ()
    blk0 = set_block_origin (blk0, [0, 0]);
    [scsm0, block_tag1] = add_block (scsm0, blk0);
    blk0 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk0 = set_block_parameters (blk0, params);
    blk0 = set_block_size (blk0, [15, 10]);
@@ -101,7 +101,7 @@ function scsm = subsystem_0 ()
    blk0 = set_block_origin (blk0, [200, 0]);
    [scsm0, block_tag2] = add_block (scsm0, blk0);
    blk0 = instantiate_block ("DLSS");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"A", "Phi2"}];
        params.concatd[{"B", "Gamma2"}];
        params.concatd[{"C", "eye(2)"}];
@@ -118,7 +118,7 @@ function scsm = subsystem_0 ()
    blk0 = set_block_nout (blk0, 0);
    blk0 = set_block_flip (blk0, 0);
    blk0 = set_block_origin (blk0, [100, 100]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"frequ", "deltat2"}];
        params.concatd[{"offset", "0"}];
    blk0 = set_block_parameters (blk0, params);
@@ -148,17 +148,17 @@ test2 = set_final_time (test2, "1000");
 tol = [ "auto"; "1e-3"; "auto"; "1000"; "0"; "VariableStepDiscrete"; "auto" ];
 test2 = set_solver_parameters (test2, tol);
 wks = ...
-      ["_final_simulation_time = 1000";
-      "deltat2 = 0.05;";
-	"omega = 10;";
-	"zeta = sqrt(2) / 2;";
-	"A = [0,1;-omega ^ 2,-2 * zeta * omega];";
-	"BSBT = [0,0;0,omega ^ 4];";
-	"P2 = [0.2418,5.9108;5.9108,250.6803];";
-	"[Phi2,Dummy] = c2d(A, BSBT, deltat2);";
-	"Gamma2 = chol(P2)''"];
+   ["_final_simulation_time = 1000";
+    "deltat2 = 0.05;";
+    "omega = 10;";
+    "zeta = sqrt(2) / 2;";
+    "A = [0,1;-omega ^ 2,-2 * zeta * omega];";
+    "BSBT = [0,0;0,omega ^ 4];";
+    "P2 = [0.2418,5.9108;5.9108,250.6803];";
+    "[Phi2,Dummy] = c2d(A, BSBT, deltat2);";
+    "Gamma2 = chol(P2)''"];
 test2 = set_model_workspace (test2, wks);
 
-test2 = evaluate_model (test2); // %scicos_context);
+test2 = evaluate_model (test2);
 
 scsm = test2;

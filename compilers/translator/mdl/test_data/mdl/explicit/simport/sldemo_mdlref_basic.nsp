@@ -16,10 +16,10 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "ModelReference");
    ctx = [...
          ["// SimulationMode = ""Accelerator""";
-         "// ModelName = ""sldemo_mdlref_counter"""]];
+          "// ModelName = ""sldemo_mdlref_counter"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -28,7 +28,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag1] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -37,7 +37,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag0] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "3"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -46,7 +46,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -71,7 +71,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("CSCOPE");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"clrs", "[ 1, 3, 5, 7, 9, 11, 13, 15 ]"}];
        params.concatd[{"win", "-1"}];
        params.concatd[{"wpos", "[420;531]"}];
@@ -96,7 +96,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "100"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -116,16 +116,16 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "DiscretePulseGenerator");
    ctx = [...
          ["// VectorParams1D = ""1""";
-         "// SampleTime = ""0.5""";
-         "// TimeSource = ""Use simulation time""";
-         "// PulseType = ""Sample based""";
-         "// PhaseDelay = ""0""";
-         "// PulseWidth = ""1""";
-         "// Amplitude = ""1""";
-         "// Period = ""2"""]];
+          "// SampleTime = ""0.5""";
+          "// TimeSource = ""Use simulation time""";
+          "// PulseType = ""Sample based""";
+          "// PhaseDelay = ""0""";
+          "// PulseWidth = ""1""";
+          "// Amplitude = ""1""";
+          "// Period = ""2"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -150,10 +150,10 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "ModelReference");
    ctx = [...
          ["// SimulationMode = ""Normal""";
-         "// ModelName = ""sldemo_mdlref_counter"""]];
+          "// ModelName = ""sldemo_mdlref_counter"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -162,7 +162,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag6] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -171,7 +171,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag5] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "3"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -180,7 +180,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag4] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -210,16 +210,16 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "DiscretePulseGenerator");
    ctx = [...
          ["// VectorParams1D = ""0""";
-         "// SampleTime = ""0.1""";
-         "// TimeSource = ""Use simulation time""";
-         "// PulseType = ""Sample based""";
-         "// PhaseDelay = ""0""";
-         "// PulseWidth = ""1""";
-         "// Amplitude = ""1""";
-         "// Period = ""2"""]];
+          "// SampleTime = ""0.1""";
+          "// TimeSource = ""Use simulation time""";
+          "// PulseType = ""Sample based""";
+          "// PhaseDelay = ""0""";
+          "// PulseWidth = ""1""";
+          "// Amplitude = ""1""";
+          "// Period = ""2"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -239,7 +239,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_block ("CSCOPE");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"clrs", "[ 1, 3, 5, 7, 9, 11, 13, 15 ]"}];
        params.concatd[{"win", "-1"}];
        params.concatd[{"wpos", "[68;531]"}];
@@ -264,7 +264,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_block ("CSCOPE");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"clrs", "[ 1, 3, 5, 7, 9, 11, 13, 15 ]"}];
        params.concatd[{"win", "-1"}];
        params.concatd[{"wpos", "[752;506]"}];
@@ -304,16 +304,16 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "DiscretePulseGenerator");
    ctx = [...
          ["// VectorParams1D = ""1""";
-         "// SampleTime = ""1.0""";
-         "// TimeSource = ""Use simulation time""";
-         "// PulseType = ""Sample based""";
-         "// PhaseDelay = ""0""";
-         "// PulseWidth = ""1""";
-         "// Amplitude = ""1""";
-         "// Period = ""2"""]];
+          "// SampleTime = ""1.0""";
+          "// TimeSource = ""Use simulation time""";
+          "// PulseType = ""Sample based""";
+          "// PhaseDelay = ""0""";
+          "// PulseWidth = ""1""";
+          "// Amplitude = ""1""";
+          "// Period = ""2"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -333,7 +333,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag11] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -353,10 +353,10 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "ModelReference");
    ctx = [...
          ["// SimulationMode = ""Accelerator""";
-         "// ModelName = ""sldemo_mdlref_counter"""]];
+          "// ModelName = ""sldemo_mdlref_counter"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -365,7 +365,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag15] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -374,7 +374,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag14] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "3"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -383,7 +383,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag13] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -420,7 +420,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag, "1"], [block_tag1, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [182, 338]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", " Component-Based Modeling with Model Reference"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -428,7 +428,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag14] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [406, 18]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Copyright 1990-2007 The MathWorks, Inc."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -441,9 +441,9 @@ sldemo_mdlref_basic = set_final_time (sldemo_mdlref_basic, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_mdlref_basic = set_solver_parameters (sldemo_mdlref_basic, tol);
 wks = ...
-      ["_final_simulation_time = 10.0"];
+   ["_final_simulation_time = 10.0"];
 sldemo_mdlref_basic = set_model_workspace (sldemo_mdlref_basic, wks);
 
-sldemo_mdlref_basic = evaluate_model (sldemo_mdlref_basic); // %scicos_context);
+sldemo_mdlref_basic = evaluate_model (sldemo_mdlref_basic);
 
 scsm = sldemo_mdlref_basic;

@@ -11,7 +11,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [459, 209, 995, 498]);
    scsm = set_diagram_name (scsm, "MdQitP_Modell_Aufgabe_24");
    blk = instantiate_block ("SUMMATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"Datatype", "-1"}];
        params.concatd[{"sgn", "[ +1, -1 ]"}];
        params.concatd[{"satur", "0"}];
@@ -33,7 +33,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("MUX");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "6"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -48,7 +48,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("CLR");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"num", "poly(mtlb_fliplr([K_I]), ""s"", ""coeff"")"}];
        params.concatd[{"den", "poly(mtlb_fliplr([1,0]), ""s"", ""coeff"")"}];
    blk = set_block_parameters (blk, params);
@@ -75,7 +75,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("STEP_FUNC");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"tim", "0"}];
        params.concatd[{"be", "0"}];
        params.concatd[{"af", "1"}];
@@ -93,7 +93,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("CLR");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"num", "poly(mtlb_fliplr([K_S]), ""s"", ""coeff"")"}];
        params.concatd[{"den", "poly(mtlb_fliplr([T_1 * T_2,T_1 + T_2,1]), ""s"", ""coeff"")"}];
    blk = set_block_parameters (blk, params);
@@ -115,7 +115,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_block ("SUMMATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"Datatype", "-1"}];
        params.concatd[{"sgn", "[ +1, +1 ]"}];
        params.concatd[{"satur", "0"}];
@@ -137,7 +137,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_block ("CSCOPE");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"clrs", "[ 1, 3, 5, 7, 9, 11, 13, 15 ]"}];
        params.concatd[{"win", "-1"}];
        params.concatd[{"wpos", "[5;48]"}];
@@ -167,7 +167,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag11] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -208,9 +208,9 @@ MdQitP_Modell_Aufgabe_24 = set_final_time (MdQitP_Modell_Aufgabe_24, "35.0");
 tol = [ "auto"; "1e-3"; "auto"; "35.0"; "0"; "ode45"; "1e-2" ];
 MdQitP_Modell_Aufgabe_24 = set_solver_parameters (MdQitP_Modell_Aufgabe_24, tol);
 wks = ...
-      ["_final_simulation_time = 35.0"];
+   ["_final_simulation_time = 35.0"];
 MdQitP_Modell_Aufgabe_24 = set_model_workspace (MdQitP_Modell_Aufgabe_24, wks);
 
-MdQitP_Modell_Aufgabe_24 = evaluate_model (MdQitP_Modell_Aufgabe_24); // %scicos_context);
+MdQitP_Modell_Aufgabe_24 = evaluate_model (MdQitP_Modell_Aufgabe_24);
 
 scsm = MdQitP_Modell_Aufgabe_24;

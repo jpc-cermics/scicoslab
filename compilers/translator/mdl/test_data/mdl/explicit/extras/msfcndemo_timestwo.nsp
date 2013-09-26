@@ -13,7 +13,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_super_block ();
    scsm0 = instantiate_diagram ();
    blk0 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk0 = set_block_parameters (blk0, params);
    blk0 = set_block_size (blk0, [15, 10]);
@@ -23,7 +23,7 @@ function scsm = subsystem_0 ()
    blk0 = set_block_origin (blk0, [100, 0]);
    [scsm0, block_tag] = add_block (scsm0, blk0);
    blk0 = instantiate_block ("PULSE_SD");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"E", "0"}];
        params.concatd[{"W", "50"}];
        params.concatd[{"F", "1"}];
@@ -45,7 +45,7 @@ function scsm = subsystem_0 ()
    blk0 = set_block_nout (blk0, 0);
    blk0 = set_block_flip (blk0, 0);
    blk0 = set_block_origin (blk0, [100, 200]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"frequ", "1"}];
        params.concatd[{"offset", "0"}];
    blk0 = set_block_parameters (blk0, params);
@@ -66,7 +66,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("GENSIN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"M", "1: 2"}];
        params.concatd[{"F", "1"}];
        params.concatd[{"P", "0"}];
@@ -84,7 +84,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("MUX");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "2"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -111,7 +111,7 @@ function scsm = subsystem_0 ()
          ["// FunctionName = ""msfcn_times_two"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -120,7 +120,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag3] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -145,7 +145,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("CMSCOPE");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2,-3]"}];
        params.concatd[{"clrs", "[ 1, 3, 5, 7, 9, 11, 13, 15 ]"}];
        params.concatd[{"win", "-1"}];
@@ -180,7 +180,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag3, "1"], [block_tag5, "2"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [206, 20]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Copyright 2004-2010 The MathWorks, Inc."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -193,9 +193,9 @@ msfcndemo_timestwo = set_final_time (msfcndemo_timestwo, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 msfcndemo_timestwo = set_solver_parameters (msfcndemo_timestwo, tol);
 wks = ...
-      ["_final_simulation_time = 10.0"];
+   ["_final_simulation_time = 10.0"];
 msfcndemo_timestwo = set_model_workspace (msfcndemo_timestwo, wks);
 
-msfcndemo_timestwo = evaluate_model (msfcndemo_timestwo); // %scicos_context);
+msfcndemo_timestwo = evaluate_model (msfcndemo_timestwo);
 
 scsm = msfcndemo_timestwo;

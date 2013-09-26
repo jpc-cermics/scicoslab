@@ -11,7 +11,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_location (scsm, [714, 469, 1151, 723]);
    scsm = set_diagram_name (scsm, "Black Box");
    blk = instantiate_block ("CLR");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"num", "[2] * poly([], ""s"", ""root"")"}];
        params.concatd[{"den", "poly([-5,-4,-2], ""s"", ""root"")"}];
    blk = set_block_parameters (blk, params);
@@ -28,7 +28,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("SATURATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"maxp", "100"}];
        params.concatd[{"minp", "-0.5"}];
        params.concatd[{"zeroc", "1"}];
@@ -46,7 +46,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -64,7 +64,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -115,9 +115,9 @@ znbb = set_final_time (znbb, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "ode45"; "0.05" ];
 znbb = set_solver_parameters (znbb, tol);
 wks = ...
-      ["_final_simulation_time = 20"];
+   ["_final_simulation_time = 20"];
 znbb = set_model_workspace (znbb, wks);
 
-znbb = evaluate_model (znbb); // %scicos_context);
+znbb = evaluate_model (znbb);
 
 scsm = znbb;

@@ -11,7 +11,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_location (scsm, [67, 226, 1028, 694]);
    scsm = set_diagram_name (scsm, "Select Method for\nDeriving Rate\nfor Use in PID Controller\n(Dialog also allows testing\n of parameter variations)");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1/m)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -30,7 +30,7 @@ function scsm = subsystem_1 ()
    blk = instantiate_super_block ();
    scsm0 = instantiate_diagram ();
    blk0 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -42,7 +42,7 @@ function scsm = subsystem_1 ()
    blk0 = set_block_origin (blk0, [0, 0]);
    [scsm0, block_tag0] = add_block (scsm0, blk0);
    blk0 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk0 = set_block_parameters (blk0, params);
    blk0 = set_block_size (blk0, [15, 10]);
@@ -56,7 +56,7 @@ function scsm = subsystem_1 ()
    blk0 = set_block_nout (blk0, 1);
    blk0 = set_block_flip (blk0, 0);
    blk0 = set_block_origin (blk0, [200, 0]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"it", "-1"}];
    blk0 = set_block_parameters (blk0, params);
    [scsm0, block_tag2] = add_block (scsm0, blk0);
@@ -65,7 +65,7 @@ function scsm = subsystem_1 ()
    blk0 = set_block_nout (blk0, 0);
    blk0 = set_block_flip (blk0, 0);
    blk0 = set_block_origin (blk0, [200, 100]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"frequ", "Samp_T"}];
        params.concatd[{"offset", "0"}];
    blk0 = set_block_parameters (blk0, params);
@@ -87,7 +87,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1/Samp_T)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -104,7 +104,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(damp)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -121,23 +121,32 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_block_icon_text (blk, "Difference?");
+   blk = set_block_icon_text (blk, "simulink/Discrete/Difference?");
    scsm1 = instantiate_diagram ();
-   scsm1 = set_diagram_name (scsm1, "Difference");
+   scsm1 = set_diagram_name (scsm1, "simulink/Discrete/Difference");
    ctx = [...
-         ["// ICPrevInput = ""0.0""";
-         "// OutDataType = ""sfix(16)""";
-         "// OutMax = ""[]""";
-         "// OutputDataTypeScalingMode = ""Inherit via internal rule""";
-         "// DoSatur = ""0""";
-         "// OutDataTypeStr = ""Inherit: Inherit via internal rule""";
-         "// OutScaling = ""2^-10""";
-         "// OutMin = ""[]""";
-         "// LockScale = ""0""";
-         "// RndMeth = ""Floor"""]];
+         ["// SystemSampleTime = ""-1""";
+          "// ICPrevInput = ""0.0""";
+          "// ShowPortLabels = ""FromPortIcon""";
+          "// OutDataType = ""sfix(16)""";
+          "// OutMax = ""[]""";
+          "// RTWMemSecDataConstants = ""Inherit from model""";
+          "// OutputDataTypeScalingMode = ""Inherit via internal rule""";
+          "// DoSatur = ""0""";
+          "// OutDataTypeStr = ""Inherit: Inherit via internal rule""";
+          "// OutScaling = ""2^-10""";
+          "// RTWMemSecFuncInitTerm = ""Inherit from model""";
+          "// OutMin = ""[]""";
+          "// RTWMemSecDataParameters = ""Inherit from model""";
+          "// RTWMemSecDataInternal = ""Inherit from model""";
+          "// SourceType = ""Difference""";
+          "// FunctionWithSeparateData = ""0""";
+          "// RTWMemSecFuncExecute = ""Inherit from model""";
+          "// LockScale = ""0""";
+          "// RndMeth = ""Floor"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -146,7 +155,7 @@ function scsm = subsystem_1 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag3] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -171,7 +180,7 @@ function scsm = subsystem_1 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -189,7 +198,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("INTEGRAL_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"x0", "0"}];
        params.concatd[{"reinit", "0"}];
        params.concatd[{"satur", "0"}];
@@ -209,7 +218,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -227,7 +236,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_block ("CLR");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"num", "poly(mtlb_fliplr([alpha,0]), ""s"", ""coeff"")"}];
        params.concatd[{"den", "poly(mtlb_fliplr([1,alpha]), ""s"", ""coeff"")"}];
    blk = set_block_parameters (blk, params);
@@ -244,7 +253,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(Kspring)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -261,7 +270,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 270);
    [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -277,7 +286,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag10] = add_block (scsm, blk);
    blk = instantiate_block ("SUMMATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"Datatype", "-1"}];
        params.concatd[{"sgn", "[ -1, +1, -1 ]"}];
        params.concatd[{"satur", "0"}];
@@ -299,7 +308,7 @@ function scsm = subsystem_1 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag12] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "Select"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -315,7 +324,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 270);
    [scsm, block_tag13] = add_block (scsm, blk);
    blk = instantiate_block ("M_SWITCH");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"nin", "3"}];
        params.concatd[{"base", "1"}];
        params.concatd[{"rule", "3"}];
@@ -362,7 +371,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [18, 81, 960, 600]);
    scsm = set_diagram_name (scsm, "PID_Control_Vel_Estimates");
    blk = instantiate_block ("SUMMATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"Datatype", "-1"}];
        params.concatd[{"sgn", "[ +1, -1 ]"}];
        params.concatd[{"satur", "0"}];
@@ -379,7 +388,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1/m)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -396,7 +405,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(Kspring)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -418,7 +427,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("STEP_FUNC");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"tim", "0.5"}];
        params.concatd[{"be", "0"}];
        params.concatd[{"af", "1"}];
@@ -436,7 +445,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(P)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -458,7 +467,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("GOTO");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"tag", """Estimate"""}];
        params.concatd[{"tagvis", "1"}];
        params.concatd[{"BS", "1"}];
@@ -481,7 +490,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_block ("INTEGRAL_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"x0", "0"}];
        params.concatd[{"reinit", "0"}];
        params.concatd[{"satur", "0"}];
@@ -501,7 +510,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(damp)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -528,7 +537,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag11] = add_block (scsm, blk);
    blk = instantiate_block ("INTEGRAL_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"x0", "0"}];
        params.concatd[{"reinit", "0"}];
        params.concatd[{"satur", "0"}];
@@ -560,7 +569,7 @@ function scsm = subsystem_0 ()
    blk = set_block_size (blk, [130, 84]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_1 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"Select", "Use alphas/(s + alpha)", "Select Rate ReconstructionMethod"}];
        params.concatd[{"Samp_T", "Samp_Time", "Sample Time for Discrete Rate"}];
        params.concatd[{"alpha", "alpha", "Pole Location for Linear System"}];
@@ -574,7 +583,7 @@ function scsm = subsystem_0 ()
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag13] = add_block (scsm, blk);
    blk = instantiate_block ("FROM");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"tag", """Estimate"""}];
        params.concatd[{"BS", "1"}];
    blk = set_block_parameters (blk, params);
@@ -591,7 +600,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag14] = add_block (scsm, blk);
    blk = instantiate_block ("SUMMATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"Datatype", "-1"}];
        params.concatd[{"sgn", "[ +1, +1 ]"}];
        params.concatd[{"satur", "0"}];
@@ -618,7 +627,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag17] = add_block (scsm, blk);
    blk = instantiate_block ("SUMMATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"Datatype", "-1"}];
        params.concatd[{"sgn", "[ -1, +1 ]"}];
        params.concatd[{"satur", "0"}];
@@ -635,7 +644,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag18] = add_block (scsm, blk);
    blk = instantiate_block ("CMSCOPE");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2,-3]"}];
        params.concatd[{"clrs", "[ 1, 3, 5, 7, 9, 11, 13, 15 ]"}];
        params.concatd[{"win", "-1"}];
@@ -661,7 +670,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag19] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(I)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -683,7 +692,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag21] = add_block (scsm, blk);
    blk = instantiate_block ("SUMMATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"Datatype", "-1"}];
        params.concatd[{"sgn", "[ -1, +1, -1 ]"}];
        params.concatd[{"satur", "0"}];
@@ -700,7 +709,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag22] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(D)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -717,7 +726,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag23] = add_block (scsm, blk);
    blk = instantiate_block ("INTEGRAL_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"x0", "0"}];
        params.concatd[{"reinit", "0"}];
        params.concatd[{"satur", "0"}];
@@ -770,7 +779,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag3, "1"], [block_tag, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [491, 483]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "PID Control for the Spring Mass Damper System\nwhere the derivative is constructed using three different (selectable) methods"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -778,7 +787,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag25] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [356, 15]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Double click this block to open the dialog that\nallows you to select the method fir reconstucting the rate. "}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -791,20 +800,20 @@ PID_Control_Vel_Estimates = set_final_time (PID_Control_Vel_Estimates, "2");
 tol = [ "auto"; "1e-3"; "auto"; "2"; "0"; "ode45"; "0.01" ];
 PID_Control_Vel_Estimates = set_solver_parameters (PID_Control_Vel_Estimates, tol);
 wks = ...
-      ["_final_simulation_time = 2";
-      " // Model Parameters:";
-	"m = 10;";
-	"Kspring = 1000;";
-	"damp = 20;";
-	" // Gains:";
-	"P = 1; // Proportional Gain";
-	"I = 100000; // Integration Gain";
-	"D = 0.25; // Derivative Gain";
-	" // Values in Velocity Estimators";
-	"alpha = 1000;";
-	"Samp_Time = 1e-4"];
+   ["_final_simulation_time = 2";
+    " // Model Parameters:";
+    "m = 10;";
+    "Kspring = 1000;";
+    "damp = 20;";
+    " // Gains:";
+    "P = 1; // Proportional Gain";
+    "I = 100000; // Integration Gain";
+    "D = 0.25; // Derivative Gain";
+    " // Values in Velocity Estimators";
+    "alpha = 1000;";
+    "Samp_Time = 1e-4"];
 PID_Control_Vel_Estimates = set_model_workspace (PID_Control_Vel_Estimates, wks);
 
-PID_Control_Vel_Estimates = evaluate_model (PID_Control_Vel_Estimates); // %scicos_context);
+PID_Control_Vel_Estimates = evaluate_model (PID_Control_Vel_Estimates);
 
 scsm = PID_Control_Vel_Estimates;

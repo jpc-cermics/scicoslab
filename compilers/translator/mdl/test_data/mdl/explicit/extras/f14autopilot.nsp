@@ -11,7 +11,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [43, 199, 718, 674]);
    scsm = set_diagram_name (scsm, "f14autopilot");
    blk = instantiate_block ("SUMMATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"Datatype", "-1"}];
        params.concatd[{"sgn", "[  ]"}];
        params.concatd[{"satur", "1"}];
@@ -28,7 +28,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("CLR");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"num", "poly(mtlb_fliplr([Ki]), ""s"", ""coeff"")"}];
        params.concatd[{"den", "poly(mtlb_fliplr([1,0]), ""s"", ""coeff"")"}];
    blk = set_block_parameters (blk, params);
@@ -45,7 +45,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -61,7 +61,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("CLR");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"num", "poly(mtlb_fliplr([1,W1]), ""s"", ""coeff"")"}];
        params.concatd[{"den", "poly(mtlb_fliplr([1,W2]), ""s"", ""coeff"")"}];
    blk = set_block_parameters (blk, params);
@@ -78,7 +78,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(Kf)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -94,7 +94,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "3"}];
        params.concatd[{"otsz", "1"}];
        params.concatd[{"ot", "-1"}];
@@ -117,7 +117,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(Kq)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -133,7 +133,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "1"}];
        params.concatd[{"ot", "-1"}];
@@ -151,7 +151,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_block ("SUMMATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"Datatype", "-1"}];
        params.concatd[{"sgn", "[ +1, -1, -1 ]"}];
        params.concatd[{"satur", "1"}];
@@ -168,7 +168,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("CLR");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"num", "poly(mtlb_fliplr([1]), ""s"", ""coeff"")"}];
        params.concatd[{"den", "poly(mtlb_fliplr([Ts,1]), ""s"", ""coeff"")"}];
    blk = set_block_parameters (blk, params);
@@ -185,7 +185,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
        params.concatd[{"otsz", "1"}];
        params.concatd[{"ot", "-1"}];
@@ -203,7 +203,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag10] = add_block (scsm, blk);
    blk = instantiate_block ("CLR");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"num", "poly(mtlb_fliplr([1]), ""s"", ""coeff"")"}];
        params.concatd[{"den", "poly(mtlb_fliplr([Tal,1]), ""s"", ""coeff"")"}];
    blk = set_block_parameters (blk, params);
@@ -220,7 +220,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag11] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(Ka)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -251,7 +251,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag9, "1"], [block_tag8, "1"], [115, 0]);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [343, 440]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "The Original Analog Autopilot for the F-14 High Angle of Attack Mode\n"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -259,7 +259,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag13] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [342, 416]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "This autopilot configuration uses a traditional design.\nThe parameters Ts, Tal, W1, W2, Ka, Kq, Kf, and Ki need to be optimized."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -267,7 +267,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag14] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [552, 25]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Copyright 1990-2010 The MathWorks, Inc."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -280,10 +280,10 @@ f14autopilot = set_final_time (f14autopilot, "10.0");
 tol = [ "1e-6"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 f14autopilot = set_solver_parameters (f14autopilot, tol);
 wks = ...
-      ["_final_simulation_time = 10.0";
-      "load(''f14_digital_data.mat'')"];
+   ["_final_simulation_time = 10.0";
+    "load(''f14_digital_data.mat'')"];
 f14autopilot = set_model_workspace (f14autopilot, wks);
 
-f14autopilot = evaluate_model (f14autopilot); // %scicos_context);
+f14autopilot = evaluate_model (f14autopilot);
 
 scsm = f14autopilot;

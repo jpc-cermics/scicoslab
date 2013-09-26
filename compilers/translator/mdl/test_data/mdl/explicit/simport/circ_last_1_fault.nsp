@@ -16,16 +16,16 @@ function scsm = subsystem_1 ()
    scsm1 = set_diagram_name (scsm1, "powerlib/Electrical\nSources/Controlled Current Source");
    ctx = [...
          ["// ShowPortLabels = ""1""";
-         "// Initialize = ""1""";
-         "// Phase = ""0""";
-         "// Amplitude = ""0""";
-         "// Measurements = ""None""";
-         "// SourceType = ""Controlled Current Source""";
-         "// SourceType = ""AC""";
-         "// Frequency = ""0"""]];
+          "// Initialize = ""1""";
+          "// Phase = ""0""";
+          "// Amplitude = ""0""";
+          "// Measurements = ""None""";
+          "// SourceType = ""Controlled Current Source""";
+          "// SourceType = ""AC""";
+          "// Frequency = ""0"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -47,7 +47,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 270);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("INTEGRAL_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"x0", "0"}];
        params.concatd[{"reinit", "0"}];
        params.concatd[{"satur", "0"}];
@@ -72,13 +72,13 @@ function scsm = subsystem_1 ()
    scsm1 = set_diagram_name (scsm1, "powerlib/Measurements/Voltage Measurement");
    ctx = [...
          ["// ShowPortLabels = ""1""";
-         "// PhasorSimulation = ""0""";
-         "// PSBequivalent = ""0""";
-         "// OutputType = ""Magnitude""";
-         "// SourceType = ""Voltage Measurement"""]];
+          "// PhasorSimulation = ""0""";
+          "// PSBequivalent = ""0""";
+          "// OutputType = ""Magnitude""";
+          "// SourceType = ""Voltage Measurement"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -98,7 +98,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -116,7 +116,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"sgn", "[ +1, -1 ]"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [0, 1, 0]);
@@ -137,7 +137,7 @@ function scsm = subsystem_1 ()
    scsm = add_explicit_link (scsm, [block_tag3, "1"], [block_tag0, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [108, 85]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Equation of an Inductor :\n\nv = L di/dt\n\nwe implement :\n\ni = 1/L * v/s"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -145,7 +145,7 @@ function scsm = subsystem_1 ()
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [253, 226]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "L is variable"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -153,7 +153,7 @@ function scsm = subsystem_1 ()
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [61, 258]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Inductor\nterminals"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -161,7 +161,7 @@ function scsm = subsystem_1 ()
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [396, 114]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "The current is defined to flow from\n the positive terminal to the negative\nterminal of the Inductance"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -179,7 +179,7 @@ function scsm = subsystem_3 ()
    scsm = set_diagram_location (scsm, [257, 457, 812, 717]);
    scsm = set_diagram_name (scsm, "Con fault");
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -197,7 +197,7 @@ function scsm = subsystem_3 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "5"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -215,7 +215,7 @@ function scsm = subsystem_3 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -231,7 +231,7 @@ function scsm = subsystem_3 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "4"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -249,7 +249,7 @@ function scsm = subsystem_3 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "3"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -267,7 +267,7 @@ function scsm = subsystem_3 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("DEMUX");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"out", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -283,7 +283,7 @@ function scsm = subsystem_3 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "6"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -308,7 +308,7 @@ function scsm = subsystem_3 ()
          ["// FunctionName = ""sf_sfun"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -317,7 +317,7 @@ function scsm = subsystem_3 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag11] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -326,7 +326,7 @@ function scsm = subsystem_3 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag10] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "3"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -335,7 +335,7 @@ function scsm = subsystem_3 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag9] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "4"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -344,7 +344,7 @@ function scsm = subsystem_3 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag8] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "5"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -353,7 +353,7 @@ function scsm = subsystem_3 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag7] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "6"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -362,14 +362,14 @@ function scsm = subsystem_3 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag6] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag13] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 60]);
@@ -389,7 +389,7 @@ function scsm = subsystem_3 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_block ("MUX");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -405,7 +405,7 @@ function scsm = subsystem_3 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -458,7 +458,7 @@ function scsm = subsystem_2 ()
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("GOTO");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"tag", """FlagF"""}];
        params.concatd[{"tagvis", "1"}];
        params.concatd[{"BS", "1"}];
@@ -476,7 +476,7 @@ function scsm = subsystem_2 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("DOLLAR_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"a", "0"}];
        params.concatd[{"inh", "1"}];
    blk = set_block_parameters (blk, params);
@@ -498,13 +498,13 @@ function scsm = subsystem_2 ()
    scsm1 = set_diagram_name (scsm1, "powerlib/Measurements/Voltage Measurement");
    ctx = [...
          ["// ShowPortLabels = ""1""";
-         "// PhasorSimulation = ""0""";
-         "// PSBequivalent = ""0""";
-         "// OutputType = ""Complex""";
-         "// SourceType = ""Voltage Measurement"""]];
+          "// PhasorSimulation = ""0""";
+          "// PSBequivalent = ""0""";
+          "// OutputType = ""Complex""";
+          "// SourceType = ""Voltage Measurement"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -529,13 +529,13 @@ function scsm = subsystem_2 ()
    scsm1 = set_diagram_name (scsm1, "powerlib/Measurements/Current Measurement");
    ctx = [...
          ["// ShowPortLabels = ""1""";
-         "// PhasorSimulation = ""0""";
-         "// PSBequivalent = ""0""";
-         "// OutputType = ""Complex""";
-         "// SourceType = ""Current Measurement"""]];
+          "// PhasorSimulation = ""0""";
+          "// PSBequivalent = ""0""";
+          "// OutputType = ""Complex""";
+          "// SourceType = ""Current Measurement"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -560,17 +560,17 @@ function scsm = subsystem_2 ()
    scsm1 = set_diagram_name (scsm1, "powerlib/Elements/Breaker");
    ctx = [...
          ["// ShowPortLabels = ""1""";
-         "// SnubberResistance = ""inf""";
-         "// SnubberCapacitance = ""0""";
-         "// External = ""1""";
-         "// SwitchingTimes = ""[ 1/60  5/60 ]""";
-         "// BreakerResistance = ""1e-6""";
-         "// Measurements = ""None""";
-         "// SourceType = ""Breaker""";
-         "// InitialState = ""0"""]];
+          "// SnubberResistance = ""inf""";
+          "// SnubberCapacitance = ""0""";
+          "// External = ""1""";
+          "// SwitchingTimes = ""[ 1/60  5/60 ]""";
+          "// BreakerResistance = ""1e-6""";
+          "// Measurements = ""None""";
+          "// SourceType = ""Breaker""";
+          "// InitialState = ""0"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -605,7 +605,7 @@ function scsm = subsystem_2 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("DOLLAR_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"a", "0"}];
        params.concatd[{"inh", "1"}];
    blk = set_block_parameters (blk, params);
@@ -622,7 +622,7 @@ function scsm = subsystem_2 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_block ("GOTO");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"tag", """UF"""}];
        params.concatd[{"tagvis", "1"}];
        params.concatd[{"BS", "1"}];
@@ -645,7 +645,7 @@ function scsm = subsystem_2 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("FROM");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"tag", """FlagF"""}];
        params.concatd[{"BS", "1"}];
    blk = set_block_parameters (blk, params);
@@ -662,7 +662,7 @@ function scsm = subsystem_2 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_block ("FROM");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"tag", """IF"""}];
        params.concatd[{"BS", "1"}];
    blk = set_block_parameters (blk, params);
@@ -679,7 +679,7 @@ function scsm = subsystem_2 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag10] = add_block (scsm, blk);
    blk = instantiate_block ("GOTO");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"tag", """IF"""}];
        params.concatd[{"tagvis", "1"}];
        params.concatd[{"BS", "1"}];
@@ -697,7 +697,7 @@ function scsm = subsystem_2 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag11] = add_block (scsm, blk);
    blk = instantiate_block ("DOLLAR_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"a", "0"}];
        params.concatd[{"inh", "1"}];
    blk = set_block_parameters (blk, params);
@@ -714,7 +714,7 @@ function scsm = subsystem_2 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag12] = add_block (scsm, blk);
    blk = instantiate_block ("FROM");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"tag", """UF"""}];
        params.concatd[{"BS", "1"}];
    blk = set_block_parameters (blk, params);
@@ -731,7 +731,7 @@ function scsm = subsystem_2 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag13] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -757,7 +757,7 @@ function scsm = subsystem_2 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag16] = add_block (scsm, blk);
    blk = instantiate_block ("FROM");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"tag", """FlagF"""}];
        params.concatd[{"BS", "1"}];
    blk = set_block_parameters (blk, params);
@@ -802,7 +802,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [6, 82, 1018, 693]);
    scsm = set_diagram_name (scsm, "circ_last_1_fault");
    blk = instantiate_block ("FROM");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"tag", """Iabc"""}];
        params.concatd[{"BS", "1"}];
    blk = set_block_parameters (blk, params);
@@ -831,13 +831,13 @@ function scsm = subsystem_0 ()
    blk = set_block_size (blk, [80, 31]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_1 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"Iinit", "0", "Initial Voltage"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -859,7 +859,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("CMSCOPE");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2,-3]"}];
        params.concatd[{"clrs", "[ 1, 3, 5, 7, 9, 11, 13, 15 ]"}];
        params.concatd[{"win", "-1"}];
@@ -885,7 +885,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("SATURATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"maxp", "200"}];
        params.concatd[{"minp", "-200"}];
        params.concatd[{"zeroc", "0"}];
@@ -908,7 +908,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1/sqrt(2))"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -925,7 +925,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("FROM");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"tag", """Vabc"""}];
        params.concatd[{"BS", "1"}];
    blk = set_block_parameters (blk, params);
@@ -942,7 +942,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -969,7 +969,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("SATURATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"maxp", "500"}];
        params.concatd[{"minp", "-500"}];
        params.concatd[{"zeroc", "0"}];
@@ -992,12 +992,12 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "powerlib_extras/Measurements/Fourier");
    ctx = [...
          ["// ShowPortLabels = ""1""";
-         "// f1 = ""50""";
-         "// n = ""1""";
-         "// SourceType = ""Fourier analyser"""]];
+          "// f1 = ""50""";
+          "// n = ""1""";
+          "// SourceType = ""Fourier analyser"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -1006,14 +1006,14 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag10] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag12] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 60]);
@@ -1033,7 +1033,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag10] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "Lprim.signals(1).values($)"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1082,8 +1082,8 @@ circ_last_1_fault = set_final_time (circ_last_1_fault, "500e-3");
 tol = [ "auto"; "auto"; "auto"; "500e-3"; "0"; "ode23s"; "auto" ];
 circ_last_1_fault = set_solver_parameters (circ_last_1_fault, tol);
 wks = ...
-      ["_final_simulation_time = 500e-3";
-      "1"];
+   ["_final_simulation_time = 500e-3";
+    "1"];
 circ_last_1_fault = set_model_workspace (circ_last_1_fault, wks);
 
 circ_last_1_fault = evaluate_model (circ_last_1_fault);

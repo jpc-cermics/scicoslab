@@ -11,18 +11,19 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [174, 190, 998, 698]);
    scsm = set_diagram_name (scsm, "BitwiseOperatorBitMask");
    blk = instantiate_super_block ();
-   blk = set_block_icon_text (blk, "Bitwise Operator?");
+   blk = set_block_icon_text (blk, "simulink/Logic and Bit\nOperations/Bitwise\nOperator?");
    scsm1 = instantiate_diagram ();
-   scsm1 = set_diagram_name (scsm1, "Bitwise Operator");
+   scsm1 = set_diagram_name (scsm1, "simulink/Logic and Bit\nOperations/Bitwise\nOperator");
    ctx = [...
          ["// UseBitMask = ""1""";
-         "// NumInputPorts = ""1""";
-         "// logicop = ""OR""";
-         "// BitMask = ""2^5 + 2^3 + 2^1""";
-         "// BitMaskRealWorld = ""Stored Integer"""]];
+          "// NumInputPorts = ""1""";
+          "// logicop = ""OR""";
+          "// SourceType = ""Bitwise Operator""";
+          "// BitMask = ""2^5 + 2^3 + 2^1""";
+          "// BitMaskRealWorld = ""Stored Integer"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -31,7 +32,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -51,18 +52,19 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_block_icon_text (blk, "Bitwise Operator?");
+   blk = set_block_icon_text (blk, "simulink/Logic and Bit\nOperations/Bitwise\nOperator?");
    scsm1 = instantiate_diagram ();
-   scsm1 = set_diagram_name (scsm1, "Bitwise Operator");
+   scsm1 = set_diagram_name (scsm1, "simulink/Logic and Bit\nOperations/Bitwise\nOperator");
    ctx = [...
          ["// UseBitMask = ""1""";
-         "// NumInputPorts = ""1""";
-         "// logicop = ""NAND""";
-         "// BitMask = ""2^5 + 2^3 + 2^1""";
-         "// BitMaskRealWorld = ""Stored Integer"""]];
+          "// NumInputPorts = ""1""";
+          "// logicop = ""NAND""";
+          "// SourceType = ""Bitwise Operator""";
+          "// BitMask = ""2^5 + 2^3 + 2^1""";
+          "// BitMaskRealWorld = ""Stored Integer"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -71,7 +73,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag0] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -91,7 +93,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -113,18 +115,19 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_block_icon_text (blk, "Bitwise Operator?");
+   blk = set_block_icon_text (blk, "simulink/Logic and Bit\nOperations/Bitwise\nOperator?");
    scsm1 = instantiate_diagram ();
-   scsm1 = set_diagram_name (scsm1, "Bitwise Operator");
+   scsm1 = set_diagram_name (scsm1, "simulink/Logic and Bit\nOperations/Bitwise\nOperator");
    ctx = [...
          ["// UseBitMask = ""1""";
-         "// NumInputPorts = ""1""";
-         "// logicop = ""NOR""";
-         "// BitMask = ""134""";
-         "// BitMaskRealWorld = ""Stored Integer"""]];
+          "// NumInputPorts = ""1""";
+          "// logicop = ""NOR""";
+          "// SourceType = ""Bitwise Operator""";
+          "// BitMask = ""134""";
+          "// BitMaskRealWorld = ""Stored Integer"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -133,7 +136,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag2] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -153,7 +156,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -175,7 +178,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "[35,127;255,254]"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -191,7 +194,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "[1,35]"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -207,7 +210,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "35"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -223,7 +226,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -245,18 +248,19 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_block_icon_text (blk, "Bitwise Operator?");
+   blk = set_block_icon_text (blk, "simulink/Logic and Bit\nOperations/Bitwise\nOperator?");
    scsm1 = instantiate_diagram ();
-   scsm1 = set_diagram_name (scsm1, "Bitwise Operator");
+   scsm1 = set_diagram_name (scsm1, "simulink/Logic and Bit\nOperations/Bitwise\nOperator");
    ctx = [...
          ["// UseBitMask = ""1""";
-         "// NumInputPorts = ""1""";
-         "// logicop = ""AND""";
-         "// BitMask = ""2^5 + 2^3 + 2^1""";
-         "// BitMaskRealWorld = ""Stored Integer"""]];
+          "// NumInputPorts = ""1""";
+          "// logicop = ""AND""";
+          "// SourceType = ""Bitwise Operator""";
+          "// BitMask = ""2^5 + 2^3 + 2^1""";
+          "// BitMaskRealWorld = ""Stored Integer"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -265,7 +269,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag8] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -285,7 +289,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "[1,2,3,4]"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -301,18 +305,19 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_block_icon_text (blk, "Bitwise Operator?");
+   blk = set_block_icon_text (blk, "simulink/Logic and Bit\nOperations/Bitwise\nOperator?");
    scsm1 = instantiate_diagram ();
-   scsm1 = set_diagram_name (scsm1, "Bitwise Operator");
+   scsm1 = set_diagram_name (scsm1, "simulink/Logic and Bit\nOperations/Bitwise\nOperator");
    ctx = [...
          ["// UseBitMask = ""1""";
-         "// NumInputPorts = ""1""";
-         "// logicop = ""XOR""";
-         "// BitMask = ""bin2dec(''''11011001'''')""";
-         "// BitMaskRealWorld = ""Stored Integer"""]];
+          "// NumInputPorts = ""1""";
+          "// logicop = ""XOR""";
+          "// SourceType = ""Bitwise Operator""";
+          "// BitMask = ""bin2dec(''''11011001'''')""";
+          "// BitMaskRealWorld = ""Stored Integer"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -321,7 +326,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag10] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -341,7 +346,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag10] = add_block (scsm, blk);
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -363,7 +368,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag11] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "35"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -379,7 +384,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag12] = add_block (scsm, blk);
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -412,7 +417,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag6, "1"], [block_tag8, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [190, 351]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Bit Mask: ""2^5 + 2^3 + 2^1"""}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -420,7 +425,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag14] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [190, 201]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Bit Mask:  ""2^5 + 2^3 + 2^1"""}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -428,7 +433,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag15] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [190, 51]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Bit Mask: ""2^5 + 2^3 + 2^1"""}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -436,7 +441,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag16] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [610, 156]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Bit Mask: ""134"""}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -444,7 +449,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag17] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [593, 336]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "bin2dec(''11011001'')"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -457,9 +462,9 @@ BitwiseOperatorBitMask = set_final_time (BitwiseOperatorBitMask, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 BitwiseOperatorBitMask = set_solver_parameters (BitwiseOperatorBitMask, tol);
 wks = ...
-      ["_final_simulation_time = 10.0"];
+   ["_final_simulation_time = 10.0"];
 BitwiseOperatorBitMask = set_model_workspace (BitwiseOperatorBitMask, wks);
 
-BitwiseOperatorBitMask = evaluate_model (BitwiseOperatorBitMask); // %scicos_context);
+BitwiseOperatorBitMask = evaluate_model (BitwiseOperatorBitMask);
 
 scsm = BitwiseOperatorBitMask;

@@ -11,20 +11,21 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [138, 599, 872, 892]);
    scsm = set_diagram_name (scsm, "dig_sig_playback");
    blk = instantiate_super_block ();
-   blk = set_block_icon_text (blk, "To Wave Device?");
+   blk = set_block_icon_text (blk, "dspwin32/To Wave\nDevice?");
    scsm1 = instantiate_diagram ();
-   scsm1 = set_diagram_name (scsm1, "To Wave Device");
+   scsm1 = set_diagram_name (scsm1, "dspwin32/To Wave\nDevice");
    ctx = [...
          ["// bufDuration = ""2""";
-         "// userDeviceID = ""SB Audigy Audio [CD80]""";
-         "// enable24Bit = ""0""";
-         "// useDefaultDevice = ""1""";
-         "// userIntBufSize = ""256""";
-         "// initDelay = ""0.1""";
-         "// determineBufSize = ""1"""]];
+          "// userDeviceID = ""SB Audigy Audio [CD80]""";
+          "// enable24Bit = ""0""";
+          "// useDefaultDevice = ""1""";
+          "// userIntBufSize = ""256""";
+          "// initDelay = ""0.1""";
+          "// determineBufSize = ""1""";
+          "// SourceType = ""To Wave Device"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -48,7 +49,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_super_block ();
    scsm0 = instantiate_diagram ();
    blk0 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk0 = set_block_parameters (blk0, params);
    blk0 = set_block_size (blk0, [15, 10]);
@@ -58,7 +59,7 @@ function scsm = subsystem_0 ()
    blk0 = set_block_origin (blk0, [100, 0]);
    [scsm0, block_tag0] = add_block (scsm0, blk0);
    blk0 = instantiate_block ("FROMWS_c");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"varnam", "sample_signal"}];
        params.concatd[{"Method", "0"}];
        params.concatd[{"ZC", "0"}];
@@ -74,7 +75,7 @@ function scsm = subsystem_0 ()
    blk0 = set_block_nout (blk0, 0);
    blk0 = set_block_flip (blk0, 0);
    blk0 = set_block_origin (blk0, [0, 100]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"frequ", "5e-3"}];
        params.concatd[{"offset", "0"}];
    blk0 = set_block_parameters (blk0, params);
@@ -97,7 +98,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag0, "1"], [block_tag, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [368, 63]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "If you own the Accelerator use it to make this simulation run faster.\n(if you do have the accelerator, there will be a pull-down menu in the tool bar that will allow you to select ""Normal"", ""Accelerator"", etc.)   "}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -105,7 +106,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [371, 265]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "This model illustrates the use of Simulink to do real time\ndigital signal processing using the PC Audio input/output devices."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -118,9 +119,9 @@ dig_sig_playback = set_final_time (dig_sig_playback, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "VariableStepDiscrete"; "auto" ];
 dig_sig_playback = set_solver_parameters (dig_sig_playback, tol);
 wks = ...
-      ["_final_simulation_time = 10.0"];
+   ["_final_simulation_time = 10.0"];
 dig_sig_playback = set_model_workspace (dig_sig_playback, wks);
 
-dig_sig_playback = evaluate_model (dig_sig_playback); // %scicos_context);
+dig_sig_playback = evaluate_model (dig_sig_playback);
 
 scsm = dig_sig_playback;

@@ -43,9 +43,9 @@ Horizon_sl_doors = set_final_time (Horizon_sl_doors, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 Horizon_sl_doors = set_solver_parameters (Horizon_sl_doors, tol);
 wks = ...
-      ["_final_simulation_time = 10.0"];
+   ["_final_simulation_time = 10.0"];
 Horizon_sl_doors = set_model_workspace (Horizon_sl_doors, wks);
 
-Horizon_sl_doors = evaluate_model (Horizon_sl_doors); // %scicos_context);
+Horizon_sl_doors = evaluate_model (Horizon_sl_doors);
 
 scsm = Horizon_sl_doors;

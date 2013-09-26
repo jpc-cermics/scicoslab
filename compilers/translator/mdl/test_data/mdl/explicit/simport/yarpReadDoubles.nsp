@@ -11,7 +11,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [67, 82, 705, 523]);
    scsm = set_diagram_name (scsm, "yarpReadDoubles");
    blk = instantiate_block ("CSCOPE");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"clrs", "[ 1, 3, 5, 7, 9, 11, 13, 15 ]"}];
        params.concatd[{"win", "-1"}];
        params.concatd[{"wpos", "[944;83]"}];
@@ -36,7 +36,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("CSCOPE");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"clrs", "[ 1, 3, 5, 7, 9, 11, 13, 15 ]"}];
        params.concatd[{"win", "-1"}];
        params.concatd[{"wpos", "[631;82]"}];
@@ -61,7 +61,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("CSCOPE");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"clrs", "[ 1, 3, 5, 7, 9, 11, 13, 15 ]"}];
        params.concatd[{"win", "-1"}];
        params.concatd[{"wpos", "[635;380]"}];
@@ -86,7 +86,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("DEMUX");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"out", "3"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -106,10 +106,10 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = [...
          ["// Parameters = ""setNumDoubles""";
-         "// FunctionName = ""yarpReadDoubles_sfun"""]];
+          "// FunctionName = ""yarpReadDoubles_sfun"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -139,9 +139,9 @@ yarpReadDoubles = set_final_time (yarpReadDoubles, "%inf");
 tol = [ "1e-6"; "1e-3"; "auto"; "%inf"; "0"; "ode45"; "auto" ];
 yarpReadDoubles = set_solver_parameters (yarpReadDoubles, tol);
 wks = ...
-      ["_final_simulation_time = %inf"];
+   ["_final_simulation_time = %inf"];
 yarpReadDoubles = set_model_workspace (yarpReadDoubles, wks);
 
-yarpReadDoubles = evaluate_model (yarpReadDoubles); // %scicos_context);
+yarpReadDoubles = evaluate_model (yarpReadDoubles);
 
 scsm = yarpReadDoubles;

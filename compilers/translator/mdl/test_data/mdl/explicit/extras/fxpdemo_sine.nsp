@@ -11,7 +11,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [14, 77, 528, 290]);
    scsm = set_diagram_name (scsm, "fxpdemo_sine");
    blk = instantiate_block ("SUMMATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"Datatype", "1"}];
        params.concatd[{"sgn", "[ +1, +1 ]"}];
        params.concatd[{"satur", "0"}];
@@ -29,7 +29,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("GENSIN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"M", "1"}];
        params.concatd[{"F", "1"}];
        params.concatd[{"P", "0"}];
@@ -47,7 +47,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"sgn", "[ +1, +1 ]"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -73,7 +73,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("GENSIN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"M", "1"}];
        params.concatd[{"F", "2"}];
        params.concatd[{"P", "0"}];
@@ -91,7 +91,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("CONVERT");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"it", "-1"}];
        params.concatd[{"ot", "1"}];
        params.concatd[{"np", "0"}];
@@ -109,7 +109,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("CONVERT");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"it", "-1"}];
        params.concatd[{"ot", "1"}];
        params.concatd[{"np", "0"}];
@@ -127,7 +127,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_block ("CMSCOPE");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"clrs", "[ 1, 3, 5, 7, 9, 11, 13, 15 ]"}];
        params.concatd[{"win", "-1"}];
@@ -153,7 +153,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_block ("CONVERT");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"it", "-1"}];
        params.concatd[{"ot", "1"}];
        params.concatd[{"np", "0"}];
@@ -171,7 +171,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("CONVERT");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"it", "-1"}];
        params.concatd[{"ot", "1"}];
        params.concatd[{"np", "0"}];
@@ -202,7 +202,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag0, "1"], [block_tag6, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [150, 197]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Demo showing sum and multiplication of two sine signals"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -210,7 +210,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag10] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [257, 20]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Copyright 2005-2006 The MathWorks, Inc."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -223,9 +223,9 @@ fxpdemo_sine = set_final_time (fxpdemo_sine, "%inf");
 tol = [ "1e-6"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "0.01" ];
 fxpdemo_sine = set_solver_parameters (fxpdemo_sine, tol);
 wks = ...
-      ["_final_simulation_time = %inf"];
+   ["_final_simulation_time = %inf"];
 fxpdemo_sine = set_model_workspace (fxpdemo_sine, wks);
 
-fxpdemo_sine = evaluate_model (fxpdemo_sine); // %scicos_context);
+fxpdemo_sine = evaluate_model (fxpdemo_sine);
 
 scsm = fxpdemo_sine;

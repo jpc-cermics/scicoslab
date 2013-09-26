@@ -11,7 +11,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_location (scsm, [458, 119, 750, 276]);
    scsm = set_diagram_name (scsm, "Reader");
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -32,10 +32,10 @@ function scsm = subsystem_1 ()
    scsm1 = set_diagram_name (scsm1, "DataStoreRead");
    ctx = [...
          ["// DataStoreName = ""A""";
-         "// SampleTime = ""-1"""]];
+          "// SampleTime = ""-1"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -57,7 +57,7 @@ function scsm = subsystem_1 ()
    scsm = add_explicit_link (scsm, [block_tag0, "1"], [block_tag, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [163, 127]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "The TriggerPort block specifies that its \nsample time is periodic, of value 1.0"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -88,7 +88,7 @@ function scsm = subsystem_2 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("DEMUX");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"out", "2"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -104,7 +104,7 @@ function scsm = subsystem_2 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -127,7 +127,7 @@ function scsm = subsystem_2 ()
          ["// FunctionName = ""sf_sfun"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -136,7 +136,7 @@ function scsm = subsystem_2 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag2] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -156,7 +156,7 @@ function scsm = subsystem_2 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -192,10 +192,10 @@ function scsm = subsystem_3 ()
    scsm1 = set_diagram_name (scsm1, "DataStoreWrite");
    ctx = [...
          ["// DataStoreName = ""A""";
-         "// SampleTime = ""-1"""]];
+          "// SampleTime = ""-1"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -222,29 +222,29 @@ function scsm = subsystem_3 ()
    scsm1 = set_diagram_name (scsm1, "DiscreteIntegrator");
    ctx = [...
          ["// RTWStateStorageClass = ""Auto""";
-         "// InitialConditionSource = ""internal""";
-         "// IntegratorMethod = ""Integration: Backward Euler""";
-         "// InitialCondition = ""0""";
-         "// OutMax = ""[]""";
-         "// SampleTime = ""-1""";
-         "// LowerSaturationLimit = ""-inf""";
-         "// gainval = ""1.0""";
-         "// OutDataTypeStr = ""Inherit: Inherit via internal rule""";
-         "// SaturateOnIntegerOverflow = ""0""";
-         "// StateMustResolveToSignalObject = ""0""";
-         "// LimitOutput = ""0""";
-         "// UpperSaturationLimit = ""inf""";
-         "// OutMin = ""[]""";
-         "// IgnoreLimit = ""0""";
-         "// InitialConditionMode = ""State and output""";
-         "// ShowStatePort = ""0""";
-         "// ShowSaturationPort = ""0""";
-         "// LockScale = ""0""";
-         "// ExternalReset = ""none""";
-         "// RndMeth = ""Floor"""]];
+          "// InitialConditionSource = ""internal""";
+          "// IntegratorMethod = ""Integration: Backward Euler""";
+          "// InitialCondition = ""0""";
+          "// OutMax = ""[]""";
+          "// SampleTime = ""-1""";
+          "// LowerSaturationLimit = ""-inf""";
+          "// gainval = ""1.0""";
+          "// OutDataTypeStr = ""Inherit: Inherit via internal rule""";
+          "// SaturateOnIntegerOverflow = ""0""";
+          "// StateMustResolveToSignalObject = ""0""";
+          "// LimitOutput = ""0""";
+          "// UpperSaturationLimit = ""inf""";
+          "// OutMin = ""[]""";
+          "// IgnoreLimit = ""0""";
+          "// InitialConditionMode = ""State and output""";
+          "// ShowStatePort = ""0""";
+          "// ShowSaturationPort = ""0""";
+          "// LockScale = ""0""";
+          "// ExternalReset = ""none""";
+          "// RndMeth = ""Floor"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -253,7 +253,7 @@ function scsm = subsystem_3 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag0] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -273,7 +273,7 @@ function scsm = subsystem_3 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -292,7 +292,7 @@ function scsm = subsystem_3 ()
    scsm = add_explicit_link (scsm, [block_tag1, "1"], [block_tag0, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [168, 172]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "The TriggerPort block specifies that its \nsample time is periodic, of value 1.0"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -325,7 +325,7 @@ function scsm = subsystem_0 ()
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -375,7 +375,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag, "1"], [block_tag0, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [40, 294]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Function-call subsystems that incorrectly specify periodic execution\n\nThe function-call subsystems below specify a periodic sample time.  This means\nthat their function-call initiators must execute them exactly once per time step.\nIn this example, the function-call initiator is a Stateflow chart that attempts to\nexecute the function-call subsystems twice per time step, or effectively double the\nspecified rate.  As a result Simulink reports an error during simulation."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -383,7 +383,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [318, 26]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Copyright 1990-2010 The MathWorks, Inc."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -396,9 +396,9 @@ sl_subsys_fcncallerr11 = set_final_time (sl_subsys_fcncallerr11, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sl_subsys_fcncallerr11 = set_solver_parameters (sl_subsys_fcncallerr11, tol);
 wks = ...
-      ["_final_simulation_time = 10.0"];
+   ["_final_simulation_time = 10.0"];
 sl_subsys_fcncallerr11 = set_model_workspace (sl_subsys_fcncallerr11, wks);
 
-sl_subsys_fcncallerr11 = evaluate_model (sl_subsys_fcncallerr11); // %scicos_context);
+sl_subsys_fcncallerr11 = evaluate_model (sl_subsys_fcncallerr11);
 
 scsm = sl_subsys_fcncallerr11;

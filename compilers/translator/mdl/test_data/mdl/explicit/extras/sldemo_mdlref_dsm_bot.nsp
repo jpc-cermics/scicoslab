@@ -11,7 +11,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_location (scsm, [245, 196, 655, 429]);
    scsm = set_diagram_name (scsm, "PositiveSS");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(5)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -33,10 +33,10 @@ function scsm = subsystem_1 ()
    scsm1 = set_diagram_name (scsm1, "DataStoreWrite");
    ctx = [...
          ["// DataStoreName = ""RefSignalVal""";
-         "// SampleTime = ""-1"""]];
+          "// SampleTime = ""-1"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -58,7 +58,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -79,7 +79,7 @@ function scsm = subsystem_1 ()
    scsm = add_explicit_link (scsm, [block_tag1, "1"], [block_tag, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [178, 61]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Copyright 1990-2009 The MathWorks, Inc."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -97,7 +97,7 @@ function scsm = subsystem_2 ()
    scsm = set_diagram_location (scsm, [255, 596, 677, 799]);
    scsm = set_diagram_name (scsm, "NegativeSS");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(2)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -119,10 +119,10 @@ function scsm = subsystem_2 ()
    scsm1 = set_diagram_name (scsm1, "DataStoreWrite");
    ctx = [...
          ["// DataStoreName = ""RefSignalVal""";
-         "// SampleTime = ""-1"""]];
+          "// SampleTime = ""-1"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -144,7 +144,7 @@ function scsm = subsystem_2 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -165,7 +165,7 @@ function scsm = subsystem_2 ()
    scsm = add_explicit_link (scsm, [block_tag1, "1"], [block_tag, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [203, 41]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Copyright 1990-2009 The MathWorks, Inc."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -203,7 +203,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -219,7 +219,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "1"}];
        params.concatd[{"ot", "1"}];
@@ -242,10 +242,10 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "DataStoreRead");
    ctx = [...
          ["// DataStoreName = ""RefSignalVal""";
-         "// SampleTime = ""0.1"""]];
+          "// SampleTime = ""0.1"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -285,13 +285,13 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "If");
    ctx = [...
          ["// ZeroCross = ""1""";
-         "// SampleTime = ""-1""";
-         "// IfExpression = ""u1 >= 0""";
-         "// ShowElse = ""1""";
-         "// NumInputs = ""1"""]];
+          "// SampleTime = ""-1""";
+          "// IfExpression = ""u1 >= 0""";
+          "// ShowElse = ""1""";
+          "// NumInputs = ""1"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -300,14 +300,14 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag5] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag7] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 60]);
@@ -335,7 +335,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag3, "1"], [block_tag1, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [223, 79]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Copyright 1990-2009 The MathWorks, Inc."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -348,9 +348,9 @@ sldemo_mdlref_dsm_bot = set_final_time (sldemo_mdlref_dsm_bot, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_mdlref_dsm_bot = set_solver_parameters (sldemo_mdlref_dsm_bot, tol);
 wks = ...
-      ["_final_simulation_time = 10.0"];
+   ["_final_simulation_time = 10.0"];
 sldemo_mdlref_dsm_bot = set_model_workspace (sldemo_mdlref_dsm_bot, wks);
 
-sldemo_mdlref_dsm_bot = evaluate_model (sldemo_mdlref_dsm_bot); // %scicos_context);
+sldemo_mdlref_dsm_bot = evaluate_model (sldemo_mdlref_dsm_bot);
 
 scsm = sldemo_mdlref_dsm_bot;

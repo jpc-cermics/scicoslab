@@ -11,7 +11,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_location (scsm, [32, 643, 828, 806]);
    scsm = set_diagram_name (scsm, "memory_bus");
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -27,7 +27,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "1"}];
@@ -50,10 +50,10 @@ function scsm = subsystem_1 ()
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = [...
          ["// Parameters = ""SParameter1, SParameter2""";
-         "// FunctionName = ""sldemo_sfun_work"""]];
+          "// FunctionName = ""sldemo_sfun_work"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -62,7 +62,7 @@ function scsm = subsystem_1 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag1] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -85,7 +85,7 @@ function scsm = subsystem_1 ()
    scsm = add_explicit_link (scsm, [block_tag0, "1"], [block_tag1, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [338, 65]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "\uparrow\nThis legacy function apply a one integration step delay. The output is the previous input value.\nThe parameters P1 and P2 set the initial values of the sub structure fields ""upper\_saturation\_limit"" and\n""lower\_saturation\_limit"""}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -108,16 +108,16 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "DiscretePulseGenerator");
    ctx = [...
          ["// VectorParams1D = ""1""";
-         "// SampleTime = ""0.1""";
-         "// TimeSource = ""Use simulation time""";
-         "// PulseType = ""Sample based""";
-         "// PhaseDelay = ""0""";
-         "// PulseWidth = ""1""";
-         "// Amplitude = ""int32(1)""";
-         "// Period = ""2"""]];
+          "// SampleTime = ""0.1""";
+          "// TimeSource = ""Use simulation time""";
+          "// PulseType = ""Sample based""";
+          "// PhaseDelay = ""0""";
+          "// PulseWidth = ""1""";
+          "// Amplitude = ""int32(1)""";
+          "// Period = ""2"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -141,7 +141,7 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "BusSelector");
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -150,7 +150,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag0] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -169,7 +169,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "40"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -190,10 +190,10 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "SignalConversion");
    ctx = [...
          ["// ConversionOutput = ""Virtual bus""";
-         "// OverrideOpt = ""0"""]];
+          "// OverrideOpt = ""0"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -202,7 +202,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag2] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -221,7 +221,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("CSCOPE");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"clrs", "[ 1, 3, 5, 7, 9, 11, 13, 15 ]"}];
        params.concatd[{"win", "-1"}];
        params.concatd[{"wpos", "[817;165]"}];
@@ -246,7 +246,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("MUX");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "2"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -262,7 +262,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -293,7 +293,7 @@ function scsm = subsystem_0 ()
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_block ("MUX");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -309,7 +309,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_block ("MUX");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "2"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -330,10 +330,10 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "BusSelector");
    ctx = [...
          ["// OutputSignals = ""limits""";
-         "// OutputAsBus = ""0"""]];
+          "// OutputAsBus = ""0"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -342,7 +342,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag9] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -372,7 +372,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag1, "1"], [block_tag4, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [406, 416]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "This demonstration illustrates how the Legacy Code Tool is used to \ncall legacy functions that have instance specific persistent memory"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -380,7 +380,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag10] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [561, 26]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Copyright 1990-2010 The MathWorks, Inc."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -388,7 +388,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag11] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [25, 66]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "- open legacy files memory\_bus.h and memory\_bus.c"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -396,7 +396,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag12] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [17, 95]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "To view the sources for this demonstration\nclick the links below."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -404,7 +404,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag13] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [25, 46]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "- open registration script sldemo\_lct\_work\_script.m"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -412,7 +412,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag14] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [25, 26]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "- open generated S-Function sldemo\_sfun\_work.c"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -425,10 +425,10 @@ sldemo_lct_work = set_final_time (sldemo_lct_work, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode5"; "auto" ];
 sldemo_lct_work = set_solver_parameters (sldemo_lct_work, tol);
 wks = ...
-      ["_final_simulation_time = 1";
-      "load(''sldemo_lct_data.mat'')"];
+   ["_final_simulation_time = 1";
+    "load(''sldemo_lct_data.mat'')"];
 sldemo_lct_work = set_model_workspace (sldemo_lct_work, wks);
 
-sldemo_lct_work = evaluate_model (sldemo_lct_work); // %scicos_context);
+sldemo_lct_work = evaluate_model (sldemo_lct_work);
 
 scsm = sldemo_lct_work;

@@ -11,7 +11,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [2, 78, 696, 793]);
    scsm = set_diagram_name (scsm, "Gain_Ku_elemwise_vector");
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -33,7 +33,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag([1 2 3])"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -50,7 +50,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "[1,2,3]"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -66,7 +66,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -88,7 +88,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -110,7 +110,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(3)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -132,7 +132,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag([1 2 3])"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -149,7 +149,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -176,7 +176,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "[1,2,3]"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -192,7 +192,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag([1; 2; 3])"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -220,7 +220,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag5, "2"], [block_tag4, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [371, 225]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Note: The gain is specified\ndifferently here!"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -228,7 +228,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag11] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [60, 145]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Interpret vector\n parameters\nas 1-D is off here"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -241,9 +241,9 @@ Gain_Ku_elemwise_vector = set_final_time (Gain_Ku_elemwise_vector, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode45"; "auto" ];
 Gain_Ku_elemwise_vector = set_solver_parameters (Gain_Ku_elemwise_vector, tol);
 wks = ...
-      ["_final_simulation_time = 1"];
+   ["_final_simulation_time = 1"];
 Gain_Ku_elemwise_vector = set_model_workspace (Gain_Ku_elemwise_vector, wks);
 
-Gain_Ku_elemwise_vector = evaluate_model (Gain_Ku_elemwise_vector); // %scicos_context);
+Gain_Ku_elemwise_vector = evaluate_model (Gain_Ku_elemwise_vector);
 
 scsm = Gain_Ku_elemwise_vector;

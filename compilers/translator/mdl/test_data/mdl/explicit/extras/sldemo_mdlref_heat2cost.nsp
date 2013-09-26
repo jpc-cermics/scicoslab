@@ -11,7 +11,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [642, 499, 1179, 668]);
    scsm = set_diagram_name (scsm, "sldemo_mdlref_heat2cost");
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -27,7 +27,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("INTEGRAL_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"x0", "0"}];
        params.concatd[{"reinit", "0"}];
        params.concatd[{"satur", "0"}];
@@ -46,7 +46,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "1"}];
        params.concatd[{"ot", "1"}];
@@ -64,7 +64,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(cost)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -85,7 +85,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag2, "1"], [block_tag, "1"], [0, 0]);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [258, 37]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Copyright 1990-2010 The MathWorks, Inc."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -98,10 +98,10 @@ sldemo_mdlref_heat2cost = set_final_time (sldemo_mdlref_heat2cost, "2 * 24 * 60 
 tol = [ "1e-6"; "1e-3"; "auto"; "2 * 24 * 60 * 60"; "0"; "ode3"; "auto" ];
 sldemo_mdlref_heat2cost = set_solver_parameters (sldemo_mdlref_heat2cost, tol);
 wks = ...
-      ["DataTag0";
-      "_final_simulation_time = 2 * 24 * 60 * 60"];
+   ["DataTag0";
+    "_final_simulation_time = 2 * 24 * 60 * 60"];
 sldemo_mdlref_heat2cost = set_model_workspace (sldemo_mdlref_heat2cost, wks);
 
-sldemo_mdlref_heat2cost = evaluate_model (sldemo_mdlref_heat2cost); // %scicos_context);
+sldemo_mdlref_heat2cost = evaluate_model (sldemo_mdlref_heat2cost);
 
 scsm = sldemo_mdlref_heat2cost;

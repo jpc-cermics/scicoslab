@@ -16,16 +16,16 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "PreLookup");
    ctx = [...
          ["// BreakpointsData = ""exp(linspace(1,3,11))""";
-         "// SampleTime = ""-1""";
-         "// IndexSearchMethod = ""Binary search""";
-         "// BeginIndexSearchUsingPreviousIndexResult = ""0""";
-         "// OutputOnlyTheIndex = ""0""";
-         "// LockScale = ""0""";
-         "// UseLastBreakpoint = ""0""";
-         "// RndMeth = ""Floor"""]];
+          "// SampleTime = ""-1""";
+          "// IndexSearchMethod = ""Binary search""";
+          "// BeginIndexSearchUsingPreviousIndexResult = ""0""";
+          "// OutputOnlyTheIndex = ""0""";
+          "// LockScale = ""0""";
+          "// UseLastBreakpoint = ""0""";
+          "// RndMeth = ""Floor"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -34,14 +34,14 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag1] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 60]);
@@ -61,7 +61,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -77,7 +77,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "1"}];
@@ -100,20 +100,20 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "Interpolation_n-D");
    ctx = [...
          ["// ExtrapMethod = ""Clip""";
-         "// OutMax = ""[]""";
-         "// SampleTime = ""-1""";
-         "// Table = ""sin(linspace(0,pi/4,11))""";
-         "// InterpMethod = ""Linear""";
-         "// OutDataTypeStr = ""double""";
-         "// OutMin = ""[]""";
-         "// ValidIndexMayReachLast = ""0""";
-         "// NumberOfTableDimensions = ""1""";
-         "// LockScale = ""0""";
-         "// NumSelectionDims = ""0""";
-         "// RndMeth = ""Floor"""]];
+          "// OutMax = ""[]""";
+          "// SampleTime = ""-1""";
+          "// Table = ""sin(linspace(0,pi/4,11))""";
+          "// InterpMethod = ""Linear""";
+          "// OutDataTypeStr = ""double""";
+          "// OutMin = ""[]""";
+          "// ValidIndexMayReachLast = ""0""";
+          "// NumberOfTableDimensions = ""1""";
+          "// LockScale = ""0""";
+          "// NumSelectionDims = ""0""";
+          "// RndMeth = ""Floor"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -122,7 +122,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag3] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -131,7 +131,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag2] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -156,7 +156,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag2, "1"], [block_tag0, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [42, 31]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Copyright 2008-2010 The MathWorks, Inc."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -164,7 +164,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [138, 84]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "All the calculations are performed using double precision floating-point,\nbut the breakpoints and the table are stored as single precision floating-point data."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -172,7 +172,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [307, 310]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Saving Memory in Prelookup and Interpolation Blocks by Using Smaller Data"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -185,9 +185,9 @@ sldemo_interp_memory = set_final_time (sldemo_interp_memory, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_interp_memory = set_solver_parameters (sldemo_interp_memory, tol);
 wks = ...
-      ["_final_simulation_time = 10.0"];
+   ["_final_simulation_time = 10.0"];
 sldemo_interp_memory = set_model_workspace (sldemo_interp_memory, wks);
 
-sldemo_interp_memory = evaluate_model (sldemo_interp_memory); // %scicos_context);
+sldemo_interp_memory = evaluate_model (sldemo_interp_memory);
 
 scsm = sldemo_interp_memory;

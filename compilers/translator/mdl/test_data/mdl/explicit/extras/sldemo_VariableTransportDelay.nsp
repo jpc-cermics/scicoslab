@@ -16,18 +16,18 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "Sin");
    ctx = [...
          ["// Bias = ""2""";
-         "// VectorParams1D = ""1""";
-         "// SampleTime = ""0""";
-         "// TimeSource = ""Use external signal""";
-         "// Phase = ""0""";
-         "// Offset = ""0""";
-         "// Amplitude = ""2""";
-         "// Samples = ""10""";
-         "// SineType = ""Time based""";
-         "// Frequency = ""1"""]];
+          "// VectorParams1D = ""1""";
+          "// SampleTime = ""0""";
+          "// TimeSource = ""Use external signal""";
+          "// Phase = ""0""";
+          "// Offset = ""0""";
+          "// Amplitude = ""2""";
+          "// Samples = ""10""";
+          "// SineType = ""Time based""";
+          "// Frequency = ""1"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -36,7 +36,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -61,7 +61,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("INTEGRAL_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"x0", "0"}];
        params.concatd[{"reinit", "0"}];
        params.concatd[{"satur", "0"}];
@@ -81,33 +81,23 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   scsm0 = instantiate_diagram ();
-   blk0 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   blk = set_block_icon_text (blk, "simulink/Sources/Repeating\nSequence?");
+   scsm1 = instantiate_diagram ();
+   scsm1 = set_diagram_name (scsm1, "simulink/Sources/Repeating\nSequence");
+   ctx = [...
+         ["// rep_seq_y = ""[1 15 1]""";
+          "// rep_seq_t = ""[0 2 4]""";
+          "// LibraryVersion = ""1.257""";
+          "// SourceType = ""Repeating table"""]];
+   scsm1 = set_diagram_context (scsm1, ctx);
+   blk1 = instantiate_block ("OUT_f");
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
-   blk0 = set_block_parameters (blk0, params);
-   blk0 = set_block_size (blk0, [15, 10]);
-   blk0 = set_block_nin (blk0, 1);
-   blk0 = set_block_nout (blk0, 0);
-   blk0 = set_block_flip (blk0, 0);
-   blk0 = set_block_origin (blk0, [100, 0]);
-   [scsm0, block_tag2] = add_block (scsm0, blk0);
-   blk0 = instantiate_block ("CURVE_c");
-   params = cell(0,2);
-       params.concatd[{"Method", "1"}];
-       params.concatd[{"xx", "[0,2,4]"}];
-       params.concatd[{"yy", "[1,15,1]"}];
-       params.concatd[{"PeriodicOption", "y"}];
-       params.concatd[{"graf", "n"}];
-   blk0 = set_block_parameters (blk0, params);
-   blk0 = set_block_nin (blk0, 0);
-   blk0 = set_block_nout (blk0, 1);
-   blk0 = set_block_flip (blk0, 0);
-   blk0 = set_block_origin (blk0, [0, 0]);
-   [scsm0, block_tag3] = add_block (scsm0, blk0);
-   scsm0 = add_explicit_link (scsm0, [block_tag3, "1"], [block_tag2, "1"], []);
-   scsm0 = add_event_link (scsm0, [block_tag3, "1"], [block_tag3, "1"], []);
-   blk = fill_super_block (blk, scsm0);
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [450, 10]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag2] = add_block (scsm1, blk1);
+   blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 0);
@@ -126,18 +116,18 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "VariableTransportDelay");
    ctx = [...
          ["// MaximumDelay = ""1000""";
-         "// InitialOutput = ""0""";
-         "// VariableDelayType = ""Variable transport delay""";
-         "// ZeroDelay = ""0""";
-         "// AbsoluteTolerance = ""auto""";
-         "// PadeOrder = ""0""";
-         "// TransDelayFeedthrough = ""0""";
-         "// ContinuousStateAttributes = ""''''''''""";
-         "// FixedBuffer = ""0""";
-         "// MaximumPoints = ""102400"""]];
+          "// InitialOutput = ""0""";
+          "// VariableDelayType = ""Variable transport delay""";
+          "// ZeroDelay = ""0""";
+          "// AbsoluteTolerance = ""auto""";
+          "// PadeOrder = ""0""";
+          "// TransDelayFeedthrough = ""0""";
+          "// ContinuousStateAttributes = ""''''''''""";
+          "// FixedBuffer = ""0""";
+          "// MaximumPoints = ""102400"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -146,7 +136,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag4] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -155,7 +145,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag3] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -175,7 +165,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"sgn", "[ +1, -1 ]"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -200,7 +190,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "2"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -216,7 +206,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_block ("CMSCOPE");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2,-3]"}];
        params.concatd[{"clrs", "[ 1, 3, 5, 7, 9, 11, 13, 15 ]"}];
        params.concatd[{"win", "-1"}];
@@ -255,7 +245,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag7, "1"], [block_tag4, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [278, 348]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Vertical displacement of the wheels of a one dimensional car"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -263,7 +253,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [273, 23]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Copyright 1990-2010 The MathWorks, Inc."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -271,7 +261,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag10] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [397, 267]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Front wheel measured vertical displacement"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -279,7 +269,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag11] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [148, 279]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "x(t)"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -287,7 +277,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag12] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [176, 266]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Front wheel position"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -300,9 +290,9 @@ sldemo_VariableTransportDelay = set_final_time (sldemo_VariableTransportDelay, "
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "0.01" ];
 sldemo_VariableTransportDelay = set_solver_parameters (sldemo_VariableTransportDelay, tol);
 wks = ...
-      ["_final_simulation_time = 10.0"];
+   ["_final_simulation_time = 10.0"];
 sldemo_VariableTransportDelay = set_model_workspace (sldemo_VariableTransportDelay, wks);
 
-sldemo_VariableTransportDelay = evaluate_model (sldemo_VariableTransportDelay); // %scicos_context);
+sldemo_VariableTransportDelay = evaluate_model (sldemo_VariableTransportDelay);
 
 scsm = sldemo_VariableTransportDelay;

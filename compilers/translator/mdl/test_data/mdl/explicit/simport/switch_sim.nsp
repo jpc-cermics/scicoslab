@@ -16,7 +16,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("TOWS_c");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"nz", "%inf"}];
        params.concatd[{"varnam", "u"}];
        params.concatd[{"herit", "1"}];
@@ -34,7 +34,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -50,7 +50,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("PRODUCT");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"sgn", "[ +1, +1 ]"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -65,11 +65,50 @@ function scsm = subsystem_0 ()
    blk = set_block_size (blk, [30, 31]);
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
-   blk = instantiate_block ("TKSWITCH");
-   params = cell(0,2);
-       params.concatd[{"sw", "1 + 1"}];
-       params.concatd[{"act", "0"}];
-   blk = set_block_parameters (blk, params);
+   blk = instantiate_super_block ();
+   blk = set_block_icon_text (blk, "simulink/Signal\nRouting/Manual Switch?");
+   scsm1 = instantiate_diagram ();
+   scsm1 = set_diagram_name (scsm1, "simulink/Signal\nRouting/Manual Switch");
+   ctx = [...
+         ["// SystemSampleTime = ""-1""";
+          "// sw = ""1""";
+          "// ShowPortLabels = ""FromPortIcon""";
+          "// varsize = ""0""";
+          "// RTWMemSecDataConstants = ""Inherit from model""";
+          "// RTWMemSecFuncInitTerm = ""Inherit from model""";
+          "// action = ""0""";
+          "// RTWMemSecDataParameters = ""Inherit from model""";
+          "// RTWMemSecDataInternal = ""Inherit from model""";
+          "// SourceType = ""Manual Switch""";
+          "// FunctionWithSeparateData = ""0""";
+          "// RTWMemSecFuncExecute = ""Inherit from model"""]];
+   scsm1 = set_diagram_context (scsm1, ctx);
+   blk1 = instantiate_block ("IN_f");
+   params = cell (0, 2);
+       params.concatd[{"prt", "1"}];
+       params.concatd[{"otsz", "-1"}];
+       params.concatd[{"ot", "-1"}];
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [10, 10]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag4] = add_block (scsm1, blk1);
+   blk1 = instantiate_block ("IN_f");
+   params = cell (0, 2);
+       params.concatd[{"prt", "2"}];
+       params.concatd[{"otsz", "-1"}];
+       params.concatd[{"ot", "-1"}];
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [10, 60]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag3] = add_block (scsm1, blk1);
+   blk1 = instantiate_block ("OUT_f");
+   params = cell (0, 2);
+       params.concatd[{"prt", "1"}];
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [450, 10]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag5] = add_block (scsm1, blk1);
+   blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [1, 0, 0]);
    blk = set_block_nin (blk, 2);
@@ -83,7 +122,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("SWITCH2_s");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"ot", "-1"}];
        params.concatd[{"rule", "1"}];
        params.concatd[{"thra", "0"}];
@@ -107,7 +146,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("CSCOPE");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"clrs", "[ 1, 3, 5, 7, 9, 11, 13, 15 ]"}];
        params.concatd[{"win", "-1"}];
        params.concatd[{"wpos", "[43;219]"}];
@@ -144,7 +183,7 @@ function scsm = subsystem_0 ()
          ["// FunctionName = ""switching_controller"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -153,7 +192,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag8] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -173,7 +212,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("MUX");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "2"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -188,7 +227,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_block ("DEMUX");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"out", "2"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [0, 0, 0]);
@@ -213,7 +252,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag12] = add_block (scsm, blk);
    blk = instantiate_block ("MUX");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "2"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -228,7 +267,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag13] = add_block (scsm, blk);
    blk = instantiate_block ("CSCOPE");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"clrs", "[ 1, 3, 5, 7, 9, 11, 13, 15 ]"}];
        params.concatd[{"win", "-1"}];
        params.concatd[{"wpos", "[315;190]"}];
@@ -253,7 +292,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag14] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -276,7 +315,7 @@ function scsm = subsystem_0 ()
          ["// FunctionName = ""switching_system"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -285,7 +324,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag16] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -310,7 +349,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag17] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -326,7 +365,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag18] = add_block (scsm, blk);
    blk = instantiate_block ("TOWS_c");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"nz", "%inf"}];
        params.concatd[{"varnam", "xout"}];
        params.concatd[{"herit", "1"}];
@@ -344,7 +383,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag19] = add_block (scsm, blk);
    blk = instantiate_block ("HYSTHERESIS");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"high_lim", "eps"}];
        params.concatd[{"low_lim", "eps"}];
        params.concatd[{"out_high", "1"}];
@@ -390,7 +429,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag17, "2"], [block_tag10, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [381, 109]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "switch signal"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -398,7 +437,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag21] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [649, 108]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Double click on manual switch\nto enable/disable\nswitching controller\n\nLEAVE REST UNCHANGED"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -411,9 +450,9 @@ switch_sim = set_final_time (switch_sim, "400");
 tol = [ "auto"; "1e-3"; "auto"; "400"; "0"; "ode45"; ".013" ];
 switch_sim = set_solver_parameters (switch_sim, tol);
 wks = ...
-      ["_final_simulation_time = 400"];
+   ["_final_simulation_time = 400"];
 switch_sim = set_model_workspace (switch_sim, wks);
 
-switch_sim = evaluate_model (switch_sim); // %scicos_context);
+switch_sim = evaluate_model (switch_sim);
 
 scsm = switch_sim;

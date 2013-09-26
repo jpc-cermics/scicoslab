@@ -12,7 +12,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_name (scsm, "sldemo_tc_blocks");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [370, 430]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Full-Range 2 degrees Celsius Interpolated Thermocouple Tables\ncreated from ITS-90 Interpolating Polynomials"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -20,7 +20,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [370, 90]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Note: this model has data in its Model Workspace.\nBrowse/Edit the model workspace from the View / Model Explorer menu item.\n\nTo use these blocks, load data into the model workspace or base workspace:\n>> load sldemo_tc_blocks_data.mat"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -28,7 +28,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [368, 30]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Copyright 1990-2011 The MathWorks, Inc."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -41,10 +41,10 @@ sldemo_tc_blocks = set_final_time (sldemo_tc_blocks, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_tc_blocks = set_solver_parameters (sldemo_tc_blocks, tol);
 wks = ...
-      ["load(""sldemo_tc_blocks_data.mat"")";
-      "_final_simulation_time = 1"];
+   ["load(""sldemo_tc_blocks_data.mat"")";
+    "_final_simulation_time = 1"];
 sldemo_tc_blocks = set_model_workspace (sldemo_tc_blocks, wks);
 
-sldemo_tc_blocks = evaluate_model (sldemo_tc_blocks); // %scicos_context);
+sldemo_tc_blocks = evaluate_model (sldemo_tc_blocks);
 
 scsm = sldemo_tc_blocks;

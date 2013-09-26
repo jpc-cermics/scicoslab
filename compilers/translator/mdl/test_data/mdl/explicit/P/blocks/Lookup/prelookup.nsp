@@ -16,20 +16,20 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "PreLookup");
    ctx = [...
          ["// BreakpointsData = ""pre_Ltable""";
-         "// SampleTime = ""-1""";
-         "// OutDataTypeStr = ""uint32""";
-         "// ProcessOutOfRangeInput = ""Clip to range""";
-         "// ActionForOutOfRangeInput = ""None""";
-         "// IndexSearchMethod = ""Binary search""";
-         "// BeginIndexSearchUsingPreviousIndexResult = ""0""";
-         "// OutputOnlyTheIndex = ""0""";
-         "// Out2DataTypeStr = ""Inherit: Inherit via internal rule""";
-         "// LockScale = ""0""";
-         "// UseLastBreakpoint = ""0""";
-         "// RndMeth = ""Floor"""]];
+          "// SampleTime = ""-1""";
+          "// OutDataTypeStr = ""uint32""";
+          "// ProcessOutOfRangeInput = ""Clip to range""";
+          "// ActionForOutOfRangeInput = ""None""";
+          "// IndexSearchMethod = ""Binary search""";
+          "// BeginIndexSearchUsingPreviousIndexResult = ""0""";
+          "// OutputOnlyTheIndex = ""0""";
+          "// Out2DataTypeStr = ""Inherit: Inherit via internal rule""";
+          "// LockScale = ""0""";
+          "// UseLastBreakpoint = ""0""";
+          "// RndMeth = ""Floor"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -38,14 +38,14 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag1] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 60]);
@@ -65,7 +65,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -87,7 +87,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -109,7 +109,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "25"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -129,7 +129,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag, "1"], [block_tag0, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [183, 69]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Lookup table given by matlab variable: \nLtable [0 10 20 30 40 50]"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -142,9 +142,9 @@ prelookup = set_final_time (prelookup, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 prelookup = set_solver_parameters (prelookup, tol);
 wks = ...
-      ["_final_simulation_time = 10.0"];
+   ["_final_simulation_time = 10.0"];
 prelookup = set_model_workspace (prelookup, wks);
 
-prelookup = evaluate_model (prelookup); // %scicos_context);
+prelookup = evaluate_model (prelookup);
 
 scsm = prelookup;

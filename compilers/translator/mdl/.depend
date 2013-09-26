@@ -243,8 +243,9 @@
     ./parsing/mdl_to_tokens.cmi
 ./parsing/location_print.cmi : ./parsing/location.cmi
 ./parsing/mdl_ast.cmi : ./basics/path.cmi ./basics/name.cmi \
-    ./parsing/mdl_block_types.cmi ./basics/mdl_basics.cmi \
-    ./parsing/location.cmi ./basics/ident.cmi ./basics/binding.cmi
+    ./configuration/mdl_configuration.cmi ./parsing/mdl_block_types.cmi \
+    ./basics/mdl_basics.cmi ./parsing/location.cmi ./basics/ident.cmi \
+    ./basics/binding.cmi
 ./parsing/mdl_parser.cmi : ./parsing/mdl_block_types.cmi \
     ./parsing/mdl_ast.cmi
 ./parsing/mdl_to_ast.cmi : ./basics/path.cmi ./parsing/mdl_ast.cmi
@@ -254,14 +255,14 @@
 ./parsing/location_print.cmx : ./parsing/location.cmx \
     ./configuration/configuration.cmx ./parsing/location_print.cmi
 ./parsing/mdl_ast_print.cmo : ./basics/path_print.cmo \
-    ./basics/name_print.cmo ./parsing/mdl_block_types_print.cmo \
-    ./basics/mdl_basics_print.cmo ./parsing/mdl_ast.cmi \
-    ./parsing/location_print.cmi ./derive/lib_print.cmi \
+    ./basics/name_print.cmo ./configuration/mdl_configuration_print.cmo \
+    ./parsing/mdl_block_types_print.cmo ./basics/mdl_basics_print.cmo \
+    ./parsing/mdl_ast.cmi ./parsing/location_print.cmi ./derive/lib_print.cmi \
     ./basics/ident_print.cmo ./basics/binding_print.cmo
 ./parsing/mdl_ast_print.cmx : ./basics/path_print.cmx \
-    ./basics/name_print.cmx ./parsing/mdl_block_types_print.cmx \
-    ./basics/mdl_basics_print.cmx ./parsing/mdl_ast.cmi \
-    ./parsing/location_print.cmx ./derive/lib_print.cmx \
+    ./basics/name_print.cmx ./configuration/mdl_configuration_print.cmx \
+    ./parsing/mdl_block_types_print.cmx ./basics/mdl_basics_print.cmx \
+    ./parsing/mdl_ast.cmi ./parsing/location_print.cmx ./derive/lib_print.cmx \
     ./basics/ident_print.cmx ./basics/binding_print.cmx
 ./parsing/mdl_parser.cmo : ./configuration/say.cmi \
     ./parsing/mdl_parse_error.cmo ./parsing/mdl_block_types_print.cmo \
@@ -543,14 +544,14 @@
     ./translation/genr_utils.cmx ./translation/genr_block.cmx \
     ./configuration/configuration.cmx ./basics/binding.cmi \
     ./translation/mdl_translation.cmi
-./translation/model_to_code.cmo : ./configuration/say.cmi \
+./translation/model_to_code.cmo : ./configuration/say.cmi ./basics/path.cmi \
     ./translation/mdl_translation.cmi ./split/mdl_split.cmi \
     ./inheritance/mdl_implementation_explicit_ast.cmi ./dast/mdl_deep_ast.cmi \
     ./parsing/mdl_ast.cmi ./translation/instructions.cmi \
     ./translation/genr_utils.cmi ./translation/genr_block.cmi \
     ./configuration/configuration.cmi ./translation/concat_list.cmi \
     ./basics/binding.cmi ./translation/model_to_code.cmi
-./translation/model_to_code.cmx : ./configuration/say.cmx \
+./translation/model_to_code.cmx : ./configuration/say.cmx ./basics/path.cmx \
     ./translation/mdl_translation.cmx ./split/mdl_split.cmx \
     ./inheritance/mdl_implementation_explicit_ast.cmi ./dast/mdl_deep_ast.cmi \
     ./parsing/mdl_ast.cmi ./translation/instructions.cmi \
@@ -565,22 +566,22 @@
     ./translation/concat_list.cmx ./translation/mdl_to_code.cmi
 ./translation/code_to_scicoslab.cmo : ./configuration/say.cmi \
     ./dast/mdl_deep_ast.cmi ./parsing/mdl_ast.cmi \
-    ./matlab/translating/m_to_scicoslab.cmi ./translation/instructions.cmi \
+    ./matlab/translating/m_to_target.cmi ./translation/instructions.cmi \
     ./configuration/configuration.cmi ./translation/concat_list.cmi \
     ./translation/code_to_scicoslab.cmi
 ./translation/code_to_scicoslab.cmx : ./configuration/say.cmx \
     ./dast/mdl_deep_ast.cmi ./parsing/mdl_ast.cmi \
-    ./matlab/translating/m_to_scicoslab.cmx ./translation/instructions.cmi \
+    ./matlab/translating/m_to_target.cmx ./translation/instructions.cmi \
     ./configuration/configuration.cmx ./translation/concat_list.cmx \
     ./translation/code_to_scicoslab.cmi
 ./translation/code_to_nsp.cmo : ./configuration/say.cmi \
     ./dast/mdl_deep_ast.cmi ./parsing/mdl_ast.cmi \
-    ./matlab/translating/m_to_nsp.cmi ./translation/instructions.cmi \
+    ./matlab/translating/m_to_target.cmi ./translation/instructions.cmi \
     ./configuration/configuration.cmi ./translation/concat_list.cmi \
     ./translation/code_to_nsp.cmi
 ./translation/code_to_nsp.cmx : ./configuration/say.cmx \
     ./dast/mdl_deep_ast.cmi ./parsing/mdl_ast.cmi \
-    ./matlab/translating/m_to_nsp.cmx ./translation/instructions.cmi \
+    ./matlab/translating/m_to_target.cmx ./translation/instructions.cmi \
     ./configuration/configuration.cmx ./translation/concat_list.cmx \
     ./translation/code_to_nsp.cmi
 ./translation/code_to_hypermath.cmo : ./configuration/say.cmi \

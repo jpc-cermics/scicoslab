@@ -11,7 +11,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [640, 401, 1220, 661]);
    scsm = set_diagram_name (scsm, "sample");
    blk = instantiate_block ("SUMMATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"Datatype", "-1"}];
        params.concatd[{"sgn", "[ +1, +1 ]"}];
        params.concatd[{"satur", "0"}];
@@ -28,7 +28,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("TOWS_c");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"nz", "%inf"}];
        params.concatd[{"varnam", "t"}];
        params.concatd[{"herit", "1"}];
@@ -46,7 +46,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(3)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -63,7 +63,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -93,7 +93,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("CLR");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"num", "poly(mtlb_fliplr([1]), ""s"", ""coeff"")"}];
        params.concatd[{"den", "poly(mtlb_fliplr([1,1]), ""s"", ""coeff"")"}];
    blk = set_block_parameters (blk, params);
@@ -110,7 +110,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("TOWS_c");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"nz", "%inf"}];
        params.concatd[{"varnam", "y"}];
        params.concatd[{"herit", "1"}];
@@ -139,9 +139,9 @@ sample = set_final_time (sample, "5.0");
 tol = [ "auto"; "1e-3"; "auto"; "5.0"; "0"; "ode45"; "auto" ];
 sample = set_solver_parameters (sample, tol);
 wks = ...
-      ["_final_simulation_time = 5.0"];
+   ["_final_simulation_time = 5.0"];
 sample = set_model_workspace (sample, wks);
 
-sample = evaluate_model (sample); // %scicos_context);
+sample = evaluate_model (sample);
 
 scsm = sample;

@@ -11,7 +11,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [6, 91, 660, 616]);
    scsm = set_diagram_name (scsm, "Gain_Kum_scalar");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "3"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -28,7 +28,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -50,7 +50,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "3"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -69,7 +69,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag1, "1"], [block_tag, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [244, 231]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Multiplying a scalar with vector or matrix is \nnot allowed in the Gain block (although it is allowed in Matlab)! "}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -82,9 +82,9 @@ Gain_Kum_scalar = set_final_time (Gain_Kum_scalar, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode45"; "auto" ];
 Gain_Kum_scalar = set_solver_parameters (Gain_Kum_scalar, tol);
 wks = ...
-      ["_final_simulation_time = 1"];
+   ["_final_simulation_time = 1"];
 Gain_Kum_scalar = set_model_workspace (Gain_Kum_scalar, wks);
 
-Gain_Kum_scalar = evaluate_model (Gain_Kum_scalar); // %scicos_context);
+Gain_Kum_scalar = evaluate_model (Gain_Kum_scalar);
 
 scsm = Gain_Kum_scalar;

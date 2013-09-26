@@ -11,7 +11,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [163, 145, 874, 527]);
    scsm = set_diagram_name (scsm, "Foucault_Pendulum");
    blk = instantiate_block ("SUMMATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"Datatype", "-1"}];
        params.concatd[{"sgn", "[ -1, -1 ]"}];
        params.concatd[{"satur", "0"}];
@@ -28,7 +28,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 270);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("INTEGRAL_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"x0", "0"}];
        params.concatd[{"reinit", "0"}];
        params.concatd[{"satur", "0"}];
@@ -48,7 +48,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("INTEGRAL_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"x0", "0"}];
        params.concatd[{"reinit", "0"}];
        params.concatd[{"satur", "0"}];
@@ -73,7 +73,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("INTEGRAL_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"x0", "1"}];
        params.concatd[{"reinit", "0"}];
        params.concatd[{"satur", "0"}];
@@ -93,7 +93,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(OmegaP^2)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -110,7 +110,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(2*OmegaE*sin(Lat))"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -132,7 +132,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_block ("INTEGRAL_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"x0", "0"}];
        params.concatd[{"reinit", "0"}];
        params.concatd[{"satur", "0"}];
@@ -162,7 +162,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_block ("SUMMATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"Datatype", "-1"}];
        params.concatd[{"sgn", "[ -1, +1 ]"}];
        params.concatd[{"satur", "0"}];
@@ -179,7 +179,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag10] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(OmegaP^2)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -196,7 +196,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag11] = add_block (scsm, blk);
    blk = instantiate_block ("CMSCOPE");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"clrs", "[ 1, 3, 5, 7, 9, 11, 13, 15 ]"}];
        params.concatd[{"win", "-1"}];
@@ -222,7 +222,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag12] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(2*OmegaE*sin(Lat))"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -258,7 +258,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag2, "2"], [block_tag4, "1"], [0, 55]);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [528, 343]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Foucault Pendulum Dynamics"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -266,7 +266,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag14] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [510, -76]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "\nd^2x/dt^2 = 2 \Omega dy/dt - (2 \pi f_p)^2 x\n\nd^2y/dt^2 = -2 \Omega dx/dt - (2 \pi f_p)^2 y\n                               ..."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -279,13 +279,13 @@ Foucault_Pendulum = set_final_time (Foucault_Pendulum, "Tstop");
 tol = [ "auto"; "1e-3"; "auto"; "Tstop"; "0"; "ode45"; "2400" ];
 Foucault_Pendulum = set_solver_parameters (Foucault_Pendulum, tol);
 wks = ...
-      ["_final_simulation_time = Tstop";
-      "OmegaE = 7.2722e-05";
-	"OmegaP = 2 * %pi / 60";
-	"Lat = %pi / 4";
-	"Tstop = 2 * %pi / (OmegaE * sin(Lat))"];
+   ["_final_simulation_time = Tstop";
+    "OmegaE = 7.2722e-05";
+    "OmegaP = 2 * %pi / 60";
+    "Lat = %pi / 4";
+    "Tstop = 2 * %pi / (OmegaE * sin(Lat))"];
 Foucault_Pendulum = set_model_workspace (Foucault_Pendulum, wks);
 
-Foucault_Pendulum = evaluate_model (Foucault_Pendulum); // %scicos_context);
+Foucault_Pendulum = evaluate_model (Foucault_Pendulum);
 
 scsm = Foucault_Pendulum;

@@ -16,10 +16,10 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "M-S-Function");
    ctx = [...
          ["// Parameters = ""t1,t2""";
-         "// FunctionName = ""msfcn_frame_filt"""]];
+          "// FunctionName = ""msfcn_frame_filt"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -28,7 +28,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -53,10 +53,10 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "M-S-Function");
    ctx = [...
          ["// Parameters = ""Amplitude,nSample,Period,sampleTime""";
-         "// FunctionName = ""msfcn_frame_gen"""]];
+          "// FunctionName = ""msfcn_frame_gen"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -81,15 +81,15 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "SignalToWorkspace");
    ctx = [...
          ["// Save2DMode = ""2-D array (concatenate along first dimension)""";
-         "// FixptAsFi = ""0""";
-         "// SaveFormat = ""Structure""";
-         "// MaxDataPoints = ""inf""";
-         "// Decimation = ""1""";
-         "// VariableName = ""simout""";
-         "// NumInputs = ""1"""]];
+          "// FixptAsFi = ""0""";
+          "// SaveFormat = ""Structure""";
+          "// MaxDataPoints = ""inf""";
+          "// Decimation = ""1""";
+          "// VariableName = ""simout""";
+          "// NumInputs = ""1"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -114,7 +114,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag, "1"], [block_tag1, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [287, 200]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Copyright 2009-2010 The MathWorks, Inc."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -127,9 +127,9 @@ sldemo_msfcn_frame = set_final_time (sldemo_msfcn_frame, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_msfcn_frame = set_solver_parameters (sldemo_msfcn_frame, tol);
 wks = ...
-      ["_final_simulation_time = 20"];
+   ["_final_simulation_time = 20"];
 sldemo_msfcn_frame = set_model_workspace (sldemo_msfcn_frame, wks);
 
-sldemo_msfcn_frame = evaluate_model (sldemo_msfcn_frame); // %scicos_context);
+sldemo_msfcn_frame = evaluate_model (sldemo_msfcn_frame);
 
 scsm = sldemo_msfcn_frame;

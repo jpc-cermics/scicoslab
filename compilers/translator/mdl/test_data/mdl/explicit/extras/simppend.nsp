@@ -16,10 +16,10 @@ function scsm = subsystem_1 ()
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = [...
          ["// Parameters = ""ts""";
-         "// FunctionName = ""pndanim1"""]];
+          "// FunctionName = ""pndanim1"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -41,7 +41,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -71,7 +71,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [62, 109, 553, 484]);
    scsm = set_diagram_name (scsm, "simppend");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(.05)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -88,7 +88,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("INTEGRAL_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"x0", "45"}];
        params.concatd[{"reinit", "0"}];
        params.concatd[{"satur", "0"}];
@@ -108,7 +108,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(0.25)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -125,7 +125,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("INTEGRAL_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"x0", "0"}];
        params.concatd[{"reinit", "0"}];
        params.concatd[{"satur", "0"}];
@@ -145,7 +145,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "0"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -173,7 +173,7 @@ function scsm = subsystem_0 ()
    blk = set_block_size (blk, [35, 36]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_1 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"ts", "0.05", "Sample time:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -184,7 +184,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("SUMMATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"Datatype", "-1"}];
        params.concatd[{"sgn", "[ +1, -1, -1 ]"}];
        params.concatd[{"satur", "1"}];
@@ -201,7 +201,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_block ("EXPRESSION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"%nin", "1"}];
        params.concatd[{"%exx", "9.8 * sin (u1)"}];
        params.concatd[{"%usenz", "0"}];
@@ -219,7 +219,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_block ("MUX");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "2"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -240,7 +240,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_block ("GEN_SQR");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"Amin", "-abs(1)"}];
        params.concatd[{"Amax", "abs(1)"}];
        params.concatd[{"rule", "(1 >= 0) + 2 * (1 < 0)"}];
@@ -273,7 +273,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag6, "1"], [block_tag2, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [157, 98]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Simple Pendulum System\n(Double click on the ""?"" for more info)"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -281,7 +281,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag11] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [156, 58]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "To start and stop the simulation, use the ""Start/Stop""\nselection in the ""Simulation"" pull-down menu"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -289,7 +289,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag12] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [245, 20]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Copyright 2004-2010 The MathWorks, Inc."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -302,9 +302,9 @@ simppend = set_final_time (simppend, "10000");
 tol = [ "1e-6"; "1e-3"; "auto"; "10000"; "0"; "ode45"; ".1" ];
 simppend = set_solver_parameters (simppend, tol);
 wks = ...
-      ["_final_simulation_time = 10000"];
+   ["_final_simulation_time = 10000"];
 simppend = set_model_workspace (simppend, wks);
 
-simppend = evaluate_model (simppend); // %scicos_context);
+simppend = evaluate_model (simppend);
 
 scsm = simppend;

@@ -16,10 +16,10 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "M-S-Function");
    ctx = [...
          ["// Parameters = ""121,''''Clean Source Image''''""";
-         "// FunctionName = ""mlplaymovie"""]];
+          "// FunctionName = ""mlplaymovie"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -45,10 +45,10 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "M-S-Function");
    ctx = [...
          ["// Parameters = ""3""";
-         "// FunctionName = ""mlsobelfilt"""]];
+          "// FunctionName = ""mlsobelfilt"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -57,7 +57,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag0] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -87,10 +87,10 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "M-S-Function");
    ctx = [...
          ["// Parameters = ""122,''''Detected Edges''''""";
-         "// FunctionName = ""mlplaymovie"""]];
+          "// FunctionName = ""mlplaymovie"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -116,10 +116,10 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "M-S-Function");
    ctx = [...
          ["// Parameters = ""''''sldemoMovie''''""";
-         "// FunctionName = ""mlloadmovie"""]];
+          "// FunctionName = ""mlloadmovie"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -144,7 +144,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag1, "2"], [block_tag, "1"], [0, 80]);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [408, 427]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Level-2 MATLAB file S-function Demo:\nImage Edge Detection using Sobel Filter"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -152,7 +152,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [699, 329]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "                                           \n\n\n\n\n\n\n\n\n\n\n\n\n\n"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -160,7 +160,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [704, 219]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Play Movie"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -168,7 +168,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [465, 62]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Copyright 2004-2010 The MathWorks, Inc."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -181,9 +181,9 @@ sldemo_msfcn_edge_detect = set_final_time (sldemo_msfcn_edge_detect, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode45"; "auto" ];
 sldemo_msfcn_edge_detect = set_solver_parameters (sldemo_msfcn_edge_detect, tol);
 wks = ...
-      ["_final_simulation_time = %inf"];
+   ["_final_simulation_time = %inf"];
 sldemo_msfcn_edge_detect = set_model_workspace (sldemo_msfcn_edge_detect, wks);
 
-sldemo_msfcn_edge_detect = evaluate_model (sldemo_msfcn_edge_detect); // %scicos_context);
+sldemo_msfcn_edge_detect = evaluate_model (sldemo_msfcn_edge_detect);
 
 scsm = sldemo_msfcn_edge_detect;

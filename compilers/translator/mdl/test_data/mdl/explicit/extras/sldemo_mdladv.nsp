@@ -11,7 +11,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [198, 331, 666, 877]);
    scsm = set_diagram_name (scsm, "sldemo_mdladv");
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -27,7 +27,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(4)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -49,7 +49,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(4)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -66,7 +66,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "3"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -82,7 +82,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "8"}];
@@ -100,7 +100,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "8"}];
@@ -118,7 +118,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(4)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -142,7 +142,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag0, "1"], [block_tag, "1"], [0, 0]);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [233, 529]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Model Advisor "}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -150,7 +150,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [231, 20]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Copyright 1990-2010 The MathWorks, Inc."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -158,7 +158,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [74, 220]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Interactive Use"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -166,7 +166,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [291, 220]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Programmatic Use"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -179,9 +179,9 @@ sldemo_mdladv = set_final_time (sldemo_mdladv, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "VariableStepDiscrete"; "auto" ];
 sldemo_mdladv = set_solver_parameters (sldemo_mdladv, tol);
 wks = ...
-      ["_final_simulation_time = 10.0"];
+   ["_final_simulation_time = 10.0"];
 sldemo_mdladv = set_model_workspace (sldemo_mdladv, wks);
 
-sldemo_mdladv = evaluate_model (sldemo_mdladv); // %scicos_context);
+sldemo_mdladv = evaluate_model (sldemo_mdladv);
 
 scsm = sldemo_mdladv;

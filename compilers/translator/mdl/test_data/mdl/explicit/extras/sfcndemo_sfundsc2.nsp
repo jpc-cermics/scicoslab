@@ -11,7 +11,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [183, 301, 630, 526]);
    scsm = set_diagram_name (scsm, "sfcndemo_sfundsc2");
    blk = instantiate_block ("GENSIN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"M", "2"}];
        params.concatd[{"F", "1"}];
        params.concatd[{"P", "0"}];
@@ -34,7 +34,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("CMSCOPE");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"clrs", "[ 1, 3, 5, 7, 9, 11, 13, 15 ]"}];
        params.concatd[{"win", "-1"}];
@@ -67,7 +67,7 @@ function scsm = subsystem_0 ()
          ["// FunctionName = ""sfundsc2"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -76,7 +76,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag2] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -101,7 +101,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag2, "1"], [block_tag1, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [84, 114]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Note: Change the sample time\nin Sine Wave block"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -109,7 +109,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [221, 29]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Copyright 1990-2011 The MathWorks, Inc."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -122,9 +122,9 @@ sfcndemo_sfundsc2 = set_final_time (sfcndemo_sfundsc2, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "0.05" ];
 sfcndemo_sfundsc2 = set_solver_parameters (sfcndemo_sfundsc2, tol);
 wks = ...
-      ["_final_simulation_time = 10.0"];
+   ["_final_simulation_time = 10.0"];
 sfcndemo_sfundsc2 = set_model_workspace (sfcndemo_sfundsc2, wks);
 
-sfcndemo_sfundsc2 = evaluate_model (sfcndemo_sfundsc2); // %scicos_context);
+sfcndemo_sfundsc2 = evaluate_model (sfcndemo_sfundsc2);
 
 scsm = sfcndemo_sfundsc2;

@@ -11,24 +11,25 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [491, 573, 1071, 866]);
    scsm = set_diagram_name (scsm, "BP_Filter_Design_Tool");
    blk = instantiate_super_block ();
-   blk = set_block_icon_text (blk, "Digital Filter Design?");
+   blk = set_block_icon_text (blk, "dsparch4/Digital\nFilter Design?");
    scsm1 = instantiate_diagram ();
-   scsm1 = set_diagram_name (scsm1, "Digital Filter Design");
+   scsm1 = set_diagram_name (scsm1, "dsparch4/Digital\nFilter Design");
    ctx = [...
          ["// SystemSampleTime = ""-1""";
-         "// ShowPortLabels = ""FromPortIcon""";
-         "// RTWMemSecDataConstants = ""Inherit from model""";
-         "// UserDataPersistent = ""1""";
-         "// RTWMemSecFuncInitTerm = ""Inherit from model""";
-         "// RTWMemSecDataParameters = ""Inherit from model""";
-         "// RTWMemSecDataInternal = ""Inherit from model""";
-         "// mwdsp_browser_bugfix_var = ""0""";
-         "// FunctionWithSeparateData = ""0""";
-         "// RTWMemSecFuncExecute = ""Inherit from model""";
-         "// UserData = ""DataTag0"""]];
+          "// ShowPortLabels = ""FromPortIcon""";
+          "// RTWMemSecDataConstants = ""Inherit from model""";
+          "// UserDataPersistent = ""1""";
+          "// RTWMemSecFuncInitTerm = ""Inherit from model""";
+          "// RTWMemSecDataParameters = ""Inherit from model""";
+          "// RTWMemSecDataInternal = ""Inherit from model""";
+          "// mwdsp_browser_bugfix_var = ""0""";
+          "// SourceType = ""Digital Filter Design""";
+          "// FunctionWithSeparateData = ""0""";
+          "// RTWMemSecFuncExecute = ""Inherit from model""";
+          "// UserData = ""DataTag0"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -37,7 +38,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -58,7 +59,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [273, 238]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Band Pass Filter Design Tool in the\nSignal Processing Blockset"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -71,9 +72,9 @@ BP_Filter_Design_Tool = set_final_time (BP_Filter_Design_Tool, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 BP_Filter_Design_Tool = set_solver_parameters (BP_Filter_Design_Tool, tol);
 wks = ...
-      ["_final_simulation_time = 10.0"];
+   ["_final_simulation_time = 10.0"];
 BP_Filter_Design_Tool = set_model_workspace (BP_Filter_Design_Tool, wks);
 
-BP_Filter_Design_Tool = evaluate_model (BP_Filter_Design_Tool); // %scicos_context);
+BP_Filter_Design_Tool = evaluate_model (BP_Filter_Design_Tool);
 
 scsm = BP_Filter_Design_Tool;

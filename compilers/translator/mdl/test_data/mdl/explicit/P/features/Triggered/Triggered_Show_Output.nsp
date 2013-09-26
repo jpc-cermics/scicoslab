@@ -11,7 +11,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_location (scsm, [134, 500, 595, 637]);
    scsm = set_diagram_name (scsm, "SYS_TRIGGERED");
    blk = instantiate_block ("SUMMATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"Datatype", "-1"}];
        params.concatd[{"sgn", "[ +1, +1 ]"}];
        params.concatd[{"satur", "0"}];
@@ -28,7 +28,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -44,7 +44,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "1"}];
        params.concatd[{"ot", "1"}];
@@ -67,15 +67,15 @@ function scsm = subsystem_1 ()
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = [...
          ["// ZeroCross = ""1""";
-         "// SampleTime = ""1""";
-         "// OutputDataType = ""auto""";
-         "// StatesWhenEnabling = ""held""";
-         "// TriggerType = ""rising""";
-         "// SampleTimeType = ""triggered""";
-         "// ShowOutputPort = ""1"""]];
+          "// SampleTime = ""1""";
+          "// OutputDataType = ""auto""";
+          "// StatesWhenEnabling = ""held""";
+          "// TriggerType = ""rising""";
+          "// SampleTimeType = ""triggered""";
+          "// ShowOutputPort = ""1"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -109,7 +109,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [134, 221, 592, 397]);
    scsm = set_diagram_name (scsm, "Triggered_Show_Output");
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -140,7 +140,7 @@ function scsm = subsystem_0 ()
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
        params.concatd[{"otsz", "1"}];
        params.concatd[{"ot", "1"}];
@@ -158,7 +158,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "1"}];
        params.concatd[{"ot", "1"}];
@@ -185,9 +185,9 @@ Triggered_Show_Output = set_final_time (Triggered_Show_Output, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode4"; "auto" ];
 Triggered_Show_Output = set_solver_parameters (Triggered_Show_Output, tol);
 wks = ...
-      ["_final_simulation_time = 10.0"];
+   ["_final_simulation_time = 10.0"];
 Triggered_Show_Output = set_model_workspace (Triggered_Show_Output, wks);
 
-Triggered_Show_Output = evaluate_model (Triggered_Show_Output); // %scicos_context);
+Triggered_Show_Output = evaluate_model (Triggered_Show_Output);
 
 scsm = Triggered_Show_Output;

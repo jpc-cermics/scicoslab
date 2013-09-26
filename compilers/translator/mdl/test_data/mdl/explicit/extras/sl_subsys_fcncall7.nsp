@@ -11,7 +11,7 @@ function scsm = subsystem_2 ()
    scsm = set_diagram_location (scsm, [476, 242, 925, 484]);
    scsm = set_diagram_name (scsm, "reset");
    blk = instantiate_block ("SUMMATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"Datatype", "-1"}];
        params.concatd[{"sgn", "[ +1, +1 ]"}];
        params.concatd[{"satur", "1"}];
@@ -28,7 +28,7 @@ function scsm = subsystem_2 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("DOLLAR_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"a", "20"}];
        params.concatd[{"inh", "1"}];
    blk = set_block_parameters (blk, params);
@@ -50,7 +50,7 @@ function scsm = subsystem_2 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -66,7 +66,7 @@ function scsm = subsystem_2 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -88,7 +88,7 @@ function scsm = subsystem_2 ()
    scsm = add_explicit_link (scsm, [block_tag3, "1"], [block_tag, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [317, 205]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "The TriggerPort block \nspecifies that the value\nof the states be reset\nupon enable"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -96,7 +96,7 @@ function scsm = subsystem_2 ()
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [387, 87]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "The OutPort block\nspecifies that the value\nof the output be reset\nto its initial value (1.0)\nupon disable"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -104,7 +104,7 @@ function scsm = subsystem_2 ()
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [212, 32]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "The initial value of the state of the delay is 20"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -135,7 +135,7 @@ function scsm = subsystem_3 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("DEMUX");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"out", "2"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -158,7 +158,7 @@ function scsm = subsystem_3 ()
          ["// FunctionName = ""sf_sfun"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -167,7 +167,7 @@ function scsm = subsystem_3 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag1] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -187,7 +187,7 @@ function scsm = subsystem_3 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -203,7 +203,7 @@ function scsm = subsystem_3 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -234,7 +234,7 @@ function scsm = subsystem_4 ()
    scsm = set_diagram_location (scsm, [19, 242, 468, 484]);
    scsm = set_diagram_name (scsm, "hold");
    blk = instantiate_block ("SUMMATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"Datatype", "-1"}];
        params.concatd[{"sgn", "[ +1, +1 ]"}];
        params.concatd[{"satur", "1"}];
@@ -251,7 +251,7 @@ function scsm = subsystem_4 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("DOLLAR_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"a", "20"}];
        params.concatd[{"inh", "1"}];
    blk = set_block_parameters (blk, params);
@@ -273,7 +273,7 @@ function scsm = subsystem_4 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -289,7 +289,7 @@ function scsm = subsystem_4 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -311,7 +311,7 @@ function scsm = subsystem_4 ()
    scsm = add_explicit_link (scsm, [block_tag1, "2"], [block_tag0, "1"], [0, -40]);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [212, 32]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "The initial value of the state of the delay is 20"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -319,7 +319,7 @@ function scsm = subsystem_4 ()
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [387, 87]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "The OutPort block\nspecifies that the value\nof the output be held\nupon disable"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -327,7 +327,7 @@ function scsm = subsystem_4 ()
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [317, 205]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "The TriggerPort block \nspecifies that the value\nof the states be held\nupon enable"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -345,7 +345,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_location (scsm, [205, 517, 717, 759]);
    scsm = set_diagram_name (scsm, "Enable Subsystem");
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -376,7 +376,7 @@ function scsm = subsystem_1 ()
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -437,7 +437,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [158, 240, 885, 635]);
    scsm = set_diagram_name (scsm, "sl_subsys_fcncall7");
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -452,7 +452,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -472,16 +472,16 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "DiscretePulseGenerator");
    ctx = [...
          ["// VectorParams1D = ""1""";
-         "// SampleTime = ""0.1""";
-         "// TimeSource = ""Use simulation time""";
-         "// PulseType = ""Sample based""";
-         "// PhaseDelay = ""0""";
-         "// PulseWidth = ""10""";
-         "// Amplitude = ""1""";
-         "// Period = ""20"""]];
+          "// SampleTime = ""0.1""";
+          "// TimeSource = ""Use simulation time""";
+          "// PulseType = ""Sample based""";
+          "// PhaseDelay = ""0""";
+          "// PulseWidth = ""10""";
+          "// Amplitude = ""1""";
+          "// Period = ""20"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -520,7 +520,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag2, "1"], [block_tag0, "1"], [0, 0]);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [65, 301]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Enabled subsystem containing function-call subsystems that specify \nstate and output reset behavior\n\nThe enabled subsystem below contains two function-call subsystems.  \nThe left function-call subsystem is configured to hold the value \nof its states upon enable, and to hold the value of its output upon \ndisable.  The right function-call subsystem is configured to reset \nthe value of its states upon enable, and to reset the value of its\noutput upon disable."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -528,7 +528,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [333, 23]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Copyright 1990-2011 The MathWorks, Inc."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -541,9 +541,9 @@ sl_subsys_fcncall7 = set_final_time (sl_subsys_fcncall7, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sl_subsys_fcncall7 = set_solver_parameters (sl_subsys_fcncall7, tol);
 wks = ...
-      ["_final_simulation_time = 10.0"];
+   ["_final_simulation_time = 10.0"];
 sl_subsys_fcncall7 = set_model_workspace (sl_subsys_fcncall7, wks);
 
-sl_subsys_fcncall7 = evaluate_model (sl_subsys_fcncall7); // %scicos_context);
+sl_subsys_fcncall7 = evaluate_model (sl_subsys_fcncall7);
 
 scsm = sl_subsys_fcncall7;

@@ -11,7 +11,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [250, 575, 766, 821]);
    scsm = set_diagram_name (scsm, "Selector1D");
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -33,7 +33,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "[1;2;3;4]"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -54,15 +54,15 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "Selector");
    ctx = [...
          ["// SampleTime = ""-1""";
-         "// IndexMode = ""One-based""";
-         "// OutputSizes = ""1""";
-         "// InputPortWidth = ""4""";
-         "// NumberOfDimensions = ""1""";
-         "// IndexOptions = ""Index vector (dialog)""";
-         "// Indices = ""[3 1]"""]];
+          "// IndexMode = ""One-based""";
+          "// OutputSizes = ""1""";
+          "// InputPortWidth = ""4""";
+          "// NumberOfDimensions = ""1""";
+          "// IndexOptions = ""Index vector (dialog)""";
+          "// Indices = ""[3 1]"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -71,7 +71,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag1] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -94,7 +94,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag0, "1"], [block_tag1, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [223, 70]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Index vector (dialog) : [3 1]"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -102,7 +102,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [215, 86]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Index mode: One-based"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -110,7 +110,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [255, 103]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Number of input dimensions: 1                 "}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -118,7 +118,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [200, 50]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Input port size: 4"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -131,9 +131,9 @@ Selector1D = set_final_time (Selector1D, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 Selector1D = set_solver_parameters (Selector1D, tol);
 wks = ...
-      ["_final_simulation_time = 10.0"];
+   ["_final_simulation_time = 10.0"];
 Selector1D = set_model_workspace (Selector1D, wks);
 
-Selector1D = evaluate_model (Selector1D); // %scicos_context);
+Selector1D = evaluate_model (Selector1D);
 
 scsm = Selector1D;

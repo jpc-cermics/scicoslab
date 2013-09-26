@@ -11,7 +11,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [92, 222, 817, 645]);
    scsm = set_diagram_name (scsm, "lookup");
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -33,7 +33,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("LOOKUP_c");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"Method", "1"}];
        params.concatd[{"xx", "Xdata"}];
        params.concatd[{"yy", "Ydata"}];
@@ -53,7 +53,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "15"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -72,7 +72,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag1, "1"], [block_tag0, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [136, 245]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Vector of input values: Xdata = [0 10 20 30]"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -80,7 +80,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [111, 228]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Table data: Ydata =  [0 1 2 3]     "}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -88,7 +88,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [117, 189]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Interpolation-Use End Values"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -96,7 +96,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [99, 263]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Matlab variables:       "}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -109,9 +109,9 @@ lookup = set_final_time (lookup, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode3"; "auto" ];
 lookup = set_solver_parameters (lookup, tol);
 wks = ...
-      ["_final_simulation_time = 10.0"];
+   ["_final_simulation_time = 10.0"];
 lookup = set_model_workspace (lookup, wks);
 
-lookup = evaluate_model (lookup); // %scicos_context);
+lookup = evaluate_model (lookup);
 
 scsm = lookup;

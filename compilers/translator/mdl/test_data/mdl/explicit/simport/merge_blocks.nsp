@@ -12,7 +12,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_name (scsm, "merge_blocks");
    blk = instantiate_block ("NRMSOM_f");
    blk = set_block_nin (blk, 2);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"nin", "2"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -34,9 +34,9 @@ merge_blocks = set_final_time (merge_blocks, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 merge_blocks = set_solver_parameters (merge_blocks, tol);
 wks = ...
-      ["_final_simulation_time = 10.0"];
+   ["_final_simulation_time = 10.0"];
 merge_blocks = set_model_workspace (merge_blocks, wks);
 
-merge_blocks = evaluate_model (merge_blocks); // %scicos_context);
+merge_blocks = evaluate_model (merge_blocks);
 
 scsm = merge_blocks;

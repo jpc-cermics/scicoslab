@@ -16,22 +16,22 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "Interpolation_n-D");
    ctx = [...
          ["// RangeErrorMode = ""None""";
-         "// ExtrapMethod = ""Linear""";
-         "// OutMax = ""[]""";
-         "// SampleTime = ""-1""";
-         "// Table = ""Ltable""";
-         "// InterpMethod = ""Linear""";
-         "// OutDataTypeStr = ""Inherit: Inherit from table data""";
-         "// CheckIndexInCode = ""1""";
-         "// OutMin = ""[]""";
-         "// ValidIndexMayReachLast = ""0""";
-         "// LockScale = ""0""";
-         "// NumberOfTableDimensions = ""2""";
-         "// NumSelectionDims = ""0""";
-         "// RndMeth = ""Floor"""]];
+          "// ExtrapMethod = ""Linear""";
+          "// OutMax = ""[]""";
+          "// SampleTime = ""-1""";
+          "// Table = ""Ltable""";
+          "// InterpMethod = ""Linear""";
+          "// OutDataTypeStr = ""Inherit: Inherit from table data""";
+          "// CheckIndexInCode = ""1""";
+          "// OutMin = ""[]""";
+          "// ValidIndexMayReachLast = ""0""";
+          "// LockScale = ""0""";
+          "// NumberOfTableDimensions = ""2""";
+          "// NumSelectionDims = ""0""";
+          "// RndMeth = ""Floor"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -40,7 +40,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag2] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -49,7 +49,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag1] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "3"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -58,7 +58,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag0] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "4"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -67,7 +67,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -87,7 +87,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "0.5"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -103,7 +103,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -119,7 +119,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -135,7 +135,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "0.5"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -151,7 +151,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -179,7 +179,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag2, "1"], [block_tag, "1"], [75, 0; 0, -30]);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [236, 66]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Table data: [1:3]'' * [1:3]"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -192,9 +192,9 @@ Interpolation1 = set_final_time (Interpolation1, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 Interpolation1 = set_solver_parameters (Interpolation1, tol);
 wks = ...
-      ["_final_simulation_time = 10.0"];
+   ["_final_simulation_time = 10.0"];
 Interpolation1 = set_model_workspace (Interpolation1, wks);
 
-Interpolation1 = evaluate_model (Interpolation1); // %scicos_context);
+Interpolation1 = evaluate_model (Interpolation1);
 
 scsm = Interpolation1;

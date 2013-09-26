@@ -11,7 +11,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [484, 93, 1020, 382]);
    scsm = set_diagram_name (scsm, "Linear_system");
    blk = instantiate_block ("STEP_FUNC");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"tim", "0"}];
        params.concatd[{"be", "0"}];
        params.concatd[{"af", "100"}];
@@ -29,7 +29,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("CLSS");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"A", "[0,1;-2,-0.5]"}];
        params.concatd[{"B", "[0;2]"}];
        params.concatd[{"C", "[1,0]"}];
@@ -49,7 +49,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("STEP_FUNC");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"tim", "0.01"}];
        params.concatd[{"be", "0"}];
        params.concatd[{"af", "100"}];
@@ -67,7 +67,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("CSCOPE");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"clrs", "[ 1, 3, 5, 7, 9, 11, 13, 15 ]"}];
        params.concatd[{"win", "-1"}];
        params.concatd[{"wpos", "[188;390]"}];
@@ -92,7 +92,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("SUMMATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"Datatype", "-1"}];
        params.concatd[{"sgn", "[ +1, -1 ]"}];
        params.concatd[{"satur", "0"}];
@@ -120,9 +120,9 @@ Linear_system = set_final_time (Linear_system, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 Linear_system = set_solver_parameters (Linear_system, tol);
 wks = ...
-      ["_final_simulation_time = 10.0"];
+   ["_final_simulation_time = 10.0"];
 Linear_system = set_model_workspace (Linear_system, wks);
 
-Linear_system = evaluate_model (Linear_system); // %scicos_context);
+Linear_system = evaluate_model (Linear_system);
 
 scsm = Linear_system;

@@ -11,7 +11,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [66, 118, 846, 568]);
    scsm = set_diagram_name (scsm, "fxpdemo_multiword");
    blk = instantiate_block ("SUMMATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"Datatype", "-1"}];
        params.concatd[{"sgn", "[ +1, +1 ]"}];
        params.concatd[{"satur", "0"}];
@@ -28,7 +28,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1.5)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -45,7 +45,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("DOLLAR_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"a", "0"}];
        params.concatd[{"inh", "1"}];
    blk = set_block_parameters (blk, params);
@@ -62,7 +62,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1.1)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -84,7 +84,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -100,7 +100,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("CONVERT");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"it", "-1"}];
        params.concatd[{"ot", "1"}];
        params.concatd[{"np", "0"}];
@@ -118,7 +118,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "1"}];
@@ -145,7 +145,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag3, "2"], [block_tag0, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [623, 48]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Copyright 1990-2010 The MathWorks, Inc."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -153,7 +153,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [53, 246]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "\bfInstructions\rm\n1. C long is defined on the hardware configuration pane. Double-click the yellow button\n    below to launch it.\n2. Generate code by double-clicking the blue button below.  \n    An HTML report is displayed automatically.\n3. Inspect the generated source files using the hyperlinks embedded in the report.\n\n\bfNote\rm\nAny word length up to 128 can be used. Type emulation code is generated as required.."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -161,7 +161,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [347, 428]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Multi-Word Code Generation"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -174,9 +174,9 @@ fxpdemo_multiword = set_final_time (fxpdemo_multiword, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
 fxpdemo_multiword = set_solver_parameters (fxpdemo_multiword, tol);
 wks = ...
-      ["_final_simulation_time = 1"];
+   ["_final_simulation_time = 1"];
 fxpdemo_multiword = set_model_workspace (fxpdemo_multiword, wks);
 
-fxpdemo_multiword = evaluate_model (fxpdemo_multiword); // %scicos_context);
+fxpdemo_multiword = evaluate_model (fxpdemo_multiword);
 
 scsm = fxpdemo_multiword;

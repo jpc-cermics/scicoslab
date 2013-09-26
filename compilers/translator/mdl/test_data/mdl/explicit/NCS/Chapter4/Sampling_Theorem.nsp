@@ -11,7 +11,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [99, 256, 983, 648]);
    scsm = set_diagram_name (scsm, "Sampling_Theorem");
    blk = instantiate_block ("SUMMATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"Datatype", "-1"}];
        params.concatd[{"sgn", "[ +1 ]"}];
        params.concatd[{"satur", "0"}];
@@ -30,7 +30,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_super_block ();
    scsm0 = instantiate_diagram ();
    blk0 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -42,7 +42,7 @@ function scsm = subsystem_0 ()
    blk0 = set_block_origin (blk0, [0, 0]);
    [scsm0, block_tag0] = add_block (scsm0, blk0);
    blk0 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk0 = set_block_parameters (blk0, params);
    blk0 = set_block_size (blk0, [15, 10]);
@@ -56,7 +56,7 @@ function scsm = subsystem_0 ()
    blk0 = set_block_nout (blk0, 1);
    blk0 = set_block_flip (blk0, 0);
    blk0 = set_block_origin (blk0, [200, 0]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"it", "-1"}];
    blk0 = set_block_parameters (blk0, params);
    [scsm0, block_tag2] = add_block (scsm0, blk0);
@@ -65,7 +65,7 @@ function scsm = subsystem_0 ()
    blk0 = set_block_nout (blk0, 0);
    blk0 = set_block_flip (blk0, 0);
    blk0 = set_block_origin (blk0, [200, 100]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"frequ", "0.0001"}];
        params.concatd[{"offset", "0"}];
    blk0 = set_block_parameters (blk0, params);
@@ -87,7 +87,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("CMSCOPE");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2,-3]"}];
        params.concatd[{"clrs", "[ 1, 3, 5, 7, 9, 11, 13, 15 ]"}];
        params.concatd[{"win", "-1"}];
@@ -115,7 +115,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_super_block ();
    scsm0 = instantiate_diagram ();
    blk0 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk0 = set_block_parameters (blk0, params);
    blk0 = set_block_size (blk0, [15, 10]);
@@ -125,7 +125,7 @@ function scsm = subsystem_0 ()
    blk0 = set_block_origin (blk0, [100, 0]);
    [scsm0, block_tag2] = add_block (scsm0, blk0);
    blk0 = instantiate_block ("GENSIN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"M", "1"}];
        params.concatd[{"F", "2 * %pi * freqs"}];
        params.concatd[{"P", "phases"}];
@@ -146,7 +146,7 @@ function scsm = subsystem_0 ()
    blk0 = set_block_nout (blk0, 0);
    blk0 = set_block_flip (blk0, 0);
    blk0 = set_block_origin (blk0, [100, 200]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"frequ", "samp_time"}];
        params.concatd[{"offset", "0"}];
    blk0 = set_block_parameters (blk0, params);
@@ -172,7 +172,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("CSCOPE");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"clrs", "[ 1, 3, 5, 7, 9, 11, 13, 15 ]"}];
        params.concatd[{"win", "-1"}];
        params.concatd[{"wpos", "[317;679]"}];
@@ -197,7 +197,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("TIME_DELAY");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"T", "0.0002"}];
        params.concatd[{"init", "0"}];
        params.concatd[{"N", "1024"}];
@@ -215,7 +215,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("CLR");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"num", "poly(mtlb_fliplr(2 * %pi * 1000), ""s"", ""coeff"")"}];
        params.concatd[{"den", "poly(mtlb_fliplr([1(2 * %pi * 1000)]), ""s"", ""coeff"")"}];
    blk = set_block_parameters (blk, params);
@@ -242,7 +242,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("SUMMATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"Datatype", "-1"}];
        params.concatd[{"sgn", "[ +1, -1 ]"}];
        params.concatd[{"satur", "0"}];
@@ -273,7 +273,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag2, "1"], [block_tag, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [413, 346]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "THE SAMPLING THEOREM\nUsing A Simple First Order Filter\nto Reconstruct the Analog Signal from its Samples "}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -281,7 +281,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag10] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [129, 383]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", " "}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -294,15 +294,15 @@ Sampling_Theorem = set_final_time (Sampling_Theorem, "0.25");
 tol = [ "auto"; "1e-3"; "auto"; "0.25"; "0"; "ode45"; "0.0001" ];
 Sampling_Theorem = set_solver_parameters (Sampling_Theorem, tol);
 wks = ...
-      ["_final_simulation_time = 0.25";
-      "amplitudes = 1";
-	"freqs = [65.0,72.8,74.7,82.0,89.3,91.0,99.5,103.2,125.0,180.2,202.1,223.3, ...";
-	"        230.3,310.3,405.2]";
-	"phases = [-0.0000,0.0011,-0.0014,-0.0013,0.0006,0.0002,0.0037,-0.0006, ...";
-	"         0.0044,0.0030,-0.0039,-0.0034,-0.0011,-0.0004,0.0000]''";
-	"samp_time = 1e-5"];
+   ["_final_simulation_time = 0.25";
+    "amplitudes = 1";
+    "freqs = [65.0,72.8,74.7,82.0,89.3,91.0,99.5,103.2,125.0,180.2,202.1,223.3, ...";
+    "        230.3,310.3,405.2]";
+    "phases = [-0.0000,0.0011,-0.0014,-0.0013,0.0006,0.0002,0.0037,-0.0006, ...";
+    "         0.0044,0.0030,-0.0039,-0.0034,-0.0011,-0.0004,0.0000]''";
+    "samp_time = 1e-5"];
 Sampling_Theorem = set_model_workspace (Sampling_Theorem, wks);
 
-Sampling_Theorem = evaluate_model (Sampling_Theorem); // %scicos_context);
+Sampling_Theorem = evaluate_model (Sampling_Theorem);
 
 scsm = Sampling_Theorem;

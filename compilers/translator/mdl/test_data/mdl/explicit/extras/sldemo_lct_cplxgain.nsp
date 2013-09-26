@@ -11,7 +11,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_location (scsm, [26, 609, 652, 723]);
    scsm = set_diagram_name (scsm, "complex_gain");
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -27,7 +27,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -50,10 +50,10 @@ function scsm = subsystem_1 ()
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = [...
          ["// Parameters = ""SParameter1""";
-         "// FunctionName = ""sldemo_sfun_cplx_gain"""]];
+          "// FunctionName = ""sldemo_sfun_cplx_gain"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -62,7 +62,7 @@ function scsm = subsystem_1 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag1] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -95,7 +95,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [34, 129, 618, 535]);
    scsm = set_diagram_name (scsm, "sldemo_lct_cplxgain");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1-2i)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -112,7 +112,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -139,7 +139,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -176,7 +176,7 @@ function scsm = subsystem_0 ()
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "1 + 2i"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -198,7 +198,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag3, "1"], [block_tag0, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [336, 26]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Copyright 1990-2010 The MathWorks, Inc."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -206,7 +206,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [201, 376]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "This demonstration illustrates how the Legacy Code Tool is used to \ncall legacy functions that accept complex signals"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -214,7 +214,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [20, 96]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "- open legacy files cplxgain.h and cplxgain.c"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -222,7 +222,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [12, 125]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "To view the sources for this demonstration\nclick the links below."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -230,7 +230,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [20, 76]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "- open registration script sldemo_lct_cplxgain_script.m"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -238,7 +238,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [20, 56]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "- open generated S-Function sldemo_sfun_cplx_gain.c"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -251,9 +251,9 @@ sldemo_lct_cplxgain = set_final_time (sldemo_lct_cplxgain, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_lct_cplxgain = set_solver_parameters (sldemo_lct_cplxgain, tol);
 wks = ...
-      ["_final_simulation_time = 10.0"];
+   ["_final_simulation_time = 10.0"];
 sldemo_lct_cplxgain = set_model_workspace (sldemo_lct_cplxgain, wks);
 
-sldemo_lct_cplxgain = evaluate_model (sldemo_lct_cplxgain); // %scicos_context);
+sldemo_lct_cplxgain = evaluate_model (sldemo_lct_cplxgain);
 
 scsm = sldemo_lct_cplxgain;

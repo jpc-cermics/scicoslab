@@ -27,13 +27,13 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "MATLABFcn");
    ctx = [...
          ["// OutputSignalType = ""auto""";
-         "// OutputDimensions = ""-1""";
-         "// MATLABFcn = ""aero_extkalman(u)""";
-         "// SampleTime = ""-1""";
-         "// Output1D = ""1"""]];
+          "// OutputDimensions = ""-1""";
+          "// MATLABFcn = ""aero_extkalman(u)""";
+          "// SampleTime = ""-1""";
+          "// Output1D = ""1"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -42,7 +42,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -69,7 +69,7 @@ function scsm = subsystem_0 ()
          ["// FunctionName = ""extkalman_c"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -78,7 +78,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag0] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -113,7 +113,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [153, 36]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Copyright 1990-2010 The MathWorks, Inc."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -126,9 +126,9 @@ aero_radlib = set_final_time (aero_radlib, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 aero_radlib = set_solver_parameters (aero_radlib, tol);
 wks = ...
-      ["_final_simulation_time = 10.0"];
+   ["_final_simulation_time = 10.0"];
 aero_radlib = set_model_workspace (aero_radlib, wks);
 
-aero_radlib = evaluate_model (aero_radlib); // %scicos_context);
+aero_radlib = evaluate_model (aero_radlib);
 
 scsm = aero_radlib;

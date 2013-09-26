@@ -18,7 +18,7 @@ function scsm = subsystem_0 ()
          ["// FunctionName = ""sldemo_sfun_adder_cpp"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -27,7 +27,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -52,10 +52,10 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "UnaryMinus");
    ctx = [...
          ["// SampleTime = ""-1""";
-         "// SaturateOnIntegerOverflow = ""0"""]];
+          "// SaturateOnIntegerOverflow = ""0"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -64,7 +64,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag0] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -93,15 +93,15 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "Memory");
    ctx = [...
          ["// RTWStateStorageClass = ""ExportedGlobal""";
-         "// X0 = ""0""";
-         "// LinearizeMemory = ""0""";
-         "// StateMustResolveToSignalObject = ""0""";
-         "// StateIdentifier = ""memCounter""";
-         "// InheritSampleTime = ""1""";
-         "// LinearizeAsDelay = ""0"""]];
+          "// X0 = ""0""";
+          "// LinearizeMemory = ""0""";
+          "// StateMustResolveToSignalObject = ""0""";
+          "// StateIdentifier = ""memCounter""";
+          "// InheritSampleTime = ""1""";
+          "// LinearizeAsDelay = ""0"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -110,7 +110,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag2] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -129,7 +129,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -150,7 +150,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("SWITCH2_s");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"ot", "-1"}];
        params.concatd[{"rule", "1"}];
        params.concatd[{"thra", "0"}];
@@ -169,7 +169,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "5"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -185,7 +185,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_block ("HYSTHERESIS");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"high_lim", "101"}];
        params.concatd[{"low_lim", "-1"}];
        params.concatd[{"out_high", "1"}];
@@ -216,7 +216,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag4, "2"], [block_tag0, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [332, 370]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "C-style wrapper functions \nfor accessing each method\n\downarrow"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -224,7 +224,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [75, 182]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "{\bfFor this demo to run you must go to the MATLAB command prompt and enter:} {\it>> mex -setup}\n{\bfthen select a C++ compiler.}"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -232,7 +232,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [331, 468]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "This demonstration illustrates how the Legacy Code Tool is used to \ncall C++ object member functions"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -240,7 +240,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag10] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [506, 18]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Copyright 1990-2010 The MathWorks, Inc."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -248,7 +248,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag11] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [25, 93]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "- open legacy files adder\_cpp.h and adder\_cpp.cpp"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -256,7 +256,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag12] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [17, 122]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "To view the sources for this demonstration\nclick the links below."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -264,7 +264,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag13] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [25, 73]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "- open registration script sldemo\_lct\_cpp\_script.m"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -272,7 +272,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag14] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [25, 53]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "- open generated S-Function sldemo\_sfun\_adder\_cpp.cpp"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -285,9 +285,9 @@ sldemo_lct_cpp = set_final_time (sldemo_lct_cpp, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_lct_cpp = set_solver_parameters (sldemo_lct_cpp, tol);
 wks = ...
-      ["_final_simulation_time = 10"];
+   ["_final_simulation_time = 10"];
 sldemo_lct_cpp = set_model_workspace (sldemo_lct_cpp, wks);
 
-sldemo_lct_cpp = evaluate_model (sldemo_lct_cpp); // %scicos_context);
+sldemo_lct_cpp = evaluate_model (sldemo_lct_cpp);
 
 scsm = sldemo_lct_cpp;

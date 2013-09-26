@@ -11,7 +11,7 @@ function scsm = subsystem_2 ()
    scsm = set_diagram_location (scsm, [180, 720, 690, 1016]);
    scsm = set_diagram_name (scsm, "C++ Objects");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -39,7 +39,7 @@ function scsm = subsystem_3 ()
    scsm = set_diagram_location (scsm, [791, 493, 1185, 797]);
    scsm = set_diagram_name (scsm, "Subsystem");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -78,7 +78,7 @@ function scsm = subsystem_1 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_2 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"A", "[]", "Nedded to invoke correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -109,7 +109,7 @@ function scsm = subsystem_5 ()
    scsm = set_diagram_location (scsm, [505, 425, 1011, 733]);
    scsm = set_diagram_name (scsm, "Basic C-MEX\nTemplate\n");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -137,7 +137,7 @@ function scsm = subsystem_7 ()
    scsm = set_diagram_location (scsm, [807, 636, 1317, 932]);
    scsm = set_diagram_name (scsm, "Absolute tolerance");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -165,7 +165,7 @@ function scsm = subsystem_8 ()
    scsm = set_diagram_location (scsm, [227, 491, 749, 783]);
    scsm = set_diagram_name (scsm, "Continuous time\nvariable step");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -193,7 +193,7 @@ function scsm = subsystem_9 ()
    scsm = set_diagram_location (scsm, [316, 479, 826, 775]);
    scsm = set_diagram_name (scsm, "Continuous-time\nsystem");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -221,7 +221,7 @@ function scsm = subsystem_10 ()
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
    scsm = set_diagram_name (scsm, "SIMO continuous\nstate-space");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -249,7 +249,7 @@ function scsm = subsystem_11 ()
    scsm = set_diagram_location (scsm, [227, 487, 737, 783]);
    scsm = set_diagram_name (scsm, "State space\nwith parameters");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -277,7 +277,7 @@ function scsm = subsystem_12 ()
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
    scsm = set_diagram_name (scsm, "Time varying\ncontinuous TF");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -305,7 +305,7 @@ function scsm = subsystem_13 ()
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
    scsm = set_diagram_name (scsm, "van der Pol");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -344,7 +344,7 @@ function scsm = subsystem_6 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_7 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"A", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -361,7 +361,7 @@ function scsm = subsystem_6 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_8 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"A", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -378,7 +378,7 @@ function scsm = subsystem_6 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_9 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"Q", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -395,7 +395,7 @@ function scsm = subsystem_6 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_10 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"Q", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -412,7 +412,7 @@ function scsm = subsystem_6 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_11 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"A", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -429,7 +429,7 @@ function scsm = subsystem_6 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_12 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"Q", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -446,14 +446,14 @@ function scsm = subsystem_6 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_13 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"A", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [158, 52]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Continuous time\nODE\nExample"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -471,7 +471,7 @@ function scsm = subsystem_15 ()
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
    scsm = set_diagram_name (scsm, "Complex signal\nsupport");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -499,7 +499,7 @@ function scsm = subsystem_16 ()
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
    scsm = set_diagram_name (scsm, "Data typed\nparameters");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -527,7 +527,7 @@ function scsm = subsystem_17 ()
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
    scsm = set_diagram_name (scsm, "Data typed I/O");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -566,7 +566,7 @@ function scsm = subsystem_14 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_15 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"a", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -583,7 +583,7 @@ function scsm = subsystem_14 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_16 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"A", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -600,7 +600,7 @@ function scsm = subsystem_14 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_17 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"a", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -617,7 +617,7 @@ function scsm = subsystem_18 ()
    scsm = set_diagram_location (scsm, [505, 425, 1011, 733]);
    scsm = set_diagram_name (scsm, "Detailed C-MEX\nTemplate");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -645,7 +645,7 @@ function scsm = subsystem_20 ()
    scsm = set_diagram_location (scsm, [225, 504, 735, 800]);
    scsm = set_diagram_name (scsm, "Discrete time\nstate space");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -673,7 +673,7 @@ function scsm = subsystem_21 ()
    scsm = set_diagram_location (scsm, [227, 491, 749, 783]);
    scsm = set_diagram_name (scsm, "Mixed continuous \nand discrete");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -701,7 +701,7 @@ function scsm = subsystem_22 ()
    scsm = set_diagram_location (scsm, [225, 489, 719, 801]);
    scsm = set_diagram_name (scsm, "Single step delay");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -729,7 +729,7 @@ function scsm = subsystem_23 ()
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
    scsm = set_diagram_name (scsm, "Time varying\ntransfer function");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -768,7 +768,7 @@ function scsm = subsystem_19 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_20 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"A", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -785,7 +785,7 @@ function scsm = subsystem_19 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_21 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"A", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -802,7 +802,7 @@ function scsm = subsystem_19 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_22 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"A", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -819,7 +819,7 @@ function scsm = subsystem_19 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_23 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"A", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -836,7 +836,7 @@ function scsm = subsystem_25 ()
    scsm = set_diagram_location (scsm, [225, 489, 719, 801]);
    scsm = set_diagram_name (scsm, "Error handling");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -864,7 +864,7 @@ function scsm = subsystem_26 ()
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
    scsm = set_diagram_name (scsm, "Multiple ports");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -892,7 +892,7 @@ function scsm = subsystem_27 ()
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
    scsm = set_diagram_name (scsm, "Quantize\nfunction");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -920,7 +920,7 @@ function scsm = subsystem_28 ()
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
    scsm = set_diagram_name (scsm, "Quantize\nfunction1");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -948,7 +948,7 @@ function scsm = subsystem_29 ()
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
    scsm = set_diagram_name (scsm, "Quantize\nfunction2");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -976,7 +976,7 @@ function scsm = subsystem_30 ()
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
    scsm = set_diagram_name (scsm, "S-function with \nHG GUI");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -1015,7 +1015,7 @@ function scsm = subsystem_24 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_25 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"a", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -1032,7 +1032,7 @@ function scsm = subsystem_24 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_26 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"a", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -1049,7 +1049,7 @@ function scsm = subsystem_24 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_27 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"a", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -1066,7 +1066,7 @@ function scsm = subsystem_24 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_28 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"a", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -1083,7 +1083,7 @@ function scsm = subsystem_24 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_29 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"a", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -1100,7 +1100,7 @@ function scsm = subsystem_24 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_30 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"a", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -1117,7 +1117,7 @@ function scsm = subsystem_32 ()
    scsm = set_diagram_location (scsm, [581, 547, 1091, 843]);
    scsm = set_diagram_name (scsm, "C-file\ntimes two");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -1145,7 +1145,7 @@ function scsm = subsystem_33 ()
    scsm = set_diagram_location (scsm, [227, 487, 737, 783]);
    scsm = set_diagram_name (scsm, "Real & complex\ndot product");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -1173,7 +1173,7 @@ function scsm = subsystem_34 ()
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
    scsm = set_diagram_name (scsm, "TLC I/O\nhandling");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -1201,7 +1201,7 @@ function scsm = subsystem_35 ()
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
    scsm = set_diagram_name (scsm, "Time varying\nmatrix gain");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -1240,7 +1240,7 @@ function scsm = subsystem_31 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_32 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"A", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -1257,7 +1257,7 @@ function scsm = subsystem_31 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_33 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"A", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -1274,7 +1274,7 @@ function scsm = subsystem_31 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_34 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"A", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -1291,7 +1291,7 @@ function scsm = subsystem_31 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_35 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"a", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -1308,7 +1308,7 @@ function scsm = subsystem_37 ()
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
    scsm = set_diagram_name (scsm, "Constant Sample Time");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -1336,7 +1336,7 @@ function scsm = subsystem_38 ()
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
    scsm = set_diagram_name (scsm, "Multiple block\nsample times");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -1364,7 +1364,7 @@ function scsm = subsystem_39 ()
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
    scsm = set_diagram_name (scsm, "Multirate ports");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -1392,7 +1392,7 @@ function scsm = subsystem_40 ()
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
    scsm = set_diagram_name (scsm, "Port-based in triggered");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -1431,7 +1431,7 @@ function scsm = subsystem_36 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_37 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"a", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -1448,7 +1448,7 @@ function scsm = subsystem_36 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_38 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"a", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -1465,7 +1465,7 @@ function scsm = subsystem_36 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_39 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"a", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -1482,7 +1482,7 @@ function scsm = subsystem_36 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_40 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"a", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -1499,7 +1499,7 @@ function scsm = subsystem_42 ()
    scsm = set_diagram_location (scsm, [225, 489, 719, 801]);
    scsm = set_diagram_name (scsm, "Error handling");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -1527,7 +1527,7 @@ function scsm = subsystem_43 ()
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
    scsm = set_diagram_name (scsm, "Multiple ports");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -1555,7 +1555,7 @@ function scsm = subsystem_44 ()
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
    scsm = set_diagram_name (scsm, "Multiple ports1");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -1583,7 +1583,7 @@ function scsm = subsystem_45 ()
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
    scsm = set_diagram_name (scsm, "Multiple ports2");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -1622,7 +1622,7 @@ function scsm = subsystem_41 ()
    blk = set_block_size (blk, [109, 47]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_42 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"a", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -1639,7 +1639,7 @@ function scsm = subsystem_41 ()
    blk = set_block_size (blk, [97, 44]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_43 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"a", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -1656,7 +1656,7 @@ function scsm = subsystem_41 ()
    blk = set_block_size (blk, [97, 44]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_44 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"a", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -1673,7 +1673,7 @@ function scsm = subsystem_41 ()
    blk = set_block_size (blk, [97, 44]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_45 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"a", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -1756,7 +1756,7 @@ function scsm = subsystem_53 ()
    scsm = set_diagram_location (scsm, [901, 308, 1091, 390]);
    scsm = set_diagram_name (scsm, "Substem");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -1795,7 +1795,7 @@ function scsm = subsystem_46 ()
    blk = set_block_size (blk, [100, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_47 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"a", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -1812,7 +1812,7 @@ function scsm = subsystem_46 ()
    blk = set_block_size (blk, [100, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_48 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"a", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -1829,7 +1829,7 @@ function scsm = subsystem_46 ()
    blk = set_block_size (blk, [110, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_49 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"a", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -1846,7 +1846,7 @@ function scsm = subsystem_46 ()
    blk = set_block_size (blk, [100, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_50 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"a", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -1863,7 +1863,7 @@ function scsm = subsystem_46 ()
    blk = set_block_size (blk, [110, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_51 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"s", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -1880,7 +1880,7 @@ function scsm = subsystem_46 ()
    blk = set_block_size (blk, [100, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_52 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"s", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -1911,7 +1911,7 @@ function scsm = subsystem_55 ()
    scsm = set_diagram_location (scsm, [227, 487, 737, 783]);
    scsm = set_diagram_name (scsm, "Zero crossing");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -1939,7 +1939,7 @@ function scsm = subsystem_56 ()
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
    scsm = set_diagram_name (scsm, "Zero crossing\nwith saturation");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -1978,7 +1978,7 @@ function scsm = subsystem_54 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_55 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"a", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -1995,7 +1995,7 @@ function scsm = subsystem_54 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_56 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"a", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -2023,7 +2023,7 @@ function scsm = subsystem_4 ()
    blk = set_block_size (blk, [64, 65]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_5 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"a", "[]", "Needed to invoke correct OpenFcn in Browser"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -2068,7 +2068,7 @@ function scsm = subsystem_4 ()
    blk = set_block_size (blk, [68, 65]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_18 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"a", "[]", "Needed to invoke correct OpenFcn in Browser"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -2173,7 +2173,7 @@ function scsm = subsystem_4 ()
    [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [190, 426]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "C-file Examples"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -2191,7 +2191,7 @@ function scsm = subsystem_58 ()
    scsm = set_diagram_location (scsm, [581, 547, 1091, 843]);
    scsm = set_diagram_name (scsm, "Atmostphere\nmodel");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -2219,7 +2219,7 @@ function scsm = subsystem_59 ()
    scsm = set_diagram_location (scsm, [342, 523, 864, 815]);
    scsm = set_diagram_name (scsm, "Fortran\ntimes two");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -2247,7 +2247,7 @@ function scsm = subsystem_60 ()
    scsm = set_diagram_location (scsm, [581, 547, 1091, 843]);
    scsm = set_diagram_name (scsm, "Fortran Info");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -2275,7 +2275,7 @@ function scsm = subsystem_61 ()
    scsm = set_diagram_location (scsm, [581, 547, 1091, 843]);
    scsm = set_diagram_name (scsm, "Fortran MEX\nTemplate");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -2303,7 +2303,7 @@ function scsm = subsystem_62 ()
    scsm = set_diagram_location (scsm, [581, 547, 1091, 843]);
    scsm = set_diagram_name (scsm, "Gateway \nTemplate");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -2342,7 +2342,7 @@ function scsm = subsystem_57 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_58 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"A", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -2359,7 +2359,7 @@ function scsm = subsystem_57 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_59 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"A", "[]", "Needed to execute the correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -2376,7 +2376,7 @@ function scsm = subsystem_57 ()
    blk = set_block_size (blk, [73, 67]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_60 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"A", "[]", "Needed to invoke correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -2393,7 +2393,7 @@ function scsm = subsystem_57 ()
    blk = set_block_size (blk, [73, 67]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_61 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"A", "[]", "Needed to invoke correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -2410,7 +2410,7 @@ function scsm = subsystem_57 ()
    blk = set_block_size (blk, [91, 77]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_62 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"A", "[]", "Needed to invoke correct OpenFcn from Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -2427,7 +2427,7 @@ function scsm = subsystem_65 ()
    scsm = set_diagram_location (scsm, [505, 219, 1007, 539]);
    scsm = set_diagram_name (scsm, "Continuous time\nvariable step");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -2455,7 +2455,7 @@ function scsm = subsystem_66 ()
    scsm = set_diagram_location (scsm, [424, 410, 934, 706]);
    scsm = set_diagram_name (scsm, "Inherited\nsample time");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -2520,7 +2520,7 @@ function scsm = subsystem_69 ()
    scsm = set_diagram_location (scsm, [517, 405, 1027, 701]);
    scsm = set_diagram_name (scsm, "Limited\nintegrator");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -2548,7 +2548,7 @@ function scsm = subsystem_70 ()
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
    scsm = set_diagram_name (scsm, "MATLAB file\ntimes two");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -2576,7 +2576,7 @@ function scsm = subsystem_71 ()
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
    scsm = set_diagram_name (scsm, "Unit delay");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -2615,7 +2615,7 @@ function scsm = subsystem_64 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_65 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"A", "[]", "Needed to invoke OpenFcn from the browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -2632,7 +2632,7 @@ function scsm = subsystem_64 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_66 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"A", "[]", "Needed to invoke OpenFcn from the browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -2650,7 +2650,7 @@ function scsm = subsystem_64 ()
    blk = set_block_size (blk, [70, 72]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_67 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"a", "[]", "Needed to invoke correct OpenFcn in Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -2667,7 +2667,7 @@ function scsm = subsystem_64 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_69 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"A", "[]", "Needed to invoke OpenFcn from the browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -2684,7 +2684,7 @@ function scsm = subsystem_64 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_70 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"A", "[]", "Needed to invoke OpenFcn from the browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -2701,7 +2701,7 @@ function scsm = subsystem_64 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_71 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"A", "[]", "Needed to invoke OpenFcn from the browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -2740,7 +2740,7 @@ function scsm = subsystem_75 ()
    scsm = set_diagram_location (scsm, [505, 219, 1007, 539]);
    scsm = set_diagram_name (scsm, "Continuous time\nvariable step");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -2768,7 +2768,7 @@ function scsm = subsystem_76 ()
    scsm = set_diagram_location (scsm, [424, 410, 934, 706]);
    scsm = set_diagram_name (scsm, "Edge detection");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -2796,7 +2796,7 @@ function scsm = subsystem_77 ()
    scsm = set_diagram_location (scsm, [424, 410, 934, 706]);
    scsm = set_diagram_name (scsm, "Inherited\nsample time");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -2824,7 +2824,7 @@ function scsm = subsystem_78 ()
    scsm = set_diagram_location (scsm, [424, 410, 934, 706]);
    scsm = set_diagram_name (scsm, "Inherited\nsample time1");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -2889,7 +2889,7 @@ function scsm = subsystem_81 ()
    scsm = set_diagram_location (scsm, [517, 405, 1027, 701]);
    scsm = set_diagram_name (scsm, "Limited\nintegrator");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -2917,7 +2917,7 @@ function scsm = subsystem_82 ()
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
    scsm = set_diagram_name (scsm, "MATLAB file\ntimes two");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -2945,7 +2945,7 @@ function scsm = subsystem_84 ()
    scsm = set_diagram_location (scsm, [452, 730, 642, 812]);
    scsm = set_diagram_name (scsm, "Subsystem");
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -2963,7 +2963,7 @@ function scsm = subsystem_84 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -2980,7 +2980,7 @@ function scsm = subsystem_84 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -3035,7 +3035,7 @@ function scsm = subsystem_85 ()
    scsm = set_diagram_location (scsm, [286, 499, 476, 581]);
    scsm = set_diagram_name (scsm, "Subsystem1");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -3063,7 +3063,7 @@ function scsm = subsystem_86 ()
    scsm = set_diagram_location (scsm, [427, 439, 937, 735]);
    scsm = set_diagram_name (scsm, "Systen identification");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -3091,7 +3091,7 @@ function scsm = subsystem_87 ()
    scsm = set_diagram_location (scsm, [225, 489, 735, 785]);
    scsm = set_diagram_name (scsm, "Unit delay");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -3131,7 +3131,7 @@ function scsm = subsystem_72 ()
    blk = set_block_size (blk, [94, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_73 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"A", "0", "Needed to invoke OpenFcn from the browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -3149,7 +3149,7 @@ function scsm = subsystem_72 ()
    blk = set_block_size (blk, [90, 48]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_74 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"A", "0", "Needed to invoke OpenFcn from the browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -3166,7 +3166,7 @@ function scsm = subsystem_72 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_75 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"A", "[]", "Needed to invoke OpenFcn from the browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -3183,7 +3183,7 @@ function scsm = subsystem_72 ()
    blk = set_block_size (blk, [89, 53]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_76 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"A", "[]", "Needed to invoke OpenFcn from the browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -3200,7 +3200,7 @@ function scsm = subsystem_72 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_77 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"A", "[]", "Needed to invoke OpenFcn from the browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -3217,7 +3217,7 @@ function scsm = subsystem_72 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_78 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"A", "[]", "Needed to invoke OpenFcn from the browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -3235,7 +3235,7 @@ function scsm = subsystem_72 ()
    blk = set_block_size (blk, [67, 74]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_79 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"a", "[]", "Needed to invoke correct OpenFcn in Browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -3252,7 +3252,7 @@ function scsm = subsystem_72 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_81 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"A", "[]", "Needed to invoke OpenFcn from the browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -3269,7 +3269,7 @@ function scsm = subsystem_72 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_82 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"A", "[]", "Needed to invoke OpenFcn from the browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -3314,7 +3314,7 @@ function scsm = subsystem_72 ()
    blk = set_block_size (blk, [96, 51]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_86 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"A", "[]", "Needed to invoke OpenFcn from the browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -3331,7 +3331,7 @@ function scsm = subsystem_72 ()
    blk = set_block_size (blk, [90, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_87 ();
-   params = cell(0,3);
+   params = cell (0, 3);
        params.concatd[{"A", "[]", "Needed to invoke OpenFcn from the browser:"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -3379,7 +3379,7 @@ function scsm = subsystem_63 ()
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [182, 51]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Note: Level 1 MATLAB file S-functions are provided to ensure\nSimulink models with predecessor S-functions simulate properly.\nUse Level-2 MATLAB file S-functions to develop new S-functions. "}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -3483,7 +3483,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [195, 178]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "S-Function Examples"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -3491,7 +3491,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [197, 21]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Copyright 1990-2010 The MathWorks, Inc."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -3504,9 +3504,9 @@ sfundemos = set_final_time (sfundemos, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 sfundemos = set_solver_parameters (sfundemos, tol);
 wks = ...
-      ["_final_simulation_time = 10.0"];
+   ["_final_simulation_time = 10.0"];
 sfundemos = set_model_workspace (sfundemos, wks);
 
-sfundemos = evaluate_model (sfundemos); // %scicos_context);
+sfundemos = evaluate_model (sfundemos);
 
 scsm = sfundemos;

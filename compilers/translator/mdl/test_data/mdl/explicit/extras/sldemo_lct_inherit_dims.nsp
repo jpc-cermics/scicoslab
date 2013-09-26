@@ -16,18 +16,18 @@ function scsm = subsystem_1 ()
    scsm1 = set_diagram_name (scsm1, "Probe");
    ctx = [...
          ["// ProbeFrameDataType = ""double""";
-         "// ProbeSignalDimensions = ""1""";
-         "// ProbeComplexityDataType = ""double""";
-         "// ProbeComplexSignal = ""0""";
-         "// ProbeSampleTime = ""0""";
-         "// ProbeDimensionsDataType = ""double""";
-         "// ProbeSampleTimeDataType = ""double""";
-         "// ProbeWidth = ""0""";
-         "// ProbeWidthDataType = ""double""";
-         "// ProbeFramedSignal = ""0"""]];
+          "// ProbeSignalDimensions = ""1""";
+          "// ProbeComplexityDataType = ""double""";
+          "// ProbeComplexSignal = ""0""";
+          "// ProbeSampleTime = ""0""";
+          "// ProbeDimensionsDataType = ""double""";
+          "// ProbeSampleTimeDataType = ""double""";
+          "// ProbeWidth = ""0""";
+          "// ProbeWidthDataType = ""double""";
+          "// ProbeFramedSignal = ""0"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -36,7 +36,7 @@ function scsm = subsystem_1 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -62,7 +62,7 @@ function scsm = subsystem_1 ()
          ["// FunctionName = ""sldemo_sfun_mat_add"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -71,7 +71,7 @@ function scsm = subsystem_1 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag3] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -80,7 +80,7 @@ function scsm = subsystem_1 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag2] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "3"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -89,7 +89,7 @@ function scsm = subsystem_1 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag1] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "4"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -98,7 +98,7 @@ function scsm = subsystem_1 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag0] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -118,7 +118,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -134,7 +134,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "3"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -157,7 +157,7 @@ function scsm = subsystem_1 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -173,7 +173,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("CONVERT");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"it", "-1"}];
        params.concatd[{"ot", "3"}];
        params.concatd[{"np", "0"}];
@@ -190,7 +190,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("DEMUX");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"out", "2"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [0, 0, 0]);
@@ -210,7 +210,7 @@ function scsm = subsystem_1 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -233,10 +233,10 @@ function scsm = subsystem_1 ()
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = [...
          ["// Parameters = ""SParameter1, SParameter2, SParameter3""";
-         "// FunctionName = ""sldemo_sfun_mat_mult"""]];
+          "// FunctionName = ""sldemo_sfun_mat_mult"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -245,7 +245,7 @@ function scsm = subsystem_1 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag10] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -254,7 +254,7 @@ function scsm = subsystem_1 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag9] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -274,7 +274,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -306,7 +306,7 @@ function scsm = subsystem_1 ()
    scsm = add_explicit_link (scsm, [block_tag7, "2"], [block_tag, "1"], []);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [506, 403]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Input/Output matrix dimensions are related to the parameter''s values\n\downarrow"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -314,7 +314,7 @@ function scsm = subsystem_1 ()
    [scsm, block_tag11] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [491, 58]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "\uparrow\nInput matrices are dynamically sized\nthe Output matrix dimensions are related to the Input matrices dimensions"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -332,7 +332,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [23, 139, 720, 540]);
    scsm = set_diagram_name (scsm, "sldemo_lct_inherit_dims");
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -363,7 +363,7 @@ function scsm = subsystem_0 ()
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "randn(4, 3)"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -378,7 +378,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -394,7 +394,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "randn(3, 4)"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -409,7 +409,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "randn(3, 4)"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -430,7 +430,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag0, "1"], [block_tag2, "1"], [0, 0]);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [536, 21]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Copyright 1990-2010 The MathWorks, Inc."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -438,7 +438,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [341, 361]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "This demonstration illustrates how the Legacy Code Tool is used to \ncall legacy functions that have arguments with inherited dimensions"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -446,7 +446,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [65, 111]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "- open legacy files mat_ops.h and mat_ops.c"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -454,7 +454,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [57, 140]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "To view the sources for this demonstration\nclick the links below."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -462,7 +462,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [65, 91]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "- open registration script sldemo_lct_inherit_dims_script.m"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -470,7 +470,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [65, 71]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "- open generated S-Function sldemo_sfun_mat_add.c and sldemo_sfun_mat_mult.c"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -483,9 +483,9 @@ sldemo_lct_inherit_dims = set_final_time (sldemo_lct_inherit_dims, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_lct_inherit_dims = set_solver_parameters (sldemo_lct_inherit_dims, tol);
 wks = ...
-      ["_final_simulation_time = 10.0"];
+   ["_final_simulation_time = 10.0"];
 sldemo_lct_inherit_dims = set_model_workspace (sldemo_lct_inherit_dims, wks);
 
-sldemo_lct_inherit_dims = evaluate_model (sldemo_lct_inherit_dims); // %scicos_context);
+sldemo_lct_inherit_dims = evaluate_model (sldemo_lct_inherit_dims);
 
 scsm = sldemo_lct_inherit_dims;

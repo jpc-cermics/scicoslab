@@ -11,7 +11,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [305, 191, 1084, 708]);
    scsm = set_diagram_name (scsm, "Foerderanlage_Regler_VO");
    blk = instantiate_block ("TOWS_c");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"nz", "%inf"}];
        params.concatd[{"varnam", "t"}];
        params.concatd[{"herit", "1"}];
@@ -29,7 +29,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("TOWS_c");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"nz", "%inf"}];
        params.concatd[{"varnam", "r"}];
        params.concatd[{"herit", "1"}];
@@ -60,7 +60,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("STEP_FUNC");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"tim", "0"}];
        params.concatd[{"be", "0"}];
        params.concatd[{"af", "1"}];
@@ -78,7 +78,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("TIME_DELAY");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"T", "Tt"}];
        params.concatd[{"init", "0"}];
        params.concatd[{"N", "1024"}];
@@ -105,9 +105,9 @@ Foerderanlage_Regler_VO = set_final_time (Foerderanlage_Regler_VO, "200");
 tol = [ "auto"; "1e-3"; "auto"; "200"; "0"; "ode45"; "0.01" ];
 Foerderanlage_Regler_VO = set_solver_parameters (Foerderanlage_Regler_VO, tol);
 wks = ...
-      ["_final_simulation_time = 200"];
+   ["_final_simulation_time = 200"];
 Foerderanlage_Regler_VO = set_model_workspace (Foerderanlage_Regler_VO, wks);
 
-Foerderanlage_Regler_VO = evaluate_model (Foerderanlage_Regler_VO); // %scicos_context);
+Foerderanlage_Regler_VO = evaluate_model (Foerderanlage_Regler_VO);
 
 scsm = Foerderanlage_Regler_VO;

@@ -11,7 +11,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [325, 322, 861, 615]);
    scsm = set_diagram_name (scsm, "multiportswitch_indexvector");
    blk = instantiate_block ("AFFICH_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "[-1,-2]"}];
        params.concatd[{"font", "1"}];
        params.concatd[{"fontsize", "1"}];
@@ -33,7 +33,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "[2,3,4,5,7]"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -49,7 +49,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "3"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -65,7 +65,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("M_SWITCH");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"nin", "1"}];
        params.concatd[{"base", "0"}];
        params.concatd[{"rule", "3"}];
@@ -92,9 +92,9 @@ multiportswitch_indexvector = set_final_time (multiportswitch_indexvector, "10.0
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 multiportswitch_indexvector = set_solver_parameters (multiportswitch_indexvector, tol);
 wks = ...
-      ["_final_simulation_time = 10.0"];
+   ["_final_simulation_time = 10.0"];
 multiportswitch_indexvector = set_model_workspace (multiportswitch_indexvector, wks);
 
-multiportswitch_indexvector = evaluate_model (multiportswitch_indexvector); // %scicos_context);
+multiportswitch_indexvector = evaluate_model (multiportswitch_indexvector);
 
 scsm = multiportswitch_indexvector;

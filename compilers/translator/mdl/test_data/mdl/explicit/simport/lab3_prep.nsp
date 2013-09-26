@@ -12,7 +12,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_name (scsm, "Observer");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [242, 220]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "build your observer here!\nHint use a state space model for the observer, with two inputs (u,e)"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -30,7 +30,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [17, 75, 1029, 726]);
    scsm = set_diagram_name (scsm, "lab3_prep");
    blk = instantiate_block ("MUX");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "2"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -45,7 +45,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(0)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -62,7 +62,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(0)"}];
        params.concatd[{"over", "0"}];
    blk = set_block_parameters (blk, params);
@@ -84,7 +84,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("STEP_FUNC");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"tim", "1"}];
        params.concatd[{"be", "0"}];
        params.concatd[{"af", "0.015"}];
@@ -102,7 +102,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("SUMMATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"Datatype", "-1"}];
        params.concatd[{"sgn", "[ +1, -1 ]"}];
        params.concatd[{"satur", "1"}];
@@ -119,7 +119,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_block ("CLSS");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"A", "1"}];
        params.concatd[{"B", "1"}];
        params.concatd[{"C", "1"}];
@@ -164,7 +164,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("SUMMATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"Datatype", "-1"}];
        params.concatd[{"sgn", "[ +1, +1 ]"}];
        params.concatd[{"satur", "1"}];
@@ -181,7 +181,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_block ("CSCOPE");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"clrs", "[ 1, 3, 5, 7, 9, 11, 13, 15 ]"}];
        params.concatd[{"win", "-1"}];
        params.concatd[{"wpos", "[102;295]"}];
@@ -222,7 +222,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag7, "2"], [block_tag6, "1"], [0, -265]);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [79, 597]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Preparation"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -230,7 +230,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag11] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [507, 158]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "z1"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -238,7 +238,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag12] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [232, 198]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "z1_hat"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -246,7 +246,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag13] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [232, 163]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "z2_hat"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -254,7 +254,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag14] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [437, 218]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "u"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -262,7 +262,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag15] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [231, 500]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "make sure you are summing the input correctly"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -270,7 +270,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag16] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [349, 451]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "u = K [z1_hat z2_hat]"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -283,9 +283,9 @@ lab3_prep = set_final_time (lab3_prep, "4");
 tol = [ "1e-6"; "1e-3"; "auto"; "4"; "0"; "ode1"; "auto" ];
 lab3_prep = set_solver_parameters (lab3_prep, tol);
 wks = ...
-      ["_final_simulation_time = 4"];
+   ["_final_simulation_time = 4"];
 lab3_prep = set_model_workspace (lab3_prep, wks);
 
-lab3_prep = evaluate_model (lab3_prep); // %scicos_context);
+lab3_prep = evaluate_model (lab3_prep);
 
 scsm = lab3_prep;

@@ -11,7 +11,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [480, 93, 1016, 386]);
    scsm = set_diagram_name (scsm, "or_block");
    blk = instantiate_block ("LOGICAL_OP");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"nin", "2"}];
        params.concatd[{"rule", "1"}];
        params.concatd[{"Datatype", "9"}];
@@ -36,9 +36,9 @@ or_block = set_final_time (or_block, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 or_block = set_solver_parameters (or_block, tol);
 wks = ...
-      ["_final_simulation_time = 10.0"];
+   ["_final_simulation_time = 10.0"];
 or_block = set_model_workspace (or_block, wks);
 
-or_block = evaluate_model (or_block); // %scicos_context);
+or_block = evaluate_model (or_block);
 
 scsm = or_block;

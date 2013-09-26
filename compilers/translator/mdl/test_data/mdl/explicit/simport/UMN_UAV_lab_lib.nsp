@@ -22,7 +22,7 @@ function scsm = subsystem_2 ()
    scsm = set_diagram_location (scsm, [85, 52, 639, 536]);
    scsm = set_diagram_name (scsm, "Signal\nRouting");
    blk = instantiate_block ("MUX");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "2"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -43,10 +43,10 @@ function scsm = subsystem_2 ()
    scsm1 = set_diagram_name (scsm1, "BusSelector");
    ctx = [...
          ["// OutputSignals = ""signal1,signal2""";
-         "// OutputAsBus = ""0"""]];
+          "// OutputAsBus = ""0"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -55,14 +55,14 @@ function scsm = subsystem_2 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag0] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag2] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 60]);
@@ -82,7 +82,7 @@ function scsm = subsystem_2 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_block ("FROM");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"tag", """A"""}];
        params.concatd[{"BS", "1"}];
    blk = set_block_parameters (blk, params);
@@ -99,7 +99,7 @@ function scsm = subsystem_2 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("GOTO");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"tag", """A"""}];
        params.concatd[{"tagvis", "1"}];
        params.concatd[{"BS", "1"}];
@@ -164,9 +164,9 @@ UMN_UAV_lab_lib = set_final_time (UMN_UAV_lab_lib, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 UMN_UAV_lab_lib = set_solver_parameters (UMN_UAV_lab_lib, tol);
 wks = ...
-      ["_final_simulation_time = 10.0"];
+   ["_final_simulation_time = 10.0"];
 UMN_UAV_lab_lib = set_model_workspace (UMN_UAV_lab_lib, wks);
 
-UMN_UAV_lab_lib = evaluate_model (UMN_UAV_lab_lib); // %scicos_context);
+UMN_UAV_lab_lib = evaluate_model (UMN_UAV_lab_lib);
 
 scsm = UMN_UAV_lab_lib;

@@ -11,7 +11,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [253, 172, 965, 557]);
    scsm = set_diagram_name (scsm, "sldemo_absbrake");
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(m*g/4)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -30,7 +30,7 @@ function scsm = subsystem_0 ()
    blk = instantiate_super_block ();
    scsm0 = instantiate_diagram ();
    blk0 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -42,7 +42,7 @@ function scsm = subsystem_0 ()
    blk0 = set_block_origin (blk0, [0, 100]);
    [scsm0, block_tag0] = add_block (scsm0, blk0);
    blk0 = instantiate_block ("ABS_VALUEi");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"zcr", "0"}];
    blk0 = set_block_parameters (blk0, params);
    blk0 = set_block_nin (blk0, 1);
@@ -51,7 +51,7 @@ function scsm = subsystem_0 ()
    blk0 = set_block_origin (blk0, [100, 100]);
    [scsm0, block_tag1] = add_block (scsm0, blk0);
    blk0 = instantiate_block ("IFTHEL_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"inh", "0"}];
        params.concatd[{"nmod", "0"}];
    blk0 = set_block_parameters (blk0, params);
@@ -61,7 +61,7 @@ function scsm = subsystem_0 ()
    blk0 = set_block_origin (blk0, [200, 100]);
    [scsm0, block_tag2] = add_block (scsm0, blk0);
    blk0 = instantiate_block ("END_c");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"tf", "0"}];
    blk0 = set_block_parameters (blk0, params);
    blk0 = set_block_nin (blk0, 0);
@@ -90,10 +90,10 @@ function scsm = subsystem_0 ()
    scsm1 = set_diagram_name (scsm1, "ModelReference");
    ctx = [...
          ["// SimulationMode = ""Normal""";
-         "// ModelName = ""sldemo_wheelspeed_absbrake"""]];
+          "// ModelName = ""sldemo_wheelspeed_absbrake"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -102,7 +102,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag2] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("IN_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "2"}];
        params.concatd[{"otsz", "-1"}];
        params.concatd[{"ot", "-1"}];
@@ -111,7 +111,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_size (blk1, [15, 10]);
    [scsm1, block_tag1] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
@@ -131,7 +131,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(ctrl)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -147,7 +147,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 270);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_block ("MUX");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"in", "3"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [0, 0, 0]);
@@ -162,7 +162,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_block ("EXPRESSION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"%nin", "1"}];
        params.concatd[{"%exx", "1.0 - u1 / (u2 + (u2 == 0) * eps)"}];
        params.concatd[{"%usenz", "0"}];
@@ -185,7 +185,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_block ("INTEGRAL_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"x0", "0"}];
        params.concatd[{"reinit", "0"}];
        params.concatd[{"satur", "0"}];
@@ -205,7 +205,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_block ("LOOKUP_c");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"Method", "1"}];
        params.concatd[{"xx", "slip"}];
        params.concatd[{"yy", "mu"}];
@@ -225,7 +225,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(1/Rr)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -242,7 +242,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"C", "0.2"}];
    blk = set_block_parameters (blk, params);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -268,7 +268,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag11] = add_block (scsm, blk);
    blk = instantiate_block ("SUMMATION");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"Datatype", "-1"}];
        params.concatd[{"sgn", "[ +1, -1 ]"}];
        params.concatd[{"satur", "1"}];
@@ -285,7 +285,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag12] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(Rr)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -301,7 +301,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag13] = add_block (scsm, blk);
    blk = instantiate_block ("INTEGRAL_m");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"x0", "v0"}];
        params.concatd[{"reinit", "0"}];
        params.concatd[{"satur", "1"}];
@@ -321,7 +321,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag14] = add_block (scsm, blk);
    blk = instantiate_block ("GAINBLK");
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"gain", "diag(-1/m)"}];
        params.concatd[{"over", "1"}];
    blk = set_block_parameters (blk, params);
@@ -358,7 +358,7 @@ function scsm = subsystem_0 ()
    scsm = add_explicit_link (scsm, [block_tag3, "1"], [block_tag4, "1"], [50, 0; 0, -140]);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [357, 363]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Modeling an Anti-Lock Braking System (ABS) "}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -366,7 +366,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag16] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [341, 19]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Copyright 1990-2007 The MathWorks, Inc."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -379,11 +379,11 @@ sldemo_absbrake = set_final_time (sldemo_absbrake, "25");
 tol = [ "1e-6"; "1e-3"; "auto"; "25"; "0"; "ode45"; ".01" ];
 sldemo_absbrake = set_solver_parameters (sldemo_absbrake, tol);
 wks = ...
-      ["_final_simulation_time = 25";
-      " // Load initialization data";
-	"sldemo_absdata"];
+   ["_final_simulation_time = 25";
+    " // Load initialization data";
+    "sldemo_absdata"];
 sldemo_absbrake = set_model_workspace (sldemo_absbrake, wks);
 
-sldemo_absbrake = evaluate_model (sldemo_absbrake); // %scicos_context);
+sldemo_absbrake = evaluate_model (sldemo_absbrake);
 
 scsm = sldemo_absbrake;

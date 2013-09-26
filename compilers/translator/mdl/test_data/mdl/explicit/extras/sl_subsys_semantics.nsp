@@ -12,7 +12,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_name (scsm, "sl_subsys_semantics");
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [226, 276]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Subsystem Semantics"}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -20,7 +20,7 @@ function scsm = subsystem_0 ()
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [236, 33]);
-   params = cell(0,2);
+   params = cell (0, 2);
        params.concatd[{"txt", "Copyright 1990-2011 The MathWorks, Inc."}];
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
@@ -33,9 +33,9 @@ sl_subsys_semantics = set_final_time (sl_subsys_semantics, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 sl_subsys_semantics = set_solver_parameters (sl_subsys_semantics, tol);
 wks = ...
-      ["_final_simulation_time = 10.0"];
+   ["_final_simulation_time = 10.0"];
 sl_subsys_semantics = set_model_workspace (sl_subsys_semantics, wks);
 
-sl_subsys_semantics = evaluate_model (sl_subsys_semantics); // %scicos_context);
+sl_subsys_semantics = evaluate_model (sl_subsys_semantics);
 
 scsm = sl_subsys_semantics;
