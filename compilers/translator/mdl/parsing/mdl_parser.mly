@@ -1,7 +1,7 @@
 %{
 (***********************************************************************)
 (*                                                                     *)
-(*                        SciCos compiler                              *)
+(*                        Simport                                      *)
 (*                                                                     *)
 (*            Pierre Weis                                              *)
 (*                                                                     *)
@@ -211,24 +211,6 @@ let make_matdata_section_item loc nr rs =
   let construct = "a matdata section" in
   let nr = make_int construct loc nr in
   { matdata_num_records = nr; matdata_records = rs; }
-;;
-
-let mk_binding id v =
-  { Binding.bound_ident = id; bound_value = v; }
-;;
-
-let port_ident = "Port";;
-let port_number_ident = "PortNumber";;
-let treat_as_atomic_unit_ident = "TreatAsAtomicUnit";;
-let dimension_ident = "Dimension";;
-
-let mk_port_binding = mk_binding port_ident;;
-let mk_port_number_binding = mk_binding port_number_ident;;
-let mk_treat_as_atomic_unit_binding = mk_binding treat_as_atomic_unit_ident;;
-let mk_dimension_binding = mk_binding dimension_ident;;
-
-let make_block_interface_parameter pname ptype =
-  mk_binding pname ptype
 ;;
 
 let make_block_interface btype bstype bsblock bports biparams = {
