@@ -1036,10 +1036,10 @@ let deep_workspace_section wss =
       Wsdatasource_item wsd;
       Wsmcode_item wsv;
     ] ->
-    let dwsc = deep_simulink_code wsv in
+    let dwsc = Code_source_string (deep_simulink_code wsv) in
     let dcw =  {
         workspace_data_source = Some wsd;
-        workspace_code_source = Code_source_string dwsc;
+        workspace_code_source = dwsc;
       } in
     [ Deep_code_workspace dcw ]
 
@@ -1104,9 +1104,10 @@ let deep_workspace_section wss =
       workspace_file_data = s;
       workspace_mat_file_name = None;
     } in
+    let dwsc = Code_source_string (deep_simulink_code wsv) in
     let dcw = {
      workspace_data_source = None;
-     workspace_code_source = Code_source_file (deep_simulink_code wsv);
+     workspace_code_source = dwsc;
     } in
     [ Deep_file_data_workspace dwsf;
       Deep_code_workspace dcw; ]
@@ -1127,9 +1128,10 @@ let deep_workspace_section wss =
   | Some [
       Wsmcode_item wsv;
     ] ->
+    let dwsc = Code_source_string (deep_simulink_code wsv) in
     let dcw = {
      workspace_data_source = None;
-     workspace_code_source = Code_source_file (deep_simulink_code wsv);
+     workspace_code_source = dwsc;
     } in
     [ Deep_code_workspace dcw; ]
 
