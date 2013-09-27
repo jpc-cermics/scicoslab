@@ -109,8 +109,9 @@ let print_target_script ppf script =
 (*prerr_endline ("printing buffer line " ^ s);*)
     Buffer.clear b;
     Format.fprintf ppf
-      (if first then "\"%s\"" else ";@ \"%s\"")
-      s in
+      (if first then
+	  format_of_string "\"%s\"" else
+	  format_of_string ";@ \"%s\"") s in
 
   let rec loop i first =
     if i <= lim then
