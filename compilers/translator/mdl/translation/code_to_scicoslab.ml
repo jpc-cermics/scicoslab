@@ -14,7 +14,7 @@
 
 (* $Id$ *)
 
-(** The set of instructions to generate Scicos schemes for Scioslab. *)
+(** The set of instructions to generate Scicos schemes for Scicoslab. *)
 
 open Mdl_ast;;
 open Mdl_deep_ast;;
