@@ -372,9 +372,9 @@ let deep_block_type_name blis =
         accu blis
     | Block_source_type bl_src_type ->
       let src_block_type_opt =
-        deep_source_type bl_src_type src_bl_opt in
+        deep_source_type bl_src_type src_ty_opt in
       let accu =
-        match src_bl_opt with
+        match src_ty_opt with
         | None -> accu
         | Some _ ->
           make_source_type_block_binding bl_src_type :: accu in
