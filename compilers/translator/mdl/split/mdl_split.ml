@@ -400,91 +400,6 @@ let split_inport_shadow lines blocks =
   loop [] lines blocks
 ;;
 
-let keep_all_connected_blocks explicit_lines explicit_blocks =
-  let mean_blocks_by_system = Configuration.get_mean_blocks_by_system () in
-
-  (* Build table name -> block *)
-  let get_explicit_block, add_explicit_block =
-    let map_names_explicit_blocks = Hashtbl.create mean_blocks_by_system in
-    let get_explicit_block explicit_block_name =
-      Hashtbl.find map_names_explicit_blocks explicit_block_name in
-    let add_explicit_block block_name explicit_block =
-      Hashtbl.add map_names_explicit_blocks block_name explicit_block in
-    (get_explicit_block, add_explicit_block) in
-  let get_explicit_block_name = function
-    | Explicit_block_reference {
-        explicit_block_ref_name = explicit_block_name;
-        _;
-      } -> explicit_block_name
-    | Explicit_block_regular {
-        explicit_block_reg_name = explicit_block_name;
-        _;
-      } -> explicit_block_name in
-  let rec loop = function
-    | [] -> ()
-    | explicit_block :: explicit_blocks -> begin
-        let explicit_block_name = get_explicit_block_name explicit_block in
-          add_explicit_block explicit_block_name explicit_block;
-          loop explicit_blocks
-      end in
-  loop explicit_blocks;
-
-  (* Build the table of non orphan blocks *)
-  (* using the previously built table name -> block *)
-  let connected_explicit_blocks = Hashtbl.create mean_blocks_by_system in
-  let add_connected_block_name block_name =
-    if not (Hashtbl.mem connected_explicit_blocks block_name) then
-      let explicit_block = get_explicit_block block_name in
-      Hashtbl.add connected_explicit_blocks block_name explicit_block in
-  let rec loop = function
-    | [] -> ()
-    | Explicit_line_connection {
-        explicit_line_source = {
-          connector_block = src_explicit_block_name;
-          _;
-        };
-        explicit_line_destination = explicit_line_destination;
-        _;
-      } :: explicit_lines
-    | Explicit_line_directed {
-        explicit_line_source = {
-          connector_block = src_explicit_block_name;
-          _;
-        };
-        explicit_line_destination = explicit_line_destination;
-        _;
-      } :: explicit_lines ->
-        add_connected_block_name src_explicit_block_name;
-        begin match explicit_line_destination with
-          | None -> ()
-          | Some {
-              connector_block = dst_explicit_block_name;
-              _;
-            } -> add_connected_block_name dst_explicit_block_name;
-        end;
-        loop explicit_lines in
-  loop explicit_lines;
-
-  (* Return the non orphan list of blocks *)
-  (* Hash_table.values son_blocks *)
-  (* todo: add debug when blocks are really stripped *)
-  let out_blocks = Hash_table.values connected_explicit_blocks in
-  let in_blocks_count = List.length explicit_blocks in
-  let out_blocks_count = List.length out_blocks in
-  let diff = in_blocks_count - out_blocks_count in
-  if diff <> 0 then
-    split_warning (Printf.sprintf
-      "%d blocks has been removed." diff);
-  out_blocks
-;;
-
-(* If there is only one block, we consider the block as connected, *)
-(* and we don't remove it					   *)
-let keep_connected_blocks lines = function
-  | [ _blk ] as blocks -> blocks
-  | blks -> keep_all_connected_blocks lines blks
-;;
-
 let rec split_explicit_system body_kind = function
   | {
       explicit_system_name = _system_name;
@@ -499,11 +414,6 @@ let rec split_explicit_system body_kind = function
       split_lines explicit_lines explicit_blocks in
     let explicit_lines, explicit_blocks =
       split_inport_shadow explicit_lines explicit_blocks in
-
-    let explicit_blocks =
-      match body_kind with
-      | Model -> keep_connected_blocks explicit_lines explicit_blocks
-      | Library -> explicit_blocks in
 
     let explicit_blocks =
 
