@@ -180,15 +180,18 @@ let print_workspace ppf workspace =
         begin match code with
         | Code_source_string code -> code
         | Code_source_file fname ->
+Say.debug (Printf.sprintf "Deep_code_workspace, Code_source_file %s" fname);
           Printf.sprintf "load %S" fname
         end
       | Deep_code_workspace {
-          workspace_data_source = Some _fname;
+          workspace_data_source = Some fname;
           workspace_code_source = code;
         } ->
+Say.debug (Printf.sprintf "Deep_code_workspace, workspace_data_source %s" fname);
         begin match code with
         | Code_source_string code -> code
         | Code_source_file fname ->
+Say.debug (Printf.sprintf "Deep_code_workspace, Code_source_file %s" fname);
           Printf.sprintf "load %S" fname
         end
       | Deep_file_data_workspace {
@@ -198,8 +201,9 @@ let print_workspace ppf workspace =
         data_string
       | Deep_file_data_workspace {
           workspace_file_data = data_string;
-          workspace_mat_file_name = Some _fname;
+          workspace_mat_file_name = Some fname;
         } ->
+Say.debug (Printf.sprintf "Workspace_mat_file %s" fname);
         data_string in
 
     Format.fprintf ppf "%a" print_matlab_script workspace_line in
