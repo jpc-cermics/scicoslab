@@ -876,7 +876,7 @@ and compile_model_body = function
        workspace_code_source =
          Code_source_string (
            Printf.sprintf
-             "_final_simulation_time = %s" final_simulation_time);
+             "_final_simulation_time = %s;" final_simulation_time);
      } :: ws
 
    and add_initfcn ws =
