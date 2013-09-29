@@ -3157,3 +3157,9 @@ Block {
 
 }
 # End of Simport Pervasives specification.
+
+#
+# Local Variables:
+#  compile-command: "cd ..; make"
+#  End:
+#
