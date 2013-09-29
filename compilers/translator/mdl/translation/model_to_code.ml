@@ -177,7 +177,7 @@ let compile_annotations
          explicit_annotation_position = deep_annotation_position;
          explicit_annotation_font = explicit_font;
          explicit_annotation_graphical = _explicit_font_and_colors;
-         explicit_annotation_defaults = _explicit_annotation_defaults;
+         explicit_annotation_graphical_defaults = _explicit_annotation_graphical_defaults;
       } :: annotations ->
       assert (String.length annotation_name <> 0);
     let parameters =
@@ -570,7 +570,8 @@ let rec compile_blocks table system_location index system_funs blocks =
               let treat_as_atomic_unit =
                 ebg.explicit_block_treat_as_atomic_unit in
               match treat_as_atomic_unit with
-              | None -> code
+              | None ->
+                code
               | Some taau ->
                 Set_super_block_atomic_property (block_id, taau) :: code in
 

@@ -2,6 +2,61 @@
 // from MDL source file mdl/explicit/extras/sldemo_msfcn_edge_detect.mdl
 exec('NSP/toolboxes/scicos-4.4/loader.sce');
 
+function scsm = subsystem_1 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [150, 184, 648, 484]);
+   scsm = set_diagram_name (scsm, "Accelerator Simulation");
+
+endfunction;
+
+function scsm = subsystem_2 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [150, 184, 648, 484]);
+   scsm = set_diagram_name (scsm, "SubSystem1");
+
+endfunction;
+
+function scsm = subsystem_3 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [150, 184, 648, 484]);
+   scsm = set_diagram_name (scsm, "SubSystem2");
+
+endfunction;
+
+function scsm = subsystem_4 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [150, 184, 648, 484]);
+   scsm = set_diagram_name (scsm, "SubSystem4");
+
+endfunction;
+
+function scsm = subsystem_5 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [150, 184, 648, 484]);
+   scsm = set_diagram_name (scsm, "SubSystem5");
+
+endfunction;
+
 function scsm = subsystem_0 ()
 
    scsm = instantiate_diagram ();
@@ -10,35 +65,25 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [257, 203, 1248, 659]);
    scsm = set_diagram_name (scsm, "sldemo_msfcn_edge_detect");
-   blk = instantiate_super_block ();
-   blk = set_block_icon_text (blk, "M-S-Function?");
-   scsm1 = instantiate_diagram ();
-   scsm1 = set_diagram_name (scsm1, "M-S-Function");
-   ctx = [...
-         ["// Parameters = ""121,''''Clean Source Image''''""";
-          "// FunctionName = ""mlplaymovie"""]];
-   scsm1 = set_diagram_context (scsm1, ctx);
-   blk1 = instantiate_block ("IN_f");
-   params = cell (0, 2);
-       params.concatd[{"prt", "1"}];
-       params.concatd[{"otsz", "-1"}];
-       params.concatd[{"ot", "-1"}];
-   blk1 = set_block_parameters (blk1, params);
-   blk1 = set_block_origin (blk1, [10, 10]);
-   blk1 = set_block_size (blk1, [15, 10]);
-   [scsm1, block_tag] = add_block (scsm1, blk1);
-   blk = fill_super_block (blk, scsm1);
-   blk = set_block_bg_color (blk, [1, 1, 1]);
-   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = instantiate_block ("SPLIT_f");
    blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 2);
+   blk = set_block_origin (blk, [-1, -1]);
+   [scsm, block_tag] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
    blk = set_block_nout (blk, 0);
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_origin (blk, [665, 350]);
-   blk = set_block_size (blk, [70, 42]);
+   blk = set_block_origin (blk, [339, 173]);
+   blk = set_block_size (blk, [227, 75]);
    blk = set_block_theta (blk, 0);
-   [scsm, block_tag] = add_block (scsm, blk);
+   tmp_diag = subsystem_1 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_super_block ();
    blk = set_block_icon_text (blk, "M-S-Function?");
    scsm1 = instantiate_diagram ();
@@ -55,14 +100,14 @@ function scsm = subsystem_0 ()
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [10, 10]);
    blk1 = set_block_size (blk1, [15, 10]);
-   [scsm1, block_tag0] = add_block (scsm1, blk1);
+   [scsm1, block_tag1] = add_block (scsm1, blk1);
    blk1 = instantiate_block ("OUT_f");
    params = cell (0, 2);
        params.concatd[{"prt", "1"}];
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [450, 10]);
    blk1 = set_block_size (blk1, [15, 10]);
-   [scsm1, block_tag1] = add_block (scsm1, blk1);
+   [scsm1, block_tag2] = add_block (scsm1, blk1);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -75,12 +120,109 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [370, 269]);
    blk = set_block_size (blk, [120, 44]);
    blk = set_block_theta (blk, 0);
-   [scsm, block_tag0] = add_block (scsm, blk);
-   blk = instantiate_block ("SPLIT_f");
-   blk = set_block_nin (blk, 1);
-   blk = set_block_nout (blk, 2);
-   blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag1] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_icon_text (blk, "M-S-Function?");
+   scsm1 = instantiate_diagram ();
+   scsm1 = set_diagram_name (scsm1, "M-S-Function");
+   ctx = [...
+         ["// Parameters = ""''''sldemoMovie''''""";
+          "// FunctionName = ""mlloadmovie"""]];
+   scsm1 = set_diagram_context (scsm1, ctx);
+   blk1 = instantiate_block ("OUT_f");
+   params = cell (0, 2);
+       params.concatd[{"prt", "1"}];
+   blk1 = set_block_parameters (blk1, params);
+   blk1 = set_block_origin (blk1, [450, 10]);
+   blk1 = set_block_size (blk1, [15, 10]);
+   [scsm1, block_tag2] = add_block (scsm1, blk1);
+   blk = fill_super_block (blk, scsm1);
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 1);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Load Movie");
+   blk = set_block_origin (blk, [85, 267]);
+   blk = set_block_size (blk, [100, 48]);
+   blk = set_block_theta (blk, 0);
+   [scsm, block_tag2] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_origin (blk, [315, 124]);
+   blk = set_block_size (blk, [280, 24]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_2 ();
+   params = cell (0, 3);
+       params.concatd[{"filename", "mlsobelfilt.m", "filename"}]
+   blk = set_block_mask (blk, params, "?");
+   ctx = [...
+         "x = sfundemo_maskdisp"];
+   tmp_diag = set_diagram_context (tmp_diag, ctx);
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag3] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_origin (blk, [605, 124]);
+   blk = set_block_size (blk, [287, 24]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_3 ();
+   params = cell (0, 3);
+       params.concatd[{"filename", "mlplaymovie.m", "filename"}]
+   blk = set_block_mask (blk, params, "?");
+   ctx = [...
+         "x = sfundemo_maskdisp"];
+   tmp_diag = set_diagram_context (tmp_diag, ctx);
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag4] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_origin (blk, [317, 85]);
+   blk = set_block_size (blk, [277, 22]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_4 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag5] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_origin (blk, [15, 124]);
+   blk = set_block_size (blk, [287, 24]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_5 ();
+   params = cell (0, 3);
+       params.concatd[{"filename", "mlloadmovie.m", "filename"}]
+   blk = set_block_mask (blk, params, "?");
+   ctx = [...
+         "x = sfundemo_maskdisp"];
+   tmp_diag = set_diagram_context (tmp_diag, ctx);
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_super_block ();
    blk = set_block_icon_text (blk, "M-S-Function?");
    scsm1 = instantiate_diagram ();
@@ -97,7 +239,7 @@ function scsm = subsystem_0 ()
    blk1 = set_block_parameters (blk1, params);
    blk1 = set_block_origin (blk1, [10, 10]);
    blk1 = set_block_size (blk1, [15, 10]);
-   [scsm1, block_tag2] = add_block (scsm1, blk1);
+   [scsm1, block_tag7] = add_block (scsm1, blk1);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
@@ -109,39 +251,40 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [665, 270]);
    blk = set_block_size (blk, [70, 42]);
    blk = set_block_theta (blk, 0);
-   [scsm, block_tag2] = add_block (scsm, blk);
+   [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_super_block ();
    blk = set_block_icon_text (blk, "M-S-Function?");
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "M-S-Function");
    ctx = [...
-         ["// Parameters = ""''''sldemoMovie''''""";
-          "// FunctionName = ""mlloadmovie"""]];
+         ["// Parameters = ""121,''''Clean Source Image''''""";
+          "// FunctionName = ""mlplaymovie"""]];
    scsm1 = set_diagram_context (scsm1, ctx);
-   blk1 = instantiate_block ("OUT_f");
+   blk1 = instantiate_block ("IN_f");
    params = cell (0, 2);
        params.concatd[{"prt", "1"}];
+       params.concatd[{"otsz", "-1"}];
+       params.concatd[{"ot", "-1"}];
    blk1 = set_block_parameters (blk1, params);
-   blk1 = set_block_origin (blk1, [450, 10]);
+   blk1 = set_block_origin (blk1, [10, 10]);
    blk1 = set_block_size (blk1, [15, 10]);
-   [scsm1, block_tag3] = add_block (scsm1, blk1);
+   [scsm1, block_tag8] = add_block (scsm1, blk1);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
-   blk = set_block_nin (blk, 0);
-   blk = set_block_nout (blk, 1);
+   blk = set_block_nin (blk, 1);
+   blk = set_block_nout (blk, 0);
    blk = set_block_evtnin (blk, 0);
    blk = set_block_evtnout (blk, 0);
    blk = set_block_flip (blk, 0);
-   blk = set_block_ident (blk, "Load Movie");
-   blk = set_block_origin (blk, [85, 267]);
-   blk = set_block_size (blk, [100, 48]);
+   blk = set_block_origin (blk, [665, 350]);
+   blk = set_block_size (blk, [70, 42]);
    blk = set_block_theta (blk, 0);
-   [scsm, block_tag3] = add_block (scsm, blk);
-   scsm = add_explicit_link (scsm, [block_tag0, "1"], [block_tag2, "1"], []);
-   scsm = add_explicit_link (scsm, [block_tag3, "1"], [block_tag1, "1"], [55, 0]);
-   scsm = add_explicit_link (scsm, [block_tag1, "1"], [block_tag0, "1"], []);
-   scsm = add_explicit_link (scsm, [block_tag1, "2"], [block_tag, "1"], [0, 80]);
+   [scsm, block_tag8] = add_block (scsm, blk);
+   scsm = add_explicit_link (scsm, [block_tag1, "1"], [block_tag7, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag2, "1"], [block_tag, "1"], [55, 0]);
+   scsm = add_explicit_link (scsm, [block_tag, "1"], [block_tag1, "1"], []);
+   scsm = add_explicit_link (scsm, [block_tag, "2"], [block_tag8, "1"], [0, 80]);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [408, 427]);
    params = cell (0, 2);
@@ -149,7 +292,7 @@ function scsm = subsystem_0 ()
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
    blk = set_block_parameters (blk, params);
-   [scsm, block_tag4] = add_block (scsm, blk);
+   [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [699, 329]);
    params = cell (0, 2);
@@ -157,7 +300,7 @@ function scsm = subsystem_0 ()
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
    blk = set_block_parameters (blk, params);
-   [scsm, block_tag5] = add_block (scsm, blk);
+   [scsm, block_tag10] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [704, 219]);
    params = cell (0, 2);
@@ -165,7 +308,7 @@ function scsm = subsystem_0 ()
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
    blk = set_block_parameters (blk, params);
-   [scsm, block_tag6] = add_block (scsm, blk);
+   [scsm, block_tag11] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [465, 62]);
    params = cell (0, 2);
@@ -173,7 +316,7 @@ function scsm = subsystem_0 ()
        params.concatd[{"font", "2"}];
        params.concatd[{"siz", "4"}];
    blk = set_block_parameters (blk, params);
-   [scsm, block_tag7] = add_block (scsm, blk);
+   [scsm, block_tag12] = add_block (scsm, blk);
 
 endfunction;
 sldemo_msfcn_edge_detect = subsystem_0 ();

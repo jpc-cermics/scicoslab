@@ -2,6 +2,1680 @@
 // from MDL source file mdl/explicit/extras/sl_subsys_semantics.mdl
 
 
+function scsm = subsystem_2 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, " Ambiguous execution order\nerror");
+
+endfunction;
+
+function scsm = subsystem_3 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, " Function-call subsystem with\nmerge blocks");
+
+endfunction;
+
+function scsm = subsystem_4 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, " Nested function-call");
+
+endfunction;
+
+function scsm = subsystem_5 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, " Subsystem\ndefinitions");
+
+endfunction;
+
+function scsm = subsystem_6 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Ambiguous execution order\nerror due to feedback of\nmodified function-call output\nbetween two subsystems");
+
+endfunction;
+
+function scsm = subsystem_7 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Ambiguous execution order\nerror due to feedback of \nmodified function-call output");
+
+endfunction;
+
+function scsm = subsystem_8 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Branching of function-call\nsignals");
+
+endfunction;
+
+function scsm = subsystem_9 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Data dependency involving\nbranched  function-call\nsignals");
+
+endfunction;
+
+function scsm = subsystem_10 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Data dependency violation\ninvolving a merge block \nand a Stateflow chart");
+
+endfunction;
+
+function scsm = subsystem_11 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Data dependency violation\ninvolving atomic subsystem\nand gain block");
+
+endfunction;
+
+function scsm = subsystem_12 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Data dependency violation\ninvolving block between\ntwo function-call subsystems");
+
+endfunction;
+
+function scsm = subsystem_13 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Data dependency violation\ninvolving block driven by\nthe function-call initiator");
+
+endfunction;
+
+function scsm = subsystem_14 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Data dependency violation \ninvovling branched function-call  \nsignal and block connecting \nfunction-call subsystems");
+
+endfunction;
+
+function scsm = subsystem_15 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Data sharing between\ntwo function-call subsystems\nwith common initiator");
+
+endfunction;
+
+function scsm = subsystem_16 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Enabled subsystem containing\nfunction-call initiator with\ndata sharing");
+
+endfunction;
+
+function scsm = subsystem_17 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Enabled subsystem containing\nfunction-call subsystems that\nspecify reset behavior");
+
+endfunction;
+
+function scsm = subsystem_18 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Function-call initiator\nissues enable and\ndisable events");
+
+endfunction;
+
+function scsm = subsystem_19 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Function-call subsystem cycle \ndata dependency violation");
+
+endfunction;
+
+function scsm = subsystem_20 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Function-call subsystems\nincorrectly specify\nperiodic execution");
+
+endfunction;
+
+function scsm = subsystem_21 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Function-call subsystems\ninputs computed\nwithin called context");
+
+endfunction;
+
+function scsm = subsystem_22 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Function-call subsystems\nspecify periodic \nexecution");
+
+endfunction;
+
+function scsm = subsystem_23 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Indirect data dependency\nviolation");
+
+endfunction;
+
+function scsm = subsystem_24 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Interpreting outputs\nof function-call\nsubsystems");
+
+endfunction;
+
+function scsm = subsystem_25 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Invalid feedback loop \ninvolving subsystems \nconnected to branched\nfunction-call signals");
+
+endfunction;
+
+function scsm = subsystem_26 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Multiple initiators of\na function-call subsystem");
+
+endfunction;
+
+function scsm = subsystem_27 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Nested data dependency\nviolation");
+
+endfunction;
+
+function scsm = subsystem_28 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Nested function-call\nwith data sharing");
+
+endfunction;
+
+function scsm = subsystem_1 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [198, 84, 1075, 742]);
+   scsm = set_diagram_name (scsm, " Function-call\nsubsystems");
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 0, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, " Ambiguous execution order\nerror");
+   blk = set_block_origin (blk, [725, 403]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_2 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0, 1, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, " Function-call subsystem with\nmerge blocks");
+   blk = set_block_origin (blk, [585, 488]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_3 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag0] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0, 1, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, " Nested function-call");
+   blk = set_block_origin (blk, [25, 488]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_4 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag1] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_origin (blk, [725, 608]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_5 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag2] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 0, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Ambiguous execution order\nerror due to feedback of\nmodified function-call output\nbetween two subsystems");
+   blk = set_block_origin (blk, [445, 303]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_6 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag3] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 0, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Ambiguous execution order\nerror due to feedback of \nmodified function-call output");
+   blk = set_block_origin (blk, [305, 303]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_7 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag4] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0, 1, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Branching of function-call\nsignals");
+   blk = set_block_origin (blk, [585, 403]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_8 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag5] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 0, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Data dependency involving\nbranched  function-call\nsignals");
+   blk = set_block_origin (blk, [730, 193]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_9 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag6] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 0, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Data dependency violation\ninvolving a merge block \nand a Stateflow chart");
+   blk = set_block_origin (blk, [585, 303]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_10 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag7] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 0, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Data dependency violation\ninvolving atomic subsystem\nand gain block");
+   blk = set_block_origin (blk, [725, 303]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_11 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag8] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 0, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Data dependency violation\ninvolving block between\ntwo function-call subsystems");
+   blk = set_block_origin (blk, [165, 303]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_12 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag9] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 0, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Data dependency violation\ninvolving block driven by\nthe function-call initiator");
+   blk = set_block_origin (blk, [25, 303]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_13 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag10] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 0, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Data dependency violation \ninvovling branched function-call  \nsignal and block connecting \nfunction-call subsystems");
+   blk = set_block_origin (blk, [25, 98]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_14 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag11] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0, 1, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Data sharing between\ntwo function-call subsystems\nwith common initiator");
+   blk = set_block_origin (blk, [305, 488]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_15 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag12] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0, 1, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Enabled subsystem containing\nfunction-call initiator with\ndata sharing");
+   blk = set_block_origin (blk, [445, 488]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_16 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag13] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0, 1, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Enabled subsystem containing\nfunction-call subsystems that\nspecify reset behavior");
+   blk = set_block_origin (blk, [25, 403]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_17 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag14] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0, 1, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Function-call initiator\nissues enable and\ndisable events");
+   blk = set_block_origin (blk, [305, 403]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_18 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag15] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 0, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Function-call subsystem cycle \ndata dependency violation");
+   blk = set_block_origin (blk, [25, 193]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_19 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag16] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 0, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Function-call subsystems\nincorrectly specify\nperiodic execution");
+   blk = set_block_origin (blk, [445, 193]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_20 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag17] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 0, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Function-call subsystems\ninputs computed\nwithin called context");
+   blk = set_block_origin (blk, [590, 193]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_21 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag18] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0, 1, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Function-call subsystems\nspecify periodic \nexecution");
+   blk = set_block_origin (blk, [165, 403]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_22 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag19] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 0, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Indirect data dependency\nviolation");
+   blk = set_block_origin (blk, [165, 193]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_23 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag20] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0, 1, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Interpreting outputs\nof function-call\nsubsystems");
+   blk = set_block_origin (blk, [445, 403]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_24 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag21] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 0, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Invalid feedback loop \ninvolving subsystems \nconnected to branched\nfunction-call signals");
+   blk = set_block_origin (blk, [165, 98]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_25 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag22] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0, 1, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Multiple initiators of\na function-call subsystem");
+   blk = set_block_origin (blk, [725, 488]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_26 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag23] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 0, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Nested data dependency\nviolation");
+   blk = set_block_origin (blk, [305, 193]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_27 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag24] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0, 1, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Nested function-call\nwith data sharing");
+   blk = set_block_origin (blk, [165, 488]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_28 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag25] = add_block (scsm, blk);
+   blk = instantiate_block ("TEXT_f");
+   blk = set_block_origin (blk, [30, 604]);
+   params = struct ();
+       params.txt = "Function-call subsystems implement callable functions using Simulink blocks.\nFunction-call subsystems do not execute on their own, they are executed by a\nfunction-call initiator. Stateflow charts, function-call generator, and S-functions\nare function-call initiators, the most common being a Stateflow chart.\nBelow are examples showing valid and invalid uses of function-call subsystems.";
+       params.font = "2";
+       params.siz = "4";
+   blk = set_block_parameters (blk, params);
+   [scsm, block_tag26] = add_block (scsm, blk);
+
+endfunction;
+
+function scsm = subsystem_30 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, " Subsystem\ndefinitions");
+
+endfunction;
+
+function scsm = subsystem_31 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Comparison of enable port \nand outport settings");
+
+endfunction;
+
+function scsm = subsystem_32 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Discrete vs. continuous\nenabled subsystem\nexamples");
+
+endfunction;
+
+function scsm = subsystem_33 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Enabled subsystem\ndemonstration");
+
+endfunction;
+
+function scsm = subsystem_29 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [75, 650, 761, 862]);
+   scsm = set_diagram_name (scsm, "Enabled\nsubsystems");
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_origin (blk, [560, 162]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_30 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0, 1, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Comparison of enable port \nand outport settings");
+   blk = set_block_origin (blk, [300, 57]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_31 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag0] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0, 1, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Discrete vs. continuous\nenabled subsystem\nexamples");
+   blk = set_block_origin (blk, [155, 57]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_32 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag1] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0, 1, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Enabled subsystem\ndemonstration");
+   blk = set_block_origin (blk, [15, 57]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_33 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag2] = add_block (scsm, blk);
+   blk = instantiate_block ("TEXT_f");
+   blk = set_block_origin (blk, [22, 175]);
+   params = struct ();
+       params.txt = "Enabled subsystems let you create conditionally executed subsystems\nthat are only executed when the enabling signal is greater than\nzero.  Enabled subsystems give you control over the initial value of\nthe output signals and whether or not to reset states on each enable.";
+       params.font = "2";
+       params.siz = "4";
+   blk = set_block_parameters (blk, params);
+   [scsm, block_tag3] = add_block (scsm, blk);
+
+endfunction;
+
+function scsm = subsystem_35 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, " Subsystem\ndefinitions");
+
+endfunction;
+
+function scsm = subsystem_36 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Enable with Trigger\n subsystem overview");
+
+endfunction;
+
+function scsm = subsystem_34 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [74, 500, 760, 712]);
+   scsm = set_diagram_name (scsm, "Enabled with trigger\nsubsystems");
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_origin (blk, [545, 72]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_35 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0, 1, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Enable with Trigger\n subsystem overview");
+   blk = set_block_origin (blk, [25, 52]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_36 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag0] = add_block (scsm, blk);
+   blk = instantiate_block ("TEXT_f");
+   blk = set_block_origin (blk, [22, 180]);
+   params = struct ();
+       params.txt = "Enabled with trigger subsystems let you create conditionally executed\nsubsystems that are only executed when the enabling signal is greater than\nzero and when an edge is seen on a trigger signal. Enabled with trigger \nsubsystems give you control over the initial value of the output signals\nand whether or not to reset states on each enable.";
+       params.font = "2";
+       params.siz = "4";
+   blk = set_block_parameters (blk, params);
+   [scsm, block_tag1] = add_block (scsm, blk);
+
+endfunction;
+
+function scsm = subsystem_38 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, " Subsystem\ndefinitions");
+
+endfunction;
+
+function scsm = subsystem_39 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "For subsystem\nexample1");
+
+endfunction;
+
+function scsm = subsystem_40 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "For subsystem example\nwith Assignment block");
+
+endfunction;
+
+function scsm = subsystem_37 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [272, 504, 982, 716]);
+   scsm = set_diagram_name (scsm, "For\nsubsystems");
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_origin (blk, [575, 42]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_38 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0, 1, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "For subsystem\nexample1");
+   blk = set_block_origin (blk, [40, 47]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_39 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag0] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0, 1, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "For subsystem example\nwith Assignment block");
+   blk = set_block_origin (blk, [205, 47]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_40 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag1] = add_block (scsm, blk);
+   blk = instantiate_block ("TEXT_f");
+   blk = set_block_origin (blk, [33, 130]);
+   params = struct ();
+       params.txt = "A for subsystem is created by placing a for-iterator within a subsystem block.\nA for subsystem will run a fixed number of iterations on each model time\nstep. The number of iterations can be an external input to the for subsystem\nor specified internally on the for-iterator block.\n\nA for subsystem is very similar to a while subsystem with the restriction\nthat the number of iterations on any given time step is fixed.\n";
+       params.font = "2";
+       params.siz = "4";
+   blk = set_block_parameters (blk, params);
+   [scsm, block_tag2] = add_block (scsm, blk);
+
+endfunction;
+
+function scsm = subsystem_42 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, " Subsystem\ndefinitions");
+
+endfunction;
+
+function scsm = subsystem_43 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "For Each subsystem\nvectorization example1");
+
+endfunction;
+
+function scsm = subsystem_44 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "For Each subsystem \ncontinuous states example");
+
+endfunction;
+
+function scsm = subsystem_45 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "For Each subsystem \nvectorization example 2");
+
+endfunction;
+
+function scsm = subsystem_41 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [960, 696, 1676, 879]);
+   scsm = set_diagram_name (scsm, "For Each\nsubsystems");
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_origin (blk, [575, 48]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_42 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0, 1, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "For Each subsystem\nvectorization example1");
+   blk = set_block_origin (blk, [40, 52]);
+   blk = set_block_size (blk, [138, 30]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_43 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag0] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0, 1, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "For Each subsystem \ncontinuous states example");
+   blk = set_block_origin (blk, [345, 53]);
+   blk = set_block_size (blk, [122, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_44 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag1] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0, 1, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "For Each subsystem \nvectorization example 2");
+   blk = set_block_origin (blk, [205, 53]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_45 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag2] = add_block (scsm, blk);
+   blk = instantiate_block ("TEXT_f");
+   blk = set_block_origin (blk, [33, 126]);
+   params = struct ();
+       params.txt = "A for each subsystem is created by placing a for each block within a subsystem block.\nA for each subsystem will repeat the algorithm on individual elements or subarrays of an \ninput signal.\nA for each subsystem keeps block states separate for each element or subarray that it \nprocesses.";
+       params.font = "2";
+       params.siz = "4";
+   blk = set_block_parameters (blk, params);
+   [scsm, block_tag3] = add_block (scsm, blk);
+
+endfunction;
+
+function scsm = subsystem_47 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, " Subsystem\ndefinitions");
+
+endfunction;
+
+function scsm = subsystem_48 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Clutch model using\nthe If block");
+
+endfunction;
+
+function scsm = subsystem_49 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "If block and \naction subsystem\nexample");
+
+endfunction;
+
+function scsm = subsystem_50 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "If block and \naction subsystem\nillegal example");
+
+endfunction;
+
+function scsm = subsystem_51 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "If block example\nusing state resetting ");
+
+endfunction;
+
+function scsm = subsystem_52 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Switch-case block and\naction subsystem\nillegal example");
+
+endfunction;
+
+function scsm = subsystem_53 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Switch-case block and \naction subsystem\nexample");
+
+endfunction;
+
+function scsm = subsystem_46 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [28, 380, 714, 610]);
+   scsm = set_diagram_name (scsm, "If and  switch-case\naction subsystems");
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_origin (blk, [560, 130]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_47 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0, 1, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Clutch model using\nthe If block");
+   blk = set_block_origin (blk, [345, 125]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_48 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag0] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0, 1, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "If block and \naction subsystem\nexample");
+   blk = set_block_origin (blk, [55, 125]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_49 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag1] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 0, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "If block and \naction subsystem\nillegal example");
+   blk = set_block_origin (blk, [55, 45]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_50 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag2] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0, 1, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "If block example\nusing state resetting ");
+   blk = set_block_origin (blk, [345, 45]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_51 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag3] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 0, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Switch-case block and\naction subsystem\nillegal example");
+   blk = set_block_origin (blk, [200, 45]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_52 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag4] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0, 1, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Switch-case block and \naction subsystem\nexample");
+   blk = set_block_origin (blk, [200, 125]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_53 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag5] = add_block (scsm, blk);
+   blk = instantiate_block ("TEXT_f");
+   blk = set_block_origin (blk, [21, 188]);
+   params = struct ();
+       params.txt = "Action subsystems are the bodies for If or SwitchCase type operations. Specifically,\naction subsystems can be thought of as an intersection of the capabilities\nof function-call subsystems and enabled subsystems. Double-click on the \n''Subsystem definitions'' button to the right for more details.";
+       params.font = "2";
+       params.siz = "4";
+   blk = set_block_parameters (blk, params);
+   [scsm, block_tag6] = add_block (scsm, blk);
+
+endfunction;
+
+function scsm = subsystem_54 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [98, 267, 744, 691]);
+   scsm = set_diagram_name (scsm, "More Info");
+
+endfunction;
+
+function scsm = subsystem_56 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, " Subsystem\ndefinitions");
+
+endfunction;
+
+function scsm = subsystem_57 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Ambiguous execution order \ndue to data dependency conflict\nerror");
+
+endfunction;
+
+function scsm = subsystem_58 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Ambiguous execution order \ndue to nonlatched \ntriggered subsystem in loop\nerror");
+
+endfunction;
+
+function scsm = subsystem_59 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Latched and nonlatched\ntriggerend subsystems");
+
+endfunction;
+
+function scsm = subsystem_60 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Latched input vs.\nmemory block");
+
+endfunction;
+
+function scsm = subsystem_61 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Latched triggered subsystems\nin a loop");
+
+endfunction;
+
+function scsm = subsystem_62 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Latched triggered subsystems\nin a loop without other blocks");
+
+endfunction;
+
+function scsm = subsystem_63 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Triggered subsystem\ndemonstration");
+
+endfunction;
+
+function scsm = subsystem_55 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [3, 421, 822, 859]);
+   scsm = set_diagram_name (scsm, "Triggered\nsubsystems");
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_origin (blk, [635, 383]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_56 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 0, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Ambiguous execution order \ndue to data dependency conflict\nerror");
+   blk = set_block_origin (blk, [195, 58]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_57 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag0] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 0, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Ambiguous execution order \ndue to nonlatched \ntriggered subsystem in loop\nerror");
+   blk = set_block_origin (blk, [45, 58]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_58 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag1] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0, 1, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Latched and nonlatched\ntriggerend subsystems");
+   blk = set_block_origin (blk, [195, 138]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_59 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag2] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0, 1, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Latched input vs.\nmemory block");
+   blk = set_block_origin (blk, [635, 138]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_60 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag3] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0, 1, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Latched triggered subsystems\nin a loop");
+   blk = set_block_origin (blk, [345, 138]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_61 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag4] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0, 1, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Latched triggered subsystems\nin a loop without other blocks");
+   blk = set_block_origin (blk, [490, 138]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_62 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag5] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0, 1, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Triggered subsystem\ndemonstration");
+   blk = set_block_origin (blk, [45, 138]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_63 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag6] = add_block (scsm, blk);
+   blk = instantiate_block ("TEXT_f");
+   blk = set_block_origin (blk, [47, 421]);
+   params = struct ();
+       params.txt = "Triggered subsystems enable you to implement software-triggering, \nhardware-triggering or a combination of the two.\n\nSoftware-triggering is defined as:\n  if (trigger_signal_edge_detected) {\n     out(t) = f(in(t));\n  }\n\nHardware-triggering is defined as:\n  if (trigger_signal_edge_detected) {\n     out(t) = f(in(t-h));   // h == last step size\n  }\n\nEach input port of a triggered subsystem configures whether or\nnot the input should be latched. A latched input provides the\nhardware-triggering semantics for that input port. Simulink\nmarks a latched input port with the symbol <L>.";
+       params.font = "2";
+       params.siz = "4";
+   blk = set_block_parameters (blk, params);
+   [scsm, block_tag7] = add_block (scsm, blk);
+
+endfunction;
+
+function scsm = subsystem_64 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Virtual and nonvirtual\nsubsystem overview");
+
+endfunction;
+
+function scsm = subsystem_66 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, " Subsystem\ndefinitions");
+
+endfunction;
+
+function scsm = subsystem_67 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "Do-While subsystem\nexample");
+
+endfunction;
+
+function scsm = subsystem_68 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [103, 707, 601, 1007]);
+   scsm = set_diagram_name (scsm, "While subsystem\nexample");
+
+endfunction;
+
+function scsm = subsystem_65 ()
+
+   scsm = instantiate_diagram ();
+   scsm = set_diagram_bg_color (scsm, [1, 1, 1]);
+   scsm = set_diagram_3d (scsm, 1);
+   scsm = set_diagram_zoom (scsm, 1);
+   scsm = set_diagram_location (scsm, [63, 393, 749, 643]);
+   scsm = set_diagram_name (scsm, "While\nsubsystems");
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_origin (blk, [535, 50]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_66 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0, 1, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "Do-While subsystem\nexample");
+   blk = set_block_origin (blk, [25, 55]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_67 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag0] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0, 1, 0]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_ident (blk, "While subsystem\nexample");
+   blk = set_block_origin (blk, [170, 55]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_68 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag1] = add_block (scsm, blk);
+   blk = instantiate_block ("TEXT_f");
+   blk = set_block_origin (blk, [19, 154]);
+   params = struct ();
+       params.txt = "A while subsystem is created by placing a while-iterator within a subsystem\nblock.  A while subsystem will run multiple iterations on each model time\nstep. The number of iterations is controlled by the while-iterator condition.\n\nA while subsystem is very similar to a function-call subsystem in that it can\nrun for any number of iterations on a given time step. The while subsystem\ndiffers from a function-call subsystem in that there is no separate initiator\n(e.g., a Stateflow Chart). In addition, a while subsystem has access to the\ncurrent iteration number optionally produced by the while-iterator block.";
+       params.font = "2";
+       params.siz = "4";
+   blk = set_block_parameters (blk, params);
+   [scsm, block_tag2] = add_block (scsm, blk);
+
+endfunction;
+
 function scsm = subsystem_0 ()
 
    scsm = instantiate_diagram ();
@@ -10,6 +1684,146 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_zoom (scsm, 1);
    scsm = set_diagram_location (scsm, [26, 188, 542, 485]);
    scsm = set_diagram_name (scsm, "sl_subsys_semantics");
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_origin (blk, [160, 217]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_1 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_origin (blk, [160, 142]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_29 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag0] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_origin (blk, [310, 142]);
+   blk = set_block_size (blk, [113, 28]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_34 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag1] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_origin (blk, [160, 77]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_37 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag2] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_origin (blk, [310, 77]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_41 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag3] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_origin (blk, [315, 217]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_46 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag4] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [1, 1, 1]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_origin (blk, [465, 262]);
+   blk = set_block_size (blk, [23, 20]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_54 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag5] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_origin (blk, [15, 142]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_55 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag6] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_origin (blk, [15, 217]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_64 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag7] = add_block (scsm, blk);
+   blk = instantiate_super_block ();
+   blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
+   blk = set_block_fg_color (blk, [0, 0, 0]);
+   blk = set_block_nin (blk, 0);
+   blk = set_block_nout (blk, 0);
+   blk = set_block_evtnin (blk, 0);
+   blk = set_block_evtnout (blk, 0);
+   blk = set_block_flip (blk, 0);
+   blk = set_block_origin (blk, [15, 77]);
+   blk = set_block_size (blk, [111, 29]);
+   blk = set_block_theta (blk, 0);
+   tmp_diag = subsystem_65 ();
+   blk = fill_super_block (blk, tmp_diag);
+   [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [226, 276]);
    params = struct ();
@@ -17,7 +1831,7 @@ function scsm = subsystem_0 ()
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
-   [scsm, block_tag] = add_block (scsm, blk);
+   [scsm, block_tag9] = add_block (scsm, blk);
    blk = instantiate_block ("TEXT_f");
    blk = set_block_origin (blk, [236, 33]);
    params = struct ();
@@ -25,7 +1839,7 @@ function scsm = subsystem_0 ()
        params.font = "2";
        params.siz = "4";
    blk = set_block_parameters (blk, params);
-   [scsm, block_tag0] = add_block (scsm, blk);
+   [scsm, block_tag10] = add_block (scsm, blk);
 
 endfunction;
 sl_subsys_semantics = subsystem_0 ();

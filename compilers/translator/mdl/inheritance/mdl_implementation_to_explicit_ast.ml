@@ -386,31 +386,31 @@ let inherit_deep_bindings
   let deep_bindings_table =
     binding_table_of_list deep_bindings in
 
-  prerr_endline (Printf.sprintf "\nDeep_bindings_table.\n");
+(*  prerr_endline (Printf.sprintf "\nDeep_bindings_table.\n");
 
   Hashtbl.iter
     (fun id _bd ->
   prerr_endline (Printf.sprintf "%s found in deep_bindings_table." id);
 ) deep_bindings_table;
-
+*)
   let deep_defaults_table =
     binding_table_of_list bpd.deep_parameter_defaults in
-
+(*
   prerr_endline (Printf.sprintf "\nDeep_defaults_table.\n");
 
   Hashtbl.iter
     (fun id _bd ->
   prerr_endline (Printf.sprintf "%s found in deep_defaults_table." id);
 ) deep_defaults_table;
-
+*)
   Hashtbl.iter
     (fun id bd ->
 if id = Mdl_ast_functions.treat_as_atomic_unit_ident then
-  prerr_endline (Printf.sprintf "%s found in deep_defaults_table." id);
+(*  prerr_endline (Printf.sprintf "%s found in deep_defaults_table." id);*)
      if not (Hashtbl.mem deep_bindings_table id)
      then
 (begin
-  prerr_endline (Printf.sprintf "%s added in deep_bindings_table." id);
+(*  prerr_endline (Printf.sprintf "%s added in deep_bindings_table." id);*)
  Hashtbl.add deep_bindings_table id bd
 end)
     )
