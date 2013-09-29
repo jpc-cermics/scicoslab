@@ -225,7 +225,7 @@ let print_deep_ports_description ppf = function
     Format.fprintf ppf "%,@,}@]"
 ;;
 
-let rec print_deep_block_default ppf = function
+let rec print_deep_block_graphical_default ppf = function
   | Mdl_deep_ast.Deep_block_mirror d ->
     Format.fprintf ppf "@[<1>%s@ " "Deep_block_mirror";
     print_deep_mirror ppf d; Format.fprintf ppf "%,@]"
@@ -244,10 +244,6 @@ let rec print_deep_block_default ppf = function
   | Mdl_deep_ast.Deep_block_zorder d ->
     Format.fprintf ppf "@[<1>%s@ " "Deep_block_zorder";
     print_deep_zorder ppf d; Format.fprintf ppf "%,@]"
-  | Mdl_deep_ast.Deep_block_treat_as_atomic_unit b_o ->
-    Format.fprintf ppf "@[<1>%s@ " "Deep_block_treat_as_atomic_unit";
-    Lib_print.print_Option Lib_print.print_bool ppf b_o;
-    Format.fprintf ppf "%,@]"
   | Mdl_deep_ast.Deep_block_ports d ->
     Format.fprintf ppf "@[<1>%s@ " "Deep_block_ports";
     print_deep_ports ppf d; Format.fprintf ppf "%,@]"
@@ -258,8 +254,8 @@ let rec print_deep_block_default ppf = function
     Format.fprintf ppf "@[<1>%s@ " "Deep_block_font_and_color";
     print_deep_font_and_color ppf d; Format.fprintf ppf "%,@]"
 
-and print_deep_block_defaults ppf = function
-  | d_l -> Lib_print.print_List print_deep_block_default ppf d_l
+and print_deep_block_graphical_defaults ppf = function
+  | d_l -> Lib_print.print_List print_deep_block_graphical_default ppf d_l
 ;;
 
 let rec print_deep_block_parameter_defaults ppf = function
@@ -274,15 +270,19 @@ let rec print_deep_block_parameter_defaults ppf = function
     print_deep_bindings ppf d; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@,}@]"
 
-and print_deep_annotation_defaults ppf = function
-  | d_l -> Lib_print.print_List print_deep_annotation_default ppf d_l
+and print_deep_annotation_graphical_defaults ppf = function
+  | d_l ->
+    Lib_print.print_List print_deep_annotation_graphical_default ppf d_l
 
-and print_deep_annotation_default ppf = function
-  | d_p -> print_poly_annotation_default print_deep_font_and_color ppf d_p
+and print_deep_annotation_graphical_default ppf = function
+  | d_p ->
+    print_poly_annotation_graphical_default print_deep_font_and_color ppf d_p
 
-and print_deep_line_default ppf = function | d -> print_deep_font ppf d
+and print_deep_line_graphical_default ppf = function
+  | d -> print_deep_font ppf d
 
-and print_deep_mask_defaults ppf = function | d -> print_deep_bindings ppf d
+and print_deep_mask_graphical_defaults ppf = function
+  | d -> print_deep_bindings ppf d
 
 and print_deep_mask_parameter_defaults ppf = function
   | d -> print_deep_bindings ppf d
@@ -290,25 +290,26 @@ and print_deep_mask_parameter_defaults ppf = function
 
 let print_deep_model_defaults ppf = function
   | {
-      Mdl_deep_ast.deep_model_block_defaults = d;
+      Mdl_deep_ast.deep_model_block_graphical_defaults = d;
       Mdl_deep_ast.deep_model_block_parameter_defaults = d_l;
-      Mdl_deep_ast.deep_model_annotation_defaults = d0;
-      Mdl_deep_ast.deep_model_line_defaults = d1;
-      Mdl_deep_ast.deep_model_mask_defaults = d2;
+      Mdl_deep_ast.deep_model_annotation_graphical_defaults = d0;
+      Mdl_deep_ast.deep_model_line_graphical_defaults = d1;
+      Mdl_deep_ast.deep_model_mask_graphical_defaults = d2;
       Mdl_deep_ast.deep_model_mask_parameter_defaults = d3;
     } ->
     Format.fprintf ppf "%,@[<1>{@,";
-    Format.fprintf ppf "%,@[<1>deep_model_block_defaults =@ ";
-    print_deep_block_defaults ppf d; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>deep_model_block_graphical_defaults =@ ";
+    print_deep_block_graphical_defaults ppf d; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>deep_model_block_parameter_defaults =@ ";
     Lib_print.print_List print_deep_block_parameter_defaults ppf d_l;
     Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>deep_model_annotation_defaults =@ ";
-    print_deep_annotation_defaults ppf d0; Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>deep_model_line_defaults =@ ";
-    print_deep_line_default ppf d1; Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>deep_model_mask_defaults =@ ";
-    print_deep_mask_defaults ppf d2; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>deep_model_annotation_graphical_defaults =@ ";
+    print_deep_annotation_graphical_defaults ppf d0;
+    Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>deep_model_line_graphical_defaults =@ ";
+    print_deep_line_graphical_default ppf d1; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>deep_model_mask_graphical_defaults =@ ";
+    print_deep_mask_graphical_defaults ppf d2; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>deep_model_mask_parameter_defaults =@ ";
     print_deep_mask_parameter_defaults ppf d3; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@,}@]"
@@ -380,9 +381,9 @@ let rec print_deep_block_item ppf = function
   | Mdl_deep_ast.Deep_block_tag d ->
     Format.fprintf ppf "@[<1>%s@ " "Deep_block_tag"; print_deep_tag ppf d;
     Format.fprintf ppf "%,@]"
-  | Mdl_deep_ast.Deep_block_default d ->
-    Format.fprintf ppf "@[<1>%s@ " "Deep_block_default";
-    print_deep_block_default ppf d; Format.fprintf ppf "%,@]"
+  | Mdl_deep_ast.Deep_block_graphical_default d ->
+    Format.fprintf ppf "@[<1>%s@ " "Deep_block_graphical_default";
+    print_deep_block_graphical_default ppf d; Format.fprintf ppf "%,@]"
   | Mdl_deep_ast.Deep_block_binding d ->
     Format.fprintf ppf "@[<1>%s@ " "Deep_block_binding";
     print_deep_binding ppf d; Format.fprintf ppf "%,@]"
@@ -483,7 +484,7 @@ and print_deep_annotation ppf = function
       Mdl_deep_ast.deep_annotation_position = d;
       Mdl_deep_ast.deep_annotation_font = d0;
       Mdl_deep_ast.deep_annotation_graphical = d1;
-      Mdl_deep_ast.deep_annotation_defaults = d2;
+      Mdl_deep_ast.deep_annotation_graphical_defaults = d2;
     } ->
     Format.fprintf ppf "%,@[<1>{@,";
     Format.fprintf ppf "%,@[<1>deep_annotation_name =@ ";
@@ -494,9 +495,9 @@ and print_deep_annotation ppf = function
     print_deep_font ppf d0; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>deep_annotation_graphical =@ ";
     print_deep_font_and_colors ppf d1; Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>deep_annotation_defaults =@ ";
-    print_deep_annotation_defaults ppf d2; Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@,}@]"
+    Format.fprintf ppf "%,@[<1>deep_annotation_graphical_defaults =@ ";
+    print_deep_annotation_graphical_defaults ppf d2;
+    Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@,}@]"
 
 and print_deep_font_and_colors ppf = function
   | d_l -> Lib_print.print_List print_deep_font_and_color ppf d_l

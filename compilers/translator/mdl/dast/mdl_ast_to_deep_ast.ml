@@ -86,6 +86,28 @@ and deep_port_ifaction = deep_bool_of_natural
 
 let deep_zorder z = int_of_string z;;
 
+(*
+let bool_of_simple_model_value = function
+  | Bool bool -> bool
+  | String "on" -> true
+  | String "off" -> false
+  | Float s
+  | Int s
+  | String s -> deep_ast_error (Printf.sprintf "%S is not a boolean" s)
+  | Mdl_string _ -> deep_ast_error "Waiting for a boolean found a multi line string"
+;;
+
+let bool_of_model_value = function
+  | Value_simple smv -> bool_of_simple_model_value smv
+  | Value_ident _
+  | Value_bindings _
+  | Value_vector _
+  | Value_matrix _ ->
+    deep_ast_error "Waiting for a boolean but found a complex value"
+;;
+
+let deep_treat_as_atomic_unit v = Some (bool_of_model_value v);;
+*)
 let default_deep_ports_description nin nout = {
   port_nin = nin;
   port_nout = nout;
@@ -390,7 +412,7 @@ let deep_block_type_name blis =
     | Block_position _
     | Block_state _
     | Block_tag _
-    | Block_default _
+    | Block_graphical_default _
     | Block_binding _ as bli ->
       loop
         ty_opt na_opt sid_opt
@@ -444,7 +466,7 @@ let deep_block_type_name blis =
   loop None None None None None [] blis
 ;;
 
-let deep_model_block_defaults bds =
+let deep_model_block_graphical_defaults bds =
 
   let rec loop (font_items as fis) accu = function
   | [] ->
@@ -482,8 +504,8 @@ let deep_model_block_defaults bds =
   loop [] [] bds
 ;;
 
-let deep_block_default bl_default =
-  match bl_default with
+let deep_block_graphical_default bl_graphical_default =
+  match bl_graphical_default with
   | Block_mirror bool -> Deep_block_mirror bool
   | Block_name_placement string ->
     Deep_block_name_placement (deep_placement string)
@@ -495,7 +517,7 @@ let deep_block_default bl_default =
   | Block_font_and_color fc ->
     begin match fc with
     | Font_item _ ->
-      deep_ast_error "deep_block_default: spurious font item"
+      deep_ast_error "deep_block_graphical_default: spurious font item"
     | Background _ | Drop_shadow _ | Foreground _ as fc ->
       Deep_block_font_and_color (deep_font_and_color fc)
     end
@@ -508,9 +530,9 @@ let deep_block_items blis =
     let deep_font_and_color =
       Deep_font (deep_font_of_font_items font_items) in
 
-    Deep_block_default (Deep_block_font_and_color deep_font_and_color) ::
+    Deep_block_graphical_default (Deep_block_font_and_color deep_font_and_color) ::
     if port_bodies <> [] then
-      Deep_block_default (Deep_block_ports port_bodies) :: accu
+      Deep_block_graphical_default (Deep_block_ports port_bodies) :: accu
     else accu
 
   | bli :: blis ->
@@ -541,7 +563,7 @@ let deep_block_items blis =
       loop fis (deep_block_port bl_port :: port_bodies) accu blis
     | Block_ports_description bl_ports_description ->
       loop fis port_bodies
-        (Deep_block_default
+        (Deep_block_graphical_default
            (Deep_block_ports_description
               (deep_ports_description bl_ports_description)) :: accu)
         blis
@@ -559,15 +581,15 @@ let deep_block_items blis =
       loop fis port_bodies
         (Deep_block_tag (deep_tag_item bl_simple_model_value) :: accu)
         blis
-    | Block_default bl_default ->
-      begin match bl_default with
+    | Block_graphical_default bl_graphical_default ->
+      begin match bl_graphical_default with
       | Block_font_and_color fc ->
         begin match fc with
         | Font_item fitem ->
           loop (fitem :: fis) port_bodies accu blis
         | Background _ | Drop_shadow _ | Foreground _ ->
           loop fis port_bodies
-            (Deep_block_default (deep_block_default bl_default) :: accu)
+            (Deep_block_graphical_default (deep_block_graphical_default bl_graphical_default) :: accu)
             blis
         end
       | Block_mirror _
@@ -577,9 +599,19 @@ let deep_block_items blis =
       | Block_show_name _
       | Block_zorder _ ->
         loop fis port_bodies
-          (Deep_block_default (deep_block_default bl_default) :: accu)
+          (Deep_block_graphical_default (deep_block_graphical_default bl_graphical_default) :: accu)
           blis
       end
+(*
+    | Block_binding { Binding.bound_ident = id; bound_value = v; }
+        when id = Mdl_ast_functions.treat_as_atomic_unit_ident ->
+prerr_endline "Found block_default treat_as_atomic_unit_ident";
+      loop fis port_bodies
+        (Deep_block_default
+           (Deep_block_treat_as_atomic_unit
+              (deep_treat_as_atomic_unit v)) :: accu)
+        blis
+*)
     | Block_binding bl_binding ->
       loop fis port_bodies
         (Deep_block_binding (deep_block_binding bl_binding) :: accu)
@@ -609,7 +641,7 @@ let deep_block_array_system blis =
     | Block_sid _
     | Block_state _
     | Block_tag _
-    | Block_default _
+    | Block_graphical_default _
     | Block_binding _ as bli ->
       loop ar_opt sy_opt obj_opt (bli :: accu) blis
   and check_array bl_array = function
@@ -742,8 +774,8 @@ let deep_annotation_fields ais =
         loop name_opt sid_opt pos_opt
           (Some (deep_zorder z)) fis facs accu ais
       else deep_ast_error "multiple annotation zorder definition"
-    | Annotation_default annotation_default ->
-      match annotation_default with
+    | Annotation_graphical_default annotation_graphical_default ->
+      match annotation_graphical_default with
       | Horizontal_alignment _
       | Interpreter _
       | Text_as_click_cb _
@@ -751,7 +783,7 @@ let deep_annotation_fields ais =
       | Vertical_alignment _
       | Click_fcn _ ->
         loop name_opt sid_opt pos_opt z_opt
-          fis facs (annotation_default :: accu) ais
+          fis facs (annotation_graphical_default :: accu) ais
       | Font_and_color fac ->
         begin match fac with
         | Font_item fit ->
@@ -765,8 +797,8 @@ let deep_annotation_fields ais =
   loop None None None None [] [] [] ais
 ;;
 
-let deep_annotation_default annotation_default =
-  match annotation_default with
+let deep_annotation_graphical_default annotation_graphical_default =
+  match annotation_graphical_default with
   | Horizontal_alignment _
   | Interpreter _
   | Text_as_click_cb _
@@ -797,8 +829,8 @@ let deep_annotations annotations =
             deep_annotation_font = deep_font_of_font_items fis;
             deep_annotation_graphical =
               List.map deep_font_and_color facs;
-            deep_annotation_defaults =
-              List.map deep_annotation_default ads;
+            deep_annotation_graphical_defaults =
+              List.map deep_annotation_graphical_default ads;
           } in
         loop (deep_annotation :: accu) annotations in
   loop [] annotations
@@ -902,7 +934,7 @@ let deep_line_body lis =
             deep_branch branch :: accu.deep_line_branches;
         } lis
       end
-    | Line_default (Line_font_item font_item) ->
+    | Line_graphical_default (Line_font_item font_item) ->
       loop conn_opt (font_item :: fis) accu lis in
 
   loop None [] {
@@ -978,15 +1010,15 @@ let default_deep_block_parameter_defaults bl_type =
     }
 ;;
 
-let deep_line_defaults lfits =
+let deep_line_graphical_defaults lfits =
   let fits = List.map (function Line_font_item fit -> fit) lfits in
   deep_font_of_font_items fits
 ;;
 
-let deep_mask_defaults = List.map deep_binding;;
+let deep_mask_graphical_defaults = List.map deep_binding;;
 let deep_mask_parameter_defaults = List.map deep_binding;;
 
-let deep_annotation_defaults ads =
+let deep_annotation_graphical_defaults ads =
 
   let rec loop fis accu ads =
     match ads with
@@ -1000,8 +1032,8 @@ let deep_annotation_defaults ads =
       | Text_as_click_cb _
       | Tex_mode _
       | Vertical_alignment _
-      | Click_fcn _ as annotation_default ->
-        loop fis (annotation_default :: accu) ads
+      | Click_fcn _ as annotation_graphical_default ->
+        loop fis (annotation_graphical_default :: accu) ads
       | Font_and_color fc ->
         begin match fc with
         | Font_item fitem ->
@@ -1296,11 +1328,11 @@ let deep_model_body = function
    model_configurations = mcs;
    model_configuration_set_section = mcss;
    workspace_section = wss;
-   block_defaults_section = bds;
+   block_graphical_defaults_section = bds;
    block_parameter_defaults_section = bpd;
-   annotation_defaults_section = ads;
-   line_defaults_section = lds;
-   mask_defaults_section = mds;
+   annotation_graphical_defaults_section = ads;
+   line_graphical_defaults_section = lds;
+   mask_graphical_defaults_section = mds;
    mask_parameter_defaults_section = mpd;
    system_section = ss;
   } ->
@@ -1319,16 +1351,16 @@ let deep_model_body = function
     } in
   let dmd =
     {
-     deep_model_block_defaults =
-       deep_model_block_defaults bds;
+     deep_model_block_graphical_defaults =
+       deep_model_block_graphical_defaults bds;
      deep_model_block_parameter_defaults =
        List.map deep_block_parameter_defaults bpd;
-     deep_model_annotation_defaults =
-       deep_annotation_defaults ads;
-     deep_model_line_defaults =
-       deep_line_defaults lds;
-     deep_model_mask_defaults =
-       deep_mask_defaults mds;
+     deep_model_annotation_graphical_defaults =
+       deep_annotation_graphical_defaults ads;
+     deep_model_line_graphical_defaults =
+       deep_line_graphical_defaults lds;
+     deep_model_mask_graphical_defaults =
+       deep_mask_graphical_defaults mds;
      deep_model_mask_parameter_defaults =
        deep_mask_parameter_defaults mpd;
     } in

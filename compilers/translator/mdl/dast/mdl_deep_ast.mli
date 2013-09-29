@@ -146,19 +146,19 @@ type deep_ports_description = {
 }
 ;;
 
-type deep_block_default =
+type deep_block_graphical_default =
   | Deep_block_mirror of deep_mirror
   | Deep_block_name_placement of deep_placement
   | Deep_block_orientation of deep_orientation
   | Deep_block_rotation of deep_rotation
   | Deep_block_show_name of bool
   | Deep_block_zorder of deep_zorder
-  | Deep_block_treat_as_atomic_unit of bool option
+(*  | Deep_block_treat_as_atomic_unit of bool option *)
   | Deep_block_ports of deep_ports
   | Deep_block_ports_description of deep_ports_description
   | Deep_block_font_and_color of deep_font_and_color
 
-and deep_block_defaults = deep_block_default list
+and deep_block_graphical_defaults = deep_block_graphical_default list
 (** Essentially graphical defaults for all the blocks of a model. *)
 ;;
 
@@ -169,28 +169,30 @@ type deep_block_parameter_defaults = {
 (** Deep block parameter defaults: the model gives, for each block type, the
   non graphical defaults for the block parameters. *)
 
-and deep_annotation_defaults = deep_annotation_default list
+and deep_annotation_graphical_defaults = deep_annotation_graphical_default list
 
-and deep_annotation_default = deep_font_and_color poly_annotation_default
+and deep_annotation_graphical_default = deep_font_and_color poly_annotation_graphical_default
 
-and deep_line_default = deep_font
+and deep_line_graphical_default = deep_font
 
-and deep_mask_defaults = deep_bindings
+and deep_mask_graphical_defaults = deep_bindings
 and deep_mask_parameter_defaults = deep_bindings
 ;;
 
 type deep_model_defaults = {
-  deep_model_block_defaults : deep_block_defaults;
+  deep_model_block_graphical_defaults : deep_block_graphical_defaults;
   deep_model_block_parameter_defaults : deep_block_parameter_defaults list;
-  deep_model_annotation_defaults : deep_annotation_defaults;
-  deep_model_line_defaults : deep_line_default;
-  deep_model_mask_defaults : deep_mask_defaults;
+  deep_model_annotation_graphical_defaults : deep_annotation_graphical_defaults;
+  deep_model_line_graphical_defaults : deep_line_graphical_default;
+  deep_model_mask_graphical_defaults : deep_mask_graphical_defaults;
   deep_model_mask_parameter_defaults : deep_mask_parameter_defaults;
 }
 (** The defaults that the model gives:
     - the graphical defaults standing for all the blocks,
     - the parameter defaults standing for blocks of a given type,
     - the annotation and line defaults for all lines and annotations.
+    - the graphical defaults standing for all the masked blocks,
+    - the graphical defaults standing for masked blocks of a given type.
 *)
 ;;
 
@@ -221,7 +223,7 @@ type deep_block_item =
   | Deep_block_sid of deep_sid
   | Deep_block_state of deep_state
   | Deep_block_tag of deep_tag
-  | Deep_block_default of deep_block_default
+  | Deep_block_graphical_default of deep_block_graphical_default
   | Deep_block_binding of deep_binding
 
 and deep_block_items = deep_block_item list
@@ -265,7 +267,7 @@ and deep_annotation = {
   deep_annotation_position : deep_annotation_position;
   deep_annotation_font : deep_font;
   deep_annotation_graphical : deep_font_and_colors;
-  deep_annotation_defaults : deep_annotation_defaults;
+  deep_annotation_graphical_defaults : deep_annotation_graphical_defaults;
 }
 
 and deep_font_and_colors = deep_font_and_color list
