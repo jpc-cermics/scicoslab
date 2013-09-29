@@ -141,11 +141,11 @@ and explicit_annotation = {
   explicit_annotation_position : deep_annotation_position;
   explicit_annotation_font : explicit_font;
   explicit_annotation_graphical : deep_font_and_colors;
-  explicit_annotation_defaults : explicit_annotation_defaults;
+  explicit_annotation_graphical_defaults : explicit_annotation_graphical_defaults;
 }
 
-and explicit_annotation_defaults = explicit_annotation_default list
-and explicit_annotation_default = deep_annotation_default
+and explicit_annotation_graphical_defaults = explicit_annotation_graphical_default list
+and explicit_annotation_graphical_default = deep_annotation_graphical_default
 ;;
 
 (** {6 The model definition} *)

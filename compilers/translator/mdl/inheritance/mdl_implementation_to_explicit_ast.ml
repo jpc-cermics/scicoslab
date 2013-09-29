@@ -181,13 +181,27 @@ let separate_deep_block_properties deep_block_items =
         } bds deep_block_items else
         explicit_error "Duplicated tag specification"
 
+      | Deep_block_binding { Binding.bound_ident = id; bound_value = taau; }
+           when id = Mdl_ast_functions.treat_as_atomic_unit_ident ->
+        (* FIXME: should verify uniqueness of binding! *)
+        (* Treat_as_atomic_unit_ident property is treated as an optional
+           block binding. *)
+        let taau =
+           bool_of_deep_value
+             "wrong treat_as_atomic_unit_ident value specification"
+             taau in
+        loop {
+          got with
+          id_treat_as_atomic_unit = Some taau;
+        } bds deep_block_items
+
       | Deep_block_binding deep_binding ->
         (* FIXME: should verify uniqueness of binding! *)
         loop got (deep_binding :: bds) deep_block_items
 
-      | Deep_block_default deep_block_default ->
+      | Deep_block_graphical_default deep_block_graphical_default ->
 
-        (match deep_block_default with
+        (match deep_block_graphical_default with
 
          | Deep_block_mirror bool ->
            if got.id_mirror = None then
@@ -230,38 +244,6 @@ let separate_deep_block_properties deep_block_items =
            } bds deep_block_items else
            explicit_error "Duplicated show name specification"
 
-         | Deep_block_zorder z ->
-           if got.id_zorder = None then
-           loop {
-             got with
-             id_zorder = Some z;
-           } bds deep_block_items else
-           explicit_error "Duplicated zorder specification"
-
-         | Deep_block_treat_as_atomic_unit b ->
-           if got.id_treat_as_atomic_unit = None then
-           loop {
-             got with
-             id_treat_as_atomic_unit = b;
-           } bds deep_block_items else
-           explicit_error "Duplicated 'treat as atomic unit' specification"
-
-         | Deep_block_ports deep_port_bodies ->
-           if got.id_ports = None then
-           loop {
-             got with
-             id_ports = Some deep_port_bodies;
-           } bds deep_block_items else
-           explicit_error "Duplicated ports specification"
-
-         | Deep_block_ports_description ports_desc ->
-           if got.id_ports_description = None then
-           loop {
-             got with
-             id_ports_description = Some ports_desc;
-           } bds deep_block_items else
-           explicit_error "Duplicated block ports specification"
-
          | Deep_block_font_and_color deep_font_and_color ->
            (match deep_font_and_color with
 
@@ -297,8 +279,44 @@ let separate_deep_block_properties deep_block_items =
               } bds deep_block_items else
               explicit_error "Duplicated block font specification"
            )
-        )
-  in
+
+         | Deep_block_zorder z ->
+           if got.id_zorder = None then
+           loop {
+             got with
+             id_zorder = Some z;
+           } bds deep_block_items else
+           explicit_error "Duplicated zorder specification"
+
+(*
+         | Deep_block_treat_as_atomic_unit b ->
+           (match got.id_treat_as_atomic_unit with
+            | None ->
+              loop {
+                got with
+                id_treat_as_atomic_unit = b;
+              } bds deep_block_items
+            | Some _ ->
+              Say.warning "Duplicated 'treat as atomic unit' specification";
+              loop got bds deep_block_items)
+*)
+         | Deep_block_ports deep_port_bodies ->
+           if got.id_ports = None then
+           loop {
+             got with
+             id_ports = Some deep_port_bodies;
+           } bds deep_block_items else
+           explicit_error "Duplicated ports specification"
+
+         | Deep_block_ports_description ports_desc ->
+           if got.id_ports_description = None then
+           loop {
+             got with
+             id_ports_description = Some ports_desc;
+           } bds deep_block_items else
+           explicit_error "Duplicated block ports specification"
+
+        ) in
 
   loop {
     id_background_color = None;
@@ -364,14 +382,38 @@ let inherit_deep_bindings
           (Mdl_block_types_print.string_of_block_type deep_block_type));
       Mdl_ast_to_deep_ast.default_deep_block_parameter_defaults
         deep_block_type in
+
   let deep_bindings_table =
     binding_table_of_list deep_bindings in
+
+  prerr_endline (Printf.sprintf "\nDeep_bindings_table.\n");
+
+  Hashtbl.iter
+    (fun id _bd ->
+  prerr_endline (Printf.sprintf "%s found in deep_bindings_table." id);
+) deep_bindings_table;
+
   let deep_defaults_table =
     binding_table_of_list bpd.deep_parameter_defaults in
+
+  prerr_endline (Printf.sprintf "\nDeep_defaults_table.\n");
+
+  Hashtbl.iter
+    (fun id _bd ->
+  prerr_endline (Printf.sprintf "%s found in deep_defaults_table." id);
+) deep_defaults_table;
+
   Hashtbl.iter
     (fun id bd ->
+if id = Mdl_ast_functions.treat_as_atomic_unit_ident then
+  prerr_endline (Printf.sprintf "%s found in deep_defaults_table." id);
      if not (Hashtbl.mem deep_bindings_table id)
-     then Hashtbl.replace deep_bindings_table id bd)
+     then
+(begin
+  prerr_endline (Printf.sprintf "%s added in deep_bindings_table." id);
+ Hashtbl.add deep_bindings_table id bd
+end)
+    )
     deep_defaults_table;
   deep_bindings_table
 ;;
@@ -463,10 +505,10 @@ let separate_deep_bindings
 let inherit_intrinsic_properties deep_model_defaults
     (ip as _intrinsic_properties) =
 
-  let deep_block_defaults = deep_model_defaults.deep_model_block_defaults in
+  let deep_block_graphical_defaults = deep_model_defaults.deep_model_block_graphical_defaults in
   let defaults_intrinsic_properties, _ =
     separate_deep_block_properties
-      (List.map (fun d -> Deep_block_default d) deep_block_defaults) in
+      (List.map (fun d -> Deep_block_graphical_default d) deep_block_graphical_defaults) in
   {
     id_background_color =
       (let opt = ip.id_background_color in
@@ -734,7 +776,7 @@ let explicit_line default_font deep_line_source deep_line =
 
 let explicit_lines deep_model_defaults deep_lines =
 
-  let default_font = deep_model_defaults.deep_model_line_defaults in
+  let default_font = deep_model_defaults.deep_model_line_graphical_defaults in
 
   let rec loop accu = function
     | [] -> accu
@@ -777,7 +819,7 @@ let explicit_lines deep_model_defaults deep_lines =
   loop [] deep_lines
 ;;
 
-let fields_of_annotation_defaults model_annotation_defaults =
+let fields_of_annotation_graphical_defaults model_annotation_graphical_defaults =
   let rec loop font_opt fcs accu = function
   | [] -> font_opt, List.rev fcs, List.rev accu
   | mad :: mads ->
@@ -797,10 +839,10 @@ let fields_of_annotation_defaults model_annotation_defaults =
       |   Deep_drop_shadow _
       |   Deep_foreground _ ) -> loop font_opt (fc :: fcs) accu mads
       end in
-  loop None [] [] model_annotation_defaults
+  loop None [] [] model_annotation_graphical_defaults
 ;;
 
-let inherit_annotation_defaults dads deep_annotation_defaults =
+let inherit_annotation_graphical_defaults dads deep_annotation_graphical_defaults =
   let same_dad dad1 dad2 =
     match dad1, dad2 with
     | Mdl_ast.Horizontal_alignment _, Mdl_ast.Horizontal_alignment _
@@ -826,7 +868,7 @@ let inherit_annotation_defaults dads deep_annotation_defaults =
     | dad :: dads ->
       loop (dad :: List.filter (same_dad dad) accu) dads in
 
-  loop dads deep_annotation_defaults
+  loop dads deep_annotation_graphical_defaults
 ;;
 
 let inherit_annotation_graphical mdfcs deep_font_and_colors =
@@ -851,10 +893,10 @@ let inherit_annotation_graphical mdfcs deep_font_and_colors =
 ;;
 
 let explicit_annotation deep_model_defaults deep_annotation =
-  let model_annotation_defaults =
-    deep_model_defaults.deep_model_annotation_defaults in
+  let model_annotation_graphical_defaults =
+    deep_model_defaults.deep_model_annotation_graphical_defaults in
   let (font_default_opt, mdfcs, dads) =
-    fields_of_annotation_defaults model_annotation_defaults in
+    fields_of_annotation_graphical_defaults model_annotation_graphical_defaults in
 
   match deep_annotation with
   | {
@@ -862,7 +904,7 @@ let explicit_annotation deep_model_defaults deep_annotation =
       deep_annotation_position = deep_annotation_position;
       deep_annotation_font = deep_font;
       deep_annotation_graphical = deep_font_and_colors;
-      deep_annotation_defaults = deep_annotation_defaults;
+      deep_annotation_graphical_defaults = deep_annotation_graphical_defaults;
     } ->
 
     {
@@ -872,8 +914,8 @@ let explicit_annotation deep_model_defaults deep_annotation =
         explicit_font_of_deep_font font_default_opt (Some deep_font);
       explicit_annotation_graphical =
         inherit_annotation_graphical mdfcs deep_font_and_colors;
-      explicit_annotation_defaults =
-        inherit_annotation_defaults dads deep_annotation_defaults;
+      explicit_annotation_graphical_defaults =
+        inherit_annotation_graphical_defaults dads deep_annotation_graphical_defaults;
     }
 ;;
 

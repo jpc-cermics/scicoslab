@@ -255,7 +255,8 @@ and print_explicit_annotation ppf = function
       Mdl_implementation_explicit_ast.explicit_annotation_position = d;
       Mdl_implementation_explicit_ast.explicit_annotation_font = e;
       Mdl_implementation_explicit_ast.explicit_annotation_graphical = d0;
-      Mdl_implementation_explicit_ast.explicit_annotation_defaults = e0;
+      Mdl_implementation_explicit_ast.explicit_annotation_graphical_defaults =
+        e0;
     } ->
     Format.fprintf ppf "%,@[<1>{@,";
     Format.fprintf ppf "%,@[<1>explicit_annotation_name =@ ";
@@ -266,15 +267,16 @@ and print_explicit_annotation ppf = function
     print_explicit_font ppf e; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>explicit_annotation_graphical =@ ";
     print_deep_font_and_colors ppf d0; Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>explicit_annotation_defaults =@ ";
-    print_explicit_annotation_defaults ppf e0; Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@,}@]"
+    Format.fprintf ppf "%,@[<1>explicit_annotation_graphical_defaults =@ ";
+    print_explicit_annotation_graphical_defaults ppf e0;
+    Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@,}@]"
 
-and print_explicit_annotation_defaults ppf = function
-  | e_l -> Lib_print.print_List print_explicit_annotation_default ppf e_l
+and print_explicit_annotation_graphical_defaults ppf = function
+  | e_l ->
+    Lib_print.print_List print_explicit_annotation_graphical_default ppf e_l
 
-and print_explicit_annotation_default ppf = function
-  | d -> print_deep_annotation_default ppf d
+and print_explicit_annotation_graphical_default ppf = function
+  | d -> print_deep_annotation_graphical_default ppf d
 ;;
 
 let rec print_explicit_model ppf = function
