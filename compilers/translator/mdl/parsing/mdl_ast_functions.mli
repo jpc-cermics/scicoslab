@@ -23,13 +23,13 @@ val treat_as_atomic_unit_ident : string;;
 
 val dimension_ident : string;;
 
-val mk_port_binding : '_a -> '_a Binding.ident_binding;;
+val mk_port_binding : Mdl_ast.model_value -> Mdl_ast.model_value Binding.ident_binding;;
 
-val mk_port_number_binding : '_a -> '_a Binding.ident_binding;;
+val mk_port_number_binding : Mdl_ast.model_value -> Mdl_ast.model_value Binding.ident_binding;;
 
-val mk_treat_as_atomic_unit_binding : '_a -> '_a Binding.ident_binding;;
+val mk_treat_as_atomic_unit_binding : Mdl_ast.model_value -> Mdl_ast.model_value Binding.ident_binding;;
 
-val mk_dimension_binding : '_a -> '_a Binding.ident_binding;;
+val mk_dimension_binding : Mdl_ast.model_value -> Mdl_ast.model_value Binding.ident_binding;;
 
 val make_block_interface_parameter :
   Ident.ident -> 'a -> 'a Binding.ident_binding;;

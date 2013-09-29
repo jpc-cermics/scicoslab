@@ -169,6 +169,7 @@ LEX_CAML_GENERATED_FILES=\
 PARSE_BYT_OBJS=\
  $(PARSING_DIR)/location_print.cmo\
  $(PARSING_DIR)/mdl_ast_print.cmo\
+ $(PARSING_DIR)/mdl_ast_functions.cmo\
  $(PARSING_DIR)/mdl_parser.cmo\
  $(PARSING_DIR)/mdl_to_ast.cmo\
  $(PARSING_DIR)/main_gen.cmo\
@@ -176,6 +177,7 @@ PARSE_BYT_OBJS=\
 PARSE_CAML_FILES=\
  $(PARSING_DIR)/location_print.mli\
  $(PARSING_DIR)/mdl_ast.mli\
+ $(PARSING_DIR)/mdl_ast_functions.mli\
  $(PARSING_DIR)/mdl_parser.mli\
  $(PARSING_DIR)/mdl_to_ast.mli\
  $(PARSING_DIR)/main_gen.mli\
