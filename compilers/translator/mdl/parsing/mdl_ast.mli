@@ -104,7 +104,7 @@ and bindings = binding list
 and binding = model_value Binding.ident_binding
 ;;
 
-type 'font_and_color poly_annotation_default =
+type 'font_and_color poly_annotation_graphical_default =
   | Font_and_color of 'font_and_color
   | Horizontal_alignment of horizontal_alignment
   | Vertical_alignment of vertical_alignment
@@ -141,15 +141,15 @@ type font_and_color =
 and color = string
 ;;
 
-type block_defaults = block_default list
-and block_default =
+type block_graphical_defaults = block_graphical_default list
+and block_graphical_default =
   | Block_mirror of mirror
   | Block_name_placement of string
   | Block_orientation of string
   | Block_rotation of natural
   | Block_show_name of bool
-  | Block_font_and_color of font_and_color
   | Block_zorder of zorder
+  | Block_font_and_color of font_and_color
 ;;
 
 type block_parameter_defaults_list = block_parameter_defaults list
@@ -159,19 +159,19 @@ and block_parameter_defaults = {
 }
 ;;
 
-type line_defaults = line_default list
-and line_default =
+type line_graphical_defaults = line_graphical_default list
+and line_graphical_default =
   | Line_font_item of font_item
 ;;
 
-type mask_defaults = mask_default list
-and mask_default = binding
+type mask_graphical_defaults = mask_graphical_default list
+and mask_graphical_default = binding
 and mask_parameter_defaults = mask_parameter_default list
 and mask_parameter_default = binding
 ;;
 
-type annotation_defaults = annotation_default list
-and annotation_default = font_and_color poly_annotation_default
+type annotation_graphical_defaults = annotation_graphical_default list
+and annotation_graphical_default = font_and_color poly_annotation_graphical_default
 ;;
 
 type lines = line list
@@ -186,7 +186,7 @@ and line_item =
   | Line_points of points
   | Line_source of source
   | Line_target of target
-  | Line_default of line_default
+  | Line_graphical_default of line_graphical_default
 
 and source =
   | Source of connector
@@ -237,7 +237,7 @@ and annotation_item =
   | Annotation_tag of string
   | Annotation_position of position
   | Annotation_zorder of zorder
-  | Annotation_default of annotation_default
+  | Annotation_graphical_default of annotation_graphical_default
 
 and block_sid =
   | Sid_natural of natural
@@ -339,7 +339,7 @@ and block_item =
   | Block_array of array_description
   | Block_object of object_description
   | Block_system of system_section
-  | Block_default of block_default
+  | Block_graphical_default of block_graphical_default
   | Block_binding of binding
 
 and block_port = {
@@ -375,11 +375,11 @@ type model_section = {
   model_configurations : model_configurations;
   model_configuration_set_section : model_configuration_set_section;
   workspace_section : workspace_section;
-  block_defaults_section : block_defaults;
+  block_graphical_defaults_section : block_graphical_defaults;
   block_parameter_defaults_section : block_parameter_defaults list;
-  annotation_defaults_section : annotation_defaults;
-  line_defaults_section : line_defaults;
-  mask_defaults_section : mask_defaults;
+  annotation_graphical_defaults_section : annotation_graphical_defaults;
+  line_graphical_defaults_section : line_graphical_defaults;
+  mask_graphical_defaults_section : mask_graphical_defaults;
   mask_parameter_defaults_section : mask_parameter_defaults;
   system_section : system_section;
 }

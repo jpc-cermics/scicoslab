@@ -15,6 +15,7 @@
 (* $Id$ *)
 
 open Mdl_ast;;
+open Mdl_ast_functions;;
 open Mdl_parse_error;;
 
 let while_parsing construct =
@@ -223,11 +224,11 @@ let make_block_interface btype bstype bsblock bports biparams = {
 ;;
 
 type defaults_section =
-  | Block_defaults_section of block_default list
+  | Block_graphical_defaults_section of block_graphical_default list
   | Block_parameter_defaults_section of block_parameter_defaults list
-  | Annotation_defaults_section of annotation_default list
-  | Line_defaults_section of line_default list
-  | Mask_defaults_section of mask_default list
+  | Annotation_graphical_defaults_section of annotation_graphical_default list
+  | Line_graphical_defaults_section of line_graphical_default list
+  | Mask_graphical_defaults_section of mask_graphical_default list
   | Mask_parameter_defaults_section of mask_parameter_default list
 ;;
 
@@ -238,35 +239,35 @@ let make_model loc mn csp mcl mcss _cgl wsl dsl ss =
     model_configurations = mcl;
     model_configuration_set_section = mcss;
     workspace_section = wsl;
-    block_defaults_section = [];
+    block_graphical_defaults_section = [];
     block_parameter_defaults_section = [];
-    annotation_defaults_section = [];
-    line_defaults_section = [];
-    mask_defaults_section = [];
+    annotation_graphical_defaults_section = [];
+    line_graphical_defaults_section = [];
+    mask_graphical_defaults_section = [];
     mask_parameter_defaults_section = [];
     system_section = ss;
   } in
   let rec loop accu = function
-    | Block_defaults_section l :: defaults ->
-      if accu.block_defaults_section = [] then
-        loop {accu with block_defaults_section = l} defaults else
-      duplicated_defaults_section loc "block_defaults_section"
+    | Block_graphical_defaults_section l :: defaults ->
+      if accu.block_graphical_defaults_section = [] then
+        loop {accu with block_graphical_defaults_section = l} defaults else
+      duplicated_defaults_section loc "block_graphical_defaults_section"
     | Block_parameter_defaults_section l :: defaults ->
       if accu.block_parameter_defaults_section = [] then
         loop {accu with block_parameter_defaults_section = l} defaults else
       duplicated_defaults_section loc "block_parameter_defaults_section"
-    | Annotation_defaults_section l :: defaults ->
-      if accu.annotation_defaults_section = [] then
-        loop {accu with annotation_defaults_section = l} defaults else
-      duplicated_defaults_section loc "annotation_defaults_section"
-    | Line_defaults_section l :: defaults ->
-      if accu.line_defaults_section = [] then
-        loop {accu with line_defaults_section = l} defaults else
-      duplicated_defaults_section loc "line_defaults_section"
-    | Mask_defaults_section l :: defaults ->
-      if accu.mask_defaults_section = [] then
-        loop {accu with mask_defaults_section = l} defaults else
-      duplicated_defaults_section loc "mask_defaults_section"
+    | Annotation_graphical_defaults_section l :: defaults ->
+      if accu.annotation_graphical_defaults_section = [] then
+        loop {accu with annotation_graphical_defaults_section = l} defaults else
+      duplicated_defaults_section loc "annotation_graphical_defaults_section"
+    | Line_graphical_defaults_section l :: defaults ->
+      if accu.line_graphical_defaults_section = [] then
+        loop {accu with line_graphical_defaults_section = l} defaults else
+      duplicated_defaults_section loc "line_graphical_defaults_section"
+    | Mask_graphical_defaults_section l :: defaults ->
+      if accu.mask_graphical_defaults_section = [] then
+        loop {accu with mask_graphical_defaults_section = l} defaults else
+      duplicated_defaults_section loc "mask_graphical_defaults_section"
     | Mask_parameter_defaults_section l :: defaults ->
       if accu.mask_parameter_defaults_section = [] then
         loop {accu with mask_parameter_defaults_section = l} defaults else
@@ -770,11 +771,11 @@ defaults_sections:
 ;
 
 defaults_section:
-  | block_defaults_section { Block_defaults_section $1 }
+  | block_graphical_defaults_section { Block_graphical_defaults_section $1 }
   | block_parameter_defaults_section { Block_parameter_defaults_section $1 }
-  | annotation_defaults_section { Annotation_defaults_section $1 }
-  | line_defaults_section { Line_defaults_section $1 }
-  | mask_defaults_section { Mask_defaults_section $1 }
+  | annotation_graphical_defaults_section { Annotation_graphical_defaults_section $1 }
+  | line_graphical_defaults_section { Line_graphical_defaults_section $1 }
+  | mask_graphical_defaults_section { Mask_graphical_defaults_section $1 }
   | mask_parameter_defaults_section { Mask_parameter_defaults_section $1 }
 ;
 
@@ -908,13 +909,13 @@ dollar_object_id:
 ;
 
 /** Section block defaults section **/
-block_defaults_section:
-  BLOCKDEFAULTS OPEN_BRACE block_defaults CLOSE_BRACE { $3 }
+block_graphical_defaults_section:
+  BLOCKDEFAULTS OPEN_BRACE block_graphical_defaults CLOSE_BRACE { $3 }
 ;
 
-block_defaults:
+block_graphical_defaults:
   | { [] }
-  | block_default block_defaults { $1 :: $2 }
+  | block_graphical_default block_graphical_defaults { $1 :: $2 }
 ;
 
 font_and_color:
@@ -924,7 +925,7 @@ font_and_color:
   | foreground { Foreground $1 }
 ;
 
-block_default:
+block_graphical_default:
   | mirror { Block_mirror $1 }
   | name_placement { Block_name_placement $1 }
   | orientation { Block_orientation $1 }
@@ -978,16 +979,16 @@ annotation_tag:
     { $2 }
 ;
 
-annotation_defaults_section:
-  ANNOTATIONDEFAULTS OPEN_BRACE annotation_defaults CLOSE_BRACE { $3 }
+annotation_graphical_defaults_section:
+  ANNOTATIONDEFAULTS OPEN_BRACE annotation_graphical_defaults CLOSE_BRACE { $3 }
 ;
 
-annotation_defaults:
+annotation_graphical_defaults:
   | { [] }
-  | annotation_default annotation_defaults { $1 :: $2 }
+  | annotation_graphical_default annotation_graphical_defaults { $1 :: $2 }
 ;
 
-annotation_default:
+annotation_graphical_default:
   | font_and_color { Font_and_color $1 }
   | horizontal_alignment { Horizontal_alignment $1 }
   | vertical_alignment { Vertical_alignment $1 }
@@ -999,31 +1000,31 @@ annotation_default:
 
 /** Section line defaults section **/
 
-line_defaults_section:
-  LINEDEFAULTS OPEN_BRACE line_defaults CLOSE_BRACE { $3 }
+line_graphical_defaults_section:
+  LINEDEFAULTS OPEN_BRACE line_graphical_defaults CLOSE_BRACE { $3 }
 ;
 
-line_defaults:
+line_graphical_defaults:
   | { [] }
-  | line_default line_defaults { $1 :: $2 }
+  | line_graphical_default line_graphical_defaults { $1 :: $2 }
 ;
 
-line_default:
+line_graphical_default:
   | font_item { Line_font_item $1 }
 ;
 
 /** Section mask defaults section **/
 
-mask_defaults_section:
-  | MASKDEFAULTS OPEN_BRACE mask_defaults CLOSE_BRACE { $3 }
+mask_graphical_defaults_section:
+  | MASKDEFAULTS OPEN_BRACE mask_graphical_defaults CLOSE_BRACE { $3 }
 ;
 
-mask_defaults:
+mask_graphical_defaults:
   | { [] }
-  | mask_default mask_defaults { $1 :: $2 }
+  | mask_graphical_default mask_graphical_defaults { $1 :: $2 }
 ;
 
-mask_default:
+mask_graphical_default:
   | binding { $1 }
 ;
 
@@ -1143,7 +1144,7 @@ block_item:
   | port_number
     { Block_binding (mk_port_number_binding (Value_simple $1)) }
   | parameter_default { Block_binding $1 }
-  | block_default { Block_default $1 }
+  | block_graphical_default { Block_graphical_default $1 }
 ;
 
 block_type:
@@ -1320,11 +1321,11 @@ natural:
 natural_or_string:
   | INT
     { let loc = Location.symbol_rloc () in
-      let _i = make_natural loc $1 in
+      ignore (make_natural loc $1);
       Int $1 }
   | STRING
     { let loc = Location.symbol_rloc () in
-      let _i = natural_of_mdl_string loc $1 in
+      ignore (natural_of_mdl_string loc $1);
       String $1 }
 ;
 
@@ -1333,7 +1334,7 @@ bool_or_string:
     { Bool $1 }
   | STRING
     { let loc = Location.symbol_rloc () in
-      let _i = bool_of_mdl_string loc $1 in
+      ignore (bool_of_mdl_string loc $1);
       String $1 }
 ;
 
@@ -1358,7 +1359,7 @@ line_item:
   | source { Line_source $1 }
   | target { Line_target $1 }
   | points { Line_points $1 }
-  | line_default { Line_default $1 }
+  | line_graphical_default { Line_graphical_default $1 }
 ;
 
 line_type:
@@ -1464,7 +1465,7 @@ annotation_item:
   | block_sid { Annotation_sid $1 }
   | annotation_tag { Annotation_tag $1 }
   | zorder { Annotation_zorder $1 }
-  | annotation_default { Annotation_default $1 }
+  | annotation_graphical_default { Annotation_graphical_default $1 }
 
 /** Section model description list **/
 

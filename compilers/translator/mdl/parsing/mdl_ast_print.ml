@@ -159,7 +159,8 @@ and print_binding ppf = function
   | m_b_i -> Binding_print.print_ident_binding print_model_value ppf m_b_i
 ;;
 
-let rec print_poly_annotation_default pp_font_and_color ppf = function
+let rec print_poly_annotation_graphical_default pp_font_and_color ppf =
+  function
   | Mdl_ast.Font_and_color f ->
     Format.fprintf ppf "@[<1>%s@ " "Font_and_color"; pp_font_and_color ppf f;
     Format.fprintf ppf "%,@]"
@@ -228,10 +229,10 @@ let rec print_font_and_color ppf = function
 and print_color ppf = function | s -> Lib_print.print_quoted_string ppf s
 ;;
 
-let rec print_block_defaults ppf = function
-  | b_l -> Lib_print.print_List print_block_default ppf b_l
+let rec print_block_graphical_defaults ppf = function
+  | b_l -> Lib_print.print_List print_block_graphical_default ppf b_l
 
-and print_block_default ppf = function
+and print_block_graphical_default ppf = function
   | Mdl_ast.Block_mirror m ->
     Format.fprintf ppf "@[<1>%s@ " "Block_mirror"; print_mirror ppf m;
     Format.fprintf ppf "%,@]"
@@ -247,12 +248,12 @@ and print_block_default ppf = function
   | Mdl_ast.Block_show_name b ->
     Format.fprintf ppf "@[<1>%s@ " "Block_show_name";
     Lib_print.print_bool ppf b; Format.fprintf ppf "%,@]"
-  | Mdl_ast.Block_font_and_color f ->
-    Format.fprintf ppf "@[<1>%s@ " "Block_font_and_color";
-    print_font_and_color ppf f; Format.fprintf ppf "%,@]"
   | Mdl_ast.Block_zorder z ->
     Format.fprintf ppf "@[<1>%s@ " "Block_zorder"; print_zorder ppf z;
     Format.fprintf ppf "%,@]"
+  | Mdl_ast.Block_font_and_color f ->
+    Format.fprintf ppf "@[<1>%s@ " "Block_font_and_color";
+    print_font_and_color ppf f; Format.fprintf ppf "%,@]"
 ;;
 
 let rec print_block_parameter_defaults_list ppf = function
@@ -268,19 +269,19 @@ and print_block_parameter_defaults ppf = function
     Format.fprintf ppf "%,@,}@]"
 ;;
 
-let rec print_line_defaults ppf = function
-  | l_l -> Lib_print.print_List print_line_default ppf l_l
+let rec print_line_graphical_defaults ppf = function
+  | l_l -> Lib_print.print_List print_line_graphical_default ppf l_l
 
-and print_line_default ppf = function
+and print_line_graphical_default ppf = function
   | Mdl_ast.Line_font_item f ->
     Format.fprintf ppf "@[<1>%s@ " "Line_font_item"; print_font_item ppf f;
     Format.fprintf ppf "%,@]"
 ;;
 
-let rec print_mask_defaults ppf = function
-  | m_l -> Lib_print.print_List print_mask_default ppf m_l
+let rec print_mask_graphical_defaults ppf = function
+  | m_l -> Lib_print.print_List print_mask_graphical_default ppf m_l
 
-and print_mask_default ppf = function | b -> print_binding ppf b
+and print_mask_graphical_default ppf = function | b -> print_binding ppf b
 
 and print_mask_parameter_defaults ppf = function
   | m_l -> Lib_print.print_List print_mask_parameter_default ppf m_l
@@ -288,11 +289,12 @@ and print_mask_parameter_defaults ppf = function
 and print_mask_parameter_default ppf = function | b -> print_binding ppf b
 ;;
 
-let rec print_annotation_defaults ppf = function
-  | a_l -> Lib_print.print_List print_annotation_default ppf a_l
+let rec print_annotation_graphical_defaults ppf = function
+  | a_l -> Lib_print.print_List print_annotation_graphical_default ppf a_l
 
-and print_annotation_default ppf = function
-  | f_p -> print_poly_annotation_default print_font_and_color ppf f_p
+and print_annotation_graphical_default ppf = function
+  | f_p ->
+    print_poly_annotation_graphical_default print_font_and_color ppf f_p
 ;;
 
 let rec print_lines ppf = function
@@ -325,9 +327,9 @@ and print_line_item ppf = function
   | Mdl_ast.Line_target t ->
     Format.fprintf ppf "@[<1>%s@ " "Line_target"; print_target ppf t;
     Format.fprintf ppf "%,@]"
-  | Mdl_ast.Line_default l ->
-    Format.fprintf ppf "@[<1>%s@ " "Line_default"; print_line_default ppf l;
-    Format.fprintf ppf "%,@]"
+  | Mdl_ast.Line_graphical_default l ->
+    Format.fprintf ppf "@[<1>%s@ " "Line_graphical_default";
+    print_line_graphical_default ppf l; Format.fprintf ppf "%,@]"
 
 and print_source ppf = function
   | Mdl_ast.Source c ->
@@ -423,9 +425,9 @@ and print_annotation_item ppf = function
   | Mdl_ast.Annotation_zorder z ->
     Format.fprintf ppf "@[<1>%s@ " "Annotation_zorder"; print_zorder ppf z;
     Format.fprintf ppf "%,@]"
-  | Mdl_ast.Annotation_default a ->
-    Format.fprintf ppf "@[<1>%s@ " "Annotation_default";
-    print_annotation_default ppf a; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Annotation_graphical_default a ->
+    Format.fprintf ppf "@[<1>%s@ " "Annotation_graphical_default";
+    print_annotation_graphical_default ppf a; Format.fprintf ppf "%,@]"
 
 and print_block_sid ppf = function
   | Mdl_ast.Sid_natural n ->
@@ -667,9 +669,9 @@ and print_block_item ppf = function
   | Mdl_ast.Block_system s ->
     Format.fprintf ppf "@[<1>%s@ " "Block_system";
     print_system_section ppf s; Format.fprintf ppf "%,@]"
-  | Mdl_ast.Block_default b ->
-    Format.fprintf ppf "@[<1>%s@ " "Block_default";
-    print_block_default ppf b; Format.fprintf ppf "%,@]"
+  | Mdl_ast.Block_graphical_default b ->
+    Format.fprintf ppf "@[<1>%s@ " "Block_graphical_default";
+    print_block_graphical_default ppf b; Format.fprintf ppf "%,@]"
   | Mdl_ast.Block_binding b ->
     Format.fprintf ppf "@[<1>%s@ " "Block_binding"; print_binding ppf b;
     Format.fprintf ppf "%,@]"
@@ -741,11 +743,11 @@ let rec print_model_section ppf = function
       Mdl_ast.model_configurations = m0;
       Mdl_ast.model_configuration_set_section = m1;
       Mdl_ast.workspace_section = w;
-      Mdl_ast.block_defaults_section = b;
+      Mdl_ast.block_graphical_defaults_section = b;
       Mdl_ast.block_parameter_defaults_section = b_l;
-      Mdl_ast.annotation_defaults_section = a;
-      Mdl_ast.line_defaults_section = l;
-      Mdl_ast.mask_defaults_section = m2;
+      Mdl_ast.annotation_graphical_defaults_section = a;
+      Mdl_ast.line_graphical_defaults_section = l;
+      Mdl_ast.mask_graphical_defaults_section = m2;
       Mdl_ast.mask_parameter_defaults_section = m3;
       Mdl_ast.system_section = s;
     } ->
@@ -761,17 +763,17 @@ let rec print_model_section ppf = function
     Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>workspace_section =@ ";
     print_workspace_section ppf w; Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>block_defaults_section =@ ";
-    print_block_defaults ppf b; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>block_graphical_defaults_section =@ ";
+    print_block_graphical_defaults ppf b; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>block_parameter_defaults_section =@ ";
     Lib_print.print_List print_block_parameter_defaults ppf b_l;
     Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>annotation_defaults_section =@ ";
-    print_annotation_defaults ppf a; Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>line_defaults_section =@ ";
-    print_line_defaults ppf l; Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>mask_defaults_section =@ ";
-    print_mask_defaults ppf m2; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>annotation_graphical_defaults_section =@ ";
+    print_annotation_graphical_defaults ppf a; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>line_graphical_defaults_section =@ ";
+    print_line_graphical_defaults ppf l; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>mask_graphical_defaults_section =@ ";
+    print_mask_graphical_defaults ppf m2; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>mask_parameter_defaults_section =@ ";
     print_mask_parameter_defaults ppf m3; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>system_section =@ ";
