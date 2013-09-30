@@ -162,6 +162,10 @@ and explicit_orientation = explicit_mirror * explicit_rotation
 *)
 let separate_deep_block_properties deep_block_items =
 
+  let mark_id, is_id_marked =
+    let ids = Hashtbl.create (Configuration.get_mean_block_bindings ()) in
+    (fun id -> Hashtbl.add ids id ()), Hashtbl.mem ids in
+
   let rec loop got bds = function
     | [] -> got, bds
     | deep_block_item :: deep_block_items ->
@@ -212,8 +216,14 @@ let separate_deep_block_properties deep_block_items =
           id_treat_as_atomic_unit = Some taau;
         } bds deep_block_items
 *)
-      | Deep_block_binding deep_binding ->
-        (* FIXME: should verify uniqueness of binding! *)
+      | Deep_block_binding ({
+        Binding.bound_ident = id;
+        _;
+      } as deep_binding) ->
+        if is_id_marked id then
+          explicit_error (Printf.sprintf
+            "Duplicated block binding specification (%S)" id) else
+          mark_id id;
         loop got (deep_binding :: bds) deep_block_items
 
       | Deep_block_graphical_default deep_block_graphical_default ->
