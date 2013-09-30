@@ -1,0 +1,119 @@
+ORPHAN=\
+ mdl/explicit/simport/spettro.m\
+ mdl/explicit/simport/StateSpace.m\
+ mdl/explicit/NCS/Chapter7/Simulated_Temp_Data.m\
+ mdl/explicit/NCS/Chapter7/Weather_data.m\
+ mdl/explicit/NCS/NCS_Library.m\
+ mdl/explicit/NCS/Chapter9/LMdapphaseplane.m\
+ mdl/explicit/NCS/Chapter9/LMphaseplane.m\
+ mdl/explicit/NCS/Chapter9/LMswitchtime.m\
+ mdl/explicit/NCS/Chapter9/TimeOptimal_phaseplot.m\
+ mdl/explicit/NCS/Chapter4/Fibonacci_Mfile.m\
+ mdl/explicit/NCS/Chapter5/Test_Noise_Models.m\
+ mdl/explicit/NCS/Chapter5/oneftest.m\
+ mdl/explicit/NCS/Chapter3/Lorenz_eigs.m\
+ mdl/explicit/NCS/Chapter3/Maple_CCt_identity.m\
+ mdl/explicit/NCS/Chapter3/Maple_CCt_identity2.m\
+ mdl/explicit/NCS/Chapter3/Simulated_Temp_Data.m\
+ mdl/explicit/NCS/Chapter2/RootLocus1.m\
+ mdl/explicit/NCS/Chapter2/RootLocus2.m\
+
+simport_MDL_WITH_COMPANION_SRC_FILES=\
+ mdl/explicit/simport/caseA.mdl\
+ mdl/explicit/simport/get_lqg.m\
+ \
+ mdl/explicit/simport/caseB.mdl\
+ mdl/explicit/simport/get_lqg.m\
+ \
+ mdl/explicit/simport/caseC.mdl\
+ mdl/explicit/simport/get_lqg.m\
+ \
+ mdl/explicit/simport/caseCb.mdl\
+ mdl/explicit/simport/get_lqg.m\
+ \
+ mdl/explicit/simport/miscelatore.mdl\
+ mdl/explicit/simport/miscelatore_dati.m\
+ \
+ mdl/explicit/simport/nose_gear.mdl\
+ mdl/explicit/simport/nose_gear_def.m\
+ \
+ mdl/explicit/simport/tcs1_12_12_07_compare.mdl\
+ mdl/explicit/simport/mechblockvars.m\
+ \
+ mdl/explicit/simport/tcs1_12_12_07.mdl\
+ mdl/explicit/simport/mechblockvars.m\
+ \
+ mdl/explicit/simport/PartI.mdl\
+ mdl/explicit/simport/InitialCond.m\
+ \
+ mdl/explicit/simport/s24.mdl\
+ mdl/explicit/simport/InitialCond.m\
+ \
+ mdl/explicit/simport/helicopter1.mdl\
+ mdl/explicit/simport/Helicopter.m\
+ \
+ mdl/explicit/simport/Aerosonde_FinalEE392m.mdl\
+ mdl/explicit/simport/GuideEE392m.m\
+
+mdl/explicit/simport/caseA.nsp:\
+ mdl/explicit/simport/caseA.mdl mdl/explicit/simport/get_lqg.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl nsp\
+	  -ccf mdl/explicit/simport/get_lqg.m $<
+
+mdl/explicit/simport/caseA.sci:\
+ mdl/explicit/simport/caseA.mdl mdl/explicit/simport/get_lqg.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl scicoslab\
+	  -ccf mdl/explicit/simport/get_lqg.m $<
+
+NCS_Chapter7_MDL_WITH_COMPANION_SRC_FILES=\
+ mdl/explicit/NCS/Chapter7/Stateflow_Heating_Controller.mdl\
+ mdl/explicit/NCS/Chapter7/Edited_Weather_data.m\
+ mdl/explicit/NCS/Chapter7/Heating_Control_GUI.m\
+ mdl/explicit/NCS/Chapter7/SFTwoRoomHouse.m\
+ \
+ mdl/explicit/NCS/Chapter7/reset_pushbuttons.m\
+ mdl/explicit/NCS/Chapter7/reset_time.m\
+ mdl/explicit/NCS/Chapter7/updatesettemps.m\
+ mdl/explicit/NCS/Chapter7/updatetemps.m\
+ mdl/explicit/NCS/Chapter7/updatetime.m\
+
+NCS_Chapter8_MDL_WITH_COMPANION_SRC_FILES=\
+ mdl/explicit/NCS/Chapter8/Train_Simulation.mdl\
+ mdl/explicit/NCS/Chapter8/Train_Data.m\
+
+NCS_Chapter9_MDL_WITH_COMPANION_SRC_FILES=\
+ mdl/explicit/NCS/Chapter9/LMdap3dof.mdl\
+ mdl/explicit/NCS/Chapter9/LMdap3dof_data.m\
+
+NCS_Chapter4_MDL_WITH_COMPANION_SRC_FILES=\
+ mdl/explicit/NCS/Chapter4/AnalogFiltersp.mdl\
+ mdl/explicit/NCS/Chapter4/butterworthncs.m\
+ \
+ mdl/explicit/NCS/Chapter4/ButterWorthsp.mdl\
+ mdl/explicit/NCS/Chapter4/butterworthncs.m\
+
+NCS_Chapter5_MDL_WITH_COMPANION_SRC_FILES=\
+ mdl/explicit/NCS/Chapter5/Discrete_Digital_Noise.mdl\
+ mdl/explicit/NCS/Chapter5/c2d_ncs.m\
+ \
+ mdl/explicit/NCS/Chapter5/test3.mdl\
+ mdl/explicit/NCS/Chapter5/c2d_ncs.m\
+
+NCS_Chapter3_MDL_WITH_COMPANION_SRC_FILES=\
+ mdl/explicit/NCS/Chapter3/thermo_real_data.mdl\
+ mdl/explicit/NCS/Chapter3/Weather_data.m\
+
+NCS_Chapter6_MDL_WITH_COMPANION_SRC_FILES=\
+ mdl/explicit/NCS/Chapter6/TwoRoomHeatingSystem.mdl\
+ mdl/explicit/NCS/Chapter6/TwoRoomHouse.m\
+ \
+ mdl/explicit/NCS/Chapter6/TwoRoomHeatingSystem24.mdl\
+ mdl/explicit/NCS/Chapter6/TwoRoomHouse24.m\
+ mdl/explicit/NCS/Chapter6/Weather_data.m\
+
+NCS_Chapter2_MDL_WITH_COMPANION_SRC_FILES=\
+ mdl/explicit/NCS/Chapter6/Thermo_NCS.mdl\
+ mdl/explicit/NCS/Chapter6/Thermdat_NCS.m\
+ \
+ mdl/explicit/NCS/Chapter6/State_Space.mdl\
+ mdl/explicit/NCS/Chapter6/c2d_ncs.m\

@@ -27,6 +27,7 @@ include .mdli_list
 include .mdl_explicit_list
 include .simulink_mbd_list
 include .mtlb_list
+include .mdl_with_companion_list
 
 include $(CONFIG_DIR)/Simport.mk
 
