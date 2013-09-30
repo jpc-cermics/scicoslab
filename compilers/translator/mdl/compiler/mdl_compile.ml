@@ -54,9 +54,15 @@ let write_companion_translated_source_file =
   (fun efname esrc_fname ->
    let oc = Path.open_out efname in
    let ppf = Format.formatter_of_out_channel oc in
-   Format.fprintf ppf "%a@."
-     M_to_target.print esrc_fname;
-   Pervasives.close_out oc)
+   try
+     Format.fprintf ppf "%a@."
+       M_to_target.print esrc_fname;
+     Path.close_out oc
+   with
+   | x ->
+     Path.close_out oc;
+     Path.remove efname;
+     raise x)
 ;;
 
 let translate_matlab_source_file src_efname =
@@ -73,9 +79,15 @@ let write_sime_translated_source_file =
   (fun efname explicit_src_fname ->
    let oc = Path.open_out efname in
    let ppf = Format.formatter_of_out_channel oc in
-   Format.fprintf ppf "%a@."
-     Mbd_to_target.print explicit_src_fname;
-   Pervasives.close_out oc)
+   try
+     Format.fprintf ppf "%a@."
+       Mbd_to_target.print explicit_src_fname;
+     Path.close_out oc
+   with
+   | x ->
+     Path.close_out oc;
+     Path.remove efname;
+     raise x)
 ;;
 
 let translate_sime_source_file explicit_src_fname =
