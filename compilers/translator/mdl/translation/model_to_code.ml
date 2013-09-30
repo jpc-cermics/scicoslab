@@ -558,6 +558,7 @@ let rec compile_blocks table system_location index system_funs blocks =
               explicit_block_system = Some sub_system;
             } as _explicit_block_reg_body;
             explicit_block_reg_known = known;
+            explicit_block_reg_treat_as_atomic_unit = treat_as_atomic_unit;
           } as _explicit_block_body) ->
 
           let genr_info =
@@ -565,18 +566,13 @@ let rec compile_blocks table system_location index system_funs blocks =
 
           let code_graphics =
             let ebg = explicit_block_bindings.explicit_block_graphical in
+            compile_graphics height ebg block_id genr_info in
 
-            let add_treat_as_atomic_unit_instruction code =
-              let treat_as_atomic_unit =
-                ebg.explicit_block_treat_as_atomic_unit in
-              match treat_as_atomic_unit with
-              | None ->
-                code
-              | Some taau ->
-                Set_super_block_atomic_property (block_id, taau) :: code in
-
-            add_treat_as_atomic_unit_instruction
-              (compile_graphics height ebg block_id genr_info) in
+          let add_treat_as_atomic_unit_instruction code =
+            match treat_as_atomic_unit with
+            | None -> code
+            | Some taau ->
+              Set_super_block_atomic_property (block_id, taau) :: code in
 
           let index, sub_system_function_ident, funs =
             compile_sub_system index funs sub_system in
@@ -588,7 +584,7 @@ let rec compile_blocks table system_location index system_funs blocks =
             cons
               (Instantiate_super_block block_id)
               (concat
-                 (list code_graphics)
+                 (list (add_treat_as_atomic_unit_instruction code_graphics))
                  (list (
                     Set_function_call
                       (Si temp_id, sub_system_function_ident, []) ::
@@ -639,6 +635,7 @@ let rec compile_blocks table system_location index system_funs blocks =
               explicit_block_system = None;
             };
             explicit_block_reg_known = known;
+            explicit_block_reg_treat_as_atomic_unit = _;
           }
 
         | Explicit_block_reference {

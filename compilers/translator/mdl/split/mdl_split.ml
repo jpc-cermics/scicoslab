@@ -69,7 +69,7 @@ let get_split_gen split_block_name n =
     explicit_block_position = dummy_position;
     explicit_block_rotation = 0;
     explicit_block_show_name = false;
-    explicit_block_treat_as_atomic_unit = None;
+(*    explicit_block_treat_as_atomic_unit = None;*)
   } in
 
   let split_block_optional_graphical = {
@@ -432,6 +432,7 @@ let rec split_explicit_system body_kind = function
                   explicit_block_system = Some sub_system;
                 } as explicit_block_reg_body;
                 explicit_block_reg_known = _known;
+                explicit_block_reg_treat_as_atomic_unit = _aau;
               } as explicit_block_body) ->
               let sub_system = split_explicit_system body_kind sub_system in
               Explicit_block_regular {
