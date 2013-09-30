@@ -65,6 +65,120 @@ mdl/explicit/simport/caseA.sci:\
 	$(SIMPORT) $(SIMPORT_FLAGS) -tl scicoslab\
 	  -ccf mdl/explicit/simport/get_lqg.m $<
 
+mdl/explicit/simport/caseB.nsp:\
+ mdl/explicit/simport/caseB.mdl mdl/explicit/simport/get_lqg.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl nsp\
+	  -ccf  mdl/explicit/simport/get_lqg.m $<
+
+mdl/explicit/simport/caseB.sci:\
+ mdl/explicit/simport/caseB.mdl mdl/explicit/simport/get_lqg.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl scicoslab\
+	  -ccf  mdl/explicit/simport/get_lqg.m $<
+
+mdl/explicit/simport/caseC.nsp:\
+ mdl/explicit/simport/caseC.mdl mdl/explicit/simport/get_lqg.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl nsp\
+	  -ccf  mdl/explicit/simport/get_lqg.m $<
+
+mdl/explicit/simport/caseC.sci:\
+ mdl/explicit/simport/caseC.mdl mdl/explicit/simport/get_lqg.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl scicoslab\
+	  -ccf  mdl/explicit/simport/get_lqg.m $<
+
+mdl/explicit/simport/caseCb.nsp:\
+ mdl/explicit/simport/caseCb.mdl mdl/explicit/simport/get_lqg.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl nsp\
+	  -ccf  mdl/explicit/simport/get_lqg.m $<
+
+mdl/explicit/simport/caseCb.sci:\
+ mdl/explicit/simport/caseCb.mdl mdl/explicit/simport/get_lqg.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl scicoslab\
+	  -ccf  mdl/explicit/simport/get_lqg.m $<
+
+mdl/explicit/simport/miscelatore.nsp:\
+ mdl/explicit/simport/miscelatore.mdl mdl/explicit/simport/miscelatore_dati.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl nsp\
+	  -ccf  mdl/explicit/simport/miscelatore_dati.m $<
+
+mdl/explicit/simport/miscelatore.sci:\
+ mdl/explicit/simport/miscelatore.mdl mdl/explicit/simport/miscelatore_dati.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl scicoslab\
+	  -ccf  mdl/explicit/simport/miscelatore_dati.m $<
+
+mdl/explicit/simport/nose_gear.nsp:\
+ mdl/explicit/simport/nose_gear.mdl mdl/explicit/simport/nose_gear_def.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl nsp\
+	  -ccf  mdl/explicit/simport/nose_gear_def.m $<
+
+mdl/explicit/simport/nose_gear.sci:\
+ mdl/explicit/simport/nose_gear.mdl mdl/explicit/simport/nose_gear_def.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl scicoslab\
+	  -ccf  mdl/explicit/simport/nose_gear_def.m $<
+
+mdl/explicit/simport/tcs1_12_12_07_compare.nsp:\
+ mdl/explicit/simport/tcs1_12_12_07_compare.mdl\
+ mdl/explicit/simport/mechblockvars.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl nsp\
+	  -ccf  mdl/explicit/simport/mechblockvars.m $<
+
+mdl/explicit/simport/tcs1_12_12_07_compare.sci:\
+ mdl/explicit/simport/tcs1_12_12_07_compare.mdl\
+ mdl/explicit/simport/mechblockvars.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl scicoslab\
+	  -ccf  mdl/explicit/simport/mechblockvars.m $<
+
+mdl/explicit/simport/tcs1_12_12_07.nsp:\
+ mdl/explicit/simport/tcs1_12_12_07.mdl mdl/explicit/simport/mechblockvars.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl nsp\
+	  -ccf  mdl/explicit/simport/mechblockvars.m $<
+
+mdl/explicit/simport/tcs1_12_12_07.sci:\
+ mdl/explicit/simport/tcs1_12_12_07.mdl mdl/explicit/simport/mechblockvars.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl scicoslab\
+	  -ccf  mdl/explicit/simport/mechblockvars.m $<
+
+mdl/explicit/simport/PartI.nsp:\
+ mdl/explicit/simport/PartI.mdl mdl/explicit/simport/InitialCond.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl nsp\
+	  -ccf  mdl/explicit/simport/InitialCond.m $<
+
+mdl/explicit/simport/PartI.sci:\
+ mdl/explicit/simport/PartI.mdl mdl/explicit/simport/InitialCond.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl scicoslab\
+	  -ccf  mdl/explicit/simport/InitialCond.m $<
+
+mdl/explicit/simport/s24.nsp:\
+ mdl/explicit/simport/s24.mdl mdl/explicit/simport/InitialCond.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl nsp\
+	  -ccf  mdl/explicit/simport/InitialCond.m $<
+
+mdl/explicit/simport/s24.sci:\
+ mdl/explicit/simport/s24.mdl mdl/explicit/simport/InitialCond.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl scicoslab\
+	  -ccf  mdl/explicit/simport/InitialCond.m $<
+
+mdl/explicit/simport/helicopter1.nsp:\
+ mdl/explicit/simport/helicopter1.mdl mdl/explicit/simport/Helicopter.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl nsp\
+	  -ccf  mdl/explicit/simport/Helicopter.m $<
+
+mdl/explicit/simport/helicopter1.sci:\
+ mdl/explicit/simport/helicopter1.mdl mdl/explicit/simport/Helicopter.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl scicoslab\
+	  -ccf  mdl/explicit/simport/Helicopter.m $<
+
+mdl/explicit/simport/Aerosonde_FinalEE392m.nsp:\
+ mdl/explicit/simport/Aerosonde_FinalEE392m.mdl\
+ mdl/explicit/simport/GuideEE392m.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl nsp\
+	  -ccf  mdl/explicit/simport/GuideEE392m.m $<
+
+mdl/explicit/simport/Aerosonde_FinalEE392m.sci:\
+ mdl/explicit/simport/Aerosonde_FinalEE392m.mdl\
+ mdl/explicit/simport/GuideEE392m.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl scicoslab\
+	  -ccf  mdl/explicit/simport/GuideEE392m.m $<
+
 NCS_Chapter7_MDL_WITH_COMPANION_SRC_FILES=\
  mdl/explicit/NCS/Chapter7/Stateflow_Heating_Controller.mdl\
  mdl/explicit/NCS/Chapter7/Edited_Weather_data.m\
@@ -81,9 +195,33 @@ NCS_Chapter8_MDL_WITH_COMPANION_SRC_FILES=\
  mdl/explicit/NCS/Chapter8/Train_Simulation.mdl\
  mdl/explicit/NCS/Chapter8/Train_Data.m\
 
+mdl/explicit/NCS/Chapter8/Train_Simulation.nsp:\
+ mdl/explicit/NCS/Chapter8/Train_Simulation.mdl\
+ mdl/explicit/NCS/Chapter8/Train_Data.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl nsp\
+	  -ccf  mdl/explicit/NCS/Chapter8/Train_Data.m $<
+
+mdl/explicit/NCS/Chapter8/Train_Simulation.sci:\
+ mdl/explicit/NCS/Chapter8/Train_Simulation.mdl\
+ mdl/explicit/NCS/Chapter8/Train_Data.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl scicoslab\
+	  -ccf  mdl/explicit/NCS/Chapter8/Train_Data.m $<
+
 NCS_Chapter9_MDL_WITH_COMPANION_SRC_FILES=\
  mdl/explicit/NCS/Chapter9/LMdap3dof.mdl\
  mdl/explicit/NCS/Chapter9/LMdap3dof_data.m\
+
+mdl/explicit/NCS/Chapter9/LMdap3dof.nsp:\
+ mdl/explicit/NCS/Chapter9/LMdap3dof.mdl\
+ mdl/explicit/NCS/Chapter9/LMdap3dof_data.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl nsp\
+	  -ccf  mdl/explicit/NCS/Chapter9/LMdap3dof_data.m $<
+
+mdl/explicit/NCS/Chapter9/LMdap3dof.sci:\
+ mdl/explicit/NCS/Chapter9/LMdap3dof.mdl\
+ mdl/explicit/NCS/Chapter9/LMdap3dof_data.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl scicoslab\
+	  -ccf  mdl/explicit/NCS/Chapter9/LMdap3dof_data.m $<
 
 NCS_Chapter4_MDL_WITH_COMPANION_SRC_FILES=\
  mdl/explicit/NCS/Chapter4/AnalogFiltersp.mdl\
@@ -92,6 +230,30 @@ NCS_Chapter4_MDL_WITH_COMPANION_SRC_FILES=\
  mdl/explicit/NCS/Chapter4/ButterWorthsp.mdl\
  mdl/explicit/NCS/Chapter4/butterworthncs.m\
 
+mdl/explicit/NCS/Chapter4/AnalogFiltersp.nsp:\
+ mdl/explicit/NCS/Chapter4/AnalogFiltersp.mdl\
+ mdl/explicit/NCS/Chapter4/butterworthncs.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl nsp\
+	  -ccf  mdl/explicit/NCS/Chapter4/butterworthncs.m $<
+
+mdl/explicit/NCS/Chapter4/AnalogFiltersp.sci:\
+ mdl/explicit/NCS/Chapter4/AnalogFiltersp.mdl\
+ mdl/explicit/NCS/Chapter4/butterworthncs.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl scicoslab\
+	  -ccf  mdl/explicit/NCS/Chapter4/butterworthncs.m $<
+
+mdl/explicit/NCS/Chapter4/ButterWorthsp.nsp:\
+ mdl/explicit/NCS/Chapter4/ButterWorthsp.mdl\
+ mdl/explicit/NCS/Chapter4/butterworthncs.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl nsp\
+	  -ccf  mdl/explicit/NCS/Chapter4/butterworthncs.m $<
+
+mdl/explicit/NCS/Chapter4/ButterWorthsp.sci:\
+ mdl/explicit/NCS/Chapter4/ButterWorthsp.mdl\
+ mdl/explicit/NCS/Chapter4/butterworthncs.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl scicoslab\
+	  -ccf  mdl/explicit/NCS/Chapter4/butterworthncs.m $<
+
 NCS_Chapter5_MDL_WITH_COMPANION_SRC_FILES=\
  mdl/explicit/NCS/Chapter5/Discrete_Digital_Noise.mdl\
  mdl/explicit/NCS/Chapter5/c2d_ncs.m\
@@ -99,9 +261,45 @@ NCS_Chapter5_MDL_WITH_COMPANION_SRC_FILES=\
  mdl/explicit/NCS/Chapter5/test3.mdl\
  mdl/explicit/NCS/Chapter5/c2d_ncs.m\
 
+mdl/explicit/NCS/Chapter5/Discrete_Digital_Noise.nsp:\
+ mdl/explicit/NCS/Chapter5/Discrete_Digital_Noise.mdl\
+ mdl/explicit/NCS/Chapter5/c2d_ncs.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl nsp\
+	  -ccf  mdl/explicit/NCS/Chapter5/c2d_ncs.m $<
+
+mdl/explicit/NCS/Chapter5/Discrete_Digital_Noise.sci:\
+ mdl/explicit/NCS/Chapter5/Discrete_Digital_Noise.mdl\
+ mdl/explicit/NCS/Chapter5/c2d_ncs.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl scicoslab\
+	  -ccf  mdl/explicit/NCS/Chapter5/c2d_ncs.m $<
+
+mdl/explicit/NCS/Chapter5/test3.nsp:\
+ mdl/explicit/NCS/Chapter5/test3.mdl\
+ mdl/explicit/NCS/Chapter5/c2d_ncs.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl nsp\
+	  -ccf  mdl/explicit/NCS/Chapter5/c2d_ncs.m $<
+
+mdl/explicit/NCS/Chapter5/test3.sci:\
+ mdl/explicit/NCS/Chapter5/test3.mdl\
+ mdl/explicit/NCS/Chapter5/c2d_ncs.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl scicoslab\
+	  -ccf  mdl/explicit/NCS/Chapter5/c2d_ncs.m $<
+
 NCS_Chapter3_MDL_WITH_COMPANION_SRC_FILES=\
  mdl/explicit/NCS/Chapter3/thermo_real_data.mdl\
  mdl/explicit/NCS/Chapter3/Weather_data.m\
+
+mdl/explicit/NCS/Chapter3/thermo_real_data.nsp:\
+ mdl/explicit/NCS/Chapter3/thermo_real_data.mdl\
+ mdl/explicit/NCS/Chapter3/Weather_data.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl nsp\
+	  -ccf  mdl/explicit/NCS/Chapter3/Weather_data.m $<
+
+mdl/explicit/NCS/Chapter3/thermo_real_data.sci:\
+ mdl/explicit/NCS/Chapter3/thermo_real_data.mdl\
+ mdl/explicit/NCS/Chapter3/Weather_data.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl scicoslab\
+	  -ccf  mdl/explicit/NCS/Chapter3/Weather_data.m $<
 
 NCS_Chapter6_MDL_WITH_COMPANION_SRC_FILES=\
  mdl/explicit/NCS/Chapter6/TwoRoomHeatingSystem.mdl\
@@ -111,9 +309,33 @@ NCS_Chapter6_MDL_WITH_COMPANION_SRC_FILES=\
  mdl/explicit/NCS/Chapter6/TwoRoomHouse24.m\
  mdl/explicit/NCS/Chapter6/Weather_data.m\
 
+mdl/explicit/NCS/Chapter6/TwoRoomHeatingSystem.nsp:\
+ mdl/explicit/NCS/Chapter6/TwoRoomHeatingSystem.mdl\
+ mdl/explicit/NCS/Chapter6/TwoRoomHouse.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl nsp\
+	  -ccf  mdl/explicit/NCS/Chapter6/TwoRoomHouse.m $<
+
+mdl/explicit/NCS/Chapter6/TwoRoomHeatingSystem.sci:\
+ mdl/explicit/NCS/Chapter6/TwoRoomHeatingSystem.mdl\
+ mdl/explicit/NCS/Chapter6/TwoRoomHouse.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl scicoslab\
+	  -ccf  mdl/explicit/NCS/Chapter6/TwoRoomHouse.m $<
+
 NCS_Chapter2_MDL_WITH_COMPANION_SRC_FILES=\
  mdl/explicit/NCS/Chapter2/Thermo_NCS.mdl\
  mdl/explicit/NCS/Chapter2/Thermdat_NCS.m\
  \
  mdl/explicit/NCS/Chapter2/State_Space.mdl\
  mdl/explicit/NCS/Chapter2/c2d_ncs.m\
+
+mdl/explicit/NCS/Chapter2/Thermo_NCS.nsp:\
+ mdl/explicit/NCS/Chapter2/Thermo_NCS.mdl\
+ mdl/explicit/NCS/Chapter2/Thermdat_NCS.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl nsp\
+	  -ccf  mdl/explicit/NCS/Chapter2/Thermdat_NCS.m $<
+
+mdl/explicit/NCS/Chapter2/Thermo_NCS.sci:\
+ mdl/explicit/NCS/Chapter2/Thermo_NCS.mdl\
+ mdl/explicit/NCS/Chapter2/Thermdat_NCS.m
+	$(SIMPORT) $(SIMPORT_FLAGS) -tl scicoslab\
+	  -ccf  mdl/explicit/NCS/Chapter2/Thermdat_NCS.m $<

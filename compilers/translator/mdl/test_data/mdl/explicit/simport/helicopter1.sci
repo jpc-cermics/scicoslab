@@ -576,7 +576,13 @@ helicopter1 = set_final_time (helicopter1, "120");
 tol = [ "auto"; "1e-9"; "auto"; "120"; "0"; "ode3"; "auto" ];
 helicopter1 = set_solver_parameters (helicopter1, tol);
 wks = ...
-   ["_final_simulation_time = 120"];
+   ["_final_simulation_time = 120";
+    "function [a, b, c, d]=vabcd";
+    "  a = [0,1;-wn ^ 2,-2 * gi * wn];";
+    "  b = [0;k * wn ^ 2];";
+    "  c = [1,0];";
+    "  d = [0];";
+    "endfunction"];
 helicopter1 = set_model_workspace (helicopter1, wks);
 
 helicopter1 = evaluate_model (helicopter1, %scicos_context);

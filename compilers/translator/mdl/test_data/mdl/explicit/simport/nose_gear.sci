@@ -1333,7 +1333,11 @@ nose_gear = set_final_time (nose_gear, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "VariableStepDiscrete"; "auto" ];
 nose_gear = set_solver_parameters (nose_gear, tol);
 wks = ...
-   ["_final_simulation_time = 10"];
+   ["_final_simulation_time = 10";
+    "PI = 3.14;";
+    "WHEEL_DIAMETER = 0.0005588; // Km (22 inches)";
+    "VALIDITY_PERIOD = 3000; // ms (3 seconds)";
+    "UPDATE_PERIOD = 500; // ms"];
 nose_gear = set_model_workspace (nose_gear, wks);
 
 nose_gear = evaluate_model (nose_gear, %scicos_context);

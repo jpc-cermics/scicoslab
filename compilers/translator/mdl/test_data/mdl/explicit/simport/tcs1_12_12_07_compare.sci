@@ -12929,7 +12929,23 @@ tol = [ "auto"; "1e-3"; "auto"; "5"; "0"; "ode45"; "auto" ];
 tcs1_12_12_07_compare = set_solver_parameters (tcs1_12_12_07_compare, tol);
 wks = ...
    ["_final_simulation_time = 5";
-    "mechblockvars"];
+    "mechblockvars";
+    " // DOF_3.m";
+    "k01 = 4561000000";
+    "b01 = 35929000";
+    "m1 = 24743000";
+    "k12 = 8993000000";
+    "b12 = 168000";
+    "m2 = 7897";
+    "b23 = 260000";
+    "m3 = 32629";
+    "k34 = 587000000";
+    "b34 = 88000";
+    "m4 = 532716";
+    "b45 = 373000";
+    "m5 = 169475";
+    "k51 = 955000000";
+    "b51 = 254000"];
 tcs1_12_12_07_compare = set_model_workspace (tcs1_12_12_07_compare, wks);
 
 tcs1_12_12_07_compare = evaluate_model (tcs1_12_12_07_compare, %scicos_context);
