@@ -69,6 +69,8 @@ val init : t -> unit;;
 (** The path machinery:
    define a current list of directories to search files into. *)
 
+val remove : explicit_file_name -> unit;;
+
 val open_in : explicit_file_name -> in_channel;;
 val open_in_bin : explicit_file_name -> in_channel;;
 val open_out : explicit_file_name -> out_channel;;

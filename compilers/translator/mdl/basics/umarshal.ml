@@ -20,13 +20,24 @@
 let of_to_file () =
   (fun fname ->
    let ic = Path.open_in_bin fname in
-   let res = Marshal.from_channel ic in
-   Pervasives.close_in ic;
-   res),
+   try
+     let res = Marshal.from_channel ic in
+     Pervasives.close_in ic;
+     res
+   with
+   | x ->
+     Pervasives.close_in ic;
+     raise x),
   (fun fname ast ->
    let oc = Path.open_out_bin fname in
-   Marshal.to_channel oc ast [];
-   Pervasives.close_out oc)
+   try
+     Marshal.to_channel oc ast [];
+     Pervasives.close_out oc
+   with
+   | x ->
+     Pervasives.close_out oc;
+     Path.remove fname;
+     raise x)
 ;;
 
 let read_write_file = of_to_file;;

@@ -125,6 +125,11 @@ let kfind f fname =
   else f fname
 ;;
 
+let remove fname =
+  if fname <> std_io_file then
+    Sys.remove fname
+;;
+
 let open_in fname =
   if fname = std_io_file then Pervasives.stdin else
   kfind Pervasives.open_in fname
