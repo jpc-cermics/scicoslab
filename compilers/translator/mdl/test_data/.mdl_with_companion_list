@@ -112,8 +112,8 @@ NCS_Chapter6_MDL_WITH_COMPANION_SRC_FILES=\
  mdl/explicit/NCS/Chapter6/Weather_data.m\
 
 NCS_Chapter2_MDL_WITH_COMPANION_SRC_FILES=\
- mdl/explicit/NCS/Chapter6/Thermo_NCS.mdl\
- mdl/explicit/NCS/Chapter6/Thermdat_NCS.m\
+ mdl/explicit/NCS/Chapter2/Thermo_NCS.mdl\
+ mdl/explicit/NCS/Chapter2/Thermdat_NCS.m\
  \
- mdl/explicit/NCS/Chapter6/State_Space.mdl\
- mdl/explicit/NCS/Chapter6/c2d_ncs.m\
+ mdl/explicit/NCS/Chapter2/State_Space.mdl\
+ mdl/explicit/NCS/Chapter2/c2d_ncs.m\
