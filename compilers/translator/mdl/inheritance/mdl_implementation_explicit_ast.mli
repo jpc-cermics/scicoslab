@@ -31,9 +31,9 @@ type explicit_block_graphical = {
   explicit_block_position : explicit_position;
   explicit_block_rotation : explicit_rotation;
   explicit_block_show_name : explicit_show_name;
-  explicit_block_treat_as_atomic_unit : explicit_treat_as_atomic_unit;
+(*  explicit_block_treat_as_atomic_unit : explicit_treat_as_atomic_unit;*)
 }
-(** The interface block definition for graphic properties.
+(** The interface block definition for graphical properties.
    The intrinsic properties are those properties that must be given for each
    block, either explicitely in a binding of the block, or inherited from
    the MDL file (system or library) in the block default section or
@@ -64,7 +64,7 @@ type explicit_block_bindings = {
   explicit_block_graphical : explicit_block_graphical;
   explicit_block_optional_graphical : explicit_block_optional_graphical;
 }
-(** Block bindings are made of all the properties defined for a block:
+(** Block explicit bindings are made of all the properties defined for a block:
     - field [explicit_block_parameters]: the block actual parameter values as
       specified in the block or inherited,
     - field [explicit_block_specific_binding_table]: other block specific
@@ -97,6 +97,8 @@ and explicit_block_regular = {
   explicit_block_reg_type : explicit_block_type;
   explicit_block_reg_body : explicit_block_body;
   explicit_block_reg_known : bool;
+  explicit_block_reg_treat_as_atomic_unit :
+    Mdl_basics_explicit_ast.explicit_treat_as_atomic_unit;
 }
 
 and explicit_block_body = {

@@ -86,28 +86,6 @@ and deep_port_ifaction = deep_bool_of_natural
 
 let deep_zorder z = int_of_string z;;
 
-(*
-let bool_of_simple_model_value = function
-  | Bool bool -> bool
-  | String "on" -> true
-  | String "off" -> false
-  | Float s
-  | Int s
-  | String s -> deep_ast_error (Printf.sprintf "%S is not a boolean" s)
-  | Mdl_string _ -> deep_ast_error "Waiting for a boolean found a multi line string"
-;;
-
-let bool_of_model_value = function
-  | Value_simple smv -> bool_of_simple_model_value smv
-  | Value_ident _
-  | Value_bindings _
-  | Value_vector _
-  | Value_matrix _ ->
-    deep_ast_error "Waiting for a boolean but found a complex value"
-;;
-
-let deep_treat_as_atomic_unit v = Some (bool_of_model_value v);;
-*)
 let default_deep_ports_description nin nout = {
   port_nin = nin;
   port_nout = nout;

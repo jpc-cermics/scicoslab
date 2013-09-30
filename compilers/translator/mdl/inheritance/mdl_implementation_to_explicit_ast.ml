@@ -26,6 +26,10 @@ open Mdl_basics_to_explicit_ast;;
 open Mdl_interface_explicit_ast;;
 open Mdl_implementation_explicit_ast;;
 
+let explicit_error s =
+  Say.fatal_error (Printf.sprintf "explicit phase %s" s)
+;;
+
 type model_body_kind =
   | Model
   | Library
@@ -56,6 +60,20 @@ let explicit_font_of_full_deep_font = function
       explicit_font_weight = fw;
     }
   | _ -> explicit_error "explicit_font: incomplete deep font specification"
+;;
+
+let bool_of_deep_value = function
+  | Mdl_deep_ast.Deep_bool bool -> bool
+  | Mdl_deep_ast.Deep_string "on" -> true
+  | Mdl_deep_ast.Deep_string "off" -> false
+  | Mdl_deep_ast.Deep_float s
+  | Mdl_deep_ast.Deep_int s
+  | Mdl_deep_ast.Deep_string s -> explicit_error (Printf.sprintf "%S is not a boolean" s)
+  | Mdl_deep_ast.Deep_ident _
+  | Mdl_deep_ast.Deep_bindings _
+  | Mdl_deep_ast.Deep_vector _
+  | Mdl_deep_ast.Deep_matrix _ ->
+    explicit_error "Waiting for a boolean but found a complex value"
 ;;
 
 (* Given a deep font with partial font information, modify it with the
@@ -121,7 +139,6 @@ type intrinsic_properties = {
   id_position : explicit_position option;
   id_rotation : explicit_rotation option;
   id_show_name : bool option;
-  id_treat_as_atomic_unit : bool option;
   id_sid : explicit_sid option;
   id_state : explicit_state option;
   id_tag : explicit_tag option;
@@ -181,7 +198,7 @@ let separate_deep_block_properties deep_block_items =
         } bds deep_block_items else
         explicit_error "Duplicated tag specification"
 
-      | Deep_block_binding { Binding.bound_ident = id; bound_value = taau; }
+(*      | Deep_block_binding { Binding.bound_ident = id; bound_value = taau; }
            when id = Mdl_ast_functions.treat_as_atomic_unit_ident ->
         (* FIXME: should verify uniqueness of binding! *)
         (* Treat_as_atomic_unit_ident property is treated as an optional
@@ -194,7 +211,7 @@ let separate_deep_block_properties deep_block_items =
           got with
           id_treat_as_atomic_unit = Some taau;
         } bds deep_block_items
-
+*)
       | Deep_block_binding deep_binding ->
         (* FIXME: should verify uniqueness of binding! *)
         loop got (deep_binding :: bds) deep_block_items
@@ -324,7 +341,7 @@ let separate_deep_block_properties deep_block_items =
     id_drop_shadow = None;
     id_name_placement = None;
     id_show_name = None;
-    id_treat_as_atomic_unit = None;
+(*    id_treat_as_atomic_unit = None;*)
     id_position = None;
     id_rotation = None;
     id_sid = None;
@@ -354,6 +371,7 @@ let binding_table_of_list bds =
         (Printf.sprintf
            "binding_table_of_list: duplicate binding for identifier %s" id);
     Hashtbl.add tbl id bd in
+
   List.iter enter_binding bds;
   tbl
 ;;
@@ -371,42 +389,41 @@ let explicit_block_type deep_block =
 let inherit_deep_bindings
     deep_model_defaults deep_block_type deep_bindings =
 
-  let bpds = deep_model_defaults.deep_model_block_parameter_defaults in
-  let bpd =
+  let model_block_parameter_defaults = deep_model_defaults.deep_model_block_parameter_defaults in
+  let block_parameter_defaults =
     try
-      List.find (fun bpd -> bpd.deep_block_type = deep_block_type) bpds
+      List.find (fun bpd -> bpd.deep_block_type = deep_block_type) model_block_parameter_defaults
     with
     | Not_found ->
       Say.warning (
-        Printf.sprintf "defaults for block type %s not found"
+        Printf.sprintf "defaults for block type %s was not found in model"
           (Mdl_block_types_print.string_of_block_type deep_block_type));
       Mdl_ast_to_deep_ast.default_deep_block_parameter_defaults
         deep_block_type in
 
+  let deep_parameter_defaults_table =
+    binding_table_of_list block_parameter_defaults.deep_parameter_defaults in
+
+(*  prerr_endline (Printf.sprintf "\nDeep_defaults_table.\n");
+
+  Hashtbl.iter
+    (fun id _bd ->
+  prerr_endline (Printf.sprintf "%s found in deep_parameter_defaults_table." id);
+) deep_parameter_defaults_table;
+*)
   let deep_bindings_table =
     binding_table_of_list deep_bindings in
 
 (*  prerr_endline (Printf.sprintf "\nDeep_bindings_table.\n");
-
   Hashtbl.iter
     (fun id _bd ->
   prerr_endline (Printf.sprintf "%s found in deep_bindings_table." id);
 ) deep_bindings_table;
 *)
-  let deep_defaults_table =
-    binding_table_of_list bpd.deep_parameter_defaults in
-(*
-  prerr_endline (Printf.sprintf "\nDeep_defaults_table.\n");
-
-  Hashtbl.iter
-    (fun id _bd ->
-  prerr_endline (Printf.sprintf "%s found in deep_defaults_table." id);
-) deep_defaults_table;
-*)
   Hashtbl.iter
     (fun id bd ->
-if id = Mdl_ast_functions.treat_as_atomic_unit_ident then
-(*  prerr_endline (Printf.sprintf "%s found in deep_defaults_table." id);*)
+(*if id = Mdl_ast_functions.treat_as_atomic_unit_ident then
+  prerr_endline (Printf.sprintf "%s found in deep_defaults_table." id);*)
      if not (Hashtbl.mem deep_bindings_table id)
      then
 (begin
@@ -414,7 +431,16 @@ if id = Mdl_ast_functions.treat_as_atomic_unit_ident then
  Hashtbl.add deep_bindings_table id bd
 end)
     )
-    deep_defaults_table;
+    deep_parameter_defaults_table;
+
+(*
+  prerr_endline (Printf.sprintf "\nAFTER inheritance, deep_bindings_table is\n");
+  Hashtbl.iter
+    (fun id _bd ->
+  prerr_endline (Printf.sprintf "%s found in deep_bindings_table." id);
+) deep_bindings_table;
+*)
+
   deep_bindings_table
 ;;
 
@@ -572,11 +598,11 @@ let inherit_intrinsic_properties deep_model_defaults
        if opt = None
        then defaults_intrinsic_properties.id_show_name
        else opt);
-    id_treat_as_atomic_unit =
+(*    id_treat_as_atomic_unit =
       (let opt = ip.id_treat_as_atomic_unit in
        if opt = None
        then defaults_intrinsic_properties.id_treat_as_atomic_unit
-       else opt);
+       else opt);*)
     id_sid =
       (let opt = ip.id_sid in
        if opt = None
@@ -652,7 +678,7 @@ let create_explicit_block_all_bindings
         id_drop_shadow = ds;
         id_name_placement = np;
         id_show_name = Some sn;
-        id_treat_as_atomic_unit = aau;
+(*        id_treat_as_atomic_unit = aau;*)
         id_position = Some pos;
         id_rotation = Some rot;
         id_mirror = Some mir;
@@ -688,7 +714,6 @@ let create_explicit_block_all_bindings
         explicit_block_position = pos;
         explicit_block_rotation = rot;
         explicit_block_show_name = sn;
-        explicit_block_treat_as_atomic_unit = aau;
       },
       {
         explicit_block_font = explicit_font_of_full_deep_font deep_font;
@@ -704,7 +729,7 @@ let create_explicit_block_all_bindings
         id_drop_shadow = _ds;
         id_name_placement = _np;
         id_show_name = sn;
-        id_treat_as_atomic_unit = aau;
+(*        id_treat_as_atomic_unit = aau;*)
         id_position = pos;
         id_rotation = rot;
         id_mirror = mir;
@@ -720,7 +745,7 @@ let create_explicit_block_all_bindings
       let s = if bg = None then "bg " else "" in
       let s = if fg = None then s ^ "fg " else s in
       let s = if sn = None then s ^ "sn " else s in
-      let s = if aau = None then s ^ "aau " else s in
+(*      let s = if aau = None then s ^ "aau " else s in*)
       let s = if pos = None then s ^ "pos " else s in
       let s = if rot = None then s ^ "rot " else s in
       let s = if mir = None then s ^ "mir " else s in
@@ -974,12 +999,25 @@ let rec explicit_block
       explicit_block_body
         explicit_interfaces deep_model_defaults
         deep_block block_name deep_block_type deep_block_body_elements in
+
+    let explicit_treat_as_atomic_unit =
+      let block_bindings = explicit_block_body.explicit_block_bindings in
+      let binding_table = block_bindings.explicit_block_specific_binding_table in
+      if Hashtbl.mem binding_table
+           Mdl_ast_functions.treat_as_atomic_unit_ident then
+        let { Binding.bound_ident = _; bound_value = v; } =
+          Hashtbl.find binding_table
+            Mdl_ast_functions.treat_as_atomic_unit_ident in
+        Some (bool_of_deep_value v)
+      else None in
+
     Explicit_block_regular {
       explicit_block_reg_name = block_name;
       explicit_block_reg_type = explicit_block_type;
       explicit_block_reg_body = explicit_block_body;
       explicit_block_reg_sid = deep_block_ref_sid;
       explicit_block_reg_known = explicit_block_known;
+      explicit_block_reg_treat_as_atomic_unit = explicit_treat_as_atomic_unit;
     }
 
 and explicit_block_body

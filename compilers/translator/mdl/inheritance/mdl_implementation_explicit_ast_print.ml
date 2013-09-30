@@ -22,8 +22,6 @@ let print_explicit_block_graphical ppf = function
       Mdl_implementation_explicit_ast.explicit_block_position = e5;
       Mdl_implementation_explicit_ast.explicit_block_rotation = e6;
       Mdl_implementation_explicit_ast.explicit_block_show_name = e7;
-      Mdl_implementation_explicit_ast.explicit_block_treat_as_atomic_unit =
-        e8;
     } ->
     Format.fprintf ppf "%,@[<1>{@,";
     Format.fprintf ppf "%,@[<1>explicit_block_name =@ ";
@@ -44,8 +42,6 @@ let print_explicit_block_graphical ppf = function
     print_explicit_rotation ppf e6; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>explicit_block_show_name =@ ";
     print_explicit_show_name ppf e7; Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>explicit_block_treat_as_atomic_unit =@ ";
-    print_explicit_treat_as_atomic_unit ppf e8; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@,}@]"
 ;;
 
@@ -143,6 +139,8 @@ and print_explicit_block_regular ppf = function
       Mdl_implementation_explicit_ast.explicit_block_reg_type = e;
       Mdl_implementation_explicit_ast.explicit_block_reg_body = e0;
       Mdl_implementation_explicit_ast.explicit_block_reg_known = b0;
+      Mdl_implementation_explicit_ast.explicit_block_reg_treat_as_atomic_unit =
+        m_e;
     } ->
     Format.fprintf ppf "%,@[<1>{@,";
     Format.fprintf ppf "%,@[<1>explicit_block_reg_name =@ ";
@@ -156,7 +154,9 @@ and print_explicit_block_regular ppf = function
     print_explicit_block_body ppf e0; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>explicit_block_reg_known =@ ";
     Lib_print.print_bool ppf b0; Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@,}@]"
+    Format.fprintf ppf "%,@[<1>explicit_block_reg_treat_as_atomic_unit =@ ";
+    Mdl_basics_explicit_ast_print.print_explicit_treat_as_atomic_unit ppf m_e;
+    Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@,}@]"
 
 and print_explicit_block_body ppf = function
   | {
