@@ -110,6 +110,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [132, 322, 396, 464]);
    scsm = set_diagram_name (scsm, "lights");
    blk = instantiate_super_block ();
+   blk = set_super_block_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);

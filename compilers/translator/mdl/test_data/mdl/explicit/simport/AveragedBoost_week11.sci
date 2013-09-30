@@ -345,6 +345,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [645, 199, 1645, 830]);
    scsm = set_diagram_name (scsm, "AveragedBoost_week11");
    blk = instantiate_super_block ();
+   blk = set_super_block_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 3);
