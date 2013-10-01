@@ -5,6 +5,7 @@ simport_MTLB_SRC_FILES=\
 
 00jpc_MTLB_SRC_FILES=\
  mtlb/00jpc/00test.mtlb\
+ mtlb/00jpc/hw481pendulum.mtlb\
  mtlb/00jpc/nose_gear_def.mtlb\
 
 audio_MTLB_SRC_FILES=\
