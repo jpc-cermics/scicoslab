@@ -143,6 +143,10 @@ We have assumed that the following blocks exist in Scicos:
     "Checks_SRange";
 They must be developed.
 
+Alan ->
+Accept integer data types as inputs to scopes and display blocks.
+
+
 III- Enhancements
 --------------------
 
