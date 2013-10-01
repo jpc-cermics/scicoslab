@@ -32,9 +32,15 @@ let write_translated_source_file =
   (fun efname code ->
    let oc = Path.open_out efname in
    let ppf = Format.formatter_of_out_channel oc in
-   Format.fprintf ppf "%a@."
-     Code_to_target.print_translated_file code;
-   Path.close_out oc)
+   try
+     Format.fprintf ppf "%a@."
+       Code_to_target.print_translated_file code;
+     Path.close_out oc
+   with
+   | x ->
+     Path.close_out oc;
+     Path.remove efname;
+     raise x)
 ;;
 
 let translate_mdl_implementation_marshaled_file efname =
@@ -105,15 +111,15 @@ let compile src_fname =
     then translate_mdl_implementation_marshaled_file explicit_src_fname else
 
   if Configuration.is_mtlb_source_file_name src_fname
-  then translate_mtlb_source_file explicit_src_fname else
+    then translate_mtlb_source_file explicit_src_fname else
   if Configuration.is_sime_source_file_name src_fname
     then translate_sime_source_file explicit_src_fname else
 
   if Configuration.is_matlab_source_file_name src_fname
-  then translate_matlab_source_file explicit_src_fname else
+    then translate_matlab_source_file explicit_src_fname else
 
   Say.fatal_error
-    (Printf.sprintf "do not know what to do with %S" src_fname)
+    (Printf.sprintf "do not know what to do with file %S" src_fname)
 ;;
 
 (*
