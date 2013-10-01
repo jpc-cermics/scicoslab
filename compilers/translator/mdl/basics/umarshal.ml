@@ -22,20 +22,20 @@ let of_to_file () =
    let ic = Path.open_in_bin fname in
    try
      let res = Marshal.from_channel ic in
-     Pervasives.close_in ic;
+     Path.close_in ic;
      res
    with
    | x ->
-     Pervasives.close_in ic;
+     Path.close_in ic;
      raise x),
   (fun fname ast ->
    let oc = Path.open_out_bin fname in
    try
      Marshal.to_channel oc ast [];
-     Pervasives.close_out oc
+     Path.close_out oc
    with
    | x ->
-     Pervasives.close_out oc;
+     Path.close_out oc;
      Path.remove fname;
      raise x)
 ;;
