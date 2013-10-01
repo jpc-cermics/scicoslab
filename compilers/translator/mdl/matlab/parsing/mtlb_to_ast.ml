@@ -41,12 +41,8 @@ let parse_ic fname ic =
 ;;
 
 let parse_file efname =
-  let ic = Path.open_in_bin efname in
-  let ast =
-    try parse_ic (Path.of_explicit_file_name efname) ic
-    with x -> close_in ic; raise x in
-  close_in ic;
-  ast
+  Path.with_in_file_bin efname (fun ic ->
+    parse_ic (Path.of_explicit_file_name efname) ic)
 ;;
 
 (* Parse a string *)

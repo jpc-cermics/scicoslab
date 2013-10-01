@@ -789,22 +789,12 @@ let string_of_ic ic =
  with Exit -> Buffer.contents res
 ;;
 
-let with_in_file efname f =
-  let ic = Path.open_in efname in
-  try
-    let r = f ic in
-    Path.close_in ic;
-  r
-  with
-  | x -> Path.close_in ic; raise x
-;;
-
 let file_contents fname =
   if not (Path.exists fname) then
     Say.fatal_error (Printf.sprintf
       "enable to find companion file %S" fname) else
   let efname = Path.find fname in
-  with_in_file efname string_of_ic
+  Path.with_in_file efname string_of_ic
 ;;
 
 let rec compile_model = function

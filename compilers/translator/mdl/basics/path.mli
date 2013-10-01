@@ -69,18 +69,13 @@ val init : t -> unit;;
 (** The path machinery:
    define a current list of directories to search files into. *)
 
-val remove : explicit_file_name -> unit;;
-
-val open_in : explicit_file_name -> in_channel;;
-val open_in_bin : explicit_file_name -> in_channel;;
-val open_out : explicit_file_name -> out_channel;;
-val open_out_bin : explicit_file_name -> out_channel;;
+val with_in_file : explicit_file_name -> (in_channel -> 'a) -> 'a;;
+val with_in_file_bin : explicit_file_name -> (in_channel -> 'a) -> 'a;;
+val with_out_file : explicit_file_name -> (out_channel -> 'a) -> 'a;;
+val with_out_file_bin : explicit_file_name -> (out_channel -> 'a) -> 'a;;
 (** Opening files in the current path. Equivalent to the regular open
    primitives if the file name argument is not implicit.
    Raise [Sys_error] if the file cannot be found or cannot be opened. *)
-
-val close_in : in_channel -> unit;;
-val close_out : out_channel -> unit;;
 
 val find : file_name -> explicit_file_name;;
 (** Return the explicit file name of the first file with the given name

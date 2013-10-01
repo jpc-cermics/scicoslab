@@ -125,27 +125,72 @@ let kfind f fname =
   else f fname
 ;;
 
-let remove fname =
-  if fname <> std_io_file then
-    Sys.remove fname
+let with_in_file fname f =
+  if fname = std_io_file then
+    f Pervasives.stdin else
+    begin
+      let ic = Pervasives.open_in fname in
+      try
+	let r = f ic in
+	Pervasives.close_in ic;
+	r
+      with
+      | x ->
+	Pervasives.close_in ic;
+	raise x
+    end
+;;
+let with_in_file_bin fname f =
+  if fname = std_io_file then
+    (* stdin is used as a bin file here and as a text file in
+       with_in_file, is it correct? *)
+    f Pervasives.stdin else
+    begin
+      let ic = Pervasives.open_in_bin fname in
+      try
+	let r = f ic in
+	Pervasives.close_in ic;
+	r
+      with
+      | x ->
+	Pervasives.close_in ic;
+	raise x
+    end
 ;;
 
-let open_in fname =
-  if fname = std_io_file then Pervasives.stdin else
-  kfind Pervasives.open_in fname
+let with_out_file fname f =
+  if fname = std_io_file then
+    f Pervasives.stdout else
+    begin
+      let oc = Pervasives.open_out fname in
+      try
+        let r = f oc in
+        Pervasives.close_out oc;
+        r
+      with
+      | x ->
+        Pervasives.close_out oc;
+        Sys.remove fname;
+        raise x
+    end
 ;;
-let open_in_bin  fname =
-  if fname = std_io_file then Pervasives.stdin else
-  kfind Pervasives.open_in_bin fname
-;;
-
-let open_out fname =
-  if fname = std_io_file then Pervasives.stdout else
-  kfind Pervasives.open_out fname
-;;
-let open_out_bin fname =
-  if fname = std_io_file then Pervasives.stdout else
-  kfind Pervasives.open_out_bin fname
+let with_out_file_bin fname f =
+  if fname = std_io_file then
+    (* stdout is used as a bin file here and as a text file in
+       with_out_file, is it correct? *)
+    f Pervasives.stdout else
+    begin
+      let oc = Pervasives.open_out_bin fname in
+      try
+        let r = f oc in
+        Pervasives.close_out oc;
+        r
+      with
+      | x ->
+        Pervasives.close_out oc;
+        Sys.remove fname;
+        raise x
+    end
 ;;
 
 let find fname =
@@ -158,14 +203,6 @@ let exists fname =
   try kfind
         (fun s -> Sys.file_exists s || raise (Sys_error s)) fname with
   | Sys_error _ -> false
-;;
-
-let close_in ic =
-  if ic != stdin then Pervasives.close_in ic
-;;
-
-let close_out oc =
-  if oc != stdout then Pervasives.close_out oc
 ;;
 
 (*

@@ -51,11 +51,9 @@ let parse lexbuf =
 ;;
 
 let parse_file explicit_fname =
-  let ic = Path.open_in explicit_fname in
-  let lexbuf = Lexing.from_channel ic in
-  let ast = parse lexbuf in
-  close_in ic;
-  ast
+  Path.with_in_file explicit_fname (fun ic ->
+    let lexbuf = Lexing.from_channel ic in
+    parse lexbuf)
 ;;
 
 let parse_string s =

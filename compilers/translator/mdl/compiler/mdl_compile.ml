@@ -29,18 +29,11 @@ let compile_mdl_interface fname =
 
 (** From MDL implementation file to compiled implementation file. *)
 let write_translated_source_file =
-  (fun efname code ->
-   let oc = Path.open_out efname in
-   let ppf = Format.formatter_of_out_channel oc in
-   try
-     Format.fprintf ppf "%a@."
-       Code_to_target.print_translated_file code;
-     Path.close_out oc
-   with
-   | x ->
-     Path.close_out oc;
-     Path.remove efname;
-     raise x)
+  fun efname code ->
+    Path.with_out_file efname (fun oc ->
+      let ppf = Format.formatter_of_out_channel oc in
+      Format.fprintf ppf "%a@."
+        Code_to_target.print_translated_file code)
 ;;
 
 let translate_mdl_implementation_marshaled_file efname =
@@ -57,18 +50,11 @@ let compile_mdl_implementation efname =
 ;;
 
 let write_companion_translated_source_file =
-  (fun efname esrc_fname ->
-   let oc = Path.open_out efname in
-   let ppf = Format.formatter_of_out_channel oc in
-   try
-     Format.fprintf ppf "%a@."
-       M_to_target.print esrc_fname;
-     Path.close_out oc
-   with
-   | x ->
-     Path.close_out oc;
-     Path.remove efname;
-     raise x)
+  fun efname esrc_fname ->
+    Path.with_out_file efname (fun oc ->
+      let ppf = Format.formatter_of_out_channel oc in
+      Format.fprintf ppf "%a@."
+        M_to_target.print esrc_fname)
 ;;
 
 let translate_matlab_source_file src_efname =
@@ -82,18 +68,11 @@ let translate_mtlb_source_file src_efname =
 ;;
 
 let write_sime_translated_source_file =
-  (fun efname explicit_src_fname ->
-   let oc = Path.open_out efname in
-   let ppf = Format.formatter_of_out_channel oc in
-   try
-     Format.fprintf ppf "%a@."
-       Mbd_to_target.print explicit_src_fname;
-     Path.close_out oc
-   with
-   | x ->
-     Path.close_out oc;
-     Path.remove efname;
-     raise x)
+  fun efname explicit_src_fname ->
+    Path.with_out_file efname (fun oc ->
+      let ppf = Format.formatter_of_out_channel oc in
+      Format.fprintf ppf "%a@."
+        Mbd_to_target.print explicit_src_fname)
 ;;
 
 let translate_sime_source_file explicit_src_fname =

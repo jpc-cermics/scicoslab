@@ -19,25 +19,9 @@
 (** Reading/Writing files with marshalled values. *)
 let of_to_file () =
   (fun fname ->
-   let ic = Path.open_in_bin fname in
-   try
-     let res = Marshal.from_channel ic in
-     Path.close_in ic;
-     res
-   with
-   | x ->
-     Path.close_in ic;
-     raise x),
+    Path.with_in_file_bin fname (fun ic -> Marshal.from_channel ic)),
   (fun fname ast ->
-   let oc = Path.open_out_bin fname in
-   try
-     Marshal.to_channel oc ast [];
-     Path.close_out oc
-   with
-   | x ->
-     Path.close_out oc;
-     Path.remove fname;
-     raise x)
+    Path.with_out_file_bin fname (fun oc -> Marshal.to_channel oc ast []))
 ;;
 
 let read_write_file = of_to_file;;
