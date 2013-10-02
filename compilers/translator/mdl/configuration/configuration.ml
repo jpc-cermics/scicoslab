@@ -499,7 +499,7 @@ let mdl_implementation_name efname =
     if not (is_mdl_implementation_source_file_name fname) then
       failwith (Printf.sprintf
         "%s is not a valid MDL implementation file name"
-	fname) in
+        fname) in
   Path.change_suffix checker efname mdl_implementation_source_file_suffix
 ;;
 
@@ -541,8 +541,8 @@ let sime_translated_file_name efname =
   let checker fname =
     if not (is_sime_source_file_name fname) then
       failwith (Printf.sprintf
-	"%s is not a valid simulink_expression source file name"
-	fname) in
+        "%s is not a valid simulink_expression source file name"
+        fname) in
   Path.change_suffix checker efname sime_translated_file_suffix
 ;;
 
