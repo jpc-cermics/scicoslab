@@ -14,8 +14,8 @@
 
 (* $Id$ *)
 
-let read_mdl_file explicit_fname =
-  Path.with_in_file explicit_fname (fun ic ->
+let read_mdl_file efname =
+  Path.with_explicit_in_file efname (fun ic ->
     let lexbuf = Lexing.from_channel ic in
     Mdl_parser.mdl_file Mdl_lexer.token lexbuf)
 ;;

@@ -202,14 +202,16 @@ let load_mdl_interface_source_file explicit_file_name =
 let load_mdl_interface iname =
   Say.debug (Printf.sprintf "load_mdl_interface %s" iname);
   let cfname =
-    Path.add_suffix iname Configuration.mdl_interface_marshaled_file_suffix in
+    Path.add_extension
+      iname Configuration.mdl_interface_marshaled_file_extension in
   if Path.exists cfname then
     let explicit_cfname = Path.find cfname in
     let intf = load_marshaled_interface_file explicit_cfname in
     check_interface iname intf;
     intf else
   let fname =
-    Path.add_suffix iname Configuration.mdl_interface_source_file_suffix in
+    Path.add_extension
+      iname Configuration.mdl_interface_source_file_extension in
   if Path.exists fname then
     let explicit_file_name = Path.find fname in
     let intf = load_mdl_interface_source_file explicit_file_name in

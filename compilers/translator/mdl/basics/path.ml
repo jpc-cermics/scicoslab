@@ -23,47 +23,65 @@ exception Empty;;
 type file_name = string
 and dir_name = string
 and explicit_file_name = string
-and file_suffix = Suffix of string
+and file_extension = string
 ;;
 
 external of_explicit_file_name :
   explicit_file_name -> file_name = "%identity";;
 
+external of_file_extension :
+  file_extension -> string = "%identity";;
+
+let to_file_extension s =
+  if s = "" then s else
+  match s.[0] with
+  | '.' -> s
+  | c ->
+    invalid_arg (Printf.sprintf
+      "Path.to_file_extension: first character of %S is %C; it should be %C."
+      s c '.')
+;;
+
 let std_io_file = "-";;
 let builtin_source_file = std_io_file;;
 let builtin_target_file = std_io_file;;
 
-let check_suffix fname (Suffix suff) =
+let string_of_extension ext = ext;;
+
+let check_extension fname ext =
   fname = std_io_file ||
-  Filename.check_suffix fname suff
+  Filename.check_suffix (Filename.basename fname) ext
 ;;
 
-let add_suffix fname (Suffix suff) =
+let add_extension fname ext =
   if fname = std_io_file then fname else
-  fname ^ suff
+  fname ^ ext
 ;;
 
-let suffix fname =
+let get_extension fname =
   try
+    let fname = Filename.basename fname in
     let pos = String.rindex fname '.' in
-    Suffix (String.sub fname pos (String.length fname - pos))
+    to_file_extension (String.sub fname pos (String.length fname - pos))
   with
-  | Not_found -> Suffix ""
+  | Not_found -> to_file_extension ""
 ;;
 
-let chop_suffix fname (Suffix suff) =
-  if Filename.check_suffix fname suff
-  then Filename.chop_suffix fname suff
+let chop_extension fname ext =
+  if Filename.check_suffix fname ext
+  then Filename.chop_suffix fname ext
   else fname
 ;;
 
-let string_of_suffix (Suffix suff) = suff;;
-
-let change_suffix checker efname suff =
-  checker efname;
-  let fname = chop_suffix efname (suffix efname) in
-  add_suffix fname suff
+let change_extension fname ext =
+  add_extension (chop_extension fname (get_extension fname)) ext
 ;;
+
+let check_explicit_extension = check_extension;;
+let add_explicit_extension = add_extension;;
+let get_explicit_extension = get_extension;;
+let chop_explicit_extension = chop_extension;;
+let change_explicit_extension = change_extension;;
 
 type t = dir_name list;;
 (** A directory path is a list of directory names. *)
@@ -125,72 +143,82 @@ let kfind f fname =
   else f fname
 ;;
 
-let with_in_file fname f =
-  if fname = std_io_file then
-    f Pervasives.stdin else
-    begin
-      let ic = Pervasives.open_in fname in
-      try
-	let r = f ic in
-	Pervasives.close_in ic;
-	r
-      with
-      | x ->
-	Pervasives.close_in ic;
-	raise x
-    end
-;;
-let with_in_file_bin fname f =
-  if fname = std_io_file then
-    (* stdin is used as a bin file here and as a text file in
-       with_in_file, is it correct? *)
-    f Pervasives.stdin else
-    begin
-      let ic = Pervasives.open_in_bin fname in
-      try
-	let r = f ic in
-	Pervasives.close_in ic;
-	r
-      with
-      | x ->
-	Pervasives.close_in ic;
-	raise x
-    end
+let remove efname =
+  if efname <> std_io_file then
+    Sys.remove efname
 ;;
 
-let with_out_file fname f =
-  if fname = std_io_file then
-    f Pervasives.stdout else
-    begin
-      let oc = Pervasives.open_out fname in
-      try
-        let r = f oc in
-        Pervasives.close_out oc;
-        r
-      with
-      | x ->
-        Pervasives.close_out oc;
-        Sys.remove fname;
-        raise x
-    end
+let path_open_in kfind open_in fname =
+  if fname = std_io_file then Pervasives.stdin else
+  kfind open_in fname
 ;;
-let with_out_file_bin fname f =
-  if fname = std_io_file then
-    (* stdout is used as a bin file here and as a text file in
-       with_out_file, is it correct? *)
-    f Pervasives.stdout else
-    begin
-      let oc = Pervasives.open_out_bin fname in
-      try
-        let r = f oc in
-        Pervasives.close_out oc;
-        r
-      with
-      | x ->
-        Pervasives.close_out oc;
-        Sys.remove fname;
-        raise x
-    end
+
+let open_in = path_open_in kfind Pervasives.open_in;;
+let open_in_bin = path_open_in kfind Pervasives.open_in_bin;;
+
+let identity x = x;;
+
+let open_explicit_in = path_open_in identity Pervasives.open_in;;
+let open_explicit_in_bin = path_open_in identity Pervasives.open_in_bin;;
+
+let path_open_out kfind open_out fname =
+  if fname = std_io_file then Pervasives.stdout else
+  kfind open_out fname
+;;
+
+let open_out = path_open_out kfind Pervasives.open_out;;
+let open_out_bin = path_open_out kfind Pervasives.open_out_bin;;
+
+let open_explicit_out = path_open_out identity Pervasives.open_out;;
+let open_explicit_out_bin = path_open_out identity Pervasives.open_out_bin;;
+
+let close_in ic =
+  if ic != stdin then Pervasives.close_in ic
+;;
+
+let close_out oc =
+  if oc != stdout then Pervasives.close_out oc
+;;
+
+let path_with_in_file open_in fname f =
+  let ic = open_in fname in
+  let r =
+    try
+      f ic
+    with
+    | x ->
+      close_in ic;
+      raise x in
+  close_in ic;
+  r
+;;
+
+let with_in_file fname = path_with_in_file open_in fname;;
+let with_in_file_bin fname = path_with_in_file open_in_bin fname;;
+let with_explicit_in_file fname = path_with_in_file open_explicit_in fname;;
+let with_explicit_in_file_bin fname =
+  path_with_in_file open_explicit_in_bin fname
+;;
+
+let path_with_out_file open_out fname f =
+  let ic = open_out fname in
+  let r =
+    try
+      f ic
+    with
+    | x ->
+      close_out ic;
+      remove fname;
+      raise x in
+  close_out ic;
+  r
+;;
+
+let with_out_file fname = path_with_out_file open_out fname;;
+let with_out_file_bin fname = path_with_out_file open_out_bin fname;;
+let with_explicit_out_file fname = path_with_out_file open_explicit_out fname;;
+let with_explicit_out_file_bin fname =
+  path_with_out_file open_explicit_out_bin fname
 ;;
 
 let find fname =

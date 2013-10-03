@@ -31,36 +31,36 @@ let mdl_translator_name = "simport";;
 let mdl_translator_version = "0.1.0";;
 let mdl_interface_version = "1.0.0";;
 
-let nsp_source_file_suffix = Path.Suffix ".nsp"
-and scicoslab_source_file_suffix = Path.Suffix ".sci"
-and matlab_source_file_suffix = Path.Suffix ".m"
-and octave_source_file_suffix = Path.Suffix ".oct"
-and hypermath_source_file_suffix = Path.Suffix ".hml"
-and mtlb_source_file_suffix = Path.Suffix ".mtlb"
+let nsp_source_file_extension = Path.to_file_extension ".nsp"
+and scicoslab_source_file_extension = Path.to_file_extension ".sci"
+and matlab_source_file_extension = Path.to_file_extension ".m"
+and octave_source_file_extension = Path.to_file_extension ".oct"
+and hypermath_source_file_extension = Path.to_file_extension ".hml"
+and mtlb_source_file_extension = Path.to_file_extension ".mtlb"
 
-and scicos_mbd_source_file_suffix = Path.Suffix ".cose"
-and sime_source_file_suffix = Path.Suffix ".sime"
+and scicos_mbd_source_file_extension = Path.to_file_extension ".cose"
+and sime_source_file_extension = Path.to_file_extension ".sime"
 ;;
 
-let mdl_interface_source_file_suffix = Path.Suffix ".mdli"
-and mdl_interface_marshaled_file_suffix = Path.Suffix ".mdlio"
+let mdl_interface_source_file_extension = Path.to_file_extension ".mdli"
+and mdl_interface_marshaled_file_extension = Path.to_file_extension ".mdlio"
 
-and mdl_implementation_source_file_suffix = Path.Suffix ".mdl"
-and mdl_implementation_marshaled_file_suffix = Path.Suffix ".mdlo"
-and mdl_companion_source_file_suffix = matlab_source_file_suffix
+and mdl_implementation_source_file_extension = Path.to_file_extension ".mdl"
+and mdl_implementation_marshaled_file_extension = Path.to_file_extension ".mdlo"
+and mdl_companion_source_file_extension = matlab_source_file_extension
 ;;
 
-let sime_translated_file_suffix = scicos_mbd_source_file_suffix;;
+let sime_translated_file_extension = scicos_mbd_source_file_extension;;
 
-let source_file_suffix_of_language = function
-  | ScicosLab -> scicoslab_source_file_suffix
-  | Nsp -> nsp_source_file_suffix
-  | Octave -> octave_source_file_suffix
-  | Matlab -> matlab_source_file_suffix
-  | Mtlb -> mtlb_source_file_suffix
-  | Hypermath -> hypermath_source_file_suffix
-  | E_scicos -> scicos_mbd_source_file_suffix
-  | E_simulink -> sime_source_file_suffix
+let source_file_extension_of_language = function
+  | ScicosLab -> scicoslab_source_file_extension
+  | Nsp -> nsp_source_file_extension
+  | Octave -> octave_source_file_extension
+  | Matlab -> matlab_source_file_extension
+  | Mtlb -> mtlb_source_file_extension
+  | Hypermath -> hypermath_source_file_extension
+  | E_scicos -> scicos_mbd_source_file_extension
+  | E_simulink -> sime_source_file_extension
 ;;
 
 let language_of_string = function
@@ -91,10 +91,10 @@ let string_of_language = function
 
 let mdl_pervasives_interface_name = "simport_pervasives";;
 (*let mdl_pervasives_interface_source_file_name =
-  Path.add_suffix mdl_pervasives_name mdl_interface_source_file_suffix
+  Path.add_extension mdl_pervasives_name mdl_interface_source_file_extension
 ;;
 let mdl_pervasives_interface_marshaled_file_name =
-  Path.add_suffix mdl_pervasives_name mdl_interface_marshaled_file_suffix
+  Path.add_extension mdl_pervasives_name mdl_interface_marshaled_file_extension
 ;;
 *)
 
@@ -199,24 +199,27 @@ let set_translator trans =
     conf.translator <- Some tr
 ;;
 
-let translator_of_source_file_suffix = function
-  | Path.Suffix ".mdl" | Path.Suffix ".mdli" | Path.Suffix ".mdlo" -> Some T_mdl
-  | Path.Suffix ".mtlb" | Path.Suffix ".m" -> Some T_mtlb
-  | Path.Suffix ".sime" -> Some T_sime
-  | Path.Suffix _ -> None
+let translator_of_source_file_extension ext =
+  match Path.of_file_extension ext with
+  | ".mdl" | ".mdli" | ".mdlo" -> Some T_mdl
+  | ".mtlb" | ".m" -> Some T_mtlb
+  | ".sime" -> Some T_sime
+  | _ -> None
 ;;
 
-let translator_of_target_file_suffix = function
-  | Path.Suffix ".sci" | Path.Suffix ".nsp" | Path.Suffix ".hml"
-  | Path.Suffix ".mdlo" | Path.Suffix ".mdlio" -> Some T_mdl
-  | Path.Suffix ".m" | Path.Suffix ".oct" -> Some T_mtlb
-  | Path.Suffix ".cose" -> Some T_sime
-  | Path.Suffix _ -> None
+let translator_of_target_file_extension ext =
+  match Path.of_file_extension ext with
+  | ".sci" | ".nsp" | ".hml"
+  | ".mdlo" | ".mdlio" -> Some T_mdl
+  | ".m" | ".oct" -> Some T_mtlb
+  | ".cose" -> Some T_sime
+  | _ -> None
 ;;
 
-let translator_of_companion_file_suffix = function
-  | Path.Suffix ".m" -> Some T_mtlb
-  | Path.Suffix _ -> None
+let translator_of_companion_file_extension ext =
+  match Path.of_file_extension ext with
+  | ".m" -> Some T_mtlb
+  | _ -> None
 ;;
 
 let lift_to_option f = function
@@ -224,16 +227,16 @@ let lift_to_option f = function
   | Some x -> f x
 ;;
 
-let translator_of_source_file_name fname =
-  translator_of_source_file_suffix (Path.suffix fname)
+let translator_of_source_file_name efname =
+  translator_of_source_file_extension (Path.get_extension efname)
 ;;
 
-let translator_of_target_file_name fname =
-  translator_of_target_file_suffix (Path.suffix fname)
+let translator_of_target_file_name efname =
+  translator_of_target_file_extension (Path.get_extension efname)
 ;;
 
-let translator_of_companion_file_name fname =
-  translator_of_companion_file_suffix (Path.suffix fname)
+let translator_of_companion_file_name efname =
+  translator_of_companion_file_extension (Path.get_extension efname)
 ;;
 
 (*
@@ -427,134 +430,126 @@ let get_not_yet_translated_mark () = conf.not_yet_translated_mark;;
 
 let get_model_target_ident () = conf.model_target_ident;;
 
-let add_source_file_suffix_of_target_language checker efname =
-  let target_suffix =
-    source_file_suffix_of_language (get_target_language ()) in
-  Path.change_suffix checker efname target_suffix
+let add_source_file_extension_of_target_language efname =
+  let target_extension =
+    source_file_extension_of_language (get_target_language ()) in
+  Path.change_explicit_extension efname target_extension
 ;;
 
-(*let add_mdl_implementation_source_suffix fname =
-  Path.add_suffix mdl_implementation_source_file_suffix fname
+(*let add_mdl_implementation_source_extension fname =
+  Path.add_extension mdl_implementation_source_file_extension fname
 ;;
 
-let add_target_language_source_file_suffix =
-  Path.add_suffix conf.target_language_source_file_suffix
+let add_target_language_source_file_extension =
+  Path.add_extension conf.target_language_source_file_extension
 ;;
-let add_implementation_translated_file_suffix =
-  add_target_language_source_file_suffix
+let add_implementation_translated_file_extension =
+  add_target_language_source_file_extension
 ;;
 
-let add_mtlb_translated_file_suffix =
-  add_target_language_source_file_suffix
+let add_mtlb_translated_file_extension =
+  add_target_language_source_file_extension
 ;;
-let add_sime_translated_file_suffix =
-  add_target_language_source_file_suffix
+let add_sime_translated_file_extension =
+  add_target_language_source_file_extension
 ;;
 *)
 
 let is_mdl_interface_source_file_name fname =
-  Path.check_suffix fname mdl_interface_source_file_suffix
+  Path.check_extension fname mdl_interface_source_file_extension
 and is_mdl_implementation_source_file_name fname =
-  Path.check_suffix fname mdl_implementation_source_file_suffix
+  Path.check_extension fname mdl_implementation_source_file_extension
+and is_mdl_implementation_source_explicit_file_name efname =
+  Path.check_explicit_extension efname mdl_implementation_source_file_extension
 and is_mdl_companion_source_file_name fname =
-  Path.check_suffix fname matlab_source_file_suffix
+  Path.check_extension fname matlab_source_file_extension
 
 and is_matlab_source_file_name fname =
-  Path.check_suffix fname matlab_source_file_suffix
+  Path.check_extension fname matlab_source_file_extension
+and is_matlab_source_explicit_file_name efname =
+  Path.check_explicit_extension efname matlab_source_file_extension
 and is_mtlb_source_file_name fname =
-  Path.check_suffix fname mtlb_source_file_suffix
+  Path.check_extension fname mtlb_source_file_extension
+and is_mtlb_source_explicit_file_name efname =
+  Path.check_explicit_extension efname mtlb_source_file_extension
 and is_sime_source_file_name fname =
-  Path.check_suffix fname sime_source_file_suffix
+  Path.check_extension fname sime_source_file_extension
+and is_sime_source_explicit_file_name efname =
+  Path.check_explicit_extension efname sime_source_file_extension
 ;;
 
 let is_mtlb_translator_source_file_name fname =
   is_matlab_source_file_name fname ||
   is_mtlb_source_file_name fname
+and is_mtlb_translator_source_explicit_file_name efname =
+  is_matlab_source_explicit_file_name efname ||
+  is_mtlb_source_explicit_file_name efname
 ;;
 
 let is_mdl_implementation_marshaled_file_name fname =
-  Path.check_suffix fname mdl_implementation_marshaled_file_suffix
+  Path.check_extension fname mdl_implementation_marshaled_file_extension
+and is_mdl_implementation_marshaled_explicit_file_name efname =
+  Path.check_explicit_extension
+    efname mdl_implementation_marshaled_file_extension
 and is_mdl_interface_marshaled_file_name fname =
-  Path.check_suffix fname mdl_interface_marshaled_file_suffix
+  Path.check_extension fname mdl_interface_marshaled_file_extension
 ;;
 
 let is_mdl_implementation_translated_file_name fname =
-  Path.check_suffix fname scicoslab_source_file_suffix ||
-  Path.check_suffix fname nsp_source_file_suffix ||
-  Path.check_suffix fname hypermath_source_file_suffix
+  Path.check_extension fname scicoslab_source_file_extension ||
+  Path.check_extension fname nsp_source_file_extension ||
+  Path.check_extension fname hypermath_source_file_extension
 
 and is_sime_translated_file_name fname =
-  Path.check_suffix fname sime_translated_file_suffix
+  Path.check_extension fname sime_translated_file_extension
 
 and is_mtlb_translated_file_name fname =
-  Path.check_suffix fname scicoslab_source_file_suffix ||
-  Path.check_suffix fname nsp_source_file_suffix ||
-  Path.check_suffix fname hypermath_source_file_suffix ||
-  Path.check_suffix fname octave_source_file_suffix ||
-  Path.check_suffix fname matlab_source_file_suffix
-;;
-
-let mdl_implementation_name efname =
-  let checker fname =
-    if not (is_mdl_implementation_source_file_name fname) then
-      failwith (Printf.sprintf
-        "%s is not a valid MDL implementation file name"
-        fname) in
-  Path.change_suffix checker efname mdl_implementation_source_file_suffix
+  Path.check_extension fname scicoslab_source_file_extension ||
+  Path.check_extension fname nsp_source_file_extension ||
+  Path.check_extension fname hypermath_source_file_extension ||
+  Path.check_extension fname octave_source_file_extension ||
+  Path.check_extension fname matlab_source_file_extension
 ;;
 
 let mdl_implementation_translated_file_name efname =
-  let checker fname =
-    if not (is_mdl_implementation_source_file_name fname) &&
-       not (is_mdl_implementation_marshaled_file_name fname) then
+  if not (is_mdl_implementation_source_explicit_file_name efname) &&
+    not (is_mdl_implementation_marshaled_explicit_file_name efname) then
     failwith (Printf.sprintf
       "%s is not a valid MDL implementation file name"
-      fname) in
-  add_source_file_suffix_of_target_language checker efname
+      (Path.of_explicit_file_name efname));
+  add_source_file_extension_of_target_language efname
 ;;
 
 let matlab_translated_file_name efname =
-  let checker fname =
-    if not (is_matlab_source_file_name fname) then
+  if not (is_matlab_source_explicit_file_name efname) then
     failwith (Printf.sprintf
       "%s is not a valid matlab source file name"
-      fname) in
-  add_source_file_suffix_of_target_language checker efname
+      (Path.of_explicit_file_name efname));
+  add_source_file_extension_of_target_language efname
 ;;
 
 let mtlb_translated_file_name efname =
-  let checker fname =
-    if not (is_mtlb_translator_source_file_name fname) then
+  if not (is_mtlb_translator_source_explicit_file_name efname) then
     failwith (Printf.sprintf
       "%s is not a valid mtlb source file name"
-      fname) in
-  add_source_file_suffix_of_target_language checker efname
-;;
-
-let target_file_suffix_of_translator = function
-  | T_mdl -> Path.Suffix "mdl"
-  | T_mtlb -> Path.Suffix "mtlb"
-  | T_sime -> sime_translated_file_suffix
+      (Path.of_explicit_file_name efname));
+  add_source_file_extension_of_target_language efname
 ;;
 
 let sime_translated_file_name efname =
-  let checker fname =
-    if not (is_sime_source_file_name fname) then
-      failwith (Printf.sprintf
-        "%s is not a valid simulink_expression source file name"
-        fname) in
-  Path.change_suffix checker efname sime_translated_file_suffix
+  if not (is_sime_source_explicit_file_name efname) then
+    failwith (Printf.sprintf
+      "%s is not a valid simulink_expression source file name"
+      (Path.of_explicit_file_name efname));
+  Path.change_explicit_extension efname sime_translated_file_extension
 ;;
 
 let mdl_interface_marshaled_file_name efname =
-  Path.change_suffix (fun _ -> ()) efname mdl_interface_marshaled_file_suffix
+  Path.change_explicit_extension efname mdl_interface_marshaled_file_extension
 ;;
 
 let mdl_implementation_marshaled_file_name efname =
-  Path.change_suffix
-    (fun _ -> ())
-    efname
-    mdl_implementation_marshaled_file_suffix
+  Path.change_explicit_extension efname mdl_implementation_marshaled_file_extension
 ;;
 
 (* Consistency tests. *)
@@ -622,36 +617,38 @@ and check_mtlb_target_language tl =
 let check_sime_src_tgt_files sf tf =
   if not (is_sime_source_file_name sf) then
     fatal_error (Printf.sprintf
-      "sime target file should have suffix %s"
-      (Path.string_of_suffix sime_source_file_suffix)
+      "sime target file should have extension %s"
+      (Path.string_of_extension sime_source_file_extension)
     ) else
   if not (is_sime_translated_file_name tf) then
     fatal_error (Printf.sprintf
-      "sime source file should have suffix %s"
-      (Path.string_of_suffix sime_source_file_suffix)
+      "sime source file should have extension %s"
+      (Path.string_of_extension sime_source_file_extension)
     )
 ;;
 
-let check_mdl_src_tgt_files sf tf =
+let check_mdl_src_tgt_files (sf : Path.file_name) (tf : Path.file_name) =
   if is_mdl_interface_source_file_name sf then
     if not (is_mdl_interface_marshaled_file_name tf) then
       fatal_error (Printf.sprintf
-        "mdl compiled interface file should have suffix %s"
-        (Path.string_of_suffix mdl_interface_marshaled_file_suffix)
-      ) else () else
+        "mdl compiled interface file should have extension %s"
+        (Path.string_of_extension mdl_interface_marshaled_file_extension)
+      )
+    else () else
   if is_mdl_implementation_source_file_name sf ||
-     is_mdl_implementation_marshaled_file_name sf ||
-     is_mdl_companion_source_file_name sf then
+    is_mdl_implementation_marshaled_file_name sf ||
+    is_mdl_companion_source_file_name sf then
     if not (is_mdl_implementation_translated_file_name tf) then
       fatal_error (Printf.sprintf
         "%s is not a valid mdl compiled implementation file name;\
-       \n it should have suffix %s"
-       tf  (Path.string_of_suffix mdl_implementation_marshaled_file_suffix)
+        \n it should have extension %s"
+        tf
+        (Path.string_of_extension mdl_implementation_marshaled_file_extension)
       ) else () else
   fatal_error (Printf.sprintf
-    "%s is not a valid simport source file; its suffix should be one of %s"
+    "%s is not a valid simport source file; its extension should be one of %s"
     sf ".mdl, .mdli, .mdlo, or .m"
-    )
+  )
 ;;
 
 let check_mtlb_src_tgt_files sf tf =
@@ -660,11 +657,11 @@ let check_mtlb_src_tgt_files sf tf =
     if not (is_mtlb_translated_file_name tf) then
       fatal_error (Printf.sprintf
         "%s is not a valid mtlb translated file name;\
-       \n its suffix should be one of %s."
+       \n its extension should be one of %s."
         tf ".sci, .nsp, .hml, .oct, or .m"
       ) else () else
   fatal_error (Printf.sprintf
-    "%s is not a valid mtlb source file; its suffix should be one of %s."
+    "%s is not a valid mtlb source file; its extension should be one of %s."
     sf ".mtlb, or .m")
 ;;
 

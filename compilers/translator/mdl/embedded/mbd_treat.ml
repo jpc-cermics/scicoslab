@@ -43,15 +43,19 @@ let debug_config = {
 }
 ;;
 
-let config = ref mbd_config;;
-let set_debug () = config := debug_config;;
+let get_config, set_config =
+  let config = ref mbd_config in
+  (fun () -> !config),
+  (fun c -> config := c)
+;;
+let set_debug () = set_config debug_config;;
 
 let parse lexbuf =
   Mbd_parser.expression Mbd_lexer.token lexbuf
 ;;
 
-let parse_file explicit_fname =
-  Path.with_in_file explicit_fname (fun ic ->
+let parse_file efname =
+  Path.with_explicit_in_file efname (fun ic ->
     let lexbuf = Lexing.from_channel ic in
     parse lexbuf)
 ;;
@@ -83,10 +87,10 @@ let treat_ast config parse =
   ast
 ;;
 
-let treat_file f = treat_ast !config (fun () -> parse_file f)
+let treat_file f = treat_ast (get_config ()) (fun () -> parse_file f)
 ;;
 
-let treat_string s = treat_ast !config (fun () -> parse_string s)
+let treat_string s = treat_ast (get_config ()) (fun () -> parse_string s)
 ;;
 
 (*

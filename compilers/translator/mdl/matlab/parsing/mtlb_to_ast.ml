@@ -41,7 +41,7 @@ let parse_ic fname ic =
 ;;
 
 let parse_file efname =
-  Path.with_in_file_bin efname (fun ic ->
+  Path.with_explicit_in_file_bin efname (fun ic ->
     parse_ic (Path.of_explicit_file_name efname) ic)
 ;;
 

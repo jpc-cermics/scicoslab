@@ -31,11 +31,8 @@ val print_interface_version : Mdl_configuration.interface_version -> unit;;
 val get_target_language : unit -> Mdl_configuration.target_language;;
 val set_target_language : string -> unit;;
 
-val translator_of_source_file_suffix :
-  Path.file_suffix -> Mdl_configuration.translator option
-;;
-val target_file_suffix_of_translator :
-  Mdl_configuration.translator -> Path.file_suffix
+val translator_of_source_file_extension :
+  Path.file_extension -> Mdl_configuration.translator option
 ;;
 
 val get_translator : unit -> Mdl_configuration.translator;;
@@ -76,9 +73,6 @@ val get_companion_target_file : unit -> Path.file_name;;
 val mdl_interface_marshaled_file_name :
   Path.explicit_file_name -> Mdl_configuration.interface_marshaled_file_name
 ;;
-
-val mdl_implementation_name :
-  Path.explicit_file_name -> Path.explicit_file_name;;
 
 val mdl_implementation_marshaled_file_name :
   Path.explicit_file_name ->
@@ -153,23 +147,23 @@ val get_mean_block_bindings : unit -> Mdl_basics.natural;;
 val get_max_block_types : unit -> natural;;
 val get_mean_block_parameters : unit -> natural;;
 
-val mdl_interface_source_file_suffix : Path.file_suffix
+val mdl_interface_source_file_extension : Path.file_extension
 ;;
-val mdl_implementation_source_file_suffix : Path.file_suffix
+val mdl_implementation_source_file_extension : Path.file_extension
 ;;
-val mdl_companion_source_file_suffix : Path.file_suffix
-;;
-
-val matlab_source_file_suffix : Path.file_suffix
-;;
-val mtlb_source_file_suffix : Path.file_suffix
-;;
-val sime_source_file_suffix : Path.file_suffix
+val mdl_companion_source_file_extension : Path.file_extension
 ;;
 
-val mdl_interface_marshaled_file_suffix : Path.file_suffix
+val matlab_source_file_extension : Path.file_extension
 ;;
-val mdl_implementation_marshaled_file_suffix : Path.file_suffix
+val mtlb_source_file_extension : Path.file_extension
+;;
+val sime_source_file_extension : Path.file_extension
+;;
+
+val mdl_interface_marshaled_file_extension : Path.file_extension
+;;
+val mdl_implementation_marshaled_file_extension : Path.file_extension
 ;;
 
 val init_and_check : unit -> unit;;

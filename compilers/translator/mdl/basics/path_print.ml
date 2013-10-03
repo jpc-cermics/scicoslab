@@ -9,10 +9,9 @@ and print_explicit_file_name ppf = function
     (fun s -> Lib_print.print_quoted_string ppf s)
      (Path.of_explicit_file_name e)
 
-and print_file_suffix ppf = function
-  | Path.Suffix s ->
-    Format.fprintf ppf "@[<1>%s@ " "Suffix";
-    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+and print_file_extension ppf = function
+  | f ->
+    (fun s -> Lib_print.print_quoted_string ppf s) (Path.of_file_extension f)
 ;;
 
 let print_t ppf = function

@@ -794,7 +794,7 @@ let file_contents fname =
     Say.fatal_error (Printf.sprintf
       "enable to find companion file %S" fname) else
   let efname = Path.find fname in
-  Path.with_in_file efname string_of_ic
+  Path.with_explicit_in_file efname string_of_ic
 ;;
 
 let rec compile_model = function
