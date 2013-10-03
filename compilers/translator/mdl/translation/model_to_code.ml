@@ -870,43 +870,43 @@ and compile_model_body = function
    and add_initfcn ws =
      let ifi = "InitFcn" in
      if not (Hashtbl.mem bindings ifi) then ws else
-     Deep_code_workspace {
-       workspace_data_source = None;
-       workspace_code_source =
-         Code_source_string (
-           scicoslab_string_of_deep_value (Hashtbl.find bindings ifi));
-     } :: ws
+     let code =
+       scicoslab_string_of_deep_value (Hashtbl.find bindings ifi) in
+     Set_model_init_fcn (model_ident, code) :: ws
 
    and add_preloadfcn ws =
      let ifi = "PreLoadFcn" in
      if not (Hashtbl.mem bindings ifi) then ws else
-     Deep_code_workspace {
-       workspace_data_source = None;
-       workspace_code_source =
-         Code_source_string (
-           scicoslab_string_of_deep_value (Hashtbl.find bindings ifi));
-     } :: ws in
+     let code =
+       scicoslab_string_of_deep_value (Hashtbl.find bindings ifi) in
+     Set_model_preload_fcn (model_ident, code) :: ws in
 
    let workspace_instruction =
      let workspace =
        explicit_model_workspace @
        List.fold_left (fun f g -> g f) [] [
          add_companion_file;
-         add_initfcn; add_preloadfcn;
          add_final_simulation_time_def;
        ] in
      Set_model_workspace (model_ident, workspace) in
 
-   let postlude = list [
-      Set_function_call (Si model_name, sub_system_function_ident, []);
-      Set_final_time (model_ident, Sv final_simulation_time);
-      Set_solver_parameters (model_ident, scicos_simulation_parameters);
-      workspace_instruction;
-      Evaluate_model
-        (model_ident, Si (Configuration.get_model_target_ident ()));
-   ] in
+   let context_code =
+     List.fold_left (fun f g -> g f)
+       [ workspace_instruction ]
+       [ add_initfcn; add_preloadfcn; ] in
 
-   concat (list (List.rev system_funs)) postlude
+   let postlude =
+     Set_function_call (Si model_name, sub_system_function_ident, []) ::
+     context_code @ [
+       Set_final_time (model_ident, Sv final_simulation_time);
+       Set_solver_parameters (model_ident, scicos_simulation_parameters);
+       Evaluate_model
+         (model_ident, Si (Configuration.get_model_target_ident ()));
+     ] in
+
+   concat
+     (list (List.rev system_funs))
+     (list postlude)
 
   | {
       explicit_model_name = model_name;
@@ -929,38 +929,35 @@ and compile_model_body = function
    let add_initfcn ws =
      let ifi = "InitFcn" in
      if not (Hashtbl.mem bindings ifi) then ws else
-     Deep_code_workspace {
-       workspace_data_source = None;
-       workspace_code_source =
-         Code_source_string (
-           scicoslab_string_of_deep_value (Hashtbl.find bindings ifi));
-     } :: ws
+     let code =
+       scicoslab_string_of_deep_value (Hashtbl.find bindings ifi) in
+     Set_model_init_fcn (model_ident, code) :: ws
 
    and add_preloadfcn ws =
      let ifi = "PreLoadFcn" in
      if not (Hashtbl.mem bindings ifi) then ws else
-     Deep_code_workspace {
-       workspace_data_source = None;
-       workspace_code_source =
-         Code_source_string (
-           scicoslab_string_of_deep_value (Hashtbl.find bindings ifi));
-     } :: ws in
+     let code =
+       scicoslab_string_of_deep_value (Hashtbl.find bindings ifi) in
+     Set_model_preload_fcn (model_ident, code) :: ws in
 
    let workspace_instruction =
-     let workspace =
-       explicit_model_workspace @
-       List.fold_left (fun f g -> g f) []
-         [ add_initfcn; add_preloadfcn; ] in
-     Set_model_workspace (model_ident, workspace) in
+     Set_model_workspace (model_ident, explicit_model_workspace) in
 
-   let postlude = list [
-      Set_function_call (Si model_name, sub_system_function_ident, []);
-      workspace_instruction;
-      Evaluate_model
-        (model_ident, Si (Configuration.get_model_target_ident ()));
-   ] in
+   let context_code =
+     List.fold_left (fun f g -> g f)
+       [ workspace_instruction ]
+       [ add_initfcn; add_preloadfcn; ] in
 
-   concat (list (List.rev system_funs)) postlude
+   let postlude =
+     Set_function_call (Si model_name, sub_system_function_ident, []) ::
+     context_code @ [
+     Evaluate_model
+       (model_ident, Si (Configuration.get_model_target_ident ()));
+     ] in
+
+   concat
+     (list (List.rev system_funs))
+     (list postlude)
 ;;
 
 (*
