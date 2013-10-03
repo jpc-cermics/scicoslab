@@ -570,11 +570,47 @@ let rec print_instruction ppf = function
       print_target_diagram_ident scsm_id
       print_target_diagram_ident scsm_id
 *)
+
   | Set_model_name (mod_id, model_name) ->
     Format.fprintf ppf "%a = set_model_name (%a, %a)"
       print_target_model_ident mod_id
       print_target_model_ident mod_id
       print_target_value (Ss model_name)
+  | Set_model_init_fcn (mod_id, target_code) ->
+    Format.fprintf ppf "%a = set_model_init_fcn (%a, %a)"
+      print_target_model_ident mod_id
+      print_target_model_ident mod_id
+      print_target_value (Ss target_code)
+  | Set_model_postload_fcn (mod_id, target_code) ->
+    Format.fprintf ppf "%a = set_model_postload_fcn (%a, %a)"
+      print_target_model_ident mod_id
+      print_target_model_ident mod_id
+      print_target_value (Ss target_code)
+  | Set_model_postlude (mod_id, target_code) ->
+    Format.fprintf ppf "%a = set_model_postlude (%a, %a)"
+      print_target_model_ident mod_id
+      print_target_model_ident mod_id
+      print_target_value (Ss target_code)
+  | Set_model_preload_fcn (mod_id, target_code) ->
+    Format.fprintf ppf "%a = set_model_preload_fcn (%a, %a)"
+      print_target_model_ident mod_id
+      print_target_model_ident mod_id
+      print_target_value (Ss target_code)
+  | Set_model_prelude (mod_id, target_code) ->
+    Format.fprintf ppf "%a = set_model_prelude (%a, %a)"
+      print_target_model_ident mod_id
+      print_target_model_ident mod_id
+      print_target_value (Ss target_code)
+  | Set_model_start_fcn (mod_id, target_code) ->
+    Format.fprintf ppf "%a = set_model_start_fcn (%a, %a)"
+      print_target_model_ident mod_id
+      print_target_model_ident mod_id
+      print_target_value (Ss target_code)
+  | Set_model_stop_fcn (mod_id, target_code) ->
+    Format.fprintf ppf "%a = set_model_stop_fcn (%a, %a)"
+      print_target_model_ident mod_id
+      print_target_model_ident mod_id
+      print_target_value (Ss target_code)
   | Set_model_workspace (mod_id, workspace) ->
     let wks = Si "wks" in
     Format.fprintf ppf
@@ -587,6 +623,7 @@ let rec print_instruction ppf = function
       print_target_model_ident mod_id
       print_target_model_ident mod_id
       print_target_ident wks
+
   | Set_solver_parameters (mod_id, scicos_simulation_parameters) ->
     let tol = Si "tol" in
     Format.fprintf ppf "%a = %a;@ "

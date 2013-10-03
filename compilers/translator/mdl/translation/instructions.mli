@@ -135,8 +135,6 @@ type instruction =
   | Add_explicit_link of
       scicoslab_diagram_ident * connector_src * connector_dst *
       scicos_point list
-(*  | Define_context of scicoslab_ident * context
-  | Define_workspace of scicoslab_ident * workspace *)
   | Define_function of
       scicoslab_diagram_ident * scicoslab_function_ident *
       scicoslab_ident list * code
@@ -172,12 +170,19 @@ type instruction =
   | Set_function_call of
       scicoslab_ident * scicoslab_function_ident * scicoslab_ident list
   | Set_initial_time of scicoslab_model_ident * scicoslab_value
+
   | Set_model_name of scicoslab_model_ident * model_name
+  | Set_model_init_fcn of scicoslab_model_ident * scicoslab_code
+  | Set_model_postload_fcn of scicoslab_model_ident * scicoslab_code
+  | Set_model_postlude of scicoslab_model_ident * scicoslab_code
+  | Set_model_preload_fcn of scicoslab_model_ident * scicoslab_code
+  | Set_model_prelude of scicoslab_model_ident * scicoslab_code
+  | Set_model_start_fcn of scicoslab_model_ident * scicoslab_code
+  | Set_model_stop_fcn of scicoslab_model_ident * scicoslab_code
   | Set_model_workspace of scicoslab_model_ident * workspace
-(*  | Set_model_context of scicoslab_model_ident * context*)
+
   | Set_solver_parameters of
       scicoslab_model_ident * scicos_simulation_parameters
-(*  | Translate_matlab_script of scicoslab_ident * matlab_script*)
   | Comment of string
 
 and code = instruction Concat_list.clist
