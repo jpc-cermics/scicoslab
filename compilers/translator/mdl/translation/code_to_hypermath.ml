@@ -550,12 +550,12 @@ let rec print_instruction ppf = function
       print_target_diagram_ident scsm_id
       print_target_diagram_ident scsm_id
       zoom_factor
-  | Set_initial_time (mod_id, sv) ->
+  | Set_model_initial_simulation_time (mod_id, sv) ->
     Format.fprintf ppf "%a = set_initial_time (%a, %a)"
       print_target_model_ident mod_id
       print_target_model_ident mod_id
       print_target_value sv
-  | Set_final_time (mod_id, sv) ->
+  | Set_model_final_simulation_time (mod_id, sv) ->
     Format.fprintf ppf "%a = set_final_time (%a, %a)"
       print_target_model_ident mod_id
       print_target_model_ident mod_id
@@ -618,7 +618,7 @@ let rec print_instruction ppf = function
       print_target_model_ident mod_id
       print_target_model_ident mod_id
       print_target_ident wks
-  | Set_solver_parameters (mod_id, scicos_simulation_parameters) ->
+  | Set_model_solver_parameters (mod_id, scicos_simulation_parameters) ->
     let tol = Si "tol" in
     Format.fprintf ppf "%a = %a;@ "
       print_target_ident tol
