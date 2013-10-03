@@ -797,6 +797,65 @@ let file_contents fname =
   Path.with_explicit_in_file efname string_of_ic
 ;;
 
+let add_companion_file ws =
+  match Configuration.get_companion_source_file_option () with
+  | None -> ws
+  | Some fname ->
+    Deep_code_workspace {
+      workspace_data_source = None;
+      workspace_code_source =
+        Code_source_string (file_contents fname);
+    } :: ws
+
+and add_init_fcn model_ident bindings ws =
+  let ifi = "InitFcn" in
+  if not (Hashtbl.mem bindings ifi) then ws else
+  let code =
+    scicoslab_string_of_deep_value (Hashtbl.find bindings ifi) in
+  Set_model_init_fcn (model_ident, code) :: ws
+
+and add_preload_fcn model_ident bindings ws =
+  let ifi = "PreLoadFcn" in
+  if not (Hashtbl.mem bindings ifi) then ws else
+  let code =
+    scicoslab_string_of_deep_value (Hashtbl.find bindings ifi) in
+  Set_model_preload_fcn (model_ident, code) :: ws
+;;
+
+let add_solver_parameters model_ident ac code =
+  match ac with
+  | None -> code
+  | Some ac ->
+    let cmps = ac.deep_configuration_vendor_components in
+    let solver_cfg = List.assoc "SolverCC" cmps in
+
+    let find_value_in_solver_cfg k = find_deep_value k solver_cfg in
+
+    let find_scicoslab_value_in_solver_cfg k =
+      Mdl_translation.scicoslab_string_of_deep_value
+        (find_value_in_solver_cfg k) in
+
+    let final_simulation_time =
+      find_scicoslab_value_in_solver_cfg "StopTime" in
+
+    let scicos_simulation_parameters = {
+      ssp_abs_tol = find_scicoslab_value_in_solver_cfg "AbsTol";
+      ssp_rel_tol = find_scicoslab_value_in_solver_cfg "RelTol";
+      ssp_tim_tol =
+        Mdl_translation.scicoslab_string_of_deep_value
+          (Deep_string "auto");
+      ssp_delta_t = final_simulation_time;
+      ssp_rt_scale =
+        Mdl_translation.scicoslab_string_of_deep_value
+          (Deep_string "0");
+      ssp_solver = find_scicoslab_value_in_solver_cfg "Solver";
+      ssp_max_step = find_scicoslab_value_in_solver_cfg "MaxStep";
+    } in
+    Set_model_final_simulation_time (model_ident, Sv final_simulation_time) ::
+    Set_model_solver_parameters (model_ident, scicos_simulation_parameters) ::
+    code
+;;
+
 let rec compile_model = function
   | {
       explicit_model_body = explicit_model_body;
@@ -812,7 +871,7 @@ and compile_model_body = function
         explicit_graphical_parameters = _;
         explicit_configuration_bindings = bindings;
         explicit_vendor_bindings = _;
-        explicit_active_configuration = Some ac;
+        explicit_active_configuration = ac;
         explicit_configurations = _;
         explicit_configuration_set_section = _;
       };
@@ -822,92 +881,36 @@ and compile_model_body = function
     let sub_system_function_ident, system_funs =
       compile_explicit_system model_name explicit_system in
 
-    let cmps = ac.deep_configuration_vendor_components in
-    let solver_cfg = List.assoc "SolverCC" cmps in
+    let model_ident = Smi model_name in
 
-    let find_value k = find_deep_value k solver_cfg in
+    let workspace_instruction =
+      let workspace =
+        explicit_model_workspace @
+        List.fold_left (fun f g -> g f) [] [
+          add_companion_file;
+        ] in
+      Set_model_workspace (model_ident, workspace) in
 
-    let find_scicoslab_value k =
-      Mdl_translation.scicoslab_string_of_deep_value (find_value k) in
+    let context_code =
+      List.fold_left (fun f g -> g f)
+        [ workspace_instruction ]
+        [
+          add_init_fcn model_ident bindings;
+          add_preload_fcn model_ident bindings;
+          add_solver_parameters model_ident ac;
+        ] in
 
-    let final_simulation_time = find_scicoslab_value "StopTime" in
+    let postlude =
+      Set_function_call (Si model_name, sub_system_function_ident, []) ::
+      context_code @ [
+        Evaluate_model
+          (model_ident, Si (Configuration.get_model_target_ident ()));
+      ] in
 
-    let scicos_simulation_parameters = {
-      ssp_abs_tol = find_scicoslab_value "AbsTol";
-      ssp_rel_tol = find_scicoslab_value "RelTol";
-      ssp_tim_tol =
-        Mdl_translation.scicoslab_string_of_deep_value
-         (Deep_string "auto");
-      ssp_delta_t = final_simulation_time;
-      ssp_rt_scale =
-        Mdl_translation.scicoslab_string_of_deep_value
-          (Deep_string "0");
-      ssp_solver = find_scicoslab_value "Solver";
-      ssp_max_step = find_scicoslab_value "MaxStep";
-    } in
-
-   let model_ident = Smi model_name in
-
-   let add_companion_file ws =
-     match Configuration.get_companion_source_file_option () with
-     | None -> ws
-     | Some fname ->
-       Deep_code_workspace {
-         workspace_data_source = None;
-         workspace_code_source =
-           Code_source_string (file_contents fname);
-       } :: ws
-
-   and add_final_simulation_time_def ws =
-     Deep_code_workspace {
-       workspace_data_source = None;
-       workspace_code_source =
-         Code_source_string (
-           Printf.sprintf
-             "_final_simulation_time = %s;" final_simulation_time);
-     } :: ws
-
-   and add_initfcn ws =
-     let ifi = "InitFcn" in
-     if not (Hashtbl.mem bindings ifi) then ws else
-     let code =
-       scicoslab_string_of_deep_value (Hashtbl.find bindings ifi) in
-     Set_model_init_fcn (model_ident, code) :: ws
-
-   and add_preloadfcn ws =
-     let ifi = "PreLoadFcn" in
-     if not (Hashtbl.mem bindings ifi) then ws else
-     let code =
-       scicoslab_string_of_deep_value (Hashtbl.find bindings ifi) in
-     Set_model_preload_fcn (model_ident, code) :: ws in
-
-   let workspace_instruction =
-     let workspace =
-       explicit_model_workspace @
-       List.fold_left (fun f g -> g f) [] [
-         add_companion_file;
-         add_final_simulation_time_def;
-       ] in
-     Set_model_workspace (model_ident, workspace) in
-
-   let context_code =
-     List.fold_left (fun f g -> g f)
-       [ workspace_instruction ]
-       [ add_initfcn; add_preloadfcn; ] in
-
-   let postlude =
-     Set_function_call (Si model_name, sub_system_function_ident, []) ::
-     context_code @ [
-       Set_final_time (model_ident, Sv final_simulation_time);
-       Set_solver_parameters (model_ident, scicos_simulation_parameters);
-       Evaluate_model
-         (model_ident, Si (Configuration.get_model_target_ident ()));
-     ] in
-
-   concat
-     (list (List.rev system_funs))
-     (list postlude)
-
+    concat
+      (list (List.rev system_funs))
+      (list postlude)
+(*
   | {
       explicit_model_name = model_name;
       explicit_model_configuration = {
@@ -924,40 +927,41 @@ and compile_model_body = function
     let sub_system_function_ident, system_funs =
       compile_explicit_system model_name explicit_system in
 
-   let model_ident = Smi model_name in
+    let model_ident = Smi model_name in
 
-   let add_initfcn ws =
-     let ifi = "InitFcn" in
-     if not (Hashtbl.mem bindings ifi) then ws else
-     let code =
-       scicoslab_string_of_deep_value (Hashtbl.find bindings ifi) in
-     Set_model_init_fcn (model_ident, code) :: ws
+    let add_initfcn ws =
+      let ifi = "InitFcn" in
+      if not (Hashtbl.mem bindings ifi) then ws else
+      let code =
+        scicoslab_string_of_deep_value (Hashtbl.find bindings ifi) in
+      Set_model_init_fcn (model_ident, code) :: ws
 
-   and add_preloadfcn ws =
-     let ifi = "PreLoadFcn" in
-     if not (Hashtbl.mem bindings ifi) then ws else
-     let code =
-       scicoslab_string_of_deep_value (Hashtbl.find bindings ifi) in
-     Set_model_preload_fcn (model_ident, code) :: ws in
+    and add_preloadfcn ws =
+      let ifi = "PreLoadFcn" in
+      if not (Hashtbl.mem bindings ifi) then ws else
+      let code =
+        scicoslab_string_of_deep_value (Hashtbl.find bindings ifi) in
+      Set_model_preload_fcn (model_ident, code) :: ws in
 
-   let workspace_instruction =
-     Set_model_workspace (model_ident, explicit_model_workspace) in
+    let workspace_instruction =
+      Set_model_workspace (model_ident, explicit_model_workspace) in
 
-   let context_code =
-     List.fold_left (fun f g -> g f)
-       [ workspace_instruction ]
-       [ add_initfcn; add_preloadfcn; ] in
+    let context_code =
+      List.fold_left (fun f g -> g f)
+        [ workspace_instruction ]
+        [ add_init_fcn; add_preload_fcn; ] in
 
-   let postlude =
-     Set_function_call (Si model_name, sub_system_function_ident, []) ::
-     context_code @ [
-     Evaluate_model
-       (model_ident, Si (Configuration.get_model_target_ident ()));
-     ] in
+    let postlude =
+      Set_function_call (Si model_name, sub_system_function_ident, []) ::
+      context_code @ [
+      Evaluate_model
+        (model_ident, Si (Configuration.get_model_target_ident ()));
+      ] in
 
-   concat
-     (list (List.rev system_funs))
-     (list postlude)
+    concat
+      (list (List.rev system_funs))
+      (list postlude)
+*)
 ;;
 
 (*
