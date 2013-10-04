@@ -334,10 +334,16 @@ simport: fatal error Mdl_to_scicos.get_mask_variables: too many mask prompts for
 
 ================
 
-In recent models (8.1 for example) masking parameters are coded differently. In particular we now have a MaskObject that contains the list of parameters in a much more readable format. These masks are currently ignored by us. 
-In the structure we have the mask parameters separately. The fields Type, Name, Prompt, Tunable and Value correspond to the old MaskStyleString, MaskVariables, MaskPromptString, MaskTunableValueString and MaskValueString fields.
+In recent models (8.1 for example) masking parameters are coded
+differently. In particular we now have a MaskObject that contains the list of
+parameters in a much more readable format. These masks are currently ignored
+by us.
+In the structure we have the mask parameters separately. The fields Type,
+Name, Prompt, Tunable and Value correspond to the old MaskStyleString,
+MaskVariables, MaskPromptString, MaskTunableValueString and MaskValueString
+fields.
 
-Here is an example. 
+Here is an example.
 
   BlockType                      SubSystem
       Name                      "Averaged Boost \nConverter"
@@ -458,8 +464,11 @@ To install we simply copy directories lib et bin dans $(INSTALL_ROOT_DIR)/.
 6) New set of instructions
 
 - Set_model_init_fcn of scicoslab_model_ident * scicoslab_code
+- Set_model_close_fcn of scicoslab_model_ident * scicoslab_code
 - Set_model_postload_fcn of scicoslab_model_ident * scicoslab_code
 - Set_model_preload_fcn of scicoslab_model_ident * scicoslab_code
+- Set_model_presave_fcn of scicoslab_model_ident * scicoslab_code
+- Set_model_postsave_fcn of scicoslab_model_ident * scicoslab_code
 - Set_model_start_fcn of scicoslab_model_ident * scicoslab_code
 - Set_model_stop_fcn of scicoslab_model_ident * scicoslab_code
 some are still missing

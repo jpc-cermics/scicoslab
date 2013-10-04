@@ -32,7 +32,7 @@ type genr_info = {
 }
 ;;
 
-type block_translator = scicoslab_block_ident -> genr_info -> code;;
+type block_translator = host_block_ident -> genr_info -> code;;
 
 let translator_table =
   (Hashtbl.create 273 :

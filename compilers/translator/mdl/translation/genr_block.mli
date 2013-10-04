@@ -28,7 +28,7 @@ type genr_info = {
 }
 ;;
 
-type block_translator = scicoslab_block_ident -> genr_info -> code;;
+type block_translator = host_block_ident -> genr_info -> code;;
 
 val add_translator : explicit_block_type -> block_translator -> unit
 ;;
@@ -41,6 +41,7 @@ val translation_error : string -> 'a
 
 val print_block_identity : Format.formatter -> genr_info -> unit
 ;;
+
 val block_identity : genr_info -> string
 ;;
 

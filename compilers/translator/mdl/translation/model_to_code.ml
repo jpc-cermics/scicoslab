@@ -181,14 +181,14 @@ let compile_annotations
       } :: annotations ->
       assert (String.length annotation_name <> 0);
     let parameters =
-      (Genr_utils.scicoslab_ident "txt",
-       Ss (Mdl_translation.scicoslab_string_of_deep_value
+      (Genr_utils.host_ident "txt",
+       Ss (Mdl_translation.host_string_of_deep_value
              (Deep_string annotation_name))),
       [
-       (scicoslab_ident "font",
-        Ss (scicoslab_string_of_deep_value (scicos_font_value explicit_font)));
-       (scicoslab_ident "siz",
-        Ss (scicoslab_string_of_deep_value (scicos_font_size explicit_font)));
+       (host_ident "font",
+        Ss (host_string_of_deep_value (scicos_font_value explicit_font)));
+       (host_ident "siz",
+        Ss (host_string_of_deep_value (scicos_font_size explicit_font)));
       ] in
 
     let add_block_instruct = add_dummy_block table scsm_id block_id in
@@ -294,7 +294,7 @@ let compile_graphics height ebg block_id genr_info =
 let make_sub_system_function_ident index =
   let fun_name = Printf.sprintf "subsystem_%d" index in
   index + 1,
-  Genr_utils.scicoslab_function_ident fun_name
+  Genr_utils.host_function_ident fun_name
 ;;
 
 let get_mask_params mask_items =
@@ -425,7 +425,7 @@ let get_mask_items mask_value_string mask_vars =
 let get_mask_and_context is_field get_field =
 
   let get_string_field field =
-    scicoslab_string_of_deep_value (get_field field).Binding.bound_value in
+    host_string_of_deep_value (get_field field).Binding.bound_value in
 
   let get_with_fatal_error field err_msg =
     if is_field field then get_string_field field else
@@ -811,35 +811,35 @@ and add_init_fcn model_ident bindings ws =
   let ifi = "InitFcn" in
   if not (Hashtbl.mem bindings ifi) then ws else
   let code =
-    scicoslab_string_of_deep_value (Hashtbl.find bindings ifi) in
+    host_string_of_deep_value (Hashtbl.find bindings ifi) in
   Set_model_init_fcn (model_ident, code) :: ws
 
 and add_preload_fcn model_ident bindings ws =
   let ifi = "PreLoadFcn" in
   if not (Hashtbl.mem bindings ifi) then ws else
   let code =
-    scicoslab_string_of_deep_value (Hashtbl.find bindings ifi) in
+    host_string_of_deep_value (Hashtbl.find bindings ifi) in
   Set_model_preload_fcn (model_ident, code) :: ws
 
 and add_postload_fcn model_ident bindings ws =
   let ifi = "PostLoadFcn" in
   if not (Hashtbl.mem bindings ifi) then ws else
   let code =
-    scicoslab_string_of_deep_value (Hashtbl.find bindings ifi) in
+    host_string_of_deep_value (Hashtbl.find bindings ifi) in
   Set_model_postload_fcn (model_ident, code) :: ws
 
 and add_start_fcn model_ident bindings ws =
   let ifi = "StartFcn" in
   if not (Hashtbl.mem bindings ifi) then ws else
   let code =
-    scicoslab_string_of_deep_value (Hashtbl.find bindings ifi) in
+    host_string_of_deep_value (Hashtbl.find bindings ifi) in
   Set_model_start_fcn (model_ident, code) :: ws
 
 and add_stop_fcn model_ident bindings ws =
   let ifi = "StopFcn" in
   if not (Hashtbl.mem bindings ifi) then ws else
   let code =
-    scicoslab_string_of_deep_value (Hashtbl.find bindings ifi) in
+    host_string_of_deep_value (Hashtbl.find bindings ifi) in
   Set_model_stop_fcn (model_ident, code) :: ws
 ;;
 
@@ -852,25 +852,25 @@ let add_solver_parameters model_ident ac code =
 
     let find_value_in_solver_cfg k = find_deep_value k solver_cfg in
 
-    let find_scicoslab_value_in_solver_cfg k =
-      Mdl_translation.scicoslab_string_of_deep_value
+    let find_host_value_in_solver_cfg k =
+      Mdl_translation.host_string_of_deep_value
         (find_value_in_solver_cfg k) in
 
     let final_simulation_time =
-      find_scicoslab_value_in_solver_cfg "StopTime" in
+      find_host_value_in_solver_cfg "StopTime" in
 
     let scicos_simulation_parameters = {
-      ssp_abs_tol = find_scicoslab_value_in_solver_cfg "AbsTol";
-      ssp_rel_tol = find_scicoslab_value_in_solver_cfg "RelTol";
+      ssp_abs_tol = find_host_value_in_solver_cfg "AbsTol";
+      ssp_rel_tol = find_host_value_in_solver_cfg "RelTol";
       ssp_tim_tol =
-        Mdl_translation.scicoslab_string_of_deep_value
+        Mdl_translation.host_string_of_deep_value
           (Deep_string "auto");
       ssp_delta_t = final_simulation_time;
       ssp_rt_scale =
-        Mdl_translation.scicoslab_string_of_deep_value
+        Mdl_translation.host_string_of_deep_value
           (Deep_string "0");
-      ssp_solver = find_scicoslab_value_in_solver_cfg "Solver";
-      ssp_max_step = find_scicoslab_value_in_solver_cfg "MaxStep";
+      ssp_solver = find_host_value_in_solver_cfg "Solver";
+      ssp_max_step = find_host_value_in_solver_cfg "MaxStep";
     } in
     Set_model_final_simulation_time (model_ident, Sv final_simulation_time) ::
     Set_model_solver_parameters (model_ident, scicos_simulation_parameters) ::
@@ -957,14 +957,14 @@ and compile_model_body = function
       let ifi = "InitFcn" in
       if not (Hashtbl.mem bindings ifi) then ws else
       let code =
-        scicoslab_string_of_deep_value (Hashtbl.find bindings ifi) in
+        host_string_of_deep_value (Hashtbl.find bindings ifi) in
       Set_model_init_fcn (model_ident, code) :: ws
 
     and add_preloadfcn ws =
       let ifi = "PreLoadFcn" in
       if not (Hashtbl.mem bindings ifi) then ws else
       let code =
-        scicoslab_string_of_deep_value (Hashtbl.find bindings ifi) in
+        host_string_of_deep_value (Hashtbl.find bindings ifi) in
       Set_model_preload_fcn (model_ident, code) :: ws in
 
     let workspace_instruction =

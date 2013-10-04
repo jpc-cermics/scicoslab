@@ -550,12 +550,12 @@ let rec print_instruction ppf = function
       print_target_diagram_ident scsm_id
       zoom_factor
   | Set_model_initial_simulation_time (mod_id, sv) ->
-    Format.fprintf ppf "%a = set_initial_time (%a, %a)"
+    Format.fprintf ppf "%a = set_model_initial_simulation_time (%a, %a)"
       print_target_model_ident mod_id
       print_target_model_ident mod_id
       print_target_value sv
   | Set_model_final_simulation_time (mod_id, sv) ->
-    Format.fprintf ppf "%a = set_final_time (%a, %a)"
+    Format.fprintf ppf "%a = set_model_final_simulation_time (%a, %a)"
       print_target_model_ident mod_id
       print_target_model_ident mod_id
       print_target_value sv
@@ -565,6 +565,7 @@ let rec print_instruction ppf = function
       print_target_diagram_ident scsm_id
       print_target_diagram_ident scsm_id
 *)
+
   | Set_model_name (mod_id, model_name) ->
     Format.fprintf ppf "%a = set_model_name (%a, %a)"
       print_target_model_ident mod_id
@@ -575,18 +576,33 @@ let rec print_instruction ppf = function
       print_target_model_ident mod_id
       print_target_model_ident mod_id
       print_target_value (Ss target_code)
+  | Set_model_close_fcn (mod_id, target_code) ->
+    Format.fprintf ppf "%a = set_model_close_fcn (%a, %a)"
+      print_target_model_ident mod_id
+      print_target_model_ident mod_id
+      print_target_value (Ss target_code)
   | Set_model_postload_fcn (mod_id, target_code) ->
     Format.fprintf ppf "%a = set_model_postload_fcn (%a, %a)"
       print_target_model_ident mod_id
       print_target_model_ident mod_id
       print_target_value (Ss target_code)
-  | Set_model_postlude (mod_id, target_code) ->
-    Format.fprintf ppf "%a = set_model_postlude (%a, %a)"
+  | Set_model_preload_fcn (mod_id, target_code) ->
+    Format.fprintf ppf "%a = set_model_preload_fcn (%a, %a)"
       print_target_model_ident mod_id
       print_target_model_ident mod_id
       print_target_value (Ss target_code)
-  | Set_model_preload_fcn (mod_id, target_code) ->
-    Format.fprintf ppf "%a = set_model_preload_fcn (%a, %a)"
+  | Set_model_postsave_fcn (mod_id, target_code) ->
+    Format.fprintf ppf "%a = set_model_postsave_fcn (%a, %a)"
+      print_target_model_ident mod_id
+      print_target_model_ident mod_id
+      print_target_value (Ss target_code)
+  | Set_model_presave_fcn (mod_id, target_code) ->
+    Format.fprintf ppf "%a = set_model_presave_fcn (%a, %a)"
+      print_target_model_ident mod_id
+      print_target_model_ident mod_id
+      print_target_value (Ss target_code)
+  | Set_model_postlude (mod_id, target_code) ->
+    Format.fprintf ppf "%a = set_model_postlude (%a, %a)"
       print_target_model_ident mod_id
       print_target_model_ident mod_id
       print_target_value (Ss target_code)
@@ -622,7 +638,7 @@ let rec print_instruction ppf = function
     Format.fprintf ppf "%a = %a;@ "
       print_target_ident tol
       print_scicos_simulation_parameters scicos_simulation_parameters;
-    Format.fprintf ppf "%a = set_solver_parameters (%a, %a)"
+    Format.fprintf ppf "%a = set_model_solver_parameters (%a, %a)"
       print_target_model_ident mod_id
       print_target_model_ident mod_id
       print_target_ident tol
@@ -687,11 +703,11 @@ let print_translated_file ppf code =
     // from MDL source file %s"
       (Configuration.get_source_file ()) in
 
-  let prelude = "exec('NSP/toolboxes/scicos-4.4/loader.sce');" in
+  let host_prelude = "exec('NSP/toolboxes/scicos-4.4/loader.sce');" in
 
   Format.fprintf ppf "@[<v>%s@ %s@ %s@ %a@]"
     banner source_file
-    prelude
+    host_prelude
     print_code code
 ;;
 

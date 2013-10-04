@@ -15,7 +15,7 @@
 (* $Id$ *)
 
 (** From explicit syntax with splitting blocks and Scicos-style lines,
-   to real Scicoslab code.
+   to real Host code.
 *)
 
 open Mdl_deep_ast;;
@@ -120,7 +120,7 @@ let scicos_color = function
   | Deep_rgb rgb_color -> Sc rgb_color
 ;;
 
-let rec scicoslab_string_of_deep_value = function
+let rec host_string_of_deep_value = function
   | Deep_bool b -> if b then "1" else "0"
   | Deep_string s -> s
   | Deep_float fs -> fs
@@ -129,18 +129,18 @@ let rec scicoslab_string_of_deep_value = function
   | Deep_bindings bds ->
     Printf.sprintf
       "list (%s)"
-      (String.concat "; " (List.map scicoslab_deep_binding bds))
+      (String.concat "; " (List.map host_deep_binding bds))
   | Deep_vector dv ->
-    String.concat "" (List.map scicoslab_string_of_deep_value dv)
+    String.concat "" (List.map host_string_of_deep_value dv)
   | Deep_matrix _ -> assert false
 
-and scicoslab_deep_binding bdg =
+and host_deep_binding bdg =
   Printf.sprintf "%S, %s"
     bdg.Binding.bound_ident
-    (scicoslab_string_of_deep_value bdg.Binding.bound_value)
+    (host_string_of_deep_value bdg.Binding.bound_value)
 ;;
 
-let scicoslab_value_of_deep_value = function
+let host_value_of_deep_value = function
   | Deep_bool b -> Ss (if b then "1" else "0")
   | Deep_string s -> Ss (Printf.sprintf "\'%s\'" s)
   | Deep_float fs -> Ss fs
@@ -150,9 +150,9 @@ let scicoslab_value_of_deep_value = function
     Ss (
       Printf.sprintf
         "list (%s)"
-        (String.concat "; " (List.map scicoslab_deep_binding bds)))
+        (String.concat "; " (List.map host_deep_binding bds)))
   | Deep_vector dv ->
-    Ss (String.concat "" (List.map scicoslab_string_of_deep_value dv))
+    Ss (String.concat "" (List.map host_string_of_deep_value dv))
   | Deep_matrix _ -> assert false
 ;;
 
@@ -188,19 +188,19 @@ let scicos_evaluation_context ebp_table =
   let evaluation_context = Hash_table.values ebp_table in
   List.map
     (fun bdg ->
-     (Genr_utils.scicoslab_ident bdg.Binding.bound_ident,
-      Sv (scicoslab_string_of_deep_value bdg.Binding.bound_value)))
+     (Genr_utils.host_ident bdg.Binding.bound_ident,
+      Sv (host_string_of_deep_value bdg.Binding.bound_value)))
     evaluation_context
 ;;
 
 type block_name = string
-and block_tag = scicoslab_block_tag_ident
+and block_tag = host_block_tag_ident
 and translation_table = {
   mutable tag_count : int;
   mutable diagram_count : int;
   mutable block_count : int;
-  mutable diagram_ident : scicoslab_diagram_ident;
-  mutable block_ident : scicoslab_block_ident;
+  mutable diagram_ident : host_diagram_ident;
+  mutable block_ident : host_block_ident;
           table : (block_name, block_tag) Hashtbl.t;
 }
 ;;
@@ -209,8 +209,8 @@ let new_translation_table () = {
   tag_count = 0;
   diagram_count = 0;
   block_count = 0;
-  diagram_ident = scicoslab_diagram_ident "scsm";
-  block_ident = scicoslab_block_ident "blk";
+  diagram_ident = host_diagram_ident "scsm";
+  block_ident = host_block_ident "blk";
   table = Hashtbl.create 17;
 }
 ;;
@@ -232,7 +232,7 @@ let set_diagram_ident table =
   let name =
     if count = 0 then "scsm" else
     Printf.sprintf "scsm%d" (count - 1) in
-  let diagram_ident = scicoslab_diagram_ident name in
+  let diagram_ident = host_diagram_ident name in
   table.diagram_ident <- diagram_ident;
   diagram_ident;
 ;;
@@ -242,7 +242,7 @@ let set_block_ident table =
   let name =
     if count = 0 then "blk" else
     Printf.sprintf "blk%d" (count - 1) in
-  let block_ident = scicoslab_block_ident name in
+  let block_ident = host_block_ident name in
   table.block_ident <- block_ident;
   block_ident
 ;;
@@ -275,7 +275,7 @@ let new_block_tag table =
   let tag =
     if count = 0 then "block_tag" else
     Printf.sprintf "block_tag%d" (count - 1) in
-  scicoslab_block_tag_ident tag
+  host_block_tag_ident tag
 ;;
 
 let genr_table = new_translation_table ();;

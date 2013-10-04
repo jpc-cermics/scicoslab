@@ -625,19 +625,19 @@ type scicos_block_value =
   | Simulink_arg_out_data_type
   | Simulink_arg_zero_crossing
   | Simulink_arg_fun1 of
-      (Instructions.scicoslab_value -> scicoslab_value) *
+      (Instructions.matlab_value -> matlab_value) *
       scicos_block_value
   | Simulink_arg_fun2 of
-      (scicoslab_value -> scicoslab_value -> scicoslab_value) *
+      (matlab_value -> matlab_value -> matlab_value) *
       scicos_block_value  * scicos_block_value
   | Simulink_arg_fun3 of
-      (scicoslab_value -> scicoslab_value -> scicoslab_value ->
-       scicoslab_value) *
+      (matlab_value -> matlab_value -> matlab_value ->
+       matlab_value) *
       scicos_block_value * scicos_block_value * scicos_block_value
   | Simulink_arg_fun of
-      (scicoslab_value list -> scicoslab_value) *
+      (matlab_value list -> matlab_value) *
       scicos_block_value list
-  | Scicos_value of scicoslab_value
+  | Scicos_value of matlab_value
 ;;
 
 type scicos_block_parameter = scicos_block_argument * scicos_block_value
@@ -648,7 +648,7 @@ let get_scicos_block_value genr_info =
 
   let rec get_block_value = function
     | Simulink_arg arg ->
-      Sv (Mdl_translation.scicoslab_string_of_deep_value
+      Sv (Mdl_translation.host_string_of_deep_value
             (get_argument_value genr_info arg))
     | Simulink_arg_aliases args ->
       let v =
@@ -668,7 +668,7 @@ let get_scicos_block_value genr_info =
           with
           | Not_found -> loop arg_flag args in
         loop true args in
-      Ss (Mdl_translation.scicoslab_string_of_deep_value v)
+      Ss (Mdl_translation.host_string_of_deep_value v)
     | Simulink_arg_string arg ->
       scicos_out_string_value (get_argument_value_string genr_info arg)
     | Simulink_arg_bool arg ->
