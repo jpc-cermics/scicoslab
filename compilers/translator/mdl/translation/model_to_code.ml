@@ -820,6 +820,27 @@ and add_preload_fcn model_ident bindings ws =
   let code =
     scicoslab_string_of_deep_value (Hashtbl.find bindings ifi) in
   Set_model_preload_fcn (model_ident, code) :: ws
+
+and add_postload_fcn model_ident bindings ws =
+  let ifi = "PostLoadFcn" in
+  if not (Hashtbl.mem bindings ifi) then ws else
+  let code =
+    scicoslab_string_of_deep_value (Hashtbl.find bindings ifi) in
+  Set_model_postload_fcn (model_ident, code) :: ws
+
+and add_start_fcn model_ident bindings ws =
+  let ifi = "StartFcn" in
+  if not (Hashtbl.mem bindings ifi) then ws else
+  let code =
+    scicoslab_string_of_deep_value (Hashtbl.find bindings ifi) in
+  Set_model_start_fcn (model_ident, code) :: ws
+
+and add_stop_fcn model_ident bindings ws =
+  let ifi = "StopFcn" in
+  if not (Hashtbl.mem bindings ifi) then ws else
+  let code =
+    scicoslab_string_of_deep_value (Hashtbl.find bindings ifi) in
+  Set_model_stop_fcn (model_ident, code) :: ws
 ;;
 
 let add_solver_parameters model_ident ac code =
@@ -897,6 +918,9 @@ and compile_model_body = function
         [
           add_init_fcn model_ident bindings;
           add_preload_fcn model_ident bindings;
+          add_postload_fcn model_ident bindings;
+          add_start_fcn model_ident bindings;
+          add_stop_fcn model_ident bindings;
           add_solver_parameters model_ident ac;
         ] in
 
