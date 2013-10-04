@@ -5499,6 +5499,7 @@ sldemo_fuelsys = subsystem_0 ();
 sldemo_fuelsys = set_final_time (sldemo_fuelsys, "2000");
 tol = [ "1e-6"; "1e-5"; "auto"; "2000"; "0"; "ode45"; "auto" ];
 sldemo_fuelsys = set_solver_parameters (sldemo_fuelsys, tol);
+sldemo_fuelsys = set_model_postload_fcn (sldemo_fuelsys, "sldemo_fuelsys_data(bdroot,''initialize_data'',''orig'',''float'');");
 wks = ...
    ["DataTag0"];
 sldemo_fuelsys = set_model_workspace (sldemo_fuelsys, wks);

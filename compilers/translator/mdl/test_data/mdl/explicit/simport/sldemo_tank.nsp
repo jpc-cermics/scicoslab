@@ -1366,6 +1366,8 @@ sldemo_tank = subsystem_0 ();
 sldemo_tank = set_final_time (sldemo_tank, "170");
 tol = [ "1e-6"; "1e-3"; "auto"; "170"; "0"; "ode1"; "auto" ];
 sldemo_tank = set_solver_parameters (sldemo_tank, tol);
+sldemo_tank = set_model_stop_fcn (sldemo_tank, "sldemo_tankgui stop");
+sldemo_tank = set_model_start_fcn (sldemo_tank, "sldemo_tankgui start");
 sldemo_tank = set_model_preload_fcn (sldemo_tank, "sldemo_tankgui");
 wks = ...
    [];

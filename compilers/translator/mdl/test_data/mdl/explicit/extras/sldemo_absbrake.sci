@@ -464,6 +464,7 @@ sldemo_absbrake = subsystem_0 ();
 sldemo_absbrake = set_final_time (sldemo_absbrake, "25");
 tol = [ "1e-6"; "1e-3"; "auto"; "25"; "0"; "ode45"; ".01" ];
 sldemo_absbrake = set_solver_parameters (sldemo_absbrake, tol);
+sldemo_absbrake = set_model_stop_fcn (sldemo_absbrake, "if exist (''sldemo_absbrake_output'')\n  sldemo_absbrakeplots;\nend");
 sldemo_absbrake = set_model_preload_fcn (sldemo_absbrake, "% Load initialization data\n\nsldemo_absdata;");
 wks = ...
    [];

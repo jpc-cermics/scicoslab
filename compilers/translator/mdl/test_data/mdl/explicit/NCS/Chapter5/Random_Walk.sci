@@ -176,6 +176,7 @@ Random_Walk = subsystem_0 ();
 Random_Walk = set_final_time (Random_Walk, "10000");
 tol = [ "auto"; "1e-3"; "auto"; "10000"; "0"; "VariableStepDiscrete"; "auto" ];
 Random_Walk = set_solver_parameters (Random_Walk, tol);
+Random_Walk = set_model_start_fcn (Random_Walk, "a = round(100000*rand);");
 Random_Walk = set_model_preload_fcn (Random_Walk, "a = 100000*rand;");
 wks = ...
    [];

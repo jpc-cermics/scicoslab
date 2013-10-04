@@ -63625,6 +63625,7 @@ crane_backup = subsystem_0 ();
 crane_backup = set_final_time (crane_backup, "Inf");
 tol = [ "auto"; "1e-3"; "auto"; "Inf"; "0"; "ode1"; "auto" ];
 crane_backup = set_solver_parameters (crane_backup, tol);
+crane_backup = set_model_postload_fcn (crane_backup, ",try, rti_mdl_postloadfcn(bdroot, ''UpdateModel'', 190, ''rti1401''); catch, disp(lasterr); end, ");
 wks = ...
    [];
 crane_backup = set_model_workspace (crane_backup, wks);

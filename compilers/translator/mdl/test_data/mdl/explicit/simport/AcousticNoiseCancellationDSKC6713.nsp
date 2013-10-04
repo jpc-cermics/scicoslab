@@ -573,6 +573,7 @@ AcousticNoiseCancellationDSKC6713 = subsystem_0 ();
 AcousticNoiseCancellationDSKC6713 = set_final_time (AcousticNoiseCancellationDSKC6713, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
 AcousticNoiseCancellationDSKC6713 = set_solver_parameters (AcousticNoiseCancellationDSKC6713, tol);
+AcousticNoiseCancellationDSKC6713 = set_model_postload_fcn (AcousticNoiseCancellationDSKC6713, "c6000demoscallback");
 AcousticNoiseCancellationDSKC6713 = set_model_preload_fcn (AcousticNoiseCancellationDSKC6713, "load dspwlets;");
 wks = ...
    [];

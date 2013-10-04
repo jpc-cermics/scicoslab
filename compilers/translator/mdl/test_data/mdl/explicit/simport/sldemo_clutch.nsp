@@ -2558,6 +2558,9 @@ sldemo_clutch = subsystem_0 ();
 sldemo_clutch = set_final_time (sldemo_clutch, "10");
 tol = [ "1e-7"; "1e-6"; "auto"; "10"; "0"; "ode23"; "auto" ];
 sldemo_clutch = set_solver_parameters (sldemo_clutch, tol);
+sldemo_clutch = set_model_stop_fcn (sldemo_clutch, "if exist (''sldemo_clutch_output'')\n   sldemo_clutchplot Stop\nend");
+sldemo_clutch = set_model_start_fcn (sldemo_clutch, "sldemo_clutchplot Start");
+sldemo_clutch = set_model_postload_fcn (sldemo_clutch, "sldemo_clutchplot");
 wks = ...
    [" // Load initial conditions and other information";
     "load(''sldemo_clutchparam'')"];

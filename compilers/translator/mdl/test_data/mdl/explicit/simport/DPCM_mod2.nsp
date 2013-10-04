@@ -263,6 +263,7 @@ DPCM_mod2 = subsystem_0 ();
 DPCM_mod2 = set_final_time (DPCM_mod2, "4");
 tol = [ "auto"; "1e-3"; "auto"; "4"; "0"; "VariableStepDiscrete"; "0.00009" ];
 DPCM_mod2 = set_solver_parameters (DPCM_mod2, tol);
+DPCM_mod2 = set_model_stop_fcn (DPCM_mod2, "max = length(pcm_out.signals.values);\n\ns = serial(''COM1'',''BaudRate'',921600,''OutputBufferSize'',32000,''InputBufferSize'',32000);\nfopen(s)\n\nfor i=1:max\n%   disp(i);\n  %  fwrite(s, uint8(pcm_out.signals.values(i)));\nend\n\nfclose(s)\ndelete(s)\nclear s");
 DPCM_mod2 = set_model_init_fcn (DPCM_mod2, "t = 0 : 0.000186: (length(Microfono)-1)*0.000186;\nt = t'';");
 wks = ...
    [];

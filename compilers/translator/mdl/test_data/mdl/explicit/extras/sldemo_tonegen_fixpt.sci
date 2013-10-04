@@ -724,6 +724,8 @@ sldemo_tonegen_fixpt = subsystem_0 ();
 sldemo_tonegen_fixpt = set_final_time (sldemo_tonegen_fixpt, "30");
 tol = [ "auto"; "1e-3"; "auto"; "30"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_tonegen_fixpt = set_solver_parameters (sldemo_tonegen_fixpt, tol);
+sldemo_tonegen_fixpt = set_model_stop_fcn (sldemo_tonegen_fixpt, "if exist(''tonegenOut'')\n if ~isnumeric(tonegenOut)\n  tonegenfxpt_ploth = figure;\n  subplot(4,1,1), plot(tonegenOut.time, tonegenOut.signals(1).values); grid\n  title(''Difference between direct look-up and reference signal'');\n  subplot(4,1,2), plot(tonegenOut.time, tonegenOut.signals(2).values); grid\n  title(''Difference between interpolated look-up and reference signal'');\n  subplot(4,1,3), plot(tonegenOut.time, tonegenOut.signals(3).values); grid\n  title(''Difference between CORDIC sine and reference signal'');\n  subplot(4,1,4), plot(tonegenOut.time, tonegenOut.signals(4).values); grid\n  title(''Difference between time based sin() and reference signal'');\nend\nend\n");
+sldemo_tonegen_fixpt = set_model_start_fcn (sldemo_tonegen_fixpt, "if exist(''tonegenfxpt_ploth'')\n  if ishghandle(tonegenfxpt_ploth,''figure''), close(tonegenfxpt_ploth); end\n  clear tonegenfxpt_ploth\nend\n");
 wks = ...
    [];
 sldemo_tonegen_fixpt = set_model_workspace (sldemo_tonegen_fixpt, wks);

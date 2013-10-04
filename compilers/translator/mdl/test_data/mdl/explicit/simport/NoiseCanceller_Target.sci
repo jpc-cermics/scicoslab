@@ -922,6 +922,8 @@ LMSNoiseCanceller_Target = subsystem_0 ();
 LMSNoiseCanceller_Target = set_final_time (LMSNoiseCanceller_Target, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
 LMSNoiseCanceller_Target = set_solver_parameters (LMSNoiseCanceller_Target, tol);
+LMSNoiseCanceller_Target = set_model_stop_fcn (LMSNoiseCanceller_Target, ";fxptdlg(''fxptdlg_store_cb'');");
+LMSNoiseCanceller_Target = set_model_start_fcn (LMSNoiseCanceller_Target, ";fxptdlg(''fxptdlg_sim_cb'');");
 LMSNoiseCanceller_Target = set_model_init_fcn (LMSNoiseCanceller_Target, ";fxptdlg(''fxptdlg_simInit_cb'');");
 wks = ...
    [];

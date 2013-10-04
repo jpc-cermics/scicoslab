@@ -305250,6 +305250,7 @@ PFD_LIB = subsystem_0 ();
 PFD_LIB = set_final_time (PFD_LIB, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 PFD_LIB = set_solver_parameters (PFD_LIB, tol);
+PFD_LIB = set_model_postload_fcn (PFD_LIB, "MBDLibModel_PostLoadFcn_CB");
 PFD_LIB = set_model_preload_fcn (PFD_LIB, "MBDLibModel_PreLoadFcn_CB");
 PFD_LIB = set_model_init_fcn (PFD_LIB, "MBDLibModel_InitFcn_CB");
 wks = ...

@@ -835,6 +835,7 @@ sldemo_hardstop = subsystem_0 ();
 sldemo_hardstop = set_final_time (sldemo_hardstop, "2.0");
 tol = [ "1e-6"; "1e-6"; "auto"; "2.0"; "0"; "ode45"; "auto" ];
 sldemo_hardstop = set_solver_parameters (sldemo_hardstop, tol);
+sldemo_hardstop = set_model_start_fcn (sldemo_hardstop, "set_param(''sldemo_hardstop/Scope'',''Open'',''on'');");
 wks = ...
    [];
 sldemo_hardstop = set_model_workspace (sldemo_hardstop, wks);

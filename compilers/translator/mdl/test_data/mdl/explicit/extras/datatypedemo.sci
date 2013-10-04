@@ -597,6 +597,7 @@ datatypedemo = subsystem_0 ();
 datatypedemo = set_final_time (datatypedemo, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "FixedStepDiscrete"; "auto" ];
 datatypedemo = set_solver_parameters (datatypedemo, tol);
+datatypedemo = set_model_postload_fcn (datatypedemo, "hBd = get_param(bdroot, ''Handle'');\nhBlks = find_system(hBd, ''Regexp'', ''on'', ...\n                              ''OutDataTypeStr'', ''fixdt*'');\nhLines = find_system(hBd, ''Findall'', ''on'', ''Regexp'', ''on'', ...\n                               ''Type'', ''line'', ''Name'', ''Fixed Point*'');\n\n% Check that model contains expected blocks & signals\nassert(isequal(size(hBlks), [2 1]));\nassert(isequal(size(hLines), [2 1]));\n\nif (license(''test'', ''fixed-point_blocks'') == 0)\n  disp(''Replacing fixed-point signals with single-precision signals'')\n  for idx = 1:length(hBlks)\n    set_param(hBlks(idx), ''OutDataTypeStr'', ''single'');\n    set_param(hLines(idx), ''Name'', ''Single (fixed-point not available)'');\n  end\nend\n");
 wks = ...
    [];
 datatypedemo = set_model_workspace (datatypedemo, wks);

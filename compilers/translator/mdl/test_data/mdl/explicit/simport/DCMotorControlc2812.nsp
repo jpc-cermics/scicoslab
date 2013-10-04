@@ -938,6 +938,7 @@ DCMotorControlc2812 = subsystem_0 ();
 DCMotorControlc2812 = set_final_time (DCMotorControlc2812, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
 DCMotorControlc2812 = set_solver_parameters (DCMotorControlc2812, tol);
+DCMotorControlc2812 = set_model_postload_fcn (DCMotorControlc2812, "runc2812speedcontrolDC");
 wks = ...
    [];
 DCMotorControlc2812 = set_model_workspace (DCMotorControlc2812, wks);

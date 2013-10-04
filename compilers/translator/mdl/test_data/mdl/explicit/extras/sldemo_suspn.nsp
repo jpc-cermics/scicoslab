@@ -925,6 +925,7 @@ sldemo_suspn = subsystem_0 ();
 sldemo_suspn = set_final_time (sldemo_suspn, "10");
 tol = [ "1e-6"; "1e-3"; "auto"; "10"; "0"; "ode45"; "0.01" ];
 sldemo_suspn = set_solver_parameters (sldemo_suspn, tol);
+sldemo_suspn = set_model_stop_fcn (sldemo_suspn, "if exist(''sldemo_suspn_output'')\nsldemo_suspgraph\nend");
 wks = ...
    ["sldemo_suspdat"];
 sldemo_suspn = set_model_workspace (sldemo_suspn, wks);

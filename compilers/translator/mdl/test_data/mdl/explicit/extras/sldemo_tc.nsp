@@ -954,6 +954,7 @@ sldemo_tc = subsystem_0 ();
 sldemo_tc = set_final_time (sldemo_tc, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode3"; "auto" ];
 sldemo_tc = set_solver_parameters (sldemo_tc, tol);
+sldemo_tc = set_model_start_fcn (sldemo_tc, "set_param(''sldemo_tc/Scope'',''Open'',''on'')");
 sldemo_tc = set_model_preload_fcn (sldemo_tc, "\n");
 wks = ...
    ["DataTag0"];

@@ -554,6 +554,7 @@ sldemo_dblcart1 = subsystem_0 ();
 sldemo_dblcart1 = set_final_time (sldemo_dblcart1, "250");
 tol = [ "1e-6"; "1e-3"; "auto"; "250"; "0"; "ode23"; "0.1" ];
 sldemo_dblcart1 = set_solver_parameters (sldemo_dblcart1, tol);
+sldemo_dblcart1 = set_model_postload_fcn (sldemo_dblcart1, "crtanim2([],[],[],0,1);");
 wks = ...
    ["DataTag0"];
 sldemo_dblcart1 = set_model_workspace (sldemo_dblcart1, wks);

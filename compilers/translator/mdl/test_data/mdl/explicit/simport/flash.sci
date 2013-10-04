@@ -289,6 +289,7 @@ flash = subsystem_0 ();
 flash = set_final_time (flash, "100");
 tol = [ "auto"; "1e-9"; "auto"; "100"; "0"; "ode15s"; "auto" ];
 flash = set_solver_parameters (flash, tol);
+flash = set_model_stop_fcn (flash, "figure(1)\nsubplot(2,2,1), plot(y.time,y.signals(2).values), xlabel(''Time [s]''), ylabel(''y_1'')\nsubplot(2,2,2), plot(y.time,y.signals(5).values), xlabel(''Time [s]''), ylabel(''x_1'')\nsubplot(2,2,3), plot(y.time,y.signals(8).values), xlabel(''Time [s]''), ylabel(''T [K]'')");
 wks = ...
    [];
 flash = set_model_workspace (flash, wks);

@@ -606,6 +606,7 @@ fxpdemo_feedback = subsystem_0 ();
 fxpdemo_feedback = set_final_time (fxpdemo_feedback, "4 - 2 * 0.01");
 tol = [ "1e-6"; "1e-3"; "auto"; "4 - 2 * 0.01"; "0"; "ode4"; "auto" ];
 fxpdemo_feedback = set_solver_parameters (fxpdemo_feedback, tol);
+fxpdemo_feedback = set_model_postload_fcn (fxpdemo_feedback, "fxptdlg(bdroot(gcs))");
 wks = ...
    [];
 fxpdemo_feedback = set_model_workspace (fxpdemo_feedback, wks);

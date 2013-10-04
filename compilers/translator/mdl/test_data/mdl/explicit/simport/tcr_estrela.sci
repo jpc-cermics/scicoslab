@@ -3262,6 +3262,7 @@ tcr_estrela = subsystem_0 ();
 tcr_estrela = set_final_time (tcr_estrela, "2");
 tol = [ "1e-3"; "auto"; "auto"; "2"; "0"; "FixedStepDiscrete"; "1e-6" ];
 tcr_estrela = set_solver_parameters (tcr_estrela, tol);
+tcr_estrela = set_model_start_fcn (tcr_estrela, "Ts=1/60/256;");
 tcr_estrela = set_model_preload_fcn (tcr_estrela, "Ts=1/60/256;");
 tcr_estrela = set_model_init_fcn (tcr_estrela, "Ts=1/60/256;");
 wks = ...

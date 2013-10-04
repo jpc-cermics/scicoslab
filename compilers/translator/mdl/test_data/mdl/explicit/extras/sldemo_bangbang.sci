@@ -151,6 +151,8 @@ sldemo_bangbang = subsystem_0 ();
 sldemo_bangbang = set_final_time (sldemo_bangbang, "100");
 tol = [ "1e-6"; "1e-6"; "auto"; "100"; "0"; "ode23"; "0.1" ];
 sldemo_bangbang = set_solver_parameters (sldemo_bangbang, tol);
+sldemo_bangbang = set_model_stop_fcn (sldemo_bangbang, "if exist(''x'') && ~isempty(x)\n if ~exist(''hbbfig'')\n  hbbfig = figure;\n else\n  set(0,''CurrentFigure'', hbbfig);\n end\n  plot(x(:,1),x(:,2)); grid\n  shg;\n end \n");
+sldemo_bangbang = set_model_start_fcn (sldemo_bangbang, "if exist(''hbbfig'')\n  if ishghandle(hbbfig,''figure'')\n    close(hbbfig)\n  end\n  clear hbbfig\nend\n");
 wks = ...
    [];
 sldemo_bangbang = set_model_workspace (sldemo_bangbang, wks);
