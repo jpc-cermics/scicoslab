@@ -183,7 +183,7 @@ let print_workspace ppf workspace =
         begin match code with
         | Code_source_string code -> code
         | Code_source_file fname ->
-          Printf.sprintf "load %S" fname
+          Printf.sprintf "load (%S)" fname
         end
       | Deep_code_workspace {
           workspace_data_source = Some _fname;
@@ -192,7 +192,7 @@ let print_workspace ppf workspace =
         begin match code with
         | Code_source_string code -> code
         | Code_source_file fname ->
-          Printf.sprintf "load %S" fname
+          Printf.sprintf "load (%S)" fname
         end
       | Deep_file_data_workspace {
           workspace_file_data = data_string;
