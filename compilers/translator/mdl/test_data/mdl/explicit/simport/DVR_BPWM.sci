@@ -6878,9 +6878,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 bpwidvstiipr = subsystem_0 ();
-bpwidvstiipr = set_final_time (bpwidvstiipr, "1");
+bpwidvstiipr = set_model_final_simulation_time (bpwidvstiipr, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode45"; "auto" ];
-bpwidvstiipr = set_solver_parameters (bpwidvstiipr, tol);
+bpwidvstiipr = set_model_solver_parameters (bpwidvstiipr, tol);
 wks = ...
    [];
 bpwidvstiipr = set_model_workspace (bpwidvstiipr, wks);

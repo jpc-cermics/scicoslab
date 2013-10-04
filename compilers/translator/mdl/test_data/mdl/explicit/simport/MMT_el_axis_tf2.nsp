@@ -1778,9 +1778,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 MMT_el_axis_tf2 = subsystem_0 ();
-MMT_el_axis_tf2 = set_final_time (MMT_el_axis_tf2, "1");
+MMT_el_axis_tf2 = set_model_final_simulation_time (MMT_el_axis_tf2, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode45"; "auto" ];
-MMT_el_axis_tf2 = set_solver_parameters (MMT_el_axis_tf2, tol);
+MMT_el_axis_tf2 = set_model_solver_parameters (MMT_el_axis_tf2, tol);
 wks = ...
    ["DataTag0"];
 MMT_el_axis_tf2 = set_model_workspace (MMT_el_axis_tf2, wks);

@@ -209,9 +209,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Project1_Nonlinearized = subsystem_0 ();
-Project1_Nonlinearized = set_final_time (Project1_Nonlinearized, "6");
+Project1_Nonlinearized = set_model_final_simulation_time (Project1_Nonlinearized, "6");
 tol = [ "auto"; "1e-3"; "auto"; "6"; "0"; "ode45"; "0.05" ];
-Project1_Nonlinearized = set_solver_parameters (Project1_Nonlinearized, tol);
+Project1_Nonlinearized = set_model_solver_parameters (Project1_Nonlinearized, tol);
 wks = ...
    [];
 Project1_Nonlinearized = set_model_workspace (Project1_Nonlinearized, wks);

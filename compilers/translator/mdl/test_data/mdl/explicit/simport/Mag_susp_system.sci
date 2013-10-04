@@ -582,9 +582,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 ihsan = subsystem_0 ();
-ihsan = set_final_time (ihsan, "10.0");
+ihsan = set_model_final_simulation_time (ihsan, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-ihsan = set_solver_parameters (ihsan, tol);
+ihsan = set_model_solver_parameters (ihsan, tol);
 wks = ...
    [];
 ihsan = set_model_workspace (ihsan, wks);

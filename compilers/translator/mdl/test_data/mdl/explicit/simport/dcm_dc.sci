@@ -515,9 +515,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 dcm_dc = subsystem_0 ();
-dcm_dc = set_final_time (dcm_dc, "1");
+dcm_dc = set_model_final_simulation_time (dcm_dc, "1");
 tol = [ "1e-6"; "1e-6"; "auto"; "1"; "0"; "ode45"; "auto" ];
-dcm_dc = set_solver_parameters (dcm_dc, tol);
+dcm_dc = set_model_solver_parameters (dcm_dc, tol);
 wks = ...
    [];
 dcm_dc = set_model_workspace (dcm_dc, wks);

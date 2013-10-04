@@ -150,9 +150,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 subsystem_simple = subsystem_0 ();
-subsystem_simple = set_final_time (subsystem_simple, "10.0");
+subsystem_simple = set_model_final_simulation_time (subsystem_simple, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-subsystem_simple = set_solver_parameters (subsystem_simple, tol);
+subsystem_simple = set_model_solver_parameters (subsystem_simple, tol);
 wks = ...
    [];
 subsystem_simple = set_model_workspace (subsystem_simple, wks);

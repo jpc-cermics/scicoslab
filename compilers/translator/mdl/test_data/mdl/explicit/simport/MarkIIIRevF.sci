@@ -8997,9 +8997,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 MarkIIIRevF = subsystem_0 ();
-MarkIIIRevF = set_final_time (MarkIIIRevF, ".1");
+MarkIIIRevF = set_model_final_simulation_time (MarkIIIRevF, ".1");
 tol = [ "auto"; "1e-3"; "auto"; ".1"; "0"; "ode4"; "0.001" ];
-MarkIIIRevF = set_solver_parameters (MarkIIIRevF, tol);
+MarkIIIRevF = set_model_solver_parameters (MarkIIIRevF, tol);
 wks = ...
    [];
 MarkIIIRevF = set_model_workspace (MarkIIIRevF, wks);

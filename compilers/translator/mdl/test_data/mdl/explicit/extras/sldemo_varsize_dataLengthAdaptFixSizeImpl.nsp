@@ -1762,9 +1762,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_varsize_dataLengthAdaptFixSizeImpl = subsystem_0 ();
-sldemo_varsize_dataLengthAdaptFixSizeImpl = set_final_time (sldemo_varsize_dataLengthAdaptFixSizeImpl, "2.0");
+sldemo_varsize_dataLengthAdaptFixSizeImpl = set_model_final_simulation_time (sldemo_varsize_dataLengthAdaptFixSizeImpl, "2.0");
 tol = [ "auto"; "1e-3"; "auto"; "2.0"; "0"; "FixedStepDiscrete"; "auto" ];
-sldemo_varsize_dataLengthAdaptFixSizeImpl = set_solver_parameters (sldemo_varsize_dataLengthAdaptFixSizeImpl, tol);
+sldemo_varsize_dataLengthAdaptFixSizeImpl = set_model_solver_parameters (sldemo_varsize_dataLengthAdaptFixSizeImpl, tol);
 wks = ...
    [];
 sldemo_varsize_dataLengthAdaptFixSizeImpl = set_model_workspace (sldemo_varsize_dataLengthAdaptFixSizeImpl, wks);

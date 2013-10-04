@@ -946,9 +946,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_varsize_basic = subsystem_0 ();
-sldemo_varsize_basic = set_final_time (sldemo_varsize_basic, "10.0");
+sldemo_varsize_basic = set_model_final_simulation_time (sldemo_varsize_basic, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-sldemo_varsize_basic = set_solver_parameters (sldemo_varsize_basic, tol);
+sldemo_varsize_basic = set_model_solver_parameters (sldemo_varsize_basic, tol);
 wks = ...
    [];
 sldemo_varsize_basic = set_model_workspace (sldemo_varsize_basic, wks);

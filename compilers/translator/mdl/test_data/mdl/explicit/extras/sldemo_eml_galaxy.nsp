@@ -1401,9 +1401,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_eml_galaxy = subsystem_0 ();
-sldemo_eml_galaxy = set_final_time (sldemo_eml_galaxy, "250");
+sldemo_eml_galaxy = set_model_final_simulation_time (sldemo_eml_galaxy, "250");
 tol = [ "auto"; "1e-3"; "auto"; "250"; "0"; "FixedStepDiscrete"; "auto" ];
-sldemo_eml_galaxy = set_solver_parameters (sldemo_eml_galaxy, tol);
+sldemo_eml_galaxy = set_model_solver_parameters (sldemo_eml_galaxy, tol);
 sldemo_eml_galaxy = set_model_start_fcn (sldemo_eml_galaxy, "% Close the plotted figure whe closing the model\n\nfoundFig=findobj(''Tag'',''galaxyScreen'');\n\nif ishghandle( foundFig ,''figure'')\n   delete(foundFig); \nend\n\nclear foundFig;");
 wks = ...
    [];

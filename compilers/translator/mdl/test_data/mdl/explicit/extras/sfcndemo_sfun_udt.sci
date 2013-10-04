@@ -435,9 +435,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sfcndemo_sfun_udt = subsystem_0 ();
-sfcndemo_sfun_udt = set_final_time (sfcndemo_sfun_udt, "10.0");
+sfcndemo_sfun_udt = set_model_final_simulation_time (sfcndemo_sfun_udt, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode1"; "auto" ];
-sfcndemo_sfun_udt = set_solver_parameters (sfcndemo_sfun_udt, tol);
+sfcndemo_sfun_udt = set_model_solver_parameters (sfcndemo_sfun_udt, tol);
 wks = ...
    [];
 sfcndemo_sfun_udt = set_model_workspace (sfcndemo_sfun_udt, wks);

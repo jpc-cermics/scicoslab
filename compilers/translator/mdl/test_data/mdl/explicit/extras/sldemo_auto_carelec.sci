@@ -1273,9 +1273,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_auto_carelec = subsystem_0 ();
-sldemo_auto_carelec = set_final_time (sldemo_auto_carelec, "3");
+sldemo_auto_carelec = set_model_final_simulation_time (sldemo_auto_carelec, "3");
 tol = [ "auto"; "1e-4"; "auto"; "3"; "0"; "ode23tb"; "0.001" ];
-sldemo_auto_carelec = set_solver_parameters (sldemo_auto_carelec, tol);
+sldemo_auto_carelec = set_model_solver_parameters (sldemo_auto_carelec, tol);
 wks = ...
    [];
 sldemo_auto_carelec = set_model_workspace (sldemo_auto_carelec, wks);

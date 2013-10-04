@@ -97,9 +97,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 System3_test = subsystem_0 ();
-System3_test = set_final_time (System3_test, "10.0");
+System3_test = set_model_final_simulation_time (System3_test, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-System3_test = set_solver_parameters (System3_test, tol);
+System3_test = set_model_solver_parameters (System3_test, tol);
 wks = ...
    [];
 System3_test = set_model_workspace (System3_test, wks);

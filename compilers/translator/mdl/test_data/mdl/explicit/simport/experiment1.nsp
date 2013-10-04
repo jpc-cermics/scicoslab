@@ -610,9 +610,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 deneme2 = subsystem_0 ();
-deneme2 = set_final_time (deneme2, "%inf");
+deneme2 = set_model_final_simulation_time (deneme2, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
-deneme2 = set_solver_parameters (deneme2, tol);
+deneme2 = set_model_solver_parameters (deneme2, tol);
 wks = ...
    [];
 deneme2 = set_model_workspace (deneme2, wks);

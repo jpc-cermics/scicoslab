@@ -804,9 +804,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 GPS_reciever = subsystem_0 ();
-GPS_reciever = set_final_time (GPS_reciever, "10.0");
+GPS_reciever = set_model_final_simulation_time (GPS_reciever, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-GPS_reciever = set_solver_parameters (GPS_reciever, tol);
+GPS_reciever = set_model_solver_parameters (GPS_reciever, tol);
 wks = ...
    [];
 GPS_reciever = set_model_workspace (GPS_reciever, wks);

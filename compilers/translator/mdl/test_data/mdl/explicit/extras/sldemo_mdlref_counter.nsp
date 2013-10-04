@@ -493,9 +493,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_mdlref_counter = subsystem_0 ();
-sldemo_mdlref_counter = set_final_time (sldemo_mdlref_counter, "10.0");
+sldemo_mdlref_counter = set_model_final_simulation_time (sldemo_mdlref_counter, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-sldemo_mdlref_counter = set_solver_parameters (sldemo_mdlref_counter, tol);
+sldemo_mdlref_counter = set_model_solver_parameters (sldemo_mdlref_counter, tol);
 wks = ...
    [];
 sldemo_mdlref_counter = set_model_workspace (sldemo_mdlref_counter, wks);

@@ -602,9 +602,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 projectile = subsystem_0 ();
-projectile = set_final_time (projectile, "15.0");
+projectile = set_model_final_simulation_time (projectile, "15.0");
 tol = [ "auto"; "1e-3"; "auto"; "15.0"; "0"; "ode45"; "auto" ];
-projectile = set_solver_parameters (projectile, tol);
+projectile = set_model_solver_parameters (projectile, tol);
 wks = ...
    [];
 projectile = set_model_workspace (projectile, wks);

@@ -140,9 +140,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sim_953 = subsystem_0 ();
-sim_953 = set_final_time (sim_953, "10");
+sim_953 = set_model_final_simulation_time (sim_953, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode45"; "auto" ];
-sim_953 = set_solver_parameters (sim_953, tol);
+sim_953 = set_model_solver_parameters (sim_953, tol);
 wks = ...
    [];
 sim_953 = set_model_workspace (sim_953, wks);

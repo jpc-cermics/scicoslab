@@ -263,9 +263,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 ccpitf = subsystem_0 ();
-ccpitf = set_final_time (ccpitf, "10");
+ccpitf = set_model_final_simulation_time (ccpitf, "10");
 tol = [ "1e-6"; "1e-3"; "auto"; "10"; "0"; "ode45"; "auto" ];
-ccpitf = set_solver_parameters (ccpitf, tol);
+ccpitf = set_model_solver_parameters (ccpitf, tol);
 wks = ...
    [];
 ccpitf = set_model_workspace (ccpitf, wks);

@@ -1189,9 +1189,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 pendoloinverso_Asspoli_OssLuenberger = subsystem_0 ();
-pendoloinverso_Asspoli_OssLuenberger = set_final_time (pendoloinverso_Asspoli_OssLuenberger, "%inf");
+pendoloinverso_Asspoli_OssLuenberger = set_model_final_simulation_time (pendoloinverso_Asspoli_OssLuenberger, "%inf");
 tol = [ "1e-6"; "1e-3"; "auto"; "%inf"; "0"; "ode45"; "auto" ];
-pendoloinverso_Asspoli_OssLuenberger = set_solver_parameters (pendoloinverso_Asspoli_OssLuenberger, tol);
+pendoloinverso_Asspoli_OssLuenberger = set_model_solver_parameters (pendoloinverso_Asspoli_OssLuenberger, tol);
 wks = ...
    [];
 pendoloinverso_Asspoli_OssLuenberger = set_model_workspace (pendoloinverso_Asspoli_OssLuenberger, wks);

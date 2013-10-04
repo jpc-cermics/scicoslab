@@ -560,9 +560,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 pendulum = subsystem_0 ();
-pendulum = set_final_time (pendulum, "50.0");
+pendulum = set_model_final_simulation_time (pendulum, "50.0");
 tol = [ "auto"; "1e-3"; "auto"; "50.0"; "0"; "ode45"; "auto" ];
-pendulum = set_solver_parameters (pendulum, tol);
+pendulum = set_model_solver_parameters (pendulum, tol);
 wks = ...
    [];
 pendulum = set_model_workspace (pendulum, wks);

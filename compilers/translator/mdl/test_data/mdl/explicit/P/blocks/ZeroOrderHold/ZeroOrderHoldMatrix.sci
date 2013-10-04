@@ -112,9 +112,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 ZeroOrderHoldMatrix = subsystem_0 ();
-ZeroOrderHoldMatrix = set_final_time (ZeroOrderHoldMatrix, "10.0");
+ZeroOrderHoldMatrix = set_model_final_simulation_time (ZeroOrderHoldMatrix, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-ZeroOrderHoldMatrix = set_solver_parameters (ZeroOrderHoldMatrix, tol);
+ZeroOrderHoldMatrix = set_model_solver_parameters (ZeroOrderHoldMatrix, tol);
 wks = ...
    [];
 ZeroOrderHoldMatrix = set_model_workspace (ZeroOrderHoldMatrix, wks);

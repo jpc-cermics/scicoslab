@@ -1169,9 +1169,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 modell_flistank_mdl = subsystem_0 ();
-modell_flistank_mdl = set_final_time (modell_flistank_mdl, "200");
+modell_flistank_mdl = set_model_final_simulation_time (modell_flistank_mdl, "200");
 tol = [ "auto"; "1e-3"; "auto"; "200"; "0"; "ode1"; "auto" ];
-modell_flistank_mdl = set_solver_parameters (modell_flistank_mdl, tol);
+modell_flistank_mdl = set_model_solver_parameters (modell_flistank_mdl, tol);
 wks = ...
    [];
 modell_flistank_mdl = set_model_workspace (modell_flistank_mdl, wks);

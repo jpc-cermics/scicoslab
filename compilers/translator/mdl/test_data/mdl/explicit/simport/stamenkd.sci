@@ -1864,9 +1864,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 RD_sim_model = subsystem_0 ();
-RD_sim_model = set_final_time (RD_sim_model, "0.04");
+RD_sim_model = set_model_final_simulation_time (RD_sim_model, "0.04");
 tol = [ "auto"; "1e-3"; "auto"; "0.04"; "0"; "FixedStepDiscrete"; "auto" ];
-RD_sim_model = set_solver_parameters (RD_sim_model, tol);
+RD_sim_model = set_model_solver_parameters (RD_sim_model, tol);
 wks = ...
    ["DataTag0"];
 RD_sim_model = set_model_workspace (RD_sim_model, wks);

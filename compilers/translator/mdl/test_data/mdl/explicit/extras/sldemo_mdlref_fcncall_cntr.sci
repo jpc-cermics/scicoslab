@@ -547,9 +547,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_mdlref_fcncall_cntr = subsystem_0 ();
-sldemo_mdlref_fcncall_cntr = set_final_time (sldemo_mdlref_fcncall_cntr, "10.0");
+sldemo_mdlref_fcncall_cntr = set_model_final_simulation_time (sldemo_mdlref_fcncall_cntr, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "%inf" ];
-sldemo_mdlref_fcncall_cntr = set_solver_parameters (sldemo_mdlref_fcncall_cntr, tol);
+sldemo_mdlref_fcncall_cntr = set_model_solver_parameters (sldemo_mdlref_fcncall_cntr, tol);
 wks = ...
    [];
 sldemo_mdlref_fcncall_cntr = set_model_workspace (sldemo_mdlref_fcncall_cntr, wks);

@@ -77,9 +77,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 quanser_linear_ss_model = subsystem_0 ();
-quanser_linear_ss_model = set_final_time (quanser_linear_ss_model, "%inf");
+quanser_linear_ss_model = set_model_final_simulation_time (quanser_linear_ss_model, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode1"; "auto" ];
-quanser_linear_ss_model = set_solver_parameters (quanser_linear_ss_model, tol);
+quanser_linear_ss_model = set_model_solver_parameters (quanser_linear_ss_model, tol);
 quanser_linear_ss_model = set_model_preload_fcn (quanser_linear_ss_model, "setup_lab_heli_3d");
 wks = ...
    [];

@@ -200,9 +200,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 peob104 = subsystem_0 ();
-peob104 = set_final_time (peob104, "2.0");
+peob104 = set_model_final_simulation_time (peob104, "2.0");
 tol = [ "auto"; "1e-3"; "auto"; "2.0"; "0"; "ode45"; "auto" ];
-peob104 = set_solver_parameters (peob104, tol);
+peob104 = set_model_solver_parameters (peob104, tol);
 wks = ...
    [];
 peob104 = set_model_workspace (peob104, wks);

@@ -1403,9 +1403,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 auv_cl2 = subsystem_0 ();
-auv_cl2 = set_final_time (auv_cl2, "1700");
+auv_cl2 = set_model_final_simulation_time (auv_cl2, "1700");
 tol = [ "auto"; "1e-3"; "auto"; "1700"; "0"; "ode45"; "auto" ];
-auv_cl2 = set_solver_parameters (auv_cl2, tol);
+auv_cl2 = set_model_solver_parameters (auv_cl2, tol);
 wks = ...
    [];
 auv_cl2 = set_model_workspace (auv_cl2, wks);

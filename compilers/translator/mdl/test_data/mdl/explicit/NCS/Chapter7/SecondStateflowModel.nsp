@@ -370,9 +370,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 SecondStateflowModel = subsystem_0 ();
-SecondStateflowModel = set_final_time (SecondStateflowModel, "4");
+SecondStateflowModel = set_model_final_simulation_time (SecondStateflowModel, "4");
 tol = [ "auto"; "1e-3"; "auto"; "4"; "0"; "VariableStepDiscrete"; "auto" ];
-SecondStateflowModel = set_solver_parameters (SecondStateflowModel, tol);
+SecondStateflowModel = set_model_solver_parameters (SecondStateflowModel, tol);
 wks = ...
    [];
 SecondStateflowModel = set_model_workspace (SecondStateflowModel, wks);

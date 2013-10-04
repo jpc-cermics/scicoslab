@@ -346,9 +346,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Continuous_Digital_Noise = subsystem_0 ();
-Continuous_Digital_Noise = set_final_time (Continuous_Digital_Noise, "1000");
+Continuous_Digital_Noise = set_model_final_simulation_time (Continuous_Digital_Noise, "1000");
 tol = [ "auto"; "1e-3"; "auto"; "1000"; "0"; "ode5"; "0.01" ];
-Continuous_Digital_Noise = set_solver_parameters (Continuous_Digital_Noise, tol);
+Continuous_Digital_Noise = set_model_solver_parameters (Continuous_Digital_Noise, tol);
 Continuous_Digital_Noise = set_model_preload_fcn (Continuous_Digital_Noise, "deltat1              = 0.01\nomega              = 10;\nzeta                  = sqrt(2)/2;");
 wks = ...
    [];

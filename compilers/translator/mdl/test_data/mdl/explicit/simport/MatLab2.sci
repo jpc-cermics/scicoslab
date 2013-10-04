@@ -534,9 +534,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 MatLab2 = subsystem_0 ();
-MatLab2 = set_final_time (MatLab2, "20");
+MatLab2 = set_model_final_simulation_time (MatLab2, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "ode45"; "auto" ];
-MatLab2 = set_solver_parameters (MatLab2, tol);
+MatLab2 = set_model_solver_parameters (MatLab2, tol);
 wks = ...
    [];
 MatLab2 = set_model_workspace (MatLab2, wks);

@@ -152,9 +152,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sfcndemo_simomex = subsystem_0 ();
-sfcndemo_simomex = set_final_time (sfcndemo_simomex, "20");
+sfcndemo_simomex = set_model_final_simulation_time (sfcndemo_simomex, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "ode5"; "auto" ];
-sfcndemo_simomex = set_solver_parameters (sfcndemo_simomex, tol);
+sfcndemo_simomex = set_model_solver_parameters (sfcndemo_simomex, tol);
 wks = ...
    [];
 sfcndemo_simomex = set_model_workspace (sfcndemo_simomex, wks);

@@ -523,9 +523,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_wheelspeed_absbrake = subsystem_0 ();
-sldemo_wheelspeed_absbrake = set_final_time (sldemo_wheelspeed_absbrake, "25");
+sldemo_wheelspeed_absbrake = set_model_final_simulation_time (sldemo_wheelspeed_absbrake, "25");
 tol = [ "1e-6"; "1e-3"; "auto"; "25"; "0"; "ode45"; ".01" ];
-sldemo_wheelspeed_absbrake = set_solver_parameters (sldemo_wheelspeed_absbrake, tol);
+sldemo_wheelspeed_absbrake = set_model_solver_parameters (sldemo_wheelspeed_absbrake, tol);
 wks = ...
    ["DataTag0"];
 sldemo_wheelspeed_absbrake = set_model_workspace (sldemo_wheelspeed_absbrake, wks);

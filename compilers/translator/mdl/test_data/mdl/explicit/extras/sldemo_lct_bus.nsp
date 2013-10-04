@@ -1175,9 +1175,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_lct_bus = subsystem_0 ();
-sldemo_lct_bus = set_final_time (sldemo_lct_bus, "30");
+sldemo_lct_bus = set_model_final_simulation_time (sldemo_lct_bus, "30");
 tol = [ "auto"; "1e-3"; "auto"; "30"; "0"; "ode5"; "auto" ];
-sldemo_lct_bus = set_solver_parameters (sldemo_lct_bus, tol);
+sldemo_lct_bus = set_model_solver_parameters (sldemo_lct_bus, tol);
 sldemo_lct_bus = set_model_preload_fcn (sldemo_lct_bus, "load sldemo_lct_data.mat");
 wks = ...
    [];

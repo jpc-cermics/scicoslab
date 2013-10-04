@@ -6807,9 +6807,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 lego_selfbalance = subsystem_0 ();
-lego_selfbalance = set_final_time (lego_selfbalance, "%inf");
+lego_selfbalance = set_model_final_simulation_time (lego_selfbalance, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode3"; "TS" ];
-lego_selfbalance = set_solver_parameters (lego_selfbalance, tol);
+lego_selfbalance = set_model_solver_parameters (lego_selfbalance, tol);
 lego_selfbalance = set_model_postload_fcn (lego_selfbalance, "lego_selfbalance_plant;\nlego_selfbalance_controller;\nlego_selfbalance_simulation;");
 lego_selfbalance = set_model_init_fcn (lego_selfbalance, "lego_selfbalance_plant;\nlego_selfbalance_controller;\nlego_selfbalance_simulation;\n\nlego_drive_selfbalance_InitData.mdl = get_param(bdroot,''Name'');\nlego_drive_selfbalance_InitData.cs = getActiveConfigSet(lego_drive_selfbalance_InitData.mdl);\n\n");
 wks = ...

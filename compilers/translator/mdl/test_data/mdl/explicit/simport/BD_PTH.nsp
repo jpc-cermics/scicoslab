@@ -2054,9 +2054,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 BD_PTH = subsystem_0 ();
-BD_PTH = set_final_time (BD_PTH, "max(cyc_mph(:, 1))");
+BD_PTH = set_model_final_simulation_time (BD_PTH, "max(cyc_mph(:, 1))");
 tol = [ "1e-3"; "1e-3"; "auto"; "max(cyc_mph(:, 1))"; "0"; "ode1"; "1" ];
-BD_PTH = set_solver_parameters (BD_PTH, tol);
+BD_PTH = set_model_solver_parameters (BD_PTH, tol);
 wks = ...
    [];
 BD_PTH = set_model_workspace (BD_PTH, wks);

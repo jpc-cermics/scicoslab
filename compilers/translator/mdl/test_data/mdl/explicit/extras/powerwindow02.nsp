@@ -7830,9 +7830,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 powerwindow02 = subsystem_0 ();
-powerwindow02 = set_final_time (powerwindow02, "%inf");
+powerwindow02 = set_model_final_simulation_time (powerwindow02, "%inf");
 tol = [ "auto"; "1e-2"; "auto"; "%inf"; "0"; "ode23tb"; "auto" ];
-powerwindow02 = set_solver_parameters (powerwindow02, tol);
+powerwindow02 = set_model_solver_parameters (powerwindow02, tol);
 wks = ...
    [];
 powerwindow02 = set_model_workspace (powerwindow02, wks);

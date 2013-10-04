@@ -1103,9 +1103,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Digital_PID_Model = subsystem_0 ();
-Digital_PID_Model = set_final_time (Digital_PID_Model, "30");
+Digital_PID_Model = set_model_final_simulation_time (Digital_PID_Model, "30");
 tol = [ "auto"; "1e-3"; "auto"; "30"; "0"; "ode5"; "auto" ];
-Digital_PID_Model = set_solver_parameters (Digital_PID_Model, tol);
+Digital_PID_Model = set_model_solver_parameters (Digital_PID_Model, tol);
 wks = ...
    [];
 Digital_PID_Model = set_model_workspace (Digital_PID_Model, wks);

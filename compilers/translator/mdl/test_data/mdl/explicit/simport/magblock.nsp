@@ -520,9 +520,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 magblock = subsystem_0 ();
-magblock = set_final_time (magblock, "20");
+magblock = set_model_final_simulation_time (magblock, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "ode45"; "auto" ];
-magblock = set_solver_parameters (magblock, tol);
+magblock = set_model_solver_parameters (magblock, tol);
 wks = ...
    [];
 magblock = set_model_workspace (magblock, wks);

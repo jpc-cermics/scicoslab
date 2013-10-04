@@ -558,9 +558,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Product_vectors_elemwise = subsystem_0 ();
-Product_vectors_elemwise = set_final_time (Product_vectors_elemwise, "1");
+Product_vectors_elemwise = set_model_final_simulation_time (Product_vectors_elemwise, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode45"; "auto" ];
-Product_vectors_elemwise = set_solver_parameters (Product_vectors_elemwise, tol);
+Product_vectors_elemwise = set_model_solver_parameters (Product_vectors_elemwise, tol);
 wks = ...
    [];
 Product_vectors_elemwise = set_model_workspace (Product_vectors_elemwise, wks);

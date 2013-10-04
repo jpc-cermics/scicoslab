@@ -1043,9 +1043,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Goertzel = subsystem_0 ();
-Goertzel = set_final_time (Goertzel, "12");
+Goertzel = set_model_final_simulation_time (Goertzel, "12");
 tol = [ "auto"; "1e-3"; "auto"; "12"; "0"; "FixedStepDiscrete"; "auto" ];
-Goertzel = set_solver_parameters (Goertzel, tol);
+Goertzel = set_model_solver_parameters (Goertzel, tol);
 wks = ...
    [];
 Goertzel = set_model_workspace (Goertzel, wks);

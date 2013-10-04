@@ -419,9 +419,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Merge_Matrices_int8 = subsystem_0 ();
-Merge_Matrices_int8 = set_final_time (Merge_Matrices_int8, "10.0");
+Merge_Matrices_int8 = set_model_final_simulation_time (Merge_Matrices_int8, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-Merge_Matrices_int8 = set_solver_parameters (Merge_Matrices_int8, tol);
+Merge_Matrices_int8 = set_model_solver_parameters (Merge_Matrices_int8, tol);
 wks = ...
    [];
 Merge_Matrices_int8 = set_model_workspace (Merge_Matrices_int8, wks);

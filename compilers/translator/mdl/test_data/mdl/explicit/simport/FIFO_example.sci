@@ -249,9 +249,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 FIFO_example = subsystem_0 ();
-FIFO_example = set_final_time (FIFO_example, "10.0");
+FIFO_example = set_model_final_simulation_time (FIFO_example, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-FIFO_example = set_solver_parameters (FIFO_example, tol);
+FIFO_example = set_model_solver_parameters (FIFO_example, tol);
 wks = ...
    [];
 FIFO_example = set_model_workspace (FIFO_example, wks);

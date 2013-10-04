@@ -2134,9 +2134,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Kalman_PIcontrol_P2W_linear = subsystem_0 ();
-Kalman_PIcontrol_P2W_linear = set_final_time (Kalman_PIcontrol_P2W_linear, "10000");
+Kalman_PIcontrol_P2W_linear = set_model_final_simulation_time (Kalman_PIcontrol_P2W_linear, "10000");
 tol = [ "auto"; "1e-3"; "auto"; "10000"; "0"; "ode45"; "auto" ];
-Kalman_PIcontrol_P2W_linear = set_solver_parameters (Kalman_PIcontrol_P2W_linear, tol);
+Kalman_PIcontrol_P2W_linear = set_model_solver_parameters (Kalman_PIcontrol_P2W_linear, tol);
 wks = ...
    [];
 Kalman_PIcontrol_P2W_linear = set_model_workspace (Kalman_PIcontrol_P2W_linear, wks);

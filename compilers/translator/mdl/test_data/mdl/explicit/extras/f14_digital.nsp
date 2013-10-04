@@ -3613,9 +3613,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 f14_digital = subsystem_0 ();
-f14_digital = set_final_time (f14_digital, "60");
+f14_digital = set_model_final_simulation_time (f14_digital, "60");
 tol = [ "1e-6"; "1e-4"; "auto"; "60"; "0"; "ode45"; "auto" ];
-f14_digital = set_solver_parameters (f14_digital, tol);
+f14_digital = set_model_solver_parameters (f14_digital, tol);
 f14_digital = set_model_preload_fcn (f14_digital, "load f14_digital_data.mat\n");
 wks = ...
    [];

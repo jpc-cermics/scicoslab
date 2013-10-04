@@ -2246,9 +2246,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 fxpdemo_sfun_user_const_rtw = subsystem_0 ();
-fxpdemo_sfun_user_const_rtw = set_final_time (fxpdemo_sfun_user_const_rtw, "1");
+fxpdemo_sfun_user_const_rtw = set_model_final_simulation_time (fxpdemo_sfun_user_const_rtw, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
-fxpdemo_sfun_user_const_rtw = set_solver_parameters (fxpdemo_sfun_user_const_rtw, tol);
+fxpdemo_sfun_user_const_rtw = set_model_solver_parameters (fxpdemo_sfun_user_const_rtw, tol);
 wks = ...
    [];
 fxpdemo_sfun_user_const_rtw = set_model_workspace (fxpdemo_sfun_user_const_rtw, wks);

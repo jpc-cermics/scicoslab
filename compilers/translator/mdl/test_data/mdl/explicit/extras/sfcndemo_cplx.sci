@@ -383,9 +383,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sfcndemo_cplx = subsystem_0 ();
-sfcndemo_cplx = set_final_time (sfcndemo_cplx, "10.0");
+sfcndemo_cplx = set_model_final_simulation_time (sfcndemo_cplx, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-sfcndemo_cplx = set_solver_parameters (sfcndemo_cplx, tol);
+sfcndemo_cplx = set_model_solver_parameters (sfcndemo_cplx, tol);
 wks = ...
    [];
 sfcndemo_cplx = set_model_workspace (sfcndemo_cplx, wks);

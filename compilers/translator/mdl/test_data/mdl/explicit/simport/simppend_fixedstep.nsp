@@ -413,9 +413,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 simppendfixedstep = subsystem_0 ();
-simppendfixedstep = set_final_time (simppendfixedstep, "%inf");
+simppendfixedstep = set_model_final_simulation_time (simppendfixedstep, "%inf");
 tol = [ "1e-6"; "1e-3"; "auto"; "%inf"; "0"; "ode4"; ".1" ];
-simppendfixedstep = set_solver_parameters (simppendfixedstep, tol);
+simppendfixedstep = set_model_solver_parameters (simppendfixedstep, tol);
 wks = ...
    [];
 simppendfixedstep = set_model_workspace (simppendfixedstep, wks);

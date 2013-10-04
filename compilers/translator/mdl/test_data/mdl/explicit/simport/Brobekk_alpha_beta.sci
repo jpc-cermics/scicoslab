@@ -27061,9 +27061,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Brobekk_alpha_beta = subsystem_0 ();
-Brobekk_alpha_beta = set_final_time (Brobekk_alpha_beta, "2000");
+Brobekk_alpha_beta = set_model_final_simulation_time (Brobekk_alpha_beta, "2000");
 tol = [ "auto"; "1e-3"; "auto"; "2000"; "0"; "ode23s"; "auto" ];
-Brobekk_alpha_beta = set_solver_parameters (Brobekk_alpha_beta, tol);
+Brobekk_alpha_beta = set_model_solver_parameters (Brobekk_alpha_beta, tol);
 wks = ...
    [];
 Brobekk_alpha_beta = set_model_workspace (Brobekk_alpha_beta, wks);

@@ -835,9 +835,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Roboterarm = subsystem_0 ();
-Roboterarm = set_final_time (Roboterarm, "5");
+Roboterarm = set_model_final_simulation_time (Roboterarm, "5");
 tol = [ "auto"; "1e-3"; "auto"; "5"; "0"; "ode45"; "auto" ];
-Roboterarm = set_solver_parameters (Roboterarm, tol);
+Roboterarm = set_model_solver_parameters (Roboterarm, tol);
 wks = ...
    [];
 Roboterarm = set_model_workspace (Roboterarm, wks);

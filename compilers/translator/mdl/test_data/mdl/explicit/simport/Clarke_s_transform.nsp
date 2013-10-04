@@ -1518,9 +1518,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 blockdig = subsystem_0 ();
-blockdig = set_final_time (blockdig, "4");
+blockdig = set_model_final_simulation_time (blockdig, "4");
 tol = [ "auto"; "1e-3"; "auto"; "4"; "0"; "ode23"; "auto" ];
-blockdig = set_solver_parameters (blockdig, tol);
+blockdig = set_model_solver_parameters (blockdig, tol);
 wks = ...
    [];
 blockdig = set_model_workspace (blockdig, wks);

@@ -872,9 +872,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 pv_characteristic = subsystem_0 ();
-pv_characteristic = set_final_time (pv_characteristic, "5");
+pv_characteristic = set_model_final_simulation_time (pv_characteristic, "5");
 tol = [ "auto"; "1e-3"; "auto"; "5"; "0"; "VariableStepDiscrete"; "0.02" ];
-pv_characteristic = set_solver_parameters (pv_characteristic, tol);
+pv_characteristic = set_model_solver_parameters (pv_characteristic, tol);
 wks = ...
    [];
 pv_characteristic = set_model_workspace (pv_characteristic, wks);

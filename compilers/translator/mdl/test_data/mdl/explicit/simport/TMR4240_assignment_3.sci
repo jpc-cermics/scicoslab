@@ -7749,9 +7749,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 TMR4240_assignment_3_fix = subsystem_0 ();
-TMR4240_assignment_3_fix = set_final_time (TMR4240_assignment_3_fix, "20");
+TMR4240_assignment_3_fix = set_model_final_simulation_time (TMR4240_assignment_3_fix, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "ode5"; "auto" ];
-TMR4240_assignment_3_fix = set_solver_parameters (TMR4240_assignment_3_fix, tol);
+TMR4240_assignment_3_fix = set_model_solver_parameters (TMR4240_assignment_3_fix, tol);
 wks = ...
    [];
 TMR4240_assignment_3_fix = set_model_workspace (TMR4240_assignment_3_fix, wks);

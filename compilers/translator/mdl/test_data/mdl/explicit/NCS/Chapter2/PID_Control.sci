@@ -244,9 +244,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 PID_Control = subsystem_0 ();
-PID_Control = set_final_time (PID_Control, "10");
+PID_Control = set_model_final_simulation_time (PID_Control, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode45"; "0.1" ];
-PID_Control = set_solver_parameters (PID_Control, tol);
+PID_Control = set_model_solver_parameters (PID_Control, tol);
 PID_Control = set_model_preload_fcn (PID_Control, "% Model Parameters:\nm                = 10;\nKspring       = 1000;\ndamp          = 20;\nSamp_Time = 0.01;\n\n% State Space A Matrix Values:\na                  = Kspring/m;\nb                  = damp/m;\n\n% Gains:\nP = 1;\nI = 7;\nD = 0.2;\n\n% Values in Velocity Estimators\nalpha = 1000;");
 wks = ...
    [];

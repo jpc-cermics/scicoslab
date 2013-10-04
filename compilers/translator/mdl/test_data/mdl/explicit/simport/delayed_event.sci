@@ -1243,9 +1243,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 delayed_event = subsystem_0 ();
-delayed_event = set_final_time (delayed_event, ".3");
+delayed_event = set_model_final_simulation_time (delayed_event, ".3");
 tol = [ "auto"; "1e-3"; "auto"; ".3"; "0"; "VariableStepDiscrete"; ".1" ];
-delayed_event = set_solver_parameters (delayed_event, tol);
+delayed_event = set_model_solver_parameters (delayed_event, tol);
 wks = ...
    [];
 delayed_event = set_model_workspace (delayed_event, wks);

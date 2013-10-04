@@ -178,9 +178,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 RiseCounter = subsystem_0 ();
-RiseCounter = set_final_time (RiseCounter, "1");
+RiseCounter = set_model_final_simulation_time (RiseCounter, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
-RiseCounter = set_solver_parameters (RiseCounter, tol);
+RiseCounter = set_model_solver_parameters (RiseCounter, tol);
 wks = ...
    [];
 RiseCounter = set_model_workspace (RiseCounter, wks);

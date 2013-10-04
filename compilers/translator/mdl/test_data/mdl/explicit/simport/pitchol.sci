@@ -304,9 +304,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 pitchol = subsystem_0 ();
-pitchol = set_final_time (pitchol, "10.0");
+pitchol = set_model_final_simulation_time (pitchol, "10.0");
 tol = [ "1e-6"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-pitchol = set_solver_parameters (pitchol, tol);
+pitchol = set_model_solver_parameters (pitchol, tol);
 wks = ...
    [];
 pitchol = set_model_workspace (pitchol, wks);

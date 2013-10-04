@@ -331,9 +331,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 aaa = subsystem_0 ();
-aaa = set_final_time (aaa, "50");
+aaa = set_model_final_simulation_time (aaa, "50");
 tol = [ "auto"; "1e-3"; "auto"; "50"; "0"; "ode45"; "auto" ];
-aaa = set_solver_parameters (aaa, tol);
+aaa = set_model_solver_parameters (aaa, tol);
 wks = ...
    [];
 aaa = set_model_workspace (aaa, wks);

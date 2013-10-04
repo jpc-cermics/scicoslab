@@ -1064,9 +1064,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 EchoDSKC6713 = subsystem_0 ();
-EchoDSKC6713 = set_final_time (EchoDSKC6713, "%inf");
+EchoDSKC6713 = set_model_final_simulation_time (EchoDSKC6713, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
-EchoDSKC6713 = set_solver_parameters (EchoDSKC6713, tol);
+EchoDSKC6713 = set_model_solver_parameters (EchoDSKC6713, tol);
 wks = ...
    [];
 EchoDSKC6713 = set_model_workspace (EchoDSKC6713, wks);

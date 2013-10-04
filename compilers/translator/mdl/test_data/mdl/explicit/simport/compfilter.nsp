@@ -242,9 +242,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 compfilter = subsystem_0 ();
-compfilter = set_final_time (compfilter, "10.0");
+compfilter = set_model_final_simulation_time (compfilter, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode5"; "auto" ];
-compfilter = set_solver_parameters (compfilter, tol);
+compfilter = set_model_solver_parameters (compfilter, tol);
 wks = ...
    [];
 compfilter = set_model_workspace (compfilter, wks);

@@ -237,9 +237,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Chua = subsystem_0 ();
-Chua = set_final_time (Chua, "100.0");
+Chua = set_model_final_simulation_time (Chua, "100.0");
 tol = [ "1e-8"; "1e-8"; "auto"; "100.0"; "0"; "ode45"; "auto" ];
-Chua = set_solver_parameters (Chua, tol);
+Chua = set_model_solver_parameters (Chua, tol);
 wks = ...
    [];
 Chua = set_model_workspace (Chua, wks);

@@ -405,9 +405,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 fxpdemo_approx = subsystem_0 ();
-fxpdemo_approx = set_final_time (fxpdemo_approx, "1");
+fxpdemo_approx = set_model_final_simulation_time (fxpdemo_approx, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
-fxpdemo_approx = set_solver_parameters (fxpdemo_approx, tol);
+fxpdemo_approx = set_model_solver_parameters (fxpdemo_approx, tol);
 fxpdemo_approx = set_model_init_fcn (fxpdemo_approx, "if ~exist(''xuneven'') || ~exist(''yuneven'') || ~exist(''xeven'') || ~exist(''yeven'') || ~exist(''xpow2'') || ~exist(''ypow2'')\n funcStr = ''sin(2*pi*x)'';\n xmin = 0; xmax = 0.25;\n xdt    = ufix(16); xscale = 2^(-16);\n ydt    = sfix(16); yscale = 2^(-14); \n errMax  = 2^(-8);\n nPtsMax = 21;\n rndMeth = ''Floor'';\n [xuneven,yuneven] = fixpt_look1_func_approx(funcStr,xmin,xmax,xdt,xscale,ydt,yscale,rndMeth,errMax,[]);\n [xeven,yeven] = fixpt_look1_func_approx(funcStr,xmin,xmax,xdt,xscale,ydt,yscale,rndMeth,errMax,[],''even'');\n [xpow2,ypow2] = fixpt_look1_func_approx(funcStr,xmin,xmax,xdt,xscale,ydt,yscale,rndMeth,errMax,[],''pow2'');\nend");
 wks = ...
    [];

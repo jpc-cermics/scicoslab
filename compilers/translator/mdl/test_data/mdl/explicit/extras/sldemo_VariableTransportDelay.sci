@@ -348,9 +348,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_VariableTransportDelay = subsystem_0 ();
-sldemo_VariableTransportDelay = set_final_time (sldemo_VariableTransportDelay, "10.0");
+sldemo_VariableTransportDelay = set_model_final_simulation_time (sldemo_VariableTransportDelay, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "0.01" ];
-sldemo_VariableTransportDelay = set_solver_parameters (sldemo_VariableTransportDelay, tol);
+sldemo_VariableTransportDelay = set_model_solver_parameters (sldemo_VariableTransportDelay, tol);
 wks = ...
    [];
 sldemo_VariableTransportDelay = set_model_workspace (sldemo_VariableTransportDelay, wks);

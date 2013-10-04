@@ -4128,9 +4128,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 New_DTC = subsystem_0 ();
-New_DTC = set_final_time (New_DTC, "0.15");
+New_DTC = set_model_final_simulation_time (New_DTC, "0.15");
 tol = [ "auto"; "1e-3"; "auto"; "0.15"; "0"; "ode45"; "auto" ];
-New_DTC = set_solver_parameters (New_DTC, tol);
+New_DTC = set_model_solver_parameters (New_DTC, tol);
 wks = ...
    [];
 New_DTC = set_model_workspace (New_DTC, wks);

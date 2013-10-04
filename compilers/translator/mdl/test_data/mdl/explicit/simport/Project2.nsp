@@ -8600,9 +8600,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Project2 = subsystem_0 ();
-Project2 = set_final_time (Project2, "60");
+Project2 = set_model_final_simulation_time (Project2, "60");
 tol = [ "auto"; "1e-4"; "auto"; "60"; "0"; "ode23tb"; "auto" ];
-Project2 = set_solver_parameters (Project2, tol);
+Project2 = set_model_solver_parameters (Project2, tol);
 wks = ...
    [];
 Project2 = set_model_workspace (Project2, wks);

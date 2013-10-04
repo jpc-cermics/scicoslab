@@ -1184,9 +1184,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 BD_PRIUS_JPN = subsystem_0 ();
-BD_PRIUS_JPN = set_final_time (BD_PRIUS_JPN, "max(cyc_mph(:, 1))");
+BD_PRIUS_JPN = set_model_final_simulation_time (BD_PRIUS_JPN, "max(cyc_mph(:, 1))");
 tol = [ "1e-3"; "1e-3"; "auto"; "max(cyc_mph(:, 1))"; "0"; "ode1"; "1" ];
-BD_PRIUS_JPN = set_solver_parameters (BD_PRIUS_JPN, tol);
+BD_PRIUS_JPN = set_model_solver_parameters (BD_PRIUS_JPN, tol);
 wks = ...
    [];
 BD_PRIUS_JPN = set_model_workspace (BD_PRIUS_JPN, wks);

@@ -251,9 +251,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 ex6_5 = subsystem_0 ();
-ex6_5 = set_final_time (ex6_5, "8.");
+ex6_5 = set_model_final_simulation_time (ex6_5, "8.");
 tol = [ "1e-5"; "1e-5"; "auto"; "8."; "0"; "ode45"; "0.1" ];
-ex6_5 = set_solver_parameters (ex6_5, tol);
+ex6_5 = set_model_solver_parameters (ex6_5, tol);
 wks = ...
    [];
 ex6_5 = set_model_workspace (ex6_5, wks);

@@ -316,9 +316,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 doppelschwinger_rumpf = subsystem_0 ();
-doppelschwinger_rumpf = set_final_time (doppelschwinger_rumpf, "50.0");
+doppelschwinger_rumpf = set_model_final_simulation_time (doppelschwinger_rumpf, "50.0");
 tol = [ "auto"; "1e-6"; "auto"; "50.0"; "0"; "ode45"; "auto" ];
-doppelschwinger_rumpf = set_solver_parameters (doppelschwinger_rumpf, tol);
+doppelschwinger_rumpf = set_model_solver_parameters (doppelschwinger_rumpf, tol);
 wks = ...
    [];
 doppelschwinger_rumpf = set_model_workspace (doppelschwinger_rumpf, wks);

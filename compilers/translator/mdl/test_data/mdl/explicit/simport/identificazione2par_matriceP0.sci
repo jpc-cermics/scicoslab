@@ -905,9 +905,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 identificazioneSlotine_Ex8_12_versione2par_matriceP0 = subsystem_0 ();
-identificazioneSlotine_Ex8_12_versione2par_matriceP0 = set_final_time (identificazioneSlotine_Ex8_12_versione2par_matriceP0, "200.0");
+identificazioneSlotine_Ex8_12_versione2par_matriceP0 = set_model_final_simulation_time (identificazioneSlotine_Ex8_12_versione2par_matriceP0, "200.0");
 tol = [ "auto"; "1e-3"; "auto"; "200.0"; "0"; "ode4"; "auto" ];
-identificazioneSlotine_Ex8_12_versione2par_matriceP0 = set_solver_parameters (identificazioneSlotine_Ex8_12_versione2par_matriceP0, tol);
+identificazioneSlotine_Ex8_12_versione2par_matriceP0 = set_model_solver_parameters (identificazioneSlotine_Ex8_12_versione2par_matriceP0, tol);
 wks = ...
    [];
 identificazioneSlotine_Ex8_12_versione2par_matriceP0 = set_model_workspace (identificazioneSlotine_Ex8_12_versione2par_matriceP0, wks);

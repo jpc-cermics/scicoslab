@@ -45599,9 +45599,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 WaterRunner_closed = subsystem_0 ();
-WaterRunner_closed = set_final_time (WaterRunner_closed, "15");
+WaterRunner_closed = set_model_final_simulation_time (WaterRunner_closed, "15");
 tol = [ "auto"; "1e-3"; "auto"; "15"; "0"; "ode23s"; "auto" ];
-WaterRunner_closed = set_solver_parameters (WaterRunner_closed, tol);
+WaterRunner_closed = set_model_solver_parameters (WaterRunner_closed, tol);
 wks = ...
    [];
 WaterRunner_closed = set_model_workspace (WaterRunner_closed, wks);

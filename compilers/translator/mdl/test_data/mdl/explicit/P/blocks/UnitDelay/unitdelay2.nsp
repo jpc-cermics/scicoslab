@@ -174,9 +174,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 unitdelay2 = subsystem_0 ();
-unitdelay2 = set_final_time (unitdelay2, "10.0");
+unitdelay2 = set_model_final_simulation_time (unitdelay2, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-unitdelay2 = set_solver_parameters (unitdelay2, tol);
+unitdelay2 = set_model_solver_parameters (unitdelay2, tol);
 wks = ...
    [];
 unitdelay2 = set_model_workspace (unitdelay2, wks);

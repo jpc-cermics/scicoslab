@@ -152,9 +152,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sfcndemo_hg_gui = subsystem_0 ();
-sfcndemo_hg_gui = set_final_time (sfcndemo_hg_gui, "%inf");
+sfcndemo_hg_gui = set_model_final_simulation_time (sfcndemo_hg_gui, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
-sfcndemo_hg_gui = set_solver_parameters (sfcndemo_hg_gui, tol);
+sfcndemo_hg_gui = set_model_solver_parameters (sfcndemo_hg_gui, tol);
 wks = ...
    [];
 sfcndemo_hg_gui = set_model_workspace (sfcndemo_hg_gui, wks);

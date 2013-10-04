@@ -27409,9 +27409,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 simuworld3 = subsystem_0 ();
-simuworld3 = set_final_time (simuworld3, "2200");
+simuworld3 = set_model_final_simulation_time (simuworld3, "2200");
 tol = [ "auto"; "1"; "auto"; "2200"; "0"; "ode23s"; "auto" ];
-simuworld3 = set_solver_parameters (simuworld3, tol);
+simuworld3 = set_model_solver_parameters (simuworld3, tol);
 wks = ...
    [];
 simuworld3 = set_model_workspace (simuworld3, wks);

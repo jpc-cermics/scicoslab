@@ -272,9 +272,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 essai_3filtres = subsystem_0 ();
-essai_3filtres = set_final_time (essai_3filtres, "0.01");
+essai_3filtres = set_model_final_simulation_time (essai_3filtres, "0.01");
 tol = [ "auto"; "1e-3"; "auto"; "0.01"; "0"; "ode45"; "auto" ];
-essai_3filtres = set_solver_parameters (essai_3filtres, tol);
+essai_3filtres = set_model_solver_parameters (essai_3filtres, tol);
 wks = ...
    [];
 essai_3filtres = set_model_workspace (essai_3filtres, wks);

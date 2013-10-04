@@ -645,9 +645,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 tts_model = subsystem_0 ();
-tts_model = set_final_time (tts_model, "9000");
+tts_model = set_model_final_simulation_time (tts_model, "9000");
 tol = [ "auto"; "1e-6"; "auto"; "9000"; "0"; "ode45"; "1" ];
-tts_model = set_solver_parameters (tts_model, tol);
+tts_model = set_model_solver_parameters (tts_model, tol);
 wks = ...
    [];
 tts_model = set_model_workspace (tts_model, wks);

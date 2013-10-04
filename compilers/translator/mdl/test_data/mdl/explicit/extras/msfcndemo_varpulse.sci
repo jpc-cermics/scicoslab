@@ -296,9 +296,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 msfcndemo_varpulse = subsystem_0 ();
-msfcndemo_varpulse = set_final_time (msfcndemo_varpulse, "20");
+msfcndemo_varpulse = set_model_final_simulation_time (msfcndemo_varpulse, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "VariableStepDiscrete"; "0.4" ];
-msfcndemo_varpulse = set_solver_parameters (msfcndemo_varpulse, tol);
+msfcndemo_varpulse = set_model_solver_parameters (msfcndemo_varpulse, tol);
 wks = ...
    [];
 msfcndemo_varpulse = set_model_workspace (msfcndemo_varpulse, wks);

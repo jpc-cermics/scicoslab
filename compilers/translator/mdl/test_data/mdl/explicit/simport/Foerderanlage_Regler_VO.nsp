@@ -483,9 +483,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Foerderanlage_Regler_VO = subsystem_0 ();
-Foerderanlage_Regler_VO = set_final_time (Foerderanlage_Regler_VO, "200");
+Foerderanlage_Regler_VO = set_model_final_simulation_time (Foerderanlage_Regler_VO, "200");
 tol = [ "auto"; "1e-3"; "auto"; "200"; "0"; "ode45"; "0.01" ];
-Foerderanlage_Regler_VO = set_solver_parameters (Foerderanlage_Regler_VO, tol);
+Foerderanlage_Regler_VO = set_model_solver_parameters (Foerderanlage_Regler_VO, tol);
 wks = ...
    [];
 Foerderanlage_Regler_VO = set_model_workspace (Foerderanlage_Regler_VO, wks);

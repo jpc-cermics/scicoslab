@@ -113,9 +113,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 SimplePendulumBlock = subsystem_0 ();
-SimplePendulumBlock = set_final_time (SimplePendulumBlock, "10.0");
+SimplePendulumBlock = set_model_final_simulation_time (SimplePendulumBlock, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-SimplePendulumBlock = set_solver_parameters (SimplePendulumBlock, tol);
+SimplePendulumBlock = set_model_solver_parameters (SimplePendulumBlock, tol);
 wks = ...
    [];
 SimplePendulumBlock = set_model_workspace (SimplePendulumBlock, wks);

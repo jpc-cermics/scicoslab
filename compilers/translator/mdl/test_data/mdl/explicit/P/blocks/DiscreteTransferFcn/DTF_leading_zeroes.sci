@@ -116,9 +116,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 DTF_leading_zeroes = subsystem_0 ();
-DTF_leading_zeroes = set_final_time (DTF_leading_zeroes, "10.0");
+DTF_leading_zeroes = set_model_final_simulation_time (DTF_leading_zeroes, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-DTF_leading_zeroes = set_solver_parameters (DTF_leading_zeroes, tol);
+DTF_leading_zeroes = set_model_solver_parameters (DTF_leading_zeroes, tol);
 wks = ...
    [];
 DTF_leading_zeroes = set_model_workspace (DTF_leading_zeroes, wks);

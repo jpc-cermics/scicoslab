@@ -2141,9 +2141,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sfcndemo_io_handling = subsystem_0 ();
-sfcndemo_io_handling = set_final_time (sfcndemo_io_handling, "10.0");
+sfcndemo_io_handling = set_model_final_simulation_time (sfcndemo_io_handling, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode3"; "auto" ];
-sfcndemo_io_handling = set_solver_parameters (sfcndemo_io_handling, tol);
+sfcndemo_io_handling = set_model_solver_parameters (sfcndemo_io_handling, tol);
 sfcndemo_io_handling = set_model_preload_fcn (sfcndemo_io_handling, "t=0;u=[1 2 3 4 5 0 0 0 0 0 0 0 0 0 0];");
 wks = ...
    [];

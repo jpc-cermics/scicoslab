@@ -144,9 +144,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 test1 = subsystem_0 ();
-test1 = set_final_time (test1, "1000");
+test1 = set_model_final_simulation_time (test1, "1000");
 tol = [ "auto"; "1e-3"; "auto"; "1000"; "0"; "VariableStepDiscrete"; "auto" ];
-test1 = set_solver_parameters (test1, tol);
+test1 = set_model_solver_parameters (test1, tol);
 test1 = set_model_preload_fcn (test1, "deltat1               = 0.01;\n\nomega              = 10;\nzeta                  = sqrt(2)/2;\nA                      =  [0 1;-omega^2  -2*zeta*omega];\nBSBT               =  [0 0; 0 omega^4];\n\nP1                  = [0.0030    0.4333;  0.4333   86.8229];\n[Phi1, Dummy]     = c2d(A,BSBT,deltat1);\nGamma1            = chol(P1)'';");
 wks = ...
    [];

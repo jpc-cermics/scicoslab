@@ -220,9 +220,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 matrixdemos = subsystem_0 ();
-matrixdemos = set_final_time (matrixdemos, "10.0");
+matrixdemos = set_model_final_simulation_time (matrixdemos, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-matrixdemos = set_solver_parameters (matrixdemos, tol);
+matrixdemos = set_model_solver_parameters (matrixdemos, tol);
 wks = ...
    [];
 matrixdemos = set_model_workspace (matrixdemos, wks);

@@ -359,9 +359,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 state_space_model_alpha = subsystem_0 ();
-state_space_model_alpha = set_final_time (state_space_model_alpha, "10");
+state_space_model_alpha = set_model_final_simulation_time (state_space_model_alpha, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode45"; "auto" ];
-state_space_model_alpha = set_solver_parameters (state_space_model_alpha, tol);
+state_space_model_alpha = set_model_solver_parameters (state_space_model_alpha, tol);
 wks = ...
    [];
 state_space_model_alpha = set_model_workspace (state_space_model_alpha, wks);

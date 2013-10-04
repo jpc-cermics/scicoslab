@@ -158,9 +158,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sfcndemo_mixedm = subsystem_0 ();
-sfcndemo_mixedm = set_final_time (sfcndemo_mixedm, "10.0");
+sfcndemo_mixedm = set_model_final_simulation_time (sfcndemo_mixedm, "10.0");
 tol = [ "1e-6"; "1e-3"; "auto"; "10.0"; "0"; "ode5"; ".1" ];
-sfcndemo_mixedm = set_solver_parameters (sfcndemo_mixedm, tol);
+sfcndemo_mixedm = set_model_solver_parameters (sfcndemo_mixedm, tol);
 wks = ...
    [];
 sfcndemo_mixedm = set_model_workspace (sfcndemo_mixedm, wks);

@@ -545,9 +545,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 BoucWen_simulink = subsystem_0 ();
-BoucWen_simulink = set_final_time (BoucWen_simulink, "10");
+BoucWen_simulink = set_model_final_simulation_time (BoucWen_simulink, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "FixedStepDiscrete"; ".01" ];
-BoucWen_simulink = set_solver_parameters (BoucWen_simulink, tol);
+BoucWen_simulink = set_model_solver_parameters (BoucWen_simulink, tol);
 wks = ...
    [];
 BoucWen_simulink = set_model_workspace (BoucWen_simulink, wks);

@@ -1105,9 +1105,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 fxpdemo_filters = subsystem_0 ();
-fxpdemo_filters = set_final_time (fxpdemo_filters, "1");
+fxpdemo_filters = set_model_final_simulation_time (fxpdemo_filters, "1");
 tol = [ "1e-6"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
-fxpdemo_filters = set_solver_parameters (fxpdemo_filters, tol);
+fxpdemo_filters = set_model_solver_parameters (fxpdemo_filters, tol);
 fxpdemo_filters = set_model_stop_fcn (fxpdemo_filters, "; ");
 fxpdemo_filters = set_model_start_fcn (fxpdemo_filters, "; ");
 fxpdemo_filters = set_model_init_fcn (fxpdemo_filters, "; ");

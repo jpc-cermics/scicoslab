@@ -597,9 +597,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sfcndemo_sfun_multirate = subsystem_0 ();
-sfcndemo_sfun_multirate = set_final_time (sfcndemo_sfun_multirate, "5");
+sfcndemo_sfun_multirate = set_model_final_simulation_time (sfcndemo_sfun_multirate, "5");
 tol = [ "auto"; "1e-3"; "auto"; "5"; "0"; "FixedStepDiscrete"; "auto" ];
-sfcndemo_sfun_multirate = set_solver_parameters (sfcndemo_sfun_multirate, tol);
+sfcndemo_sfun_multirate = set_model_solver_parameters (sfcndemo_sfun_multirate, tol);
 wks = ...
    [];
 sfcndemo_sfun_multirate = set_model_workspace (sfcndemo_sfun_multirate, wks);

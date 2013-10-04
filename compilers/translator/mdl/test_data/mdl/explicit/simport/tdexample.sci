@@ -211,9 +211,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 tdexample = subsystem_0 ();
-tdexample = set_final_time (tdexample, "40");
+tdexample = set_model_final_simulation_time (tdexample, "40");
 tol = [ "auto"; "1e-3"; "auto"; "40"; "0"; "ode45"; "auto" ];
-tdexample = set_solver_parameters (tdexample, tol);
+tdexample = set_model_solver_parameters (tdexample, tol);
 wks = ...
    [];
 tdexample = set_model_workspace (tdexample, wks);

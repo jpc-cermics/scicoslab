@@ -3725,9 +3725,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 GentraL19v5 = subsystem_0 ();
-GentraL19v5 = set_final_time (GentraL19v5, "10");
+GentraL19v5 = set_model_final_simulation_time (GentraL19v5, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode4"; "auto" ];
-GentraL19v5 = set_solver_parameters (GentraL19v5, tol);
+GentraL19v5 = set_model_solver_parameters (GentraL19v5, tol);
 wks = ...
    [];
 GentraL19v5 = set_model_workspace (GentraL19v5, wks);

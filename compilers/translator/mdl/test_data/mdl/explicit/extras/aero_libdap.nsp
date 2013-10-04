@@ -4955,9 +4955,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 aero_libdap = subsystem_0 ();
-aero_libdap = set_final_time (aero_libdap, "10.0");
+aero_libdap = set_model_final_simulation_time (aero_libdap, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-aero_libdap = set_solver_parameters (aero_libdap, tol);
+aero_libdap = set_model_solver_parameters (aero_libdap, tol);
 wks = ...
    [];
 aero_libdap = set_model_workspace (aero_libdap, wks);

@@ -3297,9 +3297,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 BD_FUZZY_EMISSIONS = subsystem_0 ();
-BD_FUZZY_EMISSIONS = set_final_time (BD_FUZZY_EMISSIONS, "max(cyc_mph(:, 1))");
+BD_FUZZY_EMISSIONS = set_model_final_simulation_time (BD_FUZZY_EMISSIONS, "max(cyc_mph(:, 1))");
 tol = [ "1e-3"; "1e-3"; "auto"; "max(cyc_mph(:, 1))"; "0"; "ode1"; "1" ];
-BD_FUZZY_EMISSIONS = set_solver_parameters (BD_FUZZY_EMISSIONS, tol);
+BD_FUZZY_EMISSIONS = set_model_solver_parameters (BD_FUZZY_EMISSIONS, tol);
 wks = ...
    [];
 BD_FUZZY_EMISSIONS = set_model_workspace (BD_FUZZY_EMISSIONS, wks);

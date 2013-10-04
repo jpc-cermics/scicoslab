@@ -821,9 +821,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 delayspr_b = subsystem_0 ();
-delayspr_b = set_final_time (delayspr_b, "2");
+delayspr_b = set_model_final_simulation_time (delayspr_b, "2");
 tol = [ "auto"; "1e-3"; "auto"; "2"; "0"; "ode45"; "auto" ];
-delayspr_b = set_solver_parameters (delayspr_b, tol);
+delayspr_b = set_model_solver_parameters (delayspr_b, tol);
 wks = ...
    [];
 delayspr_b = set_model_workspace (delayspr_b, wks);

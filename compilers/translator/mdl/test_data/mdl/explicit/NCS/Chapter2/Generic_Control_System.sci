@@ -340,9 +340,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Generic_Control_System = subsystem_0 ();
-Generic_Control_System = set_final_time (Generic_Control_System, "10.0");
+Generic_Control_System = set_model_final_simulation_time (Generic_Control_System, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-Generic_Control_System = set_solver_parameters (Generic_Control_System, tol);
+Generic_Control_System = set_model_solver_parameters (Generic_Control_System, tol);
 wks = ...
    [];
 Generic_Control_System = set_model_workspace (Generic_Control_System, wks);

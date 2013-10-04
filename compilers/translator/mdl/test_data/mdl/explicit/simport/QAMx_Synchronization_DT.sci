@@ -7350,9 +7350,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 QAMx_Synchronization_DT = subsystem_0 ();
-QAMx_Synchronization_DT = set_final_time (QAMx_Synchronization_DT, ".2");
+QAMx_Synchronization_DT = set_model_final_simulation_time (QAMx_Synchronization_DT, ".2");
 tol = [ "auto"; "1e-3"; "auto"; ".2"; "0"; "FixedStepDiscrete"; "1 / (10 * D * Fsymbol)" ];
-QAMx_Synchronization_DT = set_solver_parameters (QAMx_Synchronization_DT, tol);
+QAMx_Synchronization_DT = set_model_solver_parameters (QAMx_Synchronization_DT, tol);
 QAMx_Synchronization_DT = set_model_stop_fcn (QAMx_Synchronization_DT, "trun=toc");
 QAMx_Synchronization_DT = set_model_start_fcn (QAMx_Synchronization_DT, "tic");
 QAMx_Synchronization_DT = set_model_preload_fcn (QAMx_Synchronization_DT, "Fsymbol=1e6;\nD=8;  % decimation / interpolation \nFdelay = 5*2;  % rrc filter delay\nAlpha = 0.25*2;  % excess BW\n\n%rrc_coef=rcosine(1,D,''fir/sqrt'',Alpha,Fdelay);\n%rrc_coef=rrc_coef/sum(rrc_coef);\n\nDPS=fdesign.pulseshaping(D,''Square Root Raised Cosine'',''Nsym,Beta'',2*Fdelay,Alpha);\nHd=design(DPS);\nrrc_coef=Hd.Numerator;\n% force DC gain to unity. \nrrc_coef=rrc_coef/sum(rrc_coef);\n\n\nCarrier_Freq = 21.4e6;\nb3 = [1/6 -1/2  1/2 -1/6];\nb2 = [1/2 -1    1/2  0];\nb1 = [1/3  1/2 -1    1/6];\nb0 = [0    1    0    0];\n");

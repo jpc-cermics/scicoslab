@@ -4945,9 +4945,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 simulink_extras = subsystem_0 ();
-simulink_extras = set_final_time (simulink_extras, "10.0");
+simulink_extras = set_model_final_simulation_time (simulink_extras, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-simulink_extras = set_solver_parameters (simulink_extras, tol);
+simulink_extras = set_model_solver_parameters (simulink_extras, tol);
 simulink_extras = set_model_postload_fcn (simulink_extras, "setsysloc simulink_extras");
 wks = ...
    [];

@@ -2264,9 +2264,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 LinMPC = subsystem_0 ();
-LinMPC = set_final_time (LinMPC, "10.0");
+LinMPC = set_model_final_simulation_time (LinMPC, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode5"; "auto" ];
-LinMPC = set_solver_parameters (LinMPC, tol);
+LinMPC = set_model_solver_parameters (LinMPC, tol);
 wks = ...
    [];
 LinMPC = set_model_workspace (LinMPC, wks);

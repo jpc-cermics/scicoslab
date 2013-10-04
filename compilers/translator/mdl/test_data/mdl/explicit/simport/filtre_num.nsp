@@ -1288,9 +1288,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 filtre_num = subsystem_0 ();
-filtre_num = set_final_time (filtre_num, "5");
+filtre_num = set_model_final_simulation_time (filtre_num, "5");
 tol = [ "auto"; "1e-3"; "auto"; "5"; "0"; "ode45"; "auto" ];
-filtre_num = set_solver_parameters (filtre_num, tol);
+filtre_num = set_model_solver_parameters (filtre_num, tol);
 wks = ...
    [];
 filtre_num = set_model_workspace (filtre_num, wks);

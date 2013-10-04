@@ -1329,9 +1329,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 nose_gear = subsystem_0 ();
-nose_gear = set_final_time (nose_gear, "10");
+nose_gear = set_model_final_simulation_time (nose_gear, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "VariableStepDiscrete"; "auto" ];
-nose_gear = set_solver_parameters (nose_gear, tol);
+nose_gear = set_model_solver_parameters (nose_gear, tol);
 wks = ...
    ["PI = 3.14;";
     "WHEEL_DIAMETER = 0.0005588; // Km (22 inches)";

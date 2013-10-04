@@ -327,9 +327,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sfcndemo_barplot = subsystem_0 ();
-sfcndemo_barplot = set_final_time (sfcndemo_barplot, "%inf");
+sfcndemo_barplot = set_model_final_simulation_time (sfcndemo_barplot, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "VariableStepDiscrete"; "auto" ];
-sfcndemo_barplot = set_solver_parameters (sfcndemo_barplot, tol);
+sfcndemo_barplot = set_model_solver_parameters (sfcndemo_barplot, tol);
 wks = ...
    [];
 sfcndemo_barplot = set_model_workspace (sfcndemo_barplot, wks);

@@ -381,9 +381,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 train_class = subsystem_0 ();
-train_class = set_final_time (train_class, "2000");
+train_class = set_model_final_simulation_time (train_class, "2000");
 tol = [ "auto"; "1e-3"; "auto"; "2000"; "0"; "ode45"; "auto" ];
-train_class = set_solver_parameters (train_class, tol);
+train_class = set_model_solver_parameters (train_class, tol);
 wks = ...
    [];
 train_class = set_model_workspace (train_class, wks);

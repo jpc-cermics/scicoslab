@@ -105,9 +105,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 lookup = subsystem_0 ();
-lookup = set_final_time (lookup, "10.0");
+lookup = set_model_final_simulation_time (lookup, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode3"; "auto" ];
-lookup = set_solver_parameters (lookup, tol);
+lookup = set_model_solver_parameters (lookup, tol);
 wks = ...
    [];
 lookup = set_model_workspace (lookup, wks);

@@ -4183,9 +4183,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Chaotic_synchronization_in_coupled_laser = subsystem_0 ();
-Chaotic_synchronization_in_coupled_laser = set_final_time (Chaotic_synchronization_in_coupled_laser, "1e-8");
+Chaotic_synchronization_in_coupled_laser = set_model_final_simulation_time (Chaotic_synchronization_in_coupled_laser, "1e-8");
 tol = [ "auto"; "1e-3"; "auto"; "1e-8"; "0"; "ode45"; "auto" ];
-Chaotic_synchronization_in_coupled_laser = set_solver_parameters (Chaotic_synchronization_in_coupled_laser, tol);
+Chaotic_synchronization_in_coupled_laser = set_model_solver_parameters (Chaotic_synchronization_in_coupled_laser, tol);
 wks = ...
    [];
 Chaotic_synchronization_in_coupled_laser = set_model_workspace (Chaotic_synchronization_in_coupled_laser, wks);

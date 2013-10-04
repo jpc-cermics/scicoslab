@@ -533,9 +533,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 motor_lego_id_discrete = subsystem_0 ();
-motor_lego_id_discrete = set_final_time (motor_lego_id_discrete, "10");
+motor_lego_id_discrete = set_model_final_simulation_time (motor_lego_id_discrete, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode3"; "auto" ];
-motor_lego_id_discrete = set_solver_parameters (motor_lego_id_discrete, tol);
+motor_lego_id_discrete = set_model_solver_parameters (motor_lego_id_discrete, tol);
 wks = ...
    [];
 motor_lego_id_discrete = set_model_workspace (motor_lego_id_discrete, wks);

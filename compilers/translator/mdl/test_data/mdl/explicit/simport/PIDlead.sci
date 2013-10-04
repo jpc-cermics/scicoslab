@@ -495,9 +495,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 PIDlead = subsystem_0 ();
-PIDlead = set_final_time (PIDlead, "5");
+PIDlead = set_model_final_simulation_time (PIDlead, "5");
 tol = [ "auto"; "1e-3"; "auto"; "5"; "0"; "ode45"; "auto" ];
-PIDlead = set_solver_parameters (PIDlead, tol);
+PIDlead = set_model_solver_parameters (PIDlead, tol);
 wks = ...
    [];
 PIDlead = set_model_workspace (PIDlead, wks);

@@ -1544,9 +1544,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 noise_cancel_01 = subsystem_0 ();
-noise_cancel_01 = set_final_time (noise_cancel_01, "15");
+noise_cancel_01 = set_model_final_simulation_time (noise_cancel_01, "15");
 tol = [ "auto"; "1e-3"; "auto"; "15"; "0"; "VariableStepDiscrete"; "auto" ];
-noise_cancel_01 = set_solver_parameters (noise_cancel_01, tol);
+noise_cancel_01 = set_model_solver_parameters (noise_cancel_01, tol);
 noise_cancel_01 = set_model_stop_fcn (noise_cancel_01, "for k = 1:3\n   clear([ ''lms_''  num2str(k,''%02i'') ]);\nend");
 noise_cancel_01 = set_model_postload_fcn (noise_cancel_01, "data = load(''handel.mat'');\nmusic = data.y;\nFs = data.Fs;\nclear data;\n\nON = 1;\nOFF = 0;");
 noise_cancel_01 = set_model_init_fcn (noise_cancel_01, "FrameSize = 16*1024;");

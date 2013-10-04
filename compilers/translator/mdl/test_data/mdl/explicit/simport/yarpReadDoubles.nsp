@@ -154,9 +154,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 yarpReadDoubles = subsystem_0 ();
-yarpReadDoubles = set_final_time (yarpReadDoubles, "%inf");
+yarpReadDoubles = set_model_final_simulation_time (yarpReadDoubles, "%inf");
 tol = [ "1e-6"; "1e-3"; "auto"; "%inf"; "0"; "ode45"; "auto" ];
-yarpReadDoubles = set_solver_parameters (yarpReadDoubles, tol);
+yarpReadDoubles = set_model_solver_parameters (yarpReadDoubles, tol);
 wks = ...
    [];
 yarpReadDoubles = set_model_workspace (yarpReadDoubles, wks);

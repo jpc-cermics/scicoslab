@@ -447,9 +447,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 simpletop = subsystem_0 ();
-simpletop = set_final_time (simpletop, "10.0");
+simpletop = set_model_final_simulation_time (simpletop, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-simpletop = set_solver_parameters (simpletop, tol);
+simpletop = set_model_solver_parameters (simpletop, tol);
 wks = ...
    [];
 simpletop = set_model_workspace (simpletop, wks);

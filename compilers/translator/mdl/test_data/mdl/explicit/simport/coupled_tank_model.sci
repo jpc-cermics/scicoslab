@@ -407,9 +407,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 coupled_tank_model = subsystem_0 ();
-coupled_tank_model = set_final_time (coupled_tank_model, "10.0");
+coupled_tank_model = set_model_final_simulation_time (coupled_tank_model, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-coupled_tank_model = set_solver_parameters (coupled_tank_model, tol);
+coupled_tank_model = set_model_solver_parameters (coupled_tank_model, tol);
 wks = ...
    [];
 coupled_tank_model = set_model_workspace (coupled_tank_model, wks);

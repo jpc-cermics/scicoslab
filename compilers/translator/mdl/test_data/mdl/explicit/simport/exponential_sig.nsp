@@ -105,9 +105,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 exponential_sig = subsystem_0 ();
-exponential_sig = set_final_time (exponential_sig, "1");
+exponential_sig = set_model_final_simulation_time (exponential_sig, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode45"; "auto" ];
-exponential_sig = set_solver_parameters (exponential_sig, tol);
+exponential_sig = set_model_solver_parameters (exponential_sig, tol);
 wks = ...
    [];
 exponential_sig = set_model_workspace (exponential_sig, wks);

@@ -418,9 +418,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 DCPMmotorPWM = subsystem_0 ();
-DCPMmotorPWM = set_final_time (DCPMmotorPWM, "4");
+DCPMmotorPWM = set_model_final_simulation_time (DCPMmotorPWM, "4");
 tol = [ "auto"; "1e-3"; "auto"; "4"; "0"; "ode45"; "auto" ];
-DCPMmotorPWM = set_solver_parameters (DCPMmotorPWM, tol);
+DCPMmotorPWM = set_model_solver_parameters (DCPMmotorPWM, tol);
 wks = ...
    [];
 DCPMmotorPWM = set_model_workspace (DCPMmotorPWM, wks);

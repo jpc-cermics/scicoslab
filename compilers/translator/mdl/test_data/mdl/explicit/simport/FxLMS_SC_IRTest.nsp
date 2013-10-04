@@ -1007,9 +1007,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 FxLMS_SC_IRTest = subsystem_0 ();
-FxLMS_SC_IRTest = set_final_time (FxLMS_SC_IRTest, "2000000");
+FxLMS_SC_IRTest = set_model_final_simulation_time (FxLMS_SC_IRTest, "2000000");
 tol = [ "auto"; "1e-3"; "auto"; "2000000"; "0"; "FixedStepDiscrete"; "auto" ];
-FxLMS_SC_IRTest = set_solver_parameters (FxLMS_SC_IRTest, tol);
+FxLMS_SC_IRTest = set_model_solver_parameters (FxLMS_SC_IRTest, tol);
 FxLMS_SC_IRTest = set_model_postload_fcn (FxLMS_SC_IRTest, "MDL_Init_Script");
 wks = ...
    [];

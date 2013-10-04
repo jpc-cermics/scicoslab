@@ -404,9 +404,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 fc_simplissimo3 = subsystem_0 ();
-fc_simplissimo3 = set_final_time (fc_simplissimo3, "10");
+fc_simplissimo3 = set_model_final_simulation_time (fc_simplissimo3, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "FixedStepDiscrete"; "auto" ];
-fc_simplissimo3 = set_solver_parameters (fc_simplissimo3, tol);
+fc_simplissimo3 = set_model_solver_parameters (fc_simplissimo3, tol);
 wks = ...
    [];
 fc_simplissimo3 = set_model_workspace (fc_simplissimo3, wks);

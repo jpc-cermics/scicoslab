@@ -1116,9 +1116,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 BP_example = subsystem_0 ();
-BP_example = set_final_time (BP_example, "250");
+BP_example = set_model_final_simulation_time (BP_example, "250");
 tol = [ "1e-6"; "1e-6"; "auto"; "250"; "0"; "ode45"; ".01" ];
-BP_example = set_solver_parameters (BP_example, tol);
+BP_example = set_model_solver_parameters (BP_example, tol);
 BP_example = set_model_preload_fcn (BP_example, "[D,SigD,h,Sigh] = eval([bdroot,''Params'']); % Pendulum Parameters\nload([bdroot,''TestObjParams.mat'']); % Test object parameters [m,I,C,KD,Th0,ThBias]\nload([bdroot,''Data.mat'']); % experimental data");
 wks = ...
    [];

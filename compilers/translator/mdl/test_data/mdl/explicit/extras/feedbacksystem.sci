@@ -242,9 +242,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 feedbacksystem = subsystem_0 ();
-feedbacksystem = set_final_time (feedbacksystem, "10.0");
+feedbacksystem = set_model_final_simulation_time (feedbacksystem, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode5"; "auto" ];
-feedbacksystem = set_solver_parameters (feedbacksystem, tol);
+feedbacksystem = set_model_solver_parameters (feedbacksystem, tol);
 wks = ...
    [];
 feedbacksystem = set_model_workspace (feedbacksystem, wks);

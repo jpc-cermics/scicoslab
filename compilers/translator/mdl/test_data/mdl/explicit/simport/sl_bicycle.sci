@@ -175,9 +175,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sl_bicycle = subsystem_0 ();
-sl_bicycle = set_final_time (sl_bicycle, "10.0");
+sl_bicycle = set_model_final_simulation_time (sl_bicycle, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-sl_bicycle = set_solver_parameters (sl_bicycle, tol);
+sl_bicycle = set_model_solver_parameters (sl_bicycle, tol);
 wks = ...
    [];
 sl_bicycle = set_model_workspace (sl_bicycle, wks);

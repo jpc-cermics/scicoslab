@@ -514,9 +514,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 SysUpr = subsystem_0 ();
-SysUpr = set_final_time (SysUpr, "250.0");
+SysUpr = set_model_final_simulation_time (SysUpr, "250.0");
 tol = [ "auto"; "1e-3"; "auto"; "250.0"; "0"; "ode45"; "auto" ];
-SysUpr = set_solver_parameters (SysUpr, tol);
+SysUpr = set_model_solver_parameters (SysUpr, tol);
 wks = ...
    [];
 SysUpr = set_model_workspace (SysUpr, wks);

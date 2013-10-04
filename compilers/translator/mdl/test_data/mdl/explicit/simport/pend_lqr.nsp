@@ -942,9 +942,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 pend_lqr = subsystem_0 ();
-pend_lqr = set_final_time (pend_lqr, "time");
+pend_lqr = set_model_final_simulation_time (pend_lqr, "time");
 tol = [ "auto"; "1e-3"; "auto"; "time"; "0"; "ode45"; "auto" ];
-pend_lqr = set_solver_parameters (pend_lqr, tol);
+pend_lqr = set_model_solver_parameters (pend_lqr, tol);
 wks = ...
    [];
 pend_lqr = set_model_workspace (pend_lqr, wks);

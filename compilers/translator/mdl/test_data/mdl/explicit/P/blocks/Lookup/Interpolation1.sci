@@ -188,9 +188,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Interpolation1 = subsystem_0 ();
-Interpolation1 = set_final_time (Interpolation1, "10.0");
+Interpolation1 = set_model_final_simulation_time (Interpolation1, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-Interpolation1 = set_solver_parameters (Interpolation1, tol);
+Interpolation1 = set_model_solver_parameters (Interpolation1, tol);
 wks = ...
    [];
 Interpolation1 = set_model_workspace (Interpolation1, wks);

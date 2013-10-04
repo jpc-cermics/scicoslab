@@ -383,9 +383,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 model_3rdorder_PID = subsystem_0 ();
-model_3rdorder_PID = set_final_time (model_3rdorder_PID, "100");
+model_3rdorder_PID = set_model_final_simulation_time (model_3rdorder_PID, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode113"; "auto" ];
-model_3rdorder_PID = set_solver_parameters (model_3rdorder_PID, tol);
+model_3rdorder_PID = set_model_solver_parameters (model_3rdorder_PID, tol);
 wks = ...
    [];
 model_3rdorder_PID = set_model_workspace (model_3rdorder_PID, wks);

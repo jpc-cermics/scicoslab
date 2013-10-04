@@ -2227,9 +2227,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 trigger_triangular_pulse = subsystem_0 ();
-trigger_triangular_pulse = set_final_time (trigger_triangular_pulse, "10.0");
+trigger_triangular_pulse = set_model_final_simulation_time (trigger_triangular_pulse, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-trigger_triangular_pulse = set_solver_parameters (trigger_triangular_pulse, tol);
+trigger_triangular_pulse = set_model_solver_parameters (trigger_triangular_pulse, tol);
 wks = ...
    [];
 trigger_triangular_pulse = set_model_workspace (trigger_triangular_pulse, wks);

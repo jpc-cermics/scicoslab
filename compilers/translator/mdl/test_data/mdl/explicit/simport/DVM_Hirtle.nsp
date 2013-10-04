@@ -954,9 +954,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 DVM_Hirtle = subsystem_0 ();
-DVM_Hirtle = set_final_time (DVM_Hirtle, "5");
+DVM_Hirtle = set_model_final_simulation_time (DVM_Hirtle, "5");
 tol = [ "auto"; "1e-3"; "auto"; "5"; "0"; "ode45"; "auto" ];
-DVM_Hirtle = set_solver_parameters (DVM_Hirtle, tol);
+DVM_Hirtle = set_model_solver_parameters (DVM_Hirtle, tol);
 wks = ...
    [];
 DVM_Hirtle = set_model_workspace (DVM_Hirtle, wks);

@@ -308,9 +308,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 suspension = subsystem_0 ();
-suspension = set_final_time (suspension, "10.0");
+suspension = set_model_final_simulation_time (suspension, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "0.01" ];
-suspension = set_solver_parameters (suspension, tol);
+suspension = set_model_solver_parameters (suspension, tol);
 wks = ...
    [];
 suspension = set_model_workspace (suspension, wks);

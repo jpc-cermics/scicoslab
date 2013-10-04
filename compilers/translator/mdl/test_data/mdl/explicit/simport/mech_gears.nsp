@@ -884,9 +884,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 mech_gears = subsystem_0 ();
-mech_gears = set_final_time (mech_gears, "100.0");
+mech_gears = set_model_final_simulation_time (mech_gears, "100.0");
 tol = [ "1e-3"; "1e-3"; "auto"; "100.0"; "0"; "ode45"; "auto" ];
-mech_gears = set_solver_parameters (mech_gears, tol);
+mech_gears = set_model_solver_parameters (mech_gears, tol);
 wks = ...
    [];
 mech_gears = set_model_workspace (mech_gears, wks);

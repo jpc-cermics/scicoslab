@@ -484,9 +484,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_antiwindupfeedforward = subsystem_0 ();
-sldemo_antiwindupfeedforward = set_final_time (sldemo_antiwindupfeedforward, "200");
+sldemo_antiwindupfeedforward = set_model_final_simulation_time (sldemo_antiwindupfeedforward, "200");
 tol = [ "auto"; "1e-5"; "auto"; "200"; "0"; "ode45"; "auto" ];
-sldemo_antiwindupfeedforward = set_solver_parameters (sldemo_antiwindupfeedforward, tol);
+sldemo_antiwindupfeedforward = set_model_solver_parameters (sldemo_antiwindupfeedforward, tol);
 wks = ...
    [];
 sldemo_antiwindupfeedforward = set_model_workspace (sldemo_antiwindupfeedforward, wks);

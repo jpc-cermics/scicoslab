@@ -453,9 +453,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 BitwiseOperatorBitMask = subsystem_0 ();
-BitwiseOperatorBitMask = set_final_time (BitwiseOperatorBitMask, "10.0");
+BitwiseOperatorBitMask = set_model_final_simulation_time (BitwiseOperatorBitMask, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-BitwiseOperatorBitMask = set_solver_parameters (BitwiseOperatorBitMask, tol);
+BitwiseOperatorBitMask = set_model_solver_parameters (BitwiseOperatorBitMask, tol);
 wks = ...
    [];
 BitwiseOperatorBitMask = set_model_workspace (BitwiseOperatorBitMask, wks);

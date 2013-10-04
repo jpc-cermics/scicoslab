@@ -112,9 +112,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 znbb = subsystem_0 ();
-znbb = set_final_time (znbb, "20");
+znbb = set_model_final_simulation_time (znbb, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "ode45"; "0.05" ];
-znbb = set_solver_parameters (znbb, tol);
+znbb = set_model_solver_parameters (znbb, tol);
 wks = ...
    [];
 znbb = set_model_workspace (znbb, wks);

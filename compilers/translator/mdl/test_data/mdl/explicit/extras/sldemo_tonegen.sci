@@ -431,9 +431,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_tonegen = subsystem_0 ();
-sldemo_tonegen = set_final_time (sldemo_tonegen, "30");
+sldemo_tonegen = set_model_final_simulation_time (sldemo_tonegen, "30");
 tol = [ "auto"; "1e-3"; "auto"; "30"; "0"; "FixedStepDiscrete"; "auto" ];
-sldemo_tonegen = set_solver_parameters (sldemo_tonegen, tol);
+sldemo_tonegen = set_model_solver_parameters (sldemo_tonegen, tol);
 sldemo_tonegen = set_model_stop_fcn (sldemo_tonegen, "if exist(''tonegenOut'')\n  tonegen_ploth = figure;\n  subplot(3,1,1), plot(tonegenOut.time, tonegenOut.signals(1).values); grid\n  title(''Difference between direct look-up and reference signal'');\n  subplot(3,1,2), plot(tonegenOut.time, tonegenOut.signals(2).values); grid\n  title(''Difference between interpolated look-up and reference signal'');\n  subplot(3,1,3), plot(tonegenOut.time, tonegenOut.signals(3).values); grid\n  title(''Difference between CORDIC sine and reference signal'');\nend\n");
 sldemo_tonegen = set_model_start_fcn (sldemo_tonegen, "if exist(''tonegen_ploth'')\n  if ishghandle(tonegen_ploth,''figure''), close(tonegen_ploth); end\n  clear tonegen_ploth\nend\n");
 wks = ...

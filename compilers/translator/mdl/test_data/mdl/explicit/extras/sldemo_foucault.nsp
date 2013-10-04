@@ -328,9 +328,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_foucault = subsystem_0 ();
-sldemo_foucault = set_final_time (sldemo_foucault, "3600");
+sldemo_foucault = set_model_final_simulation_time (sldemo_foucault, "3600");
 tol = [ "auto"; "1e-5"; "auto"; "3600"; "0"; "ode23t"; "auto" ];
-sldemo_foucault = set_solver_parameters (sldemo_foucault, tol);
+sldemo_foucault = set_model_solver_parameters (sldemo_foucault, tol);
 sldemo_foucault = set_model_init_fcn (sldemo_foucault, "sldemo_foucault_data;");
 wks = ...
    [];

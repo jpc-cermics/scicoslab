@@ -3168,9 +3168,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 fxpdemo_probe = subsystem_0 ();
-fxpdemo_probe = set_final_time (fxpdemo_probe, "10.0");
+fxpdemo_probe = set_model_final_simulation_time (fxpdemo_probe, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-fxpdemo_probe = set_solver_parameters (fxpdemo_probe, tol);
+fxpdemo_probe = set_model_solver_parameters (fxpdemo_probe, tol);
 wks = ...
    [];
 fxpdemo_probe = set_model_workspace (fxpdemo_probe, wks);

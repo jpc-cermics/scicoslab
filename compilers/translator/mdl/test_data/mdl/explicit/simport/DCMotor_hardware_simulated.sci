@@ -1294,9 +1294,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 DCMotor_hardware_simulated = subsystem_0 ();
-DCMotor_hardware_simulated = set_final_time (DCMotor_hardware_simulated, "%inf");
+DCMotor_hardware_simulated = set_model_final_simulation_time (DCMotor_hardware_simulated, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode3"; "auto" ];
-DCMotor_hardware_simulated = set_solver_parameters (DCMotor_hardware_simulated, tol);
+DCMotor_hardware_simulated = set_model_solver_parameters (DCMotor_hardware_simulated, tol);
 wks = ...
    [];
 DCMotor_hardware_simulated = set_model_workspace (DCMotor_hardware_simulated, wks);

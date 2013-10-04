@@ -7088,9 +7088,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 ABSController = subsystem_0 ();
-ABSController = set_final_time (ABSController, "999999");
+ABSController = set_model_final_simulation_time (ABSController, "999999");
 tol = [ "1e-6"; "1e-3"; "auto"; "999999"; "0"; "ode5"; "auto" ];
-ABSController = set_solver_parameters (ABSController, tol);
+ABSController = set_model_solver_parameters (ABSController, tol);
 wks = ...
    [];
 ABSController = set_model_workspace (ABSController, wks);

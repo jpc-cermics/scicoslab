@@ -310,9 +310,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 msfcndemo_multirate = subsystem_0 ();
-msfcndemo_multirate = set_final_time (msfcndemo_multirate, "25");
+msfcndemo_multirate = set_model_final_simulation_time (msfcndemo_multirate, "25");
 tol = [ "auto"; "1e-3"; "auto"; "25"; "0"; "ode4"; "auto" ];
-msfcndemo_multirate = set_solver_parameters (msfcndemo_multirate, tol);
+msfcndemo_multirate = set_model_solver_parameters (msfcndemo_multirate, tol);
 wks = ...
    [];
 msfcndemo_multirate = set_model_workspace (msfcndemo_multirate, wks);

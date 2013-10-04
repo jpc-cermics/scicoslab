@@ -630,9 +630,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_lct_lut = subsystem_0 ();
-sldemo_lct_lut = set_final_time (sldemo_lct_lut, "20");
+sldemo_lct_lut = set_model_final_simulation_time (sldemo_lct_lut, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "FixedStepDiscrete"; "auto" ];
-sldemo_lct_lut = set_solver_parameters (sldemo_lct_lut, tol);
+sldemo_lct_lut = set_model_solver_parameters (sldemo_lct_lut, tol);
 sldemo_lct_lut = set_model_preload_fcn (sldemo_lct_lut, "LUT3D = single(reshape([1:4*5*6], [4 5 6]));\nLUT4D = single(reshape([1:4*5*6*2], [4 5 6 2]));");
 wks = ...
    [];

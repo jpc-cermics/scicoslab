@@ -1476,9 +1476,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 PartI = subsystem_0 ();
-PartI = set_final_time (PartI, "40");
+PartI = set_model_final_simulation_time (PartI, "40");
 tol = [ "auto"; "1e-3"; "auto"; "40"; "0"; "ode45"; "auto" ];
-PartI = set_solver_parameters (PartI, tol);
+PartI = set_model_solver_parameters (PartI, tol);
 wks = ...
    [" //**********************************************************";
     " //";

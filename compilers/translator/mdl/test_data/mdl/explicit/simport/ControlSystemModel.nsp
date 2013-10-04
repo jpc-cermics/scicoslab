@@ -3280,9 +3280,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 infusion_pump_v7 = subsystem_0 ();
-infusion_pump_v7 = set_final_time (infusion_pump_v7, "60");
+infusion_pump_v7 = set_model_final_simulation_time (infusion_pump_v7, "60");
 tol = [ "auto"; "1e-3"; "auto"; "60"; "0"; "ode45"; "auto" ];
-infusion_pump_v7 = set_solver_parameters (infusion_pump_v7, tol);
+infusion_pump_v7 = set_model_solver_parameters (infusion_pump_v7, tol);
 wks = ...
    [];
 infusion_pump_v7 = set_model_workspace (infusion_pump_v7, wks);

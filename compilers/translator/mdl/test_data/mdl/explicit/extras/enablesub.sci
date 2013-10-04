@@ -563,9 +563,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 enablesub = subsystem_0 ();
-enablesub = set_final_time (enablesub, "10.0");
+enablesub = set_model_final_simulation_time (enablesub, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "VariableStepDiscrete"; "auto" ];
-enablesub = set_solver_parameters (enablesub, tol);
+enablesub = set_model_solver_parameters (enablesub, tol);
 wks = ...
    [];
 enablesub = set_model_workspace (enablesub, wks);

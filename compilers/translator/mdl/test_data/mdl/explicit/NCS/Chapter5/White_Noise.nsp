@@ -603,9 +603,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 White_Noise = subsystem_0 ();
-White_Noise = set_final_time (White_Noise, "10");
+White_Noise = set_model_final_simulation_time (White_Noise, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode3"; "auto" ];
-White_Noise = set_solver_parameters (White_Noise, tol);
+White_Noise = set_model_solver_parameters (White_Noise, tol);
 White_Noise = set_model_preload_fcn (White_Noise, "samptime = 0.005;\nomega     = 10;\nzeta         = sqrt(2)/2;\n");
 wks = ...
    [];

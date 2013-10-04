@@ -1332,9 +1332,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 FlexBoard_Blinking_Led = subsystem_0 ();
-FlexBoard_Blinking_Led = set_final_time (FlexBoard_Blinking_Led, "10.0");
+FlexBoard_Blinking_Led = set_model_final_simulation_time (FlexBoard_Blinking_Led, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-FlexBoard_Blinking_Led = set_solver_parameters (FlexBoard_Blinking_Led, tol);
+FlexBoard_Blinking_Led = set_model_solver_parameters (FlexBoard_Blinking_Led, tol);
 wks = ...
    [];
 FlexBoard_Blinking_Led = set_model_workspace (FlexBoard_Blinking_Led, wks);

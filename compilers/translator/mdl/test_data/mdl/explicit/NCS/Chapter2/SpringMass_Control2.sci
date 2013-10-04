@@ -335,9 +335,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 SpringMass_Control2 = subsystem_0 ();
-SpringMass_Control2 = set_final_time (SpringMass_Control2, "30");
+SpringMass_Control2 = set_model_final_simulation_time (SpringMass_Control2, "30");
 tol = [ "auto"; "1e-3"; "auto"; "30"; "0"; "ode45"; "0.1" ];
-SpringMass_Control2 = set_solver_parameters (SpringMass_Control2, tol);
+SpringMass_Control2 = set_model_solver_parameters (SpringMass_Control2, tol);
 SpringMass_Control2 = set_model_preload_fcn (SpringMass_Control2, "K = 20;\nD = 2;\nM = 10;\nGain = 0;");
 wks = ...
    [];

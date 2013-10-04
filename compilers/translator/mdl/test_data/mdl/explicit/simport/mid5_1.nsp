@@ -533,9 +533,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 mid5_1 = subsystem_0 ();
-mid5_1 = set_final_time (mid5_1, "10.0");
+mid5_1 = set_model_final_simulation_time (mid5_1, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-mid5_1 = set_solver_parameters (mid5_1, tol);
+mid5_1 = set_model_solver_parameters (mid5_1, tol);
 wks = ...
    [];
 mid5_1 = set_model_workspace (mid5_1, wks);

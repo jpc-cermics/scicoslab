@@ -187,9 +187,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 ForSystem_simple = subsystem_0 ();
-ForSystem_simple = set_final_time (ForSystem_simple, "2");
+ForSystem_simple = set_model_final_simulation_time (ForSystem_simple, "2");
 tol = [ "auto"; "1e-3"; "auto"; "2"; "0"; "FixedStepDiscrete"; "auto" ];
-ForSystem_simple = set_solver_parameters (ForSystem_simple, tol);
+ForSystem_simple = set_model_solver_parameters (ForSystem_simple, tol);
 wks = ...
    [];
 ForSystem_simple = set_model_workspace (ForSystem_simple, wks);

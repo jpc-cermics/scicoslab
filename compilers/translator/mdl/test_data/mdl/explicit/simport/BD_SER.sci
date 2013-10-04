@@ -1903,9 +1903,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 BD_SER = subsystem_0 ();
-BD_SER = set_final_time (BD_SER, "max(cyc_mph(:, 1))");
+BD_SER = set_model_final_simulation_time (BD_SER, "max(cyc_mph(:, 1))");
 tol = [ "1e-3"; "1e-3"; "auto"; "max(cyc_mph(:, 1))"; "0"; "ode1"; "1" ];
-BD_SER = set_solver_parameters (BD_SER, tol);
+BD_SER = set_model_solver_parameters (BD_SER, tol);
 wks = ...
    [];
 BD_SER = set_model_workspace (BD_SER, wks);

@@ -17022,9 +17022,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 fixpt_megmalib = subsystem_0 ();
-fixpt_megmalib = set_final_time (fixpt_megmalib, "10.0");
+fixpt_megmalib = set_model_final_simulation_time (fixpt_megmalib, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-fixpt_megmalib = set_solver_parameters (fixpt_megmalib, tol);
+fixpt_megmalib = set_model_solver_parameters (fixpt_megmalib, tol);
 wks = ...
    [];
 fixpt_megmalib = set_model_workspace (fixpt_megmalib, wks);

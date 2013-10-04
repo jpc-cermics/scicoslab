@@ -363,9 +363,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 doublepend = subsystem_0 ();
-doublepend = set_final_time (doublepend, "20");
+doublepend = set_model_final_simulation_time (doublepend, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "ode45"; "0.001" ];
-doublepend = set_solver_parameters (doublepend, tol);
+doublepend = set_model_solver_parameters (doublepend, tol);
 wks = ...
    [];
 doublepend = set_model_workspace (doublepend, wks);

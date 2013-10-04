@@ -1790,9 +1790,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 pH_plant = subsystem_0 ();
-pH_plant = set_final_time (pH_plant, "4000");
+pH_plant = set_model_final_simulation_time (pH_plant, "4000");
 tol = [ "auto"; "1e-5"; "auto"; "4000"; "0"; "ode45"; "0.1" ];
-pH_plant = set_solver_parameters (pH_plant, tol);
+pH_plant = set_model_solver_parameters (pH_plant, tol);
 wks = ...
    [];
 pH_plant = set_model_workspace (pH_plant, wks);

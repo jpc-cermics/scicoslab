@@ -763,9 +763,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 JWoodLab9Model = subsystem_0 ();
-JWoodLab9Model = set_final_time (JWoodLab9Model, ".5");
+JWoodLab9Model = set_model_final_simulation_time (JWoodLab9Model, ".5");
 tol = [ "auto"; "1e-3"; "auto"; ".5"; "0"; "ode45"; "auto" ];
-JWoodLab9Model = set_solver_parameters (JWoodLab9Model, tol);
+JWoodLab9Model = set_model_solver_parameters (JWoodLab9Model, tol);
 wks = ...
    [];
 JWoodLab9Model = set_model_workspace (JWoodLab9Model, wks);

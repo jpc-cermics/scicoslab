@@ -977,9 +977,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 macromodel_basic = subsystem_0 ();
-macromodel_basic = set_final_time (macromodel_basic, "10.0");
+macromodel_basic = set_model_final_simulation_time (macromodel_basic, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-macromodel_basic = set_solver_parameters (macromodel_basic, tol);
+macromodel_basic = set_model_solver_parameters (macromodel_basic, tol);
 wks = ...
    [];
 macromodel_basic = set_model_workspace (macromodel_basic, wks);

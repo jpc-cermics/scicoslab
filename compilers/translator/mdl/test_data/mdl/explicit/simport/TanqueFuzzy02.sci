@@ -1174,9 +1174,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 TanqueFuzzy02 = subsystem_0 ();
-TanqueFuzzy02 = set_final_time (TanqueFuzzy02, "10000");
+TanqueFuzzy02 = set_model_final_simulation_time (TanqueFuzzy02, "10000");
 tol = [ "1e-3"; "1e-3"; "auto"; "10000"; "0"; "ode45"; "10" ];
-TanqueFuzzy02 = set_solver_parameters (TanqueFuzzy02, tol);
+TanqueFuzzy02 = set_model_solver_parameters (TanqueFuzzy02, tol);
 wks = ...
    [];
 TanqueFuzzy02 = set_model_workspace (TanqueFuzzy02, wks);

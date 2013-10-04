@@ -543,9 +543,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 VirtualSystemGotoFrom2 = subsystem_0 ();
-VirtualSystemGotoFrom2 = set_final_time (VirtualSystemGotoFrom2, "5");
+VirtualSystemGotoFrom2 = set_model_final_simulation_time (VirtualSystemGotoFrom2, "5");
 tol = [ "auto"; "1e-3"; "auto"; "5"; "0"; "FixedStepDiscrete"; "auto" ];
-VirtualSystemGotoFrom2 = set_solver_parameters (VirtualSystemGotoFrom2, tol);
+VirtualSystemGotoFrom2 = set_model_solver_parameters (VirtualSystemGotoFrom2, tol);
 wks = ...
    [];
 VirtualSystemGotoFrom2 = set_model_workspace (VirtualSystemGotoFrom2, wks);

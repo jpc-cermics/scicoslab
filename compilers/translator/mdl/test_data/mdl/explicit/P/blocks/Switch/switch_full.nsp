@@ -947,9 +947,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 switch_full = subsystem_0 ();
-switch_full = set_final_time (switch_full, "10.0");
+switch_full = set_model_final_simulation_time (switch_full, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-switch_full = set_solver_parameters (switch_full, tol);
+switch_full = set_model_solver_parameters (switch_full, tol);
 wks = ...
    [];
 switch_full = set_model_workspace (switch_full, wks);

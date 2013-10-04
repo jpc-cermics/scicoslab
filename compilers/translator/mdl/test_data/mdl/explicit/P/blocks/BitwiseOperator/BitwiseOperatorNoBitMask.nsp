@@ -649,9 +649,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 BitwiseOperatorNoBitMask = subsystem_0 ();
-BitwiseOperatorNoBitMask = set_final_time (BitwiseOperatorNoBitMask, "10.0");
+BitwiseOperatorNoBitMask = set_model_final_simulation_time (BitwiseOperatorNoBitMask, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-BitwiseOperatorNoBitMask = set_solver_parameters (BitwiseOperatorNoBitMask, tol);
+BitwiseOperatorNoBitMask = set_model_solver_parameters (BitwiseOperatorNoBitMask, tol);
 wks = ...
    [];
 BitwiseOperatorNoBitMask = set_model_workspace (BitwiseOperatorNoBitMask, wks);

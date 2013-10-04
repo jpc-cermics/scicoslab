@@ -1577,9 +1577,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 modelo = subsystem_0 ();
-modelo = set_final_time (modelo, "20");
+modelo = set_model_final_simulation_time (modelo, "20");
 tol = [ "auto"; "1e-6"; "auto"; "20"; "0"; "ode45"; "auto" ];
-modelo = set_solver_parameters (modelo, tol);
+modelo = set_model_solver_parameters (modelo, tol);
 wks = ...
    [];
 modelo = set_model_workspace (modelo, wks);

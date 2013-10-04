@@ -569,9 +569,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_ifsub = subsystem_0 ();
-sldemo_ifsub = set_final_time (sldemo_ifsub, "10.0");
+sldemo_ifsub = set_model_final_simulation_time (sldemo_ifsub, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "VariableStepDiscrete"; "auto" ];
-sldemo_ifsub = set_solver_parameters (sldemo_ifsub, tol);
+sldemo_ifsub = set_model_solver_parameters (sldemo_ifsub, tol);
 sldemo_ifsub = set_model_start_fcn (sldemo_ifsub, "set_param(''sldemo_ifsub/Scope'',''Open'',''on'');");
 wks = ...
    [];

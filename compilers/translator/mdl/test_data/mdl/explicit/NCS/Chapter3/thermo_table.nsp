@@ -558,9 +558,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 thermo_table = subsystem_0 ();
-thermo_table = set_final_time (thermo_table, "2 * 24 * 60 * 60");
+thermo_table = set_model_final_simulation_time (thermo_table, "2 * 24 * 60 * 60");
 tol = [ "1e-6"; "1e-3"; "auto"; "2 * 24 * 60 * 60"; "0"; "ode45"; "auto" ];
-thermo_table = set_solver_parameters (thermo_table, tol);
+thermo_table = set_model_solver_parameters (thermo_table, tol);
 thermo_table = set_model_preload_fcn (thermo_table, "thermdat\ntime=[0:.25:48]*3600;");
 wks = ...
    [];

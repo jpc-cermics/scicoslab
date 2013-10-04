@@ -607,9 +607,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_hydrod = subsystem_0 ();
-sldemo_hydrod = set_final_time (sldemo_hydrod, "0.1");
+sldemo_hydrod = set_model_final_simulation_time (sldemo_hydrod, "0.1");
 tol = [ "1e-6"; "1e-3"; "auto"; "0.1"; "0"; "ode45"; "auto" ];
-sldemo_hydrod = set_solver_parameters (sldemo_hydrod, tol);
+sldemo_hydrod = set_model_solver_parameters (sldemo_hydrod, tol);
 wks = ...
    [" // Load the initial conditions and initialization data";
     " // Using the same MAT file as ";

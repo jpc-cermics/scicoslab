@@ -170,9 +170,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 ModelloRobotCartesiano_mdl = subsystem_0 ();
-ModelloRobotCartesiano_mdl = set_final_time (ModelloRobotCartesiano_mdl, "Tf");
+ModelloRobotCartesiano_mdl = set_model_final_simulation_time (ModelloRobotCartesiano_mdl, "Tf");
 tol = [ "auto"; "1e-3"; "auto"; "Tf"; "0"; "ode3"; "auto" ];
-ModelloRobotCartesiano_mdl = set_solver_parameters (ModelloRobotCartesiano_mdl, tol);
+ModelloRobotCartesiano_mdl = set_model_solver_parameters (ModelloRobotCartesiano_mdl, tol);
 wks = ...
    [];
 ModelloRobotCartesiano_mdl = set_model_workspace (ModelloRobotCartesiano_mdl, wks);

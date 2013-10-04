@@ -597,9 +597,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 motorcl = subsystem_0 ();
-motorcl = set_final_time (motorcl, ".05");
+motorcl = set_model_final_simulation_time (motorcl, ".05");
 tol = [ "1e-6"; "1e-3"; "auto"; ".05"; "0"; "ode15s"; "auto" ];
-motorcl = set_solver_parameters (motorcl, tol);
+motorcl = set_model_solver_parameters (motorcl, tol);
 wks = ...
    [];
 motorcl = set_model_workspace (motorcl, wks);

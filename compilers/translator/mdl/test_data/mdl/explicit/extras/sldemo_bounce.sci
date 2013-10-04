@@ -327,9 +327,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_bounce = subsystem_0 ();
-sldemo_bounce = set_final_time (sldemo_bounce, "25");
+sldemo_bounce = set_model_final_simulation_time (sldemo_bounce, "25");
 tol = [ "1E-6"; "1e-3"; "auto"; "25"; "0"; "ode23"; "0.01" ];
-sldemo_bounce = set_solver_parameters (sldemo_bounce, tol);
+sldemo_bounce = set_model_solver_parameters (sldemo_bounce, tol);
 wks = ...
    [];
 sldemo_bounce = set_model_workspace (sldemo_bounce, wks);

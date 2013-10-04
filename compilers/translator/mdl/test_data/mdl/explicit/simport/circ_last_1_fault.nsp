@@ -1542,9 +1542,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 circ_last_1_fault = subsystem_0 ();
-circ_last_1_fault = set_final_time (circ_last_1_fault, "500e-3");
+circ_last_1_fault = set_model_final_simulation_time (circ_last_1_fault, "500e-3");
 tol = [ "auto"; "auto"; "auto"; "500e-3"; "0"; "ode23s"; "auto" ];
-circ_last_1_fault = set_solver_parameters (circ_last_1_fault, tol);
+circ_last_1_fault = set_model_solver_parameters (circ_last_1_fault, tol);
 circ_last_1_fault = set_model_init_fcn (circ_last_1_fault, "1");
 wks = ...
    [];

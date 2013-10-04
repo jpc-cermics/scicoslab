@@ -4869,9 +4869,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 s24 = subsystem_0 ();
-s24 = set_final_time (s24, "20");
+s24 = set_model_final_simulation_time (s24, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "ode45"; "0.002" ];
-s24 = set_solver_parameters (s24, tol);
+s24 = set_model_solver_parameters (s24, tol);
 wks = ...
    [" //**********************************************************";
     " //";

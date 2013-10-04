@@ -797,50 +797,71 @@ let file_contents fname =
   Path.with_explicit_in_file efname string_of_ic
 ;;
 
-let add_companion_file ws =
+let add_companion_file model_ident code =
   match Configuration.get_companion_source_file_option () with
-  | None -> ws
+  | None -> code
   | Some fname ->
-    Deep_code_workspace {
-      workspace_data_source = None;
-      workspace_code_source =
-        Code_source_string (file_contents fname);
-    } :: ws
+    let instrs = file_contents fname in
+    Set_model_prelude (model_ident, instrs) :: code
+;;
 
-and add_init_fcn model_ident bindings ws =
+let add_model_prelude = add_companion_file
+
+and add_init_fcn model_ident bindings code =
   let ifi = "InitFcn" in
-  if not (Hashtbl.mem bindings ifi) then ws else
-  let code =
+  if not (Hashtbl.mem bindings ifi) then code else
+  let instrs =
     host_string_of_deep_value (Hashtbl.find bindings ifi) in
-  Set_model_init_fcn (model_ident, code) :: ws
+  Set_model_init_fcn (model_ident, instrs) :: code
 
-and add_preload_fcn model_ident bindings ws =
+and add_close_fcn model_ident bindings code =
+  let ifi = "CloseFcn" in
+  if not (Hashtbl.mem bindings ifi) then code else
+  let instrs =
+    host_string_of_deep_value (Hashtbl.find bindings ifi) in
+  Set_model_close_fcn (model_ident, instrs) :: code
+
+and add_preload_fcn model_ident bindings code =
   let ifi = "PreLoadFcn" in
-  if not (Hashtbl.mem bindings ifi) then ws else
-  let code =
+  if not (Hashtbl.mem bindings ifi) then code else
+  let instrs =
     host_string_of_deep_value (Hashtbl.find bindings ifi) in
-  Set_model_preload_fcn (model_ident, code) :: ws
+  Set_model_preload_fcn (model_ident, instrs) :: code
 
-and add_postload_fcn model_ident bindings ws =
+and add_postload_fcn model_ident bindings code =
   let ifi = "PostLoadFcn" in
-  if not (Hashtbl.mem bindings ifi) then ws else
-  let code =
+  if not (Hashtbl.mem bindings ifi) then code else
+  let instrs =
     host_string_of_deep_value (Hashtbl.find bindings ifi) in
-  Set_model_postload_fcn (model_ident, code) :: ws
+  Set_model_postload_fcn (model_ident, instrs) :: code
 
-and add_start_fcn model_ident bindings ws =
+and add_presave_fcn model_ident bindings code =
+  let ifi = "PreSaveFcn" in
+  if not (Hashtbl.mem bindings ifi) then code else
+  let instrs =
+    host_string_of_deep_value (Hashtbl.find bindings ifi) in
+  Set_model_presave_fcn (model_ident, instrs) :: code
+
+and add_postsave_fcn model_ident bindings code =
+  let ifi = "PostSaveFcn" in
+  if not (Hashtbl.mem bindings ifi) then code else
+  let instrs =
+    host_string_of_deep_value (Hashtbl.find bindings ifi) in
+  Set_model_postsave_fcn (model_ident, instrs) :: code
+
+and add_start_fcn model_ident bindings code =
   let ifi = "StartFcn" in
-  if not (Hashtbl.mem bindings ifi) then ws else
-  let code =
+  if not (Hashtbl.mem bindings ifi) then code else
+  let instrs =
     host_string_of_deep_value (Hashtbl.find bindings ifi) in
-  Set_model_start_fcn (model_ident, code) :: ws
+  Set_model_start_fcn (model_ident, instrs) :: code
 
-and add_stop_fcn model_ident bindings ws =
+and add_stop_fcn model_ident bindings code =
   let ifi = "StopFcn" in
-  if not (Hashtbl.mem bindings ifi) then ws else
-  let code =
+  if not (Hashtbl.mem bindings ifi) then code else
+  let instrs =
     host_string_of_deep_value (Hashtbl.find bindings ifi) in
-  Set_model_stop_fcn (model_ident, code) :: ws
+  Set_model_stop_fcn (model_ident, instrs) :: code
 ;;
 
 let add_solver_parameters model_ident ac code =
@@ -905,20 +926,19 @@ and compile_model_body = function
     let model_ident = Smi model_name in
 
     let workspace_instruction =
-      let workspace =
-        explicit_model_workspace @
-        List.fold_left (fun f g -> g f) [] [
-          add_companion_file;
-        ] in
-      Set_model_workspace (model_ident, workspace) in
+      Set_model_workspace (model_ident, explicit_model_workspace) in
 
     let context_code =
       List.fold_left (fun f g -> g f)
         [ workspace_instruction ]
         [
+          add_model_prelude model_ident;
           add_init_fcn model_ident bindings;
+          add_close_fcn model_ident bindings;
           add_preload_fcn model_ident bindings;
           add_postload_fcn model_ident bindings;
+          add_presave_fcn model_ident bindings;
+          add_postsave_fcn model_ident bindings;
           add_start_fcn model_ident bindings;
           add_stop_fcn model_ident bindings;
           add_solver_parameters model_ident ac;
@@ -934,58 +954,6 @@ and compile_model_body = function
     concat
       (list (List.rev system_funs))
       (list postlude)
-(*
-  | {
-      explicit_model_name = model_name;
-      explicit_model_configuration = {
-        explicit_graphical_parameters = _;
-        explicit_configuration_bindings = bindings;
-        explicit_vendor_bindings = _;
-        explicit_active_configuration = None;
-        explicit_configurations = _;
-        explicit_configuration_set_section = _;
-      };
-      explicit_model_workspace = explicit_model_workspace;
-      explicit_model_system = explicit_system;
-    } ->
-    let sub_system_function_ident, system_funs =
-      compile_explicit_system model_name explicit_system in
-
-    let model_ident = Smi model_name in
-
-    let add_initfcn ws =
-      let ifi = "InitFcn" in
-      if not (Hashtbl.mem bindings ifi) then ws else
-      let code =
-        host_string_of_deep_value (Hashtbl.find bindings ifi) in
-      Set_model_init_fcn (model_ident, code) :: ws
-
-    and add_preloadfcn ws =
-      let ifi = "PreLoadFcn" in
-      if not (Hashtbl.mem bindings ifi) then ws else
-      let code =
-        host_string_of_deep_value (Hashtbl.find bindings ifi) in
-      Set_model_preload_fcn (model_ident, code) :: ws in
-
-    let workspace_instruction =
-      Set_model_workspace (model_ident, explicit_model_workspace) in
-
-    let context_code =
-      List.fold_left (fun f g -> g f)
-        [ workspace_instruction ]
-        [ add_init_fcn; add_preload_fcn; ] in
-
-    let postlude =
-      Set_function_call (Si model_name, sub_system_function_ident, []) ::
-      context_code @ [
-      Evaluate_model
-        (model_ident, Si (Configuration.get_model_target_ident ()));
-      ] in
-
-    concat
-      (list (List.rev system_funs))
-      (list postlude)
-*)
 ;;
 
 (*

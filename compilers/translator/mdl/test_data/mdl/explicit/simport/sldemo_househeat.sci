@@ -732,9 +732,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_househeat = subsystem_0 ();
-sldemo_househeat = set_final_time (sldemo_househeat, "48");
+sldemo_househeat = set_model_final_simulation_time (sldemo_househeat, "48");
 tol = [ "1e-6"; "1e-3"; "auto"; "48"; "0"; "ode45"; "auto" ];
-sldemo_househeat = set_solver_parameters (sldemo_househeat, tol);
+sldemo_househeat = set_model_solver_parameters (sldemo_househeat, tol);
 wks = ...
    [" // load initial conditions and physical properties from M-file";
     "sldemo_househeat_data"];

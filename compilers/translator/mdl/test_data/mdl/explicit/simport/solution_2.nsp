@@ -447,9 +447,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 solution_2 = subsystem_0 ();
-solution_2 = set_final_time (solution_2, "30");
+solution_2 = set_model_final_simulation_time (solution_2, "30");
 tol = [ "auto"; "1e-3"; "auto"; "30"; "0"; "ode45"; "1e-3" ];
-solution_2 = set_solver_parameters (solution_2, tol);
+solution_2 = set_model_solver_parameters (solution_2, tol);
 wks = ...
    [];
 solution_2 = set_model_workspace (solution_2, wks);

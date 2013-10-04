@@ -1274,9 +1274,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 PLL_ab = subsystem_0 ();
-PLL_ab = set_final_time (PLL_ab, "10e-6");
+PLL_ab = set_model_final_simulation_time (PLL_ab, "10e-6");
 tol = [ "auto"; "1e-5"; "auto"; "10e-6"; "0"; "ode45"; "25e-12" ];
-PLL_ab = set_solver_parameters (PLL_ab, tol);
+PLL_ab = set_model_solver_parameters (PLL_ab, tol);
 wks = ...
    [];
 PLL_ab = set_model_workspace (PLL_ab, wks);

@@ -453,9 +453,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sl_subsys_overview = subsystem_0 ();
-sl_subsys_overview = set_final_time (sl_subsys_overview, "10.0");
+sl_subsys_overview = set_model_final_simulation_time (sl_subsys_overview, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-sl_subsys_overview = set_solver_parameters (sl_subsys_overview, tol);
+sl_subsys_overview = set_model_solver_parameters (sl_subsys_overview, tol);
 wks = ...
    [];
 sl_subsys_overview = set_model_workspace (sl_subsys_overview, wks);

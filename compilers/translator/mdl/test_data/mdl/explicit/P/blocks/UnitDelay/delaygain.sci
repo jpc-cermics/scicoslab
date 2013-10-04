@@ -127,9 +127,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 delaygain = subsystem_0 ();
-delaygain = set_final_time (delaygain, "10.0");
+delaygain = set_model_final_simulation_time (delaygain, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-delaygain = set_solver_parameters (delaygain, tol);
+delaygain = set_model_solver_parameters (delaygain, tol);
 wks = ...
    [];
 delaygain = set_model_workspace (delaygain, wks);

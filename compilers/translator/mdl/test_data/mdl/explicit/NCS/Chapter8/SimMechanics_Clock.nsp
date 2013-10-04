@@ -1042,9 +1042,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 SimMechanics_Clock = subsystem_0 ();
-SimMechanics_Clock = set_final_time (SimMechanics_Clock, "30");
+SimMechanics_Clock = set_model_final_simulation_time (SimMechanics_Clock, "30");
 tol = [ "auto"; "1e-3"; "auto"; "30"; "0"; "ode45"; "1" ];
-SimMechanics_Clock = set_solver_parameters (SimMechanics_Clock, tol);
+SimMechanics_Clock = set_model_solver_parameters (SimMechanics_Clock, tol);
 wks = ...
    [];
 SimMechanics_Clock = set_model_workspace (SimMechanics_Clock, wks);

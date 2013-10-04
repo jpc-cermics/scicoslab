@@ -2361,9 +2361,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 hydsys_p15 = subsystem_0 ();
-hydsys_p15 = set_final_time (hydsys_p15, "25");
+hydsys_p15 = set_model_final_simulation_time (hydsys_p15, "25");
 tol = [ "auto"; "1e-3"; "auto"; "25"; "0"; "ode45"; "auto" ];
-hydsys_p15 = set_solver_parameters (hydsys_p15, tol);
+hydsys_p15 = set_model_solver_parameters (hydsys_p15, tol);
 wks = ...
    [];
 hydsys_p15 = set_model_workspace (hydsys_p15, wks);

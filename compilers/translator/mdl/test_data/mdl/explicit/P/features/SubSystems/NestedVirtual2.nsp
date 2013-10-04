@@ -299,9 +299,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 NestedVirtual2 = subsystem_0 ();
-NestedVirtual2 = set_final_time (NestedVirtual2, "10.0");
+NestedVirtual2 = set_model_final_simulation_time (NestedVirtual2, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-NestedVirtual2 = set_solver_parameters (NestedVirtual2, tol);
+NestedVirtual2 = set_model_solver_parameters (NestedVirtual2, tol);
 wks = ...
    [];
 NestedVirtual2 = set_model_workspace (NestedVirtual2, wks);

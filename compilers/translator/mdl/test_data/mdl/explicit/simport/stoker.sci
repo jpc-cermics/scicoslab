@@ -8321,9 +8321,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 stoker = subsystem_0 ();
-stoker = set_final_time (stoker, "%inf");
+stoker = set_model_final_simulation_time (stoker, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode4"; "auto" ];
-stoker = set_solver_parameters (stoker, tol);
+stoker = set_model_solver_parameters (stoker, tol);
 wks = ...
    [];
 stoker = set_model_workspace (stoker, wks);

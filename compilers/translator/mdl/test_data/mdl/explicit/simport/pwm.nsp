@@ -1753,9 +1753,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 pwm = subsystem_0 ();
-pwm = set_final_time (pwm, "3");
+pwm = set_model_final_simulation_time (pwm, "3");
 tol = [ "auto"; "1e-3"; "auto"; "3"; "0"; "ode45"; "auto" ];
-pwm = set_solver_parameters (pwm, tol);
+pwm = set_model_solver_parameters (pwm, tol);
 wks = ...
    [];
 pwm = set_model_workspace (pwm, wks);

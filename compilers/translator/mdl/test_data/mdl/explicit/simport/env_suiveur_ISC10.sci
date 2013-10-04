@@ -522,9 +522,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 env1_new = subsystem_0 ();
-env1_new = set_final_time (env1_new, "10.0");
+env1_new = set_model_final_simulation_time (env1_new, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-env1_new = set_solver_parameters (env1_new, tol);
+env1_new = set_model_solver_parameters (env1_new, tol);
 wks = ...
    [];
 env1_new = set_model_workspace (env1_new, wks);

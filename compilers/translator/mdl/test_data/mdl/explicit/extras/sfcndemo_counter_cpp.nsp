@@ -153,9 +153,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sfcndemo_counter_cpp = subsystem_0 ();
-sfcndemo_counter_cpp = set_final_time (sfcndemo_counter_cpp, "9.9");
+sfcndemo_counter_cpp = set_model_final_simulation_time (sfcndemo_counter_cpp, "9.9");
 tol = [ "auto"; "1e-3"; "auto"; "9.9"; "0"; "FixedStepDiscrete"; "auto" ];
-sfcndemo_counter_cpp = set_solver_parameters (sfcndemo_counter_cpp, tol);
+sfcndemo_counter_cpp = set_model_solver_parameters (sfcndemo_counter_cpp, tol);
 wks = ...
    [];
 sfcndemo_counter_cpp = set_model_workspace (sfcndemo_counter_cpp, wks);

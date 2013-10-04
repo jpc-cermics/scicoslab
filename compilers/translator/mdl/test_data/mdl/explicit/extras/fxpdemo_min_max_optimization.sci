@@ -581,9 +581,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 fxpdemo_min_max_optimization = subsystem_0 ();
-fxpdemo_min_max_optimization = set_final_time (fxpdemo_min_max_optimization, "1");
+fxpdemo_min_max_optimization = set_model_final_simulation_time (fxpdemo_min_max_optimization, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
-fxpdemo_min_max_optimization = set_solver_parameters (fxpdemo_min_max_optimization, tol);
+fxpdemo_min_max_optimization = set_model_solver_parameters (fxpdemo_min_max_optimization, tol);
 wks = ...
    [];
 fxpdemo_min_max_optimization = set_model_workspace (fxpdemo_min_max_optimization, wks);

@@ -1095,9 +1095,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 DCDCBoost_AveragedModeling = subsystem_0 ();
-DCDCBoost_AveragedModeling = set_final_time (DCDCBoost_AveragedModeling, "150e-3");
+DCDCBoost_AveragedModeling = set_model_final_simulation_time (DCDCBoost_AveragedModeling, "150e-3");
 tol = [ "auto"; "1e-3"; "auto"; "150e-3"; "0"; "ode45"; "1e-6" ];
-DCDCBoost_AveragedModeling = set_solver_parameters (DCDCBoost_AveragedModeling, tol);
+DCDCBoost_AveragedModeling = set_model_solver_parameters (DCDCBoost_AveragedModeling, tol);
 wks = ...
    [];
 DCDCBoost_AveragedModeling = set_model_workspace (DCDCBoost_AveragedModeling, wks);

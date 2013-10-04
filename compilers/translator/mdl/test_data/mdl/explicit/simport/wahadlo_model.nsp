@@ -1362,9 +1362,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 wahadlo_model = subsystem_0 ();
-wahadlo_model = set_final_time (wahadlo_model, "20");
+wahadlo_model = set_model_final_simulation_time (wahadlo_model, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "ode3"; "0.01" ];
-wahadlo_model = set_solver_parameters (wahadlo_model, tol);
+wahadlo_model = set_model_solver_parameters (wahadlo_model, tol);
 wks = ...
    [];
 wahadlo_model = set_model_workspace (wahadlo_model, wks);

@@ -31855,9 +31855,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 brain = subsystem_0 ();
-brain = set_final_time (brain, "%inf");
+brain = set_model_final_simulation_time (brain, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
-brain = set_solver_parameters (brain, tol);
+brain = set_model_solver_parameters (brain, tol);
 wks = ...
    [];
 brain = set_model_workspace (brain, wks);

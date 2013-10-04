@@ -274,9 +274,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 UserModelBM2 = subsystem_0 ();
-UserModelBM2 = set_final_time (UserModelBM2, "10.0");
+UserModelBM2 = set_model_final_simulation_time (UserModelBM2, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode5"; "auto" ];
-UserModelBM2 = set_solver_parameters (UserModelBM2, tol);
+UserModelBM2 = set_model_solver_parameters (UserModelBM2, tol);
 wks = ...
    [];
 UserModelBM2 = set_model_workspace (UserModelBM2, wks);

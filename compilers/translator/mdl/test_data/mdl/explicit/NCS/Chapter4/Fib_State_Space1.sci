@@ -121,9 +121,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Fib_State_Space1 = subsystem_0 ();
-Fib_State_Space1 = set_final_time (Fib_State_Space1, "11");
+Fib_State_Space1 = set_model_final_simulation_time (Fib_State_Space1, "11");
 tol = [ "auto"; "1e-3"; "auto"; "11"; "0"; "FixedStepDiscrete"; "auto" ];
-Fib_State_Space1 = set_solver_parameters (Fib_State_Space1, tol);
+Fib_State_Space1 = set_model_solver_parameters (Fib_State_Space1, tol);
 wks = ...
    [];
 Fib_State_Space1 = set_model_workspace (Fib_State_Space1, wks);

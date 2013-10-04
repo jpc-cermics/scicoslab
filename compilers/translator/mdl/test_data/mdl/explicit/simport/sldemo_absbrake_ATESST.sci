@@ -415,9 +415,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_absbrake_ATESST = subsystem_0 ();
-sldemo_absbrake_ATESST = set_final_time (sldemo_absbrake_ATESST, "15");
+sldemo_absbrake_ATESST = set_model_final_simulation_time (sldemo_absbrake_ATESST, "15");
 tol = [ "auto"; "1e-3"; "auto"; "15"; "0"; "ode45"; "auto" ];
-sldemo_absbrake_ATESST = set_solver_parameters (sldemo_absbrake_ATESST, tol);
+sldemo_absbrake_ATESST = set_model_solver_parameters (sldemo_absbrake_ATESST, tol);
 wks = ...
    [];
 sldemo_absbrake_ATESST = set_model_workspace (sldemo_absbrake_ATESST, wks);

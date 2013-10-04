@@ -1496,9 +1496,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 slprimes = subsystem_0 ();
-slprimes = set_final_time (slprimes, "%inf");
+slprimes = set_model_final_simulation_time (slprimes, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
-slprimes = set_solver_parameters (slprimes, tol);
+slprimes = set_model_solver_parameters (slprimes, tol);
 slprimes = set_model_stop_fcn (slprimes, "try, fprintf(''Simulation: sprime3\nPrime numbers from 2:%d : \n'',n);disp(p); end");
 wks = ...
    [];

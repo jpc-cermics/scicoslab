@@ -196,9 +196,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 matlab_fun = subsystem_0 ();
-matlab_fun = set_final_time (matlab_fun, "10.0");
+matlab_fun = set_model_final_simulation_time (matlab_fun, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-matlab_fun = set_solver_parameters (matlab_fun, tol);
+matlab_fun = set_model_solver_parameters (matlab_fun, tol);
 wks = ...
    [];
 matlab_fun = set_model_workspace (matlab_fun, wks);

@@ -116,9 +116,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 DTF_constant = subsystem_0 ();
-DTF_constant = set_final_time (DTF_constant, "10.0");
+DTF_constant = set_model_final_simulation_time (DTF_constant, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-DTF_constant = set_solver_parameters (DTF_constant, tol);
+DTF_constant = set_model_solver_parameters (DTF_constant, tol);
 wks = ...
    [];
 DTF_constant = set_model_workspace (DTF_constant, wks);

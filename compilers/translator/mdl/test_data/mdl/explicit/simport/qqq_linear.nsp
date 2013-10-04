@@ -1861,9 +1861,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 qqq_linear = subsystem_0 ();
-qqq_linear = set_final_time (qqq_linear, "10");
+qqq_linear = set_model_final_simulation_time (qqq_linear, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode3"; "auto" ];
-qqq_linear = set_solver_parameters (qqq_linear, tol);
+qqq_linear = set_model_solver_parameters (qqq_linear, tol);
 wks = ...
    ["DataTag0"];
 qqq_linear = set_model_workspace (qqq_linear, wks);

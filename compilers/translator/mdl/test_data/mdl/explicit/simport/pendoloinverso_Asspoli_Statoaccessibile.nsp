@@ -838,9 +838,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 pendoloinverso_Asspoli_Statoaccessibile = subsystem_0 ();
-pendoloinverso_Asspoli_Statoaccessibile = set_final_time (pendoloinverso_Asspoli_Statoaccessibile, "%inf");
+pendoloinverso_Asspoli_Statoaccessibile = set_model_final_simulation_time (pendoloinverso_Asspoli_Statoaccessibile, "%inf");
 tol = [ "1e-6"; "1e-3"; "auto"; "%inf"; "0"; "ode45"; "auto" ];
-pendoloinverso_Asspoli_Statoaccessibile = set_solver_parameters (pendoloinverso_Asspoli_Statoaccessibile, tol);
+pendoloinverso_Asspoli_Statoaccessibile = set_model_solver_parameters (pendoloinverso_Asspoli_Statoaccessibile, tol);
 wks = ...
    [];
 pendoloinverso_Asspoli_Statoaccessibile = set_model_workspace (pendoloinverso_Asspoli_Statoaccessibile, wks);

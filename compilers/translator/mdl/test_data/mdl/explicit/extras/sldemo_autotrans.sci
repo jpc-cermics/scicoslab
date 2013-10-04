@@ -2138,9 +2138,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_autotrans = subsystem_0 ();
-sldemo_autotrans = set_final_time (sldemo_autotrans, "30");
+sldemo_autotrans = set_model_final_simulation_time (sldemo_autotrans, "30");
 tol = [ "1e-6"; "1e-3"; "auto"; "30"; "0"; "ode5"; "auto" ];
-sldemo_autotrans = set_solver_parameters (sldemo_autotrans, tol);
+sldemo_autotrans = set_model_solver_parameters (sldemo_autotrans, tol);
 wks = ...
    ["DataTag0"];
 sldemo_autotrans = set_model_workspace (sldemo_autotrans, wks);

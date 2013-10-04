@@ -336,9 +336,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 stills_R_W = subsystem_0 ();
-stills_R_W = set_final_time (stills_R_W, "%inf");
+stills_R_W = set_model_final_simulation_time (stills_R_W, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
-stills_R_W = set_solver_parameters (stills_R_W, tol);
+stills_R_W = set_model_solver_parameters (stills_R_W, tol);
 wks = ...
    [];
 stills_R_W = set_model_workspace (stills_R_W, wks);

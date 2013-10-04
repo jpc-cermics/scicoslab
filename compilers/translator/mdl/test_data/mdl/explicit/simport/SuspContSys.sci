@@ -326,9 +326,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 SuspContSys = subsystem_0 ();
-SuspContSys = set_final_time (SuspContSys, "5.0");
+SuspContSys = set_model_final_simulation_time (SuspContSys, "5.0");
 tol = [ "auto"; "1e-3"; "auto"; "5.0"; "0"; "ode45"; "0.2" ];
-SuspContSys = set_solver_parameters (SuspContSys, tol);
+SuspContSys = set_model_solver_parameters (SuspContSys, tol);
 wks = ...
    [];
 SuspContSys = set_model_workspace (SuspContSys, wks);

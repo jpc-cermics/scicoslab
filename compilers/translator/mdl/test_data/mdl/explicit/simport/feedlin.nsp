@@ -368,9 +368,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 feedlin = subsystem_0 ();
-feedlin = set_final_time (feedlin, "10.0");
+feedlin = set_model_final_simulation_time (feedlin, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-feedlin = set_solver_parameters (feedlin, tol);
+feedlin = set_model_solver_parameters (feedlin, tol);
 wks = ...
    [];
 feedlin = set_model_workspace (feedlin, wks);

@@ -651,9 +651,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 UNIM513tune1 = subsystem_0 ();
-UNIM513tune1 = set_final_time (UNIM513tune1, "20");
+UNIM513tune1 = set_model_final_simulation_time (UNIM513tune1, "20");
 tol = [ "auto"; "0.001"; "auto"; "20"; "0"; "ode5"; "auto" ];
-UNIM513tune1 = set_solver_parameters (UNIM513tune1, tol);
+UNIM513tune1 = set_model_solver_parameters (UNIM513tune1, tol);
 UNIM513tune1 = set_model_preload_fcn (UNIM513tune1, "Kd=0\nKp=0\nKi=0\nload UNIM513tune1_optim");
 wks = ...
    ["DataTag0"];

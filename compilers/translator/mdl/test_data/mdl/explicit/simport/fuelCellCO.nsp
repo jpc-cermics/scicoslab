@@ -2730,9 +2730,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 fuelCellCO = subsystem_0 ();
-fuelCellCO = set_final_time (fuelCellCO, "1200");
+fuelCellCO = set_model_final_simulation_time (fuelCellCO, "1200");
 tol = [ "auto"; "auto"; "auto"; "1200"; "0"; "ode15s"; "auto" ];
-fuelCellCO = set_solver_parameters (fuelCellCO, tol);
+fuelCellCO = set_model_solver_parameters (fuelCellCO, tol);
 fuelCellCO = set_model_init_fcn (fuelCellCO, "R=8.314;\nF=96485;\nn=2;\nC_c=500;\ntau_c=7;\neps_c=0.4;\nL_c=3E-4;\nalfa=.5;\nC_a=20;\ntau_a=7;\neps_a=0.4;\nL_a=3E-4;");
 wks = ...
    ["tau = 7;";

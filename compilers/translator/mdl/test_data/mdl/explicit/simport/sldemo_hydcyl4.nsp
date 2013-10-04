@@ -674,9 +674,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_hydcyl4 = subsystem_0 ();
-sldemo_hydcyl4 = set_final_time (sldemo_hydcyl4, "0.1");
+sldemo_hydcyl4 = set_model_final_simulation_time (sldemo_hydcyl4, "0.1");
 tol = [ "auto"; "1e-6"; "auto"; "0.1"; "0"; "ode45"; "auto" ];
-sldemo_hydcyl4 = set_solver_parameters (sldemo_hydcyl4, tol);
+sldemo_hydcyl4 = set_model_solver_parameters (sldemo_hydcyl4, tol);
 wks = ...
    [" // Load the initial conditions and initialization data";
     " // Using the same MAT file as ";

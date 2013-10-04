@@ -181,9 +181,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Signum = subsystem_0 ();
-Signum = set_final_time (Signum, "10.0");
+Signum = set_model_final_simulation_time (Signum, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-Signum = set_solver_parameters (Signum, tol);
+Signum = set_model_solver_parameters (Signum, tol);
 wks = ...
    [];
 Signum = set_model_workspace (Signum, wks);

@@ -411,9 +411,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Fib_determinant = subsystem_0 ();
-Fib_determinant = set_final_time (Fib_determinant, "33");
+Fib_determinant = set_model_final_simulation_time (Fib_determinant, "33");
 tol = [ "auto"; "1e-3"; "auto"; "33"; "0"; "FixedStepDiscrete"; "auto" ];
-Fib_determinant = set_solver_parameters (Fib_determinant, tol);
+Fib_determinant = set_model_solver_parameters (Fib_determinant, tol);
 wks = ...
    [];
 Fib_determinant = set_model_workspace (Fib_determinant, wks);

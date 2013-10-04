@@ -3403,9 +3403,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 autopilot_plane = subsystem_0 ();
-autopilot_plane = set_final_time (autopilot_plane, "10.0");
+autopilot_plane = set_model_final_simulation_time (autopilot_plane, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-autopilot_plane = set_solver_parameters (autopilot_plane, tol);
+autopilot_plane = set_model_solver_parameters (autopilot_plane, tol);
 wks = ...
    [];
 autopilot_plane = set_model_workspace (autopilot_plane, wks);

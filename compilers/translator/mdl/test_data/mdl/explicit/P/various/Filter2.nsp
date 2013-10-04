@@ -269,9 +269,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Filter2 = subsystem_0 ();
-Filter2 = set_final_time (Filter2, "10.0");
+Filter2 = set_model_final_simulation_time (Filter2, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-Filter2 = set_solver_parameters (Filter2, tol);
+Filter2 = set_model_solver_parameters (Filter2, tol);
 wks = ...
    [];
 Filter2 = set_model_workspace (Filter2, wks);

@@ -3226,9 +3226,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 dc_2 = subsystem_0 ();
-dc_2 = set_final_time (dc_2, "%inf");
+dc_2 = set_model_final_simulation_time (dc_2, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode45"; "1 / (2 * Fc)" ];
-dc_2 = set_solver_parameters (dc_2, tol);
+dc_2 = set_model_solver_parameters (dc_2, tol);
 dc_2 = set_model_preload_fcn (dc_2, "Fc    =  890e6;\nFsym=  20e6;\nFrame=128;\nD=8;\nRRC_Delay=8; \n");
 wks = ...
    [];

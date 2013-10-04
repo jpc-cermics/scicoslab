@@ -849,9 +849,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 setpoint_1 = subsystem_0 ();
-setpoint_1 = set_final_time (setpoint_1, "200");
+setpoint_1 = set_model_final_simulation_time (setpoint_1, "200");
 tol = [ "auto"; "1e-3"; "auto"; "200"; "0"; "ode45"; "0.05" ];
-setpoint_1 = set_solver_parameters (setpoint_1, tol);
+setpoint_1 = set_model_solver_parameters (setpoint_1, tol);
 wks = ...
    [];
 setpoint_1 = set_model_workspace (setpoint_1, wks);

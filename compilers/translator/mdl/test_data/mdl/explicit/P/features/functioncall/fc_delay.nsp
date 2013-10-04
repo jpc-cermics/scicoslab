@@ -589,9 +589,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 fc_delay = subsystem_0 ();
-fc_delay = set_final_time (fc_delay, "20.0");
+fc_delay = set_model_final_simulation_time (fc_delay, "20.0");
 tol = [ "auto"; "1e-3"; "auto"; "20.0"; "0"; "FixedStepDiscrete"; "auto" ];
-fc_delay = set_solver_parameters (fc_delay, tol);
+fc_delay = set_model_solver_parameters (fc_delay, tol);
 wks = ...
    [];
 fc_delay = set_model_workspace (fc_delay, wks);

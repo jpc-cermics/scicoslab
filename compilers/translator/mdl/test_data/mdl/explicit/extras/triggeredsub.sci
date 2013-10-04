@@ -526,9 +526,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 triggeredsub = subsystem_0 ();
-triggeredsub = set_final_time (triggeredsub, "8");
+triggeredsub = set_model_final_simulation_time (triggeredsub, "8");
 tol = [ "auto"; "1e-3"; "auto"; "8"; "0"; "VariableStepDiscrete"; ".1" ];
-triggeredsub = set_solver_parameters (triggeredsub, tol);
+triggeredsub = set_model_solver_parameters (triggeredsub, tol);
 wks = ...
    [];
 triggeredsub = set_model_workspace (triggeredsub, wks);

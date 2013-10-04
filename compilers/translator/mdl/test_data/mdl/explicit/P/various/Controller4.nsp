@@ -744,9 +744,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Controller4 = subsystem_0 ();
-Controller4 = set_final_time (Controller4, "400");
+Controller4 = set_model_final_simulation_time (Controller4, "400");
 tol = [ "auto"; "1e-3"; "auto"; "400"; "0"; "FixedStepDiscrete"; "auto" ];
-Controller4 = set_solver_parameters (Controller4, tol);
+Controller4 = set_model_solver_parameters (Controller4, tol);
 wks = ...
    [];
 Controller4 = set_model_workspace (Controller4, wks);

@@ -599,9 +599,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 heartS1VI1 = subsystem_0 ();
-heartS1VI1 = set_final_time (heartS1VI1, "2400e-3");
+heartS1VI1 = set_model_final_simulation_time (heartS1VI1, "2400e-3");
 tol = [ "auto"; "1e-3"; "auto"; "2400e-3"; "0"; "ode23"; "auto" ];
-heartS1VI1 = set_solver_parameters (heartS1VI1, tol);
+heartS1VI1 = set_model_solver_parameters (heartS1VI1, tol);
 wks = ...
    [];
 heartS1VI1 = set_model_workspace (heartS1VI1, wks);

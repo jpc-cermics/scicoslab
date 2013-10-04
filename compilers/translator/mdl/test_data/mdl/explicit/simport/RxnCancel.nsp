@@ -200,9 +200,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 RxnCancelModel = subsystem_0 ();
-RxnCancelModel = set_final_time (RxnCancelModel, "100");
+RxnCancelModel = set_model_final_simulation_time (RxnCancelModel, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode45"; "auto" ];
-RxnCancelModel = set_solver_parameters (RxnCancelModel, tol);
+RxnCancelModel = set_model_solver_parameters (RxnCancelModel, tol);
 wks = ...
    [];
 RxnCancelModel = set_model_workspace (RxnCancelModel, wks);

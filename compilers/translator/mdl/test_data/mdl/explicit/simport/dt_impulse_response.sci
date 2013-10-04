@@ -210,9 +210,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 dt_impulse_response = subsystem_0 ();
-dt_impulse_response = set_final_time (dt_impulse_response, "10.0");
+dt_impulse_response = set_model_final_simulation_time (dt_impulse_response, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-dt_impulse_response = set_solver_parameters (dt_impulse_response, tol);
+dt_impulse_response = set_model_solver_parameters (dt_impulse_response, tol);
 wks = ...
    [];
 dt_impulse_response = set_model_workspace (dt_impulse_response, wks);

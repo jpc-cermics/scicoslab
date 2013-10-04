@@ -293,9 +293,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 kindm = subsystem_0 ();
-kindm = set_final_time (kindm, "P - 1");
+kindm = set_model_final_simulation_time (kindm, "P - 1");
 tol = [ "auto"; "1e-3"; "auto"; "P - 1"; "0"; "ode45"; "auto" ];
-kindm = set_solver_parameters (kindm, tol);
+kindm = set_model_solver_parameters (kindm, tol);
 wks = ...
    [];
 kindm = set_model_workspace (kindm, wks);

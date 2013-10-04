@@ -295,9 +295,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Oneonf_discrete = subsystem_0 ();
-Oneonf_discrete = set_final_time (Oneonf_discrete, "100");
+Oneonf_discrete = set_model_final_simulation_time (Oneonf_discrete, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "VariableStepDiscrete"; "auto" ];
-Oneonf_discrete = set_solver_parameters (Oneonf_discrete, tol);
+Oneonf_discrete = set_model_solver_parameters (Oneonf_discrete, tol);
 Oneonf_discrete = set_model_preload_fcn (Oneonf_discrete, "%  Set up needed data if it doesn''t exist:\nif ~exist(''omegalow'')\n      omegalow  = 1;\n      numoctaves = 10;\nend\n\n%  Set A,B, C and d values:\nn      = 0:numoctaves-1;\nn      = 2.^n;\np      = omegalow*n;\nz      = sqrt(2)*p;\nA      = diag(-p);\nfor i  = 1:numoctaves-1\n    A  = A+diag(p(i:end-1)-z(i:end-1),-i);\nend\nB      = (z-p)'';\nC      = ones(size(B))'';\nd      = 1;\n\n% Convert to digital system\nsamptime = 0.05;\ndsys = c2d(sys,samptime,''tustin'');\n\n\n% Set sample time for white noise and Spectrall\n%   estimate to be 4 times greater than the\n%   highest frequency in the 1/f  generation.\n\nsample_time = 0.5*pi/p(end);\n");
 wks = ...
    [];

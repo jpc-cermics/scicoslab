@@ -32,9 +32,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 or_block = subsystem_0 ();
-or_block = set_final_time (or_block, "10.0");
+or_block = set_model_final_simulation_time (or_block, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-or_block = set_solver_parameters (or_block, tol);
+or_block = set_model_solver_parameters (or_block, tol);
 wks = ...
    [];
 or_block = set_model_workspace (or_block, wks);

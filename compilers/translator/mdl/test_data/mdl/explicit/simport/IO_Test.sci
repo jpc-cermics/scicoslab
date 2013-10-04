@@ -99,9 +99,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 IO_Test = subsystem_0 ();
-IO_Test = set_final_time (IO_Test, "1000");
+IO_Test = set_model_final_simulation_time (IO_Test, "1000");
 tol = [ "auto"; "1e-3"; "auto"; "1000"; "0"; "FixedStepDiscrete"; "auto" ];
-IO_Test = set_solver_parameters (IO_Test, tol);
+IO_Test = set_model_solver_parameters (IO_Test, tol);
 wks = ...
    [];
 IO_Test = set_model_workspace (IO_Test, wks);

@@ -555,9 +555,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 aero_vibrati = subsystem_0 ();
-aero_vibrati = set_final_time (aero_vibrati, "20.0");
+aero_vibrati = set_model_final_simulation_time (aero_vibrati, "20.0");
 tol = [ "1e-6"; "1e-3"; "auto"; "20.0"; "0"; "ode5"; "auto" ];
-aero_vibrati = set_solver_parameters (aero_vibrati, tol);
+aero_vibrati = set_model_solver_parameters (aero_vibrati, tol);
 aero_vibrati = set_model_preload_fcn (aero_vibrati, "omega = 2*pi*5;\nzeta  = 0.01;");
 wks = ...
    [];

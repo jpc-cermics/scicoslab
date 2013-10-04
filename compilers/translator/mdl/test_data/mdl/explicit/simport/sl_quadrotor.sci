@@ -1183,9 +1183,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sl_quadrotor = subsystem_0 ();
-sl_quadrotor = set_final_time (sl_quadrotor, "20");
+sl_quadrotor = set_model_final_simulation_time (sl_quadrotor, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "ode45"; "0.1" ];
-sl_quadrotor = set_solver_parameters (sl_quadrotor, tol);
+sl_quadrotor = set_model_solver_parameters (sl_quadrotor, tol);
 sl_quadrotor = set_model_init_fcn (sl_quadrotor, "% load parameters of the default quadrotor\ndisp(''Quadrotor parameters loaded by InitFcn'')\nmdl_quadcopter");
 wks = ...
    [];

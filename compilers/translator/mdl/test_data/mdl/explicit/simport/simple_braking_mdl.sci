@@ -952,9 +952,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 simple_braking_mdl = subsystem_0 ();
-simple_braking_mdl = set_final_time (simple_braking_mdl, "10.0");
+simple_braking_mdl = set_model_final_simulation_time (simple_braking_mdl, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-simple_braking_mdl = set_solver_parameters (simple_braking_mdl, tol);
+simple_braking_mdl = set_model_solver_parameters (simple_braking_mdl, tol);
 wks = ...
    [];
 simple_braking_mdl = set_model_workspace (simple_braking_mdl, wks);

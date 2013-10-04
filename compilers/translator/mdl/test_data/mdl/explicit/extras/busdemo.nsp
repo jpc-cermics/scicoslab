@@ -419,9 +419,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 busdemo = subsystem_0 ();
-busdemo = set_final_time (busdemo, "10");
+busdemo = set_model_final_simulation_time (busdemo, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "VariableStepDiscrete"; ".05" ];
-busdemo = set_solver_parameters (busdemo, tol);
+busdemo = set_model_solver_parameters (busdemo, tol);
 wks = ...
    [];
 busdemo = set_model_workspace (busdemo, wks);

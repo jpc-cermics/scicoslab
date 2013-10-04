@@ -240,9 +240,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 chaos = subsystem_0 ();
-chaos = set_final_time (chaos, "30.0");
+chaos = set_model_final_simulation_time (chaos, "30.0");
 tol = [ "auto"; "1e-3"; "auto"; "30.0"; "0"; "ode45"; "auto" ];
-chaos = set_solver_parameters (chaos, tol);
+chaos = set_model_solver_parameters (chaos, tol);
 wks = ...
    [];
 chaos = set_model_workspace (chaos, wks);

@@ -4452,9 +4452,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 powerwindowlibphys = subsystem_0 ();
-powerwindowlibphys = set_final_time (powerwindowlibphys, "10.0");
+powerwindowlibphys = set_model_final_simulation_time (powerwindowlibphys, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-powerwindowlibphys = set_solver_parameters (powerwindowlibphys, tol);
+powerwindowlibphys = set_model_solver_parameters (powerwindowlibphys, tol);
 wks = ...
    [];
 powerwindowlibphys = set_model_workspace (powerwindowlibphys, wks);

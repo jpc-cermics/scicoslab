@@ -996,9 +996,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 diagrama12_Digital_Observador = subsystem_0 ();
-diagrama12_Digital_Observador = set_final_time (diagrama12_Digital_Observador, "15");
+diagrama12_Digital_Observador = set_model_final_simulation_time (diagrama12_Digital_Observador, "15");
 tol = [ "auto"; "1e-3"; "auto"; "15"; "0"; "ode3"; "auto" ];
-diagrama12_Digital_Observador = set_solver_parameters (diagrama12_Digital_Observador, tol);
+diagrama12_Digital_Observador = set_model_solver_parameters (diagrama12_Digital_Observador, tol);
 wks = ...
    [];
 diagrama12_Digital_Observador = set_model_workspace (diagrama12_Digital_Observador, wks);

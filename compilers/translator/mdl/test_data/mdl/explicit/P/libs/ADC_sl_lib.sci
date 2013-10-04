@@ -40868,9 +40868,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 ADC_sl_lib = subsystem_0 ();
-ADC_sl_lib = set_final_time (ADC_sl_lib, "10.0");
+ADC_sl_lib = set_model_final_simulation_time (ADC_sl_lib, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-ADC_sl_lib = set_solver_parameters (ADC_sl_lib, tol);
+ADC_sl_lib = set_model_solver_parameters (ADC_sl_lib, tol);
 ADC_sl_lib = set_model_postload_fcn (ADC_sl_lib, "MBDLibModel_PostLoadFcn_CB");
 ADC_sl_lib = set_model_preload_fcn (ADC_sl_lib, "MBDLibModel_PreLoadFcn_CB");
 ADC_sl_lib = set_model_init_fcn (ADC_sl_lib, "MBDLibModel_InitFcn_CB");

@@ -249,9 +249,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 kinect = subsystem_0 ();
-kinect = set_final_time (kinect, "100");
+kinect = set_model_final_simulation_time (kinect, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "FixedStepDiscrete"; "auto" ];
-kinect = set_solver_parameters (kinect, tol);
+kinect = set_model_solver_parameters (kinect, tol);
 wks = ...
    [];
 kinect = set_model_workspace (kinect, wks);

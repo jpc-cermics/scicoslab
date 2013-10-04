@@ -1574,9 +1574,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_bus_arrays = subsystem_0 ();
-sldemo_bus_arrays = set_final_time (sldemo_bus_arrays, "10");
+sldemo_bus_arrays = set_model_final_simulation_time (sldemo_bus_arrays, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "FixedStepDiscrete"; "auto" ];
-sldemo_bus_arrays = set_solver_parameters (sldemo_bus_arrays, tol);
+sldemo_bus_arrays = set_model_solver_parameters (sldemo_bus_arrays, tol);
 sldemo_bus_arrays = set_model_preload_fcn (sldemo_bus_arrays, "load sldemo_bus_arrays_data.mat;");
 wks = ...
    [];

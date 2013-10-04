@@ -143,9 +143,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 concatenate_scalars = subsystem_0 ();
-concatenate_scalars = set_final_time (concatenate_scalars, "10.0");
+concatenate_scalars = set_model_final_simulation_time (concatenate_scalars, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-concatenate_scalars = set_solver_parameters (concatenate_scalars, tol);
+concatenate_scalars = set_model_solver_parameters (concatenate_scalars, tol);
 wks = ...
    [];
 concatenate_scalars = set_model_workspace (concatenate_scalars, wks);

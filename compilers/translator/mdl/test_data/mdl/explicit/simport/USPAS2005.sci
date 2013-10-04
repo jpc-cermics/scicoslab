@@ -4503,9 +4503,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 USPAS2005 = subsystem_0 ();
-USPAS2005 = set_final_time (USPAS2005, "999999");
+USPAS2005 = set_model_final_simulation_time (USPAS2005, "999999");
 tol = [ "1e-3"; "1e-3"; "auto"; "999999"; "0"; "ode45"; "10" ];
-USPAS2005 = set_solver_parameters (USPAS2005, tol);
+USPAS2005 = set_model_solver_parameters (USPAS2005, tol);
 wks = ...
    [];
 USPAS2005 = set_model_workspace (USPAS2005, wks);

@@ -9288,9 +9288,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 inverteraata = subsystem_0 ();
-inverteraata = set_final_time (inverteraata, "1.5");
+inverteraata = set_model_final_simulation_time (inverteraata, "1.5");
 tol = [ "auto"; "1e-3"; "auto"; "1.5"; "0"; "ode1"; "auto" ];
-inverteraata = set_solver_parameters (inverteraata, tol);
+inverteraata = set_model_solver_parameters (inverteraata, tol);
 wks = ...
    [];
 inverteraata = set_model_workspace (inverteraata, wks);

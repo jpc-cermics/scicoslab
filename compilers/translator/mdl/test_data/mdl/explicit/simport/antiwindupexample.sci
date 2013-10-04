@@ -316,9 +316,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 antiwindupexample = subsystem_0 ();
-antiwindupexample = set_final_time (antiwindupexample, "50.0");
+antiwindupexample = set_model_final_simulation_time (antiwindupexample, "50.0");
 tol = [ "auto"; "1e-3"; "auto"; "50.0"; "0"; "ode45"; "auto" ];
-antiwindupexample = set_solver_parameters (antiwindupexample, tol);
+antiwindupexample = set_model_solver_parameters (antiwindupexample, tol);
 wks = ...
    [];
 antiwindupexample = set_model_workspace (antiwindupexample, wks);

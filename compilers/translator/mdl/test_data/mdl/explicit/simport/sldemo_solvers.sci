@@ -349,9 +349,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_solvers = subsystem_0 ();
-sldemo_solvers = set_final_time (sldemo_solvers, "86400");
+sldemo_solvers = set_model_final_simulation_time (sldemo_solvers, "86400");
 tol = [ "auto"; "1e-6"; "auto"; "86400"; "0"; "ode23s"; "auto" ];
-sldemo_solvers = set_solver_parameters (sldemo_solvers, tol);
+sldemo_solvers = set_model_solver_parameters (sldemo_solvers, tol);
 wks = ...
    ["g = 9.83; // acceleration of gravity (m/sec^2)";
     "L = 67; // pendulum length (m)";

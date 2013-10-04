@@ -669,9 +669,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 pendulum_without_control = subsystem_0 ();
-pendulum_without_control = set_final_time (pendulum_without_control, "100");
+pendulum_without_control = set_model_final_simulation_time (pendulum_without_control, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode45"; "0.003" ];
-pendulum_without_control = set_solver_parameters (pendulum_without_control, tol);
+pendulum_without_control = set_model_solver_parameters (pendulum_without_control, tol);
 wks = ...
    [];
 pendulum_without_control = set_model_workspace (pendulum_without_control, wks);

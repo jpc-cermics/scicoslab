@@ -1210,9 +1210,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sl_subsys_sw1 = subsystem_0 ();
-sl_subsys_sw1 = set_final_time (sl_subsys_sw1, "500");
+sl_subsys_sw1 = set_model_final_simulation_time (sl_subsys_sw1, "500");
 tol = [ "auto"; "1e-3"; "auto"; "500"; "0"; "FixedStepDiscrete"; "auto" ];
-sl_subsys_sw1 = set_solver_parameters (sl_subsys_sw1, tol);
+sl_subsys_sw1 = set_model_solver_parameters (sl_subsys_sw1, tol);
 wks = ...
    [];
 sl_subsys_sw1 = set_model_workspace (sl_subsys_sw1, wks);

@@ -761,9 +761,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 suspsscl = subsystem_0 ();
-suspsscl = set_final_time (suspsscl, "2");
+suspsscl = set_model_final_simulation_time (suspsscl, "2");
 tol = [ "1e-6"; "1e-3"; "auto"; "2"; "0"; "ode45"; "auto" ];
-suspsscl = set_solver_parameters (suspsscl, tol);
+suspsscl = set_model_solver_parameters (suspsscl, tol);
 wks = ...
    [];
 suspsscl = set_model_workspace (suspsscl, wks);

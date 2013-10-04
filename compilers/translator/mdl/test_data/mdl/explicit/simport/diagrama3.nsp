@@ -1281,9 +1281,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 diagrama3 = subsystem_0 ();
-diagrama3 = set_final_time (diagrama3, "20");
+diagrama3 = set_model_final_simulation_time (diagrama3, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "ode23t"; "auto" ];
-diagrama3 = set_solver_parameters (diagrama3, tol);
+diagrama3 = set_model_solver_parameters (diagrama3, tol);
 wks = ...
    [];
 diagrama3 = set_model_workspace (diagrama3, wks);

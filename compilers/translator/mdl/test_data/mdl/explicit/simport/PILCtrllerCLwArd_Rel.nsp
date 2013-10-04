@@ -938,9 +938,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 PILCtrllerCLwArd_Rel = subsystem_0 ();
-PILCtrllerCLwArd_Rel = set_final_time (PILCtrllerCLwArd_Rel, "10");
+PILCtrllerCLwArd_Rel = set_model_final_simulation_time (PILCtrllerCLwArd_Rel, "10");
 tol = [ "1e-6"; "1e-3"; "auto"; "10"; "0"; "ode3"; "auto" ];
-PILCtrllerCLwArd_Rel = set_solver_parameters (PILCtrllerCLwArd_Rel, tol);
+PILCtrllerCLwArd_Rel = set_model_solver_parameters (PILCtrllerCLwArd_Rel, tol);
 PILCtrllerCLwArd_Rel = set_model_preload_fcn (PILCtrllerCLwArd_Rel, "Kp =0.0614; Ki = 0.0723;");
 wks = ...
    [];

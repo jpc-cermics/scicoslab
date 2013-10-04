@@ -179,9 +179,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sfcndemo_sfundsc1 = subsystem_0 ();
-sfcndemo_sfundsc1 = set_final_time (sfcndemo_sfundsc1, "10.0");
+sfcndemo_sfundsc1 = set_model_final_simulation_time (sfcndemo_sfundsc1, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode23"; "auto" ];
-sfcndemo_sfundsc1 = set_solver_parameters (sfcndemo_sfundsc1, tol);
+sfcndemo_sfundsc1 = set_model_solver_parameters (sfcndemo_sfundsc1, tol);
 wks = ...
    [];
 sfcndemo_sfundsc1 = set_model_workspace (sfcndemo_sfundsc1, wks);

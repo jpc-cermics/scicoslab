@@ -21488,9 +21488,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 findpulse_reva = subsystem_0 ();
-findpulse_reva = set_final_time (findpulse_reva, "20000");
+findpulse_reva = set_model_final_simulation_time (findpulse_reva, "20000");
 tol = [ "auto"; "1e-3"; "auto"; "20000"; "0"; "ode45"; "auto" ];
-findpulse_reva = set_solver_parameters (findpulse_reva, tol);
+findpulse_reva = set_model_solver_parameters (findpulse_reva, tol);
 wks = ...
    [];
 findpulse_reva = set_model_workspace (findpulse_reva, wks);

@@ -2075,9 +2075,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 simple_ignition_2005 = subsystem_0 ();
-simple_ignition_2005 = set_final_time (simple_ignition_2005, "2.5");
+simple_ignition_2005 = set_model_final_simulation_time (simple_ignition_2005, "2.5");
 tol = [ "auto"; "1e-4"; "auto"; "2.5"; "0"; "ode5"; "auto" ];
-simple_ignition_2005 = set_solver_parameters (simple_ignition_2005, tol);
+simple_ignition_2005 = set_model_solver_parameters (simple_ignition_2005, tol);
 wks = ...
    [];
 simple_ignition_2005 = set_model_workspace (simple_ignition_2005, wks);

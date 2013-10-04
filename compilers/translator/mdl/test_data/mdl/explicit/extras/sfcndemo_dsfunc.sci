@@ -158,9 +158,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sfcndemo_dsfunc = subsystem_0 ();
-sfcndemo_dsfunc = set_final_time (sfcndemo_dsfunc, "10.0");
+sfcndemo_dsfunc = set_model_final_simulation_time (sfcndemo_dsfunc, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-sfcndemo_dsfunc = set_solver_parameters (sfcndemo_dsfunc, tol);
+sfcndemo_dsfunc = set_model_solver_parameters (sfcndemo_dsfunc, tol);
 wks = ...
    [];
 sfcndemo_dsfunc = set_model_workspace (sfcndemo_dsfunc, wks);

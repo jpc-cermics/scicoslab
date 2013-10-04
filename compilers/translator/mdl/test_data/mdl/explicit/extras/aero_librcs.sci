@@ -702,9 +702,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 aero_librcs = subsystem_0 ();
-aero_librcs = set_final_time (aero_librcs, "10.0");
+aero_librcs = set_model_final_simulation_time (aero_librcs, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-aero_librcs = set_solver_parameters (aero_librcs, tol);
+aero_librcs = set_model_solver_parameters (aero_librcs, tol);
 wks = ...
    [];
 aero_librcs = set_model_workspace (aero_librcs, wks);

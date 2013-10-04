@@ -449,9 +449,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 fxpdemo_prelookup_interpolation = subsystem_0 ();
-fxpdemo_prelookup_interpolation = set_final_time (fxpdemo_prelookup_interpolation, "10.0");
+fxpdemo_prelookup_interpolation = set_model_final_simulation_time (fxpdemo_prelookup_interpolation, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-fxpdemo_prelookup_interpolation = set_solver_parameters (fxpdemo_prelookup_interpolation, tol);
+fxpdemo_prelookup_interpolation = set_model_solver_parameters (fxpdemo_prelookup_interpolation, tol);
 wks = ...
    [];
 fxpdemo_prelookup_interpolation = set_model_workspace (fxpdemo_prelookup_interpolation, wks);

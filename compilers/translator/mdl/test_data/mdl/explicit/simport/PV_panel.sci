@@ -3812,9 +3812,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 PV_panel = subsystem_0 ();
-PV_panel = set_final_time (PV_panel, "0.2");
+PV_panel = set_model_final_simulation_time (PV_panel, "0.2");
 tol = [ "auto"; "1e-3"; "auto"; "0.2"; "0"; "ode45"; "auto" ];
-PV_panel = set_solver_parameters (PV_panel, tol);
+PV_panel = set_model_solver_parameters (PV_panel, tol);
 wks = ...
    [];
 PV_panel = set_model_workspace (PV_panel, wks);

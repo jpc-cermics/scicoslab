@@ -600,9 +600,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 logdemo = subsystem_0 ();
-logdemo = set_final_time (logdemo, "100");
+logdemo = set_model_final_simulation_time (logdemo, "100");
 tol = [ "1e-6"; "1e-3"; "auto"; "100"; "0"; "VariableStepDiscrete"; "auto" ];
-logdemo = set_solver_parameters (logdemo, tol);
+logdemo = set_model_solver_parameters (logdemo, tol);
 wks = ...
    [];
 logdemo = set_model_workspace (logdemo, wks);

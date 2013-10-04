@@ -663,9 +663,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 MovingObject = subsystem_0 ();
-MovingObject = set_final_time (MovingObject, "%inf");
+MovingObject = set_model_final_simulation_time (MovingObject, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
-MovingObject = set_solver_parameters (MovingObject, tol);
+MovingObject = set_model_solver_parameters (MovingObject, tol);
 wks = ...
    ["AreaChangeFraction = 0.1;";
     "CentroidChangeFraction = 0.15;"];

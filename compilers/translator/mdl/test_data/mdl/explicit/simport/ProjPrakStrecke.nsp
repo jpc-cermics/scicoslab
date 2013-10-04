@@ -1688,9 +1688,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 ProjPrakStrecke = subsystem_0 ();
-ProjPrakStrecke = set_final_time (ProjPrakStrecke, "10.0");
+ProjPrakStrecke = set_model_final_simulation_time (ProjPrakStrecke, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "1e-4" ];
-ProjPrakStrecke = set_solver_parameters (ProjPrakStrecke, tol);
+ProjPrakStrecke = set_model_solver_parameters (ProjPrakStrecke, tol);
 wks = ...
    [];
 ProjPrakStrecke = set_model_workspace (ProjPrakStrecke, wks);

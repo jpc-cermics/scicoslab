@@ -1979,9 +1979,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 pwm_inverter3 = subsystem_0 ();
-pwm_inverter3 = set_final_time (pwm_inverter3, "0.12");
+pwm_inverter3 = set_model_final_simulation_time (pwm_inverter3, "0.12");
 tol = [ "auto"; "1e-3"; "auto"; "0.12"; "0"; "ode5"; "auto" ];
-pwm_inverter3 = set_solver_parameters (pwm_inverter3, tol);
+pwm_inverter3 = set_model_solver_parameters (pwm_inverter3, tol);
 wks = ...
    [];
 pwm_inverter3 = set_model_workspace (pwm_inverter3, wks);

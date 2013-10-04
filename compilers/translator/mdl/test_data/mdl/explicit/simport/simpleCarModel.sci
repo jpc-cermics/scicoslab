@@ -1385,9 +1385,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 simpleCarModel = subsystem_0 ();
-simpleCarModel = set_final_time (simpleCarModel, "4");
+simpleCarModel = set_model_final_simulation_time (simpleCarModel, "4");
 tol = [ "auto"; "1e-3"; "auto"; "4"; "0"; "ode45"; "auto" ];
-simpleCarModel = set_solver_parameters (simpleCarModel, tol);
+simpleCarModel = set_model_solver_parameters (simpleCarModel, tol);
 wks = ...
    [];
 simpleCarModel = set_model_workspace (simpleCarModel, wks);

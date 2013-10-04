@@ -180,9 +180,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Gain_Kum_vector = subsystem_0 ();
-Gain_Kum_vector = set_final_time (Gain_Kum_vector, "1");
+Gain_Kum_vector = set_model_final_simulation_time (Gain_Kum_vector, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
-Gain_Kum_vector = set_solver_parameters (Gain_Kum_vector, tol);
+Gain_Kum_vector = set_model_solver_parameters (Gain_Kum_vector, tol);
 wks = ...
    [];
 Gain_Kum_vector = set_model_workspace (Gain_Kum_vector, wks);

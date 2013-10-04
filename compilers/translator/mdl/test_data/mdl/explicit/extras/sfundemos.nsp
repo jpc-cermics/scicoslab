@@ -3588,9 +3588,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sfundemos = subsystem_0 ();
-sfundemos = set_final_time (sfundemos, "10.0");
+sfundemos = set_model_final_simulation_time (sfundemos, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-sfundemos = set_solver_parameters (sfundemos, tol);
+sfundemos = set_model_solver_parameters (sfundemos, tol);
 wks = ...
    [];
 sfundemos = set_model_workspace (sfundemos, wks);

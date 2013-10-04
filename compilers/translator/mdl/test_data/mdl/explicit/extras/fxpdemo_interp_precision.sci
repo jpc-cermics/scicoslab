@@ -233,9 +233,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 fxpdemo_interp_precision = subsystem_0 ();
-fxpdemo_interp_precision = set_final_time (fxpdemo_interp_precision, "10.0");
+fxpdemo_interp_precision = set_model_final_simulation_time (fxpdemo_interp_precision, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-fxpdemo_interp_precision = set_solver_parameters (fxpdemo_interp_precision, tol);
+fxpdemo_interp_precision = set_model_solver_parameters (fxpdemo_interp_precision, tol);
 wks = ...
    [];
 fxpdemo_interp_precision = set_model_workspace (fxpdemo_interp_precision, wks);

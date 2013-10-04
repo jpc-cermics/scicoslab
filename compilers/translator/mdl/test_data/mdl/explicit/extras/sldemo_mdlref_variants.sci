@@ -316,9 +316,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_mdlref_variants = subsystem_0 ();
-sldemo_mdlref_variants = set_final_time (sldemo_mdlref_variants, "10.0");
+sldemo_mdlref_variants = set_model_final_simulation_time (sldemo_mdlref_variants, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-sldemo_mdlref_variants = set_solver_parameters (sldemo_mdlref_variants, tol);
+sldemo_mdlref_variants = set_model_solver_parameters (sldemo_mdlref_variants, tol);
 sldemo_mdlref_variants = set_model_preload_fcn (sldemo_mdlref_variants, "V_NONLINEAR_CONTROLLER=Simulink.Variant(''CTRL==1'')\nV_SECOND_ORDER_CONTROLLER=Simulink.Variant(''CTRL==2'')\n\nCTRL=1");
 wks = ...
    [];

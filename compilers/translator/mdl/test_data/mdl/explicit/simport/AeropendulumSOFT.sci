@@ -2386,9 +2386,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 AeropendulumSoftRTBangBang = subsystem_0 ();
-AeropendulumSoftRTBangBang = set_final_time (AeropendulumSoftRTBangBang, "60");
+AeropendulumSoftRTBangBang = set_model_final_simulation_time (AeropendulumSoftRTBangBang, "60");
 tol = [ "auto"; "1e-3"; "auto"; "60"; "0"; "FixedStepDiscrete"; "auto" ];
-AeropendulumSoftRTBangBang = set_solver_parameters (AeropendulumSoftRTBangBang, tol);
+AeropendulumSoftRTBangBang = set_model_solver_parameters (AeropendulumSoftRTBangBang, tol);
 AeropendulumSoftRTBangBang = set_model_stop_fcn (AeropendulumSoftRTBangBang, "fclose(s)");
 AeropendulumSoftRTBangBang = set_model_start_fcn (AeropendulumSoftRTBangBang, "fwrite(s,128,''uchar'');");
 AeropendulumSoftRTBangBang = set_model_preload_fcn (AeropendulumSoftRTBangBang, "u0=21;         \nSlope=80;     \nClag=1;\nClead=1;\nclagd=1; \nclead=1;");

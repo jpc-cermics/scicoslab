@@ -66,9 +66,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 GasolEuro = subsystem_0 ();
-GasolEuro = set_final_time (GasolEuro, "10.0");
+GasolEuro = set_model_final_simulation_time (GasolEuro, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode3"; "auto" ];
-GasolEuro = set_solver_parameters (GasolEuro, tol);
+GasolEuro = set_model_solver_parameters (GasolEuro, tol);
 wks = ...
    [];
 GasolEuro = set_model_workspace (GasolEuro, wks);

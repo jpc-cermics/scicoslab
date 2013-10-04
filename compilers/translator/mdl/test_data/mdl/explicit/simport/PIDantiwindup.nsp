@@ -311,9 +311,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 PIDantiwindup = subsystem_0 ();
-PIDantiwindup = set_final_time (PIDantiwindup, "10.0");
+PIDantiwindup = set_model_final_simulation_time (PIDantiwindup, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-PIDantiwindup = set_solver_parameters (PIDantiwindup, tol);
+PIDantiwindup = set_model_solver_parameters (PIDantiwindup, tol);
 wks = ...
    [];
 PIDantiwindup = set_model_workspace (PIDantiwindup, wks);

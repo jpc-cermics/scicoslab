@@ -99,9 +99,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 testSimulinkModel = subsystem_0 ();
-testSimulinkModel = set_final_time (testSimulinkModel, "25");
+testSimulinkModel = set_model_final_simulation_time (testSimulinkModel, "25");
 tol = [ "auto"; "1e-3"; "auto"; "25"; "0"; "ode45"; "auto" ];
-testSimulinkModel = set_solver_parameters (testSimulinkModel, tol);
+testSimulinkModel = set_model_solver_parameters (testSimulinkModel, tol);
 wks = ...
    [];
 testSimulinkModel = set_model_workspace (testSimulinkModel, wks);

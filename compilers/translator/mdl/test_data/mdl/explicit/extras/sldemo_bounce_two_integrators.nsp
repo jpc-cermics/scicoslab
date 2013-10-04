@@ -451,9 +451,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_bounce_two_integrators = subsystem_0 ();
-sldemo_bounce_two_integrators = set_final_time (sldemo_bounce_two_integrators, "20");
+sldemo_bounce_two_integrators = set_model_final_simulation_time (sldemo_bounce_two_integrators, "20");
 tol = [ "1e-6"; "1e-3"; "auto"; "20"; "0"; "ode23"; "0.01" ];
-sldemo_bounce_two_integrators = set_solver_parameters (sldemo_bounce_two_integrators, tol);
+sldemo_bounce_two_integrators = set_model_solver_parameters (sldemo_bounce_two_integrators, tol);
 wks = ...
    [];
 sldemo_bounce_two_integrators = set_model_workspace (sldemo_bounce_two_integrators, wks);

@@ -1934,9 +1934,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 control_system = subsystem_0 ();
-control_system = set_final_time (control_system, "%inf");
+control_system = set_model_final_simulation_time (control_system, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode1"; "auto" ];
-control_system = set_solver_parameters (control_system, tol);
+control_system = set_model_solver_parameters (control_system, tol);
 wks = ...
    [];
 control_system = set_model_workspace (control_system, wks);

@@ -1158,9 +1158,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_metro_foreach = subsystem_0 ();
-sldemo_metro_foreach = set_final_time (sldemo_metro_foreach, "40");
+sldemo_metro_foreach = set_model_final_simulation_time (sldemo_metro_foreach, "40");
 tol = [ "auto"; "1e-3"; "auto"; "40"; "0"; "ode15s"; "auto" ];
-sldemo_metro_foreach = set_solver_parameters (sldemo_metro_foreach, tol);
+sldemo_metro_foreach = set_model_solver_parameters (sldemo_metro_foreach, tol);
 sldemo_metro_foreach = set_model_init_fcn (sldemo_metro_foreach, "M = 5;             % Mass of moving base\nm = 0.05;        % Mass of metronome\nJ = 0.05;          % Momentum of inertia of metronome\nr = 1;               % Length of metronome \ng =9.8;             % Gravitiy constant\nb= 0.04;           % Combined friction coefficicent\ntheta0 = pi/30;  % Escapement angle\nTheta1 = (pi/6);  % Initial phase angle of metronome 1\nTheta2 = (pi/8); % Initial phase angle of metronome 2\nTheta3 = (pi/12);  % Initial phase angle of metronome 3\n\n% Calculate number of metronomes based on length of input signal\nn = numel(eval(get_param(''sldemo_metro_foreach/Initial Position'', ''Value'')));\n");
 wks = ...
    [];

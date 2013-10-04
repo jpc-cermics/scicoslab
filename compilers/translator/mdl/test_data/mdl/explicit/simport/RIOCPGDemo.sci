@@ -950,9 +950,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 RIOCPGDemo = subsystem_0 ();
-RIOCPGDemo = set_final_time (RIOCPGDemo, "10");
+RIOCPGDemo = set_model_final_simulation_time (RIOCPGDemo, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode45"; "1" ];
-RIOCPGDemo = set_solver_parameters (RIOCPGDemo, tol);
+RIOCPGDemo = set_model_solver_parameters (RIOCPGDemo, tol);
 wks = ...
    [];
 RIOCPGDemo = set_model_workspace (RIOCPGDemo, wks);

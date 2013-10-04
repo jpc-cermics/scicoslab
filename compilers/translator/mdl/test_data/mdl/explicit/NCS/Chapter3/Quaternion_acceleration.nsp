@@ -983,9 +983,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Quaternion_acceleration = subsystem_0 ();
-Quaternion_acceleration = set_final_time (Quaternion_acceleration, "10.0");
+Quaternion_acceleration = set_model_final_simulation_time (Quaternion_acceleration, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-Quaternion_acceleration = set_solver_parameters (Quaternion_acceleration, tol);
+Quaternion_acceleration = set_model_solver_parameters (Quaternion_acceleration, tol);
 wks = ...
    [];
 Quaternion_acceleration = set_model_workspace (Quaternion_acceleration, wks);

@@ -539,9 +539,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_adc_quantize = subsystem_0 ();
-sldemo_adc_quantize = set_final_time (sldemo_adc_quantize, "6000");
+sldemo_adc_quantize = set_model_final_simulation_time (sldemo_adc_quantize, "6000");
 tol = [ "auto"; "1e-3"; "auto"; "6000"; "0"; "VariableStepDiscrete"; "0.1" ];
-sldemo_adc_quantize = set_solver_parameters (sldemo_adc_quantize, tol);
+sldemo_adc_quantize = set_model_solver_parameters (sldemo_adc_quantize, tol);
 sldemo_adc_quantize = set_model_stop_fcn (sldemo_adc_quantize, "if exist(''yout'')\n if isstruct(yout)\n  adc_ploth = figure;\n  plot(yout.signals(1).values,double(yout.signals(2).values),''bo-''), grid, hold on, plot([0,4096],[0,4096],''g''), hold off\n  title(sprintf(''Idealized A/D converter quantization algorithm \n (Zoom in close with the mouse to see behavior details)''))\n  zoom on\n end\nend\n");
 sldemo_adc_quantize = set_model_start_fcn (sldemo_adc_quantize, "if exist(''adc_ploth'')\n  if ishghandle(adc_ploth,''figure'')\n    close(adc_ploth)\n  end\n  clear adc_ploth\nend\n");
 sldemo_adc_quantize = set_model_init_fcn (sldemo_adc_quantize, "\n");

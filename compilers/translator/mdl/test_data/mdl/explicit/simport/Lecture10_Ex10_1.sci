@@ -655,9 +655,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Lecture10_Ex10_1 = subsystem_0 ();
-Lecture10_Ex10_1 = set_final_time (Lecture10_Ex10_1, "1000.0");
+Lecture10_Ex10_1 = set_model_final_simulation_time (Lecture10_Ex10_1, "1000.0");
 tol = [ "auto"; "1e-3"; "auto"; "1000.0"; "0"; "ode45"; "auto" ];
-Lecture10_Ex10_1 = set_solver_parameters (Lecture10_Ex10_1, tol);
+Lecture10_Ex10_1 = set_model_solver_parameters (Lecture10_Ex10_1, tol);
 wks = ...
    [];
 Lecture10_Ex10_1 = set_model_workspace (Lecture10_Ex10_1, wks);

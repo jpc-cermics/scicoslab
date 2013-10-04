@@ -1098,9 +1098,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_radar = subsystem_0 ();
-sldemo_radar = set_final_time (sldemo_radar, "100");
+sldemo_radar = set_model_final_simulation_time (sldemo_radar, "100");
 tol = [ "1e-6"; "1e-3"; "auto"; "100"; "0"; "ode5"; "0.1" ];
-sldemo_radar = set_solver_parameters (sldemo_radar, tol);
+sldemo_radar = set_model_solver_parameters (sldemo_radar, tol);
 sldemo_radar = set_model_stop_fcn (sldemo_radar, "aero_radplot;");
 sldemo_radar = set_model_start_fcn (sldemo_radar, "clear radarLogsOut");
 wks = ...

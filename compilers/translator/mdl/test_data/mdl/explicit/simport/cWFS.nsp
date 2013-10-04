@@ -658,9 +658,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 cWFS = subsystem_0 ();
-cWFS = set_final_time (cWFS, "10.0");
+cWFS = set_model_final_simulation_time (cWFS, "10.0");
 tol = [ "1e-6"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-cWFS = set_solver_parameters (cWFS, tol);
+cWFS = set_model_solver_parameters (cWFS, tol);
 wks = ...
    [];
 cWFS = set_model_workspace (cWFS, wks);

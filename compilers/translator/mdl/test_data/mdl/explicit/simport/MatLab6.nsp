@@ -633,9 +633,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 MatLab1com = subsystem_0 ();
-MatLab1com = set_final_time (MatLab1com, "10000");
+MatLab1com = set_model_final_simulation_time (MatLab1com, "10000");
 tol = [ "auto"; "1e-3"; "auto"; "10000"; "0"; "ode45"; "auto" ];
-MatLab1com = set_solver_parameters (MatLab1com, tol);
+MatLab1com = set_model_solver_parameters (MatLab1com, tol);
 wks = ...
    [];
 MatLab1com = set_model_workspace (MatLab1com, wks);

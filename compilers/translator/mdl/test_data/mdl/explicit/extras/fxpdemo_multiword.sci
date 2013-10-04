@@ -250,9 +250,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 fxpdemo_multiword = subsystem_0 ();
-fxpdemo_multiword = set_final_time (fxpdemo_multiword, "1");
+fxpdemo_multiword = set_model_final_simulation_time (fxpdemo_multiword, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
-fxpdemo_multiword = set_solver_parameters (fxpdemo_multiword, tol);
+fxpdemo_multiword = set_model_solver_parameters (fxpdemo_multiword, tol);
 wks = ...
    [];
 fxpdemo_multiword = set_model_workspace (fxpdemo_multiword, wks);

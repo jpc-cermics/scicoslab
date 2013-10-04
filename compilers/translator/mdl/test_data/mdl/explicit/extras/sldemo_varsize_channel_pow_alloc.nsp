@@ -1541,9 +1541,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_varsize_channel_pow_alloc = subsystem_0 ();
-sldemo_varsize_channel_pow_alloc = set_final_time (sldemo_varsize_channel_pow_alloc, "10.0");
+sldemo_varsize_channel_pow_alloc = set_model_final_simulation_time (sldemo_varsize_channel_pow_alloc, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-sldemo_varsize_channel_pow_alloc = set_solver_parameters (sldemo_varsize_channel_pow_alloc, tol);
+sldemo_varsize_channel_pow_alloc = set_model_solver_parameters (sldemo_varsize_channel_pow_alloc, tol);
 wks = ...
    [];
 sldemo_varsize_channel_pow_alloc = set_model_workspace (sldemo_varsize_channel_pow_alloc, wks);

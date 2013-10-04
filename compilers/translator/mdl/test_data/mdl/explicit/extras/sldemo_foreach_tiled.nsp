@@ -478,9 +478,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_foreach_tiled = subsystem_0 ();
-sldemo_foreach_tiled = set_final_time (sldemo_foreach_tiled, "1.0");
+sldemo_foreach_tiled = set_model_final_simulation_time (sldemo_foreach_tiled, "1.0");
 tol = [ "auto"; "1e-3"; "auto"; "1.0"; "0"; "FixedStepDiscrete"; "auto" ];
-sldemo_foreach_tiled = set_solver_parameters (sldemo_foreach_tiled, tol);
+sldemo_foreach_tiled = set_model_solver_parameters (sldemo_foreach_tiled, tol);
 wks = ...
    [];
 sldemo_foreach_tiled = set_model_workspace (sldemo_foreach_tiled, wks);

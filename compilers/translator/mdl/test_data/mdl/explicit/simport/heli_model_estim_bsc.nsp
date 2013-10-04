@@ -1294,9 +1294,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 heli_model_estim_bsc = subsystem_0 ();
-heli_model_estim_bsc = set_final_time (heli_model_estim_bsc, "%inf");
+heli_model_estim_bsc = set_model_final_simulation_time (heli_model_estim_bsc, "%inf");
 tol = [ "auto"; "1e-4"; "auto"; "%inf"; "0"; "ode45"; "auto" ];
-heli_model_estim_bsc = set_solver_parameters (heli_model_estim_bsc, tol);
+heli_model_estim_bsc = set_model_solver_parameters (heli_model_estim_bsc, tol);
 wks = ...
    [];
 heli_model_estim_bsc = set_model_workspace (heli_model_estim_bsc, wks);

@@ -625,9 +625,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 fxpdemo_parallel_form = subsystem_0 ();
-fxpdemo_parallel_form = set_final_time (fxpdemo_parallel_form, "200");
+fxpdemo_parallel_form = set_model_final_simulation_time (fxpdemo_parallel_form, "200");
 tol = [ "auto"; "1e-3"; "auto"; "200"; "0"; "FixedStepDiscrete"; "auto" ];
-fxpdemo_parallel_form = set_solver_parameters (fxpdemo_parallel_form, tol);
+fxpdemo_parallel_form = set_model_solver_parameters (fxpdemo_parallel_form, tol);
 wks = ...
    [];
 fxpdemo_parallel_form = set_model_workspace (fxpdemo_parallel_form, wks);

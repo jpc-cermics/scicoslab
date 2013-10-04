@@ -1020,9 +1020,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 faves = subsystem_0 ();
-faves = set_final_time (faves, "%inf");
+faves = set_model_final_simulation_time (faves, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode45"; "auto" ];
-faves = set_solver_parameters (faves, tol);
+faves = set_model_solver_parameters (faves, tol);
 wks = ...
    [];
 faves = set_model_workspace (faves, wks);

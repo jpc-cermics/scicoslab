@@ -5990,9 +5990,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 powerwindowlibdsp = subsystem_0 ();
-powerwindowlibdsp = set_final_time (powerwindowlibdsp, "10.0");
+powerwindowlibdsp = set_model_final_simulation_time (powerwindowlibdsp, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-powerwindowlibdsp = set_solver_parameters (powerwindowlibdsp, tol);
+powerwindowlibdsp = set_model_solver_parameters (powerwindowlibdsp, tol);
 wks = ...
    [];
 powerwindowlibdsp = set_model_workspace (powerwindowlibdsp, wks);

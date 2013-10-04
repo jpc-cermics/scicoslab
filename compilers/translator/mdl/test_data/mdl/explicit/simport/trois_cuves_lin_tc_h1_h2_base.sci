@@ -902,9 +902,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 trois_cuves_lin_tc_h1_h2_base = subsystem_0 ();
-trois_cuves_lin_tc_h1_h2_base = set_final_time (trois_cuves_lin_tc_h1_h2_base, "200");
+trois_cuves_lin_tc_h1_h2_base = set_model_final_simulation_time (trois_cuves_lin_tc_h1_h2_base, "200");
 tol = [ "auto"; "1e-3"; "auto"; "200"; "0"; "ode45"; "10" ];
-trois_cuves_lin_tc_h1_h2_base = set_solver_parameters (trois_cuves_lin_tc_h1_h2_base, tol);
+trois_cuves_lin_tc_h1_h2_base = set_model_solver_parameters (trois_cuves_lin_tc_h1_h2_base, tol);
 wks = ...
    [];
 trois_cuves_lin_tc_h1_h2_base = set_model_workspace (trois_cuves_lin_tc_h1_h2_base, wks);

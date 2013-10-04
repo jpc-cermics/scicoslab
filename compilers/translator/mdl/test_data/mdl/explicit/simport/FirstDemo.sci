@@ -94,9 +94,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 FirstDemo = subsystem_0 ();
-FirstDemo = set_final_time (FirstDemo, "10.0");
+FirstDemo = set_model_final_simulation_time (FirstDemo, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-FirstDemo = set_solver_parameters (FirstDemo, tol);
+FirstDemo = set_model_solver_parameters (FirstDemo, tol);
 wks = ...
    [];
 FirstDemo = set_model_workspace (FirstDemo, wks);

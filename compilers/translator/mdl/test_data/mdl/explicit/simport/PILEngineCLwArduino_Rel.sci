@@ -2386,9 +2386,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 PILEngineCLwArduino_Rel = subsystem_0 ();
-PILEngineCLwArduino_Rel = set_final_time (PILEngineCLwArduino_Rel, "10");
+PILEngineCLwArduino_Rel = set_model_final_simulation_time (PILEngineCLwArduino_Rel, "10");
 tol = [ "1e-6"; "1e-3"; "auto"; "10"; "0"; "ode3"; "auto" ];
-PILEngineCLwArduino_Rel = set_solver_parameters (PILEngineCLwArduino_Rel, tol);
+PILEngineCLwArduino_Rel = set_model_solver_parameters (PILEngineCLwArduino_Rel, tol);
 PILEngineCLwArduino_Rel = set_model_preload_fcn (PILEngineCLwArduino_Rel, "Kp =0.0614; Ki = 0.0723;\nload(''PILBusDefinitionSingle_Rel.mat'')");
 wks = ...
    [];

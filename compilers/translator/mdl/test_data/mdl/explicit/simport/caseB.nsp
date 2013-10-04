@@ -491,9 +491,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 caseB = subsystem_0 ();
-caseB = set_final_time (caseB, "10.0");
+caseB = set_model_final_simulation_time (caseB, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-caseB = set_solver_parameters (caseB, tol);
+caseB = set_model_solver_parameters (caseB, tol);
 wks = ...
    [" //Define dynamics";
     "A = [0.2,0;0.5,-0.2]; // open-loop A-matrix has poles in 0.2 and -0.2";

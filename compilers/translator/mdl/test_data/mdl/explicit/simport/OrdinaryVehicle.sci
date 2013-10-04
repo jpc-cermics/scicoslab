@@ -1869,9 +1869,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 OrdinaryVehicle = subsystem_0 ();
-OrdinaryVehicle = set_final_time (OrdinaryVehicle, "1220");
+OrdinaryVehicle = set_model_final_simulation_time (OrdinaryVehicle, "1220");
 tol = [ "auto"; "1e-3"; "auto"; "1220"; "0"; "FixedStepDiscrete"; "auto" ];
-OrdinaryVehicle = set_solver_parameters (OrdinaryVehicle, tol);
+OrdinaryVehicle = set_model_solver_parameters (OrdinaryVehicle, tol);
 wks = ...
    [];
 OrdinaryVehicle = set_model_workspace (OrdinaryVehicle, wks);

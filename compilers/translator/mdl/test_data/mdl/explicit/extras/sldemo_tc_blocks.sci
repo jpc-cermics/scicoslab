@@ -1537,9 +1537,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_tc_blocks = subsystem_0 ();
-sldemo_tc_blocks = set_final_time (sldemo_tc_blocks, "1");
+sldemo_tc_blocks = set_model_final_simulation_time (sldemo_tc_blocks, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
-sldemo_tc_blocks = set_solver_parameters (sldemo_tc_blocks, tol);
+sldemo_tc_blocks = set_model_solver_parameters (sldemo_tc_blocks, tol);
 wks = ...
    ["load(""sldemo_tc_blocks_data.mat"")"];
 sldemo_tc_blocks = set_model_workspace (sldemo_tc_blocks, wks);

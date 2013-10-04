@@ -6460,9 +6460,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 vision_turtle = subsystem_0 ();
-vision_turtle = set_final_time (vision_turtle, "100000");
+vision_turtle = set_model_final_simulation_time (vision_turtle, "100000");
 tol = [ "auto"; "1e-3"; "auto"; "100000"; "0"; "FixedStepDiscrete"; "auto" ];
-vision_turtle = set_solver_parameters (vision_turtle, tol);
+vision_turtle = set_model_solver_parameters (vision_turtle, tol);
 wks = ...
    [];
 vision_turtle = set_model_workspace (vision_turtle, wks);

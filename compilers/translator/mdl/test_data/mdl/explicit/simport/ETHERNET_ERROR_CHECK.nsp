@@ -1188,9 +1188,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 ETHERNET_ERROR_CHECK = subsystem_0 ();
-ETHERNET_ERROR_CHECK = set_final_time (ETHERNET_ERROR_CHECK, "10000 * T");
+ETHERNET_ERROR_CHECK = set_model_final_simulation_time (ETHERNET_ERROR_CHECK, "10000 * T");
 tol = [ "auto"; "1e-3"; "auto"; "10000 * T"; "0"; "ode45"; "auto" ];
-ETHERNET_ERROR_CHECK = set_solver_parameters (ETHERNET_ERROR_CHECK, tol);
+ETHERNET_ERROR_CHECK = set_model_solver_parameters (ETHERNET_ERROR_CHECK, tol);
 ETHERNET_ERROR_CHECK = set_model_preload_fcn (ETHERNET_ERROR_CHECK, "R=10e6;    % Bit rate\nT=1/R;      % Bit duration\nfL=2e6;     % Lower frequency of cable characteristic\nfH=80e6;  % Upper frequency of cable characteristic\n");
 wks = ...
    [];

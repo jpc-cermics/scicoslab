@@ -6225,9 +6225,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 aero_guidance = subsystem_0 ();
-aero_guidance = set_final_time (aero_guidance, "20");
+aero_guidance = set_model_final_simulation_time (aero_guidance, "20");
 tol = [ "1e-6"; "1e-3"; "auto"; "20"; "0"; "ode45"; "auto" ];
-aero_guidance = set_solver_parameters (aero_guidance, tol);
+aero_guidance = set_model_solver_parameters (aero_guidance, tol);
 aero_guidance = set_model_stop_fcn (aero_guidance, "aero_guid_plot");
 aero_guidance = set_model_preload_fcn (aero_guidance, "aero_guid_dat");
 wks = ...

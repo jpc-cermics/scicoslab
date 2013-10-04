@@ -502,9 +502,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 FunctionalDCDC_week11 = subsystem_0 ();
-FunctionalDCDC_week11 = set_final_time (FunctionalDCDC_week11, "3");
+FunctionalDCDC_week11 = set_model_final_simulation_time (FunctionalDCDC_week11, "3");
 tol = [ "auto"; "1e-3"; "auto"; "3"; "0"; "ode45"; "auto" ];
-FunctionalDCDC_week11 = set_solver_parameters (FunctionalDCDC_week11, tol);
+FunctionalDCDC_week11 = set_model_solver_parameters (FunctionalDCDC_week11, tol);
 wks = ...
    [];
 FunctionalDCDC_week11 = set_model_workspace (FunctionalDCDC_week11, wks);

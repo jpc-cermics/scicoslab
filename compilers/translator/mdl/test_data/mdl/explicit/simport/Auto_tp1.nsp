@@ -268,9 +268,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 auto_tp1 = subsystem_0 ();
-auto_tp1 = set_final_time (auto_tp1, "1000");
+auto_tp1 = set_model_final_simulation_time (auto_tp1, "1000");
 tol = [ "auto"; "1e-3"; "auto"; "1000"; "0"; "ode45"; "auto" ];
-auto_tp1 = set_solver_parameters (auto_tp1, tol);
+auto_tp1 = set_model_solver_parameters (auto_tp1, tol);
 wks = ...
    [];
 auto_tp1 = set_model_workspace (auto_tp1, wks);

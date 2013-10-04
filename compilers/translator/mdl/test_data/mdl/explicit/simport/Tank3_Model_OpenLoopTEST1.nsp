@@ -889,9 +889,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Tank3_Model_OpenLoopTEST1 = subsystem_0 ();
-Tank3_Model_OpenLoopTEST1 = set_final_time (Tank3_Model_OpenLoopTEST1, "1000");
+Tank3_Model_OpenLoopTEST1 = set_model_final_simulation_time (Tank3_Model_OpenLoopTEST1, "1000");
 tol = [ "1e-6"; "1e-3"; "auto"; "1000"; "0"; "ode5"; "auto" ];
-Tank3_Model_OpenLoopTEST1 = set_solver_parameters (Tank3_Model_OpenLoopTEST1, tol);
+Tank3_Model_OpenLoopTEST1 = set_model_solver_parameters (Tank3_Model_OpenLoopTEST1, tol);
 wks = ...
    [];
 Tank3_Model_OpenLoopTEST1 = set_model_workspace (Tank3_Model_OpenLoopTEST1, wks);

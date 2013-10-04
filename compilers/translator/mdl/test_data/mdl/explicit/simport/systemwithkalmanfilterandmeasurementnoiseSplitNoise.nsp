@@ -607,9 +607,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 systemwithkalmanfilterandmeasurementnoiseSplitNoise = subsystem_0 ();
-systemwithkalmanfilterandmeasurementnoiseSplitNoise = set_final_time (systemwithkalmanfilterandmeasurementnoiseSplitNoise, "10.0");
+systemwithkalmanfilterandmeasurementnoiseSplitNoise = set_model_final_simulation_time (systemwithkalmanfilterandmeasurementnoiseSplitNoise, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-systemwithkalmanfilterandmeasurementnoiseSplitNoise = set_solver_parameters (systemwithkalmanfilterandmeasurementnoiseSplitNoise, tol);
+systemwithkalmanfilterandmeasurementnoiseSplitNoise = set_model_solver_parameters (systemwithkalmanfilterandmeasurementnoiseSplitNoise, tol);
 wks = ...
    [];
 systemwithkalmanfilterandmeasurementnoiseSplitNoise = set_model_workspace (systemwithkalmanfilterandmeasurementnoiseSplitNoise, wks);

@@ -1538,9 +1538,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 f14c = subsystem_0 ();
-f14c = set_final_time (f14c, "2");
+f14c = set_model_final_simulation_time (f14c, "2");
 tol = [ "1e-6"; "1e-4"; "auto"; "2"; "0"; "ode23"; ".01" ];
-f14c = set_solver_parameters (f14c, tol);
+f14c = set_model_solver_parameters (f14c, tol);
 f14c = set_model_preload_fcn (f14c, "f14dat");
 wks = ...
    [];

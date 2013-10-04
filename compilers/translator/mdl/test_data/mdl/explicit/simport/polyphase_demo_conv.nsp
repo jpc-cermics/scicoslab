@@ -1370,9 +1370,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 polyphase_demo_conv = subsystem_0 ();
-polyphase_demo_conv = set_final_time (polyphase_demo_conv, "10");
+polyphase_demo_conv = set_model_final_simulation_time (polyphase_demo_conv, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "VariableStepDiscrete"; "0.2" ];
-polyphase_demo_conv = set_solver_parameters (polyphase_demo_conv, tol);
+polyphase_demo_conv = set_model_solver_parameters (polyphase_demo_conv, tol);
 wks = ...
    [];
 polyphase_demo_conv = set_model_workspace (polyphase_demo_conv, wks);

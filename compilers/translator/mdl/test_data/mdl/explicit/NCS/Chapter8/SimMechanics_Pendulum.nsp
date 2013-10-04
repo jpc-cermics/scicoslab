@@ -367,9 +367,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 SimMechanics_Pendulum = subsystem_0 ();
-SimMechanics_Pendulum = set_final_time (SimMechanics_Pendulum, "100");
+SimMechanics_Pendulum = set_model_final_simulation_time (SimMechanics_Pendulum, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode45"; "0.1" ];
-SimMechanics_Pendulum = set_solver_parameters (SimMechanics_Pendulum, tol);
+SimMechanics_Pendulum = set_model_solver_parameters (SimMechanics_Pendulum, tol);
 wks = ...
    [];
 SimMechanics_Pendulum = set_model_workspace (SimMechanics_Pendulum, wks);

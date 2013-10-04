@@ -4745,9 +4745,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_fuelsys = subsystem_0 ();
-sldemo_fuelsys = set_final_time (sldemo_fuelsys, "8");
+sldemo_fuelsys = set_model_final_simulation_time (sldemo_fuelsys, "8");
 tol = [ "1e-6"; "1e-5"; "auto"; "8"; "0"; "ode45"; "auto" ];
-sldemo_fuelsys = set_solver_parameters (sldemo_fuelsys, tol);
+sldemo_fuelsys = set_model_solver_parameters (sldemo_fuelsys, tol);
 wks = ...
    ["load(''sldemo_fuelsys_data'')"];
 sldemo_fuelsys = set_model_workspace (sldemo_fuelsys, wks);

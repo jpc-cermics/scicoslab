@@ -228,9 +228,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 multipleMaskVars = subsystem_0 ();
-multipleMaskVars = set_final_time (multipleMaskVars, "10.0");
+multipleMaskVars = set_model_final_simulation_time (multipleMaskVars, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-multipleMaskVars = set_solver_parameters (multipleMaskVars, tol);
+multipleMaskVars = set_model_solver_parameters (multipleMaskVars, tol);
 wks = ...
    [];
 multipleMaskVars = set_model_workspace (multipleMaskVars, wks);

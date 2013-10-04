@@ -710,9 +710,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 capasplan2 = subsystem_0 ();
-capasplan2 = set_final_time (capasplan2, "1210.0");
+capasplan2 = set_model_final_simulation_time (capasplan2, "1210.0");
 tol = [ "1e-6"; "1e-3"; "auto"; "1210.0"; "0"; "ode45"; "auto" ];
-capasplan2 = set_solver_parameters (capasplan2, tol);
+capasplan2 = set_model_solver_parameters (capasplan2, tol);
 wks = ...
    [];
 capasplan2 = set_model_workspace (capasplan2, wks);

@@ -826,9 +826,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_boiler = subsystem_0 ();
-sldemo_boiler = set_final_time (sldemo_boiler, "1400");
+sldemo_boiler = set_model_final_simulation_time (sldemo_boiler, "1400");
 tol = [ "auto"; "1e-3"; "auto"; "1400"; "0"; "ode45"; "auto" ];
-sldemo_boiler = set_solver_parameters (sldemo_boiler, tol);
+sldemo_boiler = set_model_solver_parameters (sldemo_boiler, tol);
 wks = ...
    [];
 sldemo_boiler = set_model_workspace (sldemo_boiler, wks);

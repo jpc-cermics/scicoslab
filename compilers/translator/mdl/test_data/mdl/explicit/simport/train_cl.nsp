@@ -813,9 +813,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 train_cl = subsystem_0 ();
-train_cl = set_final_time (train_cl, "1000");
+train_cl = set_model_final_simulation_time (train_cl, "1000");
 tol = [ "1e-6"; "1e-3"; "auto"; "1000"; "0"; "ode45"; "auto" ];
-train_cl = set_solver_parameters (train_cl, tol);
+train_cl = set_model_solver_parameters (train_cl, tol);
 wks = ...
    [];
 train_cl = set_model_workspace (train_cl, wks);

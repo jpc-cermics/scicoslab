@@ -50,9 +50,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_mdlref_counter_datamngt_lib = subsystem_0 ();
-sldemo_mdlref_counter_datamngt_lib = set_final_time (sldemo_mdlref_counter_datamngt_lib, "10.0");
+sldemo_mdlref_counter_datamngt_lib = set_model_final_simulation_time (sldemo_mdlref_counter_datamngt_lib, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-sldemo_mdlref_counter_datamngt_lib = set_solver_parameters (sldemo_mdlref_counter_datamngt_lib, tol);
+sldemo_mdlref_counter_datamngt_lib = set_model_solver_parameters (sldemo_mdlref_counter_datamngt_lib, tol);
 wks = ...
    [];
 sldemo_mdlref_counter_datamngt_lib = set_model_workspace (sldemo_mdlref_counter_datamngt_lib, wks);

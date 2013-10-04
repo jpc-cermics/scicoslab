@@ -298,9 +298,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 motor = subsystem_0 ();
-motor = set_final_time (motor, "3");
+motor = set_model_final_simulation_time (motor, "3");
 tol = [ "1e-6"; "1e-3"; "auto"; "3"; "0"; "ode45"; "auto" ];
-motor = set_solver_parameters (motor, tol);
+motor = set_model_solver_parameters (motor, tol);
 wks = ...
    [];
 motor = set_model_workspace (motor, wks);

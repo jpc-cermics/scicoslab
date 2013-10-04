@@ -1513,9 +1513,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 BD_CONVAT = subsystem_0 ();
-BD_CONVAT = set_final_time (BD_CONVAT, "max(cyc_mph(:, 1))");
+BD_CONVAT = set_model_final_simulation_time (BD_CONVAT, "max(cyc_mph(:, 1))");
 tol = [ "1e-3"; "1e-3"; "auto"; "max(cyc_mph(:, 1))"; "0"; "ode1"; "1" ];
-BD_CONVAT = set_solver_parameters (BD_CONVAT, tol);
+BD_CONVAT = set_model_solver_parameters (BD_CONVAT, tol);
 wks = ...
    [];
 BD_CONVAT = set_model_workspace (BD_CONVAT, wks);

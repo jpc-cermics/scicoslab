@@ -508,9 +508,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_mdlref_bus = subsystem_0 ();
-sldemo_mdlref_bus = set_final_time (sldemo_mdlref_bus, "30");
+sldemo_mdlref_bus = set_model_final_simulation_time (sldemo_mdlref_bus, "30");
 tol = [ "auto"; "1e-3"; "auto"; "30"; "0"; "FixedStepDiscrete"; "auto" ];
-sldemo_mdlref_bus = set_solver_parameters (sldemo_mdlref_bus, tol);
+sldemo_mdlref_bus = set_model_solver_parameters (sldemo_mdlref_bus, tol);
 sldemo_mdlref_bus = set_model_preload_fcn (sldemo_mdlref_bus, "load sldemo_mdlref_counter_bus.mat");
 wks = ...
    [];

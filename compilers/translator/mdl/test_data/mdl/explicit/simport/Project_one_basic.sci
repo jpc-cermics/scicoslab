@@ -875,9 +875,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Project_one_basic = subsystem_0 ();
-Project_one_basic = set_final_time (Project_one_basic, "10");
+Project_one_basic = set_model_final_simulation_time (Project_one_basic, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode45"; "0.001" ];
-Project_one_basic = set_solver_parameters (Project_one_basic, tol);
+Project_one_basic = set_model_solver_parameters (Project_one_basic, tol);
 wks = ...
    [];
 Project_one_basic = set_model_workspace (Project_one_basic, wks);

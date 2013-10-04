@@ -103,9 +103,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sfcndemo_sfun_varargm = subsystem_0 ();
-sfcndemo_sfun_varargm = set_final_time (sfcndemo_sfun_varargm, "10");
+sfcndemo_sfun_varargm = set_model_final_simulation_time (sfcndemo_sfun_varargm, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode45"; "auto" ];
-sfcndemo_sfun_varargm = set_solver_parameters (sfcndemo_sfun_varargm, tol);
+sfcndemo_sfun_varargm = set_model_solver_parameters (sfcndemo_sfun_varargm, tol);
 wks = ...
    [];
 sfcndemo_sfun_varargm = set_model_workspace (sfcndemo_sfun_varargm, wks);

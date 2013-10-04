@@ -1766,9 +1766,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 raketoplan = subsystem_0 ();
-raketoplan = set_final_time (raketoplan, "50");
+raketoplan = set_model_final_simulation_time (raketoplan, "50");
 tol = [ "auto"; "1e-3"; "auto"; "50"; "0"; "ode45"; "auto" ];
-raketoplan = set_solver_parameters (raketoplan, tol);
+raketoplan = set_model_solver_parameters (raketoplan, tol);
 wks = ...
    [];
 raketoplan = set_model_workspace (raketoplan, wks);

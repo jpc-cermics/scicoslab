@@ -349,9 +349,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 mesm533_211210 = subsystem_0 ();
-mesm533_211210 = set_final_time (mesm533_211210, "15");
+mesm533_211210 = set_model_final_simulation_time (mesm533_211210, "15");
 tol = [ "auto"; "1e-3"; "auto"; "15"; "0"; "ode45"; "auto" ];
-mesm533_211210 = set_solver_parameters (mesm533_211210, tol);
+mesm533_211210 = set_model_solver_parameters (mesm533_211210, tol);
 wks = ...
    [];
 mesm533_211210 = set_model_workspace (mesm533_211210, wks);

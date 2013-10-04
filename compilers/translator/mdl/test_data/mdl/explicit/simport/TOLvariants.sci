@@ -2428,9 +2428,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 TOLvariants = subsystem_0 ();
-TOLvariants = set_final_time (TOLvariants, "2");
+TOLvariants = set_model_final_simulation_time (TOLvariants, "2");
 tol = [ "auto"; "1e-3"; "auto"; "2"; "0"; "ode45"; "0.01" ];
-TOLvariants = set_solver_parameters (TOLvariants, tol);
+TOLvariants = set_model_solver_parameters (TOLvariants, tol);
 wks = ...
    [];
 TOLvariants = set_model_workspace (TOLvariants, wks);

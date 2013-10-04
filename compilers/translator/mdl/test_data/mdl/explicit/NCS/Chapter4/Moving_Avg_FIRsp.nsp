@@ -194,9 +194,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Moving_Avg_FIRsp = subsystem_0 ();
-Moving_Avg_FIRsp = set_final_time (Moving_Avg_FIRsp, "500");
+Moving_Avg_FIRsp = set_model_final_simulation_time (Moving_Avg_FIRsp, "500");
 tol = [ "auto"; "1e-3"; "auto"; "500"; "0"; "VariableStepDiscrete"; "auto" ];
-Moving_Avg_FIRsp = set_solver_parameters (Moving_Avg_FIRsp, tol);
+Moving_Avg_FIRsp = set_model_solver_parameters (Moving_Avg_FIRsp, tol);
 wks = ...
    [];
 Moving_Avg_FIRsp = set_model_workspace (Moving_Avg_FIRsp, wks);

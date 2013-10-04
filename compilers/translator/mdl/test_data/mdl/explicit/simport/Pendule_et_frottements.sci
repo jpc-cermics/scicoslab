@@ -995,9 +995,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Pendule_et_frottements_75 = subsystem_0 ();
-Pendule_et_frottements_75 = set_final_time (Pendule_et_frottements_75, "50");
+Pendule_et_frottements_75 = set_model_final_simulation_time (Pendule_et_frottements_75, "50");
 tol = [ "auto"; "1e-3"; "auto"; "50"; "0"; "FixedStepDiscrete"; "auto" ];
-Pendule_et_frottements_75 = set_solver_parameters (Pendule_et_frottements_75, tol);
+Pendule_et_frottements_75 = set_model_solver_parameters (Pendule_et_frottements_75, tol);
 wks = ...
    [];
 Pendule_et_frottements_75 = set_model_workspace (Pendule_et_frottements_75, wks);

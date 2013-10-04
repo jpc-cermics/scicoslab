@@ -334,9 +334,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_zeroxing = subsystem_0 ();
-sldemo_zeroxing = set_final_time (sldemo_zeroxing, "10");
+sldemo_zeroxing = set_model_final_simulation_time (sldemo_zeroxing, "10");
 tol = [ "1e-6"; "1e-3"; "auto"; "10"; "0"; "VariableStepDiscrete"; "auto" ];
-sldemo_zeroxing = set_solver_parameters (sldemo_zeroxing, tol);
+sldemo_zeroxing = set_model_solver_parameters (sldemo_zeroxing, tol);
 sldemo_zeroxing = set_model_start_fcn (sldemo_zeroxing, "set_param(''sldemo_zeroxing/Scope'',''Open'',''on'')");
 wks = ...
    [];

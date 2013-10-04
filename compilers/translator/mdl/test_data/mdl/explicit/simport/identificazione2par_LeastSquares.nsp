@@ -1205,9 +1205,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 identificazione2par_LeastSquares = subsystem_0 ();
-identificazione2par_LeastSquares = set_final_time (identificazione2par_LeastSquares, "200.0");
+identificazione2par_LeastSquares = set_model_final_simulation_time (identificazione2par_LeastSquares, "200.0");
 tol = [ "auto"; "1e-3"; "auto"; "200.0"; "0"; "ode4"; "auto" ];
-identificazione2par_LeastSquares = set_solver_parameters (identificazione2par_LeastSquares, tol);
+identificazione2par_LeastSquares = set_model_solver_parameters (identificazione2par_LeastSquares, tol);
 wks = ...
    [];
 identificazione2par_LeastSquares = set_model_workspace (identificazione2par_LeastSquares, wks);

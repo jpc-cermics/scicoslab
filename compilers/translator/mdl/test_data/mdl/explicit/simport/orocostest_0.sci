@@ -153,9 +153,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 orocostest = subsystem_0 ();
-orocostest = set_final_time (orocostest, "10.0");
+orocostest = set_model_final_simulation_time (orocostest, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode3"; "auto" ];
-orocostest = set_solver_parameters (orocostest, tol);
+orocostest = set_model_solver_parameters (orocostest, tol);
 wks = ...
    [];
 orocostest = set_model_workspace (orocostest, wks);

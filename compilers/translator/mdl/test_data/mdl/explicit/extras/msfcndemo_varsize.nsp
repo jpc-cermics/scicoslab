@@ -743,9 +743,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 msfcndemo_varsize = subsystem_0 ();
-msfcndemo_varsize = set_final_time (msfcndemo_varsize, "2.0");
+msfcndemo_varsize = set_model_final_simulation_time (msfcndemo_varsize, "2.0");
 tol = [ "auto"; "1e-3"; "auto"; "2.0"; "0"; "FixedStepDiscrete"; "auto" ];
-msfcndemo_varsize = set_solver_parameters (msfcndemo_varsize, tol);
+msfcndemo_varsize = set_model_solver_parameters (msfcndemo_varsize, tol);
 wks = ...
    [];
 msfcndemo_varsize = set_model_workspace (msfcndemo_varsize, wks);

@@ -1261,9 +1261,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Goto_From_Scopes = subsystem_0 ();
-Goto_From_Scopes = set_final_time (Goto_From_Scopes, "10.0");
+Goto_From_Scopes = set_model_final_simulation_time (Goto_From_Scopes, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-Goto_From_Scopes = set_solver_parameters (Goto_From_Scopes, tol);
+Goto_From_Scopes = set_model_solver_parameters (Goto_From_Scopes, tol);
 wks = ...
    [];
 Goto_From_Scopes = set_model_workspace (Goto_From_Scopes, wks);

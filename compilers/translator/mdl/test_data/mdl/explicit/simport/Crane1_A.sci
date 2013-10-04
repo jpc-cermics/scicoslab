@@ -642,9 +642,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Crane1_A = subsystem_0 ();
-Crane1_A = set_final_time (Crane1_A, "100.0");
+Crane1_A = set_model_final_simulation_time (Crane1_A, "100.0");
 tol = [ "auto"; "1e-3"; "auto"; "100.0"; "0"; "ode45"; "auto" ];
-Crane1_A = set_solver_parameters (Crane1_A, tol);
+Crane1_A = set_model_solver_parameters (Crane1_A, tol);
 wks = ...
    [];
 Crane1_A = set_model_workspace (Crane1_A, wks);

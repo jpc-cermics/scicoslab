@@ -360,9 +360,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Rayleigh_Sim = subsystem_0 ();
-Rayleigh_Sim = set_final_time (Rayleigh_Sim, "10.0");
+Rayleigh_Sim = set_model_final_simulation_time (Rayleigh_Sim, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "VariableStepDiscrete"; "auto" ];
-Rayleigh_Sim = set_solver_parameters (Rayleigh_Sim, tol);
+Rayleigh_Sim = set_model_solver_parameters (Rayleigh_Sim, tol);
 Rayleigh_Sim = set_model_stop_fcn (Rayleigh_Sim, "y = simout.signals.values;\nhist(y,100)");
 wks = ...
    [];

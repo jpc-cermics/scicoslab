@@ -4419,9 +4419,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 ssc_sf_battery_management = subsystem_0 ();
-ssc_sf_battery_management = set_final_time (ssc_sf_battery_management, "2000");
+ssc_sf_battery_management = set_model_final_simulation_time (ssc_sf_battery_management, "2000");
 tol = [ "auto"; "1e-5"; "auto"; "2000"; "0"; "ode15s"; "auto" ];
-ssc_sf_battery_management = set_solver_parameters (ssc_sf_battery_management, tol);
+ssc_sf_battery_management = set_model_solver_parameters (ssc_sf_battery_management, tol);
 ssc_sf_battery_management = set_model_preload_fcn (ssc_sf_battery_management, "ModelPath = fileparts(get_param(bdroot,''FileName''));\naddpath(ModelPath);\nload AlternatorTableData.mat");
 wks = ...
    [];

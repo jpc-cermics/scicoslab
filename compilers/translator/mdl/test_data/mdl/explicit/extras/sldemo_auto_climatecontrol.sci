@@ -2521,9 +2521,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_auto_climatecontrol = subsystem_0 ();
-sldemo_auto_climatecontrol = set_final_time (sldemo_auto_climatecontrol, "1000.0");
+sldemo_auto_climatecontrol = set_model_final_simulation_time (sldemo_auto_climatecontrol, "1000.0");
 tol = [ "auto"; "1e-3"; "auto"; "1000.0"; "0"; "ode45"; "auto" ];
-sldemo_auto_climatecontrol = set_solver_parameters (sldemo_auto_climatecontrol, tol);
+sldemo_auto_climatecontrol = set_model_solver_parameters (sldemo_auto_climatecontrol, tol);
 wks = ...
    [];
 sldemo_auto_climatecontrol = set_model_workspace (sldemo_auto_climatecontrol, wks);

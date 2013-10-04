@@ -421,9 +421,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 fc_alternate = subsystem_0 ();
-fc_alternate = set_final_time (fc_alternate, "1");
+fc_alternate = set_model_final_simulation_time (fc_alternate, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
-fc_alternate = set_solver_parameters (fc_alternate, tol);
+fc_alternate = set_model_solver_parameters (fc_alternate, tol);
 wks = ...
    [];
 fc_alternate = set_model_workspace (fc_alternate, wks);

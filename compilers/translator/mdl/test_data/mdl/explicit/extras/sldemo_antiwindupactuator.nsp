@@ -451,9 +451,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_antiwindupactuator = subsystem_0 ();
-sldemo_antiwindupactuator = set_final_time (sldemo_antiwindupactuator, "200");
+sldemo_antiwindupactuator = set_model_final_simulation_time (sldemo_antiwindupactuator, "200");
 tol = [ "auto"; "1e-5"; "auto"; "200"; "0"; "ode45"; "auto" ];
-sldemo_antiwindupactuator = set_solver_parameters (sldemo_antiwindupactuator, tol);
+sldemo_antiwindupactuator = set_model_solver_parameters (sldemo_antiwindupactuator, tol);
 wks = ...
    [];
 sldemo_antiwindupactuator = set_model_workspace (sldemo_antiwindupactuator, wks);

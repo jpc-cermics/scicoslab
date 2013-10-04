@@ -325,9 +325,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 SimTut = subsystem_0 ();
-SimTut = set_final_time (SimTut, "20");
+SimTut = set_model_final_simulation_time (SimTut, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "ode45"; "auto" ];
-SimTut = set_solver_parameters (SimTut, tol);
+SimTut = set_model_solver_parameters (SimTut, tol);
 wks = ...
    [];
 SimTut = set_model_workspace (SimTut, wks);

@@ -1987,9 +1987,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Model_Car = subsystem_0 ();
-Model_Car = set_final_time (Model_Car, "10");
+Model_Car = set_model_final_simulation_time (Model_Car, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode45"; "1e-6" ];
-Model_Car = set_solver_parameters (Model_Car, tol);
+Model_Car = set_model_solver_parameters (Model_Car, tol);
 wks = ...
    [];
 Model_Car = set_model_workspace (Model_Car, wks);

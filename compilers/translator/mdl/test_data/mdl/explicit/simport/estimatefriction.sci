@@ -2098,9 +2098,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 estimatefriction = subsystem_0 ();
-estimatefriction = set_final_time (estimatefriction, "100");
+estimatefriction = set_model_final_simulation_time (estimatefriction, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode5"; "auto" ];
-estimatefriction = set_solver_parameters (estimatefriction, tol);
+estimatefriction = set_model_solver_parameters (estimatefriction, tol);
 wks = ...
    [];
 estimatefriction = set_model_workspace (estimatefriction, wks);

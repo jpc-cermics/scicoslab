@@ -129,9 +129,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Selector_StartingIndex = subsystem_0 ();
-Selector_StartingIndex = set_final_time (Selector_StartingIndex, "10.0");
+Selector_StartingIndex = set_model_final_simulation_time (Selector_StartingIndex, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-Selector_StartingIndex = set_solver_parameters (Selector_StartingIndex, tol);
+Selector_StartingIndex = set_model_solver_parameters (Selector_StartingIndex, tol);
 wks = ...
    [];
 Selector_StartingIndex = set_model_workspace (Selector_StartingIndex, wks);

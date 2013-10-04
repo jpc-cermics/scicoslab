@@ -957,9 +957,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_bpcheck = subsystem_0 ();
-sldemo_bpcheck = set_final_time (sldemo_bpcheck, "10.0");
+sldemo_bpcheck = set_model_final_simulation_time (sldemo_bpcheck, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-sldemo_bpcheck = set_solver_parameters (sldemo_bpcheck, tol);
+sldemo_bpcheck = set_model_solver_parameters (sldemo_bpcheck, tol);
 wks = ...
    [];
 sldemo_bpcheck = set_model_workspace (sldemo_bpcheck, wks);

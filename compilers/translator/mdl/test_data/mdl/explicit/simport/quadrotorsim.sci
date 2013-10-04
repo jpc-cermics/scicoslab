@@ -12658,9 +12658,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 quadrotorsim = subsystem_0 ();
-quadrotorsim = set_final_time (quadrotorsim, "10");
+quadrotorsim = set_model_final_simulation_time (quadrotorsim, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode45"; "auto" ];
-quadrotorsim = set_solver_parameters (quadrotorsim, tol);
+quadrotorsim = set_model_solver_parameters (quadrotorsim, tol);
 wks = ...
    [];
 quadrotorsim = set_model_workspace (quadrotorsim, wks);

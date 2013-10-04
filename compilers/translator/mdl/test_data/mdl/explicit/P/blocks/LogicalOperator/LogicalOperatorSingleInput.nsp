@@ -544,9 +544,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 LogicalOperatorSingleInput = subsystem_0 ();
-LogicalOperatorSingleInput = set_final_time (LogicalOperatorSingleInput, "10.0");
+LogicalOperatorSingleInput = set_model_final_simulation_time (LogicalOperatorSingleInput, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-LogicalOperatorSingleInput = set_solver_parameters (LogicalOperatorSingleInput, tol);
+LogicalOperatorSingleInput = set_model_solver_parameters (LogicalOperatorSingleInput, tol);
 wks = ...
    [];
 LogicalOperatorSingleInput = set_model_workspace (LogicalOperatorSingleInput, wks);

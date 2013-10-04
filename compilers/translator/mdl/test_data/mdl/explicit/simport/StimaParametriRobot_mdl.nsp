@@ -644,9 +644,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 StimaParametriRobot_mdl = subsystem_0 ();
-StimaParametriRobot_mdl = set_final_time (StimaParametriRobot_mdl, "Tf");
+StimaParametriRobot_mdl = set_model_final_simulation_time (StimaParametriRobot_mdl, "Tf");
 tol = [ "auto"; "1e-3"; "auto"; "Tf"; "0"; "ode3"; "auto" ];
-StimaParametriRobot_mdl = set_solver_parameters (StimaParametriRobot_mdl, tol);
+StimaParametriRobot_mdl = set_model_solver_parameters (StimaParametriRobot_mdl, tol);
 wks = ...
    [];
 StimaParametriRobot_mdl = set_model_workspace (StimaParametriRobot_mdl, wks);

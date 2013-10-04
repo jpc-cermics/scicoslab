@@ -279,9 +279,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 ForSystem_use_index = subsystem_0 ();
-ForSystem_use_index = set_final_time (ForSystem_use_index, "2");
+ForSystem_use_index = set_model_final_simulation_time (ForSystem_use_index, "2");
 tol = [ "auto"; "1e-3"; "auto"; "2"; "0"; "FixedStepDiscrete"; "auto" ];
-ForSystem_use_index = set_solver_parameters (ForSystem_use_index, tol);
+ForSystem_use_index = set_model_solver_parameters (ForSystem_use_index, tol);
 wks = ...
    [];
 ForSystem_use_index = set_model_workspace (ForSystem_use_index, wks);

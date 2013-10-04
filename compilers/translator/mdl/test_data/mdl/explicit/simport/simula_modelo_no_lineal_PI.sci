@@ -1316,9 +1316,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 simula_modelo_no_lineal_PI = subsystem_0 ();
-simula_modelo_no_lineal_PI = set_final_time (simula_modelo_no_lineal_PI, "3000");
+simula_modelo_no_lineal_PI = set_model_final_simulation_time (simula_modelo_no_lineal_PI, "3000");
 tol = [ "1e-6"; "1e-3"; "auto"; "3000"; "0"; "ode45"; "1" ];
-simula_modelo_no_lineal_PI = set_solver_parameters (simula_modelo_no_lineal_PI, tol);
+simula_modelo_no_lineal_PI = set_model_solver_parameters (simula_modelo_no_lineal_PI, tol);
 wks = ...
    [];
 simula_modelo_no_lineal_PI = set_model_workspace (simula_modelo_no_lineal_PI, wks);

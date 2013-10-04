@@ -524,9 +524,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sfcndemo_port_triggered = subsystem_0 ();
-sfcndemo_port_triggered = set_final_time (sfcndemo_port_triggered, "10.0");
+sfcndemo_port_triggered = set_model_final_simulation_time (sfcndemo_port_triggered, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-sfcndemo_port_triggered = set_solver_parameters (sfcndemo_port_triggered, tol);
+sfcndemo_port_triggered = set_model_solver_parameters (sfcndemo_port_triggered, tol);
 wks = ...
    [];
 sfcndemo_port_triggered = set_model_workspace (sfcndemo_port_triggered, wks);

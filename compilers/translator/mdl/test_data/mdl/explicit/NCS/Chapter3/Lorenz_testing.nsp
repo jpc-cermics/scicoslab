@@ -465,9 +465,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Lorenz_testing = subsystem_0 ();
-Lorenz_testing = set_final_time (Lorenz_testing, "100");
+Lorenz_testing = set_model_final_simulation_time (Lorenz_testing, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode113"; "auto" ];
-Lorenz_testing = set_solver_parameters (Lorenz_testing, tol);
+Lorenz_testing = set_model_solver_parameters (Lorenz_testing, tol);
 Lorenz_testing = set_model_preload_fcn (Lorenz_testing, "Sigma = 10;\nRho    = 28;\nBeta   = 8/3;");
 wks = ...
    [];

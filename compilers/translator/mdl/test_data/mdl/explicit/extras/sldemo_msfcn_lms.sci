@@ -390,9 +390,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_msfcn_lms = subsystem_0 ();
-sldemo_msfcn_lms = set_final_time (sldemo_msfcn_lms, "20000");
+sldemo_msfcn_lms = set_model_final_simulation_time (sldemo_msfcn_lms, "20000");
 tol = [ "auto"; "1e-3"; "auto"; "20000"; "0"; "FixedStepDiscrete"; "auto" ];
-sldemo_msfcn_lms = set_solver_parameters (sldemo_msfcn_lms, tol);
+sldemo_msfcn_lms = set_model_solver_parameters (sldemo_msfcn_lms, tol);
 sldemo_msfcn_lms = set_model_preload_fcn (sldemo_msfcn_lms, "b = [ -0.0012   -0.0014    0.0020    0.0029   -0.0044   -0.0064    0.0090    0.0125 -0.0169   -0.0227    0.0305    0.0412   -0.0573   -0.0850    0.1472    0.4501 0.4501    0.1472   -0.0850   -0.0573    0.0412    0.0305   -0.0227   -0.0169 0.0125    0.0090   -0.0064   -0.0044    0.0029    0.0020   -0.0014   -0.0012];");
 wks = ...
    [];

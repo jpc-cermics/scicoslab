@@ -465,9 +465,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 lec2007 = subsystem_0 ();
-lec2007 = set_final_time (lec2007, "10.0");
+lec2007 = set_model_final_simulation_time (lec2007, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-lec2007 = set_solver_parameters (lec2007, tol);
+lec2007 = set_model_solver_parameters (lec2007, tol);
 wks = ...
    [];
 lec2007 = set_model_workspace (lec2007, wks);

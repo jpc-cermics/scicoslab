@@ -150,9 +150,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 lights = subsystem_0 ();
-lights = set_final_time (lights, "10.0");
+lights = set_model_final_simulation_time (lights, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-lights = set_solver_parameters (lights, tol);
+lights = set_model_solver_parameters (lights, tol);
 wks = ...
    [];
 lights = set_model_workspace (lights, wks);

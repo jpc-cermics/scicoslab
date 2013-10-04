@@ -312,9 +312,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 s_LogDgl3 = subsystem_0 ();
-s_LogDgl3 = set_final_time (s_LogDgl3, "500");
+s_LogDgl3 = set_model_final_simulation_time (s_LogDgl3, "500");
 tol = [ "1e-3"; "1e-3"; "auto"; "500"; "0"; "ode4"; "1" ];
-s_LogDgl3 = set_solver_parameters (s_LogDgl3, tol);
+s_LogDgl3 = set_model_solver_parameters (s_LogDgl3, tol);
 wks = ...
    [];
 s_LogDgl3 = set_model_workspace (s_LogDgl3, wks);

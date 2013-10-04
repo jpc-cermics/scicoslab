@@ -351,9 +351,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 zeroxing = subsystem_0 ();
-zeroxing = set_final_time (zeroxing, "10");
+zeroxing = set_model_final_simulation_time (zeroxing, "10");
 tol = [ "1e-6"; "1e-3"; "auto"; "10"; "0"; "VariableStepDiscrete"; "auto" ];
-zeroxing = set_solver_parameters (zeroxing, tol);
+zeroxing = set_model_solver_parameters (zeroxing, tol);
 wks = ...
    [];
 zeroxing = set_model_workspace (zeroxing, wks);

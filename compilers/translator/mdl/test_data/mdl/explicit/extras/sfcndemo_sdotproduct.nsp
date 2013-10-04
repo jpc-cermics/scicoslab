@@ -266,9 +266,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sfcndemo_sdotproduct = subsystem_0 ();
-sfcndemo_sdotproduct = set_final_time (sfcndemo_sdotproduct, "5.0");
+sfcndemo_sdotproduct = set_model_final_simulation_time (sfcndemo_sdotproduct, "5.0");
 tol = [ "auto"; "1e-3"; "auto"; "5.0"; "0"; "FixedStepDiscrete"; "auto" ];
-sfcndemo_sdotproduct = set_solver_parameters (sfcndemo_sdotproduct, tol);
+sfcndemo_sdotproduct = set_model_solver_parameters (sfcndemo_sdotproduct, tol);
 wks = ...
    [];
 sfcndemo_sdotproduct = set_model_workspace (sfcndemo_sdotproduct, wks);

@@ -695,9 +695,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Formula1 = subsystem_0 ();
-Formula1 = set_final_time (Formula1, "50");
+Formula1 = set_model_final_simulation_time (Formula1, "50");
 tol = [ "auto"; "1e-5"; "auto"; "50"; "0"; "ode45"; "0.1" ];
-Formula1 = set_solver_parameters (Formula1, tol);
+Formula1 = set_model_solver_parameters (Formula1, tol);
 wks = ...
    [];
 Formula1 = set_model_workspace (Formula1, wks);

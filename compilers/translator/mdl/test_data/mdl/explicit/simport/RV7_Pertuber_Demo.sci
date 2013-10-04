@@ -3403,9 +3403,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 RV7_Pertuber_Demo = subsystem_0 ();
-RV7_Pertuber_Demo = set_final_time (RV7_Pertuber_Demo, "%inf");
+RV7_Pertuber_Demo = set_model_final_simulation_time (RV7_Pertuber_Demo, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode4"; "auto" ];
-RV7_Pertuber_Demo = set_solver_parameters (RV7_Pertuber_Demo, tol);
+RV7_Pertuber_Demo = set_model_solver_parameters (RV7_Pertuber_Demo, tol);
 RV7_Pertuber_Demo = set_model_preload_fcn (RV7_Pertuber_Demo, "path(''../Simulink Library'', path)");
 wks = ...
    [];

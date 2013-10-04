@@ -4496,9 +4496,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Train_Simulation = subsystem_0 ();
-Train_Simulation = set_final_time (Train_Simulation, "500");
+Train_Simulation = set_model_final_simulation_time (Train_Simulation, "500");
 tol = [ "1e-6"; "1e-3"; "auto"; "500"; "0"; "ode23t"; "auto" ];
-Train_Simulation = set_solver_parameters (Train_Simulation, tol);
+Train_Simulation = set_model_solver_parameters (Train_Simulation, tol);
 Train_Simulation = set_model_preload_fcn (Train_Simulation, "Train_Data");
 wks = ...
    [" // Script file with all data needed to simulate a Train system";

@@ -299,9 +299,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 NestedAtomic2 = subsystem_0 ();
-NestedAtomic2 = set_final_time (NestedAtomic2, "10.0");
+NestedAtomic2 = set_model_final_simulation_time (NestedAtomic2, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-NestedAtomic2 = set_solver_parameters (NestedAtomic2, tol);
+NestedAtomic2 = set_model_solver_parameters (NestedAtomic2, tol);
 wks = ...
    [];
 NestedAtomic2 = set_model_workspace (NestedAtomic2, wks);

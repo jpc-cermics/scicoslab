@@ -209,9 +209,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_mdlref_heater = subsystem_0 ();
-sldemo_mdlref_heater = set_final_time (sldemo_mdlref_heater, "2 * 24 * 60 * 60");
+sldemo_mdlref_heater = set_model_final_simulation_time (sldemo_mdlref_heater, "2 * 24 * 60 * 60");
 tol = [ "1e-6"; "1e-3"; "auto"; "2 * 24 * 60 * 60"; "0"; "ode3"; "auto" ];
-sldemo_mdlref_heater = set_solver_parameters (sldemo_mdlref_heater, tol);
+sldemo_mdlref_heater = set_model_solver_parameters (sldemo_mdlref_heater, tol);
 wks = ...
    ["DataTag0"];
 sldemo_mdlref_heater = set_model_workspace (sldemo_mdlref_heater, wks);

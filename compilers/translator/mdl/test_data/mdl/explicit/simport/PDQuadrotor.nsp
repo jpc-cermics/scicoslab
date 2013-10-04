@@ -3629,9 +3629,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 PDQuadrotor = subsystem_0 ();
-PDQuadrotor = set_final_time (PDQuadrotor, "10.0");
+PDQuadrotor = set_model_final_simulation_time (PDQuadrotor, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-PDQuadrotor = set_solver_parameters (PDQuadrotor, tol);
+PDQuadrotor = set_model_solver_parameters (PDQuadrotor, tol);
 wks = ...
    [];
 PDQuadrotor = set_model_workspace (PDQuadrotor, wks);

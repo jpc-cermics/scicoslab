@@ -2003,9 +2003,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 helikopter = subsystem_0 ();
-helikopter = set_final_time (helikopter, "%inf");
+helikopter = set_model_final_simulation_time (helikopter, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode1"; "auto" ];
-helikopter = set_solver_parameters (helikopter, tol);
+helikopter = set_model_solver_parameters (helikopter, tol);
 wks = ...
    [];
 helikopter = set_model_workspace (helikopter, wks);

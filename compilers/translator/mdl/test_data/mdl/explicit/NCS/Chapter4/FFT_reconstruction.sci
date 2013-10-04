@@ -934,9 +934,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 FFT_reconstruction = subsystem_0 ();
-FFT_reconstruction = set_final_time (FFT_reconstruction, "10");
+FFT_reconstruction = set_model_final_simulation_time (FFT_reconstruction, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "VariableStepDiscrete"; "auto" ];
-FFT_reconstruction = set_solver_parameters (FFT_reconstruction, tol);
+FFT_reconstruction = set_model_solver_parameters (FFT_reconstruction, tol);
 FFT_reconstruction = set_model_preload_fcn (FFT_reconstruction, "amplitudes  = 1\nfreqs           = [  65.0   72.8   74.7  82.0   89.3  91.0   99.5   103.2 125.0 180.2 202.1  223.3  230.3 310.3  405.2]\nphases       = [-0.0000    0.0011   -0.0014   -0.0013    0.0006    0.0002    0.0037   -0.0006    0.0044    0.0030   -0.0039   -0.0034   -0.0011   -0.0004    0.0000]''\nsamp_time  = 0.001;\nndesired      = 2^12\nnbuffer        = 512;\nnpad           = (ndesired-nbuffer)/2;");
 FFT_reconstruction = set_model_init_fcn (FFT_reconstruction, "amplitudes  = 1\nfreqs           = [  65.0   72.8   74.7  82.0   89.3  91.0   99.5   103.2 125.0 180.2 202.1  223.3  230.3 310.3  405.2]\nphases       = [-0.0000    0.0011   -0.0014   -0.0013    0.0006    0.0002    0.0037   -0.0006    0.0044    0.0030   -0.0039   -0.0034   -0.0011   -0.0004    0.0000]''\nsamp_time  = 0.001;\n\nnbuffer        = 512;\nnpad           = (ndesired-nbuffer)/2;");
 wks = ...

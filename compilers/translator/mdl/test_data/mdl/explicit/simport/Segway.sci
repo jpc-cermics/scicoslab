@@ -1191,9 +1191,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Segway = subsystem_0 ();
-Segway = set_final_time (Segway, "20");
+Segway = set_model_final_simulation_time (Segway, "20");
 tol = [ "auto"; "1e-8"; "auto"; "20"; "0"; "ode45"; "1" ];
-Segway = set_solver_parameters (Segway, tol);
+Segway = set_model_solver_parameters (Segway, tol);
 wks = ...
    [];
 Segway = set_model_workspace (Segway, wks);

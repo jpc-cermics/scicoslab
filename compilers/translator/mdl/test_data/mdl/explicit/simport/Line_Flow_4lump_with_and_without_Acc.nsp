@@ -3030,9 +3030,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Line_Flow_4lump_with_and_without_Acc = subsystem_0 ();
-Line_Flow_4lump_with_and_without_Acc = set_final_time (Line_Flow_4lump_with_and_without_Acc, "2");
+Line_Flow_4lump_with_and_without_Acc = set_model_final_simulation_time (Line_Flow_4lump_with_and_without_Acc, "2");
 tol = [ "auto"; "1e-3"; "auto"; "2"; "0"; "ode23s"; "auto" ];
-Line_Flow_4lump_with_and_without_Acc = set_solver_parameters (Line_Flow_4lump_with_and_without_Acc, tol);
+Line_Flow_4lump_with_and_without_Acc = set_model_solver_parameters (Line_Flow_4lump_with_and_without_Acc, tol);
 wks = ...
    [];
 Line_Flow_4lump_with_and_without_Acc = set_model_workspace (Line_Flow_4lump_with_and_without_Acc, wks);

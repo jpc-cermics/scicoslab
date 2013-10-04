@@ -1773,9 +1773,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 robot_v4 = subsystem_0 ();
-robot_v4 = set_final_time (robot_v4, "10");
+robot_v4 = set_model_final_simulation_time (robot_v4, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode45"; "auto" ];
-robot_v4 = set_solver_parameters (robot_v4, tol);
+robot_v4 = set_model_solver_parameters (robot_v4, tol);
 wks = ...
    [];
 robot_v4 = set_model_workspace (robot_v4, wks);

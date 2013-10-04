@@ -157,9 +157,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 slAccelDemoWhyRebuild = subsystem_0 ();
-slAccelDemoWhyRebuild = set_final_time (slAccelDemoWhyRebuild, "1");
+slAccelDemoWhyRebuild = set_model_final_simulation_time (slAccelDemoWhyRebuild, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode1"; "auto" ];
-slAccelDemoWhyRebuild = set_solver_parameters (slAccelDemoWhyRebuild, tol);
+slAccelDemoWhyRebuild = set_model_solver_parameters (slAccelDemoWhyRebuild, tol);
 wks = ...
    [];
 slAccelDemoWhyRebuild = set_model_workspace (slAccelDemoWhyRebuild, wks);

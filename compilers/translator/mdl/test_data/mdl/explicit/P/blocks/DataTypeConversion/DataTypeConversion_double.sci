@@ -343,9 +343,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 DataTypeConversion_double = subsystem_0 ();
-DataTypeConversion_double = set_final_time (DataTypeConversion_double, "10.0");
+DataTypeConversion_double = set_model_final_simulation_time (DataTypeConversion_double, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-DataTypeConversion_double = set_solver_parameters (DataTypeConversion_double, tol);
+DataTypeConversion_double = set_model_solver_parameters (DataTypeConversion_double, tol);
 wks = ...
    [];
 DataTypeConversion_double = set_model_workspace (DataTypeConversion_double, wks);

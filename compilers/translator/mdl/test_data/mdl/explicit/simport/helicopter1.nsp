@@ -572,9 +572,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 helicopter1 = subsystem_0 ();
-helicopter1 = set_final_time (helicopter1, "120");
+helicopter1 = set_model_final_simulation_time (helicopter1, "120");
 tol = [ "auto"; "1e-9"; "auto"; "120"; "0"; "ode3"; "auto" ];
-helicopter1 = set_solver_parameters (helicopter1, tol);
+helicopter1 = set_model_solver_parameters (helicopter1, tol);
 wks = ...
    ["function [a, b, c, d]=vabcd";
     "  a = [0,1;-wn ^ 2,-2 * gi * wn];";

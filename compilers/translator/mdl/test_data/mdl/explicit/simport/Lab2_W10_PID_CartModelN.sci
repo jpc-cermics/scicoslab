@@ -1789,9 +1789,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 PID_CartModelN = subsystem_0 ();
-PID_CartModelN = set_final_time (PID_CartModelN, "100");
+PID_CartModelN = set_model_final_simulation_time (PID_CartModelN, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode45"; "auto" ];
-PID_CartModelN = set_solver_parameters (PID_CartModelN, tol);
+PID_CartModelN = set_model_solver_parameters (PID_CartModelN, tol);
 wks = ...
    [];
 PID_CartModelN = set_model_workspace (PID_CartModelN, wks);

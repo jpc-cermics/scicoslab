@@ -894,9 +894,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 combfilter = subsystem_0 ();
-combfilter = set_final_time (combfilter, "4");
+combfilter = set_model_final_simulation_time (combfilter, "4");
 tol = [ "auto"; "1e-3"; "auto"; "4"; "0"; "FixedStepDiscrete"; "auto" ];
-combfilter = set_solver_parameters (combfilter, tol);
+combfilter = set_model_solver_parameters (combfilter, tol);
 wks = ...
    [];
 combfilter = set_model_workspace (combfilter, wks);

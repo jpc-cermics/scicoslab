@@ -204,9 +204,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 MdQitP_Modell_Aufgabe_24 = subsystem_0 ();
-MdQitP_Modell_Aufgabe_24 = set_final_time (MdQitP_Modell_Aufgabe_24, "35.0");
+MdQitP_Modell_Aufgabe_24 = set_model_final_simulation_time (MdQitP_Modell_Aufgabe_24, "35.0");
 tol = [ "auto"; "1e-3"; "auto"; "35.0"; "0"; "ode45"; "1e-2" ];
-MdQitP_Modell_Aufgabe_24 = set_solver_parameters (MdQitP_Modell_Aufgabe_24, tol);
+MdQitP_Modell_Aufgabe_24 = set_model_solver_parameters (MdQitP_Modell_Aufgabe_24, tol);
 wks = ...
    [];
 MdQitP_Modell_Aufgabe_24 = set_model_workspace (MdQitP_Modell_Aufgabe_24, wks);

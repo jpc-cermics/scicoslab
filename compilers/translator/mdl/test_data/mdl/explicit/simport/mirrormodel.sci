@@ -308,9 +308,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 mirrormodel = subsystem_0 ();
-mirrormodel = set_final_time (mirrormodel, "tt($)");
+mirrormodel = set_model_final_simulation_time (mirrormodel, "tt($)");
 tol = [ "auto"; "1e-3"; "auto"; "tt($)"; "0"; "FixedStepDiscrete"; "auto" ];
-mirrormodel = set_solver_parameters (mirrormodel, tol);
+mirrormodel = set_model_solver_parameters (mirrormodel, tol);
 wks = ...
    [];
 mirrormodel = set_model_workspace (mirrormodel, wks);

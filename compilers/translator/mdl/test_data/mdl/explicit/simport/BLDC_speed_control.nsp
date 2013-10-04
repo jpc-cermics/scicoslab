@@ -3932,9 +3932,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 BLDC_speed_control = subsystem_0 ();
-BLDC_speed_control = set_final_time (BLDC_speed_control, "1");
+BLDC_speed_control = set_model_final_simulation_time (BLDC_speed_control, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode45"; "auto" ];
-BLDC_speed_control = set_solver_parameters (BLDC_speed_control, tol);
+BLDC_speed_control = set_model_solver_parameters (BLDC_speed_control, tol);
 BLDC_speed_control = set_model_stop_fcn (BLDC_speed_control, "clc;");
 BLDC_speed_control = set_model_init_fcn (BLDC_speed_control, "clc;");
 wks = ...

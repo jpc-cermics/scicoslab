@@ -472,9 +472,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 eq_diferencas2 = subsystem_0 ();
-eq_diferencas2 = set_final_time (eq_diferencas2, "%inf");
+eq_diferencas2 = set_model_final_simulation_time (eq_diferencas2, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode45"; "auto" ];
-eq_diferencas2 = set_solver_parameters (eq_diferencas2, tol);
+eq_diferencas2 = set_model_solver_parameters (eq_diferencas2, tol);
 wks = ...
    [];
 eq_diferencas2 = set_model_workspace (eq_diferencas2, wks);

@@ -590,9 +590,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sfcndemo_sfun_multiport = subsystem_0 ();
-sfcndemo_sfun_multiport = set_final_time (sfcndemo_sfun_multiport, "10.0");
+sfcndemo_sfun_multiport = set_model_final_simulation_time (sfcndemo_sfun_multiport, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-sfcndemo_sfun_multiport = set_solver_parameters (sfcndemo_sfun_multiport, tol);
+sfcndemo_sfun_multiport = set_model_solver_parameters (sfcndemo_sfun_multiport, tol);
 wks = ...
    [];
 sfcndemo_sfun_multiport = set_model_workspace (sfcndemo_sfun_multiport, wks);

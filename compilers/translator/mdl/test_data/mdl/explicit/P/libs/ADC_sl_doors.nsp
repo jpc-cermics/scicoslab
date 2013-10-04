@@ -2552,9 +2552,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 ADC_sl_doors = subsystem_0 ();
-ADC_sl_doors = set_final_time (ADC_sl_doors, "10.0");
+ADC_sl_doors = set_model_final_simulation_time (ADC_sl_doors, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-ADC_sl_doors = set_solver_parameters (ADC_sl_doors, tol);
+ADC_sl_doors = set_model_solver_parameters (ADC_sl_doors, tol);
 wks = ...
    [];
 ADC_sl_doors = set_model_workspace (ADC_sl_doors, wks);

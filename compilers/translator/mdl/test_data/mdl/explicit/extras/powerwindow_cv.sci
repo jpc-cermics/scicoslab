@@ -810,9 +810,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 powerwindow_cv = subsystem_0 ();
-powerwindow_cv = set_final_time (powerwindow_cv, "%inf");
+powerwindow_cv = set_model_final_simulation_time (powerwindow_cv, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
-powerwindow_cv = set_solver_parameters (powerwindow_cv, tol);
+powerwindow_cv = set_model_solver_parameters (powerwindow_cv, tol);
 wks = ...
    [];
 powerwindow_cv = set_model_workspace (powerwindow_cv, wks);

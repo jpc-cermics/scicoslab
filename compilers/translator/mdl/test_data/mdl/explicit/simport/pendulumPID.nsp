@@ -1493,9 +1493,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 pendulumPID = subsystem_0 ();
-pendulumPID = set_final_time (pendulumPID, "10.0");
+pendulumPID = set_model_final_simulation_time (pendulumPID, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-pendulumPID = set_solver_parameters (pendulumPID, tol);
+pendulumPID = set_model_solver_parameters (pendulumPID, tol);
 wks = ...
    [];
 pendulumPID = set_model_workspace (pendulumPID, wks);

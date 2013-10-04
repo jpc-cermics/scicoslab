@@ -203,9 +203,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Constant_Accel = subsystem_0 ();
-Constant_Accel = set_final_time (Constant_Accel, "10.0");
+Constant_Accel = set_model_final_simulation_time (Constant_Accel, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode4"; "auto" ];
-Constant_Accel = set_solver_parameters (Constant_Accel, tol);
+Constant_Accel = set_model_solver_parameters (Constant_Accel, tol);
 wks = ...
    [];
 Constant_Accel = set_model_workspace (Constant_Accel, wks);

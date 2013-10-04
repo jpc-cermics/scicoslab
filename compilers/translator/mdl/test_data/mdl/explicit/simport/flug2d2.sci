@@ -3376,9 +3376,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 flug2d2 = subsystem_0 ();
-flug2d2 = set_final_time (flug2d2, "700");
+flug2d2 = set_model_final_simulation_time (flug2d2, "700");
 tol = [ "auto"; "1e-3"; "auto"; "700"; "0"; "ode45"; "auto" ];
-flug2d2 = set_solver_parameters (flug2d2, tol);
+flug2d2 = set_model_solver_parameters (flug2d2, tol);
 wks = ...
    [];
 flug2d2 = set_model_workspace (flug2d2, wks);

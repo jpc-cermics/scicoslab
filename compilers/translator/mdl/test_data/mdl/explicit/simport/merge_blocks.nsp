@@ -30,9 +30,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 merge_blocks = subsystem_0 ();
-merge_blocks = set_final_time (merge_blocks, "10.0");
+merge_blocks = set_model_final_simulation_time (merge_blocks, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-merge_blocks = set_solver_parameters (merge_blocks, tol);
+merge_blocks = set_model_solver_parameters (merge_blocks, tol);
 wks = ...
    [];
 merge_blocks = set_model_workspace (merge_blocks, wks);

@@ -1358,9 +1358,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Regolazionecorrente = subsystem_0 ();
-Regolazionecorrente = set_final_time (Regolazionecorrente, "100");
+Regolazionecorrente = set_model_final_simulation_time (Regolazionecorrente, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode4"; "auto" ];
-Regolazionecorrente = set_solver_parameters (Regolazionecorrente, tol);
+Regolazionecorrente = set_model_solver_parameters (Regolazionecorrente, tol);
 wks = ...
    [];
 Regolazionecorrente = set_model_workspace (Regolazionecorrente, wks);

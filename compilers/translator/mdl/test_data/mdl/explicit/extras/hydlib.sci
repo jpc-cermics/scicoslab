@@ -2119,9 +2119,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 hydlib = subsystem_0 ();
-hydlib = set_final_time (hydlib, "10.0");
+hydlib = set_model_final_simulation_time (hydlib, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-hydlib = set_solver_parameters (hydlib, tol);
+hydlib = set_model_solver_parameters (hydlib, tol);
 wks = ...
    [];
 hydlib = set_model_workspace (hydlib, wks);

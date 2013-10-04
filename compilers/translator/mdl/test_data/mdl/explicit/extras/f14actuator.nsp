@@ -520,9 +520,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 f14actuator = subsystem_0 ();
-f14actuator = set_final_time (f14actuator, "10.0");
+f14actuator = set_model_final_simulation_time (f14actuator, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-f14actuator = set_solver_parameters (f14actuator, tol);
+f14actuator = set_model_solver_parameters (f14actuator, tol);
 wks = ...
    [];
 f14actuator = set_model_workspace (f14actuator, wks);

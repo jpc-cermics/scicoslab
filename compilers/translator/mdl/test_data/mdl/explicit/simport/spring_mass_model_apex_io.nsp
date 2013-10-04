@@ -1736,9 +1736,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 spring_mass_model_apex_io = subsystem_0 ();
-spring_mass_model_apex_io = set_final_time (spring_mass_model_apex_io, "5");
+spring_mass_model_apex_io = set_model_final_simulation_time (spring_mass_model_apex_io, "5");
 tol = [ "1e-8"; "1e-8"; "auto"; "5"; "0"; "ode113"; "0.01" ];
-spring_mass_model_apex_io = set_solver_parameters (spring_mass_model_apex_io, tol);
+spring_mass_model_apex_io = set_model_solver_parameters (spring_mass_model_apex_io, tol);
 wks = ...
    [];
 spring_mass_model_apex_io = set_model_workspace (spring_mass_model_apex_io, wks);

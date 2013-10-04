@@ -328,9 +328,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_msfcn_edge_detect = subsystem_0 ();
-sldemo_msfcn_edge_detect = set_final_time (sldemo_msfcn_edge_detect, "%inf");
+sldemo_msfcn_edge_detect = set_model_final_simulation_time (sldemo_msfcn_edge_detect, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode45"; "auto" ];
-sldemo_msfcn_edge_detect = set_solver_parameters (sldemo_msfcn_edge_detect, tol);
+sldemo_msfcn_edge_detect = set_model_solver_parameters (sldemo_msfcn_edge_detect, tol);
 wks = ...
    [];
 sldemo_msfcn_edge_detect = set_model_workspace (sldemo_msfcn_edge_detect, wks);

@@ -1511,9 +1511,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 metodo_1ultima_filtri_1suL = subsystem_0 ();
-metodo_1ultima_filtri_1suL = set_final_time (metodo_1ultima_filtri_1suL, "500.0");
+metodo_1ultima_filtri_1suL = set_model_final_simulation_time (metodo_1ultima_filtri_1suL, "500.0");
 tol = [ "1e-6"; "1e-3"; "auto"; "500.0"; "0"; "ode4"; "auto" ];
-metodo_1ultima_filtri_1suL = set_solver_parameters (metodo_1ultima_filtri_1suL, tol);
+metodo_1ultima_filtri_1suL = set_model_solver_parameters (metodo_1ultima_filtri_1suL, tol);
 wks = ...
    [];
 metodo_1ultima_filtri_1suL = set_model_workspace (metodo_1ultima_filtri_1suL, wks);

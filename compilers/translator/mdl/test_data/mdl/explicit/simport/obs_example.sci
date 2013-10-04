@@ -1304,9 +1304,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 obs_example = subsystem_0 ();
-obs_example = set_final_time (obs_example, "120.0");
+obs_example = set_model_final_simulation_time (obs_example, "120.0");
 tol = [ "auto"; "1e-3"; "auto"; "120.0"; "0"; "ode45"; "auto" ];
-obs_example = set_solver_parameters (obs_example, tol);
+obs_example = set_model_solver_parameters (obs_example, tol);
 wks = ...
    [];
 obs_example = set_model_workspace (obs_example, wks);

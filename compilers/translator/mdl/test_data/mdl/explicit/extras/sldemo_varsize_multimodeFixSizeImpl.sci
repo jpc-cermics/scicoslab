@@ -1650,9 +1650,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_varsize_multimodeFixSizeImpl = subsystem_0 ();
-sldemo_varsize_multimodeFixSizeImpl = set_final_time (sldemo_varsize_multimodeFixSizeImpl, "20");
+sldemo_varsize_multimodeFixSizeImpl = set_model_final_simulation_time (sldemo_varsize_multimodeFixSizeImpl, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "FixedStepDiscrete"; "auto" ];
-sldemo_varsize_multimodeFixSizeImpl = set_solver_parameters (sldemo_varsize_multimodeFixSizeImpl, tol);
+sldemo_varsize_multimodeFixSizeImpl = set_model_solver_parameters (sldemo_varsize_multimodeFixSizeImpl, tol);
 wks = ...
    [];
 sldemo_varsize_multimodeFixSizeImpl = set_model_workspace (sldemo_varsize_multimodeFixSizeImpl, wks);

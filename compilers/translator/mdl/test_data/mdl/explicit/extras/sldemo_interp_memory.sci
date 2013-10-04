@@ -233,9 +233,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_interp_memory = subsystem_0 ();
-sldemo_interp_memory = set_final_time (sldemo_interp_memory, "10.0");
+sldemo_interp_memory = set_model_final_simulation_time (sldemo_interp_memory, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-sldemo_interp_memory = set_solver_parameters (sldemo_interp_memory, tol);
+sldemo_interp_memory = set_model_solver_parameters (sldemo_interp_memory, tol);
 wks = ...
    [];
 sldemo_interp_memory = set_model_workspace (sldemo_interp_memory, wks);

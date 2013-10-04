@@ -403,9 +403,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 second_order = subsystem_0 ();
-second_order = set_final_time (second_order, "5");
+second_order = set_model_final_simulation_time (second_order, "5");
 tol = [ "auto"; "1e-3"; "auto"; "5"; "0"; "ode1"; "auto" ];
-second_order = set_solver_parameters (second_order, tol);
+second_order = set_model_solver_parameters (second_order, tol);
 wks = ...
    [];
 second_order = set_model_workspace (second_order, wks);

@@ -74,9 +74,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sfcndemo_vdpmex = subsystem_0 ();
-sfcndemo_vdpmex = set_final_time (sfcndemo_vdpmex, "10.0");
+sfcndemo_vdpmex = set_model_final_simulation_time (sfcndemo_vdpmex, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode5"; "auto" ];
-sfcndemo_vdpmex = set_solver_parameters (sfcndemo_vdpmex, tol);
+sfcndemo_vdpmex = set_model_solver_parameters (sfcndemo_vdpmex, tol);
 wks = ...
    [];
 sfcndemo_vdpmex = set_model_workspace (sfcndemo_vdpmex, wks);

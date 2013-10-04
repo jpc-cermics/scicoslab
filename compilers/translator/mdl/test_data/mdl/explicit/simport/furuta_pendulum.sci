@@ -491,9 +491,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 furuta_pendulum = subsystem_0 ();
-furuta_pendulum = set_final_time (furuta_pendulum, "3 / fre");
+furuta_pendulum = set_model_final_simulation_time (furuta_pendulum, "3 / fre");
 tol = [ "auto"; "1e-3"; "auto"; "3 / fre"; "0"; "ode45"; "0.01" ];
-furuta_pendulum = set_solver_parameters (furuta_pendulum, tol);
+furuta_pendulum = set_model_solver_parameters (furuta_pendulum, tol);
 wks = ...
    [];
 furuta_pendulum = set_model_workspace (furuta_pendulum, wks);

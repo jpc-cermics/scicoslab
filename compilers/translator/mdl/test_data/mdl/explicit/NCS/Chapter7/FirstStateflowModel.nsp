@@ -194,9 +194,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 FirstStateflowModel = subsystem_0 ();
-FirstStateflowModel = set_final_time (FirstStateflowModel, "%inf");
+FirstStateflowModel = set_model_final_simulation_time (FirstStateflowModel, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "VariableStepDiscrete"; "auto" ];
-FirstStateflowModel = set_solver_parameters (FirstStateflowModel, tol);
+FirstStateflowModel = set_model_solver_parameters (FirstStateflowModel, tol);
 wks = ...
    [];
 FirstStateflowModel = set_model_workspace (FirstStateflowModel, wks);

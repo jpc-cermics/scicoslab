@@ -464,9 +464,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 dspstfft_daq = subsystem_0 ();
-dspstfft_daq = set_final_time (dspstfft_daq, "%inf");
+dspstfft_daq = set_model_final_simulation_time (dspstfft_daq, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
-dspstfft_daq = set_solver_parameters (dspstfft_daq, tol);
+dspstfft_daq = set_model_solver_parameters (dspstfft_daq, tol);
 wks = ...
    [];
 dspstfft_daq = set_model_workspace (dspstfft_daq, wks);

@@ -735,9 +735,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sl_subsys_fcncallerr1 = subsystem_0 ();
-sl_subsys_fcncallerr1 = set_final_time (sl_subsys_fcncallerr1, "10.0");
+sl_subsys_fcncallerr1 = set_model_final_simulation_time (sl_subsys_fcncallerr1, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-sl_subsys_fcncallerr1 = set_solver_parameters (sl_subsys_fcncallerr1, tol);
+sl_subsys_fcncallerr1 = set_model_solver_parameters (sl_subsys_fcncallerr1, tol);
 wks = ...
    [];
 sl_subsys_fcncallerr1 = set_model_workspace (sl_subsys_fcncallerr1, wks);

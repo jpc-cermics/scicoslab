@@ -281,9 +281,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 switch_matrix = subsystem_0 ();
-switch_matrix = set_final_time (switch_matrix, "10.0");
+switch_matrix = set_model_final_simulation_time (switch_matrix, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-switch_matrix = set_solver_parameters (switch_matrix, tol);
+switch_matrix = set_model_solver_parameters (switch_matrix, tol);
 wks = ...
    [];
 switch_matrix = set_model_workspace (switch_matrix, wks);

@@ -1338,9 +1338,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_applyVarStruct = subsystem_0 ();
-sldemo_applyVarStruct = set_final_time (sldemo_applyVarStruct, "60");
+sldemo_applyVarStruct = set_model_final_simulation_time (sldemo_applyVarStruct, "60");
 tol = [ "1e-6"; "1e-4"; "auto"; "60"; "0"; "ode3"; "auto" ];
-sldemo_applyVarStruct = set_solver_parameters (sldemo_applyVarStruct, tol);
+sldemo_applyVarStruct = set_model_solver_parameters (sldemo_applyVarStruct, tol);
 sldemo_applyVarStruct = set_model_preload_fcn (sldemo_applyVarStruct, "g = 32.2;\nUo = 689.4000;\nVto = 690.4000;\n% Stability derivatives\nMw = -0.00592;\nMq = -0.6571;\nMd = -6.8847;\nZd = -63.9979;\nZw = -0.6385;\n% Gains\nKa = 0.6770;\nKq = 0.8156;\nKf = -1.7460;\nKi = -3.8640;\n% Other constants\na = 2.5348;\nb = 64.1300;\nSwg = 3;\nTa = 0.0500;\nTal = [0.3959 1];\nTs = [0.1000 1];\nW1 = [1 2.9710];\nW2 = [1 4.1440];\n\n\n\n\n");
 wks = ...
    [];

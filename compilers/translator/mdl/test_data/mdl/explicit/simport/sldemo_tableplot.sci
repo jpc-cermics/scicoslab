@@ -225,9 +225,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_tableplot = subsystem_0 ();
-sldemo_tableplot = set_final_time (sldemo_tableplot, "22");
+sldemo_tableplot = set_model_final_simulation_time (sldemo_tableplot, "22");
 tol = [ "auto"; "1e-3"; "auto"; "22"; "0"; "ode2"; "auto" ];
-sldemo_tableplot = set_solver_parameters (sldemo_tableplot, tol);
+sldemo_tableplot = set_model_solver_parameters (sldemo_tableplot, tol);
 sldemo_tableplot = set_model_stop_fcn (sldemo_tableplot, "sldemo_tableplot_comet(luth,logsOut);");
 sldemo_tableplot = set_model_preload_fcn (sldemo_tableplot, "load sldemo_tableplot_data;\ntabfig = figure;\nhda = daexplr;\nset(hda, ''position'', [6 458 1077 544] );\nset( tabfig, ''Position'', [550, 415, 674, 510] );\n");
 sldemo_tableplot = set_model_init_fcn (sldemo_tableplot, "mh = get_param(''sldemo_tableplot'',''object''); \nluth = get_param(''sldemo_tableplot/Look-Up Table (n-D)'',''object''); \nhda.view(mh);\nhda.view(luth);");

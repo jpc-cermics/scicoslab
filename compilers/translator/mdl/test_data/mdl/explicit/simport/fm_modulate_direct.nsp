@@ -234,9 +234,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 fm_modulate_direct = subsystem_0 ();
-fm_modulate_direct = set_final_time (fm_modulate_direct, "0.08");
+fm_modulate_direct = set_model_final_simulation_time (fm_modulate_direct, "0.08");
 tol = [ "auto"; "1e-3"; "auto"; "0.08"; "0"; "ode45"; "auto" ];
-fm_modulate_direct = set_solver_parameters (fm_modulate_direct, tol);
+fm_modulate_direct = set_model_solver_parameters (fm_modulate_direct, tol);
 wks = ...
    [];
 fm_modulate_direct = set_model_workspace (fm_modulate_direct, wks);

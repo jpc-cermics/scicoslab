@@ -132,9 +132,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sf_cycle_error_fix = subsystem_0 ();
-sf_cycle_error_fix = set_final_time (sf_cycle_error_fix, "10.0");
+sf_cycle_error_fix = set_model_final_simulation_time (sf_cycle_error_fix, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-sf_cycle_error_fix = set_solver_parameters (sf_cycle_error_fix, tol);
+sf_cycle_error_fix = set_model_solver_parameters (sf_cycle_error_fix, tol);
 wks = ...
    [];
 sf_cycle_error_fix = set_model_workspace (sf_cycle_error_fix, wks);

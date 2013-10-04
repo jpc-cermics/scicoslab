@@ -400,9 +400,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_antiwindup = subsystem_0 ();
-sldemo_antiwindup = set_final_time (sldemo_antiwindup, "200");
+sldemo_antiwindup = set_model_final_simulation_time (sldemo_antiwindup, "200");
 tol = [ "auto"; "1e-5"; "auto"; "200"; "0"; "ode3"; "auto" ];
-sldemo_antiwindup = set_solver_parameters (sldemo_antiwindup, tol);
+sldemo_antiwindup = set_model_solver_parameters (sldemo_antiwindup, tol);
 wks = ...
    [];
 sldemo_antiwindup = set_model_workspace (sldemo_antiwindup, wks);

@@ -66,9 +66,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 gain_example = subsystem_0 ();
-gain_example = set_final_time (gain_example, "10.0");
+gain_example = set_model_final_simulation_time (gain_example, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-gain_example = set_solver_parameters (gain_example, tol);
+gain_example = set_model_solver_parameters (gain_example, tol);
 wks = ...
    [];
 gain_example = set_model_workspace (gain_example, wks);

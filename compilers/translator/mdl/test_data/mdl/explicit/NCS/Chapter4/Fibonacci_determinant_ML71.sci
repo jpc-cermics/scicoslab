@@ -339,9 +339,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Fibonacci_determinant_ML71 = subsystem_0 ();
-Fibonacci_determinant_ML71 = set_final_time (Fibonacci_determinant_ML71, "36");
+Fibonacci_determinant_ML71 = set_model_final_simulation_time (Fibonacci_determinant_ML71, "36");
 tol = [ "auto"; "1e-3"; "auto"; "36"; "0"; "FixedStepDiscrete"; "auto" ];
-Fibonacci_determinant_ML71 = set_solver_parameters (Fibonacci_determinant_ML71, tol);
+Fibonacci_determinant_ML71 = set_model_solver_parameters (Fibonacci_determinant_ML71, tol);
 wks = ...
    [];
 Fibonacci_determinant_ML71 = set_model_workspace (Fibonacci_determinant_ML71, wks);

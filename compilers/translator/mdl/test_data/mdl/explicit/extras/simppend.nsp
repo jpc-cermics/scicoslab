@@ -349,9 +349,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 simppend = subsystem_0 ();
-simppend = set_final_time (simppend, "10000");
+simppend = set_model_final_simulation_time (simppend, "10000");
 tol = [ "1e-6"; "1e-3"; "auto"; "10000"; "0"; "ode45"; ".1" ];
-simppend = set_solver_parameters (simppend, tol);
+simppend = set_model_solver_parameters (simppend, tol);
 wks = ...
    [];
 simppend = set_model_workspace (simppend, wks);

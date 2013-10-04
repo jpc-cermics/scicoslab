@@ -2009,9 +2009,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 EngineOfL = subsystem_0 ();
-EngineOfL = set_final_time (EngineOfL, "10");
+EngineOfL = set_model_final_simulation_time (EngineOfL, "10");
 tol = [ "1e-6"; "1e-3"; "auto"; "10"; "0"; "ode45"; "auto" ];
-EngineOfL = set_solver_parameters (EngineOfL, tol);
+EngineOfL = set_model_solver_parameters (EngineOfL, tol);
 wks = ...
    [];
 EngineOfL = set_model_workspace (EngineOfL, wks);

@@ -369,9 +369,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 simplebusdemo_nv = subsystem_0 ();
-simplebusdemo_nv = set_final_time (simplebusdemo_nv, "10");
+simplebusdemo_nv = set_model_final_simulation_time (simplebusdemo_nv, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "FixedStepDiscrete"; ".05" ];
-simplebusdemo_nv = set_solver_parameters (simplebusdemo_nv, tol);
+simplebusdemo_nv = set_model_solver_parameters (simplebusdemo_nv, tol);
 wks = ...
    [];
 simplebusdemo_nv = set_model_workspace (simplebusdemo_nv, wks);

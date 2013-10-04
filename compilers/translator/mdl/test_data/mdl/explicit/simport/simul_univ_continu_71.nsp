@@ -876,9 +876,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 simul_univ_continu = subsystem_0 ();
-simul_univ_continu = set_final_time (simul_univ_continu, "horizon_simul");
+simul_univ_continu = set_model_final_simulation_time (simul_univ_continu, "horizon_simul");
 tol = [ "1e-6"; "1e-6"; "auto"; "horizon_simul"; "0"; "ode45"; "auto" ];
-simul_univ_continu = set_solver_parameters (simul_univ_continu, tol);
+simul_univ_continu = set_model_solver_parameters (simul_univ_continu, tol);
 wks = ...
    [];
 simul_univ_continu = set_model_workspace (simul_univ_continu, wks);

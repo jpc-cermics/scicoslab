@@ -6188,9 +6188,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 bussusp2 = subsystem_0 ();
-bussusp2 = set_final_time (bussusp2, "10.0");
+bussusp2 = set_model_final_simulation_time (bussusp2, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode4"; "auto" ];
-bussusp2 = set_solver_parameters (bussusp2, tol);
+bussusp2 = set_model_solver_parameters (bussusp2, tol);
 wks = ...
    [];
 bussusp2 = set_model_workspace (bussusp2, wks);

@@ -1227,9 +1227,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 RCN829Encoder = subsystem_0 ();
-RCN829Encoder = set_final_time (RCN829Encoder, "SimTime");
+RCN829Encoder = set_model_final_simulation_time (RCN829Encoder, "SimTime");
 tol = [ "auto"; "1e-3"; "auto"; "SimTime"; "0"; "FixedStepDiscrete"; "auto" ];
-RCN829Encoder = set_solver_parameters (RCN829Encoder, tol);
+RCN829Encoder = set_model_solver_parameters (RCN829Encoder, tol);
 wks = ...
    ["DataTag0"];
 RCN829Encoder = set_model_workspace (RCN829Encoder, wks);

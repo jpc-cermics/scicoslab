@@ -1299,9 +1299,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 RegolazioneLivello = subsystem_0 ();
-RegolazioneLivello = set_final_time (RegolazioneLivello, "600");
+RegolazioneLivello = set_model_final_simulation_time (RegolazioneLivello, "600");
 tol = [ "auto"; "1e-3"; "auto"; "600"; "0"; "ode4"; "auto" ];
-RegolazioneLivello = set_solver_parameters (RegolazioneLivello, tol);
+RegolazioneLivello = set_model_solver_parameters (RegolazioneLivello, tol);
 wks = ...
    [];
 RegolazioneLivello = set_model_workspace (RegolazioneLivello, wks);

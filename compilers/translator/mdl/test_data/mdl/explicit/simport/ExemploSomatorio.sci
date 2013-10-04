@@ -102,9 +102,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 ExemploSomatorio = subsystem_0 ();
-ExemploSomatorio = set_final_time (ExemploSomatorio, "1");
+ExemploSomatorio = set_model_final_simulation_time (ExemploSomatorio, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode45"; "auto" ];
-ExemploSomatorio = set_solver_parameters (ExemploSomatorio, tol);
+ExemploSomatorio = set_model_solver_parameters (ExemploSomatorio, tol);
 wks = ...
    [];
 ExemploSomatorio = set_model_workspace (ExemploSomatorio, wks);

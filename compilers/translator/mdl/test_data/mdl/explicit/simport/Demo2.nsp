@@ -878,9 +878,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Demo2 = subsystem_0 ();
-Demo2 = set_final_time (Demo2, "80");
+Demo2 = set_model_final_simulation_time (Demo2, "80");
 tol = [ "auto"; "1e-3"; "auto"; "80"; "0"; "ode45"; "auto" ];
-Demo2 = set_solver_parameters (Demo2, tol);
+Demo2 = set_model_solver_parameters (Demo2, tol);
 wks = ...
    [];
 Demo2 = set_model_workspace (Demo2, wks);

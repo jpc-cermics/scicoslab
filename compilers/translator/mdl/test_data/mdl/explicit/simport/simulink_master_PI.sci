@@ -882,9 +882,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 simulink_master_PI = subsystem_0 ();
-simulink_master_PI = set_final_time (simulink_master_PI, "86400");
+simulink_master_PI = set_model_final_simulation_time (simulink_master_PI, "86400");
 tol = [ "auto"; "1e-3"; "auto"; "86400"; "0"; "ode23tb"; "auto" ];
-simulink_master_PI = set_solver_parameters (simulink_master_PI, tol);
+simulink_master_PI = set_model_solver_parameters (simulink_master_PI, tol);
 wks = ...
    [];
 simulink_master_PI = set_model_workspace (simulink_master_PI, wks);

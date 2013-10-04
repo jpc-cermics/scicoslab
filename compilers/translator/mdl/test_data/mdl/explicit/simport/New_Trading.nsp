@@ -3884,9 +3884,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 New_Trading = subsystem_0 ();
-New_Trading = set_final_time (New_Trading, "%inf");
+New_Trading = set_model_final_simulation_time (New_Trading, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode45"; "auto" ];
-New_Trading = set_solver_parameters (New_Trading, tol);
+New_Trading = set_model_solver_parameters (New_Trading, tol);
 wks = ...
    [];
 New_Trading = set_model_workspace (New_Trading, wks);

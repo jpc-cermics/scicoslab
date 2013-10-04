@@ -486,9 +486,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Thermo_real_data = subsystem_0 ();
-Thermo_real_data = set_final_time (Thermo_real_data, "24 * 60 * 60");
+Thermo_real_data = set_model_final_simulation_time (Thermo_real_data, "24 * 60 * 60");
 tol = [ "1e-6"; "1e-3"; "auto"; "24 * 60 * 60"; "0"; "ode45"; "auto" ];
-Thermo_real_data = set_solver_parameters (Thermo_real_data, tol);
+Thermo_real_data = set_model_solver_parameters (Thermo_real_data, tol);
 Thermo_real_data = set_model_preload_fcn (Thermo_real_data, "thermdat");
 wks = ...
    [" // This file was created by downloading the time and temperatures for";

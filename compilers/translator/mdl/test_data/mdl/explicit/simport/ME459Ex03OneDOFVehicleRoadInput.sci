@@ -938,9 +938,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 ME459Ex03OneDOFVehicleRoadInputAlso = subsystem_0 ();
-ME459Ex03OneDOFVehicleRoadInputAlso = set_final_time (ME459Ex03OneDOFVehicleRoadInputAlso, "10.0");
+ME459Ex03OneDOFVehicleRoadInputAlso = set_model_final_simulation_time (ME459Ex03OneDOFVehicleRoadInputAlso, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "0.01" ];
-ME459Ex03OneDOFVehicleRoadInputAlso = set_solver_parameters (ME459Ex03OneDOFVehicleRoadInputAlso, tol);
+ME459Ex03OneDOFVehicleRoadInputAlso = set_model_solver_parameters (ME459Ex03OneDOFVehicleRoadInputAlso, tol);
 wks = ...
    [];
 ME459Ex03OneDOFVehicleRoadInputAlso = set_model_workspace (ME459Ex03OneDOFVehicleRoadInputAlso, wks);

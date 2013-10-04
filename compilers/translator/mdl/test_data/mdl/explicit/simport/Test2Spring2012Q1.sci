@@ -352,9 +352,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Test2Spring20112Q1 = subsystem_0 ();
-Test2Spring20112Q1 = set_final_time (Test2Spring20112Q1, "40.0");
+Test2Spring20112Q1 = set_model_final_simulation_time (Test2Spring20112Q1, "40.0");
 tol = [ "auto"; "1e-3"; "auto"; "40.0"; "0"; "ode45"; "auto" ];
-Test2Spring20112Q1 = set_solver_parameters (Test2Spring20112Q1, tol);
+Test2Spring20112Q1 = set_model_solver_parameters (Test2Spring20112Q1, tol);
 wks = ...
    [];
 Test2Spring20112Q1 = set_model_workspace (Test2Spring20112Q1, wks);

@@ -1406,9 +1406,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 fxpdemo_fpa = subsystem_0 ();
-fxpdemo_fpa = set_final_time (fxpdemo_fpa, "5");
+fxpdemo_fpa = set_model_final_simulation_time (fxpdemo_fpa, "5");
 tol = [ "1e-6"; "1e-3"; "auto"; "5"; "0"; "ode4"; "auto" ];
-fxpdemo_fpa = set_solver_parameters (fxpdemo_fpa, tol);
+fxpdemo_fpa = set_model_solver_parameters (fxpdemo_fpa, tol);
 wks = ...
    [];
 fxpdemo_fpa = set_model_workspace (fxpdemo_fpa, wks);

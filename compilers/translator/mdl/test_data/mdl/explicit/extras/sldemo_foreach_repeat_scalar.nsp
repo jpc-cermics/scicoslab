@@ -1036,9 +1036,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_foreach_repeat_scalar = subsystem_0 ();
-sldemo_foreach_repeat_scalar = set_final_time (sldemo_foreach_repeat_scalar, "1.0");
+sldemo_foreach_repeat_scalar = set_model_final_simulation_time (sldemo_foreach_repeat_scalar, "1.0");
 tol = [ "auto"; "1e-3"; "auto"; "1.0"; "0"; "FixedStepDiscrete"; "auto" ];
-sldemo_foreach_repeat_scalar = set_solver_parameters (sldemo_foreach_repeat_scalar, tol);
+sldemo_foreach_repeat_scalar = set_model_solver_parameters (sldemo_foreach_repeat_scalar, tol);
 wks = ...
    [];
 sldemo_foreach_repeat_scalar = set_model_workspace (sldemo_foreach_repeat_scalar, wks);

@@ -149,9 +149,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 ps21closed = subsystem_0 ();
-ps21closed = set_final_time (ps21closed, "10.0");
+ps21closed = set_model_final_simulation_time (ps21closed, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-ps21closed = set_solver_parameters (ps21closed, tol);
+ps21closed = set_model_solver_parameters (ps21closed, tol);
 wks = ...
    [];
 ps21closed = set_model_workspace (ps21closed, wks);

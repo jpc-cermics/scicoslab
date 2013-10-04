@@ -27505,9 +27505,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 helisim = subsystem_0 ();
-helisim = set_final_time (helisim, "%inf");
+helisim = set_model_final_simulation_time (helisim, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "T_s" ];
-helisim = set_solver_parameters (helisim, tol);
+helisim = set_model_solver_parameters (helisim, tol);
 helisim = set_model_stop_fcn (helisim, "fprintf(''\nSimulation took %.1f s \n'',etime(clock,t0));\n\n\n\n\n");
 helisim = set_model_preload_fcn (helisim, "init;\nWhichHeli=0;\n");
 helisim = set_model_init_fcn (helisim, "t0=clock; init; WhichHeli=0;\n\n");

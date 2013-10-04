@@ -318,9 +318,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Constant1 = subsystem_0 ();
-Constant1 = set_final_time (Constant1, "1");
+Constant1 = set_model_final_simulation_time (Constant1, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
-Constant1 = set_solver_parameters (Constant1, tol);
+Constant1 = set_model_solver_parameters (Constant1, tol);
 wks = ...
    [];
 Constant1 = set_model_workspace (Constant1, wks);

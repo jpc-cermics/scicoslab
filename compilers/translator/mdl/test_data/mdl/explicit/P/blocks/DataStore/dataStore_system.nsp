@@ -338,9 +338,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 dataStore_system = subsystem_0 ();
-dataStore_system = set_final_time (dataStore_system, "10.0");
+dataStore_system = set_model_final_simulation_time (dataStore_system, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-dataStore_system = set_solver_parameters (dataStore_system, tol);
+dataStore_system = set_model_solver_parameters (dataStore_system, tol);
 wks = ...
    [];
 dataStore_system = set_model_workspace (dataStore_system, wks);

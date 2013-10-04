@@ -211,9 +211,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Tutorial8 = subsystem_0 ();
-Tutorial8 = set_final_time (Tutorial8, "30");
+Tutorial8 = set_model_final_simulation_time (Tutorial8, "30");
 tol = [ "auto"; "1e-3"; "auto"; "30"; "0"; "ode45"; "auto" ];
-Tutorial8 = set_solver_parameters (Tutorial8, tol);
+Tutorial8 = set_model_solver_parameters (Tutorial8, tol);
 wks = ...
    [];
 Tutorial8 = set_model_workspace (Tutorial8, wks);

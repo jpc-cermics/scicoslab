@@ -2434,9 +2434,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 aerial_recovery = subsystem_0 ();
-aerial_recovery = set_final_time (aerial_recovery, "400");
+aerial_recovery = set_model_final_simulation_time (aerial_recovery, "400");
 tol = [ "auto"; "1e-3"; "auto"; "400"; "0"; "ode3"; "0.1" ];
-aerial_recovery = set_solver_parameters (aerial_recovery, tol);
+aerial_recovery = set_model_solver_parameters (aerial_recovery, tol);
 wks = ...
    [];
 aerial_recovery = set_model_workspace (aerial_recovery, wks);

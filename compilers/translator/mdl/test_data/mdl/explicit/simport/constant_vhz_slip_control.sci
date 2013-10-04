@@ -2630,9 +2630,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 constant_vhz_slip_control = subsystem_0 ();
-constant_vhz_slip_control = set_final_time (constant_vhz_slip_control, "1000");
+constant_vhz_slip_control = set_model_final_simulation_time (constant_vhz_slip_control, "1000");
 tol = [ "auto"; "1e-3"; "auto"; "1000"; "0"; "ode5"; "0.0001" ];
-constant_vhz_slip_control = set_solver_parameters (constant_vhz_slip_control, tol);
+constant_vhz_slip_control = set_model_solver_parameters (constant_vhz_slip_control, tol);
 wks = ...
    [];
 constant_vhz_slip_control = set_model_workspace (constant_vhz_slip_control, wks);

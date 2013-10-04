@@ -444,9 +444,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 plant_linear = subsystem_0 ();
-plant_linear = set_final_time (plant_linear, "20");
+plant_linear = set_model_final_simulation_time (plant_linear, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "ode45"; "auto" ];
-plant_linear = set_solver_parameters (plant_linear, tol);
+plant_linear = set_model_solver_parameters (plant_linear, tol);
 wks = ...
    [];
 plant_linear = set_model_workspace (plant_linear, wks);

@@ -297,9 +297,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 vdp = subsystem_0 ();
-vdp = set_final_time (vdp, "20");
+vdp = set_model_final_simulation_time (vdp, "20");
 tol = [ "1e-6"; "1e-3"; "auto"; "20"; "0"; "ode45"; "auto" ];
-vdp = set_solver_parameters (vdp, tol);
+vdp = set_model_solver_parameters (vdp, tol);
 wks = ...
    [];
 vdp = set_model_workspace (vdp, wks);

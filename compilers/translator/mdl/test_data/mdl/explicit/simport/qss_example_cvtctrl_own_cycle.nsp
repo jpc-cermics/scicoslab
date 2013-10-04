@@ -1832,9 +1832,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 qss_example_cvtctrl_own_cycle = subsystem_0 ();
-qss_example_cvtctrl_own_cycle = set_final_time (qss_example_cvtctrl_own_cycle, "599");
+qss_example_cvtctrl_own_cycle = set_model_final_simulation_time (qss_example_cvtctrl_own_cycle, "599");
 tol = [ "auto"; "1e-3"; "auto"; "599"; "0"; "VariableStepDiscrete"; "auto" ];
-qss_example_cvtctrl_own_cycle = set_solver_parameters (qss_example_cvtctrl_own_cycle, tol);
+qss_example_cvtctrl_own_cycle = set_model_solver_parameters (qss_example_cvtctrl_own_cycle, tol);
 wks = ...
    [];
 qss_example_cvtctrl_own_cycle = set_model_workspace (qss_example_cvtctrl_own_cycle, wks);

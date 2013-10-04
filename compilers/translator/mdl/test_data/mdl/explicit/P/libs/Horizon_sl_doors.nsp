@@ -416,9 +416,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Horizon_sl_doors = subsystem_0 ();
-Horizon_sl_doors = set_final_time (Horizon_sl_doors, "10.0");
+Horizon_sl_doors = set_model_final_simulation_time (Horizon_sl_doors, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-Horizon_sl_doors = set_solver_parameters (Horizon_sl_doors, tol);
+Horizon_sl_doors = set_model_solver_parameters (Horizon_sl_doors, tol);
 wks = ...
    [];
 Horizon_sl_doors = set_model_workspace (Horizon_sl_doors, wks);

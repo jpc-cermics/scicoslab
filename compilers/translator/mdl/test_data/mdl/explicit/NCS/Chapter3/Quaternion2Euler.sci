@@ -1066,9 +1066,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Quaternion2Euler = subsystem_0 ();
-Quaternion2Euler = set_final_time (Quaternion2Euler, "10.0");
+Quaternion2Euler = set_model_final_simulation_time (Quaternion2Euler, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-Quaternion2Euler = set_solver_parameters (Quaternion2Euler, tol);
+Quaternion2Euler = set_model_solver_parameters (Quaternion2Euler, tol);
 wks = ...
    [];
 Quaternion2Euler = set_model_workspace (Quaternion2Euler, wks);

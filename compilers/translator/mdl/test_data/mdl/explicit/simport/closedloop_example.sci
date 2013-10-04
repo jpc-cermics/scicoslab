@@ -377,9 +377,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 closedloop1 = subsystem_0 ();
-closedloop1 = set_final_time (closedloop1, "60");
+closedloop1 = set_model_final_simulation_time (closedloop1, "60");
 tol = [ "auto"; "1e-3"; "auto"; "60"; "0"; "ode45"; "auto" ];
-closedloop1 = set_solver_parameters (closedloop1, tol);
+closedloop1 = set_model_solver_parameters (closedloop1, tol);
 wks = ...
    [];
 closedloop1 = set_model_workspace (closedloop1, wks);

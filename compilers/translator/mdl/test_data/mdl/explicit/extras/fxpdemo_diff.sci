@@ -789,9 +789,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 fxpdemo_diff = subsystem_0 ();
-fxpdemo_diff = set_final_time (fxpdemo_diff, "10");
+fxpdemo_diff = set_model_final_simulation_time (fxpdemo_diff, "10");
 tol = [ "1e-6"; "1e-3"; "auto"; "10"; "0"; "ode5"; "auto" ];
-fxpdemo_diff = set_solver_parameters (fxpdemo_diff, tol);
+fxpdemo_diff = set_model_solver_parameters (fxpdemo_diff, tol);
 fxpdemo_diff = set_model_preload_fcn (fxpdemo_diff, "preload_diff");
 wks = ...
    [];

@@ -271,9 +271,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 leaky = subsystem_0 ();
-leaky = set_final_time (leaky, "10.0");
+leaky = set_model_final_simulation_time (leaky, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-leaky = set_solver_parameters (leaky, tol);
+leaky = set_model_solver_parameters (leaky, tol);
 wks = ...
    [];
 leaky = set_model_workspace (leaky, wks);

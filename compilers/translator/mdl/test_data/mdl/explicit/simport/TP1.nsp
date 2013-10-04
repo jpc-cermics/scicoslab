@@ -185,9 +185,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 TP1 = subsystem_0 ();
-TP1 = set_final_time (TP1, "50");
+TP1 = set_model_final_simulation_time (TP1, "50");
 tol = [ "auto"; "1e-3"; "auto"; "50"; "0"; "ode45"; "auto" ];
-TP1 = set_solver_parameters (TP1, tol);
+TP1 = set_model_solver_parameters (TP1, tol);
 wks = ...
    [];
 TP1 = set_model_workspace (TP1, wks);

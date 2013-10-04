@@ -646,9 +646,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 fxpdemo_lead_lag = subsystem_0 ();
-fxpdemo_lead_lag = set_final_time (fxpdemo_lead_lag, "7.95");
+fxpdemo_lead_lag = set_model_final_simulation_time (fxpdemo_lead_lag, "7.95");
 tol = [ "1e-6"; "1e-3"; "auto"; "7.95"; "0"; "FixedStepDiscrete"; "auto" ];
-fxpdemo_lead_lag = set_solver_parameters (fxpdemo_lead_lag, tol);
+fxpdemo_lead_lag = set_model_solver_parameters (fxpdemo_lead_lag, tol);
 fxpdemo_lead_lag = set_model_preload_fcn (fxpdemo_lead_lag, "preload_lead_lag");
 wks = ...
    [];

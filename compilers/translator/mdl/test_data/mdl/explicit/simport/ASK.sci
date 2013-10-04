@@ -1759,9 +1759,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 ASK = subsystem_0 ();
-ASK = set_final_time (ASK, "0.5");
+ASK = set_model_final_simulation_time (ASK, "0.5");
 tol = [ "auto"; "1e-3"; "auto"; "0.5"; "0"; "VariableStepDiscrete"; "auto" ];
-ASK = set_solver_parameters (ASK, tol);
+ASK = set_model_solver_parameters (ASK, tol);
 wks = ...
    [];
 ASK = set_model_workspace (ASK, wks);

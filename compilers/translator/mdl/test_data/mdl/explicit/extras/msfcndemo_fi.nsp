@@ -287,9 +287,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 msfcndemo_fi = subsystem_0 ();
-msfcndemo_fi = set_final_time (msfcndemo_fi, "10.0");
+msfcndemo_fi = set_model_final_simulation_time (msfcndemo_fi, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-msfcndemo_fi = set_solver_parameters (msfcndemo_fi, tol);
+msfcndemo_fi = set_model_solver_parameters (msfcndemo_fi, tol);
 wks = ...
    [];
 msfcndemo_fi = set_model_workspace (msfcndemo_fi, wks);

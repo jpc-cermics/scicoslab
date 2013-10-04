@@ -167,9 +167,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sfcndemo_stvmgain = subsystem_0 ();
-sfcndemo_stvmgain = set_final_time (sfcndemo_stvmgain, "4.0");
+sfcndemo_stvmgain = set_model_final_simulation_time (sfcndemo_stvmgain, "4.0");
 tol = [ "auto"; "1e-3"; "auto"; "4.0"; "0"; "FixedStepDiscrete"; "auto" ];
-sfcndemo_stvmgain = set_solver_parameters (sfcndemo_stvmgain, tol);
+sfcndemo_stvmgain = set_model_solver_parameters (sfcndemo_stvmgain, tol);
 wks = ...
    [];
 sfcndemo_stvmgain = set_model_workspace (sfcndemo_stvmgain, wks);

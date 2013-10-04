@@ -587,9 +587,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_bumpless = subsystem_0 ();
-sldemo_bumpless = set_final_time (sldemo_bumpless, "600");
+sldemo_bumpless = set_model_final_simulation_time (sldemo_bumpless, "600");
 tol = [ "auto"; "1e-5"; "auto"; "600"; "0"; "ode45"; "0.1" ];
-sldemo_bumpless = set_solver_parameters (sldemo_bumpless, tol);
+sldemo_bumpless = set_model_solver_parameters (sldemo_bumpless, tol);
 wks = ...
    [];
 sldemo_bumpless = set_model_workspace (sldemo_bumpless, wks);

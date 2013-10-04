@@ -548,9 +548,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sfcndemo_sfun_fcncall = subsystem_0 ();
-sfcndemo_sfun_fcncall = set_final_time (sfcndemo_sfun_fcncall, "1");
+sfcndemo_sfun_fcncall = set_model_final_simulation_time (sfcndemo_sfun_fcncall, "1");
 tol = [ "1e-6"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
-sfcndemo_sfun_fcncall = set_solver_parameters (sfcndemo_sfun_fcncall, tol);
+sfcndemo_sfun_fcncall = set_model_solver_parameters (sfcndemo_sfun_fcncall, tol);
 wks = ...
    [];
 sfcndemo_sfun_fcncall = set_model_workspace (sfcndemo_sfun_fcncall, wks);

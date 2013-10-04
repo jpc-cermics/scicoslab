@@ -143,9 +143,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 msfcndemo_limintm = subsystem_0 ();
-msfcndemo_limintm = set_final_time (msfcndemo_limintm, "10.0");
+msfcndemo_limintm = set_model_final_simulation_time (msfcndemo_limintm, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-msfcndemo_limintm = set_solver_parameters (msfcndemo_limintm, tol);
+msfcndemo_limintm = set_model_solver_parameters (msfcndemo_limintm, tol);
 wks = ...
    [];
 msfcndemo_limintm = set_model_workspace (msfcndemo_limintm, wks);

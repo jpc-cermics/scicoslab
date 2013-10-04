@@ -486,9 +486,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 fncex = subsystem_0 ();
-fncex = set_final_time (fncex, "10.0");
+fncex = set_model_final_simulation_time (fncex, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-fncex = set_solver_parameters (fncex, tol);
+fncex = set_model_solver_parameters (fncex, tol);
 wks = ...
    [];
 fncex = set_model_workspace (fncex, wks);

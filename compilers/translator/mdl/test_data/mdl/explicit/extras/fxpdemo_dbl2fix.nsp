@@ -235,9 +235,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 fxpdemo_dbl2fix = subsystem_0 ();
-fxpdemo_dbl2fix = set_final_time (fxpdemo_dbl2fix, "1");
+fxpdemo_dbl2fix = set_model_final_simulation_time (fxpdemo_dbl2fix, "1");
 tol = [ "1e-6"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
-fxpdemo_dbl2fix = set_solver_parameters (fxpdemo_dbl2fix, tol);
+fxpdemo_dbl2fix = set_model_solver_parameters (fxpdemo_dbl2fix, tol);
 wks = ...
    [];
 fxpdemo_dbl2fix = set_model_workspace (fxpdemo_dbl2fix, wks);

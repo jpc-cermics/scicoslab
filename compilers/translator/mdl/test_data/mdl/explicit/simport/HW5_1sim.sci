@@ -604,9 +604,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 HW5_1sim = subsystem_0 ();
-HW5_1sim = set_final_time (HW5_1sim, "5");
+HW5_1sim = set_model_final_simulation_time (HW5_1sim, "5");
 tol = [ "1e-5"; "1e-5"; "auto"; "5"; "0"; "ode45"; "0.1" ];
-HW5_1sim = set_solver_parameters (HW5_1sim, tol);
+HW5_1sim = set_model_solver_parameters (HW5_1sim, tol);
 wks = ...
    [];
 HW5_1sim = set_model_workspace (HW5_1sim, wks);

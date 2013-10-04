@@ -469,9 +469,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_foreach_vectorized = subsystem_0 ();
-sldemo_foreach_vectorized = set_final_time (sldemo_foreach_vectorized, "1.0");
+sldemo_foreach_vectorized = set_model_final_simulation_time (sldemo_foreach_vectorized, "1.0");
 tol = [ "auto"; "1e-3"; "auto"; "1.0"; "0"; "FixedStepDiscrete"; "auto" ];
-sldemo_foreach_vectorized = set_solver_parameters (sldemo_foreach_vectorized, tol);
+sldemo_foreach_vectorized = set_model_solver_parameters (sldemo_foreach_vectorized, tol);
 wks = ...
    [];
 sldemo_foreach_vectorized = set_model_workspace (sldemo_foreach_vectorized, wks);

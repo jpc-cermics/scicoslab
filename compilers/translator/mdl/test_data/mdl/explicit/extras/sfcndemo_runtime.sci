@@ -666,9 +666,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sfcndemo_runtime = subsystem_0 ();
-sfcndemo_runtime = set_final_time (sfcndemo_runtime, "%inf");
+sfcndemo_runtime = set_model_final_simulation_time (sfcndemo_runtime, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
-sfcndemo_runtime = set_solver_parameters (sfcndemo_runtime, tol);
+sfcndemo_runtime = set_model_solver_parameters (sfcndemo_runtime, tol);
 sfcndemo_runtime = set_model_preload_fcn (sfcndemo_runtime, "gainVal=5;gainVal2=int8(5);");
 wks = ...
    [];

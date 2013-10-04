@@ -219,9 +219,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 fxpdemo_sine = subsystem_0 ();
-fxpdemo_sine = set_final_time (fxpdemo_sine, "%inf");
+fxpdemo_sine = set_model_final_simulation_time (fxpdemo_sine, "%inf");
 tol = [ "1e-6"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "0.01" ];
-fxpdemo_sine = set_solver_parameters (fxpdemo_sine, tol);
+fxpdemo_sine = set_model_solver_parameters (fxpdemo_sine, tol);
 wks = ...
    [];
 fxpdemo_sine = set_model_workspace (fxpdemo_sine, wks);

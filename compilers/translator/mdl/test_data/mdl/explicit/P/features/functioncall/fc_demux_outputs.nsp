@@ -646,9 +646,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 fc_demux_outputs = subsystem_0 ();
-fc_demux_outputs = set_final_time (fc_demux_outputs, "10.0");
+fc_demux_outputs = set_model_final_simulation_time (fc_demux_outputs, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-fc_demux_outputs = set_solver_parameters (fc_demux_outputs, tol);
+fc_demux_outputs = set_model_solver_parameters (fc_demux_outputs, tol);
 wks = ...
    [];
 fc_demux_outputs = set_model_workspace (fc_demux_outputs, wks);

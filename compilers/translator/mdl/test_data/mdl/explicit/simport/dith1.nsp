@@ -469,9 +469,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 dith1 = subsystem_0 ();
-dith1 = set_final_time (dith1, "tstop");
+dith1 = set_model_final_simulation_time (dith1, "tstop");
 tol = [ "auto"; "1e-3"; "auto"; "tstop"; "0"; "ode3"; "auto" ];
-dith1 = set_solver_parameters (dith1, tol);
+dith1 = set_model_solver_parameters (dith1, tol);
 wks = ...
    [];
 dith1 = set_model_workspace (dith1, wks);

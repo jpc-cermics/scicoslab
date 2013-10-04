@@ -2095,9 +2095,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 BD_INSIGHT = subsystem_0 ();
-BD_INSIGHT = set_final_time (BD_INSIGHT, "max(cyc_mph(:, 1))");
+BD_INSIGHT = set_model_final_simulation_time (BD_INSIGHT, "max(cyc_mph(:, 1))");
 tol = [ "1e-3"; "1e-3"; "auto"; "max(cyc_mph(:, 1))"; "0"; "ode1"; "1" ];
-BD_INSIGHT = set_solver_parameters (BD_INSIGHT, tol);
+BD_INSIGHT = set_model_solver_parameters (BD_INSIGHT, tol);
 wks = ...
    [];
 BD_INSIGHT = set_model_workspace (BD_INSIGHT, wks);

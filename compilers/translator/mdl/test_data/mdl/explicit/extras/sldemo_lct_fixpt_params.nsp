@@ -449,9 +449,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_lct_fixpt_params = subsystem_0 ();
-sldemo_lct_fixpt_params = set_final_time (sldemo_lct_fixpt_params, "10.0");
+sldemo_lct_fixpt_params = set_model_final_simulation_time (sldemo_lct_fixpt_params, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-sldemo_lct_fixpt_params = set_solver_parameters (sldemo_lct_fixpt_params, tol);
+sldemo_lct_fixpt_params = set_model_solver_parameters (sldemo_lct_fixpt_params, tol);
 sldemo_lct_fixpt_params = set_model_preload_fcn (sldemo_lct_fixpt_params, "load sldemo_lct_data.mat\n\nKinline = 2;\n\nKcs = 2;\n\nKmyFixpt = Simulink.Parameter;\nKmyFixpt.Value = 2;\nKmyFixpt.DataType = ''myFixpt'';\nKmyFixpt.CoderInfo.StorageClass = ''ExportedGlobal'';\n\nKuint8 = Simulink.Parameter;\nKuint8.Value = 2;\nKuint8.DataType = ''uint8'';\nKuint8.CoderInfo.StorageClass = ''ExportedGlobal'';");
 wks = ...
    [];

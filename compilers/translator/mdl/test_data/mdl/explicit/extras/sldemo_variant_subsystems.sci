@@ -771,9 +771,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_variant_subsystems = subsystem_0 ();
-sldemo_variant_subsystems = set_final_time (sldemo_variant_subsystems, "10.0");
+sldemo_variant_subsystems = set_model_final_simulation_time (sldemo_variant_subsystems, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-sldemo_variant_subsystems = set_solver_parameters (sldemo_variant_subsystems, tol);
+sldemo_variant_subsystems = set_model_solver_parameters (sldemo_variant_subsystems, tol);
 sldemo_variant_subsystems = set_model_preload_fcn (sldemo_variant_subsystems, "VSS_NONLINEAR_CONTROLLER=Simulink.Variant(''VSS_MODE==1'')\nVSS_SECOND_ORDER_CONTROLLER=Simulink.Variant(''VSS_MODE==2'')\n\nVSS_MODE=1");
 wks = ...
    [];

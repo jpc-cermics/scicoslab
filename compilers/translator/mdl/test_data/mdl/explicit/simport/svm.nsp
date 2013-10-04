@@ -766,9 +766,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 svm = subsystem_0 ();
-svm = set_final_time (svm, "Tend");
+svm = set_model_final_simulation_time (svm, "Tend");
 tol = [ "auto"; "1e-3"; "auto"; "Tend"; "0"; "ode3"; "Tstep" ];
-svm = set_solver_parameters (svm, tol);
+svm = set_model_solver_parameters (svm, tol);
 wks = ...
    [];
 svm = set_model_workspace (svm, wks);

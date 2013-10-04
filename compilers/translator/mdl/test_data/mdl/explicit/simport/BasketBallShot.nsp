@@ -994,9 +994,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 BasketBallShot = subsystem_0 ();
-BasketBallShot = set_final_time (BasketBallShot, "10");
+BasketBallShot = set_model_final_simulation_time (BasketBallShot, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode5"; "auto" ];
-BasketBallShot = set_solver_parameters (BasketBallShot, tol);
+BasketBallShot = set_model_solver_parameters (BasketBallShot, tol);
 wks = ...
    [];
 BasketBallShot = set_model_workspace (BasketBallShot, wks);

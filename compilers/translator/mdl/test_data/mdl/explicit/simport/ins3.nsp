@@ -458,9 +458,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 ins3 = subsystem_0 ();
-ins3 = set_final_time (ins3, "450");
+ins3 = set_model_final_simulation_time (ins3, "450");
 tol = [ "auto"; "1e-3"; "auto"; "450"; "0"; "ode45"; "auto" ];
-ins3 = set_solver_parameters (ins3, tol);
+ins3 = set_model_solver_parameters (ins3, tol);
 wks = ...
    [];
 ins3 = set_model_workspace (ins3, wks);

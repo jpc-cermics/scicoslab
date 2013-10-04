@@ -337,9 +337,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 ballcl = subsystem_0 ();
-ballcl = set_final_time (ballcl, "10.0");
+ballcl = set_model_final_simulation_time (ballcl, "10.0");
 tol = [ "1e-6"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-ballcl = set_solver_parameters (ballcl, tol);
+ballcl = set_model_solver_parameters (ballcl, tol);
 wks = ...
    [];
 ballcl = set_model_workspace (ballcl, wks);

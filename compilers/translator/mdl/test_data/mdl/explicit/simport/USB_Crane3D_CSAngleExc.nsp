@@ -2305,9 +2305,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 USB_Crane3D_CSAngleExc = subsystem_0 ();
-USB_Crane3D_CSAngleExc = set_final_time (USB_Crane3D_CSAngleExc, "15");
+USB_Crane3D_CSAngleExc = set_model_final_simulation_time (USB_Crane3D_CSAngleExc, "15");
 tol = [ "1e-6"; "1e-3"; "auto"; "15"; "0"; "ode5"; "auto" ];
-USB_Crane3D_CSAngleExc = set_solver_parameters (USB_Crane3D_CSAngleExc, tol);
+USB_Crane3D_CSAngleExc = set_model_solver_parameters (USB_Crane3D_CSAngleExc, tol);
 wks = ...
    [];
 USB_Crane3D_CSAngleExc = set_model_workspace (USB_Crane3D_CSAngleExc, wks);

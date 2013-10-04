@@ -2883,9 +2883,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_enginewc = subsystem_0 ();
-sldemo_enginewc = set_final_time (sldemo_enginewc, "10");
+sldemo_enginewc = set_model_final_simulation_time (sldemo_enginewc, "10");
 tol = [ "1e-6"; "1e-3"; "auto"; "10"; "0"; "ode23s"; "auto" ];
-sldemo_enginewc = set_solver_parameters (sldemo_enginewc, tol);
+sldemo_enginewc = set_model_solver_parameters (sldemo_enginewc, tol);
 sldemo_enginewc = set_model_preload_fcn (sldemo_enginewc, "Kp =0.0614; Ki = 0.0723;");
 wks = ...
    [];

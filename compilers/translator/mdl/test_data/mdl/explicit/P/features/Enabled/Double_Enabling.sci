@@ -264,9 +264,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Double_Enabling = subsystem_0 ();
-Double_Enabling = set_final_time (Double_Enabling, "10");
+Double_Enabling = set_model_final_simulation_time (Double_Enabling, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "FixedStepDiscrete"; "auto" ];
-Double_Enabling = set_solver_parameters (Double_Enabling, tol);
+Double_Enabling = set_model_solver_parameters (Double_Enabling, tol);
 wks = ...
    [];
 Double_Enabling = set_model_workspace (Double_Enabling, wks);

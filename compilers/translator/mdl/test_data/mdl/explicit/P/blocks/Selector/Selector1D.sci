@@ -127,9 +127,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Selector1D = subsystem_0 ();
-Selector1D = set_final_time (Selector1D, "10.0");
+Selector1D = set_model_final_simulation_time (Selector1D, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-Selector1D = set_solver_parameters (Selector1D, tol);
+Selector1D = set_model_solver_parameters (Selector1D, tol);
 wks = ...
    [];
 Selector1D = set_model_workspace (Selector1D, wks);

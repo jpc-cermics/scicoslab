@@ -2763,9 +2763,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 aero_atc = subsystem_0 ();
-aero_atc = set_final_time (aero_atc, "10000");
+aero_atc = set_model_final_simulation_time (aero_atc, "10000");
 tol = [ "auto"; "1e-3"; "auto"; "10000"; "0"; "ode45"; "0.25" ];
-aero_atc = set_solver_parameters (aero_atc, tol);
+aero_atc = set_model_solver_parameters (aero_atc, tol);
 aero_atc = set_model_preload_fcn (aero_atc, "aero_atcgui;\npathname = [fileparts(which(''aero_atc'')) filesep];\nevalin(''base'',[''radar=imread(['''''' pathname '''''',''''images/atc_radar.bmp''''],''''bmp'''');'']);\nevalin(''base'',[''plane=imread(['''''' pathname '''''',''''images/atc_737.bmp''''],''''bmp'''');'']);\nevalin(''base'',[''weather=imread(['''''' pathname '''''',''''images/atc_weather.bmp''''],''''bmp'''');'']);");
 aero_atc = set_model_init_fcn (aero_atc, "aero_init_atc");
 wks = ...

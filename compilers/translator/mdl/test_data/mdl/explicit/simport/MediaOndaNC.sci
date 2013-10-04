@@ -1836,9 +1836,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 MediaOndaNC = subsystem_0 ();
-MediaOndaNC = set_final_time (MediaOndaNC, "10.0 / 60");
+MediaOndaNC = set_model_final_simulation_time (MediaOndaNC, "10.0 / 60");
 tol = [ "auto"; "1e-3"; "auto"; "10.0 / 60"; "0"; "ode45"; "auto" ];
-MediaOndaNC = set_solver_parameters (MediaOndaNC, tol);
+MediaOndaNC = set_model_solver_parameters (MediaOndaNC, tol);
 wks = ...
    [];
 MediaOndaNC = set_model_workspace (MediaOndaNC, wks);

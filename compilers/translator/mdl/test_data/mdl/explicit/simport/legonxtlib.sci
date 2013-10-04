@@ -762,9 +762,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 legonxtlib = subsystem_0 ();
-legonxtlib = set_final_time (legonxtlib, "10.0");
+legonxtlib = set_model_final_simulation_time (legonxtlib, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-legonxtlib = set_solver_parameters (legonxtlib, tol);
+legonxtlib = set_model_solver_parameters (legonxtlib, tol);
 wks = ...
    [];
 legonxtlib = set_model_workspace (legonxtlib, wks);

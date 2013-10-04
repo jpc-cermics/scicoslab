@@ -331,9 +331,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sfcndemo_port_constant = subsystem_0 ();
-sfcndemo_port_constant = set_final_time (sfcndemo_port_constant, "10");
+sfcndemo_port_constant = set_model_final_simulation_time (sfcndemo_port_constant, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "FixedStepDiscrete"; "auto" ];
-sfcndemo_port_constant = set_solver_parameters (sfcndemo_port_constant, tol);
+sfcndemo_port_constant = set_model_solver_parameters (sfcndemo_port_constant, tol);
 wks = ...
    [];
 sfcndemo_port_constant = set_model_workspace (sfcndemo_port_constant, wks);

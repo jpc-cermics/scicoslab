@@ -3884,9 +3884,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 TestTemporalFSM = subsystem_0 ();
-TestTemporalFSM = set_final_time (TestTemporalFSM, "%inf");
+TestTemporalFSM = set_model_final_simulation_time (TestTemporalFSM, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode45"; "auto" ];
-TestTemporalFSM = set_solver_parameters (TestTemporalFSM, tol);
+TestTemporalFSM = set_model_solver_parameters (TestTemporalFSM, tol);
 wks = ...
    [];
 TestTemporalFSM = set_model_workspace (TestTemporalFSM, wks);

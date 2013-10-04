@@ -3975,9 +3975,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 meart_host_60 = subsystem_0 ();
-meart_host_60 = set_final_time (meart_host_60, "Inf");
+meart_host_60 = set_model_final_simulation_time (meart_host_60, "Inf");
 tol = [ "auto"; "1e-3"; "auto"; "Inf"; "0"; "FixedStepDiscrete"; "auto" ];
-meart_host_60 = set_solver_parameters (meart_host_60, tol);
+meart_host_60 = set_model_solver_parameters (meart_host_60, tol);
 wks = ...
    [];
 meart_host_60 = set_model_workspace (meart_host_60, wks);

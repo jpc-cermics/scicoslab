@@ -5434,9 +5434,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 IMU_dsPIC_30f4012_AlphaBetaFilter_20Mips = subsystem_0 ();
-IMU_dsPIC_30f4012_AlphaBetaFilter_20Mips = set_final_time (IMU_dsPIC_30f4012_AlphaBetaFilter_20Mips, "10.0");
+IMU_dsPIC_30f4012_AlphaBetaFilter_20Mips = set_model_final_simulation_time (IMU_dsPIC_30f4012_AlphaBetaFilter_20Mips, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-IMU_dsPIC_30f4012_AlphaBetaFilter_20Mips = set_solver_parameters (IMU_dsPIC_30f4012_AlphaBetaFilter_20Mips, tol);
+IMU_dsPIC_30f4012_AlphaBetaFilter_20Mips = set_model_solver_parameters (IMU_dsPIC_30f4012_AlphaBetaFilter_20Mips, tol);
 IMU_dsPIC_30f4012_AlphaBetaFilter_20Mips = set_model_preload_fcn (IMU_dsPIC_30f4012_AlphaBetaFilter_20Mips, "Script_Kalman");
 wks = ...
    [];

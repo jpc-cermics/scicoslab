@@ -163,9 +163,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_state_logging2 = subsystem_0 ();
-sldemo_state_logging2 = set_final_time (sldemo_state_logging2, "10.0");
+sldemo_state_logging2 = set_model_final_simulation_time (sldemo_state_logging2, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode1"; "auto" ];
-sldemo_state_logging2 = set_solver_parameters (sldemo_state_logging2, tol);
+sldemo_state_logging2 = set_model_solver_parameters (sldemo_state_logging2, tol);
 wks = ...
    [];
 sldemo_state_logging2 = set_model_workspace (sldemo_state_logging2, wks);

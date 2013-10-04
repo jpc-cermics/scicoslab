@@ -170,9 +170,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 TEST_ENABLE = subsystem_0 ();
-TEST_ENABLE = set_final_time (TEST_ENABLE, "10.0");
+TEST_ENABLE = set_model_final_simulation_time (TEST_ENABLE, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode4"; "auto" ];
-TEST_ENABLE = set_solver_parameters (TEST_ENABLE, tol);
+TEST_ENABLE = set_model_solver_parameters (TEST_ENABLE, tol);
 wks = ...
    [];
 TEST_ENABLE = set_model_workspace (TEST_ENABLE, wks);

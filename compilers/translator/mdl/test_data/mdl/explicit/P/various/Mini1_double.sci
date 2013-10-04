@@ -66,9 +66,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Mini1_double = subsystem_0 ();
-Mini1_double = set_final_time (Mini1_double, "2");
+Mini1_double = set_model_final_simulation_time (Mini1_double, "2");
 tol = [ "auto"; "1e-3"; "auto"; "2"; "0"; "FixedStepDiscrete"; "auto" ];
-Mini1_double = set_solver_parameters (Mini1_double, tol);
+Mini1_double = set_model_solver_parameters (Mini1_double, tol);
 wks = ...
    [];
 Mini1_double = set_model_workspace (Mini1_double, wks);

@@ -154,9 +154,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 lookup_dynamic = subsystem_0 ();
-lookup_dynamic = set_final_time (lookup_dynamic, "10.0");
+lookup_dynamic = set_model_final_simulation_time (lookup_dynamic, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-lookup_dynamic = set_solver_parameters (lookup_dynamic, tol);
+lookup_dynamic = set_model_solver_parameters (lookup_dynamic, tol);
 wks = ...
    [];
 lookup_dynamic = set_model_workspace (lookup_dynamic, wks);

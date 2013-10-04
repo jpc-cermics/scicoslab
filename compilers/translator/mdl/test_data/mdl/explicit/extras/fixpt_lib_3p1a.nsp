@@ -7381,9 +7381,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 fixpt_lib_3p1a = subsystem_0 ();
-fixpt_lib_3p1a = set_final_time (fixpt_lib_3p1a, "10.0");
+fixpt_lib_3p1a = set_model_final_simulation_time (fixpt_lib_3p1a, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-fixpt_lib_3p1a = set_solver_parameters (fixpt_lib_3p1a, tol);
+fixpt_lib_3p1a = set_model_solver_parameters (fixpt_lib_3p1a, tol);
 wks = ...
    [];
 fixpt_lib_3p1a = set_model_workspace (fixpt_lib_3p1a, wks);

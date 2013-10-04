@@ -392,9 +392,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 greenfield3Dsim = subsystem_0 ();
-greenfield3Dsim = set_final_time (greenfield3Dsim, "%inf");
+greenfield3Dsim = set_model_final_simulation_time (greenfield3Dsim, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
-greenfield3Dsim = set_solver_parameters (greenfield3Dsim, tol);
+greenfield3Dsim = set_model_solver_parameters (greenfield3Dsim, tol);
 wks = ...
    [];
 greenfield3Dsim = set_model_workspace (greenfield3Dsim, wks);

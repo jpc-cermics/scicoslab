@@ -275,9 +275,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 ballol = subsystem_0 ();
-ballol = set_final_time (ballol, "10.0");
+ballol = set_model_final_simulation_time (ballol, "10.0");
 tol = [ "1e-6"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-ballol = set_solver_parameters (ballol, tol);
+ballol = set_model_solver_parameters (ballol, tol);
 wks = ...
    [];
 ballol = set_model_workspace (ballol, wks);

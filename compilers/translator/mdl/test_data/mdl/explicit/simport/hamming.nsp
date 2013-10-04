@@ -508,9 +508,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 hamming = subsystem_0 ();
-hamming = set_final_time (hamming, "10 ^ 6");
+hamming = set_model_final_simulation_time (hamming, "10 ^ 6");
 tol = [ "auto"; "1e-3"; "auto"; "10 ^ 6"; "0"; "ode45"; "auto" ];
-hamming = set_solver_parameters (hamming, tol);
+hamming = set_model_solver_parameters (hamming, tol);
 wks = ...
    [];
 hamming = set_model_workspace (hamming, wks);

@@ -1513,9 +1513,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 enabsubs = subsystem_0 ();
-enabsubs = set_final_time (enabsubs, "10");
+enabsubs = set_model_final_simulation_time (enabsubs, "10");
 tol = [ "1e-6"; "1e-3"; "auto"; "10"; "0"; "ode45"; "0.1" ];
-enabsubs = set_solver_parameters (enabsubs, tol);
+enabsubs = set_model_solver_parameters (enabsubs, tol);
 wks = ...
    [];
 enabsubs = set_model_workspace (enabsubs, wks);

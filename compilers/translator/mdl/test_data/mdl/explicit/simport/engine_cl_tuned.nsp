@@ -1650,9 +1650,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 engine_cl_tuned = subsystem_0 ();
-engine_cl_tuned = set_final_time (engine_cl_tuned, "15");
+engine_cl_tuned = set_model_final_simulation_time (engine_cl_tuned, "15");
 tol = [ "auto"; "1e-3"; "auto"; "15"; "0"; "ode45"; "0.01" ];
-engine_cl_tuned = set_solver_parameters (engine_cl_tuned, tol);
+engine_cl_tuned = set_model_solver_parameters (engine_cl_tuned, tol);
 engine_cl_tuned = set_model_preload_fcn (engine_cl_tuned, "Kp=0.0055;\nKi=0.0131;\nKd=3.3894e-004;\nN=9.9135;");
 wks = ...
    ["DataTag0"];

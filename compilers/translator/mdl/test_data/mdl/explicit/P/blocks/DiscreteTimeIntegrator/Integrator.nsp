@@ -193,9 +193,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Integrator = subsystem_0 ();
-Integrator = set_final_time (Integrator, "2");
+Integrator = set_model_final_simulation_time (Integrator, "2");
 tol = [ "auto"; "1e-3"; "auto"; "2"; "0"; "ode3"; "auto" ];
-Integrator = set_solver_parameters (Integrator, tol);
+Integrator = set_model_solver_parameters (Integrator, tol);
 wks = ...
    [];
 Integrator = set_model_workspace (Integrator, wks);

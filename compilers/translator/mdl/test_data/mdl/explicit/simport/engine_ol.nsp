@@ -1439,9 +1439,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 engine_ol = subsystem_0 ();
-engine_ol = set_final_time (engine_ol, "15");
+engine_ol = set_model_final_simulation_time (engine_ol, "15");
 tol = [ "auto"; "1e-3"; "auto"; "15"; "0"; "ode45"; "0.01" ];
-engine_ol = set_solver_parameters (engine_ol, tol);
+engine_ol = set_model_solver_parameters (engine_ol, tol);
 wks = ...
    ["DataTag0"];
 engine_ol = set_model_workspace (engine_ol, wks);

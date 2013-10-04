@@ -3763,9 +3763,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 LMdap3dof = subsystem_0 ();
-LMdap3dof = set_final_time (LMdap3dof, "100");
+LMdap3dof = set_model_final_simulation_time (LMdap3dof, "100");
 tol = [ "1e-6"; "1e-3"; "auto"; "100"; "0"; "ode45"; "auto" ];
-LMdap3dof = set_solver_parameters (LMdap3dof, tol);
+LMdap3dof = set_model_solver_parameters (LMdap3dof, tol);
 LMdap3dof = set_model_preload_fcn (LMdap3dof, "LMdap3dof_data");
 wks = ...
    [" //Data for DAP3dof Model";

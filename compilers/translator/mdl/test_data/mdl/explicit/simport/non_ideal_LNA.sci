@@ -1818,9 +1818,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 non_ideal_LNA = subsystem_0 ();
-non_ideal_LNA = set_final_time (non_ideal_LNA, "10.0");
+non_ideal_LNA = set_model_final_simulation_time (non_ideal_LNA, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-non_ideal_LNA = set_solver_parameters (non_ideal_LNA, tol);
+non_ideal_LNA = set_model_solver_parameters (non_ideal_LNA, tol);
 wks = ...
    [];
 non_ideal_LNA = set_model_workspace (non_ideal_LNA, wks);

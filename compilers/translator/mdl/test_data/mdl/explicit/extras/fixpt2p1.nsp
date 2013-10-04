@@ -1037,9 +1037,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 fixpt2p1 = subsystem_0 ();
-fixpt2p1 = set_final_time (fixpt2p1, "10.0");
+fixpt2p1 = set_model_final_simulation_time (fixpt2p1, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-fixpt2p1 = set_solver_parameters (fixpt2p1, tol);
+fixpt2p1 = set_model_solver_parameters (fixpt2p1, tol);
 wks = ...
    [];
 fixpt2p1 = set_model_workspace (fixpt2p1, wks);

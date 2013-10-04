@@ -518,9 +518,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Monte_Carlo_CentralLimit = subsystem_0 ();
-Monte_Carlo_CentralLimit = set_final_time (Monte_Carlo_CentralLimit, "n");
+Monte_Carlo_CentralLimit = set_model_final_simulation_time (Monte_Carlo_CentralLimit, "n");
 tol = [ "auto"; "1e-3"; "auto"; "n"; "0"; "FixedStepDiscrete"; "auto" ];
-Monte_Carlo_CentralLimit = set_solver_parameters (Monte_Carlo_CentralLimit, tol);
+Monte_Carlo_CentralLimit = set_model_solver_parameters (Monte_Carlo_CentralLimit, tol);
 Monte_Carlo_CentralLimit = set_model_stop_fcn (Monte_Carlo_CentralLimit, "y = simout.signals.values;\nhist(y,100)");
 Monte_Carlo_CentralLimit = set_model_preload_fcn (Monte_Carlo_CentralLimit, "n = 5000;;\n\n");
 Monte_Carlo_CentralLimit = set_model_init_fcn (Monte_Carlo_CentralLimit, "SumofUniforms = [(0:n)'' sum(2*(rand(n+1,n/2)-0.5),2)];");

@@ -702,9 +702,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_pid2dof = subsystem_0 ();
-sldemo_pid2dof = set_final_time (sldemo_pid2dof, "50");
+sldemo_pid2dof = set_model_final_simulation_time (sldemo_pid2dof, "50");
 tol = [ "auto"; "1e-5"; "auto"; "50"; "0"; "ode45"; "auto" ];
-sldemo_pid2dof = set_solver_parameters (sldemo_pid2dof, tol);
+sldemo_pid2dof = set_model_solver_parameters (sldemo_pid2dof, tol);
 sldemo_pid2dof = set_model_preload_fcn (sldemo_pid2dof, "pathname = [fileparts(which(''sldemo_pid2dof.mdl'')) filesep];\nevalin(''base'',[''sldemo_motorIcon=imread(['''''' pathname '''''',''''images'''','''''' filesep '''''', ''''maskIconDCMotor.png''''],''''png'''');''])");
 wks = ...
    [];

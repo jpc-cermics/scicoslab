@@ -120,9 +120,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_concurrent_execution_compensator = subsystem_0 ();
-sldemo_concurrent_execution_compensator = set_final_time (sldemo_concurrent_execution_compensator, "10.0");
+sldemo_concurrent_execution_compensator = set_model_final_simulation_time (sldemo_concurrent_execution_compensator, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode3"; "auto" ];
-sldemo_concurrent_execution_compensator = set_solver_parameters (sldemo_concurrent_execution_compensator, tol);
+sldemo_concurrent_execution_compensator = set_model_solver_parameters (sldemo_concurrent_execution_compensator, tol);
 wks = ...
    [];
 sldemo_concurrent_execution_compensator = set_model_workspace (sldemo_concurrent_execution_compensator, wks);

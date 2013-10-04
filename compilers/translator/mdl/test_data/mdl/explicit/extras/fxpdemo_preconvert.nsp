@@ -506,9 +506,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 fxpdemo_preconvert = subsystem_0 ();
-fxpdemo_preconvert = set_final_time (fxpdemo_preconvert, "200.0");
+fxpdemo_preconvert = set_model_final_simulation_time (fxpdemo_preconvert, "200.0");
 tol = [ "auto"; "1e-3"; "auto"; "200.0"; "0"; "FixedStepDiscrete"; "auto" ];
-fxpdemo_preconvert = set_solver_parameters (fxpdemo_preconvert, tol);
+fxpdemo_preconvert = set_model_solver_parameters (fxpdemo_preconvert, tol);
 wks = ...
    [];
 fxpdemo_preconvert = set_model_workspace (fxpdemo_preconvert, wks);

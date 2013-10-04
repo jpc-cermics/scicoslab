@@ -1100,9 +1100,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 aero_six_dof = subsystem_0 ();
-aero_six_dof = set_final_time (aero_six_dof, "10");
+aero_six_dof = set_model_final_simulation_time (aero_six_dof, "10");
 tol = [ "1e-7"; "1e-5"; "auto"; "10"; "0"; "ode45"; "0.02" ];
-aero_six_dof = set_solver_parameters (aero_six_dof, tol);
+aero_six_dof = set_model_solver_parameters (aero_six_dof, tol);
 wks = ...
    [];
 aero_six_dof = set_model_workspace (aero_six_dof, wks);

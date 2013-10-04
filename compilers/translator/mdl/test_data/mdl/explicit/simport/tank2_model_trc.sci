@@ -546,9 +546,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 tank2_model_trc = subsystem_0 ();
-tank2_model_trc = set_final_time (tank2_model_trc, "Stop_time");
+tank2_model_trc = set_model_final_simulation_time (tank2_model_trc, "Stop_time");
 tol = [ "auto"; "1e-3"; "auto"; "Stop_time"; "0"; "ode45"; "auto" ];
-tank2_model_trc = set_solver_parameters (tank2_model_trc, tol);
+tank2_model_trc = set_model_solver_parameters (tank2_model_trc, tol);
 wks = ...
    [];
 tank2_model_trc = set_model_workspace (tank2_model_trc, wks);

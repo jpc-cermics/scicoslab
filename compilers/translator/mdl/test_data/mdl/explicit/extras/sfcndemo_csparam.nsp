@@ -343,9 +343,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sfcndemo_csparam = subsystem_0 ();
-sfcndemo_csparam = set_final_time (sfcndemo_csparam, "Inf");
+sfcndemo_csparam = set_model_final_simulation_time (sfcndemo_csparam, "Inf");
 tol = [ "auto"; "1e-3"; "auto"; "Inf"; "0"; "FixedStepDiscrete"; "auto" ];
-sfcndemo_csparam = set_solver_parameters (sfcndemo_csparam, tol);
+sfcndemo_csparam = set_model_solver_parameters (sfcndemo_csparam, tol);
 sfcndemo_csparam = set_model_postload_fcn (sfcndemo_csparam, "K1 = 2; K2 = int8(3); MYTYPE = Simulink.AliasType(''single'');");
 wks = ...
    [];

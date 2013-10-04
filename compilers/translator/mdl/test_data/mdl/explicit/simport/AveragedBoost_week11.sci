@@ -387,9 +387,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 AveragedBoost_week11 = subsystem_0 ();
-AveragedBoost_week11 = set_final_time (AveragedBoost_week11, "3");
+AveragedBoost_week11 = set_model_final_simulation_time (AveragedBoost_week11, "3");
 tol = [ "auto"; "1e-3"; "auto"; "3"; "0"; "ode23t"; ".01" ];
-AveragedBoost_week11 = set_solver_parameters (AveragedBoost_week11, tol);
+AveragedBoost_week11 = set_model_solver_parameters (AveragedBoost_week11, tol);
 wks = ...
    [];
 AveragedBoost_week11 = set_model_workspace (AveragedBoost_week11, wks);

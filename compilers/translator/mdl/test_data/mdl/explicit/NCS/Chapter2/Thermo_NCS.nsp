@@ -585,9 +585,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Thermo_NCS = subsystem_0 ();
-Thermo_NCS = set_final_time (Thermo_NCS, "2 * 24 * 60 * 60");
+Thermo_NCS = set_model_final_simulation_time (Thermo_NCS, "2 * 24 * 60 * 60");
 tol = [ "1e-6"; "1e-3"; "auto"; "2 * 24 * 60 * 60"; "0"; "ode45"; "auto" ];
-Thermo_NCS = set_solver_parameters (Thermo_NCS, tol);
+Thermo_NCS = set_model_solver_parameters (Thermo_NCS, tol);
 Thermo_NCS = set_model_preload_fcn (Thermo_NCS, "thermdat");
 wks = ...
    [" //   THERMDAT";

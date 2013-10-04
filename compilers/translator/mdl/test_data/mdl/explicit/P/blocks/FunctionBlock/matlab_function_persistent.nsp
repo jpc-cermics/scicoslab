@@ -282,9 +282,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 matlab_function_persistent = subsystem_0 ();
-matlab_function_persistent = set_final_time (matlab_function_persistent, "10.0");
+matlab_function_persistent = set_model_final_simulation_time (matlab_function_persistent, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-matlab_function_persistent = set_solver_parameters (matlab_function_persistent, tol);
+matlab_function_persistent = set_model_solver_parameters (matlab_function_persistent, tol);
 wks = ...
    [];
 matlab_function_persistent = set_model_workspace (matlab_function_persistent, wks);

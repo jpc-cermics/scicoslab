@@ -274,9 +274,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 growthLimit = subsystem_0 ();
-growthLimit = set_final_time (growthLimit, "25.0");
+growthLimit = set_model_final_simulation_time (growthLimit, "25.0");
 tol = [ "auto"; "1e-3"; "auto"; "25.0"; "0"; "ode45"; "auto" ];
-growthLimit = set_solver_parameters (growthLimit, tol);
+growthLimit = set_model_solver_parameters (growthLimit, tol);
 wks = ...
    [];
 growthLimit = set_model_workspace (growthLimit, wks);

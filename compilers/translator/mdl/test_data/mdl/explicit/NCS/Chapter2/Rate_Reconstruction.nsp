@@ -167,9 +167,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Rate_Reconstruction = subsystem_0 ();
-Rate_Reconstruction = set_final_time (Rate_Reconstruction, "10.0");
+Rate_Reconstruction = set_model_final_simulation_time (Rate_Reconstruction, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-Rate_Reconstruction = set_solver_parameters (Rate_Reconstruction, tol);
+Rate_Reconstruction = set_model_solver_parameters (Rate_Reconstruction, tol);
 wks = ...
    [];
 Rate_Reconstruction = set_model_workspace (Rate_Reconstruction, wks);

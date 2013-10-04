@@ -373,9 +373,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 flexshaft_model2 = subsystem_0 ();
-flexshaft_model2 = set_final_time (flexshaft_model2, "10.0");
+flexshaft_model2 = set_model_final_simulation_time (flexshaft_model2, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-flexshaft_model2 = set_solver_parameters (flexshaft_model2, tol);
+flexshaft_model2 = set_model_solver_parameters (flexshaft_model2, tol);
 wks = ...
    [];
 flexshaft_model2 = set_model_workspace (flexshaft_model2, wks);

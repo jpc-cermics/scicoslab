@@ -431,9 +431,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 TFest = subsystem_0 ();
-TFest = set_final_time (TFest, "ST");
+TFest = set_model_final_simulation_time (TFest, "ST");
 tol = [ "auto"; "1e-3"; "auto"; "ST"; "0"; "ode45"; "auto" ];
-TFest = set_solver_parameters (TFest, tol);
+TFest = set_model_solver_parameters (TFest, tol);
 wks = ...
    [];
 TFest = set_model_workspace (TFest, wks);

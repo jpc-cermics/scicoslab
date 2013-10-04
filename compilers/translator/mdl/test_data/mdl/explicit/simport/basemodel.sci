@@ -1167,9 +1167,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 basemodel = subsystem_0 ();
-basemodel = set_final_time (basemodel, "%inf");
+basemodel = set_model_final_simulation_time (basemodel, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode5"; "auto" ];
-basemodel = set_solver_parameters (basemodel, tol);
+basemodel = set_model_solver_parameters (basemodel, tol);
 wks = ...
    [];
 basemodel = set_model_workspace (basemodel, wks);

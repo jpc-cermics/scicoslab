@@ -650,9 +650,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 radar_front_end = subsystem_0 ();
-radar_front_end = set_final_time (radar_front_end, "10.0");
+radar_front_end = set_model_final_simulation_time (radar_front_end, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-radar_front_end = set_solver_parameters (radar_front_end, tol);
+radar_front_end = set_model_solver_parameters (radar_front_end, tol);
 wks = ...
    [];
 radar_front_end = set_model_workspace (radar_front_end, wks);

@@ -243,9 +243,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 SMD_Example = subsystem_0 ();
-SMD_Example = set_final_time (SMD_Example, "10.0");
+SMD_Example = set_model_final_simulation_time (SMD_Example, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode4"; "auto" ];
-SMD_Example = set_solver_parameters (SMD_Example, tol);
+SMD_Example = set_model_solver_parameters (SMD_Example, tol);
 wks = ...
    [];
 SMD_Example = set_model_workspace (SMD_Example, wks);

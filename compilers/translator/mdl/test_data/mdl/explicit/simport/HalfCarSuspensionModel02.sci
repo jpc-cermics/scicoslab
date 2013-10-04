@@ -399,9 +399,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 HalfCarSuspensionModel02 = subsystem_0 ();
-HalfCarSuspensionModel02 = set_final_time (HalfCarSuspensionModel02, "2");
+HalfCarSuspensionModel02 = set_model_final_simulation_time (HalfCarSuspensionModel02, "2");
 tol = [ "auto"; "1e-3"; "auto"; "2"; "0"; "ode4"; "auto" ];
-HalfCarSuspensionModel02 = set_solver_parameters (HalfCarSuspensionModel02, tol);
+HalfCarSuspensionModel02 = set_model_solver_parameters (HalfCarSuspensionModel02, tol);
 wks = ...
    [];
 HalfCarSuspensionModel02 = set_model_workspace (HalfCarSuspensionModel02, wks);

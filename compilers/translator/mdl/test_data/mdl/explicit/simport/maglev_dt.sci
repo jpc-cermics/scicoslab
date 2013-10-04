@@ -769,9 +769,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 maglev_dt = subsystem_0 ();
-maglev_dt = set_final_time (maglev_dt, "Inf");
+maglev_dt = set_model_final_simulation_time (maglev_dt, "Inf");
 tol = [ "1e-5"; "1e-3"; "auto"; "Inf"; "0"; "ode5"; "0.001" ];
-maglev_dt = set_solver_parameters (maglev_dt, tol);
+maglev_dt = set_model_solver_parameters (maglev_dt, tol);
 maglev_dt = set_model_preload_fcn (maglev_dt, "Ts=1e-3;\nT=1e-3;");
 wks = ...
    [];

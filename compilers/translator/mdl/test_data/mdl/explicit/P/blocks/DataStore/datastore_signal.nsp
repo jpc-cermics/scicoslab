@@ -737,9 +737,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 datastore_signal = subsystem_0 ();
-datastore_signal = set_final_time (datastore_signal, "0");
+datastore_signal = set_model_final_simulation_time (datastore_signal, "0");
 tol = [ "auto"; "1e-3"; "auto"; "0"; "0"; "ode45"; "auto" ];
-datastore_signal = set_solver_parameters (datastore_signal, tol);
+datastore_signal = set_model_solver_parameters (datastore_signal, tol);
 wks = ...
    [];
 datastore_signal = set_model_workspace (datastore_signal, wks);

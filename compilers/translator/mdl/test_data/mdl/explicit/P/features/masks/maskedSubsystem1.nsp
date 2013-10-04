@@ -459,9 +459,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 maskedSubsystem1 = subsystem_0 ();
-maskedSubsystem1 = set_final_time (maskedSubsystem1, "10.0");
+maskedSubsystem1 = set_model_final_simulation_time (maskedSubsystem1, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-maskedSubsystem1 = set_solver_parameters (maskedSubsystem1, tol);
+maskedSubsystem1 = set_model_solver_parameters (maskedSubsystem1, tol);
 wks = ...
    [];
 maskedSubsystem1 = set_model_workspace (maskedSubsystem1, wks);

@@ -1575,9 +1575,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 FourRoomHouse = subsystem_0 ();
-FourRoomHouse = set_final_time (FourRoomHouse, "2000");
+FourRoomHouse = set_model_final_simulation_time (FourRoomHouse, "2000");
 tol = [ "auto"; "1e-3"; "auto"; "2000"; "0"; "ode23tb"; "40" ];
-FourRoomHouse = set_solver_parameters (FourRoomHouse, tol);
+FourRoomHouse = set_model_solver_parameters (FourRoomHouse, tol);
 FourRoomHouse = set_model_preload_fcn (FourRoomHouse, "TwoRoomHouse");
 wks = ...
    [];

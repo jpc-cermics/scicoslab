@@ -679,9 +679,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sfcndemo_dtype_io = subsystem_0 ();
-sfcndemo_dtype_io = set_final_time (sfcndemo_dtype_io, "10.0");
+sfcndemo_dtype_io = set_model_final_simulation_time (sfcndemo_dtype_io, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-sfcndemo_dtype_io = set_solver_parameters (sfcndemo_dtype_io, tol);
+sfcndemo_dtype_io = set_model_solver_parameters (sfcndemo_dtype_io, tol);
 wks = ...
    [];
 sfcndemo_dtype_io = set_model_workspace (sfcndemo_dtype_io, wks);

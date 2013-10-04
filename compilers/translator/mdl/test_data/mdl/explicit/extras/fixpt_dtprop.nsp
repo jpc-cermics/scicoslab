@@ -3973,9 +3973,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 fixpt_dtprop = subsystem_0 ();
-fixpt_dtprop = set_final_time (fixpt_dtprop, "10.0");
+fixpt_dtprop = set_model_final_simulation_time (fixpt_dtprop, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-fixpt_dtprop = set_solver_parameters (fixpt_dtprop, tol);
+fixpt_dtprop = set_model_solver_parameters (fixpt_dtprop, tol);
 wks = ...
    [];
 fixpt_dtprop = set_model_workspace (fixpt_dtprop, wks);

@@ -640,9 +640,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 ecs_simulink_clock = subsystem_0 ();
-ecs_simulink_clock = set_final_time (ecs_simulink_clock, "%inf");
+ecs_simulink_clock = set_model_final_simulation_time (ecs_simulink_clock, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode1"; "auto" ];
-ecs_simulink_clock = set_solver_parameters (ecs_simulink_clock, tol);
+ecs_simulink_clock = set_model_solver_parameters (ecs_simulink_clock, tol);
 wks = ...
    [];
 ecs_simulink_clock = set_model_workspace (ecs_simulink_clock, wks);

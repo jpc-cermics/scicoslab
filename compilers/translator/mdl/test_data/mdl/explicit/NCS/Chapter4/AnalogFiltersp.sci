@@ -342,9 +342,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 AnalogFiltersp = subsystem_0 ();
-AnalogFiltersp = set_final_time (AnalogFiltersp, "0.25");
+AnalogFiltersp = set_model_final_simulation_time (AnalogFiltersp, "0.25");
 tol = [ "auto"; "1e-3"; "auto"; "0.25"; "0"; "ode45"; "0.0001" ];
-AnalogFiltersp = set_solver_parameters (AnalogFiltersp, tol);
+AnalogFiltersp = set_model_solver_parameters (AnalogFiltersp, tol);
 AnalogFiltersp = set_model_preload_fcn (AnalogFiltersp, "amplitudes = 1;\nfreqs          = [  65.0   72.8   74.7  82.0   89.3  91.0   99.5   103.2 125.0 180.2 202.1  223.3  230.3 310.3  405.2];\nphases      = [-0.0000    0.0011   -0.0014   -0.0013    0.0006    0.0002    0.0037   -0.0006    0.0044    0.0030   -0.0039   -0.0034   -0.0011   -0.0004    0.0000]'';\nsamp_time = 1e-5;\n\n%  butterworthncs requires that the freq be in Hz.:\n\n[BWpoles BWgain]=butterworthncs(10,1000);");
 wks = ...
    ["function [denpoles, gain]=butterworthncs(n,freq)";

@@ -2228,9 +2228,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 SimMechanics_Vibration = subsystem_0 ();
-SimMechanics_Vibration = set_final_time (SimMechanics_Vibration, "tstop");
+SimMechanics_Vibration = set_model_final_simulation_time (SimMechanics_Vibration, "tstop");
 tol = [ "1e-4"; "1e-2"; "auto"; "tstop"; "0"; "ode15s"; "auto" ];
-SimMechanics_Vibration = set_solver_parameters (SimMechanics_Vibration, tol);
+SimMechanics_Vibration = set_model_solver_parameters (SimMechanics_Vibration, tol);
 SimMechanics_Vibration = set_model_preload_fcn (SimMechanics_Vibration, "%  Simulation time is also used for graphical output:\n%    See Configuration Parameters dialog \ntstop = 1.4 ");
 SimMechanics_Vibration = set_model_init_fcn (SimMechanics_Vibration, "\n%-----------------------------------------\n% Defined in the block mask now. I have left it here because it can be \n% used as a starting point of describing a material data file format\n%-----------------------------------------\nfBeamElement.material = ''Mild Steel'';\n\n% Beam element density (Kg/m^3)\nfBeamElement.density = 7800;\n\n% Beam element Youngs Modulus (N/m^2)\nfBeamElement.youngsM = 210E6;\n\n% Wire diameter\nfBeamElement.diameter = 5E-4;\n\n% Beam element length (m)\nfBeamElement.length = 0.05;\n\n% Length of CG vector along length of beam (m)\nfBeamElement.cgLeng = fBeamElement.length/2;\n\n% Beam element direction (along X direction it is [1 0 0])\nfBeamElement.beamDir = [1 0 0];\n\n% Beam element Mass Moment of Inertia (Kg/m^2)\nfBeamElement.Inertia = [0.01 0 0;0 5.0 0;0 0 5.0]*0.5E-8;\n\n% Damping coefficient\nfBeamElement.matDamping = 0.5E-3;\n%----------------------------------------");
 wks = ...

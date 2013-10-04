@@ -8717,9 +8717,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 hopper = subsystem_0 ();
-hopper = set_final_time (hopper, "5");
+hopper = set_model_final_simulation_time (hopper, "5");
 tol = [ "auto"; "1e-3"; "auto"; "5"; "0"; "ode45"; "auto" ];
-hopper = set_solver_parameters (hopper, tol);
+hopper = set_model_solver_parameters (hopper, tol);
 hopper = set_model_preload_fcn (hopper, "Kd = 0;");
 wks = ...
    ["robot = planar_hopper(5);";

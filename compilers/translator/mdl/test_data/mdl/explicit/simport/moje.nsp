@@ -250,9 +250,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 moje = subsystem_0 ();
-moje = set_final_time (moje, "3");
+moje = set_model_final_simulation_time (moje, "3");
 tol = [ "auto"; "1e-3"; "auto"; "3"; "0"; "ode45"; "auto" ];
-moje = set_solver_parameters (moje, tol);
+moje = set_model_solver_parameters (moje, tol);
 wks = ...
    [];
 moje = set_model_workspace (moje, wks);

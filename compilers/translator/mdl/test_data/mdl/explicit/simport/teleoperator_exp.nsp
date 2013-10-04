@@ -1260,9 +1260,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 teleoperator_exp = subsystem_0 ();
-teleoperator_exp = set_final_time (teleoperator_exp, "120");
+teleoperator_exp = set_model_final_simulation_time (teleoperator_exp, "120");
 tol = [ "auto"; "1e-3"; "auto"; "120"; "0"; "ode5"; "auto" ];
-teleoperator_exp = set_solver_parameters (teleoperator_exp, tol);
+teleoperator_exp = set_model_solver_parameters (teleoperator_exp, tol);
 wks = ...
    [];
 teleoperator_exp = set_model_workspace (teleoperator_exp, wks);

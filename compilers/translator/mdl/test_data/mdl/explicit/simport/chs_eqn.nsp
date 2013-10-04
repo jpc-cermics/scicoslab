@@ -310,9 +310,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 chs_eqn = subsystem_0 ();
-chs_eqn = set_final_time (chs_eqn, "1000");
+chs_eqn = set_model_final_simulation_time (chs_eqn, "1000");
 tol = [ "auto"; "1e-3"; "auto"; "1000"; "0"; "ode3"; "auto" ];
-chs_eqn = set_solver_parameters (chs_eqn, tol);
+chs_eqn = set_model_solver_parameters (chs_eqn, tol);
 wks = ...
    [];
 chs_eqn = set_model_workspace (chs_eqn, wks);

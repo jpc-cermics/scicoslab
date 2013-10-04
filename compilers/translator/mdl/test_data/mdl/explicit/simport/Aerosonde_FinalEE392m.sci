@@ -2543,9 +2543,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Aerosonde_FinalEE392m = subsystem_0 ();
-Aerosonde_FinalEE392m = set_final_time (Aerosonde_FinalEE392m, "300");
+Aerosonde_FinalEE392m = set_model_final_simulation_time (Aerosonde_FinalEE392m, "300");
 tol = [ "auto"; "1e-3"; "auto"; "300"; "0"; "ode4"; "auto" ];
-Aerosonde_FinalEE392m = set_solver_parameters (Aerosonde_FinalEE392m, tol);
+Aerosonde_FinalEE392m = set_model_solver_parameters (Aerosonde_FinalEE392m, tol);
 wks = ...
    ["";
     "function [sys, x0, str, ts]=GuideEE392m(t,x,u,flag)";

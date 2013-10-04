@@ -577,9 +577,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 fxpdemo_direct_form2 = subsystem_0 ();
-fxpdemo_direct_form2 = set_final_time (fxpdemo_direct_form2, "200.0");
+fxpdemo_direct_form2 = set_model_final_simulation_time (fxpdemo_direct_form2, "200.0");
 tol = [ "auto"; "1e-3"; "auto"; "200.0"; "0"; "FixedStepDiscrete"; "auto" ];
-fxpdemo_direct_form2 = set_solver_parameters (fxpdemo_direct_form2, tol);
+fxpdemo_direct_form2 = set_model_solver_parameters (fxpdemo_direct_form2, tol);
 wks = ...
    [];
 fxpdemo_direct_form2 = set_model_workspace (fxpdemo_direct_form2, wks);

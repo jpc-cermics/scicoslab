@@ -316,9 +316,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sfcndemo_fcncallgen = subsystem_0 ();
-sfcndemo_fcncallgen = set_final_time (sfcndemo_fcncallgen, "10");
+sfcndemo_fcncallgen = set_model_final_simulation_time (sfcndemo_fcncallgen, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "FixedStepDiscrete"; "0.0001" ];
-sfcndemo_fcncallgen = set_solver_parameters (sfcndemo_fcncallgen, tol);
+sfcndemo_fcncallgen = set_model_solver_parameters (sfcndemo_fcncallgen, tol);
 wks = ...
    [];
 sfcndemo_fcncallgen = set_model_workspace (sfcndemo_fcncallgen, wks);

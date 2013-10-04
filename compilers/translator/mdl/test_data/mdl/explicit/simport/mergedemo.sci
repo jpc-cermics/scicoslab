@@ -512,9 +512,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 mergedemo = subsystem_0 ();
-mergedemo = set_final_time (mergedemo, "20");
+mergedemo = set_model_final_simulation_time (mergedemo, "20");
 tol = [ "1e-6"; "1e-3"; "auto"; "20"; "0"; "VariableStepDiscrete"; ".1" ];
-mergedemo = set_solver_parameters (mergedemo, tol);
+mergedemo = set_model_solver_parameters (mergedemo, tol);
 wks = ...
    [];
 mergedemo = set_model_workspace (mergedemo, wks);

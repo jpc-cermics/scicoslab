@@ -1646,9 +1646,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 aero_dap3dof = subsystem_0 ();
-aero_dap3dof = set_final_time (aero_dap3dof, "25");
+aero_dap3dof = set_model_final_simulation_time (aero_dap3dof, "25");
 tol = [ "1e-6"; "1e-3"; "auto"; "25"; "0"; "ode45"; "auto" ];
-aero_dap3dof = set_solver_parameters (aero_dap3dof, tol);
+aero_dap3dof = set_model_solver_parameters (aero_dap3dof, tol);
 aero_dap3dof = set_model_preload_fcn (aero_dap3dof, "aero_dap3dofdata");
 wks = ...
    [];

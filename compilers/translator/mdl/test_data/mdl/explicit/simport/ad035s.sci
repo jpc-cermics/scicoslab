@@ -711,9 +711,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 ad035s = subsystem_0 ();
-ad035s = set_final_time (ad035s, "25");
+ad035s = set_model_final_simulation_time (ad035s, "25");
 tol = [ "auto"; "1e-3"; "auto"; "25"; "0"; "ode45"; "auto" ];
-ad035s = set_solver_parameters (ad035s, tol);
+ad035s = set_model_solver_parameters (ad035s, tol);
 ad035s = set_model_preload_fcn (ad035s, "ad035init");
 wks = ...
    [];

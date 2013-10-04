@@ -153,9 +153,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Buffer_Mean_Output = subsystem_0 ();
-Buffer_Mean_Output = set_final_time (Buffer_Mean_Output, "10.0");
+Buffer_Mean_Output = set_model_final_simulation_time (Buffer_Mean_Output, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-Buffer_Mean_Output = set_solver_parameters (Buffer_Mean_Output, tol);
+Buffer_Mean_Output = set_model_solver_parameters (Buffer_Mean_Output, tol);
 wks = ...
    [];
 Buffer_Mean_Output = set_model_workspace (Buffer_Mean_Output, wks);

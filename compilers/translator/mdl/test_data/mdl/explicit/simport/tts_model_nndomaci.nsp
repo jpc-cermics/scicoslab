@@ -669,9 +669,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 tts_model_NNdomaci = subsystem_0 ();
-tts_model_NNdomaci = set_final_time (tts_model_NNdomaci, "1000");
+tts_model_NNdomaci = set_model_final_simulation_time (tts_model_NNdomaci, "1000");
 tol = [ "auto"; "1e-6"; "auto"; "1000"; "0"; "ode45"; "1" ];
-tts_model_NNdomaci = set_solver_parameters (tts_model_NNdomaci, tol);
+tts_model_NNdomaci = set_model_solver_parameters (tts_model_NNdomaci, tol);
 wks = ...
    [];
 tts_model_NNdomaci = set_model_workspace (tts_model_NNdomaci, wks);

@@ -178,9 +178,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Enabling_Show_Output = subsystem_0 ();
-Enabling_Show_Output = set_final_time (Enabling_Show_Output, "10.0");
+Enabling_Show_Output = set_model_final_simulation_time (Enabling_Show_Output, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode4"; "auto" ];
-Enabling_Show_Output = set_solver_parameters (Enabling_Show_Output, tol);
+Enabling_Show_Output = set_model_solver_parameters (Enabling_Show_Output, tol);
 wks = ...
    [];
 Enabling_Show_Output = set_model_workspace (Enabling_Show_Output, wks);

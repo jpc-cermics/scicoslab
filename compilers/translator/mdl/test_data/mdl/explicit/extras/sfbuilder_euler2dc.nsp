@@ -353,9 +353,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sfbuilder_euler2dc = subsystem_0 ();
-sfbuilder_euler2dc = set_final_time (sfbuilder_euler2dc, "10.0");
+sfbuilder_euler2dc = set_model_final_simulation_time (sfbuilder_euler2dc, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-sfbuilder_euler2dc = set_solver_parameters (sfbuilder_euler2dc, tol);
+sfbuilder_euler2dc = set_model_solver_parameters (sfbuilder_euler2dc, tol);
 wks = ...
    [];
 sfbuilder_euler2dc = set_model_workspace (sfbuilder_euler2dc, wks);

@@ -328,9 +328,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 ccpi = subsystem_0 ();
-ccpi = set_final_time (ccpi, "10");
+ccpi = set_model_final_simulation_time (ccpi, "10");
 tol = [ "1e-6"; "1e-3"; "auto"; "10"; "0"; "ode45"; "auto" ];
-ccpi = set_solver_parameters (ccpi, tol);
+ccpi = set_model_solver_parameters (ccpi, tol);
 wks = ...
    [];
 ccpi = set_model_workspace (ccpi, wks);

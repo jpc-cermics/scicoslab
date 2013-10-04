@@ -3768,9 +3768,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 RobotAntropomorfo3gdl_motionactes1 = subsystem_0 ();
-RobotAntropomorfo3gdl_motionactes1 = set_final_time (RobotAntropomorfo3gdl_motionactes1, "%inf");
+RobotAntropomorfo3gdl_motionactes1 = set_model_final_simulation_time (RobotAntropomorfo3gdl_motionactes1, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode45"; ".01" ];
-RobotAntropomorfo3gdl_motionactes1 = set_solver_parameters (RobotAntropomorfo3gdl_motionactes1, tol);
+RobotAntropomorfo3gdl_motionactes1 = set_model_solver_parameters (RobotAntropomorfo3gdl_motionactes1, tol);
 wks = ...
    [];
 RobotAntropomorfo3gdl_motionactes1 = set_model_workspace (RobotAntropomorfo3gdl_motionactes1, wks);

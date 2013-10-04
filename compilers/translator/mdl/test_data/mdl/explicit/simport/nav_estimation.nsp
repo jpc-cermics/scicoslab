@@ -585,9 +585,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 nav_estimation = subsystem_0 ();
-nav_estimation = set_final_time (nav_estimation, "10.0");
+nav_estimation = set_model_final_simulation_time (nav_estimation, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-nav_estimation = set_solver_parameters (nav_estimation, tol);
+nav_estimation = set_model_solver_parameters (nav_estimation, tol);
 wks = ...
    [];
 nav_estimation = set_model_workspace (nav_estimation, wks);

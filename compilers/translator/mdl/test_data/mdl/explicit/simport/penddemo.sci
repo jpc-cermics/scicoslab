@@ -968,9 +968,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 penddemo = subsystem_0 ();
-penddemo = set_final_time (penddemo, "%inf");
+penddemo = set_model_final_simulation_time (penddemo, "%inf");
 tol = [ "1e-6"; "1e-3"; "auto"; "%inf"; "0"; "ode45"; "0.02" ];
-penddemo = set_solver_parameters (penddemo, tol);
+penddemo = set_model_solver_parameters (penddemo, tol);
 wks = ...
    [];
 penddemo = set_model_workspace (penddemo, wks);

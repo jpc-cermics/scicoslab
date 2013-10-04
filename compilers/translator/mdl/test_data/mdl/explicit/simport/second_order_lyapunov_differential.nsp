@@ -365,9 +365,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 second_order_lyapunov_differential = subsystem_0 ();
-second_order_lyapunov_differential = set_final_time (second_order_lyapunov_differential, "7.5");
+second_order_lyapunov_differential = set_model_final_simulation_time (second_order_lyapunov_differential, "7.5");
 tol = [ "auto"; "1e-3"; "auto"; "7.5"; "0"; "ode1"; "auto" ];
-second_order_lyapunov_differential = set_solver_parameters (second_order_lyapunov_differential, tol);
+second_order_lyapunov_differential = set_model_solver_parameters (second_order_lyapunov_differential, tol);
 wks = ...
    [];
 second_order_lyapunov_differential = set_model_workspace (second_order_lyapunov_differential, wks);

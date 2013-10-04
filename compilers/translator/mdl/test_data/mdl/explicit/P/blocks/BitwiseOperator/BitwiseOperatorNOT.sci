@@ -333,9 +333,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 BitwiseOperatorNOT = subsystem_0 ();
-BitwiseOperatorNOT = set_final_time (BitwiseOperatorNOT, "10.0");
+BitwiseOperatorNOT = set_model_final_simulation_time (BitwiseOperatorNOT, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-BitwiseOperatorNOT = set_solver_parameters (BitwiseOperatorNOT, tol);
+BitwiseOperatorNOT = set_model_solver_parameters (BitwiseOperatorNOT, tol);
 wks = ...
    [];
 BitwiseOperatorNOT = set_model_workspace (BitwiseOperatorNOT, wks);

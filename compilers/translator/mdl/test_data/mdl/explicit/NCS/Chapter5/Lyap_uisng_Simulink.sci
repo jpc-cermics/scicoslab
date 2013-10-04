@@ -560,9 +560,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Lyap_uisng_Simulink = subsystem_0 ();
-Lyap_uisng_Simulink = set_final_time (Lyap_uisng_Simulink, "1000");
+Lyap_uisng_Simulink = set_model_final_simulation_time (Lyap_uisng_Simulink, "1000");
 tol = [ "auto"; "1e-3"; "auto"; "1000"; "0"; "ode45"; "deltat / 100" ];
-Lyap_uisng_Simulink = set_solver_parameters (Lyap_uisng_Simulink, tol);
+Lyap_uisng_Simulink = set_model_solver_parameters (Lyap_uisng_Simulink, tol);
 Lyap_uisng_Simulink = set_model_preload_fcn (Lyap_uisng_Simulink, "if ~exist(''A'')\nA = [0 1;-100 -14.1421];\nBSBT = [0 0 ;0 10000];\ndeltat = 0.01;\nelse\ns = size(A);\nif length(s)~=2; error(''The A matrix must be nxn'');end\nif s(1)~=s(2); error(''The A Matrix must be square'');end\nn = size(A,1);\nend");
 Lyap_uisng_Simulink = set_model_init_fcn (Lyap_uisng_Simulink, "if ~exist(''A'')\nA = [0 1;-100 -14.1421];\nBSBT = [0 0 ;0 10000];\nelse\ns = size(A);\nif length(s)~=2; error(''The A matrix must be nxn'');end\nif s(1)~=s(2); error(''The A Matrix must be square'');end\nn = size(A,1);\nend");
 wks = ...

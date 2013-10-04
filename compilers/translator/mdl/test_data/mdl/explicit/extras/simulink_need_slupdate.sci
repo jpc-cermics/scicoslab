@@ -742,9 +742,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 simulink_need_slupdate = subsystem_0 ();
-simulink_need_slupdate = set_final_time (simulink_need_slupdate, "10.0");
+simulink_need_slupdate = set_model_final_simulation_time (simulink_need_slupdate, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-simulink_need_slupdate = set_solver_parameters (simulink_need_slupdate, tol);
+simulink_need_slupdate = set_model_solver_parameters (simulink_need_slupdate, tol);
 wks = ...
    [];
 simulink_need_slupdate = set_model_workspace (simulink_need_slupdate, wks);

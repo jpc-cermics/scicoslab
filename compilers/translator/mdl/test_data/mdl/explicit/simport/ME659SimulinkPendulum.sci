@@ -203,9 +203,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 ME659SimulinkPendulum = subsystem_0 ();
-ME659SimulinkPendulum = set_final_time (ME659SimulinkPendulum, "10.0");
+ME659SimulinkPendulum = set_model_final_simulation_time (ME659SimulinkPendulum, "10.0");
 tol = [ "1e-6"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "0.001" ];
-ME659SimulinkPendulum = set_solver_parameters (ME659SimulinkPendulum, tol);
+ME659SimulinkPendulum = set_model_solver_parameters (ME659SimulinkPendulum, tol);
 wks = ...
    [];
 ME659SimulinkPendulum = set_model_workspace (ME659SimulinkPendulum, wks);

@@ -1581,9 +1581,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 ofdm = subsystem_0 ();
-ofdm = set_final_time (ofdm, "2000 * 4e-6");
+ofdm = set_model_final_simulation_time (ofdm, "2000 * 4e-6");
 tol = [ "auto"; "1e-3"; "auto"; "2000 * 4e-6"; "0"; "VariableStepDiscrete"; "auto" ];
-ofdm = set_solver_parameters (ofdm, tol);
+ofdm = set_model_solver_parameters (ofdm, tol);
 wks = ...
    [];
 ofdm = set_model_workspace (ofdm, wks);

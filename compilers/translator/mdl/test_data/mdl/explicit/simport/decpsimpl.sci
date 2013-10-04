@@ -546,9 +546,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 decpsimpl = subsystem_0 ();
-decpsimpl = set_final_time (decpsimpl, "100");
+decpsimpl = set_model_final_simulation_time (decpsimpl, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode45"; "auto" ];
-decpsimpl = set_solver_parameters (decpsimpl, tol);
+decpsimpl = set_model_solver_parameters (decpsimpl, tol);
 wks = ...
    [];
 decpsimpl = set_model_workspace (decpsimpl, wks);

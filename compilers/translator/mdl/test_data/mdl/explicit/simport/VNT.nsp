@@ -485,9 +485,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 VNT = subsystem_0 ();
-VNT = set_final_time (VNT, "%inf");
+VNT = set_model_final_simulation_time (VNT, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
-VNT = set_solver_parameters (VNT, tol);
+VNT = set_model_solver_parameters (VNT, tol);
 wks = ...
    [];
 VNT = set_model_workspace (VNT, wks);

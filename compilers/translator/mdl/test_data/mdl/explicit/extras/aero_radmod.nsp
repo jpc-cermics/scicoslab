@@ -1406,9 +1406,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 aero_radmod = subsystem_0 ();
-aero_radmod = set_final_time (aero_radmod, "100");
+aero_radmod = set_model_final_simulation_time (aero_radmod, "100");
 tol = [ "1e-6"; "1e-3"; "auto"; "100"; "0"; "ode5"; "0.1" ];
-aero_radmod = set_solver_parameters (aero_radmod, tol);
+aero_radmod = set_model_solver_parameters (aero_radmod, tol);
 aero_radmod = set_model_stop_fcn (aero_radmod, "aero_radplot;");
 aero_radmod = set_model_preload_fcn (aero_radmod, "aero_raddat;");
 wks = ...

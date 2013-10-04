@@ -487,9 +487,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Covariance_Matrix_c2d = subsystem_0 ();
-Covariance_Matrix_c2d = set_final_time (Covariance_Matrix_c2d, "deltat");
+Covariance_Matrix_c2d = set_model_final_simulation_time (Covariance_Matrix_c2d, "deltat");
 tol = [ "auto"; "1e-3"; "auto"; "deltat"; "0"; "ode45"; "deltat / 100" ];
-Covariance_Matrix_c2d = set_solver_parameters (Covariance_Matrix_c2d, tol);
+Covariance_Matrix_c2d = set_model_solver_parameters (Covariance_Matrix_c2d, tol);
 Covariance_Matrix_c2d = set_model_preload_fcn (Covariance_Matrix_c2d, "if ~exist(''A'')\nA = [0 1;-100 -14.1421];\nBSBT = [0 0 ;0 10000];\ndeltat = 0.01;\nelse\ns = size(A);\nif length(s)~=2; error(''The A matrix must be nxn'');end\nif s(1)~=s(2); error(''The A Matrix must be square'');end\nn = size(A,1);\nend");
 Covariance_Matrix_c2d = set_model_init_fcn (Covariance_Matrix_c2d, "if ~exist(''A'')\nA = [0 1;-100 -14.1421];\nBSBT = [0 0 ;0 10000];\nelse\ns = size(A);\nif length(s)~=2; error(''The A matrix must be nxn'');end\nif s(1)~=s(2); error(''The A Matrix must be square'');end\nn = size(A,1);\nend");
 wks = ...

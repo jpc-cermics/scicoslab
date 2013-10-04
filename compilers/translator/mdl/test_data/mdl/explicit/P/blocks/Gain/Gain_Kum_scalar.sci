@@ -78,9 +78,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Gain_Kum_scalar = subsystem_0 ();
-Gain_Kum_scalar = set_final_time (Gain_Kum_scalar, "1");
+Gain_Kum_scalar = set_model_final_simulation_time (Gain_Kum_scalar, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode45"; "auto" ];
-Gain_Kum_scalar = set_solver_parameters (Gain_Kum_scalar, tol);
+Gain_Kum_scalar = set_model_solver_parameters (Gain_Kum_scalar, tol);
 wks = ...
    [];
 Gain_Kum_scalar = set_model_workspace (Gain_Kum_scalar, wks);

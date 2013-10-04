@@ -370,9 +370,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 h2a_3 = subsystem_0 ();
-h2a_3 = set_final_time (h2a_3, "5.0");
+h2a_3 = set_model_final_simulation_time (h2a_3, "5.0");
 tol = [ "auto"; "1e-3"; "auto"; "5.0"; "0"; "ode45"; "auto" ];
-h2a_3 = set_solver_parameters (h2a_3, tol);
+h2a_3 = set_model_solver_parameters (h2a_3, tol);
 wks = ...
    [];
 h2a_3 = set_model_workspace (h2a_3, wks);

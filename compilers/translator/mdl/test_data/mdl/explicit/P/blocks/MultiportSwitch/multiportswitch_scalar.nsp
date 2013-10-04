@@ -122,9 +122,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 multiportswitch_skalar = subsystem_0 ();
-multiportswitch_skalar = set_final_time (multiportswitch_skalar, "10.0");
+multiportswitch_skalar = set_model_final_simulation_time (multiportswitch_skalar, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-multiportswitch_skalar = set_solver_parameters (multiportswitch_skalar, tol);
+multiportswitch_skalar = set_model_solver_parameters (multiportswitch_skalar, tol);
 wks = ...
    [];
 multiportswitch_skalar = set_model_workspace (multiportswitch_skalar, wks);

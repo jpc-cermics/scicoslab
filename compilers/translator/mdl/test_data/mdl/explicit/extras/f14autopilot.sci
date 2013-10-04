@@ -302,9 +302,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 f14autopilot = subsystem_0 ();
-f14autopilot = set_final_time (f14autopilot, "10.0");
+f14autopilot = set_model_final_simulation_time (f14autopilot, "10.0");
 tol = [ "1e-6"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-f14autopilot = set_solver_parameters (f14autopilot, tol);
+f14autopilot = set_model_solver_parameters (f14autopilot, tol);
 f14autopilot = set_model_preload_fcn (f14autopilot, "load f14_digital_data.mat");
 wks = ...
    [];

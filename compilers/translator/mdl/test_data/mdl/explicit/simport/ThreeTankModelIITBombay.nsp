@@ -1191,9 +1191,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 ThreeTankModelIITBombay = subsystem_0 ();
-ThreeTankModelIITBombay = set_final_time (ThreeTankModelIITBombay, "2000");
+ThreeTankModelIITBombay = set_model_final_simulation_time (ThreeTankModelIITBombay, "2000");
 tol = [ "auto"; "1e-3"; "auto"; "2000"; "0"; "ode3"; "auto" ];
-ThreeTankModelIITBombay = set_solver_parameters (ThreeTankModelIITBombay, tol);
+ThreeTankModelIITBombay = set_model_solver_parameters (ThreeTankModelIITBombay, tol);
 wks = ...
    [];
 ThreeTankModelIITBombay = set_model_workspace (ThreeTankModelIITBombay, wks);

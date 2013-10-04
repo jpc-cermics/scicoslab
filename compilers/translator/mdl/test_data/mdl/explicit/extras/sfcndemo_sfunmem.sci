@@ -336,9 +336,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sfcndemo_sfunmem = subsystem_0 ();
-sfcndemo_sfunmem = set_final_time (sfcndemo_sfunmem, ".5");
+sfcndemo_sfunmem = set_model_final_simulation_time (sfcndemo_sfunmem, ".5");
 tol = [ "auto"; "1e-3"; "auto"; ".5"; "0"; "FixedStepDiscrete"; "auto" ];
-sfcndemo_sfunmem = set_solver_parameters (sfcndemo_sfunmem, tol);
+sfcndemo_sfunmem = set_model_solver_parameters (sfcndemo_sfunmem, tol);
 wks = ...
    [];
 sfcndemo_sfunmem = set_model_workspace (sfcndemo_sfunmem, wks);

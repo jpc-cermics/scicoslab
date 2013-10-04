@@ -1743,9 +1743,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 BWM = subsystem_0 ();
-BWM = set_final_time (BWM, "10.0");
+BWM = set_model_final_simulation_time (BWM, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-BWM = set_solver_parameters (BWM, tol);
+BWM = set_model_solver_parameters (BWM, tol);
 wks = ...
    [];
 BWM = set_model_workspace (BWM, wks);

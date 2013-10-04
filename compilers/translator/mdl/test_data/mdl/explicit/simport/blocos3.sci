@@ -392,9 +392,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 blocos = subsystem_0 ();
-blocos = set_final_time (blocos, "1");
+blocos = set_model_final_simulation_time (blocos, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode45"; "auto" ];
-blocos = set_solver_parameters (blocos, tol);
+blocos = set_model_solver_parameters (blocos, tol);
 wks = ...
    [];
 blocos = set_model_workspace (blocos, wks);

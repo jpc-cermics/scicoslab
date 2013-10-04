@@ -2394,9 +2394,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 alarm_system_model = subsystem_0 ();
-alarm_system_model = set_final_time (alarm_system_model, "71");
+alarm_system_model = set_model_final_simulation_time (alarm_system_model, "71");
 tol = [ "auto"; "1e-3"; "auto"; "71"; "0"; "FixedStepDiscrete"; "auto" ];
-alarm_system_model = set_solver_parameters (alarm_system_model, tol);
+alarm_system_model = set_model_solver_parameters (alarm_system_model, tol);
 wks = ...
    [];
 alarm_system_model = set_model_workspace (alarm_system_model, wks);

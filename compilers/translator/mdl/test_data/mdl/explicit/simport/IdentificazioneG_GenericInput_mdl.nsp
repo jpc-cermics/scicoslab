@@ -427,9 +427,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 IdentificazioneG_GenericInput_mdl = subsystem_0 ();
-IdentificazioneG_GenericInput_mdl = set_final_time (IdentificazioneG_GenericInput_mdl, "100");
+IdentificazioneG_GenericInput_mdl = set_model_final_simulation_time (IdentificazioneG_GenericInput_mdl, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode45"; "auto" ];
-IdentificazioneG_GenericInput_mdl = set_solver_parameters (IdentificazioneG_GenericInput_mdl, tol);
+IdentificazioneG_GenericInput_mdl = set_model_solver_parameters (IdentificazioneG_GenericInput_mdl, tol);
 wks = ...
    [];
 IdentificazioneG_GenericInput_mdl = set_model_workspace (IdentificazioneG_GenericInput_mdl, wks);

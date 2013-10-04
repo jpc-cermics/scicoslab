@@ -594,9 +594,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 fxpdemo_series_cascade_form = subsystem_0 ();
-fxpdemo_series_cascade_form = set_final_time (fxpdemo_series_cascade_form, "200.0");
+fxpdemo_series_cascade_form = set_model_final_simulation_time (fxpdemo_series_cascade_form, "200.0");
 tol = [ "auto"; "1e-3"; "auto"; "200.0"; "0"; "FixedStepDiscrete"; "auto" ];
-fxpdemo_series_cascade_form = set_solver_parameters (fxpdemo_series_cascade_form, tol);
+fxpdemo_series_cascade_form = set_model_solver_parameters (fxpdemo_series_cascade_form, tol);
 wks = ...
    [];
 fxpdemo_series_cascade_form = set_model_workspace (fxpdemo_series_cascade_form, wks);

@@ -274,9 +274,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 EdgeDetectionPicture = subsystem_0 ();
-EdgeDetectionPicture = set_final_time (EdgeDetectionPicture, "0");
+EdgeDetectionPicture = set_model_final_simulation_time (EdgeDetectionPicture, "0");
 tol = [ "auto"; "1e-3"; "auto"; "0"; "0"; "ode45"; "auto" ];
-EdgeDetectionPicture = set_solver_parameters (EdgeDetectionPicture, tol);
+EdgeDetectionPicture = set_model_solver_parameters (EdgeDetectionPicture, tol);
 wks = ...
    [];
 EdgeDetectionPicture = set_model_workspace (EdgeDetectionPicture, wks);

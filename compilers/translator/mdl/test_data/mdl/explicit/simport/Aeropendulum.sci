@@ -2316,9 +2316,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Aeropendulum = subsystem_0 ();
-Aeropendulum = set_final_time (Aeropendulum, "60");
+Aeropendulum = set_model_final_simulation_time (Aeropendulum, "60");
 tol = [ "auto"; "1e-3"; "auto"; "60"; "0"; "FixedStepDiscrete"; "auto" ];
-Aeropendulum = set_solver_parameters (Aeropendulum, tol);
+Aeropendulum = set_model_solver_parameters (Aeropendulum, tol);
 wks = ...
    [];
 Aeropendulum = set_model_workspace (Aeropendulum, wks);

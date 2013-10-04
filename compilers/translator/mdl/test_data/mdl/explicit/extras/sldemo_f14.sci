@@ -1532,9 +1532,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_f14 = subsystem_0 ();
-sldemo_f14 = set_final_time (sldemo_f14, "60");
+sldemo_f14 = set_model_final_simulation_time (sldemo_f14, "60");
 tol = [ "1e-6"; "1e-4"; "auto"; "60"; "0"; "ode45"; "auto" ];
-sldemo_f14 = set_solver_parameters (sldemo_f14, tol);
+sldemo_f14 = set_model_solver_parameters (sldemo_f14, tol);
 wks = ...
    ["DataTag0";
     "f14dat"];

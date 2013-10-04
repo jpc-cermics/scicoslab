@@ -97,9 +97,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 System2_test = subsystem_0 ();
-System2_test = set_final_time (System2_test, "10.0");
+System2_test = set_model_final_simulation_time (System2_test, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-System2_test = set_solver_parameters (System2_test, tol);
+System2_test = set_model_solver_parameters (System2_test, tol);
 wks = ...
    [];
 System2_test = set_model_workspace (System2_test, wks);

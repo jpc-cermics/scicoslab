@@ -249,9 +249,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sfbuilder_multiport = subsystem_0 ();
-sfbuilder_multiport = set_final_time (sfbuilder_multiport, "10.0");
+sfbuilder_multiport = set_model_final_simulation_time (sfbuilder_multiport, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode1"; "auto" ];
-sfbuilder_multiport = set_solver_parameters (sfbuilder_multiport, tol);
+sfbuilder_multiport = set_model_solver_parameters (sfbuilder_multiport, tol);
 wks = ...
    [];
 sfbuilder_multiport = set_model_workspace (sfbuilder_multiport, wks);

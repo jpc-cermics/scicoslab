@@ -792,9 +792,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 fc_array4_atomic_sub = subsystem_0 ();
-fc_array4_atomic_sub = set_final_time (fc_array4_atomic_sub, "10.0");
+fc_array4_atomic_sub = set_model_final_simulation_time (fc_array4_atomic_sub, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-fc_array4_atomic_sub = set_solver_parameters (fc_array4_atomic_sub, tol);
+fc_array4_atomic_sub = set_model_solver_parameters (fc_array4_atomic_sub, tol);
 wks = ...
    [];
 fc_array4_atomic_sub = set_model_workspace (fc_array4_atomic_sub, wks);

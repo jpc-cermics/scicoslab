@@ -7107,9 +7107,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 powerwindowlibsa = subsystem_0 ();
-powerwindowlibsa = set_final_time (powerwindowlibsa, "10.0");
+powerwindowlibsa = set_model_final_simulation_time (powerwindowlibsa, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-powerwindowlibsa = set_solver_parameters (powerwindowlibsa, tol);
+powerwindowlibsa = set_model_solver_parameters (powerwindowlibsa, tol);
 wks = ...
    [];
 powerwindowlibsa = set_model_workspace (powerwindowlibsa, wks);

@@ -192,9 +192,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 const_chain_data_store = subsystem_0 ();
-const_chain_data_store = set_final_time (const_chain_data_store, "10.0");
+const_chain_data_store = set_model_final_simulation_time (const_chain_data_store, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "VariableStepDiscrete"; "auto" ];
-const_chain_data_store = set_solver_parameters (const_chain_data_store, tol);
+const_chain_data_store = set_model_solver_parameters (const_chain_data_store, tol);
 wks = ...
    [];
 const_chain_data_store = set_model_workspace (const_chain_data_store, wks);

@@ -1686,9 +1686,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 rail_example01 = subsystem_0 ();
-rail_example01 = set_final_time (rail_example01, "300");
+rail_example01 = set_model_final_simulation_time (rail_example01, "300");
 tol = [ "auto"; "1e-3"; "auto"; "300"; "0"; "FixedStepDiscrete"; "auto" ];
-rail_example01 = set_solver_parameters (rail_example01, tol);
+rail_example01 = set_model_solver_parameters (rail_example01, tol);
 wks = ...
    [];
 rail_example01 = set_model_workspace (rail_example01, wks);

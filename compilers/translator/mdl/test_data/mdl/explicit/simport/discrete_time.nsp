@@ -246,9 +246,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 discrete_time = subsystem_0 ();
-discrete_time = set_final_time (discrete_time, "10");
+discrete_time = set_model_final_simulation_time (discrete_time, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "FixedStepDiscrete"; "auto" ];
-discrete_time = set_solver_parameters (discrete_time, tol);
+discrete_time = set_model_solver_parameters (discrete_time, tol);
 wks = ...
    [];
 discrete_time = set_model_workspace (discrete_time, wks);

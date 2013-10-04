@@ -162,9 +162,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 UMN_UAV_lab_lib = subsystem_0 ();
-UMN_UAV_lab_lib = set_final_time (UMN_UAV_lab_lib, "10.0");
+UMN_UAV_lab_lib = set_model_final_simulation_time (UMN_UAV_lab_lib, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-UMN_UAV_lab_lib = set_solver_parameters (UMN_UAV_lab_lib, tol);
+UMN_UAV_lab_lib = set_model_solver_parameters (UMN_UAV_lab_lib, tol);
 wks = ...
    [];
 UMN_UAV_lab_lib = set_model_workspace (UMN_UAV_lab_lib, wks);

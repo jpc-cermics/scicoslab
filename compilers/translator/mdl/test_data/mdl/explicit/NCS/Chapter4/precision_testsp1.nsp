@@ -1465,9 +1465,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 precision_testsp1 = subsystem_0 ();
-precision_testsp1 = set_final_time (precision_testsp1, "2");
+precision_testsp1 = set_model_final_simulation_time (precision_testsp1, "2");
 tol = [ "auto"; "1e-3"; "auto"; "2"; "0"; "VariableStepDiscrete"; "auto" ];
-precision_testsp1 = set_solver_parameters (precision_testsp1, tol);
+precision_testsp1 = set_model_solver_parameters (precision_testsp1, tol);
 precision_testsp1 = set_model_stop_fcn (precision_testsp1, ";fxptdlg(''fxptdlg_store_cb'');");
 precision_testsp1 = set_model_start_fcn (precision_testsp1, ";fxptdlg(''fxptdlg_sim_cb'');");
 precision_testsp1 = set_model_preload_fcn (precision_testsp1, "amplitudes = 1\nfreqs          = [  65.0   72.8   74.7  82.0   89.3  91.0   99.5   103.2 125.0 180.2 202.1  223.3  230.3 310.3  405.2]\nphases      = [-0.0000    0.0011   -0.0014   -0.0013    0.0006    0.0002    0.0037   -0.0006    0.0044    0.0030   -0.0039   -0.0034   -0.0011   -0.0004    0.0000]''\nsamp_time = 1e-4");

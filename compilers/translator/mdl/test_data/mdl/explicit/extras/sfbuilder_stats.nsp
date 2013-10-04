@@ -240,9 +240,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sfbuilder_stats = subsystem_0 ();
-sfbuilder_stats = set_final_time (sfbuilder_stats, "500");
+sfbuilder_stats = set_model_final_simulation_time (sfbuilder_stats, "500");
 tol = [ "auto"; "1e-3"; "auto"; "500"; "0"; "ode5"; "auto" ];
-sfbuilder_stats = set_solver_parameters (sfbuilder_stats, tol);
+sfbuilder_stats = set_model_solver_parameters (sfbuilder_stats, tol);
 wks = ...
    [];
 sfbuilder_stats = set_model_workspace (sfbuilder_stats, wks);

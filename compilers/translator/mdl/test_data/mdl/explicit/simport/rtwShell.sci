@@ -565,9 +565,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 rtwShell = subsystem_0 ();
-rtwShell = set_final_time (rtwShell, "10");
+rtwShell = set_model_final_simulation_time (rtwShell, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode4"; "auto" ];
-rtwShell = set_solver_parameters (rtwShell, tol);
+rtwShell = set_model_solver_parameters (rtwShell, tol);
 wks = ...
    [];
 rtwShell = set_model_workspace (rtwShell, wks);

@@ -415,9 +415,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 pid_demo1 = subsystem_0 ();
-pid_demo1 = set_final_time (pid_demo1, "1.2");
+pid_demo1 = set_model_final_simulation_time (pid_demo1, "1.2");
 tol = [ "auto"; "1e-3"; "auto"; "1.2"; "0"; "ode45"; "auto" ];
-pid_demo1 = set_solver_parameters (pid_demo1, tol);
+pid_demo1 = set_model_solver_parameters (pid_demo1, tol);
 wks = ...
    [];
 pid_demo1 = set_model_workspace (pid_demo1, wks);

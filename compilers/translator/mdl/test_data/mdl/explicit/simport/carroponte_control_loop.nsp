@@ -499,9 +499,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 carroponte_control_loop = subsystem_0 ();
-carroponte_control_loop = set_final_time (carroponte_control_loop, "200");
+carroponte_control_loop = set_model_final_simulation_time (carroponte_control_loop, "200");
 tol = [ "1e-8"; "1e-6"; "auto"; "200"; "0"; "ode45"; ".1" ];
-carroponte_control_loop = set_solver_parameters (carroponte_control_loop, tol);
+carroponte_control_loop = set_model_solver_parameters (carroponte_control_loop, tol);
 wks = ...
    [];
 carroponte_control_loop = set_model_workspace (carroponte_control_loop, wks);

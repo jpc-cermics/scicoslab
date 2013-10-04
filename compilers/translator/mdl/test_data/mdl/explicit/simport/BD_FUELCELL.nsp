@@ -1450,9 +1450,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 BD_FUELCELL = subsystem_0 ();
-BD_FUELCELL = set_final_time (BD_FUELCELL, "max(cyc_mph(:, 1))");
+BD_FUELCELL = set_model_final_simulation_time (BD_FUELCELL, "max(cyc_mph(:, 1))");
 tol = [ "1e-3"; "1e-3"; "auto"; "max(cyc_mph(:, 1))"; "0"; "ode1"; "1" ];
-BD_FUELCELL = set_solver_parameters (BD_FUELCELL, tol);
+BD_FUELCELL = set_model_solver_parameters (BD_FUELCELL, tol);
 wks = ...
    [];
 BD_FUELCELL = set_model_workspace (BD_FUELCELL, wks);
