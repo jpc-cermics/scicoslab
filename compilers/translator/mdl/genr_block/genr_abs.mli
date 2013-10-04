@@ -15,7 +15,7 @@
 (* $Id$ *)
 
 val genr :
-  Instructions.scicoslab_block_ident ->
+  Instructions.host_block_ident ->
   Genr_block.genr_info -> Instructions.code
 ;;
 
