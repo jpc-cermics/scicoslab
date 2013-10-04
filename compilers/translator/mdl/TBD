@@ -455,6 +455,19 @@ Consequences:
 
 To install we simply copy directories lib et bin dans $(INSTALL_ROOT_DIR)/.
 
-6) Matlab parser should correctly count lines.
+6) New set of instructions
 
-7) Decide when the simport development ends!
+- Set_model_init_fcn of scicoslab_model_ident * scicoslab_code
+- Set_model_postload_fcn of scicoslab_model_ident * scicoslab_code
+- Set_model_preload_fcn of scicoslab_model_ident * scicoslab_code
+- Set_model_start_fcn of scicoslab_model_ident * scicoslab_code
+- Set_model_stop_fcn of scicoslab_model_ident * scicoslab_code
+some are still missing
+
+Are those two functions really existing?
+- Set_model_prelude of scicoslab_model_ident * scicoslab_code
+- Set_model_postlude of scicoslab_model_ident * scicoslab_code
+
+7) Matlab parser should correctly count lines.
+
+8) Decide when the simport development ends!
