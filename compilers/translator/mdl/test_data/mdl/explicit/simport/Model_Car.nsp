@@ -1991,7 +1991,7 @@ Model_Car = set_final_time (Model_Car, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode45"; "1e-6" ];
 Model_Car = set_solver_parameters (Model_Car, tol);
 wks = ...
-   ["_final_simulation_time = 10"];
+   [];
 Model_Car = set_model_workspace (Model_Car, wks);
 
 Model_Car = evaluate_model (Model_Car);

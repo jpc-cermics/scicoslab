@@ -211,7 +211,7 @@ PD_Control2ndOrderPlant = set_final_time (PD_Control2ndOrderPlant, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "ode45"; "auto" ];
 PD_Control2ndOrderPlant = set_solver_parameters (PD_Control2ndOrderPlant, tol);
 wks = ...
-   ["_final_simulation_time = 20"];
+   [];
 PD_Control2ndOrderPlant = set_model_workspace (PD_Control2ndOrderPlant, wks);
 
 PD_Control2ndOrderPlant = evaluate_model (PD_Control2ndOrderPlant, %scicos_context);

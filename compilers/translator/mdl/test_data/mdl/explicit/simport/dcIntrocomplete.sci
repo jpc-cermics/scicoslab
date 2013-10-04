@@ -695,14 +695,9 @@ dcIntrocomplete = subsystem_0 ();
 dcIntrocomplete = set_final_time (dcIntrocomplete, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 dcIntrocomplete = set_solver_parameters (dcIntrocomplete, tol);
+dcIntrocomplete = set_model_preload_fcn (dcIntrocomplete, "% Motor Parameters\n\nJ=0.01;     %kg*m^2\nb=0.1;      %N*m/(rad/s)\nK=0.01;     %V/(rad/s)\nR=1;        %Ohm\nL=0.5;      %H");
 wks = ...
-   ["_final_simulation_time = 10.0";
-    " // Motor Parameters";
-    "J = 0.01; //kg*m^2";
-    "b = 0.1; //N*m/(rad/s)";
-    "K = 0.01; //V/(rad/s)";
-    "R = 1; //Ohm";
-    "L = 0.5"];
+   [];
 dcIntrocomplete = set_model_workspace (dcIntrocomplete, wks);
 
 dcIntrocomplete = evaluate_model (dcIntrocomplete, %scicos_context);

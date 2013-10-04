@@ -250,7 +250,7 @@ sfbuilder_multiport = set_final_time (sfbuilder_multiport, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode1"; "auto" ];
 sfbuilder_multiport = set_solver_parameters (sfbuilder_multiport, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 sfbuilder_multiport = set_model_workspace (sfbuilder_multiport, wks);
 
 sfbuilder_multiport = evaluate_model (sfbuilder_multiport);

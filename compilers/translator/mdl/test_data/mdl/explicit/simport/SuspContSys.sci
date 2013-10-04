@@ -330,7 +330,7 @@ SuspContSys = set_final_time (SuspContSys, "5.0");
 tol = [ "auto"; "1e-3"; "auto"; "5.0"; "0"; "ode45"; "0.2" ];
 SuspContSys = set_solver_parameters (SuspContSys, tol);
 wks = ...
-   ["_final_simulation_time = 5.0"];
+   [];
 SuspContSys = set_model_workspace (SuspContSys, wks);
 
 SuspContSys = evaluate_model (SuspContSys, %scicos_context);

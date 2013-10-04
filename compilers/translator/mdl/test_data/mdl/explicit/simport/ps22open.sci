@@ -313,7 +313,7 @@ ps22open = set_final_time (ps22open, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 ps22open = set_solver_parameters (ps22open, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 ps22open = set_model_workspace (ps22open, wks);
 
 ps22open = evaluate_model (ps22open, %scicos_context);

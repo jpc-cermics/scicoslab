@@ -1195,7 +1195,7 @@ ThreeTankModelIITBombay = set_final_time (ThreeTankModelIITBombay, "2000");
 tol = [ "auto"; "1e-3"; "auto"; "2000"; "0"; "ode3"; "auto" ];
 ThreeTankModelIITBombay = set_solver_parameters (ThreeTankModelIITBombay, tol);
 wks = ...
-   ["_final_simulation_time = 2000"];
+   [];
 ThreeTankModelIITBombay = set_model_workspace (ThreeTankModelIITBombay, wks);
 
 ThreeTankModelIITBombay = evaluate_model (ThreeTankModelIITBombay);

@@ -950,7 +950,7 @@ sldemo_varsize_basic = set_final_time (sldemo_varsize_basic, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_varsize_basic = set_solver_parameters (sldemo_varsize_basic, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 sldemo_varsize_basic = set_model_workspace (sldemo_varsize_basic, wks);
 
 sldemo_varsize_basic = evaluate_model (sldemo_varsize_basic, %scicos_context);

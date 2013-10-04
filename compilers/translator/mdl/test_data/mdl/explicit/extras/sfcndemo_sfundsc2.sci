@@ -155,7 +155,7 @@ sfcndemo_sfundsc2 = set_final_time (sfcndemo_sfundsc2, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "0.05" ];
 sfcndemo_sfundsc2 = set_solver_parameters (sfcndemo_sfundsc2, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 sfcndemo_sfundsc2 = set_model_workspace (sfcndemo_sfundsc2, wks);
 
 sfcndemo_sfundsc2 = evaluate_model (sfcndemo_sfundsc2, %scicos_context);

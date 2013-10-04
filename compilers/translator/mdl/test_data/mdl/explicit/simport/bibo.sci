@@ -667,7 +667,7 @@ bibo = set_final_time (bibo, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 bibo = set_solver_parameters (bibo, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 bibo = set_model_workspace (bibo, wks);
 
 bibo = evaluate_model (bibo, %scicos_context);

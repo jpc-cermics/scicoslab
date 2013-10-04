@@ -504,7 +504,7 @@ Hysteresis_current_controller = set_final_time (Hysteresis_current_controller, "
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 Hysteresis_current_controller = set_solver_parameters (Hysteresis_current_controller, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 Hysteresis_current_controller = set_model_workspace (Hysteresis_current_controller, wks);
 
 Hysteresis_current_controller = evaluate_model (Hysteresis_current_controller);

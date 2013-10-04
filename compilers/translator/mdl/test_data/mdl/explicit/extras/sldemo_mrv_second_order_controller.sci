@@ -178,7 +178,7 @@ sldemo_mrv_second_order_controller = set_final_time (sldemo_mrv_second_order_con
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_mrv_second_order_controller = set_solver_parameters (sldemo_mrv_second_order_controller, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 sldemo_mrv_second_order_controller = set_model_workspace (sldemo_mrv_second_order_controller, wks);
 
 sldemo_mrv_second_order_controller = evaluate_model (sldemo_mrv_second_order_controller, %scicos_context);

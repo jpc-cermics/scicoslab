@@ -3888,7 +3888,7 @@ TestTemporalFSM = set_final_time (TestTemporalFSM, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode45"; "auto" ];
 TestTemporalFSM = set_solver_parameters (TestTemporalFSM, tol);
 wks = ...
-   ["_final_simulation_time = %inf"];
+   [];
 TestTemporalFSM = set_model_workspace (TestTemporalFSM, wks);
 
 TestTemporalFSM = evaluate_model (TestTemporalFSM);

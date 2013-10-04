@@ -419,7 +419,7 @@ pid_demo1 = set_final_time (pid_demo1, "1.2");
 tol = [ "auto"; "1e-3"; "auto"; "1.2"; "0"; "ode45"; "auto" ];
 pid_demo1 = set_solver_parameters (pid_demo1, tol);
 wks = ...
-   ["_final_simulation_time = 1.2"];
+   [];
 pid_demo1 = set_model_workspace (pid_demo1, wks);
 
 pid_demo1 = evaluate_model (pid_demo1);

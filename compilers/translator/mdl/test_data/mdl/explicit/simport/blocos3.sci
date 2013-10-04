@@ -396,7 +396,7 @@ blocos = set_final_time (blocos, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode45"; "auto" ];
 blocos = set_solver_parameters (blocos, tol);
 wks = ...
-   ["_final_simulation_time = 1"];
+   [];
 blocos = set_model_workspace (blocos, wks);
 
 blocos = evaluate_model (blocos, %scicos_context);

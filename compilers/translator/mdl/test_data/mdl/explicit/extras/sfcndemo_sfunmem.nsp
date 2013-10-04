@@ -338,7 +338,7 @@ sfcndemo_sfunmem = set_final_time (sfcndemo_sfunmem, ".5");
 tol = [ "auto"; "1e-3"; "auto"; ".5"; "0"; "FixedStepDiscrete"; "auto" ];
 sfcndemo_sfunmem = set_solver_parameters (sfcndemo_sfunmem, tol);
 wks = ...
-   ["_final_simulation_time = .5"];
+   [];
 sfcndemo_sfunmem = set_model_workspace (sfcndemo_sfunmem, wks);
 
 sfcndemo_sfunmem = evaluate_model (sfcndemo_sfunmem);

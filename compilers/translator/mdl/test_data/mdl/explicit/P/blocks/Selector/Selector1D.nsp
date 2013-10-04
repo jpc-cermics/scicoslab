@@ -131,7 +131,7 @@ Selector1D = set_final_time (Selector1D, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 Selector1D = set_solver_parameters (Selector1D, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 Selector1D = set_model_workspace (Selector1D, wks);
 
 Selector1D = evaluate_model (Selector1D);

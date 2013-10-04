@@ -1298,7 +1298,7 @@ DCMotor_hardware_simulated = set_final_time (DCMotor_hardware_simulated, "%inf")
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode3"; "auto" ];
 DCMotor_hardware_simulated = set_solver_parameters (DCMotor_hardware_simulated, tol);
 wks = ...
-   ["_final_simulation_time = %inf"];
+   [];
 DCMotor_hardware_simulated = set_model_workspace (DCMotor_hardware_simulated, wks);
 
 DCMotor_hardware_simulated = evaluate_model (DCMotor_hardware_simulated);

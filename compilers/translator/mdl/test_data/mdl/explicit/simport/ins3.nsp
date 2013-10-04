@@ -462,7 +462,7 @@ ins3 = set_final_time (ins3, "450");
 tol = [ "auto"; "1e-3"; "auto"; "450"; "0"; "ode45"; "auto" ];
 ins3 = set_solver_parameters (ins3, tol);
 wks = ...
-   ["_final_simulation_time = 450"];
+   [];
 ins3 = set_model_workspace (ins3, wks);
 
 ins3 = evaluate_model (ins3);

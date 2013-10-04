@@ -476,7 +476,7 @@ eq_diferencas2 = set_final_time (eq_diferencas2, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode45"; "auto" ];
 eq_diferencas2 = set_solver_parameters (eq_diferencas2, tol);
 wks = ...
-   ["_final_simulation_time = %inf"];
+   [];
 eq_diferencas2 = set_model_workspace (eq_diferencas2, wks);
 
 eq_diferencas2 = evaluate_model (eq_diferencas2, %scicos_context);

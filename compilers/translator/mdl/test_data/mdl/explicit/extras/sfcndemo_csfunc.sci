@@ -162,7 +162,7 @@ sfcndemo_csfunc = set_final_time (sfcndemo_csfunc, "10");
 tol = [ "1e-6"; "1e-3"; "auto"; "10"; "0"; "ode3"; "0.01" ];
 sfcndemo_csfunc = set_solver_parameters (sfcndemo_csfunc, tol);
 wks = ...
-   ["_final_simulation_time = 10"];
+   [];
 sfcndemo_csfunc = set_model_workspace (sfcndemo_csfunc, wks);
 
 sfcndemo_csfunc = evaluate_model (sfcndemo_csfunc, %scicos_context);

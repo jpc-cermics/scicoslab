@@ -1389,7 +1389,7 @@ simpleCarModel = set_final_time (simpleCarModel, "4");
 tol = [ "auto"; "1e-3"; "auto"; "4"; "0"; "ode45"; "auto" ];
 simpleCarModel = set_solver_parameters (simpleCarModel, tol);
 wks = ...
-   ["_final_simulation_time = 4"];
+   [];
 simpleCarModel = set_model_workspace (simpleCarModel, wks);
 
 simpleCarModel = evaluate_model (simpleCarModel);

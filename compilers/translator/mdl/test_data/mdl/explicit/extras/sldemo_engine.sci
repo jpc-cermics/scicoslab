@@ -2019,7 +2019,7 @@ sldemo_engine = set_final_time (sldemo_engine, "10");
 tol = [ "1e-6"; "1e-3"; "auto"; "10"; "0"; "ode45"; "auto" ];
 sldemo_engine = set_solver_parameters (sldemo_engine, tol);
 wks = ...
-   ["_final_simulation_time = 10"];
+   [];
 sldemo_engine = set_model_workspace (sldemo_engine, wks);
 
 sldemo_engine = evaluate_model (sldemo_engine, %scicos_context);

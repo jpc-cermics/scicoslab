@@ -1231,8 +1231,7 @@ RCN829Encoder = set_final_time (RCN829Encoder, "SimTime");
 tol = [ "auto"; "1e-3"; "auto"; "SimTime"; "0"; "FixedStepDiscrete"; "auto" ];
 RCN829Encoder = set_solver_parameters (RCN829Encoder, tol);
 wks = ...
-   ["DataTag0";
-    "_final_simulation_time = SimTime"];
+   ["DataTag0"];
 RCN829Encoder = set_model_workspace (RCN829Encoder, wks);
 
 RCN829Encoder = evaluate_model (RCN829Encoder);

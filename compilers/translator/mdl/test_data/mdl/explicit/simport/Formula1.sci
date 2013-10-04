@@ -699,7 +699,7 @@ Formula1 = set_final_time (Formula1, "50");
 tol = [ "auto"; "1e-5"; "auto"; "50"; "0"; "ode45"; "0.1" ];
 Formula1 = set_solver_parameters (Formula1, tol);
 wks = ...
-   ["_final_simulation_time = 50"];
+   [];
 Formula1 = set_model_workspace (Formula1, wks);
 
 Formula1 = evaluate_model (Formula1, %scicos_context);

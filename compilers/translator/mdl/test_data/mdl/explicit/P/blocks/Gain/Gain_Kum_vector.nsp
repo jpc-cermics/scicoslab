@@ -184,7 +184,7 @@ Gain_Kum_vector = set_final_time (Gain_Kum_vector, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
 Gain_Kum_vector = set_solver_parameters (Gain_Kum_vector, tol);
 wks = ...
-   ["_final_simulation_time = 1"];
+   [];
 Gain_Kum_vector = set_model_workspace (Gain_Kum_vector, wks);
 
 Gain_Kum_vector = evaluate_model (Gain_Kum_vector);

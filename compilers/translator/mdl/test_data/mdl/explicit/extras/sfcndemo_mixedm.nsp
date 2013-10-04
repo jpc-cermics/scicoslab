@@ -161,7 +161,7 @@ sfcndemo_mixedm = set_final_time (sfcndemo_mixedm, "10.0");
 tol = [ "1e-6"; "1e-3"; "auto"; "10.0"; "0"; "ode5"; ".1" ];
 sfcndemo_mixedm = set_solver_parameters (sfcndemo_mixedm, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 sfcndemo_mixedm = set_model_workspace (sfcndemo_mixedm, wks);
 
 sfcndemo_mixedm = evaluate_model (sfcndemo_mixedm);

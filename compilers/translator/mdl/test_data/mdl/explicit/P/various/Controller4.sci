@@ -748,7 +748,7 @@ Controller4 = set_final_time (Controller4, "400");
 tol = [ "auto"; "1e-3"; "auto"; "400"; "0"; "FixedStepDiscrete"; "auto" ];
 Controller4 = set_solver_parameters (Controller4, tol);
 wks = ...
-   ["_final_simulation_time = 400"];
+   [];
 Controller4 = set_model_workspace (Controller4, wks);
 
 Controller4 = evaluate_model (Controller4, %scicos_context);

@@ -1517,7 +1517,7 @@ enabsubs = set_final_time (enabsubs, "10");
 tol = [ "1e-6"; "1e-3"; "auto"; "10"; "0"; "ode45"; "0.1" ];
 enabsubs = set_solver_parameters (enabsubs, tol);
 wks = ...
-   ["_final_simulation_time = 10"];
+   [];
 enabsubs = set_model_workspace (enabsubs, wks);
 
 enabsubs = evaluate_model (enabsubs, %scicos_context);

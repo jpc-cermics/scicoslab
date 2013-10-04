@@ -155,7 +155,7 @@ lights = set_final_time (lights, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 lights = set_solver_parameters (lights, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 lights = set_model_workspace (lights, wks);
 
 lights = evaluate_model (lights, %scicos_context);

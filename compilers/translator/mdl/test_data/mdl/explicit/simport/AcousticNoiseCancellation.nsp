@@ -420,7 +420,7 @@ AcousticNoiseCancellation = set_final_time (AcousticNoiseCancellation, "0.05");
 tol = [ "auto"; "1e-3"; "auto"; "0.05"; "0"; "FixedStepDiscrete"; "auto" ];
 AcousticNoiseCancellation = set_solver_parameters (AcousticNoiseCancellation, tol);
 wks = ...
-   ["_final_simulation_time = 0.05"];
+   [];
 AcousticNoiseCancellation = set_model_workspace (AcousticNoiseCancellation, wks);
 
 AcousticNoiseCancellation = evaluate_model (AcousticNoiseCancellation);

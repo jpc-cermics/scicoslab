@@ -741,12 +741,9 @@ Clocksim = subsystem_0 ();
 Clocksim = set_final_time (Clocksim, "1000");
 tol = [ "1e-6"; "1e-3"; "auto"; "1000"; "0"; "ode5"; "auto" ];
 Clocksim = set_solver_parameters (Clocksim, tol);
+Clocksim = set_model_preload_fcn (Clocksim, "% Data\nplength = 0.2485		% length in meters\ndampcoef = 0.01		% damping coefficient \ng=9.8			             % in m/sec^2");
 wks = ...
-   ["_final_simulation_time = 1000";
-    " // Data";
-    "plength = 0.2485 // length in meters";
-    "dampcoef = 0.01 // damping coefficient ";
-    "g = 9.8"];
+   [];
 Clocksim = set_model_workspace (Clocksim, wks);
 
 Clocksim = evaluate_model (Clocksim, %scicos_context);

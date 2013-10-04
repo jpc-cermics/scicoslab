@@ -2096,7 +2096,7 @@ hydlib = set_final_time (hydlib, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 hydlib = set_solver_parameters (hydlib, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 hydlib = set_model_workspace (hydlib, wks);
 
 hydlib = evaluate_model (hydlib);

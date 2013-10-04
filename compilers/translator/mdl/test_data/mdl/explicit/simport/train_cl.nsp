@@ -817,7 +817,7 @@ train_cl = set_final_time (train_cl, "1000");
 tol = [ "1e-6"; "1e-3"; "auto"; "1000"; "0"; "ode45"; "auto" ];
 train_cl = set_solver_parameters (train_cl, tol);
 wks = ...
-   ["_final_simulation_time = 1000"];
+   [];
 train_cl = set_model_workspace (train_cl, wks);
 
 train_cl = evaluate_model (train_cl);

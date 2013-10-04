@@ -321,7 +321,7 @@ DiscreteTimeIntegrator = set_final_time (DiscreteTimeIntegrator, "2");
 tol = [ "auto"; "1e-3"; "auto"; "2"; "0"; "ode3"; "auto" ];
 DiscreteTimeIntegrator = set_solver_parameters (DiscreteTimeIntegrator, tol);
 wks = ...
-   ["_final_simulation_time = 2"];
+   [];
 DiscreteTimeIntegrator = set_model_workspace (DiscreteTimeIntegrator, wks);
 
 DiscreteTimeIntegrator = evaluate_model (DiscreteTimeIntegrator, %scicos_context);

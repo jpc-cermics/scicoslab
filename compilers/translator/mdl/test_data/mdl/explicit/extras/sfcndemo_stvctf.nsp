@@ -130,7 +130,7 @@ sfcndemo_stvctf = set_final_time (sfcndemo_stvctf, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode5"; "auto" ];
 sfcndemo_stvctf = set_solver_parameters (sfcndemo_stvctf, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 sfcndemo_stvctf = set_model_workspace (sfcndemo_stvctf, wks);
 
 sfcndemo_stvctf = evaluate_model (sfcndemo_stvctf);

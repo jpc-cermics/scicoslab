@@ -283,7 +283,7 @@ ForSystem_use_index = set_final_time (ForSystem_use_index, "2");
 tol = [ "auto"; "1e-3"; "auto"; "2"; "0"; "FixedStepDiscrete"; "auto" ];
 ForSystem_use_index = set_solver_parameters (ForSystem_use_index, tol);
 wks = ...
-   ["_final_simulation_time = 2"];
+   [];
 ForSystem_use_index = set_model_workspace (ForSystem_use_index, wks);
 
 ForSystem_use_index = evaluate_model (ForSystem_use_index);

@@ -197,7 +197,7 @@ Integrator = set_final_time (Integrator, "2");
 tol = [ "auto"; "1e-3"; "auto"; "2"; "0"; "ode3"; "auto" ];
 Integrator = set_solver_parameters (Integrator, tol);
 wks = ...
-   ["_final_simulation_time = 2"];
+   [];
 Integrator = set_model_workspace (Integrator, wks);
 
 Integrator = evaluate_model (Integrator, %scicos_context);

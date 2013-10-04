@@ -729,7 +729,7 @@ Quaternion_block = set_final_time (Quaternion_block, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 Quaternion_block = set_solver_parameters (Quaternion_block, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 Quaternion_block = set_model_workspace (Quaternion_block, wks);
 
 Quaternion_block = evaluate_model (Quaternion_block);

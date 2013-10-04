@@ -456,7 +456,7 @@ sfcndemo_matadd = set_final_time (sfcndemo_matadd, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sfcndemo_matadd = set_solver_parameters (sfcndemo_matadd, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 sfcndemo_matadd = set_model_workspace (sfcndemo_matadd, wks);
 
 sfcndemo_matadd = evaluate_model (sfcndemo_matadd);

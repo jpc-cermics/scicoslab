@@ -5168,9 +5168,9 @@ HybridControllerD3D3_nAct = subsystem_0 ();
 HybridControllerD3D3_nAct = set_final_time (HybridControllerD3D3_nAct, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
 HybridControllerD3D3_nAct = set_solver_parameters (HybridControllerD3D3_nAct, tol);
+HybridControllerD3D3_nAct = set_model_preload_fcn (HybridControllerD3D3_nAct, "initializeSimulation");
 wks = ...
-   ["_final_simulation_time = %inf";
-    "initializeSimulation"];
+   [];
 HybridControllerD3D3_nAct = set_model_workspace (HybridControllerD3D3_nAct, wks);
 
 HybridControllerD3D3_nAct = evaluate_model (HybridControllerD3D3_nAct, %scicos_context);

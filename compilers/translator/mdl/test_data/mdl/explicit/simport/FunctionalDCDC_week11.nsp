@@ -506,7 +506,7 @@ FunctionalDCDC_week11 = set_final_time (FunctionalDCDC_week11, "3");
 tol = [ "auto"; "1e-3"; "auto"; "3"; "0"; "ode45"; "auto" ];
 FunctionalDCDC_week11 = set_solver_parameters (FunctionalDCDC_week11, tol);
 wks = ...
-   ["_final_simulation_time = 3"];
+   [];
 FunctionalDCDC_week11 = set_model_workspace (FunctionalDCDC_week11, wks);
 
 FunctionalDCDC_week11 = evaluate_model (FunctionalDCDC_week11);

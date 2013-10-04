@@ -1106,8 +1106,7 @@ wks = ...
     "tauc = 5; // Correlation time of aircraft cross axis acceleration";
     "tauT = 4; // Correlation time of aircraft thrust axis acceleration";
     "Speed = 400; // Initial speed of aircraft in y direction feet/sec";
-    "deltat = 1; // Radar update rate (also hard-coded in extkalman.m)";
-    "_final_simulation_time = 100"];
+    "deltat = 1; // Radar update rate (also hard-coded in extkalman.m)"];
 sldemo_radar = set_model_workspace (sldemo_radar, wks);
 
 sldemo_radar = evaluate_model (sldemo_radar, %scicos_context);

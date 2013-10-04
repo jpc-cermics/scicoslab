@@ -659,7 +659,7 @@ Lecture10_Ex10_1 = set_final_time (Lecture10_Ex10_1, "1000.0");
 tol = [ "auto"; "1e-3"; "auto"; "1000.0"; "0"; "ode45"; "auto" ];
 Lecture10_Ex10_1 = set_solver_parameters (Lecture10_Ex10_1, tol);
 wks = ...
-   ["_final_simulation_time = 1000.0"];
+   [];
 Lecture10_Ex10_1 = set_model_workspace (Lecture10_Ex10_1, wks);
 
 Lecture10_Ex10_1 = evaluate_model (Lecture10_Ex10_1);

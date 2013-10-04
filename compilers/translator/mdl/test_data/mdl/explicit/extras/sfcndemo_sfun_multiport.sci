@@ -594,7 +594,7 @@ sfcndemo_sfun_multiport = set_final_time (sfcndemo_sfun_multiport, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sfcndemo_sfun_multiport = set_solver_parameters (sfcndemo_sfun_multiport, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 sfcndemo_sfun_multiport = set_model_workspace (sfcndemo_sfun_multiport, wks);
 
 sfcndemo_sfun_multiport = evaluate_model (sfcndemo_sfun_multiport, %scicos_context);

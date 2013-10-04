@@ -247,7 +247,7 @@ sfbuilder_stats = set_final_time (sfbuilder_stats, "500");
 tol = [ "auto"; "1e-3"; "auto"; "500"; "0"; "ode5"; "auto" ];
 sfbuilder_stats = set_solver_parameters (sfbuilder_stats, tol);
 wks = ...
-   ["_final_simulation_time = 500"];
+   [];
 sfbuilder_stats = set_model_workspace (sfbuilder_stats, wks);
 
 sfbuilder_stats = evaluate_model (sfbuilder_stats, %scicos_context);

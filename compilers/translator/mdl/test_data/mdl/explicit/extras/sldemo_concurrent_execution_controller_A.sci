@@ -78,7 +78,7 @@ sldemo_concurrent_execution_controller_A = set_final_time (sldemo_concurrent_exe
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_concurrent_execution_controller_A = set_solver_parameters (sldemo_concurrent_execution_controller_A, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 sldemo_concurrent_execution_controller_A = set_model_workspace (sldemo_concurrent_execution_controller_A, wks);
 
 sldemo_concurrent_execution_controller_A = evaluate_model (sldemo_concurrent_execution_controller_A, %scicos_context);

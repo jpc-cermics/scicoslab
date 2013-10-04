@@ -407,7 +407,7 @@ second_order = set_final_time (second_order, "5");
 tol = [ "auto"; "1e-3"; "auto"; "5"; "0"; "ode1"; "auto" ];
 second_order = set_solver_parameters (second_order, tol);
 wks = ...
-   ["_final_simulation_time = 5"];
+   [];
 second_order = set_model_workspace (second_order, wks);
 
 second_order = evaluate_model (second_order, %scicos_context);

@@ -153,7 +153,7 @@ saturate_dynamic = set_final_time (saturate_dynamic, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 saturate_dynamic = set_solver_parameters (saturate_dynamic, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 saturate_dynamic = set_model_workspace (saturate_dynamic, wks);
 
 saturate_dynamic = evaluate_model (saturate_dynamic);

@@ -127,7 +127,7 @@ aero_radlib = set_final_time (aero_radlib, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 aero_radlib = set_solver_parameters (aero_radlib, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 aero_radlib = set_model_workspace (aero_radlib, wks);
 
 aero_radlib = evaluate_model (aero_radlib, %scicos_context);

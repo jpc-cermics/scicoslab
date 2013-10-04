@@ -592,7 +592,7 @@ fxpdemo_sfun_user_prodsum = set_final_time (fxpdemo_sfun_user_prodsum, "0.2");
 tol = [ "auto"; "1e-3"; "auto"; "0.2"; "0"; "FixedStepDiscrete"; "auto" ];
 fxpdemo_sfun_user_prodsum = set_solver_parameters (fxpdemo_sfun_user_prodsum, tol);
 wks = ...
-   ["_final_simulation_time = 0.2"];
+   [];
 fxpdemo_sfun_user_prodsum = set_model_workspace (fxpdemo_sfun_user_prodsum, wks);
 
 fxpdemo_sfun_user_prodsum = evaluate_model (fxpdemo_sfun_user_prodsum, %scicos_context);

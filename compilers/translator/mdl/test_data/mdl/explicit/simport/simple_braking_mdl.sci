@@ -956,7 +956,7 @@ simple_braking_mdl = set_final_time (simple_braking_mdl, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 simple_braking_mdl = set_solver_parameters (simple_braking_mdl, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 simple_braking_mdl = set_model_workspace (simple_braking_mdl, wks);
 
 simple_braking_mdl = evaluate_model (simple_braking_mdl, %scicos_context);

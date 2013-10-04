@@ -258,7 +258,7 @@ sfcndemo_sw = set_final_time (sfcndemo_sw, "4");
 tol = [ "auto"; "1e-3"; "auto"; "4"; "0"; "FixedStepDiscrete"; "auto" ];
 sfcndemo_sw = set_solver_parameters (sfcndemo_sw, tol);
 wks = ...
-   ["_final_simulation_time = 4"];
+   [];
 sfcndemo_sw = set_model_workspace (sfcndemo_sw, wks);
 
 sfcndemo_sw = evaluate_model (sfcndemo_sw);

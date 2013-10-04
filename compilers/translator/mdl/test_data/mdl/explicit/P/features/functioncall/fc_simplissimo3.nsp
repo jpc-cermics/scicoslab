@@ -408,7 +408,7 @@ fc_simplissimo3 = set_final_time (fc_simplissimo3, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "FixedStepDiscrete"; "auto" ];
 fc_simplissimo3 = set_solver_parameters (fc_simplissimo3, tol);
 wks = ...
-   ["_final_simulation_time = 10"];
+   [];
 fc_simplissimo3 = set_model_workspace (fc_simplissimo3, wks);
 
 fc_simplissimo3 = evaluate_model (fc_simplissimo3);

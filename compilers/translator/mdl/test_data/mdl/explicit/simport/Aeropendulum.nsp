@@ -2320,7 +2320,7 @@ Aeropendulum = set_final_time (Aeropendulum, "60");
 tol = [ "auto"; "1e-3"; "auto"; "60"; "0"; "FixedStepDiscrete"; "auto" ];
 Aeropendulum = set_solver_parameters (Aeropendulum, tol);
 wks = ...
-   ["_final_simulation_time = 60"];
+   [];
 Aeropendulum = set_model_workspace (Aeropendulum, wks);
 
 Aeropendulum = evaluate_model (Aeropendulum);

@@ -596,7 +596,7 @@ HW5_1sim = set_final_time (HW5_1sim, "5");
 tol = [ "1e-5"; "1e-5"; "auto"; "5"; "0"; "ode45"; "0.1" ];
 HW5_1sim = set_solver_parameters (HW5_1sim, tol);
 wks = ...
-   ["_final_simulation_time = 5"];
+   [];
 HW5_1sim = set_model_workspace (HW5_1sim, wks);
 
 HW5_1sim = evaluate_model (HW5_1sim);

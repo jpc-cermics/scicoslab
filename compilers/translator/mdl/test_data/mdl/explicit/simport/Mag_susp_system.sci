@@ -586,7 +586,7 @@ ihsan = set_final_time (ihsan, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 ihsan = set_solver_parameters (ihsan, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 ihsan = set_model_workspace (ihsan, wks);
 
 ihsan = evaluate_model (ihsan, %scicos_context);

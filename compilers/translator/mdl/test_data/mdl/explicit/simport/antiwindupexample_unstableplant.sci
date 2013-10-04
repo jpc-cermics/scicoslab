@@ -328,7 +328,7 @@ antiwindupexample_unstableplant = set_final_time (antiwindupexample_unstableplan
 tol = [ "auto"; "1e-3"; "auto"; "50.0"; "0"; "ode45"; "auto" ];
 antiwindupexample_unstableplant = set_solver_parameters (antiwindupexample_unstableplant, tol);
 wks = ...
-   ["_final_simulation_time = 50.0"];
+   [];
 antiwindupexample_unstableplant = set_model_workspace (antiwindupexample_unstableplant, wks);
 
 antiwindupexample_unstableplant = evaluate_model (antiwindupexample_unstableplant, %scicos_context);

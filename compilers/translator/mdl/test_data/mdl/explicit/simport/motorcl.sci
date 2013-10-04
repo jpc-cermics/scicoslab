@@ -601,7 +601,7 @@ motorcl = set_final_time (motorcl, ".05");
 tol = [ "1e-6"; "1e-3"; "auto"; ".05"; "0"; "ode15s"; "auto" ];
 motorcl = set_solver_parameters (motorcl, tol);
 wks = ...
-   ["_final_simulation_time = .05"];
+   [];
 motorcl = set_model_workspace (motorcl, wks);
 
 motorcl = evaluate_model (motorcl, %scicos_context);

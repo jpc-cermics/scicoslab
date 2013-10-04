@@ -176,7 +176,7 @@ minmax = set_final_time (minmax, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 minmax = set_solver_parameters (minmax, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 minmax = set_model_workspace (minmax, wks);
 
 minmax = evaluate_model (minmax);

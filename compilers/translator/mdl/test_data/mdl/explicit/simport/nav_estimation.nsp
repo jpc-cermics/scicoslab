@@ -589,7 +589,7 @@ nav_estimation = set_final_time (nav_estimation, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 nav_estimation = set_solver_parameters (nav_estimation, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 nav_estimation = set_model_workspace (nav_estimation, wks);
 
 nav_estimation = evaluate_model (nav_estimation);

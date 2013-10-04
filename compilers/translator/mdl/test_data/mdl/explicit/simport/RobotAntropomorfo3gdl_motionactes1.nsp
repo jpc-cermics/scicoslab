@@ -3772,7 +3772,7 @@ RobotAntropomorfo3gdl_motionactes1 = set_final_time (RobotAntropomorfo3gdl_motio
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode45"; ".01" ];
 RobotAntropomorfo3gdl_motionactes1 = set_solver_parameters (RobotAntropomorfo3gdl_motionactes1, tol);
 wks = ...
-   ["_final_simulation_time = %inf"];
+   [];
 RobotAntropomorfo3gdl_motionactes1 = set_model_workspace (RobotAntropomorfo3gdl_motionactes1, wks);
 
 RobotAntropomorfo3gdl_motionactes1 = evaluate_model (RobotAntropomorfo3gdl_motionactes1);

@@ -390,7 +390,7 @@ L1_closed_loop2 = set_final_time (L1_closed_loop2, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "0.01" ];
 L1_closed_loop2 = set_solver_parameters (L1_closed_loop2, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 L1_closed_loop2 = set_model_workspace (L1_closed_loop2, wks);
 
 L1_closed_loop2 = evaluate_model (L1_closed_loop2, %scicos_context);

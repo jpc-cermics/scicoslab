@@ -136,7 +136,7 @@ sf_cycle_error_fix = set_final_time (sf_cycle_error_fix, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 sf_cycle_error_fix = set_solver_parameters (sf_cycle_error_fix, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 sf_cycle_error_fix = set_model_workspace (sf_cycle_error_fix, wks);
 
 sf_cycle_error_fix = evaluate_model (sf_cycle_error_fix);

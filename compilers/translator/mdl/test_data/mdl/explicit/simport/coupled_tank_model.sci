@@ -411,7 +411,7 @@ coupled_tank_model = set_final_time (coupled_tank_model, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 coupled_tank_model = set_solver_parameters (coupled_tank_model, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 coupled_tank_model = set_model_workspace (coupled_tank_model, wks);
 
 coupled_tank_model = evaluate_model (coupled_tank_model, %scicos_context);

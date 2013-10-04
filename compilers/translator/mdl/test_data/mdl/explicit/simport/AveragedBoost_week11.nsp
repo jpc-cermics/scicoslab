@@ -389,7 +389,7 @@ AveragedBoost_week11 = set_final_time (AveragedBoost_week11, "3");
 tol = [ "auto"; "1e-3"; "auto"; "3"; "0"; "ode23t"; ".01" ];
 AveragedBoost_week11 = set_solver_parameters (AveragedBoost_week11, tol);
 wks = ...
-   ["_final_simulation_time = 3"];
+   [];
 AveragedBoost_week11 = set_model_workspace (AveragedBoost_week11, wks);
 
 AveragedBoost_week11 = evaluate_model (AveragedBoost_week11);

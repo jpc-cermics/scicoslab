@@ -308,7 +308,7 @@ sfcndemo_vsfunc = set_final_time (sfcndemo_vsfunc, "50");
 tol = [ "auto"; "1e-3"; "auto"; "50"; "0"; "ode45"; "auto" ];
 sfcndemo_vsfunc = set_solver_parameters (sfcndemo_vsfunc, tol);
 wks = ...
-   ["_final_simulation_time = 50"];
+   [];
 sfcndemo_vsfunc = set_model_workspace (sfcndemo_vsfunc, wks);
 
 sfcndemo_vsfunc = evaluate_model (sfcndemo_vsfunc, %scicos_context);

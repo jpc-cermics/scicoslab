@@ -1515,7 +1515,7 @@ metodo_1ultima_filtri_1suL = set_final_time (metodo_1ultima_filtri_1suL, "500.0"
 tol = [ "1e-6"; "1e-3"; "auto"; "500.0"; "0"; "ode4"; "auto" ];
 metodo_1ultima_filtri_1suL = set_solver_parameters (metodo_1ultima_filtri_1suL, tol);
 wks = ...
-   ["_final_simulation_time = 500.0"];
+   [];
 metodo_1ultima_filtri_1suL = set_model_workspace (metodo_1ultima_filtri_1suL, wks);
 
 metodo_1ultima_filtri_1suL = evaluate_model (metodo_1ultima_filtri_1suL, %scicos_context);

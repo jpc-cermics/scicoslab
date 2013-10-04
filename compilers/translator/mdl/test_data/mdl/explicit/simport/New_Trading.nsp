@@ -3888,7 +3888,7 @@ New_Trading = set_final_time (New_Trading, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode45"; "auto" ];
 New_Trading = set_solver_parameters (New_Trading, tol);
 wks = ...
-   ["_final_simulation_time = %inf"];
+   [];
 New_Trading = set_model_workspace (New_Trading, wks);
 
 New_Trading = evaluate_model (New_Trading);

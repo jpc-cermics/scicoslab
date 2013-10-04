@@ -276,7 +276,7 @@ sfcndemo_sfun_simstate = set_final_time (sfcndemo_sfun_simstate, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "VariableStepDiscrete"; "0.001" ];
 sfcndemo_sfun_simstate = set_solver_parameters (sfcndemo_sfun_simstate, tol);
 wks = ...
-   ["_final_simulation_time = 100"];
+   [];
 sfcndemo_sfun_simstate = set_model_workspace (sfcndemo_sfun_simstate, wks);
 
 sfcndemo_sfun_simstate = evaluate_model (sfcndemo_sfun_simstate);

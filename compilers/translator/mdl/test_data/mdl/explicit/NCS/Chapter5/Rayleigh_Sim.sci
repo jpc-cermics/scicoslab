@@ -364,7 +364,7 @@ Rayleigh_Sim = set_final_time (Rayleigh_Sim, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "VariableStepDiscrete"; "auto" ];
 Rayleigh_Sim = set_solver_parameters (Rayleigh_Sim, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 Rayleigh_Sim = set_model_workspace (Rayleigh_Sim, wks);
 
 Rayleigh_Sim = evaluate_model (Rayleigh_Sim, %scicos_context);

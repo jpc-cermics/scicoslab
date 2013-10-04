@@ -40871,10 +40871,10 @@ ADC_sl_lib = subsystem_0 ();
 ADC_sl_lib = set_final_time (ADC_sl_lib, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 ADC_sl_lib = set_solver_parameters (ADC_sl_lib, tol);
+ADC_sl_lib = set_model_preload_fcn (ADC_sl_lib, "MBDLibModel_PreLoadFcn_CB");
+ADC_sl_lib = set_model_init_fcn (ADC_sl_lib, "MBDLibModel_InitFcn_CB");
 wks = ...
-   ["_final_simulation_time = 10.0";
-    "MBDLibModel_PreLoadFcn_CB";
-    "MBDLibModel_InitFcn_CB"];
+   [];
 ADC_sl_lib = set_model_workspace (ADC_sl_lib, wks);
 
 ADC_sl_lib = evaluate_model (ADC_sl_lib, %scicos_context);

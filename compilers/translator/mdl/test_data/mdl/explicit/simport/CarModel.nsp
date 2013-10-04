@@ -209,7 +209,7 @@ CarModel = set_final_time (CarModel, "150");
 tol = [ "auto"; "1e-3"; "auto"; "150"; "0"; "ode45"; "auto" ];
 CarModel = set_solver_parameters (CarModel, tol);
 wks = ...
-   ["_final_simulation_time = 150"];
+   [];
 CarModel = set_model_workspace (CarModel, wks);
 
 CarModel = evaluate_model (CarModel);

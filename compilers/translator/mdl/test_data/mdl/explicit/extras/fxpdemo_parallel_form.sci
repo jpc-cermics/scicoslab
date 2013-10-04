@@ -629,7 +629,7 @@ fxpdemo_parallel_form = set_final_time (fxpdemo_parallel_form, "200");
 tol = [ "auto"; "1e-3"; "auto"; "200"; "0"; "FixedStepDiscrete"; "auto" ];
 fxpdemo_parallel_form = set_solver_parameters (fxpdemo_parallel_form, tol);
 wks = ...
-   ["_final_simulation_time = 200"];
+   [];
 fxpdemo_parallel_form = set_model_workspace (fxpdemo_parallel_form, wks);
 
 fxpdemo_parallel_form = evaluate_model (fxpdemo_parallel_form, %scicos_context);

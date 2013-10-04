@@ -2007,7 +2007,7 @@ helikopter = set_final_time (helikopter, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode1"; "auto" ];
 helikopter = set_solver_parameters (helikopter, tol);
 wks = ...
-   ["_final_simulation_time = %inf"];
+   [];
 helikopter = set_model_workspace (helikopter, wks);
 
 helikopter = evaluate_model (helikopter, %scicos_context);

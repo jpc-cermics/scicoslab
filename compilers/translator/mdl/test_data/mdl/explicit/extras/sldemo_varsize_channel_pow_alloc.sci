@@ -1545,7 +1545,7 @@ sldemo_varsize_channel_pow_alloc = set_final_time (sldemo_varsize_channel_pow_al
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_varsize_channel_pow_alloc = set_solver_parameters (sldemo_varsize_channel_pow_alloc, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 sldemo_varsize_channel_pow_alloc = set_model_workspace (sldemo_varsize_channel_pow_alloc, wks);
 
 sldemo_varsize_channel_pow_alloc = evaluate_model (sldemo_varsize_channel_pow_alloc, %scicos_context);

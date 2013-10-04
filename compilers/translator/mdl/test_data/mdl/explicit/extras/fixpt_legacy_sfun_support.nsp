@@ -62,7 +62,7 @@ fixpt_legacy_sfun_support = set_final_time (fixpt_legacy_sfun_support, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 fixpt_legacy_sfun_support = set_solver_parameters (fixpt_legacy_sfun_support, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 fixpt_legacy_sfun_support = set_model_workspace (fixpt_legacy_sfun_support, wks);
 
 fixpt_legacy_sfun_support = evaluate_model (fixpt_legacy_sfun_support);

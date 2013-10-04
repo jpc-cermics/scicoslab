@@ -147,7 +147,7 @@ msfcndemo_limintm = set_final_time (msfcndemo_limintm, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 msfcndemo_limintm = set_solver_parameters (msfcndemo_limintm, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 msfcndemo_limintm = set_model_workspace (msfcndemo_limintm, wks);
 
 msfcndemo_limintm = evaluate_model (msfcndemo_limintm);

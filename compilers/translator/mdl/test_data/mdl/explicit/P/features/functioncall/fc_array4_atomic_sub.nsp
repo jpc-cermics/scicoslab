@@ -796,7 +796,7 @@ fc_array4_atomic_sub = set_final_time (fc_array4_atomic_sub, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 fc_array4_atomic_sub = set_solver_parameters (fc_array4_atomic_sub, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 fc_array4_atomic_sub = set_model_workspace (fc_array4_atomic_sub, wks);
 
 fc_array4_atomic_sub = evaluate_model (fc_array4_atomic_sub);

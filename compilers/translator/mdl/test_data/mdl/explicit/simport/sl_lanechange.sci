@@ -288,7 +288,7 @@ sl_lanechange = set_final_time (sl_lanechange, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 sl_lanechange = set_solver_parameters (sl_lanechange, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 sl_lanechange = set_model_workspace (sl_lanechange, wks);
 
 sl_lanechange = evaluate_model (sl_lanechange, %scicos_context);

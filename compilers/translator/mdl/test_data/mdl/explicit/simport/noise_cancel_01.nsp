@@ -1547,9 +1547,9 @@ noise_cancel_01 = subsystem_0 ();
 noise_cancel_01 = set_final_time (noise_cancel_01, "15");
 tol = [ "auto"; "1e-3"; "auto"; "15"; "0"; "VariableStepDiscrete"; "auto" ];
 noise_cancel_01 = set_solver_parameters (noise_cancel_01, tol);
+noise_cancel_01 = set_model_init_fcn (noise_cancel_01, "FrameSize = 16*1024;");
 wks = ...
-   ["_final_simulation_time = 15";
-    "FrameSize = 16 * 1024"];
+   [];
 noise_cancel_01 = set_model_workspace (noise_cancel_01, wks);
 
 noise_cancel_01 = evaluate_model (noise_cancel_01);

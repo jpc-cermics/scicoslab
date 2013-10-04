@@ -204,7 +204,7 @@ peob104 = set_final_time (peob104, "2.0");
 tol = [ "auto"; "1e-3"; "auto"; "2.0"; "0"; "ode45"; "auto" ];
 peob104 = set_solver_parameters (peob104, tol);
 wks = ...
-   ["_final_simulation_time = 2.0"];
+   [];
 peob104 = set_model_workspace (peob104, wks);
 
 peob104 = evaluate_model (peob104, %scicos_context);

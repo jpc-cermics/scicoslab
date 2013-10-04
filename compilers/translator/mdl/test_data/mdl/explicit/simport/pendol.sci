@@ -984,7 +984,7 @@ pendol = set_final_time (pendol, "2");
 tol = [ "1e-6"; "1e-3"; "auto"; "2"; "0"; "ode45"; "auto" ];
 pendol = set_solver_parameters (pendol, tol);
 wks = ...
-   ["_final_simulation_time = 2"];
+   [];
 pendol = set_model_workspace (pendol, wks);
 
 pendol = evaluate_model (pendol, %scicos_context);

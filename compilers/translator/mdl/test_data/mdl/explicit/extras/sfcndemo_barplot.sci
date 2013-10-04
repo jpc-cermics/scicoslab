@@ -331,7 +331,7 @@ sfcndemo_barplot = set_final_time (sfcndemo_barplot, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "VariableStepDiscrete"; "auto" ];
 sfcndemo_barplot = set_solver_parameters (sfcndemo_barplot, tol);
 wks = ...
-   ["_final_simulation_time = %inf"];
+   [];
 sfcndemo_barplot = set_model_workspace (sfcndemo_barplot, wks);
 
 sfcndemo_barplot = evaluate_model (sfcndemo_barplot, %scicos_context);

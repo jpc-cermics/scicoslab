@@ -153,7 +153,7 @@ logisticEqn = set_final_time (logisticEqn, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode45"; "auto" ];
 logisticEqn = set_solver_parameters (logisticEqn, tol);
 wks = ...
-   ["_final_simulation_time = 100"];
+   [];
 logisticEqn = set_model_workspace (logisticEqn, wks);
 
 logisticEqn = evaluate_model (logisticEqn, %scicos_context);

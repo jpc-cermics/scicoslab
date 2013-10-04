@@ -184,7 +184,7 @@ toInstrument = set_final_time (toInstrument, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 toInstrument = set_solver_parameters (toInstrument, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 toInstrument = set_model_workspace (toInstrument, wks);
 
 toInstrument = evaluate_model (toInstrument);

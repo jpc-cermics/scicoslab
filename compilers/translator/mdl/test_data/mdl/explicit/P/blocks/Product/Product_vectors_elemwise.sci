@@ -562,7 +562,7 @@ Product_vectors_elemwise = set_final_time (Product_vectors_elemwise, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode45"; "auto" ];
 Product_vectors_elemwise = set_solver_parameters (Product_vectors_elemwise, tol);
 wks = ...
-   ["_final_simulation_time = 1"];
+   [];
 Product_vectors_elemwise = set_model_workspace (Product_vectors_elemwise, wks);
 
 Product_vectors_elemwise = evaluate_model (Product_vectors_elemwise, %scicos_context);

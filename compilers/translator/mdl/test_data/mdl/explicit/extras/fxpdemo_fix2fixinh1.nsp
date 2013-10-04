@@ -325,7 +325,7 @@ fxpdemo_fix2fixinh1 = set_final_time (fxpdemo_fix2fixinh1, "0.9985");
 tol = [ "1e-6"; "1e-3"; "auto"; "0.9985"; "0"; "FixedStepDiscrete"; "auto" ];
 fxpdemo_fix2fixinh1 = set_solver_parameters (fxpdemo_fix2fixinh1, tol);
 wks = ...
-   ["_final_simulation_time = 0.9985"];
+   [];
 fxpdemo_fix2fixinh1 = set_model_workspace (fxpdemo_fix2fixinh1, wks);
 
 fxpdemo_fix2fixinh1 = evaluate_model (fxpdemo_fix2fixinh1);

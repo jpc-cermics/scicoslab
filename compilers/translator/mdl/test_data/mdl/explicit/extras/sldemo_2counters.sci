@@ -509,7 +509,7 @@ sldemo_2counters = set_final_time (sldemo_2counters, "2.0");
 tol = [ "1e-6"; "1e-3"; "auto"; "2.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_2counters = set_solver_parameters (sldemo_2counters, tol);
 wks = ...
-   ["_final_simulation_time = 2.0"];
+   [];
 sldemo_2counters = set_model_workspace (sldemo_2counters, wks);
 
 sldemo_2counters = evaluate_model (sldemo_2counters, %scicos_context);

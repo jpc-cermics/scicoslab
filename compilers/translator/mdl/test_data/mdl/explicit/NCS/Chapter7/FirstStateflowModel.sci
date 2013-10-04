@@ -198,7 +198,7 @@ FirstStateflowModel = set_final_time (FirstStateflowModel, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "VariableStepDiscrete"; "auto" ];
 FirstStateflowModel = set_solver_parameters (FirstStateflowModel, tol);
 wks = ...
-   ["_final_simulation_time = %inf"];
+   [];
 FirstStateflowModel = set_model_workspace (FirstStateflowModel, wks);
 
 FirstStateflowModel = evaluate_model (FirstStateflowModel, %scicos_context);

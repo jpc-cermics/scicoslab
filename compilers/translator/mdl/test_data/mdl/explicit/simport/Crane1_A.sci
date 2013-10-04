@@ -646,7 +646,7 @@ Crane1_A = set_final_time (Crane1_A, "100.0");
 tol = [ "auto"; "1e-3"; "auto"; "100.0"; "0"; "ode45"; "auto" ];
 Crane1_A = set_solver_parameters (Crane1_A, tol);
 wks = ...
-   ["_final_simulation_time = 100.0"];
+   [];
 Crane1_A = set_model_workspace (Crane1_A, wks);
 
 Crane1_A = evaluate_model (Crane1_A, %scicos_context);

@@ -293,7 +293,7 @@ augmented = set_final_time (augmented, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 augmented = set_solver_parameters (augmented, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 augmented = set_model_workspace (augmented, wks);
 
 augmented = evaluate_model (augmented, %scicos_context);

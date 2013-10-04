@@ -363,8 +363,7 @@ wks = ...
     " // Earth''s angular velocity of rotation about its axis (rad/sec)";
     "lambda = 49 / 180 * %pi; // latitude in (rad)";
     "TotalEnergy = 1 / 2 * (initial_xdot ^ 2 + initial_ydot ^ 2) + g * (L - sqrt( ...";
-    "                                                                    L ^ 2 - initial_x ^ 2 - initial_y ^ 2))";
-    "_final_simulation_time = 86400"];
+    "                                                                    L ^ 2 - initial_x ^ 2 - initial_y ^ 2))"];
 sldemo_solvers = set_model_workspace (sldemo_solvers, wks);
 
 sldemo_solvers = evaluate_model (sldemo_solvers);

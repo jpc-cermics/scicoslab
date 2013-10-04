@@ -167,7 +167,7 @@ sldemo_state_logging1 = set_final_time (sldemo_state_logging1, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode1"; "auto" ];
 sldemo_state_logging1 = set_solver_parameters (sldemo_state_logging1, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 sldemo_state_logging1 = set_model_workspace (sldemo_state_logging1, wks);
 
 sldemo_state_logging1 = evaluate_model (sldemo_state_logging1, %scicos_context);

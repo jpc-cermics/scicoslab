@@ -154,7 +154,7 @@ mid5_1a = set_final_time (mid5_1a, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 mid5_1a = set_solver_parameters (mid5_1a, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 mid5_1a = set_model_workspace (mid5_1a, wks);
 
 mid5_1a = evaluate_model (mid5_1a, %scicos_context);

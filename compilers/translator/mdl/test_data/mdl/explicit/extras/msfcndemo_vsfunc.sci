@@ -242,7 +242,7 @@ msfcndemo_vsfunc = set_final_time (msfcndemo_vsfunc, "50");
 tol = [ "auto"; "1e-3"; "auto"; "50"; "0"; "ode45"; "auto" ];
 msfcndemo_vsfunc = set_solver_parameters (msfcndemo_vsfunc, tol);
 wks = ...
-   ["_final_simulation_time = 50"];
+   [];
 msfcndemo_vsfunc = set_model_workspace (msfcndemo_vsfunc, wks);
 
 msfcndemo_vsfunc = evaluate_model (msfcndemo_vsfunc, %scicos_context);

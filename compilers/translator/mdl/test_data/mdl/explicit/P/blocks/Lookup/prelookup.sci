@@ -142,7 +142,7 @@ prelookup = set_final_time (prelookup, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 prelookup = set_solver_parameters (prelookup, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 prelookup = set_model_workspace (prelookup, wks);
 
 prelookup = evaluate_model (prelookup, %scicos_context);

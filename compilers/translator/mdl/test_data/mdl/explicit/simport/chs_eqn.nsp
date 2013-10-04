@@ -314,7 +314,7 @@ chs_eqn = set_final_time (chs_eqn, "1000");
 tol = [ "auto"; "1e-3"; "auto"; "1000"; "0"; "ode3"; "auto" ];
 chs_eqn = set_solver_parameters (chs_eqn, tol);
 wks = ...
-   ["_final_simulation_time = 1000"];
+   [];
 chs_eqn = set_model_workspace (chs_eqn, wks);
 
 chs_eqn = evaluate_model (chs_eqn);

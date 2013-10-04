@@ -495,7 +495,7 @@ furuta_pendulum = set_final_time (furuta_pendulum, "3 / fre");
 tol = [ "auto"; "1e-3"; "auto"; "3 / fre"; "0"; "ode45"; "0.01" ];
 furuta_pendulum = set_solver_parameters (furuta_pendulum, tol);
 wks = ...
-   ["_final_simulation_time = 3 / fre"];
+   [];
 furuta_pendulum = set_model_workspace (furuta_pendulum, wks);
 
 furuta_pendulum = evaluate_model (furuta_pendulum);

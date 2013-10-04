@@ -219,7 +219,7 @@ ode = set_final_time (ode, "5.0");
 tol = [ "auto"; "1e-3"; "auto"; "5.0"; "0"; "ode45"; "auto" ];
 ode = set_solver_parameters (ode, tol);
 wks = ...
-   ["_final_simulation_time = 5.0"];
+   [];
 ode = set_model_workspace (ode, wks);
 
 ode = evaluate_model (ode);

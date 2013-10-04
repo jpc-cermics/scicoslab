@@ -2013,7 +2013,7 @@ EngineOfL = set_final_time (EngineOfL, "10");
 tol = [ "1e-6"; "1e-3"; "auto"; "10"; "0"; "ode45"; "auto" ];
 EngineOfL = set_solver_parameters (EngineOfL, tol);
 wks = ...
-   ["_final_simulation_time = 10"];
+   [];
 EngineOfL = set_model_workspace (EngineOfL, wks);
 
 EngineOfL = evaluate_model (EngineOfL, %scicos_context);

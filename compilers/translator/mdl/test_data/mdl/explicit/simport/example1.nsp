@@ -116,7 +116,7 @@ Example1 = set_final_time (Example1, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 Example1 = set_solver_parameters (Example1, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 Example1 = set_model_workspace (Example1, wks);
 
 Example1 = evaluate_model (Example1);

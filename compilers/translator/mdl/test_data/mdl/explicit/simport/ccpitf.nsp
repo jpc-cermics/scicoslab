@@ -267,7 +267,7 @@ ccpitf = set_final_time (ccpitf, "10");
 tol = [ "1e-6"; "1e-3"; "auto"; "10"; "0"; "ode45"; "auto" ];
 ccpitf = set_solver_parameters (ccpitf, tol);
 wks = ...
-   ["_final_simulation_time = 10"];
+   [];
 ccpitf = set_model_workspace (ccpitf, wks);
 
 ccpitf = evaluate_model (ccpitf);

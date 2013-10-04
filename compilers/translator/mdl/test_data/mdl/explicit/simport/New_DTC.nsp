@@ -4132,7 +4132,7 @@ New_DTC = set_final_time (New_DTC, "0.15");
 tol = [ "auto"; "1e-3"; "auto"; "0.15"; "0"; "ode45"; "auto" ];
 New_DTC = set_solver_parameters (New_DTC, tol);
 wks = ...
-   ["_final_simulation_time = 0.15"];
+   [];
 New_DTC = set_model_workspace (New_DTC, wks);
 
 New_DTC = evaluate_model (New_DTC);

@@ -213,7 +213,7 @@ Project1_Nonlinearized = set_final_time (Project1_Nonlinearized, "6");
 tol = [ "auto"; "1e-3"; "auto"; "6"; "0"; "ode45"; "0.05" ];
 Project1_Nonlinearized = set_solver_parameters (Project1_Nonlinearized, tol);
 wks = ...
-   ["_final_simulation_time = 6"];
+   [];
 Project1_Nonlinearized = set_model_workspace (Project1_Nonlinearized, wks);
 
 Project1_Nonlinearized = evaluate_model (Project1_Nonlinearized, %scicos_context);

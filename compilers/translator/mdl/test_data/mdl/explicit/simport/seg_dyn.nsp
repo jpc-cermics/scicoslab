@@ -852,7 +852,7 @@ seg_dyn = set_final_time (seg_dyn, "50");
 tol = [ "auto"; "auto"; "auto"; "50"; "0"; "ode45"; "auto" ];
 seg_dyn = set_solver_parameters (seg_dyn, tol);
 wks = ...
-   ["_final_simulation_time = 50"];
+   [];
 seg_dyn = set_model_workspace (seg_dyn, wks);
 
 seg_dyn = evaluate_model (seg_dyn);

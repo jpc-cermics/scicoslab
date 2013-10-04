@@ -425,11 +425,9 @@ test0 = subsystem_0 ();
 test0 = set_final_time (test0, "1000");
 tol = [ "auto"; "1e-3"; "auto"; "1000"; "0"; "ode45"; "0.01" ];
 test0 = set_solver_parameters (test0, tol);
+test0 = set_model_preload_fcn (test0, "deltat1               = 0.01;\n\nomega              = 10;\nzeta                  = sqrt(2)/2;");
 wks = ...
-   ["_final_simulation_time = 1000";
-    "deltat1 = 0.01;";
-    "omega = 10;";
-    "zeta = sqrt(2) / 2"];
+   [];
 test0 = set_model_workspace (test0, wks);
 
 test0 = evaluate_model (test0, %scicos_context);

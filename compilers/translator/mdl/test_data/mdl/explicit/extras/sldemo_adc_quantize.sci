@@ -542,9 +542,9 @@ sldemo_adc_quantize = subsystem_0 ();
 sldemo_adc_quantize = set_final_time (sldemo_adc_quantize, "6000");
 tol = [ "auto"; "1e-3"; "auto"; "6000"; "0"; "VariableStepDiscrete"; "0.1" ];
 sldemo_adc_quantize = set_solver_parameters (sldemo_adc_quantize, tol);
+sldemo_adc_quantize = set_model_init_fcn (sldemo_adc_quantize, "\n");
 wks = ...
-   ["_final_simulation_time = 6000";
-    ];
+   [];
 sldemo_adc_quantize = set_model_workspace (sldemo_adc_quantize, wks);
 
 sldemo_adc_quantize = evaluate_model (sldemo_adc_quantize, %scicos_context);

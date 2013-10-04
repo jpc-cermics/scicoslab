@@ -162,7 +162,7 @@ sfcndemo_mixedmex = set_final_time (sfcndemo_mixedmex, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode5"; "auto" ];
 sfcndemo_mixedmex = set_solver_parameters (sfcndemo_mixedmex, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 sfcndemo_mixedmex = set_model_workspace (sfcndemo_mixedmex, wks);
 
 sfcndemo_mixedmex = evaluate_model (sfcndemo_mixedmex, %scicos_context);

@@ -900,7 +900,7 @@ Tank3_Model_OpenLoopTEST1 = set_final_time (Tank3_Model_OpenLoopTEST1, "1000");
 tol = [ "1e-6"; "1e-3"; "auto"; "1000"; "0"; "ode5"; "auto" ];
 Tank3_Model_OpenLoopTEST1 = set_solver_parameters (Tank3_Model_OpenLoopTEST1, tol);
 wks = ...
-   ["_final_simulation_time = 1000"];
+   [];
 Tank3_Model_OpenLoopTEST1 = set_model_workspace (Tank3_Model_OpenLoopTEST1, wks);
 
 Tank3_Model_OpenLoopTEST1 = evaluate_model (Tank3_Model_OpenLoopTEST1, %scicos_context);

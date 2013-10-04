@@ -8109,19 +8109,9 @@ timing_recovery_2Q = subsystem_0 ();
 timing_recovery_2Q = set_final_time (timing_recovery_2Q, ".1");
 tol = [ "auto"; "1e-3"; "auto"; ".1"; "0"; "FixedStepDiscrete"; "1 / (10 * D * Fsymbol)" ];
 timing_recovery_2Q = set_solver_parameters (timing_recovery_2Q, tol);
+timing_recovery_2Q = set_model_preload_fcn (timing_recovery_2Q, "Fsymbol=1e6;\nD=8;  % decimation / interpolation \nFdelay = 5;  % rrc filter delay\nAlpha = 0.25;  % excess BW\nrrc_coef=rcosine(1,D,''fir/sqrt'',Alpha,Fdelay);\nrrc_coef=rrc_coef/sum(rrc_coef);\nCarrier_Freq = 21.4e6;\nb3 = [1/6 -1/2  1/2 -1/6];\nb2 = [1/2 -1    1/2  0];\nb1 = [1/3  1/2 -1    1/6];\nb0 = [0    1    0    0];\n");
 wks = ...
-   ["_final_simulation_time = .1";
-    "Fsymbol = 1e6;";
-    "D = 8; // decimation / interpolation ";
-    "Fdelay = 5; // rrc filter delay";
-    "Alpha = 0.25; // excess BW";
-    "rrc_coef = rcosine(1, D, ''fir/sqrt'', Alpha, Fdelay);";
-    "rrc_coef = rrc_coef / sum(rrc_coef);";
-    "Carrier_Freq = 21.4e6;";
-    "b3 = [1 / 6,-1 / 2,1 / 2,-1 / 6];";
-    "b2 = [1 / 2,-1,1 / 2,0];";
-    "b1 = [1 / 3,1 / 2,-1,1 / 6];";
-    "b0 = [0,1,0,0];"];
+   [];
 timing_recovery_2Q = set_model_workspace (timing_recovery_2Q, wks);
 
 timing_recovery_2Q = evaluate_model (timing_recovery_2Q, %scicos_context);

@@ -718,7 +718,7 @@ pidtheta = set_final_time (pidtheta, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode4"; "auto" ];
 pidtheta = set_solver_parameters (pidtheta, tol);
 wks = ...
-   ["_final_simulation_time = %inf"];
+   [];
 pidtheta = set_model_workspace (pidtheta, wks);
 
 pidtheta = evaluate_model (pidtheta, %scicos_context);

@@ -118,7 +118,7 @@ dig_sig_playback = set_final_time (dig_sig_playback, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "VariableStepDiscrete"; "auto" ];
 dig_sig_playback = set_solver_parameters (dig_sig_playback, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 dig_sig_playback = set_model_workspace (dig_sig_playback, wks);
 
 dig_sig_playback = evaluate_model (dig_sig_playback, %scicos_context);

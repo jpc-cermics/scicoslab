@@ -599,7 +599,7 @@ sfcndemo_sfun_multirate = set_final_time (sfcndemo_sfun_multirate, "5");
 tol = [ "auto"; "1e-3"; "auto"; "5"; "0"; "FixedStepDiscrete"; "auto" ];
 sfcndemo_sfun_multirate = set_solver_parameters (sfcndemo_sfun_multirate, tol);
 wks = ...
-   ["_final_simulation_time = 5"];
+   [];
 sfcndemo_sfun_multirate = set_model_workspace (sfcndemo_sfun_multirate, wks);
 
 sfcndemo_sfun_multirate = evaluate_model (sfcndemo_sfun_multirate);

@@ -673,7 +673,7 @@ pendulum_without_control = set_final_time (pendulum_without_control, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode45"; "0.003" ];
 pendulum_without_control = set_solver_parameters (pendulum_without_control, tol);
 wks = ...
-   ["_final_simulation_time = 100"];
+   [];
 pendulum_without_control = set_model_workspace (pendulum_without_control, wks);
 
 pendulum_without_control = evaluate_model (pendulum_without_control);

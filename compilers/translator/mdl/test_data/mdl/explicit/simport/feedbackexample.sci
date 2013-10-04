@@ -222,7 +222,7 @@ feedbackexample = set_final_time (feedbackexample, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 feedbackexample = set_solver_parameters (feedbackexample, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 feedbackexample = set_model_workspace (feedbackexample, wks);
 
 feedbackexample = evaluate_model (feedbackexample, %scicos_context);

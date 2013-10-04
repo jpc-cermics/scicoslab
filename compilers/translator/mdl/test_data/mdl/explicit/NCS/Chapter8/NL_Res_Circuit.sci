@@ -1333,7 +1333,7 @@ NL_Res_Circuit = set_final_time (NL_Res_Circuit, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode23t"; "0.001" ];
 NL_Res_Circuit = set_solver_parameters (NL_Res_Circuit, tol);
 wks = ...
-   ["_final_simulation_time = 1"];
+   [];
 NL_Res_Circuit = set_model_workspace (NL_Res_Circuit, wks);
 
 NL_Res_Circuit = evaluate_model (NL_Res_Circuit, %scicos_context);

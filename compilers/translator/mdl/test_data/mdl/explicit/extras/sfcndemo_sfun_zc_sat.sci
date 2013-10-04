@@ -199,7 +199,7 @@ sfcndemo_sfun_zc_sat = set_final_time (sfcndemo_sfun_zc_sat, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "VariableStepDiscrete"; "auto" ];
 sfcndemo_sfun_zc_sat = set_solver_parameters (sfcndemo_sfun_zc_sat, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 sfcndemo_sfun_zc_sat = set_model_workspace (sfcndemo_sfun_zc_sat, wks);
 
 sfcndemo_sfun_zc_sat = evaluate_model (sfcndemo_sfun_zc_sat, %scicos_context);

@@ -372,7 +372,7 @@ feedlin = set_final_time (feedlin, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 feedlin = set_solver_parameters (feedlin, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 feedlin = set_model_workspace (feedlin, wks);
 
 feedlin = evaluate_model (feedlin, %scicos_context);

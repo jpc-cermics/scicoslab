@@ -272,7 +272,7 @@ auto_tp1 = set_final_time (auto_tp1, "1000");
 tol = [ "auto"; "1e-3"; "auto"; "1000"; "0"; "ode45"; "auto" ];
 auto_tp1 = set_solver_parameters (auto_tp1, tol);
 wks = ...
-   ["_final_simulation_time = 1000"];
+   [];
 auto_tp1 = set_model_workspace (auto_tp1, wks);
 
 auto_tp1 = evaluate_model (auto_tp1);

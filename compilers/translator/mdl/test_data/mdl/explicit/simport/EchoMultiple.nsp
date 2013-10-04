@@ -174,7 +174,7 @@ EchoMultiple = set_final_time (EchoMultiple, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 EchoMultiple = set_solver_parameters (EchoMultiple, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 EchoMultiple = set_model_workspace (EchoMultiple, wks);
 
 EchoMultiple = evaluate_model (EchoMultiple);

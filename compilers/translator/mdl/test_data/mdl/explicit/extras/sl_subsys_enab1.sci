@@ -735,7 +735,7 @@ sl_subsys_enab1 = set_final_time (sl_subsys_enab1, "25");
 tol = [ "auto"; "1e-3"; "auto"; "25"; "0"; "FixedStepDiscrete"; "auto" ];
 sl_subsys_enab1 = set_solver_parameters (sl_subsys_enab1, tol);
 wks = ...
-   ["_final_simulation_time = 25"];
+   [];
 sl_subsys_enab1 = set_model_workspace (sl_subsys_enab1, wks);
 
 sl_subsys_enab1 = evaluate_model (sl_subsys_enab1, %scicos_context);

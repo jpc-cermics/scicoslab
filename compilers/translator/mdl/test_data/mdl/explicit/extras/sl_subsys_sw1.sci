@@ -1214,7 +1214,7 @@ sl_subsys_sw1 = set_final_time (sl_subsys_sw1, "500");
 tol = [ "auto"; "1e-3"; "auto"; "500"; "0"; "FixedStepDiscrete"; "auto" ];
 sl_subsys_sw1 = set_solver_parameters (sl_subsys_sw1, tol);
 wks = ...
-   ["_final_simulation_time = 500"];
+   [];
 sl_subsys_sw1 = set_model_workspace (sl_subsys_sw1, wks);
 
 sl_subsys_sw1 = evaluate_model (sl_subsys_sw1, %scicos_context);

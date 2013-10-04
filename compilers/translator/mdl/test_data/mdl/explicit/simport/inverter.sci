@@ -1983,7 +1983,7 @@ pwm_inverter3 = set_final_time (pwm_inverter3, "0.12");
 tol = [ "auto"; "1e-3"; "auto"; "0.12"; "0"; "ode5"; "auto" ];
 pwm_inverter3 = set_solver_parameters (pwm_inverter3, tol);
 wks = ...
-   ["_final_simulation_time = 0.12"];
+   [];
 pwm_inverter3 = set_model_workspace (pwm_inverter3, wks);
 
 pwm_inverter3 = evaluate_model (pwm_inverter3, %scicos_context);

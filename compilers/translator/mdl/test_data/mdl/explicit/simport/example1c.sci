@@ -361,7 +361,7 @@ example1c = set_final_time (example1c, "6");
 tol = [ "auto"; "1e-6"; "auto"; "6"; "0"; "ode45"; "0.001" ];
 example1c = set_solver_parameters (example1c, tol);
 wks = ...
-   ["_final_simulation_time = 6"];
+   [];
 example1c = set_model_workspace (example1c, wks);
 
 example1c = evaluate_model (example1c, %scicos_context);

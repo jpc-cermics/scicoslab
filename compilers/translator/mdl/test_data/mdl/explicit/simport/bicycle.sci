@@ -299,7 +299,7 @@ bicycle = set_final_time (bicycle, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode5"; "auto" ];
 bicycle = set_solver_parameters (bicycle, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 bicycle = set_model_workspace (bicycle, wks);
 
 bicycle = evaluate_model (bicycle, %scicos_context);

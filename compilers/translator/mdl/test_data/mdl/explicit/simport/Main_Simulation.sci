@@ -872,7 +872,7 @@ Main_Simulation = set_final_time (Main_Simulation, "2");
 tol = [ "auto"; "1e-3"; "auto"; "2"; "0"; "ode45"; "auto" ];
 Main_Simulation = set_solver_parameters (Main_Simulation, tol);
 wks = ...
-   ["_final_simulation_time = 2"];
+   [];
 Main_Simulation = set_model_workspace (Main_Simulation, wks);
 
 Main_Simulation = evaluate_model (Main_Simulation, %scicos_context);

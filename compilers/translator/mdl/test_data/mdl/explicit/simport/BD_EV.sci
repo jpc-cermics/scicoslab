@@ -1128,7 +1128,7 @@ BD_EV = set_final_time (BD_EV, "max(cyc_mph(:, 1))");
 tol = [ "1e-3"; "1e-3"; "auto"; "max(cyc_mph(:, 1))"; "0"; "ode1"; "1" ];
 BD_EV = set_solver_parameters (BD_EV, tol);
 wks = ...
-   ["_final_simulation_time = max(cyc_mph(:, 1))"];
+   [];
 BD_EV = set_model_workspace (BD_EV, wks);
 
 BD_EV = evaluate_model (BD_EV, %scicos_context);

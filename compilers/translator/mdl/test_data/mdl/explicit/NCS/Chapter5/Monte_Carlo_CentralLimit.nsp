@@ -521,10 +521,10 @@ Monte_Carlo_CentralLimit = subsystem_0 ();
 Monte_Carlo_CentralLimit = set_final_time (Monte_Carlo_CentralLimit, "n");
 tol = [ "auto"; "1e-3"; "auto"; "n"; "0"; "FixedStepDiscrete"; "auto" ];
 Monte_Carlo_CentralLimit = set_solver_parameters (Monte_Carlo_CentralLimit, tol);
+Monte_Carlo_CentralLimit = set_model_preload_fcn (Monte_Carlo_CentralLimit, "n = 5000;;\n\n");
+Monte_Carlo_CentralLimit = set_model_init_fcn (Monte_Carlo_CentralLimit, "SumofUniforms = [(0:n)'' sum(2*(rand(n+1,n/2)-0.5),2)];");
 wks = ...
-   ["_final_simulation_time = n";
-    "n = 5000;";
-    "SumofUniforms = [(0: n)'',sum(2 * (rand(n + 1, n / 2) - 0.5), 2)]"];
+   [];
 Monte_Carlo_CentralLimit = set_model_workspace (Monte_Carlo_CentralLimit, wks);
 
 Monte_Carlo_CentralLimit = evaluate_model (Monte_Carlo_CentralLimit);

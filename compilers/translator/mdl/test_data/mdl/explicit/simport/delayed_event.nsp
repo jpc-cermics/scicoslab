@@ -1247,7 +1247,7 @@ delayed_event = set_final_time (delayed_event, ".3");
 tol = [ "auto"; "1e-3"; "auto"; ".3"; "0"; "VariableStepDiscrete"; ".1" ];
 delayed_event = set_solver_parameters (delayed_event, tol);
 wks = ...
-   ["_final_simulation_time = .3"];
+   [];
 delayed_event = set_model_workspace (delayed_event, wks);
 
 delayed_event = evaluate_model (delayed_event);

@@ -109,7 +109,7 @@ lookup = set_final_time (lookup, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode3"; "auto" ];
 lookup = set_solver_parameters (lookup, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 lookup = set_model_workspace (lookup, wks);
 
 lookup = evaluate_model (lookup);

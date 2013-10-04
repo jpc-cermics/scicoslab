@@ -1285,7 +1285,7 @@ diagrama3 = set_final_time (diagrama3, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "ode23t"; "auto" ];
 diagrama3 = set_solver_parameters (diagrama3, tol);
 wks = ...
-   ["_final_simulation_time = 20"];
+   [];
 diagrama3 = set_model_workspace (diagrama3, wks);
 
 diagrama3 = evaluate_model (diagrama3, %scicos_context);

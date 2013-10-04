@@ -561,10 +561,9 @@ thermo_table = subsystem_0 ();
 thermo_table = set_final_time (thermo_table, "2 * 24 * 60 * 60");
 tol = [ "1e-6"; "1e-3"; "auto"; "2 * 24 * 60 * 60"; "0"; "ode45"; "auto" ];
 thermo_table = set_solver_parameters (thermo_table, tol);
+thermo_table = set_model_preload_fcn (thermo_table, "thermdat\ntime=[0:.25:48]*3600;");
 wks = ...
-   ["_final_simulation_time = 2 * 24 * 60 * 60";
-    "thermdat";
-    "time = [0: .25: 48] * 3600"];
+   [];
 thermo_table = set_model_workspace (thermo_table, wks);
 
 thermo_table = evaluate_model (thermo_table);

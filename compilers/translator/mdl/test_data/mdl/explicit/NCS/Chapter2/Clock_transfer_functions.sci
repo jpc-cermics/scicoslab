@@ -230,7 +230,7 @@ Clock_transfer_functions = set_final_time (Clock_transfer_functions, "1000");
 tol = [ "auto"; "1e-4"; "auto"; "1000"; "0"; "ode3"; "auto" ];
 Clock_transfer_functions = set_solver_parameters (Clock_transfer_functions, tol);
 wks = ...
-   ["_final_simulation_time = 1000"];
+   [];
 Clock_transfer_functions = set_model_workspace (Clock_transfer_functions, wks);
 
 Clock_transfer_functions = evaluate_model (Clock_transfer_functions, %scicos_context);

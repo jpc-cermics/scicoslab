@@ -342,7 +342,7 @@ dataStore_system = set_final_time (dataStore_system, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 dataStore_system = set_solver_parameters (dataStore_system, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 dataStore_system = set_model_workspace (dataStore_system, wks);
 
 dataStore_system = evaluate_model (dataStore_system);

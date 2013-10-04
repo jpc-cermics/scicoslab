@@ -168,7 +168,7 @@ Gain_uKm_rowmatrix = set_final_time (Gain_uKm_rowmatrix, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode45"; "auto" ];
 Gain_uKm_rowmatrix = set_solver_parameters (Gain_uKm_rowmatrix, tol);
 wks = ...
-   ["_final_simulation_time = 1"];
+   [];
 Gain_uKm_rowmatrix = set_model_workspace (Gain_uKm_rowmatrix, wks);
 
 Gain_uKm_rowmatrix = evaluate_model (Gain_uKm_rowmatrix);

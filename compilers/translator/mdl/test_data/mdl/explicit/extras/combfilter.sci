@@ -898,7 +898,7 @@ combfilter = set_final_time (combfilter, "4");
 tol = [ "auto"; "1e-3"; "auto"; "4"; "0"; "FixedStepDiscrete"; "auto" ];
 combfilter = set_solver_parameters (combfilter, tol);
 wks = ...
-   ["_final_simulation_time = 4"];
+   [];
 combfilter = set_model_workspace (combfilter, wks);
 
 combfilter = evaluate_model (combfilter, %scicos_context);

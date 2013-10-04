@@ -8398,7 +8398,7 @@ fixpt_lib_4 = set_final_time (fixpt_lib_4, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 fixpt_lib_4 = set_solver_parameters (fixpt_lib_4, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 fixpt_lib_4 = set_model_workspace (fixpt_lib_4, wks);
 
 fixpt_lib_4 = evaluate_model (fixpt_lib_4, %scicos_context);

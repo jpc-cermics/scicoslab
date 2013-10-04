@@ -225,7 +225,7 @@ Gain_Kum_matrix = set_final_time (Gain_Kum_matrix, "2");
 tol = [ "auto"; "1e-3"; "auto"; "2"; "0"; "FixedStepDiscrete"; "auto" ];
 Gain_Kum_matrix = set_solver_parameters (Gain_Kum_matrix, tol);
 wks = ...
-   ["_final_simulation_time = 2"];
+   [];
 Gain_Kum_matrix = set_model_workspace (Gain_Kum_matrix, wks);
 
 Gain_Kum_matrix = evaluate_model (Gain_Kum_matrix);

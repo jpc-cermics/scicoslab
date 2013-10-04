@@ -259,7 +259,7 @@ msfcndemo_timestwo = set_final_time (msfcndemo_timestwo, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 msfcndemo_timestwo = set_solver_parameters (msfcndemo_timestwo, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 msfcndemo_timestwo = set_model_workspace (msfcndemo_timestwo, wks);
 
 msfcndemo_timestwo = evaluate_model (msfcndemo_timestwo, %scicos_context);

@@ -167,12 +167,9 @@ Spring_Mass2 = subsystem_0 ();
 Spring_Mass2 = set_final_time (Spring_Mass2, "30");
 tol = [ "auto"; "1e-3"; "auto"; "30"; "0"; "ode45"; "0.1" ];
 Spring_Mass2 = set_solver_parameters (Spring_Mass2, tol);
+Spring_Mass2 = set_model_preload_fcn (Spring_Mass2, "omegan = 1;\nzeta = 0.1;\nM = 1;\ng = 32.2;");
 wks = ...
-   ["_final_simulation_time = 30";
-    "omegan = 1;";
-    "zeta = 0.1;";
-    "M = 1;";
-    "g = 32.2"];
+   [];
 Spring_Mass2 = set_model_workspace (Spring_Mass2, wks);
 
 Spring_Mass2 = evaluate_model (Spring_Mass2, %scicos_context);

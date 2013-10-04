@@ -9001,7 +9001,7 @@ MarkIIIRevF = set_final_time (MarkIIIRevF, ".1");
 tol = [ "auto"; "1e-3"; "auto"; ".1"; "0"; "ode4"; "0.001" ];
 MarkIIIRevF = set_solver_parameters (MarkIIIRevF, tol);
 wks = ...
-   ["_final_simulation_time = .1"];
+   [];
 MarkIIIRevF = set_model_workspace (MarkIIIRevF, wks);
 
 MarkIIIRevF = evaluate_model (MarkIIIRevF, %scicos_context);

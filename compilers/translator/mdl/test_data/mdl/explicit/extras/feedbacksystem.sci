@@ -246,7 +246,7 @@ feedbacksystem = set_final_time (feedbacksystem, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode5"; "auto" ];
 feedbacksystem = set_solver_parameters (feedbacksystem, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 feedbacksystem = set_model_workspace (feedbacksystem, wks);
 
 feedbacksystem = evaluate_model (feedbacksystem, %scicos_context);

@@ -163,7 +163,7 @@ sfcndemo_sfun_quantize = set_final_time (sfcndemo_sfun_quantize, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sfcndemo_sfun_quantize = set_solver_parameters (sfcndemo_sfun_quantize, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 sfcndemo_sfun_quantize = set_model_workspace (sfcndemo_sfun_quantize, wks);
 
 sfcndemo_sfun_quantize = evaluate_model (sfcndemo_sfun_quantize, %scicos_context);

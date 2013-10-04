@@ -268,7 +268,7 @@ Double_Enabling = set_final_time (Double_Enabling, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "FixedStepDiscrete"; "auto" ];
 Double_Enabling = set_solver_parameters (Double_Enabling, tol);
 wks = ...
-   ["_final_simulation_time = 10"];
+   [];
 Double_Enabling = set_model_workspace (Double_Enabling, wks);
 
 Double_Enabling = evaluate_model (Double_Enabling);

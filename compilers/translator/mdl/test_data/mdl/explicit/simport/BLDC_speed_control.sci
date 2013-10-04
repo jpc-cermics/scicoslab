@@ -3935,9 +3935,9 @@ BLDC_speed_control = subsystem_0 ();
 BLDC_speed_control = set_final_time (BLDC_speed_control, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode45"; "auto" ];
 BLDC_speed_control = set_solver_parameters (BLDC_speed_control, tol);
+BLDC_speed_control = set_model_init_fcn (BLDC_speed_control, "clc;");
 wks = ...
-   ["_final_simulation_time = 1";
-    "clc"];
+   [];
 BLDC_speed_control = set_model_workspace (BLDC_speed_control, wks);
 
 BLDC_speed_control = evaluate_model (BLDC_speed_control, %scicos_context);

@@ -493,10 +493,9 @@ mtlab_demo2 = subsystem_0 ();
 mtlab_demo2 = set_final_time (mtlab_demo2, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
 mtlab_demo2 = set_solver_parameters (mtlab_demo2, tol);
+mtlab_demo2 = set_model_init_fcn (mtlab_demo2, "t0=clock;\nT_draw = 0.1;");
 wks = ...
-   ["_final_simulation_time = %inf";
-    "t0 = clock;";
-    "T_draw = 0.1"];
+   [];
 mtlab_demo2 = set_model_workspace (mtlab_demo2, wks);
 
 mtlab_demo2 = evaluate_model (mtlab_demo2, %scicos_context);

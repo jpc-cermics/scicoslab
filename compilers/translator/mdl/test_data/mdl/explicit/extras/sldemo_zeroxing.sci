@@ -338,7 +338,7 @@ sldemo_zeroxing = set_final_time (sldemo_zeroxing, "10");
 tol = [ "1e-6"; "1e-3"; "auto"; "10"; "0"; "VariableStepDiscrete"; "auto" ];
 sldemo_zeroxing = set_solver_parameters (sldemo_zeroxing, tol);
 wks = ...
-   ["_final_simulation_time = 10"];
+   [];
 sldemo_zeroxing = set_model_workspace (sldemo_zeroxing, wks);
 
 sldemo_zeroxing = evaluate_model (sldemo_zeroxing, %scicos_context);

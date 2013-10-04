@@ -1585,7 +1585,7 @@ ofdm = set_final_time (ofdm, "2000 * 4e-6");
 tol = [ "auto"; "1e-3"; "auto"; "2000 * 4e-6"; "0"; "VariableStepDiscrete"; "auto" ];
 ofdm = set_solver_parameters (ofdm, tol);
 wks = ...
-   ["_final_simulation_time = 2000 * 4e-6"];
+   [];
 ofdm = set_model_workspace (ofdm, wks);
 
 ofdm = evaluate_model (ofdm, %scicos_context);

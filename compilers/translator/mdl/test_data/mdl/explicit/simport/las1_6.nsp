@@ -442,7 +442,7 @@ las1_6 = set_final_time (las1_6, "300");
 tol = [ "1e-3"; "1e-3"; "auto"; "300"; "0"; "VariableStepDiscrete"; "10" ];
 las1_6 = set_solver_parameters (las1_6, tol);
 wks = ...
-   ["_final_simulation_time = 300"];
+   [];
 las1_6 = set_model_workspace (las1_6, wks);
 
 las1_6 = evaluate_model (las1_6);

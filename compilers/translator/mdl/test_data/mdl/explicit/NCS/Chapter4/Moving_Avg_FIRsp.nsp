@@ -198,7 +198,7 @@ Moving_Avg_FIRsp = set_final_time (Moving_Avg_FIRsp, "500");
 tol = [ "auto"; "1e-3"; "auto"; "500"; "0"; "VariableStepDiscrete"; "auto" ];
 Moving_Avg_FIRsp = set_solver_parameters (Moving_Avg_FIRsp, tol);
 wks = ...
-   ["_final_simulation_time = 500"];
+   [];
 Moving_Avg_FIRsp = set_model_workspace (Moving_Avg_FIRsp, wks);
 
 Moving_Avg_FIRsp = evaluate_model (Moving_Avg_FIRsp);

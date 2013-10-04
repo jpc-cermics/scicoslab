@@ -158,7 +158,7 @@ sfcndemo_counter_cpp = set_final_time (sfcndemo_counter_cpp, "9.9");
 tol = [ "auto"; "1e-3"; "auto"; "9.9"; "0"; "FixedStepDiscrete"; "auto" ];
 sfcndemo_counter_cpp = set_solver_parameters (sfcndemo_counter_cpp, tol);
 wks = ...
-   ["_final_simulation_time = 9.9"];
+   [];
 sfcndemo_counter_cpp = set_model_workspace (sfcndemo_counter_cpp, wks);
 
 sfcndemo_counter_cpp = evaluate_model (sfcndemo_counter_cpp, %scicos_context);

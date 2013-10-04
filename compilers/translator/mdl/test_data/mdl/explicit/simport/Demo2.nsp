@@ -882,7 +882,7 @@ Demo2 = set_final_time (Demo2, "80");
 tol = [ "auto"; "1e-3"; "auto"; "80"; "0"; "ode45"; "auto" ];
 Demo2 = set_solver_parameters (Demo2, tol);
 wks = ...
-   ["_final_simulation_time = 80"];
+   [];
 Demo2 = set_model_workspace (Demo2, wks);
 
 Demo2 = evaluate_model (Demo2);

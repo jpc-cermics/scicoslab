@@ -4187,7 +4187,7 @@ Chaotic_synchronization_in_coupled_laser = set_final_time (Chaotic_synchronizati
 tol = [ "auto"; "1e-3"; "auto"; "1e-8"; "0"; "ode45"; "auto" ];
 Chaotic_synchronization_in_coupled_laser = set_solver_parameters (Chaotic_synchronization_in_coupled_laser, tol);
 wks = ...
-   ["_final_simulation_time = 1e-8"];
+   [];
 Chaotic_synchronization_in_coupled_laser = set_model_workspace (Chaotic_synchronization_in_coupled_laser, wks);
 
 Chaotic_synchronization_in_coupled_laser = evaluate_model (Chaotic_synchronization_in_coupled_laser);

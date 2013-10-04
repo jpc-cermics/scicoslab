@@ -3284,7 +3284,7 @@ infusion_pump_v7 = set_final_time (infusion_pump_v7, "60");
 tol = [ "auto"; "1e-3"; "auto"; "60"; "0"; "ode45"; "auto" ];
 infusion_pump_v7 = set_solver_parameters (infusion_pump_v7, tol);
 wks = ...
-   ["_final_simulation_time = 60"];
+   [];
 infusion_pump_v7 = set_model_workspace (infusion_pump_v7, wks);
 
 infusion_pump_v7 = evaluate_model (infusion_pump_v7);

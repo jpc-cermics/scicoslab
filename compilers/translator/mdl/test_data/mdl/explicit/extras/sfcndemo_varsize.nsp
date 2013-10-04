@@ -859,7 +859,7 @@ sfcndemo_varsize = set_final_time (sfcndemo_varsize, "2.0");
 tol = [ "auto"; "1e-3"; "auto"; "2.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sfcndemo_varsize = set_solver_parameters (sfcndemo_varsize, tol);
 wks = ...
-   ["_final_simulation_time = 2.0"];
+   [];
 sfcndemo_varsize = set_model_workspace (sfcndemo_varsize, wks);
 
 sfcndemo_varsize = evaluate_model (sfcndemo_varsize);

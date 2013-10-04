@@ -187,7 +187,7 @@ ExampleFilter = set_final_time (ExampleFilter, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 ExampleFilter = set_solver_parameters (ExampleFilter, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 ExampleFilter = set_model_workspace (ExampleFilter, wks);
 
 ExampleFilter = evaluate_model (ExampleFilter);

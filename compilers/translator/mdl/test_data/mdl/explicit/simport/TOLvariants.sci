@@ -2432,7 +2432,7 @@ TOLvariants = set_final_time (TOLvariants, "2");
 tol = [ "auto"; "1e-3"; "auto"; "2"; "0"; "ode45"; "0.01" ];
 TOLvariants = set_solver_parameters (TOLvariants, tol);
 wks = ...
-   ["_final_simulation_time = 2"];
+   [];
 TOLvariants = set_model_workspace (TOLvariants, wks);
 
 TOLvariants = evaluate_model (TOLvariants, %scicos_context);

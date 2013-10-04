@@ -455,7 +455,7 @@ sldemo_bounce_two_integrators = set_final_time (sldemo_bounce_two_integrators, "
 tol = [ "1e-6"; "1e-3"; "auto"; "20"; "0"; "ode23"; "0.01" ];
 sldemo_bounce_two_integrators = set_solver_parameters (sldemo_bounce_two_integrators, tol);
 wks = ...
-   ["_final_simulation_time = 20"];
+   [];
 sldemo_bounce_two_integrators = set_model_workspace (sldemo_bounce_two_integrators, wks);
 
 sldemo_bounce_two_integrators = evaluate_model (sldemo_bounce_two_integrators, %scicos_context);

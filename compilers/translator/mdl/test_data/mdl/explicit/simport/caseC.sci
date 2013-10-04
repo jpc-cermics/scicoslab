@@ -489,8 +489,7 @@ caseC = set_final_time (caseC, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 caseC = set_solver_parameters (caseC, tol);
 wks = ...
-   ["_final_simulation_time = 10.0";
-    " //Define dynamics";
+   [" //Define dynamics";
     "A = [0.2,0;0.5,-0.2]; // open-loop A-matrix has poles in 0.2 and -0.2";
     "B = [-0.2;0];";
     "C = [1,0;-0.96,0.784];";

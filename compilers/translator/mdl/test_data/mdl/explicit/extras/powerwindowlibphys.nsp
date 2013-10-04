@@ -4456,7 +4456,7 @@ powerwindowlibphys = set_final_time (powerwindowlibphys, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 powerwindowlibphys = set_solver_parameters (powerwindowlibphys, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 powerwindowlibphys = set_model_workspace (powerwindowlibphys, wks);
 
 powerwindowlibphys = evaluate_model (powerwindowlibphys);

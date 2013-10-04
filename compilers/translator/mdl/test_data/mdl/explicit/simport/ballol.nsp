@@ -279,7 +279,7 @@ ballol = set_final_time (ballol, "10.0");
 tol = [ "1e-6"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 ballol = set_solver_parameters (ballol, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 ballol = set_model_workspace (ballol, wks);
 
 ballol = evaluate_model (ballol);

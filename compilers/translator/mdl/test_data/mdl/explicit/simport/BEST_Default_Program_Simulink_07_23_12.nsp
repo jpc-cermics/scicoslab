@@ -3419,10 +3419,10 @@ DefaultCode2012_Edit = subsystem_0 ();
 DefaultCode2012_Edit = set_final_time (DefaultCode2012_Edit, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode45"; "auto" ];
 DefaultCode2012_Edit = set_solver_parameters (DefaultCode2012_Edit, tol);
+DefaultCode2012_Edit = set_model_preload_fcn (DefaultCode2012_Edit, "create_sim_variant");
+DefaultCode2012_Edit = set_model_init_fcn (DefaultCode2012_Edit, "create_sim_variant");
 wks = ...
-   ["_final_simulation_time = %inf";
-    "create_sim_variant";
-    "create_sim_variant"];
+   [];
 DefaultCode2012_Edit = set_model_workspace (DefaultCode2012_Edit, wks);
 
 DefaultCode2012_Edit = evaluate_model (DefaultCode2012_Edit);

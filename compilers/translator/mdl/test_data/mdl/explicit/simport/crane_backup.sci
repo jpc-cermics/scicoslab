@@ -63626,7 +63626,7 @@ crane_backup = set_final_time (crane_backup, "Inf");
 tol = [ "auto"; "1e-3"; "auto"; "Inf"; "0"; "ode1"; "auto" ];
 crane_backup = set_solver_parameters (crane_backup, tol);
 wks = ...
-   ["_final_simulation_time = Inf"];
+   [];
 crane_backup = set_model_workspace (crane_backup, wks);
 
 crane_backup = evaluate_model (crane_backup, %scicos_context);

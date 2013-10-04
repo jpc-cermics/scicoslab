@@ -223,7 +223,7 @@ Gain_Ku_elemwise_scalar = set_final_time (Gain_Ku_elemwise_scalar, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode45"; "auto" ];
 Gain_Ku_elemwise_scalar = set_solver_parameters (Gain_Ku_elemwise_scalar, tol);
 wks = ...
-   ["_final_simulation_time = 1"];
+   [];
 Gain_Ku_elemwise_scalar = set_model_workspace (Gain_Ku_elemwise_scalar, wks);
 
 Gain_Ku_elemwise_scalar = evaluate_model (Gain_Ku_elemwise_scalar, %scicos_context);

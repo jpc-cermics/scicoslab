@@ -648,7 +648,7 @@ StimaParametriRobot_mdl = set_final_time (StimaParametriRobot_mdl, "Tf");
 tol = [ "auto"; "1e-3"; "auto"; "Tf"; "0"; "ode3"; "auto" ];
 StimaParametriRobot_mdl = set_solver_parameters (StimaParametriRobot_mdl, tol);
 wks = ...
-   ["_final_simulation_time = Tf"];
+   [];
 StimaParametriRobot_mdl = set_model_workspace (StimaParametriRobot_mdl, wks);
 
 StimaParametriRobot_mdl = evaluate_model (StimaParametriRobot_mdl, %scicos_context);

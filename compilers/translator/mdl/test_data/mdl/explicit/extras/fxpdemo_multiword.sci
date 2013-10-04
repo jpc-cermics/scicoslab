@@ -254,7 +254,7 @@ fxpdemo_multiword = set_final_time (fxpdemo_multiword, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
 fxpdemo_multiword = set_solver_parameters (fxpdemo_multiword, tol);
 wks = ...
-   ["_final_simulation_time = 1"];
+   [];
 fxpdemo_multiword = set_model_workspace (fxpdemo_multiword, wks);
 
 fxpdemo_multiword = evaluate_model (fxpdemo_multiword, %scicos_context);

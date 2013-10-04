@@ -215,7 +215,7 @@ ForSystem_reset_states = set_final_time (ForSystem_reset_states, "2");
 tol = [ "auto"; "1e-3"; "auto"; "2"; "0"; "FixedStepDiscrete"; "auto" ];
 ForSystem_reset_states = set_solver_parameters (ForSystem_reset_states, tol);
 wks = ...
-   ["_final_simulation_time = 2"];
+   [];
 ForSystem_reset_states = set_model_workspace (ForSystem_reset_states, wks);
 
 ForSystem_reset_states = evaluate_model (ForSystem_reset_states, %scicos_context);

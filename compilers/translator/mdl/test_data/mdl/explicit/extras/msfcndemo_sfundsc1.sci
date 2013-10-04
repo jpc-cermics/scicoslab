@@ -183,7 +183,7 @@ msfcndemo_sfundsc1 = set_final_time (msfcndemo_sfundsc1, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode23"; "auto" ];
 msfcndemo_sfundsc1 = set_solver_parameters (msfcndemo_sfundsc1, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 msfcndemo_sfundsc1 = set_model_workspace (msfcndemo_sfundsc1, wks);
 
 msfcndemo_sfundsc1 = evaluate_model (msfcndemo_sfundsc1, %scicos_context);

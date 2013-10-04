@@ -569,7 +569,7 @@ rtwShell = set_final_time (rtwShell, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode4"; "auto" ];
 rtwShell = set_solver_parameters (rtwShell, tol);
 wks = ...
-   ["_final_simulation_time = 10"];
+   [];
 rtwShell = set_model_workspace (rtwShell, wks);
 
 rtwShell = evaluate_model (rtwShell);

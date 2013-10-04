@@ -2121,7 +2121,7 @@ BD_PAR_AUTO = set_final_time (BD_PAR_AUTO, "max(cyc_mph(:, 1))");
 tol = [ "1e-3"; "1e-3"; "auto"; "max(cyc_mph(:, 1))"; "0"; "ode1"; "1" ];
 BD_PAR_AUTO = set_solver_parameters (BD_PAR_AUTO, tol);
 wks = ...
-   ["_final_simulation_time = max(cyc_mph(:, 1))"];
+   [];
 BD_PAR_AUTO = set_model_workspace (BD_PAR_AUTO, wks);
 
 BD_PAR_AUTO = evaluate_model (BD_PAR_AUTO, %scicos_context);

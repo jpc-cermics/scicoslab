@@ -1024,7 +1024,7 @@ faves = set_final_time (faves, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode45"; "auto" ];
 faves = set_solver_parameters (faves, tol);
 wks = ...
-   ["_final_simulation_time = %inf"];
+   [];
 faves = set_model_workspace (faves, wks);
 
 faves = evaluate_model (faves, %scicos_context);

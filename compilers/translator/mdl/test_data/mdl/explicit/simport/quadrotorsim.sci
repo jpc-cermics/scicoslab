@@ -12662,7 +12662,7 @@ quadrotorsim = set_final_time (quadrotorsim, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode45"; "auto" ];
 quadrotorsim = set_solver_parameters (quadrotorsim, tol);
 wks = ...
-   ["_final_simulation_time = 10"];
+   [];
 quadrotorsim = set_model_workspace (quadrotorsim, wks);
 
 quadrotorsim = evaluate_model (quadrotorsim, %scicos_context);

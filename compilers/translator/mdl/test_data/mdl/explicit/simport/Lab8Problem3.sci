@@ -265,7 +265,7 @@ YuxiaoQianProblem3 = set_final_time (YuxiaoQianProblem3, "4");
 tol = [ "auto"; "1e-9"; "auto"; "4"; "0"; "ode45"; "auto" ];
 YuxiaoQianProblem3 = set_solver_parameters (YuxiaoQianProblem3, tol);
 wks = ...
-   ["_final_simulation_time = 4"];
+   [];
 YuxiaoQianProblem3 = set_model_workspace (YuxiaoQianProblem3, wks);
 
 YuxiaoQianProblem3 = evaluate_model (YuxiaoQianProblem3, %scicos_context);

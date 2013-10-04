@@ -157,7 +157,7 @@ orocostest = set_final_time (orocostest, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode3"; "auto" ];
 orocostest = set_solver_parameters (orocostest, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 orocostest = set_model_workspace (orocostest, wks);
 
 orocostest = evaluate_model (orocostest, %scicos_context);

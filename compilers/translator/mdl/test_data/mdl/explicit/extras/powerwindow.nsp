@@ -850,7 +850,7 @@ powerwindow = set_final_time (powerwindow, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
 powerwindow = set_solver_parameters (powerwindow, tol);
 wks = ...
-   ["_final_simulation_time = %inf"];
+   [];
 powerwindow = set_model_workspace (powerwindow, wks);
 
 powerwindow = evaluate_model (powerwindow);

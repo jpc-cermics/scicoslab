@@ -2085,14 +2085,9 @@ sldemo_variant_subsystems_enum = subsystem_0 ();
 sldemo_variant_subsystems_enum = set_final_time (sldemo_variant_subsystems_enum, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_variant_subsystems_enum = set_solver_parameters (sldemo_variant_subsystems_enum, tol);
+sldemo_variant_subsystems_enum = set_model_preload_fcn (sldemo_variant_subsystems_enum, "VSSE_NONLINEAR_CONTROLLER=Simulink.Variant(''VSSE_MODE==sldemo_vss_CONTROLLER_TYPE.NONLINEAR'')\nVSSE_SECOND_ORDER_CONTROLLER=Simulink.Variant(''VSSE_MODE==sldemo_vss_CONTROLLER_TYPE.SECOND_ORDER'')\n\nVSSE_MODE=sldemo_vss_CONTROLLER_TYPE.SECOND_ORDER\n\nVSSE_PROTOTYPE = Simulink.Variant(''VSSE_CURRENT_BUILD==sldemo_vss_BUILD_TYPE.PROTOTYPE'')\nVSSE_PRODUCTION = Simulink.Variant(''VSSE_CURRENT_BUILD==sldemo_vss_BUILD_TYPE.PRODUCTION'')\n\nVSSE_CURRENT_BUILD=sldemo_vss_BUILD_TYPE.PRODUCTION\n");
 wks = ...
-   ["_final_simulation_time = 10.0";
-    "VSSE_NONLINEAR_CONTROLLER = Simulink.Variant(''VSSE_MODE==sldemo_vss_CONTROLLER_TYPE.NONLINEAR'')";
-    "VSSE_SECOND_ORDER_CONTROLLER = Simulink.Variant(''VSSE_MODE==sldemo_vss_CONTROLLER_TYPE.SECOND_ORDER'')";
-    "VSSE_MODE = sldemo_vss_CONTROLLER_TYPE.SECOND_ORDER";
-    "VSSE_PROTOTYPE = Simulink.Variant(''VSSE_CURRENT_BUILD==sldemo_vss_BUILD_TYPE.PROTOTYPE'')";
-    "VSSE_PRODUCTION = Simulink.Variant(''VSSE_CURRENT_BUILD==sldemo_vss_BUILD_TYPE.PRODUCTION'')";
-    "VSSE_CURRENT_BUILD = sldemo_vss_BUILD_TYPE.PRODUCTION"];
+   [];
 sldemo_variant_subsystems_enum = set_model_workspace (sldemo_variant_subsystems_enum, wks);
 
 sldemo_variant_subsystems_enum = evaluate_model (sldemo_variant_subsystems_enum, %scicos_context);

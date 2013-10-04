@@ -21490,7 +21490,7 @@ findpulse_reva = set_final_time (findpulse_reva, "20000");
 tol = [ "auto"; "1e-3"; "auto"; "20000"; "0"; "ode45"; "auto" ];
 findpulse_reva = set_solver_parameters (findpulse_reva, tol);
 wks = ...
-   ["_final_simulation_time = 20000"];
+   [];
 findpulse_reva = set_model_workspace (findpulse_reva, wks);
 
 findpulse_reva = evaluate_model (findpulse_reva);

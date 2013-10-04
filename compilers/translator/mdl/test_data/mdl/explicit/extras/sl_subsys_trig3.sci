@@ -407,7 +407,7 @@ sl_subsys_trig3 = set_final_time (sl_subsys_trig3, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sl_subsys_trig3 = set_solver_parameters (sl_subsys_trig3, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 sl_subsys_trig3 = set_model_workspace (sl_subsys_trig3, wks);
 
 sl_subsys_trig3 = evaluate_model (sl_subsys_trig3, %scicos_context);

@@ -543,7 +543,7 @@ BoucWen_simulink = set_final_time (BoucWen_simulink, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "FixedStepDiscrete"; ".01" ];
 BoucWen_simulink = set_solver_parameters (BoucWen_simulink, tol);
 wks = ...
-   ["_final_simulation_time = 10"];
+   [];
 BoucWen_simulink = set_model_workspace (BoucWen_simulink, wks);
 
 BoucWen_simulink = evaluate_model (BoucWen_simulink);

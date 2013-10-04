@@ -161,7 +161,7 @@ slAccelDemoWhyRebuild = set_final_time (slAccelDemoWhyRebuild, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode1"; "auto" ];
 slAccelDemoWhyRebuild = set_solver_parameters (slAccelDemoWhyRebuild, tol);
 wks = ...
-   ["_final_simulation_time = 1"];
+   [];
 slAccelDemoWhyRebuild = set_model_workspace (slAccelDemoWhyRebuild, wks);
 
 slAccelDemoWhyRebuild = evaluate_model (slAccelDemoWhyRebuild);

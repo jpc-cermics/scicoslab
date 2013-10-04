@@ -825,7 +825,7 @@ Lateral_Directional = set_final_time (Lateral_Directional, "sim_time");
 tol = [ "auto"; "1e-3"; "auto"; "sim_time"; "0"; "ode45"; "0.1" ];
 Lateral_Directional = set_solver_parameters (Lateral_Directional, tol);
 wks = ...
-   ["_final_simulation_time = sim_time"];
+   [];
 Lateral_Directional = set_model_workspace (Lateral_Directional, wks);
 
 Lateral_Directional = evaluate_model (Lateral_Directional, %scicos_context);

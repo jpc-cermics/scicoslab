@@ -2556,7 +2556,7 @@ ADC_sl_doors = set_final_time (ADC_sl_doors, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 ADC_sl_doors = set_solver_parameters (ADC_sl_doors, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 ADC_sl_doors = set_model_workspace (ADC_sl_doors, wks);
 
 ADC_sl_doors = evaluate_model (ADC_sl_doors);

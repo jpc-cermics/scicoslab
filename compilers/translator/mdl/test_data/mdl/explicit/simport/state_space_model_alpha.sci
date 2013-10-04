@@ -363,7 +363,7 @@ state_space_model_alpha = set_final_time (state_space_model_alpha, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode45"; "auto" ];
 state_space_model_alpha = set_solver_parameters (state_space_model_alpha, tol);
 wks = ...
-   ["_final_simulation_time = 10"];
+   [];
 state_space_model_alpha = set_model_workspace (state_space_model_alpha, wks);
 
 state_space_model_alpha = evaluate_model (state_space_model_alpha, %scicos_context);

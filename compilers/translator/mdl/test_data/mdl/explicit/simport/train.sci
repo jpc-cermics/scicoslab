@@ -479,7 +479,7 @@ train = set_final_time (train, "1000");
 tol = [ "1e-6"; "1e-3"; "auto"; "1000"; "0"; "ode45"; "auto" ];
 train = set_solver_parameters (train, tol);
 wks = ...
-   ["_final_simulation_time = 1000"];
+   [];
 train = set_model_workspace (train, wks);
 
 train = evaluate_model (train, %scicos_context);

@@ -752,7 +752,7 @@ sl_subsys_fcncall5 = set_final_time (sl_subsys_fcncall5, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sl_subsys_fcncall5 = set_solver_parameters (sl_subsys_fcncall5, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 sl_subsys_fcncall5 = set_model_workspace (sl_subsys_fcncall5, wks);
 
 sl_subsys_fcncall5 = evaluate_model (sl_subsys_fcncall5, %scicos_context);

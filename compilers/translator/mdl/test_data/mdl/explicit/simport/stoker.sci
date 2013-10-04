@@ -8325,7 +8325,7 @@ stoker = set_final_time (stoker, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode4"; "auto" ];
 stoker = set_solver_parameters (stoker, tol);
 wks = ...
-   ["_final_simulation_time = %inf"];
+   [];
 stoker = set_model_workspace (stoker, wks);
 
 stoker = evaluate_model (stoker, %scicos_context);

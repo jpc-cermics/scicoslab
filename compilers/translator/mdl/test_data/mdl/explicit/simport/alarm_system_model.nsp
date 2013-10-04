@@ -2398,7 +2398,7 @@ alarm_system_model = set_final_time (alarm_system_model, "71");
 tol = [ "auto"; "1e-3"; "auto"; "71"; "0"; "FixedStepDiscrete"; "auto" ];
 alarm_system_model = set_solver_parameters (alarm_system_model, tol);
 wks = ...
-   ["_final_simulation_time = 71"];
+   [];
 alarm_system_model = set_model_workspace (alarm_system_model, wks);
 
 alarm_system_model = evaluate_model (alarm_system_model);

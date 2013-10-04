@@ -12927,10 +12927,9 @@ tcs1_12_12_07_compare = subsystem_0 ();
 tcs1_12_12_07_compare = set_final_time (tcs1_12_12_07_compare, "5");
 tol = [ "auto"; "1e-3"; "auto"; "5"; "0"; "ode45"; "auto" ];
 tcs1_12_12_07_compare = set_solver_parameters (tcs1_12_12_07_compare, tol);
+tcs1_12_12_07_compare = set_model_preload_fcn (tcs1_12_12_07_compare, "mechblockvars");
 wks = ...
-   ["_final_simulation_time = 5";
-    "mechblockvars";
-    " // DOF_3.m";
+   [" // DOF_3.m";
     "k01 = 4561000000";
     "b01 = 35929000";
     "m1 = 24743000";

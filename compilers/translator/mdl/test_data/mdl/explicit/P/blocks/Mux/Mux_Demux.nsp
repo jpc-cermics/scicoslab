@@ -182,7 +182,7 @@ Mux_Demux = set_final_time (Mux_Demux, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 Mux_Demux = set_solver_parameters (Mux_Demux, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 Mux_Demux = set_model_workspace (Mux_Demux, wks);
 
 Mux_Demux = evaluate_model (Mux_Demux);

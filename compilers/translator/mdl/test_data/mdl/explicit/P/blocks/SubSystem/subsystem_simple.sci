@@ -154,7 +154,7 @@ subsystem_simple = set_final_time (subsystem_simple, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 subsystem_simple = set_solver_parameters (subsystem_simple, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 subsystem_simple = set_model_workspace (subsystem_simple, wks);
 
 subsystem_simple = evaluate_model (subsystem_simple, %scicos_context);

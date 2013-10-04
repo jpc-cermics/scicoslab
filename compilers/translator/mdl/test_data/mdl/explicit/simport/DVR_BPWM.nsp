@@ -6882,7 +6882,7 @@ bpwidvstiipr = set_final_time (bpwidvstiipr, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode45"; "auto" ];
 bpwidvstiipr = set_solver_parameters (bpwidvstiipr, tol);
 wks = ...
-   ["_final_simulation_time = 1"];
+   [];
 bpwidvstiipr = set_model_workspace (bpwidvstiipr, wks);
 
 bpwidvstiipr = evaluate_model (bpwidvstiipr);

@@ -77,7 +77,7 @@ sfcndemo_vdpmex = set_final_time (sfcndemo_vdpmex, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode5"; "auto" ];
 sfcndemo_vdpmex = set_solver_parameters (sfcndemo_vdpmex, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 sfcndemo_vdpmex = set_model_workspace (sfcndemo_vdpmex, wks);
 
 sfcndemo_vdpmex = evaluate_model (sfcndemo_vdpmex);

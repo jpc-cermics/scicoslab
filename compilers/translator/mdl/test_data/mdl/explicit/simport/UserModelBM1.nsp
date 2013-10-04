@@ -88,7 +88,7 @@ UserModelBM1 = set_final_time (UserModelBM1, "Tend");
 tol = [ "1e-6"; "1e-3"; "auto"; "Tend"; "0"; "ode5"; "auto" ];
 UserModelBM1 = set_solver_parameters (UserModelBM1, tol);
 wks = ...
-   ["_final_simulation_time = Tend"];
+   [];
 UserModelBM1 = set_model_workspace (UserModelBM1, wks);
 
 UserModelBM1 = evaluate_model (UserModelBM1);

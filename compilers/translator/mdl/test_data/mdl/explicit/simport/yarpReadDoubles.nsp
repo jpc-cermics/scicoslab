@@ -158,7 +158,7 @@ yarpReadDoubles = set_final_time (yarpReadDoubles, "%inf");
 tol = [ "1e-6"; "1e-3"; "auto"; "%inf"; "0"; "ode45"; "auto" ];
 yarpReadDoubles = set_solver_parameters (yarpReadDoubles, tol);
 wks = ...
-   ["_final_simulation_time = %inf"];
+   [];
 yarpReadDoubles = set_model_workspace (yarpReadDoubles, wks);
 
 yarpReadDoubles = evaluate_model (yarpReadDoubles);

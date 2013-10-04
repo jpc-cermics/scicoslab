@@ -252,7 +252,7 @@ sldemo_VariableTransportDelay_pipe = set_final_time (sldemo_VariableTransportDel
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "0.01" ];
 sldemo_VariableTransportDelay_pipe = set_solver_parameters (sldemo_VariableTransportDelay_pipe, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 sldemo_VariableTransportDelay_pipe = set_model_workspace (sldemo_VariableTransportDelay_pipe, wks);
 
 sldemo_VariableTransportDelay_pipe = evaluate_model (sldemo_VariableTransportDelay_pipe);

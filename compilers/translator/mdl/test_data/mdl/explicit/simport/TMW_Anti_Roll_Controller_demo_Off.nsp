@@ -6279,10 +6279,9 @@ TMW_Anti_Roll_Controller_demo_Off = subsystem_0 ();
 TMW_Anti_Roll_Controller_demo_Off = set_final_time (TMW_Anti_Roll_Controller_demo_Off, "10");
 tol = [ "1e-6"; "1e-3"; "auto"; "10"; "0"; "ode45"; "auto" ];
 TMW_Anti_Roll_Controller_demo_Off = set_solver_parameters (TMW_Anti_Roll_Controller_demo_Off, tol);
+TMW_Anti_Roll_Controller_demo_Off = set_model_init_fcn (TMW_Anti_Roll_Controller_demo_Off, "\n");
 wks = ...
-   ["DataTag0";
-    "_final_simulation_time = 10";
-    ];
+   ["DataTag0"];
 TMW_Anti_Roll_Controller_demo_Off = set_model_workspace (TMW_Anti_Roll_Controller_demo_Off, wks);
 
 TMW_Anti_Roll_Controller_demo_Off = evaluate_model (TMW_Anti_Roll_Controller_demo_Off);

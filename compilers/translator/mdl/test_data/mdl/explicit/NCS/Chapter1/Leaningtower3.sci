@@ -421,9 +421,9 @@ Leaningtower3 = subsystem_0 ();
 Leaningtower3 = set_final_time (Leaningtower3, "50");
 tol = [ "auto"; "1e-3"; "auto"; "50"; "0"; "ode45"; "1" ];
 Leaningtower3 = set_solver_parameters (Leaningtower3, tol);
+Leaningtower3 = set_model_preload_fcn (Leaningtower3, "g=32.2");
 wks = ...
-   ["_final_simulation_time = 50";
-    "g = 32.2"];
+   [];
 Leaningtower3 = set_model_workspace (Leaningtower3, wks);
 
 Leaningtower3 = evaluate_model (Leaningtower3, %scicos_context);

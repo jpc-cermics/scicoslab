@@ -3353,7 +3353,7 @@ flug2d2 = set_final_time (flug2d2, "700");
 tol = [ "auto"; "1e-3"; "auto"; "700"; "0"; "ode45"; "auto" ];
 flug2d2 = set_solver_parameters (flug2d2, tol);
 wks = ...
-   ["_final_simulation_time = 700"];
+   [];
 flug2d2 = set_model_workspace (flug2d2, wks);
 
 flug2d2 = evaluate_model (flug2d2);

@@ -1000,7 +1000,7 @@ diagrama12_Digital_Observador = set_final_time (diagrama12_Digital_Observador, "
 tol = [ "auto"; "1e-3"; "auto"; "15"; "0"; "ode3"; "auto" ];
 diagrama12_Digital_Observador = set_solver_parameters (diagrama12_Digital_Observador, tol);
 wks = ...
-   ["_final_simulation_time = 15"];
+   [];
 diagrama12_Digital_Observador = set_model_workspace (diagrama12_Digital_Observador, wks);
 
 diagrama12_Digital_Observador = evaluate_model (diagrama12_Digital_Observador, %scicos_context);

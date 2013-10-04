@@ -1763,7 +1763,7 @@ ASK = set_final_time (ASK, "0.5");
 tol = [ "auto"; "1e-3"; "auto"; "0.5"; "0"; "VariableStepDiscrete"; "auto" ];
 ASK = set_solver_parameters (ASK, tol);
 wks = ...
-   ["_final_simulation_time = 0.5"];
+   [];
 ASK = set_model_workspace (ASK, wks);
 
 ASK = evaluate_model (ASK, %scicos_context);

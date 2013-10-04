@@ -340,7 +340,7 @@ stills_R_W = set_final_time (stills_R_W, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
 stills_R_W = set_solver_parameters (stills_R_W, tol);
 wks = ...
-   ["_final_simulation_time = %inf"];
+   [];
 stills_R_W = set_model_workspace (stills_R_W, wks);
 
 stills_R_W = evaluate_model (stills_R_W);

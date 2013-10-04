@@ -524,7 +524,7 @@ magblock = set_final_time (magblock, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "ode45"; "auto" ];
 magblock = set_solver_parameters (magblock, tol);
 wks = ...
-   ["_final_simulation_time = 20"];
+   [];
 magblock = set_model_workspace (magblock, wks);
 
 magblock = evaluate_model (magblock, %scicos_context);

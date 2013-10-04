@@ -207,7 +207,7 @@ Constant_Accel = set_final_time (Constant_Accel, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode4"; "auto" ];
 Constant_Accel = set_solver_parameters (Constant_Accel, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 Constant_Accel = set_model_workspace (Constant_Accel, wks);
 
 Constant_Accel = evaluate_model (Constant_Accel, %scicos_context);

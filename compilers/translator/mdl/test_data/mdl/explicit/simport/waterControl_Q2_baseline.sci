@@ -494,7 +494,7 @@ waterControl_Q2_baseline = set_final_time (waterControl_Q2_baseline, "3000");
 tol = [ "auto"; "1e-3"; "auto"; "3000"; "0"; "ode45"; "auto" ];
 waterControl_Q2_baseline = set_solver_parameters (waterControl_Q2_baseline, tol);
 wks = ...
-   ["_final_simulation_time = 3000"];
+   [];
 waterControl_Q2_baseline = set_model_workspace (waterControl_Q2_baseline, wks);
 
 waterControl_Q2_baseline = evaluate_model (waterControl_Q2_baseline, %scicos_context);

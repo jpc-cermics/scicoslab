@@ -617,7 +617,7 @@ CompareToZero = set_final_time (CompareToZero, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 CompareToZero = set_solver_parameters (CompareToZero, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 CompareToZero = set_model_workspace (CompareToZero, wks);
 
 CompareToZero = evaluate_model (CompareToZero, %scicos_context);

@@ -211,10 +211,9 @@ sldemo_mdlref_house = subsystem_0 ();
 sldemo_mdlref_house = set_final_time (sldemo_mdlref_house, "2 * 24 * 60 * 60");
 tol = [ "1e-6"; "1e-3"; "auto"; "2 * 24 * 60 * 60"; "0"; "ode3"; "auto" ];
 sldemo_mdlref_house = set_solver_parameters (sldemo_mdlref_house, tol);
+sldemo_mdlref_house = set_model_preload_fcn (sldemo_mdlref_house, "thermdat");
 wks = ...
-   ["DataTag0";
-    "_final_simulation_time = 2 * 24 * 60 * 60";
-    "thermdat"];
+   ["DataTag0"];
 sldemo_mdlref_house = set_model_workspace (sldemo_mdlref_house, wks);
 
 sldemo_mdlref_house = evaluate_model (sldemo_mdlref_house, %scicos_context);

@@ -691,7 +691,7 @@ SIM03_ricostruzione = set_final_time (SIM03_ricostruzione, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode1"; "auto" ];
 SIM03_ricostruzione = set_solver_parameters (SIM03_ricostruzione, tol);
 wks = ...
-   ["_final_simulation_time = 10"];
+   [];
 SIM03_ricostruzione = set_model_workspace (SIM03_ricostruzione, wks);
 
 SIM03_ricostruzione = evaluate_model (SIM03_ricostruzione, %scicos_context);

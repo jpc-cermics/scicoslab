@@ -2174,7 +2174,7 @@ fixpt_megmaFuncBlkhidden1 = set_final_time (fixpt_megmaFuncBlkhidden1, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 fixpt_megmaFuncBlkhidden1 = set_solver_parameters (fixpt_megmaFuncBlkhidden1, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 fixpt_megmaFuncBlkhidden1 = set_model_workspace (fixpt_megmaFuncBlkhidden1, wks);
 
 fixpt_megmaFuncBlkhidden1 = evaluate_model (fixpt_megmaFuncBlkhidden1, %scicos_context);

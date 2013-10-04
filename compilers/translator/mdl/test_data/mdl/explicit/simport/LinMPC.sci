@@ -2275,7 +2275,7 @@ LinMPC = set_final_time (LinMPC, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode5"; "auto" ];
 LinMPC = set_solver_parameters (LinMPC, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 LinMPC = set_model_workspace (LinMPC, wks);
 
 LinMPC = evaluate_model (LinMPC, %scicos_context);

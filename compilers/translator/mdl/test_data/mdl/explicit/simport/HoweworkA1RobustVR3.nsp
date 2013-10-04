@@ -332,7 +332,7 @@ HoweworkA1RobustVR3 = set_final_time (HoweworkA1RobustVR3, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 HoweworkA1RobustVR3 = set_solver_parameters (HoweworkA1RobustVR3, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 HoweworkA1RobustVR3 = set_model_workspace (HoweworkA1RobustVR3, wks);
 
 HoweworkA1RobustVR3 = evaluate_model (HoweworkA1RobustVR3);

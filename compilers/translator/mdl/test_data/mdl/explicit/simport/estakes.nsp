@@ -456,7 +456,7 @@ estakes = set_final_time (estakes, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 estakes = set_solver_parameters (estakes, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 estakes = set_model_workspace (estakes, wks);
 
 estakes = evaluate_model (estakes);

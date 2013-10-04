@@ -2741,7 +2741,7 @@ fxpdemo_sfun_user_const = set_final_time (fxpdemo_sfun_user_const, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
 fxpdemo_sfun_user_const = set_solver_parameters (fxpdemo_sfun_user_const, tol);
 wks = ...
-   ["_final_simulation_time = 1"];
+   [];
 fxpdemo_sfun_user_const = set_model_workspace (fxpdemo_sfun_user_const, wks);
 
 fxpdemo_sfun_user_const = evaluate_model (fxpdemo_sfun_user_const, %scicos_context);

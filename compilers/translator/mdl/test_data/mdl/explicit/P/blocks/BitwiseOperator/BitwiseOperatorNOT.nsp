@@ -337,7 +337,7 @@ BitwiseOperatorNOT = set_final_time (BitwiseOperatorNOT, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 BitwiseOperatorNOT = set_solver_parameters (BitwiseOperatorNOT, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 BitwiseOperatorNOT = set_model_workspace (BitwiseOperatorNOT, wks);
 
 BitwiseOperatorNOT = evaluate_model (BitwiseOperatorNOT);

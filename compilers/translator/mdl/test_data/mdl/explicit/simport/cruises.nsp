@@ -441,7 +441,7 @@ cruises = set_final_time (cruises, "15");
 tol = [ "1e-6"; "1e-3"; "auto"; "15"; "0"; "ode45"; "auto" ];
 cruises = set_solver_parameters (cruises, tol);
 wks = ...
-   ["_final_simulation_time = 15"];
+   [];
 cruises = set_model_workspace (cruises, wks);
 
 cruises = evaluate_model (cruises);

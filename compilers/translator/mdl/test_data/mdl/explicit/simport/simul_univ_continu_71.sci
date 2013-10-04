@@ -880,7 +880,7 @@ simul_univ_continu = set_final_time (simul_univ_continu, "horizon_simul");
 tol = [ "1e-6"; "1e-6"; "auto"; "horizon_simul"; "0"; "ode45"; "auto" ];
 simul_univ_continu = set_solver_parameters (simul_univ_continu, tol);
 wks = ...
-   ["_final_simulation_time = horizon_simul"];
+   [];
 simul_univ_continu = set_model_workspace (simul_univ_continu, wks);
 
 simul_univ_continu = evaluate_model (simul_univ_continu, %scicos_context);

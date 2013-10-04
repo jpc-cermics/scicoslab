@@ -1443,8 +1443,7 @@ engine_ol = set_final_time (engine_ol, "15");
 tol = [ "auto"; "1e-3"; "auto"; "15"; "0"; "ode45"; "0.01" ];
 engine_ol = set_solver_parameters (engine_ol, tol);
 wks = ...
-   ["DataTag0";
-    "_final_simulation_time = 15"];
+   ["DataTag0"];
 engine_ol = set_model_workspace (engine_ol, wks);
 
 engine_ol = evaluate_model (engine_ol);

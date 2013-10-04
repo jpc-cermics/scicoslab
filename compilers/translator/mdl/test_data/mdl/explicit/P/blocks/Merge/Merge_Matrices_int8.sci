@@ -423,7 +423,7 @@ Merge_Matrices_int8 = set_final_time (Merge_Matrices_int8, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 Merge_Matrices_int8 = set_solver_parameters (Merge_Matrices_int8, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 Merge_Matrices_int8 = set_model_workspace (Merge_Matrices_int8, wks);
 
 Merge_Matrices_int8 = evaluate_model (Merge_Matrices_int8, %scicos_context);

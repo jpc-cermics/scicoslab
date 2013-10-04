@@ -1480,8 +1480,7 @@ PartI = set_final_time (PartI, "40");
 tol = [ "auto"; "1e-3"; "auto"; "40"; "0"; "ode45"; "auto" ];
 PartI = set_solver_parameters (PartI, tol);
 wks = ...
-   ["_final_simulation_time = 40";
-    " //**********************************************************";
+   [" //**********************************************************";
     " //";
     " // I. Transient Synchronous Generator Model";
     " //";

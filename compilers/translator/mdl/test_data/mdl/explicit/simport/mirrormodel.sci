@@ -312,7 +312,7 @@ mirrormodel = set_final_time (mirrormodel, "tt($)");
 tol = [ "auto"; "1e-3"; "auto"; "tt($)"; "0"; "FixedStepDiscrete"; "auto" ];
 mirrormodel = set_solver_parameters (mirrormodel, tol);
 wks = ...
-   ["_final_simulation_time = tt($)"];
+   [];
 mirrormodel = set_model_workspace (mirrormodel, wks);
 
 mirrormodel = evaluate_model (mirrormodel, %scicos_context);

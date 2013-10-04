@@ -251,7 +251,7 @@ CompareG_mdl = set_final_time (CompareG_mdl, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode45"; "auto" ];
 CompareG_mdl = set_solver_parameters (CompareG_mdl, tol);
 wks = ...
-   ["_final_simulation_time = 100"];
+   [];
 CompareG_mdl = set_model_workspace (CompareG_mdl, wks);
 
 CompareG_mdl = evaluate_model (CompareG_mdl, %scicos_context);

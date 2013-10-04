@@ -1755,7 +1755,7 @@ fxpdemo_sfun_user_U32BitRegion = set_final_time (fxpdemo_sfun_user_U32BitRegion,
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
 fxpdemo_sfun_user_U32BitRegion = set_solver_parameters (fxpdemo_sfun_user_U32BitRegion, tol);
 wks = ...
-   ["_final_simulation_time = 1"];
+   [];
 fxpdemo_sfun_user_U32BitRegion = set_model_workspace (fxpdemo_sfun_user_U32BitRegion, wks);
 
 fxpdemo_sfun_user_U32BitRegion = evaluate_model (fxpdemo_sfun_user_U32BitRegion);

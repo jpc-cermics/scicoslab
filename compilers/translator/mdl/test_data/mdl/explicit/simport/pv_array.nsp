@@ -3230,7 +3230,7 @@ pv_array = set_final_time (pv_array, "1.0");
 tol = [ "auto"; "1e-3"; "auto"; "1.0"; "0"; "VariableStepDiscrete"; "0.005" ];
 pv_array = set_solver_parameters (pv_array, tol);
 wks = ...
-   ["_final_simulation_time = 1.0"];
+   [];
 pv_array = set_model_workspace (pv_array, wks);
 
 pv_array = evaluate_model (pv_array);

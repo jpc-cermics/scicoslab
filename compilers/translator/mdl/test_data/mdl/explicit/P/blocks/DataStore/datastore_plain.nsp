@@ -407,7 +407,7 @@ datastore_plain = set_final_time (datastore_plain, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 datastore_plain = set_solver_parameters (datastore_plain, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 datastore_plain = set_model_workspace (datastore_plain, wks);
 
 datastore_plain = evaluate_model (datastore_plain);

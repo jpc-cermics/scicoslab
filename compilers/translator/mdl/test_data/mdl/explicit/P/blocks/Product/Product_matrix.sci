@@ -163,7 +163,7 @@ Product_matrix = set_final_time (Product_matrix, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 Product_matrix = set_solver_parameters (Product_matrix, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 Product_matrix = set_model_workspace (Product_matrix, wks);
 
 Product_matrix = evaluate_model (Product_matrix, %scicos_context);

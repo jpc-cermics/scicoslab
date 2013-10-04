@@ -237,7 +237,7 @@ fxpdemo_interp_precision = set_final_time (fxpdemo_interp_precision, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 fxpdemo_interp_precision = set_solver_parameters (fxpdemo_interp_precision, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 fxpdemo_interp_precision = set_model_workspace (fxpdemo_interp_precision, wks);
 
 fxpdemo_interp_precision = evaluate_model (fxpdemo_interp_precision, %scicos_context);

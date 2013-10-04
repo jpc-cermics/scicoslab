@@ -448,7 +448,7 @@ lv2 = set_final_time (lv2, "30.0");
 tol = [ "auto"; "1e-6"; "auto"; "30.0"; "0"; "ode45"; "0.1" ];
 lv2 = set_solver_parameters (lv2, tol);
 wks = ...
-   ["_final_simulation_time = 30.0"];
+   [];
 lv2 = set_model_workspace (lv2, wks);
 
 lv2 = evaluate_model (lv2, %scicos_context);

@@ -518,7 +518,7 @@ SysUpr = set_final_time (SysUpr, "250.0");
 tol = [ "auto"; "1e-3"; "auto"; "250.0"; "0"; "ode45"; "auto" ];
 SysUpr = set_solver_parameters (SysUpr, tol);
 wks = ...
-   ["_final_simulation_time = 250.0"];
+   [];
 SysUpr = set_model_workspace (SysUpr, wks);
 
 SysUpr = evaluate_model (SysUpr);

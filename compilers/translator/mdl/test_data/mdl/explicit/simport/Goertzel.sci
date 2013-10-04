@@ -1047,7 +1047,7 @@ Goertzel = set_final_time (Goertzel, "12");
 tol = [ "auto"; "1e-3"; "auto"; "12"; "0"; "FixedStepDiscrete"; "auto" ];
 Goertzel = set_solver_parameters (Goertzel, tol);
 wks = ...
-   ["_final_simulation_time = 12"];
+   [];
 Goertzel = set_model_workspace (Goertzel, wks);
 
 Goertzel = evaluate_model (Goertzel, %scicos_context);

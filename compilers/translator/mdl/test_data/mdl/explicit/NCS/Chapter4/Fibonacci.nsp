@@ -251,7 +251,7 @@ Fibonacci = set_final_time (Fibonacci, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "FixedStepDiscrete"; "auto" ];
 Fibonacci = set_solver_parameters (Fibonacci, tol);
 wks = ...
-   ["_final_simulation_time = 20"];
+   [];
 Fibonacci = set_model_workspace (Fibonacci, wks);
 
 Fibonacci = evaluate_model (Fibonacci);

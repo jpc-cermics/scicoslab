@@ -958,7 +958,7 @@ DVM_Hirtle = set_final_time (DVM_Hirtle, "5");
 tol = [ "auto"; "1e-3"; "auto"; "5"; "0"; "ode45"; "auto" ];
 DVM_Hirtle = set_solver_parameters (DVM_Hirtle, tol);
 wks = ...
-   ["_final_simulation_time = 5"];
+   [];
 DVM_Hirtle = set_model_workspace (DVM_Hirtle, wks);
 
 DVM_Hirtle = evaluate_model (DVM_Hirtle);

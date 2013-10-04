@@ -954,7 +954,7 @@ RIOCPGDemo = set_final_time (RIOCPGDemo, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode45"; "1" ];
 RIOCPGDemo = set_solver_parameters (RIOCPGDemo, tol);
 wks = ...
-   ["_final_simulation_time = 10"];
+   [];
 RIOCPGDemo = set_model_workspace (RIOCPGDemo, wks);
 
 RIOCPGDemo = evaluate_model (RIOCPGDemo, %scicos_context);

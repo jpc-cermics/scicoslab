@@ -1298,7 +1298,7 @@ heli_model_estim_bsc = set_final_time (heli_model_estim_bsc, "%inf");
 tol = [ "auto"; "1e-4"; "auto"; "%inf"; "0"; "ode45"; "auto" ];
 heli_model_estim_bsc = set_solver_parameters (heli_model_estim_bsc, tol);
 wks = ...
-   ["_final_simulation_time = %inf"];
+   [];
 heli_model_estim_bsc = set_model_workspace (heli_model_estim_bsc, wks);
 
 heli_model_estim_bsc = evaluate_model (heli_model_estim_bsc, %scicos_context);

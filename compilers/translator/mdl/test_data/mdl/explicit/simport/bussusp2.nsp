@@ -6192,7 +6192,7 @@ bussusp2 = set_final_time (bussusp2, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode4"; "auto" ];
 bussusp2 = set_solver_parameters (bussusp2, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 bussusp2 = set_model_workspace (bussusp2, wks);
 
 bussusp2 = evaluate_model (bussusp2);

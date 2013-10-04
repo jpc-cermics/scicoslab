@@ -315,7 +315,7 @@ PIDantiwindup = set_final_time (PIDantiwindup, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 PIDantiwindup = set_solver_parameters (PIDantiwindup, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 PIDantiwindup = set_model_workspace (PIDantiwindup, wks);
 
 PIDantiwindup = evaluate_model (PIDantiwindup, %scicos_context);

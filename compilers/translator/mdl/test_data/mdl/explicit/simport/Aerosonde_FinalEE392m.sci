@@ -2547,8 +2547,7 @@ Aerosonde_FinalEE392m = set_final_time (Aerosonde_FinalEE392m, "300");
 tol = [ "auto"; "1e-3"; "auto"; "300"; "0"; "ode4"; "auto" ];
 Aerosonde_FinalEE392m = set_solver_parameters (Aerosonde_FinalEE392m, tol);
 wks = ...
-   ["_final_simulation_time = 300";
-    "";
+   ["";
     "function [sys, x0, str, ts]=GuideEE392m(t,x,u,flag)";
     "   // GuideEE392m - UAV guidance law for EE392m, Stanford, Spring 2005";
     "   // Based on Simulink SFUNDSC1 example M-file S-function with inherited ";

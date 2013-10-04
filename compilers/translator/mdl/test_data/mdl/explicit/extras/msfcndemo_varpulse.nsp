@@ -299,7 +299,7 @@ msfcndemo_varpulse = set_final_time (msfcndemo_varpulse, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "VariableStepDiscrete"; "0.4" ];
 msfcndemo_varpulse = set_solver_parameters (msfcndemo_varpulse, tol);
 wks = ...
-   ["_final_simulation_time = 20"];
+   [];
 msfcndemo_varpulse = set_model_workspace (msfcndemo_varpulse, wks);
 
 msfcndemo_varpulse = evaluate_model (msfcndemo_varpulse);

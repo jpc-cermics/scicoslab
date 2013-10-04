@@ -98,7 +98,7 @@ GUI_Smulink = set_final_time (GUI_Smulink, "Inf");
 tol = [ "auto"; "1e-3"; "auto"; "Inf"; "0"; "VariableStepDiscrete"; "auto" ];
 GUI_Smulink = set_solver_parameters (GUI_Smulink, tol);
 wks = ...
-   ["_final_simulation_time = Inf"];
+   [];
 GUI_Smulink = set_model_workspace (GUI_Smulink, wks);
 
 GUI_Smulink = evaluate_model (GUI_Smulink);

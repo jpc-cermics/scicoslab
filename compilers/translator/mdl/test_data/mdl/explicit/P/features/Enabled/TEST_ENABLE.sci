@@ -174,7 +174,7 @@ TEST_ENABLE = set_final_time (TEST_ENABLE, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode4"; "auto" ];
 TEST_ENABLE = set_solver_parameters (TEST_ENABLE, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 TEST_ENABLE = set_model_workspace (TEST_ENABLE, wks);
 
 TEST_ENABLE = evaluate_model (TEST_ENABLE, %scicos_context);

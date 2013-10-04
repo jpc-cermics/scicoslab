@@ -253,7 +253,7 @@ kinect = set_final_time (kinect, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "FixedStepDiscrete"; "auto" ];
 kinect = set_solver_parameters (kinect, tol);
 wks = ...
-   ["_final_simulation_time = 100"];
+   [];
 kinect = set_model_workspace (kinect, wks);
 
 kinect = evaluate_model (kinect, %scicos_context);

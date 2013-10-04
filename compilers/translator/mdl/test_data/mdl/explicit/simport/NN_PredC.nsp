@@ -2006,7 +2006,7 @@ nn_predc = set_final_time (nn_predc, "120");
 tol = [ "1e-6"; "1e-3"; "auto"; "120"; "0"; "ode45"; "auto" ];
 nn_predc = set_solver_parameters (nn_predc, tol);
 wks = ...
-   ["_final_simulation_time = 120"];
+   [];
 nn_predc = set_model_workspace (nn_predc, wks);
 
 nn_predc = evaluate_model (nn_predc);

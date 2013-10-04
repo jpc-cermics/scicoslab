@@ -1320,7 +1320,7 @@ simula_modelo_no_lineal_PI = set_final_time (simula_modelo_no_lineal_PI, "3000")
 tol = [ "1e-6"; "1e-3"; "auto"; "3000"; "0"; "ode45"; "1" ];
 simula_modelo_no_lineal_PI = set_solver_parameters (simula_modelo_no_lineal_PI, tol);
 wks = ...
-   ["_final_simulation_time = 3000"];
+   [];
 simula_modelo_no_lineal_PI = set_model_workspace (simula_modelo_no_lineal_PI, wks);
 
 simula_modelo_no_lineal_PI = evaluate_model (simula_modelo_no_lineal_PI);

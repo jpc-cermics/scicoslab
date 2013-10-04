@@ -404,7 +404,7 @@ sldemo_antiwindup = set_final_time (sldemo_antiwindup, "200");
 tol = [ "auto"; "1e-5"; "auto"; "200"; "0"; "ode3"; "auto" ];
 sldemo_antiwindup = set_solver_parameters (sldemo_antiwindup, tol);
 wks = ...
-   ["_final_simulation_time = 200"];
+   [];
 sldemo_antiwindup = set_model_workspace (sldemo_antiwindup, wks);
 
 sldemo_antiwindup = evaluate_model (sldemo_antiwindup, %scicos_context);

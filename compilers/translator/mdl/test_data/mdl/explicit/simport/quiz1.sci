@@ -312,7 +312,7 @@ quiz1 = set_final_time (quiz1, "300");
 tol = [ "auto"; "1e-3"; "auto"; "300"; "0"; "ode45"; "auto" ];
 quiz1 = set_solver_parameters (quiz1, tol);
 wks = ...
-   ["_final_simulation_time = 300"];
+   [];
 quiz1 = set_model_workspace (quiz1, wks);
 
 quiz1 = evaluate_model (quiz1, %scicos_context);

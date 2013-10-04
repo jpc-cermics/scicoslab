@@ -307,7 +307,7 @@ adda_host = set_final_time (adda_host, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode3"; "auto" ];
 adda_host = set_solver_parameters (adda_host, tol);
 wks = ...
-   ["_final_simulation_time = %inf"];
+   [];
 adda_host = set_model_workspace (adda_host, wks);
 
 adda_host = evaluate_model (adda_host);

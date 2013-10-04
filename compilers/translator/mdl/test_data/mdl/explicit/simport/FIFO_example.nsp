@@ -253,7 +253,7 @@ FIFO_example = set_final_time (FIFO_example, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 FIFO_example = set_solver_parameters (FIFO_example, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 FIFO_example = set_model_workspace (FIFO_example, wks);
 
 FIFO_example = evaluate_model (FIFO_example);

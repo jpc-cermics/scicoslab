@@ -377,7 +377,7 @@ flexshaft_model2 = set_final_time (flexshaft_model2, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 flexshaft_model2 = set_solver_parameters (flexshaft_model2, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 flexshaft_model2 = set_model_workspace (flexshaft_model2, wks);
 
 flexshaft_model2 = evaluate_model (flexshaft_model2);

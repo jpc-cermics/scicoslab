@@ -98,7 +98,7 @@ FirstDemo = set_final_time (FirstDemo, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 FirstDemo = set_solver_parameters (FirstDemo, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 FirstDemo = set_model_workspace (FirstDemo, wks);
 
 FirstDemo = evaluate_model (FirstDemo);

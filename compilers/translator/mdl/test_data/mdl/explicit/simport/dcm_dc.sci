@@ -519,7 +519,7 @@ dcm_dc = set_final_time (dcm_dc, "1");
 tol = [ "1e-6"; "1e-6"; "auto"; "1"; "0"; "ode45"; "auto" ];
 dcm_dc = set_solver_parameters (dcm_dc, tol);
 wks = ...
-   ["_final_simulation_time = 1"];
+   [];
 dcm_dc = set_model_workspace (dcm_dc, wks);
 
 dcm_dc = evaluate_model (dcm_dc, %scicos_context);

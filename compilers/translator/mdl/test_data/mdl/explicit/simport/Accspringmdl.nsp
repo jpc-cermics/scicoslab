@@ -213,7 +213,7 @@ Accspringmdl = set_final_time (Accspringmdl, "0.1");
 tol = [ "auto"; "1e-3"; "auto"; "0.1"; "0"; "ode23s"; "auto" ];
 Accspringmdl = set_solver_parameters (Accspringmdl, tol);
 wks = ...
-   ["_final_simulation_time = 0.1"];
+   [];
 Accspringmdl = set_model_workspace (Accspringmdl, wks);
 
 Accspringmdl = evaluate_model (Accspringmdl);

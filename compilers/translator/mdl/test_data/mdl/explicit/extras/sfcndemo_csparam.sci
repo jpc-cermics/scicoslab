@@ -349,7 +349,7 @@ sfcndemo_csparam = set_final_time (sfcndemo_csparam, "Inf");
 tol = [ "auto"; "1e-3"; "auto"; "Inf"; "0"; "FixedStepDiscrete"; "auto" ];
 sfcndemo_csparam = set_solver_parameters (sfcndemo_csparam, tol);
 wks = ...
-   ["_final_simulation_time = Inf"];
+   [];
 sfcndemo_csparam = set_model_workspace (sfcndemo_csparam, wks);
 
 sfcndemo_csparam = evaluate_model (sfcndemo_csparam, %scicos_context);

@@ -379,7 +379,7 @@ Plant_step = set_final_time (Plant_step, "5.0");
 tol = [ "auto"; "1e-3"; "auto"; "5.0"; "0"; "ode2"; "auto" ];
 Plant_step = set_solver_parameters (Plant_step, tol);
 wks = ...
-   ["_final_simulation_time = 5.0"];
+   [];
 Plant_step = set_model_workspace (Plant_step, wks);
 
 Plant_step = evaluate_model (Plant_step);

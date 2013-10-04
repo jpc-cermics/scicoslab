@@ -2138,7 +2138,7 @@ Kalman_PIcontrol_P2W_linear = set_final_time (Kalman_PIcontrol_P2W_linear, "1000
 tol = [ "auto"; "1e-3"; "auto"; "10000"; "0"; "ode45"; "auto" ];
 Kalman_PIcontrol_P2W_linear = set_solver_parameters (Kalman_PIcontrol_P2W_linear, tol);
 wks = ...
-   ["_final_simulation_time = 10000"];
+   [];
 Kalman_PIcontrol_P2W_linear = set_model_workspace (Kalman_PIcontrol_P2W_linear, wks);
 
 Kalman_PIcontrol_P2W_linear = evaluate_model (Kalman_PIcontrol_P2W_linear);

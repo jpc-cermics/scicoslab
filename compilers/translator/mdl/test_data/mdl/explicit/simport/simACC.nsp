@@ -907,7 +907,7 @@ simACC = set_final_time (simACC, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "ode1"; "auto" ];
 simACC = set_solver_parameters (simACC, tol);
 wks = ...
-   ["_final_simulation_time = 20"];
+   [];
 simACC = set_model_workspace (simACC, wks);
 
 simACC = evaluate_model (simACC);

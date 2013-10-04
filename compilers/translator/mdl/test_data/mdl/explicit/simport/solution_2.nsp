@@ -451,7 +451,7 @@ solution_2 = set_final_time (solution_2, "30");
 tol = [ "auto"; "1e-3"; "auto"; "30"; "0"; "ode45"; "1e-3" ];
 solution_2 = set_solver_parameters (solution_2, tol);
 wks = ...
-   ["_final_simulation_time = 30"];
+   [];
 solution_2 = set_model_workspace (solution_2, wks);
 
 solution_2 = evaluate_model (solution_2);

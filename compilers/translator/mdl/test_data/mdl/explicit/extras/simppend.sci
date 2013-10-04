@@ -354,7 +354,7 @@ simppend = set_final_time (simppend, "10000");
 tol = [ "1e-6"; "1e-3"; "auto"; "10000"; "0"; "ode45"; ".1" ];
 simppend = set_solver_parameters (simppend, tol);
 wks = ...
-   ["_final_simulation_time = 10000"];
+   [];
 simppend = set_model_workspace (simppend, wks);
 
 simppend = evaluate_model (simppend, %scicos_context);

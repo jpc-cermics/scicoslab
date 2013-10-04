@@ -1868,8 +1868,7 @@ RD_sim_model = set_final_time (RD_sim_model, "0.04");
 tol = [ "auto"; "1e-3"; "auto"; "0.04"; "0"; "FixedStepDiscrete"; "auto" ];
 RD_sim_model = set_solver_parameters (RD_sim_model, tol);
 wks = ...
-   ["DataTag0";
-    "_final_simulation_time = 0.04"];
+   ["DataTag0"];
 RD_sim_model = set_model_workspace (RD_sim_model, wks);
 
 RD_sim_model = evaluate_model (RD_sim_model);

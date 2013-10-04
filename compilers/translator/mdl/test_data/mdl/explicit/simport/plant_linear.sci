@@ -449,7 +449,7 @@ plant_linear = set_final_time (plant_linear, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "ode45"; "auto" ];
 plant_linear = set_solver_parameters (plant_linear, tol);
 wks = ...
-   ["_final_simulation_time = 20"];
+   [];
 plant_linear = set_model_workspace (plant_linear, wks);
 
 plant_linear = evaluate_model (plant_linear, %scicos_context);

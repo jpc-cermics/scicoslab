@@ -406,7 +406,7 @@ analoguetodigital = set_final_time (analoguetodigital, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 analoguetodigital = set_solver_parameters (analoguetodigital, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 analoguetodigital = set_model_workspace (analoguetodigital, wks);
 
 analoguetodigital = evaluate_model (analoguetodigital);

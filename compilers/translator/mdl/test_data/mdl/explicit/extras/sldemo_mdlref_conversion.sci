@@ -793,7 +793,7 @@ sldemo_mdlref_conversion = set_final_time (sldemo_mdlref_conversion, "30");
 tol = [ "auto"; "1e-3"; "auto"; "30"; "0"; "ode5"; "auto" ];
 sldemo_mdlref_conversion = set_solver_parameters (sldemo_mdlref_conversion, tol);
 wks = ...
-   ["_final_simulation_time = 30"];
+   [];
 sldemo_mdlref_conversion = set_model_workspace (sldemo_mdlref_conversion, wks);
 
 sldemo_mdlref_conversion = evaluate_model (sldemo_mdlref_conversion, %scicos_context);

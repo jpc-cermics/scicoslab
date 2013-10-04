@@ -237,7 +237,7 @@ sldemo_interp_memory = set_final_time (sldemo_interp_memory, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_interp_memory = set_solver_parameters (sldemo_interp_memory, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 sldemo_interp_memory = set_model_workspace (sldemo_interp_memory, wks);
 
 sldemo_interp_memory = evaluate_model (sldemo_interp_memory, %scicos_context);

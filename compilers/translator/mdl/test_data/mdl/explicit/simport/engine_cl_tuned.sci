@@ -1653,13 +1653,9 @@ engine_cl_tuned = subsystem_0 ();
 engine_cl_tuned = set_final_time (engine_cl_tuned, "15");
 tol = [ "auto"; "1e-3"; "auto"; "15"; "0"; "ode45"; "0.01" ];
 engine_cl_tuned = set_solver_parameters (engine_cl_tuned, tol);
+engine_cl_tuned = set_model_preload_fcn (engine_cl_tuned, "Kp=0.0055;\nKi=0.0131;\nKd=3.3894e-004;\nN=9.9135;");
 wks = ...
-   ["DataTag0";
-    "_final_simulation_time = 15";
-    "Kp = 0.0055;";
-    "Ki = 0.0131;";
-    "Kd = 3.3894e-004;";
-    "N = 9.9135"];
+   ["DataTag0"];
 engine_cl_tuned = set_model_workspace (engine_cl_tuned, wks);
 
 engine_cl_tuned = evaluate_model (engine_cl_tuned, %scicos_context);

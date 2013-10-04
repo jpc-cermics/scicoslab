@@ -42,8 +42,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 XtremeDSPRuntimeCosim_r4 = subsystem_0 ();
+XtremeDSPRuntimeCosim_r4 = set_model_preload_fcn (XtremeDSPRuntimeCosim_r4, "warning(''off'',''MATLAB:mex:deprecatedExtension'');xlmeta;");
 wks = ...
-   ["warning(''off'', ''MATLAB:mex:deprecatedExtension'');xlmeta"];
+   [];
 XtremeDSPRuntimeCosim_r4 = set_model_workspace (XtremeDSPRuntimeCosim_r4, wks);
 
 XtremeDSPRuntimeCosim_r4 = evaluate_model (XtremeDSPRuntimeCosim_r4);

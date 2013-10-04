@@ -673,7 +673,7 @@ tts_model_NNdomaci = set_final_time (tts_model_NNdomaci, "1000");
 tol = [ "auto"; "1e-6"; "auto"; "1000"; "0"; "ode45"; "1" ];
 tts_model_NNdomaci = set_solver_parameters (tts_model_NNdomaci, tol);
 wks = ...
-   ["_final_simulation_time = 1000"];
+   [];
 tts_model_NNdomaci = set_model_workspace (tts_model_NNdomaci, wks);
 
 tts_model_NNdomaci = evaluate_model (tts_model_NNdomaci, %scicos_context);

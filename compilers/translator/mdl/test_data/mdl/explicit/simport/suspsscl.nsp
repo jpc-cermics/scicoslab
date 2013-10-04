@@ -765,7 +765,7 @@ suspsscl = set_final_time (suspsscl, "2");
 tol = [ "1e-6"; "1e-3"; "auto"; "2"; "0"; "ode45"; "auto" ];
 suspsscl = set_solver_parameters (suspsscl, tol);
 wks = ...
-   ["_final_simulation_time = 2"];
+   [];
 suspsscl = set_model_workspace (suspsscl, wks);
 
 suspsscl = evaluate_model (suspsscl);

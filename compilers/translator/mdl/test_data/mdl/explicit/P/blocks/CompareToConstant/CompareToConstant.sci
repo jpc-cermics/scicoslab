@@ -617,7 +617,7 @@ CompareToConstant = set_final_time (CompareToConstant, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 CompareToConstant = set_solver_parameters (CompareToConstant, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 CompareToConstant = set_model_workspace (CompareToConstant, wks);
 
 CompareToConstant = evaluate_model (CompareToConstant, %scicos_context);

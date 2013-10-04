@@ -3196,7 +3196,7 @@ robot_adaptive_control = set_final_time (robot_adaptive_control, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "ode45"; "auto" ];
 robot_adaptive_control = set_solver_parameters (robot_adaptive_control, tol);
 wks = ...
-   ["_final_simulation_time = 20"];
+   [];
 robot_adaptive_control = set_model_workspace (robot_adaptive_control, wks);
 
 robot_adaptive_control = evaluate_model (robot_adaptive_control, %scicos_context);

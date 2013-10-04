@@ -1497,7 +1497,7 @@ pendulumPID = set_final_time (pendulumPID, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 pendulumPID = set_solver_parameters (pendulumPID, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 pendulumPID = set_model_workspace (pendulumPID, wks);
 
 pendulumPID = evaluate_model (pendulumPID, %scicos_context);

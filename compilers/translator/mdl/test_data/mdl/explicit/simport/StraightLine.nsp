@@ -313,7 +313,7 @@ StraightLine = set_final_time (StraightLine, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 StraightLine = set_solver_parameters (StraightLine, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 StraightLine = set_model_workspace (StraightLine, wks);
 
 StraightLine = evaluate_model (StraightLine);

@@ -906,7 +906,7 @@ trois_cuves_lin_tc_h1_h2_base = set_final_time (trois_cuves_lin_tc_h1_h2_base, "
 tol = [ "auto"; "1e-3"; "auto"; "200"; "0"; "ode45"; "10" ];
 trois_cuves_lin_tc_h1_h2_base = set_solver_parameters (trois_cuves_lin_tc_h1_h2_base, tol);
 wks = ...
-   ["_final_simulation_time = 200"];
+   [];
 trois_cuves_lin_tc_h1_h2_base = set_model_workspace (trois_cuves_lin_tc_h1_h2_base, wks);
 
 trois_cuves_lin_tc_h1_h2_base = evaluate_model (trois_cuves_lin_tc_h1_h2_base, %scicos_context);

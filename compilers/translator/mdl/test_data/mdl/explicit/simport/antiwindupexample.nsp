@@ -320,7 +320,7 @@ antiwindupexample = set_final_time (antiwindupexample, "50.0");
 tol = [ "auto"; "1e-3"; "auto"; "50.0"; "0"; "ode45"; "auto" ];
 antiwindupexample = set_solver_parameters (antiwindupexample, tol);
 wks = ...
-   ["_final_simulation_time = 50.0"];
+   [];
 antiwindupexample = set_model_workspace (antiwindupexample, wks);
 
 antiwindupexample = evaluate_model (antiwindupexample);

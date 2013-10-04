@@ -267,7 +267,7 @@ identificazioneSlotine_Ex8_12 = set_final_time (identificazioneSlotine_Ex8_12, "
 tol = [ "auto"; "1e-3"; "auto"; "200.0"; "0"; "ode4"; "auto" ];
 identificazioneSlotine_Ex8_12 = set_solver_parameters (identificazioneSlotine_Ex8_12, tol);
 wks = ...
-   ["_final_simulation_time = 200.0"];
+   [];
 identificazioneSlotine_Ex8_12 = set_model_workspace (identificazioneSlotine_Ex8_12, wks);
 
 identificazioneSlotine_Ex8_12 = evaluate_model (identificazioneSlotine_Ex8_12, %scicos_context);

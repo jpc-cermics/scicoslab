@@ -586,9 +586,9 @@ dblpend2 = subsystem_0 ();
 dblpend2 = set_final_time (dblpend2, "10000");
 tol = [ "1e-6"; "1e-5"; "auto"; "10000"; "0"; "ode45"; "0.05" ];
 dblpend2 = set_solver_parameters (dblpend2, tol);
+dblpend2 = set_model_preload_fcn (dblpend2, "l2=58.4154;w2=14.5619;n=1.084;e=.1478;");
 wks = ...
-   ["_final_simulation_time = 10000";
-    "l2 = 58.4154;w2 = 14.5619;n = 1.084;e = .1478"];
+   [];
 dblpend2 = set_model_workspace (dblpend2, wks);
 
 dblpend2 = evaluate_model (dblpend2, %scicos_context);

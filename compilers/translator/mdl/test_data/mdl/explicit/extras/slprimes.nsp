@@ -1499,7 +1499,7 @@ slprimes = set_final_time (slprimes, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
 slprimes = set_solver_parameters (slprimes, tol);
 wks = ...
-   ["_final_simulation_time = %inf"];
+   [];
 slprimes = set_model_workspace (slprimes, wks);
 
 slprimes = evaluate_model (slprimes);

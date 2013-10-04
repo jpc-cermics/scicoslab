@@ -1350,7 +1350,7 @@ sldemo_varsize_multimode = set_final_time (sldemo_varsize_multimode, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_varsize_multimode = set_solver_parameters (sldemo_varsize_multimode, tol);
 wks = ...
-   ["_final_simulation_time = 20"];
+   [];
 sldemo_varsize_multimode = set_model_workspace (sldemo_varsize_multimode, wks);
 
 sldemo_varsize_multimode = evaluate_model (sldemo_varsize_multimode, %scicos_context);

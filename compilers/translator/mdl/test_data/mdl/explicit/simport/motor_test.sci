@@ -561,7 +561,7 @@ motor_test = set_final_time (motor_test, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode23t"; "auto" ];
 motor_test = set_solver_parameters (motor_test, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 motor_test = set_model_workspace (motor_test, wks);
 
 motor_test = evaluate_model (motor_test, %scicos_context);

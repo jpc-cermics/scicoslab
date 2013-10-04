@@ -308,7 +308,7 @@ pitchol = set_final_time (pitchol, "10.0");
 tol = [ "1e-6"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 pitchol = set_solver_parameters (pitchol, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 pitchol = set_model_workspace (pitchol, wks);
 
 pitchol = evaluate_model (pitchol, %scicos_context);

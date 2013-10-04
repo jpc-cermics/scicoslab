@@ -1793,7 +1793,7 @@ PID_CartModelN = set_final_time (PID_CartModelN, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode45"; "auto" ];
 PID_CartModelN = set_solver_parameters (PID_CartModelN, tol);
 wks = ...
-   ["_final_simulation_time = 100"];
+   [];
 PID_CartModelN = set_model_workspace (PID_CartModelN, wks);
 
 PID_CartModelN = evaluate_model (PID_CartModelN, %scicos_context);

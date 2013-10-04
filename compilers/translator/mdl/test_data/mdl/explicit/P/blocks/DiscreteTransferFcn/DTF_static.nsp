@@ -120,7 +120,7 @@ DTF_constant = set_final_time (DTF_constant, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 DTF_constant = set_solver_parameters (DTF_constant, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 DTF_constant = set_model_workspace (DTF_constant, wks);
 
 DTF_constant = evaluate_model (DTF_constant);

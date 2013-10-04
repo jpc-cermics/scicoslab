@@ -946,7 +946,7 @@ pend_lqr = set_final_time (pend_lqr, "time");
 tol = [ "auto"; "1e-3"; "auto"; "time"; "0"; "ode45"; "auto" ];
 pend_lqr = set_solver_parameters (pend_lqr, tol);
 wks = ...
-   ["_final_simulation_time = time"];
+   [];
 pend_lqr = set_model_workspace (pend_lqr, wks);
 
 pend_lqr = evaluate_model (pend_lqr, %scicos_context);

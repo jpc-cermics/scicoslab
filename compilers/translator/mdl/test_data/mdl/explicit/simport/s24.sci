@@ -4873,8 +4873,7 @@ s24 = set_final_time (s24, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "ode45"; "0.002" ];
 s24 = set_solver_parameters (s24, tol);
 wks = ...
-   ["_final_simulation_time = 20";
-    " //**********************************************************";
+   [" //**********************************************************";
     " //";
     " // I. Transient Synchronous Generator Model";
     " //";

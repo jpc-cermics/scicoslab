@@ -607,7 +607,7 @@ fxpdemo_feedback = set_final_time (fxpdemo_feedback, "4 - 2 * 0.01");
 tol = [ "1e-6"; "1e-3"; "auto"; "4 - 2 * 0.01"; "0"; "ode4"; "auto" ];
 fxpdemo_feedback = set_solver_parameters (fxpdemo_feedback, tol);
 wks = ...
-   ["_final_simulation_time = 4 - 2 * 0.01"];
+   [];
 fxpdemo_feedback = set_model_workspace (fxpdemo_feedback, wks);
 
 fxpdemo_feedback = evaluate_model (fxpdemo_feedback);

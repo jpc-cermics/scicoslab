@@ -238,7 +238,7 @@ fm_modulate_direct = set_final_time (fm_modulate_direct, "0.08");
 tol = [ "auto"; "1e-3"; "auto"; "0.08"; "0"; "ode45"; "auto" ];
 fm_modulate_direct = set_solver_parameters (fm_modulate_direct, tol);
 wks = ...
-   ["_final_simulation_time = 0.08"];
+   [];
 fm_modulate_direct = set_model_workspace (fm_modulate_direct, wks);
 
 fm_modulate_direct = evaluate_model (fm_modulate_direct, %scicos_context);

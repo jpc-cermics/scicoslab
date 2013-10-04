@@ -301,7 +301,7 @@ vdp = set_final_time (vdp, "20");
 tol = [ "1e-6"; "1e-3"; "auto"; "20"; "0"; "ode45"; "auto" ];
 vdp = set_solver_parameters (vdp, tol);
 wks = ...
-   ["_final_simulation_time = 20"];
+   [];
 vdp = set_model_workspace (vdp, wks);
 
 vdp = evaluate_model (vdp, %scicos_context);

@@ -326,7 +326,7 @@ DiscreteTransferFcn = set_final_time (DiscreteTransferFcn, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode3"; "auto" ];
 DiscreteTransferFcn = set_solver_parameters (DiscreteTransferFcn, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 DiscreteTransferFcn = set_model_workspace (DiscreteTransferFcn, wks);
 
 DiscreteTransferFcn = evaluate_model (DiscreteTransferFcn, %scicos_context);

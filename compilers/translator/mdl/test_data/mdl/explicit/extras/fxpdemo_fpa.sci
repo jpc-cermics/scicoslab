@@ -1410,7 +1410,7 @@ fxpdemo_fpa = set_final_time (fxpdemo_fpa, "5");
 tol = [ "1e-6"; "1e-3"; "auto"; "5"; "0"; "ode4"; "auto" ];
 fxpdemo_fpa = set_solver_parameters (fxpdemo_fpa, tol);
 wks = ...
-   ["_final_simulation_time = 5"];
+   [];
 fxpdemo_fpa = set_model_workspace (fxpdemo_fpa, wks);
 
 fxpdemo_fpa = evaluate_model (fxpdemo_fpa, %scicos_context);

@@ -1938,7 +1938,7 @@ control_system = set_final_time (control_system, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode1"; "auto" ];
 control_system = set_solver_parameters (control_system, tol);
 wks = ...
-   ["_final_simulation_time = %inf"];
+   [];
 control_system = set_model_workspace (control_system, wks);
 
 control_system = evaluate_model (control_system);

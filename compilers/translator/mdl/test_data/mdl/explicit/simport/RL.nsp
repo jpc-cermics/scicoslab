@@ -278,7 +278,7 @@ RL = set_final_time (RL, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 RL = set_solver_parameters (RL, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 RL = set_model_workspace (RL, wks);
 
 RL = evaluate_model (RL);

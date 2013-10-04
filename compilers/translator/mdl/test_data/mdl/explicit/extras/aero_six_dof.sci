@@ -1104,7 +1104,7 @@ aero_six_dof = set_final_time (aero_six_dof, "10");
 tol = [ "1e-7"; "1e-5"; "auto"; "10"; "0"; "ode45"; "0.02" ];
 aero_six_dof = set_solver_parameters (aero_six_dof, tol);
 wks = ...
-   ["_final_simulation_time = 10"];
+   [];
 aero_six_dof = set_model_workspace (aero_six_dof, wks);
 
 aero_six_dof = evaluate_model (aero_six_dof, %scicos_context);

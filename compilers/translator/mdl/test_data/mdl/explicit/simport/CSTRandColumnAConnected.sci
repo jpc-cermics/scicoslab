@@ -2279,9 +2279,9 @@ CSTRandColumnAConnected = subsystem_0 ();
 CSTRandColumnAConnected = set_final_time (CSTRandColumnAConnected, "2000");
 tol = [ "auto"; "1e-9"; "auto"; "2000"; "0"; "ode15s"; "1" ];
 CSTRandColumnAConnected = set_solver_parameters (CSTRandColumnAConnected, tol);
+CSTRandColumnAConnected = set_model_init_fcn (CSTRandColumnAConnected, "parameters");
 wks = ...
-   ["_final_simulation_time = 2000";
-    "parameters"];
+   [];
 CSTRandColumnAConnected = set_model_workspace (CSTRandColumnAConnected, wks);
 
 CSTRandColumnAConnected = evaluate_model (CSTRandColumnAConnected, %scicos_context);

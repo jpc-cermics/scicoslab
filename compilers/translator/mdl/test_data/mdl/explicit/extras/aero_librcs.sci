@@ -706,7 +706,7 @@ aero_librcs = set_final_time (aero_librcs, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 aero_librcs = set_solver_parameters (aero_librcs, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 aero_librcs = set_model_workspace (aero_librcs, wks);
 
 aero_librcs = evaluate_model (aero_librcs, %scicos_context);

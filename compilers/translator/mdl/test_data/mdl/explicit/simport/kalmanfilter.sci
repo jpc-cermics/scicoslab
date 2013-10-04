@@ -1299,7 +1299,7 @@ kalmanfilte_r14r = set_final_time (kalmanfilte_r14r, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 kalmanfilte_r14r = set_solver_parameters (kalmanfilte_r14r, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 kalmanfilte_r14r = set_model_workspace (kalmanfilte_r14r, wks);
 
 kalmanfilte_r14r = evaluate_model (kalmanfilte_r14r, %scicos_context);

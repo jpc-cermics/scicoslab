@@ -422,7 +422,7 @@ DCPMmotorPWM = set_final_time (DCPMmotorPWM, "4");
 tol = [ "auto"; "1e-3"; "auto"; "4"; "0"; "ode45"; "auto" ];
 DCPMmotorPWM = set_solver_parameters (DCPMmotorPWM, tol);
 wks = ...
-   ["_final_simulation_time = 4"];
+   [];
 DCPMmotorPWM = set_model_workspace (DCPMmotorPWM, wks);
 
 DCPMmotorPWM = evaluate_model (DCPMmotorPWM, %scicos_context);

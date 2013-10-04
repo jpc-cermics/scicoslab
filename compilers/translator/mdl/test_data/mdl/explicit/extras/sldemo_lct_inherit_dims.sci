@@ -510,7 +510,7 @@ sldemo_lct_inherit_dims = set_final_time (sldemo_lct_inherit_dims, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_lct_inherit_dims = set_solver_parameters (sldemo_lct_inherit_dims, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 sldemo_lct_inherit_dims = set_model_workspace (sldemo_lct_inherit_dims, wks);
 
 sldemo_lct_inherit_dims = evaluate_model (sldemo_lct_inherit_dims, %scicos_context);

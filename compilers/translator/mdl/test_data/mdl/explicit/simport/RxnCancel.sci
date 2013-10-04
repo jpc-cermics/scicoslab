@@ -204,7 +204,7 @@ RxnCancelModel = set_final_time (RxnCancelModel, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode45"; "auto" ];
 RxnCancelModel = set_solver_parameters (RxnCancelModel, tol);
 wks = ...
-   ["_final_simulation_time = 100"];
+   [];
 RxnCancelModel = set_model_workspace (RxnCancelModel, wks);
 
 RxnCancelModel = evaluate_model (RxnCancelModel, %scicos_context);

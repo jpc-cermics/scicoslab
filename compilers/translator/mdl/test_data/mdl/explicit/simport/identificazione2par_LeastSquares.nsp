@@ -1209,7 +1209,7 @@ identificazione2par_LeastSquares = set_final_time (identificazione2par_LeastSqua
 tol = [ "auto"; "1e-3"; "auto"; "200.0"; "0"; "ode4"; "auto" ];
 identificazione2par_LeastSquares = set_solver_parameters (identificazione2par_LeastSquares, tol);
 wks = ...
-   ["_final_simulation_time = 200.0"];
+   [];
 identificazione2par_LeastSquares = set_model_workspace (identificazione2par_LeastSquares, wks);
 
 identificazione2par_LeastSquares = evaluate_model (identificazione2par_LeastSquares);

@@ -538,7 +538,7 @@ stopwatch = set_final_time (stopwatch, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode3"; "auto" ];
 stopwatch = set_solver_parameters (stopwatch, tol);
 wks = ...
-   ["_final_simulation_time = %inf"];
+   [];
 stopwatch = set_model_workspace (stopwatch, wks);
 
 stopwatch = evaluate_model (stopwatch);

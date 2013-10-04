@@ -598,7 +598,7 @@ Green_PDH = set_final_time (Green_PDH, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 Green_PDH = set_solver_parameters (Green_PDH, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 Green_PDH = set_model_workspace (Green_PDH, wks);
 
 Green_PDH = evaluate_model (Green_PDH, %scicos_context);

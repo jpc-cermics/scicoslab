@@ -162,7 +162,7 @@ RC_filter_HW = set_final_time (RC_filter_HW, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 RC_filter_HW = set_solver_parameters (RC_filter_HW, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 RC_filter_HW = set_model_workspace (RC_filter_HW, wks);
 
 RC_filter_HW = evaluate_model (RC_filter_HW, %scicos_context);

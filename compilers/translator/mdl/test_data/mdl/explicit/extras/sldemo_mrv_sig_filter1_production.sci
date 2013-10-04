@@ -159,7 +159,7 @@ sldemo_mrv_sig_filter1_production = set_final_time (sldemo_mrv_sig_filter1_produ
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_mrv_sig_filter1_production = set_solver_parameters (sldemo_mrv_sig_filter1_production, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 sldemo_mrv_sig_filter1_production = set_model_workspace (sldemo_mrv_sig_filter1_production, wks);
 
 sldemo_mrv_sig_filter1_production = evaluate_model (sldemo_mrv_sig_filter1_production, %scicos_context);

@@ -282,7 +282,7 @@ Nonlinear_Resistor = set_final_time (Nonlinear_Resistor, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 Nonlinear_Resistor = set_solver_parameters (Nonlinear_Resistor, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 Nonlinear_Resistor = set_model_workspace (Nonlinear_Resistor, wks);
 
 Nonlinear_Resistor = evaluate_model (Nonlinear_Resistor, %scicos_context);

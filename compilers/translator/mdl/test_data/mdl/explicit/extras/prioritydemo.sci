@@ -383,7 +383,7 @@ prioritydemo = set_final_time (prioritydemo, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "VariableStepDiscrete"; "auto" ];
 prioritydemo = set_solver_parameters (prioritydemo, tol);
 wks = ...
-   ["_final_simulation_time = %inf"];
+   [];
 prioritydemo = set_model_workspace (prioritydemo, wks);
 
 prioritydemo = evaluate_model (prioritydemo, %scicos_context);

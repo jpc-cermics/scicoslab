@@ -1763,7 +1763,7 @@ pwm = set_final_time (pwm, "3");
 tol = [ "auto"; "1e-3"; "auto"; "3"; "0"; "ode45"; "auto" ];
 pwm = set_solver_parameters (pwm, tol);
 wks = ...
-   ["_final_simulation_time = 3"];
+   [];
 pwm = set_model_workspace (pwm, wks);
 
 pwm = evaluate_model (pwm, %scicos_context);

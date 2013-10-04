@@ -7834,7 +7834,7 @@ powerwindow02 = set_final_time (powerwindow02, "%inf");
 tol = [ "auto"; "1e-2"; "auto"; "%inf"; "0"; "ode23tb"; "auto" ];
 powerwindow02 = set_solver_parameters (powerwindow02, tol);
 wks = ...
-   ["_final_simulation_time = %inf"];
+   [];
 powerwindow02 = set_model_workspace (powerwindow02, wks);
 
 powerwindow02 = evaluate_model (powerwindow02, %scicos_context);

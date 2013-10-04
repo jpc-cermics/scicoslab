@@ -144,7 +144,7 @@ sim_953 = set_final_time (sim_953, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode45"; "auto" ];
 sim_953 = set_solver_parameters (sim_953, tol);
 wks = ...
-   ["_final_simulation_time = 10"];
+   [];
 sim_953 = set_model_workspace (sim_953, wks);
 
 sim_953 = evaluate_model (sim_953, %scicos_context);

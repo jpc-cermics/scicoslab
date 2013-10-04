@@ -1747,7 +1747,7 @@ BWM = set_final_time (BWM, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 BWM = set_solver_parameters (BWM, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 BWM = set_model_workspace (BWM, wks);
 
 BWM = evaluate_model (BWM);

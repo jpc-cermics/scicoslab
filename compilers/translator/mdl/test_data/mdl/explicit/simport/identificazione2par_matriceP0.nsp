@@ -909,7 +909,7 @@ identificazioneSlotine_Ex8_12_versione2par_matriceP0 = set_final_time (identific
 tol = [ "auto"; "1e-3"; "auto"; "200.0"; "0"; "ode4"; "auto" ];
 identificazioneSlotine_Ex8_12_versione2par_matriceP0 = set_solver_parameters (identificazioneSlotine_Ex8_12_versione2par_matriceP0, tol);
 wks = ...
-   ["_final_simulation_time = 200.0"];
+   [];
 identificazioneSlotine_Ex8_12_versione2par_matriceP0 = set_model_workspace (identificazioneSlotine_Ex8_12_versione2par_matriceP0, wks);
 
 identificazioneSlotine_Ex8_12_versione2par_matriceP0 = evaluate_model (identificazioneSlotine_Ex8_12_versione2par_matriceP0);

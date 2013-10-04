@@ -251,7 +251,7 @@ mac_bandpass = set_final_time (mac_bandpass, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 mac_bandpass = set_solver_parameters (mac_bandpass, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 mac_bandpass = set_model_workspace (mac_bandpass, wks);
 
 mac_bandpass = evaluate_model (mac_bandpass, %scicos_context);

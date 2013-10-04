@@ -278,7 +278,7 @@ EdgeDetectionPicture = set_final_time (EdgeDetectionPicture, "0");
 tol = [ "auto"; "1e-3"; "auto"; "0"; "0"; "ode45"; "auto" ];
 EdgeDetectionPicture = set_solver_parameters (EdgeDetectionPicture, tol);
 wks = ...
-   ["_final_simulation_time = 0"];
+   [];
 EdgeDetectionPicture = set_model_workspace (EdgeDetectionPicture, wks);
 
 EdgeDetectionPicture = evaluate_model (EdgeDetectionPicture);

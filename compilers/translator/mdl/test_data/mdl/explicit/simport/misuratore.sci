@@ -122,7 +122,7 @@ misuratore = set_final_time (misuratore, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 misuratore = set_solver_parameters (misuratore, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 misuratore = set_model_workspace (misuratore, wks);
 
 misuratore = evaluate_model (misuratore, %scicos_context);

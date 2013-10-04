@@ -273,7 +273,7 @@ Filter2 = set_final_time (Filter2, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 Filter2 = set_solver_parameters (Filter2, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 Filter2 = set_model_workspace (Filter2, wks);
 
 Filter2 = evaluate_model (Filter2, %scicos_context);

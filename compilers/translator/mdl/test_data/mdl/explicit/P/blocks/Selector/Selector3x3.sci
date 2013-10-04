@@ -317,7 +317,7 @@ Selector3x3 = set_final_time (Selector3x3, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 Selector3x3 = set_solver_parameters (Selector3x3, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 Selector3x3 = set_model_workspace (Selector3x3, wks);
 
 Selector3x3 = evaluate_model (Selector3x3, %scicos_context);

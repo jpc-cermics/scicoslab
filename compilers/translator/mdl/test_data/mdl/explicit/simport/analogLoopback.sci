@@ -213,7 +213,7 @@ testModel = set_final_time (testModel, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode3"; "auto" ];
 testModel = set_solver_parameters (testModel, tol);
 wks = ...
-   ["_final_simulation_time = %inf"];
+   [];
 testModel = set_model_workspace (testModel, wks);
 
 testModel = evaluate_model (testModel, %scicos_context);

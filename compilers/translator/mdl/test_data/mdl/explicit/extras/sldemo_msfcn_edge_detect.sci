@@ -332,7 +332,7 @@ sldemo_msfcn_edge_detect = set_final_time (sldemo_msfcn_edge_detect, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode45"; "auto" ];
 sldemo_msfcn_edge_detect = set_solver_parameters (sldemo_msfcn_edge_detect, tol);
 wks = ...
-   ["_final_simulation_time = %inf"];
+   [];
 sldemo_msfcn_edge_detect = set_model_workspace (sldemo_msfcn_edge_detect, wks);
 
 sldemo_msfcn_edge_detect = evaluate_model (sldemo_msfcn_edge_detect, %scicos_context);

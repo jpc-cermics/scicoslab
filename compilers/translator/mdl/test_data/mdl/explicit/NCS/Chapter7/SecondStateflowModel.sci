@@ -374,7 +374,7 @@ SecondStateflowModel = set_final_time (SecondStateflowModel, "4");
 tol = [ "auto"; "1e-3"; "auto"; "4"; "0"; "VariableStepDiscrete"; "auto" ];
 SecondStateflowModel = set_solver_parameters (SecondStateflowModel, tol);
 wks = ...
-   ["_final_simulation_time = 4"];
+   [];
 SecondStateflowModel = set_model_workspace (SecondStateflowModel, wks);
 
 SecondStateflowModel = evaluate_model (SecondStateflowModel, %scicos_context);

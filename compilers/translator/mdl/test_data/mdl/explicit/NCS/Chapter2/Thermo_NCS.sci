@@ -588,10 +588,9 @@ Thermo_NCS = subsystem_0 ();
 Thermo_NCS = set_final_time (Thermo_NCS, "2 * 24 * 60 * 60");
 tol = [ "1e-6"; "1e-3"; "auto"; "2 * 24 * 60 * 60"; "0"; "ode45"; "auto" ];
 Thermo_NCS = set_solver_parameters (Thermo_NCS, tol);
+Thermo_NCS = set_model_preload_fcn (Thermo_NCS, "thermdat");
 wks = ...
-   ["_final_simulation_time = 2 * 24 * 60 * 60";
-    "thermdat";
-    " //   THERMDAT";
+   [" //   THERMDAT";
     " //   This script runs in conjunction with the ""Thermo_NCS""";
     " //   house thermodynamics demo.";
     " //   This is a version of the demo model from The MathWorks";

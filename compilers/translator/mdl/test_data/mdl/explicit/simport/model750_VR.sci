@@ -7105,10 +7105,10 @@ model750_VRedit2 = subsystem_0 ();
 model750_VRedit2 = set_final_time (model750_VRedit2, "50");
 tol = [ "auto"; "1e-3"; "auto"; "50"; "0"; "ode1"; "auto" ];
 model750_VRedit2 = set_solver_parameters (model750_VRedit2, tol);
+model750_VRedit2 = set_model_preload_fcn (model750_VRedit2, "eml.extrinsic(''wavread'')\n");
+model750_VRedit2 = set_model_init_fcn (model750_VRedit2, "model750init2\n");
 wks = ...
-   ["_final_simulation_time = 50";
-    "eml.extrinsic(''wavread'')";
-    "model750init2"];
+   [];
 model750_VRedit2 = set_model_workspace (model750_VRedit2, wks);
 
 model750_VRedit2 = evaluate_model (model750_VRedit2, %scicos_context);

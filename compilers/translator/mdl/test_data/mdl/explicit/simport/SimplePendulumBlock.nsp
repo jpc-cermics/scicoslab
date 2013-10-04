@@ -117,7 +117,7 @@ SimplePendulumBlock = set_final_time (SimplePendulumBlock, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 SimplePendulumBlock = set_solver_parameters (SimplePendulumBlock, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 SimplePendulumBlock = set_model_workspace (SimplePendulumBlock, wks);
 
 SimplePendulumBlock = evaluate_model (SimplePendulumBlock);

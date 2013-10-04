@@ -611,7 +611,7 @@ systemwithkalmanfilterandmeasurementnoiseSplitNoise = set_final_time (systemwith
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 systemwithkalmanfilterandmeasurementnoiseSplitNoise = set_solver_parameters (systemwithkalmanfilterandmeasurementnoiseSplitNoise, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 systemwithkalmanfilterandmeasurementnoiseSplitNoise = set_model_workspace (systemwithkalmanfilterandmeasurementnoiseSplitNoise, wks);
 
 systemwithkalmanfilterandmeasurementnoiseSplitNoise = evaluate_model (systemwithkalmanfilterandmeasurementnoiseSplitNoise);

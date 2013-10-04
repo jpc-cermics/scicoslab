@@ -532,7 +532,7 @@ triggeredsub = set_final_time (triggeredsub, "8");
 tol = [ "auto"; "1e-3"; "auto"; "8"; "0"; "VariableStepDiscrete"; ".1" ];
 triggeredsub = set_solver_parameters (triggeredsub, tol);
 wks = ...
-   ["_final_simulation_time = 8"];
+   [];
 triggeredsub = set_model_workspace (triggeredsub, wks);
 
 triggeredsub = evaluate_model (triggeredsub, %scicos_context);

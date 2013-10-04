@@ -2860,10 +2860,10 @@ Horizon_sl = subsystem_0 ();
 Horizon_sl = set_final_time (Horizon_sl, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 Horizon_sl = set_solver_parameters (Horizon_sl, tol);
+Horizon_sl = set_model_preload_fcn (Horizon_sl, "Template_PreloadFcn_CB;\n");
+Horizon_sl = set_model_init_fcn (Horizon_sl, "Template_InitFcn_CB;");
 wks = ...
-   ["_final_simulation_time = 10.0";
-    "Template_PreloadFcn_CB;";
-    "Template_InitFcn_CB"];
+   [];
 Horizon_sl = set_model_workspace (Horizon_sl, wks);
 
 Horizon_sl = evaluate_model (Horizon_sl, %scicos_context);

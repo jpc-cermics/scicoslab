@@ -83,7 +83,7 @@ Outport1 = set_final_time (Outport1, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
 Outport1 = set_solver_parameters (Outport1, tol);
 wks = ...
-   ["_final_simulation_time = 1"];
+   [];
 Outport1 = set_model_workspace (Outport1, wks);
 
 Outport1 = evaluate_model (Outport1);

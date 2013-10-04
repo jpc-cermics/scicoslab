@@ -3592,7 +3592,7 @@ sfundemos = set_final_time (sfundemos, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 sfundemos = set_solver_parameters (sfundemos, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 sfundemos = set_model_workspace (sfundemos, wks);
 
 sfundemos = evaluate_model (sfundemos);

@@ -147,16 +147,9 @@ test1 = subsystem_0 ();
 test1 = set_final_time (test1, "1000");
 tol = [ "auto"; "1e-3"; "auto"; "1000"; "0"; "VariableStepDiscrete"; "auto" ];
 test1 = set_solver_parameters (test1, tol);
+test1 = set_model_preload_fcn (test1, "deltat1               = 0.01;\n\nomega              = 10;\nzeta                  = sqrt(2)/2;\nA                      =  [0 1;-omega^2  -2*zeta*omega];\nBSBT               =  [0 0; 0 omega^4];\n\nP1                  = [0.0030    0.4333;  0.4333   86.8229];\n[Phi1, Dummy]     = c2d(A,BSBT,deltat1);\nGamma1            = chol(P1)'';");
 wks = ...
-   ["_final_simulation_time = 1000";
-    "deltat1 = 0.01;";
-    "omega = 10;";
-    "zeta = sqrt(2) / 2;";
-    "A = [0,1;-omega ^ 2,-2 * zeta * omega];";
-    "BSBT = [0,0;0,omega ^ 4];";
-    "P1 = [0.0030,0.4333;0.4333,86.8229];";
-    "[Phi1,Dummy] = c2d(A, BSBT, deltat1);";
-    "Gamma1 = chol(P1)''"];
+   [];
 test1 = set_model_workspace (test1, wks);
 
 test1 = evaluate_model (test1, %scicos_context);

@@ -839,7 +839,7 @@ Roboterarm = set_final_time (Roboterarm, "5");
 tol = [ "auto"; "1e-3"; "auto"; "5"; "0"; "ode45"; "auto" ];
 Roboterarm = set_solver_parameters (Roboterarm, tol);
 wks = ...
-   ["_final_simulation_time = 5"];
+   [];
 Roboterarm = set_model_workspace (Roboterarm, wks);
 
 Roboterarm = evaluate_model (Roboterarm);

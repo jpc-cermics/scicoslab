@@ -338,7 +338,7 @@ sl_subsys_iferr1 = set_final_time (sl_subsys_iferr1, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sl_subsys_iferr1 = set_solver_parameters (sl_subsys_iferr1, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 sl_subsys_iferr1 = set_model_workspace (sl_subsys_iferr1, wks);
 
 sl_subsys_iferr1 = evaluate_model (sl_subsys_iferr1, %scicos_context);

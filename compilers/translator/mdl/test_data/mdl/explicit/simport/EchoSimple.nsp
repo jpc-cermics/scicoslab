@@ -174,7 +174,7 @@ EchoSimple = set_final_time (EchoSimple, "30.0");
 tol = [ "auto"; "1e-3"; "auto"; "30.0"; "0"; "ode45"; "auto" ];
 EchoSimple = set_solver_parameters (EchoSimple, tol);
 wks = ...
-   ["_final_simulation_time = 30.0"];
+   [];
 EchoSimple = set_model_workspace (EchoSimple, wks);
 
 EchoSimple = evaluate_model (EchoSimple);

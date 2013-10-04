@@ -552,7 +552,7 @@ sampling1 = set_final_time (sampling1, "8");
 tol = [ "auto"; "1e-3"; "auto"; "8"; "0"; "ode45"; "0.001" ];
 sampling1 = set_solver_parameters (sampling1, tol);
 wks = ...
-   ["_final_simulation_time = 8"];
+   [];
 sampling1 = set_model_workspace (sampling1, wks);
 
 sampling1 = evaluate_model (sampling1, %scicos_context);

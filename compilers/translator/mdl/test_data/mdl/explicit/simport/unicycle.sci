@@ -299,8 +299,7 @@ wks = ...
     "ka = 32500; // N/m";
     "da = 10000; // Ns/m";
     "mr = 20; // kg";
-    "kr = 50000; // N/m";
-    "_final_simulation_time = 4"];
+    "kr = 50000; // N/m"];
 unicycle = set_model_workspace (unicycle, wks);
 
 unicycle = evaluate_model (unicycle, %scicos_context);

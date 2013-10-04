@@ -113,7 +113,7 @@ msd_lqr = set_final_time (msd_lqr, "10.0");
 tol = [ "1e-9"; "1e-6"; "auto"; "10.0"; "0"; "ode45"; "0.1" ];
 msd_lqr = set_solver_parameters (msd_lqr, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 msd_lqr = set_model_workspace (msd_lqr, wks);
 
 msd_lqr = evaluate_model (msd_lqr, %scicos_context);

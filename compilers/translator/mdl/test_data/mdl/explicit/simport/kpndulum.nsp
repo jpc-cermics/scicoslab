@@ -222,7 +222,7 @@ kpndulum = set_final_time (kpndulum, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode45"; "auto" ];
 kpndulum = set_solver_parameters (kpndulum, tol);
 wks = ...
-   ["_final_simulation_time = 100"];
+   [];
 kpndulum = set_model_workspace (kpndulum, wks);
 
 kpndulum = evaluate_model (kpndulum);

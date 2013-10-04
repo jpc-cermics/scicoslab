@@ -598,7 +598,7 @@ datatypedemo = set_final_time (datatypedemo, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "FixedStepDiscrete"; "auto" ];
 datatypedemo = set_solver_parameters (datatypedemo, tol);
 wks = ...
-   ["_final_simulation_time = 10"];
+   [];
 datatypedemo = set_model_workspace (datatypedemo, wks);
 
 datatypedemo = evaluate_model (datatypedemo);

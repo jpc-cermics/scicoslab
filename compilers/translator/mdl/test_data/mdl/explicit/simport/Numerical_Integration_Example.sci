@@ -162,7 +162,7 @@ Numerical_Integration_Example = set_final_time (Numerical_Integration_Example, "
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode45"; "auto" ];
 Numerical_Integration_Example = set_solver_parameters (Numerical_Integration_Example, tol);
 wks = ...
-   ["_final_simulation_time = 1"];
+   [];
 Numerical_Integration_Example = set_model_workspace (Numerical_Integration_Example, wks);
 
 Numerical_Integration_Example = evaluate_model (Numerical_Integration_Example, %scicos_context);

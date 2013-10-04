@@ -1783,7 +1783,7 @@ robot_v4 = set_final_time (robot_v4, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode45"; "auto" ];
 robot_v4 = set_solver_parameters (robot_v4, tol);
 wks = ...
-   ["_final_simulation_time = 10"];
+   [];
 robot_v4 = set_model_workspace (robot_v4, wks);
 
 robot_v4 = evaluate_model (robot_v4, %scicos_context);

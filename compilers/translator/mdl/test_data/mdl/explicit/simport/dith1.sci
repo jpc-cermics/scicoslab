@@ -473,7 +473,7 @@ dith1 = set_final_time (dith1, "tstop");
 tol = [ "auto"; "1e-3"; "auto"; "tstop"; "0"; "ode3"; "auto" ];
 dith1 = set_solver_parameters (dith1, tol);
 wks = ...
-   ["_final_simulation_time = tstop"];
+   [];
 dith1 = set_model_workspace (dith1, wks);
 
 dith1 = evaluate_model (dith1, %scicos_context);

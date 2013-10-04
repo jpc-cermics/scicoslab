@@ -886,7 +886,7 @@ simulink_master_PI = set_final_time (simulink_master_PI, "86400");
 tol = [ "auto"; "1e-3"; "auto"; "86400"; "0"; "ode23tb"; "auto" ];
 simulink_master_PI = set_solver_parameters (simulink_master_PI, tol);
 wks = ...
-   ["_final_simulation_time = 86400"];
+   [];
 simulink_master_PI = set_model_workspace (simulink_master_PI, wks);
 
 simulink_master_PI = evaluate_model (simulink_master_PI, %scicos_context);

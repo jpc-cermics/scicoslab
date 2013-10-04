@@ -1299,7 +1299,7 @@ sldemo_varsize_dataLengthAdapt = set_final_time (sldemo_varsize_dataLengthAdapt,
 tol = [ "auto"; "1e-3"; "auto"; "2.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_varsize_dataLengthAdapt = set_solver_parameters (sldemo_varsize_dataLengthAdapt, tol);
 wks = ...
-   ["_final_simulation_time = 2.0"];
+   [];
 sldemo_varsize_dataLengthAdapt = set_model_workspace (sldemo_varsize_dataLengthAdapt, wks);
 
 sldemo_varsize_dataLengthAdapt = evaluate_model (sldemo_varsize_dataLengthAdapt, %scicos_context);

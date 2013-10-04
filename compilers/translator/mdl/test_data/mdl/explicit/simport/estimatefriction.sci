@@ -2102,7 +2102,7 @@ estimatefriction = set_final_time (estimatefriction, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode5"; "auto" ];
 estimatefriction = set_solver_parameters (estimatefriction, tol);
 wks = ...
-   ["_final_simulation_time = 100"];
+   [];
 estimatefriction = set_model_workspace (estimatefriction, wks);
 
 estimatefriction = evaluate_model (estimatefriction, %scicos_context);

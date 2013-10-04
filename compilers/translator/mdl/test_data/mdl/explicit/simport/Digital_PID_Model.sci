@@ -1107,7 +1107,7 @@ Digital_PID_Model = set_final_time (Digital_PID_Model, "30");
 tol = [ "auto"; "1e-3"; "auto"; "30"; "0"; "ode5"; "auto" ];
 Digital_PID_Model = set_solver_parameters (Digital_PID_Model, tol);
 wks = ...
-   ["_final_simulation_time = 30"];
+   [];
 Digital_PID_Model = set_model_workspace (Digital_PID_Model, wks);
 
 Digital_PID_Model = evaluate_model (Digital_PID_Model, %scicos_context);

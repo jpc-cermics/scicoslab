@@ -585,7 +585,7 @@ fxpdemo_min_max_optimization = set_final_time (fxpdemo_min_max_optimization, "1"
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
 fxpdemo_min_max_optimization = set_solver_parameters (fxpdemo_min_max_optimization, tol);
 wks = ...
-   ["_final_simulation_time = 1"];
+   [];
 fxpdemo_min_max_optimization = set_model_workspace (fxpdemo_min_max_optimization, wks);
 
 fxpdemo_min_max_optimization = evaluate_model (fxpdemo_min_max_optimization, %scicos_context);

@@ -1782,8 +1782,7 @@ MMT_el_axis_tf2 = set_final_time (MMT_el_axis_tf2, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode45"; "auto" ];
 MMT_el_axis_tf2 = set_solver_parameters (MMT_el_axis_tf2, tol);
 wks = ...
-   ["DataTag0";
-    "_final_simulation_time = 1"];
+   ["DataTag0"];
 MMT_el_axis_tf2 = set_model_workspace (MMT_el_axis_tf2, wks);
 
 MMT_el_axis_tf2 = evaluate_model (MMT_el_axis_tf2, %scicos_context);

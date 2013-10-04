@@ -1628,7 +1628,7 @@ HH = set_final_time (HH, "200");
 tol = [ "auto"; "1e-3"; "auto"; "200"; "0"; "ode1"; "auto" ];
 HH = set_solver_parameters (HH, tol);
 wks = ...
-   ["_final_simulation_time = 200"];
+   [];
 HH = set_model_workspace (HH, wks);
 
 HH = evaluate_model (HH);

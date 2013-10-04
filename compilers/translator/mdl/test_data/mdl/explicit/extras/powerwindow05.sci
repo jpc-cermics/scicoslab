@@ -9189,7 +9189,7 @@ powerwindow05 = set_final_time (powerwindow05, "%inf");
 tol = [ "auto"; "1e-2"; "auto"; "%inf"; "0"; "ode23tb"; "auto" ];
 powerwindow05 = set_solver_parameters (powerwindow05, tol);
 wks = ...
-   ["_final_simulation_time = %inf"];
+   [];
 powerwindow05 = set_model_workspace (powerwindow05, wks);
 
 powerwindow05 = evaluate_model (powerwindow05, %scicos_context);

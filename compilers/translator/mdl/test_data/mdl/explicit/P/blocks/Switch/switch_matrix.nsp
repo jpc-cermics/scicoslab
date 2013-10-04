@@ -285,7 +285,7 @@ switch_matrix = set_final_time (switch_matrix, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 switch_matrix = set_solver_parameters (switch_matrix, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 switch_matrix = set_model_workspace (switch_matrix, wks);
 
 switch_matrix = evaluate_model (switch_matrix);

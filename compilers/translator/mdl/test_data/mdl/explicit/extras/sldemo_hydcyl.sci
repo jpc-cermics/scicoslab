@@ -316,8 +316,7 @@ wks = ...
     " // sldemo_hydcyl.mdl ";
     " // sldemo_hydcyl4.mdl";
     " // sldemo_hydrod.mdl";
-    "load(''sldemo_hydcyl_data'')";
-    "_final_simulation_time = 0.1"];
+    "load(''sldemo_hydcyl_data'')"];
 sldemo_hydcyl = set_model_workspace (sldemo_hydcyl, wks);
 
 sldemo_hydcyl = evaluate_model (sldemo_hydcyl, %scicos_context);

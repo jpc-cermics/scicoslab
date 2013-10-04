@@ -18686,7 +18686,7 @@ libsb2sl = set_final_time (libsb2sl, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 libsb2sl = set_solver_parameters (libsb2sl, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 libsb2sl = set_model_workspace (libsb2sl, wks);
 
 libsb2sl = evaluate_model (libsb2sl, %scicos_context);

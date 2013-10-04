@@ -1649,9 +1649,9 @@ aero_dap3dof = subsystem_0 ();
 aero_dap3dof = set_final_time (aero_dap3dof, "25");
 tol = [ "1e-6"; "1e-3"; "auto"; "25"; "0"; "ode45"; "auto" ];
 aero_dap3dof = set_solver_parameters (aero_dap3dof, tol);
+aero_dap3dof = set_model_preload_fcn (aero_dap3dof, "aero_dap3dofdata");
 wks = ...
-   ["_final_simulation_time = 25";
-    "aero_dap3dofdata"];
+   [];
 aero_dap3dof = set_model_workspace (aero_dap3dof, wks);
 
 aero_dap3dof = evaluate_model (aero_dap3dof, %scicos_context);

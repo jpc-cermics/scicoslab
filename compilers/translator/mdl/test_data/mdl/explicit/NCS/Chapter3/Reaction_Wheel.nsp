@@ -285,7 +285,7 @@ Reaction_Wheel = set_final_time (Reaction_Wheel, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 Reaction_Wheel = set_solver_parameters (Reaction_Wheel, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 Reaction_Wheel = set_model_workspace (Reaction_Wheel, wks);
 
 Reaction_Wheel = evaluate_model (Reaction_Wheel);

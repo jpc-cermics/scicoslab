@@ -215,9 +215,9 @@ pops = subsystem_0 ();
 pops = set_final_time (pops, "299");
 tol = [ "1e-6"; "1e-3"; "auto"; "299"; "0"; "ode45"; "auto" ];
 pops = set_solver_parameters (pops, tol);
+pops = set_model_preload_fcn (pops, "initial_pop=20;");
 wks = ...
-   ["_final_simulation_time = 299";
-    "initial_pop = 20"];
+   [];
 pops = set_model_workspace (pops, wks);
 
 pops = evaluate_model (pops, %scicos_context);

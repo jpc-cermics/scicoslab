@@ -278,12 +278,9 @@ Foucault_Pendulum = subsystem_0 ();
 Foucault_Pendulum = set_final_time (Foucault_Pendulum, "Tstop");
 tol = [ "auto"; "1e-3"; "auto"; "Tstop"; "0"; "ode45"; "2400" ];
 Foucault_Pendulum = set_solver_parameters (Foucault_Pendulum, tol);
+Foucault_Pendulum = set_model_preload_fcn (Foucault_Pendulum, "OmegaE = 7.2722e-05\nOmegaP = 2*pi/60\nLat = pi/4\nTstop = 2*pi/(OmegaE*sin(Lat))");
 wks = ...
-   ["_final_simulation_time = Tstop";
-    "OmegaE = 7.2722e-05";
-    "OmegaP = 2 * %pi / 60";
-    "Lat = %pi / 4";
-    "Tstop = 2 * %pi / (OmegaE * sin(Lat))"];
+   [];
 Foucault_Pendulum = set_model_workspace (Foucault_Pendulum, wks);
 
 Foucault_Pendulum = evaluate_model (Foucault_Pendulum, %scicos_context);

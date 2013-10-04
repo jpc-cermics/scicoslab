@@ -329,7 +329,7 @@ SimTut = set_final_time (SimTut, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "ode45"; "auto" ];
 SimTut = set_solver_parameters (SimTut, tol);
 wks = ...
-   ["_final_simulation_time = 20"];
+   [];
 SimTut = set_model_workspace (SimTut, wks);
 
 SimTut = evaluate_model (SimTut, %scicos_context);

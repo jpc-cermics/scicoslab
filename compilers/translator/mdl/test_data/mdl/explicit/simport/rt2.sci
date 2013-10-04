@@ -178,7 +178,7 @@ rt2 = set_final_time (rt2, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 rt2 = set_solver_parameters (rt2, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 rt2 = set_model_workspace (rt2, wks);
 
 rt2 = evaluate_model (rt2, %scicos_context);

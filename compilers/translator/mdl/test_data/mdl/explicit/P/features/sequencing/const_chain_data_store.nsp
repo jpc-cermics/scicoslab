@@ -196,7 +196,7 @@ const_chain_data_store = set_final_time (const_chain_data_store, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "VariableStepDiscrete"; "auto" ];
 const_chain_data_store = set_solver_parameters (const_chain_data_store, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 const_chain_data_store = set_model_workspace (const_chain_data_store, wks);
 
 const_chain_data_store = evaluate_model (const_chain_data_store);

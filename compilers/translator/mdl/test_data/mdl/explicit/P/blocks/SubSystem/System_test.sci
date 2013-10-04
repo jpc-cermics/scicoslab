@@ -133,7 +133,7 @@ System_test = set_final_time (System_test, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 System_test = set_solver_parameters (System_test, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 System_test = set_model_workspace (System_test, wks);
 
 System_test = evaluate_model (System_test, %scicos_context);

@@ -355,7 +355,7 @@ zeroxing = set_final_time (zeroxing, "10");
 tol = [ "1e-6"; "1e-3"; "auto"; "10"; "0"; "VariableStepDiscrete"; "auto" ];
 zeroxing = set_solver_parameters (zeroxing, tol);
 wks = ...
-   ["_final_simulation_time = 10"];
+   [];
 zeroxing = set_model_workspace (zeroxing, wks);
 
 zeroxing = evaluate_model (zeroxing, %scicos_context);

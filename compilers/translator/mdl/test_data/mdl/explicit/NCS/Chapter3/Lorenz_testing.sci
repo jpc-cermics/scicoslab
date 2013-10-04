@@ -468,11 +468,9 @@ Lorenz_testing = subsystem_0 ();
 Lorenz_testing = set_final_time (Lorenz_testing, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode113"; "auto" ];
 Lorenz_testing = set_solver_parameters (Lorenz_testing, tol);
+Lorenz_testing = set_model_preload_fcn (Lorenz_testing, "Sigma = 10;\nRho    = 28;\nBeta   = 8/3;");
 wks = ...
-   ["_final_simulation_time = 100";
-    "Sigma = 10;";
-    "Rho = 28;";
-    "Beta = 8 / 3"];
+   [];
 Lorenz_testing = set_model_workspace (Lorenz_testing, wks);
 
 Lorenz_testing = evaluate_model (Lorenz_testing, %scicos_context);

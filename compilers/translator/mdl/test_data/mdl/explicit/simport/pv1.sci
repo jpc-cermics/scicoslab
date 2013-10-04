@@ -380,7 +380,7 @@ pv1 = set_final_time (pv1, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "VariableStepDiscrete"; "0.02" ];
 pv1 = set_solver_parameters (pv1, tol);
 wks = ...
-   ["_final_simulation_time = 1"];
+   [];
 pv1 = set_model_workspace (pv1, wks);
 
 pv1 = evaluate_model (pv1, %scicos_context);

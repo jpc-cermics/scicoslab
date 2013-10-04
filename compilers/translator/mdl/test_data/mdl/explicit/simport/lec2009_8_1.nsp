@@ -426,7 +426,7 @@ lec2009_8_1 = set_final_time (lec2009_8_1, "30");
 tol = [ "auto"; "1e-3"; "auto"; "30"; "0"; "ode45"; "auto" ];
 lec2009_8_1 = set_solver_parameters (lec2009_8_1, tol);
 wks = ...
-   ["_final_simulation_time = 30"];
+   [];
 lec2009_8_1 = set_model_workspace (lec2009_8_1, wks);
 
 lec2009_8_1 = evaluate_model (lec2009_8_1);

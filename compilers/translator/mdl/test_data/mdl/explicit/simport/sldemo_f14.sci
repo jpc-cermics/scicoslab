@@ -1537,8 +1537,7 @@ tol = [ "1e-6"; "1e-4"; "auto"; "60"; "0"; "ode45"; "auto" ];
 sldemo_f14 = set_solver_parameters (sldemo_f14, tol);
 wks = ...
    ["DataTag0";
-    "f14dat";
-    "_final_simulation_time = 60"];
+    "f14dat"];
 sldemo_f14 = set_model_workspace (sldemo_f14, wks);
 
 sldemo_f14 = evaluate_model (sldemo_f14, %scicos_context);

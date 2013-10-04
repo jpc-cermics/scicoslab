@@ -315,7 +315,7 @@ Rounding = set_final_time (Rounding, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 Rounding = set_solver_parameters (Rounding, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 Rounding = set_model_workspace (Rounding, wks);
 
 Rounding = evaluate_model (Rounding, %scicos_context);

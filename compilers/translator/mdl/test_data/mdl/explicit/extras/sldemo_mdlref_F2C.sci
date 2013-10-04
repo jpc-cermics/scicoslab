@@ -177,7 +177,7 @@ sldemo_mdlref_F2C = set_final_time (sldemo_mdlref_F2C, "2 * 24 * 60 * 60");
 tol = [ "1e-6"; "1e-3"; "auto"; "2 * 24 * 60 * 60"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_mdlref_F2C = set_solver_parameters (sldemo_mdlref_F2C, tol);
 wks = ...
-   ["_final_simulation_time = 2 * 24 * 60 * 60"];
+   [];
 sldemo_mdlref_F2C = set_model_workspace (sldemo_mdlref_F2C, wks);
 
 sldemo_mdlref_F2C = evaluate_model (sldemo_mdlref_F2C, %scicos_context);

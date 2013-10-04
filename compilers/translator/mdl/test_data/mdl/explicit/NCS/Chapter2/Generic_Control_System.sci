@@ -344,7 +344,7 @@ Generic_Control_System = set_final_time (Generic_Control_System, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 Generic_Control_System = set_solver_parameters (Generic_Control_System, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 Generic_Control_System = set_model_workspace (Generic_Control_System, wks);
 
 Generic_Control_System = evaluate_model (Generic_Control_System, %scicos_context);

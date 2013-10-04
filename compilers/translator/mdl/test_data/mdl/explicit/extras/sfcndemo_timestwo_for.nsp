@@ -372,7 +372,7 @@ sfcndemo_timestwo_for = set_final_time (sfcndemo_timestwo_for, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode1"; "auto" ];
 sfcndemo_timestwo_for = set_solver_parameters (sfcndemo_timestwo_for, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 sfcndemo_timestwo_for = set_model_workspace (sfcndemo_timestwo_for, wks);
 
 sfcndemo_timestwo_for = evaluate_model (sfcndemo_timestwo_for);

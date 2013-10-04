@@ -1518,7 +1518,7 @@ BD_CONVCVT = set_final_time (BD_CONVCVT, "max(cyc_mph(:, 1))");
 tol = [ "1e-3"; "1e-3"; "auto"; "max(cyc_mph(:, 1))"; "0"; "ode1"; "1" ];
 BD_CONVCVT = set_solver_parameters (BD_CONVCVT, tol);
 wks = ...
-   ["_final_simulation_time = max(cyc_mph(:, 1))"];
+   [];
 BD_CONVCVT = set_model_workspace (BD_CONVCVT, wks);
 
 BD_CONVCVT = evaluate_model (BD_CONVCVT);

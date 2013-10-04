@@ -332,7 +332,7 @@ ccpi = set_final_time (ccpi, "10");
 tol = [ "1e-6"; "1e-3"; "auto"; "10"; "0"; "ode45"; "auto" ];
 ccpi = set_solver_parameters (ccpi, tol);
 wks = ...
-   ["_final_simulation_time = 10"];
+   [];
 ccpi = set_model_workspace (ccpi, wks);
 
 ccpi = evaluate_model (ccpi, %scicos_context);

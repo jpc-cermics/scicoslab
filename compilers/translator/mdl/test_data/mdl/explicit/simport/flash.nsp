@@ -290,7 +290,7 @@ flash = set_final_time (flash, "100");
 tol = [ "auto"; "1e-9"; "auto"; "100"; "0"; "ode15s"; "auto" ];
 flash = set_solver_parameters (flash, tol);
 wks = ...
-   ["_final_simulation_time = 100"];
+   [];
 flash = set_model_workspace (flash, wks);
 
 flash = evaluate_model (flash);

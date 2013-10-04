@@ -346,7 +346,7 @@ pitchcl = set_final_time (pitchcl, "10.0");
 tol = [ "1e-6"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 pitchcl = set_solver_parameters (pitchcl, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 pitchcl = set_model_workspace (pitchcl, wks);
 
 pitchcl = evaluate_model (pitchcl, %scicos_context);

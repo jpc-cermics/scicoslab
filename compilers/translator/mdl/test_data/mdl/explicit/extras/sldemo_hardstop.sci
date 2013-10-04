@@ -836,7 +836,7 @@ sldemo_hardstop = set_final_time (sldemo_hardstop, "2.0");
 tol = [ "1e-6"; "1e-6"; "auto"; "2.0"; "0"; "ode45"; "auto" ];
 sldemo_hardstop = set_solver_parameters (sldemo_hardstop, tol);
 wks = ...
-   ["_final_simulation_time = 2.0"];
+   [];
 sldemo_hardstop = set_model_workspace (sldemo_hardstop, wks);
 
 sldemo_hardstop = evaluate_model (sldemo_hardstop, %scicos_context);

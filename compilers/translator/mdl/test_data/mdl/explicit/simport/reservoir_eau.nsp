@@ -24527,7 +24527,7 @@ reservoir_eau = set_final_time (reservoir_eau, "300");
 tol = [ "auto"; "1e-4"; "auto"; "300"; "0"; "ode23tb"; "0.1" ];
 reservoir_eau = set_solver_parameters (reservoir_eau, tol);
 wks = ...
-   ["_final_simulation_time = 300"];
+   [];
 reservoir_eau = set_model_workspace (reservoir_eau, wks);
 
 reservoir_eau = evaluate_model (reservoir_eau);

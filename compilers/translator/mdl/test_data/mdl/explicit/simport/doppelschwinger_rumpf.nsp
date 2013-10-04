@@ -320,7 +320,7 @@ doppelschwinger_rumpf = set_final_time (doppelschwinger_rumpf, "50.0");
 tol = [ "auto"; "1e-6"; "auto"; "50.0"; "0"; "ode45"; "auto" ];
 doppelschwinger_rumpf = set_solver_parameters (doppelschwinger_rumpf, tol);
 wks = ...
-   ["_final_simulation_time = 50.0"];
+   [];
 doppelschwinger_rumpf = set_model_workspace (doppelschwinger_rumpf, wks);
 
 doppelschwinger_rumpf = evaluate_model (doppelschwinger_rumpf);

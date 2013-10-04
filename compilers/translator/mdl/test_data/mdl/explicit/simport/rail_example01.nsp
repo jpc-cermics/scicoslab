@@ -1690,7 +1690,7 @@ rail_example01 = set_final_time (rail_example01, "300");
 tol = [ "auto"; "1e-3"; "auto"; "300"; "0"; "FixedStepDiscrete"; "auto" ];
 rail_example01 = set_solver_parameters (rail_example01, tol);
 wks = ...
-   ["_final_simulation_time = 300"];
+   [];
 rail_example01 = set_model_workspace (rail_example01, wks);
 
 rail_example01 = evaluate_model (rail_example01);

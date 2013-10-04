@@ -200,7 +200,7 @@ matlab_fun_simple_code = set_final_time (matlab_fun_simple_code, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 matlab_fun_simple_code = set_solver_parameters (matlab_fun_simple_code, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 matlab_fun_simple_code = set_model_workspace (matlab_fun_simple_code, wks);
 
 matlab_fun_simple_code = evaluate_model (matlab_fun_simple_code, %scicos_context);

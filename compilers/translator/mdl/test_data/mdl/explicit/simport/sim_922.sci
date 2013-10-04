@@ -100,7 +100,7 @@ sim_922 = set_final_time (sim_922, "13");
 tol = [ "auto"; "1e-3"; "auto"; "13"; "0"; "ode45"; "auto" ];
 sim_922 = set_solver_parameters (sim_922, tol);
 wks = ...
-   ["_final_simulation_time = 13"];
+   [];
 sim_922 = set_model_workspace (sim_922, wks);
 
 sim_922 = evaluate_model (sim_922, %scicos_context);

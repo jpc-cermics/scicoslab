@@ -2272,7 +2272,7 @@ BD_PAR_SA = set_final_time (BD_PAR_SA, "max(cyc_mph(:, 1))");
 tol = [ "1e-3"; "1e-3"; "auto"; "max(cyc_mph(:, 1))"; "0"; "ode1"; "1" ];
 BD_PAR_SA = set_solver_parameters (BD_PAR_SA, tol);
 wks = ...
-   ["_final_simulation_time = max(cyc_mph(:, 1))"];
+   [];
 BD_PAR_SA = set_model_workspace (BD_PAR_SA, wks);
 
 BD_PAR_SA = evaluate_model (BD_PAR_SA);

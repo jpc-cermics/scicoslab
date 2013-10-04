@@ -509,7 +509,7 @@ fpendulum = set_final_time (fpendulum, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode45"; "auto" ];
 fpendulum = set_solver_parameters (fpendulum, tol);
 wks = ...
-   ["_final_simulation_time = 100"];
+   [];
 fpendulum = set_model_workspace (fpendulum, wks);
 
 fpendulum = evaluate_model (fpendulum);

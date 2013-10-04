@@ -116,7 +116,7 @@ ZeroOrderHoldMatrix = set_final_time (ZeroOrderHoldMatrix, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 ZeroOrderHoldMatrix = set_solver_parameters (ZeroOrderHoldMatrix, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 ZeroOrderHoldMatrix = set_model_workspace (ZeroOrderHoldMatrix, wks);
 
 ZeroOrderHoldMatrix = evaluate_model (ZeroOrderHoldMatrix, %scicos_context);

@@ -842,7 +842,7 @@ pendoloinverso_Asspoli_Statoaccessibile = set_final_time (pendoloinverso_Asspoli
 tol = [ "1e-6"; "1e-3"; "auto"; "%inf"; "0"; "ode45"; "auto" ];
 pendoloinverso_Asspoli_Statoaccessibile = set_solver_parameters (pendoloinverso_Asspoli_Statoaccessibile, tol);
 wks = ...
-   ["_final_simulation_time = %inf"];
+   [];
 pendoloinverso_Asspoli_Statoaccessibile = set_model_workspace (pendoloinverso_Asspoli_Statoaccessibile, wks);
 
 pendoloinverso_Asspoli_Statoaccessibile = evaluate_model (pendoloinverso_Asspoli_Statoaccessibile);

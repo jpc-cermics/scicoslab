@@ -381,7 +381,7 @@ closedloop1 = set_final_time (closedloop1, "60");
 tol = [ "auto"; "1e-3"; "auto"; "60"; "0"; "ode45"; "auto" ];
 closedloop1 = set_solver_parameters (closedloop1, tol);
 wks = ...
-   ["_final_simulation_time = 60"];
+   [];
 closedloop1 = set_model_workspace (closedloop1, wks);
 
 closedloop1 = evaluate_model (closedloop1);

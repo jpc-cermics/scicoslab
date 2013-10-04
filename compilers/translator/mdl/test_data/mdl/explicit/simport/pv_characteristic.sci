@@ -876,7 +876,7 @@ pv_characteristic = set_final_time (pv_characteristic, "5");
 tol = [ "auto"; "1e-3"; "auto"; "5"; "0"; "VariableStepDiscrete"; "0.02" ];
 pv_characteristic = set_solver_parameters (pv_characteristic, tol);
 wks = ...
-   ["_final_simulation_time = 5"];
+   [];
 pv_characteristic = set_model_workspace (pv_characteristic, wks);
 
 pv_characteristic = evaluate_model (pv_characteristic, %scicos_context);

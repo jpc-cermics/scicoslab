@@ -458,7 +458,7 @@ PredicteurSmith = set_final_time (PredicteurSmith, "40");
 tol = [ "auto"; "1e-3"; "auto"; "40"; "0"; "ode45"; "auto" ];
 PredicteurSmith = set_solver_parameters (PredicteurSmith, tol);
 wks = ...
-   ["_final_simulation_time = 40"];
+   [];
 PredicteurSmith = set_model_workspace (PredicteurSmith, wks);
 
 PredicteurSmith = evaluate_model (PredicteurSmith);

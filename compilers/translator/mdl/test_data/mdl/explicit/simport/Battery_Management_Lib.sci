@@ -21272,7 +21272,7 @@ Battery_Management_Lib = set_final_time (Battery_Management_Lib, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 Battery_Management_Lib = set_solver_parameters (Battery_Management_Lib, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 Battery_Management_Lib = set_model_workspace (Battery_Management_Lib, wks);
 
 Battery_Management_Lib = evaluate_model (Battery_Management_Lib, %scicos_context);

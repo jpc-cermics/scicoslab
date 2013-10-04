@@ -1068,7 +1068,7 @@ EchoDSKC6713 = set_final_time (EchoDSKC6713, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
 EchoDSKC6713 = set_solver_parameters (EchoDSKC6713, tol);
 wks = ...
-   ["_final_simulation_time = %inf"];
+   [];
 EchoDSKC6713 = set_model_workspace (EchoDSKC6713, wks);
 
 EchoDSKC6713 = evaluate_model (EchoDSKC6713);

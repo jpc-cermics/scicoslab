@@ -527,7 +527,7 @@ Me555SimulinkPendulum03 = set_final_time (Me555SimulinkPendulum03, "10.0");
 tol = [ "1e-6"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "0.05" ];
 Me555SimulinkPendulum03 = set_solver_parameters (Me555SimulinkPendulum03, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 Me555SimulinkPendulum03 = set_model_workspace (Me555SimulinkPendulum03, wks);
 
 Me555SimulinkPendulum03 = evaluate_model (Me555SimulinkPendulum03);

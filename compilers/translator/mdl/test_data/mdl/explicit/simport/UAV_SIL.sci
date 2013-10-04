@@ -9650,7 +9650,7 @@ UAV_SIL = set_final_time (UAV_SIL, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode3"; "auto" ];
 UAV_SIL = set_solver_parameters (UAV_SIL, tol);
 wks = ...
-   ["_final_simulation_time = 10"];
+   [];
 UAV_SIL = set_model_workspace (UAV_SIL, wks);
 
 UAV_SIL = evaluate_model (UAV_SIL, %scicos_context);

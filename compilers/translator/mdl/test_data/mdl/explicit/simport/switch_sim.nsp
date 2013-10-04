@@ -411,7 +411,7 @@ switch_sim = set_final_time (switch_sim, "400");
 tol = [ "auto"; "1e-3"; "auto"; "400"; "0"; "ode45"; ".013" ];
 switch_sim = set_solver_parameters (switch_sim, tol);
 wks = ...
-   ["_final_simulation_time = 400"];
+   [];
 switch_sim = set_model_workspace (switch_sim, wks);
 
 switch_sim = evaluate_model (switch_sim);

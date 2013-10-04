@@ -1006,12 +1006,9 @@ Lorenz_2 = subsystem_0 ();
 Lorenz_2 = set_final_time (Lorenz_2, "tstop");
 tol = [ "auto"; "1e-6"; "auto"; "tstop"; "0"; "ode45"; "1" ];
 Lorenz_2 = set_solver_parameters (Lorenz_2, tol);
+Lorenz_2 = set_model_preload_fcn (Lorenz_2, "Sigma = 10;\nRho    = 28;\nBeta   = 8/3;\ntstop = 20;");
 wks = ...
-   ["_final_simulation_time = tstop";
-    "Sigma = 10;";
-    "Rho = 28;";
-    "Beta = 8 / 3;";
-    "tstop = 20"];
+   [];
 Lorenz_2 = set_model_workspace (Lorenz_2, wks);
 
 Lorenz_2 = evaluate_model (Lorenz_2, %scicos_context);

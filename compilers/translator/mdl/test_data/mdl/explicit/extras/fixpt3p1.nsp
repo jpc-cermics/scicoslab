@@ -1205,7 +1205,7 @@ fixpt3p1 = set_final_time (fixpt3p1, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 fixpt3p1 = set_solver_parameters (fixpt3p1, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 fixpt3p1 = set_model_workspace (fixpt3p1, wks);
 
 fixpt3p1 = evaluate_model (fixpt3p1);

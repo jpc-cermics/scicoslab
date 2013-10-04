@@ -144,7 +144,7 @@ MatLab7 = set_final_time (MatLab7, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 MatLab7 = set_solver_parameters (MatLab7, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 MatLab7 = set_model_workspace (MatLab7, wks);
 
 MatLab7 = evaluate_model (MatLab7, %scicos_context);

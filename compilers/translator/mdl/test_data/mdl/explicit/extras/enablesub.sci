@@ -567,7 +567,7 @@ enablesub = set_final_time (enablesub, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "VariableStepDiscrete"; "auto" ];
 enablesub = set_solver_parameters (enablesub, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 enablesub = set_model_workspace (enablesub, wks);
 
 enablesub = evaluate_model (enablesub, %scicos_context);

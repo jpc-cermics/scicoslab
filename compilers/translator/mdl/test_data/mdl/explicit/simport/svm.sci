@@ -770,7 +770,7 @@ svm = set_final_time (svm, "Tend");
 tol = [ "auto"; "1e-3"; "auto"; "Tend"; "0"; "ode3"; "Tstep" ];
 svm = set_solver_parameters (svm, tol);
 wks = ...
-   ["_final_simulation_time = Tend"];
+   [];
 svm = set_model_workspace (svm, wks);
 
 svm = evaluate_model (svm, %scicos_context);

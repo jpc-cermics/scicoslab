@@ -435,7 +435,7 @@ sldemo_tonegen = set_final_time (sldemo_tonegen, "30");
 tol = [ "auto"; "1e-3"; "auto"; "30"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_tonegen = set_solver_parameters (sldemo_tonegen, tol);
 wks = ...
-   ["_final_simulation_time = 30"];
+   [];
 sldemo_tonegen = set_model_workspace (sldemo_tonegen, wks);
 
 sldemo_tonegen = evaluate_model (sldemo_tonegen);

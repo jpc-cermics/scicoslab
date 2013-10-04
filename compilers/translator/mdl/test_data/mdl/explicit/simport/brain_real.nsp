@@ -31859,7 +31859,7 @@ brain = set_final_time (brain, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
 brain = set_solver_parameters (brain, tol);
 wks = ...
-   ["_final_simulation_time = %inf"];
+   [];
 brain = set_model_workspace (brain, wks);
 
 brain = evaluate_model (brain);

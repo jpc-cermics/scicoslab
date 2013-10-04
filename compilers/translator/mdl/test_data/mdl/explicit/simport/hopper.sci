@@ -8720,6 +8720,7 @@ hopper = subsystem_0 ();
 hopper = set_final_time (hopper, "5");
 tol = [ "auto"; "1e-3"; "auto"; "5"; "0"; "ode45"; "auto" ];
 hopper = set_solver_parameters (hopper, tol);
+hopper = set_model_preload_fcn (hopper, "Kd = 0;");
 wks = ...
    ["robot = planar_hopper(5);";
     "hopper_dyn(robot); // hack: see hopper_dyn source code for details";
@@ -8730,9 +8731,7 @@ wks = ...
     "qdot_init = zeros(nv, 1);";
     "q_init(2) = .6; // initial height of robot";
     "qdot_init(1) = 1; //initial velocity of the robot in the x direction";
-    "sample_t = .001;";
-    "_final_simulation_time = 5";
-    "Kd = 0"];
+    "sample_t = .001;"];
 hopper = set_model_workspace (hopper, wks);
 
 hopper = evaluate_model (hopper, %scicos_context);

@@ -837,7 +837,7 @@ identificazione_2par = set_final_time (identificazione_2par, "200.0");
 tol = [ "auto"; "1e-3"; "auto"; "200.0"; "0"; "ode4"; "auto" ];
 identificazione_2par = set_solver_parameters (identificazione_2par, tol);
 wks = ...
-   ["_final_simulation_time = 200.0"];
+   [];
 identificazione_2par = set_model_workspace (identificazione_2par, wks);
 
 identificazione_2par = evaluate_model (identificazione_2par);

@@ -157,7 +157,7 @@ sfcndemo_simomex = set_final_time (sfcndemo_simomex, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "ode5"; "auto" ];
 sfcndemo_simomex = set_solver_parameters (sfcndemo_simomex, tol);
 wks = ...
-   ["_final_simulation_time = 20"];
+   [];
 sfcndemo_simomex = set_model_workspace (sfcndemo_simomex, wks);
 
 sfcndemo_simomex = evaluate_model (sfcndemo_simomex, %scicos_context);

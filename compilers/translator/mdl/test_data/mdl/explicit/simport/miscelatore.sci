@@ -753,8 +753,7 @@ miscelatore = set_final_time (miscelatore, "60");
 tol = [ "auto"; "1e-3"; "auto"; "60"; "0"; "ode4"; "auto" ];
 miscelatore = set_solver_parameters (miscelatore, tol);
 wks = ...
-   ["_final_simulation_time = 60";
-    "clear(''all'')";
+   ["clear(''all'')";
     "close(''all'')";
     " // TRASDUTTORE DI TEMPERATURA";
     "K_T = 0.4;";

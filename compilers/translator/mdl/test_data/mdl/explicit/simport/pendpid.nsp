@@ -1170,20 +1170,9 @@ pendpid = subsystem_0 ();
 pendpid = set_final_time (pendpid, "20");
 tol = [ "1e-6"; "1e-3"; "auto"; "20"; "0"; "ode45"; "auto" ];
 pendpid = set_solver_parameters (pendpid, tol);
+pendpid = set_model_preload_fcn (pendpid, "%mass of the cart [kg]\nM = 0.5;\n\n%mass of the pendulum [kg]\nm = 0.2;\n\n%friction of the cart [N/m/sec]\nb = 0.1;\n\n%inertia of the pendulum [kg*m^2]\ni = 0.006;\n\n%gravity force [m/s^2]\ng = 9.8;\n\n%length to pendulum center of mass [m]\nl = 0.3;\n");
 wks = ...
-   ["_final_simulation_time = 20";
-    " //mass of the cart [kg]";
-    "M = 0.5;";
-    " //mass of the pendulum [kg]";
-    "m = 0.2;";
-    " //friction of the cart [N/m/sec]";
-    "b = 0.1;";
-    " //inertia of the pendulum [kg*m^2]";
-    "i = 0.006;";
-    " //gravity force [m/s^2]";
-    "g = 9.8;";
-    " //length to pendulum center of mass [m]";
-    "l = 0.3;"];
+   [];
 pendpid = set_model_workspace (pendpid, wks);
 
 pendpid = evaluate_model (pendpid);

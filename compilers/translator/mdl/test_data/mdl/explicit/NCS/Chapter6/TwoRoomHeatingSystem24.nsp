@@ -886,9 +886,9 @@ TwoRoomHeatingSystem24 = subsystem_0 ();
 TwoRoomHeatingSystem24 = set_final_time (TwoRoomHeatingSystem24, "Tend1");
 tol = [ "auto"; "1e-3"; "auto"; "Tend1"; "0"; "ode45"; "60" ];
 TwoRoomHeatingSystem24 = set_solver_parameters (TwoRoomHeatingSystem24, tol);
+TwoRoomHeatingSystem24 = set_model_preload_fcn (TwoRoomHeatingSystem24, "TwoRoomHouse24");
 wks = ...
-   ["_final_simulation_time = Tend1";
-    "TwoRoomHouse24"];
+   [];
 TwoRoomHeatingSystem24 = set_model_workspace (TwoRoomHeatingSystem24, wks);
 
 TwoRoomHeatingSystem24 = evaluate_model (TwoRoomHeatingSystem24);

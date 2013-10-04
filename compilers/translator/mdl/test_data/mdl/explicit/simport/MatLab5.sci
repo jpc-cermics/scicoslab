@@ -313,7 +313,7 @@ MatLab12 = set_final_time (MatLab12, "200");
 tol = [ "auto"; "1e-9"; "auto"; "200"; "0"; "ode45"; "0.01" ];
 MatLab12 = set_solver_parameters (MatLab12, tol);
 wks = ...
-   ["_final_simulation_time = 200"];
+   [];
 MatLab12 = set_model_workspace (MatLab12, wks);
 
 MatLab12 = evaluate_model (MatLab12, %scicos_context);

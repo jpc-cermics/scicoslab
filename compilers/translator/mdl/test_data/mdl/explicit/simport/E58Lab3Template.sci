@@ -495,7 +495,7 @@ E58_Lab3Template = set_final_time (E58_Lab3Template, "2");
 tol = [ "auto"; "1e-3"; "auto"; "2"; "0"; "ode4"; "auto" ];
 E58_Lab3Template = set_solver_parameters (E58_Lab3Template, tol);
 wks = ...
-   ["_final_simulation_time = 2"];
+   [];
 E58_Lab3Template = set_model_workspace (E58_Lab3Template, wks);
 
 E58_Lab3Template = evaluate_model (E58_Lab3Template, %scicos_context);

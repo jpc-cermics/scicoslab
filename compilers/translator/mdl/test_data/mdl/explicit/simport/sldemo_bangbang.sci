@@ -152,7 +152,7 @@ sldemo_bangbang = set_final_time (sldemo_bangbang, "100");
 tol = [ "1e-6"; "1e-6"; "auto"; "100"; "0"; "ode23"; "0.1" ];
 sldemo_bangbang = set_solver_parameters (sldemo_bangbang, tol);
 wks = ...
-   ["_final_simulation_time = 100"];
+   [];
 sldemo_bangbang = set_model_workspace (sldemo_bangbang, wks);
 
 sldemo_bangbang = evaluate_model (sldemo_bangbang, %scicos_context);

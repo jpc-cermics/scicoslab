@@ -529,7 +529,7 @@ SS_tutor = set_final_time (SS_tutor, "8.0");
 tol = [ "auto"; "1e-3"; "auto"; "8.0"; "0"; "FixedStepDiscrete"; "auto" ];
 SS_tutor = set_solver_parameters (SS_tutor, tol);
 wks = ...
-   ["_final_simulation_time = 8.0"];
+   [];
 SS_tutor = set_model_workspace (SS_tutor, wks);
 
 SS_tutor = evaluate_model (SS_tutor, %scicos_context);

@@ -313,7 +313,7 @@ msfcndemo_multirate = set_final_time (msfcndemo_multirate, "25");
 tol = [ "auto"; "1e-3"; "auto"; "25"; "0"; "ode4"; "auto" ];
 msfcndemo_multirate = set_solver_parameters (msfcndemo_multirate, tol);
 wks = ...
-   ["_final_simulation_time = 25"];
+   [];
 msfcndemo_multirate = set_model_workspace (msfcndemo_multirate, wks);
 
 msfcndemo_multirate = evaluate_model (msfcndemo_multirate);

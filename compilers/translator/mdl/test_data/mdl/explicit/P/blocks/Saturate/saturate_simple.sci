@@ -191,7 +191,7 @@ saturate_simple = set_final_time (saturate_simple, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 saturate_simple = set_solver_parameters (saturate_simple, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 saturate_simple = set_model_workspace (saturate_simple, wks);
 
 saturate_simple = evaluate_model (saturate_simple, %scicos_context);

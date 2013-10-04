@@ -6464,7 +6464,7 @@ vision_turtle = set_final_time (vision_turtle, "100000");
 tol = [ "auto"; "1e-3"; "auto"; "100000"; "0"; "FixedStepDiscrete"; "auto" ];
 vision_turtle = set_solver_parameters (vision_turtle, tol);
 wks = ...
-   ["_final_simulation_time = 100000"];
+   [];
 vision_turtle = set_model_workspace (vision_turtle, wks);
 
 vision_turtle = evaluate_model (vision_turtle, %scicos_context);

@@ -1040,7 +1040,7 @@ sldemo_foreach_repeat_scalar = set_final_time (sldemo_foreach_repeat_scalar, "1.
 tol = [ "auto"; "1e-3"; "auto"; "1.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_foreach_repeat_scalar = set_solver_parameters (sldemo_foreach_repeat_scalar, tol);
 wks = ...
-   ["_final_simulation_time = 1.0"];
+   [];
 sldemo_foreach_repeat_scalar = set_model_workspace (sldemo_foreach_repeat_scalar, wks);
 
 sldemo_foreach_repeat_scalar = evaluate_model (sldemo_foreach_repeat_scalar, %scicos_context);

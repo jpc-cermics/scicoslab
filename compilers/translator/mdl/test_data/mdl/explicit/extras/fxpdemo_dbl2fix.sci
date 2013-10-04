@@ -239,7 +239,7 @@ fxpdemo_dbl2fix = set_final_time (fxpdemo_dbl2fix, "1");
 tol = [ "1e-6"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
 fxpdemo_dbl2fix = set_solver_parameters (fxpdemo_dbl2fix, tol);
 wks = ...
-   ["_final_simulation_time = 1"];
+   [];
 fxpdemo_dbl2fix = set_model_workspace (fxpdemo_dbl2fix, wks);
 
 fxpdemo_dbl2fix = evaluate_model (fxpdemo_dbl2fix, %scicos_context);

@@ -515,7 +515,7 @@ MatLab1 = set_final_time (MatLab1, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode45"; "auto" ];
 MatLab1 = set_solver_parameters (MatLab1, tol);
 wks = ...
-   ["_final_simulation_time = 10"];
+   [];
 MatLab1 = set_model_workspace (MatLab1, wks);
 
 MatLab1 = evaluate_model (MatLab1, %scicos_context);

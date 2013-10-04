@@ -283,7 +283,7 @@ SimpleParameterID = set_final_time (SimpleParameterID, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 SimpleParameterID = set_solver_parameters (SimpleParameterID, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 SimpleParameterID = set_model_workspace (SimpleParameterID, wks);
 
 SimpleParameterID = evaluate_model (SimpleParameterID, %scicos_context);

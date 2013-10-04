@@ -367,7 +367,7 @@ lyapunov = set_final_time (lyapunov, "7.5");
 tol = [ "auto"; "1e-3"; "auto"; "7.5"; "0"; "ode1"; "auto" ];
 lyapunov = set_solver_parameters (lyapunov, tol);
 wks = ...
-   ["_final_simulation_time = 7.5"];
+   [];
 lyapunov = set_model_workspace (lyapunov, wks);
 
 lyapunov = evaluate_model (lyapunov, %scicos_context);

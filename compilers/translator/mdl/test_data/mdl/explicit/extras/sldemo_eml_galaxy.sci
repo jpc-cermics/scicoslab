@@ -1405,7 +1405,7 @@ sldemo_eml_galaxy = set_final_time (sldemo_eml_galaxy, "250");
 tol = [ "auto"; "1e-3"; "auto"; "250"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_eml_galaxy = set_solver_parameters (sldemo_eml_galaxy, tol);
 wks = ...
-   ["_final_simulation_time = 250"];
+   [];
 sldemo_eml_galaxy = set_model_workspace (sldemo_eml_galaxy, wks);
 
 sldemo_eml_galaxy = evaluate_model (sldemo_eml_galaxy, %scicos_context);

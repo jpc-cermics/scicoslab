@@ -512,7 +512,7 @@ hamming = set_final_time (hamming, "10 ^ 6");
 tol = [ "auto"; "1e-3"; "auto"; "10 ^ 6"; "0"; "ode45"; "auto" ];
 hamming = set_solver_parameters (hamming, tol);
 wks = ...
-   ["_final_simulation_time = 10 ^ 6"];
+   [];
 hamming = set_model_workspace (hamming, wks);
 
 hamming = evaluate_model (hamming);

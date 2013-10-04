@@ -131,7 +131,7 @@ sumSingleInputM = set_final_time (sumSingleInputM, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 sumSingleInputM = set_solver_parameters (sumSingleInputM, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 sumSingleInputM = set_model_workspace (sumSingleInputM, wks);
 
 sumSingleInputM = evaluate_model (sumSingleInputM, %scicos_context);

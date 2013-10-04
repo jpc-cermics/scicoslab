@@ -3567,7 +3567,7 @@ dstat_4leg = set_final_time (dstat_4leg, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode45"; "auto" ];
 dstat_4leg = set_solver_parameters (dstat_4leg, tol);
 wks = ...
-   ["_final_simulation_time = 1"];
+   [];
 dstat_4leg = set_model_workspace (dstat_4leg, wks);
 
 dstat_4leg = evaluate_model (dstat_4leg, %scicos_context);

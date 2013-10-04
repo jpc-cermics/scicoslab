@@ -2248,7 +2248,7 @@ blocks_demo = set_final_time (blocks_demo, "2 * %pi");
 tol = [ "auto"; "1e-3"; "auto"; "2 * %pi"; "0"; "ode45"; "auto" ];
 blocks_demo = set_solver_parameters (blocks_demo, tol);
 wks = ...
-   ["_final_simulation_time = 2 * %pi"];
+   [];
 blocks_demo = set_model_workspace (blocks_demo, wks);
 
 blocks_demo = evaluate_model (blocks_demo);

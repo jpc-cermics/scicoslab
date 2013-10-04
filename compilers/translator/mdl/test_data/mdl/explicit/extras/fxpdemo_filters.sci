@@ -1108,9 +1108,9 @@ fxpdemo_filters = subsystem_0 ();
 fxpdemo_filters = set_final_time (fxpdemo_filters, "1");
 tol = [ "1e-6"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
 fxpdemo_filters = set_solver_parameters (fxpdemo_filters, tol);
+fxpdemo_filters = set_model_init_fcn (fxpdemo_filters, "; ");
 wks = ...
-   ["_final_simulation_time = 1";
-    ];
+   [];
 fxpdemo_filters = set_model_workspace (fxpdemo_filters, wks);
 
 fxpdemo_filters = evaluate_model (fxpdemo_filters, %scicos_context);

@@ -543,7 +543,7 @@ lab = set_final_time (lab, "10");
 tol = [ "1e-6"; "1e-3"; "auto"; "10"; "0"; "ode2"; "auto" ];
 lab = set_solver_parameters (lab, tol);
 wks = ...
-   ["_final_simulation_time = 10"];
+   [];
 lab = set_model_workspace (lab, wks);
 
 lab = evaluate_model (lab, %scicos_context);

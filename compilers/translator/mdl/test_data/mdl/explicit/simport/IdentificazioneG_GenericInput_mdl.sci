@@ -431,7 +431,7 @@ IdentificazioneG_GenericInput_mdl = set_final_time (IdentificazioneG_GenericInpu
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode45"; "auto" ];
 IdentificazioneG_GenericInput_mdl = set_solver_parameters (IdentificazioneG_GenericInput_mdl, tol);
 wks = ...
-   ["_final_simulation_time = 100"];
+   [];
 IdentificazioneG_GenericInput_mdl = set_model_workspace (IdentificazioneG_GenericInput_mdl, wks);
 
 IdentificazioneG_GenericInput_mdl = evaluate_model (IdentificazioneG_GenericInput_mdl, %scicos_context);

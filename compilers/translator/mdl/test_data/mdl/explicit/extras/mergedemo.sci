@@ -482,7 +482,7 @@ mergedemo = set_final_time (mergedemo, "20");
 tol = [ "1e-6"; "1e-3"; "auto"; "20"; "0"; "VariableStepDiscrete"; ".1" ];
 mergedemo = set_solver_parameters (mergedemo, tol);
 wks = ...
-   ["_final_simulation_time = 20"];
+   [];
 mergedemo = set_model_workspace (mergedemo, wks);
 
 mergedemo = evaluate_model (mergedemo, %scicos_context);

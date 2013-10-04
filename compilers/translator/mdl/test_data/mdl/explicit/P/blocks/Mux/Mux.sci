@@ -358,7 +358,7 @@ Mux = set_final_time (Mux, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 Mux = set_solver_parameters (Mux, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 Mux = set_model_workspace (Mux, wks);
 
 Mux = evaluate_model (Mux, %scicos_context);

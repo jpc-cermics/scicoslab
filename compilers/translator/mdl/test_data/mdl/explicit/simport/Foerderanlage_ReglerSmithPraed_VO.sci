@@ -198,7 +198,7 @@ Foerderanlage_ReglerSmithPraed_VO = set_final_time (Foerderanlage_ReglerSmithPra
 tol = [ "auto"; "1e-3"; "auto"; "200"; "0"; "ode45"; "0.01" ];
 Foerderanlage_ReglerSmithPraed_VO = set_solver_parameters (Foerderanlage_ReglerSmithPraed_VO, tol);
 wks = ...
-   ["_final_simulation_time = 200"];
+   [];
 Foerderanlage_ReglerSmithPraed_VO = set_model_workspace (Foerderanlage_ReglerSmithPraed_VO, wks);
 
 Foerderanlage_ReglerSmithPraed_VO = evaluate_model (Foerderanlage_ReglerSmithPraed_VO, %scicos_context);

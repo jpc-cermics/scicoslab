@@ -354,7 +354,7 @@ sldemo_VariableTransportDelay = set_final_time (sldemo_VariableTransportDelay, "
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "0.01" ];
 sldemo_VariableTransportDelay = set_solver_parameters (sldemo_VariableTransportDelay, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 sldemo_VariableTransportDelay = set_model_workspace (sldemo_VariableTransportDelay, wks);
 
 sldemo_VariableTransportDelay = evaluate_model (sldemo_VariableTransportDelay);

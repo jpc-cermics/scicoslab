@@ -649,7 +649,7 @@ tts_model = set_final_time (tts_model, "9000");
 tol = [ "auto"; "1e-6"; "auto"; "9000"; "0"; "ode45"; "1" ];
 tts_model = set_solver_parameters (tts_model, tol);
 wks = ...
-   ["_final_simulation_time = 9000"];
+   [];
 tts_model = set_model_workspace (tts_model, wks);
 
 tts_model = evaluate_model (tts_model);

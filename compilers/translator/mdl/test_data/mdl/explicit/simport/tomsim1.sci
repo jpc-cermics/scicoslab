@@ -164,7 +164,7 @@ tomsim1 = set_final_time (tomsim1, "10.0");
 tol = [ "auto"; "1e-4"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 tomsim1 = set_solver_parameters (tomsim1, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 tomsim1 = set_model_workspace (tomsim1, wks);
 
 tomsim1 = evaluate_model (tomsim1, %scicos_context);

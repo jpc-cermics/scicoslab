@@ -853,7 +853,7 @@ setpoint_1 = set_final_time (setpoint_1, "200");
 tol = [ "auto"; "1e-3"; "auto"; "200"; "0"; "ode45"; "0.05" ];
 setpoint_1 = set_solver_parameters (setpoint_1, tol);
 wks = ...
-   ["_final_simulation_time = 200"];
+   [];
 setpoint_1 = set_model_workspace (setpoint_1, wks);
 
 setpoint_1 = evaluate_model (setpoint_1, %scicos_context);

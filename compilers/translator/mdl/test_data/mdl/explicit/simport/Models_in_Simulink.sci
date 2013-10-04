@@ -405,7 +405,7 @@ Models_in_Simulink2 = set_final_time (Models_in_Simulink2, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode45"; "auto" ];
 Models_in_Simulink2 = set_solver_parameters (Models_in_Simulink2, tol);
 wks = ...
-   ["_final_simulation_time = 1"];
+   [];
 Models_in_Simulink2 = set_model_workspace (Models_in_Simulink2, wks);
 
 Models_in_Simulink2 = evaluate_model (Models_in_Simulink2, %scicos_context);

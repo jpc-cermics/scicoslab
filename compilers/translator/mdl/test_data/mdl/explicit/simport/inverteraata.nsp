@@ -9292,7 +9292,7 @@ inverteraata = set_final_time (inverteraata, "1.5");
 tol = [ "auto"; "1e-3"; "auto"; "1.5"; "0"; "ode1"; "auto" ];
 inverteraata = set_solver_parameters (inverteraata, tol);
 wks = ...
-   ["_final_simulation_time = 1.5"];
+   [];
 inverteraata = set_model_workspace (inverteraata, wks);
 
 inverteraata = evaluate_model (inverteraata);

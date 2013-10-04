@@ -1766,7 +1766,7 @@ sldemo_doublebounce = set_final_time (sldemo_doublebounce, "42");
 tol = [ "auto"; "auto"; "auto"; "42"; "0"; "ode23"; "0.01" ];
 sldemo_doublebounce = set_solver_parameters (sldemo_doublebounce, tol);
 wks = ...
-   ["_final_simulation_time = 42"];
+   [];
 sldemo_doublebounce = set_model_workspace (sldemo_doublebounce, wks);
 
 sldemo_doublebounce = evaluate_model (sldemo_doublebounce);

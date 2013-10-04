@@ -373,7 +373,7 @@ simplebusdemo_nv = set_final_time (simplebusdemo_nv, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "FixedStepDiscrete"; ".05" ];
 simplebusdemo_nv = set_solver_parameters (simplebusdemo_nv, tol);
 wks = ...
-   ["_final_simulation_time = 10"];
+   [];
 simplebusdemo_nv = set_model_workspace (simplebusdemo_nv, wks);
 
 simplebusdemo_nv = evaluate_model (simplebusdemo_nv);

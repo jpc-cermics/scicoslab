@@ -536,7 +536,7 @@ Product_vectors = set_final_time (Product_vectors, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode45"; "auto" ];
 Product_vectors = set_solver_parameters (Product_vectors, tol);
 wks = ...
-   ["_final_simulation_time = 1"];
+   [];
 Product_vectors = set_model_workspace (Product_vectors, wks);
 
 Product_vectors = evaluate_model (Product_vectors, %scicos_context);

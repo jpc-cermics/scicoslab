@@ -133,7 +133,7 @@ Selector_StartingIndex = set_final_time (Selector_StartingIndex, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 Selector_StartingIndex = set_solver_parameters (Selector_StartingIndex, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 Selector_StartingIndex = set_model_workspace (Selector_StartingIndex, wks);
 
 Selector_StartingIndex = evaluate_model (Selector_StartingIndex);

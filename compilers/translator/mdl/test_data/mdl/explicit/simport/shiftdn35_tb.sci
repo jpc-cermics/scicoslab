@@ -4635,9 +4635,9 @@ shiftdn35_tb = subsystem_0 ();
 shiftdn35_tb = set_final_time (shiftdn35_tb, "1000");
 tol = [ "auto"; "1e-3"; "auto"; "1000"; "0"; "ode45"; "auto" ];
 shiftdn35_tb = set_solver_parameters (shiftdn35_tb, tol);
+shiftdn35_tb = set_model_preload_fcn (shiftdn35_tb, "total_errors=0;");
 wks = ...
-   ["_final_simulation_time = 1000";
-    "total_errors = 0"];
+   [];
 shiftdn35_tb = set_model_workspace (shiftdn35_tb, wks);
 
 shiftdn35_tb = evaluate_model (shiftdn35_tb, %scicos_context);

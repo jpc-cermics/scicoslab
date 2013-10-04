@@ -45603,7 +45603,7 @@ WaterRunner_closed = set_final_time (WaterRunner_closed, "15");
 tol = [ "auto"; "1e-3"; "auto"; "15"; "0"; "ode23s"; "auto" ];
 WaterRunner_closed = set_solver_parameters (WaterRunner_closed, tol);
 wks = ...
-   ["_final_simulation_time = 15"];
+   [];
 WaterRunner_closed = set_model_workspace (WaterRunner_closed, wks);
 
 WaterRunner_closed = evaluate_model (WaterRunner_closed);

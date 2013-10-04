@@ -87,7 +87,7 @@ SIM_Fig2_37 = set_final_time (SIM_Fig2_37, "7");
 tol = [ "auto"; "1e-3"; "auto"; "7"; "0"; "ode45"; "auto" ];
 SIM_Fig2_37 = set_solver_parameters (SIM_Fig2_37, tol);
 wks = ...
-   ["_final_simulation_time = 7"];
+   [];
 SIM_Fig2_37 = set_model_workspace (SIM_Fig2_37, wks);
 
 SIM_Fig2_37 = evaluate_model (SIM_Fig2_37, %scicos_context);

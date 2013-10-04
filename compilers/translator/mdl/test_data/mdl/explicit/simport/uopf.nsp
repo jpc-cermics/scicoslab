@@ -969,7 +969,7 @@ uopf = set_final_time (uopf, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
 uopf = set_solver_parameters (uopf, tol);
 wks = ...
-   ["_final_simulation_time = %inf"];
+   [];
 uopf = set_model_workspace (uopf, wks);
 
 uopf = evaluate_model (uopf);

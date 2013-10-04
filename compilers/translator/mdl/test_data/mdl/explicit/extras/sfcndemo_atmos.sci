@@ -302,7 +302,7 @@ sfcndemo_atmos = set_final_time (sfcndemo_atmos, "1200");
 tol = [ "auto"; "1e-3"; "auto"; "1200"; "0"; "ode1"; "auto" ];
 sfcndemo_atmos = set_solver_parameters (sfcndemo_atmos, tol);
 wks = ...
-   ["_final_simulation_time = 1200"];
+   [];
 sfcndemo_atmos = set_model_workspace (sfcndemo_atmos, wks);
 
 sfcndemo_atmos = evaluate_model (sfcndemo_atmos, %scicos_context);

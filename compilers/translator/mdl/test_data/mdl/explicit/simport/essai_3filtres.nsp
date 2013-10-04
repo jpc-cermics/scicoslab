@@ -276,7 +276,7 @@ essai_3filtres = set_final_time (essai_3filtres, "0.01");
 tol = [ "auto"; "1e-3"; "auto"; "0.01"; "0"; "ode45"; "auto" ];
 essai_3filtres = set_solver_parameters (essai_3filtres, tol);
 wks = ...
-   ["_final_simulation_time = 0.01"];
+   [];
 essai_3filtres = set_model_workspace (essai_3filtres, wks);
 
 essai_3filtres = evaluate_model (essai_3filtres);

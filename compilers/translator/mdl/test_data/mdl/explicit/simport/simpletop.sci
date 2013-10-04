@@ -451,7 +451,7 @@ simpletop = set_final_time (simpletop, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 simpletop = set_solver_parameters (simpletop, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 simpletop = set_model_workspace (simpletop, wks);
 
 simpletop = evaluate_model (simpletop, %scicos_context);

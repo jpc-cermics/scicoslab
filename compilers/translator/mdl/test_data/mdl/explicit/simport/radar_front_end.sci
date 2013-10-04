@@ -654,7 +654,7 @@ radar_front_end = set_final_time (radar_front_end, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 radar_front_end = set_solver_parameters (radar_front_end, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 radar_front_end = set_model_workspace (radar_front_end, wks);
 
 radar_front_end = evaluate_model (radar_front_end, %scicos_context);

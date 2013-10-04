@@ -207,7 +207,7 @@ ME659SimulinkPendulum = set_final_time (ME659SimulinkPendulum, "10.0");
 tol = [ "1e-6"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "0.001" ];
 ME659SimulinkPendulum = set_solver_parameters (ME659SimulinkPendulum, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 ME659SimulinkPendulum = set_model_workspace (ME659SimulinkPendulum, wks);
 
 ME659SimulinkPendulum = evaluate_model (ME659SimulinkPendulum);

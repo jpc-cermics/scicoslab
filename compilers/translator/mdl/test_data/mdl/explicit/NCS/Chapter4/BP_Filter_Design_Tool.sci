@@ -71,7 +71,7 @@ BP_Filter_Design_Tool = set_final_time (BP_Filter_Design_Tool, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 BP_Filter_Design_Tool = set_solver_parameters (BP_Filter_Design_Tool, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 BP_Filter_Design_Tool = set_model_workspace (BP_Filter_Design_Tool, wks);
 
 BP_Filter_Design_Tool = evaluate_model (BP_Filter_Design_Tool, %scicos_context);

@@ -215,7 +215,7 @@ ZeroOrderHold = set_final_time (ZeroOrderHold, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 ZeroOrderHold = set_solver_parameters (ZeroOrderHold, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 ZeroOrderHold = set_model_workspace (ZeroOrderHold, wks);
 
 ZeroOrderHold = evaluate_model (ZeroOrderHold);

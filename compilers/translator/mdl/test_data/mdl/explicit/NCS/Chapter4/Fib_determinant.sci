@@ -415,7 +415,7 @@ Fib_determinant = set_final_time (Fib_determinant, "33");
 tol = [ "auto"; "1e-3"; "auto"; "33"; "0"; "FixedStepDiscrete"; "auto" ];
 Fib_determinant = set_solver_parameters (Fib_determinant, tol);
 wks = ...
-   ["_final_simulation_time = 33"];
+   [];
 Fib_determinant = set_model_workspace (Fib_determinant, wks);
 
 Fib_determinant = evaluate_model (Fib_determinant, %scicos_context);

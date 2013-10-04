@@ -44566,7 +44566,7 @@ rotation_92012 = set_final_time (rotation_92012, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode4"; "auto" ];
 rotation_92012 = set_solver_parameters (rotation_92012, tol);
 wks = ...
-   ["_final_simulation_time = %inf"];
+   [];
 rotation_92012 = set_model_workspace (rotation_92012, wks);
 
 rotation_92012 = evaluate_model (rotation_92012);

@@ -3514,9 +3514,9 @@ sldemo_suspn_3dof = subsystem_0 ();
 sldemo_suspn_3dof = set_final_time (sldemo_suspn_3dof, "100");
 tol = [ "1e-6"; "1e-3"; "auto"; "100"; "0"; "ode45"; "0.001" ];
 sldemo_suspn_3dof = set_solver_parameters (sldemo_suspn_3dof, tol);
+sldemo_suspn_3dof = set_model_preload_fcn (sldemo_suspn_3dof, "sldemo_suspn_3dof_data");
 wks = ...
-   ["_final_simulation_time = 100";
-    "sldemo_suspn_3dof_data"];
+   [];
 sldemo_suspn_3dof = set_model_workspace (sldemo_suspn_3dof, wks);
 
 sldemo_suspn_3dof = evaluate_model (sldemo_suspn_3dof, %scicos_context);

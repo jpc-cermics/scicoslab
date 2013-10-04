@@ -27413,7 +27413,7 @@ simuworld3 = set_final_time (simuworld3, "2200");
 tol = [ "auto"; "1"; "auto"; "2200"; "0"; "ode23s"; "auto" ];
 simuworld3 = set_solver_parameters (simuworld3, tol);
 wks = ...
-   ["_final_simulation_time = 2200"];
+   [];
 simuworld3 = set_model_workspace (simuworld3, wks);
 
 simuworld3 = evaluate_model (simuworld3, %scicos_context);

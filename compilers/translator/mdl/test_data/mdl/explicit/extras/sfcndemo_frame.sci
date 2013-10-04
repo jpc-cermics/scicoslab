@@ -1051,10 +1051,9 @@ sfcndemo_frame = subsystem_0 ();
 sfcndemo_frame = set_final_time (sfcndemo_frame, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
 sfcndemo_frame = set_solver_parameters (sfcndemo_frame, tol);
+sfcndemo_frame = set_model_preload_fcn (sfcndemo_frame, "a=ones(1,256);a(96:110)=zeros(1,15);a(148:162)=zeros(1,15);a=[a'', a''];");
 wks = ...
-   ["_final_simulation_time = 1";
-    "a = ones(1, 256);a(96: 110) = zeros(1, 15);a(148: 162) = zeros(1, 15);";
-    "a = [a'',a'']"];
+   [];
 sfcndemo_frame = set_model_workspace (sfcndemo_frame, wks);
 
 sfcndemo_frame = evaluate_model (sfcndemo_frame, %scicos_context);

@@ -240,16 +240,9 @@ State_Space = subsystem_0 ();
 State_Space = set_final_time (State_Space, "1000");
 tol = [ "auto"; "1e-10"; "auto"; "1000"; "0"; "ode45"; "auto" ];
 State_Space = set_solver_parameters (State_Space, tol);
+State_Space = set_model_preload_fcn (State_Space, "%State Space A, B, C and D  Matrix Values:\n\nA = [0  1;  -39.4366  -0.01];\nB = [0  0.1148]'';\nC = [1 0];\nD = 0;\n\n% Discrete Version with c2d_ncs\n\nSamp_Time = 0.01\n[phi gamma]=c2d_ncs(A,B,Samp_Time);");
 wks = ...
-   ["_final_simulation_time = 1000";
-    " //State Space A, B, C and D  Matrix Values:";
-    "A = [0,1;-39.4366,-0.01];";
-    "B = [0,0.1148]'';";
-    "C = [1,0];";
-    "D = 0;";
-    " // Discrete Version with c2d_ncs";
-    "Samp_Time = 0.01";
-    "[phi,gamma] = c2d_ncs(A, B, Samp_Time)"];
+   [];
 State_Space = set_model_workspace (State_Space, wks);
 
 State_Space = evaluate_model (State_Space, %scicos_context);

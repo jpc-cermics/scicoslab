@@ -384,7 +384,7 @@ model_3rdorder_PID = set_final_time (model_3rdorder_PID, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode113"; "auto" ];
 model_3rdorder_PID = set_solver_parameters (model_3rdorder_PID, tol);
 wks = ...
-   ["_final_simulation_time = 100"];
+   [];
 model_3rdorder_PID = set_model_workspace (model_3rdorder_PID, wks);
 
 model_3rdorder_PID = evaluate_model (model_3rdorder_PID);

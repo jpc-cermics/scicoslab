@@ -3979,7 +3979,7 @@ meart_host_60 = set_final_time (meart_host_60, "Inf");
 tol = [ "auto"; "1e-3"; "auto"; "Inf"; "0"; "FixedStepDiscrete"; "auto" ];
 meart_host_60 = set_solver_parameters (meart_host_60, tol);
 wks = ...
-   ["_final_simulation_time = Inf"];
+   [];
 meart_host_60 = set_model_workspace (meart_host_60, wks);
 
 meart_host_60 = evaluate_model (meart_host_60);

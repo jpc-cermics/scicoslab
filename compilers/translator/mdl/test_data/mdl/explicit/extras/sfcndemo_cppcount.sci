@@ -200,7 +200,7 @@ sfcndemo_cppcount = set_final_time (sfcndemo_cppcount, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "FixedStepDiscrete"; "auto" ];
 sfcndemo_cppcount = set_solver_parameters (sfcndemo_cppcount, tol);
 wks = ...
-   ["_final_simulation_time = 10"];
+   [];
 sfcndemo_cppcount = set_model_workspace (sfcndemo_cppcount, wks);
 
 sfcndemo_cppcount = evaluate_model (sfcndemo_cppcount, %scicos_context);

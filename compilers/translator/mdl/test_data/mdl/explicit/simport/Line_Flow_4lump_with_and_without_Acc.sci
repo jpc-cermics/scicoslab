@@ -3034,7 +3034,7 @@ Line_Flow_4lump_with_and_without_Acc = set_final_time (Line_Flow_4lump_with_and_
 tol = [ "auto"; "1e-3"; "auto"; "2"; "0"; "ode23s"; "auto" ];
 Line_Flow_4lump_with_and_without_Acc = set_solver_parameters (Line_Flow_4lump_with_and_without_Acc, tol);
 wks = ...
-   ["_final_simulation_time = 2"];
+   [];
 Line_Flow_4lump_with_and_without_Acc = set_model_workspace (Line_Flow_4lump_with_and_without_Acc, wks);
 
 Line_Flow_4lump_with_and_without_Acc = evaluate_model (Line_Flow_4lump_with_and_without_Acc, %scicos_context);

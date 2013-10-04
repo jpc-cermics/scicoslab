@@ -316,7 +316,7 @@ s_LogDgl3 = set_final_time (s_LogDgl3, "500");
 tol = [ "1e-3"; "1e-3"; "auto"; "500"; "0"; "ode4"; "1" ];
 s_LogDgl3 = set_solver_parameters (s_LogDgl3, tol);
 wks = ...
-   ["_final_simulation_time = 500"];
+   [];
 s_LogDgl3 = set_model_workspace (s_LogDgl3, wks);
 
 s_LogDgl3 = evaluate_model (s_LogDgl3, %scicos_context);

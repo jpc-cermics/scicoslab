@@ -355,7 +355,7 @@ bounded_noise = set_final_time (bounded_noise, "7.5");
 tol = [ "auto"; "1e-3"; "auto"; "7.5"; "0"; "ode1"; "auto" ];
 bounded_noise = set_solver_parameters (bounded_noise, tol);
 wks = ...
-   ["_final_simulation_time = 7.5"];
+   [];
 bounded_noise = set_model_workspace (bounded_noise, wks);
 
 bounded_noise = evaluate_model (bounded_noise, %scicos_context);

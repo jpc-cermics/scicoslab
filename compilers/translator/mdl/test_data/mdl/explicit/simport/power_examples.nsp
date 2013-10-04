@@ -682,8 +682,7 @@ power_examples = set_final_time (power_examples, "1000");
 tol = [ "auto"; "1e-3"; "auto"; "1000"; "0"; "ode45"; "auto" ];
 power_examples = set_solver_parameters (power_examples, tol);
 wks = ...
-   ["DataTag0";
-    "_final_simulation_time = 1000"];
+   ["DataTag0"];
 power_examples = set_model_workspace (power_examples, wks);
 
 power_examples = evaluate_model (power_examples);

@@ -797,19 +797,9 @@ PID_Control_Vel_Estimates = subsystem_0 ();
 PID_Control_Vel_Estimates = set_final_time (PID_Control_Vel_Estimates, "2");
 tol = [ "auto"; "1e-3"; "auto"; "2"; "0"; "ode45"; "0.01" ];
 PID_Control_Vel_Estimates = set_solver_parameters (PID_Control_Vel_Estimates, tol);
+PID_Control_Vel_Estimates = set_model_preload_fcn (PID_Control_Vel_Estimates, "% Model Parameters:\nm                = 10;\nKspring       = 1000;\ndamp          = 20;\n\n% Gains:\nP               = 1;            % Proportional Gain\nI                = 100000;   % Integration Gain\nD               = 0.25;      % Derivative Gain\n\n% Values in Velocity Estimators\nalpha           = 1000;\nSamp_Time = 1e-4;");
 wks = ...
-   ["_final_simulation_time = 2";
-    " // Model Parameters:";
-    "m = 10;";
-    "Kspring = 1000;";
-    "damp = 20;";
-    " // Gains:";
-    "P = 1; // Proportional Gain";
-    "I = 100000; // Integration Gain";
-    "D = 0.25; // Derivative Gain";
-    " // Values in Velocity Estimators";
-    "alpha = 1000;";
-    "Samp_Time = 1e-4"];
+   [];
 PID_Control_Vel_Estimates = set_model_workspace (PID_Control_Vel_Estimates, wks);
 
 PID_Control_Vel_Estimates = evaluate_model (PID_Control_Vel_Estimates, %scicos_context);

@@ -468,7 +468,7 @@ dspstfft_daq = set_final_time (dspstfft_daq, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
 dspstfft_daq = set_solver_parameters (dspstfft_daq, tol);
 wks = ...
-   ["_final_simulation_time = %inf"];
+   [];
 dspstfft_daq = set_model_workspace (dspstfft_daq, wks);
 
 dspstfft_daq = evaluate_model (dspstfft_daq);

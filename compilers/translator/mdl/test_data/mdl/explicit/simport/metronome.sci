@@ -463,13 +463,9 @@ metronome = subsystem_0 ();
 metronome = set_final_time (metronome, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode45"; "auto" ];
 metronome = set_solver_parameters (metronome, tol);
+metronome = set_model_preload_fcn (metronome, "% click to initialize\nL = 3;  % pendulum length\nm = 10;  % pendulum mass\nM = 50*m; % cart mass\ng = 9.81; % gravity");
 wks = ...
-   ["_final_simulation_time = %inf";
-    " // click to initialize";
-    "L = 3; // pendulum length";
-    "m = 10; // pendulum mass";
-    "M = 50 * m; // cart mass";
-    "g = 9.81"];
+   [];
 metronome = set_model_workspace (metronome, wks);
 
 metronome = evaluate_model (metronome, %scicos_context);

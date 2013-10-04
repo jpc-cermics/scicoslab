@@ -552,7 +552,7 @@ sfcndemo_sfun_fcncall = set_final_time (sfcndemo_sfun_fcncall, "1");
 tol = [ "1e-6"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
 sfcndemo_sfun_fcncall = set_solver_parameters (sfcndemo_sfun_fcncall, tol);
 wks = ...
-   ["_final_simulation_time = 1"];
+   [];
 sfcndemo_sfun_fcncall = set_model_workspace (sfcndemo_sfun_fcncall, wks);
 
 sfcndemo_sfun_fcncall = evaluate_model (sfcndemo_sfun_fcncall);

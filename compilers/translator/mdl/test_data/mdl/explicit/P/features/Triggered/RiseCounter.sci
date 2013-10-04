@@ -182,7 +182,7 @@ RiseCounter = set_final_time (RiseCounter, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
 RiseCounter = set_solver_parameters (RiseCounter, tol);
 wks = ...
-   ["_final_simulation_time = 1"];
+   [];
 RiseCounter = set_model_workspace (RiseCounter, wks);
 
 RiseCounter = evaluate_model (RiseCounter, %scicos_context);

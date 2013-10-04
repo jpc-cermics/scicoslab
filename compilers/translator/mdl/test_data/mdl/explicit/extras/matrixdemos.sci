@@ -224,7 +224,7 @@ matrixdemos = set_final_time (matrixdemos, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 matrixdemos = set_solver_parameters (matrixdemos, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 matrixdemos = set_model_workspace (matrixdemos, wks);
 
 matrixdemos = evaluate_model (matrixdemos, %scicos_context);

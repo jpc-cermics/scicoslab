@@ -415,7 +415,7 @@ sl_subsys_trigerr1 = set_final_time (sl_subsys_trigerr1, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 sl_subsys_trigerr1 = set_solver_parameters (sl_subsys_trigerr1, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 sl_subsys_trigerr1 = set_model_workspace (sl_subsys_trigerr1, wks);
 
 sl_subsys_trigerr1 = evaluate_model (sl_subsys_trigerr1);

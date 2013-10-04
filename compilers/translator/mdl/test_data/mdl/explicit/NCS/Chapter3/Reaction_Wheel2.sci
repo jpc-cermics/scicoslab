@@ -2483,7 +2483,7 @@ Reaction_Wheel2 = set_final_time (Reaction_Wheel2, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 Reaction_Wheel2 = set_solver_parameters (Reaction_Wheel2, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 Reaction_Wheel2 = set_model_workspace (Reaction_Wheel2, wks);
 
 Reaction_Wheel2 = evaluate_model (Reaction_Wheel2, %scicos_context);

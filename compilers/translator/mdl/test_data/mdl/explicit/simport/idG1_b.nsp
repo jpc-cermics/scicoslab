@@ -298,7 +298,7 @@ idG1_b = set_final_time (idG1_b, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode45"; "auto" ];
 idG1_b = set_solver_parameters (idG1_b, tol);
 wks = ...
-   ["_final_simulation_time = 100"];
+   [];
 idG1_b = set_model_workspace (idG1_b, wks);
 
 idG1_b = evaluate_model (idG1_b);

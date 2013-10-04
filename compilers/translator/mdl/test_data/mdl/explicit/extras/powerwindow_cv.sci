@@ -814,7 +814,7 @@ powerwindow_cv = set_final_time (powerwindow_cv, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
 powerwindow_cv = set_solver_parameters (powerwindow_cv, tol);
 wks = ...
-   ["_final_simulation_time = %inf"];
+   [];
 powerwindow_cv = set_model_workspace (powerwindow_cv, wks);
 
 powerwindow_cv = evaluate_model (powerwindow_cv, %scicos_context);

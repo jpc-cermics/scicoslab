@@ -1522,7 +1522,7 @@ blockdig = set_final_time (blockdig, "4");
 tol = [ "auto"; "1e-3"; "auto"; "4"; "0"; "ode23"; "auto" ];
 blockdig = set_solver_parameters (blockdig, tol);
 wks = ...
-   ["_final_simulation_time = 4"];
+   [];
 blockdig = set_model_workspace (blockdig, wks);
 
 blockdig = evaluate_model (blockdig, %scicos_context);

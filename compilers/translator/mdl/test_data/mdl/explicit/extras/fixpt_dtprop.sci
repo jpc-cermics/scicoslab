@@ -3977,7 +3977,7 @@ fixpt_dtprop = set_final_time (fixpt_dtprop, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 fixpt_dtprop = set_solver_parameters (fixpt_dtprop, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 fixpt_dtprop = set_model_workspace (fixpt_dtprop, wks);
 
 fixpt_dtprop = evaluate_model (fixpt_dtprop, %scicos_context);

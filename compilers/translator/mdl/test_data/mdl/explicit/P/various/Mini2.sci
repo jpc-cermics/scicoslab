@@ -89,7 +89,7 @@ Mini2 = set_final_time (Mini2, "2");
 tol = [ "auto"; "1e-3"; "auto"; "2"; "0"; "FixedStepDiscrete"; "auto" ];
 Mini2 = set_solver_parameters (Mini2, tol);
 wks = ...
-   ["_final_simulation_time = 2"];
+   [];
 Mini2 = set_model_workspace (Mini2, wks);
 
 Mini2 = evaluate_model (Mini2, %scicos_context);

@@ -186,7 +186,7 @@ Triggered_Show_Output = set_final_time (Triggered_Show_Output, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode4"; "auto" ];
 Triggered_Show_Output = set_solver_parameters (Triggered_Show_Output, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 Triggered_Show_Output = set_model_workspace (Triggered_Show_Output, wks);
 
 Triggered_Show_Output = evaluate_model (Triggered_Show_Output, %scicos_context);

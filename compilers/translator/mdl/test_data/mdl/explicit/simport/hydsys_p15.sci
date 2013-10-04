@@ -2365,7 +2365,7 @@ hydsys_p15 = set_final_time (hydsys_p15, "25");
 tol = [ "auto"; "1e-3"; "auto"; "25"; "0"; "ode45"; "auto" ];
 hydsys_p15 = set_solver_parameters (hydsys_p15, tol);
 wks = ...
-   ["_final_simulation_time = 25"];
+   [];
 hydsys_p15 = set_model_workspace (hydsys_p15, wks);
 
 hydsys_p15 = evaluate_model (hydsys_p15, %scicos_context);

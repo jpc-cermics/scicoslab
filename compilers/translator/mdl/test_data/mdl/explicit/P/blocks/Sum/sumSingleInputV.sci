@@ -302,7 +302,7 @@ sumSingleInputV = set_final_time (sumSingleInputV, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 sumSingleInputV = set_solver_parameters (sumSingleInputV, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 sumSingleInputV = set_model_workspace (sumSingleInputV, wks);
 
 sumSingleInputV = evaluate_model (sumSingleInputV, %scicos_context);

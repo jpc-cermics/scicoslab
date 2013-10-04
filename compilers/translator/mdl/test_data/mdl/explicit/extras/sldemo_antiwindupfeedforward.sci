@@ -488,7 +488,7 @@ sldemo_antiwindupfeedforward = set_final_time (sldemo_antiwindupfeedforward, "20
 tol = [ "auto"; "1e-5"; "auto"; "200"; "0"; "ode45"; "auto" ];
 sldemo_antiwindupfeedforward = set_solver_parameters (sldemo_antiwindupfeedforward, tol);
 wks = ...
-   ["_final_simulation_time = 200"];
+   [];
 sldemo_antiwindupfeedforward = set_model_workspace (sldemo_antiwindupfeedforward, wks);
 
 sldemo_antiwindupfeedforward = evaluate_model (sldemo_antiwindupfeedforward, %scicos_context);

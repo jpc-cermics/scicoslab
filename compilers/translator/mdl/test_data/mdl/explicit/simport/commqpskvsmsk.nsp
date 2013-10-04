@@ -530,7 +530,7 @@ commqpskvsmsk = set_final_time (commqpskvsmsk, "1e4");
 tol = [ "auto"; "1e-3"; "auto"; "1e4"; "0"; "ode45"; "auto" ];
 commqpskvsmsk = set_solver_parameters (commqpskvsmsk, tol);
 wks = ...
-   ["_final_simulation_time = 1e4"];
+   [];
 commqpskvsmsk = set_model_workspace (commqpskvsmsk, wks);
 
 commqpskvsmsk = evaluate_model (commqpskvsmsk);

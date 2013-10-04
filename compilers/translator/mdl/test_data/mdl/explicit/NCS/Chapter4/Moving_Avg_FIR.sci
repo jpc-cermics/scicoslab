@@ -283,10 +283,9 @@ Moving_Avg_FIR = subsystem_0 ();
 Moving_Avg_FIR = set_final_time (Moving_Avg_FIR, "500");
 tol = [ "auto"; "1e-3"; "auto"; "500"; "0"; "VariableStepDiscrete"; "auto" ];
 Moving_Avg_FIR = set_solver_parameters (Moving_Avg_FIR, tol);
+Moving_Avg_FIR = set_model_preload_fcn (Moving_Avg_FIR, "n = 200;\ndeltat = 0.01");
 wks = ...
-   ["_final_simulation_time = 500";
-    "n = 200;";
-    "deltat = 0.01"];
+   [];
 Moving_Avg_FIR = set_model_workspace (Moving_Avg_FIR, wks);
 
 Moving_Avg_FIR = evaluate_model (Moving_Avg_FIR, %scicos_context);

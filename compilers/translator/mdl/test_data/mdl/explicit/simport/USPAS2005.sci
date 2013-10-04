@@ -4507,7 +4507,7 @@ USPAS2005 = set_final_time (USPAS2005, "999999");
 tol = [ "1e-3"; "1e-3"; "auto"; "999999"; "0"; "ode45"; "10" ];
 USPAS2005 = set_solver_parameters (USPAS2005, tol);
 wks = ...
-   ["_final_simulation_time = 999999"];
+   [];
 USPAS2005 = set_model_workspace (USPAS2005, wks);
 
 USPAS2005 = evaluate_model (USPAS2005, %scicos_context);

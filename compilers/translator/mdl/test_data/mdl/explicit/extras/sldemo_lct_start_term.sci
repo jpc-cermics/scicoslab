@@ -698,7 +698,7 @@ sldemo_lct_start_term = set_final_time (sldemo_lct_start_term, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_lct_start_term = set_solver_parameters (sldemo_lct_start_term, tol);
 wks = ...
-   ["_final_simulation_time = 20"];
+   [];
 sldemo_lct_start_term = set_model_workspace (sldemo_lct_start_term, wks);
 
 sldemo_lct_start_term = evaluate_model (sldemo_lct_start_term, %scicos_context);

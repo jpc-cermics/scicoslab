@@ -1277,7 +1277,7 @@ sldemo_auto_carelec = set_final_time (sldemo_auto_carelec, "3");
 tol = [ "auto"; "1e-4"; "auto"; "3"; "0"; "ode23tb"; "0.001" ];
 sldemo_auto_carelec = set_solver_parameters (sldemo_auto_carelec, tol);
 wks = ...
-   ["_final_simulation_time = 3"];
+   [];
 sldemo_auto_carelec = set_model_workspace (sldemo_auto_carelec, wks);
 
 sldemo_auto_carelec = evaluate_model (sldemo_auto_carelec, %scicos_context);

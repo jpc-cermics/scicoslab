@@ -214,7 +214,7 @@ dt_impulse_response = set_final_time (dt_impulse_response, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 dt_impulse_response = set_solver_parameters (dt_impulse_response, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 dt_impulse_response = set_model_workspace (dt_impulse_response, wks);
 
 dt_impulse_response = evaluate_model (dt_impulse_response, %scicos_context);

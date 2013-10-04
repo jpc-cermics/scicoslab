@@ -1362,7 +1362,7 @@ Regolazionecorrente = set_final_time (Regolazionecorrente, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode4"; "auto" ];
 Regolazionecorrente = set_solver_parameters (Regolazionecorrente, tol);
 wks = ...
-   ["_final_simulation_time = 100"];
+   [];
 Regolazionecorrente = set_model_workspace (Regolazionecorrente, wks);
 
 Regolazionecorrente = evaluate_model (Regolazionecorrente);

@@ -591,7 +591,7 @@ sldemo_bumpless = set_final_time (sldemo_bumpless, "600");
 tol = [ "auto"; "1e-5"; "auto"; "600"; "0"; "ode45"; "0.1" ];
 sldemo_bumpless = set_solver_parameters (sldemo_bumpless, tol);
 wks = ...
-   ["_final_simulation_time = 600"];
+   [];
 sldemo_bumpless = set_model_workspace (sldemo_bumpless, wks);
 
 sldemo_bumpless = evaluate_model (sldemo_bumpless, %scicos_context);

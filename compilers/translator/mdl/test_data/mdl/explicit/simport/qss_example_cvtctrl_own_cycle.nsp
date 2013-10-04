@@ -1836,7 +1836,7 @@ qss_example_cvtctrl_own_cycle = set_final_time (qss_example_cvtctrl_own_cycle, "
 tol = [ "auto"; "1e-3"; "auto"; "599"; "0"; "VariableStepDiscrete"; "auto" ];
 qss_example_cvtctrl_own_cycle = set_solver_parameters (qss_example_cvtctrl_own_cycle, tol);
 wks = ...
-   ["_final_simulation_time = 599"];
+   [];
 qss_example_cvtctrl_own_cycle = set_model_workspace (qss_example_cvtctrl_own_cycle, wks);
 
 qss_example_cvtctrl_own_cycle = evaluate_model (qss_example_cvtctrl_own_cycle);

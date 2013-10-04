@@ -27508,11 +27508,10 @@ helisim = subsystem_0 ();
 helisim = set_final_time (helisim, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "T_s" ];
 helisim = set_solver_parameters (helisim, tol);
+helisim = set_model_preload_fcn (helisim, "init;\nWhichHeli=0;\n");
+helisim = set_model_init_fcn (helisim, "t0=clock; init; WhichHeli=0;\n\n");
 wks = ...
-   ["_final_simulation_time = %inf";
-    "init;";
-    "WhichHeli = 0;";
-    "t0 = clock;init;WhichHeli = 0;"];
+   [];
 helisim = set_model_workspace (helisim, wks);
 
 helisim = evaluate_model (helisim, %scicos_context);

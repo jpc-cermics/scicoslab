@@ -3301,7 +3301,7 @@ BD_FUZZY_EMISSIONS = set_final_time (BD_FUZZY_EMISSIONS, "max(cyc_mph(:, 1))");
 tol = [ "1e-3"; "1e-3"; "auto"; "max(cyc_mph(:, 1))"; "0"; "ode1"; "1" ];
 BD_FUZZY_EMISSIONS = set_solver_parameters (BD_FUZZY_EMISSIONS, tol);
 wks = ...
-   ["_final_simulation_time = max(cyc_mph(:, 1))"];
+   [];
 BD_FUZZY_EMISSIONS = set_model_workspace (BD_FUZZY_EMISSIONS, wks);
 
 BD_FUZZY_EMISSIONS = evaluate_model (BD_FUZZY_EMISSIONS, %scicos_context);

@@ -644,7 +644,7 @@ ecs_simulink_clock = set_final_time (ecs_simulink_clock, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode1"; "auto" ];
 ecs_simulink_clock = set_solver_parameters (ecs_simulink_clock, tol);
 wks = ...
-   ["_final_simulation_time = %inf"];
+   [];
 ecs_simulink_clock = set_model_workspace (ecs_simulink_clock, wks);
 
 ecs_simulink_clock = evaluate_model (ecs_simulink_clock);

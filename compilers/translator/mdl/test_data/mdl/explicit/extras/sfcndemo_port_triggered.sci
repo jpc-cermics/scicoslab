@@ -528,7 +528,7 @@ sfcndemo_port_triggered = set_final_time (sfcndemo_port_triggered, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sfcndemo_port_triggered = set_solver_parameters (sfcndemo_port_triggered, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 sfcndemo_port_triggered = set_model_workspace (sfcndemo_port_triggered, wks);
 
 sfcndemo_port_triggered = evaluate_model (sfcndemo_port_triggered, %scicos_context);

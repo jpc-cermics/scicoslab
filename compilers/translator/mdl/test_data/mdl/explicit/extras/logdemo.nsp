@@ -604,7 +604,7 @@ logdemo = set_final_time (logdemo, "100");
 tol = [ "1e-6"; "1e-3"; "auto"; "100"; "0"; "VariableStepDiscrete"; "auto" ];
 logdemo = set_solver_parameters (logdemo, tol);
 wks = ...
-   ["_final_simulation_time = 100"];
+   [];
 logdemo = set_model_workspace (logdemo, wks);
 
 logdemo = evaluate_model (logdemo);

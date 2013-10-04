@@ -2634,7 +2634,7 @@ constant_vhz_slip_control = set_final_time (constant_vhz_slip_control, "1000");
 tol = [ "auto"; "1e-3"; "auto"; "1000"; "0"; "ode5"; "0.0001" ];
 constant_vhz_slip_control = set_solver_parameters (constant_vhz_slip_control, tol);
 wks = ...
-   ["_final_simulation_time = 1000"];
+   [];
 constant_vhz_slip_control = set_model_workspace (constant_vhz_slip_control, wks);
 
 constant_vhz_slip_control = evaluate_model (constant_vhz_slip_control, %scicos_context);

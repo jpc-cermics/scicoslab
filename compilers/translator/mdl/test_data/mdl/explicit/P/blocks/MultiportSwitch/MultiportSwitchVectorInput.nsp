@@ -126,7 +126,7 @@ MultiportSwitchVectorInput = set_final_time (MultiportSwitchVectorInput, "10.0")
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 MultiportSwitchVectorInput = set_solver_parameters (MultiportSwitchVectorInput, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 MultiportSwitchVectorInput = set_model_workspace (MultiportSwitchVectorInput, wks);
 
 MultiportSwitchVectorInput = evaluate_model (MultiportSwitchVectorInput);

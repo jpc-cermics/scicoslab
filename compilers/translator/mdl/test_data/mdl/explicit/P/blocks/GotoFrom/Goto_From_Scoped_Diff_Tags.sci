@@ -418,7 +418,7 @@ Goto_From_Scoped_Diff_Tags = set_final_time (Goto_From_Scoped_Diff_Tags, "10.0")
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 Goto_From_Scoped_Diff_Tags = set_solver_parameters (Goto_From_Scoped_Diff_Tags, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 Goto_From_Scoped_Diff_Tags = set_model_workspace (Goto_From_Scoped_Diff_Tags, wks);
 
 Goto_From_Scoped_Diff_Tags = evaluate_model (Goto_From_Scoped_Diff_Tags, %scicos_context);

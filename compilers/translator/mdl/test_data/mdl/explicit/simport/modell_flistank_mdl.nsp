@@ -1173,7 +1173,7 @@ modell_flistank_mdl = set_final_time (modell_flistank_mdl, "200");
 tol = [ "auto"; "1e-3"; "auto"; "200"; "0"; "ode1"; "auto" ];
 modell_flistank_mdl = set_solver_parameters (modell_flistank_mdl, tol);
 wks = ...
-   ["_final_simulation_time = 200"];
+   [];
 modell_flistank_mdl = set_model_workspace (modell_flistank_mdl, wks);
 
 modell_flistank_mdl = evaluate_model (modell_flistank_mdl);

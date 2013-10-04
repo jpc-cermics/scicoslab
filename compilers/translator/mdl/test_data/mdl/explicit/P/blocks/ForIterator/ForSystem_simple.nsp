@@ -191,7 +191,7 @@ ForSystem_simple = set_final_time (ForSystem_simple, "2");
 tol = [ "auto"; "1e-3"; "auto"; "2"; "0"; "FixedStepDiscrete"; "auto" ];
 ForSystem_simple = set_solver_parameters (ForSystem_simple, tol);
 wks = ...
-   ["_final_simulation_time = 2"];
+   [];
 ForSystem_simple = set_model_workspace (ForSystem_simple, wks);
 
 ForSystem_simple = evaluate_model (ForSystem_simple);

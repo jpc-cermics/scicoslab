@@ -825,7 +825,7 @@ delayspr_b = set_final_time (delayspr_b, "2");
 tol = [ "auto"; "1e-3"; "auto"; "2"; "0"; "ode45"; "auto" ];
 delayspr_b = set_solver_parameters (delayspr_b, tol);
 wks = ...
-   ["_final_simulation_time = 2"];
+   [];
 delayspr_b = set_model_workspace (delayspr_b, wks);
 
 delayspr_b = evaluate_model (delayspr_b, %scicos_context);

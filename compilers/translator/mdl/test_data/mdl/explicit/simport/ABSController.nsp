@@ -7092,7 +7092,7 @@ ABSController = set_final_time (ABSController, "999999");
 tol = [ "1e-6"; "1e-3"; "auto"; "999999"; "0"; "ode5"; "auto" ];
 ABSController = set_solver_parameters (ABSController, tol);
 wks = ...
-   ["_final_simulation_time = 999999"];
+   [];
 ABSController = set_model_workspace (ABSController, wks);
 
 ABSController = evaluate_model (ABSController);

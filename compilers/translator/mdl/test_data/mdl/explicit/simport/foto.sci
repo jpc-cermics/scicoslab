@@ -8226,7 +8226,7 @@ foto = set_final_time (foto, "30.0");
 tol = [ "auto"; "1e-3"; "auto"; "30.0"; "0"; "ode45"; "auto" ];
 foto = set_solver_parameters (foto, tol);
 wks = ...
-   ["_final_simulation_time = 30.0"];
+   [];
 foto = set_model_workspace (foto, wks);
 
 foto = evaluate_model (foto, %scicos_context);

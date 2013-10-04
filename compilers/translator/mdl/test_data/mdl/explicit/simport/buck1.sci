@@ -601,7 +601,7 @@ buck1 = set_final_time (buck1, "0.001");
 tol = [ "auto"; "1e-3"; "auto"; "0.001"; "0"; "ode45"; "1e-7" ];
 buck1 = set_solver_parameters (buck1, tol);
 wks = ...
-   ["_final_simulation_time = 0.001"];
+   [];
 buck1 = set_model_workspace (buck1, wks);
 
 buck1 = evaluate_model (buck1, %scicos_context);

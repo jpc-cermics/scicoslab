@@ -1907,7 +1907,7 @@ BD_SER = set_final_time (BD_SER, "max(cyc_mph(:, 1))");
 tol = [ "1e-3"; "1e-3"; "auto"; "max(cyc_mph(:, 1))"; "0"; "ode1"; "1" ];
 BD_SER = set_solver_parameters (BD_SER, tol);
 wks = ...
-   ["_final_simulation_time = max(cyc_mph(:, 1))"];
+   [];
 BD_SER = set_model_workspace (BD_SER, wks);
 
 BD_SER = evaluate_model (BD_SER);

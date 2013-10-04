@@ -772,10 +772,9 @@ maglev_dt = subsystem_0 ();
 maglev_dt = set_final_time (maglev_dt, "Inf");
 tol = [ "1e-5"; "1e-3"; "auto"; "Inf"; "0"; "ode5"; "0.001" ];
 maglev_dt = set_solver_parameters (maglev_dt, tol);
+maglev_dt = set_model_preload_fcn (maglev_dt, "Ts=1e-3;\nT=1e-3;");
 wks = ...
-   ["_final_simulation_time = Inf";
-    "Ts = 1e-3;";
-    "T = 1e-3"];
+   [];
 maglev_dt = set_model_workspace (maglev_dt, wks);
 
 maglev_dt = evaluate_model (maglev_dt, %scicos_context);

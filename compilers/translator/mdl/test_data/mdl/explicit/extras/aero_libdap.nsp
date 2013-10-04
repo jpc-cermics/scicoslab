@@ -4959,7 +4959,7 @@ aero_libdap = set_final_time (aero_libdap, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 aero_libdap = set_solver_parameters (aero_libdap, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 aero_libdap = set_model_workspace (aero_libdap, wks);
 
 aero_libdap = evaluate_model (aero_libdap);

@@ -304,7 +304,7 @@ Model_3_5_1 = set_final_time (Model_3_5_1, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 Model_3_5_1 = set_solver_parameters (Model_3_5_1, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 Model_3_5_1 = set_model_workspace (Model_3_5_1, wks);
 
 Model_3_5_1 = evaluate_model (Model_3_5_1, %scicos_context);

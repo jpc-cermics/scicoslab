@@ -555,8 +555,7 @@ sldemo_dblcart1 = set_final_time (sldemo_dblcart1, "250");
 tol = [ "1e-6"; "1e-3"; "auto"; "250"; "0"; "ode23"; "0.1" ];
 sldemo_dblcart1 = set_solver_parameters (sldemo_dblcart1, tol);
 wks = ...
-   ["DataTag0";
-    "_final_simulation_time = 250"];
+   ["DataTag0"];
 sldemo_dblcart1 = set_model_workspace (sldemo_dblcart1, wks);
 
 sldemo_dblcart1 = evaluate_model (sldemo_dblcart1, %scicos_context);

@@ -808,7 +808,7 @@ GPS_reciever = set_final_time (GPS_reciever, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 GPS_reciever = set_solver_parameters (GPS_reciever, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 GPS_reciever = set_model_workspace (GPS_reciever, wks);
 
 GPS_reciever = evaluate_model (GPS_reciever, %scicos_context);

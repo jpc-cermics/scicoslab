@@ -1041,7 +1041,7 @@ fixpt2p1 = set_final_time (fixpt2p1, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 fixpt2p1 = set_solver_parameters (fixpt2p1, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 fixpt2p1 = set_model_workspace (fixpt2p1, wks);
 
 fixpt2p1 = evaluate_model (fixpt2p1, %scicos_context);

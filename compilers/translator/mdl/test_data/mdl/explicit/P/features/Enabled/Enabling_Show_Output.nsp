@@ -182,7 +182,7 @@ Enabling_Show_Output = set_final_time (Enabling_Show_Output, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode4"; "auto" ];
 Enabling_Show_Output = set_solver_parameters (Enabling_Show_Output, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 Enabling_Show_Output = set_model_workspace (Enabling_Show_Output, wks);
 
 Enabling_Show_Output = evaluate_model (Enabling_Show_Output);

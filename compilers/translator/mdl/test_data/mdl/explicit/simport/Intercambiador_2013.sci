@@ -268,7 +268,7 @@ Intercambiador_2013 = set_final_time (Intercambiador_2013, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode45"; "auto" ];
 Intercambiador_2013 = set_solver_parameters (Intercambiador_2013, tol);
 wks = ...
-   ["_final_simulation_time = 100"];
+   [];
 Intercambiador_2013 = set_model_workspace (Intercambiador_2013, wks);
 
 Intercambiador_2013 = evaluate_model (Intercambiador_2013, %scicos_context);

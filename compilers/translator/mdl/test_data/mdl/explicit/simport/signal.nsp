@@ -1143,7 +1143,7 @@ Report = set_final_time (Report, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "VariableStepDiscrete"; "0.005" ];
 Report = set_solver_parameters (Report, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 Report = set_model_workspace (Report, wks);
 
 Report = evaluate_model (Report);

@@ -448,7 +448,7 @@ LogicalOperatorMultipleInput = set_final_time (LogicalOperatorMultipleInput, "10
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 LogicalOperatorMultipleInput = set_solver_parameters (LogicalOperatorMultipleInput, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 LogicalOperatorMultipleInput = set_model_workspace (LogicalOperatorMultipleInput, wks);
 
 LogicalOperatorMultipleInput = evaluate_model (LogicalOperatorMultipleInput, %scicos_context);

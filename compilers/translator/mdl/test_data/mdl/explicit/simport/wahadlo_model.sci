@@ -1374,7 +1374,7 @@ wahadlo_model = set_final_time (wahadlo_model, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "ode3"; "0.01" ];
 wahadlo_model = set_solver_parameters (wahadlo_model, tol);
 wks = ...
-   ["_final_simulation_time = 20"];
+   [];
 wahadlo_model = set_model_workspace (wahadlo_model, wks);
 
 wahadlo_model = evaluate_model (wahadlo_model, %scicos_context);

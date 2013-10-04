@@ -1692,7 +1692,7 @@ ProjPrakStrecke = set_final_time (ProjPrakStrecke, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "1e-4" ];
 ProjPrakStrecke = set_solver_parameters (ProjPrakStrecke, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 ProjPrakStrecke = set_model_workspace (ProjPrakStrecke, wks);
 
 ProjPrakStrecke = evaluate_model (ProjPrakStrecke);

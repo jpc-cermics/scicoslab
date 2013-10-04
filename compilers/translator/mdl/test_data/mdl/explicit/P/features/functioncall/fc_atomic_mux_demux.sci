@@ -714,7 +714,7 @@ fc_atomic_mux_demux = set_final_time (fc_atomic_mux_demux, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 fc_atomic_mux_demux = set_solver_parameters (fc_atomic_mux_demux, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 fc_atomic_mux_demux = set_model_workspace (fc_atomic_mux_demux, wks);
 
 fc_atomic_mux_demux = evaluate_model (fc_atomic_mux_demux, %scicos_context);

@@ -147,7 +147,7 @@ sfcndemo_limintm = set_final_time (sfcndemo_limintm, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 sfcndemo_limintm = set_solver_parameters (sfcndemo_limintm, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 sfcndemo_limintm = set_model_workspace (sfcndemo_limintm, wks);
 
 sfcndemo_limintm = evaluate_model (sfcndemo_limintm);

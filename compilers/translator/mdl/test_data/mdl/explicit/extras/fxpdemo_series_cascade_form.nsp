@@ -598,7 +598,7 @@ fxpdemo_series_cascade_form = set_final_time (fxpdemo_series_cascade_form, "200.
 tol = [ "auto"; "1e-3"; "auto"; "200.0"; "0"; "FixedStepDiscrete"; "auto" ];
 fxpdemo_series_cascade_form = set_solver_parameters (fxpdemo_series_cascade_form, tol);
 wks = ...
-   ["_final_simulation_time = 200.0"];
+   [];
 fxpdemo_series_cascade_form = set_model_workspace (fxpdemo_series_cascade_form, wks);
 
 fxpdemo_series_cascade_form = evaluate_model (fxpdemo_series_cascade_form);

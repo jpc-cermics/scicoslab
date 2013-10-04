@@ -163,7 +163,7 @@ sfcndemo_stspace = set_final_time (sfcndemo_stspace, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode3"; "auto" ];
 sfcndemo_stspace = set_solver_parameters (sfcndemo_stspace, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 sfcndemo_stspace = set_model_workspace (sfcndemo_stspace, wks);
 
 sfcndemo_stspace = evaluate_model (sfcndemo_stspace, %scicos_context);

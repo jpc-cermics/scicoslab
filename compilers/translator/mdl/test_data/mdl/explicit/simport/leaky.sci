@@ -275,7 +275,7 @@ leaky = set_final_time (leaky, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 leaky = set_solver_parameters (leaky, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 leaky = set_model_workspace (leaky, wks);
 
 leaky = evaluate_model (leaky, %scicos_context);

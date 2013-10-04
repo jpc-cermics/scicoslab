@@ -1770,7 +1770,7 @@ raketoplan = set_final_time (raketoplan, "50");
 tol = [ "auto"; "1e-3"; "auto"; "50"; "0"; "ode45"; "auto" ];
 raketoplan = set_solver_parameters (raketoplan, tol);
 wks = ...
-   ["_final_simulation_time = 50"];
+   [];
 raketoplan = set_model_workspace (raketoplan, wks);
 
 raketoplan = evaluate_model (raketoplan);

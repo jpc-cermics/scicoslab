@@ -6018,7 +6018,7 @@ powerwindowlibdsp = set_final_time (powerwindowlibdsp, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 powerwindowlibdsp = set_solver_parameters (powerwindowlibdsp, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 powerwindowlibdsp = set_model_workspace (powerwindowlibdsp, wks);
 
 powerwindowlibdsp = evaluate_model (powerwindowlibdsp, %scicos_context);

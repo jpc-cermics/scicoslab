@@ -229,7 +229,7 @@ multipleMaskVars = set_final_time (multipleMaskVars, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 multipleMaskVars = set_solver_parameters (multipleMaskVars, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 multipleMaskVars = set_model_workspace (multipleMaskVars, wks);
 
 multipleMaskVars = evaluate_model (multipleMaskVars);

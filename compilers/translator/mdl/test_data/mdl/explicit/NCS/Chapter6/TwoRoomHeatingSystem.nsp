@@ -825,10 +825,9 @@ TwoRoomHeatingSystem = subsystem_0 ();
 TwoRoomHeatingSystem = set_final_time (TwoRoomHeatingSystem, "Tend");
 tol = [ "auto"; "1e-3"; "auto"; "Tend"; "0"; "ode45"; "60" ];
 TwoRoomHeatingSystem = set_solver_parameters (TwoRoomHeatingSystem, tol);
+TwoRoomHeatingSystem = set_model_preload_fcn (TwoRoomHeatingSystem, "TwoRoomHouse");
 wks = ...
-   ["_final_simulation_time = Tend";
-    "TwoRoomHouse";
-    " // This m-file generates the state space model for the 2-Room house heating";
+   [" // This m-file generates the state space model for the 2-Room house heating";
     " // system model in Chapter 6 of NCS.";
     " //  The Thermal Cpacitance Data:";
     "CR1 = 62.67;";

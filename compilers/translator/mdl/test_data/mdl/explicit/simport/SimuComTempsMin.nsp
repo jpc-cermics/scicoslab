@@ -326,7 +326,7 @@ SimuComTempsMin = set_final_time (SimuComTempsMin, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 SimuComTempsMin = set_solver_parameters (SimuComTempsMin, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 SimuComTempsMin = set_model_workspace (SimuComTempsMin, wks);
 
 SimuComTempsMin = evaluate_model (SimuComTempsMin);

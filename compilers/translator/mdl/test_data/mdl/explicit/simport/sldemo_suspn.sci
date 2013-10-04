@@ -932,8 +932,7 @@ sldemo_suspn = set_final_time (sldemo_suspn, "10");
 tol = [ "1e-6"; "1e-3"; "auto"; "10"; "0"; "ode45"; "0.01" ];
 sldemo_suspn = set_solver_parameters (sldemo_suspn, tol);
 wks = ...
-   ["sldemo_suspdat";
-    "_final_simulation_time = 10"];
+   ["sldemo_suspdat"];
 sldemo_suspn = set_model_workspace (sldemo_suspn, wks);
 
 sldemo_suspn = evaluate_model (sldemo_suspn, %scicos_context);

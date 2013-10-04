@@ -367,7 +367,7 @@ doublepend = set_final_time (doublepend, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "ode45"; "0.001" ];
 doublepend = set_solver_parameters (doublepend, tol);
 wks = ...
-   ["_final_simulation_time = 20"];
+   [];
 doublepend = set_model_workspace (doublepend, wks);
 
 doublepend = evaluate_model (doublepend);

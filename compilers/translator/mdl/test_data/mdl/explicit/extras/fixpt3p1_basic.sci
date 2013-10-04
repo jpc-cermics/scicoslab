@@ -6562,7 +6562,7 @@ fixpt3p1_basic = set_final_time (fixpt3p1_basic, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 fixpt3p1_basic = set_solver_parameters (fixpt3p1_basic, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 fixpt3p1_basic = set_model_workspace (fixpt3p1_basic, wks);
 
 fixpt3p1_basic = evaluate_model (fixpt3p1_basic, %scicos_context);

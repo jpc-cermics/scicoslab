@@ -385,7 +385,7 @@ pen = set_final_time (pen, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode45"; ".0001" ];
 pen = set_solver_parameters (pen, tol);
 wks = ...
-   ["_final_simulation_time = 10"];
+   [];
 pen = set_model_workspace (pen, wks);
 
 pen = evaluate_model (pen, %scicos_context);

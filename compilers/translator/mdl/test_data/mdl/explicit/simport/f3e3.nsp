@@ -345,7 +345,7 @@ exo2 = set_final_time (exo2, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; ".01" ];
 exo2 = set_solver_parameters (exo2, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 exo2 = set_model_workspace (exo2, wks);
 
 exo2 = evaluate_model (exo2);

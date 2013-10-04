@@ -107,7 +107,7 @@ optimisation_simple = set_final_time (optimisation_simple, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 optimisation_simple = set_solver_parameters (optimisation_simple, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 optimisation_simple = set_model_workspace (optimisation_simple, wks);
 
 optimisation_simple = evaluate_model (optimisation_simple, %scicos_context);

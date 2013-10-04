@@ -265,7 +265,7 @@ Selector_Select_all = set_final_time (Selector_Select_all, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 Selector_Select_all = set_solver_parameters (Selector_Select_all, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 Selector_Select_all = set_model_workspace (Selector_Select_all, wks);
 
 Selector_Select_all = evaluate_model (Selector_Select_all);

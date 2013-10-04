@@ -746,7 +746,7 @@ simulink_need_slupdate = set_final_time (simulink_need_slupdate, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 simulink_need_slupdate = set_solver_parameters (simulink_need_slupdate, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 simulink_need_slupdate = set_model_workspace (simulink_need_slupdate, wks);
 
 simulink_need_slupdate = evaluate_model (simulink_need_slupdate, %scicos_context);

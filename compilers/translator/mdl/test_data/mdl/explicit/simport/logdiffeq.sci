@@ -215,7 +215,7 @@ logdiffeq = set_final_time (logdiffeq, "30");
 tol = [ "auto"; "1e-3"; "auto"; "30"; "0"; "ode45"; "auto" ];
 logdiffeq = set_solver_parameters (logdiffeq, tol);
 wks = ...
-   ["_final_simulation_time = 30"];
+   [];
 logdiffeq = set_model_workspace (logdiffeq, wks);
 
 logdiffeq = evaluate_model (logdiffeq, %scicos_context);

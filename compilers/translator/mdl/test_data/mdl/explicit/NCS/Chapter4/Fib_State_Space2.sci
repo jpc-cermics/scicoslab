@@ -159,7 +159,7 @@ Fib_State_Space2 = set_final_time (Fib_State_Space2, "11");
 tol = [ "auto"; "1e-3"; "auto"; "11"; "0"; "FixedStepDiscrete"; "auto" ];
 Fib_State_Space2 = set_solver_parameters (Fib_State_Space2, tol);
 wks = ...
-   ["_final_simulation_time = 11"];
+   [];
 Fib_State_Space2 = set_model_workspace (Fib_State_Space2, wks);
 
 Fib_State_Space2 = evaluate_model (Fib_State_Space2, %scicos_context);

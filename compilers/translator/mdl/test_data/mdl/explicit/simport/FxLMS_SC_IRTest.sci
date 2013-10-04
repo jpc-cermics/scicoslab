@@ -1011,7 +1011,7 @@ FxLMS_SC_IRTest = set_final_time (FxLMS_SC_IRTest, "2000000");
 tol = [ "auto"; "1e-3"; "auto"; "2000000"; "0"; "FixedStepDiscrete"; "auto" ];
 FxLMS_SC_IRTest = set_solver_parameters (FxLMS_SC_IRTest, tol);
 wks = ...
-   ["_final_simulation_time = 2000000"];
+   [];
 FxLMS_SC_IRTest = set_model_workspace (FxLMS_SC_IRTest, wks);
 
 FxLMS_SC_IRTest = evaluate_model (FxLMS_SC_IRTest, %scicos_context);

@@ -253,7 +253,7 @@ Gain_Kuvec = set_final_time (Gain_Kuvec, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode45"; "auto" ];
 Gain_Kuvec = set_solver_parameters (Gain_Kuvec, tol);
 wks = ...
-   ["_final_simulation_time = 1"];
+   [];
 Gain_Kuvec = set_model_workspace (Gain_Kuvec, wks);
 
 Gain_Kuvec = evaluate_model (Gain_Kuvec, %scicos_context);

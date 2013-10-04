@@ -998,7 +998,7 @@ BasketBallShot = set_final_time (BasketBallShot, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode5"; "auto" ];
 BasketBallShot = set_solver_parameters (BasketBallShot, tol);
 wks = ...
-   ["_final_simulation_time = 10"];
+   [];
 BasketBallShot = set_model_workspace (BasketBallShot, wks);
 
 BasketBallShot = evaluate_model (BasketBallShot, %scicos_context);

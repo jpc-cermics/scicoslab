@@ -174,7 +174,7 @@ ModelloRobotCartesiano_mdl = set_final_time (ModelloRobotCartesiano_mdl, "Tf");
 tol = [ "auto"; "1e-3"; "auto"; "Tf"; "0"; "ode3"; "auto" ];
 ModelloRobotCartesiano_mdl = set_solver_parameters (ModelloRobotCartesiano_mdl, tol);
 wks = ...
-   ["_final_simulation_time = Tf"];
+   [];
 ModelloRobotCartesiano_mdl = set_model_workspace (ModelloRobotCartesiano_mdl, wks);
 
 ModelloRobotCartesiano_mdl = evaluate_model (ModelloRobotCartesiano_mdl, %scicos_context);

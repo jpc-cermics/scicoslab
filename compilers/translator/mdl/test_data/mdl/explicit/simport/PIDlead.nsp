@@ -499,7 +499,7 @@ PIDlead = set_final_time (PIDlead, "5");
 tol = [ "auto"; "1e-3"; "auto"; "5"; "0"; "ode45"; "auto" ];
 PIDlead = set_solver_parameters (PIDlead, tol);
 wks = ...
-   ["_final_simulation_time = 5"];
+   [];
 PIDlead = set_model_workspace (PIDlead, wks);
 
 PIDlead = evaluate_model (PIDlead);

@@ -4422,11 +4422,9 @@ ssc_sf_battery_management = subsystem_0 ();
 ssc_sf_battery_management = set_final_time (ssc_sf_battery_management, "2000");
 tol = [ "auto"; "1e-5"; "auto"; "2000"; "0"; "ode15s"; "auto" ];
 ssc_sf_battery_management = set_solver_parameters (ssc_sf_battery_management, tol);
+ssc_sf_battery_management = set_model_preload_fcn (ssc_sf_battery_management, "ModelPath = fileparts(get_param(bdroot,''FileName''));\naddpath(ModelPath);\nload AlternatorTableData.mat");
 wks = ...
-   ["_final_simulation_time = 2000";
-    "ModelPath = fileparts(get_param(bdroot, ''FileName''));";
-    "addpath(ModelPath);";
-    "load(''AlternatorTableData.mat'')"];
+   [];
 ssc_sf_battery_management = set_model_workspace (ssc_sf_battery_management, wks);
 
 ssc_sf_battery_management = evaluate_model (ssc_sf_battery_management);

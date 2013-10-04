@@ -1188,7 +1188,7 @@ BD_PRIUS_JPN = set_final_time (BD_PRIUS_JPN, "max(cyc_mph(:, 1))");
 tol = [ "1e-3"; "1e-3"; "auto"; "max(cyc_mph(:, 1))"; "0"; "ode1"; "1" ];
 BD_PRIUS_JPN = set_solver_parameters (BD_PRIUS_JPN, tol);
 wks = ...
-   ["_final_simulation_time = max(cyc_mph(:, 1))"];
+   [];
 BD_PRIUS_JPN = set_model_workspace (BD_PRIUS_JPN, wks);
 
 BD_PRIUS_JPN = evaluate_model (BD_PRIUS_JPN, %scicos_context);

@@ -425,7 +425,7 @@ fc_alternate = set_final_time (fc_alternate, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
 fc_alternate = set_solver_parameters (fc_alternate, tol);
 wks = ...
-   ["_final_simulation_time = 1"];
+   [];
 fc_alternate = set_model_workspace (fc_alternate, wks);
 
 fc_alternate = evaluate_model (fc_alternate, %scicos_context);

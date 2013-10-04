@@ -396,7 +396,7 @@ greenfield3Dsim = set_final_time (greenfield3Dsim, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
 greenfield3Dsim = set_solver_parameters (greenfield3Dsim, tol);
 wks = ...
-   ["_final_simulation_time = %inf"];
+   [];
 greenfield3Dsim = set_model_workspace (greenfield3Dsim, wks);
 
 greenfield3Dsim = evaluate_model (greenfield3Dsim, %scicos_context);

@@ -2683,7 +2683,7 @@ BF_Feedback = set_final_time (BF_Feedback, "15");
 tol = [ "1e-5"; "1e-5"; "auto"; "15"; "0"; "ode45"; "0.1" ];
 BF_Feedback = set_solver_parameters (BF_Feedback, tol);
 wks = ...
-   ["_final_simulation_time = 15"];
+   [];
 BF_Feedback = set_model_workspace (BF_Feedback, wks);
 
 BF_Feedback = evaluate_model (BF_Feedback, %scicos_context);

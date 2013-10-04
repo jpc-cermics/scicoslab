@@ -5162,7 +5162,7 @@ Tracking_Ball_upload = set_final_time (Tracking_Ball_upload, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 Tracking_Ball_upload = set_solver_parameters (Tracking_Ball_upload, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 Tracking_Ball_upload = set_model_workspace (Tracking_Ball_upload, wks);
 
 Tracking_Ball_upload = evaluate_model (Tracking_Ball_upload);

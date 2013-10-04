@@ -299,8 +299,7 @@ vad_features = set_final_time (vad_features, "585.51");
 tol = [ "auto"; "1e-3"; "auto"; "585.51"; "0"; "VariableStepDiscrete"; "auto" ];
 vad_features = set_solver_parameters (vad_features, tol);
 wks = ...
-   ["DataTag0";
-    "_final_simulation_time = 585.51"];
+   ["DataTag0"];
 vad_features = set_model_workspace (vad_features, wks);
 
 vad_features = evaluate_model (vad_features, %scicos_context);

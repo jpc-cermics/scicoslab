@@ -739,7 +739,7 @@ absolver = set_final_time (absolver, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 absolver = set_solver_parameters (absolver, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 absolver = set_model_workspace (absolver, wks);
 
 absolver = evaluate_model (absolver);

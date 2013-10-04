@@ -1454,7 +1454,7 @@ BD_FUELCELL = set_final_time (BD_FUELCELL, "max(cyc_mph(:, 1))");
 tol = [ "1e-3"; "1e-3"; "auto"; "max(cyc_mph(:, 1))"; "0"; "ode1"; "1" ];
 BD_FUELCELL = set_solver_parameters (BD_FUELCELL, tol);
 wks = ...
-   ["_final_simulation_time = max(cyc_mph(:, 1))"];
+   [];
 BD_FUELCELL = set_model_workspace (BD_FUELCELL, wks);
 
 BD_FUELCELL = evaluate_model (BD_FUELCELL, %scicos_context);

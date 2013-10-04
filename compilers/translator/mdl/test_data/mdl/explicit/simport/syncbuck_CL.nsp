@@ -860,7 +860,7 @@ syncbuck_CL = set_final_time (syncbuck_CL, "200e-6");
 tol = [ "auto"; "1e-3"; "auto"; "200e-6"; "0"; "ode45"; "0.1e-6" ];
 syncbuck_CL = set_solver_parameters (syncbuck_CL, tol);
 wks = ...
-   ["_final_simulation_time = 200e-6"];
+   [];
 syncbuck_CL = set_model_workspace (syncbuck_CL, wks);
 
 syncbuck_CL = evaluate_model (syncbuck_CL);

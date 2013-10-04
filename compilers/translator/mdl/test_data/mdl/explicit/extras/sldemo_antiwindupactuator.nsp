@@ -455,7 +455,7 @@ sldemo_antiwindupactuator = set_final_time (sldemo_antiwindupactuator, "200");
 tol = [ "auto"; "1e-5"; "auto"; "200"; "0"; "ode45"; "auto" ];
 sldemo_antiwindupactuator = set_solver_parameters (sldemo_antiwindupactuator, tol);
 wks = ...
-   ["_final_simulation_time = 200"];
+   [];
 sldemo_antiwindupactuator = set_model_workspace (sldemo_antiwindupactuator, wks);
 
 sldemo_antiwindupactuator = evaluate_model (sldemo_antiwindupactuator);

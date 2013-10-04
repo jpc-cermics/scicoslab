@@ -8604,7 +8604,7 @@ Project2 = set_final_time (Project2, "60");
 tol = [ "auto"; "1e-4"; "auto"; "60"; "0"; "ode23tb"; "auto" ];
 Project2 = set_solver_parameters (Project2, tol);
 wks = ...
-   ["_final_simulation_time = 60"];
+   [];
 Project2 = set_model_workspace (Project2, wks);
 
 Project2 = evaluate_model (Project2, %scicos_context);

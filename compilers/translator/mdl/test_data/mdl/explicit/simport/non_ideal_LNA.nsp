@@ -1816,7 +1816,7 @@ non_ideal_LNA = set_final_time (non_ideal_LNA, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 non_ideal_LNA = set_solver_parameters (non_ideal_LNA, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 non_ideal_LNA = set_model_workspace (non_ideal_LNA, wks);
 
 non_ideal_LNA = evaluate_model (non_ideal_LNA);

@@ -360,7 +360,7 @@ sfbuilder_euler2dc = set_final_time (sfbuilder_euler2dc, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sfbuilder_euler2dc = set_solver_parameters (sfbuilder_euler2dc, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 sfbuilder_euler2dc = set_model_workspace (sfbuilder_euler2dc, wks);
 
 sfbuilder_euler2dc = evaluate_model (sfbuilder_euler2dc, %scicos_context);

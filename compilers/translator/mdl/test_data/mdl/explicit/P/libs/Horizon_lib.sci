@@ -1759,7 +1759,7 @@ Horizon_lib = set_final_time (Horizon_lib, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 Horizon_lib = set_solver_parameters (Horizon_lib, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 Horizon_lib = set_model_workspace (Horizon_lib, wks);
 
 Horizon_lib = evaluate_model (Horizon_lib, %scicos_context);

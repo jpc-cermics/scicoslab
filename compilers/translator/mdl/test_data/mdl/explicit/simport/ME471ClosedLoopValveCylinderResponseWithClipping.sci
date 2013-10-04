@@ -452,7 +452,7 @@ ClosedLoopValveCylinderResponseWithClipping = set_final_time (ClosedLoopValveCyl
 tol = [ "auto"; "1e-3"; "auto"; "3"; "0"; "ode5"; "auto" ];
 ClosedLoopValveCylinderResponseWithClipping = set_solver_parameters (ClosedLoopValveCylinderResponseWithClipping, tol);
 wks = ...
-   ["_final_simulation_time = 3"];
+   [];
 ClosedLoopValveCylinderResponseWithClipping = set_model_workspace (ClosedLoopValveCylinderResponseWithClipping, wks);
 
 ClosedLoopValveCylinderResponseWithClipping = evaluate_model (ClosedLoopValveCylinderResponseWithClipping, %scicos_context);

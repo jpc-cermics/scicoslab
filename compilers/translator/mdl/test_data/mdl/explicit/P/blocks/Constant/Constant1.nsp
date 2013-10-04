@@ -322,7 +322,7 @@ Constant1 = set_final_time (Constant1, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
 Constant1 = set_solver_parameters (Constant1, tol);
 wks = ...
-   ["_final_simulation_time = 1"];
+   [];
 Constant1 = set_model_workspace (Constant1, wks);
 
 Constant1 = evaluate_model (Constant1);

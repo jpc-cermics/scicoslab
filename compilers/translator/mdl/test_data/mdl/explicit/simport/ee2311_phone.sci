@@ -718,7 +718,7 @@ ee2311_phone = set_final_time (ee2311_phone, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 ee2311_phone = set_solver_parameters (ee2311_phone, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 ee2311_phone = set_model_workspace (ee2311_phone, wks);
 
 ee2311_phone = evaluate_model (ee2311_phone, %scicos_context);

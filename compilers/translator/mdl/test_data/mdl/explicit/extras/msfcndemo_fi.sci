@@ -292,7 +292,7 @@ msfcndemo_fi = set_final_time (msfcndemo_fi, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 msfcndemo_fi = set_solver_parameters (msfcndemo_fi, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 msfcndemo_fi = set_model_workspace (msfcndemo_fi, wks);
 
 msfcndemo_fi = evaluate_model (msfcndemo_fi, %scicos_context);

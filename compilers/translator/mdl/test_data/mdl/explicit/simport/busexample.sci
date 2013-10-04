@@ -494,7 +494,7 @@ busdemo = set_final_time (busdemo, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "FixedStepDiscrete"; ".05" ];
 busdemo = set_solver_parameters (busdemo, tol);
 wks = ...
-   ["_final_simulation_time = 10"];
+   [];
 busdemo = set_model_workspace (busdemo, wks);
 
 busdemo = evaluate_model (busdemo, %scicos_context);

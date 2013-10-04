@@ -1000,7 +1000,7 @@ Pendule_et_frottements = set_final_time (Pendule_et_frottements, "50");
 tol = [ "auto"; "1e-3"; "auto"; "50"; "0"; "FixedStepDiscrete"; "auto" ];
 Pendule_et_frottements = set_solver_parameters (Pendule_et_frottements, tol);
 wks = ...
-   ["_final_simulation_time = 50"];
+   [];
 Pendule_et_frottements = set_model_workspace (Pendule_et_frottements, wks);
 
 Pendule_et_frottements = evaluate_model (Pendule_et_frottements);

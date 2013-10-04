@@ -223,7 +223,7 @@ RLbasic2 = set_final_time (RLbasic2, "21");
 tol = [ "auto"; "1e-3"; "auto"; "21"; "0"; "ode45"; "1e-3" ];
 RLbasic2 = set_solver_parameters (RLbasic2, tol);
 wks = ...
-   ["_final_simulation_time = 21"];
+   [];
 RLbasic2 = set_model_workspace (RLbasic2, wks);
 
 RLbasic2 = evaluate_model (RLbasic2, %scicos_context);

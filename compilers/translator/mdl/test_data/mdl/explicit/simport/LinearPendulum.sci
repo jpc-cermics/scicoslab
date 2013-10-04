@@ -509,7 +509,7 @@ LinearPendulum = set_final_time (LinearPendulum, "50");
 tol = [ "auto"; "1e-3"; "auto"; "50"; "0"; "ode45"; "auto" ];
 LinearPendulum = set_solver_parameters (LinearPendulum, tol);
 wks = ...
-   ["_final_simulation_time = 50"];
+   [];
 LinearPendulum = set_model_workspace (LinearPendulum, wks);
 
 LinearPendulum = evaluate_model (LinearPendulum, %scicos_context);

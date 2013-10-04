@@ -767,7 +767,7 @@ JWoodLab9Model = set_final_time (JWoodLab9Model, ".5");
 tol = [ "auto"; "1e-3"; "auto"; ".5"; "0"; "ode45"; "auto" ];
 JWoodLab9Model = set_solver_parameters (JWoodLab9Model, tol);
 wks = ...
-   ["_final_simulation_time = .5"];
+   [];
 JWoodLab9Model = set_model_workspace (JWoodLab9Model, wks);
 
 JWoodLab9Model = evaluate_model (JWoodLab9Model);

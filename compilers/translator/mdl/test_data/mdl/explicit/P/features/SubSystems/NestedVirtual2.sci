@@ -303,7 +303,7 @@ NestedVirtual2 = set_final_time (NestedVirtual2, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 NestedVirtual2 = set_solver_parameters (NestedVirtual2, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 NestedVirtual2 = set_model_workspace (NestedVirtual2, wks);
 
 NestedVirtual2 = evaluate_model (NestedVirtual2, %scicos_context);

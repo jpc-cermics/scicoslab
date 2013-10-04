@@ -283,7 +283,7 @@ dcmotor = set_final_time (dcmotor, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode45"; "0.02" ];
 dcmotor = set_solver_parameters (dcmotor, tol);
 wks = ...
-   ["_final_simulation_time = 100"];
+   [];
 dcmotor = set_model_workspace (dcmotor, wks);
 
 dcmotor = evaluate_model (dcmotor, %scicos_context);

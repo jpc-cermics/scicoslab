@@ -677,7 +677,7 @@ Rel_op = set_final_time (Rel_op, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 Rel_op = set_solver_parameters (Rel_op, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 Rel_op = set_model_workspace (Rel_op, wks);
 
 Rel_op = evaluate_model (Rel_op, %scicos_context);

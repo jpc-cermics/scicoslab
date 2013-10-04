@@ -327,7 +327,7 @@ L1_open_loop = set_final_time (L1_open_loop, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "0.01" ];
 L1_open_loop = set_solver_parameters (L1_open_loop, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 L1_open_loop = set_model_workspace (L1_open_loop, wks);
 
 L1_open_loop = evaluate_model (L1_open_loop);

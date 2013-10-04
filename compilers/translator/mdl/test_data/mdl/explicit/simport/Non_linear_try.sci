@@ -3498,7 +3498,7 @@ Non_linear_try = set_final_time (Non_linear_try, "5");
 tol = [ "auto"; "1e-3"; "auto"; "5"; "0"; "ode3"; "1e-6" ];
 Non_linear_try = set_solver_parameters (Non_linear_try, tol);
 wks = ...
-   ["_final_simulation_time = 5"];
+   [];
 Non_linear_try = set_model_workspace (Non_linear_try, wks);
 
 Non_linear_try = evaluate_model (Non_linear_try, %scicos_context);

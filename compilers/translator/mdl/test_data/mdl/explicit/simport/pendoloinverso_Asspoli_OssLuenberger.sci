@@ -1194,7 +1194,7 @@ pendoloinverso_Asspoli_OssLuenberger = set_final_time (pendoloinverso_Asspoli_Os
 tol = [ "1e-6"; "1e-3"; "auto"; "%inf"; "0"; "ode45"; "auto" ];
 pendoloinverso_Asspoli_OssLuenberger = set_solver_parameters (pendoloinverso_Asspoli_OssLuenberger, tol);
 wks = ...
-   ["_final_simulation_time = %inf"];
+   [];
 pendoloinverso_Asspoli_OssLuenberger = set_model_workspace (pendoloinverso_Asspoli_OssLuenberger, wks);
 
 pendoloinverso_Asspoli_OssLuenberger = evaluate_model (pendoloinverso_Asspoli_OssLuenberger, %scicos_context);

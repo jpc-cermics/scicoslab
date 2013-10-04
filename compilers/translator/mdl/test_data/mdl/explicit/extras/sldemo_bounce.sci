@@ -331,7 +331,7 @@ sldemo_bounce = set_final_time (sldemo_bounce, "25");
 tol = [ "1E-6"; "1e-3"; "auto"; "25"; "0"; "ode23"; "0.01" ];
 sldemo_bounce = set_solver_parameters (sldemo_bounce, tol);
 wks = ...
-   ["_final_simulation_time = 25"];
+   [];
 sldemo_bounce = set_model_workspace (sldemo_bounce, wks);
 
 sldemo_bounce = evaluate_model (sldemo_bounce, %scicos_context);

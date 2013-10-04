@@ -1918,9 +1918,9 @@ Stateflow_Heating_Controller = subsystem_0 ();
 Stateflow_Heating_Controller = set_final_time (Stateflow_Heating_Controller, "Tend");
 tol = [ "auto"; "1e-3"; "auto"; "Tend"; "0"; "ode45"; "60" ];
 Stateflow_Heating_Controller = set_solver_parameters (Stateflow_Heating_Controller, tol);
+Stateflow_Heating_Controller = set_model_preload_fcn (Stateflow_Heating_Controller, "\n");
 wks = ...
-   ["_final_simulation_time = Tend";
-    ];
+   [];
 Stateflow_Heating_Controller = set_model_workspace (Stateflow_Heating_Controller, wks);
 
 Stateflow_Heating_Controller = evaluate_model (Stateflow_Heating_Controller);

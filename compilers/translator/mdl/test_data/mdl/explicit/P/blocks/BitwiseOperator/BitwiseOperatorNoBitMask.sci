@@ -653,7 +653,7 @@ BitwiseOperatorNoBitMask = set_final_time (BitwiseOperatorNoBitMask, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 BitwiseOperatorNoBitMask = set_solver_parameters (BitwiseOperatorNoBitMask, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 BitwiseOperatorNoBitMask = set_model_workspace (BitwiseOperatorNoBitMask, wks);
 
 BitwiseOperatorNoBitMask = evaluate_model (BitwiseOperatorNoBitMask, %scicos_context);

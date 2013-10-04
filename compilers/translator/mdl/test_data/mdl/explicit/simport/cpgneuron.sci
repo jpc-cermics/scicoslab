@@ -529,7 +529,7 @@ cpgneuron = set_final_time (cpgneuron, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode45"; "auto" ];
 cpgneuron = set_solver_parameters (cpgneuron, tol);
 wks = ...
-   ["_final_simulation_time = 100"];
+   [];
 cpgneuron = set_model_workspace (cpgneuron, wks);
 
 cpgneuron = evaluate_model (cpgneuron, %scicos_context);

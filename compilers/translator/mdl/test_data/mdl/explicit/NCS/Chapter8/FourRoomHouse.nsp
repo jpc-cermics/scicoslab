@@ -1578,9 +1578,9 @@ FourRoomHouse = subsystem_0 ();
 FourRoomHouse = set_final_time (FourRoomHouse, "2000");
 tol = [ "auto"; "1e-3"; "auto"; "2000"; "0"; "ode23tb"; "40" ];
 FourRoomHouse = set_solver_parameters (FourRoomHouse, tol);
+FourRoomHouse = set_model_preload_fcn (FourRoomHouse, "TwoRoomHouse");
 wks = ...
-   ["_final_simulation_time = 2000";
-    "TwoRoomHouse"];
+   [];
 FourRoomHouse = set_model_workspace (FourRoomHouse, wks);
 
 FourRoomHouse = evaluate_model (FourRoomHouse);

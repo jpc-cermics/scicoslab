@@ -250,7 +250,7 @@ discrete_time = set_final_time (discrete_time, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "FixedStepDiscrete"; "auto" ];
 discrete_time = set_solver_parameters (discrete_time, tol);
 wks = ...
-   ["_final_simulation_time = 10"];
+   [];
 discrete_time = set_model_workspace (discrete_time, wks);
 
 discrete_time = evaluate_model (discrete_time, %scicos_context);

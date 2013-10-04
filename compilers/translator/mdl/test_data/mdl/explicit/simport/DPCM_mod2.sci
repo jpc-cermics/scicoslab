@@ -263,10 +263,9 @@ DPCM_mod2 = subsystem_0 ();
 DPCM_mod2 = set_final_time (DPCM_mod2, "4");
 tol = [ "auto"; "1e-3"; "auto"; "4"; "0"; "VariableStepDiscrete"; "0.00009" ];
 DPCM_mod2 = set_solver_parameters (DPCM_mod2, tol);
+DPCM_mod2 = set_model_init_fcn (DPCM_mod2, "t = 0 : 0.000186: (length(Microfono)-1)*0.000186;\nt = t'';");
 wks = ...
-   ["_final_simulation_time = 4";
-    "t = 0: 0.000186: (length(Microfono) - 1) * 0.000186;";
-    "t = t''"];
+   [];
 DPCM_mod2 = set_model_workspace (DPCM_mod2, wks);
 
 DPCM_mod2 = evaluate_model (DPCM_mod2, %scicos_context);

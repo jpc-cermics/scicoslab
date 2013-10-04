@@ -1099,7 +1099,7 @@ DCDCBoost_AveragedModeling = set_final_time (DCDCBoost_AveragedModeling, "150e-3
 tol = [ "auto"; "1e-3"; "auto"; "150e-3"; "0"; "ode45"; "1e-6" ];
 DCDCBoost_AveragedModeling = set_solver_parameters (DCDCBoost_AveragedModeling, tol);
 wks = ...
-   ["_final_simulation_time = 150e-3"];
+   [];
 DCDCBoost_AveragedModeling = set_model_workspace (DCDCBoost_AveragedModeling, wks);
 
 DCDCBoost_AveragedModeling = evaluate_model (DCDCBoost_AveragedModeling);

@@ -441,7 +441,7 @@ model = set_final_time (model, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode45"; "0.1" ];
 model = set_solver_parameters (model, tol);
 wks = ...
-   ["_final_simulation_time = 100"];
+   [];
 model = set_model_workspace (model, wks);
 
 model = evaluate_model (model, %scicos_context);

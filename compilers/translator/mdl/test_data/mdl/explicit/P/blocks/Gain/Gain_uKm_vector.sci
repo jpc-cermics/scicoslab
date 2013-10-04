@@ -296,7 +296,7 @@ Gain_uKm_vector = set_final_time (Gain_uKm_vector, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode45"; "auto" ];
 Gain_uKm_vector = set_solver_parameters (Gain_uKm_vector, tol);
 wks = ...
-   ["_final_simulation_time = 1"];
+   [];
 Gain_uKm_vector = set_model_workspace (Gain_uKm_vector, wks);
 
 Gain_uKm_vector = evaluate_model (Gain_uKm_vector, %scicos_context);

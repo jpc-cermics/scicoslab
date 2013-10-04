@@ -380,7 +380,7 @@ car_following_lagsat = set_final_time (car_following_lagsat, "15");
 tol = [ "1e-6"; "1e-3"; "auto"; "15"; "0"; "ode45"; "auto" ];
 car_following_lagsat = set_solver_parameters (car_following_lagsat, tol);
 wks = ...
-   ["_final_simulation_time = 15"];
+   [];
 car_following_lagsat = set_model_workspace (car_following_lagsat, wks);
 
 car_following_lagsat = evaluate_model (car_following_lagsat);

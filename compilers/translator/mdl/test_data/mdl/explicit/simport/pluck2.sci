@@ -662,7 +662,7 @@ pluck2 = set_final_time (pluck2, "Tmax");
 tol = [ "1e-3"; "1e-3"; "auto"; "Tmax"; "0"; "ode3"; "Tstep" ];
 pluck2 = set_solver_parameters (pluck2, tol);
 wks = ...
-   ["_final_simulation_time = Tmax"];
+   [];
 pluck2 = set_model_workspace (pluck2, wks);
 
 pluck2 = evaluate_model (pluck2, %scicos_context);

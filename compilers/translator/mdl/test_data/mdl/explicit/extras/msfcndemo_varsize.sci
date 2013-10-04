@@ -751,7 +751,7 @@ msfcndemo_varsize = set_final_time (msfcndemo_varsize, "2.0");
 tol = [ "auto"; "1e-3"; "auto"; "2.0"; "0"; "FixedStepDiscrete"; "auto" ];
 msfcndemo_varsize = set_solver_parameters (msfcndemo_varsize, tol);
 wks = ...
-   ["_final_simulation_time = 2.0"];
+   [];
 msfcndemo_varsize = set_model_workspace (msfcndemo_varsize, wks);
 
 msfcndemo_varsize = evaluate_model (msfcndemo_varsize, %scicos_context);

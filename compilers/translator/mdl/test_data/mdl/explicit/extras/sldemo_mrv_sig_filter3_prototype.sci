@@ -209,7 +209,7 @@ sldemo_mrv_sig_filter3_prototype = set_final_time (sldemo_mrv_sig_filter3_protot
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_mrv_sig_filter3_prototype = set_solver_parameters (sldemo_mrv_sig_filter3_prototype, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 sldemo_mrv_sig_filter3_prototype = set_model_workspace (sldemo_mrv_sig_filter3_prototype, wks);
 
 sldemo_mrv_sig_filter3_prototype = evaluate_model (sldemo_mrv_sig_filter3_prototype, %scicos_context);

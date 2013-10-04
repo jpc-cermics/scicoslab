@@ -70,7 +70,7 @@ GasolEuro = set_final_time (GasolEuro, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode3"; "auto" ];
 GasolEuro = set_solver_parameters (GasolEuro, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 GasolEuro = set_model_workspace (GasolEuro, wks);
 
 GasolEuro = evaluate_model (GasolEuro, %scicos_context);

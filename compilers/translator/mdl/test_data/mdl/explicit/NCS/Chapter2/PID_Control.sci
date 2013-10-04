@@ -247,22 +247,9 @@ PID_Control = subsystem_0 ();
 PID_Control = set_final_time (PID_Control, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode45"; "0.1" ];
 PID_Control = set_solver_parameters (PID_Control, tol);
+PID_Control = set_model_preload_fcn (PID_Control, "% Model Parameters:\nm                = 10;\nKspring       = 1000;\ndamp          = 20;\nSamp_Time = 0.01;\n\n% State Space A Matrix Values:\na                  = Kspring/m;\nb                  = damp/m;\n\n% Gains:\nP = 1;\nI = 7;\nD = 0.2;\n\n% Values in Velocity Estimators\nalpha = 1000;");
 wks = ...
-   ["_final_simulation_time = 10";
-    " // Model Parameters:";
-    "m = 10;";
-    "Kspring = 1000;";
-    "damp = 20;";
-    "Samp_Time = 0.01;";
-    " // State Space A Matrix Values:";
-    "a = Kspring / m;";
-    "b = damp / m;";
-    " // Gains:";
-    "P = 1;";
-    "I = 7;";
-    "D = 0.2;";
-    " // Values in Velocity Estimators";
-    "alpha = 1000"];
+   [];
 PID_Control = set_model_workspace (PID_Control, wks);
 
 PID_Control = evaluate_model (PID_Control, %scicos_context);

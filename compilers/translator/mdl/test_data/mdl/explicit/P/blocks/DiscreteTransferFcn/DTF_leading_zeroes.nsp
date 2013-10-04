@@ -120,7 +120,7 @@ DTF_leading_zeroes = set_final_time (DTF_leading_zeroes, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 DTF_leading_zeroes = set_solver_parameters (DTF_leading_zeroes, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 DTF_leading_zeroes = set_model_workspace (DTF_leading_zeroes, wks);
 
 DTF_leading_zeroes = evaluate_model (DTF_leading_zeroes);

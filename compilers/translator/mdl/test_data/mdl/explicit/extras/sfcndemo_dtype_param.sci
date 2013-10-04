@@ -329,7 +329,7 @@ sfcndemo_dtype_param = set_final_time (sfcndemo_dtype_param, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sfcndemo_dtype_param = set_solver_parameters (sfcndemo_dtype_param, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 sfcndemo_dtype_param = set_model_workspace (sfcndemo_dtype_param, wks);
 
 sfcndemo_dtype_param = evaluate_model (sfcndemo_dtype_param, %scicos_context);

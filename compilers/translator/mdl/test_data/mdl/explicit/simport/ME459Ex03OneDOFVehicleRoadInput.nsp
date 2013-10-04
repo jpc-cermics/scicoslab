@@ -942,7 +942,7 @@ ME459Ex03OneDOFVehicleRoadInputAlso = set_final_time (ME459Ex03OneDOFVehicleRoad
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "0.01" ];
 ME459Ex03OneDOFVehicleRoadInputAlso = set_solver_parameters (ME459Ex03OneDOFVehicleRoadInputAlso, tol);
 wks = ...
-   ["_final_simulation_time = 10.0"];
+   [];
 ME459Ex03OneDOFVehicleRoadInputAlso = set_model_workspace (ME459Ex03OneDOFVehicleRoadInputAlso, wks);
 
 ME459Ex03OneDOFVehicleRoadInputAlso = evaluate_model (ME459Ex03OneDOFVehicleRoadInputAlso);
