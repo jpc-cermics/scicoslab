@@ -75,8 +75,8 @@ let genr block_id desc =
         Instantiate_block (blk_ident, scicos_output_port_type);
         Set_block_parameters (
           blk_ident, (
-            (scicoslab_ident "prt",
-             Ss (scicoslab_string_of_deep_value (Deep_int (string_of_int n)))),
+            (host_ident "prt",
+             Ss (host_string_of_deep_value (Deep_int (string_of_int n)))),
             [])
         );
         Set_block_origin (blk_ident, {
