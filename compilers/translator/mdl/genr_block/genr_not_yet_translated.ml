@@ -27,14 +27,14 @@ let mdl_block_type =
   Mdl_translation.not_yet_translated_block_type
 ;;
 
-let genr block_id desc =
+let genr block_id genr_info =
 
 (** A fake block for a regular block that does not have a generator yet. *)
   let blk_ident = Sbi "blk1" in
-  let ports_desc = desc.Genr_block.block_ports_description in
+  let ports_desc = genr_info.Genr_block.block_ports_description in
   let nin, nout = ports_desc.Mdl_deep_ast.port_nin, ports_desc.port_nout
-  and ebp_table = desc.block_arguments
-  and explicit_block_type = desc.block_explicit_type in
+  and ebp_table = genr_info.block_arguments
+  and explicit_block_type = genr_info.block_explicit_type in
 
   let block_type_name =
     Mdl_basics_to_explicit_ast.name_of_explicit_block_type
