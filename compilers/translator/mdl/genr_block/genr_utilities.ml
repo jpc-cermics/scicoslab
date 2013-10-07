@@ -400,12 +400,10 @@ let get_out_data_type_value genr_info =
   let out_data_type_dv =
     try raw_get_argument_value genr_info "OutDataTypeStr" with
     | Not_found ->
-      try raw_get_argument_value genr_info "OutDataTypeStr" with
-      | Not_found ->
-        warning_with_info genr_info
-          "OutDataTypeStr was not found in the block arguments,\
-         \n    using default (\"Inherit\" mode)";
-        Mdl_deep_ast.Deep_string "Inherit" in
+      warning_with_info genr_info
+        "OutDataTypeStr was not found in the block arguments,\
+       \n    using default (\"Inherit\" mode)";
+      Mdl_deep_ast.Deep_string "Inherit" in
   scicos_out_data_type_value out_data_type_dv
 ;;
 
