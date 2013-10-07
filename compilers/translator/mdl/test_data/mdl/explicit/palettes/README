@@ -1,0 +1,13 @@
+2013-10-07:
+Files simulink.mdl and simulink3.mdl are fake libraries theat define palettes
+for simulink blocks.
+Those libraries can not be translated by simport since some blocks have
+mandatory parameters that are missing.
+
+To be able to translate palettes, we should create a new generator for those
+defecting blocks (those blocks are indeed known by the translator but indeed
+impossible to translate due to the lack of mandatory parameters).
+To detect those kind of blocks, we must detect missing mandatory parameters;
+hence we should have a simport_pervasives.mdli that precisely describes
+parameters that are mandatory for scicos. This is still to be done, if we
+decide that it is worth the burden.
