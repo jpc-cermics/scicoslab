@@ -56,6 +56,26 @@ let comment_fmt fmt = function
 ;;
 *)
 
+let matlab_string_of_mdl_string s =
+  let lim = String.length s - 1 in
+  let accu = Buffer.create (lim + 2) in
+
+  let rec loop i =
+    if i <= lim then
+      begin
+        (match s.[i] with
+         | '\'' -> Buffer.add_string accu "''"
+         | c -> Buffer.add_char accu c
+        );
+        loop (i + 1);
+      end in
+
+  Buffer.add_char accu '\'';
+  loop 0;
+  Buffer.add_char accu '\'';
+  Buffer.contents accu
+;;
+
 let translate_matlab_script script =
   let target_script =
     Say.debug
@@ -183,7 +203,7 @@ let print_workspace ppf workspace =
         begin match code with
         | Code_source_string code -> code
         | Code_source_file fname ->
-          Printf.sprintf "load (%S)" fname
+          Printf.sprintf "load (%s)" (matlab_string_of_mdl_string fname)
         end
       | Deep_code_workspace {
           workspace_data_source = Some _fname;
@@ -192,7 +212,7 @@ let print_workspace ppf workspace =
         begin match code with
         | Code_source_string code -> code
         | Code_source_file fname ->
-          Printf.sprintf "load (%S)" fname
+          Printf.sprintf "load (%s)" (matlab_string_of_mdl_string fname)
         end
       | Deep_file_data_workspace {
           workspace_file_data = data_string;
@@ -337,7 +357,7 @@ let print_target_block_parameters ppf scicos_block_parameters =
 
 let print_target_mask_parameters ppf mask_params =
   let print_binding ppf
-      (Si id, _var_code, { param_prompt = prompt; param_value = v; }) =
+      (Si id, { param_prompt = prompt; param_value = v; }) =
     Format.fprintf ppf "params.concatd[{\"%s\", %a, %a}]"
       id print_target_value v
       print_target_value (Ss prompt) in
@@ -596,9 +616,9 @@ let rec print_instruction ppf = function
     print_model_script_binding mod_id "close_fcn" "set_model_close_fcn" ppf matlab_code
   | Set_model_postload_fcn (mod_id, matlab_code) ->
     print_model_script_binding mod_id "postload_fcn" "set_model_postload_fcn" ppf matlab_code
-   | Set_model_preload_fcn (mod_id, matlab_code) ->
+  | Set_model_preload_fcn (mod_id, matlab_code) ->
     print_model_script_binding mod_id "preload_fcn" "set_model_preload_fcn" ppf matlab_code
-   | Set_model_postsave_fcn (mod_id, matlab_code) ->
+  | Set_model_postsave_fcn (mod_id, matlab_code) ->
     print_model_script_binding mod_id "postsave_fcn" "set_model_postsave_fcn" ppf matlab_code
   | Set_model_presave_fcn (mod_id, matlab_code) ->
     print_model_script_binding mod_id "presave_fcn" "set_model_presave_fcn" ppf matlab_code

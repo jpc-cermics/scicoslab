@@ -71,7 +71,7 @@ type param_mask_value = {
 type mask = {
   mask_title : string;
   mask_params :
-    (host_ident * Mdl_basics.natural * param_mask_value) list;
+    (host_ident * param_mask_value) list;
 }
 ;;
 

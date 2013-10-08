@@ -520,7 +520,10 @@ let get_mask_and_context is_field get_field =
 
   {
     mask_title = title;
-    mask_params = params;
+    mask_params =
+      List.map
+	(fun (var, _, mask_value) -> (var, mask_value))
+	params;
   },
   script
 ;;
@@ -695,8 +698,7 @@ and mask_super_block block_id super_scsm_id bindings code =
   let find_field = Hashtbl.find ebb in
   if not (is_field "MaskValueString")
   then code
-  else begin
-    Say.debug "a true masked block";
+  else
 
   let mask, script = get_mask_and_context is_field find_field in
 
@@ -713,7 +715,6 @@ and mask_super_block block_id super_scsm_id bindings code =
        script (string_of_scicos_block_ident block_id));
      Set_diagram_context (super_scsm_id, Context_code script) ::
      code)
-  end
 
 and compile_sub_system index funs = function
   | {
