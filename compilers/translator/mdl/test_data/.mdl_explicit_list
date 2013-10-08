@@ -739,9 +739,7 @@ extras_MDL_SRC_FILES=\
  mdl/explicit/extras/sfcndemo_vsfunc.mdl\
  mdl/explicit/extras/sfundemos.mdl\
  mdl/explicit/extras/simppend.mdl\
- mdl/explicit/extras/simulink3.mdl\
  mdl/explicit/extras/simulink_extras.mdl\
- mdl/explicit/extras/simulink.mdl\
  mdl/explicit/extras/simulink_need_slupdate.mdl\
  mdl/explicit/extras/slAccelDemoF14.mdl\
  mdl/explicit/extras/slAccelDemoWhyRebuild.mdl\
