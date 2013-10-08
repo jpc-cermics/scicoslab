@@ -416,6 +416,10 @@ TRANSLATION_BYT_OBJS=\
  $(TRANSLATION_DIR)/mdl_translation.cmo\
  $(TRANSLATION_DIR)/model_to_code.cmo\
  $(TRANSLATION_DIR)/mdl_to_code.cmo\
+ $(TRANSLATION_DIR)/code_to_host.cmo\
+ $(TRANSLATION_DIR)/nsp_specific_transl.cmo\
+ $(TRANSLATION_DIR)/scicoslab_specific_transl.cmo\
+ $(TRANSLATION_DIR)/hypermath_specific_transl.cmo\
  $(TRANSLATION_DIR)/code_to_scicoslab.cmo\
  $(TRANSLATION_DIR)/code_to_nsp.cmo\
  $(TRANSLATION_DIR)/code_to_hypermath.cmo\
@@ -428,6 +432,10 @@ TRANSLATION_CAML_FILES=\
  $(TRANSLATION_DIR)/mdl_translation.mli\
  $(TRANSLATION_DIR)/model_to_code.mli\
  $(TRANSLATION_DIR)/mdl_to_code.mli\
+ $(TRANSLATION_DIR)/code_to_host_spec.mli\
+ $(TRANSLATION_DIR)/nsp_specific_transl.mli\
+ $(TRANSLATION_DIR)/scicoslab_specific_transl.mli\
+ $(TRANSLATION_DIR)/hypermath_specific_transl.mli\
  $(TRANSLATION_DIR)/code_to_scicoslab.mli\
  $(TRANSLATION_DIR)/code_to_nsp.mli\
  $(TRANSLATION_DIR)/code_to_hypermath.mli\

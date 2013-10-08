@@ -16,6 +16,11 @@
 
 (** The set of instructions to generate Scicos schemes for Hypermath. *)
 
+module Code_to_this_host = Code_to_host.Make (Hypermath_specific_transl);;
+
+let print_translated_file = Code_to_this_host.print_translated_file;;
+
+(*
 open Mdl_ast;;
 open Mdl_deep_ast;;
 open Instructions;;
@@ -720,6 +725,7 @@ let print_translated_file ppf code =
     host_prelude
     print_code code
 ;;
+*)
 
 (*
  Local Variables:
