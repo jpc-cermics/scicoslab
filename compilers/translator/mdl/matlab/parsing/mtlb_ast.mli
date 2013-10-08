@@ -22,6 +22,13 @@ type parsing =
 
 (* Abstract syntax tree produced by parsing *)
 
+type mtlb_constant =
+  | Num of string
+  | Imag_num of string
+  | Dq_string of string
+  | Sq_string of string
+;;
+
 type 'info implementation_file = ('info implementation_file_desc, 'info) ast_node
 and  'info implementation_file_desc =
   | Ast of 'info exprs list
@@ -53,11 +60,8 @@ and 'info expr_desc =
 and 'info word_list = ('info word_list_desc, 'info ) ast_node
 and 'info word_list_desc = 'info wcmds_desc list
 and 'info wcmds_desc =
-  | SQ of string | DQ of string
-
-and 'info xstring  = ('info xstring_desc, 'info ) ast_node
-and 'info xstring_desc =
-  | ConstantString of string * string
+  | SQ of string
+  | DQ of string
 
 and 'info expression = ('info expression_desc, 'info ) ast_node
 and 'info expression_desc =
@@ -130,8 +134,7 @@ and 'info simple_expr_desc =
 
 and 'info constant = ('info constant_desc, 'info ) ast_node
 and 'info constant_desc =
-  | Constant of string * string
-  | String of 'info xstring
+  | Constant of mtlb_constant
 
 and 'info matrix = ('info matrix_desc, 'info ) ast_node
 and 'info matrix_desc =

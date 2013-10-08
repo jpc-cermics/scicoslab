@@ -6,6 +6,21 @@ let print_parsing ppf = function
   | Mtlb_ast.ParsingMtlb -> Format.fprintf ppf "%s" "ParsingMtlb"
 ;;
 
+let print_mtlb_constant ppf = function
+  | Mtlb_ast.Num s ->
+    Format.fprintf ppf "@[<1>%s@ " "Num";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Mtlb_ast.Imag_num s ->
+    Format.fprintf ppf "@[<1>%s@ " "Imag_num";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Mtlb_ast.Dq_string s ->
+    Format.fprintf ppf "@[<1>%s@ " "Dq_string";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Mtlb_ast.Sq_string s ->
+    Format.fprintf ppf "@[<1>%s@ " "Sq_string";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+;;
+
 let rec print_implementation_file pp_info ppf = function
   | i_i_i_a ->
     print_ast_node (print_implementation_file_desc pp_info) pp_info ppf
@@ -94,17 +109,6 @@ and print_wcmds_desc _pp_info ppf = function
   | Mtlb_ast.DQ s ->
     Format.fprintf ppf "@[<1>%s@ " "DQ"; Lib_print.print_quoted_string ppf s;
     Format.fprintf ppf "%,@]"
-
-and print_xstring pp_info ppf = function
-  | i_x_i_a ->
-    print_ast_node (print_xstring_desc pp_info) pp_info ppf i_x_i_a
-
-and print_xstring_desc _pp_info ppf = function
-  | Mtlb_ast.ConstantString (s, s0) ->
-    Format.fprintf ppf "@[<1>%s@ " "ConstantString";
-    Format.fprintf ppf "%,@[<1>(@,"; Lib_print.print_quoted_string ppf s;
-    Format.fprintf ppf "%,,@ "; Lib_print.print_quoted_string ppf s0;
-    Format.fprintf ppf "%,@,)@]"; Format.fprintf ppf "%,@]"
 
 and print_expression pp_info ppf = function
   | i_e_i_a ->
@@ -321,14 +325,9 @@ and print_constant pp_info ppf = function
   | i_c_i_a ->
     print_ast_node (print_constant_desc pp_info) pp_info ppf i_c_i_a
 
-and print_constant_desc pp_info ppf = function
-  | Mtlb_ast.Constant (s, s0) ->
-    Format.fprintf ppf "@[<1>%s@ " "Constant";
-    Format.fprintf ppf "%,@[<1>(@,"; Lib_print.print_quoted_string ppf s;
-    Format.fprintf ppf "%,,@ "; Lib_print.print_quoted_string ppf s0;
-    Format.fprintf ppf "%,@,)@]"; Format.fprintf ppf "%,@]"
-  | Mtlb_ast.String i_x ->
-    Format.fprintf ppf "@[<1>%s@ " "String"; print_xstring pp_info ppf i_x;
+and print_constant_desc _pp_info ppf = function
+  | Mtlb_ast.Constant m ->
+    Format.fprintf ppf "@[<1>%s@ " "Constant"; print_mtlb_constant ppf m;
     Format.fprintf ppf "%,@]"
 
 and print_matrix pp_info ppf = function

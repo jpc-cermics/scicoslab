@@ -194,9 +194,10 @@ lexpr3:
     }
   | lexpr3 sep1 expr       { $3 :: ($2 @ $1) }
   | lexpr3 sep1 expr1      { $3 :: ($2 @ $1) }
-  | lexpr3 sep1 WCMD       { let (a,b,_)= $3 in
-                                   (mk (Expr(mk (WordListCmd(mk a,mk b))))) :: ($2 @ $1) }
-  | lexpr3 expr1           { $2 :: (mk (Sep(mk Sep_None))) :: $1 }
+  | lexpr3 sep1 WCMD       { let (a, b, _) = $3 in
+                             (mk (Expr (mk (WordListCmd (mk a, mk b))))) ::
+                             ($2 @ $1) }
+  | lexpr3 expr1           { $2 :: mk (Sep (mk Sep_None)) :: $1 }
 ;
 
 /*
@@ -204,8 +205,8 @@ lexpr3:
  */
 
 sep1:
-  | COMMA             { [(mk (Sep((mk Comma))))] }
-  | SEMICOLUMN        { [(mk (Sep((mk Semi))))]  }
+  | COMMA             { [ mk (Sep (mk Comma)) ] }
+  | SEMICOLUMN        { [ mk (Sep (mk Semi)) ]  }
   | sep1 COMMA        { $1 }
   | sep1 SEMICOLUMN   { $1 }
 ;
@@ -214,7 +215,7 @@ lsep :
   | NEWLINE {  [] }
   | NEWLINE_WCMD 
       { 
-	let (a,b,_) = $1 in 
+	let (a, b, _) = $1 in 
         [mk [mk (Exprsep(mk (WordListCmd(mk a,mk b)),mk Newline))]] 
       } 
   | lsep NEWLINE { $1 }
@@ -254,22 +255,18 @@ superclass_identifier: SUPERCLASSREF    { mk $1; }
 meta_identifier: METAQUERY  { mk $1; }
 ;
 
-string:
-  | DQ_STRING  { mk ( ConstantString("DQ", $1) ); }
-  | SQ_STRING  { mk ( ConstantString("SQ", $1) ); }
-;
-
 constant:
-  | NUM        { mk ( Constant ("NUM", $1) ); }
-  | IMAG_NUM   { mk ( Constant ("IMAG_NUM", $1) ); }
-  | string     { mk ( String($1) ); }
+  | NUM        { mk (Constant (Num $1)); }
+  | IMAG_NUM   { mk (Constant (Imag_num $1)); }
+  | DQ_STRING  { mk (Constant (Dq_string $1)); }
+  | SQ_STRING  { mk (Constant (Sq_string $1)); }
 ;
 
 /* matrix or cell expressions */
 
-matrix: LBRACKET mexprs1 RBRACKET { mk (PexpMatrix(List.rev $2)) }
+matrix: LBRACKET mexprs1 RBRACKET { mk (PexpMatrix (List.rev $2)) }
 
-cell: LBRACE mexprs1 RBRACE { mk (PexpCell(List.rev $2)); }
+cell: LBRACE mexprs1 RBRACE { mk (PexpCell (List.rev $2)); }
 
 mexprs1 : {[]}
   | mexpr3 sep2 { [mk (mk_expr_list ((mk (Sep($2))) :: $1))] }

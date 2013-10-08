@@ -384,7 +384,6 @@ let rec fct_extract exprs =
   | _ -> failwith "impossible" 
 ;;
 
-
 (*
  Local Variables:
   compile-command: "cd ../..; make"

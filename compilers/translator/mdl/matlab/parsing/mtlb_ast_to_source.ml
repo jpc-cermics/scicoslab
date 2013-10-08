@@ -210,15 +210,15 @@ and print_word ppf word =
 
 (* xxx  *)
 
-and print_xstring ppf = function
-    ConstantString("DQ",y) ->
-      fprintf ppf "\"";
-      String.iter (function arg -> print_dq_char ppf arg) y;
-      fprintf ppf "\"";
-  | ConstantString(_,y) ->
-      fprintf ppf "\'";
-      String.iter (function arg -> print_sq_char ppf arg) y;
-      fprintf ppf "\'";
+and print_dq_string ppf y =
+  fprintf ppf "\"";
+  String.iter (function arg -> print_dq_char ppf arg) y;
+  fprintf ppf "\"";
+
+and print_sq_string ppf y =
+  fprintf ppf "\'";
+  String.iter (function arg -> print_sq_char ppf arg) y;
+  fprintf ppf "\'";
 
 and print_dq_char ppf = function
   | '\n' -> fprintf ppf "%s" "\\n"
@@ -389,9 +389,12 @@ and print_oper_expr_list ppf = function
 
 and print_constant ppf constant =
   match constant.Ast_node.ast_desc with
-  | Constant ( _,  string2 ) ->  fprintf ppf "%s" string2
-  | String ( xstring ) -> print_xstring ppf xstring.Ast_node.ast_desc
-
+  | Constant c ->
+    match c with
+    | Num s
+    | Imag_num s -> fprintf ppf "%s" s
+    | Dq_string s -> print_dq_string ppf s
+    | Sq_string s -> print_sq_string ppf s
 
 (* argunments of a function declaration or of an anonymous fonction handle *)
 
