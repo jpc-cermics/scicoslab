@@ -396,6 +396,10 @@ Here is an example.
 ================
 
 ================
+poly in genr_block* there are matlab (or scicoslab) code direct injection into the translated file
+================
+
+================
 
 VI- Misc. notes:
 - foto.mdl contains a few simscape components -> Nice demo
@@ -479,4 +483,6 @@ Are those two functions really existing?
 
 7) Matlab parser should correctly count lines.
 
-8) Decide when the simport development ends!
+8) "Set_block_icon" is never used.
+
+100) Decide when the simport development ends!
