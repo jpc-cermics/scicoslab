@@ -183,18 +183,15 @@ let print_workspace ppf workspace =
         begin match code with
         | Code_source_string code -> code
         | Code_source_file fname ->
-Say.debug (Printf.sprintf "Deep_code_workspace, Code_source_file %s" fname);
           Printf.sprintf "load %S" fname
         end
       | Deep_code_workspace {
-          workspace_data_source = Some fname;
+          workspace_data_source = Some _fname;
           workspace_code_source = code;
         } ->
-Say.debug (Printf.sprintf "Deep_code_workspace, workspace_data_source %s" fname);
         begin match code with
         | Code_source_string code -> code
         | Code_source_file fname ->
-Say.debug (Printf.sprintf "Deep_code_workspace, Code_source_file %s" fname);
           Printf.sprintf "load %S" fname
         end
       | Deep_file_data_workspace {
@@ -204,9 +201,8 @@ Say.debug (Printf.sprintf "Deep_code_workspace, Code_source_file %s" fname);
         data_string
       | Deep_file_data_workspace {
           workspace_file_data = data_string;
-          workspace_mat_file_name = Some fname;
+          workspace_mat_file_name = Some _fname;
         } ->
-Say.debug (Printf.sprintf "Workspace_mat_file %s" fname);
         data_string in
 
     Format.fprintf ppf "%a" print_matlab_script workspace_line in
@@ -221,6 +217,10 @@ Say.debug (Printf.sprintf "Workspace_mat_file %s" fname);
         pr_workspace_items workspace_items in
 
   Format.fprintf ppf "[@[<v>%a@]]" pr_workspace_items workspace
+;;
+
+let print_matlab_script_as_value ppf matlab_code =
+  Format.fprintf ppf "[@[<v>%a@]]" print_matlab_script matlab_code
 ;;
 
 let print_target_bool ppf b =
@@ -366,6 +366,21 @@ let print_target_points ppf points =
   Format.fprintf ppf "[%a]" pr_points points
 ;;
 
+let print_model_script_binding mod_id bound_id host_binding_function ppf matlab_code =
+  let bi = Si bound_id in
+  Format.fprintf ppf
+    "@[<v 3>\
+       %a = ...@ \
+          %a@];@ "
+    print_target_ident bi
+    print_matlab_script_as_value matlab_code;
+  Format.fprintf ppf "%a = %s (%a, %a)"
+    print_target_model_ident mod_id
+    host_binding_function
+    print_target_model_ident mod_id
+    print_target_ident bi
+;;
+
 let print_scicos_simulation_parameters ppf
   {
     ssp_abs_tol = abs_tol;
@@ -467,11 +482,11 @@ let rec print_instruction ppf = function
       print_target_block_ident block_id
       print_target_block_ident block_id
       print_target_bool bool
-  | Set_block_icon (block_id, target_code) ->
+  | Set_block_icon (block_id, matlab_code) ->
     Format.fprintf ppf "%a = set_block_icon (%a, %a)"
       print_target_block_ident block_id
       print_target_block_ident block_id
-      print_target_value (Ss target_code)
+      print_target_value (Ss (translate_matlab_script matlab_code))
   | Set_block_icon_text (block_id, text) ->
     Format.fprintf ppf "%a = set_block_icon_text (%a, %a)"
       print_target_block_ident block_id
@@ -576,56 +591,26 @@ let rec print_instruction ppf = function
       print_target_model_ident mod_id
       print_target_model_ident mod_id
       print_target_value (Ss model_name)
-  | Set_model_init_fcn (mod_id, target_code) ->
-    Format.fprintf ppf "%a = set_model_init_fcn (%a, %a)"
-      print_target_model_ident mod_id
-      print_target_model_ident mod_id
-      print_target_value (Ss target_code)
-  | Set_model_close_fcn (mod_id, target_code) ->
-    Format.fprintf ppf "%a = set_model_close_fcn (%a, %a)"
-      print_target_model_ident mod_id
-      print_target_model_ident mod_id
-      print_target_value (Ss target_code)
-  | Set_model_postload_fcn (mod_id, target_code) ->
-    Format.fprintf ppf "%a = set_model_postload_fcn (%a, %a)"
-      print_target_model_ident mod_id
-      print_target_model_ident mod_id
-      print_target_value (Ss target_code)
-  | Set_model_preload_fcn (mod_id, target_code) ->
-    Format.fprintf ppf "%a = set_model_preload_fcn (%a, %a)"
-      print_target_model_ident mod_id
-      print_target_model_ident mod_id
-      print_target_value (Ss target_code)
-  | Set_model_postsave_fcn (mod_id, target_code) ->
-    Format.fprintf ppf "%a = set_model_postsave_fcn (%a, %a)"
-      print_target_model_ident mod_id
-      print_target_model_ident mod_id
-      print_target_value (Ss target_code)
-  | Set_model_presave_fcn (mod_id, target_code) ->
-    Format.fprintf ppf "%a = set_model_presave_fcn (%a, %a)"
-      print_target_model_ident mod_id
-      print_target_model_ident mod_id
-      print_target_value (Ss target_code)
-  | Set_model_postlude (mod_id, target_code) ->
-    Format.fprintf ppf "%a = set_model_postlude (%a, %a)"
-      print_target_model_ident mod_id
-      print_target_model_ident mod_id
-      print_target_value (Ss target_code)
-  | Set_model_prelude (mod_id, target_code) ->
-    Format.fprintf ppf "%a = set_model_prelude (%a, %a)"
-      print_target_model_ident mod_id
-      print_target_model_ident mod_id
-      print_target_value (Ss target_code)
-  | Set_model_start_fcn (mod_id, target_code) ->
-    Format.fprintf ppf "%a = set_model_start_fcn (%a, %a)"
-      print_target_model_ident mod_id
-      print_target_model_ident mod_id
-      print_target_value (Ss target_code)
-  | Set_model_stop_fcn (mod_id, target_code) ->
-    Format.fprintf ppf "%a = set_model_stop_fcn (%a, %a)"
-      print_target_model_ident mod_id
-      print_target_model_ident mod_id
-      print_target_value (Ss target_code)
+  | Set_model_init_fcn (mod_id, matlab_code) ->
+    print_model_script_binding mod_id "init_fcn" "set_model_init_fcn" ppf matlab_code
+  | Set_model_close_fcn (mod_id, matlab_code) ->
+    print_model_script_binding mod_id "close_fcn" "set_model_close_fcn" ppf matlab_code
+  | Set_model_postload_fcn (mod_id, matlab_code) ->
+    print_model_script_binding mod_id "postload_fcn" "set_model_postload_fcn" ppf matlab_code
+   | Set_model_preload_fcn (mod_id, matlab_code) ->
+    print_model_script_binding mod_id "preload_fcn" "set_model_preload_fcn" ppf matlab_code
+   | Set_model_postsave_fcn (mod_id, matlab_code) ->
+    print_model_script_binding mod_id "postsave_fcn" "set_model_postsave_fcn" ppf matlab_code
+  | Set_model_presave_fcn (mod_id, matlab_code) ->
+    print_model_script_binding mod_id "presave_fcn" "set_model_presave_fcn" ppf matlab_code
+  | Set_model_postlude (mod_id, matlab_code) ->
+    print_model_script_binding mod_id "postlude" "set_model_postlude" ppf matlab_code
+  | Set_model_prelude (mod_id, matlab_code) ->
+    print_model_script_binding mod_id "prelude" "set_model_prelude" ppf matlab_code
+  | Set_model_start_fcn (mod_id, matlab_code) ->
+    print_model_script_binding mod_id "start_fcn" "set_model_start_fcn" ppf matlab_code
+  | Set_model_stop_fcn (mod_id, matlab_code) ->
+    print_model_script_binding mod_id "stop_fcn" "set_model_stop_fcn" ppf matlab_code
   | Set_model_workspace (mod_id, workspace) ->
     let wks = Si "wks" in
     Format.fprintf ppf
