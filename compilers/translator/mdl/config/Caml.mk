@@ -49,9 +49,9 @@ clean-spurious:
 	done
 
 clean-all::
-	$(MAKE) clean &&\
 	$(MAKE) clean-spurious &&\
 	$(MAKE) clean-generated &&\
+	$(MAKE) clean &&\
 	$(MAKE) depend
 
 clean-generated:
