@@ -494,6 +494,9 @@ E58_Lab3Template = subsystem_0 ();
 E58_Lab3Template = set_model_final_simulation_time (E58_Lab3Template, "2");
 tol = [ "auto"; "1e-3"; "auto"; "2"; "0"; "ode4"; "auto" ];
 E58_Lab3Template = set_model_solver_parameters (E58_Lab3Template, tol);
+close_fcn = ...
+   ["rtwprivate(''ssgencode'', ''ModelCloseRequest'', ''rtwShell'')"];
+E58_Lab3Template = set_model_close_fcn (E58_Lab3Template, close_fcn);
 wks = ...
    [];
 E58_Lab3Template = set_model_workspace (E58_Lab3Template, wks);

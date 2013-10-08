@@ -588,8 +588,10 @@ Thermo_NCS = subsystem_0 ();
 Thermo_NCS = set_model_final_simulation_time (Thermo_NCS, "2 * 24 * 60 * 60");
 tol = [ "1e-6"; "1e-3"; "auto"; "2 * 24 * 60 * 60"; "0"; "ode45"; "auto" ];
 Thermo_NCS = set_model_solver_parameters (Thermo_NCS, tol);
-Thermo_NCS = set_model_preload_fcn (Thermo_NCS, "thermdat");
-wks = ...
+preload_fcn = ...
+   ["thermdat"];
+Thermo_NCS = set_model_preload_fcn (Thermo_NCS, preload_fcn);
+prelude = ...
    [" //   THERMDAT";
     " //   This script runs in conjunction with the ""Thermo_NCS""";
     " //   house thermodynamics demo.";
@@ -664,6 +666,9 @@ wks = ...
     "cost = 0.09 / 3.6e6;";
     " // TinIC = initial indoor temperature = 20 deg C";
     "TinIC = 20;"];
+Thermo_NCS = set_model_prelude (Thermo_NCS, prelude);
+wks = ...
+   [];
 Thermo_NCS = set_model_workspace (Thermo_NCS, wks);
 
 Thermo_NCS = evaluate_model (Thermo_NCS);

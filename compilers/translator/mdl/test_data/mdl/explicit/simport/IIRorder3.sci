@@ -909,8 +909,14 @@ IIRorder3 = subsystem_0 ();
 IIRorder3 = set_model_final_simulation_time (IIRorder3, "255");
 tol = [ "auto"; "1e-3"; "auto"; "255"; "0"; "FixedStepDiscrete"; "auto" ];
 IIRorder3 = set_model_solver_parameters (IIRorder3, tol);
-IIRorder3 = set_model_preload_fcn (IIRorder3, "setup_iir3");
-IIRorder3 = set_model_init_fcn (IIRorder3, "%% DSPBuilder Start\nalt_dspbuilder_update_model(bdroot)\n%% DSPBuilder End\n");
+preload_fcn = ...
+   ["setup_iir3"];
+IIRorder3 = set_model_preload_fcn (IIRorder3, preload_fcn);
+init_fcn = ...
+   [" //% DSPBuilder Start";
+    "alt_dspbuilder_update_model(bdroot)";
+    " //% DSPBuilder End"];
+IIRorder3 = set_model_init_fcn (IIRorder3, init_fcn);
 wks = ...
    [];
 IIRorder3 = set_model_workspace (IIRorder3, wks);

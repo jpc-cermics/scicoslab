@@ -552,7 +552,20 @@ cruise_ctrl = subsystem_0 ();
 cruise_ctrl = set_model_final_simulation_time (cruise_ctrl, "30");
 tol = [ "auto"; "1e-3"; "auto"; "30"; "0"; "ode45"; "0.1" ];
 cruise_ctrl = set_model_solver_parameters (cruise_ctrl, tol);
-cruise_ctrl = set_model_preload_fcn (cruise_ctrl, "m = 1000;\nalpha = [40, 25, 16, 12, 10];\nTm = 190;\nwm = 420;\nbeta = 0.4;\nCr = 0.01;\nrho = 1.3;\nCd = 0.32;\nA = 2.4;\ng = 9.8;\ntheta = 0;\ngear = 3;");
+preload_fcn = ...
+   ["m = 1000;";
+    "alpha = [40,25,16,12,10];";
+    "Tm = 190;";
+    "wm = 420;";
+    "beta = 0.4;";
+    "Cr = 0.01;";
+    "rho = 1.3;";
+    "Cd = 0.32;";
+    "A = 2.4;";
+    "g = 9.8;";
+    "theta = 0;";
+    "gear = 3"];
+cruise_ctrl = set_model_preload_fcn (cruise_ctrl, preload_fcn);
 wks = ...
    [];
 cruise_ctrl = set_model_workspace (cruise_ctrl, wks);

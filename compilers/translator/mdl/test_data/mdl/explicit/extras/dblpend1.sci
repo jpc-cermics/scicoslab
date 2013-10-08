@@ -540,7 +540,9 @@ dblpend1 = subsystem_0 ();
 dblpend1 = set_model_final_simulation_time (dblpend1, "10000");
 tol = [ "1e-6"; "1e-5"; "auto"; "10000"; "0"; "ode45"; "0.05" ];
 dblpend1 = set_model_solver_parameters (dblpend1, tol);
-dblpend1 = set_model_preload_fcn (dblpend1, "l21=5;w21=5;n1=1/4;e1=1/2;");
+preload_fcn = ...
+   ["l21 = 5;w21 = 5;n1 = 1 / 4;e1 = 1 / 2"];
+dblpend1 = set_model_preload_fcn (dblpend1, preload_fcn);
 wks = ...
    [];
 dblpend1 = set_model_workspace (dblpend1, wks);

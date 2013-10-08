@@ -757,7 +757,9 @@ f14_dap = subsystem_0 ();
 f14_dap = set_model_final_simulation_time (f14_dap, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 f14_dap = set_model_solver_parameters (f14_dap, tol);
-f14_dap = set_model_preload_fcn (f14_dap, "load f14_digital_data.mat");
+preload_fcn = ...
+   ["load(''f14_digital_data.mat'')"];
+f14_dap = set_model_preload_fcn (f14_dap, preload_fcn);
 wks = ...
    [];
 f14_dap = set_model_workspace (f14_dap, wks);

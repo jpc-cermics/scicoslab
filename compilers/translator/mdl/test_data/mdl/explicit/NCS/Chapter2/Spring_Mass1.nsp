@@ -292,7 +292,12 @@ Spring_Mass1 = subsystem_0 ();
 Spring_Mass1 = set_model_final_simulation_time (Spring_Mass1, "30");
 tol = [ "auto"; "1e-3"; "auto"; "30"; "0"; "ode45"; "0.2" ];
 Spring_Mass1 = set_model_solver_parameters (Spring_Mass1, tol);
-Spring_Mass1 = set_model_preload_fcn (Spring_Mass1, "M= 1;\ng = 32.2;\nK = 1;\nD = 0.2;");
+preload_fcn = ...
+   ["M = 1;";
+    "g = 32.2;";
+    "K = 1;";
+    "D = 0.2"];
+Spring_Mass1 = set_model_preload_fcn (Spring_Mass1, preload_fcn);
 wks = ...
    [];
 Spring_Mass1 = set_model_workspace (Spring_Mass1, wks);

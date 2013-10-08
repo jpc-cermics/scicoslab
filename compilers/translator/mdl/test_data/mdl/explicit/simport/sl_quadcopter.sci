@@ -1186,7 +1186,11 @@ sl_quadcopter = subsystem_0 ();
 sl_quadcopter = set_model_final_simulation_time (sl_quadcopter, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "ode45"; "0.1" ];
 sl_quadcopter = set_model_solver_parameters (sl_quadcopter, tol);
-sl_quadcopter = set_model_init_fcn (sl_quadcopter, "% load parameters of the default quadrotor\ndisp(''Quadrotor parameters loaded by InitFcn'')\nmdl_quadcopter");
+init_fcn = ...
+   [" // load parameters of the default quadrotor";
+    "disp(''Quadrotor parameters loaded by InitFcn'')";
+    "mdl_quadcopter"];
+sl_quadcopter = set_model_init_fcn (sl_quadcopter, init_fcn);
 wks = ...
    [];
 sl_quadcopter = set_model_workspace (sl_quadcopter, wks);

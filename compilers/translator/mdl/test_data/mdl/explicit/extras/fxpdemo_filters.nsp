@@ -1108,9 +1108,21 @@ fxpdemo_filters = subsystem_0 ();
 fxpdemo_filters = set_model_final_simulation_time (fxpdemo_filters, "1");
 tol = [ "1e-6"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
 fxpdemo_filters = set_model_solver_parameters (fxpdemo_filters, tol);
-fxpdemo_filters = set_model_stop_fcn (fxpdemo_filters, "; ");
-fxpdemo_filters = set_model_start_fcn (fxpdemo_filters, "; ");
-fxpdemo_filters = set_model_init_fcn (fxpdemo_filters, "; ");
+stop_fcn = ...
+   [];
+fxpdemo_filters = set_model_stop_fcn (fxpdemo_filters, stop_fcn);
+start_fcn = ...
+   [];
+fxpdemo_filters = set_model_start_fcn (fxpdemo_filters, start_fcn);
+presave_fcn = ...
+   [];
+fxpdemo_filters = set_model_presave_fcn (fxpdemo_filters, presave_fcn);
+close_fcn = ...
+   [];
+fxpdemo_filters = set_model_close_fcn (fxpdemo_filters, close_fcn);
+init_fcn = ...
+   [];
+fxpdemo_filters = set_model_init_fcn (fxpdemo_filters, init_fcn);
 wks = ...
    [];
 fxpdemo_filters = set_model_workspace (fxpdemo_filters, wks);

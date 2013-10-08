@@ -1479,7 +1479,7 @@ PartI = subsystem_0 ();
 PartI = set_model_final_simulation_time (PartI, "40");
 tol = [ "auto"; "1e-3"; "auto"; "40"; "0"; "ode45"; "auto" ];
 PartI = set_model_solver_parameters (PartI, tol);
-wks = ...
+prelude = ...
    [" //**********************************************************";
     " //";
     " // I. Transient Synchronous Generator Model";
@@ -1692,6 +1692,9 @@ wks = ...
     "compass(E_q, ''k'');";
     "compass(I_fd, ''m'');";
     "hold(''off'')"];
+PartI = set_model_prelude (PartI, prelude);
+wks = ...
+   [];
 PartI = set_model_workspace (PartI, wks);
 
 PartI = evaluate_model (PartI);

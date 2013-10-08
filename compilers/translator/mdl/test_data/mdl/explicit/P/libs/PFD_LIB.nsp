@@ -305087,9 +305087,24 @@ PFD_LIB = subsystem_0 ();
 PFD_LIB = set_model_final_simulation_time (PFD_LIB, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 PFD_LIB = set_model_solver_parameters (PFD_LIB, tol);
-PFD_LIB = set_model_postload_fcn (PFD_LIB, "MBDLibModel_PostLoadFcn_CB");
-PFD_LIB = set_model_preload_fcn (PFD_LIB, "MBDLibModel_PreLoadFcn_CB");
-PFD_LIB = set_model_init_fcn (PFD_LIB, "MBDLibModel_InitFcn_CB");
+postsave_fcn = ...
+   ["MBDLibModel_PostSaveFcn_CB"];
+PFD_LIB = set_model_postsave_fcn (PFD_LIB, postsave_fcn);
+presave_fcn = ...
+   ["MBDLibModel_PreSaveFcn_CB"];
+PFD_LIB = set_model_presave_fcn (PFD_LIB, presave_fcn);
+postload_fcn = ...
+   ["MBDLibModel_PostLoadFcn_CB"];
+PFD_LIB = set_model_postload_fcn (PFD_LIB, postload_fcn);
+preload_fcn = ...
+   ["MBDLibModel_PreLoadFcn_CB"];
+PFD_LIB = set_model_preload_fcn (PFD_LIB, preload_fcn);
+close_fcn = ...
+   ["MBDLibModel_CloseFcn_CB"];
+PFD_LIB = set_model_close_fcn (PFD_LIB, close_fcn);
+init_fcn = ...
+   ["MBDLibModel_InitFcn_CB"];
+PFD_LIB = set_model_init_fcn (PFD_LIB, init_fcn);
 wks = ...
    [];
 PFD_LIB = set_model_workspace (PFD_LIB, wks);

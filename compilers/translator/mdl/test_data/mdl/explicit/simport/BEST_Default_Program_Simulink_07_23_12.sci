@@ -3437,8 +3437,15 @@ DefaultCode2012_Edit = subsystem_0 ();
 DefaultCode2012_Edit = set_model_final_simulation_time (DefaultCode2012_Edit, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode45"; "auto" ];
 DefaultCode2012_Edit = set_model_solver_parameters (DefaultCode2012_Edit, tol);
-DefaultCode2012_Edit = set_model_preload_fcn (DefaultCode2012_Edit, "create_sim_variant");
-DefaultCode2012_Edit = set_model_init_fcn (DefaultCode2012_Edit, "create_sim_variant");
+preload_fcn = ...
+   ["create_sim_variant"];
+DefaultCode2012_Edit = set_model_preload_fcn (DefaultCode2012_Edit, preload_fcn);
+close_fcn = ...
+   ["clear(''GAMEPAD_INP_SIM'', ''GAMEPAD_INP_RTW'', ''IS_GINP_SIM'')"];
+DefaultCode2012_Edit = set_model_close_fcn (DefaultCode2012_Edit, close_fcn);
+init_fcn = ...
+   ["create_sim_variant"];
+DefaultCode2012_Edit = set_model_init_fcn (DefaultCode2012_Edit, init_fcn);
 wks = ...
    [];
 DefaultCode2012_Edit = set_model_workspace (DefaultCode2012_Edit, wks);

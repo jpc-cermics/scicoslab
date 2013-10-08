@@ -392,8 +392,17 @@ ButterWorthsp = subsystem_0 ();
 ButterWorthsp = set_model_final_simulation_time (ButterWorthsp, "0.25");
 tol = [ "auto"; "1e-3"; "auto"; "0.25"; "0"; "ode45"; "0.0001" ];
 ButterWorthsp = set_model_solver_parameters (ButterWorthsp, tol);
-ButterWorthsp = set_model_preload_fcn (ButterWorthsp, "amplitudes = 1;\nfreqs          = [  65.0   72.8   74.7  82.0   89.3  91.0   99.5   103.2 125.0 180.2 202.1  223.3  230.3 310.3  405.2];\nphases      = [-0.0000    0.0011   -0.0014   -0.0013    0.0006    0.0002    0.0037   -0.0006    0.0044    0.0030   -0.0039   -0.0034   -0.0011   -0.0004    0.0000]'';\nsamp_time = 1e-5;\n\n%  butterworthncs requires that the freq be in Hz.:\n\n[BWpoles BWgain]=butterworthncs(10,1000);");
-wks = ...
+preload_fcn = ...
+   ["amplitudes = 1;";
+    "freqs = [65.0,72.8,74.7,82.0,89.3,91.0,99.5,103.2,125.0,180.2,202.1,223.3, ...";
+    "        230.3,310.3,405.2];";
+    "phases = [-0.0000,0.0011,-0.0014,-0.0013,0.0006,0.0002,0.0037,-0.0006, ...";
+    "         0.0044,0.0030,-0.0039,-0.0034,-0.0011,-0.0004,0.0000]'';";
+    "samp_time = 1e-5;";
+    " //  butterworthncs requires that the freq be in Hz.:";
+    "[BWpoles,BWgain] = butterworthncs(10, 1000)"];
+ButterWorthsp = set_model_preload_fcn (ButterWorthsp, preload_fcn);
+prelude = ...
    ["function [denpoles, gain]=butterworthncs(n,freq)";
     "   // The Butterworth Filter transfer function";
     "   //  Use zero-pole-gain block in Simulnik with the kth pole given by the";
@@ -417,6 +426,9 @@ wks = ...
     "   // n times the magnitude of the Butterworth circle squared:";
     "  gain = (2 * %pi * freq) ^ n";
     "endfunction"];
+ButterWorthsp = set_model_prelude (ButterWorthsp, prelude);
+wks = ...
+   [];
 ButterWorthsp = set_model_workspace (ButterWorthsp, wks);
 
 ButterWorthsp = evaluate_model (ButterWorthsp, %scicos_context);

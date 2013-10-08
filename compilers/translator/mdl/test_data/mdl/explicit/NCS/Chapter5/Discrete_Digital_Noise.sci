@@ -164,8 +164,17 @@ Discrete_Digital_Noise = subsystem_0 ();
 Discrete_Digital_Noise = set_model_final_simulation_time (Discrete_Digital_Noise, "1000");
 tol = [ "auto"; "1e-3"; "auto"; "1000"; "0"; "FixedStepDiscrete"; "auto" ];
 Discrete_Digital_Noise = set_model_solver_parameters (Discrete_Digital_Noise, tol);
-Discrete_Digital_Noise = set_model_preload_fcn (Discrete_Digital_Noise, "deltat0              = 0.001;\n\nomega              = 10;\nzeta                  = sqrt(2)/2;\nA                      =  [0 1;-omega^2  -2*zeta*omega];\nBSBT               =  [0 0; 0 omega^4];\n\nP0                  = [3.2981e-6 0.0049; 0.0049 9.8596];\n[Phi0, Dummy]     = c2d_ncs(A,BSBT,deltat0);\nGamma0            = chol(P0)'';");
-wks = ...
+preload_fcn = ...
+   ["deltat0 = 0.001;";
+    "omega = 10;";
+    "zeta = sqrt(2) / 2;";
+    "A = [0,1;-omega ^ 2,-2 * zeta * omega];";
+    "BSBT = [0,0;0,omega ^ 4];";
+    "P0 = [3.2981e-6,0.0049;0.0049,9.8596];";
+    "[Phi0,Dummy] = c2d_ncs(A, BSBT, deltat0);";
+    "Gamma0 = chol(P0)''"];
+Discrete_Digital_Noise = set_model_preload_fcn (Discrete_Digital_Noise, preload_fcn);
+prelude = ...
    ["function [Phi, Gamma]=c2d_ncs(a,b,deltat)";
     "   //C2D_NCS	Converts a state space model in continuous time";
     "   //   to a state space discrete time equivalent model.";
@@ -199,6 +208,9 @@ wks = ...
     "  Phi = exp_aug(1: na, 1: na);";
     "  Gamma = exp_aug(1: na, na + 1: na + nb);";
     "endfunction"];
+Discrete_Digital_Noise = set_model_prelude (Discrete_Digital_Noise, prelude);
+wks = ...
+   [];
 Discrete_Digital_Noise = set_model_workspace (Discrete_Digital_Noise, wks);
 
 Discrete_Digital_Noise = evaluate_model (Discrete_Digital_Noise, %scicos_context);

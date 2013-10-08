@@ -4403,7 +4403,11 @@ rudder_node = subsystem_0 ();
 rudder_node = set_model_final_simulation_time (rudder_node, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 rudder_node = set_model_solver_parameters (rudder_node, tol);
-rudder_node = set_model_init_fcn (rudder_node, "clear all\ncommon\nRudderBusses");
+init_fcn = ...
+   ["clear(''all'')";
+    "common";
+    "RudderBusses"];
+rudder_node = set_model_init_fcn (rudder_node, init_fcn);
 wks = ...
    [];
 rudder_node = set_model_workspace (rudder_node, wks);

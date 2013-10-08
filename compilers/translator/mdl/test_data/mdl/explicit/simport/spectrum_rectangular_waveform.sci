@@ -264,7 +264,12 @@ spectrum_rectangular_waveform = subsystem_0 ();
 spectrum_rectangular_waveform = set_model_final_simulation_time (spectrum_rectangular_waveform, "100 * 1.00095");
 tol = [ "auto"; "1e-3"; "auto"; "100 * 1.00095"; "0"; "VariableStepDiscrete"; "auto" ];
 spectrum_rectangular_waveform = set_model_solver_parameters (spectrum_rectangular_waveform, tol);
-spectrum_rectangular_waveform = set_model_preload_fcn (spectrum_rectangular_waveform, "N=4096; % Length of FFT\nA=1; % Amplitude\nfc=300; % Fundamental frequency in Hertz\nd=1/3; % Duty cycle\n");
+preload_fcn = ...
+   ["N = 4096; // Length of FFT";
+    "A = 1; // Amplitude";
+    "fc = 300; // Fundamental frequency in Hertz";
+    "d = 1 / 3; // Duty cycle"];
+spectrum_rectangular_waveform = set_model_preload_fcn (spectrum_rectangular_waveform, preload_fcn);
 wks = ...
    [];
 spectrum_rectangular_waveform = set_model_workspace (spectrum_rectangular_waveform, wks);

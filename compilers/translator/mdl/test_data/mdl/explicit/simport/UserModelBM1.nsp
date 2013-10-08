@@ -87,6 +87,9 @@ UserModelBM1 = subsystem_0 ();
 UserModelBM1 = set_model_final_simulation_time (UserModelBM1, "Tend");
 tol = [ "1e-6"; "1e-3"; "auto"; "Tend"; "0"; "ode5"; "auto" ];
 UserModelBM1 = set_model_solver_parameters (UserModelBM1, tol);
+close_fcn = ...
+   ["slview(''closediagram'', bdroot);slview(''closediagram'', bdroot)"];
+UserModelBM1 = set_model_close_fcn (UserModelBM1, close_fcn);
 wks = ...
    [];
 UserModelBM1 = set_model_workspace (UserModelBM1, wks);

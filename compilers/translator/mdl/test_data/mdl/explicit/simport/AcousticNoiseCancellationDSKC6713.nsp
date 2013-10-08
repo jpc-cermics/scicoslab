@@ -573,8 +573,15 @@ AcousticNoiseCancellationDSKC6713 = subsystem_0 ();
 AcousticNoiseCancellationDSKC6713 = set_model_final_simulation_time (AcousticNoiseCancellationDSKC6713, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
 AcousticNoiseCancellationDSKC6713 = set_model_solver_parameters (AcousticNoiseCancellationDSKC6713, tol);
-AcousticNoiseCancellationDSKC6713 = set_model_postload_fcn (AcousticNoiseCancellationDSKC6713, "c6000demoscallback");
-AcousticNoiseCancellationDSKC6713 = set_model_preload_fcn (AcousticNoiseCancellationDSKC6713, "load dspwlets;");
+postload_fcn = ...
+   ["c6000demoscallback"];
+AcousticNoiseCancellationDSKC6713 = set_model_postload_fcn (AcousticNoiseCancellationDSKC6713, postload_fcn);
+preload_fcn = ...
+   ["load(''dspwlets'')"];
+AcousticNoiseCancellationDSKC6713 = set_model_preload_fcn (AcousticNoiseCancellationDSKC6713, preload_fcn);
+close_fcn = ...
+   ["clear(''fs'', ''hid'', ''hir'', ''lod'', ''lor'', ''noisdopp'', ''ts'')"];
+AcousticNoiseCancellationDSKC6713 = set_model_close_fcn (AcousticNoiseCancellationDSKC6713, close_fcn);
 wks = ...
    [];
 AcousticNoiseCancellationDSKC6713 = set_model_workspace (AcousticNoiseCancellationDSKC6713, wks);

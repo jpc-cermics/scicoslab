@@ -1215,7 +1215,14 @@ expose_clock_ports_case1 = subsystem_0 ();
 expose_clock_ports_case1 = set_model_final_simulation_time (expose_clock_ports_case1, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "VariableStepDiscrete"; "auto" ];
 expose_clock_ports_case1 = set_model_solver_parameters (expose_clock_ports_case1, tol);
-expose_clock_ports_case1 = set_model_preload_fcn (expose_clock_ports_case1, "coef = [0 -1  8 -1 0];\ncoef_n_bits = 8;\ncoef_bin_pt = 0;\nsmpl_period = 1;\nsmpl_n_bits = 8;\nsmpl_bin_pt = 0;");
+preload_fcn = ...
+   ["coef = [0,-1,8,-1,0];";
+    "coef_n_bits = 8;";
+    "coef_bin_pt = 0;";
+    "smpl_period = 1;";
+    "smpl_n_bits = 8;";
+    "smpl_bin_pt = 0"];
+expose_clock_ports_case1 = set_model_preload_fcn (expose_clock_ports_case1, preload_fcn);
 wks = ...
    [];
 expose_clock_ports_case1 = set_model_workspace (expose_clock_ports_case1, wks);

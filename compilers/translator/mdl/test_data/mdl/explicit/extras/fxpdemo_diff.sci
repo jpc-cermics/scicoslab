@@ -792,7 +792,12 @@ fxpdemo_diff = subsystem_0 ();
 fxpdemo_diff = set_model_final_simulation_time (fxpdemo_diff, "10");
 tol = [ "1e-6"; "1e-3"; "auto"; "10"; "0"; "ode5"; "auto" ];
 fxpdemo_diff = set_model_solver_parameters (fxpdemo_diff, tol);
-fxpdemo_diff = set_model_preload_fcn (fxpdemo_diff, "preload_diff");
+preload_fcn = ...
+   ["preload_diff"];
+fxpdemo_diff = set_model_preload_fcn (fxpdemo_diff, preload_fcn);
+close_fcn = ...
+   ["close_diff"];
+fxpdemo_diff = set_model_close_fcn (fxpdemo_diff, close_fcn);
 wks = ...
    [];
 fxpdemo_diff = set_model_workspace (fxpdemo_diff, wks);

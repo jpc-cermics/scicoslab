@@ -40871,9 +40871,24 @@ ADC_sl_lib = subsystem_0 ();
 ADC_sl_lib = set_model_final_simulation_time (ADC_sl_lib, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 ADC_sl_lib = set_model_solver_parameters (ADC_sl_lib, tol);
-ADC_sl_lib = set_model_postload_fcn (ADC_sl_lib, "MBDLibModel_PostLoadFcn_CB");
-ADC_sl_lib = set_model_preload_fcn (ADC_sl_lib, "MBDLibModel_PreLoadFcn_CB");
-ADC_sl_lib = set_model_init_fcn (ADC_sl_lib, "MBDLibModel_InitFcn_CB");
+postsave_fcn = ...
+   ["MBDLibModel_PostSaveFcn_CB"];
+ADC_sl_lib = set_model_postsave_fcn (ADC_sl_lib, postsave_fcn);
+presave_fcn = ...
+   ["MBDLibModel_PreSaveFcn_CB"];
+ADC_sl_lib = set_model_presave_fcn (ADC_sl_lib, presave_fcn);
+postload_fcn = ...
+   ["MBDLibModel_PostLoadFcn_CB"];
+ADC_sl_lib = set_model_postload_fcn (ADC_sl_lib, postload_fcn);
+preload_fcn = ...
+   ["MBDLibModel_PreLoadFcn_CB"];
+ADC_sl_lib = set_model_preload_fcn (ADC_sl_lib, preload_fcn);
+close_fcn = ...
+   ["MBDLibModel_CloseFcn_CB"];
+ADC_sl_lib = set_model_close_fcn (ADC_sl_lib, close_fcn);
+init_fcn = ...
+   ["MBDLibModel_InitFcn_CB"];
+ADC_sl_lib = set_model_init_fcn (ADC_sl_lib, init_fcn);
 wks = ...
    [];
 ADC_sl_lib = set_model_workspace (ADC_sl_lib, wks);

@@ -1232,7 +1232,9 @@ sfbuilder_bususage = subsystem_0 ();
 sfbuilder_bususage = set_model_final_simulation_time (sfbuilder_bususage, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sfbuilder_bususage = set_model_solver_parameters (sfbuilder_bususage, tol);
-sfbuilder_bususage = set_model_preload_fcn (sfbuilder_bususage, "evalin(''base'',''load sfbuilder_BusObj.mat'')");
+preload_fcn = ...
+   ["evalin(''base'', ''load sfbuilder_BusObj.mat'')"];
+sfbuilder_bususage = set_model_preload_fcn (sfbuilder_bususage, preload_fcn);
 wks = ...
    [];
 sfbuilder_bususage = set_model_workspace (sfbuilder_bususage, wks);

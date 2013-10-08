@@ -1332,11 +1332,14 @@ nose_gear = subsystem_0 ();
 nose_gear = set_model_final_simulation_time (nose_gear, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "VariableStepDiscrete"; "auto" ];
 nose_gear = set_model_solver_parameters (nose_gear, tol);
-wks = ...
+prelude = ...
    ["PI = 3.14;";
     "WHEEL_DIAMETER = 0.0005588; // Km (22 inches)";
     "VALIDITY_PERIOD = 3000; // ms (3 seconds)";
     "UPDATE_PERIOD = 500; // ms"];
+nose_gear = set_model_prelude (nose_gear, prelude);
+wks = ...
+   [];
 nose_gear = set_model_workspace (nose_gear, wks);
 
 nose_gear = evaluate_model (nose_gear);

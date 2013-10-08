@@ -1545,7 +1545,12 @@ circ_last_1_fault = subsystem_0 ();
 circ_last_1_fault = set_model_final_simulation_time (circ_last_1_fault, "500e-3");
 tol = [ "auto"; "auto"; "auto"; "500e-3"; "0"; "ode23s"; "auto" ];
 circ_last_1_fault = set_model_solver_parameters (circ_last_1_fault, tol);
-circ_last_1_fault = set_model_init_fcn (circ_last_1_fault, "1");
+close_fcn = ...
+   ["rtwprivate(''ssgencode'', ''ModelCloseRequest'', ''circ6'')"];
+circ_last_1_fault = set_model_close_fcn (circ_last_1_fault, close_fcn);
+init_fcn = ...
+   ["1"];
+circ_last_1_fault = set_model_init_fcn (circ_last_1_fault, init_fcn);
 wks = ...
    [];
 circ_last_1_fault = set_model_workspace (circ_last_1_fault, wks);

@@ -962,7 +962,9 @@ sl_partitioned = subsystem_0 ();
 sl_partitioned = set_model_final_simulation_time (sl_partitioned, "20.0");
 tol = [ "auto"; "1e-3"; "auto"; "20.0"; "0"; "ode45"; "auto" ];
 sl_partitioned = set_model_solver_parameters (sl_partitioned, tol);
-sl_partitioned = set_model_init_fcn (sl_partitioned, "cam = CentralCamera(''default'')");
+init_fcn = ...
+   ["cam = CentralCamera(''default'')"];
+sl_partitioned = set_model_init_fcn (sl_partitioned, init_fcn);
 wks = ...
    [];
 sl_partitioned = set_model_workspace (sl_partitioned, wks);

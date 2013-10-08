@@ -6810,8 +6810,25 @@ lego_selfbalance = subsystem_0 ();
 lego_selfbalance = set_model_final_simulation_time (lego_selfbalance, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode3"; "TS" ];
 lego_selfbalance = set_model_solver_parameters (lego_selfbalance, tol);
-lego_selfbalance = set_model_postload_fcn (lego_selfbalance, "lego_selfbalance_plant;\nlego_selfbalance_controller;\nlego_selfbalance_simulation;");
-lego_selfbalance = set_model_init_fcn (lego_selfbalance, "lego_selfbalance_plant;\nlego_selfbalance_controller;\nlego_selfbalance_simulation;\n\nlego_drive_selfbalance_InitData.mdl = get_param(bdroot,''Name'');\nlego_drive_selfbalance_InitData.cs = getActiveConfigSet(lego_drive_selfbalance_InitData.mdl);\n\n");
+presave_fcn = ...
+   ["set_param(gcs, ''location'', [15,50,815,560])"];
+lego_selfbalance = set_model_presave_fcn (lego_selfbalance, presave_fcn);
+postload_fcn = ...
+   ["lego_selfbalance_plant;";
+    "lego_selfbalance_controller;";
+    "lego_selfbalance_simulation"];
+lego_selfbalance = set_model_postload_fcn (lego_selfbalance, postload_fcn);
+close_fcn = ...
+   ["clear(''lego_drive_selfbalance_InitData'')";
+    "lego_selfbalance_closemodel"];
+lego_selfbalance = set_model_close_fcn (lego_selfbalance, close_fcn);
+init_fcn = ...
+   ["lego_selfbalance_plant;";
+    "lego_selfbalance_controller;";
+    "lego_selfbalance_simulation;";
+    "lego_drive_selfbalance_InitData.mdl = get_param(bdroot, ''Name'');";
+    "lego_drive_selfbalance_InitData.cs = getActiveConfigSet(lego_drive_selfbalance_InitData.mdl);"];
+lego_selfbalance = set_model_init_fcn (lego_selfbalance, init_fcn);
 wks = ...
    [];
 lego_selfbalance = set_model_workspace (lego_selfbalance, wks);

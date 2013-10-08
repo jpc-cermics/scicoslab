@@ -217,7 +217,9 @@ dspafxr = subsystem_0 ();
 dspafxr = set_model_final_simulation_time (dspafxr, "20000");
 tol = [ "1e-6"; "1e-3"; "auto"; "20000"; "0"; "FixedStepDiscrete"; "auto" ];
 dspafxr = set_model_solver_parameters (dspafxr, tol);
-dspafxr = set_model_preload_fcn (dspafxr, "load dspafxr;");
+preload_fcn = ...
+   ["load(''dspafxr'')"];
+dspafxr = set_model_preload_fcn (dspafxr, preload_fcn);
 wks = ...
    [];
 dspafxr = set_model_workspace (dspafxr, wks);

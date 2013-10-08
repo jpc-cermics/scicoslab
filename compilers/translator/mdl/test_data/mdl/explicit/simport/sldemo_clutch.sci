@@ -2558,9 +2558,20 @@ sldemo_clutch = subsystem_0 ();
 sldemo_clutch = set_model_final_simulation_time (sldemo_clutch, "10");
 tol = [ "1e-7"; "1e-6"; "auto"; "10"; "0"; "ode23"; "auto" ];
 sldemo_clutch = set_model_solver_parameters (sldemo_clutch, tol);
-sldemo_clutch = set_model_stop_fcn (sldemo_clutch, "if exist (''sldemo_clutch_output'')\n   sldemo_clutchplot Stop\nend");
-sldemo_clutch = set_model_start_fcn (sldemo_clutch, "sldemo_clutchplot Start");
-sldemo_clutch = set_model_postload_fcn (sldemo_clutch, "sldemo_clutchplot");
+stop_fcn = ...
+   ["if exist(''sldemo_clutch_output'')";
+    "  sldemo_clutchplot(''Stop'')";
+    "end"];
+sldemo_clutch = set_model_stop_fcn (sldemo_clutch, stop_fcn);
+start_fcn = ...
+   ["sldemo_clutchplot(''Start'')"];
+sldemo_clutch = set_model_start_fcn (sldemo_clutch, start_fcn);
+postload_fcn = ...
+   ["sldemo_clutchplot"];
+sldemo_clutch = set_model_postload_fcn (sldemo_clutch, postload_fcn);
+close_fcn = ...
+   ["sldemo_clutchplot(''Close'')"];
+sldemo_clutch = set_model_close_fcn (sldemo_clutch, close_fcn);
 wks = ...
    [" // Load initial conditions and other information";
     "load(''sldemo_clutchparam'')"];

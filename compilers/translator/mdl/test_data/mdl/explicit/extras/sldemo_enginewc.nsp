@@ -2886,7 +2886,9 @@ sldemo_enginewc = subsystem_0 ();
 sldemo_enginewc = set_model_final_simulation_time (sldemo_enginewc, "10");
 tol = [ "1e-6"; "1e-3"; "auto"; "10"; "0"; "ode23s"; "auto" ];
 sldemo_enginewc = set_model_solver_parameters (sldemo_enginewc, tol);
-sldemo_enginewc = set_model_preload_fcn (sldemo_enginewc, "Kp =0.0614; Ki = 0.0723;");
+preload_fcn = ...
+   ["Kp = 0.0614;Ki = 0.0723"];
+sldemo_enginewc = set_model_preload_fcn (sldemo_enginewc, preload_fcn);
 wks = ...
    [];
 sldemo_enginewc = set_model_workspace (sldemo_enginewc, wks);

@@ -3406,7 +3406,9 @@ RV7_Pertuber_Demo = subsystem_0 ();
 RV7_Pertuber_Demo = set_model_final_simulation_time (RV7_Pertuber_Demo, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode4"; "auto" ];
 RV7_Pertuber_Demo = set_model_solver_parameters (RV7_Pertuber_Demo, tol);
-RV7_Pertuber_Demo = set_model_preload_fcn (RV7_Pertuber_Demo, "path(''../Simulink Library'', path)");
+preload_fcn = ...
+   ["path(''../Simulink Library'', path)"];
+RV7_Pertuber_Demo = set_model_preload_fcn (RV7_Pertuber_Demo, preload_fcn);
 wks = ...
    [];
 RV7_Pertuber_Demo = set_model_workspace (RV7_Pertuber_Demo, wks);

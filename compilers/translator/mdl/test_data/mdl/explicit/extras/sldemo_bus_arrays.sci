@@ -1577,7 +1577,12 @@ sldemo_bus_arrays = subsystem_0 ();
 sldemo_bus_arrays = set_model_final_simulation_time (sldemo_bus_arrays, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_bus_arrays = set_model_solver_parameters (sldemo_bus_arrays, tol);
-sldemo_bus_arrays = set_model_preload_fcn (sldemo_bus_arrays, "load sldemo_bus_arrays_data.mat;");
+preload_fcn = ...
+   ["load(''sldemo_bus_arrays_data.mat'')"];
+sldemo_bus_arrays = set_model_preload_fcn (sldemo_bus_arrays, preload_fcn);
+close_fcn = ...
+   ["evalin(''base'', ''clear sldemo_bus_arrays_busobject;'')"];
+sldemo_bus_arrays = set_model_close_fcn (sldemo_bus_arrays, close_fcn);
 wks = ...
    [];
 sldemo_bus_arrays = set_model_workspace (sldemo_bus_arrays, wks);

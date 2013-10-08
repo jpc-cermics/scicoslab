@@ -834,8 +834,18 @@ sldemo_radar_eml = subsystem_0 ();
 sldemo_radar_eml = set_model_final_simulation_time (sldemo_radar_eml, "100");
 tol = [ "1e-6"; "1e-3"; "auto"; "100"; "0"; "ode5"; "0.1" ];
 sldemo_radar_eml = set_model_solver_parameters (sldemo_radar_eml, tol);
-sldemo_radar_eml = set_model_stop_fcn (sldemo_radar_eml, "aero_radplot;");
-sldemo_radar_eml = set_model_start_fcn (sldemo_radar_eml, "clear radarLogsOut");
+stop_fcn = ...
+   ["aero_radplot"];
+sldemo_radar_eml = set_model_stop_fcn (sldemo_radar_eml, stop_fcn);
+start_fcn = ...
+   ["clear(''radarLogsOut'')"];
+sldemo_radar_eml = set_model_start_fcn (sldemo_radar_eml, start_fcn);
+close_fcn = ...
+   ["h = findobj(''type'', ''figure'');if ~isempty(h);";
+    "                                close(h);";
+    "                              end";
+    "clear(''radarLogsOut'')"];
+sldemo_radar_eml = set_model_close_fcn (sldemo_radar_eml, close_fcn);
 wks = ...
    ["g = 32.2; // Acceleration due to gravity (ft/sec^2)";
     "tauc = 5; // Correlation time of aircraft cross axis acceleration";

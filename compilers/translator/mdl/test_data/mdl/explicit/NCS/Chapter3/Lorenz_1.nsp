@@ -664,7 +664,11 @@ Lorenz1 = subsystem_0 ();
 Lorenz1 = set_model_final_simulation_time (Lorenz1, "100");
 tol = [ "auto"; "1e-6"; "auto"; "100"; "0"; "ode45"; "1" ];
 Lorenz1 = set_model_solver_parameters (Lorenz1, tol);
-Lorenz1 = set_model_preload_fcn (Lorenz1, "Sigma = 10;\nRho    = 28;\nBeta   = 8/3;");
+preload_fcn = ...
+   ["Sigma = 10;";
+    "Rho = 28;";
+    "Beta = 8 / 3"];
+Lorenz1 = set_model_preload_fcn (Lorenz1, preload_fcn);
 wks = ...
    [];
 Lorenz1 = set_model_workspace (Lorenz1, wks);

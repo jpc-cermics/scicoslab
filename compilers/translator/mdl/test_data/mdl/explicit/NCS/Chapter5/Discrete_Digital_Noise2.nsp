@@ -164,7 +164,16 @@ Discrete_Digital_Noise2 = subsystem_0 ();
 Discrete_Digital_Noise2 = set_model_final_simulation_time (Discrete_Digital_Noise2, "1000");
 tol = [ "auto"; "1e-3"; "auto"; "1000"; "0"; "VariableStepDiscrete"; "auto" ];
 Discrete_Digital_Noise2 = set_model_solver_parameters (Discrete_Digital_Noise2, tol);
-Discrete_Digital_Noise2 = set_model_preload_fcn (Discrete_Digital_Noise2, "deltat2               = 0.05;\n\nomega              = 10;\nzeta                  = sqrt(2)/2;\nA                      =  [0 1;-omega^2  -2*zeta*omega];\nBSBT               =  [0 0; 0 omega^4];\n\nP2                  = [0.2418   5.9108; 5.9108  250.6803];\n[Phi2, Dummy]     = c2d(A,BSBT,deltat2);\nGamma2            = chol(P2)'';\n");
+preload_fcn = ...
+   ["deltat2 = 0.05;";
+    "omega = 10;";
+    "zeta = sqrt(2) / 2;";
+    "A = [0,1;-omega ^ 2,-2 * zeta * omega];";
+    "BSBT = [0,0;0,omega ^ 4];";
+    "P2 = [0.2418,5.9108;5.9108,250.6803];";
+    "[Phi2,Dummy] = c2d(A, BSBT, deltat2);";
+    "Gamma2 = chol(P2)'';"];
+Discrete_Digital_Noise2 = set_model_preload_fcn (Discrete_Digital_Noise2, preload_fcn);
 wks = ...
    [];
 Discrete_Digital_Noise2 = set_model_workspace (Discrete_Digital_Noise2, wks);

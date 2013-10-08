@@ -3766,8 +3766,16 @@ LMdap3dof = subsystem_0 ();
 LMdap3dof = set_model_final_simulation_time (LMdap3dof, "100");
 tol = [ "1e-6"; "1e-3"; "auto"; "100"; "0"; "ode45"; "auto" ];
 LMdap3dof = set_model_solver_parameters (LMdap3dof, tol);
-LMdap3dof = set_model_preload_fcn (LMdap3dof, "LMdap3dof_data");
-wks = ...
+preload_fcn = ...
+   ["LMdap3dof_data"];
+LMdap3dof = set_model_preload_fcn (LMdap3dof, preload_fcn);
+close_fcn = ...
+   ["h = findobj(''type'', ''figure'', ''Name'', ''aero_dap3dof'');";
+    "if ~isempty(h);";
+    "  close(h);";
+    "end"];
+LMdap3dof = set_model_close_fcn (LMdap3dof, close_fcn);
+prelude = ...
    [" //Data for DAP3dof Model";
     " //  Inertias:";
     "I1 = 10000;";
@@ -3795,6 +3803,9 @@ wks = ...
     "DB = 0.3 * %pi / 180; // 0.3 degree deadzone";
     " // Minimum impulse firing time";
     "tmin = 0.014"];
+LMdap3dof = set_model_prelude (LMdap3dof, prelude);
+wks = ...
+   [];
 LMdap3dof = set_model_workspace (LMdap3dof, wks);
 
 LMdap3dof = evaluate_model (LMdap3dof, %scicos_context);

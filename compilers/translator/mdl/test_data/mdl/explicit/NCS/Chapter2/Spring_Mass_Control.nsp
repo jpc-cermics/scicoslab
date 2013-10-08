@@ -354,7 +354,12 @@ Spring_Mass_Control = subsystem_0 ();
 Spring_Mass_Control = set_model_final_simulation_time (Spring_Mass_Control, "30");
 tol = [ "auto"; "1e-3"; "auto"; "30"; "0"; "ode45"; "0.1" ];
 Spring_Mass_Control = set_model_solver_parameters (Spring_Mass_Control, tol);
-Spring_Mass_Control = set_model_preload_fcn (Spring_Mass_Control, "K = 20;\nD = 2;\nM = 10;\nGain = 0;");
+preload_fcn = ...
+   ["K = 20;";
+    "D = 2;";
+    "M = 10;";
+    "Gain = 0"];
+Spring_Mass_Control = set_model_preload_fcn (Spring_Mass_Control, preload_fcn);
 wks = ...
    [];
 Spring_Mass_Control = set_model_workspace (Spring_Mass_Control, wks);

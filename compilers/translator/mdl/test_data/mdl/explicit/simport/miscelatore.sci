@@ -752,7 +752,7 @@ miscelatore = subsystem_0 ();
 miscelatore = set_model_final_simulation_time (miscelatore, "60");
 tol = [ "auto"; "1e-3"; "auto"; "60"; "0"; "ode4"; "auto" ];
 miscelatore = set_model_solver_parameters (miscelatore, tol);
-wks = ...
+prelude = ...
    ["clear(''all'')";
     "close(''all'')";
     " // TRASDUTTORE DI TEMPERATURA";
@@ -767,6 +767,9 @@ wks = ...
     "tau_V = 3;";
     " //RITARDO";
     "delta = 0.5;"];
+miscelatore = set_model_prelude (miscelatore, prelude);
+wks = ...
+   [];
 miscelatore = set_model_workspace (miscelatore, wks);
 
 miscelatore = evaluate_model (miscelatore, %scicos_context);

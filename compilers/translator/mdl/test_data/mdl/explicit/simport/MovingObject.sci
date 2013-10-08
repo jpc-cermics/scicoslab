@@ -666,6 +666,9 @@ MovingObject = subsystem_0 ();
 MovingObject = set_model_final_simulation_time (MovingObject, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
 MovingObject = set_model_solver_parameters (MovingObject, tol);
+close_fcn = ...
+   ["clear(''line_row'')"];
+MovingObject = set_model_close_fcn (MovingObject, close_fcn);
 wks = ...
    ["AreaChangeFraction = 0.1;";
     "CentroidChangeFraction = 0.15;"];

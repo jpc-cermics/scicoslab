@@ -332,7 +332,9 @@ vloop_test = subsystem_0 ();
 vloop_test = set_model_final_simulation_time (vloop_test, "1.0");
 tol = [ "auto"; "1e-3"; "auto"; "1.0"; "0"; "ode15s"; "auto" ];
 vloop_test = set_model_solver_parameters (vloop_test, tol);
-vloop_test = set_model_init_fcn (vloop_test, "G = 107.815;");
+init_fcn = ...
+   ["G = 107.815"];
+vloop_test = set_model_init_fcn (vloop_test, init_fcn);
 wks = ...
    [];
 vloop_test = set_model_workspace (vloop_test, wks);

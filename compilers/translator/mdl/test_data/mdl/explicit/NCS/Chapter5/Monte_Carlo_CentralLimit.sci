@@ -521,9 +521,16 @@ Monte_Carlo_CentralLimit = subsystem_0 ();
 Monte_Carlo_CentralLimit = set_model_final_simulation_time (Monte_Carlo_CentralLimit, "n");
 tol = [ "auto"; "1e-3"; "auto"; "n"; "0"; "FixedStepDiscrete"; "auto" ];
 Monte_Carlo_CentralLimit = set_model_solver_parameters (Monte_Carlo_CentralLimit, tol);
-Monte_Carlo_CentralLimit = set_model_stop_fcn (Monte_Carlo_CentralLimit, "y = simout.signals.values;\nhist(y,100)");
-Monte_Carlo_CentralLimit = set_model_preload_fcn (Monte_Carlo_CentralLimit, "n = 5000;;\n\n");
-Monte_Carlo_CentralLimit = set_model_init_fcn (Monte_Carlo_CentralLimit, "SumofUniforms = [(0:n)'' sum(2*(rand(n+1,n/2)-0.5),2)];");
+stop_fcn = ...
+   ["y = simout.signals.values;";
+    "hist(y, 100)"];
+Monte_Carlo_CentralLimit = set_model_stop_fcn (Monte_Carlo_CentralLimit, stop_fcn);
+preload_fcn = ...
+   ["n = 5000;"];
+Monte_Carlo_CentralLimit = set_model_preload_fcn (Monte_Carlo_CentralLimit, preload_fcn);
+init_fcn = ...
+   ["SumofUniforms = [(0: n)'',sum(2 * (rand(n + 1, n / 2) - 0.5), 2)]"];
+Monte_Carlo_CentralLimit = set_model_init_fcn (Monte_Carlo_CentralLimit, init_fcn);
 wks = ...
    [];
 Monte_Carlo_CentralLimit = set_model_workspace (Monte_Carlo_CentralLimit, wks);

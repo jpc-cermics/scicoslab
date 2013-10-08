@@ -606,7 +606,11 @@ White_Noise = subsystem_0 ();
 White_Noise = set_model_final_simulation_time (White_Noise, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode3"; "auto" ];
 White_Noise = set_model_solver_parameters (White_Noise, tol);
-White_Noise = set_model_preload_fcn (White_Noise, "samptime = 0.005;\nomega     = 10;\nzeta         = sqrt(2)/2;\n");
+preload_fcn = ...
+   ["samptime = 0.005;";
+    "omega = 10;";
+    "zeta = sqrt(2) / 2;"];
+White_Noise = set_model_preload_fcn (White_Noise, preload_fcn);
 wks = ...
    [];
 White_Noise = set_model_workspace (White_Noise, wks);

@@ -2356,7 +2356,11 @@ Spacecraft_Attitude_Control = subsystem_0 ();
 Spacecraft_Attitude_Control = set_model_final_simulation_time (Spacecraft_Attitude_Control, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode45"; "2" ];
 Spacecraft_Attitude_Control = set_model_solver_parameters (Spacecraft_Attitude_Control, tol);
-Spacecraft_Attitude_Control = set_model_preload_fcn (Spacecraft_Attitude_Control, "RR = 1; Jw = 50; Kb = 13.64; Km = 10; LR = 0.01; Bw = 0.001\nJ = [1000 0 0;0 700 0;0 0 500];\nq_desired =  [1 2 3 4]'';\n");
+preload_fcn = ...
+   ["RR = 1;Jw = 50;Kb = 13.64;Km = 10;LR = 0.01;Bw = 0.001";
+    "J = [1000,0,0;0,700,0;0,0,500];";
+    "q_desired = [1,2,3,4]'';"];
+Spacecraft_Attitude_Control = set_model_preload_fcn (Spacecraft_Attitude_Control, preload_fcn);
 wks = ...
    [];
 Spacecraft_Attitude_Control = set_model_workspace (Spacecraft_Attitude_Control, wks);

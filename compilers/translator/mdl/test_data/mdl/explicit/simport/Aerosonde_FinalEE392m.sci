@@ -2546,7 +2546,7 @@ Aerosonde_FinalEE392m = subsystem_0 ();
 Aerosonde_FinalEE392m = set_model_final_simulation_time (Aerosonde_FinalEE392m, "300");
 tol = [ "auto"; "1e-3"; "auto"; "300"; "0"; "ode4"; "auto" ];
 Aerosonde_FinalEE392m = set_model_solver_parameters (Aerosonde_FinalEE392m, tol);
-wks = ...
+prelude = ...
    ["";
     "function [sys, x0, str, ts]=GuideEE392m(t,x,u,flag)";
     "   // GuideEE392m - UAV guidance law for EE392m, Stanford, Spring 2005";
@@ -2689,6 +2689,9 @@ wks = ...
     "  Rcmd = x;";
     "   //end GuiseOutputs";
     "endfunction"];
+Aerosonde_FinalEE392m = set_model_prelude (Aerosonde_FinalEE392m, prelude);
+wks = ...
+   [];
 Aerosonde_FinalEE392m = set_model_workspace (Aerosonde_FinalEE392m, wks);
 
 Aerosonde_FinalEE392m = evaluate_model (Aerosonde_FinalEE392m, %scicos_context);

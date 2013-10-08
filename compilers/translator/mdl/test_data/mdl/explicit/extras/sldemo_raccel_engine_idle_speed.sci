@@ -497,7 +497,9 @@ sldemo_raccel_engine_idle_speed = subsystem_0 ();
 sldemo_raccel_engine_idle_speed = set_model_final_simulation_time (sldemo_raccel_engine_idle_speed, "150");
 tol = [ "auto"; "1e-3"; "auto"; "150"; "0"; "ode45"; "auto" ];
 sldemo_raccel_engine_idle_speed = set_model_solver_parameters (sldemo_raccel_engine_idle_speed, tol);
-sldemo_raccel_engine_idle_speed = set_model_preload_fcn (sldemo_raccel_engine_idle_speed, "load sldemo_raccel_engine_idle_speed_data.mat");
+preload_fcn = ...
+   ["load(''sldemo_raccel_engine_idle_speed_data.mat'')"];
+sldemo_raccel_engine_idle_speed = set_model_preload_fcn (sldemo_raccel_engine_idle_speed, preload_fcn);
 wks = ...
    [];
 sldemo_raccel_engine_idle_speed = set_model_workspace (sldemo_raccel_engine_idle_speed, wks);

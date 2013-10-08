@@ -2389,10 +2389,28 @@ AeropendulumSoftRTBangBang = subsystem_0 ();
 AeropendulumSoftRTBangBang = set_model_final_simulation_time (AeropendulumSoftRTBangBang, "60");
 tol = [ "auto"; "1e-3"; "auto"; "60"; "0"; "FixedStepDiscrete"; "auto" ];
 AeropendulumSoftRTBangBang = set_model_solver_parameters (AeropendulumSoftRTBangBang, tol);
-AeropendulumSoftRTBangBang = set_model_stop_fcn (AeropendulumSoftRTBangBang, "fclose(s)");
-AeropendulumSoftRTBangBang = set_model_start_fcn (AeropendulumSoftRTBangBang, "fwrite(s,128,''uchar'');");
-AeropendulumSoftRTBangBang = set_model_preload_fcn (AeropendulumSoftRTBangBang, "u0=21;         \nSlope=80;     \nClag=1;\nClead=1;\nclagd=1; \nclead=1;");
-AeropendulumSoftRTBangBang = set_model_init_fcn (AeropendulumSoftRTBangBang, "out = instrfind;\ndelete(out);\ns = serial(''COM5'');\nset(s,''BaudRate'',19200);\nset(s,''InputBufferSize'',2);\nfopen(s);");
+stop_fcn = ...
+   ["fclose(s)"];
+AeropendulumSoftRTBangBang = set_model_stop_fcn (AeropendulumSoftRTBangBang, stop_fcn);
+start_fcn = ...
+   ["fwrite(s, 128, ''uchar'')"];
+AeropendulumSoftRTBangBang = set_model_start_fcn (AeropendulumSoftRTBangBang, start_fcn);
+preload_fcn = ...
+   ["u0 = 21;";
+    "Slope = 80;";
+    "Clag = 1;";
+    "Clead = 1;";
+    "clagd = 1;";
+    "clead = 1"];
+AeropendulumSoftRTBangBang = set_model_preload_fcn (AeropendulumSoftRTBangBang, preload_fcn);
+init_fcn = ...
+   ["out = instrfind;";
+    "delete(out);";
+    "s = serial(''COM5'');";
+    "set(s, ''BaudRate'', 19200);";
+    "set(s, ''InputBufferSize'', 2);";
+    "fopen(s)"];
+AeropendulumSoftRTBangBang = set_model_init_fcn (AeropendulumSoftRTBangBang, init_fcn);
 wks = ...
    [];
 AeropendulumSoftRTBangBang = set_model_workspace (AeropendulumSoftRTBangBang, wks);

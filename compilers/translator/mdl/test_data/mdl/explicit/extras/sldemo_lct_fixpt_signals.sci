@@ -350,7 +350,9 @@ sldemo_lct_fixpt_signals = subsystem_0 ();
 sldemo_lct_fixpt_signals = set_model_final_simulation_time (sldemo_lct_fixpt_signals, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_lct_fixpt_signals = set_model_solver_parameters (sldemo_lct_fixpt_signals, tol);
-sldemo_lct_fixpt_signals = set_model_preload_fcn (sldemo_lct_fixpt_signals, "load sldemo_lct_data.mat");
+preload_fcn = ...
+   ["load(''sldemo_lct_data.mat'')"];
+sldemo_lct_fixpt_signals = set_model_preload_fcn (sldemo_lct_fixpt_signals, preload_fcn);
 wks = ...
    [];
 sldemo_lct_fixpt_signals = set_model_workspace (sldemo_lct_fixpt_signals, wks);

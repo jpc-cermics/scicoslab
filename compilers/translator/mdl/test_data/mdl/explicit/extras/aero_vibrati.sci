@@ -558,7 +558,10 @@ aero_vibrati = subsystem_0 ();
 aero_vibrati = set_model_final_simulation_time (aero_vibrati, "20.0");
 tol = [ "1e-6"; "1e-3"; "auto"; "20.0"; "0"; "ode5"; "auto" ];
 aero_vibrati = set_model_solver_parameters (aero_vibrati, tol);
-aero_vibrati = set_model_preload_fcn (aero_vibrati, "omega = 2*pi*5;\nzeta  = 0.01;");
+preload_fcn = ...
+   ["omega = 2 * %pi * 5;";
+    "zeta = 0.01"];
+aero_vibrati = set_model_preload_fcn (aero_vibrati, preload_fcn);
 wks = ...
    [];
 aero_vibrati = set_model_workspace (aero_vibrati, wks);

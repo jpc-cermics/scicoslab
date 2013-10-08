@@ -572,7 +572,9 @@ sldemo_ifsub = subsystem_0 ();
 sldemo_ifsub = set_model_final_simulation_time (sldemo_ifsub, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "VariableStepDiscrete"; "auto" ];
 sldemo_ifsub = set_model_solver_parameters (sldemo_ifsub, tol);
-sldemo_ifsub = set_model_start_fcn (sldemo_ifsub, "set_param(''sldemo_ifsub/Scope'',''Open'',''on'');");
+start_fcn = ...
+   ["set_param(''sldemo_ifsub/Scope'', ''Open'', ''on'')"];
+sldemo_ifsub = set_model_start_fcn (sldemo_ifsub, start_fcn);
 wks = ...
    [];
 sldemo_ifsub = set_model_workspace (sldemo_ifsub, wks);

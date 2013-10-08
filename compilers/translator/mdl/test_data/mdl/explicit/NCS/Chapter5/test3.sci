@@ -147,8 +147,17 @@ test3 = subsystem_0 ();
 test3 = set_model_final_simulation_time (test3, "1000");
 tol = [ "auto"; "1e-3"; "auto"; "1000"; "0"; "VariableStepDiscrete"; "auto" ];
 test3 = set_model_solver_parameters (test3, tol);
-test3 = set_model_preload_fcn (test3, "deltat3               = 1.0;\n\nomega              = 10;\nzeta                  = sqrt(2)/2;\nA                      =  [0 1;-omega^2  -2*zeta*omega];\nBSBT               =  [0 0; 0 omega^4];\n\nP1                  = [ 3.5355    0.0000; 0.0000  353.5531];\n[Phi3, Dummy]     = c2d_ncs(A,BSBT,deltat3);\nGamma3            = chol(P1)'';");
-wks = ...
+preload_fcn = ...
+   ["deltat3 = 1.0;";
+    "omega = 10;";
+    "zeta = sqrt(2) / 2;";
+    "A = [0,1;-omega ^ 2,-2 * zeta * omega];";
+    "BSBT = [0,0;0,omega ^ 4];";
+    "P1 = [3.5355,0.0000;0.0000,353.5531];";
+    "[Phi3,Dummy] = c2d_ncs(A, BSBT, deltat3);";
+    "Gamma3 = chol(P1)''"];
+test3 = set_model_preload_fcn (test3, preload_fcn);
+prelude = ...
    ["function [Phi, Gamma]=c2d_ncs(a,b,deltat)";
     "   //C2D_NCS	Converts a state space model in continuous time";
     "   //   to a state space discrete time equivalent model.";
@@ -182,6 +191,9 @@ wks = ...
     "  Phi = exp_aug(1: na, 1: na);";
     "  Gamma = exp_aug(1: na, na + 1: na + nb);";
     "endfunction"];
+test3 = set_model_prelude (test3, prelude);
+wks = ...
+   [];
 test3 = set_model_workspace (test3, wks);
 
 test3 = evaluate_model (test3, %scicos_context);

@@ -464,8 +464,28 @@ sldemo_absbrake = subsystem_0 ();
 sldemo_absbrake = set_model_final_simulation_time (sldemo_absbrake, "25");
 tol = [ "1e-6"; "1e-3"; "auto"; "25"; "0"; "ode45"; ".01" ];
 sldemo_absbrake = set_model_solver_parameters (sldemo_absbrake, tol);
-sldemo_absbrake = set_model_stop_fcn (sldemo_absbrake, "if exist (''sldemo_absbrake_output'')\n  sldemo_absbrakeplots;\nend");
-sldemo_absbrake = set_model_preload_fcn (sldemo_absbrake, "% Load initialization data\n\nsldemo_absdata;");
+stop_fcn = ...
+   ["if exist(''sldemo_absbrake_output'')";
+    "  sldemo_absbrakeplots;";
+    "end"];
+sldemo_absbrake = set_model_stop_fcn (sldemo_absbrake, stop_fcn);
+preload_fcn = ...
+   [" // Load initialization data";
+    "sldemo_absdata"];
+sldemo_absbrake = set_model_preload_fcn (sldemo_absbrake, preload_fcn);
+close_fcn = ...
+   [" // Close the plots that are still open";
+    "h = findobj(0, ''Name'', ''ABS Speeds'');";
+    "if ~isempty(h),";
+    "  close(h);";
+    "end;";
+    "h = findobj(0, ''Name'', ''ABS Slip'');";
+    "if ~isempty(h),";
+    "  close(h);";
+    "end;";
+    " // Clear initial conditions data to avoid cluttering the workspace";
+    "clear(''g'', ''v0'', ''Rr'', ''Kf'', ''m'', ''PBmax'', ''TB'', ''I'', ''slip'', ''mu'', ''ctrl'', ''h'')"];
+sldemo_absbrake = set_model_close_fcn (sldemo_absbrake, close_fcn);
 wks = ...
    [];
 sldemo_absbrake = set_model_workspace (sldemo_absbrake, wks);

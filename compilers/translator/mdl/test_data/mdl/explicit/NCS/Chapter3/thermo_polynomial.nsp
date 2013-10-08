@@ -585,7 +585,9 @@ thermo_polynomial = subsystem_0 ();
 thermo_polynomial = set_model_final_simulation_time (thermo_polynomial, "2 * 24 * 60 * 60");
 tol = [ "1e-6"; "1e-3"; "auto"; "2 * 24 * 60 * 60"; "0"; "ode45"; "auto" ];
 thermo_polynomial = set_model_solver_parameters (thermo_polynomial, tol);
-thermo_polynomial = set_model_preload_fcn (thermo_polynomial, "thermdat");
+preload_fcn = ...
+   ["thermdat"];
+thermo_polynomial = set_model_preload_fcn (thermo_polynomial, preload_fcn);
 wks = ...
    [];
 thermo_polynomial = set_model_workspace (thermo_polynomial, wks);

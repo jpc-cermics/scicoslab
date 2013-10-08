@@ -2650,7 +2650,11 @@ LM_Control_System = subsystem_0 ();
 LM_Control_System = set_model_final_simulation_time (LM_Control_System, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode45"; "2" ];
 LM_Control_System = set_model_solver_parameters (LM_Control_System, tol);
-LM_Control_System = set_model_preload_fcn (LM_Control_System, "RR = 1; Jw = 50; Kb = 13.64; Km = 10; LR = 0.01; Bw = 0.001\nJ = [1000 0 0;0 700 0;0 0 500];\nq_desired =  [1 2 3 4]'';\n");
+preload_fcn = ...
+   ["RR = 1;Jw = 50;Kb = 13.64;Km = 10;LR = 0.01;Bw = 0.001";
+    "J = [1000,0,0;0,700,0;0,0,500];";
+    "q_desired = [1,2,3,4]'';"];
+LM_Control_System = set_model_preload_fcn (LM_Control_System, preload_fcn);
 wks = ...
    [];
 LM_Control_System = set_model_workspace (LM_Control_System, wks);

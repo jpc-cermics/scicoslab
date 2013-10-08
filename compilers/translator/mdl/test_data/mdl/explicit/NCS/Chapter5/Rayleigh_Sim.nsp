@@ -363,7 +363,10 @@ Rayleigh_Sim = subsystem_0 ();
 Rayleigh_Sim = set_model_final_simulation_time (Rayleigh_Sim, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "VariableStepDiscrete"; "auto" ];
 Rayleigh_Sim = set_model_solver_parameters (Rayleigh_Sim, tol);
-Rayleigh_Sim = set_model_stop_fcn (Rayleigh_Sim, "y = simout.signals.values;\nhist(y,100)");
+stop_fcn = ...
+   ["y = simout.signals.values;";
+    "hist(y, 100)"];
+Rayleigh_Sim = set_model_stop_fcn (Rayleigh_Sim, stop_fcn);
 wks = ...
    [];
 Rayleigh_Sim = set_model_workspace (Rayleigh_Sim, wks);

@@ -545,10 +545,24 @@ fxpdemo_state_space = subsystem_0 ();
 fxpdemo_state_space = set_model_final_simulation_time (fxpdemo_state_space, "2");
 tol = [ "1e-6"; "1e-3"; "auto"; "2"; "0"; "ode5"; "auto" ];
 fxpdemo_state_space = set_model_solver_parameters (fxpdemo_state_space, tol);
-fxpdemo_state_space = set_model_stop_fcn (fxpdemo_state_space, "; ");
-fxpdemo_state_space = set_model_start_fcn (fxpdemo_state_space, "; ");
-fxpdemo_state_space = set_model_preload_fcn (fxpdemo_state_space, "preload_state_space");
-fxpdemo_state_space = set_model_init_fcn (fxpdemo_state_space, "; ");
+stop_fcn = ...
+   [];
+fxpdemo_state_space = set_model_stop_fcn (fxpdemo_state_space, stop_fcn);
+start_fcn = ...
+   [];
+fxpdemo_state_space = set_model_start_fcn (fxpdemo_state_space, start_fcn);
+presave_fcn = ...
+   [];
+fxpdemo_state_space = set_model_presave_fcn (fxpdemo_state_space, presave_fcn);
+preload_fcn = ...
+   ["preload_state_space"];
+fxpdemo_state_space = set_model_preload_fcn (fxpdemo_state_space, preload_fcn);
+close_fcn = ...
+   ["close_state_space"];
+fxpdemo_state_space = set_model_close_fcn (fxpdemo_state_space, close_fcn);
+init_fcn = ...
+   [];
+fxpdemo_state_space = set_model_init_fcn (fxpdemo_state_space, init_fcn);
 wks = ...
    [];
 fxpdemo_state_space = set_model_workspace (fxpdemo_state_space, wks);

@@ -322,7 +322,14 @@ digital_sig_generator = subsystem_0 ();
 digital_sig_generator = set_model_final_simulation_time (digital_sig_generator, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "0.0001" ];
 digital_sig_generator = set_model_solver_parameters (digital_sig_generator, tol);
-digital_sig_generator = set_model_preload_fcn (digital_sig_generator, "amplitudes = 100000\nfreqs          = [  65.0   72.8   74.7  82.0   89.3  91.0   99.5   103.2 125.0 180.2 202.1  223.3  230.3 310.3  405.2];\nphases      = [-0.0000    0.0011   -0.0014   -0.0013    0.0006    0.0002    0.0037   -0.0006    0.0044    0.0030   -0.0039   -0.0034   -0.0011   -0.0004    0.0000]''\nsamp_time = 1e-5");
+preload_fcn = ...
+   ["amplitudes = 100000";
+    "freqs = [65.0,72.8,74.7,82.0,89.3,91.0,99.5,103.2,125.0,180.2,202.1,223.3, ...";
+    "        230.3,310.3,405.2];";
+    "phases = [-0.0000,0.0011,-0.0014,-0.0013,0.0006,0.0002,0.0037,-0.0006, ...";
+    "         0.0044,0.0030,-0.0039,-0.0034,-0.0011,-0.0004,0.0000]''";
+    "samp_time = 1e-5"];
+digital_sig_generator = set_model_preload_fcn (digital_sig_generator, preload_fcn);
 wks = ...
    [];
 digital_sig_generator = set_model_workspace (digital_sig_generator, wks);

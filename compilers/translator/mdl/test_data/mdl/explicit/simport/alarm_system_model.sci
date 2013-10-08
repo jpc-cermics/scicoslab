@@ -2397,6 +2397,9 @@ alarm_system_model = subsystem_0 ();
 alarm_system_model = set_model_final_simulation_time (alarm_system_model, "71");
 tol = [ "auto"; "1e-3"; "auto"; "71"; "0"; "FixedStepDiscrete"; "auto" ];
 alarm_system_model = set_model_solver_parameters (alarm_system_model, tol);
+close_fcn = ...
+   ["rtwprivate(''ssgensfun'', ''ModelCloseRequest'', ''alarm_system_model'')"];
+alarm_system_model = set_model_close_fcn (alarm_system_model, close_fcn);
 wks = ...
    [];
 alarm_system_model = set_model_workspace (alarm_system_model, wks);

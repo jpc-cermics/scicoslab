@@ -337,7 +337,9 @@ sldemo_zeroxing = subsystem_0 ();
 sldemo_zeroxing = set_model_final_simulation_time (sldemo_zeroxing, "10");
 tol = [ "1e-6"; "1e-3"; "auto"; "10"; "0"; "VariableStepDiscrete"; "auto" ];
 sldemo_zeroxing = set_model_solver_parameters (sldemo_zeroxing, tol);
-sldemo_zeroxing = set_model_start_fcn (sldemo_zeroxing, "set_param(''sldemo_zeroxing/Scope'',''Open'',''on'')");
+start_fcn = ...
+   ["set_param(''sldemo_zeroxing/Scope'', ''Open'', ''on'')"];
+sldemo_zeroxing = set_model_start_fcn (sldemo_zeroxing, start_fcn);
 wks = ...
    [];
 sldemo_zeroxing = set_model_workspace (sldemo_zeroxing, wks);

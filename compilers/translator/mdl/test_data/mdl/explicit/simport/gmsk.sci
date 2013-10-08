@@ -622,7 +622,9 @@ gmsk = subsystem_0 ();
 gmsk = set_model_final_simulation_time (gmsk, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode45"; "auto" ];
 gmsk = set_model_solver_parameters (gmsk, tol);
-gmsk = set_model_init_fcn (gmsk, "qpsk_init");
+init_fcn = ...
+   ["qpsk_init"];
+gmsk = set_model_init_fcn (gmsk, init_fcn);
 wks = ...
    [];
 gmsk = set_model_workspace (gmsk, wks);

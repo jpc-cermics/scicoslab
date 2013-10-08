@@ -1547,9 +1547,22 @@ noise_cancel_01 = subsystem_0 ();
 noise_cancel_01 = set_model_final_simulation_time (noise_cancel_01, "15");
 tol = [ "auto"; "1e-3"; "auto"; "15"; "0"; "VariableStepDiscrete"; "auto" ];
 noise_cancel_01 = set_model_solver_parameters (noise_cancel_01, tol);
-noise_cancel_01 = set_model_stop_fcn (noise_cancel_01, "for k = 1:3\n   clear([ ''lms_''  num2str(k,''%02i'') ]);\nend");
-noise_cancel_01 = set_model_postload_fcn (noise_cancel_01, "data = load(''handel.mat'');\nmusic = data.y;\nFs = data.Fs;\nclear data;\n\nON = 1;\nOFF = 0;");
-noise_cancel_01 = set_model_init_fcn (noise_cancel_01, "FrameSize = 16*1024;");
+stop_fcn = ...
+   ["for k = 1: 3";
+    "  clear([''lms_'',num2str(k, ''%02i'')]);";
+    "end"];
+noise_cancel_01 = set_model_stop_fcn (noise_cancel_01, stop_fcn);
+postload_fcn = ...
+   ["data = load(''handel.mat'');";
+    "music = data.y;";
+    "Fs = data.Fs;";
+    "clear(''data'')";
+    "ON = 1;";
+    "OFF = 0"];
+noise_cancel_01 = set_model_postload_fcn (noise_cancel_01, postload_fcn);
+init_fcn = ...
+   ["FrameSize = 16 * 1024"];
+noise_cancel_01 = set_model_init_fcn (noise_cancel_01, init_fcn);
 wks = ...
    [];
 noise_cancel_01 = set_model_workspace (noise_cancel_01, wks);

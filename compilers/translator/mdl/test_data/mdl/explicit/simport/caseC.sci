@@ -488,7 +488,7 @@ caseC = subsystem_0 ();
 caseC = set_model_final_simulation_time (caseC, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 caseC = set_model_solver_parameters (caseC, tol);
-wks = ...
+prelude = ...
    [" //Define dynamics";
     "A = [0.2,0;0.5,-0.2]; // open-loop A-matrix has poles in 0.2 and -0.2";
     "B = [-0.2;0];";
@@ -510,6 +510,9 @@ wks = ...
     " //   VariableName_CASE_#";
     " //To avoid opening simulink for each case, use the syntax ";
     " //   sim(''caseA'',80)"];
+caseC = set_model_prelude (caseC, prelude);
+wks = ...
+   [];
 caseC = set_model_workspace (caseC, wks);
 
 caseC = evaluate_model (caseC, %scicos_context);

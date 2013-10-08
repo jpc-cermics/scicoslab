@@ -151,8 +151,39 @@ sldemo_bangbang = subsystem_0 ();
 sldemo_bangbang = set_model_final_simulation_time (sldemo_bangbang, "100");
 tol = [ "1e-6"; "1e-6"; "auto"; "100"; "0"; "ode23"; "0.1" ];
 sldemo_bangbang = set_model_solver_parameters (sldemo_bangbang, tol);
-sldemo_bangbang = set_model_stop_fcn (sldemo_bangbang, "if ~exist(''hbbfig'') \n  hbbfig = figure;\nelse\n  set(0,''CurrentFigure'', hbbfig);\nend\nif exist(''x'')\n  plot(x(:,1),x(:,2)); grid\n  shg;\nend\n");
-sldemo_bangbang = set_model_start_fcn (sldemo_bangbang, "if exist(''hbbfig'')\n  if ishandle(hbbfig)\n    close(hbbfig)\n  end\n  clear hbbfig\nend\n");
+stop_fcn = ...
+   ["if ~exist(''hbbfig'')";
+    "  hbbfig = figure;";
+    "else ";
+    "  set(0, ''CurrentFigure'', hbbfig);";
+    "end";
+    "if exist(''x'')";
+    "  plot(x(:, 1), x(:, 2));grid";
+    "  shg;";
+    "end"];
+sldemo_bangbang = set_model_stop_fcn (sldemo_bangbang, stop_fcn);
+start_fcn = ...
+   ["if exist(''hbbfig'')";
+    "  if ishandle(hbbfig)";
+    "    close(hbbfig)";
+    "  end";
+    "  clear(''hbbfig'')";
+    "end"];
+sldemo_bangbang = set_model_start_fcn (sldemo_bangbang, start_fcn);
+close_fcn = ...
+   ["if exist(''hbbfig'')";
+    "  if ishandle(hbbfig)";
+    "    close(hbbfig)";
+    "  end";
+    "  clear(''hbbfig'')";
+    "  if exist(''x'')";
+    "    clear(''x'')";
+    "  end";
+    "  if exist(''t'')";
+    "    clear(''t'')";
+    "  end";
+    "end"];
+sldemo_bangbang = set_model_close_fcn (sldemo_bangbang, close_fcn);
 wks = ...
    [];
 sldemo_bangbang = set_model_workspace (sldemo_bangbang, wks);

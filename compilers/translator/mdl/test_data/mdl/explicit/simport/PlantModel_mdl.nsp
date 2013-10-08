@@ -246,7 +246,12 @@ PlantModel_mdl = subsystem_0 ();
 PlantModel_mdl = set_model_final_simulation_time (PlantModel_mdl, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode45"; "auto" ];
 PlantModel_mdl = set_model_solver_parameters (PlantModel_mdl, tol);
-PlantModel_mdl = set_model_init_fcn (PlantModel_mdl, "s = tf(''s'');\nG_plant = 10/(0.1*s+1)/(12*s+1)/(4*s+1);\nGd_plant = tf(c2d(G_plant,Ts,''zoh''))\n[B_plant,A_plant] = tfdata(Gd_plant,''v'');");
+init_fcn = ...
+   ["s = tf(''s'');";
+    "G_plant = 10 / (0.1 * s + 1) / (12 * s + 1) / (4 * s + 1);";
+    "Gd_plant = tf(c2d(G_plant, Ts, ''zoh''))";
+    "[B_plant,A_plant] = tfdata(Gd_plant, ''v'')"];
+PlantModel_mdl = set_model_init_fcn (PlantModel_mdl, init_fcn);
 wks = ...
    [];
 PlantModel_mdl = set_model_workspace (PlantModel_mdl, wks);

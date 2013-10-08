@@ -654,7 +654,12 @@ UNIM513tune1 = subsystem_0 ();
 UNIM513tune1 = set_model_final_simulation_time (UNIM513tune1, "20");
 tol = [ "auto"; "0.001"; "auto"; "20"; "0"; "ode5"; "auto" ];
 UNIM513tune1 = set_model_solver_parameters (UNIM513tune1, tol);
-UNIM513tune1 = set_model_preload_fcn (UNIM513tune1, "Kd=0\nKp=0\nKi=0\nload UNIM513tune1_optim");
+preload_fcn = ...
+   ["Kd = 0";
+    "Kp = 0";
+    "Ki = 0";
+    "load(''UNIM513tune1_optim'')"];
+UNIM513tune1 = set_model_preload_fcn (UNIM513tune1, preload_fcn);
 wks = ...
    ["DataTag0"];
 UNIM513tune1 = set_model_workspace (UNIM513tune1, wks);

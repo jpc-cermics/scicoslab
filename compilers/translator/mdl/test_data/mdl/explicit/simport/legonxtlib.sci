@@ -765,6 +765,9 @@ legonxtlib = subsystem_0 ();
 legonxtlib = set_model_final_simulation_time (legonxtlib, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 legonxtlib = set_model_solver_parameters (legonxtlib, tol);
+presave_fcn = ...
+   ["realtime.internal.setBlockPositions(gcs, ''LEGO MINDSTORMS NXT'', 2011, 3)"];
+legonxtlib = set_model_presave_fcn (legonxtlib, presave_fcn);
 wks = ...
    [];
 legonxtlib = set_model_workspace (legonxtlib, wks);

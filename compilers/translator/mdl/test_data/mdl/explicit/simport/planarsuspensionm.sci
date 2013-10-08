@@ -386,7 +386,17 @@ planarsuspensionm = subsystem_0 ();
 planarsuspensionm = set_model_final_simulation_time (planarsuspensionm, "50");
 tol = [ "auto"; "1e-3"; "auto"; "50"; "0"; "ode4"; "auto" ];
 planarsuspensionm = set_model_solver_parameters (planarsuspensionm, tol);
-planarsuspensionm = set_model_init_fcn (planarsuspensionm, "g = 9.81;         %m/s^2\nm1 = 0.075      %kg\nm2 = 0.025;   %kg\nL = 1;         %m\neta = m2/m1;\nw1 = 5;           %rad/s\nz1 = 1;  \nw2 = 10;           %rad/s\nz2 = 1;");
+init_fcn = ...
+   ["g = 9.81; //m/s^2";
+    "m1 = 0.075 //kg";
+    "m2 = 0.025; //kg";
+    "L = 1; //m";
+    "eta = m2 / m1;";
+    "w1 = 5; //rad/s";
+    "z1 = 1;";
+    "w2 = 10; //rad/s";
+    "z2 = 1"];
+planarsuspensionm = set_model_init_fcn (planarsuspensionm, init_fcn);
 wks = ...
    [];
 planarsuspensionm = set_model_workspace (planarsuspensionm, wks);

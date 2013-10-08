@@ -6279,9 +6279,27 @@ TMW_Anti_Roll_Controller_demo_Off = subsystem_0 ();
 TMW_Anti_Roll_Controller_demo_Off = set_model_final_simulation_time (TMW_Anti_Roll_Controller_demo_Off, "10");
 tol = [ "1e-6"; "1e-3"; "auto"; "10"; "0"; "ode45"; "auto" ];
 TMW_Anti_Roll_Controller_demo_Off = set_model_solver_parameters (TMW_Anti_Roll_Controller_demo_Off, tol);
-TMW_Anti_Roll_Controller_demo_Off = set_model_start_fcn (TMW_Anti_Roll_Controller_demo_Off, "hws = get_param(bdroot, ''modelworkspace'');\nTemp = abs(hws.evalin(''Kp_roll''));\nhws.assignin(''Kp_roll'',Temp);           \nTemp = abs(hws.evalin(''Kd_roll''));\nhws.assignin(''Kd_roll'',Temp);           \nTemp = abs(hws.evalin(''Ki_roll''));\nhws.assignin(''Ki_roll'',Temp);           \nTemp = abs(hws.evalin(''Kp_bdot''));\nhws.assignin(''Kp_bdot'',Temp);           \nTemp = abs(hws.evalin(''Kd_bdot''));\nhws.assignin(''Kd_bdot'',Temp);           \nTemp = abs(hws.evalin(''Ki_bdot''));\nhws.assignin(''Ki_bdot'',Temp);           ");
-TMW_Anti_Roll_Controller_demo_Off = set_model_postload_fcn (TMW_Anti_Roll_Controller_demo_Off, "load Optimization_param.mat\n");
-TMW_Anti_Roll_Controller_demo_Off = set_model_init_fcn (TMW_Anti_Roll_Controller_demo_Off, "\n");
+start_fcn = ...
+   ["hws = get_param(bdroot, ''modelworkspace'');";
+    "Temp = abs(hws.evalin(''Kp_roll''));";
+    "hws.assignin(''Kp_roll'', Temp);";
+    "Temp = abs(hws.evalin(''Kd_roll''));";
+    "hws.assignin(''Kd_roll'', Temp);";
+    "Temp = abs(hws.evalin(''Ki_roll''));";
+    "hws.assignin(''Ki_roll'', Temp);";
+    "Temp = abs(hws.evalin(''Kp_bdot''));";
+    "hws.assignin(''Kp_bdot'', Temp);";
+    "Temp = abs(hws.evalin(''Kd_bdot''));";
+    "hws.assignin(''Kd_bdot'', Temp);";
+    "Temp = abs(hws.evalin(''Ki_bdot''));";
+    "hws.assignin(''Ki_bdot'', Temp)"];
+TMW_Anti_Roll_Controller_demo_Off = set_model_start_fcn (TMW_Anti_Roll_Controller_demo_Off, start_fcn);
+postload_fcn = ...
+   ["load(''Optimization_param.mat'')"];
+TMW_Anti_Roll_Controller_demo_Off = set_model_postload_fcn (TMW_Anti_Roll_Controller_demo_Off, postload_fcn);
+init_fcn = ...
+   [];
+TMW_Anti_Roll_Controller_demo_Off = set_model_init_fcn (TMW_Anti_Roll_Controller_demo_Off, init_fcn);
 wks = ...
    ["DataTag0"];
 TMW_Anti_Roll_Controller_demo_Off = set_model_workspace (TMW_Anti_Roll_Controller_demo_Off, wks);

@@ -331,7 +331,9 @@ sldemo_foucault = subsystem_0 ();
 sldemo_foucault = set_model_final_simulation_time (sldemo_foucault, "3600");
 tol = [ "auto"; "1e-5"; "auto"; "3600"; "0"; "ode23t"; "auto" ];
 sldemo_foucault = set_model_solver_parameters (sldemo_foucault, tol);
-sldemo_foucault = set_model_init_fcn (sldemo_foucault, "sldemo_foucault_data;");
+init_fcn = ...
+   ["sldemo_foucault_data"];
+sldemo_foucault = set_model_init_fcn (sldemo_foucault, init_fcn);
 wks = ...
    [];
 sldemo_foucault = set_model_workspace (sldemo_foucault, wks);

@@ -183,7 +183,9 @@ sldemo_mdlref_dsm_bot2 = subsystem_0 ();
 sldemo_mdlref_dsm_bot2 = set_model_final_simulation_time (sldemo_mdlref_dsm_bot2, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_mdlref_dsm_bot2 = set_model_solver_parameters (sldemo_mdlref_dsm_bot2, tol);
-sldemo_mdlref_dsm_bot2 = set_model_preload_fcn (sldemo_mdlref_dsm_bot2, "load sldemo_mdlref_dsm_data.mat");
+preload_fcn = ...
+   ["load(''sldemo_mdlref_dsm_data.mat'')"];
+sldemo_mdlref_dsm_bot2 = set_model_preload_fcn (sldemo_mdlref_dsm_bot2, preload_fcn);
 wks = ...
    [];
 sldemo_mdlref_dsm_bot2 = set_model_workspace (sldemo_mdlref_dsm_bot2, wks);

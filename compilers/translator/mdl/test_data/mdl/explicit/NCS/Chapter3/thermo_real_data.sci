@@ -489,8 +489,10 @@ Thermo_real_data = subsystem_0 ();
 Thermo_real_data = set_model_final_simulation_time (Thermo_real_data, "24 * 60 * 60");
 tol = [ "1e-6"; "1e-3"; "auto"; "24 * 60 * 60"; "0"; "ode45"; "auto" ];
 Thermo_real_data = set_model_solver_parameters (Thermo_real_data, tol);
-Thermo_real_data = set_model_preload_fcn (Thermo_real_data, "thermdat");
-wks = ...
+preload_fcn = ...
+   ["thermdat"];
+Thermo_real_data = set_model_preload_fcn (Thermo_real_data, preload_fcn);
+prelude = ...
    [" // This file was created by downloading the time and temperatures for";
     " // Norfolk MA from the web site:";
     " //            http://www.wunderground.com/weatherstation.";
@@ -796,6 +798,9 @@ wks = ...
     "title(''Temperature Data for Norfolk MA, Jan. 1,2006'')";
     " // Change units for time to seconds:";
     "Tdata(:, 1) = 3600 * Tdata(:, 1)"];
+Thermo_real_data = set_model_prelude (Thermo_real_data, prelude);
+wks = ...
+   [];
 Thermo_real_data = set_model_workspace (Thermo_real_data, wks);
 
 Thermo_real_data = evaluate_model (Thermo_real_data, %scicos_context);

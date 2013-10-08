@@ -4872,7 +4872,7 @@ s24 = subsystem_0 ();
 s24 = set_model_final_simulation_time (s24, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "ode45"; "0.002" ];
 s24 = set_model_solver_parameters (s24, tol);
-wks = ...
+prelude = ...
    [" //**********************************************************";
     " //";
     " // I. Transient Synchronous Generator Model";
@@ -5085,6 +5085,9 @@ wks = ...
     "compass(E_q, ''k'');";
     "compass(I_fd, ''m'');";
     "hold(''off'')"];
+s24 = set_model_prelude (s24, prelude);
+wks = ...
+   [];
 s24 = set_model_workspace (s24, wks);
 
 s24 = evaluate_model (s24, %scicos_context);

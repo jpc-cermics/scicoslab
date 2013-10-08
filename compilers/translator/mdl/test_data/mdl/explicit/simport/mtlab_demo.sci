@@ -493,8 +493,13 @@ mtlab_demo2 = subsystem_0 ();
 mtlab_demo2 = set_model_final_simulation_time (mtlab_demo2, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
 mtlab_demo2 = set_model_solver_parameters (mtlab_demo2, tol);
-mtlab_demo2 = set_model_stop_fcn (mtlab_demo2, "fprintf(''\nSimulation took %.1f s \n'',etime(clock,t0));");
-mtlab_demo2 = set_model_init_fcn (mtlab_demo2, "t0=clock;\nT_draw = 0.1;");
+stop_fcn = ...
+   ["fprintf(''\nSimulation took %.1f s \n'', etime(clock, t0))"];
+mtlab_demo2 = set_model_stop_fcn (mtlab_demo2, stop_fcn);
+init_fcn = ...
+   ["t0 = clock;";
+    "T_draw = 0.1"];
+mtlab_demo2 = set_model_init_fcn (mtlab_demo2, init_fcn);
 wks = ...
    [];
 mtlab_demo2 = set_model_workspace (mtlab_demo2, wks);

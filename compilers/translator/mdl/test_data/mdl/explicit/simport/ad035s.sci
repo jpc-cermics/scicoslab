@@ -714,7 +714,9 @@ ad035s = subsystem_0 ();
 ad035s = set_model_final_simulation_time (ad035s, "25");
 tol = [ "auto"; "1e-3"; "auto"; "25"; "0"; "ode45"; "auto" ];
 ad035s = set_model_solver_parameters (ad035s, tol);
-ad035s = set_model_preload_fcn (ad035s, "ad035init");
+preload_fcn = ...
+   ["ad035init"];
+ad035s = set_model_preload_fcn (ad035s, preload_fcn);
 wks = ...
    [];
 ad035s = set_model_workspace (ad035s, wks);

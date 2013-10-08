@@ -5168,7 +5168,12 @@ HybridControllerD3D3_nAct = subsystem_0 ();
 HybridControllerD3D3_nAct = set_model_final_simulation_time (HybridControllerD3D3_nAct, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
 HybridControllerD3D3_nAct = set_model_solver_parameters (HybridControllerD3D3_nAct, tol);
-HybridControllerD3D3_nAct = set_model_preload_fcn (HybridControllerD3D3_nAct, "initializeSimulation");
+preload_fcn = ...
+   ["initializeSimulation"];
+HybridControllerD3D3_nAct = set_model_preload_fcn (HybridControllerD3D3_nAct, preload_fcn);
+close_fcn = ...
+   ["rtwprivate(''ssgencode'', ''ModelCloseRequest'', ''scrnet_receiver'')"];
+HybridControllerD3D3_nAct = set_model_close_fcn (HybridControllerD3D3_nAct, close_fcn);
 wks = ...
    [];
 HybridControllerD3D3_nAct = set_model_workspace (HybridControllerD3D3_nAct, wks);

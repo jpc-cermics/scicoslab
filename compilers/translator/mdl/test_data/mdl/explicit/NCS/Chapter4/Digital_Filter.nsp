@@ -183,8 +183,16 @@ Digital_Filter = subsystem_0 ();
 Digital_Filter = set_model_final_simulation_time (Digital_Filter, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "VariableStepDiscrete"; "auto" ];
 Digital_Filter = set_model_solver_parameters (Digital_Filter, tol);
-Digital_Filter = set_model_stop_fcn (Digital_Filter, "simmax = max(simout.signals.values);\nsemilogx(omega,simmax); xlabel(''Frequency ""omega"" in rad/sec'')\nylabel(''Amplitude of Filtered Output''); grid\n");
-Digital_Filter = set_model_preload_fcn (Digital_Filter, "omega = logspace(-1,3.5);\nalpha = 0.9;\ndelta_t = 0.001;\n");
+stop_fcn = ...
+   ["simmax = max(simout.signals.values);";
+    "semilogx(omega, simmax);xlabel(''Frequency ""omega"" in rad/sec'')";
+    "ylabel(''Amplitude of Filtered Output'');grid"];
+Digital_Filter = set_model_stop_fcn (Digital_Filter, stop_fcn);
+preload_fcn = ...
+   ["omega = logspace(-1, 3.5);";
+    "alpha = 0.9;";
+    "delta_t = 0.001;"];
+Digital_Filter = set_model_preload_fcn (Digital_Filter, preload_fcn);
 wks = ...
    [];
 Digital_Filter = set_model_workspace (Digital_Filter, wks);

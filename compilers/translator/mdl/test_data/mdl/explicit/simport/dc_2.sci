@@ -3231,7 +3231,13 @@ dc_2 = subsystem_0 ();
 dc_2 = set_model_final_simulation_time (dc_2, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode45"; "1 / (2 * Fc)" ];
 dc_2 = set_model_solver_parameters (dc_2, tol);
-dc_2 = set_model_preload_fcn (dc_2, "Fc    =  890e6;\nFsym=  20e6;\nFrame=128;\nD=8;\nRRC_Delay=8; \n");
+preload_fcn = ...
+   ["Fc = 890e6;";
+    "Fsym = 20e6;";
+    "Frame = 128;";
+    "D = 8;";
+    "RRC_Delay = 8;"];
+dc_2 = set_model_preload_fcn (dc_2, preload_fcn);
 wks = ...
    [];
 dc_2 = set_model_workspace (dc_2, wks);

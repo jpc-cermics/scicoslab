@@ -921,9 +921,21 @@ LMSNoiseCanceller_Target = subsystem_0 ();
 LMSNoiseCanceller_Target = set_model_final_simulation_time (LMSNoiseCanceller_Target, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
 LMSNoiseCanceller_Target = set_model_solver_parameters (LMSNoiseCanceller_Target, tol);
-LMSNoiseCanceller_Target = set_model_stop_fcn (LMSNoiseCanceller_Target, ";fxptdlg(''fxptdlg_store_cb'');");
-LMSNoiseCanceller_Target = set_model_start_fcn (LMSNoiseCanceller_Target, ";fxptdlg(''fxptdlg_sim_cb'');");
-LMSNoiseCanceller_Target = set_model_init_fcn (LMSNoiseCanceller_Target, ";fxptdlg(''fxptdlg_simInit_cb'');");
+stop_fcn = ...
+   ["fxptdlg(''fxptdlg_store_cb'')"];
+LMSNoiseCanceller_Target = set_model_stop_fcn (LMSNoiseCanceller_Target, stop_fcn);
+start_fcn = ...
+   ["fxptdlg(''fxptdlg_sim_cb'')"];
+LMSNoiseCanceller_Target = set_model_start_fcn (LMSNoiseCanceller_Target, start_fcn);
+presave_fcn = ...
+   ["fxptdlg(''fxptdlg_presave_cb'')"];
+LMSNoiseCanceller_Target = set_model_presave_fcn (LMSNoiseCanceller_Target, presave_fcn);
+close_fcn = ...
+   ["fxptdlg(''fxptdlg_close_cb'')"];
+LMSNoiseCanceller_Target = set_model_close_fcn (LMSNoiseCanceller_Target, close_fcn);
+init_fcn = ...
+   ["fxptdlg(''fxptdlg_simInit_cb'')"];
+LMSNoiseCanceller_Target = set_model_init_fcn (LMSNoiseCanceller_Target, init_fcn);
 wks = ...
    [];
 LMSNoiseCanceller_Target = set_model_workspace (LMSNoiseCanceller_Target, wks);

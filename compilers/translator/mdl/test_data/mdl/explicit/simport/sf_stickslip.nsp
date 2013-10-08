@@ -1285,7 +1285,9 @@ sf_stickslip = subsystem_0 ();
 sf_stickslip = set_model_final_simulation_time (sf_stickslip, "30");
 tol = [ "1e-6"; "1e-3"; "auto"; "30"; "0"; "ode15s"; "auto" ];
 sf_stickslip = set_model_solver_parameters (sf_stickslip, tol);
-sf_stickslip = set_model_preload_fcn (sf_stickslip, "load(''sf_stickslipdat'')");
+preload_fcn = ...
+   ["load(''sf_stickslipdat'')"];
+sf_stickslip = set_model_preload_fcn (sf_stickslip, preload_fcn);
 wks = ...
    [];
 sf_stickslip = set_model_workspace (sf_stickslip, wks);

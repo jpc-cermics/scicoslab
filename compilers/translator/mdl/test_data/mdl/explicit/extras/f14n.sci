@@ -1661,7 +1661,9 @@ f14n = subsystem_0 ();
 f14n = set_model_final_simulation_time (f14n, "2");
 tol = [ "1e-6"; "1e-4"; "auto"; "2"; "0"; "ode23"; ".01" ];
 f14n = set_model_solver_parameters (f14n, tol);
-f14n = set_model_preload_fcn (f14n, "f14dat");
+preload_fcn = ...
+   ["f14dat"];
+f14n = set_model_preload_fcn (f14n, preload_fcn);
 wks = ...
    [];
 f14n = set_model_workspace (f14n, wks);

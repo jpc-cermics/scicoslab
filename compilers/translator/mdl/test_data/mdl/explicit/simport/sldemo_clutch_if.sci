@@ -2611,9 +2611,22 @@ sldemo_clutch_if = subsystem_0 ();
 sldemo_clutch_if = set_model_final_simulation_time (sldemo_clutch_if, "10");
 tol = [ "1e-7"; "1e-6"; "auto"; "10"; "0"; "ode23"; "auto" ];
 sldemo_clutch_if = set_model_solver_parameters (sldemo_clutch_if, tol);
-sldemo_clutch_if = set_model_stop_fcn (sldemo_clutch_if, "% See if logged data exists already\n\nif exist (''sldemo_clutch_if_output'')\n   sldemo_clutchplot_if Stop\nend");
-sldemo_clutch_if = set_model_start_fcn (sldemo_clutch_if, "sldemo_clutchplot_if Start");
-sldemo_clutch_if = set_model_postload_fcn (sldemo_clutch_if, "% load the gui for plotting results\nsldemo_clutchplot_if");
+stop_fcn = ...
+   [" // See if logged data exists already";
+    "if exist(''sldemo_clutch_if_output'')";
+    "  sldemo_clutchplot_if(''Stop'')";
+    "end"];
+sldemo_clutch_if = set_model_stop_fcn (sldemo_clutch_if, stop_fcn);
+start_fcn = ...
+   ["sldemo_clutchplot_if(''Start'')"];
+sldemo_clutch_if = set_model_start_fcn (sldemo_clutch_if, start_fcn);
+postload_fcn = ...
+   [" // load the gui for plotting results";
+    "sldemo_clutchplot_if"];
+sldemo_clutch_if = set_model_postload_fcn (sldemo_clutch_if, postload_fcn);
+close_fcn = ...
+   ["sldemo_clutchplot_if(''Close'')"];
+sldemo_clutch_if = set_model_close_fcn (sldemo_clutch_if, close_fcn);
 wks = ...
    [" // load initial condition and system parameters from mat file";
     "load(''sldemo_clutchparam'')"];

@@ -342,7 +342,9 @@ onecart = subsystem_0 ();
 onecart = set_model_final_simulation_time (onecart, "10000");
 tol = [ "1e-6"; "1e-3"; "auto"; "10000"; "0"; "ode23"; "0.1" ];
 onecart = set_model_solver_parameters (onecart, tol);
-onecart = set_model_preload_fcn (onecart, "zeta=0.2;wn=1;");
+preload_fcn = ...
+   ["zeta = 0.2;wn = 1"];
+onecart = set_model_preload_fcn (onecart, preload_fcn);
 wks = ...
    [];
 onecart = set_model_workspace (onecart, wks);

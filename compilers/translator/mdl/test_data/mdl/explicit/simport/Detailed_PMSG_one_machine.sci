@@ -12942,8 +12942,12 @@ Detailed_PMSG_one_machine = subsystem_0 ();
 Detailed_PMSG_one_machine = set_model_final_simulation_time (Detailed_PMSG_one_machine, "30");
 tol = [ "auto"; "1e-3"; "auto"; "30"; "0"; "FixedStepDiscrete"; "Ts" ];
 Detailed_PMSG_one_machine = set_model_solver_parameters (Detailed_PMSG_one_machine, tol);
-Detailed_PMSG_one_machine = set_model_preload_fcn (Detailed_PMSG_one_machine, "Ts=5e-6;");
-Detailed_PMSG_one_machine = set_model_init_fcn (Detailed_PMSG_one_machine, "Ts=5e-6;");
+preload_fcn = ...
+   ["Ts = 5e-6"];
+Detailed_PMSG_one_machine = set_model_preload_fcn (Detailed_PMSG_one_machine, preload_fcn);
+init_fcn = ...
+   ["Ts = 5e-6"];
+Detailed_PMSG_one_machine = set_model_init_fcn (Detailed_PMSG_one_machine, init_fcn);
 wks = ...
    [];
 Detailed_PMSG_one_machine = set_model_workspace (Detailed_PMSG_one_machine, wks);

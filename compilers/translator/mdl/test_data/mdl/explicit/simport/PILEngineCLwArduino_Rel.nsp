@@ -2389,7 +2389,10 @@ PILEngineCLwArduino_Rel = subsystem_0 ();
 PILEngineCLwArduino_Rel = set_model_final_simulation_time (PILEngineCLwArduino_Rel, "10");
 tol = [ "1e-6"; "1e-3"; "auto"; "10"; "0"; "ode3"; "auto" ];
 PILEngineCLwArduino_Rel = set_model_solver_parameters (PILEngineCLwArduino_Rel, tol);
-PILEngineCLwArduino_Rel = set_model_preload_fcn (PILEngineCLwArduino_Rel, "Kp =0.0614; Ki = 0.0723;\nload(''PILBusDefinitionSingle_Rel.mat'')");
+preload_fcn = ...
+   ["Kp = 0.0614;Ki = 0.0723;";
+    "load(''PILBusDefinitionSingle_Rel.mat'')"];
+PILEngineCLwArduino_Rel = set_model_preload_fcn (PILEngineCLwArduino_Rel, preload_fcn);
 wks = ...
    [];
 PILEngineCLwArduino_Rel = set_model_workspace (PILEngineCLwArduino_Rel, wks);

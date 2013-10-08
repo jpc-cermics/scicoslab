@@ -1366,9 +1366,18 @@ sldemo_tank = subsystem_0 ();
 sldemo_tank = set_model_final_simulation_time (sldemo_tank, "170");
 tol = [ "1e-6"; "1e-3"; "auto"; "170"; "0"; "ode1"; "auto" ];
 sldemo_tank = set_model_solver_parameters (sldemo_tank, tol);
-sldemo_tank = set_model_stop_fcn (sldemo_tank, "sldemo_tankgui stop");
-sldemo_tank = set_model_start_fcn (sldemo_tank, "sldemo_tankgui start");
-sldemo_tank = set_model_preload_fcn (sldemo_tank, "sldemo_tankgui");
+stop_fcn = ...
+   ["sldemo_tankgui(''stop'')"];
+sldemo_tank = set_model_stop_fcn (sldemo_tank, stop_fcn);
+start_fcn = ...
+   ["sldemo_tankgui(''start'')"];
+sldemo_tank = set_model_start_fcn (sldemo_tank, start_fcn);
+preload_fcn = ...
+   ["sldemo_tankgui"];
+sldemo_tank = set_model_preload_fcn (sldemo_tank, preload_fcn);
+close_fcn = ...
+   ["sldemo_tankgui(''done'')"];
+sldemo_tank = set_model_close_fcn (sldemo_tank, close_fcn);
 wks = ...
    [];
 sldemo_tank = set_model_workspace (sldemo_tank, wks);

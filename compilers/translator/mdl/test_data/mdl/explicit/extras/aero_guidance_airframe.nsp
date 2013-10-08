@@ -1719,7 +1719,9 @@ aero_guidance_airframe = subsystem_0 ();
 aero_guidance_airframe = set_model_final_simulation_time (aero_guidance_airframe, "10.0");
 tol = [ "1e-6"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 aero_guidance_airframe = set_model_solver_parameters (aero_guidance_airframe, tol);
-aero_guidance_airframe = set_model_preload_fcn (aero_guidance_airframe, "aero_guid_dat");
+preload_fcn = ...
+   ["aero_guid_dat"];
+aero_guidance_airframe = set_model_preload_fcn (aero_guidance_airframe, preload_fcn);
 wks = ...
    [];
 aero_guidance_airframe = set_model_workspace (aero_guidance_airframe, wks);

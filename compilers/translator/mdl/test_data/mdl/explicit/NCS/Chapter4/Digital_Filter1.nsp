@@ -181,8 +181,14 @@ Digital_Filter1 = subsystem_0 ();
 Digital_Filter1 = set_model_final_simulation_time (Digital_Filter1, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "VariableStepDiscrete"; "auto" ];
 Digital_Filter1 = set_model_solver_parameters (Digital_Filter1, tol);
-Digital_Filter1 = set_model_stop_fcn (Digital_Filter1, "\n");
-Digital_Filter1 = set_model_preload_fcn (Digital_Filter1, "omega = logspace(-1,3.5);\nalpha = 0.9;\ndelta_t = 0.001;\n");
+stop_fcn = ...
+   [];
+Digital_Filter1 = set_model_stop_fcn (Digital_Filter1, stop_fcn);
+preload_fcn = ...
+   ["omega = logspace(-1, 3.5);";
+    "alpha = 0.9;";
+    "delta_t = 0.001;"];
+Digital_Filter1 = set_model_preload_fcn (Digital_Filter1, preload_fcn);
 wks = ...
    [];
 Digital_Filter1 = set_model_workspace (Digital_Filter1, wks);

@@ -80,7 +80,12 @@ quanser_linear_ss_model = subsystem_0 ();
 quanser_linear_ss_model = set_model_final_simulation_time (quanser_linear_ss_model, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode1"; "auto" ];
 quanser_linear_ss_model = set_model_solver_parameters (quanser_linear_ss_model, tol);
-quanser_linear_ss_model = set_model_preload_fcn (quanser_linear_ss_model, "setup_lab_heli_3d");
+preload_fcn = ...
+   ["setup_lab_heli_3d"];
+quanser_linear_ss_model = set_model_preload_fcn (quanser_linear_ss_model, preload_fcn);
+close_fcn = ...
+   ["rtwprivate(''ssgencode'', ''ModelCloseRequest'', ''Heli3D_sysid_012'')"];
+quanser_linear_ss_model = set_model_close_fcn (quanser_linear_ss_model, close_fcn);
 wks = ...
    [];
 quanser_linear_ss_model = set_model_workspace (quanser_linear_ss_model, wks);

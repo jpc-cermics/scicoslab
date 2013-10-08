@@ -661,7 +661,9 @@ sfcndemo_runtime = subsystem_0 ();
 sfcndemo_runtime = set_model_final_simulation_time (sfcndemo_runtime, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
 sfcndemo_runtime = set_model_solver_parameters (sfcndemo_runtime, tol);
-sfcndemo_runtime = set_model_preload_fcn (sfcndemo_runtime, "gainVal=5;gainVal2=int8(5);");
+preload_fcn = ...
+   ["gainVal = 5;gainVal2 = int8(5)"];
+sfcndemo_runtime = set_model_preload_fcn (sfcndemo_runtime, preload_fcn);
 wks = ...
    [];
 sfcndemo_runtime = set_model_workspace (sfcndemo_runtime, wks);

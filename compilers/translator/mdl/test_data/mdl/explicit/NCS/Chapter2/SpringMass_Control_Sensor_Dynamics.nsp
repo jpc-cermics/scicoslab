@@ -372,7 +372,12 @@ SpringMass_Control_Sensor_Dynamics = subsystem_0 ();
 SpringMass_Control_Sensor_Dynamics = set_model_final_simulation_time (SpringMass_Control_Sensor_Dynamics, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode45"; "0.1" ];
 SpringMass_Control_Sensor_Dynamics = set_model_solver_parameters (SpringMass_Control_Sensor_Dynamics, tol);
-SpringMass_Control_Sensor_Dynamics = set_model_preload_fcn (SpringMass_Control_Sensor_Dynamics, "K = 20;\nD = 2;\nM = 10;\nGain = 0;");
+preload_fcn = ...
+   ["K = 20;";
+    "D = 2;";
+    "M = 10;";
+    "Gain = 0"];
+SpringMass_Control_Sensor_Dynamics = set_model_preload_fcn (SpringMass_Control_Sensor_Dynamics, preload_fcn);
 wks = ...
    [];
 SpringMass_Control_Sensor_Dynamics = set_model_workspace (SpringMass_Control_Sensor_Dynamics, wks);

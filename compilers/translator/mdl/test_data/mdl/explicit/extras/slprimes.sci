@@ -1499,7 +1499,11 @@ slprimes = subsystem_0 ();
 slprimes = set_model_final_simulation_time (slprimes, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
 slprimes = set_model_solver_parameters (slprimes, tol);
-slprimes = set_model_stop_fcn (slprimes, "try, fprintf(''Simulation: sprime3\nPrime numbers from 2:%d : \n'',n);disp(p); end");
+stop_fcn = ...
+   ["try";
+    "  fprintf(''Simulation: sprime3\nPrime numbers from 2:%d : \n'', n);disp(p);";
+    "end"];
+slprimes = set_model_stop_fcn (slprimes, stop_fcn);
 wks = ...
    [];
 slprimes = set_model_workspace (slprimes, wks);

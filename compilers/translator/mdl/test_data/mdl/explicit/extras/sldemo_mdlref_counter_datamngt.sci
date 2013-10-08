@@ -486,7 +486,9 @@ sldemo_mdlref_counter_datamngt = subsystem_0 ();
 sldemo_mdlref_counter_datamngt = set_model_final_simulation_time (sldemo_mdlref_counter_datamngt, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_mdlref_counter_datamngt = set_model_solver_parameters (sldemo_mdlref_counter_datamngt, tol);
-sldemo_mdlref_counter_datamngt = set_model_preload_fcn (sldemo_mdlref_counter_datamngt, "sldemo_mdlref_counter_datamngt_types");
+preload_fcn = ...
+   ["sldemo_mdlref_counter_datamngt_types"];
+sldemo_mdlref_counter_datamngt = set_model_preload_fcn (sldemo_mdlref_counter_datamngt, preload_fcn);
 wks = ...
    ["sldemo_mdlref_counter_datamngt_wsdata"];
 sldemo_mdlref_counter_datamngt = set_model_workspace (sldemo_mdlref_counter_datamngt, wks);

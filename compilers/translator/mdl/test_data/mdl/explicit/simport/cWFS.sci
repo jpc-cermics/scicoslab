@@ -661,6 +661,9 @@ cWFS = subsystem_0 ();
 cWFS = set_model_final_simulation_time (cWFS, "10.0");
 tol = [ "1e-6"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 cWFS = set_model_solver_parameters (cWFS, tol);
+close_fcn = ...
+   ["slview(''closediagram'', bdroot)"];
+cWFS = set_model_close_fcn (cWFS, close_fcn);
 wks = ...
    [];
 cWFS = set_model_workspace (cWFS, wks);

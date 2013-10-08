@@ -954,8 +954,12 @@ sldemo_tc = subsystem_0 ();
 sldemo_tc = set_model_final_simulation_time (sldemo_tc, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode3"; "auto" ];
 sldemo_tc = set_model_solver_parameters (sldemo_tc, tol);
-sldemo_tc = set_model_start_fcn (sldemo_tc, "set_param(''sldemo_tc/Scope'',''Open'',''on'')");
-sldemo_tc = set_model_preload_fcn (sldemo_tc, "\n");
+start_fcn = ...
+   ["set_param(''sldemo_tc/Scope'', ''Open'', ''on'')"];
+sldemo_tc = set_model_start_fcn (sldemo_tc, start_fcn);
+preload_fcn = ...
+   [];
+sldemo_tc = set_model_preload_fcn (sldemo_tc, preload_fcn);
 wks = ...
    ["DataTag0"];
 sldemo_tc = set_model_workspace (sldemo_tc, wks);

@@ -4499,8 +4499,10 @@ Train_Simulation = subsystem_0 ();
 Train_Simulation = set_model_final_simulation_time (Train_Simulation, "500");
 tol = [ "1e-6"; "1e-3"; "auto"; "500"; "0"; "ode23t"; "auto" ];
 Train_Simulation = set_model_solver_parameters (Train_Simulation, tol);
-Train_Simulation = set_model_preload_fcn (Train_Simulation, "Train_Data");
-wks = ...
+preload_fcn = ...
+   ["Train_Data"];
+Train_Simulation = set_model_preload_fcn (Train_Simulation, preload_fcn);
+prelude = ...
    [" // Script file with all data needed to simulate a Train system";
     "num_of_people = 50; // Max number of people per car is ???";
     "cars = 10; // Max number of cars is 10";
@@ -4538,6 +4540,9 @@ wks = ...
     " // Supply Voltage and Resistance";
     "Esupply = 1050;";
     "Rsupply = .012"];
+Train_Simulation = set_model_prelude (Train_Simulation, prelude);
+wks = ...
+   [];
 Train_Simulation = set_model_workspace (Train_Simulation, wks);
 
 Train_Simulation = evaluate_model (Train_Simulation);

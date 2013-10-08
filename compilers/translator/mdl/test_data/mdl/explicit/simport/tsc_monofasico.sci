@@ -819,9 +819,15 @@ tsc_monofasico = subsystem_0 ();
 tsc_monofasico = set_model_final_simulation_time (tsc_monofasico, "0.3");
 tol = [ "1e-3"; "auto"; "auto"; "0.3"; "0"; "FixedStepDiscrete"; "5e-06" ];
 tsc_monofasico = set_model_solver_parameters (tsc_monofasico, tol);
-tsc_monofasico = set_model_start_fcn (tsc_monofasico, "Ts=1/60/1024;");
-tsc_monofasico = set_model_preload_fcn (tsc_monofasico, "Ts=1/60/1024;");
-tsc_monofasico = set_model_init_fcn (tsc_monofasico, "Ts=1/60/1024;");
+start_fcn = ...
+   ["Ts = 1 / 60 / 1024"];
+tsc_monofasico = set_model_start_fcn (tsc_monofasico, start_fcn);
+preload_fcn = ...
+   ["Ts = 1 / 60 / 1024"];
+tsc_monofasico = set_model_preload_fcn (tsc_monofasico, preload_fcn);
+init_fcn = ...
+   ["Ts = 1 / 60 / 1024"];
+tsc_monofasico = set_model_init_fcn (tsc_monofasico, init_fcn);
 wks = ...
    [];
 tsc_monofasico = set_model_workspace (tsc_monofasico, wks);

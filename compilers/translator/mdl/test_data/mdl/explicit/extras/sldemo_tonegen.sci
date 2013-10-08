@@ -434,8 +434,36 @@ sldemo_tonegen = subsystem_0 ();
 sldemo_tonegen = set_model_final_simulation_time (sldemo_tonegen, "30");
 tol = [ "auto"; "1e-3"; "auto"; "30"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_tonegen = set_model_solver_parameters (sldemo_tonegen, tol);
-sldemo_tonegen = set_model_stop_fcn (sldemo_tonegen, "if exist(''tonegenOut'')\n  tonegen_ploth = figure;\n  subplot(3,1,1), plot(tonegenOut.time, tonegenOut.signals(1).values); grid\n  title(''Difference between direct look-up and reference signal'');\n  subplot(3,1,2), plot(tonegenOut.time, tonegenOut.signals(2).values); grid\n  title(''Difference between interpolated look-up and reference signal'');\n  subplot(3,1,3), plot(tonegenOut.time, tonegenOut.signals(3).values); grid\n  title(''Difference between CORDIC sine and reference signal'');\nend\n");
-sldemo_tonegen = set_model_start_fcn (sldemo_tonegen, "if exist(''tonegen_ploth'')\n  if ishghandle(tonegen_ploth,''figure''), close(tonegen_ploth); end\n  clear tonegen_ploth\nend\n");
+stop_fcn = ...
+   ["if exist(''tonegenOut'')";
+    "  tonegen_ploth = figure;";
+    "  subplot(3, 1, 1),plot(tonegenOut.time, tonegenOut.signals(1).values);grid";
+    "  title(''Difference between direct look-up and reference signal'');";
+    "  subplot(3, 1, 2),plot(tonegenOut.time, tonegenOut.signals(2).values);grid";
+    "  title(''Difference between interpolated look-up and reference signal'');";
+    "  subplot(3, 1, 3),plot(tonegenOut.time, tonegenOut.signals(3).values);grid";
+    "  title(''Difference between CORDIC sine and reference signal'');";
+    "end"];
+sldemo_tonegen = set_model_stop_fcn (sldemo_tonegen, stop_fcn);
+start_fcn = ...
+   ["if exist(''tonegen_ploth'')";
+    "  if ishghandle(tonegen_ploth, ''figure''),";
+    "    close(tonegen_ploth);";
+    "  end";
+    "  clear(''tonegen_ploth'')";
+    "end"];
+sldemo_tonegen = set_model_start_fcn (sldemo_tonegen, start_fcn);
+close_fcn = ...
+   ["if exist(''tonegen_ploth'')";
+    "  if ishghandle(tonegen_ploth, ''figure''),";
+    "    close(tonegen_ploth);";
+    "  end";
+    "  clear(''tonegen_ploth'')";
+    "  if exist(''tonegenOut''),";
+    "    clear(''tonegenOut'');";
+    "  end";
+    "end"];
+sldemo_tonegen = set_model_close_fcn (sldemo_tonegen, close_fcn);
 wks = ...
    [];
 sldemo_tonegen = set_model_workspace (sldemo_tonegen, wks);

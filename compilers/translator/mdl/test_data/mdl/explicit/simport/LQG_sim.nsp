@@ -491,7 +491,9 @@ LQG_sim = subsystem_0 ();
 LQG_sim = set_model_final_simulation_time (LQG_sim, "40");
 tol = [ "auto"; "1e-3"; "auto"; "40"; "0"; "ode45"; "auto" ];
 LQG_sim = set_model_solver_parameters (LQG_sim, tol);
-LQG_sim = set_model_init_fcn (LQG_sim, "start_lqg");
+init_fcn = ...
+   ["start_lqg"];
+LQG_sim = set_model_init_fcn (LQG_sim, init_fcn);
 wks = ...
    [];
 LQG_sim = set_model_workspace (LQG_sim, wks);

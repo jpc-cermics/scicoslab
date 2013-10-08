@@ -338,7 +338,9 @@ Leaningtower = subsystem_0 ();
 Leaningtower = set_model_final_simulation_time (Leaningtower, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "0.2" ];
 Leaningtower = set_model_solver_parameters (Leaningtower, tol);
-Leaningtower = set_model_preload_fcn (Leaningtower, "g = 32.2");
+preload_fcn = ...
+   ["g = 32.2"];
+Leaningtower = set_model_preload_fcn (Leaningtower, preload_fcn);
 wks = ...
    [];
 Leaningtower = set_model_workspace (Leaningtower, wks);

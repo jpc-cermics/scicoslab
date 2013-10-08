@@ -816,7 +816,11 @@ maf = subsystem_0 ();
 maf = set_model_final_simulation_time (maf, "15000");
 tol = [ "auto"; "1e-3"; "auto"; "15000"; "0"; "FixedStepDiscrete"; "auto" ];
 maf = set_model_solver_parameters (maf, tol);
-maf = set_model_init_fcn (maf, "%% DSPBuilder Start\nalt_dspbuilder_update_model(bdroot)\n%% DSPBuilder End\n");
+init_fcn = ...
+   [" //% DSPBuilder Start";
+    "alt_dspbuilder_update_model(bdroot)";
+    " //% DSPBuilder End"];
+maf = set_model_init_fcn (maf, init_fcn);
 wks = ...
    [];
 maf = set_model_workspace (maf, wks);

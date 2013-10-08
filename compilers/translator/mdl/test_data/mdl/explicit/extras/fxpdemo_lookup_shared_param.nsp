@@ -388,7 +388,15 @@ fxpdemo_lookup_shared_param = subsystem_0 ();
 fxpdemo_lookup_shared_param = set_model_final_simulation_time (fxpdemo_lookup_shared_param, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 fxpdemo_lookup_shared_param = set_model_solver_parameters (fxpdemo_lookup_shared_param, tol);
-fxpdemo_lookup_shared_param = set_model_preload_fcn (fxpdemo_lookup_shared_param, "tabledata=Simulink.Parameter;\ntabledata.CoderInfo.StorageClass = ''ExportedGlobal'';\ntabledata.DataType=''fixdt(0,8,6)'';\ntabledata.Value=sin(linspace(0,pi,10));\n");
+preload_fcn = ...
+   ["tabledata = Simulink.Parameter;";
+    "tabledata.CoderInfo.StorageClass = ''ExportedGlobal'';";
+    "tabledata.DataType = ''fixdt(0,8,6)'';";
+    "tabledata.Value = sin(linspace(0, %pi, 10));"];
+fxpdemo_lookup_shared_param = set_model_preload_fcn (fxpdemo_lookup_shared_param, preload_fcn);
+close_fcn = ...
+   ["clear(''tabledata'')"];
+fxpdemo_lookup_shared_param = set_model_close_fcn (fxpdemo_lookup_shared_param, close_fcn);
 wks = ...
    [];
 fxpdemo_lookup_shared_param = set_model_workspace (fxpdemo_lookup_shared_param, wks);

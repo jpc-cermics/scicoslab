@@ -1918,9 +1918,39 @@ Stateflow_Heating_Controller = subsystem_0 ();
 Stateflow_Heating_Controller = set_model_final_simulation_time (Stateflow_Heating_Controller, "Tend");
 tol = [ "auto"; "1e-3"; "auto"; "Tend"; "0"; "ode45"; "60" ];
 Stateflow_Heating_Controller = set_model_solver_parameters (Stateflow_Heating_Controller, tol);
-Stateflow_Heating_Controller = set_model_start_fcn (Stateflow_Heating_Controller, "hGUI = Heating_Control_GUI;\n\n%  Set Pushbuttons and Enter to -1 for SF logic:\nblock_handle = ''Stateflow_Heating_Controller/User_Selections/11_PB_Gain'';\nset_gain = ''-1'';\nset_param(block_handle,''Gain'',set_gain);\nblock_handle = ''Stateflow_Heating_Controller/User_Selections/Enter_Gain'';\nset_param(block_handle,''Gain'',set_gain);\n\nh = guidata(hGUI);\nset(h.text13,''String'',''00'')\nset(h.text15,''String'',''00'')\nset(h.text11,''String'',''am'')");
-Stateflow_Heating_Controller = set_model_postload_fcn (Stateflow_Heating_Controller, "SFTwoRoomHouse\nhGUI = Heating_Control_GUI;\n\n%  Set Pushbuttons and Enter to -1 for SF logic:\nset_gain = ''-1'';\nblock_handle = ''Stateflow_Heating_Controller/User_Selections/11_PB_Gain'';\nset_param(block_handle,''Gain'',set_gain);\nblock_handle = ''Stateflow_Heating_Controller/User_Selections/Enter_Gain'';\nset_param(block_handle,''Gain'',set_gain);\n\nh = guidata(hGUI);\nset(h.text13,''String'',''00'')\nset(h.text15,''String'',''00'')\nset(h.text11,''String'',''am'')");
-Stateflow_Heating_Controller = set_model_preload_fcn (Stateflow_Heating_Controller, "\n");
+start_fcn = ...
+   ["hGUI = Heating_Control_GUI;";
+    " //  Set Pushbuttons and Enter to -1 for SF logic:";
+    "block_handle = ''Stateflow_Heating_Controller/User_Selections/11_PB_Gain'';";
+    "set_gain = ''-1'';";
+    "set_param(block_handle, ''Gain'', set_gain);";
+    "block_handle = ''Stateflow_Heating_Controller/User_Selections/Enter_Gain'';";
+    "set_param(block_handle, ''Gain'', set_gain);";
+    "h = guidata(hGUI);";
+    "set(h.text13, ''String'', ''00'')";
+    "set(h.text15, ''String'', ''00'')";
+    "set(h.text11, ''String'', ''am'')"];
+Stateflow_Heating_Controller = set_model_start_fcn (Stateflow_Heating_Controller, start_fcn);
+postload_fcn = ...
+   ["SFTwoRoomHouse";
+    "hGUI = Heating_Control_GUI;";
+    " //  Set Pushbuttons and Enter to -1 for SF logic:";
+    "set_gain = ''-1'';";
+    "block_handle = ''Stateflow_Heating_Controller/User_Selections/11_PB_Gain'';";
+    "set_param(block_handle, ''Gain'', set_gain);";
+    "block_handle = ''Stateflow_Heating_Controller/User_Selections/Enter_Gain'';";
+    "set_param(block_handle, ''Gain'', set_gain);";
+    "h = guidata(hGUI);";
+    "set(h.text13, ''String'', ''00'')";
+    "set(h.text15, ''String'', ''00'')";
+    "set(h.text11, ''String'', ''am'')"];
+Stateflow_Heating_Controller = set_model_postload_fcn (Stateflow_Heating_Controller, postload_fcn);
+preload_fcn = ...
+   [];
+Stateflow_Heating_Controller = set_model_preload_fcn (Stateflow_Heating_Controller, preload_fcn);
+close_fcn = ...
+   ["close(Heating_Control_GUI)"];
+Stateflow_Heating_Controller = set_model_close_fcn (Stateflow_Heating_Controller, close_fcn);
 wks = ...
    [];
 Stateflow_Heating_Controller = set_model_workspace (Stateflow_Heating_Controller, wks);

@@ -1667,10 +1667,29 @@ precision_testsp2 = subsystem_0 ();
 precision_testsp2 = set_model_final_simulation_time (precision_testsp2, "2");
 tol = [ "auto"; "1e-3"; "auto"; "2"; "0"; "VariableStepDiscrete"; "auto" ];
 precision_testsp2 = set_model_solver_parameters (precision_testsp2, tol);
-precision_testsp2 = set_model_stop_fcn (precision_testsp2, "; ");
-precision_testsp2 = set_model_start_fcn (precision_testsp2, "; ");
-precision_testsp2 = set_model_preload_fcn (precision_testsp2, "amplitudes = 1\nfreqs          = [  65.0   72.8   74.7  82.0   89.3  91.0   99.5   103.2 125.0 180.2 202.1  223.3  230.3 310.3  405.2]\nphases      = [-0.0000    0.0011   -0.0014   -0.0013    0.0006    0.0002    0.0037   -0.0006    0.0044    0.0030   -0.0039   -0.0034   -0.0011   -0.0004    0.0000]''\nsamp_time = 1e-4");
-precision_testsp2 = set_model_init_fcn (precision_testsp2, "; ");
+stop_fcn = ...
+   [];
+precision_testsp2 = set_model_stop_fcn (precision_testsp2, stop_fcn);
+start_fcn = ...
+   [];
+precision_testsp2 = set_model_start_fcn (precision_testsp2, start_fcn);
+presave_fcn = ...
+   [];
+precision_testsp2 = set_model_presave_fcn (precision_testsp2, presave_fcn);
+preload_fcn = ...
+   ["amplitudes = 1";
+    "freqs = [65.0,72.8,74.7,82.0,89.3,91.0,99.5,103.2,125.0,180.2,202.1,223.3, ...";
+    "        230.3,310.3,405.2]";
+    "phases = [-0.0000,0.0011,-0.0014,-0.0013,0.0006,0.0002,0.0037,-0.0006, ...";
+    "         0.0044,0.0030,-0.0039,-0.0034,-0.0011,-0.0004,0.0000]''";
+    "samp_time = 1e-4"];
+precision_testsp2 = set_model_preload_fcn (precision_testsp2, preload_fcn);
+close_fcn = ...
+   [];
+precision_testsp2 = set_model_close_fcn (precision_testsp2, close_fcn);
+init_fcn = ...
+   [];
+precision_testsp2 = set_model_init_fcn (precision_testsp2, init_fcn);
 wks = ...
    [];
 precision_testsp2 = set_model_workspace (precision_testsp2, wks);

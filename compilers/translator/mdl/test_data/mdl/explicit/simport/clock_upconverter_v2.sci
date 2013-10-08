@@ -512,7 +512,11 @@ clock_upconverter_v2 = subsystem_0 ();
 clock_upconverter_v2 = set_model_final_simulation_time (clock_upconverter_v2, "100 * T");
 tol = [ "auto"; "1e-3"; "auto"; "100 * T"; "0"; "ode45"; "auto" ];
 clock_upconverter_v2 = set_model_solver_parameters (clock_upconverter_v2, tol);
-clock_upconverter_v2 = set_model_preload_fcn (clock_upconverter_v2, "R=10;       T=1/R;\nf0=100;  fs=100*f0;\nTs=1/fs;");
+preload_fcn = ...
+   ["R = 10;T = 1 / R;";
+    "f0 = 100;fs = 100 * f0;";
+    "Ts = 1 / fs"];
+clock_upconverter_v2 = set_model_preload_fcn (clock_upconverter_v2, preload_fcn);
 wks = ...
    [];
 clock_upconverter_v2 = set_model_workspace (clock_upconverter_v2, wks);

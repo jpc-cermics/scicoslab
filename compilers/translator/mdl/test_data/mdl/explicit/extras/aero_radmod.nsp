@@ -1409,8 +1409,17 @@ aero_radmod = subsystem_0 ();
 aero_radmod = set_model_final_simulation_time (aero_radmod, "100");
 tol = [ "1e-6"; "1e-3"; "auto"; "100"; "0"; "ode5"; "0.1" ];
 aero_radmod = set_model_solver_parameters (aero_radmod, tol);
-aero_radmod = set_model_stop_fcn (aero_radmod, "aero_radplot;");
-aero_radmod = set_model_preload_fcn (aero_radmod, "aero_raddat;");
+stop_fcn = ...
+   ["aero_radplot"];
+aero_radmod = set_model_stop_fcn (aero_radmod, stop_fcn);
+preload_fcn = ...
+   ["aero_raddat"];
+aero_radmod = set_model_preload_fcn (aero_radmod, preload_fcn);
+close_fcn = ...
+   ["h = findobj(''type'', ''figure'');if ~isempty(h);";
+    "                                close(h);";
+    "                              end"];
+aero_radmod = set_model_close_fcn (aero_radmod, close_fcn);
 wks = ...
    [];
 aero_radmod = set_model_workspace (aero_radmod, wks);

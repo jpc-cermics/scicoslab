@@ -1398,7 +1398,9 @@ sldemo_mdlref_counter_bus = subsystem_0 ();
 sldemo_mdlref_counter_bus = set_model_final_simulation_time (sldemo_mdlref_counter_bus, "30.0");
 tol = [ "auto"; "1e-3"; "auto"; "30.0"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_mdlref_counter_bus = set_model_solver_parameters (sldemo_mdlref_counter_bus, tol);
-sldemo_mdlref_counter_bus = set_model_preload_fcn (sldemo_mdlref_counter_bus, "load sldemo_mdlref_counter_bus.mat");
+preload_fcn = ...
+   ["load(''sldemo_mdlref_counter_bus.mat'')"];
+sldemo_mdlref_counter_bus = set_model_preload_fcn (sldemo_mdlref_counter_bus, preload_fcn);
 wks = ...
    [];
 sldemo_mdlref_counter_bus = set_model_workspace (sldemo_mdlref_counter_bus, wks);

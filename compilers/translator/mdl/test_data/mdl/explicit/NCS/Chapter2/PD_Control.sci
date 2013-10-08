@@ -201,7 +201,19 @@ PD_Control = subsystem_0 ();
 PD_Control = set_model_final_simulation_time (PD_Control, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "ode45"; "0.1" ];
 PD_Control = set_model_solver_parameters (PD_Control, tol);
-PD_Control = set_model_preload_fcn (PD_Control, "% Model Parameters:\nm                = 10;\nKspring       = 1000;\ndamp          = 20;\nSamp_Time = 0.01;\n\n% State Space A Matrix Values:\na                  = Kspring/m;\nb                  = damp/m;\n\n% Gains:\nP = 1;\nD = 0.2;");
+preload_fcn = ...
+   [" // Model Parameters:";
+    "m = 10;";
+    "Kspring = 1000;";
+    "damp = 20;";
+    "Samp_Time = 0.01;";
+    " // State Space A Matrix Values:";
+    "a = Kspring / m;";
+    "b = damp / m;";
+    " // Gains:";
+    "P = 1;";
+    "D = 0.2"];
+PD_Control = set_model_preload_fcn (PD_Control, preload_fcn);
 wks = ...
    [];
 PD_Control = set_model_workspace (PD_Control, wks);

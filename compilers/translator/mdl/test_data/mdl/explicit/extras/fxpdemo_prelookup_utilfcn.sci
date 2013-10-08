@@ -321,7 +321,12 @@ fxpdemo_prelookup_utilfcn = subsystem_0 ();
 fxpdemo_prelookup_utilfcn = set_model_final_simulation_time (fxpdemo_prelookup_utilfcn, "0.01");
 tol = [ "auto"; "1e-3"; "auto"; "0.01"; "0"; "FixedStepDiscrete"; "auto" ];
 fxpdemo_prelookup_utilfcn = set_model_solver_parameters (fxpdemo_prelookup_utilfcn, tol);
-fxpdemo_prelookup_utilfcn = set_model_preload_fcn (fxpdemo_prelookup_utilfcn, "tabledata=Simulink.Parameter;\ntabledata.CoderInfo.StorageClass = ''ExportedGlobal'';\ntabledata.DataType=''fixdt(0,8,6)'';\ntabledata.Value=sin(linspace(0,pi,10));\n");
+preload_fcn = ...
+   ["tabledata = Simulink.Parameter;";
+    "tabledata.CoderInfo.StorageClass = ''ExportedGlobal'';";
+    "tabledata.DataType = ''fixdt(0,8,6)'';";
+    "tabledata.Value = sin(linspace(0, %pi, 10));"];
+fxpdemo_prelookup_utilfcn = set_model_preload_fcn (fxpdemo_prelookup_utilfcn, preload_fcn);
 wks = ...
    [];
 fxpdemo_prelookup_utilfcn = set_model_workspace (fxpdemo_prelookup_utilfcn, wks);

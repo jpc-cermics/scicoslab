@@ -5437,7 +5437,12 @@ IMU_dsPIC_30f4012_AlphaBetaFilter_20Mips = subsystem_0 ();
 IMU_dsPIC_30f4012_AlphaBetaFilter_20Mips = set_model_final_simulation_time (IMU_dsPIC_30f4012_AlphaBetaFilter_20Mips, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
 IMU_dsPIC_30f4012_AlphaBetaFilter_20Mips = set_model_solver_parameters (IMU_dsPIC_30f4012_AlphaBetaFilter_20Mips, tol);
-IMU_dsPIC_30f4012_AlphaBetaFilter_20Mips = set_model_preload_fcn (IMU_dsPIC_30f4012_AlphaBetaFilter_20Mips, "Script_Kalman");
+preload_fcn = ...
+   ["Script_Kalman"];
+IMU_dsPIC_30f4012_AlphaBetaFilter_20Mips = set_model_preload_fcn (IMU_dsPIC_30f4012_AlphaBetaFilter_20Mips, preload_fcn);
+close_fcn = ...
+   ["rtwprivate(''ssgencode'', ''ModelCloseRequest'', ''Autopilote_30f4012'')"];
+IMU_dsPIC_30f4012_AlphaBetaFilter_20Mips = set_model_close_fcn (IMU_dsPIC_30f4012_AlphaBetaFilter_20Mips, close_fcn);
 wks = ...
    [];
 IMU_dsPIC_30f4012_AlphaBetaFilter_20Mips = set_model_workspace (IMU_dsPIC_30f4012_AlphaBetaFilter_20Mips, wks);

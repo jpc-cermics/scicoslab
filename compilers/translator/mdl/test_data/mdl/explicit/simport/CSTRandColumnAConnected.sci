@@ -2279,7 +2279,9 @@ CSTRandColumnAConnected = subsystem_0 ();
 CSTRandColumnAConnected = set_model_final_simulation_time (CSTRandColumnAConnected, "2000");
 tol = [ "auto"; "1e-9"; "auto"; "2000"; "0"; "ode15s"; "1" ];
 CSTRandColumnAConnected = set_model_solver_parameters (CSTRandColumnAConnected, tol);
-CSTRandColumnAConnected = set_model_init_fcn (CSTRandColumnAConnected, "parameters");
+init_fcn = ...
+   ["parameters"];
+CSTRandColumnAConnected = set_model_init_fcn (CSTRandColumnAConnected, init_fcn);
 wks = ...
    [];
 CSTRandColumnAConnected = set_model_workspace (CSTRandColumnAConnected, wks);

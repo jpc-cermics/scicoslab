@@ -6228,8 +6228,17 @@ aero_guidance = subsystem_0 ();
 aero_guidance = set_model_final_simulation_time (aero_guidance, "20");
 tol = [ "1e-6"; "1e-3"; "auto"; "20"; "0"; "ode45"; "auto" ];
 aero_guidance = set_model_solver_parameters (aero_guidance, tol);
-aero_guidance = set_model_stop_fcn (aero_guidance, "aero_guid_plot");
-aero_guidance = set_model_preload_fcn (aero_guidance, "aero_guid_dat");
+stop_fcn = ...
+   ["aero_guid_plot"];
+aero_guidance = set_model_stop_fcn (aero_guidance, stop_fcn);
+preload_fcn = ...
+   ["aero_guid_dat"];
+aero_guidance = set_model_preload_fcn (aero_guidance, preload_fcn);
+close_fcn = ...
+   ["h = findobj(''type'', ''figure'');if ~isempty(h);";
+    "                                close(h);";
+    "                              end"];
+aero_guidance = set_model_close_fcn (aero_guidance, close_fcn);
 wks = ...
    [];
 aero_guidance = set_model_workspace (aero_guidance, wks);

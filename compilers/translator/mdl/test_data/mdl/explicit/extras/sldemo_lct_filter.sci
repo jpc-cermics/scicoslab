@@ -633,7 +633,9 @@ sldemo_lct_filter = subsystem_0 ();
 sldemo_lct_filter = set_model_final_simulation_time (sldemo_lct_filter, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "FixedStepDiscrete"; "auto" ];
 sldemo_lct_filter = set_model_solver_parameters (sldemo_lct_filter, tol);
-sldemo_lct_filter = set_model_preload_fcn (sldemo_lct_filter, "FilterGain = single(0.7);");
+preload_fcn = ...
+   ["FilterGain = single(0.7)"];
+sldemo_lct_filter = set_model_preload_fcn (sldemo_lct_filter, preload_fcn);
 wks = ...
    [];
 sldemo_lct_filter = set_model_workspace (sldemo_lct_filter, wks);

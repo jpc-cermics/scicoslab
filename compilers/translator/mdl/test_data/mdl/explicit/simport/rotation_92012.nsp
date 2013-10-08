@@ -44565,6 +44565,9 @@ rotation_92012 = subsystem_0 ();
 rotation_92012 = set_model_final_simulation_time (rotation_92012, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode4"; "auto" ];
 rotation_92012 = set_model_solver_parameters (rotation_92012, tol);
+close_fcn = ...
+   ["rtwprivate(''ssgencode'', ''ModelCloseRequest'', ''b2lab2d'')"];
+rotation_92012 = set_model_close_fcn (rotation_92012, close_fcn);
 wks = ...
    [];
 rotation_92012 = set_model_workspace (rotation_92012, wks);

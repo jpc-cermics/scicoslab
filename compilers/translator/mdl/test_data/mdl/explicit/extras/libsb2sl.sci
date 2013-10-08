@@ -18685,7 +18685,9 @@ libsb2sl = subsystem_0 ();
 libsb2sl = set_model_final_simulation_time (libsb2sl, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
 libsb2sl = set_model_solver_parameters (libsb2sl, tol);
-libsb2sl = set_model_postload_fcn (libsb2sl, "setsysloc libsb2sl");
+postload_fcn = ...
+   ["setsysloc(''libsb2sl'')"];
+libsb2sl = set_model_postload_fcn (libsb2sl, postload_fcn);
 wks = ...
    [];
 libsb2sl = set_model_workspace (libsb2sl, wks);

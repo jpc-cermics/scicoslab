@@ -722,7 +722,9 @@ sldemo_flipflop = subsystem_0 ();
 sldemo_flipflop = set_model_final_simulation_time (sldemo_flipflop, "100");
 tol = [ "1e-6"; "1e-3"; "auto"; "100"; "0"; "VariableStepDiscrete"; "auto" ];
 sldemo_flipflop = set_model_solver_parameters (sldemo_flipflop, tol);
-sldemo_flipflop = set_model_start_fcn (sldemo_flipflop, "set_param(''sldemo_flipflop/Display/Scope'',''Open'',''on'');");
+start_fcn = ...
+   ["set_param(''sldemo_flipflop/Display/Scope'', ''Open'', ''on'')"];
+sldemo_flipflop = set_model_start_fcn (sldemo_flipflop, start_fcn);
 wks = ...
    [];
 sldemo_flipflop = set_model_workspace (sldemo_flipflop, wks);
