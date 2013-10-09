@@ -599,7 +599,7 @@ rule token = parse
        )
    }
 
-| newline
+| ( newline | newline semicolumn+)
     {
         incr_lines lexbuf (Lexing.lexeme lexbuf);
         if debug then  prerr_endline "a newline=[]";
@@ -947,6 +947,7 @@ and split_wcmdl str_list = parse
       lexbuf.Lexing.lex_start_pos <-
         string_istart - lexbuf.Lexing.lex_abs_pos;
       let str = get_stored_string() in
+      if debug then prerr_endline (Printf.sprintf  "string_in_split1={%s}" str);
       split_wcmdl ( DQ(str) :: str_list) lexbuf;
     }
 
@@ -960,7 +961,7 @@ and split_wcmdl str_list = parse
      lexbuf.Lexing.lex_start_pos <-
        string_istart - lexbuf.Lexing.lex_abs_pos;
      let str = get_stored_string() in
-     if debug then prerr_endline (Printf.sprintf  "string={%s}" str);
+     if debug then prerr_endline (Printf.sprintf  "string_in_split2={%s}" str);
      split_wcmdl ( SQ(str) :: str_list) lexbuf;
    }
   | blank+ ([^ '\'' '\"'] as c)
@@ -974,13 +975,16 @@ and split_wcmdl str_list = parse
      lexbuf.Lexing.lex_start_pos <-
        string_istart - lexbuf.Lexing.lex_abs_pos;
      let str = get_stored_string() in
-     if debug then prerr_endline (Printf.sprintf  "string={%s}" str);
-     split_wcmdl ( SQ(str) :: str_list) lexbuf;
+     if debug then prerr_endline (Printf.sprintf  "string_in_split3={%s}" str);
+     if c != ' ' then 
+       split_wcmdl ( SQ(str) :: str_list) lexbuf
+     else
+       split_wcmdl str_list lexbuf;
     }
 
   | _ as c
     {
-     if debug then prerr_endline (Printf.sprintf  "lost={%c}" c);
+     if debug then prerr_endline (Printf.sprintf  "lost_in_split={%c}" c);
      split_wcmdl str_list lexbuf
     }
   | eof { str_list }
