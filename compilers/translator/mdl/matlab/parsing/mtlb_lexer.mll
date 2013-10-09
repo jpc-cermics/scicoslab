@@ -599,7 +599,7 @@ rule token = parse
        )
    }
 
-| ( newline | newline semicolumn+)
+| ( newline | newline semicolumn+ blanks )
     {
         incr_lines lexbuf (Lexing.lexeme lexbuf);
         if debug then  prerr_endline "a newline=[]";
