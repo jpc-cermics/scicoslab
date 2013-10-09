@@ -99,13 +99,13 @@ CAML_DOC_LATEX_FLAGS=-latex -d doc -v
 HTMLC_CONF_INCLUDES=
 # where is the configuration file for Htmlc.
 #HTMLC_CONF_ENV=-env $(SRC_ROOT_DIR)/Data/config.ml
-HTMLC_CONF_ENV=
+HTMLC_CONF_ENV=-env $(CONFIG_DIR)/simport.env
 
 # Basic compilation tools
 HTMLC_CONF=$(HTMLC_CONF_INCLUDES) $(HTMLC_CONF_ENV)
 
 # Additional flags to set in Makefiles
-HTMLC_FLAGS=-lang en
+HTMLC_FLAGS=-lang en -honor_line_continuation true
 
 HTMLC=htmlc $(HTMLC_FLAGS) $(HTMLC_CONF)
 
