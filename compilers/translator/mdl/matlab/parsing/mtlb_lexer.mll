@@ -292,8 +292,8 @@ let split_wcmd str f =
 (* start of lexer rules *)
 
 let blank = [ ' ' '\t' ]
-let eol_char = ('\n' | ('\r' '\n'))
-let not_eol_char = ([^ '\n' '\r' ] | ('\r' [^ '\n' ]))
+let eol_char = ('\n' | ('\r' '\n') | '\r')
+let not_eol_char = [^ '\n' '\r' ]
 let newline = blank* eol_char ( blank | eol_char ) *
 
 (* matlab line continuation *)
