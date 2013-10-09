@@ -1,0 +1,184 @@
+.\"                                      Hey, EMACS: -*- nroff -*-
+.\" First parameter, NAME, should be all caps
+.\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
+.\" other parameters are allowed: see man(7), man(1)
+.TH SIMPORT 1 "$the_short_local_date"
+.\" Please adjust this date whenever revising the manpage.
+.\"
+.\" Some roff macros, for reference:
+.\" .nh        disable hyphenation
+.\" .hy        enable hyphenation
+.\" .ad l      left justify
+.\" .ad b      justify to both left and right margins
+.\" .nf        disable filling
+.\" .fi        enable filling
+.\" .br        insert line break
+.\" .sp <n>    insert n+1 empty lines
+.\" for manpage-specific macros, see man(7)
+.SH NAME
+.B simport
+\-\- a translator from Simulink models to Scicos models
+.UR http://simport.inria.fr/
+(http://simport.inria.fr/).
+
+.SH VERSION
+Simport version $simport_version
+.SH SYNOPSIS
+.B simport
+.RI [ options ]\ [ source\ file ]
+.SH DESCRIPTION
+The
+.B simport
+is a Simulink model translator for Scicos. It parses a ".mdl"
+file and produces a source file to build a Scicos model corresponding
+to the original simulink model.
+.B simport
+is also a translator for Matlab source files: it generates various target
+language source files that implement the original matlab file.
+.P
+In addition to simple Simulink models,
+.B simport
+offers the generation of models that need an additional matlab source
+file defining various constants used in the MDL file description of the model.
+
+.SH OPTIONS
+The following command-line options are recognized by
+.B simport
+:
+.TP
+.B \-c
+Generate a module for the input file argument.
+.TP
+.B \-d
+Fire debugging mode.
+.TP
+.B \-help | \-\-help
+Display the list of options.
+.TP
+.BI \-I\ <dir>
+Add directory <dir> to the search path.
+.TP
+.BI \-o\ <file>
+Output generated file to the file name argument.
+.TP
+.BI \-target-language or \-tl <lang>
+fix the target language to <lang>; for instance, when translating Simulink models,
+<lang> could be nsp or scicoslab. Known target languages are
+.TS
+tab (@);
+l l.
+.IR nsp
+@ stands for the Nsp language,
+.IR scicoslab
+@ stands for the ScicosLab language,
+.IR hypermath
+@ stands for the HyperMath language,
+.IR octave
+@ stands for the Octave language,
+.IR e-scicos
+@ stands for the Scicos embedded C-like expression language,
+.IR e-simulink
+@ stands for the Simulink embedded C-like expression language,
+.IR matlab
+@ stands for the Matlab language,
+.IR mtlb
+@ stands for the source language for the Matlab translator.
+.TE
+.TP
+.BI \-tr or \-translator\ <trans>
+Use translator <trans> to translate the file argument.
+Available translators are:
+.TS
+tab (@);
+l l.
+.IR mdl
+@ translate simulink models to scicos,
+.IR mtlb
+@ translate MatLab programs to NSP, ScicosLab, etc
+(according to target language),
+.IR sime
+@ translate Simulink embedded C-like expressions to NSP, ScicosLab, etc
+(according to target language).
+.TE
+Default <translator> is mdl.
+.TP
+.IR \-ccf
+set the MatLab companion source file name.
+.TP
+.IR \-ocf
+set he Matlab companion translated file name.
+.TP
+.IR \-v
+set the verbose mode
+.TP
+.IR \-nw or \-no-warnings
+set the no warnings mode.
+.TP
+.IR \-where :
+   print absolute directory of simport library.
+.TP
+.IR \-which :
+   print absolute directory of simport executable.
+
+ (default <lang> is nsp).
+
+.TP
+.B \-version
+Print the
+.B simport
+version string.
+.TP
+.B \-\-verbose
+Be verbose.
+.TP
+.B \-\-version
+Print
+.B simport
+long version string.
+
+  -version : print the version of simport
+  -interface-version :
+   print the version of model interfaces compatible with
+   this version of simport
+
+.SH EXAMPLES
+.TP
+.BI simport\ model.mdl
+convert model.mdl to scicos for the default scicos host language (nsp).
+.TP
+.BI simport\ \-tl\ scicoslab\ model.mdl
+convert model.mdl to scicos for the scicoslab host language.
+.TP
+.BI simport\ \-ccf\ companion.m\ model.mdl
+convert model.mdl to scicos embedding the companion file in the destination file.
+(The companion file is translated to the specified scicos host language.)
+.TP
+.BI simport\ \-tl\ nsp\ script.m
+convert Matlab file script.m to Nsp.
+.TP
+.BI simport\ \-I\model_folder\ model.mdl
+search for file model.mdl in the current directory then in the model_folder
+directory, then convert it as usual.
+
+.SH NOTES
+.P
+.B simport
+only supports explicit models.
+
+.SH COPYRIGHT
+This program is distributed under the artistic license found in the
+LICENSE file in the root directory of the distribution.
+.SH SEE ALSO
+The
+.B simport
+user's manual (http://moca.inria.fr/eng.htm)
+(French version at http://moca.inria.fr/fra.htm).
+.SH AUTHORS
+Pierre Weis <Pierre.Weis@inria.fr>,
+.P
+This manual page was written by Pierre Weis
+.B simport
+version $simport_version.
+.P
+Institut National de Recherche en Informatique et en Automatique
+($(software_first_year)-$(this_year))
