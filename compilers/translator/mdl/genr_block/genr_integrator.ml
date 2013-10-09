@@ -28,11 +28,11 @@ let scicos_block_type =
   Genr_utilities.scicos_block_type_for mdl_block_type
 ;;
 
-let genr block_id desc =
+let genr block_id genr_info =
 
-  let external_reset = get_value_string desc "ExternalReset"
+  let external_reset = get_value_string genr_info "ExternalReset"
   and initial_condition_source =
-    get_value_string desc "InitialConditionSource" in
+    get_value_string genr_info "InitialConditionSource" in
 
   match external_reset, initial_condition_source with
   | "none", "internal" ->
@@ -42,7 +42,7 @@ let genr block_id desc =
         Scicos_arg "satur", Simulink_arg_bool "LimitOutput";
         Scicos_arg "maxp", Simulink_arg "UpperSaturationLimit";
         Scicos_arg "lowp", Simulink_arg "LowerSaturationLimit"; ]
-      [] block_id desc
+      [] block_id genr_info
 
   | "none", "external" ->
     let in_port1_name = "in1"
@@ -69,7 +69,7 @@ let genr block_id desc =
             Scicos_arg "maxp", Simulink_arg "UpperSaturationLimit";
             Scicos_arg "lowp", Simulink_arg "LowerSaturationLimit";
            ]
-           [] blk0 desc)
+           [] blk0 genr_info)
         nports
         (1, 0) in
 
@@ -82,7 +82,7 @@ let genr block_id desc =
             Scicos_arg "tt", Scicos_value (Ss "0");
            ]
 
-           [] blk0 desc)
+           [] blk0 genr_info)
         nports
         (1, 1) in
 
@@ -109,13 +109,13 @@ let genr block_id desc =
       (Printf.sprintf
          "Integrator Simulink block translation: \
           %S configuration is not yet implemented" s);
-    Genr_not_yet_translated.genr block_id desc
+    Genr_not_yet_translated.genr block_id genr_info
   | s, _ ->
     Say.warning
       (Printf.sprintf
          "Integrator Simulink block translation: \
           unknown configuration %S" s);
-    Genr_not_yet_translated.genr block_id desc
+    Genr_not_yet_translated.genr block_id genr_info
 ;;
 
 add_translator mdl_block_type genr

@@ -27,7 +27,7 @@ let mdl_block_type =
 
 let scicos_block_type = scicos_block_type_for mdl_block_type;;
 
-let genr block_id desc =
+let genr block_id genr_info =
 
   let in_name = "in"
   and absi_name = "abs_value"
@@ -47,7 +47,7 @@ let genr block_id desc =
          [
            Scicos_arg "zcr", Scicos_value zcr;
          ]
-         [] blk0 desc)
+         [] blk0 genr_info)
       nports
       (1, 1) in
   let if_then_else =
@@ -60,7 +60,7 @@ let genr block_id desc =
            Scicos_arg "inh", Scicos_value (Ss "0");
            Scicos_arg "nmod", Scicos_value zcr;
          ]
-         [] blk0 desc)
+         [] blk0 genr_info)
       nports
       (2, 1) in
   let end_c =
@@ -71,7 +71,7 @@ let genr block_id desc =
          [
            Scicos_arg "tf", Scicos_value (Ss "0");
          ]
-         [] blk0 desc)
+         [] blk0 genr_info)
       nports
       (2, 0) in
 

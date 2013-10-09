@@ -30,13 +30,13 @@ let mdl_block_type2 =
   Mdl_basics_explicit_ast.Explicit_block_source_type "Dot Product"
 ;;
 
-let genr block_id desc =
+let genr block_id genr_info =
 
   (* let SaturateOnIntegerOverflow =
     // NOT SUPPORTED BECAUSE MATTRAN DOES NOT SUPPORT INTEGERS *)
 
-  let out_data_type = Genr_utilities.get_out_data_type_value desc
-  and sample_time = Genr_utilities.get_sample_time_value desc in
+  let out_data_type = Genr_utilities.get_out_data_type_value genr_info
+  and sample_time = Genr_utilities.get_sample_time_value genr_info in
 
   let get_dtype () =
      (* MATTRAN only supports real and complex *)
@@ -72,7 +72,7 @@ let genr block_id desc =
            Scicos_arg "rule", Scicos_value (Ss "1");
            Scicos_arg "np", Scicos_value (Ss "2");
          ]
-         [] blk0 desc)
+         [] blk0 genr_info)
       nports
       (3, 0) in
   let transpose =
@@ -84,7 +84,7 @@ let genr block_id desc =
            Scicos_arg "type", Scicos_value (get_dtype ());
            Scicos_arg "rule", Scicos_value (Ss "1");
          ]
-         [] blk0 desc)
+         [] blk0 genr_info)
       nports
       (2, 1) in
 

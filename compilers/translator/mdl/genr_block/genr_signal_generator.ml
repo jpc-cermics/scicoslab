@@ -29,9 +29,9 @@ let scicos_block_type =
   scicos_block_type_for mdl_block_type
 ;;
 
-let genr block_id desc =
+let genr block_id genr_info =
 
-  let get_value = Genr_utilities.get_value_string desc in
+  let get_value = Genr_utilities.get_value_string genr_info in
 
   let wave_form = get_value "WaveForm"
   and time_source = get_value "TimeSource"
@@ -80,12 +80,12 @@ let genr block_id desc =
        Say.warning
         (Printf.sprintf "Signal generator Simulink block translation: \
          Waveform %s not yet implemented" w);
-       Genr_not_yet_translated.genr block_id desc
+       Genr_not_yet_translated.genr block_id genr_info
     end
   | ts -> Say.warning
         (Printf.sprintf "Signal generator Simulink block translation: \
          Time source %s not yet implemented" ts);
-       Genr_not_yet_translated.genr block_id desc
+       Genr_not_yet_translated.genr block_id genr_info
 ;;
 
 add_translator mdl_block_type genr

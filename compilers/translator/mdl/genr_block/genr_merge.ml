@@ -27,16 +27,16 @@ let mdl_block_type =
 
 let scicos_block_type = scicos_block_type_for mdl_block_type;;
 
-let genr block_id desc =
+let genr block_id genr_info =
 
   let inputs =
-    Genr_utilities.get_value_string desc "Inputs"
+    Genr_utilities.get_value_string genr_info "Inputs"
   and initial_output =
-    Genr_utilities.get_value_string desc "InitialOutput"
+    Genr_utilities.get_value_string genr_info "InitialOutput"
   and allow_unequal_input_port_widths =
-    Genr_utilities.get_value_bool desc "AllowUnequalInputPortWidths"
+    Genr_utilities.get_value_bool genr_info "AllowUnequalInputPortWidths"
   and input_port_offsets =
-    Genr_utilities.get_value_string desc "InputPortOffsets" in
+    Genr_utilities.get_value_string genr_info "InputPortOffsets" in
 
   if initial_output <> "[]" then
   Say.warning (Printf.sprintf

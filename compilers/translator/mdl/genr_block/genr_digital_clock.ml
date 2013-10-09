@@ -24,11 +24,11 @@ let mdl_block_type =
 ;;
 let scicos_block_type = scicos_block_type_for mdl_block_type;;
 
-let genr block_id desc =
+let genr block_id genr_info =
 
-  let out_data_type = Genr_utilities.get_out_data_type_value desc
-  and sat = Genr_utilities.get_saturation_value desc
-  and sample_time = Genr_utilities.get_sample_time_value desc in
+  let out_data_type = Genr_utilities.get_out_data_type_value genr_info
+  and sat = Genr_utilities.get_saturation_value genr_info
+  and sample_time = Genr_utilities.get_sample_time_value genr_info in
 
   let out_port_name = "out"
   and time_f_name = "time_f"
