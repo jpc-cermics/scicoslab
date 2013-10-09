@@ -16,9 +16,12 @@
 
 (** The set of instructions to generate Scicos schemes for Nsp. *)
 
-module Code_to_this_host = Code_to_host.Make (Nsp_specific_transl);;
+module Code_to_this_host_language =
+  Code_to_host.Make (Nsp_specific_transl.Specific_transl)
+;;
 
-let print_translated_file = Code_to_this_host.print_translated_file;;
+let print_translated_file = Code_to_this_host_language.print_translated_file
+;;
 
 (*
  Local Variables:

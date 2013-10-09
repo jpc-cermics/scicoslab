@@ -18,60 +18,60 @@
 
 module type HOST_SPECIFIC_TRANSL = sig
 
-type host_code = string;;
+  type host_code = string;;
 
-val target_string : string -> string;;
+  val target_string : string -> string;;
 
-val print_binding_format :
-  (string ->
-   (Format.formatter -> Instructions.matlab_value -> unit) ->
-   Instructions.matlab_value -> unit, Format.formatter, unit)
-  format
-;;
+  val print_binding_format :
+    (string ->
+     (Format.formatter -> Instructions.matlab_value -> unit) ->
+     Instructions.matlab_value -> unit, Format.formatter, unit)
+    format
+  ;;
 
-val print_mask_binding :
-  (Format.formatter -> Instructions.matlab_value -> unit) ->
-  Format.formatter ->
-  Instructions.host_ident * Instructions.param_mask_value -> unit
-;;
+  val print_mask_binding :
+    (Format.formatter -> Instructions.matlab_value -> unit) ->
+    Format.formatter ->
+    Instructions.host_ident * Instructions.param_mask_value -> unit
+  ;;
 
-val evaluate_model_format :
-  ((Format.formatter -> Instructions.host_model_ident -> unit) ->
-   Instructions.host_model_ident ->
-   (Format.formatter -> Instructions.host_model_ident -> unit) ->
-   Instructions.host_model_ident -> unit, Format.formatter, unit)
-  format
-;;
+  val evaluate_model_format :
+    ((Format.formatter -> Instructions.host_model_ident -> unit) ->
+     Instructions.host_model_ident ->
+     (Format.formatter -> Instructions.host_model_ident -> unit) ->
+     Instructions.host_model_ident -> unit, Format.formatter, unit)
+    format
+  ;;
 
-val set_block_mask_format :
-  ((Format.formatter ->
-    (Instructions.host_ident * Instructions.param_mask_value) list -> unit) ->
-   (Instructions.host_ident * Instructions.param_mask_value) list -> unit,
-     Format.formatter, unit)
-  format
-;;
+  val set_block_mask_format :
+    ((Format.formatter ->
+      (Instructions.host_ident * Instructions.param_mask_value) list -> unit) ->
+     (Instructions.host_ident * Instructions.param_mask_value) list -> unit,
+       Format.formatter, unit)
+    format
+  ;;
 
-val set_block_parameters_format :
-  ((Format.formatter -> Instructions.scicos_block_parameters -> unit) ->
-   Instructions.scicos_block_parameters -> unit, Format.formatter, unit)
-  format
-;;
+  val set_block_parameters_format :
+    ((Format.formatter -> Instructions.scicos_block_parameters -> unit) ->
+     Instructions.scicos_block_parameters -> unit, Format.formatter, unit)
+    format
+  ;;
 
-val set_diagram_context_format :
-  ((Format.formatter -> Instructions.host_ident -> unit) ->
-   Instructions.host_ident ->
-   (Format.formatter -> Instructions.context -> unit) ->
-   Instructions.context -> unit, Format.formatter, unit)
-  format
-;;
+  val set_diagram_context_format :
+    ((Format.formatter -> Instructions.host_ident -> unit) ->
+     Instructions.host_ident ->
+     (Format.formatter -> Instructions.context -> unit) ->
+     Instructions.context -> unit, Format.formatter, unit)
+    format
+  ;;
 
-val host_prelude : host_code;;
+  val host_prelude : host_code;;
 
 end
 ;;
 
 module Make (Host_specific_transl : HOST_SPECIFIC_TRANSL) : sig
-    val print_translated_file : Format.formatter -> Instructions.code -> unit
+    val print_translated_file : Format.formatter -> Instructions.code -> unit;;
   end
 ;;
 
