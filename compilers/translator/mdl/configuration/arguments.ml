@@ -79,7 +79,7 @@ let parse_args () =
     \n   Available languages are:\
     \n   - nsp (to translate to the Nsp language),\
     \n   - scicoslab (to translate to the ScicosLab language),\
-    \n   - hml (to translate to HyperMath),\
+    \n   - hypermath (to translate to HyperMath),\
     \n   - octave (to translate to Octave),\
     \n   - e-scicos (to translate to Scicos embedded C-like expressions),\
     \n   - e-simulink (to translate Simulink embedded C-like expressions \
@@ -100,22 +100,26 @@ let parse_args () =
      ": set the MatLab companion source file");
     ("-ocf", Arg.String Configuration.set_companion_target_file,
      ": set the Matlab companion translated file");
+    ("-verbose", Arg.Unit Configuration.set_verbose,
+     ": set the verbose mode");
     ("-v", Arg.Unit Configuration.set_verbose,
      ": set the verbose mode");
+    ("-nw", Arg.Unit Configuration.set_no_warnings,
+     ": set the no warnings mode");
     ("-no-warnings", Arg.Unit Configuration.set_no_warnings,
      ": set the no warnings mode");
     ("-version", Arg.Unit print_version,
      ": print the version of simport");
     ("-interface-version", Arg.Unit print_interface_version,
      ":\
-   \n   print the version of model interfaces compatible with\
-   \n   this version of simport");
+    \n   print the version of model interfaces compatible with\
+    \n   this version of simport");
     ("-where", Arg.Unit print_where,
      ":\
-   \n   print absolute directory of simport library.");
+    \n   print absolute directory of simport library.");
     ("-which", Arg.Unit print_which,
      ":\
-   \n   print absolute directory of simport executable.");
+    \n   print absolute directory of simport executable.");
   ]
   Configuration.set_source_file
   (get_usage ())

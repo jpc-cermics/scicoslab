@@ -28,7 +28,7 @@ let print_version v = Format.fprintf Format.std_formatter "%s" v;;
 let print_interface_version = print_version;;
 
 let mdl_translator_name = "simport";;
-let mdl_translator_version = "0.1.0";;
+let mdl_translator_version = "0.9.0";;
 let mdl_interface_version = "1.0.0";;
 
 let nsp_source_file_extension = Path.to_file_extension ".nsp"
@@ -69,7 +69,7 @@ let language_of_string = function
   | "octave" | "Octave" -> Octave
   | "matlab" | "Matlab" -> Matlab
   | "mtlb" | "Mtlb" -> Mtlb
-  | "hml" | "hypermath" | "Hypermath" -> Hypermath
+  | "hypermath" | "Hypermath" -> Hypermath
   | "e-scicos" | "embedded-scicos" | "E-Scicos" -> E_scicos
   | "e-simulink" | "embedded-simulink" | "E-Simulink" -> E_simulink
   | lang ->

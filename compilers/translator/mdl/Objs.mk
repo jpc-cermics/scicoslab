@@ -22,6 +22,7 @@
 # each make file that needs to link and build a Caml executable.
 # See below for a template of make file.
 
+CONFIG_DIR=$(MAIN_DIR)/config
 DERIVE_DIR=$(MAIN_DIR)/derive
 BASICS_DIR=$(MAIN_DIR)/basics
 CONFIGURATION_DIR=$(MAIN_DIR)/configuration
@@ -53,7 +54,7 @@ MDL_SUB_DIRS=\
  -I $(DRIVER_DIR)\
 
 MDL_CAML_INCLUDES=\
- -I $(DERIVE_DIR)\
+ -I $(DERIVE_DIR) \
  -I $(BASICS_DIR)\
  -I $(CONFIGURATION_DIR)\
  -I $(MATLAB_DIR)/parsing\
@@ -142,7 +143,11 @@ CONFIGURATION_CAML_FILES=\
  $(CONFIGURATION_BYT_OBJS:.cmo=.ml)\
 
 CONFIGURATION_CAML_GENERATED_FILES=\
+ $(CONFIGURATION_DIR)/configuration.ml\
  $(CONFIGURATION_DIR)/mdl_configuration_print.ml\
+
+$(CONFIGURATION_DIR)/configuration.ml:\
+ $(CONFIG_DIR)/simport.env\
 
 $(CONFIGURATION_DIR)/mdl_configuration_print.ml:\
  $(CONFIGURATION_DIR)/mdl_configuration.mli
