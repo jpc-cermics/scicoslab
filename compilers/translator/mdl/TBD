@@ -393,6 +393,39 @@ Here is an example.
         Name                        "Averaged Boost \nConverter"
         Location                [16,
 
+Here is an example with an initialization script
+./test_data/mdl/explicit/simport/UAV_SIL.mdl:
+----------------
+		    Object {
+		    $PropName		    "MaskObject"
+		    $ObjectID		    36
+		    $ClassName		    "Simulink.Mask"
+		    Description		    "Set the boolean Aero Model Selection flag to 1 to use the FASER aerodynamic\nmodel; otherwise,"
+		    " the Ultra Stick aero model will be used.\n\nThis is done in this block's Mask Initialization commands. Also set"
+		    " is the\naxes input for computing the forces and moments from the coefficients."
+		    Initialization	    "if aeromodel\n    set_param([bdroot '/Flight Test System/Aircraft/Nonlinear UAV Model/Forces"
+		    " and Moments/Aerodynamic Forces and Moments/Aero Model'],'BlockChoice','FASER')\n    set_param([bdroot '/Flight "
+		    "Test System/Aircraft/Nonlinear UAV Model/Forces and Moments/Aerodynamic Forces and Moments/Forces and Moments Ca"
+		    "lculation '],'inputAxes','Stability')\n    set_param([bdroot '/Flight Test System/Aircraft/Nonlinear UAV Model/F"
+		    "orces and Moments/Aerodynamic Forces and Moments/Forces and Moments Calculation '],'outputMomentAxes','Stability"
+		    "')\nelse\n    set_param([bdroot '/Flight Test System/Aircraft/Nonlinear UAV Model/Forces and Moments/Aerodynamic"
+		    " Forces and Moments/Aero Model'],'BlockChoice','Ultrastick')\n    set_param([bdroot '/Flight Test System/Aircraf"
+		    "t/Nonlinear UAV Model/Forces and Moments/Aerodynamic Forces and Moments/Forces and Moments Calculation '],'input"
+		    "Axes','Wind')\n    set_param([bdroot '/Flight Test System/Aircraft/Nonlinear UAV Model/Forces and Moments/Aerody"
+		    "namic Forces and Moments/Forces and Moments Calculation '],'outputMomentAxes','Wind')\nend"
+		    SelfModifiable	    "on"
+		    Object {
+		    $PropName		    "Parameters"
+		    $ObjectID		    37
+		    $ClassName		    "Simulink.MaskParameter"
+		    Type		    "edit"
+		    Name		    "aeromodel"
+		    Prompt		    "Aero Model Selection"
+		    Value		    "AC.Aero.use_FASER_aero"
+		    }
+		    }
+----------------
+
 ================
 
 ================
