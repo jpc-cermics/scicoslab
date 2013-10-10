@@ -1,4 +1,4 @@
-
+ 
 This file contains the next developments for Simulink import in three
 categories: new blocks to be added, enhancements and errors.
 
@@ -517,7 +517,18 @@ Are those two functions really existing?
 7) Matlab parser should correctly count lines.
 
 8) "Set_block_icon" is never used.
-
+In the old coding of Masks, block icon is coded in MaskDisplay. Example
+          ..................
+          MaskToolTipString	  "on"
+	  MaskInitialization	  "K=@1(:);"
+	  MaskDisplay		  "disp('B')"
+          ..................
+In new stype of coding, it is in Display:
+Object {
+	$PropName		"MaskObject"
+	$ObjectID		22
+	$ClassName		"Simulink.Mask"
+	Display			"image(imread('signals.bmp','bmp'))"
 
 
 100) Decide when the simport development ends!
