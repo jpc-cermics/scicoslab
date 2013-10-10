@@ -423,7 +423,6 @@ let get_mask_items mask_value_string mask_vars =
 ;;
 
 let get_mask_and_context is_field get_field =
-
   let get_string_field field =
     host_string_of_deep_value (get_field field).Binding.bound_value in
 
@@ -459,9 +458,9 @@ let get_mask_and_context is_field get_field =
 
   let params = get_mask_params mask_items in
 
-  let title =
+  let mask_description =
     get_with_default
-      "MaskDescription" "No title in mask" "?" in
+      "MaskDescription" "No description in mask" "?" in
 
   let substitute_arobas mask_variables script =
 
@@ -520,7 +519,7 @@ let get_mask_and_context is_field get_field =
        None) in
 
   {
-    mask_title = title;
+    mask_description = mask_description;
     mask_params =
       List.map
         (fun (var, _, mask_value) -> (var, mask_value))
@@ -706,8 +705,126 @@ let rec compile_blocks table system_location index system_funs blocks =
 
   loop index system_funs (list []) blocks
 
-and mask_super_block_object _block_id _super_scsm_id _blk_object code =
-  code
+and mask_super_block_object block_id super_scsm_id blk_object code =
+  match blk_object.Mdl_deep_ast.deep_object_propname with
+  | None -> code
+  | Some "MaskObject" ->
+
+    let find_deep_value_in_object_items ident =
+
+      let rec find_value = function
+      | [] -> None
+      | (Deep_object_type _
+        | Deep_object_name _
+        | Deep_object_vendor_binding _
+        | Deep_object_array _
+        | Deep_object_item _) :: items -> find_value items
+      | Deep_object_binding binding :: items ->
+        if binding.Binding.bound_ident = ident
+        then Some (binding.Binding.bound_value) else
+        find_value items in
+
+      find_value in
+
+    let script_value_option =
+      find_deep_value_in_object_items "Initialization"
+        blk_object.deep_object_items in
+
+    let mask_description_value_option =
+      find_deep_value_in_object_items "Description"
+        blk_object.deep_object_items in
+
+    let mask_display_value_option =
+      find_deep_value_in_object_items "Display"
+         blk_object.deep_object_items in
+
+(* FIXME *)
+
+    let find_mask_in_deep_array_items _deep_array_items =
+      failwith "Not yet implemented"
+    in
+
+    let find_mask_params_value_in_object_items ident =
+
+      let rec find_value = function
+      | [] -> None
+      | (Deep_object_type _
+        | Deep_object_name _
+        | Deep_object_vendor_binding _
+        | Deep_object_item _
+(* if deep_object_propname = Some "Parameters";
+   then only one name.prompt,value triple.
+    Name                    "aeromodel"
+    Prompt                  "Aero Model Selection"
+    Value                   "AC.Aero.use_FASER_aero"
+ *)
+        | Deep_object_binding _) :: items -> find_value items
+      | Deep_object_array {
+          deep_array_type = Array_type "Simulink.MaskParameter";
+          deep_array_propname = propname;
+          deep_array_bindings = deep_array_items;
+        } :: _items when propname = ident ->
+        find_mask_in_deep_array_items deep_array_items
+      | Deep_object_array {
+          deep_array_type =
+            (Struct | Cell | Handle | Array_type _);
+          deep_array_propname = _propname;
+          deep_array_bindings = _deep_array_items;
+        } :: items ->
+        find_value items in
+
+      find_value in
+
+   let mask_description =
+     match mask_description_value_option with
+     | Some descr -> host_string_of_deep_value descr
+     | None -> "?" in
+
+   let mask_params_value_option =
+     find_mask_params_value_in_object_items "Parameters"
+       blk_object.deep_object_items in
+
+   let mask_params =
+     match mask_params_value_option with
+     | None -> []
+     | Some mask_params -> mask_params in
+
+   let mask = {
+       mask_description = mask_description;
+       mask_params = mask_params;
+(*    (host_ident * param_mask_value) list *)
+    } in
+
+    let add_mask_display code =
+      match mask_display_value_option with
+      | None -> code
+      | Some mask_display_value ->
+        let mask_display =
+          host_string_of_deep_value mask_display_value in
+        Set_block_icon (block_id, mask_display) :: code in
+
+    let add_mask_script code =
+      match script_value_option with
+      | None ->
+        Say.debug (Printf.sprintf
+          "No script defined in mask for block %s"
+          (string_of_scicos_block_ident block_id));
+        code
+      | Some script_value ->
+        let script =
+          Mdl_basics_to_explicit_ast.string_of_deep_value
+             "invalid deep value for a script" script_value in
+        Say.debug (Printf.sprintf
+          "Script in mask %S added to context for block %s"
+          script
+          (string_of_scicos_block_ident block_id));
+        Set_diagram_context (super_scsm_id, Context_code script) ::
+        code in
+
+    Set_block_mask (block_id, mask) ::
+    add_mask_display (add_mask_script code)
+
+  | Some _ -> code
 
 and mask_super_block block_id super_scsm_id bindings code =
   let ebb = bindings.explicit_block_specific_binding_table in

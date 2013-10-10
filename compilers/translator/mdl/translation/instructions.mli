@@ -62,6 +62,9 @@ type scicos_block_parameters =
   (host_ident * matlab_value) Ulist1.t
 ;;
 
+type matlab_script = string
+;;
+
 type param_mask_value = {
    param_prompt : string;
    param_value : matlab_value;
@@ -69,13 +72,10 @@ type param_mask_value = {
 ;;
 
 type mask = {
-  mask_title : string;
+  mask_description : string;
   mask_params :
     (host_ident * param_mask_value) list;
 }
-;;
-
-type matlab_script = string
 ;;
 
 type context =

@@ -497,7 +497,7 @@ let rec print_instruction ppf = function
     Format.fprintf ppf "%a = set_block_mask (%a, params, %a)"
       print_target_block_ident block_id
       print_target_block_ident block_id
-      print_target_value (Ss mask.mask_title)
+      print_target_value (Ss mask.mask_description)
   | Set_block_nin (block_id, natural) ->
     Format.fprintf ppf "%a = set_block_nin (%a, %d)"
       print_target_block_ident block_id
