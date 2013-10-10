@@ -634,6 +634,9 @@ let deep_block_array_system blis =
   loop None None None [] blis
 ;;
 
+let deep_array arr = arr;;
+let deep_object obj = obj;;
+
 let deep_block_body_elements deep_system blis =
   match deep_block_array_system blis with
   | (ar_opt, sy_opt, obj_opt, blis) ->
@@ -646,19 +649,31 @@ let deep_block_body_elements deep_system blis =
       deep_block_bindings (deep_block_items blis) in
 
     match ar_opt, sy_opt, obj_opt with
-    | Some bl_array, Some bl_system, Some _
+    | Some bl_array, Some bl_system, Some bl_obj ->
+      Deep_block_array (deep_array bl_array) ::
+      Deep_block_system (deep_system bl_system) ::
+      Deep_block_object (deep_object bl_obj) ::
+      bl_bindings
     | Some bl_array, Some bl_system, None ->
-      Deep_block_array bl_array ::
+      Deep_block_array (deep_array bl_array) ::
       Deep_block_system (deep_system bl_system) ::
       bl_bindings
-    | Some bl_array, None, Some _
+    | Some bl_array, None, Some bl_obj ->
+      Deep_block_array (deep_array bl_array) ::
+      Deep_block_object (deep_object bl_obj) ::
+      bl_bindings
     | Some bl_array, None, None ->
-      Deep_block_array bl_array :: bl_bindings
-    | None, Some bl_system, Some _
+      Deep_block_array (deep_array bl_array) :: bl_bindings
+    | None, Some bl_system, Some bl_obj ->
+      Deep_block_system (deep_system bl_system) ::
+      Deep_block_object (deep_object bl_obj) ::
+      bl_bindings
     | None, Some bl_system, None ->
       Deep_block_system (deep_system bl_system) :: bl_bindings
-    | None, None, None
-    | None, None, Some _ -> bl_bindings
+    | None, None, Some bl_obj ->
+      Deep_block_object (deep_object bl_obj) ::
+      bl_bindings
+    | None, None, None -> bl_bindings
 ;;
 
 let deep_block_fields blis =

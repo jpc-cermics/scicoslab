@@ -510,6 +510,9 @@ let rec print_deep_block_body_element ppf = function
   | Mdl_deep_ast.Deep_block_array d ->
     Format.fprintf ppf "@[<1>%s@ " "Deep_block_array";
     print_deep_array_description ppf d; Format.fprintf ppf "%,@]"
+  | Mdl_deep_ast.Deep_block_object d ->
+    Format.fprintf ppf "@[<1>%s@ " "Deep_block_object";
+    print_deep_object_description ppf d; Format.fprintf ppf "%,@]"
   | Mdl_deep_ast.Deep_block_system d ->
     Format.fprintf ppf "@[<1>%s@ " "Deep_block_system";
     print_deep_system ppf d; Format.fprintf ppf "%,@]"
@@ -542,6 +545,9 @@ and print_deep_location ppf = function | d -> print_deep_position ppf d
 
 and print_deep_array_description ppf = function
   | m_a -> Mdl_ast_print.print_array_description ppf m_a
+
+and print_deep_object_description ppf = function
+  | m_o -> Mdl_ast_print.print_object_description ppf m_o
 
 and print_deep_lines ppf = function
   | d_l -> Lib_print.print_List print_deep_line ppf d_l

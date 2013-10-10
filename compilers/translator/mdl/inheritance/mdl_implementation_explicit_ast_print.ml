@@ -163,6 +163,7 @@ and print_explicit_block_body ppf = function
       Mdl_implementation_explicit_ast.explicit_block_bindings = e;
       Mdl_implementation_explicit_ast.explicit_block_array = e_o;
       Mdl_implementation_explicit_ast.explicit_block_system = e_o0;
+      Mdl_implementation_explicit_ast.explicit_block_object = e_o1;
     } ->
     Format.fprintf ppf "%,@[<1>{@,";
     Format.fprintf ppf "%,@[<1>explicit_block_bindings =@ ";
@@ -172,6 +173,9 @@ and print_explicit_block_body ppf = function
     Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>explicit_block_system =@ ";
     Lib_print.print_Option print_explicit_system ppf e_o0;
+    Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>explicit_block_object =@ ";
+    Lib_print.print_Option print_explicit_object ppf e_o1;
     Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@,}@]"
 
 and print_explicit_system ppf = function
@@ -200,6 +204,9 @@ and print_explicit_system ppf = function
 
 and print_explicit_array ppf = function
   | d -> print_deep_array_description ppf d
+
+and print_explicit_object ppf = function
+  | d -> print_deep_object_description ppf d
 
 and print_explicit_blocks ppf = function
   | e_l -> Lib_print.print_List print_explicit_block ppf e_l

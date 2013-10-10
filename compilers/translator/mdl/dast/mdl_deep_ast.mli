@@ -153,7 +153,6 @@ type deep_block_graphical_default =
   | Deep_block_rotation of deep_rotation
   | Deep_block_show_name of bool
   | Deep_block_zorder of deep_zorder
-(*  | Deep_block_treat_as_atomic_unit of bool option *)
   | Deep_block_ports of deep_ports
   | Deep_block_ports_description of deep_ports_description
   | Deep_block_font_and_color of deep_font_and_color
@@ -276,6 +275,7 @@ and deep_font_and_colors = deep_font_and_color list
 type deep_block_body_element =
   | Deep_block_bindings of deep_block_items
   | Deep_block_array of deep_array_description
+  | Deep_block_object of deep_object_description
   | Deep_block_system of deep_system
 
 and deep_system = {
@@ -290,6 +290,7 @@ and deep_system = {
 and deep_location = deep_position
 
 and deep_array_description = Mdl_ast.array_description
+and deep_object_description = Mdl_ast.object_description
 
 and deep_lines = deep_line list
 and deep_annotations = deep_annotation list

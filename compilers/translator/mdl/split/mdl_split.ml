@@ -96,6 +96,7 @@ let get_split_gen split_block_name n =
       explicit_block_bindings = split_block_bindings;
       explicit_block_array = None;
       explicit_block_system = None;
+      explicit_block_object = None;
   } in
 
   let split_block = {
@@ -430,6 +431,7 @@ let rec split_explicit_system body_kind = function
                   explicit_block_bindings = _explicit_block_bindings;
                   explicit_block_array = _explicit_array_opt;
                   explicit_block_system = Some sub_system;
+                  explicit_block_object = _explicit_object_opt;
                 } as explicit_block_reg_body;
                 explicit_block_reg_known = _known;
                 explicit_block_reg_treat_as_atomic_unit = _aau;

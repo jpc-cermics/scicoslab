@@ -105,6 +105,7 @@ and explicit_block_body = {
   explicit_block_bindings : explicit_block_bindings;
   explicit_block_array : explicit_array option;
   explicit_block_system : explicit_system option;
+  explicit_block_object : explicit_object option;
 }
 
 and explicit_system = {
@@ -118,6 +119,8 @@ and explicit_system = {
 
 and explicit_array = deep_array_description
 (** A synonym for Mdl_ast.array_description *)
+and explicit_object = deep_object_description
+(** A synonym for Mdl_ast.object_description *)
 
 and explicit_blocks = explicit_block list
 

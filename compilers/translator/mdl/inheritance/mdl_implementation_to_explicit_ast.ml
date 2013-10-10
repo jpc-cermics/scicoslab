@@ -779,6 +779,9 @@ let create_explicit_block_all_bindings
 let explicit_array array_description = array_description
 ;;
 
+let explicit_object object_description = object_description
+;;
+
 let explicit_line default_font deep_line_source deep_line =
 
   let explicit_line_body {
@@ -1039,37 +1042,44 @@ and explicit_block_body
 
   let deep_block_properties_option,
       explicit_array_option,
-      explicit_system_option =
+      explicit_system_option,
+      explicit_object_option =
 
-    let rec loop (dbdo, dado, dso as accu) = function
+    let rec loop (dbdo, dado, dso, doo as accu) = function
       | [] -> accu
       | body_element :: deep_block_body_elements ->
         let accu =
-          match dbdo, dado, dso, body_element with
-          | None, dado, dso, Deep_block_bindings deep_block_properties ->
-            Some deep_block_properties, dado, dso
-          | dbdo, None, dso, Deep_block_array deep_array_description ->
-            dbdo, Some (explicit_array deep_array_description), dso
-          | dbdo, dado, None, Deep_block_system deep_system ->
+          match dbdo, dado, dso, doo, body_element with
+          | None, dado, dso, doo, Deep_block_bindings deep_block_properties ->
+            Some deep_block_properties, dado, dso, doo
+          | dbdo, None, dso, doo, Deep_block_array deep_array_description ->
+            dbdo, Some (explicit_array deep_array_description), dso, doo
+          | dbdo, dado, None, doo, Deep_block_system deep_system ->
             let exp_system =
               explicit_system
                 explicit_interfaces deep_model_defaults deep_system in
-            dbdo, dado, Some exp_system
-          | _, _, _, Deep_block_bindings _ ->
+            dbdo, dado, Some exp_system, doo
+          | dbdo, dado, dso, None, Deep_block_object deep_object_description ->
+            dbdo, dado, dso, Some (explicit_object deep_object_description)
+          | _, _, _, _, Deep_block_bindings _ ->
             explicit_error
               (Printf.sprintf
                  "explicit_block_body: duplicated defaults body_element")
-          | _, _, _, Deep_block_array _ ->
+          | _, _, _, _, Deep_block_array _ ->
             explicit_error
               (Printf.sprintf
                  "explicit_block_body: duplicated array body_element")
-          | _, _, _, Deep_block_system _ ->
+          | _, _, _, _, Deep_block_system _ ->
             explicit_error
               (Printf.sprintf
-                 "explicit_block_body: duplicated system body_element") in
+                 "explicit_block_body: duplicated system body_element")
+          | _, _, _, _, Deep_block_object _ ->
+            explicit_error
+              (Printf.sprintf
+                 "explicit_block_body: duplicated object body_element") in
         loop accu deep_block_body_elements in
 
-    loop (None, None, None) deep_block_body_elements in
+    loop (None, None, None, None) deep_block_body_elements in
 
   let deep_block_properties =
     match deep_block_properties_option with
@@ -1086,6 +1096,7 @@ and explicit_block_body
     explicit_block_bindings = explicit_block_bindings;
     explicit_block_array = explicit_array_option;
     explicit_block_system = explicit_system_option;
+    explicit_block_object = explicit_object_option;
   }
 
 and explicit_system
