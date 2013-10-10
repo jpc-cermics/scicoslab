@@ -471,7 +471,8 @@ let get_mask_and_context is_field get_field =
            mask_variables) in
 
     let get_mask_variable i =
-      let var, _, _ = mask_variables.(i) in var in
+      let var, _, _ = mask_variables.(i) in
+      var in
 
     let ib = Scanf.Scanning.from_string script in
     let b = Buffer.create (6 * String.length script) in
@@ -522,8 +523,8 @@ let get_mask_and_context is_field get_field =
     mask_title = title;
     mask_params =
       List.map
-	(fun (var, _, mask_value) -> (var, mask_value))
-	params;
+        (fun (var, _, mask_value) -> (var, mask_value))
+        params;
   },
   script
 ;;
@@ -559,6 +560,7 @@ let rec compile_blocks table system_location index system_funs blocks =
               explicit_block_bindings = explicit_block_bindings;
               explicit_block_array = _explicit_array_opt;
               explicit_block_system = Some sub_system;
+              explicit_block_object = explicit_object_opt;
             } as _explicit_block_reg_body;
             explicit_block_reg_known = known;
             explicit_block_reg_treat_as_atomic_unit = treat_as_atomic_unit;
@@ -583,6 +585,16 @@ let rec compile_blocks table system_location index system_funs blocks =
           let temp_id = "tmp_diag" in
           let super_block_diagram_ident = Sdi temp_id in
 
+          let add_super_block_mask code =
+            match explicit_object_opt with
+            | None ->
+              mask_super_block
+                block_id super_block_diagram_ident explicit_block_bindings
+                code
+            | Some explicit_object ->
+              mask_super_block_object
+                block_id super_block_diagram_ident explicit_object code in
+
           let code_system =
             cons
               (Instantiate_super_block block_id)
@@ -591,11 +603,10 @@ let rec compile_blocks table system_location index system_funs blocks =
                  (list (
                     Set_function_call
                       (Si temp_id, sub_system_function_ident, []) ::
-                    mask_super_block block_id
-                      super_block_diagram_ident explicit_block_bindings
+                      add_super_block_mask (
                       (Fill_super_block
                          (block_id, super_block_diagram_ident) ::
-                         [ add_block table scsm_id block_id block_name; ]))
+                         [ add_block table scsm_id block_id block_name; ])))
                  )
               ) in
 
@@ -619,6 +630,7 @@ let rec compile_blocks table system_location index system_funs blocks =
               explicit_block_bindings = _explicit_block_bindings;
               explicit_block_array = _explicit_array_opt;
               explicit_block_system = Some _;
+              explicit_block_object = _explicit_object_opt;
             };
             explicit_block_ref_known = _known;
           } ->
@@ -636,6 +648,7 @@ let rec compile_blocks table system_location index system_funs blocks =
               explicit_block_bindings = explicit_block_bindings;
               explicit_block_array = _explicit_array_opt;
               explicit_block_system = None;
+              explicit_block_object = _explicit_object_opt;
             };
             explicit_block_reg_known = known;
             explicit_block_reg_treat_as_atomic_unit = _;
@@ -650,6 +663,7 @@ let rec compile_blocks table system_location index system_funs blocks =
               explicit_block_bindings = explicit_block_bindings;
               explicit_block_array = _explicit_array_opt;
               explicit_block_system = None;
+              explicit_block_object = _explicit_object_opt;
             };
             explicit_block_ref_known = known;
           } ->
@@ -692,13 +706,15 @@ let rec compile_blocks table system_location index system_funs blocks =
 
   loop index system_funs (list []) blocks
 
+and mask_super_block_object _block_id _super_scsm_id _blk_object code =
+  code
+
 and mask_super_block block_id super_scsm_id bindings code =
   let ebb = bindings.explicit_block_specific_binding_table in
   let is_field = Hashtbl.mem ebb in
   let find_field = Hashtbl.find ebb in
-  if not (is_field "MaskValueString")
-  then code
-  else
+
+  if not (is_field "MaskValueString") then code else
 
   let mask, script = get_mask_and_context is_field find_field in
 
