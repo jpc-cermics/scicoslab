@@ -27,6 +27,8 @@ let explicit_error s =
     Printf.sprintf "Inheritance: %s" s)
 ;;
 
+let natural_of_deep_value = Mdl_ast_to_deep_ast.natural_of_deep_value;;
+
 let bool_of_deep_value message = function
   | Deep_bool b -> b
   | Deep_string _
@@ -52,18 +54,6 @@ let string_of_deep_value message = function
 ;;
 
 let color_of_deep_value = string_of_deep_value "color";;
-
-let natural_of_deep_value message = function
-  | Deep_int s -> int_of_string s
-  | Deep_bool _(*bool*)
-  | Deep_float _(*string*)
-  | Deep_string _(*string*)
-  | Deep_ident _(*ident*)
-  | Deep_bindings _(*deep_bindings*)
-  | Deep_vector _(*deep_value_list*)
-  | Deep_matrix _(*deep_value_list*) ->
-    explicit_error (Printf.sprintf "Unknown natural for %s" message)
-;;
 
 let natural_list_of_deep_value message = function
   | Deep_vector deep_value_list ->

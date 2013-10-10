@@ -20,6 +20,10 @@
      values with associated so-called property lists.
 *)
 
+val natural_of_deep_value : string ->
+  Mdl_deep_ast.deep_value -> Mdl_basics.natural
+;;
+
 val deep_font : Mdl_basics.font -> Mdl_deep_ast.deep_font
 ;;
 

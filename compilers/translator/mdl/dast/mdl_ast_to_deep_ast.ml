@@ -45,6 +45,18 @@ let deep_ast_warning msg =
   )
 ;;
 
+let natural_of_deep_value message = function
+  | Deep_int s -> int_of_string s
+  | Deep_bool _(*bool*)
+  | Deep_float _(*string*)
+  | Deep_string _(*string*)
+  | Deep_ident _(*ident*)
+  | Deep_bindings _(*deep_bindings*)
+  | Deep_vector _(*deep_value_list*)
+  | Deep_matrix _(*deep_value_list*) ->
+    deep_ast_error (Printf.sprintf "Unknown natural for %s" message)
+;;
+
 let deep_points a =
   let deep_point v =
     let len = Array.length v in
@@ -634,8 +646,74 @@ let deep_block_array_system blis =
   loop None None None [] blis
 ;;
 
-let deep_array arr = arr;;
-let deep_object obj = obj;;
+let rec deep_array_description = function
+  | {
+      array_type = ty;
+      array_dimension = d;
+      array_bindings = array_items;
+      array_propname = prop_name;
+    } ->
+    let d =
+      natural_of_deep_value "array dimension is not a natural"
+      (deep_simple_model_value d) in
+    let array_items =
+      Array.of_list (List.map deep_array_item array_items) in
+    let l = Array.length array_items in
+    if d <> l then
+      deep_ast_error (Printf.sprintf
+        "wrong array length: %d items within array of length %d"
+        l d);
+    {
+      deep_array_type = ty;
+      deep_array_bindings = array_items;
+      deep_array_propname = prop_name;
+    }
+
+and deep_array_item = function
+  | Array_name array_name ->
+    Deep_array_name array_name
+  | Array_sub_array array_description ->
+    Deep_array_sub_array (deep_array_description array_description)
+  | Array_custom_property array_custom_property ->
+    Deep_array_custom_property array_custom_property
+  | Array_matstruct matstruct_items ->
+    Deep_array_matstruct matstruct_items
+  | Array_object object_description ->
+    Deep_array_object (deep_object_description object_description)
+  | Array_vendor_binding vendor_binding ->
+    Deep_array_vendor_binding vendor_binding
+  | Array_vendor_configset (vendor_name, vendor_items) ->
+    Deep_array_vendor_configset (vendor_name, vendor_items)
+  | Array_binding binding ->
+    Deep_array_binding (deep_binding binding)
+
+and deep_object_description = function
+  | {
+      object_id = object_id;
+      object_classname = class_name_option;
+      object_propname = prop_name_option;
+      object_items = object_items;
+    } ->
+    let deep_object_items = deep_object_items object_items in
+    {
+      deep_object_id = object_id;
+      deep_object_classname = class_name_option;
+      deep_object_propname = prop_name_option;
+      deep_object_items = deep_object_items;
+    }
+
+and deep_object_items items = List.map deep_object_item items
+and deep_object_item = function
+  | Object_type object_type -> Deep_object_type object_type
+  | Object_name object_name -> Deep_object_name object_name
+  | Object_vendor_binding vendor_item ->
+    Deep_object_vendor_binding vendor_item
+  | Object_array array_description ->
+    Deep_object_array (deep_array_description array_description)
+  | Object_item object_description ->
+    Deep_object_item (deep_object_description object_description)
+  | Object_binding binding -> Deep_object_binding (deep_binding binding)
+;;
 
 let deep_block_body_elements deep_system blis =
   match deep_block_array_system blis with
@@ -650,28 +728,28 @@ let deep_block_body_elements deep_system blis =
 
     match ar_opt, sy_opt, obj_opt with
     | Some bl_array, Some bl_system, Some bl_obj ->
-      Deep_block_array (deep_array bl_array) ::
+      Deep_block_array (deep_array_description bl_array) ::
       Deep_block_system (deep_system bl_system) ::
-      Deep_block_object (deep_object bl_obj) ::
+      Deep_block_object (deep_object_description bl_obj) ::
       bl_bindings
     | Some bl_array, Some bl_system, None ->
-      Deep_block_array (deep_array bl_array) ::
+      Deep_block_array (deep_array_description bl_array) ::
       Deep_block_system (deep_system bl_system) ::
       bl_bindings
     | Some bl_array, None, Some bl_obj ->
-      Deep_block_array (deep_array bl_array) ::
-      Deep_block_object (deep_object bl_obj) ::
+      Deep_block_array (deep_array_description bl_array) ::
+      Deep_block_object (deep_object_description bl_obj) ::
       bl_bindings
     | Some bl_array, None, None ->
-      Deep_block_array (deep_array bl_array) :: bl_bindings
+      Deep_block_array (deep_array_description bl_array) :: bl_bindings
     | None, Some bl_system, Some bl_obj ->
       Deep_block_system (deep_system bl_system) ::
-      Deep_block_object (deep_object bl_obj) ::
+      Deep_block_object (deep_object_description bl_obj) ::
       bl_bindings
     | None, Some bl_system, None ->
       Deep_block_system (deep_system bl_system) :: bl_bindings
     | None, None, Some bl_obj ->
-      Deep_block_object (deep_object bl_obj) ::
+      Deep_block_object (deep_object_description bl_obj) ::
       bl_bindings
     | None, None, None -> bl_bindings
 ;;

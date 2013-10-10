@@ -289,8 +289,37 @@ and deep_system = {
 
 and deep_location = deep_position
 
-and deep_array_description = Mdl_ast.array_description
-and deep_object_description = Mdl_ast.object_description
+and deep_array_description = {
+  deep_array_type : array_type;
+  deep_array_bindings : deep_array_items;
+  deep_array_propname : prop_name;
+}
+
+and deep_array_items = deep_array_item array
+and deep_array_item =
+  | Deep_array_name of array_name
+  | Deep_array_sub_array of deep_array_description
+  | Deep_array_custom_property of array_custom_property
+  | Deep_array_matstruct of matstruct_items
+  | Deep_array_object of deep_object_description
+  | Deep_array_vendor_binding of vendor_binding
+  | Deep_array_vendor_configset of vendor_name * vendor_items
+  | Deep_array_binding of deep_binding
+
+and deep_object_description = {
+  deep_object_id : object_id;
+  deep_object_classname : class_name option;
+  deep_object_propname : prop_name option;
+  deep_object_items : deep_object_items;
+}
+and deep_object_items = deep_object_item list
+and deep_object_item =
+  | Deep_object_type of object_type
+  | Deep_object_name of object_name
+  | Deep_object_vendor_binding of vendor_item
+  | Deep_object_array of deep_array_description
+  | Deep_object_item of deep_object_description
+  | Deep_object_binding of deep_binding
 
 and deep_lines = deep_line list
 and deep_annotations = deep_annotation list

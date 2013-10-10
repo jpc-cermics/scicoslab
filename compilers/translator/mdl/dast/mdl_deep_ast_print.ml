@@ -544,10 +544,93 @@ and print_deep_system ppf = function
 and print_deep_location ppf = function | d -> print_deep_position ppf d
 
 and print_deep_array_description ppf = function
-  | m_a -> Mdl_ast_print.print_array_description ppf m_a
+  | {
+      Mdl_deep_ast.deep_array_type = a;
+      Mdl_deep_ast.deep_array_bindings = d;
+      Mdl_deep_ast.deep_array_propname = p;
+    } ->
+    Format.fprintf ppf "%,@[<1>{@,";
+    Format.fprintf ppf "%,@[<1>deep_array_type =@ "; print_array_type ppf a;
+    Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>deep_array_bindings =@ ";
+    print_deep_array_items ppf d; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>deep_array_propname =@ ";
+    print_prop_name ppf p; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@,}@]"
+
+and print_deep_array_items ppf = function
+  | d_a -> Lib_print.print_Array print_deep_array_item ppf d_a
+
+and print_deep_array_item ppf = function
+  | Mdl_deep_ast.Deep_array_name a ->
+    Format.fprintf ppf "@[<1>%s@ " "Deep_array_name"; print_array_name ppf a;
+    Format.fprintf ppf "%,@]"
+  | Mdl_deep_ast.Deep_array_sub_array d ->
+    Format.fprintf ppf "@[<1>%s@ " "Deep_array_sub_array";
+    print_deep_array_description ppf d; Format.fprintf ppf "%,@]"
+  | Mdl_deep_ast.Deep_array_custom_property a ->
+    Format.fprintf ppf "@[<1>%s@ " "Deep_array_custom_property";
+    print_array_custom_property ppf a; Format.fprintf ppf "%,@]"
+  | Mdl_deep_ast.Deep_array_matstruct m ->
+    Format.fprintf ppf "@[<1>%s@ " "Deep_array_matstruct";
+    print_matstruct_items ppf m; Format.fprintf ppf "%,@]"
+  | Mdl_deep_ast.Deep_array_object d ->
+    Format.fprintf ppf "@[<1>%s@ " "Deep_array_object";
+    print_deep_object_description ppf d; Format.fprintf ppf "%,@]"
+  | Mdl_deep_ast.Deep_array_vendor_binding v ->
+    Format.fprintf ppf "@[<1>%s@ " "Deep_array_vendor_binding";
+    print_vendor_binding ppf v; Format.fprintf ppf "%,@]"
+  | Mdl_deep_ast.Deep_array_vendor_configset (v, v0) ->
+    Format.fprintf ppf "@[<1>%s@ " "Deep_array_vendor_configset";
+    Format.fprintf ppf "%,@[<1>(@,"; print_vendor_name ppf v;
+    Format.fprintf ppf "%,,@ "; print_vendor_items ppf v0;
+    Format.fprintf ppf "%,@,)@]"; Format.fprintf ppf "%,@]"
+  | Mdl_deep_ast.Deep_array_binding d ->
+    Format.fprintf ppf "@[<1>%s@ " "Deep_array_binding";
+    print_deep_binding ppf d; Format.fprintf ppf "%,@]"
 
 and print_deep_object_description ppf = function
-  | m_o -> Mdl_ast_print.print_object_description ppf m_o
+  | {
+      Mdl_deep_ast.deep_object_id = o;
+      Mdl_deep_ast.deep_object_classname = c_o;
+      Mdl_deep_ast.deep_object_propname = p_o;
+      Mdl_deep_ast.deep_object_items = d;
+    } ->
+    Format.fprintf ppf "%,@[<1>{@,";
+    Format.fprintf ppf "%,@[<1>deep_object_id =@ "; print_object_id ppf o;
+    Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>deep_object_classname =@ ";
+    Lib_print.print_Option print_class_name ppf c_o;
+    Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>deep_object_propname =@ ";
+    Lib_print.print_Option print_prop_name ppf p_o;
+    Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>deep_object_items =@ ";
+    print_deep_object_items ppf d; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@,}@]"
+
+and print_deep_object_items ppf = function
+  | d_l -> Lib_print.print_List print_deep_object_item ppf d_l
+
+and print_deep_object_item ppf = function
+  | Mdl_deep_ast.Deep_object_type o ->
+    Format.fprintf ppf "@[<1>%s@ " "Deep_object_type";
+    print_object_type ppf o; Format.fprintf ppf "%,@]"
+  | Mdl_deep_ast.Deep_object_name o ->
+    Format.fprintf ppf "@[<1>%s@ " "Deep_object_name";
+    print_object_name ppf o; Format.fprintf ppf "%,@]"
+  | Mdl_deep_ast.Deep_object_vendor_binding v ->
+    Format.fprintf ppf "@[<1>%s@ " "Deep_object_vendor_binding";
+    print_vendor_item ppf v; Format.fprintf ppf "%,@]"
+  | Mdl_deep_ast.Deep_object_array d ->
+    Format.fprintf ppf "@[<1>%s@ " "Deep_object_array";
+    print_deep_array_description ppf d; Format.fprintf ppf "%,@]"
+  | Mdl_deep_ast.Deep_object_item d ->
+    Format.fprintf ppf "@[<1>%s@ " "Deep_object_item";
+    print_deep_object_description ppf d; Format.fprintf ppf "%,@]"
+  | Mdl_deep_ast.Deep_object_binding d ->
+    Format.fprintf ppf "@[<1>%s@ " "Deep_object_binding";
+    print_deep_binding ppf d; Format.fprintf ppf "%,@]"
 
 and print_deep_lines ppf = function
   | d_l -> Lib_print.print_List print_deep_line ppf d_l
