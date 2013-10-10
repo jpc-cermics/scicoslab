@@ -100,27 +100,23 @@ let print_target_value ppf v =
 
 let print_target_script ppf script =
 
-(*prerr_endline ("print_target_script |" ^ script ^ "|");*)
-
   let lim = String.length script - 1 in
   let accu = Buffer.create (lim + 2) in
 
   let print_buffer b first =
     let s = Buffer.contents b in
-(*prerr_endline ("printing buffer line " ^ s);*)
+    let s = Host_specific_transl.target_string s in
     Buffer.clear b;
     Format.fprintf ppf
       (* with ocaml 3.12 we can not factorize format_of_string *)
       (if first then
-          format_of_string "\"%s\"" else
-          format_of_string ";@ \"%s\"")
+          format_of_string "%s" else
+          format_of_string ";@ %s")
       s in
 
   let rec loop i first =
     if i <= lim then
       match script.[i] with
-      | '\"' -> Buffer.add_string accu "\"\""; loop (succ i) first
-      | '\'' -> Buffer.add_string accu "\'\'"; loop (succ i) first
       | '\n' -> print_buffer accu first; loop (succ i) false
       | c -> Buffer.add_char accu c; loop (succ i) first
     else

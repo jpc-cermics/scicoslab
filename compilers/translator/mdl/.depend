@@ -520,8 +520,10 @@
     ./translation/instructions.cmi
 ./translation/code_to_host_spec.cmi : ./translation/instructions.cmi
 ./translation/nsp_specific_transl.cmi : ./translation/code_to_host_spec.cmi
-./translation/scicoslab_specific_transl.cmi : ./translation/instructions.cmi
-./translation/hypermath_specific_transl.cmi : ./translation/instructions.cmi
+./translation/scicoslab_specific_transl.cmi : \
+    ./translation/code_to_host_spec.cmi
+./translation/hypermath_specific_transl.cmi : \
+    ./translation/code_to_host_spec.cmi
 ./translation/code_to_scicoslab.cmi : ./translation/instructions.cmi
 ./translation/code_to_nsp.cmi : ./translation/instructions.cmi
 ./translation/code_to_hypermath.cmi : ./translation/instructions.cmi
@@ -590,13 +592,17 @@
     ./translation/code_to_host_spec.cmi ./translation/nsp_specific_transl.cmi
 ./translation/scicoslab_specific_transl.cmo : \
     ./translation/nsp_specific_transl.cmi ./translation/instructions.cmi \
+    ./translation/code_to_host_spec.cmi \
     ./translation/scicoslab_specific_transl.cmi
 ./translation/scicoslab_specific_transl.cmx : \
     ./translation/nsp_specific_transl.cmx ./translation/instructions.cmi \
+    ./translation/code_to_host_spec.cmi \
     ./translation/scicoslab_specific_transl.cmi
 ./translation/hypermath_specific_transl.cmo : ./translation/instructions.cmi \
+    ./translation/code_to_host_spec.cmi \
     ./translation/hypermath_specific_transl.cmi
 ./translation/hypermath_specific_transl.cmx : ./translation/instructions.cmi \
+    ./translation/code_to_host_spec.cmi \
     ./translation/hypermath_specific_transl.cmi
 ./translation/code_to_scicoslab.cmo : \
     ./translation/scicoslab_specific_transl.cmi \
