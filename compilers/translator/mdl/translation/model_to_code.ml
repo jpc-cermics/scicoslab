@@ -738,11 +738,81 @@ and mask_super_block_object block_id super_scsm_id blk_object code =
       find_deep_value_in_object_items "Display"
          blk_object.deep_object_items in
 
-(* FIXME *)
+    let find_mask_parameter_in_deep_object_items deep_object_items =
+      let set_opt e x = function
+        | None -> Some x
+        | _ -> Say.fatal_error e in
+      let set_name_opt =
+        set_opt (Printf.sprintf
+          "in mask parameter: %S set twice" "Name") in
+      let set_prompt_opt =
+        set_opt (Printf.sprintf
+          "in mask parameter: %S set twice" "Prompt") in
+      let set_value_opt =
+        set_opt (Printf.sprintf
+          "in mask parameter: %S set twice" "Value") in
+      let rec loop name_opt prompt_opt value_opt = function
+        | [] -> name_opt, prompt_opt, value_opt
+        | Deep_object_name object_name :: items ->
+          loop (set_name_opt object_name name_opt) prompt_opt value_opt items
+        | Deep_object_binding {
+          Binding.bound_ident = "Prompt";
+          bound_value = prompt_value;
+        } :: items ->
+          loop
+            name_opt (set_prompt_opt prompt_value prompt_opt) value_opt items
+        | Deep_object_binding {
+          Binding.bound_ident = "Value";
+          bound_value = value_value;
+        } :: items ->
+          loop name_opt prompt_opt (set_value_opt value_value value_opt) items
+        | (Deep_object_binding _
+              | Deep_object_type _
+              | Deep_object_vendor_binding _
+              | Deep_object_array _
+              | Deep_object_item _) :: items ->
+          loop name_opt prompt_opt value_opt items in
+      let name_opt, prompt_opt, value_opt =
+        loop None None None deep_object_items in
+      match name_opt, prompt_opt, value_opt with
+      | Some name, Some prompt, Some value -> (Si name, {
+        param_prompt =
+          Mdl_basics_to_explicit_ast.string_of_deep_value
+            (Printf.sprintf "a %S of a paramtere was not a string" "Prompt")
+            prompt;
+        param_value = Ss (
+          Mdl_basics_to_explicit_ast.string_of_deep_value
+            (Printf.sprintf "a %S of a paramtere was not a string" "Value")
+            value);
+      })
+      | _, _, _ -> Say.fatal_error "an incomplete mask parameter was found" in
 
-    let find_mask_in_deep_array_items _deep_array_items =
-      failwith "Not yet implemented"
-    in
+    let find_mask_in_deep_array_items items =
+
+      let rec loop accu i =
+        if i < Array.length items then
+          let accu =
+            match items.(i) with
+            | Deep_array_name _
+            | Deep_array_sub_array _
+            | Deep_array_custom_property _
+            | Deep_array_matstruct _
+            | Deep_array_vendor_binding _
+            | Deep_array_vendor_configset _
+            | Deep_array_binding _  -> accu
+            | Deep_array_object {
+              deep_object_id = _object_id;
+              deep_object_classname = _class_name_option;
+              deep_object_propname = _prop_name_option;
+              deep_object_items = deep_object_items;
+            } ->
+              find_mask_parameter_in_deep_object_items deep_object_items
+              :: accu in
+          loop accu (succ i) else
+          match accu with
+          | [] -> None
+          | _ -> Some (List.rev accu) in
+      loop [] 0 in
 
     let find_mask_params_value_in_object_items ident =
 
