@@ -202,20 +202,6 @@ let separate_deep_block_properties deep_block_items =
         } bds deep_block_items else
         explicit_error "Duplicated tag specification"
 
-(*      | Deep_block_binding { Binding.bound_ident = id; bound_value = taau; }
-           when id = Mdl_ast_functions.treat_as_atomic_unit_ident ->
-        (* FIXME: should verify uniqueness of binding! *)
-        (* Treat_as_atomic_unit_ident property is treated as an optional
-           block binding. *)
-        let taau =
-           bool_of_deep_value
-             "wrong treat_as_atomic_unit_ident value specification"
-             taau in
-        loop {
-          got with
-          id_treat_as_atomic_unit = Some taau;
-        } bds deep_block_items
-*)
       | Deep_block_binding ({
         Binding.bound_ident = id;
         _;
@@ -315,18 +301,6 @@ let separate_deep_block_properties deep_block_items =
            } bds deep_block_items else
            explicit_error "Duplicated zorder specification"
 
-(*
-         | Deep_block_treat_as_atomic_unit b ->
-           (match got.id_treat_as_atomic_unit with
-            | None ->
-              loop {
-                got with
-                id_treat_as_atomic_unit = b;
-              } bds deep_block_items
-            | Some _ ->
-              Say.warning "Duplicated 'treat as atomic unit' specification";
-              loop got bds deep_block_items)
-*)
          | Deep_block_ports deep_port_bodies ->
            if got.id_ports = None then
            loop {
@@ -351,8 +325,7 @@ let separate_deep_block_properties deep_block_items =
     id_drop_shadow = None;
     id_name_placement = None;
     id_show_name = None;
-(*    id_treat_as_atomic_unit = None;*)
-    id_position = None;
+<    id_position = None;
     id_rotation = None;
     id_sid = None;
     id_mirror = None;
@@ -432,8 +405,6 @@ let inherit_deep_bindings
 *)
   Hashtbl.iter
     (fun id bd ->
-(*if id = Mdl_ast_functions.treat_as_atomic_unit_ident then
-  prerr_endline (Printf.sprintf "%s found in deep_defaults_table." id);*)
      if not (Hashtbl.mem deep_bindings_table id)
      then
 (begin
@@ -608,11 +579,6 @@ let inherit_intrinsic_properties deep_model_defaults
        if opt = None
        then defaults_intrinsic_properties.id_show_name
        else opt);
-(*    id_treat_as_atomic_unit =
-      (let opt = ip.id_treat_as_atomic_unit in
-       if opt = None
-       then defaults_intrinsic_properties.id_treat_as_atomic_unit
-       else opt);*)
     id_sid =
       (let opt = ip.id_sid in
        if opt = None
@@ -688,7 +654,6 @@ let create_explicit_block_all_bindings
         id_drop_shadow = ds;
         id_name_placement = np;
         id_show_name = Some sn;
-(*        id_treat_as_atomic_unit = aau;*)
         id_position = Some pos;
         id_rotation = Some rot;
         id_mirror = Some mir;
@@ -739,7 +704,6 @@ let create_explicit_block_all_bindings
         id_drop_shadow = _ds;
         id_name_placement = _np;
         id_show_name = sn;
-(*        id_treat_as_atomic_unit = aau;*)
         id_position = pos;
         id_rotation = rot;
         id_mirror = mir;

@@ -592,16 +592,6 @@ let deep_block_items blis =
           (Deep_block_graphical_default (deep_block_graphical_default bl_graphical_default) :: accu)
           blis
       end
-(*
-    | Block_binding { Binding.bound_ident = id; bound_value = v; }
-        when id = Mdl_ast_functions.treat_as_atomic_unit_ident ->
-prerr_endline "Found block_default treat_as_atomic_unit_ident";
-      loop fis port_bodies
-        (Deep_block_default
-           (Deep_block_treat_as_atomic_unit
-              (deep_treat_as_atomic_unit v)) :: accu)
-        blis
-*)
     | Block_binding bl_binding ->
       loop fis port_bodies
         (Deep_block_binding (deep_block_binding bl_binding) :: accu)

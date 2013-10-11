@@ -351,11 +351,11 @@
     ./inheritance/mdl_explicit_ast.cmi
 ./inheritance/mdl_basics_to_explicit_ast.cmo : ./configuration/say.cmi \
     ./dast/mdl_deep_ast.cmi ./parsing/mdl_block_types_print.cmo \
-    ./inheritance/mdl_basics_explicit_ast.cmi \
+    ./inheritance/mdl_basics_explicit_ast.cmi ./dast/mdl_ast_to_deep_ast.cmi \
     ./inheritance/mdl_basics_to_explicit_ast.cmi
 ./inheritance/mdl_basics_to_explicit_ast.cmx : ./configuration/say.cmx \
     ./dast/mdl_deep_ast.cmi ./parsing/mdl_block_types_print.cmx \
-    ./inheritance/mdl_basics_explicit_ast.cmi \
+    ./inheritance/mdl_basics_explicit_ast.cmi ./dast/mdl_ast_to_deep_ast.cmx \
     ./inheritance/mdl_basics_to_explicit_ast.cmi
 ./inheritance/mdl_interface_to_explicit_ast.cmo : ./basics/umarshal.cmi \
     ./configuration/say.cmi ./basics/path.cmi ./dast/mdl_to_deep_ast.cmi \
@@ -559,17 +559,19 @@
 ./translation/model_to_code.cmo : ./configuration/say.cmi ./basics/path.cmi \
     ./translation/mdl_translation.cmi ./split/mdl_split.cmi \
     ./inheritance/mdl_implementation_explicit_ast.cmi ./dast/mdl_deep_ast.cmi \
-    ./parsing/mdl_ast.cmi ./translation/instructions.cmi \
-    ./translation/genr_utils.cmi ./translation/genr_block.cmi \
-    ./configuration/configuration.cmi ./translation/concat_list.cmi \
-    ./basics/binding.cmi ./translation/model_to_code.cmi
+    ./inheritance/mdl_basics_to_explicit_ast.cmi ./parsing/mdl_ast.cmi \
+    ./translation/instructions.cmi ./translation/genr_utils.cmi \
+    ./translation/genr_block.cmi ./configuration/configuration.cmi \
+    ./translation/concat_list.cmi ./basics/binding.cmi \
+    ./translation/model_to_code.cmi
 ./translation/model_to_code.cmx : ./configuration/say.cmx ./basics/path.cmx \
     ./translation/mdl_translation.cmx ./split/mdl_split.cmx \
     ./inheritance/mdl_implementation_explicit_ast.cmi ./dast/mdl_deep_ast.cmi \
-    ./parsing/mdl_ast.cmi ./translation/instructions.cmi \
-    ./translation/genr_utils.cmx ./translation/genr_block.cmx \
-    ./configuration/configuration.cmx ./translation/concat_list.cmx \
-    ./basics/binding.cmi ./translation/model_to_code.cmi
+    ./inheritance/mdl_basics_to_explicit_ast.cmx ./parsing/mdl_ast.cmi \
+    ./translation/instructions.cmi ./translation/genr_utils.cmx \
+    ./translation/genr_block.cmx ./configuration/configuration.cmx \
+    ./translation/concat_list.cmx ./basics/binding.cmi \
+    ./translation/model_to_code.cmi
 ./translation/mdl_to_code.cmo : ./translation/model_to_code.cmi \
     ./split/mdl_to_split_ast.cmi ./inheritance/mdl_explicit_ast.cmi \
     ./translation/concat_list.cmi ./translation/mdl_to_code.cmi
