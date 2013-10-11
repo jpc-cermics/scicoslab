@@ -530,7 +530,7 @@ function scsm = subsystem_0 ()
        params.m_a_s_k_2.prompt = "Output values:"
    blk = set_block_mask (blk, params, "Repeating table.\nEnter values of time and output for first cycle.");
    ctx = ...
-         "period = max(m_a_s_k_1);t = m_a_s_k_1;y = m_a_s_k_2";
+     ["period = max(m_a_s_k_1);t = m_a_s_k_1;y = m_a_s_k_2"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag5] = add_block (scsm, blk);

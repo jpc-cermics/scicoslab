@@ -87,9 +87,9 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "EnablePort");
    ctx = ...
-         ["// ZeroCross = ""0""";
-          "// StatesWhenEnabling = ""reset""";
-          "// ShowOutputPort = ""0"""];
+     ["// ZeroCross = ""0""";
+      "// StatesWhenEnabling = ""reset""";
+      "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -488,9 +488,9 @@ function scsm = subsystem_4 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "EnablePort");
    ctx = ...
-         ["// ZeroCross = ""0""";
-          "// StatesWhenEnabling = ""reset""";
-          "// ShowOutputPort = ""0"""];
+     ["// ZeroCross = ""0""";
+      "// StatesWhenEnabling = ""reset""";
+      "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1156,13 +1156,13 @@ function scsm = subsystem_9 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         ["// ZeroCross = ""0""";
-          "// SampleTime = ""1""";
-          "// OutputDataType = ""auto""";
-          "// StatesWhenEnabling = ""inherit""";
-          "// TriggerType = ""either""";
-          "// SampleTimeType = ""triggered""";
-          "// ShowOutputPort = ""1"""];
+     ["// ZeroCross = ""0""";
+      "// SampleTime = ""1""";
+      "// OutputDataType = ""auto""";
+      "// StatesWhenEnabling = ""inherit""";
+      "// TriggerType = ""either""";
+      "// SampleTimeType = ""triggered""";
+      "// ShowOutputPort = ""1"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("OUT_f");
    params = struct ();
@@ -1205,7 +1205,7 @@ function scsm = subsystem_9 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["// FunctionName = ""sf_sfun"""];
+     ["// FunctionName = ""sf_sfun"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct ();
@@ -1614,9 +1614,9 @@ function scsm = subsystem_0 ()
        params.x.prompt = "Enter the external temperature"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
-         "set_param(''sldemo_auto_climatecontrol/External Temperature in Celsius/External Temp'',  ...";
-   "         ''Value'', num2str(x))";
-   "sldemo_external_temp_limit";
+     ["set_param(''sldemo_auto_climatecontrol/External Temperature in Celsius/External Temp'',  ...";
+      "         ''Value'', num2str(x))";
+      "sldemo_external_temp_limit"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag11] = add_block (scsm, blk);
@@ -2114,8 +2114,8 @@ function scsm = subsystem_0 ()
        params.USet.prompt = "Enter the Temperature you require"
    blk = set_block_mask (blk, params, "?");
    ctx = ...
-         "set_param(''sldemo_auto_climatecontrol/User Setpoint in Celsius/User Setpoint'',  ...";
-   "         ''Value'', num2str(USet))";
+     ["set_param(''sldemo_auto_climatecontrol/User Setpoint in Celsius/User Setpoint'',  ...";
+      "         ''Value'', num2str(USet))"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag37] = add_block (scsm, blk);

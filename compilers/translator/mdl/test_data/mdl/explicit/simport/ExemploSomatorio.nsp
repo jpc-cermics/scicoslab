@@ -47,15 +47,15 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "ActiveX Block");
    ctx = [...
-         ["// border = ""1""";
-          "// connect = ""input""";
-          "// progid = ""mwnumled.numledctrl.1""";
-          "// updateParam = ""0""";
-          "// UserDataPersistent = ""1""";
-          "// inblock = ""1""";
-          "// input = ""Value""";
-          "// init = ""hActx.Digits=6;hActx.Decimals=2;hActx.FixedDecimal=1;hActx.value=1234.56;""";
-          "// UserData = ""DataTag0"""]];
+     "// border = ""1""";
+     "// connect = ""input""";
+     "// progid = ""mwnumled.numledctrl.1""";
+     "// updateParam = ""0""";
+     "// UserDataPersistent = ""1""";
+     "// inblock = ""1""";
+     "// input = ""Value""";
+     "// init = ""hActx.Digits=6;hActx.Decimals=2;hActx.FixedDecimal=1;hActx.value=1234.56;""";
+     "// UserData = ""DataTag0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = cell (0, 2);

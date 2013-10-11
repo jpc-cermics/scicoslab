@@ -1167,8 +1167,8 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["// Parameters = ""N2,Ts,Nu,maxiter,csrchfun,rho,alpha,S1,IW,LW1_2,LW2_1,B1,B2,Ni,Nj,min_i,max_i,minp,maxp,mint,maxt,Normalize""";
-          "// FunctionName = ""predopt"""];
+     ["// Parameters = ""N2,Ts,Nu,maxiter,csrchfun,rho,alpha,S1,IW,LW1_2,LW2_1,B1,B2,Ni,Nj,min_i,max_i,minp,maxp,mint,maxt,Normalize""";
+      "// FunctionName = ""predopt"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct ();
@@ -1484,12 +1484,12 @@ function scsm = subsystem_8 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Math");
    ctx = ...
-         ["// OutputSignalType = ""auto""";
-          "// SampleTime = ""-1""";
-          "// SaturateOnIntegerOverflow = ""1""";
-          "// Operator = ""sqrt""";
-          "// LockScale = ""0""";
-          "// RndMeth = ""Floor"""];
+     ["// OutputSignalType = ""auto""";
+      "// SampleTime = ""-1""";
+      "// SaturateOnIntegerOverflow = ""1""";
+      "// Operator = ""sqrt""";
+      "// LockScale = ""0""";
+      "// RndMeth = ""Floor"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct ();
@@ -1757,8 +1757,8 @@ function scsm = subsystem_9 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["// Parameters = ""[xmin xmax ymin ymax], st""";
-          "// FunctionName = ""sfunxy2"""];
+     ["// Parameters = ""[xmin xmax ymin ymax], st""";
+      "// FunctionName = ""sfunxy2"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct ();
@@ -1919,20 +1919,20 @@ function scsm = subsystem_0 ()
        params.Use_Previous_Weights.prompt = "Use_Previous_Weights"
    blk = set_block_mask (blk, params, "NN Predictive Controller.  You first train a neural network model of the plant to be controlled.  The controller uses the plant model to predict plant performance over a specified time horizon.  An optimization algorithm determines the control signal that optimizes plant performance over this horizon.  Double click the NN Predictive Controller block to train the plant model and set the controller parameters.");
    ctx = ...
-         "xl = [0,.53,.53,.85,.85,.53,.53,%nan,.85,.92,.92];";
-   "yl = [.95,.95,1.05,1.05,.82,.82,.95,%nan,.95,.95,.65];";
-   "x2 = [0,.53,%nan,.92,1.2,%nan,.53,.85,.85,.53,.53];";
-   "y2 = [.39,.39,%nan,.65,.65,%nan,.59,.59,.29,.29,.59];";
-   "x3 = [.67,.67,%nan,.64,.67,.70,%nan,.53,.4,.4,.53,%nan,.46,.53,.46];";
-   "y3 = [.59,.82,%nan,.66,.59,.66,%nan,.55,.55,.86,.86,%nan,.89,.86,.83];";
-   "x1t = .03;y1t = .31;";
-   "x2t = .03;y2t = .8;";
-   "x8t = .03;y8t = .21;";
-   "x3t = .77;y3t = .53;";
-   "x4t = .77;y4t = .44;";
-   "x5t = .45;y5t = .76;";
-   "x6t = .45;y6t = .35;";
-   "x7t = .45;y7t = .25;";
+     ["xl = [0,.53,.53,.85,.85,.53,.53,%nan,.85,.92,.92];";
+      "yl = [.95,.95,1.05,1.05,.82,.82,.95,%nan,.95,.95,.65];";
+      "x2 = [0,.53,%nan,.92,1.2,%nan,.53,.85,.85,.53,.53];";
+      "y2 = [.39,.39,%nan,.65,.65,%nan,.59,.59,.29,.29,.59];";
+      "x3 = [.67,.67,%nan,.64,.67,.70,%nan,.53,.4,.4,.53,%nan,.46,.53,.46];";
+      "y3 = [.59,.82,%nan,.66,.59,.66,%nan,.55,.55,.86,.86,%nan,.89,.86,.83];";
+      "x1t = .03;y1t = .31;";
+      "x2t = .03;y2t = .8;";
+      "x8t = .03;y8t = .21;";
+      "x3t = .77;y3t = .53;";
+      "x4t = .77;y4t = .44;";
+      "x5t = .45;y5t = .76;";
+      "x6t = .45;y6t = .35;";
+      "x7t = .45;y7t = .25;"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag3] = add_block (scsm, blk);

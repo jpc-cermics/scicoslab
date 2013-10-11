@@ -933,11 +933,11 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "FSS,Doc");
    ctx = [...
-         ["// AttributesFormatString = ""FSS Sample Time (sec) = %<dt>\nInstance = %<Instance>""";
-          "// guid = ""04c55f87-9a34-4d5f-b908-8f3fe883932d""";
-          "// dt = ""0.05""";
-          "// RequirementInfo = ""{''''doors'''' ''''00005942'''' ''''43'''' ''''false'''' ''''DOORS Surrogate Item'''' '''''''' } %GIDa_04643963_d2dc_45c4_834c_608a045de93b""";
-          "// LibraryVersion = ""1.172"""]];
+     "// AttributesFormatString = ""FSS Sample Time (sec) = %<dt>\nInstance = %<Instance>""";
+     "// guid = ""04c55f87-9a34-4d5f-b908-8f3fe883932d""";
+     "// dt = ""0.05""";
+     "// RequirementInfo = ""{''''doors'''' ''''00005942'''' ''''43'''' ''''false'''' ''''DOORS Surrogate Item'''' '''''''' } %GIDa_04643963_d2dc_45c4_834c_608a045de93b""";
+     "// LibraryVersion = ""1.172"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = cell (0, 2);

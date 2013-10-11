@@ -26,7 +26,7 @@ function scsm = subsystem_0 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = [...
-         ["// FunctionName = ""vdpmex"""]];
+     "// FunctionName = ""vdpmex"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -58,7 +58,7 @@ function scsm = subsystem_0 ()
        params.concatd[{"filename", "vdpmex.c", "filename"}]
    blk = set_block_mask (blk, params, "?");
    ctx = [...
-         "x = sfundemo_maskdisp"];
+     "x = sfundemo_maskdisp"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag0] = add_block (scsm, blk);

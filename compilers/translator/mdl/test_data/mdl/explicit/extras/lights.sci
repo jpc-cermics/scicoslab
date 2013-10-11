@@ -55,7 +55,7 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["// FunctionName = ""slight"""];
+     ["// FunctionName = ""slight"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct ();
@@ -128,15 +128,15 @@ function scsm = subsystem_0 ()
        params.state.prompt = "State"
    blk = set_block_mask (blk, params, "Place this light block on a boolean signal and it will indicate the signal''s value as green when it is true, and red when false.  Non-boolean signals are treated as false if equal to zero, and true otherwise.  Note that the input signal is passed straight through to the output of this block.  For signals that are connected to trigger ports, an automatic delay of 50 ms is added when the trigger fires.");
    ctx = ...
-         "s = get_param(gcbh, ''position'');w = s(3) - s(1);h = s(4) - s(2);";
-   "r = min(w, h / 2) / 2;ang = 0: 0.1: 2 * %pi;";
-   "x1 = r * sin(ang) + w / 2;y1 = r * cos(ang) + 0.75 * h;";
-   "x2 = r * sin(ang) + w / 2;y2 = r * cos(ang) + 0.25 * h;";
-   "if strcmp(state, ''Stop'')";
-   "  c1 = [1,0,0];c2 = [0,0,0];";
-   "else ";
-   "  c1 = [0,0,0];c2 = [0,1,0];";
-   "end";
+     ["s = get_param(gcbh, ''position'');w = s(3) - s(1);h = s(4) - s(2);";
+      "r = min(w, h / 2) / 2;ang = 0: 0.1: 2 * %pi;";
+      "x1 = r * sin(ang) + w / 2;y1 = r * cos(ang) + 0.75 * h;";
+      "x2 = r * sin(ang) + w / 2;y2 = r * cos(ang) + 0.25 * h;";
+      "if strcmp(state, ''Stop'')";
+      "  c1 = [1,0,0];c2 = [0,0,0];";
+      "else ";
+      "  c1 = [0,0,0];c2 = [0,1,0];";
+      "end"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);

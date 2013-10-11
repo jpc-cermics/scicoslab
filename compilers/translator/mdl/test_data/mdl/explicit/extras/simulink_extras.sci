@@ -473,8 +473,8 @@ function scsm = subsystem_6 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Bias");
    ctx = ...
-         ["// Bias = ""-Vmin""";
-          "// SaturateOnIntegerOverflow = ""0"""];
+     ["// Bias = ""-Vmin""";
+      "// SaturateOnIntegerOverflow = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct ();
@@ -545,8 +545,8 @@ function scsm = subsystem_6 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Bias");
    ctx = ...
-         ["// Bias = ""0.5""";
-          "// SaturateOnIntegerOverflow = ""0"""];
+     ["// Bias = ""0.5""";
+      "// SaturateOnIntegerOverflow = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct ();
@@ -582,8 +582,8 @@ function scsm = subsystem_6 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Bias");
    ctx = ...
-         ["// Bias = ""ZeroBias""";
-          "// SaturateOnIntegerOverflow = ""0"""];
+     ["// Bias = ""ZeroBias""";
+      "// SaturateOnIntegerOverflow = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct ();
@@ -637,8 +637,8 @@ function scsm = subsystem_6 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Rounding");
    ctx = ...
-         ["// SampleTime = ""-1""";
-          "// Operator = ""floor"""];
+     ["// SampleTime = ""-1""";
+      "// Operator = ""floor"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct ();
@@ -731,12 +731,12 @@ function scsm = subsystem_1 ()
        params.TS.prompt = "SimulinkBlocks:simulink_extras:SampleTime_MP"
    blk = set_block_mask (blk, params, "SimulinkBlocks:simulink_extras:DiscreteTransferFunctionWithInitialOutputs_MD");
    ctx = ...
-         "[A,B,C,Dd] = tf2ss(N, D);";
-   "if (isempty(Y0));";
-   "  [m,n] = size(C);Y0 = zeros(1, m);";
-   "end;if (isempty(U0));";
-   "      [m,p] = size(B);U0 = zeros(1, p);";
-   "    end;X0 = getxo(A, B, C, Dd, U0, Y0, 1)";
+     ["[A,B,C,Dd] = tf2ss(N, D);";
+      "if (isempty(Y0));";
+      "  [m,n] = size(C);Y0 = zeros(1, m);";
+      "end;if (isempty(U0));";
+      "      [m,p] = size(B);U0 = zeros(1, p);";
+      "    end;X0 = getxo(A, B, C, Dd, U0, Y0, 1)"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);
@@ -765,10 +765,10 @@ function scsm = subsystem_1 ()
        params.TS.prompt = "SimulinkBlocks:simulink_extras:SampleTime_MP"
    blk = set_block_mask (blk, params, "SimulinkBlocks:simulink_extras:DiscreteTransferFunctionWithInitialStates_MD");
    ctx = ...
-         "[A,B,C,Dd] = tf2ss(N, D);";
-   "if (isempty(X0));";
-   "  [m,n] = size(A);X0 = zeros(1, m);";
-   "end";
+     ["[A,B,C,Dd] = tf2ss(N, D);";
+      "if (isempty(X0));";
+      "  [m,n] = size(A);X0 = zeros(1, m);";
+      "end"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag0] = add_block (scsm, blk);
@@ -801,12 +801,12 @@ function scsm = subsystem_1 ()
        params.TS.prompt = "SimulinkBlocks:simulink_extras:SampleTime_MP"
    blk = set_block_mask (blk, params, "SimulinkBlocks:simulink_extras:DiscreteZeroPoleWithInitialOutputs_MD");
    ctx = ...
-         "[A,B,C,D] = zp2ss(Z, P, K);";
-   "if (isempty(Y0));";
-   "  [m,n] = size(C);Y0 = zeros(1, m);";
-   "end;if (isempty(U0));";
-   "      [m,p] = size(B);U0 = zeros(1, p);";
-   "    end;X0 = getxo(A, B, C, D, U0, Y0, 1)";
+     ["[A,B,C,D] = zp2ss(Z, P, K);";
+      "if (isempty(Y0));";
+      "  [m,n] = size(C);Y0 = zeros(1, m);";
+      "end;if (isempty(U0));";
+      "      [m,p] = size(B);U0 = zeros(1, p);";
+      "    end;X0 = getxo(A, B, C, D, U0, Y0, 1)"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag1] = add_block (scsm, blk);
@@ -837,10 +837,10 @@ function scsm = subsystem_1 ()
        params.TS.prompt = "SimulinkBlocks:simulink_extras:SampleTime_MP"
    blk = set_block_mask (blk, params, "SimulinkBlocks:simulink_extras:DiscreteZeroPoleWithInitialStates_MD");
    ctx = ...
-         "[A,B,C,D] = zp2ss(Z, P, K);";
-   "if (isempty(X0));";
-   "  [m,n] = size(A);X0 = zeros(1, m);";
-   "end";
+     ["[A,B,C,D] = zp2ss(Z, P, K);";
+      "if (isempty(X0));";
+      "  [m,n] = size(A);X0 = zeros(1, m);";
+      "end"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag2] = add_block (scsm, blk);
@@ -871,21 +871,21 @@ function scsm = subsystem_1 ()
        params.OutputNegativeValues.prompt = "SimulinkBlocks:simulink_extras:OutputNegativeValues_MP"
    blk = set_block_mask (blk, params, "SimulinkBlocks:simulink_extras:IdealADC_MD");
    ctx = ...
-         "blk = gcb;";
-   "set_param([blk,''/cast''], ''DataType'', OutputDataType);";
-   "LSB = (Vmax - Vmin) / pow2(NumberOfConverterBits);";
-   "invLSB = pow2(NumberOfConverterBits) / (Vmax - Vmin);";
-   "if OutputNegativeValues != 0 && OutputDataType(1) != ''u''";
-   "  ZeroBias = -pow2(NumberOfConverterBits - 1);";
-   "else ";
-   "  ZeroBias = 0;";
-   "end";
-   " // --- icon drawing data";
-   "b = 0.10;";
-   "m = 0.20;";
-   "steps_x = b + m * [0,0.5,0.5,1.5,1.5,2.5,2.5,3.5,4];";
-   "steps_y = b + m * [0,0,1,1,2,2,3,3,3];";
-   "line_xy = b + m * [0,4]";
+     ["blk = gcb;";
+      "set_param([blk,''/cast''], ''DataType'', OutputDataType);";
+      "LSB = (Vmax - Vmin) / pow2(NumberOfConverterBits);";
+      "invLSB = pow2(NumberOfConverterBits) / (Vmax - Vmin);";
+      "if OutputNegativeValues != 0 && OutputDataType(1) != ''u''";
+      "  ZeroBias = -pow2(NumberOfConverterBits - 1);";
+      "else ";
+      "  ZeroBias = 0;";
+      "end";
+      " // --- icon drawing data";
+      "b = 0.10;";
+      "m = 0.20;";
+      "steps_x = b + m * [0,0.5,0.5,1.5,1.5,2.5,2.5,3.5,4];";
+      "steps_y = b + m * [0,0,1,1,2,2,3,3,3];";
+      "line_xy = b + m * [0,4]"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag3] = add_block (scsm, blk);
@@ -1264,11 +1264,11 @@ function scsm = subsystem_7 ()
        params.Y0.prompt = "SimulinkBlocks:simulink_extras:InitialOutputs_MP"
    blk = set_block_mask (blk, params, "SimulinkBlocks:simulink_extras:StateSpaceWithInitialOutputs_MD");
    ctx = ...
-         "if (isempty(Y0));";
-   "  [m,n] = size(C);Y0 = zeros(1, m);";
-   "end;if (isempty(U0));";
-   "      [m,p] = size(B);U0 = zeros(1, p);";
-   "    end;X0 = getxo(A, B, C, D, U0, Y0, 0)";
+     ["if (isempty(Y0));";
+      "  [m,n] = size(C);Y0 = zeros(1, m);";
+      "end;if (isempty(U0));";
+      "      [m,p] = size(B);U0 = zeros(1, p);";
+      "    end;X0 = getxo(A, B, C, D, U0, Y0, 0)"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);
@@ -1297,16 +1297,16 @@ function scsm = subsystem_7 ()
        params.U0.prompt = "SimulinkBlocks:simulink_extras:InitialInput_MP"
    blk = set_block_mask (blk, params, "SimulinkBlocks:simulink_extras:TransferFunctionWithInitialOutputs_MD");
    ctx = ...
-         "[A,B,C,Dd] = tf2ss(N, D);";
-   "if (isempty(Y0));";
-   "  [m,n] = size(C);";
-   "  Y0 = zeros(1, m);";
-   "end;";
-   "if (isempty(U0));";
-   "  [m,p] = size(B);";
-   "  U0 = zeros(1, p);";
-   "end;";
-   "X0 = getxo(A, B, C, Dd, U0, Y0, 0);";
+     ["[A,B,C,Dd] = tf2ss(N, D);";
+      "if (isempty(Y0));";
+      "  [m,n] = size(C);";
+      "  Y0 = zeros(1, m);";
+      "end;";
+      "if (isempty(U0));";
+      "  [m,p] = size(B);";
+      "  U0 = zeros(1, p);";
+      "end;";
+      "X0 = getxo(A, B, C, Dd, U0, Y0, 0);"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag0] = add_block (scsm, blk);
@@ -1333,10 +1333,10 @@ function scsm = subsystem_7 ()
        params.X0.prompt = "SimulinkBlocks:simulink_extras:InitialConditions_MP"
    blk = set_block_mask (blk, params, "SimulinkBlocks:simulink_extras:TransferFunctionWithInitialStates_MD");
    ctx = ...
-         "[A,B,C,Dd] = tf2ss(N, D);";
-   "if (isempty(X0));";
-   "  [m,n] = size(A);X0 = zeros(1, m);";
-   "end";
+     ["[A,B,C,Dd] = tf2ss(N, D);";
+      "if (isempty(X0));";
+      "  [m,n] = size(A);X0 = zeros(1, m);";
+      "end"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag1] = add_block (scsm, blk);
@@ -1367,12 +1367,12 @@ function scsm = subsystem_7 ()
        params.U0.prompt = "SimulinkBlocks:simulink_extras:InitialInput_MP"
    blk = set_block_mask (blk, params, "SimulinkBlocks:simulink_extras:ZeroPoleWithInitialOutputs_MD");
    ctx = ...
-         "[A,B,C,D] = zp2ss(Z, P, K);";
-   "if (isempty(Y0));";
-   "  [m,n] = size(C);Y0 = zeros(1, m);";
-   "end;if (isempty(U0));";
-   "      [m,p] = size(B);U0 = zeros(1, p);";
-   "    end;X0 = getxo(A, B, C, D, U0, Y0, 0)";
+     ["[A,B,C,D] = zp2ss(Z, P, K);";
+      "if (isempty(Y0));";
+      "  [m,n] = size(C);Y0 = zeros(1, m);";
+      "end;if (isempty(U0));";
+      "      [m,p] = size(B);U0 = zeros(1, p);";
+      "    end;X0 = getxo(A, B, C, D, U0, Y0, 0)"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag2] = add_block (scsm, blk);
@@ -1401,10 +1401,10 @@ function scsm = subsystem_7 ()
        params.X0.prompt = "SimulinkBlocks:simulink_extras:InitialConditions_MP"
    blk = set_block_mask (blk, params, "SimulinkBlocks:simulink_extras:ZeroPoleWithInitialStates_MD");
    ctx = ...
-         "[A,B,C,D] = zp2ss(Z, P, K);";
-   "if (isempty(X0));";
-   "  [m,n] = size(A);X0 = zeros(1, m);";
-   "end";
+     ["[A,B,C,D] = zp2ss(Z, P, K);";
+      "if (isempty(X0));";
+      "  [m,n] = size(A);X0 = zeros(1, m);";
+      "end"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag3] = add_block (scsm, blk);
@@ -1442,8 +1442,8 @@ function scsm = subsystem_14 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "M-S-Function");
    ctx = ...
-         ["// Parameters = ""npts,HowOften,offset,ts,0,''''unbiased''''""";
-          "// FunctionName = ""msfuncorr"""];
+     ["// Parameters = ""npts,HowOften,offset,ts,0,''''unbiased''''""";
+      "// FunctionName = ""msfuncorr"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct ();
@@ -1509,8 +1509,8 @@ function scsm = subsystem_15 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "M-S-Function");
    ctx = ...
-         ["// Parameters = ""fftpts,npts,HowOften,offset,ts,1""";
-          "// FunctionName = ""msfunpsd"""];
+     ["// Parameters = ""fftpts,npts,HowOften,offset,ts,1""";
+      "// FunctionName = ""msfunpsd"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct ();
@@ -1610,8 +1610,8 @@ function scsm = subsystem_16 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "M-S-Function");
    ctx = ...
-         ["// Parameters = ""fftpts,npts,HowOften,offset,ts,1""";
-          "// FunctionName = ""msfuntf"""];
+     ["// Parameters = ""fftpts,npts,HowOften,offset,ts,1""";
+      "// FunctionName = ""msfuntf"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct ();
@@ -1713,8 +1713,8 @@ function scsm = subsystem_17 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "M-S-Function");
    ctx = ...
-         ["// Parameters = ""npts,HowOften,offset,ts,1,''''unbiased''''""";
-          "// FunctionName = ""msfuncorr"""];
+     ["// Parameters = ""npts,HowOften,offset,ts,1,''''unbiased''''""";
+      "// FunctionName = ""msfuncorr"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct ();
@@ -1782,8 +1782,8 @@ function scsm = subsystem_18 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "M-S-Function");
    ctx = ...
-         ["// Parameters = ""fftpts,npts,HowOften,offset,ts,0""";
-          "// FunctionName = ""msfunpsd"""];
+     ["// Parameters = ""fftpts,npts,HowOften,offset,ts,0""";
+      "// FunctionName = ""msfunpsd"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct ();
@@ -1883,8 +1883,8 @@ function scsm = subsystem_19 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "M-S-Function");
    ctx = ...
-         ["// Parameters = ""fftpts,npts,HowOften,offset,ts,0""";
-          "// FunctionName = ""msfuntf"""];
+     ["// Parameters = ""fftpts,npts,HowOften,offset,ts,0""";
+      "// FunctionName = ""msfuntf"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct ();
@@ -1952,15 +1952,15 @@ function scsm = subsystem_13 ()
        params.sampleT.prompt = "SimulinkBlocks:simulink_extras:SampleTime_MP"
    blk = set_block_mask (blk, params, "SimulinkBlocks:simulink_extras:AutoCorrelator_MD");
    ctx = ...
-         "ts = sampleT(1);";
-   "if length(sampleT) > 1,";
-   "  offset = sampleT(2);";
-   "else ";
-   "  offset = 0;";
-   "end";
-   "if HowOften > npts";
-   "  error(''The number of points in the buffer must be more than the plot frequency'')";
-   "end";
+     ["ts = sampleT(1);";
+      "if length(sampleT) > 1,";
+      "  offset = sampleT(2);";
+      "else ";
+      "  offset = 0;";
+      "end";
+      "if HowOften > npts";
+      "  error(''The number of points in the buffer must be more than the plot frequency'')";
+      "end"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);
@@ -1989,15 +1989,15 @@ function scsm = subsystem_13 ()
        params.sampleT.prompt = "SimulinkBlocks:simulink_extras:SampleTime_MP"
    blk = set_block_mask (blk, params, "SimulinkBlocks:simulink_extras:AveragingPowerSpectralDensity_MD");
    ctx = ...
-         "ts = sampleT(1);";
-   "if length(sampleT) > 1,";
-   "  offset = sampleT(2);";
-   "else ";
-   "  offset = 0;";
-   "end";
-   "if HowOften > npts";
-   "  error(''The number of points in the buffer must be more than the plot frequency'')";
-   "end";
+     ["ts = sampleT(1);";
+      "if length(sampleT) > 1,";
+      "  offset = sampleT(2);";
+      "else ";
+      "  offset = 0;";
+      "end";
+      "if HowOften > npts";
+      "  error(''The number of points in the buffer must be more than the plot frequency'')";
+      "end"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag0] = add_block (scsm, blk);
@@ -2026,12 +2026,12 @@ function scsm = subsystem_13 ()
        params.sampleT.prompt = "SimulinkBlocks:simulink_extras:SampleTime_MP"
    blk = set_block_mask (blk, params, "SimulinkBlocks:simulink_extras:AveragingSpectrumAnalyzer_MD");
    ctx = ...
-         "ts = sampleT(1);";
-   "if length(sampleT) > 1,";
-   "  offset = sampleT(2);";
-   "else ";
-   "  offset = 0;";
-   "end";
+     ["ts = sampleT(1);";
+      "if length(sampleT) > 1,";
+      "  offset = sampleT(2);";
+      "else ";
+      "  offset = 0;";
+      "end"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag1] = add_block (scsm, blk);
@@ -2058,12 +2058,12 @@ function scsm = subsystem_13 ()
        params.sampleT.prompt = "SimulinkBlocks:simulink_extras:SampleTime_MP"
    blk = set_block_mask (blk, params, "SimulinkBlocks:simulink_extras:CrossCorrelator_MD");
    ctx = ...
-         "ts = sampleT(1);";
-   "if length(sampleT) > 1,";
-   "  offset = sampleT(2);";
-   "else ";
-   "  offset = 0;";
-   "end";
+     ["ts = sampleT(1);";
+      "if length(sampleT) > 1,";
+      "  offset = sampleT(2);";
+      "else ";
+      "  offset = 0;";
+      "end"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag2] = add_block (scsm, blk);
@@ -2072,8 +2072,8 @@ function scsm = subsystem_13 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["// Parameters = ""yLim""";
-          "// FunctionName = ""barplot"""];
+     ["// Parameters = ""yLim""";
+      "// FunctionName = ""barplot"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -2113,12 +2113,12 @@ function scsm = subsystem_13 ()
        params.sampleT.prompt = "SimulinkBlocks:simulink_extras:SampleTime_MP"
    blk = set_block_mask (blk, params, "SimulinkBlocks:simulink_extras:PowerSpectralDensity_MD");
    ctx = ...
-         "ts = sampleT(1);";
-   "if length(sampleT) > 1,";
-   "  offset = sampleT(2);";
-   "else ";
-   "  offset = 0;";
-   "end";
+     ["ts = sampleT(1);";
+      "if length(sampleT) > 1,";
+      "  offset = sampleT(2);";
+      "else ";
+      "  offset = 0;";
+      "end"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag4] = add_block (scsm, blk);
@@ -2147,12 +2147,12 @@ function scsm = subsystem_13 ()
        params.sampleT.prompt = "SimulinkBlocks:simulink_extras:SampleTime_MP"
    blk = set_block_mask (blk, params, "SimulinkBlocks:simulink_extras:SpectrumAnalyzer_MD");
    ctx = ...
-         "ts = sampleT(1);";
-   "if length(sampleT) > 1,";
-   "  offset = sampleT(2);";
-   "else ";
-   "  offset = 0;";
-   "end";
+     ["ts = sampleT(1);";
+      "if length(sampleT) > 1,";
+      "  offset = sampleT(2);";
+      "else ";
+      "  offset = 0;";
+      "end"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag5] = add_block (scsm, blk);
@@ -2326,9 +2326,9 @@ function scsm = subsystem_23 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "EnablePort");
    ctx = ...
-         ["// ZeroCross = ""1""";
-          "// StatesWhenEnabling = ""held""";
-          "// ShowOutputPort = ""0"""];
+     ["// ZeroCross = ""1""";
+      "// StatesWhenEnabling = ""held""";
+      "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -2348,13 +2348,13 @@ function scsm = subsystem_23 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         ["// ZeroCross = ""1""";
-          "// SampleTime = ""1""";
-          "// OutputDataType = ""auto""";
-          "// StatesWhenEnabling = ""reset""";
-          "// TriggerType = ""rising""";
-          "// SampleTimeType = ""triggered""";
-          "// ShowOutputPort = ""0"""];
+     ["// ZeroCross = ""1""";
+      "// SampleTime = ""1""";
+      "// OutputDataType = ""auto""";
+      "// StatesWhenEnabling = ""reset""";
+      "// TriggerType = ""rising""";
+      "// SampleTimeType = ""triggered""";
+      "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -2581,9 +2581,9 @@ function scsm = subsystem_25 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "EnablePort");
    ctx = ...
-         ["// ZeroCross = ""1""";
-          "// StatesWhenEnabling = ""held""";
-          "// ShowOutputPort = ""0"""];
+     ["// ZeroCross = ""1""";
+      "// StatesWhenEnabling = ""held""";
+      "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -2809,13 +2809,13 @@ function scsm = subsystem_27 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "TriggerPort");
    ctx = ...
-         ["// ZeroCross = ""1""";
-          "// SampleTime = ""1""";
-          "// OutputDataType = ""auto""";
-          "// StatesWhenEnabling = ""reset""";
-          "// TriggerType = ""falling""";
-          "// SampleTimeType = ""triggered""";
-          "// ShowOutputPort = ""0"""];
+     ["// ZeroCross = ""1""";
+      "// SampleTime = ""1""";
+      "// OutputDataType = ""auto""";
+      "// StatesWhenEnabling = ""reset""";
+      "// TriggerType = ""falling""";
+      "// SampleTimeType = ""triggered""";
+      "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -2851,8 +2851,8 @@ function scsm = subsystem_27 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "CombinatorialLogic");
    ctx = ...
-         ["// SampleTime = ""-1""";
-          "// TruthTable = ""[0 1; 0 1; 1 0; 1 0; 1 0; 0 1; 1 0; 0 1]"""];
+     ["// SampleTime = ""-1""";
+      "// TruthTable = ""[0 1; 0 1; 1 0; 1 0; 1 0; 0 1; 1 0; 0 1]"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct ();
@@ -2888,12 +2888,12 @@ function scsm = subsystem_27 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Memory");
    ctx = ...
-         ["// RTWStateStorageClass = ""Auto""";
-          "// X0 = ""initial_condition""";
-          "// LinearizeMemory = ""0""";
-          "// StateMustResolveToSignalObject = ""0""";
-          "// InheritSampleTime = ""1""";
-          "// LinearizeAsDelay = ""0"""];
+     ["// RTWStateStorageClass = ""Auto""";
+      "// X0 = ""initial_condition""";
+      "// LinearizeMemory = ""0""";
+      "// StateMustResolveToSignalObject = ""0""";
+      "// InheritSampleTime = ""1""";
+      "// LinearizeAsDelay = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct ();
@@ -3172,8 +3172,8 @@ function scsm = subsystem_28 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "CombinatorialLogic");
    ctx = ...
-         ["// SampleTime = ""-1""";
-          "// TruthTable = ""[0 1;1 0;0 1;0 1;1 0;1 0;0 0;0 0]"""];
+     ["// SampleTime = ""-1""";
+      "// TruthTable = ""[0 1;1 0;0 1;0 1;1 0;1 0;0 0;0 0]"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct ();
@@ -3209,12 +3209,12 @@ function scsm = subsystem_28 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Memory");
    ctx = ...
-         ["// RTWStateStorageClass = ""Auto""";
-          "// X0 = ""initial_condition""";
-          "// LinearizeMemory = ""0""";
-          "// StateMustResolveToSignalObject = ""0""";
-          "// InheritSampleTime = ""1""";
-          "// LinearizeAsDelay = ""0"""];
+     ["// RTWStateStorageClass = ""Auto""";
+      "// X0 = ""initial_condition""";
+      "// LinearizeMemory = ""0""";
+      "// StateMustResolveToSignalObject = ""0""";
+      "// InheritSampleTime = ""1""";
+      "// LinearizeAsDelay = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct ();
@@ -3332,7 +3332,7 @@ function scsm = subsystem_20 ()
        params.period.prompt = "SimulinkBlocks:simulink_extras:Period_MP"
    blk = set_block_mask (blk, params, "SimulinkBlocks:simulink_extras:DigitalClock_MD");
    ctx = ...
-         "duration = period / 2";
+     ["duration = period / 2"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);
@@ -3585,7 +3585,7 @@ function scsm = subsystem_29 ()
        params.derivConst.prompt = "SimulinkBlocks:simulink_extras:DerivativeConstantNssN_MP"
    blk = set_block_mask (blk, params, "SimulinkBlocks:simulink_extras:DerivativeForLinearization_MD");
    ctx = ...
-         "num = [derivConst,0];den = [1,derivConst];";
+     ["num = [derivConst,0];den = [1,derivConst];"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);

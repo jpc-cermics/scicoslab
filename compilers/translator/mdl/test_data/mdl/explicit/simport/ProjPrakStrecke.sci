@@ -1347,13 +1347,13 @@ function scsm = subsystem_4 ()
        params.Pinit.prompt = "Initial Position - Pinit (rad)"
    blk = set_block_mask (blk, params, "This block simulates the DC Servo Motor of the ED-4400 Modular Servo System.\n\nThe Armature Voltage Ea is input to the block. The outputs are the Speed of the Motor ""w"" in rad/s, Tachometer Output ""V tac"" and Position of the Shaft ""Pos"" respectively.");
    ctx = ...
-         "J = Jload + 0.000131;";
-   "Ra = 4;";
-   "La = 1;";
-   "B = 0.0000001;";
-   "C = 0.0002802;";
-   "Km = 0.0162;";
-   "Ktach = 0.00573";
+     ["J = Jload + 0.000131;";
+      "Ra = 4;";
+      "La = 1;";
+      "B = 0.0000001;";
+      "C = 0.0002802;";
+      "Km = 0.0162;";
+      "Ktach = 0.00573"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag1] = add_block (scsm, blk);
@@ -1670,22 +1670,22 @@ function scsm = subsystem_0 ()
        params.m.prompt = "Lastmasse (kg)"
    blk = set_block_mask (blk, params, "Referenzmodell des elastischen Roboterarmes\n\nEingaenge:\nu_servo: Servospannung in Volt\nF_last: Kraft auf die Lastmasse in Newton\n\nAusgaenge:\nphi_mot: Winkel des Motors in rad\neta_last: Position der Lastmasse in Meter");
    ctx = ...
-         " //Parameters";
-   "l = 0.6; //[m]   beam length";
-   "T = 0.005; //[sec]    Time constant of servo motor";
-   "M_mot_beg = 1; //[Nm]   Momentenbegrenzung des Motors";
-   " //Amplitudenfaktor";
-   "lamda1 = 0.8929; //Mode 1";
-   "lamda2 = 0.0893; //Mode 2";
-   "lamda3 = 0.0179; //Mode 3";
-   " //Federsteifigkeit";
-   "k1 = 0.8350; //[N/m]    Spring constant of the flexible arm";
-   "k2 = 32.0974;";
-   "k3 = 213.7600;";
-   " //Dmpfung";
-   "beta1 = 0.0142; //[Ns/m]   Damping coefficient";
-   "beta2 = 0.5443;";
-   "beta3 = 3.6250;";
+     [" //Parameters";
+      "l = 0.6; //[m]   beam length";
+      "T = 0.005; //[sec]    Time constant of servo motor";
+      "M_mot_beg = 1; //[Nm]   Momentenbegrenzung des Motors";
+      " //Amplitudenfaktor";
+      "lamda1 = 0.8929; //Mode 1";
+      "lamda2 = 0.0893; //Mode 2";
+      "lamda3 = 0.0179; //Mode 3";
+      " //Federsteifigkeit";
+      "k1 = 0.8350; //[N/m]    Spring constant of the flexible arm";
+      "k2 = 32.0974;";
+      "k3 = 213.7600;";
+      " //Dmpfung";
+      "beta1 = 0.0142; //[Ns/m]   Damping coefficient";
+      "beta2 = 0.5443;";
+      "beta3 = 3.6250;"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);

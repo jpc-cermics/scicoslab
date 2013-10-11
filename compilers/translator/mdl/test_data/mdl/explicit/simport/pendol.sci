@@ -920,7 +920,7 @@ function scsm = subsystem_0 ()
        params.start.prompt = "Start time:"
    blk = set_block_mask (blk, params, "Pulse Generator");
    ctx = ...
-         ;
+     [];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag0] = add_block (scsm, blk);

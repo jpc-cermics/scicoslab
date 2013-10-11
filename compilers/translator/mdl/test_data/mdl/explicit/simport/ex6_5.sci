@@ -33,8 +33,8 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "Simulink");
    ctx = ...
-         ["// Parameters = ""ax, color,xstring,ystring,tstring,dt""";
-          "// FunctionName = ""sfunykl2"""];
+     ["// Parameters = ""ax, color,xstring,ystring,tstring,dt""";
+      "// FunctionName = ""sfunykl2"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk1 = instantiate_block ("IN_f");
    params = struct ();
@@ -130,7 +130,7 @@ function scsm = subsystem_0 ()
        params.tstring.prompt = "Figure title in single ''quotes'':"
    blk = set_block_mask (blk, params, "Process control graphs in Figure window.\nEnter plotting ranges and line type.");
    ctx = ...
-         "ax = [0,Tend,ylimits(1),ylimits(2)];dt = -1";
+     ["ax = [0,Tend,ylimits(1),ylimits(2)];dt = -1"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag3] = add_block (scsm, blk);

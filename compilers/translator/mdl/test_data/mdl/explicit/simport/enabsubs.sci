@@ -15,9 +15,9 @@ function scsm = subsystem_1 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "EnablePort");
    ctx = ...
-         ["// ZeroCross = ""1""";
-          "// StatesWhenEnabling = ""held""";
-          "// ShowOutputPort = ""0"""];
+     ["// ZeroCross = ""1""";
+      "// StatesWhenEnabling = ""held""";
+      "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -156,9 +156,9 @@ function scsm = subsystem_2 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "EnablePort");
    ctx = ...
-         ["// ZeroCross = ""1""";
-          "// StatesWhenEnabling = ""reset""";
-          "// ShowOutputPort = ""0"""];
+     ["// ZeroCross = ""1""";
+      "// StatesWhenEnabling = ""reset""";
+      "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -599,9 +599,9 @@ function scsm = subsystem_3 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "EnablePort");
    ctx = ...
-         ["// ZeroCross = ""1""";
-          "// StatesWhenEnabling = ""held""";
-          "// ShowOutputPort = ""0"""];
+     ["// ZeroCross = ""1""";
+      "// StatesWhenEnabling = ""held""";
+      "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -669,7 +669,7 @@ function scsm = subsystem_3 ()
        params.m_a_s_k_2.prompt = "Sample Time:"
    blk = set_block_mask (blk, params, "Discrete-Time Integrator:");
    ctx = ...
-         "X0 = m_a_s_k_1;Ts = m_a_s_k_2";
+     ["X0 = m_a_s_k_1;Ts = m_a_s_k_2"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag2] = add_block (scsm, blk);
@@ -694,7 +694,7 @@ function scsm = subsystem_3 ()
        params.m_a_s_k_2.prompt = "Sample Time:"
    blk = set_block_mask (blk, params, "Discrete-Time Integrator:");
    ctx = ...
-         "X0 = m_a_s_k_1;Ts = m_a_s_k_2";
+     ["X0 = m_a_s_k_1;Ts = m_a_s_k_2"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag3] = add_block (scsm, blk);
@@ -1052,9 +1052,9 @@ function scsm = subsystem_6 ()
    scsm1 = instantiate_diagram ();
    scsm1 = set_diagram_name (scsm1, "EnablePort");
    ctx = ...
-         ["// ZeroCross = ""1""";
-          "// StatesWhenEnabling = ""reset""";
-          "// ShowOutputPort = ""0"""];
+     ["// ZeroCross = ""1""";
+      "// StatesWhenEnabling = ""reset""";
+      "// ShowOutputPort = ""0"""];
    scsm1 = set_diagram_context (scsm1, ctx);
    blk = fill_super_block (blk, scsm1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
@@ -1122,7 +1122,7 @@ function scsm = subsystem_6 ()
        params.m_a_s_k_2.prompt = "Sample Time:"
    blk = set_block_mask (blk, params, "Discrete-Time Integrator:");
    ctx = ...
-         "X0 = m_a_s_k_1;Ts = m_a_s_k_2";
+     ["X0 = m_a_s_k_1;Ts = m_a_s_k_2"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag2] = add_block (scsm, blk);
@@ -1147,7 +1147,7 @@ function scsm = subsystem_6 ()
        params.m_a_s_k_2.prompt = "Sample Time:"
    blk = set_block_mask (blk, params, "Discrete-Time Integrator:");
    ctx = ...
-         "X0 = m_a_s_k_1;Ts = m_a_s_k_2";
+     ["X0 = m_a_s_k_1;Ts = m_a_s_k_2"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag3] = add_block (scsm, blk);

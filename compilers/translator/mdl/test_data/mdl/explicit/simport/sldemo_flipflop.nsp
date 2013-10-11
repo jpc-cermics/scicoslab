@@ -541,7 +541,7 @@ function scsm = subsystem_0 ()
        params.concatd[{"Period", "1", "Period:"}]
    blk = set_block_mask (blk, params, "Clock signal for digital logic\n\nOutput is set to 1 for the first half of the period.");
    ctx = [...
-         "onwidth = Period / 2"];
+     "onwidth = Period / 2"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag4] = add_block (scsm, blk);

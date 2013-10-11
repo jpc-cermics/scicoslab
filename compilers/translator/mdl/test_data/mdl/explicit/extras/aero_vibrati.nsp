@@ -224,7 +224,7 @@ function scsm = subsystem_0 ()
        params.concatd[{"seed", "double(uint8(10*rand))", "Seed"}]
    blk = set_block_mask (blk, params, "White noise for continuous (s-domain) systems.  Band-limited using zero-order-hold.   ");
    ctx = [...
-         "r = rand(1, 12);r2 = [r(1),r;r,r(12)];t = [1: 13;1: 13];"];
+     "r = rand(1, 12);r2 = [r(1),r;r,r(12)];t = [1: 13;1: 13];"];
    tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag2] = add_block (scsm, blk);
