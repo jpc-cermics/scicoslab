@@ -14,6 +14,9 @@
 
 (* $Id$ *)
 
+type message = string
+;;
+
 let debug s =
   if Configuration.get_debug () then
   prerr_endline (

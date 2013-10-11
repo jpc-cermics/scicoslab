@@ -14,13 +14,16 @@
 
 (* $Id$ *)
 
-val warning : string -> unit
+type message = string
 ;;
 
-val fatal_error : string -> 'a
+val warning : message -> unit
 ;;
 
-val debug : string -> unit
+val fatal_error : message -> 'a
+;;
+
+val debug : message -> unit
 ;;
 
 (*
