@@ -5098,7 +5098,7 @@ function scsm = subsystem_15 ()
        params.concatd[{"mass_f", "2.0", "Full mass:"}];
        params.concatd[{"inertia", "AC.Inertia.Matrix", "Inertia:"}];
        params.concatd[{"inertia_e", "eye(3)", "Empty inertia matrix:"}];
-       params.concatd[{"inertia_f", "2*eye(3)", "Full inertia matrix:"}];
+       params.concatd[{"inertia_f", "2 * eye(3)", "Full inertia matrix:"}];
        params.concatd[{"k_quat", "1.0", "Gain for quaternion normalization:"}]
    blk = set_block_mask (blk, params, "Integrate the six-degrees-of-freedom equations of motion in body axis.\n\nThis block has been modified from the original Aerospace Blockset \nimplementation. The inertial position vector (Xe) is no longer computed. \nThe original block did not have a way to add steady state winds to the \ninertial velocities (Ve) prior to integrating to get Xe. Therefore, this\nstep is performed in the Auxiliary Equations block.");
    blk = fill_super_block (blk, tmp_diag);

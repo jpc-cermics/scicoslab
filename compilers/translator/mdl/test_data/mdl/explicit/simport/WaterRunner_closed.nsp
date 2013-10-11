@@ -45501,7 +45501,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_125 ();
    params = cell (0, 3);
-       params.concatd[{"T_win", "2*pi/freq", "window (s)"}];
+       params.concatd[{"T_win", "2 * %pi / freq", "window (s)"}];
        params.concatd[{"x_init", "0", "Initial condition"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -45521,7 +45521,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_126 ();
    params = cell (0, 3);
-       params.concatd[{"T_win", "2*pi/freq", "window (s)"}];
+       params.concatd[{"T_win", "2 * %pi / freq", "window (s)"}];
        params.concatd[{"x_init", "y_0", "Initial condition"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -45541,7 +45541,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_127 ();
    params = cell (0, 3);
-       params.concatd[{"T_win", "2*pi/freq", "window (s)"}];
+       params.concatd[{"T_win", "2 * %pi / freq", "window (s)"}];
        params.concatd[{"x_init", "0", "Initial condition"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -45561,7 +45561,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_128 ();
    params = cell (0, 3);
-       params.concatd[{"T_win", "2*pi/freq", "window (s)"}];
+       params.concatd[{"T_win", "2 * %pi / freq", "window (s)"}];
        params.concatd[{"x_init", "0", "Initial condition"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
@@ -45581,8 +45581,8 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_129 ();
    params = cell (0, 3);
-       params.concatd[{"T_win", "2*pi/freq", "window (s)"}];
-       params.concatd[{"x_init", "[0 0]", "Initial condition"}]
+       params.concatd[{"T_win", "2 * %pi / freq", "window (s)"}];
+       params.concatd[{"x_init", "[0,0]", "Initial condition"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag81] = add_block (scsm, blk);
@@ -45601,7 +45601,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 270);
    tmp_diag = subsystem_130 ();
    params = cell (0, 3);
-       params.concatd[{"T_win", "2*pi/freq", "window (s)"}];
+       params.concatd[{"T_win", "2 * %pi / freq", "window (s)"}];
        params.concatd[{"x_init", "omega_0", "Initial condition"}]
    blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);

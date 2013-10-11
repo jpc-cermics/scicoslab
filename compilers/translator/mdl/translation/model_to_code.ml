@@ -742,6 +742,9 @@ and mask_super_block_object block_id super_scsm_id blk_object code =
       let set_opt e x = function
         | None -> Some x
         | _ -> Say.fatal_error e in
+      let set_type_opt =
+        set_opt (Printf.sprintf
+          "in mask parameter: %S set twice" "Type") in
       let set_name_opt =
         set_opt (Printf.sprintf
           "in mask parameter: %S set twice" "Name") in
@@ -751,41 +754,56 @@ and mask_super_block_object block_id super_scsm_id blk_object code =
       let set_value_opt =
         set_opt (Printf.sprintf
           "in mask parameter: %S set twice" "Value") in
-      let rec loop name_opt prompt_opt value_opt = function
-        | [] -> name_opt, prompt_opt, value_opt
+      let rec loop type_opt name_opt prompt_opt value_opt = function
+        | [] -> type_opt, name_opt, prompt_opt, value_opt
+        | Deep_object_type object_type :: items ->
+          loop (set_type_opt object_type type_opt) name_opt prompt_opt value_opt items
         | Deep_object_name object_name :: items ->
-          loop (set_name_opt object_name name_opt) prompt_opt value_opt items
+          loop type_opt (set_name_opt object_name name_opt) prompt_opt value_opt items
         | Deep_object_binding {
-          Binding.bound_ident = "Prompt";
-          bound_value = prompt_value;
-        } :: items ->
-          loop
-            name_opt (set_prompt_opt prompt_value prompt_opt) value_opt items
+            Binding.bound_ident = "Prompt";
+            bound_value = prompt_value;
+          } :: items ->
+          loop type_opt name_opt (set_prompt_opt prompt_value prompt_opt)
+            value_opt items
         | Deep_object_binding {
-          Binding.bound_ident = "Value";
-          bound_value = value_value;
-        } :: items ->
-          loop name_opt prompt_opt (set_value_opt value_value value_opt) items
-        | (Deep_object_binding _
-              | Deep_object_type _
-              | Deep_object_vendor_binding _
-              | Deep_object_array _
-              | Deep_object_item _) :: items ->
-          loop name_opt prompt_opt value_opt items in
-      let name_opt, prompt_opt, value_opt =
-        loop None None None deep_object_items in
-      match name_opt, prompt_opt, value_opt with
-      | Some name, Some prompt, Some value -> (Si name, {
-        param_prompt =
+            Binding.bound_ident = "Value";
+            bound_value = value_value;
+          } :: items ->
+          loop type_opt name_opt prompt_opt (set_value_opt value_value value_opt) items
+        | (
+            Deep_object_binding _
+          | Deep_object_vendor_binding _
+          | Deep_object_array _
+          | Deep_object_item _
+          ) :: items ->
+          loop type_opt name_opt prompt_opt value_opt items in
+
+      let type_opt, name_opt, prompt_opt, value_opt =
+        loop None None None None deep_object_items in
+
+      match type_opt, name_opt, prompt_opt, value_opt with
+      | Some typ, Some name, Some prompt, Some value ->
+        let param_value_as_string =
           Mdl_basics_to_explicit_ast.string_of_deep_value
-            (Printf.sprintf "a %S of a paramtere was not a string" "Prompt")
-            prompt;
-        param_value = Ss (
-          Mdl_basics_to_explicit_ast.string_of_deep_value
-            (Printf.sprintf "a %S of a paramtere was not a string" "Value")
-            value);
-      })
-      | _, _, _ -> Say.fatal_error "an incomplete mask parameter was found" in
+            (Printf.sprintf "a %S of a parameter was not a string" "Value")
+            value in
+        let param_value =
+          if typ = "edit" then
+            Sv param_value_as_string else
+          if typ = "popup" then
+            Ss param_value_as_string else
+          Say.fatal_error (Printf.sprintf
+            "mask parameter type %s is unknown" typ)  in
+
+        Si name, {
+          param_prompt =
+            Mdl_basics_to_explicit_ast.string_of_deep_value
+              (Printf.sprintf "a %S of a parameter was not a string" "Prompt")
+              prompt;
+          param_value = param_value;
+        }
+      | _, _, _, _ -> Say.fatal_error "an incomplete mask parameter was found" in
 
     let find_mask_in_deep_array_items items =
 
