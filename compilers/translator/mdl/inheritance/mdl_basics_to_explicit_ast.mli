@@ -20,23 +20,22 @@
      and checked with respect to various type constraints or range constraints.
 *)
 
-val explicit_error : string -> 'a
+open Say;;
+
+val explicit_error : Say.message -> 'a
 ;;
 
-val bool_of_deep_value : string -> Mdl_deep_ast.deep_value -> bool
+val bool_of_deep_value : message -> Mdl_deep_ast.deep_value -> bool
 ;;
 
-val string_of_deep_value : string -> Mdl_deep_ast.deep_value -> string
+val string_of_deep_value : message -> Mdl_deep_ast.deep_value -> string
 ;;
 
-val color_of_deep_value : Mdl_deep_ast.deep_value -> string
-;;
-
-val natural_of_deep_value : string -> Mdl_deep_ast.deep_value -> int
+val natural_of_deep_value : message -> Mdl_deep_ast.deep_value -> int
 ;;
 
 val natural_list_of_deep_value :
-  string -> Mdl_deep_ast.deep_value -> int list
+  message -> Mdl_deep_ast.deep_value -> int list
 ;;
 
 val ports_of_deep_value : Mdl_deep_ast.deep_value -> int list

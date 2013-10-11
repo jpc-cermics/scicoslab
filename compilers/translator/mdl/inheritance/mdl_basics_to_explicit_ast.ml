@@ -30,41 +30,44 @@ let explicit_error s =
 let natural_of_deep_value = Mdl_ast_to_deep_ast.natural_of_deep_value;;
 
 let bool_of_deep_value message = function
-  | Deep_bool b -> b
-  | Deep_string _
-  | Deep_int _(*string*)
-  | Deep_float _(*string*)
-  | Deep_ident _(*ident*)
-  | Deep_bindings _(*deep_bindings*)
-  | Deep_vector _(*deep_list*)
-  | Deep_matrix _(*deep_value_list*) ->
-    explicit_error (Printf.sprintf "Unknown boolean for %s" message)
+  | Mdl_deep_ast.Deep_bool bool -> bool
+  | Mdl_deep_ast.Deep_string "on" -> true
+  | Mdl_deep_ast.Deep_string "off" -> false
+  | Mdl_deep_ast.Deep_float s
+  | Mdl_deep_ast.Deep_int s
+  | Mdl_deep_ast.Deep_string s ->
+    explicit_error (Printf.sprintf
+      "Wrong boolean for %s: %S is not a boolean"
+      message s)
+  | Mdl_deep_ast.Deep_ident _
+  | Mdl_deep_ast.Deep_bindings _
+  | Mdl_deep_ast.Deep_vector _
+  | Mdl_deep_ast.Deep_matrix _ ->
+    explicit_error (Printf.sprintf "Wrong boolean for %s" message)
 ;;
 
 let string_of_deep_value message = function
   | Deep_string s -> s
-  | Deep_int _(*string*)
-  | Deep_bool _(*bool*)
-  | Deep_float _(*string*)
-  | Deep_ident _(*ident*)
-  | Deep_bindings _(*deep_bindings*)
-  | Deep_vector _(*deep_value_list*)
-  | Deep_matrix _(*deep_value_list*) ->
+  | Deep_int _
+  | Deep_bool _
+  | Deep_float _
+  | Deep_ident _
+  | Deep_bindings _
+  | Deep_vector _
+  | Deep_matrix _ ->
     explicit_error (Printf.sprintf "Unknown string for %s" message)
 ;;
-
-let color_of_deep_value = string_of_deep_value "color";;
 
 let natural_list_of_deep_value message = function
   | Deep_vector deep_value_list ->
     List.map (natural_of_deep_value message) deep_value_list
-  | Deep_bool _(*bool*)
-  | Deep_float _(*string*)
-  | Deep_int _(*string*)
-  | Deep_string _(*string*)
-  | Deep_ident _(*ident*)
-  | Deep_bindings _(*deep_bindings*)
-  | Deep_matrix _(*deep_value_list*) ->
+  | Deep_bool _
+  | Deep_float _
+  | Deep_int _
+  | Deep_string _
+  | Deep_ident _
+  | Deep_bindings _
+  | Deep_matrix _ ->
     explicit_error (Printf.sprintf "Unknown value list for %s" message)
 ;;
 

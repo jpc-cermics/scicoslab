@@ -62,20 +62,6 @@ let explicit_font_of_full_deep_font = function
   | _ -> explicit_error "explicit_font: incomplete deep font specification"
 ;;
 
-let bool_of_deep_value = function
-  | Mdl_deep_ast.Deep_bool bool -> bool
-  | Mdl_deep_ast.Deep_string "on" -> true
-  | Mdl_deep_ast.Deep_string "off" -> false
-  | Mdl_deep_ast.Deep_float s
-  | Mdl_deep_ast.Deep_int s
-  | Mdl_deep_ast.Deep_string s -> explicit_error (Printf.sprintf "%S is not a boolean" s)
-  | Mdl_deep_ast.Deep_ident _
-  | Mdl_deep_ast.Deep_bindings _
-  | Mdl_deep_ast.Deep_vector _
-  | Mdl_deep_ast.Deep_matrix _ ->
-    explicit_error "Waiting for a boolean but found a complex value"
-;;
-
 (* Given a deep font with partial font information, modify it with the
   specified default font to get a fully qualified font. *)
 let inherit_default_in_deep_font =
@@ -985,7 +971,7 @@ let rec explicit_block
         let { Binding.bound_ident = _; bound_value = v; } =
           Hashtbl.find binding_table
             Mdl_ast_functions.treat_as_atomic_unit_ident in
-        Some (bool_of_deep_value v)
+        Some (bool_of_deep_value "treat as atomic unit" v)
       else None in
 
     Explicit_block_regular {
