@@ -819,46 +819,48 @@ and mask_super_block_object block_id super_scsm_id blk_object code =
             | Deep_array_vendor_configset _
             | Deep_array_binding _  -> accu
             | Deep_array_object {
-              deep_object_id = _object_id;
-              deep_object_classname = _class_name_option;
-              deep_object_propname = _prop_name_option;
-              deep_object_items = deep_object_items;
-            } ->
-              find_mask_parameter_in_deep_object_items deep_object_items
-              :: accu in
+                deep_object_id = _object_id;
+                deep_object_classname = _class_name_option;
+                deep_object_propname = _prop_name_option;
+                deep_object_items = deep_object_items;
+              } ->
+              find_mask_parameter_in_deep_object_items deep_object_items ::
+                accu in
           loop accu (succ i) else
-          match accu with
-          | [] -> None
-          | _ -> Some (List.rev accu) in
+        match accu with
+        | [] -> []
+        | _ -> List.rev accu in
       loop [] 0 in
 
-    let find_mask_params_value_in_object_items ident =
+    let find_mask_params_value_in_object_items propname_ident =
 
       let rec find_value = function
-      | [] -> None
+      | [] -> []
       | (Deep_object_type _
         | Deep_object_name _
         | Deep_object_vendor_binding _
-        | Deep_object_item _
-(* if deep_object_propname = Some "Parameters";
-   then only one name.prompt,value triple.
-    Name                    "aeromodel"
-    Prompt                  "Aero Model Selection"
-    Value                   "AC.Aero.use_FASER_aero"
- *)
         | Deep_object_binding _) :: items -> find_value items
+      | Deep_object_item {
+          deep_object_id = _object_id;
+          deep_object_classname = _class_name_option;
+          deep_object_propname = Some propname;
+          deep_object_items = deep_object_items;
+        } :: _items when propname = propname_ident ->
+        [ find_mask_parameter_in_deep_object_items deep_object_items ]
       | Deep_object_array {
           deep_array_type = Array_type "Simulink.MaskParameter";
           deep_array_propname = propname;
           deep_array_bindings = deep_array_items;
-        } :: _items when propname = ident ->
+        } :: _items when propname = propname_ident ->
         find_mask_in_deep_array_items deep_array_items
-      | Deep_object_array {
-          deep_array_type =
-            (Struct | Cell | Handle | Array_type _);
-          deep_array_propname = _propname;
-          deep_array_bindings = _deep_array_items;
-        } :: items ->
+      | (Deep_object_array {
+           deep_array_type =
+             (Struct | Cell | Handle | Array_type _);
+           deep_array_propname = _;
+           deep_array_bindings = _;
+         }
+        | Deep_object_item _
+        ) :: items ->
         find_value items in
 
       find_value in
@@ -868,19 +870,13 @@ and mask_super_block_object block_id super_scsm_id blk_object code =
      | Some descr -> host_string_of_deep_value descr
      | None -> "?" in
 
-   let mask_params_value_option =
+   let mask_params =
      find_mask_params_value_in_object_items "Parameters"
        blk_object.deep_object_items in
-
-   let mask_params =
-     match mask_params_value_option with
-     | None -> []
-     | Some mask_params -> mask_params in
 
    let mask = {
        mask_description = mask_description;
        mask_params = mask_params;
-(*    (host_ident * param_mask_value) list *)
     } in
 
     let add_mask_display code =

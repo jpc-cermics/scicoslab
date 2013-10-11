@@ -67,7 +67,12 @@ module Specific_transl : Code_to_host_spec.HOST_SPECIFIC_TRANSL = struct
   ;;
 
   let set_diagram_context_format =
-    format_of_string "%a = [...@       %a];@ "
+    format_of_string
+      "@[<v 2>\
+       %a = [...@ \
+         %a]\
+       @]\
+       ;@ "
   ;;
 
   let host_prelude =

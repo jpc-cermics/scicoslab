@@ -158,7 +158,7 @@ let print_context ppf =
 
   let print_bindings comment ppf bindings =
     let binding, bindings = bindings in
-    Format.fprintf ppf "[@[<v>%a@]]"
+    Format.fprintf ppf "@[<v>%a@]"
       (pr_bindings comment)
       (binding :: bindings) in
 
