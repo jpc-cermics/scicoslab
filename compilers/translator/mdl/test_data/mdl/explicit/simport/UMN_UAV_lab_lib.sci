@@ -141,6 +141,10 @@ function scsm = subsystem_0 ()
    blk = set_block_size (blk, [52, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_1 ();
+   params = struct ();
+       
+   blk = set_block_mask (blk, params, "?");
+   blk = set_block_icon (blk, "image(imread(''subsystems.bmp'', ''bmp''))");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_super_block ();
@@ -157,6 +161,10 @@ function scsm = subsystem_0 ()
    blk = set_block_size (blk, [52, 45]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_2 ();
+   params = struct ();
+       
+   blk = set_block_mask (blk, params, "?");
+   blk = set_block_icon (blk, "image(imread(''signals.bmp'', ''bmp''))");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag0] = add_block (scsm, blk);
 

@@ -504,6 +504,18 @@ function scsm = subsystem_0 ()
    blk = set_block_size (blk, [120, 60]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_1 ();
+   params = struct ();
+       params.slcdStr.value = "";
+       params.slcdStr.prompt = "Display label (maximum  8 characters):";
+       params.slcdLine.value = "1";
+       params.slcdLine.prompt = "Display at line:";
+       params.slcdFormat.value = "Decimal";
+       params.slcdFormat.prompt = "Display format:"
+   blk = set_block_mask (blk, params, "Displays the numeric value from the block input port. The display truncates the input value to show only the integer portion. Use Display at line parameter to select the row. Use Display format parameter to select the format of the number: decimal or hexadecimal.");
+   blk = set_block_icon (blk, "[data,map] = imread(''LCD.gif'');pic = ind2rgb(data, map);\nimage(pic, [0.32,0.25,0.35,0.55]);\nlineText = sprintf(''Line %d'', slcdLine);\ntext(0.5, 0.15, lineText, ''horizontalAlignment'', ''center'');\nport_label(''input'', 1, '''');\ncolor(''blue'');\ntext(0.65, 0.87, ''LEGO'', ''horizontalAlignment'', ''left'');");
+   ctx = ...
+         "realtime.internal.nxtLcdSysCallback";
+   tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_super_block ();
@@ -548,6 +560,16 @@ function scsm = subsystem_0 ()
    blk = set_block_size (blk, [120, 60]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_2 ();
+   params = struct ();
+       params.sportNumber.value = "A";
+       params.sportNumber.prompt = "NXT brick output port:";
+       params.sstopAction.value = "Brake";
+       params.sstopAction.prompt = "Stop action:"
+   blk = set_block_mask (blk, params, "Controls the speed of the motor based on the value (-100 - 100) of the block input port. Select the NXT brick output port parameter to which the motor is connected. When the block input value is zero, Stop action parameter determines whether the motor actively brakes or passively coasts.");
+   blk = set_block_icon (blk, "[data,map] = imread(''motor.gif'');pic = ind2rgb(data, map);\nimage(pic, [0.32,0.25,0.35,0.55]);\nswitch sportNumber\n  case 1\n    text(0.5, 0.15, ''Port A'', ''horizontalAlignment'', ''center'');\n  case 2\n    text(0.5, 0.15, ''Port B'', ''horizontalAlignment'', ''center'');\n  case 3\n    text(0.5, 0.15, ''Port C'', ''horizontalAlignment'', ''center'');\nend\nport_label(''input'', 1, '''');\ncolor(''blue'');\ntext(0.65, 0.87, ''LEGO'', ''horizontalAlignment'', ''left'');");
+   ctx = ...
+         "realtime.internal.nxtMotorSysCallback;";
+   tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_super_block ();
@@ -657,6 +679,20 @@ function scsm = subsystem_0 ()
    blk = set_block_size (blk, [120, 60]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_3 ();
+   params = struct ();
+       params.sinputMode.value = "Frequency and volume";
+       params.sinputMode.prompt = "Input mode:";
+       params.sspeakerFreq.value = "100";
+       params.sspeakerFreq.prompt = "Frequency (Hz):";
+       params.sspeakerVolume.value = "50";
+       params.sspeakerVolume.prompt = "Volume (0 - 100):";
+       params.sspeakerDuration.value = "100";
+       params.sspeakerDuration.prompt = "Speaker duration (ms):"
+   blk = set_block_mask (blk, params, "Plays a tone through the NXT brick built-in speaker. The Freq block input port controls the tone frequency in Hertz (Hz). The Vol block input port controls the tone volume (0-100). Speaker duration (ms) parameter sets the length of time the speaker plays the tone in milliseconds (ms). Use Input mode parameter to select block input ports for frequency, volume, or both.");
+   blk = set_block_icon (blk, "inputMode = get_param(gcb, ''sinputMode'');\nif (isequal(inputMode, ''Volume only''))\n  port_label(''input'', 1, ''Vol'');\nelseif (isequal(inputMode, ''Frequency only''))\n  port_label(''input'', 1, ''Freq'');\nelse \n  port_label(''input'', 1, ''Freq'');\n  port_label(''input'', 2, ''Vol'');\nend\n[data,map] = imread(''speaker.gif'');pic = ind2rgb(data, map);\nimage(pic, [0.32,0.25,0.35,0.55]);\ncolor(''blue'');\ntext(0.65, 0.87, ''LEGO'', ''horizontalAlignment'', ''left'');");
+   ctx = ...
+         "realtime.internal.nxtSpeakerSysCallback(''MaskInitialization'')";
+   tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag11] = add_block (scsm, blk);
    blk = instantiate_super_block ();

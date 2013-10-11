@@ -3957,6 +3957,10 @@ function scsm = subsystem_16 ()
    blk = set_block_size (blk, [50, 29]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_17 ();
+   params = cell (0, 3);
+       
+   blk = set_block_mask (blk, params, "?");
+   blk = set_block_icon (blk, "disp(''L_EB'')");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag25] = add_block (scsm, blk);
    blk = instantiate_block ("INTEGRAL_m");
@@ -4701,6 +4705,32 @@ function scsm = subsystem_18 ()
    blk = set_block_size (blk, [215, 188]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_19 ();
+   params = cell (0, 3);
+       
+   blk = set_block_mask (blk, params, "Set the boolean Aero Model Selection flag to 1 to use the FASER aerodynamic\nmodel; otherwise, the Ultra Stick aero model will be used.\n\nThis is done in this block''s Mask Initialization commands. Also set is the\naxes input for computing the forces and moments from the coefficients.");
+   ctx = [...
+         "if aeromodel";
+   "  set_param([bdroot, ...";
+   "            ''/Flight Test System/Aircraft/Nonlinear UAV Model/Forces and Moments/Aerodynamic Forces and Moments/Aero Model'' ...";
+   "            ], ''BlockChoice'', ''FASER'')";
+   "  set_param([bdroot, ...";
+   "            ''/Flight Test System/Aircraft/Nonlinear UAV Model/Forces and Moments/Aerodynamic Forces and Moments/Forces and Moments Calculation '' ...";
+   "            ], ''inputAxes'', ''Stability'')";
+   "  set_param([bdroot, ...";
+   "            ''/Flight Test System/Aircraft/Nonlinear UAV Model/Forces and Moments/Aerodynamic Forces and Moments/Forces and Moments Calculation '' ...";
+   "            ], ''outputMomentAxes'', ''Stability'')";
+   "else ";
+   "  set_param([bdroot, ...";
+   "            ''/Flight Test System/Aircraft/Nonlinear UAV Model/Forces and Moments/Aerodynamic Forces and Moments/Aero Model'' ...";
+   "            ], ''BlockChoice'', ''Ultrastick'')";
+   "  set_param([bdroot, ...";
+   "            ''/Flight Test System/Aircraft/Nonlinear UAV Model/Forces and Moments/Aerodynamic Forces and Moments/Forces and Moments Calculation '' ...";
+   "            ], ''inputAxes'', ''Wind'')";
+   "  set_param([bdroot, ...";
+   "            ''/Flight Test System/Aircraft/Nonlinear UAV Model/Forces and Moments/Aerodynamic Forces and Moments/Forces and Moments Calculation '' ...";
+   "            ], ''outputMomentAxes'', ''Wind'')";
+   "end"];
+   tmp_diag = set_diagram_context (tmp_diag, ctx);
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_super_block ();
@@ -5055,6 +5085,22 @@ function scsm = subsystem_15 ()
    blk = set_block_size (blk, [190, 230]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_16 ();
+   params = cell (0, 3);
+       params.concatd[{"units", "Metric (MKS)", "Units:"}];
+       params.concatd[{"mtype", "Fixed", "Mass type:"}];
+       params.concatd[{"rep", "Euler Angles", "Representation:"}];
+       params.concatd[{"xme_0", "TrimCondition.InertialIni", "Initial position in inertial axes [Xe,Ye,Ze]:"}];
+       params.concatd[{"Vm_0", "TrimCondition.VelocitiesIni", "Initial velocity in body axes [U,v,w]:"}];
+       params.concatd[{"eul_0", "TrimCondition.AttitudeIni", "Initial Euler orientation [roll, pitch, yaw]:"}];
+       params.concatd[{"pm_0", "TrimCondition.RatesIni", "Initial body rotation rates [p,q,r]:"}];
+       params.concatd[{"mass_0", "AC.Mass", "Initial mass:"}];
+       params.concatd[{"mass_e", "0.5", "Empty mass:"}];
+       params.concatd[{"mass_f", "2.0", "Full mass:"}];
+       params.concatd[{"inertia", "AC.Inertia.Matrix", "Inertia:"}];
+       params.concatd[{"inertia_e", "eye(3)", "Empty inertia matrix:"}];
+       params.concatd[{"inertia_f", "2*eye(3)", "Full inertia matrix:"}];
+       params.concatd[{"k_quat", "1.0", "Gain for quaternion normalization:"}]
+   blk = set_block_mask (blk, params, "Integrate the six-degrees-of-freedom equations of motion in body axis.\n\nThis block has been modified from the original Aerospace Blockset \nimplementation. The inertial position vector (Xe) is no longer computed. \nThe original block did not have a way to add steady state winds to the \ninertial velocities (Ve) prior to integrating to get Xe. Therefore, this\nstep is performed in the Auxiliary Equations block.");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_super_block ();
@@ -9469,6 +9515,10 @@ function scsm = subsystem_0 ()
    blk = set_block_size (blk, [114, 95]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_1 ();
+   params = cell (0, 3);
+       
+   blk = set_block_mask (blk, params, "?");
+   blk = set_block_icon (blk, "x = 0: .1: 2 * %pi;\nplot(x, sin(x) + rand(size(x)) * .5)");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_super_block ();

@@ -802,6 +802,10 @@ function scsm = subsystem_2 ()
    blk = set_block_size (blk, [75, 139]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_3 ();
+   params = struct ();
+       
+   blk = set_block_mask (blk, params, "Embedded MATLAB block");
+   blk = set_block_icon (blk, "bgColor = Simulink.Root.ColorString2Rgb(get_param(gcbh, ''BackgroundColor''));\nimage(imread(''private/eml_membrane_16.png'', ''png'', ''BackgroundColor'',  ...\n            bgColor(1: 3)), ''center'');disp([10,10,''fcn''])");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_block ("MUX");
@@ -899,6 +903,14 @@ function scsm = subsystem_0 ()
    blk = set_block_size (blk, [100, 52]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_1 ();
+   params = struct ();
+       params.Ron.value = "0.01";
+       params.Ron.prompt = "Ron";
+       params.Vd.value = "0.7";
+       params.Vd.prompt = "Vd";
+       params.n.value = "100";
+       params.n.prompt = "n"
+   blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_block ("CONST_m");
@@ -1076,6 +1088,9 @@ function scsm = subsystem_0 ()
    blk = set_block_size (blk, [100, 52]);
    blk = set_block_theta (blk, 0);
    tmp_diag = subsystem_2 ();
+   params = struct ();
+       
+   blk = set_block_mask (blk, params, "?");
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag9] = add_block (scsm, blk);
    scsm = add_explicit_link (scsm, [block_tag1, "3"], [block_tag5, "1"], [135, 0]);
