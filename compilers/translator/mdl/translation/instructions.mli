@@ -15,14 +15,11 @@
 
 (** The set of instructions to generate Scicos schemes. *)
 
-open Mdl_ast;;
-open Mdl_deep_ast;;
-
 type diagram_name = string
 ;;
 
 type scicos_color =
-  | Sc of rgb_color
+  | Sc of Mdl_deep_ast.rgb_color
 ;;
 
 type scicos_block_type =
@@ -150,7 +147,7 @@ and instruction =
   | Set_block_flip of host_block_ident * bool
   | Set_block_icon of host_block_ident * matlab_code
   | Set_block_icon_text of host_block_ident * text
-  | Set_block_ident of host_block_ident * block_name
+  | Set_block_ident of host_block_ident * Mdl_ast.block_name
   | Set_block_mask of host_block_ident * mask
   | Set_block_nin of host_block_ident * Mdl_basics.natural
   | Set_block_nout of host_block_ident * Mdl_basics.natural
@@ -168,7 +165,7 @@ and instruction =
   | Set_function_call of
       host_ident * host_function_ident * host_ident list
 
-  | Set_model_name of host_model_ident * model_name
+  | Set_model_name of host_model_ident * Mdl_ast.model_name
 
   | Set_model_close_fcn of host_model_ident * matlab_code
   | Set_model_final_simulation_time of host_model_ident * matlab_value
