@@ -564,12 +564,12 @@ let rec print_instruction ppf = function
       print_target_diagram_ident scsm_id
       zoom_factor
   | Set_model_initial_simulation_time (mod_id, sv) ->
-    Format.fprintf ppf "%a = set_model_initial_simulation_time (%a, %a)"
+    Format.fprintf ppf "%a = set_initial_time (%a, %a)"
       print_target_model_ident mod_id
       print_target_model_ident mod_id
       print_target_value sv
   | Set_model_final_simulation_time (mod_id, sv) ->
-    Format.fprintf ppf "%a = set_model_final_simulation_time (%a, %a)"
+    Format.fprintf ppf "%a = set_final_time (%a, %a)"
       print_target_model_ident mod_id
       print_target_model_ident mod_id
       print_target_value sv
@@ -622,12 +622,12 @@ let rec print_instruction ppf = function
     Format.fprintf ppf "%a = %a;@ "
       print_target_ident tol
       print_scicos_simulation_parameters scicos_simulation_parameters;
-    Format.fprintf ppf "%a = set_model_solver_parameters (%a, %a)"
+    Format.fprintf ppf "%a = set_solver_parameters (%a, %a)"
       print_target_model_ident mod_id
       print_target_model_ident mod_id
       print_target_ident tol
   | Set_super_block_atomic_property (block_id, scicos_bool) ->
-    Format.fprintf ppf "%a = set_super_block_atomic_property (%a, %a)"
+    Format.fprintf ppf "%a = set_atomic_property (%a, %a)"
       print_target_block_ident block_id
       print_target_block_ident block_id
       print_target_bool scicos_bool
