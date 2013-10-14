@@ -46,7 +46,6 @@ let char_for_entity = function
     fatal_error (Printf.sprintf "unknown XML entity %S" entity)
 ;;
 
-
 let initial_string_buffer = String.create 256;;
 
 let string_buff = ref initial_string_buffer
