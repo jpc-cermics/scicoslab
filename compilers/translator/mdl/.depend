@@ -328,8 +328,8 @@
 ./inheritance/mdl_basics_explicit_ast.cmi : ./dast/mdl_deep_ast.cmi \
     ./parsing/mdl_block_types.cmi ./basics/mdl_basics.cmi \
     ./parsing/mdl_ast.cmi
-./inheritance/mdl_basics_to_explicit_ast.cmi : ./dast/mdl_deep_ast.cmi \
-    ./inheritance/mdl_basics_explicit_ast.cmi
+./inheritance/mdl_basics_to_explicit_ast.cmi : ./configuration/say.cmi \
+    ./dast/mdl_deep_ast.cmi ./inheritance/mdl_basics_explicit_ast.cmi
 ./inheritance/mdl_interface_explicit_ast.cmi : ./dast/mdl_deep_ast.cmi \
     ./configuration/mdl_configuration.cmi \
     ./inheritance/mdl_basics_explicit_ast.cmi ./parsing/mdl_ast.cmi \
