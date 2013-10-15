@@ -29,7 +29,8 @@ char ::= #x9 | #xA | #xD
   /* any Unicode character, excluding the surrogate
      blocks, FFFE, and FFFF. */
   | [#x20-#xD7FF]
-  | [#xE000-#xFFFD] | [#x10000-#x10FFFF]
+  | [#xE000-#xFFFD]
+  | [#x10000-#x10FFFF]
 
 white_space_char = ' ' | '\t' | '\r' | '\n'
  (* (#x20 | #x9 | #xD | #xA) *)
