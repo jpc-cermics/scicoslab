@@ -1,6 +1,8 @@
-(* From
-http://www.w3.org/TR/xml/
-*)
+(* From URL http://www.w3.org/TR/xml/ *)
+
+(*
+1 Introduction
+
 2 Documents
 
 [Definition: A data object is an XML document if it is well-formed, as
@@ -19,23 +21,27 @@ meets certain further constraints.]
 
 Document
 [1]   	document	   ::=   	prolog element Misc*
+*)
 
 (* [2] *)
+(* The complete set of characters *)
 char ::= #x9 | #xA | #xD
   /* any Unicode character, excluding the surrogate
      blocks, FFFE, and FFFF. */
   | [#x20-#xD7FF]
   | [#xE000-#xFFFD] | [#x10000-#x10FFFF]
 
-space = ' ' | '\t' | '\r' | '\n'
+white_space_char = ' ' | '\t' | '\r' | '\n'
  (* (#x20 | #x9 | #xD | #xA) *)
 
 (* [3] *)
-s = space +
+space = white_space_char +
+
+s = white_space_char +
 
 (* Names and Tokens *)
 (* [4] *)
-name_start_char = [ ':' '_' 'a'-'z' 'A'-'Z' ]
+name_start_char = [ ':' '_' 'a' - 'z' 'A' - 'Z' ]
 (* And also
    | [#xC0-#xD6] | [#xD8-#xF6] | [#xF8-#x2FF] | [#x370-#x37D] | [#x37F-#x1FFF]
    | [#x200C-#x200D] | [#x2070-#x218F] | [#x2C00-#x2FEF] | [#x3001-#xD7FF]
@@ -43,13 +49,13 @@ name_start_char = [ ':' '_' 'a'-'z' 'A'-'Z' ]
 *)
 
 (* [4a] *)
-name_char = name_start_char | [ '-' '.' '0'-'9' ]
+name_in_char = name_start_char | [ '-' '.' '0'-'9' ]
 (* And also
    | #xB7 | [#x0300-#x036F] | [#x203F-#x2040]
 *)
 
 (* [5] *)
-name = name_start_char name_char*
+name = name_start_char name_in_char*
 (* No name could start by xml or match
    (('X'|'x') ('M'|'m') ('L'|'l')) *)
 
