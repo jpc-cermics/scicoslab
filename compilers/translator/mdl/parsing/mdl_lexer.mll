@@ -415,7 +415,7 @@ let whites = [ ' ' '\t' ]*
 
 (** {6 Floating point numbers} *)
 
-let decimal_digit = [ '0'-'9' ]
+let decimal_digit = [ '0' - '9' ]
 let unsigned_decimal_literal = decimal_digit ( decimal_digit | '_' )*
 
 let sign = [ '+' '-' ]
