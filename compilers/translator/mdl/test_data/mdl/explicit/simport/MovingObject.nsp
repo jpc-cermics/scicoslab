@@ -413,7 +413,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 1);
+   blk = set_atomic_property (blk, 1);
    blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
    blk = set_block_fg_color (blk, [0, 0, 1]);
    blk = set_block_nin (blk, 2);
@@ -663,9 +663,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 MovingObject = subsystem_0 ();
-MovingObject = set_model_final_simulation_time (MovingObject, "%inf");
+MovingObject = set_final_time (MovingObject, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
-MovingObject = set_model_solver_parameters (MovingObject, tol);
+MovingObject = set_solver_parameters (MovingObject, tol);
 close_fcn = ...
    ["clear(''line_row'')"];
 MovingObject = set_model_close_fcn (MovingObject, close_fcn);

@@ -132,9 +132,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 const_chain2 = subsystem_0 ();
-const_chain2 = set_model_final_simulation_time (const_chain2, "10.0");
+const_chain2 = set_final_time (const_chain2, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "VariableStepDiscrete"; "auto" ];
-const_chain2 = set_model_solver_parameters (const_chain2, tol);
+const_chain2 = set_solver_parameters (const_chain2, tol);
 wks = ...
    [];
 const_chain2 = set_model_workspace (const_chain2, wks);

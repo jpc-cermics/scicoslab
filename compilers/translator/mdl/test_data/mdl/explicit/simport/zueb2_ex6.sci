@@ -619,9 +619,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Ueb2_ex4 = subsystem_0 ();
-Ueb2_ex4 = set_model_final_simulation_time (Ueb2_ex4, "0.3");
+Ueb2_ex4 = set_final_time (Ueb2_ex4, "0.3");
 tol = [ "auto"; "1e-3"; "auto"; "0.3"; "0"; "ode15s"; "auto" ];
-Ueb2_ex4 = set_model_solver_parameters (Ueb2_ex4, tol);
+Ueb2_ex4 = set_solver_parameters (Ueb2_ex4, tol);
 wks = ...
    [];
 Ueb2_ex4 = set_model_workspace (Ueb2_ex4, wks);

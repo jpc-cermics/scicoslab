@@ -411,9 +411,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sumMultipleInputs = subsystem_0 ();
-sumMultipleInputs = set_model_final_simulation_time (sumMultipleInputs, "10.0");
+sumMultipleInputs = set_final_time (sumMultipleInputs, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-sumMultipleInputs = set_model_solver_parameters (sumMultipleInputs, tol);
+sumMultipleInputs = set_solver_parameters (sumMultipleInputs, tol);
 wks = ...
    [];
 sumMultipleInputs = set_model_workspace (sumMultipleInputs, wks);

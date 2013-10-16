@@ -345,7 +345,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [645, 199, 1645, 830]);
    scsm = set_diagram_name (scsm, "AveragedBoost_week11");
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 3);
@@ -385,9 +385,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 AveragedBoost_week11 = subsystem_0 ();
-AveragedBoost_week11 = set_model_final_simulation_time (AveragedBoost_week11, "3");
+AveragedBoost_week11 = set_final_time (AveragedBoost_week11, "3");
 tol = [ "auto"; "1e-3"; "auto"; "3"; "0"; "ode23t"; ".01" ];
-AveragedBoost_week11 = set_model_solver_parameters (AveragedBoost_week11, tol);
+AveragedBoost_week11 = set_solver_parameters (AveragedBoost_week11, tol);
 wks = ...
    [];
 AveragedBoost_week11 = set_model_workspace (AveragedBoost_week11, wks);

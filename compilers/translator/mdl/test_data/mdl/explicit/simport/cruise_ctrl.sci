@@ -549,9 +549,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 cruise_ctrl = subsystem_0 ();
-cruise_ctrl = set_model_final_simulation_time (cruise_ctrl, "30");
+cruise_ctrl = set_final_time (cruise_ctrl, "30");
 tol = [ "auto"; "1e-3"; "auto"; "30"; "0"; "ode45"; "0.1" ];
-cruise_ctrl = set_model_solver_parameters (cruise_ctrl, tol);
+cruise_ctrl = set_solver_parameters (cruise_ctrl, tol);
 preload_fcn = ...
    ["m = 1000;";
     "alpha = [40,25,16,12,10];";

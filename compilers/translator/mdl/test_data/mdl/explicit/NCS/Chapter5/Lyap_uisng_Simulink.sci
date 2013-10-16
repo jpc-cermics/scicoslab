@@ -280,7 +280,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 270);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -510,7 +510,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag11] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 1);
+   blk = set_atomic_property (blk, 1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -560,9 +560,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Lyap_uisng_Simulink = subsystem_0 ();
-Lyap_uisng_Simulink = set_model_final_simulation_time (Lyap_uisng_Simulink, "1000");
+Lyap_uisng_Simulink = set_final_time (Lyap_uisng_Simulink, "1000");
 tol = [ "auto"; "1e-3"; "auto"; "1000"; "0"; "ode45"; "deltat / 100" ];
-Lyap_uisng_Simulink = set_model_solver_parameters (Lyap_uisng_Simulink, tol);
+Lyap_uisng_Simulink = set_solver_parameters (Lyap_uisng_Simulink, tol);
 preload_fcn = ...
    ["if ~exist(''A'')";
     "  A = [0,1;-100,-14.1421];";

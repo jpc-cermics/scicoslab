@@ -329,7 +329,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 2);
@@ -458,7 +458,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag12] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -558,9 +558,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 thermo_table = subsystem_0 ();
-thermo_table = set_model_final_simulation_time (thermo_table, "2 * 24 * 60 * 60");
+thermo_table = set_final_time (thermo_table, "2 * 24 * 60 * 60");
 tol = [ "1e-6"; "1e-3"; "auto"; "2 * 24 * 60 * 60"; "0"; "ode45"; "auto" ];
-thermo_table = set_model_solver_parameters (thermo_table, tol);
+thermo_table = set_solver_parameters (thermo_table, tol);
 preload_fcn = ...
    ["thermdat";
     "time = [0: .25: 48] * 3600"];

@@ -678,9 +678,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 math_test = subsystem_0 ();
-math_test = set_model_final_simulation_time (math_test, "10.0");
+math_test = set_final_time (math_test, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-math_test = set_model_solver_parameters (math_test, tol);
+math_test = set_solver_parameters (math_test, tol);
 wks = ...
    [];
 math_test = set_model_workspace (math_test, wks);

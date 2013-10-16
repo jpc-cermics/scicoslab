@@ -140,9 +140,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 MatLab7 = subsystem_0 ();
-MatLab7 = set_model_final_simulation_time (MatLab7, "10.0");
+MatLab7 = set_final_time (MatLab7, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-MatLab7 = set_model_solver_parameters (MatLab7, tol);
+MatLab7 = set_solver_parameters (MatLab7, tol);
 wks = ...
    [];
 MatLab7 = set_model_workspace (MatLab7, wks);

@@ -587,7 +587,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag22] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -603,7 +603,7 @@ function scsm = subsystem_0 ()
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag23] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -710,9 +710,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 capasplan2 = subsystem_0 ();
-capasplan2 = set_model_final_simulation_time (capasplan2, "1210.0");
+capasplan2 = set_final_time (capasplan2, "1210.0");
 tol = [ "1e-6"; "1e-3"; "auto"; "1210.0"; "0"; "ode45"; "auto" ];
-capasplan2 = set_model_solver_parameters (capasplan2, tol);
+capasplan2 = set_solver_parameters (capasplan2, tol);
 wks = ...
    [];
 capasplan2 = set_model_workspace (capasplan2, wks);

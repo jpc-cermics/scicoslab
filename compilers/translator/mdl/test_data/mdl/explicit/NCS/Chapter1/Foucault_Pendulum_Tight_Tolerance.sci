@@ -283,9 +283,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Foucault_Pendulum_Tight_Tolerance = subsystem_0 ();
-Foucault_Pendulum_Tight_Tolerance = set_model_final_simulation_time (Foucault_Pendulum_Tight_Tolerance, "10 * Tstop");
+Foucault_Pendulum_Tight_Tolerance = set_final_time (Foucault_Pendulum_Tight_Tolerance, "10 * Tstop");
 tol = [ "auto"; "1e-7"; "auto"; "10 * Tstop"; "0"; "ode45"; "2400" ];
-Foucault_Pendulum_Tight_Tolerance = set_model_solver_parameters (Foucault_Pendulum_Tight_Tolerance, tol);
+Foucault_Pendulum_Tight_Tolerance = set_solver_parameters (Foucault_Pendulum_Tight_Tolerance, tol);
 preload_fcn = ...
    ["OmegaE = 7.2722e-05";
     "OmegaP = 2 * %pi / 60";

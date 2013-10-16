@@ -176,7 +176,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [305, 191, 1084, 708]);
    scsm = set_diagram_name (scsm, "Foerderanlage_ReglerSmithPraed_VO");
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 2);
@@ -194,9 +194,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Foerderanlage_ReglerSmithPraed_VO = subsystem_0 ();
-Foerderanlage_ReglerSmithPraed_VO = set_model_final_simulation_time (Foerderanlage_ReglerSmithPraed_VO, "200");
+Foerderanlage_ReglerSmithPraed_VO = set_final_time (Foerderanlage_ReglerSmithPraed_VO, "200");
 tol = [ "auto"; "1e-3"; "auto"; "200"; "0"; "ode45"; "0.01" ];
-Foerderanlage_ReglerSmithPraed_VO = set_model_solver_parameters (Foerderanlage_ReglerSmithPraed_VO, tol);
+Foerderanlage_ReglerSmithPraed_VO = set_solver_parameters (Foerderanlage_ReglerSmithPraed_VO, tol);
 wks = ...
    [];
 Foerderanlage_ReglerSmithPraed_VO = set_model_workspace (Foerderanlage_ReglerSmithPraed_VO, wks);

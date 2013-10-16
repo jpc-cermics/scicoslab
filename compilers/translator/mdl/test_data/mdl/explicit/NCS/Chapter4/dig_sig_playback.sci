@@ -114,9 +114,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 dig_sig_playback = subsystem_0 ();
-dig_sig_playback = set_model_final_simulation_time (dig_sig_playback, "10.0");
+dig_sig_playback = set_final_time (dig_sig_playback, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "VariableStepDiscrete"; "auto" ];
-dig_sig_playback = set_model_solver_parameters (dig_sig_playback, tol);
+dig_sig_playback = set_solver_parameters (dig_sig_playback, tol);
 wks = ...
    [];
 dig_sig_playback = set_model_workspace (dig_sig_playback, wks);

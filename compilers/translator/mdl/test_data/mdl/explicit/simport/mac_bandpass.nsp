@@ -247,9 +247,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 mac_bandpass = subsystem_0 ();
-mac_bandpass = set_model_final_simulation_time (mac_bandpass, "10.0");
+mac_bandpass = set_final_time (mac_bandpass, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-mac_bandpass = set_model_solver_parameters (mac_bandpass, tol);
+mac_bandpass = set_solver_parameters (mac_bandpass, tol);
 wks = ...
    [];
 mac_bandpass = set_model_workspace (mac_bandpass, wks);

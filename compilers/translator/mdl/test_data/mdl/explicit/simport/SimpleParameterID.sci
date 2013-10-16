@@ -279,9 +279,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 SimpleParameterID = subsystem_0 ();
-SimpleParameterID = set_model_final_simulation_time (SimpleParameterID, "10.0");
+SimpleParameterID = set_final_time (SimpleParameterID, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-SimpleParameterID = set_model_solver_parameters (SimpleParameterID, tol);
+SimpleParameterID = set_solver_parameters (SimpleParameterID, tol);
 wks = ...
    [];
 SimpleParameterID = set_model_workspace (SimpleParameterID, wks);

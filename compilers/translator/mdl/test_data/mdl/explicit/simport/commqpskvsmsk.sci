@@ -526,9 +526,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 commqpskvsmsk = subsystem_0 ();
-commqpskvsmsk = set_model_final_simulation_time (commqpskvsmsk, "1e4");
+commqpskvsmsk = set_final_time (commqpskvsmsk, "1e4");
 tol = [ "auto"; "1e-3"; "auto"; "1e4"; "0"; "ode45"; "auto" ];
-commqpskvsmsk = set_model_solver_parameters (commqpskvsmsk, tol);
+commqpskvsmsk = set_solver_parameters (commqpskvsmsk, tol);
 close_fcn = ...
    ["clear(''qpskSigsOut'')"];
 commqpskvsmsk = set_model_close_fcn (commqpskvsmsk, close_fcn);

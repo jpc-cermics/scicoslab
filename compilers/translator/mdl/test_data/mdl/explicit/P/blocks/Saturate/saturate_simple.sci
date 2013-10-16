@@ -187,9 +187,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 saturate_simple = subsystem_0 ();
-saturate_simple = set_model_final_simulation_time (saturate_simple, "10.0");
+saturate_simple = set_final_time (saturate_simple, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-saturate_simple = set_model_solver_parameters (saturate_simple, tol);
+saturate_simple = set_solver_parameters (saturate_simple, tol);
 wks = ...
    [];
 saturate_simple = set_model_workspace (saturate_simple, wks);

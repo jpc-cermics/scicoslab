@@ -454,9 +454,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 PredicteurSmith = subsystem_0 ();
-PredicteurSmith = set_model_final_simulation_time (PredicteurSmith, "40");
+PredicteurSmith = set_final_time (PredicteurSmith, "40");
 tol = [ "auto"; "1e-3"; "auto"; "40"; "0"; "ode45"; "auto" ];
-PredicteurSmith = set_model_solver_parameters (PredicteurSmith, tol);
+PredicteurSmith = set_solver_parameters (PredicteurSmith, tol);
 wks = ...
    [];
 PredicteurSmith = set_model_workspace (PredicteurSmith, wks);

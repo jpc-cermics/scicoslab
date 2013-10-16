@@ -149,9 +149,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 TCM_Enc = subsystem_0 ();
-TCM_Enc = set_model_final_simulation_time (TCM_Enc, "1e-4");
+TCM_Enc = set_final_time (TCM_Enc, "1e-4");
 tol = [ "auto"; "1e-3"; "auto"; "1e-4"; "0"; "VariableStepDiscrete"; "auto" ];
-TCM_Enc = set_model_solver_parameters (TCM_Enc, tol);
+TCM_Enc = set_solver_parameters (TCM_Enc, tol);
 wks = ...
    [];
 TCM_Enc = set_model_workspace (TCM_Enc, wks);

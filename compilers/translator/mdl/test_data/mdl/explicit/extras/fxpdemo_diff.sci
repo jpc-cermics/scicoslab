@@ -486,7 +486,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag19] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 0);
@@ -789,9 +789,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 fxpdemo_diff = subsystem_0 ();
-fxpdemo_diff = set_model_final_simulation_time (fxpdemo_diff, "10");
+fxpdemo_diff = set_final_time (fxpdemo_diff, "10");
 tol = [ "1e-6"; "1e-3"; "auto"; "10"; "0"; "ode5"; "auto" ];
-fxpdemo_diff = set_model_solver_parameters (fxpdemo_diff, tol);
+fxpdemo_diff = set_solver_parameters (fxpdemo_diff, tol);
 preload_fcn = ...
    ["preload_diff"];
 fxpdemo_diff = set_model_preload_fcn (fxpdemo_diff, preload_fcn);

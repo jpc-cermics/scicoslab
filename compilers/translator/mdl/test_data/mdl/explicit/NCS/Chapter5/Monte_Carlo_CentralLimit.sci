@@ -518,9 +518,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Monte_Carlo_CentralLimit = subsystem_0 ();
-Monte_Carlo_CentralLimit = set_model_final_simulation_time (Monte_Carlo_CentralLimit, "n");
+Monte_Carlo_CentralLimit = set_final_time (Monte_Carlo_CentralLimit, "n");
 tol = [ "auto"; "1e-3"; "auto"; "n"; "0"; "FixedStepDiscrete"; "auto" ];
-Monte_Carlo_CentralLimit = set_model_solver_parameters (Monte_Carlo_CentralLimit, tol);
+Monte_Carlo_CentralLimit = set_solver_parameters (Monte_Carlo_CentralLimit, tol);
 stop_fcn = ...
    ["y = simout.signals.values;";
     "hist(y, 100)"];

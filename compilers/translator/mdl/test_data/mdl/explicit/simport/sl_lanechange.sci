@@ -284,9 +284,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sl_lanechange = subsystem_0 ();
-sl_lanechange = set_model_final_simulation_time (sl_lanechange, "10.0");
+sl_lanechange = set_final_time (sl_lanechange, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-sl_lanechange = set_model_solver_parameters (sl_lanechange, tol);
+sl_lanechange = set_solver_parameters (sl_lanechange, tol);
 wks = ...
    [];
 sl_lanechange = set_model_workspace (sl_lanechange, wks);

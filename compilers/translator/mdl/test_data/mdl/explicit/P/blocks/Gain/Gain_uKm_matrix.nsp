@@ -164,9 +164,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Gain_uKm_matrix = subsystem_0 ();
-Gain_uKm_matrix = set_model_final_simulation_time (Gain_uKm_matrix, "1");
+Gain_uKm_matrix = set_final_time (Gain_uKm_matrix, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode45"; "auto" ];
-Gain_uKm_matrix = set_model_solver_parameters (Gain_uKm_matrix, tol);
+Gain_uKm_matrix = set_solver_parameters (Gain_uKm_matrix, tol);
 wks = ...
    [];
 Gain_uKm_matrix = set_model_workspace (Gain_uKm_matrix, wks);

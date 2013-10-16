@@ -203,9 +203,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_concurrent_execution_plant = subsystem_0 ();
-sldemo_concurrent_execution_plant = set_model_final_simulation_time (sldemo_concurrent_execution_plant, "10.0");
+sldemo_concurrent_execution_plant = set_final_time (sldemo_concurrent_execution_plant, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode3"; "auto" ];
-sldemo_concurrent_execution_plant = set_model_solver_parameters (sldemo_concurrent_execution_plant, tol);
+sldemo_concurrent_execution_plant = set_solver_parameters (sldemo_concurrent_execution_plant, tol);
 wks = ...
    [];
 sldemo_concurrent_execution_plant = set_model_workspace (sldemo_concurrent_execution_plant, wks);

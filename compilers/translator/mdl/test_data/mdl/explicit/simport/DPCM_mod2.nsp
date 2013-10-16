@@ -260,9 +260,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 DPCM_mod2 = subsystem_0 ();
-DPCM_mod2 = set_model_final_simulation_time (DPCM_mod2, "4");
+DPCM_mod2 = set_final_time (DPCM_mod2, "4");
 tol = [ "auto"; "1e-3"; "auto"; "4"; "0"; "VariableStepDiscrete"; "0.00009" ];
-DPCM_mod2 = set_model_solver_parameters (DPCM_mod2, tol);
+DPCM_mod2 = set_solver_parameters (DPCM_mod2, tol);
 stop_fcn = ...
    ["max = length(pcm_out.signals.values);";
     "s = serial(''COM1'', ''BaudRate'', 921600, ''OutputBufferSize'', 32000, ''InputBufferSize'',  ...";

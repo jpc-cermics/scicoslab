@@ -170,9 +170,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 EchoSimple = subsystem_0 ();
-EchoSimple = set_model_final_simulation_time (EchoSimple, "30.0");
+EchoSimple = set_final_time (EchoSimple, "30.0");
 tol = [ "auto"; "1e-3"; "auto"; "30.0"; "0"; "ode45"; "auto" ];
-EchoSimple = set_model_solver_parameters (EchoSimple, tol);
+EchoSimple = set_solver_parameters (EchoSimple, tol);
 wks = ...
    [];
 EchoSimple = set_model_workspace (EchoSimple, wks);

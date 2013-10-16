@@ -500,9 +500,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Hysteresis_current_controller = subsystem_0 ();
-Hysteresis_current_controller = set_model_final_simulation_time (Hysteresis_current_controller, "10.0");
+Hysteresis_current_controller = set_final_time (Hysteresis_current_controller, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-Hysteresis_current_controller = set_model_solver_parameters (Hysteresis_current_controller, tol);
+Hysteresis_current_controller = set_solver_parameters (Hysteresis_current_controller, tol);
 wks = ...
    [];
 Hysteresis_current_controller = set_model_workspace (Hysteresis_current_controller, wks);

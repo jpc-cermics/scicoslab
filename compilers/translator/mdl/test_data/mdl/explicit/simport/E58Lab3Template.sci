@@ -461,7 +461,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag11] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 1]);
    blk = set_block_nin (blk, 4);
@@ -491,9 +491,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 E58_Lab3Template = subsystem_0 ();
-E58_Lab3Template = set_model_final_simulation_time (E58_Lab3Template, "2");
+E58_Lab3Template = set_final_time (E58_Lab3Template, "2");
 tol = [ "auto"; "1e-3"; "auto"; "2"; "0"; "ode4"; "auto" ];
-E58_Lab3Template = set_model_solver_parameters (E58_Lab3Template, tol);
+E58_Lab3Template = set_solver_parameters (E58_Lab3Template, tol);
 close_fcn = ...
    ["rtwprivate(''ssgencode'', ''ModelCloseRequest'', ''rtwShell'')"];
 E58_Lab3Template = set_model_close_fcn (E58_Lab3Template, close_fcn);

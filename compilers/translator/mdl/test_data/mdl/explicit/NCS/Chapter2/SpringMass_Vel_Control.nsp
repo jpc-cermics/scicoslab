@@ -345,9 +345,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 SpringMass_Vel_Control = subsystem_0 ();
-SpringMass_Vel_Control = set_model_final_simulation_time (SpringMass_Vel_Control, "30");
+SpringMass_Vel_Control = set_final_time (SpringMass_Vel_Control, "30");
 tol = [ "auto"; "1e-3"; "auto"; "30"; "0"; "ode45"; "0.1" ];
-SpringMass_Vel_Control = set_model_solver_parameters (SpringMass_Vel_Control, tol);
+SpringMass_Vel_Control = set_solver_parameters (SpringMass_Vel_Control, tol);
 preload_fcn = ...
    ["K = 20;";
     "D = 2;";

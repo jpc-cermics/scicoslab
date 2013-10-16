@@ -848,9 +848,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 seg_dyn = subsystem_0 ();
-seg_dyn = set_model_final_simulation_time (seg_dyn, "50");
+seg_dyn = set_final_time (seg_dyn, "50");
 tol = [ "auto"; "auto"; "auto"; "50"; "0"; "ode45"; "auto" ];
-seg_dyn = set_model_solver_parameters (seg_dyn, tol);
+seg_dyn = set_solver_parameters (seg_dyn, tol);
 wks = ...
    [];
 seg_dyn = set_model_workspace (seg_dyn, wks);

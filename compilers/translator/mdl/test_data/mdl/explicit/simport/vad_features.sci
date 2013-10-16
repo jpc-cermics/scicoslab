@@ -295,9 +295,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 vad_features = subsystem_0 ();
-vad_features = set_model_final_simulation_time (vad_features, "585.51");
+vad_features = set_final_time (vad_features, "585.51");
 tol = [ "auto"; "1e-3"; "auto"; "585.51"; "0"; "VariableStepDiscrete"; "auto" ];
-vad_features = set_model_solver_parameters (vad_features, tol);
+vad_features = set_solver_parameters (vad_features, tol);
 wks = ...
    ["DataTag0"];
 vad_features = set_model_workspace (vad_features, wks);

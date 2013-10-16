@@ -552,7 +552,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 7);
@@ -1090,7 +1090,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 5);
@@ -1191,9 +1191,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 ThreeTankModelIITBombay = subsystem_0 ();
-ThreeTankModelIITBombay = set_model_final_simulation_time (ThreeTankModelIITBombay, "2000");
+ThreeTankModelIITBombay = set_final_time (ThreeTankModelIITBombay, "2000");
 tol = [ "auto"; "1e-3"; "auto"; "2000"; "0"; "ode3"; "auto" ];
-ThreeTankModelIITBombay = set_model_solver_parameters (ThreeTankModelIITBombay, tol);
+ThreeTankModelIITBombay = set_solver_parameters (ThreeTankModelIITBombay, tol);
 wks = ...
    [];
 ThreeTankModelIITBombay = set_model_workspace (ThreeTankModelIITBombay, wks);

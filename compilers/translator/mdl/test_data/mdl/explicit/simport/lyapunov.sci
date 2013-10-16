@@ -363,9 +363,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 lyapunov = subsystem_0 ();
-lyapunov = set_model_final_simulation_time (lyapunov, "7.5");
+lyapunov = set_final_time (lyapunov, "7.5");
 tol = [ "auto"; "1e-3"; "auto"; "7.5"; "0"; "ode1"; "auto" ];
-lyapunov = set_model_solver_parameters (lyapunov, tol);
+lyapunov = set_solver_parameters (lyapunov, tol);
 wks = ...
    [];
 lyapunov = set_model_workspace (lyapunov, wks);

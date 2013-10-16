@@ -149,9 +149,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 saturate_dynamic = subsystem_0 ();
-saturate_dynamic = set_model_final_simulation_time (saturate_dynamic, "10.0");
+saturate_dynamic = set_final_time (saturate_dynamic, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-saturate_dynamic = set_model_solver_parameters (saturate_dynamic, tol);
+saturate_dynamic = set_solver_parameters (saturate_dynamic, tol);
 wks = ...
    [];
 saturate_dynamic = set_model_workspace (saturate_dynamic, wks);

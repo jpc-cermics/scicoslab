@@ -501,7 +501,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -738,9 +738,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Clocksim = subsystem_0 ();
-Clocksim = set_model_final_simulation_time (Clocksim, "1000");
+Clocksim = set_final_time (Clocksim, "1000");
 tol = [ "1e-6"; "1e-3"; "auto"; "1000"; "0"; "ode5"; "auto" ];
-Clocksim = set_model_solver_parameters (Clocksim, tol);
+Clocksim = set_solver_parameters (Clocksim, tol);
 preload_fcn = ...
    [" // Data";
     "plength = 0.2485 // length in meters";

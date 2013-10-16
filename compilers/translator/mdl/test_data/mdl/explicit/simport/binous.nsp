@@ -211,9 +211,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 binous = subsystem_0 ();
-binous = set_model_final_simulation_time (binous, "5");
+binous = set_final_time (binous, "5");
 tol = [ "auto"; "1e-3"; "auto"; "5"; "0"; "ode3"; "0.1" ];
-binous = set_model_solver_parameters (binous, tol);
+binous = set_solver_parameters (binous, tol);
 wks = ...
    [];
 binous = set_model_workspace (binous, wks);

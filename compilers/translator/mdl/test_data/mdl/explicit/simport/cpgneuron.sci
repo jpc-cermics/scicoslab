@@ -525,9 +525,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 cpgneuron = subsystem_0 ();
-cpgneuron = set_model_final_simulation_time (cpgneuron, "100");
+cpgneuron = set_final_time (cpgneuron, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode45"; "auto" ];
-cpgneuron = set_model_solver_parameters (cpgneuron, tol);
+cpgneuron = set_solver_parameters (cpgneuron, tol);
 wks = ...
    [];
 cpgneuron = set_model_workspace (cpgneuron, wks);

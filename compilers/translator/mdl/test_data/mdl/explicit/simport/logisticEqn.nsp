@@ -149,9 +149,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 logisticEqn = subsystem_0 ();
-logisticEqn = set_model_final_simulation_time (logisticEqn, "100");
+logisticEqn = set_final_time (logisticEqn, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode45"; "auto" ];
-logisticEqn = set_model_solver_parameters (logisticEqn, tol);
+logisticEqn = set_solver_parameters (logisticEqn, tol);
 wks = ...
    [];
 logisticEqn = set_model_workspace (logisticEqn, wks);

@@ -103,9 +103,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 optimisation_simple = subsystem_0 ();
-optimisation_simple = set_model_final_simulation_time (optimisation_simple, "10.0");
+optimisation_simple = set_final_time (optimisation_simple, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-optimisation_simple = set_model_solver_parameters (optimisation_simple, tol);
+optimisation_simple = set_solver_parameters (optimisation_simple, tol);
 wks = ...
    [];
 optimisation_simple = set_model_workspace (optimisation_simple, wks);

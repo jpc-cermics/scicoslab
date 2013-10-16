@@ -78,9 +78,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 uppg11_11 = subsystem_0 ();
-uppg11_11 = set_model_final_simulation_time (uppg11_11, "10.0");
+uppg11_11 = set_final_time (uppg11_11, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode1"; "auto" ];
-uppg11_11 = set_model_solver_parameters (uppg11_11, tol);
+uppg11_11 = set_solver_parameters (uppg11_11, tol);
 wks = ...
    [];
 uppg11_11 = set_model_workspace (uppg11_11, wks);

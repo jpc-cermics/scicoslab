@@ -220,9 +220,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 mm3motorP = subsystem_0 ();
-mm3motorP = set_model_final_simulation_time (mm3motorP, "10");
+mm3motorP = set_final_time (mm3motorP, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode45"; "auto" ];
-mm3motorP = set_model_solver_parameters (mm3motorP, tol);
+mm3motorP = set_solver_parameters (mm3motorP, tol);
 wks = ...
    [];
 mm3motorP = set_model_workspace (mm3motorP, wks);

@@ -535,9 +535,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 DataTypeConversion = subsystem_0 ();
-DataTypeConversion = set_model_final_simulation_time (DataTypeConversion, "10.0");
+DataTypeConversion = set_final_time (DataTypeConversion, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-DataTypeConversion = set_model_solver_parameters (DataTypeConversion, tol);
+DataTypeConversion = set_solver_parameters (DataTypeConversion, tol);
 wks = ...
    [];
 DataTypeConversion = set_model_workspace (DataTypeConversion, wks);

@@ -128,7 +128,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 0);
@@ -225,9 +225,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_tableplot = subsystem_0 ();
-sldemo_tableplot = set_model_final_simulation_time (sldemo_tableplot, "22");
+sldemo_tableplot = set_final_time (sldemo_tableplot, "22");
 tol = [ "auto"; "1e-3"; "auto"; "22"; "0"; "ode2"; "auto" ];
-sldemo_tableplot = set_model_solver_parameters (sldemo_tableplot, tol);
+sldemo_tableplot = set_solver_parameters (sldemo_tableplot, tol);
 stop_fcn = ...
    ["sldemo_tableplot_comet(luth, logsOut)"];
 sldemo_tableplot = set_model_stop_fcn (sldemo_tableplot, stop_fcn);

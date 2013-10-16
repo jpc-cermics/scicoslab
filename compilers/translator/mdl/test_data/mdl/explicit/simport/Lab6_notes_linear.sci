@@ -419,9 +419,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Lab5_notes = subsystem_0 ();
-Lab5_notes = set_model_final_simulation_time (Lab5_notes, "4.5");
+Lab5_notes = set_final_time (Lab5_notes, "4.5");
 tol = [ "auto"; "1e-3"; "auto"; "4.5"; "0"; "VariableStepDiscrete"; "auto" ];
-Lab5_notes = set_model_solver_parameters (Lab5_notes, tol);
+Lab5_notes = set_solver_parameters (Lab5_notes, tol);
 wks = ...
    [];
 Lab5_notes = set_model_workspace (Lab5_notes, wks);

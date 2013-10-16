@@ -444,9 +444,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 LogicalOperatorMultipleInput = subsystem_0 ();
-LogicalOperatorMultipleInput = set_model_final_simulation_time (LogicalOperatorMultipleInput, "10.0");
+LogicalOperatorMultipleInput = set_final_time (LogicalOperatorMultipleInput, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-LogicalOperatorMultipleInput = set_model_solver_parameters (LogicalOperatorMultipleInput, tol);
+LogicalOperatorMultipleInput = set_solver_parameters (LogicalOperatorMultipleInput, tol);
 wks = ...
    [];
 LogicalOperatorMultipleInput = set_model_workspace (LogicalOperatorMultipleInput, wks);

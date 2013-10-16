@@ -205,9 +205,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_mrv_sig_filter1_prototype = subsystem_0 ();
-sldemo_mrv_sig_filter1_prototype = set_model_final_simulation_time (sldemo_mrv_sig_filter1_prototype, "10.0");
+sldemo_mrv_sig_filter1_prototype = set_final_time (sldemo_mrv_sig_filter1_prototype, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-sldemo_mrv_sig_filter1_prototype = set_model_solver_parameters (sldemo_mrv_sig_filter1_prototype, tol);
+sldemo_mrv_sig_filter1_prototype = set_solver_parameters (sldemo_mrv_sig_filter1_prototype, tol);
 wks = ...
    [];
 sldemo_mrv_sig_filter1_prototype = set_model_workspace (sldemo_mrv_sig_filter1_prototype, wks);

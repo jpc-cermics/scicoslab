@@ -539,9 +539,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 lab = subsystem_0 ();
-lab = set_model_final_simulation_time (lab, "10");
+lab = set_final_time (lab, "10");
 tol = [ "1e-6"; "1e-3"; "auto"; "10"; "0"; "ode2"; "auto" ];
-lab = set_model_solver_parameters (lab, tol);
+lab = set_solver_parameters (lab, tol);
 wks = ...
    [];
 lab = set_model_workspace (lab, wks);

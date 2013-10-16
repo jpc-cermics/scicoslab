@@ -1183,9 +1183,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sl_quadcopter = subsystem_0 ();
-sl_quadcopter = set_model_final_simulation_time (sl_quadcopter, "20");
+sl_quadcopter = set_final_time (sl_quadcopter, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "ode45"; "0.1" ];
-sl_quadcopter = set_model_solver_parameters (sl_quadcopter, tol);
+sl_quadcopter = set_solver_parameters (sl_quadcopter, tol);
 init_fcn = ...
    [" // load parameters of the default quadrotor";
     "disp(''Quadrotor parameters loaded by InitFcn'')";

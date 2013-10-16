@@ -661,9 +661,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Lorenz1 = subsystem_0 ();
-Lorenz1 = set_model_final_simulation_time (Lorenz1, "100");
+Lorenz1 = set_final_time (Lorenz1, "100");
 tol = [ "auto"; "1e-6"; "auto"; "100"; "0"; "ode45"; "1" ];
-Lorenz1 = set_model_solver_parameters (Lorenz1, tol);
+Lorenz1 = set_solver_parameters (Lorenz1, tol);
 preload_fcn = ...
    ["Sigma = 10;";
     "Rho = 28;";

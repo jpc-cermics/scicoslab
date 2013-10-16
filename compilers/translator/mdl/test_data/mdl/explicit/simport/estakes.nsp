@@ -452,9 +452,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 estakes = subsystem_0 ();
-estakes = set_model_final_simulation_time (estakes, "10.0");
+estakes = set_final_time (estakes, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-estakes = set_model_solver_parameters (estakes, tol);
+estakes = set_solver_parameters (estakes, tol);
 wks = ...
    [];
 estakes = set_model_workspace (estakes, wks);

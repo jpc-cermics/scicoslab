@@ -174,9 +174,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 rt2 = subsystem_0 ();
-rt2 = set_model_final_simulation_time (rt2, "10.0");
+rt2 = set_final_time (rt2, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-rt2 = set_model_solver_parameters (rt2, tol);
+rt2 = set_solver_parameters (rt2, tol);
 wks = ...
    [];
 rt2 = set_model_workspace (rt2, wks);

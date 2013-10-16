@@ -178,9 +178,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Mux_Demux = subsystem_0 ();
-Mux_Demux = set_model_final_simulation_time (Mux_Demux, "10.0");
+Mux_Demux = set_final_time (Mux_Demux, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-Mux_Demux = set_model_solver_parameters (Mux_Demux, tol);
+Mux_Demux = set_solver_parameters (Mux_Demux, tol);
 wks = ...
    [];
 Mux_Demux = set_model_workspace (Mux_Demux, wks);

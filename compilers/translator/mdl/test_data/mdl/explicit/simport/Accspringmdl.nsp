@@ -209,9 +209,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Accspringmdl = subsystem_0 ();
-Accspringmdl = set_model_final_simulation_time (Accspringmdl, "0.1");
+Accspringmdl = set_final_time (Accspringmdl, "0.1");
 tol = [ "auto"; "1e-3"; "auto"; "0.1"; "0"; "ode23s"; "auto" ];
-Accspringmdl = set_model_solver_parameters (Accspringmdl, tol);
+Accspringmdl = set_solver_parameters (Accspringmdl, tol);
 wks = ...
    [];
 Accspringmdl = set_model_workspace (Accspringmdl, wks);

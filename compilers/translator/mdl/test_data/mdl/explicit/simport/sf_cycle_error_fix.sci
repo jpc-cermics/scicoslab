@@ -106,7 +106,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [64, 87, 479, 303]);
    scsm = set_diagram_name (scsm, "sf_cycle_error_fix");
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 0);
@@ -132,9 +132,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sf_cycle_error_fix = subsystem_0 ();
-sf_cycle_error_fix = set_model_final_simulation_time (sf_cycle_error_fix, "10.0");
+sf_cycle_error_fix = set_final_time (sf_cycle_error_fix, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-sf_cycle_error_fix = set_model_solver_parameters (sf_cycle_error_fix, tol);
+sf_cycle_error_fix = set_solver_parameters (sf_cycle_error_fix, tol);
 wks = ...
    [];
 sf_cycle_error_fix = set_model_workspace (sf_cycle_error_fix, wks);

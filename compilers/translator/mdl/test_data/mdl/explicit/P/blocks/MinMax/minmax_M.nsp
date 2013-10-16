@@ -257,9 +257,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 minmax_M = subsystem_0 ();
-minmax_M = set_model_final_simulation_time (minmax_M, "10.0");
+minmax_M = set_final_time (minmax_M, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-minmax_M = set_model_solver_parameters (minmax_M, tol);
+minmax_M = set_solver_parameters (minmax_M, tol);
 wks = ...
    [];
 minmax_M = set_model_workspace (minmax_M, wks);

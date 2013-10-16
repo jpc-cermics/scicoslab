@@ -170,7 +170,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 270);
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 0);
@@ -635,9 +635,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_hydrod = subsystem_0 ();
-sldemo_hydrod = set_model_final_simulation_time (sldemo_hydrod, "0.1");
+sldemo_hydrod = set_final_time (sldemo_hydrod, "0.1");
 tol = [ "1e-6"; "1e-3"; "auto"; "0.1"; "0"; "ode45"; "auto" ];
-sldemo_hydrod = set_model_solver_parameters (sldemo_hydrod, tol);
+sldemo_hydrod = set_solver_parameters (sldemo_hydrod, tol);
 wks = ...
    [" // Load the initial conditions and initialization data";
     " // Using the same MAT file as ";

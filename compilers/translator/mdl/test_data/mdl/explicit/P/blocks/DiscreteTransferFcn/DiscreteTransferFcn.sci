@@ -322,9 +322,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 DiscreteTransferFcn = subsystem_0 ();
-DiscreteTransferFcn = set_model_final_simulation_time (DiscreteTransferFcn, "10.0");
+DiscreteTransferFcn = set_final_time (DiscreteTransferFcn, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode3"; "auto" ];
-DiscreteTransferFcn = set_model_solver_parameters (DiscreteTransferFcn, tol);
+DiscreteTransferFcn = set_solver_parameters (DiscreteTransferFcn, tol);
 wks = ...
    [];
 DiscreteTransferFcn = set_model_workspace (DiscreteTransferFcn, wks);

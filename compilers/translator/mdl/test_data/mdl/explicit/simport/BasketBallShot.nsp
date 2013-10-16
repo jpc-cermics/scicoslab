@@ -449,7 +449,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag17] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 1);
+   blk = set_atomic_property (blk, 1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -464,7 +464,7 @@ function scsm = subsystem_0 ()
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag18] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 1);
+   blk = set_atomic_property (blk, 1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -994,9 +994,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 BasketBallShot = subsystem_0 ();
-BasketBallShot = set_model_final_simulation_time (BasketBallShot, "10");
+BasketBallShot = set_final_time (BasketBallShot, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode5"; "auto" ];
-BasketBallShot = set_model_solver_parameters (BasketBallShot, tol);
+BasketBallShot = set_solver_parameters (BasketBallShot, tol);
 wks = ...
    [];
 BasketBallShot = set_model_workspace (BasketBallShot, wks);

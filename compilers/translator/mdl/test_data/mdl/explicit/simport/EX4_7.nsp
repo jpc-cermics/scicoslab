@@ -71,9 +71,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 EX4_7 = subsystem_0 ();
-EX4_7 = set_model_final_simulation_time (EX4_7, "t_stop");
+EX4_7 = set_final_time (EX4_7, "t_stop");
 tol = [ "auto"; "1e-3"; "auto"; "t_stop"; "0"; "ode45"; "auto" ];
-EX4_7 = set_model_solver_parameters (EX4_7, tol);
+EX4_7 = set_solver_parameters (EX4_7, tol);
 wks = ...
    [];
 EX4_7 = set_model_workspace (EX4_7, wks);

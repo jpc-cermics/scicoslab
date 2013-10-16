@@ -122,9 +122,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 MultiportSwitchVectorInput = subsystem_0 ();
-MultiportSwitchVectorInput = set_model_final_simulation_time (MultiportSwitchVectorInput, "10.0");
+MultiportSwitchVectorInput = set_final_time (MultiportSwitchVectorInput, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-MultiportSwitchVectorInput = set_model_solver_parameters (MultiportSwitchVectorInput, tol);
+MultiportSwitchVectorInput = set_solver_parameters (MultiportSwitchVectorInput, tol);
 wks = ...
    [];
 MultiportSwitchVectorInput = set_model_workspace (MultiportSwitchVectorInput, wks);

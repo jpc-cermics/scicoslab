@@ -354,9 +354,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 flightcode = subsystem_0 ();
-flightcode = set_model_final_simulation_time (flightcode, "10.0");
+flightcode = set_final_time (flightcode, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-flightcode = set_model_solver_parameters (flightcode, tol);
+flightcode = set_solver_parameters (flightcode, tol);
 wks = ...
    [];
 flightcode = set_model_workspace (flightcode, wks);

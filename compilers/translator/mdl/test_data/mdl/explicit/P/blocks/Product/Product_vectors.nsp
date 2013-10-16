@@ -532,9 +532,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Product_vectors = subsystem_0 ();
-Product_vectors = set_model_final_simulation_time (Product_vectors, "1");
+Product_vectors = set_final_time (Product_vectors, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode45"; "auto" ];
-Product_vectors = set_model_solver_parameters (Product_vectors, tol);
+Product_vectors = set_solver_parameters (Product_vectors, tol);
 wks = ...
    [];
 Product_vectors = set_model_workspace (Product_vectors, wks);

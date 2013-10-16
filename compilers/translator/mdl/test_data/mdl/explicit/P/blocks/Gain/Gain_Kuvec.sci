@@ -249,9 +249,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Gain_Kuvec = subsystem_0 ();
-Gain_Kuvec = set_model_final_simulation_time (Gain_Kuvec, "1");
+Gain_Kuvec = set_final_time (Gain_Kuvec, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode45"; "auto" ];
-Gain_Kuvec = set_model_solver_parameters (Gain_Kuvec, tol);
+Gain_Kuvec = set_solver_parameters (Gain_Kuvec, tol);
 wks = ...
    [];
 Gain_Kuvec = set_model_workspace (Gain_Kuvec, wks);

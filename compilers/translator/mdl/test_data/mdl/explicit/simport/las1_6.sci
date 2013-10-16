@@ -438,9 +438,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 las1_6 = subsystem_0 ();
-las1_6 = set_model_final_simulation_time (las1_6, "300");
+las1_6 = set_final_time (las1_6, "300");
 tol = [ "1e-3"; "1e-3"; "auto"; "300"; "0"; "VariableStepDiscrete"; "10" ];
-las1_6 = set_model_solver_parameters (las1_6, tol);
+las1_6 = set_solver_parameters (las1_6, tol);
 wks = ...
    [];
 las1_6 = set_model_workspace (las1_6, wks);

@@ -467,9 +467,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 second_order_lyapunov = subsystem_0 ();
-second_order_lyapunov = set_model_final_simulation_time (second_order_lyapunov, "5");
+second_order_lyapunov = set_final_time (second_order_lyapunov, "5");
 tol = [ "auto"; "1e-3"; "auto"; "5"; "0"; "ode4"; "auto" ];
-second_order_lyapunov = set_model_solver_parameters (second_order_lyapunov, tol);
+second_order_lyapunov = set_solver_parameters (second_order_lyapunov, tol);
 wks = ...
    [];
 second_order_lyapunov = set_model_workspace (second_order_lyapunov, wks);

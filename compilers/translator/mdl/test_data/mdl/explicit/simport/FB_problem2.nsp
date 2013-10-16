@@ -111,9 +111,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 FB_problem2 = subsystem_0 ();
-FB_problem2 = set_model_final_simulation_time (FB_problem2, "10");
+FB_problem2 = set_final_time (FB_problem2, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode45"; "auto" ];
-FB_problem2 = set_model_solver_parameters (FB_problem2, tol);
+FB_problem2 = set_solver_parameters (FB_problem2, tol);
 wks = ...
    [];
 FB_problem2 = set_model_workspace (FB_problem2, wks);

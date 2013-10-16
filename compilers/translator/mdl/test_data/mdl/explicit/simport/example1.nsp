@@ -112,9 +112,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Example1 = subsystem_0 ();
-Example1 = set_model_final_simulation_time (Example1, "10.0");
+Example1 = set_final_time (Example1, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-Example1 = set_model_solver_parameters (Example1, tol);
+Example1 = set_solver_parameters (Example1, tol);
 wks = ...
    [];
 Example1 = set_model_workspace (Example1, wks);

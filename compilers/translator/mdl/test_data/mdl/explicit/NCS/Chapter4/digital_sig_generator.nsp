@@ -319,9 +319,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 digital_sig_generator = subsystem_0 ();
-digital_sig_generator = set_model_final_simulation_time (digital_sig_generator, "10.0");
+digital_sig_generator = set_final_time (digital_sig_generator, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "0.0001" ];
-digital_sig_generator = set_model_solver_parameters (digital_sig_generator, tol);
+digital_sig_generator = set_solver_parameters (digital_sig_generator, tol);
 preload_fcn = ...
    ["amplitudes = 100000";
     "freqs = [65.0,72.8,74.7,82.0,89.3,91.0,99.5,103.2,125.0,180.2,202.1,223.3, ...";

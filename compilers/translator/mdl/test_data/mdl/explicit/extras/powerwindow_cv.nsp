@@ -412,7 +412,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 0);
@@ -457,7 +457,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 1);
+   blk = set_atomic_property (blk, 1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [1, 0, 1]);
    blk = set_block_nin (blk, 4);
@@ -810,9 +810,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 powerwindow_cv = subsystem_0 ();
-powerwindow_cv = set_model_final_simulation_time (powerwindow_cv, "%inf");
+powerwindow_cv = set_final_time (powerwindow_cv, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
-powerwindow_cv = set_model_solver_parameters (powerwindow_cv, tol);
+powerwindow_cv = set_solver_parameters (powerwindow_cv, tol);
 wks = ...
    [];
 powerwindow_cv = set_model_workspace (powerwindow_cv, wks);

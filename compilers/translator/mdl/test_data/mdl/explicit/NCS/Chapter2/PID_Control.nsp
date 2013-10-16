@@ -244,9 +244,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 PID_Control = subsystem_0 ();
-PID_Control = set_model_final_simulation_time (PID_Control, "10");
+PID_Control = set_final_time (PID_Control, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode45"; "0.1" ];
-PID_Control = set_model_solver_parameters (PID_Control, tol);
+PID_Control = set_solver_parameters (PID_Control, tol);
 preload_fcn = ...
    [" // Model Parameters:";
     "m = 10;";

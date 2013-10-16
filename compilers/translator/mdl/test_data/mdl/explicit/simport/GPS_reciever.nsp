@@ -652,7 +652,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 4);
@@ -668,7 +668,7 @@ function scsm = subsystem_0 ()
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -804,9 +804,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 GPS_reciever = subsystem_0 ();
-GPS_reciever = set_model_final_simulation_time (GPS_reciever, "10.0");
+GPS_reciever = set_final_time (GPS_reciever, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-GPS_reciever = set_model_solver_parameters (GPS_reciever, tol);
+GPS_reciever = set_solver_parameters (GPS_reciever, tol);
 wks = ...
    [];
 GPS_reciever = set_model_workspace (GPS_reciever, wks);

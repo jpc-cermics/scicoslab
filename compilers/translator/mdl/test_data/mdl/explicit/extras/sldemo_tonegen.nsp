@@ -102,7 +102,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 0);
@@ -431,9 +431,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_tonegen = subsystem_0 ();
-sldemo_tonegen = set_model_final_simulation_time (sldemo_tonegen, "30");
+sldemo_tonegen = set_final_time (sldemo_tonegen, "30");
 tol = [ "auto"; "1e-3"; "auto"; "30"; "0"; "FixedStepDiscrete"; "auto" ];
-sldemo_tonegen = set_model_solver_parameters (sldemo_tonegen, tol);
+sldemo_tonegen = set_solver_parameters (sldemo_tonegen, tol);
 stop_fcn = ...
    ["if exist(''tonegenOut'')";
     "  tonegen_ploth = figure;";

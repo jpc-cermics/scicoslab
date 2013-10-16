@@ -1056,9 +1056,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 fixptlib = subsystem_0 ();
-fixptlib = set_model_final_simulation_time (fixptlib, "10.0");
+fixptlib = set_final_time (fixptlib, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-fixptlib = set_model_solver_parameters (fixptlib, tol);
+fixptlib = set_solver_parameters (fixptlib, tol);
 wks = ...
    [];
 fixptlib = set_model_workspace (fixptlib, wks);

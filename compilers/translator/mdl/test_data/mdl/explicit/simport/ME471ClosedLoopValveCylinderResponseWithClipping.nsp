@@ -448,9 +448,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 ClosedLoopValveCylinderResponseWithClipping = subsystem_0 ();
-ClosedLoopValveCylinderResponseWithClipping = set_model_final_simulation_time (ClosedLoopValveCylinderResponseWithClipping, "3");
+ClosedLoopValveCylinderResponseWithClipping = set_final_time (ClosedLoopValveCylinderResponseWithClipping, "3");
 tol = [ "auto"; "1e-3"; "auto"; "3"; "0"; "ode5"; "auto" ];
-ClosedLoopValveCylinderResponseWithClipping = set_model_solver_parameters (ClosedLoopValveCylinderResponseWithClipping, tol);
+ClosedLoopValveCylinderResponseWithClipping = set_solver_parameters (ClosedLoopValveCylinderResponseWithClipping, tol);
 wks = ...
    [];
 ClosedLoopValveCylinderResponseWithClipping = set_model_workspace (ClosedLoopValveCylinderResponseWithClipping, wks);

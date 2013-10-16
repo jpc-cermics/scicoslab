@@ -505,9 +505,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 LinearPendulum = subsystem_0 ();
-LinearPendulum = set_model_final_simulation_time (LinearPendulum, "50");
+LinearPendulum = set_final_time (LinearPendulum, "50");
 tol = [ "auto"; "1e-3"; "auto"; "50"; "0"; "ode45"; "auto" ];
-LinearPendulum = set_model_solver_parameters (LinearPendulum, tol);
+LinearPendulum = set_solver_parameters (LinearPendulum, tol);
 wks = ...
    [];
 LinearPendulum = set_model_workspace (LinearPendulum, wks);

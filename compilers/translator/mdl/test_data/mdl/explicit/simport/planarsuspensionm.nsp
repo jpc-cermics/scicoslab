@@ -383,9 +383,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 planarsuspensionm = subsystem_0 ();
-planarsuspensionm = set_model_final_simulation_time (planarsuspensionm, "50");
+planarsuspensionm = set_final_time (planarsuspensionm, "50");
 tol = [ "auto"; "1e-3"; "auto"; "50"; "0"; "ode4"; "auto" ];
-planarsuspensionm = set_model_solver_parameters (planarsuspensionm, tol);
+planarsuspensionm = set_solver_parameters (planarsuspensionm, tol);
 init_fcn = ...
    ["g = 9.81; //m/s^2";
     "m1 = 0.075 //kg";

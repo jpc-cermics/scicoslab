@@ -118,9 +118,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 misuratore = subsystem_0 ();
-misuratore = set_model_final_simulation_time (misuratore, "10.0");
+misuratore = set_final_time (misuratore, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-misuratore = set_model_solver_parameters (misuratore, tol);
+misuratore = set_solver_parameters (misuratore, tol);
 wks = ...
    [];
 misuratore = set_model_workspace (misuratore, wks);

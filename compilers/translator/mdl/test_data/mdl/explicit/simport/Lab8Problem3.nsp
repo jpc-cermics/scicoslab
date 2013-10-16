@@ -261,9 +261,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 YuxiaoQianProblem3 = subsystem_0 ();
-YuxiaoQianProblem3 = set_model_final_simulation_time (YuxiaoQianProblem3, "4");
+YuxiaoQianProblem3 = set_final_time (YuxiaoQianProblem3, "4");
 tol = [ "auto"; "1e-9"; "auto"; "4"; "0"; "ode45"; "auto" ];
-YuxiaoQianProblem3 = set_model_solver_parameters (YuxiaoQianProblem3, tol);
+YuxiaoQianProblem3 = set_solver_parameters (YuxiaoQianProblem3, tol);
 wks = ...
    [];
 YuxiaoQianProblem3 = set_model_workspace (YuxiaoQianProblem3, wks);

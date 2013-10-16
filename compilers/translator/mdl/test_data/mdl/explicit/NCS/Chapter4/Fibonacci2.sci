@@ -159,9 +159,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Fibonacci2 = subsystem_0 ();
-Fibonacci2 = set_model_final_simulation_time (Fibonacci2, "10.0");
+Fibonacci2 = set_final_time (Fibonacci2, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-Fibonacci2 = set_model_solver_parameters (Fibonacci2, tol);
+Fibonacci2 = set_solver_parameters (Fibonacci2, tol);
 wks = ...
    [];
 Fibonacci2 = set_model_workspace (Fibonacci2, wks);

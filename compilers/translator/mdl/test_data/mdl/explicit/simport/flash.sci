@@ -286,9 +286,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 flash = subsystem_0 ();
-flash = set_model_final_simulation_time (flash, "100");
+flash = set_final_time (flash, "100");
 tol = [ "auto"; "1e-9"; "auto"; "100"; "0"; "ode15s"; "auto" ];
-flash = set_model_solver_parameters (flash, tol);
+flash = set_solver_parameters (flash, tol);
 stop_fcn = ...
    ["figure(1)";
     "subplot(2, 2, 1),plot(y.time, y.signals(2).values),xlabel(''Time [s]''),";

@@ -912,7 +912,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag17] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -976,7 +976,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag21] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -1227,9 +1227,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 RCN829Encoder = subsystem_0 ();
-RCN829Encoder = set_model_final_simulation_time (RCN829Encoder, "SimTime");
+RCN829Encoder = set_final_time (RCN829Encoder, "SimTime");
 tol = [ "auto"; "1e-3"; "auto"; "SimTime"; "0"; "FixedStepDiscrete"; "auto" ];
-RCN829Encoder = set_model_solver_parameters (RCN829Encoder, tol);
+RCN829Encoder = set_solver_parameters (RCN829Encoder, tol);
 wks = ...
    ["DataTag0"];
 RCN829Encoder = set_model_workspace (RCN829Encoder, wks);

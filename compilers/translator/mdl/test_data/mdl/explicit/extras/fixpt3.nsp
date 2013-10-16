@@ -1120,9 +1120,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 fixpt3 = subsystem_0 ();
-fixpt3 = set_model_final_simulation_time (fixpt3, "10.0");
+fixpt3 = set_final_time (fixpt3, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-fixpt3 = set_model_solver_parameters (fixpt3, tol);
+fixpt3 = set_solver_parameters (fixpt3, tol);
 wks = ...
    [];
 fixpt3 = set_model_workspace (fixpt3, wks);

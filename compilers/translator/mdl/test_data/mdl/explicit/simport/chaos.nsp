@@ -203,7 +203,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [248, 129, 828, 389]);
    scsm = set_diagram_name (scsm, "chaos");
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 0);
@@ -240,9 +240,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 chaos = subsystem_0 ();
-chaos = set_model_final_simulation_time (chaos, "30.0");
+chaos = set_final_time (chaos, "30.0");
 tol = [ "auto"; "1e-3"; "auto"; "30.0"; "0"; "ode45"; "auto" ];
-chaos = set_model_solver_parameters (chaos, tol);
+chaos = set_solver_parameters (chaos, tol);
 wks = ...
    [];
 chaos = set_model_workspace (chaos, wks);

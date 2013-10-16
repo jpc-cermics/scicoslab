@@ -261,9 +261,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 spectrum_rectangular_waveform = subsystem_0 ();
-spectrum_rectangular_waveform = set_model_final_simulation_time (spectrum_rectangular_waveform, "100 * 1.00095");
+spectrum_rectangular_waveform = set_final_time (spectrum_rectangular_waveform, "100 * 1.00095");
 tol = [ "auto"; "1e-3"; "auto"; "100 * 1.00095"; "0"; "VariableStepDiscrete"; "auto" ];
-spectrum_rectangular_waveform = set_model_solver_parameters (spectrum_rectangular_waveform, tol);
+spectrum_rectangular_waveform = set_solver_parameters (spectrum_rectangular_waveform, tol);
 preload_fcn = ...
    ["N = 4096; // Length of FFT";
     "A = 1; // Amplitude";

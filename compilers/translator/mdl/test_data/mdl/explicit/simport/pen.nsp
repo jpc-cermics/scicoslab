@@ -381,9 +381,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 pen = subsystem_0 ();
-pen = set_model_final_simulation_time (pen, "10");
+pen = set_final_time (pen, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode45"; ".0001" ];
-pen = set_model_solver_parameters (pen, tol);
+pen = set_solver_parameters (pen, tol);
 wks = ...
    [];
 pen = set_model_workspace (pen, wks);

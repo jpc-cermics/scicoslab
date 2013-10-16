@@ -183,9 +183,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 ExampleFilter = subsystem_0 ();
-ExampleFilter = set_model_final_simulation_time (ExampleFilter, "10.0");
+ExampleFilter = set_final_time (ExampleFilter, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-ExampleFilter = set_model_solver_parameters (ExampleFilter, tol);
+ExampleFilter = set_solver_parameters (ExampleFilter, tol);
 wks = ...
    [];
 ExampleFilter = set_model_workspace (ExampleFilter, wks);

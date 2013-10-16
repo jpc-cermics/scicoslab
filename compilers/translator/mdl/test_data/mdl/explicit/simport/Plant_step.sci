@@ -375,9 +375,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Plant_step = subsystem_0 ();
-Plant_step = set_model_final_simulation_time (Plant_step, "5.0");
+Plant_step = set_final_time (Plant_step, "5.0");
 tol = [ "auto"; "1e-3"; "auto"; "5.0"; "0"; "ode2"; "auto" ];
-Plant_step = set_model_solver_parameters (Plant_step, tol);
+Plant_step = set_solver_parameters (Plant_step, tol);
 wks = ...
    [];
 Plant_step = set_model_workspace (Plant_step, wks);

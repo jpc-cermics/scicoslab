@@ -180,9 +180,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 toInstrument = subsystem_0 ();
-toInstrument = set_model_final_simulation_time (toInstrument, "10.0");
+toInstrument = set_final_time (toInstrument, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-toInstrument = set_model_solver_parameters (toInstrument, tol);
+toInstrument = set_solver_parameters (toInstrument, tol);
 wks = ...
    [];
 toInstrument = set_model_workspace (toInstrument, wks);

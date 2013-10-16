@@ -107,7 +107,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 0);
@@ -152,9 +152,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sfcndemo_hg_gui = subsystem_0 ();
-sfcndemo_hg_gui = set_model_final_simulation_time (sfcndemo_hg_gui, "%inf");
+sfcndemo_hg_gui = set_final_time (sfcndemo_hg_gui, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
-sfcndemo_hg_gui = set_model_solver_parameters (sfcndemo_hg_gui, tol);
+sfcndemo_hg_gui = set_solver_parameters (sfcndemo_hg_gui, tol);
 wks = ...
    [];
 sfcndemo_hg_gui = set_model_workspace (sfcndemo_hg_gui, wks);

@@ -255,9 +255,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 blockdiagramsimulationexample3 = subsystem_0 ();
-blockdiagramsimulationexample3 = set_model_final_simulation_time (blockdiagramsimulationexample3, "tfinal");
+blockdiagramsimulationexample3 = set_final_time (blockdiagramsimulationexample3, "tfinal");
 tol = [ "auto"; "1e-3"; "auto"; "tfinal"; "0"; "ode5"; "auto" ];
-blockdiagramsimulationexample3 = set_model_solver_parameters (blockdiagramsimulationexample3, tol);
+blockdiagramsimulationexample3 = set_solver_parameters (blockdiagramsimulationexample3, tol);
 stop_fcn = ...
    ["figure,plot(t, ys, ''k-'', t, y, ''ko'')";
     "set(gca, ''FontName'', ''Arial'', ''Fontsize'', 16, ''FontWeight'', ''Bold'')";

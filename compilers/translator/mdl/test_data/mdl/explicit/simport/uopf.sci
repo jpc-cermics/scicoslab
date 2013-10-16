@@ -965,9 +965,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 uopf = subsystem_0 ();
-uopf = set_model_final_simulation_time (uopf, "%inf");
+uopf = set_final_time (uopf, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
-uopf = set_model_solver_parameters (uopf, tol);
+uopf = set_solver_parameters (uopf, tol);
 wks = ...
    [];
 uopf = set_model_workspace (uopf, wks);

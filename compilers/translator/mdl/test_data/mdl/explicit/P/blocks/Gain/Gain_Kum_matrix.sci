@@ -221,9 +221,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Gain_Kum_matrix = subsystem_0 ();
-Gain_Kum_matrix = set_model_final_simulation_time (Gain_Kum_matrix, "2");
+Gain_Kum_matrix = set_final_time (Gain_Kum_matrix, "2");
 tol = [ "auto"; "1e-3"; "auto"; "2"; "0"; "FixedStepDiscrete"; "auto" ];
-Gain_Kum_matrix = set_model_solver_parameters (Gain_Kum_matrix, tol);
+Gain_Kum_matrix = set_solver_parameters (Gain_Kum_matrix, tol);
 wks = ...
    [];
 Gain_Kum_matrix = set_model_workspace (Gain_Kum_matrix, wks);

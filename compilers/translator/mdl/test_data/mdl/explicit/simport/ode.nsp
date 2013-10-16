@@ -215,9 +215,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 ode = subsystem_0 ();
-ode = set_model_final_simulation_time (ode, "5.0");
+ode = set_final_time (ode, "5.0");
 tol = [ "auto"; "1e-3"; "auto"; "5.0"; "0"; "ode45"; "auto" ];
-ode = set_model_solver_parameters (ode, tol);
+ode = set_solver_parameters (ode, tol);
 wks = ...
    [];
 ode = set_model_workspace (ode, wks);

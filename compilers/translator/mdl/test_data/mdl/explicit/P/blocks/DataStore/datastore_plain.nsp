@@ -403,9 +403,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 datastore_plain = subsystem_0 ();
-datastore_plain = set_model_final_simulation_time (datastore_plain, "10.0");
+datastore_plain = set_final_time (datastore_plain, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-datastore_plain = set_model_solver_parameters (datastore_plain, tol);
+datastore_plain = set_solver_parameters (datastore_plain, tol);
 wks = ...
    [];
 datastore_plain = set_model_workspace (datastore_plain, wks);

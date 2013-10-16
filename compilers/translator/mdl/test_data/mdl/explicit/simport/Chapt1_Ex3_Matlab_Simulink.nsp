@@ -426,9 +426,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 SimulinkExample4Bernard = subsystem_0 ();
-SimulinkExample4Bernard = set_model_final_simulation_time (SimulinkExample4Bernard, "100");
+SimulinkExample4Bernard = set_final_time (SimulinkExample4Bernard, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode45"; "auto" ];
-SimulinkExample4Bernard = set_model_solver_parameters (SimulinkExample4Bernard, tol);
+SimulinkExample4Bernard = set_solver_parameters (SimulinkExample4Bernard, tol);
 wks = ...
    [];
 SimulinkExample4Bernard = set_model_workspace (SimulinkExample4Bernard, wks);

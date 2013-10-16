@@ -510,7 +510,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 2);
@@ -883,9 +883,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 TwoRoomHeatingSystem24 = subsystem_0 ();
-TwoRoomHeatingSystem24 = set_model_final_simulation_time (TwoRoomHeatingSystem24, "Tend1");
+TwoRoomHeatingSystem24 = set_final_time (TwoRoomHeatingSystem24, "Tend1");
 tol = [ "auto"; "1e-3"; "auto"; "Tend1"; "0"; "ode45"; "60" ];
-TwoRoomHeatingSystem24 = set_model_solver_parameters (TwoRoomHeatingSystem24, tol);
+TwoRoomHeatingSystem24 = set_solver_parameters (TwoRoomHeatingSystem24, tol);
 preload_fcn = ...
    ["TwoRoomHouse24"];
 TwoRoomHeatingSystem24 = set_model_preload_fcn (TwoRoomHeatingSystem24, preload_fcn);

@@ -1510,9 +1510,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 assignment2Prctice = subsystem_0 ();
-assignment2Prctice = set_model_final_simulation_time (assignment2Prctice, "10.0");
+assignment2Prctice = set_final_time (assignment2Prctice, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-assignment2Prctice = set_model_solver_parameters (assignment2Prctice, tol);
+assignment2Prctice = set_solver_parameters (assignment2Prctice, tol);
 wks = ...
    [];
 assignment2Prctice = set_model_workspace (assignment2Prctice, wks);

@@ -416,7 +416,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -721,7 +721,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -765,9 +765,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Phase_Lock_Loop = subsystem_0 ();
-Phase_Lock_Loop = set_model_final_simulation_time (Phase_Lock_Loop, "2");
+Phase_Lock_Loop = set_final_time (Phase_Lock_Loop, "2");
 tol = [ "auto"; "1e-3"; "auto"; "2"; "0"; "ode45"; "0.0005" ];
-Phase_Lock_Loop = set_model_solver_parameters (Phase_Lock_Loop, tol);
+Phase_Lock_Loop = set_solver_parameters (Phase_Lock_Loop, tol);
 preload_fcn = ...
    [" //  Phase Lock Loop Data:";
     "f0 = 100; //  The base frequency of the VCO";

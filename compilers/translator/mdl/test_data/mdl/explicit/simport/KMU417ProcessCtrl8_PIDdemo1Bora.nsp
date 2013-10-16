@@ -313,7 +313,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -354,7 +354,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -415,9 +415,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 pid_demo1 = subsystem_0 ();
-pid_demo1 = set_model_final_simulation_time (pid_demo1, "1.2");
+pid_demo1 = set_final_time (pid_demo1, "1.2");
 tol = [ "auto"; "1e-3"; "auto"; "1.2"; "0"; "ode45"; "auto" ];
-pid_demo1 = set_model_solver_parameters (pid_demo1, tol);
+pid_demo1 = set_solver_parameters (pid_demo1, tol);
 wks = ...
    [];
 pid_demo1 = set_model_workspace (pid_demo1, wks);

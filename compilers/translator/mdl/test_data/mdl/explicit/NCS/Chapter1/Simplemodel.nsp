@@ -77,9 +77,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Simplemodel = subsystem_0 ();
-Simplemodel = set_model_final_simulation_time (Simplemodel, "10.0");
+Simplemodel = set_final_time (Simplemodel, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-Simplemodel = set_model_solver_parameters (Simplemodel, tol);
+Simplemodel = set_solver_parameters (Simplemodel, tol);
 wks = ...
    [];
 Simplemodel = set_model_workspace (Simplemodel, wks);

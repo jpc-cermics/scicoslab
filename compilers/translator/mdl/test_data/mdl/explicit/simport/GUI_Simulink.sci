@@ -94,9 +94,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 GUI_Smulink = subsystem_0 ();
-GUI_Smulink = set_model_final_simulation_time (GUI_Smulink, "Inf");
+GUI_Smulink = set_final_time (GUI_Smulink, "Inf");
 tol = [ "auto"; "1e-3"; "auto"; "Inf"; "0"; "VariableStepDiscrete"; "auto" ];
-GUI_Smulink = set_model_solver_parameters (GUI_Smulink, tol);
+GUI_Smulink = set_solver_parameters (GUI_Smulink, tol);
 wks = ...
    [];
 GUI_Smulink = set_model_workspace (GUI_Smulink, wks);

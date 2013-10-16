@@ -313,9 +313,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Selector3x3 = subsystem_0 ();
-Selector3x3 = set_model_final_simulation_time (Selector3x3, "10.0");
+Selector3x3 = set_final_time (Selector3x3, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-Selector3x3 = set_model_solver_parameters (Selector3x3, tol);
+Selector3x3 = set_solver_parameters (Selector3x3, tol);
 wks = ...
    [];
 Selector3x3 = set_model_workspace (Selector3x3, wks);

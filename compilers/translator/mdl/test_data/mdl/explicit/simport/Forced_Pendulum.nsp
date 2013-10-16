@@ -317,7 +317,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 0, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 2);
@@ -333,7 +333,7 @@ function scsm = subsystem_0 ()
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 0, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 3);
@@ -769,9 +769,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Forced_Pendulum = subsystem_0 ();
-Forced_Pendulum = set_model_final_simulation_time (Forced_Pendulum, "1e5");
+Forced_Pendulum = set_final_time (Forced_Pendulum, "1e5");
 tol = [ "1e-12"; "1e-8"; "auto"; "1e5"; "0"; "ode45"; "2" ];
-Forced_Pendulum = set_model_solver_parameters (Forced_Pendulum, tol);
+Forced_Pendulum = set_solver_parameters (Forced_Pendulum, tol);
 wks = ...
    [];
 Forced_Pendulum = set_model_workspace (Forced_Pendulum, wks);

@@ -687,9 +687,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 SIM03_ricostruzione = subsystem_0 ();
-SIM03_ricostruzione = set_model_final_simulation_time (SIM03_ricostruzione, "10");
+SIM03_ricostruzione = set_final_time (SIM03_ricostruzione, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode1"; "auto" ];
-SIM03_ricostruzione = set_model_solver_parameters (SIM03_ricostruzione, tol);
+SIM03_ricostruzione = set_solver_parameters (SIM03_ricostruzione, tol);
 wks = ...
    [];
 SIM03_ricostruzione = set_model_workspace (SIM03_ricostruzione, wks);

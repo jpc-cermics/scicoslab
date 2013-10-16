@@ -529,7 +529,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [262, 186, 811, 444]);
    scsm = set_diagram_name (scsm, "tts_model");
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 3);
@@ -645,9 +645,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 tts_model = subsystem_0 ();
-tts_model = set_model_final_simulation_time (tts_model, "9000");
+tts_model = set_final_time (tts_model, "9000");
 tol = [ "auto"; "1e-6"; "auto"; "9000"; "0"; "ode45"; "1" ];
-tts_model = set_model_solver_parameters (tts_model, tol);
+tts_model = set_solver_parameters (tts_model, tol);
 wks = ...
    [];
 tts_model = set_model_workspace (tts_model, wks);

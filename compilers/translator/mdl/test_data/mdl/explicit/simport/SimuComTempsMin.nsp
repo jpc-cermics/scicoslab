@@ -322,9 +322,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 SimuComTempsMin = subsystem_0 ();
-SimuComTempsMin = set_model_final_simulation_time (SimuComTempsMin, "10.0");
+SimuComTempsMin = set_final_time (SimuComTempsMin, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-SimuComTempsMin = set_model_solver_parameters (SimuComTempsMin, tol);
+SimuComTempsMin = set_solver_parameters (SimuComTempsMin, tol);
 wks = ...
    [];
 SimuComTempsMin = set_model_workspace (SimuComTempsMin, wks);

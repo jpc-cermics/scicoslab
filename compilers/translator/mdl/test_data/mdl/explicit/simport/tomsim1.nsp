@@ -160,9 +160,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 tomsim1 = subsystem_0 ();
-tomsim1 = set_model_final_simulation_time (tomsim1, "10.0");
+tomsim1 = set_final_time (tomsim1, "10.0");
 tol = [ "auto"; "1e-4"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-tomsim1 = set_model_solver_parameters (tomsim1, tol);
+tomsim1 = set_solver_parameters (tomsim1, tol);
 wks = ...
    [];
 tomsim1 = set_model_workspace (tomsim1, wks);

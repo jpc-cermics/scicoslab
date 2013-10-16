@@ -355,9 +355,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 exo4 = subsystem_0 ();
-exo4 = set_model_final_simulation_time (exo4, "30");
+exo4 = set_final_time (exo4, "30");
 tol = [ "auto"; "1e-3"; "auto"; "30"; "0"; "ode45"; "auto" ];
-exo4 = set_model_solver_parameters (exo4, tol);
+exo4 = set_solver_parameters (exo4, tol);
 wks = ...
    [];
 exo4 = set_model_workspace (exo4, wks);

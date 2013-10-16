@@ -678,9 +678,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 power_examples = subsystem_0 ();
-power_examples = set_model_final_simulation_time (power_examples, "1000");
+power_examples = set_final_time (power_examples, "1000");
 tol = [ "auto"; "1e-3"; "auto"; "1000"; "0"; "ode45"; "auto" ];
-power_examples = set_model_solver_parameters (power_examples, tol);
+power_examples = set_solver_parameters (power_examples, tol);
 wks = ...
    ["DataTag0"];
 power_examples = set_model_workspace (power_examples, wks);

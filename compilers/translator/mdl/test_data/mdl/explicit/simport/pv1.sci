@@ -376,9 +376,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 pv1 = subsystem_0 ();
-pv1 = set_model_final_simulation_time (pv1, "1");
+pv1 = set_final_time (pv1, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "VariableStepDiscrete"; "0.02" ];
-pv1 = set_model_solver_parameters (pv1, tol);
+pv1 = set_solver_parameters (pv1, tol);
 wks = ...
    [];
 pv1 = set_model_workspace (pv1, wks);

@@ -338,9 +338,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 SIM02_sottocampionamento = subsystem_0 ();
-SIM02_sottocampionamento = set_model_final_simulation_time (SIM02_sottocampionamento, "10");
+SIM02_sottocampionamento = set_final_time (SIM02_sottocampionamento, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode1"; "auto" ];
-SIM02_sottocampionamento = set_model_solver_parameters (SIM02_sottocampionamento, tol);
+SIM02_sottocampionamento = set_solver_parameters (SIM02_sottocampionamento, tol);
 wks = ...
    [];
 SIM02_sottocampionamento = set_model_workspace (SIM02_sottocampionamento, wks);

@@ -416,9 +416,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 AcousticNoiseCancellation = subsystem_0 ();
-AcousticNoiseCancellation = set_model_final_simulation_time (AcousticNoiseCancellation, "0.05");
+AcousticNoiseCancellation = set_final_time (AcousticNoiseCancellation, "0.05");
 tol = [ "auto"; "1e-3"; "auto"; "0.05"; "0"; "FixedStepDiscrete"; "auto" ];
-AcousticNoiseCancellation = set_model_solver_parameters (AcousticNoiseCancellation, tol);
+AcousticNoiseCancellation = set_solver_parameters (AcousticNoiseCancellation, tol);
 wks = ...
    [];
 AcousticNoiseCancellation = set_model_workspace (AcousticNoiseCancellation, wks);

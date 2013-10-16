@@ -714,9 +714,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 pidtheta = subsystem_0 ();
-pidtheta = set_model_final_simulation_time (pidtheta, "%inf");
+pidtheta = set_final_time (pidtheta, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode4"; "auto" ];
-pidtheta = set_model_solver_parameters (pidtheta, tol);
+pidtheta = set_solver_parameters (pidtheta, tol);
 wks = ...
    [];
 pidtheta = set_model_workspace (pidtheta, wks);

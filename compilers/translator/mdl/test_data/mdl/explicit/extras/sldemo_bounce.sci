@@ -138,7 +138,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 0);
@@ -327,9 +327,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_bounce = subsystem_0 ();
-sldemo_bounce = set_model_final_simulation_time (sldemo_bounce, "25");
+sldemo_bounce = set_final_time (sldemo_bounce, "25");
 tol = [ "1E-6"; "1e-3"; "auto"; "25"; "0"; "ode23"; "0.01" ];
-sldemo_bounce = set_model_solver_parameters (sldemo_bounce, tol);
+sldemo_bounce = set_solver_parameters (sldemo_bounce, tol);
 wks = ...
    [];
 sldemo_bounce = set_model_workspace (sldemo_bounce, wks);

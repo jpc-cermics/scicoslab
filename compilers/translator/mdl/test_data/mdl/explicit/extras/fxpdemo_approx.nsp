@@ -405,9 +405,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 fxpdemo_approx = subsystem_0 ();
-fxpdemo_approx = set_model_final_simulation_time (fxpdemo_approx, "1");
+fxpdemo_approx = set_final_time (fxpdemo_approx, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
-fxpdemo_approx = set_model_solver_parameters (fxpdemo_approx, tol);
+fxpdemo_approx = set_solver_parameters (fxpdemo_approx, tol);
 init_fcn = ...
    ["if ~exist(''xuneven'') || ~exist(''yuneven'') || ~exist(''xeven'') || ~exist( ...";
     "                                                                    ''yeven'') || ~exist( ...";

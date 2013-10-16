@@ -181,9 +181,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Abs_3 = subsystem_0 ();
-Abs_3 = set_model_final_simulation_time (Abs_3, "10.0");
+Abs_3 = set_final_time (Abs_3, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-Abs_3 = set_model_solver_parameters (Abs_3, tol);
+Abs_3 = set_solver_parameters (Abs_3, tol);
 wks = ...
    [];
 Abs_3 = set_model_workspace (Abs_3, wks);

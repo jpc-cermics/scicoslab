@@ -303,9 +303,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 adda_host = subsystem_0 ();
-adda_host = set_model_final_simulation_time (adda_host, "%inf");
+adda_host = set_final_time (adda_host, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode3"; "auto" ];
-adda_host = set_model_solver_parameters (adda_host, tol);
+adda_host = set_solver_parameters (adda_host, tol);
 wks = ...
    [];
 adda_host = set_model_workspace (adda_host, wks);

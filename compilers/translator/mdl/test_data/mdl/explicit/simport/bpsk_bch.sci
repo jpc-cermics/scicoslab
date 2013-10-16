@@ -362,9 +362,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 bpsk_bch = subsystem_0 ();
-bpsk_bch = set_model_final_simulation_time (bpsk_bch, "10000");
+bpsk_bch = set_final_time (bpsk_bch, "10000");
 tol = [ "auto"; "1e-3"; "auto"; "10000"; "0"; "ode45"; "auto" ];
-bpsk_bch = set_model_solver_parameters (bpsk_bch, tol);
+bpsk_bch = set_solver_parameters (bpsk_bch, tol);
 wks = ...
    [];
 bpsk_bch = set_model_workspace (bpsk_bch, wks);

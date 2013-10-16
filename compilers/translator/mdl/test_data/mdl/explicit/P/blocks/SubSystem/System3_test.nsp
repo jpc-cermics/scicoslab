@@ -79,7 +79,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [483, 142, 1019, 435]);
    scsm = set_diagram_name (scsm, "System3_test");
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 1);
+   blk = set_atomic_property (blk, 1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 0);
@@ -97,9 +97,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 System3_test = subsystem_0 ();
-System3_test = set_model_final_simulation_time (System3_test, "10.0");
+System3_test = set_final_time (System3_test, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-System3_test = set_model_solver_parameters (System3_test, tol);
+System3_test = set_solver_parameters (System3_test, tol);
 wks = ...
    [];
 System3_test = set_model_workspace (System3_test, wks);

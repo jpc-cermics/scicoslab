@@ -83,9 +83,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 SIM_Fig2_37 = subsystem_0 ();
-SIM_Fig2_37 = set_model_final_simulation_time (SIM_Fig2_37, "7");
+SIM_Fig2_37 = set_final_time (SIM_Fig2_37, "7");
 tol = [ "auto"; "1e-3"; "auto"; "7"; "0"; "ode45"; "auto" ];
-SIM_Fig2_37 = set_model_solver_parameters (SIM_Fig2_37, tol);
+SIM_Fig2_37 = set_solver_parameters (SIM_Fig2_37, tol);
 wks = ...
    [];
 SIM_Fig2_37 = set_model_workspace (SIM_Fig2_37, wks);

@@ -106,9 +106,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 target_model = subsystem_0 ();
-target_model = set_model_final_simulation_time (target_model, "%inf");
+target_model = set_final_time (target_model, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode3"; "auto" ];
-target_model = set_model_solver_parameters (target_model, tol);
+target_model = set_solver_parameters (target_model, tol);
 wks = ...
    ["DataTag0"];
 target_model = set_model_workspace (target_model, wks);

@@ -951,9 +951,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Quaternion2DCM = subsystem_0 ();
-Quaternion2DCM = set_model_final_simulation_time (Quaternion2DCM, "10.0");
+Quaternion2DCM = set_final_time (Quaternion2DCM, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-Quaternion2DCM = set_model_solver_parameters (Quaternion2DCM, tol);
+Quaternion2DCM = set_solver_parameters (Quaternion2DCM, tol);
 wks = ...
    [];
 Quaternion2DCM = set_model_workspace (Quaternion2DCM, wks);

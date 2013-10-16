@@ -159,9 +159,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Product_matrix = subsystem_0 ();
-Product_matrix = set_model_final_simulation_time (Product_matrix, "10.0");
+Product_matrix = set_final_time (Product_matrix, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-Product_matrix = set_model_solver_parameters (Product_matrix, tol);
+Product_matrix = set_solver_parameters (Product_matrix, tol);
 wks = ...
    [];
 Product_matrix = set_model_workspace (Product_matrix, wks);

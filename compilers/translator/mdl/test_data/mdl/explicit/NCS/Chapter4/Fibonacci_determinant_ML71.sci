@@ -194,7 +194,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -339,9 +339,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Fibonacci_determinant_ML71 = subsystem_0 ();
-Fibonacci_determinant_ML71 = set_model_final_simulation_time (Fibonacci_determinant_ML71, "36");
+Fibonacci_determinant_ML71 = set_final_time (Fibonacci_determinant_ML71, "36");
 tol = [ "auto"; "1e-3"; "auto"; "36"; "0"; "FixedStepDiscrete"; "auto" ];
-Fibonacci_determinant_ML71 = set_model_solver_parameters (Fibonacci_determinant_ML71, tol);
+Fibonacci_determinant_ML71 = set_solver_parameters (Fibonacci_determinant_ML71, tol);
 wks = ...
    [];
 Fibonacci_determinant_ML71 = set_model_workspace (Fibonacci_determinant_ML71, wks);

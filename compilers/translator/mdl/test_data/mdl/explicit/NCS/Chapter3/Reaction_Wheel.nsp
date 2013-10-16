@@ -281,9 +281,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Reaction_Wheel = subsystem_0 ();
-Reaction_Wheel = set_model_final_simulation_time (Reaction_Wheel, "10.0");
+Reaction_Wheel = set_final_time (Reaction_Wheel, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-Reaction_Wheel = set_model_solver_parameters (Reaction_Wheel, tol);
+Reaction_Wheel = set_solver_parameters (Reaction_Wheel, tol);
 wks = ...
    [];
 Reaction_Wheel = set_model_workspace (Reaction_Wheel, wks);

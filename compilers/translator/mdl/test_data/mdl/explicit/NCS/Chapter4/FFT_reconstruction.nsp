@@ -722,7 +722,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -934,9 +934,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 FFT_reconstruction = subsystem_0 ();
-FFT_reconstruction = set_model_final_simulation_time (FFT_reconstruction, "10");
+FFT_reconstruction = set_final_time (FFT_reconstruction, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "VariableStepDiscrete"; "auto" ];
-FFT_reconstruction = set_model_solver_parameters (FFT_reconstruction, tol);
+FFT_reconstruction = set_solver_parameters (FFT_reconstruction, tol);
 preload_fcn = ...
    ["amplitudes = 1";
     "freqs = [65.0,72.8,74.7,82.0,89.3,91.0,99.5,103.2,125.0,180.2,202.1,223.3, ...";

@@ -221,9 +221,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Crane1_B = subsystem_0 ();
-Crane1_B = set_model_final_simulation_time (Crane1_B, "100.0");
+Crane1_B = set_final_time (Crane1_B, "100.0");
 tol = [ "auto"; "1e-3"; "auto"; "100.0"; "0"; "ode45"; "auto" ];
-Crane1_B = set_model_solver_parameters (Crane1_B, tol);
+Crane1_B = set_solver_parameters (Crane1_B, tol);
 wks = ...
    [];
 Crane1_B = set_model_workspace (Crane1_B, wks);

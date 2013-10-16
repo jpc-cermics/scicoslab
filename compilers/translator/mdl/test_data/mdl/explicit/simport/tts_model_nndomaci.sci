@@ -501,7 +501,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 3);
@@ -669,9 +669,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 tts_model_NNdomaci = subsystem_0 ();
-tts_model_NNdomaci = set_model_final_simulation_time (tts_model_NNdomaci, "1000");
+tts_model_NNdomaci = set_final_time (tts_model_NNdomaci, "1000");
 tol = [ "auto"; "1e-6"; "auto"; "1000"; "0"; "ode45"; "1" ];
-tts_model_NNdomaci = set_model_solver_parameters (tts_model_NNdomaci, tol);
+tts_model_NNdomaci = set_solver_parameters (tts_model_NNdomaci, tol);
 wks = ...
    [];
 tts_model_NNdomaci = set_model_workspace (tts_model_NNdomaci, wks);

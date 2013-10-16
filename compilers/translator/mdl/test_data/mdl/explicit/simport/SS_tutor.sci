@@ -525,9 +525,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 SS_tutor = subsystem_0 ();
-SS_tutor = set_model_final_simulation_time (SS_tutor, "8.0");
+SS_tutor = set_final_time (SS_tutor, "8.0");
 tol = [ "auto"; "1e-3"; "auto"; "8.0"; "0"; "FixedStepDiscrete"; "auto" ];
-SS_tutor = set_model_solver_parameters (SS_tutor, tol);
+SS_tutor = set_solver_parameters (SS_tutor, tol);
 wks = ...
    [];
 SS_tutor = set_model_workspace (SS_tutor, wks);

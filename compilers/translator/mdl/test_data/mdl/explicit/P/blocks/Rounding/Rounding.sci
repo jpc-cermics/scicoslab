@@ -311,9 +311,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Rounding = subsystem_0 ();
-Rounding = set_model_final_simulation_time (Rounding, "10.0");
+Rounding = set_final_time (Rounding, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-Rounding = set_model_solver_parameters (Rounding, tol);
+Rounding = set_solver_parameters (Rounding, tol);
 wks = ...
    [];
 Rounding = set_model_workspace (Rounding, wks);

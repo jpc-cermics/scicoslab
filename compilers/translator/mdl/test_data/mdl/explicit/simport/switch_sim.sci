@@ -407,9 +407,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 switch_sim = subsystem_0 ();
-switch_sim = set_model_final_simulation_time (switch_sim, "400");
+switch_sim = set_final_time (switch_sim, "400");
 tol = [ "auto"; "1e-3"; "auto"; "400"; "0"; "ode45"; ".013" ];
-switch_sim = set_model_solver_parameters (switch_sim, tol);
+switch_sim = set_solver_parameters (switch_sim, tol);
 wks = ...
    [];
 switch_sim = set_model_workspace (switch_sim, wks);

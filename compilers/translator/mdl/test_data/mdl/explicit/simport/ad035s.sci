@@ -344,7 +344,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 2);
@@ -460,7 +460,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -711,9 +711,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 ad035s = subsystem_0 ();
-ad035s = set_model_final_simulation_time (ad035s, "25");
+ad035s = set_final_time (ad035s, "25");
 tol = [ "auto"; "1e-3"; "auto"; "25"; "0"; "ode45"; "auto" ];
-ad035s = set_model_solver_parameters (ad035s, tol);
+ad035s = set_solver_parameters (ad035s, tol);
 preload_fcn = ...
    ["ad035init"];
 ad035s = set_model_preload_fcn (ad035s, preload_fcn);

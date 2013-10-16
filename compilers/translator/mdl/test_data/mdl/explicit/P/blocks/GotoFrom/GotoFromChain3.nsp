@@ -225,9 +225,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 GotoFromChain3 = subsystem_0 ();
-GotoFromChain3 = set_model_final_simulation_time (GotoFromChain3, "5");
+GotoFromChain3 = set_final_time (GotoFromChain3, "5");
 tol = [ "auto"; "1e-3"; "auto"; "5"; "0"; "FixedStepDiscrete"; "auto" ];
-GotoFromChain3 = set_model_solver_parameters (GotoFromChain3, tol);
+GotoFromChain3 = set_solver_parameters (GotoFromChain3, tol);
 wks = ...
    [];
 GotoFromChain3 = set_model_workspace (GotoFromChain3, wks);

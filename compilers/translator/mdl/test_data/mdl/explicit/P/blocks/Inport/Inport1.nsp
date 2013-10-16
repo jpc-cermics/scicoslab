@@ -83,9 +83,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Inport1 = subsystem_0 ();
-Inport1 = set_model_final_simulation_time (Inport1, "1");
+Inport1 = set_final_time (Inport1, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
-Inport1 = set_model_solver_parameters (Inport1, tol);
+Inport1 = set_solver_parameters (Inport1, tol);
 wks = ...
    [];
 Inport1 = set_model_workspace (Inport1, wks);

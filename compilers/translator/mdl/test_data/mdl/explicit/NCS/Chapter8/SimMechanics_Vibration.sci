@@ -2161,7 +2161,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 0);
@@ -2177,7 +2177,7 @@ function scsm = subsystem_0 ()
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag3] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 0);
@@ -2193,7 +2193,7 @@ function scsm = subsystem_0 ()
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 1]);
    blk = set_block_nin (blk, 1);
@@ -2228,9 +2228,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 SimMechanics_Vibration = subsystem_0 ();
-SimMechanics_Vibration = set_model_final_simulation_time (SimMechanics_Vibration, "tstop");
+SimMechanics_Vibration = set_final_time (SimMechanics_Vibration, "tstop");
 tol = [ "1e-4"; "1e-2"; "auto"; "tstop"; "0"; "ode15s"; "auto" ];
-SimMechanics_Vibration = set_model_solver_parameters (SimMechanics_Vibration, tol);
+SimMechanics_Vibration = set_solver_parameters (SimMechanics_Vibration, tol);
 preload_fcn = ...
    [" //  Simulation time is also used for graphical output:";
     " //    See Configuration Parameters dialog ";

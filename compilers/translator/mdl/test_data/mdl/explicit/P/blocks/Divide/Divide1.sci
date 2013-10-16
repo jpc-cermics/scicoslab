@@ -229,9 +229,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Divide1 = subsystem_0 ();
-Divide1 = set_model_final_simulation_time (Divide1, "10.0");
+Divide1 = set_final_time (Divide1, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-Divide1 = set_model_solver_parameters (Divide1, tol);
+Divide1 = set_solver_parameters (Divide1, tol);
 close_fcn = ...
    ["rtwprivate(''ssgencode'', ''ModelCloseRequest'', ''divideTest'')"];
 Divide1 = set_model_close_fcn (Divide1, close_fcn);

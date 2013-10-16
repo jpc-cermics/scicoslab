@@ -148,9 +148,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 ritardo_puro = subsystem_0 ();
-ritardo_puro = set_model_final_simulation_time (ritardo_puro, "2");
+ritardo_puro = set_final_time (ritardo_puro, "2");
 tol = [ "auto"; "1e-3"; "auto"; "2"; "0"; "ode3"; "auto" ];
-ritardo_puro = set_model_solver_parameters (ritardo_puro, tol);
+ritardo_puro = set_solver_parameters (ritardo_puro, tol);
 wks = ...
    [];
 ritardo_puro = set_model_workspace (ritardo_puro, wks);

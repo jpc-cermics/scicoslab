@@ -224,9 +224,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 CompDinamica_2ord = subsystem_0 ();
-CompDinamica_2ord = set_model_final_simulation_time (CompDinamica_2ord, "tempo($) / 1000 + eps");
+CompDinamica_2ord = set_final_time (CompDinamica_2ord, "tempo($) / 1000 + eps");
 tol = [ "auto"; "1e-7"; "auto"; "tempo($) / 1000 + eps"; "0"; "ode45"; "0.01" ];
-CompDinamica_2ord = set_model_solver_parameters (CompDinamica_2ord, tol);
+CompDinamica_2ord = set_solver_parameters (CompDinamica_2ord, tol);
 wks = ...
    [];
 CompDinamica_2ord = set_model_workspace (CompDinamica_2ord, wks);

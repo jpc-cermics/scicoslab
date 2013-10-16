@@ -523,9 +523,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Me555SimulinkPendulum03 = subsystem_0 ();
-Me555SimulinkPendulum03 = set_model_final_simulation_time (Me555SimulinkPendulum03, "10.0");
+Me555SimulinkPendulum03 = set_final_time (Me555SimulinkPendulum03, "10.0");
 tol = [ "1e-6"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "0.05" ];
-Me555SimulinkPendulum03 = set_model_solver_parameters (Me555SimulinkPendulum03, tol);
+Me555SimulinkPendulum03 = set_solver_parameters (Me555SimulinkPendulum03, tol);
 wks = ...
    [];
 Me555SimulinkPendulum03 = set_model_workspace (Me555SimulinkPendulum03, wks);

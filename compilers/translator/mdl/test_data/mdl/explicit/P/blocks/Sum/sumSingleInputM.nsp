@@ -127,9 +127,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sumSingleInputM = subsystem_0 ();
-sumSingleInputM = set_model_final_simulation_time (sumSingleInputM, "10.0");
+sumSingleInputM = set_final_time (sumSingleInputM, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-sumSingleInputM = set_model_solver_parameters (sumSingleInputM, tol);
+sumSingleInputM = set_solver_parameters (sumSingleInputM, tol);
 wks = ...
    [];
 sumSingleInputM = set_model_workspace (sumSingleInputM, wks);

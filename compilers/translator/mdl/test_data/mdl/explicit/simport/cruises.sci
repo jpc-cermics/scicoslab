@@ -437,9 +437,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 cruises = subsystem_0 ();
-cruises = set_model_final_simulation_time (cruises, "15");
+cruises = set_final_time (cruises, "15");
 tol = [ "1e-6"; "1e-3"; "auto"; "15"; "0"; "ode45"; "auto" ];
-cruises = set_model_solver_parameters (cruises, tol);
+cruises = set_solver_parameters (cruises, tol);
 wks = ...
    [];
 cruises = set_model_workspace (cruises, wks);

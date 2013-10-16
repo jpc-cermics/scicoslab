@@ -237,9 +237,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 State_Space = subsystem_0 ();
-State_Space = set_model_final_simulation_time (State_Space, "1000");
+State_Space = set_final_time (State_Space, "1000");
 tol = [ "auto"; "1e-10"; "auto"; "1000"; "0"; "ode45"; "auto" ];
-State_Space = set_model_solver_parameters (State_Space, tol);
+State_Space = set_solver_parameters (State_Space, tol);
 preload_fcn = ...
    [" //State Space A, B, C and D  Matrix Values:";
     "A = [0,1;-39.4366,-0.01];";

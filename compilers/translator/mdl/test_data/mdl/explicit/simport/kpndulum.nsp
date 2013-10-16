@@ -218,9 +218,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 kpndulum = subsystem_0 ();
-kpndulum = set_model_final_simulation_time (kpndulum, "100");
+kpndulum = set_final_time (kpndulum, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode45"; "auto" ];
-kpndulum = set_model_solver_parameters (kpndulum, tol);
+kpndulum = set_solver_parameters (kpndulum, tol);
 wks = ...
    [];
 kpndulum = set_model_workspace (kpndulum, wks);

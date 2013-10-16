@@ -79,9 +79,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Outport1 = subsystem_0 ();
-Outport1 = set_model_final_simulation_time (Outport1, "1");
+Outport1 = set_final_time (Outport1, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
-Outport1 = set_model_solver_parameters (Outport1, tol);
+Outport1 = set_solver_parameters (Outport1, tol);
 wks = ...
    [];
 Outport1 = set_model_workspace (Outport1, wks);

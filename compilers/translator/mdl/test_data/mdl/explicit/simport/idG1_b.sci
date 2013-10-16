@@ -294,9 +294,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 idG1_b = subsystem_0 ();
-idG1_b = set_model_final_simulation_time (idG1_b, "100");
+idG1_b = set_final_time (idG1_b, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode45"; "auto" ];
-idG1_b = set_model_solver_parameters (idG1_b, tol);
+idG1_b = set_solver_parameters (idG1_b, tol);
 wks = ...
    [];
 idG1_b = set_model_workspace (idG1_b, wks);

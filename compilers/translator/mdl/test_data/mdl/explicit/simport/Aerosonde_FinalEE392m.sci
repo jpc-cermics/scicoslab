@@ -1237,7 +1237,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag19] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 1);
+   blk = set_atomic_property (blk, 1);
    blk = set_block_bg_color (blk, [1, 0.647059, 0]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 5);
@@ -2543,9 +2543,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Aerosonde_FinalEE392m = subsystem_0 ();
-Aerosonde_FinalEE392m = set_model_final_simulation_time (Aerosonde_FinalEE392m, "300");
+Aerosonde_FinalEE392m = set_final_time (Aerosonde_FinalEE392m, "300");
 tol = [ "auto"; "1e-3"; "auto"; "300"; "0"; "ode4"; "auto" ];
-Aerosonde_FinalEE392m = set_model_solver_parameters (Aerosonde_FinalEE392m, tol);
+Aerosonde_FinalEE392m = set_solver_parameters (Aerosonde_FinalEE392m, tol);
 prelude = ...
    ["";
     "function [sys, x0, str, ts]=GuideEE392m(t,x,u,flag)";

@@ -351,9 +351,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 bounded_noise = subsystem_0 ();
-bounded_noise = set_model_final_simulation_time (bounded_noise, "7.5");
+bounded_noise = set_final_time (bounded_noise, "7.5");
 tol = [ "auto"; "1e-3"; "auto"; "7.5"; "0"; "ode1"; "auto" ];
-bounded_noise = set_model_solver_parameters (bounded_noise, tol);
+bounded_noise = set_solver_parameters (bounded_noise, tol);
 wks = ...
    [];
 bounded_noise = set_model_workspace (bounded_noise, wks);

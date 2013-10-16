@@ -637,7 +637,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag17] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -653,7 +653,7 @@ function scsm = subsystem_0 ()
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag18] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -1493,9 +1493,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 pendulumPID = subsystem_0 ();
-pendulumPID = set_model_final_simulation_time (pendulumPID, "10.0");
+pendulumPID = set_final_time (pendulumPID, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-pendulumPID = set_model_solver_parameters (pendulumPID, tol);
+pendulumPID = set_solver_parameters (pendulumPID, tol);
 wks = ...
    [];
 pendulumPID = set_model_workspace (pendulumPID, wks);

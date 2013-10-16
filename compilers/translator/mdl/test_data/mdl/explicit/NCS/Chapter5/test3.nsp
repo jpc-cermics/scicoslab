@@ -144,9 +144,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 test3 = subsystem_0 ();
-test3 = set_model_final_simulation_time (test3, "1000");
+test3 = set_final_time (test3, "1000");
 tol = [ "auto"; "1e-3"; "auto"; "1000"; "0"; "VariableStepDiscrete"; "auto" ];
-test3 = set_model_solver_parameters (test3, tol);
+test3 = set_solver_parameters (test3, tol);
 preload_fcn = ...
    ["deltat3 = 1.0;";
     "omega = 10;";

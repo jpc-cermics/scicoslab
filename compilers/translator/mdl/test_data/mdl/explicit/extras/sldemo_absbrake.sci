@@ -85,7 +85,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 0);
@@ -461,9 +461,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_absbrake = subsystem_0 ();
-sldemo_absbrake = set_model_final_simulation_time (sldemo_absbrake, "25");
+sldemo_absbrake = set_final_time (sldemo_absbrake, "25");
 tol = [ "1e-6"; "1e-3"; "auto"; "25"; "0"; "ode45"; ".01" ];
-sldemo_absbrake = set_model_solver_parameters (sldemo_absbrake, tol);
+sldemo_absbrake = set_solver_parameters (sldemo_absbrake, tol);
 stop_fcn = ...
    ["if exist(''sldemo_absbrake_output'')";
     "  sldemo_absbrakeplots;";

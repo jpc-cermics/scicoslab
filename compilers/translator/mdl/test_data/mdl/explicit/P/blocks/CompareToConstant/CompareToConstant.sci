@@ -613,9 +613,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 CompareToConstant = subsystem_0 ();
-CompareToConstant = set_model_final_simulation_time (CompareToConstant, "10.0");
+CompareToConstant = set_final_time (CompareToConstant, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-CompareToConstant = set_model_solver_parameters (CompareToConstant, tol);
+CompareToConstant = set_solver_parameters (CompareToConstant, tol);
 wks = ...
    [];
 CompareToConstant = set_model_workspace (CompareToConstant, wks);

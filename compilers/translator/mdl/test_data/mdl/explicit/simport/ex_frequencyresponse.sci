@@ -98,9 +98,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 ex_frequencyresponse = subsystem_0 ();
-ex_frequencyresponse = set_model_final_simulation_time (ex_frequencyresponse, "20.0");
+ex_frequencyresponse = set_final_time (ex_frequencyresponse, "20.0");
 tol = [ "auto"; "1e-3"; "auto"; "20.0"; "0"; "ode45"; "0.01" ];
-ex_frequencyresponse = set_model_solver_parameters (ex_frequencyresponse, tol);
+ex_frequencyresponse = set_solver_parameters (ex_frequencyresponse, tol);
 wks = ...
    [];
 ex_frequencyresponse = set_model_workspace (ex_frequencyresponse, wks);

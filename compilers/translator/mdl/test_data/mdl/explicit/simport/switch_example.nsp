@@ -453,9 +453,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 switch_example = subsystem_0 ();
-switch_example = set_model_final_simulation_time (switch_example, "5");
+switch_example = set_final_time (switch_example, "5");
 tol = [ "auto"; "1e-2"; "auto"; "5"; "0"; "ode45"; ".01" ];
-switch_example = set_model_solver_parameters (switch_example, tol);
+switch_example = set_solver_parameters (switch_example, tol);
 wks = ...
    [];
 switch_example = set_model_workspace (switch_example, wks);

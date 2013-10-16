@@ -509,9 +509,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 clock_upconverter_v2 = subsystem_0 ();
-clock_upconverter_v2 = set_model_final_simulation_time (clock_upconverter_v2, "100 * T");
+clock_upconverter_v2 = set_final_time (clock_upconverter_v2, "100 * T");
 tol = [ "auto"; "1e-3"; "auto"; "100 * T"; "0"; "ode45"; "auto" ];
-clock_upconverter_v2 = set_model_solver_parameters (clock_upconverter_v2, tol);
+clock_upconverter_v2 = set_solver_parameters (clock_upconverter_v2, tol);
 preload_fcn = ...
    ["R = 10;T = 1 / R;";
     "f0 = 100;fs = 100 * f0;";

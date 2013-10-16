@@ -227,7 +227,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 1);
+   blk = set_atomic_property (blk, 1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 2);
@@ -372,7 +372,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -533,9 +533,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 motor_lego_id = subsystem_0 ();
-motor_lego_id = set_model_final_simulation_time (motor_lego_id, "10");
+motor_lego_id = set_final_time (motor_lego_id, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode3"; "auto" ];
-motor_lego_id = set_model_solver_parameters (motor_lego_id, tol);
+motor_lego_id = set_solver_parameters (motor_lego_id, tol);
 wks = ...
    [];
 motor_lego_id = set_model_workspace (motor_lego_id, wks);

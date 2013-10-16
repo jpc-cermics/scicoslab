@@ -416,9 +416,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Lab6_notes_nonlinear = subsystem_0 ();
-Lab6_notes_nonlinear = set_model_final_simulation_time (Lab6_notes_nonlinear, "4.5");
+Lab6_notes_nonlinear = set_final_time (Lab6_notes_nonlinear, "4.5");
 tol = [ "auto"; "1e-3"; "auto"; "4.5"; "0"; "ode45"; "auto" ];
-Lab6_notes_nonlinear = set_model_solver_parameters (Lab6_notes_nonlinear, tol);
+Lab6_notes_nonlinear = set_solver_parameters (Lab6_notes_nonlinear, tol);
 wks = ...
    [];
 Lab6_notes_nonlinear = set_model_workspace (Lab6_notes_nonlinear, wks);

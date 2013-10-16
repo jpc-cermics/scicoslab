@@ -471,7 +471,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 0, 0]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 4);
@@ -576,7 +576,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag11] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 0);
@@ -832,9 +832,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_hardstop = subsystem_0 ();
-sldemo_hardstop = set_model_final_simulation_time (sldemo_hardstop, "2.0");
+sldemo_hardstop = set_final_time (sldemo_hardstop, "2.0");
 tol = [ "1e-6"; "1e-6"; "auto"; "2.0"; "0"; "ode45"; "auto" ];
-sldemo_hardstop = set_model_solver_parameters (sldemo_hardstop, tol);
+sldemo_hardstop = set_solver_parameters (sldemo_hardstop, tol);
 start_fcn = ...
    ["set_param(''sldemo_hardstop/Scope'', ''Open'', ''on'')"];
 sldemo_hardstop = set_model_start_fcn (sldemo_hardstop, start_fcn);

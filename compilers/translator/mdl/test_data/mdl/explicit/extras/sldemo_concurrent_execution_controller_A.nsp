@@ -74,9 +74,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_concurrent_execution_controller_A = subsystem_0 ();
-sldemo_concurrent_execution_controller_A = set_model_final_simulation_time (sldemo_concurrent_execution_controller_A, "10.0");
+sldemo_concurrent_execution_controller_A = set_final_time (sldemo_concurrent_execution_controller_A, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-sldemo_concurrent_execution_controller_A = set_model_solver_parameters (sldemo_concurrent_execution_controller_A, tol);
+sldemo_concurrent_execution_controller_A = set_solver_parameters (sldemo_concurrent_execution_controller_A, tol);
 wks = ...
    [];
 sldemo_concurrent_execution_controller_A = set_model_workspace (sldemo_concurrent_execution_controller_A, wks);

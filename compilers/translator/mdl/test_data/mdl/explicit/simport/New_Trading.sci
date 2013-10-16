@@ -1625,7 +1625,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag56] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [0.745098, 0.745098, 0.745098]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 9);
@@ -3884,9 +3884,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 New_Trading = subsystem_0 ();
-New_Trading = set_model_final_simulation_time (New_Trading, "%inf");
+New_Trading = set_final_time (New_Trading, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "ode45"; "auto" ];
-New_Trading = set_model_solver_parameters (New_Trading, tol);
+New_Trading = set_solver_parameters (New_Trading, tol);
 wks = ...
    [];
 New_Trading = set_model_workspace (New_Trading, wks);

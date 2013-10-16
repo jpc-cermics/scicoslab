@@ -247,9 +247,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 CompareG_mdl = subsystem_0 ();
-CompareG_mdl = set_model_final_simulation_time (CompareG_mdl, "100");
+CompareG_mdl = set_final_time (CompareG_mdl, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "ode45"; "auto" ];
-CompareG_mdl = set_model_solver_parameters (CompareG_mdl, tol);
+CompareG_mdl = set_solver_parameters (CompareG_mdl, tol);
 wks = ...
    [];
 CompareG_mdl = set_model_workspace (CompareG_mdl, wks);

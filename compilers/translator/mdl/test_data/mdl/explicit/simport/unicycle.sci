@@ -290,9 +290,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 unicycle = subsystem_0 ();
-unicycle = set_model_final_simulation_time (unicycle, "4");
+unicycle = set_final_time (unicycle, "4");
 tol = [ "auto"; "1e-3"; "auto"; "4"; "0"; "ode45"; "auto" ];
-unicycle = set_model_solver_parameters (unicycle, tol);
+unicycle = set_solver_parameters (unicycle, tol);
 wks = ...
    [" // Parameter";
     "ma = 1300; // kg";

@@ -737,7 +737,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag12] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 2);
@@ -793,7 +793,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag15] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 0, 0]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 0);
@@ -1294,9 +1294,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 heli_model_estim_bsc = subsystem_0 ();
-heli_model_estim_bsc = set_model_final_simulation_time (heli_model_estim_bsc, "%inf");
+heli_model_estim_bsc = set_final_time (heli_model_estim_bsc, "%inf");
 tol = [ "auto"; "1e-4"; "auto"; "%inf"; "0"; "ode45"; "auto" ];
-heli_model_estim_bsc = set_model_solver_parameters (heli_model_estim_bsc, tol);
+heli_model_estim_bsc = set_solver_parameters (heli_model_estim_bsc, tol);
 wks = ...
    [];
 heli_model_estim_bsc = set_model_workspace (heli_model_estim_bsc, wks);

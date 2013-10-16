@@ -309,9 +309,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 StraightLine = subsystem_0 ();
-StraightLine = set_model_final_simulation_time (StraightLine, "10.0");
+StraightLine = set_final_time (StraightLine, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-StraightLine = set_model_solver_parameters (StraightLine, tol);
+StraightLine = set_solver_parameters (StraightLine, tol);
 wks = ...
    [];
 StraightLine = set_model_workspace (StraightLine, wks);

@@ -222,7 +222,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [79, 150, 554, 408]);
    scsm = set_diagram_name (scsm, "msfcndemo_varpulse");
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 0);
@@ -269,7 +269,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag0] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 0);
@@ -296,9 +296,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 msfcndemo_varpulse = subsystem_0 ();
-msfcndemo_varpulse = set_model_final_simulation_time (msfcndemo_varpulse, "20");
+msfcndemo_varpulse = set_final_time (msfcndemo_varpulse, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "VariableStepDiscrete"; "0.4" ];
-msfcndemo_varpulse = set_model_solver_parameters (msfcndemo_varpulse, tol);
+msfcndemo_varpulse = set_solver_parameters (msfcndemo_varpulse, tol);
 wks = ...
    [];
 msfcndemo_varpulse = set_model_workspace (msfcndemo_varpulse, wks);

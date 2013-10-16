@@ -128,7 +128,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [604, 105, 1323, 626]);
    scsm = set_diagram_name (scsm, "UMN_UAV_lab_lib");
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 0);
@@ -148,7 +148,7 @@ function scsm = subsystem_0 ()
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 0);
@@ -170,9 +170,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 UMN_UAV_lab_lib = subsystem_0 ();
-UMN_UAV_lab_lib = set_model_final_simulation_time (UMN_UAV_lab_lib, "10.0");
+UMN_UAV_lab_lib = set_final_time (UMN_UAV_lab_lib, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-UMN_UAV_lab_lib = set_model_solver_parameters (UMN_UAV_lab_lib, tol);
+UMN_UAV_lab_lib = set_solver_parameters (UMN_UAV_lab_lib, tol);
 wks = ...
    [];
 UMN_UAV_lab_lib = set_model_workspace (UMN_UAV_lab_lib, wks);

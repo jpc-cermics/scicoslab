@@ -169,9 +169,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 concatenate_vectors = subsystem_0 ();
-concatenate_vectors = set_model_final_simulation_time (concatenate_vectors, "10.0");
+concatenate_vectors = set_final_time (concatenate_vectors, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-concatenate_vectors = set_model_solver_parameters (concatenate_vectors, tol);
+concatenate_vectors = set_solver_parameters (concatenate_vectors, tol);
 wks = ...
    [];
 concatenate_vectors = set_model_workspace (concatenate_vectors, wks);

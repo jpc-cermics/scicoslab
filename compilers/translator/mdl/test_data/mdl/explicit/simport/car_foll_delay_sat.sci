@@ -376,9 +376,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 car_following_lagsat = subsystem_0 ();
-car_following_lagsat = set_model_final_simulation_time (car_following_lagsat, "15");
+car_following_lagsat = set_final_time (car_following_lagsat, "15");
 tol = [ "1e-6"; "1e-3"; "auto"; "15"; "0"; "ode45"; "auto" ];
-car_following_lagsat = set_model_solver_parameters (car_following_lagsat, tol);
+car_following_lagsat = set_solver_parameters (car_following_lagsat, tol);
 wks = ...
    [];
 car_following_lagsat = set_model_workspace (car_following_lagsat, wks);

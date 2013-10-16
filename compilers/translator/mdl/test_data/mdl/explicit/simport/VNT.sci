@@ -356,7 +356,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 1);
+   blk = set_atomic_property (blk, 1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -485,9 +485,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 VNT = subsystem_0 ();
-VNT = set_model_final_simulation_time (VNT, "%inf");
+VNT = set_final_time (VNT, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
-VNT = set_model_solver_parameters (VNT, tol);
+VNT = set_solver_parameters (VNT, tol);
 wks = ...
    [];
 VNT = set_model_workspace (VNT, wks);

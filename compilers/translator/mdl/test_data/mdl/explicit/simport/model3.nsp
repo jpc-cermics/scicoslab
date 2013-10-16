@@ -502,9 +502,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 model3 = subsystem_0 ();
-model3 = set_model_final_simulation_time (model3, "300");
+model3 = set_final_time (model3, "300");
 tol = [ "auto"; "1e-3"; "auto"; "300"; "0"; "FixedStepDiscrete"; "auto" ];
-model3 = set_model_solver_parameters (model3, tol);
+model3 = set_solver_parameters (model3, tol);
 wks = ...
    [];
 model3 = set_model_workspace (model3, wks);

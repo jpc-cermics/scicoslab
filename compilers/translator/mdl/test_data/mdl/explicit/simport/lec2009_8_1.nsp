@@ -422,9 +422,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 lec2009_8_1 = subsystem_0 ();
-lec2009_8_1 = set_model_final_simulation_time (lec2009_8_1, "30");
+lec2009_8_1 = set_final_time (lec2009_8_1, "30");
 tol = [ "auto"; "1e-3"; "auto"; "30"; "0"; "ode45"; "auto" ];
-lec2009_8_1 = set_model_solver_parameters (lec2009_8_1, tol);
+lec2009_8_1 = set_solver_parameters (lec2009_8_1, tol);
 wks = ...
    [];
 lec2009_8_1 = set_model_workspace (lec2009_8_1, wks);

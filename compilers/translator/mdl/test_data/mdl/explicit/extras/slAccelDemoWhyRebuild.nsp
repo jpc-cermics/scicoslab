@@ -22,7 +22,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [129, 209, 709, 469]);
    scsm = set_diagram_name (scsm, "slAccelDemoWhyRebuild");
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 0);
@@ -157,9 +157,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 slAccelDemoWhyRebuild = subsystem_0 ();
-slAccelDemoWhyRebuild = set_model_final_simulation_time (slAccelDemoWhyRebuild, "1");
+slAccelDemoWhyRebuild = set_final_time (slAccelDemoWhyRebuild, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode1"; "auto" ];
-slAccelDemoWhyRebuild = set_model_solver_parameters (slAccelDemoWhyRebuild, tol);
+slAccelDemoWhyRebuild = set_solver_parameters (slAccelDemoWhyRebuild, tol);
 wks = ...
    [];
 slAccelDemoWhyRebuild = set_model_workspace (slAccelDemoWhyRebuild, wks);

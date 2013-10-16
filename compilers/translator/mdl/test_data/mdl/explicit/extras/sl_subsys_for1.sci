@@ -188,7 +188,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [0.678431, 0.847059, 0.901961]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 0);
@@ -263,7 +263,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 1);
+   blk = set_atomic_property (blk, 1);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -352,9 +352,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sl_subsys_for1 = subsystem_0 ();
-sl_subsys_for1 = set_model_final_simulation_time (sl_subsys_for1, "10.0");
+sl_subsys_for1 = set_final_time (sl_subsys_for1, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-sl_subsys_for1 = set_model_solver_parameters (sl_subsys_for1, tol);
+sl_subsys_for1 = set_solver_parameters (sl_subsys_for1, tol);
 wks = ...
    [];
 sl_subsys_for1 = set_model_workspace (sl_subsys_for1, wks);

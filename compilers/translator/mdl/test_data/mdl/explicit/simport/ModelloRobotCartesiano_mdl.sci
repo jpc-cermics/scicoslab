@@ -152,7 +152,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [2, 82, 1270, 754]);
    scsm = set_diagram_name (scsm, "ModelloRobotCartesiano_mdl");
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 3);
@@ -170,9 +170,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 ModelloRobotCartesiano_mdl = subsystem_0 ();
-ModelloRobotCartesiano_mdl = set_model_final_simulation_time (ModelloRobotCartesiano_mdl, "Tf");
+ModelloRobotCartesiano_mdl = set_final_time (ModelloRobotCartesiano_mdl, "Tf");
 tol = [ "auto"; "1e-3"; "auto"; "Tf"; "0"; "ode3"; "auto" ];
-ModelloRobotCartesiano_mdl = set_model_solver_parameters (ModelloRobotCartesiano_mdl, tol);
+ModelloRobotCartesiano_mdl = set_solver_parameters (ModelloRobotCartesiano_mdl, tol);
 wks = ...
    [];
 ModelloRobotCartesiano_mdl = set_model_workspace (ModelloRobotCartesiano_mdl, wks);

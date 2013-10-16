@@ -265,7 +265,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [92, 117, 840, 584]);
    scsm = set_diagram_name (scsm, "sldemo_tc_blocks");
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 0);
@@ -280,7 +280,7 @@ function scsm = subsystem_0 ()
    blk = fill_super_block (blk, tmp_diag);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -1537,9 +1537,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_tc_blocks = subsystem_0 ();
-sldemo_tc_blocks = set_model_final_simulation_time (sldemo_tc_blocks, "1");
+sldemo_tc_blocks = set_final_time (sldemo_tc_blocks, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
-sldemo_tc_blocks = set_model_solver_parameters (sldemo_tc_blocks, tol);
+sldemo_tc_blocks = set_solver_parameters (sldemo_tc_blocks, tol);
 wks = ...
    ["load(''sldemo_tc_blocks_data.mat'')"];
 sldemo_tc_blocks = set_model_workspace (sldemo_tc_blocks, wks);

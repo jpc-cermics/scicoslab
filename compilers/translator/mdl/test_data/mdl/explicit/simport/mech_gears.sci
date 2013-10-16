@@ -22,7 +22,7 @@ function scsm = subsystem_1 ()
    scsm = set_diagram_location (scsm, [154, 467, 416, 618]);
    scsm = set_diagram_name (scsm, "Display\nFigure");
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 0);
@@ -208,7 +208,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag7] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [1, 1, 1]);
    blk = set_block_nin (blk, 0);
@@ -884,9 +884,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 mech_gears = subsystem_0 ();
-mech_gears = set_model_final_simulation_time (mech_gears, "100.0");
+mech_gears = set_final_time (mech_gears, "100.0");
 tol = [ "1e-3"; "1e-3"; "auto"; "100.0"; "0"; "ode45"; "auto" ];
-mech_gears = set_model_solver_parameters (mech_gears, tol);
+mech_gears = set_solver_parameters (mech_gears, tol);
 wks = ...
    [];
 mech_gears = set_model_workspace (mech_gears, wks);

@@ -594,9 +594,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Green_PDH = subsystem_0 ();
-Green_PDH = set_model_final_simulation_time (Green_PDH, "10.0");
+Green_PDH = set_final_time (Green_PDH, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-Green_PDH = set_model_solver_parameters (Green_PDH, tol);
+Green_PDH = set_solver_parameters (Green_PDH, tol);
 wks = ...
    [];
 Green_PDH = set_model_workspace (Green_PDH, wks);

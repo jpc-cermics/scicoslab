@@ -277,7 +277,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 2);
@@ -401,7 +401,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -486,9 +486,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Thermo_real_data = subsystem_0 ();
-Thermo_real_data = set_model_final_simulation_time (Thermo_real_data, "24 * 60 * 60");
+Thermo_real_data = set_final_time (Thermo_real_data, "24 * 60 * 60");
 tol = [ "1e-6"; "1e-3"; "auto"; "24 * 60 * 60"; "0"; "ode45"; "auto" ];
-Thermo_real_data = set_model_solver_parameters (Thermo_real_data, tol);
+Thermo_real_data = set_solver_parameters (Thermo_real_data, tol);
 preload_fcn = ...
    ["thermdat"];
 Thermo_real_data = set_model_preload_fcn (Thermo_real_data, preload_fcn);

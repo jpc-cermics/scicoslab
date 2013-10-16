@@ -168,7 +168,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag1] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 0);
@@ -351,7 +351,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag5] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 0);
@@ -524,9 +524,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_bumplessno = subsystem_0 ();
-sldemo_bumplessno = set_model_final_simulation_time (sldemo_bumplessno, "600");
+sldemo_bumplessno = set_final_time (sldemo_bumplessno, "600");
 tol = [ "auto"; "1e-5"; "auto"; "600"; "0"; "ode45"; "0.1" ];
-sldemo_bumplessno = set_model_solver_parameters (sldemo_bumplessno, tol);
+sldemo_bumplessno = set_solver_parameters (sldemo_bumplessno, tol);
 wks = ...
    [];
 sldemo_bumplessno = set_model_workspace (sldemo_bumplessno, wks);

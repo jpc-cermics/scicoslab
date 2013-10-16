@@ -901,9 +901,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 tank_unweighted_clp = subsystem_0 ();
-tank_unweighted_clp = set_model_final_simulation_time (tank_unweighted_clp, "10.0");
+tank_unweighted_clp = set_final_time (tank_unweighted_clp, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-tank_unweighted_clp = set_model_solver_parameters (tank_unweighted_clp, tol);
+tank_unweighted_clp = set_solver_parameters (tank_unweighted_clp, tol);
 wks = ...
    [];
 tank_unweighted_clp = set_model_workspace (tank_unweighted_clp, wks);

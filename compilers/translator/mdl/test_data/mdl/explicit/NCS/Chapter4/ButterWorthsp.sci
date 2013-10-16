@@ -389,9 +389,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 ButterWorthsp = subsystem_0 ();
-ButterWorthsp = set_model_final_simulation_time (ButterWorthsp, "0.25");
+ButterWorthsp = set_final_time (ButterWorthsp, "0.25");
 tol = [ "auto"; "1e-3"; "auto"; "0.25"; "0"; "ode45"; "0.0001" ];
-ButterWorthsp = set_model_solver_parameters (ButterWorthsp, tol);
+ButterWorthsp = set_solver_parameters (ButterWorthsp, tol);
 preload_fcn = ...
    ["amplitudes = 1;";
     "freqs = [65.0,72.8,74.7,82.0,89.3,91.0,99.5,103.2,125.0,180.2,202.1,223.3, ...";

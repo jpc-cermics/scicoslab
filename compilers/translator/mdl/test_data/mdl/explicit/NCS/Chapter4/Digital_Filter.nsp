@@ -180,9 +180,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Digital_Filter = subsystem_0 ();
-Digital_Filter = set_model_final_simulation_time (Digital_Filter, "100");
+Digital_Filter = set_final_time (Digital_Filter, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "VariableStepDiscrete"; "auto" ];
-Digital_Filter = set_model_solver_parameters (Digital_Filter, tol);
+Digital_Filter = set_solver_parameters (Digital_Filter, tol);
 stop_fcn = ...
    ["simmax = max(simout.signals.values);";
     "semilogx(omega, simmax);xlabel(''Frequency ""omega"" in rad/sec'')";

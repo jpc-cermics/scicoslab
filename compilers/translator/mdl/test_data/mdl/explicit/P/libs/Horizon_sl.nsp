@@ -2857,9 +2857,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Horizon_sl = subsystem_0 ();
-Horizon_sl = set_model_final_simulation_time (Horizon_sl, "10.0");
+Horizon_sl = set_final_time (Horizon_sl, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-Horizon_sl = set_model_solver_parameters (Horizon_sl, tol);
+Horizon_sl = set_solver_parameters (Horizon_sl, tol);
 postsave_fcn = ...
    ["Template_PostSaveFcn_CB"];
 Horizon_sl = set_model_postsave_fcn (Horizon_sl, postsave_fcn);

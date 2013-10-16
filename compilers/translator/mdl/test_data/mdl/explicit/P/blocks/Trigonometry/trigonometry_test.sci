@@ -621,9 +621,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 trigonometry_test = subsystem_0 ();
-trigonometry_test = set_model_final_simulation_time (trigonometry_test, "10.0");
+trigonometry_test = set_final_time (trigonometry_test, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-trigonometry_test = set_model_solver_parameters (trigonometry_test, tol);
+trigonometry_test = set_solver_parameters (trigonometry_test, tol);
 wks = ...
    [];
 trigonometry_test = set_model_workspace (trigonometry_test, wks);

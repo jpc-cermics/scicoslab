@@ -456,9 +456,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Chua_Synch = subsystem_0 ();
-Chua_Synch = set_model_final_simulation_time (Chua_Synch, "50.0");
+Chua_Synch = set_final_time (Chua_Synch, "50.0");
 tol = [ "1e-6"; "1e-6"; "auto"; "50.0"; "0"; "ode45"; "auto" ];
-Chua_Synch = set_model_solver_parameters (Chua_Synch, tol);
+Chua_Synch = set_solver_parameters (Chua_Synch, tol);
 wks = ...
    [];
 Chua_Synch = set_model_workspace (Chua_Synch, wks);

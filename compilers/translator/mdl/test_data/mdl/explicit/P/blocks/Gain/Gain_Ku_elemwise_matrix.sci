@@ -237,9 +237,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Gain_Ku_elemwise_matrix = subsystem_0 ();
-Gain_Ku_elemwise_matrix = set_model_final_simulation_time (Gain_Ku_elemwise_matrix, "1");
+Gain_Ku_elemwise_matrix = set_final_time (Gain_Ku_elemwise_matrix, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
-Gain_Ku_elemwise_matrix = set_model_solver_parameters (Gain_Ku_elemwise_matrix, tol);
+Gain_Ku_elemwise_matrix = set_solver_parameters (Gain_Ku_elemwise_matrix, tol);
 wks = ...
    [];
 Gain_Ku_elemwise_matrix = set_model_workspace (Gain_Ku_elemwise_matrix, wks);

@@ -338,9 +338,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 SIM01 = subsystem_0 ();
-SIM01 = set_model_final_simulation_time (SIM01, "2");
+SIM01 = set_final_time (SIM01, "2");
 tol = [ "auto"; "1e-3"; "auto"; "2"; "0"; "ode1"; "auto" ];
-SIM01 = set_model_solver_parameters (SIM01, tol);
+SIM01 = set_solver_parameters (SIM01, tol);
 wks = ...
    [];
 SIM01 = set_model_workspace (SIM01, wks);

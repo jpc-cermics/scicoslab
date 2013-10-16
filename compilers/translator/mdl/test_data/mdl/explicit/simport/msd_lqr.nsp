@@ -109,9 +109,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 msd_lqr = subsystem_0 ();
-msd_lqr = set_model_final_simulation_time (msd_lqr, "10.0");
+msd_lqr = set_final_time (msd_lqr, "10.0");
 tol = [ "1e-9"; "1e-6"; "auto"; "10.0"; "0"; "ode45"; "0.1" ];
-msd_lqr = set_model_solver_parameters (msd_lqr, tol);
+msd_lqr = set_solver_parameters (msd_lqr, tol);
 wks = ...
    [];
 msd_lqr = set_model_workspace (msd_lqr, wks);

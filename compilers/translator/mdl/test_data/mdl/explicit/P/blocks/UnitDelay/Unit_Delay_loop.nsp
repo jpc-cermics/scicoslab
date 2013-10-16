@@ -228,9 +228,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Unit_Delay_loop = subsystem_0 ();
-Unit_Delay_loop = set_model_final_simulation_time (Unit_Delay_loop, "1");
+Unit_Delay_loop = set_final_time (Unit_Delay_loop, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode45"; "auto" ];
-Unit_Delay_loop = set_model_solver_parameters (Unit_Delay_loop, tol);
+Unit_Delay_loop = set_solver_parameters (Unit_Delay_loop, tol);
 wks = ...
    [];
 Unit_Delay_loop = set_model_workspace (Unit_Delay_loop, wks);

@@ -460,9 +460,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 hw9model = subsystem_0 ();
-hw9model = set_model_final_simulation_time (hw9model, "50.0");
+hw9model = set_final_time (hw9model, "50.0");
 tol = [ "auto"; "1e-3"; "auto"; "50.0"; "0"; "ode45"; "auto" ];
-hw9model = set_model_solver_parameters (hw9model, tol);
+hw9model = set_solver_parameters (hw9model, tol);
 wks = ...
    [];
 hw9model = set_model_workspace (hw9model, wks);

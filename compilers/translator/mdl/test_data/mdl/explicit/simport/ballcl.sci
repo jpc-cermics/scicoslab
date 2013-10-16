@@ -217,7 +217,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -337,9 +337,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 ballcl = subsystem_0 ();
-ballcl = set_model_final_simulation_time (ballcl, "10.0");
+ballcl = set_final_time (ballcl, "10.0");
 tol = [ "1e-6"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-ballcl = set_model_solver_parameters (ballcl, tol);
+ballcl = set_solver_parameters (ballcl, tol);
 wks = ...
    [];
 ballcl = set_model_workspace (ballcl, wks);

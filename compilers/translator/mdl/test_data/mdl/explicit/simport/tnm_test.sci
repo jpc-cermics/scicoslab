@@ -328,9 +328,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 tnm_test = subsystem_0 ();
-tnm_test = set_model_final_simulation_time (tnm_test, "10");
+tnm_test = set_final_time (tnm_test, "10");
 tol = [ "auto"; "1e-3"; "auto"; "10"; "0"; "ode4"; "1e-3" ];
-tnm_test = set_model_solver_parameters (tnm_test, tol);
+tnm_test = set_solver_parameters (tnm_test, tol);
 wks = ...
    [];
 tnm_test = set_model_workspace (tnm_test, wks);

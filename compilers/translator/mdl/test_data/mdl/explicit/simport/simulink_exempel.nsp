@@ -245,9 +245,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 simulink_exempel = subsystem_0 ();
-simulink_exempel = set_model_final_simulation_time (simulink_exempel, "50.0");
+simulink_exempel = set_final_time (simulink_exempel, "50.0");
 tol = [ "auto"; "1e-3"; "auto"; "50.0"; "0"; "ode45"; "1e-2" ];
-simulink_exempel = set_model_solver_parameters (simulink_exempel, tol);
+simulink_exempel = set_solver_parameters (simulink_exempel, tol);
 wks = ...
    [];
 simulink_exempel = set_model_workspace (simulink_exempel, wks);

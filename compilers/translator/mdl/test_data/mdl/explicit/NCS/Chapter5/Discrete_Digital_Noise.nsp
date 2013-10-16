@@ -161,9 +161,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Discrete_Digital_Noise = subsystem_0 ();
-Discrete_Digital_Noise = set_model_final_simulation_time (Discrete_Digital_Noise, "1000");
+Discrete_Digital_Noise = set_final_time (Discrete_Digital_Noise, "1000");
 tol = [ "auto"; "1e-3"; "auto"; "1000"; "0"; "FixedStepDiscrete"; "auto" ];
-Discrete_Digital_Noise = set_model_solver_parameters (Discrete_Digital_Noise, tol);
+Discrete_Digital_Noise = set_solver_parameters (Discrete_Digital_Noise, tol);
 preload_fcn = ...
    ["deltat0 = 0.001;";
     "omega = 10;";

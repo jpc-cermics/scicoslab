@@ -1139,9 +1139,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Report = subsystem_0 ();
-Report = set_model_final_simulation_time (Report, "10.0");
+Report = set_final_time (Report, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "VariableStepDiscrete"; "0.005" ];
-Report = set_model_solver_parameters (Report, tol);
+Report = set_solver_parameters (Report, tol);
 wks = ...
    [];
 Report = set_model_workspace (Report, wks);

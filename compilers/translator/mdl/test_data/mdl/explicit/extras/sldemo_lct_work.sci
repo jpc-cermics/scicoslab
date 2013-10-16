@@ -214,7 +214,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag2] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 0);
@@ -356,7 +356,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -448,9 +448,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_lct_work = subsystem_0 ();
-sldemo_lct_work = set_model_final_simulation_time (sldemo_lct_work, "1");
+sldemo_lct_work = set_final_time (sldemo_lct_work, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "ode5"; "auto" ];
-sldemo_lct_work = set_model_solver_parameters (sldemo_lct_work, tol);
+sldemo_lct_work = set_solver_parameters (sldemo_lct_work, tol);
 preload_fcn = ...
    ["load(''sldemo_lct_data.mat'')"];
 sldemo_lct_work = set_model_preload_fcn (sldemo_lct_work, preload_fcn);

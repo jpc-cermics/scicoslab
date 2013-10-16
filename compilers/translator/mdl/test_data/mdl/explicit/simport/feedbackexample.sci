@@ -218,9 +218,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 feedbackexample = subsystem_0 ();
-feedbackexample = set_model_final_simulation_time (feedbackexample, "10.0");
+feedbackexample = set_final_time (feedbackexample, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-feedbackexample = set_model_solver_parameters (feedbackexample, tol);
+feedbackexample = set_solver_parameters (feedbackexample, tol);
 wks = ...
    [];
 feedbackexample = set_model_workspace (feedbackexample, wks);

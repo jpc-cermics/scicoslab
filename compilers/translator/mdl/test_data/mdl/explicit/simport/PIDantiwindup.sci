@@ -285,7 +285,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [330, 196, 690, 386]);
    scsm = set_diagram_name (scsm, "PIDantiwindup");
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -311,9 +311,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 PIDantiwindup = subsystem_0 ();
-PIDantiwindup = set_model_final_simulation_time (PIDantiwindup, "10.0");
+PIDantiwindup = set_final_time (PIDantiwindup, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-PIDantiwindup = set_model_solver_parameters (PIDantiwindup, tol);
+PIDantiwindup = set_solver_parameters (PIDantiwindup, tol);
 wks = ...
    [];
 PIDantiwindup = set_model_workspace (PIDantiwindup, wks);

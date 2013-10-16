@@ -153,9 +153,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sample = subsystem_0 ();
-sample = set_model_final_simulation_time (sample, "5.0");
+sample = set_final_time (sample, "5.0");
 tol = [ "auto"; "1e-3"; "auto"; "5.0"; "0"; "ode45"; "auto" ];
-sample = set_model_solver_parameters (sample, tol);
+sample = set_solver_parameters (sample, tol);
 wks = ...
    [];
 sample = set_model_workspace (sample, wks);

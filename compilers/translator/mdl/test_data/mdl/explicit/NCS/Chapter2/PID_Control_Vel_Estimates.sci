@@ -573,7 +573,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag15] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 0.647059, 0]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 2);
@@ -794,9 +794,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 PID_Control_Vel_Estimates = subsystem_0 ();
-PID_Control_Vel_Estimates = set_model_final_simulation_time (PID_Control_Vel_Estimates, "2");
+PID_Control_Vel_Estimates = set_final_time (PID_Control_Vel_Estimates, "2");
 tol = [ "auto"; "1e-3"; "auto"; "2"; "0"; "ode45"; "0.01" ];
-PID_Control_Vel_Estimates = set_model_solver_parameters (PID_Control_Vel_Estimates, tol);
+PID_Control_Vel_Estimates = set_solver_parameters (PID_Control_Vel_Estimates, tol);
 preload_fcn = ...
    [" // Model Parameters:";
     "m = 10;";

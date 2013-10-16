@@ -898,7 +898,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 0);
@@ -932,7 +932,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag8] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 2);
@@ -1514,9 +1514,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 BD_CONVCVT = subsystem_0 ();
-BD_CONVCVT = set_model_final_simulation_time (BD_CONVCVT, "max(cyc_mph(:, 1))");
+BD_CONVCVT = set_final_time (BD_CONVCVT, "max(cyc_mph(:, 1))");
 tol = [ "1e-3"; "1e-3"; "auto"; "max(cyc_mph(:, 1))"; "0"; "ode1"; "1" ];
-BD_CONVCVT = set_model_solver_parameters (BD_CONVCVT, tol);
+BD_CONVCVT = set_solver_parameters (BD_CONVCVT, tol);
 wks = ...
    [];
 BD_CONVCVT = set_model_workspace (BD_CONVCVT, wks);

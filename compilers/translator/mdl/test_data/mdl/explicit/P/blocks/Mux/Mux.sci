@@ -354,9 +354,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Mux = subsystem_0 ();
-Mux = set_model_final_simulation_time (Mux, "10.0");
+Mux = set_final_time (Mux, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-Mux = set_model_solver_parameters (Mux, tol);
+Mux = set_solver_parameters (Mux, tol);
 wks = ...
    [];
 Mux = set_model_workspace (Mux, wks);

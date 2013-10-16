@@ -903,9 +903,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 simACC = subsystem_0 ();
-simACC = set_model_final_simulation_time (simACC, "20");
+simACC = set_final_time (simACC, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "ode1"; "auto" ];
-simACC = set_model_solver_parameters (simACC, tol);
+simACC = set_solver_parameters (simACC, tol);
 wks = ...
    [];
 simACC = set_model_workspace (simACC, wks);

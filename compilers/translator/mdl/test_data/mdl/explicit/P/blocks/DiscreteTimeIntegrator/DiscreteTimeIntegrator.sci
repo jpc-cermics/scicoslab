@@ -317,9 +317,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 DiscreteTimeIntegrator = subsystem_0 ();
-DiscreteTimeIntegrator = set_model_final_simulation_time (DiscreteTimeIntegrator, "2");
+DiscreteTimeIntegrator = set_final_time (DiscreteTimeIntegrator, "2");
 tol = [ "auto"; "1e-3"; "auto"; "2"; "0"; "ode3"; "auto" ];
-DiscreteTimeIntegrator = set_model_solver_parameters (DiscreteTimeIntegrator, tol);
+DiscreteTimeIntegrator = set_solver_parameters (DiscreteTimeIntegrator, tol);
 wks = ...
    [];
 DiscreteTimeIntegrator = set_model_workspace (DiscreteTimeIntegrator, wks);

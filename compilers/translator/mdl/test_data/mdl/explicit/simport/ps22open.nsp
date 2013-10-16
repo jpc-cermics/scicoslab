@@ -309,9 +309,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 ps22open = subsystem_0 ();
-ps22open = set_model_final_simulation_time (ps22open, "10.0");
+ps22open = set_final_time (ps22open, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-ps22open = set_model_solver_parameters (ps22open, tol);
+ps22open = set_solver_parameters (ps22open, tol);
 wks = ...
    [];
 ps22open = set_model_workspace (ps22open, wks);

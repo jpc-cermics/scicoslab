@@ -548,9 +548,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sampling1 = subsystem_0 ();
-sampling1 = set_model_final_simulation_time (sampling1, "8");
+sampling1 = set_final_time (sampling1, "8");
 tol = [ "auto"; "1e-3"; "auto"; "8"; "0"; "ode45"; "0.001" ];
-sampling1 = set_model_solver_parameters (sampling1, tol);
+sampling1 = set_solver_parameters (sampling1, tol);
 wks = ...
    [];
 sampling1 = set_model_workspace (sampling1, wks);

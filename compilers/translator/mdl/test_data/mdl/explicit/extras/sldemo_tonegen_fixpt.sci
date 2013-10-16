@@ -721,9 +721,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 sldemo_tonegen_fixpt = subsystem_0 ();
-sldemo_tonegen_fixpt = set_model_final_simulation_time (sldemo_tonegen_fixpt, "30");
+sldemo_tonegen_fixpt = set_final_time (sldemo_tonegen_fixpt, "30");
 tol = [ "auto"; "1e-3"; "auto"; "30"; "0"; "FixedStepDiscrete"; "auto" ];
-sldemo_tonegen_fixpt = set_model_solver_parameters (sldemo_tonegen_fixpt, tol);
+sldemo_tonegen_fixpt = set_solver_parameters (sldemo_tonegen_fixpt, tol);
 stop_fcn = ...
    ["if exist(''tonegenOut'')";
     "  if ~isnumeric(tonegenOut)";

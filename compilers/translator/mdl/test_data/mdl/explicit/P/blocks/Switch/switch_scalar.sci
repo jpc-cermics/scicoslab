@@ -411,9 +411,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 switch_scalar = subsystem_0 ();
-switch_scalar = set_model_final_simulation_time (switch_scalar, "10.0");
+switch_scalar = set_final_time (switch_scalar, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-switch_scalar = set_model_solver_parameters (switch_scalar, tol);
+switch_scalar = set_solver_parameters (switch_scalar, tol);
 wks = ...
    [];
 switch_scalar = set_model_workspace (switch_scalar, wks);

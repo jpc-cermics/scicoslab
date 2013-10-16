@@ -441,9 +441,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 pidpendulum1_0 = subsystem_0 ();
-pidpendulum1_0 = set_model_final_simulation_time (pidpendulum1_0, "20");
+pidpendulum1_0 = set_final_time (pidpendulum1_0, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "ode45"; "auto" ];
-pidpendulum1_0 = set_model_solver_parameters (pidpendulum1_0, tol);
+pidpendulum1_0 = set_solver_parameters (pidpendulum1_0, tol);
 wks = ...
    [];
 pidpendulum1_0 = set_model_workspace (pidpendulum1_0, wks);

@@ -1237,7 +1237,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag26] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 3);
@@ -1310,7 +1310,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag29] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -1385,9 +1385,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 simpleCarModel = subsystem_0 ();
-simpleCarModel = set_model_final_simulation_time (simpleCarModel, "4");
+simpleCarModel = set_final_time (simpleCarModel, "4");
 tol = [ "auto"; "1e-3"; "auto"; "4"; "0"; "ode45"; "auto" ];
-simpleCarModel = set_model_solver_parameters (simpleCarModel, tol);
+simpleCarModel = set_solver_parameters (simpleCarModel, tol);
 wks = ...
    [];
 simpleCarModel = set_model_workspace (simpleCarModel, wks);

@@ -280,9 +280,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Moving_Avg_FIR = subsystem_0 ();
-Moving_Avg_FIR = set_model_final_simulation_time (Moving_Avg_FIR, "500");
+Moving_Avg_FIR = set_final_time (Moving_Avg_FIR, "500");
 tol = [ "auto"; "1e-3"; "auto"; "500"; "0"; "VariableStepDiscrete"; "auto" ];
-Moving_Avg_FIR = set_model_solver_parameters (Moving_Avg_FIR, tol);
+Moving_Avg_FIR = set_solver_parameters (Moving_Avg_FIR, tol);
 preload_fcn = ...
    ["n = 200;";
     "deltat = 0.01"];

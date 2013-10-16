@@ -520,7 +520,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag6] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -655,7 +655,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag13] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 2);
@@ -839,9 +839,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 pendoloinverso_Asspoli_Statoaccessibile = subsystem_0 ();
-pendoloinverso_Asspoli_Statoaccessibile = set_model_final_simulation_time (pendoloinverso_Asspoli_Statoaccessibile, "%inf");
+pendoloinverso_Asspoli_Statoaccessibile = set_final_time (pendoloinverso_Asspoli_Statoaccessibile, "%inf");
 tol = [ "1e-6"; "1e-3"; "auto"; "%inf"; "0"; "ode45"; "auto" ];
-pendoloinverso_Asspoli_Statoaccessibile = set_model_solver_parameters (pendoloinverso_Asspoli_Statoaccessibile, tol);
+pendoloinverso_Asspoli_Statoaccessibile = set_solver_parameters (pendoloinverso_Asspoli_Statoaccessibile, tol);
 wks = ...
    [];
 pendoloinverso_Asspoli_Statoaccessibile = set_model_workspace (pendoloinverso_Asspoli_Statoaccessibile, wks);

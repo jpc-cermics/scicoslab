@@ -328,9 +328,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 HoweworkA1RobustVR3 = subsystem_0 ();
-HoweworkA1RobustVR3 = set_model_final_simulation_time (HoweworkA1RobustVR3, "10.0");
+HoweworkA1RobustVR3 = set_final_time (HoweworkA1RobustVR3, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-HoweworkA1RobustVR3 = set_model_solver_parameters (HoweworkA1RobustVR3, tol);
+HoweworkA1RobustVR3 = set_solver_parameters (HoweworkA1RobustVR3, tol);
 wks = ...
    [];
 HoweworkA1RobustVR3 = set_model_workspace (HoweworkA1RobustVR3, wks);

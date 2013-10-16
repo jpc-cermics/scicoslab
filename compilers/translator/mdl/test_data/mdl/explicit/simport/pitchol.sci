@@ -241,7 +241,7 @@ function scsm = subsystem_0 ()
    scsm = set_diagram_location (scsm, [403, 128, 760, 289]);
    scsm = set_diagram_name (scsm, "pitchol");
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 1);
@@ -304,9 +304,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 pitchol = subsystem_0 ();
-pitchol = set_model_final_simulation_time (pitchol, "10.0");
+pitchol = set_final_time (pitchol, "10.0");
 tol = [ "1e-6"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-pitchol = set_model_solver_parameters (pitchol, tol);
+pitchol = set_solver_parameters (pitchol, tol);
 wks = ...
    [];
 pitchol = set_model_workspace (pitchol, wks);

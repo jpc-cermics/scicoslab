@@ -749,9 +749,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 miscelatore = subsystem_0 ();
-miscelatore = set_model_final_simulation_time (miscelatore, "60");
+miscelatore = set_final_time (miscelatore, "60");
 tol = [ "auto"; "1e-3"; "auto"; "60"; "0"; "ode4"; "auto" ];
-miscelatore = set_model_solver_parameters (miscelatore, tol);
+miscelatore = set_solver_parameters (miscelatore, tol);
 prelude = ...
    ["clear(''all'')";
     "close(''all'')";

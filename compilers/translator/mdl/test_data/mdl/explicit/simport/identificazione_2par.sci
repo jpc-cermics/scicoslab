@@ -833,9 +833,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 identificazione_2par = subsystem_0 ();
-identificazione_2par = set_model_final_simulation_time (identificazione_2par, "200.0");
+identificazione_2par = set_final_time (identificazione_2par, "200.0");
 tol = [ "auto"; "1e-3"; "auto"; "200.0"; "0"; "ode4"; "auto" ];
-identificazione_2par = set_model_solver_parameters (identificazione_2par, tol);
+identificazione_2par = set_solver_parameters (identificazione_2par, tol);
 wks = ...
    [];
 identificazione_2par = set_model_workspace (identificazione_2par, wks);

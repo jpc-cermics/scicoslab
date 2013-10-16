@@ -490,9 +490,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 waterControl_Q2_baseline = subsystem_0 ();
-waterControl_Q2_baseline = set_model_final_simulation_time (waterControl_Q2_baseline, "3000");
+waterControl_Q2_baseline = set_final_time (waterControl_Q2_baseline, "3000");
 tol = [ "auto"; "1e-3"; "auto"; "3000"; "0"; "ode45"; "auto" ];
-waterControl_Q2_baseline = set_model_solver_parameters (waterControl_Q2_baseline, tol);
+waterControl_Q2_baseline = set_solver_parameters (waterControl_Q2_baseline, tol);
 wks = ...
    [];
 waterControl_Q2_baseline = set_model_workspace (waterControl_Q2_baseline, wks);

@@ -116,9 +116,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Linear_system = subsystem_0 ();
-Linear_system = set_model_final_simulation_time (Linear_system, "10.0");
+Linear_system = set_final_time (Linear_system, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-Linear_system = set_model_solver_parameters (Linear_system, tol);
+Linear_system = set_solver_parameters (Linear_system, tol);
 wks = ...
    [];
 Linear_system = set_model_workspace (Linear_system, wks);

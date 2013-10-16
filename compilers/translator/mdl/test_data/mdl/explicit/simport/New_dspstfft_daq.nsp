@@ -139,7 +139,7 @@ function scsm = subsystem_0 ()
    blk = set_block_origin (blk, [-1, -1]);
    [scsm, block_tag] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 0);
@@ -512,9 +512,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 New_dspstfft_daq = subsystem_0 ();
-New_dspstfft_daq = set_model_final_simulation_time (New_dspstfft_daq, "%inf");
+New_dspstfft_daq = set_final_time (New_dspstfft_daq, "%inf");
 tol = [ "auto"; "1e-3"; "auto"; "%inf"; "0"; "FixedStepDiscrete"; "auto" ];
-New_dspstfft_daq = set_model_solver_parameters (New_dspstfft_daq, tol);
+New_dspstfft_daq = set_solver_parameters (New_dspstfft_daq, tol);
 wks = ...
    [];
 New_dspstfft_daq = set_model_workspace (New_dspstfft_daq, wks);

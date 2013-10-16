@@ -735,9 +735,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 absolver = subsystem_0 ();
-absolver = set_model_final_simulation_time (absolver, "10.0");
+absolver = set_final_time (absolver, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-absolver = set_model_solver_parameters (absolver, tol);
+absolver = set_solver_parameters (absolver, tol);
 wks = ...
    [];
 absolver = set_model_workspace (absolver, wks);

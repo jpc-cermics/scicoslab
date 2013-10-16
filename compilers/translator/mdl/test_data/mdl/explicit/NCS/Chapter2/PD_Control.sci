@@ -198,9 +198,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 PD_Control = subsystem_0 ();
-PD_Control = set_model_final_simulation_time (PD_Control, "20");
+PD_Control = set_final_time (PD_Control, "20");
 tol = [ "auto"; "1e-3"; "auto"; "20"; "0"; "ode45"; "0.1" ];
-PD_Control = set_model_solver_parameters (PD_Control, tol);
+PD_Control = set_solver_parameters (PD_Control, tol);
 preload_fcn = ...
    [" // Model Parameters:";
     "m = 10;";

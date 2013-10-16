@@ -330,7 +330,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag26] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 0);
@@ -1278,9 +1278,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 fxpdemo_sfun_user_asr = subsystem_0 ();
-fxpdemo_sfun_user_asr = set_model_final_simulation_time (fxpdemo_sfun_user_asr, "1");
+fxpdemo_sfun_user_asr = set_final_time (fxpdemo_sfun_user_asr, "1");
 tol = [ "auto"; "1e-3"; "auto"; "1"; "0"; "FixedStepDiscrete"; "auto" ];
-fxpdemo_sfun_user_asr = set_model_solver_parameters (fxpdemo_sfun_user_asr, tol);
+fxpdemo_sfun_user_asr = set_solver_parameters (fxpdemo_sfun_user_asr, tol);
 wks = ...
    [];
 fxpdemo_sfun_user_asr = set_model_workspace (fxpdemo_sfun_user_asr, wks);

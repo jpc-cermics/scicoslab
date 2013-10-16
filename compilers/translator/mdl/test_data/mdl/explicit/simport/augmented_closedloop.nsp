@@ -289,9 +289,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 augmented = subsystem_0 ();
-augmented = set_model_final_simulation_time (augmented, "10.0");
+augmented = set_final_time (augmented, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-augmented = set_model_solver_parameters (augmented, tol);
+augmented = set_solver_parameters (augmented, tol);
 wks = ...
    [];
 augmented = set_model_workspace (augmented, wks);

@@ -295,9 +295,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 Oneonf_discrete = subsystem_0 ();
-Oneonf_discrete = set_model_final_simulation_time (Oneonf_discrete, "100");
+Oneonf_discrete = set_final_time (Oneonf_discrete, "100");
 tol = [ "auto"; "1e-3"; "auto"; "100"; "0"; "VariableStepDiscrete"; "auto" ];
-Oneonf_discrete = set_model_solver_parameters (Oneonf_discrete, tol);
+Oneonf_discrete = set_solver_parameters (Oneonf_discrete, tol);
 preload_fcn = ...
    [" //  Set up needed data if it doesn''t exist:";
     "if ~exist(''omegalow'')";

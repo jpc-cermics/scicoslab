@@ -118,9 +118,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 tool_pcm = subsystem_0 ();
-tool_pcm = set_model_final_simulation_time (tool_pcm, "10.0");
+tool_pcm = set_final_time (tool_pcm, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "ode45"; "auto" ];
-tool_pcm = set_model_solver_parameters (tool_pcm, tol);
+tool_pcm = set_solver_parameters (tool_pcm, tol);
 wks = ...
    [];
 tool_pcm = set_model_workspace (tool_pcm, wks);

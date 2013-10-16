@@ -419,7 +419,7 @@ function scsm = subsystem_1 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag4] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 6);
@@ -890,7 +890,7 @@ function scsm = subsystem_0 ()
    blk = set_block_theta (blk, 0);
    [scsm, block_tag20] = add_block (scsm, blk);
    blk = instantiate_super_block ();
-   blk = set_super_block_atomic_property (blk, 0);
+   blk = set_atomic_property (blk, 0);
    blk = set_block_bg_color (blk, [1, 1, 1]);
    blk = set_block_fg_color (blk, [0, 0, 0]);
    blk = set_block_nin (blk, 5);
@@ -1260,9 +1260,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 teleoperator_exp = subsystem_0 ();
-teleoperator_exp = set_model_final_simulation_time (teleoperator_exp, "120");
+teleoperator_exp = set_final_time (teleoperator_exp, "120");
 tol = [ "auto"; "1e-3"; "auto"; "120"; "0"; "ode5"; "auto" ];
-teleoperator_exp = set_model_solver_parameters (teleoperator_exp, tol);
+teleoperator_exp = set_solver_parameters (teleoperator_exp, tol);
 wks = ...
    [];
 teleoperator_exp = set_model_workspace (teleoperator_exp, wks);

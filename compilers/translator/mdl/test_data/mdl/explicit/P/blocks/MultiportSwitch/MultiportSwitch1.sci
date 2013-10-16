@@ -124,9 +124,9 @@ function scsm = subsystem_0 ()
 
 endfunction;
 MultiportSwitch1 = subsystem_0 ();
-MultiportSwitch1 = set_model_final_simulation_time (MultiportSwitch1, "10.0");
+MultiportSwitch1 = set_final_time (MultiportSwitch1, "10.0");
 tol = [ "auto"; "1e-3"; "auto"; "10.0"; "0"; "FixedStepDiscrete"; "auto" ];
-MultiportSwitch1 = set_model_solver_parameters (MultiportSwitch1, tol);
+MultiportSwitch1 = set_solver_parameters (MultiportSwitch1, tol);
 wks = ...
    [];
 MultiportSwitch1 = set_model_workspace (MultiportSwitch1, wks);
