@@ -338,7 +338,6 @@ let mk_block_type_from_string_spec loc = function
 %token <string> INT
 %token <string> STRING
 %token <string> VENDOR
-%token <string * string list> MSTRING
 %token <bool> BOOL
 
 /* Nested symbols */
@@ -824,8 +823,6 @@ simple_binding_value:
     { Int $1 }
   | STRING
     { String $1 }
-  | MSTRING
-    { Mdl_string $1 }
 ;
 
 simple_binding_value_array:

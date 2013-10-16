@@ -329,12 +329,6 @@ let token_of_number fractional_part exponent_part lexem =
   | _, _ -> FLOAT lexem
 ;;
 
-let token_of_strings (s, ss as mstring) =
-  match ss with
-  | [] -> STRING s
-  | _ -> MSTRING mstring
-;;
-
 (** {6 Keeping the internal buffer locations up to date} *)
 
 let update_loc lexbuf fname line absolute chars =
@@ -365,16 +359,6 @@ let get_stored_string () =
   let s = Buffer.contents string_buffer in
   Buffer.reset string_buffer;
   s
-;;
-
-let get_string_queue, reset_string_queue =
-  let string_queue = ref [] in
-  (fun () ->
-   let strs = List.rev !string_queue in
-   string_queue := [];
-   strs),
-  (fun () ->
-   string_queue := [])
 ;;
 
 let char_for_character = function
@@ -466,8 +450,7 @@ rule token = parse
       | Some (start_pos, _) -> lexbuf.lex_start_p <- start_pos
       | _ -> assert false end;
       let s = get_stored_string () in
-      strings lexbuf;
-      token_of_strings (s, get_string_queue ())
+      STRING s
     }
 
   (* Identifiers *)
@@ -499,11 +482,6 @@ rule token = parse
            (Illegal_character (Lexing.lexeme_char lexbuf 0),
             lexbuf.lex_start_p,
             lexbuf.lex_curr_p)) }
-
-and strings = parse
-  | whites newline whites (*'\"'*)
-    (* FIXME *)
-    { reset_string_queue (); }
 
 and string = parse
   | '\"' whites newline whites '\"'

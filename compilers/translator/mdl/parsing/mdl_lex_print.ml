@@ -33,13 +33,6 @@ let print_lexem ppf = function
   | FLOAT s -> Format.fprintf ppf "FLOAT %s" s
   | INT s -> Format.fprintf ppf "INT %s" s
   | STRING s -> Format.fprintf ppf "STRING %S" s
-  | MSTRING (s, []) -> Format.fprintf ppf "MSTRING %S" s
-  | MSTRING (s, sl) ->
-      let strings ppf =
-        List.iter (Format.fprintf ppf "%S@ ") in
-      Format.fprintf ppf
-        "@[<v 2>MSTRING@ %S@ %a@]"
-        s strings sl
   | BOOL s -> Format.fprintf ppf "BOOL %B" s
   | OPEN_PAREN -> print_symbol ppf "("
   | CLICKFCN -> print_symbol ppf "ClickFcn"
