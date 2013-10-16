@@ -131,6 +131,18 @@ let make_xml_name s start_pos end_pos =
     raise (Error (Invalid_name s, start_pos, end_pos))
 ;;
 
+let token_of_name s start_pos end_pos =
+  Name (make_xml_name s start_pos end_pos)
+;;
+
+let token_of_etag s start_pos end_pos =
+  ETag (make_xml_name s start_pos end_pos)
+;;
+
+let token_of_stag_start s start_pos end_pos =
+  STagStart (make_xml_name s start_pos end_pos)
+;;
+
 let make_pi_target = make_xml_name;;
 
 let token_of_pi target s start_pos end_pos =
@@ -348,6 +360,7 @@ let entity_decl_end = doc_type_decl_end
 let notation_decl_end = doc_type_decl_end
 
 let e_tag_stop = space_opt e_tag_end
+let empty_tag_stop = space_opt '/' e_tag_end
 
 (* [40]    STag       ::=          '<' Name (Space Attribute)* Space? '>'  [WFC: Unique Att Spec] *)
 (* [43]    content    ::=          CharData? ((element | Reference | CDSect | PI | Comment) CharData?)* *)
@@ -413,9 +426,33 @@ rule token = parse
       token_of_att_value s
     }
 
+  | name
+    {
+      token_of_name (Lexing.lexeme lexbuf) lexbuf.lex_start_p lexbuf.lex_curr_p
+    }
+
+    (* [42]    ETag       ::=          '</' Name Space? '>' *)
+  | e_tag_start (name as nm) e_tag_stop
+    {
+      token_of_etag nm lexbuf.lex_start_p lexbuf.lex_curr_p
+    }
+  | s_tag_start (name as nm)
+    {
+      token_of_stag_start nm lexbuf.lex_start_p lexbuf.lex_curr_p
+    }
+
+  | e_tag_stop
+    {
+      STagEnd
+    }
+  | empty_tag_stop
+    {
+      EmptyTagEnd
+    }
+
     (* [25] *)
   | eq
-    { EQ }
+    { Eq }
     (* [24]
        VersionInfo : SPACE 'version' EQ
          ("'" VersionNum "'" | '"' VersionNum '"')
@@ -435,11 +472,6 @@ rule token = parse
   (*     Attribute (nm, v) *)
   (*   } *)
 
-    (* [42]    ETag       ::=          '</' Name Space? '>' *)
-  | e_tag_start (name as nm) e_tag_stop
-    {
-      ETag nm
-    }
 
     (* [66] CharRef   ::=   '&#' [0-9]+ ';'
        | '&#x' [0-9a-fA-F]+ ';'*)
@@ -449,7 +481,7 @@ rule token = parse
     { token_of_ndata_decl nm }
 
   | space
-    { SPACE (Lexing.lexeme lexbuf) }
+    { Space (Lexing.lexeme lexbuf) }
   | comment_start
     {
       comment_start_pos :=

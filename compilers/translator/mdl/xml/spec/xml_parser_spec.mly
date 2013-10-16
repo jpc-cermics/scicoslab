@@ -49,9 +49,9 @@ let error loc because =
 %token EOF
 
 %token <string> VERSION_INFO
-%token <string> CDATA
-%token <string> COMMENT
-%token <string> SPACE
+%token <string> CData
+%token <string> Comment
+%token <string> Space
 %token <string * string> PI
 
 %token XML_DECL_START
@@ -61,12 +61,18 @@ let error loc because =
 %token <string> NDATA_DECL
 %token <string * string> DOC_TYPE_DECL
 
-%token <string> IDENT /* Lower/Upper case ident (e.g. x, cos, X, or xY) */
+%token <string> Name
+%token <string> STagStart   /* "<toto"   */
+%token <string> ETag                 /* "</toto>" */
+%token EmptyTagEnd          /* "/>"      */
+%token STagEnd              /* ">"       */
+
+%token <string> Space
 
 /* Basic constants */
 
 /* Keywords */
-token EQ
+token Eq
 
 /* Precedences and associativities. */
 
@@ -119,12 +125,12 @@ encoding_decl_opt :
 
 sd_decl_opt :
  | { None }
- | SD_DECL { Some $1 }
+ | SDD_DECL { Some $1 }
 ;
 
 space_opt :
  | { None }
- | SPACE { Some $1 }
+ | Space { Some $1 }
 ;
 
 /* Document/Prolog/doc_type_decl_opt */
@@ -134,67 +140,92 @@ doc_type_decl_opt :
 ;
 
 doc_type_decl_misc_star :
-  doctypedecl misc_star { $1, $2 }
-;
-
-doc_type_decl :
-  '<!DOCTYPE' Space Name (Space ExternalID)? Space? ('[' intSubset ']' Space?)? '>'
+  DOC_TYPE_DECL misc_star { $1, $2 }
 ;
 
 /* Document/Element */
-/* [39] */
+/* [39] element ::= EmptyElemTag
+                  | STag content ETag */
+/* [40] STag ::= '<' Name (S Attribute)* S? '>' */
+/* [44]   EmptyElemTag   ::=   '<' Name (S Attribute)* S? '/>' */
 element :
-  | EmptyElemTag
-  | STag content ETag
+  | tag_intro STagEnd content ETag
+    {
+      make_element $1 $3 $4
+    }
+  | tag_intro EmptyTagEnd
+    {
+      make_empty_element $1
+    }
+;
+tag_intro :
+  | STagStart attributes
+    {
+      ($1, $2)
+    }
+;
+attributes :
+  | { [] }
+  | attribute attributes { $1 :: $2 }
+;
+attribute :
+  | Space Name Eq AttValue
+    {
+      make_attribute $2 $4
+    }
 ;
 
-/* [Definition: The text between the start-tag and end-tag is called
- the element's content:] */
+/*
+  [Definition: The text between the start-tag and end-tag is called
+the element's content:]
 Content of Elements
-[43]
-content    ::=
-   CharData?
-   ((element | Reference | CDSect | PI | Comment) CharData?)*
+[43] content ::=
+    CharData?
+    ((element | Reference | CDSect | PI | Comment) CharData?)*
+*/
+content :
 
-/* [44] */
-EmptyElemTag ::= '<' Name (S Attribute)* S? '/>'
-
-Start_tag
-/* [40] */
-STag      ::= '<' Name (S Attribute)* S? '>'
-
-/* [41] */
-Attribute ::= Name Eq AttValue
-
-End_tag
-/* [42] */
-ETag      ::= '</' Name S? '>'
-
-
-
-
-content:
+;
 
 /* Document/misc_star */
 /* [27] */
 misc :
-  | COMMENT { $1 }
+  | Comment { $1 }
   | PI    { $1 }
-  | SPACE { $1 }
+  | Space { $1 }
 ;
 
-misc_star =
+misc_star :
   | { [] }
   | misc misc_star { $1 :: $2 }
 ;
 
 /*
 
- Local Variables:
-  compile-command: "cd ../..; make"
-  End:
+doc_type_decl :
+  '<!DOCTYPE' Space Name (Space ExternalID)? Space? ('[' intSubset ']' Space?)? '>'
+;
 
-*/
+
+
+ 
+
+
+
+
+[41]
+Attribute ::= Name Eq AttValue
+
+
+
+End_tag
+[42]
+ETag      ::= '</' Name S? '>'
+
+
+
+
+content:
 
 [31]
 extSubsetDecl ::=
@@ -213,3 +244,13 @@ ignoreSect ::= "<![" Space? "IGNORE" Space? '[' ignoreSectContents* "]]>"
 ignoreSectContents ::= Ignore ("<![" ignoreSectContents "]]>" Ignore)*
 [65]
 Ignore ::= Char* - (Char* ("<![" | "]]>") Char*)
+
+*/
+
+/*
+
+ Local Variables:
+  compile-command: "cd ../..; make"
+  End:
+
+*/
