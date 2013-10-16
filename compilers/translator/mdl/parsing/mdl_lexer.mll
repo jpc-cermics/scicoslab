@@ -353,33 +353,17 @@ let incr_line_num lexbuf =
 ;;
 
 (** {6 Lexing the string tokens} *)
-let initial_string_buffer = String.create 256;;
-
-let string_buff = ref initial_string_buffer
-and string_index = ref 0
-;;
+let string_buffer = Buffer.create 256;;
 
 let string_start_pos = ref None;;
 
-let reset_string_buffer () =
-  string_buff := initial_string_buffer;
-  string_index := 0
-;;
-
 let store_string_char c =
-  if !string_index >= String.length !string_buff then begin
-    let new_buff = String.create (String.length !string_buff * 2) in
-      String.blit !string_buff 0
-                  new_buff 0 (String.length !string_buff);
-      string_buff := new_buff
-  end;
-  String.unsafe_set !string_buff !string_index c;
-  incr string_index
+  Buffer.add_char string_buffer c
 ;;
 
 let get_stored_string () =
-  let s = String.sub !string_buff 0 !string_index in
-  string_buff := initial_string_buffer;
+  let s = Buffer.contents string_buffer in
+  Buffer.reset string_buffer;
   s
 ;;
 
@@ -475,7 +459,6 @@ rule token = parse
   (* Strings *)
   | '\"'
     {
-      reset_string_buffer ();
       string_start_pos :=
         Some (lexbuf.lex_start_p, lexbuf.lex_curr_p);
       string lexbuf;
@@ -523,34 +506,22 @@ and strings = parse
     { reset_string_queue (); }
 
 and string = parse
+  | '\"' whites newline whites '\"'
+    { incr_line_num lexbuf;
+      string lexbuf }
   | '\"'
     { () }
- (*  | '\\' newline (whites as spaces)
-    { incr_escaped_line_num lexbuf spaces;
-      string lexbuf } *)
+
   | escaped_character
     { store_string_char (char_for_character (Lexing.lexeme_char lexbuf 1));
       string lexbuf }
-(*
-  | escaped_decimal_code
-    { store_string_char (char_for_decimal_code lexbuf 1);
-      string lexbuf }
-  | escaped_hexadecimal_code
-    { store_string_char (char_for_hexadecimal_code lexbuf 2);
-      string lexbuf }
-  | "\\%"
-    { store_string_char '%';
-      string lexbuf }
- *)
+
   | '\\' _
     { raise
         (Error
            (Illegal_escape (Lexing.lexeme lexbuf),
             lexbuf.lex_start_p,
             lexbuf.lex_curr_p)) }
-  | '\"' whites newline whites '\"'
-    { incr_line_num lexbuf;
-      string lexbuf }
   | eof
     { match !string_start_pos with
       | Some (start_pos, end_pos) ->
