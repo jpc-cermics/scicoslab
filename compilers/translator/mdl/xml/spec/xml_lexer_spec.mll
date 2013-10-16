@@ -32,7 +32,8 @@ type error =
    | Invalid_double_dash_in_comment
    | Unterminated_comment
    | Invalid_name of string
-(*   | Unterminated_string*)
+   | Unterminated_att_value
+   | Unknown_entity of string
 (** The various errors when lexing. *)
 ;;
 
@@ -66,134 +67,53 @@ let incr_line_num lexbuf =
   update_loc lexbuf (Configuration.get_source_file ()) 1 false 0
 ;;
 
-(** {6 Lexing the string tokens} *)
-let initial_string_buffer = String.create 256;;
+(** {6 buffer creation functional} *)
+let make_buffer size =
+  let buffer = Buffer.create size in
+  let store_char c =
+    Buffer.add_char buffer c in
+  let get_buffer_contents () =
+    let s = Buffer.contents buffer in
+    Buffer.reset buffer;
+    s in
+  store_char, get_buffer_contents
+;;
+let make_lexing_buffer () = make_buffer 256;;
 
-let string_buff = ref initial_string_buffer
-and string_index = ref 0
+(** {6 Lexing the att_value tokens (strings or literals)} *)
+let store_att_value_char, get_stored_att_value =
+  make_lexing_buffer ()
 ;;
 
-let string_start_pos = ref None;;
-
-let reset_string_buffer () =
-  string_buff := initial_string_buffer;
-  string_index := 0
-;;
-
-let store_string_char c =
-  if !string_index >= String.length !string_buff then begin
-    let new_buff = String.create (String.length !string_buff * 2) in
-      String.blit !string_buff 0
-                  new_buff 0 (String.length !string_buff);
-      string_buff := new_buff
-  end;
-  String.unsafe_set !string_buff !string_index c;
-  incr string_index
-;;
-
-let get_stored_string () =
-  let s = String.sub !string_buff 0 !string_index in
-  string_buff := initial_string_buffer;
-  s
-;;
+let att_value_start_pos = ref None;;
 
 (** {6 Lexing the comment tokens} *)
-let initial_comment_buffer = String.create 256;;
-
-let comment_buff = ref initial_comment_buffer
-and comment_index = ref 0
+let store_comment_char, get_stored_comment =
+  make_lexing_buffer ()
 ;;
 
 let comment_start_pos = ref None;;
 
-let reset_comment_buffer () =
-  comment_buff := initial_comment_buffer;
-  comment_index := 0
-;;
-
-let store_comment_char c =
-  if !comment_index >= String.length !comment_buff then begin
-    let new_buff = String.create (String.length !comment_buff * 2) in
-    String.blit
-      !comment_buff 0 new_buff 0 (String.length !comment_buff);
-    comment_buff := new_buff
-  end;
-  String.unsafe_set !comment_buff !comment_index c;
-  incr comment_index
-;;
-
-let get_stored_comment () =
-  let s = String.sub !comment_buff 0 !comment_index in
-  comment_buff := initial_comment_buffer;
-  s
-;;
-
 (** {6 Lexing the cdata tokens} *)
-let initial_cdata_buffer = String.create 256;;
-
-let cdata_buff = ref initial_cdata_buffer
-and cdata_index = ref 0
+let store_cdata_char, get_stored_cdata =
+  make_lexing_buffer ()
 ;;
 
 let cdata_start_pos = ref None;;
 
-let reset_cdata_buffer () =
-  cdata_buff := initial_cdata_buffer;
-  cdata_index := 0
-;;
-
-let store_cdata_char c =
-  if !cdata_index >= String.length !cdata_buff then begin
-    let new_buff = String.create (String.length !cdata_buff * 2) in
-    String.blit !cdata_buff 0
-                new_buff 0 (String.length !cdata_buff);
-    cdata_buff := new_buff
-  end;
-  String.unsafe_set !cdata_buff !cdata_index c;
-  incr cdata_index
-;;
-
-let get_stored_cdata () =
-  let s = String.sub !cdata_buff 0 !cdata_index in
-  cdata_buff := initial_cdata_buffer;
-  s
-;;
-
 (** {6 Lexing the pi tokens} *)
-let initial_pi_buffer = String.create 256;;
-
-let pi_buff = ref initial_pi_buffer
-and pi_index = ref 0
+let store_pi_char, get_stored_pi =
+  make_lexing_buffer ()
 ;;
 
 let pi_start_pos = ref None;;
 
-let reset_pi_buffer () =
-  pi_buff := initial_pi_buffer;
-  pi_index := 0
-;;
-
-let store_pi_char c =
-  if !pi_index >= String.length !pi_buff then begin
-    let new_buff = String.create (String.length !pi_buff * 2) in
-    String.blit !pi_buff 0
-                new_buff 0 (String.length !pi_buff);
-    pi_buff := new_buff
-  end;
-  String.unsafe_set !pi_buff !pi_index c;
-  incr pi_index
-;;
-
-let get_stored_pi () =
-  let s = String.sub !pi_buff 0 !pi_index in
-  pi_buff := initial_pi_buffer;
-  s
-;;
-
 (* Token construction *)
-let token_of_comment s = COMMENT s;;
+let token_of_att_value s = AttValue s;;
 
-let token_of_cdata s = CDATA s;;
+let token_of_comment s = Comment s;;
+
+let token_of_cdata s = CData s;;
 
 let not_x c = c <> 'x' && c <> 'X';;
 let not_m c = c <> 'm' && c <> 'M';;
@@ -213,8 +133,8 @@ let make_xml_name s start_pos end_pos =
 
 let make_pi_target = make_xml_name;;
 
-let token_of_pi target s =
-  PI (make_pi_target target, s)
+let token_of_pi target s start_pos end_pos =
+  PI (make_pi_target target start_pos end_pos, s)
 ;;
 
 let unquote_token s =
@@ -233,20 +153,43 @@ let token_of_encoding_decl enc = ENCODING_DECL (unquote_token enc);;
 
 let token_of_sdd_decl v = SDD_DECL (unquote_token v);;
 
-let token_of_ndata_decl nm = NDATA_DECL (make_xml_name nm);;
+let token_of_ndata_decl nm sp ep = NDATA_DECL (make_xml_name nm sp ep);;
 
-let token_of_doc_type_decl dt nm = DOC_TYPE_DECL (dt, make_xml_name nm);;
+let token_of_doc_type_decl dt nm sp ed =
+  DOC_TYPE_DECL (dt, make_xml_name nm sp ep);;
 
-(* Decoding character references '&#[x]d+' *)
+(* Decoding entity references '&' name ';' *)
+(* <!ENTITY lt     "&#38;#60;"> *)
+(* <!ENTITY gt     "&#62;"> *)
+(* <!ENTITY amp    "&#38;#38;"> *)
+(* <!ENTITY apos   "&#39;"> *)
+(* <!ENTITY quot   "&#34;"> *)
+let char_of_entity_ref s start_pos end_pos =
+  match s with
+  | "&apos;" -> '\''
+  | "&quot;" -> '\"'
+  | "&amp;" -> '&'
+  | "&lt;" -> '<'
+  | "&gt;" -> '>'
+  | name -> raise (Error (Unknown_entity name, start_pos, end_pos))
+;;
+
+(* Decoding character references '&#[x]d+;' *)
 let char_of_char_ref s =
   let len = String.length s in
   assert (len >= 4);
-  let num = "0" ^ String.sub s 2 (len - 3)
+  let num = "0" ^ String.sub s 2 (len - 3) in
   (* We scan a numeric specification in string s
      - either 0xd+ (with d any hexadecimal digits)
      - or 0d+ (with d any decimal digits)
      according to char reference s (&#d+ or &#xd+). *)
+    (* FIXME: we should catch char_of_int errors
+       in case of invalid character number *)
   Scanf.sscanf num "%i" (fun i -> char_of_int i)
+;;
+
+let token_of_char_ref s =
+  CharRef (char_of_char_ref s)
 ;;
 
 }
@@ -309,7 +252,7 @@ let name = name_start_char name_inside_char*
    no name could start by xml in any case variant
    (no name may match the regexp
    (('X'|'x') ('M'|'m') ('L'|'l')) name_in_char*
-   This is check in function   
+   This is check in function
    make_xml_name
 *)
 
@@ -318,24 +261,21 @@ let pi_target = name
 (* [6] *)
 let names = name (' ' name)*
 (* [7] *)
-let nm_token = name_in_char+
+let nm_token = name_inside_char+
 (* [8] *)
 let nm_tokens = nm_token (' ' nm_token)*
 
 (* Literals *)
 
-(* Character Reference *)
-(* [66] *)
+(* Entity Reference *)
+(* [66] CharRef   ::=   '&#' [0-9]+ ';'
+   | '&#x' [0-9a-fA-F]+ ';'*)
 let char_ref =
     "&#" decimal_digit+ ';'
   | "&#x" hexadecimal_digit+ ';'
 
-(* Entity Reference *)
-
-(* [67] *)
+(* [68] EntityRef ::= '&' Name ';' *)
 let entity_ref = '&' name ';'
-
-(* [68] * *)
 
 (* [69] *)
 let pe_reference = '%' name ';'
@@ -347,37 +287,28 @@ let decl_sep =
 
 (* [9] *)
 (* A token *)
-let entity_value =
-    '\"' ([^ '%' '&' '\"'] | pe_reference | reference)* '\"'
-  | '\'' ([^ '%' '&' '\''] | pe_reference | reference)* '\''
-
-(* [10] *)
-(* A token *)
-let att_value =
-    '\"' ([^ '<' '&' '\"' ] | reference)* '\"'
-  | '\'' ([^ '<' '&' '\'' ] | reference)* '\''
+(* let entity_value = *)
+(*     '\"' ([^ '%' '&' '\"'] | pe_reference | reference)* '\"' *)
+(*   | '\'' ([^ '%' '&' '\''] | pe_reference | reference)* '\'' *)
 
 (* [11] *)
 let system_literal =
     '\"' [^ '\"']* '\"'
   | '\'' [^ '\'']* '\''
 
-(* [12] *)
-let pubid_literal =
-    '\"' pubid_char* '\"'
-  | '\'' pubid_char_not_quote* '\''
-
 (* [13a] *)
 let pubid_char_not_quote =
     [ ' ' '\r' '\n' 'a' - 'z' 'A' - 'Z' '0' - '9']
   | [ '-' '(' ')' '+' ',' '.' '/' ':' '=' '?' ';'
-      '!' '*' '#' '@' '$ '_' '%']
+      '!' '*' '#' '@' '$' '_' '%']
+
 (* [13] *)
 let pubid_char = pubid_char_not_quote | '\''
 
-ExternalID =
-    "SYSTEM" space system_literal
-  | "PUBLIC" space pubid_literal space system_literal
+(* [12] *)
+let pubid_literal =
+    '\"' pubid_char* '\"'
+  | '\'' pubid_char_not_quote* '\''
 
 (* Character Data *)
 
@@ -416,14 +347,14 @@ let include_sect_end = "]]>"
 let entity_decl_end = doc_type_decl_end
 let notation_decl_end = doc_type_decl_end
 
-[40]   	STag	   ::=   	'<' Name (Space Attribute)* Space? '>'	[WFC: Unique Att Spec]
-[41]   	Attribute	   ::=   	Name Eq AttValue 	[VC: Attribute Value Type]
-[42]   	ETag	   ::=   	'</' Name Space? '>'
-[43]   	content	   ::=   	CharData? ((element | Reference | CDSect | PI | Comment) CharData?)*
-[44]   	EmptyElemTag	   ::=   	'<' Name (Space Attribute)* Space? '/>'	[WFC: Unique Att Spec]
+let e_tag_stop = space_opt e_tag_end
 
-[52]   	AttlistDecl	   ::=   	'<!ATTLIST' Space Name AttDef* Space? '>'
-[53]   	AttDef	   ::=   	Space Name Space AttType Space DefaultDecl
+(* [40]    STag       ::=          '<' Name (Space Attribute)* Space? '>'  [WFC: Unique Att Spec] *)
+(* [43]    content    ::=          CharData? ((element | Reference | CDSect | PI | Comment) CharData?)* *)
+(* [44]    EmptyElemTag       ::=          '<' Name (Space Attribute)* Space? '/>' [WFC: Unique Att Spec] *)
+
+(* [52]    AttlistDecl        ::=          '<!ATTLIST' Space Name AttDef* Space? '>' *)
+(* [53]    AttDef     ::=          Space Name Space AttType Space DefaultDecl *)
 
 (* 2.5 Comments *)
 (* A token *)
@@ -455,7 +386,33 @@ let sdd_val =
   | '\"' yes_or_no '\"'
 
 (* Lexer *)
-rule token =
+rule token = parse
+    (* [10]   AttValue   ::=
+  '"' ([^<&"] | Reference)* '"'
+| "'" ([^<&'] | Reference)* "'" *)
+  | '\"'
+    {
+      att_value_start_pos :=
+        Some (lexbuf.lex_start_p, lexbuf.lex_curr_p);
+      att_value '\"' lexbuf;
+      begin match !att_value_start_pos with
+      | Some (start_pos, _) -> lexbuf.lex_start_p <- start_pos
+      | _ -> assert false end;
+      let s = get_stored_att_value () in
+      token_of_att_value s
+    }
+  | '\''
+    {
+      att_value_start_pos :=
+        Some (lexbuf.lex_start_p, lexbuf.lex_curr_p);
+      att_value '\'' lexbuf;
+      begin match !att_value_start_pos with
+      | Some (start_pos, _) -> lexbuf.lex_start_p <- start_pos
+      | _ -> assert false end;
+      let s = get_stored_att_value () in
+      token_of_att_value s
+    }
+
     (* [25] *)
   | eq
     { EQ }
@@ -472,6 +429,21 @@ rule token =
   | space "standalone" eq (sdd_val as v)
     { token_of_sdd_decl v }
 
+  (*   (\* [41]    Attribute  ::=   Name Eq AttValue *\) *)
+  (* | (name as nm) eq (att_value as v) *)
+  (*   { *)
+  (*     Attribute (nm, v) *)
+  (*   } *)
+
+    (* [42]    ETag       ::=          '</' Name Space? '>' *)
+  | e_tag_start (name as nm) e_tag_stop
+    {
+      ETag nm
+    }
+
+    (* [66] CharRef   ::=   '&#' [0-9]+ ';'
+       | '&#x' [0-9a-fA-F]+ ';'*)
+
     (* [76] *)
   | space "NDATA" space (name as nm)
     { token_of_ndata_decl nm }
@@ -480,7 +452,6 @@ rule token =
     { SPACE (Lexing.lexeme lexbuf) }
   | comment_start
     {
-      reset_comment_buffer ();
       comment_start_pos :=
         Some (lexbuf.lex_start_p, lexbuf.lex_curr_p);
       comment lexbuf;
@@ -492,7 +463,6 @@ rule token =
     }
   | cdata_start
     {
-      reset_cdata_buffer ();
       cdata_start_pos :=
         Some (lexbuf.lex_start_p, lexbuf.lex_curr_p);
       cdata lexbuf;
@@ -504,7 +474,6 @@ rule token =
     }
   | pi_start (pi_target as target)
     {
-      reset_pi_buffer ();
       pi_start_pos :=
         Some (lexbuf.lex_start_p, lexbuf.lex_curr_p);
       pi lexbuf;
@@ -512,9 +481,9 @@ rule token =
       | Some (start_pos, _) -> lexbuf.lex_start_p <- start_pos
       | _ -> assert false end;
       let s = get_stored_pi () in
-      token_of_pi target s
+      token_of_pi target s lexbuf.lex_start_p lexbuf.lex_curr_p
     }
-   | doc_type_start space (name as nm)
+   | doc_type_decl_start space (name as nm)
      {
        let dt = doc_type lexbuff in
        token_of_doc_type_decl dt nm
@@ -522,6 +491,144 @@ rule token =
    | xml_decl_start { XML_DECL_START }
    | xml_decl_end { XML_DECL_END }
 
+and doc_type_decl external_id_opt int_subset_opt = parse
+  | '>'
+    { }
+and att_value att_end = parse
+  | '\''
+    {
+      if att_end = '\'' then () else
+        store_att_value_char (Lexing.lexeme_char lexbuf 0);
+      att_value att_end lexbuf
+    }
+  | '\"'
+    {
+      if att_end = '\"' then () else
+        store_att_value_char (Lexing.lexeme_char lexbuf 0);
+      att_value att_end lexbuf
+    }
+  | newline_char
+    {
+      store_att_value_char (Lexing.lexeme_char lexbuf 0);
+      incr_line_num lexbuf;
+      att_value att_end lexbuf
+    }
+  | eof
+    {
+      match !att_value_start_pos with
+      | Some (start_pos, end_pos) ->
+        raise (Error (Unterminated_att_value, start_pos, end_pos))
+      | _ -> assert false
+    }
+  | char_ref
+    {
+      let c = char_of_char_ref (Lexing.lexeme lexbuf) in
+      store_att_value_char c;
+      att_value att_end lexbuf
+    }
+  | entity_ref
+    {
+      let c =
+        char_of_entity_ref
+          (Lexing.lexeme lexbuf)
+          lexbuf.lex_start_p lexbuf.lex_curr_p in
+      store_att_value_char c;
+      att_value att_end lexbuf
+    }
+  | '<' | '&'
+    {
+      match !att_value_start_pos with
+      | Some (start_pos, end_pos) ->
+        let c = Lexing.lexeme_char lexbuf 0 in
+        raise (Error (Illegal_att_value_character c, start_pos, end_pos))
+      | _ -> assert false
+    }
+  | char
+    {
+      store_att_value_char (Lexing.lexeme_char lexbuf 0);
+      att_value lexbuf
+    }
+  | _
+    {
+      match !att_value_start_pos with
+      | Some (start_pos, end_pos) ->
+        let c = Lexing.lexeme_char lexbuf 0 in
+        raise (Error (Illegal_att_value_character c, start_pos, end_pos))
+      | _ -> assert false
+    }
+
+and pi = parse
+  | pi_end
+    { () }
+  | newline_char
+    { store_pi_char (Lexing.lexeme_char lexbuf 0);
+      incr_line_num lexbuf;
+      pi lexbuf }
+  | eof
+    { match !pi_start_pos with
+      | Some (start_pos, end_pos) ->
+        raise (Error (Unterminated_pi, start_pos, end_pos))
+      | _ -> assert false }
+  | char
+    { store_pi_char (Lexing.lexeme_char lexbuf 0);
+      pi lexbuf }
+  | _
+    { match !pi_start_pos with
+      | Some (start_pos, end_pos) ->
+        let c = Lexing.lexeme_char lexbuf 0 in
+        raise (Error (Illegal_pi_character c, start_pos, end_pos))
+      | _ -> assert false }
+
+and cdata = parse
+  | cdata_start
+    { match !cdata_start_pos with
+      | Some (start_pos, end_pos) ->
+        raise (Error (Invalid_recursive_cdata, start_pos, end_pos))
+      | _ -> assert false }
+  | cdata_end
+    { () }
+  | newline_char
+    { store_cdata_char (Lexing.lexeme_char lexbuf 0);
+      incr_line_num lexbuf;
+      cdata lexbuf }
+  | eof
+    { match !cdata_start_pos with
+      | Some (start_pos, end_pos) ->
+        raise (Error (Unterminated_cdata, start_pos, end_pos))
+      | _ -> assert false }
+  | char
+    { store_cdata_char (Lexing.lexeme_char lexbuf 0);
+      cdata lexbuf }
+  | _
+    { match !cdata_start_pos with
+      | Some (start_pos, end_pos) ->
+        let c = Lexing.lexeme_char lexbuf 0 in
+        raise (Error (Illegal_cdata_character c, start_pos, end_pos))
+      | _ -> assert false }
+
+(* Comment ::= "<!--" ((Char - '-') | ('-' (Char - '-')))* "-->" *)
+and comment = parse
+  | "--"
+    { match !comment_start_pos with
+      | Some (start_pos, end_pos) ->
+        raise (Error (Invalid_double_dash_in_comment, start_pos, end_pos))
+      | _ -> assert false }
+  | comment_end
+    { () }
+  | newline_char
+    { store_comment_char (Lexing.lexeme_char lexbuf 0);
+      incr_line_num lexbuf;
+      comment lexbuf }
+  | eof
+    { match !comment_start_pos with
+      | Some (start_pos, end_pos) ->
+        raise (Error (Unterminated_comment, start_pos, end_pos))
+      | _ -> assert false }
+  | _
+    { store_comment_char (Lexing.lexeme_char lexbuf 0);
+      comment lexbuf }
+
+(*
 [28b]
 intSubset : (markupdecl | DeclSep)*
 ;
@@ -572,80 +679,10 @@ choice ::=
 seq ::=
   '(' Space? cp (Space? ',' Space? cp)* Space? ')'
 
-and doc_type_decl external_id_opt int_subset_opt = parse
-  | '>'
-    { }
-
-and pi = parse
-  | pi_end
-    { () }
-  | newline
-    { store_pi_char (Lexing.lexeme_char lexbuf 0);
-      incr_line_num lexbuf;
-      pi lexbuf }
-  | eof
-    { match !pi_start_pos with
-      | Some (start_pos, end_pos) ->
-        raise (Error (Unterminated_pi, start_pos, end_pos))
-      | _ -> assert false }
-  | char
-    { store_pi_char (Lexing.lexeme_char lexbuf 0);
-      pi lexbuf }
-  | _
-    { match !pi_start_pos with
-      | Some (start_pos, end_pos) ->
-        let c = Lexing.lexeme_char lexbuf 0 in
-        raise (Error (Illegal_pi_character c, start_pos, end_pos))
-      | _ -> assert false }
-
-and cdata = parse
-  | cdata_start
-    { match !cdata_start_pos with
-      | Some (start_pos, end_pos) ->
-        raise (Error (Invalid_recursive_cdata, start_pos, end_pos))
-      | _ -> assert false }
-  | cdata_end
-    { () }
-  | newline
-    { store_cdata_char (Lexing.lexeme_char lexbuf 0);
-      incr_line_num lexbuf;
-      cdata lexbuf }
-  | eof
-    { match !cdata_start_pos with
-      | Some (start_pos, end_pos) ->
-        raise (Error (Unterminated_cdata, start_pos, end_pos))
-      | _ -> assert false }
-  | char
-    { store_cdata_char (Lexing.lexeme_char lexbuf 0);
-      cdata lexbuf }
-  | _
-    { match !cdata_start_pos with
-      | Some (start_pos, end_pos) ->
-        let c = Lexing.lexeme_char lexbuf 0 in
-        raise (Error (Illegal_cdata_character c, start_pos, end_pos))
-      | _ -> assert false }
-
-(* Comment ::= "<!--" ((Char - '-') | ('-' (Char - '-')))* "-->" *)
-and comment = parse
-  | "--"
-    { match !comment_start_pos with
-      | Some (start_pos, end_pos) ->
-        raise (Error (Invalid_double_dash_in_comment, start_pos, end_pos))
-      | _ -> assert false }
-  | comment_end
-    { () }
-  | newline
-    { store_comment_char (Lexing.lexeme_char lexbuf 0);
-      incr_line_num lexbuf;
-      comment lexbuf }
-  | eof
-    { match !comment_start_pos with
-      | Some (start_pos, end_pos) ->
-        raise (Error (Unterminated_comment, start_pos, end_pos))
-      | _ -> assert false }
-  | _
-    { store_comment_char (Lexing.lexeme_char lexbuf 0);
-      comment lexbuf }
+ExternalID =
+    "SYSTEM" space system_literal
+  | "PUBLIC" space pubid_literal space system_literal
+*)
 
 (*
  Local Variables:
