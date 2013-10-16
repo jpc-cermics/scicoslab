@@ -1,4 +1,25 @@
+(***********************************************************************)
+(*                                                                     *)
+(*                        Simport                                      *)
+(*                                                                     *)
+(*            Pierre Weis                                              *)
+(*                                                                     *)
+(*                               INRIA Rocquencourt                    *)
+(*                                                                     *)
+(*  Copyright 2013-2013 INRIA                                          *)
+(*  Distributed only by permission.                                    *)
+(*                                                                     *)
+(***********************************************************************)
+
+(* $Id: xml_lexer.mll 6062 2013-09-29 20:02:17Z weis $ *)
+
 {
+
+(* Prelude part: this is pure Caml. *)
+
+open Lexing;;
+open Xml_parser;;
+
 (** {6 Lexical errors} *)
 
 type error =
@@ -169,13 +190,14 @@ let get_stored_pi () =
   s
 ;;
 
-let token_of_comment s =
-  COMMENT s
-;;
+(* Token construction *)
+let token_of_comment s = COMMENT s;;
 
-let token_of_cdata s =
-  CDATA s
-;;
+let token_of_cdata s = CDATA s;;
+
+let not_x c = c <> 'x' && c <> 'X';;
+let not_m c = c <> 'm' && c <> 'M';;
+let not_l c = c <> 'l' && c <> 'L';;
 
 let make_xml_name s start_pos end_pos =
   let len = String.length s in
@@ -215,20 +237,37 @@ let token_of_ndata_decl nm = NDATA_DECL (make_xml_name nm);;
 
 let token_of_doc_type_decl dt nm = DOC_TYPE_DECL (dt, make_xml_name nm);;
 
+(* Decoding character references '&#[x]d+' *)
+let char_of_char_ref s =
+  let len = String.length s in
+  assert (len >= 4);
+  let num = "0" ^ String.sub s 2 (len - 3)
+  (* We scan a numeric specification in string s
+     - either 0xd+ (with d any hexadecimal digits)
+     - or 0d+ (with d any decimal digits)
+     according to char reference s (&#d+ or &#xd+). *)
+  Scanf.sscanf num "%i" (fun i -> char_of_int i)
+;;
+
 }
 
 (* [3] Spaces *)
-let newline = '\n'
+let newline_char = '\n'
+let tab_char = '\t'
+let space_char = ' '
+let return_char = '\r'
 
-let white_space_char = ' ' | '\t' | newline | '\r'
+let white_space_char = space_char | tab_char | newline_char | return_char
 
 let space = white_space_char +
 let space_opt = space ?
 
+(* The complete set of characters used in text. *)
 let char =
     white_space_char
-  | [ '\033' - '\255' ] (* after space to the end *)
-(* Any Unicode character, excluding the surrogate
+  | [ '\033' - '\255' ] (* all characters after space *)
+(* In fact we should use:
+   Any Unicode character, excluding the surrogate
    blocks, FFFE, and FFFF. *)
 
 (* [4] Names and Tokens *)
@@ -239,22 +278,17 @@ let hexadecimal_digit =
 
 let lowercase_alphabetic = [ 'a' - 'z' ]
 let uppercase_alphabetic = [ 'A' - 'Z' ]
-let alphabetic =
-    lowercase_alphabetic
-  | uppercase_alphabetic
+let alphabetic = lowercase_alphabetic | uppercase_alphabetic
 
-let inside_ident =
-    alphabetic
-  | decimal_digit
-  | '_' | '-'
+let inside_ident = '_' | '-' | alphabetic | decimal_digit
 
 let name_start_char =
     [ ':' '_' ]
   | alphabetic
   | [ '\192' - '\214' ]
   | [ '\216' - '\246' ]
-  | [ '\248' - '\255' ] (* From '\248' to the end *)
-(* And also
+  | [ '\248' - '\255' ] (* Any character after '\248' *)
+(* In fact we should use:
    | [#xC0-#xD6] | [#xD8-#xF6] | [#xF8-#x2FF] | [#x370-#x37D] | [#x37F-#x1FFF]
    | [#x200C-#x200D] | [#x2070-#x218F] | [#x2C00-#x2FEF] | [#x3001-#xD7FF]
    | [#xF900-#xFDCF] | [#xFDF0-#xFFFD] | [#x10000-#xEFFFF]
@@ -265,17 +299,18 @@ let name_inside_char =
   | decimal_digit
   | [ '-' '.' ]
   | '\183'
-(* And also
-   | #xB7 | [#x0300-#x036F] | [#x203F-#x2040]
+(* In fact we should also use:
+   | [#x0300-#x036F] | [#x203F-#x2040]
 *)
 
 (* [5] Name *)
 let name = name_start_char name_inside_char*
-(* In addition.
-No name could start by xml in any case variant
-(no name may match the regexp
+(* Side condition:
+   no name could start by xml in any case variant
+   (no name may match the regexp
    (('X'|'x') ('M'|'m') ('L'|'l')) name_in_char*
-)
+   This is check in function   
+   make_xml_name
 *)
 
 let pi_target = name

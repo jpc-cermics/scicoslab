@@ -7,16 +7,16 @@
 (*                                                                     *)
 (*                               INRIA Rocquencourt                    *)
 (*                                                                     *)
-(*  Copyright 2010 INRIA                                               *)
+(*  Copyright 2013-2013 INRIA                                          *)
 (*  Distributed only by permission.                                    *)
 (*                                                                     *)
 (***********************************************************************)
 
-(* $Id: slx_parser.mly 6062 2013-09-29 20:02:17Z weis $ *)
+(* $Id: xml_parser.mly 6062 2013-09-29 20:02:17Z weis $ *)
 
-open Slx_ast;;
-open Slx_ast_functions;;
-open Slx_parse_error;;
+open Xml_ast;;
+open Xml_ast_functions;;
+open Xml_parse_error;;
 
 let while_parsing construct =
   Printf.sprintf "while parsing %s" construct
@@ -71,7 +71,7 @@ token EQ
 /* Precedences and associativities. */
 
 %start document
-%type <Slx_ast.document> document
+%type <Xml_ast.document> document
 %%
 
 document : prolog element misc_star
