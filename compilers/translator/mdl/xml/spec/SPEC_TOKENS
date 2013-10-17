@@ -1,0 +1,312 @@
+{
+
+let unescape_references =
+  ...
+;;
+
+let check_char_data char_data =
+  let ib = Scanf.Scanning.from_string (unescape_references char_data) in
+  let buffer = Buffer.create (String.length char_data) in
+  let push_char c = Buffer.add_char buffer c in
+  let rec loop ib =
+    if Scanf.Scanning.end_of_input ib then
+      Buffer.contents buffer
+    else
+      Scanf.bscanf ib "%c" (function
+      | ']' ->
+        push_char ']';
+        after_bracket ib
+      | c -> push_char c)
+  and after_bracket ib =
+    if Scanf.Scanning.end_of_input ib then
+      Buffer.contents buffer
+    else
+      Scanf.bscanf ib "%c" (function
+      | ']' ->
+        push_char ']';
+        after_brackets ib
+      | c ->
+        push_char c;
+        loop ib)
+  and after_brackets ib =
+    if Scanf.Scanning.end_of_input ib then
+      Buffer.contents buffer
+    else
+      Scanf.bscanf ib "%c" (function
+      | '>' -> raise Error ("Invalid CharData \"]]>\" found")
+      | ']' ->
+        push_char ']';
+        after_brackets ib
+      | c ->
+        push_char c;
+        loop ib) in
+  loop ib
+;;
+
+let check_att_value system_literal =
+  let att_value = unescape_references system_literal in
+  (* check no '<' and no '&' in att_value *)
+  check_no_chars ['<'; '&'] att_value;
+  att_value
+;;
+
+}
+
+let pubid_char =
+  | alphanumeric
+  | [' ' '\r' '\n'
+     '-' '(' ')' '+' ',' '.'
+     '/' ':' '=' '?' ';' '!'
+     '*' '#' '@' '$' '_' '%']
+
+(* #x20 | #xD | #xA | [a-zA-Z0-9] | [-'()+,./:=?;!*#@$_%] *)
+
+(* [28] doctypedecl ::=
+  '<!DOCTYPE' S Name (S ExternalID)? S? ('[' intSubset ']' S?)? '>' *)
+
+doctypedecl :
+  DocTypeName externalid_opt
+    int_subset_outer_opt
+;
+
+int_subset_outer :
+  OpenBracket int_subset CloseBracket { $2 }
+;
+
+int_subset_outer_opt :
+| { None }
+| int_subset_outer { Some $1 }
+;
+
+int_subset :
+| { [] }
+| Space int_subset { $2 }
+| int_subset_elem int_subset { $1 :: $2 }
+;
+int_subset_elem :
+| markup_decl {}
+| decl_sep {}
+;
+
+decl_sep :
+  PEReference { $1 }
+;
+
+markup_decl :
+| elementdecl { $1 }
+| attlistdecl { NotationDecl $1 }
+| entitydecl { NotationDecl $1 }
+| notationdecl { NotationDecl $1 }
+| PI { PiDecl $1 }
+| Comment { CommentDecl $1 }
+;
+
+elementdecl :
+  ElementName content_spec space_opt { ElementDecl ($1, $2) }
+;
+
+content_spec :
+| NameEmpty { Regexp_empty }
+| NameAny { Regexp_any }
+| children { Regexp_children $1 }
+| mixed { Regexp_mixed $1 }
+;
+
+children :
+| choice regex_mod_opt { Regexp_choice ($1, $2)  }
+| seq regex_mod_opt { Regexp_seq ($1, $2)  }
+;
+
+let make_regexp_mod mod_opt regexp =
+  match mod_opt with
+  | None -> regexp
+  | Some '?' -> Regexp_opt regexp
+  | Some '*' -> Regexp_star regexp
+  | Some '+' -> Regexp_plus regexp
+  | _ -> assert false
+;;
+
+cp :
+| Name regex_mod_opt { make_regexp_mod $2 (Regexp_name $1) }
+| choice regex_mod_opt { make_regexp_mod $2 $1 }
+| seq regex_mod_opt { make_regexp_mod $2 $1 }
+;
+
+cp_alternatives1 :
+  Bar cp cp_alternatives { $2 :: $3 }
+;
+cp_alternatives :
+| { [] }
+| Bar cp cp_alternatives { $2 :: $3 }
+;
+cp_commas1 :
+  Comma cp cp_commas { $2 :: $3 }
+;
+cp_commas :
+| { [] }
+| Comma cp cp_commas { $2 :: $3 }
+;
+
+choice :
+  OpenParen cp cp_alternatives1 CloseParen
+  { Regexp_choice ($2 :: $3) }
+;
+seq :
+  OpenParen cp cp_commas1 CloseParen
+  { Regexp_seq ($2 :: $3) }
+;
+
+mixed :
+| OpenParen PCData alternative_names CloseParenStar
+| OpenParen PCData alternative_pereferences  CloseParenStar
+| OpenParen PCData CloseParen
+;
+
+alternative_names :
+| { [] }
+| alternative_name alternative_names { $1 :: $2 }
+;
+
+alternative_name :
+| Bar Name { $2 }
+;
+
+alternative_pereferences :
+| { [] }
+| alternative_pereference alternative_pereferences { $1 :: $2 }
+;
+
+alternative_pereference :
+| Bar PEReference { $2 }
+;
+
+externalid :
+| NameSystem SystemLiteral { ExternalSystemId $2 }
+| NamePublic pubid_literal SystemLiteral { ExternalPublicId $2 $3 }
+;
+
+externalid_opt :
+| { None }
+| externalid { Some $1 }
+;
+
+pubid_literal :
+  SystemLiteral
+    { check_pubid_literal $1;
+      $1 }
+;
+
+rule token = parse
+| '<'  -> in_markup lexbuf
+| "><" -> token lexbuf
+| '>'  -> in_char_data lexbuf
+| '%' (name as nm) ';' -> { PEReference nm }
+| space_opt (name as nm) -> { AltName nm }
+
+| space_opt '[' { OpenBracket }
+| ']' space_opt { CloseBracket }
+
+| '?' { Question }
+| '*' { Star }
+| '+' { Plus }
+
+| space_opt ',' space_opt { Comma }
+| space_opt '|' space_opt { Bar }
+
+| '(' space_opt { OpenParen }
+| space_opt ')' { CloseParen }
+| space_opt ")*" { CloseParenStar }
+
+| space { Space }
+
+| space "SYSTEM" -> { NameSystem }
+| space "PUBLIC" -> { NamePublic }
+| space "EMPTY" -> { NameEmpty }
+| space "ANY" -> { NameAny }
+
+| "#PCDATA" -> { PCData }
+
+| name -> NAME
+
+| ('\"'
+| '\'') as c
+  { in_system_literal c lexbuf;
+    SystemLiteral (get_stored_literal ())
+  }
+
+| eof -> EOF
+
+and in_markup = parse
+| "!DOCTYPE" space (name as nm) { DocTypeName nm }
+| "!ELEMENT" space (name as nm) { ElementName nm }
+| "!--" -> in_comment lexbuf
+| '?' (name as nm) ->
+  { in_pi lexbuf;
+    token_of_pi nm (get_stored_pi ()) }
+| "![CDATA[" -> in_cdata lexbuf
+
+and in_comment = parse
+and in_pi = parse
+    | space { in_pi_after_space lexbuf }
+    | '?' { () }
+    | eof { error }
+and in_pi_after_space = parse
+    | '?' { in_pi_after_question lexbuf }
+    | (char_but_question_gt * as text)
+      { push_string_pi text;
+        in_pi_after_space lexbuf }
+    | eof { error }
+and in_pi_after_question = parse
+    | '?'
+      { push_char_pi '?';
+        in_pi_after_question lexbuf }
+    | (char_but_question_gt * as text)
+      { if String.length text <> 0 then begin
+          push_char_pi '?';
+          push_string_pi text;
+          in_pi_after_space lexbuf end }
+    | eof { error }
+
+and in_cdata = parse
+    | "]]" { in_cdata_after_brackets lexbuf }
+    | ']'
+      { push_char_cdata ']';
+        in_cdata lexbuf }
+    | (char_but_question_gt * as text)
+      { push_string_cdata text;
+        in_cdata lexbuf }
+    | eof { error }
+and in_cdata_after_brackets = parse
+    | ']'
+      { push_char_cdata ']';
+        in_cdata_after_brackets lexbuf }
+    | (char_but_bracket_gt * as text)
+      { if String.length text <> 0 then begin
+        push_string_cdata "]]";
+        push_string_cdata text;
+        in_cdata lexbuf end }
+    | eof { error }
+
+and in_char_data = parse
+| [^ '<' ] + ->
+     CharData (check_char_data (Lexing.lexeme lexbuf))
+| eof -> error EOF in_char_data
+
+and in_system_literal c = parse
+| e -> if c == e then () else
+ (push_char e; in_system_literal c lexbuf)
+| eof -> error "EOF in system literal at @"
+
+and pubid_literal = parse
+| '\"' (pubid_char | '\'') * '\"' { () }
+| '\'' pubid_char * '\'' { () }
+| c { raise (Illegal_character_in_pubid_literal c) }
+
+{
+
+let check_pubid_literal system_literal =
+  let lexbuf = Lexing.from_string system_literal in
+  pubid_literal lexbuf
+;;
+
+}
