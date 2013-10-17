@@ -224,6 +224,10 @@ let char =
 (* In fact we should use:
    Any Unicode character, excluding the surrogate
    blocks, FFFE, and FFFF. *)
+let char_but_question_gt =
+    white_space_char
+  | [ '\033' - '\061' ]
+  | [ '\064' - '\255' ]  (* all characters except '?' '>' *)
 
 (* [4] Names and Tokens *)
 let decimal_digit = [ '0' - '9' ]

@@ -1,54 +1,44 @@
 {
 
-let unescape_references =
-  ...
-;;
-
-let check_char_data char_data =
-  let ib = Scanf.Scanning.from_string (unescape_references char_data) in
-  let buffer = Buffer.create (String.length char_data) in
-  let push_char c = Buffer.add_char buffer c in
-  let rec loop ib =
-    if Scanf.Scanning.end_of_input ib then
-      Buffer.contents buffer
-    else
-      Scanf.bscanf ib "%c" (function
-      | ']' ->
-        push_char ']';
-        after_bracket ib
-      | c -> push_char c)
-  and after_bracket ib =
-    if Scanf.Scanning.end_of_input ib then
-      Buffer.contents buffer
-    else
-      Scanf.bscanf ib "%c" (function
-      | ']' ->
-        push_char ']';
-        after_brackets ib
-      | c ->
-        push_char c;
-        loop ib)
-  and after_brackets ib =
-    if Scanf.Scanning.end_of_input ib then
-      Buffer.contents buffer
-    else
-      Scanf.bscanf ib "%c" (function
-      | '>' -> raise Error ("Invalid CharData \"]]>\" found")
-      | ']' ->
-        push_char ']';
-        after_brackets ib
-      | c ->
-        push_char c;
-        loop ib) in
-  loop ib
-;;
-
-let check_att_value system_literal =
-  let att_value = unescape_references system_literal in
-  (* check no '<' and no '&' in att_value *)
-  check_no_chars ['<'; '&'] att_value;
-  att_value
-;;
+(* DONE WITH A STANDARD LEXER *)
+(* let check_char_data char_data = *)
+(*   let ib = Scanf.Scanning.from_string (unescape_references char_data) in *)
+(*   let buffer = Buffer.create (String.length char_data) in *)
+(*   let push_char c = Buffer.add_char buffer c in *)
+(*   let rec loop ib = *)
+(*     if Scanf.Scanning.end_of_input ib then *)
+(*       Buffer.contents buffer *)
+(*     else *)
+(*       Scanf.bscanf ib "%c" (function *)
+(*       | ']' -> *)
+(*         push_char ']'; *)
+(*         after_bracket ib *)
+(*       | c -> push_char c) *)
+(*   and after_bracket ib = *)
+(*     if Scanf.Scanning.end_of_input ib then *)
+(*       Buffer.contents buffer *)
+(*     else *)
+(*       Scanf.bscanf ib "%c" (function *)
+(*       | ']' -> *)
+(*         push_char ']'; *)
+(*         after_brackets ib *)
+(*       | c -> *)
+(*         push_char c; *)
+(*         loop ib) *)
+(*   and after_brackets ib = *)
+(*     if Scanf.Scanning.end_of_input ib then *)
+(*       Buffer.contents buffer *)
+(*     else *)
+(*       Scanf.bscanf ib "%c" (function *)
+(*       | '>' -> raise Error ("Invalid CharData \"]]>\" found") *)
+(*       | ']' -> *)
+(*         push_char ']'; *)
+(*         after_brackets ib *)
+(*       | c -> *)
+(*         push_char c; *)
+(*         loop ib) in *)
+(*   loop ib *)
+(* ;; *)
 
 }
 
@@ -197,11 +187,12 @@ pubid_literal :
 ;
 
 rule token = parse
-| '<'  -> in_markup lexbuf
-| "><" -> token lexbuf
-| '>'  -> in_char_data lexbuf
-| '%' (name as nm) ';' -> { PEReference nm }
-| space_opt (name as nm) -> { AltName nm }
+| '<'  { in_markup lexbuf }
+| "><" { token lexbuf }
+| '>'  { in_char_data lexbuf }
+
+| '%' (name as nm) ';' { PEReference nm }
+| space_opt (name as nm) { AltName nm }
 
 | space_opt '[' { OpenBracket }
 | ']' space_opt { CloseBracket }
@@ -219,14 +210,16 @@ rule token = parse
 
 | space { Space }
 
-| space "SYSTEM" -> { NameSystem }
-| space "PUBLIC" -> { NamePublic }
-| space "EMPTY" -> { NameEmpty }
-| space "ANY" -> { NameAny }
+| space "SYSTEM" { NameSystem }
+| space "PUBLIC" { NamePublic }
+| space "EMPTY" { NameEmpty }
+| space "ANY" { NameAny }
 
-| "#PCDATA" -> { PCData }
+| "#PCDATA" { PCData }
 
-| name -> NAME
+| (name as nm) { Name nm }
+
+| space_opt '=' space_opt { Eq }
 
 | ('\"'
 | '\'') as c
@@ -234,18 +227,19 @@ rule token = parse
     SystemLiteral (get_stored_literal ())
   }
 
-| eof -> EOF
+| eof EOF
 
 and in_markup = parse
 | "!DOCTYPE" space (name as nm) { DocTypeName nm }
 | "!ELEMENT" space (name as nm) { ElementName nm }
-| "!--" -> in_comment lexbuf
-| '?' (name as nm) ->
+| "!--" in_comment lexbuf
+| '?' (name as nm)
   { in_pi lexbuf;
     token_of_pi nm (get_stored_pi ()) }
-| "![CDATA[" -> in_cdata lexbuf
+| "![CDATA[" in_cdata lexbuf
 
 and in_comment = parse
+...
 and in_pi = parse
     | space { in_pi_after_space lexbuf }
     | '?' { () }
@@ -288,25 +282,95 @@ and in_cdata_after_brackets = parse
     | eof { error }
 
 and in_char_data = parse
-| [^ '<' ] + ->
-     CharData (check_char_data (Lexing.lexeme lexbuf))
-| eof -> error EOF in_char_data
+| "]]>" error "CData closing sequence in char_data"
+| ']'
+  { push_char_char_data ']';
+    in_char_data_after_first_char lexbuf; }
+| "]]"
+  { push_string_char_data "]]";
+    in_char_data_after_first_char lexbuf; }
+| char_ref
+  { let c = char_of_char_ref (Lexing.lexeme lexbuf) in
+    push_char_char_data c;
+    in_char_data_after_first_char lexbuf }
+| entity_ref
+  { let c =
+      char_of_entity_ref
+        (Lexing.lexeme lexbuf)
+        lexbuf.lex_start_p lexbuf.lex_curr_p in
+    push_char_char_data c;
+    in_char_data_after_first_char lexbuf }
+| ([^ '<' ']' '&' ] + as text)
+  { push_string_char_data text;
+    in_char_data_after_first_char lexbuf; }
+| eof { error EOF in_char_data }
+and in_char_data_after_first_char = parse
+| "]]>" error "CData closing sequence in char_data"
+| ']'
+  { push_char_char_data ']';
+    in_char_data_after_first_char lexbuf; }
+| "]]"
+  { push_string_char_data "]]";
+    in_char_data_after_first_char lexbuf; }
+| ([^ '<' ']' ] * as text)
+      { if String.length text <> 0 then begin
+        push_string_char_data text;
+        in_char_data_after_first_char lexbuf; end }
+| eof { error EOF in_char_data }
 
 and in_system_literal c = parse
-| e -> if c == e then () else
- (push_char e; in_system_literal c lexbuf)
-| eof -> error "EOF in system literal at @"
+| e { if c == e then () else
+    (push_char e; in_system_literal c lexbuf)}
+| eof { error "EOF in system literal at @" }
 
 and pubid_literal = parse
 | '\"' (pubid_char | '\'') * '\"' { () }
 | '\'' pubid_char * '\'' { () }
 | c { raise (Illegal_character_in_pubid_literal c) }
 
+and att_value_literal = parse
+| '\"' [^ '<' '&' '\"' ] * '\"' { () }
+| '\'' [^ '<' '&' '\'' ] * '\'' { () }
+| c { raise (Illegal_character_in_attribute_value_literal c) }
+
+and unescape_references_lexbuf = parse
+| [^ '&' ] +
+  { push_string_unescape (Lexing.lexeme lexbuf);
+    unescape_references lexbuf }
+| char_ref
+  { let c = char_of_char_ref (Lexing.lexeme lexbuf) in
+    push_char_unescape c;
+    unescape_references lexbuf }
+| entity_ref
+  { let c =
+      char_of_entity_ref
+        (Lexing.lexeme lexbuf)
+        lexbuf.lex_start_p lexbuf.lex_curr_p in
+    push_char_unescape c;
+    unescape_references lexbuf }
+| eof { get_string_unescape (); }
+
 {
+
+let unescape_references text =
+  let lexbuf = Lexing.from_string text in
+  unescape_references_lexbuf lexbuf
+;;
 
 let check_pubid_literal system_literal =
   let lexbuf = Lexing.from_string system_literal in
   pubid_literal lexbuf
+;;
+
+let check_att_value system_literal =
+  let lexbuf = Lexing.from_string system_literal in
+  att_value_literal lexbuf
+;;
+
+let make_att_value_literal system_literal =
+  let att_value_literal = unescape_references system_literal in
+  check_att_value att_value_literal;
+  att_value_literal
 ;;
 
 }
