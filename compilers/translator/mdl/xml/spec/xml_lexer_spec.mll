@@ -224,22 +224,29 @@ let char =
 (* In fact we should use:
    Any Unicode character, excluding the surrogate
    blocks, FFFE, and FFFF. *)
-let char_but_question_gt =
+
+(* All characters except '?' '>' *)
+let char_but_gt_question =
     white_space_char
-  | [ '\033' - '\061' ]
-  | [ '\064' - '\255' ]  (* all characters except '?' '>' *)
+  | [ '\033' - '\061' (* omit '\062' or '>' and '\063' or '?' *)
+      '\064' - '\255' ]
+
+(* All characters except ']' '>' *)
+let char_but_gt_right_bracket =
+    white_space_char
+  | [ '\033' - '\061' '\063' - '\092' ] (* omit '\062' or '>' *)
+  | [ '\094' - '\255' ] (* omit '\093' or ']' *)
 
 (* [4] Names and Tokens *)
 let decimal_digit = [ '0' - '9' ]
-let hexadecimal_digit =
-    decimal_digit
-  | [ 'a' - 'f' 'A' - 'F' ]
+let hexadecimal_digit = decimal_digit | [ 'a' - 'f' 'A' - 'F' ]
 
 let lowercase_alphabetic = [ 'a' - 'z' ]
 let uppercase_alphabetic = [ 'A' - 'Z' ]
 let alphabetic = lowercase_alphabetic | uppercase_alphabetic
+let alphanumeric = alphabetic | decimal_digit
 
-let inside_ident = '_' | '-' | alphabetic | decimal_digit
+let inside_ident = '_' | '-' | alphanumeric
 
 let name_start_char =
     [ ':' '_' ]
@@ -366,6 +373,8 @@ let notation_decl_end = doc_type_decl_end
 let e_tag_stop = space_opt e_tag_end
 let empty_tag_stop = space_opt '/' e_tag_end
 
+let eq = space_opt '=' space_opt
+
 (* [40]    STag       ::=          '<' Name (Space Attribute)* Space? '>'  [WFC: Unique Att Spec] *)
 (* [43]    content    ::=          CharData? ((element | Reference | CDSect | PI | Comment) CharData?)* *)
 (* [44]    EmptyElemTag       ::=          '<' Name (Space Attribute)* Space? '/>' [WFC: Unique Att Spec] *)
@@ -385,11 +394,9 @@ let version_num =
     ('\'' version_number '\'')
   | ('\"' version_number '\"')
 
-let eq = space_opt '=' space_opt
-
 let enc_name_val =
   alphabetic
-  (alphabetic | decimal_digit | [ '.' '_' '-' ])*
+  (alphanumeric | [ '.' '_' '-' ])*
   (* Encoding name contains only Latin characters *)
 
 let enc_name =
@@ -404,9 +411,9 @@ let sdd_val =
 
 (* Lexer *)
 rule token = parse
-    (* [10]   AttValue   ::=
-  '"' ([^<&"] | Reference)* '"'
-| "'" ([^<&'] | Reference)* "'" *)
+    (* [10] AttValue ::=
+              '"' ([^<&"] | Reference)* '"'
+            | "'" ([^<&'] | Reference)* "'" *)
   | '\"'
     {
       att_value_start_pos :=
@@ -435,7 +442,7 @@ rule token = parse
       token_of_name (Lexing.lexeme lexbuf) lexbuf.lex_start_p lexbuf.lex_curr_p
     }
 
-    (* [42]    ETag       ::=          '</' Name Space? '>' *)
+    (* [42] ETag ::= '</' Name Space? '>' *)
   | e_tag_start (name as nm) e_tag_stop
     {
       token_of_etag nm lexbuf.lex_start_p lexbuf.lex_curr_p

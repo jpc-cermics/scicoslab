@@ -206,13 +206,6 @@ doc_type_decl :
   '<!DOCTYPE' Space Name (Space ExternalID)? Space? ('[' intSubset ']' Space?)? '>'
 ;
 
-
-
- 
-
-
-
-
 [41]
 Attribute ::= Name Eq AttValue
 

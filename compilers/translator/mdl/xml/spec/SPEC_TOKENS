@@ -1,111 +1,7 @@
 {
 
-(* DONE WITH A STANDARD LEXER *)
-(* let check_char_data char_data = *)
-(*   let ib = Scanf.Scanning.from_string (unescape_references char_data) in *)
-(*   let buffer = Buffer.create (String.length char_data) in *)
-(*   let push_char c = Buffer.add_char buffer c in *)
-(*   let rec loop ib = *)
-(*     if Scanf.Scanning.end_of_input ib then *)
-(*       Buffer.contents buffer *)
-(*     else *)
-(*       Scanf.bscanf ib "%c" (function *)
-(*       | ']' -> *)
-(*         push_char ']'; *)
-(*         after_bracket ib *)
-(*       | c -> push_char c) *)
-(*   and after_bracket ib = *)
-(*     if Scanf.Scanning.end_of_input ib then *)
-(*       Buffer.contents buffer *)
-(*     else *)
-(*       Scanf.bscanf ib "%c" (function *)
-(*       | ']' -> *)
-(*         push_char ']'; *)
-(*         after_brackets ib *)
-(*       | c -> *)
-(*         push_char c; *)
-(*         loop ib) *)
-(*   and after_brackets ib = *)
-(*     if Scanf.Scanning.end_of_input ib then *)
-(*       Buffer.contents buffer *)
-(*     else *)
-(*       Scanf.bscanf ib "%c" (function *)
-(*       | '>' -> raise Error ("Invalid CharData \"]]>\" found") *)
-(*       | ']' -> *)
-(*         push_char ']'; *)
-(*         after_brackets ib *)
-(*       | c -> *)
-(*         push_char c; *)
-(*         loop ib) in *)
-(*   loop ib *)
-(* ;; *)
-
-}
-
-let pubid_char =
-  | alphanumeric
-  | [' ' '\r' '\n'
-     '-' '(' ')' '+' ',' '.'
-     '/' ':' '=' '?' ';' '!'
-     '*' '#' '@' '$' '_' '%']
-
-(* #x20 | #xD | #xA | [a-zA-Z0-9] | [-'()+,./:=?;!*#@$_%] *)
-
-(* [28] doctypedecl ::=
-  '<!DOCTYPE' S Name (S ExternalID)? S? ('[' intSubset ']' S?)? '>' *)
-
-doctypedecl :
-  DocTypeName externalid_opt
-    int_subset_outer_opt
-;
-
-int_subset_outer :
-  OpenBracket int_subset CloseBracket { $2 }
-;
-
-int_subset_outer_opt :
-| { None }
-| int_subset_outer { Some $1 }
-;
-
-int_subset :
-| { [] }
-| Space int_subset { $2 }
-| int_subset_elem int_subset { $1 :: $2 }
-;
-int_subset_elem :
-| markup_decl {}
-| decl_sep {}
-;
-
-decl_sep :
-  PEReference { $1 }
-;
-
-markup_decl :
-| elementdecl { $1 }
-| attlistdecl { NotationDecl $1 }
-| entitydecl { NotationDecl $1 }
-| notationdecl { NotationDecl $1 }
-| PI { PiDecl $1 }
-| Comment { CommentDecl $1 }
-;
-
-elementdecl :
-  ElementName content_spec space_opt { ElementDecl ($1, $2) }
-;
-
-content_spec :
-| NameEmpty { Regexp_empty }
-| NameAny { Regexp_any }
-| children { Regexp_children $1 }
-| mixed { Regexp_mixed $1 }
-;
-
-children :
-| choice regex_mod_opt { Regexp_choice ($1, $2)  }
-| seq regex_mod_opt { Regexp_seq ($1, $2)  }
-;
+(******* The parser
+%{
 
 let make_regexp_mod mod_opt regexp =
   match mod_opt with
@@ -116,25 +12,178 @@ let make_regexp_mod mod_opt regexp =
   | _ -> assert false
 ;;
 
+%}
+
+{
+
+%token Eof
+
+%token Question
+%token Star
+%token Plus
+%token Eq
+%token Comma
+%token Bar
+
+%token OpenBracket
+%token CloseBracket
+%token OpenParen
+%token CloseParen
+%token CloseParenStar
+
+%token <string> SystemLiteral
+%token <string> PEReference
+
+%token <string> Space
+
+%token <string> Name
+%token <string> AltName
+%token <string> DocTypeName
+%token <string> ElementName
+
+%token NameSystem
+%token NamePublic
+%token NameEmpty
+%token NameAny
+%token PCData
+
+%start document
+%type <Xml_ast.document> document
+
+%%
+document : prolog element misc_star
+  {
+    XML_document {
+      prolog = $1;
+      element = $2;
+      misc_star = $3;
+    }
+  }
+;
+
+(* [28] doctypedecl ::=
+  '<!DOCTYPE' S Name (S ExternalID)? S? ('[' intSubset ']' S?)? '>' *)
+
+/* Document/Prolog */
+prolog : xml_decl_opt misc_star doc_type_decl_opt
+  {
+    XML_prolog {
+      xml_decl = $1;
+      xml_misc_star = $2;
+      xml_doc_type_decl = $3;
+    }
+  }
+;
+
+/* Document/Prolog/xmldecl_opt */
+xml_decl_opt :
+  | { None }
+  | xml_decl { Some $1 }
+;
+
+xml_decl : XML_DECL_START VERSION_INFO encoding_decl_opt sd_decl_opt space_opt XML_DECL_END
+  { Xml_decl
+      {
+        version_info = $2;
+        encoding_decl = $3;
+        sd_decl = $4;
+        space_opt = $5;
+      }
+  }
+;
+
+encoding_decl_opt :
+  | { None }
+  | ENCODING_DECL { Some $1 }
+;
+
+sd_decl_opt :
+  | { None }
+  | SDD_DECL { Some $1 }
+;
+
+space_opt :
+  | { None }
+  | Space { Some $1 }
+;
+
+/* Document/Prolog/doc_type_decl_opt */
+doc_type_decl_opt :
+  | { None }
+  | doc_type_decl misc_star { Some ($1, $2) }
+;
+
+doctypedecl :
+  DocTypeName externalid_opt int_subset_outer_opt
+;
+
+int_subset_outer :
+  OpenBracket int_subset CloseBracket { $2 }
+;
+
+int_subset_outer_opt :
+  | { None }
+  | int_subset_outer { Some $1 }
+;
+
+int_subset :
+  | { [] }
+  | Space int_subset { $2 }
+  | int_subset_elem int_subset { $1 :: $2 }
+;
+  int_subset_elem :
+  | markup_decl {}
+  | decl_sep {}
+;
+
+decl_sep :
+  PEReference { $1 }
+;
+
+markup_decl :
+  | elementdecl { $1 }
+  | attlistdecl { NotationDecl $1 }
+  | entitydecl { NotationDecl $1 }
+  | notationdecl { NotationDecl $1 }
+  | PI { PiDecl $1 }
+  | Comment { CommentDecl $1 }
+;
+
+elementdecl :
+  ElementName content_spec space_opt { ElementDecl ($1, $2) }
+;
+
+content_spec :
+  | NameEmpty { Regexp_empty }
+  | NameAny { Regexp_any }
+  | children { Regexp_children $1 }
+  | mixed { Regexp_mixed $1 }
+;
+
+children :
+  | choice regex_mod_opt { Regexp_choice ($1, $2)  }
+  | seq regex_mod_opt { Regexp_seq ($1, $2)  }
+;
+
 cp :
-| Name regex_mod_opt { make_regexp_mod $2 (Regexp_name $1) }
-| choice regex_mod_opt { make_regexp_mod $2 $1 }
-| seq regex_mod_opt { make_regexp_mod $2 $1 }
+  | Name regex_mod_opt { make_regexp_mod $2 (Regexp_name $1) }
+  | choice regex_mod_opt { make_regexp_mod $2 $1 }
+  | seq regex_mod_opt { make_regexp_mod $2 $1 }
 ;
 
 cp_alternatives1 :
   Bar cp cp_alternatives { $2 :: $3 }
 ;
 cp_alternatives :
-| { [] }
-| Bar cp cp_alternatives { $2 :: $3 }
+  | { [] }
+  | Bar cp cp_alternatives { $2 :: $3 }
 ;
 cp_commas1 :
   Comma cp cp_commas { $2 :: $3 }
 ;
 cp_commas :
-| { [] }
-| Comma cp cp_commas { $2 :: $3 }
+  | { [] }
+  | Comma cp cp_commas { $2 :: $3 }
 ;
 
 choice :
@@ -181,10 +230,65 @@ externalid_opt :
 ;
 
 pubid_literal :
-  SystemLiteral
-    { check_pubid_literal $1;
-      $1 }
+  SystemLiteral { make_pubid_literal $1 }
 ;
+
+*******************)
+
+(* DONE WITH A STANDARD LEXER *)
+(*
+let check_char_data char_data =
+  let ib = Scanf.Scanning.from_string (unescape_references char_data) in
+  let buffer = Buffer.create (String.length char_data) in
+  let push_char c = Buffer.add_char buffer c in
+  let rec loop ib =
+    if Scanf.Scanning.end_of_input ib then
+      Buffer.contents buffer
+    else
+      Scanf.bscanf ib "%c" (function
+      | ']' ->
+        push_char ']';
+        after_bracket ib
+      | c -> push_char c)
+  and after_bracket ib =
+    if Scanf.Scanning.end_of_input ib then
+      Buffer.contents buffer
+    else
+      Scanf.bscanf ib "%c" (function
+      | ']' ->
+        push_char ']';
+        after_brackets ib
+      | c ->
+        push_char c;
+        loop ib)
+  and after_brackets ib =
+    if Scanf.Scanning.end_of_input ib then
+      Buffer.contents buffer
+    else
+      Scanf.bscanf ib "%c" (function
+      | '>' -> raise Error ("Invalid CharData \"]]>\" found")
+      | ']' ->
+        push_char ']';
+        after_brackets ib
+      | c ->
+        push_char c;
+        loop ib) in
+  loop ib
+;;
+*)
+
+}
+
+let pubid_char =
+  | alphanumeric
+  | [' ' '\r' '\n'
+     '-' '(' ')' '+' ',' '.'
+     '/' ':' '=' '?' ';' '!'
+     '*' '#' '@' '$' '_' '%']
+
+(* #x20 | #xD | #xA | [a-zA-Z0-9] | [-'()+,./:=?;!*#@$_%] *)
+
+let eq = space_opt '=' space_opt
 
 rule token = parse
 | '<'  { in_markup lexbuf }
@@ -203,23 +307,27 @@ rule token = parse
 
 | space_opt ',' space_opt { Comma }
 | space_opt '|' space_opt { Bar }
+| space_opt '=' space_opt { Eq }
 
 | '(' space_opt { OpenParen }
 | space_opt ')' { CloseParen }
 | space_opt ")*" { CloseParenStar }
 
-| space { Space }
+| (space as sp) { Space sp}
 
 | space "SYSTEM" { NameSystem }
 | space "PUBLIC" { NamePublic }
 | space "EMPTY" { NameEmpty }
 | space "ANY" { NameAny }
 
+| space "version" { Version }
+| space "encoding" { Encoding }
+| space "standalone" { Standalone }
+
 | "#PCDATA" { PCData }
 
 | (name as nm) { Name nm }
 
-| space_opt '=' space_opt { Eq }
 
 | ('\"'
 | '\'') as c
@@ -227,7 +335,7 @@ rule token = parse
     SystemLiteral (get_stored_literal ())
   }
 
-| eof EOF
+| eof Eof
 
 and in_markup = parse
 | "!DOCTYPE" space (name as nm) { DocTypeName nm }
@@ -246,7 +354,7 @@ and in_pi = parse
     | eof { error }
 and in_pi_after_space = parse
     | '?' { in_pi_after_question lexbuf }
-    | (char_but_question_gt * as text)
+    | (char_but_gt_question * as text)
       { push_string_pi text;
         in_pi_after_space lexbuf }
     | eof { error }
@@ -254,7 +362,7 @@ and in_pi_after_question = parse
     | '?'
       { push_char_pi '?';
         in_pi_after_question lexbuf }
-    | (char_but_question_gt * as text)
+    | (char_but_gt_question * as text)
       { if String.length text <> 0 then begin
           push_char_pi '?';
           push_string_pi text;
@@ -266,7 +374,7 @@ and in_cdata = parse
     | ']'
       { push_char_cdata ']';
         in_cdata lexbuf }
-    | (char_but_question_gt * as text)
+    | (char_but_get_question * as text)
       { push_string_cdata text;
         in_cdata lexbuf }
     | eof { error }
@@ -274,7 +382,7 @@ and in_cdata_after_brackets = parse
     | ']'
       { push_char_cdata ']';
         in_cdata_after_brackets lexbuf }
-    | (char_but_bracket_gt * as text)
+    | (char_but_gt_right_bracket * as text)
       { if String.length text <> 0 then begin
         push_string_cdata "]]";
         push_string_cdata text;
@@ -303,7 +411,7 @@ and in_char_data = parse
 | ([^ '<' ']' '&' ] + as text)
   { push_string_char_data text;
     in_char_data_after_first_char lexbuf; }
-| eof { error EOF in_char_data }
+| eof { error "EOF in_char_data" }
 and in_char_data_after_first_char = parse
 | "]]>" error "CData closing sequence in char_data"
 | ']'
@@ -316,23 +424,26 @@ and in_char_data_after_first_char = parse
       { if String.length text <> 0 then begin
         push_string_char_data text;
         in_char_data_after_first_char lexbuf; end }
-| eof { error EOF in_char_data }
+| eof { error "EOF in_char_data" }
 
 and in_system_literal c = parse
 | e { if c == e then () else
     (push_char e; in_system_literal c lexbuf)}
 | eof { error "EOF in system literal at @" }
 
-and pubid_literal = parse
+(* A lexer to check validity of pubid literals. *)
+and pubid_literal_checker = parse
 | '\"' (pubid_char | '\'') * '\"' { () }
 | '\'' pubid_char * '\'' { () }
 | c { raise (Illegal_character_in_pubid_literal c) }
 
-and att_value_literal = parse
+(* A lexer to check validity of att_value literals. *)
+and att_value_literal_checker = parse
 | '\"' [^ '<' '&' '\"' ] * '\"' { () }
 | '\'' [^ '<' '&' '\'' ] * '\'' { () }
 | c { raise (Illegal_character_in_attribute_value_literal c) }
 
+(* A lexer to replace character references by true character. *)
 and unescape_references_lexbuf = parse
 | [^ '&' ] +
   { push_string_unescape (Lexing.lexeme lexbuf);
@@ -359,12 +470,17 @@ let unescape_references text =
 
 let check_pubid_literal system_literal =
   let lexbuf = Lexing.from_string system_literal in
-  pubid_literal lexbuf
+  pubid_literal_checker lexbuf
+;;
+
+let make_pubid_lieral system_literal =
+  pubid_literal_checker system_literal;
+  system_literal
 ;;
 
 let check_att_value system_literal =
   let lexbuf = Lexing.from_string system_literal in
-  att_value_literal lexbuf
+  att_value_literal_checker lexbuf
 ;;
 
 let make_att_value_literal system_literal =
