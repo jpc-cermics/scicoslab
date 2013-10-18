@@ -309,44 +309,57 @@ let incr_line_num lexbuf =
 (** {6 buffer creation functional} *)
 let make_buffer size =
   let buffer = Buffer.create size in
-  let store_char c =
-    Buffer.add_char buffer c in
+  let store_char = Buffer.add_char buffer in
+  let store_string = Buffer.add_string buffer in
   let get_buffer_contents () =
     let s = Buffer.contents buffer in
     Buffer.reset buffer;
     s in
-  store_char, get_buffer_contents
+  store_char, store_string, get_buffer_contents
 ;;
-
 let make_lexing_buffer () = make_buffer 256;;
 
 (** {6 Lexing the att_value tokens (strings or literals)} *)
-let store_att_value_char, get_stored_att_value =
+let store_att_value_char, store_att_value_string, get_att_value_string =
   make_lexing_buffer ()
 ;;
 
 let att_value_start_pos = ref None;;
 
+(** {6 Lexing the system_literal tokens (strings or literals)} *)
+let store_system_literal_char, store_system_literal_string, get_system_literal_string =
+  make_lexing_buffer ()
+;;
+
+let system_literal_start_pos = ref None;;
+
 (** {6 Lexing the comment tokens} *)
-let store_comment_char, get_stored_comment =
+let store_comment_char, store_comment_string, get_comment_string =
   make_lexing_buffer ()
 ;;
 
 let comment_start_pos = ref None;;
 
 (** {6 Lexing the cdata tokens} *)
-let store_cdata_char, get_stored_cdata =
+let store_cdata_char, store_cdata_string, get_cdata_string =
   make_lexing_buffer ()
 ;;
 
 let cdata_start_pos = ref None;;
 
 (** {6 Lexing the pi tokens} *)
-let store_pi_char, get_stored_pi =
+let store_pi_char, store_pi_string, get_pi_string =
   make_lexing_buffer ()
 ;;
 
 let pi_start_pos = ref None;;
+
+(** {6 Unescaping characters in strings} *)
+let store_unescape_char, store_unescape_string, get_unescape_string =
+  make_lexing_buffer ()
+;;
+
+let unescape_start_pos = ref None;;
 
 (* Token construction *)
 let token_of_att_value s = AttValue s;;
@@ -434,26 +447,26 @@ let char_of_char_ref s =
 let check_char_data char_data =
   let ib = Scanf.Scanning.from_string (unescape_references char_data) in
   let buffer = Buffer.create (String.length char_data) in
-  let push_char c = Buffer.add_char buffer c in
+  let store_char c = Buffer.add_char buffer c in
   let rec loop ib =
     if Scanf.Scanning.end_of_input ib then
       Buffer.contents buffer
     else
       Scanf.bscanf ib "%c" (function
       | ']' ->
-        push_char ']';
+        store_char ']';
         after_bracket ib
-      | c -> push_char c)
+      | c -> store_char c)
   and after_bracket ib =
     if Scanf.Scanning.end_of_input ib then
       Buffer.contents buffer
     else
       Scanf.bscanf ib "%c" (function
       | ']' ->
-        push_char ']';
+        store_char ']';
         after_brackets ib
       | c ->
-        push_char c;
+        store_char c;
         loop ib)
   and after_brackets ib =
     if Scanf.Scanning.end_of_input ib then
@@ -462,10 +475,10 @@ let check_char_data char_data =
       Scanf.bscanf ib "%c" (function
       | '>' -> raise Error ("Invalid CharData \"]]>\" found")
       | ']' ->
-        push_char ']';
+        store_char ']';
         after_brackets ib
       | c ->
-        push_char c;
+        store_char c;
         loop ib) in
   loop ib
 ;;
@@ -614,7 +627,7 @@ rule token = parse
   | ('\"'
   | '\'') as c
     { in_system_literal c lexbuf;
-      SystemLiteral (get_stored_literal ())
+      SystemLiteral (get_literal_string ())
     }
 
   | eof { Eof }
@@ -625,7 +638,7 @@ and in_markup = parse
   | "!--" { in_comment lexbuf }
   | '?' (name as nm)
     { in_pi lexbuf;
-      token_of_pi nm (get_stored_pi ()) }
+      token_of_pi nm (get_pi_string ()) }
   | "![CDATA[" { in_cdata lexbuf lexbuf }
 
 and in_comment = parse
@@ -638,86 +651,88 @@ and in_pi = parse
 and in_pi_after_space = parse
   | '?' { in_pi_after_question lexbuf }
   | (char_but_gt_question * as text)
-    { push_string_pi text;
+    { store_pi_string text;
       in_pi_after_space lexbuf }
   | eof { error }
 and in_pi_after_question = parse
   | '?'
-    { push_char_pi '?';
+    { store_pi_char '?';
       in_pi_after_question lexbuf }
   | (char_but_gt_question * as text)
     { if String.length text <> 0 then begin
-        push_char_pi '?';
-        push_string_pi text;
+        store_pi_char '?';
+        store_pi_string text;
         in_pi_after_space lexbuf end }
   | eof { error }
 
 and in_cdata = parse
   | "]]" { in_cdata_after_brackets lexbuf }
   | ']'
-    { push_char_cdata ']';
+    { store_cdata_char ']';
       in_cdata lexbuf }
   | (char_but_gt_question * as text)
-    { push_string_cdata text;
+    { store_cdata_string text;
       in_cdata lexbuf }
   | eof { error }
 and in_cdata_after_brackets = parse
   | ']'
-    { push_char_cdata ']';
+    { store_cdata_char ']';
       in_cdata_after_brackets lexbuf }
   | (char_but_gt_right_bracket * as text)
     { if String.length text <> 0 then begin
-      push_string_cdata "]]";
-      push_string_cdata text;
+      store_cdata_string "]]";
+      store_cdata_string text;
       in_cdata lexbuf end }
   | eof { error }
 
 and in_char_data = parse
   | "]]>" { error "CData closing sequence in char_data" }
   | ']'
-    { push_char_char_data ']';
+    { store_char_data_char ']';
       in_char_data_after_first_char lexbuf; }
   | "]]"
-    { push_string_char_data "]]";
+    { store_char_data_string "]]";
       in_char_data_after_first_char lexbuf; }
   | char_ref
     { let c = char_of_char_ref (Lexing.lexeme lexbuf) in
-      push_char_char_data c;
+      store_char_data_char c;
       in_char_data_after_first_char lexbuf }
   | entity_ref
     { let c =
         char_of_entity_ref
           (Lexing.lexeme lexbuf)
           lexbuf.lex_start_p lexbuf.lex_curr_p in
-      push_char_char_data c;
+      store_char_data_char c;
       in_char_data_after_first_char lexbuf }
   | ([^ '<' ']' '&' ] + as text)
-    { push_string_char_data text;
+    { store_char_data_string text;
       in_char_data_after_first_char lexbuf; }
   | eof { error "EOF in_char_data" }
 and in_char_data_after_first_char = parse
   | "]]>"
     { error "CData closing sequence in char_data" }
   | ']'
-    { push_char_char_data ']';
+    { store_char_data_char ']';
       in_char_data_after_first_char lexbuf; }
   | "]]"
-    { push_string_char_data "]]";
+    { store_char_data_string "]]";
       in_char_data_after_first_char lexbuf; }
   | ([^ '<' ']' ] * as text)
         { if String.length text <> 0 then begin
-          push_string_char_data text;
+          store_char_data_string text;
           in_char_data_after_first_char lexbuf; end }
   | eof { error "EOF in_char_data" }
 
 and in_system_literal c = parse
-  | eof { error "EOF in system literal at @" }
+  | eof { error "eof in system literal at @" }
   | _
     { let char = Lexing.lexeme_char lexbuf 0 in
       if char <> c then begin
-        push_system_literal_char e;
+        store_system_literal_char e;
         in_system_literal c lexbuf
       end}
+
+(*  Auxiliaries and token validity checkers *)
 
 (* A lexer to check validity of pubid literals. *)
 and pubid_literal_checker = parse
@@ -736,23 +751,23 @@ and att_value_literal_checker = parse
       raise (Illegal_character_in_attribute_value_literal char) }
 
 (* A lexer to replace character references by true character. *)
-and unescape_references_lexbuf = parse
+and unescape_references lexbuf = parse
   | [^ '&' ] +
-    { push_string_unescape (Lexing.lexeme lexbuf);
+    { store_unescape_string (Lexing.lexeme lexbuf);
       unescape_references lexbuf }
   | char_ref
     { let c = char_of_char_ref (Lexing.lexeme lexbuf) in
-      push_char_unescape c;
+      store_unescape_char c;
       unescape_references lexbuf }
   | entity_ref
     { let c =
         char_of_entity_ref
           (Lexing.lexeme lexbuf)
           lexbuf.lex_start_p lexbuf.lex_curr_p in
-      push_char_unescape c;
+      store_unescape_char c;
       unescape_references lexbuf }
   | eof
-    { get_string_unescape (); }
+    { get_unescape_string (); }
 
 {
 
