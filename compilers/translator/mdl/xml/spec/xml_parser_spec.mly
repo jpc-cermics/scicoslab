@@ -44,6 +44,7 @@ let error loc because =
 ;;
 
 (* Basic construction functions *)
+
 %}
 
 %token EOF
@@ -63,9 +64,11 @@ let error loc because =
 
 %token <string> Name
 %token <string> STagStart   /* "<toto"   */
-%token <string> ETag                 /* "</toto>" */
+%token <string> ETag        /* "</toto>" */
 %token EmptyTagEnd          /* "/>"      */
 %token STagEnd              /* ">"       */
+
+%token <string> AttValue
 
 %token <string> Space
 
@@ -184,7 +187,7 @@ Content of Elements
     ((element | Reference | CDSect | PI | Comment) CharData?)*
 */
 content :
-
+ | { [] }
 ;
 
 /* Document/misc_star */
