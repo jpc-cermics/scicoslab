@@ -29,7 +29,6 @@ type error =
    | Illegal_escape of string
    | Invalid_recursive_cdata
    | Invalid_sequence of string * string
-(*   | Invalid_double_dash_in_comment*)
    | Invalid_name of string
    | Unknown_entity of string
    | Unterminated of string
@@ -86,6 +85,15 @@ let make_buffer size =
   store_char, store_string, get_buffer_contents
 ;;
 let make_lexing_buffer () = make_buffer 256;;
+
+(*
+(** {6 Lexing the att_value tokens (strings or literals)} *)
+let store_att_value_char, store_att_value_string, get_att_value_string =
+  make_lexing_buffer ()
+;;
+
+let att_value_start_pos = ref None;;
+*)
 
 (** {6 Lexing the system_literal tokens (strings or literals)} *)
 let store_system_literal_char, store_system_literal_string, get_system_literal_string =
@@ -536,7 +544,7 @@ and in_markup = parse
   | (name as nm) { StartTag nm }
   | "/" (name as nm) space_opt { EndTag nm }
   | eof
-    { failwith "Untrminated markup"
+    { failwith "Unterminated markup"
       (*raise (Error (Unterminated "markup", start_pos, end_pos))*) }
 
 (* Comment ::= "<!--" ((Char - '-') | ('-' (Char - '-')))* "-->" *)
@@ -583,7 +591,8 @@ and in_comment_after_dashes = parse
       | _ -> assert false }
 
 and in_pi = parse
-  | space { in_pi_after_space lexbuf }
+  | space
+    { in_pi_after_space lexbuf }
   | '?' { () }
   | eof { unterminated_pi () }
 and in_pi_after_space = parse
@@ -604,7 +613,8 @@ and in_pi_after_question = parse
   | eof { unterminated_pi () }
 
 and in_cdata = parse
-  | "]]" { in_cdata_after_brackets lexbuf }
+  | "]]"
+    { in_cdata_after_brackets lexbuf }
   | ']'
     { store_cdata_char ']';
       in_cdata lexbuf }
@@ -618,9 +628,10 @@ and in_cdata_after_brackets = parse
       in_cdata_after_brackets lexbuf }
   | (char_but_gt_right_bracket * as text)
     { if String.length text <> 0 then begin
-      store_cdata_string "]]";
-      store_cdata_string text;
-      in_cdata lexbuf end }
+        store_cdata_string "]]";
+        store_cdata_string text;
+        in_cdata lexbuf end
+    }
   | eof { unterminated_cdata () }
 
 and in_char_data = parse
@@ -665,9 +676,9 @@ and in_char_data_after_first_char = parse
     { store_char_data_string "]]";
       in_char_data_after_first_char lexbuf; }
   | ([^ '<' ']' ] * as text)
-        { if String.length text <> 0 then begin
-          store_char_data_string text;
-          in_char_data_after_first_char lexbuf; end }
+    { if String.length text <> 0 then begin
+      store_char_data_string text;
+      in_char_data_after_first_char lexbuf; end }
 (*  | eof { unterminated_char_data () } *)
 
 and in_system_literal c = parse
