@@ -70,39 +70,39 @@ let incr_line_num lexbuf =
 (** {6 buffer creation functional} *)
 let make_buffer size =
   let buffer = Buffer.create size in
-  let store_char c =
-    Buffer.add_char buffer c in
+  let store_char = Buffer.add_char buffer in
+  let store_string = Buffer.add_string buffer in
   let get_buffer_contents () =
     let s = Buffer.contents buffer in
     Buffer.reset buffer;
     s in
-  store_char, get_buffer_contents
+  store_char, store_string, get_buffer_contents
 ;;
 let make_lexing_buffer () = make_buffer 256;;
 
 (** {6 Lexing the att_value tokens (strings or literals)} *)
-let store_att_value_char, get_stored_att_value =
+let store_att_value_char, store_att_value_string, get_stored_att_value =
   make_lexing_buffer ()
 ;;
 
 let att_value_start_pos = ref None;;
 
 (** {6 Lexing the comment tokens} *)
-let store_comment_char, get_stored_comment =
+let store_comment_char, store_comment_string, get_stored_comment =
   make_lexing_buffer ()
 ;;
 
 let comment_start_pos = ref None;;
 
 (** {6 Lexing the cdata tokens} *)
-let store_cdata_char, get_stored_cdata =
+let store_cdata_char, store_cdata_string, get_stored_cdata =
   make_lexing_buffer ()
 ;;
 
 let cdata_start_pos = ref None;;
 
 (** {6 Lexing the pi tokens} *)
-let store_pi_char, get_stored_pi =
+let store_pi_char, store_pi_string, get_stored_pi =
   make_lexing_buffer ()
 ;;
 
