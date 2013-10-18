@@ -15,9 +15,9 @@
 (* $Id: xml_to_tokens.ml 6095 2013-10-03 15:38:23Z cfranchi $ *)
 
 let read_file efname =
-  Path.with_explicit_in_file_bin efname (fun ic ->
-    let lexbuf = Lexing.from_channel ic in
-    (fun () -> Xml_lexer.token lexbuf))
+  let ic = Path.open_explicit_in efname in
+  let lexbuf = Lexing.from_channel ic in
+  (fun () -> Xml_lexer.token lexbuf)
 ;;
 
 (*
