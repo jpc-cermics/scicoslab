@@ -1,3 +1,18 @@
+(***********************************************************************)
+(*                                                                     *)
+(*                        Simport                                      *)
+(*                                                                     *)
+(*            Pierre Weis                                              *)
+(*                                                                     *)
+(*                               INRIA Rocquencourt                    *)
+(*                                                                     *)
+(*  Copyright 2013-2013 INRIA                                          *)
+(*  Distributed only by permission.                                    *)
+(*                                                                     *)
+(***********************************************************************)
+
+(* $Id: xml_lexer.mll 6062 2013-09-29 20:02:17Z weis $ *)
+
 {
 
 (******* The parser
@@ -235,6 +250,183 @@ pubid_literal :
 
 *******************)
 
+(* The lexer *)
+
+(* Prelude part: this is pure Caml. *)
+
+open Lexing;;
+open Xml_parser;;
+
+(** {6 Lexical errors} *)
+
+type error =
+   | Unterminated_pi
+   | Illegal_pi_character of char
+   | Invalid_recursive_cdata of char
+   | Unterminated_cdata
+   | Illegal_cdata_character of char
+   | Illegal_escape of string
+   | Invalid_double_dash_in_comment
+   | Unterminated_comment
+   | Invalid_name of string
+   | Unterminated_att_value
+   | Unknown_entity of string
+(** The various errors when lexing. *)
+;;
+
+exception Error of error * Lexing.position * Lexing.position;;
+
+(** {6 Explaining lexing errors} *)
+
+let report_error ppf = function
+  | Illegal_character c ->
+      Format.fprintf ppf "Illegal character (%C)" c
+  | Illegal_escape s ->
+      Format.fprintf ppf "Illegal escape (%S)" s
+  | Unterminated_string ->
+      Format.fprintf ppf "Unterminated string"
+;;
+
+(** {6 Keeping the internal buffer locations up to date} *)
+
+let update_loc lexbuf fname line absolute chars =
+  let pos = lexbuf.lex_curr_p in
+  lexbuf.lex_curr_p <- {
+    pos with
+    pos_fname = fname;
+    pos_lnum = if absolute then line else pos.pos_lnum + line;
+    pos_bol = pos.pos_cnum - chars;
+  }
+;;
+
+(** Add one to the current line counter of the file being lexed. *)
+let incr_line_num lexbuf =
+  update_loc lexbuf (Configuration.get_source_file ()) 1 false 0
+;;
+
+(** {6 buffer creation functional} *)
+let make_buffer size =
+  let buffer = Buffer.create size in
+  let store_char c =
+    Buffer.add_char buffer c in
+  let get_buffer_contents () =
+    let s = Buffer.contents buffer in
+    Buffer.reset buffer;
+    s in
+  store_char, get_buffer_contents
+;;
+
+let make_lexing_buffer () = make_buffer 256;;
+
+(** {6 Lexing the att_value tokens (strings or literals)} *)
+let store_att_value_char, get_stored_att_value =
+  make_lexing_buffer ()
+;;
+
+let att_value_start_pos = ref None;;
+
+(** {6 Lexing the comment tokens} *)
+let store_comment_char, get_stored_comment =
+  make_lexing_buffer ()
+;;
+
+let comment_start_pos = ref None;;
+
+(** {6 Lexing the cdata tokens} *)
+let store_cdata_char, get_stored_cdata =
+  make_lexing_buffer ()
+;;
+
+let cdata_start_pos = ref None;;
+
+(** {6 Lexing the pi tokens} *)
+let store_pi_char, get_stored_pi =
+  make_lexing_buffer ()
+;;
+
+let pi_start_pos = ref None;;
+
+(* Token construction *)
+let token_of_att_value s = AttValue s;;
+
+let token_of_comment s = Comment s;;
+
+let token_of_cdata s = CData s;;
+
+let not_x c = c <> 'x' && c <> 'X';;
+let not_m c = c <> 'm' && c <> 'M';;
+let not_l c = c <> 'l' && c <> 'L';;
+
+let make_xml_name s start_pos end_pos =
+  let len = String.length s in
+  match len with
+  | 0 -> assert false
+  | 1 | 2  -> s
+  | len ->
+    if not_x s.[0] then s else
+    if not_m s.[1] then s else
+    if not_l s.[2] then s else
+    raise (Error (Invalid_name s, start_pos, end_pos))
+;;
+
+let token_of_name s start_pos end_pos =
+  Name (make_xml_name s start_pos end_pos)
+;;
+
+let token_of_etag s start_pos end_pos =
+  ETag (make_xml_name s start_pos end_pos)
+;;
+
+let token_of_stag_start s start_pos end_pos =
+  STagStart (make_xml_name s start_pos end_pos)
+;;
+
+let make_pi_target = make_xml_name;;
+
+let token_of_pi target s start_pos end_pos =
+  PI (make_pi_target target start_pos end_pos, s)
+;;
+
+let unquote_token s =
+  let len = String.len v in
+  assert (
+    len >= 2 &&
+    let c0 = v.[0] in
+    c0 = v.[len - 1] &&
+    (c0 = '\'' || c0 = '\"'));
+  String.sub v 1 (len - 2)
+;;
+
+(* Decoding entity references '&' name ';' *)
+(* <!ENTITY lt     "&#38;#60;"> *)
+(* <!ENTITY gt     "&#62;"> *)
+(* <!ENTITY amp    "&#38;#38;"> *)
+(* <!ENTITY apos   "&#39;"> *)
+(* <!ENTITY quot   "&#34;"> *)
+let char_of_entity_ref s start_pos end_pos =
+  match s with
+  | "&apos;" -> '\''
+  | "&quot;" -> '\"'
+  | "&amp;" -> '&'
+  | "&lt;" -> '<'
+  | "&gt;" -> '>'
+  | name -> raise (Error (Unknown_entity name, start_pos, end_pos))
+;;
+
+(* Decoding character references '&#[x]d+;' *)
+let char_of_char_ref s =
+  let len = String.length s in
+  assert (len >= 4);
+  let num = "0" ^ String.sub s 2 (len - 3) in
+  (* We scan a numeric specification in string s
+     - either 0xd+ (with d any hexadecimal digits)
+     - or 0d+ (with d any decimal digits)
+     according to char reference s (&#d+ or &#xd+). *)
+    (* FIXME: we should catch char_of_int errors
+       in case of invalid character number *)
+  Scanf.sscanf num "%i" (fun i -> char_of_int i)
+;;
+
 (* DONE WITH A STANDARD LEXER *)
 (*
 let check_char_data char_data =
@@ -279,8 +471,94 @@ let check_char_data char_data =
 
 }
 
+(* Regular expression definitions *)
+
+(* [3] Spaces *)
+let newline_char = '\n'
+let tab_char = '\t'
+let space_char = ' '
+let return_char = '\r'
+
+let white_space_char = space_char | tab_char | newline_char | return_char
+
+let space = white_space_char +
+let space_opt = space ?
+
+(* The complete set of characters used in text. *)
+let char =
+    white_space_char
+  | [ '\033' - '\255' ] (* all characters after space *)
+(* In fact we should use:
+   Any Unicode character, excluding the surrogate
+   blocks, FFFE, and FFFF. *)
+
+(* All characters except '?' '>' *)
+let char_but_gt_question =
+    white_space_char
+  | [ '\033' - '\061' (* omit '\062' or '>' and '\063' or '?' *)
+      '\064' - '\255' ]
+
+(* All characters except ']' '>' *)
+let char_but_gt_right_bracket =
+    white_space_char
+  | [ '\033' - '\061' '\063' - '\092' ] (* omit '\062' or '>' *)
+  | [ '\094' - '\255' ] (* omit '\093' or ']' *)
+
+(* [4] Names and Tokens *)
+let decimal_digit = [ '0' - '9' ]
+let hexadecimal_digit = decimal_digit | [ 'a' - 'f' 'A' - 'F' ]
+
+let lowercase_alphabetic = [ 'a' - 'z' ]
+let uppercase_alphabetic = [ 'A' - 'Z' ]
+let alphabetic = lowercase_alphabetic | uppercase_alphabetic
+let alphanumeric = alphabetic | decimal_digit
+
+let inside_ident = '_' | '-' | alphanumeric
+
+let name_start_char =
+    [ ':' '_' ]
+  | alphabetic
+  | [ '\192' - '\214' ]
+  | [ '\216' - '\246' ]
+  | [ '\248' - '\255' ] (* Any character after '\248' *)
+(* In fact we should use:
+   | [#xC0-#xD6] | [#xD8-#xF6] | [#xF8-#x2FF] | [#x370-#x37D] | [#x37F-#x1FFF]
+   | [#x200C-#x200D] | [#x2070-#x218F] | [#x2C00-#x2FEF] | [#x3001-#xD7FF]
+   | [#xF900-#xFDCF] | [#xFDF0-#xFFFD] | [#x10000-#xEFFFF]
+*)
+
+let name_inside_char =
+    name_start_char
+  | decimal_digit
+  | [ '-' '.' ]
+  | '\183'
+(* In fact we should also use:
+   | [#x0300-#x036F] | [#x203F-#x2040]
+*)
+
+(* [5] Name *)
+let name = name_start_char name_inside_char*
+(* Side condition:
+   no name could start by xml in any case variant
+   (no name may match the regexp
+   (('X'|'x') ('M'|'m') ('L'|'l')) name_in_char*
+   This is check in function
+   make_xml_name
+*)
+
+(* Entity Reference *)
+(* [66] CharRef ::= 
+     '&#' [0-9]+ ';'
+   | '&#x' [0-9a-fA-F]+ ';'*)
+let char_ref =
+    "&#" decimal_digit+ ';'
+  | "&#x" hexadecimal_digit+ ';'
+
+(* [68] EntityRef ::= '&' Name ';' *)
+let entity_ref = '&' name ';'
+
 let pubid_char =
-  | alphanumeric
+    alphanumeric
   | [' ' '\r' '\n'
      '-' '(' ')' '+' ',' '.'
      '/' ':' '=' '?' ';' '!'
@@ -290,176 +568,189 @@ let pubid_char =
 
 let eq = space_opt '=' space_opt
 
+(* The main entry point of the lexer the token rule. *)
+
 rule token = parse
-| '<'  { in_markup lexbuf }
-| "><" { token lexbuf }
-| '>'  { in_char_data lexbuf }
+  | '<'  { in_markup lexbuf }
+  | "><" { token lexbuf }
+  | '>'  { in_char_data lexbuf }
 
-| '%' (name as nm) ';' { PEReference nm }
-| space_opt (name as nm) { AltName nm }
+  | '%' (name as nm) ';' { PEReference nm }
+  | space_opt (name as nm) { AltName nm }
 
-| space_opt '[' { OpenBracket }
-| ']' space_opt { CloseBracket }
+  | space_opt '[' { OpenBracket }
+  | ']' space_opt { CloseBracket }
 
-| '?' { Question }
-| '*' { Star }
-| '+' { Plus }
+  | '?' { Question }
+  | '*' { Star }
+  | '+' { Plus }
 
-| space_opt ',' space_opt { Comma }
-| space_opt '|' space_opt { Bar }
-| space_opt '=' space_opt { Eq }
+  | space_opt ',' space_opt { Comma }
+  | space_opt '|' space_opt { Bar }
+  | space_opt '=' space_opt { Eq }
 
-| '(' space_opt { OpenParen }
-| space_opt ')' { CloseParen }
-| space_opt ")*" { CloseParenStar }
+  | '(' space_opt { OpenParen }
+  | space_opt ')' { CloseParen }
+  | space_opt ")*" { CloseParenStar }
 
-| (space as sp) { Space sp}
+  | (space as sp) { Space sp}
 
-| space "SYSTEM" { NameSystem }
-| space "PUBLIC" { NamePublic }
-| space "EMPTY" { NameEmpty }
-| space "ANY" { NameAny }
+  | space "SYSTEM" { NameSystem }
+  | space "PUBLIC" { NamePublic }
+  | space "EMPTY" { NameEmpty }
+  | space "ANY" { NameAny }
 
-| space "version" { Version }
-| space "encoding" { Encoding }
-| space "standalone" { Standalone }
+  | space "version" { Version }
+  | space "encoding" { Encoding }
+  | space "standalone" { Standalone }
 
-| "#PCDATA" { PCData }
+  | "#PCDATA" { PCData }
 
-| (name as nm) { Name nm }
+  | (name as nm) { Name nm }
 
 
-| ('\"'
-| '\'') as c
-  { in_system_literal c lexbuf;
-    SystemLiteral (get_stored_literal ())
-  }
+  | ('\"'
+  | '\'') as c
+    { in_system_literal c lexbuf;
+      SystemLiteral (get_stored_literal ())
+    }
 
-| eof Eof
+  | eof { Eof }
 
 and in_markup = parse
-| "!DOCTYPE" space (name as nm) { DocTypeName nm }
-| "!ELEMENT" space (name as nm) { ElementName nm }
-| "!--" in_comment lexbuf
-| '?' (name as nm)
-  { in_pi lexbuf;
-    token_of_pi nm (get_stored_pi ()) }
-| "![CDATA[" in_cdata lexbuf
+  | "!DOCTYPE" space (name as nm) { DocTypeName nm }
+  | "!ELEMENT" space (name as nm) { ElementName nm }
+  | "!--" { in_comment lexbuf }
+  | '?' (name as nm)
+    { in_pi lexbuf;
+      token_of_pi nm (get_stored_pi ()) }
+  | "![CDATA[" { in_cdata lexbuf lexbuf }
 
 and in_comment = parse
-...
+  | eof { error }
+
 and in_pi = parse
-    | space { in_pi_after_space lexbuf }
-    | '?' { () }
-    | eof { error }
+  | space { in_pi_after_space lexbuf }
+  | '?' { () }
+  | eof { error }
 and in_pi_after_space = parse
-    | '?' { in_pi_after_question lexbuf }
-    | (char_but_gt_question * as text)
-      { push_string_pi text;
-        in_pi_after_space lexbuf }
-    | eof { error }
+  | '?' { in_pi_after_question lexbuf }
+  | (char_but_gt_question * as text)
+    { push_string_pi text;
+      in_pi_after_space lexbuf }
+  | eof { error }
 and in_pi_after_question = parse
-    | '?'
-      { push_char_pi '?';
-        in_pi_after_question lexbuf }
-    | (char_but_gt_question * as text)
-      { if String.length text <> 0 then begin
-          push_char_pi '?';
-          push_string_pi text;
-          in_pi_after_space lexbuf end }
-    | eof { error }
+  | '?'
+    { push_char_pi '?';
+      in_pi_after_question lexbuf }
+  | (char_but_gt_question * as text)
+    { if String.length text <> 0 then begin
+        push_char_pi '?';
+        push_string_pi text;
+        in_pi_after_space lexbuf end }
+  | eof { error }
 
 and in_cdata = parse
-    | "]]" { in_cdata_after_brackets lexbuf }
-    | ']'
-      { push_char_cdata ']';
-        in_cdata lexbuf }
-    | (char_but_get_question * as text)
-      { push_string_cdata text;
-        in_cdata lexbuf }
-    | eof { error }
+  | "]]" { in_cdata_after_brackets lexbuf }
+  | ']'
+    { push_char_cdata ']';
+      in_cdata lexbuf }
+  | (char_but_gt_question * as text)
+    { push_string_cdata text;
+      in_cdata lexbuf }
+  | eof { error }
 and in_cdata_after_brackets = parse
-    | ']'
-      { push_char_cdata ']';
-        in_cdata_after_brackets lexbuf }
-    | (char_but_gt_right_bracket * as text)
-      { if String.length text <> 0 then begin
-        push_string_cdata "]]";
-        push_string_cdata text;
-        in_cdata lexbuf end }
-    | eof { error }
+  | ']'
+    { push_char_cdata ']';
+      in_cdata_after_brackets lexbuf }
+  | (char_but_gt_right_bracket * as text)
+    { if String.length text <> 0 then begin
+      push_string_cdata "]]";
+      push_string_cdata text;
+      in_cdata lexbuf end }
+  | eof { error }
 
 and in_char_data = parse
-| "]]>" error "CData closing sequence in char_data"
-| ']'
-  { push_char_char_data ']';
-    in_char_data_after_first_char lexbuf; }
-| "]]"
-  { push_string_char_data "]]";
-    in_char_data_after_first_char lexbuf; }
-| char_ref
-  { let c = char_of_char_ref (Lexing.lexeme lexbuf) in
-    push_char_char_data c;
-    in_char_data_after_first_char lexbuf }
-| entity_ref
-  { let c =
-      char_of_entity_ref
-        (Lexing.lexeme lexbuf)
-        lexbuf.lex_start_p lexbuf.lex_curr_p in
-    push_char_char_data c;
-    in_char_data_after_first_char lexbuf }
-| ([^ '<' ']' '&' ] + as text)
-  { push_string_char_data text;
-    in_char_data_after_first_char lexbuf; }
-| eof { error "EOF in_char_data" }
+  | "]]>" { error "CData closing sequence in char_data" }
+  | ']'
+    { push_char_char_data ']';
+      in_char_data_after_first_char lexbuf; }
+  | "]]"
+    { push_string_char_data "]]";
+      in_char_data_after_first_char lexbuf; }
+  | char_ref
+    { let c = char_of_char_ref (Lexing.lexeme lexbuf) in
+      push_char_char_data c;
+      in_char_data_after_first_char lexbuf }
+  | entity_ref
+    { let c =
+        char_of_entity_ref
+          (Lexing.lexeme lexbuf)
+          lexbuf.lex_start_p lexbuf.lex_curr_p in
+      push_char_char_data c;
+      in_char_data_after_first_char lexbuf }
+  | ([^ '<' ']' '&' ] + as text)
+    { push_string_char_data text;
+      in_char_data_after_first_char lexbuf; }
+  | eof { error "EOF in_char_data" }
 and in_char_data_after_first_char = parse
-| "]]>" error "CData closing sequence in char_data"
-| ']'
-  { push_char_char_data ']';
-    in_char_data_after_first_char lexbuf; }
-| "]]"
-  { push_string_char_data "]]";
-    in_char_data_after_first_char lexbuf; }
-| ([^ '<' ']' ] * as text)
-      { if String.length text <> 0 then begin
-        push_string_char_data text;
-        in_char_data_after_first_char lexbuf; end }
-| eof { error "EOF in_char_data" }
+  | "]]>"
+    { error "CData closing sequence in char_data" }
+  | ']'
+    { push_char_char_data ']';
+      in_char_data_after_first_char lexbuf; }
+  | "]]"
+    { push_string_char_data "]]";
+      in_char_data_after_first_char lexbuf; }
+  | ([^ '<' ']' ] * as text)
+        { if String.length text <> 0 then begin
+          push_string_char_data text;
+          in_char_data_after_first_char lexbuf; end }
+  | eof { error "EOF in_char_data" }
 
 and in_system_literal c = parse
-| e { if c == e then () else
-    (push_char e; in_system_literal c lexbuf)}
-| eof { error "EOF in system literal at @" }
+  | eof { error "EOF in system literal at @" }
+  | _
+    { let char = Lexing.lexeme_char lexbuf 0 in
+      if char <> c then begin
+        push_system_literal_char e;
+        in_system_literal c lexbuf
+      end}
 
 (* A lexer to check validity of pubid literals. *)
 and pubid_literal_checker = parse
-| '\"' (pubid_char | '\'') * '\"' { () }
-| '\'' pubid_char * '\'' { () }
-| c { raise (Illegal_character_in_pubid_literal c) }
+  | '\"' (pubid_char | '\'') * '\"' { () }
+  | '\'' pubid_char * '\'' { () }
+  | _
+    { let char = Lexing.lexeme_char lexbuf 0 in
+      raise (Illegal_character_in_pubid_literal char) }
 
 (* A lexer to check validity of att_value literals. *)
 and att_value_literal_checker = parse
-| '\"' [^ '<' '&' '\"' ] * '\"' { () }
-| '\'' [^ '<' '&' '\'' ] * '\'' { () }
-| c { raise (Illegal_character_in_attribute_value_literal c) }
+  | '\"' [^ '<' '&' '\"' ] * '\"' { () }
+  | '\'' [^ '<' '&' '\'' ] * '\'' { () }
+  | _
+    { let char = Lexing.lexeme_char lexbuf 0 in
+      raise (Illegal_character_in_attribute_value_literal char) }
 
 (* A lexer to replace character references by true character. *)
 and unescape_references_lexbuf = parse
-| [^ '&' ] +
-  { push_string_unescape (Lexing.lexeme lexbuf);
-    unescape_references lexbuf }
-| char_ref
-  { let c = char_of_char_ref (Lexing.lexeme lexbuf) in
-    push_char_unescape c;
-    unescape_references lexbuf }
-| entity_ref
-  { let c =
-      char_of_entity_ref
-        (Lexing.lexeme lexbuf)
-        lexbuf.lex_start_p lexbuf.lex_curr_p in
-    push_char_unescape c;
-    unescape_references lexbuf }
-| eof { get_string_unescape (); }
+  | [^ '&' ] +
+    { push_string_unescape (Lexing.lexeme lexbuf);
+      unescape_references lexbuf }
+  | char_ref
+    { let c = char_of_char_ref (Lexing.lexeme lexbuf) in
+      push_char_unescape c;
+      unescape_references lexbuf }
+  | entity_ref
+    { let c =
+        char_of_entity_ref
+          (Lexing.lexeme lexbuf)
+          lexbuf.lex_start_p lexbuf.lex_curr_p in
+      push_char_unescape c;
+      unescape_references lexbuf }
+  | eof
+    { get_string_unescape (); }
 
 {
 
