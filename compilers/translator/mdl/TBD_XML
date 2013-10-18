@@ -1,0 +1,44 @@
+To Be Done file dedicated to the slx format of simulink
+--------------------------------------------------------
+
+I- Differences between coding in slx and coding in mdl
+======================================================
+
+- Section System has no name in slx. In mdl, there was a name, e.g.:
+      System {
+	Name			"0-1 switching (2)"
+which was redundant because the name was also the name of the SubSystem containing the System:
+    Block {
+      BlockType		      SubSystem
+      Name		      "0-1 switching (2)"
+
+For the top System, the name is that of the model, which does not seem to be referred to in the xml file (it is the name of the slx archive). The name was explicitly given in mdl, e.g.:
+Model {
+  Name			  "delayed_event"
+
+- Coding of the source and destination of Lines is different. 
+
+  1- In mdl, the blocks specifying the sources and destinations were coded by the block name, e.g.:
+	Line {
+	  SrcBlock		  "Sine Wave1"
+	  SrcPort		  1
+But in slx, the full path to the block is given using not the names of the blocks but their SID, e.g.:
+		  <Line>
+		    <P Name="Src">21:35:58#out:1</P>
+The path here is 21:35:58. 21 corresponds to the SID of the top SusSystem:
+   <System>
+      <P Name="Location">[1358, -8, 2654, 1032]</P>
+      <P Name="Open">on</P>
+      <P Name="ZoomFactor">100</P>
+      <P Name="ReportName">simulink-default.rpt</P>
+      <P Name="SIDHighWatermark">38</P>
+      <Block BlockType="SubSystem" Name="6DoF (Quaternion)1" SID="21">
+
+  2- Coding of ports is also different. In mdl the port number of block was specified as follows:
+	  SrcPort		  1
+In slx the Source of the Line contains both the block and port information:
+		    <P Name="Src">21:35:58#out:1</P>
+The word "out" seems to be redundant because this is a source (the source of a Line should be an output port). So why specify out for a source and in for a destination? Possible explanations:
+-- Used in the case of implicit ports
+-- If source and destination indicate the way the link has been created and not the direction of the link, which would be defined by in and out. No example found to confirm this.
+
