@@ -1,0 +1,72 @@
+(* Beginning of ocamlprintc-3.3+dev4 generated code *)
+
+let print_token ppf = function
+  | Xml_parser.Eof -> Format.fprintf ppf "%s" "Eof"
+  | Xml_parser.OpenBracket -> Format.fprintf ppf "%s" "OpenBracket"
+  | Xml_parser.CloseBracket -> Format.fprintf ppf "%s" "CloseBracket"
+  | Xml_parser.OpenParen -> Format.fprintf ppf "%s" "OpenParen"
+  | Xml_parser.CloseParen -> Format.fprintf ppf "%s" "CloseParen"
+  | Xml_parser.CloseParenStar -> Format.fprintf ppf "%s" "CloseParenStar"
+  | Xml_parser.Question -> Format.fprintf ppf "%s" "Question"
+  | Xml_parser.Star -> Format.fprintf ppf "%s" "Star"
+  | Xml_parser.Plus -> Format.fprintf ppf "%s" "Plus"
+  | Xml_parser.Eq -> Format.fprintf ppf "%s" "Eq"
+  | Xml_parser.Comma -> Format.fprintf ppf "%s" "Comma"
+  | Xml_parser.Bar -> Format.fprintf ppf "%s" "Bar"
+  | Xml_parser.NameSystem -> Format.fprintf ppf "%s" "NameSystem"
+  | Xml_parser.NamePublic -> Format.fprintf ppf "%s" "NamePublic"
+  | Xml_parser.NameEmpty -> Format.fprintf ppf "%s" "NameEmpty"
+  | Xml_parser.NameAny -> Format.fprintf ppf "%s" "NameAny"
+  | Xml_parser.PCData -> Format.fprintf ppf "%s" "PCData"
+  | Xml_parser.XmlDeclStart -> Format.fprintf ppf "%s" "XmlDeclStart"
+  | Xml_parser.XmlDeclEnd -> Format.fprintf ppf "%s" "XmlDeclEnd"
+  | Xml_parser.Version -> Format.fprintf ppf "%s" "Version"
+  | Xml_parser.Encoding -> Format.fprintf ppf "%s" "Encoding"
+  | Xml_parser.Standalone -> Format.fprintf ppf "%s" "Standalone"
+  | Xml_parser.Space s ->
+    Format.fprintf ppf "@[<1>%s@ " "Space";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Xml_parser.Comment s ->
+    Format.fprintf ppf "@[<1>%s@ " "Comment";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Xml_parser.SystemLiteral s ->
+    Format.fprintf ppf "@[<1>%s@ " "SystemLiteral";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Xml_parser.AttValue s ->
+    Format.fprintf ppf "@[<1>%s@ " "AttValue";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Xml_parser.PEReference s ->
+    Format.fprintf ppf "@[<1>%s@ " "PEReference";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Xml_parser.CData s ->
+    Format.fprintf ppf "@[<1>%s@ " "CData";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Xml_parser.CharData s ->
+    Format.fprintf ppf "@[<1>%s@ " "CharData";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Xml_parser.StartTag s ->
+    Format.fprintf ppf "@[<1>%s@ " "StartTag";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Xml_parser.EndTag s ->
+    Format.fprintf ppf "@[<1>%s@ " "EndTag";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Xml_parser.Name s ->
+    Format.fprintf ppf "@[<1>%s@ " "Name";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Xml_parser.AltName s ->
+    Format.fprintf ppf "@[<1>%s@ " "AltName";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Xml_parser.DocTypeName s ->
+    Format.fprintf ppf "@[<1>%s@ " "DocTypeName";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Xml_parser.ElementName s ->
+    Format.fprintf ppf "@[<1>%s@ " "ElementName";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Xml_parser.PI (s, s0) ->
+    Format.fprintf ppf "@[<1>%s@ " "PI"; Format.fprintf ppf "%,@[<1>(@,";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,,@ ";
+    Lib_print.print_quoted_string ppf s0; Format.fprintf ppf "%,@,)@]";
+    Format.fprintf ppf "%,@]"
+;;
+
+(* End of ocamlprintc-3.3+dev4 generated code *)
