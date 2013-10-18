@@ -33,6 +33,12 @@ let make_regexp_mod mod_opt regexp =
 
 %token Eof
 
+%token OpenBracket
+%token CloseBracket
+%token OpenParen
+%token CloseParen
+%token CloseParenStar
+
 %token Question
 %token Star
 %token Plus
@@ -40,16 +46,12 @@ let make_regexp_mod mod_opt regexp =
 %token Comma
 %token Bar
 
-%token OpenBracket
-%token CloseBracket
-%token OpenParen
-%token CloseParen
-%token CloseParenStar
-
 %token <string> SystemLiteral
+%token <string> AttValue
 %token <string> PEReference
 
 %token <string> Space
+%token <string> Comment
 
 %token <string> Name
 %token <string> AltName
@@ -627,7 +629,7 @@ and in_markup = parse
   | "![CDATA[" { in_cdata lexbuf lexbuf }
 
 and in_comment = parse
-  | eof { error }
+  | eof { error "Unterminated comment" }
 
 and in_pi = parse
   | space { in_pi_after_space lexbuf }
