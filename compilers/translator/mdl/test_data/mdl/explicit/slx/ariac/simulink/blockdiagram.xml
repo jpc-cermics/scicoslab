@@ -1,0 +1,2153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInformation Version="0.9">
+  <Library>
+    <P Name="SavedCharacterEncoding">windows-1252</P>
+    <P Name="LibraryType">BlockLibrary</P>
+    <P Name="SaveDefaultBlockParams">on</P>
+    <P Name="ScopeRefreshTime">0.035000</P>
+    <P Name="OverrideScopeRefreshTime">on</P>
+    <P Name="DisableAllScopes">off</P>
+    <P Name="FPTRunName">Run 1</P>
+    <P Name="MaxMDLFileLineLength">120</P>
+    <Object PropName="BdWindowsInfo" ObjectID="1" ClassName="Simulink.BDWindowsInfo">
+      <Object PropName="WindowsInfo" ObjectID="2" ClassName="Simulink.WindowInfo">
+	<P Name="IsActive" Class="logical">1</P>
+	<P Name="Location" Class="double">[-1334.0, 173.0, 1263.0, 855.0]</P>
+	<Object PropName="ModelBrowserInfo" ObjectID="3" ClassName="Simulink.ModelBrowserInfo">
+	  <P Name="Visible" Class="logical">1</P>
+	  <P Name="DockPosition" Class="char">Left</P>
+	  <P Name="Width" Class="int32">50</P>
+	  <P Name="Height" Class="int32">50</P>
+	  <P Name="Filter" Class="int32">9</P>
+	</Object>
+	<Object PropName="ExplorerBarInfo" ObjectID="4" ClassName="Simulink.ExplorerBarInfo">
+	  <P Name="Visible" Class="logical">1</P>
+	</Object>
+	<Object PropName="EditorsInfo" ObjectID="5" ClassName="Simulink.EditorInfo">
+	  <P Name="IsActive" Class="logical">1</P>
+	  <P Name="ViewObjType" Class="char">SimulinkTopLevel</P>
+	  <P Name="LoadSaveID" Class="char">0</P>
+	  <P Name="Extents" Class="double">[1020.0, 689.0]</P>
+	  <P Name="ZoomFactor" Class="double">1.0</P>
+	  <P Name="Offset" Class="double">[-148.60000000000002, 304.99999999999994]</P>
+	</Object>
+      </Object>
+    </Object>
+    <ConfigManagerSettings>
+      <P Name="UpdateHistory">UpdateHistoryNever</P>
+      <P Name="ModifiedByFormat">%&lt;Auto&gt;</P>
+      <P Name="ModifiedDateFormat">%&lt;Auto&gt;</P>
+      <P Name="RTWModifiedTimeStamp">301431299</P>
+      <P Name="ModelVersionFormat">1.%&lt;AutoIncrement:25&gt;</P>
+      <P Name="ConfigurationManager">None</P>
+    </ConfigManagerSettings>
+    <EditorSettings>
+      <P Name="SampleTimeColors">off</P>
+      <P Name="SampleTimeAnnotations">off</P>
+      <P Name="LibraryLinkDisplay">disabled</P>
+      <P Name="WideLines">off</P>
+      <P Name="ShowLineDimensions">off</P>
+      <P Name="ShowPortDataTypes">off</P>
+      <P Name="ShowDesignRanges">off</P>
+      <P Name="ShowLoopsOnError">on</P>
+      <P Name="IgnoreBidirectionalLines">off</P>
+      <P Name="ShowStorageClass">off</P>
+      <P Name="ShowTestPointIcons">on</P>
+      <P Name="ShowSignalResolutionIcons">on</P>
+      <P Name="ShowViewerIcons">on</P>
+      <P Name="SortedOrder">off</P>
+      <P Name="ExecutionContextIcon">off</P>
+      <P Name="ShowLinearizationAnnotations">on</P>
+      <P Name="BlockNameDataTip">off</P>
+      <P Name="BlockParametersDataTip">off</P>
+      <P Name="BlockDescriptionStringDataTip">off</P>
+      <P Name="ToolBar">on</P>
+      <P Name="StatusBar">on</P>
+      <P Name="BrowserShowLibraryLinks">off</P>
+      <P Name="BrowserLookUnderMasks">off</P>
+    </EditorSettings>
+    <SimulationSettings>
+      <P Name="SimulationMode">normal</P>
+      <P Name="LinearizationMsg">none</P>
+      <P Name="Profile">off</P>
+      <P Name="ParamWorkspaceSource">MATLABWorkspace</P>
+    </SimulationSettings>
+    <Verification>
+      <P Name="RecordCoverage">off</P>
+      <P Name="CovSaveName">covdata</P>
+      <P Name="CovMetricSettings">dw</P>
+      <P Name="CovNameIncrementing">off</P>
+      <P Name="CovHtmlReporting">on</P>
+      <P Name="CovForceBlockReductionOff">on</P>
+      <P Name="covSaveCumulativeToWorkspaceVar">on</P>
+      <P Name="CovSaveSingleToWorkspaceVar">on</P>
+      <P Name="CovCumulativeReport">off</P>
+      <P Name="CovReportOnPause">on</P>
+      <P Name="CovModelRefEnable">Off</P>
+      <P Name="CovExternalEMLEnable">off</P>
+    </Verification>
+    <ExternalMode>
+      <P Name="ExtModeBatchMode">off</P>
+      <P Name="ExtModeEnableFloating">on</P>
+      <P Name="ExtModeTrigType">manual</P>
+      <P Name="ExtModeTrigMode">normal</P>
+      <P Name="ExtModeTrigPort">1</P>
+      <P Name="ExtModeTrigElement">any</P>
+      <P Name="ExtModeTrigDuration">1000</P>
+      <P Name="ExtModeTrigDurationFloating">auto</P>
+      <P Name="ExtModeTrigHoldOff">0</P>
+      <P Name="ExtModeTrigDelay">0</P>
+      <P Name="ExtModeTrigDirection">rising</P>
+      <P Name="ExtModeTrigLevel">0</P>
+      <P Name="ExtModeArchiveMode">off</P>
+      <P Name="ExtModeAutoIncOneShot">off</P>
+      <P Name="ExtModeIncDirWhenArm">off</P>
+      <P Name="ExtModeAddSuffixToVar">off</P>
+      <P Name="ExtModeWriteAllDataToWs">off</P>
+      <P Name="ExtModeArmWhenConnect">on</P>
+      <P Name="ExtModeSkipDownloadWhenConnect">off</P>
+      <P Name="ExtModeLogAll">on</P>
+      <P Name="ExtModeAutoUpdateStatusClock">on</P>
+    </ExternalMode>
+    <ModelReferenceSettings>
+      <P Name="ShowModelReferenceBlockVersion">off</P>
+      <P Name="ShowModelReferenceBlockIO">off</P>
+    </ModelReferenceSettings>
+    <ConfigurationSet>
+      <Array PropName="ConfigurationSets" Type="Handle" Dimension="1*1">
+	<Object ObjectID="6" Version="1.13.0" ClassName="Simulink.ConfigSet">
+	  <Array PropName="Components" Type="Handle" Dimension="1*8">
+	    <Object ObjectID="7" Version="1.13.0" ClassName="Simulink.SolverCC">
+	      <P Name="StartTime">0.0</P>
+	      <P Name="StopTime">10.0</P>
+	      <P Name="AbsTol">auto</P>
+	      <P Name="FixedStep">auto</P>
+	      <P Name="InitialStep">auto</P>
+	      <P Name="MaxNumMinSteps">-1</P>
+	      <P Name="MaxOrder">5</P>
+	      <P Name="ZcThreshold">auto</P>
+	      <P Name="ConsecutiveZCsStepRelTol">10*128*eps</P>
+	      <P Name="MaxConsecutiveZCs">1000</P>
+	      <P Name="ExtrapolationOrder">4</P>
+	      <P Name="NumberNewtonIterations">1</P>
+	      <P Name="MaxStep">auto</P>
+	      <P Name="MinStep">auto</P>
+	      <P Name="MaxConsecutiveMinStep">1</P>
+	      <P Name="RelTol">1e-3</P>
+	      <P Name="SolverMode">Auto</P>
+	      <P Name="EnableConcurrentExecution">off</P>
+	      <P Name="ConcurrentTasks">off</P>
+	      <P Name="Solver">ode45</P>
+	      <P Name="SolverName">ode45</P>
+	      <P Name="SolverJacobianMethodControl">auto</P>
+	      <P Name="ShapePreserveControl">DisableAll</P>
+	      <P Name="ZeroCrossControl">UseLocalSettings</P>
+	      <P Name="ZeroCrossAlgorithm">Nonadaptive</P>
+	      <P Name="AlgebraicLoopSolver">TrustRegion</P>
+	      <P Name="SolverResetMethod">Fast</P>
+	      <P Name="PositivePriorityOrder">off</P>
+	      <P Name="AutoInsertRateTranBlk">off</P>
+	      <P Name="SampleTimeConstraint">Unconstrained</P>
+	      <P Name="InsertRTBMode">Whenever possible</P>
+	    </Object>
+	    <Object ObjectID="8" Version="1.13.0" ClassName="Simulink.DataIOCC">
+	      <P Name="Decimation">1</P>
+	      <P Name="ExternalInput">[t, u]</P>
+	      <P Name="FinalStateName">xFinal</P>
+	      <P Name="InitialState">xInitial</P>
+	      <P Name="LimitDataPoints">on</P>
+	      <P Name="MaxDataPoints">1000</P>
+	      <P Name="LoadExternalInput">off</P>
+	      <P Name="LoadInitialState">off</P>
+	      <P Name="SaveFinalState">off</P>
+	      <P Name="SaveCompleteFinalSimState">off</P>
+	      <P Name="SaveFormat">Array</P>
+	      <P Name="SignalLoggingSaveFormat">Dataset</P>
+	      <P Name="SaveOutput">on</P>
+	      <P Name="SaveState">off</P>
+	      <P Name="SignalLogging">on</P>
+	      <P Name="DSMLogging">on</P>
+	      <P Name="InspectSignalLogs">off</P>
+	      <P Name="SaveTime">on</P>
+	      <P Name="ReturnWorkspaceOutputs">off</P>
+	      <P Name="StateSaveName">xout</P>
+	      <P Name="TimeSaveName">tout</P>
+	      <P Name="OutputSaveName">yout</P>
+	      <P Name="SignalLoggingName">logsout</P>
+	      <P Name="DSMLoggingName">dsmout</P>
+	      <P Name="OutputOption">RefineOutputTimes</P>
+	      <P Name="OutputTimes">[]</P>
+	      <P Name="ReturnWorkspaceOutputsName">out</P>
+	      <P Name="Refine">1</P>
+	    </Object>
+	    <Object ObjectID="9" Version="1.13.0" ClassName="Simulink.OptimizationCC">
+	      <Array PropName="DisabledProps" Type="Cell" Dimension="1*8">
+		<Cell Class="char">BooleansAsBitfields</Cell>
+		<Cell Class="char">PassReuseOutputArgsAs</Cell>
+		<Cell Class="char">PassReuseOutputArgsThreshold</Cell>
+		<Cell Class="char">ZeroExternalMemoryAtStartup</Cell>
+		<Cell Class="char">ZeroInternalMemoryAtStartup</Cell>
+		<Cell Class="char">OptimizeModelRefInitCode</Cell>
+		<Cell Class="char">NoFixptDivByZeroProtection</Cell>
+		<Cell Class="char">UseSpecifiedMinMax</Cell>
+	      </Array>
+	      <P Name="BlockReduction">on</P>
+	      <P Name="BooleanDataType">on</P>
+	      <P Name="ConditionallyExecuteInputs">on</P>
+	      <P Name="InlineParams">off</P>
+	      <P Name="UseIntDivNetSlope">off</P>
+	      <P Name="UseFloatMulNetSlope">off</P>
+	      <P Name="UseSpecifiedMinMax">off</P>
+	      <P Name="InlineInvariantSignals">off</P>
+	      <P Name="OptimizeBlockIOStorage">on</P>
+	      <P Name="BufferReuse">on</P>
+	      <P Name="EnhancedBackFolding">off</P>
+	      <P Name="StrengthReduction">off</P>
+	      <P Name="ExpressionFolding">on</P>
+	      <P Name="BooleansAsBitfields">off</P>
+	      <P Name="BitfieldContainerType">uint_T</P>
+	      <P Name="EnableMemcpy">on</P>
+	      <P Name="MemcpyThreshold">64</P>
+	      <P Name="PassReuseOutputArgsAs">Structure reference</P>
+	      <P Name="ExpressionDepthLimit">2147483647</P>
+	      <P Name="FoldNonRolledExpr">on</P>
+	      <P Name="LocalBlockOutputs">on</P>
+	      <P Name="RollThreshold">5</P>
+	      <P Name="SystemCodeInlineAuto">off</P>
+	      <P Name="StateBitsets">off</P>
+	      <P Name="DataBitsets">off</P>
+	      <P Name="UseTempVars">off</P>
+	      <P Name="ZeroExternalMemoryAtStartup">on</P>
+	      <P Name="ZeroInternalMemoryAtStartup">on</P>
+	      <P Name="InitFltsAndDblsToZero">off</P>
+	      <P Name="NoFixptDivByZeroProtection">off</P>
+	      <P Name="EfficientFloat2IntCast">off</P>
+	      <P Name="EfficientMapNaN2IntZero">on</P>
+	      <P Name="OptimizeModelRefInitCode">off</P>
+	      <P Name="LifeSpan">inf</P>
+	      <P Name="MaxStackSize">Inherit from target</P>
+	      <P Name="BufferReusableBoundary">on</P>
+	      <P Name="SimCompilerOptimization">Off</P>
+	      <P Name="AccelVerboseBuild">off</P>
+	      <P Name="ParallelExecutionInRapidAccelerator">on</P>
+	    </Object>
+	    <Object ObjectID="10" Version="1.13.0" ClassName="Simulink.DebuggingCC">
+	      <P Name="RTPrefix">error</P>
+	      <P Name="ConsistencyChecking">none</P>
+	      <P Name="ArrayBoundsChecking">none</P>
+	      <P Name="SignalInfNanChecking">none</P>
+	      <P Name="SignalRangeChecking">none</P>
+	      <P Name="ReadBeforeWriteMsg">UseLocalSettings</P>
+	      <P Name="WriteAfterWriteMsg">UseLocalSettings</P>
+	      <P Name="WriteAfterReadMsg">UseLocalSettings</P>
+	      <P Name="AlgebraicLoopMsg">warning</P>
+	      <P Name="ArtificialAlgebraicLoopMsg">warning</P>
+	      <P Name="SaveWithDisabledLinksMsg">warning</P>
+	      <P Name="SaveWithParameterizedLinksMsg">warning</P>
+	      <P Name="CheckSSInitialOutputMsg">on</P>
+	      <P Name="UnderspecifiedInitializationDetection">Classic</P>
+	      <P Name="MergeDetectMultiDrivingBlocksExec">none</P>
+	      <P Name="CheckExecutionContextPreStartOutputMsg">off</P>
+	      <P Name="CheckExecutionContextRuntimeOutputMsg">off</P>
+	      <P Name="SignalResolutionControl">UseLocalSettings</P>
+	      <P Name="BlockPriorityViolationMsg">warning</P>
+	      <P Name="MinStepSizeMsg">warning</P>
+	      <P Name="TimeAdjustmentMsg">none</P>
+	      <P Name="MaxConsecutiveZCsMsg">error</P>
+	      <P Name="MaskedZcDiagnostic">warning</P>
+	      <P Name="IgnoredZcDiagnostic">warning</P>
+	      <P Name="SolverPrmCheckMsg">warning</P>
+	      <P Name="InheritedTsInSrcMsg">warning</P>
+	      <P Name="DiscreteInheritContinuousMsg">warning</P>
+	      <P Name="MultiTaskDSMMsg">error</P>
+	      <P Name="MultiTaskCondExecSysMsg">error</P>
+	      <P Name="MultiTaskRateTransMsg">error</P>
+	      <P Name="SingleTaskRateTransMsg">none</P>
+	      <P Name="TasksWithSamePriorityMsg">warning</P>
+	      <P Name="SigSpecEnsureSampleTimeMsg">warning</P>
+	      <P Name="CheckMatrixSingularityMsg">none</P>
+	      <P Name="IntegerOverflowMsg">warning</P>
+	      <P Name="Int32ToFloatConvMsg">warning</P>
+	      <P Name="ParameterDowncastMsg">error</P>
+	      <P Name="ParameterOverflowMsg">error</P>
+	      <P Name="ParameterUnderflowMsg">none</P>
+	      <P Name="ParameterPrecisionLossMsg">warning</P>
+	      <P Name="ParameterTunabilityLossMsg">warning</P>
+	      <P Name="FixptConstUnderflowMsg">none</P>
+	      <P Name="FixptConstOverflowMsg">none</P>
+	      <P Name="FixptConstPrecisionLossMsg">none</P>
+	      <P Name="UnderSpecifiedDataTypeMsg">none</P>
+	      <P Name="UnnecessaryDatatypeConvMsg">none</P>
+	      <P Name="VectorMatrixConversionMsg">none</P>
+	      <P Name="InvalidFcnCallConnMsg">error</P>
+	      <P Name="FcnCallInpInsideContextMsg">EnableAllAsError</P>
+	      <P Name="SignalLabelMismatchMsg">none</P>
+	      <P Name="UnconnectedInputMsg">warning</P>
+	      <P Name="UnconnectedOutputMsg">warning</P>
+	      <P Name="UnconnectedLineMsg">warning</P>
+	      <P Name="SFcnCompatibilityMsg">none</P>
+	      <P Name="FrameProcessingCompatibilityMsg">warning</P>
+	      <P Name="UniqueDataStoreMsg">none</P>
+	      <P Name="BusObjectLabelMismatch">warning</P>
+	      <P Name="RootOutportRequireBusObject">warning</P>
+	      <P Name="AssertControl">UseLocalSettings</P>
+	      <P Name="EnableOverflowDetection">off</P>
+	      <P Name="ModelReferenceIOMsg">none</P>
+	      <P Name="ModelReferenceMultiInstanceNormalModeStructChecksumCheck">error</P>
+	      <P Name="ModelReferenceVersionMismatchMessage">none</P>
+	      <P Name="ModelReferenceIOMismatchMessage">none</P>
+	      <P Name="ModelReferenceCSMismatchMessage">none</P>
+	      <P Name="UnknownTsInhSupMsg">warning</P>
+	      <P Name="ModelReferenceDataLoggingMessage">warning</P>
+	      <P Name="ModelReferenceSymbolNameMessage">warning</P>
+	      <P Name="ModelReferenceExtraNoncontSigs">error</P>
+	      <P Name="StateNameClashWarn">warning</P>
+	      <P Name="SimStateInterfaceChecksumMismatchMsg">warning</P>
+	      <P Name="SimStateOlderReleaseMsg">error</P>
+	      <P Name="InitInArrayFormatMsg">warning</P>
+	      <P Name="StrictBusMsg">ErrorLevel1</P>
+	      <P Name="BusNameAdapt">WarnAndRepair</P>
+	      <P Name="NonBusSignalsTreatedAsBus">none</P>
+	      <P Name="LoggingUnavailableSignals">error</P>
+	      <P Name="BlockIODiagnostic">none</P>
+	      <P Name="SFUnusedDataAndEventsDiag">warning</P>
+	      <P Name="SFUnexpectedBacktrackingDiag">warning</P>
+	      <P Name="SFInvalidInputDataAccessInChartInitDiag">warning</P>
+	      <P Name="SFNoUnconditionalDefaultTransitionDiag">warning</P>
+	      <P Name="SFTransitionOutsideNaturalParentDiag">warning</P>
+	      <P Name="SFUnconditionalTransitionShadowingDiag">warning</P>
+	      <P Name="SFUndirectedBroadcastEventsDiag">warning</P>
+	      <P Name="SFTransitionActionBeforeConditionDiag">warning</P>
+	    </Object>
+	    <Object ObjectID="11" Version="1.13.0" ClassName="Simulink.HardwareCC">
+	      <P Name="ProdBitPerChar">8</P>
+	      <P Name="ProdBitPerShort">16</P>
+	      <P Name="ProdBitPerInt">32</P>
+	      <P Name="ProdBitPerLong">32</P>
+	      <P Name="ProdBitPerLongLong">64</P>
+	      <P Name="ProdBitPerFloat">32</P>
+	      <P Name="ProdBitPerDouble">64</P>
+	      <P Name="ProdBitPerPointer">32</P>
+	      <P Name="ProdLargestAtomicInteger">Char</P>
+	      <P Name="ProdLargestAtomicFloat">None</P>
+	      <P Name="ProdIntDivRoundTo">Undefined</P>
+	      <P Name="ProdEndianess">Unspecified</P>
+	      <P Name="ProdWordSize">32</P>
+	      <P Name="ProdShiftRightIntArith">on</P>
+	      <P Name="ProdLongLongMode">off</P>
+	      <P Name="ProdHWDeviceType">32-bit Generic</P>
+	      <P Name="TargetBitPerChar">8</P>
+	      <P Name="TargetBitPerShort">16</P>
+	      <P Name="TargetBitPerInt">32</P>
+	      <P Name="TargetBitPerLong">32</P>
+	      <P Name="TargetBitPerLongLong">64</P>
+	      <P Name="TargetBitPerFloat">32</P>
+	      <P Name="TargetBitPerDouble">64</P>
+	      <P Name="TargetBitPerPointer">32</P>
+	      <P Name="TargetLargestAtomicInteger">Char</P>
+	      <P Name="TargetLargestAtomicFloat">None</P>
+	      <P Name="TargetShiftRightIntArith">on</P>
+	      <P Name="TargetLongLongMode">off</P>
+	      <P Name="TargetIntDivRoundTo">Undefined</P>
+	      <P Name="TargetEndianess">Unspecified</P>
+	      <P Name="TargetWordSize">32</P>
+	      <P Name="TargetTypeEmulationWarnSuppressLevel">0</P>
+	      <P Name="TargetPreprocMaxBitsSint">32</P>
+	      <P Name="TargetPreprocMaxBitsUint">32</P>
+	      <P Name="TargetHWDeviceType">Specified</P>
+	      <P Name="TargetUnknown">off</P>
+	      <P Name="ProdEqTarget">on</P>
+	    </Object>
+	    <Object ObjectID="12" Version="1.13.0" ClassName="Simulink.ModelReferenceCC">
+	      <P Name="UpdateModelReferenceTargets">IfOutOfDateOrStructuralChange</P>
+	      <P Name="CheckModelReferenceTargetMessage">error</P>
+	      <P Name="EnableParallelModelReferenceBuilds">off</P>
+	      <P Name="ParallelModelReferenceErrorOnInvalidPool">on</P>
+	      <P Name="ParallelModelReferenceMATLABWorkerInit">None</P>
+	      <P Name="ModelReferenceNumInstancesAllowed">Multi</P>
+	      <P Name="PropagateVarSize">Infer from blocks in model</P>
+	      <P Name="ModelReferencePassRootInputsByReference">on</P>
+	      <P Name="ModelReferenceMinAlgLoopOccurrences">off</P>
+	      <P Name="PropagateSignalLabelsOutOfModel">off</P>
+	      <P Name="SupportModelReferenceSimTargetCustomCode">off</P>
+	    </Object>
+	    <Object ObjectID="13" Version="1.13.0" ClassName="Simulink.SFSimCC">
+	      <P Name="SFSimEnableDebug">on</P>
+	      <P Name="SFSimOverflowDetection">on</P>
+	      <P Name="SFSimEcho">on</P>
+	      <P Name="SimBlas">on</P>
+	      <P Name="SimCtrlC">on</P>
+	      <P Name="SimExtrinsic">on</P>
+	      <P Name="SimIntegrity">on</P>
+	      <P Name="SimUseLocalCustomCode">off</P>
+	      <P Name="SimParseCustomCode">on</P>
+	      <P Name="SimBuildMode">sf_incremental_build</P>
+	    </Object>
+	    <Object BackupClass="Simulink.RTWCC" ObjectID="14" Version="1.13.0" ClassName="Simulink.RTWCC">
+	      <Array PropName="DisabledProps" Type="Cell" Dimension="1*15">
+		<Cell Class="char">IncludeHyperlinkInReport</Cell>
+		<Cell Class="char">GenerateTraceInfo</Cell>
+		<Cell Class="char">GenerateTraceReport</Cell>
+		<Cell Class="char">GenerateTraceReportSl</Cell>
+		<Cell Class="char">GenerateTraceReportSf</Cell>
+		<Cell Class="char">GenerateTraceReportEml</Cell>
+		<Cell Class="char">PortableWordSizes</Cell>
+		<Cell Class="char">GenerateWebview</Cell>
+		<Cell Class="char">GenerateCodeMetricsReport</Cell>
+		<Cell Class="char">GenerateCodeReplacementReport</Cell>
+		<Cell Class="char">GenerateErtSFunction</Cell>
+		<Cell Class="char">CreateSILPILBlock</Cell>
+		<Cell Class="char">CodeExecutionProfiling</Cell>
+		<Cell Class="char">CodeProfilingSaveOptions</Cell>
+		<Cell Class="char">CodeProfilingInstrumentation</Cell>
+	      </Array>
+	      <P Name="SystemTargetFile">grt.tlc</P>
+	      <P Name="GenCodeOnly">off</P>
+	      <P Name="MakeCommand">make_rtw</P>
+	      <P Name="GenerateMakefile">on</P>
+	      <P Name="PackageGeneratedCodeAndArtifacts">off</P>
+	      <P Name="TemplateMakefile">grt_default_tmf</P>
+	      <P Name="GenerateReport">off</P>
+	      <P Name="SaveLog">off</P>
+	      <P Name="RTWVerbose">on</P>
+	      <P Name="RetainRTWFile">off</P>
+	      <P Name="ProfileTLC">off</P>
+	      <P Name="TLCDebug">off</P>
+	      <P Name="TLCCoverage">off</P>
+	      <P Name="TLCAssert">off</P>
+	      <P Name="ProcessScriptMode">Default</P>
+	      <P Name="ConfigurationMode">Optimized</P>
+	      <P Name="ConfigAtBuild">off</P>
+	      <P Name="RTWUseLocalCustomCode">off</P>
+	      <P Name="RTWUseSimCustomCode">off</P>
+	      <P Name="IncludeHyperlinkInReport">off</P>
+	      <P Name="LaunchReport">off</P>
+	      <P Name="PortableWordSizes">off</P>
+	      <P Name="GenerateErtSFunction">off</P>
+	      <P Name="CreateSILPILBlock">None</P>
+	      <P Name="CodeExecutionProfiling">off</P>
+	      <P Name="CodeExecutionProfileVariable">executionProfile</P>
+	      <P Name="CodeProfilingSaveOptions">SummaryOnly</P>
+	      <P Name="CodeProfilingInstrumentation">off</P>
+	      <P Name="SILDebugging">off</P>
+	      <P Name="TargetLang">C</P>
+	      <P Name="IncludeBusHierarchyInRTWFileBlockHierarchyMap">off</P>
+	      <P Name="IncludeERTFirstTime">off</P>
+	      <P Name="GenerateTraceInfo">off</P>
+	      <P Name="GenerateTraceReport">off</P>
+	      <P Name="GenerateTraceReportSl">off</P>
+	      <P Name="GenerateTraceReportSf">off</P>
+	      <P Name="GenerateTraceReportEml">off</P>
+	      <P Name="GenerateCodeInfo">off</P>
+	      <P Name="GenerateWebview">off</P>
+	      <P Name="GenerateCodeMetricsReport">off</P>
+	      <P Name="GenerateCodeReplacementReport">off</P>
+	      <P Name="RTWCompilerOptimization">Off</P>
+	      <P Name="CheckMdlBeforeBuild">Off</P>
+	      <P Name="CustomRebuildMode">OnUpdate</P>
+	      <Array PropName="Components" Type="Handle" Dimension="1*2">
+		<Object ObjectID="15" Version="1.13.0" ClassName="Simulink.CodeAppCC">
+		  <Array PropName="DisabledProps" Type="Cell" Dimension="1*22">
+		    <Cell Class="char">IgnoreCustomStorageClasses</Cell>
+		    <Cell Class="char">IgnoreTestpoints</Cell>
+		    <Cell Class="char">InsertBlockDesc</Cell>
+		    <Cell Class="char">InsertPolySpaceComments</Cell>
+		    <Cell Class="char">SFDataObjDesc</Cell>
+		    <Cell Class="char">MATLABFcnDesc</Cell>
+		    <Cell Class="char">SimulinkDataObjDesc</Cell>
+		    <Cell Class="char">DefineNamingRule</Cell>
+		    <Cell Class="char">SignalNamingRule</Cell>
+		    <Cell Class="char">ParamNamingRule</Cell>
+		    <Cell Class="char">InternalIdentifier</Cell>
+		    <Cell Class="char">InlinedPrmAccess</Cell>
+		    <Cell Class="char">CustomSymbolStr</Cell>
+		    <Cell Class="char">CustomSymbolStrGlobalVar</Cell>
+		    <Cell Class="char">CustomSymbolStrType</Cell>
+		    <Cell Class="char">CustomSymbolStrField</Cell>
+		    <Cell Class="char">CustomSymbolStrFcn</Cell>
+		    <Cell Class="char">CustomSymbolStrFcnArg</Cell>
+		    <Cell Class="char">CustomSymbolStrBlkIO</Cell>
+		    <Cell Class="char">CustomSymbolStrTmpVar</Cell>
+		    <Cell Class="char">CustomSymbolStrMacro</Cell>
+		    <Cell Class="char">ReqsInCode</Cell>
+		  </Array>
+		  <P Name="ForceParamTrailComments">off</P>
+		  <P Name="GenerateComments">on</P>
+		  <P Name="IgnoreCustomStorageClasses">on</P>
+		  <P Name="IgnoreTestpoints">off</P>
+		  <P Name="IncHierarchyInIds">off</P>
+		  <P Name="MaxIdLength">31</P>
+		  <P Name="PreserveName">off</P>
+		  <P Name="PreserveNameWithParent">off</P>
+		  <P Name="ShowEliminatedStatement">off</P>
+		  <P Name="OperatorAnnotations">off</P>
+		  <P Name="IncAutoGenComments">off</P>
+		  <P Name="SimulinkDataObjDesc">off</P>
+		  <P Name="SFDataObjDesc">off</P>
+		  <P Name="MATLABFcnDesc">off</P>
+		  <P Name="IncDataTypeInIds">off</P>
+		  <P Name="MangleLength">1</P>
+		  <P Name="CustomSymbolStrGlobalVar">$R$N$M</P>
+		  <P Name="CustomSymbolStrType">$N$R$M_T</P>
+		  <P Name="CustomSymbolStrField">$N$M</P>
+		  <P Name="CustomSymbolStrFcn">$R$N$M$F</P>
+		  <P Name="CustomSymbolStrFcnArg">rt$I$N$M</P>
+		  <P Name="CustomSymbolStrBlkIO">rtb_$N$M</P>
+		  <P Name="CustomSymbolStrTmpVar">$N$M</P>
+		  <P Name="CustomSymbolStrMacro">$R$N$M</P>
+		  <P Name="DefineNamingRule">None</P>
+		  <P Name="ParamNamingRule">None</P>
+		  <P Name="SignalNamingRule">None</P>
+		  <P Name="InsertBlockDesc">off</P>
+		  <P Name="InsertPolySpaceComments">off</P>
+		  <P Name="SimulinkBlockComments">on</P>
+		  <P Name="MATLABSourceComments">off</P>
+		  <P Name="EnableCustomComments">off</P>
+		  <P Name="InternalIdentifier">Shortened</P>
+		  <P Name="InlinedPrmAccess">Literals</P>
+		  <P Name="ReqsInCode">off</P>
+		  <P Name="UseSimReservedNames">off</P>
+		</Object>
+		<Object BackupClass="Simulink.TargetCC" ObjectID="16" Version="1.13.0" ClassName="Simulink.GRTTargetCC">
+		  <Array PropName="DisabledProps" Type="Cell" Dimension="1*15">
+		    <Cell Class="char">GeneratePreprocessorConditionals</Cell>
+		    <Cell Class="char">IncludeMdlTerminateFcn</Cell>
+		    <Cell Class="char">CombineOutputUpdateFcns</Cell>
+		    <Cell Class="char">SuppressErrorStatus</Cell>
+		    <Cell Class="char">ERTCustomFileBanners</Cell>
+		    <Cell Class="char">GenerateSampleERTMain</Cell>
+		    <Cell Class="char">GenerateTestInterfaces</Cell>
+		    <Cell Class="char">ModelStepFunctionPrototypeControlCompliant</Cell>
+		    <Cell Class="char">CPPClassGenCompliant</Cell>
+		    <Cell Class="char">SupportNonInlinedSFcns</Cell>
+		    <Cell Class="char">PurelyIntegerCode</Cell>
+		    <Cell Class="char">SupportComplex</Cell>
+		    <Cell Class="char">SupportAbsoluteTime</Cell>
+		    <Cell Class="char">SupportContinuousTime</Cell>
+		    <Cell Class="char">GenerateAllocFcn</Cell>
+		  </Array>
+		  <P Name="TargetFcnLib">ansi_tfl_table_tmw.mat</P>
+		  <P Name="TargetLibSuffix"></P>
+		  <P Name="TargetPreCompLibLocation"></P>
+		  <P Name="CodeReplacementLibrary">ANSI_C</P>
+		  <P Name="UtilityFuncGeneration">Auto</P>
+		  <P Name="ERTMultiwordTypeDef">System defined</P>
+		  <P Name="ERTMultiwordLength">256</P>
+		  <P Name="MultiwordLength">2048</P>
+		  <P Name="GenerateFullHeader">on</P>
+		  <P Name="GenerateSampleERTMain">off</P>
+		  <P Name="GenerateTestInterfaces">off</P>
+		  <P Name="IsPILTarget">off</P>
+		  <P Name="ModelReferenceCompliant">on</P>
+		  <P Name="ParMdlRefBuildCompliant">on</P>
+		  <P Name="CompOptLevelCompliant">on</P>
+		  <P Name="ConcurrentExecutionCompliant">on</P>
+		  <P Name="IncludeMdlTerminateFcn">on</P>
+		  <P Name="GeneratePreprocessorConditionals">Disable all</P>
+		  <P Name="CombineOutputUpdateFcns">on</P>
+		  <P Name="CombineSignalStateStructs">off</P>
+		  <P Name="SuppressErrorStatus">off</P>
+		  <P Name="ERTFirstTimeCompliant">off</P>
+		  <P Name="IncludeFileDelimiter">Auto</P>
+		  <P Name="ERTCustomFileBanners">off</P>
+		  <P Name="SupportAbsoluteTime">on</P>
+		  <P Name="LogVarNameModifier">rt_</P>
+		  <P Name="MatFileLogging">on</P>
+		  <P Name="MultiInstanceERTCode">off</P>
+		  <P Name="SupportNonFinite">on</P>
+		  <P Name="SupportComplex">on</P>
+		  <P Name="PurelyIntegerCode">off</P>
+		  <P Name="SupportContinuousTime">on</P>
+		  <P Name="SupportNonInlinedSFcns">on</P>
+		  <P Name="SupportVariableSizeSignals">off</P>
+		  <P Name="EnableShiftOperators">on</P>
+		  <P Name="ParenthesesLevel">Nominal</P>
+		  <P Name="MATLABClassNameForMDSCustomization">Simulink.SoftwareTarget.GRTCustomization</P>
+		  <P Name="ModelStepFunctionPrototypeControlCompliant">off</P>
+		  <P Name="CPPClassGenCompliant">off</P>
+		  <P Name="AutosarCompliant">off</P>
+		  <P Name="GRTInterface">off</P>
+		  <P Name="GenerateAllocFcn">off</P>
+		  <P Name="UseMalloc">off</P>
+		  <P Name="ExtMode">off</P>
+		  <P Name="ExtModeStaticAlloc">off</P>
+		  <P Name="ExtModeTesting">off</P>
+		  <P Name="ExtModeStaticAllocSize">1000000</P>
+		  <P Name="ExtModeTransport">0</P>
+		  <P Name="ExtModeMexFile">ext_comm</P>
+		  <P Name="ExtModeIntrfLevel">Level1</P>
+		  <P Name="RTWCAPISignals">off</P>
+		  <P Name="RTWCAPIParams">off</P>
+		  <P Name="RTWCAPIStates">off</P>
+		  <P Name="RTWCAPIRootIO">off</P>
+		  <P Name="GenerateASAP2">off</P>
+		</Object>
+	      </Array>
+	    </Object>
+	  </Array>
+	  <P Name="Name">Configuration</P>
+	  <P Name="CurrentDlgPage">Solver</P>
+	  <P Name="ConfigPrmDlgPosition"> [ 280, 135, 1160, 765 ] </P>
+	</Object>
+      </Array>
+    </ConfigurationSet>
+    <ConcurrentExecutionSettings>
+      <P Name="ExplicitPartitioning">off</P>
+    </ConcurrentExecutionSettings>
+    <SystemDefaults>
+      <P Name="PaperOrientation">landscape</P>
+      <P Name="PaperPositionMode">auto</P>
+      <P Name="PaperType">usletter</P>
+      <P Name="PaperUnits">inches</P>
+      <P Name="TiledPaperMargins">[0.500000, 0.500000, 0.500000, 0.500000]</P>
+      <P Name="TiledPageScale">1</P>
+      <P Name="ShowPageBoundaries">off</P>
+      <P Name="ModelBrowserVisibility">on</P>
+      <P Name="ModelBrowserWidth">200</P>
+      <P Name="ScreenColor">white</P>
+    </SystemDefaults>
+    <BlockDefaults>
+      <P Name="ForegroundColor">black</P>
+      <P Name="BackgroundColor">white</P>
+      <P Name="DropShadow">off</P>
+      <P Name="NamePlacement">normal</P>
+      <P Name="FontName">Helvetica</P>
+      <P Name="FontSize">10</P>
+      <P Name="FontWeight">normal</P>
+      <P Name="FontAngle">normal</P>
+      <P Name="ShowName">on</P>
+      <P Name="BlockRotation">0</P>
+      <P Name="BlockMirror">off</P>
+    </BlockDefaults>
+    <AnnotationDefaults>
+      <P Name="HorizontalAlignment">center</P>
+      <P Name="VerticalAlignment">middle</P>
+      <P Name="ForegroundColor">black</P>
+      <P Name="BackgroundColor">white</P>
+      <P Name="DropShadow">off</P>
+      <P Name="FontName">Helvetica</P>
+      <P Name="FontSize">10</P>
+      <P Name="FontWeight">normal</P>
+      <P Name="FontAngle">normal</P>
+      <P Name="UseDisplayTextAsClickCallback">off</P>
+    </AnnotationDefaults>
+    <LineDefaults>
+      <P Name="FontName">Helvetica</P>
+      <P Name="FontSize">9</P>
+      <P Name="FontWeight">normal</P>
+      <P Name="FontAngle">normal</P>
+    </LineDefaults>
+    <MaskDefaults>
+      <P Name="SelfModifiable">off</P>
+      <P Name="IconFrame">on</P>
+      <P Name="IconOpaque">on</P>
+      <P Name="RunInitForIconRedraw">off</P>
+      <P Name="IconRotate">none</P>
+      <P Name="PortRotate">default</P>
+      <P Name="IconUnits">autoscale</P>
+    </MaskDefaults>
+    <MaskParameterDefaults>
+      <P Name="Evaluate">on</P>
+      <P Name="Tunable">on</P>
+      <P Name="NeverSave">off</P>
+      <P Name="Internal">off</P>
+      <P Name="ReadOnly">off</P>
+      <P Name="Enabled">on</P>
+      <P Name="Visible">on</P>
+      <P Name="ToolTip">on</P>
+    </MaskParameterDefaults>
+    <BlockParameterDefaults>
+      <Block BlockType="S-Function">
+	<P Name="FunctionName">system</P>
+	<P Name="SFunctionModules">&apos;&apos;</P>
+	<P Name="PortCounts">[]</P>
+	<P Name="SFunctionDeploymentMode">off</P>
+      </Block>
+    </BlockParameterDefaults>
+    <System>
+      <P Name="Location">[-1334, 173, -71, 1028]</P>
+      <P Name="Open">on</P>
+      <P Name="ZoomFactor">100</P>
+      <P Name="ReportName">simulink-default.rpt</P>
+      <P Name="SIDHighWatermark">352</P>
+      <Block BlockType="S-Function" Name="arrobot_getbatteryvoltage_sfn" SID="337">
+	<P Name="Description">Mobile robot battery voltage</P>
+	<P Name="Ports">[0, 1]</P>
+	<P Name="Position">[10, 1605, 160, 1675]</P>
+	<P Name="ZOrder">337</P>
+	<P Name="AttributesFormatString">Mobile robot battery voltage</P>
+	<P Name="FunctionName">arrobot_getbatteryvoltage_sfn</P>
+	<P Name="EnableBusSupport">off</P>
+	<Object PropName="MaskObject" ObjectID="17" ClassName="Simulink.Mask">
+	  <P Name="Type" Class="char">Legacy Function</P>
+	  <P Name="Description" Class="char">This block allows you to call the legacy functions specified by the following Legacy Code Tool definition:
+def.SFunctionName = &apos;arrobot_getbatteryvoltage_sfn&apos;;
+def.OutputFcnSpec = &apos;double y1 = arrobot_getbatteryvoltage()&apos;;
+def.HeaderFiles = {&apos;ariac.h&apos;};
+def.HostLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.TargetLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.IncPaths = {&apos;../include&apos;, &apos;.&apos;};
+</P>
+	  <P Name="Help" Class="char">&lt;p&gt;This block was generated automatically by the Legacy Code Tool. For detailed help on this tool, call&lt;a href=&quot;matlab:legacy_code(&apos;help&apos;)&quot;&gt; legacy_code(&apos;help&apos;)&lt;/a&gt;.&lt;/p&gt;</P>
+	  <P Name="SelfModifiable" Class="char">on</P>
+	  <P Name="Display" Class="char">fprintf(&apos;%s&apos;,&apos;double y1 = arrobot_getbatteryvoltage()&apos;);</P>
+	  <P Name="IconRotate" Class="char">port</P>
+	  <P Name="IconUnits" Class="char">normalized</P>
+	  <Array PropName="Parameters" Type="Simulink.MaskParameter" Dimension="1*2">
+	    <Object ObjectID="18">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">SFunctionSpec</P>
+	      <P Name="Prompt" Class="char">SFunctionSpec</P>
+	      <P Name="Value" Class="char">double y1 = arrobot_getbatteryvoltage()</P>
+	      <P Name="Evaluate" Class="char">off</P>
+	      <P Name="Tunable" Class="char">off</P>
+	      <P Name="Visible" Class="char">off</P>
+	    </Object>
+	    <Object ObjectID="19">
+	      <P Name="Type" Class="char">checkbox</P>
+	      <P Name="Name" Class="char">ShowSpec</P>
+	      <P Name="Prompt" Class="char">Display function specification</P>
+	      <P Name="Value" Class="char">on</P>
+	      <P Name="Callback" Class="char">if strcmp(get_param(gcbh, &apos;ShowSpec&apos;), &apos;on&apos;)
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;SFunctionSpec&apos;)));
+else
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;FunctionName&apos;)));
+end</P>
+	    </Object>
+	  </Array>
+	</Object>
+      </Block>
+      <Block BlockType="S-Function" Name="arrobot_getdigin_sfn" SID="351">
+	<P Name="Description">Get current state of digital inputs (Pioneer only)</P>
+	<P Name="Ports">[0, 1]</P>
+	<P Name="Position">[10, 3005, 160, 3075]</P>
+	<P Name="ZOrder">351</P>
+	<P Name="AttributesFormatString">Get current state of digital inputs (Pioneer only)</P>
+	<P Name="FunctionName">arrobot_getdigin_sfn</P>
+	<P Name="EnableBusSupport">off</P>
+	<Object PropName="MaskObject" ObjectID="20" ClassName="Simulink.Mask">
+	  <P Name="Type" Class="char">Legacy Function</P>
+	  <P Name="Description" Class="char">This block allows you to call the legacy functions specified by the following Legacy Code Tool definition:
+def.SFunctionName = &apos;arrobot_getdigin_sfn&apos;;
+def.OutputFcnSpec = &apos;int8 y1 = arrobot_getdigin()&apos;;
+def.HeaderFiles = {&apos;ariac.h&apos;};
+def.HostLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.TargetLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.IncPaths = {&apos;../include&apos;, &apos;.&apos;};
+</P>
+	  <P Name="Help" Class="char">&lt;p&gt;This block was generated automatically by the Legacy Code Tool. For detailed help on this tool, call&lt;a href=&quot;matlab:legacy_code(&apos;help&apos;)&quot;&gt; legacy_code(&apos;help&apos;)&lt;/a&gt;.&lt;/p&gt;</P>
+	  <P Name="SelfModifiable" Class="char">on</P>
+	  <P Name="Display" Class="char">fprintf(&apos;%s&apos;,&apos;int8 y1 = arrobot_getdigin()&apos;);</P>
+	  <P Name="IconRotate" Class="char">port</P>
+	  <P Name="IconUnits" Class="char">normalized</P>
+	  <Array PropName="Parameters" Type="Simulink.MaskParameter" Dimension="1*2">
+	    <Object ObjectID="21">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">SFunctionSpec</P>
+	      <P Name="Prompt" Class="char">SFunctionSpec</P>
+	      <P Name="Value" Class="char">int8 y1 = arrobot_getdigin()</P>
+	      <P Name="Evaluate" Class="char">off</P>
+	      <P Name="Tunable" Class="char">off</P>
+	      <P Name="Visible" Class="char">off</P>
+	    </Object>
+	    <Object ObjectID="22">
+	      <P Name="Type" Class="char">checkbox</P>
+	      <P Name="Name" Class="char">ShowSpec</P>
+	      <P Name="Prompt" Class="char">Display function specification</P>
+	      <P Name="Value" Class="char">on</P>
+	      <P Name="Callback" Class="char">if strcmp(get_param(gcbh, &apos;ShowSpec&apos;), &apos;on&apos;)
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;SFunctionSpec&apos;)));
+else
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;FunctionName&apos;)));
+end</P>
+	    </Object>
+	  </Array>
+	</Object>
+      </Block>
+      <Block BlockType="S-Function" Name="arrobot_getfrontbumper_sfn" SID="349">
+	<P Name="Description">Get range reading from one front bumper (0-indexed) of mobile robot</P>
+	<P Name="Ports">[0, 1]</P>
+	<P Name="Position">[10, 2805, 160, 2875]</P>
+	<P Name="ZOrder">349</P>
+	<P Name="AttributesFormatString">Get range reading from one front bumper (0-indexed) of mobile robot</P>
+	<P Name="FunctionName">arrobot_getfrontbumper_sfn</P>
+	<P Name="Parameters">SParameter1</P>
+	<P Name="EnableBusSupport">off</P>
+	<Object PropName="MaskObject" ObjectID="23" ClassName="Simulink.Mask">
+	  <P Name="Type" Class="char">Legacy Function</P>
+	  <P Name="Description" Class="char">This block allows you to call the legacy functions specified by the following Legacy Code Tool definition:
+def.SFunctionName = &apos;arrobot_getfrontbumper_sfn&apos;;
+def.OutputFcnSpec = &apos;int32 y1 = arrobot_get_front_bumper(int32 p1)&apos;;
+def.HeaderFiles = {&apos;ariac.h&apos;};
+def.HostLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.TargetLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.IncPaths = {&apos;../include&apos;, &apos;.&apos;};
+</P>
+	  <P Name="Help" Class="char">&lt;p&gt;This block was generated automatically by the Legacy Code Tool. For detailed help on this tool, call&lt;a href=&quot;matlab:legacy_code(&apos;help&apos;)&quot;&gt; legacy_code(&apos;help&apos;)&lt;/a&gt;.&lt;/p&gt;</P>
+	  <P Name="SelfModifiable" Class="char">on</P>
+	  <P Name="Display" Class="char">fprintf(&apos;%s&apos;,&apos;int32 y1 = arrobot_get_front_bumper(int32 p1)&apos;);</P>
+	  <P Name="IconRotate" Class="char">port</P>
+	  <P Name="IconUnits" Class="char">normalized</P>
+	  <Array PropName="Parameters" Type="Simulink.MaskParameter" Dimension="1*3">
+	    <Object ObjectID="24">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">SFunctionSpec</P>
+	      <P Name="Prompt" Class="char">SFunctionSpec</P>
+	      <P Name="Value" Class="char">int32 y1 = arrobot_get_front_bumper(int32 p1)</P>
+	      <P Name="Evaluate" Class="char">off</P>
+	      <P Name="Tunable" Class="char">off</P>
+	      <P Name="Visible" Class="char">off</P>
+	    </Object>
+	    <Object ObjectID="25">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">SParameter1</P>
+	      <P Name="Prompt" Class="char">P1:</P>
+	      <P Name="Value" Class="char">ones([1 1 ])</P>
+	    </Object>
+	    <Object ObjectID="26">
+	      <P Name="Type" Class="char">checkbox</P>
+	      <P Name="Name" Class="char">ShowSpec</P>
+	      <P Name="Prompt" Class="char">Display function specification</P>
+	      <P Name="Value" Class="char">on</P>
+	      <P Name="Callback" Class="char">if strcmp(get_param(gcbh, &apos;ShowSpec&apos;), &apos;on&apos;)
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;SFunctionSpec&apos;)));
+else
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;FunctionName&apos;)));
+end</P>
+	    </Object>
+	  </Array>
+	</Object>
+      </Block>
+      <Block BlockType="S-Function" Name="arrobot_getlatvel_sfn" SID="333">
+	<P Name="Description">Current lateral velocity of mobile robot (Seekur only) (mm/sec)</P>
+	<P Name="Ports">[0, 1]</P>
+	<P Name="Position">[10, 1205, 160, 1275]</P>
+	<P Name="ZOrder">333</P>
+	<P Name="AttributesFormatString">Current lateral velocity of mobile robot (Seekur only) (mm/sec)</P>
+	<P Name="FunctionName">arrobot_getlatvel_sfn</P>
+	<P Name="EnableBusSupport">off</P>
+	<Object PropName="MaskObject" ObjectID="27" ClassName="Simulink.Mask">
+	  <P Name="Type" Class="char">Legacy Function</P>
+	  <P Name="Description" Class="char">This block allows you to call the legacy functions specified by the following Legacy Code Tool definition:
+def.SFunctionName = &apos;arrobot_getlatvel_sfn&apos;;
+def.OutputFcnSpec = &apos;double y1 = arrobot_getlatvel()&apos;;
+def.HeaderFiles = {&apos;ariac.h&apos;};
+def.HostLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.TargetLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.IncPaths = {&apos;../include&apos;, &apos;.&apos;};
+</P>
+	  <P Name="Help" Class="char">&lt;p&gt;This block was generated automatically by the Legacy Code Tool. For detailed help on this tool, call&lt;a href=&quot;matlab:legacy_code(&apos;help&apos;)&quot;&gt; legacy_code(&apos;help&apos;)&lt;/a&gt;.&lt;/p&gt;</P>
+	  <P Name="SelfModifiable" Class="char">on</P>
+	  <P Name="Display" Class="char">fprintf(&apos;%s&apos;,&apos;double y1 = arrobot_getlatvel()&apos;);</P>
+	  <P Name="IconRotate" Class="char">port</P>
+	  <P Name="IconUnits" Class="char">normalized</P>
+	  <Array PropName="Parameters" Type="Simulink.MaskParameter" Dimension="1*2">
+	    <Object ObjectID="28">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">SFunctionSpec</P>
+	      <P Name="Prompt" Class="char">SFunctionSpec</P>
+	      <P Name="Value" Class="char">double y1 = arrobot_getlatvel()</P>
+	      <P Name="Evaluate" Class="char">off</P>
+	      <P Name="Tunable" Class="char">off</P>
+	      <P Name="Visible" Class="char">off</P>
+	    </Object>
+	    <Object ObjectID="29">
+	      <P Name="Type" Class="char">checkbox</P>
+	      <P Name="Name" Class="char">ShowSpec</P>
+	      <P Name="Prompt" Class="char">Display function specification</P>
+	      <P Name="Value" Class="char">on</P>
+	      <P Name="Callback" Class="char">if strcmp(get_param(gcbh, &apos;ShowSpec&apos;), &apos;on&apos;)
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;SFunctionSpec&apos;)));
+else
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;FunctionName&apos;)));
+end</P>
+	    </Object>
+	  </Array>
+	</Object>
+      </Block>
+      <Block BlockType="S-Function" Name="arrobot_getnumfrontbumpers_sfn" SID="347">
+	<P Name="Description">Number of front bumpers on mobile robot</P>
+	<P Name="Ports">[0, 1]</P>
+	<P Name="Position">[10, 2605, 160, 2675]</P>
+	<P Name="ZOrder">347</P>
+	<P Name="AttributesFormatString">Number of front bumpers on mobile robot</P>
+	<P Name="FunctionName">arrobot_getnumfrontbumpers_sfn</P>
+	<P Name="EnableBusSupport">off</P>
+	<Object PropName="MaskObject" ObjectID="30" ClassName="Simulink.Mask">
+	  <P Name="Type" Class="char">Legacy Function</P>
+	  <P Name="Description" Class="char">This block allows you to call the legacy functions specified by the following Legacy Code Tool definition:
+def.SFunctionName = &apos;arrobot_getnumfrontbumpers_sfn&apos;;
+def.OutputFcnSpec = &apos;int32 y1 = arrobot_num_front_bumpers()&apos;;
+def.HeaderFiles = {&apos;ariac.h&apos;};
+def.HostLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.TargetLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.IncPaths = {&apos;../include&apos;, &apos;.&apos;};
+</P>
+	  <P Name="Help" Class="char">&lt;p&gt;This block was generated automatically by the Legacy Code Tool. For detailed help on this tool, call&lt;a href=&quot;matlab:legacy_code(&apos;help&apos;)&quot;&gt; legacy_code(&apos;help&apos;)&lt;/a&gt;.&lt;/p&gt;</P>
+	  <P Name="SelfModifiable" Class="char">on</P>
+	  <P Name="Display" Class="char">fprintf(&apos;%s&apos;,&apos;int32 y1 = arrobot_num_front_bumpers()&apos;);</P>
+	  <P Name="IconRotate" Class="char">port</P>
+	  <P Name="IconUnits" Class="char">normalized</P>
+	  <Array PropName="Parameters" Type="Simulink.MaskParameter" Dimension="1*2">
+	    <Object ObjectID="31">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">SFunctionSpec</P>
+	      <P Name="Prompt" Class="char">SFunctionSpec</P>
+	      <P Name="Value" Class="char">int32 y1 = arrobot_num_front_bumpers()</P>
+	      <P Name="Evaluate" Class="char">off</P>
+	      <P Name="Tunable" Class="char">off</P>
+	      <P Name="Visible" Class="char">off</P>
+	    </Object>
+	    <Object ObjectID="32">
+	      <P Name="Type" Class="char">checkbox</P>
+	      <P Name="Name" Class="char">ShowSpec</P>
+	      <P Name="Prompt" Class="char">Display function specification</P>
+	      <P Name="Value" Class="char">on</P>
+	      <P Name="Callback" Class="char">if strcmp(get_param(gcbh, &apos;ShowSpec&apos;), &apos;on&apos;)
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;SFunctionSpec&apos;)));
+else
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;FunctionName&apos;)));
+end</P>
+	    </Object>
+	  </Array>
+	</Object>
+      </Block>
+      <Block BlockType="S-Function" Name="arrobot_getnumrearbumpers_sfn" SID="348">
+	<P Name="Description">Number of rear bumpers on mobile robot</P>
+	<P Name="Ports">[0, 1]</P>
+	<P Name="Position">[10, 2705, 160, 2775]</P>
+	<P Name="ZOrder">348</P>
+	<P Name="AttributesFormatString">Number of rear bumpers on mobile robot</P>
+	<P Name="FunctionName">arrobot_getnumrearbumpers_sfn</P>
+	<P Name="EnableBusSupport">off</P>
+	<Object PropName="MaskObject" ObjectID="33" ClassName="Simulink.Mask">
+	  <P Name="Type" Class="char">Legacy Function</P>
+	  <P Name="Description" Class="char">This block allows you to call the legacy functions specified by the following Legacy Code Tool definition:
+def.SFunctionName = &apos;arrobot_getnumrearbumpers_sfn&apos;;
+def.OutputFcnSpec = &apos;int32 y1 = arrobot_num_rear_bumpers()&apos;;
+def.HeaderFiles = {&apos;ariac.h&apos;};
+def.HostLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.TargetLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.IncPaths = {&apos;../include&apos;, &apos;.&apos;};
+</P>
+	  <P Name="Help" Class="char">&lt;p&gt;This block was generated automatically by the Legacy Code Tool. For detailed help on this tool, call&lt;a href=&quot;matlab:legacy_code(&apos;help&apos;)&quot;&gt; legacy_code(&apos;help&apos;)&lt;/a&gt;.&lt;/p&gt;</P>
+	  <P Name="SelfModifiable" Class="char">on</P>
+	  <P Name="Display" Class="char">fprintf(&apos;%s&apos;,&apos;int32 y1 = arrobot_num_rear_bumpers()&apos;);</P>
+	  <P Name="IconRotate" Class="char">port</P>
+	  <P Name="IconUnits" Class="char">normalized</P>
+	  <Array PropName="Parameters" Type="Simulink.MaskParameter" Dimension="1*2">
+	    <Object ObjectID="34">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">SFunctionSpec</P>
+	      <P Name="Prompt" Class="char">SFunctionSpec</P>
+	      <P Name="Value" Class="char">int32 y1 = arrobot_num_rear_bumpers()</P>
+	      <P Name="Evaluate" Class="char">off</P>
+	      <P Name="Tunable" Class="char">off</P>
+	      <P Name="Visible" Class="char">off</P>
+	    </Object>
+	    <Object ObjectID="35">
+	      <P Name="Type" Class="char">checkbox</P>
+	      <P Name="Name" Class="char">ShowSpec</P>
+	      <P Name="Prompt" Class="char">Display function specification</P>
+	      <P Name="Value" Class="char">on</P>
+	      <P Name="Callback" Class="char">if strcmp(get_param(gcbh, &apos;ShowSpec&apos;), &apos;on&apos;)
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;SFunctionSpec&apos;)));
+else
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;FunctionName&apos;)));
+end</P>
+	    </Object>
+	  </Array>
+	</Object>
+      </Block>
+      <Block BlockType="S-Function" Name="arrobot_getnumsonar_sfn" SID="341">
+	<P Name="Description">Number of sonar sensors on mobile robot</P>
+	<P Name="Ports">[0, 1]</P>
+	<P Name="Position">[10, 2005, 160, 2075]</P>
+	<P Name="ZOrder">341</P>
+	<P Name="AttributesFormatString">Number of sonar sensors on mobile robot</P>
+	<P Name="FunctionName">arrobot_getnumsonar_sfn</P>
+	<P Name="EnableBusSupport">off</P>
+	<Object PropName="MaskObject" ObjectID="36" ClassName="Simulink.Mask">
+	  <P Name="Type" Class="char">Legacy Function</P>
+	  <P Name="Description" Class="char">This block allows you to call the legacy functions specified by the following Legacy Code Tool definition:
+def.SFunctionName = &apos;arrobot_getnumsonar_sfn&apos;;
+def.OutputFcnSpec = &apos;int32 y1 = arrobot_getnumsonar()&apos;;
+def.HeaderFiles = {&apos;ariac.h&apos;};
+def.HostLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.TargetLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.IncPaths = {&apos;../include&apos;, &apos;.&apos;};
+</P>
+	  <P Name="Help" Class="char">&lt;p&gt;This block was generated automatically by the Legacy Code Tool. For detailed help on this tool, call&lt;a href=&quot;matlab:legacy_code(&apos;help&apos;)&quot;&gt; legacy_code(&apos;help&apos;)&lt;/a&gt;.&lt;/p&gt;</P>
+	  <P Name="SelfModifiable" Class="char">on</P>
+	  <P Name="Display" Class="char">fprintf(&apos;%s&apos;,&apos;int32 y1 = arrobot_getnumsonar()&apos;);</P>
+	  <P Name="IconRotate" Class="char">port</P>
+	  <P Name="IconUnits" Class="char">normalized</P>
+	  <Array PropName="Parameters" Type="Simulink.MaskParameter" Dimension="1*2">
+	    <Object ObjectID="37">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">SFunctionSpec</P>
+	      <P Name="Prompt" Class="char">SFunctionSpec</P>
+	      <P Name="Value" Class="char">int32 y1 = arrobot_getnumsonar()</P>
+	      <P Name="Evaluate" Class="char">off</P>
+	      <P Name="Tunable" Class="char">off</P>
+	      <P Name="Visible" Class="char">off</P>
+	    </Object>
+	    <Object ObjectID="38">
+	      <P Name="Type" Class="char">checkbox</P>
+	      <P Name="Name" Class="char">ShowSpec</P>
+	      <P Name="Prompt" Class="char">Display function specification</P>
+	      <P Name="Value" Class="char">on</P>
+	      <P Name="Callback" Class="char">if strcmp(get_param(gcbh, &apos;ShowSpec&apos;), &apos;on&apos;)
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;SFunctionSpec&apos;)));
+else
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;FunctionName&apos;)));
+end</P>
+	    </Object>
+	  </Array>
+	</Object>
+      </Block>
+      <Block BlockType="S-Function" Name="arrobot_getrearbumper_sfn" SID="350">
+	<P Name="Description">Get range reading from one front bumper (0-indexed) of mobile robot</P>
+	<P Name="Ports">[0, 1]</P>
+	<P Name="Position">[10, 2905, 160, 2975]</P>
+	<P Name="ZOrder">350</P>
+	<P Name="AttributesFormatString">Get range reading from one front bumper (0-indexed) of mobile robot</P>
+	<P Name="FunctionName">arrobot_getrearbumper_sfn</P>
+	<P Name="Parameters">SParameter1</P>
+	<P Name="EnableBusSupport">off</P>
+	<Object PropName="MaskObject" ObjectID="39" ClassName="Simulink.Mask">
+	  <P Name="Type" Class="char">Legacy Function</P>
+	  <P Name="Description" Class="char">This block allows you to call the legacy functions specified by the following Legacy Code Tool definition:
+def.SFunctionName = &apos;arrobot_getrearbumper_sfn&apos;;
+def.OutputFcnSpec = &apos;int32 y1 = arrobot_get_rear_bumper(int32 p1)&apos;;
+def.HeaderFiles = {&apos;ariac.h&apos;};
+def.HostLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.TargetLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.IncPaths = {&apos;../include&apos;, &apos;.&apos;};
+</P>
+	  <P Name="Help" Class="char">&lt;p&gt;This block was generated automatically by the Legacy Code Tool. For detailed help on this tool, call&lt;a href=&quot;matlab:legacy_code(&apos;help&apos;)&quot;&gt; legacy_code(&apos;help&apos;)&lt;/a&gt;.&lt;/p&gt;</P>
+	  <P Name="SelfModifiable" Class="char">on</P>
+	  <P Name="Display" Class="char">fprintf(&apos;%s&apos;,&apos;int32 y1 = arrobot_get_rear_bumper(int32 p1)&apos;);</P>
+	  <P Name="IconRotate" Class="char">port</P>
+	  <P Name="IconUnits" Class="char">normalized</P>
+	  <Array PropName="Parameters" Type="Simulink.MaskParameter" Dimension="1*3">
+	    <Object ObjectID="40">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">SFunctionSpec</P>
+	      <P Name="Prompt" Class="char">SFunctionSpec</P>
+	      <P Name="Value" Class="char">int32 y1 = arrobot_get_rear_bumper(int32 p1)</P>
+	      <P Name="Evaluate" Class="char">off</P>
+	      <P Name="Tunable" Class="char">off</P>
+	      <P Name="Visible" Class="char">off</P>
+	    </Object>
+	    <Object ObjectID="41">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">SParameter1</P>
+	      <P Name="Prompt" Class="char">P1:</P>
+	      <P Name="Value" Class="char">ones([1 1 ])</P>
+	    </Object>
+	    <Object ObjectID="42">
+	      <P Name="Type" Class="char">checkbox</P>
+	      <P Name="Name" Class="char">ShowSpec</P>
+	      <P Name="Prompt" Class="char">Display function specification</P>
+	      <P Name="Value" Class="char">on</P>
+	      <P Name="Callback" Class="char">if strcmp(get_param(gcbh, &apos;ShowSpec&apos;), &apos;on&apos;)
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;SFunctionSpec&apos;)));
+else
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;FunctionName&apos;)));
+end</P>
+	    </Object>
+	  </Array>
+	</Object>
+      </Block>
+      <Block BlockType="S-Function" Name="arrobot_getrotvel_sfn" SID="330">
+	<P Name="Description">Get current rotational velocity of mobile robot (deg/sec, counterclockwise +)</P>
+	<P Name="Ports">[0, 1]</P>
+	<P Name="Position">[10, 905, 160, 975]</P>
+	<P Name="ZOrder">330</P>
+	<P Name="AttributesFormatString">Get current rotational velocity of mobile robot (deg/sec, counterclockwise +)</P>
+	<P Name="FunctionName">arrobot_getrotvel_sfn</P>
+	<P Name="EnableBusSupport">off</P>
+	<Object PropName="MaskObject" ObjectID="43" ClassName="Simulink.Mask">
+	  <P Name="Type" Class="char">Legacy Function</P>
+	  <P Name="Description" Class="char">This block allows you to call the legacy functions specified by the following Legacy Code Tool definition:
+def.SFunctionName = &apos;arrobot_getrotvel_sfn&apos;;
+def.OutputFcnSpec = &apos;double y1 = arrobot_getrotvel()&apos;;
+def.HeaderFiles = {&apos;ariac.h&apos;};
+def.HostLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.TargetLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.IncPaths = {&apos;../include&apos;, &apos;.&apos;};
+</P>
+	  <P Name="Help" Class="char">&lt;p&gt;This block was generated automatically by the Legacy Code Tool. For detailed help on this tool, call&lt;a href=&quot;matlab:legacy_code(&apos;help&apos;)&quot;&gt; legacy_code(&apos;help&apos;)&lt;/a&gt;.&lt;/p&gt;</P>
+	  <P Name="SelfModifiable" Class="char">on</P>
+	  <P Name="Display" Class="char">fprintf(&apos;%s&apos;,&apos;double y1 = arrobot_getrotvel()&apos;);</P>
+	  <P Name="IconRotate" Class="char">port</P>
+	  <P Name="IconUnits" Class="char">normalized</P>
+	  <Array PropName="Parameters" Type="Simulink.MaskParameter" Dimension="1*2">
+	    <Object ObjectID="44">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">SFunctionSpec</P>
+	      <P Name="Prompt" Class="char">SFunctionSpec</P>
+	      <P Name="Value" Class="char">double y1 = arrobot_getrotvel()</P>
+	      <P Name="Evaluate" Class="char">off</P>
+	      <P Name="Tunable" Class="char">off</P>
+	      <P Name="Visible" Class="char">off</P>
+	    </Object>
+	    <Object ObjectID="45">
+	      <P Name="Type" Class="char">checkbox</P>
+	      <P Name="Name" Class="char">ShowSpec</P>
+	      <P Name="Prompt" Class="char">Display function specification</P>
+	      <P Name="Value" Class="char">on</P>
+	      <P Name="Callback" Class="char">if strcmp(get_param(gcbh, &apos;ShowSpec&apos;), &apos;on&apos;)
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;SFunctionSpec&apos;)));
+else
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;FunctionName&apos;)));
+end</P>
+	    </Object>
+	  </Array>
+	</Object>
+      </Block>
+      <Block BlockType="S-Function" Name="arrobot_getsonar_sfn" SID="343">
+	<P Name="Description">Get range readings of all front sonar on mobile robot (mm)</P>
+	<P Name="Ports">[0, 1]</P>
+	<P Name="Position">[10, 2205, 160, 2275]</P>
+	<P Name="ZOrder">343</P>
+	<P Name="AttributesFormatString">Get range readings of all front sonar on mobile robot (mm)</P>
+	<P Name="FunctionName">arrobot_getsonar_sfn</P>
+	<P Name="EnableBusSupport">off</P>
+	<Object PropName="MaskObject" ObjectID="46" ClassName="Simulink.Mask">
+	  <P Name="Type" Class="char">Legacy Function</P>
+	  <P Name="Description" Class="char">This block allows you to call the legacy functions specified by the following Legacy Code Tool definition:
+def.SFunctionName = &apos;arrobot_getsonar_sfn&apos;;
+def.OutputFcnSpec = &apos;void arrobot_getsonar(double y1[16])&apos;;
+def.HeaderFiles = {&apos;ariac.h&apos;};
+def.HostLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.TargetLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.IncPaths = {&apos;../include&apos;, &apos;.&apos;};
+</P>
+	  <P Name="Help" Class="char">&lt;p&gt;This block was generated automatically by the Legacy Code Tool. For detailed help on this tool, call&lt;a href=&quot;matlab:legacy_code(&apos;help&apos;)&quot;&gt; legacy_code(&apos;help&apos;)&lt;/a&gt;.&lt;/p&gt;</P>
+	  <P Name="SelfModifiable" Class="char">on</P>
+	  <P Name="Display" Class="char">fprintf(&apos;%s&apos;,&apos;void arrobot_getsonar(double y1[16])&apos;);</P>
+	  <P Name="IconRotate" Class="char">port</P>
+	  <P Name="IconUnits" Class="char">normalized</P>
+	  <Array PropName="Parameters" Type="Simulink.MaskParameter" Dimension="1*2">
+	    <Object ObjectID="47">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">SFunctionSpec</P>
+	      <P Name="Prompt" Class="char">SFunctionSpec</P>
+	      <P Name="Value" Class="char">void arrobot_getsonar(double y1[16])</P>
+	      <P Name="Evaluate" Class="char">off</P>
+	      <P Name="Tunable" Class="char">off</P>
+	      <P Name="Visible" Class="char">off</P>
+	    </Object>
+	    <Object ObjectID="48">
+	      <P Name="Type" Class="char">checkbox</P>
+	      <P Name="Name" Class="char">ShowSpec</P>
+	      <P Name="Prompt" Class="char">Display function specification</P>
+	      <P Name="Value" Class="char">on</P>
+	      <P Name="Callback" Class="char">if strcmp(get_param(gcbh, &apos;ShowSpec&apos;), &apos;on&apos;)
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;SFunctionSpec&apos;)));
+else
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;FunctionName&apos;)));
+end</P>
+	    </Object>
+	  </Array>
+	</Object>
+      </Block>
+      <Block BlockType="S-Function" Name="arrobot_getsonarrange_sfn" SID="342">
+	<P Name="Description">Get range reading from one sonar sensor (0-indexed) of mobile robot (mm)</P>
+	<P Name="Ports">[0, 1]</P>
+	<P Name="Position">[10, 2105, 160, 2175]</P>
+	<P Name="ZOrder">342</P>
+	<P Name="AttributesFormatString">Get range reading from one sonar sensor (0-indexed) of mobile robot (mm)</P>
+	<P Name="FunctionName">arrobot_getsonarrange_sfn</P>
+	<P Name="Parameters">SParameter1</P>
+	<P Name="EnableBusSupport">off</P>
+	<Object PropName="MaskObject" ObjectID="49" ClassName="Simulink.Mask">
+	  <P Name="Type" Class="char">Legacy Function</P>
+	  <P Name="Description" Class="char">This block allows you to call the legacy functions specified by the following Legacy Code Tool definition:
+def.SFunctionName = &apos;arrobot_getsonarrange_sfn&apos;;
+def.OutputFcnSpec = &apos;double y1 = arrobot_getsonarrange(int32 p1)&apos;;
+def.HeaderFiles = {&apos;ariac.h&apos;};
+def.HostLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.TargetLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.IncPaths = {&apos;../include&apos;, &apos;.&apos;};
+</P>
+	  <P Name="Help" Class="char">&lt;p&gt;This block was generated automatically by the Legacy Code Tool. For detailed help on this tool, call&lt;a href=&quot;matlab:legacy_code(&apos;help&apos;)&quot;&gt; legacy_code(&apos;help&apos;)&lt;/a&gt;.&lt;/p&gt;</P>
+	  <P Name="SelfModifiable" Class="char">on</P>
+	  <P Name="Display" Class="char">fprintf(&apos;%s&apos;,&apos;double y1 = arrobot_getsonarrange(int32 p1)&apos;);</P>
+	  <P Name="IconRotate" Class="char">port</P>
+	  <P Name="IconUnits" Class="char">normalized</P>
+	  <Array PropName="Parameters" Type="Simulink.MaskParameter" Dimension="1*3">
+	    <Object ObjectID="50">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">SFunctionSpec</P>
+	      <P Name="Prompt" Class="char">SFunctionSpec</P>
+	      <P Name="Value" Class="char">double y1 = arrobot_getsonarrange(int32 p1)</P>
+	      <P Name="Evaluate" Class="char">off</P>
+	      <P Name="Tunable" Class="char">off</P>
+	      <P Name="Visible" Class="char">off</P>
+	    </Object>
+	    <Object ObjectID="51">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">SParameter1</P>
+	      <P Name="Prompt" Class="char">P1:</P>
+	      <P Name="Value" Class="char">ones([1 1 ])</P>
+	    </Object>
+	    <Object ObjectID="52">
+	      <P Name="Type" Class="char">checkbox</P>
+	      <P Name="Name" Class="char">ShowSpec</P>
+	      <P Name="Prompt" Class="char">Display function specification</P>
+	      <P Name="Value" Class="char">on</P>
+	      <P Name="Callback" Class="char">if strcmp(get_param(gcbh, &apos;ShowSpec&apos;), &apos;on&apos;)
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;SFunctionSpec&apos;)));
+else
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;FunctionName&apos;)));
+end</P>
+	    </Object>
+	  </Array>
+	</Object>
+      </Block>
+      <Block BlockType="S-Function" Name="arrobot_getth_sfn" SID="324">
+	<P Name="Description">Orientation (theta) of mobile robot (degrees)</P>
+	<P Name="Ports">[0, 1]</P>
+	<P Name="Position">[10, 305, 160, 375]</P>
+	<P Name="ZOrder">324</P>
+	<P Name="AttributesFormatString">Orientation (theta) of mobile robot (degrees)</P>
+	<P Name="FunctionName">arrobot_getth_sfn</P>
+	<P Name="EnableBusSupport">off</P>
+	<Object PropName="MaskObject" ObjectID="53" ClassName="Simulink.Mask">
+	  <P Name="Type" Class="char">Legacy Function</P>
+	  <P Name="Description" Class="char">This block allows you to call the legacy functions specified by the following Legacy Code Tool definition:
+def.SFunctionName = &apos;arrobot_getth_sfn&apos;;
+def.OutputFcnSpec = &apos;double y1 = arrobot_getth()&apos;;
+def.HeaderFiles = {&apos;ariac.h&apos;};
+def.HostLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.TargetLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.IncPaths = {&apos;../include&apos;, &apos;.&apos;};
+</P>
+	  <P Name="Help" Class="char">&lt;p&gt;This block was generated automatically by the Legacy Code Tool. For detailed help on this tool, call&lt;a href=&quot;matlab:legacy_code(&apos;help&apos;)&quot;&gt; legacy_code(&apos;help&apos;)&lt;/a&gt;.&lt;/p&gt;</P>
+	  <P Name="SelfModifiable" Class="char">on</P>
+	  <P Name="Display" Class="char">fprintf(&apos;%s&apos;,&apos;double y1 = arrobot_getth()&apos;);</P>
+	  <P Name="IconRotate" Class="char">port</P>
+	  <P Name="IconUnits" Class="char">normalized</P>
+	  <Array PropName="Parameters" Type="Simulink.MaskParameter" Dimension="1*2">
+	    <Object ObjectID="54">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">SFunctionSpec</P>
+	      <P Name="Prompt" Class="char">SFunctionSpec</P>
+	      <P Name="Value" Class="char">double y1 = arrobot_getth()</P>
+	      <P Name="Evaluate" Class="char">off</P>
+	      <P Name="Tunable" Class="char">off</P>
+	      <P Name="Visible" Class="char">off</P>
+	    </Object>
+	    <Object ObjectID="55">
+	      <P Name="Type" Class="char">checkbox</P>
+	      <P Name="Name" Class="char">ShowSpec</P>
+	      <P Name="Prompt" Class="char">Display function specification</P>
+	      <P Name="Value" Class="char">on</P>
+	      <P Name="Callback" Class="char">if strcmp(get_param(gcbh, &apos;ShowSpec&apos;), &apos;on&apos;)
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;SFunctionSpec&apos;)));
+else
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;FunctionName&apos;)));
+end</P>
+	    </Object>
+	  </Array>
+	</Object>
+      </Block>
+      <Block BlockType="S-Function" Name="arrobot_getvel_sfn" SID="329">
+	<P Name="Description">Get current forward/back velocity of mobile robot (mm/sec)</P>
+	<P Name="Ports">[0, 1]</P>
+	<P Name="Position">[10, 805, 160, 875]</P>
+	<P Name="ZOrder">329</P>
+	<P Name="AttributesFormatString">Get current forward/back velocity of mobile robot (mm/sec)</P>
+	<P Name="FunctionName">arrobot_getvel_sfn</P>
+	<P Name="EnableBusSupport">off</P>
+	<Object PropName="MaskObject" ObjectID="56" ClassName="Simulink.Mask">
+	  <P Name="Type" Class="char">Legacy Function</P>
+	  <P Name="Description" Class="char">This block allows you to call the legacy functions specified by the following Legacy Code Tool definition:
+def.SFunctionName = &apos;arrobot_getvel_sfn&apos;;
+def.OutputFcnSpec = &apos;double y1 = arrobot_getvel()&apos;;
+def.HeaderFiles = {&apos;ariac.h&apos;};
+def.HostLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.TargetLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.IncPaths = {&apos;../include&apos;, &apos;.&apos;};
+</P>
+	  <P Name="Help" Class="char">&lt;p&gt;This block was generated automatically by the Legacy Code Tool. For detailed help on this tool, call&lt;a href=&quot;matlab:legacy_code(&apos;help&apos;)&quot;&gt; legacy_code(&apos;help&apos;)&lt;/a&gt;.&lt;/p&gt;</P>
+	  <P Name="SelfModifiable" Class="char">on</P>
+	  <P Name="Display" Class="char">fprintf(&apos;%s&apos;,&apos;double y1 = arrobot_getvel()&apos;);</P>
+	  <P Name="IconRotate" Class="char">port</P>
+	  <P Name="IconUnits" Class="char">normalized</P>
+	  <Array PropName="Parameters" Type="Simulink.MaskParameter" Dimension="1*2">
+	    <Object ObjectID="57">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">SFunctionSpec</P>
+	      <P Name="Prompt" Class="char">SFunctionSpec</P>
+	      <P Name="Value" Class="char">double y1 = arrobot_getvel()</P>
+	      <P Name="Evaluate" Class="char">off</P>
+	      <P Name="Tunable" Class="char">off</P>
+	      <P Name="Visible" Class="char">off</P>
+	    </Object>
+	    <Object ObjectID="58">
+	      <P Name="Type" Class="char">checkbox</P>
+	      <P Name="Name" Class="char">ShowSpec</P>
+	      <P Name="Prompt" Class="char">Display function specification</P>
+	      <P Name="Value" Class="char">on</P>
+	      <P Name="Callback" Class="char">if strcmp(get_param(gcbh, &apos;ShowSpec&apos;), &apos;on&apos;)
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;SFunctionSpec&apos;)));
+else
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;FunctionName&apos;)));
+end</P>
+	    </Object>
+	  </Array>
+	</Object>
+      </Block>
+      <Block BlockType="S-Function" Name="arrobot_getx_sfn" SID="322">
+	<P Name="Description">X position of mobile robot (mm)</P>
+	<P Name="Ports">[0, 1]</P>
+	<P Name="Position">[10, 105, 160, 175]</P>
+	<P Name="ZOrder">322</P>
+	<P Name="AttributesFormatString">X position of mobile robot (mm)</P>
+	<P Name="FunctionName">arrobot_getx_sfn</P>
+	<P Name="EnableBusSupport">off</P>
+	<Object PropName="MaskObject" ObjectID="59" ClassName="Simulink.Mask">
+	  <P Name="Type" Class="char">Legacy Function</P>
+	  <P Name="Description" Class="char">This block allows you to call the legacy functions specified by the following Legacy Code Tool definition:
+def.SFunctionName = &apos;arrobot_getx_sfn&apos;;
+def.OutputFcnSpec = &apos;double y1 = arrobot_getx()&apos;;
+def.HeaderFiles = {&apos;ariac.h&apos;};
+def.HostLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.TargetLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.IncPaths = {&apos;../include&apos;, &apos;.&apos;};
+</P>
+	  <P Name="Help" Class="char">&lt;p&gt;This block was generated automatically by the Legacy Code Tool. For detailed help on this tool, call&lt;a href=&quot;matlab:legacy_code(&apos;help&apos;)&quot;&gt; legacy_code(&apos;help&apos;)&lt;/a&gt;.&lt;/p&gt;</P>
+	  <P Name="SelfModifiable" Class="char">on</P>
+	  <P Name="Display" Class="char">fprintf(&apos;%s&apos;,&apos;double y1 = arrobot_getx()&apos;);</P>
+	  <P Name="IconRotate" Class="char">port</P>
+	  <P Name="IconUnits" Class="char">normalized</P>
+	  <Array PropName="Parameters" Type="Simulink.MaskParameter" Dimension="1*2">
+	    <Object ObjectID="60">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">SFunctionSpec</P>
+	      <P Name="Prompt" Class="char">SFunctionSpec</P>
+	      <P Name="Value" Class="char">double y1 = arrobot_getx()</P>
+	      <P Name="Evaluate" Class="char">off</P>
+	      <P Name="Tunable" Class="char">off</P>
+	      <P Name="Visible" Class="char">off</P>
+	    </Object>
+	    <Object ObjectID="61">
+	      <P Name="Type" Class="char">checkbox</P>
+	      <P Name="Name" Class="char">ShowSpec</P>
+	      <P Name="Prompt" Class="char">Display function specification</P>
+	      <P Name="Value" Class="char">on</P>
+	      <P Name="Callback" Class="char">if strcmp(get_param(gcbh, &apos;ShowSpec&apos;), &apos;on&apos;)
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;SFunctionSpec&apos;)));
+else
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;FunctionName&apos;)));
+end</P>
+	    </Object>
+	  </Array>
+	</Object>
+      </Block>
+      <Block BlockType="S-Function" Name="arrobot_gety_sfn" SID="323">
+	<P Name="Description">Y position of mobile robot (mm)</P>
+	<P Name="Ports">[0, 1]</P>
+	<P Name="Position">[10, 205, 160, 275]</P>
+	<P Name="ZOrder">323</P>
+	<P Name="AttributesFormatString">Y position of mobile robot (mm)</P>
+	<P Name="FunctionName">arrobot_gety_sfn</P>
+	<P Name="EnableBusSupport">off</P>
+	<Object PropName="MaskObject" ObjectID="62" ClassName="Simulink.Mask">
+	  <P Name="Type" Class="char">Legacy Function</P>
+	  <P Name="Description" Class="char">This block allows you to call the legacy functions specified by the following Legacy Code Tool definition:
+def.SFunctionName = &apos;arrobot_gety_sfn&apos;;
+def.OutputFcnSpec = &apos;double y1 = arrobot_gety()&apos;;
+def.HeaderFiles = {&apos;ariac.h&apos;};
+def.HostLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.TargetLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.IncPaths = {&apos;../include&apos;, &apos;.&apos;};
+</P>
+	  <P Name="Help" Class="char">&lt;p&gt;This block was generated automatically by the Legacy Code Tool. For detailed help on this tool, call&lt;a href=&quot;matlab:legacy_code(&apos;help&apos;)&quot;&gt; legacy_code(&apos;help&apos;)&lt;/a&gt;.&lt;/p&gt;</P>
+	  <P Name="SelfModifiable" Class="char">on</P>
+	  <P Name="Display" Class="char">fprintf(&apos;%s&apos;,&apos;double y1 = arrobot_gety()&apos;);</P>
+	  <P Name="IconRotate" Class="char">port</P>
+	  <P Name="IconUnits" Class="char">normalized</P>
+	  <Array PropName="Parameters" Type="Simulink.MaskParameter" Dimension="1*2">
+	    <Object ObjectID="63">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">SFunctionSpec</P>
+	      <P Name="Prompt" Class="char">SFunctionSpec</P>
+	      <P Name="Value" Class="char">double y1 = arrobot_gety()</P>
+	      <P Name="Evaluate" Class="char">off</P>
+	      <P Name="Tunable" Class="char">off</P>
+	      <P Name="Visible" Class="char">off</P>
+	    </Object>
+	    <Object ObjectID="64">
+	      <P Name="Type" Class="char">checkbox</P>
+	      <P Name="Name" Class="char">ShowSpec</P>
+	      <P Name="Prompt" Class="char">Display function specification</P>
+	      <P Name="Value" Class="char">on</P>
+	      <P Name="Callback" Class="char">if strcmp(get_param(gcbh, &apos;ShowSpec&apos;), &apos;on&apos;)
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;SFunctionSpec&apos;)));
+else
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;FunctionName&apos;)));
+end</P>
+	    </Object>
+	  </Array>
+	</Object>
+      </Block>
+      <Block BlockType="S-Function" Name="arrobot_isleftstalled_sfn" SID="345">
+	<P Name="Description">Is left motor stalled?</P>
+	<P Name="Ports">[0, 1]</P>
+	<P Name="Position">[10, 2405, 160, 2475]</P>
+	<P Name="ZOrder">345</P>
+	<P Name="AttributesFormatString">Is left motor stalled?</P>
+	<P Name="FunctionName">arrobot_isleftstalled_sfn</P>
+	<P Name="EnableBusSupport">off</P>
+	<Object PropName="MaskObject" ObjectID="65" ClassName="Simulink.Mask">
+	  <P Name="Type" Class="char">Legacy Function</P>
+	  <P Name="Description" Class="char">This block allows you to call the legacy functions specified by the following Legacy Code Tool definition:
+def.SFunctionName = &apos;arrobot_isleftstalled_sfn&apos;;
+def.OutputFcnSpec = &apos;int32 y1 = arrobot_isleftstalled()&apos;;
+def.HeaderFiles = {&apos;ariac.h&apos;};
+def.HostLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.TargetLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.IncPaths = {&apos;../include&apos;, &apos;.&apos;};
+</P>
+	  <P Name="Help" Class="char">&lt;p&gt;This block was generated automatically by the Legacy Code Tool. For detailed help on this tool, call&lt;a href=&quot;matlab:legacy_code(&apos;help&apos;)&quot;&gt; legacy_code(&apos;help&apos;)&lt;/a&gt;.&lt;/p&gt;</P>
+	  <P Name="SelfModifiable" Class="char">on</P>
+	  <P Name="Display" Class="char">fprintf(&apos;%s&apos;,&apos;int32 y1 = arrobot_isleftstalled()&apos;);</P>
+	  <P Name="IconRotate" Class="char">port</P>
+	  <P Name="IconUnits" Class="char">normalized</P>
+	  <Array PropName="Parameters" Type="Simulink.MaskParameter" Dimension="1*2">
+	    <Object ObjectID="66">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">SFunctionSpec</P>
+	      <P Name="Prompt" Class="char">SFunctionSpec</P>
+	      <P Name="Value" Class="char">int32 y1 = arrobot_isleftstalled()</P>
+	      <P Name="Evaluate" Class="char">off</P>
+	      <P Name="Tunable" Class="char">off</P>
+	      <P Name="Visible" Class="char">off</P>
+	    </Object>
+	    <Object ObjectID="67">
+	      <P Name="Type" Class="char">checkbox</P>
+	      <P Name="Name" Class="char">ShowSpec</P>
+	      <P Name="Prompt" Class="char">Display function specification</P>
+	      <P Name="Value" Class="char">on</P>
+	      <P Name="Callback" Class="char">if strcmp(get_param(gcbh, &apos;ShowSpec&apos;), &apos;on&apos;)
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;SFunctionSpec&apos;)));
+else
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;FunctionName&apos;)));
+end</P>
+	    </Object>
+	  </Array>
+	</Object>
+      </Block>
+      <Block BlockType="S-Function" Name="arrobot_isrightstalled_sfn" SID="346">
+	<P Name="Description">Is right motor stalled?</P>
+	<P Name="Ports">[0, 1]</P>
+	<P Name="Position">[10, 2505, 160, 2575]</P>
+	<P Name="ZOrder">346</P>
+	<P Name="AttributesFormatString">Is right motor stalled?</P>
+	<P Name="FunctionName">arrobot_isrightstalled_sfn</P>
+	<P Name="EnableBusSupport">off</P>
+	<Object PropName="MaskObject" ObjectID="68" ClassName="Simulink.Mask">
+	  <P Name="Type" Class="char">Legacy Function</P>
+	  <P Name="Description" Class="char">This block allows you to call the legacy functions specified by the following Legacy Code Tool definition:
+def.SFunctionName = &apos;arrobot_isrightstalled_sfn&apos;;
+def.OutputFcnSpec = &apos;int32 y1 = arrobot_isrightstalled()&apos;;
+def.HeaderFiles = {&apos;ariac.h&apos;};
+def.HostLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.TargetLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.IncPaths = {&apos;../include&apos;, &apos;.&apos;};
+</P>
+	  <P Name="Help" Class="char">&lt;p&gt;This block was generated automatically by the Legacy Code Tool. For detailed help on this tool, call&lt;a href=&quot;matlab:legacy_code(&apos;help&apos;)&quot;&gt; legacy_code(&apos;help&apos;)&lt;/a&gt;.&lt;/p&gt;</P>
+	  <P Name="SelfModifiable" Class="char">on</P>
+	  <P Name="Display" Class="char">fprintf(&apos;%s&apos;,&apos;int32 y1 = arrobot_isrightstalled()&apos;);</P>
+	  <P Name="IconRotate" Class="char">port</P>
+	  <P Name="IconUnits" Class="char">normalized</P>
+	  <Array PropName="Parameters" Type="Simulink.MaskParameter" Dimension="1*2">
+	    <Object ObjectID="69">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">SFunctionSpec</P>
+	      <P Name="Prompt" Class="char">SFunctionSpec</P>
+	      <P Name="Value" Class="char">int32 y1 = arrobot_isrightstalled()</P>
+	      <P Name="Evaluate" Class="char">off</P>
+	      <P Name="Tunable" Class="char">off</P>
+	      <P Name="Visible" Class="char">off</P>
+	    </Object>
+	    <Object ObjectID="70">
+	      <P Name="Type" Class="char">checkbox</P>
+	      <P Name="Name" Class="char">ShowSpec</P>
+	      <P Name="Prompt" Class="char">Display function specification</P>
+	      <P Name="Value" Class="char">on</P>
+	      <P Name="Callback" Class="char">if strcmp(get_param(gcbh, &apos;ShowSpec&apos;), &apos;on&apos;)
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;SFunctionSpec&apos;)));
+else
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;FunctionName&apos;)));
+end</P>
+	    </Object>
+	  </Array>
+	</Object>
+      </Block>
+      <Block BlockType="S-Function" Name="arrobot_isstalled_sfn" SID="344">
+	<P Name="Description">Are either motors stalled?</P>
+	<P Name="Ports">[0, 1]</P>
+	<P Name="Position">[10, 2305, 160, 2375]</P>
+	<P Name="ZOrder">344</P>
+	<P Name="AttributesFormatString">Are either motors stalled?</P>
+	<P Name="FunctionName">arrobot_isstalled_sfn</P>
+	<P Name="EnableBusSupport">off</P>
+	<Object PropName="MaskObject" ObjectID="71" ClassName="Simulink.Mask">
+	  <P Name="Type" Class="char">Legacy Function</P>
+	  <P Name="Description" Class="char">This block allows you to call the legacy functions specified by the following Legacy Code Tool definition:
+def.SFunctionName = &apos;arrobot_isstalled_sfn&apos;;
+def.OutputFcnSpec = &apos;int32 y1 = arrobot_isstalled()&apos;;
+def.HeaderFiles = {&apos;ariac.h&apos;};
+def.HostLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.TargetLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.IncPaths = {&apos;../include&apos;, &apos;.&apos;};
+</P>
+	  <P Name="Help" Class="char">&lt;p&gt;This block was generated automatically by the Legacy Code Tool. For detailed help on this tool, call&lt;a href=&quot;matlab:legacy_code(&apos;help&apos;)&quot;&gt; legacy_code(&apos;help&apos;)&lt;/a&gt;.&lt;/p&gt;</P>
+	  <P Name="SelfModifiable" Class="char">on</P>
+	  <P Name="Display" Class="char">fprintf(&apos;%s&apos;,&apos;int32 y1 = arrobot_isstalled()&apos;);</P>
+	  <P Name="IconRotate" Class="char">port</P>
+	  <P Name="IconUnits" Class="char">normalized</P>
+	  <Array PropName="Parameters" Type="Simulink.MaskParameter" Dimension="1*2">
+	    <Object ObjectID="72">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">SFunctionSpec</P>
+	      <P Name="Prompt" Class="char">SFunctionSpec</P>
+	      <P Name="Value" Class="char">int32 y1 = arrobot_isstalled()</P>
+	      <P Name="Evaluate" Class="char">off</P>
+	      <P Name="Tunable" Class="char">off</P>
+	      <P Name="Visible" Class="char">off</P>
+	    </Object>
+	    <Object ObjectID="73">
+	      <P Name="Type" Class="char">checkbox</P>
+	      <P Name="Name" Class="char">ShowSpec</P>
+	      <P Name="Prompt" Class="char">Display function specification</P>
+	      <P Name="Value" Class="char">on</P>
+	      <P Name="Callback" Class="char">if strcmp(get_param(gcbh, &apos;ShowSpec&apos;), &apos;on&apos;)
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;SFunctionSpec&apos;)));
+else
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;FunctionName&apos;)));
+end</P>
+	    </Object>
+	  </Array>
+	</Object>
+      </Block>
+      <Block BlockType="S-Function" Name="arrobot_length_sfn" SID="338">
+	<P Name="Description">Length of mobile robot (mm)</P>
+	<P Name="Ports">[0, 1]</P>
+	<P Name="Position">[10, 1705, 160, 1775]</P>
+	<P Name="ZOrder">338</P>
+	<P Name="AttributesFormatString">Length of mobile robot (mm)</P>
+	<P Name="FunctionName">arrobot_length_sfn</P>
+	<P Name="EnableBusSupport">off</P>
+	<Object PropName="MaskObject" ObjectID="74" ClassName="Simulink.Mask">
+	  <P Name="Type" Class="char">Legacy Function</P>
+	  <P Name="Description" Class="char">This block allows you to call the legacy functions specified by the following Legacy Code Tool definition:
+def.SFunctionName = &apos;arrobot_length_sfn&apos;;
+def.OutputFcnSpec = &apos;double y1 = arrobot_length()&apos;;
+def.HeaderFiles = {&apos;ariac.h&apos;};
+def.HostLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.TargetLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.IncPaths = {&apos;../include&apos;, &apos;.&apos;};
+</P>
+	  <P Name="Help" Class="char">&lt;p&gt;This block was generated automatically by the Legacy Code Tool. For detailed help on this tool, call&lt;a href=&quot;matlab:legacy_code(&apos;help&apos;)&quot;&gt; legacy_code(&apos;help&apos;)&lt;/a&gt;.&lt;/p&gt;</P>
+	  <P Name="SelfModifiable" Class="char">on</P>
+	  <P Name="Display" Class="char">fprintf(&apos;%s&apos;,&apos;double y1 = arrobot_length()&apos;);</P>
+	  <P Name="IconRotate" Class="char">port</P>
+	  <P Name="IconUnits" Class="char">normalized</P>
+	  <Array PropName="Parameters" Type="Simulink.MaskParameter" Dimension="1*2">
+	    <Object ObjectID="75">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">SFunctionSpec</P>
+	      <P Name="Prompt" Class="char">SFunctionSpec</P>
+	      <P Name="Value" Class="char">double y1 = arrobot_length()</P>
+	      <P Name="Evaluate" Class="char">off</P>
+	      <P Name="Tunable" Class="char">off</P>
+	      <P Name="Visible" Class="char">off</P>
+	    </Object>
+	    <Object ObjectID="76">
+	      <P Name="Type" Class="char">checkbox</P>
+	      <P Name="Name" Class="char">ShowSpec</P>
+	      <P Name="Prompt" Class="char">Display function specification</P>
+	      <P Name="Value" Class="char">on</P>
+	      <P Name="Callback" Class="char">if strcmp(get_param(gcbh, &apos;ShowSpec&apos;), &apos;on&apos;)
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;SFunctionSpec&apos;)));
+else
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;FunctionName&apos;)));
+end</P>
+	    </Object>
+	  </Array>
+	</Object>
+      </Block>
+      <Block BlockType="S-Function" Name="arrobot_move_sfn" SID="334">
+	<P Name="Description">Request a translation distance (forward/backward) to drive robot to.</P>
+	<P Name="Ports">[1]</P>
+	<P Name="Position">[10, 1305, 160, 1375]</P>
+	<P Name="ZOrder">334</P>
+	<P Name="AttributesFormatString">Request a translation distance (forward/backward) to drive robot to.</P>
+	<P Name="FunctionName">arrobot_move_sfn</P>
+	<P Name="EnableBusSupport">off</P>
+	<Object PropName="MaskObject" ObjectID="77" ClassName="Simulink.Mask">
+	  <P Name="Type" Class="char">Legacy Function</P>
+	  <P Name="Description" Class="char">This block allows you to call the legacy functions specified by the following Legacy Code Tool definition:
+def.SFunctionName = &apos;arrobot_move_sfn&apos;;
+def.OutputFcnSpec = &apos;void arrobot_move(double u1)&apos;;
+def.HeaderFiles = {&apos;ariac.h&apos;};
+def.HostLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.TargetLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.IncPaths = {&apos;../include&apos;, &apos;.&apos;};
+</P>
+	  <P Name="Help" Class="char">&lt;p&gt;This block was generated automatically by the Legacy Code Tool. For detailed help on this tool, call&lt;a href=&quot;matlab:legacy_code(&apos;help&apos;)&quot;&gt; legacy_code(&apos;help&apos;)&lt;/a&gt;.&lt;/p&gt;</P>
+	  <P Name="SelfModifiable" Class="char">on</P>
+	  <P Name="Display" Class="char">fprintf(&apos;%s&apos;,&apos;void arrobot_move(double u1)&apos;);</P>
+	  <P Name="IconRotate" Class="char">port</P>
+	  <P Name="IconUnits" Class="char">normalized</P>
+	  <Array PropName="Parameters" Type="Simulink.MaskParameter" Dimension="1*2">
+	    <Object ObjectID="78">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">SFunctionSpec</P>
+	      <P Name="Prompt" Class="char">SFunctionSpec</P>
+	      <P Name="Value" Class="char">void arrobot_move(double u1)</P>
+	      <P Name="Evaluate" Class="char">off</P>
+	      <P Name="Tunable" Class="char">off</P>
+	      <P Name="Visible" Class="char">off</P>
+	    </Object>
+	    <Object ObjectID="79">
+	      <P Name="Type" Class="char">checkbox</P>
+	      <P Name="Name" Class="char">ShowSpec</P>
+	      <P Name="Prompt" Class="char">Display function specification</P>
+	      <P Name="Value" Class="char">on</P>
+	      <P Name="Callback" Class="char">if strcmp(get_param(gcbh, &apos;ShowSpec&apos;), &apos;on&apos;)
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;SFunctionSpec&apos;)));
+else
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;FunctionName&apos;)));
+end</P>
+	    </Object>
+	  </Array>
+	</Object>
+      </Block>
+      <Block BlockType="S-Function" Name="arrobot_radius_sfn" SID="340">
+	<P Name="Description">Radius (maximum) of mobile robot (mm)</P>
+	<P Name="Ports">[0, 1]</P>
+	<P Name="Position">[10, 1905, 160, 1975]</P>
+	<P Name="ZOrder">340</P>
+	<P Name="AttributesFormatString">Radius (maximum) of mobile robot (mm)</P>
+	<P Name="FunctionName">arrobot_radius_sfn</P>
+	<P Name="EnableBusSupport">off</P>
+	<Object PropName="MaskObject" ObjectID="80" ClassName="Simulink.Mask">
+	  <P Name="Type" Class="char">Legacy Function</P>
+	  <P Name="Description" Class="char">This block allows you to call the legacy functions specified by the following Legacy Code Tool definition:
+def.SFunctionName = &apos;arrobot_radius_sfn&apos;;
+def.OutputFcnSpec = &apos;double y1 = arrobot_radius()&apos;;
+def.HeaderFiles = {&apos;ariac.h&apos;};
+def.HostLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.TargetLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.IncPaths = {&apos;../include&apos;, &apos;.&apos;};
+</P>
+	  <P Name="Help" Class="char">&lt;p&gt;This block was generated automatically by the Legacy Code Tool. For detailed help on this tool, call&lt;a href=&quot;matlab:legacy_code(&apos;help&apos;)&quot;&gt; legacy_code(&apos;help&apos;)&lt;/a&gt;.&lt;/p&gt;</P>
+	  <P Name="SelfModifiable" Class="char">on</P>
+	  <P Name="Display" Class="char">fprintf(&apos;%s&apos;,&apos;double y1 = arrobot_radius()&apos;);</P>
+	  <P Name="IconRotate" Class="char">port</P>
+	  <P Name="IconUnits" Class="char">normalized</P>
+	  <Array PropName="Parameters" Type="Simulink.MaskParameter" Dimension="1*2">
+	    <Object ObjectID="81">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">SFunctionSpec</P>
+	      <P Name="Prompt" Class="char">SFunctionSpec</P>
+	      <P Name="Value" Class="char">double y1 = arrobot_radius()</P>
+	      <P Name="Evaluate" Class="char">off</P>
+	      <P Name="Tunable" Class="char">off</P>
+	      <P Name="Visible" Class="char">off</P>
+	    </Object>
+	    <Object ObjectID="82">
+	      <P Name="Type" Class="char">checkbox</P>
+	      <P Name="Name" Class="char">ShowSpec</P>
+	      <P Name="Prompt" Class="char">Display function specification</P>
+	      <P Name="Value" Class="char">on</P>
+	      <P Name="Callback" Class="char">if strcmp(get_param(gcbh, &apos;ShowSpec&apos;), &apos;on&apos;)
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;SFunctionSpec&apos;)));
+else
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;FunctionName&apos;)));
+end</P>
+	    </Object>
+	  </Array>
+	</Object>
+      </Block>
+      <Block BlockType="S-Function" Name="arrobot_resetpos_sfn" SID="335">
+	<P Name="Description">Reset mobile robot odometric pose estimate to 0,0,0 (does not move robot in simulation)</P>
+	<P Name="Ports">[]</P>
+	<P Name="Position">[10, 1405, 160, 1475]</P>
+	<P Name="ZOrder">335</P>
+	<P Name="AttributesFormatString">Reset mobile robot odometric pose estimate to 0,0,0 (does not move robot in simulation)</P>
+	<P Name="FunctionName">arrobot_resetpos_sfn</P>
+	<P Name="EnableBusSupport">off</P>
+	<Object PropName="MaskObject" ObjectID="83" ClassName="Simulink.Mask">
+	  <P Name="Type" Class="char">Legacy Function</P>
+	  <P Name="Description" Class="char">This block allows you to call the legacy functions specified by the following Legacy Code Tool definition:
+def.SFunctionName = &apos;arrobot_resetpos_sfn&apos;;
+def.OutputFcnSpec = &apos;void arrobot_resetpos()&apos;;
+def.HeaderFiles = {&apos;ariac.h&apos;};
+def.HostLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.TargetLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.IncPaths = {&apos;../include&apos;, &apos;.&apos;};
+</P>
+	  <P Name="Help" Class="char">&lt;p&gt;This block was generated automatically by the Legacy Code Tool. For detailed help on this tool, call&lt;a href=&quot;matlab:legacy_code(&apos;help&apos;)&quot;&gt; legacy_code(&apos;help&apos;)&lt;/a&gt;.&lt;/p&gt;</P>
+	  <P Name="SelfModifiable" Class="char">on</P>
+	  <P Name="Display" Class="char">fprintf(&apos;%s&apos;,&apos;void arrobot_resetpos()&apos;);</P>
+	  <P Name="IconRotate" Class="char">port</P>
+	  <P Name="IconUnits" Class="char">normalized</P>
+	  <Array PropName="Parameters" Type="Simulink.MaskParameter" Dimension="1*2">
+	    <Object ObjectID="84">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">SFunctionSpec</P>
+	      <P Name="Prompt" Class="char">SFunctionSpec</P>
+	      <P Name="Value" Class="char">void arrobot_resetpos()</P>
+	      <P Name="Evaluate" Class="char">off</P>
+	      <P Name="Tunable" Class="char">off</P>
+	      <P Name="Visible" Class="char">off</P>
+	    </Object>
+	    <Object ObjectID="85">
+	      <P Name="Type" Class="char">checkbox</P>
+	      <P Name="Name" Class="char">ShowSpec</P>
+	      <P Name="Prompt" Class="char">Display function specification</P>
+	      <P Name="Value" Class="char">on</P>
+	      <P Name="Callback" Class="char">if strcmp(get_param(gcbh, &apos;ShowSpec&apos;), &apos;on&apos;)
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;SFunctionSpec&apos;)));
+else
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;FunctionName&apos;)));
+end</P>
+	    </Object>
+	  </Array>
+	</Object>
+      </Block>
+      <Block BlockType="S-Function" Name="arrobot_setdeltaheading_sfn" SID="332">
+	<P Name="Description">Request a heading offset to turn to</P>
+	<P Name="Ports">[1]</P>
+	<P Name="Position">[10, 1105, 160, 1175]</P>
+	<P Name="ZOrder">332</P>
+	<P Name="AttributesFormatString">Request a heading offset to turn to</P>
+	<P Name="FunctionName">arrobot_setdeltaheading_sfn</P>
+	<P Name="EnableBusSupport">off</P>
+	<Object PropName="MaskObject" ObjectID="86" ClassName="Simulink.Mask">
+	  <P Name="Type" Class="char">Legacy Function</P>
+	  <P Name="Description" Class="char">This block allows you to call the legacy functions specified by the following Legacy Code Tool definition:
+def.SFunctionName = &apos;arrobot_setdeltaheading_sfn&apos;;
+def.OutputFcnSpec = &apos;void arrobot_setdeltaheading(double u1)&apos;;
+def.HeaderFiles = {&apos;ariac.h&apos;};
+def.HostLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.TargetLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.IncPaths = {&apos;../include&apos;, &apos;.&apos;};
+</P>
+	  <P Name="Help" Class="char">&lt;p&gt;This block was generated automatically by the Legacy Code Tool. For detailed help on this tool, call&lt;a href=&quot;matlab:legacy_code(&apos;help&apos;)&quot;&gt; legacy_code(&apos;help&apos;)&lt;/a&gt;.&lt;/p&gt;</P>
+	  <P Name="SelfModifiable" Class="char">on</P>
+	  <P Name="Display" Class="char">fprintf(&apos;%s&apos;,&apos;void arrobot_setdeltaheading(double u1)&apos;);</P>
+	  <P Name="IconRotate" Class="char">port</P>
+	  <P Name="IconUnits" Class="char">normalized</P>
+	  <Array PropName="Parameters" Type="Simulink.MaskParameter" Dimension="1*2">
+	    <Object ObjectID="87">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">SFunctionSpec</P>
+	      <P Name="Prompt" Class="char">SFunctionSpec</P>
+	      <P Name="Value" Class="char">void arrobot_setdeltaheading(double u1)</P>
+	      <P Name="Evaluate" Class="char">off</P>
+	      <P Name="Tunable" Class="char">off</P>
+	      <P Name="Visible" Class="char">off</P>
+	    </Object>
+	    <Object ObjectID="88">
+	      <P Name="Type" Class="char">checkbox</P>
+	      <P Name="Name" Class="char">ShowSpec</P>
+	      <P Name="Prompt" Class="char">Display function specification</P>
+	      <P Name="Value" Class="char">on</P>
+	      <P Name="Callback" Class="char">if strcmp(get_param(gcbh, &apos;ShowSpec&apos;), &apos;on&apos;)
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;SFunctionSpec&apos;)));
+else
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;FunctionName&apos;)));
+end</P>
+	    </Object>
+	  </Array>
+	</Object>
+      </Block>
+      <Block BlockType="S-Function" Name="arrobot_setdigout_sfn" SID="352">
+	<P Name="Description">Set state of digital outputs (Pioneer only)</P>
+	<P Name="Ports">[1]</P>
+	<P Name="Position">[10, 3105, 160, 3175]</P>
+	<P Name="ZOrder">352</P>
+	<P Name="AttributesFormatString">Set state of digital outputs (Pioneer only)</P>
+	<P Name="FunctionName">arrobot_setdigout_sfn</P>
+	<P Name="EnableBusSupport">off</P>
+	<Object PropName="MaskObject" ObjectID="89" ClassName="Simulink.Mask">
+	  <P Name="Type" Class="char">Legacy Function</P>
+	  <P Name="Description" Class="char">This block allows you to call the legacy functions specified by the following Legacy Code Tool definition:
+def.SFunctionName = &apos;arrobot_setdigout_sfn&apos;;
+def.OutputFcnSpec = &apos;void arrobot_setdigout(int8 u1)&apos;;
+def.HeaderFiles = {&apos;ariac.h&apos;};
+def.HostLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.TargetLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.IncPaths = {&apos;../include&apos;, &apos;.&apos;};
+</P>
+	  <P Name="Help" Class="char">&lt;p&gt;This block was generated automatically by the Legacy Code Tool. For detailed help on this tool, call&lt;a href=&quot;matlab:legacy_code(&apos;help&apos;)&quot;&gt; legacy_code(&apos;help&apos;)&lt;/a&gt;.&lt;/p&gt;</P>
+	  <P Name="SelfModifiable" Class="char">on</P>
+	  <P Name="Display" Class="char">fprintf(&apos;%s&apos;,&apos;void arrobot_setdigout(int8 u1)&apos;);</P>
+	  <P Name="IconRotate" Class="char">port</P>
+	  <P Name="IconUnits" Class="char">normalized</P>
+	  <Array PropName="Parameters" Type="Simulink.MaskParameter" Dimension="1*2">
+	    <Object ObjectID="90">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">SFunctionSpec</P>
+	      <P Name="Prompt" Class="char">SFunctionSpec</P>
+	      <P Name="Value" Class="char">void arrobot_setdigout(int8 u1)</P>
+	      <P Name="Evaluate" Class="char">off</P>
+	      <P Name="Tunable" Class="char">off</P>
+	      <P Name="Visible" Class="char">off</P>
+	    </Object>
+	    <Object ObjectID="91">
+	      <P Name="Type" Class="char">checkbox</P>
+	      <P Name="Name" Class="char">ShowSpec</P>
+	      <P Name="Prompt" Class="char">Display function specification</P>
+	      <P Name="Value" Class="char">on</P>
+	      <P Name="Callback" Class="char">if strcmp(get_param(gcbh, &apos;ShowSpec&apos;), &apos;on&apos;)
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;SFunctionSpec&apos;)));
+else
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;FunctionName&apos;)));
+end</P>
+	    </Object>
+	  </Array>
+	</Object>
+      </Block>
+      <Block BlockType="S-Function" Name="arrobot_setlatvel_sfn" SID="327">
+	<P Name="Description">Set lateral velocity of mobile robot (Seekur only) (mm/sec, rightwards +)</P>
+	<P Name="Ports">[1]</P>
+	<P Name="Position">[10, 605, 160, 675]</P>
+	<P Name="ZOrder">327</P>
+	<P Name="AttributesFormatString">Set lateral velocity of mobile robot (Seekur only) (mm/sec, rightwards +)</P>
+	<P Name="FunctionName">arrobot_setlatvel_sfn</P>
+	<P Name="EnableBusSupport">off</P>
+	<Object PropName="MaskObject" ObjectID="92" ClassName="Simulink.Mask">
+	  <P Name="Type" Class="char">Legacy Function</P>
+	  <P Name="Description" Class="char">This block allows you to call the legacy functions specified by the following Legacy Code Tool definition:
+def.SFunctionName = &apos;arrobot_setlatvel_sfn&apos;;
+def.OutputFcnSpec = &apos;void arrobot_setlatvel(double u1)&apos;;
+def.HeaderFiles = {&apos;ariac.h&apos;};
+def.HostLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.TargetLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.IncPaths = {&apos;../include&apos;, &apos;.&apos;};
+</P>
+	  <P Name="Help" Class="char">&lt;p&gt;This block was generated automatically by the Legacy Code Tool. For detailed help on this tool, call&lt;a href=&quot;matlab:legacy_code(&apos;help&apos;)&quot;&gt; legacy_code(&apos;help&apos;)&lt;/a&gt;.&lt;/p&gt;</P>
+	  <P Name="SelfModifiable" Class="char">on</P>
+	  <P Name="Display" Class="char">fprintf(&apos;%s&apos;,&apos;void arrobot_setlatvel(double u1)&apos;);</P>
+	  <P Name="IconRotate" Class="char">port</P>
+	  <P Name="IconUnits" Class="char">normalized</P>
+	  <Array PropName="Parameters" Type="Simulink.MaskParameter" Dimension="1*2">
+	    <Object ObjectID="93">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">SFunctionSpec</P>
+	      <P Name="Prompt" Class="char">SFunctionSpec</P>
+	      <P Name="Value" Class="char">void arrobot_setlatvel(double u1)</P>
+	      <P Name="Evaluate" Class="char">off</P>
+	      <P Name="Tunable" Class="char">off</P>
+	      <P Name="Visible" Class="char">off</P>
+	    </Object>
+	    <Object ObjectID="94">
+	      <P Name="Type" Class="char">checkbox</P>
+	      <P Name="Name" Class="char">ShowSpec</P>
+	      <P Name="Prompt" Class="char">Display function specification</P>
+	      <P Name="Value" Class="char">on</P>
+	      <P Name="Callback" Class="char">if strcmp(get_param(gcbh, &apos;ShowSpec&apos;), &apos;on&apos;)
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;SFunctionSpec&apos;)));
+else
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;FunctionName&apos;)));
+end</P>
+	    </Object>
+	  </Array>
+	</Object>
+      </Block>
+      <Block BlockType="S-Function" Name="arrobot_setpose_sfn" SID="336">
+	<P Name="Description">Change stored robot pose estimate</P>
+	<P Name="Ports">[3]</P>
+	<P Name="Position">[10, 1505, 160, 1575]</P>
+	<P Name="ZOrder">336</P>
+	<P Name="AttributesFormatString">Change stored robot pose estimate</P>
+	<P Name="FunctionName">arrobot_setpose_sfn</P>
+	<P Name="EnableBusSupport">off</P>
+	<Object PropName="MaskObject" ObjectID="95" ClassName="Simulink.Mask">
+	  <P Name="Type" Class="char">Legacy Function</P>
+	  <P Name="Description" Class="char">This block allows you to call the legacy functions specified by the following Legacy Code Tool definition:
+def.SFunctionName = &apos;arrobot_setpose_sfn&apos;;
+def.OutputFcnSpec = &apos;void arrobot_setpose(double u1, double u2, double u3)&apos;;
+def.HeaderFiles = {&apos;ariac.h&apos;};
+def.HostLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.TargetLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.IncPaths = {&apos;../include&apos;, &apos;.&apos;};
+</P>
+	  <P Name="Help" Class="char">&lt;p&gt;This block was generated automatically by the Legacy Code Tool. For detailed help on this tool, call&lt;a href=&quot;matlab:legacy_code(&apos;help&apos;)&quot;&gt; legacy_code(&apos;help&apos;)&lt;/a&gt;.&lt;/p&gt;</P>
+	  <P Name="SelfModifiable" Class="char">on</P>
+	  <P Name="Display" Class="char">fprintf(&apos;%s&apos;,&apos;void arrobot_setpose(double u1, double u2, double u3)&apos;);</P>
+	  <P Name="IconRotate" Class="char">port</P>
+	  <P Name="IconUnits" Class="char">normalized</P>
+	  <Array PropName="Parameters" Type="Simulink.MaskParameter" Dimension="1*2">
+	    <Object ObjectID="96">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">SFunctionSpec</P>
+	      <P Name="Prompt" Class="char">SFunctionSpec</P>
+	      <P Name="Value" Class="char">void arrobot_setpose(double u1, double u2, double u3)</P>
+	      <P Name="Evaluate" Class="char">off</P>
+	      <P Name="Tunable" Class="char">off</P>
+	      <P Name="Visible" Class="char">off</P>
+	    </Object>
+	    <Object ObjectID="97">
+	      <P Name="Type" Class="char">checkbox</P>
+	      <P Name="Name" Class="char">ShowSpec</P>
+	      <P Name="Prompt" Class="char">Display function specification</P>
+	      <P Name="Value" Class="char">on</P>
+	      <P Name="Callback" Class="char">if strcmp(get_param(gcbh, &apos;ShowSpec&apos;), &apos;on&apos;)
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;SFunctionSpec&apos;)));
+else
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;FunctionName&apos;)));
+end</P>
+	    </Object>
+	  </Array>
+	</Object>
+      </Block>
+      <Block BlockType="S-Function" Name="arrobot_setrotvel_sfn" SID="326">
+	<P Name="Description">Set rotational velocity of mobile robot (deg/sec, counterclockwise +)</P>
+	<P Name="Ports">[1]</P>
+	<P Name="Position">[10, 505, 160, 575]</P>
+	<P Name="ZOrder">326</P>
+	<P Name="AttributesFormatString">Set rotational velocity of mobile robot (deg/sec, counterclockwise +)</P>
+	<P Name="FunctionName">arrobot_setrotvel_sfn</P>
+	<P Name="EnableBusSupport">off</P>
+	<Object PropName="MaskObject" ObjectID="98" ClassName="Simulink.Mask">
+	  <P Name="Type" Class="char">Legacy Function</P>
+	  <P Name="Description" Class="char">This block allows you to call the legacy functions specified by the following Legacy Code Tool definition:
+def.SFunctionName = &apos;arrobot_setrotvel_sfn&apos;;
+def.OutputFcnSpec = &apos;void arrobot_setrotvel(double u1)&apos;;
+def.HeaderFiles = {&apos;ariac.h&apos;};
+def.HostLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.TargetLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.IncPaths = {&apos;../include&apos;, &apos;.&apos;};
+</P>
+	  <P Name="Help" Class="char">&lt;p&gt;This block was generated automatically by the Legacy Code Tool. For detailed help on this tool, call&lt;a href=&quot;matlab:legacy_code(&apos;help&apos;)&quot;&gt; legacy_code(&apos;help&apos;)&lt;/a&gt;.&lt;/p&gt;</P>
+	  <P Name="SelfModifiable" Class="char">on</P>
+	  <P Name="Display" Class="char">fprintf(&apos;%s&apos;,&apos;void arrobot_setrotvel(double u1)&apos;);</P>
+	  <P Name="IconRotate" Class="char">port</P>
+	  <P Name="IconUnits" Class="char">normalized</P>
+	  <Array PropName="Parameters" Type="Simulink.MaskParameter" Dimension="1*2">
+	    <Object ObjectID="99">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">SFunctionSpec</P>
+	      <P Name="Prompt" Class="char">SFunctionSpec</P>
+	      <P Name="Value" Class="char">void arrobot_setrotvel(double u1)</P>
+	      <P Name="Evaluate" Class="char">off</P>
+	      <P Name="Tunable" Class="char">off</P>
+	      <P Name="Visible" Class="char">off</P>
+	    </Object>
+	    <Object ObjectID="100">
+	      <P Name="Type" Class="char">checkbox</P>
+	      <P Name="Name" Class="char">ShowSpec</P>
+	      <P Name="Prompt" Class="char">Display function specification</P>
+	      <P Name="Value" Class="char">on</P>
+	      <P Name="Callback" Class="char">if strcmp(get_param(gcbh, &apos;ShowSpec&apos;), &apos;on&apos;)
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;SFunctionSpec&apos;)));
+else
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;FunctionName&apos;)));
+end</P>
+	    </Object>
+	  </Array>
+	</Object>
+      </Block>
+      <Block BlockType="S-Function" Name="arrobot_setvel_sfn" SID="325">
+	<P Name="Description">Set forward/back velocity of mobile robot (mm/sec)</P>
+	<P Name="Ports">[1]</P>
+	<P Name="Position">[10, 405, 160, 475]</P>
+	<P Name="ZOrder">325</P>
+	<P Name="AttributesFormatString">Set forward/back velocity of mobile robot (mm/sec)</P>
+	<P Name="FunctionName">arrobot_setvel_sfn</P>
+	<P Name="EnableBusSupport">off</P>
+	<Object PropName="MaskObject" ObjectID="101" ClassName="Simulink.Mask">
+	  <P Name="Type" Class="char">Legacy Function</P>
+	  <P Name="Description" Class="char">This block allows you to call the legacy functions specified by the following Legacy Code Tool definition:
+def.SFunctionName = &apos;arrobot_setvel_sfn&apos;;
+def.OutputFcnSpec = &apos;void arrobot_setvel(double u1)&apos;;
+def.HeaderFiles = {&apos;ariac.h&apos;};
+def.HostLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.TargetLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.IncPaths = {&apos;../include&apos;, &apos;.&apos;};
+</P>
+	  <P Name="Help" Class="char">&lt;p&gt;This block was generated automatically by the Legacy Code Tool. For detailed help on this tool, call&lt;a href=&quot;matlab:legacy_code(&apos;help&apos;)&quot;&gt; legacy_code(&apos;help&apos;)&lt;/a&gt;.&lt;/p&gt;</P>
+	  <P Name="SelfModifiable" Class="char">on</P>
+	  <P Name="Display" Class="char">fprintf(&apos;%s&apos;,&apos;void arrobot_setvel(double u1)&apos;);</P>
+	  <P Name="IconRotate" Class="char">port</P>
+	  <P Name="IconUnits" Class="char">normalized</P>
+	  <Array PropName="Parameters" Type="Simulink.MaskParameter" Dimension="1*2">
+	    <Object ObjectID="102">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">SFunctionSpec</P>
+	      <P Name="Prompt" Class="char">SFunctionSpec</P>
+	      <P Name="Value" Class="char">void arrobot_setvel(double u1)</P>
+	      <P Name="Evaluate" Class="char">off</P>
+	      <P Name="Tunable" Class="char">off</P>
+	      <P Name="Visible" Class="char">off</P>
+	    </Object>
+	    <Object ObjectID="103">
+	      <P Name="Type" Class="char">checkbox</P>
+	      <P Name="Name" Class="char">ShowSpec</P>
+	      <P Name="Prompt" Class="char">Display function specification</P>
+	      <P Name="Value" Class="char">on</P>
+	      <P Name="Callback" Class="char">if strcmp(get_param(gcbh, &apos;ShowSpec&apos;), &apos;on&apos;)
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;SFunctionSpec&apos;)));
+else
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;FunctionName&apos;)));
+end</P>
+	    </Object>
+	  </Array>
+	</Object>
+      </Block>
+      <Block BlockType="S-Function" Name="arrobot_setwheelvels_sfn" SID="328">
+	<P Name="Description">Set left, right wheel velocities separately (mm/sec), overrides vel, rotvel (Note: not implemnted in Seekur or LX)</P>
+	<P Name="Ports">[2]</P>
+	<P Name="Position">[10, 707, 160, 778]</P>
+	<P Name="ZOrder">328</P>
+	<P Name="AttributesFormatString">Set left, right wheel velocities separately (mm/sec), overrides vel, rotvel (Note: not implemnted in Seekur or LX)</P>
+	<P Name="FunctionName">arrobot_setwheelvels_sfn</P>
+	<P Name="EnableBusSupport">off</P>
+	<Object PropName="MaskObject" ObjectID="104" ClassName="Simulink.Mask">
+	  <P Name="Type" Class="char">Legacy Function</P>
+	  <P Name="Description" Class="char">This block allows you to call the legacy functions specified by the following Legacy Code Tool definition:
+def.SFunctionName = &apos;arrobot_setwheelvels_sfn&apos;;
+def.OutputFcnSpec = &apos;void arrobot_setwheelvels(double u1, double u2)&apos;;
+def.HeaderFiles = {&apos;ariac.h&apos;};
+def.HostLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.TargetLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.IncPaths = {&apos;../include&apos;, &apos;.&apos;};
+</P>
+	  <P Name="Help" Class="char">&lt;p&gt;This block was generated automatically by the Legacy Code Tool. For detailed help on this tool, call&lt;a href=&quot;matlab:legacy_code(&apos;help&apos;)&quot;&gt; legacy_code(&apos;help&apos;)&lt;/a&gt;.&lt;/p&gt;</P>
+	  <P Name="SelfModifiable" Class="char">on</P>
+	  <P Name="Display" Class="char">fprintf(&apos;%s&apos;,&apos;void arrobot_setwheelvels(double u1, double u2)&apos;);</P>
+	  <P Name="IconRotate" Class="char">port</P>
+	  <P Name="IconUnits" Class="char">normalized</P>
+	  <Array PropName="Parameters" Type="Simulink.MaskParameter" Dimension="1*2">
+	    <Object ObjectID="105">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">SFunctionSpec</P>
+	      <P Name="Prompt" Class="char">SFunctionSpec</P>
+	      <P Name="Value" Class="char">void arrobot_setwheelvels(double u1, double u2)</P>
+	      <P Name="Evaluate" Class="char">off</P>
+	      <P Name="Tunable" Class="char">off</P>
+	      <P Name="Visible" Class="char">off</P>
+	    </Object>
+	    <Object ObjectID="106">
+	      <P Name="Type" Class="char">checkbox</P>
+	      <P Name="Name" Class="char">ShowSpec</P>
+	      <P Name="Prompt" Class="char">Display function specification</P>
+	      <P Name="Value" Class="char">on</P>
+	      <P Name="Callback" Class="char">if strcmp(get_param(gcbh, &apos;ShowSpec&apos;), &apos;on&apos;)
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;SFunctionSpec&apos;)));
+else
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;FunctionName&apos;)));
+end</P>
+	    </Object>
+	  </Array>
+	</Object>
+      </Block>
+      <Block BlockType="S-Function" Name="arrobot_stop_sfn" SID="331">
+	<P Name="Description">Stop robot movement</P>
+	<P Name="Ports">[]</P>
+	<P Name="Position">[10, 1005, 160, 1075]</P>
+	<P Name="ZOrder">331</P>
+	<P Name="AttributesFormatString">Stop robot movement</P>
+	<P Name="FunctionName">arrobot_stop_sfn</P>
+	<P Name="EnableBusSupport">off</P>
+	<Object PropName="MaskObject" ObjectID="107" ClassName="Simulink.Mask">
+	  <P Name="Type" Class="char">Legacy Function</P>
+	  <P Name="Description" Class="char">This block allows you to call the legacy functions specified by the following Legacy Code Tool definition:
+def.SFunctionName = &apos;arrobot_stop_sfn&apos;;
+def.OutputFcnSpec = &apos;void arrobot_stop()&apos;;
+def.HeaderFiles = {&apos;ariac.h&apos;};
+def.HostLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.TargetLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.IncPaths = {&apos;../include&apos;, &apos;.&apos;};
+</P>
+	  <P Name="Help" Class="char">&lt;p&gt;This block was generated automatically by the Legacy Code Tool. For detailed help on this tool, call&lt;a href=&quot;matlab:legacy_code(&apos;help&apos;)&quot;&gt; legacy_code(&apos;help&apos;)&lt;/a&gt;.&lt;/p&gt;</P>
+	  <P Name="SelfModifiable" Class="char">on</P>
+	  <P Name="Display" Class="char">fprintf(&apos;%s&apos;,&apos;void arrobot_stop()&apos;);</P>
+	  <P Name="IconRotate" Class="char">port</P>
+	  <P Name="IconUnits" Class="char">normalized</P>
+	  <Array PropName="Parameters" Type="Simulink.MaskParameter" Dimension="1*2">
+	    <Object ObjectID="108">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">SFunctionSpec</P>
+	      <P Name="Prompt" Class="char">SFunctionSpec</P>
+	      <P Name="Value" Class="char">void arrobot_stop()</P>
+	      <P Name="Evaluate" Class="char">off</P>
+	      <P Name="Tunable" Class="char">off</P>
+	      <P Name="Visible" Class="char">off</P>
+	    </Object>
+	    <Object ObjectID="109">
+	      <P Name="Type" Class="char">checkbox</P>
+	      <P Name="Name" Class="char">ShowSpec</P>
+	      <P Name="Prompt" Class="char">Display function specification</P>
+	      <P Name="Value" Class="char">on</P>
+	      <P Name="Callback" Class="char">if strcmp(get_param(gcbh, &apos;ShowSpec&apos;), &apos;on&apos;)
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;SFunctionSpec&apos;)));
+else
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;FunctionName&apos;)));
+end</P>
+	    </Object>
+	  </Array>
+	</Object>
+      </Block>
+      <Block BlockType="S-Function" Name="arrobot_width_sfn" SID="339">
+	<P Name="Description">Width of mobile robot (mm)</P>
+	<P Name="Ports">[0, 1]</P>
+	<P Name="Position">[10, 1805, 160, 1875]</P>
+	<P Name="ZOrder">339</P>
+	<P Name="AttributesFormatString">Width of mobile robot (mm)</P>
+	<P Name="FunctionName">arrobot_width_sfn</P>
+	<P Name="EnableBusSupport">off</P>
+	<Object PropName="MaskObject" ObjectID="110" ClassName="Simulink.Mask">
+	  <P Name="Type" Class="char">Legacy Function</P>
+	  <P Name="Description" Class="char">This block allows you to call the legacy functions specified by the following Legacy Code Tool definition:
+def.SFunctionName = &apos;arrobot_width_sfn&apos;;
+def.OutputFcnSpec = &apos;double y1 = arrobot_width()&apos;;
+def.HeaderFiles = {&apos;ariac.h&apos;};
+def.HostLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.TargetLibFiles = {&apos;ariac_vc10_x64.lib&apos;, &apos;..\lib64\AriaVC10.lib&apos;};
+def.IncPaths = {&apos;../include&apos;, &apos;.&apos;};
+</P>
+	  <P Name="Help" Class="char">&lt;p&gt;This block was generated automatically by the Legacy Code Tool. For detailed help on this tool, call&lt;a href=&quot;matlab:legacy_code(&apos;help&apos;)&quot;&gt; legacy_code(&apos;help&apos;)&lt;/a&gt;.&lt;/p&gt;</P>
+	  <P Name="SelfModifiable" Class="char">on</P>
+	  <P Name="Display" Class="char">fprintf(&apos;%s&apos;,&apos;double y1 = arrobot_width()&apos;);</P>
+	  <P Name="IconRotate" Class="char">port</P>
+	  <P Name="IconUnits" Class="char">normalized</P>
+	  <Array PropName="Parameters" Type="Simulink.MaskParameter" Dimension="1*2">
+	    <Object ObjectID="111">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">SFunctionSpec</P>
+	      <P Name="Prompt" Class="char">SFunctionSpec</P>
+	      <P Name="Value" Class="char">double y1 = arrobot_width()</P>
+	      <P Name="Evaluate" Class="char">off</P>
+	      <P Name="Tunable" Class="char">off</P>
+	      <P Name="Visible" Class="char">off</P>
+	    </Object>
+	    <Object ObjectID="112">
+	      <P Name="Type" Class="char">checkbox</P>
+	      <P Name="Name" Class="char">ShowSpec</P>
+	      <P Name="Prompt" Class="char">Display function specification</P>
+	      <P Name="Value" Class="char">on</P>
+	      <P Name="Callback" Class="char">if strcmp(get_param(gcbh, &apos;ShowSpec&apos;), &apos;on&apos;)
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;SFunctionSpec&apos;)));
+else
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;FunctionName&apos;)));
+end</P>
+	    </Object>
+	  </Array>
+	</Object>
+      </Block>
+    </System>
+  </Library>
+</ModelInformation>

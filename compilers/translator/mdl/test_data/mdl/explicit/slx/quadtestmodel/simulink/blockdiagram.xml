@@ -1,0 +1,2645 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInformation Version="0.9">
+  <Model>
+    <GraphicalInterface>
+      <P Name="NumRootInports">0</P>
+      <P Name="NumRootOutports">0</P>
+      <P Name="ParameterArgumentNames"></P>
+      <P Name="ComputedModelVersion">1.83</P>
+      <P Name="NumModelReferences">0</P>
+      <P Name="NumTestPointedSignals">0</P>
+    </GraphicalInterface>
+    <P Name="SavedCharacterEncoding">windows-1252</P>
+    <P Name="SaveDefaultBlockParams">on</P>
+    <P Name="ScopeRefreshTime">0.035000</P>
+    <P Name="OverrideScopeRefreshTime">on</P>
+    <P Name="DisableAllScopes">off</P>
+    <P Name="DataTypeOverride">UseLocalSettings</P>
+    <P Name="DataTypeOverrideAppliesTo">AllNumericTypes</P>
+    <P Name="MinMaxOverflowLogging">UseLocalSettings</P>
+    <P Name="MinMaxOverflowArchiveMode">Overwrite</P>
+    <P Name="FPTRunName">Run 1</P>
+    <P Name="MaxMDLFileLineLength">120</P>
+    <Object PropName="BdWindowsInfo" ObjectID="1" ClassName="Simulink.BDWindowsInfo">
+      <Object PropName="WindowsInfo" ObjectID="2" ClassName="Simulink.WindowInfo">
+	<P Name="IsActive" Class="logical">1</P>
+	<P Name="Location" Class="double">[1358.0, -8.0, 1296.0, 1040.0]</P>
+	<Object PropName="ModelBrowserInfo" ObjectID="3" ClassName="Simulink.ModelBrowserInfo">
+	  <P Name="Visible" Class="logical">0</P>
+	  <P Name="DockPosition" Class="char">Left</P>
+	  <P Name="Width" Class="int32">50</P>
+	  <P Name="Height" Class="int32">50</P>
+	  <P Name="Filter" Class="int32">8</P>
+	</Object>
+	<Object PropName="ExplorerBarInfo" ObjectID="4" ClassName="Simulink.ExplorerBarInfo">
+	  <P Name="Visible" Class="logical">1</P>
+	</Object>
+	<Object PropName="EditorsInfo" ObjectID="5" ClassName="Simulink.EditorInfo">
+	  <P Name="IsActive" Class="logical">1</P>
+	  <P Name="ViewObjType" Class="char">SimulinkTopLevel</P>
+	  <P Name="LoadSaveID" Class="char">0</P>
+	  <P Name="Extents" Class="double">[1246.0, 866.0]</P>
+	  <P Name="ZoomFactor" Class="double">1.0</P>
+	  <P Name="Offset" Class="double">[116.26477832512307, -102.486658456486]</P>
+	</Object>
+      </Object>
+    </Object>
+    <ConfigManagerSettings>
+      <P Name="UpdateHistory">UpdateHistoryNever</P>
+      <P Name="ModifiedByFormat">%&lt;Auto&gt;</P>
+      <P Name="ModifiedDateFormat">%&lt;Auto&gt;</P>
+      <P Name="RTWModifiedTimeStamp">289485705</P>
+      <P Name="ModelVersionFormat">1.%&lt;AutoIncrement:83&gt;</P>
+      <P Name="ConfigurationManager">None</P>
+    </ConfigManagerSettings>
+    <EditorSettings>
+      <P Name="SampleTimeColors">off</P>
+      <P Name="SampleTimeAnnotations">off</P>
+      <P Name="LibraryLinkDisplay">disabled</P>
+      <P Name="WideLines">off</P>
+      <P Name="ShowLineDimensions">off</P>
+      <P Name="ShowPortDataTypes">off</P>
+      <P Name="ShowDesignRanges">off</P>
+      <P Name="ShowLoopsOnError">on</P>
+      <P Name="IgnoreBidirectionalLines">off</P>
+      <P Name="ShowStorageClass">off</P>
+      <P Name="ShowTestPointIcons">on</P>
+      <P Name="ShowSignalResolutionIcons">on</P>
+      <P Name="ShowViewerIcons">on</P>
+      <P Name="SortedOrder">off</P>
+      <P Name="ExecutionContextIcon">off</P>
+      <P Name="ShowLinearizationAnnotations">on</P>
+      <P Name="BlockNameDataTip">off</P>
+      <P Name="BlockParametersDataTip">off</P>
+      <P Name="BlockDescriptionStringDataTip">off</P>
+      <P Name="ToolBar">on</P>
+      <P Name="StatusBar">on</P>
+      <P Name="BrowserShowLibraryLinks">off</P>
+      <P Name="BrowserLookUnderMasks">off</P>
+    </EditorSettings>
+    <SimulationSettings>
+      <P Name="SimulationMode">normal</P>
+      <P Name="LinearizationMsg">none</P>
+      <P Name="Profile">off</P>
+      <P Name="ParamWorkspaceSource">MATLABWorkspace</P>
+      <P Name="AccelSystemTargetFile">accel.tlc</P>
+      <P Name="AccelTemplateMakefile">accel_default_tmf</P>
+      <P Name="AccelMakeCommand">make_rtw</P>
+      <P Name="TryForcingSFcnDF">off</P>
+      <Object PropName="DataLoggingOverride" ObjectID="6" ClassName="Simulink.SimulationData.ModelLoggingInfo">
+	<P Name="model_" Class="char">quadtestmodel</P>
+	<Array PropName="logAsSpecifiedByModels_" Type="Cell" Dimension="1*1">
+	  <Cell Class="char">quadtestmodel</Cell>
+	</Array>
+	<Array PropName="logAsSpecifiedByModelsSSIDs_" Type="Cell" Dimension="1*1">
+	  <Cell Class="char"></Cell>
+	</Array>
+      </Object>
+    </SimulationSettings>
+    <Verification>
+      <P Name="RecordCoverage">off</P>
+      <P Name="CovPath">/</P>
+      <P Name="CovSaveName">covdata</P>
+      <P Name="CovMetricSettings">dw</P>
+      <P Name="CovNameIncrementing">off</P>
+      <P Name="CovHtmlReporting">on</P>
+      <P Name="CovForceBlockReductionOff">on</P>
+      <P Name="covSaveCumulativeToWorkspaceVar">on</P>
+      <P Name="CovSaveSingleToWorkspaceVar">on</P>
+      <P Name="CovCumulativeVarName">covCumulativeData</P>
+      <P Name="CovCumulativeReport">off</P>
+      <P Name="CovReportOnPause">on</P>
+      <P Name="CovModelRefEnable">Off</P>
+      <P Name="CovExternalEMLEnable">off</P>
+    </Verification>
+    <ExternalMode>
+      <P Name="ExtModeBatchMode">off</P>
+      <P Name="ExtModeEnableFloating">on</P>
+      <P Name="ExtModeTrigType">manual</P>
+      <P Name="ExtModeTrigMode">normal</P>
+      <P Name="ExtModeTrigPort">1</P>
+      <P Name="ExtModeTrigElement">any</P>
+      <P Name="ExtModeTrigDuration">1000</P>
+      <P Name="ExtModeTrigDurationFloating">auto</P>
+      <P Name="ExtModeTrigHoldOff">0</P>
+      <P Name="ExtModeTrigDelay">0</P>
+      <P Name="ExtModeTrigDirection">rising</P>
+      <P Name="ExtModeTrigLevel">0</P>
+      <P Name="ExtModeArchiveMode">off</P>
+      <P Name="ExtModeAutoIncOneShot">off</P>
+      <P Name="ExtModeIncDirWhenArm">off</P>
+      <P Name="ExtModeAddSuffixToVar">off</P>
+      <P Name="ExtModeWriteAllDataToWs">off</P>
+      <P Name="ExtModeArmWhenConnect">on</P>
+      <P Name="ExtModeSkipDownloadWhenConnect">off</P>
+      <P Name="ExtModeLogAll">on</P>
+      <P Name="ExtModeAutoUpdateStatusClock">on</P>
+    </ExternalMode>
+    <EngineSettings>
+      <P Name="BufferReuse">on</P>
+    </EngineSettings>
+    <ModelReferenceSettings>
+      <P Name="ShowModelReferenceBlockVersion">off</P>
+      <P Name="ShowModelReferenceBlockIO">off</P>
+    </ModelReferenceSettings>
+    <ConfigurationSet>
+      <Array PropName="ConfigurationSets" Type="Handle" Dimension="1*1">
+	<Object ObjectID="7" Version="1.13.0" ClassName="Simulink.ConfigSet">
+	  <Array PropName="Components" Type="Handle" Dimension="1*8">
+	    <Object ObjectID="8" Version="1.13.0" ClassName="Simulink.SolverCC">
+	      <P Name="StartTime">0.0</P>
+	      <P Name="StopTime">10</P>
+	      <P Name="AbsTol">auto</P>
+	      <P Name="FixedStep">auto</P>
+	      <P Name="InitialStep">auto</P>
+	      <P Name="MaxNumMinSteps">-1</P>
+	      <P Name="MaxOrder">5</P>
+	      <P Name="ZcThreshold">auto</P>
+	      <P Name="ConsecutiveZCsStepRelTol">10*128*eps</P>
+	      <P Name="MaxConsecutiveZCs">1000</P>
+	      <P Name="ExtrapolationOrder">4</P>
+	      <P Name="NumberNewtonIterations">1</P>
+	      <P Name="MaxStep">auto</P>
+	      <P Name="MinStep">auto</P>
+	      <P Name="MaxConsecutiveMinStep">1</P>
+	      <P Name="RelTol">1e-3</P>
+	      <P Name="SolverMode">Auto</P>
+	      <P Name="EnableConcurrentExecution">off</P>
+	      <P Name="ConcurrentTasks">off</P>
+	      <P Name="Solver">ode45</P>
+	      <P Name="SolverName">ode45</P>
+	      <P Name="SolverJacobianMethodControl">auto</P>
+	      <P Name="ShapePreserveControl">DisableAll</P>
+	      <P Name="ZeroCrossControl">UseLocalSettings</P>
+	      <P Name="ZeroCrossAlgorithm">Nonadaptive</P>
+	      <P Name="AlgebraicLoopSolver">TrustRegion</P>
+	      <P Name="SolverResetMethod">Fast</P>
+	      <P Name="PositivePriorityOrder">off</P>
+	      <P Name="AutoInsertRateTranBlk">off</P>
+	      <P Name="SampleTimeConstraint">Unconstrained</P>
+	      <P Name="InsertRTBMode">Whenever possible</P>
+	    </Object>
+	    <Object ObjectID="9" Version="1.13.0" ClassName="Simulink.DataIOCC">
+	      <P Name="Decimation">1</P>
+	      <P Name="ExternalInput">[t, u]</P>
+	      <P Name="FinalStateName">xFinal</P>
+	      <P Name="InitialState">xInitial</P>
+	      <P Name="LimitDataPoints">on</P>
+	      <P Name="MaxDataPoints">1000</P>
+	      <P Name="LoadExternalInput">off</P>
+	      <P Name="LoadInitialState">off</P>
+	      <P Name="SaveFinalState">off</P>
+	      <P Name="SaveCompleteFinalSimState">off</P>
+	      <P Name="SaveFormat">Array</P>
+	      <P Name="SignalLoggingSaveFormat">ModelDataLogs</P>
+	      <P Name="SaveOutput">on</P>
+	      <P Name="SaveState">off</P>
+	      <P Name="SignalLogging">on</P>
+	      <P Name="DSMLogging">on</P>
+	      <P Name="InspectSignalLogs">off</P>
+	      <P Name="SaveTime">on</P>
+	      <P Name="ReturnWorkspaceOutputs">off</P>
+	      <P Name="StateSaveName">xout</P>
+	      <P Name="TimeSaveName">tout</P>
+	      <P Name="OutputSaveName">yout</P>
+	      <P Name="SignalLoggingName">logsout</P>
+	      <P Name="DSMLoggingName">dsmout</P>
+	      <P Name="OutputOption">RefineOutputTimes</P>
+	      <P Name="OutputTimes">[]</P>
+	      <P Name="ReturnWorkspaceOutputsName">out</P>
+	      <P Name="Refine">1</P>
+	    </Object>
+	    <Object ObjectID="10" Version="1.13.0" ClassName="Simulink.OptimizationCC">
+	      <Array PropName="DisabledProps" Type="Cell" Dimension="1*7">
+		<Cell Class="char">BooleansAsBitfields</Cell>
+		<Cell Class="char">PassReuseOutputArgsAs</Cell>
+		<Cell Class="char">PassReuseOutputArgsThreshold</Cell>
+		<Cell Class="char">ZeroExternalMemoryAtStartup</Cell>
+		<Cell Class="char">ZeroInternalMemoryAtStartup</Cell>
+		<Cell Class="char">OptimizeModelRefInitCode</Cell>
+		<Cell Class="char">NoFixptDivByZeroProtection</Cell>
+	      </Array>
+	      <P Name="BlockReduction">on</P>
+	      <P Name="BooleanDataType">on</P>
+	      <P Name="ConditionallyExecuteInputs">on</P>
+	      <P Name="InlineParams">off</P>
+	      <P Name="UseIntDivNetSlope">off</P>
+	      <P Name="UseFloatMulNetSlope">off</P>
+	      <P Name="UseSpecifiedMinMax">off</P>
+	      <P Name="InlineInvariantSignals">off</P>
+	      <P Name="OptimizeBlockIOStorage">on</P>
+	      <P Name="BufferReuse">on</P>
+	      <P Name="EnhancedBackFolding">off</P>
+	      <P Name="StrengthReduction">off</P>
+	      <P Name="ExpressionFolding">on</P>
+	      <P Name="BooleansAsBitfields">off</P>
+	      <P Name="BitfieldContainerType">uint_T</P>
+	      <P Name="EnableMemcpy">on</P>
+	      <P Name="MemcpyThreshold">64</P>
+	      <P Name="PassReuseOutputArgsAs">Structure reference</P>
+	      <P Name="ExpressionDepthLimit">2147483647</P>
+	      <P Name="FoldNonRolledExpr">on</P>
+	      <P Name="LocalBlockOutputs">on</P>
+	      <P Name="RollThreshold">5</P>
+	      <P Name="SystemCodeInlineAuto">off</P>
+	      <P Name="StateBitsets">off</P>
+	      <P Name="DataBitsets">off</P>
+	      <P Name="UseTempVars">off</P>
+	      <P Name="ZeroExternalMemoryAtStartup">on</P>
+	      <P Name="ZeroInternalMemoryAtStartup">on</P>
+	      <P Name="InitFltsAndDblsToZero">off</P>
+	      <P Name="NoFixptDivByZeroProtection">off</P>
+	      <P Name="EfficientFloat2IntCast">off</P>
+	      <P Name="EfficientMapNaN2IntZero">on</P>
+	      <P Name="OptimizeModelRefInitCode">off</P>
+	      <P Name="LifeSpan">inf</P>
+	      <P Name="MaxStackSize">Inherit from target</P>
+	      <P Name="BufferReusableBoundary">on</P>
+	      <P Name="SimCompilerOptimization">Off</P>
+	      <P Name="AccelVerboseBuild">off</P>
+	      <P Name="ParallelExecutionInRapidAccelerator">on</P>
+	    </Object>
+	    <Object ObjectID="11" Version="1.13.0" ClassName="Simulink.DebuggingCC">
+	      <P Name="RTPrefix">error</P>
+	      <P Name="ConsistencyChecking">none</P>
+	      <P Name="ArrayBoundsChecking">none</P>
+	      <P Name="SignalInfNanChecking">none</P>
+	      <P Name="SignalRangeChecking">none</P>
+	      <P Name="ReadBeforeWriteMsg">UseLocalSettings</P>
+	      <P Name="WriteAfterWriteMsg">UseLocalSettings</P>
+	      <P Name="WriteAfterReadMsg">UseLocalSettings</P>
+	      <P Name="AlgebraicLoopMsg">warning</P>
+	      <P Name="ArtificialAlgebraicLoopMsg">warning</P>
+	      <P Name="SaveWithDisabledLinksMsg">warning</P>
+	      <P Name="SaveWithParameterizedLinksMsg">warning</P>
+	      <P Name="CheckSSInitialOutputMsg">on</P>
+	      <P Name="UnderspecifiedInitializationDetection">Classic</P>
+	      <P Name="MergeDetectMultiDrivingBlocksExec">none</P>
+	      <P Name="CheckExecutionContextPreStartOutputMsg">off</P>
+	      <P Name="CheckExecutionContextRuntimeOutputMsg">off</P>
+	      <P Name="SignalResolutionControl">UseLocalSettings</P>
+	      <P Name="BlockPriorityViolationMsg">warning</P>
+	      <P Name="MinStepSizeMsg">warning</P>
+	      <P Name="TimeAdjustmentMsg">none</P>
+	      <P Name="MaxConsecutiveZCsMsg">error</P>
+	      <P Name="MaskedZcDiagnostic">warning</P>
+	      <P Name="IgnoredZcDiagnostic">warning</P>
+	      <P Name="SolverPrmCheckMsg">warning</P>
+	      <P Name="InheritedTsInSrcMsg">warning</P>
+	      <P Name="DiscreteInheritContinuousMsg">warning</P>
+	      <P Name="MultiTaskDSMMsg">error</P>
+	      <P Name="MultiTaskCondExecSysMsg">error</P>
+	      <P Name="MultiTaskRateTransMsg">error</P>
+	      <P Name="SingleTaskRateTransMsg">none</P>
+	      <P Name="TasksWithSamePriorityMsg">warning</P>
+	      <P Name="SigSpecEnsureSampleTimeMsg">warning</P>
+	      <P Name="CheckMatrixSingularityMsg">none</P>
+	      <P Name="IntegerOverflowMsg">warning</P>
+	      <P Name="Int32ToFloatConvMsg">warning</P>
+	      <P Name="ParameterDowncastMsg">error</P>
+	      <P Name="ParameterOverflowMsg">error</P>
+	      <P Name="ParameterUnderflowMsg">none</P>
+	      <P Name="ParameterPrecisionLossMsg">warning</P>
+	      <P Name="ParameterTunabilityLossMsg">warning</P>
+	      <P Name="FixptConstUnderflowMsg">none</P>
+	      <P Name="FixptConstOverflowMsg">none</P>
+	      <P Name="FixptConstPrecisionLossMsg">none</P>
+	      <P Name="UnderSpecifiedDataTypeMsg">none</P>
+	      <P Name="UnnecessaryDatatypeConvMsg">none</P>
+	      <P Name="VectorMatrixConversionMsg">none</P>
+	      <P Name="InvalidFcnCallConnMsg">error</P>
+	      <P Name="FcnCallInpInsideContextMsg">UseLocalSettings</P>
+	      <P Name="SignalLabelMismatchMsg">none</P>
+	      <P Name="UnconnectedInputMsg">warning</P>
+	      <P Name="UnconnectedOutputMsg">warning</P>
+	      <P Name="UnconnectedLineMsg">warning</P>
+	      <P Name="SFcnCompatibilityMsg">none</P>
+	      <P Name="FrameProcessingCompatibilityMsg">warning</P>
+	      <P Name="UniqueDataStoreMsg">none</P>
+	      <P Name="BusObjectLabelMismatch">warning</P>
+	      <P Name="RootOutportRequireBusObject">warning</P>
+	      <P Name="AssertControl">UseLocalSettings</P>
+	      <P Name="EnableOverflowDetection">off</P>
+	      <P Name="ModelReferenceIOMsg">none</P>
+	      <P Name="ModelReferenceMultiInstanceNormalModeStructChecksumCheck">error</P>
+	      <P Name="ModelReferenceVersionMismatchMessage">none</P>
+	      <P Name="ModelReferenceIOMismatchMessage">none</P>
+	      <P Name="ModelReferenceCSMismatchMessage">none</P>
+	      <P Name="UnknownTsInhSupMsg">warning</P>
+	      <P Name="ModelReferenceDataLoggingMessage">warning</P>
+	      <P Name="ModelReferenceSymbolNameMessage">warning</P>
+	      <P Name="ModelReferenceExtraNoncontSigs">error</P>
+	      <P Name="StateNameClashWarn">warning</P>
+	      <P Name="SimStateInterfaceChecksumMismatchMsg">warning</P>
+	      <P Name="SimStateOlderReleaseMsg">error</P>
+	      <P Name="InitInArrayFormatMsg">warning</P>
+	      <P Name="StrictBusMsg">ErrorLevel1</P>
+	      <P Name="BusNameAdapt">WarnAndRepair</P>
+	      <P Name="NonBusSignalsTreatedAsBus">none</P>
+	      <P Name="LoggingUnavailableSignals">error</P>
+	      <P Name="BlockIODiagnostic">none</P>
+	      <P Name="SFUnusedDataAndEventsDiag">warning</P>
+	      <P Name="SFUnexpectedBacktrackingDiag">warning</P>
+	      <P Name="SFInvalidInputDataAccessInChartInitDiag">warning</P>
+	      <P Name="SFNoUnconditionalDefaultTransitionDiag">warning</P>
+	      <P Name="SFTransitionOutsideNaturalParentDiag">warning</P>
+	      <P Name="SFUnconditionalTransitionShadowingDiag">warning</P>
+	      <P Name="SFUndirectedBroadcastEventsDiag">warning</P>
+	      <P Name="SFTransitionActionBeforeConditionDiag">warning</P>
+	    </Object>
+	    <Object ObjectID="12" Version="1.13.0" ClassName="Simulink.HardwareCC">
+	      <P Name="ProdBitPerChar">8</P>
+	      <P Name="ProdBitPerShort">16</P>
+	      <P Name="ProdBitPerInt">32</P>
+	      <P Name="ProdBitPerLong">32</P>
+	      <P Name="ProdBitPerLongLong">64</P>
+	      <P Name="ProdBitPerFloat">32</P>
+	      <P Name="ProdBitPerDouble">64</P>
+	      <P Name="ProdBitPerPointer">32</P>
+	      <P Name="ProdLargestAtomicInteger">Char</P>
+	      <P Name="ProdLargestAtomicFloat">None</P>
+	      <P Name="ProdIntDivRoundTo">Undefined</P>
+	      <P Name="ProdEndianess">Unspecified</P>
+	      <P Name="ProdWordSize">32</P>
+	      <P Name="ProdShiftRightIntArith">on</P>
+	      <P Name="ProdLongLongMode">off</P>
+	      <P Name="ProdHWDeviceType">32-bit Generic</P>
+	      <P Name="TargetBitPerChar">8</P>
+	      <P Name="TargetBitPerShort">16</P>
+	      <P Name="TargetBitPerInt">32</P>
+	      <P Name="TargetBitPerLong">32</P>
+	      <P Name="TargetBitPerLongLong">64</P>
+	      <P Name="TargetBitPerFloat">32</P>
+	      <P Name="TargetBitPerDouble">64</P>
+	      <P Name="TargetBitPerPointer">32</P>
+	      <P Name="TargetLargestAtomicInteger">Char</P>
+	      <P Name="TargetLargestAtomicFloat">None</P>
+	      <P Name="TargetShiftRightIntArith">on</P>
+	      <P Name="TargetLongLongMode">off</P>
+	      <P Name="TargetIntDivRoundTo">Undefined</P>
+	      <P Name="TargetEndianess">Unspecified</P>
+	      <P Name="TargetWordSize">32</P>
+	      <P Name="TargetTypeEmulationWarnSuppressLevel">0</P>
+	      <P Name="TargetPreprocMaxBitsSint">32</P>
+	      <P Name="TargetPreprocMaxBitsUint">32</P>
+	      <P Name="TargetHWDeviceType">Specified</P>
+	      <P Name="TargetUnknown">off</P>
+	      <P Name="ProdEqTarget">on</P>
+	    </Object>
+	    <Object ObjectID="13" Version="1.13.0" ClassName="Simulink.ModelReferenceCC">
+	      <P Name="UpdateModelReferenceTargets">IfOutOfDateOrStructuralChange</P>
+	      <P Name="CheckModelReferenceTargetMessage">error</P>
+	      <P Name="EnableParallelModelReferenceBuilds">off</P>
+	      <P Name="ParallelModelReferenceErrorOnInvalidPool">on</P>
+	      <P Name="ParallelModelReferenceMATLABWorkerInit">None</P>
+	      <P Name="ModelReferenceNumInstancesAllowed">Multi</P>
+	      <P Name="PropagateVarSize">Infer from blocks in model</P>
+	      <P Name="ModelReferencePassRootInputsByReference">on</P>
+	      <P Name="ModelReferenceMinAlgLoopOccurrences">off</P>
+	      <P Name="PropagateSignalLabelsOutOfModel">off</P>
+	      <P Name="SupportModelReferenceSimTargetCustomCode">off</P>
+	    </Object>
+	    <Object ObjectID="14" Version="1.13.0" ClassName="Simulink.SFSimCC">
+	      <P Name="SFSimEnableDebug">on</P>
+	      <P Name="SFSimOverflowDetection">on</P>
+	      <P Name="SFSimEcho">on</P>
+	      <P Name="SimBlas">on</P>
+	      <P Name="SimCtrlC">on</P>
+	      <P Name="SimExtrinsic">on</P>
+	      <P Name="SimIntegrity">on</P>
+	      <P Name="SimUseLocalCustomCode">off</P>
+	      <P Name="SimParseCustomCode">off</P>
+	      <P Name="SimBuildMode">sf_incremental_build</P>
+	    </Object>
+	    <Object BackupClass="Simulink.RTWCC" ObjectID="15" Version="1.13.0" ClassName="Simulink.RTWCC">
+	      <Array PropName="DisabledProps" Type="Cell" Dimension="1*6">
+		<Cell Class="char">IncludeHyperlinkInReport</Cell>
+		<Cell Class="char">GenerateTraceInfo</Cell>
+		<Cell Class="char">GenerateTraceReport</Cell>
+		<Cell Class="char">GenerateTraceReportSl</Cell>
+		<Cell Class="char">GenerateTraceReportSf</Cell>
+		<Cell Class="char">GenerateTraceReportEml</Cell>
+	      </Array>
+	      <P Name="SystemTargetFile">grt.tlc</P>
+	      <P Name="GenCodeOnly">off</P>
+	      <P Name="MakeCommand">make_rtw</P>
+	      <P Name="GenerateMakefile">on</P>
+	      <P Name="PackageGeneratedCodeAndArtifacts">off</P>
+	      <P Name="TemplateMakefile">grt_default_tmf</P>
+	      <P Name="GenerateReport">off</P>
+	      <P Name="SaveLog">off</P>
+	      <P Name="RTWVerbose">on</P>
+	      <P Name="RetainRTWFile">off</P>
+	      <P Name="ProfileTLC">off</P>
+	      <P Name="TLCDebug">off</P>
+	      <P Name="TLCCoverage">off</P>
+	      <P Name="TLCAssert">off</P>
+	      <P Name="ProcessScriptMode">Default</P>
+	      <P Name="ConfigurationMode">Optimized</P>
+	      <P Name="ConfigAtBuild">off</P>
+	      <P Name="RTWUseLocalCustomCode">off</P>
+	      <P Name="RTWUseSimCustomCode">off</P>
+	      <P Name="IncludeHyperlinkInReport">off</P>
+	      <P Name="LaunchReport">off</P>
+	      <P Name="PortableWordSizes">off</P>
+	      <P Name="GenerateErtSFunction">off</P>
+	      <P Name="CreateSILPILBlock">None</P>
+	      <P Name="CodeExecutionProfiling">off</P>
+	      <P Name="CodeExecutionProfileVariable">executionProfile</P>
+	      <P Name="CodeProfilingSaveOptions">SummaryOnly</P>
+	      <P Name="CodeProfilingInstrumentation">off</P>
+	      <P Name="SILDebugging">off</P>
+	      <P Name="TargetLang">C</P>
+	      <P Name="IncludeBusHierarchyInRTWFileBlockHierarchyMap">off</P>
+	      <P Name="IncludeERTFirstTime">off</P>
+	      <P Name="GenerateTraceInfo">off</P>
+	      <P Name="GenerateTraceReport">off</P>
+	      <P Name="GenerateTraceReportSl">off</P>
+	      <P Name="GenerateTraceReportSf">off</P>
+	      <P Name="GenerateTraceReportEml">off</P>
+	      <P Name="GenerateCodeInfo">off</P>
+	      <P Name="GenerateWebview">off</P>
+	      <P Name="GenerateCodeMetricsReport">off</P>
+	      <P Name="GenerateCodeReplacementReport">off</P>
+	      <P Name="RTWCompilerOptimization">Off</P>
+	      <P Name="CheckMdlBeforeBuild">Off</P>
+	      <P Name="CustomRebuildMode">OnUpdate</P>
+	      <Array PropName="Components" Type="Handle" Dimension="1*2">
+		<Object ObjectID="16" Version="1.13.0" ClassName="Simulink.CodeAppCC">
+		  <Array PropName="DisabledProps" Type="Cell" Dimension="1*19">
+		    <Cell Class="char">IgnoreCustomStorageClasses</Cell>
+		    <Cell Class="char">IgnoreTestpoints</Cell>
+		    <Cell Class="char">InsertBlockDesc</Cell>
+		    <Cell Class="char">SFDataObjDesc</Cell>
+		    <Cell Class="char">SimulinkDataObjDesc</Cell>
+		    <Cell Class="char">DefineNamingRule</Cell>
+		    <Cell Class="char">SignalNamingRule</Cell>
+		    <Cell Class="char">ParamNamingRule</Cell>
+		    <Cell Class="char">InlinedPrmAccess</Cell>
+		    <Cell Class="char">CustomSymbolStr</Cell>
+		    <Cell Class="char">CustomSymbolStrGlobalVar</Cell>
+		    <Cell Class="char">CustomSymbolStrType</Cell>
+		    <Cell Class="char">CustomSymbolStrField</Cell>
+		    <Cell Class="char">CustomSymbolStrFcn</Cell>
+		    <Cell Class="char">CustomSymbolStrFcnArg</Cell>
+		    <Cell Class="char">CustomSymbolStrBlkIO</Cell>
+		    <Cell Class="char">CustomSymbolStrTmpVar</Cell>
+		    <Cell Class="char">CustomSymbolStrMacro</Cell>
+		    <Cell Class="char">ReqsInCode</Cell>
+		  </Array>
+		  <P Name="ForceParamTrailComments">off</P>
+		  <P Name="GenerateComments">on</P>
+		  <P Name="IgnoreCustomStorageClasses">on</P>
+		  <P Name="IgnoreTestpoints">off</P>
+		  <P Name="IncHierarchyInIds">off</P>
+		  <P Name="MaxIdLength">31</P>
+		  <P Name="PreserveName">off</P>
+		  <P Name="PreserveNameWithParent">off</P>
+		  <P Name="ShowEliminatedStatement">off</P>
+		  <P Name="OperatorAnnotations">off</P>
+		  <P Name="IncAutoGenComments">off</P>
+		  <P Name="SimulinkDataObjDesc">off</P>
+		  <P Name="SFDataObjDesc">off</P>
+		  <P Name="MATLABFcnDesc">off</P>
+		  <P Name="IncDataTypeInIds">off</P>
+		  <P Name="MangleLength">1</P>
+		  <P Name="CustomSymbolStrGlobalVar">$R$N$M</P>
+		  <P Name="CustomSymbolStrType">$N$R$M_T</P>
+		  <P Name="CustomSymbolStrField">$N$M</P>
+		  <P Name="CustomSymbolStrFcn">$R$N$M$F</P>
+		  <P Name="CustomSymbolStrFcnArg">rt$I$N$M</P>
+		  <P Name="CustomSymbolStrBlkIO">rtb_$N$M</P>
+		  <P Name="CustomSymbolStrTmpVar">$N$M</P>
+		  <P Name="CustomSymbolStrMacro">$R$N$M</P>
+		  <P Name="DefineNamingRule">None</P>
+		  <P Name="ParamNamingRule">None</P>
+		  <P Name="SignalNamingRule">None</P>
+		  <P Name="InsertBlockDesc">off</P>
+		  <P Name="InsertPolySpaceComments">off</P>
+		  <P Name="SimulinkBlockComments">on</P>
+		  <P Name="MATLABSourceComments">off</P>
+		  <P Name="EnableCustomComments">off</P>
+		  <P Name="InternalIdentifier">Shortened</P>
+		  <P Name="InlinedPrmAccess">Literals</P>
+		  <P Name="ReqsInCode">off</P>
+		  <P Name="UseSimReservedNames">off</P>
+		</Object>
+		<Object BackupClass="Simulink.TargetCC" ObjectID="17" Version="1.13.0" ClassName="Simulink.GRTTargetCC">
+		  <Array PropName="DisabledProps" Type="Cell" Dimension="1*16">
+		    <Cell Class="char">GeneratePreprocessorConditionals</Cell>
+		    <Cell Class="char">IncludeMdlTerminateFcn</Cell>
+		    <Cell Class="char">CombineOutputUpdateFcns</Cell>
+		    <Cell Class="char">SuppressErrorStatus</Cell>
+		    <Cell Class="char">ERTCustomFileBanners</Cell>
+		    <Cell Class="char">GenerateSampleERTMain</Cell>
+		    <Cell Class="char">GenerateTestInterfaces</Cell>
+		    <Cell Class="char">ModelStepFunctionPrototypeControlCompliant</Cell>
+		    <Cell Class="char">CPPClassGenCompliant</Cell>
+		    <Cell Class="char">PortableWordSizes</Cell>
+		    <Cell Class="char">PurelyIntegerCode</Cell>
+		    <Cell Class="char">GenerateAllocFcn</Cell>
+		    <Cell Class="char">SupportComplex</Cell>
+		    <Cell Class="char">SupportAbsoluteTime</Cell>
+		    <Cell Class="char">SupportContinuousTime</Cell>
+		    <Cell Class="char">SupportNonInlinedSFcns</Cell>
+		  </Array>
+		  <P Name="TargetFcnLib">ansi_tfl_table_tmw.mat</P>
+		  <P Name="TargetLibSuffix"></P>
+		  <P Name="TargetPreCompLibLocation"></P>
+		  <P Name="CodeReplacementLibrary">ANSI_C</P>
+		  <P Name="UtilityFuncGeneration">Auto</P>
+		  <P Name="ERTMultiwordTypeDef">System defined</P>
+		  <P Name="ERTMultiwordLength">256</P>
+		  <P Name="MultiwordLength">2048</P>
+		  <P Name="GenerateFullHeader">on</P>
+		  <P Name="GenerateSampleERTMain">off</P>
+		  <P Name="GenerateTestInterfaces">off</P>
+		  <P Name="IsPILTarget">off</P>
+		  <P Name="ModelReferenceCompliant">on</P>
+		  <P Name="ParMdlRefBuildCompliant">on</P>
+		  <P Name="CompOptLevelCompliant">on</P>
+		  <P Name="ConcurrentExecutionCompliant">on</P>
+		  <P Name="IncludeMdlTerminateFcn">on</P>
+		  <P Name="GeneratePreprocessorConditionals">Disable all</P>
+		  <P Name="CombineOutputUpdateFcns">off</P>
+		  <P Name="CombineSignalStateStructs">off</P>
+		  <P Name="SuppressErrorStatus">off</P>
+		  <P Name="ERTFirstTimeCompliant">off</P>
+		  <P Name="IncludeFileDelimiter">Auto</P>
+		  <P Name="ERTCustomFileBanners">off</P>
+		  <P Name="SupportAbsoluteTime">on</P>
+		  <P Name="LogVarNameModifier">rt_</P>
+		  <P Name="MatFileLogging">on</P>
+		  <P Name="MultiInstanceERTCode">off</P>
+		  <P Name="SupportNonFinite">on</P>
+		  <P Name="SupportComplex">on</P>
+		  <P Name="PurelyIntegerCode">off</P>
+		  <P Name="SupportContinuousTime">on</P>
+		  <P Name="SupportNonInlinedSFcns">on</P>
+		  <P Name="SupportVariableSizeSignals">off</P>
+		  <P Name="EnableShiftOperators">on</P>
+		  <P Name="ParenthesesLevel">Nominal</P>
+		  <P Name="MATLABClassNameForMDSCustomization">Simulink.SoftwareTarget.GRTCustomization</P>
+		  <P Name="ModelStepFunctionPrototypeControlCompliant">off</P>
+		  <P Name="CPPClassGenCompliant">off</P>
+		  <P Name="AutosarCompliant">off</P>
+		  <P Name="GRTInterface">on</P>
+		  <P Name="GenerateAllocFcn">off</P>
+		  <P Name="UseMalloc">off</P>
+		  <P Name="ExtMode">off</P>
+		  <P Name="ExtModeStaticAlloc">off</P>
+		  <P Name="ExtModeTesting">off</P>
+		  <P Name="ExtModeStaticAllocSize">1000000</P>
+		  <P Name="ExtModeTransport">0</P>
+		  <P Name="ExtModeMexFile">ext_comm</P>
+		  <P Name="ExtModeIntrfLevel">Level1</P>
+		  <P Name="RTWCAPISignals">off</P>
+		  <P Name="RTWCAPIParams">off</P>
+		  <P Name="RTWCAPIStates">off</P>
+		  <P Name="RTWCAPIRootIO">off</P>
+		  <P Name="GenerateASAP2">off</P>
+		</Object>
+	      </Array>
+	    </Object>
+	  </Array>
+	  <P Name="Name">Configuration</P>
+	  <P Name="CurrentDlgPage">Simulation Target</P>
+	  <P Name="ConfigPrmDlgPosition"> [ 243, 69, 1123, 699 ] </P>
+	</Object>
+      </Array>
+      <Object Reference="true" PropName="ActiveConfigurationSet" ObjectID="7" ClassName="Simulink.ConfigSet">
+      </Object>
+    </ConfigurationSet>
+    <ConcurrentExecutionSettings>
+      <Object PropName="DataTransfer" ObjectID="18" ClassName="Simulink.GlobalDataTransfer">
+	<P Name="DefaultTransitionBetweenSyncTasks" Class="char">Ensure deterministic transfer (maximum delay)</P>
+	<P Name="DefaultTransitionBetweenAsyncTasks" Class="char">Ensure data integrity only</P>
+	<P Name="DefaultTransitionBetweenContTasks" Class="char">Ensure deterministic transfer (minimum delay)</P>
+	<P Name="DefaultExtrapolationMethodBetweenContTasks" Class="char">None</P>
+	<P Name="AutoInsertRateTranBlk" Class="logical">0</P>
+      </Object>
+      <P Name="ExplicitPartitioning">off</P>
+    </ConcurrentExecutionSettings>
+    <SystemDefaults>
+      <P Name="PaperOrientation">landscape</P>
+      <P Name="PaperPositionMode">auto</P>
+      <P Name="PaperType">A4</P>
+      <P Name="PaperUnits">centimeters</P>
+      <P Name="TiledPaperMargins">[1.270000, 1.270000, 1.270000, 1.270000]</P>
+      <P Name="TiledPageScale">1</P>
+      <P Name="ShowPageBoundaries">off</P>
+      <P Name="ModelBrowserVisibility">off</P>
+      <P Name="ModelBrowserWidth">200</P>
+      <P Name="ScreenColor">white</P>
+    </SystemDefaults>
+    <BlockDefaults>
+      <P Name="ForegroundColor">black</P>
+      <P Name="BackgroundColor">white</P>
+      <P Name="DropShadow">off</P>
+      <P Name="NamePlacement">normal</P>
+      <P Name="FontName">Helvetica</P>
+      <P Name="FontSize">10</P>
+      <P Name="FontWeight">normal</P>
+      <P Name="FontAngle">normal</P>
+      <P Name="ShowName">on</P>
+      <P Name="BlockRotation">0</P>
+      <P Name="BlockMirror">off</P>
+    </BlockDefaults>
+    <AnnotationDefaults>
+      <P Name="HorizontalAlignment">center</P>
+      <P Name="VerticalAlignment">middle</P>
+      <P Name="ForegroundColor">black</P>
+      <P Name="BackgroundColor">white</P>
+      <P Name="DropShadow">off</P>
+      <P Name="FontName">Helvetica</P>
+      <P Name="FontSize">10</P>
+      <P Name="FontWeight">normal</P>
+      <P Name="FontAngle">normal</P>
+      <P Name="UseDisplayTextAsClickCallback">off</P>
+    </AnnotationDefaults>
+    <LineDefaults>
+      <P Name="FontName">Helvetica</P>
+      <P Name="FontSize">9</P>
+      <P Name="FontWeight">normal</P>
+      <P Name="FontAngle">normal</P>
+    </LineDefaults>
+    <MaskDefaults>
+      <P Name="SelfModifiable">off</P>
+      <P Name="IconFrame">on</P>
+      <P Name="IconOpaque">on</P>
+      <P Name="RunInitForIconRedraw">off</P>
+      <P Name="IconRotate">none</P>
+      <P Name="PortRotate">default</P>
+      <P Name="IconUnits">autoscale</P>
+    </MaskDefaults>
+    <MaskParameterDefaults>
+      <P Name="Evaluate">on</P>
+      <P Name="Tunable">on</P>
+      <P Name="NeverSave">off</P>
+      <P Name="Internal">off</P>
+      <P Name="ReadOnly">off</P>
+      <P Name="Enabled">on</P>
+      <P Name="Visible">on</P>
+      <P Name="ToolTip">on</P>
+    </MaskParameterDefaults>
+    <BlockParameterDefaults>
+      <Block BlockType="Clock">
+	<P Name="DisplayTime">off</P>
+	<P Name="Decimation">10</P>
+      </Block>
+      <Block BlockType="Constant">
+	<P Name="Value">1</P>
+	<P Name="VectorParams1D">on</P>
+	<P Name="SamplingMode">Sample based</P>
+	<P Name="OutMin">[]</P>
+	<P Name="OutMax">[]</P>
+	<P Name="OutDataTypeStr">Inherit: Inherit from &apos;Constant value&apos;</P>
+	<P Name="LockScale">off</P>
+	<P Name="SampleTime">inf</P>
+	<P Name="FramePeriod">inf</P>
+	<P Name="PreserveConstantTs">off</P>
+      </Block>
+      <Block BlockType="Demux">
+	<P Name="Outputs">4</P>
+	<P Name="DisplayOption">none</P>
+	<P Name="BusSelectionMode">off</P>
+      </Block>
+      <Block BlockType="DiscretePulseGenerator">
+	<P Name="PulseType">Sample based</P>
+	<P Name="TimeSource">Use simulation time</P>
+	<P Name="Amplitude">1</P>
+	<P Name="Period">2</P>
+	<P Name="PulseWidth">1</P>
+	<P Name="PhaseDelay">0</P>
+	<P Name="SampleTime">1</P>
+	<P Name="VectorParams1D">on</P>
+      </Block>
+      <Block BlockType="DotProduct">
+	<P Name="SampleTime">-1</P>
+	<P Name="InputSameDT">on</P>
+	<P Name="OutMin">[]</P>
+	<P Name="OutMax">[]</P>
+	<P Name="OutDataTypeStr">Inherit: Same as first input</P>
+	<P Name="LockScale">off</P>
+	<P Name="RndMeth">Floor</P>
+	<P Name="SaturateOnIntegerOverflow">off</P>
+      </Block>
+      <Block BlockType="Fcn">
+	<P Name="Expr">sin(u[1])</P>
+	<P Name="SampleTime">-1</P>
+      </Block>
+      <Block BlockType="Gain">
+	<P Name="Gain">1</P>
+	<P Name="Multiplication">Element-wise(K.*u)</P>
+	<P Name="ParamMin">[]</P>
+	<P Name="ParamMax">[]</P>
+	<P Name="ParamDataTypeStr">Inherit: Same as input</P>
+	<P Name="OutMin">[]</P>
+	<P Name="OutMax">[]</P>
+	<P Name="OutDataTypeStr">Inherit: Same as input</P>
+	<P Name="LockScale">off</P>
+	<P Name="RndMeth">Floor</P>
+	<P Name="SaturateOnIntegerOverflow">on</P>
+	<P Name="SampleTime">-1</P>
+      </Block>
+      <Block BlockType="Ground">
+      </Block>
+      <Block BlockType="Inport">
+	<P Name="Port">1</P>
+	<P Name="OutputFunctionCall">off</P>
+	<P Name="OutMin">[]</P>
+	<P Name="OutMax">[]</P>
+	<P Name="OutDataTypeStr">Inherit: auto</P>
+	<P Name="LockScale">off</P>
+	<P Name="BusOutputAsStruct">off</P>
+	<P Name="PortDimensions">-1</P>
+	<P Name="VarSizeSig">Inherit</P>
+	<P Name="SampleTime">-1</P>
+	<P Name="SignalType">auto</P>
+	<P Name="SamplingMode">auto</P>
+	<P Name="LatchByDelayingOutsideSignal">off</P>
+	<P Name="LatchInputForFeedbackSignals">off</P>
+	<P Name="Interpolate">on</P>
+      </Block>
+      <Block BlockType="Integrator">
+	<P Name="ExternalReset">none</P>
+	<P Name="InitialConditionSource">internal</P>
+	<P Name="InitialCondition">0</P>
+	<P Name="LimitOutput">off</P>
+	<P Name="UpperSaturationLimit">inf</P>
+	<P Name="LowerSaturationLimit">-inf</P>
+	<P Name="ShowSaturationPort">off</P>
+	<P Name="ShowStatePort">off</P>
+	<P Name="AbsoluteTolerance">auto</P>
+	<P Name="IgnoreLimit">off</P>
+	<P Name="ZeroCross">on</P>
+	<P Name="ContinuousStateAttributes">&apos;&apos;</P>
+      </Block>
+      <Block BlockType="Math">
+	<P Name="Operator">exp</P>
+	<P Name="OutputSignalType">auto</P>
+	<P Name="SampleTime">-1</P>
+	<P Name="OutMin">[]</P>
+	<P Name="OutMax">[]</P>
+	<P Name="OutDataTypeStr">Inherit: Same as first input</P>
+	<P Name="LockScale">off</P>
+	<P Name="RndMeth">Floor</P>
+	<P Name="SaturateOnIntegerOverflow">on</P>
+	<P Name="IntermediateResultsDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="AlgorithmType">Newton-Raphson</P>
+	<P Name="Iterations">3</P>
+      </Block>
+      <Block BlockType="Mux">
+	<P Name="Inputs">4</P>
+	<P Name="DisplayOption">none</P>
+	<P Name="UseBusObject">off</P>
+	<P Name="BusObject">BusObject</P>
+	<P Name="NonVirtualBus">off</P>
+      </Block>
+      <Block BlockType="Outport">
+	<P Name="Port">1</P>
+	<P Name="OutMin">[]</P>
+	<P Name="OutMax">[]</P>
+	<P Name="OutDataTypeStr">Inherit: auto</P>
+	<P Name="LockScale">off</P>
+	<P Name="BusOutputAsStruct">off</P>
+	<P Name="PortDimensions">-1</P>
+	<P Name="VarSizeSig">Inherit</P>
+	<P Name="SampleTime">-1</P>
+	<P Name="SignalType">auto</P>
+	<P Name="SamplingMode">auto</P>
+	<P Name="SourceOfInitialOutputValue">Dialog</P>
+	<P Name="OutputWhenDisabled">held</P>
+	<P Name="InitialOutput">[]</P>
+      </Block>
+      <Block BlockType="Product">
+	<P Name="Inputs">2</P>
+	<P Name="Multiplication">Element-wise(.*)</P>
+	<P Name="CollapseMode">All dimensions</P>
+	<P Name="CollapseDim">1</P>
+	<P Name="InputSameDT">on</P>
+	<P Name="OutMin">[]</P>
+	<P Name="OutMax">[]</P>
+	<P Name="OutDataTypeStr">Inherit: Same as first input</P>
+	<P Name="LockScale">off</P>
+	<P Name="RndMeth">Zero</P>
+	<P Name="SaturateOnIntegerOverflow">on</P>
+	<P Name="SampleTime">-1</P>
+      </Block>
+      <Block BlockType="Reshape">
+	<P Name="OutputDimensionality">1-D array</P>
+	<P Name="OutputDimensions">[1,1]</P>
+      </Block>
+      <Block BlockType="S-Function">
+	<P Name="FunctionName">system</P>
+	<P Name="SFunctionModules">&apos;&apos;</P>
+	<P Name="PortCounts">[]</P>
+	<P Name="SFunctionDeploymentMode">off</P>
+      </Block>
+      <Block BlockType="Scope">
+	<P Name="ModelBased">off</P>
+	<P Name="TickLabels">OneTimeTick</P>
+	<P Name="ZoomMode">on</P>
+	<P Name="Grid">on</P>
+	<P Name="TimeRange">auto</P>
+	<P Name="YMin">-5</P>
+	<P Name="YMax">5</P>
+	<P Name="SaveToWorkspace">off</P>
+	<P Name="SaveName">ScopeData</P>
+	<P Name="DataFormat">Array</P>
+	<P Name="LimitDataPoints">on</P>
+	<P Name="MaxDataPoints">5000</P>
+	<P Name="Decimation">1</P>
+	<P Name="SampleInput">off</P>
+	<P Name="SampleTime">-1</P>
+      </Block>
+      <Block BlockType="Selector">
+	<P Name="NumberOfDimensions">1</P>
+	<P Name="IndexMode">One-based</P>
+	<P Name="InputPortWidth">-1</P>
+	<P Name="SampleTime">-1</P>
+      </Block>
+      <Block BlockType="SubSystem">
+	<P Name="ShowPortLabels">FromPortIcon</P>
+	<P Name="Permissions">ReadWrite</P>
+	<P Name="PermitHierarchicalResolution">All</P>
+	<P Name="TreatAsAtomicUnit">off</P>
+	<P Name="CheckFcnCallInpInsideContextMsg">off</P>
+	<P Name="SystemSampleTime">-1</P>
+	<P Name="RTWFcnNameOpts">Auto</P>
+	<P Name="RTWFileNameOpts">Auto</P>
+	<P Name="FunctionInterfaceSpec">void_void</P>
+	<P Name="RTWMemSecFuncInitTerm">Inherit from model</P>
+	<P Name="RTWMemSecFuncExecute">Inherit from model</P>
+	<P Name="RTWMemSecDataConstants">Inherit from model</P>
+	<P Name="RTWMemSecDataInternal">Inherit from model</P>
+	<P Name="RTWMemSecDataParameters">Inherit from model</P>
+	<P Name="SimViewingDevice">off</P>
+	<P Name="DataTypeOverride">UseLocalSettings</P>
+	<P Name="DataTypeOverrideAppliesTo">AllNumericTypes</P>
+	<P Name="MinMaxOverflowLogging">UseLocalSettings</P>
+	<P Name="SFBlockType">NONE</P>
+	<P Name="Variant">off</P>
+	<P Name="GeneratePreprocessorConditionals">off</P>
+      </Block>
+      <Block BlockType="Sum">
+	<P Name="IconShape">rectangular</P>
+	<P Name="Inputs">++</P>
+	<P Name="CollapseMode">All dimensions</P>
+	<P Name="CollapseDim">1</P>
+	<P Name="InputSameDT">on</P>
+	<P Name="AccumDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="OutMin">[]</P>
+	<P Name="OutMax">[]</P>
+	<P Name="OutDataTypeStr">Inherit: Same as first input</P>
+	<P Name="LockScale">off</P>
+	<P Name="RndMeth">Floor</P>
+	<P Name="SaturateOnIntegerOverflow">on</P>
+	<P Name="SampleTime">-1</P>
+      </Block>
+      <Block BlockType="Terminator">
+      </Block>
+    </BlockParameterDefaults>
+    <System>
+      <P Name="Location">[1358, -8, 2654, 1032]</P>
+      <P Name="Open">on</P>
+      <P Name="ZoomFactor">100</P>
+      <P Name="ReportName">simulink-default.rpt</P>
+      <P Name="SIDHighWatermark">38</P>
+      <Block BlockType="SubSystem" Name="6DoF (Quaternion)1" SID="21">
+	<P Name="Ports">[2, 9]</P>
+	<P Name="Position">[455, 229, 655, 431]</P>
+	<P Name="ZOrder">1</P>
+	<P Name="PermitHierarchicalResolution">ExplicitOnly</P>
+	<P Name="MinAlgLoopOccurrences">off</P>
+	<P Name="PropExecContextOutsideSubsystem">off</P>
+	<P Name="RTWSystemCode">Auto</P>
+	<P Name="FunctionWithSeparateData">off</P>
+	<P Name="Opaque">off</P>
+	<P Name="RequestExecContextInheritance">off</P>
+	<P Name="MaskHideContents">off</P>
+	<Object PropName="MaskObject" ObjectID="19" ClassName="Simulink.Mask">
+	  <P Name="Type" Class="char">6DoF EoM (Body Axis)</P>
+	  <P Name="Description" Class="char">Integrate the six-degrees-of-freedom equations of motion in body axis.</P>
+	  <P Name="Help" Class="char">eval(&apos;asbhelp(&apos;&apos;sixdof_quaternion&apos;&apos;)&apos;);</P>
+	  <P Name="Initialization" Class="char">ports=aeroicon(&apos;aeroblk6dofbody&apos;,&apos;icon&apos;);
+</P>
+	  <P Name="SelfModifiable" Class="char">on</P>
+	  <P Name="Display" Class="char">port_label(ports(1).type,ports(1).port,ports(1).txt,&apos;texmode&apos;,&apos;on&apos;);
+port_label(ports(2).type,ports(2).port,ports(2).txt,&apos;texmode&apos;,&apos;on&apos;);
+port_label(ports(3).type,ports(3).port,ports(3).txt,&apos;texmode&apos;,&apos;on&apos;);
+port_label(ports(4).type,ports(4).port,ports(4).txt,&apos;texmode&apos;,&apos;on&apos;);
+port_label(ports(5).type,ports(5).port,ports(5).txt,&apos;texmode&apos;,&apos;on&apos;);
+port_label(ports(6).type,ports(6).port,ports(6).txt,&apos;texmode&apos;,&apos;on&apos;);
+port_label(ports(7).type,ports(7).port,ports(7).txt,&apos;texmode&apos;,&apos;on&apos;);
+port_label(ports(8).type,ports(8).port,ports(8).txt,&apos;texmode&apos;,&apos;on&apos;);
+port_label(ports(9).type,ports(9).port,ports(9).txt,&apos;texmode&apos;,&apos;on&apos;);
+port_label(ports(10).type,ports(10).port,ports(10).txt,&apos;texmode&apos;,&apos;on&apos;);
+port_label(ports(11).type,ports(11).port,ports(11).txt,&apos;texmode&apos;,&apos;on&apos;);
+port_label(ports(12).type,ports(12).port,ports(12).txt,&apos;texmode&apos;,&apos;on&apos;);
+port_label(ports(13).type,ports(13).port,ports(13).txt,&apos;texmode&apos;,&apos;on&apos;);
+port_label(ports(14).type,ports(14).port,ports(14).txt,&apos;texmode&apos;,&apos;on&apos;);
+port_label(ports(15).type,ports(15).port,ports(15).txt,&apos;texmode&apos;,&apos;on&apos;);
+[x y xp yp highstr lowstr maxy miny]=aeroimage(&apos;sixdofbody&apos;,gcbh);
+text(0.5,maxy+0.065,highstr{:},&apos;horizontalAlignment&apos;,&apos;center&apos;)
+text(0.5,miny-0.05,lowstr{:},&apos;horizontalAlignment&apos;,&apos;center&apos;)
+plot(x,y);
+patch(xp, yp);
+port_label(&apos;output&apos;, 9, &apos;q&apos;);</P>
+	  <P Name="RunInitForIconRedraw" Class="char">on</P>
+	  <P Name="IconUnits" Class="char">normalized</P>
+	  <Array PropName="Parameters" Type="Simulink.MaskParameter" Dimension="1*14">
+	    <Object ObjectID="20">
+	      <P Name="Type" Class="char">popup</P>
+	      <Array PropName="TypeOptions" Type="Cell" Dimension="3*1">
+		<Cell Class="char">Metric (MKS)</Cell>
+		<Cell Class="char">English (Velocity in ft/s)</Cell>
+		<Cell Class="char">English (Velocity in kts)</Cell>
+	      </Array>
+	      <P Name="Name" Class="char">units</P>
+	      <P Name="Prompt" Class="char">Units:</P>
+	      <P Name="Value" Class="char">Metric (MKS)</P>
+	      <P Name="Evaluate" Class="char">off</P>
+	      <P Name="Tunable" Class="char">off</P>
+	    </Object>
+	    <Object ObjectID="21">
+	      <P Name="Type" Class="char">popup</P>
+	      <Array PropName="TypeOptions" Type="Cell" Dimension="3*1">
+		<Cell Class="char">Fixed</Cell>
+		<Cell Class="char">Simple Variable</Cell>
+		<Cell Class="char">Custom Variable</Cell>
+	      </Array>
+	      <P Name="Name" Class="char">mtype</P>
+	      <P Name="Prompt" Class="char">Mass type:</P>
+	      <P Name="Value" Class="char">Fixed</P>
+	      <P Name="Evaluate" Class="char">off</P>
+	      <P Name="Tunable" Class="char">off</P>
+	      <P Name="Callback" Class="char">aeroicon(&apos;aeroblk6dofbody&apos;);</P>
+	    </Object>
+	    <Object ObjectID="22">
+	      <P Name="Type" Class="char">popup</P>
+	      <Array PropName="TypeOptions" Type="Cell" Dimension="2*1">
+		<Cell Class="char">Euler Angles</Cell>
+		<Cell Class="char">Quaternion</Cell>
+	      </Array>
+	      <P Name="Name" Class="char">rep</P>
+	      <P Name="Prompt" Class="char">Representation:</P>
+	      <P Name="Value" Class="char">Quaternion</P>
+	      <P Name="Evaluate" Class="char">off</P>
+	      <P Name="Tunable" Class="char">off</P>
+	      <P Name="Callback" Class="char">aeroicon(&apos;aeroblk6dofbody&apos;);</P>
+	    </Object>
+	    <Object ObjectID="23">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">xme_0</P>
+	      <P Name="Prompt" Class="char">Initial position in inertial axes [Xe,Ye,Ze]:</P>
+	      <P Name="Value" Class="char">[0 0 0]</P>
+	    </Object>
+	    <Object ObjectID="24">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">Vm_0</P>
+	      <P Name="Prompt" Class="char">Initial velocity in body axes [U,v,w]:</P>
+	      <P Name="Value" Class="char">[0 0 0]</P>
+	    </Object>
+	    <Object ObjectID="25">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">eul_0</P>
+	      <P Name="Prompt" Class="char">Initial Euler orientation [roll, pitch, yaw]:</P>
+	      <P Name="Value" Class="char">[0 0 0]</P>
+	    </Object>
+	    <Object ObjectID="26">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">pm_0</P>
+	      <P Name="Prompt" Class="char">Initial body rotation rates [p,q,r]:</P>
+	      <P Name="Value" Class="char">[0 0 0]</P>
+	    </Object>
+	    <Object ObjectID="27">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">mass_0</P>
+	      <P Name="Prompt" Class="char">Initial mass:</P>
+	      <P Name="Value" Class="char">1.0</P>
+	    </Object>
+	    <Object ObjectID="28">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">mass_e</P>
+	      <P Name="Prompt" Class="char">Empty mass:</P>
+	      <P Name="Value" Class="char">0</P>
+	      <P Name="Visible" Class="char">off</P>
+	    </Object>
+	    <Object ObjectID="29">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">mass_f</P>
+	      <P Name="Prompt" Class="char">Full mass:</P>
+	      <P Name="Value" Class="char">0</P>
+	      <P Name="Visible" Class="char">off</P>
+	    </Object>
+	    <Object ObjectID="30">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">inertia</P>
+	      <P Name="Prompt" Class="char">Inertia:</P>
+	      <P Name="Value" Class="char">eye(3)</P>
+	    </Object>
+	    <Object ObjectID="31">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">inertia_e</P>
+	      <P Name="Prompt" Class="char">Empty inertia matrix:</P>
+	      <P Name="Value" Class="char">eye(3)</P>
+	      <P Name="Visible" Class="char">off</P>
+	    </Object>
+	    <Object ObjectID="32">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">inertia_f</P>
+	      <P Name="Prompt" Class="char">Full inertia matrix:</P>
+	      <P Name="Value" Class="char">eye(3)</P>
+	      <P Name="Visible" Class="char">off</P>
+	    </Object>
+	    <Object ObjectID="33">
+	      <P Name="Type" Class="char">edit</P>
+	      <P Name="Name" Class="char">k_quat</P>
+	      <P Name="Prompt" Class="char">Gain for quaternion normalization:</P>
+	      <P Name="Value" Class="char">1.0</P>
+	    </Object>
+	  </Array>
+	</Object>
+	<System>
+	  <P Name="Location">[1358, -8, 2654, 1032]</P>
+	  <P Name="Open">off</P>
+	  <P Name="ZoomFactor">100</P>
+	  <P Name="SIDHighWatermark">36</P>
+	  <P Name="SIDPrevWatermark">35</P>
+	  <Block BlockType="Inport" Name="Forces" SID="21:1">
+	    <P Name="Position">[20, 108, 50, 122]</P>
+	    <P Name="ZOrder">-1</P>
+	    <P Name="NamePlacement">alternate</P>
+	    <P Name="IconDisplay">Port number</P>
+	  </Block>
+	  <Block BlockType="Inport" Name="Moments" SID="21:2">
+	    <P Name="Position">[20, 323, 50, 337]</P>
+	    <P Name="ZOrder">-2</P>
+	    <P Name="Port">2</P>
+	    <P Name="IconDisplay">Port number</P>
+	  </Block>
+	  <Block BlockType="SubSystem" Name="Calculate DCM &amp;&#xA;Euler Angles" SID="21:35">
+	    <P Name="Ports">[1, 3]</P>
+	    <P Name="Position">[540, 266, 610, 324]</P>
+	    <P Name="ZOrder">1</P>
+	    <P Name="AncestorBlock">aerolib6dofsys/DCM &amp; Euler Angles (Quaternion)</P>
+	    <P Name="LibraryVersion">*1.74</P>
+	    <P Name="PermitHierarchicalResolution">ExplicitOnly</P>
+	    <P Name="MinAlgLoopOccurrences">off</P>
+	    <P Name="PropExecContextOutsideSubsystem">off</P>
+	    <P Name="RTWSystemCode">Auto</P>
+	    <P Name="FunctionWithSeparateData">off</P>
+	    <P Name="Opaque">off</P>
+	    <P Name="RequestExecContextInheritance">off</P>
+	    <P Name="MaskHideContents">off</P>
+	    <Object PropName="MaskObject" ObjectID="34" ClassName="Simulink.Mask">
+	      <P Name="Type" Class="char">DCM &amp; Euler Angles (Quaternion)</P>
+	    </Object>
+	    <System>
+	      <P Name="Location">[1358, -8, 2654, 1032]</P>
+	      <P Name="Open">off</P>
+	      <P Name="ZoomFactor">100</P>
+	      <P Name="SIDHighWatermark">301</P>
+	      <P Name="SIDPrevWatermark">300</P>
+	      <Block BlockType="Inport" Name="p q r" SID="21:35:46">
+		<P Name="Position">[25, 33, 55, 47]</P>
+		<P Name="ZOrder">-1</P>
+		<P Name="IconDisplay">Port number</P>
+	      </Block>
+	      <Block BlockType="Constant" Name="Initial&#xA;Euler Angles" SID="21:35:47">
+		<P Name="Position">[60, 120, 105, 150]</P>
+		<P Name="ZOrder">-2</P>
+		<P Name="Value">eul_0</P>
+	      </Block>
+	      <Block BlockType="Reference" Name="Quaternions to &#xA;Direction Cosine Matrix" SID="21:35:48">
+		<P Name="Ports">[1, 1]</P>
+		<P Name="Position">[345, 48, 410, 102]</P>
+		<P Name="ZOrder">-3</P>
+		<P Name="LibraryVersion">1.275</P>
+		<P Name="SourceBlock">aerolibtransform2/Quaternions to 
+Direction Cosine Matrix</P>
+		<P Name="SourceType">Quaternion2DCM</P>
+	      </Block>
+	      <Block BlockType="Reference" Name="Quaternions to Rotation Angles" SID="21:35:49">
+		<P Name="Ports">[1, 1]</P>
+		<P Name="Position">[330, 174, 400, 216]</P>
+		<P Name="ZOrder">-4</P>
+		<P Name="AttributesFormatString">Rotation Order: %&lt;rotationOrder&gt;</P>
+		<P Name="LibraryVersion">1.275</P>
+		<P Name="SourceBlock">aerolibtransform2/Quaternions to Rotation Angles</P>
+		<P Name="SourceType">Quat2Ang</P>
+		<P Name="rotationOrder">ZYX</P>
+	      </Block>
+	      <Block BlockType="Reference" Name="Rotation Angles to Quaternions" SID="21:35:50">
+		<P Name="Ports">[1, 1]</P>
+		<P Name="Position">[175, 114, 245, 156]</P>
+		<P Name="ZOrder">-5</P>
+		<P Name="AttributesFormatString">Rotation Order: %&lt;rotationOrder&gt;</P>
+		<P Name="LibraryVersion">1.275</P>
+		<P Name="SourceBlock">aerolibtransform2/Rotation Angles to Quaternions</P>
+		<P Name="SourceType">Ang2Quat</P>
+		<P Name="rotationOrder">ZYX</P>
+	      </Block>
+	      <Block BlockType="Selector" Name="Selector" SID="21:35:51">
+		<P Name="Ports">[1, 1]</P>
+		<P Name="Position">[420, 176, 440, 214]</P>
+		<P Name="ZOrder">-6</P>
+		<P Name="NamePlacement">alternate</P>
+		<P Name="ShowName">off</P>
+		<P Name="InputPortWidth">3</P>
+		<P Name="IndexOptions">Index vector (dialog)</P>
+		<P Name="Indices">[3 2 1]</P>
+		<P Name="OutputSizes">1</P>
+	      </Block>
+	      <Block BlockType="Selector" Name="Selector1" SID="21:35:52">
+		<P Name="Ports">[1, 1]</P>
+		<P Name="Position">[130, 116, 150, 154]</P>
+		<P Name="ZOrder">-7</P>
+		<P Name="NamePlacement">alternate</P>
+		<P Name="ShowName">off</P>
+		<P Name="InputPortWidth">3</P>
+		<P Name="IndexOptions">Index vector (dialog)</P>
+		<P Name="Indices">[3 2 1]</P>
+		<P Name="OutputSizes">1</P>
+	      </Block>
+	      <Block BlockType="Integrator" Name="q0&#xA;q1&#xA;q2&#xA;q3" SID="21:35:53">
+		<P Name="Ports">[2, 1]</P>
+		<P Name="Position">[270, 39, 300, 106]</P>
+		<P Name="ZOrder">-8</P>
+		<P Name="InitialConditionSource">external</P>
+		<P Name="InitialCondition">[e0_0 e1_0 e2_0 e3_0]</P>
+	      </Block>
+	      <Block BlockType="SubSystem" Name="qdot" SID="21:35:54">
+		<P Name="Ports">[2, 1]</P>
+		<P Name="Position">[80, 26, 175, 79]</P>
+		<P Name="ZOrder">-9</P>
+		<P Name="MinAlgLoopOccurrences">off</P>
+		<P Name="PropExecContextOutsideSubsystem">off</P>
+		<P Name="RTWSystemCode">Auto</P>
+		<P Name="FunctionWithSeparateData">off</P>
+		<P Name="Opaque">off</P>
+		<P Name="RequestExecContextInheritance">off</P>
+		<P Name="MaskHideContents">off</P>
+		<System>
+		  <P Name="Location">[1358, -8, 2654, 1032]</P>
+		  <P Name="Open">off</P>
+		  <P Name="ZoomFactor">100</P>
+		  <Block BlockType="Inport" Name="p&#xA;q&#xA;r" SID="21:35:55">
+		    <P Name="Position">[250, 65, 270, 85]</P>
+		    <P Name="ZOrder">-1</P>
+		    <P Name="NamePlacement">alternate</P>
+		    <P Name="IconDisplay">Port number</P>
+		  </Block>
+		  <Block BlockType="Inport" Name="q0&#xA;q1&#xA;q2&#xA;q3" SID="21:35:56">
+		    <P Name="Position">[15, 90, 35, 110]</P>
+		    <P Name="ZOrder">-2</P>
+		    <P Name="Port">2</P>
+		    <P Name="IconDisplay">Port number</P>
+		  </Block>
+		  <Block BlockType="Constant" Name="Constant" SID="21:35:57">
+		    <P Name="Position">[90, 110, 120, 140]</P>
+		    <P Name="ZOrder">-3</P>
+		    <P Name="ShowName">off</P>
+		  </Block>
+		  <Block BlockType="DotProduct" Name="Dot Product" SID="21:35:58">
+		    <P Name="Position">[90, 156, 120, 189]</P>
+		    <P Name="ZOrder">-4</P>
+		    <P Name="InputSameDT">off</P>
+		    <P Name="OutDataTypeStr">Inherit: Inherit via internal rule</P>
+		  </Block>
+		  <Block BlockType="Gain" Name="High Gain&#xA;Quaternion&#xA;Normalization" SID="21:35:59">
+		    <P Name="Position">[175, 106, 270, 144]</P>
+		    <P Name="ZOrder">-5</P>
+		    <P Name="Gain">k_quat</P>
+		  </Block>
+		  <Block BlockType="Mux" Name="Mux1" SID="21:35:60">
+		    <P Name="Ports">[3, 1]</P>
+		    <P Name="Position">[295, 64, 300, 136]</P>
+		    <P Name="ZOrder">-6</P>
+		    <P Name="ShowName">off</P>
+		    <P Name="Inputs">[3 4 1]</P>
+		    <P Name="DisplayOption">bar</P>
+		  </Block>
+		  <Block BlockType="Mux" Name="Mux2" SID="21:35:61">
+		    <P Name="Ports">[4, 1]</P>
+		    <P Name="Position">[650, 78, 655, 137]</P>
+		    <P Name="ZOrder">-7</P>
+		    <P Name="ShowName">off</P>
+		    <P Name="DisplayOption">bar</P>
+		  </Block>
+		  <Block BlockType="Sum" Name="Sum" SID="21:35:62">
+		    <P Name="Ports">[2, 1]</P>
+		    <P Name="Position">[135, 115, 155, 135]</P>
+		    <P Name="ZOrder">-8</P>
+		    <P Name="ShowName">off</P>
+		    <P Name="IconShape">round</P>
+		    <P Name="Inputs">|+-</P>
+		  </Block>
+		  <Block BlockType="Fcn" Name="q0dot" SID="21:35:63">
+		    <P Name="Position">[330, 43, 570, 67]</P>
+		    <P Name="ZOrder">-9</P>
+		    <P Name="Expr">-0.5 * ( u[5]*u[1]+u[6]*u[2]+u[7]*u[3] ) + u[8]*u[4]</P>
+		  </Block>
+		  <Block BlockType="Fcn" Name="q1dot" SID="21:35:64">
+		    <P Name="Position">[335, 87, 570, 113]</P>
+		    <P Name="ZOrder">-10</P>
+		    <P Name="Expr">0.5 * ( u[4]*u[1]+u[6]*u[3]-u[7]*u[2] ) + u[8]*u[5]</P>
+		  </Block>
+		  <Block BlockType="Fcn" Name="q2dot" SID="21:35:65">
+		    <P Name="Position">[335, 139, 570, 161]</P>
+		    <P Name="ZOrder">-11</P>
+		    <P Name="Expr">0.5 * ( u[4]*u[2]+u[7]*u[1]-u[5]*u[3] ) + u[8]*u[6]</P>
+		  </Block>
+		  <Block BlockType="Fcn" Name="q3dot" SID="21:35:66">
+		    <P Name="Position">[335, 185, 570, 205]</P>
+		    <P Name="ZOrder">-12</P>
+		    <P Name="Expr">0.5 * ( u[4]*u[3]+u[5]*u[2]-u[6]*u[1] ) + u[8]*u[7]</P>
+		  </Block>
+		  <Block BlockType="Outport" Name="qdot" SID="21:35:67">
+		    <P Name="Position">[700, 100, 720, 120]</P>
+		    <P Name="ZOrder">-13</P>
+		    <P Name="IconDisplay">Port number</P>
+		    <P Name="InitialOutput">0</P>
+		  </Block>
+		  <Line>
+		    <P Name="Src">21:35:55#out:1</P>
+		    <P Name="Dst">21:35:60#in:1</P>
+		  </Line>
+		  <Line>
+		    <P Name="Src">21:35:58#out:1</P>
+		    <P Name="Points">[20, 0]</P>
+		    <P Name="Dst">21:35:62#in:2</P>
+		  </Line>
+		  <Line>
+		    <P Name="Src">21:35:59#out:1</P>
+		    <P Name="Dst">21:35:60#in:3</P>
+		  </Line>
+		  <Line>
+		    <P Name="Src">21:35:62#out:1</P>
+		    <P Name="Dst">21:35:59#in:1</P>
+		  </Line>
+		  <Line>
+		    <P Name="Src">21:35:57#out:1</P>
+		    <P Name="Dst">21:35:62#in:1</P>
+		  </Line>
+		  <Line>
+		    <P Name="Src">21:35:61#out:1</P>
+		    <P Name="Dst">21:35:67#in:1</P>
+		  </Line>
+		  <Line>
+		    <P Name="Src">21:35:63#out:1</P>
+		    <P Name="Points">[15, 0; 0, 30]</P>
+		    <P Name="Dst">21:35:61#in:1</P>
+		  </Line>
+		  <Line>
+		    <P Name="Src">21:35:64#out:1</P>
+		    <P Name="Dst">21:35:61#in:2</P>
+		  </Line>
+		  <Line>
+		    <P Name="Src">21:35:65#out:1</P>
+		    <P Name="Points">[15, 0; 0, -35]</P>
+		    <P Name="Dst">21:35:61#in:3</P>
+		  </Line>
+		  <Line>
+		    <P Name="Src">21:35:60#out:1</P>
+		    <P Name="Points">[-20, 0; 25, 0]</P>
+		    <Branch>
+		    <P Name="Points">[0, 50]</P>
+		    <Branch>
+		    <P Name="Dst">21:35:65#in:1</P>
+		    </Branch>
+		    <Branch>
+		    <P Name="Points">[0, 45]</P>
+		    <P Name="Dst">21:35:66#in:1</P>
+		    </Branch>
+		    </Branch>
+		    <Branch>
+		    <P Name="Points">[0, -45]</P>
+		    <P Name="Dst">21:35:63#in:1</P>
+		    </Branch>
+		    <Branch>
+		    <P Name="Points">[25, 0]</P>
+		    <P Name="Dst">21:35:64#in:1</P>
+		    </Branch>
+		  </Line>
+		  <Line>
+		    <P Name="Src">21:35:66#out:1</P>
+		    <P Name="Points">[25, 0; 0, -65]</P>
+		    <P Name="Dst">21:35:61#in:4</P>
+		  </Line>
+		  <Line>
+		    <P Name="Src">21:35:56#out:1</P>
+		    <P Name="Points">[30, 0]</P>
+		    <Branch>
+		    <P Name="Points">[0, 65]</P>
+		    <Branch>
+		    <P Name="Dst">21:35:58#in:1</P>
+		    </Branch>
+		    <Branch>
+		    <P Name="Points">[0, 15]</P>
+		    <P Name="Dst">21:35:58#in:2</P>
+		    </Branch>
+		    </Branch>
+		    <Branch>
+		    <P Name="Dst">21:35:60#in:2</P>
+		    </Branch>
+		  </Line>
+		</System>
+	      </Block>
+	      <Block BlockType="Outport" Name="DCM" SID="21:35:68">
+		<P Name="Position">[435, 68, 465, 82]</P>
+		<P Name="ZOrder">-10</P>
+		<P Name="IconDisplay">Port number</P>
+	      </Block>
+	      <Block BlockType="Outport" Name="Euler" SID="21:35:69">
+		<P Name="Position">[460, 188, 490, 202]</P>
+		<P Name="ZOrder">-11</P>
+		<P Name="Port">2</P>
+		<P Name="IconDisplay">Port number</P>
+	      </Block>
+	      <Block BlockType="Outport" Name="q" SID="21:35:301">
+		<P Name="Position">[450, 128, 480, 142]</P>
+		<P Name="ZOrder">1</P>
+		<P Name="Port">3</P>
+		<P Name="IconDisplay">Port number</P>
+	      </Block>
+	      <Line>
+		<P Name="Src">21:35:52#out:1</P>
+		<P Name="Dst">21:35:50#in:1</P>
+	      </Line>
+	      <Line>
+		<P Name="Src">21:35:51#out:1</P>
+		<P Name="Dst">21:35:69#in:1</P>
+	      </Line>
+	      <Line>
+		<P Name="Src">21:35:49#out:1</P>
+		<P Name="Dst">21:35:51#in:1</P>
+	      </Line>
+	      <Line>
+		<P Name="Src">21:35:48#out:1</P>
+		<P Name="Dst">21:35:68#in:1</P>
+	      </Line>
+	      <Line>
+		<P Name="Src">21:35:46#out:1</P>
+		<P Name="Dst">21:35:54#in:1</P>
+	      </Line>
+	      <Line>
+		<P Name="Src">21:35:47#out:1</P>
+		<P Name="Dst">21:35:52#in:1</P>
+	      </Line>
+	      <Line>
+		<P Name="Src">21:35:50#out:1</P>
+		<P Name="Points">[5, 0]</P>
+		<P Name="Dst">21:35:53#in:2</P>
+	      </Line>
+	      <Line>
+		<P Name="Src">21:35:53#out:1</P>
+		<P Name="Points">[0, 0]</P>
+		<Branch>
+		  <P Name="Dst">21:35:48#in:1</P>
+		</Branch>
+		<Branch>
+		  <P Name="Points">[0, 60]</P>
+		  <Branch>
+		    <P Name="Dst">21:35:301#in:1</P>
+		  </Branch>
+		  <Branch>
+		    <P Name="Points">[0, 60]</P>
+		    <Branch>
+		    <P Name="Dst">21:35:49#in:1</P>
+		    </Branch>
+		    <Branch>
+		    <P Name="Points">[-255, 0; 0, -130]</P>
+		    <P Name="Dst">21:35:54#in:2</P>
+		    </Branch>
+		  </Branch>
+		</Branch>
+	      </Line>
+	      <Line>
+		<P Name="Src">21:35:54#out:1</P>
+		<P Name="Dst">21:35:53#in:1</P>
+	      </Line>
+	    </System>
+	  </Block>
+	  <Block BlockType="Reference" Name="Calculate omega_dot" SID="21:4">
+	    <P Name="Ports">[3, 1]</P>
+	    <P Name="Position">[265, 239, 385, 351]</P>
+	    <P Name="ZOrder">-4</P>
+	    <P Name="LibraryVersion">1.74</P>
+	    <P Name="SourceBlock">aerolib6dofsys/Calculate omega_dot</P>
+	    <P Name="SourceType">SubSystem</P>
+	  </Block>
+	  <Block BlockType="Reference" Name="Determine Force, &#xA;Mass &amp; Inertia" SID="21:5">
+	    <P Name="Ports">[6, 4]</P>
+	    <P Name="Position">[70, 76, 140, 229]</P>
+	    <P Name="ZOrder">-5</P>
+	    <P Name="LibraryVersion">1.74</P>
+	    <P Name="SourceBlock">aerolib6dofsys/Mass &amp; Inertia (fixed)</P>
+	    <P Name="SourceType">Mass &amp; Inertia (fixed)</P>
+	    <P Name="ShowPortLabels">FromPortIcon</P>
+	    <P Name="SystemSampleTime">-1</P>
+	    <P Name="FunctionWithSeparateData">off</P>
+	    <P Name="GeneratePreprocessorConditionals">off</P>
+	  </Block>
+	  <Block BlockType="Ground" Name="I" SID="21:6">
+	    <P Name="Position">[20, 183, 50, 197]</P>
+	    <P Name="ZOrder">-6</P>
+	    <P Name="ShowName">off</P>
+	  </Block>
+	  <Block BlockType="Ground" Name="I_dot" SID="21:7">
+	    <P Name="Position">[20, 208, 50, 222]</P>
+	    <P Name="ZOrder">-7</P>
+	    <P Name="ShowName">off</P>
+	  </Block>
+	  <Block BlockType="Terminator" Name="Out9" SID="21:8">
+	    <P Name="Position">[155, 208, 185, 222]</P>
+	    <P Name="ZOrder">-8</P>
+	    <P Name="ShowName">off</P>
+	  </Block>
+	  <Block BlockType="Product" Name="Product" SID="21:9">
+	    <P Name="Ports">[2, 1]</P>
+	    <P Name="Position">[170, 76, 205, 154]</P>
+	    <P Name="ZOrder">-9</P>
+	    <P Name="ShowName">off</P>
+	    <P Name="Inputs">*/</P>
+	    <P Name="InputSameDT">off</P>
+	    <P Name="RndMeth">Floor</P>
+	  </Block>
+	  <Block BlockType="Sum" Name="Sum" SID="21:10">
+	    <P Name="Ports">[2, 1]</P>
+	    <P Name="Position">[235, 105, 255, 125]</P>
+	    <P Name="ZOrder">-10</P>
+	    <P Name="ShowName">off</P>
+	    <P Name="IconShape">round</P>
+	    <P Name="Inputs">|++</P>
+	    <P Name="InputSameDT">off</P>
+	    <P Name="OutDataTypeStr">Inherit: Inherit via internal rule</P>
+	  </Block>
+	  <Block BlockType="Math" Name="Transpose" SID="21:11">
+	    <P Name="Ports">[1, 1]</P>
+	    <P Name="Position">[605, 225, 635, 255]</P>
+	    <P Name="ZOrder">-11</P>
+	    <P Name="BlockRotation">270</P>
+	    <P Name="Operator">transpose</P>
+	  </Block>
+	  <Block BlockType="Reference" Name="Vbxw" SID="21:12">
+	    <P Name="Ports">[2, 1]</P>
+	    <P Name="Position">[300, 164, 380, 206]</P>
+	    <P Name="ZOrder">-12</P>
+	    <P Name="BlockMirror">on</P>
+	    <P Name="LibraryVersion">1.100</P>
+	    <P Name="SourceBlock">aerolibutil/3x3 Cross Product</P>
+	    <P Name="SourceType">CrossProduct</P>
+	  </Block>
+	  <Block BlockType="Reference" Name="Velocity Conversion" SID="21:13">
+	    <P Name="Ports">[1, 1]</P>
+	    <P Name="Position">[450, 64, 495, 96]</P>
+	    <P Name="ZOrder">-13</P>
+	    <P Name="ShowName">off</P>
+	    <P Name="LibraryVersion">1.72</P>
+	    <P Name="SourceBlock">aerolibconvert2/Velocity Conversion</P>
+	    <P Name="SourceType">Velocity Conversion</P>
+	    <P Name="IU">m/s</P>
+	    <P Name="OU">m/s</P>
+	  </Block>
+	  <Block BlockType="Reference" Name="Velocity Conversion1" SID="21:14">
+	    <P Name="Ports">[1, 1]</P>
+	    <P Name="Position">[720, 114, 765, 146]</P>
+	    <P Name="ZOrder">-14</P>
+	    <P Name="ShowName">off</P>
+	    <P Name="LibraryVersion">1.72</P>
+	    <P Name="SourceBlock">aerolibconvert2/Velocity Conversion</P>
+	    <P Name="SourceType">Velocity Conversion</P>
+	    <P Name="IU">m/s</P>
+	    <P Name="OU">m/s</P>
+	  </Block>
+	  <Block BlockType="Ground" Name="m_dot" SID="21:15">
+	    <P Name="Position">[20, 158, 50, 172]</P>
+	    <P Name="ZOrder">-15</P>
+	    <P Name="ShowName">off</P>
+	  </Block>
+	  <Block BlockType="Ground" Name="mass" SID="21:16">
+	    <P Name="Position">[20, 133, 50, 147]</P>
+	    <P Name="ZOrder">-16</P>
+	    <P Name="ShowName">off</P>
+	  </Block>
+	  <Block BlockType="Integrator" Name="p,q,r " SID="21:17">
+	    <P Name="Ports">[1, 1]</P>
+	    <P Name="Position">[460, 285, 480, 305]</P>
+	    <P Name="ZOrder">-17</P>
+	    <P Name="InitialCondition">pm_0</P>
+	  </Block>
+	  <Block BlockType="SubSystem" Name="transform to&#xA;Inertial axes " SID="21:18">
+	    <P Name="Ports">[2, 1]</P>
+	    <P Name="Position">[640, 168, 690, 197]</P>
+	    <P Name="ZOrder">-18</P>
+	    <P Name="ShowPortLabels">none</P>
+	    <P Name="MinAlgLoopOccurrences">off</P>
+	    <P Name="PropExecContextOutsideSubsystem">off</P>
+	    <P Name="RTWSystemCode">Auto</P>
+	    <P Name="FunctionWithSeparateData">off</P>
+	    <P Name="Opaque">off</P>
+	    <P Name="RequestExecContextInheritance">off</P>
+	    <P Name="MaskHideContents">off</P>
+	    <Object PropName="MaskObject" ObjectID="35" ClassName="Simulink.Mask">
+	      <P Name="Type" Class="char">Vector Transformation</P>
+	      <P Name="Display" Class="char">disp(&apos;L_EB&apos;)</P>
+	    </Object>
+	    <System>
+	      <P Name="Location">[340, 498, 638, 882]</P>
+	      <P Name="Open">off</P>
+	      <P Name="ZoomFactor">100</P>
+	      <Block BlockType="Inport" Name="x&#xA;y&#xA;z" SID="21:19">
+		<P Name="Position">[30, 65, 50, 85]</P>
+		<P Name="ZOrder">-1</P>
+		<P Name="IconDisplay">Port number</P>
+	      </Block>
+	      <Block BlockType="Inport" Name="transform&#xA;coefficients" SID="21:20">
+		<P Name="Position">[30, 15, 50, 35]</P>
+		<P Name="ZOrder">-2</P>
+		<P Name="Port">2</P>
+		<P Name="IconDisplay">Port number</P>
+	      </Block>
+	      <Block BlockType="Product" Name="Product" SID="21:21">
+		<P Name="Ports">[2, 1]</P>
+		<P Name="Position">[110, 51, 155, 84]</P>
+		<P Name="ZOrder">-3</P>
+		<P Name="Multiplication">Matrix(*)</P>
+		<P Name="RndMeth">Floor</P>
+	      </Block>
+	      <Block BlockType="Reshape" Name="Reshape1" SID="21:22">
+		<P Name="Ports">[1, 1]</P>
+		<P Name="Position">[70, 63, 90, 87]</P>
+		<P Name="ZOrder">-4</P>
+		<P Name="ShowName">off</P>
+		<P Name="OutputDimensionality">Column vector (2-D)</P>
+	      </Block>
+	      <Block BlockType="Reshape" Name="Reshape2" SID="21:23">
+		<P Name="Ports">[1, 1]</P>
+		<P Name="Position">[175, 58, 195, 82]</P>
+		<P Name="ZOrder">-5</P>
+		<P Name="ShowName">off</P>
+	      </Block>
+	      <Block BlockType="Outport" Name="Ve" SID="21:24">
+		<P Name="Position">[215, 63, 245, 77]</P>
+		<P Name="ZOrder">-6</P>
+		<P Name="IconDisplay">Port number</P>
+	      </Block>
+	      <Line>
+		<P Name="Src">21:23#out:1</P>
+		<P Name="Dst">21:24#in:1</P>
+	      </Line>
+	      <Line>
+		<P Name="Src">21:22#out:1</P>
+		<P Name="Dst">21:21#in:2</P>
+	      </Line>
+	      <Line>
+		<P Name="Src">21:19#out:1</P>
+		<P Name="Dst">21:22#in:1</P>
+	      </Line>
+	      <Line>
+		<P Name="Src">21:20#out:1</P>
+		<P Name="Points">[40, 0]</P>
+		<P Name="Dst">21:21#in:1</P>
+	      </Line>
+	      <Line>
+		<P Name="Src">21:21#out:1</P>
+		<P Name="Dst">21:23#in:1</P>
+	      </Line>
+	    </System>
+	  </Block>
+	  <Block BlockType="Integrator" Name="ub,vb,wb" SID="21:25">
+	    <P Name="Ports">[1, 1]</P>
+	    <P Name="Position">[380, 99, 405, 131]</P>
+	    <P Name="ZOrder">-19</P>
+	    <P Name="InitialCondition">convvel(Vm_0,&apos;m/s&apos;,&apos;m/s&apos;)</P>
+	  </Block>
+	  <Block BlockType="Integrator" Name="xe,ye,ze" SID="21:26">
+	    <P Name="Ports">[1, 1]</P>
+	    <P Name="Position">[720, 175, 740, 195]</P>
+	    <P Name="ZOrder">-20</P>
+	    <P Name="InitialCondition">xme_0</P>
+	  </Block>
+	  <Block BlockType="Outport" Name="Ve" SID="21:27">
+	    <P Name="Position">[790, 123, 820, 137]</P>
+	    <P Name="ZOrder">-21</P>
+	    <P Name="IconDisplay">Port number</P>
+	  </Block>
+	  <Block BlockType="Outport" Name="Xe" SID="21:28">
+	    <P Name="Position">[790, 178, 820, 192]</P>
+	    <P Name="ZOrder">-22</P>
+	    <P Name="Port">2</P>
+	    <P Name="IconDisplay">Port number</P>
+	  </Block>
+	  <Block BlockType="Outport" Name="Euler" SID="21:29">
+	    <P Name="Position">[790, 303, 820, 317]</P>
+	    <P Name="ZOrder">-23</P>
+	    <P Name="Port">3</P>
+	    <P Name="IconDisplay">Port number</P>
+	  </Block>
+	  <Block BlockType="Outport" Name="DCM" SID="21:30">
+	    <P Name="Position">[790, 273, 820, 287]</P>
+	    <P Name="ZOrder">-24</P>
+	    <P Name="Port">4</P>
+	    <P Name="IconDisplay">Port number</P>
+	  </Block>
+	  <Block BlockType="Outport" Name="Vb" SID="21:31">
+	    <P Name="Position">[790, 73, 820, 87]</P>
+	    <P Name="ZOrder">-25</P>
+	    <P Name="Port">5</P>
+	    <P Name="IconDisplay">Port number</P>
+	  </Block>
+	  <Block BlockType="Outport" Name="p,q,r" SID="21:32">
+	    <P Name="Position">[550, 188, 580, 202]</P>
+	    <P Name="ZOrder">-26</P>
+	    <P Name="Port">6</P>
+	    <P Name="IconDisplay">Port number</P>
+	  </Block>
+	  <Block BlockType="Outport" Name="pdot,qdot,rdot" SID="21:33">
+	    <P Name="Position">[450, 243, 480, 257]</P>
+	    <P Name="ZOrder">-27</P>
+	    <P Name="Port">7</P>
+	    <P Name="IconDisplay">Port number</P>
+	  </Block>
+	  <Block BlockType="Outport" Name="Ab" SID="21:34">
+	    <P Name="Position">[310, 58, 340, 72]</P>
+	    <P Name="ZOrder">-28</P>
+	    <P Name="Port">8</P>
+	    <P Name="IconDisplay">Port number</P>
+	  </Block>
+	  <Block BlockType="Outport" Name="q" SID="21:36">
+	    <P Name="Position">[790, 338, 820, 352]</P>
+	    <P Name="ZOrder">2</P>
+	    <P Name="Port">9</P>
+	    <P Name="IconDisplay">Port number</P>
+	  </Block>
+	  <Line>
+	    <P Name="Src">21:5#out:1</P>
+	    <P Name="Dst">21:9#in:1</P>
+	  </Line>
+	  <Line>
+	    <P Name="Src">21:7#out:1</P>
+	    <P Name="Dst">21:5#in:6</P>
+	  </Line>
+	  <Line>
+	    <P Name="Src">21:6#out:1</P>
+	    <P Name="Dst">21:5#in:5</P>
+	  </Line>
+	  <Line>
+	    <P Name="Src">21:4#out:1</P>
+	    <P Name="Points">[15, 0]</P>
+	    <Branch>
+	      <P Name="Dst">21:17#in:1</P>
+	    </Branch>
+	    <Branch>
+	      <P Name="Points">[0, -45]</P>
+	      <P Name="Dst">21:33#in:1</P>
+	    </Branch>
+	  </Line>
+	  <Line>
+	    <P Name="Src">21:5#out:4</P>
+	    <P Name="Dst">21:8#in:1</P>
+	  </Line>
+	  <Line>
+	    <P Name="Src">21:15#out:1</P>
+	    <P Name="Dst">21:5#in:4</P>
+	  </Line>
+	  <Line>
+	    <P Name="Src">21:5#out:2</P>
+	    <P Name="Dst">21:9#in:2</P>
+	  </Line>
+	  <Line>
+	    <P Name="Src">21:16#out:1</P>
+	    <P Name="Dst">21:5#in:3</P>
+	  </Line>
+	  <Line>
+	    <P Name="Src">21:11#out:1</P>
+	    <P Name="Points">[0, -30]</P>
+	    <P Name="Dst">21:18#in:2</P>
+	  </Line>
+	  <Line>
+	    <P Name="Src">21:35#out:1</P>
+	    <P Name="Points">[0, 5; 5, 0]</P>
+	    <Branch>
+	      <P Name="Dst">21:11#in:1</P>
+	    </Branch>
+	    <Branch>
+	      <P Name="Dst">21:30#in:1</P>
+	    </Branch>
+	  </Line>
+	  <Line>
+	    <P Name="Src">21:9#out:1</P>
+	    <P Name="Points">[5, 0]</P>
+	    <Branch>
+	      <P Name="Points">[0, -50]</P>
+	      <P Name="Dst">21:34#in:1</P>
+	    </Branch>
+	    <Branch>
+	      <P Name="Dst">21:10#in:1</P>
+	    </Branch>
+	  </Line>
+	  <Line>
+	    <P Name="Src">21:1#out:1</P>
+	    <P Name="Dst">21:5#in:2</P>
+	  </Line>
+	  <Line>
+	    <P Name="Src">21:2#out:1</P>
+	    <P Name="Dst">21:4#in:3</P>
+	  </Line>
+	  <Line>
+	    <P Name="Src">21:17#out:1</P>
+	    <P Name="Points">[35, 0]</P>
+	    <Branch>
+	      <P Name="Points">[0, -70]</P>
+	      <Branch>
+		<P Name="Points">[-285, 0; 0, 35]</P>
+		<P Name="Dst">21:4#in:1</P>
+	      </Branch>
+	      <Branch>
+		<P Name="Points">[0, -30]</P>
+		<Branch>
+		  <P Name="Dst">21:12#in:2</P>
+		</Branch>
+		<Branch>
+		  <P Name="Dst">21:32#in:1</P>
+		</Branch>
+	      </Branch>
+	    </Branch>
+	    <Branch>
+	      <P Name="Dst">21:35#in:1</P>
+	    </Branch>
+	  </Line>
+	  <Line>
+	    <P Name="Src">21:18#out:1</P>
+	    <P Name="Points">[5, 0]</P>
+	    <Branch>
+	      <P Name="Dst">21:26#in:1</P>
+	    </Branch>
+	    <Branch>
+	      <P Name="Points">[0, -55]</P>
+	      <P Name="Dst">21:14#in:1</P>
+	    </Branch>
+	  </Line>
+	  <Line>
+	    <P Name="Src">21:26#out:1</P>
+	    <P Name="Dst">21:28#in:1</P>
+	  </Line>
+	  <Line>
+	    <P Name="Src">21:10#out:1</P>
+	    <P Name="Dst">21:25#in:1</P>
+	  </Line>
+	  <Line>
+	    <P Name="Src">21:25#out:1</P>
+	    <P Name="Points">[10, 0]</P>
+	    <Branch>
+	      <P Name="Points">[0, -35]</P>
+	      <Branch>
+		<P Name="Points">[0, -55; -365, 0]</P>
+		<P Name="Dst">21:5#in:1</P>
+	      </Branch>
+	      <Branch>
+		<P Name="Points">[20, 0]</P>
+		<P Name="Dst">21:13#in:1</P>
+	      </Branch>
+	    </Branch>
+	    <Branch>
+	      <P Name="Points">[0, 60]</P>
+	      <Branch>
+		<P Name="Dst">21:12#in:1</P>
+	      </Branch>
+	      <Branch>
+		<P Name="Dst">21:18#in:1</P>
+	      </Branch>
+	    </Branch>
+	  </Line>
+	  <Line>
+	    <P Name="Src">21:12#out:1</P>
+	    <P Name="Points">[-50, 0]</P>
+	    <P Name="Dst">21:10#in:2</P>
+	  </Line>
+	  <Line>
+	    <P Name="Src">21:35#out:2</P>
+	    <P Name="Points">[0, 15]</P>
+	    <P Name="Dst">21:29#in:1</P>
+	  </Line>
+	  <Line>
+	    <P Name="Src">21:5#out:3</P>
+	    <P Name="Points">[75, 0; 0, 120]</P>
+	    <P Name="Dst">21:4#in:2</P>
+	  </Line>
+	  <Line>
+	    <P Name="Src">21:13#out:1</P>
+	    <P Name="Dst">21:31#in:1</P>
+	  </Line>
+	  <Line>
+	    <P Name="Src">21:14#out:1</P>
+	    <P Name="Dst">21:27#in:1</P>
+	  </Line>
+	  <Line>
+	    <P Name="Src">21:35#out:3</P>
+	    <P Name="Points">[87, 0; 0, 30]</P>
+	    <P Name="Dst">21:36#in:1</P>
+	  </Line>
+	</System>
+      </Block>
+      <Block BlockType="Reference" Name="6DoF Animation" SID="2">
+	<P Name="Ports">[2]</P>
+	<P Name="Position">[875, 114, 955, 196]</P>
+	<P Name="ZOrder">-2</P>
+	<P Name="LibraryVersion">1.84</P>
+	<P Name="SourceBlock">aerolibanim/6DoF Animation</P>
+	<P Name="SourceType">6DoF_Animation</P>
+	<P Name="u1">[-5 5 -5 5 -5 5]</P>
+	<P Name="u2">0.1</P>
+	<P Name="u3">1.0</P>
+	<P Name="u4">[4000 0 -5000]</P>
+	<P Name="u5">Fixed position</P>
+	<P Name="u6">[12 10 -7]</P>
+	<P Name="u7">35</P>
+	<P Name="u8">on</P>
+      </Block>
+      <Block BlockType="Reference" Name="Band-Limited&#xA;White Noise" SID="15">
+	<P Name="Ports">[0, 1]</P>
+	<P Name="Position">[295, 20, 325, 50]</P>
+	<P Name="ZOrder">-3</P>
+	<P Name="LibraryVersion">1.274</P>
+	<P Name="SourceBlock">simulink/Sources/Band-Limited
+White Noise</P>
+	<P Name="SourceType">Band-Limited White Noise.</P>
+	<P Name="Cov">[0.1]</P>
+	<P Name="Ts">0.01</P>
+	<P Name="seed">[1339]</P>
+	<P Name="VectorParams1D">on</P>
+      </Block>
+      <Block BlockType="Reference" Name="Band-Limited&#xA;White Noise1" SID="16">
+	<P Name="Ports">[0, 1]</P>
+	<P Name="Position">[295, 80, 325, 110]</P>
+	<P Name="ZOrder">-4</P>
+	<P Name="LibraryVersion">1.274</P>
+	<P Name="SourceBlock">simulink/Sources/Band-Limited
+White Noise</P>
+	<P Name="SourceType">Band-Limited White Noise.</P>
+	<P Name="Cov">[0.1]</P>
+	<P Name="Ts">0.01</P>
+	<P Name="seed">[1338]</P>
+	<P Name="VectorParams1D">on</P>
+      </Block>
+      <Block BlockType="Reference" Name="Band-Limited&#xA;White Noise2" SID="17">
+	<P Name="Ports">[0, 1]</P>
+	<P Name="Position">[295, 140, 325, 170]</P>
+	<P Name="ZOrder">-5</P>
+	<P Name="LibraryVersion">1.274</P>
+	<P Name="SourceBlock">simulink/Sources/Band-Limited
+White Noise</P>
+	<P Name="SourceType">Band-Limited White Noise.</P>
+	<P Name="Cov">[0.1]</P>
+	<P Name="Ts">0.01</P>
+	<P Name="seed">[1337]</P>
+	<P Name="VectorParams1D">on</P>
+      </Block>
+      <Block BlockType="Clock" Name="Clock" SID="37">
+	<P Name="Position">[1090, 450, 1110, 470]</P>
+	<P Name="ZOrder">17</P>
+      </Block>
+      <Block BlockType="Constant" Name="Constant" SID="3">
+	<P Name="Position">[220, 274, 280, 306]</P>
+	<P Name="ZOrder">-6</P>
+	<P Name="Value">[0 0 9.816]</P>
+      </Block>
+      <Block BlockType="Constant" Name="Constant1" SID="12">
+	<P Name="Position">[280, 535, 310, 565]</P>
+	<P Name="ZOrder">-7</P>
+	<P Name="Value">0</P>
+      </Block>
+      <Block BlockType="Demux" Name="Demux" SID="13">
+	<P Name="Ports">[1, 3]</P>
+	<P Name="Position">[680, 546, 685, 584]</P>
+	<P Name="ZOrder">-8</P>
+	<P Name="ShowName">off</P>
+	<P Name="Outputs">3</P>
+	<P Name="DisplayOption">bar</P>
+      </Block>
+      <Block BlockType="SubSystem" Name="MATLAB Function" SID="23">
+	<P Name="Ports">[4, 1]</P>
+	<P Name="Position">[1160, 388, 1245, 472]</P>
+	<P Name="ZOrder">3</P>
+	<P Name="LibraryVersion">1.32</P>
+	<P Name="ErrorFcn">Stateflow.Translate.translate</P>
+	<P Name="PermitHierarchicalResolution">ExplicitOnly</P>
+	<P Name="TreatAsAtomicUnit">on</P>
+	<P Name="MinAlgLoopOccurrences">off</P>
+	<P Name="PropExecContextOutsideSubsystem">off</P>
+	<P Name="RTWSystemCode">Auto</P>
+	<P Name="FunctionWithSeparateData">off</P>
+	<P Name="Opaque">off</P>
+	<P Name="RequestExecContextInheritance">off</P>
+	<P Name="MaskHideContents">off</P>
+	<P Name="SFBlockType">MATLAB Function</P>
+	<System>
+	  <P Name="Location">[223, 338, 826, 833]</P>
+	  <P Name="Open">off</P>
+	  <P Name="ZoomFactor">100</P>
+	  <P Name="SIDHighWatermark">23</P>
+	  <Block BlockType="Inport" Name="a" SID="23::1">
+	    <P Name="Position">[20, 101, 40, 119]</P>
+	    <P Name="ZOrder">-1</P>
+	    <P Name="IconDisplay">Port number</P>
+	  </Block>
+	  <Block BlockType="Inport" Name="g" SID="23::21">
+	    <P Name="Position">[20, 136, 40, 154]</P>
+	    <P Name="ZOrder">7</P>
+	    <P Name="Port">2</P>
+	    <P Name="IconDisplay">Port number</P>
+	  </Block>
+	  <Block BlockType="Inport" Name="agsamp" SID="23::22">
+	    <P Name="Position">[20, 171, 40, 189]</P>
+	    <P Name="ZOrder">8</P>
+	    <P Name="Port">3</P>
+	    <P Name="IconDisplay">Port number</P>
+	  </Block>
+	  <Block BlockType="Inport" Name="t" SID="23::23">
+	    <P Name="Position">[20, 206, 40, 224]</P>
+	    <P Name="ZOrder">9</P>
+	    <P Name="Port">4</P>
+	    <P Name="IconDisplay">Port number</P>
+	  </Block>
+	  <Block BlockType="Demux" Name=" Demux " SID="23::19">
+	    <P Name="Ports">[1, 1]</P>
+	    <P Name="Position">[270, 230, 320, 270]</P>
+	    <P Name="ZOrder">5</P>
+	    <P Name="Outputs">1</P>
+	  </Block>
+	  <Block BlockType="S-Function" Name=" SFunction " SID="23::18">
+	    <P Name="Tag">Stateflow S-Function quadtestmodel 2</P>
+	    <P Name="Ports">[4, 2]</P>
+	    <P Name="Position">[180, 102, 230, 203]</P>
+	    <P Name="ZOrder">4</P>
+	    <P Name="FunctionName">sf_sfun</P>
+	    <P Name="PortCounts">[4 2]</P>
+	    <P Name="EnableBusSupport">on</P>
+	    <Port>
+	      <P Name="PortNumber">2</P>
+	      <P Name="Name">y</P>
+	      <P Name="RTWStorageClass">Auto</P>
+	      <P Name="DataLoggingNameMode">SignalName</P>
+	    </Port>
+	  </Block>
+	  <Block BlockType="Terminator" Name=" Terminator " SID="23::20">
+	    <P Name="Position">[460, 241, 480, 259]</P>
+	    <P Name="ZOrder">6</P>
+	  </Block>
+	  <Block BlockType="Outport" Name="y" SID="23::5">
+	    <P Name="Position">[460, 101, 480, 119]</P>
+	    <P Name="ZOrder">-5</P>
+	    <P Name="IconDisplay">Port number</P>
+	  </Block>
+	  <Line>
+	    <P Name="Src">23::1#out:1</P>
+	    <P Name="Points">[120, 0]</P>
+	    <P Name="Dst">23::18#in:1</P>
+	  </Line>
+	  <Line>
+	    <P Name="Src">23::21#out:1</P>
+	    <P Name="Dst">23::18#in:2</P>
+	  </Line>
+	  <Line>
+	    <P Name="Src">23::22#out:1</P>
+	    <P Name="Dst">23::18#in:3</P>
+	  </Line>
+	  <Line>
+	    <P Name="Src">23::23#out:1</P>
+	    <P Name="Dst">23::18#in:4</P>
+	  </Line>
+	  <Line>
+	    <P Name="Name">y</P>
+	    <P Name="Labels">[0, 0]</P>
+	    <P Name="Src">23::18#out:2</P>
+	    <P Name="Dst">23::5#in:1</P>
+	  </Line>
+	  <Line>
+	    <P Name="Src">23::19#out:1</P>
+	    <P Name="Dst">23::20#in:1</P>
+	  </Line>
+	  <Line>
+	    <P Name="Src">23::18#out:1</P>
+	    <P Name="Dst">23::19#in:1</P>
+	  </Line>
+	</System>
+      </Block>
+      <Block BlockType="Mux" Name="Mux" SID="11">
+	<P Name="Ports">[3, 1]</P>
+	<P Name="Position">[415, 331, 420, 369]</P>
+	<P Name="ZOrder">-9</P>
+	<P Name="ShowName">off</P>
+	<P Name="Inputs">3</P>
+	<P Name="DisplayOption">bar</P>
+      </Block>
+      <Block BlockType="Mux" Name="Mux1" SID="14">
+	<P Name="Ports">[3, 1]</P>
+	<P Name="Position">[390, 121, 395, 159]</P>
+	<P Name="ZOrder">-10</P>
+	<P Name="ShowName">off</P>
+	<P Name="Inputs">3</P>
+	<P Name="DisplayOption">bar</P>
+      </Block>
+      <Block BlockType="Reference" Name="PID Controller (2DOF)" SID="9">
+	<P Name="Ports">[2, 1]</P>
+	<P Name="Position">[530, 520, 585, 560]</P>
+	<P Name="ZOrder">-11</P>
+	<P Name="LibraryVersion">1.274</P>
+	<P Name="SourceBlock">simulink/Continuous/PID Controller (2DOF)</P>
+	<P Name="SourceType">PID 2dof</P>
+	<P Name="Controller">PID</P>
+	<P Name="TimeDomain">Continuous-time</P>
+	<P Name="SampleTime">1</P>
+	<P Name="IntegratorMethod">Forward Euler</P>
+	<P Name="FilterMethod">Forward Euler</P>
+	<P Name="Form">Parallel</P>
+	<P Name="P">8.36590741908302</P>
+	<P Name="I">0.631118206976681</P>
+	<P Name="D">10.1139382064284</P>
+	<P Name="N">20.2743419407708</P>
+	<P Name="b">1</P>
+	<P Name="c">1</P>
+	<P Name="InitialConditionSource">internal</P>
+	<P Name="InitialConditionForIntegrator">-12</P>
+	<P Name="InitialConditionForFilter">0</P>
+	<P Name="ExternalReset">none</P>
+	<P Name="IgnoreLimit">off</P>
+	<P Name="ZeroCross">on</P>
+	<P Name="LimitOutput">off</P>
+	<P Name="UpperSaturationLimit">inf</P>
+	<P Name="LowerSaturationLimit">-inf</P>
+	<P Name="LinearizeAsGain">off</P>
+	<P Name="AntiWindupMode">none</P>
+	<P Name="Kb">1</P>
+	<P Name="TrackingMode">off</P>
+	<P Name="Kt">1</P>
+	<P Name="RndMeth">Floor</P>
+	<P Name="SaturateOnIntegerOverflow">off</P>
+	<P Name="LockScale">off</P>
+	<P Name="PParamMin">[]</P>
+	<P Name="PParamMax">[]</P>
+	<P Name="PParamDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="IParamMin">[]</P>
+	<P Name="IParamMax">[]</P>
+	<P Name="IParamDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="DParamMin">[]</P>
+	<P Name="DParamMax">[]</P>
+	<P Name="DParamDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="NParamMin">[]</P>
+	<P Name="NParamMax">[]</P>
+	<P Name="NParamDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="bParamMin">[]</P>
+	<P Name="bParamMax">[]</P>
+	<P Name="bParamDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="cParamMin">[]</P>
+	<P Name="cParamMax">[]</P>
+	<P Name="cParamDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="KbParamMin">[]</P>
+	<P Name="KbParamMax">[]</P>
+	<P Name="KbParamDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="KtParamMin">[]</P>
+	<P Name="KtParamMax">[]</P>
+	<P Name="KtParamDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="POutMin">[]</P>
+	<P Name="POutMax">[]</P>
+	<P Name="POutDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="IOutMin">[]</P>
+	<P Name="IOutMax">[]</P>
+	<P Name="IOutDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="DOutMin">[]</P>
+	<P Name="DOutMax">[]</P>
+	<P Name="DOutDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="NOutMin">[]</P>
+	<P Name="NOutMax">[]</P>
+	<P Name="NOutDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="bOutMin">[]</P>
+	<P Name="bOutMax">[]</P>
+	<P Name="bOutDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="cOutMin">[]</P>
+	<P Name="cOutMax">[]</P>
+	<P Name="cOutDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="KbOutMin">[]</P>
+	<P Name="KbOutMax">[]</P>
+	<P Name="KbOutDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="KtOutMin">[]</P>
+	<P Name="KtOutMax">[]</P>
+	<P Name="KtOutDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="IntegratorOutMin">[]</P>
+	<P Name="IntegratorOutMax">[]</P>
+	<P Name="IntegratorOutDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="FilterOutMin">[]</P>
+	<P Name="FilterOutMax">[]</P>
+	<P Name="FilterOutDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="SumOutMin">[]</P>
+	<P Name="SumOutMax">[]</P>
+	<P Name="SumOutDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="Sum1OutMin">[]</P>
+	<P Name="Sum1OutMax">[]</P>
+	<P Name="Sum1OutDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="Sum2OutMin">[]</P>
+	<P Name="Sum2OutMax">[]</P>
+	<P Name="Sum2OutDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="Sum3OutMin">[]</P>
+	<P Name="Sum3OutMax">[]</P>
+	<P Name="Sum3OutDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="SumI1OutMin">[]</P>
+	<P Name="SumI1OutMax">[]</P>
+	<P Name="SumI1OutDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="SumI2OutMin">[]</P>
+	<P Name="SumI2OutMax">[]</P>
+	<P Name="SumI2OutDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="SumI3OutMin">[]</P>
+	<P Name="SumI3OutMax">[]</P>
+	<P Name="SumI3OutDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="SumDOutMin">[]</P>
+	<P Name="SumDOutMax">[]</P>
+	<P Name="SumDOutDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="SumAccumDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="Sum1AccumDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="Sum2AccumDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="Sum3AccumDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="SumI1AccumDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="SumI2AccumDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="SumI3AccumDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="SumDAccumDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="SaturationOutMin">[]</P>
+	<P Name="SaturationOutMax">[]</P>
+	<P Name="SaturationOutDataTypeStr">Inherit: Same as input</P>
+	<P Name="IntegratorContinuousStateAttributes">&apos;&apos;</P>
+	<P Name="IntegratorStateMustResolveToSignalObject">off</P>
+	<P Name="IntegratorRTWStateStorageClass">Auto</P>
+	<P Name="FilterContinuousStateAttributes">&apos;&apos;</P>
+	<P Name="FilterStateMustResolveToSignalObject">off</P>
+	<P Name="FilterRTWStateStorageClass">Auto</P>
+      </Block>
+      <Block BlockType="Product" Name="Product" SID="8">
+	<P Name="Ports">[2, 1]</P>
+	<P Name="Position">[320, 267, 350, 298]</P>
+	<P Name="ZOrder">-12</P>
+	<P Name="Multiplication">Matrix(*)</P>
+	<P Name="InputSameDT">off</P>
+	<P Name="OutDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="SaturateOnIntegerOverflow">off</P>
+      </Block>
+      <Block BlockType="DiscretePulseGenerator" Name="Pulse&#xA;Generator" SID="36">
+	<P Name="Ports">[0, 1]</P>
+	<P Name="Position">[1015, 459, 1045, 491]</P>
+	<P Name="ZOrder">16</P>
+	<P Name="PulseType">Time based</P>
+	<P Name="Period">0.02</P>
+	<P Name="PulseWidth">50</P>
+      </Block>
+      <Block BlockType="Scope" Name="Scope" SID="27">
+	<P Name="Ports">[1]</P>
+	<P Name="Position">[1250, 314, 1280, 346]</P>
+	<P Name="ZOrder">7</P>
+	<P Name="Floating">off</P>
+	<P Name="Location">[16, 235, 340, 474]</P>
+	<P Name="Open">on</P>
+	<P Name="NumInputPorts">1</P>
+	<List ListType="AxesTitles">
+	  <P Name="axes1">%&lt;SignalLabel&gt;</P>
+	</List>
+	<List ListType="ScopeGraphics">
+	  <P Name="FigureColor">[0.5 0.5 0.5]</P>
+	  <P Name="AxesColor">[0 0 0]</P>
+	  <P Name="AxesTickColor">[1 1 1]</P>
+	  <P Name="LineColors">[1 1 0;1 0 1;0 1 1;1 0 0;0 1 0;0 0 1]</P>
+	  <P Name="LineStyles">-|-|-|-|-|-</P>
+	  <P Name="LineWidths">[0.5 0.5 0.5 0.5 0.5 0.5]</P>
+	  <P Name="MarkerStyles">none|none|none|none|none|none</P>
+	</List>
+	<P Name="ShowLegends">off</P>
+	<P Name="TimeRange">10</P>
+	<P Name="DataFormat">StructureWithTime</P>
+	<P Name="SampleTime">0</P>
+      </Block>
+      <Block BlockType="Scope" Name="Scope1" SID="22">
+	<P Name="Ports">[1]</P>
+	<P Name="Position">[895, 509, 925, 541]</P>
+	<P Name="ZOrder">2</P>
+	<P Name="Floating">off</P>
+	<P Name="Location">[85, 115, 1138, 533]</P>
+	<P Name="Open">off</P>
+	<P Name="NumInputPorts">1</P>
+	<List ListType="AxesTitles">
+	  <P Name="axes1">%&lt;SignalLabel&gt;</P>
+	</List>
+	<List ListType="ScopeGraphics">
+	  <P Name="FigureColor">[0.5 0.5 0.5]</P>
+	  <P Name="AxesColor">[0 0 0]</P>
+	  <P Name="AxesTickColor">[1 1 1]</P>
+	  <P Name="LineColors">[1 1 0;1 0 1;0 1 1;1 0 0;0 1 0;0 0 1]</P>
+	  <P Name="LineStyles">-|-|-|-|-|-</P>
+	  <P Name="LineWidths">[0.5 0.5 0.5 0.5 0.5 0.5]</P>
+	  <P Name="MarkerStyles">none|none|none|none|none|none</P>
+	</List>
+	<P Name="ShowLegends">off</P>
+	<P Name="SaveName">ScopeData1</P>
+	<P Name="DataFormat">StructureWithTime</P>
+	<P Name="SampleTime">0</P>
+      </Block>
+      <Block BlockType="Scope" Name="Scope2" SID="26">
+	<P Name="Ports">[1]</P>
+	<P Name="Position">[1265, 414, 1295, 446]</P>
+	<P Name="ZOrder">6</P>
+	<P Name="Floating">off</P>
+	<P Name="Location">[310, 80, 1329, 656]</P>
+	<P Name="Open">on</P>
+	<P Name="NumInputPorts">1</P>
+	<List ListType="AxesTitles">
+	  <P Name="axes1">%&lt;SignalLabel&gt;</P>
+	</List>
+	<List ListType="ScopeGraphics">
+	  <P Name="FigureColor">[0.5 0.5 0.5]</P>
+	  <P Name="AxesColor">[0 0 0]</P>
+	  <P Name="AxesTickColor">[1 1 1]</P>
+	  <P Name="LineColors">[1 1 0;1 0 1;0 1 1;1 0 0;0 1 0;0 0 1]</P>
+	  <P Name="LineStyles">-|-|-|-|-|-</P>
+	  <P Name="LineWidths">[0.5 0.5 0.5 0.5 0.5 0.5]</P>
+	  <P Name="MarkerStyles">none|none|none|none|none|none</P>
+	</List>
+	<P Name="ShowLegends">off</P>
+	<P Name="SaveName">ScopeData2</P>
+	<P Name="DataFormat">StructureWithTime</P>
+	<P Name="SampleTime">0</P>
+      </Block>
+      <Block BlockType="Sum" Name="Sum" SID="10">
+	<P Name="Ports">[3, 1]</P>
+	<P Name="Position">[410, 270, 430, 290]</P>
+	<P Name="ZOrder">-14</P>
+	<P Name="ShowName">off</P>
+	<P Name="IconShape">round</P>
+	<P Name="Inputs">+++</P>
+	<P Name="InputSameDT">off</P>
+	<P Name="OutDataTypeStr">Inherit: Inherit via internal rule</P>
+	<P Name="SaturateOnIntegerOverflow">off</P>
+      </Block>
+      <Block BlockType="Reference" Name="Three-axis Inertial&#xA;Measurement Unit" SID="7">
+	<P Name="Ports">[5, 2]</P>
+	<P Name="Position">[845, 378, 980, 462]</P>
+	<P Name="ZOrder">-15</P>
+	<P Name="LibraryVersion">1.168</P>
+	<P Name="SourceBlock">aerolibnav/Three-axis Inertial
+Measurement Unit</P>
+	<P Name="SourceType">Three-axis Inertial Measurement Unit</P>
+	<P Name="units">Metric (MKS)</P>
+	<P Name="imu">[0 0 0]</P>
+	<P Name="dtype_a">on</P>
+	<P Name="w_a">190</P>
+	<P Name="z_a">0.707</P>
+	<P Name="a_sf_cc">[1 0 0; 0 1 0; 0 0 1]</P>
+	<P Name="a_bias">[0 0 0]</P>
+	<P Name="a_sat">[-inf  -inf  -inf  inf inf inf]</P>
+	<P Name="dtype_g">on</P>
+	<P Name="w_g">190</P>
+	<P Name="z_g">0.707</P>
+	<P Name="g_sf_cc">[1 0 0; 0 1 0; 0 0 1]</P>
+	<P Name="g_bias">[0 0 0]</P>
+	<P Name="g_sens">[0 0 0]</P>
+	<P Name="g_sat">[-inf  -inf  -inf  inf inf inf]</P>
+	<P Name="i_rand">on</P>
+	<P Name="i_seeds">[23093 23094 23095 23096 23097 23098]</P>
+	<P Name="i_pow">[0.001 0.001 0.001 0.0001 0.0001 0.0001]</P>
+	<P Name="i_Ts">0</P>
+      </Block>
+      <Line>
+	<P Name="Src">21#out:3</P>
+	<P Name="Points">[182, 0; 0, -115]</P>
+	<P Name="Dst">2#in:2</P>
+      </Line>
+      <Line>
+	<P Name="Src">21#out:8</P>
+	<P Name="Dst">7#in:1</P>
+      </Line>
+      <Line>
+	<P Name="Src">21#out:6</P>
+	<P Name="Points">[40, 0; 0, 55]</P>
+	<P Name="Dst">7#in:2</P>
+      </Line>
+      <Line>
+	<P Name="Src">21#out:7</P>
+	<P Name="Points">[27, 0; 0, 50]</P>
+	<P Name="Dst">7#in:3</P>
+      </Line>
+      <Line>
+	<P Name="Src">21#out:4</P>
+	<P Name="Points">[9, 0; 0, -106; -364, 0]</P>
+	<P Name="Dst">8#in:1</P>
+      </Line>
+      <Line>
+	<P Name="Src">3#out:1</P>
+	<P Name="Dst">8#in:2</P>
+      </Line>
+      <Line>
+	<P Name="Src">21#out:2</P>
+	<P Name="Points">[85, 0]</P>
+	<Branch>
+	  <P Name="Points">[64, 0]</P>
+	  <Branch>
+	    <P Name="Points">[0, 60]</P>
+	    <P Name="Dst">27#in:1</P>
+	  </Branch>
+	  <Branch>
+	    <P Name="Points">[1, 0; 0, -135]</P>
+	    <P Name="Dst">2#in:1</P>
+	  </Branch>
+	</Branch>
+	<Branch>
+	  <P Name="Points">[0, 266; -80, 0]</P>
+	  <P Name="Dst">13#in:1</P>
+	</Branch>
+      </Line>
+      <Line>
+	<P Name="Src">12#out:1</P>
+	<P Name="Points">[80, 0; 0, -20]</P>
+	<Branch>
+	  <P Name="Points">[0, -180]</P>
+	  <Branch>
+	    <P Name="Points">[0, -10]</P>
+	    <P Name="Dst">11#in:1</P>
+	  </Branch>
+	  <Branch>
+	    <P Name="Dst">11#in:2</P>
+	  </Branch>
+	</Branch>
+	<Branch>
+	  <P Name="Dst">9#in:1</P>
+	</Branch>
+      </Line>
+      <Line>
+	<P Name="Src">13#out:3</P>
+	<P Name="Points">[0, 35; -175, 0]</P>
+	<P Name="Dst">9#in:2</P>
+      </Line>
+      <Line>
+	<P Name="Src">10#out:1</P>
+	<P Name="Dst">21#in:1</P>
+      </Line>
+      <Line>
+	<P Name="Src">21#out:9</P>
+	<P Name="Points">[12, 0; 0, 115]</P>
+	<P Name="Dst">22#in:1</P>
+      </Line>
+      <Line>
+	<P Name="Src">9#out:1</P>
+	<P Name="Points">[27, 0; 0, 84; -355, 0; 0, -264]</P>
+	<P Name="Dst">11#in:3</P>
+      </Line>
+      <Line>
+	<P Name="Src">7#out:1</P>
+	<P Name="Dst">23#in:1</P>
+      </Line>
+      <Line>
+	<P Name="Src">7#out:2</P>
+	<P Name="Points">[77, 0; 0, -20]</P>
+	<P Name="Dst">23#in:2</P>
+      </Line>
+      <Line>
+	<P Name="Src">23#out:1</P>
+	<P Name="Points">[0, 0]</P>
+	<P Name="Dst">26#in:1</P>
+      </Line>
+      <Line>
+	<P Name="Src">36#out:1</P>
+	<P Name="Points">[27, 0; 0, -35]</P>
+	<P Name="Dst">23#in:3</P>
+      </Line>
+      <Line>
+	<P Name="Src">37#out:1</P>
+	<P Name="Dst">23#in:4</P>
+      </Line>
+      <Line>
+	<P Name="Src">14#out:1</P>
+	<P Name="Points">[20, 0]</P>
+	<P Name="Dst">10#in:1</P>
+      </Line>
+      <Line>
+	<P Name="Src">17#out:1</P>
+	<P Name="Points">[45, 0]</P>
+	<P Name="Dst">14#in:3</P>
+      </Line>
+    </System>
+  </Model>
+  <Stateflow>
+    <machine id="9">
+      <P Name="created">29-Apr-2013 16:55:24</P>
+      <P Name="isLibrary">0</P>
+      <P Name="sfVersion">76014001.0015</P>
+      <Children>
+	<target id="20" name="sfun">
+	  <P Name="description">Default Simulink S-Function Target.</P>
+	</target>
+	<chart id="10">
+	  <P Name="name">MATLAB Function</P>
+	  <P Name="windowPosition">[357.331 483.407 167 391]</P>
+	  <P Name="viewLimits">[0 156.75 0 153.75]</P>
+	  <P Name="screen">[1 1 1280 1024 1.041050272174191]</P>
+	  <P Name="viewObj">10</P>
+	  <P Name="visible">1</P>
+	  <subviewS>
+	  </subviewS>
+	  <P Name="ssIdHighWaterMark">8</P>
+	  <P Name="decomposition">CLUSTER_CHART</P>
+	  <P Name="type">EML_CHART</P>
+	  <P Name="chartFileNumber">2</P>
+	  <P Name="disableImplicitCasting">1</P>
+	  <eml>
+	    <P Name="name">predict</P>
+	  </eml>
+	  <Children>
+	    <state SSID="1">
+	      <P Name="labelString">eML_blk_kernel()</P>
+	      <P Name="position">[18 64.5 118 66]</P>
+	      <P Name="fontSize">12</P>
+	      <P Name="superState">SUBCHART</P>
+	      <P Name="subviewer">10</P>
+	      <P Name="type">FUNC_STATE</P>
+	      <P Name="decomposition">CLUSTER_STATE</P>
+	      <eml>
+		<P Name="isEML">1</P>
+		<P Name="script">%Code documentation here please
+
+function y = predict(a, g, agsamp, t)
+%#codegen
+
+persistent P X oldagsamp oldt
+if isempty(oldt)
+    oldt = 0;
+end
+if isempty(oldagsamp)
+    oldagsamp = 0;
+end
+if isempty(X)
+   X = [[0 0 0]&apos;; [0 0 0]&apos;; [1 0 0 0]&apos;; [0 0 0]&apos;; [0 0 0]&apos;]; 
+end
+if isempty(P)
+   P = zeros(16); 
+end
+
+Xdot = zeros(16,1);
+
+if agsamp ~= oldagsamp
+    oldagsamp = agsamp;
+    Ts = t-oldt;
+    oldt = t;
+
+    %Pos
+    Xdot(1:3) = X(4:6);
+
+    %DCM transforms from intertial to body
+    q = X(7:10);
+    %DCM = quat2dcm(X(7:10));
+    DCM = [1-2*q(3)*q(3)-2*q(4)*q(4) 2*q(2)*q(3)+2*q(4)*q(1) 2*q(2)*q(4)-2*q(3)*q(1);
+           2*q(2)*q(3)-2*q(4)*q(1) 1-2*q(2)*q(2)-2*q(4)*q(4) 2*q(3)*q(4)+2*q(2)*q(1);
+           2*q(2)*q(4)+2*q(3)*q(1) 2*q(3)*q(4)-2*q(2)*q(1) 1-2*q(2)*q(2)-2*q(3)*q(3)];
+
+    %vel
+    Xdot(4:6) = DCM&apos; * (a-X(11:13));
+    Xdot(6) = Xdot(6) + 0;% 9.816;
+
+    
+    p = g(1)-X(14);
+    q = g(2)-X(15);
+    r = g(3)-X(16);
+
+    qdotM = 0.5.* [0 -p -q -r; ...
+                  p  0  r -q; ...
+                  q -r  0  p; ...
+                  r  q -p  0];
+
+    %quat
+    Xdot(7:10) = qdotM*X(7:10);
+
+    %biases
+    Xdot(11:16) = 0;
+
+    X = X + Xdot.*Ts;
+    X(7:10) = X(7:10)/norm(X(7:10));
+
+end
+
+y = X;</P>
+		<P Name="editorLayout" Class="double">Matrix(4,1)
+[[10.0]; [5.0]; [700.0]; [500.0]]</P>
+	      </eml>
+	    </state>
+	    <data SSID="4" name="a">
+	      <P Name="scope">INPUT_DATA</P>
+	      <props>
+		<array>
+		  <P Name="size">-1</P>
+		</array>
+		<type>
+		  <P Name="method">SF_INHERITED_TYPE</P>
+		  <P Name="primitive">SF_DOUBLE_TYPE</P>
+		</type>
+		<P Name="complexity">SF_COMPLEX_INHERITED</P>
+	      </props>
+	      <P Name="dataType">Inherit: Same as Simulink</P>
+	    </data>
+	    <data SSID="5" name="y">
+	      <P Name="scope">OUTPUT_DATA</P>
+	      <props>
+		<array>
+		  <P Name="size">-1</P>
+		</array>
+		<type>
+		  <P Name="method">SF_INHERITED_TYPE</P>
+		  <P Name="primitive">SF_DOUBLE_TYPE</P>
+		</type>
+		<P Name="complexity">SF_COMPLEX_INHERITED</P>
+		<P Name="frame">SF_FRAME_NO</P>
+	      </props>
+	      <P Name="dataType">Inherit: Same as Simulink</P>
+	    </data>
+	    <data SSID="6" name="g">
+	      <P Name="scope">INPUT_DATA</P>
+	      <props>
+		<array>
+		  <P Name="size">-1</P>
+		</array>
+		<type>
+		  <P Name="method">SF_INHERITED_TYPE</P>
+		  <P Name="primitive">SF_DOUBLE_TYPE</P>
+		  <P Name="isSigned">1</P>
+		  <P Name="wordLength">16</P>
+		</type>
+		<P Name="complexity">SF_COMPLEX_INHERITED</P>
+		<P Name="frame">SF_FRAME_INHERITED</P>
+	      </props>
+	      <P Name="dataType">Inherit: Same as Simulink</P>
+	    </data>
+	    <data SSID="7" name="agsamp">
+	      <P Name="scope">INPUT_DATA</P>
+	      <props>
+		<array>
+		  <P Name="size">-1</P>
+		</array>
+		<type>
+		  <P Name="method">SF_INHERITED_TYPE</P>
+		  <P Name="primitive">SF_DOUBLE_TYPE</P>
+		  <P Name="isSigned">1</P>
+		  <P Name="wordLength">16</P>
+		</type>
+		<P Name="complexity">SF_COMPLEX_INHERITED</P>
+		<P Name="frame">SF_FRAME_INHERITED</P>
+	      </props>
+	      <P Name="dataType">Inherit: Same as Simulink</P>
+	    </data>
+	    <data SSID="8" name="t">
+	      <P Name="scope">INPUT_DATA</P>
+	      <props>
+		<array>
+		  <P Name="size">-1</P>
+		</array>
+		<type>
+		  <P Name="method">SF_INHERITED_TYPE</P>
+		  <P Name="primitive">SF_DOUBLE_TYPE</P>
+		  <P Name="isSigned">1</P>
+		  <P Name="wordLength">16</P>
+		</type>
+		<P Name="complexity">SF_COMPLEX_INHERITED</P>
+		<P Name="frame">SF_FRAME_INHERITED</P>
+	      </props>
+	      <P Name="dataType">Inherit: Same as Simulink</P>
+	    </data>
+	    <transition SSID="2">
+	      <P Name="labelString">{eML_blk_kernel();}</P>
+	      <P Name="labelPosition">[32.125 19.875 102.544 14.964]</P>
+	      <P Name="fontSize">12</P>
+	      <src>
+		<P Name="intersection">[0 0 1 0 23.5747 14.625 0 0]</P>
+	      </src>
+	      <dst>
+		<P Name="SSID">3</P>
+		<P Name="intersection">[1 0 -1 0 23.5747 42.5747 0 0]</P>
+	      </dst>
+	      <P Name="midPoint">[23.5747 24.9468]</P>
+	      <P Name="dataLimits">[21.175 25.975 14.625 42.575]</P>
+	      <P Name="subviewer">10</P>
+	      <P Name="drawStyle">SMART</P>
+	      <slide>
+		<P Name="sticky">BOTH_STICK</P>
+	      </slide>
+	      <P Name="executionOrder">1</P>
+	    </transition>
+	    <junction SSID="3">
+	      <P Name="position">[23.5747 49.5747 7]</P>
+	      <P Name="subviewer">10</P>
+	      <P Name="type">CONNECTIVE_JUNCTION</P>
+	    </junction>
+	  </Children>
+	</chart>
+      </Children>
+    </machine>
+    <instance id="19">
+      <P Name="name">MATLAB Function</P>
+      <P Name="machine">9</P>
+      <P Name="chart">10</P>
+    </instance>
+  </Stateflow>
+</ModelInformation>
