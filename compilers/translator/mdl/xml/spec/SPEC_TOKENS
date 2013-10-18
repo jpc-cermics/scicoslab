@@ -484,6 +484,25 @@ let check_char_data char_data =
 ;;
 *)
 
+let update_lexbuf_newlines lexeme lexbuf =
+  let limit = String.length lexeme - 1 in
+  for i = 0 to limit do
+    match lexeme.[i] with
+    | '\n' -> incr_line_num lexbuf
+    | _ -> ()
+  done
+;;
+
+let get_lexeme_with_newlines lexbuf =
+  let lexeme = Lexing.lexeme lexbuf in
+  update_lexbuf_newlines lexeme lexbuf;
+  lexeme
+;;
+
+let update_newlines lexbuf =
+  ignore (get_lexeme_with_newlines lexbuf)
+;;
+
 }
 
 (* Regular expression definitions *)
@@ -494,7 +513,8 @@ let tab_char = '\t'
 let space_char = ' '
 let return_char = '\r'
 
-let white_space_char = space_char | tab_char | newline_char | return_char
+let white_space_char_but_newline = space_char | tab_char | return_char
+let white_space_char = white_space_char_but_newline | newline_char
 
 let space = white_space_char +
 let space_opt = space ?
@@ -507,17 +527,28 @@ let char =
    Any Unicode character, excluding the surrogate
    blocks, FFFE, and FFFF. *)
 
-(* All characters except '?' '>' *)
-let char_but_gt_question =
-    white_space_char
-  | [ '\033' - '\061' (* omit '\062' or '>' and '\063' or '?' *)
-      '\064' - '\255' ]
+(* All characters except '\n' '-' '>' '?' ']' *)
+let char_but_specials =
+    white_space_char_but_newline
+  | [ '\033' - '\044' (* omit '\045' or '-' *)
+      '\046' - '\061' (* omit '\062' or '>' and '\063' or '?' *)
+      '\064' - '\092' (* omit '\093' or ']' *)
+      '\094' - '\255' ]
 
-(* All characters except ']' '>' *)
+(* All characters except '-' '>' (for comments) *)
+let char_but_gt_dash =
+  char_but_specials | [ '?' ']' ]
+
+let char_but_dash =
+  char_but_gt_dash | [ '>' ]
+
+(* All characters except '?' '>' (for PI) *)
+let char_but_gt_question =
+  char_but_specials | [ '-' ']' ]
+
+(* All characters except ']' '>' (for char_data & cdata) *)
 let char_but_gt_right_bracket =
-    white_space_char
-  | [ '\033' - '\061' '\063' - '\092' ] (* omit '\062' or '>' *)
-  | [ '\094' - '\255' ] (* omit '\093' or ']' *)
+  char_but_specials | [ '-' '?' ]
 
 (* [4] Names and Tokens *)
 let decimal_digit = [ '0' - '9' ]
@@ -591,28 +622,52 @@ rule token = parse
   | '>'  { in_char_data lexbuf }
 
   | '%' (name as nm) ';' { PEReference nm }
-  | space_opt (name as nm) { AltName nm }
+  | space_opt (name as nm)
+    { update_newlines  lexbuf;
+      AltName nm }
 
-  | space_opt '[' { OpenBracket }
-  | ']' space_opt { CloseBracket }
+  | space_opt '['
+    { update_newlines lexbuf;
+      OpenBracket }
+  | ']' space_opt
+    { update_newlines lexbuf;
+      CloseBracket }
 
   | '?' { Question }
   | '*' { Star }
   | '+' { Plus }
 
-  | space_opt ',' space_opt { Comma }
-  | space_opt '|' space_opt { Bar }
-  | space_opt '=' space_opt { Eq }
+  | space_opt ',' space_opt
+    { update_newlines lexbuf;
+      Comma }
+  | space_opt '|' space_opt
+    { update_newlines lexbuf;
+      Bar }
+  | space_opt '=' space_opt
+    { update_newlines lexbuf;
+      Eq }
 
-  | '(' space_opt { OpenParen }
-  | space_opt ')' { CloseParen }
-  | space_opt ")*" { CloseParenStar }
+  | '(' space_opt
+    { update_newlines lexbuf;
+      OpenParen }
+  | space_opt ')'
+    { update_newlines lexbuf;
+      CloseParen }
+  | space_opt ")*"
+    { update_newlines lexbuf;
+      CloseParenStar }
 
-  | (space as sp) { Space sp}
+  | space { Space (get_lexeme_with_newlines lexbuf) }
 
-  | space "SYSTEM" { NameSystem }
-  | space "PUBLIC" { NamePublic }
-  | space "EMPTY" { NameEmpty }
+  | space "SYSTEM"
+    { update_newlines lexbuf;
+      NameSystem }
+  | space "PUBLIC"
+    { update_newlines lexbuf;
+      NamePublic }
+  | space "EMPTY"
+    { update_newlines lexbuf;
+      NameEmpty }
   | space "ANY" { NameAny }
 
   | space "version" { Version }
@@ -635,14 +690,73 @@ rule token = parse
 and in_markup = parse
   | "!DOCTYPE" space (name as nm) { DocTypeName nm }
   | "!ELEMENT" space (name as nm) { ElementName nm }
-  | "!--" { in_comment lexbuf }
+  | "!--"
+    {
+      comment_start_pos :=
+        Some (lexbuf.lex_start_p, lexbuf.lex_curr_p);
+      in_comment lexbuf;
+      begin match !comment_start_pos with
+      | Some (start_pos, _) -> lexbuf.lex_start_p <- start_pos
+      | _ -> assert false end;
+      let s = get_stored_comment () in
+      token_of_comment s
+    }
   | '?' (name as nm)
-    { in_pi lexbuf;
+    { pi_start_pos :=
+        Some (lexbuf.lex_start_p, lexbuf.lex_curr_p);
+      in_pi lexbuf;
+      begin match !pi_start_pos with
+      | Some (start_pos, _) -> lexbuf.lex_start_p <- start_pos
+      | _ -> assert false end;
       token_of_pi nm (get_pi_string ()) }
-  | "![CDATA[" { in_cdata lexbuf lexbuf }
+  | "![CDATA["
+    { cdata_start_pos :=
+        Some (lexbuf.lex_start_p, lexbuf.lex_curr_p);
+      in_cdata lexbuf;
+      begin match !cdata_start_pos with
+      | Some (start_pos, _) -> lexbuf.lex_start_p <- start_pos
+      | _ -> assert false end;
+      token_of_cdata (get_cdata_string ()) }
 
+(* Comment ::= "<!--" ((Char - '-') | ('-' (Char - '-')))* "-->" *)
 and in_comment = parse
-  | eof { error "Unterminated comment" }
+  | "--" { in_comment_after_dashes lexbuf }
+  | '-'
+    { store_comment_char '-';
+      in_comment lexbuf }
+  | (char_but_dash * as text)
+    { store_comment_string text;
+      in_comment lexbuf; }
+  | newline_char
+    { store_comment_char (Lexing.lexeme_char lexbuf 0);
+      incr_line_num lexbuf;
+      comment lexbuf }
+  | eof
+    { match !comment_start_pos with
+      | Some (start_pos, end_pos) ->
+        raise (Error (Unterminated_comment, start_pos, end_pos))
+      | _ -> assert false }
+  | _
+    { let char = Lexing.lexeme_char lexbuf 0 in
+      raise (Illegal_character_in_comment char) }
+
+and in_comment_after_dashes = parse
+  | (char_but_gt_dash * as text)
+    { if String.length text <> 0 then
+        match !comment_start_pos with
+        | Some (start_pos, end_pos) ->
+          raise (Error (Illegal_double_dash_in_comment, start_pos, end_pos))
+        | _ -> assert false }
+  | eof
+    { match !comment_start_pos with
+      | Some (start_pos, end_pos) ->
+        raise (Error (Unterminated_comment, start_pos, end_pos))
+      | _ -> assert false }
+  | [^ '>' ]
+    { match !comment_start_pos with
+      | Some (start_pos, end_pos) ->
+        raise (Error (Illegal_double_dash_in_comment, start_pos, end_pos))
+      | _ -> assert false }
 
 and in_pi = parse
   | space { in_pi_after_space lexbuf }
