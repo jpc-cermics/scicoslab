@@ -1,17 +1,26 @@
-set -x
+#set -x
 
 MAIN_DIR=../..
 
-FLAGS="-I $MAIN_DIR/basics -I $MAIN_DIR/configuration"
+INCLUDES="-I $MAIN_DIR/basics -I $MAIN_DIR/configuration\
+ -I $MAIN_DIR/derive -I test"
+
+FLAGS="-g -annot -w A -warn-error A $INCLUDES"
 
 ocamlc -c xml_ast.mli &&
 ocamlc -c xml_parser.mli &&
+ocamlprintc xml_parser.mli &&
+ocamlc -c $FLAGS xml_parser_print.ml &&
 ocamllex xml_lexer.mll &&
 ocamlc -c $FLAGS xml_lexer.ml &&
 ocamlc -c $FLAGS xml_to_tokens.mli &&
 ocamlc -c $FLAGS xml_to_tokens.ml &&
+ocamlc -c $FLAGS test/main_gen.mli &&
+ocamlc -c $FLAGS test/main_gen.ml &&
 ocamlc -c $FLAGS test/main.ml &&
 
-ocamlc  $FLAGS path.cmo configuration.cmo xml_lexer.cmo xml_to_tokens.cmo test/main.cmo
+ocamlc -o xml_lex $FLAGS lib_print.cmo path.cmo configuration.cmo arguments.cmo\
+  xml_lexer.cmo xml_to_tokens.cmo\
+  xml_parser_print.cmo test/main_gen.cmo test/main.cmo
 
-set +x
+#set +x
