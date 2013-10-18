@@ -291,7 +291,8 @@ let nm_tokens = nm_token (' ' nm_token)*
 (* Literals *)
 
 (* Entity Reference *)
-(* [66] CharRef   ::=   '&#' [0-9]+ ';'
+(* [66] CharRef ::= 
+     '&#' [0-9]+ ';'
    | '&#x' [0-9a-fA-F]+ ';'*)
 let char_ref =
     "&#" decimal_digit+ ';'
