@@ -5,58 +5,37 @@ type token =
   | OpenParen
   | CloseParen
   | CloseParenStar
-
   | Question
   | Star
   | Plus
+  | Slash
   | Eq
   | Comma
   | Bar
-
+  | XmlDeclStart
+  | XmlDeclEnd
   | NameSystem
   | NamePublic
   | NameEmpty
   | NameAny
-  | PCData
-
-  | XmlDeclStart
-  | XmlDeclEnd
+  | PCDATA
   | Version
   | Encoding
   | Standalone
-
-  | Space of string
-  | Comment of string
-
-  | SystemLiteral of string
-  | AttValue of string
-  | PEReference of string
-
-  | CData of string
-  | CharData of string
-
-  | StartTag of string
-  | EndTag of string
-
-  | Name of string
-  | AltName of string
-  | DocTypeName of string
-  | ElementName of string
-
-  | PI of (string * string)
-
-(*
-  | VERSION_INFO of (string)
-  | XML_DECL_START
-  | XML_DECL_END
-  | ENCODING_DECL of (string)
-  | SDD_DECL of (string)
-  | NDATA_DECL of (string)
-  | DOC_TYPE_DECL of (string * string)
+  | Space of (string)
+  | Comment of (string)
+  | SystemLiteral of (string)
+  | AttValue of (string)
+  | PEReference of (string)
+  | CData of (string)
+  | CharData of (string)
   | STagStart of (string)
   | ETag of (string)
-  | EmptyTagEnd
-  | STagEnd
-  | Eq of (string)
-;;
-*)
+  | Name of (string)
+  | AltName of (string)
+  | DocTypeName of (string)
+  | ElementName of (string)
+  | PI of (string * string)
+
+val document :
+  (Lexing.lexbuf  -> token) -> Lexing.lexbuf -> Xml_ast.document
