@@ -29,9 +29,12 @@ let make_regexp_mod mod_opt regexp =
   | _ -> assert false
 ;;
 
-%}
+(* Should verify 1. [0-9]+ *)
+let make_version s = s;;
 
-{
+let make_enc_name s = s;;
+
+%}
 
 %token Eof
 %token OpenBracket
@@ -43,6 +46,7 @@ let make_regexp_mod mod_opt regexp =
 %token Question
 %token Star
 %token Plus
+%token Slash
 %token Eq
 %token Comma
 %token Bar
@@ -54,7 +58,7 @@ let make_regexp_mod mod_opt regexp =
 %token NamePublic
 %token NameEmpty
 %token NameAny
-%token PCData
+%token PCDATA
 
 %token Version
 %token Encoding
@@ -70,8 +74,8 @@ let make_regexp_mod mod_opt regexp =
 %token <string> CData
 %token <string> CharData
 
-%token <string> StartTag
-%token <string> EndTag
+%token <string> STagStart
+%token <string> ETag
 
 %token <string> Name
 %token <string> AltName
@@ -94,8 +98,8 @@ document : prolog element misc_star
   }
 ;
 
-(* [28] doctypedecl ::=
-  '<!DOCTYPE' S Name (S ExternalID)? S? ('[' intSubset ']' S?)? '>' *)
+/* [28] doctypedecl ::=
+  '<!DOCTYPE' S Name (S ExternalID)? S? ('[' intSubset ']' S?)? '>' */
 
 /* Document/Prolog */
 prolog : xml_decl_opt misc_star doc_type_decl_opt
@@ -114,7 +118,7 @@ xml_decl_opt :
   | xml_decl { Some $1 }
 ;
 
-xml_decl : XmlDeclStart VERSION_INFO encoding_decl_opt sd_decl_opt space_opt XmlDeclEnd
+xml_decl : XmlDeclStart version_info encoding_decl_opt sd_decl_opt space_opt XmlDeclEnd
   { Xml_decl
       {
         version_info = $2;
@@ -125,14 +129,28 @@ xml_decl : XmlDeclStart VERSION_INFO encoding_decl_opt sd_decl_opt space_opt Xml
   }
 ;
 
+version_info :
+  | Version Eq SystemLiteral { make_version $3 }
+;
+
+
 encoding_decl_opt :
   | { None }
-  | ENCODING_DECL { Some $1 }
+  | encoding_decl { $1 }
+
+/* [80] EncodingDecl ::= S 'encoding' Eq ('"' EncName '"' | "'" EncName "'" ) */
+encoding_decl :
+  | Encoding Eq SystemLiteral
+    { make_enc_name $3 }
 ;
 
 sd_decl_opt :
   | { None }
-  | SDD_DECL { Some $1 }
+  | sdd_decl { Some $1 }
+;
+
+sdd_decl :
+  | { "FIXME" }
 ;
 
 space_opt :
@@ -146,17 +164,28 @@ doc_type_decl_opt :
   | doc_type_decl misc_star { Some ($1, $2) }
 ;
 
-doctypedecl :
+doc_type_decl :
   DocTypeName externalid_opt int_subset_outer_opt
+  { $2, $3 }
+;
+
+externalid_opt :
+  | { None }
+  | externalid { Some $1 }
+;
+externalid :
+  | NameSystem SystemLiteral { ExternalSystemId $2 }
+  | NamePublic pubid_literal SystemLiteral { ExternalPublicId $2 $3 }
+;
+
+/* Document/Prolog/doc_type_decl_opt/int_subset_outer_opt */
+int_subset_outer_opt :
+  | { None }
+  | int_subset_outer { Some $1 }
 ;
 
 int_subset_outer :
   OpenBracket int_subset CloseBracket { $2 }
-;
-
-int_subset_outer_opt :
-  | { None }
-  | int_subset_outer { Some $1 }
 ;
 
 int_subset :
@@ -164,28 +193,34 @@ int_subset :
   | Space int_subset { $2 }
   | int_subset_elem int_subset { $1 :: $2 }
 ;
-  int_subset_elem :
-  | markup_decl {}
-  | decl_sep {}
+
+/* Document/Prolog/doc_type_decl_opt/int_subset/insubset_elem */
+int_subset_elem :
+  | markup_decl { $1 }
+  | decl_sep { }
 ;
 
+/* Document/Prolog/doc_type_decl_opt/int_subset/insubset_elem/decl_sep */
 decl_sep :
   PEReference { $1 }
 ;
 
+/* Document/Prolog/doc_type_decl_opt/int_subset/insubset_elem/markup_decl */
 markup_decl :
-  | elementdecl { $1 }
-  | attlistdecl { NotationDecl $1 }
-  | entitydecl { NotationDecl $1 }
-  | notationdecl { NotationDecl $1 }
+  | element_decl { ElementDecl $1 }
+  | attlist_decl { AttListDecl $1 }
+  | entity_decl { EntityDecl $1 }
+  | notation_decl { NotationDecl $1 }
   | PI { PiDecl $1 }
   | Comment { CommentDecl $1 }
 ;
 
-elementdecl :
-  ElementName content_spec space_opt { ElementDecl ($1, $2) }
+/* Document/Prolog/doc_type_decl_opt/int_subset/insubset_elem/markup_decl/element_decl */
+element_decl :
+  ElementName content_spec space_opt { ($1, $2) }
 ;
 
+/* Document/Prolog/doc_type_decl_opt/int_subset/insubset_elem/markup_decl/element_decl/content_spec */
 content_spec :
   | NameEmpty { Regexp_empty }
   | NameAny { Regexp_any }
@@ -193,30 +228,16 @@ content_spec :
   | mixed { Regexp_mixed $1 }
 ;
 
+/* Document/Prolog/.../element_decl/content_spec/children */
 children :
-  | choice regex_mod_opt { Regexp_choice ($1, $2)  }
-  | seq regex_mod_opt { Regexp_seq ($1, $2)  }
+  | choice regexp_mod_opt { make_regexp_mod $2 $1)  }
+  | seq regexp_mod_opt { make_regexp_mod $2 $1  }
 ;
 
-cp :
-  | Name regex_mod_opt { make_regexp_mod $2 (Regexp_name $1) }
-  | choice regex_mod_opt { make_regexp_mod $2 $1 }
-  | seq regex_mod_opt { make_regexp_mod $2 $1 }
-;
-
-cp_alternatives1 :
-  Bar cp cp_alternatives { $2 :: $3 }
-;
-cp_alternatives :
-  | { [] }
-  | Bar cp cp_alternatives { $2 :: $3 }
-;
-cp_commas1 :
-  Comma cp cp_commas { $2 :: $3 }
-;
-cp_commas :
-  | { [] }
-  | Comma cp cp_commas { $2 :: $3 }
+regexp_mod_opt :
+  | { None }
+  | Plus { Some "+" }
+  | Star { Some "*" }
 ;
 
 choice :
@@ -228,42 +249,117 @@ seq :
   { Regexp_seq ($2 :: $3) }
 ;
 
+cp :
+  | Name regexp_mod_opt { make_regexp_mod $2 (Regexp_name $1) }
+  | choice regexp_mod_opt { make_regexp_mod $2 $1 }
+  | seq regexp_mod_opt { make_regexp_mod $2 $1 }
+;
+
+cp_alternatives1 :
+  Bar cp cp_alternatives { $2 :: $3 }
+;
+cp_alternatives :
+  | { [] }
+  | Bar cp cp_alternatives { $2 :: $3 }
+;
+
+cp_commas1 :
+  Comma cp cp_commas { $2 :: $3 }
+;
+cp_commas :
+  | { [] }
+  | Comma cp cp_commas { $2 :: $3 }
+;
+
+/* Document/Prolog/.../element_decl/content_spec/mixed */
 mixed :
-| OpenParen PCData alternative_names CloseParenStar
-| OpenParen PCData alternative_pereferences  CloseParenStar
-| OpenParen PCData CloseParen
+  | OpenParen PCDATA alternative_names CloseParenStar
+    { PCData_alternatives $3 }
+  | OpenParen PCDATA alternative_pereferences  CloseParenStar
+    { PCData_alternatives_PEReferences $3 }
+  | OpenParen PCDATA CloseParen
+    { PCData }
 ;
 
 alternative_names :
-| { [] }
-| alternative_name alternative_names { $1 :: $2 }
+  | { [] }
+  | alternative_name alternative_names { $1 :: $2 }
 ;
 
 alternative_name :
-| Bar Name { $2 }
+  | Bar Name { $2 }
 ;
 
 alternative_pereferences :
-| { [] }
-| alternative_pereference alternative_pereferences { $1 :: $2 }
+  | { [] }
+  | alternative_pereference alternative_pereferences { $1 :: $2 }
 ;
 
 alternative_pereference :
-| Bar PEReference { $2 }
+  | Bar PEReference { $2 }
 ;
 
-externalid :
-| NameSystem SystemLiteral { ExternalSystemId $2 }
-| NamePublic pubid_literal SystemLiteral { ExternalPublicId $2 $3 }
+attlist_decl :
+  | { "FIXME" }
+;
+entity_decl :
+  | { "FIXME" }
 ;
 
-externalid_opt :
-| { None }
-| externalid { Some $1 }
+notation_decl :
+  | { "FIXME" }
 ;
 
 pubid_literal :
   SystemLiteral { make_pubid_literal $1 }
+;
+
+/* Document/Element */
+/* [39] element ::=
+          EmptyElemTag
+        | STag content ETag */
+element :
+  | empty_elem_tag { $1 }
+  | content_elem_tag { $1 }
+;
+
+/* [44] EmptyElemTag ::= '<' Name (S Attribute)* S? '/>' */
+empty_elem_tag :
+  | tag_intro Slash { make_empty_elem_tag $1 }
+;
+
+content_elem_tag :
+  | tag_intro { make_content_elem_tag $1 }
+;
+
+/* [40] STag ::= '<' Name (S Attribute)* S? '>' */
+tag_intro :
+  | STagStart attributes { ($1, $2) }
+;
+
+attributes :
+  | { [] }
+  | attribute attributes { $1 :: $2 }
+;
+
+attribute :
+  | Space Name Eq AttValue
+    {
+      make_attribute $2 $4
+    }
+;
+
+/* Document/misc_star */
+/* [27] */
+misc :
+  | Comment { Misc_comment $1 }
+  | PI { Misc_pi $1 }
+  | Space { Misc_spcae $1 }
+;
+
+misc_star :
+  | { [] }
+  | misc misc_star { $1 :: $2 }
 ;
 
 /*
