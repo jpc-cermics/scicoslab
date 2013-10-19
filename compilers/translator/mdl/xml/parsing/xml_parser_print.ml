@@ -1,4 +1,4 @@
-(* Beginning of ocamlprintc-3.3+dev4 generated code *)
+(* Beginning of ocamlprintc generated code *)
 
 let print_token ppf = function
   | Xml_parser.Eof -> Format.fprintf ppf "%s" "Eof"
@@ -10,16 +10,17 @@ let print_token ppf = function
   | Xml_parser.Question -> Format.fprintf ppf "%s" "Question"
   | Xml_parser.Star -> Format.fprintf ppf "%s" "Star"
   | Xml_parser.Plus -> Format.fprintf ppf "%s" "Plus"
+  | Xml_parser.Slash -> Format.fprintf ppf "%s" "Slash"
   | Xml_parser.Eq -> Format.fprintf ppf "%s" "Eq"
   | Xml_parser.Comma -> Format.fprintf ppf "%s" "Comma"
   | Xml_parser.Bar -> Format.fprintf ppf "%s" "Bar"
+  | Xml_parser.XmlDeclStart -> Format.fprintf ppf "%s" "XmlDeclStart"
+  | Xml_parser.XmlDeclEnd -> Format.fprintf ppf "%s" "XmlDeclEnd"
   | Xml_parser.NameSystem -> Format.fprintf ppf "%s" "NameSystem"
   | Xml_parser.NamePublic -> Format.fprintf ppf "%s" "NamePublic"
   | Xml_parser.NameEmpty -> Format.fprintf ppf "%s" "NameEmpty"
   | Xml_parser.NameAny -> Format.fprintf ppf "%s" "NameAny"
-  | Xml_parser.PCData -> Format.fprintf ppf "%s" "PCData"
-  | Xml_parser.XmlDeclStart -> Format.fprintf ppf "%s" "XmlDeclStart"
-  | Xml_parser.XmlDeclEnd -> Format.fprintf ppf "%s" "XmlDeclEnd"
+  | Xml_parser.PCDATA -> Format.fprintf ppf "%s" "PCDATA"
   | Xml_parser.Version -> Format.fprintf ppf "%s" "Version"
   | Xml_parser.Encoding -> Format.fprintf ppf "%s" "Encoding"
   | Xml_parser.Standalone -> Format.fprintf ppf "%s" "Standalone"
@@ -44,11 +45,11 @@ let print_token ppf = function
   | Xml_parser.CharData s ->
     Format.fprintf ppf "@[<1>%s@ " "CharData";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
-  | Xml_parser.StartTag s ->
-    Format.fprintf ppf "@[<1>%s@ " "StartTag";
+  | Xml_parser.STagStart s ->
+    Format.fprintf ppf "@[<1>%s@ " "STagStart";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
-  | Xml_parser.EndTag s ->
-    Format.fprintf ppf "@[<1>%s@ " "EndTag";
+  | Xml_parser.ETag s ->
+    Format.fprintf ppf "@[<1>%s@ " "ETag";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
   | Xml_parser.Name s ->
     Format.fprintf ppf "@[<1>%s@ " "Name";
@@ -69,4 +70,4 @@ let print_token ppf = function
     Format.fprintf ppf "%,@]"
 ;;
 
-(* End of ocamlprintc-3.3+dev4 generated code *)
+(* End of ocamlprintc generated code *)
