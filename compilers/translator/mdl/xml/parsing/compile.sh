@@ -8,6 +8,7 @@ INCLUDES="-I $MAIN_DIR/basics -I $MAIN_DIR/configuration\
 FLAGS="-g -annot -w A -warn-error A $INCLUDES"
 
 ocamlc -c xml_ast.mli &&
+ocamlyacc -v xml_parser.mly &&
 ocamlc -c xml_parser.mli &&
 ocamlprintc xml_parser.mli &&
 ocamlc -c $FLAGS xml_parser_print.ml &&
