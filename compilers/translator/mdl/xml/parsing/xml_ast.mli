@@ -51,7 +51,12 @@ and xml_decl_content =
 and sd_decl = string (* FIXME *)
 
 and misc_star = misc list
-and misc = string (* FIXME *)
+and misc =
+  | Misc_comment of string
+  | Misc_pi of pi
+  | Misc_space of string
+
+and pi = (string * string)
 
 and doc_type_decl =
   {
@@ -64,14 +69,21 @@ type regexp =
   | Regexp_empty
   | Regexp_any
   | Regexp_name of string
-  | Regexp_children
-  | Regexp_mixed
-  | Regexp_choice of regexp * regexp
-  | Regexp_seq of regexp * regexp list
+  | Regexp_children of children
+  | Regexp_mixed of mixed
 
   | Regexp_opt of regexp
   | Regexp_star of regexp
   | Regexp_plus of regexp
+
+and mixed =
+  | PCData
+  | PCData_alternatives of string list
+  | PCData_alternatives_PEReferences of string list
+
+and children =
+  | Regexp_choice of regexp * regexp
+  | Regexp_seq of regexp * regexp list
 ;;
 
 (*
