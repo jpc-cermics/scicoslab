@@ -23,9 +23,16 @@ open Xml_ast;;
 let make_regexp_mod mod_opt regexp =
   match mod_opt with
   | None -> regexp
-  | Some '?' -> Regexp_opt regexp
-  | Some '*' -> Regexp_star regexp
-  | Some '+' -> Regexp_plus regexp
+  | Some mmod -> Regexp_mod (mmod, regexp)
+;;
+
+let make_regexp_choice mod_opt = function
+  | x :: y :: xs -> Regexp_choice (mod_opt, x, y, xs)
+  | _ -> assert false
+;;
+
+let make_regexp_seq mod_opt = function
+  | x :: xs -> Regexp_seq (mod_opt, x, xs)
   | _ -> assert false
 ;;
 
@@ -33,6 +40,26 @@ let make_regexp_mod mod_opt regexp =
 let make_version s = s;;
 
 let make_enc_name s = s;;
+
+let not_implemented s =
+  failwith (Format.sprintf "Xml_parser.%s not implemented" s)
+;;
+
+let make_pubid_literal _ =
+  not_implemented "make_pubid_literal"
+;;
+
+let make_empty_elem_tag _ =
+  not_implemented "make_empty_elem_tag"
+;;
+
+let make_content_elem_tag _ =
+  not_implemented "make_content_elem_tag"
+;;
+
+let make_attribute _ _ =
+  not_implemented "make_attribute"
+;;
 
 %}
 
@@ -90,7 +117,7 @@ let make_enc_name s = s;;
 %%
 document : prolog element misc_star
   {
-    XML_document {
+    Xml_document {
       prolog = $1;
       element = $2;
       misc_star = $3;
@@ -104,10 +131,14 @@ document : prolog element misc_star
 /* Document/Prolog */
 prolog : xml_decl_opt misc_star doc_type_decl_opt
   {
-    XML_prolog {
+    let misc_star, xml_doc_type_decl =
+      match $3 with
+      | None -> $2, None
+      | Some (x, ys) -> List.rev_append (List.rev $2) ys, Some x in
+    Xml_prolog {
       xml_decl = $1;
-      xml_misc_star = $2;
-      xml_doc_type_decl = $3;
+      xml_misc_star = misc_star;
+      xml_doc_type_decl = xml_doc_type_decl;
     }
   }
 ;
@@ -136,7 +167,7 @@ version_info :
 
 encoding_decl_opt :
   | { None }
-  | encoding_decl { $1 }
+  | encoding_decl { Some $1 }
 
 /* [80] EncodingDecl ::= S 'encoding' Eq ('"' EncName '"' | "'" EncName "'" ) */
 encoding_decl :
@@ -166,7 +197,13 @@ doc_type_decl_opt :
 
 doc_type_decl :
   DocTypeName externalid_opt int_subset_outer_opt
-  { $2, $3 }
+  {
+    Doc_type_decl {
+      doctype_name = $1;
+      external_id = $2;
+      int_subset = $3;
+    }
+  }
 ;
 
 externalid_opt :
@@ -174,8 +211,8 @@ externalid_opt :
   | externalid { Some $1 }
 ;
 externalid :
-  | NameSystem SystemLiteral { ExternalSystemId $2 }
-  | NamePublic pubid_literal SystemLiteral { ExternalPublicId $2 $3 }
+  | NameSystem SystemLiteral { System $2 }
+  | NamePublic pubid_literal SystemLiteral { Public ($2, $3) }
 ;
 
 /* Document/Prolog/doc_type_decl_opt/int_subset_outer_opt */
@@ -196,8 +233,8 @@ int_subset :
 
 /* Document/Prolog/doc_type_decl_opt/int_subset/insubset_elem */
 int_subset_elem :
-  | markup_decl { $1 }
-  | decl_sep { }
+  | markup_decl { Markup_decl $1 }
+  | decl_sep { Decl_sep $1 }
 ;
 
 /* Document/Prolog/doc_type_decl_opt/int_subset/insubset_elem/decl_sep */
@@ -207,12 +244,12 @@ decl_sep :
 
 /* Document/Prolog/doc_type_decl_opt/int_subset/insubset_elem/markup_decl */
 markup_decl :
-  | element_decl { ElementDecl $1 }
-  | attlist_decl { AttListDecl $1 }
-  | entity_decl { EntityDecl $1 }
-  | notation_decl { NotationDecl $1 }
-  | PI { PiDecl $1 }
-  | Comment { CommentDecl $1 }
+  | element_decl { Element_decl $1 }
+  | attlist_decl { Att_list_decl $1 }
+  | entity_decl { Entity_decl $1 }
+  | notation_decl { Notation_decl $1 }
+  | PI { Pi_decl $1 }
+  | Comment { Comment_decl $1 }
 ;
 
 /* Document/Prolog/doc_type_decl_opt/int_subset/insubset_elem/markup_decl/element_decl */
@@ -230,29 +267,30 @@ content_spec :
 
 /* Document/Prolog/.../element_decl/content_spec/children */
 children :
-  | choice regexp_mod_opt { make_regexp_mod $2 $1)  }
-  | seq regexp_mod_opt { make_regexp_mod $2 $1  }
+  | choice regexp_mod_opt { make_regexp_choice $2 $1 }
+  | seq regexp_mod_opt { make_regexp_seq $2 $1 }
 ;
 
 regexp_mod_opt :
   | { None }
-  | Plus { Some "+" }
-  | Star { Some "*" }
+  | Plus { Some Plus_mod }
+  | Star { Some Star_mod }
+  | Question { Some Opt_mod }
 ;
 
 choice :
   OpenParen cp cp_alternatives1 CloseParen
-  { Regexp_choice ($2 :: $3) }
+  { $2 :: $3 }
 ;
 seq :
   OpenParen cp cp_commas1 CloseParen
-  { Regexp_seq ($2 :: $3) }
+  { $2 :: $3 }
 ;
 
 cp :
   | Name regexp_mod_opt { make_regexp_mod $2 (Regexp_name $1) }
-  | choice regexp_mod_opt { make_regexp_mod $2 $1 }
-  | seq regexp_mod_opt { make_regexp_mod $2 $1 }
+  | choice regexp_mod_opt { Regexp_children (make_regexp_choice $2 $1) }
+  | seq regexp_mod_opt { Regexp_children (make_regexp_seq $2 $1) }
 ;
 
 cp_alternatives1 :
@@ -354,7 +392,7 @@ attribute :
 misc :
   | Comment { Misc_comment $1 }
   | PI { Misc_pi $1 }
-  | Space { Misc_spcae $1 }
+  | Space { Misc_space $1 }
 ;
 
 misc_star :
@@ -365,7 +403,7 @@ misc_star :
 /*
 
  Local Variables:
-  compile-command: "cd ..; make"
+  compile-command: "cd .; ./make"
   End:
 
 */

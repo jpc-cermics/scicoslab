@@ -26,7 +26,7 @@ and document_content =
   }
 
 and prolog =
-  | XML_prolog of prolog_content
+  | Xml_prolog of prolog_content
 
 and prolog_content =
   {
@@ -59,37 +59,57 @@ and misc =
 and pi = (string * string)
 
 and doc_type_decl =
+  | Doc_type_decl of doc_type_decl_content
+and doc_type_decl_content =
   {
-    doctype_name : string option;
-    int_subset : string option;
+    doctype_name : string;
+    external_id : external_id option;
+    int_subset : int_subset option;
   }
-;;
 
-type regexp =
+and external_id =
+  | System of string
+  | Public of string * string
+
+and int_subset = int_subset_elem list
+and int_subset_elem =
+  | Markup_decl of markup_decl
+  | Decl_sep of string (* FIXME *)
+
+and element_decl = (string * regexp)
+and markup_decl =
+  | Element_decl of element_decl
+  | Att_list_decl of string
+  | Entity_decl of string
+  | Notation_decl of string
+  | Pi_decl of pi
+  | Comment_decl of string
+and regexp =
   | Regexp_empty
   | Regexp_any
   | Regexp_name of string
   | Regexp_children of children
   | Regexp_mixed of mixed
-
-  | Regexp_opt of regexp
-  | Regexp_star of regexp
-  | Regexp_plus of regexp
+  | Regexp_mod of regexp_mod * regexp
 
 and mixed =
   | PCData
   | PCData_alternatives of string list
   | PCData_alternatives_PEReferences of string list
 
+and regexp_mod =
+  | Opt_mod
+  | Star_mod
+  | Plus_mod
 and children =
-  | Regexp_choice of regexp * regexp
-  | Regexp_seq of regexp * regexp list
+  | Regexp_choice of regexp_mod option * regexp * regexp * regexp list
+  | Regexp_seq of regexp_mod option * regexp * regexp list
 ;;
 
 (*
 
  Local Variables:
-  compile-command: "cd ..; make"
+  compile-command: "cd .; ./make"
   End:
 
 *)
