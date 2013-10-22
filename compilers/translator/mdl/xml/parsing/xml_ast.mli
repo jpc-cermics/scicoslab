@@ -42,7 +42,9 @@ and element_content = {
   children : tag_childs;
 }
 
-and tag = {
+and tag =
+  | Xml_tag of tag_content
+and tag_content = {
   name : string;
   attributes : attributes;
 }

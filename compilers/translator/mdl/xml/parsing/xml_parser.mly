@@ -51,17 +51,17 @@ let make_pubid_literal _ =
 
 let make_empty_element tag =
   Xml_element {
-    tag = tag;
+    tag = Xml_tag tag;
     children = [];
   }
 ;;
 
-let make_content_elem_tag tag children etag =
-  if tag.name <> etag then
+let make_content_elem_tag tag_content children etag =
+  if tag_content.name <> etag then
     failwith "make_content_elem_tag not corresponding ETag error"
   else
     Xml_element {
-      tag = tag;
+      tag = Xml_tag tag_content;
       children = children;
     }
 ;;
@@ -438,9 +438,13 @@ content_elem_tag :
 /* [40] STag ::= '<' Name (S Attribute)* S? '>' */
 tag_intro :
   | STagStart attributes
-    { let tag = { name = $1; attributes = $2 } in
-      let s = Format.asprintf "%a@." Xml_ast_print.print_tag tag in
-      trace s tag }
+    { let tag_content = {
+        name = $1;
+        attributes = $2
+      } in
+      let s =
+        Format.asprintf "%a@." Xml_ast_print.print_tag_content tag_content in
+      trace s tag_content }
 ;
 
 attributes :

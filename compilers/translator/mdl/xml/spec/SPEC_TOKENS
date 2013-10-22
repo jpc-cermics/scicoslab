@@ -136,8 +136,6 @@ let store_unescape_char, store_unescape_string, get_unescape_string =
 ;;
 
 (* Token construction *)
-let token_of_att_value s = AttValue s;;
-
 let token_of_comment s = Comment s;;
 
 let token_of_cdata s = CData s;;
@@ -424,11 +422,15 @@ rule token = parse
   | '<'
     { prerr_endline "<";
       in_markup lexbuf }
+  | space_opt '/'
+    { update_newlines lexbuf;
+      Slash }
   | "><"
     { prerr_endline "><";
       in_markup lexbuf }
   | '>'
     {
+      prerr_endline ">";
       char_data_start_pos :=
         Some (lexbuf.lex_start_p, lexbuf.lex_curr_p);
       in_char_data lexbuf;
@@ -440,9 +442,12 @@ rule token = parse
     }
 
   | '%' (name as nm) ';' { PEReference nm }
-  | space_opt (name as nm)
-    { update_newlines  lexbuf;
-      AltName nm }
+  | space "version" { Version }
+  | space "encoding" { Encoding }
+  | space "standalone" { Standalone }
+  (* | space_opt (name as nm) *)
+  (*   { update_newlines  lexbuf; *)
+  (*     AltName nm } *)
 
   | space_opt '['
     { update_newlines lexbuf;
@@ -489,11 +494,7 @@ rule token = parse
       NameEmpty }
   | space "ANY" { NameAny }
 
-  | space "version" { Version }
-  | space "encoding" { Encoding }
-  | space "standalone" { Standalone }
-
-  | "#PCDATA" { PCData }
+  | "#PCDATA" { PCDATA }
 
   | (name as nm) { Name nm }
 
@@ -541,8 +542,8 @@ and in_markup = parse
       | Some (start_pos, _) -> lexbuf.lex_start_p <- start_pos
       | _ -> assert false end;
       token_of_cdata (get_cdata_string ()) }
-  | (name as nm) { StartTag nm }
-  | "/" (name as nm) space_opt { EndTag nm }
+  | (name as nm) { STagStart nm }
+  | "/" (name as nm) space_opt { ETag nm }
   | eof
     { failwith "Unterminated markup"
       (*raise (Error (Unterminated "markup", start_pos, end_pos))*) }

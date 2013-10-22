@@ -48,6 +48,11 @@ and print_element_content ppf = function
     Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@,}@]"
 
 and print_tag ppf = function
+  | Xml_ast.Xml_tag t ->
+    Format.fprintf ppf "@[<1>%s@ " "Xml_tag"; print_tag_content ppf t;
+    Format.fprintf ppf "%,@]"
+
+and print_tag_content ppf = function
   | { Xml_ast.name = s; Xml_ast.attributes = a; } ->
     Format.fprintf ppf "%,@[<1>{@,"; Format.fprintf ppf "%,@[<1>name =@ ";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,;@]@ ";
