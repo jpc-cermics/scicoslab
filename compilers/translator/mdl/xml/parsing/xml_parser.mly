@@ -49,16 +49,46 @@ let make_pubid_literal _ =
   not_implemented "make_pubid_literal"
 ;;
 
-let make_empty_elem_tag _ =
-  not_implemented "make_empty_elem_tag"
+let make_empty_element tag =
+  Xml_element {
+    tag = tag;
+    children = [];
+  }
 ;;
 
-let make_content_elem_tag _ =
-  not_implemented "make_content_elem_tag"
+let make_content_elem_tag tag children etag =
+  if tag.name <> etag then
+    failwith "make_content_elem_tag not corresponding ETag error"
+  else
+    Xml_element {
+      tag = tag;
+      children = children;
+    }
 ;;
 
-let make_attribute _ _ =
-  not_implemented "make_attribute"
+let make_attribute x y =
+  { attribute_name = x;
+    attribute_value = y; }
+;;
+
+let make_att_value_literal s =
+  s
+;;
+
+let check_is_empty_CharData s =
+  let ls = String.length s in
+  let rec loop i =
+    if i >= ls then true else
+      let c = s.[i] in
+      (c = ' ' || c = '\t' || c = '\r' || c = '\n') &&
+        loop (succ i) in
+  if not (loop 0) then
+    not_implemented "check_is_empty_CharData error case"
+;;
+
+let trace _s x =
+  (* Format.eprintf "### %s@." s; *)
+  x
 ;;
 
 %}
@@ -95,7 +125,6 @@ let make_attribute _ _ =
 %token <string> Comment
 
 %token <string> SystemLiteral
-%token <string> AttValue
 %token <string> PEReference
 
 %token <string> CData
@@ -115,14 +144,24 @@ let make_attribute _ _ =
 %type <Xml_ast.document> document
 
 %%
-document : prolog element misc_star
-  {
-    Xml_document {
-      prolog = $1;
-      element = $2;
-      misc_star = $3;
-    }
-  }
+document :
+ | prolog element misc_star
+   {
+     Xml_document {
+       prolog = $1;
+       element = $2;
+       misc_star = $3;
+     }
+   }
+ | prolog element misc_star CharData
+   {
+     check_is_empty_CharData $4;
+     Xml_document {
+       prolog = $1;
+       element = $2;
+       misc_star = $3;
+     }
+   }
 ;
 
 /* [28] doctypedecl ::=
@@ -135,28 +174,31 @@ prolog : xml_decl_opt misc_star doc_type_decl_opt
       match $3 with
       | None -> $2, None
       | Some (x, ys) -> List.rev_append (List.rev $2) ys, Some x in
-    Xml_prolog {
+    let prolog = Xml_prolog {
       xml_decl = $1;
       xml_misc_star = misc_star;
       xml_doc_type_decl = xml_doc_type_decl;
-    }
+    } in
+    let s = Format.asprintf "%a@." Xml_ast_print.print_prolog prolog in
+    trace s prolog
   }
 ;
 
 /* Document/Prolog/xmldecl_opt */
 xml_decl_opt :
   | { None }
-  | xml_decl { Some $1 }
+  | xml_decl { trace "xml_decl_opt some" (Some $1) }
 ;
 
 xml_decl : XmlDeclStart version_info encoding_decl_opt sd_decl_opt space_opt XmlDeclEnd
-  { Xml_decl
-      {
-        version_info = $2;
-        encoding_decl = $3;
-        sd_decl = $4;
-        space_opt = $5;
-      }
+  { trace "TEST2"
+      (Xml_decl
+         {
+           version_info = $2;
+           encoding_decl = $3;
+           sd_decl = $4;
+           space_opt = $5;
+         })
   }
 ;
 
@@ -357,22 +399,48 @@ pubid_literal :
           EmptyElemTag
         | STag content ETag */
 element :
-  | empty_elem_tag { $1 }
-  | content_elem_tag { $1 }
+  | empty_elem_tag { trace "empty_elem_tag" $1 }
+  | content_elem_tag { trace "content_elem_tag" $1 }
+;
+
+/* [43] content ::=
+   CharData? ((element | Reference | CDSect | PI | Comment) CharData?)* */
+content :
+  | content_star { $1 }
+  | child_char_data content_star { $1 :: $2 }
+;
+
+child_char_data : CharData
+  { Child_char_data $1 }
+;
+
+content_star :
+  | { [] }
+  | content_star_first content_star { $1 :: $2 }
+  | content_star_first child_char_data content_star { $1 :: $2 :: $3 }
+;
+
+content_star_first :
+  | element { Child_element $1 }
+  | CData { Child_cdsect $1 }
+  | PI { Child_pi $1 }
 ;
 
 /* [44] EmptyElemTag ::= '<' Name (S Attribute)* S? '/>' */
 empty_elem_tag :
-  | tag_intro Slash { make_empty_elem_tag $1 }
+  | tag_intro Slash { make_empty_element $1 }
 ;
 
 content_elem_tag :
-  | tag_intro { make_content_elem_tag $1 }
+  | tag_intro content ETag { make_content_elem_tag $1 $2 $3 }
 ;
 
 /* [40] STag ::= '<' Name (S Attribute)* S? '>' */
 tag_intro :
-  | STagStart attributes { ($1, $2) }
+  | STagStart attributes
+    { let tag = { name = $1; attributes = $2 } in
+      let s = Format.asprintf "%a@." Xml_ast_print.print_tag tag in
+      trace s tag }
 ;
 
 attributes :
@@ -381,10 +449,10 @@ attributes :
 ;
 
 attribute :
-  | Space Name Eq AttValue
-    {
-      make_attribute $2 $4
-    }
+  | Space Name Eq SystemLiteral
+    { let attr = make_attribute $2 (make_att_value_literal $4) in
+      let s = Format.asprintf "%a@." Xml_ast_print.print_attribute attr in
+      trace s attr }
 ;
 
 /* Document/misc_star */

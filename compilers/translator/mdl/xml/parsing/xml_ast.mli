@@ -35,7 +35,33 @@ and prolog_content =
     xml_doc_type_decl : doc_type_decl option;
   }
 
-and element = string (* FIXME *)
+and element =
+  | Xml_element of element_content
+and element_content = {
+  tag : tag;
+  children : tag_childs;
+}
+
+and tag = {
+  name : string;
+  attributes : attributes;
+}
+and attributes = attribute list
+and attribute = {
+  attribute_name : string;
+  attribute_value : string;
+}
+
+and tag_childs = tag_child list
+and tag_child =
+  | Child_char_data of string
+  | Child_element of element
+  (* we lex the refgerences in CharData *)
+  (* | Child_reference of reference *)
+  | Child_cdsect of string
+  | Child_pi of pi
+
+and reference = string (* FIXME *)
 
 and xml_decl =
   | Xml_decl of xml_decl_content

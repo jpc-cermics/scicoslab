@@ -35,7 +35,55 @@ and print_prolog_content ppf = function
     Lib_print.print_Option print_doc_type_decl ppf d_o;
     Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@,}@]"
 
-and print_element ppf = function | s -> Lib_print.print_quoted_string ppf s
+and print_element ppf = function
+  | Xml_ast.Xml_element e ->
+    Format.fprintf ppf "@[<1>%s@ " "Xml_element";
+    print_element_content ppf e; Format.fprintf ppf "%,@]"
+
+and print_element_content ppf = function
+  | { Xml_ast.tag = t; Xml_ast.children = t0; } ->
+    Format.fprintf ppf "%,@[<1>{@,"; Format.fprintf ppf "%,@[<1>tag =@ ";
+    print_tag ppf t; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>children =@ "; print_tag_childs ppf t0;
+    Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@,}@]"
+
+and print_tag ppf = function
+  | { Xml_ast.name = s; Xml_ast.attributes = a; } ->
+    Format.fprintf ppf "%,@[<1>{@,"; Format.fprintf ppf "%,@[<1>name =@ ";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>attributes =@ "; print_attributes ppf a;
+    Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@,}@]"
+
+and print_attributes ppf = function
+  | a_l -> Lib_print.print_List print_attribute ppf a_l
+
+and print_attribute ppf = function
+  | { Xml_ast.attribute_name = s; Xml_ast.attribute_value = s0; } ->
+    Format.fprintf ppf "%,@[<1>{@,";
+    Format.fprintf ppf "%,@[<1>attribute_name =@ ";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>attribute_value =@ ";
+    Lib_print.print_quoted_string ppf s0; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@,}@]"
+
+and print_tag_childs ppf = function
+  | t_l -> Lib_print.print_List print_tag_child ppf t_l
+
+and print_tag_child ppf = function
+  | Xml_ast.Child_char_data s ->
+    Format.fprintf ppf "@[<1>%s@ " "Child_char_data";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Xml_ast.Child_element e ->
+    Format.fprintf ppf "@[<1>%s@ " "Child_element"; print_element ppf e;
+    Format.fprintf ppf "%,@]"
+  | Xml_ast.Child_cdsect s ->
+    Format.fprintf ppf "@[<1>%s@ " "Child_cdsect";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Xml_ast.Child_pi p ->
+    Format.fprintf ppf "@[<1>%s@ " "Child_pi"; print_pi ppf p;
+    Format.fprintf ppf "%,@]"
+
+and print_reference ppf = function | s -> Lib_print.print_quoted_string ppf s
 
 and print_xml_decl ppf = function
   | Xml_ast.Xml_decl x ->
