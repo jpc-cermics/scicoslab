@@ -58,7 +58,7 @@ let make_empty_element tag =
 
 let make_content_elem_tag tag_content children etag =
   if tag_content.name <> etag then
-    failwith "make_content_elem_tag not corresponding ETag error"
+    not_implemented "make_content_elem_tag not corresponding ETag error"
   else
     Xml_element {
       tag = Xml_tag tag_content;
@@ -67,8 +67,10 @@ let make_content_elem_tag tag_content children etag =
 ;;
 
 let make_attribute x y =
-  { attribute_name = x;
-    attribute_value = y; }
+  Xml_attribute {
+    attribute_name = x;
+    attribute_value = y;
+  }
 ;;
 
 let make_att_value_literal s =
@@ -86,8 +88,8 @@ let check_is_empty_CharData s =
     not_implemented "check_is_empty_CharData error case"
 ;;
 
-let trace _s x =
-  (* Format.eprintf "### %s@." s; *)
+let trace s x =
+  Format.eprintf "%s@." s;
   x
 ;;
 

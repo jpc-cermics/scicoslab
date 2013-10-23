@@ -22,6 +22,10 @@
 open Lexing;;
 open Xml_parser;;
 
+let debug s =
+  Format.eprintf "%s@." s
+;;
+
 (** {6 Lexical errors} *)
 
 type error =
@@ -420,17 +424,17 @@ let eq = space_opt '=' space_opt
 
 rule token = parse
   | '<'
-    { prerr_endline "<";
+    { debug "<";
       in_markup lexbuf }
   | space_opt '/'
     { update_newlines lexbuf;
       Slash }
   | "><"
-    { prerr_endline "><";
+    { debug "><";
       in_markup lexbuf }
   | '>'
     {
-      prerr_endline ">";
+      debug ">";
       char_data_start_pos :=
         Some (lexbuf.lex_start_p, lexbuf.lex_curr_p);
       in_char_data lexbuf;
@@ -524,7 +528,7 @@ and in_markup = parse
   | "?xml" { XmlDeclStart }
   | '?' (name as nm)
     {
-      prerr_endline (Printf.sprintf "pi: %s" nm);
+      debug (Printf.sprintf "pi: %s" nm);
       pi_start_pos :=
         Some (lexbuf.lex_start_p, lexbuf.lex_curr_p);
       in_pi lexbuf;

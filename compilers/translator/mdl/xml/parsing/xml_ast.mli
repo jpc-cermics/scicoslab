@@ -49,7 +49,9 @@ and tag_content = {
   attributes : attributes;
 }
 and attributes = attribute list
-and attribute = {
+and attribute =
+  | Xml_attribute of attribute_content
+and attribute_content = {
   attribute_name : string;
   attribute_value : string;
 }

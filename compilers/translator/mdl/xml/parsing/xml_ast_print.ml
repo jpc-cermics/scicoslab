@@ -63,6 +63,11 @@ and print_attributes ppf = function
   | a_l -> Lib_print.print_List print_attribute ppf a_l
 
 and print_attribute ppf = function
+  | Xml_ast.Xml_attribute a ->
+    Format.fprintf ppf "@[<1>%s@ " "Xml_attribute";
+    print_attribute_content ppf a; Format.fprintf ppf "%,@]"
+
+and print_attribute_content ppf = function
   | { Xml_ast.attribute_name = s; Xml_ast.attribute_value = s0; } ->
     Format.fprintf ppf "%,@[<1>{@,";
     Format.fprintf ppf "%,@[<1>attribute_name =@ ";
