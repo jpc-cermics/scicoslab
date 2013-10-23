@@ -132,6 +132,9 @@ let trace s x =
 %token <string> CData
 %token <string> CharData
 
+%token <string * (string * string) list> STag
+%token <string * (string * string) list> EmptyElemTag
+
 %token <string> STagStart
 %token <string> ETag
 
@@ -401,36 +404,35 @@ pubid_literal :
           EmptyElemTag
         | STag content ETag */
 element :
-  | empty_elem_tag { trace "empty_elem_tag" $1 }
-  | content_elem_tag { trace "content_elem_tag" $1 }
+    /* [44] EmptyElemTag ::= '<' Name (S Attribute)* S? '/>' */
+  | EmptyElemTag { (*trace "empty_elem_tag"*) Empty_elem_tag $1 }
+  | STag content Etag { (*trace "content_elem_tag"*) Stag ($1, $2) }
 ;
 
 /* [43] content ::=
    CharData? ((element | Reference | CDSect | PI | Comment) CharData?)* */
 content :
-  | content_star { $1 }
-  | child_char_data content_star { $1 :: $2 }
+  | char_data_opt content_tag_star { Content_element ($1, $2) }
 ;
 
-child_char_data : CharData
-  { Child_char_data $1 }
-;
-
-content_star :
+content_tag_star :
   | { [] }
-  | content_star_first content_star { $1 :: $2 }
-  | content_star_first child_char_data content_star { $1 :: $2 :: $3 }
+  | content_tag_star_element content_tag_star { $1 :: $2 }
 ;
 
-content_star_first :
+content_tag_star_element:
+  | content_element char_data_opt
+    {
+      $1, $2
+    }
+;
+
+content_element :
   | element { Child_element $1 }
-  | CData { Child_cdsect $1 }
-  | PI { Child_pi $1 }
-;
-
-/* [44] EmptyElemTag ::= '<' Name (S Attribute)* S? '/>' */
-empty_elem_tag :
-  | tag_intro Slash { make_empty_element $1 }
+  | Reference { Child_reference $1 }
+  | cd_sect { Child_cd_sect $1 }
+  | pi { Child_pi $1 }
+  | Comment { Child_pi $1 }
 ;
 
 content_elem_tag :
