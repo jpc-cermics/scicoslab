@@ -88,8 +88,6 @@ and print_tag_child ppf = function
     Format.fprintf ppf "@[<1>%s@ " "Child_pi"; print_pi ppf p;
     Format.fprintf ppf "%,@]"
 
-and print_reference ppf = function | s -> Lib_print.print_quoted_string ppf s
-
 and print_xml_decl ppf = function
   | Xml_ast.Xml_decl x ->
     Format.fprintf ppf "@[<1>%s@ " "Xml_decl"; print_xml_decl_content ppf x;
