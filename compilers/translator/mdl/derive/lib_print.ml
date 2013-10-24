@@ -11,18 +11,6 @@
 (*  This file is distributed under the terms of the BSD License.       *)
 (*                                                                     *)
 (***********************************************************************)
-(*********************************************************************)
-(*                                                                   *)
-(*                            OCamlderive                            *)
-(*                                                                   *)
-(*                   Pierre Weis, INRIA Rocquencourt                 *)
-(*                                                                   *)
-(* Copyright 1997, 2011                                              *)
-(* Institut National de Recherche en Informatique et en Automatique. *)
-(*                                                                   *)
-(* This is free software, distributed under the BSD licence.         *)
-(*                                                                   *)
-(*********************************************************************)
 
 (* $Id$ *)
 
@@ -96,7 +84,7 @@ let print_Array f ppf v =
 
 let print_Option f ppf = function
   | None -> fprintf ppf "%s" "None"
-  | Some x -> fprintf ppf "@[<2>Some@ %a@]" f x
+  | Some x -> fprintf ppf "@[<2>Some (@,%a@,)@]" f x
 ;;
 
 let print_list fmt f =
