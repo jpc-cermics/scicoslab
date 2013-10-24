@@ -36,32 +36,32 @@ and prolog_content =
   }
 
 and element =
-  | Xml_element of element_content
-and element_content = {
-  tag : tag;
-  children : tag_childs;
-}
+  | Empty_element_tag of tag
+  | Content_element_tag of tag * element_content
 
 and tag =
-  | Xml_tag of tag_content
-and tag_content = {
-  name : string;
-  attributes : attributes;
-}
-and attributes = attribute list
-and attribute =
-  | Xml_attribute of attribute_content
-and attribute_content = {
-  attribute_name : string;
-  attribute_value : string;
-}
+  {
+    tag_name : string;
+    tag_attributes : tag_attribute list;
+  }
+and tag_attribute =
+  {
+    tag_attribute_name : string;
+    tag_attribute_value : string;
+  }
 
-and tag_childs = tag_child list
+and char_data =
+  | Char_data of string
+
+and element_content =
+  | Element_content of char_data option * (tag_child * char_data option) list
+
 and tag_child =
-  | Child_char_data of string
   | Child_element of element
-  | Child_cdsect of string
+  | Child_cd_sect of string
   | Child_pi of pi
+  | Child_comment of string
+  | Child_reference of string
 
 and xml_decl =
   | Xml_decl of xml_decl_content
@@ -71,10 +71,9 @@ and xml_decl_content =
     version_info : string;
     encoding_decl : string option;
     sd_decl : sd_decl option;
-    space_opt : string option;
   }
 
-and sd_decl = string (* FIXME *)
+and sd_decl = bool
 
 and misc_star = misc list
 and misc =
@@ -82,7 +81,11 @@ and misc =
   | Misc_pi of pi
   | Misc_space of string
 
-and pi = (string * string)
+and pi =
+  {
+    pi_target : string;
+    pi_instrs : string;
+  }
 
 and doc_type_decl =
   | Doc_type_decl of doc_type_decl_content
