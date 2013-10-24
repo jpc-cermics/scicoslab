@@ -24,6 +24,9 @@ let print_token ppf = function
   | Xml_parser.Version -> Format.fprintf ppf "%s" "Version"
   | Xml_parser.Encoding -> Format.fprintf ppf "%s" "Encoding"
   | Xml_parser.Standalone -> Format.fprintf ppf "%s" "Standalone"
+  | Xml_parser.Reference s ->
+    Format.fprintf ppf "@[<1>%s@ " "Reference";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
   | Xml_parser.Space s ->
     Format.fprintf ppf "@[<1>%s@ " "Space";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
@@ -42,9 +45,27 @@ let print_token ppf = function
   | Xml_parser.CharData s ->
     Format.fprintf ppf "@[<1>%s@ " "CharData";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
-  | Xml_parser.STagStart s ->
-    Format.fprintf ppf "@[<1>%s@ " "STagStart";
-    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Xml_parser.STag (s, t_s_s_l) ->
+    Format.fprintf ppf "@[<1>%s@ " "STag"; Format.fprintf ppf "%,@[<1>(@,";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,,@ ";
+    Lib_print.print_List
+     ((fun ppf (s0, s1) ->
+       Format.fprintf ppf "%,@[<1>(@,"; Lib_print.print_quoted_string ppf s0;
+       Format.fprintf ppf "%,,@ "; Lib_print.print_quoted_string ppf s1;
+       Format.fprintf ppf "%,@,)@]")
+     ) ppf t_s_s_l;
+    Format.fprintf ppf "%,@,)@]"; Format.fprintf ppf "%,@]"
+  | Xml_parser.EmptyElemTag (s, t_s_s_l) ->
+    Format.fprintf ppf "@[<1>%s@ " "EmptyElemTag";
+    Format.fprintf ppf "%,@[<1>(@,"; Lib_print.print_quoted_string ppf s;
+    Format.fprintf ppf "%,,@ ";
+    Lib_print.print_List
+     ((fun ppf (s0, s1) ->
+       Format.fprintf ppf "%,@[<1>(@,"; Lib_print.print_quoted_string ppf s0;
+       Format.fprintf ppf "%,,@ "; Lib_print.print_quoted_string ppf s1;
+       Format.fprintf ppf "%,@,)@]")
+     ) ppf t_s_s_l;
+    Format.fprintf ppf "%,@,)@]"; Format.fprintf ppf "%,@]"
   | Xml_parser.ETag s ->
     Format.fprintf ppf "@[<1>%s@ " "ETag";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"

@@ -28,6 +28,7 @@ ocamlc -c $FLAGS test/main.ml &&
 ocamlc -o xml_lex $FLAGS lib_print.cmo path.cmo configuration.cmo arguments.cmo\
   xml_ast_print.cmo\
   xml_lexer.cmo xml_to_tokens.cmo\
-  xml_parser.cmo xml_parser_print.cmo test/main_gen.cmo test/main.cmo
+  xml_parser.cmo \
+  xml_parser_print.cmo test/main_gen.cmo test/main.cmo
 
 #set +x

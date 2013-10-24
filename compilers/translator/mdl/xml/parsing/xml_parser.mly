@@ -49,32 +49,33 @@ let make_pubid_literal _ =
   not_implemented "make_pubid_literal"
 ;;
 
-let make_empty_element tag =
-  Xml_element {
-    tag = Xml_tag tag;
-    children = [];
+(* FIXME: should check validity of the system literal. *)
+let make_att_value_literal s = s;;
+
+let make_tag (tag_name, tag_attributes)=
+  let make_attribute (attr_name, attr_val) =
+    let attr_val = make_att_value_literal  attr_val in
+    {
+      tag_attribute_name = attr_name;
+      tag_attribute_value = attr_val;
+    } in
+  let attrs = List.map make_attribute tag_attributes in
+  {
+    tag_name = tag_name;
+    tag_attributes = attrs;
   }
 ;;
 
-let make_content_elem_tag tag_content children etag =
-  if tag_content.name <> etag then
+let make_empty_element_tag tag =
+  Empty_element_tag (make_tag tag)
+;;
+
+let make_content_element_tag tag children etag =
+  let tag = make_tag tag in
+  if tag.tag_name <> etag then
     not_implemented "make_content_elem_tag not corresponding ETag error"
   else
-    Xml_element {
-      tag = Xml_tag tag_content;
-      children = children;
-    }
-;;
-
-let make_attribute x y =
-  Xml_attribute {
-    attribute_name = x;
-    attribute_value = y;
-  }
-;;
-
-let make_att_value_literal s =
-  s
+    Content_element_tag (tag, children)
 ;;
 
 let check_is_empty_CharData s =
@@ -86,6 +87,33 @@ let check_is_empty_CharData s =
         loop (succ i) in
   if not (loop 0) then
     not_implemented "check_is_empty_CharData error case"
+;;
+
+let make_sdd_decl = function
+  | "yes" -> true
+  | "no" -> false
+(* FIXME: find the location of the token in the grammar rule *)
+  | s ->
+    failwith (Printf.sprintf "Invalid boolean %S" s)
+(*    raise (Xml_lexer.Error (
+        Xml_lexer.Invalid_boolean s, Location.none, Location.none))
+*)
+;;
+
+let make_xml_decl vi enc_opt sd_opt =
+  Xml_decl
+    {
+      version_info = vi;
+      encoding_decl = enc_opt;
+      sd_decl = sd_opt;
+    }
+;;
+
+let make_pi (tgt, instrs) =
+  {
+    pi_target = tgt;
+    pi_instrs = instrs;
+  }
 ;;
 
 let trace s x =
@@ -123,6 +151,7 @@ let trace s x =
 %token Encoding
 %token Standalone
 
+%token <string> Reference
 %token <string> Space
 %token <string> Comment
 
@@ -135,7 +164,7 @@ let trace s x =
 %token <string * (string * string) list> STag
 %token <string * (string * string) list> EmptyElemTag
 
-%token <string> STagStart
+/*%token <string> STagStart*/
 %token <string> ETag
 
 %token <string> Name
@@ -195,40 +224,45 @@ xml_decl_opt :
   | xml_decl { trace "xml_decl_opt some" (Some $1) }
 ;
 
-xml_decl : XmlDeclStart version_info encoding_decl_opt sd_decl_opt space_opt XmlDeclEnd
-  { trace "TEST2"
-      (Xml_decl
-         {
-           version_info = $2;
-           encoding_decl = $3;
-           sd_decl = $4;
-           space_opt = $5;
-         })
-  }
+xml_decl :
+/*
+  | XmlDeclStart version_info XmlDeclEnd
+   { make_xml_decl $2 None None None }
+  | XmlDeclStart version_info encoding_decl_opt XmlDeclEnd
+   { make_xml_decl $2 (Some $4) None None }
+  | XmlDeclStart version_info sdd_decl_opt XmlDeclEnd
+   { make_xml_decl $2 None $3 None }
+*/
+  | XmlDeclStart version_info encoding_decl_opt sdd_decl_opt XmlDeclEnd
+   { make_xml_decl $2 $3 $4 }
 ;
 
 version_info :
   | Version Eq SystemLiteral { make_version $3 }
 ;
 
-
 encoding_decl_opt :
   | { None }
   | encoding_decl { Some $1 }
+;
+
 
 /* [80] EncodingDecl ::= S 'encoding' Eq ('"' EncName '"' | "'" EncName "'" ) */
+/* EncName ::=  */
+
 encoding_decl :
   | Encoding Eq SystemLiteral
     { make_enc_name $3 }
 ;
 
-sd_decl_opt :
+sdd_decl_opt :
   | { None }
   | sdd_decl { Some $1 }
 ;
 
 sdd_decl :
-  | { "FIXME" }
+  | Standalone Eq SystemLiteral
+    { make_sdd_decl $3 }
 ;
 
 space_opt :
@@ -295,7 +329,7 @@ markup_decl :
   | attlist_decl { Att_list_decl $1 }
   | entity_decl { Entity_decl $1 }
   | notation_decl { Notation_decl $1 }
-  | PI { Pi_decl $1 }
+  | PI { Pi_decl (make_pi $1) }
   | Comment { Comment_decl $1 }
 ;
 
@@ -314,8 +348,10 @@ content_spec :
 
 /* Document/Prolog/.../element_decl/content_spec/children */
 children :
-  | choice regexp_mod_opt { make_regexp_choice $2 $1 }
-  | seq regexp_mod_opt { make_regexp_seq $2 $1 }
+  | OpenParen cp cp_alternatives1 CloseParen regexp_mod_opt
+    { make_regexp_choice $5 ($2 :: $3) }
+  | OpenParen cp cp_commas1 CloseParen regexp_mod_opt
+    { make_regexp_seq $5 ($2 :: $3) }
 ;
 
 regexp_mod_opt :
@@ -325,19 +361,12 @@ regexp_mod_opt :
   | Question { Some Opt_mod }
 ;
 
-choice :
-  OpenParen cp cp_alternatives1 CloseParen
-  { $2 :: $3 }
-;
-seq :
-  OpenParen cp cp_commas1 CloseParen
-  { $2 :: $3 }
-;
-
 cp :
   | Name regexp_mod_opt { make_regexp_mod $2 (Regexp_name $1) }
-  | choice regexp_mod_opt { Regexp_children (make_regexp_choice $2 $1) }
-  | seq regexp_mod_opt { Regexp_children (make_regexp_seq $2 $1) }
+  | OpenParen cp cp_alternatives1 CloseParen regexp_mod_opt
+    { Regexp_children (make_regexp_choice $5 ($2 :: $3)) }
+  | OpenParen cp cp_commas1 CloseParen regexp_mod_opt
+    { Regexp_children (make_regexp_seq $5 ($2 :: $3)) }
 ;
 
 cp_alternatives1 :
@@ -349,7 +378,7 @@ cp_alternatives :
 ;
 
 cp_commas1 :
-  Comma cp cp_commas { $2 :: $3 }
+  | Comma cp cp_commas { $2 :: $3 }
 ;
 cp_commas :
   | { [] }
@@ -405,14 +434,23 @@ pubid_literal :
         | STag content ETag */
 element :
     /* [44] EmptyElemTag ::= '<' Name (S Attribute)* S? '/>' */
-  | EmptyElemTag { (*trace "empty_elem_tag"*) Empty_elem_tag $1 }
-  | STag content Etag { (*trace "content_elem_tag"*) Stag ($1, $2) }
+  | EmptyElemTag
+    { (*trace "empty_elem_tag"*)
+      make_empty_element_tag $1 }
+  | STag content ETag
+    { (*trace "content_elem_tag"*)
+      make_content_element_tag $1 $2 $3 }
 ;
 
 /* [43] content ::=
    CharData? ((element | Reference | CDSect | PI | Comment) CharData?)* */
 content :
-  | char_data_opt content_tag_star { Content_element ($1, $2) }
+  | char_data_opt content_tag_star { Element_content ($1, $2) }
+;
+
+char_data_opt  :
+  | { None }
+  | CharData { Some (Char_data $1) }
 ;
 
 content_tag_star :
@@ -428,24 +466,36 @@ content_tag_star_element:
 ;
 
 content_element :
+    /* Start by Empty_elem_tag or STag */
   | element { Child_element $1 }
   | Reference { Child_reference $1 }
-  | cd_sect { Child_cd_sect $1 }
-  | pi { Child_pi $1 }
-  | Comment { Child_pi $1 }
+  | CData { Child_cd_sect $1 }
+    /* Start by <? */
+  | PI { Child_pi (make_pi $1) }
+    /* Start by <-- */
+  | Comment { Child_comment $1 }
 ;
 
-content_elem_tag :
-  | tag_intro content ETag { make_content_elem_tag $1 $2 $3 }
+/*
+[18]   	CDSect	   ::=   	CDStart CData CDEnd
+[19]   	CDStart	   ::=   	'<![CDATA['
+[20]   	CData	   ::=   	(Char* - (Char* ']]>' Char*))
+[21]   	CDEnd	   ::=   	']]>'
+*/
+
+/*content_elem_tag :
+  | tag_intro content ETag { make_content_element_tag $1 $2 $3 }
 ;
+*/
 
 /* [40] STag ::= '<' Name (S Attribute)* S? '>' */
-tag_intro :
+/*tag_intro :
   | STagStart attributes
-    { let tag_content = {
-        name = $1;
-        attributes = $2
-      } in
+    { let tag_content =
+        {
+          name = $1;
+          attributes = $2
+        } in
       let s =
         Format.asprintf "%a@." Xml_ast_print.print_tag_content tag_content in
       trace s tag_content }
@@ -462,12 +512,13 @@ attribute :
       let s = Format.asprintf "%a@." Xml_ast_print.print_attribute attr in
       trace s attr }
 ;
+*/
 
 /* Document/misc_star */
 /* [27] */
 misc :
   | Comment { Misc_comment $1 }
-  | PI { Misc_pi $1 }
+  | PI { Misc_pi (make_pi $1) }
   | Space { Misc_space $1 }
 ;
 

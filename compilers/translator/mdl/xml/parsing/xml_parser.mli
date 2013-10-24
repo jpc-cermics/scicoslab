@@ -22,13 +22,15 @@ type token =
   | Version
   | Encoding
   | Standalone
+  | Reference of (string)
   | Space of (string)
   | Comment of (string)
   | SystemLiteral of (string)
   | PEReference of (string)
   | CData of (string)
   | CharData of (string)
-  | STagStart of (string)
+  | STag of (string * (string * string) list)
+  | EmptyElemTag of (string * (string * string) list)
   | ETag of (string)
   | Name of (string)
   | AltName of (string)
