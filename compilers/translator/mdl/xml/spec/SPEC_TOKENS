@@ -31,6 +31,7 @@ let debug s =
 type error =
    | Illegal_character of string * char
    | Illegal_escape of string
+   | Invalid_boolean of string
    | Invalid_recursive_cdata
    | Invalid_sequence of string * string
    | Invalid_name of string
@@ -48,14 +49,16 @@ let report_error ppf = function
       Format.fprintf ppf "Illegal character (%C) during %s lexing." c s
   | Illegal_escape s ->
       Format.fprintf ppf "Illegal escape (%S)" s
-   | Invalid_recursive_cdata ->
-      Format.fprintf ppf "Invalid recursive CData."
-   | Invalid_sequence (context, sequence) ->
-      Format.fprintf ppf "Invalid sequence \'%s\' in %s." sequence context
-   | Invalid_name s ->
-      Format.fprintf ppf "Invalid name \'%s\'." s
-   | Unknown_entity s ->
-      Format.fprintf ppf "Unknown entity \'%s\'." s
+  | Invalid_boolean s ->
+     Format.fprintf ppf "Invalid boolean value %S." s
+  | Invalid_recursive_cdata ->
+     Format.fprintf ppf "Invalid recursive CData."
+  | Invalid_sequence (context, sequence) ->
+     Format.fprintf ppf "Invalid sequence \'%s\' in %s." sequence context
+  | Invalid_name s ->
+     Format.fprintf ppf "Invalid name \'%s\'." s
+  | Unknown_entity s ->
+     Format.fprintf ppf "Unknown entity \'%s\'." s
   | Unterminated s ->
       Format.fprintf ppf "Unterminated %s" s
 ;;
@@ -100,42 +103,48 @@ let att_value_start_pos = ref None;;
 *)
 
 (** {6 Lexing the system_literal tokens (strings or literals)} *)
-let store_system_literal_char, store_system_literal_string, get_system_literal_string =
+let store_system_literal_char, store_system_literal_string,
+    get_system_literal_string =
   make_lexing_buffer ()
 ;;
 
 let system_literal_start_pos = ref None;;
 
 (** {6 Lexing the comment tokens} *)
-let store_comment_char, store_comment_string, get_comment_string =
+let store_comment_char, store_comment_string,
+    get_comment_string =
   make_lexing_buffer ()
 ;;
 
 let comment_start_pos = ref None;;
 
 (** {6 Lexing the cdata tokens} *)
-let store_cdata_char, store_cdata_string, get_cdata_string =
+let store_cdata_char, store_cdata_string,
+    get_cdata_string =
   make_lexing_buffer ()
 ;;
 
 let cdata_start_pos = ref None;;
 
 (** {6 Lexing the CharData tokens} *)
-let store_char_data_char, store_char_data_string, get_char_data_string =
+let store_char_data_char, store_char_data_string,
+    get_char_data_string =
   make_lexing_buffer ()
 ;;
 
 let char_data_start_pos = ref None;;
 
 (** {6 Lexing the pi tokens} *)
-let store_pi_char, store_pi_string, get_pi_string =
+let store_pi_char, store_pi_string,
+    get_pi_string =
   make_lexing_buffer ()
 ;;
 
 let pi_start_pos = ref None;;
 
 (** {6 Unescaping characters in strings} *)
-let store_unescape_char, store_unescape_string, get_unescape_string =
+let store_unescape_char, store_unescape_string,
+    get_unescape_string =
   make_lexing_buffer ()
 ;;
 
@@ -205,7 +214,8 @@ let char_of_entity_ref s start_pos end_pos =
   | "&amp;" -> '&'
   | "&lt;" -> '<'
   | "&gt;" -> '>'
-  | name -> raise (Error (Unknown_entity name, start_pos, end_pos))
+  | name ->
+    raise (Error (Unknown_entity name, start_pos, end_pos))
 ;;
 
 (* Decoding character references '&#[x]d+;' *)
@@ -460,7 +470,7 @@ rule token = parse
     { update_newlines lexbuf;
       CloseBracket }
 
-  | "?>" { XmlDeclEnd }
+  | space_opt "?>" { XmlDeclEnd }
   | '?' { Question }
   | '*' { Star }
   | '+' { Plus }
@@ -502,9 +512,14 @@ rule token = parse
 
   | (name as nm) { Name nm }
 
-  | ('\"'
-  | '\'') as c
-    { in_system_literal c lexbuf;
+  | ('\"' | '\'') as c
+    {
+      system_literal_start_pos :=
+        Some (lexbuf.lex_start_p, lexbuf.lex_curr_p);
+      in_system_literal c lexbuf;
+      begin match !system_literal_start_pos with
+      | Some (start_pos, _) -> lexbuf.lex_start_p <- start_pos
+      | _ -> assert false end;
       SystemLiteral (get_system_literal_string ())
     }
 
@@ -525,7 +540,7 @@ and in_markup = parse
       token_of_comment s
     }
 
-  | "?xml" { XmlDeclStart }
+  | "?xml" { prerr_endline "?xml"; XmlDeclStart }
   | '?' (name as nm)
     {
       debug (Printf.sprintf "pi: %s" nm);
@@ -546,11 +561,52 @@ and in_markup = parse
       | Some (start_pos, _) -> lexbuf.lex_start_p <- start_pos
       | _ -> assert false end;
       token_of_cdata (get_cdata_string ()) }
-  | (name as nm) { STagStart nm }
+(* Should go on with tag_attributes i.e. (S attribute)* S?
+   then
+   "/" gives EmptyElemTag (name, attributes)
+    ">" gives Stag (name, attributes)
+    _ gives illegal character in tag element *)
+  | (name as nm)
+    { tag_attributes nm [] lexbuf }
   | "/" (name as nm) space_opt { ETag nm }
   | eof
     { failwith "Unterminated markup"
       (*raise (Error (Unterminated "markup", start_pos, end_pos))*) }
+
+and tag_attribute = parse
+  | (name as nm) eq ('\'' | '\"' as c)
+    {
+      system_literal_start_pos :=
+        Some (lexbuf.lex_start_p, lexbuf.lex_curr_p);
+      in_system_literal c lexbuf;
+      begin match !system_literal_start_pos with
+      | Some (start_pos, _) -> lexbuf.lex_start_p <- start_pos
+      | _ -> assert false end;
+      let attr = get_system_literal_string () in
+      (nm, attr)
+    }
+  | eof
+    {
+      failwith "Unterminated tag attribute"
+      (*raise (Error (Unterminated "attribute", start_pos, end_pos))*)
+    }
+
+and tag_attributes tag accu = parse
+  | ' '
+    { let attr = tag_attribute lexbuf in
+      tag_attributes tag (attr :: accu) lexbuf
+    }
+  | space_opt '/'
+    {
+      EmptyElemTag (tag, List.rev accu)
+    }
+  | space_opt
+    {
+      STag (tag, List.rev accu)
+    }
+  | eof
+    { failwith "Unterminated tag"
+      (*raise (Error (Unterminated "tag", start_pos, end_pos))*) }
 
 (* Comment ::= "<!--" ((Char - '-') | ('-' (Char - '-')))* "-->" *)
 and in_comment = parse
