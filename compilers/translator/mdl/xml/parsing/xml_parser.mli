@@ -25,6 +25,7 @@ type token =
   | Reference of (string)
   | Space of (string)
   | Comment of (string)
+  | Notation of (string)
   | SystemLiteral of (string)
   | PEReference of (string)
   | CData of (string)
