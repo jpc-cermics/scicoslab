@@ -305,21 +305,21 @@ int_subset_outer :
   OpenBracket int_subset CloseBracket { $2 }
 ;
 
+/* [28b]   intSubset   ::=   (markupdecl | DeclSep)* */
+/* [28a]   DeclSep   ::=   PEReference | S */
+/* we compress those two rules into:
+   intSubset ::= (markupdecl | PEReference | S)*
+ */
 int_subset :
   | { [] }
-  | Space int_subset { $2 }
   | int_subset_elem int_subset { $1 :: $2 }
 ;
 
 /* Document/Prolog/doc_type_decl_opt/int_subset/insubset_elem */
 int_subset_elem :
   | markup_decl { Markup_decl $1 }
-  | decl_sep { Decl_sep $1 }
-;
-
-/* Document/Prolog/doc_type_decl_opt/int_subset/insubset_elem/decl_sep */
-decl_sep :
-  PEReference { $1 }
+  | PEReference { Decl_pe_reference $1 }
+  | Space { Decl_space $1 }
 ;
 
 /* Document/Prolog/doc_type_decl_opt/int_subset/insubset_elem/markup_decl */

@@ -15,6 +15,18 @@
 
 (* The definition of Abstraxt Syntax Trees for XML documents. *)
 
+type xml_name = string;;
+type space = string;;
+type att_value = string;;
+type char_data_text = string;;
+type comment = string;;
+type instrs = string;;
+type system_literal = string;;
+type pubid_literal = string;;
+type cdata = string;;
+type version_number = string;;
+type encoding_name = string;;
+
 type document =
   | Xml_document of document_content
 
@@ -41,35 +53,35 @@ and element =
 
 and tag =
   {
-    tag_name : string;
+    tag_name : xml_name;
     tag_attributes : tag_attribute list;
   }
 and tag_attribute =
   {
-    tag_attribute_name : string;
-    tag_attribute_value : string;
+    tag_attribute_name : xml_name;
+    tag_attribute_value : att_value;
   }
 
 and char_data =
-  | Char_data of string
+  | Char_data of char_data_text
 
 and element_content =
   | Element_content of char_data option * (tag_child * char_data option) list
 
 and tag_child =
   | Child_element of element
-  | Child_cd_sect of string
+  | Child_cd_sect of cdata
   | Child_pi of pi
-  | Child_comment of string
-  | Child_reference of string
+  | Child_comment of comment
+  | Child_reference of xml_name
 
 and xml_decl =
   | Xml_decl of xml_decl_content
 
 and xml_decl_content =
   {
-    version_info : string;
-    encoding_decl : string option;
+    version_info : version_number;
+    encoding_decl : encoding_name option;
     sd_decl : sd_decl option;
   }
 
@@ -77,54 +89,55 @@ and sd_decl = bool
 
 and misc_star = misc list
 and misc =
-  | Misc_comment of string
+  | Misc_comment of comment
   | Misc_pi of pi
-  | Misc_space of string
+  | Misc_space of space
 
 and pi =
   {
-    pi_target : string;
-    pi_instrs : string;
+    pi_target : xml_name;
+    pi_instrs : instrs;
   }
 
 and doc_type_decl =
   | Doc_type_decl of doc_type_decl_content
 and doc_type_decl_content =
   {
-    doctype_name : string;
+    doctype_name : xml_name;
     external_id : external_id option;
     int_subset : int_subset option;
   }
 
 and external_id =
-  | System of string
-  | Public of string * string
+  | System of system_literal
+  | Public of pubid_literal * system_literal
 
 and int_subset = int_subset_elem list
 and int_subset_elem =
   | Markup_decl of markup_decl
-  | Decl_sep of string (* FIXME *)
+  | Decl_pe_reference of xml_name
+  | Decl_space of space
 
-and element_decl = (string * regexp)
+and element_decl = (xml_name * regexp)
 and markup_decl =
   | Element_decl of element_decl
-  | Att_list_decl of string
-  | Entity_decl of string
-  | Notation_decl of string
+  | Att_list_decl of xml_name
+  | Entity_decl of string (* FIXME *)
+  | Notation_decl of string (* FIXME *)
   | Pi_decl of pi
-  | Comment_decl of string
+  | Comment_decl of comment
 and regexp =
   | Regexp_empty
   | Regexp_any
-  | Regexp_name of string
+  | Regexp_name of xml_name
   | Regexp_children of children
   | Regexp_mixed of mixed
   | Regexp_mod of regexp_mod * regexp
 
 and mixed =
   | PCData
-  | PCData_alternatives of string list
-  | PCData_alternatives_PEReferences of string list
+  | PCData_alternatives of xml_name list
+  | PCData_alternatives_PEReferences of xml_name list
 
 and regexp_mod =
   | Opt_mod

@@ -1,5 +1,43 @@
 (* Beginning of ocamlprintc-3.3+dev4 generated code *)
 
+let print_xml_name ppf = function | s -> Lib_print.print_quoted_string ppf s
+;;
+
+let print_space ppf = function | s -> Lib_print.print_quoted_string ppf s
+;;
+
+let print_att_value ppf = function | s -> Lib_print.print_quoted_string ppf s
+;;
+
+let print_char_data_text ppf = function
+  | s -> Lib_print.print_quoted_string ppf s
+;;
+
+let print_comment ppf = function | s -> Lib_print.print_quoted_string ppf s
+;;
+
+let print_instrs ppf = function | s -> Lib_print.print_quoted_string ppf s
+;;
+
+let print_system_literal ppf = function
+  | s -> Lib_print.print_quoted_string ppf s
+;;
+
+let print_pubid_literal ppf = function
+  | s -> Lib_print.print_quoted_string ppf s
+;;
+
+let print_cdata ppf = function | s -> Lib_print.print_quoted_string ppf s
+;;
+
+let print_version_number ppf = function
+  | s -> Lib_print.print_quoted_string ppf s
+;;
+
+let print_encoding_name ppf = function
+  | s -> Lib_print.print_quoted_string ppf s
+;;
+
 let rec print_document ppf = function
   | Xml_ast.Xml_document d ->
     Format.fprintf ppf "@[<1>%s@ " "Xml_document";
@@ -46,27 +84,27 @@ and print_element ppf = function
     Format.fprintf ppf "%,@,)@]"; Format.fprintf ppf "%,@]"
 
 and print_tag ppf = function
-  | { Xml_ast.tag_name = s; Xml_ast.tag_attributes = t_l; } ->
+  | { Xml_ast.tag_name = x; Xml_ast.tag_attributes = t_l; } ->
     Format.fprintf ppf "%,@[<1>{@,";
-    Format.fprintf ppf "%,@[<1>tag_name =@ ";
-    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>tag_name =@ "; print_xml_name ppf x;
+    Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>tag_attributes =@ ";
     Lib_print.print_List print_tag_attribute ppf t_l;
     Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@,}@]"
 
 and print_tag_attribute ppf = function
-  | { Xml_ast.tag_attribute_name = s; Xml_ast.tag_attribute_value = s0; } ->
+  | { Xml_ast.tag_attribute_name = x; Xml_ast.tag_attribute_value = a; } ->
     Format.fprintf ppf "%,@[<1>{@,";
-    Format.fprintf ppf "%,@[<1>tag_attribute_name =@ ";
-    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>tag_attribute_name =@ "; print_xml_name ppf x;
+    Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>tag_attribute_value =@ ";
-    Lib_print.print_quoted_string ppf s0; Format.fprintf ppf "%,;@]@ ";
+    print_att_value ppf a; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@,}@]"
 
 and print_char_data ppf = function
-  | Xml_ast.Char_data s ->
-    Format.fprintf ppf "@[<1>%s@ " "Char_data";
-    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Xml_ast.Char_data c ->
+    Format.fprintf ppf "@[<1>%s@ " "Char_data"; print_char_data_text ppf c;
+    Format.fprintf ppf "%,@]"
 
 and print_element_content ppf = function
   | Xml_ast.Element_content (c_o, t_t_c_o_l) ->
@@ -87,18 +125,18 @@ and print_tag_child ppf = function
   | Xml_ast.Child_element e ->
     Format.fprintf ppf "@[<1>%s@ " "Child_element"; print_element ppf e;
     Format.fprintf ppf "%,@]"
-  | Xml_ast.Child_cd_sect s ->
-    Format.fprintf ppf "@[<1>%s@ " "Child_cd_sect";
-    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Xml_ast.Child_cd_sect c ->
+    Format.fprintf ppf "@[<1>%s@ " "Child_cd_sect"; print_cdata ppf c;
+    Format.fprintf ppf "%,@]"
   | Xml_ast.Child_pi p ->
     Format.fprintf ppf "@[<1>%s@ " "Child_pi"; print_pi ppf p;
     Format.fprintf ppf "%,@]"
-  | Xml_ast.Child_comment s ->
-    Format.fprintf ppf "@[<1>%s@ " "Child_comment";
-    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
-  | Xml_ast.Child_reference s ->
-    Format.fprintf ppf "@[<1>%s@ " "Child_reference";
-    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Xml_ast.Child_comment c ->
+    Format.fprintf ppf "@[<1>%s@ " "Child_comment"; print_comment ppf c;
+    Format.fprintf ppf "%,@]"
+  | Xml_ast.Child_reference x ->
+    Format.fprintf ppf "@[<1>%s@ " "Child_reference"; print_xml_name ppf x;
+    Format.fprintf ppf "%,@]"
 
 and print_xml_decl ppf = function
   | Xml_ast.Xml_decl x ->
@@ -107,17 +145,17 @@ and print_xml_decl ppf = function
 
 and print_xml_decl_content ppf = function
   | {
-      Xml_ast.version_info = s;
-      Xml_ast.encoding_decl = s_o;
-      Xml_ast.sd_decl = s_o0;
+      Xml_ast.version_info = v;
+      Xml_ast.encoding_decl = e_o;
+      Xml_ast.sd_decl = s_o;
     } ->
     Format.fprintf ppf "%,@[<1>{@,";
-    Format.fprintf ppf "%,@[<1>version_info =@ ";
-    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>version_info =@ "; print_version_number ppf v;
+    Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>encoding_decl =@ ";
-    Lib_print.print_Option Lib_print.print_quoted_string ppf s_o;
+    Lib_print.print_Option print_encoding_name ppf e_o;
     Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@[<1>sd_decl =@ ";
-    Lib_print.print_Option print_sd_decl ppf s_o0;
+    Lib_print.print_Option print_sd_decl ppf s_o;
     Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@,}@]"
 
 and print_sd_decl ppf = function | b -> Lib_print.print_bool ppf b
@@ -126,23 +164,22 @@ and print_misc_star ppf = function
   | m_l -> Lib_print.print_List print_misc ppf m_l
 
 and print_misc ppf = function
-  | Xml_ast.Misc_comment s ->
-    Format.fprintf ppf "@[<1>%s@ " "Misc_comment";
-    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Xml_ast.Misc_comment c ->
+    Format.fprintf ppf "@[<1>%s@ " "Misc_comment"; print_comment ppf c;
+    Format.fprintf ppf "%,@]"
   | Xml_ast.Misc_pi p ->
     Format.fprintf ppf "@[<1>%s@ " "Misc_pi"; print_pi ppf p;
     Format.fprintf ppf "%,@]"
   | Xml_ast.Misc_space s ->
-    Format.fprintf ppf "@[<1>%s@ " "Misc_space";
-    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+    Format.fprintf ppf "@[<1>%s@ " "Misc_space"; print_space ppf s;
+    Format.fprintf ppf "%,@]"
 
 and print_pi ppf = function
-  | { Xml_ast.pi_target = s; Xml_ast.pi_instrs = s0; } ->
+  | { Xml_ast.pi_target = x; Xml_ast.pi_instrs = i; } ->
     Format.fprintf ppf "%,@[<1>{@,";
-    Format.fprintf ppf "%,@[<1>pi_target =@ ";
-    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>pi_instrs =@ ";
-    Lib_print.print_quoted_string ppf s0; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>pi_target =@ "; print_xml_name ppf x;
+    Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@[<1>pi_instrs =@ ";
+    print_instrs ppf i; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@,}@]"
 
 and print_doc_type_decl ppf = function
@@ -152,13 +189,13 @@ and print_doc_type_decl ppf = function
 
 and print_doc_type_decl_content ppf = function
   | {
-      Xml_ast.doctype_name = s;
+      Xml_ast.doctype_name = x;
       Xml_ast.external_id = e_o;
       Xml_ast.int_subset = i_o;
     } ->
     Format.fprintf ppf "%,@[<1>{@,";
-    Format.fprintf ppf "%,@[<1>doctype_name =@ ";
-    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>doctype_name =@ "; print_xml_name ppf x;
+    Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>external_id =@ ";
     Lib_print.print_Option print_external_id ppf e_o;
     Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@[<1>int_subset =@ ";
@@ -167,12 +204,12 @@ and print_doc_type_decl_content ppf = function
 
 and print_external_id ppf = function
   | Xml_ast.System s ->
-    Format.fprintf ppf "@[<1>%s@ " "System";
-    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
-  | Xml_ast.Public (s, s0) ->
+    Format.fprintf ppf "@[<1>%s@ " "System"; print_system_literal ppf s;
+    Format.fprintf ppf "%,@]"
+  | Xml_ast.Public (p, s) ->
     Format.fprintf ppf "@[<1>%s@ " "Public"; Format.fprintf ppf "%,@[<1>(@,";
-    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,,@ ";
-    Lib_print.print_quoted_string ppf s0; Format.fprintf ppf "%,@,)@]";
+    print_pubid_literal ppf p; Format.fprintf ppf "%,,@ ";
+    print_system_literal ppf s; Format.fprintf ppf "%,@,)@]";
     Format.fprintf ppf "%,@]"
 
 and print_int_subset ppf = function
@@ -182,13 +219,16 @@ and print_int_subset_elem ppf = function
   | Xml_ast.Markup_decl m ->
     Format.fprintf ppf "@[<1>%s@ " "Markup_decl"; print_markup_decl ppf m;
     Format.fprintf ppf "%,@]"
-  | Xml_ast.Decl_sep s ->
-    Format.fprintf ppf "@[<1>%s@ " "Decl_sep";
-    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Xml_ast.Decl_pe_reference x ->
+    Format.fprintf ppf "@[<1>%s@ " "Decl_pe_reference"; print_xml_name ppf x;
+    Format.fprintf ppf "%,@]"
+  | Xml_ast.Decl_space s ->
+    Format.fprintf ppf "@[<1>%s@ " "Decl_space"; print_space ppf s;
+    Format.fprintf ppf "%,@]"
 
 and print_element_decl ppf = function
-  | (s, r) ->
-    Format.fprintf ppf "%,@[<1>(@,"; Lib_print.print_quoted_string ppf s;
+  | (x, r) ->
+    Format.fprintf ppf "%,@[<1>(@,"; print_xml_name ppf x;
     Format.fprintf ppf "%,,@ "; print_regexp ppf r;
     Format.fprintf ppf "%,@,)@]"
 
@@ -196,9 +236,9 @@ and print_markup_decl ppf = function
   | Xml_ast.Element_decl e ->
     Format.fprintf ppf "@[<1>%s@ " "Element_decl"; print_element_decl ppf e;
     Format.fprintf ppf "%,@]"
-  | Xml_ast.Att_list_decl s ->
-    Format.fprintf ppf "@[<1>%s@ " "Att_list_decl";
-    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Xml_ast.Att_list_decl x ->
+    Format.fprintf ppf "@[<1>%s@ " "Att_list_decl"; print_xml_name ppf x;
+    Format.fprintf ppf "%,@]"
   | Xml_ast.Entity_decl s ->
     Format.fprintf ppf "@[<1>%s@ " "Entity_decl";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
@@ -208,16 +248,16 @@ and print_markup_decl ppf = function
   | Xml_ast.Pi_decl p ->
     Format.fprintf ppf "@[<1>%s@ " "Pi_decl"; print_pi ppf p;
     Format.fprintf ppf "%,@]"
-  | Xml_ast.Comment_decl s ->
-    Format.fprintf ppf "@[<1>%s@ " "Comment_decl";
-    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Xml_ast.Comment_decl c ->
+    Format.fprintf ppf "@[<1>%s@ " "Comment_decl"; print_comment ppf c;
+    Format.fprintf ppf "%,@]"
 
 and print_regexp ppf = function
   | Xml_ast.Regexp_empty -> Format.fprintf ppf "%s" "Regexp_empty"
   | Xml_ast.Regexp_any -> Format.fprintf ppf "%s" "Regexp_any"
-  | Xml_ast.Regexp_name s ->
-    Format.fprintf ppf "@[<1>%s@ " "Regexp_name";
-    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Xml_ast.Regexp_name x ->
+    Format.fprintf ppf "@[<1>%s@ " "Regexp_name"; print_xml_name ppf x;
+    Format.fprintf ppf "%,@]"
   | Xml_ast.Regexp_children c ->
     Format.fprintf ppf "@[<1>%s@ " "Regexp_children"; print_children ppf c;
     Format.fprintf ppf "%,@]"
@@ -232,14 +272,12 @@ and print_regexp ppf = function
 
 and print_mixed ppf = function
   | Xml_ast.PCData -> Format.fprintf ppf "%s" "PCData"
-  | Xml_ast.PCData_alternatives s_l ->
+  | Xml_ast.PCData_alternatives x_l ->
     Format.fprintf ppf "@[<1>%s@ " "PCData_alternatives";
-    Lib_print.print_List Lib_print.print_quoted_string ppf s_l;
-    Format.fprintf ppf "%,@]"
-  | Xml_ast.PCData_alternatives_PEReferences s_l ->
+    Lib_print.print_List print_xml_name ppf x_l; Format.fprintf ppf "%,@]"
+  | Xml_ast.PCData_alternatives_PEReferences x_l ->
     Format.fprintf ppf "@[<1>%s@ " "PCData_alternatives_PEReferences";
-    Lib_print.print_List Lib_print.print_quoted_string ppf s_l;
-    Format.fprintf ppf "%,@]"
+    Lib_print.print_List print_xml_name ppf x_l; Format.fprintf ppf "%,@]"
 
 and print_regexp_mod ppf = function
   | Xml_ast.Opt_mod -> Format.fprintf ppf "%s" "Opt_mod"

@@ -159,37 +159,33 @@ let not_x c = c <> 'x' && c <> 'X';;
 let not_m c = c <> 'm' && c <> 'M';;
 let not_l c = c <> 'l' && c <> 'L';;
 
-let make_xml_name s start_pos end_pos =
-  let len = String.length s in
+let make_xml_name lexbuf nm =
+  let len = String.length nm in
   match len with
   | 0 -> assert false
-  | 1 | 2  -> s
+  | 1 | 2  -> nm
   | _len ->
-    if not_x s.[0] then s else
-    if not_m s.[1] then s else
-    if not_l s.[2] then s else
-    raise (Error (Invalid_name s, start_pos, end_pos))
+    if not_x nm.[0] then nm else
+    if not_m nm.[1] then nm else
+    if not_l nm.[2] then nm else
+    raise (Error (Invalid_name nm, lexbuf.lex_start_p, lexbuf.lex_curr_p))
 ;;
 
-let token_of_name s start_pos end_pos =
-  Name (make_xml_name s start_pos end_pos)
-;;
+let tag_of_name = make_xml_name;;
 
-(*
-let token_of_etag s start_pos end_pos =
-  ETag (make_xml_name s start_pos end_pos)
-;;
+let token_of_name lexbuf nm = Name (make_xml_name lexbuf nm);;
 
-let token_of_stag_start s start_pos end_pos =
-  STagStart (make_xml_name s start_pos end_pos)
-;;
-*)
+let token_of_pe_reference lexbuf nm = PEReference (make_xml_name lexbuf nm);;
+
+let token_of_doctype_name lexbuf nm = DocTypeName (make_xml_name lexbuf nm);;
+
+let token_of_element_name lexbuf nm = ElementName (make_xml_name lexbuf nm);;
+
+let token_of_etag lexbuf nm = ETag (make_xml_name lexbuf nm);;
 
 let make_pi_target = make_xml_name;;
 
-let token_of_pi target s start_pos end_pos =
-  PI (make_pi_target target start_pos end_pos, s)
-;;
+let token_of_pi lexbuf tgt instrs = PI (make_pi_target lexbuf tgt, instrs);;
 
 let unquote_token s =
   let len = String.length s in
@@ -434,17 +430,15 @@ let eq = space_opt '=' space_opt
 
 rule token = parse
   | '<'
-    { debug "<";
-      in_markup lexbuf }
+    { in_markup lexbuf }
   | space_opt '/'
     { update_newlines lexbuf;
       Slash }
-  | "><"
-    { debug "><";
+  | '>' space_opt '<'
+    { update_newlines lexbuf;
       in_markup lexbuf }
   | '>'
     {
-      debug ">";
       char_data_start_pos :=
         Some (lexbuf.lex_start_p, lexbuf.lex_curr_p);
       in_char_data lexbuf;
@@ -455,13 +449,17 @@ rule token = parse
       token_of_char_data s
     }
 
-  | '%' (name as nm) ';' { PEReference nm }
-  | space "version" { Version }
-  | space "encoding" { Encoding }
-  | space "standalone" { Standalone }
-  (* | space_opt (name as nm) *)
-  (*   { update_newlines  lexbuf; *)
-  (*     AltName nm } *)
+  | '%' (name as nm) ';'
+    { token_of_pe_reference lexbuf nm }
+  | space "version"
+    { update_newlines lexbuf;
+      Version }
+  | space "encoding"
+    { update_newlines lexbuf;
+      Encoding }
+  | space "standalone"
+    { update_newlines lexbuf;
+      Standalone }
 
   | space_opt '['
     { update_newlines lexbuf;
@@ -470,7 +468,9 @@ rule token = parse
     { update_newlines lexbuf;
       CloseBracket }
 
-  | space_opt "?>" { XmlDeclEnd }
+  | space_opt "?>"
+    { update_newlines lexbuf;
+      XmlDeclEnd }
   | '?' { Question }
   | '*' { Star }
   | '+' { Plus }
@@ -495,7 +495,9 @@ rule token = parse
     { update_newlines lexbuf;
       CloseParenStar }
 
-  | space { Space (get_lexeme_with_newlines lexbuf) }
+  | space
+    { update_newlines lexbuf;
+      Space (get_lexeme_with_newlines lexbuf) }
 
   | space "SYSTEM"
     { update_newlines lexbuf;
@@ -506,11 +508,13 @@ rule token = parse
   | space "EMPTY"
     { update_newlines lexbuf;
       NameEmpty }
-  | space "ANY" { NameAny }
+  | space "ANY"
+    { update_newlines lexbuf;
+      NameAny }
 
   | "#PCDATA" { PCDATA }
 
-  | (name as nm) { Name nm }
+  | (name as nm) { token_of_name lexbuf nm }
 
   | ('\"' | '\'') as c
     {
@@ -526,8 +530,12 @@ rule token = parse
   | eof { Eof }
 
 and in_markup = parse
-  | "!DOCTYPE" space (name as nm) { DocTypeName nm }
-  | "!ELEMENT" space (name as nm) { ElementName nm }
+  | "!DOCTYPE" space (name as nm)
+    { update_newlines lexbuf;
+      token_of_doctype_name lexbuf nm }
+  | "!ELEMENT" space (name as nm)
+    { update_newlines lexbuf;
+      token_of_element_name lexbuf nm }
   | "!--"
     {
       comment_start_pos :=
@@ -543,15 +551,13 @@ and in_markup = parse
   | "?xml" { prerr_endline "?xml"; XmlDeclStart }
   | '?' (name as nm)
     {
-      debug (Printf.sprintf "pi: %s" nm);
       pi_start_pos :=
         Some (lexbuf.lex_start_p, lexbuf.lex_curr_p);
       in_pi lexbuf;
       begin match !pi_start_pos with
       | Some (start_pos, _) -> lexbuf.lex_start_p <- start_pos
       | _ -> assert false end;
-      token_of_pi nm (get_pi_string ())
-        lexbuf.lex_start_p lexbuf.lex_curr_p
+      token_of_pi lexbuf nm (get_pi_string ())
     }
   | "![CDATA["
     { cdata_start_pos :=
@@ -567,15 +573,31 @@ and in_markup = parse
     ">" gives Stag (name, attributes)
     _ gives illegal character in tag element *)
   | (name as nm)
-    { tag_attributes nm [] lexbuf }
-  | "/" (name as nm) space_opt { ETag nm }
+    { let tag = tag_of_name lexbuf nm in
+      tag_attributes tag [] lexbuf }
+  | "/" (name as nm) space_opt
+    { update_newlines lexbuf;
+      token_of_etag lexbuf nm }
   | eof
     { failwith "Unterminated markup"
       (*raise (Error (Unterminated "markup", start_pos, end_pos))*) }
 
 and tag_attribute = parse
-  | (name as nm) eq ('\'' | '\"' as c)
+  | (name as nm)
     {
+      let tag = tag_of_name lexbuf nm in
+      tag_attribute_after_name tag lexbuf
+    }
+  | eof
+    {
+      failwith "Unterminated tag attribute"
+      (*raise (Error (Unterminated "attribute", start_pos, end_pos))*)
+    }
+
+and tag_attribute_after_name tag = parse
+  | eq ('\'' | '\"' as c)
+    {
+      update_newlines lexbuf;
       system_literal_start_pos :=
         Some (lexbuf.lex_start_p, lexbuf.lex_curr_p);
       in_system_literal c lexbuf;
@@ -583,7 +605,7 @@ and tag_attribute = parse
       | Some (start_pos, _) -> lexbuf.lex_start_p <- start_pos
       | _ -> assert false end;
       let attr = get_system_literal_string () in
-      (nm, attr)
+      tag, attr
     }
   | eof
     {
@@ -598,10 +620,12 @@ and tag_attributes tag accu = parse
     }
   | space_opt '/'
     {
+      update_newlines lexbuf;
       EmptyElemTag (tag, List.rev accu)
     }
   | space_opt
     {
+      update_newlines lexbuf;
       STag (tag, List.rev accu)
     }
   | eof
@@ -627,7 +651,8 @@ and in_comment = parse
         raise (Error (Unterminated "comment", start_pos, end_pos))
       | _ -> assert false }
   | _
-    { let char = Lexing.lexeme_char lexbuf 0 in
+    { (* char can not be '\n' (because of newline_char rule) *)
+      let char = Lexing.lexeme_char lexbuf 0 in
       match !comment_start_pos with
       | Some (start_pos, end_pos) ->
         raise (Error (Illegal_character ("comment", char), start_pos, end_pos))
@@ -653,7 +678,8 @@ and in_comment_after_dashes = parse
 
 and in_pi = parse
   | space
-    { in_pi_after_space lexbuf }
+    { update_newlines lexbuf;
+      in_pi_after_space lexbuf }
   | '?' { () }
   | eof { unterminated_pi () }
 and in_pi_after_space = parse
@@ -679,6 +705,10 @@ and in_cdata = parse
   | ']'
     { store_cdata_char ']';
       in_cdata lexbuf }
+  | newline_char
+    { update_newlines lexbuf;
+      store_cdata_char '\n';
+      in_cdata lexbuf }
   | (char_but_gt_question * as text)
     { store_cdata_string text;
       in_cdata lexbuf }
@@ -693,6 +723,10 @@ and in_cdata_after_brackets = parse
         store_cdata_string text;
         in_cdata lexbuf end
     }
+  | newline_char
+    { update_newlines lexbuf;
+      store_cdata_char '\n';
+      in_cdata lexbuf }
   | eof { unterminated_cdata () }
 
 and in_char_data = parse
@@ -720,7 +754,8 @@ and in_char_data = parse
       store_char_data_char c;
       in_char_data_after_first_char lexbuf }
   | ([^ '<' ']' '&' ] + as text)
-    { store_char_data_string text;
+    { update_newlines lexbuf;
+      store_char_data_string text;
       in_char_data_after_first_char lexbuf; }
 (*  | eof { unterminated_char_data () }*)
 and in_char_data_after_first_char = parse
@@ -737,13 +772,18 @@ and in_char_data_after_first_char = parse
     { store_char_data_string "]]";
       in_char_data_after_first_char lexbuf; }
   | ([^ '<' ']' ] * as text)
-    { if String.length text <> 0 then begin
+    { update_newlines lexbuf;
+      if String.length text <> 0 then begin
       store_char_data_string text;
       in_char_data_after_first_char lexbuf; end }
 (*  | eof { unterminated_char_data () } *)
 
 and in_system_literal c = parse
   | eof { unterminated_system_literal () }
+  | newline_char
+    { update_newlines lexbuf;
+      store_system_literal_char '\n';
+      in_system_literal c lexbuf }
   | _
     { let char = Lexing.lexeme_char lexbuf 0 in
       if char <> c then begin
