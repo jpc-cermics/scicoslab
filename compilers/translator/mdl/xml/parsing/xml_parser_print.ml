@@ -72,9 +72,6 @@ let print_token ppf = function
   | Xml_parser.Name s ->
     Format.fprintf ppf "@[<1>%s@ " "Name";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
-  | Xml_parser.AltName s ->
-    Format.fprintf ppf "@[<1>%s@ " "AltName";
-    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
   | Xml_parser.DocTypeName s ->
     Format.fprintf ppf "@[<1>%s@ " "DocTypeName";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"

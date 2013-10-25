@@ -116,8 +116,8 @@ let make_pi (tgt, instrs) =
   }
 ;;
 
-let trace s x =
-  Format.eprintf "%s@." s;
+let trace _s x =
+  Format.eprintf "%s@." _s;
   x
 ;;
 
@@ -168,7 +168,6 @@ let trace s x =
 %token <string> ETag
 
 %token <string> Name
-%token <string> AltName
 %token <string> DocTypeName
 %token <string> ElementName
 
@@ -220,8 +219,8 @@ prolog : xml_decl_opt misc_star doc_type_decl_opt
 
 /* Document/Prolog/xmldecl_opt */
 xml_decl_opt :
-  | { None }
-  | xml_decl { trace "xml_decl_opt some" (Some $1) }
+  | { trace "xml_decl_opt None" None }
+  | xml_decl { trace "xml_decl_opt Some" (Some $1) }
 ;
 
 xml_decl :
