@@ -36,7 +36,7 @@ let make_regexp_seq mod_opt = function
   | _ -> assert false
 ;;
 
-(* Should verify 1. [0-9]+ *)
+(* FIXME: Should verify 1. [0-9]+ *)
 let make_version s = s;;
 
 let make_enc_name s = s;;
@@ -165,7 +165,6 @@ let trace _s x =
 %token <string * (string * string) list> STag
 %token <string * (string * string) list> EmptyElemTag
 
-/*%token <string> STagStart*/
 %token <string> ETag
 
 %token <string> Name
@@ -220,21 +219,13 @@ prolog : xml_decl_opt misc_star doc_type_decl_opt
 
 /* Document/Prolog/xmldecl_opt */
 xml_decl_opt :
-  | { trace "xml_decl_opt None" None }
-  | xml_decl { trace "xml_decl_opt Some" (Some $1) }
+  | { None }
+  | xml_decl { Some $1 }
 ;
 
 xml_decl :
-/*
-  | XmlDeclStart version_info XmlDeclEnd
-   { make_xml_decl $2 None None None }
-  | XmlDeclStart version_info encoding_decl_opt XmlDeclEnd
-   { make_xml_decl $2 (Some $4) None None }
-  | XmlDeclStart version_info sdd_decl_opt XmlDeclEnd
-   { make_xml_decl $2 None $3 None }
-*/
   | XmlDeclStart version_info encoding_decl_opt sdd_decl_opt XmlDeclEnd
-   { make_xml_decl $2 $3 $4 }
+    { make_xml_decl $2 $3 $4 }
 ;
 
 version_info :
@@ -245,7 +236,6 @@ encoding_decl_opt :
   | { None }
   | encoding_decl { Some $1 }
 ;
-
 
 /* [80] EncodingDecl ::= S 'encoding' Eq ('"' EncName '"' | "'" EncName "'" ) */
 /* EncName ::=  */
@@ -391,19 +381,20 @@ cp_commas :
 ;
 
 /* Document/Prolog/.../element_decl/content_spec/mixed */
-/* [51]   Mixed   ::=   '(' S? '#PCDATA' (S? '|' S? Name)* S? ')*'
-                      | '(' S? '#PCDATA' S? ')' */
+/* The rule given in w3 xml recommandation is
+   [51] Mixed ::= '(' S? '#PCDATA' (S? '|' S? Name)* S? ')*'
+                | '(' S? '#PCDATA' S? ')'
 
-/* the example given in w3 xml recommandation leads to add a rule for
-   pereferences list as in:
- [51bis]   Mixed   ::=   '(' S? '#PCDATA' (S? '|' S? Name)* S? ')*'
-                       | '(' S? '#PCDATA' (S? '|' S? PEReference)* S? ')*'
-                       | '(' S? '#PCDATA' S? ')'
-   to avoid confusion between empty list of name and perenference we use:
- [51bis]   Mixed   ::=   '(' S? '#PCDATA' S? ')*'
-                       | '(' S? '#PCDATA' (S? '|' S? Name)+ S? ')*'
-                       | '(' S? '#PCDATA' (S? '|' S? PEReference)+ S? ')*'
-                       | '(' S? '#PCDATA' S? ')'
+   However,the example given in w3 xml recommandation leads to add a rule for
+   PEReferences lists as in:
+   [51bis] Mixed ::= '(' S? '#PCDATA' (S? '|' S? Name)* S? ')*'
+                   | '(' S? '#PCDATA' (S? '|' S? PEReference)* S? ')*'
+                   | '(' S? '#PCDATA' S? ')'
+   Now to avoid confusion between empty list of name and pereference, we use:
+   [51bis] Mixed ::= '(' S? '#PCDATA' S? ')*'
+                  | '(' S? '#PCDATA' (S? '|' S? Name)+ S? ')*'
+                  | '(' S? '#PCDATA' (S? '|' S? PEReference)+ S? ')*'
+                  | '(' S? '#PCDATA' S? ')'
  */
 mixed :
   | OpenParen PCDATA CloseParenStar
@@ -461,17 +452,14 @@ pubid_literal :
 ;
 
 /* Document/Element */
-/* [39] element ::=
-          EmptyElemTag
-        | STag content ETag */
+/* [39] element ::= EmptyElemTag
+                  | STag content ETag */
 element :
     /* [44] EmptyElemTag ::= '<' Name (S Attribute)* S? '/>' */
   | EmptyElemTag
-    { (*trace "empty_elem_tag"*)
-      make_empty_element_tag $1 }
+    { make_empty_element_tag $1 }
   | STag content ETag
-    { (*trace "content_elem_tag"*)
-      make_content_element_tag $1 $2 $3 }
+    { make_content_element_tag $1 $2 $3 }
 ;
 
 /* [43] content ::=
@@ -507,44 +495,6 @@ content_element :
     /* Start by <-- */
   | Comment { Child_comment $1 }
 ;
-
-/*
-[18]   	CDSect	   ::=   	CDStart CData CDEnd
-[19]   	CDStart	   ::=   	'<![CDATA['
-[20]   	CData	   ::=   	(Char* - (Char* ']]>' Char*))
-[21]   	CDEnd	   ::=   	']]>'
-*/
-
-/*content_elem_tag :
-  | tag_intro content ETag { make_content_element_tag $1 $2 $3 }
-;
-*/
-
-/* [40] STag ::= '<' Name (S Attribute)* S? '>' */
-/*tag_intro :
-  | STagStart attributes
-    { let tag_content =
-        {
-          name = $1;
-          attributes = $2
-        } in
-      let s =
-        Format.asprintf "%a@." Xml_ast_print.print_tag_content tag_content in
-      trace s tag_content }
-;
-
-attributes :
-  | { [] }
-  | attribute attributes { $1 :: $2 }
-;
-
-attribute :
-  | Space Name Eq SystemLiteral
-    { let attr = make_attribute $2 (make_att_value_literal $4) in
-      let s = Format.asprintf "%a@." Xml_ast_print.print_attribute attr in
-      trace s attr }
-;
-*/
 
 /* Document/misc_star */
 /* [27] */
