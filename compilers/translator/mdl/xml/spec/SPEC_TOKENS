@@ -181,6 +181,8 @@ let token_of_doctype_name lexbuf nm = DocTypeName (make_xml_name lexbuf nm);;
 
 let token_of_element_name lexbuf nm = ElementName (make_xml_name lexbuf nm);;
 
+let token_of_notation lexbuf nm = Notation (make_xml_name lexbuf nm);;
+
 let token_of_etag lexbuf nm = ETag (make_xml_name lexbuf nm);;
 
 let make_pi_target = make_xml_name;;
@@ -536,6 +538,9 @@ and in_markup = parse
   | "!ELEMENT" space (name as nm)
     { update_newlines lexbuf;
       token_of_element_name lexbuf nm }
+  | "!NOTATION" space (name as nm)
+    { update_newlines lexbuf;
+      token_of_notation lexbuf nm }
   | "!--"
     {
       comment_start_pos :=

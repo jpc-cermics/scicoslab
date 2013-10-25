@@ -33,6 +33,9 @@ let print_token ppf = function
   | Xml_parser.Comment s ->
     Format.fprintf ppf "@[<1>%s@ " "Comment";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Xml_parser.Notation s ->
+    Format.fprintf ppf "@[<1>%s@ " "Notation";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
   | Xml_parser.SystemLiteral s ->
     Format.fprintf ppf "@[<1>%s@ " "SystemLiteral";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"

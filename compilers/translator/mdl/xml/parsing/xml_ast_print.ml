@@ -212,6 +212,8 @@ and print_external_id ppf = function
     print_system_literal ppf s; Format.fprintf ppf "%,@,)@]";
     Format.fprintf ppf "%,@]"
 
+and print_public_id ppf = function | p -> print_pubid_literal ppf p
+
 and print_int_subset ppf = function
   | i_l -> Lib_print.print_List print_int_subset_elem ppf i_l
 
@@ -226,25 +228,34 @@ and print_int_subset_elem ppf = function
     Format.fprintf ppf "@[<1>%s@ " "Decl_space"; print_space ppf s;
     Format.fprintf ppf "%,@]"
 
-and print_element_decl ppf = function
-  | (x, r) ->
-    Format.fprintf ppf "%,@[<1>(@,"; print_xml_name ppf x;
-    Format.fprintf ppf "%,,@ "; print_regexp ppf r;
-    Format.fprintf ppf "%,@,)@]"
+and print_notation_id ppf = function
+  | Xml_ast.External_id e ->
+    Format.fprintf ppf "@[<1>%s@ " "External_id"; print_external_id ppf e;
+    Format.fprintf ppf "%,@]"
+  | Xml_ast.Public_id p ->
+    Format.fprintf ppf "@[<1>%s@ " "Public_id"; print_public_id ppf p;
+    Format.fprintf ppf "%,@]"
+
+and print_entity_decl ppf = function
+  | s -> Lib_print.print_quoted_string ppf s
 
 and print_markup_decl ppf = function
-  | Xml_ast.Element_decl e ->
-    Format.fprintf ppf "@[<1>%s@ " "Element_decl"; print_element_decl ppf e;
-    Format.fprintf ppf "%,@]"
+  | Xml_ast.Element_decl (x, r) ->
+    Format.fprintf ppf "@[<1>%s@ " "Element_decl";
+    Format.fprintf ppf "%,@[<1>(@,"; print_xml_name ppf x;
+    Format.fprintf ppf "%,,@ "; print_regexp ppf r;
+    Format.fprintf ppf "%,@,)@]"; Format.fprintf ppf "%,@]"
   | Xml_ast.Att_list_decl x ->
     Format.fprintf ppf "@[<1>%s@ " "Att_list_decl"; print_xml_name ppf x;
     Format.fprintf ppf "%,@]"
-  | Xml_ast.Entity_decl s ->
-    Format.fprintf ppf "@[<1>%s@ " "Entity_decl";
-    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
-  | Xml_ast.Notation_decl s ->
+  | Xml_ast.Entity_decl e ->
+    Format.fprintf ppf "@[<1>%s@ " "Entity_decl"; print_entity_decl ppf e;
+    Format.fprintf ppf "%,@]"
+  | Xml_ast.Notation_decl (x, n) ->
     Format.fprintf ppf "@[<1>%s@ " "Notation_decl";
-    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+    Format.fprintf ppf "%,@[<1>(@,"; print_xml_name ppf x;
+    Format.fprintf ppf "%,,@ "; print_notation_id ppf n;
+    Format.fprintf ppf "%,@,)@]"; Format.fprintf ppf "%,@]"
   | Xml_ast.Pi_decl p ->
     Format.fprintf ppf "@[<1>%s@ " "Pi_decl"; print_pi ppf p;
     Format.fprintf ppf "%,@]"
@@ -272,6 +283,7 @@ and print_regexp ppf = function
 
 and print_mixed ppf = function
   | Xml_ast.PCData -> Format.fprintf ppf "%s" "PCData"
+  | Xml_ast.PCData_empty -> Format.fprintf ppf "%s" "PCData_empty"
   | Xml_ast.PCData_alternatives x_l ->
     Format.fprintf ppf "@[<1>%s@ " "PCData_alternatives";
     Lib_print.print_List print_xml_name ppf x_l; Format.fprintf ppf "%,@]"

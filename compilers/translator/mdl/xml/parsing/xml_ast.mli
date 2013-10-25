@@ -112,18 +112,23 @@ and external_id =
   | System of system_literal
   | Public of pubid_literal * system_literal
 
+and public_id = pubid_literal
+
 and int_subset = int_subset_elem list
 and int_subset_elem =
   | Markup_decl of markup_decl
   | Decl_pe_reference of xml_name
   | Decl_space of space
 
-and element_decl = (xml_name * regexp)
+and notation_id =
+  | External_id of external_id
+  | Public_id of public_id
+and entity_decl = string (* FIXME *)
 and markup_decl =
-  | Element_decl of element_decl
+  | Element_decl of (xml_name * regexp)
   | Att_list_decl of xml_name
-  | Entity_decl of string (* FIXME *)
-  | Notation_decl of string (* FIXME *)
+  | Entity_decl of entity_decl
+  | Notation_decl of (xml_name * notation_id)
   | Pi_decl of pi
   | Comment_decl of comment
 and regexp =
@@ -136,6 +141,7 @@ and regexp =
 
 and mixed =
   | PCData
+  | PCData_empty
   | PCData_alternatives of xml_name list
   | PCData_alternatives_PEReferences of xml_name list
 

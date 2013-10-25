@@ -154,6 +154,7 @@ let trace _s x =
 %token <string> Reference
 %token <string> Space
 %token <string> Comment
+%token <string> Notation
 
 %token <string> SystemLiteral
 %token <string> PEReference
@@ -276,7 +277,7 @@ doc_type_decl_opt :
 ;
 
 doc_type_decl :
-  DocTypeName externalid_opt int_subset_outer_opt
+  DocTypeName external_id_opt int_subset_outer_opt
   {
     Doc_type_decl {
       doctype_name = $1;
@@ -286,13 +287,18 @@ doc_type_decl :
   }
 ;
 
-externalid_opt :
+external_id_opt :
   | { None }
-  | externalid { Some $1 }
+  | external_id { Some $1 }
 ;
-externalid :
+
+external_id :
   | NameSystem SystemLiteral { System $2 }
   | NamePublic pubid_literal SystemLiteral { Public ($2, $3) }
+;
+
+public_id :
+  | NamePublic pubid_literal { $2 }
 ;
 
 /* Document/Prolog/doc_type_decl_opt/int_subset_outer_opt */
@@ -319,14 +325,14 @@ int_subset :
 int_subset_elem :
   | markup_decl { Markup_decl $1 }
   | PEReference { Decl_pe_reference $1 }
-  | Space { Decl_space $1 }
+/*  | Space { Decl_space $1 } */
 ;
 
 /* Document/Prolog/doc_type_decl_opt/int_subset/insubset_elem/markup_decl */
 markup_decl :
   | element_decl { Element_decl $1 }
-  | attlist_decl { Att_list_decl $1 }
-  | entity_decl { Entity_decl $1 }
+/*  | attlist_decl { Att_list_decl $1 } */
+/*  | entity_decl { Entity_decl $1 } */
   | notation_decl { Notation_decl $1 }
   | PI { Pi_decl (make_pi $1) }
   | Comment { Comment_decl $1 }
@@ -385,13 +391,33 @@ cp_commas :
 ;
 
 /* Document/Prolog/.../element_decl/content_spec/mixed */
+/* [51]   Mixed   ::=   '(' S? '#PCDATA' (S? '|' S? Name)* S? ')*'
+                      | '(' S? '#PCDATA' S? ')' */
+
+/* the example given in w3 xml recommandation leads to add a rule for
+   pereferences list as in:
+ [51bis]   Mixed   ::=   '(' S? '#PCDATA' (S? '|' S? Name)* S? ')*'
+                       | '(' S? '#PCDATA' (S? '|' S? PEReference)* S? ')*'
+                       | '(' S? '#PCDATA' S? ')'
+   to avoid confusion between empty list of name and perenference we use:
+ [51bis]   Mixed   ::=   '(' S? '#PCDATA' S? ')*'
+                       | '(' S? '#PCDATA' (S? '|' S? Name)+ S? ')*'
+                       | '(' S? '#PCDATA' (S? '|' S? PEReference)+ S? ')*'
+                       | '(' S? '#PCDATA' S? ')'
+ */
 mixed :
-  | OpenParen PCDATA alternative_names CloseParenStar
+  | OpenParen PCDATA CloseParenStar
+    { PCData_empty }
+  | OpenParen PCDATA alternative_names1 CloseParenStar
     { PCData_alternatives $3 }
-  | OpenParen PCDATA alternative_pereferences  CloseParenStar
+  | OpenParen PCDATA alternative_pereferences1  CloseParenStar
     { PCData_alternatives_PEReferences $3 }
   | OpenParen PCDATA CloseParen
     { PCData }
+;
+
+alternative_names1 :
+  | alternative_name alternative_names { $1 :: $2 }
 ;
 
 alternative_names :
@@ -401,6 +427,10 @@ alternative_names :
 
 alternative_name :
   | Bar Name { $2 }
+;
+
+alternative_pereferences1 :
+  | alternative_pereference alternative_pereferences { $1 :: $2 }
 ;
 
 alternative_pereferences :
@@ -419,8 +449,11 @@ entity_decl :
   | { "FIXME" }
 ;
 
+/* [82] NotationDecl ::= '<!NOTATION' S Name S (ExternalID | PublicID) S? '>'
+   [83] PublicID     ::= 'PUBLIC' S PubidLiteral */
 notation_decl :
-  | { "FIXME" }
+  | Notation external_id { ($1, External_id $2) }
+  | Notation public_id { ($1, Public_id $2) }
 ;
 
 pubid_literal :
