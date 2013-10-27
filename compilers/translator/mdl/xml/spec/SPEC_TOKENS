@@ -430,12 +430,20 @@ let eq = space_opt '=' space_opt
 
 (* The main entry point of the lexer the token rule. *)
 
-rule token = parse
+rule s_plus = parse
+  (* [3] S ::= (#x20 | #x9 | #xD | #xA)+ *)
+  | [ ' ' '\t' | '\r' ] { s_star lexbuf }
+  | '\n' { incr_line_num lexbuf; s_star lexbuf }
+
+and s_star = parse
+  | '\n' { incr_line_num lexbuf; s_star lexbuf }
+  | [ ' ' '\t' | '\r' ]+
+    { s_star lexbuf }
+  | _ { () }
+    
+and token = parse
   | '<'
     { in_markup lexbuf }
-  | space_opt '/'
-    { update_newlines lexbuf;
-      Slash }
   | '>' space_opt '<'
     { update_newlines lexbuf;
       in_markup lexbuf }
@@ -453,6 +461,15 @@ rule token = parse
 
   | '%' (name as nm) ';'
     { token_of_pe_reference lexbuf nm }
+  | "#PCDATA" { PCDATA }
+
+  | '(' space_opt
+    { update_newlines lexbuf;
+      OpenParen }
+  | ']' space_opt
+    { update_newlines lexbuf;
+      CloseBracket }
+
   | space "version"
     { update_newlines lexbuf;
       Version }
@@ -462,44 +479,6 @@ rule token = parse
   | space "standalone"
     { update_newlines lexbuf;
       Standalone }
-
-  | space_opt '['
-    { update_newlines lexbuf;
-      OpenBracket }
-  | ']' space_opt
-    { update_newlines lexbuf;
-      CloseBracket }
-
-  | space_opt "?>"
-    { update_newlines lexbuf;
-      XmlDeclEnd }
-  | '?' { Question }
-  | '*' { Star }
-  | '+' { Plus }
-
-  | space_opt ',' space_opt
-    { update_newlines lexbuf;
-      Comma }
-  | space_opt '|' space_opt
-    { update_newlines lexbuf;
-      Bar }
-  | space_opt '=' space_opt
-    { update_newlines lexbuf;
-      Eq }
-
-  | '(' space_opt
-    { update_newlines lexbuf;
-      OpenParen }
-  | space_opt ')'
-    { update_newlines lexbuf;
-      CloseParen }
-  | space_opt ")*"
-    { update_newlines lexbuf;
-      CloseParenStar }
-
-  | space
-    { update_newlines lexbuf;
-      Space (get_lexeme_with_newlines lexbuf) }
 
   | space "SYSTEM"
     { update_newlines lexbuf;
@@ -513,10 +492,54 @@ rule token = parse
   | space "ANY"
     { update_newlines lexbuf;
       NameAny }
+  | space
+    { update_newlines lexbuf;
+      Space (get_lexeme_with_newlines lexbuf) }
 
-  | "#PCDATA" { PCDATA }
+  | space_opt "?>"
+    { update_newlines lexbuf;
+      XmlDeclEnd }
+  | space_opt '?'
+    { update_newlines lexbuf;
+      Question }
+  | space_opt '*'
+    { update_newlines lexbuf;
+      Star }
+  | space_opt '+'
+    { update_newlines lexbuf;
+      Plus }
+  | space_opt '/'
+    { update_newlines lexbuf;
+      Slash }
 
-  | (name as nm) { token_of_name lexbuf nm }
+  | space_opt '['
+    { update_newlines lexbuf;
+      OpenBracket }
+  | space_opt ')'
+    { update_newlines lexbuf;
+      CloseParen }
+  | space_opt ")*"
+    { update_newlines lexbuf;
+      CloseParenStar }
+
+  | space_opt ',' space_opt
+    { update_newlines lexbuf;
+      Comma }
+  | space_opt '|' space_opt
+    { update_newlines lexbuf;
+      Bar }
+  | space_opt '=' space_opt
+    { update_newlines lexbuf;
+      Eq }
+
+(* FIXME: Should remove this rule ?
+  | space
+    { update_newlines lexbuf;
+      Space (get_lexeme_with_newlines lexbuf) }
+*)
+
+  | (name as nm)
+    { token_of_name lexbuf nm }
 
   | ('\"' | '\'') as c
     {
@@ -541,6 +564,14 @@ and in_markup = parse
   | "!NOTATION" space (name as nm)
     { update_newlines lexbuf;
       token_of_notation lexbuf nm }
+  | "![CDATA["
+    { cdata_start_pos :=
+        Some (lexbuf.lex_start_p, lexbuf.lex_curr_p);
+      in_cdata lexbuf;
+      begin match !cdata_start_pos with
+      | Some (start_pos, _) -> lexbuf.lex_start_p <- start_pos
+      | _ -> assert false end;
+      token_of_cdata (get_cdata_string ()) }
   | "!--"
     {
       comment_start_pos :=
@@ -553,7 +584,8 @@ and in_markup = parse
       token_of_comment s
     }
 
-  | "?xml" { prerr_endline "?xml"; XmlDeclStart }
+  | "?xml"
+    { XmlDeclStart }
   | '?' (name as nm)
     {
       pi_start_pos :=
@@ -564,25 +596,18 @@ and in_markup = parse
       | _ -> assert false end;
       token_of_pi lexbuf nm (get_pi_string ())
     }
-  | "![CDATA["
-    { cdata_start_pos :=
-        Some (lexbuf.lex_start_p, lexbuf.lex_curr_p);
-      in_cdata lexbuf;
-      begin match !cdata_start_pos with
-      | Some (start_pos, _) -> lexbuf.lex_start_p <- start_pos
-      | _ -> assert false end;
-      token_of_cdata (get_cdata_string ()) }
-(* Should go on with tag_attributes i.e. (S attribute)* S?
-   then
-   "/" gives EmptyElemTag (name, attributes)
-    ">" gives Stag (name, attributes)
-    _ gives illegal character in tag element *)
-  | (name as nm)
-    { let tag = tag_of_name lexbuf nm in
-      tag_attributes tag [] lexbuf }
-  | "/" (name as nm) space_opt
+  | '/' (name as nm) space_opt
     { update_newlines lexbuf;
       token_of_etag lexbuf nm }
+  | (name as nm)
+    (* [40] STag ::= '<' Name (S Attribute)* S? '>' *)
+    (* Go on with tag_attributes i.e. (S attribute)* S?
+       then
+       '/' gives EmptyElemTag (name, attributes)
+       '>' gives Stag (name, attributes)
+       _ gives illegal character in tag element *)
+    { let tag = tag_of_name lexbuf nm in
+      tag_attributes tag [] lexbuf }
   | eof
     { failwith "Unterminated markup"
       (*raise (Error (Unterminated "markup", start_pos, end_pos))*) }
@@ -816,6 +841,14 @@ and att_value_literal_checker start_pos end_pos = parse
         (Error
           (Illegal_character ("AttValue", char), start_pos, end_pos)) }
 
+(* A lexer to check the validity of encodings. *)
+(* [81] EncName ::= [A-Za-z] ([A-Za-z0-9._] | '-')* *)
+and enc_name_literal_checker start_pos end_pos = parse
+  | alphabetic (alphanumeric | [ '.' '_' '-']) * { () }
+  | _
+    { let char = Lexing.lexeme_char lexbuf 0 in
+      raise (Error (Illegal_character ("Encoding", char), start_pos, end_pos))}
+
 (* A lexer to replace character references by true character. *)
 and unescape_references start_pos end_pos = parse
   | [^ '&' ] +
@@ -842,6 +875,16 @@ let unescape_text start_pos end_pos text =
   unescape_references start_pos end_pos lexbuf
 ;;
 
+let check_enc_name_literal start_pos end_pos system_literal =
+  let lexbuf = Lexing.from_string system_literal in
+  enc_name_literal_checker start_pos end_pos lexbuf
+;;
+
+let make_enc_name start_pos end_pos system_literal =
+  check_enc_name_literal start_pos end_pos system_literal;
+  system_literal
+;;
+
 let check_pubid_literal start_pos end_pos system_literal =
   let lexbuf = Lexing.from_string system_literal in
   pubid_literal_checker start_pos end_pos lexbuf
@@ -852,14 +895,14 @@ let make_pubid_literal start_pos end_pos system_literal =
   system_literal
 ;;
 
-let check_att_value start_pos end_pos system_literal =
+let check_att_value_literal start_pos end_pos system_literal =
   let lexbuf = Lexing.from_string system_literal in
   att_value_literal_checker start_pos end_pos lexbuf
 ;;
 
 let make_att_value_literal start_pos end_pos system_literal =
   let att_value_literal = unescape_text start_pos end_pos system_literal in
-  check_att_value start_pos end_pos att_value_literal;
+  check_att_value_literal start_pos end_pos att_value_literal;
   att_value_literal
 ;;
 
