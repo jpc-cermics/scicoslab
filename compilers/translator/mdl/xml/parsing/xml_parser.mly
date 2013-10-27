@@ -51,6 +51,7 @@ let make_pubid_literal _ =
 
 (* FIXME: should check validity of the system literal. *)
 let make_att_value_literal s = s;;
+let make_entity_value_literal s = s;;
 
 let make_tag (tag_name, tag_attributes)=
   let make_attribute (attr_name, attr_val) =
@@ -116,19 +117,23 @@ let make_pi (tgt, instrs) =
   }
 ;;
 
+(*
 let trace _s x =
   Format.eprintf "%s@." _s;
   x
 ;;
+*)
 
 %}
 
 %token Eof
+%token OpenConditionalSect
 %token OpenBracket
 %token CloseBracket
 %token OpenParen
 %token CloseParen
 %token CloseParenStar
+%token CloseConditionalSect
 
 %token Question
 %token Star
@@ -146,21 +151,39 @@ let trace _s x =
 %token NameEmpty
 %token NameAny
 %token PCDATA
+%token CDATA
+%token ID
+%token IDREF
+%token IDREFS
+%token ENTITY
+%token ENTITIES
+%token NMTOKEN
+%token NMTOKENS
+%token REQUIRED
+%token IMPLIED
+%token FIXED
+
+%token INCLUDE
+%token IGNORE
 
 %token Version
 %token Encoding
 %token Standalone
 
+%token <string> AttlistName
 %token <string> Reference
 %token <string> Space
 %token <string> Comment
-%token <string> Notation
+%token <string> NotationName
+%token <string> GEDeclName
+%token <string> PEDeclName
 
 %token <string> SystemLiteral
 %token <string> PEReference
 
 %token <string> CData
 %token <string> CharData
+%token <string> NDataName
 
 %token <string * (string * string) list> STag
 %token <string * (string * string) list> EmptyElemTag
@@ -207,13 +230,11 @@ prolog : xml_decl_opt misc_star doc_type_decl_opt
       match $3 with
       | None -> $2, None
       | Some (x, ys) -> List.rev_append (List.rev $2) ys, Some x in
-    let prolog = Xml_prolog {
+    Xml_prolog {
       xml_decl = $1;
       xml_misc_star = misc_star;
       xml_doc_type_decl = xml_doc_type_decl;
-    } in
-    let s = Format.asprintf "%a@." Xml_ast_print.print_prolog prolog in
-    trace s prolog
+    }
   }
 ;
 
@@ -239,7 +260,6 @@ encoding_decl_opt :
 
 /* [80] EncodingDecl ::= S 'encoding' Eq ('"' EncName '"' | "'" EncName "'" ) */
 /* EncName ::=  */
-
 encoding_decl :
   | Encoding Eq SystemLiteral
     { make_enc_name $3 }
@@ -267,7 +287,7 @@ doc_type_decl_opt :
 ;
 
 doc_type_decl :
-  DocTypeName external_id_opt int_subset_outer_opt
+  | DocTypeName external_id_opt int_subset_outer_opt
   {
     Doc_type_decl {
       doctype_name = $1;
@@ -301,11 +321,11 @@ int_subset_outer :
   OpenBracket int_subset CloseBracket { $2 }
 ;
 
-/* [28b]   intSubset   ::=   (markupdecl | DeclSep)* */
-/* [28a]   DeclSep   ::=   PEReference | S */
-/* we compress those two rules into:
+/* [28b] intSubset ::= (markupdecl | DeclSep)*
+   [28a] DeclSep   ::= PEReference | S
+   We compress those two rules into:
    intSubset ::= (markupdecl | PEReference | S)*
- */
+*/
 int_subset :
   | { [] }
   | int_subset_elem int_subset { $1 :: $2 }
@@ -320,17 +340,17 @@ int_subset_elem :
 
 /* Document/Prolog/doc_type_decl_opt/int_subset/insubset_elem/markup_decl */
 markup_decl :
-  | element_decl { Element_decl $1 }
-/*  | attlist_decl { Att_list_decl $1 } */
-/*  | entity_decl { Entity_decl $1 } */
-  | notation_decl { Notation_decl $1 }
+  | element_decl { $1 }
+  | attlist_decl { $1 }
+  | entity_decl { Entity_decl $1 }
+  | notation_decl { $1 }
   | PI { Pi_decl (make_pi $1) }
   | Comment { Comment_decl $1 }
 ;
 
 /* Document/Prolog/doc_type_decl_opt/int_subset/insubset_elem/markup_decl/element_decl */
 element_decl :
-  ElementName content_spec space_opt { ($1, $2) }
+  ElementName content_spec space_opt { Element_decl ($1, $2) }
 ;
 
 /* Document/Prolog/doc_type_decl_opt/int_subset/insubset_elem/markup_decl/element_decl/content_spec */
@@ -434,17 +454,114 @@ alternative_pereference :
 ;
 
 attlist_decl :
-  | { "FIXME" }
+  | AttlistName att_def_list  { Attlist_decl ($1, $2) }
 ;
+
+att_def_list :
+  | { [] }
+  | att_def att_def_list
+    { $1 :: $2 }
+;
+
+att_def :
+  | Name att_type att_default
+    {
+      {
+        att_def_name = $1;
+        att_def_type = $2;
+        att_def_default = $3;
+      }
+    }
+;
+
+att_type :
+  | CDATA { String_type }
+  | tokenized_type { Tokenized_type $1 }
+  | enumerated_type { Enumerated_type $1 }
+;
+
+tokenized_type :
+  | ID { Kid }
+  | IDREF { Kidref }
+  | IDREFS { Kidrefs }
+  | ENTITY { Kentity }
+  | ENTITIES { Kentities }
+  | NMTOKEN { Knmtoken }
+  | NMTOKENS { Knmtokens }
+;
+
+enumerated_type :
+  | notation_type { $1}
+  | enumeration_type { $1}
+;
+
+notation_type :
+  | NotationName or_names CloseParen
+    { Notation_type ($1, $2) }
+;
+
+or_names :
+  | { [] }
+  | Bar Name or_names
+    { $2 :: $3 }
+;
+
+/* FIXME: Should be nmtoken instead of Name */
+or_nmtokens :
+  | { [] }
+  | Bar Name or_nmtokens
+    { $2 :: $3 }
+;
+
+enumeration_type :
+  | OpenParen NotationName or_nmtokens CloseParen
+    { Enumeration_type ($2, $3) }
+;
+
+att_default :
+  | REQUIRED { Required }
+  | IMPLIED { Implied }
+  | FIXED att_value { Fixed_att_value $2 }
+  | att_value { Att_value $1 }
+;
+
+att_value :
+  | SystemLiteral { make_att_value_literal $1 }
+;
+
 entity_decl :
-  | { "FIXME" }
+  | GEDeclName gentity_def { Ge_decl ($1, $2) }
+  | PEDeclName pentity_def { Pe_decl ($1, $2) }
+;
+
+gentity_def :
+  | entity_value { Gentity_value $1 }
+  | external_id ndata_decl_opt { Gentity_external_id ($1, $2) }
+;
+
+ndata_decl_opt :
+  | { None }
+  | ndata_decl { Some $1 }
+;
+
+ndata_decl :
+  | NDataName { $1 }
+;
+
+pentity_def :
+  | entity_value { Pentity_value $1 }
+  | external_id { Pentity_external_id $1 }
+;
+
+entity_value :
+  | SystemLiteral { make_entity_value_literal $1 }
 ;
 
 /* [82] NotationDecl ::= '<!NOTATION' S Name S (ExternalID | PublicID) S? '>'
    [83] PublicID     ::= 'PUBLIC' S PubidLiteral */
 notation_decl :
-  | Notation external_id { ($1, External_id $2) }
-  | Notation public_id { ($1, Public_id $2) }
+  | NotationName external_id { Notation_decl ($1, External_id $2) }
+  | NotationName public_id { Notation_decl ($1, Public_id $2) }
 ;
 
 pubid_literal :

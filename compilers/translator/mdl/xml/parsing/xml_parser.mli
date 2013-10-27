@@ -1,10 +1,12 @@
 type token =
   | Eof
+  | OpenConditionalSect
   | OpenBracket
   | CloseBracket
   | OpenParen
   | CloseParen
   | CloseParenStar
+  | CloseConditionalSect
   | Question
   | Star
   | Plus
@@ -19,17 +21,34 @@ type token =
   | NameEmpty
   | NameAny
   | PCDATA
+  | CDATA
+  | ID
+  | IDREF
+  | IDREFS
+  | ENTITY
+  | ENTITIES
+  | NMTOKEN
+  | NMTOKENS
+  | REQUIRED
+  | IMPLIED
+  | FIXED
+  | INCLUDE
+  | IGNORE
   | Version
   | Encoding
   | Standalone
+  | AttlistName of (string)
   | Reference of (string)
   | Space of (string)
   | Comment of (string)
-  | Notation of (string)
+  | NotationName of (string)
+  | GEDeclName of (string)
+  | PEDeclName of (string)
   | SystemLiteral of (string)
   | PEReference of (string)
   | CData of (string)
   | CharData of (string)
+  | NDataName of (string)
   | STag of (string * (string * string) list)
   | EmptyElemTag of (string * (string * string) list)
   | ETag of (string)

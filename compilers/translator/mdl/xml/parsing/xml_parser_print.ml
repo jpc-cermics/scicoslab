@@ -2,11 +2,15 @@
 
 let print_token ppf = function
   | Xml_parser.Eof -> Format.fprintf ppf "%s" "Eof"
+  | Xml_parser.OpenConditionalSect ->
+    Format.fprintf ppf "%s" "OpenConditionalSect"
   | Xml_parser.OpenBracket -> Format.fprintf ppf "%s" "OpenBracket"
   | Xml_parser.CloseBracket -> Format.fprintf ppf "%s" "CloseBracket"
   | Xml_parser.OpenParen -> Format.fprintf ppf "%s" "OpenParen"
   | Xml_parser.CloseParen -> Format.fprintf ppf "%s" "CloseParen"
   | Xml_parser.CloseParenStar -> Format.fprintf ppf "%s" "CloseParenStar"
+  | Xml_parser.CloseConditionalSect ->
+    Format.fprintf ppf "%s" "CloseConditionalSect"
   | Xml_parser.Question -> Format.fprintf ppf "%s" "Question"
   | Xml_parser.Star -> Format.fprintf ppf "%s" "Star"
   | Xml_parser.Plus -> Format.fprintf ppf "%s" "Plus"
@@ -21,9 +25,25 @@ let print_token ppf = function
   | Xml_parser.NameEmpty -> Format.fprintf ppf "%s" "NameEmpty"
   | Xml_parser.NameAny -> Format.fprintf ppf "%s" "NameAny"
   | Xml_parser.PCDATA -> Format.fprintf ppf "%s" "PCDATA"
+  | Xml_parser.CDATA -> Format.fprintf ppf "%s" "CDATA"
+  | Xml_parser.ID -> Format.fprintf ppf "%s" "ID"
+  | Xml_parser.IDREF -> Format.fprintf ppf "%s" "IDREF"
+  | Xml_parser.IDREFS -> Format.fprintf ppf "%s" "IDREFS"
+  | Xml_parser.ENTITY -> Format.fprintf ppf "%s" "ENTITY"
+  | Xml_parser.ENTITIES -> Format.fprintf ppf "%s" "ENTITIES"
+  | Xml_parser.NMTOKEN -> Format.fprintf ppf "%s" "NMTOKEN"
+  | Xml_parser.NMTOKENS -> Format.fprintf ppf "%s" "NMTOKENS"
+  | Xml_parser.REQUIRED -> Format.fprintf ppf "%s" "REQUIRED"
+  | Xml_parser.IMPLIED -> Format.fprintf ppf "%s" "IMPLIED"
+  | Xml_parser.FIXED -> Format.fprintf ppf "%s" "FIXED"
+  | Xml_parser.INCLUDE -> Format.fprintf ppf "%s" "INCLUDE"
+  | Xml_parser.IGNORE -> Format.fprintf ppf "%s" "IGNORE"
   | Xml_parser.Version -> Format.fprintf ppf "%s" "Version"
   | Xml_parser.Encoding -> Format.fprintf ppf "%s" "Encoding"
   | Xml_parser.Standalone -> Format.fprintf ppf "%s" "Standalone"
+  | Xml_parser.AttlistName s ->
+    Format.fprintf ppf "@[<1>%s@ " "AttlistName";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
   | Xml_parser.Reference s ->
     Format.fprintf ppf "@[<1>%s@ " "Reference";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
@@ -33,8 +53,14 @@ let print_token ppf = function
   | Xml_parser.Comment s ->
     Format.fprintf ppf "@[<1>%s@ " "Comment";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
-  | Xml_parser.Notation s ->
-    Format.fprintf ppf "@[<1>%s@ " "Notation";
+  | Xml_parser.NotationName s ->
+    Format.fprintf ppf "@[<1>%s@ " "NotationName";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Xml_parser.GEDeclName s ->
+    Format.fprintf ppf "@[<1>%s@ " "GEDeclName";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Xml_parser.PEDeclName s ->
+    Format.fprintf ppf "@[<1>%s@ " "PEDeclName";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
   | Xml_parser.SystemLiteral s ->
     Format.fprintf ppf "@[<1>%s@ " "SystemLiteral";
@@ -47,6 +73,9 @@ let print_token ppf = function
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
   | Xml_parser.CharData s ->
     Format.fprintf ppf "@[<1>%s@ " "CharData";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Xml_parser.NDataName s ->
+    Format.fprintf ppf "@[<1>%s@ " "NDataName";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
   | Xml_parser.STag (s, t_s_s_l) ->
     Format.fprintf ppf "@[<1>%s@ " "STag"; Format.fprintf ppf "%,@[<1>(@,";

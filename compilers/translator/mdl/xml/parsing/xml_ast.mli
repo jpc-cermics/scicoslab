@@ -26,6 +26,8 @@ type pubid_literal = string;;
 type cdata = string;;
 type version_number = string;;
 type encoding_name = string;;
+type nm_token = string;;
+type entity_value = string;;
 
 type document =
   | Xml_document of document_content
@@ -123,14 +125,58 @@ and int_subset_elem =
 and notation_id =
   | External_id of external_id
   | Public_id of public_id
-and entity_decl = string (* FIXME *)
+
 and markup_decl =
   | Element_decl of (xml_name * regexp)
-  | Att_list_decl of xml_name
+  | Attlist_decl of xml_name * att_def list
   | Entity_decl of entity_decl
-  | Notation_decl of (xml_name * notation_id)
+  | Notation_decl of xml_name * notation_id
   | Pi_decl of pi
   | Comment_decl of comment
+
+and att_def =
+  {
+    att_def_name : xml_name;
+    att_def_type : att_type;
+    att_def_default : att_default;
+  }
+
+and att_type =
+  | String_type
+  | Tokenized_type of tokenized_type_kind
+  | Enumerated_type of enumerated_type_kind
+
+and tokenized_type_kind =
+  | Kid
+  | Kidref
+  | Kidrefs
+  | Kentity
+  | Kentities
+  | Knmtoken
+  | Knmtokens
+
+and enumerated_type_kind =
+  | Notation_type of xml_name * xml_name list
+  | Enumeration_type of nm_token * nm_token list
+
+and att_default =
+  | Required
+  | Implied
+  | Att_value of att_value
+  | Fixed_att_value of att_value
+
+and entity_decl =
+  | Ge_decl of xml_name * gentity_def
+  | Pe_decl of xml_name * pentity_def
+
+and gentity_def =
+  | Gentity_value of entity_value
+  | Gentity_external_id of external_id * xml_name option
+
+and pentity_def =
+  | Pentity_value of entity_value
+  | Pentity_external_id of external_id
+
 and regexp =
   | Regexp_empty
   | Regexp_any
