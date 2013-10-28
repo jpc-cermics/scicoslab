@@ -149,6 +149,8 @@ let store_unescape_char, store_unescape_string,
 ;;
 
 (* Token construction *)
+let token_of_nm_token _lexbuf nm = Nmtoken nm;;
+
 let token_of_comment s = Comment s;;
 
 let token_of_cdata s = CData s;;
@@ -181,7 +183,7 @@ let token_of_doctype_name lexbuf nm = DocTypeName (make_xml_name lexbuf nm);;
 
 let token_of_element_name lexbuf nm = ElementName (make_xml_name lexbuf nm);;
 
-let token_of_notation lexbuf nm = Notation (make_xml_name lexbuf nm);;
+let token_of_notation lexbuf nm = NotationName (make_xml_name lexbuf nm);;
 
 let token_of_etag lexbuf nm = ETag (make_xml_name lexbuf nm);;
 
@@ -373,31 +375,35 @@ let uppercase_alphabetic = [ 'A' - 'Z' ]
 let alphabetic = lowercase_alphabetic | uppercase_alphabetic
 let alphanumeric = alphabetic | decimal_digit
 
-let inside_ident = '_' | '-' | alphanumeric
-
+(* [4] NameStartChar ::=
+         ":" | [A-Z] | "_" | [a-z]
+       | [#xC0-#xD6] | [#xD8-#xF6] | [#xF8-#x2FF] | [#x370-#x37D]
+       | [#x37F-#x1FFF] | [#x200C-#x200D] | [#x2070-#x218F] | [#x2C00-#x2FEF]
+       | [#x3001-#xD7FF] | [#xF900-#xFDCF] | [#xFDF0-#xFFFD]
+       | [#x10000-#xEFFFF] *)
 let name_start_char =
     [ ':' '_' ]
   | alphabetic
   | [ '\192' - '\214' ]
   | [ '\216' - '\246' ]
   | [ '\248' - '\255' ] (* Any character after '\248' *)
-(* In fact we should use:
-   | [#xC0-#xD6] | [#xD8-#xF6] | [#xF8-#x2FF] | [#x370-#x37D] | [#x37F-#x1FFF]
-   | [#x200C-#x200D] | [#x2070-#x218F] | [#x2C00-#x2FEF] | [#x3001-#xD7FF]
-   | [#xF900-#xFDCF] | [#xFDF0-#xFFFD] | [#x10000-#xEFFFF]
-*)
+    (* In fact we should use:
+       | [#xC0-#xD6] | [#xD8-#xF6] | [#xF8-#x2FF] | [#x370-#x37D]
+       | [#x37F-#x1FFF] | [#x200C-#x200D] | [#x2070-#x218F] | [#x2C00-#x2FEF]
+       | [#x3001-#xD7FF] | [#xF900-#xFDCF] | [#xFDF0-#xFFFD]
+       | [#x10000-#xEFFFF] *)
 
-let name_inside_char =
-    name_start_char
-  | decimal_digit
-  | [ '-' '.' ]
-  | '\183'
-(* In fact we should also use:
-   | [#x0300-#x036F] | [#x203F-#x2040]
-*)
+(* [4a] NameChar ::=
+      NameStartChar | "-" | "." | [0-9] | #xB7
+   | [#x0300-#x036F] | [#x203F-#x2040]*)
+let name_char =
+    name_start_char | [ '-' '.' ] | decimal_digit | '\183'
+    (* In fact we should also use:
+       | [#x0300-#x036F] | [#x203F-#x2040]
+    *)
 
 (* [5] Name *)
-let name = name_start_char name_inside_char*
+let name = name_start_char name_char*
 (* Side condition:
    no name could start by xml in any case variant
    (no name may match the regexp
@@ -405,6 +411,9 @@ let name = name_start_char name_inside_char*
    This is check in function
    make_xml_name
 *)
+
+(* [7] Nmtoken ::= (NameChar)+ *)
+let nm_token = name_char+
 
 (* Entity Reference *)
 (* [66] CharRef ::=
@@ -432,15 +441,19 @@ let eq = space_opt '=' space_opt
 
 rule s_plus = parse
   (* [3] S ::= (#x20 | #x9 | #xD | #xA)+ *)
-  | [ ' ' '\t' | '\r' ] { s_star lexbuf }
-  | '\n' { incr_line_num lexbuf; s_star lexbuf }
+  | [ ' ' '\t' '\r' ]
+    { s_star lexbuf }
+  | '\n'
+    { incr_line_num lexbuf; s_star lexbuf }
+  | _ { failwith "Waiting for a white character." }
 
 and s_star = parse
-  | '\n' { incr_line_num lexbuf; s_star lexbuf }
-  | [ ' ' '\t' | '\r' ]+
+  | [ ' ' '\t' '\r' ]+
     { s_star lexbuf }
+  | '\n'
+    { incr_line_num lexbuf; s_star lexbuf }
   | _ { () }
-    
+
 and token = parse
   | '<'
     { in_markup lexbuf }
@@ -486,12 +499,18 @@ and token = parse
   | space "PUBLIC"
     { update_newlines lexbuf;
       NamePublic }
-  | space "EMPTY"
+  | space "EMPTY" space_opt
     { update_newlines lexbuf;
       NameEmpty }
-  | space "ANY"
+  | space "ANY" space_opt
     { update_newlines lexbuf;
       NameAny }
+    (* FIXED: Should remove this rule ?
+       difficult, since we should preserve spacing and allow space_opt in
+       element_decl, hence after content_spec, hence after children and mixed
+       hence after a CloseParen in case of absent regexp_mod_opt.
+       Allowing an optional space after a closing paren would not break
+       existing XML code but would be a bit laxist. *)
   | space
     { update_newlines lexbuf;
       Space (get_lexeme_with_newlines lexbuf) }
@@ -499,13 +518,13 @@ and token = parse
   | space_opt "?>"
     { update_newlines lexbuf;
       XmlDeclEnd }
-  | space_opt '?'
+  | space_opt '?' space_opt
     { update_newlines lexbuf;
       Question }
-  | space_opt '*'
+  | space_opt '*' space_opt
     { update_newlines lexbuf;
       Star }
-  | space_opt '+'
+  | space_opt '+' space_opt
     { update_newlines lexbuf;
       Plus }
   | space_opt '/'
@@ -518,7 +537,7 @@ and token = parse
   | space_opt ')'
     { update_newlines lexbuf;
       CloseParen }
-  | space_opt ")*"
+  | space_opt ")*" space_opt
     { update_newlines lexbuf;
       CloseParenStar }
 
@@ -532,14 +551,13 @@ and token = parse
     { update_newlines lexbuf;
       Eq }
 
-(* FIXME: Should remove this rule ?
-  | space
-    { update_newlines lexbuf;
-      Space (get_lexeme_with_newlines lexbuf) }
-*)
-
+(*
   | (name as nm)
     { token_of_name lexbuf nm }
+*)
+
+  | (nm_token as nm)
+    { token_of_nm_token lexbuf nm }
 
   | ('\"' | '\'') as c
     {
