@@ -119,8 +119,8 @@ and public_id = pubid_literal
 and int_subset = int_subset_elem list
 and int_subset_elem =
   | Markup_decl of markup_decl
-  | Decl_pe_reference of xml_name
-  | Decl_space of space
+  | Pe_reference_decl of xml_name
+  | Space_decl of space
 
 and notation_id =
   | External_id of external_id
