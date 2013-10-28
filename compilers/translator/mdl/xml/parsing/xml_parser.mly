@@ -362,11 +362,15 @@ content_spec :
 
 /* Document/Prolog/.../element_decl/content_spec/children */
 children :
-  | OpenParen cp cp_alternatives1 CloseParen regexp_mod_opt
-    { make_regexp_choice $5 ($2 :: $3) }
-  | OpenParen cp cp_commas1 CloseParen regexp_mod_opt
-    { make_regexp_seq $5 ($2 :: $3) }
+  | OpenParen cp cp_alternatives1 close_paren_regexp_mod_opt
+    { make_regexp_choice $4 ($2 :: $3) }
+  | OpenParen cp cp_commas1 close_paren_regexp_mod_opt
+    { make_regexp_seq $4 ($2 :: $3) }
 ;
+
+close_paren_regexp_mod_opt :
+  | CloseParen regexp_mod_opt { $2 }
+  | CloseParenStar { Some Star_mod }
 
 regexp_mod_opt :
   | { None }
@@ -376,11 +380,12 @@ regexp_mod_opt :
 ;
 
 cp :
-  | Name regexp_mod_opt { make_regexp_mod $2 (Regexp_name $1) }
-  | OpenParen cp cp_alternatives1 CloseParen regexp_mod_opt
-    { Regexp_children (make_regexp_choice $5 ($2 :: $3)) }
-  | OpenParen cp cp_commas1 CloseParen regexp_mod_opt
-    { Regexp_children (make_regexp_seq $5 ($2 :: $3)) }
+  | Nmtoken regexp_mod_opt
+    { make_regexp_mod $2 (Regexp_name (make_xml_name $1)) }
+  | OpenParen cp cp_alternatives1 close_paren_regexp_mod_opt
+    { Regexp_children (make_regexp_choice $4 ($2 :: $3)) }
+  | OpenParen cp cp_commas1 close_paren_regexp_mod_opt
+    { Regexp_children (make_regexp_seq $4 ($2 :: $3)) }
 ;
 
 cp_alternatives1 :
@@ -505,7 +510,6 @@ or_names :
     { make_xml_name $2 :: $3 }
 ;
 
-/* FIXME: Should be nmtoken instead of Name */
 or_nmtokens :
   | { [] }
   | Bar Nmtoken or_nmtokens
@@ -514,7 +518,7 @@ or_nmtokens :
 
 /* [59] Enumeration ::= '(' S? Nmtoken (S? '|' S? Nmtoken)* S? ')' */
 enumeration_type :
-  | OpenParen NotationName or_nmtokens CloseParen
+  | OpenParen Nmtoken or_nmtokens CloseParen
     { Enumeration_type ($2, $3) }
 ;
 

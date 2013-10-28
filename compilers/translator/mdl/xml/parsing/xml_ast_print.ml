@@ -1,4 +1,4 @@
-(* Beginning of ocamlprintc generated code *)
+(* Beginning of ocamlprintc-3.3+dev4 generated code *)
 
 let print_xml_name ppf = function | s -> Lib_print.print_quoted_string ppf s
 ;;
@@ -406,4 +406,4 @@ and print_children ppf = function
     Format.fprintf ppf "%,@,)@]"; Format.fprintf ppf "%,@]"
 ;;
 
-(* End of ocamlprintc generated code *)
+(* End of ocamlprintc-3.3+dev4 generated code *)

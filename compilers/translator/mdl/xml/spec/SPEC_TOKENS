@@ -188,8 +188,6 @@ let attribute_name_of_name = tag_of_name;;
 
 let token_of_ndata_name lexbuf nm = NDataName (make_xml_name lexbuf nm);;
 
-let token_of_name lexbuf nm = Name (make_xml_name lexbuf nm);;
-
 let token_of_pe_reference lexbuf nm = PEReference (make_xml_name lexbuf nm);;
 
 let token_of_pe_decl_name lexbuf nm = PEDeclName (make_xml_name lexbuf nm);;
