@@ -39,18 +39,22 @@ let make_regexp_seq mod_opt = function
 (* FIXME: Should verify 1. [0-9]+ *)
 let make_version s = s;;
 
+(* FIXME: validity checks. *)
 let make_enc_name s = s;;
 
 let not_implemented s =
   failwith (Format.sprintf "Xml_parser.%s not implemented" s)
 ;;
 
-let make_pubid_literal _ =
-  not_implemented "make_pubid_literal"
+(* FIXME: validity checks. *)
+let make_pubid_literal s = s
 ;;
 
 (* FIXME: should check validity of the system literal. *)
+let make_xml_name nm_token = nm_token;;
+(* FIXME: validity checks. *)
 let make_att_value_literal s = s;;
+(* FIXME: validity checks. *)
 let make_entity_value_literal s = s;;
 
 let make_tag (tag_name, tag_attributes)=
@@ -116,13 +120,6 @@ let make_pi (tgt, instrs) =
     pi_instrs = instrs;
   }
 ;;
-
-(*
-let trace _s x =
-  Format.eprintf "%s@." _s;
-  x
-;;
-*)
 
 %}
 
@@ -191,6 +188,7 @@ let trace _s x =
 %token <string> ETag
 
 %token <string> Name
+%token <string> Nmtoken
 %token <string> DocTypeName
 %token <string> ElementName
 
@@ -258,8 +256,8 @@ encoding_decl_opt :
   | encoding_decl { Some $1 }
 ;
 
-/* [80] EncodingDecl ::= S 'encoding' Eq ('"' EncName '"' | "'" EncName "'" ) */
-/* EncName ::=  */
+/* [80] EncodingDecl ::= S 'encoding' Eq ('"' EncName '"' | "'" EncName "'") */
+/* EncName ::= SystemLiteral with some constraints. */
 encoding_decl :
   | Encoding Eq SystemLiteral
     { make_enc_name $3 }
@@ -273,11 +271,6 @@ sdd_decl_opt :
 sdd_decl :
   | Standalone Eq SystemLiteral
     { make_sdd_decl $3 }
-;
-
-space_opt :
-  | { None }
-  | Space { Some $1 }
 ;
 
 /* Document/Prolog/doc_type_decl_opt */
@@ -321,10 +314,15 @@ int_subset_outer :
   OpenBracket int_subset CloseBracket { $2 }
 ;
 
-/* [28b] intSubset ::= (markupdecl | DeclSep)*
-   [28a] DeclSep   ::= PEReference | S
-   We compress those two rules into:
-   intSubset ::= (markupdecl | PEReference | S)*
+/*
+  The rules for intSubset is:
+
+  [28b] intSubset ::= (markupdecl | DeclSep)*
+  [28a] DeclSep   ::= PEReference | S
+
+  We compress those two rules into:
+  intSubset ::= (markupdecl | PEReference | S)*
+
 */
 int_subset :
   | { [] }
@@ -334,8 +332,8 @@ int_subset :
 /* Document/Prolog/doc_type_decl_opt/int_subset/insubset_elem */
 int_subset_elem :
   | markup_decl { Markup_decl $1 }
-  | PEReference { Decl_pe_reference $1 }
-/*  | Space { Decl_space $1 } */
+  | PEReference { Pe_reference_decl $1 }
+  | Space { Space_decl $1 }
 ;
 
 /* Document/Prolog/doc_type_decl_opt/int_subset/insubset_elem/markup_decl */
@@ -350,7 +348,8 @@ markup_decl :
 
 /* Document/Prolog/doc_type_decl_opt/int_subset/insubset_elem/markup_decl/element_decl */
 element_decl :
-  ElementName content_spec space_opt { Element_decl ($1, $2) }
+  | ElementName content_spec
+    { Element_decl ($1, $2) }
 ;
 
 /* Document/Prolog/doc_type_decl_opt/int_subset/insubset_elem/markup_decl/element_decl/content_spec */
@@ -385,7 +384,7 @@ cp :
 ;
 
 cp_alternatives1 :
-  Bar cp cp_alternatives { $2 :: $3 }
+  | Bar cp cp_alternatives { $2 :: $3 }
 ;
 cp_alternatives :
   | { [] }
@@ -502,17 +501,18 @@ notation_type :
 
 or_names :
   | { [] }
-  | Bar Name or_names
-    { $2 :: $3 }
+  | Bar Nmtoken or_names
+    { make_xml_name $2 :: $3 }
 ;
 
 /* FIXME: Should be nmtoken instead of Name */
 or_nmtokens :
   | { [] }
-  | Bar Name or_nmtokens
+  | Bar Nmtoken or_nmtokens
     { $2 :: $3 }
 ;
 
+/* [59] Enumeration ::= '(' S? Nmtoken (S? '|' S? Nmtoken)* S? ')' */
 enumeration_type :
   | OpenParen NotationName or_nmtokens CloseParen
     { Enumeration_type ($2, $3) }
@@ -580,7 +580,9 @@ element :
 ;
 
 /* [43] content ::=
-   CharData? ((element | Reference | CDSect | PI | Comment) CharData?)* */
+   CharData?
+   ((element | Reference | CDSect | PI | Comment)
+    CharData?)* */
 content :
   | char_data_opt content_tag_star { Element_content ($1, $2) }
 ;
@@ -618,7 +620,7 @@ content_element :
 misc :
   | Comment { Misc_comment $1 }
   | PI { Misc_pi (make_pi $1) }
-  | Space { Misc_space $1 }
+/*  | Space { Misc_space $1 } */
 ;
 
 misc_star :
