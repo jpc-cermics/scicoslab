@@ -175,21 +175,28 @@ let make_xml_name lexbuf nm =
 
 let tag_of_name = make_xml_name;;
 
+let token_of_ndata_name lexbuf nm = NDataName (make_xml_name lexbuf nm);;
+
 let token_of_name lexbuf nm = Name (make_xml_name lexbuf nm);;
 
 let token_of_pe_reference lexbuf nm = PEReference (make_xml_name lexbuf nm);;
+
+let token_of_pe_decl_name lexbuf nm = PEDeclName (make_xml_name lexbuf nm);;
+let token_of_ge_decl_name lexbuf nm = GEDeclName (make_xml_name lexbuf nm);;
 
 let token_of_doctype_name lexbuf nm = DocTypeName (make_xml_name lexbuf nm);;
 
 let token_of_element_name lexbuf nm = ElementName (make_xml_name lexbuf nm);;
 
-let token_of_notation lexbuf nm = NotationName (make_xml_name lexbuf nm);;
+let token_of_notation_name lexbuf nm = NotationName (make_xml_name lexbuf nm);;
 
-let token_of_etag lexbuf nm = ETag (make_xml_name lexbuf nm);;
+let token_of_etag_name lexbuf nm = ETag (make_xml_name lexbuf nm);;
 
 let make_pi_target = make_xml_name;;
 
 let token_of_pi lexbuf tgt instrs = PI (make_pi_target lexbuf tgt, instrs);;
+
+let token_of_attlist_name lexbuf nm = AttlistName (make_xml_name lexbuf nm);;
 
 let unquote_token s =
   let len = String.length s in
@@ -339,9 +346,9 @@ let space_opt = space ?
 let char =
     white_space_char
   | [ '\033' - '\255' ] (* all characters after space *)
-(* In fact we should use:
-   Any Unicode character, excluding the surrogate
-   blocks, FFFE, and FFFF. *)
+    (* In fact we should use:
+       Any Unicode character, excluding the surrogate
+       blocks, FFFE, and FFFF. *)
 
 (* All characters except '\n' '-' '>' '?' ']' *)
 let char_but_specials =
@@ -355,6 +362,7 @@ let char_but_specials =
 let char_but_gt_dash =
   char_but_specials | [ '?' ']' ]
 
+(* All characters except '-' *)
 let char_but_dash =
   char_but_gt_dash | [ '>' ]
 
@@ -389,9 +397,10 @@ let name_start_char =
   | [ '\248' - '\255' ] (* Any character after '\248' *)
     (* In fact we should use:
        | [#xC0-#xD6] | [#xD8-#xF6] | [#xF8-#x2FF] | [#x370-#x37D]
-       | [#x37F-#x1FFF] | [#x200C-#x200D] | [#x2070-#x218F] | [#x2C00-#x2FEF]
-       | [#x3001-#xD7FF] | [#xF900-#xFDCF] | [#xFDF0-#xFFFD]
-       | [#x10000-#xEFFFF] *)
+       | [#x37F-#x1FFF] | [#x200C-#x200D] | [#x2070-#x218F]
+       | [#x2C00-#x2FEF] | [#x3001-#xD7FF]
+       | [#xF900-#xFDCF] | [#xFDF0-#xFFFD] | [#x10000-#xEFFFF]
+    *)
 
 (* [4a] NameChar ::=
       NameStartChar | "-" | "." | [0-9] | #xB7
@@ -426,6 +435,7 @@ let char_ref =
 (* [68] EntityRef ::= '&' Name ';' *)
 let entity_ref = '&' name ';'
 
+(* #x20 | #xD | #xA | [a-zA-Z0-9] | [-'()+,./:=?;!*#@$_%] *)
 let pubid_char =
     alphanumeric
   | [' ' '\r' '\n'
@@ -433,8 +443,7 @@ let pubid_char =
      '/' ':' '=' '?' ';' '!'
      '*' '#' '@' '$' '_' '%']
 
-(* #x20 | #xD | #xA | [a-zA-Z0-9] | [-'()+,./:=?;!*#@$_%] *)
-
+(* The eq symbol surrounded by optional spaces. *)
 let eq = space_opt '=' space_opt
 
 (* The main entry point of the lexer the token rule. *)
@@ -474,7 +483,26 @@ and token = parse
 
   | '%' (name as nm) ';'
     { token_of_pe_reference lexbuf nm }
+
   | "#PCDATA" { PCDATA }
+  | "#REQUIRED" { REQUIRED }
+  | "#IMPLIED" { IMPLIED }
+  | "#FIXED" { FIXED }
+
+  | "CDATA" { CDATA }
+  | "ID" { ID }
+  | "IDREF" { IDREF }
+  | "IDREFS" { IDREFS }
+  | "ENTITY" { ENTITY }
+  | "ENTITIES" { ENTITIES }
+  | space_opt "NMTOKEN"
+    { update_newlines lexbuf;
+      NMTOKEN }
+  | "NMTOKENS" { NMTOKENS }
+
+  | "NOTATION" space '(' space_opt (name as nm)
+    { update_newlines lexbuf;
+      token_of_notation_name lexbuf nm }
 
   | '(' space_opt
     { update_newlines lexbuf;
@@ -482,6 +510,9 @@ and token = parse
   | ']' space_opt
     { update_newlines lexbuf;
       CloseBracket }
+  | "]]"
+    { update_newlines lexbuf;
+      CloseConditionalSect }
 
   | space "version"
     { update_newlines lexbuf;
@@ -511,6 +542,9 @@ and token = parse
        hence after a CloseParen in case of absent regexp_mod_opt.
        Allowing an optional space after a closing paren would not break
        existing XML code but would be a bit laxist. *)
+  | space "NDATA" space (name as nm)
+    { update_newlines lexbuf;
+      token_of_ndata_name lexbuf nm }
   | space
     { update_newlines lexbuf;
       Space (get_lexeme_with_newlines lexbuf) }
@@ -576,12 +610,21 @@ and in_markup = parse
   | "!DOCTYPE" space (name as nm)
     { update_newlines lexbuf;
       token_of_doctype_name lexbuf nm }
-  | "!ELEMENT" space (name as nm)
+  | "!ELEMENT" space (name as nm) space
     { update_newlines lexbuf;
       token_of_element_name lexbuf nm }
-  | "!NOTATION" space (name as nm)
+  | "!NOTATION" space (name as nm) space
     { update_newlines lexbuf;
-      token_of_notation lexbuf nm }
+      token_of_notation_name lexbuf nm }
+  | "!ATTLIST" space (name as nm)
+    { update_newlines lexbuf;
+      token_of_attlist_name lexbuf nm }
+  | "!ENTITY" space (name as nm) space
+    { update_newlines lexbuf;
+      token_of_ge_decl_name lexbuf nm }
+  | "!ENTITY" space '%' space (name as nm) space
+    { update_newlines lexbuf;
+      token_of_pe_decl_name lexbuf nm }
   | "![CDATA["
     { cdata_start_pos :=
         Some (lexbuf.lex_start_p, lexbuf.lex_curr_p);
@@ -590,6 +633,15 @@ and in_markup = parse
       | Some (start_pos, _) -> lexbuf.lex_start_p <- start_pos
       | _ -> assert false end;
       token_of_cdata (get_cdata_string ()) }
+  | "![" space_opt "INCLUDE" space_opt '['
+    { update_newlines lexbuf;
+      INCLUDE }
+  | "![" space_opt "IGNORE" space_opt '['
+    { update_newlines lexbuf;
+      IGNORE }
+  | "!["
+    { OpenConditionalSect }
+
   | "!--"
     {
       comment_start_pos :=
@@ -616,7 +668,8 @@ and in_markup = parse
     }
   | '/' (name as nm) space_opt
     { update_newlines lexbuf;
-      token_of_etag lexbuf nm }
+      token_of_etag_name lexbuf nm }
+
   | (name as nm)
     (* [40] STag ::= '<' Name (S Attribute)* S? '>' *)
     (* Go on with tag_attributes i.e. (S attribute)* S?
