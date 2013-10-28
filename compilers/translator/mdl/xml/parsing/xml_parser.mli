@@ -53,6 +53,7 @@ type token =
   | EmptyElemTag of (string * (string * string) list)
   | ETag of (string)
   | Name of (string)
+  | Nmtoken of (string)
   | DocTypeName of (string)
   | ElementName of (string)
   | PI of (string * string)

@@ -1,4 +1,4 @@
-(* Beginning of ocamlprintc-3.3+dev4 generated code *)
+(* Beginning of ocamlprintc generated code *)
 
 let print_token ppf = function
   | Xml_parser.Eof -> Format.fprintf ppf "%s" "Eof"
@@ -104,6 +104,9 @@ let print_token ppf = function
   | Xml_parser.Name s ->
     Format.fprintf ppf "@[<1>%s@ " "Name";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Xml_parser.Nmtoken s ->
+    Format.fprintf ppf "@[<1>%s@ " "Nmtoken";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
   | Xml_parser.DocTypeName s ->
     Format.fprintf ppf "@[<1>%s@ " "DocTypeName";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
@@ -117,4 +120,4 @@ let print_token ppf = function
     Format.fprintf ppf "%,@]"
 ;;
 
-(* End of ocamlprintc-3.3+dev4 generated code *)
+(* End of ocamlprintc generated code *)

@@ -1,4 +1,4 @@
-(* Beginning of ocamlprintc-3.3+dev4 generated code *)
+(* Beginning of ocamlprintc generated code *)
 
 let print_xml_name ppf = function | s -> Lib_print.print_quoted_string ppf s
 ;;
@@ -228,11 +228,11 @@ and print_int_subset_elem ppf = function
   | Xml_ast.Markup_decl m ->
     Format.fprintf ppf "@[<1>%s@ " "Markup_decl"; print_markup_decl ppf m;
     Format.fprintf ppf "%,@]"
-  | Xml_ast.Decl_pe_reference x ->
-    Format.fprintf ppf "@[<1>%s@ " "Decl_pe_reference"; print_xml_name ppf x;
+  | Xml_ast.Pe_reference_decl x ->
+    Format.fprintf ppf "@[<1>%s@ " "Pe_reference_decl"; print_xml_name ppf x;
     Format.fprintf ppf "%,@]"
-  | Xml_ast.Decl_space s ->
-    Format.fprintf ppf "@[<1>%s@ " "Decl_space"; print_space ppf s;
+  | Xml_ast.Space_decl s ->
+    Format.fprintf ppf "@[<1>%s@ " "Space_decl"; print_space ppf s;
     Format.fprintf ppf "%,@]"
 
 and print_notation_id ppf = function
@@ -406,4 +406,4 @@ and print_children ppf = function
     Format.fprintf ppf "%,@,)@]"; Format.fprintf ppf "%,@]"
 ;;
 
-(* End of ocamlprintc-3.3+dev4 generated code *)
+(* End of ocamlprintc generated code *)
