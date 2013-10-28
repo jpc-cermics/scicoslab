@@ -170,8 +170,8 @@ let make_xml_name _lexbuf nm =
 ;;
 
 let tag_of_name lexbuf nm =
-(* http://www.w3.org/XML/xml-V10-5e-errata
-   tag name must not begin with "xml:" *)
+  (* http://www.w3.org/XML/xml-V10-5e-errata
+     tag name must not begin with "xml:" *)
   let len = String.length nm in
   match len with
   | 0 -> assert false
@@ -441,13 +441,6 @@ let name_char =
 
 (* [5] Name *)
 let name = name_start_char name_char*
-(* Side condition:
-   no name could start by xml in any case variant
-   (no name may match the regexp
-   (('X'|'x') ('M'|'m') ('L'|'l')) name_in_char*
-   This is check in function
-   make_xml_name
-*)
 
 (* [7] Nmtoken ::= (NameChar)+ *)
 let nm_token = name_char+
