@@ -157,23 +157,34 @@ let token_of_cdata s = CData s;;
 
 let token_of_char_data s = CharData s;;
 
-let not_x c = c <> 'x' && c <> 'X';;
-let not_m c = c <> 'm' && c <> 'M';;
-let not_l c = c <> 'l' && c <> 'L';;
+let not_x c = c <> 'x';;
+let not_m c = c <> 'm';;
+let not_l c = c <> 'l';;
+let not_dash c = c <> '-';;
+let not_double_dots c = c <> ':';;
 
-let make_xml_name lexbuf nm =
+let make_xml_name _lexbuf nm =
+  (* http://www.w3.org/XML/xml-V10-5e-errata
+     name starting with "xml" are allowed *)
+  nm
+;;
+
+let tag_of_name lexbuf nm =
+(* http://www.w3.org/XML/xml-V10-5e-errata
+   tag name must not begin with "xml:" *)
   let len = String.length nm in
   match len with
   | 0 -> assert false
-  | 1 | 2  -> nm
+  | 1 | 2 | 3 -> nm
   | _len ->
     if not_x nm.[0] then nm else
     if not_m nm.[1] then nm else
     if not_l nm.[2] then nm else
+    if not_double_dots nm.[3] then nm else
     raise (Error (Invalid_name nm, lexbuf.lex_start_p, lexbuf.lex_curr_p))
 ;;
 
-let tag_of_name = make_xml_name;;
+let attribute_name_of_name = tag_of_name;;
 
 let token_of_ndata_name lexbuf nm = NDataName (make_xml_name lexbuf nm);;
 
@@ -190,9 +201,26 @@ let token_of_element_name lexbuf nm = ElementName (make_xml_name lexbuf nm);;
 
 let token_of_notation_name lexbuf nm = NotationName (make_xml_name lexbuf nm);;
 
-let token_of_etag_name lexbuf nm = ETag (make_xml_name lexbuf nm);;
+let token_of_etag_name lexbuf nm = ETag (tag_of_name lexbuf nm);;
 
-let make_pi_target = make_xml_name;;
+let make_pi_target lexbuf nm =
+  (* http://www.w3.org/XML/xml-V10-5e-errata
+     PI name must not start with "xml-"
+     and it must not be equal to "xml" *)
+  let len = String.length nm in
+  match len with
+  | 0 -> assert false
+  | 1 | 2 -> nm
+  | 3 ->
+    if nm <> "xml" then nm else
+    assert false (* the lexer has a special rule for "<?xml" *)
+  | _len ->
+    if not_x nm.[0] then nm else
+    if not_m nm.[1] then nm else
+    if not_l nm.[2] then nm else
+    if not_dash nm.[3] then nm else
+    raise (Error (Invalid_name nm, lexbuf.lex_start_p, lexbuf.lex_curr_p))
+;;
 
 let token_of_pi lexbuf tgt instrs = PI (make_pi_target lexbuf tgt, instrs);;
 
@@ -686,8 +714,8 @@ and in_markup = parse
 and tag_attribute = parse
   | (name as nm)
     {
-      let tag = tag_of_name lexbuf nm in
-      tag_attribute_after_name tag lexbuf
+      let attribute_name = attribute_name_of_name lexbuf nm in
+      tag_attribute_after_name attribute_name lexbuf
     }
   | eof
     {
@@ -695,7 +723,7 @@ and tag_attribute = parse
       (*raise (Error (Unterminated "attribute", start_pos, end_pos))*)
     }
 
-and tag_attribute_after_name tag = parse
+and tag_attribute_after_name attribute_name = parse
   | eq ('\'' | '\"' as c)
     {
       update_newlines lexbuf;
@@ -706,7 +734,7 @@ and tag_attribute_after_name tag = parse
       | Some (start_pos, _) -> lexbuf.lex_start_p <- start_pos
       | _ -> assert false end;
       let attr = get_system_literal_string () in
-      tag, attr
+      attribute_name, attr
     }
   | eof
     {
