@@ -620,7 +620,7 @@ content_element :
 misc :
   | Comment { Misc_comment $1 }
   | PI { Misc_pi (make_pi $1) }
-/*  | Space { Misc_space $1 } */
+  | Space { Misc_space $1 }
 ;
 
 misc_star :
