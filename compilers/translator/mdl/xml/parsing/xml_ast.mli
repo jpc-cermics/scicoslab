@@ -49,6 +49,18 @@ and prolog_content =
     xml_doc_type_decl : doc_type_decl option;
   }
 
+and xml_decl =
+  | Xml_decl of xml_decl_content
+
+and xml_decl_content =
+  {
+    version_info : version_number;
+    encoding_decl : encoding_name option;
+    sd_decl : sd_decl option;
+  }
+
+and sd_decl = bool
+
 and element =
   | Empty_element_tag of tag
   | Content_element_tag of tag * element_content
@@ -76,18 +88,6 @@ and tag_child =
   | Child_pi of pi
   | Child_comment of comment
   | Child_reference of xml_name
-
-and xml_decl =
-  | Xml_decl of xml_decl_content
-
-and xml_decl_content =
-  {
-    version_info : version_number;
-    encoding_decl : encoding_name option;
-    sd_decl : sd_decl option;
-  }
-
-and sd_decl = bool
 
 and misc_star = misc list
 and misc =
@@ -127,7 +127,7 @@ and notation_id =
   | Public_id of public_id
 
 and markup_decl =
-  | Element_decl of (xml_name * regexp)
+  | Element_decl of xml_name * regexp
   | Attlist_decl of xml_name * att_def list
   | Entity_decl of entity_decl
   | Notation_decl of xml_name * notation_id
@@ -181,11 +181,11 @@ and regexp =
   | Regexp_empty
   | Regexp_any
   | Regexp_name of xml_name
-  | Regexp_children of children
-  | Regexp_mixed of mixed
+  | Regexp_children of regexp_children
+  | Regexp_mixed of regexp_mixed
   | Regexp_mod of regexp_mod * regexp
 
-and mixed =
+and regexp_mixed =
   | PCData
   | PCData_empty
   | PCData_alternatives of xml_name list
@@ -195,7 +195,7 @@ and regexp_mod =
   | Opt_mod
   | Star_mod
   | Plus_mod
-and children =
+and regexp_children =
   | Regexp_choice of regexp_mod option * regexp * regexp * regexp list
   | Regexp_seq of regexp_mod option * regexp * regexp list
 ;;
