@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE name [
+<!ELEMENT name (tag)*>
+<!ELEMENT tag (child)?>
+<!ELEMENT child (#PCDATA)>
+]>
+<name>
+  <tag>
+    <child>Je m&apos;appelle Clément.</child>
+  </tag>
+  <tag />
+</name>

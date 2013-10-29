@@ -47,7 +47,7 @@ let do_parse = Main_gen.do_phase "parse" treat_parse_file;;
 
 let main_parse ppf = Arguments.main do_parse ppf;;
 
-main_parse Format.std_formatter;;
+main_lex Format.std_formatter;;
 
 (*
  Local Variables:
