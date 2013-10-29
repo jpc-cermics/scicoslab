@@ -57,9 +57,9 @@ let make_att_value_literal s = s;;
 (* FIXME: validity checks. *)
 let make_entity_value_literal s = s;;
 
-let make_tag (tag_name, tag_attributes)=
+let make_tag (tag_name, tag_attributes) =
   let make_attribute (attr_name, attr_val) =
-    let attr_val = make_att_value_literal  attr_val in
+    let attr_val = make_att_value_literal attr_val in
     {
       tag_attribute_name = attr_name;
       tag_attribute_value = attr_val;
@@ -297,7 +297,7 @@ external_id_opt :
 
 external_id :
   | NameSystem SystemLiteral { System $2 }
-  | NamePublic pubid_literal SystemLiteral { Public ($2, $3) }
+  | public_id SystemLiteral { Public ($1, $2) }
 ;
 
 public_id :
@@ -425,7 +425,7 @@ mixed :
     { PCData_empty }
   | OpenParen PCDATA alternative_names1 CloseParenStar
     { PCData_alternatives $3 }
-  | OpenParen PCDATA alternative_pereferences1  CloseParenStar
+  | OpenParen PCDATA alternative_pereferences1 CloseParenStar
     { PCData_alternatives_PEReferences $3 }
   | OpenParen PCDATA CloseParen
     { PCData }
@@ -569,7 +569,7 @@ notation_decl :
 ;
 
 pubid_literal :
-  SystemLiteral { make_pubid_literal $1 }
+  | SystemLiteral { make_pubid_literal $1 }
 ;
 
 /* Document/Element */
@@ -601,7 +601,7 @@ content_tag_star :
   | content_tag_star_element content_tag_star { $1 :: $2 }
 ;
 
-content_tag_star_element:
+content_tag_star_element :
   | content_element char_data_opt
     {
       $1, $2
