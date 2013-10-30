@@ -4,5 +4,6 @@
 *.cmxa
 *.cmo
 *.cma
+*.annot
 .depend
-.annot
+
