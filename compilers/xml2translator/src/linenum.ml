@@ -1,11 +1,11 @@
-# 2 "linenum.mll"
+# 23 "src/linenum.mll"
  
 
 let linenum = ref 0
 let linebeg = ref 0
 
 
-# 9 "linenum.ml"
+# 9 "src/linenum.ml"
 let __ocaml_lex_tables = {
   Lexing.lex_base = 
    "\000\000\254\255\001\000\255\255";
@@ -100,24 +100,24 @@ let rec skip_line lexbuf =
 and __ocaml_lex_skip_line_rec lexbuf __ocaml_lex_state =
   match Lexing.engine __ocaml_lex_tables __ocaml_lex_state lexbuf with
       | 0 ->
-# 11 "linenum.mll"
+# 32 "src/linenum.mll"
       ( incr linenum;
         linebeg := Lexing.lexeme_start lexbuf;
         Lexing.lexeme_end lexbuf )
-# 108 "linenum.ml"
+# 108 "src/linenum.ml"
 
   | 1 ->
-# 15 "linenum.mll"
+# 36 "src/linenum.mll"
       ( incr linenum;
         linebeg := Lexing.lexeme_start lexbuf;
         raise End_of_file )
-# 115 "linenum.ml"
+# 115 "src/linenum.ml"
 
   | __ocaml_lex_state -> lexbuf.Lexing.refill_buff lexbuf; __ocaml_lex_skip_line_rec lexbuf __ocaml_lex_state
 
 ;;
 
-# 19 "linenum.mll"
+# 40 "src/linenum.mll"
  
 
 let for_position file loc =
@@ -133,4 +133,4 @@ let for_position file loc =
   (!linenum - 1, !linebeg)
 
 
-# 137 "linenum.ml"
+# 137 "src/linenum.ml"

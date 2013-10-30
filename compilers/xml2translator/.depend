@@ -1,20 +1,24 @@
-xMLTree.cmo: xMLTree.cmi
-xMLTree.cmx: xMLTree.cmi
-linenum.cmo:
-linenum.cmx:
-stringParser.cmo: stringParser.cmi
-stringParser.cmx: stringParser.cmi
-stringLexer.cmo: stringParser.cmi
-stringLexer.cmx: stringParser.cmx
-xMLParser.cmo: xMLTree.cmi xMLParser.cmi
-xMLParser.cmx: xMLTree.cmx xMLParser.cmi
-xMLLexer.cmo: xMLParser.cmi
-xMLLexer.cmx: xMLParser.cmx
-modelicaCodeGenerator.cmo: xMLTree.cmi stringParser.cmi stringLexer.cmo \
-    modelicaCodeGenerator.cmi
-modelicaCodeGenerator.cmx: xMLTree.cmx stringParser.cmx stringLexer.cmx \
-    modelicaCodeGenerator.cmi
-xML2Modelica.cmo: xMLParser.cmi xMLLexer.cmo modelicaCodeGenerator.cmi \
-    linenum.cmo
-xML2Modelica.cmx: xMLParser.cmx xMLLexer.cmx modelicaCodeGenerator.cmx \
-    linenum.cmx
+./src/modelicaCodeGenerator.cmi: ./src/xMLTree.cmi
+./src/stringParser.cmi:
+./src/xMLParser.cmi: ./src/xMLTree.cmi
+./src/xMLTree.cmi:
+./src/linenum.cmo:
+./src/linenum.cmx:
+./src/stringLexer.cmo: ./src/stringParser.cmi
+./src/stringLexer.cmx: ./src/stringParser.cmx
+./src/stringParser.cmo: ./src/stringParser.cmi
+./src/stringParser.cmx: ./src/stringParser.cmi
+./src/modelicaCodeGenerator.cmo: ./src/xMLTree.cmi ./src/stringParser.cmi \
+    ./src/stringLexer.cmo ./src/modelicaCodeGenerator.cmi
+./src/modelicaCodeGenerator.cmx: ./src/xMLTree.cmx ./src/stringParser.cmx \
+    ./src/stringLexer.cmx ./src/modelicaCodeGenerator.cmi
+./src/xMLLexer.cmo: ./src/xMLParser.cmi
+./src/xMLLexer.cmx: ./src/xMLParser.cmx
+./src/xMLParser.cmo: ./src/xMLTree.cmi ./src/xMLParser.cmi
+./src/xMLParser.cmx: ./src/xMLTree.cmx ./src/xMLParser.cmi
+./src/xMLTree.cmo: ./src/xMLTree.cmi
+./src/xMLTree.cmx: ./src/xMLTree.cmi
+./src/xML2Modelica.cmo: ./src/xMLParser.cmi ./src/xMLLexer.cmo \
+    ./src/modelicaCodeGenerator.cmi ./src/linenum.cmo
+./src/xML2Modelica.cmx: ./src/xMLParser.cmx ./src/xMLLexer.cmx \
+    ./src/modelicaCodeGenerator.cmx ./src/linenum.cmx
