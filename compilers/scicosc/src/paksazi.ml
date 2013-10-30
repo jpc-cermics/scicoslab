@@ -44,12 +44,12 @@ let rec read_data ib data =
     try
       bscanf ib " %d %d %d %d %s "
         (fun a b c d s ->
-         let vec = Array.init a (fun i -> bscanf ib " %d " (fun x -> x)) in
+         let vec = Array.init a (fun _i -> bscanf ib " %d " (fun x -> x)) in
          { typ = s; insz = a; outsz = b; clkinsz = c; clkoutsz = d;
            depu_ = vec; } ::
          read_blk ib blk)
     with
-    | Scanf.Scan_failure ib -> List.rev blk in
+    | Scanf.Scan_failure _ib -> List.rev blk in
   let rec read_conn ib conn =
     try
       bscanf ib " %d %d %d %d "
@@ -57,7 +57,7 @@ let rec read_data ib data =
          [| a; b; c; d; |] ::
          read_conn ib conn)
     with
-    | Scanf.Scan_failure ib -> List.rev conn in
+    | Scanf.Scan_failure _ib -> List.rev conn in
 
   bscanf ib " %s " (function
   | "BLOCKS" -> data.blks <- read_blk ib []; read_data ib data
@@ -162,7 +162,7 @@ let is_0activated clkconnect i =
     | [] -> false
     | x :: l ->
       (match x with
-       | [| a; b; c; d; |] when d = 0 && c = i -> true
+       | [| _a; _b; c; d; |] when d = 0 && c = i -> true
        | _ -> f l) in
    f clkconnect
 ;;
@@ -170,7 +170,7 @@ let is_0activated clkconnect i =
 let create_clkinports b clkconnect i =
   match b.clkinsz with
   | 0 when not (is_0activated clkconnect i) ->
-    Array.init (b.insz + 1) (fun x -> SetOrderedports.empty)
+    Array.init (b.insz + 1) (fun _x -> SetOrderedports.empty)
   | _ ->
     Array.of_list (List.rev (create_inports b.clkinsz clkconnect i))
 ;;
@@ -340,7 +340,7 @@ let comp_iord blklst =
 
 let rec pak_ersi blklst =
   let finished = ref true in
-  let f blk block =
+  let f _blk block =
     if block.inher then (
     for i = 1 to Array.length block.reg_ins - 1 do
       let all_act_ports =
@@ -454,7 +454,7 @@ let print_blockinfo blklst block =
 
 let print_blocks_info blklst filename =
   let oc = open_out filename in
-  let g blknum blk l = print_blockinfo blklst blknum ^ "\n" ^ l in
+  let g blknum _blk l = print_blockinfo blklst blknum ^ "\n" ^ l in
   fprintf oc "%s" (Hashtbl.fold g blklst "");
   close_out oc
 ;;
@@ -514,7 +514,7 @@ let get_event_activates block =
   prtset_to_blkset (get_event_activates_ports block)
 ;;
 
-let block_initialise blklst blocknum block =
+let block_initialise blklst _blocknum block =
   let depend_on =
     let union = ref SetOrderedblocks.empty in
     for i = 1 to Array.length block.reg_ins - 1 do
@@ -643,7 +643,7 @@ let duplicate bl blklst port =
   let empty_ports _ = SetOrderedports.empty in
   let get_newblock_num blklst =
     let m = ref (-1) in
-    Hashtbl.iter (fun bnum block -> if bnum > !m then m := bnum) blklst;
+    Hashtbl.iter (fun bnum _block -> if bnum > !m then m := bnum) blklst;
     !m + 1 in
   let newblk = get_newblock_num blklst in
   let rec newblock = {
@@ -689,7 +689,7 @@ let new_duplicate bl blklst ports =
   let empty_ports _ = SetOrderedports.empty in
   let get_newblock_num blklst =
     let m = ref (-1) in
-    Hashtbl.iter (fun bnum block -> if bnum > !m then m:=bnum) blklst;
+    Hashtbl.iter (fun bnum _block -> if bnum > !m then m:=bnum) blklst;
     !m + 1 in
   let newblk = get_newblock_num blklst in
   let rec newblock = {
@@ -817,7 +817,7 @@ let ordonnance blklst port level =
 let rec update_todo blklst ordclki todo' =
   match ordclki with
   | [] -> todo'
-  | { blk = blk; prt = nevprt; } :: ll ->
+  | { blk = blk; prt = _nevprt; } :: ll ->
     let blocki = Hashtbl.find blklst blk in
     if blocki.block_typ = "l" then
       update_todo blklst ll
@@ -994,12 +994,12 @@ let paksazi blklst =
     (fun i -> (Hashtbl.find blklst i).continuous <- true)
     ext_cord_blk;
   Hashtbl.iter
-    (fun i b -> if not b.continuous then (b.typx <- false; b.typz <- false))
+    (fun _i b -> if not b.continuous then (b.typx <- false; b.typz <- false))
     blklst;
   ordclk
 ;;
 
-let is_critical blklst critev porti ordclki =
+let is_critical blklst _critev _porti ordclki =
   let rec f ordclki =
     match ordclki with
     | [] -> false
@@ -1015,7 +1015,7 @@ let get_critev blklst ordclk =
   List.iter
     (fun x -> (Hashtbl.find blklst x.blk).critical <- true)
     (Hashtbl.find ordclk { blk = (-3); prt = 1; });
-  let depend_on_block i block set =
+  let depend_on_block _i block set =
     if block.critical then (
       let union = ref SetOrderedblocks.empty in
       for i = 1 to Array.length block.reg_ins - 1 do
@@ -1065,7 +1065,7 @@ let print_typz blklst =
 let print_duplicate blklst =
   sprintf "\n Duplicate blocks: \n" ^
   Hashtbl.fold
-    (fun i b a ->
+    (fun _i b a ->
      if b.number > 0 then
        a ^ " " ^ sprintf " %d .. %d\n" b.number b.orig_number else a)
     blklst " "
@@ -1133,7 +1133,7 @@ let sci_print_typz blklst =
 let sci_print_duplicate blklst =
   let txt = sprintf "\n dup=[" ^
   Hashtbl.fold
-    (fun i b a ->
+    (fun _i b a ->
      if b.number > 0
      then a ^ " " ^ sprintf "\n %d,%d" b.number b.orig_number
      else a)
