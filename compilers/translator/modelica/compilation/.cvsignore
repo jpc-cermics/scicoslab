@@ -4,3 +4,4 @@
 *.cmo
 *.cma
 .depend
+.annot
