@@ -26,12 +26,22 @@ CONFIG_DIR=$(MAIN_DIR)/config
 DERIVE_DIR=$(MAIN_DIR)/derive
 BASICS_DIR=$(MAIN_DIR)/basics
 CONFIGURATION_DIR=$(MAIN_DIR)/configuration
-PARSING_DIR=$(MAIN_DIR)/parsing
+
+MDL_DIR=$(MAIN_DIR)
+MDL_PARSING_DIR=$(MDL_DIR)/parsing
+
+XML_DIR=$(MAIN_DIR)/xml
+XML_PARSING_DIR=$(XML_DIR)/parsing
+
 DAST_DIR=$(MAIN_DIR)/dast
 INHERITANCE_DIR=$(MAIN_DIR)/inheritance
 SPLIT_DIR=$(MAIN_DIR)/split
 EMBEDDED_DIR=$(MAIN_DIR)/embedded
+
 MATLAB_DIR=$(MAIN_DIR)/matlab
+MATLAB_PARSING_DIR=$(MATLAB_DIR)/parsing
+MATLAB_TRANSLATING_DIR=$(MATLAB_DIR)/translating
+
 TRANSLATION_DIR=$(MAIN_DIR)/translation
 GENR_BLOCK_DIR=$(MAIN_DIR)/genr_block
 COMPILER_DIR=$(MAIN_DIR)/compiler
@@ -41,9 +51,10 @@ MDL_SUB_DIRS=\
  -I $(DERIVE_DIR)\
  -I $(BASICS_DIR)\
  -I $(CONFIGURATION_DIR)\
- -I $(MATLAB_DIR)/parsing\
- -I $(MATLAB_DIR)/translating\
- -I $(PARSING_DIR)\
+ -I $(MATLAB_PARSING_DIR)\
+ -I $(MATLAB_TRANSLATING_DIR)\
+ -I $(MDL_PARSING_DIR)\
+ -I $(XML_PARSING_DIR)\
  -I $(DAST_DIR)\
  -I $(INHERITANCE_DIR)\
  -I $(SPLIT_DIR)\
@@ -57,9 +68,10 @@ MDL_CAML_INCLUDES=\
  -I $(DERIVE_DIR) \
  -I $(BASICS_DIR)\
  -I $(CONFIGURATION_DIR)\
- -I $(MATLAB_DIR)/parsing\
- -I $(MATLAB_DIR)/translating\
- -I $(PARSING_DIR)\
+ -I $(MATLAB_PARSING_DIR)\
+ -I $(MATLAB_TRANSLATING_DIR)\
+ -I $(MDL_PARSING_DIR)\
+ -I $(XML_PARSING_DIR)\
  -I $(DAST_DIR)\
  -I $(INHERITANCE_DIR)\
  -I $(SPLIT_DIR)\
@@ -91,6 +103,7 @@ BASICS_BYT_OBJS=\
  $(BASICS_DIR)/hash_table.cmo\
  $(BASICS_DIR)/hash_table_print.cmo\
  $(BASICS_DIR)/ulist1.cmo\
+ $(BASICS_DIR)/ulist1_print.cmo\
  $(BASICS_DIR)/umarshal.cmo\
  $(BASICS_DIR)/binding_print.cmo\
  $(BASICS_DIR)/mdl_basics_print.cmo\
@@ -106,11 +119,15 @@ BASICS_CAML_FILES=\
  $(BASICS_BYT_OBJS:.cmo=.ml)\
 
 BASICS_CAML_GENERATED_FILES=\
+ $(BASICS_DIR)/ulist1_print.ml\
  $(BASICS_DIR)/path_print.ml\
  $(BASICS_DIR)/ident_print.ml\
  $(BASICS_DIR)/name_print.ml\
  $(BASICS_DIR)/binding_print.ml\
  $(BASICS_DIR)/mdl_basics_print.ml\
+
+$(BASICS_DIR)/ulist1_print.ml: $(BASICS_DIR)/ulist1.mli
+	$(CAML_GEN) $(BASICS_DIR)/ulist1.mli
 
 $(BASICS_DIR)/path_print.ml: $(BASICS_DIR)/path.mli
 	$(CAML_GEN) $(BASICS_DIR)/path.mli
@@ -153,60 +170,112 @@ $(CONFIGURATION_DIR)/mdl_configuration_print.ml:\
  $(CONFIGURATION_DIR)/mdl_configuration.mli
 	$(CAML_GEN) $(CONFIGURATION_DIR)/mdl_configuration.mli
 
-# Directory parsing
+# Directory mdl parsing
 
-LEX_BYT_OBJS=\
- $(PARSING_DIR)/location.cmo\
- $(PARSING_DIR)/mdl_block_types_print.cmo\
- $(PARSING_DIR)/mdl_lexer.cmo\
- $(PARSING_DIR)/mdl_parse_error.cmo\
- $(PARSING_DIR)/mdl_lex_print.cmo\
- $(PARSING_DIR)/mdl_to_tokens.cmo\
+MDL_LEX_BYT_OBJS=\
+ $(MDL_PARSING_DIR)/location.cmo\
+ $(MDL_PARSING_DIR)/mdl_block_types_print.cmo\
+ $(MDL_PARSING_DIR)/mdl_lexer.cmo\
+ $(MDL_PARSING_DIR)/mdl_parse_error.cmo\
+ $(MDL_PARSING_DIR)/mdl_lex_print.cmo\
+ $(MDL_PARSING_DIR)/mdl_to_tokens.cmo\
 
-LEX_CAML_FILES=\
- $(PARSING_DIR)/location.mli\
- $(PARSING_DIR)/mdl_to_tokens.mli\
- $(LEX_BYT_OBJS:.cmo=.ml)\
+MDL_LEX_CAML_FILES=\
+ $(MDL_PARSING_DIR)/location.mli\
+ $(MDL_PARSING_DIR)/mdl_to_tokens.mli\
+ $(MDL_LEX_BYT_OBJS:.cmo=.ml)\
 
-LEX_CAML_GENERATED_FILES=\
- $(PARSING_DIR)/mdl_lexer.ml\
+MDL_LEX_CAML_GENERATED_FILES=\
+ $(MDL_PARSING_DIR)/mdl_lexer.ml\
 
-PARSE_BYT_OBJS=\
- $(PARSING_DIR)/location_print.cmo\
- $(PARSING_DIR)/mdl_ast_print.cmo\
- $(PARSING_DIR)/mdl_ast_functions.cmo\
- $(PARSING_DIR)/mdl_parser.cmo\
- $(PARSING_DIR)/mdl_to_ast.cmo\
- $(PARSING_DIR)/main_gen.cmo\
+MDL_PARSE_BYT_OBJS=\
+ $(MDL_PARSING_DIR)/location_print.cmo\
+ $(MDL_PARSING_DIR)/mdl_ast_print.cmo\
+ $(MDL_PARSING_DIR)/mdl_ast_functions.cmo\
+ $(MDL_PARSING_DIR)/mdl_parser.cmo\
+ $(MDL_PARSING_DIR)/mdl_to_ast.cmo\
+ $(MDL_PARSING_DIR)/main_gen.cmo\
 
-PARSE_CAML_FILES=\
- $(PARSING_DIR)/location_print.mli\
- $(PARSING_DIR)/mdl_ast.mli\
- $(PARSING_DIR)/mdl_ast_functions.mli\
- $(PARSING_DIR)/mdl_parser.mli\
- $(PARSING_DIR)/mdl_to_ast.mli\
- $(PARSING_DIR)/main_gen.mli\
- $(PARSE_BYT_OBJS:.cmo=.ml)\
+MDL_PARSE_CAML_FILES=\
+ $(MDL_PARSING_DIR)/location_print.mli\
+ $(MDL_PARSING_DIR)/mdl_ast.mli\
+ $(MDL_PARSING_DIR)/mdl_ast_functions.mli\
+ $(MDL_PARSING_DIR)/mdl_parser.mli\
+ $(MDL_PARSING_DIR)/mdl_to_ast.mli\
+ $(MDL_PARSING_DIR)/main_gen.mli\
+ $(MDL_PARSE_BYT_OBJS:.cmo=.ml)\
 
-PARSE_CAML_GENERATED_FILES=\
- $(PARSING_DIR)/mdl_ast_print.ml\
- $(PARSING_DIR)/mdl_parser.mli\
- $(PARSING_DIR)/mdl_parser.ml\
+MDL_PARSE_CAML_GENERATED_FILES=\
+ $(MDL_PARSING_DIR)/mdl_ast_print.ml\
+ $(MDL_PARSING_DIR)/mdl_parser.mli\
+ $(MDL_PARSING_DIR)/mdl_parser.ml\
 
-$(PARSING_DIR)/mdl_ast_print.ml: $(PARSING_DIR)/mdl_ast.mli
-	$(CAML_GEN) $(PARSING_DIR)/mdl_ast.mli
+$(MDL_PARSING_DIR)/mdl_ast_print.ml: $(MDL_PARSING_DIR)/mdl_ast.mli
+	$(CAML_GEN) $(MDL_PARSING_DIR)/mdl_ast.mli
 
-PARSING_BYT_OBJS=\
- $(LEX_BYT_OBJS)\
- $(PARSE_BYT_OBJS)\
+MDL_PARSING_BYT_OBJS=\
+ $(MDL_LEX_BYT_OBJS)\
+ $(MDL_PARSE_BYT_OBJS)\
 
-PARSING_CAML_FILES=\
- $(LEX_CAML_FILES)\
- $(PARSE_CAML_FILES)\
+MDL_PARSING_CAML_FILES=\
+ $(MDL_LEX_CAML_FILES)\
+ $(MDL_PARSE_CAML_FILES)\
 
-PARSING_CAML_GENERATED_FILES=\
+MDL_PARSING_CAML_GENERATED_FILES=\
  $(LEX_CAML_GENERATED_FILES)\
- $(PARSE_CAML_GENERATED_FILES)\
+ $(MDL_PARSE_CAML_GENERATED_FILES)\
+
+# Directory XML/parsing
+
+XML_LEX_BYT_OBJS=\
+ $(XML_PARSING_DIR)/xml_lexer.cmo\
+ $(XML_PARSING_DIR)/xml_parser_print.cmo\
+
+# $(XML_PARSING_DIR)/xml_parse_error.cmo\
+# $(XML_PARSING_DIR)/xml_to_tokens.cmo\
+
+XML_LEX_CAML_FILES=\
+  $(XML_LEX_BYT_OBJS:.cmo=.ml)\
+
+# $(XML_PARSING_DIR)/xml_to_tokens.mli\
+
+XML_LEX_CAML_GENERATED_FILES=\
+ $(XML_PARSING_DIR)/xml_lexer.ml\
+ $(XML_PARSING_DIR)/xml_parser_print.ml\
+
+$(XML_PARSING_DIR)/xml_parser_print.ml: $(XML_PARSING_DIR)/xml_parser.mli
+	$(CAML_GEN) $(XML_PARSING_DIR)/xml_parser.mli
+
+XML_PARSE_BYT_OBJS=\
+ $(XML_PARSING_DIR)/xml_ast_print.cmo\
+ $(XML_PARSING_DIR)/xml_parser.cmo\
+
+# $(XML_PARSING_DIR)/xml_to_ast.cmo\
+
+XML_PARSE_CAML_FILES=\
+ $(XML_PARSING_DIR)/xml_ast.mli\
+ $(XML_PARSING_DIR)/xml_parser.mli\
+ $(XML_PARSE_BYT_OBJS:.cmo=.ml)\
+
+XML_PARSE_CAML_GENERATED_FILES=\
+ $(XML_PARSING_DIR)/xml_ast_print.ml\
+ $(XML_PARSING_DIR)/xml_parser.mli\
+ $(XML_PARSING_DIR)/xml_parser.ml\
+
+$(XML_PARSING_DIR)/xml_ast_print.ml: $(XML_PARSING_DIR)/xml_ast.mli
+	$(CAML_GEN) $(XML_PARSING_DIR)/xml_ast.mli
+
+XML_PARSING_BYT_OBJS=\
+ $(XML_LEX_BYT_OBJS)\
+ $(XML_PARSE_BYT_OBJS)\
+
+XML_PARSING_CAML_FILES=\
+ $(XML_LEX_CAML_FILES)\
+ $(XML_PARSE_CAML_FILES)\
+
+XML_PARSING_CAML_GENERATED_FILES=\
+ $(XML_LEX_CAML_GENERATED_FILES)\
+ $(XML_PARSE_CAML_GENERATED_FILES)\
 
 # Directory dast
 
@@ -317,82 +386,82 @@ EMBEDDED_CAML_GENERATED_FILES=\
 # Directory matlab
 
 MATLAB_LEX_BYT_OBJS=\
- $(MATLAB_DIR)/parsing/mtlb_location.cmo\
- $(MATLAB_DIR)/parsing/mtlb_lexer.cmo\
+ $(MATLAB_PARSING_DIR)/mtlb_location.cmo\
+ $(MATLAB_PARSING_DIR)/mtlb_lexer.cmo\
 
 MATLAB_LEX_CAML_FILES=\
- $(MATLAB_DIR)/parsing/mtlb_location.mli\
+ $(MATLAB_PARSING_DIR)/mtlb_location.mli\
  $(MATLAB_LEX_BYT_OBJS:.cmo=.ml)\
 
 MATLAB_LEX_CAML_GENERATED_FILES=\
- $(MATLAB_DIR)/parsing/mtlb_lexer.ml\
+ $(MATLAB_PARSING_DIR)/mtlb_lexer.ml\
 
 MATLAB_PARSE_BYT_OBJS=\
- $(MATLAB_DIR)/parsing/ast_node_utils.cmo\
- $(MATLAB_DIR)/parsing/mtlb_syntaxerr.cmo\
- $(MATLAB_DIR)/parsing/mtlb_ppf.cmo\
- $(MATLAB_DIR)/parsing/mtlb_ast_funs.cmo\
- $(MATLAB_DIR)/parsing/mtlb_ast_to_source.cmo\
- $(MATLAB_DIR)/parsing/lexing_print.cmo\
- $(MATLAB_DIR)/parsing/mtlb_location_print.cmo\
- $(MATLAB_DIR)/parsing/ast_node_print.cmo\
- $(MATLAB_DIR)/parsing/mtlb_ast_print.cmo\
- $(MATLAB_DIR)/parsing/mtlb_parser.cmo\
- $(MATLAB_DIR)/parsing/mtlb_to_ast.cmo\
+ $(MATLAB_PARSING_DIR)/ast_node_utils.cmo\
+ $(MATLAB_PARSING_DIR)/mtlb_syntaxerr.cmo\
+ $(MATLAB_PARSING_DIR)/mtlb_ppf.cmo\
+ $(MATLAB_PARSING_DIR)/mtlb_ast_funs.cmo\
+ $(MATLAB_PARSING_DIR)/mtlb_ast_to_source.cmo\
+ $(MATLAB_PARSING_DIR)/lexing_print.cmo\
+ $(MATLAB_PARSING_DIR)/mtlb_location_print.cmo\
+ $(MATLAB_PARSING_DIR)/ast_node_print.cmo\
+ $(MATLAB_PARSING_DIR)/mtlb_ast_print.cmo\
+ $(MATLAB_PARSING_DIR)/mtlb_parser.cmo\
+ $(MATLAB_PARSING_DIR)/mtlb_to_ast.cmo\
 
 MATLAB_PARSE_CAML_FILES=\
- $(MATLAB_DIR)/parsing/ast_node.mli\
- $(MATLAB_DIR)/parsing/ast_node_utils.mli\
- $(MATLAB_DIR)/parsing/mtlb_ast.mli\
- $(MATLAB_DIR)/parsing/mtlb_ppf.mli\
- $(MATLAB_DIR)/parsing/mtlb_ast_to_source.mli\
- $(MATLAB_DIR)/parsing/mtlb_syntaxerr.mli\
- $(MATLAB_DIR)/parsing/mtlb_parser.mli\
- $(MATLAB_DIR)/parsing/mtlb_to_ast.mli\
+ $(MATLAB_PARSING_DIR)/ast_node.mli\
+ $(MATLAB_PARSING_DIR)/ast_node_utils.mli\
+ $(MATLAB_PARSING_DIR)/mtlb_ast.mli\
+ $(MATLAB_PARSING_DIR)/mtlb_ppf.mli\
+ $(MATLAB_PARSING_DIR)/mtlb_ast_to_source.mli\
+ $(MATLAB_PARSING_DIR)/mtlb_syntaxerr.mli\
+ $(MATLAB_PARSING_DIR)/mtlb_parser.mli\
+ $(MATLAB_PARSING_DIR)/mtlb_to_ast.mli\
  $(MATLAB_PARSE_BYT_OBJS:.cmo=.ml)\
 
 MATLAB_PARSE_CAML_GENERATED_FILES=\
- $(MATLAB_DIR)/parsing/mtlb_location_print.ml\
- $(MATLAB_DIR)/parsing/ast_node_print.ml\
- $(MATLAB_DIR)/parsing/mtlb_ast_print.ml\
- $(MATLAB_DIR)/parsing/mtlb_parser.mli\
- $(MATLAB_DIR)/parsing/mtlb_parser.ml\
+ $(MATLAB_PARSING_DIR)/mtlb_location_print.ml\
+ $(MATLAB_PARSING_DIR)/ast_node_print.ml\
+ $(MATLAB_PARSING_DIR)/mtlb_ast_print.ml\
+ $(MATLAB_PARSING_DIR)/mtlb_parser.mli\
+ $(MATLAB_PARSING_DIR)/mtlb_parser.ml\
 
-$(MATLAB_DIR)/parsing/mtlb_location_print.ml:\
-  $(MATLAB_DIR)/parsing/mtlb_location.mli
-	$(CAML_GEN) $(MATLAB_DIR)/parsing/mtlb_location.mli
+$(MATLAB_PARSING_DIR)/mtlb_location_print.ml:\
+  $(MATLAB_PARSING_DIR)/mtlb_location.mli
+	$(CAML_GEN) $(MATLAB_PARSING_DIR)/mtlb_location.mli
 
-$(MATLAB_DIR)/parsing/ast_node_print.ml: $(MATLAB_DIR)/parsing/ast_node.mli
-	$(CAML_GEN) $(MATLAB_DIR)/parsing/ast_node.mli
+$(MATLAB_PARSING_DIR)/ast_node_print.ml: $(MATLAB_PARSING_DIR)/ast_node.mli
+	$(CAML_GEN) $(MATLAB_PARSING_DIR)/ast_node.mli
 
-$(MATLAB_DIR)/parsing/mtlb_ast_print.ml: $(MATLAB_DIR)/parsing/mtlb_ast.mli
-	$(CAML_GEN) $(MATLAB_DIR)/parsing/mtlb_ast.mli
+$(MATLAB_PARSING_DIR)/mtlb_ast_print.ml: $(MATLAB_PARSING_DIR)/mtlb_ast.mli
+	$(CAML_GEN) $(MATLAB_PARSING_DIR)/mtlb_ast.mli
 
 MATLAB_TRANSLATING_BYT_OBJS=\
- $(MATLAB_DIR)/translating/m_transl_to_nsp.cmo\
- $(MATLAB_DIR)/translating/m_transl_to_scicoslab.cmo\
- $(MATLAB_DIR)/translating/m_transl_to_octave.cmo\
- $(MATLAB_DIR)/translating/m_transl_to_matlab.cmo\
- $(MATLAB_DIR)/translating/m_transl_to_hypermath.cmo\
- $(MATLAB_DIR)/translating/m_to_nsp.cmo\
- $(MATLAB_DIR)/translating/m_to_scicoslab.cmo\
- $(MATLAB_DIR)/translating/m_to_octave.cmo\
- $(MATLAB_DIR)/translating/m_to_matlab.cmo\
- $(MATLAB_DIR)/translating/m_to_hypermath.cmo\
- $(MATLAB_DIR)/translating/m_to_target.cmo\
+ $(MATLAB_TRANSLATING_DIR)/m_transl_to_nsp.cmo\
+ $(MATLAB_TRANSLATING_DIR)/m_transl_to_scicoslab.cmo\
+ $(MATLAB_TRANSLATING_DIR)/m_transl_to_octave.cmo\
+ $(MATLAB_TRANSLATING_DIR)/m_transl_to_matlab.cmo\
+ $(MATLAB_TRANSLATING_DIR)/m_transl_to_hypermath.cmo\
+ $(MATLAB_TRANSLATING_DIR)/m_to_nsp.cmo\
+ $(MATLAB_TRANSLATING_DIR)/m_to_scicoslab.cmo\
+ $(MATLAB_TRANSLATING_DIR)/m_to_octave.cmo\
+ $(MATLAB_TRANSLATING_DIR)/m_to_matlab.cmo\
+ $(MATLAB_TRANSLATING_DIR)/m_to_hypermath.cmo\
+ $(MATLAB_TRANSLATING_DIR)/m_to_target.cmo\
 
 MATLAB_TRANSLATING_CAML_FILES=\
- $(MATLAB_DIR)/translating/m_transl_to_nsp.mli\
- $(MATLAB_DIR)/translating/m_transl_to_scicoslab.mli\
- $(MATLAB_DIR)/translating/m_transl_to_octave.mli\
- $(MATLAB_DIR)/translating/m_transl_to_matlab.mli\
- $(MATLAB_DIR)/translating/m_transl_to_hypermath.mli\
- $(MATLAB_DIR)/translating/m_to_nsp.mli\
- $(MATLAB_DIR)/translating/m_to_scicoslab.mli\
- $(MATLAB_DIR)/translating/m_to_octave.mli\
- $(MATLAB_DIR)/translating/m_to_matlab.mli\
- $(MATLAB_DIR)/translating/m_to_hypermath.mli\
- $(MATLAB_DIR)/translating/m_to_target.mli\
+ $(MATLAB_TRANSLATING_DIR)/m_transl_to_nsp.mli\
+ $(MATLAB_TRANSLATING_DIR)/m_transl_to_scicoslab.mli\
+ $(MATLAB_TRANSLATING_DIR)/m_transl_to_octave.mli\
+ $(MATLAB_TRANSLATING_DIR)/m_transl_to_matlab.mli\
+ $(MATLAB_TRANSLATING_DIR)/m_transl_to_hypermath.mli\
+ $(MATLAB_TRANSLATING_DIR)/m_to_nsp.mli\
+ $(MATLAB_TRANSLATING_DIR)/m_to_scicoslab.mli\
+ $(MATLAB_TRANSLATING_DIR)/m_to_octave.mli\
+ $(MATLAB_TRANSLATING_DIR)/m_to_matlab.mli\
+ $(MATLAB_TRANSLATING_DIR)/m_to_hypermath.mli\
+ $(MATLAB_TRANSLATING_DIR)/m_to_target.mli\
  $(MATLAB_TRANSLATING_BYT_OBJS:.cmo=.ml)\
 
 MATLAB_TRANSLATING_CAML_GENERATED_FILES=\
@@ -534,7 +603,8 @@ MDL_BYT_OBJS=\
  $(BASICS_BYT_OBJS)\
  $(CONFIGURATION_BYT_OBJS)\
  $(MATLAB_BYT_OBJS)\
- $(PARSING_BYT_OBJS)\
+ $(MDL_PARSING_BYT_OBJS)\
+ $(XML_PARSING_BYT_OBJS)\
  $(DAST_BYT_OBJS)\
  $(INHERITANCE_BYT_OBJS)\
  $(SPLIT_BYT_OBJS)\
@@ -549,7 +619,8 @@ MDL_CAML_FILES=\
  $(BASICS_CAML_FILES)\
  $(CONFIGURATION_CAML_FILES)\
  $(MATLAB_CAML_FILES)\
- $(PARSING_CAML_FILES)\
+ $(MDL_PARSING_CAML_FILES)\
+ $(XML_PARSING_CAML_FILES)\
  $(DAST_CAML_FILES)\
  $(INHERITANCE_CAML_FILES)\
  $(SPLIT_CAML_FILES)\
@@ -564,7 +635,8 @@ MDL_CAML_GENERATED_FILES=\
  $(BASICS_CAML_GENERATED_FILES)\
  $(CONFIGURATION_CAML_GENERATED_FILES)\
  $(MATLAB_CAML_GENERATED_FILES)\
- $(PARSING_CAML_GENERATED_FILES)\
+ $(MDL_PARSING_CAML_GENERATED_FILES)\
+ $(XML_PARSING_CAML_GENERATED_FILES)\
  $(DAST_CAML_GENERATED_FILES)\
  $(INHERITANCE_CAML_GENERATED_FILES)\
  $(SPLIT_CAML_GENERATED_FILES)\
@@ -578,7 +650,8 @@ MDL_FILES_TO_BANNERIZE=\
  $(DERIVE_CAML_FILES)\
  $(BASICS_CAML_FILES)\
  $(CONFIGURATION_CAML_FILES)\
- $(PARSING_CAML_FILES)\
+ $(MDL_PARSING_CAML_FILES)\
+ $(XML_PARSING_CAML_FILES)\
  $(DAST_CAML_FILES)\
  $(INHERITANCE_CAML_FILES)\
  $(SPLIT_CAML_FILES)\
