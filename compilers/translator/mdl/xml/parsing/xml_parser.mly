@@ -67,16 +67,18 @@ let make_content_element_tag tag children etag =
     Content_element_tag (tag, children)
 ;;
 
+(*
 let check_is_empty_CharData s =
   let ls = String.length s in
   let rec loop i =
-    if i >= ls then true else
-      let c = s.[i] in
-      (c = ' ' || c = '\t' || c = '\r' || c = '\n') &&
-        loop (succ i) in
+    i >= ls ||
+    let c = s.[i] in
+    (c = ' ' || c = '\t' || c = '\r' || c = '\n') &&
+    loop (succ i) in
   if not (loop 0) then
     not_implemented "check_is_empty_CharData error case"
 ;;
+*)
 
 let make_sdd_decl = function
   | "yes" -> true
