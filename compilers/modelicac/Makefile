@@ -1,68 +1,188 @@
-######################################################################
-#                                                                    #
-#                           ScicosLab                                #
-#                                                                    #
-#          Pierre Weis, INRIA Rocquencourt                           #
-#                                                                    #
-#  Copyright 2010-2011,                                              #
-#  Institut National de Recherche en Informatique et en Automatique. #
-#  All rights reserved.                                              #
-#                                                                    #
-#  This file is distributed under the terms of the Q Public License. #
-#                                                                    #
-######################################################################
+#######################################################################
+#                                                                     #
+#                           Modelicac                                 #
+#                                                                     #
+#          Pierre Weis, INRIA Rocquencourt                            #
+#                                                                     #
+#  Copyright 2010-2013,                                               #
+#  Institut National de Recherche en Informatique et en Automatique.  #
+#  All rights reserved.                                               #
+#                                                                     #
+#  This file is distributed under the terms of the BSD License.       #
+#                                                                     #
+#######################################################################
 
 # $Id$
 
-PLATFORM=$(shell uname -s)
+ROOT_DIR=.
 
-ROOT_DIR=../..
 MAIN_DIR=.
+BIN_DIR=$(MAIN_DIR)/bin
+LIB_DIR=$(MAIN_DIR)/lib
+AUTO_DOC_DIR=$(MAIN_DIR)/autodoc/html
 
-include $(ROOT_DIR)/config/Config.mk
+CONFIG_DIR=$(MAIN_DIR)/config
 
-CAML_COMP_FLAGS=-strict-sequence -warn-error Ae
+include $(CONFIG_DIR)/Config.mk
+
+default: all
+
+include $(MAIN_DIR)/Objs.mk
+AUTO_DOC_OBJS=$(AUTO_DOC_DIR)/index.html
+
+SRC_DIRS=\
+ src\
+
+CAML_FILES=$(MODELICAC_CAML_FILES)
+CAML_INCLUDES=$(MODELICAC_CAML_INCLUDES)
+CAML_GENERATED_FILES=$(MODELICAC_CAML_GENERATED_FILES)
+
+BYT_OBJS=$(MODELICAC_BYT_OBJS)
+BIN_OBJS=$(BYT_OBJS:.cmo=.cmx)
+
+SIMPORT_INCLUDES=
+SIMPORT_COMMAND=$(BIN_DIR)/modelicac
 
 CAML_BYT_LIBS=nums.cma
-CAML_BIN_LIBS=$(CAML_BYT_LIBS:.cma=.cmxa)
 
-ML_FILES=\
- parseTree.ml linenum.ml parser.ml lexer.ml parse.ml\
- precompilation.ml compilation.ml instantiation.ml\
- graphNodeSet.ml symbolicExpression.ml\
- squareSparseMatrix.ml bipartiteGraph.ml hungarianMethod.ml\
- causalityGraph.ml\
- optimization.ml xMLCodeGeneration.ml optimizingCompiler.ml\
- scicosCodeGeneration.ml scicosOptimizingCompiler.ml
+LINK_BYT_OBJS=$(BYT_OBJS)
+LINK_BIN_OBJS=$(BIN_OBJS)
 
-MLI_FILES=\
- parseTree.mli\
- precompilation.mli compilation.mli instantiation.mli\
- graphNodeSet.mli symbolicExpression.mli\
- squareSparseMatrix.mli bipartiteGraph.mli hungarianMethod.mli\
- causalityGraph.mli\
- optimization.mli\
- xMLCodeGeneration.mli\
- optimizingCompiler.mli\
- scicosCodeGeneration.mli
+EXE=$(BIN_DIR)/modelicac
 
-EXE=modelicac
-BYT_EXE=$(EXE)_byt$(EXE_EXT)
-BIN_EXE=$(EXE)_bin$(EXE_EXT)
+.PHONY: exebyt exebin info identity ignore
+.PHONY: bannerize bannerize-local
+.PHONY: test test-no-warnings test-nw
+.PHONY: autodoc show
 
-all: $(COMPILE)
+byt: $(CAML_FILES) exebyt $(SIMPORT_LIBRARY_OBJS)
 
-byt: $(BYT_EXE)
+bin: $(CAML_FILES) $(BIN_OBJS) $(EXE).bin exebin $(SIMPORT_LIBRARY_OBJS)
 
-bin: $(BIN_EXE)
+exebyt: $(EXE).byt
+	$(CPC) $(EXE).byt $(EXE)
 
-$(BYT_EXE): $(CMIS) $(CMOS)
-	$(CAML_BYT) -o $(BYT_EXE) $(CAML_BYT_LIBS) $(CMOS)
+exebin: $(EXE).bin
+	$(CPC) $(EXE).bin $(EXE)
 
-$(BIN_EXE): $(CMIS) $(CMXS)
-	$(CAML_BIN) -o $(BIN_EXE) $(CAML_BIN_LIBS) $(CMXS)
+$(EXE).byt: $(LINK_BYT_OBJS)
+	$(CAML_BYT_LIBR) -o $(EXE).byt $(LINK_BYT_OBJS)
+
+$(EXE).bin: $(LINK_BIN_OBJS)
+	$(CAML_BIN_LIBR) -o $(EXE).bin $(LINK_BIN_OBJS)
+
+test:
+	(cd test_data && $(MAKE) all)
+
+test-no-warnings:
+	(cd test_data && $(MAKE) all SIMPORT_FLAGS=-no-warnings)
+
+test-nw: test-no-warnings
+
+test-nsp:
+	(cd test_data && $(MAKE) compile-nsp)
+
+clean-test:
+	@(cd test_data && $(MAKE) clean-all)
+
+clean-all::
+	@$(MAKE) clean-test
+
+distclean: clean-all
+	$(RM) $(CONFIG_DIR)/banner $(MATLAB_DIR)/banner
 
 clean::
-	$(RM) $(BYT_EXE) $(BIN_EXE)
+	$(RM) $(EXE) $(EXE).b*
+	$(RM) $(SIMPORT_LIBRARY_OBJS)
 
-include $(ROOT_DIR)/config/Caml.mk
+info:
+	@echo &&\
+	echo "CAML_FILES are" &&\
+	echo $(CAML_FILES) &&\
+	echo &&\
+	echo "BYT_OBJS are" &&\
+	echo $(BYT_OBJS) &&\
+	echo &&\
+	echo "CAML_INCLUDES are" &&\
+	echo $(CAML_INCLUDES) &&\
+	echo "CAML_BYT_INCLUDES are" &&\
+	echo $(CAML_BYT_INCLUDES) &&\
+	echo "CAML_COMP_FLAGS are" &&\
+	echo $(CAML_COMP_FLAGS) &&\
+	echo "CAML_BYT_FLAGS are" &&\
+	echo $(CAML_BYT_FLAGS) &&\
+	echo "CAML_BIN_FLAGS are" &&\
+	echo $(CAML_BIN_FLAGS) &&\
+	echo "CAML_BYT is" &&\
+	echo $(CAML_BYT) &&\
+	echo "CAML_BIN is" &&\
+	echo $(CAML_BIN) &&\
+	echo &&\
+	echo "CAML_GENERATED_FILES are" &&\
+	echo $(CAML_GENERATED_FILES) &&\
+	echo &&\
+	echo "SIMPORT command is" &&\
+	echo $(SIMPORT) &&\
+	echo "SIMPORT_LIBRARY_OBJS are" &&\
+	echo $(SIMPORT_LIBRARY_OBJS) &&\
+	echo
+
+autodoc: $(AUTO_DOC_OBJS)
+
+$(AUTO_DOC_OBJS): $(CAML_FILES) $(SIMPORT_LIBRARY_OBJS)
+	HTMLDIR=$(AUTO_DOC_DIR) $(MAIN_DIR)/scripts/generate_htmldoc.sh
+
+showdoc: $(AUTO_DOC_OBJS)
+	$(BROWSER) $(AUTO_DOC_OBJS) &
+
+identity:
+	FILES=`find $(SRC_DIRS) -type f -a -exec grep -l '$$Id:' {} \; | grep -v .svn` &&\
+	for file in $$FILES; do\
+	  svn propset svn:keywords "Id" $$file;\
+	  IER=$$? &&\
+	  case $$IER in\
+	    0) ;;\
+	    *) echo "Cannot make $@ for file $$file" &&\
+	       exit $$IER;;\
+	  esac;\
+	done
+
+ignore:
+	DIRS=`find . -type d | grep -v .svn` &&\
+	for dir in $$DIRS; do\
+	  echo $$dir &&\
+	  if test -d $$dir/.svn; then\
+	    if test -r $$dir/.cvsignore; then\
+	      (cd $$dir &&\
+	       svn propset svn:ignore -F ./.cvsignore .);\
+	    fi;\
+	  fi;\
+	  IER=$$? &&\
+	  case $$IER in\
+	    0) ;;\
+	    *) echo "Cannot make $@ in directory $$dir" &&\
+	       exit $$IER;;\
+	  esac;\
+	done
+
+LOCAL_FILES_TO_BANNERIZE=Makefile configure Objs.mk $(MODELICAC_FILES_TO_BANNERIZE)
+
+bannerize-local: $(LOCAL_FILES_TO_BANNERIZE)
+	(\cd $(CONFIG_DIR) && $(MAKE) bannerize) &&\
+	for file in $(LOCAL_FILES_TO_BANNERIZE); do\
+	  if test -w $$file; then\
+	    $(BH) -bf $(CONFIG_DIR)/banner -bft caml $$file;\
+	  else echo "Warning: $$file is not writable.";\
+	  fi;\
+	  IER=$$? &&\
+	  case $$IER in\
+	   0) ;;\
+	   *) exit $$IER;;\
+	  esac;\
+	done
+
+bannerize: bannerize-local
+
+include $(MAIN_DIR)/config/Caml.mk
+
+

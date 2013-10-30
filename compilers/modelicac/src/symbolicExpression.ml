@@ -20,7 +20,7 @@
  *
  *)
 
-open Num
+open Num;;
 
 exception Infinite_result of string
 
