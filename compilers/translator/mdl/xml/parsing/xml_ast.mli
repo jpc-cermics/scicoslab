@@ -28,6 +28,7 @@ type version_number = string;;
 type encoding_name = string;;
 type nm_token = string;;
 type entity_value = string;;
+type 'a list2 = 'a * 'a Ulist1.t;;
 
 type document =
   | Xml_document of document_content
@@ -127,7 +128,7 @@ and notation_id =
   | Public_id of public_id
 
 and markup_decl =
-  | Element_decl of xml_name * regexp
+  | Element_decl of xml_name * content_spec
   | Attlist_decl of xml_name * att_def list
   | Entity_decl of entity_decl
   | Notation_decl of xml_name * notation_id
@@ -171,33 +172,44 @@ and entity_decl =
 
 and gentity_def =
   | Gentity_value of entity_value
-  | Gentity_external_id of external_id * xml_name option
+  | Gentity_external_id of external_id * ndata_decl option
+
+and ndata_decl = xml_name
 
 and pentity_def =
   | Pentity_value of entity_value
   | Pentity_external_id of external_id
 
-and regexp =
-  | Regexp_empty
-  | Regexp_any
-  | Regexp_name of xml_name
-  | Regexp_children of regexp_children
-  | Regexp_mixed of regexp_mixed
-  | Regexp_mod of regexp_mod * regexp
+and content_spec =
+  | Content_spec_empty
+  | Content_spec_any
+  | Content_spec_mixed of content_spec_mixed
+  | Content_spec_children of content_spec_children
 
-and regexp_mixed =
+and cp_choice = content_spec_mod * content_spec_particle list2
+and cp_seq = content_spec_mod * content_spec_particle Ulist1.t
+and cp_name = content_spec_mod * xml_name
+
+and content_spec_children =
+  | Content_spec_choice of cp_choice
+  | Content_spec_seq of cp_seq
+
+and content_spec_particle =
+  | CP_name of cp_name
+  | CP_choice of cp_choice
+  | CP_seq of cp_seq
+
+and content_spec_mixed =
   | PCData
   | PCData_empty
   | PCData_alternatives of xml_name list
   | PCData_alternatives_PEReferences of xml_name list
 
-and regexp_mod =
+and content_spec_mod =
   | Opt_mod
   | Star_mod
   | Plus_mod
-and regexp_children =
-  | Regexp_choice of regexp_mod option * regexp * regexp * regexp list
-  | Regexp_seq of regexp_mod option * regexp * regexp list
+  | None_mod
 ;;
 
 (*
