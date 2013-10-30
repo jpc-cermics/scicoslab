@@ -40,8 +40,8 @@ CAML_GENERATED_FILES=$(MODELICAC_CAML_GENERATED_FILES)
 BYT_OBJS=$(MODELICAC_BYT_OBJS)
 BIN_OBJS=$(BYT_OBJS:.cmo=.cmx)
 
-SIMPORT_INCLUDES=
-SIMPORT_COMMAND=$(BIN_DIR)/modelicac
+MODELICAC_INCLUDES=
+MODELICAC_COMMAND=$(BIN_DIR)/modelicac
 
 CAML_BYT_LIBS=nums.cma
 
@@ -55,9 +55,9 @@ EXE=$(BIN_DIR)/modelicac
 .PHONY: test test-no-warnings test-nw
 .PHONY: autodoc show
 
-byt: $(CAML_FILES) exebyt $(SIMPORT_LIBRARY_OBJS)
+byt: $(CAML_FILES) exebyt $(MODELICAC_LIBRARY_OBJS)
 
-bin: $(CAML_FILES) $(BIN_OBJS) $(EXE).bin exebin $(SIMPORT_LIBRARY_OBJS)
+bin: $(CAML_FILES) $(BIN_OBJS) $(EXE).bin exebin $(MODELICAC_LIBRARY_OBJS)
 
 exebyt: $(EXE).byt
 	@$(CPC) $(EXE).byt $(EXE)
@@ -66,18 +66,18 @@ exebin: $(EXE).bin
 	@$(CPC) $(EXE).bin $(EXE)
 
 $(EXE).byt: $(LINK_BYT_OBJS)
-	@echo "Linking $<" && \
+	@echo "Linking $(EXE).byt" && \
 	$(CAML_BYT_LIBR) -o $(EXE).byt $(LINK_BYT_OBJS)
 
 $(EXE).bin: $(LINK_BIN_OBJS)
-	@echo "Linking $<" && \
+	@echo "Linking $(EXE).bin" && \
 	$(CAML_BIN_LIBR) -o $(EXE).bin $(LINK_BIN_OBJS)
 
 test:
 	(cd test_data && $(MAKE) all)
 
 test-no-warnings:
-	(cd test_data && $(MAKE) all SIMPORT_FLAGS=-no-warnings)
+	(cd test_data && $(MAKE) all MODELICAC_FLAGS=-no-warnings)
 
 test-nw: test-no-warnings
 
@@ -95,7 +95,7 @@ distclean: clean-all
 
 clean::
 	$(RM) $(EXE) $(EXE).b*
-	$(RM) $(SIMPORT_LIBRARY_OBJS)
+	$(RM) $(MODELICAC_LIBRARY_OBJS)
 
 info:
 	@echo &&\
@@ -123,15 +123,15 @@ info:
 	echo "CAML_GENERATED_FILES are" &&\
 	echo $(CAML_GENERATED_FILES) &&\
 	echo &&\
-	echo "SIMPORT command is" &&\
-	echo $(SIMPORT) &&\
-	echo "SIMPORT_LIBRARY_OBJS are" &&\
-	echo $(SIMPORT_LIBRARY_OBJS) &&\
+	echo "MODELICAC command is" &&\
+	echo $(MODELICAC) &&\
+	echo "MODELICAC_LIBRARY_OBJS are" &&\
+	echo $(MODELICAC_LIBRARY_OBJS) &&\
 	echo
 
 autodoc: $(AUTO_DOC_OBJS)
 
-$(AUTO_DOC_OBJS): $(CAML_FILES) $(SIMPORT_LIBRARY_OBJS)
+$(AUTO_DOC_OBJS): $(CAML_FILES) $(MODELICAC_LIBRARY_OBJS)
 	HTMLDIR=$(AUTO_DOC_DIR) $(MAIN_DIR)/scripts/generate_htmldoc.sh
 
 showdoc: $(AUTO_DOC_OBJS)
