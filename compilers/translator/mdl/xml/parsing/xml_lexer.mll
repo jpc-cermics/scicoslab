@@ -493,6 +493,8 @@ and token = parse
       let s = get_char_data_string () in
       token_of_char_data s
     }
+  | '>' space_opt eof
+    { Eof }
 
   | '%' (name as nm) ';'
     { token_of_pe_reference lexbuf nm }
@@ -623,7 +625,7 @@ and token = parse
       SystemLiteral (get_system_literal_string ())
     }
 
-  | eof { Eof }
+  | space_opt eof { Eof }
 
 and in_markup = parse
   | "!DOCTYPE" space (name as nm)
