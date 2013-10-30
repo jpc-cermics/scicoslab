@@ -20,22 +20,6 @@
 
 open Xml_ast;;
 
-let make_regexp_mod mod_opt regexp =
-  match mod_opt with
-  | None -> regexp
-  | Some mmod -> Regexp_mod (mmod, regexp)
-;;
-
-let make_regexp_choice mod_opt = function
-  | x :: y :: xs -> Regexp_choice (mod_opt, x, y, xs)
-  | _ -> assert false
-;;
-
-let make_regexp_seq mod_opt = function
-  | x :: xs -> Regexp_seq (mod_opt, x, xs)
-  | _ -> assert false
-;;
-
 (* FIXME: Should verify 1. [0-9]+ *)
 let make_version s = s;;
 
@@ -121,16 +105,39 @@ let make_pi (tgt, instrs) =
   }
 ;;
 
+let make_content_spec_mod_choice choice spec_mod =
+  Content_spec_choice (spec_mod, choice)
+;;
+
+let make_content_spec_mod_seq seq spec_mod =
+  Content_spec_seq (spec_mod, seq)
+;;
+
+let make_content_spec_particle_mod_choice choice spec_mod =
+  CP_choice (spec_mod, choice)
+;;
+
+let make_content_spec_particle_mod_seq seq spec_mod =
+  CP_seq (spec_mod, seq)
+;;
+
+let make_content_spec_particle_mod_name nm spec_mod =
+  CP_name (spec_mod, make_xml_name nm)
+;;
+
 %}
 
 %token Eof
 %token OpenConditionalSect
+%token CloseConditionalSect
 %token OpenBracket
 %token CloseBracket
 %token OpenParen
 %token CloseParen
+
+%token CloseParenQuestion
 %token CloseParenStar
-%token CloseConditionalSect
+%token CloseParenPlus
 
 %token Question
 %token Star
@@ -198,6 +205,8 @@ let make_pi (tgt, instrs) =
 %type <Xml_ast.document> document
 
 %%
+
+/* [1] document ::= prolog element Misc* */
 document :
  | prolog element misc_star
    {
@@ -207,7 +216,7 @@ document :
        misc_star = $3;
      }
    }
- | prolog element misc_star CharData
+/* | prolog element misc_star CharData
    {
      check_is_empty_CharData $4;
      Xml_document {
@@ -216,12 +225,12 @@ document :
        misc_star = $3;
      }
    }
+*/
 ;
 
-/* [28] doctypedecl ::=
-  '<!DOCTYPE' S Name (S ExternalID)? S? ('[' intSubset ']' S?)? '>' */
-
 /* Document/Prolog */
+
+/* [22] prolog ::= XMLDecl? Misc* (doctypedecl Misc*)? */
 prolog : xml_decl_opt misc_star doc_type_decl_opt
   {
     let misc_star, xml_doc_type_decl =
@@ -242,11 +251,15 @@ xml_decl_opt :
   | xml_decl { Some $1 }
 ;
 
+/* [23] XMLDecl ::= '<?xml' VersionInfo EncodingDecl? SDDecl? S? '?>' */
 xml_decl :
   | XmlDeclStart version_info encoding_decl_opt sdd_decl_opt XmlDeclEnd
     { make_xml_decl $2 $3 $4 }
 ;
 
+/* [24] VersionInfo ::= S 'version' Eq ("'" VersionNum "'" | '"' VersionNum '"') */
+/* [25] Eq ::= S? '=' S? */
+/* [26] VersionNum ::= '1.' [0-9]+ */
 version_info :
   | Version Eq SystemLiteral { make_version $3 }
 ;
@@ -279,6 +292,8 @@ doc_type_decl_opt :
   | doc_type_decl misc_star { Some ($1, $2) }
 ;
 
+/* [28] doctypedecl ::=
+  '<!DOCTYPE' S Name (S ExternalID)? S? ('[' intSubset ']' S?)? '>' */
 doc_type_decl :
   | DocTypeName external_id_opt int_subset_outer_opt
   {
@@ -322,7 +337,6 @@ int_subset_outer :
 
   We compress those two rules into:
   intSubset ::= (markupdecl | PEReference | S)*
-
 */
 int_subset :
   | { [] }
@@ -337,6 +351,7 @@ int_subset_elem :
 ;
 
 /* Document/Prolog/doc_type_decl_opt/int_subset/insubset_elem/markup_decl */
+/* [29] markupdecl ::= elementdecl | AttlistDecl | EntityDecl | NotationDecl | PI | Comment */
 markup_decl :
   | element_decl { $1 }
   | attlist_decl { $1 }
@@ -354,54 +369,65 @@ element_decl :
 
 /* Document/Prolog/doc_type_decl_opt/int_subset/insubset_elem/markup_decl/element_decl/content_spec */
 content_spec :
-  | NameEmpty { Regexp_empty }
-  | NameAny { Regexp_any }
-  | children { Regexp_children $1 }
-  | mixed { Regexp_mixed $1 }
+  | NameEmpty { Content_spec_empty }
+  | NameAny { Content_spec_any }
+  | children { Content_spec_children $1 }
+  | mixed { Content_spec_mixed $1 }
 ;
 
 /* Document/Prolog/.../element_decl/content_spec/children */
 children :
-  | OpenParen cp cp_alternatives1 close_paren_regexp_mod_opt
-    { make_regexp_choice $4 ($2 :: $3) }
-  | OpenParen cp cp_commas1 close_paren_regexp_mod_opt
-    { make_regexp_seq $4 ($2 :: $3) }
+  | OpenParen choice close_paren_spec_mod
+    { make_content_spec_mod_choice $2 $3 }
+  | OpenParen seq close_paren_spec_mod
+    { make_content_spec_mod_seq $2 $3 }
 ;
 
-close_paren_regexp_mod_opt :
-  | CloseParen regexp_mod_opt { $2 }
-  | CloseParenStar { Some Star_mod }
+choice :
+  | cp cp_alternative_plus
+    { $1, $2 }
+;
 
-regexp_mod_opt :
-  | { None }
-  | Plus { Some Plus_mod }
-  | Star { Some Star_mod }
-  | Question { Some Opt_mod }
+seq :
+  | cp cp_comma_star
+    { $1, $2 }
+;
+
+close_paren_spec_mod :
+  | CloseParen { None_mod }
+  | CloseParenPlus { Plus_mod }
+  | CloseParenStar { Star_mod }
+  | CloseParenQuestion { Opt_mod }
+;
+
+spec_mod :
+  | { None_mod }
+  | Plus { Plus_mod }
+  | Star { Star_mod }
+  | Question { Opt_mod }
 ;
 
 cp :
-  | Nmtoken regexp_mod_opt
-    { make_regexp_mod $2 (Regexp_name (make_xml_name $1)) }
-  | OpenParen cp cp_alternatives1 close_paren_regexp_mod_opt
-    { Regexp_children (make_regexp_choice $4 ($2 :: $3)) }
-  | OpenParen cp cp_commas1 close_paren_regexp_mod_opt
-    { Regexp_children (make_regexp_seq $4 ($2 :: $3)) }
+  | OpenParen choice close_paren_spec_mod
+    { make_content_spec_particle_mod_choice $2 $3 }
+  | OpenParen seq close_paren_spec_mod
+    { make_content_spec_particle_mod_seq $2 $3 }
+  | Nmtoken spec_mod
+    { make_content_spec_particle_mod_name $1 $2 }
 ;
 
-cp_alternatives1 :
-  | Bar cp cp_alternatives { $2 :: $3 }
-;
-cp_alternatives :
-  | { [] }
-  | Bar cp cp_alternatives { $2 :: $3 }
+cp_alternative_plus :
+  | Bar cp cp_alternative_star { $2, $3 }
 ;
 
-cp_commas1 :
-  | Comma cp cp_commas { $2 :: $3 }
-;
-cp_commas :
+cp_alternative_star :
   | { [] }
-  | Comma cp cp_commas { $2 :: $3 }
+  | Bar cp cp_alternative_star { $2 :: $3 }
+;
+
+cp_comma_star :
+  | { [] }
+  | Comma cp cp_comma_star { $2 :: $3 }
 ;
 
 /* Document/Prolog/.../element_decl/content_spec/mixed */
@@ -572,9 +598,25 @@ pubid_literal :
   | SystemLiteral { make_pubid_literal $1 }
 ;
 
+/* FIXME: To be implemented */
+/* External Subset: the second part of the DTD */
+/* [30] extSubset ::= TextDecl? extSubsetDecl */
+/* [31] extSubsetDecl ::= (markupdecl | conditionalSect | DeclSep)* */
+
+/* [77] TextDecl ::= '<?xml' VersionInfo? EncodingDecl S? '?>' */
+
+/* FIXME: To be implemented */
+/* Conditional Section */
+/* [61] conditionalSect ::= includeSect | ignoreSect */
+/* [62] includeSect ::= '<![' S? 'INCLUDE' S? '[' extSubsetDecl ']]>'
+   [VC: Proper Conditional Section/PE Nesting] */
+/* [63] ignoreSect ::= '<![' S? 'IGNORE' S? '[' ignoreSectContents* ']]>'
+   [VC: Proper Conditional Section/PE Nesting] */
+/* [64] ignoreSectContents ::= Ignore ('<![' ignoreSectContents ']]>' Ignore)* */
+/* [65] Ignore ::= Char* - (Char* ('<![' | ']]>') Char*) */
+
 /* Document/Element */
-/* [39] element ::= EmptyElemTag
-                  | STag content ETag */
+/* [39] element ::= EmptyElemTag | STag content ETag */
 element :
     /* [44] EmptyElemTag ::= '<' Name (S Attribute)* S? '/>' */
   | EmptyElemTag
@@ -620,18 +662,17 @@ content_element :
 ;
 
 /* Document/misc_star */
-/* [27] */
-misc :
-  | Comment { Misc_comment $1 }
-  | PI { Misc_pi (make_pi $1) }
-  | Space { Misc_space $1 }
-;
-
 misc_star :
   | { [] }
   | misc misc_star { $1 :: $2 }
 ;
 
+/* [27] Misc ::= Comment | PI | S */
+misc :
+  | Comment { Misc_comment $1 }
+  | PI { Misc_pi (make_pi $1) }
+  | Space { Misc_space $1 }
+;
 /*
 
  Local Variables:
