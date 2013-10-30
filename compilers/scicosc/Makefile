@@ -58,15 +58,17 @@ byt: $(CAML_FILES) exebyt $(SIMPORT_LIBRARY_OBJS)
 bin: $(CAML_FILES) $(BIN_OBJS) $(EXE).bin exebin $(SIMPORT_LIBRARY_OBJS)
 
 exebyt: $(EXE).byt
-	$(CPC) $(EXE).byt $(EXE)
+	@$(CPC) $(EXE).byt $(EXE)
 
 exebin: $(EXE).bin
-	$(CPC) $(EXE).bin $(EXE)
+	@$(CPC) $(EXE).bin $(EXE)
 
 $(EXE).byt: $(LINK_BYT_OBJS)
+	@echo "Linking $<" && \
 	$(CAML_BYT_LIBR) -o $(EXE).byt $(LINK_BYT_OBJS)
 
 $(EXE).bin: $(LINK_BIN_OBJS)
+	@echo "Linking $<" && \
 	$(CAML_BIN_LIBR) -o $(EXE).bin $(LINK_BIN_OBJS)
 
 test:
