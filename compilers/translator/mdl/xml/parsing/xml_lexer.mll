@@ -469,6 +469,19 @@ and token = parse
   | '>' space_opt '<'
     { update_newlines lexbuf;
       in_markup lexbuf }
+(*
+  | '>' ((space_opt ']' space_opt '>') as bracket)
+    { update_newlines lexbuf;
+      CloseBracket bracket }
+  | '>' ((space_opt ']') as bracket)
+    { update_newlines lexbuf;
+      CloseBracket bracket }
+*)
+(*
+    | space_opt "]>"
+    { update_newlines lexbuf;
+      XmlDeclEnd } *)
+
   | '>'
     {
       char_data_start_pos :=
@@ -509,7 +522,7 @@ and token = parse
       OpenParen }
   | ']' space_opt
     { update_newlines lexbuf;
-      CloseBracket }
+      CloseBracket}
   | "]]"
     { update_newlines lexbuf;
       CloseConditionalSect }
@@ -574,6 +587,12 @@ and token = parse
   | space_opt ")*" space_opt
     { update_newlines lexbuf;
       CloseParenStar }
+  | space_opt ")?" space_opt
+    { update_newlines lexbuf;
+      CloseParenQuestion }
+  | space_opt ")+" space_opt
+    { update_newlines lexbuf;
+      CloseParenPlus }
 
   | space_opt ',' space_opt
     { update_newlines lexbuf;
