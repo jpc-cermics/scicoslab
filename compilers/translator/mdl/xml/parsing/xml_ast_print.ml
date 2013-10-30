@@ -45,6 +45,12 @@ let print_entity_value ppf = function
   | s -> Lib_print.print_quoted_string ppf s
 ;;
 
+let print_list2 pp_a ppf = function
+  | (a, a_u_t) ->
+    Format.fprintf ppf "%,@[<1>(@,"; pp_a ppf a; Format.fprintf ppf "%,,@ ";
+    Ulist1_print.print_t pp_a ppf a_u_t; Format.fprintf ppf "%,@,)@]"
+;;
+
 let rec print_document ppf = function
   | Xml_ast.Xml_document d ->
     Format.fprintf ppf "@[<1>%s@ " "Xml_document";
@@ -79,6 +85,28 @@ and print_prolog_content ppf = function
     Format.fprintf ppf "%,@[<1>xml_doc_type_decl =@ ";
     Lib_print.print_Option print_doc_type_decl ppf d_o;
     Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@,}@]"
+
+and print_xml_decl ppf = function
+  | Xml_ast.Xml_decl x ->
+    Format.fprintf ppf "@[<1>%s@ " "Xml_decl"; print_xml_decl_content ppf x;
+    Format.fprintf ppf "%,@]"
+
+and print_xml_decl_content ppf = function
+  | {
+      Xml_ast.version_info = v;
+      Xml_ast.encoding_decl = e_o;
+      Xml_ast.sd_decl = s_o;
+    } ->
+    Format.fprintf ppf "%,@[<1>{@,";
+    Format.fprintf ppf "%,@[<1>version_info =@ "; print_version_number ppf v;
+    Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>encoding_decl =@ ";
+    Lib_print.print_Option print_encoding_name ppf e_o;
+    Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@[<1>sd_decl =@ ";
+    Lib_print.print_Option print_sd_decl ppf s_o;
+    Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@,}@]"
+
+and print_sd_decl ppf = function | b -> Lib_print.print_bool ppf b
 
 and print_element ppf = function
   | Xml_ast.Empty_element_tag t ->
@@ -144,28 +172,6 @@ and print_tag_child ppf = function
   | Xml_ast.Child_reference x ->
     Format.fprintf ppf "@[<1>%s@ " "Child_reference"; print_xml_name ppf x;
     Format.fprintf ppf "%,@]"
-
-and print_xml_decl ppf = function
-  | Xml_ast.Xml_decl x ->
-    Format.fprintf ppf "@[<1>%s@ " "Xml_decl"; print_xml_decl_content ppf x;
-    Format.fprintf ppf "%,@]"
-
-and print_xml_decl_content ppf = function
-  | {
-      Xml_ast.version_info = v;
-      Xml_ast.encoding_decl = e_o;
-      Xml_ast.sd_decl = s_o;
-    } ->
-    Format.fprintf ppf "%,@[<1>{@,";
-    Format.fprintf ppf "%,@[<1>version_info =@ "; print_version_number ppf v;
-    Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>encoding_decl =@ ";
-    Lib_print.print_Option print_encoding_name ppf e_o;
-    Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@[<1>sd_decl =@ ";
-    Lib_print.print_Option print_sd_decl ppf s_o;
-    Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@,}@]"
-
-and print_sd_decl ppf = function | b -> Lib_print.print_bool ppf b
 
 and print_misc_star ppf = function
   | m_l -> Lib_print.print_List print_misc ppf m_l
@@ -244,10 +250,10 @@ and print_notation_id ppf = function
     Format.fprintf ppf "%,@]"
 
 and print_markup_decl ppf = function
-  | Xml_ast.Element_decl (x, r) ->
+  | Xml_ast.Element_decl (x, c) ->
     Format.fprintf ppf "@[<1>%s@ " "Element_decl";
     Format.fprintf ppf "%,@[<1>(@,"; print_xml_name ppf x;
-    Format.fprintf ppf "%,,@ "; print_regexp ppf r;
+    Format.fprintf ppf "%,,@ "; print_content_spec ppf c;
     Format.fprintf ppf "%,@,)@]"; Format.fprintf ppf "%,@]"
   | Xml_ast.Attlist_decl (x, a_l) ->
     Format.fprintf ppf "@[<1>%s@ " "Attlist_decl";
@@ -340,12 +346,14 @@ and print_gentity_def ppf = function
   | Xml_ast.Gentity_value e ->
     Format.fprintf ppf "@[<1>%s@ " "Gentity_value"; print_entity_value ppf e;
     Format.fprintf ppf "%,@]"
-  | Xml_ast.Gentity_external_id (e, x_o) ->
+  | Xml_ast.Gentity_external_id (e, n_o) ->
     Format.fprintf ppf "@[<1>%s@ " "Gentity_external_id";
     Format.fprintf ppf "%,@[<1>(@,"; print_external_id ppf e;
     Format.fprintf ppf "%,,@ ";
-    Lib_print.print_Option print_xml_name ppf x_o;
+    Lib_print.print_Option print_ndata_decl ppf n_o;
     Format.fprintf ppf "%,@,)@]"; Format.fprintf ppf "%,@]"
+
+and print_ndata_decl ppf = function | x -> print_xml_name ppf x
 
 and print_pentity_def ppf = function
   | Xml_ast.Pentity_value e ->
@@ -355,25 +363,57 @@ and print_pentity_def ppf = function
     Format.fprintf ppf "@[<1>%s@ " "Pentity_external_id";
     print_external_id ppf e; Format.fprintf ppf "%,@]"
 
-and print_regexp ppf = function
-  | Xml_ast.Regexp_empty -> Format.fprintf ppf "%s" "Regexp_empty"
-  | Xml_ast.Regexp_any -> Format.fprintf ppf "%s" "Regexp_any"
-  | Xml_ast.Regexp_name x ->
-    Format.fprintf ppf "@[<1>%s@ " "Regexp_name"; print_xml_name ppf x;
-    Format.fprintf ppf "%,@]"
-  | Xml_ast.Regexp_children c ->
-    Format.fprintf ppf "@[<1>%s@ " "Regexp_children"; print_children ppf c;
-    Format.fprintf ppf "%,@]"
-  | Xml_ast.Regexp_mixed m ->
-    Format.fprintf ppf "@[<1>%s@ " "Regexp_mixed"; print_mixed ppf m;
-    Format.fprintf ppf "%,@]"
-  | Xml_ast.Regexp_mod (r, r0) ->
-    Format.fprintf ppf "@[<1>%s@ " "Regexp_mod";
-    Format.fprintf ppf "%,@[<1>(@,"; print_regexp_mod ppf r;
-    Format.fprintf ppf "%,,@ "; print_regexp ppf r0;
-    Format.fprintf ppf "%,@,)@]"; Format.fprintf ppf "%,@]"
+and print_content_spec ppf = function
+  | Xml_ast.Content_spec_empty ->
+    Format.fprintf ppf "%s" "Content_spec_empty"
+  | Xml_ast.Content_spec_any -> Format.fprintf ppf "%s" "Content_spec_any"
+  | Xml_ast.Content_spec_mixed c ->
+    Format.fprintf ppf "@[<1>%s@ " "Content_spec_mixed";
+    print_content_spec_mixed ppf c; Format.fprintf ppf "%,@]"
+  | Xml_ast.Content_spec_children c ->
+    Format.fprintf ppf "@[<1>%s@ " "Content_spec_children";
+    print_content_spec_children ppf c; Format.fprintf ppf "%,@]"
 
-and print_mixed ppf = function
+and print_cp_choice ppf = function
+  | (c, c_l) ->
+    Format.fprintf ppf "%,@[<1>(@,"; print_content_spec_mod ppf c;
+    Format.fprintf ppf "%,,@ ";
+    print_list2 print_content_spec_particle ppf c_l;
+    Format.fprintf ppf "%,@,)@]"
+
+and print_cp_seq ppf = function
+  | (c, c_u_t) ->
+    Format.fprintf ppf "%,@[<1>(@,"; print_content_spec_mod ppf c;
+    Format.fprintf ppf "%,,@ ";
+    Ulist1_print.print_t print_content_spec_particle ppf c_u_t;
+    Format.fprintf ppf "%,@,)@]"
+
+and print_cp_name ppf = function
+  | (c, x) ->
+    Format.fprintf ppf "%,@[<1>(@,"; print_content_spec_mod ppf c;
+    Format.fprintf ppf "%,,@ "; print_xml_name ppf x;
+    Format.fprintf ppf "%,@,)@]"
+
+and print_content_spec_children ppf = function
+  | Xml_ast.Content_spec_choice c ->
+    Format.fprintf ppf "@[<1>%s@ " "Content_spec_choice";
+    print_cp_choice ppf c; Format.fprintf ppf "%,@]"
+  | Xml_ast.Content_spec_seq c ->
+    Format.fprintf ppf "@[<1>%s@ " "Content_spec_seq"; print_cp_seq ppf c;
+    Format.fprintf ppf "%,@]"
+
+and print_content_spec_particle ppf = function
+  | Xml_ast.CP_name c ->
+    Format.fprintf ppf "@[<1>%s@ " "CP_name"; print_cp_name ppf c;
+    Format.fprintf ppf "%,@]"
+  | Xml_ast.CP_choice c ->
+    Format.fprintf ppf "@[<1>%s@ " "CP_choice"; print_cp_choice ppf c;
+    Format.fprintf ppf "%,@]"
+  | Xml_ast.CP_seq c ->
+    Format.fprintf ppf "@[<1>%s@ " "CP_seq"; print_cp_seq ppf c;
+    Format.fprintf ppf "%,@]"
+
+and print_content_spec_mixed ppf = function
   | Xml_ast.PCData -> Format.fprintf ppf "%s" "PCData"
   | Xml_ast.PCData_empty -> Format.fprintf ppf "%s" "PCData_empty"
   | Xml_ast.PCData_alternatives x_l ->
@@ -383,27 +423,11 @@ and print_mixed ppf = function
     Format.fprintf ppf "@[<1>%s@ " "PCData_alternatives_PEReferences";
     Lib_print.print_List print_xml_name ppf x_l; Format.fprintf ppf "%,@]"
 
-and print_regexp_mod ppf = function
+and print_content_spec_mod ppf = function
   | Xml_ast.Opt_mod -> Format.fprintf ppf "%s" "Opt_mod"
   | Xml_ast.Star_mod -> Format.fprintf ppf "%s" "Star_mod"
   | Xml_ast.Plus_mod -> Format.fprintf ppf "%s" "Plus_mod"
-
-and print_children ppf = function
-  | Xml_ast.Regexp_choice (r_o, r, r0, r_l) ->
-    Format.fprintf ppf "@[<1>%s@ " "Regexp_choice";
-    Format.fprintf ppf "%,@[<1>(@,";
-    Lib_print.print_Option print_regexp_mod ppf r_o;
-    Format.fprintf ppf "%,,@ "; print_regexp ppf r;
-    Format.fprintf ppf "%,,@ "; print_regexp ppf r0;
-    Format.fprintf ppf "%,,@ "; Lib_print.print_List print_regexp ppf r_l;
-    Format.fprintf ppf "%,@,)@]"; Format.fprintf ppf "%,@]"
-  | Xml_ast.Regexp_seq (r_o, r, r_l) ->
-    Format.fprintf ppf "@[<1>%s@ " "Regexp_seq";
-    Format.fprintf ppf "%,@[<1>(@,";
-    Lib_print.print_Option print_regexp_mod ppf r_o;
-    Format.fprintf ppf "%,,@ "; print_regexp ppf r;
-    Format.fprintf ppf "%,,@ "; Lib_print.print_List print_regexp ppf r_l;
-    Format.fprintf ppf "%,@,)@]"; Format.fprintf ppf "%,@]"
+  | Xml_ast.None_mod -> Format.fprintf ppf "%s" "None_mod"
 ;;
 
 (* End of ocamlprintc-3.3+dev4 generated code *)

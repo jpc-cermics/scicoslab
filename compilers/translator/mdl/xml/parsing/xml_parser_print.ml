@@ -4,13 +4,16 @@ let print_token ppf = function
   | Xml_parser.Eof -> Format.fprintf ppf "%s" "Eof"
   | Xml_parser.OpenConditionalSect ->
     Format.fprintf ppf "%s" "OpenConditionalSect"
+  | Xml_parser.CloseConditionalSect ->
+    Format.fprintf ppf "%s" "CloseConditionalSect"
   | Xml_parser.OpenBracket -> Format.fprintf ppf "%s" "OpenBracket"
   | Xml_parser.CloseBracket -> Format.fprintf ppf "%s" "CloseBracket"
   | Xml_parser.OpenParen -> Format.fprintf ppf "%s" "OpenParen"
   | Xml_parser.CloseParen -> Format.fprintf ppf "%s" "CloseParen"
+  | Xml_parser.CloseParenQuestion ->
+    Format.fprintf ppf "%s" "CloseParenQuestion"
   | Xml_parser.CloseParenStar -> Format.fprintf ppf "%s" "CloseParenStar"
-  | Xml_parser.CloseConditionalSect ->
-    Format.fprintf ppf "%s" "CloseConditionalSect"
+  | Xml_parser.CloseParenPlus -> Format.fprintf ppf "%s" "CloseParenPlus"
   | Xml_parser.Question -> Format.fprintf ppf "%s" "Question"
   | Xml_parser.Star -> Format.fprintf ppf "%s" "Star"
   | Xml_parser.Plus -> Format.fprintf ppf "%s" "Plus"

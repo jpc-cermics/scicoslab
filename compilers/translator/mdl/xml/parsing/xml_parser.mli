@@ -1,12 +1,14 @@
 type token =
   | Eof
   | OpenConditionalSect
+  | CloseConditionalSect
   | OpenBracket
   | CloseBracket
   | OpenParen
   | CloseParen
+  | CloseParenQuestion
   | CloseParenStar
-  | CloseConditionalSect
+  | CloseParenPlus
   | Question
   | Star
   | Plus
