@@ -500,6 +500,7 @@ rule prolog = parse
       XmlDeclEnd }
 
     (* [27] Misc ::= Comment | PI | S *)
+    (* Comment ::= '<!--' ... '-->' *)
   | "<!--"
     {
       comment_start_pos :=
@@ -512,6 +513,7 @@ rule prolog = parse
       token_of_comment s
     }
 
+    (* PI ::= '<?' ... *)
   | "<?" (name as nm)
     {
       pi_start_pos :=
@@ -523,6 +525,7 @@ rule prolog = parse
       token_of_pi lexbuf nm (get_pi_string ())
     }
 
+    (* S ::= ... *)
   | space
     { update_newlines lexbuf;
       Space (get_lexeme_with_newlines lexbuf) }
@@ -638,6 +641,7 @@ rule prolog = parse
   | "IDREFS" { IDREFS }
   | "ENTITY" { ENTITY }
   | "ENTITIES" { ENTITIES }
+(* FIXME: why space_opt for NMTOKEN ? *)
   | space_opt "NMTOKEN"
     { update_newlines lexbuf;
       NMTOKEN }
@@ -691,6 +695,8 @@ rule prolog = parse
              '"' ([^%&"] | PEReference | Reference)* '"'
           |  "'" ([^%&'] | PEReference | Reference)* "'"
     *)
+    (* FIXME: EntityValue is treated as a system literal with a verification
+       in the parser ?? *)
     (*
       [82] NotationDecl ::=
          '<!NOTATION' S Name S
@@ -702,8 +708,6 @@ rule prolog = parse
   | "!NOTATION" space (name as nm) space
     { update_newlines lexbuf;
       token_of_notation_name lexbuf nm }
-
-(* PI *)
 
   | ']' space_opt
     { update_newlines lexbuf;
