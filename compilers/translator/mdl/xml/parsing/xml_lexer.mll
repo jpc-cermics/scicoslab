@@ -435,35 +435,294 @@ let char_ref =
 (* [68] EntityRef ::= '&' Name ';' *)
 let entity_ref = '&' name ';'
 
+(* The eq symbol surrounded by optional spaces. *)
+let eq = space_opt '=' space_opt
+
+let version_num = "1." decimal_digit+
+
+(* [81] EncName ::= [A-Za-z] ([A-Za-z0-9._] | '-')* *)
+let enc_name = alphabetic (alphanumeric | [ '.' '_' '-'])*
+
+let yes_no = "yes" | "no"
+
+let system_literal =
+    ('\"' [^'\"']* '\"')
+  | ('\'' [^'\'']* '\'')
+
 (* #x20 | #xD | #xA | [a-zA-Z0-9] | [-'()+,./:=?;!*#@$_%] *)
-let pubid_char =
+let pubid_char_but_quote =
     alphanumeric
   | [' ' '\r' '\n'
      '-' '(' ')' '+' ',' '.'
      '/' ':' '=' '?' ';' '!'
      '*' '#' '@' '$' '_' '%']
+let pubid_char = '\'' | pubid_char_but_quote
 
-(* The eq symbol surrounded by optional spaces. *)
-let eq = space_opt '=' space_opt
+let pubid_literal =
+    '\"' pubid_char* '\"'
+  | '\'' pubid_char_but_quote* '\''
 
 (* The main entry point of the lexer the token rule. *)
 
-rule s_plus = parse
-  (* [3] S ::= (#x20 | #x9 | #xD | #xA)+ *)
-  | [ ' ' '\t' '\r' ]
-    { s_star lexbuf }
-  | '\n'
-    { incr_line_num lexbuf; s_star lexbuf }
-  | _ { failwith "Waiting for a white character." }
+rule prolog = parse
+  | "<?xml"
+    { XmlDeclStart }
 
-and s_star = parse
-  | [ ' ' '\t' '\r' ]+
-    { s_star lexbuf }
-  | '\n'
-    { incr_line_num lexbuf; s_star lexbuf }
-  | _ { () }
+    (* [24] VersionInfo ::=
+         S 'version' Eq
+         ("'" VersionNum "'" | '"' VersionNum '"') *)
+  | space "version" eq '\'' (version_num as vn) '\''
+    { update_newlines lexbuf;
+      VersionInfo vn}
+  | space "version" eq '\"' (version_num as vn) '\"'
+    { update_newlines lexbuf;
+      VersionInfo vn}
 
-and token = parse
+    (* [80] EncodingDecl ::= S 'encoding' Eq ('"' EncName '"' | "'" EncName "'" ) *)
+  | space "encoding" eq '\"' (enc_name as en) '\"'
+    { update_newlines lexbuf;
+      EncodingDecl en}
+  | space "encoding" eq '\"' (enc_name as en) '\"'
+    { update_newlines lexbuf;
+      EncodingDecl en}
+
+    (* [32] SDDecl ::= S 'standalone' Eq
+                (("'" ('yes' | 'no') "'")
+               | ('"' ('yes' | 'no') '"')) *)
+  | space "standalone" '\'' (yes_no as yn) '\''
+    { update_newlines lexbuf;
+      SDDecl yn}
+  | space "standalone" '\"' (yes_no as yn) '\"'
+    { update_newlines lexbuf;
+      SDDecl yn}
+
+   | space_opt "?>"
+    { update_newlines lexbuf;
+      XmlDeclEnd }
+
+    (* [27] Misc ::= Comment | PI | S *)
+  | "<!--"
+    {
+      comment_start_pos :=
+        Some (lexbuf.lex_start_p, lexbuf.lex_curr_p);
+      in_comment lexbuf;
+      begin match !comment_start_pos with
+      | Some (start_pos, _) -> lexbuf.lex_start_p <- start_pos
+      | _ -> assert false end;
+      let s = get_comment_string () in
+      token_of_comment s
+    }
+
+  | '<?' (name as nm)
+    {
+      pi_start_pos :=
+        Some (lexbuf.lex_start_p, lexbuf.lex_curr_p);
+      in_pi lexbuf;
+      begin match !pi_start_pos with
+      | Some (start_pos, _) -> lexbuf.lex_start_p <- start_pos
+      | _ -> assert false end;
+      token_of_pi lexbuf nm (get_pi_string ())
+    }
+
+  | space
+    { update_newlines lexbuf;
+      Space (get_lexeme_with_newlines lexbuf) }
+
+    (* [25] Eq ::= S? '=' S? *)
+  | space_opt '=' space_opt
+    { update_newlines lexbuf;
+      Eq }
+
+    (* Document Type Definition
+       [28] doctypedecl ::=
+         '<!DOCTYPE' S Name (S ExternalID)? S?
+         ('[' intSubset ']' S?)?
+         '>'
+       [VC: Root Element Type] *)
+  | "<!DOCTYPE" space (name as nm)
+    { update_newlines lexbuf;
+      token_of_doctype_name lexbuf nm }
+
+    (* [75] ExternalID ::=
+           'SYSTEM' S SystemLiteral
+         | 'PUBLIC' S PubidLiteral S SystemLiteral *)
+  | space "SYSTEM" space (system_literal as sl)
+    { update_newlines lexbuf;
+      ExternalIDSystem sl}
+  | space "PUBLIC" space (pubid_literal as pl) (system_literal as sl)
+    { update_newlines lexbuf;
+      ExternalIDPublic (pl, sl)}
+    (* [76] NDataDecl ::= S 'NDATA' S Name *)
+  | space "NDATA" space (name as nm)
+    { update_newlines lexbuf;
+      NDataDecl nm }
+
+  | space_opt '['
+    { update_newlines lexbuf;
+      OpenBracket }
+
+    (* [28a] DeclSep ::= PEReference | S *)
+    (* [69] PEReference ::= '%' Name ';' *)
+    '%' (name as nm) ';'
+    { token_of_pe_reference lexbuf nm }
+
+    (* 28b] intSubset ::= (markupdecl | DeclSep)* *)
+    (* [29] markupdecl ::=
+          elementdecl | AttlistDecl | EntityDecl
+        | NotationDecl | PI | Comment *)
+
+    (* [45] elementdecl ::= '<!ELEMENT' S Name S contentspec S? '>' *)
+  | "!ELEMENT" space (name as nm) space
+    { update_newlines lexbuf;
+      token_of_element_name lexbuf nm }
+
+    (* [46] contentspec ::= 'EMPTY' | 'ANY' | Mixed | children *)
+  | space "EMPTY" space_opt
+    { update_newlines lexbuf;
+      NameEmpty }
+  | space "ANY" space_opt
+    { update_newlines lexbuf;
+      NameAny }
+
+   (* [51] Mixed ::=
+        '(' S? '#PCDATA' (S? '|' S? Name)* S? ')*'
+      | '(' S? '#PCDATA' S? ')' *)
+  | '(' space_opt
+    { update_newlines lexbuf;
+      OpenParen }
+  | space_opt "#PCDATA"
+    {  update_newlines lexbuf;
+       PCDATA }
+  | space_opt '|' space_opt
+    { update_newlines lexbuf;
+      Bar }
+
+  | (nm_token as nm)
+    { token_of_nm_token lexbuf nm }
+
+    (* The nm_token rule is mandatory for Enumeration.
+       Hence, the rule for names must use the preceding one
+       with an additional check.
+  | (name as nm)
+    { update_newlines lexbuf;
+      Name nm } *)
+
+  | space_opt ")*" space_opt
+    { update_newlines lexbuf;
+      CloseParenStar }
+  | space_opt ')'
+    { update_newlines lexbuf;
+      CloseParen }
+
+    (* [52] AttlistDecl ::=
+        '<!ATTLIST' S Name AttDef* S? '>' *)
+  | "!ATTLIST" space (name as nm)
+    { update_newlines lexbuf;
+      token_of_attlist_name lexbuf nm }
+
+    (* [53] AttDef ::= S Name S AttType S DefaultDecl *)
+
+    (* [54] AttType ::= StringType | TokenizedType | EnumeratedType
+       [55] StringType ::= 'CDATA'
+       [56] TokenizedType ::=
+         'ID' [VC: ID] [VC: One ID per Element Type]
+                       [VC: ID Attribute Default]
+       | 'IDREF' [VC: IDREF]
+       | 'IDREFS' [VC: IDREF]
+       | 'ENTITY' [VC: Entity Name]
+       | 'ENTITIES' [VC: Entity Name]
+       | 'NMTOKEN' [VC: Name Token]
+       | 'NMTOKENS' *)
+  | "CDATA" { CDATA }
+  | "ID" { ID }
+  | "IDREF" { IDREF }
+  | "IDREFS" { IDREFS }
+  | "ENTITY" { ENTITY }
+  | "ENTITIES" { ENTITIES }
+  | space_opt "NMTOKEN"
+    { update_newlines lexbuf;
+      NMTOKEN }
+  | "NMTOKENS" { NMTOKENS }
+
+    (* [57] EnumeratedType ::= NotationType | Enumeration
+    (* [58] NotationType ::= 'NOTATION' S '(' S? Name (S? '|' S? Name)* S? ')'
+         [VC: Notation Attributes]
+         [VC: One Notation Per Element Type]
+         [VC: No Notation on Empty Element]
+         [VC: No Duplicate Tokens] *)
+  | "NOTATION" space '(' space_opt (name as nm)
+    { update_newlines lexbuf;
+      token_of_notation_name lexbuf nm }
+    (* [59] Enumeration ::= '(' S? Nmtoken (S? '|' S? Nmtoken)* S? ')'
+         [VC: Enumeration] [VC: No Duplicate Tokens] *)
+    (* [60] DefaultDecl ::=
+         '#REQUIRED' | '#IMPLIED'
+       | (('#FIXED' S)? AttValue)
+         [VC: Required Attribute]
+         [VC: Attribute Default Value Syntactically Correct]
+         [WFC: No < in Attribute Values]
+         [VC: Fixed Attribute Default]
+         [WFC: No External Entity References] *)
+  | "#REQUIRED" { REQUIRED }
+  | "#IMPLIED" { IMPLIED }
+  | "#FIXED" space (* should expand AttValue *)
+    { update_newlines lexbuf;
+      FIXED }
+
+(*
+[70]           EntityDecl           ::=           GEDecl | PEDecl
+[71]           GEDecl           ::=           '<!ENTITY' S Name S EntityDef S? '>'
+[72]           PEDecl           ::=           '<!ENTITY' S '%' S Name S PEDef S? '>'
+[73]           EntityDef           ::=           EntityValue | (ExternalID NDataDecl?)
+[74]           PEDef           ::=           EntityValue | ExternalID
+*)
+  | "<!ENTITY" space (name as nm) space
+    { update_newlines lexbuf;
+      token_of_ge_decl_name lexbuf nm }
+  | "<!ENTITY" space '%' space (name as nm) space
+    { update_newlines lexbuf;
+      token_of_pe_decl_name lexbuf nm }
+(*
+[73]           EntityDef           ::=           EntityValue | (ExternalID NDataDecl?)
+[74]           PEDef           ::=           EntityValue | ExternalID
+*)
+
+(*
+[9]           EntityValue           ::=           '"' ([^%&"] | PEReference | Reference)* '"'
+        |  "'" ([^%&'] | PEReference | Reference)* "'"
+*)
+
+(*
+[82]           NotationDecl           ::=           '<!NOTATION' S Name S (ExternalID | PublicID) S? '>'        [VC: Unique Notation Name]
+[83]           PublicID           ::=           'PUBLIC' S PubidLiteral
+*)
+
+  | "!NOTATION" space (name as nm) space
+    { update_newlines lexbuf;
+      token_of_notation_name lexbuf nm }
+
+(* PI *)
+
+  | ']' space_opt
+    { update_newlines lexbuf;
+      CloseBracket }
+
+(*
+  | ('\"' | '\'') as c
+    {
+      system_literal_start_pos :=
+        Some (lexbuf.lex_start_p, lexbuf.lex_curr_p);
+      in_system_literal c lexbuf;
+      begin match !system_literal_start_pos with
+      | Some (start_pos, _) -> lexbuf.lex_start_p <- start_pos
+      | _ -> assert false end;
+      SystemLiteral (get_system_literal_string ())
+    }
+*)
+
+
+
+and element = parse
   | '<'
     { in_markup lexbuf }
   | '>' space_opt '<'
@@ -499,25 +758,6 @@ and token = parse
   | '%' (name as nm) ';'
     { token_of_pe_reference lexbuf nm }
 
-  | "#PCDATA" { PCDATA }
-  | "#REQUIRED" { REQUIRED }
-  | "#IMPLIED" { IMPLIED }
-  | "#FIXED" { FIXED }
-
-  | "CDATA" { CDATA }
-  | "ID" { ID }
-  | "IDREF" { IDREF }
-  | "IDREFS" { IDREFS }
-  | "ENTITY" { ENTITY }
-  | "ENTITIES" { ENTITIES }
-  | space_opt "NMTOKEN"
-    { update_newlines lexbuf;
-      NMTOKEN }
-  | "NMTOKENS" { NMTOKENS }
-
-  | "NOTATION" space '(' space_opt (name as nm)
-    { update_newlines lexbuf;
-      token_of_notation_name lexbuf nm }
 
   | '(' space_opt
     { update_newlines lexbuf;
@@ -529,28 +769,6 @@ and token = parse
     { update_newlines lexbuf;
       CloseConditionalSect }
 
-  | space "version"
-    { update_newlines lexbuf;
-      Version }
-  | space "encoding"
-    { update_newlines lexbuf;
-      Encoding }
-  | space "standalone"
-    { update_newlines lexbuf;
-      Standalone }
-
-  | space "SYSTEM"
-    { update_newlines lexbuf;
-      NameSystem }
-  | space "PUBLIC"
-    { update_newlines lexbuf;
-      NamePublic }
-  | space "EMPTY" space_opt
-    { update_newlines lexbuf;
-      NameEmpty }
-  | space "ANY" space_opt
-    { update_newlines lexbuf;
-      NameAny }
     (* FIXED: Should remove this rule ?
        difficult, since we should preserve spacing and allow space_opt in
        element_decl, hence after content_spec, hence after children and mixed
@@ -564,9 +782,6 @@ and token = parse
     { update_newlines lexbuf;
       Space (get_lexeme_with_newlines lexbuf) }
 
-  | space_opt "?>"
-    { update_newlines lexbuf;
-      XmlDeclEnd }
   | space_opt '?' space_opt
     { update_newlines lexbuf;
       Question }
@@ -580,15 +795,6 @@ and token = parse
     { update_newlines lexbuf;
       Slash }
 
-  | space_opt '['
-    { update_newlines lexbuf;
-      OpenBracket }
-  | space_opt ')'
-    { update_newlines lexbuf;
-      CloseParen }
-  | space_opt ")*" space_opt
-    { update_newlines lexbuf;
-      CloseParenStar }
   | space_opt ")?" space_opt
     { update_newlines lexbuf;
       CloseParenQuestion }
@@ -599,9 +805,6 @@ and token = parse
   | space_opt ',' space_opt
     { update_newlines lexbuf;
       Comma }
-  | space_opt '|' space_opt
-    { update_newlines lexbuf;
-      Bar }
   | space_opt '=' space_opt
     { update_newlines lexbuf;
       Eq }
@@ -628,24 +831,6 @@ and token = parse
   | space_opt eof { Eof }
 
 and in_markup = parse
-  | "!DOCTYPE" space (name as nm)
-    { update_newlines lexbuf;
-      token_of_doctype_name lexbuf nm }
-  | "!ELEMENT" space (name as nm) space
-    { update_newlines lexbuf;
-      token_of_element_name lexbuf nm }
-  | "!NOTATION" space (name as nm) space
-    { update_newlines lexbuf;
-      token_of_notation_name lexbuf nm }
-  | "!ATTLIST" space (name as nm)
-    { update_newlines lexbuf;
-      token_of_attlist_name lexbuf nm }
-  | "!ENTITY" space (name as nm) space
-    { update_newlines lexbuf;
-      token_of_ge_decl_name lexbuf nm }
-  | "!ENTITY" space '%' space (name as nm) space
-    { update_newlines lexbuf;
-      token_of_pe_decl_name lexbuf nm }
   | "![CDATA["
     { cdata_start_pos :=
         Some (lexbuf.lex_start_p, lexbuf.lex_curr_p);
@@ -675,8 +860,6 @@ and in_markup = parse
       token_of_comment s
     }
 
-  | "?xml"
-    { XmlDeclStart }
   | '?' (name as nm)
     {
       pi_start_pos :=
@@ -753,6 +936,21 @@ and tag_attributes tag accu = parse
   | eof
     { failwith "Unterminated tag"
       (*raise (Error (Unterminated "tag", start_pos, end_pos))*) }
+
+(* [3] S ::= (#x20 | #x9 | #xD | #xA)+ *)
+and s_plus = parse
+  | [ ' ' '\t' '\r' ]
+    { s_star lexbuf }
+  | '\n'
+    { incr_line_num lexbuf; s_star lexbuf }
+  | _ { failwith "Waiting for a white character." }
+
+and s_star = parse
+  | [ ' ' '\t' '\r' ]+
+    { s_star lexbuf }
+  | '\n'
+    { incr_line_num lexbuf; s_star lexbuf }
+  | _ { () }
 
 (* Comment ::= "<!--" ((Char - '-') | ('-' (Char - '-')))* "-->" *)
 and in_comment = parse
@@ -880,6 +1078,7 @@ and in_char_data = parse
       store_char_data_string text;
       in_char_data_after_first_char lexbuf; }
 (*  | eof { unterminated_char_data () }*)
+
 and in_char_data_after_first_char = parse
   | "]]>"
     { match !char_data_start_pos with
