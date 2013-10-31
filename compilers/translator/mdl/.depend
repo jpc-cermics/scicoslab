@@ -294,10 +294,13 @@
     ./parsing/mdl_parse_error.cmx ./parsing/mdl_lexer.cmx \
     ./parsing/location.cmx ./configuration/configuration.cmx \
     ./parsing/main_gen.cmi
+./xml/parsing/xml_lexer_types.cmi :
+./xml/parsing/xml_lexer_types_print.cmo : ./xml/parsing/xml_lexer_types.cmi
+./xml/parsing/xml_lexer_types_print.cmx : ./xml/parsing/xml_lexer_types.cmi
 ./xml/parsing/xml_lexer.cmo : ./xml/parsing/xml_parser.cmi \
-    ./configuration/configuration.cmi
+    ./xml/parsing/xml_lexer_types.cmi ./configuration/configuration.cmi
 ./xml/parsing/xml_lexer.cmx : ./xml/parsing/xml_parser.cmx \
-    ./configuration/configuration.cmx
+    ./xml/parsing/xml_lexer_types.cmi ./configuration/configuration.cmx
 ./xml/parsing/xml_parser_print.cmo : ./xml/parsing/xml_parser.cmi \
     ./derive/lib_print.cmi
 ./xml/parsing/xml_parser_print.cmx : ./xml/parsing/xml_parser.cmx \

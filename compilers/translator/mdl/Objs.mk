@@ -228,6 +228,7 @@ MDL_PARSING_CAML_GENERATED_FILES=\
 # Directory XML/parsing
 
 XML_LEX_BYT_OBJS=\
+ $(XML_PARSING_DIR)/xml_lexer_types_print.cmo\
  $(XML_PARSING_DIR)/xml_lexer.cmo\
  $(XML_PARSING_DIR)/xml_parser_print.cmo\
 
@@ -235,16 +236,22 @@ XML_LEX_BYT_OBJS=\
 # $(XML_PARSING_DIR)/xml_to_tokens.cmo\
 
 XML_LEX_CAML_FILES=\
-  $(XML_LEX_BYT_OBJS:.cmo=.ml)\
+ $(XML_PARSING_DIR)/xml_lexer_types.mli\
+ $(XML_LEX_BYT_OBJS:.cmo=.ml)\
 
 # $(XML_PARSING_DIR)/xml_to_tokens.mli\
 
 XML_LEX_CAML_GENERATED_FILES=\
- $(XML_PARSING_DIR)/xml_lexer.ml\
+ $(XML_PARSING_DIR)/xml_lexer_types_print.ml\
+ $(XML_PARSING_DIR)/xml_parser.mli\
  $(XML_PARSING_DIR)/xml_parser_print.ml\
+ $(XML_PARSING_DIR)/xml_lexer.ml\
 
 $(XML_PARSING_DIR)/xml_parser_print.ml: $(XML_PARSING_DIR)/xml_parser.mli
 	$(CAML_GEN) $(XML_PARSING_DIR)/xml_parser.mli
+
+$(XML_PARSING_DIR)/xml_lexer_types_print.ml: $(XML_PARSING_DIR)/xml_lexer_types.mli
+	$(CAML_GEN) $(XML_PARSING_DIR)/xml_lexer_types.mli
 
 XML_PARSE_BYT_OBJS=\
  $(XML_PARSING_DIR)/xml_ast_print.cmo\
@@ -259,7 +266,6 @@ XML_PARSE_CAML_FILES=\
 
 XML_PARSE_CAML_GENERATED_FILES=\
  $(XML_PARSING_DIR)/xml_ast_print.ml\
- $(XML_PARSING_DIR)/xml_parser.mli\
  $(XML_PARSING_DIR)/xml_parser.ml\
 
 $(XML_PARSING_DIR)/xml_ast_print.ml: $(XML_PARSING_DIR)/xml_ast.mli

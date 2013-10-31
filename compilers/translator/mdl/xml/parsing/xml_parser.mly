@@ -27,10 +27,6 @@ let not_implemented s =
   failwith (Format.sprintf "Xml_parser.%s not implemented" s)
 ;;
 
-(* FIXME: validity checks. *)
-let make_pubid_literal s = s
-;;
-
 (* FIXME: should check validity of the system literal. *)
 let make_xml_name nm_token = nm_token;;
 (* FIXME: validity checks. *)
@@ -202,13 +198,16 @@ let make_content_spec_particle_mod_name nm spec_mod =
 
 %token <string * string> PI
 
-%start document
-%type <Xml_ast.document> document
+%start prolog
+%type <Xml_ast.prolog> prolog
+
+%start element
+%type <Xml_ast.element> element
 
 %%
 
 /* [1] document ::= prolog element Misc* */
-document :
+/* document :
  | prolog element misc_star
    {
      Xml_document {
@@ -216,7 +215,7 @@ document :
        element = $2;
        misc_star = $3;
      }
-   }
+   } */
 /* | prolog element misc_star CharData
    {
      check_is_empty_CharData $4;
@@ -232,7 +231,7 @@ document :
 /* Document/Prolog */
 
 /* [22] prolog ::= XMLDecl? Misc* (doctypedecl Misc*)? */
-prolog : xml_decl_opt misc_star doc_type_decl_opt
+prolog : xml_decl_opt misc_star doc_type_decl_opt Eof
   {
     let misc_star, xml_doc_type_decl =
       match $3 with
@@ -595,10 +594,6 @@ entity_value :
 notation_decl :
   | NotationName external_id { Notation_decl ($1, External_id $2) }
   | NotationName PublicID { Notation_decl ($1, Public_id $2) }
-;
-
-pubid_literal :
-  | SystemLiteral { make_pubid_literal $1 }
 ;
 
 /* FIXME: To be implemented */

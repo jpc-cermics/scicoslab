@@ -62,5 +62,7 @@ type token =
   | ElementName of (string)
   | PI of (string * string)
 
-val document :
-  (Lexing.lexbuf  -> token) -> Lexing.lexbuf -> Xml_ast.document
+val prolog :
+  (Lexing.lexbuf  -> token) -> Lexing.lexbuf -> Xml_ast.prolog
+val element :
+  (Lexing.lexbuf  -> token) -> Lexing.lexbuf -> Xml_ast.element

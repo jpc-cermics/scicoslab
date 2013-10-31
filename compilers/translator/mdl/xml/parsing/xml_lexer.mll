@@ -767,7 +767,7 @@ and prolog = parse
     { update_newlines lexbuf;
       prolog lexbuf }
 
-  | '<' { Eof }
+  | _ { Eof }
 (*
   | ('\"' | '\'') as c
     {

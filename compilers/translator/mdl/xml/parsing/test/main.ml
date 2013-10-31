@@ -13,6 +13,8 @@
 
 (* $Id: main.ml 4947 2011-09-20 21:27:50Z weis $ *)
 
+open Xml_ast;;
+
 let lex_start ppf lexbuf =
   let token = Xml_lexer.start lexbuf in
   Format.fprintf ppf "start token: %a@."
@@ -54,24 +56,48 @@ let main_start_lex = main_lex (do_lex (treat_lex_file lex_start));;
 let main_prolog_lex = main_lex (do_lex (treat_lex_file lex_prolog));;
 let main_element_lex = main_lex (do_lex (treat_lex_file lex_element));;
 
-(*
-let parse ppf lexbuf =
-  let document = Xml_parser.document Xml_lexer.token lexbuf in
-  Xml_ast_print.print_document ppf document
+let parse_prolog lexbuf = Xml_parser.prolog Xml_lexer.prolog lexbuf;;
+let parse_element lexbuf = Xml_parser.element Xml_lexer.element lexbuf;;
+
+let empty_prolog = Xml_ast.Xml_prolog {
+  xml_decl = None;
+  xml_misc_star = [];
+  xml_doc_type_decl = None;
+}
+;;
+
+let parse_file fname =
+  let ic = Path.open_in fname in
+  let lexbuf = Lexing.from_channel ic in
+  let start_token = Xml_lexer.start lexbuf in
+  Format.eprintf "start token: %a@."
+    Xml_lexer_types_print.print_start_document start_token;
+
+  Path.close_in ic;
+  let ic = Path.open_in fname in
+  let lexbuf = Lexing.from_channel ic in
+
+  let prolog =
+    match start_token with
+    | Xml_lexer_types.Start_prolog ->
+      parse_prolog lexbuf
+    | Xml_lexer_types.Start_element ->
+      empty_prolog in
+
+  let element = parse_element lexbuf in
+  Xml_document { prolog = prolog; element = element; misc_star = []; }
 ;;
 
 let treat_parse_file ppf fname =
-  let ic = Path.open_in fname in
-  let lexbuf = Lexing.from_channel ic in
-  parse ppf lexbuf
+  let document = parse_file fname in
+  Xml_ast_print.print_document ppf document
 ;;
 
 let do_parse = Main_gen.do_phase "parse" treat_parse_file;;
 
 let main_parse ppf = Arguments.main do_parse ppf;;
-*)
 
-main_prolog_lex Format.std_formatter;;
+main_parse Format.std_formatter;;
 
 (*
  Local Variables:
