@@ -462,8 +462,7 @@ let pubid_literal =
     '\"' pubid_char* '\"'
   | '\'' pubid_char_but_quote* '\''
 
-(* The main entry point of the lexer the token rule. *)
-
+(* The entry point for lexing a prolog. *)
 rule prolog = parse
   | "<?xml"
     { XmlDeclStart }
@@ -723,6 +722,7 @@ rule prolog = parse
     }
 *)
 
+(* The entry point for lexing an element. *)
 and element = parse
   | '<'
     { in_markup lexbuf }
