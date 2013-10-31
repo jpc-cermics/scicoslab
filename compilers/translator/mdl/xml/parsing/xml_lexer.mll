@@ -513,7 +513,7 @@ rule prolog = parse
       token_of_comment s
     }
 
-  | '<?' (name as nm)
+  | "<?" (name as nm)
     {
       pi_start_pos :=
         Some (lexbuf.lex_start_p, lexbuf.lex_curr_p);
@@ -563,7 +563,7 @@ rule prolog = parse
 
     (* [28a] DeclSep ::= PEReference | S *)
     (* [69] PEReference ::= '%' Name ';' *)
-    '%' (name as nm) ';'
+  | '%' (name as nm) ';'
     { token_of_pe_reference lexbuf nm }
 
     (* 28b] intSubset ::= (markupdecl | DeclSep)* *)
@@ -644,7 +644,7 @@ rule prolog = parse
       NMTOKEN }
   | "NMTOKENS" { NMTOKENS }
 
-    (* [57] EnumeratedType ::= NotationType | Enumeration
+    (* [57] EnumeratedType ::= NotationType | Enumeration *)
     (* [58] NotationType ::= 'NOTATION' S '(' S? Name (S? '|' S? Name)* S? ')'
          [VC: Notation Attributes]
          [VC: One Notation Per Element Type]
@@ -669,33 +669,36 @@ rule prolog = parse
     { update_newlines lexbuf;
       FIXED }
 
-(*
-[70]           EntityDecl           ::=           GEDecl | PEDecl
-[71]           GEDecl           ::=           '<!ENTITY' S Name S EntityDef S? '>'
-[72]           PEDecl           ::=           '<!ENTITY' S '%' S Name S PEDef S? '>'
-[73]           EntityDef           ::=           EntityValue | (ExternalID NDataDecl?)
-[74]           PEDef           ::=           EntityValue | ExternalID
-*)
+    (*
+      [70] EntityDecl ::= GEDecl | PEDecl
+      [71] GEDecl ::= '<!ENTITY' S Name S EntityDef S? '>'
+      [72] PEDecl ::= '<!ENTITY' S '%' S Name S PEDef S? '>'
+      [73] EntityDef ::= EntityValue | (ExternalID NDataDecl?)
+      [74] PEDef ::= EntityValue | ExternalID
+    *)
   | "<!ENTITY" space (name as nm) space
     { update_newlines lexbuf;
       token_of_ge_decl_name lexbuf nm }
   | "<!ENTITY" space '%' space (name as nm) space
     { update_newlines lexbuf;
       token_of_pe_decl_name lexbuf nm }
-(*
-[73]           EntityDef           ::=           EntityValue | (ExternalID NDataDecl?)
-[74]           PEDef           ::=           EntityValue | ExternalID
-*)
+    (*
+      [73] EntityDef ::= EntityValue | (ExternalID NDataDecl?)
+      [74] PEDef ::= EntityValue | ExternalID
+    *)
 
-(*
-[9]           EntityValue           ::=           '"' ([^%&"] | PEReference | Reference)* '"'
-        |  "'" ([^%&'] | PEReference | Reference)* "'"
-*)
-
-(*
-[82]           NotationDecl           ::=           '<!NOTATION' S Name S (ExternalID | PublicID) S? '>'        [VC: Unique Notation Name]
-[83]           PublicID           ::=           'PUBLIC' S PubidLiteral
-*)
+    (*
+      [9] EntityValue ::=
+             '"' ([^%&"] | PEReference | Reference)* '"'
+          |  "'" ([^%&'] | PEReference | Reference)* "'"
+    *)
+    (*
+      [82] NotationDecl ::=
+         '<!NOTATION' S Name S
+         (ExternalID | PublicID) S? '>'
+         [VC: Unique Notation Name]
+      [83] PublicID ::= 'PUBLIC' S PubidLiteral
+    *)
 
   | "!NOTATION" space (name as nm) space
     { update_newlines lexbuf;
@@ -719,8 +722,6 @@ rule prolog = parse
       SystemLiteral (get_system_literal_string ())
     }
 *)
-
-
 
 and element = parse
   | '<'
