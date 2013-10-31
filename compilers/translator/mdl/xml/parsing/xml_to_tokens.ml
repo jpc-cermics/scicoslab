@@ -17,11 +17,19 @@
 let read_file efname =
   let ic = Path.open_explicit_in efname in
   let lexbuf = Lexing.from_channel ic in
-  (fun () -> Xml_lexer.token lexbuf)
+  let start_token = Xml_lexer.start lexbuf in
+  close_in ic;
+
+  let ic = Path.open_explicit_in efname in
+  let lexbuf = Lexing.from_channel ic in
+
+  match start_token with
+  | Xml_lexer_types.Start_prolog -> (fun () -> Xml_lexer.prolog lexbuf)
+  | Xml_lexer_types.Start_element -> (fun () -> Xml_lexer.element lexbuf)
 ;;
 
 (*
  Local Variables:
-  compile-command: "cd ..; make"
+  compile-command: "cd ../..; make"
   End:
 *)

@@ -13,25 +13,48 @@
 
 (* $Id: main.ml 4947 2011-09-20 21:27:50Z weis $ *)
 
-let lex ppf lexbuf =
+let lex_start ppf lexbuf =
+  let token = Xml_lexer.start lexbuf in
+  Format.fprintf ppf "start token: %a@."
+    Xml_lexer_types_print.print_start_document token
+;;
+
+let lex_prolog ppf lexbuf =
   let rec loop i =
-    let token = Xml_lexer.token lexbuf in
-    Format.fprintf ppf "token %d: %a@." i Xml_parser_print.print_token token;
+    let token = Xml_lexer.prolog lexbuf in
+    Format.fprintf ppf "prolog token %d: %a@."
+      i Xml_parser_print.print_token token;
     if token <> Xml_parser.Eof then
       loop (succ i) in
   loop 1
 ;;
 
-let treat_lex_file ppf fname =
+let lex_element ppf lexbuf =
+  let rec loop i =
+    let token = Xml_lexer.element lexbuf in
+    Format.fprintf ppf "element token %d: %a@." i Xml_parser_print.print_token token;
+    if token <> Xml_parser.Eof then
+      loop (succ i) in
+  loop 1
+;;
+
+let treat_lex_file lex ppf fname =
   let ic = Path.open_in fname in
   let lexbuf = Lexing.from_channel ic in
   lex ppf lexbuf
 ;;
 
-let do_lex = Main_gen.do_phase "lex" treat_lex_file;;
+let do_lex treat_lex_file =
+  Main_gen.do_phase "lex" treat_lex_file
+;;
 
-let main_lex ppf = Arguments.main do_lex ppf;;
+let main_lex do_lex ppf = Arguments.main do_lex ppf;;
 
+let main_start_lex = main_lex (do_lex (treat_lex_file lex_start));;
+let main_prolog_lex = main_lex (do_lex (treat_lex_file lex_prolog));;
+let main_element_lex = main_lex (do_lex (treat_lex_file lex_element));;
+
+(*
 let parse ppf lexbuf =
   let document = Xml_parser.document Xml_lexer.token lexbuf in
   Xml_ast_print.print_document ppf document
@@ -46,8 +69,9 @@ let treat_parse_file ppf fname =
 let do_parse = Main_gen.do_phase "parse" treat_parse_file;;
 
 let main_parse ppf = Arguments.main do_parse ppf;;
+*)
 
-main_lex Format.std_formatter;;
+main_start_lex Format.std_formatter;;
 
 (*
  Local Variables:

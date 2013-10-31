@@ -21,6 +21,7 @@
 
 open Lexing;;
 open Xml_parser;;
+open Xml_lexer_types;;
 
 let debug s =
   Format.eprintf "%s@." s
@@ -462,11 +463,29 @@ let pubid_literal =
     '\"' pubid_char* '\"'
   | '\'' pubid_char_but_quote* '\''
 
+(* The main entry point lexer (to check if there is a prolog) *)
+(* A Prolog starts with either
+   | "<?" (XMLDecl or Misc/PI)
+   | "<!--" (Misc/Comment)
+   | space (Misc/S)
+   | "<!DOCTYPE" (doctypedecl)
+   hence a prolog starts either with "<?" or "<!" or space. *)
+rule start = parse
+  | "<?" | "<!" | space
+    { Xml_lexer_types.Start_prolog }
+  | '<'
+    { Start_element }
+
 (* The entry point for lexing a prolog. *)
-rule prolog = parse
-    (* FIXME
-      Prolog ::=
-      '<?xml' ... *)
+and prolog = parse
+    (* [22]     prolog     ::=          XMLDecl? Misc* (doctypedecl Misc* )? *)
+    (* a Prolog starts with either
+       | "<?" (XMLDecl or Misc/PI)
+       | "<!--" (Misc/Comment)
+       | space (Misc/S)
+       | "<!DOCTYPE" (doctypedecl)
+       hence a prolog starts either with "<?" or "<!" or space.
+       '<?xml' ... *)
   | "<?xml"
     { XmlDeclStart }
 
