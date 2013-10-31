@@ -783,6 +783,7 @@ and prolog = parse
 
 (* The entry point for lexing an element. *)
 and element = parse
+(*  | [^'\000']* { failwith (Lexing.lexeme lexbuf) } *)
   | '<'
     { in_markup lexbuf }
   | '>' space_opt '<'
@@ -874,8 +875,12 @@ and element = parse
     { token_of_name lexbuf nm }
 *)
 
-  | (nm_token as nm)
-    { token_of_nm_token lexbuf nm }
+  (* HACK: the '<' is consummed by the prolog lexer/parser
+     that rule must be used only once
+     if the document has no prolog, that rule must not be used *)
+  | (name as nm)
+    { let tag = tag_of_name lexbuf nm in
+      tag_attributes tag [] lexbuf }
 
   | ('\"' | '\'') as c
     {
