@@ -713,6 +713,10 @@ rule prolog = parse
     { update_newlines lexbuf;
       token_of_notation_name lexbuf nm }
 
+  | space "PUBLIC" space (pubid_literal as pl)
+    { update_newlines lexbuf;
+      PublicID (pl)}
+
   | ']' space_opt
     { update_newlines lexbuf;
       CloseBracket }

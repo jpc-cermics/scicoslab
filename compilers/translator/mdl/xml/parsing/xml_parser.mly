@@ -20,9 +20,6 @@
 
 open Xml_ast;;
 
-(* FIXME: Should verify 1. [0-9]+ *)
-let make_version s = s;;
-
 (* FIXME: validity checks. *)
 let make_enc_name s = s;;
 
@@ -152,8 +149,9 @@ let make_content_spec_particle_mod_name nm spec_mod =
 %token XmlDeclStart
 %token XmlDeclEnd
 
-%token NameSystem
-%token NamePublic
+%token <string> ExternalIDSystem
+%token <string * string> ExternalIDPublic
+%token <string> PublicID
 %token NameEmpty
 %token NameAny
 %token PCDATA
@@ -172,9 +170,10 @@ let make_content_spec_particle_mod_name nm spec_mod =
 %token INCLUDE
 %token IGNORE
 
-%token Version
-%token Encoding
-%token Standalone
+%token <string> VersionInfo
+%token <string> EncodingDecl
+%token <string> SDDecl
+%token <string> NDataDecl
 
 %token <string> AttlistName
 %token <string> Reference
@@ -255,38 +254,38 @@ xml_decl_opt :
 
 /* [23] XMLDecl ::= '<?xml' VersionInfo EncodingDecl? SDDecl? S? '?>' */
 xml_decl :
-  | XmlDeclStart version_info encoding_decl_opt sdd_decl_opt XmlDeclEnd
+  | XmlDeclStart VersionInfo encoding_decl_opt sdd_decl_opt XmlDeclEnd
     { make_xml_decl $2 $3 $4 }
 ;
 
 /* [24] VersionInfo ::= S 'version' Eq ("'" VersionNum "'" | '"' VersionNum '"') */
 /* [25] Eq ::= S? '=' S? */
 /* [26] VersionNum ::= '1.' [0-9]+ */
-version_info :
+/* version_info :
   | Version Eq SystemLiteral { make_version $3 }
-;
+; */
 
 encoding_decl_opt :
   | { None }
-  | encoding_decl { Some $1 }
+  | EncodingDecl { Some (make_enc_name $1) }
 ;
 
 /* [80] EncodingDecl ::= S 'encoding' Eq ('"' EncName '"' | "'" EncName "'") */
 /* EncName ::= SystemLiteral with some constraints. */
-encoding_decl :
+/* encoding_decl :
   | Encoding Eq SystemLiteral
     { make_enc_name $3 }
-;
+; */
 
 sdd_decl_opt :
   | { None }
-  | sdd_decl { Some $1 }
+  | SDDecl { Some (make_sdd_decl $1) }
 ;
 
-sdd_decl :
+/* sdd_decl :
   | Standalone Eq SystemLiteral
     { make_sdd_decl $3 }
-;
+; */
 
 /* Document/Prolog/doc_type_decl_opt */
 doc_type_decl_opt :
@@ -313,13 +312,15 @@ external_id_opt :
 ;
 
 external_id :
-  | NameSystem SystemLiteral { System $2 }
-  | public_id SystemLiteral { Public ($1, $2) }
+  | ExternalIDSystem { System $1 }
+  | ExternalIDPublic
+    { let pl, sl = $1 in
+      Public (pl, sl) }
 ;
 
-public_id :
+/* public_id :
   | NamePublic pubid_literal { $2 }
-;
+; */
 
 /* Document/Prolog/doc_type_decl_opt/int_subset_outer_opt */
 int_subset_outer_opt :
@@ -593,7 +594,7 @@ entity_value :
    [83] PublicID     ::= 'PUBLIC' S PubidLiteral */
 notation_decl :
   | NotationName external_id { Notation_decl ($1, External_id $2) }
-  | NotationName public_id { Notation_decl ($1, Public_id $2) }
+  | NotationName PublicID { Notation_decl ($1, Public_id $2) }
 ;
 
 pubid_literal :

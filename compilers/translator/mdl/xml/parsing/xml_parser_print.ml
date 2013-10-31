@@ -23,8 +23,17 @@ let print_token ppf = function
   | Xml_parser.Bar -> Format.fprintf ppf "%s" "Bar"
   | Xml_parser.XmlDeclStart -> Format.fprintf ppf "%s" "XmlDeclStart"
   | Xml_parser.XmlDeclEnd -> Format.fprintf ppf "%s" "XmlDeclEnd"
-  | Xml_parser.NameSystem -> Format.fprintf ppf "%s" "NameSystem"
-  | Xml_parser.NamePublic -> Format.fprintf ppf "%s" "NamePublic"
+  | Xml_parser.ExternalIDSystem s ->
+    Format.fprintf ppf "@[<1>%s@ " "ExternalIDSystem";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Xml_parser.ExternalIDPublic (s, s0) ->
+    Format.fprintf ppf "@[<1>%s@ " "ExternalIDPublic";
+    Format.fprintf ppf "%,@[<1>(@,"; Lib_print.print_quoted_string ppf s;
+    Format.fprintf ppf "%,,@ "; Lib_print.print_quoted_string ppf s0;
+    Format.fprintf ppf "%,@,)@]"; Format.fprintf ppf "%,@]"
+  | Xml_parser.PublicID s ->
+    Format.fprintf ppf "@[<1>%s@ " "PublicID";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
   | Xml_parser.NameEmpty -> Format.fprintf ppf "%s" "NameEmpty"
   | Xml_parser.NameAny -> Format.fprintf ppf "%s" "NameAny"
   | Xml_parser.PCDATA -> Format.fprintf ppf "%s" "PCDATA"
@@ -41,9 +50,18 @@ let print_token ppf = function
   | Xml_parser.FIXED -> Format.fprintf ppf "%s" "FIXED"
   | Xml_parser.INCLUDE -> Format.fprintf ppf "%s" "INCLUDE"
   | Xml_parser.IGNORE -> Format.fprintf ppf "%s" "IGNORE"
-  | Xml_parser.Version -> Format.fprintf ppf "%s" "Version"
-  | Xml_parser.Encoding -> Format.fprintf ppf "%s" "Encoding"
-  | Xml_parser.Standalone -> Format.fprintf ppf "%s" "Standalone"
+  | Xml_parser.VersionInfo s ->
+    Format.fprintf ppf "@[<1>%s@ " "VersionInfo";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Xml_parser.EncodingDecl s ->
+    Format.fprintf ppf "@[<1>%s@ " "EncodingDecl";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Xml_parser.SDDecl s ->
+    Format.fprintf ppf "@[<1>%s@ " "SDDecl";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Xml_parser.NDataDecl s ->
+    Format.fprintf ppf "@[<1>%s@ " "NDataDecl";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
   | Xml_parser.AttlistName s ->
     Format.fprintf ppf "@[<1>%s@ " "AttlistName";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"

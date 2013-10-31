@@ -18,8 +18,9 @@ type token =
   | Bar
   | XmlDeclStart
   | XmlDeclEnd
-  | NameSystem
-  | NamePublic
+  | ExternalIDSystem of (string)
+  | ExternalIDPublic of (string * string)
+  | PublicID of (string)
   | NameEmpty
   | NameAny
   | PCDATA
@@ -36,9 +37,10 @@ type token =
   | FIXED
   | INCLUDE
   | IGNORE
-  | Version
-  | Encoding
-  | Standalone
+  | VersionInfo of (string)
+  | EncodingDecl of (string)
+  | SDDecl of (string)
+  | NDataDecl of (string)
   | AttlistName of (string)
   | Reference of (string)
   | Space of (string)
