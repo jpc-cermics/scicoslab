@@ -597,7 +597,7 @@ and prolog = parse
         | NotationDecl | PI | Comment *)
 
     (* [45] elementdecl ::= '<!ELEMENT' S Name S contentspec S? '>' *)
-  | "!ELEMENT" space (name as nm) space
+  | "<!ELEMENT" space (name as nm) space
     { update_newlines lexbuf;
       token_of_element_name lexbuf nm }
 
@@ -635,13 +635,19 @@ and prolog = parse
   | space_opt ")*" space_opt
     { update_newlines lexbuf;
       CloseParenStar }
+  | space_opt ")+" space_opt
+    { update_newlines lexbuf;
+      CloseParenPlus }
+  | space_opt ")?" space_opt
+    { update_newlines lexbuf;
+      CloseParenQuestion }
   | space_opt ')'
     { update_newlines lexbuf;
       CloseParen }
 
     (* [52] AttlistDecl ::=
         '<!ATTLIST' S Name AttDef* S? '>' *)
-  | "!ATTLIST" space (name as nm)
+  | "<!ATTLIST" space (name as nm)
     { update_newlines lexbuf;
       token_of_attlist_name lexbuf nm }
 
@@ -713,13 +719,30 @@ and prolog = parse
       [74] PEDef ::= EntityValue | ExternalID
     *)
 
+
     (*
       [9] EntityValue ::=
              '"' ([^%&"] | PEReference | Reference)* '"'
           |  "'" ([^%&'] | PEReference | Reference)* "'"
     *)
     (* FIXME: EntityValue is treated as a system literal with a verification
-       in the parser ?? *)
+       in the parser.
+       The verification must ensure that references (entities, characters and
+       parameter-entities) are well formed. *)
+
+    (* [11] SystemLiteral ::=
+            ('"' [^"]* '"') | ("'" [^']* "'") *)
+  | ('\"' | '\'') as c
+    {
+      system_literal_start_pos :=
+        Some (lexbuf.lex_start_p, lexbuf.lex_curr_p);
+      in_system_literal c lexbuf;
+      begin match !system_literal_start_pos with
+      | Some (start_pos, _) -> lexbuf.lex_start_p <- start_pos
+      | _ -> assert false end;
+      SystemLiteral (get_system_literal_string ())
+    }
+
     (*
       [82] NotationDecl ::=
          '<!NOTATION' S Name S
@@ -728,7 +751,7 @@ and prolog = parse
       [83] PublicID ::= 'PUBLIC' S PubidLiteral
     *)
 
-  | "!NOTATION" space (name as nm) space
+  | "<!NOTATION" space (name as nm) space
     { update_newlines lexbuf;
       token_of_notation_name lexbuf nm }
 
@@ -740,6 +763,11 @@ and prolog = parse
     { update_newlines lexbuf;
       CloseBracket }
 
+  | '>' space_opt
+    { update_newlines lexbuf;
+      prolog lexbuf }
+
+  | '<' { Eof }
 (*
   | ('\"' | '\'') as c
     {
