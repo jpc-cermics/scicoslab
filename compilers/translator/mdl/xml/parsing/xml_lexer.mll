@@ -464,6 +464,9 @@ let pubid_literal =
 
 (* The entry point for lexing a prolog. *)
 rule prolog = parse
+    (* FIXME
+      Prolog ::=
+      '<?xml' ... *)
   | "<?xml"
     { XmlDeclStart }
 
@@ -485,9 +488,10 @@ rule prolog = parse
     { update_newlines lexbuf;
       EncodingDecl en}
 
-    (* [32] SDDecl ::= S 'standalone' Eq
-                (("'" ('yes' | 'no') "'")
-               | ('"' ('yes' | 'no') '"')) *)
+    (* [32] SDDecl ::=
+       S 'standalone' Eq
+       (  ("'" ('yes' | 'no') "'")
+        | ('"' ('yes' | 'no') '"') ) *)
   | space "standalone" '\'' (yes_no as yn) '\''
     { update_newlines lexbuf;
       SDDecl yn}
