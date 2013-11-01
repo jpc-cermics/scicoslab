@@ -1,4 +1,4 @@
-(* Beginning of ocamlprintc-3.3+dev4 generated code *)
+(* Beginning of ocamlprintc generated code *)
 
 let print_token ppf = function
   | Xml_parser.Eof -> Format.fprintf ppf "%s" "Eof"
@@ -98,6 +98,28 @@ let print_token ppf = function
   | Xml_parser.NDataName s ->
     Format.fprintf ppf "@[<1>%s@ " "NDataName";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Xml_parser.FirstSTag (s, t_s_s_l) ->
+    Format.fprintf ppf "@[<1>%s@ " "FirstSTag";
+    Format.fprintf ppf "%,@[<1>(@,"; Lib_print.print_quoted_string ppf s;
+    Format.fprintf ppf "%,,@ ";
+    Lib_print.print_List
+     ((fun ppf (s0, s1) ->
+       Format.fprintf ppf "%,@[<1>(@,"; Lib_print.print_quoted_string ppf s0;
+       Format.fprintf ppf "%,,@ "; Lib_print.print_quoted_string ppf s1;
+       Format.fprintf ppf "%,@,)@]")
+     ) ppf t_s_s_l;
+    Format.fprintf ppf "%,@,)@]"; Format.fprintf ppf "%,@]"
+  | Xml_parser.FirstEmptyElemTag (s, t_s_s_l) ->
+    Format.fprintf ppf "@[<1>%s@ " "FirstEmptyElemTag";
+    Format.fprintf ppf "%,@[<1>(@,"; Lib_print.print_quoted_string ppf s;
+    Format.fprintf ppf "%,,@ ";
+    Lib_print.print_List
+     ((fun ppf (s0, s1) ->
+       Format.fprintf ppf "%,@[<1>(@,"; Lib_print.print_quoted_string ppf s0;
+       Format.fprintf ppf "%,,@ "; Lib_print.print_quoted_string ppf s1;
+       Format.fprintf ppf "%,@,)@]")
+     ) ppf t_s_s_l;
+    Format.fprintf ppf "%,@,)@]"; Format.fprintf ppf "%,@]"
   | Xml_parser.STag (s, t_s_s_l) ->
     Format.fprintf ppf "@[<1>%s@ " "STag"; Format.fprintf ppf "%,@[<1>(@,";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,,@ ";
@@ -141,4 +163,4 @@ let print_token ppf = function
     Format.fprintf ppf "%,@]"
 ;;
 
-(* End of ocamlprintc-3.3+dev4 generated code *)
+(* End of ocamlprintc generated code *)

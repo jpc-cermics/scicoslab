@@ -193,6 +193,24 @@ let token_of_notation_name lexbuf nm = NotationName (make_xml_name lexbuf nm);;
 
 let token_of_etag_name lexbuf nm = ETag (make_xml_name lexbuf nm);;
 
+type type_kind =
+   | Empty_tag of tag * attributes
+   | Non_empty_tag of tag * attributes
+and attributes = attribute list
+and attribute = string * string
+and tag = Xml_ast.xml_name
+;;
+
+let token_of_first_start_tag = function
+  | Empty_tag (tag, attrs) -> FirstEmptyElemTag (tag, attrs)
+  | Non_empty_tag (tag, attrs) -> FirstSTag (tag, attrs)
+;;
+
+let token_of_start_tag = function
+  | Empty_tag (tag, attrs) -> EmptyElemTag (tag, attrs)
+  | Non_empty_tag (tag, attrs) -> STag (tag, attrs)
+;;
+
 let make_pi_target = make_xml_name;;
 
 let token_of_pi lexbuf tgt instrs = PI (make_pi_target lexbuf tgt, instrs);;
@@ -433,8 +451,17 @@ let char_ref =
     "&#" decimal_digit+ ';'
   | "&#x" hexadecimal_digit+ ';'
 
-(* [68] EntityRef ::= '&' Name ';' *)
+(* [68] EntityRef ::= '&' Name ';'
+   [WFC: Entity Declared] [VC: Entity Declared]
+   [WFC: Parsed Entity] [WFC: No Recursion] *)
 let entity_ref = '&' name ';'
+
+(* [69] PEReference ::= '%' Name ';'
+   [VC: Entity Declared] [WFC: No Recursion] [WFC: In DTD] *)
+let pe_reference = '%' name ';'
+
+(* [67] Reference ::= EntityRef | CharRef *)
+let reference = entity_ref | char_ref
 
 (* The eq symbol surrounded by optional spaces. *)
 let eq = space_opt '=' space_opt
@@ -447,8 +474,12 @@ let enc_name = alphabetic (alphanumeric | [ '.' '_' '-'])*
 let yes_no = "yes" | "no"
 
 let system_literal =
-    ('\"' [^'\"']* '\"')
-  | ('\'' [^'\'']* '\'')
+    ('\"' [^ '\"' ]* '\"')
+  | ('\'' [^ '\'' ]* '\'')
+
+let att_value =
+    '\"' ([^ '<' '&' '\"' ] | reference)* '\"'
+  |  '\'' ([^ '<' '&' '\''] | reference)* '\''
 
 (* #x20 | #xD | #xA | [a-zA-Z0-9] | [-'()+,./:=?;!*#@$_%] *)
 let pubid_char_but_quote =
@@ -464,12 +495,13 @@ let pubid_literal =
   | '\'' pubid_char_but_quote* '\''
 
 (* The main entry point lexer (to check if there is a prolog) *)
-(* A Prolog starts with either
+
+(* A prolog starts with either
    | "<?" (XMLDecl or Misc/PI)
    | "<!--" (Misc/Comment)
    | space (Misc/S)
    | "<!DOCTYPE" (doctypedecl)
-   hence a prolog starts either with "<?" or "<!" or space. *)
+   Hence, a prolog starts either with "<?" or "<!" or space. *)
 rule start = parse
   | "<?" | "<!" | space
     { Xml_lexer_types.Start_prolog }
@@ -478,32 +510,25 @@ rule start = parse
 
 (* The entry point for lexing a prolog. *)
 and prolog = parse
-    (* [22]     prolog     ::=          XMLDecl? Misc* (doctypedecl Misc* )? *)
-    (* a Prolog starts with either
-       | "<?" (XMLDecl or Misc/PI)
-       | "<!--" (Misc/Comment)
-       | space (Misc/S)
-       | "<!DOCTYPE" (doctypedecl)
-       hence a prolog starts either with "<?" or "<!" or space.
-       '<?xml' ... *)
+    (* [22] prolog ::= XMLDecl? Misc* (doctypedecl Misc* )? *)
+    (* [23] XMLDecl ::=
+       '<?xml' VersionInfo EncodingDecl? SDDecl? S? '?>' *)
   | "<?xml"
     { XmlDeclStart }
-
+    (* [25] Eq ::= S? '=' S? *)
     (* [24] VersionInfo ::=
          S 'version' Eq
          ("'" VersionNum "'" | '"' VersionNum '"') *)
-  | space "version" eq '\'' (version_num as vn) '\''
-    { update_newlines lexbuf;
-      VersionInfo vn}
-  | space "version" eq '\"' (version_num as vn) '\"'
+  | space "version" eq (
+        '\'' (version_num as vn) '\''
+      | '\"' (version_num as vn) '\"' )
     { update_newlines lexbuf;
       VersionInfo vn}
 
     (* [80] EncodingDecl ::= S 'encoding' Eq ('"' EncName '"' | "'" EncName "'" ) *)
-  | space "encoding" eq '\"' (enc_name as en) '\"'
-    { update_newlines lexbuf;
-      EncodingDecl en}
-  | space "encoding" eq '\"' (enc_name as en) '\"'
+  | space "encoding" eq (
+        '\'' (enc_name as en) '\''
+      | '\"' (enc_name as en) '\"')
     { update_newlines lexbuf;
       EncodingDecl en}
 
@@ -511,14 +536,13 @@ and prolog = parse
        S 'standalone' Eq
        (  ("'" ('yes' | 'no') "'")
         | ('"' ('yes' | 'no') '"') ) *)
-  | space "standalone" '\'' (yes_no as yn) '\''
-    { update_newlines lexbuf;
-      SDDecl yn}
-  | space "standalone" '\"' (yes_no as yn) '\"'
+  | space "standalone" eq (
+        '\'' (yes_no as yn) '\''
+      | '\"' (yes_no as yn) '\"')
     { update_newlines lexbuf;
       SDDecl yn}
 
-   | space_opt "?>"
+  | space_opt "?>"
     { update_newlines lexbuf;
       XmlDeclEnd }
 
@@ -536,7 +560,7 @@ and prolog = parse
       token_of_comment s
     }
 
-    (* PI ::= '<?' ... *)
+    (* PI ::= '<?' Name ... *)
   | "<?" (name as nm)
     {
       pi_start_pos :=
@@ -571,16 +595,12 @@ and prolog = parse
     (* [75] ExternalID ::=
            'SYSTEM' S SystemLiteral
          | 'PUBLIC' S PubidLiteral S SystemLiteral *)
-  | space "SYSTEM" space (system_literal as sl)
+  | space "SYSTEM" space (system_literal as sl) space_opt
     { update_newlines lexbuf;
       ExternalIDSystem sl}
-  | space "PUBLIC" space (pubid_literal as pl) (system_literal as sl)
+  | space "PUBLIC" space (pubid_literal as pl) (system_literal as sl) space_opt
     { update_newlines lexbuf;
       ExternalIDPublic (pl, sl)}
-    (* [76] NDataDecl ::= S 'NDATA' S Name *)
-  | space "NDATA" space (name as nm)
-    { update_newlines lexbuf;
-      NDataDecl nm }
 
   | space_opt '['
     { update_newlines lexbuf;
@@ -602,12 +622,8 @@ and prolog = parse
       token_of_element_name lexbuf nm }
 
     (* [46] contentspec ::= 'EMPTY' | 'ANY' | Mixed | children *)
-  | space "EMPTY" space_opt
-    { update_newlines lexbuf;
-      NameEmpty }
-  | space "ANY" space_opt
-    { update_newlines lexbuf;
-      NameAny }
+  | "EMPTY" { NameEmpty }
+  | "ANY" { NameAny }
 
    (* [51] Mixed ::=
         '(' S? '#PCDATA' (S? '|' S? Name)* S? ')*'
@@ -615,32 +631,48 @@ and prolog = parse
   | '(' space_opt
     { update_newlines lexbuf;
       OpenParen }
-  | space_opt "#PCDATA"
-    {  update_newlines lexbuf;
-       PCDATA }
+  | "#PCDATA"
+    { PCDATA }
   | space_opt '|' space_opt
     { update_newlines lexbuf;
       Bar }
 
   | (nm_token as nm)
     { token_of_nm_token lexbuf nm }
-
     (* The nm_token rule is mandatory for Enumeration.
        Hence, the rule for names must use the preceding one
-       with an additional check.
-  | (name as nm)
-    { update_newlines lexbuf;
-      Name nm } *)
+       with an additional check in the parser, instead of the natural
+       one for name:
+       | (name as nm)
+         { update_newlines lexbuf;
+           Name nm } *)
 
   | space_opt ")*" space_opt
     { update_newlines lexbuf;
       CloseParenStar }
-  | space_opt ")+" space_opt
-    { update_newlines lexbuf;
-      CloseParenPlus }
+
+    (* [47] children ::= (choice | seq) ('?' | '*' | '+')?
+       [48] cp       ::= (Name | choice | seq) ('?' | '*' | '+')?
+       [49] choice   ::= '(' S? cp ( S? '|' S? cp )+ S? ')'
+            [VC: Proper Group/PE Nesting]
+       [50] seq      ::= '(' S? cp ( S? ',' S? cp )* S? ')'
+            [VC: Proper Group/PE Nesting] *)
+  | '?' { Question }
+  | '*' { Star }
+  | '+' { Plus }
+
   | space_opt ")?" space_opt
     { update_newlines lexbuf;
       CloseParenQuestion }
+
+  | space_opt ")+" space_opt
+    { update_newlines lexbuf;
+      CloseParenPlus }
+
+  | space_opt ',' space_opt
+    { update_newlines lexbuf;
+      Comma }
+
   | space_opt ')'
     { update_newlines lexbuf;
       CloseParen }
@@ -656,8 +688,8 @@ and prolog = parse
     (* [54] AttType ::= StringType | TokenizedType | EnumeratedType
        [55] StringType ::= 'CDATA'
        [56] TokenizedType ::=
-         'ID' [VC: ID] [VC: One ID per Element Type]
-                       [VC: ID Attribute Default]
+         'ID'
+         [VC: ID] [VC: One ID per Element Type] [VC: ID Attribute Default]
        | 'IDREF' [VC: IDREF]
        | 'IDREFS' [VC: IDREF]
        | 'ENTITY' [VC: Entity Name]
@@ -670,10 +702,7 @@ and prolog = parse
   | "IDREFS" { IDREFS }
   | "ENTITY" { ENTITY }
   | "ENTITIES" { ENTITIES }
-(* FIXME: why space_opt for NMTOKEN ? *)
-  | space_opt "NMTOKEN"
-    { update_newlines lexbuf;
-      NMTOKEN }
+  | "NMTOKEN" { NMTOKEN }
   | "NMTOKENS" { NMTOKENS }
 
     (* [57] EnumeratedType ::= NotationType | Enumeration *)
@@ -695,40 +724,57 @@ and prolog = parse
          [WFC: No < in Attribute Values]
          [VC: Fixed Attribute Default]
          [WFC: No External Entity References] *)
+     (* [10] AttValue ::=
+                '"' ([^<&"] | Reference)* '"'
+             |  "'" ([^<&'] | Reference)* "'" *)
   | "#REQUIRED" { REQUIRED }
   | "#IMPLIED" { IMPLIED }
-  | "#FIXED" space (* should expand AttValue *)
+    (* Could be
+  | "#FIXED" space (att_value as av)
     { update_newlines lexbuf;
-      FIXED }
+      FIXED av}
+       but this would cause discrepancy in the treatment of AttValue,
+       since this one would have been checked, whereas the default non #FIXED
+       AttValue is parsed as a general system literal which is not. *)
+  | "#FIXED" space
+    { update_newlines lexbuf;
+      FIXED}
 
     (*
       [70] EntityDecl ::= GEDecl | PEDecl
       [71] GEDecl ::= '<!ENTITY' S Name S EntityDef S? '>'
-      [72] PEDecl ::= '<!ENTITY' S '%' S Name S PEDef S? '>'
-      [73] EntityDef ::= EntityValue | (ExternalID NDataDecl?)
-      [74] PEDef ::= EntityValue | ExternalID
     *)
   | "<!ENTITY" space (name as nm) space
     { update_newlines lexbuf;
       token_of_ge_decl_name lexbuf nm }
-  | "<!ENTITY" space '%' space (name as nm) space
-    { update_newlines lexbuf;
-      token_of_pe_decl_name lexbuf nm }
+
     (*
       [73] EntityDef ::= EntityValue | (ExternalID NDataDecl?)
-      [74] PEDef ::= EntityValue | ExternalID
-    *)
 
-
-    (*
       [9] EntityValue ::=
              '"' ([^%&"] | PEReference | Reference)* '"'
           |  "'" ([^%&'] | PEReference | Reference)* "'"
-    *)
-    (* FIXME: EntityValue is treated as a system literal with a verification
-       in the parser.
-       The verification must ensure that references (entities, characters and
-       parameter-entities) are well formed. *)
+      FIXME: EntityValue is treated as a system literal by the lexer.
+      A verification in the parser must ensure that references (entities,
+      characters and parameter-entities) are indeed well-formed. *)
+
+  | "SYSTEM" space (system_literal as sl)
+    { update_newlines lexbuf;
+      ExternalIDSystem sl}
+  | "PUBLIC" space (pubid_literal as pl) (system_literal as sl)
+    { update_newlines lexbuf;
+      ExternalIDPublic (pl, sl)}
+
+    (* [76] NDataDecl ::= S 'NDATA' S Name *)
+  | space "NDATA" space (name as nm)
+    { update_newlines lexbuf;
+      NDataDecl nm }
+
+    (* [72] PEDecl ::= '<!ENTITY' S '%' S Name S PEDef S? '>' *)
+  | "<!ENTITY" space '%' space (name as nm) space
+    { update_newlines lexbuf;
+      token_of_pe_decl_name lexbuf nm }
+    (* [74] PEDef ::= EntityValue | ExternalID *)
 
     (* [11] SystemLiteral ::=
             ('"' [^"]* '"') | ("'" [^']* "'") *)
@@ -743,64 +789,38 @@ and prolog = parse
       SystemLiteral (get_system_literal_string ())
     }
 
-    (*
-      [82] NotationDecl ::=
-         '<!NOTATION' S Name S
-         (ExternalID | PublicID) S? '>'
-         [VC: Unique Notation Name]
-      [83] PublicID ::= 'PUBLIC' S PubidLiteral
+    (* [82] NotationDecl ::=
+       '<!NOTATION' S Name S
+       (ExternalID | PublicID) S? '>'
+       [VC: Unique Notation Name]
     *)
 
   | "<!NOTATION" space (name as nm) space
     { update_newlines lexbuf;
       token_of_notation_name lexbuf nm }
 
-  | space "PUBLIC" space (pubid_literal as pl)
+    (* [83] PublicID ::= 'PUBLIC' S PubidLiteral *)
+  | "PUBLIC" space (pubid_literal as pl)
     { update_newlines lexbuf;
-      PublicID (pl)}
+      PublicID pl}
 
   | ']' space_opt
     { update_newlines lexbuf;
       CloseBracket }
 
-  | '>' space_opt
+  | space_opt '>' space_opt
     { update_newlines lexbuf;
       prolog lexbuf }
 
-  | _ { Eof }
-(*
-  | ('\"' | '\'') as c
-    {
-      system_literal_start_pos :=
-        Some (lexbuf.lex_start_p, lexbuf.lex_curr_p);
-      in_system_literal c lexbuf;
-      begin match !system_literal_start_pos with
-      | Some (start_pos, _) -> lexbuf.lex_start_p <- start_pos
-      | _ -> assert false end;
-      SystemLiteral (get_system_literal_string ())
-    }
-*)
+  | '<' { Eof }
 
 (* The entry point for lexing an element. *)
 and element = parse
-(*  | [^'\000']* { failwith (Lexing.lexeme lexbuf) } *)
   | '<'
     { in_markup lexbuf }
   | '>' space_opt '<'
     { update_newlines lexbuf;
       in_markup lexbuf }
-(*
-  | '>' ((space_opt ']' space_opt '>') as bracket)
-    { update_newlines lexbuf;
-      CloseBracket bracket }
-  | '>' ((space_opt ']') as bracket)
-    { update_newlines lexbuf;
-      CloseBracket bracket }
-*)
-(*
-    | space_opt "]>"
-    { update_newlines lexbuf;
-      XmlDeclEnd } *)
 
   | '>'
     {
@@ -832,7 +852,7 @@ and element = parse
 
     (* FIXED: Should remove this rule ?
        difficult, since we should preserve spacing and allow space_opt in
-       element_decl, hence after content_spec, hence after children and mixed
+       element_decl, hence after content_spec, children, and mixed;
        hence after a CloseParen in case of absent regexp_mod_opt.
        Allowing an optional space after a closing paren would not break
        existing XML code but would be a bit laxist. *)
@@ -870,17 +890,16 @@ and element = parse
     { update_newlines lexbuf;
       Eq }
 
-(*
-  | (name as nm)
-    { token_of_name lexbuf nm }
-*)
-
-  (* HACK: the '<' is consummed by the prolog lexer/parser
-     that rule must be used only once
-     if the document has no prolog, that rule must not be used *)
+    (* HACK: the '<' is consummed by the prolog lexer/parser
+       that rule must only be used once, just after the prolog to lex the
+       first start tag of the element.
+       In particular, if the document has no prolog, that rule must not be
+       used. *)
   | (name as nm)
     { let tag = tag_of_name lexbuf nm in
-      tag_attributes tag [] lexbuf }
+      let stag = tag_attributes tag [] lexbuf in
+      token_of_first_start_tag stag
+    }
 
   | ('\"' | '\'') as c
     {
@@ -947,7 +966,7 @@ and in_markup = parse
        '>' gives Stag (name, attributes)
        _ gives illegal character in tag element *)
     { let tag = tag_of_name lexbuf nm in
-      tag_attributes tag [] lexbuf }
+      token_of_start_tag (tag_attributes tag [] lexbuf) }
   | eof
     { failwith "Unterminated markup"
       (*raise (Error (Unterminated "markup", start_pos, end_pos))*) }
@@ -991,12 +1010,12 @@ and tag_attributes tag accu = parse
   | space_opt '/'
     {
       update_newlines lexbuf;
-      EmptyElemTag (tag, List.rev accu)
+      Empty_tag (tag, List.rev accu)
     }
   | space_opt
     {
       update_newlines lexbuf;
-      STag (tag, List.rev accu)
+      Non_empty_tag (tag, List.rev accu)
     }
   | eof
     { failwith "Unterminated tag"
@@ -1266,6 +1285,6 @@ let make_att_value_literal start_pos end_pos system_literal =
 
 (*
  Local Variables:
-  compile-command: "cd .; ./make"
+  compile-command: "cd ../..; make"
  End:
 *)

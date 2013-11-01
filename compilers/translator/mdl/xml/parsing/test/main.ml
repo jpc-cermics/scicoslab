@@ -57,6 +57,7 @@ let main_prolog_lex = main_lex (do_lex (treat_lex_file lex_prolog));;
 let main_element_lex = main_lex (do_lex (treat_lex_file lex_element));;
 
 let parse_prolog lexbuf = Xml_parser.prolog Xml_lexer.prolog lexbuf;;
+let parse_element_after_prolog lexbuf = Xml_parser.element_after_prolog Xml_lexer.element lexbuf;;
 let parse_element lexbuf = Xml_parser.element Xml_lexer.element lexbuf;;
 
 let empty_prolog = Xml_ast.Xml_prolog {
@@ -77,12 +78,12 @@ let parse_file fname =
   let ic = Path.open_in fname in
   let lexbuf = Lexing.from_channel ic in
 
-  let prolog =
+  let prolog, parse_element =
     match start_token with
     | Xml_lexer_types.Start_prolog ->
-      parse_prolog lexbuf
+      parse_prolog lexbuf, parse_element_after_prolog
     | Xml_lexer_types.Start_element ->
-      empty_prolog in
+      empty_prolog, parse_element in
 
   let element = parse_element lexbuf in
   Xml_document { prolog = prolog; element = element; misc_star = []; }
@@ -101,6 +102,6 @@ main_parse Format.std_formatter;;
 
 (*
  Local Variables:
-  compile-command: "cd ..; ./make"
+  compile-command: "cd ..; . ./make"
  End:
 *)

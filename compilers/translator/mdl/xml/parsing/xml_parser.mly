@@ -186,6 +186,8 @@ let make_content_spec_particle_mod_name nm spec_mod =
 %token <string> CharData
 %token <string> NDataName
 
+%token <string * (string * string) list> FirstSTag
+%token <string * (string * string) list> FirstEmptyElemTag
 %token <string * (string * string) list> STag
 %token <string * (string * string) list> EmptyElemTag
 
@@ -203,6 +205,9 @@ let make_content_spec_particle_mod_name nm spec_mod =
 
 %start element
 %type <Xml_ast.element> element
+
+%start element_after_prolog
+%type <Xml_ast.element> element_after_prolog
 
 %%
 
@@ -615,12 +620,21 @@ notation_decl :
 
 /* Document/Element */
 /* [39] element ::= EmptyElemTag | STag content ETag */
+
 element :
     /* [44] EmptyElemTag ::= '<' Name (S Attribute)* S? '/>' */
   | EmptyElemTag
     { make_empty_element_tag $1 }
+    /* [40] STag ::= '<' Name (S Attribute)* S? '>' */
   | STag content ETag
     { make_content_element_tag $1 $2 $3 }
+;
+
+element_after_prolog :
+    /* [00] FirstEmptyElemTag ::= Name (S Attribute)* S? '/>' */
+  | FirstEmptyElemTag { make_empty_element_tag $1 }
+    /* [01] FirstSTag ::= Name (S Attribute)* S? '>' */
+  | FirstSTag content ETag { make_content_element_tag $1 $2 $3 }
 ;
 
 /* [43] content ::=
@@ -674,7 +688,7 @@ misc :
 /*
 
  Local Variables:
-  compile-command: "cd .; ./make"
+  compile-command: "cd ../..; make"
   End:
 
 */
