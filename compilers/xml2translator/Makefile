@@ -40,8 +40,9 @@ CAML_GENERATED_FILES=$(XML2T_CAML_GENERATED_FILES)
 BYT_OBJS=$(XML2T_BYT_OBJS)
 BIN_OBJS=$(BYT_OBJS:.cmo=.cmx)
 
-SIMPORT_INCLUDES=
-SIMPORT_COMMAND=$(BIN_DIR)/XML2Modelica
+XML2MODELICA_INCLUDES=
+XML2MODELICA_COMMAND=$(BIN_DIR)/XML2Modelica
+XML2MODELICA_LIBRARY_OBJS=
 
 LINK_BYT_OBJS=$(BYT_OBJS)
 LINK_BIN_OBJS=$(BIN_OBJS)
@@ -53,9 +54,9 @@ EXE=$(BIN_DIR)/XML2Modelica
 .PHONY: test test-no-warnings test-nw
 .PHONY: autodoc show
 
-byt: $(CAML_FILES) exebyt $(SIMPORT_LIBRARY_OBJS)
+byt: $(CAML_FILES) exebyt $(XML2MODELICA_LIBRARY_OBJS)
 
-bin: $(CAML_FILES) $(BIN_OBJS) $(EXE).bin exebin $(SIMPORT_LIBRARY_OBJS)
+bin: $(CAML_FILES) $(BIN_OBJS) $(EXE).bin exebin $(XML2MODELICA_LIBRARY_OBJS)
 
 exebyt: $(EXE).byt
 	$(CPC) $(EXE).byt $(EXE)
@@ -70,28 +71,31 @@ $(EXE).bin: $(LINK_BIN_OBJS)
 	$(CAML_BIN) -o $(EXE).bin $(LINK_BIN_OBJS)
 
 test:
-	(cd test_data && $(MAKE) all)
+	@if test -d test_data; then \
+	  (cd test_data && $(MAKE) all); \
+	fi
 
 test-no-warnings:
-	(cd test_data && $(MAKE) all SIMPORT_FLAGS=-no-warnings)
+	@if test -d test_data; then \
+	  (cd test_data && $(MAKE) all XML2MODELICA_FLAGS=-no-warnings); \
+	fi
 
 test-nw: test-no-warnings
 
-test-nsp:
-	(cd test_data && $(MAKE) compile-nsp)
-
 clean-test:
-	@(cd test_data && $(MAKE) clean-all)
+	@if test -d test_data; then \
+	  (cd test_data && $(MAKE) clean-all); \
+	fi
 
 clean-all::
 	@$(MAKE) clean-test
 
 distclean: clean-all
-	$(RM) $(CONFIG_DIR)/banner $(MATLAB_DIR)/banner
+	$(RM) $(CONFIG_DIR)/banner
 
 clean::
 	$(RM) $(EXE) $(EXE).b*
-	$(RM) $(SIMPORT_LIBRARY_OBJS)
+	#$(RM) $(XML2MODELICA_LIBRARY_OBJS)
 
 info:
 	@echo &&\
@@ -119,15 +123,15 @@ info:
 	echo "CAML_GENERATED_FILES are" &&\
 	echo $(CAML_GENERATED_FILES) &&\
 	echo &&\
-	echo "SIMPORT command is" &&\
-	echo $(SIMPORT) &&\
-	echo "SIMPORT_LIBRARY_OBJS are" &&\
-	echo $(SIMPORT_LIBRARY_OBJS) &&\
+	echo "XML2Modelica command is" &&\
+	echo $(XML2Modelica) &&\
+	echo "XML2MODELICA_LIBRARY_OBJS are" &&\
+	echo $(XML2MODELICA_LIBRARY_OBJS) &&\
 	echo
 
 autodoc: $(AUTO_DOC_OBJS)
 
-$(AUTO_DOC_OBJS): $(CAML_FILES) $(SIMPORT_LIBRARY_OBJS)
+$(AUTO_DOC_OBJS): $(CAML_FILES) $(XML2MODELICA_LIBRARY_OBJS)
 	HTMLDIR=$(AUTO_DOC_DIR) $(MAIN_DIR)/scripts/generate_htmldoc.sh
 
 showdoc: $(AUTO_DOC_OBJS)
