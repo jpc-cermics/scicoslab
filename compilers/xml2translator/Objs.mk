@@ -30,7 +30,7 @@ XML2T_SUB_DIRS=\
 XML2T_CAML_INCLUDES=\
  -I $(SRC_DIR) \
 
-# Directory derive
+# Directory src
 
 SRC_BYT_OBJS=\
  $(SRC_DIR)/linenum.cmo\
@@ -44,18 +44,23 @@ SRC_BYT_OBJS=\
 
 SRC_CAML_FILES=\
  $(SRC_DIR)/modelicaCodeGenerator.mli\
- $(SRC_DIR)/stringParser.mli\
- $(SRC_DIR)/xMLParser.mli\
  $(SRC_DIR)/xMLTree.mli\
  $(SRC_BYT_OBJS:.cmo=.ml)\
 
 SRC_CAML_GENERATED_FILES=\
+ $(SRC_DIR)/linenum.ml\
+ $(SRC_DIR)/stringLexer.ml\
+ $(SRC_DIR)/stringParser.mli\
+ $(SRC_DIR)/stringParser.ml\
+ $(SRC_DIR)/xMLLexer.ml\
+ $(SRC_DIR)/xMLParser.mli\
+ $(SRC_DIR)/xMLParser.ml\
  $(SRC_DIR)/xMLTree_print.ml\
 
 $(SRC_DIR)/xMLTree_print.ml: $(SRC_DIR)/xMLTree.mli
 	$(CAML_GEN) $(SRC_DIR)/xMLTree.mli
 
-# Directory mdl
+# Directory xml2t
 
 XML2T_BYT_OBJS=\
  $(SRC_BYT_OBJS)\
