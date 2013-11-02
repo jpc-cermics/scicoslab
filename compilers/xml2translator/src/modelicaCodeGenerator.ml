@@ -81,7 +81,7 @@ let generate_code init filename model =
     Printf.fprintf oc " \"%s\";\n" (decode_spc t.comment) in
   let generate_start_attribute oc t = match t.kind with
     | _ when t.initial_value = "" -> ()
-    | Variable | DiscreteVariable when t.fixed <> "true" or not init ->
+    | Variable | DiscreteVariable when t.fixed <> "true" || not init ->
         generate_attributes oc [ "start", t.initial_value ]
     | Variable | DiscreteVariable ->
         let equ =
