@@ -298,9 +298,11 @@
 ./xml/parsing/xml_lexer_types_print.cmo : ./xml/parsing/xml_lexer_types.cmi
 ./xml/parsing/xml_lexer_types_print.cmx : ./xml/parsing/xml_lexer_types.cmi
 ./xml/parsing/xml_lexer.cmo : ./xml/parsing/xml_parser.cmi \
-    ./xml/parsing/xml_lexer_types.cmi ./configuration/configuration.cmi
+    ./xml/parsing/xml_lexer_types.cmi ./xml/parsing/xml_ast.cmi \
+    ./configuration/configuration.cmi
 ./xml/parsing/xml_lexer.cmx : ./xml/parsing/xml_parser.cmx \
-    ./xml/parsing/xml_lexer_types.cmi ./configuration/configuration.cmx
+    ./xml/parsing/xml_lexer_types.cmi ./xml/parsing/xml_ast.cmi \
+    ./configuration/configuration.cmx
 ./xml/parsing/xml_parser_print.cmo : ./xml/parsing/xml_parser.cmi \
     ./derive/lib_print.cmi
 ./xml/parsing/xml_parser_print.cmx : ./xml/parsing/xml_parser.cmx \

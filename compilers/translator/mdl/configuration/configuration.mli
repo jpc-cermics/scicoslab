@@ -31,6 +31,9 @@ val print_interface_version : Mdl_configuration.interface_version -> unit;;
 val get_target_language : unit -> Mdl_configuration.target_language;;
 val set_target_language : string -> unit;;
 
+val get_source_language : unit -> Mdl_configuration.source_language;;
+val set_source_language : string -> unit;;
+
 val translator_of_source_file_extension :
   Path.file_extension -> Mdl_configuration.translator option
 ;;
@@ -164,6 +167,13 @@ val sime_source_file_extension : Path.file_extension
 val mdl_interface_marshaled_file_extension : Path.file_extension
 ;;
 val mdl_implementation_marshaled_file_extension : Path.file_extension
+;;
+
+val source_file_extension_of_source_language :
+  Mdl_configuration.source_language -> Path.file_extension
+;;
+
+val string_of_language : Mdl_configuration.language -> string
 ;;
 
 val init_and_check : unit -> unit;;

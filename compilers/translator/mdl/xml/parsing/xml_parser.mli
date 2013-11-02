@@ -53,6 +53,8 @@ type token =
   | CData of (string)
   | CharData of (string)
   | NDataName of (string)
+  | FirstSTag of (string * (string * string) list)
+  | FirstEmptyElemTag of (string * (string * string) list)
   | STag of (string * (string * string) list)
   | EmptyElemTag of (string * (string * string) list)
   | ETag of (string)
@@ -65,4 +67,6 @@ type token =
 val prolog :
   (Lexing.lexbuf  -> token) -> Lexing.lexbuf -> Xml_ast.prolog
 val element :
+  (Lexing.lexbuf  -> token) -> Lexing.lexbuf -> Xml_ast.element
+val element_after_prolog :
   (Lexing.lexbuf  -> token) -> Lexing.lexbuf -> Xml_ast.element

@@ -16,6 +16,59 @@
 
 open Mdl_basics;;
 
+type translator =
+  | T_mdl
+  | T_mtlb
+  | T_sime
+;;
+
+type mdl_source_language =
+  | Simulink
+  | Slx
+  | Xml
+;;
+type mdl_target_language =
+  | ScicosLab
+  | Nsp
+  | Hypermath
+;;
+
+type mtlb_source_language =
+  | Mtlb
+;;
+type mtlb_target_language =
+(*
+| Mtlb_target
+*)
+  | Octave
+  | Matlab
+  | Scicos_host of mdl_target_language
+;;
+
+type sime_source_language =
+  | E_simulink
+;;
+type sime_target_language =
+  | E_scicos
+;;
+
+type target_language =
+  | Target_mdl of mdl_target_language
+  | Target_mtlb of mtlb_target_language
+  | Target_sime of sime_target_language
+;;
+
+type source_language =
+  | Source_mdl of mdl_source_language
+  | Source_mtlb of mtlb_source_language
+  | Source_sime of sime_source_language
+;;
+
+type language =
+  | Source_language of source_language
+  | Target_language of target_language
+;;
+
 type version = string;;
 
 type interface_version = string;;
@@ -38,23 +91,6 @@ type mtlb_translated_file_name = Path.explicit_file_name;;
 
 type sime_source_file_name = Path.explicit_file_name;;
 type sime_translated_file_name = Path.explicit_file_name;;
-
-type target_language =
-  | ScicosLab
-  | Nsp
-  | Octave
-  | Matlab
-  | Mtlb
-  | Hypermath
-  | E_scicos
-  | E_simulink
-;;
-
-type translator =
-  | T_mdl
-  | T_mtlb
-  | T_sime
-;;
 
 type configuration = {
 
@@ -79,6 +115,7 @@ type configuration = {
   mutable interface_names : interface_name list;
 
   mutable target_language : target_language option;
+  mutable source_language : source_language option;
 (*  mutable target_language_source_file_suffix : Path.file_suffix;*)
 
   mutable window_width : Mdl_basics.natural;

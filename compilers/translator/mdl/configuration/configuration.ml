@@ -31,7 +31,10 @@ let mdl_translator_name = "simport";;
 let mdl_translator_version = "0.9.0";;
 let mdl_interface_version = "1.0.0";;
 
-let nsp_source_file_extension = Path.to_file_extension ".nsp"
+let simulink_source_file_extension = Path.to_file_extension ".mdl"
+and slx_source_file_extension = Path.to_file_extension ".slx"
+and xml_source_file_extension = Path.to_file_extension ".xml"
+and nsp_source_file_extension = Path.to_file_extension ".nsp"
 and scicoslab_source_file_extension = Path.to_file_extension ".sci"
 and matlab_source_file_extension = Path.to_file_extension ".m"
 and octave_source_file_extension = Path.to_file_extension ".oct"
@@ -45,48 +48,185 @@ and sime_source_file_extension = Path.to_file_extension ".sime"
 let mdl_interface_source_file_extension = Path.to_file_extension ".mdli"
 and mdl_interface_marshaled_file_extension = Path.to_file_extension ".mdlio"
 
-and mdl_implementation_source_file_extension = Path.to_file_extension ".mdl"
+and mdl_implementation_source_file_extension = simulink_source_file_extension
 and mdl_implementation_marshaled_file_extension = Path.to_file_extension ".mdlo"
 and mdl_companion_source_file_extension = matlab_source_file_extension
 ;;
 
 let sime_translated_file_extension = scicos_mbd_source_file_extension;;
 
-let source_file_extension_of_language = function
+let source_file_extension_of_mdl_target_language = function
   | ScicosLab -> scicoslab_source_file_extension
   | Nsp -> nsp_source_file_extension
+  | Hypermath -> hypermath_source_file_extension
+;;
+
+let source_file_extension_of_mtlb_target_language = function
   | Octave -> octave_source_file_extension
   | Matlab -> matlab_source_file_extension
-  | Mtlb -> mtlb_source_file_extension
-  | Hypermath -> hypermath_source_file_extension
+  | Scicos_host lang -> source_file_extension_of_mdl_target_language lang
+;;
+
+let source_file_extension_of_sime_target_language = function
   | E_scicos -> scicos_mbd_source_file_extension
+;;
+
+let source_file_extension_of_target_language = function
+  | Target_mdl lang ->
+    source_file_extension_of_mdl_target_language lang
+  | Target_mtlb lang ->
+    source_file_extension_of_mtlb_target_language lang
+  | Target_sime lang ->
+    source_file_extension_of_sime_target_language lang
+;;
+
+let source_file_extension_of_mdl_source_language = function
+  | Simulink -> simulink_source_file_extension
+  | Slx -> slx_source_file_extension
+  | Xml -> xml_source_file_extension
+;;
+
+let source_file_extension_of_mtlb_source_language = function
+  | Mtlb -> octave_source_file_extension
+;;
+
+let source_file_extension_of_sime_source_language = function
   | E_simulink -> sime_source_file_extension
 ;;
 
-let language_of_string = function
-  | "scicoslab" | "Scicoslab" -> ScicosLab
-  | "nsp" | "Nsp" -> Nsp
-  | "octave" | "Octave" -> Octave
-  | "matlab" | "Matlab" -> Matlab
-  | "mtlb" | "Mtlb" -> Mtlb
-  | "hypermath" | "Hypermath" -> Hypermath
-  | "e-scicos" | "embedded-scicos" | "E-Scicos" -> E_scicos
+let source_file_extension_of_source_language = function
+  | Source_mdl lang ->
+    source_file_extension_of_mdl_source_language lang
+  | Source_mtlb lang ->
+    source_file_extension_of_mtlb_source_language lang
+  | Source_sime lang ->
+    source_file_extension_of_sime_source_language lang
+;;
+
+let mdl_source_language_of_string = function
+  | "simulink" | "Simulink" -> Simulink
+  | "xml" | "XML" -> Xml
+  | "slx" | "SLX" -> Slx
+  | _ -> raise Not_found
+;;
+
+let sime_source_language_of_string = function
   | "e-simulink" | "embedded-simulink" | "E-Simulink" -> E_simulink
+  | _ -> raise Not_found
+;;
+
+let mtlb_source_language_of_string = function
+  | "mtlb" | "Mtlb" -> Mtlb
+  | _ -> raise Not_found
+;;
+
+let source_language_of_string lang =
+  try Source_mdl (mdl_source_language_of_string lang) with | Not_found ->
+  try Source_sime (sime_source_language_of_string lang) with | Not_found ->
+  Source_mtlb (mtlb_source_language_of_string lang)
+(*
   | lang ->
     fatal_error (
-      Printf.sprintf "target language %S is unknown" lang
+      Printf.sprintf "Unknown source language %S" lang
     )
+*)
+;;
+
+let mdl_target_language_of_string = function
+  | "scicoslab" | "Scicoslab" -> ScicosLab
+  | "nsp" | "Nsp" -> Nsp
+  | "hypermath" | "Hypermath" -> Hypermath
+  | _ -> raise Not_found
+;;
+
+let sime_target_language_of_string = function
+  | "e-scicos" | "embedded-scicos" | "E-Scicos" -> E_scicos
+  | _ -> raise Not_found
+;;
+
+let mtlb_target_language_of_string = function
+  | "octave" | "Octave" -> Octave
+  | "matlab" | "Matlab" -> Matlab
+  | lang -> Scicos_host (mdl_target_language_of_string lang)
+;;
+
+let target_language_of_string lang =
+  try Target_mdl (mdl_target_language_of_string lang) with | Not_found ->
+  try Target_sime (sime_target_language_of_string lang) with | Not_found ->
+  Target_mtlb (mtlb_target_language_of_string lang)
+(*
+  | lang ->
+    fatal_error (
+      Printf.sprintf "Unknown target language %S" lang
+    )
+*)
+;;
+
+(*
+let language_of_string lang =
+  try Source_language (source_language_of_string lang) with
+  | Not_found ->
+  try Target_language (target_language_of_string lang) with
+  | Not_found ->
+    fatal_error (
+      Printf.sprintf "language %S is unknown" lang
+    )
+;;
+*)
+
+let string_of_mdl_target_language = function
+  | ScicosLab -> "scicoslab"
+  | Nsp -> "nsp"
+  | Hypermath -> "hypermath"
+;;
+
+let string_of_mtlb_target_language = function
+  | Octave -> "octave"
+  | Matlab -> "matlab"
+  | Scicos_host lang -> string_of_mdl_target_language lang
+;;
+
+let string_of_sime_target_language = function
+  | E_scicos -> "e-scicos"
+;;
+
+let string_of_target_language = function
+  | Target_mdl lang ->
+    string_of_mdl_target_language lang
+  | Target_mtlb lang ->
+    string_of_mtlb_target_language lang
+  | Target_sime lang ->
+    string_of_sime_target_language lang
+;;
+
+let string_of_mdl_source_language = function
+  | Simulink -> "simulink"
+  | Xml -> "xml"
+  | Slx -> "slx"
+;;
+
+let string_of_mtlb_source_language = function
+  | Mtlb -> "mtlb"
+;;
+
+let string_of_sime_source_language = function
+  | E_simulink -> "E-simulink"
+;;
+
+let string_of_source_language = function
+  | Source_mdl lang ->
+    string_of_mdl_source_language lang
+  | Source_mtlb lang ->
+    string_of_mtlb_source_language lang
+  | Source_sime lang ->
+    string_of_sime_source_language lang
 ;;
 
 let string_of_language = function
-  | ScicosLab -> "ScicosLab"
-  | Nsp -> "Nsp"
-  | Octave -> "Octave"
-  | Matlab -> "Matlab"
-  | Mtlb -> "Mtlb"
-  | Hypermath -> "Hypermath"
-  | E_scicos -> "E-scicos"
-  | E_simulink -> "E-simulink"
+  | Source_language lang ->
+    string_of_source_language lang
+  | Target_language lang ->
+    string_of_target_language lang
 ;;
 
 let mdl_pervasives_interface_name = "simport_pervasives";;
@@ -99,7 +239,9 @@ let mdl_pervasives_interface_marshaled_file_name =
 *)
 
 (** Builtins *)
-let builtin_target_language = ScicosLab;;
+let builtin_source_language = Source_mdl Simulink;;
+let builtin_target_language = Target_mdl ScicosLab;;
+
 let builtin_translator = T_mdl;;
 
 let builtin_mean_blocks_by_system = 59
@@ -138,7 +280,9 @@ let conf = {
 
   interface_names = [];
 
+  source_language = None;
   target_language = None;
+
   window_width = 1920;
   window_height = 1200;
 
@@ -171,7 +315,8 @@ let get_translator () =
 ;;
 
 let translator_of_string = function
-  | "mdl" | "simulink" | "Simulink" -> T_mdl
+  | "mdl" | "simulink" | "Simulink"
+  | "xml" | "slx" -> T_mdl
   | "mtlb" | "matlab" | "Matlab" -> T_mtlb
   | "sime" | "e-simulink" | "simulink-embedded-expression" -> T_sime
   | trans ->
@@ -201,7 +346,8 @@ let set_translator trans =
 
 let translator_of_source_file_extension ext =
   match Path.of_file_extension ext with
-  | ".mdl" | ".mdli" | ".mdlo" -> Some T_mdl
+  | ".mdl" | ".mdli" | ".mdlo"
+  | ".xml" | ".slx" -> Some T_mdl
   | ".mtlb" | ".m" -> Some T_mtlb
   | ".sime" -> Some T_sime
   | _ -> None
@@ -259,7 +405,17 @@ let get_target_language () =
 ;;
 
 let set_target_language lang =
-  conf.target_language <- Some (language_of_string lang)
+  conf.target_language <- Some (target_language_of_string lang)
+;;
+
+let get_source_language () =
+  match conf.source_language with
+  | Some tr -> tr
+  | None -> builtin_source_language
+;;
+
+let set_source_language lang =
+  conf.source_language <- Some (source_language_of_string lang)
 ;;
 
 let get_interface_names () = List.rev conf.interface_names;;
@@ -432,7 +588,7 @@ let get_model_target_ident () = conf.model_target_ident;;
 
 let add_source_file_extension_of_target_language efname =
   let target_extension =
-    source_file_extension_of_language (get_target_language ()) in
+    source_file_extension_of_target_language (get_target_language ()) in
   Path.change_explicit_extension efname target_extension
 ;;
 
@@ -556,60 +712,49 @@ let mdl_implementation_marshaled_file_name efname =
 
 (* Target languages. *)
 
-let default_sime_target_language = Some E_scicos;;
-let default_mdl_target_language = Some Nsp;;
-let default_mtlb_target_language = Some Nsp;;
+let default_sime_target_language = E_scicos;;
+let default_mdl_target_language = Nsp;;
+let default_mtlb_target_language = Scicos_host Nsp;;
 
 let check_sime_target_language tl =
   match tl with
-  | None -> conf.target_language <- default_sime_target_language
-  | Some E_scicos -> ()
-  | (Some (ScicosLab
-  | Nsp
-  | Octave
-  | Matlab
-  | Mtlb
-  | Hypermath
-  | E_simulink as lang)) ->
-    fatal_error (Printf.sprintf
-      "sime target language should be E_scicos, \
-       it can not be %s"
-      (string_of_language lang)
-    )
+  | None -> conf.target_language <- Some (Target_sime default_sime_target_language)
+  | Some target_language ->
+    match target_language with
+    | Target_mdl _ | Target_mtlb _ ->
+      fatal_error (Printf.sprintf
+        "sime target language should be E_scicos, \
+         it can not be %s"
+        (string_of_target_language target_language))
+    | Target_sime E_scicos -> ()
+;;
 
-and check_mdl_target_language tl =
+let check_mdl_target_language tl =
   match tl with
-  | None -> conf.target_language <- default_mdl_target_language
-  | Some (ScicosLab
-  | Nsp
-  | Hypermath) -> ()
-  | Some (Octave
-  | Matlab
-  | Mtlb
-  | E_scicos
-  | E_simulink as lang) ->
-    fatal_error (Printf.sprintf
-      "mdl target language should be one of Nsp, HyperMath, or ScicosLab, \
-       it can not be %s"
-      (string_of_language lang)
-    )
+  | None -> conf.target_language <- Some (Target_mdl default_mdl_target_language)
+  | Some target_language ->
+    match target_language with
+    | Target_mdl _ -> ()
+    | Target_mtlb (Scicos_host (ScicosLab | Nsp | Hypermath)) -> ()
+    | Target_mtlb (Octave | Matlab) | Target_sime _ ->
+      fatal_error (Printf.sprintf
+        "mdl target language can not be %s"
+        (string_of_target_language target_language))
+;;
 
-and check_mtlb_target_language tl =
+let rec check_mtlb_target_language tl =
   match tl with
-  | None -> conf.target_language <- default_mtlb_target_language
-  | Some (ScicosLab
-  | Nsp
-  | Hypermath
-  | Octave
-  | Matlab) -> ()
-  | Some (Mtlb
-  | E_scicos
-  | E_simulink as lang) ->
-    fatal_error (Printf.sprintf
-      "mtlb target language should be one of Nsp, HyperMath, ScicosLab,\
-     \n Matlab, or Octave; it can not be %s"
-      (string_of_language lang)
-    )
+  | None -> conf.target_language <- Some (Target_mtlb default_mtlb_target_language)
+  | Some target_language ->
+    match target_language with
+    | Target_mdl lang ->
+      check_mtlb_target_language (Some (Target_mtlb (Scicos_host lang)))
+    | Target_sime _ ->
+      fatal_error (Printf.sprintf
+        "mtlb target language should be one of Nsp, HyperMath, ScicosLab,\n\
+         Matlab, or Octave; it can not be %s"
+        (string_of_target_language target_language))
+    | Target_mtlb _ -> ()
 ;;
 
 (* Source and target files consistency checks. *)

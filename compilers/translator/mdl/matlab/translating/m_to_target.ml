@@ -18,46 +18,101 @@
 
 open Mdl_configuration;;
 
-let print ppf =
-  match Configuration.get_target_language () with
-  | Mdl_configuration.ScicosLab ->
-    M_transl_to_scicoslab.translate_file ppf
-  | Mdl_configuration.Nsp ->
-    M_transl_to_nsp.translate_file ppf
-  | Mdl_configuration.Octave
-  | Mdl_configuration.Mtlb
-  | Mdl_configuration.Matlab ->
-    M_transl_to_matlab.translate_file ppf
-  | Mdl_configuration.Hypermath ->
-    M_transl_to_hypermath.translate_file ppf
-  | Mdl_configuration.E_scicos | Mdl_configuration.E_simulink ->
-    Say.fatal_error "Cannot translate a matlab file to scicos or simulink expressions"
+let rec get_printer lang =
+  match lang with
+  | Mdl_configuration.Target_mtlb lang ->
+    (match lang with
+(*
+    | Mdl_configuration.Mtlb_target ->
+      M_transl_to_matlab.translate_file
+*)
+    | Mdl_configuration.Octave
+    | Mdl_configuration.Matlab ->
+      M_transl_to_matlab.translate_file
+
+    | Scicos_host ScicosLab ->
+      M_transl_to_scicoslab.translate_file
+    | Scicos_host Nsp ->
+      M_transl_to_nsp.translate_file
+
+    | Scicos_host Hypermath ->
+      M_transl_to_hypermath.translate_file)
+
+  | Mdl_configuration.Target_mdl lang ->
+    get_printer (Target_mtlb (Scicos_host lang))
+  | Mdl_configuration.Target_sime _ ->
+    Say.fatal_error
+      "Cannot translate a matlab file to a scicos embedded expression"
 ;;
+
+let print ppf = get_printer (Configuration.get_target_language ()) ppf;;
 (** Reads a MatLab file, translates it to the target language, and prints
     the translation onto the formatter argument. *)
 
+let rec get_expression_translator lang =
+  match lang with
+  | Mdl_configuration.Target_mtlb lang ->
+    (match lang with
+(*
+    | Mdl_configuration.Mtlb_target ->
+      M_transl_to_matlab.translate_expression
+*)
+    | Mdl_configuration.Octave
+    | Mdl_configuration.Matlab ->
+      M_transl_to_matlab.translate_expression
+
+    | Scicos_host ScicosLab ->
+      M_transl_to_scicoslab.translate_expression
+    | Scicos_host Nsp ->
+      M_transl_to_nsp.translate_expression
+
+    | Scicos_host Hypermath ->
+      M_transl_to_hypermath.translate_expression)
+
+  | Mdl_configuration.Target_mdl lang ->
+    get_expression_translator (Target_mtlb (Scicos_host lang))
+  | Mdl_configuration.Target_sime _ ->
+    Say.fatal_error
+      "Cannot translate a matlab expression to a scicos embedded expression"
+;;
+
 let translate_expression s =
-  match Configuration.get_target_language () with
-  | ScicosLab -> M_transl_to_scicoslab.translate_expression s
-  | Nsp -> M_transl_to_nsp.translate_expression s
-  | Octave | Matlab | Mtlb -> M_transl_to_matlab.translate_expression s
-  | Hypermath -> M_transl_to_hypermath.translate_expression s
-  | Mdl_configuration.E_scicos | Mdl_configuration.E_simulink ->
-    Say.fatal_error "Cannot translate a matlab expression to scicos or simulink expressions"
+  get_expression_translator (Configuration.get_target_language ()) s
 ;;
 (** Reads a string that contains a MatLab expression and
     returns its translation to the target_language as a single line string. *)
 
-let translate_script s =
-  match Configuration.get_target_language () with
-  | ScicosLab -> M_transl_to_scicoslab.translate_script s
-  | Nsp -> M_transl_to_nsp.translate_script s
-  | Octave | Matlab | Mdl_configuration.Mtlb -> M_transl_to_matlab.translate_script s
-  | Hypermath -> M_transl_to_hypermath.translate_script s
-  | Mdl_configuration.E_scicos | Mdl_configuration.E_simulink ->
-    Say.fatal_error "Cannot translate a matlab string to scicos or simulink scripts"
+let rec get_script_translator lang =
+  match lang with
+  | Mdl_configuration.Target_mtlb lang ->
+    (match lang with
+(*
+    | Mdl_configuration.Mtlb_target ->
+      M_transl_to_matlab.translate_script
+*)
+    | Mdl_configuration.Octave
+    | Mdl_configuration.Matlab ->
+      M_transl_to_matlab.translate_script
+
+    | Scicos_host ScicosLab ->
+      M_transl_to_scicoslab.translate_script
+    | Scicos_host Nsp ->
+      M_transl_to_nsp.translate_script
+
+    | Scicos_host Hypermath ->
+      M_transl_to_hypermath.translate_script)
+
+  | Mdl_configuration.Target_mdl lang ->
+    get_script_translator (Target_mtlb (Scicos_host lang))
+  | Mdl_configuration.Target_sime _ ->
+    Say.fatal_error "Cannot translate a matlab script to scicos or simulink scripts"
 ;;
-(** Reads a string that contains a MatLab expression and
+
+
+let translate_script s =
+  get_script_translator (Configuration.get_target_language ()) s
+;;
+(** Reads a string that contains a MatLab script and
     returns its translation to the target_language as a (multi-line) string. *)
 
 (*

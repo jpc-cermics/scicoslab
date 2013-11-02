@@ -2,6 +2,77 @@
 
 open Mdl_basics_print;;
 
+let print_translator ppf = function
+  | Mdl_configuration.T_mdl -> Format.fprintf ppf "%s" "T_mdl"
+  | Mdl_configuration.T_mtlb -> Format.fprintf ppf "%s" "T_mtlb"
+  | Mdl_configuration.T_sime -> Format.fprintf ppf "%s" "T_sime"
+;;
+
+let print_mdl_source_language ppf = function
+  | Mdl_configuration.Simulink -> Format.fprintf ppf "%s" "Simulink"
+  | Mdl_configuration.Slx -> Format.fprintf ppf "%s" "Slx"
+  | Mdl_configuration.Xml -> Format.fprintf ppf "%s" "Xml"
+;;
+
+let print_mdl_target_language ppf = function
+  | Mdl_configuration.ScicosLab -> Format.fprintf ppf "%s" "ScicosLab"
+  | Mdl_configuration.Nsp -> Format.fprintf ppf "%s" "Nsp"
+  | Mdl_configuration.Hypermath -> Format.fprintf ppf "%s" "Hypermath"
+;;
+
+let print_mtlb_source_language ppf = function
+  | Mdl_configuration.Mtlb -> Format.fprintf ppf "%s" "Mtlb"
+;;
+
+let print_mtlb_target_language ppf = function
+  | Mdl_configuration.Octave -> Format.fprintf ppf "%s" "Octave"
+  | Mdl_configuration.Matlab -> Format.fprintf ppf "%s" "Matlab"
+  | Mdl_configuration.Scicos_host m ->
+    Format.fprintf ppf "@[<1>%s@ " "Scicos_host";
+    print_mdl_target_language ppf m; Format.fprintf ppf "%,@]"
+;;
+
+let print_sime_source_language ppf = function
+  | Mdl_configuration.E_simulink -> Format.fprintf ppf "%s" "E_simulink"
+;;
+
+let print_sime_target_language ppf = function
+  | Mdl_configuration.E_scicos -> Format.fprintf ppf "%s" "E_scicos"
+;;
+
+let print_target_language ppf = function
+  | Mdl_configuration.Target_mdl m ->
+    Format.fprintf ppf "@[<1>%s@ " "Target_mdl";
+    print_mdl_target_language ppf m; Format.fprintf ppf "%,@]"
+  | Mdl_configuration.Target_mtlb m ->
+    Format.fprintf ppf "@[<1>%s@ " "Target_mtlb";
+    print_mtlb_target_language ppf m; Format.fprintf ppf "%,@]"
+  | Mdl_configuration.Target_sime s ->
+    Format.fprintf ppf "@[<1>%s@ " "Target_sime";
+    print_sime_target_language ppf s; Format.fprintf ppf "%,@]"
+;;
+
+let print_source_language ppf = function
+  | Mdl_configuration.Source_mdl m ->
+    Format.fprintf ppf "@[<1>%s@ " "Source_mdl";
+    print_mdl_source_language ppf m; Format.fprintf ppf "%,@]"
+  | Mdl_configuration.Source_mtlb m ->
+    Format.fprintf ppf "@[<1>%s@ " "Source_mtlb";
+    print_mtlb_source_language ppf m; Format.fprintf ppf "%,@]"
+  | Mdl_configuration.Source_sime s ->
+    Format.fprintf ppf "@[<1>%s@ " "Source_sime";
+    print_sime_source_language ppf s; Format.fprintf ppf "%,@]"
+;;
+
+let print_language ppf = function
+  | Mdl_configuration.Source_language s ->
+    Format.fprintf ppf "@[<1>%s@ " "Source_language";
+    print_source_language ppf s; Format.fprintf ppf "%,@]"
+  | Mdl_configuration.Target_language t ->
+    Format.fprintf ppf "@[<1>%s@ " "Target_language";
+    print_target_language ppf t; Format.fprintf ppf "%,@]"
+;;
+
 let print_version ppf = function | s -> Lib_print.print_quoted_string ppf s
 ;;
 
@@ -57,23 +128,6 @@ let print_sime_translated_file_name ppf = function
   | p_e -> Path_print.print_explicit_file_name ppf p_e
 ;;
 
-let print_target_language ppf = function
-  | Mdl_configuration.ScicosLab -> Format.fprintf ppf "%s" "ScicosLab"
-  | Mdl_configuration.Nsp -> Format.fprintf ppf "%s" "Nsp"
-  | Mdl_configuration.Octave -> Format.fprintf ppf "%s" "Octave"
-  | Mdl_configuration.Matlab -> Format.fprintf ppf "%s" "Matlab"
-  | Mdl_configuration.Mtlb -> Format.fprintf ppf "%s" "Mtlb"
-  | Mdl_configuration.Hypermath -> Format.fprintf ppf "%s" "Hypermath"
-  | Mdl_configuration.E_scicos -> Format.fprintf ppf "%s" "E_scicos"
-  | Mdl_configuration.E_simulink -> Format.fprintf ppf "%s" "E_simulink"
-;;
-
-let print_translator ppf = function
-  | Mdl_configuration.T_mdl -> Format.fprintf ppf "%s" "T_mdl"
-  | Mdl_configuration.T_mtlb -> Format.fprintf ppf "%s" "T_mtlb"
-  | Mdl_configuration.T_sime -> Format.fprintf ppf "%s" "T_sime"
-;;
-
 let print_configuration ppf = function
   | {
       Mdl_configuration.software_name = s;
@@ -90,6 +144,7 @@ let print_configuration ppf = function
       Mdl_configuration.companion_target_file = p_f_o2;
       Mdl_configuration.interface_names = i_l;
       Mdl_configuration.target_language = t_o0;
+      Mdl_configuration.source_language = s_o;
       Mdl_configuration.window_width = m_n;
       Mdl_configuration.window_height = n;
       Mdl_configuration.diagram_left_margin = n0;
@@ -140,6 +195,9 @@ let print_configuration ppf = function
     Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>target_language =@ ";
     Lib_print.print_Option print_target_language ppf t_o0;
+    Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>source_language =@ ";
+    Lib_print.print_Option print_source_language ppf s_o;
     Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>window_width =@ ";
     Mdl_basics_print.print_natural ppf m_n; Format.fprintf ppf "%,;@]@ ";
