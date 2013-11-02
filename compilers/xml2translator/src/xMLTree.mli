@@ -47,4 +47,6 @@ and terminal_element =
     fixed: string
   }
 
-and kind = Input | FixedParameter | Parameter | Variable | DiscreteVariable
+and kind =
+  | Input | FixedParameter | Parameter | Variable | DiscreteVariable
+;;
