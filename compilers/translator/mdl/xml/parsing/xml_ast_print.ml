@@ -453,9 +453,9 @@ and print_conditional_sect ppf = function
   | Xml_ast.Include_sect e ->
     Format.fprintf ppf "@[<1>%s@ " "Include_sect";
     print_ext_subset_decl ppf e; Format.fprintf ppf "%,@]"
-  | Xml_ast.Ignore_sect i_l ->
-    Format.fprintf ppf "@[<1>%s@ " "Ignore_sect";
-    Lib_print.print_List print_ignore_text ppf i_l; Format.fprintf ppf "%,@]"
+  | Xml_ast.Ignore_sect i ->
+    Format.fprintf ppf "@[<1>%s@ " "Ignore_sect"; print_ignore_text ppf i;
+    Format.fprintf ppf "%,@]"
 
 and print_ignore_text ppf = function
   | s -> Lib_print.print_quoted_string ppf s

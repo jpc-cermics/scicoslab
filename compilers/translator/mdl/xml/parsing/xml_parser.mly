@@ -163,7 +163,7 @@ let make_content_spec_particle_mod_name nm spec_mod =
 %token FIXED
 
 %token INCLUDE
-%token IGNORE
+%token <string> Ignore
 
 %token <string> VersionInfo
 %token <string> EncodingDecl
@@ -184,7 +184,6 @@ let make_content_spec_particle_mod_name nm spec_mod =
 %token <string> CData
 %token <string> CharData
 %token <string> NDataName
-%token <string> Ignore
 
 %token <string * (string * string) list> FirstSTag
 %token <string * (string * string) list> FirstEmptyElemTag
@@ -251,6 +250,7 @@ prolog : xml_decl_opt misc_star doc_type_decl_opt Eof
 ;
 
 /* Document/Prolog/xmldecl_opt */
+
 xml_decl_opt :
   | { None }
   | xml_decl { Some $1 }
@@ -292,6 +292,7 @@ sdd_decl_opt :
 ; */
 
 /* Document/Prolog/doc_type_decl_opt */
+
 doc_type_decl_opt :
   | { None }
   | doc_type_decl misc_star { Some ($1, $2) }
@@ -660,30 +661,12 @@ include_sect :
 ;
 
 /* [63] ignoreSect ::= '<![' S? 'IGNORE' S? '[' ignoreSectContents* ']]>'
-   [VC: Proper Conditional Section/PE Nesting] */
+   [VC: Proper Conditional Section/PE Nesting]
+   [64] ignoreSectContents ::= Ignore ('<![' ignoreSectContents ']]>' Ignore)*
+   [65] Ignore ::= Char* - (Char* ('<![' | ']]>') Char*) */
 ignore_sect :
- | IGNORE ignore_sect_contents_star CloseConditionalSect { $2 }
+ | Ignore { $1 }
 ;
-
-ignore_sect_contents_star :
-  | { [] }
-  | ignore_sect_contents ignore_sect_contents_star { $1 @ $2 }
-;
-
-/* [64] ignoreSectContents ::= Ignore ('<![' ignoreSectContents ']]>' Ignore)* */
-/* [65] Ignore ::= Char* - (Char* ('<![' | ']]>') Char*) */
-
-ignore_sect_contents :
-  | Ignore ignores { $1 :: $2 }
-;
-
-ignores :
-  | { [] }
-  | ignore ignores { $1 @ $2 }
-
-ignore :
-  | OpenConditionalSect ignore_sect_contents CloseConditionalSect Ignore
-    { $2 }
 
 /* Document/Element */
 /* [39] element ::= EmptyElemTag | STag content ETag */

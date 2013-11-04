@@ -592,6 +592,12 @@ and prolog = parse
       token_of_pi lexbuf nm (get_pi_string ())
     }
 
+    (* FIXED: Should remove this rule ?
+       difficult, since we should preserve spacing and allow space_opt in
+       element_decl, hence after content_spec, children, and mixed;
+       hence after a CloseParen in case of absent regexp_mod_opt.
+       Allowing an optional space after a closing paren would not break
+       existing XML code but would be a bit laxist. *)
     (* S ::= ... *)
   | space
     { update_newlines lexbuf;
@@ -760,24 +766,19 @@ and prolog = parse
     { update_newlines lexbuf;
       FIXED}
 
-    (*
-      [70] EntityDecl ::= GEDecl | PEDecl
-      [71] GEDecl ::= '<!ENTITY' S Name S EntityDef S? '>'
-    *)
+    (* [70] EntityDecl ::= GEDecl | PEDecl
+       [71] GEDecl ::= '<!ENTITY' S Name S EntityDef S? '>' *)
   | "<!ENTITY" space (name as nm) space
     { update_newlines lexbuf;
       token_of_ge_decl_name lexbuf nm }
 
-    (*
-      [73] EntityDef ::= EntityValue | (ExternalID NDataDecl?)
-
-      [9] EntityValue ::=
-             '"' ([^%&"] | PEReference | Reference)* '"'
-          |  "'" ([^%&'] | PEReference | Reference)* "'"
-      FIXME: EntityValue is treated as a system literal by the lexer.
-      A verification in the parser must ensure that references (entities,
-      characters and parameter-entities) are indeed well-formed. *)
-
+    (* [73] EntityDef ::= EntityValue | (ExternalID NDataDecl?)
+       [9] EntityValue ::=
+              '"' ([^%&"] | PEReference | Reference)* '"'
+           |  "'" ([^%&'] | PEReference | Reference)* "'"
+       FIXME: EntityValue is treated as a system literal by the lexer.
+       A verification in the parser must ensure that references (entities,
+       characters and parameter-entities) are indeed well-formed. *)
   | "SYSTEM" space (system_literal as sl)
     { update_newlines lexbuf;
       ExternalIDSystem sl}
@@ -812,9 +813,7 @@ and prolog = parse
     (* [82] NotationDecl ::=
        '<!NOTATION' S Name S
        (ExternalID | PublicID) S? '>'
-       [VC: Unique Notation Name]
-    *)
-
+       [VC: Unique Notation Name] *)
   | "<!NOTATION" space (name as nm) space
     { update_newlines lexbuf;
       token_of_notation_name lexbuf nm }
@@ -831,6 +830,10 @@ and prolog = parse
   | "<![" space_opt "INCLUDE" space_opt '['
     { update_newlines lexbuf;
       INCLUDE }
+    (* [63] ignoreSect ::= '<![' S? 'IGNORE' S? '['
+       ignoreSectContents*
+       ']]>'
+       [VC: Proper Conditional Section/PE Nesting] *)
   | "<![" space_opt "IGNORE" space_opt '['
     { update_newlines lexbuf;
       ignore_start_pos :=
@@ -874,29 +877,16 @@ and element = parse
       token_of_char_data s
     }
   | '>' space_opt eof
-    { Eof }
+    { update_newlines lexbuf;
+      Eof }
 
   | '%' (name as nm) ';'
     { token_of_pe_reference lexbuf nm }
 
-
-(*
-  | '(' space_opt
-    { update_newlines lexbuf;
-      OpenParen }
-  | ']' space_opt
-    { update_newlines lexbuf;
-      CloseBracket}
-*)
-    (* FIXED: Should remove this rule ?
-       difficult, since we should preserve spacing and allow space_opt in
-       element_decl, hence after content_spec, children, and mixed;
-       hence after a CloseParen in case of absent regexp_mod_opt.
-       Allowing an optional space after a closing paren would not break
-       existing XML code but would be a bit laxist. *)
   | space "NDATA" space (name as nm)
     { update_newlines lexbuf;
       token_of_ndata_name lexbuf nm }
+
   | space
     { update_newlines lexbuf;
       Space (get_lexeme_with_newlines lexbuf) }
@@ -1113,7 +1103,7 @@ and in_comment_after_dashes = parse
 and in_ignore = parse
   | "<!" { in_ignore_after_lt_bang lexbuf }
   | "]]" { in_ignore_after_right_brackets lexbuf }
-  | (']' | '<' as c)
+  | ('<' | ']' as c)
     { store_ignore_char c;
       in_ignore lexbuf }
   | (char_but_lt_right_bracket * as text)
@@ -1128,37 +1118,34 @@ and in_ignore = parse
       | Some (start_pos, end_pos) ->
         raise (Error (Unterminated "ignore", start_pos, end_pos))
       | _ -> assert false }
-  | _
-    { (* char can not be '\n' (because of newline_char rule) *)
-      let char = Lexing.lexeme_char lexbuf 0 in
-      match !ignore_start_pos with
-      | Some (start_pos, end_pos) ->
-        raise (Error (Illegal_character ("ignore", char), start_pos, end_pos))
-      | _ -> assert false
-    }
 and in_ignore_after_right_brackets = parse
-(* FIXME: is it () ? *)
   | '>'
-    { in_ignore lexbuf; }
+    { () }
+  | newline_char
+    { store_ignore_char (Lexing.lexeme_char lexbuf 0);
+      incr_line_num lexbuf;
+      in_ignore lexbuf }
   | ([^ '>' ] as c)
     { 
       store_ignore_string "]]";
       store_ignore_char c;
       in_ignore lexbuf;
      }
+  | eof
+    { match !ignore_start_pos with
+      | Some (start_pos, end_pos) ->
+        raise (Error (Unterminated "Ignore", start_pos, end_pos))
+      | _ -> assert false }
+and in_ignore_after_lt_bang = parse
+  | '['
+    { store_ignore_string "<![";
+      in_ignore lexbuf;
+      store_ignore_string "]]>";
+      in_ignore lexbuf; }
   | newline_char
     { store_ignore_char (Lexing.lexeme_char lexbuf 0);
       incr_line_num lexbuf;
       in_ignore lexbuf }
-  | eof
-    { match !ignore_start_pos with
-      | Some (start_pos, end_pos) ->
-        raise (Error (Unterminated "ignore", start_pos, end_pos))
-      | _ -> assert false }
-and in_ignore_after_lt_bang = parse
-  | '['
-(* FIXME: is it () ? *)
-    { in_ignore lexbuf; }
   | ([^ '[' ] as c)
     {
       store_ignore_string "<!";
@@ -1167,7 +1154,7 @@ and in_ignore_after_lt_bang = parse
   | eof
     { match !ignore_start_pos with
       | Some (start_pos, end_pos) ->
-        raise (Error (Unterminated "ignore", start_pos, end_pos))
+        raise (Error (Unterminated "Ignore", start_pos, end_pos))
       | _ -> assert false }
 
 and in_pi = parse

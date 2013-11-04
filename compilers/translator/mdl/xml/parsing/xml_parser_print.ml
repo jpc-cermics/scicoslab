@@ -49,7 +49,9 @@ let print_token ppf = function
   | Xml_parser.IMPLIED -> Format.fprintf ppf "%s" "IMPLIED"
   | Xml_parser.FIXED -> Format.fprintf ppf "%s" "FIXED"
   | Xml_parser.INCLUDE -> Format.fprintf ppf "%s" "INCLUDE"
-  | Xml_parser.IGNORE -> Format.fprintf ppf "%s" "IGNORE"
+  | Xml_parser.Ignore s ->
+    Format.fprintf ppf "@[<1>%s@ " "Ignore";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
   | Xml_parser.VersionInfo s ->
     Format.fprintf ppf "@[<1>%s@ " "VersionInfo";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
@@ -97,9 +99,6 @@ let print_token ppf = function
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
   | Xml_parser.NDataName s ->
     Format.fprintf ppf "@[<1>%s@ " "NDataName";
-    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
-  | Xml_parser.Ignore s ->
-    Format.fprintf ppf "@[<1>%s@ " "Ignore";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
   | Xml_parser.FirstSTag (s, t_s_s_l) ->
     Format.fprintf ppf "@[<1>%s@ " "FirstSTag";

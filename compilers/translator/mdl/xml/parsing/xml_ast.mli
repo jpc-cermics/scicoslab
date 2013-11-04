@@ -221,7 +221,7 @@ and text_decl =
 
 and conditional_sect =
   | Include_sect of ext_subset_decl
-  | Ignore_sect of ignore_text list
+  | Ignore_sect of ignore_text
 and ignore_text = string
 ;;
 

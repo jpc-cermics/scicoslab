@@ -36,7 +36,7 @@ type token =
   | IMPLIED
   | FIXED
   | INCLUDE
-  | IGNORE
+  | Ignore of (string)
   | VersionInfo of (string)
   | EncodingDecl of (string)
   | SDDecl of (string)
@@ -53,7 +53,6 @@ type token =
   | CData of (string)
   | CharData of (string)
   | NDataName of (string)
-  | Ignore of (string)
   | FirstSTag of (string * (string * string) list)
   | FirstEmptyElemTag of (string * (string * string) list)
   | STag of (string * (string * string) list)
