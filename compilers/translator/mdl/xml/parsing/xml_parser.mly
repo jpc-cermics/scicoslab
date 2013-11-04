@@ -301,14 +301,13 @@ doc_type_decl_opt :
 /* [28] doctypedecl ::=
   '<!DOCTYPE' S Name (S ExternalID)? S? ('[' intSubset ']' S?)? '>' */
 doc_type_decl :
-  | DocTypeName external_id_opt int_subset_outer_opt
+  | DocTypeName external_id_opt int_subset_outer_opt ext_subset_opt
   {
     {
       doctype_name = $1;
       external_id = $2;
       int_subset = $3;
-(* FIXME: should add a ext_subset_opt ? *)
-      ext_subset = None;
+      ext_subset = $4;
     }
   }
 ;
@@ -330,6 +329,7 @@ external_id :
 ; */
 
 /* Document/Prolog/doc_type_decl_opt/int_subset_outer_opt */
+
 int_subset_outer_opt :
   | { None }
   | int_subset_outer { Some $1 }
@@ -609,6 +609,12 @@ notation_decl :
 ;
 
 /* External Subset: the second part of the DTD */
+
+ext_subset_opt :
+  | { None }
+  | ext_subset { Some $1 }
+;
+
 /* [30] extSubset ::= TextDecl? extSubsetDecl */
 ext_subset :
   | text_decl_opt ext_subset_decl { $1, $2 }
