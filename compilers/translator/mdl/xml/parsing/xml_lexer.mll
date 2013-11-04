@@ -32,10 +32,10 @@ let debug s =
 type error =
    | Illegal_character of string * char
    | Illegal_escape of string
-   | Invalid_boolean of string
    | Invalid_recursive_cdata
    | Invalid_sequence of string * string
-   | Invalid_name of string
+   | Invalid_xml_name of string
+   | Invalid_pi_target of string
    | Unknown_entity of string
    | Unterminated of string
 (** The various errors when lexing. *)
@@ -50,16 +50,16 @@ let report_error ppf = function
       Format.fprintf ppf "Illegal character (%C) during %s lexing." c s
   | Illegal_escape s ->
       Format.fprintf ppf "Illegal escape (%S)" s
-  | Invalid_boolean s ->
-     Format.fprintf ppf "Invalid boolean value %S." s
   | Invalid_recursive_cdata ->
      Format.fprintf ppf "Invalid recursive CData."
   | Invalid_sequence (context, sequence) ->
-     Format.fprintf ppf "Invalid sequence \'%s\' in %s." sequence context
-  | Invalid_name s ->
-     Format.fprintf ppf "Invalid name \'%s\'." s
+     Format.fprintf ppf "Invalid sequence %S in %s." sequence context
+  | Invalid_xml_name s ->
+     Format.fprintf ppf "Invalid XML name %S." s
+  | Invalid_pi_target s ->
+     Format.fprintf ppf "Invalid PI target %S." s
   | Unknown_entity s ->
-     Format.fprintf ppf "Unknown entity \'%s\'." s
+     Format.fprintf ppf "Unknown entity %S." s
   | Unterminated s ->
       Format.fprintf ppf "Unterminated %s" s
 ;;
@@ -173,20 +173,23 @@ let token_of_cdata s = CData s;;
 
 let token_of_char_data s = CharData s;;
 
-let not_x c = c <> 'x' && c <> 'X';;
-let not_m c = c <> 'm' && c <> 'M';;
-let not_l c = c <> 'l' && c <> 'L';;
+let not_x c = c <> 'x';;
+let not_m c = c <> 'm';;
+let not_l c = c <> 'l';;
+let not_dash c = c <> '-';;
+let not_colon c = c <> ':';;
 
 let make_xml_name lexbuf nm =
   let len = String.length nm in
   match len with
   | 0 -> assert false
-  | 1 | 2  -> nm
+  | 1 | 2 -> nm
   | _len ->
     if not_x nm.[0] then nm else
     if not_m nm.[1] then nm else
     if not_l nm.[2] then nm else
-    raise (Error (Invalid_name nm, lexbuf.lex_start_p, lexbuf.lex_curr_p))
+    if len >= 4 && not_colon nm.[3] then nm else
+    raise (Error (Invalid_xml_name nm, lexbuf.lex_start_p, lexbuf.lex_curr_p))
 ;;
 
 let tag_of_name = make_xml_name;;
@@ -226,7 +229,21 @@ let token_of_start_tag = function
   | Non_empty_tag (tag, attrs) -> STag (tag, attrs)
 ;;
 
-let make_pi_target = make_xml_name;;
+let make_pi_target lexbuf nm =
+  let len = String.length nm in
+  let nm =
+    match len with
+    | 0 -> assert false
+    | 1 | 2 -> nm
+    | _len ->
+      if not_x nm.[0] then nm else
+      if not_m nm.[1] then nm else
+      if not_l nm.[2] then nm else
+      if len >= 4 && not_dash nm.[3] then nm else
+      raise (Error (Invalid_pi_target nm,
+                    lexbuf.lex_start_p, lexbuf.lex_curr_p)) in
+  make_xml_name lexbuf nm
+;;
 
 let token_of_pi lexbuf tgt instrs = PI (make_pi_target lexbuf tgt, instrs);;
 
