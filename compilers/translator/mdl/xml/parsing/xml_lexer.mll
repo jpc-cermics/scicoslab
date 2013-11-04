@@ -158,6 +158,12 @@ let store_ignore_char, store_ignore_string,
 let ignore_start_pos = ref None;;
 
 (* Token construction *)
+let token_of_sdd_decl = function
+  | "yes" -> SDDecl true
+  | "no" -> SDDecl false
+  | _ -> assert false
+;;
+
 let token_of_nm_token _lexbuf nm = Nmtoken nm;;
 
 let token_of_comment s = Comment s;;
@@ -560,7 +566,7 @@ and prolog = parse
         '\'' (yes_no as yn) '\''
       | '\"' (yes_no as yn) '\"')
     { update_newlines lexbuf;
-      SDDecl yn}
+      token_of_sdd_decl yn}
 
   | space_opt "?>"
     { update_newlines lexbuf;

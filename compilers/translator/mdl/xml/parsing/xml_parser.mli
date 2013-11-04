@@ -39,7 +39,7 @@ type token =
   | Ignore of (string)
   | VersionInfo of (string)
   | EncodingDecl of (string)
-  | SDDecl of (string)
+  | SDDecl of (bool)
   | NDataDecl of (string)
   | AttlistName of (string)
   | Reference of (string)

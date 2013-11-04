@@ -42,16 +42,19 @@ and prolog =
     xml_decl : xml_decl option;
     xml_misc_star : misc_star;
     xml_doc_type_decl : doc_type_decl option;
+    xml_misc_star_trailing : misc_star;
   }
 
 and xml_decl =
   {
     xml_version_info : version_number;
     xml_encoding_decl : encoding_name option;
-    xml_stand_alone_decl : stand_alone_decl option;
+    xml_standalone_decl : standalone_decl option;
   }
 
-and stand_alone_decl = bool
+and standalone_decl =
+  | Standalone
+  | Not_standalone
 
 and element =
   | Empty_element_tag of tag

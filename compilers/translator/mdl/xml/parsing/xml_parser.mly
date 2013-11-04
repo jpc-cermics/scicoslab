@@ -74,21 +74,15 @@ let check_is_empty_CharData s =
 *)
 
 let make_sdd_decl = function
-  | "yes" -> true
-  | "no" -> false
-(* FIXME: find the location of the token in the grammar rule *)
-  | s ->
-    failwith (Printf.sprintf "Invalid boolean %S" s)
-(*    raise (Xml_lexer.Error (
-        Xml_lexer.Invalid_boolean s, Location.none, Location.none))
-*)
+  | true -> Standalone
+  | false -> Not_standalone
 ;;
 
 let make_xml_decl vi enc_opt sd_opt =
   {
     xml_version_info = vi;
     xml_encoding_decl = enc_opt;
-    xml_stand_alone_decl = sd_opt;
+    xml_standalone_decl = sd_opt;
   }
 ;;
 
@@ -167,7 +161,7 @@ let make_content_spec_particle_mod_name nm spec_mod =
 
 %token <string> VersionInfo
 %token <string> EncodingDecl
-%token <string> SDDecl
+%token <bool> SDDecl
 %token <string> NDataDecl
 
 %token <string> AttlistName
@@ -240,14 +234,16 @@ let make_content_spec_particle_mod_name nm spec_mod =
 /* [22] prolog ::= XMLDecl? Misc* (doctypedecl Misc*)? */
 prolog : xml_decl_opt misc_star doc_type_decl_opt Eof
   {
-    let misc_star, xml_doc_type_decl =
+    let doc_type_decl, misc_star_trailing =
       match $3 with
-      | None -> $2, None
-      | Some (x, ys) -> List.rev_append (List.rev $2) ys, Some x in
+      | None -> None, []
+      | Some (doc_type_decl, misc_star_trailing) ->
+        Some doc_type_decl, misc_star_trailing in
     {
       xml_decl = $1;
-      xml_misc_star = misc_star;
-      xml_doc_type_decl = xml_doc_type_decl;
+      xml_misc_star = $2;
+      xml_doc_type_decl = doc_type_decl;
+      xml_misc_star_trailing = misc_star_trailing;
     }
   }
 ;
@@ -265,7 +261,8 @@ xml_decl :
     { make_xml_decl $2 $3 $4 }
 ;
 
-/* [24] VersionInfo ::= S 'version' Eq ("'" VersionNum "'" | '"' VersionNum '"') */
+/* [24] VersionInfo ::=
+        S 'version' Eq ("'" VersionNum "'" | '"' VersionNum '"') */
 /* [25] Eq ::= S? '=' S? */
 /* [26] VersionNum ::= '1.' [0-9]+ */
 /* version_info :
@@ -279,20 +276,13 @@ encoding_decl_opt :
 
 /* [80] EncodingDecl ::= S 'encoding' Eq ('"' EncName '"' | "'" EncName "'") */
 /* EncName ::= SystemLiteral with some constraints. */
-/* encoding_decl :
-  | Encoding Eq SystemLiteral
-    { make_enc_name $3 }
-; */
+/* EncodingDecl is now a lexem, no more grammar rule. */
 
 sdd_decl_opt :
   | { None }
-  | SDDecl { Some (make_sdd_decl $1) }
+  | SDDecl
+    { Some (make_sdd_decl $1) }
 ;
-
-/* sdd_decl :
-  | Standalone Eq SystemLiteral
-    { make_sdd_decl $3 }
-; */
 
 /* Document/Prolog/doc_type_decl_opt */
 
@@ -305,13 +295,13 @@ doc_type_decl_opt :
   '<!DOCTYPE' S Name (S ExternalID)? S? ('[' intSubset ']' S?)? '>' */
 doc_type_decl :
   | DocTypeName external_id_opt int_subset_outer_opt
-  {
     {
-      doctype_name = $1;
-      external_id = $2;
-      int_subset = $3;
+      {
+        doctype_name = $1;
+        external_id = $2;
+        int_subset = $3;
+      }
     }
-  }
 ;
 
 external_id_opt :

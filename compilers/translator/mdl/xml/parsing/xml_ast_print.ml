@@ -65,6 +65,7 @@ and print_prolog ppf = function
       Xml_ast.xml_decl = x_o;
       Xml_ast.xml_misc_star = m;
       Xml_ast.xml_doc_type_decl = d_o;
+      Xml_ast.xml_misc_star_trailing = m0;
     } ->
     Format.fprintf ppf "%,@[<1>{@,";
     Format.fprintf ppf "%,@[<1>xml_decl =@ ";
@@ -74,13 +75,16 @@ and print_prolog ppf = function
     Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>xml_doc_type_decl =@ ";
     Lib_print.print_Option print_doc_type_decl ppf d_o;
-    Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@,}@]"
+    Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>xml_misc_star_trailing =@ ";
+    print_misc_star ppf m0; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@,}@]"
 
 and print_xml_decl ppf = function
   | {
       Xml_ast.xml_version_info = v;
       Xml_ast.xml_encoding_decl = e_o;
-      Xml_ast.xml_stand_alone_decl = s_o;
+      Xml_ast.xml_standalone_decl = s_o;
     } ->
     Format.fprintf ppf "%,@[<1>{@,";
     Format.fprintf ppf "%,@[<1>xml_version_info =@ ";
@@ -88,11 +92,13 @@ and print_xml_decl ppf = function
     Format.fprintf ppf "%,@[<1>xml_encoding_decl =@ ";
     Lib_print.print_Option print_encoding_name ppf e_o;
     Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>xml_stand_alone_decl =@ ";
-    Lib_print.print_Option print_stand_alone_decl ppf s_o;
+    Format.fprintf ppf "%,@[<1>xml_standalone_decl =@ ";
+    Lib_print.print_Option print_standalone_decl ppf s_o;
     Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@,}@]"
 
-and print_stand_alone_decl ppf = function | b -> Lib_print.print_bool ppf b
+and print_standalone_decl ppf = function
+  | Xml_ast.Standalone -> Format.fprintf ppf "%s" "Standalone"
+  | Xml_ast.Not_standalone -> Format.fprintf ppf "%s" "Not_standalone"
 
 and print_element ppf = function
   | Xml_ast.Empty_element_tag t ->

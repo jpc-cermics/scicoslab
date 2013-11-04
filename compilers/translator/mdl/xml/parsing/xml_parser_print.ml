@@ -58,9 +58,9 @@ let print_token ppf = function
   | Xml_parser.EncodingDecl s ->
     Format.fprintf ppf "@[<1>%s@ " "EncodingDecl";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
-  | Xml_parser.SDDecl s ->
-    Format.fprintf ppf "@[<1>%s@ " "SDDecl";
-    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Xml_parser.SDDecl b ->
+    Format.fprintf ppf "@[<1>%s@ " "SDDecl"; Lib_print.print_bool ppf b;
+    Format.fprintf ppf "%,@]"
   | Xml_parser.NDataDecl s ->
     Format.fprintf ppf "@[<1>%s@ " "NDataDecl";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
