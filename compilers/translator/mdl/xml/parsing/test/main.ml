@@ -60,7 +60,7 @@ let parse_prolog lexbuf = Xml_parser.prolog Xml_lexer.prolog lexbuf;;
 let parse_element_after_prolog lexbuf = Xml_parser.element_after_prolog Xml_lexer.element lexbuf;;
 let parse_element lexbuf = Xml_parser.element Xml_lexer.element lexbuf;;
 
-let empty_prolog = Xml_ast.Xml_prolog {
+let empty_prolog = {
   xml_decl = None;
   xml_misc_star = [];
   xml_doc_type_decl = None;
@@ -86,7 +86,7 @@ let parse_file fname =
       empty_prolog, parse_element in
 
   let element = parse_element lexbuf in
-  Xml_document { prolog = prolog; element = element; misc_star = []; }
+  { prolog = prolog; element = element; misc_star = []; }
 ;;
 
 let treat_parse_file ppf fname =
