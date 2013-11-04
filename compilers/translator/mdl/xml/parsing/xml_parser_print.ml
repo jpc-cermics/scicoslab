@@ -67,9 +67,6 @@ let print_token ppf = function
   | Xml_parser.AttlistName s ->
     Format.fprintf ppf "@[<1>%s@ " "AttlistName";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
-  | Xml_parser.Reference s ->
-    Format.fprintf ppf "@[<1>%s@ " "Reference";
-    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
   | Xml_parser.Space s ->
     Format.fprintf ppf "@[<1>%s@ " "Space";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
@@ -90,6 +87,12 @@ let print_token ppf = function
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
   | Xml_parser.PEReference s ->
     Format.fprintf ppf "@[<1>%s@ " "PEReference";
+    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+  | Xml_parser.CharRef i ->
+    Format.fprintf ppf "@[<1>%s@ " "CharRef";
+    Lib_print.print_quoted_int32 ppf i; Format.fprintf ppf "%,@]"
+  | Xml_parser.EntityRef s ->
+    Format.fprintf ppf "@[<1>%s@ " "EntityRef";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
   | Xml_parser.CData s ->
     Format.fprintf ppf "@[<1>%s@ " "CData";

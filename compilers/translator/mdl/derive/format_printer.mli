@@ -1,32 +1,22 @@
 (***********************************************************************)
 (*                                                                     *)
-(*                           Simport                                   *)
+(*                              OCamlGen                               *)
 (*                                                                     *)
-(*          Pierre Weis, INRIA Rocquencourt                            *)
+(*                       OCaml module Generator                        *)
 (*                                                                     *)
-(*  Copyright 2010-2013,                                               *)
+(*               EPI Pomdapi, INRIA Paris - Rocquencourt               *)
+(*                                                                     *)
+(*  Copyright 1997-2013 INRIA.                                         *)
 (*  Institut National de Recherche en Informatique et en Automatique.  *)
-(*  All rights reserved.                                               *)
+(*  All rights reserved. This file is distributed only by permission.  *)
 (*                                                                     *)
-(*  This file is distributed under the terms of the BSD License.       *)
+(*  Pierre Weis <Pierre.Weis@inria.fr>                                 *)
 (*                                                                     *)
 (***********************************************************************)
-(*********************************************************************)
-(*                                                                   *)
-(*                            OCamlderive                            *)
-(*                                                                   *)
-(*                   Pierre Weis, INRIA Rocquencourt                 *)
-(*                                                                   *)
-(* Copyright 1997, 2011                                              *)
-(* Institut National de Recherche en Informatique et en Automatique. *)
-(*                                                                   *)
-(* This is free software, distributed under the BSD licence.         *)
-(*                                                                   *)
-(*********************************************************************)
 
 (* $Id$ *)
 
-(** Runtime library for pretty-printers generated with ocamlderive. *)
+(** Runtime library for pretty-printers generated with ocamlprintc. *)
 
 type 'a printer = Format.formatter -> 'a -> unit;;
 
@@ -34,10 +24,10 @@ type 'a eta_printer = 'a printer -> 'a -> unit;;
 
 type ('a, 'b) printer_lifter = 'a printer -> 'b printer;;
 
-type 'a t = 'a printer;;
+type ('a, 'b, 'c) printer_lifter2 = 'a printer -> 'b printer -> 'c printer;;
 
-(*
- Local Variables:
-  compile-command: "cd ..; make"
-  End:
-*)
+type ('a, 'b, 'c, 'd) printer_lifter3 =
+  'a printer -> 'b printer -> 'c printer -> 'd printer
+;;
+
+type 'a t = 'a printer;;

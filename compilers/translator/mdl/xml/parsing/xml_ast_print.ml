@@ -6,7 +6,8 @@ let print_xml_name ppf = function | s -> Lib_print.print_quoted_string ppf s
 let print_space ppf = function | s -> Lib_print.print_quoted_string ppf s
 ;;
 
-let print_att_value ppf = function | s -> Lib_print.print_quoted_string ppf s
+let print_att_value_text ppf = function
+  | s -> Lib_print.print_quoted_string ppf s
 ;;
 
 let print_char_data_text ppf = function
@@ -128,6 +129,25 @@ and print_tag_attribute ppf = function
     print_att_value ppf a; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@,}@]"
 
+and print_att_value ppf = function
+  | a_l -> Lib_print.print_List print_att_value_elem ppf a_l
+
+and print_att_value_elem ppf = function
+  | Xml_ast.Att_value_text a ->
+    Format.fprintf ppf "@[<1>%s@ " "Att_value_text";
+    print_att_value_text ppf a; Format.fprintf ppf "%,@]"
+  | Xml_ast.Att_value_reference r ->
+    Format.fprintf ppf "@[<1>%s@ " "Att_value_reference";
+    print_reference ppf r; Format.fprintf ppf "%,@]"
+
+and print_reference ppf = function
+  | Xml_ast.Char_ref i ->
+    Format.fprintf ppf "@[<1>%s@ " "Char_ref";
+    Lib_print.print_quoted_int32 ppf i; Format.fprintf ppf "%,@]"
+  | Xml_ast.Entity_ref x ->
+    Format.fprintf ppf "@[<1>%s@ " "Entity_ref"; print_xml_name ppf x;
+    Format.fprintf ppf "%,@]"
+
 and print_char_data ppf = function
   | Xml_ast.Char_data c ->
     Format.fprintf ppf "@[<1>%s@ " "Char_data"; print_char_data_text ppf c;
@@ -161,8 +181,8 @@ and print_tag_child ppf = function
   | Xml_ast.Child_comment c ->
     Format.fprintf ppf "@[<1>%s@ " "Child_comment"; print_comment ppf c;
     Format.fprintf ppf "%,@]"
-  | Xml_ast.Child_reference x ->
-    Format.fprintf ppf "@[<1>%s@ " "Child_reference"; print_xml_name ppf x;
+  | Xml_ast.Child_reference r ->
+    Format.fprintf ppf "@[<1>%s@ " "Child_reference"; print_reference ppf r;
     Format.fprintf ppf "%,@]"
 
 and print_misc_star ppf = function

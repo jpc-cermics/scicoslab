@@ -94,14 +94,13 @@ let make_buffer size =
 ;;
 let make_lexing_buffer () = make_buffer 256;;
 
-(*
-(** {6 Lexing the att_value tokens (strings or literals)} *)
-let store_att_value_char, store_att_value_string, get_att_value_string =
+(** {6 Lexing the att_value tokens} *)
+let store_att_value_char, store_att_value_string,
+    get_att_value_string =
   make_lexing_buffer ()
 ;;
 
 let att_value_start_pos = ref None;;
-*)
 
 (** {6 Lexing the system_literal tokens (strings or literals)} *)
 let store_system_literal_char, store_system_literal_string,
@@ -200,6 +199,18 @@ let token_of_name lexbuf nm = Name (make_xml_name lexbuf nm);;
 
 let token_of_pe_reference lexbuf nm = PEReference (make_xml_name lexbuf nm);;
 
+(* FIXME: not too many digits *)
+let token_of_dec_char_ref _lexbuf cr =
+  let i = Int32.of_string cr in
+  CharRef i
+;;
+
+(* FIXME: not too many digits *)
+let token_of_hex_char_ref _lexbuf cr =
+  let i = Int32.of_string ("0x" ^ cr) in
+  CharRef i
+;;
+
 let token_of_pe_decl_name lexbuf nm = PEDeclName (make_xml_name lexbuf nm);;
 let token_of_ge_decl_name lexbuf nm = GEDeclName (make_xml_name lexbuf nm);;
 
@@ -265,30 +276,30 @@ let unquote_token s =
 (* <!ENTITY amp    "&#38;#38;"> *)
 (* <!ENTITY apos   "&#39;"> *)
 (* <!ENTITY quot   "&#34;"> *)
-let char_of_entity_ref s start_pos end_pos =
-  match s with
-  | "&apos;" -> '\''
-  | "&quot;" -> '\"'
-  | "&amp;" -> '&'
-  | "&lt;" -> '<'
-  | "&gt;" -> '>'
-  | name ->
-    raise (Error (Unknown_entity name, start_pos, end_pos))
-;;
+(* let char_of_entity_ref s start_pos end_pos = *)
+(*   match s with *)
+(*   | "&apos;" -> '\'' *)
+(*   | "&quot;" -> '\"' *)
+(*   | "&amp;" -> '&' *)
+(*   | "&lt;" -> '<' *)
+(*   | "&gt;" -> '>' *)
+(*   | name -> *)
+(*     raise (Error (Unknown_entity name, start_pos, end_pos)) *)
+(* ;; *)
 
 (* Decoding character references '&#[x]d+;' *)
-let char_of_char_ref s =
-  let len = String.length s in
-  assert (len >= 4);
-  let num = "0" ^ String.sub s 2 (len - 3) in
-  (* We scan a numeric specification in string s
-     - either 0xd+ (with d any hexadecimal digits)
-     - or 0d+ (with d any decimal digits)
-     according to char reference s (&#d+ or &#xd+). *)
-    (* FIXME: we should catch char_of_int errors
-       in case of invalid character number *)
-  Scanf.sscanf num "%i" (fun i -> char_of_int i)
-;;
+(* let char_of_char_ref s = *)
+(*   let len = String.length s in *)
+(*   assert (len >= 4); *)
+(*   let num = "0" ^ String.sub s 2 (len - 3) in *)
+(*   (\* We scan a numeric specification in string s *)
+(*      - either 0xd+ (with d any hexadecimal digits) *)
+(*      - or 0d+ (with d any decimal digits) *)
+(*      according to char reference s (&#d+ or &#xd+). *\) *)
+(*     (\* FIXME: we should catch char_of_int errors *)
+(*        in case of invalid character number *\) *)
+(*   Scanf.sscanf num "%i" (fun i -> char_of_int i) *)
+(* ;; *)
 
 (* DONE WITH A STANDARD LEXER *)
 (*
@@ -380,6 +391,10 @@ let unterminated_char_data () =
 
 let unterminated_system_literal () =
   unterminated_token "SystemLiteral" system_literal_start_pos
+;;
+
+let unterminated_att_value () =
+  unterminated_token "AttValue" att_value_start_pos
 ;;
 }
 
@@ -905,6 +920,12 @@ and element = parse
 
   | '%' (name as nm) ';'
     { token_of_pe_reference lexbuf nm }
+  | "&#" (decimal_digit+ as dec_int32) ';'
+    { token_of_dec_char_ref lexbuf dec_int32 }
+  | "&#x" (hexadecimal_digit+ as hex_int32) ';'
+    { token_of_hex_char_ref lexbuf hex_int32 }
+  | entity_ref
+    { EntityRef (Lexing.lexeme lexbuf) }
 
   | space "NDATA" space (name as nm)
     { update_newlines lexbuf;
@@ -1016,8 +1037,8 @@ and in_markup = parse
 and tag_attribute = parse
   | (name as nm)
     {
-      let tag = tag_of_name lexbuf nm in
-      tag_attribute_after_name tag lexbuf
+      let attribute_name = tag_of_name lexbuf nm in
+      tag_attribute_after_name attribute_name lexbuf
     }
   | eof
     {
@@ -1025,18 +1046,18 @@ and tag_attribute = parse
       (*raise (Error (Unterminated "attribute", start_pos, end_pos))*)
     }
 
-and tag_attribute_after_name tag = parse
+and tag_attribute_after_name attribute_name = parse
   | eq ('\'' | '\"' as c)
     {
       update_newlines lexbuf;
-      system_literal_start_pos :=
+      att_value_start_pos :=
         Some (lexbuf.lex_start_p, lexbuf.lex_curr_p);
-      in_system_literal c lexbuf;
-      begin match !system_literal_start_pos with
+      in_att_value c lexbuf;
+      begin match !att_value_start_pos with
       | Some (start_pos, _) -> lexbuf.lex_start_p <- start_pos
       | _ -> assert false end;
-      let attr = get_system_literal_string () in
-      tag, attr
+      let attr = get_att_value_string () in
+      attribute_name, attr
     }
   | eof
     {
@@ -1044,20 +1065,33 @@ and tag_attribute_after_name tag = parse
       (*raise (Error (Unterminated "attribute", start_pos, end_pos))*)
     }
 
-and tag_attributes tag accu = parse
+and in_att_value c = parse
+  | eof { unterminated_att_value () }
+  | newline_char
+    { update_newlines lexbuf;
+      store_att_value_char '\n';
+      in_att_value c lexbuf }
+  | _
+    { let char = Lexing.lexeme_char lexbuf 0 in
+      if char <> c then begin
+        store_att_value_char char;
+        in_att_value c lexbuf
+      end}
+
+and tag_attributes attribute_name accu = parse
   | ' '
     { let attr = tag_attribute lexbuf in
-      tag_attributes tag (attr :: accu) lexbuf
+      tag_attributes attribute_name (attr :: accu) lexbuf
     }
   | space_opt '/'
     {
       update_newlines lexbuf;
-      Empty_tag (tag, List.rev accu)
+      Empty_tag (attribute_name, List.rev accu)
     }
   | space_opt
     {
       update_newlines lexbuf;
-      Non_empty_tag (tag, List.rev accu)
+      Non_empty_tag (attribute_name, List.rev accu)
     }
   | eof
     { failwith "Unterminated tag"
@@ -1246,17 +1280,6 @@ and in_char_data = parse
   | "]]"
     { store_char_data_string "]]";
       in_char_data_after_first_char lexbuf; }
-  | char_ref
-    { let c = char_of_char_ref (Lexing.lexeme lexbuf) in
-      store_char_data_char c;
-      in_char_data_after_first_char lexbuf }
-  | entity_ref
-    { let c =
-        char_of_entity_ref
-          (Lexing.lexeme lexbuf)
-          lexbuf.lex_start_p lexbuf.lex_curr_p in
-      store_char_data_char c;
-      in_char_data_after_first_char lexbuf }
   | ([^ '<' ']' '&' ] + as text)
     { update_newlines lexbuf;
       store_char_data_string text;
@@ -1325,30 +1348,30 @@ and enc_name_literal_checker start_pos end_pos = parse
       raise (Error (Illegal_character ("Encoding", char), start_pos, end_pos))}
 
 (* A lexer to replace character references by true character. *)
-and unescape_references start_pos end_pos = parse
-  | [^ '&' ] +
-    { store_unescape_string (Lexing.lexeme lexbuf);
-      unescape_references start_pos end_pos lexbuf }
-  | char_ref
-    { let c = char_of_char_ref (Lexing.lexeme lexbuf) in
-      store_unescape_char c;
-      unescape_references start_pos end_pos lexbuf }
-  | entity_ref
-    { let c =
-        char_of_entity_ref
-          (Lexing.lexeme lexbuf)
-          start_pos end_pos in
-      store_unescape_char c;
-      unescape_references start_pos end_pos lexbuf }
-  | eof
-    { get_unescape_string (); }
+(* and unescape_references start_pos end_pos = parse *)
+(*   | [^ '&' ] + *)
+(*     { store_unescape_string (Lexing.lexeme lexbuf); *)
+(*       unescape_references start_pos end_pos lexbuf } *)
+(*   | char_ref *)
+(*     { let c = char_of_char_ref (Lexing.lexeme lexbuf) in *)
+(*       store_unescape_char c; *)
+(*       unescape_references start_pos end_pos lexbuf } *)
+(*   | entity_ref *)
+(*     { let c = *)
+(*         char_of_entity_ref *)
+(*           (Lexing.lexeme lexbuf) *)
+(*           start_pos end_pos in *)
+(*       store_unescape_char c; *)
+(*       unescape_references start_pos end_pos lexbuf } *)
+(*   | eof *)
+(*     { get_unescape_string (); } *)
 
 {
 
-let unescape_text start_pos end_pos text =
-  let lexbuf = Lexing.from_string text in
-  unescape_references start_pos end_pos lexbuf
-;;
+(* let unescape_text start_pos end_pos text = *)
+(*   let lexbuf = Lexing.from_string text in *)
+(*   unescape_references start_pos end_pos lexbuf *)
+(* ;; *)
 
 let check_enc_name_literal start_pos end_pos system_literal =
   let lexbuf = Lexing.from_string system_literal in
@@ -1375,11 +1398,11 @@ let check_att_value_literal start_pos end_pos system_literal =
   att_value_literal_checker start_pos end_pos lexbuf
 ;;
 
-let make_att_value_literal start_pos end_pos system_literal =
-  let att_value_literal = unescape_text start_pos end_pos system_literal in
-  check_att_value_literal start_pos end_pos att_value_literal;
-  att_value_literal
-;;
+(* let make_att_value_literal start_pos end_pos system_literal = *)
+(*   let att_value_literal = unescape_text start_pos end_pos system_literal in *)
+(*   check_att_value_literal start_pos end_pos att_value_literal; *)
+(*   att_value_literal *)
+(* ;; *)
 
 }
 

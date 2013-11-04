@@ -85,6 +85,7 @@ MDL_CAML_INCLUDES=\
 
 DERIVE_BYT_OBJS=\
  $(DERIVE_DIR)/lib_print.cmo\
+ $(DERIVE_DIR)/format_print.cmo\
 
 DERIVE_CAML_FILES=\
  $(DERIVE_DIR)/format_printer.mli\

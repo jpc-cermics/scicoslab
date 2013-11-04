@@ -17,7 +17,7 @@
 
 type xml_name = string;;
 type space = string;;
-type att_value = string;;
+type att_value_text = string;;
 type char_data_text = string;;
 type comment = string;;
 type instrs = string;;
@@ -71,6 +71,16 @@ and tag_attribute =
     tag_attribute_value : att_value;
   }
 
+and att_value = att_value_elem list
+
+and att_value_elem =
+  | Att_value_text of att_value_text
+  | Att_value_reference of reference
+
+and reference =
+  | Char_ref of int32
+  | Entity_ref of xml_name
+
 and char_data =
   | Char_data of char_data_text
 
@@ -82,7 +92,7 @@ and tag_child =
   | Child_cd_sect of cdata
   | Child_pi of pi
   | Child_comment of comment
-  | Child_reference of xml_name
+  | Child_reference of reference
 
 and misc_star = misc list
 and misc =

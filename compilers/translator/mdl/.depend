@@ -2,6 +2,8 @@
 ./derive/lib_print.cmi : ./derive/format_printer.cmi
 ./derive/lib_print.cmo : ./derive/lib_print.cmi
 ./derive/lib_print.cmx : ./derive/lib_print.cmi
+./derive/format_print.cmo : ./derive/lib_print.cmi
+./derive/format_print.cmx : ./derive/lib_print.cmx
 ./basics/ident.cmi :
 ./basics/name.cmi :
 ./basics/path.cmi :

@@ -1,20 +1,22 @@
 (***********************************************************************)
 (*                                                                     *)
-(*                           Simport                                   *)
+(*                              OCamlGen                               *)
 (*                                                                     *)
-(*          Pierre Weis, INRIA Rocquencourt                            *)
+(*                       OCaml module Generator                        *)
 (*                                                                     *)
-(*  Copyright 2010-2013,                                               *)
+(*               EPI Pomdapi, INRIA Paris - Rocquencourt               *)
+(*                                                                     *)
+(*  Copyright 1997-2013 INRIA.                                         *)
 (*  Institut National de Recherche en Informatique et en Automatique.  *)
-(*  All rights reserved.                                               *)
+(*  All rights reserved. This file is distributed only by permission.  *)
 (*                                                                     *)
-(*  This file is distributed under the terms of the BSD License.       *)
+(*  Pierre Weis <Pierre.Weis@inria.fr>                                 *)
 (*                                                                     *)
 (***********************************************************************)
 
 (* $Id$ *)
 
-(* Runtime library for pretty-printers generated with ocamlderive.*)
+(* Runtime library for pretty-printers generated with OCamlGen.*)
 
 open Format;;
 
@@ -62,11 +64,28 @@ let print_quoted_char ppf c =
 let print_quoted_int ppf i =
   if i < 0 then fprintf ppf "(%i)" i else fprintf ppf "%i" i
 ;;
+let print_quoted_int32 ppf i =
+  if i < 0l then fprintf ppf "(%li)" i else fprintf ppf "%li" i
+;;
+let print_quoted_int64 ppf i =
+  if i < 0L then fprintf ppf "(%Li)" i else fprintf ppf "%Li" i
+;;
+let print_quoted_nativeint ppf i =
+  if i < 0n then fprintf ppf "(%ni)" i else fprintf ppf "%ni" i
+;;
 let print_quoted_float ppf f =
   if f <= 0.0 then fprintf ppf "(%f)" f else fprintf ppf "%f" f
 ;;
 
 (* Iterators *)
+let print_Couple pp_a pp_b ppf (a, b) =
+  Format.fprintf ppf "@[<1>(%a,@ %a)@]" pp_a a pp_b b
+;;
+
+let print_Triple pp_a pp_b pp_c ppf (a, b, c) =
+  Format.fprintf ppf "@[<1>(%a,@ %a,@ %a)@]" pp_a a pp_b b pp_c c
+;;
+
 let print_List f ppf l =
   let pl ppf l =
     List.iter (fun x -> fprintf ppf "%a;@ " f x) l in
@@ -84,7 +103,24 @@ let print_Array f ppf v =
 
 let print_Option f ppf = function
   | None -> fprintf ppf "%s" "None"
-  | Some x -> fprintf ppf "@[<2>Some (@,%a@,)@]" f x
+  | Some x -> fprintf ppf "@[<2>Some@ %a@]" f x
+;;
+
+let print_Ref f ppf x = fprintf ppf "@[<2>ref@ %a@]" f !x
+;;
+
+let print_couple fmt pp_a pp_b ppf (a, b) =
+  Format.fprintf ppf "%a" pp_a a;
+  Format.fprintf ppf fmt;
+  Format.fprintf ppf "%a" pp_b b
+;;
+
+let print_triple fmt pp_a pp_b pp_c ppf (a, b, c) =
+  Format.fprintf ppf "%a" pp_a a;
+  Format.fprintf ppf fmt;
+  Format.fprintf ppf "%a" pp_b b;
+  Format.fprintf ppf fmt;
+  Format.fprintf ppf "%a" pp_c c
 ;;
 
 let print_list fmt f =
@@ -93,7 +129,7 @@ let print_list fmt f =
     | x :: l ->
       f ppf x;
       if l <> [] then
-       begin Format.fprintf ppf fmt; loop ppf l end in
+      begin Format.fprintf ppf fmt; loop ppf l end in
   loop
 ;;
 
@@ -113,6 +149,14 @@ let print_option fmt f ppf = function
     f ppf x
 ;;
 
+let print_ref fmt f ppf x =
+  Format.fprintf ppf fmt;
+  f ppf !x
+;;
+
+let print_unit ppf () = fprintf ppf "%s" "()"
+;;
+
 let print_bool ppf = function
   | true -> fprintf ppf "%s" "true"
   | _ -> fprintf ppf "%s" "false"
@@ -122,11 +166,15 @@ let print_poly ppf _ =
   fprintf ppf "%s" "<poly>"
 ;;
 
-let print_fun ppf _ =
+let print_abstract ppf _ = fprintf ppf "%s" "<abstract>"
+;;
+
+let print_external = print_abstract;;
+
+let print_fun _p_a _p_b ppf _f =
   fprintf ppf "%s" "<fun>"
 ;;
 
-(*
 (******************************
 
 let print_list fmt f ppf l =
@@ -268,10 +316,3 @@ print_v [|1;2;3|];;
 *)
 
 *********************************************)
-*)
-
-(*
- Local Variables:
-  compile-command: "cd ..; make"
-  End:
-*)

@@ -29,8 +29,13 @@ let not_implemented s =
 
 (* FIXME: should check validity of the system literal. *)
 let make_xml_name nm_token = nm_token;;
+
 (* FIXME: validity checks. *)
-let make_att_value_literal s = s;;
+let make_att_value_literal s =
+  (* FIXME: Should att_value_text to produce a list of text | Reference. *)
+  [Att_value_text s]
+;;
+
 (* FIXME: validity checks. *)
 let make_entity_value_literal s = s;;
 
@@ -165,7 +170,6 @@ let make_content_spec_particle_mod_name nm spec_mod =
 %token <string> NDataDecl
 
 %token <string> AttlistName
-%token <string> Reference
 %token <string> Space
 %token <string> Comment
 %token <string> NotationName
@@ -174,6 +178,8 @@ let make_content_spec_particle_mod_name nm spec_mod =
 
 %token <string> SystemLiteral
 %token <string> PEReference
+%token <int32> CharRef
+%token <string> EntityRef
 
 %token <string> CData
 %token <string> CharData
@@ -704,12 +710,18 @@ content_tag_star_element :
 content_element :
     /* Start by Empty_elem_tag or STag */
   | element { Child_element $1 }
-  | Reference { Child_reference $1 }
+  | reference { Child_reference $1 }
   | CData { Child_cd_sect $1 }
     /* Start by <? */
   | PI { Child_pi (make_pi $1) }
     /* Start by <-- */
   | Comment { Child_comment $1 }
+;
+
+/* [67]   Reference   ::=   EntityRef | CharRef */
+reference :
+  | CharRef { Char_ref $1 }
+  | EntityRef { Entity_ref $1 }
 ;
 
 /* Document/misc_star */
