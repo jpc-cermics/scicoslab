@@ -226,7 +226,7 @@ type type_kind =
    | Empty_tag of tag * attributes
    | Non_empty_tag of tag * attributes
 and attributes = attribute list
-and attribute = string * string
+and attribute = string * Xml_ast.att_value
 and tag = Xml_ast.xml_name
 ;;
 
@@ -1052,12 +1052,8 @@ and tag_attribute_after_name attribute_name = parse
       update_newlines lexbuf;
       att_value_start_pos :=
         Some (lexbuf.lex_start_p, lexbuf.lex_curr_p);
-      in_att_value c lexbuf;
-      begin match !att_value_start_pos with
-      | Some (start_pos, _) -> lexbuf.lex_start_p <- start_pos
-      | _ -> assert false end;
-      let attr = get_att_value_string () in
-      attribute_name, attr
+      let attribute_value = in_att_value c [] lexbuf in
+      attribute_name, attribute_value
     }
   | eof
     {
@@ -1065,18 +1061,50 @@ and tag_attribute_after_name attribute_name = parse
       (*raise (Error (Unterminated "attribute", start_pos, end_pos))*)
     }
 
-and in_att_value c = parse
+and in_att_value c accu = parse
   | eof { unterminated_att_value () }
   | newline_char
     { update_newlines lexbuf;
       store_att_value_char '\n';
-      in_att_value c lexbuf }
+      in_att_value c accu lexbuf }
+
+  | "&#" (decimal_digit+ as dec_int32) ';'
+    { let text_elem = get_att_value_string () in
+      let accu =
+        if String.length text_elem = 0 then accu else
+          Xml_ast.Att_value_text text_elem :: accu in
+      let reference = Xml_ast.Char_ref (Int32.of_string dec_int32) in
+      let char_ref_elem = Xml_ast.Att_value_reference reference in
+      in_att_value c (char_ref_elem :: accu) lexbuf }
+  | "&#x" (hexadecimal_digit+ as hex_int32) ';'
+    { let text_elem = get_att_value_string () in
+      let accu =
+        if String.length text_elem = 0 then accu else
+          Xml_ast.Att_value_text text_elem :: accu in
+      let reference = Xml_ast.Char_ref (Int32.of_string ("0x" ^ hex_int32)) in
+      let char_ref_elem = Xml_ast.Att_value_reference reference in
+      in_att_value c (char_ref_elem :: accu) lexbuf }
+
+  | "&" (name as nm) ';'
+    { let text_elem = get_att_value_string () in
+      let accu =
+        if String.length text_elem = 0 then accu else
+          Xml_ast.Att_value_text text_elem :: accu in
+      let reference = Xml_ast.Entity_ref (make_xml_name lexbuf nm) in
+      let entity_ref_elem = Xml_ast.Att_value_reference reference in
+      in_att_value c (entity_ref_elem :: accu) lexbuf }
+
   | _
     { let char = Lexing.lexeme_char lexbuf 0 in
       if char <> c then begin
         store_att_value_char char;
-        in_att_value c lexbuf
-      end}
+        in_att_value c accu lexbuf
+      end else
+        let text_elem = get_att_value_string () in
+        let accu =
+          if String.length text_elem = 0 then accu else
+            Xml_ast.Att_value_text text_elem :: accu in
+        List.rev accu }
 
 and tag_attributes attribute_name accu = parse
   | ' '

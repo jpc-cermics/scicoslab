@@ -103,48 +103,48 @@ let print_token ppf = function
   | Xml_parser.NDataName s ->
     Format.fprintf ppf "@[<1>%s@ " "NDataName";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
-  | Xml_parser.FirstSTag (s, t_s_s_l) ->
+  | Xml_parser.FirstSTag (s, t_s_x_a_l) ->
     Format.fprintf ppf "@[<1>%s@ " "FirstSTag";
     Format.fprintf ppf "%,@[<1>(@,"; Lib_print.print_quoted_string ppf s;
     Format.fprintf ppf "%,,@ ";
     Lib_print.print_List
-     ((fun ppf (s0, s1) ->
+     ((fun ppf (s0, x_a) ->
        Format.fprintf ppf "%,@[<1>(@,"; Lib_print.print_quoted_string ppf s0;
-       Format.fprintf ppf "%,,@ "; Lib_print.print_quoted_string ppf s1;
+       Format.fprintf ppf "%,,@ "; Xml_ast_print.print_att_value ppf x_a;
        Format.fprintf ppf "%,@,)@]")
-     ) ppf t_s_s_l;
+     ) ppf t_s_x_a_l;
     Format.fprintf ppf "%,@,)@]"; Format.fprintf ppf "%,@]"
-  | Xml_parser.FirstEmptyElemTag (s, t_s_s_l) ->
+  | Xml_parser.FirstEmptyElemTag (s, t_s_x_a_l) ->
     Format.fprintf ppf "@[<1>%s@ " "FirstEmptyElemTag";
     Format.fprintf ppf "%,@[<1>(@,"; Lib_print.print_quoted_string ppf s;
     Format.fprintf ppf "%,,@ ";
     Lib_print.print_List
-     ((fun ppf (s0, s1) ->
+     ((fun ppf (s0, x_a) ->
        Format.fprintf ppf "%,@[<1>(@,"; Lib_print.print_quoted_string ppf s0;
-       Format.fprintf ppf "%,,@ "; Lib_print.print_quoted_string ppf s1;
+       Format.fprintf ppf "%,,@ "; Xml_ast_print.print_att_value ppf x_a;
        Format.fprintf ppf "%,@,)@]")
-     ) ppf t_s_s_l;
+     ) ppf t_s_x_a_l;
     Format.fprintf ppf "%,@,)@]"; Format.fprintf ppf "%,@]"
-  | Xml_parser.STag (s, t_s_s_l) ->
+  | Xml_parser.STag (s, t_s_x_a_l) ->
     Format.fprintf ppf "@[<1>%s@ " "STag"; Format.fprintf ppf "%,@[<1>(@,";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,,@ ";
     Lib_print.print_List
-     ((fun ppf (s0, s1) ->
+     ((fun ppf (s0, x_a) ->
        Format.fprintf ppf "%,@[<1>(@,"; Lib_print.print_quoted_string ppf s0;
-       Format.fprintf ppf "%,,@ "; Lib_print.print_quoted_string ppf s1;
+       Format.fprintf ppf "%,,@ "; Xml_ast_print.print_att_value ppf x_a;
        Format.fprintf ppf "%,@,)@]")
-     ) ppf t_s_s_l;
+     ) ppf t_s_x_a_l;
     Format.fprintf ppf "%,@,)@]"; Format.fprintf ppf "%,@]"
-  | Xml_parser.EmptyElemTag (s, t_s_s_l) ->
+  | Xml_parser.EmptyElemTag (s, t_s_x_a_l) ->
     Format.fprintf ppf "@[<1>%s@ " "EmptyElemTag";
     Format.fprintf ppf "%,@[<1>(@,"; Lib_print.print_quoted_string ppf s;
     Format.fprintf ppf "%,,@ ";
     Lib_print.print_List
-     ((fun ppf (s0, s1) ->
+     ((fun ppf (s0, x_a) ->
        Format.fprintf ppf "%,@[<1>(@,"; Lib_print.print_quoted_string ppf s0;
-       Format.fprintf ppf "%,,@ "; Lib_print.print_quoted_string ppf s1;
+       Format.fprintf ppf "%,,@ "; Xml_ast_print.print_att_value ppf x_a;
        Format.fprintf ppf "%,@,)@]")
-     ) ppf t_s_s_l;
+     ) ppf t_s_x_a_l;
     Format.fprintf ppf "%,@,)@]"; Format.fprintf ppf "%,@]"
   | Xml_parser.ETag s ->
     Format.fprintf ppf "@[<1>%s@ " "ETag";

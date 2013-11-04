@@ -185,10 +185,10 @@ let make_content_spec_particle_mod_name nm spec_mod =
 %token <string> CharData
 %token <string> NDataName
 
-%token <string * (string * string) list> FirstSTag
-%token <string * (string * string) list> FirstEmptyElemTag
-%token <string * (string * string) list> STag
-%token <string * (string * string) list> EmptyElemTag
+%token <string * (string * Xml_ast.att_value) list> FirstSTag
+%token <string * (string * Xml_ast.att_value) list> FirstEmptyElemTag
+%token <string * (string * Xml_ast.att_value) list> STag
+%token <string * (string * Xml_ast.att_value) list> EmptyElemTag
 
 %token <string> ETag
 
