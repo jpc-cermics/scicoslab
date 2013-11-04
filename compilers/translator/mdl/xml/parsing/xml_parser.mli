@@ -70,3 +70,5 @@ val element :
   (Lexing.lexbuf  -> token) -> Lexing.lexbuf -> Xml_ast.element
 val element_after_prolog :
   (Lexing.lexbuf  -> token) -> Lexing.lexbuf -> Xml_ast.element
+val ext_subset :
+  (Lexing.lexbuf  -> token) -> Lexing.lexbuf -> Xml_ast.ext_subset

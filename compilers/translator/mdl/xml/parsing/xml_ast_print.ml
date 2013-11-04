@@ -1,4 +1,4 @@
-(* Beginning of ocamlprintc generated code *)
+(* Beginning of ocamlprintc-3.3+dev4 generated code *)
 
 let print_xml_name ppf = function | s -> Lib_print.print_quoted_string ppf s
 ;;
@@ -186,7 +186,6 @@ and print_doc_type_decl ppf = function
       Xml_ast.doctype_name = x;
       Xml_ast.external_id = e_o;
       Xml_ast.int_subset = i_o;
-      Xml_ast.ext_subset = e;
     } ->
     Format.fprintf ppf "%,@[<1>{@,";
     Format.fprintf ppf "%,@[<1>doctype_name =@ "; print_xml_name ppf x;
@@ -195,9 +194,7 @@ and print_doc_type_decl ppf = function
     Lib_print.print_Option print_external_id ppf e_o;
     Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@[<1>int_subset =@ ";
     Lib_print.print_Option print_int_subset ppf i_o;
-    Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@[<1>ext_subset =@ ";
-    print_ext_subset ppf e; Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@,}@]"
+    Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@,}@]"
 
 and print_external_id ppf = function
   | Xml_ast.System s ->
@@ -461,4 +458,4 @@ and print_ignore_text ppf = function
   | s -> Lib_print.print_quoted_string ppf s
 ;;
 
-(* End of ocamlprintc generated code *)
+(* End of ocamlprintc-3.3+dev4 generated code *)

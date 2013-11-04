@@ -208,6 +208,9 @@ let make_content_spec_particle_mod_name nm spec_mod =
 %start element_after_prolog
 %type <Xml_ast.element> element_after_prolog
 
+%start ext_subset
+%type <Xml_ast.ext_subset> ext_subset
+
 %%
 
 /* [1] document ::= prolog element Misc* */
@@ -301,13 +304,12 @@ doc_type_decl_opt :
 /* [28] doctypedecl ::=
   '<!DOCTYPE' S Name (S ExternalID)? S? ('[' intSubset ']' S?)? '>' */
 doc_type_decl :
-  | DocTypeName external_id_opt int_subset_outer_opt ext_subset
+  | DocTypeName external_id_opt int_subset_outer_opt
   {
     {
       doctype_name = $1;
       external_id = $2;
       int_subset = $3;
-      ext_subset = $4;
     }
   }
 ;

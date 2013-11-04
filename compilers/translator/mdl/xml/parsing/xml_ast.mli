@@ -98,7 +98,6 @@ and doc_type_decl =
     doctype_name : xml_name;
     external_id : external_id option;
     int_subset : int_subset option;
-    ext_subset : ext_subset;
   }
 
 and external_id =
