@@ -85,12 +85,11 @@ let make_sdd_decl = function
 ;;
 
 let make_xml_decl vi enc_opt sd_opt =
-  Xml_decl
-    {
-      version_info = vi;
-      encoding_decl = enc_opt;
-      sd_decl = sd_opt;
-    }
+  {
+    xml_version_info = vi;
+    xml_encoding_decl = enc_opt;
+    xml_stand_alone_decl = sd_opt;
+  }
 ;;
 
 let make_pi (tgt, instrs) =
@@ -185,6 +184,7 @@ let make_content_spec_particle_mod_name nm spec_mod =
 %token <string> CData
 %token <string> CharData
 %token <string> NDataName
+%token <string> Ignore
 
 %token <string * (string * string) list> FirstSTag
 %token <string * (string * string) list> FirstEmptyElemTag
@@ -242,7 +242,7 @@ prolog : xml_decl_opt misc_star doc_type_decl_opt Eof
       match $3 with
       | None -> $2, None
       | Some (x, ys) -> List.rev_append (List.rev $2) ys, Some x in
-    Xml_prolog {
+    {
       xml_decl = $1;
       xml_misc_star = misc_star;
       xml_doc_type_decl = xml_doc_type_decl;
@@ -302,10 +302,12 @@ doc_type_decl_opt :
 doc_type_decl :
   | DocTypeName external_id_opt int_subset_outer_opt
   {
-    Doc_type_decl {
+    {
       doctype_name = $1;
       external_id = $2;
       int_subset = $3;
+(* FIXME: should add a ext_subset_opt ? *)
+      ext_subset = None;
     }
   }
 ;
@@ -353,6 +355,10 @@ int_subset :
 /* Document/Prolog/doc_type_decl_opt/int_subset/insubset_elem */
 int_subset_elem :
   | markup_decl { Markup_decl $1 }
+  | decl_sep    { Sep_decl $1 }
+;
+
+decl_sep :
   | PEReference { Pe_reference_decl $1 }
   | Space { Space_decl $1 }
 ;
@@ -518,13 +524,13 @@ att_type :
 ;
 
 tokenized_type :
-  | ID { Kid }
-  | IDREF { Kidref }
-  | IDREFS { Kidrefs }
-  | ENTITY { Kentity }
-  | ENTITIES { Kentities }
-  | NMTOKEN { Knmtoken }
-  | NMTOKENS { Knmtokens }
+  | ID { Id_type }
+  | IDREF { Idref_type }
+  | IDREFS { Idrefs_type }
+  | ENTITY { Entity_type }
+  | ENTITIES { Entities_type }
+  | NMTOKEN { Nmtoken_type }
+  | NMTOKENS { Nmtokens_type }
 ;
 
 enumerated_type :
@@ -601,26 +607,86 @@ notation_decl :
   | NotationName PublicID { Notation_decl ($1, Public_id $2) }
 ;
 
-/* FIXME: To be implemented */
 /* External Subset: the second part of the DTD */
 /* [30] extSubset ::= TextDecl? extSubsetDecl */
-/* [31] extSubsetDecl ::= (markupdecl | conditionalSect | DeclSep)* */
+ext_subset :
+  | text_decl_opt ext_subset_decl { $1, $2 }
+;
+
+text_decl_opt :
+  | { None }
+  | text_decl { Some $1 }
+;
 
 /* [77] TextDecl ::= '<?xml' VersionInfo? EncodingDecl S? '?>' */
+text_decl :
+  | XmlDeclStart version_info_opt EncodingDecl XmlDeclEnd
+    {
+      {
+         text_version_info = $2;
+         text_encoding_decl = $3;
+      }
+    }
+;
 
-/* FIXME: To be implemented */
+version_info_opt :
+  | { None }
+  | VersionInfo { Some $1 }
+;
+
+/* [31] extSubsetDecl ::= (markupdecl | conditionalSect | DeclSep)* */
+ext_subset_decl :
+  | { [] }
+  | ext_subset_decl_elem ext_subset_decl { $1 :: $2 }
+;
+
+ext_subset_decl_elem :
+  | markup_decl { Ext_markup_decl $1 }
+  | conditional_sect { Ext_conditional_sect $1 }
+  | decl_sep { Ext_sep_decl $1 }
+;
+
 /* Conditional Section */
 /* [61] conditionalSect ::= includeSect | ignoreSect */
+conditional_sect :
+  | include_sect { Include_sect $1 }
+  | ignore_sect { Ignore_sect $1 }
+;
+
 /* [62] includeSect ::= '<![' S? 'INCLUDE' S? '[' extSubsetDecl ']]>'
    [VC: Proper Conditional Section/PE Nesting] */
+include_sect :
+ | INCLUDE ext_subset_decl CloseConditionalSect { $2 }
+;
+
 /* [63] ignoreSect ::= '<![' S? 'IGNORE' S? '[' ignoreSectContents* ']]>'
    [VC: Proper Conditional Section/PE Nesting] */
+ignore_sect :
+ | IGNORE ignore_sect_contents_star CloseConditionalSect { $2 }
+;
+
+ignore_sect_contents_star :
+  | { [] }
+  | ignore_sect_contents ignore_sect_contents_star { $1 @ $2 }
+;
+
 /* [64] ignoreSectContents ::= Ignore ('<![' ignoreSectContents ']]>' Ignore)* */
 /* [65] Ignore ::= Char* - (Char* ('<![' | ']]>') Char*) */
 
+ignore_sect_contents :
+  | Ignore ignores { $1 :: $2 }
+;
+
+ignores :
+  | { [] }
+  | ignore ignores { $1 @ $2 }
+
+ignore :
+  | OpenConditionalSect ignore_sect_contents CloseConditionalSect Ignore
+    { $2 }
+
 /* Document/Element */
 /* [39] element ::= EmptyElemTag | STag content ETag */
-
 element :
     /* [44] EmptyElemTag ::= '<' Name (S Attribute)* S? '/>' */
   | EmptyElemTag
@@ -630,6 +696,7 @@ element :
     { make_content_element_tag $1 $2 $3 }
 ;
 
+/* Document/Element read after prolog parsing completed. */
 element_after_prolog :
     /* [00] FirstEmptyElemTag ::= Name (S Attribute)* S? '/>' */
   | FirstEmptyElemTag { make_empty_element_tag $1 }

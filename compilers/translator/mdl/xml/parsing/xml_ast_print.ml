@@ -1,4 +1,4 @@
-(* Beginning of ocamlprintc-3.3+dev4 generated code *)
+(* Beginning of ocamlprintc generated code *)
 
 let print_xml_name ppf = function | s -> Lib_print.print_quoted_string ppf s
 ;;
@@ -52,11 +52,6 @@ let print_list2 pp_a ppf = function
 ;;
 
 let rec print_document ppf = function
-  | Xml_ast.Xml_document d ->
-    Format.fprintf ppf "@[<1>%s@ " "Xml_document";
-    print_document_content ppf d; Format.fprintf ppf "%,@]"
-
-and print_document_content ppf = function
   | { Xml_ast.prolog = p; Xml_ast.element = e; Xml_ast.misc_star = m; } ->
     Format.fprintf ppf "%,@[<1>{@,"; Format.fprintf ppf "%,@[<1>prolog =@ ";
     print_prolog ppf p; Format.fprintf ppf "%,;@]@ ";
@@ -66,11 +61,6 @@ and print_document_content ppf = function
     Format.fprintf ppf "%,@,}@]"
 
 and print_prolog ppf = function
-  | Xml_ast.Xml_prolog p ->
-    Format.fprintf ppf "@[<1>%s@ " "Xml_prolog"; print_prolog_content ppf p;
-    Format.fprintf ppf "%,@]"
-
-and print_prolog_content ppf = function
   | {
       Xml_ast.xml_decl = x_o;
       Xml_ast.xml_misc_star = m;
@@ -87,26 +77,22 @@ and print_prolog_content ppf = function
     Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@,}@]"
 
 and print_xml_decl ppf = function
-  | Xml_ast.Xml_decl x ->
-    Format.fprintf ppf "@[<1>%s@ " "Xml_decl"; print_xml_decl_content ppf x;
-    Format.fprintf ppf "%,@]"
-
-and print_xml_decl_content ppf = function
   | {
-      Xml_ast.version_info = v;
-      Xml_ast.encoding_decl = e_o;
-      Xml_ast.sd_decl = s_o;
+      Xml_ast.xml_version_info = v;
+      Xml_ast.xml_encoding_decl = e_o;
+      Xml_ast.xml_stand_alone_decl = s_o;
     } ->
     Format.fprintf ppf "%,@[<1>{@,";
-    Format.fprintf ppf "%,@[<1>version_info =@ "; print_version_number ppf v;
-    Format.fprintf ppf "%,;@]@ ";
-    Format.fprintf ppf "%,@[<1>encoding_decl =@ ";
+    Format.fprintf ppf "%,@[<1>xml_version_info =@ ";
+    print_version_number ppf v; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>xml_encoding_decl =@ ";
     Lib_print.print_Option print_encoding_name ppf e_o;
-    Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@[<1>sd_decl =@ ";
-    Lib_print.print_Option print_sd_decl ppf s_o;
+    Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>xml_stand_alone_decl =@ ";
+    Lib_print.print_Option print_stand_alone_decl ppf s_o;
     Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@,}@]"
 
-and print_sd_decl ppf = function | b -> Lib_print.print_bool ppf b
+and print_stand_alone_decl ppf = function | b -> Lib_print.print_bool ppf b
 
 and print_element ppf = function
   | Xml_ast.Empty_element_tag t ->
@@ -196,15 +182,11 @@ and print_pi ppf = function
     Format.fprintf ppf "%,@,}@]"
 
 and print_doc_type_decl ppf = function
-  | Xml_ast.Doc_type_decl d ->
-    Format.fprintf ppf "@[<1>%s@ " "Doc_type_decl";
-    print_doc_type_decl_content ppf d; Format.fprintf ppf "%,@]"
-
-and print_doc_type_decl_content ppf = function
   | {
       Xml_ast.doctype_name = x;
       Xml_ast.external_id = e_o;
       Xml_ast.int_subset = i_o;
+      Xml_ast.ext_subset = e_o0;
     } ->
     Format.fprintf ppf "%,@[<1>{@,";
     Format.fprintf ppf "%,@[<1>doctype_name =@ "; print_xml_name ppf x;
@@ -213,6 +195,8 @@ and print_doc_type_decl_content ppf = function
     Lib_print.print_Option print_external_id ppf e_o;
     Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@[<1>int_subset =@ ";
     Lib_print.print_Option print_int_subset ppf i_o;
+    Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@[<1>ext_subset =@ ";
+    Lib_print.print_Option print_ext_subset ppf e_o0;
     Format.fprintf ppf "%,;@]@ "; Format.fprintf ppf "%,@,}@]"
 
 and print_external_id ppf = function
@@ -234,6 +218,11 @@ and print_int_subset_elem ppf = function
   | Xml_ast.Markup_decl m ->
     Format.fprintf ppf "@[<1>%s@ " "Markup_decl"; print_markup_decl ppf m;
     Format.fprintf ppf "%,@]"
+  | Xml_ast.Sep_decl s ->
+    Format.fprintf ppf "@[<1>%s@ " "Sep_decl"; print_sep_decl ppf s;
+    Format.fprintf ppf "%,@]"
+
+and print_sep_decl ppf = function
   | Xml_ast.Pe_reference_decl x ->
     Format.fprintf ppf "@[<1>%s@ " "Pe_reference_decl"; print_xml_name ppf x;
     Format.fprintf ppf "%,@]"
@@ -294,21 +283,21 @@ and print_att_type ppf = function
   | Xml_ast.String_type -> Format.fprintf ppf "%s" "String_type"
   | Xml_ast.Tokenized_type t ->
     Format.fprintf ppf "@[<1>%s@ " "Tokenized_type";
-    print_tokenized_type_kind ppf t; Format.fprintf ppf "%,@]"
+    print_tokenized_type ppf t; Format.fprintf ppf "%,@]"
   | Xml_ast.Enumerated_type e ->
     Format.fprintf ppf "@[<1>%s@ " "Enumerated_type";
-    print_enumerated_type_kind ppf e; Format.fprintf ppf "%,@]"
+    print_enumerated_type ppf e; Format.fprintf ppf "%,@]"
 
-and print_tokenized_type_kind ppf = function
-  | Xml_ast.Kid -> Format.fprintf ppf "%s" "Kid"
-  | Xml_ast.Kidref -> Format.fprintf ppf "%s" "Kidref"
-  | Xml_ast.Kidrefs -> Format.fprintf ppf "%s" "Kidrefs"
-  | Xml_ast.Kentity -> Format.fprintf ppf "%s" "Kentity"
-  | Xml_ast.Kentities -> Format.fprintf ppf "%s" "Kentities"
-  | Xml_ast.Knmtoken -> Format.fprintf ppf "%s" "Knmtoken"
-  | Xml_ast.Knmtokens -> Format.fprintf ppf "%s" "Knmtokens"
+and print_tokenized_type ppf = function
+  | Xml_ast.Id_type -> Format.fprintf ppf "%s" "Id_type"
+  | Xml_ast.Idref_type -> Format.fprintf ppf "%s" "Idref_type"
+  | Xml_ast.Idrefs_type -> Format.fprintf ppf "%s" "Idrefs_type"
+  | Xml_ast.Entity_type -> Format.fprintf ppf "%s" "Entity_type"
+  | Xml_ast.Entities_type -> Format.fprintf ppf "%s" "Entities_type"
+  | Xml_ast.Nmtoken_type -> Format.fprintf ppf "%s" "Nmtoken_type"
+  | Xml_ast.Nmtokens_type -> Format.fprintf ppf "%s" "Nmtokens_type"
 
-and print_enumerated_type_kind ppf = function
+and print_enumerated_type ppf = function
   | Xml_ast.Notation_type (x, x_l) ->
     Format.fprintf ppf "@[<1>%s@ " "Notation_type";
     Format.fprintf ppf "%,@[<1>(@,"; print_xml_name ppf x;
@@ -424,10 +413,52 @@ and print_content_spec_mixed ppf = function
     Lib_print.print_List print_xml_name ppf x_l; Format.fprintf ppf "%,@]"
 
 and print_content_spec_mod ppf = function
+  | Xml_ast.None_mod -> Format.fprintf ppf "%s" "None_mod"
   | Xml_ast.Opt_mod -> Format.fprintf ppf "%s" "Opt_mod"
   | Xml_ast.Star_mod -> Format.fprintf ppf "%s" "Star_mod"
   | Xml_ast.Plus_mod -> Format.fprintf ppf "%s" "Plus_mod"
-  | Xml_ast.None_mod -> Format.fprintf ppf "%s" "None_mod"
+
+and print_ext_subset ppf = function
+  | (t_o, e) ->
+    Format.fprintf ppf "%,@[<1>(@,";
+    Lib_print.print_Option print_text_decl ppf t_o;
+    Format.fprintf ppf "%,,@ "; print_ext_subset_decl ppf e;
+    Format.fprintf ppf "%,@,)@]"
+
+and print_ext_subset_decl ppf = function
+  | e_l -> Lib_print.print_List print_ext_subset_decl_elem ppf e_l
+
+and print_ext_subset_decl_elem ppf = function
+  | Xml_ast.Ext_markup_decl m ->
+    Format.fprintf ppf "@[<1>%s@ " "Ext_markup_decl";
+    print_markup_decl ppf m; Format.fprintf ppf "%,@]"
+  | Xml_ast.Ext_conditional_sect c ->
+    Format.fprintf ppf "@[<1>%s@ " "Ext_conditional_sect";
+    print_conditional_sect ppf c; Format.fprintf ppf "%,@]"
+  | Xml_ast.Ext_sep_decl s ->
+    Format.fprintf ppf "@[<1>%s@ " "Ext_sep_decl"; print_sep_decl ppf s;
+    Format.fprintf ppf "%,@]"
+
+and print_text_decl ppf = function
+  | { Xml_ast.text_version_info = v_o; Xml_ast.text_encoding_decl = e; } ->
+    Format.fprintf ppf "%,@[<1>{@,";
+    Format.fprintf ppf "%,@[<1>text_version_info =@ ";
+    Lib_print.print_Option print_version_number ppf v_o;
+    Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>text_encoding_decl =@ ";
+    print_encoding_name ppf e; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@,}@]"
+
+and print_conditional_sect ppf = function
+  | Xml_ast.Include_sect e ->
+    Format.fprintf ppf "@[<1>%s@ " "Include_sect";
+    print_ext_subset_decl ppf e; Format.fprintf ppf "%,@]"
+  | Xml_ast.Ignore_sect i_l ->
+    Format.fprintf ppf "@[<1>%s@ " "Ignore_sect";
+    Lib_print.print_List print_ignore_text ppf i_l; Format.fprintf ppf "%,@]"
+
+and print_ignore_text ppf = function
+  | s -> Lib_print.print_quoted_string ppf s
 ;;
 
-(* End of ocamlprintc-3.3+dev4 generated code *)
+(* End of ocamlprintc generated code *)

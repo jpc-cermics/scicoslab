@@ -149,10 +149,19 @@ let store_unescape_char, store_unescape_string,
   make_lexing_buffer ()
 ;;
 
+(** {6 Lexing the Ignore token *)
+let store_ignore_char, store_ignore_string,
+    get_ignore_string =
+  make_lexing_buffer ()
+;;
+
+let ignore_start_pos = ref None;;
+
 (* Token construction *)
 let token_of_nm_token _lexbuf nm = Nmtoken nm;;
 
 let token_of_comment s = Comment s;;
+let token_of_ignore s = Ignore s;;
 
 let token_of_cdata s = CData s;;
 
@@ -330,6 +339,10 @@ let unterminated_comment () =
   unterminated_token "Comment" comment_start_pos
 ;;
 
+let unterminated_ignore () =
+  unterminated_token "Ignore" ignore_start_pos
+;;
+
 let unterminated_pi () =
   unterminated_token "PI" pi_start_pos
 ;;
@@ -369,29 +382,36 @@ let char =
        Any Unicode character, excluding the surrogate
        blocks, FFFE, and FFFF. *)
 
-(* All characters except '\n' '-' '>' '?' ']' *)
+(* All characters except '\n' '-' '<' '>' '?' '[' ']' *)
 let char_but_specials =
     white_space_char_but_newline
   | [ '\033' - '\044' (* omit '\045' or '-' *)
-      '\046' - '\061' (* omit '\062' or '>' and '\063' or '?' *)
-      '\064' - '\092' (* omit '\093' or ']' *)
-      '\094' - '\255' ]
+      '\046' - '\060' (* omit '\061' or '<' and '\062' or '>' *)
+      '\064' - '\090' (* omit '\063' or '?' *)
+      '\092'          (* omit '\091' or '[' *)
+      '\094' - '\255' (* omit '\093' or ']' *)
+    ]
 
 (* All characters except '-' '>' (for comments) *)
 let char_but_gt_dash =
-  char_but_specials | [ '?' ']' ]
+  char_but_specials | [ '<' '?' '[' ']' ]
 
 (* All characters except '-' *)
 let char_but_dash =
   char_but_gt_dash | [ '>' ]
 
-(* All characters except '?' '>' (for PI) *)
+(* All characters except '>' '?' (for PI) *)
 let char_but_gt_question =
-  char_but_specials | [ '-' ']' ]
+  char_but_specials | [ '-' '<' '[' ']' ]
 
-(* All characters except ']' '>' (for char_data & cdata) *)
+(* All characters except '>' ']' (for char_data & cdata) *)
 let char_but_gt_right_bracket =
-  char_but_specials | [ '-' '?' ]
+  char_but_specials | [ '-' '<' '?' '[' ]
+
+(* All characters except '<' ']' (for ignore) *)
+(* [65] Ignore ::= Char* - (Char* ('<![' | ']]>') Char* ) *)
+let char_but_lt_right_bracket =
+  char_but_specials | [ '-' '>' '?' '[' ]
 
 (* [4] Names and Tokens *)
 let decimal_digit = [ '0' - '9' ]
@@ -808,6 +828,26 @@ and prolog = parse
     { update_newlines lexbuf;
       CloseBracket }
 
+  | "<![" space_opt "INCLUDE" space_opt '['
+    { update_newlines lexbuf;
+      INCLUDE }
+  | "<![" space_opt "IGNORE" space_opt '['
+    { update_newlines lexbuf;
+      ignore_start_pos :=
+        Some (lexbuf.lex_start_p, lexbuf.lex_curr_p);
+      in_ignore lexbuf;
+      begin match !ignore_start_pos with
+      | Some (start_pos, _) -> lexbuf.lex_start_p <- start_pos
+      | _ -> assert false end;
+      let s = get_ignore_string () in
+      token_of_ignore s }
+  | "<!["
+    { OpenConditionalSect }
+
+  | "]]>"
+    { update_newlines lexbuf;
+      CloseConditionalSect }
+
   | space_opt '>' space_opt
     { update_newlines lexbuf;
       prolog lexbuf }
@@ -840,16 +880,14 @@ and element = parse
     { token_of_pe_reference lexbuf nm }
 
 
+(*
   | '(' space_opt
     { update_newlines lexbuf;
       OpenParen }
   | ']' space_opt
     { update_newlines lexbuf;
       CloseBracket}
-  | "]]"
-    { update_newlines lexbuf;
-      CloseConditionalSect }
-
+*)
     (* FIXED: Should remove this rule ?
        difficult, since we should preserve spacing and allow space_opt in
        element_decl, hence after content_spec, children, and mixed;
@@ -923,15 +961,6 @@ and in_markup = parse
       | Some (start_pos, _) -> lexbuf.lex_start_p <- start_pos
       | _ -> assert false end;
       token_of_cdata (get_cdata_string ()) }
-  | "![" space_opt "INCLUDE" space_opt '['
-    { update_newlines lexbuf;
-      INCLUDE }
-  | "![" space_opt "IGNORE" space_opt '['
-    { update_newlines lexbuf;
-      IGNORE }
-  | "!["
-    { OpenConditionalSect }
-
   | "!--"
     {
       comment_start_pos :=
@@ -1078,6 +1107,67 @@ and in_comment_after_dashes = parse
     { match !comment_start_pos with
       | Some (start_pos, end_pos) ->
         raise (Error (Invalid_sequence ("comment", "--"), start_pos, end_pos))
+      | _ -> assert false }
+
+(* [65] Ignore ::= Char* - (Char* ('<![' | ']]>') Char* ) *)
+and in_ignore = parse
+  | "<!" { in_ignore_after_lt_bang lexbuf }
+  | "]]" { in_ignore_after_right_brackets lexbuf }
+  | (']' | '<' as c)
+    { store_ignore_char c;
+      in_ignore lexbuf }
+  | (char_but_lt_right_bracket * as text)
+    { store_ignore_string text;
+      in_ignore lexbuf; }
+  | newline_char
+    { store_ignore_char (Lexing.lexeme_char lexbuf 0);
+      incr_line_num lexbuf;
+      in_ignore lexbuf }
+  | eof
+    { match !ignore_start_pos with
+      | Some (start_pos, end_pos) ->
+        raise (Error (Unterminated "ignore", start_pos, end_pos))
+      | _ -> assert false }
+  | _
+    { (* char can not be '\n' (because of newline_char rule) *)
+      let char = Lexing.lexeme_char lexbuf 0 in
+      match !ignore_start_pos with
+      | Some (start_pos, end_pos) ->
+        raise (Error (Illegal_character ("ignore", char), start_pos, end_pos))
+      | _ -> assert false
+    }
+and in_ignore_after_right_brackets = parse
+(* FIXME: is it () ? *)
+  | '>'
+    { in_ignore lexbuf; }
+  | ([^ '>' ] as c)
+    { 
+      store_ignore_string "]]";
+      store_ignore_char c;
+      in_ignore lexbuf;
+     }
+  | newline_char
+    { store_ignore_char (Lexing.lexeme_char lexbuf 0);
+      incr_line_num lexbuf;
+      in_ignore lexbuf }
+  | eof
+    { match !ignore_start_pos with
+      | Some (start_pos, end_pos) ->
+        raise (Error (Unterminated "ignore", start_pos, end_pos))
+      | _ -> assert false }
+and in_ignore_after_lt_bang = parse
+  | '['
+(* FIXME: is it () ? *)
+    { in_ignore lexbuf; }
+  | ([^ '[' ] as c)
+    {
+      store_ignore_string "<!";
+      store_ignore_char c;
+      in_ignore lexbuf; }
+  | eof
+    { match !ignore_start_pos with
+      | Some (start_pos, end_pos) ->
+        raise (Error (Unterminated "ignore", start_pos, end_pos))
       | _ -> assert false }
 
 and in_pi = parse

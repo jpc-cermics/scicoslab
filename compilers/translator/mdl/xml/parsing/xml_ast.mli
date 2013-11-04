@@ -31,9 +31,6 @@ type entity_value = string;;
 type 'a list2 = 'a * 'a Ulist1.t;;
 
 type document =
-  | Xml_document of document_content
-
-and document_content =
   {
     prolog : prolog;
     element : element;
@@ -41,9 +38,6 @@ and document_content =
   }
 
 and prolog =
-  | Xml_prolog of prolog_content
-
-and prolog_content =
   {
     xml_decl : xml_decl option;
     xml_misc_star : misc_star;
@@ -51,16 +45,13 @@ and prolog_content =
   }
 
 and xml_decl =
-  | Xml_decl of xml_decl_content
-
-and xml_decl_content =
   {
-    version_info : version_number;
-    encoding_decl : encoding_name option;
-    sd_decl : sd_decl option;
+    xml_version_info : version_number;
+    xml_encoding_decl : encoding_name option;
+    xml_stand_alone_decl : stand_alone_decl option;
   }
 
-and sd_decl = bool
+and stand_alone_decl = bool
 
 and element =
   | Empty_element_tag of tag
@@ -103,12 +94,11 @@ and pi =
   }
 
 and doc_type_decl =
-  | Doc_type_decl of doc_type_decl_content
-and doc_type_decl_content =
   {
     doctype_name : xml_name;
     external_id : external_id option;
     int_subset : int_subset option;
+    ext_subset : ext_subset option;
   }
 
 and external_id =
@@ -120,6 +110,9 @@ and public_id = pubid_literal
 and int_subset = int_subset_elem list
 and int_subset_elem =
   | Markup_decl of markup_decl
+  | Sep_decl of sep_decl
+
+and sep_decl =
   | Pe_reference_decl of xml_name
   | Space_decl of space
 
@@ -144,19 +137,19 @@ and att_def =
 
 and att_type =
   | String_type
-  | Tokenized_type of tokenized_type_kind
-  | Enumerated_type of enumerated_type_kind
+  | Tokenized_type of tokenized_type
+  | Enumerated_type of enumerated_type
 
-and tokenized_type_kind =
-  | Kid
-  | Kidref
-  | Kidrefs
-  | Kentity
-  | Kentities
-  | Knmtoken
-  | Knmtokens
+and tokenized_type =
+  | Id_type
+  | Idref_type
+  | Idrefs_type
+  | Entity_type
+  | Entities_type
+  | Nmtoken_type
+  | Nmtokens_type
 
-and enumerated_type_kind =
+and enumerated_type =
   | Notation_type of xml_name * xml_name list
   | Enumeration_type of nm_token * nm_token list
 
@@ -206,16 +199,36 @@ and content_spec_mixed =
   | PCData_alternatives_PEReferences of xml_name list
 
 and content_spec_mod =
+  | None_mod
   | Opt_mod
   | Star_mod
   | Plus_mod
-  | None_mod
+
+
+and ext_subset = text_decl option * ext_subset_decl
+and ext_subset_decl = ext_subset_decl_elem list
+
+and ext_subset_decl_elem =
+  | Ext_markup_decl of markup_decl
+  | Ext_conditional_sect of conditional_sect
+  | Ext_sep_decl of sep_decl
+
+and text_decl =
+  {
+    text_version_info : version_number option;
+    text_encoding_decl : encoding_name;
+  }
+
+and conditional_sect =
+  | Include_sect of ext_subset_decl
+  | Ignore_sect of ignore_text list
+and ignore_text = string
 ;;
 
 (*
 
  Local Variables:
-  compile-command: "cd .; ./make"
+  compile-command: "cd ../..; make"
   End:
 
 *)
