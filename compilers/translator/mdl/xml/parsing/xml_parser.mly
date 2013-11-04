@@ -617,12 +617,8 @@ ext_subset_opt :
 
 /* [30] extSubset ::= TextDecl? extSubsetDecl */
 ext_subset :
-  | text_decl_opt ext_subset_decl { $1, $2 }
-;
-
-text_decl_opt :
-  | { None }
-  | text_decl { Some $1 }
+  | ext_subset_decl { None, $1 }
+  | text_decl ext_subset_decl { Some $1, $2 }
 ;
 
 /* [77] TextDecl ::= '<?xml' VersionInfo? EncodingDecl S? '?>' */
