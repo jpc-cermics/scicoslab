@@ -274,7 +274,7 @@ let unquote_token s =
 (*   | "&gt;" -> '>' *)
 (*   | name -> *)
 (*     raise (Error (Unknown_entity name, start_pos, end_pos)) *)
-(* ;; *)
+(*;; *)
 
 (* Decoding character references '&#[x]d+;' *)
 (* let char_of_char_ref s = *)
@@ -288,7 +288,7 @@ let unquote_token s =
 (*     (\* FIXME: we should catch char_of_int errors *)
 (*        in case of invalid character number *\) *)
 (*   Scanf.sscanf num "%i" (fun i -> char_of_int i) *)
-(* ;; *)
+(*;; *)
 
 (* DONE WITH A STANDARD LEXER *)
 (*
@@ -527,6 +527,22 @@ let system_literal =
 let att_value =
     '\"' ([^ '<' '&' '\"' ] | reference)* '\"'
   |  '\'' ([^ '<' '&' '\''] | reference)* '\''
+
+let char_data_but_gt_right_bracket =
+  [^ '<' '&' '>' ']' ]
+
+let char_data_but_right_bracket =
+    char_data_but_gt_right_bracket
+  | '>'
+
+let char_data_chunk =
+    char_data_but_right_bracket
+  | ']' char_data_but_right_bracket
+  | ']' (']')+ char_data_but_gt_right_bracket
+
+let char_data_end = (']')*
+
+let char_data = char_data_chunk* char_data_end
 
 (* #x20 | #xD | #xA | [a-zA-Z0-9] | [-'()+,./:=?;!*#@$_%] *)
 let pubid_char_but_quote =
@@ -1200,7 +1216,7 @@ and in_ignore_after_right_brackets = parse
       incr_line_num lexbuf;
       in_ignore lexbuf }
   | ([^ '>' ] as c)
-    { 
+    {
       store_ignore_string "]]";
       store_ignore_char c;
       in_ignore lexbuf;
@@ -1400,7 +1416,7 @@ and enc_name_literal_checker start_pos end_pos = parse
 (* let unescape_text start_pos end_pos text = *)
 (*   let lexbuf = Lexing.from_string text in *)
 (*   unescape_references start_pos end_pos lexbuf *)
-(* ;; *)
+(*;; *)
 
 let check_enc_name_literal start_pos end_pos system_literal =
   let lexbuf = Lexing.from_string system_literal in
@@ -1431,7 +1447,7 @@ let check_att_value_literal start_pos end_pos system_literal =
 (*   let att_value_literal = unescape_text start_pos end_pos system_literal in *)
 (*   check_att_value_literal start_pos end_pos att_value_literal; *)
 (*   att_value_literal *)
-(* ;; *)
+(*;; *)
 
 }
 
