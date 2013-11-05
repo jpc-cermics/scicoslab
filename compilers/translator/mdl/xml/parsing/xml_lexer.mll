@@ -172,22 +172,11 @@ let token_of_cdata s = CData s;;
 
 let token_of_char_data s = CharData s;;
 
-let not_x c = c <> 'x';;
-let not_m c = c <> 'm';;
-let not_l c = c <> 'l';;
-let not_dash c = c <> '-';;
-let not_colon c = c <> ':';;
-
 let make_xml_name lexbuf nm =
-  let len = String.length nm in
-  match len with
-  | 0 -> assert false
-  | 1 | 2 -> nm
-  | _len ->
-    if not_x nm.[0] then nm else
-    if not_m nm.[1] then nm else
-    if not_l nm.[2] then nm else
-    if len >= 4 && not_colon nm.[3] then nm else
+  try
+    Xml_basics_ast.to_xml_name nm
+  with
+  | Failure _ ->
     raise (Error (Invalid_xml_name nm, lexbuf.lex_start_p, lexbuf.lex_curr_p))
 ;;
 
@@ -222,43 +211,43 @@ let token_of_notation_name lexbuf nm = NotationName (make_xml_name lexbuf nm);;
 
 let token_of_etag_name lexbuf nm = ETag (make_xml_name lexbuf nm);;
 
-type type_kind =
-   | Empty_tag of tag * attributes
-   | Non_empty_tag of tag * attributes
-and attributes = attribute list
-and attribute = string * Xml_ast.att_value
-and tag = Xml_ast.xml_name
+type first_tag =
+   | Empty_first_tag of token_tag
+   | Non_empty_first_tag of token_tag
 ;;
 
 let token_of_first_start_tag = function
-  | Empty_tag (tag, attrs) -> FirstEmptyElemTag (tag, attrs)
-  | Non_empty_tag (tag, attrs) -> FirstSTag (tag, attrs)
+  | Empty_first_tag (tag_name, attrs) -> FirstEmptyElemTag (tag_name, attrs)
+  | Non_empty_first_tag (tag_name, attrs) -> FirstSTag (tag_name, attrs)
 ;;
 
 let token_of_start_tag = function
-  | Empty_tag (tag, attrs) -> EmptyElemTag (tag, attrs)
-  | Non_empty_tag (tag, attrs) -> STag (tag, attrs)
+  | Empty_first_tag (tag_name, attrs) -> EmptyElemTag (tag_name, attrs)
+  | Non_empty_first_tag (tag_name, attrs) -> STag (tag_name, attrs)
 ;;
 
 let make_pi_target lexbuf nm =
-  let len = String.length nm in
-  let nm =
-    match len with
-    | 0 -> assert false
-    | 1 | 2 -> nm
-    | _len ->
-      if not_x nm.[0] then nm else
-      if not_m nm.[1] then nm else
-      if not_l nm.[2] then nm else
-      if len >= 4 && not_dash nm.[3] then nm else
-      raise (Error (Invalid_pi_target nm,
-                    lexbuf.lex_start_p, lexbuf.lex_curr_p)) in
-  make_xml_name lexbuf nm
+  try
+    let xml_nm = Xml_basics_ast.to_xml_name nm in
+    Xml_basics_ast.to_pi_target xml_nm
+  with
+  | Failure _ ->
+    raise (Error (Invalid_pi_target nm, lexbuf.lex_start_p, lexbuf.lex_curr_p))
 ;;
 
 let token_of_pi lexbuf tgt instrs = PI (make_pi_target lexbuf tgt, instrs);;
 
 let token_of_attlist_name lexbuf nm = AttlistName (make_xml_name lexbuf nm);;
+
+let token_of_ndatadecl lexbuf nm =
+  let xml_name = make_xml_name lexbuf nm in
+  NDataDecl xml_name
+;;
+
+let token_of_entityref lexbuf nm =
+  let xml_name = make_xml_name lexbuf nm in
+  EntityRef xml_name
+;;
 
 let unquote_token s =
   let len = String.length s in
@@ -827,7 +816,7 @@ and prolog = parse
     (* [76] NDataDecl ::= S 'NDATA' S Name *)
   | space "NDATA" space (name as nm)
     { update_newlines lexbuf;
-      NDataDecl nm }
+      token_of_ndatadecl lexbuf nm }
 
     (* [72] PEDecl ::= '<!ENTITY' S '%' S Name S PEDef S? '>' *)
   | "<!ENTITY" space '%' space (name as nm) space
@@ -925,7 +914,7 @@ and element = parse
   | "&#x" (hexadecimal_digit+ as hex_int32) ';'
     { token_of_hex_char_ref lexbuf hex_int32 }
   | entity_ref
-    { EntityRef (Lexing.lexeme lexbuf) }
+    { token_of_entityref lexbuf (Lexing.lexeme lexbuf) }
 
   | space "NDATA" space (name as nm)
     { update_newlines lexbuf;
@@ -1072,26 +1061,26 @@ and in_att_value c accu = parse
     { let text_elem = get_att_value_string () in
       let accu =
         if String.length text_elem = 0 then accu else
-          Xml_ast.Att_value_text text_elem :: accu in
-      let reference = Xml_ast.Char_ref (Int32.of_string dec_int32) in
-      let char_ref_elem = Xml_ast.Att_value_reference reference in
+          Xml_basics_ast.Att_value_text text_elem :: accu in
+      let reference = Xml_basics_ast.Char_ref (Int32.of_string dec_int32) in
+      let char_ref_elem = Xml_basics_ast.Att_value_reference reference in
       in_att_value c (char_ref_elem :: accu) lexbuf }
   | "&#x" (hexadecimal_digit+ as hex_int32) ';'
     { let text_elem = get_att_value_string () in
       let accu =
         if String.length text_elem = 0 then accu else
-          Xml_ast.Att_value_text text_elem :: accu in
-      let reference = Xml_ast.Char_ref (Int32.of_string ("0x" ^ hex_int32)) in
-      let char_ref_elem = Xml_ast.Att_value_reference reference in
+          Xml_basics_ast.Att_value_text text_elem :: accu in
+      let reference = Xml_basics_ast.Char_ref (Int32.of_string ("0x" ^ hex_int32)) in
+      let char_ref_elem = Xml_basics_ast.Att_value_reference reference in
       in_att_value c (char_ref_elem :: accu) lexbuf }
 
   | "&" (name as nm) ';'
     { let text_elem = get_att_value_string () in
       let accu =
         if String.length text_elem = 0 then accu else
-          Xml_ast.Att_value_text text_elem :: accu in
-      let reference = Xml_ast.Entity_ref (make_xml_name lexbuf nm) in
-      let entity_ref_elem = Xml_ast.Att_value_reference reference in
+          Xml_basics_ast.Att_value_text text_elem :: accu in
+      let reference = Xml_basics_ast.Entity_ref (make_xml_name lexbuf nm) in
+      let entity_ref_elem = Xml_basics_ast.Att_value_reference reference in
       in_att_value c (entity_ref_elem :: accu) lexbuf }
 
   | _
@@ -1103,7 +1092,7 @@ and in_att_value c accu = parse
         let text_elem = get_att_value_string () in
         let accu =
           if String.length text_elem = 0 then accu else
-            Xml_ast.Att_value_text text_elem :: accu in
+            Xml_basics_ast.Att_value_text text_elem :: accu in
         List.rev accu }
 
 and tag_attributes attribute_name accu = parse
@@ -1114,12 +1103,12 @@ and tag_attributes attribute_name accu = parse
   | space_opt '/'
     {
       update_newlines lexbuf;
-      Empty_tag (attribute_name, List.rev accu)
+      Empty_first_tag (attribute_name, List.rev accu)
     }
   | space_opt
     {
       update_newlines lexbuf;
-      Non_empty_tag (attribute_name, List.rev accu)
+      Non_empty_first_tag (attribute_name, List.rev accu)
     }
   | eof
     { failwith "Unterminated tag"
@@ -1348,6 +1337,18 @@ and in_system_literal c = parse
       end}
 
 (*  Auxiliaries and token validity checkers *)
+
+(* A lexer to check validity of Name read as Nmtoken *)
+and name_of_nmtoken_checker start_pos end_pos = parse
+  | name as nm
+    { try
+        make_xml_name lexbuf nm
+      with
+      | Error (err, _, _) ->
+        raise (Error (err, start_pos, end_pos)) }
+  | [^'\000']* as nm_token
+    { raise (Error
+      (Invalid_xml_name nm_token, start_pos, end_pos)) }
 
 (* A lexer to check validity of pubid literals. *)
 and pubid_literal_checker start_pos end_pos = parse

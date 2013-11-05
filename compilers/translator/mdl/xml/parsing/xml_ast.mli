@@ -15,13 +15,14 @@
 
 (* The definition of Abstraxt Syntax Trees for XML documents. *)
 
-type xml_name = string;;
+open Xml_basics_ast;;
+
 type space = string;;
-type att_value_text = string;;
 type char_data_text = string;;
 type comment = string;;
-type instrs = string;;
+type pi_instructions = string;;
 type system_literal = string;;
+type unparsed_att_value = system_literal;;
 type pubid_literal = string;;
 type cdata = string;;
 type version_number = string;;
@@ -62,24 +63,14 @@ and element =
 
 and tag =
   {
-    tag_name : xml_name;
+    tag_name : tag_name;
     tag_attributes : tag_attribute list;
   }
 and tag_attribute =
   {
-    tag_attribute_name : xml_name;
+    tag_attribute_name : tag_attribute_name;
     tag_attribute_value : att_value;
   }
-
-and att_value = att_value_elem list
-
-and att_value_elem =
-  | Att_value_text of att_value_text
-  | Att_value_reference of reference
-
-and reference =
-  | Char_ref of int32
-  | Entity_ref of xml_name
 
 and char_data =
   | Char_data of char_data_text
@@ -102,13 +93,13 @@ and misc =
 
 and pi =
   {
-    pi_target : xml_name;
-    pi_instrs : instrs;
+    pi_target : pi_target;
+    pi_instructions : pi_instructions;
   }
 
 and doc_type_decl =
   {
-    doctype_name : xml_name;
+    doctype_name : tag_name;
     external_id : external_id option;
     int_subset : int_subset option;
   }
@@ -125,7 +116,7 @@ and int_subset_elem =
   | Sep_decl of sep_decl
 
 and sep_decl =
-  | Pe_reference_decl of xml_name
+  | Pe_reference_decl of entity_name
   | Space_decl of space
 
 and notation_id =
@@ -133,16 +124,16 @@ and notation_id =
   | Public_id of public_id
 
 and markup_decl =
-  | Element_decl of xml_name * content_spec
-  | Attlist_decl of xml_name * att_def list
+  | Element_decl of tag_name * content_spec
+  | Attlist_decl of tag_attribute_name * att_def list
   | Entity_decl of entity_decl
-  | Notation_decl of xml_name * notation_id
+  | Notation_decl of notation_name * notation_id
   | Pi_decl of pi
   | Comment_decl of comment
 
 and att_def =
   {
-    att_def_name : xml_name;
+    att_def_name : tag_attribute_name;
     att_def_type : att_type;
     att_def_default : att_default;
   }
@@ -162,24 +153,24 @@ and tokenized_type =
   | Nmtokens_type
 
 and enumerated_type =
-  | Notation_type of xml_name * xml_name list
-  | Enumeration_type of nm_token * nm_token list
+  | Notation_type of notation_name Ulist1.t
+  | Enumeration_type of nm_token Ulist1.t
 
 and att_default =
   | Required
   | Implied
-  | Att_value of att_value
-  | Fixed_att_value of att_value
+  | Att_value of unparsed_att_value
+  | Fixed_att_value of unparsed_att_value
 
 and entity_decl =
-  | Ge_decl of xml_name * gentity_def
-  | Pe_decl of xml_name * pentity_def
+  | Ge_decl of entity_name * gentity_def
+  | Pe_decl of entity_name * pentity_def
 
 and gentity_def =
   | Gentity_value of entity_value
   | Gentity_external_id of external_id * ndata_decl option
 
-and ndata_decl = xml_name
+and ndata_decl = notation_name
 
 and pentity_def =
   | Pentity_value of entity_value
@@ -191,24 +182,24 @@ and content_spec =
   | Content_spec_mixed of content_spec_mixed
   | Content_spec_children of content_spec_children
 
-and cp_choice = content_spec_mod * content_spec_particle list2
-and cp_seq = content_spec_mod * content_spec_particle Ulist1.t
-and cp_name = content_spec_mod * xml_name
+and content_particle_choice = content_spec_mod * content_spec_particle list2
+and content_particle_seq = content_spec_mod * content_spec_particle Ulist1.t
+and content_particle_name = content_spec_mod * tag_name
 
 and content_spec_children =
-  | Content_spec_choice of cp_choice
-  | Content_spec_seq of cp_seq
+  | Content_spec_choice of content_particle_choice
+  | Content_spec_seq of content_particle_seq
 
 and content_spec_particle =
-  | CP_name of cp_name
-  | CP_choice of cp_choice
-  | CP_seq of cp_seq
+  | Content_particle_name of content_particle_name
+  | Content_particle_choice of content_particle_choice
+  | Content_particle_seq of content_particle_seq
 
 and content_spec_mixed =
   | PCData
   | PCData_empty
-  | PCData_alternatives of xml_name list
-  | PCData_alternatives_PEReferences of xml_name list
+  | PCData_alternatives of tag_name list
+  | PCData_alternatives_PEReferences of entity_name list
 
 and content_spec_mod =
   | None_mod

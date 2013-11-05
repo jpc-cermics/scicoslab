@@ -28,12 +28,15 @@ let not_implemented s =
 ;;
 
 (* FIXME: should check validity of the system literal. *)
-let make_xml_name nm_token = nm_token;;
+let make_xml_name start_pos end_pos nm_token =
+  let lexbuf = Lexing.from_string nm_token in
+  Xml_lexer.name_of_nmtoken_checker start_pos end_pos lexbuf
+;;
 
 (* FIXME: validity checks. *)
 let make_att_value_literal s =
   (* FIXME: Should att_value_text to produce a list of text | Reference. *)
-  [Att_value_text s]
+  s
 ;;
 
 (* FIXME: validity checks. *)
@@ -53,16 +56,26 @@ let make_tag (tag_name, tag_attributes) =
   }
 ;;
 
-let make_empty_element_tag tag =
-  Empty_element_tag (make_tag tag)
-;;
-
 let make_content_element_tag tag children etag =
   let tag = make_tag tag in
   if tag.tag_name <> etag then
     not_implemented "make_content_elem_tag not corresponding ETag error"
   else
     Content_element_tag (tag, children)
+;;
+
+let make_empty_element_tag (tag_name, attributes) =
+  let attributes =
+    List.map (fun (att_name, att_value) ->
+      {
+        tag_attribute_name = att_name;
+        tag_attribute_value = att_value;
+      }) attributes in
+  let tag = {
+    tag_name = tag_name;
+    tag_attributes = attributes;
+  } in
+  Xml_ast.Empty_element_tag tag
 ;;
 
 (*
@@ -91,10 +104,10 @@ let make_xml_decl vi enc_opt sd_opt =
   }
 ;;
 
-let make_pi (tgt, instrs) =
+let make_pi (tgt, instructions) =
   {
     pi_target = tgt;
-    pi_instrs = instrs;
+    pi_instructions = instructions;
   }
 ;;
 
@@ -107,15 +120,15 @@ let make_content_spec_mod_seq seq spec_mod =
 ;;
 
 let make_content_spec_particle_mod_choice choice spec_mod =
-  CP_choice (spec_mod, choice)
+  Content_particle_choice (spec_mod, choice)
 ;;
 
 let make_content_spec_particle_mod_seq seq spec_mod =
-  CP_seq (spec_mod, seq)
+  Content_particle_seq (spec_mod, seq)
 ;;
 
-let make_content_spec_particle_mod_name nm spec_mod =
-  CP_name (spec_mod, make_xml_name nm)
+let make_content_spec_particle_mod_name start_pos end_pos nm spec_mod =
+  Content_particle_name (spec_mod, make_xml_name start_pos end_pos nm)
 ;;
 
 %}
@@ -167,37 +180,37 @@ let make_content_spec_particle_mod_name nm spec_mod =
 %token <string> VersionInfo
 %token <string> EncodingDecl
 %token <bool> SDDecl
-%token <string> NDataDecl
+%token <Xml_basics_ast.xml_name> NDataDecl
 
-%token <string> AttlistName
+%token <Xml_basics_ast.xml_name> AttlistName
 %token <string> Space
 %token <string> Comment
-%token <string> NotationName
-%token <string> GEDeclName
-%token <string> PEDeclName
+%token <Xml_basics_ast.xml_name> NotationName
+%token <Xml_basics_ast.xml_name> GEDeclName
+%token <Xml_basics_ast.xml_name> PEDeclName
 
 %token <string> SystemLiteral
-%token <string> PEReference
+%token <Xml_basics_ast.xml_name> PEReference
 %token <int32> CharRef
-%token <string> EntityRef
+%token <Xml_basics_ast.xml_name> EntityRef
 
 %token <string> CData
 %token <string> CharData
-%token <string> NDataName
+%token <Xml_basics_ast.xml_name> NDataName
 
-%token <string * (string * Xml_ast.att_value) list> FirstSTag
-%token <string * (string * Xml_ast.att_value) list> FirstEmptyElemTag
-%token <string * (string * Xml_ast.att_value) list> STag
-%token <string * (string * Xml_ast.att_value) list> EmptyElemTag
+%token <Xml_lexer_types.token_tag> FirstSTag
+%token <Xml_lexer_types.token_tag> FirstEmptyElemTag
+%token <Xml_lexer_types.token_tag> STag
+%token <Xml_lexer_types.token_tag> EmptyElemTag
 
-%token <string> ETag
+%token <Xml_basics_ast.tag_name> ETag
 
-%token <string> Name
+%token <Xml_basics_ast.xml_name> Name
 %token <string> Nmtoken
-%token <string> DocTypeName
-%token <string> ElementName
+%token <Xml_basics_ast.tag_attribute_name> DocTypeName
+%token <Xml_basics_ast.tag_attribute_name> ElementName
 
-%token <string * string> PI
+%token <Xml_basics_ast.pi_target * string> PI
 
 %start prolog
 %type <Xml_ast.prolog> prolog
@@ -425,7 +438,9 @@ cp :
   | OpenParen seq close_paren_spec_mod
     { make_content_spec_particle_mod_seq $2 $3 }
   | Nmtoken spec_mod
-    { make_content_spec_particle_mod_name $1 $2 }
+    { let start_pos = Parsing.rhs_start_pos 1 in
+      let end_pos = Parsing.rhs_end_pos 1 in
+      make_content_spec_particle_mod_name start_pos end_pos $1 $2 }
 ;
 
 cp_alternative_plus :
@@ -545,7 +560,9 @@ notation_type :
 or_names :
   | { [] }
   | Bar Nmtoken or_names
-    { make_xml_name $2 :: $3 }
+    { let start_pos = Parsing.rhs_start_pos 2 in
+      let end_pos = Parsing.rhs_end_pos 2 in
+      make_xml_name start_pos end_pos $2 :: $3 }
 ;
 
 or_nmtokens :
@@ -720,8 +737,8 @@ content_element :
 
 /* [67]   Reference   ::=   EntityRef | CharRef */
 reference :
-  | CharRef { Char_ref $1 }
-  | EntityRef { Entity_ref $1 }
+  | CharRef { Xml_basics_ast.Char_ref $1 }
+  | EntityRef { Xml_basics_ast.Entity_ref $1 }
 ;
 
 /* Document/misc_star */
