@@ -23,4 +23,10 @@ and print_attributes ppf = function
   | a_l -> Lib_print.print_List print_att ppf a_l
 ;;
 
+let print_char_data_intercal ppf = function
+  | x_c_x_r_i_t ->
+    Intercal_print.print_t Xml_basics_ast_print.print_char_data_text
+     Xml_basics_ast_print.print_reference ppf x_c_x_r_i_t
+;;
+
 (* End of ocamlprintc-3.3+dev4 generated code *)

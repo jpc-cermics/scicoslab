@@ -18,7 +18,6 @@
 open Xml_basics_ast;;
 
 type space = string;;
-type char_data_text = string;;
 type comment = string;;
 type pi_instructions = string;;
 type system_literal = string;;
@@ -76,7 +75,7 @@ and char_data =
   | Char_data of char_data_text
 
 and element_content =
-  | Element_content of char_data option * (tag_child * char_data option) list
+  | Element_content of (char_data, tag_child) Intercal.t
 
 and tag_child =
   | Child_element of element

@@ -907,18 +907,8 @@ and element = parse
   | '>' space_opt '<'
     { update_newlines lexbuf;
       in_markup lexbuf }
-
   | '>'
-    {
-      char_data_start_pos :=
-        Some (lexbuf.lex_start_p, lexbuf.lex_curr_p);
-      in_char_data lexbuf;
-      begin match !char_data_start_pos with
-      | Some (start_pos, _) -> lexbuf.lex_start_p <- start_pos
-      | _ -> assert false end;
-      let s = get_char_data_string () in
-      token_of_char_data s
-    }
+    { in_char_data_or_references (None, []) lexbuf }
   | '>' space_opt eof
     { update_newlines lexbuf;
       Eof }
@@ -1300,44 +1290,55 @@ and in_cdata_after_brackets = parse
       in_cdata lexbuf }
   | eof { unterminated_cdata () }
 
-and in_char_data = parse
-  | "]]>"
-    { match !char_data_start_pos with
-      | Some (start_pos, end_pos) ->
-        raise (Error (Invalid_sequence ("CharData", "]]>"), start_pos, end_pos))
-      | _ -> assert false
-    }
-  | ']'
-    { store_char_data_char ']';
-      in_char_data_after_first_char lexbuf; }
-  | "]]"
-    { store_char_data_string "]]";
-      in_char_data_after_first_char lexbuf; }
-  | ([^ '<' ']' '&' ] + as text)
-    { update_newlines lexbuf;
-      store_char_data_string text;
-      in_char_data_after_first_char lexbuf; }
-(*  | eof { unterminated_char_data () }*)
+and in_char_data_or_references accu = parse
+  | char_data
+    { let lexem = Lexing.lexeme lexbuf in
+      if String.length lexem = 0 then
+        let char_data_text_opt, parts = accu in
+        CharData (char_data_text_opt, List.rev parts)
+      else
+        let char_data_text = Some lexem in
+        let char_data_text_opt, parts = accu in
+        match char_data_text_opt, parts with
+        | None, [] ->
+          let accu = char_data_text, [] in
+          in_char_data_or_references accu lexbuf
+        | first_char_data_text_opt, (reference, None) :: l ->
+          let accu =
+            first_char_data_text_opt, (reference, char_data_text) :: l in
+          in_char_data_or_references accu lexbuf
+        | _ -> assert false }
 
-and in_char_data_after_first_char = parse
+  | "&#" (decimal_digit+ as dec_int32) ';'
+    { let reference = Xml_basics_ast.Char_ref (Int32.of_string dec_int32) in
+      let char_ref_elem = Xml_lexer_types.Reference reference in
+      let char_data_text_opt, parts = accu in
+      let accu = char_data_text_opt, (char_ref_elem, None) :: parts in
+      in_char_data_or_references accu lexbuf }
+  | "&#x" (hexadecimal_digit+ as hex_int32) ';'
+    { let reference =
+        Xml_basics_ast.Char_ref (Int32.of_string ("0x" ^ hex_int32)) in
+      let char_ref_elem = Xml_lexer_types.Char_data_reference reference in
+      let char_data_text_opt, parts = accu in
+      let accu = char_data_text_opt, (char_ref_elem, None) :: parts in
+      in_char_data_or_references accu lexbuf }
+
+  | "&" (name as nm) ';'
+    { let reference = Xml_basics_ast.Entity_ref (make_xml_name lexbuf nm) in
+      let char_ref_elem = Xml_lexer_types.Char_data_reference reference in
+      let char_data_text_opt, parts = accu in
+      let accu = char_data_text_opt, (char_ref_elem, None) :: parts in
+      in_char_data_or_references accu lexbuf }
+
   | "]]>"
     { match !char_data_start_pos with
       | Some (start_pos, end_pos) ->
         raise (Error (Invalid_sequence ("CharData", "]]>"), start_pos, end_pos))
-      | _ -> assert false
-    }
-  | ']'
-    { store_char_data_char ']';
-      in_char_data_after_first_char lexbuf; }
-  | "]]"
-    { store_char_data_string "]]";
-      in_char_data_after_first_char lexbuf; }
-  | ([^ '<' ']' ] * as text)
-    { update_newlines lexbuf;
-      if String.length text <> 0 then begin
-      store_char_data_string text;
-      in_char_data_after_first_char lexbuf; end }
-(*  | eof { unterminated_char_data () } *)
+      | _ -> assert false }
+
+(* This case should not occurs given patterns in rule element.
+   We keep it because patterns in rule element could change.  *)
+  | eof { unterminated_char_data () }
 
 and in_system_literal c = parse
   | eof { unterminated_system_literal () }

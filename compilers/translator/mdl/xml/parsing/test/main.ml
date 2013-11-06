@@ -64,6 +64,7 @@ let empty_prolog = {
   xml_decl = None;
   xml_misc_star = [];
   xml_doc_type_decl = None;
+  xml_misc_star_trailing = [];
 }
 ;;
 

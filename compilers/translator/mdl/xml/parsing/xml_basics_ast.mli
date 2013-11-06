@@ -13,6 +13,9 @@
 
 (* $Id: xml_basics_ast.mli 6062 2013-09-29 20:02:17Z weis $ *)
 
+type text = string;;
+type char_data_text = text;;
+
 type xml_name = private string;;
 val to_xml_name : string -> xml_name;;
 val of_xml_name : xml_name -> string;;
@@ -26,7 +29,7 @@ type tag_attribute_name = xml_name;;
 type entity_name = xml_name;;
 type notation_name = xml_name;;
 
-type att_value_text = string;;
+type att_value_text = text;;
 
 type reference =
   | Char_ref of int32

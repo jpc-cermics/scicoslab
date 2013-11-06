@@ -13,6 +13,9 @@
 
 (* $Id: xml_basics_ast.ml 6062 2013-09-29 20:02:17Z weis $ *)
 
+type text = string;;
+type char_data_text = text;;
+
 type xml_name = string;;
 
 let not_x c = c <> 'x';;

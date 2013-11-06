@@ -296,8 +296,14 @@
     ./parsing/mdl_parse_error.cmx ./parsing/mdl_lexer.cmx \
     ./parsing/location.cmx ./configuration/configuration.cmx \
     ./parsing/main_gen.cmi
+./xml/parsing/intercal.cmi :
 ./xml/parsing/xml_basics_ast.cmi :
-./xml/parsing/xml_lexer_types.cmi : ./xml/parsing/xml_basics_ast.cmi
+./xml/parsing/xml_lexer_types.cmi : ./xml/parsing/xml_basics_ast.cmi \
+    ./xml/parsing/intercal.cmi
+./xml/parsing/intercal.cmo : ./xml/parsing/intercal.cmi
+./xml/parsing/intercal.cmx : ./xml/parsing/intercal.cmi
+./xml/parsing/intercal_print.cmo : ./derive/lib_print.cmi
+./xml/parsing/intercal_print.cmx : ./derive/lib_print.cmx
 ./xml/parsing/xml_basics_ast.cmo : ./xml/parsing/xml_basics_ast.cmi
 ./xml/parsing/xml_basics_ast.cmx : ./xml/parsing/xml_basics_ast.cmi
 ./xml/parsing/xml_basics_ast_print.cmo : ./xml/parsing/xml_basics_ast.cmi \
@@ -305,9 +311,11 @@
 ./xml/parsing/xml_basics_ast_print.cmx : ./xml/parsing/xml_basics_ast.cmx \
     ./derive/lib_print.cmx
 ./xml/parsing/xml_lexer_types_print.cmo : ./xml/parsing/xml_lexer_types.cmi \
-    ./xml/parsing/xml_basics_ast_print.cmo ./derive/lib_print.cmi
+    ./xml/parsing/xml_basics_ast_print.cmo ./derive/lib_print.cmi \
+    ./xml/parsing/intercal_print.cmo
 ./xml/parsing/xml_lexer_types_print.cmx : ./xml/parsing/xml_lexer_types.cmi \
-    ./xml/parsing/xml_basics_ast_print.cmx ./derive/lib_print.cmx
+    ./xml/parsing/xml_basics_ast_print.cmx ./derive/lib_print.cmx \
+    ./xml/parsing/intercal_print.cmx
 ./xml/parsing/xml_lexer.cmo : ./xml/parsing/xml_parser.cmi \
     ./xml/parsing/xml_lexer_types.cmi ./xml/parsing/xml_basics_ast.cmi \
     ./configuration/configuration.cmi
@@ -321,15 +329,15 @@
     ./xml/parsing/xml_lexer_types_print.cmx \
     ./xml/parsing/xml_basics_ast_print.cmx ./derive/lib_print.cmx
 ./xml/parsing/xml_ast.cmi : ./xml/parsing/xml_basics_ast.cmi \
-    ./basics/ulist1.cmi
+    ./basics/ulist1.cmi ./xml/parsing/intercal.cmi
 ./xml/parsing/xml_parser.cmi : ./xml/parsing/xml_lexer_types.cmi \
     ./xml/parsing/xml_basics_ast.cmi ./xml/parsing/xml_ast.cmi
 ./xml/parsing/xml_ast_print.cmo : ./xml/parsing/xml_basics_ast_print.cmo \
     ./xml/parsing/xml_ast.cmi ./basics/ulist1_print.cmo \
-    ./derive/lib_print.cmi
+    ./derive/lib_print.cmi ./xml/parsing/intercal_print.cmo
 ./xml/parsing/xml_ast_print.cmx : ./xml/parsing/xml_basics_ast_print.cmx \
     ./xml/parsing/xml_ast.cmi ./basics/ulist1_print.cmx \
-    ./derive/lib_print.cmx
+    ./derive/lib_print.cmx ./xml/parsing/intercal_print.cmx
 ./xml/parsing/xml_parser.cmo : ./xml/parsing/xml_lexer_types.cmi \
     ./xml/parsing/xml_lexer.cmo ./xml/parsing/xml_basics_ast.cmi \
     ./xml/parsing/xml_ast.cmi ./xml/parsing/xml_parser.cmi

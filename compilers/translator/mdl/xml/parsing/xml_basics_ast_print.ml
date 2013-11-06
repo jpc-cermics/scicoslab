@@ -1,5 +1,11 @@
 (* Beginning of ocamlprintc-3.3+dev4 generated code *)
 
+let print_text ppf = function | s -> Lib_print.print_quoted_string ppf s
+;;
+
+let print_char_data_text ppf = function | t -> print_text ppf t
+;;
+
 let print_xml_name ppf = function
   | x ->
     (fun s -> Lib_print.print_quoted_string ppf s)
@@ -22,8 +28,7 @@ let print_entity_name ppf = function | x -> print_xml_name ppf x
 let print_notation_name ppf = function | x -> print_xml_name ppf x
 ;;
 
-let print_att_value_text ppf = function
-  | s -> Lib_print.print_quoted_string ppf s
+let print_att_value_text ppf = function | t -> print_text ppf t
 ;;
 
 let print_reference ppf = function

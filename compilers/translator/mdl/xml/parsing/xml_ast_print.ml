@@ -5,10 +5,6 @@ open Xml_basics_ast_print;;
 let print_space ppf = function | s -> Lib_print.print_quoted_string ppf s
 ;;
 
-let print_char_data_text ppf = function
-  | s -> Lib_print.print_quoted_string ppf s
-;;
-
 let print_comment ppf = function | s -> Lib_print.print_quoted_string ppf s
 ;;
 
@@ -134,19 +130,10 @@ and print_char_data ppf = function
     Format.fprintf ppf "%,@]"
 
 and print_element_content ppf = function
-  | Xml_ast.Element_content (c_o, t_t_c_o_l) ->
+  | Xml_ast.Element_content c_t_i_t ->
     Format.fprintf ppf "@[<1>%s@ " "Element_content";
-    Format.fprintf ppf "%,@[<1>(@,";
-    Lib_print.print_Option print_char_data ppf c_o;
-    Format.fprintf ppf "%,,@ ";
-    Lib_print.print_List
-     ((fun ppf (t, c_o0) ->
-       Format.fprintf ppf "%,@[<1>(@,"; print_tag_child ppf t;
-       Format.fprintf ppf "%,,@ ";
-       Lib_print.print_Option print_char_data ppf c_o0;
-       Format.fprintf ppf "%,@,)@]")
-     ) ppf t_t_c_o_l;
-    Format.fprintf ppf "%,@,)@]"; Format.fprintf ppf "%,@]"
+    Intercal_print.print_t print_char_data print_tag_child ppf c_t_i_t;
+    Format.fprintf ppf "%,@]"
 
 and print_tag_child ppf = function
   | Xml_ast.Child_element e ->

@@ -25,6 +25,19 @@ and attributes = att list
 ;;
 
 (*
+type reference =
+  | Reference of Xml_basics_ast.reference
+;;
+type char_data =
+  | Char_data of Xml_basics_ast.text
+;;
+*)
+
+type char_data_intercal =
+  (Xml_basics_ast.char_data_text, Xml_basics_ast.reference) Intercal.t
+;;
+
+(*
  Local Variables:
   compile-command: "cd ../..; make"
  End:

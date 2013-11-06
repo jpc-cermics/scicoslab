@@ -229,6 +229,8 @@ MDL_PARSING_CAML_GENERATED_FILES=\
 # Directory XML/parsing
 
 XML_LEX_BYT_OBJS=\
+ $(XML_PARSING_DIR)/intercal.cmo\
+ $(XML_PARSING_DIR)/intercal_print.cmo\
  $(XML_PARSING_DIR)/xml_basics_ast.cmo\
  $(XML_PARSING_DIR)/xml_basics_ast_print.cmo\
  $(XML_PARSING_DIR)/xml_lexer_types_print.cmo\
@@ -239,6 +241,7 @@ XML_LEX_BYT_OBJS=\
 # $(XML_PARSING_DIR)/xml_to_tokens.cmo\
 
 XML_LEX_CAML_FILES=\
+ $(XML_PARSING_DIR)/intercal.mli\
  $(XML_PARSING_DIR)/xml_basics_ast.mli\
  $(XML_PARSING_DIR)/xml_lexer_types.mli\
  $(XML_LEX_BYT_OBJS:.cmo=.ml)\
@@ -246,11 +249,16 @@ XML_LEX_CAML_FILES=\
 # $(XML_PARSING_DIR)/xml_to_tokens.mli\
 
 XML_LEX_CAML_GENERATED_FILES=\
+ $(XML_PARSING_DIR)/intercal_print.ml\
  $(XML_PARSING_DIR)/xml_basics_ast_print.ml\
  $(XML_PARSING_DIR)/xml_lexer_types_print.ml\
  $(XML_PARSING_DIR)/xml_parser.mli\
  $(XML_PARSING_DIR)/xml_parser_print.ml\
  $(XML_PARSING_DIR)/xml_lexer.ml\
+
+$(XML_PARSING_DIR)/intercal_print.ml:\
+ $(XML_PARSING_DIR)/intercal.mli
+	$(CAML_GEN) $(XML_PARSING_DIR)/intercal.mli
 
 $(XML_PARSING_DIR)/xml_basics_ast_print.ml:\
  $(XML_PARSING_DIR)/xml_basics_ast.mli

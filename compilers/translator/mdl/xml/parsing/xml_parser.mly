@@ -131,6 +131,48 @@ let make_content_spec_particle_mod_name start_pos end_pos nm spec_mod =
   Content_particle_name (spec_mod, make_xml_name start_pos end_pos nm)
 ;;
 
+let make_element_content char_data_opt content_tag_star =
+  let push_char_data (x, y) z =
+    match x, y with
+    | None, [] ->
+      Some z, []
+    | Some x, (y, None) :: l ->
+      Some x, (y, Some z) :: l
+    | _ -> assert false in
+  let push_child x y z =
+    x, (z, None) :: y in
+  let rec loop_token_char_data x y = function
+    | [] -> x, y
+    | (Xml_lexer_types.Char_data_reference z, None) :: l ->
+      let x, y = push_child x y (Child_reference z) in
+      loop_token_char_data x y l
+    | (Xml_lexer_types.Char_data_reference z, Some Xml_lexer_types.Char_data_text a) :: l ->
+      let x, y = push_child x y (Child_reference z) in
+      let x, y = push_char_data x y (Char_data a) in
+      loop_token_char_data x y l in
+  let rec loop_content_tag_star x y = function
+    | [] -> x, y
+    | (z, None) :: l ->
+      let x, y = push_child x y z in
+      loop_content_tag_star x y l
+    | (z, Some a) :: l ->
+      let x, y = push_child x y z in
+      let x, y = loop_token_char_data x y a in
+      loop_content_tag_star x y l in
+  let x, y =
+    match char_data_opt with
+    | None ->
+      loop_content_tag_star None [] content_tag_star
+    | Some (None, b) ->
+      let x, y = loop_token_char_data None [] b in
+      loop_content_tag_star x y content_tag_star
+    | Some (Some (Xml_lexer_types.Char_data_text a), b) ->
+      let x, y = Some (Char_data a), [] in
+      let x, y = loop_token_char_data x y b in
+      loop_content_tag_star x y content_tag_star in
+  Element_content (x, y)
+;;
+
 %}
 
 %token Eof
@@ -195,7 +237,7 @@ let make_content_spec_particle_mod_name start_pos end_pos nm spec_mod =
 %token <Xml_basics_ast.xml_name> EntityRef
 
 %token <string> CData
-%token <string> CharData
+%token <Xml_lexer_types.char_data_intercal> CharData
 %token <Xml_basics_ast.xml_name> NDataName
 
 %token <Xml_lexer_types.token_tag> FirstSTag
@@ -704,12 +746,12 @@ element_after_prolog :
    ((element | Reference | CDSect | PI | Comment)
     CharData?)* */
 content :
-  | char_data_opt content_tag_star { Element_content ($1, $2) }
+  | char_data_opt content_tag_star { make_element_content $1 $2 }
 ;
 
 char_data_opt  :
   | { None }
-  | CharData { Some (Char_data $1) }
+  | CharData { Some $1 }
 ;
 
 content_tag_star :
@@ -727,7 +769,7 @@ content_tag_star_element :
 content_element :
     /* Start by Empty_elem_tag or STag */
   | element { Child_element $1 }
-  | reference { Child_reference $1 }
+/*  | reference { Child_reference $1 } */
   | CData { Child_cd_sect $1 }
     /* Start by <? */
   | PI { Child_pi (make_pi $1) }
