@@ -9,6 +9,10 @@ INCLUDES="-I $MAIN_DIR/basics -I $MAIN_DIR/configuration\
 
 FLAGS="-g -annot -w A -warn-error A $INCLUDES"
 
+ocamlc.opt -c $FLAGS intercal.mli &&
+ocamlc.opt -c $FLAGS intercal.ml &&
+ocamlprintc intercal.mli &&
+ocamlc.opt -c $FLAGS intercal_print.ml &&
 ocamlc.opt -c $FLAGS xml_basics_ast.mli &&
 ocamlc.opt -c $FLAGS xml_basics_ast.ml &&
 ocamlprintc xml_basics_ast.mli &&
@@ -34,7 +38,7 @@ ocamlc.opt -c $FLAGS test/main.ml &&
 
 ocamlc.opt -o xml_lex $FLAGS\
   lib_print.cmo path.cmo ulist1_print.cmo configuration.cmo arguments.cmo\
-  xml_basics_ast.cmo xml_basics_ast_print.cmo xml_ast_print.cmo\
+  intercal.cmo intercal_print.cmo xml_basics_ast.cmo xml_basics_ast_print.cmo xml_ast_print.cmo\
   xml_lexer_types_print.cmo xml_lexer.cmo xml_to_tokens.cmo\
   xml_parser.cmo \
   xml_parser_print.cmo test/main_gen.cmo test/main.cmo &&
