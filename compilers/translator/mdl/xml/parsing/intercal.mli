@@ -18,11 +18,19 @@ type ('a, 'b) intercal =
 ;;
 type ('a, 'b) t = ('a, 'b) intercal;;
 
-val cons_alpha : 'a -> ('a, 'b) intercal -> ('a, 'b) intercal;;
-val cons_beta : 'b -> ('a, 'b) intercal -> ('a, 'b) intercal;;
+val empty : ('a, 'b) intercal;;
+
 val second : ('a, 'b) intercal -> ('b * 'a option) list;;
 val first : ('a, 'b) intercal -> 'a option;;
+
+val cons_alpha : 'a -> ('a, 'b) intercal -> ('a, 'b) intercal;;
+val cons_beta : 'b -> ('a, 'b) intercal -> ('a, 'b) intercal;;
+
 val rev : ('a, 'b) intercal -> ('a, 'b) intercal;;
+val fold_left :
+  ('a -> 'b -> 'a) -> ('a -> 'c -> 'a) -> 'a -> ('b, 'c) intercal -> 'a;;
+(* Intercal.fold_left f a [b1; ...; bn] is f (... (f (f a b1) b2) ...) bn. *)
+
 
 (*
  Local Variables:

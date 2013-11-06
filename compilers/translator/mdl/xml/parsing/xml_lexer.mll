@@ -170,8 +170,6 @@ let token_of_ignore s = Ignore s;;
 
 let token_of_cdata s = CData s;;
 
-let token_of_char_data s = CharData s;;
-
 let make_xml_name lexbuf nm =
   try
     Xml_basics_ast.to_xml_name nm
@@ -1292,42 +1290,26 @@ and in_cdata_after_brackets = parse
 
 and in_char_data_or_references accu = parse
   | char_data
-    { let lexem = Lexing.lexeme lexbuf in
-      if String.length lexem = 0 then
-        let char_data_text_opt, parts = accu in
-        CharData (char_data_text_opt, List.rev parts)
+    { let char_data = Lexing.lexeme lexbuf in
+      if String.length char_data = 0 then
+        CharDataIntercal (Intercal.rev accu)
       else
-        let char_data_text = Some lexem in
-        let char_data_text_opt, parts = accu in
-        match char_data_text_opt, parts with
-        | None, [] ->
-          let accu = char_data_text, [] in
-          in_char_data_or_references accu lexbuf
-        | first_char_data_text_opt, (reference, None) :: l ->
-          let accu =
-            first_char_data_text_opt, (reference, char_data_text) :: l in
-          in_char_data_or_references accu lexbuf
-        | _ -> assert false }
+        let accu = Intercal.cons_alpha char_data accu in
+        in_char_data_or_references accu lexbuf }
 
   | "&#" (decimal_digit+ as dec_int32) ';'
     { let reference = Xml_basics_ast.Char_ref (Int32.of_string dec_int32) in
-      let char_ref_elem = Xml_lexer_types.Reference reference in
-      let char_data_text_opt, parts = accu in
-      let accu = char_data_text_opt, (char_ref_elem, None) :: parts in
+      let accu = Intercal.cons_beta reference accu in
       in_char_data_or_references accu lexbuf }
   | "&#x" (hexadecimal_digit+ as hex_int32) ';'
     { let reference =
         Xml_basics_ast.Char_ref (Int32.of_string ("0x" ^ hex_int32)) in
-      let char_ref_elem = Xml_lexer_types.Char_data_reference reference in
-      let char_data_text_opt, parts = accu in
-      let accu = char_data_text_opt, (char_ref_elem, None) :: parts in
+      let accu = Intercal.cons_beta reference accu in
       in_char_data_or_references accu lexbuf }
 
   | "&" (name as nm) ';'
     { let reference = Xml_basics_ast.Entity_ref (make_xml_name lexbuf nm) in
-      let char_ref_elem = Xml_lexer_types.Char_data_reference reference in
-      let char_data_text_opt, parts = accu in
-      let accu = char_data_text_opt, (char_ref_elem, None) :: parts in
+      let accu = Intercal.cons_beta reference accu in
       in_char_data_or_references accu lexbuf }
 
   | "]]>"

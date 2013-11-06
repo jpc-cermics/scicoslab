@@ -52,7 +52,7 @@ type token =
   | CharRef of (int32)
   | EntityRef of (Xml_basics_ast.xml_name)
   | CData of (string)
-  | CharData of (Xml_lexer_types.char_data_intercal)
+  | CharDataIntercal of (Xml_lexer_types.char_data_intercal)
   | NDataName of (Xml_basics_ast.xml_name)
   | FirstSTag of (Xml_lexer_types.token_tag)
   | FirstEmptyElemTag of (Xml_lexer_types.token_tag)

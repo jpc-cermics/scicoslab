@@ -97,8 +97,8 @@ let print_token ppf = function
   | Xml_parser.CData s ->
     Format.fprintf ppf "@[<1>%s@ " "CData";
     Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
-  | Xml_parser.CharData x_c ->
-    Format.fprintf ppf "@[<1>%s@ " "CharData";
+  | Xml_parser.CharDataIntercal x_c ->
+    Format.fprintf ppf "@[<1>%s@ " "CharDataIntercal";
     Xml_lexer_types_print.print_char_data_intercal ppf x_c;
     Format.fprintf ppf "%,@]"
   | Xml_parser.NDataName x_x ->
