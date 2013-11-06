@@ -23,14 +23,13 @@ open Xml_ast;;
 (* FIXME: validity checks. *)
 let make_enc_name s = s;;
 
-let not_implemented s =
-  failwith (Format.sprintf "Xml_parser.%s not implemented" s)
-;;
-
-(* FIXME: should check validity of the system literal. *)
 let make_xml_name start_pos end_pos nm_token =
-  let lexbuf = Lexing.from_string nm_token in
-  Xml_lexer.name_of_nmtoken_checker start_pos end_pos lexbuf
+  try
+    Xml_basics_ast.to_xml_name nm_token
+  with
+  | Failure _ ->
+    raise (Xml_parser_error.Error
+      (Xml_parser_error.Invalid_xml_name nm_token, start_pos, end_pos))
 ;;
 
 (* FIXME: validity checks. *)
@@ -56,10 +55,11 @@ let make_tag (tag_name, tag_attributes) =
   }
 ;;
 
-let make_content_element_tag tag children etag =
+let make_content_element_tag start_pos end_pos tag children etag =
   let tag = make_tag tag in
   if tag.tag_name <> etag then
-    not_implemented "make_content_elem_tag not corresponding ETag error"
+    raise (Xml_parser_error.Error
+      (Xml_parser_error.Invalid_closing_tag (tag.tag_name, etag), start_pos, end_pos))
   else
     Content_element_tag (tag, children)
 ;;
@@ -222,7 +222,7 @@ let make_element_content char_data_intercal_child_intercal =
 %token <Xml_basics_ast.tag_name> ETag
 
 %token <Xml_basics_ast.xml_name> Name
-%token <string> Nmtoken
+%token <Xml_basics_ast.nm_token> Nmtoken
 %token <Xml_basics_ast.tag_attribute_name> DocTypeName
 %token <Xml_basics_ast.tag_attribute_name> ElementName
 
@@ -704,7 +704,9 @@ element :
     { make_empty_element_tag $1 }
     /* [40] STag ::= '<' Name (S Attribute)* S? '>' */
   | STag content ETag
-    { make_content_element_tag $1 $2 $3 }
+    { let start_pos = Parsing.rhs_start_pos 1 in
+      let end_pos = Parsing.rhs_end_pos 3 in
+      make_content_element_tag start_pos end_pos $1 $2 $3 }
 ;
 
 /* Document/Element read after prolog parsing completed. */
@@ -712,7 +714,10 @@ element_after_prolog :
     /* [00] FirstEmptyElemTag ::= Name (S Attribute)* S? '/>' */
   | FirstEmptyElemTag { make_empty_element_tag $1 }
     /* [01] FirstSTag ::= Name (S Attribute)* S? '>' */
-  | FirstSTag content ETag { make_content_element_tag $1 $2 $3 }
+  | FirstSTag content ETag
+    { let start_pos = Parsing.rhs_start_pos 1 in
+      let end_pos = Parsing.rhs_end_pos 3 in
+      make_content_element_tag start_pos end_pos $1 $2 $3 }
 ;
 
 /* [43] content ::=

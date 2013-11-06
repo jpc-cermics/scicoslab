@@ -122,9 +122,9 @@ let print_token ppf = function
   | Xml_parser.Name x_x ->
     Format.fprintf ppf "@[<1>%s@ " "Name";
     Xml_basics_ast_print.print_xml_name ppf x_x; Format.fprintf ppf "%,@]"
-  | Xml_parser.Nmtoken s ->
+  | Xml_parser.Nmtoken x_n ->
     Format.fprintf ppf "@[<1>%s@ " "Nmtoken";
-    Lib_print.print_quoted_string ppf s; Format.fprintf ppf "%,@]"
+    Xml_basics_ast_print.print_nm_token ppf x_n; Format.fprintf ppf "%,@]"
   | Xml_parser.DocTypeName x_t ->
     Format.fprintf ppf "@[<1>%s@ " "DocTypeName";
     Xml_basics_ast_print.print_tag_attribute_name ppf x_t;

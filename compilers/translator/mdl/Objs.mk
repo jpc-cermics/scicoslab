@@ -276,6 +276,7 @@ $(XML_PARSING_DIR)/xml_parser_print.ml:\
 	$(CAML_GEN) $(XML_PARSING_DIR)/xml_parser.mli
 
 XML_PARSE_BYT_OBJS=\
+ $(XML_PARSING_DIR)/xml_parser_error.cmo\
  $(XML_PARSING_DIR)/xml_ast_print.cmo\
  $(XML_PARSING_DIR)/xml_parser.cmo\
 
@@ -283,6 +284,7 @@ XML_PARSE_BYT_OBJS=\
 
 XML_PARSE_CAML_FILES=\
  $(XML_PARSING_DIR)/xml_ast.mli\
+ $(XML_PARSING_DIR)/xml_parser_error.mli\
  $(XML_PARSING_DIR)/xml_parser.mli\
  $(XML_PARSE_BYT_OBJS:.cmo=.ml)\
 

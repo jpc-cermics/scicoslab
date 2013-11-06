@@ -6,10 +6,11 @@ let print_text ppf = function | s -> Lib_print.print_quoted_string ppf s
 let print_char_data_text ppf = function | t -> print_text ppf t
 ;;
 
+let print_nm_token ppf = function | s -> Lib_print.print_quoted_string ppf s
+;;
+
 let print_xml_name ppf = function
-  | x ->
-    (fun s -> Lib_print.print_quoted_string ppf s)
-     (Xml_basics_ast.of_xml_name x)
+  | x -> (fun n -> print_nm_token ppf n) (Xml_basics_ast.of_xml_name x)
 ;;
 
 let print_pi_target ppf = function

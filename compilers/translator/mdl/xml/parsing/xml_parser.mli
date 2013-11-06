@@ -60,7 +60,7 @@ type token =
   | EmptyElemTag of (Xml_lexer_types.token_tag)
   | ETag of (Xml_basics_ast.tag_name)
   | Name of (Xml_basics_ast.xml_name)
-  | Nmtoken of (string)
+  | Nmtoken of (Xml_basics_ast.nm_token)
   | DocTypeName of (Xml_basics_ast.tag_attribute_name)
   | ElementName of (Xml_basics_ast.tag_attribute_name)
   | PI of (Xml_basics_ast.pi_target * string)

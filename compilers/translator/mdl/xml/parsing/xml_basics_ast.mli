@@ -16,9 +16,11 @@
 type text = string;;
 type char_data_text = text;;
 
-type xml_name = private string;;
-val to_xml_name : string -> xml_name;;
-val of_xml_name : xml_name -> string;;
+type nm_token = string;;
+
+type xml_name = private nm_token;;
+val to_xml_name : nm_token -> xml_name;;
+val of_xml_name : xml_name -> nm_token;;
 
 type pi_target = private xml_name;;
 val to_pi_target : xml_name -> pi_target;;
