@@ -143,6 +143,7 @@ let make_element_content char_data_intercal_child_intercal =
   let element_content =
     Intercal.fold_left alpha_folder beta_folder
       Intercal.empty char_data_intercal_child_intercal in
+  let element_content = Intercal.rev element_content in
   Element_content element_content
 ;;
 
