@@ -712,6 +712,7 @@ and print_vendor_component ppf = function
 let rec print_deep_model_body ppf = function
   | {
       Mdl_deep_ast.deep_model_name = m;
+      Mdl_deep_ast.deep_model_explicit_file_name = p_e;
       Mdl_deep_ast.deep_model_configuration_section = d;
       Mdl_deep_ast.deep_model_workspace = d0;
       Mdl_deep_ast.deep_model_defaults = d1;
@@ -719,6 +720,9 @@ let rec print_deep_model_body ppf = function
     } ->
     Format.fprintf ppf "%,@[<1>{@,";
     Format.fprintf ppf "%,@[<1>deep_model_name =@ "; print_model_name ppf m;
+    Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>deep_model_explicit_file_name =@ ";
+    Path_print.print_explicit_file_name ppf p_e;
     Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>deep_model_configuration_section =@ ";
     print_deep_model_configuration_section ppf d;
@@ -855,11 +859,15 @@ let print_deep_block_interface ppf = function
 let rec print_deep_interface ppf = function
   | {
       Mdl_deep_ast.deep_interface_name = i;
+      Mdl_deep_ast.deep_interface_explicit_file_name = p_e;
       Mdl_deep_ast.deep_block_interfaces = d;
     } ->
     Format.fprintf ppf "%,@[<1>{@,";
     Format.fprintf ppf "%,@[<1>deep_interface_name =@ ";
     print_interface_name ppf i; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>deep_interface_explicit_file_name =@ ";
+    Path_print.print_explicit_file_name ppf p_e;
+    Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>deep_block_interfaces =@ ";
     print_deep_block_interfaces ppf d; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@,}@]"
@@ -877,7 +885,7 @@ let print_deep_implementation ppf = function
     print_deep_model_implementation ppf d; Format.fprintf ppf "%,@]"
 ;;
 
-let print_deep_mdl_file ppf = function
+let print_deep_simulink_file ppf = function
   | Mdl_deep_ast.Deep_implementation d ->
     Format.fprintf ppf "@[<1>%s@ " "Deep_implementation";
     print_deep_implementation ppf d; Format.fprintf ppf "%,@]"

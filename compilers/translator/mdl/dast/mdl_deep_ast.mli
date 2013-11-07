@@ -370,6 +370,7 @@ and vendor_component = (component_name * deep_bindings)
 
 type deep_model_body = {
   deep_model_name : model_name;
+  deep_model_explicit_file_name : Path.explicit_file_name;
   deep_model_configuration_section :
     deep_model_configuration_section;
   deep_model_workspace : deep_model_workspace;
@@ -439,6 +440,7 @@ type deep_block_interface =
 
 type deep_interface = {
   deep_interface_name : interface_name;
+  deep_interface_explicit_file_name : Path.explicit_file_name;
   deep_block_interfaces : deep_block_interfaces;
 }
 
@@ -450,7 +452,7 @@ type deep_implementation =
    | Deep_implementation_library of deep_model_implementation
 ;;
 
-type deep_mdl_file =
+type deep_simulink_file =
    | Deep_implementation of deep_implementation
    | Deep_interface of deep_interface
 ;;

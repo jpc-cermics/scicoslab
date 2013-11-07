@@ -24,7 +24,7 @@ let print_translated_file ppf code =
     Say.fatal_error
       "No point in translating Simulink code to matlab/octave code."
 
-  | Mdl_configuration.Target_mdl lang ->
+  | Mdl_configuration.Target_simulink lang ->
     (match lang with
     | Mdl_configuration.ScicosLab ->
       Code_to_scicoslab.print_translated_file ppf code

@@ -14,6 +14,10 @@
 
 (* $Id$ *)
 
+val treat_simulink_ast :
+  Mdl_ast.simulink_file -> Instructions.code
+;;
+
 val read_mdl_file : Path.explicit_file_name -> Instructions.code;;
 
 (*

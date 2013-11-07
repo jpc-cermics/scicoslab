@@ -1131,6 +1131,7 @@ let explicit_model_body
   match deep_model_body with
   | {
       deep_model_name = model_name;
+      deep_model_explicit_file_name = efname;
       deep_model_configuration_section = deep_model_configuration;
       deep_model_defaults = deep_model_defaults;
       deep_model_system = deep_system;
@@ -1143,6 +1144,7 @@ let explicit_model_body
 *)
     {
       explicit_model_name = model_name;
+      explicit_model_explicit_file_name = efname;
       explicit_model_configuration =
         explicit_model_configuration body_kind deep_model_configuration;
       explicit_model_system =

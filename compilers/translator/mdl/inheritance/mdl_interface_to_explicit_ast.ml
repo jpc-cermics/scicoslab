@@ -15,7 +15,7 @@
 (* $Id$ *)
 
 (* From deep syntax to completely explicit inherited tree:
-   We treat here our interface semantics for MDL files, in particular the
+   We treat here our interface semantics for Simulink files, in particular the
    predefined pervasives list of blocks, as defined in file "pervasives.mdli".
 *)
 
@@ -141,69 +141,70 @@ let check_interface iname intf =
     check_interface_version intf
 ;;
 
-let read_mdl_interface_file explicit_fname =
+let read_simulink_interface_file explicit_fname =
   let dast = Mdl_to_deep_ast.read_mdl_file explicit_fname in
   match dast with
   | Deep_interface dint -> dint
   | Deep_implementation _ds ->
     Mdl_basics_to_explicit_ast.explicit_error
-      (Printf.sprintf "%s is not a valid MDL interface file"
+      (Printf.sprintf "%s is not a valid Simulink interface file"
          (Path.of_explicit_file_name explicit_fname))
 ;;
 
-let enter_mdl_interface explicit_fname intf =
-  match intf with
+let enter_simulink_interface dintf =
+  match dintf with
   | {
       deep_interface_name = iname;
+      deep_interface_explicit_file_name = efname;
       deep_block_interfaces = dis;
     } ->
-  (* let iname = Configuration.mdl_interface_name fname in *)
-  (* let explicit_fname = Path.find fname in *)
-  let intf = create_explicit_interface iname explicit_fname in
-  let eibt_tbl = intf.ei_table in
+  (* let iname = Configuration.simulink_interface_name efname in *)
+  (* let explicit_fname = Path.find efname in *)
+  let dintf = create_explicit_interface iname efname in
+  let eibt_tbl = dintf.ei_table in
   enter_explicit_block_interface eibt_tbl dis;
-  intf
+  dintf
 ;;
 
-let read_mdl_interface_source_file explicit_fname =
+let read_simulink_interface_source_file explicit_fname =
   Say.debug (Printf.sprintf
     "read_interface_source_file %s"
     (Path.of_explicit_file_name explicit_fname));
-  let dint = read_mdl_interface_file explicit_fname in
-  enter_mdl_interface explicit_fname dint
+  let dintf = read_simulink_interface_file explicit_fname in
+  enter_simulink_interface dintf
 ;;
 
-(** From MDL interface file to compiled interface file. *)
+(** From Simulink interface file to compiled interface file. *)
 
-let read_mdl_interface_marshaled_file, write_mdl_interface_marshaled_file =
+let read_simulink_interface_marshaled_file, write_simulink_interface_marshaled_file =
   Umarshal.read_write_file ()
 ;;
 
 let save_marshaled_interface explicit_file_name intf =
   let explicit_cfname =
-    Configuration.mdl_interface_marshaled_file_name explicit_file_name in
-  write_mdl_interface_marshaled_file explicit_cfname intf
+    Configuration.simulink_interface_marshaled_file_name explicit_file_name in
+  write_simulink_interface_marshaled_file explicit_cfname intf
 ;;
 
 let load_marshaled_interface_file explicit_fname =
-  let intf = read_mdl_interface_marshaled_file explicit_fname in
+  let intf = read_simulink_interface_marshaled_file explicit_fname in
   check_interface_version intf;
   intf
 ;;
 
-let load_mdl_interface_source_file explicit_file_name =
+let load_simulink_interface_source_file explicit_file_name =
   Say.debug (Printf.sprintf
-    "load_mdl_interface_source_file %s"
+    "load_simulink_interface_source_file %s"
     (Path.of_explicit_file_name explicit_file_name));
-  read_mdl_interface_source_file explicit_file_name
+  read_simulink_interface_source_file explicit_file_name
 ;;
 
   (* check_interface iname intf; *)
-let load_mdl_interface iname =
-  Say.debug (Printf.sprintf "load_mdl_interface %s" iname);
+let load_simulink_interface iname =
+  Say.debug (Printf.sprintf "load_simulink_interface %s" iname);
   let cfname =
     Path.add_extension
-      iname Configuration.mdl_interface_marshaled_file_extension in
+      iname Configuration.simulink_interface_marshaled_file_extension in
   if Path.exists cfname then
     let explicit_cfname = Path.find cfname in
     let intf = load_marshaled_interface_file explicit_cfname in
@@ -211,26 +212,26 @@ let load_mdl_interface iname =
     intf else
   let fname =
     Path.add_extension
-      iname Configuration.mdl_interface_source_file_extension in
+      iname Configuration.simulink_interface_source_file_extension in
   if Path.exists fname then
     let explicit_file_name = Path.find fname in
-    let intf = load_mdl_interface_source_file explicit_file_name in
+    let intf = load_simulink_interface_source_file explicit_file_name in
     check_interface iname intf;
     save_marshaled_interface explicit_file_name intf;
     intf
   else
     explicit_error
       (Printf.sprintf
-         "load_mdl_interface: interface %s was not found." iname)
+         "load_simulink_interface: interface %s was not found." iname)
 ;;
 
-let load_mdl_interfaces () =
+let load_simulink_interfaces () =
   let interface_names = Configuration.get_interface_names () in
-  List.map load_mdl_interface interface_names
+  List.map load_simulink_interface interface_names
 ;;
 
-let interface_to_explicit_ast explicit_file_name dintf =
-  let eintf = enter_mdl_interface explicit_file_name dintf in
+let interface_to_explicit_ast dintf =
+  let eintf = enter_simulink_interface dintf in
   Mdl_explicit_ast.Explicit_interface eintf
 ;;
 (*

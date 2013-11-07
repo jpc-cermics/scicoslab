@@ -43,13 +43,6 @@ ocamlc.opt -o xml_lex $FLAGS\
   xml_parser_error.cmo xml_parser.cmo \
   xml_parser_print.cmo test/main_gen.cmo test/main.cmo &&
 
-rm -f element_lex full_lex parse prolog_lex start_lex &&
-ln -s xml_lex element_lex &&
-ln -s xml_lex full_lex &&
-ln -s xml_lex parse &&
-ln -s xml_lex prolog_lex &&
-ln -s xml_lex start_lex &&
-
 set +x || {
     set +x &&
     false

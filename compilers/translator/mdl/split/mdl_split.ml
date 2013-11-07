@@ -466,6 +466,7 @@ let split_explicit_model_body body_kind explicit_model_body =
   match explicit_model_body with
   | {
       explicit_model_name = _model_name;
+      explicit_model_explicit_file_name = _efname;
       explicit_model_configuration = _explicit_model_configuration;
       explicit_model_workspace = _explicit_model_workspace_opt;
       explicit_model_system = explicit_system;

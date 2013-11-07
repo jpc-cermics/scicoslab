@@ -880,8 +880,8 @@ and print_workspace_section_item ppf = function
   | Mdl_ast.Wsmcode_item s ->
     Format.fprintf ppf "@[<1>%s@ " "Wsmcode_item"; print_simple_value ppf s;
     Format.fprintf ppf "%,@]"
-  | Mdl_ast.Wsmdlfiledata_item p_f ->
-    Format.fprintf ppf "@[<1>%s@ " "Wsmdlfiledata_item";
+  | Mdl_ast.Wssimulinkfiledata_item p_f ->
+    Format.fprintf ppf "@[<1>%s@ " "Wssimulinkfiledata_item";
     Path_print.print_file_name ppf p_f; Format.fprintf ppf "%,@]"
 ;;
 
@@ -1022,13 +1022,20 @@ and print_implementation_section_item ppf = function
     print_stateflow_section ppf s; Format.fprintf ppf "%,@]"
 ;;
 
-let print_mdl_file ppf = function
+let print_simulink_file_contents ppf = function
   | Mdl_ast.Implementation i ->
     Format.fprintf ppf "@[<1>%s@ " "Implementation";
     print_implementation_section ppf i; Format.fprintf ppf "%,@]"
   | Mdl_ast.Interface i ->
     Format.fprintf ppf "@[<1>%s@ " "Interface";
     print_interface_section ppf i; Format.fprintf ppf "%,@]"
+;;
+
+let print_simulink_file ppf = function
+  | (p_e, s) ->
+    Format.fprintf ppf "%,@[<1>(@,";
+    Path_print.print_explicit_file_name ppf p_e; Format.fprintf ppf "%,,@ ";
+    print_simulink_file_contents ppf s; Format.fprintf ppf "%,@,)@]"
 ;;
 
 (* End of ocamlprintc-3.3+dev4 generated code *)

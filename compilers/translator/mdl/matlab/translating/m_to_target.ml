@@ -38,7 +38,7 @@ let rec get_printer lang =
     | Scicos_host Hypermath ->
       M_transl_to_hypermath.translate_file)
 
-  | Mdl_configuration.Target_mdl lang ->
+  | Mdl_configuration.Target_simulink lang ->
     get_printer (Target_mtlb (Scicos_host lang))
   | Mdl_configuration.Target_sime _ ->
     Say.fatal_error
@@ -69,7 +69,7 @@ let rec get_expression_translator lang =
     | Scicos_host Hypermath ->
       M_transl_to_hypermath.translate_expression)
 
-  | Mdl_configuration.Target_mdl lang ->
+  | Mdl_configuration.Target_simulink lang ->
     get_expression_translator (Target_mtlb (Scicos_host lang))
   | Mdl_configuration.Target_sime _ ->
     Say.fatal_error
@@ -102,7 +102,7 @@ let rec get_script_translator lang =
     | Scicos_host Hypermath ->
       M_transl_to_hypermath.translate_script)
 
-  | Mdl_configuration.Target_mdl lang ->
+  | Mdl_configuration.Target_simulink lang ->
     get_script_translator (Target_mtlb (Scicos_host lang))
   | Mdl_configuration.Target_sime _ ->
     Say.fatal_error "Cannot translate a matlab script to scicos or simulink scripts"

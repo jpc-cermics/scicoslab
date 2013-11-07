@@ -15,9 +15,18 @@
 (* $Id$ *)
 
 (** From explicit syntax to split syntax tree. *)
+let pass =
+  Mdl_split.split_explicit_ast
+;;
+
+let treat_simulink_ast ast =
+  let edast = Mdl_to_explicit_ast.treat_simulink_ast ast in
+  pass edast
+;;
+
 let read_mdl_file explicit_fname =
   let edast = Mdl_to_explicit_ast.read_mdl_file explicit_fname in
-  Mdl_split.split_explicit_ast edast
+  pass edast
 ;;
 
 (*

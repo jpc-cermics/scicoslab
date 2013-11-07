@@ -14,21 +14,21 @@
 
 (* $Id$ *)
 
-let read_mdl_implementation_marshaled_file,
-    write_mdl_implementation_marshaled_file =
+let read_simulink_implementation_marshaled_file,
+    write_simulink_implementation_marshaled_file =
   Umarshal.read_write_file ()
 ;;
 
-(** From MDL interface file to compiled interface file. *)
-let compile_mdl_interface efname =
+(** From Simulink interface file to compiled interface file. *)
+let compile_simulink_interface efname =
   let intf =
-    Mdl_interface_to_explicit_ast.load_mdl_interface_source_file efname in
-  let dst_efname = Configuration.mdl_interface_marshaled_file_name efname in
-  Mdl_interface_to_explicit_ast.write_mdl_interface_marshaled_file
+    Mdl_interface_to_explicit_ast.load_simulink_interface_source_file efname in
+  let dst_efname = Configuration.simulink_interface_marshaled_file_name efname in
+  Mdl_interface_to_explicit_ast.write_simulink_interface_marshaled_file
     dst_efname intf
 ;;
 
-(** From MDL implementation file to compiled implementation file. *)
+(** From Simulink implementation file to compiled implementation file. *)
 let write_translated_source_file dst_efname code =
   Path.with_explicit_out_file dst_efname (fun oc ->
     let ppf = Format.formatter_of_out_channel oc in
@@ -36,19 +36,21 @@ let write_translated_source_file dst_efname code =
       Code_to_target.print_translated_file code)
 ;;
 
-let translate_mdl_implementation_marshaled_file src_efname =
-  let code = read_mdl_implementation_marshaled_file src_efname in
+let translate_simulink_implementation_marshaled_file src_efname =
+  let code = read_simulink_implementation_marshaled_file src_efname in
   let dst_efname =
-    Configuration.mdl_implementation_translated_file_name src_efname in
+    Configuration.simulink_implementation_translated_file_name src_efname in
   write_translated_source_file dst_efname code
 ;;
 
 let compile_mdl_implementation src_efname =
+  (* FIXME: Xml and Slx compilation required  *)
+  (* let _ast = failwith "NOT IMPLEMENTED" in *)
   let code = Mdl_to_code.read_mdl_file src_efname in
   let dst_efname =
-    Configuration.mdl_implementation_marshaled_file_name src_efname in
-  write_mdl_implementation_marshaled_file dst_efname code;
-  translate_mdl_implementation_marshaled_file dst_efname
+    Configuration.simulink_implementation_marshaled_file_name src_efname in
+  write_simulink_implementation_marshaled_file dst_efname code;
+  translate_simulink_implementation_marshaled_file dst_efname
 ;;
 
 let write_companion_translated_source_file dst_efname src_efname =
@@ -82,12 +84,12 @@ let translate_sime_source_file src_efname =
 
 let compile src_fname =
   let src_efname = Path.find src_fname in
-  if Configuration.is_mdl_interface_source_file_name src_fname
-    then compile_mdl_interface src_efname else
+  if Configuration.is_simulink_interface_source_file_name src_fname
+    then compile_simulink_interface src_efname else
   if Configuration.is_mdl_implementation_source_file_name src_fname
     then compile_mdl_implementation src_efname else
-  if Configuration.is_mdl_implementation_marshaled_file_name src_fname
-    then translate_mdl_implementation_marshaled_file src_efname else
+  if Configuration.is_simulink_implementation_marshaled_file_name src_fname
+    then translate_simulink_implementation_marshaled_file src_efname else
 
   if Configuration.is_mtlb_source_file_name src_fname
     then translate_mtlb_source_file src_efname else

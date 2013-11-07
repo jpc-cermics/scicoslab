@@ -31,7 +31,7 @@ let deep_bool_of_natural = function
 
 let deep_ast_error msg =
   Say.fatal_error (
-    Printf.sprintf "Mdl_ast_to_deep_ast: in MDL file %S, %s"
+    Printf.sprintf "Mdl_ast_to_deep_ast: in Simulink file %S, %s"
       (Configuration.get_source_file ())
       msg
   )
@@ -39,7 +39,7 @@ let deep_ast_error msg =
 
 let deep_ast_warning msg =
   Say.warning (
-    Printf.sprintf "Mdl_ast_to_deep_ast: in MDL file %S, %s"
+    Printf.sprintf "Mdl_ast_to_deep_ast: in Simulink file %S, %s"
       (Configuration.get_source_file ())
       msg
   )
@@ -1148,7 +1148,7 @@ let deep_workspace_section wss =
 
   | Some [
       Wsdatasource_item _;
-      (Wsdatasource_item _ | Wsmatfilename_item _ | Wsmdlfiledata_item _);
+      (Wsdatasource_item _ | Wsmatfilename_item _ | Wssimulinkfiledata_item _);
     ] ->
     deep_ast_error (
        Printf.sprintf
@@ -1182,7 +1182,7 @@ let deep_workspace_section wss =
              "wrong workspace specification, \
               looking for a file data item, \
               found a code data item")
-      | Wsmdlfiledata_item s -> s in
+      | Wssimulinkfiledata_item s -> s in
 
     let dwsf = {
       workspace_file_data = dwfd;
@@ -1192,7 +1192,7 @@ let deep_workspace_section wss =
 
   | Some [
       Wsmcode_item wsv;
-      Wsmdlfiledata_item s; ] ->
+      Wssimulinkfiledata_item s; ] ->
     let dwsf = {
       workspace_file_data = s;
       workspace_mat_file_name = None;
@@ -1205,10 +1205,10 @@ let deep_workspace_section wss =
     [ Deep_file_data_workspace dwsf;
       Deep_code_workspace dcw; ]
   | Some [
-      (Wsmcode_item _ | Wsmdlfiledata_item _);
+      (Wsmcode_item _ | Wssimulinkfiledata_item _);
       (Wsdatasource_item _ |
        Wsmatfilename_item _ | Wssourcefilename_item _ |
-       Wsmcode_item _ | Wsmdlfiledata_item _);
+       Wsmcode_item _ | Wssimulinkfiledata_item _);
     ] ->
     deep_ast_error (
       Printf.sprintf
@@ -1238,7 +1238,7 @@ let deep_workspace_section wss =
          a single item specification should be a file data item")
 
   | Some [
-      Wsmdlfiledata_item wsf;
+      Wssimulinkfiledata_item wsf;
     ] ->
 
     let dwsf = {
@@ -1251,7 +1251,7 @@ let deep_workspace_section wss =
       ([] |
        (Wsdatasource_item _ |
         Wsmatfilename_item _ | Wssourcefilename_item _ |
-        Wsmcode_item _ | Wsmdlfiledata_item _) :: _)
+        Wsmcode_item _ | Wssimulinkfiledata_item _) :: _)
        as l) ->
     deep_ast_error (
       Printf.sprintf
@@ -1382,7 +1382,7 @@ let separate_configuration_parameters csp =
   loop [] [] [] [] csp
 ;;
 
-let deep_model_body = function
+let deep_model_body efname = function
   {
    model_name = name;
    configuration_set_parameters = csp;
@@ -1429,6 +1429,7 @@ let deep_model_body = function
   let dwss = deep_workspace_section wss in
   {
    deep_model_name = name;
+   deep_model_explicit_file_name = efname;
    deep_model_configuration_section = dmc_section;
    deep_model_workspace = dwss;
    deep_model_defaults = dmd;
@@ -1443,11 +1444,11 @@ let deep_matdata_sections { matdata_num_records = n; matdata_records = l; } =
 
 let deep_stateflow_sections sf = sf;;
 
-let deep_model m l_s =
+let deep_model efname m l_s =
   let rec loop accu_md accu_sf = function
     | [] ->
       {
-       deep_model_body = deep_model_body m;
+       deep_model_body = deep_model_body efname m;
        deep_model_matdata = accu_md;
        deep_model_stateflow = accu_sf;
       }
@@ -1541,30 +1542,31 @@ let deep_block_interface {
 
 (** {6 Interface files} *)
 
-let deep_interface_section = function
+let deep_interface_section efname = function
   | { interface_name = iname;
       block_interfaces = bis; } ->
     { deep_interface_name = iname;
+      deep_interface_explicit_file_name = efname;
       deep_block_interfaces = List.map deep_block_interface bis; }
 ;;
 
-let deep_sections = function
+let deep_sections efname = function
   | [] -> deep_ast_error "empty model"
   | Implementation_model m :: l_s ->
-    Deep_implementation_model (deep_model m l_s)
+    Deep_implementation_model (deep_model efname m l_s)
   | Implementation_library m :: l_s ->
-    Deep_implementation_library (deep_library m l_s)
+    Deep_implementation_library (deep_library efname m l_s)
   | Implementation_matdata _m :: _ ->
     deep_ast_error "forbidden toplevel MatData section"
   | Implementation_stateflow _s :: _ ->
     deep_ast_error "forbidden toplevel Stateflow section"
 ;;
 
-let mdl_file_to_deep_ast = function
-  | Mdl_ast.Implementation sections ->
-    Deep_implementation (deep_sections sections)
-  | Mdl_ast.Interface interface_section ->
-    Deep_interface (deep_interface_section interface_section)
+let simulink_file_to_deep_ast = function
+  | efname, Mdl_ast.Implementation sections ->
+    Deep_implementation (deep_sections efname sections)
+  | efname, Mdl_ast.Interface interface_section ->
+    Deep_interface (deep_interface_section efname interface_section)
 ;;
 
 (*

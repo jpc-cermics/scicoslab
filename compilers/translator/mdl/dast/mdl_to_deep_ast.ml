@@ -14,9 +14,15 @@
 
 (* $Id$ *)
 
+let pass =
+  Mdl_ast_to_deep_ast.simulink_file_to_deep_ast
+;;
+
+let treat_simulink_ast = pass;;
+
 let read_mdl_file explicit_fname =
-  let mdl_file = Mdl_to_ast.read_mdl_file explicit_fname in
-  Mdl_ast_to_deep_ast.mdl_file_to_deep_ast mdl_file
+  let simulink_file = Mdl_to_ast.read_mdl_file explicit_fname in
+  pass simulink_file
 ;;
 
 (*

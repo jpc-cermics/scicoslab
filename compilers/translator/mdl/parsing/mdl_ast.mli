@@ -426,7 +426,7 @@ and workspace_section_item =
   | Wsmatfilename_item of Path.file_name
   | Wssourcefilename_item of Path.file_name
   | Wsmcode_item of simple_value
-  | Wsmdlfiledata_item of Path.file_name
+  | Wssimulinkfiledata_item of Path.file_name
 ;;
 
 type matdata_section = matdata_section_item
@@ -484,9 +484,6 @@ type interface_section = {
     block_interfaces : block_interface list;
 }
 ;;
-(* and interface_section_item = *)
-(*   | Block_interfaces of block_interface list *)
-(* ;; *)
 
 type implementation_section = implementation_section_item list
 and implementation_section_item =
@@ -496,10 +493,12 @@ and implementation_section_item =
    | Implementation_stateflow of stateflow_section
 ;;
 
-type mdl_file =
+type simulink_file_contents =
    | Implementation of implementation_section
    | Interface of interface_section
 ;;
+
+type simulink_file = Path.explicit_file_name * simulink_file_contents;;
 
 (*
  Local Variables:

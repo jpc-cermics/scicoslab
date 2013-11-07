@@ -1127,6 +1127,7 @@ let rec compile_model = function
 and compile_model_body = function
   | {
       explicit_model_name = model_name;
+      explicit_model_explicit_file_name = _efname;
       explicit_model_configuration = {
         explicit_graphical_parameters = _;
         explicit_configuration_bindings = bindings;

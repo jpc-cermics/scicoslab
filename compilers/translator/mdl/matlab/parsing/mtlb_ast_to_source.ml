@@ -48,7 +48,7 @@ let rec get_translate_to_target lang =
     | Mdl_configuration.Scicos_host Mdl_configuration.Hypermath -> no_dict
     | Mdl_configuration.Scicos_host Mdl_configuration.ScicosLab -> nsp_dict1_fun
     | Mdl_configuration.Scicos_host Mdl_configuration.Nsp -> nsp_dict_fun)
-  | Mdl_configuration.Target_mdl lang ->
+  | Mdl_configuration.Target_simulink lang ->
     get_translate_to_target (Target_mtlb (Scicos_host lang))
 
   | Mdl_configuration.Target_sime _ ->
@@ -79,7 +79,7 @@ let rec get_translate_close_block_to_target lang =
     | Scicos_host ScicosLab
     | Scicos_host Nsp -> close_block_dict_fun
     | Scicos_host Hypermath -> no_dict)
-  | Mdl_configuration.Target_mdl lang ->
+  | Mdl_configuration.Target_simulink lang ->
     get_translate_close_block_to_target (Target_mtlb (Scicos_host lang))
   | Mdl_configuration.Target_sime _ ->
     assert false
@@ -106,7 +106,7 @@ let rec get_translate_close_fun_to_target lang =
     | Scicos_host ScicosLab
     | Scicos_host Nsp -> no_dict
     | Scicos_host Hypermath -> close_fun_dict_fun)
-  | Mdl_configuration.Target_mdl lang ->
+  | Mdl_configuration.Target_simulink lang ->
     get_translate_close_fun_to_target (Target_mtlb (Scicos_host lang))
   | Mdl_configuration.Target_sime _ ->
     assert false
@@ -143,7 +143,7 @@ let rec get_translate_comment_char_to_target lang =
     | Scicos_host ScicosLab
     | Scicos_host Nsp -> comment_char_nsp_dict_fun
     | Scicos_host Hypermath -> comment_char_nsp_dict_fun)
-  | Mdl_configuration.Target_mdl lang ->
+  | Mdl_configuration.Target_simulink lang ->
     get_translate_comment_char_to_target (Target_mtlb (Scicos_host lang))
   | Mdl_configuration.Target_sime _ ->
     assert false
@@ -166,7 +166,7 @@ let rec get_translate_not_op_to_target lang =
     | Scicos_host ScicosLab
     | Scicos_host Nsp -> "~"
     | Scicos_host Hypermath -> "!")
-  | Mdl_configuration.Target_mdl lang ->
+  | Mdl_configuration.Target_simulink lang ->
     get_translate_not_op_to_target (Target_mtlb (Scicos_host lang))
   | Mdl_configuration.Target_sime _ ->
     assert false

@@ -143,7 +143,7 @@ let make_object_description items =
     Say.fatal_error "object without object id"
 ;;
 
-let make_mdl_location loc ints =
+let make_simulink_location loc ints =
   let construct = "a location" in
   List.map (make_int construct loc) ints
 ;;
@@ -470,7 +470,7 @@ let mk_block_type_from_string_spec loc = function
 %nonassoc OPEN_BRACE
 
 %start mdl_file
-%type <Mdl_ast.mdl_file> mdl_file
+%type <Mdl_ast.simulink_file_contents> mdl_file
 %%
 
 mdl_file:
@@ -481,7 +481,7 @@ mdl_file:
 /** Section model interface **/
 
 mdli_file_interface:
-  interface_section EOF { Interface $1}
+  interface_section EOF { Interface $1 }
 ;
 
 interface_section:
@@ -498,7 +498,7 @@ block_interfaces:
 /** Section model **/
 
 mdl_file_implementation:
-  mdl_sections EOF { Implementation $1}
+  mdl_sections EOF { Implementation $1 }
 ;
 
 mdl_sections:
@@ -592,7 +592,7 @@ wsdata_section_item:
   | WSMATLABCODE simple_binding_value
     { Wsmcode_item $2 }
   | WSMDLFILEDATA STRING
-    { Wsmdlfiledata_item $2 }
+    { Wssimulinkfiledata_item $2 }
   | WSMATFILENAME STRING
     { Wsmatfilename_item $2 }
   | WSSOURCEFILENAME STRING
@@ -1039,7 +1039,7 @@ location:
 /* A vector of 2 points */
   | LOCATION int_vector {
     let loc = Location.symbol_rloc () in
-    make_mdl_location loc $2 }
+    make_simulink_location loc $2 }
 ;
 
 /** Section system section **/

@@ -163,6 +163,7 @@ type explicit_model = {
 
 and explicit_model_body = {
   explicit_model_name : model_name;
+  explicit_model_explicit_file_name : Path.explicit_file_name;
   explicit_model_configuration : explicit_model_configuration;
   explicit_model_workspace : explicit_model_workspace;
   explicit_model_system : explicit_system;

@@ -17,17 +17,17 @@
 open Mdl_basics;;
 
 type translator =
-  | T_mdl
+  | T_simulink
   | T_mtlb
   | T_sime
 ;;
 
-type mdl_source_language =
-  | Simulink
+type simulink_source_language =
+  | Mdl
   | Slx
   | Xml
 ;;
-type mdl_target_language =
+type simulink_target_language =
   | ScicosLab
   | Nsp
   | Hypermath
@@ -42,7 +42,7 @@ type mtlb_target_language =
 *)
   | Octave
   | Matlab
-  | Scicos_host of mdl_target_language
+  | Scicos_host of simulink_target_language
 ;;
 
 type sime_source_language =
@@ -53,13 +53,13 @@ type sime_target_language =
 ;;
 
 type target_language =
-  | Target_mdl of mdl_target_language
+  | Target_simulink of simulink_target_language
   | Target_mtlb of mtlb_target_language
   | Target_sime of sime_target_language
 ;;
 
 type source_language =
-  | Source_mdl of mdl_source_language
+  | Source_simulink of simulink_source_language
   | Source_mtlb of mtlb_source_language
   | Source_sime of sime_source_language
 ;;
@@ -116,7 +116,6 @@ type configuration = {
 
   mutable target_language : target_language option;
   mutable source_language : source_language option;
-(*  mutable target_language_source_file_suffix : Path.file_suffix;*)
 
   mutable window_width : Mdl_basics.natural;
   mutable window_height : natural;

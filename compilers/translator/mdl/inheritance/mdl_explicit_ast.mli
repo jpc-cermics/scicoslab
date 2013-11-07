@@ -17,7 +17,7 @@
 open Mdl_interface_explicit_ast;;
 open Mdl_implementation_explicit_ast;;
 
-type explicit_mdl_file =
+type explicit_simulink_file =
    | Explicit_model of explicit_model
    | Explicit_library of explicit_model
    | Explicit_interface of explicit_interface

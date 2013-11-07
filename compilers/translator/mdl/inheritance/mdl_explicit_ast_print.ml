@@ -4,7 +4,7 @@ open Mdl_interface_explicit_ast_print;;
 
 open Mdl_implementation_explicit_ast_print;;
 
-let print_explicit_mdl_file ppf = function
+let print_explicit_simulink_file ppf = function
   | Mdl_explicit_ast.Explicit_model e ->
     Format.fprintf ppf "@[<1>%s@ " "Explicit_model";
     print_explicit_model ppf e; Format.fprintf ppf "%,@]"

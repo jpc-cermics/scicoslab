@@ -44,7 +44,7 @@ val set_translator : string -> unit;;
 val get_interface_names : unit -> Mdl_configuration.interface_name list;;
 val add_interface_name : Mdl_configuration.interface_name -> unit;;
 
-val add_mdl_pervasives_interface_name : unit -> unit;;
+val add_simulink_pervasives_interface_name : unit -> unit;;
 
 val set_verbose : unit -> unit;;
 val get_verbose : unit -> bool;;
@@ -73,15 +73,15 @@ val get_target_file : unit -> Path.file_name;;
 val set_companion_target_file : Path.file_name -> unit;;
 val get_companion_target_file : unit -> Path.file_name;;
 
-val mdl_interface_marshaled_file_name :
+val simulink_interface_marshaled_file_name :
   Path.explicit_file_name -> Mdl_configuration.interface_marshaled_file_name
 ;;
 
-val mdl_implementation_marshaled_file_name :
+val simulink_implementation_marshaled_file_name :
   Path.explicit_file_name ->
   Mdl_configuration.implementation_marshaled_file_name
 ;;
-val mdl_implementation_translated_file_name :
+val simulink_implementation_translated_file_name :
   Mdl_configuration.implementation_source_file_name ->
   Mdl_configuration.implementation_translated_file_name
 ;;
@@ -101,18 +101,22 @@ val sime_translated_file_name :
   Mdl_configuration.sime_translated_file_name
 ;;
 
-val is_mdl_interface_source_file_name : Path.file_name -> bool;;
+val is_simulink_interface_source_file_name : Path.file_name -> bool;;
 val is_mdl_implementation_source_file_name : Path.file_name -> bool;;
-val is_mdl_companion_source_file_name : Path.file_name -> bool;;
+val is_xml_implementation_source_file_name : Path.file_name -> bool;;
+val is_slx_implementation_source_file_name : Path.file_name -> bool;;
+val is_simulink_implementation_source_file_name : Path.file_name -> bool;;
+val is_simulink_companion_source_file_name : Path.file_name -> bool;;
 val is_matlab_source_file_name : Path.file_name -> bool;;
 val is_mtlb_source_file_name : Path.file_name -> bool;;
 val is_sime_source_file_name : Path.file_name -> bool;;
 
+val is_simulink_translator_source_file_name : Path.file_name -> bool;;
 val is_mtlb_translator_source_file_name : Path.file_name -> bool;;
 
-val is_mdl_implementation_marshaled_file_name :
+val is_simulink_implementation_marshaled_file_name :
   Path.file_name -> bool;;
-val is_mdl_interface_marshaled_file_name : Path.file_name -> bool;;
+val is_simulink_interface_marshaled_file_name : Path.file_name -> bool;;
 
 val set_default_font : Mdl_basics.font -> unit;;
 val get_default_font : unit -> font;;
@@ -150,12 +154,11 @@ val get_mean_block_bindings : unit -> Mdl_basics.natural;;
 val get_max_block_types : unit -> natural;;
 val get_mean_block_parameters : unit -> natural;;
 
-val mdl_interface_source_file_extension : Path.file_extension
-;;
-val mdl_implementation_source_file_extension : Path.file_extension
-;;
-val mdl_companion_source_file_extension : Path.file_extension
-;;
+val simulink_interface_source_file_extension : Path.file_extension;;
+val mdl_implementation_source_file_extension : Path.file_extension;;
+val xml_implementation_source_file_extension : Path.file_extension;;
+val slx_implementation_source_file_extension : Path.file_extension;;
+val simulink_companion_source_file_extension : Path.file_extension;;
 
 val matlab_source_file_extension : Path.file_extension
 ;;
@@ -164,17 +167,17 @@ val mtlb_source_file_extension : Path.file_extension
 val sime_source_file_extension : Path.file_extension
 ;;
 
-val mdl_interface_marshaled_file_extension : Path.file_extension
+val simulink_interface_marshaled_file_extension : Path.file_extension
 ;;
-val mdl_implementation_marshaled_file_extension : Path.file_extension
+val simulink_implementation_marshaled_file_extension : Path.file_extension
 ;;
 
 val source_file_extension_of_source_language :
   Mdl_configuration.source_language -> Path.file_extension
 ;;
 
-val string_of_language : Mdl_configuration.language -> string
-;;
+(* val string_of_language : Mdl_configuration.language -> string *)
+(* ;; *)
 
 val init_and_check : unit -> unit;;
 

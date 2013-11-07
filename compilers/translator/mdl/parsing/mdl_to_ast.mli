@@ -14,7 +14,7 @@
 
 (* $Id$ *)
 
-val read_mdl_file : Path.explicit_file_name -> Mdl_ast.mdl_file;;
+val read_mdl_file : Path.explicit_file_name -> Mdl_ast.simulink_file;;
 
 (*
  Local Variables:

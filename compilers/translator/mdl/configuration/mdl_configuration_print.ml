@@ -3,18 +3,18 @@
 open Mdl_basics_print;;
 
 let print_translator ppf = function
-  | Mdl_configuration.T_mdl -> Format.fprintf ppf "%s" "T_mdl"
+  | Mdl_configuration.T_simulink -> Format.fprintf ppf "%s" "T_simulink"
   | Mdl_configuration.T_mtlb -> Format.fprintf ppf "%s" "T_mtlb"
   | Mdl_configuration.T_sime -> Format.fprintf ppf "%s" "T_sime"
 ;;
 
-let print_mdl_source_language ppf = function
-  | Mdl_configuration.Simulink -> Format.fprintf ppf "%s" "Simulink"
+let print_simulink_source_language ppf = function
+  | Mdl_configuration.Mdl -> Format.fprintf ppf "%s" "Mdl"
   | Mdl_configuration.Slx -> Format.fprintf ppf "%s" "Slx"
   | Mdl_configuration.Xml -> Format.fprintf ppf "%s" "Xml"
 ;;
 
-let print_mdl_target_language ppf = function
+let print_simulink_target_language ppf = function
   | Mdl_configuration.ScicosLab -> Format.fprintf ppf "%s" "ScicosLab"
   | Mdl_configuration.Nsp -> Format.fprintf ppf "%s" "Nsp"
   | Mdl_configuration.Hypermath -> Format.fprintf ppf "%s" "Hypermath"
@@ -27,9 +27,9 @@ let print_mtlb_source_language ppf = function
 let print_mtlb_target_language ppf = function
   | Mdl_configuration.Octave -> Format.fprintf ppf "%s" "Octave"
   | Mdl_configuration.Matlab -> Format.fprintf ppf "%s" "Matlab"
-  | Mdl_configuration.Scicos_host m ->
+  | Mdl_configuration.Scicos_host s ->
     Format.fprintf ppf "@[<1>%s@ " "Scicos_host";
-    print_mdl_target_language ppf m; Format.fprintf ppf "%,@]"
+    print_simulink_target_language ppf s; Format.fprintf ppf "%,@]"
 ;;
 
 let print_sime_source_language ppf = function
@@ -41,9 +41,9 @@ let print_sime_target_language ppf = function
 ;;
 
 let print_target_language ppf = function
-  | Mdl_configuration.Target_mdl m ->
-    Format.fprintf ppf "@[<1>%s@ " "Target_mdl";
-    print_mdl_target_language ppf m; Format.fprintf ppf "%,@]"
+  | Mdl_configuration.Target_simulink s ->
+    Format.fprintf ppf "@[<1>%s@ " "Target_simulink";
+    print_simulink_target_language ppf s; Format.fprintf ppf "%,@]"
   | Mdl_configuration.Target_mtlb m ->
     Format.fprintf ppf "@[<1>%s@ " "Target_mtlb";
     print_mtlb_target_language ppf m; Format.fprintf ppf "%,@]"
@@ -53,9 +53,9 @@ let print_target_language ppf = function
 ;;
 
 let print_source_language ppf = function
-  | Mdl_configuration.Source_mdl m ->
-    Format.fprintf ppf "@[<1>%s@ " "Source_mdl";
-    print_mdl_source_language ppf m; Format.fprintf ppf "%,@]"
+  | Mdl_configuration.Source_simulink s ->
+    Format.fprintf ppf "@[<1>%s@ " "Source_simulink";
+    print_simulink_source_language ppf s; Format.fprintf ppf "%,@]"
   | Mdl_configuration.Source_mtlb m ->
     Format.fprintf ppf "@[<1>%s@ " "Source_mtlb";
     print_mtlb_source_language ppf m; Format.fprintf ppf "%,@]"

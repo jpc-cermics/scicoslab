@@ -21,8 +21,8 @@ val split_block_type : Mdl_basics_explicit_ast.explicit_block_type
 ;;
 
 val split_explicit_ast :
-  Mdl_explicit_ast.explicit_mdl_file ->
-  Mdl_explicit_ast.explicit_mdl_file
+  Mdl_explicit_ast.explicit_simulink_file ->
+  Mdl_explicit_ast.explicit_simulink_file
 ;;
 
 (*

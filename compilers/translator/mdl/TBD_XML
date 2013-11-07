@@ -5,8 +5,13 @@ To Be Done file dedicated to the XML files
 
 Check and modify the Xml_ast.mli.
 
+==> Done.
+
 (0)
 - Check the tokens for orphans.
+
+==> Done.
+
 - Check that all rules for prolog are written.
 - Check that element lexer has no spurious prolog rules.
 

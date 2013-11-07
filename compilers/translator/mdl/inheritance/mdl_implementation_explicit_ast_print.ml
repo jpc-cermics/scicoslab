@@ -304,6 +304,7 @@ let rec print_explicit_model ppf = function
 and print_explicit_model_body ppf = function
   | {
       Mdl_implementation_explicit_ast.explicit_model_name = m;
+      Mdl_implementation_explicit_ast.explicit_model_explicit_file_name = p_e;
       Mdl_implementation_explicit_ast.explicit_model_configuration = e;
       Mdl_implementation_explicit_ast.explicit_model_workspace = e0;
       Mdl_implementation_explicit_ast.explicit_model_system = e1;
@@ -311,6 +312,9 @@ and print_explicit_model_body ppf = function
     Format.fprintf ppf "%,@[<1>{@,";
     Format.fprintf ppf "%,@[<1>explicit_model_name =@ ";
     print_model_name ppf m; Format.fprintf ppf "%,;@]@ ";
+    Format.fprintf ppf "%,@[<1>explicit_model_explicit_file_name =@ ";
+    Path_print.print_explicit_file_name ppf p_e;
+    Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>explicit_model_configuration =@ ";
     print_explicit_model_configuration ppf e; Format.fprintf ppf "%,;@]@ ";
     Format.fprintf ppf "%,@[<1>explicit_model_workspace =@ ";

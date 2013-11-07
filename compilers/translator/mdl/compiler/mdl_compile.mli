@@ -14,17 +14,17 @@
 
 (* $Id$ *)
 
-(** From MDL interface/implementation file to compiled interface file. *)
+(** From Simulink interface/implementation file to compiled interface file. *)
 
-val translate_mdl_implementation_marshaled_file :
+val translate_simulink_implementation_marshaled_file :
   Path.explicit_file_name -> unit
 ;;
-(** From MDL implementation (pre)compiled file to target language compiled
+(** From Simulink implementation (pre)compiled file to target language compiled
   source file. *)
 
 val compile : Path.file_name -> unit
 ;;
-(** From MDL file to (target language) compiled file. *)
+(** From simport compatible input file to (target language) compiled file. *)
 
 (*
  Local Variables:

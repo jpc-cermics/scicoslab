@@ -27,13 +27,11 @@ let fatal_error s = raise (Error (Fatal_error s));;
 let print_version v = Format.fprintf Format.std_formatter "%s" v;;
 let print_interface_version = print_version;;
 
-let mdl_translator_name = "simport";;
-let mdl_translator_version = "0.9.0";;
-let mdl_interface_version = "1.0.0";;
+let simulink_translator_name = "simport";;
+let simulink_translator_version = "0.9.0";;
+let simulink_interface_version = "1.0.0";;
 
-let simulink_source_file_extension = Path.to_file_extension ".mdl"
-and slx_source_file_extension = Path.to_file_extension ".slx"
-and xml_source_file_extension = Path.to_file_extension ".xml"
+let mdl_source_file_extension = Path.to_file_extension ".mdl"
 and nsp_source_file_extension = Path.to_file_extension ".nsp"
 and scicoslab_source_file_extension = Path.to_file_extension ".sci"
 and matlab_source_file_extension = Path.to_file_extension ".m"
@@ -45,12 +43,15 @@ and scicos_mbd_source_file_extension = Path.to_file_extension ".cose"
 and sime_source_file_extension = Path.to_file_extension ".sime"
 ;;
 
-let mdl_interface_source_file_extension = Path.to_file_extension ".mdli"
-and mdl_interface_marshaled_file_extension = Path.to_file_extension ".mdlio"
+let mdl_implementation_source_file_extension = mdl_source_file_extension
+and slx_implementation_source_file_extension = Path.to_file_extension ".slx"
+and xml_implementation_source_file_extension = Path.to_file_extension ".xml"
 
-and mdl_implementation_source_file_extension = simulink_source_file_extension
-and mdl_implementation_marshaled_file_extension = Path.to_file_extension ".mdlo"
-and mdl_companion_source_file_extension = matlab_source_file_extension
+and simulink_implementation_marshaled_file_extension = Path.to_file_extension ".mdlo"
+and simulink_companion_source_file_extension = matlab_source_file_extension
+
+and simulink_interface_source_file_extension = Path.to_file_extension ".mdli"
+and simulink_interface_marshaled_file_extension = Path.to_file_extension ".mdlio"
 ;;
 
 let sime_translated_file_extension = scicos_mbd_source_file_extension;;
@@ -72,7 +73,7 @@ let source_file_extension_of_sime_target_language = function
 ;;
 
 let source_file_extension_of_target_language = function
-  | Target_mdl lang ->
+  | Target_simulink lang ->
     source_file_extension_of_mdl_target_language lang
   | Target_mtlb lang ->
     source_file_extension_of_mtlb_target_language lang
@@ -81,9 +82,9 @@ let source_file_extension_of_target_language = function
 ;;
 
 let source_file_extension_of_mdl_source_language = function
-  | Simulink -> simulink_source_file_extension
-  | Slx -> slx_source_file_extension
-  | Xml -> xml_source_file_extension
+  | Mdl -> mdl_implementation_source_file_extension
+  | Slx -> slx_implementation_source_file_extension
+  | Xml -> xml_implementation_source_file_extension
 ;;
 
 let source_file_extension_of_mtlb_source_language = function
@@ -95,7 +96,7 @@ let source_file_extension_of_sime_source_language = function
 ;;
 
 let source_file_extension_of_source_language = function
-  | Source_mdl lang ->
+  | Source_simulink lang ->
     source_file_extension_of_mdl_source_language lang
   | Source_mtlb lang ->
     source_file_extension_of_mtlb_source_language lang
@@ -103,8 +104,8 @@ let source_file_extension_of_source_language = function
     source_file_extension_of_sime_source_language lang
 ;;
 
-let mdl_source_language_of_string = function
-  | "simulink" | "Simulink" -> Simulink
+let simulink_source_language_of_string = function
+  | "mdl" | "MDL" | "simulink" | "Simulink" -> Mdl
   | "xml" | "XML" -> Xml
   | "slx" | "SLX" -> Slx
   | _ -> raise Not_found
@@ -121,18 +122,14 @@ let mtlb_source_language_of_string = function
 ;;
 
 let source_language_of_string lang =
-  try Source_mdl (mdl_source_language_of_string lang) with | Not_found ->
-  try Source_sime (sime_source_language_of_string lang) with | Not_found ->
-  Source_mtlb (mtlb_source_language_of_string lang)
-(*
-  | lang ->
-    fatal_error (
-      Printf.sprintf "Unknown source language %S" lang
-    )
-*)
+  try Source_simulink (simulink_source_language_of_string lang) with
+  | Not_found ->
+    try Source_sime (sime_source_language_of_string lang) with
+    | Not_found ->
+      Source_mtlb (mtlb_source_language_of_string lang)
 ;;
 
-let mdl_target_language_of_string = function
+let simulink_target_language_of_string = function
   | "scicoslab" | "Scicoslab" -> ScicosLab
   | "nsp" | "Nsp" -> Nsp
   | "hypermath" | "Hypermath" -> Hypermath
@@ -147,34 +144,16 @@ let sime_target_language_of_string = function
 let mtlb_target_language_of_string = function
   | "octave" | "Octave" -> Octave
   | "matlab" | "Matlab" -> Matlab
-  | lang -> Scicos_host (mdl_target_language_of_string lang)
+  | lang -> Scicos_host (simulink_target_language_of_string lang)
 ;;
 
 let target_language_of_string lang =
-  try Target_mdl (mdl_target_language_of_string lang) with | Not_found ->
+  try Target_simulink (simulink_target_language_of_string lang) with | Not_found ->
   try Target_sime (sime_target_language_of_string lang) with | Not_found ->
   Target_mtlb (mtlb_target_language_of_string lang)
-(*
-  | lang ->
-    fatal_error (
-      Printf.sprintf "Unknown target language %S" lang
-    )
-*)
 ;;
 
-(*
-let language_of_string lang =
-  try Source_language (source_language_of_string lang) with
-  | Not_found ->
-  try Target_language (target_language_of_string lang) with
-  | Not_found ->
-    fatal_error (
-      Printf.sprintf "language %S is unknown" lang
-    )
-;;
-*)
-
-let string_of_mdl_target_language = function
+let string_of_simulink_target_language = function
   | ScicosLab -> "scicoslab"
   | Nsp -> "nsp"
   | Hypermath -> "hypermath"
@@ -183,7 +162,7 @@ let string_of_mdl_target_language = function
 let string_of_mtlb_target_language = function
   | Octave -> "octave"
   | Matlab -> "matlab"
-  | Scicos_host lang -> string_of_mdl_target_language lang
+  | Scicos_host lang -> string_of_simulink_target_language lang
 ;;
 
 let string_of_sime_target_language = function
@@ -191,58 +170,51 @@ let string_of_sime_target_language = function
 ;;
 
 let string_of_target_language = function
-  | Target_mdl lang ->
-    string_of_mdl_target_language lang
+  | Target_simulink lang ->
+    string_of_simulink_target_language lang
   | Target_mtlb lang ->
     string_of_mtlb_target_language lang
   | Target_sime lang ->
     string_of_sime_target_language lang
 ;;
 
-let string_of_mdl_source_language = function
-  | Simulink -> "simulink"
-  | Xml -> "xml"
-  | Slx -> "slx"
-;;
+(* let string_of_simulink_source_language = function *)
+(*   | Mdl -> "mdl" *)
+(*   | Xml -> "xml" *)
+(*   | Slx -> "slx" *)
+(* ;; *)
 
-let string_of_mtlb_source_language = function
-  | Mtlb -> "mtlb"
-;;
+(* let string_of_mtlb_source_language = function *)
+(*   | Mtlb -> "mtlb" *)
+(* ;; *)
 
-let string_of_sime_source_language = function
-  | E_simulink -> "E-simulink"
-;;
+(* let string_of_sime_source_language = function *)
+(*   | E_simulink -> "E-simulink" *)
+(* ;; *)
 
-let string_of_source_language = function
-  | Source_mdl lang ->
-    string_of_mdl_source_language lang
-  | Source_mtlb lang ->
-    string_of_mtlb_source_language lang
-  | Source_sime lang ->
-    string_of_sime_source_language lang
-;;
+(* let string_of_source_language = function *)
+(*   | Source_simulink lang -> *)
+(*     string_of_simulink_source_language lang *)
+(*   | Source_mtlb lang -> *)
+(*     string_of_mtlb_source_language lang *)
+(*   | Source_sime lang -> *)
+(*     string_of_sime_source_language lang *)
+(* ;; *)
 
-let string_of_language = function
-  | Source_language lang ->
-    string_of_source_language lang
-  | Target_language lang ->
-    string_of_target_language lang
-;;
+(* let string_of_language = function *)
+(*   | Source_language lang -> *)
+(*     string_of_source_language lang *)
+(*   | Target_language lang -> *)
+(*     string_of_target_language lang *)
+(* ;; *)
 
-let mdl_pervasives_interface_name = "simport_pervasives";;
-(*let mdl_pervasives_interface_source_file_name =
-  Path.add_extension mdl_pervasives_name mdl_interface_source_file_extension
-;;
-let mdl_pervasives_interface_marshaled_file_name =
-  Path.add_extension mdl_pervasives_name mdl_interface_marshaled_file_extension
-;;
-*)
+let simulink_pervasives_interface_name = "simport_pervasives";;
 
 (** Builtins *)
-let builtin_source_language = Source_mdl Simulink;;
-let builtin_target_language = Target_mdl ScicosLab;;
+let builtin_source_language = Source_simulink Mdl;;
+let builtin_target_language = Target_simulink ScicosLab;;
 
-let builtin_translator = T_mdl;;
+let builtin_translator = T_simulink;;
 
 let builtin_mean_blocks_by_system = 59
 and builtin_mean_block_bindings = 7
@@ -260,9 +232,9 @@ let builtin_font = {
 
 let conf = {
   Mdl_configuration.
-  software_name = mdl_translator_name;
-  software_version = mdl_translator_version;
-  interface_version = mdl_interface_version;
+  software_name = simulink_translator_name;
+  software_version = simulink_translator_version;
+  interface_version = simulink_interface_version;
 
   verbose = false;
   debug = false;
@@ -316,7 +288,7 @@ let get_translator () =
 
 let translator_of_string = function
   | "mdl" | "simulink" | "Simulink"
-  | "xml" | "slx" -> T_mdl
+  | "xml" | "slx" -> T_simulink
   | "mtlb" | "matlab" | "Matlab" -> T_mtlb
   | "sime" | "e-simulink" | "simulink-embedded-expression" -> T_sime
   | trans ->
@@ -326,7 +298,7 @@ let translator_of_string = function
 ;;
 
 let string_of_translator = function
-  | T_mdl -> "mdl"
+  | T_simulink -> "simulink"
   | T_mtlb -> "mtlb"
   | T_sime -> "sime"
 ;;
@@ -347,7 +319,7 @@ let set_translator trans =
 let translator_of_source_file_extension ext =
   match Path.of_file_extension ext with
   | ".mdl" | ".mdli" | ".mdlo"
-  | ".xml" | ".slx" -> Some T_mdl
+  | ".xml" | ".slx" -> Some T_simulink
   | ".mtlb" | ".m" -> Some T_mtlb
   | ".sime" -> Some T_sime
   | _ -> None
@@ -356,7 +328,7 @@ let translator_of_source_file_extension ext =
 let translator_of_target_file_extension ext =
   match Path.of_file_extension ext with
   | ".sci" | ".nsp" | ".hml"
-  | ".mdlo" | ".mdlio" -> Some T_mdl
+  | ".mdlo" | ".mdlio" -> Some T_simulink
   | ".m" | ".oct" -> Some T_mtlb
   | ".cose" -> Some T_sime
   | _ -> None
@@ -423,8 +395,8 @@ let add_interface_name iname =
   conf.interface_names <- iname :: conf.interface_names
 ;;
 
-let add_mdl_pervasives_interface_name () =
-  add_interface_name mdl_pervasives_interface_name
+let add_simulink_pervasives_interface_name () =
+  add_interface_name simulink_pervasives_interface_name
 ;;
 
 let get_init_path () = conf.init_path;;
@@ -611,13 +583,22 @@ let add_sime_translated_file_extension =
 ;;
 *)
 
-let is_mdl_interface_source_file_name fname =
-  Path.check_extension fname mdl_interface_source_file_extension
-and is_mdl_implementation_source_file_name fname =
+let is_mdl_implementation_source_file_name fname =
   Path.check_extension fname mdl_implementation_source_file_extension
+and is_xml_implementation_source_file_name fname =
+  Path.check_extension fname xml_implementation_source_file_extension
+and is_slx_implementation_source_file_name fname =
+  Path.check_extension fname slx_implementation_source_file_extension
 and is_mdl_implementation_source_explicit_file_name efname =
   Path.check_explicit_extension efname mdl_implementation_source_file_extension
-and is_mdl_companion_source_file_name fname =
+and is_xml_implementation_source_explicit_file_name efname =
+  Path.check_explicit_extension efname xml_implementation_source_file_extension
+and is_slx_implementation_source_explicit_file_name efname =
+  Path.check_explicit_extension efname slx_implementation_source_file_extension
+
+and is_simulink_interface_source_file_name fname =
+  Path.check_extension fname simulink_interface_source_file_extension
+and is_simulink_companion_source_file_name fname =
   Path.check_extension fname matlab_source_file_extension
 
 and is_matlab_source_file_name fname =
@@ -634,7 +615,22 @@ and is_sime_source_explicit_file_name efname =
   Path.check_explicit_extension efname sime_source_file_extension
 ;;
 
-let is_mtlb_translator_source_file_name fname =
+let is_simulink_implementation_source_file_name fname =
+  is_mdl_implementation_source_file_name fname ||
+  is_xml_implementation_source_file_name fname ||
+  is_slx_implementation_source_file_name fname
+and is_simulink_implementation_source_explicit_file_name efname =
+  is_mdl_implementation_source_explicit_file_name efname ||
+  is_xml_implementation_source_explicit_file_name efname ||
+  is_slx_implementation_source_explicit_file_name efname
+;;
+
+let is_simulink_translator_source_file_name fname =
+  is_simulink_interface_source_file_name fname ||
+  is_simulink_companion_source_file_name fname ||
+  is_simulink_implementation_source_file_name fname
+
+and is_mtlb_translator_source_file_name fname =
   is_matlab_source_file_name fname ||
   is_mtlb_source_file_name fname
 and is_mtlb_translator_source_explicit_file_name efname =
@@ -642,16 +638,16 @@ and is_mtlb_translator_source_explicit_file_name efname =
   is_mtlb_source_explicit_file_name efname
 ;;
 
-let is_mdl_implementation_marshaled_file_name fname =
-  Path.check_extension fname mdl_implementation_marshaled_file_extension
-and is_mdl_implementation_marshaled_explicit_file_name efname =
+let is_simulink_implementation_marshaled_file_name fname =
+  Path.check_extension fname simulink_implementation_marshaled_file_extension
+and is_simulink_implementation_marshaled_explicit_file_name efname =
   Path.check_explicit_extension
-    efname mdl_implementation_marshaled_file_extension
-and is_mdl_interface_marshaled_file_name fname =
-  Path.check_extension fname mdl_interface_marshaled_file_extension
+    efname simulink_implementation_marshaled_file_extension
+and is_simulink_interface_marshaled_file_name fname =
+  Path.check_extension fname simulink_interface_marshaled_file_extension
 ;;
 
-let is_mdl_implementation_translated_file_name fname =
+let is_simulink_implementation_translated_file_name fname =
   Path.check_extension fname scicoslab_source_file_extension ||
   Path.check_extension fname nsp_source_file_extension ||
   Path.check_extension fname hypermath_source_file_extension
@@ -667,11 +663,11 @@ and is_mtlb_translated_file_name fname =
   Path.check_extension fname matlab_source_file_extension
 ;;
 
-let mdl_implementation_translated_file_name efname =
-  if not (is_mdl_implementation_source_explicit_file_name efname) &&
-    not (is_mdl_implementation_marshaled_explicit_file_name efname) then
+let simulink_implementation_translated_file_name efname =
+  if not (is_simulink_implementation_source_explicit_file_name efname) &&
+    not (is_simulink_implementation_marshaled_explicit_file_name efname) then
     failwith (Printf.sprintf
-      "%s is not a valid MDL implementation file name"
+      "%s is not a valid Simulink implementation file name"
       (Path.of_explicit_file_name efname));
   add_source_file_extension_of_target_language efname
 ;;
@@ -700,12 +696,12 @@ let sime_translated_file_name efname =
   Path.change_explicit_extension efname sime_translated_file_extension
 ;;
 
-let mdl_interface_marshaled_file_name efname =
-  Path.change_explicit_extension efname mdl_interface_marshaled_file_extension
+let simulink_interface_marshaled_file_name efname =
+  Path.change_explicit_extension efname simulink_interface_marshaled_file_extension
 ;;
 
-let mdl_implementation_marshaled_file_name efname =
-  Path.change_explicit_extension efname mdl_implementation_marshaled_file_extension
+let simulink_implementation_marshaled_file_name efname =
+  Path.change_explicit_extension efname simulink_implementation_marshaled_file_extension
 ;;
 
 (* Consistency tests. *)
@@ -713,15 +709,16 @@ let mdl_implementation_marshaled_file_name efname =
 (* Target languages. *)
 
 let default_sime_target_language = E_scicos;;
-let default_mdl_target_language = Nsp;;
+let default_simulink_target_language = Nsp;;
 let default_mtlb_target_language = Scicos_host Nsp;;
 
 let check_sime_target_language tl =
   match tl with
-  | None -> conf.target_language <- Some (Target_sime default_sime_target_language)
+  | None ->
+    conf.target_language <- Some (Target_sime default_sime_target_language)
   | Some target_language ->
     match target_language with
-    | Target_mdl _ | Target_mtlb _ ->
+    | Target_simulink _ | Target_mtlb _ ->
       fatal_error (Printf.sprintf
         "sime target language should be E_scicos, \
          it can not be %s"
@@ -729,25 +726,28 @@ let check_sime_target_language tl =
     | Target_sime E_scicos -> ()
 ;;
 
-let check_mdl_target_language tl =
+let check_simulink_target_language tl =
   match tl with
-  | None -> conf.target_language <- Some (Target_mdl default_mdl_target_language)
+  | None ->
+    conf.target_language <-
+      Some (Target_simulink default_simulink_target_language)
   | Some target_language ->
     match target_language with
-    | Target_mdl _ -> ()
+    | Target_simulink _ -> ()
     | Target_mtlb (Scicos_host (ScicosLab | Nsp | Hypermath)) -> ()
     | Target_mtlb (Octave | Matlab) | Target_sime _ ->
       fatal_error (Printf.sprintf
-        "mdl target language can not be %s"
+        "simulink target language can not be %s"
         (string_of_target_language target_language))
 ;;
 
 let rec check_mtlb_target_language tl =
   match tl with
-  | None -> conf.target_language <- Some (Target_mtlb default_mtlb_target_language)
+  | None ->
+    conf.target_language <- Some (Target_mtlb default_mtlb_target_language)
   | Some target_language ->
     match target_language with
-    | Target_mdl lang ->
+    | Target_simulink lang ->
       check_mtlb_target_language (Some (Target_mtlb (Scicos_host lang)))
     | Target_sime _ ->
       fatal_error (Printf.sprintf
@@ -772,27 +772,27 @@ let check_sime_src_tgt_files sf tf =
     )
 ;;
 
-let check_mdl_src_tgt_files (sf : Path.file_name) (tf : Path.file_name) =
-  if is_mdl_interface_source_file_name sf then
-    if not (is_mdl_interface_marshaled_file_name tf) then
+let check_simulink_src_tgt_files (sf : Path.file_name) (tf : Path.file_name) =
+  if is_simulink_interface_source_file_name sf then
+    if not (is_simulink_interface_marshaled_file_name tf) then
       fatal_error (Printf.sprintf
         "mdl compiled interface file should have extension %s"
-        (Path.string_of_extension mdl_interface_marshaled_file_extension)
+        (Path.string_of_extension simulink_interface_marshaled_file_extension)
       )
     else () else
-  if is_mdl_implementation_source_file_name sf ||
-    is_mdl_implementation_marshaled_file_name sf ||
-    is_mdl_companion_source_file_name sf then
-    if not (is_mdl_implementation_translated_file_name tf) then
+  if is_simulink_implementation_source_file_name sf ||
+    is_simulink_implementation_marshaled_file_name sf ||
+    is_simulink_companion_source_file_name sf then
+    if not (is_simulink_implementation_translated_file_name tf) then
       fatal_error (Printf.sprintf
-        "%s is not a valid mdl compiled implementation file name;\
+        "%s is not a valid simulink compiled implementation file name;\
         \n it should have extension %s"
         tf
-        (Path.string_of_extension mdl_implementation_marshaled_file_extension)
+        (Path.string_of_extension simulink_implementation_marshaled_file_extension)
       ) else () else
   fatal_error (Printf.sprintf
     "%s is not a valid simport source file; its extension should be one of %s"
-    sf ".mdl, .mdli, .mdlo, or .m"
+    sf ".mdl, .mdli, .mdlo, .xml, .slx or .m"
   )
 ;;
 
@@ -810,7 +810,7 @@ let check_mtlb_src_tgt_files sf tf =
     sf ".mtlb, or .m")
 ;;
 
-let fill_mdl_src_tgt_files _sf _tf = ()
+let fill_simulink_src_tgt_files _sf _tf = ()
 ;;
 
 let fill_mtlb_src_tgt_files _sf _tf = ()
@@ -865,7 +865,7 @@ let check_and_fill_translator tr =
 
 let init_and_check () =
 
-  add_mdl_pervasives_interface_name ();
+  add_simulink_pervasives_interface_name ();
 
   check_and_fill_translator conf.translator;
 
@@ -874,10 +874,10 @@ let init_and_check () =
   and sf = conf.source_file
   and tf = conf.target_file in
   match tr with
-  | T_mdl ->
-    check_mdl_target_language conf.target_language;
-    fill_mdl_src_tgt_files sf tf;
-    check_mdl_src_tgt_files (get_source_file ()) (get_target_file ())
+  | T_simulink ->
+    check_simulink_target_language conf.target_language;
+    fill_simulink_src_tgt_files sf tf;
+    check_simulink_src_tgt_files (get_source_file ()) (get_target_file ())
   | T_mtlb ->
     check_mtlb_target_language conf.target_language;
     fill_mtlb_src_tgt_files sf tf;

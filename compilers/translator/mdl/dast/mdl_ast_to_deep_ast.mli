@@ -36,7 +36,8 @@ val default_deep_block_parameter_defaults :
   Mdl_block_types.block_type -> Mdl_deep_ast.deep_block_parameter_defaults
 ;;
 
-val mdl_file_to_deep_ast : Mdl_ast.mdl_file -> Mdl_deep_ast.deep_mdl_file
+val simulink_file_to_deep_ast :
+  Mdl_ast.simulink_file -> Mdl_deep_ast.deep_simulink_file
 ;;
 
 (*
