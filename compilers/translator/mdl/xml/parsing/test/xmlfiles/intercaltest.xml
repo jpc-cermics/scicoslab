@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <a>Re du texte
+    <aa>Du texte et encore du text &amp; &gt;
+    </aa>
+    <ab>
+      je veux voir comment &apos;l'intercal<aba>g&gt; son order</aba><abb>les balises sont bien nommées pour les reconna&quot;tre</abb>
+    </ab>
+    <ac>
+      <aca>
+        <acaa>&lt;&gt;
+        </acaa>
+      </aca>
+    </ac>
+  </a>
+</root>
