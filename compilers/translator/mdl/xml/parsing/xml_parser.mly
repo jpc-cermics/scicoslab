@@ -164,7 +164,6 @@ let make_element_content char_data_intercal_child_intercal =
 %token Question
 %token Star
 %token Plus
-%token Slash
 %token Eq
 %token Comma
 %token Bar

@@ -934,9 +934,6 @@ and element = parse
   | space_opt '+' space_opt
     { update_newlines lexbuf;
       Plus }
-  | space_opt '/'
-    { update_newlines lexbuf;
-      Slash }
 
   | space_opt ")?" space_opt
     { update_newlines lexbuf;

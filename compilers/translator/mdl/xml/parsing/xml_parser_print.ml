@@ -17,7 +17,6 @@ let print_token ppf = function
   | Xml_parser.Question -> Format.fprintf ppf "%s" "Question"
   | Xml_parser.Star -> Format.fprintf ppf "%s" "Star"
   | Xml_parser.Plus -> Format.fprintf ppf "%s" "Plus"
-  | Xml_parser.Slash -> Format.fprintf ppf "%s" "Slash"
   | Xml_parser.Eq -> Format.fprintf ppf "%s" "Eq"
   | Xml_parser.Comma -> Format.fprintf ppf "%s" "Comma"
   | Xml_parser.Bar -> Format.fprintf ppf "%s" "Bar"

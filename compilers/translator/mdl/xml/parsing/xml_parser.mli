@@ -12,7 +12,6 @@ type token =
   | Question
   | Star
   | Plus
-  | Slash
   | Eq
   | Comma
   | Bar
