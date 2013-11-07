@@ -40,7 +40,7 @@ ocamlc.opt -o xml_lex $FLAGS\
   lib_print.cmo path.cmo ulist1_print.cmo configuration.cmo arguments.cmo\
   intercal.cmo intercal_print.cmo xml_basics_ast.cmo xml_basics_ast_print.cmo xml_ast_print.cmo\
   xml_lexer_types_print.cmo xml_lexer.cmo xml_to_tokens.cmo\
-  xml_parser.cmo \
+  xml_parser_error.cmo xml_parser.cmo \
   xml_parser_print.cmo test/main_gen.cmo test/main.cmo &&
 
 set +x || {

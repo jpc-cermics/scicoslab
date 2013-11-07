@@ -902,9 +902,6 @@ and prolog = parse
 and element = parse
   | '<'
     { in_markup lexbuf }
-  | '>' space_opt '<'
-    { update_newlines lexbuf;
-      in_markup lexbuf }
   | '>'
     { in_char_data_or_references (None, []) lexbuf }
   | '>' space_opt eof
