@@ -665,7 +665,7 @@ and prolog = parse
   | space "SYSTEM" space (system_literal as sl) space_opt
     { update_newlines lexbuf;
       ExternalIDSystem sl}
-  | space "PUBLIC" space (pubid_literal as pl) (system_literal as sl) space_opt
+  | space "PUBLIC" space (pubid_literal as pl) space (system_literal as sl) space_opt
     { update_newlines lexbuf;
       ExternalIDPublic (pl, sl)}
 
