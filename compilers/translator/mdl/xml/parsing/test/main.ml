@@ -46,6 +46,25 @@ let treat_lex_file lex ppf fname =
   lex ppf lexbuf
 ;;
 
+let treat_full_lex_file ppf fname =
+  let ic = Path.open_in fname in
+  let lexbuf = Lexing.from_channel ic in
+  let start_token = Xml_lexer.start lexbuf in
+  Format.eprintf "start token: %a@."
+    Xml_lexer_types_print.print_start_document start_token;
+
+  Path.close_in ic;
+  let ic = Path.open_in fname in
+  let lexbuf = Lexing.from_channel ic in
+
+  match start_token with
+  | Xml_lexer_types.Start_prolog ->
+    lex_prolog ppf lexbuf;
+    lex_element ppf lexbuf
+  | Xml_lexer_types.Start_element ->
+    lex_element ppf lexbuf
+;;
+
 let do_lex treat_lex_file =
   Main_gen.do_phase "lex" treat_lex_file
 ;;
@@ -55,6 +74,7 @@ let main_lex do_lex ppf = Arguments.main do_lex ppf;;
 let main_start_lex = main_lex (do_lex (treat_lex_file lex_start));;
 let main_prolog_lex = main_lex (do_lex (treat_lex_file lex_prolog));;
 let main_element_lex = main_lex (do_lex (treat_lex_file lex_element));;
+let main_full_lex = main_lex (do_lex (treat_full_lex_file));;
 
 let parse_prolog lexbuf = Xml_parser.prolog Xml_lexer.prolog lexbuf;;
 let parse_element_after_prolog lexbuf = Xml_parser.element_after_prolog Xml_lexer.element lexbuf;;
@@ -99,7 +119,24 @@ let do_parse = Main_gen.do_phase "parse" treat_parse_file;;
 
 let main_parse ppf = Arguments.main do_parse ppf;;
 
-main_parse Format.std_formatter;;
+let main =
+  let assoc_list = [
+    "element_lex", main_element_lex;
+    "full_lex", main_full_lex;
+    "parse", main_parse;
+    "prolog_lex", main_prolog_lex;
+    "start_lex", main_start_lex;
+  ] in
+  try
+    List.assoc (Filename.basename Sys.argv.(0)) assoc_list
+  with
+  | Not_found ->
+    let message =  "use the virtual link file:" ^
+      List.fold_left (fun x (y, _) -> x ^ " " ^ y) "" assoc_list in
+    failwith message
+;;
+
+main Format.std_formatter;;
 
 (*
  Local Variables:
