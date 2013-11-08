@@ -23,7 +23,8 @@ let read_simulink_implementation_marshaled_file,
 let compile_simulink_interface efname =
   let intf =
     Mdl_interface_to_explicit_ast.load_simulink_interface_source_file efname in
-  let dst_efname = Configuration.simulink_interface_marshaled_file_name efname in
+  let dst_efname =
+    Configuration.simulink_interface_marshaled_file_name efname in
   Mdl_interface_to_explicit_ast.write_simulink_interface_marshaled_file
     dst_efname intf
 ;;
