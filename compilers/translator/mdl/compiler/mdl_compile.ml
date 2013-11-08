@@ -44,10 +44,39 @@ let translate_simulink_implementation_marshaled_file src_efname =
   write_translated_source_file dst_efname code
 ;;
 
-let compile_mdl_implementation src_efname =
-  (* FIXME: Xml and Slx compilation required  *)
-  (* let _ast = failwith "NOT IMPLEMENTED" in *)
-  let code = Mdl_to_code.read_mdl_file src_efname in
+let not_implemented s =
+  failwith (Format.sprintf "Mdl_compile.%s not implemented" s)
+;;
+
+let read_mdl_ast src_efname =
+  Mdl_to_ast.read_mdl_file src_efname
+;;
+
+let read_xml_ast _src_efname =
+  not_implemented "read_xml_ast"
+;;
+
+let read_slx_ast _src_efname =
+  not_implemented "read_slx_ast"
+;;
+
+let read_simulink_ast src_efname =
+  if
+    Configuration.is_mdl_implementation_source_explicit_file_name src_efname
+  then read_mdl_ast src_efname
+  else if
+      Configuration.is_xml_implementation_source_explicit_file_name src_efname
+  then read_xml_ast src_efname
+  else if
+      Configuration.is_slx_implementation_source_explicit_file_name src_efname
+  then read_slx_ast src_efname
+  else
+    assert false
+;;
+
+let compile_simulink_implementation src_efname =
+  let ast = read_simulink_ast src_efname in
+  let code = Mdl_to_code.treat_simulink_ast ast in
   let dst_efname =
     Configuration.simulink_implementation_marshaled_file_name src_efname in
   write_simulink_implementation_marshaled_file dst_efname code;
@@ -85,10 +114,11 @@ let translate_sime_source_file src_efname =
 
 let compile src_fname =
   let src_efname = Path.find src_fname in
+
   if Configuration.is_simulink_interface_source_file_name src_fname
     then compile_simulink_interface src_efname else
-  if Configuration.is_mdl_implementation_source_file_name src_fname
-    then compile_mdl_implementation src_efname else
+  if Configuration.is_simulink_implementation_source_file_name src_fname
+    then compile_simulink_implementation src_efname else
   if Configuration.is_simulink_implementation_marshaled_file_name src_fname
     then translate_simulink_implementation_marshaled_file src_efname else
 

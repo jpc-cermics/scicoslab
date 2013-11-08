@@ -105,6 +105,12 @@ val is_simulink_interface_source_file_name : Path.file_name -> bool;;
 val is_mdl_implementation_source_file_name : Path.file_name -> bool;;
 val is_xml_implementation_source_file_name : Path.file_name -> bool;;
 val is_slx_implementation_source_file_name : Path.file_name -> bool;;
+val is_mdl_implementation_source_explicit_file_name :
+  Path.explicit_file_name -> bool;;
+val is_xml_implementation_source_explicit_file_name :
+  Path.explicit_file_name -> bool;;
+val is_slx_implementation_source_explicit_file_name :
+  Path.explicit_file_name -> bool;;
 val is_simulink_implementation_source_file_name : Path.file_name -> bool;;
 val is_simulink_companion_source_file_name : Path.file_name -> bool;;
 val is_matlab_source_file_name : Path.file_name -> bool;;

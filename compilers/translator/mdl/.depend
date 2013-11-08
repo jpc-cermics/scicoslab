@@ -1099,13 +1099,13 @@
     ./translation/genr_block.cmx
 ./compiler/mdl_compile.cmi : ./basics/path.cmi
 ./compiler/mdl_compile.cmo : ./basics/umarshal.cmi ./configuration/say.cmi \
-    ./basics/path.cmi ./translation/mdl_to_code.cmi \
+    ./basics/path.cmi ./translation/mdl_to_code.cmi ./parsing/mdl_to_ast.cmi \
     ./inheritance/mdl_interface_to_explicit_ast.cmi \
     ./embedded/mbd_to_target.cmi ./matlab/translating/m_to_target.cmi \
     ./configuration/configuration.cmi ./translation/code_to_target.cmi \
     ./compiler/mdl_compile.cmi
 ./compiler/mdl_compile.cmx : ./basics/umarshal.cmx ./configuration/say.cmx \
-    ./basics/path.cmx ./translation/mdl_to_code.cmx \
+    ./basics/path.cmx ./translation/mdl_to_code.cmx ./parsing/mdl_to_ast.cmx \
     ./inheritance/mdl_interface_to_explicit_ast.cmx \
     ./embedded/mbd_to_target.cmx ./matlab/translating/m_to_target.cmx \
     ./configuration/configuration.cmx ./translation/code_to_target.cmx \
