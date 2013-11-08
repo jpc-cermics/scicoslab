@@ -1,9 +1,0 @@
-- HalfCarSuspensionModel02.mdl translation fails: the MDL file has Lookup blocs
-without Table field, when our Lookup block translator needs one.
-- lab.mdl has the same problem.
-
-- SysUpr.mdl: identifier InitialOutput not found in MDL file.
-  Solved: the name of the parameter for TransportDelay is InitialInput
-  However:
-- In SysUpr.mdl: one TransportDelay block has not the InitialInput field nor
-  the DelayTime field.

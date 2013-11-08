@@ -1,4 +1,0 @@
-(* [1] *)
-document	   ::=   	prolog element Misc*
-
-(*There is exactly one element, called the root, or document element,*)

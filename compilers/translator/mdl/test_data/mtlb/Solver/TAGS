@@ -1,89 +1,0 @@
-
-Arrow.m,55
-function   Fx = Arrow(pblk,f,x,options); Arrow13,263
-
-Atyfun.m,0
-
-AXfun.m,0
-
-blkcholfun.m,0
-
-blkeig.m,0
-
-blktrace.m,0
-
-checkdense.m,0
-
-checkdeprows.m,0
-
-detect_diag.m,0
-
-detect_diagold.m,0
-
-HKMcorr.m,0
-
-HKMdirfun.m,0
-
-HKMpred.m,0
-
-HKMprednew.m,0
-
-HKMrhsfun.m,0
-
-infeaspt.m,0
-
-NTcorr.m,0
-
-NTdirfun.m,0
-
-NTpred.m,0
-
-NTrhsfun.m,0
-
-NTscaling.m,0
-
-nzlist.m,0
-
-ops.m,0
-
-Prod2.m,0
-
-Prod3.m,0
-
-qops.m,0
-
-qprod.m,0
-
-read_sdpa.m,0
-
-read_sedumi.m,0
-
-scaling.m,0
-
-schurmat_lblk.m,0
-
-schurmat_qblk.m,0
-
-schurmat_sblk.m,0
-
-schursysolve.m,0
-
-skron.m,0
-
-smat.m,0
-
-sortA.m,0
-
-sqlparameters.m,0
-
-sqlpdemo.m,0
-
-sqlp.m,0
-
-steplength.m,0
-
-svec.m,0
-
-unperm.m,0
-
-validate.m,0
