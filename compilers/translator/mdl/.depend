@@ -333,6 +333,7 @@
 ./xml/parsing/xml_parser_error.cmi : ./xml/parsing/xml_basics_ast.cmi
 ./xml/parsing/xml_parser.cmi : ./xml/parsing/xml_lexer_types.cmi \
     ./xml/parsing/xml_basics_ast.cmi ./xml/parsing/xml_ast.cmi
+./xml/parsing/xml_to_ast.cmi : ./basics/path.cmi ./parsing/mdl_ast.cmi
 ./xml/parsing/xml_parser_error.cmo : ./xml/parsing/xml_basics_ast.cmi \
     ./xml/parsing/xml_parser_error.cmi
 ./xml/parsing/xml_parser_error.cmx : ./xml/parsing/xml_basics_ast.cmx \
@@ -351,6 +352,14 @@
     ./xml/parsing/xml_lexer_types.cmi ./xml/parsing/xml_basics_ast.cmx \
     ./xml/parsing/xml_ast.cmi ./xml/parsing/intercal.cmx \
     ./xml/parsing/xml_parser.cmi
+./xml/parsing/xml_to_ast.cmo : ./xml/parsing/xml_parser.cmi \
+    ./xml/parsing/xml_lexer_types_print.cmo ./xml/parsing/xml_lexer_types.cmi \
+    ./xml/parsing/xml_lexer.cmo ./xml/parsing/xml_ast_print.cmo \
+    ./xml/parsing/xml_ast.cmi ./basics/path.cmi ./xml/parsing/xml_to_ast.cmi
+./xml/parsing/xml_to_ast.cmx : ./xml/parsing/xml_parser.cmx \
+    ./xml/parsing/xml_lexer_types_print.cmx ./xml/parsing/xml_lexer_types.cmi \
+    ./xml/parsing/xml_lexer.cmx ./xml/parsing/xml_ast_print.cmx \
+    ./xml/parsing/xml_ast.cmi ./basics/path.cmx ./xml/parsing/xml_to_ast.cmi
 ./dast/mdl_deep_ast.cmi : ./basics/path.cmi ./parsing/mdl_block_types.cmi \
     ./basics/mdl_basics.cmi ./parsing/mdl_ast.cmi ./basics/ident.cmi \
     ./basics/hash_table.cmi ./basics/binding.cmi
@@ -1098,14 +1107,16 @@
     ./translation/genr_utils.cmx ./genr_block/genr_utilities.cmx \
     ./translation/genr_block.cmx
 ./compiler/mdl_compile.cmi : ./basics/path.cmi
-./compiler/mdl_compile.cmo : ./basics/umarshal.cmi ./configuration/say.cmi \
-    ./basics/path.cmi ./translation/mdl_to_code.cmi ./parsing/mdl_to_ast.cmi \
+./compiler/mdl_compile.cmo : ./xml/parsing/xml_to_ast.cmi \
+    ./basics/umarshal.cmi ./configuration/say.cmi ./basics/path.cmi \
+    ./translation/mdl_to_code.cmi ./parsing/mdl_to_ast.cmi \
     ./inheritance/mdl_interface_to_explicit_ast.cmi \
     ./embedded/mbd_to_target.cmi ./matlab/translating/m_to_target.cmi \
     ./configuration/configuration.cmi ./translation/code_to_target.cmi \
     ./compiler/mdl_compile.cmi
-./compiler/mdl_compile.cmx : ./basics/umarshal.cmx ./configuration/say.cmx \
-    ./basics/path.cmx ./translation/mdl_to_code.cmx ./parsing/mdl_to_ast.cmx \
+./compiler/mdl_compile.cmx : ./xml/parsing/xml_to_ast.cmx \
+    ./basics/umarshal.cmx ./configuration/say.cmx ./basics/path.cmx \
+    ./translation/mdl_to_code.cmx ./parsing/mdl_to_ast.cmx \
     ./inheritance/mdl_interface_to_explicit_ast.cmx \
     ./embedded/mbd_to_target.cmx ./matlab/translating/m_to_target.cmx \
     ./configuration/configuration.cmx ./translation/code_to_target.cmx \

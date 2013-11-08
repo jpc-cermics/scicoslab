@@ -52,8 +52,8 @@ let read_mdl_ast src_efname =
   Mdl_to_ast.read_mdl_file src_efname
 ;;
 
-let read_xml_ast _src_efname =
-  not_implemented "read_xml_ast"
+let read_xml_ast src_efname =
+  Xml_to_ast.read_xml_file src_efname
 ;;
 
 let read_slx_ast _src_efname =
