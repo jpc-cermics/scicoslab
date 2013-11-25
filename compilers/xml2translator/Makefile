@@ -59,16 +59,18 @@ byt: $(CAML_FILES) exebyt $(XML2MODELICA_LIBRARY_OBJS)
 bin: $(CAML_FILES) $(BIN_OBJS) $(EXE).bin exebin $(XML2MODELICA_LIBRARY_OBJS)
 
 exebyt: $(EXE).byt
-	$(CPC) $(EXE).byt $(EXE)
+	@$(CPC) $(EXE).byt $(EXE)
 
 exebin: $(EXE).bin
 	$(CPC) $(EXE).bin $(EXE)
 
 $(EXE).byt: $(LINK_BYT_OBJS)
-	$(CAML_BYT) -o $(EXE).byt $(LINK_BYT_OBJS)
+	@echo "Linking $(EXE).byt" && \
+	$(CAML_BYT_LIBR) -o $(EXE).byt $(LINK_BYT_OBJS)
 
 $(EXE).bin: $(LINK_BIN_OBJS)
-	$(CAML_BIN) -o $(EXE).bin $(LINK_BIN_OBJS)
+	@echo "Linking $(EXE).bin" && \
+	$(CAML_BIN_LIBR) -o $(EXE).bin $(LINK_BIN_OBJS)
 
 test:
 	@if test -d test_data; then \
