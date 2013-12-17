@@ -15,6 +15,7 @@ c
       parameter (nops=32)
       character*40 strg
       character*40 form
+      character tmpbuf * (bsiz)
       double precision x,xx
       integer op,ix(2),fptr
       equivalence (x,ix(1))
@@ -45,9 +46,9 @@ c
 c     mode debug
 
       if (ddt .eq. 4) then
-         write(buf(1:8),'(2i4)') pt,rstk(pt)
-         call basout(io,wte,' tradsl pt:'//buf(1:4)//' rstk(pt):'
-     &        //buf(5:8))
+         write(tmpbuf(1:8),'(2i4)') pt,rstk(pt)
+         call basout(io,wte,' tradsl pt:'//tmpbuf(1:4)//' rstk(pt):'
+     &        //tmpbuf(5:8))
       endif
 c
 c
@@ -145,13 +146,12 @@ c     nouvelle 'operation'
       endif
       op=istk(lc)
 c     
-c     if(ddt.lt.-1) write(6,'(i7)') op
       if(ddt.lt.-1) then
-        write(buf(1:7),'(i7)') op
-        call basout(io,wte,buf(1:7))
+        write(tmpbuf(1:7),'(i7)') op
+        call basout(io,wte,tmpbuf(1:7))
       endif
       goto(20,25,40,42,30,41,45,50,50,60,
-     &     120,90,90,90,90,100,12,101,102,90,
+     &     120,90,90,90,90,100,90,101,102,90,
      &     103,104,105,106,107,108,110,90,115,116,
      &     117) ,op
 c     
@@ -452,10 +452,10 @@ c
 c     for
 c     
  45   continue
-c     if(ddt.lt.-1) write(6,'(a10,5i5)') 'for',pt,lcf,ilr,lr,l-lr
-      if(ddt.lt.-1) then
-        write(buf,'(a10,5i5)') 'for',pt,lcf,ilr,lr,l-lr
-        call basout(io,wte,buf(1:35))
+      if(ddt.le.-1) then
+c       write(6,'(a10,5i5)') 'for',pt,lcf,ilr,lr,l-lr
+        write(tmpbuf,'(a10,5i5)') 'for',pt,lcf,ilr,lr,l-lr
+        call basout(io,wte,tmpbuf)
       endif
       il=iadr(lr)
 c     on preserve les pointeurs de la liste courante
@@ -571,10 +571,10 @@ c     on complete la liste "courante"
       lr=l
       ilr=ilr+1
       pt=pt-1
-c     if(ddt.lt.-1) write(6,'(a10,5i5)') 'fin for',pt,lcf,ilr,lr,l-lr
-      if(ddt.lt.-1) then
-        write(buf,'(a10,5i5)') 'fin for',pt,lcf,ilr,lr,l-lr
-        call basout(io,wte,buf(1:35))
+      if(ddt.le.-1) then
+c       write(6,'(a10,5i5)') 'fin for',pt,lcf,ilr,lr,l-lr
+        write(tmpbuf,'(a10,5i5)') 'fin for',pt,lcf,ilr,lr,l-lr
+        call basout(io,wte,tmpbuf)
       endif
       goto 10
 c
@@ -583,10 +583,10 @@ c     if - while
       if(istk(lc+1).lt.0) goto 60
 c     ce qui suit (jusqu'a l'etiquette 60 correspond a la traduction 
 c     des if/while de  la version 3 et assure la compatibilite
-c     if(ddt.lt.-1) write(6,'(a10,5i5)') 'if',pt,lcf,ilr,lr,l-lr
-      if(ddt.lt.-1) then
-        write(buf,'(a10,5i5)') 'if',pt,lcf,ilr,lr,l-lr
-        call basout(io,wte,buf(1:35))
+      if(ddt.le.-1) then
+c       write(6,'(a10,5i5)') 'if',pt,lcf,ilr,lr,l-lr
+        write(tmpbuf,'(a10,5i5)') 'if',pt,lcf,ilr,lr,l-lr
+        call basout(io,wte,tmpbuf)
       endif
       il=iadr(lr)
 c     on preserve les pointeurs de la liste courante
@@ -731,10 +731,10 @@ c     on complete la liste  "if" ou "while"
       lr=l
 c     code du else
 c     ---- on preserve les pointeurs  de la liste "if" ou "while"
-c     if(ddt.lt.-1) write(6,'(a10,5i5)') 'else',pt,lcf,ilr,lr,l-lr
-      if(ddt.lt.-1) then
-        write(buf,'(a10,5i5)') 'else',pt,lcf,ilr,lr,l-lr
-        call basout(io,wte,buf(1:35))
+      if(ddt.le.-1) then
+c       write(6,'(a10,5i5)') 'else',pt,lcf,ilr,lr,l-lr
+        write(tmpbuf,'(a10,5i5)') 'else',pt,lcf,ilr,lr,l-lr
+        call basout(io,wte,tmpbuf)
       endif
       rstk(pt)=9
       ids(1,pt)=ilr
@@ -762,10 +762,10 @@ c     on complete la liste "if" ou "while"
       istk(ilr)=istk(ilr-1)+l-lr
       lr=l
       ilr=ilr+1
-c     if(ddt.lt.-1) write(6,'(a10,5i5)') 'fin else',pt,lcf,ilr,lr,l-lr
-      if(ddt.lt.-1) then
-        write(buf,'(a10,5i5)') 'fin else',pt,lcf,ilr,lr,l-lr
-        call basout(io,wte,buf(1:35))
+      if(ddt.le.-1) then
+c       write(6,'(a10,5i5)') 'fin else',pt,lcf,ilr,lr,l-lr
+        write(tmpbuf,'(a10,5i5)') 'fin else',pt,lcf,ilr,lr,l-lr
+        call basout(io,wte,tmpbuf)
       endif
 c     on recharge les pointeurs de la liste courante
       ilr=ids(1,pt)
@@ -776,19 +776,19 @@ c     on complete la liste "courante"
       lr=l
       ilr=ilr+1
       pt=pt-1
-c     if(ddt.lt.-1) write(6,'(a10,5i5)') 'fin if',pt,lcf,ilr,lr,l-lr
-      if(ddt.lt.-1) then
-        write(buf,'(a10,5i5)') 'fin if',pt,lcf,ilr,lr,l-lr
-        call basout(io,wte,buf(1:35))
+      if(ddt.le.-1) then
+c       write(6,'(a10,5i5)') 'fin if',pt,lcf,ilr,lr,l-lr
+        write(tmpbuf,'(a10,5i5)') 'fin if',pt,lcf,ilr,lr,l-lr
+        call basout(io,wte,tmpbuf)
       endif
       goto 10
 c
 c     select - case
  60   continue
-c     if(ddt.lt.-1) write(6,'(a10,5i5)') 'sel',pt,lcf,ilr,lr,l-lr
-      if(ddt.lt.-1) then
-        write(buf,'(a10,5i5)') 'sel',pt,lcf,ilr,lr,l-lr
-        call basout(io,wte,buf(1:35))
+      if(ddt.le.-1) then
+c       write(6,'(a10,5i5)') 'sel',pt,lcf,ilr,lr,l-lr
+        write(tmpbuf,'(a10,5i5)') 'sel',pt,lcf,ilr,lr,l-lr
+        call basout(io,wte,tmpbuf)
       endif
       il=iadr(lr)
 c     on preserve les pointeurs de la liste courante
@@ -884,10 +884,10 @@ c
 c
  62   continue
 c
-c     if(ddt.lt.-1) write(6,'(a10,5i5)') 'case',pt,lcf,ilr,lr,l-lr
-      if(ddt.lt.-1) then
-        write(buf,'(a10,5i5)') 'case',pt,lcf,ilr,lr,l-lr
-        call basout(io,wte,buf(1:35))
+      if(ddt.le.-1) then
+c       write(6,'(a10,5i5)') 'case',pt,lcf,ilr,lr,l-lr
+        write(tmpbuf,'(a10,5i5)') 'case',pt,lcf,ilr,lr,l-lr
+        call basout(io,wte,tmpbuf)
       endif
       icase=icase-1
       istk(ilr+1)=icase
@@ -949,19 +949,19 @@ c     on complete la liste  "select case"
       istk(ilr)=istk(ilr-1)+l-lr
       lr=l
       ilr=ilr+1
-c     if(ddt.lt.-1) write(6,'(a10,5i5)') 'fin case',pt,lcf,ilr,lr,l-lr
-      if(ddt.lt.-1) then
-        write(buf,'(a10,5i5)') 'fin case',pt,lcf,ilr,lr,l-lr
-        call basout(io,wte,buf(1:35))
+      if(ddt.le.-1) then
+c       write(6,'(a10,5i5)') 'fin case',pt,lcf,ilr,lr,l-lr
+        write(tmpbuf,'(a10,5i5)') 'fin case',pt,lcf,ilr,lr,l-lr
+        call basout(io,wte,tmpbuf)
       endif
 c
       if(icase.gt.1) goto 62
       lc=lc+1
 c     code du else
-c     if(ddt.lt.-1) write(6,'(a10,5i5)') 'else',pt,lcf,ilr,lr,l-lr
-      if(ddt.lt.-1) then
-        write(buf,'(a10,5i5)') 'else',pt,lcf,ilr,lr,l-lr
-        call basout(io,wte,buf(1:35))
+      if(ddt.le.-1) then
+c       write(6,'(a10,5i5)') 'else',pt,lcf,ilr,lr,l-lr
+        write(tmpbuf,'(a10,5i5)') 'else',pt,lcf,ilr,lr,l-lr
+        call basout(io,wte,tmpbuf)
       endif
 c     ---- on preserve les pointeurs  de la liste  "select case"
       rstk(pt)=14
@@ -991,10 +991,10 @@ c     on complete la liste  "select case"
       istk(ilr)=istk(ilr-1)+l-lr
       lr=l
       ilr=ilr+1
-c     if(ddt.lt.-1) write(6,'(a10,5i5)') 'fin else',pt,lcf,ilr,lr,l-lr
-      if(ddt.lt.-1) then
-        write(buf,'(a10,5i5)') 'fin else',pt,lcf,ilr,lr,l-lr
-        call basout(io,wte,buf(1:35))
+      if(ddt.le.-1) then
+c       write(6,'(a10,5i5)') 'fin else',pt,lcf,ilr,lr,l-lr
+        write(tmpbuf,'(a10,5i5)') 'fin else',pt,lcf,ilr,lr,l-lr
+        call basout(io,wte,tmpbuf)
       endif
 c     on recharge les pointeurs de la liste courante
       ilr=ids(1,pt)
@@ -1005,15 +1005,15 @@ c     on complete la liste "courante"
       lr=l
       ilr=ilr+1
       pt=pt-1
-c     if(ddt.lt.-1) write(6,'(a10,5i5)') 'fin sel',pt,lcf,ilr,lr,l-lr
-      if(ddt.lt.-1) then
-        write(buf,'(a10,5i5)') 'fin sel',pt,lcf,ilr,lr,l-lr
-        call basout(io,wte,buf(1:35))
+      if(ddt.le.-1) then
+c       write(6,'(a10,5i5)') 'fin sel',pt,lcf,ilr,lr,l-lr
+        write(tmpbuf,'(a10,5i5)') 'fin sel',pt,lcf,ilr,lr,l-lr
+        call basout(io,wte,tmpbuf)
       endif
       goto 10
 c   
  80   continue
-      fptr=op+istk(lc+3)
+      fptr=op +istk(lc+3)
       call funtab(id,fptr,2)
 
       il=iadr(lr)
@@ -1376,10 +1376,10 @@ c
 c
  120   continue
 c     try/catch
-c     if(ddt.lt.-1) write(6,'(a10,5i5)') 'try',pt,lcf,ilr,lr,l-lr
-      if(ddt.lt.-1) then
-        write(buf,'(a10,5i5)') 'try',pt,lcf,ilr,lr,l-lr
-        call basout(io,wte,buf(1:35))
+      if(ddt.le.-1) then
+c       write(6,'(a10,5i5)') 'try',pt,lcf,ilr,lr,l-lr
+        write(tmpbuf,'(a10,5i5)') 'try',pt,lcf,ilr,lr,l-lr
+        call basout(io,wte,tmpbuf)
       endif
       il=iadr(lr)
 c     on preserve les pointeurs de la liste courante
@@ -1493,10 +1493,10 @@ c     add info on "catch instruction" into  "try catch" list
       ilr=ilr+1
       lr=l
       pt=pt-1
-c     if(ddt.lt.-1) write(6,'(a10,5i5)') 'catch end',pt,lcf,ilr,lr,l-lr
-      if(ddt.lt.-1) then
-        write(buf,'(a10,5i5)') 'catch end',pt,lcf,ilr,lr,l-lr
-        call basout(io,wte,buf(1:35))
+      if(ddt.le.-1) then
+c       write(6,'(a10,5i5)') 'catch end',pt,lcf,ilr,lr,l-lr
+        write(tmpbuf,'(a10,5i5)') 'catch end',pt,lcf,ilr,lr,l-lr
+        call basout(io,wte,tmpbuf)
       endif
 c     recall the pointers on the current list
       ilr=ids(1,pt)
@@ -1508,10 +1508,10 @@ c     add info on "try catch" into  current list
       lr=l
       ilr=ilr+1
       pt=pt-1
-c     if(ddt.lt.-1) write(6,'(a10,5i5)') 'try end',pt,lcf,ilr,lr,l-lr
-      if(ddt.lt.-1) then
-        write(buf,'(a10,5i5)') 'try end',pt,lcf,ilr,lr,l-lr
-        call basout(io,wte,buf(1:35))
+      if(ddt.le.-1) then
+c       write(6,'(a10,5i5)') 'try end',pt,lcf,ilr,lr,l-lr
+        write(tmpbuf,'(a10,5i5)') 'try end',pt,lcf,ilr,lr,l-lr
+        call basout(io,wte,tmpbuf)
       endif
       goto 10
 c   
