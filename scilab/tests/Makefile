@@ -40,6 +40,6 @@ distclean::
 
 .tst.dia:
 	@echo "running test $<  "
-	$(SCIDIR)/bin/scilab -nwni -nb -e "scitest('$<');quit"
+	$(SCIDIR)/bin/scilab -nwni -nb -e "scitest('$<',%f,%t);quit"
 
 
