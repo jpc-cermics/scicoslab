@@ -53,7 +53,7 @@ function maketests(job)
   else
     tests=testslist()
     for k1=1:size(tests,'*')  // loop on .tst files
-      scitest(tests(k1),%t,%t)
+      scitest(tests(k1),%t,%f)
     end
   end
 endfunction

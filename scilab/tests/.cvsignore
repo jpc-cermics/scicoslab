@@ -1,0 +1,3 @@
+##   svn propset svn:ignore -F .cvsignore -R .
+*.dia
+
