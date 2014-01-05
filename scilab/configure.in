@@ -839,6 +839,12 @@ if test X"$enable_debug" = Xno; then
    ENABLE_DEBUG="${ENABLE_DEBUG}, debug off"
 fi
 
+# gfortran 4.8 ?
+
+if test "$F77" = "gfortran" ; then
+  FC_OPTIONS="${FC_OPTIONS} -fno-range-check" 
+fi
+
 #------------------------------------------
 # FC_OPTIONS1 and CC_OPTIONS are similar
 # to FC_OPTIONS and CC_OPTIONS
