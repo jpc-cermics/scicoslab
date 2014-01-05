@@ -1,4 +1,5 @@
 ./parsing/parser.cmi: ./parsing/syntax.cmi ./parsing/location.cmo
+./parsing/syntax.cmi:
 ./parsing/syntax.cmo: ./parsing/syntax.cmi
 ./parsing/syntax.cmx: ./parsing/syntax.cmi
 ./parsing/linenum.cmo:

@@ -21,9 +21,9 @@
 
 # $Id: Config.mk.in 5925 2013-09-14 18:30:37Z weis $
 
-SRC_ROOT_DIR=
-PREFIX_INSTALL_DIR=
-SRC_INSTALL_DIR=/scilab
+SRC_ROOT_DIR="/usr/local/src/svnrepos/scicoslab/compilers"
+PREFIX_INSTALL_DIR=--prefix=/usr/local
+SRC_INSTALL_DIR="/usr/local/src/svnrepos/scicoslab/compilers"/scilab
 
 include $(MAIN_DIR)/config/Params.mk
 include $(MAIN_DIR)/config/Commands.mk

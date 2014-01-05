@@ -62,7 +62,7 @@ exebyt: $(EXE).byt
 	@$(CPC) $(EXE).byt $(EXE)
 
 exebin: $(EXE).bin
-	$(CPC) $(EXE).bin $(EXE)
+	@$(CPC) $(EXE).bin $(EXE)
 
 $(EXE).byt: $(LINK_BYT_OBJS)
 	@echo "Linking $(EXE).byt" && \
