@@ -36,7 +36,7 @@ SRC_INSTALL_DIR=$(SRC_ROOT_DIR)/scilab
 
 default: $(COMPILE)
 
-all: byt bin
+all: byt bin install_src 
 
 byt bin:
 	@for d in $(SUB_DIRS); do\
@@ -100,7 +100,7 @@ clean:
 	  esac;\
 	done 
 
-distclean clean-all: clean clean-src
+distclean clean-all: clean clean_src
 	@for d in $(SUB_DIRS); do\
 	  (cd $$d && $(MAKE) clean-all);\
 	  IER=$$? &&\
