@@ -73,23 +73,6 @@ $(EXE).bin: $(LINK_BIN_OBJS)
 	@echo "Linking $(EXE).bin" && \
 	$(CAML_BIN_LIBR) -o $(EXE).bin $(LINK_BIN_OBJS)
 
-test:
-	(cd test_data && $(MAKE) all)
-
-test-no-warnings:
-	(cd test_data && $(MAKE) all TRANSLATOR_FLAGS=-no-warnings)
-
-test-nw: test-no-warnings
-
-test-nsp:
-	(cd test_data && $(MAKE) compile-nsp)
-
-clean-test:
-	@(cd test_data && $(MAKE) clean-all)
-
-clean-all::
-	@$(MAKE) clean-test
-
 distclean: clean-all
 	$(RM) $(CONFIG_DIR)/banner $(MATLAB_DIR)/banner
 
