@@ -1,4 +1,4 @@
-#!/bin/ksh
+#!/bin/sh
 # Rename  *.1 in *.man
 #
 
