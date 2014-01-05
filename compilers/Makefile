@@ -18,7 +18,7 @@ ROOT_DIR=..
 
 include $(ROOT_DIR)/config/Config.mk
 
-SUB_DIRS=xml2translator translator/modelica translator/mdl scicosc modelicac
+SUB_DIRS=xml2translator translator/modelica scicosc modelicac
 
 EXECUTABLES=\
  xml2translator/XML2Modelica\
