@@ -1465,7 +1465,8 @@ GTKCFLAGS=
 GTKLIBS=
 GTK_REQUIRED_VERSION=2.12.0
 GTK_PKGS_CFLAGS='gtk+-2.0'
-GTK_PKGS_LIBS='gtk+-2.0'
+# gthread-2.0 for fedora 19
+GTK_PKGS_LIBS='gtk+-2.0 gthread-2.0'
 
 if test "$with_gtk2" = yes; then
   PKG_CHECK_MODULES(GTK,[$GTK_PKGS_CFLAGS >= $GTK_REQUIRED_VERSION])
