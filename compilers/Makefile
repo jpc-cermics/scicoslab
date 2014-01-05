@@ -34,7 +34,7 @@ SRC_INSTALL_DIR=$(SRC_ROOT_DIR)/scilab
 
 .PHONY: all byt bin install install_src clean distclean
 
-default: $(COMPILE)
+default: all
 
 all: byt bin install_src 
 
