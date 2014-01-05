@@ -21,10 +21,10 @@ include $(ROOT_DIR)/config/Config.mk
 SUB_DIRS=xml2translator translator/modelica scicosc modelicac
 
 EXECUTABLES=\
- xml2translator/XML2Modelica\
- translator/modelica/translation/translator\
- scicosc/paksazi\
- modelicac/modelicac
+ xml2translator/bin/XML2Modelica\
+ translator/modelica/bin/translator\
+ scicosc/bin/paksazi\
+ modelicac/bin/modelicac
 
 IN_PROGRESS=translator/mdl/driver/simport\
 
@@ -47,8 +47,7 @@ byt bin:
 	    *) echo "Cannot make $@ in sub directory $$d";\
 	       exit $$IER;;\
 	   esac;\
-	done &&\
-	$(MAKE) install_src
+	done
 
 install:
 	@if ! test -d $(PREFIX_INSTALL_DIR); then\
@@ -57,7 +56,7 @@ install:
 	fi;
 	@for file in $(EXECUTABLES); do\
 	  command=$$(basename $$file) &&\
-	  $(CPC) $${file}_$(COMPILE)$(EXE_EXT) $(PREFIX_INSTALL_DIR)/bin/$${command}$(EXE_EXT);\
+	  $(CPC) $${file}.$(COMPILE) $(PREFIX_INSTALL_DIR)/bin/$${command}$(EXE_EXT);\
 	   IER=$$? &&\
 	   case $$IER in\
 	    0) ;;\
@@ -69,7 +68,7 @@ install:
 install_src:
 	@for file in $(EXECUTABLES); do\
 	  command=$$(basename $$file) &&\
-	  $(CPC) $${file}_$(COMPILE)$(EXE_EXT) $(SRC_INSTALL_DIR)/bin/$${command}$(EXE_EXT);\
+	  $(CPC) $${file}.$(COMPILE) $(SRC_INSTALL_DIR)/bin/$${command}$(EXE_EXT);\
 	   IER=$$? &&\
 	   case $$IER in\
 	    0) ;;\
@@ -90,7 +89,7 @@ clean_src:
 	   esac;\
 	done
 
-clean: clean_src
+clean: 
 	@for d in $(SUB_DIRS); do\
 	  (cd $$d && $(MAKE) clean);\
 	  IER=$$? &&\
@@ -99,19 +98,18 @@ clean: clean_src
 	   *) echo "Cannot make $@ in sub directory $$d";\
 	      exit $$IER;;\
 	  esac;\
-	done &&\
-	for file in $(EXECUTABLES); do\
-	  command=$$(basename $$file) &&\
-	  $(RM) $(SRC_INSTALL_DIR)/$${command}$(EXE_EXT);\
+	done 
+
+distclean clean-all: clean clean-src
+	@for d in $(SUB_DIRS); do\
+	  (cd $$d && $(MAKE) clean-all);\
 	  IER=$$? &&\
 	  case $$IER in\
 	   0) ;;\
-	   *) echo "Cannot make $@";\
+	   *) echo "Cannot make $@ in sub directory $$d";\
 	      exit $$IER;;\
 	  esac;\
 	done
-
-distclean: clean
 
 identity:
 	FILES=`find . -type f -a -exec grep -l '$$Id:' {} \; | grep -v .svn` &&\
